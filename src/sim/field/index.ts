@@ -10,7 +10,8 @@ import type { Coin, Ctx, EndRoute, Enemy, FieldModule, Gem, GroundThing, JsonObj
 import { cos, hypot, sin } from '../../core/math';
 import { proseNumber, tacticalCarrierShares, tacticalItemChances } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import { freePlace, freePlaceAlong, solidsNear, solidsWindow } from './solids';
+import { clearSolids, freePlace, freePlaceAlong, solidsNear, solidsWindow } from './solids';
+import type { ClearedSolid } from './solids';
 
 // ---------------------------------------------------------------------------------------------------
 // Names. Code words and the plan's own gold lines; none is a number of the game.
@@ -92,6 +93,8 @@ interface FieldOwn {
   flyGemAge: number[];
   flyCoinAge: number[];
   receipt: Receipt | null;
+  /** The solids a lord's ring cleared in this level, by id: the tick of the clearing (./solids.ts, clearSolids). */
+  cleared: Record<string, number>;
 }
 
 function ownOf(state: State): FieldOwn {
@@ -591,13 +594,21 @@ function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
 }
 
 /** The field as it is built: CONTRACT 2's three calls of the solids are optional on a field and are here. */
-type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'solidsNear' | 'freePlace'>>;
+type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'solidsNear' | 'freePlace'>> & {
+  /**
+   * Addendum 009 (kit/addenda/009-a-lords-ring.md, rule 2; the lead's second mail of Dec 3, 2026): whoever
+   * locks a lord's ring calls it at the lock with the ring's centre and its outer edge's radius. A stand-in
+   * of the field's until the contract's FieldModule carries it as clearSolids?.
+   */
+  clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): ClearedSolid[];
+};
 
 export const field: BuiltField = {
   init(state, ctx) {
     const own: FieldOwn = {
       flyGems: [], flyCoins: [], foodNext: 1, propNext: 1, foodMarkUntil: -1, foodCarriers: [], propLoot: {},
       propItem: {}, carriers: {}, seenEnemy: state.nextId.enemy, flyGemAge: [], flyCoinAge: [], receipt: null,
+      cleared: {},
     };
     state.field.own = own as unknown as JsonObject;
     solidsWindow(state, ctx);
@@ -864,5 +875,14 @@ export const field: BuiltField = {
    */
   freePlace(state, ctx, pos, radius) {
     return freePlace(state, ctx, pos, radius);
+  },
+
+  /**
+   * Addendum 009, rule 2: every solid any part of which lies inside the circle stops blocking for the rest
+   * of the level; what this call cleared comes back, in id order. The field's solidsNear and the contract's
+   * reader of the list leave a cleared solid out; the list keeps it, with its tick, for its picture.
+   */
+  clearSolids(state, ctx, x, y, r) {
+    return clearSolids(state, ctx, x, y, r);
   },
 };

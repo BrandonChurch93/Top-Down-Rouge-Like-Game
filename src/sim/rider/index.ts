@@ -858,10 +858,20 @@ function holdInRing(state: State, ctx: Ctx): boolean {
  * The solids near a place of his, in id order (CONTRACT 2). Where the field has the call, by its solidsNear:
  * a pure function of the level's seed and the place, so he meets every solid wherever the view stands.
  * Where it has none (a stub), by the state's list as it stands (solidsOf), which is empty until a field
- * fills it.
+ * fills it. Either way a solid that was cleared is not among them.
  */
 function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Solid[] {
-  return ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state);
+  return ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state).filter(blocks);
+}
+
+/**
+ * A solid that a lord's ring cleared stops no body (kit/addenda/009-a-lords-ring.md, rule 2): the list
+ * keeps it for its picture, with the tick it was cleared. The field's solidsNear gives none such; the
+ * contract's reader of the list is to leave them out (the lead's mail of Dec 3, 2026, 3:06 AM MT), and
+ * until it does they are left out here.
+ */
+function blocks(s: Solid): boolean {
+  return (s as { clearedAt?: number }).clearedAt === undefined;
 }
 
 /**

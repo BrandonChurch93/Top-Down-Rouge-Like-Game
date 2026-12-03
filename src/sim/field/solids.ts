@@ -137,25 +137,84 @@ function solidsOfCells(state: State, ctx: Ctx, x0: number, y0: number, x1: numbe
   return out.sort((a, b) => a.id - b.id);
 }
 
+// ---------------------------------------------------------------------------------------------------
+// The solids a lord's ring cleared (kit/addenda/009-a-lords-ring.md)
+
 /**
- * Every solid whose edge is within `reach` of `pos`, in id order (GAME-PLAN: l.326, the solids stop ground
- * bodies only). OWED with the first walled level: the Walled Courtyard's eight pillars (l.305) and the
- * Bridge's solids near its rails (l.323); on those shapes this gives none.
+ * A solid as the list carries it once it is cleared: the world tick of the clearing. A stand-in of the
+ * field's until the contract's Solid has the field (asked of the contract on Dec 3, 2026, 3:05 AM MT; the
+ * lead's second mail on addendum 009).
+ */
+export type ClearedSolid = Solid & { clearedAt?: number };
+
+const NONE_CLEARED: Readonly<Record<string, number>> = Object.freeze({});
+
+/**
+ * The solids cleared in this level, by id: the tick each was cleared. Kept in the field's own part of the
+ * state (state.field.own.cleared), so a save and a replay carry it; made empty by the field's init, so it
+ * lasts the level and no longer (addendum 009, rule 2: "it does not block again in that level").
+ */
+function clearedOf(state: State): Readonly<Record<string, number>> {
+  return (state.field.own as { cleared?: Record<string, number> } | undefined)?.cleared ?? NONE_CLEARED;
+}
+
+/**
+ * Addendum 009, rule 2: "At the tick of the lock, every solid prop of which any part lies inside the outer
+ * edge of the locked ring stops blocking every body, and it does not block again in that level." Whoever
+ * locks such a ring calls this with the ring's centre and its outer edge's radius. Every solid of the
+ * level any part of which lies inside that circle is noted as cleared at this tick, in the window or out
+ * of it; a solid that only touches the circle from outside has no part inside and stays (rule 4). Gives
+ * what this call cleared, in id order, each with its tick; a solid cleared before is not given again and
+ * keeps its first tick. state.field.solids is made again at once, so the list carries the marks from this
+ * tick on.
+ *
+ * The solids' places are made from the seed on every tick and are not kept, so a mark on a list entry
+ * alone would be gone by the next tick: the clearing is kept here and laid on what is made.
+ */
+export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): ClearedSolid[] {
+  const own = state.field.own as { cleared?: Record<string, number> };
+  if (own.cleared === undefined) own.cleared = {};
+  const out: ClearedSolid[] = [];
+  for (const s of solidsOfCells(state, ctx, x - r, y - r, x + r, y + r)) {
+    if (own.cleared[s.id] !== undefined || !(solidGap(s.shape, x, y, 0) < r)) continue;
+    own.cleared[s.id] = state.clock.tick;
+    out.push({ ...s, clearedAt: state.clock.tick });
+  }
+  solidsWindow(state, ctx);
+  return out;
+}
+
+/**
+ * Every solid that blocks whose edge is within `reach` of `pos`, in id order (BALANCE-feel.md l.326: the
+ * solids stop ground bodies only). A cleared solid blocks nothing and is not given (addendum 009, rule 2:
+ * "the way-out check, the placing of a card's shapes and every body's path count such a prop as not
+ * there"); who wants it for its picture reads the list. OWED with the first walled level: the Walled
+ * Courtyard's eight pillars (l.305) and the Bridge's solids near its rails (l.323); on those shapes this
+ * gives none.
  */
 export function solidsNear(state: State, ctx: Ctx, pos: Vec, reach: number): Solid[] {
+  const cleared = clearedOf(state);
   return solidsOfCells(state, ctx, pos.x - reach, pos.y - reach, pos.x + reach, pos.y + reach)
-    .filter((s) => solidGap(s.shape, pos.x, pos.y, 0) <= reach);
+    .filter((s) => cleared[s.id] === undefined && solidGap(s.shape, pos.x, pos.y, 0) <= reach);
 }
 
 /**
  * state.field.solids: the solids of every cell within one cell's side of the rectangle shown, in id order.
  * That is more than the contract promises its readers (solidsReach(data) off the rectangle). The list is
- * made from the place alone, so a ring that forms takes none away (l.326).
+ * made from the place alone, so a ring that forms takes none away (l.326). A solid a lord's ring cleared
+ * (clearSolids) stays in the list for its picture and carries the tick it was cleared, clearedAt: the
+ * contract's reader of what blocks leaves it out.
  */
 export function solidsWindow(state: State, ctx: Ctx): void {
   const v = state.view;
   const far = cellSide(ctx);
-  state.field.solids = solidsOfCells(state, ctx, v.x - v.w / 2 - far, v.y - v.h / 2 - far, v.x + v.w / 2 + far, v.y + v.h / 2 + far);
+  const cleared = clearedOf(state);
+  const list: ClearedSolid[] = solidsOfCells(state, ctx, v.x - v.w / 2 - far, v.y - v.h / 2 - far, v.x + v.w / 2 + far, v.y + v.h / 2 + far);
+  for (const s of list) {
+    const at = cleared[s.id];
+    if (at !== undefined) s.clearedAt = at;
+  }
+  state.field.solids = list;
 }
 
 /**
