@@ -2,6 +2,55 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## OWED O26 and O27: `weaponFired` and my six files; one test file (Dec 3, 2026, 3:11 PM MT)
+
+The lead's order of 2:51 PM MT (work/OWED.md rev 15, origin/agent/phase2-map 71372bdb, my section).
+
+O26, in one line: it does NOT stand on main 3717e06c. Each of my six weapon files says `weaponFired` through
+the first weapons agent's frame, and has since CONTRACT 3 came to main (4d7e88cd) and WEAPONS 5/6 (T30).
+- MEASURED (`git show origin/main:src/sim/weapons/<file> | rg -c "beat\(f,"`): saints_ray 1, rime_glaive 2,
+  rune_stones 5, storm_falcons 3, stormward_snares 2, the_wild_hunt 0 (it says its beats through `cycle` and
+  the Falcons' `flock`).
+- MEASURED (`rg -n "cycle\(|dropOnCooldown\(|flock\("`): saints_ray l.37, rime_glaive l.68, rune_stones
+  l.204 and the_wild_hunt l.166 call `cycle` with its default beat `fire`; stormward_snares l.139 calls
+  iron_snares' `dropOnCooldown` (which calls `cycle`); storm_falcons says `fire` in `flock` (l.231).
+- STATED (read): frame.ts `beat` emits the event with no switch; events.ts names `weaponFired` in EVENT_TYPES.
+- The gap that did stand: contract3.test.ts counts `fire` against the slot's count of attacks for the first
+  agent's weapons, for the Falcons and for the Hunt, and not for my other four. The new file closes it.
+
+What the rev holds: one new file, tests/sim/weapons/fire_beat.test.ts, 17 tests. No file of src/ is changed.
+- Each of the six (first and last rank; the two fusions): it says `fire`, and every beat names the slot's item,
+  its index in the build and its form.
+- saints_ray, rime_glaive, rune_stones (first and last rank) and stormward_snares: the count of `fire` equals
+  `slot.own['attackNo']` (asserted past nothing), and each `fire` is where the knight stands. The count is the
+  slot's own (C's word of 2:57 PM MT: it is the count its pattern means, where the weapon calls `cycle` with
+  the default name; all four do, lines above). No number is typed; the span and the foe's place are settings.
+- Its helpers (`watch`, `span`, `carried`) are its own; nothing of contract3.test.ts is exported or copied.
+
+Red before, MEASURED. The test is green on main as it stands (O26 does not stand), so red was shown by two
+controls, each restored after (`git status --short` clean but for the new file):
+- frame.ts `beat` made to emit nothing: `npx vitest run tests/sim/weapons/fire_beat.test.ts` 17 failed of 17
+  (run on a6bf9aaf, main 3717e06c merged, and again on that with C's 27f3970b merged).
+- rune_stones.ts l.204 made to say a second `fire` in the same call: 2 failed (rune_stones, Rank 1 and
+  Evolved, the count test), 15 passed.
+
+MEASURED on the commit's tree (a6bf9aaf + merge of origin/agent/weapons 27f3970b + the file), 3:02 to 3:10 PM:
+- `npx vitest run tests/sim/weapons/fire_beat.test.ts`: 1 file, 17 passed, 0 failed.
+- `nice -n 15 npx vitest run tests/sim/weapons tests/engine-math.test.ts tests/no-clock.test.ts`: 62 files,
+  1406 passed, 0 failed, 1 skipped. (On a6bf9aaf + the file, before C's merge: 62 files, 1361 passed, 1 skipped.)
+- `npx tsc --noEmit`: exit 1, three errors, none in a file of the weapons: src/scenes/level/model.ts l.1266
+  (AnyShape) and tests/sim/boss/warlord-ride.ts l.182, l.187. They come of CONTRACT 3B (in C's head) meeting
+  main's files before T33 lands; STATED: origin/trial/t33d changes both files (`git diff --stat`). On a6bf9aaf
+  alone tsc exits 0 (MEASURED 2:53 PM). So this sha is for C only, and no hand-in to the lead rides on it.
+- NOT RUN: a whole `npm test`, `npm run build`. They are owed on the landed main (the lead's order) and wait
+  for the lead's mail of the T33 tip.
+
+O27: answered by the lead (2:51 PM MT): my pick stands, the Stormward's snared spot as the code has it.
+
+How it lands: through the first weapons agent's sha (C's word, 2:57 PM MT), as before.
+
+PICKS: none new. QUESTIONS: none.
+
 ## CONTRACT 3 on T26: stopsShots for the Glaive, the Stones and the Hunt's arrows; two shapes (Dec 3, 2026, 5:06 AM MT)
 
 The rev is the commit that adds this section. It holds main 4d7e88cd (T26) and origin/agent/weapons 406bb517
