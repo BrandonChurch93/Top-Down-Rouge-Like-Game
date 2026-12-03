@@ -6,7 +6,7 @@ FX4-1's.
 
 Run from the repository's root, after
     node src/world/effects/dev/still.mjs --tick 14929 --more 14946,14960 --windows wide --out out/work/fx7
-    node src/world/effects/dev/still.mjs --tick 14908 --more 14929,14938,14946,14960 --windows wide \
+    node src/world/effects/dev/still.mjs --tick 14878 --more 14929,14938,14960 --windows wide \
         --want fireball,frost_horn,thunder_bell,spiked_flail,longbow,iron_bulwark --out out/work/fx7w
     python3 assets-src/fx-greatsword/shapes_proof.py "<what the tree is, for the sheet's first line>"
 The stills are the real rules ridden by the dev page's own rider (seed of the facts; NOT a committed replay).
@@ -55,11 +55,11 @@ def main():
     blocks = [
         labelled(f'The real level LA1.1, wide window, 100 percent, a square of eight L about the knight. {tree} The rules ridden by the dev page\'s own rider, seed 20261202 (NOT a committed replay); '
                  'he takes the first card of every hand and carries the Greatsword, the Knight\'s Lance and the Censer. Left to right: tick 14929, the Greatsword\'s cut 1 (on his left; he faces left); '
-                 'tick 14946, its cut 2; tick 14960, the Lance\'s thrust; the Censer\'s circle of smoke in all three. The knight is the scene\'s stand-in on this tree.',
+                 'tick 14946, its cut 2; tick 14960, the Lance\'s thrust; the Censer\'s circle of smoke in all three, at the plan\'s most for a ground effect (setting weapon_ground_alpha_max) and at rest between two ticks of its damage: a faint haze about him.',
                  [cut('fx7', 14929), cut('fx7', 14946), cut('fx7', 14960)]),
-        labelled('The same seed, the rider taking a weapon where a hand offers one (Frost Horn, Spiked Flail, Longbow): another ride. Left to right: tick 14908, the Frost Horn\'s gust on its cone; '
-                 'tick 14929, the Greatsword\'s cut 1 and the Flail\'s ball (no chain: the item of a circle does not name the knight\'s place yet, asked); tick 14960, the Lance\'s thrust.',
-                 [cut('fx7w', 14908), cut('fx7w', 14929), cut('fx7w', 14960)]),
+        labelled('The same seed, the rider taking a weapon where a hand offers one (Frost Horn, Spiked Flail, Longbow): another ride. Left to right: tick 14878, the Frost Horn\'s gust on its cone; '
+                 'tick 14938, the Flail\'s ball on its chain from the knight (the scene\'s item names his place, kit/REQUESTS.md R48); tick 14960, the Lance\'s thrust.',
+                 [cut('fx7w', 14878), cut('fx7w', 14938), cut('fx7w', 14960)]),
         labelled(f'Approved FX7-1 (the wide window\'s picture, scaled {WIDE[0]}/{fx71.width} to the window: its knight is drawn several times the plan\'s size, LR230) and approved FX4-1 scaled so that its '
                  f'Boar Raider ({BODY_PX} px, by eye) is as tall as the game\'s ({GAME_BODY_L} L, {GAME_BODY_L * PX_L:g} px).',
                  [part(fx71, PART_FX71, WIDE[0] / fx71.width), part(fx41, PART_FX41, game)]),
