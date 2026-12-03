@@ -38,6 +38,131 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
+## THE HAND-IN FOR THE TRIAL AFTER T33: rule 1 of addendum 012, and the role's part of addendum 014 (Dec 3, 2026, 2:05 PM MT)
+
+The lead's mail of 12:58 PM MT: "Rule 1 and 014's role part: with their hand-ins and counts, the trial after."
+Two shas, so that rule 1 can land without the pair of 014:
+
+| What | Sha | Holds | Does not hold |
+| --- | --- | --- | --- |
+| Rule 1 of addendum 012 | 2a21a346 | main 470a8a74, rule 1 (a7ccd3c8), RIDE NULL WEAPON's one line | anything of addendum 014 |
+| The role's part of addendum 014 | this branch's head; its code is 9c8a88a3 | 2a21a346 and STANDARD PLACE (9650960d), main 3717e06c | SIGNS B's part (the pair's other half) |
+
+The head over 9c8a88a3 is the merge of main 3717e06c (one file of `research/`, the composer's; no file of
+`src/`, `tests/` or `tools/`) and this file. MEASURED by `git diff --stat 9c8a88a3 HEAD`: that one file of
+`research/` and this report, nothing else.
+
+### MEASURED
+
+- On 2a21a346, a clean worktree, niced, nothing else running, the whole `nice -n 15 npm test`, 1:45 to
+  2:03 PM MT: 620 files passed, 0 failed; 9,506 passed, 1 expected fail, 46 skipped, 14 todo; 1,093 s
+  (`tsc --noEmit` is in it). `npm run build` on it, 1:25 PM MT: exit 0.
+- On 9c8a88a3, a clean worktree, niced, nothing else running, the whole `nice -n 15 npm test`, 1:26 to
+  1:44 PM MT: 621 files passed, 0 failed; 9,521 passed, 1 expected fail, 46 skipped, 14 todo; 1,093 s
+  (`tsc --noEmit` is in it). `npm run build`: exit 0.
+- The two runs before the green one of 2a21a346, said because they were red and are not handed:
+  - c1fe106b (2a21a346 without the ride's line), ended 1:06 PM MT after 1,154.63 s, while my own tsc and
+    vitest ran beside it: 1 failed, 619 passed files; `tests/sim/weapons/censer.real.test.ts` "owned at rank 1 from the start"
+    ran into its own 72 s limit. It passed in both later runs.
+  - 2a21a346, 1:07 to 1:25 PM MT, nothing of mine beside it: 1 failed, 619 passed files; 9,505 passed;
+    `tests/tools/picture-helpers.test.ts` "writes a sheet and a strip of frames that are files, each with
+    its record" took 6,685 ms against vitest's 5,000 ms. Alone on the same sha: 29 passed of 29, the file in
+    5.15 s. It passed in the head's run. Neither test is of my folder; neither reads a file of mine.
+- `node tools/picks.mjs` (its output not committed): `warlord-la1.ts` 1 PICK (was 3), `warlord.ts` 16 (was 12).
+- `src/data/MANIFEST.json`: not moved by me.
+
+### RIDE NULL WEAPON (A's and B's mails of 12:52 and 12:54 PM MT)
+
+CONTRACT 3B (3619d19e) makes `enemyHit`'s `weapon` a `DataId | null`. `tests/sim/boss/warlord-ride.ts`
+kept the weapons that hit in a `Set<DataId>`: l.182 and l.187 red in tsc with 3619d19e. The cure is one
+line, `new Set<DataId | null>()`.
+
+- b3fcda16 on `agent/boss-2-ride-null`: the line alone on main 470a8a74, by the lead's order of 12:58 PM MT,
+  for t33.
+- 2a21a346: the same line on the line of rule 1; it is in this branch's head.
+- MEASURED 12:55 PM to 1:02 PM MT: `npx tsc --noEmit` exit 0 on each; with 3619d19e merged into a scratch
+  tree, one error is left, `src/scenes/level/model.ts(1266,31)` (the scene's file); without the line, the
+  two errors of l.182 and l.187 beside it.
+
+### THE BEATS (J's seam of 12:56 PM MT; the sound's mail of 1:45 PM MT): nothing built, answers only
+
+`src/sim/boss/beats.ts` (J's, agent/boss 2cbabb62) is the one sender; no file of mine calls `sayBeat` or
+`sayMoment` before it is on main (J's order).
+
+- MEASURED about 1:00 PM MT on 9c8a88a3 by a scratch test, not kept (`rolesOn`, the five roles, every land, both
+  forms, 240 s a fight): every hazard of the boss carries `attack` = the kit's own name of its card and
+  `card` = its code (S1 to S4, W3, W4, R1 to R4, M1 to M4, Bo1 to Bo4); `LoopOwn.card` is never '' in a
+  tell, a strike or a recovery; W1 and W2 lay no hazard; W1 has no strike phase (tell, then recovery). So
+  no NO to J: every card of mine can be read by the looking.
+- OWED by me after beats.ts is on main (J's list of 1:42 PM MT, the sound's of 1:45 PM MT): `Powder
+  Ring|recovery` on the opening's first tick; `lock` of Swoop and of each lane of Cross Swoop; `end` of Fuse
+  Roll on the tick the keg's travel ends; the hazard-less tells of the signatures in my files; the roles'
+  kit moments by `sayMoment`, each at one place.
+- Said to the sound at 1:50 PM MT, STATED from the code: the lasting patch of B368 carries `Fall Back`
+  (`marksman.ts` l.636; the patches are the card's Landing rings, the same hazards, all of one Fall Back
+  ending on one tick). UNKNOWN: whether two Fall Backs' patches ever lie at once in the Arbiter's loop.
+
+### NOT DONE
+
+- The pair's other half (SIGNS B's `warlord-la8.ts`): not mine; my head plays no place until it gives one.
+- `src/sim/boss/roles.ts` (J's) builds `warlord(frame, [strikeTheStandard()])` alone, MEASURED again on
+  main 470a8a74 by `git grep`: `breakTheSquare` is named nowhere in `src/` outside its own file. Until
+  roles.ts hands land 8's signature to `warlord(...)`, the pair of 014 plays nowhere in the game. J knows.
+- The beats' sends (above). The owed rows O113, O114 (the enemies' read of `rallyUntil` and
+  `holdAttackUntil`) and O297 (CONTRACT 4) wait as before.
+
+## ADDENDUM 012, rule 1: the standard's two target circles are read by their name (Dec 3, 2026, 2:05 PM MT)
+
+The lead's mail of 9:30 AM MT (addendum 012 of the manager, `kit/addenda/012-sizes-and-lengths.md`): rule 1
+is mine (`src/sim/boss/warlord-la1.ts`); rule 2 is SIGNS A's (`warlord-la3.ts`; the lead's word of 9:45 AM
+MT; my seam `clapper` needs nothing new); rule 10 is J's. Built at 9:50 AM MT on a local branch and kept off
+the pushed branch until the data's rev DV22 0012a75e was on main (the lead's rule of 9:45 AM MT).
+
+### The sha for the trial after t33: 2a21a346 (rule 1 alone; it does not hold STANDARD PLACE)
+
+2a21a346 is a7ccd3c8 (rule 1) with main 470a8a74 merged (c1fe106b), and over it the one line of RIDE NULL
+WEAPON (above). It is an ancestor of this
+branch's head and holds nothing of addendum 014, whose pair rides a later trial (the lead's mail of 11:39 AM
+MT). The head, the code sha 9c8a88a3, is 2a21a346 merged with STANDARD PLACE (below).
+
+### What it holds
+
+- `src/sim/boss/warlord-la1.ts`: the planted standard's target circle is
+  `ctx.data.number('warchief.standard_radius_L')`, the three-tier standard's of the stronger form is
+  `ctx.data.number('warchief.standard_radius_strong_L')`. The two typed PICKs (the manager's ruling BUILD-21)
+  and the WAITS line of the two names are gone; no fallback is left.
+- `tests/sim/boss/warlord-la1.test.ts`: the test's own typed sizes are gone, every size is read from the
+  data by its name; two tests added, one a form, "addendum 012, rule 1: the <standard> has the target circle
+  <name>, read by that name, about the pole's foot". Each sets its own conditions: the body's radius is the
+  data's number of this form's name; then the data is handed the test's own number under this form's name
+  and the planted body's radius is that number; then under the other form's name and the radius does not
+  move.
+
+### MEASURED
+
+- On 2a21a346, clean worktree, niced: the whole `nice -n 15 npm test`, 1:45 to 2:03 PM MT: 620 files passed,
+  0 failed; 9,506 passed, 1 expected fail, 46 skipped, 14 todo; 1,093 s. `npm run build`: exit 0.
+- On the code sha 9c8a88a3 (the head): the whole `nice -n 15 npm test`, 1:26 to 1:44 PM MT: 621 files passed, 0 failed; 9,521 passed,
+  1 expected fail, 46 skipped, 14 todo; 1,093 s. `npm run build`: exit 0.
+- Red controls of rule 1, MEASURED 9:55 AM MT on a local tree of a7ccd3c8 with DV22, the la1 test file alone:
+  the two names swapped in `warlord-la1.ts`, 3 red; the two numbers typed again in place of the reads, 2 red.
+- `node tools/picks.mjs` (output not committed): `warlord-la1.ts` 1 PICK (was 3; the two sizes went).
+- `src/data/MANIFEST.json`: not moved by me.
+
+### The far rider at the Quarrelmaster, his health his own (the lead's Q1 of 10:31 AM MT; no code)
+
+MEASURED between 10:31 and 10:41 AM MT on 269230f8, LA1.9's road, the rider `away, far` with his health
+his own: he falls at LA1.6's Quarrelmaster after 18.57 s of that fight (tick 28,701; the fight from 27,587):
+9 hits of "Tracking Burst", class Hit, 103.5 of his 100; 22 hazards seen, 19 hits of his on the boss, the
+two 11.02 to 11.04 L apart. So the line "NO FIGHT" of the rides' table below is the rider's: he never comes
+to the Warchief. Mailed to the lead, who read it at 10:41 AM MT and sent it to the manager.
+
+### NOT DONE
+
+- Rule 2 (the clapper's circle): SIGNS A's file; nothing of it here.
+- The eight `WARCHIEF_RIDES` measures were not rerun over the data's rev: the two sizes' values did not
+  change, STATED from the addendum's lines, not measured again.
+
 ## STANDARD PLACE: the Warlord's seam `place`, the role's part of addendum 014 (Dec 3, 2026, 12:24 PM MT)
 
 The lead's mail of 11:39 AM MT: rules 5, 7 and 9 of `kit/addenda/014-the-hierarchs-standard.md` in
@@ -133,7 +258,15 @@ said twice (the line, and `case 'toPlace': return`); either alone holds.
   `warlord(...)`, the pair of addendum 014 plays nowhere in the game. Said to J at 11:46 AM MT.
 - The scene: a new pose word, `toPlace` (`BossFight.pose` is the bag's phase; `Enemy.act.state` is `move`).
   No file of `src/` outside `src/sim/boss` reads a Warlord pose word today (MEASURED by `git grep` on main).
-- UNKNOWN: a fight in the whole sim with a place (no signature gives one before SIGNS B's part).
+- A fight in the real loop with a place, MEASURED 12:40 PM MT on a scratch tree of ef73a657, never committed
+  (`src/sim/boss/roles.ts` changed by the measure's hand so that land 1's signature gives the ring's middle;
+  the bed's every-tick rider steered at the Warchief; LA1.6 plain and LA1.9 stronger, the bed's first seed,
+  from the fight): the poses were `entry` 60 ticks, `toPlace` 180 ticks, then the tell of the Call to Arms on
+  the fight's tick 241 with the body and the banner 0 L from the ring's middle. On the walk: 34 hits on the
+  Warchief (29.2275 dealt), the knight hurt on 0 ticks (0.93 L from it at the nearest), `contact` true on 0
+  ticks, no target on 0 ticks, 0 hazards of the boss, open on 0 ticks. The control, the same tree with no
+  place: the first Call on the fight's tick 61, body and banner 5.4 L from the middle.
+- UNKNOWN: the Hierarch's own fight with SIGNS B's place (its part is not built; land 8 is not in `rolesOn`).
 
 ### MEASURED on 9650960d (this section's commit over it changes this file alone)
 
@@ -144,6 +277,9 @@ said twice (the line, and `case 'toPlace': return`); either alone holds.
   9,151 passed, 46 skipped, 14 todo; 976 s. `npm run build`: exit 0.
 - 9650960d holds main 34a176cf, not main d6a3d888 and not DV22: it is pushed for SIGNS B to build over, and
   is no hand-in. The hand-in follows the merge of the main that holds t32.
+- On 9c8a88a3 (this code with main 470a8a74, rule 1 and RIDE NULL WEAPON merged), the whole `nice -n 15 npm
+  test`, 1:26 to 1:44 PM MT: 621 files passed, 0 failed; 9,521 passed, 1 expected fail, 46 skipped, 14 todo;
+  1,093 s. `npm run build`: exit 0. That is the hand-in (the section on top).
 - `src/data/MANIFEST.json`: not moved.
 
 ## THE RIDES ON THE MERGE; the form's reader named; the keg and the part on one tree (Dec 3, 2026, 10:27 AM MT)
