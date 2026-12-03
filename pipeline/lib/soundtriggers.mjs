@@ -190,10 +190,11 @@ export function readSoundTriggers(made, coverage, where) {
     const words = (signed ? signed[1] : head).replace(/\(.*$/, '').replace(/^(the|a|an)\s+/i, '').replace(/^(inherited|signature)\s+/i, '').replace(/[,.].*$/, '').trim();
     const name = behaviourAttack(words);
     if (bossAttackNames.has(name)) return [name];
-    // PICK (game-plan/SOUND.md, B127: "the tell of every spit ...: five together in the M1 tell (0.9 s), one before
-    // each of the three M2 lines ..., four then six in the M4 tell"; B128, B554 alike): a row that names no attack
-    // before its colon and names kit cards after it sounds at that beat of each of those cards. The sound owner's
-    // pick (agent/sound 58534f90, tests/sound/gen/pairing-gen.ts), kept.
+    // PICK (game-plan/sound/cues.tsv l.439, B127: "the tell of every spit, one draw for each head that will fire:
+    // five together in the M1 tell (0.9 s), one before each of the three M2 lines ..., four then six in the M4
+    // tell"; l.440, B128 and l.857, B554 alike): a row that names no attack before its colon and names kit cards
+    // after it sounds at that beat of each of those cards. The sound owner's pick (agent/sound 58534f90,
+    // tests/sound/gen/pairing-gen.ts), kept here so that the two read the same.
     const after = [...tail.matchAll(KIT_CODE)].map((m) => kitName(m[1]));
     return after.length > 0 ? [...new Set(after)] : [name];
   };
