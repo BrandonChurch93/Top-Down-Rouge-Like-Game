@@ -6,7 +6,7 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## LAND RULES 7-8 rev 7, Dec 3, 2026, 3:03 PM MT: the land asked first (on a land a rule is not of, nothing is asked of a body)
+## LAND RULES 7-8 rev 7, Dec 3, 2026, 3:02 PM MT: the land asked first (on a land a rule is not of, nothing is asked of a body)
 
 On rev 6 (68de3c38). `src/data/MANIFEST.json` not moved by me. D's files untouched (`landrule.ts`,
 `index.ts`, `bodies.ts`, the director, `m9.test.ts`: no line). No rule moved on its own land.
