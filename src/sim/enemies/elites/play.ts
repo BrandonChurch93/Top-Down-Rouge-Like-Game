@@ -49,6 +49,10 @@ export interface EliteBag {
   guard: GuardPose;
   /** What was left of each cooldown when the body left (ENEMIES-bosses.md l.71). */
   left: number[];
+  /** The bodies the last rally linked, the tick their links end, and the tick of its one refresh (-1: none waits). */
+  rallied: number[];
+  rallyUntil: number;
+  refreshAt: number;
 }
 
 const names = new Map<DataId, { name: string; land: string } | null>();
@@ -91,6 +95,7 @@ export function bagOf(e: Enemy, cards: number): EliteBag {
     bag = {
       cds: Array.from({ length: cards }, () => 0), card: -1, act: 0, st: 'idle', until: 0, start: 0, lock: null, first: -1,
       cast: 0, halt: 0, hz: [], landed: [], later: [], spots: [], adds: [], guard: 'up', left: [],
+      rallied: [], rallyUntil: 0, refreshAt: -1,
     };
     e.ai['elite'] = bag as unknown as JsonObject;
   }
@@ -326,8 +331,32 @@ function strikeBegins(state: State, e: Enemy, host: Host, bag: EliteBag, card: C
   }
   if (card.rally) {
     const targets = lookAt(state, e, bag, -1).regulars(card.rally.reach).slice(0, card.rally.targets);
-    if (targets.length > 0) host.link(e, targets, tick + card.rally.ticks, card.rally.speedOnly);
+    if (targets.length > 0) {
+      host.link(e, targets, tick + card.rally.ticks, card.rally.speedOnly);
+      bag.rallied = targets.map((o) => o.id);
+      bag.rallyUntil = tick + card.rally.ticks;
+      bag.refreshAt = card.rally.refresh > 0 ? tick + card.rally.refresh : -1;
+    }
   }
+}
+
+/**
+ * "At 1.50 s after S1, one harmless bone chime pulse refreshes the next-Graze boost on each living linked statue
+ * that spent it (no new links, no stacking, per `Marching Rally`)" (l.554): the bodies this rally linked that
+ * live and are linked still are linked again to the same tick, as the War Banner's hand refreshes its own.
+ */
+function refresh(state: State, e: Enemy, host: Host, bag: EliteBag): void {
+  if (bag.refreshAt < 0 || state.clock.tick < bag.refreshAt) return;
+  bag.refreshAt = -1;
+  if (state.clock.tick >= bag.rallyUntil) return;
+  const live = bag.rallied.map((id) => enemyById(state, id)).filter((o): o is Enemy => o !== undefined && !o.gone && linked(state, o));
+  if (live.length > 0) host.link(e, live, bag.rallyUntil, false);
+}
+
+/** The links this body laid are ended: none is left to refresh. */
+function forget(bag: EliteBag): void {
+  bag.rallied = [];
+  bag.refreshAt = -1;
 }
 
 /**
@@ -345,7 +374,10 @@ function clearLane(e: Enemy, host: Host, act: Act, lock: Lock): boolean {
 function recover(e: Enemy, host: Host, bag: EliteBag, card: Card, from: number): void {
   const k = keys(e);
   // "Active Shield-Wall Rally links snap immediately" (l.57, Heavy Cleave's Recovery).
-  if (card.snaps) host.unlink(e);
+  if (card.snaps) {
+    host.unlink(e);
+    forget(bag);
+  }
   bag.st = 'recover';
   bag.until = from + card.recovery;
   bag.guard = card.open ? 'down' : 'up';
@@ -382,6 +414,7 @@ export const elites: Hand = {
       bag.cds = bag.left.map((left) => tick + left);
       bag.left = [];
     }
+    refresh(state, e, host, bag);
     let fresh = -1;
     if (bag.card >= 0) {
       const card = cards[bag.card]!;
@@ -485,6 +518,7 @@ export const elites: Hand = {
     }
     bag.cds = bag.cds.map((c) => (c > tick ? c + 1 : c));
     for (const l of bag.later) l.at += 1;
+    if (bag.refreshAt >= 0) bag.refreshAt += 1;
     // "Freeze ... pauses the elite, all its clocks, and its marks in place until thaw while shots already
     // loosed fly on" (ENEMIES-elites.md l.20): a loosed shot keeps its ticks; `tick` flies it.
     for (const rec of bag.hz) {
@@ -541,6 +575,8 @@ export const elites: Hand = {
     bag.later = [];
     bag.landed = [];
     bag.spots = [];
+    // "Killing Chime Caller ... snaps all links immediately and cancels the 1.50 s refresh" (l.554).
+    forget(bag);
     bag.card = -1;
     bag.first = -1;
     bag.st = 'idle';
