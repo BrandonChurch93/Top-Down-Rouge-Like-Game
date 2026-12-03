@@ -3,15 +3,42 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
-## Rev 9 in the making, Dec 3, 2026, 4:27 AM MT: the lords on CONTRACT 3 (LORD 009 1 and the wider move)
+## Rev 9, LORD 009 1, Dec 3, 2026, 5:05 AM MT: 4972807e, the lords on CONTRACT 3
 
-STATE: BUILT IN A SCRATCH, NOT ON THIS BRANCH YET. The scratch is trial/t24 2a4755c1 with 74798b59's lords
-laid over it; it is never pushed and never merged (a trial branch is for reading only). The work is kept as a
-patch of src/sim/boss/lords/ and tests/sim/boss/lords/ alone (seven rule files and tests touched, 1,348 patch
-lines) and goes on agent/lords after the lead's T26 LANDED mail, on the new main, with its whole run. Until
-then this branch's head stays 74798b59's code.
+ON THE BRANCH: main 4d7e88cd (T26 LANDED) merged at 08aa13e8, the work laid on it as 4972807e. It touches
+src/sim/boss/lords/ (baron, frame, pharaoh, seam, vane, warden) and tests/sim/boss/lords/ (clear.test.ts,
+clearing-field.ts, ride-suite.ts, way-out.test.ts, the new contract3.test.ts) and nothing else. It was built
+before the landing in a scratch over a trial branch and carried as a patch; no commit of a trial branch is in
+this branch's history.
 
-What it holds (each MEASURED in the scratch: tsc 0; tests/sim/boss/lords 33 files, 475 passed, 0 failed):
+MEASURED on 4972807e, a second tree of this clone, 4:51 to 5:01 AM MT:
+- `npm test` exit 0: plan-values --check equal, tsc 0, vitest 347 files passed, 0 failed; 4,688 tests passed,
+  0 failed, 91 skipped, 11 todo (main 4d7e88cd by the lead's trial: 346 files, 4,641 passed; the one file
+  more is contract3.test.ts).
+- `npm run build` exit 0: dist/ 703 files, 18,557,122 bytes.
+- tests/sim/boss/lords alone: 33 files, 475 passed, 0 failed.
+- with LORD 5-8 2 c4a73026 (L2, listed for t27) merged over it in a scratch, never pushed: the merge is clean
+  by git, tsc 0, tests/sim/boss/lords 34 files, 493 passed, 0 failed.
+
+CONTRACT 3, the row "J, boss, and the lords" (src/sim/contract/README.md, "What each owner fills"), the
+lords' side as it stands on this rev:
+- done: the fight's new fields `phase`, `phases`, `role`, `pose`, `ring.gate`; `bossBeat`; `lordPhase`;
+  `lordKilled` with `stats.lordKilled`; `ringFell`; `role` on the lords' `bossWarning` (and on `ringLocked`).
+- NOT DONE: `attackBeat`. The lords' marks are the contract's hazards (`frame.ts lay`, `attack` the card's
+  name), and the frame sends no beat of them yet; the sound's row waits on `body|attack|beat`
+  (src/sound/triggers.ts l.90). It is the next rev (LORD BEATS): 'tell' when a card's tell starts, 'strike' on
+  the tick its hazard goes live, 'recovery' when the recovery starts, one event a hazard.
+- not a lord's: `dread` on `bossWarning`, `bossEscaped`, `ringChanged`, the form `part` (MEASURED in the code of
+  lands 1 to 4: no line sets `ring.r`, lays a body of the form `part` or ends a fight without a kill; and
+  ENEMIES-lords.md holds no line with the word Dread: 0 matches).
+- `ringShown`, `ringShownOff`: not written for a lord, and that is the contract's own reading: a lord's ring
+  takes no slide (addendum 009, rule 1), it sits on the rider's point through the warning and locks there, so
+  the spot it would lock on never jumps and "Absent = the scene reads ring.x, y" (types.ts, B12) is exact.
+- the stages 'break' and 'dying': behind the switch, off (QUESTION below).
+- the four flips of CONTRACT 3B (AnyShape, PickupKind, a null weapon, EVENT_TYPES): no line of them is in a
+  file of mine (MEASURED: 0 matches of the three names under src/sim/boss/lords and tests/sim/boss/lords).
+
+What it holds:
 
 - LORD 009 1, the seam's casts dropped for the contract's own names: `FieldModule.clearSolids?` and
   `RiderModule.shoveWay?` are read as the contract types them, guarded; the tests' casts go with them. The
@@ -52,7 +79,7 @@ PICKS (2, both in src/sim/boss/lords/seam.ts and frame.ts):
 
 QUESTIONS, each with my pick:
 - B2, the stages 'break' and 'dying'. The frame can write them (a switch in seam.ts,
-  `LORD_WRITES_BREAK_AND_DYING_STAGES`), and it is OFF: MEASURED on trial/t24, every reader outside this
+  `LORD_WRITES_BREAK_AND_DYING_STAGES`), and it is OFF: MEASURED on trial/t24 and again on main 4d7e88cd, every reader outside this
   folder reads `stage === 'fight'` alone for "the fight is on" (src/ui/binders/boss_bar.ts l.24, src/ui/flow.ts
   l.27 and l.74, src/ui/edge-marker.ts l.19 and l.109, src/scenes/level/model.ts l.267, src/sim/field/index.ts
   l.597) and none reads 'break' or 'dying', so with it on the bar and the ring's mark would go for the break's
@@ -64,14 +91,15 @@ QUESTIONS, each with my pick:
   `lordView(...).shield` never differ. MY PICK: G reads that rule; no ask for CONTRACT 4.
 
 NOT DONE, each with why:
+- `attackBeat` for the lords' hazards (above): the next rev.
 - the march's moment `step` (sound rows D009, D026, D043, D061): the step length of ENEMIES-lords.md l.840
-  ("a step of about 1.2 L on a 3x body") is in no file of src/data (MEASURED: 0 matches). Asked of the data
-  agent at 4:20 AM MT, low.
+  ("a step of about 1.2 L on a 3x body") is in no file of src/data on main (MEASURED: 0 matches). It comes as
+  `lord_march_step_L` in DV18 (the data agent's mail, 4:28 AM MT).
 - the neutral entry marks as hazards with `effect: 'none'` (H6): they stay in the bag's `marks`.
-- a helper's hold by `Enemy.holdAttackUntil` (E7): no rule of src/sim/enemies/ reads it on trial/t24
+- a helper's hold by `Enemy.holdAttackUntil` (E7): no rule of src/sim/enemies/ reads it on main
   (MEASURED), so the hold stays `stunUntil`.
 - lanes as the contract's `box` shape (H1): they stay capsules.
-- the real field on trial/t24 has no `raise` (MEASURED: only the contract's stub has it), so on the real loop
+- the real field on main 4d7e88cd has no `raise` (MEASURED: only the contract's stub has it), so on the real loop
   V3's pikes stand for the picture and block nothing until the field has it; the frame's side is done and
   tested on the stub field and on a field with no `raise`.
 
@@ -82,16 +110,30 @@ state's record, `ringFell` left out; `ringFell` after `bossKilled`; the role off
 kept, `passUntilClear` off, its `until` a tick late, `lower` left out, the gate not sinking the pikes, the
 end's moment not said.
 
-ALSO MEASURED in the scratch (4:25 AM MT), the folders that read a fight: tests/sim/boss (the others'),
-tests/sound, tests/ui, tests/sim/contract: 72 files, 71 passed, 1 failed: tests/sim/boss/runner-la7.test.ts,
-an empty suite, the red the lead's mail of 4:17 AM MT names as t24's own (DV16's data), not of this work.
+ALSO MEASURED on main 4d7e88cd (5:00 AM MT), why three things stay where they are:
+- no rule of src/sim/rider/ reads `Hazard.effect` (0 matches), so a neutral entry mark laid as a hazard with
+  `effect: 'none'` would be read as a hazard that hurts; the marks stay in the bag's `marks`.
+- no rule of src/sim outside the contract and this folder reads `Enemy.holdAttackUntil` or `takenMult` (two
+  comment lines of src/sim/boss/warlord.ts are the only matches), so a helper's hold stays `stunUntil`.
+- the real field has no `raise` and no `lower` (0 matches under src/sim/field/; only the contract's stub has
+  them), so on the real loop V3's pikes are shown and block nothing until B's field has them.
+- the readers of `stage === 'fight'` are on the lines named in the QUESTION, unchanged from the trial tree.
+- CONTRACT 3A (6ac00561, in t27, not on main): LA2.10 to LA4.10 are still `level_length_s` long here; the
+  frame and the ride read `level.lengthS` by name and move with it. Sums of this report measured on those
+  levels may move when it lands; the sums of rule 8 (72, 73, 71, 65, 69, 72, 64, 75) were measured in the
+  scratch over trial/t24 and are not measured again on this main (the test of them is green here).
 
-MAILS: J (4:20 AM MT, low): the one line on `fight.role` for a lord (the lords write it themselves; J's
-index.ts writes nothing on a lord's row). Data agent (4:20 AM MT, low): the march's step length under a name.
-A (contract), 4:13 AM MT, FYI read: CONTRACT 3A makes LA2.10 to LA8.10 `lord_level_length_s` long; the frame
-divides the wave clock by `level.lengthS` for the health's growth (frame.ts) and the ride's cap is twice
-`level.lengthS`: both read the level, no number typed, so they move with it; the sums of this report measured
-on LA2.10 to LA8.10 may move at t26.
+MAILS: J (4:20 AM MT, low): the one line on `fight.role` for a lord: the lords write it themselves, in
+`seam.ts shows` (called at `lordWarning` and at the end of the module's three steps for a lord), and on their
+own `bossWarning` and `ringLocked`; J's index.ts writes nothing on a lord's row. No answer came; J POSE (R19)
+is not on main yet, so the agreement stands as mailed, not as read in J's code. Data agent (4:20 AM MT, low):
+the march's step length under a name; answered 4:28 AM MT: `lord_march_step_L` in DV18. L2 (4:30 AM MT, low):
+the frame's new names (`moment`, `told`, `standProp`, `sinkProps`, `LordProp.sinks`) and what the frame
+writes itself.
+
+NEXT: LORD BEATS (`attackBeat`, above), then LORD DATA, after t27: the lords' words read by `views.lordFightOfLand` (DV16, on main) and DV17's
+names in place of this folder's own reading of the section; the march's `step` on DV18; B INSIDE's rerun of
+over-ride.test.ts when 178c0b73 is on main.
 
 ## Rev 8 SHIELD, Dec 3, 2026: 74798b59, a card's own shield outside a break (L2's ask for F3's wait)
 
