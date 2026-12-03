@@ -485,6 +485,56 @@ describe('npm run gate, PLAY read from the record of the nine pairs', () => {
     });
   });
 
+  describe('a record played on another machine, handed over by --play-record', () => {
+    const none = (_: string) => false;
+    it('does not look for the stills\' files, and says where they are kept', () => {
+      // On this machine not one still is there: the clone's own record fails on it, the handed one does not.
+      expect(gate.readPlay({ ...good(), exists: none }).state).toBe('FAIL');
+      const read = gate.readPlay({ ...good(), exists: none, elsewhere: true });
+      expect(read.state).toBe('PASS');
+      expect(read.text).toContain(`${expected.length} of ${expected.length} pairs passed`);
+      expect(read.text).toContain('the stills are kept where it was played and not looked for here');
+      expect(gate.readPlay({ ...good(), elsewhere: false }).text).not.toContain('not looked for here');
+    });
+    it('still asks the same site: a record of another build is not green, with both sums', () => {
+      const m = { ...good(), exists: none, elsewhere: true };
+      m.record!.dist.sha256 = H2;
+      const read = gate.readPlay(m);
+      expect(read.state).toBe('NOT GREEN');
+      expect(read.text).toContain(H1);
+      expect(read.text).toContain(H2);
+      expect(gate.readPlay({ ...good(), elsewhere: true, fresh: null }).state).toBe('NOT GREEN');
+      expect(gate.readPlay({ ...good(), elsewhere: true, record: null }).state).toBe('NOT GREEN');
+    });
+    it('still fails a pair that did not pass, whose replay is not equal, or that names no still', () => {
+      const failed = { ...good(), exists: none, elsewhere: true };
+      failed.record!.pairs[0].pass = false;
+      expect(gate.readPlay(failed).state).toBe('FAIL');
+      const unequal = { ...good(), exists: none, elsewhere: true };
+      unequal.record!.pairs[1].routes[0].equal = false;
+      expect(gate.readPlay(unequal).state).toBe('FAIL');
+      const noStill = { ...good(), exists: none, elsewhere: true };
+      noStill.record!.pairs[2].routes[0].stills = [];
+      expect(gate.readPlay(noStill).text).toContain('kept no still');
+      const missing = { ...good(), exists: none, elsewhere: true };
+      missing.record!.pairs.pop();
+      expect(gate.readPlay(missing).state).toBe('FAIL');
+    });
+    it('says a record of another phase\'s gate of the play proof, and reads this phase\'s count from it', () => {
+      const m = { ...good(), exists: none, elsewhere: true, phase: '2', neverFails: true };
+      m.record!.phase = '1';
+      for (const p of m.record!.pairs) p.routes[0].answers = { never: 0 };
+      const read = gate.readPlay(m);
+      expect(read.state).toBe('PASS');
+      expect(read.text).toContain('the play proof\'s record of the gate of phase 1, read here for phase 2');
+      m.record!.pairs[0].routes[0].answers = { never: 2 };
+      expect(gate.readPlay(m).state).toBe('FAIL');
+      const same = { ...good(), phase: '2' };
+      same.record!.phase = '2';
+      expect(gate.readPlay(same).text).not.toContain('read here for phase');
+    });
+  });
+
   it('finds the folder a list of stills lies in', () => {
     expect(gate.commonFolder(['a/b/c.png', 'a/b/d/e.png', 'a/b/f.png'])).toBe('a/b/');
     expect(gate.commonFolder(['a/b/c.png'])).toBe('a/b/');

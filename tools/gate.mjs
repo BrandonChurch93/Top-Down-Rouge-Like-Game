@@ -17,6 +17,9 @@
 //               (JUDGED). What each reads, and from whom, is tools/GATE-2.md; the readers are tools/lib/gate2.mjs.
 //               A line whose proof does not exist yet reads NOT BUILT: red, never skipped.
 //   --frames 120   the frames looked at in each window for M6      --gpu      --no-remote
+//   --play-record FILE   PLAY reads this record of the play proof in place of the clone's own: a record played
+//               on another machine, handed over as a file. Its dist sum must equal the fresh build's; its
+//               stills are said as kept where it was played and are not looked for here.
 //
 // A line reads PASS, FAIL, NOT CHECKED (M1: this clone could not check the approved pictures), NOT GREEN
 // (nothing is proven yet: no committed replay, no record of this build), and in phase 2 also NOT BUILT (the
@@ -429,9 +432,17 @@ export function neverOf(route) {
  * missing answers as not measured, not as 0"): with `neverFails` a route whose count is above 0 reads FAIL,
  * and a route whose count is not measured reads NOT GREEN with the command (nothing is proven of it);
  * without `neverFails` both are said in the line and fail nothing.
+ * PICK (the lead's mail of Dec 3, 2026, 9:41 AM MT: "--play-record <file>; the record's dist sum must equal
+ * your fresh build's; the stills are said as kept where it was played ... and not looked for on yours"): with
+ * `elsewhere` the record was played on another machine: its dist sum is held against the fresh build's as
+ * ever, a pair that names no still still fails, and the stills' files are not looked for here, which the
+ * line says. `phase`, when the record names another phase's gate of the play proof than this gate's, is said
+ * in the line and fails nothing: the pairs are the same play in both (tools/playproof.mjs, `--gate`), and
+ * what this phase asks more, the answers never given, is read from the record all the same.
  * @param {{
  *   record: any, path: string, fresh: { files: number, bytes: number, sha256: string } | null, freshNote?: string,
  *   expected: string[], exists: (path: string) => boolean, command: string, head?: string, neverFails?: boolean,
+ *   elsewhere?: boolean, phase?: string,
  * }} m
  */
 export function readPlay(m) {
@@ -463,7 +474,7 @@ export function readPlay(m) {
     if (!p) { faults.push(`the pair ${name} is not in the record`); continue; }
     const routes = Array.isArray(p.routes) ? p.routes : [];
     const kept = routes.flatMap((r) => (Array.isArray(r.stills) ? r.stills : [])).map(stillPath);
-    const gone = kept.filter((s) => s === null || !m.exists(s));
+    const gone = kept.filter((s) => s === null || (!m.elsewhere && !m.exists(s)));
     const unequal = routes.filter((r) => r.equal !== true).map((r) => r.route ?? 'a route with no name');
     const before = faults.length;
     if (p.pass !== true) faults.push(`the pair ${name} did not pass`);
@@ -486,10 +497,10 @@ export function readPlay(m) {
     stills.push(...kept.filter((s) => s !== null));
   }
   const extra = [...byName.keys()].filter((n) => !m.expected.includes(n));
-  const of = `the record ${m.path} is of this build (commit ${m.record.commit ?? 'not said'}${m.head && m.record.commit && !String(m.head).startsWith(String(m.record.commit)) && !String(m.record.commit).startsWith(String(m.head)) ? `, not this commit ${m.head}, with an equal site` : ''}${m.record.dirty ? ', made with uncommitted paths in the working tree' : ''}): ${sum}`;
+  const of = `the record ${m.path} is of this build (commit ${m.record.commit ?? 'not said'}${m.head && m.record.commit && !String(m.head).startsWith(String(m.record.commit)) && !String(m.record.commit).startsWith(String(m.head)) ? `, not this commit ${m.head}, with an equal site` : ''}${m.record.dirty ? ', made with uncommitted paths in the working tree' : ''}${m.phase !== undefined && m.record.phase !== undefined && String(m.record.phase) !== String(m.phase) ? `; it is the play proof's record of the gate of phase ${m.record.phase}, read here for phase ${m.phase}: the same pairs by the same play` : ''}): ${sum}`;
   const text = `${of}; ${passed.length} of ${m.expected.length} pairs passed from Main to the results with the headless replay equal and a still kept` +
     `${passed.length ? `: ${passed.join('; ')}` : ''}` +
-    `; the stills: ${stills.length ? `${stills.length} under ${commonFolder(stills)}` : 'none'}` +
+    `; the stills: ${stills.length ? `${stills.length} under ${commonFolder(stills)}${m.elsewhere ? ' of the machine that played it (the record was handed to this gate by --play-record: the stills are kept where it was played and not looked for here)' : ''}` : 'none'}` +
     `; the page's answers of an open reward that the rider never gave (answers.never): ` +
     `${never.measured === 0 ? 'not measured (no route of the record holds the count)' : never.total === 0 ? `0 on ${never.measured} route${never.measured === 1 ? '' : 's'}` : `${never.total} on ${never.measured} route${never.measured === 1 ? '' : 's'}: ${list(never.above, 9)}`}` +
     `${never.measured && never.unmeasured.length ? `; not measured on ${never.unmeasured.length}: ${list(never.unmeasured, 9)}` : ''}` +
@@ -668,6 +679,26 @@ if (riding) {
     say('M4', read.state, read.text);
   }
 
+  // ---- The ride of every level (phase 2) is ridden here, before the lines that read its record (M5, M6, M10); its own line stands with the blockout proof.
+  // PICK (bots/run.mjs, l.104 to l.121: `npm run bots -- --check` rides the levels itself, first, when the
+  // record of the ride is not of this tree's src/; no file orders the gate's commands): the ride stands before
+  // M5, so that M5's command finds the record of this tree and the levels are ridden once in a gate, not
+  // twice. No line reads another thing for it. Easy to undo: this block stood after M5.
+  if (two) {
+    const R = PHASE2.ride;
+    const c = levelsCommand({ scripts, own: existsSync(at(R.own)) });
+    const built = c !== null;
+    let command = null;
+    if (c) {
+      for (const f of [R.record, R.out]) rmSync(at(f), { force: true });
+      const r = runWords(c.shown, c.argv);
+      command = { shown: c.shown, code: r.code };
+    }
+    const rec = built ? readRecord(R.record) : null;
+    p2.ride = { built, command, record: rec };
+    if (rec && !rec.fault) p2.seen.push(...capsSeen(rec, R.record));
+  }
+
   // ---- M5: the riders rode what the phase names to an end, the table equals the committed one, each replay plays again.
   {
     const c = commandFor(scripts, 'bots', RULED.bots, ['--check']);
@@ -710,21 +741,6 @@ if (riding) {
     say('M5', read.state, read.text);
   }
 
-  // ---- The ride of every level (phase 2) is ridden here, before the lines that read its record (M6, M10); its own line stands with the blockout proof.
-  if (two) {
-    const R = PHASE2.ride;
-    const c = levelsCommand({ scripts, own: existsSync(at(R.own)) });
-    const built = c !== null;
-    let command = null;
-    if (c) {
-      for (const f of [R.record, R.out]) rmSync(at(f), { force: true });
-      const r = runWords(c.shown, c.argv);
-      command = { shown: c.shown, code: r.code };
-    }
-    const rec = built ? readRecord(R.record) : null;
-    p2.ride = { built, command, record: rec };
-    if (rec && !rec.fault) p2.seen.push(...capsSeen(rec, R.record));
-  }
 }
 
 // ---- M6: the caps by device hold in the densest scene (here: the test scene).
@@ -946,13 +962,16 @@ if (two) {
     // capture's ruling 3 on the calls never answered): the pairs of phase 2 are the play proof's `--gate 2`,
     // with a call never answered failing the line; while the play proof knows no gate of phase 2 the line
     // reads NOT BUILT.
-    const path = playRecord(phase);
+    const handed = typeof a['play-record'] === 'string' ? a['play-record'] : null;
+    const path = handed ?? playRecord(phase);
     const command = playCommand(phase);
-    if (!PLAY_PHASES.includes(phase)) {
+    if (a['play-record'] === true) {
+      say('PLAY', 'FAIL', '--play-record names no file: it takes the path of a record of the play proof');
+    } else if (!PLAY_PHASES.includes(phase)) {
       say('PLAY', 'NOT BUILT', `not built: the play proof makes no record of phase ${phase} yet (${command}, which writes ${path}; its phases today: ${PLAY_PHASES.join(', ')}). Owner: the capture (I)`);
     } else {
       const rec = readRecord(path);
-      const read = readPlay({ record: rec, path, fresh, freshNote, expected: expectedPairs(), exists, command, neverFails: neverFailsIn(phase), head });
+      const read = readPlay({ record: rec, path, fresh, freshNote, expected: expectedPairs(), exists, command, neverFails: neverFailsIn(phase), head, elsewhere: handed !== null, phase });
       log.push(`===== PLAY, ${mt()}`, JSON.stringify({ fresh: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256, lines: fresh.lines }, record: rec }, null, 2));
       say('PLAY', read.state, read.text);
     }

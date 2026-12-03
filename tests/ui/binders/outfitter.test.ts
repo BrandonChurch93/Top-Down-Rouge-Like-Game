@@ -2,7 +2,7 @@
 // its plinth and EQUIP or why there is none. Every expectation is read from the data or from the layouts as carried.
 import { describe, expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
-import { EQUIP, LOOK_TABS, bind, formOf, idOn, isLocked, isPicked, lineOn, lookControl, looksOf, momentOf, momentsOf, newSaveView, pickedOf, screens, show, stateOf, tilesOf, wornOf } from '../../../src/ui/binders/outfitter';
+import { EQUIP, LOOK_TABS, LORD_BUILT, bind, formOf, idOn, isLocked, isPicked, lineOn, lookControl, looksOf, momentOf, momentsOf, newSaveView, pickedOf, screens, show, stateOf, tilesOf, wornOf } from '../../../src/ui/binders/outfitter';
 import type { LookState, OutfitView } from '../../../src/ui/binders/outfitter';
 import { FOUND_TAB, ITEMS, LORD_TAB, deedTarget, tabControl, tabOn } from '../../../src/ui/binders/store';
 import { NO_VALUE, count, each, find, kids, named } from '../../../src/ui/bind';
@@ -11,7 +11,7 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { STANDS, TURNED, turnStepDeg } from '../../../src/ui/binders/g2/turn';
-import { FAMILIES, TEXT_SIZES, carried, plain, said, sayings, uncontrolled } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, laid, plain, said, sayings, uncontrolled } from './g2-kit';
 import * as road from '../../../src/ui/binders/outfitter';
 import { TABS, kindOf } from '../../../src/ui/binders/store';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
@@ -176,6 +176,47 @@ describe('the binder of the Outfitter', () => {
         }
         expect([...foots, ...(equip === undefined ? [] : [said(equip)])].some((t) => t.includes('{')), at).toBe(false);
       }
+    }
+  });
+
+  it('a look under a lord not beaten: in every window a moment says the lord and the place, the build\'s own (not approved) where the list lays none', () => {
+    const LAID = laid('outfitter').filter((f) => f.moment === LORD_BUILT);
+    const lords = LOOK_TABS.flatMap(looksOf).filter((i) => i.lock.kind === 'lord');
+    expect(lords.length).toBeGreaterThan([].length);
+    const [first, built, last] = momentsOf(viewOf(lords[0]!.id, 'lord')) as [string, string, string];
+    expect(built).toBe(LORD_BUILT);
+    // The build lays the windows the list does not, and no other; each in every text size.
+    for (const family of FAMILIES) {
+      const listed = filesOf(first).some((f) => f.family === family);
+      expect(LAID.some((f) => f.family === family), family).toBe(!listed);
+      if (!listed) for (const size of TEXT_SIZES) expect(LAID.some((f) => f.family === family && f.size === size), `${family} ${size}`).toBe(true);
+    }
+    for (const { name, family, file } of LAID) {
+      // The file is the binder's showing of the account read off it.
+      const view = viewOn(file.elements);
+      expect(formOf(view), name).toBe('lord');
+      const out = shown(file, view);
+      expect(sayings(uncontrolled(out)), name).toEqual(sayings(file.elements));
+      expect([...each(out)].map((el) => el.box), name).toEqual([...each(file.elements)].map((el) => el.box));
+      for (const tile of tilesOf(out)) expect(tile.control, name).toBe(lookControl(idOn(tile)!));
+      expect(unanswered(pressable(file, out), (id) => road.press(view, id), DEAD), name).toEqual([]);
+      // The moment: the build's where the window holds it; without it (the carry not made) the one line of the list's.
+      const held = [...MOMENTS.filter((m) => m !== built && filesOf(m).some((f) => f.family === family)), built];
+      expect(held, name).not.toContain(first);
+      expect(momentOf(view, held), name).toBe(built);
+      expect(momentOf(view, held.filter((m) => m !== built)), name).toBe(last);
+      expect(momentOf(view), name).toBe(first);
+      // Every look under a lord: who is to be beaten, and where.
+      for (const item of lords) {
+        if (item.lock.kind !== 'lord') continue;
+        const foots = footOn(shown(file, viewOf(item.id, 'lord')));
+        expect(foots, `${item.id} on ${name}`).toEqual([words('menu.store.lock_lord', { lord: item.lock.land.lord!.name }), words('menu.map.lock_place', { land: item.lock.land.name })]);
+      }
+    }
+    // Where the list lays its own moment, that one is taken whatever else the window holds.
+    for (const { name, family, file } of filesOf(first)) {
+      const held = [...MOMENTS.filter((m) => filesOf(m).some((f) => f.family === family)), built];
+      expect(momentOf(viewOn(file.elements), held), name).toBe(first);
     }
   });
 

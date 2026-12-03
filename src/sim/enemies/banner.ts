@@ -4,7 +4,7 @@
 // behind Host.link; the hand rules who is linked, when and for how long.
 // NOT BUILT: "seeks the middle of the nearest group of eligible regulars within 3.50 L" and "the rider's
 // 1.25 L circle" (l.410: the data holds neither measure; the module's pursuit at the body's own gait is
-// "follows the rider at Slow"); the octagon of a formation skin and the refresh's pulse (l.413, l.426:
+// "follows the rider at Slow"); the octagon of a formation skin and the refresh's pulse (l.415, l.428:
 // pictures with no rule in them).
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State } from '../contract/index';
@@ -17,8 +17,8 @@ const RALLY = 'Rally, War Banner';
 const MARCH = 'Marching Rally, elite War Banner';
 
 /**
- * The behaviours a rally never links (l.412: "other Banners, Sappers, Plunderers, air or underground units").
- * PICK (ENEMIES-behaviours.md l.412, "air or underground units": the state holds no word for either): the
+ * The behaviours a rally never links (l.414: "other Banners, Sappers, Plunderers, air or underground units").
+ * PICK (ENEMIES-behaviours.md l.414, "air or underground units": the state holds no word for either): the
  * bodies of the behaviours Flier and Burrower, whatever they do at the snapshot.
  */
 const NEVER = [ROLE, 'Sapper', 'Plunderer', 'Flier', 'Burrower'] as const;
@@ -37,14 +37,14 @@ function playOf(e: Enemy): Play {
 
 const headingOf = (e: Enemy): string => (tierOf(e) === 'elite' ? MARCH : RALLY);
 
-/** The Banner a body is linked to; -1 when it has no link ("One link per ally, no stacking", l.412). */
+/** The Banner a body is linked to; -1 when it has no link ("One link per ally, no stacking", l.414). */
 export function linkedTo(state: State, o: Enemy): number {
   const link = o.ai['rally'] as Link | undefined;
   return link && state.clock.tick < link.until ? link.by : -1;
 }
 
 /**
- * A body a rally may link (l.412): a living regular on the ground that has no link. "No bosses, lords,
+ * A body a rally may link (l.414): a living regular on the ground that has no link. "No bosses, lords,
  * elites, other Banners, Sappers, Plunderers, air or underground units, pets or children."
  */
 export function eligible(state: State, o: Enemy): boolean {
@@ -67,7 +67,7 @@ export function rallyTargets(state: State, ctx: Ctx, e: Enemy): Enemy[] {
 }
 
 /**
- * True when a Banner may start its cast under the cap (l.412: "one active cast, two from LA7 only if the
+ * True when a Banner may start its cast under the cap (l.414: "one active cast, two from LA7 only if the
  * coverage does not overlap"): the coverage of a cast is its aura's disk.
  */
 export function underCap(state: State, e: Enemy): boolean {
@@ -84,7 +84,7 @@ function linkedBy(state: State, e: Enemy): Enemy[] {
   return state.enemies.filter((o) => !o.gone && linkedTo(state, o) === e.id);
 }
 
-/** The refresh of a Marching Rally (l.426): the boost of each live link is one again; no new link. */
+/** The refresh of a Marching Rally (l.428): the boost of each live link is one again; no new link. */
 function refresh(state: State, e: Enemy, host: Host): void {
   const play = playOf(e);
   if (play.refreshAt < 0 || state.clock.tick < play.refreshAt) return;
@@ -116,7 +116,7 @@ export const banner: Hand = {
     if (k.st === 'tell') {
       e.vel = { x: 0, y: 0 };
       if (!over(state, e)) return 'busy';
-      // S1 (l.415, l.426): the snapshot of the targets inside the aura, and their links.
+      // S1 (l.417, l.428): the snapshot of the targets inside the aura, and their links.
       enter(state, ctx, e, 'strike', num(heading, 'strike_s'));
       k.hz = -1;
       const targets = rallyTargets(state, ctx, e);
@@ -134,19 +134,19 @@ export const banner: Hand = {
     }
     if (k.st === 'recover') {
       if (!over(state, e)) return 'busy';
-      // PICK (ENEMIES-behaviours.md l.412 gives Rally's `cooldown_s` no start; l.423 gives the elite's
+      // PICK (ENEMIES-behaviours.md l.414 gives Rally's `cooldown_s` no start; l.425 gives the elite's
       // "after recovery"): both run from the recovery's end.
       k.cds[0] = tick + ctx.ticks(num(heading, 'cooldown_s'));
       k.st = 'move';
       return 'free';
     }
-    // "An eligible unbuffed ally is inside radius" (l.412, l.423).
+    // "An eligible unbuffed ally is inside radius" (l.414, l.425).
     if (tick < (k.cds[0] ?? 0) || rallyTargets(state, ctx, e).length === 0 || !underCap(state, e) || !host.mayStart(e)) return 'free';
     // The land's place, asked last: "Non-damaging buffs count while announced" (l.38).
     if (!takePlace(host, e)) return 'free';
     e.vel = { x: 0, y: 0 };
     enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
-    // "No danger mark" (l.413): the broken outline of the aura at the bearer's feet, which hurts nothing.
+    // "No danger mark" (l.415): the broken outline of the aura at the bearer's feet, which hurts nothing.
     k.hz = addHazard(state, {
       ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: NEUTRAL_CLASS, phase: 'tell',
       shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: num(heading, 'range_L') }, liveAt: k.until, endAt: k.until, once: true, raw: 0,
@@ -156,7 +156,7 @@ export const banner: Hand = {
     return 'busy';
   },
 
-  /** "A Banner death snaps every link before its fall" (l.416); "killing the Banner removes the remaining links and cancels its refresh" (l.427). */
+  /** "A Banner death snaps every link before its fall" (l.418); "killing the Banner removes the remaining links and cancels its refresh" (l.429). */
   died(_state: State, _ctx: Ctx, e: Enemy, host: Host): void {
     // The marks of its links on the bodies fall in `leave`, which every death comes to.
     host.unlink(e);

@@ -1,0 +1,227 @@
+// KIT 6 rev 4: the shape of a bar track's well as a picture (`well_mask`), the knob taken for the painter
+// (`knob.round`), and a row by code that the record calls a proposal.
+//
+// The masks are made by assets-src/ui-kit/wells/make.py with the record's own measure; this file holds what the
+// register and the shipped files say of them, read from the files themselves. No number of a well is typed here.
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import { BUILT, BUILT_LIST, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '../../../pipeline/art/ui_kit.mjs';
+
+type KitRow = { kind?: string; caps?: [number, number]; well?: number[]; original?: string; sha256?: string; turned?: boolean; size?: [number, number]; proposal?: string; status?: string };
+type Part = { file: string; size: [number, number]; kind: string; caps?: [number, number]; turned?: boolean; well?: number[]; well_record?: number[]; well_mask?: string; from: string; asked_by?: string[]; built_into?: string[] };
+type Well = { file: string; sha256: string; size: [number, number]; of: string; of_sha256: string; record_well: number[]; well: number[]; turned?: boolean; dropped_px: number };
+
+const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
+const made = build(ROOT);
+const register = made.register as { parts: Record<string, Part>; by_code: Record<string, Record<string, unknown>>; lacking: { name: string }[] };
+const parts = register.parts;
+const byCode = register.by_code;
+const files = made.files as Map<string, Uint8Array>;
+const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
+const index = JSON.parse(readFileSync(join(ROOT, SRC, WELLS), 'utf8')) as { measure: { file: string; blob: string; lines: [number, number]; sha256: string; method: string; lift: number }; rows: Record<string, Well> };
+const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; sha256: string }[]; frames: Record<string, { sheet: number; w?: number; h?: number; from?: string[] }>; originals: Record<string, string> };
+
+/** The tracks: the rows of the record that have two ends, a run and a well, and a picture. Read from kit.json, not from the index. */
+const tracks = Object.entries(kit).filter(([, r]) => r.kind === 'plate' && Array.isArray(r.caps) && Array.isArray(r.well) && typeof r.original === 'string').map(([name]) => name).sort();
+
+/** The mask of a track, decoded: where it is whole, and its bounds as px in from the left, the top, the right and the bottom of the file. */
+function maskOf(name: string) {
+  const img = decodePng(Buffer.from(files.get(WELL_FILE(name))!), WELL_FILE(name));
+  const { width, height, data } = img;
+  const whole = (x: number, y: number) => data[(y * width + x) * 4 + 3] === 255;
+  let x0 = width, y0 = height, x1 = -1, y1 = -1, count = 0;
+  for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) if (whole(x, y)) { count++; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  return { width, height, data, whole, count, inset: [x0, y0, width - 1 - x1, height - 1 - y1] };
+}
+
+/**
+ * A row's well, said of the file as it lies. The record reads a `turned` picture lying down, the file's top at
+ * its left (research/round7/compose/compose.py, `image`: "an upright strip (the scroll bar) is read lying down:
+ * its top is its left end"): so the well's left is the file's top, its top the file's right, its right the
+ * file's bottom and its bottom the file's left.
+ */
+const onFile = (well: number[], turned: boolean) => (turned ? [well[3], well[0], well[1], well[2]] : well);
+
+describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', () => {
+  it('makes a mask for every track of the record that has two ends, a run and a well, and for nothing else', () => {
+    expect(tracks.length).toBeGreaterThan(0);
+    expect(Object.keys(index.rows).sort()).toEqual(tracks);
+    // The three the screens' painter asked by name are among them.
+    for (const name of ['bar.xp.track', 'bar.health.track', 'bar.boss.track']) expect(tracks, name).toContain(name);
+  });
+
+  it('names the mask on the track\'s row, ships it beside the track, and holds it to the index and to the track\'s own picture', () => {
+    for (const name of tracks) {
+      const row = parts[name]!;
+      const w = index.rows[name]!;
+      expect(row, name).toBeDefined();
+      expect(row.well_mask, name).toBe(WELL_FILE(name));
+      expect(row.well_mask, name).toBe(`kit/${name}.well.png`);
+      const bytes = files.get(row.well_mask!)!;
+      expect(bytes, name).toBeDefined();
+      expect(sha(bytes), name).toBe(w.sha256);
+      expect(Buffer.from(bytes).equals(readFileSync(join(ROOT, SRC, w.file))), name).toBe(true);
+      // Read on the picture the row ships: the same file, by its sha256.
+      expect(`${SRC}/${w.of}`, name).toBe(row.from);
+      expect(w.of_sha256, name).toBe(kit[name]!.sha256);
+      expect(w.of_sha256, name).toBe(sha(readFileSync(join(ROOT, row.from))));
+    }
+    // A row with no mask says nothing of one.
+    for (const [name, row] of Object.entries(parts)) if (!tracks.includes(name)) expect(row.well_mask, name).toBeUndefined();
+  });
+
+  it('gives the mask the track picture\'s own size, white and whole where the well is and clear everywhere else', () => {
+    for (const name of tracks) {
+      const row = parts[name]!;
+      const m = maskOf(name);
+      expect([m.width, m.height], name).toEqual(row.size);
+      let odd = 0;
+      for (let i = 0; i < m.data.length; i += 4) {
+        const a = m.data[i + 3];
+        if (a !== 0 && a !== 255) odd++;
+        if (m.data[i] !== 255 || m.data[i + 1] !== 255 || m.data[i + 2] !== 255) odd++;
+      }
+      expect(odd, name).toBe(0);
+      expect(m.count, name).toBeGreaterThan(0);
+      // A rim stands all round it: no pixel of the well on an edge of the picture.
+      for (const v of m.inset) expect(v, name).toBeGreaterThan(0);
+    }
+  });
+
+  it('gives the row the mask\'s own bounds as `well`; where they are not the record\'s, the record\'s stay beside them and the mask lies inside them', () => {
+    let moved = 0;
+    for (const name of tracks) {
+      const row = parts[name]!;
+      const m = maskOf(name);
+      expect(m.inset, name).toEqual(onFile(row.well!, row.turned === true));
+      expect(row.well, name).toEqual(index.rows[name]!.well);
+      expect(index.rows[name]!.record_well, name).toEqual(kit[name]!.well);
+      if (row.well_record === undefined) { expect(row.well, name).toEqual(kit[name]!.well); expect(index.rows[name]!.dropped_px, name).toBe(0); continue; }
+      moved++;
+      expect(row.well_record, name).toEqual(kit[name]!.well);
+      expect(row.well, name).not.toEqual(row.well_record);
+      for (let i = 0; i < 4; i++) expect(row.well![i]!, `${name} side ${i}`).toBeGreaterThanOrEqual(row.well_record[i]!);
+      expect(index.rows[name]!.dropped_px, name).toBeGreaterThan(0);
+    }
+    // The finding of the screens' painter (G3, Dec 3, 2026, 11:14 AM MT): the record's well of bar.xp.track
+    // reaches left over the stud of its tip. That one is moved; where the floor begins at the middle row is
+    // read from the mask here, and the well's left bound lies no more than the run of the point before it.
+    expect(parts['bar.xp.track']!.well_record, 'bar.xp.track').toBeDefined();
+    expect(moved).toBeGreaterThan(0);
+    const xp = maskOf('bar.xp.track');
+    const mid = Math.floor(xp.height / 2);
+    let first = 0;
+    while (!xp.whole(first, mid)) first++;
+    expect(first - parts['bar.xp.track']!.well![0]!).toBeGreaterThanOrEqual(0);
+    expect(first - parts['bar.xp.track']!.well![0]!).toBeLessThan(first - parts['bar.xp.track']!.well_record![0]!);
+  });
+
+  it('keeps the well in one piece, reached from the middle of the picture: no island lies on the rim', () => {
+    for (const name of tracks) {
+      const m = maskOf(name);
+      const seen = new Uint8Array(m.width * m.height);
+      const sx = Math.floor(m.width / 2), sy = Math.floor(m.height / 2);
+      expect(m.whole(sx, sy), name).toBe(true);
+      const stack = [sy * m.width + sx];
+      seen[stack[0]!] = 1;
+      let reached = 0;
+      while (stack.length) {
+        const at = stack.pop()!;
+        reached++;
+        const x = at % m.width, y = (at - x) / m.width;
+        for (const [nx, ny] of [[x - 1, y], [x + 1, y], [x, y - 1], [x, y + 1]] as const) {
+          if (nx < 0 || ny < 0 || nx >= m.width || ny >= m.height) continue;
+          const n = ny * m.width + nx;
+          if (seen[n] || !m.whole(nx, ny)) continue;
+          seen[n] = 1;
+          stack.push(n);
+        }
+      }
+      expect(reached, name).toBe(m.count);
+    }
+  });
+
+  it('holds the run between the two ends even: every line across the run is the same, so a run laid longer shows no step', () => {
+    for (const name of tracks) {
+      const row = parts[name]!;
+      const m = maskOf(name);
+      const [a, b] = row.caps!;
+      const turned = row.turned === true;
+      const along = turned ? m.height : m.width, across = turned ? m.width : m.height;
+      const at = (i: number, j: number) => (turned ? m.whole(j, i) : m.whole(i, j));
+      expect(along - a - b, name).toBeGreaterThan(0);
+      let uneven = 0;
+      for (let i = a; i < along - b; i++) for (let j = 0; j < across; j++) if (at(i, j) !== at(a, j)) uneven++;
+      expect(uneven, name).toBe(0);
+    }
+  });
+
+  it('traces every shipped mask in the row npm run marks reads to its track\'s picture, an original of the pack', () => {
+    for (const name of tracks) {
+      const frame = pack.frames[`${name}.well/whole`]!;
+      expect(frame, name).toBeDefined();
+      expect(pack.sheets[frame.sheet]!.file, name).toBe(WELL_FILE(name));
+      expect(pack.sheets[frame.sheet]!.sha256, name).toBe(index.rows[name]!.sha256);
+      expect([frame.w, frame.h], name).toEqual(parts[name]!.size);
+      expect(frame.from, name).toEqual([parts[name]!.from]);
+      expect(pack.originals[parts[name]!.from], name).toBe(kit[name]!.sha256);
+    }
+  });
+
+  it('names the measure the masks were read by: the record\'s own method, by its blob and its lines, with the record\'s lift', () => {
+    expect(index.measure.file).toBe('research/round7/compose/compose.py');
+    expect(index.measure.method).toBe('well');
+    expect(index.measure.blob).toMatch(/^[0-9a-f]{40}$/);
+    expect(index.measure.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(index.measure.lines[1]).toBeGreaterThan(index.measure.lines[0]);
+    expect(index.measure.lift).toBeGreaterThan(0);
+    // The maker types none of the measure's numbers: it holds no line that sets the lift, and it runs the method's text.
+    const maker = readFileSync(join(ROOT, SRC, 'wells/make.py'), 'utf8');
+    expect(maker).not.toMatch(/^\s*(WELL_)?LIFT\s*=\s*\d/m);
+    expect(maker).toContain("exec('class Tool:\\n' + text, scope)");
+  });
+});
+
+describe('the knob, taken for the painter (KIT 6 rev 4)', () => {
+  it('lays every name the plan\'s part list builds a thing from, with the things read from the list', () => {
+    expect(BUILT).toContain('knob.round');
+    const list = JSON.parse(readFileSync(join(ROOT, BUILT_LIST), 'utf8')).built_from_parts as { built_from: string; thing: string }[];
+    const asks = asksOf(ROOT);
+    for (const name of BUILT) {
+      const into = list.filter((b) => b.built_from.includes(`\`${name}\``)).map((b) => b.thing).sort();
+      expect(into.length, name).toBeGreaterThan(0);
+      const row = parts[name]!;
+      expect(row, name).toBeDefined();
+      expect(row.built_into, name).toEqual(into);
+      expect(row.asked_by, name).toEqual(asks.get(name)!.screens);
+      expect(register.lacking.filter((l) => l.name === name), name).toEqual([]);
+      // A byte copy of the kit's own file.
+      expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
+      expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
+    }
+    // No other row says it is built into a thing.
+    for (const [name, row] of Object.entries(parts)) if (!BUILT.includes(name)) expect(row.built_into, name).toBeUndefined();
+  });
+});
+
+describe('a row by code the record calls a proposal (the lead\'s pick of Dec 3, 2026, 11:14 AM MT)', () => {
+  it('carries the record\'s own words and the record\'s own word of how far it is judged; the gold fill is one', () => {
+    const gold = byCode['bar.fill.gold']!;
+    expect(gold, 'bar.fill.gold').toBeDefined();
+    expect(String(gold.proposal)).toContain('PROPOSAL');
+    for (const [name, row] of Object.entries(byCode)) {
+      const record = kit[name]!;
+      if (typeof record.proposal === 'string') {
+        expect(record.proposal, name).toContain('PROPOSAL');
+        expect(row.proposal, name).toBe(record.proposal);
+        expect(row.status, name).toBe(record.status);
+        expect(row.status, name).not.toBe('approved');
+      } else expect(row.proposal, name).toBeUndefined();
+    }
+    // The colours are the record's, as they stand.
+    for (const k of ['top', 'bottom', 'gloss'] as const) expect(gold[k], k).toBe((kit['bar.fill.gold'] as Record<string, unknown>)[k]);
+  });
+});

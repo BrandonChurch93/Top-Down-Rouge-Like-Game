@@ -7,7 +7,7 @@ import { settingNumber } from '../../../src/data/index';
 import {
   ATTACK_BEATS, CONTRACT_3_EVENTS, ENEMY_BEATS, LAID_STATUSES, makeFixture, PROP_CLASSES, shapeBox, solidCircle, solidsOf, WEAPON_BEATS,
 } from '../../../src/sim/index';
-import type { Barrier, BossFight, Fixture, SimEvent, Solid, State, WeaponShape } from '../../../src/sim/index';
+import type { Barrier, BossFight, Fixture, PickupKind, SimEvent, Solid, State, WeaponShape } from '../../../src/sim/index';
 import { fillFaults, fillLine, newFillFacts, newFillWatch } from './fills';
 import type { FillFacts, FillWatch } from './fills';
 
@@ -164,7 +164,8 @@ describe('the bed\'s watch of contract 3\'s fills', () => {
     ['a part has contact', (b) => { const part = aBody(b, 'part'); part.owner = 'boss'; part.contact = true; }, 'has contact'],
     ['a killed child leaves a pickup', (b) => {
       const pos = { x: GAP, y: 0 };
-      b.state.field.pickups.push({ id: b.state.nextId.pickup, pos: { ...pos }, kind: 'none', amount: 0 });
+      // A pickup of no kind of the plan, written past the type on purpose: the watch names the pickup, whatever its kind.
+      b.state.field.pickups.push({ id: b.state.nextId.pickup, pos: { ...pos }, kind: 'none' as PickupKind, amount: 0 });
       b.state.nextId.pickup += 1;
       return [event<'enemyKilled'>(b, { type: 'enemyKilled', id: 0, body: 'none', form: 'child', weapon: null, credit: true, pos })];
     }, 'left the pickup'],

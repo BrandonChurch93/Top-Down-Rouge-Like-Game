@@ -32,6 +32,14 @@ export interface ShapeFacts {
   fireballLobShare: number;
   /** The ticks the Sunder's burst is shown from the tick its circle was laid (index.ts, `sunderLifeTicks`: the time a thrust hurts). */
   sunderLifeTicks: number;
+  /**
+   * The ticks one strike of the Blight Curse is shown from the tick its thread was laid. The rules list the
+   * thread for one tick and the scene lists it on for a short time of its own with `endAt`; PICK (index.ts,
+   * `curseLifeTicks`): as the Sunder's burst and the mutations' shapes of one tick, the one time of the data
+   * the scene's keeping covers. The plan's time between two jumps (`w_curse_jump_gap_s`) is shorter, so a
+   * thread still shows when the next one leaves and the chain reads as a chain.
+   */
+  curseLifeTicks: number;
 }
 
 /** The painters the fit names, as index.ts builds them over the pack's frame book and a reader of the settings. */
@@ -47,6 +55,7 @@ export interface ShapePainters {
   bulwark(settings: SettingsOf): WorldPainter;
   bell(settings: SettingsOf): WorldPainter;
   censer(settings: SettingsOf): WorldPainter;
+  curse(settings: SettingsOf): WorldPainter;
 }
 
 /** One line of the register: a weapon's id of the data and the painter of its shapes, in every form. */
@@ -155,9 +164,25 @@ function lanceOf(thrust: WorldPainter, burst: WorldPainter, facts: ShapeFacts): 
 }
 
 /**
- * The lines of the register: every weapon of LA1.1 that lays a shape. The Blight Curse lays none (a jump is a
- * strike on a body): it has no line and keeps what the scene draws.
+ * The Blight Curse: one capsule of radius 0 for each strike of a curse (a cast's first strike, each jump, each
+ * return, each strike of a Pestilence burst), from where it leaves to the body struck, on the tick of the
+ * strike alone (STATED by the weapons' builder, mail of Dec 3, 2026, 9:39 AM MT, from origin/agent/weapons
+ * aff559d1; game-plan/BALANCE-weapons.md l.102). The vine's painter reads the two ends and `t`, and no size:
+ * the thread is as wide as it was painted. `t` is counted here from the tick the thread was laid over
+ * `curseLifeTicks`, listed or let go alike. A return has both ends on the one body: the painter lays the
+ * strike alone, out and back.
  */
+function curseOf(vine: WorldPainter, facts: ShapeFacts): WorldPainter {
+  return (item, sink): void => {
+    if (item.shape !== 'capsule' || !(facts.curseLifeTicks > 0)) return;
+    const laid = item.stateSince ?? item.endAt;
+    if (laid === undefined) return;
+    const t = ((sink.now ?? laid) - laid) / facts.curseLifeTicks;
+    if (t < 1) vine({ ...item, t: t < 0 ? 0 : t }, sink);
+  };
+}
+
+/** The lines of the register: every weapon of LA1.1 that lays a shape. */
 export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: ShapeFacts): ShapeLine[] {
   return [
     // one sector a cut, at the knight, for the cut's hit window; the evolved third cut is a whole round
@@ -177,5 +202,7 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     { look: 'thunder_bell', painter: only('circle', fading(settings, of.bell)) },
     // one circle at the knight for as long as the weapon is carried: its `t` stands at 1, so the smoke rests and does not pulse
     { look: 'censer', painter: only('circle', whileListed(of.censer(settings))) },
+    // a thread a strike, from where the curse leaves to the body struck, on the strike's one tick
+    { look: 'blight_curse', painter: curseOf(of.curse(settings), facts) },
   ];
 }

@@ -55,14 +55,6 @@ export interface Flock {
   bolt: number; boltRadius: number;
   /** Told on the tick a dive strikes, when its target still stands. */
   struck?: (target: Enemy) => void;
-  /**
-   * True for a weapon whose beat `fire` is another attack's (The Wild Hunt's arrows): its dives then send no
-   * beat of their start.
-   * PICK (src/sim/contract/events.ts, WEAPON_BEATS; game-plan/SOUND.md l.318, l.350): the list has one name
-   * for an attack's start, and the Hunt has two attacks (its arrows on their cooldown, its falcons' dives):
-   * `fire` is the arrows', and the Hunt's dive is told by its `land` alone.
-   */
-  quiet?: boolean;
 }
 
 const standing = (e: Enemy | undefined): e is Enemy => e !== undefined && !e.gone && e.targetable;
@@ -227,8 +219,9 @@ export function flock(f: Fire, spec: Flock): void {
     // A dive is an attack of the weapon: counted and timed as the frame's cycle counts one.
     f.own['attackNo'] = ownNumber(f.own, 'attackNo', 0) + 1;
     f.own['startAt'] = f.now;
-    // The beat `fire` (game-plan/SOUND.md l.318, "A falcon dives"): the start of a dive.
-    if (!spec.quiet) beat(f, 'fire', f.state.rider.pos);
+    // The beat `fire` (game-plan/SOUND.md l.318, "A falcon dives"): the start of a dive, for every flock (the
+    // Falcons', the Eagles' and The Wild Hunt's: l.1775 gives the cue to the three).
+    beat(f, 'fire', f.state.rider.pos);
     turn();
   }
   // Quiver's hits on one foe in one round: pairs of round and foe, kept while a dive of that round may fly.

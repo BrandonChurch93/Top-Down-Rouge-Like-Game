@@ -3,17 +3,19 @@
 // evolved form), to the first fight and one checkpoint's time into it. What is asked: no throw; the damage the
 // stats count for it stands within an order of size of its check row; the replay plays again equal.
 // The ride is tests/sim/weapons/real_ride.ts. No number of the game is typed here.
+// Each ride and its replay are a test apiece (the ride is asked for `SPLIT`), each within the same limit: a
+// ride among a crowd and its replay each take the machine about as long. Every ask stands as it was.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { data, level } from '../integration/bed';
-import { ORDER, RANK_CAP, ride } from './real_ride';
+import { ORDER, RANK_CAP, SPLIT, replayed, ride } from './real_ride';
 import type { Ride } from './real_ride';
 
 const ID = 'censer';
 /** A ride and its replay take seconds of the machine, not of the game: the test's own time limit, in milliseconds. */
 const LIMIT = (level.lengthS + level.lengthS) * data.stepHz;
 
-function whole(r: Ride): void {
+function rode(r: Ride): void {
   expect(r.threw).toBeNull();
   // It came to the first fight, at or after the fight's time on the wave clock, and rode a checkpoint's time into it.
   expect(r.route).toBeNull();
@@ -30,23 +32,34 @@ function whole(r: Ride): void {
   // ended at times ORDER.
   expect(r.perActiveSecond).toBeGreaterThanOrEqual(r.startRow.one / ORDER);
   expect(r.perActiveSecond).toBeLessThanOrEqual(r.endRow.crowd * ORDER);
-  // The replay plays again equal, checkpoint by checkpoint.
-  expect(r.replay).not.toBeNull();
-  expect(r.replay!.checkpoints).toBeGreaterThan(0);
-  expect(r.replay!.difference).toBeNull();
-  expect(r.replay!.equal).toBe(true);
 }
 
 describe('the Censer in the real loop: the first level to the first fight and into it', () => {
-  it('owned at rank 1 from the start', () => {
-    const r = ride(ID, 1, 'base');
-    whole(r);
-  }, LIMIT);
+  describe('owned at rank 1 from the start', () => {
+    let r: Ride | null = null;
 
-  it('owned at its evolved form from the start', () => {
-    const r = ride(ID, RANK_CAP, 'evolved');
-    whole(r);
-    expect(r.rank).toBe(RANK_CAP);
-    expect(r.endRow.label).toBe('Evolved');
-  }, LIMIT);
+    it('the ride', () => {
+      r = ride(ID, 1, 'base', SPLIT);
+      rode(r);
+    }, LIMIT);
+
+    it('its replay', () => {
+      replayed(r);
+    }, LIMIT);
+  });
+
+  describe('owned at its evolved form from the start', () => {
+    let r: Ride | null = null;
+
+    it('the ride', () => {
+      r = ride(ID, RANK_CAP, 'evolved', SPLIT);
+      rode(r);
+      expect(r.rank).toBe(RANK_CAP);
+      expect(r.endRow.label).toBe('Evolved');
+    }, LIMIT);
+
+    it('its replay', () => {
+      replayed(r);
+    }, LIMIT);
+  });
 });

@@ -681,7 +681,7 @@ function flyToward(pos: Vec, to: Vec, step: number, touch: number): boolean {
 }
 
 /** The field as it is built: CONTRACT 2's three calls of the solids and Contract 3's clearSolids (addendum 009) are optional on a field and are here. */
-type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'solidsNear' | 'freePlace' | 'clearSolids' | 'raise' | 'lower'>> & {
+type BuiltField = FieldModule & Required<Pick<FieldModule, 'solidsWindow' | 'solidsNear' | 'freePlace' | 'freePlaceAlong' | 'clearSolids' | 'raise' | 'lower'>> & {
   /**
    * The walls of the run's level by the clear ground inside them, or null on an Open Field (./maps.ts). A
    * stand-in of the field's until the contract carries the bounds (the ask L1 of CONTRACT 3).
@@ -987,6 +987,14 @@ export const field: BuiltField = {
   freePlace(state, ctx, pos, radius) {
     return freePlace(state, ctx, pos, radius);
   },
+
+  /**
+   * Contract 3B, for a thing that must go one way and no other (the boss's gems of a broken ring, moved
+   * straight toward the ring's middle: kit/addenda/012-sizes-and-lengths.md, rule 10): the first place from
+   * `pos` along the unit way, never back, that is free of every solid by the knight's way. It is the
+   * field's own function (./solids.ts), which lays the breakables by it; a way of no length moves nothing.
+   */
+  freePlaceAlong,
 
   /**
    * Contract 3 (S1), for the enemies, the boss and the director: lay a solid for a time, which blocks and
