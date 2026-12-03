@@ -5,8 +5,10 @@
 import { describe, expect, it } from 'vitest';
 import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn } from '../../../../src/sim/boss/lords/index';
-import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
-import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, until, untilStep, view } from './helpers';
+import { wayOut } from '../../../../src/sim/boss/lords/frame';
+import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
+import { lane } from '../../../../src/sim/boss/lords/geometry';
+import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { lasts, rawOf, toTell } from './lord-suite';
 import { take, takeWords } from './plan-lords';
@@ -90,6 +92,51 @@ function struckBy(f: LordFixture, card: string, place: () => Vec | null): void {
 }
 /** The ticks into the strike under way. */
 const into = (f: LordFixture): number => f.state.clock.tick - own(f).from;
+
+/** The spokes and rings of the places a card is asked at by hand, and the lengths of tell tried from no ride to the named tell: of the test, no numbers of the game. */
+const SPOKES = 36;
+const RINGS = 12;
+const TELLS = 4;
+/**
+ * A card asked by hand in a phase of the stub rider's fight: the marks before it taken away, the rider put at
+ * a place, the card's tell laid with `ticks` to its strike. THE TEST'S HAND: a tell shorter than the card's
+ * named one is no tell of the game; it is the one way to a place where a card's first placement leaves no
+ * room to answer, since at the named tell it leaves room everywhere in his ring (each test below holds that).
+ */
+function byHand(phase: number): { f: LordFixture; c: CardCtx; ask: (card: LordCard, p: Vec, ticks: number) => number } {
+  const f = archon();
+  const body = enter(f);
+  toPhase(f, phase);
+  const fight = f.state.boss!;
+  const c: CardCtx = { state: f.state, ctx: f.ctx, fight, own: lordOwn(fight), body, kit: kit(f), lord: lordOf(f.ctx, LAND) };
+  return {
+    f,
+    c,
+    ask(card, p, ticks) {
+      for (const h of hazards(f)) h.phase = 'spent';
+      f.state.hazards.length = 0;
+      c.own.hazards = [];
+      c.own.held = [];
+      c.own.mem = {};
+      rideTo(f, p);
+      c.own.aim = bearingOf(body.pos, p);
+      return card.tell(c, f.state.clock.tick + ticks);
+    },
+  };
+}
+/** The places asked: on every spoke, off every tie between two axes, from the first ring out to the wall. */
+function places(f: LordFixture): Vec[] {
+  const list: Vec[] = [];
+  const most = ringOf(f).r - kit(f).riderBodyR;
+  for (let i = 0; i < SPOKES; i++) for (let j = 1; j <= RINGS; j++) list.push(on(f, gate(f) + TURN / SPOKES / 3 + (i * TURN) / SPOKES, (most * j) / RINGS));
+  return list;
+}
+/** The lengths of tell tried, in ticks: from the read time alone (no ride) to the card's named tell. */
+function tells(f: LordFixture, tellS: number): number[] {
+  const none = f.ctx.ticks(kit(f).reachMarginS);
+  const named = f.ctx.ticks(tellS);
+  return Array.from({ length: TELLS + 1 }, (_, k) => none + Math.round((k * (named - none)) / TELLS));
+}
 
 describe('R1 Justiciar Point', () => {
   const [stepL] = take(R1, 'When', 'The body steps up to NUM L inside that lane');
@@ -361,6 +408,41 @@ describe('R3 Procession of Blades', () => {
     }
   });
 
+  it('where the nearer axis of the phase\'s kind leaves no room to answer the other axis of that kind is taken, then the nearer of the other kind, then the other (l.686 "that gives a legal safe route", l.693 "when safe"); at the named tell the nearer axis of the phase\'s kind is taken at every place', () => {
+    const diagonalPhase = ROMAN.indexOf(diagonalIn!);
+    let otherAxis = 0;
+    let otherKind = 0;
+    let none = 0;
+    for (const phase of [1, diagonalPhase]) {
+      const { f, c, ask } = byHand(phase);
+      const card = c.lord.cards['R3']!;
+      const lengths = tells(f, tellS!);
+      // The four fixed axes as lines, from the gate line round: the cardinals lie at the even places.
+      const axes = Array.from({ length: 4 }, (_, i) => gate(f) + (i * QUARTER) / 2);
+      const offLine = (axis: number, way: number): number => Math.min(turnBetween(axis, way), HALF - turnBetween(axis, way));
+      for (const ticks of lengths) {
+        for (const p of places(f)) {
+          const way = bearingOf(ringOf(f), p);
+          const nearer = (a: number, b: number): number => offLine(axes[a]!, way) - offLine(axes[b]!, way);
+          const kind = (diagonal: boolean): number[] => [0, 1, 2, 3].filter((i) => (i % 2 === 1) === diagonal).sort(nearer);
+          const order = [...kind(phase === diagonalPhase), ...kind(phase !== diagonalPhase)];
+          ask(card, p, ticks);
+          const room = (i: number): boolean => wayOut(c, strips(f, axes[i]!).map((s) => lane(s.from, s.aim, s.length, wide!)), ticks / f.data.stepHz);
+          const first = order.findIndex(room);
+          // With no room on any axis the first is laid, and the frame's own order follows (l.30).
+          lanes(f, axes[order[Math.max(0, first)]!]!);
+          if (first === 1) otherAxis += 1;
+          if (first > 1) otherKind += 1;
+          if (first < 0) none += 1;
+          if (ticks === lengths[TELLS]) expect(first).toBe(0);
+        }
+      }
+    }
+    expect(otherAxis).toBeGreaterThan(0);
+    expect(otherKind).toBeGreaterThan(0);
+    console.log(`R3 asked by hand at ${SPOKES * RINGS} places, ${TELLS + 1} lengths of tell, two phases: the other axis of the kind taken ${otherAxis} times, an axis of the other kind ${otherKind}, no axis with room ${none}`);
+  });
+
   it('hurts the rider in a lane once, as a Heavy hit of a lord; the rider in the middle aisle is not hurt', () => {
     for (const where of ['lane', 'aisle'] as const) {
       const f = archon(true);
@@ -460,6 +542,63 @@ describe('R4 Marble Sentence', () => {
       // Drawn in no farther than the rim asks.
       expect(Math.max(...reach)).toBeGreaterThan(ring.r - NEAR);
     }
+  });
+
+  it('the diagonal layout is laid where the gate-aligned one leaves no room to answer and the diagonal one does, and nowhere else (l.697 "Pick a legal gate-aligned or diagonal layout"); its first pair holds the slab on the gate line; at the named tell the gate-aligned one is laid at every place', () => {
+    const { f, c, ask } = byHand(ROMAN.indexOf('II'));
+    const card = c.lord.cards['R4']!;
+    const ring = ringOf(f);
+    const lengths = tells(f, tellS!);
+    /**
+     * The test's own board of a layout turned by `turn` from the gate-aligned one: the rider's point drawn in
+     * along his bearing as far as the rim asks, found by halving (the card finds it by a sum), and its slabs.
+     */
+    const boardOf = (p: Vec, turn: number): { middle: Vec; slabs: Vec[] } => {
+      const way = bearingOf(ring, p);
+      const slabAt = (middle: Vec, i: number, far: number): Vec => at(middle, gate(f) + turn + QUARTER / 2 + i * QUARTER, far);
+      const fits = (out: number): boolean => Array.from({ length: slabs }, (_, i) => slabAt(at(ring, way, out), i, side! * Math.SQRT2)).every((q) => away(q, ring) <= ring.r);
+      let lo = 0;
+      let hi = away(p, ring);
+      if (fits(hi)) lo = hi;
+      else for (let n = 0; n < 60; n++) { const mid = (lo + hi) / 2; if (fits(mid)) lo = mid; else hi = mid; }
+      const middle = at(ring, way, lo);
+      return { middle, slabs: Array.from({ length: slabs }, (_, i) => slabAt(middle, i, side! / Math.SQRT2)) };
+    };
+    let diagonal = 0;
+    let none = 0;
+    for (const ticks of lengths) {
+      for (const p of places(f)) {
+        const of = ask(card, p, ticks);
+        const mids = middles(f);
+        expect(mids).toHaveLength(slabs);
+        const aligned = boardOf(p, 0);
+        const turned = boardOf(p, QUARTER / 2);
+        const room = (b: { slabs: Vec[] }): boolean => wayOut(c, b.slabs.map((q): Shape => ({ kind: 'circle', x: q.x, y: q.y, r: side! / 2 })), ticks / f.data.stepHz);
+        const alignedRoom = room(aligned);
+        const turnedRoom = !alignedRoom && room(turned);
+        // With no room in either the gate-aligned one is laid, and the frame's own order follows (l.30).
+        const board = turnedRoom ? turned : aligned;
+        for (const q of board.slabs) expect(mids.some((m) => away(m, q) < NEAR)).toBe(true);
+        if (!alignedRoom && !turnedRoom) none += 1;
+        if (ticks === lengths[TELLS]) expect(alignedRoom).toBe(true);
+        if (!turnedRoom) continue;
+        diagonal += 1;
+        if (diagonal > 1) continue;
+        // PICK l.697: the first pair holds the first slab met from the gate line going clockwise, a slab on
+        // the line counted first: of the diagonal layout the two slabs on the gate line.
+        const onLine = [at(turned.middle, gate(f), side! / Math.SQRT2), at(turned.middle, gate(f) + HALF, side! / Math.SQRT2)];
+        const across = [at(turned.middle, gate(f) + QUARTER, side! / Math.SQRT2), at(turned.middle, gate(f) - QUARTER, side! / Math.SQRT2)];
+        for (const q of [...onLine, ...across]) expect(turned.slabs.some((m) => away(m, q) < NEAR)).toBe(true);
+        card.strike(c, 0, of);
+        for (const q of onLine) expect(hurts(f, q)).toBe(true);
+        for (const q of across) expect(hurts(f, q)).toBe(false);
+        card.strike(c, f.ctx.ticks(secondOn!), of);
+        for (const q of onLine) expect(hurts(f, q)).toBe(false);
+        for (const q of across) expect(hurts(f, q)).toBe(true);
+      }
+    }
+    expect(diagonal).toBeGreaterThan(0);
+    console.log(`R4 asked by hand at ${SPOKES * RINGS} places, ${TELLS + 1} lengths of tell: the diagonal layout laid ${diagonal} times, no layout with room ${none}`);
   });
 
   it('hurts the rider once, as a Heavy hit of a lord, though he stands on a slab of the first pair and then on one of the second', () => {
@@ -924,6 +1063,25 @@ describe('R8 A Terrace Apart', () => {
     // It lingered into R7's warning, whose own line stands with it gone.
     expect(own(f)).toMatchObject({ step: 'tell', card: 'R7', fallback: false });
     expect(marksOf(f, 'A Terrace Apart')).toHaveLength(0);
+    expect(marksOf(f, 'Hinge Line')).toHaveLength(1);
+  });
+
+  it('for a rider who stays in the dotted sector as it lingers R7 has no line with room to answer: no line is laid while the sector stands, and R7 comes at its cutoff as the plain fallback (l.33)', () => {
+    const f = archon();
+    enter(f);
+    const axis = gate(f) + QUARTER;
+    const spot = (): Vec => on(f, axis + OFF_AXIS, (inner! + reach!) / 2);
+    phaseWith(f, 3, spot);
+    untilStep(f, 'recovery', 'R8');
+    expect(marksOf(f, 'A Terrace Apart')).toHaveLength(1);
+    const lingered = until(f, () => {
+      if (marksOf(f, 'A Terrace Apart').length === 0) return true;
+      expect(marksOf(f, 'Hinge Line')).toHaveLength(0);
+      return false;
+    }, 'the dotted sector\'s cutoff');
+    expect(lingered).toBe(f.ctx.ticks(holdS!));
+    untilStep(f, 'tell');
+    expect(own(f)).toMatchObject({ card: 'R7', slot: 1, fallback: true });
     expect(marksOf(f, 'Hinge Line')).toHaveLength(1);
   });
 

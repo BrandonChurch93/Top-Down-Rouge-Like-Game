@@ -7,6 +7,7 @@ import type { LayoutFile } from '../ui/layouts';
 import type { Family } from '../ui/window-rule';
 import { bindList, bindPage, firstFocus, listBase, pageBase } from './bind';
 import type { Keep } from './keep';
+import { bindSettings } from './settings';
 import { inOrder } from './list';
 import type { Pack, PackList } from './list';
 import { createOwned } from './owned';
@@ -249,6 +250,8 @@ export function createPackPages(options: PackPagesOptions): PackPagesModel {
       return run(async () => { rowAnswer = await restore(); });
     },
     leftSettings() { rowAnswer = null; },
+    settingsLayout: (w, family, textPct, reason = false) =>
+      bindSettings({ where: w, row: { textKey: RESTORE_ROW_TEXT, dim: where(w), answer: rowAnswer }, restoring, reason }, family, textPct),
 
     runStarts: () => owned.runStarts(),
     runEnds: () => owned.runEnds(),

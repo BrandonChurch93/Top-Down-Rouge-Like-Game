@@ -224,11 +224,9 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     const counts: number[] = [];
     let onWay = 0;
     let outside = 0;
-    let real = false;
     for (let seed = 1; seed <= LOCKS; seed += 1) {
       const m = buildModules();
       const clearing = clearingField(m.field);
-      real = clearing.real;
       const sim = createSim({ ...firstRideStart(data), level: ID, firstRun: false }, seed, 'computer', { ...m, field: clearing.field, boss: lords });
       const state = sim.state;
       state.fightsDone = level.fights.map((_, i) => i).filter((i) => i < lordAt);
@@ -268,13 +266,17 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     }
     const sorted = [...counts].sort((x, y) => x - y);
     const median = (sorted[Math.floor((sorted.length - 1) / 2)]! + sorted[Math.floor(sorted.length / 2)]!) / 2;
-    console.log(`LORD 009, rule 8, ${ID}, ${counts.length} locks (${real ? 'the field\'s own clearing' : 'THE TEST\'S STAND-IN for B 009 round the real field'}): props with a part inside the outer edge after the lock 0; props cleared at a lock: median ${median}, most ${sorted[sorted.length - 1]}, sum ${counts.reduce((x, y) => x + y, 0)}; locks that cleared none ${counts.filter((n) => n === 0).length}; props cleared under his body on the walk in ${onWay}, of them whole outside the outer edge of the ring that locked ${outside}`);
+    console.log(`LORD 009, rule 8, ${ID}, ${counts.length} locks (the field\'s own clearing): props with a part inside the outer edge after the lock 0; props cleared at a lock: median ${median}, most ${sorted[sorted.length - 1]}, sum ${counts.reduce((x, y) => x + y, 0)}; locks that cleared none ${counts.filter((n) => n === 0).length}; props cleared under his body on the walk in ${onWay}, of them whole outside the outer edge of the ring that locked ${outside}`);
   });
 
   it('he goes through his phases in order, each begun with its first card', () => {
     const r = run();
     expect(r.phases).toEqual(section.order.map((_, i) => i + 1));
     expect(r.owed.filter((e) => e.type === 'lordPhase').map((e) => (e as { phase: number }).phase)).toEqual(r.phases.slice(1));
+    // Contract 3 (B3): the loop's own report carries each gate, once, with the fight and its card.
+    const gates = r.events.filter((e) => e.type === 'lordPhase');
+    expect(gates.map((e) => e.phase)).toEqual(r.phases.slice(1));
+    for (const e of gates) expect(e).toMatchObject({ fight: lordAt, card: section.name });
     for (const phase of r.phases) {
       const first = r.struck.find((s) => s.phase === phase);
       const order = section.order[phase - 1]!;
@@ -311,12 +313,33 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     expect(r.events.filter((e) => e.type === 'runEnded')).toHaveLength(1);
   });
 
-  it('his death names the mount won and the land opened (the seam: lordKilled)', () => {
+  it('his death names the mount won and the land opened: the event lordKilled once, and the state\'s own record at the run\'s end (contract 3, B3 and B4)', () => {
     const r = run();
-    const killed = r.owed.filter((e) => e.type === 'lordKilled');
+    const won = { mount: section.mount, opensLand: section.opensLand };
+    const killed = r.events.filter((e) => e.type === 'lordKilled');
     expect(killed).toHaveLength(1);
-    expect(killed[0]).toMatchObject({ fight: lordAt, card: section.name, land: LAND, mount: section.mount, opensLand: section.opensLand });
-    expect(r.won).toEqual({ mount: section.mount, opensLand: section.opensLand });
+    expect(killed[0]).toMatchObject({ fight: lordAt, card: section.name, land: LAND, ...won });
+    // "so that Results, the mount won and the save's receipt read the state and not a past event".
+    expect(r.state.stats.lordKilled).toEqual({ card: section.name, ...won });
+    // The bag's own list and the view say the same.
+    expect(r.owed.filter((e) => e.type === 'lordKilled')).toMatchObject([{ fight: lordAt, card: section.name, land: LAND, ...won }]);
+    expect(r.won).toEqual(won);
+  });
+
+  it('what the fight says of itself on the real loop: the lord\'s role on his warning and his lock, the ring\'s end once before his death\'s event, every moment his own body\'s (contract 3, B7, V9, V3)', () => {
+    const r = run();
+    expect(r.events.find((e) => e.type === 'bossWarning')).toMatchObject({ fight: lordAt, role: 'lord' });
+    expect(r.events.find((e) => e.type === 'ringLocked')).toMatchObject({ fight: lordAt, role: 'lord' });
+    const fell = r.events.flatMap((e, i) => (e.type === 'ringFell' ? [i] : []));
+    expect(fell).toHaveLength(1);
+    expect(r.events[fell[0]!]).toMatchObject({ fight: lordAt });
+    expect(fell[0]!).toBeLessThan(r.events.findIndex((e) => e.type === 'bossKilled'));
+    const beats = r.events.filter((e) => e.type === 'bossBeat');
+    const said = beats.map((e) => e.moment);
+    for (const once of ['lordEnters', 'victoryLocked', 'ringBreaks']) expect(said.filter((m) => m === once), once).toHaveLength(1);
+    expect(said.filter((m) => m === 'gateReached')).toHaveLength(r.phases.length - 1);
+    expect(said.filter((m) => m === 'breakEnds')).toHaveLength(r.phases.length - 1);
+    for (const e of beats) expect(e.body).toBe(beats[0]!.body);
   });
 
   it('the same seed rides to the same state', () => {

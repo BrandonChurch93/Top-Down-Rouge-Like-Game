@@ -13,7 +13,7 @@
 //                     or of another build.
 //   --phase 2   the same lines as phase 1 (the play proof's record is phase-2.json, and a call never answered
 //               fails it), and the lines of kit/08-BUILD-ORDER.md l.120 as the lead ruled them on Dec 3, 2026,
-//               12:27 AM MT: M2, M7 to M13, the blockout proof (PROBE, WALK, PLAY, LANDS) and the judged list
+//               12:27 AM MT: M2, M7 to M13, the blockout proof (LEVELS, WALK, PLAY, LANDS) and the judged list
 //               (JUDGED). What each reads, and from whom, is tools/GATE-2.md; the readers are tools/lib/gate2.mjs.
 //               A line whose proof does not exist yet reads NOT BUILT: red, never skipped.
 //   --frames 120   the frames looked at in each window for M6      --gpu      --no-remote
@@ -37,8 +37,9 @@ import { committedReplays } from './lib/replay-run.mjs';
 import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS } from './playproof.mjs';
 import {
-  CAP_KINDS, CAP_ROWS, capsOfData, capsSeen, levelsOfData, packTests, printedBy, readJudged, readLands, readM10, readM12, readM13, readM2, readM6,
-  readProbe, readTests, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, testsOf, testsOfMeasure,
+  CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
+  readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2,
+  testsOf, testsOfMeasure, withMore,
 } from './lib/gate2.mjs';
 
 export const PHASES = ['0', '1', '2'];
@@ -57,8 +58,12 @@ export const playCommand = (phase) => `node tools/playproof.mjs --gate ${phase}`
 export const PHASE2 = {
   testReport: 'out/work/gate/phase-2-tests.json',
   parts: { script: 'parts', words: ['node', 'pipeline/parts.mjs'], tool: 'pipeline/parts.mjs', record: 'out/work/parts/check.json' },
-  // The riders' probe: its own command bots/probe.mjs (the riders' mail of Dec 3, 2026, 1:11 AM MT), or the option --probe of bots/run.mjs once that hands over to it.
-  probe: { script: 'probe', own: 'bots/probe.mjs', option: '--probe', tool: 'bots/run.mjs', record: `${BOTS_OUT}/probe.json` },
+  // The riders' ride of every level: `npm run levels`, bots/levels.mjs (the manager's answer of Dec 3, 2026, 1:16 AM MT, BUILD-19, 2: the ride
+  // has a name of its own, since `probe` is the measurement page of kit/05-ARCHITECTURE.md l.136; the riders' mail of 1:46 AM MT). Its table is
+  // committed at `table`; the gate has the run write its own to `out`, so that no tracked file is written here (kit/05-ARCHITECTURE.md l.139).
+  ride: { script: 'levels', own: 'bots/levels.mjs', record: `${BOTS_OUT}/levels.json`, table: 'bots/out/levels.md', out: `${BOTS_OUT}/levels.md` },
+  // The list of ground marks, card by card, laid by the data (the manager's answer of the same hour, E).
+  groundMarks: 'pipeline/GROUND-MARKS.tsv',
   walk: { tool: 'tools/walk.mjs', command: 'node tools/walk.mjs', record: 'out/work/walk/walk.json', screens: 'src/ui/layouts' },
   lands: { option: '--lands', tool: 'tools/playproof.mjs', command: 'node tools/playproof.mjs --lands', record: `${PLAYPROOF_OUT}/lands.json` },
   packs: { script: 'packs', words: ['node', 'tools/packs.mjs'], tool: 'tools/packs.mjs', record: 'out/work/packs/packs.json' },
@@ -68,6 +73,9 @@ export const PHASE2 = {
   levels: 'src/data/levels.json',
   settings: 'src/data/settings.json',
   film: 'film',
+  marks: { script: 'marks', command: 'npm run marks', record: 'out/work/marks/marks.json' },
+  // The danger marks against their floors: the plan's contrast screen on the stills of the marks' painter's list (R37).
+  markFloor: { words: ['npm', 'run', 'mark-floor', '--', '--check'], command: 'npm run mark-floor -- --check', record: 'out/work/mark-floor/check.json', list: 'src/world/marks/dev/screens.json' },
   /** The measures proved by tests of npm test alone: what each proves, who owns it, whether its evidence is a count. */
   tests: [
     { id: 'M7', needsCounts: true, owner: 'the screens (G1)', what: 'Every string of every composed screen fits its room in the four windows at every value of text_size_pct, every word comes from the text file by its key: the tests print the count of keys drawn, the count not in the text file and the count that do not fit (kit/07-QUALITY-BAR.md l.39)' },
@@ -102,20 +110,68 @@ export function commandFor(scripts, name, ruled, extra = []) {
 }
 
 /**
- * The words that ride the probe, or null while the riders have built none. Their own command first
- * (bots/probe.mjs, by the script `probe` only where that script is this file: the kit gives the same word to
- * the measurement page, kit/05-ARCHITECTURE.md l.118), else the option --probe of the riders' command.
- * @param {{ scripts: Record<string, string> | null, own: boolean, option: boolean }} m
+ * The words that ride every level, or null while the riders have built no such ride: `npm run levels` where
+ * that script is the riders' file, else the file by node. The table goes to out/work/, never to its committed place.
+ * @param {{ scripts: Record<string, string> | null, own: boolean }} m
  */
-export function probeCommand(m) {
-  const P = PHASE2.probe;
-  if (m.own) {
-    const script = m.scripts?.[P.script];
-    if (typeof script === 'string' && script.includes(P.own)) return { argv: ['npm', 'run', P.script], shown: `npm run ${P.script}`, script: true };
-    return { argv: ['node', P.own], shown: `node ${P.own}`, script: false };
+export function levelsCommand(m) {
+  const R = PHASE2.ride;
+  if (!m.own) return null;
+  const script = m.scripts?.[R.script];
+  if (typeof script === 'string' && script.includes(R.own)) return { argv: ['npm', 'run', R.script, '--', '--out', R.out], shown: `npm run ${R.script} -- --out ${R.out}`, script: true };
+  return { argv: ['node', R.own, '--out', R.out], shown: `node ${R.own} --out ${R.out}`, script: false };
+}
+
+/**
+ * The plan's check of record, run on a copy (M7): what the check needs is laid from the commit under
+ * out/work/ (so a clone that did not check research/ out lays it too: git fetches what it lacks), the check
+ * is run there with the copy as its repo, and its fresh report is read beside the build's kept one
+ * (work/gate/) and the plan's kept one of the commit (research/). Nothing is written in research/, in
+ * game-plan/ or in work/.
+ * @param {string} [root] the repo
+ * @returns {{ shown: string, fault: string | null, code: number | null, seconds: number, stdout: string, stderr: string, fresh: string | null, kept: string | null, plan: string | null }}
+ */
+export function textCheckRun(root = at('.')) {
+  const C = TEXT_CHECK;
+  const copy = `${root}/${C.copy}`;
+  const shown = `${C.words.join(' ')} in ${C.copy}/${C.folder}/`;
+  const out = { shown, fault: null, code: null, seconds: 0, stdout: '', stderr: '', fresh: null, kept: null, plan: null };
+  rmSync(copy, { recursive: true, force: true });
+  mkdirSync(copy, { recursive: true });
+  const archive = spawnSync('git', ['archive', '--format=tar', 'HEAD', ...C.needs], { cwd: root, maxBuffer: 1024 * 1024 * 1024 });
+  if (archive.status !== 0) return { ...out, fault: `git archive HEAD of what it needs exit code ${archive.status ?? 'none'} (${String(archive.stderr ?? '').trim().split('\n').pop()?.slice(0, 160) ?? ''})` };
+  const laid = spawnSync('tar', ['-x', '-C', copy], { input: archive.stdout, maxBuffer: 16 * 1024 * 1024 });
+  if (laid.status !== 0) return { ...out, fault: `tar could not lay the copy under ${C.copy} (exit code ${laid.status ?? 'none'})` };
+  const t0 = process.hrtime.bigint();
+  // DK_REPO: the plan the check reads is the copy's. DK_CHECK_OUT unset: its two reports go to the copy's list/.
+  const env = { ...process.env, DK_REPO: copy };
+  delete env.DK_CHECK_OUT;
+  const run = spawnSync(C.words[0], C.words.slice(1), { cwd: `${copy}/${C.folder}`, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, env });
+  out.seconds = Number(process.hrtime.bigint() - t0) / 1e9;
+  out.code = run.status;
+  out.stdout = run.stdout ?? '';
+  out.stderr = run.error ? `${run.error.message}\n${run.stderr ?? ''}` : run.stderr ?? '';
+  const fresh = `${copy}/${C.report}`;
+  if (existsSync(fresh)) out.fresh = readFileSync(fresh, 'utf8');
+  if (existsSync(`${root}/${C.kept}`)) out.kept = readFileSync(`${root}/${C.kept}`, 'utf8');
+  const plan = spawnSync('git', ['show', `HEAD:${C.report}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
+  if (plan.status === 0) out.plan = plan.stdout;
+  return out;
+}
+
+/**
+ * The commands the seams' ledger names beside `hostcheck`: the words of each (`node <file> ...`) and the file
+ * it runs, which must be in the tree. A proof that is no such command is left to its reader.
+ * @param {Record<string, string>[]} ledger @returns {{ proof: string, argv: string[], file: string }[]}
+ */
+export function ledgerCommands(ledger) {
+  const out = new Map();
+  for (const r of ledger) {
+    if (r.how !== 'command' || !r.proof) continue;
+    const argv = r.proof.split(/\s+/).filter(Boolean);
+    if (argv[0] === 'node' && typeof argv[1] === 'string') out.set(r.proof, { proof: r.proof, argv, file: argv[1] });
   }
-  if (m.option) return commandFor(m.scripts, 'bots', RULED.bots, [P.option]);
-  return null;
+  return [...out.values()];
 }
 
 const short = (hash) => (typeof hash === 'string' && hash.length > 12 ? hash.slice(0, 12) : String(hash));
@@ -447,7 +503,7 @@ export function readPlay(m) {
 
 /** What each phase's gate checks here and what it leaves to kit/PROGRESS.md. */
 export const PHASE_WORDS = {
-  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (PROBE, WALK, PLAY, LANDS) and the judged list (JUDGED)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
+  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS) and the danger marks against their floors (FLOOR)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
   0: { checks: 'the machine checks (M1, M3, M6, M15)', rest: 'the other lines of the Phase 0 gate (the push, the records, the delivery test, the PSNR, the address) are read in kit/PROGRESS.md, not here' },
   1: { checks: 'the machine checks (M1, M3, M4, M5, M6, M15) and the play proof (PLAY)', rest: 'the other lines of the Phase 1 gate (the first playable run at the live address or the logged question, Play review 1 delivered) are read in kit/PROGRESS.md, not here' },
 };
@@ -490,7 +546,7 @@ const say = (id, state, text) => { const l = `gate: ${id.padEnd(phase === '0' ? 
 const two = phase === '2';
 const riding = phase === '1' || two;
 // What a later line of phase 2 reads of an earlier one.
-const p2 = { tests: [], testOut: '', m4: null, passes: null, seen: [], probe: null, scripts: null };
+const p2 = { tests: [], testOut: '', m4: null, passes: null, seen: [], ride: null, scripts: null };
 const git = (...p) => spawnSync('git', p, { cwd: at('.'), encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, env: { ...process.env, GIT_NO_LAZY_FETCH: '1' } });
 
 // ---- M1: the game builds and every test passes.
@@ -547,7 +603,7 @@ let freshNote = '';
     `${configFault ? `the config is not valid: ${configFault}` : approvedNote}; log out/work/gate/phase-${phase}.log`);
 }
 
-// ---- M2 (phase 2): every thing the data names is a part of the register, and every part is a stand-in.
+// ---- M2 (phase 2): every thing the data names is a part of the register; the register's count equals the data's.
 if (two) {
   p2.scripts = JSON.parse(readFileSync(at('package.json'), 'utf8')).scripts;
   const P = PHASE2.parts;
@@ -560,7 +616,7 @@ if (two) {
     command = { shown: c.shown, code: r.code };
   }
   // At this gate every part is a stand-in (kit/08-BUILD-ORDER.md l.109): the first of the three states of kit/05-ARCHITECTURE.md l.106.
-  const read = readM2({ built, command, path: cfg.paths.parts, register: readRecord(cfg.paths.parts), recordPath: P.record, record: readRecord(P.record), allowed: ['stand-in'] });
+  const read = readM2({ built, command, path: cfg.paths.parts, register: readRecord(cfg.paths.parts), recordPath: P.record, record: readRecord(P.record) });
   say('M2', read.state, read.text);
 }
 
@@ -654,20 +710,20 @@ if (riding) {
     say('M5', read.state, read.text);
   }
 
-  // ---- The probe (phase 2) is ridden here, before the lines that read its record (M6, M10); its own line stands with the blockout proof.
+  // ---- The ride of every level (phase 2) is ridden here, before the lines that read its record (M6, M10); its own line stands with the blockout proof.
   if (two) {
-    const P = PHASE2.probe;
-    const c = probeCommand({ scripts, own: existsSync(at(P.own)), option: existsSync(at(P.tool)) && readFileSync(at(P.tool), 'utf8').includes(P.option) });
+    const R = PHASE2.ride;
+    const c = levelsCommand({ scripts, own: existsSync(at(R.own)) });
     const built = c !== null;
     let command = null;
     if (c) {
-      rmSync(at(P.record), { force: true });
+      for (const f of [R.record, R.out]) rmSync(at(f), { force: true });
       const r = runWords(c.shown, c.argv);
       command = { shown: c.shown, code: r.code };
     }
-    const rec = built ? readRecord(P.record) : null;
-    p2.probe = { built, command, record: rec };
-    if (rec && !rec.fault) p2.seen.push(...capsSeen(rec, P.record));
+    const rec = built ? readRecord(R.record) : null;
+    p2.ride = { built, command, record: rec };
+    if (rec && !rec.fault) p2.seen.push(...capsSeen(rec, R.record));
   }
 }
 
@@ -700,15 +756,32 @@ if (two) {
   const tracked = (path) => existsSync(at(path));
   const t = (id) => PHASE2.tests.find((x) => x.id === id);
   const byTests = (id) => { const m = t(id); const read = readTests({ ...m, tests: testsOfMeasure(p2.tests, id), printed: printedBy(p2.testOut, id) }); say(id, read.state, read.text); };
-  byTests('M7');
+  // M7: the tests, and the plan's check of record run on a copy under out/work/ (it writes two files of the planning record where it runs).
+  {
+    const m = t('M7');
+    const tests = readTests({ ...m, tests: testsOfMeasure(p2.tests, 'M7'), printed: printedBy(p2.testOut, 'M7') });
+    const run = textCheckRun();
+    log.push(`===== ${run.shown} exit code ${run.code ?? 'none'} (${run.seconds.toFixed(1)} s), ${mt()}`, run.stdout, run.stderr);
+    const more = readTextCheck({ ...run, lastLine: lastLineOf(run.stdout, run.stderr), copy: TEXT_CHECK.copy, freshPath: `${TEXT_CHECK.copy}/${TEXT_CHECK.report}`, keptPath: TEXT_CHECK.kept, planPath: TEXT_CHECK.report });
+    const read = withMore(tests, more);
+    say('M7', read.state, read.text);
+  }
   byTests('M8');
-  byTests('M9');
-  // M10: the cues fired across the probe's rides, against the list of the data.
+  // M9: the tests, and the two counts of the list of ground marks made card by card.
+  {
+    const m = t('M9');
+    const printed = printedBy(p2.testOut, 'M9');
+    const tests = readTests({ ...m, tests: testsOfMeasure(p2.tests, 'M9'), printed });
+    const there = existsSync(at(P.groundMarks));
+    const read = withMore(tests, readGroundMarks({ path: P.groundMarks, exists: there, list: there ? groundMarks(readFileSync(at(P.groundMarks), 'utf8')) : null, printed }));
+    say('M9', read.state, read.text);
+  }
+  // M10: the cues fired across the rides of the levels, against the list of the data.
   {
     const sound = readRecord(P.cues);
     const cueList = Array.isArray(sound?.cueOrder) ? sound.cueOrder : sound?.cues && typeof sound.cues === 'object' ? Object.keys(sound.cues) : [];
-    const rec = p2.probe?.record && !p2.probe.record.fault ? p2.probe.record : null;
-    const read = readM10({ list: cueList, fired: rec?.cues ?? null, from: P.probe.record, rides: Array.isArray(rec?.rides) ? rec.rides.length : Array.isArray(rec?.levels) ? rec.levels.length : null });
+    const rec = p2.ride?.record && !p2.ride.record.fault ? p2.ride.record : null;
+    const read = readM10({ list: cueList, fired: rec?.cues ?? null, outside: rec?.cuesOutside ?? null, from: P.ride.record, rides: Array.isArray(rec?.rides) ? rec.rides.length : Number.isInteger(rec?.rides) ? rec.rides : null });
     log.push(`===== M10, ${mt()}: the cues of ${P.cues} not reached (${read.notReached.length}):`, read.notReached.join(' '), `fired and not named by the list (${read.notNamed.length}):`, read.notNamed.join(' '));
     say('M10', read.state, read.text);
   }
@@ -720,7 +793,14 @@ if (two) {
     const h = runWords(host.shown, host.argv);
     const seams = storeSeams(readFileSync(at(P.seams.plan), 'utf8'));
     const ledger = existsSync(at(P.seams.ledger)) ? seamsLedger(readFileSync(at(P.seams.ledger), 'utf8')) : [];
-    for (const l of readM12({ seams, ledger, file: P.seams.plan, tests: p2.tests, exists: tracked, commands: { hostcheck: { shown: host.shown, code: h.code } }, lines: { M4: p2.m4 }, phase: Number(phase) })) say(l.id, l.state, l.text);
+    // The commands the ledger names, each run once on the fresh dist/; one whose file is not in the tree is not run.
+    /** @type {Record<string, { shown: string, code: number | null, missing?: string }>} */
+    const commands = { hostcheck: { shown: host.shown, code: h.code } };
+    for (const c of ledgerCommands(ledger)) {
+      if (!existsSync(at(c.file))) { commands[c.proof] = { shown: c.proof, code: null, missing: c.file }; continue; }
+      commands[c.proof] = { shown: c.proof, code: runWords(c.proof, c.argv).code };
+    }
+    for (const l of readM12({ seams, ledger, file: P.seams.plan, tests: p2.tests, exists: tracked, commands, lines: { M4: p2.m4 }, phase: Number(phase) })) say(l.id, l.state, l.text);
   }
   // M13: the packs' tests by name, on the showcase build (npm test) and on the proof build (npm run packs).
   {
@@ -843,11 +923,13 @@ if (two) {
   const head = git('rev-parse', 'HEAD').stdout.trim();
   const exists = (p) => existsSync(at(p));
   const data = levelsOfData(readRecord(P.levels));
-  // (a) The probe: each level of the data ridden once by the headless rules to an end with no throw.
+  // (a) The ride of the levels: every level of the data to its own end, by the record of this run and the committed table.
   {
-    const read = readProbe({ built: p2.probe?.built === true, command: p2.probe?.command ?? null, path: P.probe.record, record: p2.probe?.record ?? null, levels: data.levels, head });
-    log.push(`===== PROBE, ${mt()}`, JSON.stringify(p2.probe?.record ?? null, null, 1));
-    say('PROBE', read.state, read.text);
+    const R = P.ride;
+    const shown = git('show', `HEAD:${R.table}`);
+    const read = readLevels({ built: p2.ride?.built === true, command: p2.ride?.command ?? null, path: R.record, record: p2.ride?.record ?? null, levels: data.levels, head, tablePath: R.table, table: shown.status === 0 ? shown.stdout : null });
+    log.push(`===== LEVELS, ${mt()}`, JSON.stringify(p2.ride?.record ?? null, null, 1));
+    say('LEVELS', read.state, read.text);
   }
   // (b) In the headless browser, on the built site: the walk, the nine pairs, a ride a land. Read, never run here.
   {
@@ -887,6 +969,22 @@ if (two) {
     const windows = Object.keys(cfg.windows).filter((k) => cfg.windows[k] !== null && typeof cfg.windows[k] === 'object');
     const read = readJudged({ progress: readFileSync(at(cfg.paths.progress), 'utf8'), units: cfg.units, film: P.film, windows, levels: data.levels, replays, passes: p2.passes });
     say('JUDGED', read.state, read.text);
+  }
+  // The pictures' marks: what each picture's own file says of its making, and what ships traced to it.
+  {
+    rmSync(at(P.marks.record), { force: true });
+    const ran = run(P.marks.script);
+    const read = readMarks({ code: ran.code, lastLine: ran.stdout.trim().split('\n').pop() ?? '', path: P.marks.record, record: readRecord(P.marks.record), command: P.marks.command });
+    say('MARKS', read.state, read.text);
+  }
+  // The danger marks against their floors: the plan's contrast screen, a land a pair of stills.
+  {
+    const F = P.markFloor;
+    rmSync(at(F.record), { force: true });
+    const built = existsSync(at(F.list));
+    const ran = built ? runWords(F.command, F.words) : null;
+    const read = readMarkFloor({ built, list: F.list, code: ran?.code ?? null, path: F.record, record: built ? readRecord(F.record) : null, command: F.command });
+    say('FLOOR', read.state, read.text);
   }
 }
 

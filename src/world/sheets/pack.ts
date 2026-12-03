@@ -53,6 +53,22 @@ export interface PackJson {
   readonly originals: Readonly<Record<string, string>>;
   /** What the sheets take once loaded: 4 bytes a pixel, no mipmaps. */
   readonly memoryBytes: number;
+  /** The looks the pack holds back (pipeline/art/held.json): no painter stands for them, the scene lays its stand-in. */
+  readonly held?: readonly PackHeld[];
+}
+
+/** A look held back from a pack, and why. */
+export interface PackHeld {
+  readonly kind: WorldKind;
+  readonly look: string;
+  readonly form: string;
+  readonly part: string;
+  readonly why: string;
+}
+
+/** Whether a pack holds a line back: its kind and look are held, for this form or for every form. */
+export function heldBy(json: PackJson, kind: WorldKind, look: string, form: string): boolean {
+  return (json.held ?? []).some((h) => h.kind === kind && h.look === look && (h.form === form || h.form === '*' || form === '*'));
 }
 
 /** The shape this reader knows (pipeline/art/pack.mjs, PACKER). */

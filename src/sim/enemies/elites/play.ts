@@ -62,7 +62,8 @@ export interface EliteBag {
   back: boolean;
 }
 
-interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean }
+/** `tether`: how far from the zone's place its caster may stand while it lasts, in L; null when the card names none. */
+interface Zone { x: number; y: number; r: number; until: number; targets: number; speedOnly: boolean; tether: number | null }
 
 const names = new Map<DataId, { name: string; land: string } | null>();
 /** The shown name and the land of a body of the catalogue. */
@@ -197,6 +198,15 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
   if (m.unless > 0 && bag.landed.includes(`${cast}:${m.unless}`)) return;
   const tick = state.clock.tick;
   const laid = m.make(lock);
+  // "Clips at solid masonry" (l.88): a lane that clips is laid no further than its way is clear, so the mark
+  // on the ground ends where the strike will. PICK (the frame gives the way of the body, `host.way`, and no
+  // way of a thing as wide as the lane; l.88 names no width for the test): the lane is clear as far as the
+  // caster's own body could go along it. To undo: `clip` on the card's motion in ./cards.ts.
+  const sweep = laid.motion;
+  if (sweep.k === 'sweep' && sweep.clip === true && laid.shape.kind === 'capsule') {
+    sweep.open = sweep.len * host.way(e, sweep.ux * sweep.len, sweep.uy * sweep.len);
+    laid.shape = { ...laid.shape, x1: sweep.x + sweep.ux * sweep.open, y1: sweep.y + sweep.uy * sweep.open };
+  }
   const liveAt = tick + m.tell;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
   // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
@@ -207,7 +217,19 @@ function lay(state: State, e: Enemy, host: Host, bag: EliteBag, card: Card, m: M
     ownerId: e.id, owner: 'enemies', attack: card.name, class: m.cls ?? 'Graze', phase: 'tell', shape: laid.shape,
     liveAt, endAt, once: true, raw: m.cls ? host.raw(m.cls) : 0,
     own: { elite: true, form: m.form, harm: m.cls !== null, g: m.group, cast, flock, m: laid.motion as unknown as JsonObject },
+    // CONTRACT 3, H6: the tick its tell began.
+    tellAt: tick,
+    // CONTRACT 3, H4: a mark on the ground that never hurts says so (the class beside it says nothing).
+    ...(m.cls ? {} : { effect: 'none' as const }),
   });
+  // CONTRACT 3, H2: the marks of one cast that share one hit carry one number, "a hazard id of the cast": the
+  // id of the first of them that still stands, and its own id for the first. This hand keeps its own count of
+  // what landed (`bag.landed`) beside it, so a mark laid after every other of its group is gone is spent by
+  // this hand on the tick it is laid, whatever number it carries.
+  if (m.group > 0) {
+    const mate = bag.hz.find((r) => r.cast === cast && r.g === m.group);
+    h.group = (mate ? hazardOf(state, mate.id)?.group : undefined) ?? h.id;
+  }
   bag.hz.push({ id: h.id, g: m.group, cast, end: endAt });
   const k = keys(e);
   if (toKeys && k.hz === -1) k.hz = h.id;
@@ -226,8 +248,12 @@ function moved(m: Motion, at: number, n: number, e: Enemy | null, host: Host | n
     return { kind: 'capsule', x0: e.prev.x, y0: e.prev.y, x1: e.pos.x + m.ux * lead, y1: e.pos.y + m.uy * lead, r: m.r };
   }
   if (m.k === 'sweep') {
-    const s0 = Math.max(0, (m.len * at) / n - m.back);
-    const s1 = (m.len * (at + 1)) / n;
+    // The head goes out at the card's own speed (its whole length over the strike's time) and stops where the
+    // lane ends: at the solid that stood in it at the lock, or at one that rose since (as a rush is halted).
+    let open = m.open ?? m.len;
+    if (m.clip === true && e !== null && host !== null) open = Math.min(open, m.len * host.way(e, m.ux * m.len, m.uy * m.len));
+    const s1 = Math.min((m.len * (at + 1)) / n, open);
+    const s0 = Math.min(Math.max(0, (m.len * at) / n - m.back), s1);
     return { kind: 'capsule', x0: m.x + m.ux * s0, y0: m.y + m.uy * s0, x1: m.x + m.ux * s1, y1: m.y + m.uy * s1, r: m.r };
   }
   if (m.k === 'grow') {
@@ -352,7 +378,9 @@ function strikeBegins(state: State, e: Enemy, host: Host, bag: EliteBag, card: C
     bag.refreshAt = targets.length > 0 && card.rally.refresh > 0 ? tick + card.rally.refresh : -1;
     // "drives banner-staff upright into the sand, anchoring a fixed ground aura zone" (l.275): where she stands
     // on the strike's first tick, for the card's duration.
-    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly } : null;
+    // "Sun-Priestess steps free within 2.50 L of the staff" (l.275), "inside her 2.50 L tether" (l.276): `tether_L`.
+    const tether = eliteHas(card.heading, 'tether_L') ? eliteNumber(card.heading, 'tether_L') : null;
+    bag.zone = card.stays > 0 ? { x: e.pos.x, y: e.pos.y, r: card.rally.reach, until, targets: card.rally.targets, speedOnly: card.rally.speedOnly, tether } : null;
   }
 }
 
@@ -411,6 +439,17 @@ function forget(bag: EliteBag): void {
  * locked bearing, and no solid may stand in it.
  * A solid that comes after the lock still halts the rush (l.111).
  */
+/**
+ * "With clear line of sight" (the When of Chain-Collar Lash, l.85, and of Sunburst Split-Orb, l.283).
+ * PICK (the two lines name the sight and no test of it; the frame's one question of the solids is the way of
+ * a body, `host.way`): the rider is in sight while the body's own way straight to him is clear. To undo:
+ * `sight` on the two cards in ./cards.ts.
+ */
+function inSight(state: State, e: Enemy, host: Host, card: Card): boolean {
+  if (!card.sight) return true;
+  return host.way(e, state.rider.pos.x - e.pos.x, state.rider.pos.y - e.pos.y) >= 1;
+}
+
 function clearLane(e: Enemy, host: Host, act: Act, lock: Lock): boolean {
   if (act.rush <= 0) return true;
   // The host's share of a way: 1 when nothing stands in it (../frame.ts).
@@ -499,14 +538,46 @@ function ready(state: State, e: Enemy, bag: EliteBag, cards: Card[], at: number)
  * he backs off whether a move is ready or not; in the band with a move ready the module's pursuit takes him
  * ('free'), so that he closes to the Lash's range. To undo: the `idle` line below.
  *
+ * THE TETHER ("Holds 2.80 to 4.60 L range while staying near her planted standard", l.265; "steps free
+ * within 2.50 L of the staff", l.275; "glides sideways inside her 2.50 L tether", l.276): while the zone she
+ * planted stands, the Sun-Priestess is never moved farther from its place than the card's `tether_L`.
+ * PICK (the three lines name the distance and not what she does at its end): a step of the band that would
+ * end beyond it is not taken and she stands; where the module's pursuit would take her beyond it she stands
+ * too ('busy'); found beyond it (a shove, the crowd) she steps straight back toward the staff at her own
+ * gait (the module's separation acts after her step: a crowd that walks into her may still carry her past it).
+ * The tether is over with the zone. "Sideways" (l.276, a pose of the Recovery) is not built: within
+ * the tether she moves as the band has her move. To undo: `leash` below, set null.
+ *
  * NO BAND, the other eleven: `keepClear`, behind `switches.backOffToLeastRange`.
- * NOT BUILT: "while staying near her planted standard" (l.265: the tether of l.275 and l.276 is not named in
- * the data on main).
  */
 function keepBand(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, cards: Card[]): HandSays {
   const keep = keepOf(e);
   if (!keep) return 'free';
   const d = dist(e.pos, state.rider.pos);
+  const k = keys(e);
+  // The zone he planted, while it names a tether: its place and how far from it he may stand.
+  const leash = bag.zone && typeof bag.zone.tether === 'number' ? { x: bag.zone.x, y: bag.zone.y, far: bag.zone.tether } : null;
+  /** One step of his own gait along a unit bearing, under the solids' rule; he faces the rider. */
+  const walk = (dir: Vec): HandSays => {
+    const len = host.stride(e, keep.gait);
+    const went = host.step(e, dir.x * len, dir.y * len);
+    const hz = ctx.data.stepHz;
+    e.vel = { x: dir.x * len * went * hz, y: dir.y * len * went * hz };
+    faceRider(state, e);
+    return 'busy';
+  };
+  const stand = (): HandSays => {
+    e.vel = { x: 0, y: 0 };
+    faceRider(state, e);
+    return 'busy';
+  };
+  /** True when a stride along the bearing would end beyond the tether. */
+  const leaves = (dir: Vec): boolean => {
+    if (!leash) return false;
+    const len = host.stride(e, keep.gait);
+    return dist({ x: e.pos.x + dir.x * len, y: e.pos.y + dir.y * len }, leash) > leash.far;
+  };
+  if (leash && dist(e.pos, leash) > leash.far) return walk(bearing(e.pos, leash, { x: k.fx, y: k.fy }));
   // Where the backing off begins, where it ends, and whether the module takes him once he is clear.
   let begin: number;
   let end: number;
@@ -514,7 +585,7 @@ function keepBand(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   if (keep.band) {
     if (d > keep.band.to) {
       bag.back = false;
-      return 'free';
+      return leaves(bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy })) ? stand() : 'free';
     }
     begin = keep.band.retreat;
     end = keep.band.from;
@@ -531,23 +602,15 @@ function keepBand(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   }
   if (d >= end) bag.back = false;
   else if (d < begin) bag.back = true;
-  const k = keys(e);
   if (bag.back) {
     const away = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
-    const len = host.stride(e, keep.gait);
-    const went = host.step(e, away.x * len, away.y * len);
-    const hz = ctx.data.stepHz;
-    e.vel = { x: away.x * len * went * hz, y: away.y * len * went * hz };
-    faceRider(state, e);
-    return 'busy';
+    return leaves(away) ? stand() : walk(away);
   }
   // Clear of the rider. Where the module's pursuit takes him it does so from a stride past the edge on: on
   // the edge itself he stands, or a move that is ready and held (the land's WarningBudget is full) would
   // have him step in and out of it tick by tick.
-  if (pursues && d >= begin + host.stride(e, keep.gait)) return 'free';
-  e.vel = { x: 0, y: 0 };
-  faceRider(state, e);
-  return 'busy';
+  if (pursues && d >= begin + host.stride(e, keep.gait) && !leaves(bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy }))) return 'free';
+  return stand();
 }
 
 /**
@@ -681,7 +744,7 @@ export const elites: Hand = {
       for (let at = 0; at < cards.length; at++) {
         if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!)) continue;
         const lock = cards[at]!.when(look);
-        if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock)) continue;
+        if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, host, cards[at]!)) continue;
         beginCard(state, e, host, bag, cards, at, lock);
         break;
       }

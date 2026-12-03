@@ -1,0 +1,145 @@
+{
+  "made_by": "assets-src/props-la1/make.py",
+  "pack": "la1",
+  "shadow": {
+    "from": "game-plan/BALANCE-feel.md l.216",
+    "rgb": "#101112",
+    "wL": 0.75,
+    "hL": 0.24,
+    "alphaPct": 35.0,
+    "featherL": 0.052
+  },
+  "things": [
+    {
+      "kind": "prop",
+      "look": "standard",
+      "form": "*",
+      "frame": "props-la1/crate",
+      "wL": 1.1092,
+      "hovers": false,
+      "breaks": [
+        "props-la1/crate_break_0",
+        "props-la1/crate_break_1"
+      ]
+    },
+    {
+      "kind": "prop",
+      "look": "food",
+      "form": "*",
+      "frame": "props-la1/food_barrel",
+      "wL": 1.1092,
+      "hovers": false,
+      "breaks": [
+        "props-la1/food_barrel_break_0",
+        "props-la1/food_barrel_break_1"
+      ]
+    },
+    {
+      "kind": "gem",
+      "look": "tier0",
+      "form": "*",
+      "frame": "props-la1/gem_tier0",
+      "wL": 0.22,
+      "hovers": true
+    },
+    {
+      "kind": "gem",
+      "look": "tier1",
+      "form": "*",
+      "frame": "props-la1/gem_tier1",
+      "wL": 0.4217,
+      "hovers": true
+    },
+    {
+      "kind": "gem",
+      "look": "tier2",
+      "form": "*",
+      "frame": "props-la1/gem_tier2",
+      "wL": 0.5225,
+      "hovers": true
+    },
+    {
+      "kind": "coin",
+      "look": "coin",
+      "form": "*",
+      "frame": "props-la1/coin",
+      "wL": 0.2964,
+      "hovers": false
+    },
+    {
+      "kind": "coin",
+      "look": "pouch",
+      "form": "*",
+      "frame": "props-la1/pouch",
+      "wL": 0.3483,
+      "hovers": false
+    },
+    {
+      "kind": "coin",
+      "look": "purse",
+      "form": "*",
+      "frame": "props-la1/purse",
+      "wL": 0.5347,
+      "hovers": false
+    },
+    {
+      "kind": "chest",
+      "look": "",
+      "form": "elite",
+      "frame": "props-la1/chest_elite",
+      "wL": 0.5378,
+      "hovers": false,
+      "open": "props-la1/chest_elite_open"
+    },
+    {
+      "kind": "chest",
+      "look": "",
+      "form": "boss",
+      "frame": "props-la1/chest_boss",
+      "wL": 0.6386,
+      "hovers": false,
+      "open": "props-la1/chest_boss_open"
+    },
+    {
+      "kind": "chest",
+      "look": "",
+      "form": "war",
+      "frame": "props-la1/chest_war",
+      "wL": 0.8769,
+      "hovers": false,
+      "open": "props-la1/chest_war_open"
+    },
+    {
+      "kind": "pickup",
+      "look": "food",
+      "form": "*",
+      "frame": "props-la1/pickup_food",
+      "wL": 0.5378,
+      "hovers": false
+    },
+    {
+      "kind": "pickup",
+      "look": "horn",
+      "form": "*",
+      "frame": "props-la1/pickup_horn",
+      "wL": 0.5806,
+      "hovers": false
+    },
+    {
+      "kind": "pickup",
+      "look": "phial",
+      "form": "*",
+      "frame": "props-la1/pickup_phial",
+      "wL": 0.3544,
+      "hovers": false
+    },
+    {
+      "kind": "pickup",
+      "look": "keg",
+      "form": "*",
+      "frame": "props-la1/pickup_keg",
+      "wL": 0.7425,
+      "hovers": false
+    }
+  ]
+}

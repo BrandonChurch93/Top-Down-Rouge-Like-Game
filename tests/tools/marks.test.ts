@@ -2,25 +2,34 @@
 // beside its row of ASSETS.md (the lead's order of Dec 3, 2026, 1:15 AM MT; Partner's ruling of 1:11 AM MT).
 // Every file here is built in the test, byte by byte: a PNG with a content credentials block as the picture
 // tool writes it (one chunk caBX, JUMBF boxes, CBOR inside), with made-up names for the models and makers.
-// No picture of the repo is opened and none is written.
-import { createHash } from 'node:crypto';
+// No picture of the repo is opened and none is written. Where a block must hold together (the mapper's row
+// O150: the signature is checked), it is signed here by a key pair made as the test starts, under certificates
+// laid here byte by byte: no key is kept in the repo, and none of the names is anybody's.
+import { constants, createHash, generateKeyPairSync, sign as signBytes, type KeyObject } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BLOCK_CHUNK, cborItem, jumbfBoxes, markOf, pngChunks, readBlock } from '../../tools/lib/c2pa.mjs';
-import { cells, check, coded, MARKS, norm, recipeFor, refusedOf, refusedWord, rightsOf, rowsOf, saysWhy, secondOf, tableOf, termsOf, tracesOf } from '../../tools/marks.mjs';
+import { BLOCK_CHUNK, BLOCK_PLACE, blocksOf, cborItem, jpegBlocks, jumbfBoxes, kindOf, markOf, pngChunks, readBlock, webpChunks } from '../../tools/lib/c2pa.mjs';
+import { hashLeavingOut, proofOf, SIGNATURES, toBeSigned } from '../../tools/lib/c2pa-proof.mjs';
+import { askOf, cells, check, coded, isTypeface, judge, MARKS, norm, recipeFor, refusedOf, refusedWord, rightsOf, rowsOf, saysWhy, secondOf, tableOf, termsOf, tracesOf } from '../../tools/marks.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const enc = new TextEncoder();
 const cat = (...parts: (Uint8Array | number[])[]) => Uint8Array.from(parts.flatMap((p) => [...p]));
 const u32 = (n: number) => [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255];
 
-// ---- CBOR, as much as a block needs: words, lists, maps.
-const head = (major: number, n: number) => (n < 24 ? [(major << 5) | n] : n < 256 ? [(major << 5) | 24, n] : [(major << 5) | 25, n >> 8, n & 255]);
+// ---- CBOR, as much as a block needs: words, bytes, counts, nothing, lists, maps (a Map where a key is a count).
+const head = (major: number, n: number) => (n < 24 ? [(major << 5) | n] : n < 256 ? [(major << 5) | 24, n] : n < 65536 ? [(major << 5) | 25, n >> 8, n & 255] : [(major << 5) | 26, ...u32(n)]);
+/** A count written four bytes wide whatever it is, so that a block's length does not turn on it. */
+class Wide { constructor(readonly n: number) {} }
 function cbor(x: unknown): Uint8Array {
   if (typeof x === 'string') { const b = enc.encode(x); return cat(head(3, b.length), b); }
+  if (typeof x === 'number') return Uint8Array.from(x < 0 ? head(1, -1 - x) : head(0, x));
+  if (x === null) return Uint8Array.of(0xf6);
+  if (x instanceof Wide) return Uint8Array.from([0x1a, ...u32(x.n)]);
+  if (x instanceof Uint8Array) return cat(head(2, x.length), x);
   if (Array.isArray(x)) return cat(head(4, x.length), ...x.map(cbor));
-  const entries = Object.entries(x as Record<string, unknown>);
+  const entries = x instanceof Map ? [...x] : Object.entries(x as Record<string, unknown>);
   return cat(head(5, entries.length), ...entries.flatMap(([k, v]) => [cbor(k), cbor(v)]));
 }
 
@@ -40,6 +49,94 @@ function blockOf(model: string, service = 'Good Media Service API') {
   const actions = { actions: [{ action: 'c2pa.created', when: WHEN, softwareAgent: { name: 'API', version: model }, digitalSourceType: SOURCE }, { action: 'c2pa.converted', when: WHEN }] };
   const claim = { instanceID: 'xmp:iid:0', claim_generator_info: { name: service } };
   return superbox('c2pa', superbox('urn:c2pa:0', superbox('c2pa.assertions', superbox('c2pa.actions.v2', box('cbor', cbor(actions)))), superbox('c2pa.claim.v2', box('cbor', cbor(claim)))));
+}
+
+// ---- A block that holds together: its assertions hashed into the claim, the file's other bytes hashed into
+// the assertion `c2pa.hash.data`, the claim signed (COSE_Sign1) under a certificate the block carries.
+// DER, as much as a certificate needs.
+const der = (tag: number, ...parts: (Uint8Array | number[])[]) => {
+  const body = cat(...parts);
+  return cat([tag], body.length < 128 ? [body.length] : body.length < 256 ? [0x81, body.length] : [0x82, body.length >> 8, body.length & 255], body);
+};
+// The names of X.509 by their numbers: ecdsa-with-SHA256, organisation, common name.
+const OID = { ecdsaSha256: [0x2a, 0x86, 0x48, 0xce, 0x3d, 0x04, 0x03, 0x02], organisation: [0x55, 0x04, 0x0a], commonName: [0x55, 0x04, 0x03] };
+type Holder = { o: string, cn: string };
+const nameOf = (h: Holder) => der(0x30, der(0x31, der(0x30, der(6, OID.organisation), der(0x0c, enc.encode(h.o)))), der(0x31, der(0x30, der(6, OID.commonName), der(0x0c, enc.encode(h.cn)))));
+/** A certificate of the first version: `holder`'s key, signed by `issuer`'s. */
+function certOf(holder: Holder, key: KeyObject, issuer: Holder, issuerKey: KeyObject, from = '260101000000Z', to = '360101000000Z') {
+  const alg = der(0x30, der(6, OID.ecdsaSha256));
+  const tbs = der(0x30, der(2, [1]), alg, nameOf(issuer), der(0x30, der(0x17, enc.encode(from)), der(0x17, enc.encode(to))), nameOf(holder), new Uint8Array(key.export({ type: 'spki', format: 'der' })));
+  return der(0x30, tbs, alg, der(3, [0], new Uint8Array(signBytes('sha256', tbs, issuerKey))));
+}
+const pair = () => generateKeyPairSync('ec', { namedCurve: 'prime256v1' });
+const MAKER = { o: 'Good Maker, LLC', cn: 'Good Media Service' };
+const HOUSE = { o: 'Signing House Inc.', cn: 'Signing House CA' };
+const house = pair();
+const maker = pair();
+const stranger = pair();
+const HOUSE_CERT = certOf(HOUSE, house.publicKey, HOUSE, house.privateKey);
+const MAKER_CERT = certOf(MAKER, maker.publicKey, HOUSE, house.privateKey);
+
+/** How a file of each kind is laid around its block, and the range of the file the block's hash leaves out. */
+const LAY: Record<string, (block: Uint8Array, picture: number) => { file: Uint8Array, start: number, length: number }> = {
+  png: (block, picture) => {
+    const before = cat(SIGN, chunk('IHDR', new Uint8Array(13).fill(picture)));
+    const mid = chunk(BLOCK_CHUNK, block);
+    return { file: cat(before, mid, chunk('IEND', new Uint8Array(0))), start: before.length, length: mid.length };
+  },
+  // SOI; the block's box in two APP11 segments, each with the box's head again; a start of scan; EOI.
+  jpeg: (block, picture) => {
+    const half = 8 + ((block.length - 8) >> 1);
+    const segment = (z: number, piece: Uint8Array) => cat([0xff, 0xeb, ((18 + piece.length) >> 8) & 255, (18 + piece.length) & 255], enc.encode('JP'), [0, 1], u32(z), block.subarray(0, 8), piece);
+    const mid = cat(segment(1, block.subarray(8, half)), segment(2, block.subarray(half)));
+    return { file: cat([0xff, 0xd8], mid, [0xff, 0xda, 0, 4, picture, picture, 0xff, 0xd9]), start: 2, length: mid.length };
+  },
+  webp: (block, picture) => {
+    const riff = (type: string, data: Uint8Array) => cat(enc.encode(type), [...u32(data.length)].reverse(), data, data.length % 2 ? [0] : []);
+    const first = riff('VP8 ', new Uint8Array(6).fill(picture));
+    const mid = riff('C2PA', block);
+    return { file: cat(enc.encode('RIFF'), [...u32(4 + first.length + mid.length)].reverse(), enc.encode('WEBP'), first, mid), start: 12 + first.length, length: mid.length };
+  },
+};
+type Signing = { kind?: string, service?: string, picture?: number, when?: string, alg?: number, key?: KeyObject, chain?: Uint8Array[], unsigned?: boolean };
+/** A whole picture file whose block holds together and is the file's, but for what `o` spoils. */
+function signed(model: string, o: Signing = {}): Uint8Array {
+  const lay = LAY[o.kind ?? 'png'];
+  const picture = o.picture ?? 7;
+  const when = o.when ?? WHEN;
+  const actions = superbox('c2pa.actions.v2', box('cbor', cbor({ actions: [{ action: 'c2pa.created', when, softwareAgent: { name: 'API', version: model }, digitalSourceType: SOURCE }, { action: 'c2pa.converted', when }] })));
+  const sha = (bytes: Uint8Array) => new Uint8Array(createHash('sha256').update(bytes).digest());
+  const blockWith = (start: number, length: number, fileHash: Uint8Array) => {
+    const hash = superbox('c2pa.hash.data', box('cbor', cbor({ exclusions: [{ start: new Wide(start), length: new Wide(length) }], alg: 'sha256', hash: fileHash, name: 'jumbf manifest' })));
+    // An assertion's hash is of its box's contents: all of it after the eight bytes of its head.
+    const claim = cbor({
+      instanceID: 'xmp:iid:0', claim_generator_info: { name: o.service ?? 'Good Media Service API' }, alg: 'sha256', signature: 'self#jumbf=c2pa.signature',
+      created_assertions: [{ url: 'self#jumbf=c2pa.assertions/c2pa.actions.v2', hash: sha(actions.subarray(8)) }, { url: 'self#jumbf=c2pa.assertions/c2pa.hash.data', hash: sha(hash.subarray(8)) }],
+    });
+    const alg = o.alg ?? -7;
+    const kind = (SIGNATURES as Record<string, { hash: string | null, pss?: number }>)[String(alg)];
+    const protectedHead = cbor(new Map<number, unknown>([[1, alg], [33, o.chain ?? [MAKER_CERT, HOUSE_CERT]]]));
+    const key = o.key ?? maker.privateKey;
+    const signature = new Uint8Array(signBytes(kind.hash, toBeSigned(protectedHead, claim), kind.pss ? { key, padding: constants.RSA_PKCS1_PSS_PADDING, saltLength: kind.pss } : { key, dsaEncoding: 'ieee-p1363' }));
+    // The tag 18 says COSE_Sign1; the payload is null, the claim being it.
+    const cose = cat([0xd2], cbor([protectedHead, {}, null, signature]));
+    return superbox('c2pa', superbox('urn:c2pa:0', superbox('c2pa.assertions', actions, hash), superbox('c2pa.claim.v2', box('cbor', claim)), ...(o.unsigned ? [] : [superbox('c2pa.signature', box('cbor', cose))])));
+  };
+  // The block's length does not turn on what it holds of the file, so the file is laid once to learn the range.
+  const first = lay(blockWith(0, 0, new Uint8Array(32)), picture);
+  const outside = cat(first.file.subarray(0, first.start), first.file.subarray(first.start + first.length));
+  const whole = lay(blockWith(first.start, first.length, sha(outside)), picture);
+  if (whole.file.length !== first.file.length) throw new Error('the test laid a block whose length turned on its hash');
+  return whole.file;
+}
+/** The file with one run of bytes put for another of the same length, where it first stands. */
+function swapped(file: Uint8Array, from: string, to: string): Uint8Array {
+  const a = enc.encode(from);
+  const at = file.findIndex((_, i) => a.every((b, j) => file[i + j] === b));
+  if (at < 0 || a.length !== enc.encode(to).length) throw new Error(`the test cannot put ${to} for ${from}`);
+  const out = file.slice();
+  out.set(enc.encode(to), at);
+  return out;
 }
 
 describe('the content credentials block of a PNG file', () => {
@@ -77,9 +174,9 @@ describe('the content credentials block of a PNG file', () => {
   });
 
   it('tells a file with no block from a file it cannot read and from a block it cannot read', () => {
-    expect(markOf(png(null))).toEqual({ block: false, bytes: 0, fault: null, made: null });
+    expect(markOf(png(null))).toEqual({ block: false, bytes: 0, fault: null, made: null, place: BLOCK_PLACE.png, data: null });
     expect(markOf(enc.encode('JFIF, not a PNG')).block).toBeNull();
-    expect(markOf(enc.encode('JFIF, not a PNG')).fault).toBe('not a PNG file');
+    expect(markOf(enc.encode('JFIF, not a PNG')).fault).toBe('not a PNG, a JPEG or a WebP file');
     const broken = markOf(png(blockOf('model-a-1').subarray(0, 60)));
     expect(broken.block).toBe(true);
     expect(broken.made).toBeNull();
@@ -204,11 +301,11 @@ describe('the ledger\'s tables and rules', () => {
 });
 
 describe('the check of every picture against its row', () => {
-  const good = png(blockOf('model-a-1'));
+  const good = signed('model-a-1');
   const named = '`generate_image`, `model_a_1`, `background: transparent`';
 
   it('passes a kept original whose row names the model its file says, and a take not kept with no row', () => {
-    const r = check(sourceOf({ 'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.png`, named)]), [`${ORIGINAL}/a.png`]: good, [`${ORIGINAL}/not-kept/b.png`]: png(blockOf('model-a-2')), [`${ORIGINAL}/prompts.json`]: '{}' }));
+    const r = check(sourceOf({ 'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.png`, named)]), [`${ORIGINAL}/a.png`]: good, [`${ORIGINAL}/not-kept/b.png`]: signed('model-a-2'), [`${ORIGINAL}/prompts.json`]: '{}' }));
     expect(r.faults).toEqual([]);
     expect(r.lines.length).toBe(2);
     expect(r.lines[0]).toContain('model model-a-1; service Good Media Service API; made 2026-12-03T08:02:06Z');
@@ -220,8 +317,8 @@ describe('the check of every picture against its row', () => {
   it('fails a file whose block is the refused maker\'s, kept or not, by its model or by a name it gives', () => {
     const r = check(sourceOf({
       'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.png`, '`generate_image`, `badmodel_5`')]),
-      [`${ORIGINAL}/a.png`]: png(blockOf('badmodel-5')),
-      [`${ORIGINAL}/not-kept/b.png`]: png(blockOf('v9', 'BadMaker Image Service')),
+      [`${ORIGINAL}/a.png`]: signed('badmodel-5'),
+      [`${ORIGINAL}/not-kept/b.png`]: signed('v9', { service: 'BadMaker Image Service' }),
     }));
     expect(r.faults.length).toBe(2);
     expect(r.faults[0]).toContain(`${ORIGINAL}/a.png: made by the refused maker (BadMaker (BadPlus Pte. Ltd.)): its model badmodel-5 is \`badmodel_5\``);
@@ -236,11 +333,11 @@ describe('the check of every picture against its row', () => {
     const none = check(sourceOf({ 'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.png`, '`generate_image`, the default model (`model` not set)')]), [`${ORIGINAL}/a.png`]: good }));
     expect(none.faults.length).toBe(1);
     expect(none.faults[0]).toContain('names no model: write `model-a-1` in its cell Tool and model');
-    const wider = check(sourceOf({ 'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.png`, '`generate_image`, `model_a_1`')]), [`${ORIGINAL}/a.png`]: png(blockOf('model-a')) }));
+    const wider = check(sourceOf({ 'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.png`, '`generate_image`, `model_a_1`')]), [`${ORIGINAL}/a.png`]: signed('model-a') }));
     expect(wider.faults).toEqual([]);
     expect(wider.lines[0]).toContain('the row names `model_a_1`, which the file bears out as far as it says');
     // The file's own word in the row is the model named, though the terms table does not hold it.
-    expect(check(sourceOf({ 'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.png`, '`generate_image`, `model-a`')]), [`${ORIGINAL}/a.png`]: png(blockOf('model-a')) })).faults).toEqual([]);
+    expect(check(sourceOf({ 'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.png`, '`generate_image`, `model-a`')]), [`${ORIGINAL}/a.png`]: signed('model-a') })).faults).toEqual([]);
   });
 
   it('fails a kept original with no block and no line that says why, and passes it when its row or its recipe says so', () => {
@@ -270,7 +367,7 @@ describe('the check of every picture against its row', () => {
     expect(r.faults.length).toBe(3);
     expect(r.faults.some((f) => f.startsWith(`${ORIGINAL}/a.png: its block cannot be read`))).toBe(true);
     expect(r.faults.some((f) => f.startsWith(`${ORIGINAL}/c.png: the row at ASSETS.md l.`) && f.endsWith('it is not in the tree'))).toBe(true);
-    expect(r.faults.some((f) => f.startsWith(`${ORIGINAL}/d.jpg: the file cannot be read for a block (not a PNG file)`))).toBe(true);
+    expect(r.faults.some((f) => f.startsWith(`${ORIGINAL}/d.jpg: the file cannot be read for a block (not a PNG, a JPEG or a WebP file)`))).toBe(true);
     expect(r.lines.some((l) => l.startsWith(`${ORIGINAL}/e.png: not in the tree`) && l.endsWith('(dropped)'))).toBe(true);
   });
 
@@ -300,7 +397,7 @@ describe('the check of every picture against its row', () => {
 // ---- Rule 3 (Partner, Dec 3, 2026, 1:16 AM MT): each shipped file is traced to its marked original by the
 // packer's pack.json (pipeline/art/PACK.md). The packs here are made up, in the shape that file gives.
 describe('what ships, traced to its marked originals', () => {
-  const good = png(blockOf('model-a-1'));
+  const good = signed('model-a-1');
   const named = '`generate_image`, `model_a_1`';
   const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
   const PACK = `${MARKS.shipped}/la1`;
@@ -357,7 +454,7 @@ describe('what ships, traced to its marked originals', () => {
     // Gone: the row of ASSETS.md and the pack both name it.
     expect(check(files(A)).faults.filter((f) => f.includes('is not in the repo'))).toEqual([`${A}: an original of ${PACK}/la1-0.webp is not in the repo`]);
     // Changed: another file under the same name.
-    const changed = check(tree({ [A]: png(blockOf('model-a-2')) }));
+    const changed = check(tree({ [A]: signed('model-a-2') }));
     expect(changed.faults.some((f) => f.startsWith(`${A}: an original of ${PACK}/la1-0.webp is not the file the row was written from`) && f.endsWith('an original is never changed'))).toBe(true);
     // No sha256 in the row.
     expect(check(tree({}, { originals: { [A]: sha(good) } })).faults).toEqual([expect.stringContaining(`names the original ${B} (frame part-one/walk_0) with no sha256`) as unknown as string]);
@@ -395,5 +492,324 @@ describe('what ships, traced to its marked originals', () => {
     expect(dropped.pictures[0].originals?.map((o: { row: number | null }) => o.row !== null)).toEqual([true, false]);
     // On this tree the call stands and answers for nothing shipped.
     expect(rightsOf({})).toEqual({ pictures: [], sounds: [] });
+  });
+});
+
+// ---- The mapper's row O150, first part: "no signature is checked". A block is asked whether it holds
+// together and is its file's (tools/lib/c2pa-proof.mjs). Every file is signed here; the one real file the
+// proof was run on is in the report, not in the repo's tests (no picture of the repo is opened here).
+describe('whether a block holds together and is its file\'s', () => {
+  const ask = (file: Uint8Array, at: Date | null = null) => { const m = markOf(file); return proofOf(file, m.data as Uint8Array, { at }); };
+
+  it('passes a block whose assertions, hash of the file and signature all hold, and says what it did not ask', () => {
+    const p = ask(signed('model-a-1'), new Date(WHEN));
+    expect(p.faults).toEqual([]);
+    expect([p.assertions, p.bound, p.signed, p.chain]).toEqual([true, true, true, true]);
+    expect([p.alg, p.certificates]).toEqual(['ES256', [MAKER_CERT, HOUSE_CERT].length]);
+    // A comma in the holder's name is given as it is written, not as the certificate's text guards it.
+    expect([p.signer, p.issuer]).toEqual([`${MAKER.o}, ${MAKER.cn}`, `${HOUSE.o}, ${HOUSE.cn}`]);
+    expect(p.said).toContain(`signed (ES256) by the key of the certificate it carries (${MAKER.o}, ${MAKER.cn})`);
+    expect(p.said).toContain('no root is held here');
+  });
+
+  it('fails a picture changed after it was signed, and a block lifted into another file', () => {
+    const file = signed('model-a-1');
+    const changed = file.slice();
+    // A byte of the picture's own head, outside the range the block leaves out.
+    changed[SIGN.length + 8] ^= 1;
+    const p = ask(changed);
+    expect([p.assertions, p.bound, p.signed]).toEqual([true, false, true]);
+    expect(p.faults).toEqual([expect.stringContaining('it is not of this file\'s bytes')]);
+    const lifted = LAY.png(markOf(file).data as Uint8Array, 9).file;
+    expect(readBlock(markOf(lifted).data as Uint8Array).model).toBe('model-a-1');
+    expect(ask(lifted).bound).toBe(false);
+    expect(ask(LAY.png(markOf(file).data as Uint8Array, 7).file).faults).toEqual([]);
+  });
+
+  it('fails a block whose words were changed after the claim was signed: the model\'s name stands in an assertion', () => {
+    const forged = swapped(signed('badmodel-5'), 'badmodel-5', 'model-a-10');
+    expect(markOf(forged).made?.model).toBe('model-a-10');
+    const p = ask(forged);
+    expect([p.assertions, p.bound, p.signed]).toEqual([false, true, true]);
+    expect(p.faults).toEqual([expect.stringContaining('c2pa.actions.v2 is not the one the claim holds the hash of')]);
+    // The claim's own words are under the signature.
+    const claimed = ask(swapped(signed('model-a-1'), 'xmp:iid:0', 'xmp:iid:1'));
+    expect([claimed.assertions, claimed.signed]).toEqual([true, false]);
+    expect(claimed.faults).toEqual([expect.stringContaining('its signature (ES256) does not hold under the certificate it carries')]);
+  });
+
+  it('fails a signature made by another key than the certificate\'s, certificates that do not sign one another, and a block with no signature', () => {
+    const other = ask(signed('model-a-1', { key: stranger.privateKey }));
+    expect([other.assertions, other.bound, other.signed, other.chain]).toEqual([true, true, false, true]);
+    const loose = ask(signed('model-a-1', { chain: [MAKER_CERT, certOf(HOUSE, stranger.publicKey, HOUSE, stranger.privateKey)] }));
+    expect([loose.signed, loose.chain]).toEqual([true, false]);
+    expect(loose.faults).toEqual(['the certificates it carries do not sign one another in their order']);
+    const none = ask(signed('model-a-1', { unsigned: true }));
+    expect([none.assertions, none.bound, none.signed]).toEqual([true, true, null]);
+    expect(none.faults).toEqual(['its signature cannot be checked (it holds no signature)']);
+    expect(none.said).toContain('signature not checked');
+    // A block with no claim over its assertions, as the bare one above: nothing of it can be asked.
+    const bare = png(blockOf('model-a-1'));
+    expect(ask(bare).faults.length).toBeGreaterThan(0);
+    expect(ask(bare).signed).toBeNull();
+  });
+
+  it('fails a certificate that was not good at the second of making, where the second is given', () => {
+    const old = [certOf(MAKER, maker.publicKey, HOUSE, house.privateKey, '200101000000Z', '210101000000Z'), HOUSE_CERT];
+    const p = ask(signed('model-a-1', { chain: old }), new Date(WHEN));
+    expect([p.signed, p.chain]).toEqual([true, true]);
+    expect(p.faults).toEqual([expect.stringContaining(`a certificate it carries (${MAKER.o}, ${MAKER.cn}, good from`)]);
+    expect(ask(signed('model-a-1', { chain: old })).faults).toEqual([]);
+  });
+
+  it('reads a signature of the other kind the picture tool writes (PS256), and refuses a kind it does not know', () => {
+    const rsa = generateKeyPairSync('rsa', { modulusLength: 2048 });
+    const chain = [certOf(MAKER, rsa.publicKey, HOUSE, house.privateKey), HOUSE_CERT];
+    const p = ask(signed('model-a-1', { alg: -37, key: rsa.privateKey, chain }));
+    expect(p.faults).toEqual([]);
+    expect([p.alg, p.signed, p.chain]).toEqual(['PS256', true, true]);
+    expect(ask(swapped(signed('model-a-1', { alg: -37, key: rsa.privateKey, chain }), 'xmp:iid:0', 'xmp:iid:1')).signed).toBe(false);
+    // The count 1 of the protected head names the kind; -7 is one byte (0x26) after the key (0x01).
+    const file = signed('model-a-1');
+    const at = file.findIndex((b, i) => b === 0xa2 && file[i + 1] === 0x01 && file[i + 2] === 0x26);
+    const odd = file.slice();
+    odd[at + 2] = 0x20;
+    expect(ask(odd).faults).toEqual([expect.stringContaining('a kind this reader does not know (COSE alg -1)')]);
+  });
+
+  it('hashes a file with ranges left out, and refuses a range that does not lie in the file', () => {
+    const bytes = Uint8Array.from([1, 2, 3, 4, 5, 6]);
+    const sha = (b: number[]) => [...createHash('sha256').update(Uint8Array.from(b)).digest()];
+    expect([...hashLeavingOut(bytes, [{ start: 1, length: 2 }, { start: 4, length: 1 }], 'sha256')]).toEqual(sha([1, 4, 6]));
+    expect([...hashLeavingOut(bytes, [], 'sha256')]).toEqual(sha([1, 2, 3, 4, 5, 6]));
+    expect(() => hashLeavingOut(bytes, [{ start: 4, length: 3 }], 'sha256')).toThrow('does not lie in the file');
+    expect(() => hashLeavingOut(bytes, [{ start: 2, length: 2 }, { start: 3, length: 1 }], 'sha256')).toThrow('does not lie in the file');
+  });
+});
+
+// ---- O150, third part: "a block in a JPEG or WebP file is not read". No picture of either kind with a block
+// is in the repo or on a branch (the picture tool writes PNG), so these files are laid here by the standards'
+// words alone: ISO 19566-5 for the APP11 segments, the RIFF container for WebP.
+describe('a block in a JPEG or a WebP file', () => {
+  it('tells the three kinds of file by their first bytes', () => {
+    expect(['png', 'jpeg', 'webp'].map((k) => kindOf(signed('model-a-1', { kind: k })))).toEqual(['png', 'jpeg', 'webp']);
+    expect(kindOf(enc.encode('GIF89a'))).toBeNull();
+    expect(() => blocksOf(enc.encode('GIF89a'))).toThrow('not a PNG, a JPEG or a WebP file');
+  });
+
+  it('puts a JPEG file\'s block together from its APP11 segments, in the order of their numbers', () => {
+    const file = signed('model-a-1', { kind: 'jpeg' });
+    const block = markOf(signed('model-a-1')).data as Uint8Array;
+    expect(jpegBlocks(file).length).toBe(1);
+    expect(jpegBlocks(file)[0].length).toBe(block.length);
+    const m = markOf(file);
+    expect([m.block, m.place, m.bytes, m.made?.model]).toEqual([true, BLOCK_PLACE.jpeg, block.length, 'model-a-1']);
+    // The two segments in the other order give the same block: the packet's number orders them, not the place.
+    const lay = LAY.jpeg(block, 7);
+    const marks = [...lay.file.keys()].filter((i) => lay.file[i] === 0xff && lay.file[i + 1] === 0xeb && lay.file[i + 4] === 0x4a && lay.file[i + 5] === 0x50);
+    expect(marks.length).toBe(2);
+    const turned = cat(lay.file.subarray(0, marks[0]), lay.file.subarray(marks[1], lay.start + lay.length), lay.file.subarray(marks[0], marks[1]), lay.file.subarray(lay.start + lay.length));
+    expect([...jpegBlocks(turned)[0]]).toEqual([...block]);
+    // A file with no APP11 segment has no block; one whose APP11 box is no store has none either.
+    expect(markOf(Uint8Array.from([0xff, 0xd8, 0xff, 0xda, 0, 2, 0xff, 0xd9]))).toEqual({ block: false, bytes: 0, fault: null, made: null, place: BLOCK_PLACE.jpeg, data: null });
+    expect(markOf(LAY.jpeg(box('free', new Uint8Array(40)), 7).file).block).toBe(false);
+    expect(markOf(file.subarray(0, 40)).fault).toContain('runs past the file\'s end');
+  });
+
+  it('finds a WebP file\'s block in its chunk C2PA', () => {
+    const file = signed('model-a-1', { kind: 'webp' });
+    expect(webpChunks(file).map((c) => c.type)).toEqual(['VP8 ', 'C2PA']);
+    const m = markOf(file);
+    expect([m.block, m.place, m.made?.model]).toEqual([true, BLOCK_PLACE.webp, 'model-a-1']);
+    expect(markOf(LAY.webp(new Uint8Array(0), 7).file.subarray(0, 12 + 8 + 6)).block).toBe(false);
+    expect(markOf(file.subarray(0, file.length - 9)).fault).toContain('runs past the file\'s end');
+  });
+
+  it('asks a JPEG and a WebP block the same three things as a PNG\'s', () => {
+    for (const kind of ['jpeg', 'webp']) {
+      const file = signed('model-a-1', { kind });
+      const { mark, proof } = askOf(file);
+      expect(mark.block).toBe(true);
+      expect(proof?.faults).toEqual([]);
+      expect([proof?.assertions, proof?.bound, proof?.signed, proof?.chain]).toEqual([true, true, true, true]);
+      expect(askOf(swapped(file, 'model-a-1', 'model-a-2')).proof?.assertions).toBe(false);
+      // The last bytes but two are the picture's own in the JPEG; the six after the first chunk's head in the WebP.
+      const changed = file.slice();
+      changed[kind === 'jpeg' ? file.length - 3 : 12 + 8] ^= 1;
+      expect(askOf(changed).proof?.bound).toBe(false);
+    }
+  });
+
+  it('checks a kept original of either kind against its row as it does a PNG', () => {
+    const named = '`generate_image`, `model_a_1`';
+    const r = check(sourceOf({
+      'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.jpg`, named), row(`${ORIGINAL}/b.webp`, named), row(`${ORIGINAL}/c.jpg`, named)]),
+      [`${ORIGINAL}/a.jpg`]: signed('model-a-1', { kind: 'jpeg' }),
+      [`${ORIGINAL}/b.webp`]: signed('model-a-2', { kind: 'webp' }),
+      [`${ORIGINAL}/c.jpg`]: Uint8Array.from([0xff, 0xd8, 0xff, 0xda, 0, 2, 0xff, 0xd9]),
+    }));
+    expect(r.lines.find((l) => l.startsWith(`${ORIGINAL}/a.jpg`))).toContain(`block (${BLOCK_PLACE.jpeg}, `);
+    expect(r.lines.find((l) => l.startsWith(`${ORIGINAL}/c.jpg`))).toContain('none (no block in its APP11 segments)');
+    expect(r.faults.length).toBe(2);
+    expect(r.faults.some((f) => f.startsWith(`${ORIGINAL}/b.webp: the file says model-a-2`))).toBe(true);
+    expect(r.faults.some((f) => f.startsWith(`${ORIGINAL}/c.jpg: a kept original with no block`))).toBe(true);
+  });
+});
+
+describe('the check, with the block asked whether it holds', () => {
+  const named = '`generate_image`, `model_a_1`';
+  const A = `${ORIGINAL}/a.png`;
+
+  it('says in each line who signed the block and what was not asked', () => {
+    const r = check(sourceOf({ 'ASSETS.md': ledgerOf([row(A, named)]), [A]: signed('model-a-1') }));
+    expect(r.faults).toEqual([]);
+    expect(r.lines[0]).toContain(`signed (ES256) by the key of the certificate it carries (${MAKER.o}, ${MAKER.cn})`);
+    expect(r.lines[0]).toContain('who holds that certificate is not checked');
+    expect(r.pictures[0].proof).toEqual({ assertions: true, bound: true, signed: true, chain: true, alg: 'ES256', signer: `${MAKER.o}, ${MAKER.cn}`, issuer: `${HOUSE.o}, ${HOUSE.cn}`, certificates: [MAKER_CERT, HOUSE_CERT].length });
+  });
+
+  it('fails a refused model\'s file whose block was rewritten to name a good one: the first rule cannot be passed by changing the words', () => {
+    const forged = swapped(signed('badmodel-5'), 'badmodel-5', 'model-a-10');
+    // Without the proof the forged file would pass: its words name a model that is not refused, and its row agrees.
+    expect(judge({ path: A, mark: markOf(forged), row: { line: 1, model: '`generate_image`, `model_a_10`', dropped: false }, recipe: null, known: ['model_a_1'], refused: refusedOf(ledgerOf([])) }).faults).toEqual([]);
+    const r = check(sourceOf({ 'ASSETS.md': ledgerOf([row(A, '`generate_image`, `model_a_10`')]), [A]: forged, [`${ORIGINAL}/not-kept/b.png`]: swapped(signed('badmodel-5'), 'badmodel-5', 'model-a-20') }));
+    expect(r.faults.length).toBe(2);
+    expect(r.faults.every((f) => f.includes(': its block does not hold: its assertions are not the ones the claim was signed over'))).toBe(true);
+    expect(r.faults.map((f) => f.split(':')[0])).toEqual([A, `${ORIGINAL}/not-kept/b.png`]);
+  });
+
+  it('fails a kept original that carries another picture\'s block, one changed after it was made, and one signed after its certificate ran out', () => {
+    const lifted = LAY.png(markOf(signed('model-a-1')).data as Uint8Array, 9).file;
+    expect(check(sourceOf({ 'ASSETS.md': ledgerOf([row(A, named)]), [A]: lifted })).faults).toEqual([expect.stringContaining(`${A}: its block does not hold: it is not of this file's bytes`)]);
+    const old = [certOf(MAKER, maker.publicKey, HOUSE, house.privateKey, '200101000000Z', '210101000000Z'), HOUSE_CERT];
+    expect(check(sourceOf({ 'ASSETS.md': ledgerOf([row(A, named)]), [A]: signed('model-a-1', { chain: old }) })).faults).toEqual([expect.stringContaining('not good at the second')]);
+    expect(check(sourceOf({ 'ASSETS.md': ledgerOf([row(A, named)]), [A]: signed('model-a-1', { unsigned: true }) })).faults).toEqual([`${A}: its block does not hold: its signature cannot be checked (it holds no signature)`]);
+  });
+
+  it('judges a file as before where the proof is not given, and says it was not asked', () => {
+    const file = signed('model-a-1');
+    const read = judge({ path: A, mark: markOf(file), row: { line: 1, model: named, dropped: false }, recipe: null, known: ['model_a_1'], refused: refusedOf(ledgerOf([])) });
+    expect(read.faults).toEqual([]);
+    expect(read.text).toContain('whether the block holds together was not asked');
+  });
+});
+
+// ---- O150, second part: "a shipped file outside public/assets/ is not held by rule 3".
+describe('a picture that ships from outside the packs', () => {
+  const named = '`generate_image`, `model_a_1`';
+
+  it('reads the site\'s public folder and src/ whole, beside the kept folders', () => {
+    expect(MARKS.roots).toEqual(expect.arrayContaining(['public', 'src', 'assets-src', 'references/working']));
+    expect(MARKS.shipped.startsWith('public/')).toBe(true);
+  });
+
+  it('fails by name a picture under public/ outside public/assets/, and one under src/, of each kind', () => {
+    const r = check(sourceOf({
+      'ASSETS.md': ledgerOf([]),
+      'public/logo.png': signed('model-a-1'),
+      'public/ui/frame.WEBP': 'x',
+      'src/ui/art/banner.jpeg': 'x',
+      // What is no picture, and a picture that does not ship, owe nothing here.
+      'public/fonts/face.woff2': 'x',
+      'public/data/table.json': '{}',
+      'src/ui/hud.ts': 'x',
+      'tests/fixtures/a.png': 'x',
+      'out/psnr/a.png': 'x',
+    }));
+    expect(r.faults.map((f) => f.split(':')[0])).toEqual(['public/logo.png', 'public/ui/frame.WEBP', 'src/ui/art/banner.jpeg']);
+    expect(r.faults.every((f) => f.includes(`ships from outside ${MARKS.shipped}/`))).toBe(true);
+    expect(r.shipped.map((f) => [f.file, f.pack, f.originals])).toEqual(r.faults.map((f) => [f.split(':')[0], null, null]));
+    expect(r.lines.filter((l) => l.includes(': ships; no row; FAULT')).length).toBe(r.faults.length);
+  });
+
+  it('leaves a pack\'s own files to the pack\'s row, and answers the one reader for a picture outside it', () => {
+    const tree = { 'ASSETS.md': ledgerOf([row(`${ORIGINAL}/a.png`, named)]), [`${ORIGINAL}/a.png`]: signed('model-a-1'), 'src/app/splash.png': 'x' };
+    expect(tracesOf(sourceOf(tree)).files.map((f) => f.file)).toEqual(['src/app/splash.png']);
+    expect(rightsOf({ pictures: ['src/app/splash.png'] }, sourceOf(tree)).pictures[0].originals).toBeNull();
+  });
+});
+
+// ---- R13 of kit/REQUESTS.md (the lead's mail of Dec 3, 2026, 3:10 AM MT): a kept original that is a WebP, and
+// a typeface, are held to the row's sha256 and the why-line, and are not faulted as "not a PNG file" or "no row".
+describe('a kept original that is a WebP, and a typeface', () => {
+  const named = '`generate_image`, `model_a_1`';
+  const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
+  const FACE = 'assets-src/part-one/fonts/Face-wght.ttf';
+  const PIECE = `${ORIGINAL}/panel.frame.webp`;
+  // A typeface's first four bytes (TrueType) and some more; a WebP with no chunk C2PA.
+  const face = Uint8Array.from([0, 1, 0, 0, 0, 12, 0, 128]);
+  const piece = LAY.webp(new Uint8Array(0), 7).file.subarray(0, 12 + 8 + 6);
+  const said = `none: not generated. ${MARKS.noBlockSay}: a typeface`;
+  const copied = `none: a byte copy of the planning record's cut, ${MARKS.noBlockSay}`;
+  const PACK = `${MARKS.shipped}/ui`;
+  const tree = (over: Record<string, Uint8Array | string> = {}, rows = [row(PIECE, copied), row(FACE, said)], originals: Record<string, string> = { [PIECE]: sha(piece), [FACE]: sha(face) }) => sourceOf({
+    'ASSETS.md': ledgerOf(rows),
+    [PIECE]: piece,
+    [FACE]: face,
+    [`${PACK}/kit/panel.frame.webp`]: piece,
+    [`${PACK}/fonts/Face-wght.ttf`]: face,
+    [`${PACK}/${MARKS.pack}`]: JSON.stringify({
+      packer: 'ui_kit', sheets: [{ file: 'fonts/Face-wght.ttf' }, { file: 'kit/panel.frame.webp' }],
+      frames: { 'Face-wght.ttf/whole': { sheet: 0, from: [FACE] }, 'panel.frame/whole': { sheet: 1, from: [PIECE] } },
+      sources: {}, originals,
+    }),
+    ...over,
+  });
+
+  it('tells a typeface by its first four bytes, and reads the typefaces a row names apart from its pictures', () => {
+    expect(isTypeface(face)).toBe(true);
+    expect(['OTTO', 'true', 'ttcf', 'wOFF', 'wOF2'].every((w) => isTypeface(enc.encode(`${w}....`)))).toBe(true);
+    expect([isTypeface(signed('model-a-1')), isTypeface(enc.encode('abc')), isTypeface(enc.encode('GIF89a'))]).toEqual([false, false, false]);
+    const rows = rowsOf(ledgerOf([row(PIECE, copied), row(FACE, said), row('src/ui/Face.ttf', said)])) ?? [];
+    expect(rows.map((r) => [r.files, r.faces])).toEqual([[[PIECE], []], [[], [FACE]], [[], []]]);
+    expect(recipeFor(FACE, ['assets-src/part-one/RECIPE.md'])).toBe('assets-src/part-one/RECIPE.md');
+  });
+
+  it('passes both where the row says why there is no block and the pack holds the sha256, and says so in their lines', () => {
+    const r = check(tree());
+    expect(r.faults).toEqual([]);
+    expect(r.lines.find((l) => l.startsWith(`${PIECE}:`))).toContain(`none (no chunk ${BLOCK_PLACE.webp})`);
+    expect(r.lines.find((l) => l.startsWith(`${FACE}:`))).toContain('a typeface, no picture: no block is asked of it; the row says so');
+    expect(r.lines.find((l) => l.startsWith(`${PACK}/fonts/Face-wght.ttf:`))).toContain('sha256 as the row holds, a typeface, no block (the row says so), row l.');
+    expect(r.faces).toEqual([{ path: FACE, there: true, row: expect.any(Number), typeface: true, why: 'the row says so', faults: [] }]);
+    expect(r.pictures.map((p) => p.path)).toEqual([PIECE]);
+    // The why-line may stand in the part's recipe, on a line that names the file.
+    expect(check(tree({ 'assets-src/part-one/RECIPE.md': `Face-wght.ttf: a typeface, ${MARKS.noBlockSay}` }, [row(PIECE, copied), row(FACE, 'none')])).faults).toEqual([]);
+  });
+
+  it('holds each to its why-line: a WebP original and a typeface with none fail by name', () => {
+    const r = check(tree({}, [row(PIECE, 'none: a byte copy'), row(FACE, 'none: not generated')]));
+    expect(r.faults.length).toBe(3);
+    expect(r.faults.some((f) => f.startsWith(`${PIECE}: a kept original with no block and no line that says why`))).toBe(true);
+    expect(r.faults.some((f) => f.startsWith(`${PIECE}: an original of ${PACK}/kit/panel.frame.webp carries no block and no line says why`))).toBe(true);
+    expect(r.faults.some((f) => f.startsWith(`${FACE}: a typeface with no line that says why it has no block`))).toBe(true);
+  });
+
+  it('holds each to the sha256 of its pack\'s row and to a row of its own', () => {
+    const other = Uint8Array.from([...face, 9]);
+    const changed = check(tree({ [FACE]: other, [PIECE]: LAY.webp(new Uint8Array(0), 8).file.subarray(0, 12 + 8 + 6) }));
+    expect(changed.faults.length).toBe(2);
+    expect(changed.faults.every((f) => f.includes('is not the file the row was written from') && f.endsWith('an original is never changed'))).toBe(true);
+    const rowless = check(tree({}, [row(PIECE, copied)]));
+    expect(rowless.faults).toEqual([
+      `${FACE}: an original of ${PACK}/fonts/Face-wght.ttf: a typeface with no line that says why it has no block (write \`${MARKS.noBlockSay}\` and the reason in the row's cell Tool and model, or on a line of its part's ${MARKS.recipe} that names the file)`,
+      `${FACE}: an original of ${PACK}/fonts/Face-wght.ttf has no row in the table ${MARKS.pictures} of ASSETS.md`,
+    ]);
+    const gone = check(sourceOf({ 'ASSETS.md': ledgerOf([row(FACE, said)]) }));
+    expect(gone.faults).toEqual([expect.stringContaining(`${FACE}: the row at ASSETS.md l.`)]);
+    expect(gone.faces).toEqual([{ path: FACE, there: false, row: expect.any(Number) }]);
+  });
+
+  it('loosens nothing for a picture: one under a typeface\'s name fails, a refused model\'s too, and a WebP with a block is judged by its block', () => {
+    const bad = signed('badmodel-5');
+    const hidden = check(tree({ [FACE]: bad, [`${PACK}/fonts/Face-wght.ttf`]: bad }, undefined, { [PIECE]: sha(piece), [FACE]: sha(bad) }));
+    expect(hidden.faults).toEqual([expect.stringContaining(`${FACE}: it is named as a typeface and its first bytes are a picture's (png)`)]);
+    expect(hidden.lines.find((l) => l.startsWith(`${PACK}/fonts/Face-wght.ttf:`))).toContain('NOT a typeface by its bytes');
+    expect(check(tree({ [FACE]: enc.encode('no face at all') }, undefined, { [PIECE]: sha(piece), [FACE]: sha(enc.encode('no face at all')) })).faults).toEqual([expect.stringContaining('its first bytes are no typeface\'s')]);
+    const refused = signed('badmodel-5', { kind: 'webp' });
+    const r = check(tree({ [PIECE]: refused }, [row(PIECE, named), row(FACE, said)], { [PIECE]: sha(refused), [FACE]: sha(face) }));
+    expect(r.faults.length).toBeGreaterThan(0);
+    expect(r.faults.every((f) => f.startsWith(`${PIECE}:`))).toBe(true);
+    expect(r.faults.some((f) => f.includes('badmodel'))).toBe(true);
   });
 });
