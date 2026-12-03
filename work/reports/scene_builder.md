@@ -30,7 +30,7 @@ Branch `agent/scene-26`, on SCENE 25 2d82deea (it holds 22 to 25). The lead's or
 - What is seen changes: an entry mark is painted as a round danger mark of the knight's radius (as before
   R27), not as an entry mark of its own. NOT looked at on a still of this rev.
 
-## The Hound's and the Captain's stills of main's built page, looked at (written Dec 3, 7:58 AM MT)
+## The Hound's and the Captain's stills of main's built page, looked at (written Dec 3, 7:55 AM MT)
 
 Stills of main 7fcf9876's built page (wide, LA1.1, seed 20261202, my ride B), taken for the lead's question
 of 7:36 AM and looked at now; copies under out/work/scene/built-main-7fcf9876/ (ignored by git).
