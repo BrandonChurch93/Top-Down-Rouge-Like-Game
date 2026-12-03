@@ -3,6 +3,7 @@
 // table or the layouts as carried; no word shown and no number of the game is typed.
 import { describe, expect, it } from 'vitest';
 import { planTable, settings, strings } from '../../../src/data/index';
+import rules from '../../../src/data/ui/rules.json';
 import type { SettingName } from '../../../src/data/index';
 import { each, find, kids } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
@@ -14,6 +15,7 @@ import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingRows, shareOf } from '../../../src/ui/settings-rows';
 import type { ChoiceRow, RangeRow, SettingRow } from '../../../src/ui/settings-rows';
 import { words } from '../../../src/ui/words';
+import { judge } from '../fit/measure';
 import { carried, pressable, said, unanswered, uncontrolled } from './g2-kit';
 import type { Carried } from './g2-kit';
 
@@ -186,7 +188,66 @@ const NO_FORCED_ROW: Record<string, string[]> = {
   focus_rail_and_row: ['ipad', 'sideways_phone', 'upright_phone'],
 };
 
+/** Whether a row says the forced row's words. */
+const saysForced = (row: LayoutElement): boolean => kids(row).some((k) => k.text_key === SHAKE.words);
+/** The words of a slider's row that are its value. */
+const valueWord = (row: LayoutElement): LayoutElement => kids(row).find((k) => k.role === undefined && k !== kids(row)[0] && (k.text !== undefined || k.text_key !== undefined))!;
+/** The words of a row that do not fit their room, as the fit test judges them (tests/ui/fit/measure.ts). */
+const misfits = (row: LayoutElement, file: LayoutFile): string[] => kids(row).filter((k) => k.style !== undefined && (k.text !== undefined || k.text_key !== undefined) && !judge(k, file, said(k)).fits).map((k) => k.name);
+/** The Text sizes above the first, as the rules name them. */
+const LARGER = (rules as unknown as { text_scales: number[] }).text_scales.slice([rules].length);
+const top = (el: LayoutElement): number => el.box![[el].length]!;
+const tall = (el: LayoutElement): number => el.box![el.box!.length - [el].length]!;
+
 describe('Reduce Motion and the dim row', () => {
+  it('at the larger Text sizes the forced row is taller: the list is the forced moment\'s whole list, no row on another, every word in its room', () => {
+    const calm: SettingsView = { ...viewOf({}), calm: true };
+    const value = settingRow(SHAKE.setting) as RangeRow;
+    const plainView: SettingsView = { ...viewOf({ [SHAKE.by]: OFF, [SHAKE.setting]: value.least + value.step }), calm: true };
+    const families = [...new Set(FILES.map((c) => c.family))];
+    expect(LARGER.length).toBeGreaterThan([value].length);
+    for (const scale of LARGER) {
+      let taller = [].length;
+      for (const family of families) {
+        const at = (moment: string): Carried => FILES.find((c) => c.moment === moment && c.family === family && c.file.text_scale === scale)!;
+        const plain = at(SHAKE.plain), forced = at(SHAKE.forced), who = `${family} at ${scale}`;
+        const rowsOf = (elements: LayoutElement[]): LayoutElement[] => kids(listOn(elements));
+        const under = (rows: LayoutElement[]): LayoutElement => rows[rows.findIndex((r) => kids(r).some((k) => k.text_key === `menu.settings.${SHAKE.setting}.label`)) + [scale].length]!;
+        const made = shown(plain, calm), back = shown(forced, plainView);
+        // Reduce Motion going active on the plain moment: the composed forced list, box for box and at its height, read from the file.
+        expect(shape(listOn(made)), who).toEqual(shape(listOn(forced.file.elements)));
+        expect(listOn(made).box, who).toEqual(listOn(forced.file.elements).box);
+        // And going inactive on the forced moment: the composed plain list.
+        expect(shape(listOn(back)), who).toEqual(shape(listOn(plain.file.elements)));
+        for (const [elements, file] of [[made, forced.file], [back, plain.file]] as const) {
+          const rows = rowsOf(elements);
+          // No row stands on the row under it.
+          rows.forEach((row, i) => { if (i > [].length) expect(top(rows[i - [row].length]!) + tall(rows[i - [row].length]!), `${who} ${row.name}`).toBeLessThanOrEqual(top(row)); });
+          // Every word of every row fits its room at this Text size.
+          for (const row of rows) expect(misfits(row, file), `${who} ${row.name}`).toEqual([]);
+        }
+        const shake = rowOf(made, SHAKE.setting)!, was = rowOf(plain.file.elements, SHAKE.setting)!;
+        expect(shake.state, who).toBe(DISABLED);
+        expect(saysForced(shake), who).toBe(true);
+        expect(shake.box, who).toEqual(rowOf(forced.file.elements, SHAKE.setting)!.box);
+        // The forced row's words do not fit the plain row's value box at this size: the row cannot be the plain row with other words.
+        expect(judge({ ...valueWord(was), text_key: SHAKE.words }, plain.file, words(SHAKE.words)).fits, who).toBe(false);
+        if (tall(shake) > tall(was)) {
+          taller += [family].length;
+          // The one row alone would not do: the taller row in the plain list would stand on the row under it; in the list made the row under it stands clear.
+          expect(top(was) + tall(shake), who).toBeGreaterThan(top(under(rowsOf(plain.file.elements))));
+          expect(top(shake) + tall(shake), who).toBeLessThanOrEqual(top(under(rowsOf(made))));
+          expect((listOn(made) as LayoutElement & { content_h?: number }).content_h, who).not.toBe((listOn(plain.file.elements) as LayoutElement & { content_h?: number }).content_h);
+        }
+        // Every other row says what the view holds.
+        for (const r of rowsOn(made)) { const plan = settingRow(r.setting)!; if (r.setting !== SHAKE.setting && plan.kind !== 'other') expect(reading(r.row, plan), `${who} ${r.setting}`).toBe(calm.values[r.setting]); }
+        expect(reading(rowOf(back, SHAKE.setting)!, value), who).toBe(value.least + value.step);
+      }
+      // At each larger size the forced row is taller in some window.
+      expect(taller, String(scale)).toBeGreaterThan([].length);
+    }
+  });
+
   it('Reduce Motion active: the Screen shake row is the forced row of its sibling moment, and takes no press', () => {
     const calm: SettingsView = { ...viewOf({}), calm: true };
     expect(isCalm(calm)).toBe(true);
@@ -195,7 +256,8 @@ describe('Reduce Motion and the dim row', () => {
     expect(isCalm(viewOf({ [SHAKE.by]: ON }))).toBe(true);
     const value = settingRow(SHAKE.setting) as RangeRow;
     const plainView: SettingsView = { ...viewOf({ [SHAKE.by]: OFF, [SHAKE.setting]: value.least + value.step }), calm: true };
-    let seen = [].length, taller = [].length;
+    let seen = [].length, taller = [].length, misfit = [].length;
+    const fitting: string[] = [];
     const own: Record<string, Set<string>> = {};
     for (const c of FILES) {
       const row = rowOf(c.file.elements, SHAKE.setting);
@@ -207,7 +269,6 @@ describe('Reduce Motion and the dim row', () => {
       // Reduce Motion active: the row is dim, at none, says the forced words, and takes no press.
       expect(shake.state, c.name).toBe(DISABLED);
       expect(part(shake, 'slider')!.value, c.name).toBe(shareOf(value, value.least));
-      expect(find(kids(shake), (k) => k.text_key === SHAKE.words), c.name).not.toBeNull();
       if (c.size === '') for (const control of [settingControl, lessControl, moreControl]) expect(pressable(c.file, made), c.name).not.toContain(control(SHAKE.setting));
       // Every other row says what the view holds.
       for (const r of rowsOn(made)) { const plan = settingRow(r.setting)!; if (r.setting !== SHAKE.setting && plan.kind !== 'other') expect(reading(r.row, plan), `${c.name} ${r.setting}`).toBe(calm.values[r.setting]); }
@@ -225,15 +286,23 @@ describe('Reduce Motion and the dim row', () => {
         expect(listed(made), c.name).toEqual(listed(shown(forced, calm)));
         expect(listed(back), c.name).toEqual(listed(shown(plain, plainView)));
         expect(uncontrolled(kids(shake)), c.name).toEqual(kids(rowOf(forced.file.elements, SHAKE.setting)!));
+        expect(saysForced(shake), c.name).toBe(true);
       } else {
-        // A list of its own shape has no composed forced row: the plain row is dimmed where it stands.
+        // A list of its own shape has no composed forced row: the plain row is dimmed where it stands, at none, in its own form.
         (own[c.moment] ??= new Set()).add(c.family);
         expect(shape(listOn(made)), c.name).toEqual(shape(listOn(c.file.elements)));
+        expect(saysForced(shake), c.name).toBe(false);
+        expect(numberIn(said(valueWord(shake))), c.name).toBe(value.least);
+        // OWED, and why: the forced row's words do not fit the plain row's value box.
+        if (!judge({ ...valueWord(row), text_key: SHAKE.words }, c.file, words(SHAKE.words)).fits) misfit += [c].length; else fitting.push(c.name);
       }
       // With no sibling at hand no list is taken: the plain row is dimmed where it stands, the forced row stays the file's.
       const alone = shown(c, row.state === DISABLED ? plainView : calm, true);
       expect(shape(listOn(alone)), c.name).toEqual(shape(listOn(c.file.elements)));
       expect(rowOf(alone, SHAKE.setting)!.state, c.name).toBe(DISABLED);
+      expect(saysForced(rowOf(alone, SHAKE.setting)!), c.name).toBe(row.state === DISABLED);
+      // Every word of the row as it is shown fits its room, at the file's own Text size.
+      for (const elements of [made, back, alone]) expect(misfits(rowOf(elements, SHAKE.setting)!, c.file), c.name).toEqual([]);
       // Why the whole list and not the one row: at a larger Text size the forced row is taller than the plain one.
       if (JSON.stringify(rowOf(forced.file.elements, SHAKE.setting)!.box) !== JSON.stringify(rowOf(plain.file.elements, SHAKE.setting)!.box)) taller += [c].length;
       seen += [c].length;
@@ -242,6 +311,9 @@ describe('Reduce Motion and the dim row', () => {
     expect(taller).toBeGreaterThan([].length);
     // OWED: the moments whose list has no composed forced row, with the families it lacks it in.
     expect(Object.fromEntries(Object.entries(own).map(([m, f]) => [m, [...f].sort()]))).toEqual(NO_FORCED_ROW);
+    // MEASURED: on none of those lists, at no Text size, do the forced row's words fit the plain row's value box.
+    expect(misfit).toBeGreaterThan([].length);
+    expect(fitting).toEqual([]);
     for (const control of [settingControl, lessControl, moreControl]) expect(press(calm, control(SHAKE.setting), HALF)).toBeNull();
   });
 

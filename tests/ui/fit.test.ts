@@ -16,6 +16,7 @@ import type { LayoutElement } from '../../src/ui/layouts';
 import { FAMILIES } from '../../src/ui/window-rule';
 import { fill, hasWords, nameOf, words } from '../../src/ui/words';
 import { clean, judge, lineWidth, unknownChars } from './fit/measure';
+import widths from './fit/face-widths.json';
 import type { Judged } from './fit/measure';
 import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
 
@@ -32,13 +33,27 @@ const BY_CASE = /Longest: one case of the plan's own, by id/;
 const BLANK = /\{(\w+)\}/;
 const PLURAL = /\{\s*(\w+)\s*,\s*plural\s*,/g;
 
+/**
+ * The marks the plan's face does not hold (the table's `missing`, written by face-widths.py). An element whose whole
+ * word is such marks is a picture of the kit: the app draws the mark by code in the element's box (the lead's ruling
+ * of Dec 3, 2026, 1:52 AM MT, on the two caps of remap_keys). It is measured by its BOX and not as a word: the box
+ * has a width and a height and stands whole inside the box of what holds it.
+ */
+const noGlyph = new Set((widths as unknown as { missing: string[] }).missing);
+const isPicture = (drawn: string): boolean => clean(drawn) !== '' && [...clean(drawn)].every((ch) => noGlyph.has(ch));
+function boxFault(el: LayoutElement, outer: LayoutElement[]): boolean {
+  const [x, y, w, h] = el.box as [number, number, number, number];
+  const room = outer[outer.length - 1]?.box as [number, number, number, number] | undefined;
+  return !(w > 0 && h > 0) || (room !== undefined && (x < 0 || y < 0 || x + w > room[2] || y + h > room[3]));
+}
+
 interface Miss { file: string; who: string; key: string; judged: Judged }
 interface Count {
   files: number; perFamily: Record<string, number>; perScale: Record<string, number>; strings: number;
   keys: Set<string>; unknown: Set<string>; unnamed: Set<string>; unfilled: Set<string>; noWidth: Set<string>; byCase: Set<string>;
-  drawn: Miss[]; atLongest: Miss[]; longestJudged: number;
+  drawn: Miss[]; atLongest: Miss[]; longestJudged: number; pictures: number; boxes: string[];
 }
-const fresh = (): Count => ({ files: 0, perFamily: {}, perScale: {}, strings: 0, keys: new Set(), unknown: new Set(), unnamed: new Set(), unfilled: new Set(), noWidth: new Set(), byCase: new Set(), drawn: [], atLongest: [], longestJudged: 0 });
+const fresh = (): Count => ({ files: 0, perFamily: {}, perScale: {}, strings: 0, keys: new Set(), unknown: new Set(), unnamed: new Set(), unfilled: new Set(), noWidth: new Set(), byCase: new Set(), drawn: [], atLongest: [], longestJudged: 0, pictures: 0, boxes: [] });
 const all = fresh();
 const lines: string[] = [];
 
@@ -66,7 +81,7 @@ describe('M7: every word of a composed screen fits its room in the four windows 
         c.files += 1;
         c.perFamily[file.shape] = (c.perFamily[file.shape] ?? 0) + 1;
         c.perScale[String(file.text_scale)] = (c.perScale[String(file.text_scale)] ?? 0) + 1;
-        for (const { el, who } of everyElement(file)) {
+        for (const { el, who, outer } of everyElement(file)) {
           if (el.text_key === undefined && el.name_id === undefined && el.text === undefined) continue;
           const own = el as LayoutElement & { own_words?: boolean; longest_key?: string };
           const key = el.text_key ?? (el.name_id !== undefined ? `name:${el.name_id}` : `words:${el.name}`);
@@ -83,6 +98,8 @@ describe('M7: every word of a composed screen fits its room in the four windows 
             // An id the build cannot name is drawn as itself in brackets: a fault of src/ui/words.ts, counted apart from the text keys.
             if (drawn === `[${el.name_id}]`) { c.unnamed.add(el.name_id); continue; }
           } else drawn = el.text!;
+          // A mark the face does not hold is a picture: its box is measured, not a word.
+          if (isPicture(drawn)) { c.pictures += 1; if (boxFault(el, outer)) c.boxes.push(`${at}: ${who}`); continue; }
           c.strings += 1;
           for (const ch of unknownChars(drawn, el.style!)) c.noWidth.add(ch);
           const judged = judge(el, file, drawn);
@@ -98,7 +115,7 @@ describe('M7: every word of a composed screen fits its room in the four windows 
           if (!again.fits) c.atLongest.push({ file: at, who, key, judged: again });
         }
       }
-      lines.push(`fit: ${screen}: ${c.files} layouts (${tally(c.perFamily)}; Text size ${tally(c.perScale)}), ${c.strings} words measured, ${c.keys.size} keys drawn, ${c.unknown.size} keys not in the text file, ${c.unnamed.size} ids the build cannot name, ${keysOf(c.drawn).length} keys that do not fit (${c.drawn.length} places); with every blank at its longest value: ${keysOf(c.atLongest).length} keys do not fit (${c.atLongest.length} of ${c.longestJudged} places)`);
+      lines.push(`fit: ${screen}: ${c.files} layouts (${tally(c.perFamily)}; Text size ${tally(c.perScale)}), ${c.strings} words measured, ${c.keys.size} keys drawn, ${c.unknown.size} keys not in the text file, ${c.unnamed.size} ids the build cannot name, ${keysOf(c.drawn).length} keys that do not fit (${c.drawn.length} places); with every blank at its longest value: ${keysOf(c.atLongest).length} keys do not fit (${c.atLongest.length} of ${c.longestJudged} places)${c.pictures > 0 ? `; marks the face does not hold, measured by their box: ${c.pictures}, ${c.boxes.length} not in their room` : ''}`);
       all.files += c.files; all.strings += c.strings; all.longestJudged += c.longestJudged;
       for (const [k, n] of Object.entries(c.perFamily)) all.perFamily[k] = (all.perFamily[k] ?? 0) + n;
       for (const [k, n] of Object.entries(c.perScale)) all.perScale[k] = (all.perScale[k] ?? 0) + n;
@@ -116,6 +133,7 @@ describe('M7: every word of a composed screen fits its room in the four windows 
       expect([...c.unknown].sort(), `${screen}: keys that are not in the text file`).toEqual([]);
       expect([...c.unnamed].sort(), `${screen}: ids of a layout the build cannot name (src/ui/words.ts nameOf)`).toEqual([]);
       expect(c.drawn.map(told), `${screen}: words that do not fit their room as drawn`).toEqual([]);
+      expect(c.boxes, `${screen}: marks drawn by code whose box is not whole inside what holds it`).toEqual([]);
     });
   }
 
