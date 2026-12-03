@@ -2,6 +2,36 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## HUD SLOTS 1: a held slot the composed file left empty shows its picture and its rank. Dec 3, 2026, 7:55 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on CARRY 1 (d606223f) and holds main 7fcf9876.
+
+### The fault (the lead's sight, 7:45 AM MT: under the Giant Boar Raider's bar only the first slot carried pips)
+
+Mine, in `bindHud` (`src/ui/bind.ts`). It set the pips of the pip children a slot already had and hid the children of an unheld slot, but it gave a held slot no children where the composed file had none. MEASURED over the carried files: of the 24 files of `boss_bar`, 12 fill only `weapon slot 1` (the others fill weapon 1, 2 and relic 1, 2); the 48 of `hud` fill weapon 1, 2 and relic 1, 2. So a third weapon on the HUD, and every slot after the first under the giant's bar, stood as an empty dark box.
+
+### What the rev holds
+
+- `src/ui/bind.ts` `bindHud`: a held slot with no parts takes a copy of the parts of a slot the same file filled (of its own word, weapon or relic, where one is filled, else the file's first filled slot), under its own name, at the file's own places inside the slot (a slot's parts are placed from the slot; MEASURED: one slot size in every file that has slots). Every held slot's picture is named for the thing held (the file's sample picture's name replaced by `slot.item`). Then the pips are set from the rank as before. No form is drawn anew and no number is typed.
+- `tests/app/hud-slots.test.ts`: two tests more, one a screen (`hud`, `boss_bar`): over every file (moment, family, Text size) every slot the file has is held, at ranks that climb and wrap at the file's own pip count; each held slot shows the file's parts at the file's places, a picture named for its thing, and as many filled pips as its rank.
+
+### MEASURED
+
+- The new tests against the old `bindHud` (`git stash push src/ui/bind.ts`): 2 failed, 8 passed; with the change 10 passed.
+- `npx tsc --noEmit`: clean. The six quick folders with `tests/engine-math.test.ts` and `tests/no-clock.test.ts`, alone: 145 files passed, 0 failed; 1,876 passed, 4 skipped. No whole `npm test` (the lead's ruling of 5:40 AM MT).
+- `npm run build`: exit 0; dist/ 2,708 files, 69,236,355 bytes; paths not relative 0; outside addresses 0.
+- `node tests/app/page-check.mjs stills only=live`: 64 PASS, 0 FAIL.
+- SEEN, a ride in the built page to the giant's bar (a scratch script, not kept; the knight's health refilled each second so the plain hand lives): `boss_bar/bar_giant`, Level 13, weapons greatsword 5, knight_lance 5, censer 5, frost_horn 1: four slots with their pips at the wide window and on the upright phone, the other slots empty boxes.
+
+### PICKS
+
+0.
+
+### NOT DONE
+
+- A slot's picture is still the plain plate (the STAND-IN in `compose.ts`): the picture's name is right now, the art is not drawn.
+- The pieces that tell a ready evolution stay hidden (as before).
+
 ## CARRY 1: the carry takes the build's own composed files as a second source, named not approved. Dec 3, 2026, 7:42 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It stands on ROAD 5 (574f60b7) and holds main 7fcf9876 (T29 LANDED), G2's COMPOSER 4 79201e6b and its two more banner moments 3dac8a21 (the source, `pipeline/compose/layouts/`), and G2's binders of the carry 133d83c9 (merged whole at 5607e5b8; G2's SCREEN ROAD 4 f18e7d11 stands on this rev's code 8d0e77af). `src/data/MANIFEST.json` is not moved.
