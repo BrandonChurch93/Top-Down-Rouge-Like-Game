@@ -10,11 +10,14 @@ Kept by agent A (the contract, the loop, the bed) on the branch `agent/integrati
 |---|---|
 | `run-scripted.test.ts` | seed 20261202; a scripted steer (compass legs), every hand answered, every chest collected, Rise again when asked. Also: the same run under the other order of module construction, and a resume from a JSON save at the middle checkpoint and at an overlay checkpoint |
 | `run-purchases.test.ts` | seed 20261203; the same steer with the three single purchases bought (extra reroll, chest redraw, revive) |
-| `run-every-tick.test.ts` | seed 20261202; the riders' kind of input: a new steer on every tick, turning away from near bodies |
+| `run-every-tick.test.ts` | seed 20261202; the riders' kind of input: a new steer on every tick, turning away from near bodies (the kiter) |
+| `run-away.test.ts` | seed 20261203; two riders who, once a boss stands in its ring, only keep away: `far` takes, of sixteen steers, the one that leaves him farthest from the boss inside the ring; `straight` steers along the line from the boss to himself and so stands pressed on the wall |
+| `clear-gold.test.ts` | seeds 20261202 and 20261203; a Clear brought about with an unopened chest on the field: the chest's gold is credited once |
+| `fight.ts` | the tests of kit/addenda/005 for the kiter and the two who keep away: more than one opening met, never more helpers at once than card G1's cap (`kitCardNumber('G1', 'When', 'cap')`), the Rally's helpers standing at every opening (not asked of the rider pinned on the wall) |
 
 Each run ends by a named end or reaches the stated cap (twice the level's length in ticks). Every call of `step()` is checked: no NaN or endless number, the state plain and JSON-clean, ids unique, rising and under `nextId`, health within its bounds, the events of the contract's kinds only, no regular body left far outside the view for longer than the plan allows (`despawn_far_margin_L`, twice `despawn_far_delay_s`), no gone body or spent hazard left after the clean-up, `state.departed` within its two ticks, the registry's functions called in the order of `STEPS`. At the end: `checkReplay` equal at every checkpoint and at the end, the replay file JSON-same. Each run prints, a module, what it saw (the lines `BED ...` of the test's output).
 
-Run it: `npx vitest run tests/sim/integration` (about 45 s on 4 cores with every module real).
+Run it: `npx vitest run tests/sim/integration` (about 65 s on 4 cores with every module real).
 
 ## The module branches
 
@@ -36,8 +39,16 @@ Every branch was trial-merged into a local scratch branch made from `origin/main
 | weapons (C) | `agent/weapons` dd80e12 | clean | green | in `agent/integration` 08bf523 |
 | boss (J) | `agent/boss` 758c33f (the ring's stand-in, the openings' pace) | clean | green | in `agent/integration` 08bf523 |
 | rider, field (B) | `agent/rider-field` c2204f5 (the rider held by the ring's wall) | clean | green | in `agent/integration` 08bf523 |
+| enemies, director (D) | `agent/enemies` 0f93619, dad734c (revision 1 filled) | clean | green | in `agent/integration` 8adca17, efa18a8; on main since 07158abb |
+| rider, field (B) | `agent/rider-field` 6c6737f (revision 1 filled) | clean | green | in `agent/integration` 5fd992f |
+| cards, chests (E) | `agent/cards-chests` 34ec9d8 (revision 1 filled, 8920a30) | clean | green | in `agent/integration` 5fd992f |
+| weapons (C) | `agent/weapons` 44d2713 (revision 1 filled) | clean | green | in `agent/integration` 5fd992f |
+| boss (J) | `agent/boss` 4b3990a (revision 1 filled) | clean | the bed green; `npm test` 2 FAILED (fault 3) | not taken |
+| B, C, D, J, E, each with its MATH SWAP | eb9b801, 41c9c43, df07eca, 3ab1a53 (addendum 005 at a23caf7; fault 3 mended), d9fec88 | the owed list alone conflicted; made anew | green | in `agent/integration` 57a39ca; on main since 2b40ca19 |
+| weapons (C) | `agent/weapons` da7cbab (WEAPONS READY, holds weapons-3) | clean | the bed green; `npm test` 1 FAILED beside main 2b40ca19 (fault 4) | not taken |
+| B, D, E, data views 5 | 30eca45 (B PUSH 9fba761), 752d32a (D HELPER 734fcc6, 771995d, D PUSH SHARES), cd3049e (E STRICT), main 0d2aa0e2 (data views 10b1218c) | clean | green | in `agent/integration`, the green of 8:01 PM (the commit that first holds `tests/sim/integration/fight.ts`) |
 
-No merge had a conflict. The order B, E, D, J, C merges clean; so does D, C, J, the order they went into `agent/integration`.
+The only conflict of any merge was in `tests/engine-math-owed.json` (two owners lowering their own lines); each time the list was made anew and no count rose. The order B, E, D, J, C merges clean; so does D, C, J, the order they went into `agent/integration`.
 
 MEASURED on 314c8da (all eight modules real): `npm test` exit 0, 59 files, 907 passed, 9 skipped; `npm run build` exit 0; `npx vitest run tests/sim/integration`: 3 files, 37 passed, 8 skipped (the skipped are the tests of a stub's place), 0 faults.
 
@@ -46,6 +57,57 @@ MEASURED on b3611d8 (7:16 PM; revision 1 + main e857136 + D c173a7c + C d942efa)
 MEASURED on de406a1 (7:19 PM; the credit's three kinds on top): `npm test` exit 0, 66 files, 1041 passed, 9 skipped; `npm run build` exit 0; bed 0 faults.
 
 MEASURED on 08bf523 (7:23 PM; + main 0c3585c, E 5e609eb, C dd80e12, J 758c33f, B c2204f5): `npm test` exit 0, 72 files, 1071 passed, 9 skipped (run on a scratch branch whose tree hash equals 08bf523's); `npm run build` exit 0 on 08bf523; bed 0 faults.
+
+MEASURED on 8adca17 (7:26 PM) and efa18a8 (7:28 PM; D's revision in): `npm test` exit 0; `npm run build` exit 0; bed 0 faults. efa18a8 went to main as 07158abb.
+
+MEASURED on 5fd992f (7:38 PM; + main 5d4a8c2, B 6c6737f, E 34ec9d8, C 44d2713, the bed's own MATH SWAP, `clear-gold.test.ts`): `npm test` exit 0; `npm run build` exit 0; bed 0 faults.
+
+MEASURED on 57a39ca (7:43 PM; every owner's MATH SWAP, addendum 005): `npm test` exit 0, 88 files, 1303 passed, 9 skipped; `npm run build` exit 0, 0 outside addresses; the owed list of the engine-math ban empty (0 faults in 0 files). The lead measured the same tree in a fresh clone and merged it as main 2b40ca19.
+
+MEASURED on the green of 8:01 PM (main 0d2aa0e2, B 30eca45, D 752d32a, E cd3049e, J 3ab1a53, the bed's riders who keep away and `fight.ts`; C held at 41c9c43): `npm test` exit 0, 89 files, 1342 passed, 18 skipped (90 s); `npm run build` exit 0, 515,441 bytes, 0 outside addresses; the owed list empty; bed 0 faults in the five runs; the readings of the runs as at 57a39ca.
+
+## The mathematics (the lead's ruling of 7:12 PM)
+
+No `.ts` under `src/sim/` or `bots/` calls the engine's `Math.sin` and its kin; `src/core/math.ts` gives them. `tests/engine-math-owed.json` held what each file owed and only shrank: 12 files at a6adaed, 0 files at 57a39ca. The bed's own steer was swapped at 5fd992f (MATH SWAP A). The runs' hashes moved once at each swap, as expected; the runs' facts of 57a39ca below are those after every swap.
+
+## The clear's gold (the lead's question of 7:31 PM)
+
+MEASURED by `tests/sim/integration/clear-gold.test.ts` at 5fd992f and at every green since, on both seeds: a chest left unopened at a Clear pays its raw base 60, times the land's factor 1, times the Gold gain 1.18 (the permanent ranks of the test's start) = 70.8, and `chest_gold_at_end`, `gold.chestGoldAtEnd` and `gold.collected` all read 70.8; `payUnopened` asked again gives 0; banked 420. It is credited once, by the field. E's strict test of the same (cd3049e) is in the green of 8:01 PM.
+
+## Addendum 005, the giant's loop (J a23caf7), on the bed
+
+LA1.1, the first fight, the Giant Boar Raider; the riders carry the starter greatsword at rank 1 and no purchase. MEASURED with `npx vitest run tests/sim/integration` (the lines `BED ...`), first on the tree of 57a39ca, again at the green of 8:01 PM with the same readings.
+
+| | The kiter, seed 20261202 | `far`, seed 20261203 | `straight`, seed 20261203 |
+|---|---|---|---|
+| Fight | tick 18180 to his death at 23833 (94.2 s) | tick 18180 to his death at 21882 (61.7 s) | tick 18180 to his death at 19984 (30.1 s) |
+| Openings | 10, the first 8.98 s in | 7, the first 7.55 s in | 3, the first 8.67 s in |
+| Loops between openings | 9 of 8.6 to 10.0 s (mean 9.14 s) | 6, each 8.6 s | 2, each 8.1 s |
+| The call before an opening | 66 ticks before each of the ten | 66 ticks before six of the seven; before the sixth nobody is called, 6 stand already | none |
+| Ticks at which helpers were called | 10 | 6 (a Rally that finds the cap full calls nobody) | none |
+| Helpers standing at each opening; most at once (cap 6) | 5; 5 | 6; 6 | 0; 0 |
+| Helpers killed | 46 | 19 | 0 |
+| Health at the fight's start | 40 of 100 | 100 | 100 |
+| What kills him | helpers' Hook (Graze) 6 x 5, Giant Hook (Hit) 2 x 10, a helper's contact (Graze) 2 x 5 | helpers' contact (Graze) 15 x 5, helpers' Hook (Graze) 5 x 5; the giant never hits him | Giant Hook (Hit) 10 x 10; the giant stands 0.96 L from him |
+| The giant | alive | alive | alive |
+
+Before addendum 005 (5fd992f, J 758c33f) the kiter killed the giant in 57.1 s (tick 18180 to 21605).
+
+Rule 7 of the addendum ("meets the Warcry Rally and an opening in every loop") holds for the kiter and for `far`, and the bed now tests it (`fight.ts`). It does NOT hold for `straight`: pressed on the wall he meets no Rally and no helper in the whole fight; at the added attack's place the giant plays the Hook in the cry's stead every loop (STATED, read in `src/sim/boss/index.ts` about l.510: the way-out check swaps a cry with no clear place in the rider's reach for the plain attack). J and the lead were told at 7:48 PM; whether the plan means it so is theirs and the manager's to say. The kiter meets 5 helpers and never 6: STATED, a mark nearer to the rider than `boss_helper_clearance_L` is not used (`src/sim/boss/index.ts` about l.636).
+
+## The runs' facts at 57a39ca and after (every swap in, addendum 005 in)
+
+| | Run 1, scripted, seed 20261202 | Run 2, scripted + purchases, seed 20261203 | Run 3, the kiter, seed 20261202 |
+|---|---|---|---|
+| End | death, tick 16855 (wave 280.92 s) | death, tick 18975 (wave stands at 300 s), after 1 Rise again, in the first fight | death, tick 23833, 94 s into the first fight |
+| Rode | 1122.02 L | 1230.97 L | 1364.68 L |
+| Kills (`enemyKilled` = `stats.kills`) | 259 | 304, 4 of them helpers | 108, 46 of them helpers |
+| Rider hit | 20 times, 100 health | 30 times, 150 health | 18 times, 100 health |
+| Healed | 0 | 0 | 0 |
+| Hazards made | 96 | 122 | 99 |
+| Boss | never reached | fight from tick 18180, 1 opening, alive | fight from tick 18180, 10 openings, alive |
+
+No run of the bed reaches a Clear by riding, and since addendum 005 none kills the giant; the last fight is not reached. A helper's kill pays nothing in any run (the bed checks it at every tick).
 
 ## The runs' facts (08bf523, every module real, the rider held in a locked ring)
 
@@ -89,6 +151,10 @@ The ring changed the runs: before it (b3611d8) run 2 killed the giant in 433 s a
 |---|---|---|---|---|---|
 | 1 | 6:57 PM | `run-purchases` > "holds at every tick", seed 20261203, gate tick 21292, world tick 21173 | `step()` threw in `boss.move` > `callHelpers` > `enemies.spawn`: "The data holds no roster body for the id "Boar Raider"". The boss gave the roster's shown name as `SpawnRequest.body`; the contract and the enemies want the catalogue's id | J | CLOSED at `agent/boss` 8752c71 (the bed is green on it) |
 | 2 | 7:14 PM | `tests/sim/chests/real.test.ts` (2 tests) and `tests/sim/cards/real.test.ts` > "the field gives raw XP and gainXp alone multiplies it", seed 1, ticks 1 to 2, at `agent/cards-chests` 0eaf91a beside the real weapons | `gold.lines.chest_gold` 60 where 180 was looked for; "expected 2 to be 1". The tests wrote `build.derived.goldMult` and `xpMult` by hand; the real weapons' `rebuild` derives them again from the permanent ranks (`src/sim/weapons/stats.ts` l.65-66, l.80). A fault of the tests, not of the rules | E | CLOSED: mended at 5e609eb (the gains come from the start's permanent ranks), green |
+| 3 | 7:38 PM | `tests/sim/boss/death.test.ts` (2 tests), at `agent/boss` 4b3990a beside revision 1's credit (de406a1) | l.154-160 and l.231 looked for a `Departure` without `helper`; the contract's departure holds it since de406a1. A fault of the tests | J | CLOSED at 3ab1a53 (`objectContaining`), green |
+| 4 | 7:56 PM | `tests/sim/weapons/blight_curse.real.test.ts` > "Pestilence in the real loop: cursed bodies that die burst, and the cursed bodies the field clearing takes do not", seed 20261202, the field clearing of the first warning; at `agent/weapons` da7cbab beside main 2b40ca19 | l.74 `clearedCursed` 0 where more than 0 was looked for (da7cbab alone: passes). C's branch held main 07158abb; with the mathematics swapped the ride moves and no marked body is among those cleared. The test hangs on one ride's fact, not on a rule | C | OPEN at 8:01 PM: C mends in `tests/sim/weapons/` on main 0d2aa0e2 and mails WEAPONS MENDED; da7cbab is held out and C stands at 41c9c43 in the green |
+
+Also seen and closed without a fault's number: at D's 0f93619 the director's owed count rose from 11 to 12 (D told at 7:34 PM); D's MATH SWAP df07eca brought it to 0.
 
 ## For an owner's look (no rule of the bed is broken)
 
@@ -105,6 +171,8 @@ The ring changed the runs: before it (b3611d8) run 2 killed the giant in 433 s a
 | i | (e) is closed: at d942efa the Blight Curse deals 1646 of run 1's damage | run 1 | C |
 | j | (a) and (b) are overtaken by the ring (J 758c33f, B c2204f5): the giant falls in 87 s to the kiter held inside, and the scripted rider with the purchases dies 18 s into the fight | 08bf523: run 3, tick 18180 to 23415; run 2, tick 18180 to 19267 | J, B; the riders measure the fight against the model |
 | k | 2 chests dropped and none opened: the kiter never rides onto a chest | 08bf523, run 3 | the riders (a look only) |
+| l | A rider pinned on the ring's wall meets no Warcry Rally (above, addendum 005) | `run-away`, `straight`, seed 20261203, tick 18180 to 19984 | J; the plan's line is asked of him by the lead |
+| m | (j) is overtaken by addendum 005: the kiter no longer kills the giant; he meets 10 openings in 94 s and dies of the helpers | 57a39ca, run 3 | J; the riders measure it against the model |
 
 Each owner was mailed his lines at 7:13 PM (J, D, C, B) and 7:14 PM (E).
 
@@ -165,4 +233,4 @@ Each is marked `PICK` in a comment of `src/sim/loop/` with its plan file and lin
 9. Play at a picture rate is frames of 1/rate through the accumulator (the map, l.260).
 10. `VIEW_UNITS_PER_L` was named in the loop; revision 1 moved it into the contract.
 
-Numbers typed in the loop and the bed that are units or the bed's own and no number of the game: `S_PER_MIN` (seconds in a minute), `VIEW_UNITS_PER_L` and `STEER_GRID` (the file format's grids), the bed's two seeds, the length of a compass leg of the scripted rider, the tests' time limits.
+Numbers typed in the loop and the bed that are units or the bed's own and no number of the game: `S_PER_MIN` (seconds in a minute), `VIEW_UNITS_PER_L` and `STEER_GRID` (the file format's grids), the bed's two seeds, the length of a compass leg of the scripted rider, the sixteen steers and the quarter-radius look ahead of the riders who keep away, the tests' time limits.
