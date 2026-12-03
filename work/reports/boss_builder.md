@@ -1,5 +1,68 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J RINGSPOT d62006f (Dec 3, 2026, 1:37 AM MT)
+
+Branch agent/boss, over J T21 0de83a5. Holds origin/main f878077. Built to kit/addenda/007-a-ring-and-the-
+solids.md and the lead's glide pick of 1:30 AM MT. It moves src/sim/boss/index.ts and
+tests/sim/boss/ringspot.test.ts and adds tests/sim/boss/ringshown.test.ts.
+
+### What it holds
+
+- THE SWITCH ON AGAIN: `RING_SLIDES_OFF_PROPS = true` (rule 2; rule 10's lever). The tests of the slide in a
+  fight run again; the one that stood in for them with the switch off shows as skipped.
+- RULE 2 AND 4 (`ringSpot`, as J WEDGE built it): the two names are read from the data, never typed.
+  `way_out_clear_L` in src/sim/boss/kit.ts (`wayOutClearL: n('way_out_clear_L')`), handed to `ringSpot` by
+  `lockSpot`; `boss_arena_slide_keep_inside_L` by `ctx.data.number` in `lockSpot` and in `glideRing`.
+- RULE 6, THE WALL (`lockSpot`, `warning()`, `move()`): on every tick of the warning `fight.ring.x/y` is the
+  spot the ring would lock at if the warning ended on that tick, taken from the knight's place of that tick
+  and the props near him (`field.solidsNear` where the field gives it, else the state's list). It can jump as
+  he passes a prop. At the lock it locks whole and at once at that tick's spot. No rule reads a gliding
+  number: B's clamp, the entry, the way-out check and the steer read `fight.ring`.
+- RULE 6, THE SHOWN SPOT (`glideRing`; fields in `fight.own`, the mapper's B12, until CONTRACT 3 carries
+  them): `ringShown {x, y}` from the warning's first tick through 'dead'; `ringShownOff {x, y}`, its offset
+  from the knight, through the warning, `null` from the lock on. THE LAW, the lead's pick: a fixed length a
+  tick, `knight_ride_speed_L_s x (ring.r - boss_arena_slide_keep_inside_L) / boss_arena_slide_keep_inside_L /
+  stepHz`. Through the warning the offset moves by it at most toward the would-be spot's offset, and the shown
+  spot is the knight's place plus the offset: with no prop in reach it is centred on him on every tick,
+  however fast he rides. From the lock on the shown spot moves by it toward the locked centre and rests on it
+  exactly. The contract carries no top speed of the knight for a tick, so the setting stands for it (said in
+  the PICK).
+- WHO READS `fight.ring` (MEASURED: `rg "boss\??\.ring|fight\.ring|ring\.locked" src` outside src/sim/boss and
+  the contract): src/sim/rider/index.ts (the camera l.185 to l.212, the knight's clamp l.533), src/sim/enemies/
+  clip.ts l.21, src/sim/field/index.ts l.533, src/ui/flow.ts l.27, src/scenes/level/model.ts l.230, l.630. So by
+  the lead's point 5 `fight.ring` stays the wall's spot and the drawn spot is the new number.
+
+### MEASURED
+
+- d62006f, in a worktree of its own: `npm test` exit 0, 169 files, 2,253 passed, 0 failed, 35 skipped;
+  `npm run build` exit 0; `npx tsc --noEmit -p .` exit 0.
+- tests/sim/boss alone: 16 files, 161 passed, 2 skipped.
+- Bite of "the shown spot never steps": with the glide's length made nine times as long the test fails
+  (`expected 0.9996 to be less than or equal to 0.1343`); put back, 4 passed, 1 skipped.
+- Rule 9's fourth measure, in a fixture (one prop set at the wall `back` ticks before the lock, the knight
+  still; a scratch test, not kept): a Medium prop on the lock's own tick leaves 0.867 L between the shown ring
+  and the locked wall, closed in 7 ticks; one tick before 0.733 L, 6 ticks; five ticks before 0.200 L, 2
+  ticks; a Small prop on the lock's tick 0.417 L, 4 ticks. By the law the most it can be is the whole slide
+  less one step, (ring.r - keep) - step = 3.866 L, closed in 29 ticks (STATED: arithmetic of the named numbers,
+  no ride). The largest in real rides is NOT MEASURED yet.
+
+### PICKS
+
+One new in src/sim/boss/index.ts: the glide (`glideRing`). Two of J WEDGE's are no longer picks: the switch
+and `ringSpot`'s rule are RULED by addendum 007 (rules 2, 4, 10) and their comments say so.
+
+### NOT DONE
+
+- Rule 5 (the walled fields): OWED. The state holds no map wall and LA1.1 is the Open Field; `ringSpot` takes
+  the props only. The order of rule 5 is written in `ringSpot`'s comment as owed.
+- Rule 7 on a walled field (the entry not counting on the 2 L): the entry walks the whole wall round and takes
+  the first free place boss_entry_min_L from the knight, so it does not need the 2 L; not tested where the
+  knight is less than 2 L inside, since no such lock exists before rule 5.
+- Rule 8: the Runner's ring and a lord's ring are not built here.
+- Rule 9's first three measures (the six rides; the locks with no spot free by field shape; the walled
+  fields' cases).
+- J STEER: next rev.
+
 ## J T21 f45fa88 (Dec 3, 2026, 1:24 AM MT)
 
 Branch agent/boss. One rev for the three things of the lead's ruling of 12:56 AM MT, as changed by his

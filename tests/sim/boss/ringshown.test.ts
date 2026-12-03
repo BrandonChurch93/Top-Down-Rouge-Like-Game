@@ -57,7 +57,7 @@ describe('the ring of the warning: where it would lock, and the spot that is sho
         expect(ring.locked).toBe(i === last);
       }
       expect(f.state.boss!.stage).toBe('fight');
-      expect(own(f).ringShownOff).toBe(null);
+      expect(own(f).ringShownOff).toEqual({ x: 0, y: 0 });
       // After the lock the shown spot stays on the locked centre while the knight rides on.
       const locked = { x: f.state.boss!.ring!.x, y: f.state.boss!.ring!.y };
       for (let i = 0; i < last; i++) {
@@ -94,7 +94,7 @@ describe('the ring of the warning: where it would lock, and the spot that is sho
     expect(events(f, 'ringLocked').length).toBe(1);
   });
 
-  slides('the shown spot never steps: through the warning only its offset from the knight moves, by the glide\'s length a tick at most toward the would-be spot\'s; from the lock on it moves by that length toward the locked centre and rests on it; a prop passed or a lock mid-glide', () => {
+  slides('the shown spot never steps and is the camera\'s own sum: on each tick it is the knight\'s place (the locked centre after the lock) plus the offset the tick before left, and that offset then moves by the glide\'s length at most, toward the would-be spot\'s offset and after the lock toward nothing, where it rests; a prop passed or a lock mid-glide', () => {
     for (const late of [false, true]) {
       const f = bossFixture();
       const { r, keep } = widths(f);
@@ -114,28 +114,44 @@ describe('the ring of the warning: where it would lock, and the spot that is sho
         }
         const knightBefore = { ...f.state.rider.pos };
         const shownBefore = { ...own(f).ringShown };
+        const offBefore = { ...own(f).ringShownOff };
         const ringBefore = { x: f.state.boss!.ring!.x, y: f.state.boss!.ring!.y };
         const lockedBefore = f.state.boss!.ring!.locked;
         ride(f, Math.PI / 2);
+        const knight = f.state.rider.pos;
         const ring = f.state.boss!.ring!;
         const shown = own(f).ringShown;
+        const off = own(f).ringShownOff;
         if (!lockedBefore) {
-          // The tick the ring locks on is a tick of the warning's glide still.
-          const offBefore = less(shownBefore, knightBefore);
-          const off = less(shown, f.state.rider.pos);
-          const to = less(ring, f.state.rider.pos);
-          expect(away(off, offBefore)).toBeLessThanOrEqual(step + NEAR);
-          expect(away(off, to)).toBeLessThanOrEqual(Math.max(0, away(offBefore, to) - step) + NEAR);
+          // What a camera that ran before this module made of the tick: the knight's place plus the offset it read.
+          expect(shown).toEqual({ x: knight.x + offBefore.x, y: knight.y + offBefore.y });
+          // No step: against the knight it moved by the glide's length at most.
+          expect(away(less(shown, knight), less(shownBefore, knightBefore))).toBeLessThanOrEqual(step + NEAR);
+          const to = less(ring, knight);
           if (away(to, less(ringBefore, knightBefore)) > step) jumped += 1;
-          if (ring.locked) glidingAtLock = away(shown, ring);
+          if (!ring.locked) {
+            expect(away(off, offBefore)).toBeLessThanOrEqual(step + NEAR);
+            expect(away(off, to)).toBeLessThanOrEqual(Math.max(0, away(offBefore, to) - step) + NEAR);
+          } else {
+            // The lock's tick: the offset is counted from the locked centre from here on, and the spot of the
+            // next tick is a glide's length from this tick's at most.
+            const next = { x: ring.x + off.x, y: ring.y + off.y };
+            expect(away(next, shown)).toBeLessThanOrEqual(step + NEAR);
+            expect(away(next, ring)).toBeLessThanOrEqual(Math.max(0, away(shown, ring) - step) + NEAR);
+            glidingAtLock = away(next, ring);
+          }
         } else {
           lockedFor += 1;
           expect({ x: ring.x, y: ring.y }).toEqual(ringBefore);
+          expect(shown).toEqual({ x: ring.x + offBefore.x, y: ring.y + offBefore.y });
           expect(away(shown, shownBefore)).toBeLessThanOrEqual(step + NEAR);
-          expect(away(shown, ring)).toBeLessThanOrEqual(Math.max(0, away(shownBefore, ring) - step) + NEAR);
+          expect(away(off, { x: 0, y: 0 })).toBeLessThanOrEqual(Math.max(0, away(offBefore, { x: 0, y: 0 }) - step) + NEAR);
           // One whole slide behind at the most, it rests on the locked centre no later than a knight who stood
           // the keep-inside deep rides to the wall.
-          if (lockedFor >= Math.ceil(keep / (f.data.number('knight_ride_speed_L_s') / f.data.stepHz))) expect(shown).toEqual({ x: ring.x, y: ring.y });
+          if (lockedFor > Math.ceil(keep / (f.data.number('knight_ride_speed_L_s') / f.data.stepHz))) {
+            expect(off).toEqual({ x: 0, y: 0 });
+            expect(shown).toEqual({ x: ring.x, y: ring.y });
+          }
         }
       }
       expect(jumped).toBeGreaterThan(0);

@@ -72,14 +72,15 @@ export type BossOwn = {
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
   unheld: Tick;
   /**
-   * The one spot the scene's ring and the camera's aim read (addendum 007, rule 6): through the warning it
-   * glides to where the ring would lock, after the lock to the locked centre (glideRing). The rules' ring is
-   * fight.ring. ringShownOff is its offset from the knight through the warning, while it rides with him (the
-   * camera, which runs before this module in a tick, aims at his place of its own tick plus this); null from
-   * the lock on.
+   * The one spot the scene's ring and the camera's aim stand on (addendum 007, rule 6): through the warning
+   * it glides to where the ring would lock, after the lock to the locked centre (glideRing). The rules' ring
+   * is fight.ring. ringShown is the spot of this tick, for the scene. ringShownOff is what the camera reads:
+   * it runs before this module in a tick, so it is handed the offset of its next tick, from the knight's
+   * place of that tick while the ring is not locked and from the locked centre after; its aim of a tick is
+   * then ringShown of that tick to the last bit. It is nothing where the shown spot rests.
    */
   ringShown: { x: number; y: number };
-  ringShownOff: { x: number; y: number } | null;
+  ringShownOff: { x: number; y: number };
 };
 
 /** The bag of a fight, as this module shapes it. */
@@ -303,22 +304,23 @@ function lockSpot(state: State, ctx: Ctx, r: number): Vec {
  * boss_arena_slide_keep_inside_L, a tick's share of it, so that a shown ring one whole slide behind is on the
  * wall no later than a knight who stood the keep-inside deep can ride to it. (The contract carries no top
  * speed of the knight for a tick: the setting stands for it.) To undo: write the ring's own place into
- * ringShown.
+ * ringShown and nothing into ringShownOff.
+ * One spot, to the last bit: the camera runs before this module in a tick (the rider's step 5), so the spot
+ * of a tick is made of the offset the tick before left (the knight's place of this tick plus it, or the
+ * locked centre plus it), which is the sum the camera made on this tick; then the offset of the next tick
+ * is made. A jump of the would-be spot so shows a tick later, in the picture and in the ring alike.
  */
 function glideRing(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
   const ring = fight.ring!;
   const keep = ctx.data.number('boss_arena_slide_keep_inside_L');
   const step = (kitFor(state, ctx).rideLs * (ring.r - keep)) / keep / ctx.data.stepHz;
-  if (ring.locked || own.ringShownOff === null) {
-    own.ringShown = toward(own.ringShown, ring, step);
-    return;
-  }
-  // The offsets from the knight: the shown spot's as it stood (it rides with him), and the would-be spot's now.
   const knight = state.rider.pos;
-  const off = toward(own.ringShownOff, { x: ring.x - knight.x, y: ring.y - knight.y }, step);
-  own.ringShownOff = off;
-  own.ringShown = { x: knight.x + off.x, y: knight.y + off.y };
+  const from = ring.locked ? ring : knight;
+  own.ringShown = { x: from.x + own.ringShownOff.x, y: from.y + own.ringShownOff.y };
+  // Where the offset goes: nothing from a locked centre; from the knight, the would-be spot's offset now.
+  const to = ring.locked ? { x: 0, y: 0 } : { x: ring.x - knight.x, y: ring.y - knight.y };
+  own.ringShownOff = toward(own.ringShownOff, to, step);
 }
 
 /** A place moved toward another by a length at most: the other place itself where it is that near. */
@@ -335,9 +337,10 @@ function startFight(state: State, ctx: Ctx, fight: BossFight): void {
   const own = bossOwn(fight);
   const ring = fight.ring!;
   // The ring locks where it would lock on this tick (lockSpot): move() wrote that spot into the ring before
-  // it called here. The shown ring is not moved: where it has not arrived it goes on (glideRing).
+  // it called here. The shown ring is not moved: where it has not arrived it goes on (glideRing), its
+  // offset counted from the locked centre from here on and no longer from the knight.
   ring.locked = true;
-  own.ringShownOff = null;
+  own.ringShownOff = { x: own.ringShownOff.x - (ring.x - state.rider.pos.x), y: own.ringShownOff.y - (ring.y - state.rider.pos.y) };
   ctx.emit({ type: 'ringLocked', fight: fight.fight });
 
   const levelId = state.meta.start.level;
