@@ -7,7 +7,7 @@ import { enemyCards, proseNumber, settingNumber, settings } from '../../../src/d
 import { enemyById } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { attacking } from '../../../src/sim/enemies/index';
-import { bossDouble, makeBed, mine, pastEdge } from './driver';
+import { bossDouble, makeBed, mine, pastEdge, RIDE_LIMIT_MS } from './driver';
 import type { Bed } from './driver';
 
 type Kind = 'stampede' | 'ring' | 'ambush';
@@ -221,7 +221,8 @@ describe('the events on the ground', () => {
   });
 
   // One ride in four tests, each a part of it, so that each stays well under the runner's own limit on a
-  // loaded machine (the mapper's O696; as one test it took 4,460 ms inside a whole run); no limit is lifted.
+  // loaded machine (the mapper's O696; as one test it took 4,460 ms inside a whole run), and each part names
+  // the folder's limit of a ride beside (the lead's rule of Dec 3, 2026, 2:59 PM MT; ./driver.ts).
   describe('a boss warning drops an event that waits, and its marks with it', () => {
     const b = makeBed({ modules: { boss: bossDouble() } });
     const first = settingNumber('ev_stampede_first_s');
@@ -229,18 +230,18 @@ describe('the events on the ground', () => {
     it('half the way to the first stampede: no mark yet', () => {
       b.toWave(first / 2);
       expect(marksOf(b).length).toBe(0);
-    });
+    }, RIDE_LIMIT_MS);
 
     it('three quarters of the way: no mark yet', () => {
       b.toWave((first * 3) / 4);
       expect(marksOf(b).length).toBe(0);
-    });
+    }, RIDE_LIMIT_MS);
 
     it('the first stampede warns: its mark is on the ground', () => {
       b.toWave(first);
       b.steps(1);
       expect(marksOf(b).length).toBe(1);
-    });
+    }, RIDE_LIMIT_MS);
 
     it('the boss warning drops the mark, and no body of the event comes when its warning would have ended', () => {
       expect(marksOf(b).length).toBe(1);
@@ -332,5 +333,5 @@ describe('an elite that withdraws and returns', () => {
     while (began < 0) bed.steps(1, watch(r.id));
     expect(r.onScreenTick).toBeGreaterThanOrEqual(r.spawnTick);
     expect(began).toBe(r.onScreenTick + grace + cooldown - ran);
-  });
+  }, RIDE_LIMIT_MS);
 });
