@@ -15,6 +15,7 @@ import { STEER_GRID } from '../src/sim/contract/index';
 import type { ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, InputBody, Shape, SimData, State, Vec } from '../src/sim/contract/index';
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
+import { atan2, cos, hypot, sin } from '../src/core/math';
 
 /** The name of the rider's own stream. It is no stream of the rules (RULE_STREAMS) and no draw of the plan. */
 export const SKILL_STREAM = 'bots.skill';
@@ -196,7 +197,7 @@ function answerChest(chest: ChestOverlay): InputBody {
 // ---------------------------------------------------------------------------------------------------
 // Shapes
 
-const dist = (ax: number, ay: number, bx: number, by: number) => Math.hypot(ax - bx, ay - by);
+const dist = (ax: number, ay: number, bx: number, by: number) => hypot(ax - bx, ay - by);
 
 /** The distance from a point to a segment. */
 function toSegment(px: number, py: number, x0: number, y0: number, x1: number, y1: number): number {
@@ -220,10 +221,10 @@ export function shapeDistance(shape: Shape, px: number, py: number): number {
   const d = dist(px, py, shape.x, shape.y);
   const radial = Math.max(shape.rInner - d, d - shape.rOuter);
   if (shape.kind === 'ring') return radial;
-  const off = angleBetween(Math.atan2(py - shape.y, px - shape.x), shape.dir) - shape.halfAngle;
+  const off = angleBetween(atan2(py - shape.y, px - shape.x), shape.dir) - shape.halfAngle;
   if (off <= 0) return radial;
-  const side = off >= Math.PI / 2 ? d : d * Math.sin(off);
-  return radial <= 0 ? side : Math.hypot(radial, side);
+  const side = off >= Math.PI / 2 ? d : d * sin(off);
+  return radial <= 0 ? side : hypot(radial, side);
 }
 
 /**
@@ -309,7 +310,7 @@ export function see(state: State, mind: Mind): Seen {
     const wy = vy - mine.y;
     const w2 = wx * wx + wy * wy;
     const at = w2 > 0 ? Math.min(senses.lookS, Math.max(0, -(rx * wx + ry * wy) / w2)) : 0;
-    const touching = Math.hypot(rx + wx * at, ry + wy * at) < e.radius + senses.hurtR;
+    const touching = hypot(rx + wx * at, ry + wy * at) < e.radius + senses.hurtR;
     let memory = mind.bodies.get(e.id);
     if (memory && !touching) {
       mind.bodies.delete(e.id);
@@ -365,10 +366,10 @@ export function goalOf(state: State, mind: Mind): Vec | null {
   const boss = state.boss && state.boss.enemyId >= 0 ? state.enemies.find((e) => e.id === state.boss!.enemyId && !e.gone) : undefined;
   if (boss) {
     // Round the boss: a point a quarter turn on, on the circle one look ahead outside its body.
-    const away = Math.atan2(p.y - boss.pos.y, p.x - boss.pos.x);
+    const away = atan2(p.y - boss.pos.y, p.x - boss.pos.x);
     const stand = boss.radius + mind.senses.bodyR + state.build.derived.mountSpeed * mind.senses.lookS;
     const on = away + Math.PI / 4;
-    return { x: boss.pos.x + Math.cos(on) * stand, y: boss.pos.y + Math.sin(on) * stand };
+    return { x: boss.pos.x + cos(on) * stand, y: boss.pos.y + sin(on) * stand };
   }
   // Nothing to gather: he rides to the fight, at the nearest body in sight.
   const near = Math.min(state.view.w, state.view.h) / 2;
@@ -450,7 +451,7 @@ export function steerOf(state: State, mind: Mind): Vec {
   for (let i = 0; i < OWN.headings; i++) {
     const a = (2 * Math.PI * i) / OWN.headings;
     // "+ 0": a rounded -0 is given as 0, as the replay file writes it.
-    judge(Math.round(Math.cos(a) * STEER_GRID) + 0, Math.round(Math.sin(a) * STEER_GRID) + 0);
+    judge(Math.round(cos(a) * STEER_GRID) + 0, Math.round(sin(a) * STEER_GRID) + 0);
   }
   return best;
 }
