@@ -19,7 +19,7 @@
 // Node and compares every checkpoint, the end and the state hash. One PASS or FAIL line per window and input.
 //
 // Everything the proof knows of the page stands in SEAM, below: the app's names in one place.
-import { existsSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, pngBytes, record, serveDist } from './browser.mjs';
@@ -52,6 +52,7 @@ export const SEAM = {
     card: (position) => `card:${position}`,
     isCard: (id) => /^card:\d+$/.test(id),
     collect: 'run.chest.collect',
+    notNow: 'run.chest.not_now',
     pause: 'pause',
     /** PICK: G named no Resume control; the first control of Pause whose id holds the word. */
     resume: (controls) => controls.find((c) => /resume/.test(c.id))?.id ?? null,
@@ -171,6 +172,9 @@ function call(page, name, ...given) {
   return page.evaluate(([n, a]) => window.showcase[n](...a), [name, given]);
 }
 
+/** The calls of the frame interface this proof stands on. */
+const NEEDED_CALLS = ['openScreen', 'controls', 'screen', 'layout', 'renderGame', 'gamePng', 'advance', 'advanceUntil', 'clock', 'run', 'gameReplay', 'stateHash', 'seedNextRun', 'loadReplay', 'toTick', 'checkReplay', 'info'];
+
 async function openPage(browser, baseUrl, window, input) {
   // The viewport is the window's size in device pixels at a device scale factor of 1 (Phase 0's convention).
   // A finger needs a screen that takes one: the window stays the named one, with or without touch.
@@ -192,6 +196,11 @@ async function openPage(browser, baseUrl, window, input) {
   page.on('console', (m) => { if (m.type() === 'error') faults.push(m.text()); });
   await page.goto(`${baseUrl}${SEAM.url(window.name)}`, { waitUntil: 'load' });
   await page.evaluate(() => window.showcase.ready);
+  const missing = await page.evaluate((names) => names.filter((n) => typeof window.showcase[n] !== 'function'), NEEDED_CALLS);
+  if (missing.length) {
+    await context.close();
+    throw new Error(`The page at ${SEAM.url(window.name)} has no frame interface of the game (window.showcase lacks ${missing.join(', ')}): the app is not in this build, or it does not call installGameInterface (src/capture/game-interface.ts).`);
+  }
   const cdp = await context.newCDPSession(page);
   return { page, context, cdp, outside, faults, close: () => context.close() };
 }
@@ -237,7 +246,7 @@ function driver(input, { page, cdp }, grid, zonePct) {
     return {
       sent,
       async press(control, controls, screen) {
-        if (SEAM.controls.isCard(control.id)) return tap(SEAM.keys.card(controls.filter((c) => SEAM.controls.isCard(c.id)).findIndex((c) => c.id === control.id)));
+        if (SEAM.controls.isCard(control.id) && screen.id === SEAM.screens.hand) return tap(SEAM.keys.card(controls.filter((c) => SEAM.controls.isCard(c.id)).findIndex((c) => c.id === control.id)));
         const steps = focusSteps(control, controls, screen);
         if (steps < 0) throw new Error(`The keyboard has no way to the control ${control.id}.`);
         for (let i = 0; i < steps; i++) await tap(SEAM.keys.next);
@@ -335,7 +344,12 @@ async function still(page, dir, name, stills) {
  * One route, from its Title moment to results, by one device. Gives the route's record; throws with the
  * reason when the page does not go where the route goes.
  */
-async function playRoute(opened, device, tape, routeName, dir) {
+/** How many steps the page may take in one call while the state-reading rider has nothing to send. */
+const LIVE_CHUNK = 600;
+/** How many times running the rider may give one answer on one screen before the proof says the page does not take it. */
+const LIVE_STALL = 40;
+
+async function playRoute(opened, device, tape, routeName, dir, live = null) {
   const { page } = opened;
   const route = SEAM.routes[routeName];
   const stills = [];
@@ -376,7 +390,7 @@ async function playRoute(opened, device, tape, routeName, dir) {
   // The run. `clock` is read from the page after every action: the page counts the steps, not the proof.
   let clock = await call(page, 'clock');
   screen = await call(page, 'screen');
-  const bound = tape.steps * 2 + 1;
+  const bound = live ? live.guard : tape.steps * 2 + 1;
   let next = 0;
   let picked = 0;
   let collected = 0;
@@ -385,6 +399,7 @@ async function playRoute(opened, device, tape, routeName, dir) {
   let minute = clock.minute;
   const started = Date.now();
   let advanceMs = 0;
+  let asked = null;
   const advanceUntil = async (steps) => {
     const t = Date.now();
     const r = await call(page, 'advanceUntil', steps);
@@ -403,6 +418,58 @@ async function playRoute(opened, device, tape, routeName, dir) {
     await device.press(control, controls, screen);
     return true;
   };
+
+  // The rider who reads the page's state: he says what his device sends, the proof sends it, one step is taken.
+  if (live) {
+    await page.addScriptTag({ path: live.script });
+    await page.evaluate((o) => window.__proofRider.start(o), { ...live.facts, seed: tape.seed });
+    let same = 0;
+    asked = [];
+    let again = 0;
+    let lastSaid = '';
+    while (!SEAM.screens.results.includes(screen.id)) {
+      if (clock === null) throw new Error(`The run is gone on the screen ${screen.id} before results.`);
+      if (clock.step > bound) throw new Error(`No end after ${clock.step} steps, the riders' guard.`);
+      await meet(screen, clock);
+      const t = Date.now();
+      const r = await page.evaluate((n) => window.__proofRider.ride(n), LIVE_CHUNK);
+      advanceMs += Date.now() - t;
+      screen = r.screen;
+      clock = r.clock;
+      if (clock !== null && clock.minute !== minute) {
+        minute = clock.minute;
+        if (!SEAM.screens.results.includes(screen.id)) await still(page, dir, `${routeName}-minute${String(minute).padStart(2, '0')}`, stills);
+      }
+      if (r.inputs.length === 0) continue;
+      await meet(screen, clock);
+      const stood = `${clock.step}`;
+      for (const input of r.inputs) {
+        if (input.type === 'steer') { aim = { x: input.x, y: input.y }; asked.push({ step: clock.step, x: aim.x, y: aim.y }); await device.steer(aim.x, aim.y); continue; }
+        const controls = await controlsNow(screen);
+        if (input.type === 'resume') await device.resume(controls);
+        else {
+          let id = null;
+          if (input.type === 'pick') { id = SEAM.controls.card(input.position); picked += 1; }
+          else if (input.type === 'prompt' && input.prompt === 'chestCollect') { id = SEAM.controls.collect; collected += 1; }
+          else if (input.type === 'prompt' && input.prompt === 'chestChoice') id = input.position >= 0 ? SEAM.controls.card(input.position) : SEAM.controls.notNow;
+          // PICK: an answer the seam names no control for (the revive prompt): the first control of the screen that takes a press.
+          const control = controls.find((c) => c.id === id && c.enabled) ?? controls.find((c) => c.enabled && !SEAM.noFocus.includes(c.id));
+          if (!control) throw new Error(`The screen ${screen.id} gives no control for the rider's ${JSON.stringify(input)}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
+          await device.press(control, controls, screen);
+        }
+        // A finger that pressed left the stick: the heading he holds is given again.
+        await device.steer(aim.x, aim.y);
+      }
+      await advanceUntil(1);
+      // An answer the page does not take is given again and again: the proof stops, it does not wait for the guard.
+      const said = `${screen.id}/${JSON.stringify(r.inputs.filter((i) => i.type !== 'steer'))}`;
+      again = said === lastSaid && r.inputs.some((i) => i.type !== 'steer') ? again + 1 : 0;
+      lastSaid = said;
+      if (again > LIVE_STALL) throw new Error(`The page does not take the rider's ${JSON.stringify(r.inputs)} on the screen ${screen.id} (pressed ${again} times, step ${clock?.step}).`);
+      same = `${clock?.step}` === stood ? same + 1 : 0;
+      if (same > LIVE_CHUNK) throw new Error(`The page takes no step on the screen ${screen.id} after the rider's ${JSON.stringify(r.inputs)}.`);
+    }
+  }
 
   while (!SEAM.screens.results.includes(screen.id)) {
     if (clock === null) throw new Error(`The run is gone on the screen ${screen.id} before results.`);
@@ -465,9 +532,15 @@ async function playRoute(opened, device, tape, routeName, dir) {
 
   const run = await call(page, 'run');
   const file = await call(page, 'gameReplay');
+  // Of the steers the state-reading rider gave, how many the page took as given (the same heading, at that step or the next).
+  let steers = null;
+  if (asked !== null) {
+    const took = new Set(file.inputs.filter((i) => i.type === 'steer').map((i) => `${i.tick}/${i.x}/${i.y}`));
+    steers = { asked: asked.length, asGiven: asked.filter((e) => took.has(`${e.step}/${e.x}/${e.y}`) || took.has(`${e.step + 1}/${e.x}/${e.y}`)).length };
+  }
   return {
     route: routeName, words: route.words, seeded, screens: met, stills, end: run.end, steps: run.step, tick: run.tick, hash: run.hash,
-    picked, collected, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
+    picked, collected, steers, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
   };
 }
 
@@ -524,6 +597,61 @@ async function buildFake(rider) {
   mkdirSync(join(outDir, 'replays'), { recursive: true });
   writeFileSync(join(outDir, 'replays', 'rider.json'), JSON.stringify(rider));
   return outDir;
+}
+
+/**
+ * The rider that reads the page's state as it plays: bots/policy.ts (decide, makeMind) as it stands, bundled
+ * with the pinned Vite for the page and added to it by the proof (it is no part of the built site). In the
+ * page it only reads Game.state() through the frame interface and says what the rider's device would send;
+ * the proof sends it as real device events. A tape recorded in Node cannot do this: the keyboard's eight
+ * ways and the stick's settings give other steers, and the rider must see where he really is.
+ */
+async function buildLiveRider(rules, level) {
+  const { build } = await import('vite');
+  const dir = at(OUT, 'rider');
+  mkdirSync(dir, { recursive: true });
+  const entry = join(dir, 'entry.ts');
+  const up = relative(dir, at('.')).split('\\').join('/');
+  writeFileSync(entry, `import { decide, makeMind } from '${up}/bots/policy';
+import { buildData } from '${up}/src/sim/index';
+const data = buildData();
+let mind = null;
+const key = (show) => { const s = show.screen(); const c = show.clock(); return c === null ? 'none' : [s.id, s.moment, c.minute, c.handNo, c.overlay, c.paused, c.ended].join('/'); };
+window.__proofRider = {
+  start(o) { mind = makeMind({ data, seed: o.seed, score: o.score, recipes: o.recipes, modelWay: false, lord: o.lord }); },
+  // Steps until the rider has something to send, or the screen, the open reward or the minute changes.
+  ride(max) {
+    const show = window.showcase;
+    const before = key(show);
+    let taken = 0;
+    let inputs = [];
+    while (taken < max) {
+      const state = show.gameState();
+      if (state === null) break;
+      inputs = decide(state, mind);
+      if (inputs.length) {
+        // A chest's choice is pressed by its place among the choices on show.
+        const overlay = state.run.overlay;
+        inputs = inputs.map((i) => (i.type === 'prompt' && i.prompt === 'chestChoice' && overlay && overlay.kind === 'chest' ? { ...i, position: i.choice === null ? -1 : overlay.choices.findIndex((c) => JSON.stringify(c) === JSON.stringify(i.choice)) } : i));
+        break;
+      }
+      show.advanceUntil(1);
+      taken += 1;
+      if (key(show) !== before) break;
+    }
+    return { taken, inputs, screen: show.screen(), clock: show.clock() };
+  },
+};
+`);
+  await build({ configFile: false, root: at('.'), logLevel: 'error', build: { outDir: dir, emptyOutDir: false, target: 'es2022', lib: { entry, formats: ['iife'], name: '__proofRiderLib', fileName: () => 'rider.js' } } });
+  const bots = await rules.load('bots/index.ts');
+  const read = (file) => readFileSync(at(file), 'utf8');
+  const facts = {
+    score: bots.readCardScore(read(bots.MODEL_FILE)).value,
+    recipes: bots.readRecipes(read(bots.SYSTEMS_FILE), read(bots.BUILD_FILE), bots.weaponIdsByName(rules.data)).value,
+    lord: bots.levelFactsOf(level, rules.data).lord,
+  };
+  return { script: join(dir, 'rider.js'), facts, guard: bots.STEP_GUARD * Math.round(bots.levelFactsOf(level, rules.data).lengthS * rules.data.stepHz) };
 }
 
 /**
@@ -640,6 +768,9 @@ export async function main(a = args()) {
       ? { path: `a HAND-MADE rider (tools/playproof.mjs, handRider) on ${fake ? 'the fake\'s modules' : 'the game\'s registry'}, no rider of bots/`, replay: handRider(rules, modules) }
       : findRider(rules, typeof a.rider === 'string' ? a.rider : null);
     const tape = tapeOf(rider.replay);
+    // --seed N: another seed for the runs the routes start (the riders' seeds are the model's, from 0).
+    if (a.seed !== undefined) tape.seed = Number(a.seed);
+    const live = a.live ? await buildLiveRider(rules, tape.level) : null;
     const hz = rules.data.stepHz;
     let site;
     if (fake) site = await buildFake(rider.replay);
@@ -650,6 +781,7 @@ export async function main(a = args()) {
     console.log(`playproof: ${fake ? 'FAKE PAGE (tests/capture/fake/): the app is not proven by this run' : 'the built site (dist/)'}; browser ${launched.version}, drawing by ${launched.drawing}`);
     console.log(`playproof: rider ${rider.path}: seed ${tape.seed}, level ${tape.level}, ${tape.steps} steps, ${tape.timed.length} timed actions, ${tape.picks.length} picks, ${tape.collects} collects${Object.keys(tape.notTurned).length ? `; NOT TURNED into device actions: ${JSON.stringify(tape.notTurned)}` : ''}`);
 
+    if (live) console.log(`playproof: LIVE rider: bots/policy.ts (decide) reads the page's state before each step and its inputs go out as device events; the tape above gives only the level and the seed (seed ${tape.seed}); a route counts as a whole level only when it ends at Clear`);
     if (a.measure) {
       const everies = typeof a.every === 'string' ? a.every.split(',').map(Number) : [hz, hz / 2, hz / 10].map(Math.round);
       const measured = [];
@@ -680,7 +812,7 @@ export async function main(a = args()) {
             // A fresh page for each route: a run on hand does not end when a screen is opened from outside.
             if (opened) await closePage(opened, result);
             opened = await openPage(browser, server.url, window, input);
-            const device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
+            let device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
             if (device.connect) await device.connect();
             // What the page itself names as a stand-in (Game.standIns()): said once, kept with each result.
             result.standIns = await opened.page.evaluate(() => Object.values(window.showcase.info().game?.standIns ?? {}).flat().map((s) => String(s.id ?? s)));
@@ -688,7 +820,25 @@ export async function main(a = args()) {
               saidStandIns = result.standIns;
               console.log(`playproof: the page names ${saidStandIns.length} stand-in(s)${saidStandIns.length ? `: ${saidStandIns.join(', ')}. A stand-in that changes the rules makes the page's run another run than the registry's, and the headless replay then differs` : ''}`);
             }
-            const played = await playRoute(opened, device, tape, routeName, dir);
+            // The state-reading rider may be given more seeds than one (--seeds a,b,c): he rides each in turn
+            // until a run ends at Clear. Every run tried is named in the line; the stills kept are the last run's.
+            const seeds = live && typeof a.seeds === 'string' ? a.seeds.split(',').map(Number) : [tape.seed];
+            const tried = [];
+            let played = null;
+            for (const seed of seeds) {
+              if (played !== null) {
+                for (const file of played.stills) rmSync(at(file), { force: true });
+                await closePage(opened, result);
+                opened = await openPage(browser, server.url, window, input);
+                device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
+                if (device.connect) await device.connect();
+              }
+              played = await playRoute(opened, device, { ...tape, seed }, routeName, dir, live);
+              played.seed = seed;
+              tried.push({ seed, end: played.end?.route ?? 'none', steps: played.steps });
+              if (played.end?.route === 'clear') break;
+            }
+            played.tried = tried;
             const again = headless(rules, played, modules);
             if (!again.equal && played.replay) again.words += `; the same file played again in a fresh page: ${(again.browser = await samePageAgain(browser, server.url, window, played)).words}`;
             const inputsOf = againstRider(played, rider.replay);
@@ -705,7 +855,7 @@ export async function main(a = args()) {
         }
         if (!result.pass) failed++;
         results.push(result);
-        const said = result.routes.map((r) => `${r.route}: end ${r.end ? r.end.route : 'none'}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
+        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
         const line = `playproof: ${result.pass ? 'PASS' : 'FAIL'}  ${name}  ${said}${result.faults.length ? `${said ? ' | ' : ''}${result.faults.join('; ')}` : ''}`;
         lines.push(line);
         console.log(line);
