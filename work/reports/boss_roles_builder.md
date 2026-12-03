@@ -20,7 +20,7 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 `caltrop|flick|cart|gore`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
-## STANDARD r1: the Warchief's standard is a body of the fight (Dec 3, 2026, 3:07 AM MT)
+## STANDARD r1: the Warchief's standard is a body of the fight (Dec 3, 2026, 3:05 AM MT)
 
 Code rev cd02eaf (holds main d8ad8b5b); this file is the one thing the next commit adds. By the manager's
 ruling BUILD-21 (Dec 3, 2026, 2:27 AM MT), in the lead's mail of 2:30 AM MT.
@@ -115,7 +115,7 @@ the next (LA1 l.149).
 - CONTRACT 3: the form 'part' (the scene draws no bar for the form 'event').
 - The data: the two names of the sizes; `warlord.keep_L`.
 
-### MEASURED (cd02eaf, 2:56 to 3:07 AM MT)
+### MEASURED (cd02eaf, 2:56 to 3:05 AM MT)
 
 `npm test`: 231 files passed, 3,214 passed, 0 failed, 41 skipped, 7 todo, exit 0 (the 8 measures of
 warlord-ride.test.ts are among the skipped). `npx tsc --noEmit`: exit 0. `npm run build`: exit 0.
