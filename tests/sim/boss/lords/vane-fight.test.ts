@@ -259,6 +259,50 @@ describe('a Rise again in his fight', () => {
   });
 });
 
+describe('a Freeze on him (l.40, LR67)', () => {
+  /** The test's own hold: its length is the weapons' to write, not a number of the game. */
+  const HOLD = 30;
+
+  it('holds his rest for its ticks: the rest ends that much later', () => {
+    const plain = lordFixture();
+    enter(plain);
+    untilStep(plain, 'rest');
+    const start = plain.state.clock.tick;
+    until(plain, () => own(plain).step !== 'rest', 'the rest ends');
+    const restTicks = plain.state.clock.tick - start;
+
+    const f = lordFixture();
+    const body = enter(f);
+    untilStep(f, 'rest');
+    const from = f.state.clock.tick;
+    body.stunUntil = from + HOLD;
+    until(f, () => own(f).step !== 'rest', 'the held rest ends');
+    expect(f.state.clock.tick - from).toBe(restTicks + HOLD - 1);
+  });
+
+  it('moves no tell and no strike off its clock, then or after', () => {
+    const plain = lordFixture();
+    enter(plain);
+    untilStep(plain, 'tell');
+    const start = plain.state.clock.tick;
+    untilStep(plain, 'recovery');
+    const told = plain.state.clock.tick - start;
+    until(plain, () => own(plain).step === 'tell', 'the next tell');
+    const whole = plain.state.clock.tick - start;
+
+    const f = lordFixture();
+    const body = enter(f);
+    untilStep(f, 'tell');
+    const from = f.state.clock.tick;
+    // A hold that would reach past the strike, into the recovery and the rest.
+    body.stunUntil = from + whole;
+    untilStep(f, 'recovery');
+    expect(f.state.clock.tick - from).toBe(told);
+    until(f, () => own(f).step === 'tell', 'the next tell');
+    expect(f.state.clock.tick - from).toBe(whole);
+  });
+});
+
 describe('Castellan Vane from his warning to his death', () => {
   it('a rider who stays out of every mark and hits him in his openings wins the fight unhurt, through both gates', () => {
     const f = lordFixture({ rider: true });
