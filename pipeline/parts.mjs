@@ -116,6 +116,12 @@ function planTable(d, file, ...header) {
 }
 const column = (t, name) => t.rows.map((r) => r[t.header.indexOf(name)]);
 const isChest = (name) => /chest/i.test(name);
+/** The ids of a table of its own of the data (src/data/tables.json), in the plan's order. */
+function tableIds(d, name) {
+  const table = d.tables.tables[name];
+  if (!table?.order?.length) throw new Error(`src/data/tables.json holds no table "${name}"; the register needs it`);
+  return table.order;
+}
 
 /**
  * The scene's stand-ins, each in its row and unit. PICK list (kit/03-METHOD.md, the table): the first line that
@@ -240,12 +246,12 @@ export const KINDS = [
     parts: (d) => weaponForms(d).map((id) => ({ id, unit: 'arsenal' })) },
   { kind: 'relic', on: true, row: 'field_things', from: 'src/data/relics.json, items',
     parts: (d) => (d.relics.order ?? Object.keys(d.relics.items)).map((id) => ({ id, unit: 'arsenal' })) },
-  { kind: 'pickup', on: true, row: 'field_things', from: 'src/data/plan-tables/GAME-PLAN-systems.json, the table "Pickup, What it does, Picture": its rows but the chests, by their names',
-    parts: (d) => column(planTable(d, 'GAME-PLAN-systems', 'Pickup', 'Picture'), 'Pickup').filter((n) => !isChest(n)).map((n) => ({ id: slug(n), unit: 'arsenal' })) },
-  { kind: 'field_chest', on: true, row: 'field_things', from: 'src/data/plan-tables/GAME-PLAN-systems.json, the same table: the rows of the chests on the field',
-    parts: (d) => column(planTable(d, 'GAME-PLAN-systems', 'Pickup', 'Picture'), 'Pickup').filter(isChest).map((n) => ({ id: slug(n), unit: 'arsenal' })) },
-  { kind: 'status', on: true, row: 'field_things', from: 'src/data/plan-tables/GAME-PLAN-systems.json, the table "Status, Element, ..., Icon": one line a status, by its name',
-    parts: (d) => column(planTable(d, 'GAME-PLAN-systems', 'Status', 'Icon'), 'Status').map((n) => ({ id: slug(n), unit: 'arsenal' })) },
+  { kind: 'pickup', on: true, row: 'field_things', from: 'src/data/tables.json, the table `pickups`: its rows but the chests, by the data\'s ids',
+    parts: (d) => tableIds(d, 'pickups').filter((id) => !isChest(id)).map((id) => ({ id, unit: 'arsenal' })) },
+  { kind: 'field_chest', on: true, row: 'field_things', from: 'src/data/tables.json, the same table: the rows of the chests on the field',
+    parts: (d) => tableIds(d, 'pickups').filter(isChest).map((id) => ({ id, unit: 'arsenal' })) },
+  { kind: 'status', on: true, row: 'field_things', from: 'src/data/tables.json, the table `statuses`: one line a status, by the data\'s id',
+    parts: (d) => tableIds(d, 'statuses').map((id) => ({ id, unit: 'arsenal' })) },
   { kind: 'mount', on: true, row: 'rider', from: 'src/data/catalogue.json, the group "Stable"',
     parts: (d) => items(d, 'Stable').map((id) => ({ id, unit: 'rider' })) },
   { kind: 'mutation_stage', on: true, row: 'mutations', from: 'src/data/text.json, strings "card.mutation.<id>.name" (the data holds no table of the stages)',
@@ -357,6 +363,7 @@ export function readSources(root, firstRunFile = path.join(root, FIRST_RUN_FILE)
     firstRun: readJson(root, `${data}first-run.json`),
     firstRunScreens: readFirstRun(firstRunFile),
     planTables: { 'GAME-PLAN-systems': readJson(root, `${data}plan-tables/GAME-PLAN-systems.json`) },
+    tables: readJson(root, `${data}tables.json`),
     screensRun: readJson(root, `${data}ui/screens_run.json`),
     screensMenus: readJson(root, `${data}ui/screens_menus.json`),
     kit: JSON.parse(recordText(root, KIT_PARTS_FILE)),
