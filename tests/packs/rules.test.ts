@@ -2,7 +2,7 @@
 // fault of paid and not bought, restore, the dimmed controls, a pack's things elsewhere, the save, the
 // list's limits and the sample list. Each carries the plan's name.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
-import { join, relative } from 'node:path';
+import { isAbsolute, join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { bindDoor } from '../../src/packs/bind';
 import { KEEP_KEY, memoryKeep, storageKeep } from '../../src/packs/keep';
@@ -380,5 +380,14 @@ describe('the pack list and the sample list (PACKS.md section 10)', () => {
     const text = readFileSync(join(ROOT, 'src', 'packs', 'pack-list.json'), 'utf8');
     for (const s of samples.packs) for (const word of [s.id, s.name, s.appleId]) expect(text).not.toContain(word);
     expect(realList.packs.some((p: { sample?: boolean }) => p.sample === true)).toBe(false);
+    // On the proof build (`npm run packs` names its folder): the sample list is in it with the test adapter, and no plugin is.
+    const dist = process.env.DK_PACKS_DIST;
+    if (dist !== undefined && dist !== '') {
+      const modules = JSON.parse(readFileSync(join(isAbsolute(dist) ? dist : join(ROOT, dist), 'modules.json'), 'utf8')) as { packs: string; inOutput: string[]; read: string[] };
+      expect(modules.packs).toBe('on');
+      for (const id of ['src/packs/sample-list.json', 'src/packs/test-adapter.ts', 'src/packs/proof-entry.ts', 'src/packs/pages.ts']) expect(modules.inOutput).toContain(id);
+      expect(modules.read.filter((id) => /native-purchases|purchases-capacitor/.test(id))).toEqual([]);
+      expect(modules.read).not.toContain('src/app/doorways/pack-pages.ts'); // the seam's empty half is not in a build with packs on
+    }
   });
 });
