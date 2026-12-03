@@ -8,7 +8,7 @@ import { atan2, cos } from '../../core/math';
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
 import { radians } from './bodies';
-import type { Gait, Hand, Host } from './frame';
+import type { Gait, Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, hazardBy, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
 import { classOf, has, marked, num, tougher } from './reads';
 
@@ -160,7 +160,12 @@ export const plunderer: Hand = {
     // cone could not reach.
     const toRider = bearing(e.pos, rider, { x: 0 - way.x, y: 0 - way.y });
     const behind = 0 - (toRider.x * way.x + toRider.y * way.y) >= cos(radians(num(KICK, 'cone_deg')) / 2);
-    if (!play.kicked && play.seenAt >= 0 && gait !== 'Sprint' && d <= num(KICK, 'range_L') && behind && host.mayStart(e) && takePlace(host, e)) {
+    // Keep a way out (l.39): the cone behind the exit bearing, from the tell's end through the strike.
+    const laid = (): Laid[] => {
+      const from = tick + ctx.ticks(num(KICK, 'tell_s'));
+      return [{ shape: coneOf(e, { dx: way.x, dy: way.y }), from, to: from + ctx.ticks(num(KICK, 'strike_s')) }];
+    };
+    if (!play.kicked && play.seenAt >= 0 && gait !== 'Sprint' && d <= num(KICK, 'range_L') && behind && host.mayStart(e) && takePlace(host, e, laid)) {
       play.kicked = true;
       // W3 (l.493): "The grounded exit bearing and warning lock together."
       lock(e, way);
@@ -196,7 +201,6 @@ export const plunderer: Hand = {
 };
 
 /** The kick's cone: behind the body's locked exit bearing, from its place (l.494). */
-function coneOf(e: Enemy): { kind: 'sector'; x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number } {
-  const k = keysOf(e);
+function coneOf(e: Enemy, k: { dx: number; dy: number } = keysOf(e)): { kind: 'sector'; x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number } {
   return { kind: 'sector', x: e.pos.x, y: e.pos.y, rInner: 0, rOuter: num(KICK, 'reach_L'), dir: atan2(0 - k.dy, 0 - k.dx), halfAngle: radians(num(KICK, 'cone_deg')) / 2 };
 }

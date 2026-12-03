@@ -538,7 +538,13 @@ function usePickup(state: State, ctx: Ctx, kind: PickupKind, amount: number, at:
     const largeOrder = ['elite', 'giant', 'boss', 'lord'];
     for (const e of [...state.enemies]) {
       if (e.gone || !e.targetable || !inView(state, e.pos, e.radius)) continue;
-      const form = e.form === 'namedElite' ? 'elite' : e.form;
+      // A boss's part (the Warchief's planted standard) is the boss's to a reader that sorts by form: "aimed
+      // at and hit like the boss", and "boss.damage ... never removes the body by its health"
+      // (src/sim/contract/types.ts l.449 to l.453, B15). So a keg never kills it: it takes one hit, as a boss.
+      // PICK (BALANCE-build.md l.124 names the elite, the giant, the boss and the lord, and no part): a part
+      // takes the boss's pair of keg_large_hit_by_class, the contract's reading; a part whose hpClass is
+      // 'Lord' takes the lord's, as a lord does. To undo: the word 'boss' below.
+      const form = e.form === 'namedElite' ? 'elite' : e.form === 'part' ? 'boss' : e.form;
       const large = largeOrder.indexOf(e.hpClass === 'Lord' ? 'lord' : form);
       if (large < 0) ctx.modules.enemies.kill(state, ctx, e.id, null);
       // CONTRACT 2, for a frontal guard: a keg's blast is an area hit and comes from where the keg lay

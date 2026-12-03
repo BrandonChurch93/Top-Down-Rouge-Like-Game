@@ -36,6 +36,12 @@ let inputs = new Map<number, InputEvent[]>();
 let played = 0;
 let steps = 0;
 let door: WorldDoor | null = null;
+/**
+ * My own ride with a stop in it (the replay holds none): from the step `at` on, the replay's steering is left
+ * out; at `at` the stick is let go, at `again` the replay's last steering before `at` is given anew. Every
+ * other input of the replay is played as it stands. Null: the replay's inputs whole.
+ */
+let stop: { at: number; again: number; last: InputEvent | null } | null = null;
 /** What happened to the rider on the way: the ticks of his hits and of his turns, for the proof's choice of a clip. */
 const seen = { hits: [] as number[], turns: [] as number[], halts: [] as number[], starts: [] as number[] };
 
@@ -65,6 +71,7 @@ const riderLevel = {
     run = createSim(start, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     played = 0;
     steps = file.steps;
+    stop = null;
     seen.hits.length = 0;
     seen.turns.length = 0;
     seen.halts.length = 0;
@@ -78,7 +85,12 @@ const riderLevel = {
     while (played < Math.min(to, steps) && sim.state.run.end === null) {
       const facing = sim.state.rider.facing;
       const stood = Math.hypot(sim.state.rider.vel.x, sim.state.rider.vel.y) === 0;
-      const report = sim.step(inputs.get(played) ?? []);
+      const whole = inputs.get(played) ?? [];
+      const given = stop === null || played < stop.at ? whole : [
+        ...whole.filter((i) => i.type !== 'steer'),
+        ...(played === stop.at ? [{ type: 'steer', x: 0, y: 0 } as InputEvent] : played === stop.again && stop.last ? [stop.last] : []),
+      ];
+      const report = sim.step(given);
       scene.tick(sim.state, report.events);
       played += 1;
       if (report.events.some((e) => e.type === 'riderHit')) seen.hits.push(played);
@@ -88,6 +100,32 @@ const riderLevel = {
       if (!stands && stood) seen.starts.push(played);
     }
     return { step: played, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), enemies: sim.state.enemies.length, hits: [...seen.hits], turns: [...seen.turns], halts: [...seen.halts], starts: [...seen.starts] };
+  },
+  /** Ride with a stop: the stick let go at the step `at`, the last steering before it given anew at `again` (see `stop`). Call after `load`, before the first step past `at`. */
+  letGo(at: number, again: number): { at: number; again: number; steer: { x: number; y: number } | null } {
+    let last: InputEvent | null = null;
+    for (const [tick, list] of [...inputs.entries()].sort((p, q) => p[0] - q[0])) {
+      if (tick >= at) break;
+      for (const i of list) if (i.type === 'steer') last = i;
+    }
+    stop = { at, again, last };
+    return { at, again, steer: last && last.type === 'steer' ? { x: last.x, y: last.y } : null };
+  },
+  /**
+   * Step on until the rider is next hit, next turns or the run ends, `limit` steps at most: for the proof of his
+   * states in a window whose ride is its own (another field, another ride: the steps of a hit differ a window).
+   */
+  until(what: 'hit' | 'turn' | 'end', limit: number): { step: number; found: boolean; end: string | null; hp: number; maxHp: number } {
+    const sim = need();
+    const list = what === 'hit' ? seen.hits : seen.turns;
+    const had = list.length;
+    const stopAt = Math.min(played + limit, steps);
+    let found = false;
+    while (!found && played < stopAt && sim.state.run.end === null) {
+      riderLevel.stepTo(played + 1);
+      found = what === 'end' ? sim.state.run.end !== null : list.length > had;
+    }
+    return { step: played, found, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), hp: sim.state.rider.hp, maxHp: sim.state.rider.maxHp };
   },
   /** The app's way in: the rider's painter named, then `install(base)` and the door's `enter` of the run's level. */
   async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[]; rider: boolean; named: number }> {

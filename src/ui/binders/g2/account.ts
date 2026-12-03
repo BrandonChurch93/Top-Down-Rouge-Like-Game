@@ -7,7 +7,7 @@
 import { levels } from '../../../data/index';
 import type { LandLevels } from '../../../data/index';
 import type { Account, Receipt } from '../../../app/save/account';
-import type { Account as Fixture } from '../fixtures/account';
+import type { Account as Fixture, Carried, SavedRun } from '../fixtures/account';
 
 export interface Kept {
   gold: Account['gold'];
@@ -105,6 +105,20 @@ export const lastAwarded = (account: Kept): string | undefined => Object.values(
 
 /** Whether a ride is saved; undefined where the app has not said. */
 export const hasRun = (account: Kept): boolean | undefined => (account.run === undefined ? undefined : account.run !== null);
+
+const isCarried = (list: unknown): list is Carried[] =>
+  Array.isArray(list) && list.every((c: unknown) => typeof c === 'object' && c !== null && typeof (c as Carried).id === 'string' && typeof (c as Carried).rank === 'number');
+/**
+ * The saved ride whole, where the app hands one in the menus' own shape (src/ui/binders/fixtures/account.ts,
+ * SavedRun: where it stood, its wave clock in ticks, what it carried); else none: a ride is saved and
+ * nothing of it is told, or none is saved.
+ */
+export function rideOf(account: Kept): SavedRun | undefined {
+  const run = account.run as Partial<SavedRun> | null | undefined;
+  if (run === null || typeof run !== 'object') return undefined;
+  const whole = typeof run.land === 'string' && typeof run.level === 'number' && typeof run.clock === 'number' && isCarried(run.weapons) && isCarried(run.relics);
+  return whole ? (run as SavedRun) : undefined;
+}
 
 /**
  * The fixed account of src/ui/binders/fixtures/ in the save's shape: its wallet, every level before its open

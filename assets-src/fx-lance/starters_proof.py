@@ -36,6 +36,15 @@ SHEETS = {
         'ref': (KNIGHT, "Approved FX7-1, the knight and his lance's white-hot point"),
         'big': ('lance-jab-rank-1-bodies', 3),
     },
+    'fx-sunder': {
+        'title': "The Sunderlance burst on the circle of the data beside FX7-1 at the game size",
+        'rows': [
+            ('sunder-shape', "The burst the evolved Lance's line ends in, through its life, with the circle that hurts drawn as a thin line (radius of src/data; the rider is a whole line away)"),
+            ('sunder-bodies', 'The burst over painted Boar Raiders: one in it, one on its rim, one out of it'),
+        ],
+        'ref': (KNIGHT, "Approved FX7-1, the knight and his lance's white-hot point"),
+        'big': ('sunder-bodies', 2),
+    },
     'fx-flail': {
         'title': "The Spiked Flail ball on its chain on the circle of the data beside FX7-1 at the game size",
         'rows': [
