@@ -1,5 +1,37 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 10 (on T29; the hole of SOUND 9's proof closed: a boss's line names only an attack that boss owns), Dec 3, 2026, Mountain Time
+
+Branch `agent/sound`, holds main 7fcf9876 (T29). Changed since SOUND 9 (2c8c2d62): `tests/sound/gen/pairing-gen.ts`,
+`tests/sound/pairing.test.ts`, the remade `src/sound/pairing-ahead.json`. src/data/MANIFEST.json not moved by me.
+ElevenLabs: 0 calls; no sound file; nothing plays.
+
+### What changed
+
+- The maker reads what each of the 72 bosses owns from the data (`bossAttackCards()`: a kit card and a giant's added
+  attack by the kit's name, a giant's inherited move by its card's name; its signature from levels.json; the rule
+  of its land from the behaviours' cards). STATED: a kit card goes by the kit's name in every land
+  (src/sim/boss/marksman.ts l.159, `name: kitCard('M1').name`), not by the land's own name for it ("Marsh Jar Toss").
+- A row of several bodies or several attacks was every body with every attack. A line whose boss does not own the
+  attack can never fire and is not made now: 39 lines, in B451, B452, B572, B697, B699, B701, B703 (a Breaker with
+  the Runner's Wheel and Gore; a warlord with Giant Hook; the Hollow Herald, a warlord, with either giant move of
+  B452). A row that would keep no line keeps them all (none does).
+- New proof, tests/sound/pairing.test.ts: every line at `attackBeat` whose body is a boss names an attack that boss
+  owns: 514 lines, 0 strange. It catches a giant keyed by its regular's card, the hole the lead left with me at 7:39 AM MT.
+- `pairing-ahead.json`: 64 cues ahead of DV18 (SOUND 9's 61, less B572, which is the view's line again, and B697,
+  B699, B701, B703).
+
+### MEASURED
+
+- On this tree, 7:55 to 7:56 AM MT, focused: `npx tsc --noEmit` exit 0, no line; `npx vitest run tests/sound
+  tests/engine-math.test.ts tests/no-clock.test.ts`: 8 files, 82 passed, 0 failed. Printed: 1,356 cues; 64 ahead; 924
+  lines of attackBeat in 618 cues, 0 name no attack of the data; 72 bosses, 514 lines, 0 not owned, 39 not made;
+  1,275 cues of the rules, 81 waiting; the rides as in SOUND 9. `npm run build`: exit 0; 2,536 files, 67,978,705 bytes.
+- On SOUND 9's tree (2c8c2d62), 7:38 to 7:53 AM MT, the whole `npm test`: exit 0; 520 files passed; 7,972 tests
+  passed, 46 skipped, 21 todo. The whole run on SOUND 10's tree: NOT run.
+
+### PICKS: 27 marked, none new. NOT DONE: as in SOUND 9.
+
 ## SOUND 9 (on T29; every attack name of the pairing is a name the data holds), Dec 3, 2026, Mountain Time
 
 Branch `agent/sound`, holds main 7fcf9876 (T29, which holds SOUND 7 and DV18), merged at 7:31 AM MT (9ad108eb).
