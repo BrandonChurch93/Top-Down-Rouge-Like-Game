@@ -447,6 +447,30 @@ describe('Keep a way out: the hands', () => {
     for (const h of seen) expect(laid.some((l) => l.from === h.liveAt && l.to === h.endAt), `${h.attack} live from ${h.liveAt} was asked`).toBe(true);
   });
 
+  it('a Fan Shot asks for its whole fan in one asking, and with none the whole fan waits: never a ray alone (l.254: "postpone the whole fan if the combined path lacks a safe route")', () => {
+    // The manager's BUILD-32B 4 (b), the second line owed: the card's own answer is the one played. The first
+    // askings are refused, as many as the fan has rays; then a way out is given.
+    const heading = 'Fan Shot, elite Skirmisher';
+    const rays = num(heading, 'rays');
+    const { bed, asks } = asking((nth) => nth >= rays);
+    const e = shooter('elite')(bed, heading);
+    const harmful = (): number => bed.hazardsOf(e).filter((h) => h.phase !== 'spent' && h.own['effect'] !== 'none').length;
+    const laidAt: number[] = [];
+    for (let i = bed.ctx.ticks(bed.data.number('gold_runner_escape_s')); i > 0 && laidAt.length === 0; i--) {
+      bed.step();
+      if (harmful() > 0) laidAt.push(bed.state.clock.tick);
+      // While refused: no ray, no wind-up.
+      else expect(e.ai['st'] === 'tell' || e.ai['st'] === 'strike').toBe(false);
+    }
+    expect(asks.length).toBe(rays + 1);
+    // Every asking is for the whole fan: as many shapes as the card has rays, before any mark.
+    for (const a of asks) expect([a.by, a.laid.length, a.hazards]).toEqual(['place', rays, 0]);
+    // On the tick a way out is given, the whole fan rises together.
+    expect(laidAt).toEqual([asks[asks.length - 1]!.tick]);
+    expect(harmful()).toBe(rays);
+    console.log(`Keep a way out, the Fan Shot: ${asks.length} askings of ${rays} shapes each at ticks ${asks.map((a) => a.tick).join(', ')}; rays laid while refused 0; all ${harmful()} laid at tick ${laidAt[0]}`);
+  });
+
   it('a Toad asks for its glob\'s lane, and for its pool where the glob stops, before the ring: with none there is no pool', () => {
     const heading = 'Acid Glob and Puddle, LA3 Venom Toad';
     // The glob flies by the Skirmisher's own card; the pool is the Toad's.
