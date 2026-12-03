@@ -6,9 +6,9 @@ import { describe, expect, it } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
 import { enemyAttackNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
-import { attackAt, clipsOf, frameOf, keyAt, poseAt, tellLoad } from '../../../src/world/bodies/clip';
+import { attackAt, attackOf, clipsOf, frameOf, keyAt, poseAt, tellLoad } from '../../../src/world/bodies/clip';
 import type { Moment, Pose } from '../../../src/world/bodies/clip';
-import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, regularClipTable, stepHz } from '../../../src/world/bodies/plan';
+import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, eliteClipTable, regularClipTable, stepHz } from '../../../src/world/bodies/plan';
 
 /** The painted bodies as the data says them: the role, the class, the gait and the card of each (game-plan/ENEMIES-rosters.md). */
 const BODIES = [
@@ -197,6 +197,76 @@ describe(`the ${B.name}'s clips`, () => {
   it('a stunned body stands on its pose: the state\'s end moves on with the tick', () => {
     const p = poseAt(clips, { id: 0, state: 'tell', until: 130 }, 100);
     expect(poseAt(clips, { id: 0, state: 'tell', until: 135 }, 105)).toEqual(p);
+  });
+});
+}
+
+/**
+ * An elite of the same body: the Elite column's counts and rates, and its role's elite card first
+ * (game-plan/ENEMIES-behaviours.md l.72 `the higher frame counts`, l.88 and l.137 `use their own cards`, l.624 to l.629).
+ */
+for (const B of BODIES) {
+describe(`the ${B.name} as an elite`, () => {
+  const elite = eliteClipTable();
+  const body = bodyOfPlan(B.id, true);
+  const clips = clipsOf(body, elite, undefined, true, true);
+  const own = clips.attacks.values().next().value!;
+  const moment = (t: number): { at: Moment; now: number } => {
+    const a = attackAt(own, t), start = 1000;
+    return a.state === 'move' ? { at: { id: 0 }, now: start + t } : { at: { id: 0, state: a.state, until: start + t + a.left, card: own.card }, now: start + t };
+  };
+
+  it('plays its role\'s elite card first, and the regular\'s cards still by their names', () => {
+    expect(own.card).toMatch(new RegExp(`, elite ${B.role}$`));
+    expect(body.cards.slice(-bodyOfPlan(B.id).cards.length)).toEqual(bodyOfPlan(B.id).cards);
+    // the rules may say the card by its heading, by its bare name or not at all: the body shows a tell in each case
+    expect(attackOf(clips, own.card)).toBe(own);
+    expect(attackOf(clips, own.card.split(',')[0])).toBe(own);
+    expect(attackOf(clips, '')).toBe(own);
+    expect(attackOf(clips, undefined)).toBe(own);
+    expect(attackOf(clips, 'no card of the plan')).toBe(own);
+    expect(attackOf(clips, B.card)!.card).toBe(B.card);
+    expect(attackOf(clips, B.card.split(',')[0])!.card).toBe(B.card);
+  });
+
+  it('times that card by src/data in ticks as the rules count them, a full tell of the plan\'s least or more', () => {
+    expect([own.times.tell, own.times.strike, own.times.recovery]).toEqual([ticksOf(enemyAttackNumber(own.times.card, 'tell_s')), ticksOf(enemyAttackNumber(own.times.card, 'strike_s')), ticksOf(enemyAttackNumber(own.times.card, 'recovery_s'))]);
+    // ENEMIES-behaviours.md l.72: `a full damaging tell of at least 0.70 s`, the regular's own card's tell here
+    expect(own.times.tellS).toBeGreaterThanOrEqual(enemyAttackNumber(B.card, 'tell_s'));
+  });
+
+  it('shows every key of the Elite column in order, each for at least one tick, the tell\'s first key from its first tick', () => {
+    const total = own.times.tell + own.times.strike + own.times.recovery;
+    const seen: string[] = [], ticks: number[] = [];
+    for (let t = 0; t < total; t++) {
+      const { at, now } = moment(t);
+      const f = frameOf(poseAt(clips, at, now));
+      if (seen[seen.length - 1] !== f) { seen.push(f); ticks.push(0); }
+      ticks[ticks.length - 1]!++;
+    }
+    const names = (clip: string, n: number): string[] => Array.from({ length: n }, (_, k) => `${clip}-${k + 1}`);
+    expect(seen).toEqual([...names('windup', elite.tellKeys), ...names('strike', elite.strikeKeys), ...names('recovery', elite.recoveryKeys)]);
+    expect(Math.min(...ticks)).toBeGreaterThanOrEqual(1);
+    expect(ticks.slice(0, elite.tellKeys).reduce((a, b) => a + b, 0)).toBe(own.times.tell);
+    expect(frameOf(poseAt(clips, moment(0).at, moment(0).now))).toBe('windup-1');
+    expect(frameOf(poseAt(clips, moment(own.times.tell - 1).at, moment(own.times.tell - 1).now))).toBe(`windup-${elite.tellKeys}`);
+    expect(frameOf(poseAt(clips, moment(own.times.tell).at, moment(own.times.tell).now))).toBe('strike-1');
+    if (process.env['BODIES_SAY']) console.log(`${B.name} elite: ${own.card}: tell ${own.times.tell}, strike ${own.times.strike}, recovery ${own.times.recovery} ticks; keys ${ticks.join(', ')}`);
+  });
+
+  it('walks, stands, arrives, flinches and dies by the Elite column', () => {
+    expect(clips.move.starts).toHaveLength(elite.moveKeys);
+    expect(clips.move.ticks / elite.moveKeys).toBeCloseTo(stepHz() / elite.movePoseRate[body.gait], 9);
+    expect(clips.idle.starts).toHaveLength(elite.idleKeys);
+    expect(clips.idle.ticks / elite.idleKeys).toBeCloseTo(stepHz() / elite.idlePoseRate, 9);
+    expect([clips.arrival.starts.length, clips.arrival.ticks]).toEqual([elite.arrivalKeys, ticksOf(settingNumber('arrival_grace_s'))]);
+    expect([clips.hit.starts.length, clips.hit.ticks]).toEqual([elite.hitKeys, ticksOf(elite.hitS)]);
+    expect([clips.death.starts.length, clips.death.ticks]).toEqual([elite.deathKeys, ticksOf(elite.deathS)]);
+    // every key of each is shown for a tick or more
+    for (const c of [clips.arrival, clips.hit, clips.death]) {
+      const shown = new Set(Array.from({ length: c.ticks }, (_, t) => keyAt(c, t)));
+      expect(shown.size, c.name).toBe(c.starts.length);
+    }
   });
 });
 }

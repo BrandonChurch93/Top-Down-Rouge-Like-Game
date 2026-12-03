@@ -19,7 +19,8 @@ interface Turning { turn?: number }
 interface Screen<V extends Turning> { id: string; fresh: () => V; again: (was: V) => V; press: (view: V, control: string) => Step<V> | null }
 const KEPT = emptyKept();
 const SCREENS: Screen<Turning>[] = [
-  { id: 'store', fresh: () => store.viewOf(KEPT), again: (was) => store.viewOf(KEPT, was as store.StoreView), press: (v, c) => store.press(v as store.StoreView, c) },
+  // The Store on a look's tab: a weapon stands in the medallion and is not turned (the test of the weapons' tab below).
+  { id: 'store', fresh: () => ({ ...store.viewOf(KEPT), tab: store.LORD_TAB, picked: null }), again: (was) => store.viewOf(KEPT, was as store.StoreView), press: (v, c) => store.press(v as store.StoreView, c) },
   { id: 'outfitter', fresh: () => outfitter.viewOf(KEPT), again: (was) => outfitter.viewOf(KEPT, was as outfitter.OutfitView), press: (v, c) => outfitter.press(v as outfitter.OutfitView, c) },
   { id: 'stable', fresh: () => stable.viewOf(KEPT), again: (was) => stable.viewOf(KEPT, was as stable.StableView), press: (v, c) => stable.press(v as stable.StableView, c) },
 ];
@@ -61,6 +62,23 @@ describe('the turn of the figure on its plinth', () => {
     // The turn is the screen's own: the account's view made again keeps it.
     expect(turnOf(screen.again(right!.view))).toBe(turnOf(right!.view));
     expect(turnOf(screen.again(front))).toBe(FRONT);
+  });
+
+  it('the Store\'s weapons stand in the medallion: no arrow is composed on their tab, an arrow takes no press there, and a turn kept from a look\'s tab leaves the medallion as it is', () => {
+    const fresh = store.viewOf(KEPT);
+    expect(fresh.tab).toBe(store.FOUND_TAB);
+    for (const arrow of [TURN.left, TURN.right]) expect(store.press(fresh, arrow)).toBeNull();
+    const files = STORE.filter((c) => store.tabOn(c.file.elements) === store.FOUND_TAB);
+    expect(files.length).toBeGreaterThan([].length);
+    for (const c of files) {
+      for (const arrow of [TURN.left, TURN.right]) expect(pressable(c.file), c.name).not.toContain(arrow);
+      const view = storeOn(c.file.elements);
+      // The turn is kept through the tab, and shown again on a look's tab; here the file is the front's.
+      const kept: store.StoreView = { ...view, turn: turnStepDeg() };
+      expect(shown(c, kept), c.name).toEqual(shown(c, view));
+      expect(art(shown(c, kept))?.picture, c.name).toBeDefined();
+      expect(store.press(kept, store.tabControl(store.LORD_TAB!))?.view.turn, c.name).toBe(turnStepDeg());
+    }
   });
 
   it('a control that is neither arrow turns nothing', () => {

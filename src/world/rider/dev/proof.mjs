@@ -8,6 +8,13 @@
 //     --out assets-src/rider/proof
 //     --scan <step>                             no picture: the steps of his hits and turns up to that step
 //     --strip <step> --ticks 12                 a picture a step from that step on (the wide window), into out/work/rider/strip/
+//     --stop <at>,<again> --from <step> --to <step>   no still: MY OWN RIDE WITH A STOP (the replay holds none): the stick let go at <at>, the
+//                                               replay's last steering before it given anew at <again>; a picture a step of the wide window
+//                                               from <from> to <to> into out/work/rider/stop/, and the clip of them into --out
+//     --states <halt step> --after <step> --limit <steps>   no still into --out: HIS STATES IN THE FOUR WINDOWS, MY OWN RIDE. A window: the picture
+//                                               at <halt step> (he stands), at the 3rd tick of his first turn after <after>, on the tick after his
+//                                               first hit after that, at a gallop some ticks on; then the stick is let go for good (letGo) and the
+//                                               ride runs to its end, <limit> steps at most: the picture of him down. Into out/work/rider/states/.
 //     --pair <step>,<step> --cape edged|bare    no still: the wide window at those steps with that cape (src/world/rider/index.ts, CapeLook),
 //                                               into out/work/rider/pair/<cape>-<step>.png, for assets-src/rider/cape-pair.py
 // The files say `own ride of <replay>`: the replay's rider, seed and inputs on this tree's rules, which is the
@@ -32,7 +39,7 @@ const OUT = typeof a.out === 'string' ? a.out : 'assets-src/rider/proof';
 const stillStep = Number(a.still);
 const clipStep = a.clip === undefined ? null : Number(a.clip);
 const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
-if (a.scan === undefined && a.pair === undefined && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
+if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
@@ -75,6 +82,63 @@ try {
       // no picture: where the rider is hit and where he turns, for the choice of --clip and --still
       const got = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.scan));
       console.log(`proof: scan to step ${got.step}: end ${got.end}; hits at ${got.hits.join(', ')}; turns at ${got.turns.join(', ')}; halts at ${got.halts.join(', ')}; starts at ${got.starts.join(', ')}`);
+      await context.close();
+      break;
+    }
+    if (a.states !== undefined) {
+      const dir = 'out/work/rider/states';
+      mkdirSync(at(dir), { recursive: true });
+      const haltStep = Number(a.states), after = Number(a.after ?? 100), limit = Number(a.limit ?? 6000);
+      const shots = {};
+      const shoot = async (state, step) => {
+        const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, url: window.riderLevel.png(0) }; });
+        writeFileSync(at(`${dir}/${key}-${state}.png`), pngBytes(got.url));
+        shots[state] = { step, rider: got.rider };
+      };
+      await page.evaluate((s) => window.riderLevel.stepTo(s), haltStep);
+      await shoot('halt', haltStep);
+      await page.evaluate((s) => window.riderLevel.stepTo(s), after);
+      const turn = await page.evaluate((n) => window.riderLevel.until('turn', n), limit);
+      const mid = await page.evaluate((s) => window.riderLevel.stepTo(s), turn.step + 2);
+      await shoot('turn', mid.step);
+      const hit = await page.evaluate((n) => window.riderLevel.until('hit', n), limit);
+      const flash = await page.evaluate((s) => window.riderLevel.stepTo(s), hit.step + 1);
+      await shoot('hit', flash.step);
+      const on = await page.evaluate((s) => window.riderLevel.stepTo(s), flash.step + 40);
+      await shoot('gallop', on.step);
+      await page.evaluate(([p, q]) => window.riderLevel.letGo(p, q), [on.step, file.steps + 1]);
+      const end = await page.evaluate((n) => window.riderLevel.until('end', n), limit);
+      await shoot('down', end.step);
+      const fact = { window: w.name, width, height, replay, treeData: loaded.treeData, sameData: loaded.sameData, field: loaded.field, turnFound: turn.found, hitFound: hit.found, stickLetGoAt: on.step, end: end.end, hpAtEnd: end.hp, shots };
+      writeFileSync(at(`${dir}/${key}.json`), JSON.stringify(fact, null, 2) + '\n');
+      console.log(`proof: states ${w.name}: halt ${haltStep}; turn ${mid.step} (${turn.found}); hit ${flash.step} (${hit.found}); gallop ${on.step}; stick let go at ${on.step}; end ${end.end} at step ${end.step}, health ${end.hp}`);
+      if (!turn.found || !hit.found || end.end !== 'death' || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in the states of ${key}: ${errors.join(' | ')}`); }
+      await context.close();
+      continue;
+    }
+    if (a.stop !== undefined) {
+      // no still: my own ride with a stop in it, a picture a step and the clip of them (the pictures never committed)
+      if (key !== 'wide') { await context.close(); continue; }
+      const [stopAt, again] = String(a.stop).split(',').map(Number);
+      const from = Number(a.from), to = Number(a.to);
+      if (![stopAt, again, from, to].every(Number.isInteger) || !(from < stopAt && stopAt < again && again < to)) throw new Error('--stop <at>,<again> --from <step> --to <step>, with from < at < again < to');
+      const letGo = await page.evaluate(([p, q]) => window.riderLevel.letGo(p, q), [stopAt, again]);
+      const dir = 'out/work/rider/stop';
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      let last = null;
+      for (let step = from; step <= to; step++) {
+        last = await page.evaluate((s) => { const got = window.riderLevel.stepTo(s); return { ...got, url: window.riderLevel.png(0) }; }, step);
+        writeFileSync(at(`${dir}/${String(step).padStart(5, '0')}.png`), pngBytes(last.url));
+      }
+      const mp4 = `${OUT}/Dusk Knight - Rider stop and start, own ride on the inputs of ${name} with the stick let go at step ${stopAt} and given again at step ${again}, steps ${from} to ${to} - ${width}x${height}.mp4`;
+      const enc = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(loaded.hz), '-start_number', String(from), '-i', at(`${dir}/%05d.png`), '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', at(mp4)], { encoding: 'utf8' });
+      if (enc.status !== 0) throw new Error(`ffmpeg: ${enc.stderr}`);
+      const inside = (list) => list.filter((s) => s >= from && s <= to);
+      const fact = { made: `node src/world/rider/dev/proof.mjs --stop ${stopAt},${again} --from ${from} --to ${to}`, replay, ownRide: 'the replay\'s inputs with its steering left out from the step `at` on: the stick let go at `at`, the last steering before it given anew at `again`', at: stopAt, again, steer: letGo.steer, from, to, fps: loaded.hz, halts: inside(last.halts), starts: inside(last.starts), hits: inside(last.hits), turns: inside(last.turns), file: mp4, bytes: statSync(at(mp4)).size, sha256: createHash('sha256').update(readFileSync(at(mp4))).digest('hex'), sameData: loaded.sameData, treeData: loaded.treeData };
+      writeFileSync(at(`${OUT}/stop.json`), JSON.stringify(fact, null, 2) + '\n');
+      console.log(`proof: stop: stick let go at ${stopAt}, again at ${again}; he stands from step ${fact.halts.join(', ') || 'never'}, is off from step ${fact.starts.join(', ') || 'never'}; hits ${fact.hits.join(', ') || 'none'}; turns ${fact.turns.join(', ') || 'none'}; ${mp4}`);
+      if (errors.length || outside.length || !fact.halts.length || !fact.starts.length) { failed = true; console.error(`proof: FAULT in the stop: ${errors.join(' | ')}`); }
       await context.close();
       break;
     }
@@ -135,7 +199,7 @@ try {
     if (got.step !== stillStep || after.includes('level.rider') || !before.includes('level.rider') || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in ${key}: ${errors.join(' | ')} ${got.end ?? ''}`); }
     await context.close();
   }
-  if (a.scan === undefined && a.pair === undefined) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
 } catch (e) {
   failed = true;
   console.error(`proof: ${e.message}`);
