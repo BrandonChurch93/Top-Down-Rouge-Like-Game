@@ -6,8 +6,12 @@ import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
-import { FOUND_TAB, ITEMS, LORD_TAB, deedTarget, stateOf as stockState, tabControl, tabOn } from './store';
+import { FOUND_TAB, ITEMS, LORD_TAB, deedTarget, kindOf, stateOf as stockState, tabControl, tabOn } from './store';
 import type { Item } from './store';
+import type { Step } from '../road';
+import { clearedOf } from './g2/account';
+import type { Kept } from './g2/account';
+import { DEED } from './g2/deeds';
 
 export const screens = ['outfitter'] as const;
 
@@ -250,3 +254,39 @@ export function newSaveView(tab: string): OutfitView {
 
 // A file is composed on one tab, so the new save is shown on the tab the file is composed on.
 export const bind: Binder = (elements) => { const tab = tabOn(elements); if (tab !== undefined) show(elements, newSaveView(tab)); };
+
+// ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
+
+/**
+ * The view of an account: its wallet, the looks it bought, its clears and achievements, and the look worn of
+ * each kind (the account names a kind by the catalogue heading's last words: ./store, kindOf). The tab and
+ * the look picked are the screen's own, kept from the view before; the first tab is the first of the looks'.
+ */
+export function viewOf(account: Kept, was?: OutfitView): OutfitView {
+  const worn: Record<string, string> = {};
+  for (const tab of LOOK_TABS) { const id = account.look[kindOf(tab) ?? '']; if (id !== undefined) worn[tab] = id; }
+  return {
+    gold: account.gold,
+    tab: was?.tab ?? LOOK_TABS[0] ?? '',
+    picked: was?.picked ?? null,
+    owned: [...account.unlocks.cosmetics],
+    cleared: clearedOf(account),
+    deeds: { ...account.records.achievements },
+    worn,
+  };
+}
+
+/**
+ * A press. A tab opens its looks on its first; a tile picks its look; EQUIP asks the account to wear the look
+ * picked and stays, and takes no press unless that look is owned and not worn.
+ */
+export function press(view: OutfitView, control: string): Step<OutfitView> | null {
+  if (control === EQUIP) {
+    const item = pickedOf(view), kind = kindOf(view.tab);
+    return item !== undefined && kind !== undefined && formOf(view) === 'owned' ? { kind: 'deed', view, deed: { type: DEED.equipLook, kind, look: item.id }, then: 'stay' } : null;
+  }
+  const tab = LOOK_TABS.find((t) => tabControl(t) === control);
+  if (tab !== undefined) return { kind: 'stay', view: tab === view.tab ? view : { ...view, tab, picked: null } };
+  const item = looksOf(view.tab).find((i) => lookControl(i.id) === control);
+  return item === undefined ? null : { kind: 'stay', view: { ...view, picked: item.id } };
+}

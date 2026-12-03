@@ -13,6 +13,11 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
+import * as road from '../../../src/ui/binders/world_map';
+import { emptyKept, keptOf } from '../../../src/ui/binders/g2/account';
+import { OPENS } from '../../../src/ui/binders/g2/deeds';
+import { saveA } from '../../../src/ui/binders/fixtures/account';
+import { pressable, unanswered } from './g2-kit';
 
 const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 const PHONES: readonly string[] = ['upright_phone', 'sideways_phone'];
@@ -242,5 +247,56 @@ describe('the binder of the World Map', () => {
     expect(bound('world_map', file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound('world_map', file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+/** The controls a composed moment leaves live that the reducer does not take, each with its reason. */
+const DEAD: Readonly<Record<string, string>> = {
+  back: 'the Back arrow is the road\'s own and never reaches a reducer (src/ui/road.ts)',
+};
+
+describe('the road of the World Map', () => {
+  const first = LANDS[0]!, second = LANDS[1]!, last = LANDS.at(-1)!;
+  it('every control a composed moment leaves live is taken by press, or is named dead with its reason', () => {
+    for (const file of every()) {
+      const view = viewOf(file);
+      const out = structuredClone(file.elements);
+      show(out, view, file.shape);
+      const controls = pressable(file, out);
+      expect(controls.length, file.shape).toBeGreaterThan([].length);
+      expect(unanswered(controls, (id) => road.press(view, id), DEAD), `${file.shape} ${momentOf(view)}`).toEqual([]);
+    }
+  });
+  it('a plaque picks its land, open or locked, and the fog\'s lifting is over; a control of another screen is not taken', () => {
+    const view: MapView = { ...newSaveView(), lifting: second.number };
+    for (const land of LANDS) expect(road.press(view, landControl(land.code))).toEqual({ kind: 'stay', view: { ...view, picked: land.number, lifting: null } });
+    expect(road.press(view, 'menu.common.cancel')).toBeNull();
+    expect(road.press(view, 'back')).toBeNull();
+  });
+  it('ENTER opens the Land view of the land picked, with its code; on a land not open it takes no press', () => {
+    const view = newSaveView();
+    expect(isOpen(view, first.number)).toBe(true);
+    expect(road.press({ ...view, picked: first.number }, road.ENTER)).toEqual({ kind: 'open', view: { ...view, picked: first.number }, screen: OPENS.land, with: { land: first.code } });
+    expect(isOpen(view, last.number)).toBe(false);
+    expect(road.press({ ...view, picked: last.number }, road.ENTER)).toBeNull();
+  });
+  it('the view of an account: its wallet and its clears; the knight on the land last ridden; the pick and the lifting kept', () => {
+    const empty = emptyKept();
+    expect(road.viewOf(empty)).toEqual({ ...newSaveView(), gold: empty.gold });
+    const all = first.levels.map((l) => l.level);
+    const account = { ...empty, gold: all.length, clears: { [first.code]: all }, receipts: { a: { level: `${first.code}.${all[0]}` }, b: { level: `${second.code}.${second.levels[0]!.level}` } } };
+    const view = road.viewOf(account);
+    expect(view.gold).toBe(account.gold);
+    expect(clearedIn(view, first.number)).toBe(all.length);
+    expect(isOpen(view, second.number)).toBe(true);
+    expect(view.knight).toBe(second.number);
+    expect(view.picked).toBe(second.number);
+    const was: MapView = { ...view, picked: last.number, lifting: second.number };
+    expect(road.viewOf(account, was)).toEqual(was);
+    // The fixed account of the fixtures (Save A), in the save's shape: its wallet, and its open level's land open.
+    const a = saveA(), kept = road.viewOf(keptOf(a));
+    expect(kept.gold).toBe(a.wallet);
+    expect(isOpen(kept, LANDS.find((l) => l.code === a.open.land)!.number)).toBe(true);
+    expect(clearedIn(kept, LANDS.find((l) => l.code === a.open.land)!.number)).toBe(a.open.level - [a].length);
   });
 });

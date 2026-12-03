@@ -12,6 +12,12 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import { FAMILIES, TEXT_SIZES, carried, forgeOn, plain, said, sayings, storeOn, uncontrolled } from './g2-kit';
+import * as road from '../../../src/ui/binders/buy_confirm';
+import { FOUND_TAB, LORD_TAB, newSaveView as newStore } from '../../../src/ui/binders/store';
+import { newSaveView as newForge, rankOf } from '../../../src/ui/binders/upgrades';
+import { emptyKept } from '../../../src/ui/binders/g2/account';
+import { DEED, INTO } from '../../../src/ui/binders/g2/deeds';
+import { pressable, unanswered } from './g2-kit';
 
 const FILES = carried('buy_confirm');
 const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
@@ -148,5 +154,63 @@ describe('the binder of Buy confirm', () => {
       expect(texts, name).toContain(words('menu.store.price', { price: count(priceOf(fresh)!) }));
       expect(bound('buy_confirm', file, null, freshRunUi(), false), name).toBe(file);
     }
+  });
+});
+
+/** The controls a composed moment leaves live that the reducer does not take, each with its reason: none (the screen under the dim takes no press). */
+const DEAD: Readonly<Record<string, string>> = {};
+
+describe('the road of Buy confirm', () => {
+  const forSale = (tab: string) => ITEMS.find((i) => i.tab === tab && i.lock.kind === 'none' && i.price !== null)!;
+  it.each(FAMILIES)('every control a composed moment leaves live is taken by press, or is named dead with its reason (%s)', (family) => {
+    for (const { name, file } of FILES.filter((f) => f.family === family)) {
+      const view = viewOn(file.elements);
+      const controls = pressable(file, shown(file, view));
+      expect([...controls].sort(), name).toEqual([CANCEL, CONFIRM].sort());
+      expect(unanswered(controls, (id) => road.press(view, id), DEAD), name).toEqual([]);
+    }
+  });
+  it('CANCEL returns to the screen under the prompt; another control is not taken', () => {
+    for (const over of ['store', 'loadout', 'upgrades'] as const) {
+      const view = newSaveView(over);
+      expect(road.press(view, CANCEL)).toEqual({ kind: 'back', view });
+      expect(road.press(view, 'menu.store.buy')).toBeNull();
+    }
+  });
+  it('BUY asks for the purchase and returns: the thing, its price and where the account keeps it; a rank names the rank it is then at', () => {
+    const weapon = forSale(FOUND_TAB!), look = forSale(LORD_TAB!), kind = KINDS[0]!.id, single = SINGLES[0]!;
+    const store = (id: string, tab: string, gold: number): BuyView => ({ over: 'store', store: { ...newStore(tab), gold, picked: id } });
+    const cases: [BuyView, Record<string, string | number>][] = [
+      [store(weapon.id, weapon.tab, weapon.price!), { thing: weapon.id, price: weapon.price!, into: INTO.weapon }],
+      [store(look.id, look.tab, look.price!), { thing: look.id, price: look.price!, into: INTO.look }],
+      [{ ...(newSaveView('loadout') as Extract<BuyView, { over: 'loadout' }>), gold: weapon.price, thing: weapon.id }, { thing: weapon.id, price: weapon.price!, into: INTO.weapon }],
+    ];
+    const forge = { ...newForge(), ranks: { [kind]: [kind].length } };
+    const rankPrice = forgePrice(forge, kind)!, singlePrice = forgePrice(forge, single)!;
+    cases.push([{ over: 'upgrades', forge: { ...forge, gold: rankPrice, selected: kind } }, { thing: kind, price: rankPrice, into: INTO.rank, rank: rankOf(forge, kind) + [kind].length }]);
+    cases.push([{ over: 'upgrades', forge: { ...forge, gold: singlePrice, selected: single } }, { thing: single, price: singlePrice, into: INTO.single }]);
+    for (const [view, fields] of cases) {
+      expect(priceOf(view)).toBe(fields['price']);
+      expect(road.press(view, CONFIRM), String(fields['thing'])).toEqual({ kind: 'deed', view, deed: { type: DEED.buy, ...fields }, then: 'back' });
+    }
+  });
+  it('BUY takes no press where the wallet does not pay or the thing has no price', () => {
+    const weapon = forSale(FOUND_TAB!);
+    const view: BuyView = { over: 'store', store: { ...newStore(weapon.tab), gold: weapon.price! - [weapon].length, picked: weapon.id } };
+    expect(road.press(view, CONFIRM)).toBeNull();
+    expect(road.press({ over: 'store', store: { ...newStore(weapon.tab), picked: weapon.id } }, CONFIRM)).toBeNull();
+    expect(road.press({ over: 'upgrades', forge: { ...newForge(), gold: forgePrice(newForge(), KINDS[0]!.id)!, ranks: { [KINDS[0]!.id]: rankCap() } } }, CONFIRM)).toBeNull();
+  });
+  it('the view of an account: the screen under the prompt made again of the account, the thing kept', () => {
+    const empty = emptyKept(), weapon = forSale(FOUND_TAB!), kind = KINDS[0]!.id;
+    const account = { ...empty, gold: weapon.price! };
+    expect(road.viewOf(account)).toEqual({ over: 'store', store: { ...newStore(FOUND_TAB!), gold: account.gold } });
+    const store: BuyView = { over: 'store', store: { ...newStore(weapon.tab), picked: weapon.id } };
+    expect(road.viewOf(account, store)).toEqual({ over: 'store', store: { ...newStore(weapon.tab), gold: account.gold, picked: weapon.id } });
+    expect(thingOf(road.viewOf(account, store))).toBe(weapon.id);
+    const forge: BuyView = { over: 'upgrades', forge: { ...newForge(), selected: SINGLES[0]! } };
+    expect(road.viewOf({ ...account, ranks: { [kind]: rankCap() } }, forge)).toEqual({ over: 'upgrades', forge: { gold: account.gold, ranks: { [kind]: rankCap() }, singles: [], selected: SINGLES[0]! } });
+    const loadout = newSaveView('loadout');
+    expect(road.viewOf(account, loadout)).toEqual({ ...loadout, gold: account.gold });
   });
 });

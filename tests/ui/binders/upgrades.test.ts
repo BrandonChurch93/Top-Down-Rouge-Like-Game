@@ -11,6 +11,10 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
+import * as road from '../../../src/ui/binders/upgrades';
+import { emptyKept } from '../../../src/ui/binders/g2/account';
+import { OPENS } from '../../../src/ui/binders/g2/deeds';
+import { pressable, unanswered } from './g2-kit';
 
 const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 const TEXT_SIZES = ['', '_t125', '_t150'] as const;
@@ -189,5 +193,52 @@ describe('the binder of Upgrades', () => {
     expect(bound('upgrades', file, null, freshRunUi(), true)).not.toBe(file);
     expect(JSON.stringify(file)).toBe(before);
     expect(bound('upgrades', file, null, freshRunUi(), false)).toBe(file);
+  });
+});
+
+/** The controls a composed moment leaves live that the reducer does not take, each with its reason. */
+const DEAD: Readonly<Record<string, string>> = {
+  back: 'the Back arrow is the road\'s own and never reaches a reducer (src/ui/road.ts)',
+};
+
+describe('the road of Upgrades', () => {
+  const kind = KINDS[0]!.id, single = SINGLES[0]!;
+  it('every control a composed moment leaves live is taken by press, or is named dead with its reason', () => {
+    for (const { name, file } of every()) {
+      const view = viewOn(file.elements);
+      const controls = pressable(file, shown(file, view));
+      expect(controls.length, name).toBeGreaterThan([].length);
+      expect(unanswered(controls, (id) => road.press(view, id), DEAD), name).toEqual([]);
+    }
+  });
+  it('a row picks its kind or its single purchase; a control of another screen is not taken', () => {
+    const view = newSaveView();
+    for (const id of [...KINDS.map((k) => k.id), ...SINGLES]) expect(road.press(view, rowControl(id))).toEqual({ kind: 'stay', view: { ...view, selected: id } });
+    expect(road.press(view, 'menu.common.cancel')).toBeNull();
+    expect(road.press(view, 'back')).toBeNull();
+  });
+  it('BUY opens the purchase prompt over the forge with the prompt\'s view; short of gold, maxed or owned it takes no press', () => {
+    const price = priceOf(newSaveView(), kind)!;
+    const rich: ForgeView = { ...newSaveView(), gold: price, selected: kind };
+    expect(road.press(rich, BUY)).toEqual({ kind: 'open', view: rich, screen: OPENS.buy, with: { over: 'upgrades', forge: rich } });
+    expect(road.press({ ...rich, gold: price - [kind].length }, BUY)).toBeNull();
+    expect(road.press({ ...rich, gold: null }, BUY)).toBeNull();
+    expect(road.press({ ...rich, ranks: { [kind]: rankCap() } }, BUY)).toBeNull();
+    const one: ForgeView = { ...rich, gold: singlePrice(single), selected: single };
+    expect(road.press(one, BUY)?.kind).toBe('open');
+    expect(road.press({ ...one, singles: [single] }, BUY)).toBeNull();
+  });
+  it('REFUND opens the refund prompt with its view; with nothing bought it takes no press', () => {
+    const view: ForgeView = { ...newSaveView(), gold: [].length, ranks: { [kind]: rankCap() } };
+    expect(road.press(view, REFUND)).toEqual({ kind: 'open', view, screen: OPENS.refund, with: { forge: view, savedRun: false } });
+    expect(road.press({ ...view, ranks: {}, singles: [single] }, REFUND)?.kind).toBe('open');
+    expect(road.press(newSaveView(), REFUND)).toBeNull();
+  });
+  it('the view of an account: its wallet, its ranks and its single purchases; the row picked kept', () => {
+    const empty = emptyKept();
+    expect(road.viewOf(empty)).toEqual({ ...newSaveView(), gold: empty.gold });
+    const account = { ...empty, gold: rankCap(), ranks: { [kind]: rankCap() }, purchases: [single] };
+    expect(road.viewOf(account, { ...newSaveView(), selected: single })).toEqual({ gold: account.gold, ranks: account.ranks, singles: [single], selected: single });
+    expect(spent(road.viewOf(account))).toBe(spent({ ...newSaveView(), ranks: account.ranks, singles: [single] }));
   });
 });

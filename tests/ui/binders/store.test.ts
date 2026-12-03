@@ -10,6 +10,10 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { FAMILIES, TEXT_SIZES, carried, said, sayings, storeOn, uncontrolled } from './g2-kit';
+import * as road from '../../../src/ui/binders/store';
+import { emptyKept } from '../../../src/ui/binders/g2/account';
+import { OPENS } from '../../../src/ui/binders/g2/deeds';
+import { pressable, unanswered } from './g2-kit';
 
 const FILES = carried('store');
 const MOMENTS = [...new Set(FILES.map((f) => f.moment))];
@@ -223,5 +227,64 @@ describe('the binder of the Store', () => {
       }
       expect(bound('store', file, null, freshRunUi(), false), name).toBe(file);
     }
+  });
+});
+
+/** The controls a composed moment leaves live that the reducer does not take, each with its reason. */
+const DEAD: Readonly<Record<string, string>> = {
+  back: 'the Back arrow is the road\'s own and never reaches a reducer (src/ui/road.ts)',
+  turn_left: 'the arrows that turn the figure: the art carried is one still, so no turn can be shown (NOT DONE of the report)',
+  turn_right: 'as turn_left',
+};
+
+describe('the road of the Store', () => {
+  const forSale = (tab: string) => ITEMS.find((i) => i.tab === tab && i.lock.kind === 'none' && i.price !== null)!;
+  it.each(FAMILIES)('every control a composed moment leaves live is taken by press, or is named dead with its reason (%s)', (family) => {
+    for (const { name, file } of FILES.filter((f) => f.family === family)) {
+      const view = viewOn(file.elements);
+      const controls = pressable(file, shown(file, view));
+      expect(controls.length, name).toBeGreaterThan([].length);
+      expect(unanswered(controls, (id) => road.press(view, id), DEAD), name).toEqual([]);
+    }
+  });
+  it('a tab opens its stock on its first thing, and the tab open stays as it is; a tile picks its thing of the stock', () => {
+    const view: StoreView = { ...newSaveView(LORD_TAB!), picked: stockOf(newSaveView(LORD_TAB!)).at(-1)!.id };
+    for (const tab of TABS) expect(road.press(view, tabControl(tab))).toEqual({ kind: 'stay', view: tab === view.tab ? view : { ...view, tab, picked: null } });
+    for (const item of stockOf(view)) expect(road.press(view, tileControl(item.id))).toEqual({ kind: 'stay', view: { ...view, picked: item.id } });
+    // A thing of another tab, a found weapon not revealed, a control of another screen: none is the Store's as it stands.
+    expect(road.press(view, tileControl(forSale(FOUND_TAB!).id))).toBeNull();
+    const found = ITEMS.find((i) => i.lock.kind === 'reveal')!;
+    expect(road.press(newSaveView(FOUND_TAB!), tileControl(found.id))).toBeNull();
+    expect(road.press({ ...newSaveView(FOUND_TAB!), revealed: [found.id] }, tileControl(found.id))?.kind).toBe('stay');
+    expect(road.press(view, 'menu.common.cancel')).toBeNull();
+    for (const id of Object.keys(DEAD)) expect(road.press(view, id)).toBeNull();
+  });
+  it('BUY opens the purchase prompt over the Store with the prompt\'s view, only for a thing for sale that the wallet pays', () => {
+    const item = forSale(FOUND_TAB!);
+    const view: StoreView = { ...newSaveView(item.tab), gold: item.price, picked: item.id };
+    expect(formOf(view)).toBe('buy');
+    expect(road.press(view, BUY)).toEqual({ kind: 'open', view, screen: OPENS.buy, with: { over: 'store', store: view } });
+    const forms: [Form, StoreView][] = [['short', { ...view, gold: item.price! - [item].length }], ['short', { ...view, gold: null }], ['owned', { ...view, owned: [item.id] }]];
+    const lord = ITEMS.find((i) => i.lock.kind === 'lord')!, deed = ITEMS.find((i) => i.lock.kind === 'deed')!;
+    forms.push(['lord', { ...view, tab: lord.tab, picked: lord.id }], ['deed', { ...view, tab: deed.tab, picked: deed.id }]);
+    for (const [form, v] of forms) { expect(formOf(v)).toBe(form); expect(road.press(v, BUY), form).toBeNull(); }
+  });
+  it('the view of an account: its wallet, what it bought, its clears and achievements; the tab and the pick kept; the reveals and the NEW things the app\'s', () => {
+    const empty = emptyKept();
+    expect(road.viewOf(empty)).toEqual({ ...newSaveView(FOUND_TAB!), gold: empty.gold });
+    const weapon = forSale(FOUND_TAB!), look = forSale(LORD_TAB!), land = lands[0]!, deed = ITEMS.find((i) => i.lock.kind === 'deed')!;
+    const found = ITEMS.find((i) => i.lock.kind === 'reveal')!;
+    const done = deed.lock.kind === 'deed' ? { [deed.lock.deed]: deedTarget(deed.lock.deed)! } : {};
+    const account = { ...empty, gold: weapon.price!, clears: { [land.code!]: land.levels.map((l) => l.level) }, unlocks: { weapons: [weapon.id], mounts: [], cosmetics: [look.id] }, records: { achievements: done } };
+    const was: StoreView = { ...newSaveView(look.tab), picked: look.id, revealed: [found.id], fresh: [found.id] };
+    const view = road.viewOf(account, was);
+    expect(view).toEqual({ gold: account.gold, tab: look.tab, picked: look.id, owned: [weapon.id, look.id], cleared: { [land.number]: land.levels.length }, revealed: [found.id], deeds: done, fresh: [found.id] });
+    expect(stateOf(view, weapon)).toBe('owned');
+    expect(stateOf(view, look)).toBe('owned');
+    expect(stateOf(view, deed)).toBe('owned');
+    // Where the app gives the reveals and the things not yet seen, they are the app's.
+    expect(road.viewOf({ ...account, revealed: [], fresh: [] }, was)).toMatchObject({ revealed: [], fresh: [] });
+    // A kind as the account names it is the catalogue heading's last words, of every tab.
+    for (const tab of TABS) expect(Object.keys(catalogue)).toContain(`${GROUP}${road.kindOf(tab)}`);
   });
 });

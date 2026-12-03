@@ -15,6 +15,12 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import { FAMILIES, carried, plain, said, sayings, uncontrolled } from './g2-kit';
+import * as road from '../../../src/ui/binders/stable';
+import { STEPPER_ENDS } from '../../../src/ui/compose';
+import { kindOf } from '../../../src/ui/binders/store';
+import { emptyKept } from '../../../src/ui/binders/g2/account';
+import { DEED } from '../../../src/ui/binders/g2/deeds';
+import { pressable, unanswered } from './g2-kit';
 
 const FILES = carried('stable');
 const NONE = [].length;
@@ -195,5 +201,97 @@ describe('the binder of the Stable', () => {
       for (const { row } of rowsOf(out.elements)) expect(filled(row), name).toBe(NONE);
       expect(bound('stable', file, null, freshRunUi(), false), name).toBe(file);
     }
+  });
+});
+
+/** The controls a composed moment leaves live that the reducer does not take, each with its reason. */
+const DEAD: Readonly<Record<string, string>> = {
+  back: 'the Back arrow is the road\'s own and never reaches a reducer (src/ui/road.ts)',
+  turn_left: 'the arrows that turn the figure: the art carried is one still, so no turn can be shown (NOT DONE of the report)',
+  turn_right: 'as turn_left',
+};
+
+describe('the road of the Stable', () => {
+  const [LESS, MORE] = STEPPER_ENDS.map((end) => `${CLOTH}:${end}`) as [string, string];
+  const CLOTHS = ITEMS.filter((i) => i.tab === ITEMS.find((c) => c.id.startsWith('horse_cloth'))!.tab);
+  const KIND = kindOf(CLOTHS[0]!.tab)!;
+  it.each(FAMILIES)('every control a composed moment leaves live is taken by press, or is named dead with its reason (%s)', (family) => {
+    for (const { name, file } of FILES.filter((f) => f.family === family)) {
+      const view = viewOn(file.elements);
+      const controls = pressable(file, shown(file.elements, view));
+      expect(controls.length, name).toBeGreaterThan([].length);
+      expect(unanswered(controls, (id) => road.press(view, id), DEAD), name).toEqual([]);
+    }
+  });
+  it('a tile puts its mount in the stall, won or not; a control of another screen is not taken', () => {
+    const view = newSaveView();
+    for (const mount of MOUNTS) expect(road.press(view, mountControl(mount.id))).toEqual({ kind: 'stay', view: { ...view, picked: mount.id } });
+    expect(road.press(view, 'menu.common.cancel')).toBeNull();
+    for (const id of Object.keys(DEAD)) expect(road.press(view, id)).toBeNull();
+  });
+  it('a line\'s row previews its next stage, from none through its last and to none again, and the legend tells that line', () => {
+    for (const line of lineNames) {
+      let view = newSaveView();
+      const stages = LINES[line]!.length;
+      for (const stage of [...LINES[line]!.keys()].map((i) => i + [line].length)) {
+        const step = road.press(view, lineControl(line))!;
+        expect(step.kind).toBe('stay');
+        view = step.view;
+        expect(stageOf(view, line)).toBe(stage);
+        expect(view.legend).toBe(line);
+        expect(momentOf(view)).toBe('mutation_preview');
+      }
+      expect(stageOf(view, line)).toBe(stages);
+      view = road.press(view, lineControl(line))!.view;
+      expect(stageOf(view, line)).toBe(NONE);
+      expect(momentOf(view)).toBe('stall_save_a');
+    }
+  });
+  it('EQUIP asks the account to ride the mount in the stall and stays; only for a mount won and not ridden', () => {
+    const held = HELD[0]!;
+    const won1: StableView = { ...newSaveView(), cleared: won([held]), picked: held.id };
+    expect(formOf(won1)).toBe('won');
+    expect(road.press(won1, EQUIP)).toEqual({ kind: 'deed', view: won1, deed: { type: DEED.equipMount, mount: held.id }, then: 'stay' });
+    // A mount the account holds is won, its land's lord fallen or not.
+    const owned: StableView = { ...newSaveView(), owned: [held.id], picked: held.id };
+    expect(isWon(owned, held)).toBe(true);
+    expect(road.press(owned, EQUIP)?.kind).toBe('deed');
+    expect(road.press({ ...won1, mount: held.id }, EQUIP)).toBeNull();
+    expect(road.press({ ...newSaveView(), picked: held.id }, EQUIP)).toBeNull();
+    expect(road.press(newSaveView(), EQUIP)).toBeNull();
+  });
+  it('an arrow of the horse cloth asks the account to wear the cloth before or after, among those it may wear and round their ends; one cloth alone stays', () => {
+    const alone = newSaveView();
+    expect(road.clothsOf(alone)).toEqual([clothOf(alone)]);
+    for (const arrow of [LESS, MORE]) expect(road.press(alone, arrow)).toEqual({ kind: 'stay', view: alone });
+    const bought = CLOTHS.filter((c) => c.lock.kind === 'none').map((c) => c.id);
+    const view: StableView = { ...newSaveView(), looks: bought };
+    const may = road.clothsOf(view);
+    expect(may).toEqual(CLOTHS.filter((c) => c.lock.kind === 'start' || bought.includes(c.id)).map((c) => c.id));
+    expect(may.length).toBeGreaterThan([alone].length);
+    may.forEach((cloth, at) => {
+      const worn = { ...view, cloth };
+      expect(road.press(worn, MORE)).toEqual({ kind: 'deed', view: worn, deed: { type: DEED.equipLook, kind: KIND, look: may[(at + [cloth].length) % may.length]! }, then: 'stay' });
+      expect(road.press(worn, LESS)).toEqual({ kind: 'deed', view: worn, deed: { type: DEED.equipLook, kind: KIND, look: may.at(at - [cloth].length)! }, then: 'stay' });
+    });
+  });
+  it('the view of an account: its wallet, its clears, its mounts, the mount of its loadout, its cloth; the stall, the preview and the legend kept', () => {
+    const empty = emptyKept();
+    expect(road.viewOf(empty)).toEqual({ ...newSaveView(), gold: empty.gold, owned: [], looks: [], deeds: {} });
+    const held = HELD[0]!, land = held.land!, cloth = CLOTHS.find((c) => c.lock.kind === 'none')!, line = lineNames[0]!;
+    const account = {
+      ...empty, gold: land.levels.length, clears: { [land.code!]: land.levels.map((l) => l.level) }, unlocks: { weapons: [], mounts: [held.id], cosmetics: [cloth.id] },
+      look: { [KIND]: cloth.id }, loadout: { starter: '', mount: held.id },
+    };
+    const was: StableView = { ...newSaveView(), picked: START.id, preview: { [line]: LINES[line]!.length }, legend: line };
+    const view = road.viewOf(account, was);
+    expect(view).toEqual({ gold: account.gold, cleared: { [land.number]: land.levels.length }, owned: [held.id], mount: held.id, picked: START.id, cloth: cloth.id, looks: [cloth.id], deeds: {}, preview: was.preview, legend: line });
+    expect(riddenOf(view)!.id).toBe(held.id);
+    expect(clothOf(view)).toBe(cloth.id);
+    expect(pickedOf(view)!.id).toBe(START.id);
+    // The deed done, the view made again of the account rides the mount: EQUIP is gone.
+    const before = road.viewOf({ ...account, loadout: null }, { ...was, picked: held.id });
+    expect(road.press(before, EQUIP)?.kind).toBe('deed');
+    expect(road.press(road.viewOf(account, { ...was, picked: held.id }), EQUIP)).toBeNull();
   });
 });
