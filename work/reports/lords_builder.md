@@ -70,8 +70,9 @@ and their 21 tests.
 THE STORED RIDES: the whole run replays them and none moved (they are of LA1.1; the rule is LA4's).
 
 NOT DONE:
-- A middle boss's clearing still spends no hazard of the enemies' (src/sim/boss/index.ts, J's): a shot or
-  a patch of an ordinary body lives on past the clearing there. Told to J; not mine to change.
+- A middle boss's clearing spends no hazard itself (src/sim/boss/index.ts `clearField`, J's; MEASURED by
+  reading it and by the ridge that stands through it). UNKNOWN whether a shot or a patch of an ordinary
+  body lives on past it there (enemies.remove may take a body's marks with it: not read by me). Told to J.
 - The last boss's Clear falls in the tick of his death and no enemies' step runs after it: a ridge that
   stood in a last fight is never crumbled by the rule (none can stand there today, PICK 1).
 - D's frame has no call of a land rule in the clean-up, before the spent leave: a ridge another hand
