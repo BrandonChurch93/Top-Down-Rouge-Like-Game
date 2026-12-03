@@ -136,6 +136,59 @@ try {
   const wiped = await otherPage.evaluate((l) => window.saveCheck.open(l), lacking);
   say(wiped.local === 'new' && wiped.run.kind === 'none', `after Delete save the next launch is a first launch (${JSON.stringify(wiped).slice(0, 120)})`);
 
+  // 5. Two tabs on one profile (exact-rules l.129, H6, and its row J20, l.226): the claim is the browser's
+  // own lock between the tabs of one profile, the line its broadcast channel.
+  const shared = await browser.newContext({ viewport: { width: 640, height: 360 } });
+  await shared.route('**/*', (route) => (route.request().url().startsWith(site.url) ? route.continue() : (outside.push(route.request().url()), route.abort())));
+  const tab = async () => {
+    const one = await shared.newPage();
+    one.on('pageerror', (e) => faults.push(String(e.message)));
+    await one.goto(site.url);
+    await one.waitForFunction(() => window.saveCheck !== undefined);
+    return one;
+  };
+  const GOLD = SEED % 1000;
+  const tabA = await tab();
+  const aOpened = await tabA.evaluate((l) => window.saveCheck.open(l), lacking);
+  await tabA.evaluate((g) => window.saveCheck.gold(g), GOLD);
+  await tabA.evaluate((seed) => window.saveCheck.begin(seed), SEED);
+  const aRidden = await tabA.evaluate((n) => window.saveCheck.ride(n), stretch + Math.floor(stretch / 2));
+  const tabB = await tab();
+  const bOpened = await tabB.evaluate((l) => window.saveCheck.open(l), lacking);
+  const bSees = await tabB.evaluate(() => window.saveCheck.state());
+  say(aOpened.status === 'saved' && bOpened.status === 'elsewhere' && bOpened.run.kind === 'ready' && bOpened.hash === aRidden.keptHash && bSees.gold === GOLD,
+    `two tabs: the first writes ("${aOpened.status}"), the second reads ("${bOpened.status}") and shows the wallet (${bSees.gold}) and the ride as last saved (hash ${bOpened.hash})`);
+  const keysRead = await tabB.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+  const bBought = await tabB.evaluate((g) => window.saveCheck.gold(g), GOLD + 1);
+  const bAfter = await tabB.evaluate(() => window.saveCheck.state());
+  say(bBought === false && bAfter.gold === GOLD && (await tabB.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()))) === keysRead,
+    `the tab that reads changes nothing: a change of the wallet is refused, in its memory (${bAfter.gold}) and in the storage, letter for letter`);
+  const took = await tabB.evaluate(() => window.saveCheck.takeOver());
+  const aLeft = await tabA.evaluate(() => ({ ...window.saveCheck.state(), events: window.saveCheck.events() }));
+  say(took.status === 'saved' && took.run.kind === 'ready' && took.run.why === 'background' && took.hash === aLeft.hash && took.hash !== aRidden.keptHash
+    && aLeft.status === 'elsewhere' && aLeft.paused === true && JSON.stringify(aLeft.events) === '["asked"]',
+    `Take over in the second tab: the first was asked, paused its ride and gave its checkpoint (hash ${aLeft.hash}, saved for "${took.run.why}"); the second holds that state and writes ("${took.status}"); the first reads ("${aLeft.status}")`);
+  const bWrote = await tabB.evaluate((g) => window.saveCheck.gold(g), GOLD + 2);
+  const keysTaken = await tabB.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+  const aClick = await tabA.evaluate(() => window.saveCheck.click());
+  const aBought = await tabA.evaluate((g) => window.saveCheck.gold(g), GOLD + 3);
+  say(bWrote === true && aClick === false && aBought === false && (await tabA.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()))) === keysTaken,
+    `J20: the first tab's click and its change of the wallet write nothing: the storage stands as the second tab left it, letter for letter`);
+  // The tab that writes is gone without a word: a Take over falls back to the last successful save.
+  const tabC = await tab();
+  const cOpened = await tabC.evaluate((l) => window.saveCheck.open(l), lacking);
+  await tabB.close();
+  const cTook = await tabC.evaluate(() => window.saveCheck.takeOver());
+  const cSees = await tabC.evaluate(() => window.saveCheck.state());
+  say(cOpened.status === 'elsewhere' && cTook.status === 'saved' && cSees.gold === GOLD + 2 && cTook.run.kind === 'ready' && cTook.hash === took.hash,
+    `the tab that wrote was closed: a third tab's Take over has the claim and the last successful save (wallet ${cSees.gold}, the ride at hash ${cTook.hash})`);
+  // The first tab takes over again: it is given the store's ride, not the one its page still held.
+  const aBack = await tabA.evaluate(() => window.saveCheck.takeOver());
+  const cLeft = await tabC.evaluate(() => ({ ...window.saveCheck.state(), events: window.saveCheck.events() }));
+  say(aBack.status === 'saved' && aBack.hash === cTook.hash && cLeft.status === 'elsewhere' && JSON.stringify(cLeft.events) === '["asked"]',
+    `the first tab takes over again: it writes ("${aBack.status}") and is offered the storage's ride (hash ${aBack.hash}); the third reads ("${cLeft.status}")`);
+  await shared.close();
+
   say(faults.length === 0, `no fault of the page${faults.length ? ': ' + faults.join(' | ').slice(0, 400) : ''}`);
   say(outside.length === 0, `nothing asked of another site${outside.length ? ': ' + outside.join(', ') : ''}`);
 } finally {

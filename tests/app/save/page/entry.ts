@@ -1,8 +1,8 @@
 // The page of tests/app/save/page-check.mjs: the save on the browser's own storage, with a ride of the
 // first level on the game's own modules. It draws nothing. The command gives it the save's settings that
 // src/data lacks today (read by the command from the plan's lines); every other is read from src/data.
-import { createSaves, pageStore, readSaveRules, watchPageHidden, webDoor } from '../../../../src/app/save/index';
-import type { Opened, SaveRules, Saves } from '../../../../src/app/save/index';
+import { createSaves, pageStore, pageTabs, readSaveRules, watchPageHidden, webDoor } from '../../../../src/app/save/index';
+import type { ClaimEvent, Opened, SaveRules, Saves } from '../../../../src/app/save/index';
 import { settings } from '../../../../src/data/index';
 import type { Setting } from '../../../../src/data/index';
 import { STEER_GRID, buildData, buildModules, createSim, firstRideStart, hashState, resumeSim, ticksOf } from '../../../../src/sim/index';
@@ -11,6 +11,8 @@ import type { InputBody, Sim } from '../../../../src/sim/index';
 const data = buildData();
 const STRETCH = ticksOf(data.number('run_checkpoint_s'));
 const PREFIX = 'dusk-knight.save-check.';
+/** The name of the claim and of the line between this check's tabs. */
+const CLAIM = PREFIX + 'claim';
 
 function steerAt(step: number): InputBody[] {
   const legs: InputBody[] = [{ type: 'steer', x: STEER_GRID, y: 0 }, { type: 'steer', x: 0, y: STEER_GRID }, { type: 'steer', x: -STEER_GRID, y: 0 }, { type: 'steer', x: 0, y: -STEER_GRID }];
@@ -34,6 +36,15 @@ let sim: Sim | null = null;
 let steps = 0;
 let keptAt = 0;
 let stopWatch: (() => void) | null = null;
+let tabs: ReturnType<typeof pageTabs> = null;
+let events: ClaimEvent[] = [];
+
+type Shown = Opened & { hash: string | null; tick: number | null; paused: boolean | null };
+/** What the save answered, with the ride it offers taken up by the rules; the state itself stays in the page. */
+function shown(opened: Opened): Shown {
+  sim = opened.run.kind === 'ready' ? resumeSim(opened.run.state, buildModules(), { data }) : null;
+  return { ...opened, run: opened.run.kind === 'ready' ? { ...opened.run, state: undefined as never } : opened.run, hash: sim?.hash() ?? null, tick: sim?.state.clock.tick ?? null, paused: sim === null ? null : sim.state.run.pause !== null };
+}
 
 function ride(count: number, save: boolean): void {
   for (let i = 0; i < count; i++) {
@@ -49,7 +60,7 @@ function ride(count: number, save: boolean): void {
 const check = {
   stretch: STRETCH,
   /** Open the save on the page's own storage. `lacking`: the names src/data lacks, by name; `later`: both versions one higher, with migrators. */
-  async open(lacking: Record<string, number>, later = false): Promise<Opened & { hash: string | null; tick: number | null; paused: boolean | null }> {
+  async open(lacking: Record<string, number>, later = false): Promise<Shown> {
     const source: Record<string, Setting | undefined> = { ...(settings as Record<string, Setting | undefined>) };
     for (const [name, value] of Object.entries(lacking)) if (source[name] === undefined) source[name] = { kind: 'number', raw: String(value), value, parsed: true };
     rules = readSaveRules(source);
@@ -59,10 +70,32 @@ const check = {
     }
     const store = pageStore();
     if (store === null) throw new Error('This page has no storage.');
-    saves = createSaves({ door: webDoor(store, PREFIX), rules });
-    const opened = await saves.open();
-    sim = opened.run.kind === 'ready' ? resumeSim(opened.run.state, buildModules(), { data }) : null;
-    return { ...opened, run: opened.run.kind === 'ready' ? { ...opened.run, state: undefined as never } : opened.run, hash: sim?.hash() ?? null, tick: sim?.state.clock.tick ?? null, paused: sim === null ? null : sim.state.run.pause !== null };
+    // One save a page: the save made before lets its claim go. The claim is the browser's own (pageTabs).
+    tabs?.close();
+    tabs = pageTabs(CLAIM);
+    if (tabs === null) throw new Error('This page has no locks or no channel between tabs.');
+    events = [];
+    saves = createSaves({ door: webDoor(store, PREFIX), rules, tabs });
+    // The app's part when the profile goes to another tab: pause the ride and, while it may, give its checkpoint.
+    saves.onClaim(async (event) => {
+      events.push(event);
+      if (sim === null || sim.state.run.pause !== null) return;
+      const report = sim.step([{ type: 'background' }]);
+      steps += 1;
+      const made = report.checkpoints[report.checkpoints.length - 1];
+      if (event === 'asked') await saves.checkpoint(sim.saved(), made === undefined ? 'background' : made.why);
+    });
+    return shown(await saves.open());
+  },
+  /** The deliberate Take over of a tab that reads only. */
+  async takeOver(): Promise<Shown> {
+    return shown(await saves.takeOver());
+  },
+  /** What this tab was told of its claim. */
+  events: (): ClaimEvent[] => events,
+  /** A click of this tab on its ride: the rules' state handed through the doorway. */
+  async click(): Promise<boolean> {
+    return sim === null ? false : (await saves.checkpoint(sim.saved(), 'pick')).saved;
   },
   async begin(seed: number): Promise<{ saved: boolean; runId: string }> {
     sim = createSim(firstRideStart(data), seed, 'computer', buildModules(), { data });
