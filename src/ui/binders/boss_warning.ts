@@ -52,15 +52,17 @@ export function fightOf(state: State): LevelFight | null {
   return fights[fights.length - 1] ?? null;
 }
 
-/** The shown name of a fight: the name of its card; the land's lord; a stronger form by run.boss.dread_name. */
-export function bossName(state: State, fight: LevelFight): string {
+/** The shown name of a fight of a land: the name of its card; the land's lord; a stronger form by run.boss.dread_name. */
+export function fightName(fight: LevelFight, landNumber: number): string {
   const row = fight.row;
-  if (row.lord === true) {
-    data ??= buildData();
-    const land = levels.find((l) => l.number === data!.level(state.meta.start.level).land);
-    return land?.lord?.name ?? fight.card;
-  }
+  if (row.lord === true) return levels.find((l) => l.number === landNumber)?.lord?.name ?? fight.card;
   return row.strongerForm ? words('run.boss.dread_name', { base_boss: fight.card }) : fight.card;
+}
+
+/** The shown name of a fight of the run's level. */
+export function bossName(state: State, fight: LevelFight): string {
+  data ??= buildData();
+  return fightName(fight, data.level(state.meta.start.level).land);
 }
 
 /**
