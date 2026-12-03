@@ -3,6 +3,19 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
 
+## After MARKS 3 (Dec 3, 2026, 4:34 AM MT; not a rev: one sum for the scene, on the branch)
+
+- The lead's mail of 4:31 AM MT: QUESTION 1 (the health row) and QUESTION 2 (a digit 0.69 em tall) stand
+  as picked; my 14 requests are R27 to R40 of kit/REQUESTS.md (12 is R38, 13 is R39, 14 is R40).
+- For R39 (a number clear of the painted health mark): `healthTopL(radius)` in `field.ts`, exported by
+  `src/world/marks/index.ts`: how far over the bar's middle the painted track's top stands for a body of
+  that radius, in L; 0 where the pack held has no such picture. The scene's `size2` of a number over a
+  painted health mark is then the bar's lift and this. Mailed to the scene agent in one line.
+- MEASURED: `npx vitest run tests/world/marks/field.test.ts`: 11 passed, 0 failed, 3 skipped (the same three
+  that read Q8's files); `tsc --noEmit` clean. The whole `npm test` is not run again for it: it runs with
+  the next rev.
+- To the tools agent (R37): the method of `dev/screen.py`, in one mail.
+
 ## MARKS 3 (Dec 3, 2026, about 4:30 AM MT; holds main 1f6cef35; the code and the proof are rev de0ef4ad, the commit after it adds this report)
 
 Two things: the lead's ruling on the edge (mail of Dec 3, 2026, 4:01 AM MT) is built, and the field's

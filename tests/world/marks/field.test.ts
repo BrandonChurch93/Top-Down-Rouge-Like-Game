@@ -6,7 +6,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { fieldNumberSize, settingNumber, views } from '../../../src/data/index';
 import { FLAG } from '../../../src/world/index';
 import { drop, hold, type FrameInfo, type PackJson } from '../../../src/world/sheets/pack';
-import { DIGIT_FRAMES, DIGIT_TALL_OF_EM, FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, STEP_OF_EM, fieldNumbers, fieldPictures, health, number, numberEmL, paintHealth } from '../../../src/world/marks/field';
+import { DIGIT_FRAMES, DIGIT_TALL_OF_EM, FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, STEP_OF_EM, fieldNumbers, fieldPictures, health, healthTopL, number, numberEmL, paintHealth } from '../../../src/world/marks/field';
 
 interface Picture { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined; add: boolean }
 
@@ -52,6 +52,7 @@ describe('with no pack held', () => {
     health(item({ size: 1, value: 0.5 }), sink);
     expect(paintHealth(sink, 0, 0, 1, 0.5)).toBe(false);
     expect(pictures).toEqual([]);
+    expect(healthTopL(1)).toBe(0);
   });
 });
 
@@ -194,6 +195,18 @@ describe('with the field\'s pictures held', () => {
     paintHealth(thin.sink, 0, 0, unitL, 1, 0.4);
     for (const p of thin.pictures) expect(p.alpha).toBe(0.4);
     expect(paintHealth(recorder().sink, 0, 0, 0, 1)).toBe(false);
+  });
+
+  it('the top of the health mark over the bar\'s middle is the top of the track as it is laid (R39)', () => {
+    for (const radius of [unitL, unitL * 0.4, unitL * 2.5]) {
+      const { sink, pictures } = recorder();
+      paintHealth(sink, 0, 0, radius, 1);
+      const t = pictures[0]!;
+      // The picture's top: its anchor's place less the share of its height over the anchor.
+      expect(healthTopL(radius)).toBeCloseTo(-(t.y - t.ay! * t.sy), 9);
+      expect(healthTopL(radius)).toBeGreaterThan(0);
+    }
+    expect(healthTopL(0)).toBe(0);
   });
 });
 
