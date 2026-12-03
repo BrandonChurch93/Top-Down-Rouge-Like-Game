@@ -2,6 +2,34 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 12, the cut of the bed's owed cues (Dec 3, 2026, 10:03 AM MT), branch agent/elites, one commit on ELITES 11 fc5407c7
+
+Asked by the data's owner at 9:23 AM MT and ruled by the lead at 9:42 and 9:51 AM MT: this rev is listed only
+together with the data's DV23 7b122c42, and the commit is pushed alone on ELITES 11, never the merge.
+`src/data/MANIFEST.json` is not moved by me.
+
+- tests/sim/enemies/elites/bed.ts: `OWED_CUES` and its branch are gone. `prove` asks of every card a cue of the
+  sound's data for its tell and one for its strike under the card's own name (`toBe(true)`; it was `toBe(!owed)`
+  with the Obsidian Lance-Charge owed). No other file changed; nothing of src/.
+- Why now: the cues L032 and L033 are keyed `enemy_la4_obsidian_scarab_guard|Obsidian Lance-Charge|tell` and
+  `|strike` in DV23 (src/data/sound-triggers.json l.9444, l.9450 there, MEASURED); on main they are keyed
+  `Lance-Charge`.
+
+MEASURED on this machine:
+
+- On this commit alone (main's data, without DV23): tests/sim/enemies/elites/obsidian-scarab-guard.test.ts
+  1 FAILED, 17 passed: `a cue for Obsidian Lance-Charge, tell: expected false to be true`. It is red alone by
+  its own word and green only with DV23; DV23 is red without it by the same test (STATED by the data's owner).
+- On a local merge of this commit's tree with DV23 7b122c42 (f51008b2, never pushed; my two folders there are
+  byte for byte this commit's): that test 18 passed; then the whole run, started 9:47:40 AM MT,
+  `nice -n 15 npm test`: plan-values --check passed, tsc --noEmit clean, vitest 578 files passed, 0 failed;
+  8940 tests: 8880 passed, 46 skipped, 14 todo; 944.83 s; npm test exit 0. `nice -n 15 npm run build`: exit 0.
+- tests/ui/carry.test.ts passed in that run. The lead's fetch of the planning's layouts (mail of 9:54 AM MT)
+  was run at 9:57 AM MT, while the run was under way: 3914 objects named, 1 was missing and was fetched.
+- By the lead's word of 9:51 AM MT this whole run is the rev's STATED measure; the trial in a fresh clone judges.
+
+NOT DONE: as ELITES 11 lists it, unchanged.
+
 ## ELITES 11, the two slow patches and the lesson's beat, on T30 (Dec 3, 2026, 9:48 AM MT), branch agent/elites, code rev de71edab
 
 Holds ELITES 10 whole. Main d2f4fe5b (T30 LANDED) is merged (9fa361a7, by the lead's broadcast of 9:13 AM MT).
