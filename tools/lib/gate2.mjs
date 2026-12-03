@@ -831,6 +831,47 @@ export function readMarks(m) {
 }
 
 /**
+ * The danger marks against their floors: the plan's contrast screen (game-plan/GAME-PLAN-settings.md, `Paint
+ * dimensions and checks`), measured by tools/mark-floor.mjs on the pairs of stills of the marks' painter's list.
+ * PICKS (R37 of kit/REQUESTS.md, the lead's order of Dec 3, 2026, 4:31 AM MT: "the same measure in Node as a
+ * check of npm run marks or of the gate ... on a still of each land's floor as the lands come"; no file names
+ * the list or the line): it is a line of the gate of its own, FLOOR, because `npm run marks` reads where a
+ * picture comes from and this reads what a mark looks like on the ground; no list reads NOT BUILT; a pair whose
+ * stills are not there (git ignores them: they are made in a browser) reads NOT GREEN with the words that make
+ * them; a pair measured under the plan's numbers, a land twice or a pair that cannot be read reads FAIL; the
+ * lands the plan asks the screen on that the list does not hold yet are named and fail nothing, as the lands
+ * come.
+ * @param {{ built: boolean, list: string, code: number | null, path: string, record: any, command: string }} m
+ */
+export function readMarkFloor(m) {
+  if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no list ${m.list} of the stills to measure (a land a pair: the still with the marks painted and the same still with no mark). Owner: the marks' painter (Q6)` };
+  const run = `Run: ${m.command}`;
+  if (m.record === null || m.record === undefined) return { state: 'FAIL', text: `${m.command} exit code ${m.code ?? 'none'} and wrote no record ${m.path}. ${run}` };
+  if (m.record.fault) return { state: 'FAIL', text: `${m.path} cannot be read (${m.record.fault}). ${run}` };
+  const screens = Array.isArray(m.record.screens) ? m.record.screens : [];
+  const faults = (Array.isArray(m.record.faults) ? m.record.faults : []).map(String);
+  const measured = screens.filter((s) => s && s.there === true);
+  const passed = measured.filter((s) => s.passed === true);
+  // A pair is not there when it names its two stills and one of them is not in the tree.
+  const absent = screens.filter((s) => s && s.there !== true && typeof s.marked === 'string' && typeof s.bare === 'string' && /\bthere\b/.test(String(s.fault ?? '')));
+  const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v.toFixed(2) : 'none');
+  const law = m.record.law ?? {};
+  const said = measured.map((s) => `${s.land} ${num(s.colour)}:1 in colour, ${num(s.grey)}:1 in grey, ${typeof s.paired === 'number' ? (s.paired * 100).toFixed(1) : 'none'}% paired (edge #${s.edge})`);
+  const owed = Array.isArray(m.record.owed) && m.record.owed.length ? `; of the plan's lands not in the list yet: ${list(m.record.owed.map(String))}` : '';
+  const text = `${plural(screens.length, 'pair')} of ${m.list}, ${measured.length} measured, ${passed.length} passed (the plan's screen, ${m.record.plan ?? 'its line not said'}: the ${law.percentile ?? '?'}th percentile at least ${law.least ?? '?'}:1 in colour and in grey, at least ${typeof law.paired === 'number' ? law.paired * 100 : '?'}% paired within ${law.near ?? '?'} px)` +
+    `${said.length ? `: ${list(said, 8)}` : ''}${owed}; record ${m.path}`;
+  const own = [];
+  if (faults.length === 0 && m.code !== 0) own.push(`${m.command} exit code ${m.code ?? 'none'} with no fault in its record`);
+  if (faults.length === 0 && screens.length === 0) own.push('the record holds no pair');
+  const all = [...own, ...faults];
+  if (all.length === 0) return { state: 'PASS', text };
+  const tail = `; ${plural(all.length, 'fault')}: ${list(all.map((f) => (f.length > 260 ? `${f.slice(0, 260)}...` : f)), 4)}`;
+  // Only stills that are not there, and nothing measured failed: the proof was not made on this tree.
+  if (own.length === 0 && absent.length === faults.length) return { state: 'NOT GREEN', text: `${text}${tail}. Owner of the stills: the marks' painter (Q6). ${run}` };
+  return { state: 'FAIL', text: `${text}${tail}. Owner: the marks' painter (Q6). ${run}` };
+}
+
+/**
  * The blockout proof, (b), a ride a land: one whole ride in each land of the data, in the headless browser on
  * the built site, from the save that opens everything.
  * PICKS (the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(b): "one whole ride a land from the save that

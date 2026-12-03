@@ -38,7 +38,7 @@ import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS } from './playproof.mjs';
 import {
   CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
-  readLevels, readM10, readM12, readM13, readM2, readM6, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2,
+  readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2,
   testsOf, testsOfMeasure, withMore,
 } from './lib/gate2.mjs';
 
@@ -74,6 +74,8 @@ export const PHASE2 = {
   settings: 'src/data/settings.json',
   film: 'film',
   marks: { script: 'marks', command: 'npm run marks', record: 'out/work/marks/marks.json' },
+  // The danger marks against their floors: the plan's contrast screen on the stills of the marks' painter's list (R37).
+  markFloor: { words: ['npm', 'run', 'mark-floor', '--', '--check'], command: 'npm run mark-floor -- --check', record: 'out/work/mark-floor/check.json', list: 'src/world/marks/dev/screens.json' },
   /** The measures proved by tests of npm test alone: what each proves, who owns it, whether its evidence is a count. */
   tests: [
     { id: 'M7', needsCounts: true, owner: 'the screens (G1)', what: 'Every string of every composed screen fits its room in the four windows at every value of text_size_pct, every word comes from the text file by its key: the tests print the count of keys drawn, the count not in the text file and the count that do not fit (kit/07-QUALITY-BAR.md l.39)' },
@@ -501,7 +503,7 @@ export function readPlay(m) {
 
 /** What each phase's gate checks here and what it leaves to kit/PROGRESS.md. */
 export const PHASE_WORDS = {
-  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, WALK, PLAY, LANDS), the judged list (JUDGED) and the marks of the pictures (MARKS)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
+  2: { checks: 'the machine checks (M1 to M13, M15), the blockout proof (LEVELS, WALK, PLAY, LANDS), the judged list (JUDGED), the marks of the pictures (MARKS) and the danger marks against their floors (FLOOR)', rest: 'the other lines of the Phase 2 gate (the blockout at the deployed address, or the logged question to Brandon) are read in kit/PROGRESS.md, not here' },
   0: { checks: 'the machine checks (M1, M3, M6, M15)', rest: 'the other lines of the Phase 0 gate (the push, the records, the delivery test, the PSNR, the address) are read in kit/PROGRESS.md, not here' },
   1: { checks: 'the machine checks (M1, M3, M4, M5, M6, M15) and the play proof (PLAY)', rest: 'the other lines of the Phase 1 gate (the first playable run at the live address or the logged question, Play review 1 delivered) are read in kit/PROGRESS.md, not here' },
 };
@@ -974,6 +976,15 @@ if (two) {
     const ran = run(P.marks.script);
     const read = readMarks({ code: ran.code, lastLine: ran.stdout.trim().split('\n').pop() ?? '', path: P.marks.record, record: readRecord(P.marks.record), command: P.marks.command });
     say('MARKS', read.state, read.text);
+  }
+  // The danger marks against their floors: the plan's contrast screen, a land a pair of stills.
+  {
+    const F = P.markFloor;
+    rmSync(at(F.record), { force: true });
+    const built = existsSync(at(F.list));
+    const ran = built ? runWords(F.command, F.words) : null;
+    const read = readMarkFloor({ built, list: F.list, code: ran?.code ?? null, path: F.record, record: built ? readRecord(F.record) : null, command: F.command });
+    say('FLOOR', read.state, read.text);
   }
 }
 
