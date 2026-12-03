@@ -5479,6 +5479,30 @@
     ],
     "setting": "ev_gold_runner_times_s"
   },
+  "inheritedAttacks": {
+    "cards": {
+      "Giant Ram, inherited giant Telegraphed Charger move": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Giant Ram, inherited giant Telegraphed Charger move",
+        "numbers": {
+          "frontDepth_L": 1.9,
+          "laneLength_L": 4.8,
+          "laneWidth_L": 1.9,
+          "strike_s": 0.7
+        },
+        "strikeClass": "Heavy"
+      }
+    },
+    "names": [
+      "frontDepth_L",
+      "laneLength_L",
+      "laneWidth_L",
+      "strike_s"
+    ],
+    "order": [
+      "Giant Ram, inherited giant Telegraphed Charger move"
+    ]
+  },
   "kitNumbers": {
     "cards": {
       "B4": {
@@ -5513,6 +5537,23 @@
         "heading": "Bo4",
         "numbers": {
           "Tell.count": 3
+        },
+        "strikeClass": "Heavy"
+      },
+      "G2": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "G2",
+        "numbers": {
+          "Tell.count": 3
+        },
+        "strikeClass": "Hit"
+      },
+      "G3": {
+        "file": "game-plan/ENEMIES-bosses.md",
+        "heading": "G3",
+        "numbers": {
+          "Strike.ring_s": 0.15,
+          "When.from_L": 3
         },
         "strikeClass": "Heavy"
       },
@@ -5642,6 +5683,7 @@
       "Strike.count",
       "Strike.leading_L",
       "Strike.leap_L",
+      "Strike.ring_s",
       "Tell.apart_L",
       "Tell.away_L",
       "Tell.clear_L",
@@ -5674,7 +5716,9 @@
       "Bo1",
       "Bo3",
       "Bo4",
-      "B4"
+      "B4",
+      "G2",
+      "G3"
     ]
   },
   "landMults": {
@@ -5860,6 +5904,7 @@
             "V4"
           ]
         ],
+        "reset": "gate-side half",
         "signature": "V4"
       },
       "Pharaoh of Dust": {
@@ -5897,6 +5942,7 @@
             "D7"
           ]
         ],
+        "reset": null,
         "signature": "D7"
       },
       "The Ashen Monarch": {
@@ -5934,6 +5980,7 @@
             "A7"
           ]
         ],
+        "reset": null,
         "signature": "A7"
       },
       "The Dawn Archon": {
@@ -5972,6 +6019,7 @@
             "R6"
           ]
         ],
+        "reset": null,
         "signature": "R6"
       },
       "The Drowned Baron": {
@@ -6007,6 +6055,7 @@
             "B5"
           ]
         ],
+        "reset": null,
         "signature": "B5"
       },
       "The Gloaming Queen": {
@@ -6051,6 +6100,7 @@
             "G8"
           ]
         ],
+        "reset": null,
         "signature": "G8"
       },
       "The Horned Warden": {
@@ -6094,6 +6144,7 @@
             "W6"
           ]
         ],
+        "reset": null,
         "signature": "W6"
       },
       "The Winter Sovereign": {
@@ -6130,6 +6181,7 @@
             "F7"
           ]
         ],
+        "reset": null,
         "signature": "F7"
       }
     },
@@ -6212,6 +6264,17 @@
       }
     }
   },
+  "picks": {
+    "order": [
+      "elite_boar_raider_weapon_hand"
+    ],
+    "values": {
+      "elite_boar_raider_weapon_hand": {
+        "source": "PICK: the hand that holds the weapon when the elite Boar Raider faces the picture's right (the lead's order of Dec 3, 2026, 6:14 AM MT; the word is his pick, the name is the data agent's). Source: the bodies' painter's eye on EN27, Dec 3, 2026; not measured; the manager's BUILD-26 point 7. The keys are mirrored by code with the facing, so the second fan of the Raking Pair turns to the far side from this hand, turned over with the facing.",
+        "value": "right"
+      }
+    }
+  },
   "pricePerRank": {
     "note": "they add up to 15, as base x rank did",
     "setting": "price_per_rank",
@@ -6224,6 +6287,12 @@
     ]
   },
   "prose": {
+    "CaptainBraceKnockback": {
+      "raw": "`CaptainBraceKnockback` (0.50x push cap on linked regulars while linked",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.5
+    },
     "CaptainRallyTargets": {
       "raw": "Selects up to `CaptainRallyTargets` 6 nearest walking regulars",
       "readFromProse": true,
@@ -6247,6 +6316,12 @@
       "readFromProse": true,
       "unit": "s",
       "value": 0.05
+    },
+    "StartGap": {
+      "raw": "`StartGap` is 0.25 s between starts of different enemies in the same behaviour",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.25
     },
     "WarningBudget": {
       "raw": "`WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land)",
@@ -6853,6 +6928,12 @@
       "unit": "L",
       "value": 2
     },
+    "status_icon_L": {
+      "raw": "| Overhead enemy status icon | 0.40 L (min",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.4
+    },
     "swarmer_hooks_in_progress_max": {
       "raw": "At most two Swarmer Hooks in progress",
       "readFromProse": true,
@@ -7430,6 +7511,1032 @@
         "times": 0.8
       }
     }
+  },
+  "unlocks": {
+    "cell": "Opened by",
+    "kinds": [
+      "ownedFromStart",
+      "start",
+      "lord",
+      "found",
+      "achievement"
+    ],
+    "locks": {
+      "armour_ashen_citadel": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA6",
+        "level": 10,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "First clear LA6 level 10"
+      },
+      "armour_blackwood_weald": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA2",
+        "level": 10,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "First clear LA2 level 10"
+      },
+      "armour_blighted_mire": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA3",
+        "level": 10,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "First clear LA3 level 10"
+      },
+      "armour_borderland_keep": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA1",
+        "level": 10,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "First clear LA1 level 10"
+      },
+      "armour_crown_of_swords": {
+        "achievement": "achievement_forge_master",
+        "kind": "achievement",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "achievement_forge_master"
+      },
+      "armour_crowned_marshal": {
+        "achievement": "achievement_dawnbringer",
+        "kind": "achievement",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "achievement_dawnbringer"
+      },
+      "armour_default": {
+        "achievement": null,
+        "kind": "ownedFromStart",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Owned from start"
+      },
+      "armour_dragonslayer": {
+        "achievement": "achievement_all_six_ablaze",
+        "kind": "achievement",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "achievement_all_six_ablaze"
+      },
+      "armour_fae_court": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA7",
+        "level": 10,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "First clear LA7 level 10"
+      },
+      "armour_frostpeak_pass": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA5",
+        "level": 10,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "First clear LA5 level 10"
+      },
+      "armour_gravewarden": {
+        "achievement": "achievement_rider_of_every_beast",
+        "kind": "achievement",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "achievement_rider_of_every_beast"
+      },
+      "armour_lion_knight": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "armour_old_legion": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "armour_raven_knight": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "armour_scorched_wastes": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA4",
+        "level": 10,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "First clear LA4 level 10"
+      },
+      "armour_sunward_paladin": {
+        "achievement": "achievement_bound_in_union",
+        "kind": "achievement",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "achievement_bound_in_union"
+      },
+      "armour_tourney_champion": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "armour_winged_helm": {
+        "achievement": "achievement_unscathed",
+        "kind": "achievement",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "achievement_unscathed"
+      },
+      "armour_winged_lancer": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA8",
+        "level": 10,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "First clear LA8 level 10"
+      },
+      "banner_black_raven": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_broad_oak": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_charging_boar": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_coiled_serpent": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_default": {
+        "achievement": null,
+        "kind": "ownedFromStart",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Owned from start"
+      },
+      "banner_gold_key": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_golden_stag": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_silver_crescent": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_silver_wolf": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_smiths_anvil": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_upright_bear": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_white_horseshoe": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "banner_white_tower": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "card_frame_antler_bone": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "card_frame_carved_oak": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "card_frame_castle_stone": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "card_frame_default": {
+        "achievement": null,
+        "kind": "ownedFromStart",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Owned from start"
+      },
+      "card_frame_gold_filigree": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "card_frame_riveted_iron": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "card_frame_stitched_leather": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "cinder_hatchets": {
+        "achievement": null,
+        "kind": "found",
+        "land": "LA4",
+        "level": 3,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Reveal in LA4 level 3"
+      },
+      "dye_azure_and_gold": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_black_and_white": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_blackened": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_blight": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_damascus_steel": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_default": {
+        "achievement": null,
+        "kind": "ownedFromStart",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Owned from start"
+      },
+      "dye_fire": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_forest_green_and_silver": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_frost": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_galaxy": {
+        "achievement": "achievement_slayer_of_hosts",
+        "kind": "achievement",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "achievement_slayer_of_hosts"
+      },
+      "dye_gilded": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_hammered_bronze": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_holy": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_many_coloured": {
+        "achievement": "achievement_keeper_of_the_bestiary",
+        "kind": "achievement",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "achievement_keeper_of_the_bestiary"
+      },
+      "dye_obsidian_ember": {
+        "achievement": "achievement_unbroken_oath",
+        "kind": "achievement",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "achievement_unbroken_oath"
+      },
+      "dye_pale_bone": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_royal_purple_and_silver": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_sand_and_turquoise": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_steel": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_storm": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_tarnished": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_verdigris_copper": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_weathered_stone": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "dye_yellow_and_black": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "greatsword": {
+        "achievement": null,
+        "kind": "ownedFromStart",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": true,
+        "table": "store",
+        "words": "Owned from start, starter"
+      },
+      "horse_cloth_amber_steps": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "horse_cloth_copper_lozenges": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "horse_cloth_crimson_sunbursts": {
+        "achievement": null,
+        "kind": "ownedFromStart",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Owned from start"
+      },
+      "horse_cloth_ivory_loops": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "horse_cloth_midnight_chevrons": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "horse_cloth_pine_leaves": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Start"
+      },
+      "iron_snares": {
+        "achievement": null,
+        "kind": "found",
+        "land": "LA2",
+        "level": 3,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Reveal in LA2 level 3"
+      },
+      "knight_lance": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": true,
+        "table": "store",
+        "words": "Start, starter"
+      },
+      "longbow": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": true,
+        "table": "store",
+        "words": "Start, starter"
+      },
+      "mount_aurochs": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA3",
+        "level": 10,
+        "lord": "The Drowned Baron",
+        "starter": false,
+        "table": "mounts",
+        "words": "First clear LA3 level 10, The Drowned Baron"
+      },
+      "mount_destrier": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": false,
+        "table": "mounts",
+        "words": "Start"
+      },
+      "mount_giant_boar": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA1",
+        "level": 10,
+        "lord": "Castellan Vane",
+        "starter": false,
+        "table": "mounts",
+        "words": "First clear LA1 level 10, Castellan Vane"
+      },
+      "mount_gryphon": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA8",
+        "level": 10,
+        "lord": "The Dawn Archon",
+        "starter": false,
+        "table": "mounts",
+        "words": "First clear LA8 level 10, The Dawn Archon"
+      },
+      "mount_ninth": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA7",
+        "level": 10,
+        "lord": "The Gloaming Queen",
+        "starter": false,
+        "table": "mounts",
+        "words": "First clear LA7 level 10, The Gloaming Queen"
+      },
+      "mount_sabre_cat": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA4",
+        "level": 10,
+        "lord": "Pharaoh of Dust",
+        "starter": false,
+        "table": "mounts",
+        "words": "First clear LA4 level 10, Pharaoh of Dust"
+      },
+      "mount_war_bear": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA5",
+        "level": 10,
+        "lord": "The Winter Sovereign",
+        "starter": false,
+        "table": "mounts",
+        "words": "First clear LA5 level 10, The Winter Sovereign"
+      },
+      "mount_war_wolf": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA2",
+        "level": 10,
+        "lord": "The Horned Warden",
+        "starter": false,
+        "table": "mounts",
+        "words": "First clear LA2 level 10, The Horned Warden"
+      },
+      "mount_wingless_drake": {
+        "achievement": null,
+        "kind": "lord",
+        "land": "LA6",
+        "level": 10,
+        "lord": "The Ashen Monarch",
+        "starter": false,
+        "table": "mounts",
+        "words": "First clear LA6 level 10, The Ashen Monarch"
+      },
+      "plague_mire": {
+        "achievement": null,
+        "kind": "found",
+        "land": "LA3",
+        "level": 3,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Reveal in LA3 level 3"
+      },
+      "pyre_nova": {
+        "achievement": null,
+        "kind": "found",
+        "land": "LA1",
+        "level": 5,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Reveal in LA1 level 5"
+      },
+      "rime_glaive": {
+        "achievement": null,
+        "kind": "found",
+        "land": "LA5",
+        "level": 3,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Reveal in LA5 level 3"
+      },
+      "rune_stones": {
+        "achievement": null,
+        "kind": "found",
+        "land": "LA1",
+        "level": 8,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Reveal in LA1 level 8"
+      },
+      "saints_ray": {
+        "achievement": null,
+        "kind": "found",
+        "land": "LA6",
+        "level": 3,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Reveal in LA6 level 3"
+      },
+      "spiked_flail": {
+        "achievement": null,
+        "kind": "start",
+        "land": null,
+        "level": null,
+        "lord": null,
+        "starter": true,
+        "table": "store",
+        "words": "Start, starter"
+      },
+      "storm_falcons": {
+        "achievement": null,
+        "kind": "found",
+        "land": "LA7",
+        "level": 3,
+        "lord": null,
+        "starter": false,
+        "table": "store",
+        "words": "Reveal in LA7 level 3"
+      }
+    },
+    "order": [
+      "greatsword",
+      "knight_lance",
+      "spiked_flail",
+      "longbow",
+      "pyre_nova",
+      "rune_stones",
+      "iron_snares",
+      "plague_mire",
+      "cinder_hatchets",
+      "rime_glaive",
+      "saints_ray",
+      "storm_falcons",
+      "armour_default",
+      "armour_borderland_keep",
+      "armour_blackwood_weald",
+      "armour_blighted_mire",
+      "armour_scorched_wastes",
+      "armour_frostpeak_pass",
+      "armour_ashen_citadel",
+      "armour_fae_court",
+      "armour_winged_lancer",
+      "armour_tourney_champion",
+      "armour_lion_knight",
+      "armour_raven_knight",
+      "armour_old_legion",
+      "armour_winged_helm",
+      "armour_crown_of_swords",
+      "armour_crowned_marshal",
+      "armour_dragonslayer",
+      "armour_sunward_paladin",
+      "armour_gravewarden",
+      "dye_default",
+      "dye_steel",
+      "dye_fire",
+      "dye_frost",
+      "dye_storm",
+      "dye_holy",
+      "dye_blight",
+      "dye_azure_and_gold",
+      "dye_forest_green_and_silver",
+      "dye_sand_and_turquoise",
+      "dye_royal_purple_and_silver",
+      "dye_tarnished",
+      "dye_gilded",
+      "dye_blackened",
+      "dye_pale_bone",
+      "dye_yellow_and_black",
+      "dye_black_and_white",
+      "dye_verdigris_copper",
+      "dye_damascus_steel",
+      "dye_hammered_bronze",
+      "dye_weathered_stone",
+      "dye_galaxy",
+      "dye_many_coloured",
+      "dye_obsidian_ember",
+      "banner_default",
+      "banner_charging_boar",
+      "banner_white_tower",
+      "banner_silver_crescent",
+      "banner_black_raven",
+      "banner_golden_stag",
+      "banner_silver_wolf",
+      "banner_upright_bear",
+      "banner_gold_key",
+      "banner_smiths_anvil",
+      "banner_broad_oak",
+      "banner_white_horseshoe",
+      "banner_coiled_serpent",
+      "card_frame_default",
+      "card_frame_riveted_iron",
+      "card_frame_carved_oak",
+      "card_frame_gold_filigree",
+      "card_frame_castle_stone",
+      "card_frame_stitched_leather",
+      "card_frame_antler_bone",
+      "horse_cloth_crimson_sunbursts",
+      "horse_cloth_midnight_chevrons",
+      "horse_cloth_pine_leaves",
+      "horse_cloth_amber_steps",
+      "horse_cloth_ivory_loops",
+      "horse_cloth_copper_lozenges",
+      "mount_destrier",
+      "mount_giant_boar",
+      "mount_war_wolf",
+      "mount_aurochs",
+      "mount_sabre_cat",
+      "mount_war_bear",
+      "mount_wingless_drake",
+      "mount_ninth",
+      "mount_gryphon"
+    ],
+    "singles": {
+      "bySingle": {
+        "single_chest_redraw": {
+          "chargeSetting": "chest_redraw_charges",
+          "charges": 1
+        },
+        "single_extra_reroll": {
+          "chargeSetting": "extra_reroll_charges",
+          "charges": 1
+        },
+        "single_revive": {
+          "chargeSetting": "revive_charges",
+          "charges": 1
+        }
+      },
+      "order": [
+        "single_revive",
+        "single_extra_reroll",
+        "single_chest_redraw"
+      ]
+    },
+    "starterWord": "starter"
   },
   "warChestOdds": {
     "odds": [

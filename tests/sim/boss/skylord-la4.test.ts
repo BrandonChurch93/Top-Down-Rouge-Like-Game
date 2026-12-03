@@ -4,15 +4,11 @@
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Roc's whole loop
 // run through the role (the last describe), to prove the answers are played.
-//
-// Two numbers the card writes with no name are handed in here (the signature's WAITS): the cone's width and
-// the clear approach. Their stand-ins are an angle and a length read from the data, of no meaning but that
-// they are an angle and a length: when the data names the card's own, the hand-in goes.
 import { describe, expect, it } from 'vitest';
+import { solidCircle, solidsOf } from '../../../src/sim/contract/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, buckTheDowndraft, downdraftOwn } from '../../../src/sim/boss/skylord-la4';
-import type { DowndraftGiven } from '../../../src/sim/boss/skylord-la4';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { at, NEAR, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
@@ -26,14 +22,14 @@ type P = { x: number; y: number };
 const LAND = buckTheDowndraft().land;
 const DATA = roleFixture((frame) => skylord(frame, []), 'Skylord', false, LAND).data;
 const n = (name: Parameters<F['data']['number']>[0]) => DATA.number(name);
-/** The stand-ins (see the head). */
-const GIVEN: Required<DowndraftGiven> = { coneDeg: n('queen.meal.cone_deg'), clearL: n('greatroc.gust_close_L') };
-const HALF = radians(GIVEN.coneDeg) / 2;
+/** The cone's whole width (LA4 l.128) and the clear approach (l.131), by their names. */
+const HALF = radians(n('greatroc.gust_cone_deg')) / 2;
+const CLEAR = n('greatroc.gust_clear_L');
 const far = (a: P, b: P) => Math.hypot(a.x - b.x, a.y - b.y);
 
 /** The Roc: the Skylord's role with the Wastes' signature. */
-function roc(given: DowndraftGiven = GIVEN, strong = false) {
-  const sign = buckTheDowndraft(given);
+function roc(strong = false) {
+  const sign = buckTheDowndraft();
   const f: F = roleFixture((frame) => skylord(frame, [sign]), 'Skylord', strong, LAND);
   f.answer = () => true;
   const seams = sign.seams;
@@ -51,8 +47,8 @@ const now = (r: Roc, name = BUCK_THE_DOWNDRAFT): BeatNow => {
   return { name, phase: 'recovery', from: t, until: t + 1, began: t };
 };
 /** The Roc set down at the ring's middle, the rider `share` of S3's ring away to its right: the cone is locked. */
-function blowing(share = 1 + NEAR, given: DowndraftGiven = GIVEN): Roc {
-  const r = roc(given);
+function blowing(share = 1 + NEAR): Roc {
+  const r = roc();
   const ring = r.f.fight.ring!;
   r.f.body.pos.x = ring.x;
   r.f.body.pos.y = ring.y;
@@ -71,23 +67,10 @@ describe('Buck the Downdraft: its place', () => {
     expect(downdraftOwn(r.f.fight)).toMatchObject({ outside: false, bucked: false });
     expect(JSON.parse(JSON.stringify(r.f.fight.own[BUCK_THE_DOWNDRAFT_KEY]))).toEqual(r.f.fight.own[BUCK_THE_DOWNDRAFT_KEY]);
   });
-
-  it('with either hand-in missing it is off whole: no cone, and nothing is bucked', () => {
-    for (const given of [{}, { coneDeg: GIVEN.coneDeg }, { clearL: GIVEN.clearL }]) {
-      const r = roc(given);
-      expect(r.beat(r.afterCry())).toBeNull();
-    }
-    const r = roc({ clearL: GIVEN.clearL });
-    downdraftOwn(r.f.fight).outside = true;
-    rideTo(r.f, chest(r));
-    expect(r.tick(now(r))).toBeNull();
-  });
-
-  it.todo('the cone is "60 degrees wide" (LA4 l.128) and the clear approach "2.0 L" (LA4 l.131): the card writes both with no name (asked of the data agent); the signature is off in the game until they are named');
 });
 
 describe('Buck the Downdraft: Sees (l.128)', () => {
-  it('after S3: one neutral cone of greatroc.gust_len_L and the handed width, from its chest toward the rider, for greatroc.gust_s, with no tell and no strike', () => {
+  it('after S3: one neutral cone of greatroc.gust_len_L and greatroc.gust_cone_deg, from its chest toward the rider, for greatroc.gust_s, with no tell and no strike', () => {
     const r = blowing();
     const again = roc();
     const ring = again.f.fight.ring!;
@@ -175,11 +158,11 @@ describe('Buck the Downdraft: Never (l.131)', () => {
     expect(beat.marks.every((m) => m.class === null)).toBe(true);
   });
 
-  it('never aimed into the wall with less than the handed clear approach: then there is no downdraft', () => {
+  it('never aimed into the wall with less than greatroc.gust_clear_L of clear approach: then there is no downdraft', () => {
     for (const [share, blows] of [[1 - NEAR, false], [1 + NEAR, true]] as const) {
       const r = roc();
       const ring = r.f.fight.ring!;
-      const place = at(ring, 0, ring.r - r.f.body.radius - GIVEN.clearL * share);
+      const place = at(ring, 0, ring.r - r.f.body.radius - CLEAR * share);
       r.f.body.pos.x = place.x;
       r.f.body.pos.y = place.y;
       rideTo(r.f, at(place, 0, r.f.body.radius));
@@ -187,14 +170,34 @@ describe('Buck the Downdraft: Never (l.131)', () => {
     }
   });
 
-  it.todo('nor into a pillar (LA4 l.131): the Skylord\'s blocks are no solids of the contract yet (WAITS FOR CONTRACT 3)');
+  it('nor into a pillar (LA4 l.131): a solid on the cone\'s middle line nearer its chest than greatroc.gust_clear_L, and there is no downdraft; one a hair beyond it, or beside the line, and it blows', () => {
+    const half = n('rider_body_radius_L');
+    // How far the pillar's near edge is from the chest, in shares of the clear approach; how far its middle is off the line; does it blow.
+    for (const [share, beside, blows] of [[1 - NEAR, 0, false], [1 / 2, 0, false], [1 + NEAR, 0, true], [1 / 2, half + NEAR, true]] as const) {
+      for (const how of ['a pillar of the field', 'a barrier, as the role\'s fallen block'] as const) {
+        const r = roc();
+        const ring = r.f.fight.ring!;
+        r.f.body.pos.x = ring.x;
+        r.f.body.pos.y = ring.y;
+        rideTo(r.f, at(ring, 0, r.f.kit.call.radiusL));
+        const tip = at(ring, 0, r.f.body.radius);
+        const on = at(tip, 0, CLEAR * share + half);
+        const mid = at(on, Math.PI / 2, beside);
+        const shape = solidCircle(mid.x, mid.y, half);
+        if (how === 'a pillar of the field') r.f.state.field.solids = [{ id: 1, class: 'pillar', shape }];
+        else r.f.ctx.modules.field.raise!(r.f.state, r.f.ctx, { shape, until: r.f.state.clock.tick + r.f.ctx.ticks(n('greatroc.gust_s')), owner: 'boss', ownerId: r.f.body.id, passUntilClear: true });
+        expect(solidsOf(r.f.state)).toHaveLength(1);
+        expect(r.beat(r.afterCry()) !== null, `${how}, its edge at ${share} of the clear approach, ${beside} beside the line`).toBe(blows);
+      }
+    }
+  });
 });
 
 describe('Buck the Downdraft, through the role', () => {
   const bag = (r: Roc) => skylordOwn(r.f.fight);
   const inBeat = (r: Roc) => bag(r).phase === 'beat' && bag(r).attack === BUCK_THE_DOWNDRAFT;
   function atDowndraft(strong = false): Roc {
-    const r = roc(GIVEN, strong);
+    const r = roc(strong);
     until(r.f, () => inBeat(r), 'the downdraft');
     return r;
   }

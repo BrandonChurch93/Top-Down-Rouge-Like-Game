@@ -151,46 +151,46 @@
         "still1": {
           "window": "phoneUpright",
           "shows": "upright phone: level 1 of Borderland Keep with its crowd at its densest",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 624.183,
+          "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "still2": {
           "window": "wide",
           "shows": "wide screen: the level's last boss with its marks on the ground",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 706.283,
+          "replay": "judged/la1-1-none-seed-20261202-wide.json"
         },
         "still3": {
           "window": "ipad",
           "shows": "iPad: the Level up hand over the field",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 461.35,
+          "replay": "judged/la1-1-none-seed-20261202-ipad.json"
         },
         "still4": {
           "window": "phoneUpright",
           "shows": "upright phone: a chest opening",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 355.083,
+          "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "clip": {
-          "window": null,
+          "window": "phoneUpright",
           "shows": "the opening of the level from a committed replay",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 0,
+          "lengthSeconds": 20,
+          "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
-      }
+      },
+      "viewsNote": "Set Dec 3, 2026, 7:37 AM MT on the data set 941f3be467ff by `node tools/judged.mjs --set sample`, recorded again: the data set moved from 63ca746001f2 to 941f3be467ff, the build moved from 7c826cd5 to 7e10e0a7; views moved: still1: second 677.6 to 624.183; still2: second 704.067 to 706.283; still3: second 709.567 to 461.35; still4: second 399.117 to 355.083. First values: they may move until the unit's first round, not after."
     },
     "land-1": {
       "name": "Borderland Keep",
@@ -804,43 +804,45 @@
           "seed": null,
           "level": null,
           "second": null,
-          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
+          "screen": "title",
+          "moment": "first_ride"
         },
         "still2": {
-          "window": null,
+          "window": "phoneUpright",
           "shows": "the first Level up of a new save",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 9.783,
+          "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         },
         "still3": {
           "window": "wide",
           "shows": "wide screen: the first boss",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 310.383,
+          "replay": "judged/la1-1-none-seed-20261202-wide.json"
         },
         "still4": {
           "window": "ipad",
           "shows": "iPad: the Results of the first run",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 724.083,
+          "replay": "judged/la1-1-none-seed-20261202-ipad.json",
+          "end": "Victory"
         },
         "clip": {
-          "window": null,
+          "window": "phoneUpright",
           "shows": "the first minutes of a new save from a committed replay",
-          "seed": null,
-          "level": null,
-          "second": null,
-          "lengthSeconds": null,
-          "replay": null,
-          "waitsOn": "the capture agent: set on LA1.1 after the ride of T21 LANDED"
+          "seed": 20261202,
+          "level": "LA1.1",
+          "second": 0,
+          "lengthSeconds": 120,
+          "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
-      }
+      },
+      "viewsNote": "Set Dec 3, 2026, 7:37 AM MT on the data set 941f3be467ff by `node tools/judged.mjs --set game`, recorded again: the data set moved from 63ca746001f2 to 941f3be467ff, the build moved from 7c826cd5 to 7e10e0a7; views moved: still3: second 307.55 to 310.383; still4: second 753.967 to 724.083. First values: they may move until the unit's first round, not after."
     },
     "film": {
       "name": "The showcase film",
