@@ -54,6 +54,8 @@
 //   falls silent in the middle of its own taking, after the browser's answer and before that one write,
 //   while another page takes the claim, wakes and writes its token over the newer holder's. The store then
 //   names the page that woke. The account's record keeps its one name under the same guard (rule 10).
+//   Both are shown by test, each in a test named NOT STOPPED (tests/app/save/hiding.test.ts), the account's
+//   with its measure: what a launch shows after none, one, or more account writes of the newer page.
 import type { State } from '../../sim/contract/index';
 import { accountFault, landCode, newAccount, previewOf, readAccount } from './account';
 import type { TabLine, WriterClaim } from './claim';
