@@ -61,7 +61,7 @@ export const weapons: WeaponsModule = {
   /** The Stillwater Phial's Freeze on one body: the status bag is the weapons' (frame.ts, freezeFrom). */
   freeze(state, ctx, enemyId, freezeS, hardSlow, hardSlowS, _source) {
     const e = state.enemies.find((b) => b.id === enemyId);
-    if (e) freezeFrom({ now: state.clock.tick, ctx }, e, freezeS, hardSlow, hardSlowS);
+    if (e) freezeFrom({ now: state.clock.tick, ctx, state }, e, freezeS, hardSlow, hardSlowS);
   },
 
   readyRecipes,

@@ -8,17 +8,15 @@
 //   kitCardDurationS);
 // - two values the plan holds only in its words, by the data's view of them (proseNumber): the moment the
 //   field clears and the thickness of a travelling band;
-// - the two entry times of LR108, by the data's view of the plan's words (proseNumber: boss_entry_s,
-//   giant_entry_s);
-// - two numbers for which src/data/ holds no name: the step by which the Quake's gap turns
-//   (ENEMIES-bosses.md l.280) and the helper cap of card G1 (l.627). They come from the stand-in
-//   kit-from-plan.json beside this file (made from the lines of game-plan/ by tests/sim/boss/plan-kit.ts,
-//   kept true by a test). Every read of it goes through `plan()` below: when the data holds them, swap that
-//   one function.
+// - the two entry times of LR108 and the step by which the Quake's gap turns (ENEMIES-bosses.md l.280), by
+//   the data's view of the plan's words (proseNumber: boss_entry_s, giant_entry_s,
+//   breaker.quake.gap_turn_step_deg);
+// - the helper cap of card G1 (ENEMIES-bosses.md l.627), by the data's view of the kit cards
+//   (kitCardNumber('G1', 'When', 'cap')).
+// The stand-in kit-from-plan.json, which held what the data did not name, is gone: every number is the data's.
 import { enemyCardNumber, kitCardDurationS, kitCardNumber, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { DamageClass, DataId, SimData } from '../contract/index';
-import kitFromPlan from './kit-from-plan.json';
 
 /** One turn in degrees: a unit of angle, not a number of the game. */
 const DEG_PER_TURN = 360;
@@ -27,11 +25,6 @@ const RAD_PER_DEG = (Math.PI * 2) / DEG_PER_TURN;
 /** A length of angle of the plan, written in degrees, in radians. */
 export function rad(deg: number): number {
   return deg * RAD_PER_DEG;
-}
-
-/** The ONE place the stand-in is read (see the head of this file). */
-function plan(name: keyof typeof kitFromPlan.values): number {
-  return kitFromPlan.values[name].value;
 }
 
 export type BossKind = 'giant' | 'breaker';
@@ -158,8 +151,8 @@ export function kitOf(data: SimData, land: number): Kit {
       },
       // The manager's ruling of Dec 2, 7:29 PM MT: the giant's cap is card G1's own number (ENEMIES-bosses.md
       // l.627 "calls up to 6 of its own regular kind (cap 6)"), not boss_helper_cap, which is six numbers by
-      // role (l.107). The data's view of card G1 names no measure for it: it is read by the stand-in.
-      helperCap: plan('giant.warcry.helper_cap'),
+      // role (l.107).
+      helperCap: kitCardNumber('G1', 'When', 'cap'),
     },
     breaker: {
       entryS: proseNumber('boss_entry_s'),
@@ -203,7 +196,7 @@ export function kitOf(data: SimData, land: number): Kit {
         bandL: kitCardNumber('B3', 'Strike', 'thick_L'),
         gap: rad(n('breaker.quake.gap_deg')),
         gapOffset: rad(n('breaker.quake.gap_offset_deg')),
-        gapTurnStep: rad(plan('breaker.quake.gap_turn_step_deg')),
+        gapTurnStep: rad(proseNumber('breaker.quake.gap_turn_step_deg')),
       },
       wallStunS: n('breaker.wall_stun_s'),
       wrongFoot: {

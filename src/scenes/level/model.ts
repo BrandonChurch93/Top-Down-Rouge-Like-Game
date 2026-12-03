@@ -7,15 +7,25 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { enemyById, ticksOf } from '../../sim/contract/index';
-import type { Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
+import type { BossFight, Enemy, Hazard, SimEvent, State } from '../../sim/contract/index';
 import {
   FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, blankItem, bodyLook, coinLook, damageNumbersWord, gemLook, hazardLook,
-  pickupLook, pickupSize, propLook, riderRadius,
+  pickupLook, pickupSize, propLook, riderRadius, warningLook,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { EFFECT_CAP, LIFE_S, RATIO } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
+
+/**
+ * A hazard that is the warning of an event and no hurt: one that deals nothing (Hazard.raw 0, revision 1 of
+ * the contract; BALANCE.md l.325 to l.327). PICK (src/sim/contract/types.ts, Hazard.raw: the contract has no
+ * word for "a warning mark"): a raw of exactly 0 is read as that word. The ring's gap is read from the two
+ * keys the lead named (own.gapDir, own.gapL of src/sim/director/index.ts): a need of the contract.
+ */
+function isWarning(h: Hazard): boolean {
+  return h.raw === 0;
+}
 
 /**
  * A mark of the scene's own: it began at an event and lives a count of ticks. PICK
@@ -239,6 +249,7 @@ export class SceneModel {
 
     // Hazards under the bodies: every tell, and every strike that is no shot.
     for (const h of state.hazards) if (h.phase !== 'spent' && !isShot(h)) this.hazard(h, now, a, false);
+    if (fight) this.wallMarks(state, fight, now, a);
 
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
@@ -301,6 +312,40 @@ export class SceneModel {
     return this.out;
   }
 
+  /**
+   * The entry marks of a boss's call on the ring wall (ENEMIES-bosses.md l.628, card G1: "six points of the
+   * ring wall"), shown from the call's tell to the end of its strike, as warnings: helpers enter there, the
+   * marks themselves hurt nobody. PICK (src/sim/contract/types.ts, BossFight.own: the contract gives the scene
+   * no word for the marks): they are read from the boss module's own bag, by the three keys of
+   * src/sim/boss/index.ts l.56 to l.64 (`marks`, `attack` 'warcry', `hazard`), on the lead's word that the
+   * marks are to be seen; a bag of another form shows no mark and stops nothing. A need of the contract.
+   */
+  private wallMarks(state: State, fight: BossFight, now: number, alpha: number): void {
+    const marks = fight.own['marks'];
+    if (fight.own['attack'] !== 'warcry' || !Array.isArray(marks)) return;
+    const id = fight.own['hazard'];
+    let call: Hazard | null = null;
+    for (const h of state.hazards) if (h.owner === 'boss' && h.id === id && h.phase !== 'spent') call = h;
+    if (!call) return;
+    let t = 1;
+    if (call.phase === 'tell') {
+      const from = this.hazardSeen.get(call.id) ?? now;
+      const span = call.liveAt - from;
+      t = span > 0 ? clamp01((now + alpha - from) / span) : 1;
+    }
+    for (let k = 0; k < marks.length; k++) {
+      const m = marks[k];
+      if (m === null || typeof m !== 'object' || Array.isArray(m)) continue;
+      const x = m['x'];
+      const y = m['y'];
+      if (typeof x !== 'number' || typeof y !== 'number') continue;
+      const it = this.item('warning', k, x, y, this.riderR);
+      it.look = warningLook('circle');
+      it.form = call.phase;
+      it.t = t;
+    }
+  }
+
   private hazard(h: Hazard, now: number, alpha: number, shot: boolean): void {
     const s = h.shape;
     let it: DrawItem;
@@ -328,8 +373,24 @@ export class SceneModel {
     } else {
       throw new Error(`The scene has no row for the hazard shape "${(s as { kind: string }).kind}" (hazard ${h.id}, ${h.attack})`);
     }
-    it.look = hazardLook(s.kind, h.class);
     it.form = h.phase;
+    if (!shot && isWarning(h)) {
+      // The warning of an event (the director's ground mark): it deals nothing and is drawn as a notice.
+      it.kind = 'warning';
+      it.look = warningLook(s.kind);
+      if (s.kind === 'ring') {
+        // The ring's open gap: its bearing, and half its arc at the ring's middle (the gap's width over the radius).
+        const gapDir = h.own['gapDir'];
+        const gapL = h.own['gapL'];
+        const mid = (s.rInner + s.rOuter) / 2;
+        if (typeof gapDir === 'number' && typeof gapL === 'number' && mid > 0) {
+          it.angle = gapDir;
+          it.arc = Math.min(Math.PI, gapL / 2 / mid);
+        }
+      }
+    } else {
+      it.look = hazardLook(s.kind, h.class);
+    }
     if (h.phase === 'tell') {
       const from = this.hazardSeen.get(h.id) ?? now;
       const span = h.liveAt - from;

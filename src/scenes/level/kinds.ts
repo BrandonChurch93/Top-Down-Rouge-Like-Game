@@ -6,7 +6,7 @@ import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
-  'ground', 'prop', 'arena', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider',
+  'ground', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider',
   'shot', 'trace', 'spark', 'burst', 'ring', 'number',
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
@@ -174,6 +174,12 @@ for (const shape of HAZARD_SHAPES) {
   for (const cls of DAMAGE_CLASSES) HAZARD_LOOKS[shape]![cls] = `${shape}.${cls}`;
 }
 
+/** The look of an event's warning mark: its shape. Throws by name on a shape the contract does not have. */
+export function warningLook(shape: string): HazardShape {
+  if ((HAZARD_SHAPES as readonly string[]).includes(shape)) return shape as HazardShape;
+  throw new Error(`The scene has no row for a warning mark of the shape "${shape}": its rows are ${HAZARD_SHAPES.join(', ')}`);
+}
+
 /** The look of a hazard: its shape and its damage class, "<shape>.<class>". Throws by name on either unknown. */
 export function hazardLook(shape: string, cls: string): string {
   const look = HAZARD_LOOKS[shape]?.[cls];
@@ -236,7 +242,8 @@ export function propLook(kind: string): PropLook {
   throw new Error(`The scene has no look for the prop "${kind}": its rows are ${PROP_LOOKS.join(', ')}`);
 }
 
-export const CHEST_SOURCES = ['elite', 'boss'] as const;
+/** The sources of a chest the scene can draw: the contract's ChestSource words (revision 1 adds `war`). */
+export const CHEST_SOURCES = ['elite', 'boss', 'war'] as const;
 
 /** What a ring of the scene's own marks. */
 export const RING_LOOKS = ['pickup', 'gem', 'riderHit', 'heal', 'level', 'chest', 'revive'] as const;

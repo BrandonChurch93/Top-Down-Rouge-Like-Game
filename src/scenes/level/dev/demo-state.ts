@@ -54,6 +54,11 @@ function placeHazard(state: State, shape: Shape, phase: 'tell' | 'live', cls: Da
   addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: cls, phase, shape, liveAt: phase === 'tell' ? state.clock.tick * 2 : 0, endAt: state.clock.tick * 4, once, own: {} });
 }
 
+/** The warning of an event as the director lays it (src/sim/director/index.ts, markEvent): a tell that deals nothing. */
+function placeWarning(state: State, shape: Shape, attack: string, own: Record<string, string | number>): void {
+  addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: 'Graze', phase: 'tell', shape, liveAt: state.clock.tick * 2, endAt: state.clock.tick * 2, once: false, raw: 0, own });
+}
+
 /** The tick the dev states stand at: one second of the rules in, so a tell that began at 0 can be seen half run. */
 function devTick(): number {
   return settingNumber('sim_step_hz');
@@ -134,6 +139,10 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
     const g = at(3, rowNo);
     placeHazard(state, { kind: 'ring', x: g.x, y: g.y, rInner: r * 0.55, rOuter: r }, phase, 'Crushing', 'demo ring');
   }
+  // The three warnings of the events, below the hurts: a landing ring, a ring with its gap, a lane.
+  placeWarning(state, { kind: 'circle', x: -r * 1.6, y: h * 0.36, r: r * 0.5 }, 'Landing ring', { event: 'ambush' });
+  placeWarning(state, { kind: 'ring', x: r * 1.6, y: h * 0.36, rInner: r * 0.8, rOuter: r }, 'Ring', { event: 'ring', gapDir: -Math.PI / 2, gapL: settingNumber('ev_ring_gap_L') });
+  placeWarning(state, { kind: 'capsule', x0: -r * 3, y0: h * 0.45, x1: r * 3, y1: h * 0.45, r: r * 0.25 }, 'Stampede lane', { event: 'stampede', dir: 0 });
   placeHazard(state, { kind: 'capsule', x0: w * 0.3, y0: -h * 0.06, x1: w * 0.3 - step * 6, y1: -h * 0.06 + step * 2, r: r * 0.25 }, 'live', 'Hit', 'demo shot', true);
 
   // The things on the ground, in a row over the bodies: gems by tier, gold, the four pickups; chests and props under them.
