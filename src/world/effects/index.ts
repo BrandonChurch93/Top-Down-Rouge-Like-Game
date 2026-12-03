@@ -107,7 +107,7 @@ export function bellPainter(book: FrameBook): WorldPainter {
   return bellBolt(book, effects, settingNumber(BELL_PART_SETTING));
 }
 export function censerPainter(book: FrameBook): WorldPainter {
-  return censerSmoke(book, effects, settingNumber(CENSER_PART_SETTING), censerTurnTicks());
+  return censerSmoke(book, effects, settingNumber(CENSER_PART_SETTING), censerTurnTicks(), settingNumber('weapon_ground_alpha_max'));
 }
 export function cursePainter(book: FrameBook): WorldPainter {
   return curseVine(book, effects, settingNumber(CURSE_PART_SETTING));

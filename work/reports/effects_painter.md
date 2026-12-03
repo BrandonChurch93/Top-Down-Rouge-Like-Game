@@ -1,5 +1,15 @@
 # effects_painter: report (newest on top)
 
+## FX 11: the Censer's smoke under the plan's most for a ground effect; one ask
+
+Written 6:28 AM MT, Thursday December 3 2026 (started 2:32 AM MT). On top of 9d8eec72; no new picture, no take. Not mailed as a rev: its whole test waits for T29 LANDED (the lead, 6:12 AM MT).
+
+- A FAULT OF MINE, found reading `game-plan/BALANCE-weapons.md` l.1208 to l.1212 again: `weapon_ground_alpha_max` ("ground effects (Censer smoke, Plague Mire pools, snares, Fireball scorch) never draw above this opacity anywhere, so a ground danger mark under them reads"). The Censer's smoke of FX 6 laid its paint at up to 0.49 on the tick of its damage and its light over that. CURED: `censerSmoke(..., mostAlpha)` of `open.ts`; `censerPainter` of `index.ts` gives it `settingNumber('weapon_ground_alpha_max')`; the paint and the light together are that on the tick and `CENSER.rest` of it between two ticks; a brighter slider than whole does not lift it. Tests: `open.test.ts` +1 (the sum of the two layers at six moments, a loud slider, a cap of nothing). The proof sheet of `assets-src/fx-censer/proof/` is made again.
+- What a fresh eye would fault: the smoke is fainter than it was, a pale wreath on flat ground; on the painted floor not yet seen (FX 7). The plan's line rules it.
+- The other ground things the line names are not built (no scorch is left by the Fireball; snares and the Plague Mire are not weapons of the sample).
+- `effect_in_mark_alpha` (the same lines: inside an enemy danger mark, and within `shot_clear_radius_L` of a drawn enemy missile, the listed weapons draw at this share of their opacity): a painter reads its own item and the sink, and neither says where a mark or a missile is. ASKED of the lead as a row of kit/REQUESTS.md (see the mail with the next rev): the sink answers for a place whether it lies in a live danger mark or near a drawn missile; my painters then multiply by the setting, read by name. Until then NOT DONE, and no painter of mine dims in a mark.
+- MEASURED here: `npx vitest run tests/world/effects` 6 files, 106 passed, 0 failed; `npx tsc --noEmit` clean. Whole test: NOT RUN (t29).
+
 ## FX 8 to FX 10 on main b636686e (T28): the whole test, measured the painters' new way
 
 Written 6:25 AM MT, Thursday December 3 2026 (started 2:32 AM MT). The rev measured: 16909c73 = FX 6 (870de8ce), FX 8 (4db9c5e7), FX 9 (3b31fcd0, 019999d1), FX 10 (112ed3a9) and `git merge origin/main` b636686e (T28 LANDED). After it this report only.
