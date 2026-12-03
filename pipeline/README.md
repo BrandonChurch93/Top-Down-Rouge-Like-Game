@@ -56,8 +56,16 @@ The split is made in `pipeline/lib/indexts.mjs` (`PARTS`: the line a part opens 
 
 ## Two places that must agree
 
-Where the plan writes one value in two places the view reads one and checks the other, and the pipeline stops when they differ: `bossChestOddsFromLevel` (the prose line that names the setting and says "From level <n> of a land", against the cell of the setting's row), `armourSetPrices` (the setting's ladder, against the note's count of sets and the prices of the catalogue's sets in order of size), and every row of `views.where.tsv` with `agrees_with`.
+Where the plan writes one value in two places the view reads one and checks the other, and the pipeline stops when they differ: `bossChestOddsFromLevel` (the prose line that names the setting and says "From level <n> of a land", against the cell of the setting's row), `armourSetPrices` (the setting's ladder, against the note's count of sets and the prices of the catalogue's sets in order of size), `bossHelperCaps` (the list by role of the line that names `boss_helper_cap`, against the row of the decision record its section names; the roles must be the roles of the boss cards), and every row of `views.where.tsv` with `agrees_with` (the name of another row, or `setting:<name>` for a setting that holds one number).
 
 ## Switches
 
 `settingFlag(name)` reads yes and no, and the words on and off of a setting of the unit `flag` or of a table that has no column of units (`cap_toughness_convert`). A setting of the unit `enum` is a choice of several words and is no switch, even when its word today is on or off (`flashing`, `mouse_control_mode`): `settingFlag` throws for it. The entry of `settings.json` is not changed.
+
+## A value of a table's row
+
+A row of `views.where.tsv` may write `<cells>` in its words: any words of the same line between. With the row's first cell before it (`| Named elite |<cells>| <n> x while moving;`) the value is bound to its row of the table: the same words on another row are not read.
+
+## The helpers of a boss and of a giant
+
+`boss_helper_cap` in `settings.json` is one number, read off a boss card's sentence, and stays as it is. The six caps by role are the view `bossHelperCaps` (`bossHelperCaps()`, `bossHelperCap(role)`). The giant's cap is not in that view: it is the named measure `cap` of the field When of the giant's kit card (`kitCardNumber('G1', 'When', 'cap')`, beside `callsUpTo`), so a change to one never moves the other.
