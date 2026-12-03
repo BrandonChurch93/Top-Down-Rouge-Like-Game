@@ -4,10 +4,10 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { STEER_GRID, MODEL_WAY_STREAM, enemyById, stepSeconds } from '../contract/index';
+import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, stepSeconds } from '../contract/index';
 import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, State } from '../contract/index';
 import type { SettingName } from '../../data/index';
-import { hypot, pow, powInt } from '../../core/math';
+import { exp, hypot, pow, powInt } from '../../core/math';
 import { shapeTouchesRider } from './geometry';
 
 /** The kinds of attack the riders' table tells apart (ruling O10). */
@@ -40,11 +40,157 @@ interface RiderOwn {
   dirX: number;
   dirY: number;
   riseTick: number;
+  /** The post-hit grace: before this tick no enemy body binds his motion (BALANCE-feel.md l.251). */
+  graceUntil: number;
   kinds: Record<HitKind, KindCount>;
+  /** The camera at a ring (work/CAMERA.md). */
+  cam: CameraOwn;
+}
+
+/**
+ * The camera's own part (rider.own.cam). Plain data.
+ *  - zoom, on: the zoom and the ring's weight as the last tick wrote them. `on` is 0 when the rectangle
+ *    stands on the knight and 1 when it stands on the ring.
+ *  - zoomFrom, zoomTo, onFrom, onTo, easeAt: the ease that runs, and the tick it started.
+ *  - ax, ay: the ring's centre the rectangle stands on; kept after the fight, for the way back.
+ *  - slipX, slipY: what is left to close of a ring that slid at its lock (camera_catchup_rate).
+ *  - locked: whether the ring was locked at the last tick.
+ */
+interface CameraOwn {
+  zoom: number;
+  on: number;
+  zoomFrom: number;
+  zoomTo: number;
+  onFrom: number;
+  onTo: number;
+  easeAt: number;
+  ax: number;
+  ay: number;
+  slipX: number;
+  slipY: number;
+  locked: boolean;
+}
+
+/**
+ * The stake and wall band outside a ring's floor, in L, on each side (game-plan/BALANCE-feel.md l.132: "a
+ * `0.40 L` outer stake/wall band on each side (`outer = 2 * radius + 0.80 L`)"). No setting holds it yet: it
+ * is the one number written here, by the lead's word of Dec 2, 2026, 8:17 PM MT, until the pipeline's data
+ * view of it is on main; then this line reads the view.
+ */
+export const RING_BAND_L = 0.40;
+
+/**
+ * The camera at a ring (work/CAMERA.md, The rule; BALANCE-feel.md l.132 to l.149, l.176), the last thing of
+ * step 5. state.view is the rectangle really shown: its centre, and the window's sides times the zoom.
+ *
+ *  - In the field the rectangle is centred on the knight at ZOOM_NONE (the PICK on l.398 to l.404 below).
+ *  - The zoom of a ring fight (rule 2): need = max(1, outer / clear width, outer / clear height), with
+ *    outer = 2 x (ring.r + the band) and the HUD-clear rectangle the window less its top strip; the cap is
+ *    boss_camera_phone_portrait_max_zoom_out in a window taller than wide, else boss_camera_max_zoom_out;
+ *    with boss_camera_fit on the zoom goes to min(need, cap). No zoom is typed.
+ *  - The ease (rule 3): from the first tick of the warning, over boss_camera_ease_s, by the smooth step
+ *    t x t x (3 - 2t): the first step of the warning is the ease's first, and after boss_camera_ease_s
+ *    of steps the zoom stands at its end.
+ *  - The centre where the ring fits (rule 4): the ring's centre is shown at the centre of the HUD-clear
+ *    rectangle, so the rectangle stands on the ring's centre moved up by half the strip at that zoom. In the
+ *    warning the ring rides with the knight (ENEMIES-bosses.md l.78), so its centre is the knight and the
+ *    move up eases in with the zoom; at the lock the ring is where he stood and nothing jumps. A ring that
+ *    slid at its lock is closed on by camera_catchup_rate (1 - exp(-rate x dt) of what is left, each tick).
+ *  - Where the ring does not fit at the cap (rule 5): in a window taller than wide the zoom is the cap
+ *    (1.00) and the rectangle follows the knight as in the field.
+ *    OWED (rule 5, a window wider than tall: a lord's or the Runner's ring, not in Phase 1): the blend by
+ *    camera_ring_follow_weight on the axis that does not fit is not built; such a ring takes the cap's zoom
+ *    and follows the knight. It is owed to the phase of the first lord.
+ *  - The way back (rule 6; the lead's ruling of 8:21 PM MT): a middle boss's fight is gone from the state at
+ *    its death (state.boss is null), and from that tick the zoom eases back to ZOOM_NONE and the centre from
+ *    the ring to the knight, by the same curve over boss_camera_ease_s. After the last boss the fight stays
+ *    with its ring and the rectangle stays as it stands.
+ *  - A window that changes in a fight (rule 7): the zoom eases from where it stands to the new window's.
+ * PICK (the contract does not say which way y grows): y grows down the screen, as PixiJS has it, so "up by
+ * half the strip" is toward the smaller y.
+ */
+function camera(state: State, ctx: Ctx): void {
+  const r = state.rider;
+  const cam = ownOf(state).cam;
+  const view = state.view;
+  const base = view.base;
+  const ring = state.boss === null ? null : state.boss.ring;
+  let zoomTo = ZOOM_NONE;
+  let onTo = 0;
+  if (ring !== null) {
+    const outer = (ring.r + RING_BAND_L) + (ring.r + RING_BAND_L);
+    const need = Math.max(ZOOM_NONE, outer / base.w, outer / (base.h - base.hudTop));
+    const cap = ctx.data.number(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
+    if (ctx.data.word('boss_camera_fit') === 'on') zoomTo = Math.min(need, cap);
+    // The ring fits when the zoom it goes to shows the whole of it.
+    onTo = need <= zoomTo ? 1 : 0;
+    if (ring.locked) {
+      // The lock: what the ring slid from where the rectangle stood on it is closed by the catch-up rule.
+      if (!cam.locked) {
+        cam.slipX += cam.on * (cam.ax - ring.x);
+        cam.slipY += cam.on * (cam.ay - ring.y);
+      }
+      cam.ax = ring.x;
+      cam.ay = ring.y;
+    } else {
+      cam.ax = r.pos.x;
+      cam.ay = r.pos.y;
+    }
+    cam.locked = ring.locked;
+  } else {
+    cam.locked = false;
+  }
+  if (zoomTo !== cam.zoomTo || onTo !== cam.onTo) {
+    cam.zoomFrom = cam.zoom;
+    cam.onFrom = cam.on;
+    cam.zoomTo = zoomTo;
+    cam.onTo = onTo;
+    // What changed it (the warning's start, the boss's death, a new window) came after his step of the
+    // tick before: the ease counts from there, so the warning's first tick is the first of the ease.
+    cam.easeAt = state.clock.tick - 1;
+  }
+  const easeTicks = ctx.ticks(ctx.data.number('boss_camera_ease_s'));
+  const t = easeTicks > 0 ? Math.min(1, (state.clock.tick - cam.easeAt) / easeTicks) : 1;
+  const share = t * t * (3 - (t + t));
+  // At the end of the ease the zoom is its target to the bit.
+  const zoom = t < 1 ? cam.zoomFrom + (cam.zoomTo - cam.zoomFrom) * share : cam.zoomTo;
+  const on = t < 1 ? cam.onFrom + (cam.onTo - cam.onFrom) * share : cam.onTo;
+  if (on === 0) {
+    cam.slipX = 0;
+    cam.slipY = 0;
+  } else if (cam.slipX !== 0 || cam.slipY !== 0) {
+    const left = exp(-ctx.data.number('camera_catchup_rate') * stepSeconds());
+    cam.slipX *= left;
+    cam.slipY *= left;
+  }
+  const standY = cam.ay - (base.hudTop * zoom) / 2;
+  view.x = r.pos.x + on * (cam.ax - r.pos.x) + cam.slipX;
+  view.y = r.pos.y + on * (standY - r.pos.y) + cam.slipY;
+  view.w = base.w * zoom;
+  view.h = base.h * zoom;
+  view.zoom = zoom;
+  cam.zoom = zoom;
+  cam.on = on;
 }
 
 function ownOf(state: State): RiderOwn {
   return state.rider.own as unknown as RiderOwn;
+}
+
+/**
+ * True while the post-hit grace runs: the knight phases freely through enemy bodies, "so he can always
+ * escape a surround" (game-plan/BALANCE-feel.md l.251). The manager's reading of Dec 2, 2026, 8:05 PM MT:
+ * while it runs neither the slowing of l.249 nor the slides of l.250 binds him. Enemy bodies only: the
+ * ring's wall holds him as ever (holdInRing reads no timer). For the riders and the screens.
+ *
+ * The grace is the safety a landed hit starts, tick for tick: it is on at the move of every tick at which
+ * no hit can land yet, and off at the move of the tick at which he can be hurt again.
+ * PICK (BALANCE-feel.md l.251, "during post-hit grace"): only a hit that landed starts it. The safety of a
+ * Rise again (revive_safety_s) and of the closed rewards (overlay_safety_s) is no post-hit grace and frees
+ * him of no body.
+ */
+export function phasing(state: State): boolean {
+  return state.clock.tick < ownOf(state).graceUntil;
 }
 
 /** The setting that holds the damage of a class in land 1, level 1 (BALANCE.md l.83 to l.86). */
@@ -221,6 +367,8 @@ function land(state: State, ctx: Ctx, hit: RiderHit, kind: HitKind): RiderHitRes
   // Death is decided by the hit (ruling O11). Health is kept fractional and never shown under zero.
   rider.hp = Math.max(0, rider.hp - taken);
   rider.safetyUntil = tick + ctx.ticks(ctx.data.number('safety_after_hit_s'));
+  // The post-hit grace of his motion runs as long as the safety this hit started (BALANCE-feel.md l.251).
+  ownOf(state).graceUntil = rider.safetyUntil;
   if (hit.contact) rider.contactUntil = tick + ctx.ticks(ctx.data.number('contact_damage_interval_s'));
   count.landed += 1;
   state.stats.hitsTaken += 1;
@@ -291,7 +439,9 @@ export const rider: RiderModule = {
     // The single purchase Revive gives revive_charges; a new save owns none (exact-rules G1; LR21).
     r.reviveLeft = state.meta.start.purchases.revive ? ctx.data.number('revive_charges') : 0;
     const zero = (): KindCount => ({ met: 0, turned: 0, waived: 0, landed: 0 });
-    const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() } };
+    const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, graceUntil: 0, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() },
+      cam: { zoom: ZOOM_NONE, on: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onFrom: 0, onTo: 0, easeAt: 0, ax: 0, ay: 0, slipX: 0, slipY: 0, locked: false },
+    };
     r.own = own as unknown as State['rider']['own'];
     state.view.x = r.pos.x;
     state.view.y = r.pos.y;
@@ -327,7 +477,8 @@ export const rider: RiderModule = {
     const speed = fullUnits > 0 ? state.build.derived.mountSpeed * (own.speedUnits / fullUnits) : 0;
     r.vel.x = own.dirX * speed;
     r.vel.y = own.dirY * speed;
-    if (speed > 0 && state.enemies.length > 0) throughBodies(state, ctx);
+    // In the post-hit grace no enemy body slows or turns him (BALANCE-feel.md l.251).
+    if (speed > 0 && state.enemies.length > 0 && !phasing(state)) throughBodies(state, ctx);
     r.prev.x = r.pos.x;
     r.prev.y = r.pos.y;
     const dt = stepSeconds();
@@ -339,10 +490,10 @@ export const rider: RiderModule = {
     const flip = ctx.data.number('facing_flip_deadzone');
     if (tx > flip) r.facing = 1;
     else if (tx < -flip) r.facing = -1;
-    // PICK (game-plan/BALANCE-feel.md l.398 to l.404): the logical camera rectangle of the rules is centred
-    // on the rider. The lead, the shake and the ring's follow weight are the drawing's.
-    state.view.x = r.pos.x;
-    state.view.y = r.pos.y;
+    // PICK (game-plan/BALANCE-feel.md l.398 to l.404): in the field the logical camera rectangle of the rules
+    // is centred on the rider. The lead and the shake are the drawing's. In a ring fight the rules hold the
+    // rectangle really shown (work/CAMERA.md).
+    camera(state, ctx);
   },
 
   /** Step 10: every live hazard and every body with `contact`, in id order, through `hurt`. */

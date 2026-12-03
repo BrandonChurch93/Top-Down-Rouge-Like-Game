@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import type { Ctx, DataId, Derived, Enemy, EnemiesModule, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
+import type { Ctx, DataId, Derived, Enemy, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
 
 // ---------------------------------------------------------------------------------------------------
 // Units (no number of the game)
@@ -196,9 +196,13 @@ export function nearest(list: Enemy[], from: Vec, reach: number, skip: readonly 
   return nearestFirst(list.filter((e) => !skip.includes(e.id)), from, reach)[0];
 }
 
-/** How many foe centres a body counts as for the densest-group search (boss_crowd_count for a boss). */
+/**
+ * How many foe centres a body counts as for the densest-group search: boss_crowd_count for a boss
+ * (ENEMIES-bosses.md l.176), and for a giant as a boss (l.601, "They run every boss rule of section 1"; the
+ * lead's ruling of Dec 2, 2026, 8:19 PM MT).
+ */
 function crowdCount(e: Enemy): number {
-  return e.form === 'boss' ? num('boss_crowd_count') : 1;
+  return hardBody(e) ? num('boss_crowd_count') : 1;
 }
 
 /**
@@ -350,20 +354,32 @@ export function takeKills(): Kill[] {
 }
 
 /**
- * D14, the ONE count of a boss's kill effects (the contract's revision 1, line 13; ENEMIES-bosses.md l.175):
- * the whole steps of boss_kill_proc_every_share of its full health a boss has lost at a health `hp`. Every
- * kill effect of this module counts a boss by these steps and by nothing else; the boss keeps no count.
+ * D14, the ONE count of a boss's kill effects (the contract's revision 1, line 13; ENEMIES-bosses.md l.175,
+ * and l.601 for a giant): the whole steps of boss_kill_proc_every_share of its full health a boss or a giant
+ * has lost at a health `hp`. Every kill effect of this module counts them by these steps and by nothing
+ * else; the boss module keeps no count.
  */
 export function bossSteps(e: Enemy, hp: number = e.hp): number {
   return Math.floor((e.maxHp - Math.max(hp, 0)) / e.maxHp / num('boss_kill_proc_every_share'));
 }
 
 /**
+ * True for a body whose kill effects go by health steps: a boss, and a giant as a boss (ENEMIES-bosses.md
+ * l.601, "They run every boss rule of section 1", and l.175 stands in section 1; the lead's ruling of Dec 2,
+ * 2026, 8:05 PM MT): a body the boss module owns whose form is 'boss' or 'giant'. A body, or its record in
+ * state.departed.
+ */
+export function stepped(e: Pick<Enemy, 'form' | 'owner'>): boolean {
+  return e.owner === 'boss' && (e.form === 'boss' || e.form === 'giant');
+}
+
+/**
  * The kill effects a loss of health sets off, read after the damage: one for a body it killed; for a boss
- * one for each step its health went past since `before` (its death is the last of those steps, not one more).
+ * or a giant (stepped) one for each step its health went past since `before` (its death is the last of
+ * those steps, not one more).
  */
 export function killEffects(e: Enemy, before: number, killed: boolean): number {
-  if (e.form !== 'boss') return killed ? 1 : 0;
+  if (!stepped(e)) return killed ? 1 : 0;
   return bossSteps(e) - bossSteps(e, before);
 }
 
@@ -645,9 +661,6 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
   s.rootUntil = Math.max(s.rootUntil ?? 0, until);
 }
 
-/** The contract's enemies.pushShare: the share of a push a body takes on this tick, for its class and its pose. */
-type PushShare = (state: State, ctx: Ctx, enemy: Enemy) => number;
-
 /**
  * Push a body away from a point (a pull: a negative distance). The recipient table of BLD l.67: full on an
  * ordinary body, elite_push_root_share on a Heavy regular and an elite, none on a giant or a boss; never
@@ -661,10 +674,8 @@ type PushShare = (state: State, ctx: Ctx, enemy: Enemy) => number;
  */
 export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
   if (!alive(e) || hardBody(e) || distance === 0) return;
-  // The call is the contract's (the lead's ruling of Dec 2, 2026, 8:01 PM MT); read through a type of this
-  // module's own so that it stands with the contract's line and before it.
-  const enemies: EnemiesModule & { pushShare?: PushShare } = f.ctx.modules.enemies;
-  const share = enemies.pushShare?.(f.state, f.ctx, e) ?? (isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
+  // The call is the contract's (EnemiesModule.pushShare; the lead's ruling of Dec 2, 2026, 8:01 PM MT).
+  const share = f.ctx.modules.enemies.pushShare?.(f.state, f.ctx, e) ?? (isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
   if (share <= 0) return;
   const cap = num('control_push_cap_L');
   const d = Math.max(-cap, Math.min(cap, distance * share));

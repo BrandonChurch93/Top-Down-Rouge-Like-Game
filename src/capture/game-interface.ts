@@ -16,6 +16,7 @@
 //   window.showcase.openScreen(id, moment?)      a screen by its id in the composed lists, at a moment of it
 //   window.showcase.screen(), controls(), layout()
 //   window.showcase.stateHash()                  the hash of the rules' state; null outside a run
+//   window.showcase.gameState()                  the rules' state itself (Game.state()), for a rider that reads it; null outside a run
 //   window.showcase.run()                        where the run stands (step, ticks, phase, overlay, end, hash)
 //   window.showcase.gameReplay()                 the run on hand as a replay file
 //   window.showcase.soundCounts()                how often each sound event fired
@@ -137,6 +138,8 @@ export interface GameCalls {
   controls(): readonly ControlBox[];
   layout(): LayoutNow;
   stateHash(): string | null;
+  /** The state of the rules, as the Game gives it: read, never written. Null outside a run. */
+  gameState(): State | null;
   run(): RunNow | null;
   gameReplay(): ReplayFile | null;
   soundCounts(): Record<string, number>;
@@ -384,6 +387,7 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
     controls: () => game.controls(),
     layout: () => game.layout(),
     stateHash: () => game.stateHash(),
+    gameState: () => game.state(),
     run,
     gameReplay: () => game.replay(),
     soundCounts: () => ({ ...game.soundCounts() }),

@@ -10,6 +10,10 @@ import type { CapRowName, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
+import { FLAG, blankItem, hazardLook, pickupSize } from '../kinds';
+import type { DrawItem } from '../kinds';
+import { LINE_SHARE, RATIO } from '../standin-style';
+import { rowOf } from '../table';
 import { capScene, demoScene } from './demo-state';
 import { rideUntil } from './ride';
 
@@ -66,7 +70,7 @@ function startRun(row: string, seed: number): { view: { w: number; h: number } }
  * Ride the run on to a stop: `seconds` of the rules' world clock, or the first boss's ring locked,
  * `seconds` more of the fight, and then the first tick with a hit shape of the boss on the ground. The scene is ticked with every step's events, as the app ticks it.
  */
-function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers', seconds: number): Record<string, number | string | boolean> {
+function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers' | 'eventRing' | 'ambush' | 'bossWarning', seconds: number): Record<string, number | string | boolean> {
   if (!run) throw new Error('No run is started: call sceneDev.startRun first');
   const sim = run;
   const hz = settingNumber('sim_step_hz');
@@ -74,8 +78,21 @@ function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers', seconds: number): 
   const most = 2 * hz * firstLevelLengthS();
   let lockedAt = -1;
   let helpersAt = -1;
+  let warnedAt = -1;
   const until = (state: State): boolean => {
+    if (stop === 'bossWarning') {
+      // The boss's warning (the ring not yet locked), `seconds` after its first tick.
+      if (warnedAt < 0 && state.boss?.stage === 'warning') warnedAt = state.clock.tick;
+      return warnedAt >= 0 && state.clock.tick >= warnedAt + seconds * hz;
+    }
     if (stop === 'clock') return state.clock.tick >= seconds * hz;
+    if (stop === 'eventRing' || stop === 'ambush') {
+      // The ground mark of an event of the director (a hazard that deals nothing, own.event its word), in its
+      // tell, `seconds` before it ends. The dev page reads the director's word for the event.
+      const word = stop === 'eventRing' ? 'ring' : 'ambush';
+      const mark = state.hazards.find((h) => h.raw === 0 && h.phase === 'tell' && h.own['event'] === word);
+      return mark !== undefined && state.clock.tick >= mark.liveAt - seconds * hz;
+    }
     if (stop === 'rally') {
       // The boss's call (the Giant's Warcry Rally): its tell on the ground, `seconds` before it strikes, when
       // the entry marks stand on the ring wall. The dev page reads the boss module's word for its attack.
@@ -96,7 +113,8 @@ function rideTo(stop: 'clock' | 'ring' | 'rally' | 'helpers', seconds: number): 
   const st = sim.state;
   return {
     end: out.end, steps: out.steps, tick: st.clock.tick, clockS: st.clock.tick / hz, enemies: st.enemies.length, hazards: st.hazards.length,
-    warnings: st.hazards.filter((h) => h.raw === 0).length, bossHazards: st.hazards.filter((h) => h.owner === 'boss').length, gems: st.field.gems.length, helpers: st.enemies.filter((e) => e.form === 'helper' && !e.gone).length, hp: st.rider.hp, boss: st.boss ? st.boss.stage : 'none',
+    warnings: st.hazards.filter((h) => h.raw === 0).length, bossHazards: st.hazards.filter((h) => h.owner === 'boss').length, gems: st.field.gems.length, helpers: st.enemies.filter((e) => e.form === 'helper' && !e.gone).length,
+    helperRadius: st.enemies.find((e) => e.form === 'helper' && !e.gone)?.radius ?? 0, helperBody: st.enemies.find((e) => e.form === 'helper' && !e.gone)?.body ?? '', hp: st.rider.hp, boss: st.boss ? st.boss.stage : 'none',
     ringLocked: Boolean(st.boss?.ring?.locked), overlay: st.run.overlay ? st.run.overlay.kind : 'none', runEnd: st.run.end ? st.run.end.route : 'none',
   };
 }
@@ -109,8 +127,68 @@ function firstLevelLengthS(): number {
   return run.data.level(run.state.meta.start.level).lengthS;
 }
 
+/** The view the rules gave, before the dev page's zoom. */
+let baseView: { w: number; h: number } | null = null;
+
+/**
+ * The dev page's stand-in for the camera of a ring (work/CAMERA.md: the rules will hold the rectangle really
+ * shown in state.view): the shown state's view made `factor` times its own size, about its middle. The scene
+ * draws state.view, so nothing of the scene is told. Returns the pixels of one L.
+ */
+function zoom(factor: number): { viewW: number; viewH: number; pxPerL: number } {
+  const st = need();
+  if (!(factor > 0)) throw new Error(`A zoom is above 0, got ${factor}`);
+  if (!baseView || shown !== zoomed) { baseView = { w: st.view.w, h: st.view.h }; zoomed = shown; }
+  st.view.w = baseView.w * factor;
+  st.view.h = baseView.h * factor;
+  return { viewW: st.view.w, viewH: st.view.h, pxPerL: Math.max(width / st.view.w, height / st.view.h) };
+}
+let zoomed: State | null = null;
+
+/**
+ * What the floors of the screen come to at the picture last shown: the width of a mark's line and the height
+ * and stroke of a digit, in pixels and in points, for marks of the sizes given (in L). The same rows of the
+ * table the scene draws with, laid for one point of the screen as the view last gave it.
+ */
+function floors(pxPerPt: number, radii: number[]): Record<string, number>[] {
+  const view = scene as LevelView;
+  const point = view.pointL();
+  const pxPerL = pxPerPt / point;
+  const out: Record<string, number>[] = [];
+  const lay = (it: DrawItem): { shape: string; sx: number; sy: number; p0: number; alpha: number }[] => {
+    const parts: { shape: string; sx: number; sy: number; p0: number; alpha: number }[] = [];
+    rowOf(it.kind).parts(it, { add: (shape, _x, _y, sx, sy, _rot, _colour, alpha, p0 = 0) => { parts.push({ shape, sx, sy, p0, alpha }); }, pointL: point });
+    return parts;
+  };
+  const line = (p: { shape: string; sx: number; p0: number }): number => p.sx * (p.shape === 'annulus' ? 1 - p.p0 : LINE_SHARE[p.shape as keyof typeof LINE_SHARE]);
+  for (const r of radii) {
+    const hit = lay({ ...blankItem(), kind: 'hazard', look: hazardLook('circle', 'Hit'), form: 'tell', t: 0.5, size: r }).find((p) => p.sx === r && p.shape !== 'disc' && p.shape !== 'discBig')!;
+    const warn = lay({ ...blankItem(), kind: 'warning', look: 'circle', form: 'tell', t: 0.5, size: r }).find((p) => p.sx === r && p.shape !== 'disc' && p.shape !== 'discBig')!;
+    const wall = lay({ ...blankItem(), kind: 'arena', form: 'fight', flags: FLAG.set, size: r }).find((p) => p.sx === r)!;
+    const band = lay({ ...blankItem(), kind: 'arena', form: 'warning', size: r })[0]!;
+    out.push({
+      radiusL: r, pxPerL,
+      hitLinePx: line(hit) * pxPerL, hitLinePt: line(hit) / point,
+      warningLinePx: line(warn) * pxPerL, warningLinePt: line(warn) / point,
+      wallLinePx: line(wall) * pxPerL, wallLinePt: line(wall) / point,
+      bandPx: band.sx * (1 - band.p0) * pxPerL, bandPt: (band.sx * (1 - band.p0)) / point, bandAlpha: band.alpha,
+    });
+  }
+  for (const flags of [0, FLAG.crit]) {
+    const digit = lay({ ...blankItem(), kind: 'number', value: 8, size: pickupSize(), flags })[0]!;
+    out.push({ crit: flags ? 1 : 0, pxPerL, digitPx: digit.sy * pxPerL, digitPt: digit.sy / point, strokePx: digit.sy * RATIO.digitStroke * pxPerL, strokePt: (digit.sy * RATIO.digitStroke) / point });
+  }
+  return out;
+}
+
 const sceneDev = {
   width, height,
+  zoom,
+  floors,
+  /** The pixels of one point of the screen, told to the scene (the contract has no word for it yet). */
+  pointScale(pxPerPt: number): void {
+    (scene as LevelView).setPointScale(pxPerPt);
+  },
   load,
   startRun,
   rideTo,
