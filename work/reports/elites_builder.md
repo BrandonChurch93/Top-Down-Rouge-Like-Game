@@ -2,6 +2,92 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 9, the last three veteran trims: all sixteen (Dec 3, 2026, 8:36 AM MT), branch agent/elites, code rev 21d340c9
+
+Holds ELITES 8 whole. Three code commits on top of e2ff9da1: 1629de4d (Cinder Burst), c65ab28a (Flank Bile
+Spill), 21d340c9 (Ashen Finality); the ELITES 8 report commit 4481ff9f sits above them and this report's
+commit follows, and neither changes code. Main is not merged anew;
+`src/data/MANIFEST.json` is not moved. With these every one of the sixteen "Changes" lines that names a
+veteran trim is played (ENEMIES-elites.md l.24).
+
+### 1. The three trims
+
+| Elite, card | Trim (plan line) | Form | Read from the trim's numbers |
+|---|---|---|---|
+| Brimstone Warlock, Tri-Orb Barrage | Cinder Burst (l.411) | a ring where the third orb ends | trimRadius_L, trimTell_s, trimStrike_s, the trim's class |
+| Bile-Belly Troll, Belly Belch | Flank Bile Spill (l.192) | pools on the two flanks | trimPools, trimRing_L, trimFlank_deg, poolDiameter_L, poolTell_s, poolLive_s, poolSiteRest_s, the trim's class |
+| Dread Champion, X-Cleave Finish | Ashen Finality (l.390) | a ring where he is killed | finalityRadius_L, finalityTell_s, finalityStrike_s, the trim's class |
+
+- Cinder Burst. A mark may now follow a shot of its cast to its end (`Mark.ends`, cards.ts): it is laid
+  where that shot's middle ended and when: at the card's length when its time is out, or at the wall that
+  ended it short, on that tick (`Lock.far`, written by the shot's own end in play.ts `tick`). The third orb
+  is group 1 on a veteran's card so the ring can name it; orbs 1 and 2 are unchanged. The Warlock's place is
+  held until the ring has pulsed (the mark waits in `bag.later`, which `canHurt` reads). A Warlock who dies
+  while the third orb flies bursts nothing (his marks to come go with him, as every card's).
+- Flank Bile Spill. `Card.spill` (cards.ts `Spill`): the pools are laid by the same `layPools` of play.ts as
+  the Stampede's wake, under the one cap: `Pool.of` is the name the cap counts under ("across all Troll
+  moves", l.177), the Stampede's for both. The cap's numbers are read from the Stampede's card by name
+  (poolCap, poolCapLater, poolCapLaterFromLevel): the trim names `TrollBilePoolCap` and no number. A site that
+  the field says is not free, that a thing of the land covers, or that still rests holds none; the other
+  flank still holds its pool. The place is held while the pools are warned (l.174).
+- Ashen Finality. `Hand.died` of the frame (a kill, never a removal: a withdrawal leaves none). `Card.death`
+  (cards.ts `Death`). The ring is a hazard that stays after its body (`own.stays`), `once`, of the trim's
+  class; the module turns its phases by the clock.
+
+PICKS new (4, each with its plan line and undo): cards.ts l.411 (an Orb 3 that landed on the rider bursts
+nothing: the line names two ends, the wall and the range); cards.ts l.192 (the left flank is attempted
+first); play.ts l.192 (the pools are attempted on the strike's first tick, on the flanks of the bearing to
+the rider on that tick); play.ts l.390 (the ring sends no beat, as the Troll's pool). PICK count by
+`rg -c PICK`: play.ts 28, cards.ts 24, reads.ts 1 (53; ELITES 8 had 49).
+
+WAITS written on the cards: the Cinder Burst's and the spilt pool's way out (after T30 LANDED, with B's
+`wayOut`); the Finality's own warning place once its body is gone, its way out and its skip on an arena clear
+(the module's count holds a body's place and none of a thing with no body; D is told); the Finality's ring
+clipped at walls.
+
+### 2. The tests (tests/sim/enemies/elites/trims-marks.test.ts, 14 more: 33 in the file)
+
+- Cinder Burst (5): it reads; a veteran's third orb flies its length and a ring is warned where its middle
+  ended, with the trim's tell, time and class, inside hurts and clear of the rim is safe, one place held until
+  the pulse, his Recovery the card's; a wall on the third orb's line: the ring is where the disk met the wall,
+  before the orb's own time is out; an orb that lands on the rider (the rider's own module takes the hit)
+  bursts nothing and the place is given back; below the level, three orbs and no ring.
+- Flank Bile Spill (6): it reads; a pool on each flank of the rider's bearing on the ring's edge on the
+  strike's first tick, warned then live, safe beside, the place given back as the pools go live; the flanks
+  are those of the bearing as the strike begins, not as the tell began; a Troll's pool elsewhere counts under
+  the one cap (one fewer, the left first); a flank that is not free holds none and the other holds its pool;
+  below the level, the ring alone.
+- Ashen Finality (3): it reads; a veteran who is killed leaves the ring where he fell, warned for its tell,
+  one pulse, and it outlives his leaving; a withdrawal leaves none, nor does a plain Dread Champion.
+
+Rule-offs (each rule taken off in turn, the file run, the rule put back; scripts not committed), 32 rules:
+- Cinder Burst, nine, each red: no burst on a landed orb 1 failed; wall end place 1; wall end time 1; radius
+  2; tell 3; live 2; class 2; lay time 2; end at length 1.
+- Flank Bile Spill, fourteen, thirteen red: no spill 4; locked bearing 1; no cap 5; cap of its own name 1;
+  site check 4; ring 1; flank angle 4; right first 3; pool size 2; pool tell 2; pool live 2; class 2; plain
+  spills 2. NOT red: the cast's own count (`most`, trimPools): the line names two flanks and the data's
+  trimPools is 2, so no ride can lay more than the count; the reads test holds the number.
+- Ashen Finality, nine, each red: no ring 1; radius 2; tell 2; live 2; class 2; plain 2; not once 1; goes
+  with the body 1; where he fell 1 (my first rule-off of this one was a bad one: the place I swapped in was
+  equal to the bed's own; run again with his two coordinates swapped, red).
+
+### 3. MEASURED on the tree at 21d340c9 (this machine; the report commits above change no code)
+
+- `npm test`: exit 0; 533 files passed, 0 failed; 8,209 tests passed, 0 failed, 45 skipped, 21 todo (924 s).
+- `npx tsc --noEmit`: 0 errors.
+- `npm run build`: exit 0.
+- Quick list (tests/sim/enemies, the two root tests, tests/sim/boss/elites-t0.test.ts): 60 files, 809 passed.
+
+### 4. NOT DONE
+
+- The lead's ruling of 8:22 AM MT (each live capsule carries its card's own footprint): built and green on
+  the quick list at 1876212e, not in this rev, because it needs a whole run of its own; it is ELITES 10.
+- The way-out asks (l.108, l.177, l.218, l.309 and every trim's "safe route"), D's l.646 (`inLesson`), the
+  sound key of Obsidian Lance-Charge: after T30 LANDED and a merge of main.
+- The Chime-Staff as a part (D's ENEMIES 7 c12899f4): when D's rev is on main.
+- Briar Snag / Root Glyph slow, Sand Ridge as a solid, the Fae Glamour copy: as listed in ELITES 4, section 7.
+
+
 ## ELITES 8, BUILD-28 point 2 (the shots), the boltLine mark, seven more veteran trims (Dec 3, 2026, 8:20 AM MT), branch agent/elites, code rev e2ff9da1
 
 Holds ELITES 7 whole. Two code commits on top of it: 4f4d3925 (seven veteran trims) and e2ff9da1 (the
