@@ -1,0 +1,125 @@
+// src/sound/ends.json is made, never mended by hand: this test makes it again from the pairing and the loops of
+// the sound list, and holds the file to it. To write the file: SOUND_ENDS_WRITE=1 npx vitest run tests/sound/ends.test.ts
+import { readFileSync, writeFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { ANY, CUE_IDS, LOOP_CUES, SoundCounter, TRIGGERS, endSourcesOf, ends, endsOf, isLoop, linesFrom, movesOf, pairing, sourcesOf, unsent } from '../../src/sound/index';
+import type { Signal } from '../../src/sound/index';
+import type { SimEvent } from '../../src/sim/index';
+import { ENDS_FILE, endsText, makeEnds } from './gen/ends-gen';
+import { ROOT } from './gen/pairing-gen';
+import { start } from './ride';
+
+const made = makeEnds();
+const file = join(ROOT, ENDS_FILE);
+const AT = { x: 0, y: 0 };
+const TICK = 0;
+
+describe('what ends each loop of the sound list', () => {
+  it('is the file the maker makes', () => {
+    const text = endsText(made);
+    if (process.env['SOUND_ENDS_WRITE']) writeFileSync(file, text);
+    expect(readFileSync(file, 'utf8')).toBe(text);
+  });
+
+  it('gives every loop of the data an end, and an end to no cue played once', () => {
+    expect(Object.keys(ends)).toEqual(LOOP_CUES);
+    expect(LOOP_CUES).toEqual(CUE_IDS.filter(isLoop));
+    for (const cue of LOOP_CUES) expect(ends[cue]!.length, cue).toBeGreaterThan(0);
+  });
+
+  it('names only triggers of the list', () => {
+    for (const cue of LOOP_CUES) for (const line of ends[cue]!) expect(Object.keys(TRIGGERS), cue).toContain(line.trigger);
+  });
+
+  it('a loop the rules of today can start, the rules of today can end; a loop of the screens, the screens; of the scene, the scene', () => {
+    for (const cue of LOOP_CUES) {
+      for (const source of ['rules', 'app', 'scene'] as const) {
+        if (sourcesOf(cue).includes(source)) expect(endSourcesOf(cue), `${cue}, started by ${source}`).toContain(source);
+      }
+    }
+    console.log(`loops: ${LOOP_CUES.length}; with an end of today's events: ${LOOP_CUES.filter((cue) => endSourcesOf(cue).includes('rules')).length}; `
+      + `with an end that waits on CONTRACT 3: ${LOOP_CUES.filter((cue) => endSourcesOf(cue).includes('contract3')).length}; `
+      + `ended by the screens: ${LOOP_CUES.filter((cue) => endSourcesOf(cue).includes('app')).length}; by the scene: ${LOOP_CUES.filter((cue) => endSourcesOf(cue).includes('scene')).length}`);
+  });
+
+  it('every start of every loop, then every end of it: the loop sounds, then it does not', () => {
+    for (const cue of LOOP_CUES) {
+      for (const from of pairing[cue]!) {
+        for (const to of ends[cue]!) {
+          const counter = new SoundCounter(start);
+          counter.signal(from);
+          expect(counter.loops(), `${cue} by ${from.trigger} ${from.key}`).toContain(cue);
+          const moves = movesOf([to]);
+          // A line with `*` that names the loop's own start too ends it only when the start is not in the same moment.
+          if (moves.fire.includes(cue)) continue;
+          counter.signalMoves(to);
+          expect(counter.loops(), `${cue} ended by ${to.trigger} ${to.key}`).not.toContain(cue);
+          expect(counter.ended()[cue]).toBe(1);
+        }
+      }
+    }
+  });
+
+  it('the lines the app and the scene must send name every cue only they fire, and a test of theirs can hold their code to the list', () => {
+    for (const source of ['app', 'scene'] as const) {
+      const lines = linesFrom(source);
+      const only = CUE_IDS.filter((cue) => sourcesOf(cue).every((of) => of === source));
+      const fired = new Set(lines.flatMap((line) => line.fires));
+      expect(only.filter((cue) => !fired.has(cue)), source).toEqual([]);
+      expect(unsent(source, [])).toEqual(lines);
+      // Sent with a word of the test's own where the line says `*`.
+      const sent: Signal[] = lines.map((line) => ({ trigger: line.trigger, key: line.key.split('|').map((part) => (part === ANY ? 'any word' : part)).join('|') }));
+      expect(unsent(source, sent)).toEqual([]);
+      expect(unsent(source, sent.slice(1))).toEqual([lines[0]]);
+      console.log(`lines of ${source}: ${lines.length}; cues only ${source} fires: ${only.length}; cues they fire in all: ${fired.size}; loops they end: ${new Set(lines.flatMap((line) => line.ends)).size}`);
+    }
+  });
+
+  it('a moment that both ends and starts a loop leaves it sounding: a bed from one screen of its own to the other', () => {
+    const bed = LOOP_CUES.find((cue) => pairing[cue]!.filter((line) => line.trigger === 'app.screen').length > 1 && ends[cue]!.some((line) => line.trigger === 'app.screen' && line.key === ANY))!;
+    const [first, second] = pairing[bed]!.filter((line) => line.trigger === 'app.screen') as [Signal, Signal];
+    const counter = new SoundCounter(start);
+    counter.signal(first);
+    // The ends of a move name every loop the move would end, sounding or not; the bed is not among them.
+    const moves = counter.signalMoves(second);
+    expect(moves.fire).toContain(bed);
+    expect(moves.end).not.toContain(bed);
+    expect(counter.ended()).toEqual({});
+    expect(counter.loops()).toContain(bed);
+    const away: Signal = { trigger: 'app.screen', key: 'a screen that is not its own' };
+    expect(counter.signalMoves(away).end).toContain(bed);
+    expect(counter.loops()).not.toContain(bed);
+  });
+
+  it('the horde ends with the last regular, by a kill or a removal, and not before', () => {
+    const horde = pairing[LOOP_CUES.find((cue) => pairing[cue]!.some((line) => line.trigger === 'enemySpawned.form'))!]!;
+    const form = horde.find((line) => line.trigger === 'enemySpawned.form')!.key as 'regular';
+    const cue = endsOf({ trigger: 'lastGone.form', key: form })[0]!;
+    const counter = new SoundCounter(start);
+    const bodies = ['one body', 'another body', 'one body'];
+    bodies.forEach((body, id) => counter.event({ type: 'enemySpawned', id, body, form, pos: AT, tick: TICK }));
+    const gone = (id: number, credit: boolean): SimEvent => ({ type: 'enemyKilled', id, body: bodies[id]!, form, weapon: null, credit, pos: AT, tick: TICK });
+    expect(counter.eventMoves(gone(0, true)).end).toEqual([]);
+    // A kill of a body the sound never saw spawn, or of one gone already, takes none from the count.
+    expect(counter.eventMoves(gone(0, true)).end).toEqual([]);
+    expect(counter.eventMoves(gone(1, false)).end).toEqual([]);
+    expect(counter.loops()).toContain(cue);
+    expect(counter.eventMoves(gone(2, false)).end).toEqual([cue]);
+    expect(counter.loops()).not.toContain(cue);
+    expect(counter.counts()[cue]).toBe(bodies.length);
+    expect(counter.ended()[cue]).toBe(1);
+  });
+
+  it('a carried weapon\'s loop runs on through its evolution, and ends when the weapon is fused away', () => {
+    const cue = LOOP_CUES.find((loop) => pairing[loop]!.filter((line) => line.trigger === 'weaponCarried').length > 1)!;
+    const [base, evolved] = pairing[cue]!.filter((line) => line.trigger === 'weaponCarried').map((line) => line.key) as [string, string];
+    const counter = new SoundCounter({ ...start, loadout: { ...start.loadout, starter: base } });
+    counter.begin();
+    expect(counter.loops()).toContain(cue);
+    expect(counter.eventMoves({ type: 'evolved', item: base, into: evolved, tick: TICK }).end).not.toContain(cue);
+    expect(counter.loops()).toContain(cue);
+    expect(counter.eventMoves({ type: 'fused', parents: [evolved, 'another weapon'], into: 'a fusion with no loop', tick: TICK }).end).toContain(cue);
+    expect(counter.loops()).not.toContain(cue);
+  });
+});

@@ -2,7 +2,7 @@
 // and reads the state's hash; the run records itself as a replay file that plays back to the same hash.
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
-import { everyCue } from '../../src/sound/cues';
+import { CUES_OF_TODAY } from '../../src/sound/pairing';
 import { soundCues } from '../../src/data/index';
 import { STEER_GRID, buildModules, checkReplay, firstRideStart, hashState, stepHz } from '../../src/sim/index';
 import { referenceWindow, referenceSize } from '../../src/ui/window-rule';
@@ -87,7 +87,7 @@ describe('the core of the app on the stubs', () => {
 
   it('counts only sound events the plan\'s sound list holds', () => {
     const ids = new Set(Object.keys(soundCues));
-    for (const id of everyCue()) expect(ids.has(id), id).toBe(true);
+    for (const id of CUES_OF_TODAY) expect(ids.has(id), id).toBe(true);
     const core = make();
     core.startRun(firstRideStart(), SEED, 'computer');
     const counts = core.soundCounts();
