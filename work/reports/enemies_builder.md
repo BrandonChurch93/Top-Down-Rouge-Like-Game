@@ -1,5 +1,67 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 10:05 AM MT. ENEMIES 13: the four calls L2 asked for, and the cast's place within one tick
+
+L2's needs of 9:34, 9:52 and 9:58 AM MT (Fae Glamour, Geometric Formation), and the lead's word of 9:51 AM MT
+("the one green rule-off gets its test in 13"). On ENEMIES 12 a98e4608. MANIFEST not moved.
+
+**What it holds**
+
+- src/sim/enemies/frame.ts, four more calls a rule may take (each optional; no rule of the list has one
+  yet, so nothing of the game changes with this rev alone):
+  - `aim?(state, ctx, host, e, heading, plain): Vec | null`: a card's aim, asked only when the card would
+    otherwise begin and before its lane, its place and its way out. Null = no start on this tick. Placed
+    in skirmisher.ts (the answer is the one aim of the way out's shapes, of the lock and of the shot) and
+    in charger.ts for the first leg (the passable lane, the lanes of the others, the laid lane and the
+    lock are all on it); a return leg is never asked.
+  - `step?(state, ctx, host, e): boolean`: true while a step of the rule carries the body. Placed in
+    index.ts for a body of the module's own cards and, once for every hand, in `thinkHand`: the body's own
+    think is not run, it gives no touch (l.595), and the place it holds is kept, a freeze or a stun between
+    included (the rule is not asked through one). On the first false the body thinks as ever with the
+    place still its own; a card that begins keeps it, else the module gives it back on that tick.
+  - `start?(state, ctx, host, e, ready): boolean`: asked once the card is ready (cooldown, cap, grace, on
+    screen, not held back) and BEFORE the feet's own range and aim are tested (l.593). `ready()` reads the
+    card's "When" at `e.pos` as it stands at the call and gives the shapes it would lay, or null. Placed in
+    index.ts (the module's own cards), skirmisher.ts, splitter.ts. True with the place taken by the rule
+    (Host.place) = a step began: nothing more of the body on this tick, no touch. True with no place = the
+    rule waits for one: no card on this tick, the body moves and touches as ever. False = as ever.
+  - `march?(state, ctx, host, e): boolean`: a body of the module's own think between its cards, after the
+    step: true and no card, no pursuit; the touch stands.
+- Host: `aim?` and `ruleStart?` ('none' | 'wait' | 'step'), lent only while a rule of the list has the call.
+- src/sim/enemies/rules.ts: `rulesAim` (each rule with the answer of the one before; null ends it),
+  `rulesStep`, `rulesStart`, `rulesMarch`, `anyRuleAims`, `anyRuleStarts`.
+- tests/sim/enemies/land-calls.test.ts: 26 tests, in the real module but for one of the Charger's lane
+  (the hand's bed, where a solid can be set). Its last test is the one the lead asked for: a rule that lays
+  its effect when a card ends, more ready bodies than places, on no tick more places in use than the land has.
+
+**MEASURED** (on this tree)
+
+- `npx tsc --noEmit`: exit 0.
+- Focused set: 79 files, 1,150 passed, 0 failed, 0 skipped.
+- Rule-offs (/tmp/mut16.py, each a one-line change of the source, then land-calls.test.ts): 59 red of 59
+  (53 in the whole pass, 6 after the tests they asked for were added; `cast takes no place`, green in
+  ENEMIES 12, is red now). One more was taken off the list as no change of the game: a hold that keeps
+  the place of ANY body that once stepped (a body between cards holds a place by a step alone).
+- M9 line unchanged: with a ground mark 24, without 8, 32 cards played, 0 not built.
+- Riding set (tests/sim/integration, tests/sim/loop, tests/bots, tests/sim/field/loop.test.ts,
+  tests/app/elite-cue.test.ts, tests/scenes/level/seam-bodies.test.ts, tests/world/bodies/clip.test.ts,
+  tests/sim/boss/warlord-la2.test.ts, tests/sound), ended 10:07 AM MT: 42 files, 580 passed, 0 failed, 29 skipped.
+- Of ENEMIES 12 a98e4608: its riding set was begun on its tree at 9:45 AM MT and came to 42 files, 580
+  passed, 29 skipped; I began the edits of ENEMIES 13 at 9:49 AM MT while it ran, so that count is not a
+  clean measure of a98e4608. The one above is of this tree, which holds all of ENEMIES 12.
+
+**PICKS**: none new (94 lines in 18 files).
+
+**NOT RUN**: whole `npm test`, `npm run build` (the trial's).
+
+**NOT DONE**
+
+- The second hand (elites/, D2's) does not ask `Host.ruleStart` or `Host.aim`: a carrier it plays gets the
+  `step` gate from the module, and no start of a rule before its own card.
+- "The reservation prevents a new same-kind tell until this attempt cancels" (l.593): the step holds a
+  place of the land's count; the behaviour's own cap does not count a stepping body (it is between cards).
+- Lingering Bile's two other carriers (LA3): next.
+
 ## Dec 3, 2026, 9:45 AM MT. ENEMIES 12: the frame for the land rules in files of their own
 
 The lead's words of 9:21, 9:22, 9:26 and 9:30 AM MT: the rules of lands 4 and 5 are L1's (/root/lords_builder:
