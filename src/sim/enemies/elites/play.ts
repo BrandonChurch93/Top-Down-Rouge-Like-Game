@@ -139,8 +139,11 @@ function lockOn(state: State, e: Enemy): Lock {
   };
 }
 
-/** The roles no rally links (ENEMIES-elites.md l.42 "Banners, Sappers, Plunderers, Fliers, Burrowers"): the plan's role words. */
-const NO_RALLY: readonly string[] = ['War Banner', 'Sapper', 'Plunderer', 'Flier', 'Burrower'];
+/** The roles no rally links (ENEMIES-elites.md l.42 "Banners, Sappers, Plunderers, Fliers"): the plan's role words. */
+const NO_RALLY: readonly string[] = ['War Banner', 'Sapper', 'Plunderer', 'Flier'];
+/** "Burrowers underground" (l.42): the role, and the pose the module writes on a body under the ground (CONTRACT 3, E3). */
+const BURROWER = 'Burrower';
+const under = (o: Enemy): boolean => o.role === BURROWER && o.pose === 'under';
 
 /** The word of a body's gait: the roster's (./reads.ts, rosterGait), kept once read. */
 const gaits = new Map<DataId, string | null>();
@@ -159,7 +162,7 @@ function gaitOf(id: DataId): string | null {
  */
 function eligibleNear(state: State, at: Vec, r: number, who: Whom, land: string | null): Enemy[] {
   return state.enemies
-    .filter((o) => o.owner === 'enemies' && o.form === 'regular' && !o.gone && !NO_RALLY.includes(o.role) && !linked(state, o)
+    .filter((o) => o.owner === 'enemies' && o.form === 'regular' && !o.gone && !NO_RALLY.includes(o.role) && !under(o) && !linked(state, o)
       && (who.gaits === null || who.gaits.includes(gaitOf(o.body) ?? '')) && (!who.ownLand || (land !== null && bodyOf(o.body)?.land === land))
       && hypot(o.pos.x - at.x, o.pos.y - at.y) <= r)
     .sort((a, b) => hypot(a.pos.x - at.x, a.pos.y - at.y) - hypot(b.pos.x - at.x, b.pos.y - at.y) || a.spawnTick - b.spawnTick || a.id - b.id);
@@ -180,8 +183,7 @@ function lookAt(state: State, e: Enemy, bag: EliteBag, fresh: number): Look {
     // l.122 of Pack Snarl do not say "unlinked"): a linked body is not a target of any of the five rallies.
     // The gait and the land each line names are the card's `who` (./cards.ts, Whom), read of the roster: the
     // body's gait word by its land and name, and its land of the catalogue (the manager's BUILD-24, point 2).
-    // PICK (the state holds no word for "underground"): a Flier or a Burrower is left out wherever it is, as
-    // the War Banner's hand leaves it out.
+    // A Flier is left out wherever it is; a Burrower while it is under the ground (`Enemy.pose` 'under').
     // WAITS: "children" need the child form (CONTRACT 3); a child of this hand is of another form already.
     regulars: (r, who) => eligibleNear(state, e.pos, r, who, bodyOf(e.body)?.land ?? null),
     adds: bag.adds.length,

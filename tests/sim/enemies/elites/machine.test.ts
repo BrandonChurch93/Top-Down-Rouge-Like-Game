@@ -372,11 +372,14 @@ describe('a group of marks lands once (the rider is the rider\'s own module and 
     expect(bed.links.map((l) => l.targets)).toEqual([[far.id]]);
   });
 
-  it('a rally links no Banner, Sapper, Plunderer, Flier or Burrower, and breaks a tie of distance by arrival (l.42)', () => {
+  it('a rally links no Banner, Sapper, Plunderer, Flier or Burrower under the ground, and breaks a tie of distance by arrival (l.42)', () => {
     const heading = 'Shield-Wall Rally, Ironclad Captain';
     const n = num(heading);
     const bed = makeEliteBed('Ironclad Captain');
     for (const role of ['War Banner', 'Sapper', 'Plunderer', 'Flier', 'Burrower']) bed.regular(half(half(n('reach_L'))), 0).role = role;
+    // "Burrowers underground": the pose the module writes on a body under the ground (CONTRACT 3, E3).
+    const burrower = bed.state.enemies.find((o) => o.role === 'Burrower')!;
+    burrower.pose = 'under';
     const at = bed.cards.findIndex((c) => c.heading === heading);
     const bag = bed.bag();
     bag.cds = bag.cds.map((_, i) => (i === at ? 0 : Number.MAX_SAFE_INTEGER));
@@ -390,6 +393,20 @@ describe('a group of marks lands once (the rider is the rider\'s own module and 
     expect(bag.card).toBe(at);
     runOut(bed, at);
     expect(bed.links.map((l) => l.targets)).toEqual([[early.id, late.id]]);
+  });
+
+  it('a rally links a Burrower that is up, and not one under the ground (l.42 "Burrowers underground")', () => {
+    const heading = 'Shield-Wall Rally, Ironclad Captain';
+    const n = num(heading);
+    const bed = makeEliteBed('Ironclad Captain');
+    const up = bed.regular(half(n('reach_L')), 0);
+    const down = bed.regular(-half(n('reach_L')), 0);
+    up.role = 'Burrower';
+    down.role = 'Burrower';
+    down.pose = 'under';
+    const at = start(bed, heading);
+    runOut(bed, at);
+    expect(bed.links.map((l) => l.targets)).toEqual([[up.id]]);
   });
 
   it('Crossed Hex-Wands: the two shots cross on the rider and deal one Hit between them', () => {
