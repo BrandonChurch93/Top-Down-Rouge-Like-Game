@@ -1,4 +1,4 @@
-// The interface kit's script (pipeline/art/ui_kit.mjs): every name the three screens ask has a part of the
+// The interface kit's script (pipeline/art/ui_kit.mjs): every name the kit's screens ask has a part of the
 // register, is drawn by code, or is listed as lacking with the screens that ask it; every row has its file,
 // byte for byte its original; the slices are the record's and lie inside the picture; the same sources give
 // the same bytes; and the check names what moved.
@@ -7,7 +7,7 @@ import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { AHEAD, LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
 import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
@@ -24,14 +24,14 @@ const codeStates = Object.keys(JSON.parse(readFileSync(join(ROOT, 'src/data/ui/s
 
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
-describe('the interface kit, sliced for the HUD, the Level up screen and the chest opening', () => {
+describe('the interface kit, sliced for the HUD, the Level up screen, the chest opening, Victory and Defeat', () => {
   it('builds with no fault and lays parts', () => {
     expect(made.faults).toEqual([]);
     expect(Object.keys(register.parts).length).toBeGreaterThan(0);
-    expect(SCREENS).toEqual(['hud', 'level_up', 'chest']);
+    expect(SCREENS).toEqual(['hud', 'level_up', 'chest', 'victory', 'defeat']);
   });
 
-  it('every part and icon the three layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it', () => {
+  it('every part and icon the screens\' layouts name has a part, is drawn by code, or is listed as lacking with the screens that ask it', () => {
     const asks = asksOf(ROOT);
     expect(asks.size).toBeGreaterThan(0);
     const unanswered: string[] = [];
@@ -54,6 +54,43 @@ describe('the interface kit, sliced for the HUD, the Level up screen and the che
       expect(l.why.length, l.name).toBeGreaterThan(0);
       if (l.states === undefined) expect(register.parts[l.name], l.name).toBeUndefined();
     }
+  });
+
+  it('lays the names taken ahead of their screens: the chosen and the locked tile, each a picture of its own, asked by screens outside the order', () => {
+    expect(AHEAD).toEqual(['well.art.chosen', 'well.art.locked']);
+    const asks = asksOf(ROOT);
+    const files = new Set<string>([register.parts['well.art'].file]);
+    for (const name of AHEAD) {
+      const row = register.parts[name];
+      expect(row, name).toBeDefined();
+      expect(row.from, name).toBe(`assets-src/ui-kit/original/redraw/${name}.png`);
+      expect(row.size, name).toEqual(register.parts['well.art'].size);
+      expect(row.asked_by, name).toEqual(asks.get(name)!.screens);
+      expect(row.asked_by?.length ?? 0, name).toBeGreaterThan(0);
+      for (const screen of row.asked_by ?? []) expect(SCREENS, `${name} asked by ${screen}`).not.toContain(screen);
+      files.add(row.file);
+    }
+    // Three tiles, three pictures: no one of them stands in for another.
+    expect(files.size).toBe(AHEAD.length + 1);
+  });
+
+  it('holds a part in every state a carried layout of any screen names: a picture of its own, or a state the styles make by code', () => {
+    const asks = asksOf(ROOT);
+    const elsewhere: string[] = [];
+    for (const a of asks.values()) {
+      for (const [state, screens] of Object.entries((a as { states_elsewhere?: Record<string, string[]> }).states_elsewhere ?? {})) {
+        expect(a.states, `${a.name} | ${state}`).toContain(state);
+        for (const screen of screens) expect(SCREENS, `${a.name} | ${state} asked by ${screen}`).not.toContain(screen);
+        const row = register.parts[a.name];
+        if (row?.states?.[state] !== undefined) { expect(register.parts[row.states[state]], `${a.name} | ${state}`).toBeDefined(); elsewhere.push(`${a.name} | ${state}`); }
+        else expect(codeStates, `${a.name} | ${state}`).toContain(state);
+      }
+    }
+    // The pips of the lists' pages: an empty one is a picture of its own, never the filled one.
+    for (const state of ['square empty', 'square filled', 'dot empty', 'dot filled']) expect(elsewhere, state).toContain(`pips | ${state}`);
+    const pips = register.parts.pips.states!;
+    expect(register.parts[pips['square empty']].file).not.toBe(register.parts[pips['square filled']].file);
+    expect(register.parts[pips['dot empty']].file).not.toBe(register.parts[pips['dot filled']].file);
   });
 
   it('writes a row only with its file, a byte copy of the original its `from` names (or a piece made from the take it names)', () => {

@@ -13,7 +13,7 @@ const sound = loadData('sound.json'), soundProv = loadData('provenance/sound.jso
 const wherePath = prov.where, mapPath = prov.map;
 const whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8'), mapText = recordText(mapPath);
 const clone = (v) => JSON.parse(JSON.stringify(v));
-const run = (o = {}) => readSoundTriggers({ cues: o.cues ?? sound.cues, cueOrder: sound.cueOrder, cueProv: soundProv.cues, musicOrder: sound.musicOrder, catalogue: loadData('catalogue.json').groups, weapons: weapons.weapons, fusions: weapons.fusions, kitCards: loadData('kit-cards.json'), lands: loadData('levels.json').lands, firstRun: loadData('first-run.json'), mutations: 'mutations' in o ? o.mutations : loadData('tables.json').tables.mutations, lordFights: o.lordFights ?? loadData('views.json').lordFights, lordRules: o.lordRules ?? loadData('views.json').lordRules },
+const run = (o = {}) => readSoundTriggers({ cues: o.cues ?? sound.cues, cueOrder: sound.cueOrder, cueProv: soundProv.cues, musicOrder: sound.musicOrder, catalogue: loadData('catalogue.json').groups, weapons: weapons.weapons, fusions: weapons.fusions, kitCards: loadData('kit-cards.json'), lands: loadData('levels.json').lands, firstRun: loadData('first-run.json'), mutations: 'mutations' in o ? o.mutations : loadData('tables.json').tables.mutations, lordFights: o.lordFights ?? loadData('views.json').lordFights, lordRules: o.lordRules ?? loadData('views.json').lordRules, eliteAttacks: loadData('views.json').eliteAttacks, attackCards: 'attackCards' in o ? o.attackCards : loadData('attack-cards.json'), bossSignatures: loadData('views.json').bossSignatures },
   { path: mapPath, text: o.map ?? mapText }, { path: wherePath, text: o.where ?? whereText });
 const whereRows = whereText.split('\n').filter(Boolean).slice(1).map((l, i) => ({ cells: l.split('\t'), line: i + 2 }));
 
@@ -79,6 +79,20 @@ test('sound triggers: the reader stops by name when the plan or the where file n
   const head = mapText.split('\n')[0].split('\t'), cueIds = head.indexOf('cue_ids');
   const badMap = mapText.split('\n').map((l, i) => { if (i !== 1) return l; const c = l.split('\t'); c[cueIds] = 'no such cue'; return c.join('\t'); }).join('\n');
   assert.throws(() => run({ map: badMap }), (e) => e instanceof SoundTriggerError && /is no cue of the plan's sound list/.test(e.message));
+  // the attack cards are not made: a boss's attack has no card to be named by
+  assert.throws(() => run({ attackCards: undefined }), (e) => e instanceof SoundTriggerError && /The attack cards are not made/.test(e.message));
+  // a word of the plan the reader names the giants' moves by is gone from the where file
+  for (const word of ['giant', 'inheritedBy', 'proposal']) {
+    const gone = whereText.split('\n').filter((l) => { const c = l.split('\t'); return !(c[0] === 'word' && c[2] === word); }).join('\n');
+    assert.notEqual(gone, whereText);
+    assert.throws(() => run({ where: gone }), (e) => e instanceof SoundTriggerError && e.message.includes(word), word);
+  }
+  // no card of the behaviours is a move a giant inherits: the giants' beats have no name
+  const noGiants = clone(loadData('attack-cards.json')); noGiants.cards = noGiants.cards.filter((c) => !(c.set === 'behaviours' && c.card.includes(', inherited giant ')));
+  assert.throws(() => run({ attackCards: noGiants }), (e) => e instanceof SoundTriggerError && /the giants' beats have no name/.test(e.message));
+  // a boss of the attack cards that is no body of the Bestiary
+  const stranger = clone(loadData('attack-cards.json')); stranger.bosses[0].name = `${stranger.bosses[0].name} (no such body)`;
+  assert.throws(() => run({ attackCards: stranger }), (e) => e instanceof SoundTriggerError && /is no body of the Bestiary/.test(e.message));
   // the map lost a column
   assert.throws(() => run({ map: mapText.replace('cue_ids', 'cues') }), (e) => e instanceof SoundTriggerError && /has no column "cue_ids"/.test(e.message));
 });

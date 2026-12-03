@@ -6272,6 +6272,30 @@
       "lord_hit_land_mult"
     ]
   },
+  "landRuleAttacks": {
+    "cards": {
+      "Briar Snags, LA2 Swarmer, Skirmisher and Splitter": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Briar Snags, LA2 Swarmer, Skirmisher and Splitter",
+        "numbers": {
+          "diameter_L": 0.9,
+          "live_s": 2,
+          "recovery_s": 0.3,
+          "tell_s": 0.6
+        },
+        "strikeClass": null
+      }
+    },
+    "names": [
+      "diameter_L",
+      "live_s",
+      "recovery_s",
+      "tell_s"
+    ],
+    "order": [
+      "Briar Snags, LA2 Swarmer, Skirmisher and Splitter"
+    ]
+  },
   "landRuleDamageShare": {
     "byLand": [
       0,
@@ -6755,6 +6779,12 @@
       "unit": "s",
       "value": 0.05
     },
+    "LandRule.SiteRest": {
+      "raw": "use `LandRule.SiteRest` 1.50 s from the end of the live phase before the same footprint may host another instance",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 1.5
+    },
     "StartGap": {
       "raw": "`StartGap` is 0.25 s between starts of different enemies in the same behaviour",
       "readFromProse": true,
@@ -7151,6 +7181,36 @@
       "readFromProse": true,
       "unit": "",
       "value": 10
+    },
+    "land_rule_cap_setting_from_level": {
+      "raw": "The table gives starting settings for levels 4 to 10",
+      "readFromProse": true,
+      "unit": "",
+      "value": 4
+    },
+    "land_rule_cap_setting_to_level": {
+      "raw": "The table gives starting settings for levels 4 to 10",
+      "readFromProse": true,
+      "unit": "",
+      "value": 10
+    },
+    "land_rule_early_cap": {
+      "raw": "Levels 1 to 3 use a cap of one across the land",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
+    "land_rule_early_from_level": {
+      "raw": "Levels 1 to 3 use a cap of one across the land",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
+    },
+    "land_rule_early_to_level": {
+      "raw": "Levels 1 to 3 use a cap of one across the land",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3
     },
     "lesson_beat_s": {
       "raw": "The 18 s `lesson_beat_s` reserves",
