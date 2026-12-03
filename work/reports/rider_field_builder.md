@@ -2,7 +2,27 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 3, 2026, 2:05 AM MT: B SHOVE built to addendum 008's five bounds on a trial; the camera reads the boss's offset alone; both wait for T21 LANDED
+## Dec 3, 2026, 2:27 AM MT: ON T21 8d5ff3a; B CAMERA b72cf0d (the camera stands on the ring's shown spot, its own slip gone)
+
+ON T21. `git merge --no-edit origin/main` (d3960359) into `agent/rider-field`: merge commit 8d5ff3a, no conflict. MEASURED on 8d5ff3a: `npm test` exit 0, 190 files (189 passed, 1 skipped), 2,621 tests passed, 0 failed, 44 skipped; `npm run build` exit 0, 698 files.
+
+B CAMERA b72cf0d (on 8d5ff3a). Files: `src/sim/rider/index.ts`, `tests/sim/rider/camera.test.ts`, new `tests/sim/rider/camera-shown.test.ts`.
+
+- The rule (addendum 007 rule 6; the lead's order of 2:08 AM; the boss builder's mail of 1:58 AM): in a ring the camera's aim is (the ring's locked centre once it is locked, the knight's place before) plus `state.boss.own.ringShownOff`. `fight.ring` stays the wall's spot. Where the boss writes no offset the offset is none, so the rev is whole on main d3960359, which has no such field yet.
+- The read copies nothing and imports nothing of the boss: one small reader (`placeOf`) of a plain `{ x, y }` in the fight's own part. So J's rev is NOT merged into this branch (see the measure below for why, and what was measured with it).
+- The camera's own slip at the lock is gone, with its three fields of the camera's state (`slipX`, `slipY`, `locked`): there is one rule now, and the boss's glide closes the gap at a fixed length a tick. STATED: this changes the shape of the rider's own state, so a replay committed before it does not hash equal; such replays are refused since t21 moved `src/data/MANIFEST.json` anyway.
+- The two slip tests of `camera.test.ts` are rewritten to the glide and are tighter than they were. Before: no jump over a tick's catch-up share, whole ring in view after the catch-up. Now, per window (4 windows): the HUD-clear rectangle's centre is the shown spot on every tick; the view moves by one glide's length at the most (and by no less while the gap is open); it is on the locked centre after exactly `ceil(gap / glide)` ticks, the whole ring in view from then on, and it does not move after. The gap is the keep-inside distance each way (`boss_arena_slide_keep_inside_L` x root 2); the glide is `knight_ride_speed_L_s x (boss_arena_radius_L - keep) / keep` a second, a tick's share, as the boss module has it. Reduce motion: it stands on the shown spot at every step, then on the ring, and moves no more.
+- `camera-shown.test.ts` (4 tests x 4 windows): with no prop near the view is to the bit what it is where no offset is written; a spot that rides beside him; a spot that jumps as he passes a prop; the lock in the middle of a glide.
+
+MEASURED on b72cf0d: `npm test` exit 0, 191 files (190 passed, 1 skipped), 2,633 tests passed, 0 failed, 44 skipped; `npm run build` exit 0, 698 files. `npx vitest run tests/sim/rider`: 12 files (11 passed, 1 skipped), 243 passed, 0 failed, 7 skipped.
+
+MEASURED on a scratch tree that is not pushed (main d3960359 + J's origin/agent/boss 667d43f + this camera + the shove trial):
+- as it is: `npm test` 193 files, 2 failed (`tests/sim/integration/run-wide.test.ts` and `run-wide-block.test.ts`, "the whole outer ring lies inside the HUD-clear rectangle"); the camera here was the 2:04 AM form, which gives the same view where the offset is written. The red is the bed's own measure: `tests/sim/integration/ring.ts` l.171 measures the knight's place or the locked centre, and with J's glide the camera stands on the shown spot.
+- with that one measure changed, in scratch only, to read `state.boss.own.ringShown` (3 lines of A's file, kept as `t22-ring-measure.patch` outside the repo): `npx vitest run tests/sim/integration tests/sim/boss tests/sim/rider` 39 files (38 passed, 1 skipped), 571 passed, 0 failed, 38 skipped.
+
+So J's rev and this one go green together once the bed's line reads the shown spot. That line is A's.
+
+## Dec 3, 2026, 2:04 AM MT: B SHOVE built to addendum 008's five bounds on a trial; the camera reads the boss's offset alone; both wait for T21 LANDED
 
 Where it is: NOT on this branch (the rules of Wave 0 bar a change of `src/sim/rider/index.ts` and of two t21 tests until T21 LANDED). It is one patch kept outside the repo, `t22-rider.patch` (67,861 bytes: `src/sim/rider/index.ts`, `tests/sim/rider/shove.test.ts`, `tests/sim/rider/solids.test.ts`, new `tests/sim/rider/shove-round.test.ts` and `tests/sim/rider/camera-shown.test.ts`). It replaces the trial of the 1:30 AM entry below.
 
