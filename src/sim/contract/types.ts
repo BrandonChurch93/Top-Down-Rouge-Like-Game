@@ -729,6 +729,10 @@ export interface Departure {
   burning?: boolean;
 }
 
+/** H4, H5 and contract 3B: the words of `Hazard.effect`, each worded on the field itself. */
+export const HAZARD_EFFECTS = ['none', 'slow', 'solid'] as const;
+export type HazardEffect = (typeof HAZARD_EFFECTS)[number];
+
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
 export interface Hazard {
   id: number;
@@ -780,9 +784,18 @@ export interface Hazard {
    *  - 'slow': a patch that slows the rider while his ground pivot (his centre) is inside the shape and the
    *    phase is 'live': his speed is multiplied by `share`. No stacking: the least share of the patches over
    *    him. Nothing stays on him when he leaves.
+   *  - 'solid' (contract 3B; ENEMIES-behaviours.md l.559 to l.568, the Sand Ridges; L1's ask and B's read of
+   *    Dec 3, 2026, 9:52 and 9:53 AM MT): ground that will stand as a solid. It never hurts and never slows.
+   *    Its shape is the very footprint of the barrier its maker raises through the field at `liveAt`, and
+   *    `liveAt` and `endAt` are the ticks that barrier stands from and until. In its tell a reader that
+   *    plans a path (the rider's way out) takes the shape as a solid from `liveAt` to `endAt` and as nothing
+   *    before; once it is live that reader takes the field's barrier and not the hazard, so its maker keeps
+   *    the hazard to `endAt` for the scene. A solid that does not rise after all (l.562: it crumbles at the
+   *    tell's end) is spent or removed on that tick, so no later asking sees a solid that never stood. The
+   *    scene draws it in the neutral family, as 'none'. The key is for the path alone: it raises nothing.
    * `class` is still written (the type asks one) and says nothing on such a hazard.
    */
-  effect?: 'none' | 'slow';
+  effect?: HazardEffect;
   /** H5: the speed share of an `effect: 'slow'` patch, above 0 and at most 1. */
   share?: number;
   /**

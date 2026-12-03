@@ -531,3 +531,14 @@ Both are read guarded, `ctx.modules.rider.wayOut?.(...)`: with the stub rider, o
 
 One pick, marked in `modules.ts`: the contract imports nothing from a module's folder, so the four types (`LaidShape`, `WayOut`, `WayOutOutcome`, the list `WAY_OUT_OUTCOMES`) are laid in the contract, word for word B's of `src/sim/rider/way-out.ts`, and the rider reads them from here. B's `Laid` is `LaidShape` here; the fields are the same, so B's own types fit until he turns his import. The test that the rider's object carries both is B's.
 
+
+### A hazard that will be a solid (CONTRACT 3B's fifth line; L1's ask of Dec 3, 2026, 9:52 AM MT, the lead's order of 9:54 AM MT)
+
+`Hazard.effect` takes a third word, `'solid'` (`HAZARD_EFFECTS`, `HazardEffect` in `types.ts`), for the Sand Ridges (`game-plan/ENEMIES-behaviours.md` l.559 to l.568): a neutral shape in a tell that stands as a solid ridge from `liveAt` until `endAt`. A widening, so no reader breaks: as every hazard with an `effect` it never hurts, and it never slows.
+
+- Its shape is the very footprint of the barrier its maker raises through the field at `liveAt`; `liveAt` and `endAt` are the ticks that barrier stands from and until. The key raises nothing: it is for a reader that plans a path.
+- In its tell such a reader (the rider's way out) takes the shape as a solid from `liveAt` to `endAt`, and as nothing before `liveAt`. Once the hazard is live the reader takes the field's barrier and not the hazard, so the maker keeps the hazard to `endAt` for the scene and nothing is counted twice.
+- A ridge that crumbles at the tell's end (l.562) is spent or removed on that tick, so no later asking sees a solid that never stood.
+- The scene draws it in the neutral family, as `'none'`.
+
+Who reads it, each in a rev of its own after this cut: B's way out (the widths and the swept travel) and F's painter. Until B's read lands, a `'solid'` in its tell is no solid to the way out.
