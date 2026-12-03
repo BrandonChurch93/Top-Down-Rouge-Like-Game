@@ -5,6 +5,7 @@ import { proseNumber, settingNumber, settingWord } from '../../../src/data/index
 import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
+import * as sceneKinds from '../../../src/scenes/level/kinds';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { ACCENT_TICKS, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
 import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
@@ -621,7 +622,12 @@ describe('every look the scene can lay on a mark has a case and draws', () => {
     const isList = listed.every(([l, f]) => !l.includes('\u0000') && !f.includes('\u0000'));
     // A kind whose looks are no list of the scene (`ring`: its looks are words of the contract) is asked for
     // the one look this part registers, read from its own row.
-    const cases: [string, string][] = isList ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
+    // The gold cue of an elite coming back is SCENE 29's (its word RING_COMING): a base whose scene lists the
+    // row's looks and has not that word yet (main from T32 to T33: SCENE 28 alone) lists no `coming`, and the
+    // marks' row is then ahead of the scene's list and asked for its own look. Where the scene has the word,
+    // its list must hold the look, and a look the list holds not is 0 cases and red.
+    const ahead = isList && look === COMING_LOOK && !('RING_COMING' in sceneKinds) && !listed.some(([l]) => l === look);
+    const cases: [string, string][] = isList && !ahead ? listed.filter(([l]) => look === ANY || l === look) : look === ANY ? [] : [[look, '']];
     it(`the row ${kind}${look === ANY ? '' : ` ${look}`}: the scene names its looks, ${cases.length} cases`, () => {
       expect(cases.length).toBeGreaterThan(0);
       const caught = painterFaults().length;

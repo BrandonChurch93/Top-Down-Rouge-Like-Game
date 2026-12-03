@@ -127,7 +127,18 @@ describe('the looks of the row ring the marks register are looks the scene lists
     const isList = listed.every(([l, f]) => !l.includes('\u0000') && !f.includes('\u0000'));
     if (!isList) return;
     const looks = listed.map(([l]) => l);
-    for (const look of mine) expect(looks, `the scene lists the ring look ${look}`).toContain(look);
+    // A base whose scene lists the row's looks and has not the word RING_COMING yet (main from T32 to T33:
+    // SCENE 28 alone) lists no `coming`: the marks' cue of a coming elite is then ahead of the scene's list,
+    // and that look alone. Where the scene has the word, its list must hold the look.
+    const missing = (list: readonly string[], hasWord: boolean): string[] => mine.filter((look) => !list.includes(look) && !(look === COMING_LOOK && !hasWord));
+    expect(missing(looks, 'RING_COMING' in kinds), 'the ring looks of the marks that the scene lists not').toEqual([]);
+    // RED CONTROL: a list without the going cue is red on any base; a list without the coming cue is red
+    // where the scene has the word, and is the look ahead where it has not.
+    const without = (look: string): string[] => looks.filter((l) => l !== look);
+    expect(missing(without(GOING_LOOK), true)).toContain(GOING_LOOK);
+    expect(missing(without(GOING_LOOK), false)).toEqual([GOING_LOOK]);
+    expect(missing(without(COMING_LOOK), true)).toEqual(looks.includes(GOING_LOOK) ? [COMING_LOOK] : [GOING_LOOK, COMING_LOOK]);
+    expect(missing(without(COMING_LOOK), false)).not.toContain(COMING_LOOK);
   });
 });
 
