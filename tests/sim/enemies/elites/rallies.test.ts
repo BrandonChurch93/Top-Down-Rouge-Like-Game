@@ -243,6 +243,16 @@ describe('CaptainBraceKnockback (l.45): the Captain\'s Rally hands its push cap 
     });
   }
 
+  it('in the hand\'s bed: Drowned Toll, Coven Mire-Witch hands no cap (its links are laid behind its own gate, l.206)', () => {
+    const heading = 'Drowned Toll, Coven Mire-Witch';
+    const { bed } = laid(heading, ['Bog Drowned']);
+    // The rider so near her raft that no spawn spot is clear of him, as in the Toll's own tests above.
+    bed.rider(half(half(eliteNumber(heading, 'spot_L'))), 0);
+    runOut(bed, start(bed, heading));
+    expect(bed.links.length).toBeGreaterThan(0);
+    for (const l of bed.links) expect('pushCap' in l).toBe(false);
+  });
+
   it('in the real module on LA1.1: a Boar Raider the Captain links holds the cap while linked, and not once the link is over', () => {
     const card = all.find((c) => c.heading === CAPTAIN)!;
     const cards = all.filter((c) => c.elite === card.elite);
