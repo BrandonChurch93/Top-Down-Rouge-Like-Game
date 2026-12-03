@@ -927,6 +927,25 @@ describe('R8 A Terrace Apart', () => {
     expect(marksOf(f, 'Hinge Line')).toHaveLength(1);
   });
 
+  it('for a rider who stays in the dotted sector as it lingers R7 has no line with room to answer: no line is laid while the sector stands, and R7 comes at its cutoff as the plain fallback (l.33)', () => {
+    const f = archon();
+    enter(f);
+    const axis = gate(f) + QUARTER;
+    const spot = (): Vec => on(f, axis + OFF_AXIS, (inner! + reach!) / 2);
+    phaseWith(f, 3, spot);
+    untilStep(f, 'recovery', 'R8');
+    expect(marksOf(f, 'A Terrace Apart')).toHaveLength(1);
+    const lingered = until(f, () => {
+      if (marksOf(f, 'A Terrace Apart').length === 0) return true;
+      expect(marksOf(f, 'Hinge Line')).toHaveLength(0);
+      return false;
+    }, 'the dotted sector\'s cutoff');
+    expect(lingered).toBe(f.ctx.ticks(holdS!));
+    untilStep(f, 'tell');
+    expect(own(f)).toMatchObject({ card: 'R7', slot: 1, fallback: true });
+    expect(marksOf(f, 'Hinge Line')).toHaveLength(1);
+  });
+
   it('for a rider inside the hollow the dotted sector is the one nearer the gate, or on the axis across the gate line the one first met going clockwise from the gate', () => {
     const cases: [string, (f: LordFixture) => Vec, (f: LordFixture) => number][] = [
       ['on the middle', (f) => on(f, gate(f), 0), (f) => gate(f)],

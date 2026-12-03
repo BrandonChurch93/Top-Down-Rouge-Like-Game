@@ -53,9 +53,10 @@ the plan or of a mail; UNKNOWN means neither. The frame is the first lords' agen
 - Tests (mine): `archon-cards.test.ts` (29), `archon-fight.test.ts` (6: the suite every lord is put to; the
   three loops last what the table prints), `ride-la8-10.test.ts` (8: LA8.10's last ride from the lord's
   warning to victory, the mount, and no land opened).
-- MEASURED by a probe, with no test of its own: a rider who stays inside R8's dotted sector while it lingers
-  leaves R7 no line with room to answer, and the frame waits (its harmless step) until the sector's cutoff
-  and then lays R7 as the fallback. A rider who takes the connector, as the card's answer says, gets R7 in
+- A rider who stays inside R8's dotted sector while it lingers leaves R7 no line with room to answer, and
+  the frame waits (its harmless step) until the sector's cutoff and then lays R7 as the fallback: a probe at
+  rev 1, a test of `archon-cards.test.ts` since 3:27 AM MT (30 tests now; after the rev's own run, MEASURED
+  in the lords' folder alone: 29 files, 375 passed, 0 failed, 1 skipped). A rider who takes the connector, as the card's answer says, gets R7 in
   its slot while the dotted sector still stands (the test).
 
 ### MEASURED
