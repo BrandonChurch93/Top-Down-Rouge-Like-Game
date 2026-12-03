@@ -7,11 +7,12 @@
 // disabled label colour by the tool, whatever its style". Every name and colour here is read from styles.json.
 import { describe, expect, it } from 'vitest';
 import styles from '../../src/data/ui/styles.json';
-import { compose, DEAD_STATE, DIM_STATES, parsePaint } from '../../src/ui/compose';
+import { compose, DEAD_STATE, DIM_STATES, LINE_HEIGHT, parsePaint } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family } from '../../src/ui/window-rule';
+import { sizeAt } from '../../src/ui/text-size';
 import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
 
@@ -133,5 +134,56 @@ describe('a word names its treatment', () => {
     expect(off?.treatment).toBe(dead);
     const [offLabel] = wordsOf(composed({ ...file, elements: [{ name: `${el.name} control`, box: el.box!, off: true, children: [{ ...el, box: [0, 0, el.box![2]!, el.box![3]!], as_label: true }] }] }));
     expect(offLabel?.treatment).toBe(dead);
+  });
+
+  // G3's two asks of Dec 3, 2026, 11:57 AM MT: (a) "the record's line is 1.2 where the file gives none (SCHEMA.md
+  // l.134 and l.270)"; (b) "`unit?: number` (px of one layout unit) on the text item" for a treatment's shadow.
+  it('a word tells the px of one unit of its layout, and its line\'s height: the file\'s, or the record\'s default where the file gives none', () => {
+    const near = (a: number, b: number): boolean => Math.abs(a - b) < 1e-6 * Math.max(1, Math.abs(a), Math.abs(b));
+    let drawn = 0, byDefault = 0, given = 0, aGiven: number | null = null;
+    for (const screen of screenFolders()) for (const { file, name } of layoutsOf(screen)) {
+      // What the file's words ask: their sizes at the file's text size, and the line heights it gives.
+      const sizes: number[] = [], heights = new Set<number>();
+      let bare = 0;
+      for (const { el } of everyElement(file)) {
+        if (!hasWords(el)) continue;
+        sizes.push(sizeAt(el, file));
+        if (el.line_height === undefined) bare += 1;
+        else { heights.add(el.line_height); if (el.line_height !== LINE_HEIGHT) aGiven ??= el.line_height; }
+      }
+      for (const word of wordsOf(composed(file))) {
+        drawn += 1;
+        const where = `${screen}/${name} "${word.text}"`;
+        expect(word.unit !== undefined && Number.isFinite(word.unit) && word.unit > 0, `${where}: a unit, ${word.unit}`).toBe(true);
+        expect(sizes.some((size) => near(size * word.unit!, word.sizePx)), `${where}: ${word.sizePx} px is a size the file asks, times its unit ${word.unit}`).toBe(true);
+        if (heights.has(word.lineHeight)) given += 1;
+        else {
+          expect(word.lineHeight, `${where}: a line height the file does not give is the default`).toBe(LINE_HEIGHT);
+          expect(bare, `${where}: the default only where a word of the file gives none`).toBeGreaterThan(0);
+          byDefault += 1;
+        }
+      }
+    }
+    console.log(`compose-treatment: ${drawn} words drawn, each with its unit; ${given} on a line height their file gives, ${byDefault} on the default ${LINE_HEIGHT}`);
+    expect(byDefault).toBeGreaterThan(0);
+    expect(given).toBeGreaterThan(0);
+    // One word, made from a carried one: with no `line_height` the default, with one its own; its size is its unit times the size asked.
+    const { file, el } = sample();
+    const { line_height: _dropped, ...bareEl } = el;
+    const [plain] = wordsOf(composed({ ...file, elements: [bareEl] }));
+    expect(plain?.lineHeight).toBe(LINE_HEIGHT);
+    expect(near(plain!.sizePx, sizeAt(bareEl, file) * plain!.unit!)).toBe(true);
+    expect(aGiven, 'a carried file gives a line height that is not the default').not.toBeNull();
+    const [own] = wordsOf(composed({ ...file, elements: [{ ...bareEl, line_height: aGiven! }] }));
+    expect(own?.lineHeight).toBe(aGiven);
+    // The unit is the window's: the same file in a window twice as dense tells twice the unit.
+    const family = file.shape as Family;
+    const ref = referenceSize(family);
+    const at = (times: number): Word => {
+      const win = { name: null, width: ref.width * ref.pxPerPt * times, height: ref.height * ref.pxPerPt * times, deviceScale: ref.pxPerPt * times, touch: family !== 'computer', insets: referenceInsets(family) };
+      return wordsOf(compose({ ...file, elements: [bareEl] }, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale }).items)[0]!;
+    };
+    const [one, two] = [at(1), at(1 + 1)];
+    expect(near(two.unit!, one.unit! + one.unit!), `${one.unit} and ${two.unit}`).toBe(true);
   });
 });

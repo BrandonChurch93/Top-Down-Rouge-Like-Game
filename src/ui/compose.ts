@@ -43,11 +43,13 @@ export interface Beside { piece: Piece; h: number; gap: number; side: 'left' | '
  * `treatment` on a word: the NAME of the row of styles.json `treatments` the word is drawn in, its style's own or,
  * where a state changes it, the dead label's (`states.<state>.label`); `color` stays that row's flat colour. The
  * row's layers (an outline, a base, an edge) are the painter's to lay (G3's pick, its mail of Dec 3, 2026, 11:33
- * AM MT by its heading). No field where the word's style names no row.
+ * AM MT by its heading). No field where the word's style names no row. `unit` on a word: the px of one unit of
+ * the layout where the word stands (what its `sizePx` was multiplied by), for a treatment's lengths that the
+ * styles give in the layout's px (a `shadow` of "0 1px 1px"; G3's ask of 11:57 AM MT).
  */
 export type Item =
   | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect } }
-  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string };
+  | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
@@ -231,6 +233,15 @@ function textPaint(style: string | undefined): { color: Paint; weight: number; t
   const css = t?.color ?? t?.fill ?? st.icon_colors.light;
   return { color: must(css), weight: row?.weight ?? st.styles['text']!.weight ?? 0, treatment: row !== undefined && t !== undefined ? row.treatment : null };
 }
+
+/**
+ * The height of a line, in the word's size, where the file names none: the record's own rule of its compose tool
+ * (research/round7/compose/SCHEMA.md l.134: "`line_height` | default 1.2"; l.270: "`line-height` 1.2 unless
+ * given. This will not change."), typed here as src/ui/own-words.ts types it for the fit (dk/measure.py l.1497):
+ * it stands in no file of src/data/. It sets where a word at its room's top or foot stands and the space
+ * between two lines (G3's measure of Dec 3, 2026, 11:57 AM MT: at 1 a word at the top stood a tenth of its size high).
+ */
+export const LINE_HEIGHT = 1.2;
 
 /** The states that take no press. */
 const OFF_STATES = ['disabled', 'dimmed'];
@@ -538,7 +549,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           // A word that names no place in its room stands in its middle, top to bottom (SCHEMA.md l.132, "defaults: center";
           // LR472 (1): "a title with fewer lines than its room is centred in the room").
           valign: el.valign === 'top' || el.valign === 'bottom' ? el.valign : 'middle',
-          lines, lineHeight: el.line_height ?? 1, alpha: wordAlpha,
+          lines, lineHeight: el.line_height ?? LINE_HEIGHT, alpha: wordAlpha, unit: scale,
           ...(beside !== null ? { icon: beside } : {}),
           ...((ink !== null ? inkOf : paint.treatment) !== null ? { treatment: (ink !== null ? inkOf : paint.treatment)! } : {}),
         });
