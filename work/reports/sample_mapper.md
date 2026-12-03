@@ -1,3 +1,107 @@
+# The land rules of lands 7 and 8 (L2), agent sample_mapper, branch agent/land-rules-78
+
+Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
+the plan or of a mail; UNKNOWN means neither. One report file, one history: below the land rules' entries
+stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev 10, 6c0fc5f2), copied
+whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
+frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
+
+## LAND RULES 7-8 rev 1, Dec 3, 2026, 10:16 AM MT: Geometric Formation (LA8), the Choir Cantor's bolt and the Dawn Lancer's ram on the floor's axes
+
+Branch agent/land-rules-78, from the lords' rev 5c2f68ea, with the enemies' ENEMIES 12 (a98e4608, merge
+dcf4dd90) and ENEMIES 13 (3e8108ab, merge 53a4c924) merged in, neither rebased nor forced; each merge
+commit ends with the trailer. `src/data/MANIFEST.json` not moved by me. Ordered by the lead's mails of
+9:22, 9:26 and 9:30 AM MT: each rule its own rev, its M9 row played in the real module, its rule-offs red;
+no line of mine in the frame's files but on the frame's owner's written word.
+
+### What it holds
+
+- `src/sim/enemies/formation.ts` (the frame's stub of that name, now the rule): `formation: LandRule` with
+  the one call `aim` (frame.ts, LandRule.aim; asked by the Skirmisher's hand and the Charger's where the
+  card would otherwise begin, before the land's place: the frame's owner's lines, ENEMIES 13). A Choir
+  Cantor's Single Bolt goes down the floor axis whose ray holds the rider within the card's sideways bound
+  (l.605), and until an axis holds him the Cantor starts no tell and strafes on; a Dawn Lancer's Ram goes
+  down the axis that holds the rider in the card's band and within its sideways bound, with a passable way
+  (Host.way), beside lanes that run along it and never across (l.605, l.612), at most the card's count of
+  parallel Lancers, a single lane in a lesson (l.612, "use a single eligible lane"). With the rule's cap
+  full (`LandRule.GeometricFormationCap`, read by the frame's ruleCap) or no legal axis, a taught body is
+  given its plain aim and a body in its lesson none (l.609). The rule counts a pattern from its tell to
+  the end of its strike or its bolt's flight. The hit, the times, the push, the way out, the place and
+  StartGap stay the parent card's and the host's.
+- `tests/sim/enemies/formation.test.ts`: 18 tests in the real module (makeBed), every number read from the
+  data: the measures by the card's sentences, the carriers, another land's body untouched, the axes, the
+  Cantor (axis, no tell off the axes, the count, the cap taught and in a lesson, the elite's fan, the
+  tie-break), the Lancer (axis and row kept, plain when taught, nothing in a lesson, the walk that brings
+  an axis in reach, parallel and crossing lanes, the lesson's single lane, the count of parallel lanes, an
+  impassable axis, the near and far bounds).
+- `tests/sim/enemies/formation.m9.ts`: the rule's M9 row (the frame's stub of that name; read by the
+  frame's m9.test.ts, which is unchanged): a Dawn Lancer plays its Ram in the real module on an axis; the
+  row throws if the lane lies on no axis or outside the rule's count. MEASURED in m9.test.ts's printed
+  line: 33 cards played, with a ground mark 25 (the list's 25), without 8 (the list's 8), 0 not built.
+- `tests/sim/enemies/land-calls.test.ts`, ONE TEST of the frame's owner's file, changed on its owner's
+  written word (the enemies' agent's mail of 10:11 AM MT: "YES, my written word ... take the real rules
+  off RULES for its span and put them back in a finally, as you wrote; no other line of the file"): 'the
+  host lends the aim and the start only while a rule of the list has one' read the real list as holding
+  no aim, which the rule's `aim` ends; it now reads the lending with the test's own rules alone.
+
+### PICKS (5, all in src/sim/enemies/formation.ts, each with its plan line and its undo)
+
+1. The floor's axes are the state's x and y, both ways (l.605 "a clear ground-axis ray", "a legal
+   grid-axis Ram"; l.608 "the locked cardinal ray": no bearing of the grid is named).
+2. The Bolt's and the Ram's sideways bounds are read by their place among the When's lengths (the data
+   names `from_L` and `to_L` of the When and no name for the two bounds); the test reads each by its
+   sentence.
+3. "the nearest clockwise bearing" (l.605): of two axes as near the rider, the one a clockwise turn from
+   the body's own bearing.
+4. "seeks" (l.605): the Cantor's search is its own strafe; no time after which it is given up.
+5. "looks for" (l.605): a Lancer whose straight walk at the rider can still bring an axis in reach walks
+   on; else it is denied (plain when taught).
+
+### NOT BUILT (by name)
+
+- The Marble Acolytes' file (l.605, "the waves' rostered column budget"; rev 3): it needs the director's
+  side to send a file onto the field. QUESTION below.
+- "clear" of the Cantor's ray (l.605, "a clear ground-axis ray"): no test of what stands on the ray; the
+  bolt's own rule for a solid is the parent's.
+- The elite Lancer's return leg on the grid: plain (the frame never asks `aim` for a return leg).
+- The frame's side, STATED by its owner (10:09 AM MT): the elites' hand asks no `aim`.
+
+### MEASURED (by this sandbox's clock)
+
+- 10:11 AM MT: `node tools/plan-values.mjs --check` exit 0.
+- 10:12 AM MT: `npx tsc --noEmit` 0 errors (after the one test's change).
+- 10:12 to 10:15 AM MT, niced, one run: `npx vitest run tests/sim/enemies tests/sim/director
+  tests/engine-math.test.ts tests/no-clock.test.ts tests/data/modules.test.ts tests/tools`: 97 files
+  passed, 0 failed; 1,492 tests passed, 0 failed, 0 skipped.
+- `npm run build` niced, after it on the same tree: exit 0 (10:15 AM MT; dist/ holds 2,708 files).
+- THE RULE-OFFS, red (10:13 AM MT, in a copy of this tree, each change of formation.ts run against
+  formation.test.ts): 22 of 22 red (the rule off; the cap ignored; lesson and taught swapped, both ways;
+  each sideways bound as the other's; a bolt behind allowed; a Cantor with no axis given its plain aim;
+  the Ram's near bound, its far bound, the parallel test, the way, the lanes' count, the lesson's single
+  lane, each dropped; the walk-on dropped and always; the tie-break flipped; the least side dropped; the
+  pattern's flight forgotten; the pattern at any stage; a non-carrier carrying; the two bounds swapped by
+  place). And the rule off against m9.test.ts: red (the row throws, and the count's line with it).
+- No whole `npm test` of mine: the lead's word (focused folders, the trial is the judge).
+
+### The disk, twice (9:27 and 9:42 AM MT), and its cause
+
+An 8.1 GB `tmp_pack` filled this sandbox's disk twice. Cause, likely by its timing and by 66 packs in the
+clone: git's automatic gc and repack after a fetch in a partial clone, not a lazy fetch. Ended by removing
+the temporary pack and by the clone's local config `gc.auto 0`, `maintenance.auto false`,
+`gc.autoDetach false`; every fetch, merge and push of mine also carries `-c gc.auto=0`. Nothing of the
+repo was lost; no file of the tree moved.
+
+### QUESTION, with my pick (rev 3, the Acolytes' file)
+
+Who sends the file's bodies (l.605, "the waves' rostered column budget")? My pick: the director's side (the
+enemies' agent's) requests the file's bodies in a line along a floor axis at the card's spacing and writes
+a file id and its bearing in each body's bag; formation.ts marches them by the frame's `march`, releases
+them and lays the bracket. I build that side of it after Fae Glamour (rev 2).
+
+---
+
+# Below: the lords of lands 5 to 8, as on branch agent/lords-2 at 6c0fc5f2 (copied whole)
+
 # The lords of lands 5 to 8 (L2), agent sample_mapper, branch agent/lords-2
 
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
