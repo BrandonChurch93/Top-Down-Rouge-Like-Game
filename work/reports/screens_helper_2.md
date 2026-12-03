@@ -29,7 +29,7 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
   its siblings and alone, and each is equal to the file as it came; 14 of 14 in that file pass). The press on `menu.settings.restore` is not the Settings reducer's (in its DEAD list): G hands it on.
   I had begun the row in the binder (G's cut of 3:39, part 3) and took it out again unpushed; nothing of it
   is on the branch.
-- MEASURED 4:35 AM MT, for K1 and G (tests/ui/binders/g2-kit.ts `pressable`, the file as composed in its
+- MEASURED 4:26 AM MT, for K1 and G (tests/ui/binders/g2-kit.ts `pressable`, the file as composed in its
   own window): the row `menu.settings.restore` is not a live control on three of the carried files:
   `packs_restore_answer_sideways_phone_t125`, `packs_restore_answer_sideways_phone_t150`,
   `packs_save_sideways_phone_t150`; on the other 21 files of `packs_save` and `packs_restore_answer` it is.
