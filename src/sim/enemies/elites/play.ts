@@ -1284,10 +1284,11 @@ function ready(state: State, e: Enemy, bag: EliteBag, cards: Card[], at: number)
  * THE TETHER ("Holds 2.80 to 4.60 L range while staying near her planted standard", l.265; "steps free
  * within 2.50 L of the staff", l.275; "glides sideways inside her 2.50 L tether", l.276): while the zone she
  * planted stands, the Sun-Priestess is never moved farther from its place than the card's `tether_L`.
- * PICK (the three lines name the distance and not what she does at its end): a step of the band that would
- * end beyond it is not taken and she stands; where the module's pursuit would take her beyond it she stands
- * too ('busy'); found beyond it (a shove, the crowd) she steps straight back toward the staff at her own
- * gait (the module's separation acts after her step: a crowd that walks into her may still carry her past it).
+ * RULED (the manager's BUILD-32, 2 (f): "the tether: yes; it binds her own steps, and found beyond it she
+ * steps straight back at her own gait (ENEMIES-elites.md l.276)"): a step of the band that would end beyond
+ * it is not taken and she stands; where the module's pursuit would take her beyond it she stands too
+ * ('busy'); found beyond it (a shove, the crowd) she steps straight back toward the staff at her own gait
+ * (the module's separation acts after her step: a crowd that walks into her may still carry her past it).
  * The tether is over with the zone. "Sideways" (l.276, a pose of the Recovery) is not built: within
  * the tether she moves as the band has her move. To undo: `leash` below, set null.
  *
