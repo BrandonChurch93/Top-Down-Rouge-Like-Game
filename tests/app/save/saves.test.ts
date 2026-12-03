@@ -167,6 +167,29 @@ describe('M11: a run saved, the page ended and opened again, resumes as the rule
     expect(saves.account().gold).toBe(rules.walletMax);
   });
 
+  it('a settled ride\'s record lying under a later ride is not offered as that ride: it goes, and the profile stands', async () => {
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    await page.ride(2);
+    const settled = [...store.kept.entries()].filter(([key]) => key.startsWith('run'));
+    await page.saves.settle(settlement(5));
+    const next = await startPage(store.door());
+    await next.ride(1);
+    // The store is left with the first ride's records where the second ride's should be.
+    for (const key of [...store.kept.keys()]) if (key.startsWith('run')) store.kept.delete(key);
+    for (const [key, text] of settled) store.kept.set(key, text);
+
+    const again = await openAgain(store.door());
+    expect(again.opened.run).toEqual({ kind: 'none' });
+    expect(again.sim).toBeNull();
+    expect([...store.kept.keys()].some((key) => key.startsWith('run'))).toBe(false);
+    expect(again.saves.account().gold).toBe(5);
+    expect(Object.keys(again.saves.account().receipts)).toEqual([runIdOf(0, SEED)]);
+    // The profile stands and the next ride is a third one.
+    const third = await startPage(store.door());
+    expect(third.saves.rides()).toBe(3);
+  });
+
   it('the next ride of a profile has another id and another count, across pages', async () => {
     const store = lastingStore();
     const page = await startPage(store.door());
