@@ -32,7 +32,7 @@
 // WAITS: nothing of the contract. The burst (runner.ts, WAITS for `runner.burst_s`) rides the same trail
 // faster when it is named.
 import type { BossFight, Json, Vec } from '../contract/index';
-import { dist, laySignOwn, signOwn } from './role';
+import { dist, footingOf, laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 import { fleeStep, runnerKit } from './runner';
 import type { Flight, RunnerSeams } from './runner';
@@ -84,10 +84,13 @@ export function headOff(): Signature<RunnerSeams> {
         const gap = runnerKit(ctx.data, state.meta.level.land).runLs / ctx.data.stepHz;
         const places = ctx.ticks(ctx.data.number('fox.path_preview_s'));
         const rider = state.rider.pos;
+        // The trail is laid round the solid props as the Runner rides round them (role.ts, fleeStep with
+        // its footing): the props of a ring stand still, so a place once on the trail stays free.
+        const footing = footingOf(state);
         const grow = (from0: Flight) => {
           let end = own.trail.length > 0 ? own.trail[own.trail.length - 1]! : from0;
           while (own.trail.length < places) {
-            end = fleeStep(ring, body.radius, rider, end, gap);
+            end = fleeStep(ring, body.radius, rider, end, gap, footing);
             own.trail.push(end);
           }
         };
@@ -108,6 +111,7 @@ export function headOff(): Signature<RunnerSeams> {
               head: next.head,
               turn: next.turn,
               wall: next.wall,
+              ...(next.round ? { round: next.round } : {}),
             };
             left = 0;
           }

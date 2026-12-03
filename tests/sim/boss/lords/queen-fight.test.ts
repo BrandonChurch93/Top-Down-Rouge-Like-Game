@@ -3,7 +3,7 @@
 // place the plan counts as safe.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Enemy, Shape, Vec } from '../../../../src/sim/contract/index';
+import type { AnyShape, Enemy, Vec } from '../../../../src/sim/contract/index';
 import type { LordOwn } from '../../../../src/sim/boss/lords/index';
 import { along, inShape, toWall } from '../../../../src/sim/boss/lords/geometry';
 import { hazards, kit, lordBody, rideTo } from './helpers';
@@ -66,7 +66,7 @@ function answering(): (f: LordFixture, o: LordOwn, body: Enemy) => Vec | null {
     if (now !== key && o.step === 'tell') {
       key = now;
       // Her copies are no marks (l.578 "A copy has no collision and no damage"): he reads the marks alone.
-      const marks: Shape[] = hazards(f).map((h) => h.shape);
+      const marks: AnyShape[] = hazards(f).map((h) => h.shape);
       const safe = (p: Vec): boolean =>
         Math.hypot(p.x - ring.x, p.y - ring.y) <= ring.r - k.wayOutClearL / 2
         && Math.hypot(p.x - body.pos.x, p.y - body.pos.y) >= body.radius + k.wayOutClearL / 2

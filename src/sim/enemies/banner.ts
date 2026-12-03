@@ -9,7 +9,7 @@
 import { addHazard } from '../contract/index';
 import type { Ctx, Enemy, JsonObject, State } from '../contract/index';
 import type { Hand, Host } from './frame';
-import { bagOf, dist, enter, inProgress, keysOf, linked, over, spendOwn, tierOf } from './hand';
+import { bagOf, dist, enter, inProgress, keysOf, linked, over, spendOwn, takePlace, tierOf } from './hand';
 import { NEUTRAL_CLASS, num, tierNum } from './reads';
 
 const ROLE = 'War Banner';
@@ -142,6 +142,8 @@ export const banner: Hand = {
     }
     // "An eligible unbuffed ally is inside radius" (l.412, l.423).
     if (tick < (k.cds[0] ?? 0) || rallyTargets(state, ctx, e).length === 0 || !underCap(state, e) || !host.mayStart(e)) return 'free';
+    // The land's place, asked last: "Non-damaging buffs count while announced" (l.38).
+    if (!takePlace(host, e)) return 'free';
     e.vel = { x: 0, y: 0 };
     enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
     // "No danger mark" (l.413): the broken outline of the aura at the bearer's feet, which hurts nothing.

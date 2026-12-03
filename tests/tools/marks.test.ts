@@ -11,7 +11,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BLOCK_CHUNK, BLOCK_PLACE, blocksOf, cborItem, jpegBlocks, jumbfBoxes, kindOf, markOf, pngChunks, readBlock, webpChunks } from '../../tools/lib/c2pa.mjs';
 import { hashLeavingOut, proofOf, SIGNATURES, toBeSigned } from '../../tools/lib/c2pa-proof.mjs';
-import { askOf, cells, check, coded, isTypeface, judge, MARKS, norm, recipeFor, refusedOf, refusedWord, rightsOf, rowsOf, saysWhy, secondOf, tableOf, termsOf, tracesOf } from '../../tools/marks.mjs';
+import { ENDINGS, LICENCE_NAME } from '../../src/app/doorways/rights.mjs';
+import { askOf, cells, check, coded, isPlainText, isTypeface, judge, MARKS, norm, recipeFor, refusedOf, refusedWord, rightsOf, rowsOf, saysWhy, secondOf, tableOf, termsOf, tracesOf } from '../../tools/marks.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const enc = new TextEncoder();
@@ -811,5 +812,82 @@ describe('a kept original that is a WebP, and a typeface', () => {
     expect(r.faults.length).toBeGreaterThan(0);
     expect(r.faults.every((f) => f.startsWith(`${PIECE}:`))).toBe(true);
     expect(r.faults.some((f) => f.includes('badmodel'))).toBe(true);
+  });
+});
+
+// ---- R49 of kit/REQUESTS.md (the lead's mail of Dec 3, 2026, 6:11 AM MT): a licence's text beside a font is a
+// text original, held by its sha256; no block, no row and no why-line are asked of it.
+describe('a licence\'s text that ships beside a font', () => {
+  const sha = (bytes: Uint8Array) => createHash('sha256').update(bytes).digest('hex');
+  const enc = new TextEncoder();
+  const FACE = `assets-src/part-one/fonts/Face-wght.${ENDINGS.font[0]!}`;
+  const WORDS = 'assets-src/part-one/fonts/Face-OFL.txt';
+  const face = Uint8Array.from([0, 1, 0, 0, 0, 12, 0, 128]);
+  const words = enc.encode('Copyright the makers of the face.\nThis Font Software is licensed under a licence.\n');
+  const said = `none: not generated. ${MARKS.noBlockSay}: a typeface`;
+  const PACK = `${MARKS.shipped}/ui`;
+  const shippedFace = `fonts/Face-wght.${ENDINGS.font[0]!}`;
+  const tree = (over: Record<string, Uint8Array | string> = {}, licence = 'fonts/OFL.txt', originals: Record<string, string> = { [FACE]: sha(face), [WORDS]: sha(words) }) => sourceOf({
+    'ASSETS.md': ledgerOf([row(FACE, said)]),
+    [FACE]: face,
+    [WORDS]: words,
+    [`${PACK}/${shippedFace}`]: face,
+    [`${PACK}/${licence}`]: words,
+    [`${PACK}/${MARKS.pack}`]: JSON.stringify({
+      packer: 'ui_kit', sheets: [{ file: shippedFace }, { file: licence }],
+      frames: { 'face/whole': { sheet: 0, from: [FACE] }, 'licence/whole': { sheet: 1, from: [WORDS] } },
+      sources: {}, originals,
+    }),
+    ...over,
+  });
+  const line = (r: { lines: string[] }, file: string) => r.lines.find((l) => l.startsWith(`${file}:`)) ?? '';
+
+  it('tells a text by its bytes: some, whole UTF-8, no picture\'s and no typeface\'s', () => {
+    expect(LICENCE_NAME.test('OFL.txt')).toBe(true);
+    expect(isPlainText(words)).toBe(true);
+    expect(isPlainText(enc.encode('Vollkorn, Grüße'))).toBe(true);
+    expect(isPlainText(new Uint8Array(0))).toBe(false);
+    expect(isPlainText(face)).toBe(false);
+    expect(isPlainText(signed('model-a-1'))).toBe(false);
+    expect(isPlainText(Uint8Array.from([0x61, 0xff, 0x62]))).toBe(false);
+  });
+
+  it('passes with no block, no row and no why-line: the sha256 as the pack holds it, the shipped file its copy', () => {
+    const r = check(tree());
+    expect(r.faults).toEqual([]);
+    expect(line(r, `${PACK}/fonts/OFL.txt`)).toContain(`from ${WORDS} (sha256 as the row holds, a licence's text beside a font: no block and no row are asked of it, the shipped file its copy byte for byte)`);
+    expect(r.texts).toEqual([{ path: WORDS, files: [`${PACK}/fonts/OFL.txt`], text: true, sha256: true, copies: true, faults: [] }]);
+  });
+
+  it('fails a text that is not the one the pack was written from, and a shipped licence that is not its copy', () => {
+    const moved = check(tree({ [WORDS]: enc.encode('other words') }));
+    expect(moved.faults.some((f) => f.startsWith(`${WORDS}: an original of ${PACK}/fonts/OFL.txt is not the file the row was written from`))).toBe(true);
+    const cut = check(tree({ [`${PACK}/fonts/OFL.txt`]: words.subarray(0, words.length - 1) }));
+    expect(cut.faults).toEqual([`${PACK}/fonts/OFL.txt: a licence that ships beside a font is not its original ${WORDS} byte for byte: a licence's text travels unchanged`]);
+    expect(cut.texts[0]!.copies).toBe(false);
+    const unheld = check(tree({}, 'fonts/OFL.txt', { [FACE]: sha(face) }));
+    expect(unheld.faults).toEqual([expect.stringContaining(`names the original ${WORDS} (frame licence/whole) with no sha256 under \`originals\``)]);
+    const gone = tree();
+    const without = { paths: gone.paths.filter((p) => p !== WORDS), read: gone.read };
+    expect(check(without).faults).toEqual([`${WORDS}: an original of ${PACK}/fonts/OFL.txt is not in the repo`]);
+  });
+
+  it('loosens nothing for a picture: one that ships under a licence\'s name fails by name', () => {
+    const picture = signed('model-a-1');
+    const r = check(tree({ [WORDS]: picture, [`${PACK}/fonts/OFL.txt`]: picture }, 'fonts/OFL.txt', { [FACE]: sha(face), [WORDS]: sha(picture) }));
+    expect(r.faults).toEqual([expect.stringContaining(`${WORDS}: an original of ${PACK}/fonts/OFL.txt: a licence's original is a text, and its bytes are a picture's (png)`)]);
+    expect(line(r, `${PACK}/fonts/OFL.txt`)).toContain('NOT a text by its bytes');
+  });
+
+  it('knows a licence by the build\'s rule alone: the same text under another name, or with no font beside it, is an original like any other', () => {
+    // A name that is no licence's, beside the font: held as a picture's original would be, and it fails.
+    const notes = check(tree({}, 'fonts/notes.txt'));
+    expect(notes.texts).toEqual([]);
+    expect(notes.faults.some((f) => f.startsWith(`${WORDS}: an original of ${PACK}/fonts/notes.txt carries no block`))).toBe(true);
+    expect(notes.faults.some((f) => f.includes(`has no row in the table ${MARKS.pictures}`))).toBe(true);
+    // A licence's name in a folder with no font.
+    const alone = check(tree({}, 'words/OFL.txt'));
+    expect(alone.texts).toEqual([]);
+    expect(alone.faults.some((f) => f.startsWith(`${WORDS}: an original of ${PACK}/words/OFL.txt carries no block`))).toBe(true);
   });
 });
