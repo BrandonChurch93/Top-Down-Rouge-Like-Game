@@ -173,6 +173,116 @@
     ],
     "setting": "ev_gold_runner_times_s"
   },
+  "prose": {
+    "CaptainRallyTargets": {
+      "raw": "Selects up to `CaptainRallyTargets` 6 nearest walking regulars",
+      "readFromProse": true,
+      "unit": "",
+      "value": 6
+    },
+    "GuardMultiplier": {
+      "raw": "reduces eligible direct frontal damage to half (`GuardMultiplier`)",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.5
+    },
+    "WarningBudget": {
+      "raw": "`WarningBudget` (2, 2, 2, 3, 3, 3, 3, 4 by land)",
+      "readFromProse": true,
+      "unit": "",
+      "values": [
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        4
+      ]
+    },
+    "boss_warning_field_clears_at_s": {
+      "raw": "At 1.0 s: the field clears",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 1
+    },
+    "cut_in_range_L": {
+      "raw": "- **When**: From 0.70 to 1.60 L, after approaching the assigned half",
+      "readFromProse": true,
+      "unit": "L",
+      "values": [
+        0.7,
+        1.6
+      ]
+    },
+    "cut_ins_active_max": {
+      "raw": "two active Cut-ins, one if this is the first lesson beat",
+      "readFromProse": true,
+      "unit": "",
+      "values": [
+        2,
+        1
+      ]
+    },
+    "flank_near_L": {
+      "raw": "Run until `flank_near_L` 1.70 L",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 1.7
+    },
+    "flanker_lead_cap_L": {
+      "raw": "`flanker_lead_cap_L` 1.25 L",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 1.25
+    },
+    "flanker_lead_time_s": {
+      "raw": "`flanker_lead_time_s` 0.40 s",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 0.4
+    },
+    "flanker_side_offset_L": {
+      "raw": "`flanker_side_offset_L` 0.85 L",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.85
+    },
+    "lesson_beat_s": {
+      "raw": "The 18 s `lesson_beat_s` reserves",
+      "readFromProse": true,
+      "unit": "s",
+      "value": 18
+    },
+    "stampede_lane_wide_L": {
+      "raw": "Fodder or Light, lane 2 L wide",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 2
+    },
+    "swarmer_hooks_in_progress_max": {
+      "raw": "At most two Swarmer Hooks in progress",
+      "readFromProse": true,
+      "unit": "",
+      "value": 2
+    },
+    "swarmer_hooks_in_progress_max_from_land": {
+      "raw": "Swarmer Hooks in progress; at most three from LA6 onward",
+      "readFromProse": true,
+      "unit": "",
+      "values": [
+        3,
+        6
+      ]
+    },
+    "travelling_band_thick_L": {
+      "raw": "Travelling bands are 0.6 L thick unless the card says otherwise",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.6
+    }
+  },
   "quarterBonusMarks": {
     "rows": [
       {

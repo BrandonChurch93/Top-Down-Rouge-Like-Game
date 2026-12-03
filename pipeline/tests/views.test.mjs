@@ -7,6 +7,7 @@ import path from 'node:path';
 import { ROOT, CONFIG, loadData, numbersIn } from './helpers.mjs';
 import { parseMd } from '../lib/md.mjs';
 import { readViews, ViewError } from '../lib/views.mjs';
+import { dropAddresses } from '../lib/util.mjs';
 
 const views = loadData('views.json');
 const prov = loadData('provenance/views.json');
@@ -114,4 +115,100 @@ test('views: the build fails when the words a pointer names are gone from the pl
     const changed = { ...settings, [name]: { ...settings[name], raw: `${settings[name].raw} and more` } };
     assert.throws(() => run(text, changed), ViewError, name);
   }
+});
+
+test('views: every value of the prose stands once in the plan, on the line its record names, with the numbers of its words; none is a setting', () => {
+  const names = Object.keys(views.prose);
+  assert.ok(names.length > 0);
+  assert.deepEqual(Object.keys(prov.prose.values).sort(), [...names].sort());
+  for (const name of names) {
+    const v = views.prose[name], p = prov.prose.values[name];
+    assert.equal(v.readFromProse, true, name);
+    assert.ok(planLine(p.file, p.line).includes(v.raw), `${name}: ${p.file}:${p.line}`);
+    assert.equal(fs.readFileSync(path.join(ROOT, p.file), 'utf8').split(v.raw).length - 1, 1, `${name}: the words stand once`);
+    assert.ok(!Object.hasOwn(settings, name), `${name} is no setting`);
+    assert.ok((v.value === undefined) !== (v.values === undefined), name);
+    const got = v.values ?? [v.value];
+    const digits = numbersIn(v.raw.replace(/`[^`]*`/g, ''));
+    const inWords = got.filter((n) => !digits.includes(n));
+    assert.ok(inWords.length === 0 || digits.length < got.length, `${name}: ${got} of "${v.raw}"`);
+    for (const n of got) assert.equal(typeof n, 'number', name);
+  }
+});
+
+test('views: a row of the where file that types a number, or whose words stand twice or not at all, fails the build', () => {
+  const planDir = path.dirname(CONFIG.plan.door);
+  const byPath = new Map();
+  for (const f of fs.readdirSync(path.join(ROOT, planDir)).filter((n) => n.endsWith('.md'))) byPath.set(`${planDir}/${f}`, parseMd(fs.readFileSync(path.join(ROOT, planDir, f), 'utf8')));
+  const wherePath = 'pipeline/views.where.tsv';
+  const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8').trimEnd();
+  const run = (extra) => readViews(byPath, planDir, settings, settingsProv, { path: wherePath, text: `${text}\n${extra}\n` });
+  const name = Object.keys(views.prose)[0], p = prov.prose.values[name];
+  const file = path.basename(p.file);
+  assert.throws(() => run(['a_new_view', file, views.prose[name].raw].join('\t')), /a number of the plan is never typed/);
+  assert.throws(() => run(['a_new_view', file, '<n> s'].join('\t')), /once is needed/);
+  assert.throws(() => run(['a_new_view', file, 'words the plan does not hold <n>'].join('\t')), /stand 0 times/);
+  assert.throws(() => run([name, file, 'x <n>'].join('\t')), ViewError);
+});
+
+test('kit cards: every "**Card" line of the bosses file is a card; a field stands on its own bullet; the label\'s time and every named measure are numbers of that bullet', () => {
+  const kit = loadData('kit-cards.json'), prov = loadData('provenance/kit-cards.json');
+  const lines = fs.readFileSync(path.join(ROOT, kit.file), 'utf8').split('\n');
+  assert.equal(kit.order.length, lines.filter((l) => l.startsWith('**Card ')).length);
+  assert.deepEqual(Object.keys(kit.cards).sort(), [...kit.order].sort());
+  let named = 0;
+  for (const code of kit.order) {
+    const card = kit.cards[code], p = prov[code];
+    assert.ok(lines[p.line - 1].startsWith(`**Card ${code}: ${card.name}** (${card.who})`), code);
+    assert.deepEqual(Object.keys(card.fields).sort(), [...card.fieldOrder].sort());
+    for (const label of card.fieldOrder) {
+      const f = card.fields[label], line = dropAddresses(lines[p.fields[label] - 1]);
+      assert.ok(line.startsWith(`- ${label}`) && line.endsWith(f.raw), `${code} ${label}`);
+      const numbers = numbersIn(line);
+      if (f.duration_s !== undefined) assert.ok(numbersIn(line.slice(0, line.length - f.raw.length)).includes(f.duration_s), `${code} ${label}`);
+      for (const [n, v] of Object.entries(f.named)) { assert.ok(numbers.includes(v), `${code} ${label} ${n}`); named++; }
+      for (const n of f.unclear) assert.ok(!Object.hasOwn(f.named, n), `${code} ${label} ${n}`);
+    }
+  }
+  assert.ok(named > 0);
+});
+
+test('enemy card measures: every named measure is a number of that field of that card (enemy-cards.json); a name of two numbers is listed, not given', () => {
+  const m = loadData('enemy-card-measures.json'), prov = loadData('provenance/enemy-card-measures.json');
+  const cards = new Map();
+  for (const c of loadData('enemy-cards.json').cards) if (!cards.has(c.heading)) cards.set(c.heading, c);
+  assert.ok(Object.keys(m).length > 0);
+  for (const [heading, fields] of Object.entries(m)) {
+    const card = cards.get(heading);
+    assert.ok(card, heading);
+    assert.equal(prov[heading].file, card.file);
+    for (const [label, f] of Object.entries(fields)) {
+      const numbers = numbersIn(card.fields[label].raw);
+      for (const [n, v] of Object.entries(f.named)) assert.ok(numbers.includes(v), `${heading} ${label} ${n}`);
+      for (const n of f.unclear) assert.ok(!Object.hasOwn(f.named, n));
+      assert.ok(planLine(card.file, prov[heading].fields[label]).includes(label), `${heading} ${label}`);
+    }
+  }
+});
+
+test('relics: one row for every setting of the relics, keyed by the setting\'s name, in the order of the plan\'s table, with the row\'s cells', () => {
+  const relics = loadData('relics.json'), prov = loadData('provenance/relics.json');
+  const head = relics.header[0].toLowerCase();
+  assert.deepEqual([...relics.order].sort(), Object.keys(settings).filter((k) => k.startsWith(`${head}_`)).sort());
+  const lines = relics.order.map((id) => prov.items[id].line);
+  assert.deepEqual(lines, [...lines].sort((a, b) => a - b));
+  for (const id of relics.order) {
+    const r = relics.items[id];
+    assert.deepEqual(Object.keys(r.cells).sort(), [...relics.header].sort());
+    assert.equal(planLine(prov.items[id].file, prov.items[id].line), `| ${relics.header.map((h) => r.cells[h]).join(' | ')} |`, id);
+    assert.equal(r.cells[relics.header[0]], r.name);
+  }
+});
+
+test('plan tables: index.ts imports every file of src/data/plan-tables, so no test opens them by path', () => {
+  const index = fs.readFileSync(path.join(ROOT, CONFIG.paths.data, 'index.ts'), 'utf8');
+  const files = fs.readdirSync(path.join(ROOT, CONFIG.paths.data, 'plan-tables'));
+  assert.ok(files.length > 0);
+  for (const f of files) assert.ok(index.includes(`from './plan-tables/${f}';`), f);
+  assert.equal(index.split("from './plan-tables/").length - 1, files.length);
 });

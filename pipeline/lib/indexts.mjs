@@ -3,7 +3,7 @@ import { cmp } from './util.mjs';
 
 const union = (names) => (names.length ? names.sort(cmp).map((n) => `\n  | ${JSON.stringify(n)}`).join('') : ' never');
 
-export function makeIndexTs({ views, settings, strings, rankCards, cues, music }) {
+export function makeIndexTs({ views, kitCardCodes, relicIds, planTableSlugs, settings, strings, rankCards, cues, music }) {
   const kinds = [...new Set(Object.values(settings).map((s) => s.kind))];
   // A switch is on or off: the two words are the plan's own (the Values cells of its flag settings name them).
   const flagWords = { on: true, off: false };
@@ -21,6 +21,10 @@ import weaponsJson from './weapons.json';
 import bossCardsJson from './boss-cards.json';
 import enemyCardsJson from './enemy-cards.json';
 import viewsJson from './views.json';
+import kitCardsJson from './kit-cards.json';
+import enemyCardMeasuresJson from './enemy-card-measures.json';
+import relicsJson from './relics.json';
+${planTableSlugs.map((n, i) => `import planTable${i}Json from './plan-tables/${n}.json';`).join('\n')}
 import manifestJson from './MANIFEST.json';
 
 export type SettingKind =${union(kinds)};
@@ -146,6 +150,9 @@ export const fusions = (weaponsJson as unknown as { fusions: Record<string, Fusi
 // The setting's own entry stays as it is; the plan file and line of a view are in ./provenance/views.json.
 export interface TimesByLevels { label: string; levels: number[]; times_s: number[]; marked: Record<string, number> }
 export interface TimesByLength { label: string; levelLength_s: number; times_s: number[] }
+/** A value that stands only in the plan's prose: one number (value) or several in the order of the words (values). */
+export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[] }
+export type ProseValueName =${union(Object.keys(views.prose))};
 export type CardWeightWord =${union([...views.cardWeights.order])};
 export interface Views {
   bossTimes: { setting: SettingName; rows: TimesByLevels[] };
@@ -155,6 +162,7 @@ export interface Views {
   cardWeights: { setting: SettingName; order: CardWeightWord[]; weights: Record<CardWeightWord, number>; inBrackets: Partial<Record<CardWeightWord, { words: string; weight: number }>> };
   gamblersBonesChestShift: { setting: SettingName; perRank: { points: number; fromItems: number; toItems: number }[]; example: { rank: number; odds: number[] } };
   frameStallPause: { value_s: number; raw: string; readFromProse: boolean };
+  prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
 
@@ -184,6 +192,66 @@ export const cardWeights = views.cardWeights;
 export const gamblersBonesChestShift = views.gamblersBonesChestShift;
 /** The frame stall after which the page pauses, in seconds. Read from the plan's prose: no setting holds it. */
 export function frameStallPauseS(): number { return views.frameStallPause.value_s; }
+
+/** A value of the plan's prose that no setting holds, as one number. Throws if the words hold several. */
+export function proseNumber(name: ProseValueName): number {
+  const v = views.prose[name].value;
+  if (v === undefined) throw new Error('the words of ' + name + ' hold several numbers: use proseNumbers');
+  return v;
+}
+/** The numbers of a value of the plan's prose, in the order of the plan's words (one number gives a list of one). */
+export function proseNumbers(name: ProseValueName): number[] {
+  const p = views.prose[name];
+  return p.values ? [...p.values] : [p.value as number];
+}
+
+// The kit cards of the bosses file (Card B1 and the rest): one field a bullet, in the plan's own words.
+/** A measure named by the plan's words beside it (radius_L, thick_L, from_L, duration_s ...). unclear: names the words give two numbers. */
+export interface NamedMeasures { named: Record<string, number>; unclear: string[] }
+export interface KitCardField extends CardField, NamedMeasures { duration_s?: number; note?: string }
+export type KitCardCode =${union([...kitCardCodes])};
+export interface KitCard { code: KitCardCode; name: string; who: string; after?: string; fieldOrder: string[]; fields: Record<string, KitCardField> }
+export const kitCards = (kitCardsJson as unknown as { cards: Record<KitCardCode, KitCard> }).cards;
+/** A kit card by its code. */
+export function kitCard(code: KitCardCode): KitCard { return kitCards[code]; }
+/** The time a kit card's field names in its label ("Strike, 0.15 s"), in seconds. Throws if the label names none. */
+export function kitCardDurationS(code: KitCardCode, field: string): number {
+  const d = kitCards[code].fields[field]?.duration_s;
+  if (d === undefined) throw new Error('the card ' + code + ' names no time in the label of ' + field);
+  return d;
+}
+/** A named measure of a kit card's field. Throws if the plan's words do not name it, or name two numbers by it. */
+export function kitCardNumber(code: KitCardCode, field: string, name: string): number {
+  const v = kitCards[code].fields[field]?.named[name];
+  if (v === undefined) throw new Error('the card ' + code + ' names no ' + name + ' in ' + field);
+  return v;
+}
+/** The named measures of the enemy cards, by the card's heading and the field's label (beside enemyCards' measures). */
+export const enemyCardMeasures = enemyCardMeasuresJson as unknown as Record<string, Record<string, NamedMeasures>>;
+/** A named measure of an enemy card's field. Throws if the plan's words do not name it, or name two numbers by it. */
+export function enemyCardNumber(heading: string, field: string, name: string): number {
+  const v = enemyCardMeasures[heading]?.[field]?.named[name];
+  if (v === undefined) throw new Error('the card ' + heading + ' names no ' + name + ' in ' + field);
+  return v;
+}
+
+// The relics, keyed by their setting names, in the order of the plan's table.
+export type RelicId =${union([...relicIds])};
+export interface Relic { setting: RelicId; name: string; cells: Record<string, string> }
+export interface Relics { file: string; section: string[]; header: string[]; order: RelicId[]; items: Record<RelicId, Relic> }
+export const relics = relicsJson as unknown as Relics;
+export function relic(id: RelicId): Relic { return relics.items[id]; }
+
+// The tables of the plan's files as the plan's own cells (the kept outputs the plan's check scripts read).
+export interface PlanFileTable { id: string; section: string[]; header: string[]; rows: string[][] }
+export interface PlanTableFile { file: string; tables: PlanFileTable[] }
+export type PlanTableName =${union([...planTableSlugs])};
+const planTableFiles = {
+${planTableSlugs.map((n, i) => `  ${JSON.stringify(n)}: planTable${i}Json,`).join('\n')}
+} as unknown as Record<PlanTableName, PlanTableFile>;
+export const planTableNames = Object.keys(planTableFiles) as PlanTableName[];
+/** Every table of one plan file, by the file's name without its ending (boss cards: "boss-cards--<file>"). */
+export function planTable(name: PlanTableName): PlanTableFile { return planTableFiles[name]; }
 
 /** The hash of the whole data set. A replay file names it. */
 export const DATA_SET_HASH: string = manifestJson.dataSetHash;

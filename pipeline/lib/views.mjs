@@ -11,6 +11,9 @@ const S_PER_MIN = 60; // seconds in a minute: a unit of time, not a number of th
 const CLOCK = /^(\d+):([0-5]\d)$/;
 const INT = /^\d+$/;
 const clock = (s) => { const m = CLOCK.exec(s); return m ? Number(m[1]) * S_PER_MIN + Number(m[2]) : null; };
+const NUM = '\\d+(?:\\.\\d+)?';
+/** Numbers the plan writes as words. */
+const NUMBER_WORDS = { half: 1 / 2, one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12 };
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
 /** "a, b (label); c, d (label)" : the lists of a cell and the label of each. */
@@ -148,33 +151,52 @@ export function readViews(byPath, planDir, settings, settingsProv, where) {
     prov.gamblersBonesChestShift = { ...s.at, how: 'the setting\'s text: the points moved per rank from the first count of items to each other, and the odds it names for one rank, in the order written' };
   }
 
-  // 5 and after: values that stand only in the prose, by the pointers of the where file.
+  // 5 and after: values that stand only in the prose. A row of the where file names the value, its plan file and
+  // the plan's own words around it, with <n> where a number stands, <w> where a number is written as a word and
+  // <list> where numbers stand apart by commas. The words must stand once in the file. The unit is the one
+  // the words give right after the first number (s or L), or none.
   const rows = parseTsv(where.text);
-  if (rows.header.join('\t') !== 'view\tplan_file\tline_holds') throw new ViewError(`${where.path}: the header must be view, plan_file, line_holds`);
-  const pointers = {};
+  if (rows.header.join('\t') !== 'view\tplan_file\tpattern') throw new ViewError(`${where.path}: the header must be view, plan_file, pattern`);
+  const prose = {}, proseProv = {};
   for (const r of rows.rows) {
-    const [view, planFile, holds] = r.cells;
-    if (!view || !planFile || !holds) throw new ViewError(`${where.path} line ${r.line}: three columns are needed`);
+    const [view, planFile, pattern] = r.cells;
+    const at = `${where.path} line ${r.line}`;
+    if (!view || !planFile || !pattern) throw new ViewError(`${at}: three columns are needed`);
+    if (/\d/.test(pattern.replace(/<n>|<w>|<list>/g, '').replace(/`[^`]*`/g, '').replace(/\bLA(?=<n>)/g, ''))) throw new ViewError(`${at}: the words hold a number; a number of the plan is never typed here`);
     const file = `${planDir}/${planFile}`, md = byPath.get(file);
-    if (!md) throw new ViewError(`${where.path} line ${r.line}: the plan file ${file} is not read`);
+    if (!md) throw new ViewError(`${at}: the plan file ${file} is not read`);
+    const kinds = [...pattern.matchAll(/<n>|<w>|<list>/g)].map((m) => m[0]);
+    if (!kinds.length) throw new ViewError(`${at}: the words name no place of a number (<n>, <w> or <list>)`);
+    const source = pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/<n>/g, `(${NUM})`).replace(/<w>/g, `(${Object.keys(NUMBER_WORDS).join('|')})`).replace(/<list>/g, `(${NUM}(?:, ${NUM})+)`);
+    const re = new RegExp(source, 'g');
     const hits = [];
-    md.lines.forEach((l, i) => { if (l.includes(holds)) hits.push(i + 1); });
-    if (hits.length !== 1) throw new ViewError(`${where.path} line ${r.line}: "${holds}" stands on ${hits.length} lines of ${file}; one is needed`);
-    if (Object.hasOwn(pointers, view)) throw new ViewError(`${where.path} line ${r.line}: the view ${view} stands twice`);
-    pointers[view] = { file, line: hits[0], text: md.lines[hits[0] - 1], holds };
+    md.lines.forEach((l, i) => { for (const m of l.matchAll(re)) hits.push({ line: i + 1, m }); });
+    if (hits.length !== 1) throw new ViewError(`${at}: the words "${pattern}" stand ${hits.length} times in ${file}; once is needed`);
+    if (Object.hasOwn(prose, view)) throw new ViewError(`${at}: the view ${view} stands twice`);
+    const numbers = kinds.flatMap((k, i) => {
+      const t = hits[0].m[i + 1];
+      return k === '<n>' ? [Number(t)] : k === '<w>' ? [NUMBER_WORDS[t]] : t.split(', ').map(Number);
+    });
+    const unit = /<(?:n|list)> (s|L)\b/.exec(pattern)?.[1] ?? '';
+    const rec = { unit, raw: hits[0].m[0], readFromProse: true };
+    if (kinds.length === 1 && kinds[0] !== '<list>') rec.value = numbers[0]; else rec.values = numbers;
+    prose[view] = rec;
+    proseProv[view] = { file, line: hits[0].line, how: `the plan's words "${pattern}" (${where.path} line ${r.line})` };
   }
-  const pointer = (view) => { if (!pointers[view]) throw new ViewError(`${where.path}: no line for the view ${view}`); return pointers[view]; };
 
-  // 5. The frame stall after which the page pauses: the first measure in code marks after the words.
+  // 5. The frame stall after which the page pauses: no setting holds it.
   {
-    const p = pointer('frameStallPause');
-    const after = p.text.slice(p.text.indexOf(p.holds) + p.holds.length);
-    const m = /^ `(\d+(?:\.\d+)?) s`/.exec(after);
-    if (!m) throw new ViewError(`${p.file}:${p.line}: no "\`<n> s\`" right after "${p.holds}"`);
-    values.frameStallPause = { value_s: Number(m[1]), raw: `${m[1]} s`, readFromProse: true };
-    prov.frameStallPause = { file: p.file, line: p.line, how: `the measure in code marks right after the words "${p.holds}"; no setting holds it` };
+    const name = 'frameStallPause';
+    if (!prose[name] || prose[name].unit !== 's' || typeof prose[name].value !== 'number') throw new ViewError(`${where.path}: no line of seconds for the view ${name}`);
+    values[name] = { value_s: prose[name].value, raw: /`([^`]+)`/.exec(prose[name].raw)[1], readFromProse: true };
+    prov[name] = { file: proseProv[name].file, line: proseProv[name].line, how: `the measure in code marks right after the words; no setting holds it (${where.path})` };
+    delete prose[name]; delete proseProv[name];
   }
+  for (const name of Object.keys(prose)) if (Object.hasOwn(settings, name)) throw new ViewError(`${where.path}: ${name} is a setting of the data; a view of the prose may not take its name`);
+  values.prose = prose;
+  prov.prose = { file: where.path, line: 1, how: 'each value by the plan\'s own words around it; its plan file and line stand under values', values: proseProv };
 
-  const counts = { views: Object.keys(values).length };
+  const counts = { views: Object.keys(values).length, proseValues: Object.keys(values.prose).length };
   return { values, provenance: prov, counts, names: Object.keys(values).sort(cmp) };
 }

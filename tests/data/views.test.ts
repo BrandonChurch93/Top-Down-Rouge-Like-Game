@@ -4,8 +4,10 @@ import { describe, expect, it } from 'vitest';
 import {
   bossTimeMarks, bossTimesS, cardWeights, eliteTimesS, frameStallPauseS, gamblersBonesChestShift, goldRunnerTimesS,
   levels, quarterBonusMarksS, settingFlag, settingNumber, settingWord, settings, views,
+  proseNumber, proseNumbers, kitCard, kitCards, kitCardDurationS, kitCardNumber, enemyCards, enemyCardMeasures, enemyCardNumber,
+  relics, relic, planTable, planTableNames,
 } from '../../src/data/index';
-import type { CardWeightWord, SettingName } from '../../src/data/index';
+import type { CardWeightWord, SettingName, ProseValueName, KitCardCode, RelicId, PlanTableName } from '../../src/data/index';
 
 const names = Object.keys(settings) as SettingName[];
 
@@ -71,5 +73,72 @@ describe('the readers of the views', () => {
     expect(frameStallPauseS()).toBe(views.frameStallPause.value_s);
     expect(views.frameStallPause.readFromProse).toBe(true);
     expect(frameStallPauseS()).toBeGreaterThan(settingNumber('sim_max_frame_dt_s'));
+  });
+});
+
+describe('the readers of the values of the prose, the kit cards, the relics and the plan\'s tables', () => {
+  it('give one number, or the numbers in the order of the words, and throw where the words hold several', () => {
+    const names = Object.keys(views.prose) as ProseValueName[];
+    expect(names.length).toBeGreaterThan(0);
+    for (const n of names) {
+      const p = views.prose[n];
+      expect(p.readFromProse).toBe(true);
+      if (p.values) { expect(proseNumbers(n)).toEqual(p.values); expect(() => proseNumber(n)).toThrow(); }
+      else { expect(proseNumber(n)).toBe(p.value); expect(proseNumbers(n)).toEqual([p.value]); }
+    }
+    const several = names.find((n) => views.prose[n].values)!;
+    proseNumbers(several).push(0);
+    expect(proseNumbers(several)).toEqual(views.prose[several].values);
+  });
+  it('give a kit card by its code, the time of a label and a named measure, and throw where the plan names none', () => {
+    const codes = Object.keys(kitCards) as KitCardCode[];
+    expect(codes.length).toBeGreaterThan(0);
+    let times = 0, named = 0;
+    for (const code of codes) {
+      const card = kitCard(code);
+      expect(card.code).toBe(code);
+      for (const label of card.fieldOrder) {
+        const f = card.fields[label]!;
+        if (f.duration_s === undefined) expect(() => kitCardDurationS(code, label)).toThrow();
+        else { expect(kitCardDurationS(code, label)).toBe(f.duration_s); times++; }
+        for (const [n, v] of Object.entries(f.named)) { expect(kitCardNumber(code, label, n)).toBe(v); named++; }
+        for (const n of f.unclear) expect(() => kitCardNumber(code, label, n)).toThrow();
+      }
+      expect(() => kitCardNumber(code, 'a field no card holds', 'duration_s')).toThrow();
+    }
+    expect(times).toBeGreaterThan(0);
+    expect(named).toBeGreaterThan(0);
+  });
+  it('give the named measures of an enemy card beside its measures, each a measure of that field', () => {
+    const headings = Object.keys(enemyCardMeasures);
+    expect(headings.length).toBeGreaterThan(0);
+    for (const h of headings) {
+      const card = enemyCards.find((c) => c.heading === h)!;
+      for (const [label, f] of Object.entries(enemyCardMeasures[h]!)) for (const [n, v] of Object.entries(f.named)) {
+        expect(enemyCardNumber(h, label, n)).toBe(v);
+        expect(card.fields[label]!.raw).toContain(String(v).split('.')[0]);
+      }
+    }
+    expect(() => enemyCardNumber(headings[0]!, 'a field no card holds', 'duration_s')).toThrow();
+    expect(() => enemyCardNumber('a card the plan does not hold', 'Strike', 'duration_s')).toThrow();
+  });
+  it('give the relics by their setting names, every one a setting, in the table\'s order', () => {
+    const ids: RelicId[] = relics.order;
+    expect(ids.length).toBe(names.filter((n) => n.startsWith(relics.header[0]!.toLowerCase() + '_')).length);
+    for (const id of ids) {
+      expect(settings[id]).toBeDefined();
+      expect(relic(id).setting).toBe(id);
+      expect(Object.keys(relic(id).cells).sort()).toEqual([...relics.header].sort());
+    }
+  });
+  it('give every table of every plan file by the file\'s name', () => {
+    const tableNames: PlanTableName[] = planTableNames;
+    expect(tableNames.length).toBeGreaterThan(0);
+    for (const n of tableNames) {
+      const t = planTable(n);
+      expect(t.file.endsWith('.md')).toBe(true);
+      expect(t.tables.length).toBeGreaterThan(0);
+      for (const table of t.tables) for (const row of table.rows) expect(row.length).toBe(table.header.length);
+    }
   });
 });
