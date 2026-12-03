@@ -12,6 +12,9 @@ What it does, and nothing else:
   3. the band's width is taken evenly about the white-hot middle (the wider of the two measured halves, twice);
   4. writes pieces/trail.png: LENGTH band widths of the sheet's middle long and FRAME band widths high, the
      white-hot line on the frame's middle row, and pieces/index.json.
+  5. MEASURES the rows of the frame that hold any paint at all (paintedRows) and the share of the frame's
+     height, taken evenly about its middle, that holds them (paintedOfFrame): outside it two lengths of
+     trail share no paint (src/world/effects/mutations.ts, TRAIL.painted).
 Nothing is scaled, no colour is repainted and nothing is painted in or out.
 """
 import hashlib, json, os
@@ -63,8 +66,13 @@ def main():
     piece = px[y0:y0 + FRAME * band, x0:x0 + length]
     os.makedirs(os.path.join(HERE, 'pieces'), exist_ok=True)
     Image.fromarray(piece, 'RGBA').save(os.path.join(HERE, 'pieces', 'trail.png'))
+    painted = np.nonzero(piece[:, :, 3].max(axis=1) > 0)[0]
+    frame_h = FRAME * band
+    painted_rows = [int(painted.min()), int(painted.max()) + 1]
+    painted_half = max(frame_h / 2 - painted_rows[0], painted_rows[1] - frame_h / 2)
     index = {'sheet': SHEET, 'sha256': sha, 'sheetSize': [w, h], 'middleRow': middle, 'bandRows': [top, bottom], 'bandPx': band,
              'frame': [length, FRAME * band], 'frameAt': [x0, y0], 'bandOfFrame': 1 / FRAME, 'lengthInBands': LENGTH,
+             'paintedRows': painted_rows, 'paintedOfFrame': round(2 * painted_half / frame_h, 4),
              'rowsPaintedShare': [round(float(rows[middle - half:middle + half].mean()), 3), round(float(rows[y0:middle - half].mean()), 3), round(float(rows[middle + half:y0 + FRAME * band].mean()), 3)]}
     json.dump(index, open(os.path.join(HERE, 'pieces', 'index.json'), 'w'), indent=2)
     open(os.path.join(HERE, 'pieces', 'index.json'), 'a').write('\n')

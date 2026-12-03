@@ -27,12 +27,13 @@ import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import { levelId } from '../../../sim/contract/data';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
-import { ANY, enter, entered, frame, frameInfo, install, lookFor, unregister } from '../../index';
+import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unregister } from '../../index';
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
-import { GUARD, PACK, mutationLines, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
+import { GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
+import { MUTATION_FIRE, trailFire } from '../mutations';
 import { RING_LOOKS } from '../rings';
 import type { RingLook } from '../rings';
 
@@ -54,7 +55,13 @@ let wants: string[] = [];
 /** The weapons' shapes of the rules (state.shapes) as they began, since the run's start: for the search of a tick to show. */
 let begun: { tick: number; weapon: string; form: string; kind: string; phase: string; until: number }[] = [];
 const begunIds = new Set<number>();
+/** The turns of the fire line's trail since the run's start: the tick a stamp was laid, the degrees it turned from the stamp before, its length in L. */
+const turns: { tick: number; deg: number; wayL: number }[] = [];
+let lastStamp: { x0: number; y0: number; x1: number; y1: number; way: number } | null = null;
 /** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
+/** The tick the page's rider begins to weave at; -1: never. The turn of a leg of the weave: two fifths of a round, the star of five points. */
+let weaveFrom = -1;
+const WEAVE_TURN = (4 * Math.PI) / 5;
 function inputs(state: State, hz: number): InputBody[] {
   const overlay = state.run.overlay;
   if (overlay !== null) {
@@ -78,6 +85,14 @@ function inputs(state: State, hz: number): InputBody[] {
       if (at >= 0) return [{ type: 'pick', position: at }];
     }
     return [{ type: 'pick', position: 0 }];
+  }
+  // `weave`: from that tick the rider turns back across his own way, a new leg every stamp of the fire line's
+  // trail, each turned WEAVE_TURN from the one before: a star, whose legs cross (for a still of stamps that
+  // share a place; another ride than without from that tick on, and the still says so).
+  if (weaveFrom >= 0 && state.clock.tick >= weaveFrom) {
+    const leg = Math.floor((state.clock.tick - weaveFrom) / Math.max(1, trailStampTicks()));
+    const a = (weaveFrom / (ROUND_S * hz)) * 2 * Math.PI + leg * WEAVE_TURN;
+    return [{ type: 'steer', x: Math.round(Math.cos(a) * STEER_GRID) + 0, y: Math.round(Math.sin(a) * STEER_GRID) + 0 }];
   }
   const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;
   // `+ 0` so that no minus zero goes into an input.
@@ -155,6 +170,8 @@ const effectsDev = {
     seen = [];
     begun = [];
     begunIds.clear();
+    turns.length = 0;
+    lastStamp = null;
     return { w: run.state.view.w, h: run.state.view.h };
   },
   /**
@@ -200,6 +217,16 @@ const effectsDev = {
         if (begunIds.has(sh.id)) continue;
         begunIds.add(sh.id);
         begun.push({ tick: sim.state.clock.tick, weapon: sh.weapon, form: sh.form, kind: sh.shape.kind, phase: sh.phase, until: sh.until });
+        // where the fire line's trail turns: the newest stamp against the one before it (for a still of two stamps that share a place)
+        if (sh.weapon === 'mutation_fire' && sh.shape.kind === 'capsule') {
+          const c = sh.shape as unknown as { x0: number; y0: number; x1: number; y1: number };
+          const way = Math.hypot(c.x1 - c.x0, c.y1 - c.y0);
+          if (lastStamp && way > 0 && lastStamp.way > 0 && lastStamp.x1 === c.x0 && lastStamp.y1 === c.y0) {
+            const cos = ((c.x1 - c.x0) * (lastStamp.x1 - lastStamp.x0) + (c.y1 - c.y0) * (lastStamp.y1 - lastStamp.y0)) / (way * lastStamp.way);
+            turns.push({ tick: sim.state.clock.tick, deg: Math.round((Math.acos(Math.max(-1, Math.min(1, cos))) * 180) / Math.PI), wayL: Math.round(way * 100) / 100 });
+          }
+          lastStamp = { ...c, way };
+        }
       }
       scene.tick(sim.state, report.events);
     }
@@ -222,11 +249,70 @@ const effectsDev = {
     scene.tick({ ...st, shapes: [...(st.shapes ?? []), pulse] } as unknown as State, []);
     return r;
   },
+  /** From this tick the page's rider weaves across his own way (`inputs`); -1: never. Said before the run is ridden. */
+  weave(fromTick: number): number { weaveFrom = fromTick; return weaveFrom; },
+  /**
+   * THE CONTROL of the trail's cap, for a still alone: true names for the fire line's shapes the same painter
+   * with every stamp laid whole, as if alone (mutations.ts, `trailFire`, `asOne` false: what the game never
+   * asks); false names the game's own lines again.
+   */
+  trailWhole(on: boolean): void {
+    if (!on) { installEffects(); return; }
+    const whole = trailFire(frameInfo, effects, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL(), false);
+    register('shape', MUTATION_FIRE, ANY, (item, sink) => { if (item.shape === 'capsule') whole(item, sink); });
+  },
+  /**
+   * MEASURED for a still: the stamps of the fire line's trail in the picture last shown (the model's own
+   * list, read only), laid once as the game lays them and once whole (the control) into a sink that only
+   * keeps what is laid, and the opacity drawn read on a grid of `per` places a width of the band: at a place,
+   * every length whose picture holds it, each at its fullest, the paints over each other and the lights
+   * added (the reading of tests/world/effects/mutations.test.ts). Answers the stamps, the lengths laid, the
+   * cap of the data, the most drawn the game's way and the control's way, the places of the grid where the
+   * control is over the cap (the places stamps share), and the most the game draws at those.
+   */
+  trailRead(per = 16): { stamps: number; lengths: number; cap: number; most: number; wholeMost: number; sharedPlaces: number; mostAtShared: number; places: number } {
+    const cap = settingNumber('weapon_ground_alpha_max');
+    const listed = (scene as unknown as { model: { out: WorldItem[] } }).model.out.filter((it) => it.kind === 'shape' && it.look === MUTATION_FIRE && it.shape === 'capsule' && it.endAt === undefined);
+    type Laid = { x: number; y: number; sx: number; sy: number; rot: number; alpha: number; add: boolean; ax: number; ay: number };
+    const lay = (asOne: boolean): Laid[] => {
+      const laid: Laid[] = [];
+      const sink = { now: need().state.clock.tick, add: () => undefined, picture: (_f: string, x: number, y: number, sx: number, sy: number, rot: number, _t: number, alpha: number, ax?: number, ay?: number, add?: boolean) => { laid.push({ x, y, sx, sy, rot, alpha, add: add === true, ax: ax ?? 0.5, ay: ay ?? 0.5 }); } } as unknown as WorldSink;
+      const paint = trailFire(frameInfo, effects, cap, trailStampTicks(), trailBandL(), asOne);
+      for (const it of listed) paint(it, sink);
+      return laid;
+    };
+    const at = (laid: Laid[], px: number, py: number): number => {
+      let clear = 1, light = 0;
+      for (const p of laid) {
+        const c = Math.cos(p.rot), sn = Math.sin(p.rot);
+        const u = (px - p.x) * c + (py - p.y) * sn, v = -(px - p.x) * sn + (py - p.y) * c;
+        const len = Math.abs(p.sx), u0 = p.sx > 0 ? -p.ax * len : -(1 - p.ax) * len;
+        if (!(u > u0 && u < u0 + len && v > -p.ay * p.sy && v < (1 - p.ay) * p.sy)) continue;
+        if (p.add) light += p.alpha; else clear *= 1 - p.alpha;
+      }
+      return 1 - clear + light;
+    };
+    const game = lay(true), whole = lay(false);
+    const out = { stamps: listed.length, lengths: game.length / 2, cap, most: 0, wholeMost: 0, sharedPlaces: 0, mostAtShared: 0, places: 0 };
+    if (!whole.length) return out;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+    for (const p of whole) { const r = Math.abs(p.sx) + p.sy; x0 = Math.min(x0, p.x - r); x1 = Math.max(x1, p.x + r); y0 = Math.min(y0, p.y - r); y1 = Math.max(y1, p.y + r); }
+    const step = (2 * (listed[0]?.size ?? 0)) / per;
+    if (!(step > 0)) return out;
+    for (let y = y0; y <= y1; y += step) for (let x = x0; x <= x1; x += step) {
+      const g = at(game, x + step / 3, y + step / 7), w = at(whole, x + step / 3, y + step / 7);
+      if (w > 0) out.places++;
+      out.most = Math.max(out.most, g);
+      out.wholeMost = Math.max(out.wholeMost, w);
+      if (w > cap + 1e-9) { out.sharedPlaces++; out.mostAtShared = Math.max(out.mostAtShared, g); }
+    }
+    return out;
+  },
   /** The weapons the page's rider takes where a hand offers one, the first named first; none: the first card of every hand. Said before the run is ridden. */
   want(list: string[]): string[] { wants = [...list]; return wants; },
   /** The weapons' shapes that began since the run's start, and what the knight carries now: weapon, form, rank. */
-  shapes(): { begun: typeof begun; build: { weapon: string; form: string; rank: number }[]; mutation: Record<string, number> } {
-    return { begun, mutation: { ...need().state.build.mutation }, build: need().state.build.weapons.map((w) => ({ weapon: String(w.item), form: String(w.form), rank: w.rank })) };
+  shapes(): { begun: typeof begun; turns: typeof turns; build: { weapon: string; form: string; rank: number }[]; mutation: Record<string, number> } {
+    return { begun, turns, mutation: { ...need().state.build.mutation }, build: need().state.build.weapons.map((w) => ({ weapon: String(w.item), form: String(w.form), rank: w.rank })) };
   },
   /** What was seen since the last call, with each place as a point of this window. */
   deaths(): { type: string; tick: number; px: number; py: number; guarded: boolean; inView: boolean }[] {
