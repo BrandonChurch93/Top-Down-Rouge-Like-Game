@@ -1,0 +1,1889 @@
+{
+ "screen": "Pause, pause_stats",
+ "screen_id": "UI61",
+ "shape": "ipad",
+ "proposals": [
+  "Pause draws no X. Why: RESUME is its way out and its main action; an X beside the title would be a second control for the same thing (LR-K5 (2) would give it one).",
+  "A Build row shows no stat tags. Why: the tags are what one rank adds, not a total, and twelve rows must stay short enough to read under the thumb.",
+  "With a keyboard or a controller the tab keys stand at the two ends of the tab row and a legend with RESUME and CONFIRM stands at the foot of the panel at the left. Why: M25 puts the legend at the foot at the left; a cap beside the thing it changes needs no word.",
+  "On the sideways phone at Text size 100% the head's rule is not drawn. Why: N5 keeps it where the height holds it; with the key legend under the actions the left column has not the height, and the head is one in every moment, with touch or keys.",
+  "On the sideways phone at Text size 100% the left column is as wide as the actions ask, with their icons, at the highest step that leaves a Build row its figure at the right end of the marks' line: 372 pt, where RESTART and LEAVE stand at equal widths at the 0.72 step (P2-24). Why: `pause 2` gives the group the higher step where the column has more; the list is what the player came to read.",
+  "`Damage dealt` over the Build list stands half a small pad above the first row, and the list gives it that line; the Stats tab has no such line, so its list begins higher. Why: P2C-59 sets the head on a line of its own over the list; a line kept empty on Stats would cost its rows.",
+  "At Text size 150% the label on a weapon's damage line takes two lines beside the figure; on the sideways phone, where its first word alone is wider than that room, it takes the line above the figure. Why: the label and a figure of seven digits do not stand on one line there; the figure keeps the row's right end, so the figures stay in one column (P2C-59).",
+  "On the iPad and the computer the key legend stands under the actions where the left column has the height, else at the foot of the list's column. Why: the four actions keep their icons, one under the other as painted. The panel is as high as the fourteen Stats rows ask, up to the page (P2C-30); on the computer the page (984 px) is taken, not the screen less two pads (1,040 px).",
+  "The moment with the focus on the tab is built on the upright phone too. Why: a controller can be paired with a phone, and the ring must be seen clear of the tab row at its narrowest.",
+  "The scrolled moment carries six weapons and six relics as an illustration, not the fixture's build. Why: the fixture carries four items; the list must be shown full and moved, with its last rows in view.",
+  "Time has no icon in the run's numbers; gold, kills and hits have theirs. Why: the kit has no clock icon and the HUD shows the clock as bare digits; the label says it."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -392.5,
+      -229.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      210.5,
+      -229.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      812.5,
+      -229.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -392.5,
+      179.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      210.5,
+      179.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      812.5,
+      179.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -392.5,
+      587.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      210.5,
+      587.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      812.5,
+      587.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "foe 1 shadow",
+     "box": [
+      328.5,
+      284.5,
+      41.5,
+      15.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 1",
+     "box": [
+      323.5,
+      231.5,
+      52.0,
+      61.5
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 2 shadow",
+     "box": [
+      382.5,
+      226.5,
+      42.5,
+      16.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 2",
+     "box": [
+      377.0,
+      173.5,
+      53.0,
+      61.5
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 3 shadow",
+     "box": [
+      654.0,
+      250.0,
+      51.0,
+      19.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 3",
+     "box": [
+      647.5,
+      198.5,
+      64.0,
+      61.5
+     ],
+     "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 4 shadow",
+     "box": [
+      619.5,
+      469.5,
+      41.0,
+      15.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 4",
+     "box": [
+      614.5,
+      416.0,
+      51.5,
+      61.5
+     ],
+     "picture": "art/cache/enemy_la1_siege_sapper.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 5 shadow",
+     "box": [
+      304.0,
+      454.5,
+      41.5,
+      15.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 5",
+     "box": [
+      299.0,
+      401.5,
+      52.0,
+      61.5
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 6 shadow",
+     "box": [
+      550.0,
+      185.0,
+      42.5,
+      16.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 6",
+     "box": [
+      544.5,
+      132.0,
+      53.0,
+      61.5
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 7 shadow",
+     "box": [
+      422.5,
+      543.5,
+      41.0,
+      15.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 7",
+     "box": [
+      417.5,
+      490.0,
+      51.0,
+      61.5
+     ],
+     "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 8 shadow",
+     "box": [
+      703.0,
+      350.5,
+      41.5,
+      15.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 8",
+     "box": [
+      698.0,
+      297.5,
+      52.0,
+      61.5
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      479.5,
+      397.5,
+      65.5,
+      20.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      469.0,
+      342.5,
+      86.0,
+      67.0
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      486.0,
+      412.5,
+      51.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      487.0,
+      413.5,
+      39.0,
+      3.0
+     ],
+     "fill": "#c8262a"
+    },
+    {
+     "name": "damage number 164 shade",
+     "box": [
+      547.5,
+      106.0,
+      47.0,
+      28.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 14.0
+    },
+    {
+     "name": "damage number 164",
+     "box": [
+      550.5,
+      106.0,
+      41.0,
+      28.0
+     ],
+     "style": "number_gold",
+     "size": 22,
+     "scales": false,
+     "text": "164",
+     "free": true
+    },
+    {
+     "name": "damage number 96 shade",
+     "box": [
+      706.5,
+      271.5,
+      35.0,
+      28.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 14.0
+    },
+    {
+     "name": "damage number 96",
+     "box": [
+      709.5,
+      271.5,
+      29.0,
+      28.0
+     ],
+     "style": "number_gold",
+     "size": 22,
+     "scales": false,
+     "text": "96",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    950.0,
+    37.0,
+    64.0,
+    64.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 32.0,
+   "state": "dimmed",
+   "pin": "top_right"
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "dim": "play",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    10.0,
+    32.0,
+    932.0,
+    17.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    124.0,
+    53.0,
+    200.0,
+    36.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      200.0,
+      36.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.8160377358490566
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    168.5,
+    53.0,
+    141.0,
+    36.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 22,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    35.0,
+    53.0,
+    119.0,
+    36.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    10.0,
+    46.0,
+    50.0,
+    50.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    63.5,
+    53.0,
+    76.0,
+    36.0
+   ],
+   "style": "small",
+   "size": 20,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 21
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    23.0,
+    58.5,
+    24.0,
+    25.0
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    670.0,
+    53.0,
+    132.0,
+    36.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    684.5,
+    57.5,
+    27.0,
+    27.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    720.5,
+    53.0,
+    67.0,
+    36.0
+   ],
+   "style": "number",
+   "size": 22,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "624"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    810.0,
+    53.0,
+    132.0,
+    36.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    824.5,
+    57.5,
+    27.0,
+    27.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    860.5,
+    53.0,
+    67.0,
+    36.0
+   ],
+   "style": "number",
+   "size": 22,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "2,504"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "Pause panel",
+   "box": [
+    118.0,
+    88.0,
+    788.0,
+    641.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Pause panel head crest",
+     "box": [
+      242.0,
+      -32.0,
+      303.5,
+      80.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Pause panel head crest sprig left",
+       "box": [
+        0.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Pause panel head crest sprig right",
+       "box": [
+        178.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Pause panel head crest seal",
+       "box": [
+        112.0,
+        0.0,
+        80.0,
+        80.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Pause panel head crest seal star",
+         "box": [
+          21.0,
+          20.0,
+          38.5,
+          40.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "Pause panel head word",
+     "box": [
+      275.5,
+      51.0,
+      237.0,
+      60.0
+     ],
+     "style": "title",
+     "size": 60.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "run.pause.title"
+    },
+    {
+     "name": "Pause panel head rule",
+     "box": [
+      254.0,
+      103.0,
+      280.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "Pause panel head rule left",
+       "box": [
+        0.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "Pause panel head rule right",
+       "box": [
+        149.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "Pause panel head rule diamond",
+       "box": [
+        135.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "run so far",
+   "box": [
+    138.0,
+    209.5,
+    293.5,
+    163.0
+   ],
+   "role": "read",
+   "part": "plate.stat",
+   "children": [
+    {
+     "name": "stat Time label",
+     "box": [
+      12.0,
+      20.5,
+      116.0,
+      24.0
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "lines": 2,
+     "text_key": "run.pause.stat_time"
+    },
+    {
+     "name": "stat Time value",
+     "box": [
+      12.0,
+      44.5,
+      116.0,
+      35.0
+     ],
+     "style": "number",
+     "size": 24,
+     "scales": true,
+     "text": "07:42",
+     "free": true
+    },
+    {
+     "name": "stat Gold so far label",
+     "box": [
+      136.5,
+      20.5,
+      145.0,
+      24.0
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "lines": 2,
+     "text_key": "run.pause.stat_gold"
+    },
+    {
+     "name": "stat Gold so far value",
+     "box": [
+      136.5,
+      44.5,
+      145.0,
+      35.0
+     ],
+     "style": "number",
+     "size": 24,
+     "scales": true,
+     "lines": 2,
+     "icon": "icon.coin",
+     "icon_h": 27.5,
+     "gap": 4.0,
+     "text": "624",
+     "free": true
+    },
+    {
+     "name": "stat rule Gold so far",
+     "box": [
+      132.0,
+      31.0,
+      1.0,
+      38.0
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    },
+    {
+     "name": "stat Hits taken label",
+     "box": [
+      12.0,
+      83.5,
+      127.5,
+      24.0
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "lines": 2,
+     "text_key": "run.pause.stat_hits"
+    },
+    {
+     "name": "stat Hits taken value",
+     "box": [
+      12.0,
+      107.5,
+      127.5,
+      35.0
+     ],
+     "style": "number",
+     "size": 24,
+     "scales": true,
+     "lines": 2,
+     "icon": "icon.hits_taken",
+     "icon_h": 27.5,
+     "gap": 4.0,
+     "text": "—",
+     "free": true
+    },
+    {
+     "name": "stat Kills label",
+     "box": [
+      147.5,
+      83.5,
+      134.0,
+      24.0
+     ],
+     "style": "small",
+     "size": 16,
+     "scales": true,
+     "lines": 2,
+     "text_key": "run.pause.stat_kills"
+    },
+    {
+     "name": "stat Kills value",
+     "box": [
+      147.5,
+      107.5,
+      134.0,
+      35.0
+     ],
+     "style": "number",
+     "size": 24,
+     "scales": true,
+     "lines": 2,
+     "icon": "icon.boss_skull",
+     "icon_h": 27.5,
+     "gap": 4.0,
+     "text": "2,504",
+     "free": true
+    },
+    {
+     "name": "stat rule Kills",
+     "box": [
+      143.0,
+      94.0,
+      1.0,
+      38.0
+     ],
+     "fill": "linear-gradient(#0000,#b58a2e,#0000)"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    445.5,
+    209.5,
+    440.5,
+    64.0
+   ],
+   "children": [
+    {
+     "name": "tab BUILD",
+     "box": [
+      0.0,
+      0.0,
+      216.5,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "run.pause.tab_build",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): one row of 2, equal widths (216, 216.5); every label 26 pt on one line; 67.0 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab STATS",
+     "box": [
+      224.5,
+      0.0,
+      216.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "run.pause.tab_stats"
+    }
+   ]
+  },
+  {
+   "name": "stats list",
+   "clip": "y",
+   "box": [
+    445.5,
+    281.5,
+    440.5,
+    427.5
+   ],
+   "content_h": 564.5,
+   "children": [
+    {
+     "name": "stats row",
+     "box": [
+      0.0,
+      0.0,
+      424.5,
+      564.5
+     ],
+     "children": [
+      {
+       "name": "stats row 1",
+       "box": [
+        0.0,
+        0.0,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 1 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_health"
+        },
+        {
+         "name": "stats row 1 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.hud.health",
+         "vars": {
+          "hp": 79,
+          "max_hp": 100
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 1 rule",
+       "box": [
+        0.0,
+        32.0,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 2",
+       "box": [
+        0.0,
+        35.0,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 2 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_armour"
+        },
+        {
+         "name": "stats row 2 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": "0 HP"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 2 rule",
+       "box": [
+        0.0,
+        67.0,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 3",
+       "box": [
+        0.0,
+        70.0,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 3 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_speed"
+        },
+        {
+         "name": "stats row 3 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": "4.20 L/s"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 3 rule",
+       "box": [
+        0.0,
+        102.0,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 4",
+       "box": [
+        0.0,
+        105.0,
+        424.5,
+        55.0
+       ],
+       "children": [
+        {
+         "name": "stats row 4 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          55.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_might"
+        },
+        {
+         "name": "stats row 4 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          55.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": "1.08×"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 4 rule",
+       "box": [
+        0.0,
+        162.0,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 5",
+       "box": [
+        0.0,
+        165.0,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 5 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_area"
+        },
+        {
+         "name": "stats row 5 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": "1.00×"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 5 rule",
+       "box": [
+        0.0,
+        197.0,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 6",
+       "box": [
+        0.0,
+        200.0,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 6 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_attack_rate"
+        },
+        {
+         "name": "stats row 6 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": "1.00×"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 6 rule",
+       "box": [
+        0.0,
+        232.0,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 7",
+       "box": [
+        0.0,
+        235.0,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 7 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_crit"
+        },
+        {
+         "name": "stats row 7 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": "5%"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 7 rule",
+       "box": [
+        0.0,
+        267.0,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 8",
+       "box": [
+        0.0,
+        270.0,
+        424.5,
+        59.5
+       ],
+       "children": [
+        {
+         "name": "stats row 8 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          59.5
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_chest_luck"
+        },
+        {
+         "name": "stats row 8 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          59.5
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": "0 percentage points"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 8 rule",
+       "box": [
+        0.0,
+        331.5,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 9",
+       "box": [
+        0.0,
+        334.5,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 9 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_pickup"
+        },
+        {
+         "name": "stats row 9 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": "1.50 L"
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 9 rule",
+       "box": [
+        0.0,
+        366.5,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 10",
+       "box": [
+        0.0,
+        369.5,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 10 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_reroll_left"
+        },
+        {
+         "name": "stats row 10 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": 1
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 10 rule",
+       "box": [
+        0.0,
+        401.5,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 11",
+       "box": [
+        0.0,
+        404.5,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 11 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_banish_left"
+        },
+        {
+         "name": "stats row 11 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": 1
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 11 rule",
+       "box": [
+        0.0,
+        436.5,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 12",
+       "box": [
+        0.0,
+        439.5,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 12 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_hold_left"
+        },
+        {
+         "name": "stats row 12 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": 1
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 12 rule",
+       "box": [
+        0.0,
+        471.5,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 13",
+       "box": [
+        0.0,
+        474.5,
+        424.5,
+        55.0
+       ],
+       "children": [
+        {
+         "name": "stats row 13 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          55.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_redraw_left"
+        },
+        {
+         "name": "stats row 13 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          55.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": 0
+         }
+        }
+       ]
+      },
+      {
+       "name": "stats row 13 rule",
+       "box": [
+        0.0,
+        531.5,
+        424.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "stats row 14",
+       "box": [
+        0.0,
+        534.5,
+        424.5,
+        30.0
+       ],
+       "children": [
+        {
+         "name": "stats row 14 label",
+         "box": [
+          0.0,
+          0.0,
+          198.5,
+          30.0
+         ],
+         "style": "small",
+         "size": 20,
+         "scales": true,
+         "align": "left",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_revive_left"
+        },
+        {
+         "name": "stats row 14 value",
+         "box": [
+          212.5,
+          0.0,
+          212.0,
+          30.0
+         ],
+         "style": "number_gold",
+         "size": 22,
+         "scales": true,
+         "align": "right",
+         "lines": 2,
+         "line_height": 1.1,
+         "text_key": "run.pause.stat_value",
+         "vars": {
+          "stat_value": 0
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "RESUME",
+   "box": [
+    138.0,
+    386.0,
+    293.5,
+    80.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 38.0,
+   "scales": false,
+   "icon": "icon.resume",
+   "icon_h": 40.0,
+   "text_key": "run.pause.resume"
+  },
+  {
+   "name": "SETTINGS",
+   "box": [
+    138.0,
+    479.0,
+    293.5,
+    68.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 30.0,
+   "scales": false,
+   "icon": "icon.gear",
+   "icon_h": 34.0,
+   "text_key": "run.pause.settings"
+  },
+  {
+   "name": "RESTART",
+   "box": [
+    138.0,
+    560.0,
+    293.5,
+    68.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 30.0,
+   "scales": false,
+   "icon": "icon.restart",
+   "icon_h": 34.0,
+   "text_key": "run.pause.restart"
+  },
+  {
+   "name": "LEAVE",
+   "box": [
+    138.0,
+    641.0,
+    293.5,
+    68.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 30.0,
+   "scales": false,
+   "icon": "icon.quit",
+   "icon_h": 34.0,
+   "text_key": "run.pause.leave"
+  }
+ ]
+}
