@@ -6,6 +6,24 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### COMPOSER 5 (Dec 3, 2026, 7:55 AM MT): the gate over the other 35 modules, counts only
+
+- MEASURED, `lay.py <module> --prove`, one module at a time, three Text sizes, four shapes: 35 modules,
+  2256 of the planning's files rebuilt: 1764 byte-equal, 432 equal but for the root of a path, 60 differ,
+  0 not on origin/main. The table by module is in `pipeline/compose/README.md`.
+- The 60 that differ are `land_view`'s (5 moments): the `ref` line alone, MEASURED line by line. The planning's
+  module names `/tmp/land_view_ref/...` and the planning's files on main name `references/drafts/round-6/clean/...`;
+  the two disagree on main. The gate exits 1 for it and I did not teach the gate to pass it.
+- Two cures of `pipeline/compose/lay.py` on the way: ROOTS' third root (3dac8a21; `boss_warning` 12 files
+  now equal but for the root, was 12 differ) and a cache picture opened by its relative name (`land_rules`
+  84 equal, was "a layout not built").
+- With the 14 screens of COMPOSER 4: 49 modules, 3913 files, 3253 byte-equal, 600 equal but for the
+  root, 60 differ. The cache: 368 built, 368 equal to CACHE-SHA256.txt (807 listed), 0 differ.
+- This older section's "32 exit 0" line below is replaced by this one: 34 exit 0, `land_view` exit 1.
+- After the `lay.py` cure of this rev: `title --prove` run again, 84 equal; `node --test pipeline/tests`
+  130 pass, 0 fail. NOT DONE: the other 13 screens were not run again (the cure answers only for a path that
+  did not open before it: STATED by the code, not run).
+
 ### STORE MEDALLION 1 (Dec 3, 2026, 7:50 AM MT): a turn is not shown on the Store's weapons; my pick for the lead's (3) taken back
 
 - MY PICK OF 7:38 AM MT WAS WRONG, and the line of O76 it came from ("the arrows are not drawn on the Store's

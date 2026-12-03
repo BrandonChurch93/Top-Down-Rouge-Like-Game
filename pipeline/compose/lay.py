@@ -42,6 +42,9 @@ def _load(name, path):
     sys.modules[name] = m; spec.loader.exec_module(m); return m
 
 
+REL_CACHE = 'art/cache/'      # dk.art.path's own name of a cache picture, from the composer's root
+
+
 def _stage(tool, cache):
     """Put the composer on the path and keep it from writing where it stands: the picture cache goes to `cache`.
     The art library is the planning's (<tool>/art/artlib.py), its pictures read from the repo's git objects."""
@@ -57,6 +60,7 @@ def _stage(tool, cache):
         if isinstance(fp, str) and not os.path.exists(fp):
             if fp.startswith(KIT_AT): fp = os.path.join(REPO, fp[len(KIT_AT):])          # the planning's parts.json names its kit pictures from another root: read them from this repo
             elif os.path.abspath(fp).startswith(at): fp = os.path.join(cache, os.path.abspath(fp)[len(at):])      # a cache picture: it stands in `cache`, not beside the composer
+            elif fp.startswith(REL_CACHE): fp = os.path.join(cache, fp[len(REL_CACHE):])      # the same picture by the name dk.art.path returns, read by a module that stands at the composer's root (land_rules)
         return real_open(fp, *a, **k)
     Image.open = open_
     if not os.path.exists(os.path.join(shapes.ROOT, 'kit', 'kit_parts.json')):        # the composer's kit/ is in no tree: the kit's list is the repo's
