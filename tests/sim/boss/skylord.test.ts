@@ -3,7 +3,7 @@
 // data (the settings `skylord.*`, the kit cards' named measures, the plan's words by the data's views), never
 // from the role's own kit.
 import { describe, expect, it } from 'vitest';
-import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, proseNumber } from '../../../src/data/index';
+import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../../src/data/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { NEAR, at, events, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
@@ -208,6 +208,46 @@ describe('card S1, Swoop (l.429 to l.437)', () => {
     expect(h.phase).toBe('spent');
   });
 
+  it('its printed footprint (contract 3, H7) is the whole lane from the tick its tell began and stands whole through the dive, while what hurts travels: the herd\'s back moves down the lane (ENEMIES-animation.md l.113 "the lane behind it is cleared")', () => {
+    const f = fixture();
+    const { h } = swoop(f);
+    const lane = structuredClone(h.shape) as Extract<typeof h.shape, { kind: 'capsule' }>;
+    const began = f.state.clock.tick;
+    // On the tell the hazard's shape is the lane, and the footprint says the same of its own (no shared object).
+    expect(h.mark).toEqual({ kind: 'stampede', shape: lane, from: began });
+    expect(h.mark!.shape).not.toBe(h.shape);
+    untilPhase(f, 'strike', 'swoop');
+    const length = Math.hypot(lane.x1 - lane.x0, lane.y1 - lane.y0);
+    const way = { x: (lane.x1 - lane.x0) / length, y: (lane.y1 - lane.y0) / length };
+    const dive = h.endAt - h.liveAt;
+    const leading = kitNumber('S1', 'Strike', 'leading_L');
+    let last = -Infinity;
+    for (let k = 1; k <= dive; k++) {
+      // The footprint is the whole lane on every tick of the strike; the hazard's shape is no longer it.
+      expect(h.mark).toEqual({ kind: 'stampede', shape: lane, from: began });
+      expect(h.shape).not.toEqual(lane);
+      // What the scene reads: the lane and its way off the footprint, what hurts off the hazard's shape, and
+      // the herd's back as that shape's middle along the way less its radius.
+      const hurt = h.shape as Extract<typeof h.shape, { kind: 'capsule' }>;
+      const mid = { x: (hurt.x0 + hurt.x1) / 2, y: (hurt.y0 + hurt.y1) / 2 };
+      const half = Math.hypot(hurt.x1 - hurt.x0, hurt.y1 - hurt.y0) / 2;
+      const along = (mid.x - lane.x0) * way.x + (mid.y - lane.y0) * way.y;
+      // It is on the lane's middle line.
+      expect(-(mid.x - lane.x0) * way.y + (mid.y - lane.y0) * way.x).toBeCloseTo(0, 9);
+      const back = along - half - hurt.r;
+      // The back is the front less the card's leading part, and it moves on with every tick.
+      expect(back).toBeCloseTo((length * k) / dive - leading, 9);
+      expect(back).toBeGreaterThan(last);
+      last = back;
+      // Behind the back nothing hurts; just ahead of it the lane's middle does.
+      expect(inside(h.shape, { x: lane.x0 + way.x * (back - NEAR), y: lane.y0 + way.y * (back - NEAR) })).toBe(false);
+      expect(inside(h.shape, { x: lane.x0 + way.x * (back + NEAR), y: lane.y0 + way.y * (back + NEAR) })).toBe(true);
+      if (k < dive) tick(f);
+    }
+    // At the dive's last tick the back stands the leading part short of the lane's far end.
+    expect(last).toBeCloseTo(length - leading, 9);
+  });
+
   it('perches at the lane\'s far end, inside the wall, open for the card\'s time; then the Rookery Call', () => {
     const f = fixture();
     const { h } = swoop(f);
@@ -365,7 +405,9 @@ describe('card S4, Cross Swoop (the stronger form; l.462 to l.470)', () => {
     expect(second.own).toEqual({ mark_state: 'preview' });
     // The contract's words of it: an outline of the whole lane from the lock, whose tell begins at the first dive's end.
     expect(second.mark).toEqual({ kind: 'stampede', shape: second.shape, from: f.state.clock.tick, preview: true });
-    expect(first.mark).toBeUndefined();
+    // The first lane's printed footprint is its whole lane too, and no preview (H7; the scene reads it).
+    expect(first.mark).toEqual({ kind: 'stampede', shape: first.shape, from: f.state.clock.tick });
+    expect(first.mark!.shape).not.toBe(first.shape);
     expect(first.tellAt).toBe(f.state.clock.tick);
     expect(second.tellAt).toBe(first.endAt);
     // The timeline (l.468). The stronger form's first loop tells longer as every first loop (l.159).
@@ -381,10 +423,17 @@ describe('card S4, Cross Swoop (the stronger form; l.462 to l.470)', () => {
     const f = fixture(true);
     const { first, second } = cross(f);
     const secondLane = structuredClone(second.shape) as { x0: number; y0: number; x1: number; y1: number };
+    const firstLane = structuredClone(first.shape);
     untilPhase(f, 'strike', 'cross');
     expect(own(f).dive).toBe(1);
-    // While the first dive runs the second lane is still its preview.
-    until(f, () => f.state.clock.tick === first.endAt - 1, 'the last tick of the first dive');
+    // While the first dive runs the second lane is still its preview, and the first lane's footprint stands whole.
+    const firstMark = structuredClone(first.mark);
+    expect(firstMark).toEqual({ kind: 'stampede', shape: firstLane, from: first.tellAt });
+    until(f, () => {
+      expect(first.mark).toEqual(firstMark);
+      expect(first.shape).not.toEqual(firstLane);
+      return f.state.clock.tick === first.endAt - 1;
+    }, 'the last tick of the first dive');
     expect(first.phase).toBe('live');
     expect(second.phase).toBe('tell');
     expect(second.own).toEqual({ mark_state: 'preview' });
@@ -402,7 +451,13 @@ describe('card S4, Cross Swoop (the stronger form; l.462 to l.470)', () => {
     expect(f.state.clock.tick).toBe(second.liveAt);
     expect(second.phase).toBe('live');
     expect(standing(f).filter((h) => h.phase === 'live')).toHaveLength(1);
-    until(f, () => own(f).phase === 'perch', 'the perch');
+    until(f, () => {
+      if (own(f).phase !== 'strike') return own(f).phase === 'perch';
+      // Through its own dive the second lane's footprint stands whole, while what hurts travels.
+      expect(second.mark).toEqual({ kind: 'stampede', shape: secondLane, from: first.tellAt });
+      expect(second.shape).not.toEqual(secondLane);
+      return false;
+    }, 'the perch');
     expect(f.state.clock.tick).toBe(second.endAt);
     expect(second.phase).toBe('spent');
     expect(f.fight.open).toBe(true);
