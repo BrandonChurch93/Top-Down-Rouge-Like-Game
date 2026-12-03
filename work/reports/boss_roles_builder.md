@@ -23,11 +23,11 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
-## BOMBARDIER r1: the Bombardier, Bo1 to Bo4 (Dec 3, 2026, 3:58 AM MT)
+## BOMBARDIER r1: the Bombardier, Bo1 to Bo4 (Dec 3, 2026, 3:55 AM MT)
 
 Files: `src/sim/boss/bombardier.ts`, `tests/sim/boss/bombardier.test.ts` (32 tests: 29 pass, 3 todo).
-Nothing else of the tree is touched. Holds main 1f6cef35 (T23). The MEASURED counts of the whole run are
-in the section's last block, written when the run ended.
+Code rev 3d4c6ce (holds main 1f6cef35, T23). Nothing else of the tree is touched. The MEASURED counts of
+the whole run are in the section's last block, written when the run ended.
 
 ### What it holds
 
@@ -114,6 +114,15 @@ in the section's last block, written when the run ended.
 14. The band: nearer than its near end it backs off at Walk, farther than its far end it walks in, within
     the nearer length it flees at Run (l.362).
 15. The Great Barrel's run: away from where the rider stood when the barrel was set (l.406).
+
+### MEASURED (3:47 to 3:54 AM MT, on 3d4c6ce, which holds main 1f6cef35)
+
+- `npm test` (plan-values --check, tsc --noEmit, vitest), whole, exit 0: 247 files, 246 passed, 0 failed, 1 skipped; 3,502 tests, 3,441 passed, 0 failed, 50 skipped, 11 todo.
+- `npm run build`, exit 0: dist/ holds 703 files, 18,233,357 bytes; 0 paths that are not relative; 0 outside addresses.
+- `npx vitest run tests/sim/boss` (3:47 AM MT, the same tree): 29 files, 417 passed, 0 failed, 10 skipped, 11 todo.
+- `tests/sim/boss/bombardier.test.ts`: 32 tests, 29 passed, 3 todo (two of how it moves, one of the kit's stun: the data's names of DV17).
+- `npx tsc --noEmit` exit 0; `npm run mathcheck`: the same bits.
+- NOT MEASURED: a ridden fight of the Bombardier under J's frame (roles.ts does not list it yet); the trial tree trial/t24.
 
 ## MARKSMAN r1: the Marksman, M1 to M4 (Dec 3, 2026, 3:27 AM MT)
 
