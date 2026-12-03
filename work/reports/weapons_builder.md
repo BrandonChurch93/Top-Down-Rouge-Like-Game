@@ -2,6 +2,51 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS P2, C1 + C2 + C3 — rev 679cb94 (Dec 3, 2026, 1:22 AM MT)
+
+### What the rev holds
+
+- All 18 weapons and all 6 fusions of the data have a file. `tests/sim/weapons/registry.test.ts`: `NOT_YET` is empty; `weaponOf` throws on no weapon and no fusion of the data.
+- C3, mine (86b8bbf, c824f62), each a new file and a new test, one line of registry.ts:
+  - `src/sim/weapons/frostfire_maelstrom.ts`, `tests/sim/weapons/frostfire_maelstrom.test.ts` (15 tests)
+  - `src/sim/weapons/cathedral_of_dawn.ts`, `tests/sim/weapons/cathedral_of_dawn.test.ts` (15 tests)
+- C3, the helper's (agent/weapons-2 b9c8865 merged as 5f57004, b01fe1b merged as 679cb94): `the_wild_hunt.ts` (19 tests), `stormward_snares.ts` (21 tests). The first merge brought main 89d4251 with it.
+- Exports added to files of this wave, no rule changed: `iron_snares.ts` (`Snare`, `drop`, `spring`, `dropOnCooldown`), `pyre_nova.ts` (`bandAt`), `saints_ray.ts` (`inBeam`), the helper's `storm_falcons.ts` (`Flock`, `flock`).
+- The two Phase 1 tests mended, by the lead's word of 1:03 AM MT (86b8bbf): `ground.test.ts` measures the Ray's turn at every rank and both facings; `recipes.test.ts` holds the pool against the data.
+
+### MEASURED
+
+- `npm test` on 679cb94, started 1:16 AM MT: Test Files 183 passed, 1 failed (184); Tests 2718 passed, 1 failed, 32 skipped (2751). The one failure is `tests/sim/integration/run-wall.test.ts` "in a real fight a push meets the ring's wall": another owner's, named by the lead as going green on the bed.
+- `npx tsc --noEmit` on 679cb94: clean. `npm run build` on 679cb94: exit 0, dist/ 698 files, 13.06 MiB.
+- `npm test` on c824f62 (before the last merge), 1:11 AM MT: files 182 passed, 1 failed; tests 2695 passed, 1 failed, 32 skipped. Same one failure.
+- Frostfire Maelstrom, one still ordinary foe at half the radius, by a probe at 1:21 AM MT: 47.55 against the check's 46.9 (see Faults 7).
+- The helper's per-file numbers for its two fusions are STATED by it (136 passed in 8 files at b9c8865; 187 passed in 9 files at b01fe1b); the whole run above holds them.
+
+### PICKS of Phase 2 (41 comment lines that open with the word, in 11 files)
+
+Mine, 16: the 10 of C1 below, and
+- `frostfire_maelstrom.ts` (4): a ring grows for the Pyre's hit span `w_pyre_hit_s`, with the Pyre's start radius and band (BALANCE-weapons.md l.1033, l.1115, l.1239: the time stands in words alone); the ice ring starts on the tick the cooldown starts, no wind-up (l.1032); a shatter does not thaw the foe (l.1115); the Burn's basis is the fire ring's hit without the shatter (l.1115; check_weapons.py l.490).
+- `cathedral_of_dawn.ts` (2): the flash is one tick, the tick its cooldown starts, no wind-up (l.1129); a foe two beams cross is hit once a flash (l.1129).
+
+Helper's, 25: the 16 of C2 below, `the_wild_hunt.ts` (5), `stormward_snares.ts` (4). They are listed with their plan lines in its mails and its report file.
+
+Stand-ins, not PICKs: `plan_words.ts` (below); `frostfire_maelstrom.ts` reads the frame's Freeze mark `status.frozenUntil` by name, since frame.ts exports no reader and is not edited before T21 LANDED.
+
+### Faults of the plan or the data (added to the six below)
+
+7. Frostfire Maelstrom, the shatter share. check_weapons.py l.457 has `shatter_share=0.4`; BALANCE-weapons.md l.1116 says "Freeze immunity of 4.0 s stops every second pair". By the settings (status_freeze_s 0.75 + status_freeze_immunity_s 4.0 against a 2.4 s cooldown) a still ordinary foe shatters on 1 pair in 2, a share of 0.5. MEASURED 47.55 against 46.9, inside the check's tolerance; the test holds the column to the tolerance and counts the shatters exactly.
+8. Frostfire Maelstrom on an elite: boss_freeze_resistance halves the Freeze to 0.375 s, shorter than the 0.6 s delay, so the fire ring never shatters an elite, a giant or a boss with these settings (MEASURED in the test, computed from the settings). The plan's words (l.1115) do not say whether that is meant.
+9. Cathedral of Dawn, `One target` 27.6 and `Crowd` 209.8 are the model's own counts (beam_lone_share 0.3; H foes in the smoke; 1.2 foes a beam, check_weapons.py l.501 to l.508). No one crowd a run can stand up gives them. The test runs the whole cases either side of each count and reads the column between them.
+10. Cathedral of Dawn, "turned with the facing" (l.1130): the row's six beams 60 deg apart are the same star after a half turn, and the knight faces only the screen's right or left, so the turn cannot be seen or tested with this row.
+11. Cathedral of Dawn, the smoke's tick 0.25 s is 15 ticks; one rank of the attack speed upgrade (up_attack_speed 0.03) shortens it by less than a whole tick, so it changes nothing until more ranks are held (MEASURED: the test uses the upgrade at every rank).
+
+### NOT DONE
+
+- No `.real.test.ts` for the four new fusions: the order asks it of the weapons of C1 and C2; `tests/sim/weapons/real_ride.ts` reads `checkRows`, which holds no fusion's row.
+- The five stand-ins of mutation.ts; `weaponFired` and its beats, `statusLaid`, `shockSpent`, `state.shapes`, `Enemy.shown` (wait on T21 LANDED and CONTRACT 3).
+- plan_words.ts onto the data's views (waits on DV14 reaching main).
+- A reader of the Freeze in frame.ts (waits on T21 LANDED).
+
 ## WEAPONS P2, C1 + C2 — rev 2232e3e (Dec 3, 2026, 1:02 AM MT)
 
 ### What the rev holds
