@@ -4,6 +4,7 @@
 // the card's name, the land. What an event leaves out, this file remembers from the events before it and from
 // the run's start, and from nothing else: no state of the rules, no clock, no stream. The same events in the
 // same order give the same signals, so the riders count a run headless with the table the app counts with.
+import { dataTable, dataTableHas, settingNumbers } from '../data/index';
 import type { DataId, EnemyForm, RunStart, SimEvent } from '../sim/contract/index';
 import { KEY_JOIN } from './triggers';
 import type { Signal, TriggerName } from './triggers';
@@ -24,13 +25,17 @@ export interface SoundMemory {
   alive: Record<string, number>;
   /** True when a level was earned since the last hand opened: the next hand is no link of a chain. */
   earned: boolean;
+  /** The stage each line of the mount's mutations has reached, by the line's word in lower case. */
+  stages: Record<string, number>;
+  /** The fights whose role is a lord's, by fight number. */
+  lords: Record<number, true>;
 }
 
 /** The land's code of a level's id: "LA3" of "LA3.7". */
 export const landOf = (level: RunStart['level']): string => level.split('.')[0]!;
 
 export function newMemory(start: RunStart): SoundMemory {
-  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], alive: {}, earned: false };
+  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], alive: {}, earned: false, stages: {}, lords: {} };
 }
 
 /** A count's step and its floor: the reader's own, no number of the game. */
@@ -71,6 +76,37 @@ function goes(memory: SoundMemory, body: DataId, form: EnemyForm, out: Signal[])
   if (left(FORM_MARK + form) <= NONE) out.push(signal('lastGone.form', form));
 }
 
+/** The two words of `riderMoved`'s key, and the ring's wall among what the rider bumps into. */
+const MOVING = 'moving';
+const STOPPED = 'stopped';
+const RING_WALL = 'ringWall';
+
+/** The fight's role word a lord fills (the contract's BossFight.role, B7). */
+const LORD = 'lord';
+
+/**
+ * A weapon's named moment is keyed by the weapon. A line of the mount's mutations fires as `mutation_<line>`
+ * from no slot (the contract's weaponFired: `slot` is under NONE): its cue is the stage's own (game-plan/SOUND.md
+ * l.365 to l.382, X007 to X024), so the key is the id of the stage the line has reached, as the data's table of
+ * the mutations names it. A line whose stage no event told keeps the line's own id.
+ */
+function firedBy(memory: SoundMemory, event: Extract<SimEvent, { type: 'weaponFired' }>): DataId {
+  if (event.slot >= NONE) return event.weapon;
+  const line = Object.keys(memory.stages).find((word) => event.weapon.endsWith(`_${word}`));
+  if (line === undefined || !dataTableHas('mutations', line)) return event.weapon;
+  return dataTable('mutations').rows[line].stages?.find((stage) => stage.stage === memory.stages[line])?.id ?? event.weapon;
+}
+
+/**
+ * A gem's size word. The contract's `size` is the gem's tier by `gem_tier_breaks`, NONE the small one; the sound
+ * list has one cue for "small or middle" (P001) and one for "large or merged" (P002): large is the tier past
+ * the last break. A gem that holds merged experience is a large gem (HIS RULING, the manager's mail BUILD-22,
+ * Dec 3, 2026, 3:39 AM MT: "the merge of l.353 goes into the LARGE gem", BALANCE.md l.353,
+ * GAME-PLAN-systems.md l.133), so the size alone tells P002.
+ */
+const LARGE = 'large';
+const isLarge = (size: number | undefined): boolean => size !== undefined && size >= settingNumbers('gem_tier_breaks').length;
+
 /** The signals of the run's beginning: the app's own moment, the land's, and the starter in hand. */
 export function signalsOfStart(memory: SoundMemory, start: RunStart): Signal[] {
   const out = [signal('runBegins'), signal('runBegins.land', memory.land)];
@@ -90,14 +126,17 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       break;
     case 'enemyHit': {
       const of = memory.bodies[event.id];
+      // A hit no weapon of the rider dealt (the contract's `source: 'enemy'`, H13: a Sapper's blast) is credited
+      // to no weapon, whatever `weapon` holds; a null there is no weapon either.
+      const weapon: DataId | null = event.source === 'enemy' ? null : (event.weapon as DataId | null);
       // A weapon first seen in a hit (a loan, a weapon of a chest) is carried from then.
-      carries(memory, event.weapon, out);
+      carries(memory, weapon, out);
       if (event.guarded) {
         // PICK (game-plan/ENEMIES-behaviours.md l.163, and the contract's note on enemyHit: a shield spark and no flinch of
         // the body): a guarded hit sounds as the guard (E050, E051) and not as the body struck.
         if (of) out.push(signal('enemyHit.guarded', of.body));
       } else if (of) out.push(signal('enemyHit.body', of.body), signal('enemyHit.form', of.form));
-      out.push(signal('enemyHit.weapon', event.weapon));
+      if (weapon !== null) out.push(signal('enemyHit.weapon', weapon));
       if (event.crit) out.push(signal('enemyHit.crit'));
       if (event.smite) out.push(signal('enemyHit.smite'));
       break;
@@ -121,7 +160,9 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       out.push(signal('riderHealed', event.source));
       break;
     case 'pickupCollected':
-      out.push(signal('pickupCollected', event.kind));
+      // A large gem sounds as P002 and not as P001 too ("small or middle", game-plan/SOUND.md l.1460, l.1461).
+      if (isLarge(event.size)) out.push(signal('pickupCollected.size', LARGE));
+      else out.push(signal('pickupCollected', event.kind));
       break;
     case 'levelEarned':
       memory.earned = true;
@@ -168,10 +209,12 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       carries(memory, event.into, out);
       break;
     case 'mutationStage':
+      memory.stages[event.element.toLowerCase()] = event.stage;
       out.push(signal('mutationStage', event.element.toLowerCase()));
       break;
     case 'eliteArrived':
       out.push(signal('eliteArrived', event.body));
+      if (event.veteran) out.push(signal('eliteArrived.veteran'));
       break;
     case 'eliteWithdrawn':
       out.push(signal('eliteWithdrawn'));
@@ -182,13 +225,26 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
     case 'bossWarning':
       memory.cards[event.fight] = event.card;
       out.push(signal('bossWarning', event.card), signal('bossWarning.land', memory.land));
+      if (event.dread) out.push(signal('bossWarning.dread'));
+      if (event.role === LORD) {
+        memory.lords[event.fight] = true;
+        out.push(signal('bossWarning.lord', event.card));
+      }
       break;
     case 'fieldCleared':
       out.push(signal('fieldCleared'));
       break;
     case 'ringLocked': {
       const card = memory.cards[event.fight];
-      if (card !== undefined) out.push(signal('ringLocked', card));
+      if (event.role === LORD) memory.lords[event.fight] = true;
+      // PICK (game-plan/SOUND.md l.1689, S018: "From ring lock to the death of a boss, Giant, Runner or Dread boss";
+      // l.1690, S020: "From ring lock to the last hit on a lord"): a lord's ring sounds by the lords' rows and not by
+      // the rows of "a boss" too. The contract sends ringLocked and, later, bossKilled for a lord's fight as for any
+      // (B4: "bossKilled stays for the ring's end"); of those the sound keeps what a ring does in its land (the wall
+      // that rises and breaks) and sends the fight's own part as the lord's. To undo: send both.
+      if (memory.lords[event.fight]) {
+        if (card !== undefined) out.push(signal('ringLocked.lord', card));
+      } else if (card !== undefined) out.push(signal('ringLocked', card));
       out.push(signal('ringLocked.land', memory.land));
       break;
     }
@@ -198,7 +254,9 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       break;
     }
     case 'bossKilled':
-      out.push(signal('bossKilled', event.card), signal('bossKilled.land', memory.land));
+      // A lord's death sounds at lordKilled (the pick at ringLocked above): the ring's end keeps the land's part.
+      if (!memory.lords[event.fight]) out.push(signal('bossKilled', event.card));
+      out.push(signal('bossKilled.land', memory.land));
       if (!event.last) out.push(signal('levelGoesOn.land', memory.land));
       break;
     case 'revivePrompt':
@@ -210,12 +268,77 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
     case 'runEnded':
       out.push(signal('runEnded', event.route), signal('runEnded.mount', event.route, memory.mount));
       break;
+    // --- CONTRACT 3: the events it added. None sounds until its owner sends it. -----------------------
+    case 'attackBeat':
+      out.push(signal('attackBeat', event.body, event.attack, event.beat));
+      break;
+    case 'enemyBeat':
+      out.push(signal('enemyBeat', event.body, event.beat));
+      break;
+    case 'hazardEnded':
+      // game-plan/SOUND.md l.453, E066: "A bolt, javelin, glob or bolt of light that missed ends at a wall or at
+      // its longest reach": a shot that hit sounds as the hit. The pairing names the bodies that shoot. A hazard
+      // whose owner the event does not name sounds nothing.
+      if (event.body === undefined) break;
+      if (!event.hit) out.push(signal('hazardEnded', event.body));
+      out.push(signal('hazardEnded.owner', event.body, event.attack));
+      break;
+    case 'bossBeat':
+      out.push(signal('bossBeat', event.body, event.moment));
+      break;
+    case 'lordPhase':
+      out.push(signal('lordPhase', event.card, String(event.phase)));
+      break;
+    case 'lordKilled':
+      out.push(signal('lordKilled', event.card));
+      break;
+    case 'bossEscaped':
+      out.push(signal('bossEscaped', event.card));
+      break;
+    case 'ringFell':
+      out.push(signal('ringFell'));
+      break;
+    case 'weaponFired': {
+      const by = firedBy(memory, event);
+      out.push(signal('weaponFired', by, event.beat));
+      if (event.last) out.push(signal('weaponFired.last', by));
+      break;
+    }
+    case 'statusLaid':
+      out.push(signal('statusLaid', event.status));
+      break;
+    case 'riderMoved':
+      if (event.moving) out.push(signal('riderMoved', MOVING), signal('riderMoved.mount', memory.mount));
+      else out.push(signal('riderMoved', STOPPED));
+      break;
+    case 'riderTurned':
+      out.push(signal('riderTurned'));
+      break;
+    case 'riderBumped':
+      // The ring's wall sounds by its land (A031 and its like); a body by what it is (M008, M009, B004).
+      if (event.into === RING_WALL) out.push(signal('riderBumped.land', memory.land));
+      else out.push(signal('riderBumped', event.into));
+      break;
+    case 'propBroken':
+      out.push(signal('propBroken'));
+      break;
+    case 'itemDropped':
+      out.push(signal('itemDropped', event.kind));
+      break;
+    case 'freezeEnded':
+      out.push(signal('freezeEnded'));
+      break;
+    case 'auraEnded':
+      out.push(signal('auraEnded'));
+      break;
     // No cue of the plan's list plays at these.
     case 'xpGained':
     case 'chestChoice':
     case 'eventStarted':
     case 'quarterReached':
     case 'checkpoint':
+    case 'ringChanged':
+    case 'landRuleMet':
       break;
   }
   return out;

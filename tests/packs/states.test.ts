@@ -83,8 +83,25 @@ describe('the list and a pack\'s page (PACKS.md sections 4 and 5)', () => {
       const p = await launched();
       await toList(p);
       const file = await laid(p, shape.family);
-      const card = composedFor(file, shape).controls.find((c) => c.id === CONTROL.card(id));
+      // A card is pressed where it is in sight: a card below the foot of a list that scrolls is reached by
+      // moving the list, never past its end (the screens' rule: a control more than half out of its list's
+      // window takes no press; SCREENS-menus.md, the list of the packs scrolls).
+      const atRest = composedFor(file, shape);
+      const resting = atRest.controls.find((c) => c.id === CONTROL.card(id))!;
+      const scroll: Record<string, number> = {};
+      for (const list of atRest.scrolls) {
+        const below = resting.drawn.y + resting.drawn.height - (list.rect.y + list.rect.height);
+        scroll[list.name] = Math.min(list.over, Math.max(0, below));
+      }
+      const made = composedFor(file, shape, scroll);
+      const card = made.controls.find((c) => c.id === CONTROL.card(id));
       expect(card?.enabled, `${shape.family} ${id}`).toBe(true);
+      // The press lands inside the list's window, on the card.
+      const press = { x: card!.hit.x + card!.hit.width / 2, y: card!.hit.y + card!.hit.height / 2 };
+      for (const list of made.scrolls) {
+        expect(press.y, `${shape.family} ${id}`).toBeGreaterThanOrEqual(list.rect.y);
+        expect(press.y, `${shape.family} ${id}`).toBeLessThanOrEqual(list.rect.y + list.rect.height);
+      }
       expect(p.pages.act(card!.id)).toBe(true);
       await p.pages.settled();
       expect(page(p).page).toBe('pack');

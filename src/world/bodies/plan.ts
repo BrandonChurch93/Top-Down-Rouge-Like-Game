@@ -146,6 +146,28 @@ export function edgeAndShadow(): EdgeAndShadow {
   };
 }
 
+/** The class of an elite in the plan's table of classes (BALANCE-feel.md, the row Elite). */
+export const ELITE_CLASS = 'Elite';
+
+/**
+ * The elite rim (LR70; LR175 words it as LR202 draws it by code): a gold line round the body and a dark line
+ * outside it, each as a length in L.
+ * PICK (game-plan/LEAD-RULINGS.md l.232, LR175: the two lines are given in px on two proofs, `108 desktop and
+ * 130 upright phone px` of a body of the Elite's length; l.259, LR202: `never under 2 px light and 1 px
+ * dark`): a line's px stand for the length they are on the proof with the fewer px a L (the desktop's), so
+ * that the rim is its stated px there and no thinner on a screen with more px a L. LR202 counts whole device
+ * px by the screen's width; the sink gives a painter no device px (asked for kit/REQUESTS.md), so the width
+ * is held in L until it does.
+ */
+export interface EliteRim { goldRgb: number; goldL: number; darkRgb: number; darkL: number }
+export function eliteRim(): EliteRim {
+  const pxPerL = Math.min(lineNumber('elite_rim_proof_desktop_px'), lineNumber('elite_rim_proof_phone_px')) / drawnLengthL(ELITE_CLASS);
+  return {
+    goldRgb: lineColour('elite_rim_gold_rgb'), goldL: lineNumber('elite_rim_gold_px') / pxPerL,
+    darkRgb: lineColour('elite_rim_dark_rgb'), darkL: lineNumber('elite_rim_dark_px') / pxPerL,
+  };
+}
+
 /** The drawn length in L of a class (BALANCE-feel.md, Enemy body and hurt circles per class). */
 export function drawnLengthL(className: string): number {
   const t = table('BALANCE-feel', ['Enemy class', 'Drawn length (L)']);
