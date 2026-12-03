@@ -1,0 +1,44 @@
+// The contract between the scene of a level (src/scenes/<unit>/) and whoever shows it (src/app/, src/capture/).
+// Types only. It is the lead's: a change goes through the lead, as with src/sim/contract/.
+// (Not one of the store seams of kit/05-ARCHITECTURE.md: those are the doorways of STORES.md, section 4.)
+//
+// The scene draws the field from the state of the rules and from nothing else. Its own memory (the life of
+// a damage number, a mark, an effect) moves only in `tick`, once for each tick of the rules, so the same
+// run gives the same pictures at any picture rate, live or in a replay.
+import type { Container } from 'pixi.js';
+import type { SimEvent, State } from '../sim/contract/index';
+
+/** One stand-in in use: flagged in code and shown in the `standins` view (kit/05-ARCHITECTURE.md, Placeholders). */
+export interface SceneStandIn {
+  /** A stable id, for parts/PARTS.json. */
+  id: string;
+  /** What it stands for, in plain words. */
+  what: string;
+  /** What ends it. */
+  endsWhen: string;
+}
+
+export type SceneDiagnostic = 'none' | 'standins';
+
+export interface LevelScene {
+  /** The container the caller adds to its stage, under the screens. */
+  readonly root: Container;
+  /** The canvas changed, in device pixels. The logical view is `state.view`; the scene fills the canvas with it, with no bar. */
+  resize(widthPx: number, heightPx: number): void;
+  /** After each tick of the rules, with the events of that tick. Draws nothing. */
+  tick(state: State, events: readonly SimEvent[]): void;
+  /**
+   * One picture. `alpha`, from 0 to 1, places every body between its `prev` and its `pos`
+   * (game-plan/BALANCE-feel.md, section 7, frame-rate independence). It changes nothing a later picture depends on.
+   */
+  draw(state: State, alpha: number): void;
+  setDiagnostic(name: SceneDiagnostic): void;
+  /** The stand-ins in use, for `info()` of the frame interface. */
+  standIns(): readonly SceneStandIn[];
+  /** Forget everything of a run, before another starts. */
+  reset(): void;
+  destroy(): void;
+}
+
+/** What a scene's folder exports from its index.ts: `export const createLevelScene: CreateLevelScene = ...`. */
+export type CreateLevelScene = () => LevelScene;
