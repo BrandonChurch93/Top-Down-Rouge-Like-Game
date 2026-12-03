@@ -79,7 +79,7 @@ describe('M11: the export code goes out and comes back equal', () => {
   });
 });
 
-describe('the fixtures of game-plan/model/check_settings.py, section 3 (export code and schema versions)', () => {
+describe('M11: the fixtures of game-plan/model/check_settings.py, section 3 (export code and schema versions)', () => {
   it('CRC32C standard vector', () => {
     expect(crc32c(utf8(v.crcText))).toBe(v.crcSum);
   });
@@ -187,7 +187,7 @@ describe('the fixtures of game-plan/model/check_settings.py, section 3 (export c
   });
 });
 
-describe('the order of the checks before an import\'s preview (LR85; game-plan/GAME-PLAN-settings.md l.337)', () => {
+describe('M11: the order of the checks before an import\'s preview (LR85; game-plan/GAME-PLAN-settings.md l.337)', () => {
   const sample = sampleObject();
   const refused = (object: Json): unknown => readCode(encodeCode(object, rules), rules);
 

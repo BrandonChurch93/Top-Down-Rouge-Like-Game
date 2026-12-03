@@ -203,7 +203,7 @@ describe('M11: a run saved, the page ended and opened again, resumes as the rule
   });
 });
 
-describe('the one doorway waits for an answer (game-plan/STORES.md section 4; exact-rules H1)', () => {
+describe('M12.3: one doorway for saving, and it waits for an answer (game-plan/STORES.md l.168; exact-rules H1)', () => {
   it('a slow fake store behind the doorway: the game still saves and loads', async () => {
     const store = lastingStore();
     const log: string[] = [];
@@ -555,7 +555,7 @@ describe('import, export from a page, and Delete save (exact-rules H8)', () => {
   });
 });
 
-describe('the page hidden pauses and saves (game-plan/STORES.md section 4)', () => {
+describe('M12.12: when the page is hidden the game pauses and saves (game-plan/STORES.md l.177)', () => {
   /** A document of the test: it can be hidden, and tells its listeners. */
   function fakePage(): PageLike & { hide(): void; tell(type: string): void; hidden: boolean; listeners: Map<string, Set<() => void>> } {
     const listeners = new Map<string, Set<() => void>>();
