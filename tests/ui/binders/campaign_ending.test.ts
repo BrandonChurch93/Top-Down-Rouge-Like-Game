@@ -1,0 +1,50 @@
+// The ending's binder: the title, CONTINUE and no prose. Every expectation is read from the data or from the
+// layout as carried.
+import { describe, expect, it } from 'vitest';
+import { byKey } from '../../../src/ui/bind';
+import { BINDERS, bound } from '../../../src/ui/bound';
+import { CONTINUE, MOMENT, TITLE, bind, screens } from '../../../src/ui/binders/campaign_ending';
+import { freshRunUi } from '../../../src/ui/flow';
+import { words } from '../../../src/ui/words';
+import { FAMILIES, TEXT_SIZES, WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, said, wordFaults } from './screens3_helpers';
+
+const SCREEN = 'campaign_ending';
+const files = everyFile(SCREEN);
+/** The keys a file may hold beside the title and the button: the words of the key legend. */
+const LEGEND = 'menu.common.back';
+
+describe('the binder of the campaign\'s ending', () => {
+  it('is found by its file; the folder holds its one moment in every family and text size', () => {
+    for (const id of screens) expect(BINDERS[id]).toBe(bind);
+    expect(momentsOf(SCREEN)).toEqual([MOMENT]);
+    expect(files.length).toBe(FAMILIES.length * TEXT_SIZES.length);
+  });
+
+  it('says the title once and CONTINUE, and no prose: no other key stands in any file, and the binder changes nothing', () => {
+    for (const { file } of files) {
+      const elements = boundBy(bind, SCREEN, file);
+      expect(elements).toEqual(file.elements);
+      expect(byKey(elements, TITLE).length).toBe(1);
+      expect(said(byKey(elements, TITLE)[0]!)).toBe(words(TITLE));
+      expect([...keysOf(elements)].filter((k) => k !== TITLE && k !== CONTINUE && k !== LEGEND)).toEqual([]);
+      expect(wordFaults(elements)).toEqual([]);
+    }
+  });
+
+  it('composes in the four windows with CONTINUE as its one control', () => {
+    for (const window of WINDOWS) {
+      const made = inWindow(bind, SCREEN, MOMENT, window);
+      expect(made).not.toBeNull();
+      expect(made!.items.length).toBeGreaterThan(0);
+      expect(made!.controls.map((k) => k.id)).toEqual([CONTINUE]);
+    }
+  });
+
+  it('leaves the file untouched, and a screen opened from outside as its file stands', () => {
+    const file = fileOf(SCREEN, MOMENT);
+    const before = JSON.stringify(file);
+    expect(bound(SCREEN, file, null, freshRunUi(), true)).not.toBe(file);
+    expect(JSON.stringify(file)).toBe(before);
+    expect(bound(SCREEN, file, null, freshRunUi(), false)).toBe(file);
+  });
+});

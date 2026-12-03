@@ -1,0 +1,65 @@
+// The binder of the storage and tab notices: which notice a trouble shows on which view, and the menu's own
+// values under the one that lies on the Main Menu. The notices' words are fixed (GAME-PLAN-text.md
+// `menu.save.*`; game-plan/SCREENS-menus.md l.14; exact rules H6, H7, H9).
+// See src/ui/bind.ts for a binder's shape.
+import type { Binder } from '../bind';
+import type { LayoutElement } from '../layouts';
+import { saveA } from './fixtures/account';
+import { UNREADABLE, show as showResume } from './resume_panel';
+import type { ResumeView } from './resume_panel';
+
+export const screens = ['save_notices'] as const;
+
+/**
+ * What is wrong: storage refuses a write (H7), another tab holds the game (H6), the save is of a newer
+ * version or is damaged (H9, LR409), or a controller was unplugged on a menu (nothing new is drawn there).
+ */
+export const TROUBLES = ['storage', 'other_tab', 'newer', 'damaged', 'controller_lost'] as const;
+export type Trouble = (typeof TROUBLES)[number];
+/** The view the notice lies on. */
+export const GROUNDS = ['title', 'main', 'settings'] as const;
+export type Ground = (typeof GROUNDS)[number];
+
+const MOMENTS: Record<Trouble, Partial<Record<Ground, string>> | string> = {
+  storage: { title: 'cannot_save_first_launch', settings: 'cannot_save_banner' },
+  other_tab: { main: 'other_tab_read_only', settings: 'other_tab' },
+  newer: 'incompatible',
+  damaged: 'unreadable',
+  controller_lost: 'controller_lost_menu',
+};
+/**
+ * The moment a trouble has on a view, or null where the lists compose none (the storage banner on the Main
+ * Menu, the other tab's notice on the Title): the banner has a layout only on the views named here.
+ */
+export function noticeMoment(trouble: Trouble, ground: Ground): string | null {
+  const of = MOMENTS[trouble];
+  return typeof of === 'string' ? of : of[ground] ?? null;
+}
+
+/** The key each trouble's notice says, and the keys of what it offers. */
+export const SAYS: Record<Trouble, string | null> = {
+  storage: 'menu.save.cannot_save', other_tab: 'menu.save.other_tab', newer: 'menu.save.incompatible', damaged: 'menu.save.unreadable', controller_lost: null,
+};
+export const OFFERS: Record<Trouble, readonly string[]> = {
+  storage: ['menu.save.retry', 'menu.save.export_btn'],
+  other_tab: ['menu.save.take_over'],
+  newer: ['menu.save.export_code', 'menu.save.play_unsaved', 'menu.save.delete_btn'],
+  damaged: ['menu.save.export_code', 'menu.save.play_unsaved', 'menu.save.delete_btn'],
+  controller_lost: [],
+};
+
+/** Lay the menu's own values under a notice: the wallet, the open level and the saved run's card, where the file holds them. */
+export function show(elements: LayoutElement[], menu: ResumeView): void {
+  showResume(elements, menu);
+}
+
+/**
+ * The menu shown under a notice until the save exists. PICK (research/round7/compose/list/SCREENS-menus.md
+ * l.111, "Save A (early Keep): wallet 1,997, Keep Levels 1 to 3 cleared, Level 4 open, read-only").
+ */
+export function shownView(): ResumeView {
+  const a = saveA();
+  return { wallet: a.wallet, open: a.open, run: a.run ?? UNREADABLE };
+}
+
+export const bind: Binder = (elements) => show(elements, shownView());

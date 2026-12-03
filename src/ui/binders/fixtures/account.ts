@@ -7,13 +7,23 @@ import accounts from './accounts.json';
 
 /** An item carried in a run, at its rank. */
 export interface Carried { id: string; rank: number }
-/** A run that was saved: where it stood, its wave clock in ticks, and what it carried, in the order of its slots. */
-export interface SavedRun { land: string; level: number; clock: number; atBoss: boolean; weapons: Carried[]; relics: Carried[] }
+/** A run that was saved: where it stood, its wave clock in ticks, what it carried, in the order of its slots, and the gold an Abandon keeps of it (the save's reckoning: exact rules G6). */
+export interface SavedRun { land: string; level: number; clock: number; atBoss: boolean; weapons: Carried[]; relics: Carried[]; kept: number }
 /** What the menus read of an account. `run` is null where no run is saved. */
-export interface Account { wallet: number; open: { land: string; level: number }; run: SavedRun | null }
+export interface Account {
+  wallet: number; open: { land: string; level: number }; run: SavedRun | null;
+  /** How far each achievement has got, by its id; an achievement with no tally is not named. */
+  achievements: Record<string, number>;
+  /** The achievements whose reward was granted. */
+  granted: string[];
+  /** The found weapons revealed, the evolved forms and fusions made, and the found weapons bought. */
+  revealed: string[]; made: string[]; bought: string[];
+  /** The bodies met, and how many of each were slain (a body with no tally is not named). */
+  met: string[]; slain: Record<string, number>;
+}
 
-interface RunRow { land: string; level: number; clock_s: number; at_boss: boolean; weapons: (string | number)[][]; relics: (string | number)[][] }
-interface AccountRow { wallet: number; open: { land: string; level: number }; run?: RunRow }
+interface RunRow { land: string; level: number; clock_s: number; at_boss: boolean; weapons: (string | number)[][]; relics: (string | number)[][]; kept: number }
+interface AccountRow { wallet: number; open: { land: string; level: number }; run?: RunRow; achievements: Record<string, number>; granted: string[]; revealed: string[]; made: string[]; bought: string[]; met: string[]; slain: Record<string, number> }
 
 const carried = (rows: (string | number)[][]): Carried[] => rows.map(([id, rank]) => ({ id: String(id), rank: Number(rank) }));
 function account(row: AccountRow): Account {
@@ -21,9 +31,23 @@ function account(row: AccountRow): Account {
   return {
     wallet: row.wallet,
     open: { ...row.open },
-    run: run === undefined ? null : { land: run.land, level: run.level, clock: run.clock_s * stepHz(), atBoss: run.at_boss, weapons: carried(run.weapons), relics: carried(run.relics) },
+    achievements: { ...row.achievements },
+    granted: [...row.granted],
+    revealed: [...row.revealed], made: [...row.made], bought: [...row.bought],
+    met: [...row.met], slain: { ...row.slain },
+    run: run === undefined ? null : { land: run.land, level: run.level, clock: run.clock_s * stepHz(), atBoss: run.at_boss, weapons: carried(run.weapons), relics: carried(run.relics), kept: run.kept },
   };
 }
 
 /** Save A, the early Keep (research/round7/compose/list/SCREENS-menus.md l.69; game-plan/SCREENS-menus.md l.497): a run paused on Keep Level 4. */
 export const saveA = (): Account => account(accounts.save_a);
+/** Save B, the later Keep (research/round7/compose/list/SCREENS-menus.md l.202): no run is saved. */
+export const saveB = (): Account => account(accounts.save_b);
+
+/** What a save code holds, as the Import preview reads it (game-plan/SCREENS-menus.md l.547). */
+export interface CodeFacts { version: number; furthest: { land: string; cleared: number }; gold: number; mounts: string[]; weapons: string[] }
+/** The code of Save B, the later Keep (research/round7/compose/list/SCREENS-menus.md l.101). */
+export function saveBCode(): CodeFacts {
+  const { source: _source, ...facts } = accounts.save_b_code;
+  return structuredClone(facts);
+}
