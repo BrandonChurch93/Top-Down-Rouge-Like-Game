@@ -4,7 +4,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, stepSeconds } from '../contract/index';
+import { STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, enemyById, optionOn, stepSeconds } from '../contract/index';
 import type { Ctx, DamageClass, InputEvent, RiderHit, RiderHitResult, RiderModule, State } from '../contract/index';
 import { proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
@@ -50,20 +50,27 @@ interface RiderOwn {
 
 /**
  * The camera's own part (rider.own.cam). Plain data.
- *  - zoom, on: the zoom and the ring's weight as the last tick wrote them. `on` is 0 when the rectangle
- *    stands on the knight and 1 when it stands on the ring.
- *  - zoomFrom, zoomTo, onFrom, onTo, easeAt: the ease that runs, and the tick it started.
+ *  - fx, fy: the field camera's centre: the knight at his rest place, the lead ahead of him, caught up with
+ *    by camera_catchup_rate. It runs in a ring fight too, unseen, so the way back starts from where it is.
+ *  - zoom, onX, onY: the zoom and the ring's weight on each axis as the last tick wrote them. A weight is 0
+ *    when the rectangle stands on the field camera and 1 when it stands on the ring.
+ *  - zoomFrom, zoomTo, onXFrom, onXTo, onYFrom, onYTo, easeAt: the ease that runs, and the tick it counts from.
  *  - ax, ay: the ring's centre the rectangle stands on; kept after the fight, for the way back.
  *  - slipX, slipY: what is left to close of a ring that slid at its lock (camera_catchup_rate).
  *  - locked: whether the ring was locked at the last tick.
  */
 interface CameraOwn {
+  fx: number;
+  fy: number;
   zoom: number;
-  on: number;
+  onX: number;
+  onY: number;
   zoomFrom: number;
   zoomTo: number;
-  onFrom: number;
-  onTo: number;
+  onXFrom: number;
+  onXTo: number;
+  onYFrom: number;
+  onYTo: number;
   easeAt: number;
   ax: number;
   ay: number;
@@ -72,59 +79,119 @@ interface CameraOwn {
   locked: boolean;
 }
 
+/** A window at 1.00x: its sides and its top HUD strip, in L (state.view.base). */
+export interface CameraWindow { w: number; h: number; hudTop: number }
+
+/** What a ring asks of a window (work/CAMERA.md, rule 2; BALANCE-feel.md l.132 to l.149, l.176). */
+export interface RingFit {
+  /** The outer span: twice the floor's radius and the band (boss_arena_band_L). */
+  outer: number;
+  /** The zoom that shows the whole outer ring in the HUD-clear rectangle; never under ZOOM_NONE. */
+  need: number;
+  /** The most the window zooms out: by its shape. */
+  cap: number;
+  /** The zoom the fight goes to: min(need, cap) with boss_camera_fit on, else ZOOM_NONE. */
+  zoom: number;
+  /** Whether the outer ring fits at that zoom, side to side and top to bottom. */
+  fitsX: boolean;
+  fitsY: boolean;
+}
+
 /**
- * The camera at a ring (work/CAMERA.md, The rule; BALANCE-feel.md l.132 to l.149, l.176), the last thing of
- * step 5. state.view is the rectangle really shown: its centre, and the window's sides times the zoom.
+ * The zoom a ring of radius `ringR` needs in a window and whether it fits (rule 2). No zoom is typed:
+ * need = max(1, outer / clear width, outer / clear height), the HUD-clear rectangle being the window less its
+ * top strip; the cap is boss_camera_phone_portrait_max_zoom_out in a window taller than wide, else
+ * boss_camera_max_zoom_out. For the camera below, and for the table of the windows in its test.
+ */
+export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): RingFit {
+  // The stake and wall band outside the ring's floor, on each side (BALANCE-feel.md l.132: "a `0.40 L`
+  // outer stake/wall band on each side"): the data's view boss_arena_band_L.
+  const band = proseNumber('boss_arena_band_L');
+  const outer = (ringR + band) + (ringR + band);
+  const needX = outer / base.w;
+  const needY = outer / (base.h - base.hudTop);
+  const need = Math.max(ZOOM_NONE, needX, needY);
+  const cap = data.number(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
+  const zoom = data.word('boss_camera_fit') === 'on' ? Math.min(need, cap) : ZOOM_NONE;
+  return { outer, need, cap, zoom, fitsX: needX <= zoom, fitsY: needY <= zoom };
+}
+
+/**
+ * The camera (work/CAMERA.md, The rule; BALANCE-feel.md l.172 to l.176, l.132 to l.149), the last thing of
+ * step 5. state.view is the rectangle really shown: its centre, and the window's sides times the zoom. The
+ * manager's ruling of Dec 2, 2026, 8:40 PM MT puts the field camera in the rules, so that the view a replay
+ * holds is the view the player saw.
  *
- *  - In the field the rectangle is centred on the knight at ZOOM_NONE (the PICK on l.398 to l.404 below).
- *  - The zoom of a ring fight (rule 2): need = max(1, outer / clear width, outer / clear height), with
- *    outer = 2 x (ring.r + the band) and the HUD-clear rectangle the window less its top strip; the cap is
- *    boss_camera_phone_portrait_max_zoom_out in a window taller than wide, else boss_camera_max_zoom_out;
- *    with boss_camera_fit on the zoom goes to min(need, cap). No zoom is typed.
+ * THE FIELD CAMERA (every tick, in a fight too):
+ *  - The rest position (l.172): the knight is shown camera_rest_x across the rectangle and
+ *    camera_rest_y_landscape down it (camera_rest_y_portrait in a window taller than wide).
+ *  - The lead (l.173): the camera looks ahead along his velocity by camera_lead_s, at most
+ *    camera_lead_max_L; the lead goes to nothing as the rectangle comes to stand on a ring, and it is
+ *    nothing with Reduce motion on (the contract's one reader, optionOn(state, data, 'reduceMotion')).
+ *  - The catch-up (l.174): each tick the centre closes 1 - exp(-camera_catchup_rate x dt) of what lies
+ *    between it and that place.
+ *  - OWED (l.175, the map-edge clamp by camera_wall_overscan_L): with the first walled level; LA1.1 is an
+ *    Open Field and the rules' state holds no wall of a map.
+ *
+ * AT A RING:
+ *  - The zoom (rule 2): ringFit above. With boss_camera_fit on it goes to min(need, cap).
  *  - The ease (rule 3): from the first tick of the warning, over boss_camera_ease_s, by the smooth step
  *    t x t x (3 - 2t): the first step of the warning is the ease's first, and after boss_camera_ease_s
  *    of steps the zoom stands at its end.
- *  - The centre where the ring fits (rule 4): the ring's centre is shown at the centre of the HUD-clear
- *    rectangle, so the rectangle stands on the ring's centre moved up by half the strip at that zoom. In the
- *    warning the ring rides with the knight (ENEMIES-bosses.md l.78), so its centre is the knight and the
- *    move up eases in with the zoom; at the lock the ring is where he stood and nothing jumps. A ring that
- *    slid at its lock is closed on by camera_catchup_rate (1 - exp(-rate x dt) of what is left, each tick).
- *  - Where the ring does not fit at the cap (rule 5): in a window taller than wide the zoom is the cap
- *    (1.00) and the rectangle follows the knight as in the field.
- *    OWED (rule 5, a window wider than tall: a lord's or the Runner's ring, not in Phase 1): the blend by
- *    camera_ring_follow_weight on the axis that does not fit is not built; such a ring takes the cap's zoom
- *    and follows the knight. It is owed to the phase of the first lord.
- *  - The way back (rule 6; the lead's ruling of 8:21 PM MT): a middle boss's fight is gone from the state at
- *    its death (state.boss is null), and from that tick the zoom eases back to ZOOM_NONE and the centre from
- *    the ring to the knight, by the same curve over boss_camera_ease_s. After the last boss the fight stays
- *    with its ring and the rectangle stays as it stands.
+ *  - Where the ring fits (rule 4): the ring's centre is shown at the centre of the HUD-clear rectangle, so
+ *    the rectangle stands on the ring's centre moved up by half the strip at that zoom. In the warning the
+ *    ring rides with the knight (ENEMIES-bosses.md l.78), so its centre is the knight and the move up eases
+ *    in with the zoom; at the lock the ring is where he stood and nothing jumps. A ring that slid at its
+ *    lock is closed on by camera_catchup_rate.
+ *  - Where the ring does not fit at the cap (rule 5; l.176), in a window taller than wide (the upright
+ *    phone): the zoom is the cap (1.00) and the rectangle is the field camera's, with no pull of the ring.
+ *  - Where it does not fit at the cap in a window wider than tall (the manager's point 5 of 8:40 PM MT: a
+ *    window wider than about 2.39 to 1 fails a boss's ring, and so does a tall top strip): the zoom is the
+ *    cap; the axis that fits stands on the ring; the other is camera_ring_follow_weight of the field
+ *    camera and the rest of the ring's place, and the rectangle is then moved, if it must be, so that the
+ *    knight is never nearer than camera_ring_knight_min_edge_L to an edge of the HUD-clear rectangle on
+ *    that axis (l.176). The ring's far wall may then be out of view: the HUD's edge markers tell it (l.405).
+ *    PICK (l.176 "to the edge"): the edge is the HUD-clear rectangle's, the strip being no place to ride.
+ *  - The way back (rule 6; the manager's point 6): however the fight ends. The fight is on for the camera
+ *    while state.boss holds a ring, its stage is not 'dead', the run is live and the clock is not held
+ *    'cleared'. From the first step after that (the boss dead, the rider dead, the level's end) the zoom
+ *    eases back to ZOOM_NONE and the centre from the ring to the field camera, by the same curve over
+ *    boss_camera_ease_s. In the settling (the fly-in after Clear) the loop runs no step 5: it calls
+ *    settleCamera each tick instead (the lead's ruling of Dec 2, 2026, 9:11 PM MT), and the ease runs on.
+ *    PICK (l.173 leads "along his velocity"; in the settling he is not stepped and his last velocity
+ *    stands in the state): the lead is 0 there, so the camera comes to rest on his rest place.
+ *    STATED: a death ends the run in its own tick, after step 5 of that tick, and no tick runs after the
+ *    end: the view of a run that ended by death stands where that step 5 left it.
  *  - A window that changes in a fight (rule 7): the zoom eases from where it stands to the new window's.
  * PICK (the contract does not say which way y grows): y grows down the screen, as PixiJS has it, so "up by
- * half the strip" is toward the smaller y.
+ * half the strip" is toward the smaller y, and a rest place of 0.54 is under the rectangle's middle.
  */
-function camera(state: State, ctx: Ctx): void {
+function camera(state: State, ctx: Ctx, rides = true): void {
   const r = state.rider;
   const cam = ownOf(state).cam;
   const view = state.view;
   const base = view.base;
-  const ring = state.boss === null ? null : state.boss.ring;
+  const fight = state.boss;
+  const ring = fight !== null && fight.stage !== 'dead' && state.run.phase === 'live' && state.clock.held !== 'cleared' ? fight.ring : null;
   let zoomTo = ZOOM_NONE;
-  let onTo = 0;
+  let onXTo = 0;
+  let onYTo = 0;
   if (ring !== null) {
-    // The stake and wall band outside the ring's floor, on each side (BALANCE-feel.md l.132: "a `0.40 L`
-    // outer stake/wall band on each side"): the data's view boss_arena_band_L.
-    const band = proseNumber('boss_arena_band_L');
-    const outer = (ring.r + band) + (ring.r + band);
-    const need = Math.max(ZOOM_NONE, outer / base.w, outer / (base.h - base.hudTop));
-    const cap = ctx.data.number(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
-    if (ctx.data.word('boss_camera_fit') === 'on') zoomTo = Math.min(need, cap);
-    // The ring fits when the zoom it goes to shows the whole of it.
-    onTo = need <= zoomTo ? 1 : 0;
+    const fit = ringFit(ctx.data, base, ring.r);
+    zoomTo = fit.zoom;
+    if (fit.fitsX && fit.fitsY) {
+      onXTo = 1;
+      onYTo = 1;
+    } else if (base.h <= base.w) {
+      const ringShare = 1 - ctx.data.number('camera_ring_follow_weight');
+      onXTo = fit.fitsX ? 1 : ringShare;
+      onYTo = fit.fitsY ? 1 : ringShare;
+    }
     if (ring.locked) {
       // The lock: what the ring slid from where the rectangle stood on it is closed by the catch-up rule.
       if (!cam.locked) {
-        cam.slipX += cam.on * (cam.ax - ring.x);
-        cam.slipY += cam.on * (cam.ay - ring.y);
+        cam.slipX += cam.onX * (cam.ax - ring.x);
+        cam.slipY += cam.onY * (cam.ay - ring.y);
       }
       cam.ax = ring.x;
       cam.ay = ring.y;
@@ -136,37 +203,90 @@ function camera(state: State, ctx: Ctx): void {
   } else {
     cam.locked = false;
   }
-  if (zoomTo !== cam.zoomTo || onTo !== cam.onTo) {
+  if (zoomTo !== cam.zoomTo || onXTo !== cam.onXTo || onYTo !== cam.onYTo) {
     cam.zoomFrom = cam.zoom;
-    cam.onFrom = cam.on;
+    cam.onXFrom = cam.onX;
+    cam.onYFrom = cam.onY;
     cam.zoomTo = zoomTo;
-    cam.onTo = onTo;
-    // What changed it (the warning's start, the boss's death, a new window) came after his step of the
+    cam.onXTo = onXTo;
+    cam.onYTo = onYTo;
+    // What changed it (the warning's start, the fight's end, a new window) came after his step of the
     // tick before: the ease counts from there, so the warning's first tick is the first of the ease.
     cam.easeAt = state.clock.tick - 1;
   }
   const easeTicks = ctx.ticks(ctx.data.number('boss_camera_ease_s'));
   const t = easeTicks > 0 ? Math.min(1, (state.clock.tick - cam.easeAt) / easeTicks) : 1;
   const share = t * t * (3 - (t + t));
-  // At the end of the ease the zoom is its target to the bit.
+  // At the end of the ease each is its target to the bit.
   const zoom = t < 1 ? cam.zoomFrom + (cam.zoomTo - cam.zoomFrom) * share : cam.zoomTo;
-  const on = t < 1 ? cam.onFrom + (cam.onTo - cam.onFrom) * share : cam.onTo;
-  if (on === 0) {
+  const onX = t < 1 ? cam.onXFrom + (cam.onXTo - cam.onXFrom) * share : cam.onXTo;
+  const onY = t < 1 ? cam.onYFrom + (cam.onYTo - cam.onYFrom) * share : cam.onYTo;
+  const w = base.w * zoom;
+  const h = base.h * zoom;
+  const left = exp(-ctx.data.number('camera_catchup_rate') * stepSeconds());
+
+  // The field camera: his rest place, the lead ahead of him, the catch-up.
+  const rest = restOffset(ctx, base, w, h);
+  const leadS = !rides || optionOn(state, ctx.data, 'reduceMotion') ? 0 : ctx.data.number('camera_lead_s');
+  let leadX = r.vel.x * leadS;
+  let leadY = r.vel.y * leadS;
+  const lead = Math.sqrt(leadX * leadX + leadY * leadY);
+  const leadMost = ctx.data.number('camera_lead_max_L');
+  if (lead > leadMost) {
+    leadX *= leadMost / lead;
+    leadY *= leadMost / lead;
+  }
+  const toX = r.pos.x + rest.x + leadX * (1 - onX);
+  const toY = r.pos.y + rest.y + leadY * (1 - onY);
+  cam.fx = toX + (cam.fx - toX) * left;
+  cam.fy = toY + (cam.fy - toY) * left;
+
+  if (onX === 0 && onY === 0) {
     cam.slipX = 0;
     cam.slipY = 0;
   } else if (cam.slipX !== 0 || cam.slipY !== 0) {
-    const left = exp(-ctx.data.number('camera_catchup_rate') * stepSeconds());
     cam.slipX *= left;
     cam.slipY *= left;
   }
-  const standY = cam.ay - (base.hudTop * zoom) / 2;
-  view.x = r.pos.x + on * (cam.ax - r.pos.x) + cam.slipX;
-  view.y = r.pos.y + on * (standY - r.pos.y) + cam.slipY;
-  view.w = base.w * zoom;
-  view.h = base.h * zoom;
+  const strip = base.hudTop * zoom;
+  const standY = cam.ay - strip / 2;
+  let x = cam.fx + onX * (cam.ax - cam.fx) + cam.slipX;
+  let y = cam.fy + onY * (standY - cam.fy) + cam.slipY;
+  // The blended axis of a ring that does not fit: the knight keeps his distance from the edges (l.176).
+  // The keeping eases in and out with the blend, so that it starts and ends by no jump.
+  const keep = proseNumber('camera_ring_knight_min_edge_L');
+  const keptX = blended(cam.onXTo, cam.onXFrom, onX);
+  const keptY = blended(cam.onYTo, cam.onYFrom, onY);
+  if (keptX > 0) x += keptX * (Math.max(r.pos.x + keep - w / 2, Math.min(r.pos.x - keep + w / 2, x)) - x);
+  if (keptY > 0) y += keptY * (Math.max(r.pos.y + keep - h / 2, Math.min(r.pos.y - keep + h / 2 - strip, y)) - y);
+  view.x = x;
+  view.y = y;
+  view.w = w;
+  view.h = h;
   view.zoom = zoom;
   cam.zoom = zoom;
-  cam.on = on;
+  cam.onX = onX;
+  cam.onY = onY;
+}
+
+/**
+ * How much of the keeping from the edges an axis has: on an axis that is blended (its ring weight goes to, or
+ * comes from, a share between none and all) the weight's own share of that blend; on any other axis none.
+ */
+function blended(to: number, from: number, now: number): number {
+  const part = (weight: number): boolean => weight > 0 && weight < 1;
+  const whole = part(to) ? to : to === 0 && part(from) ? from : 0;
+  return whole > 0 ? Math.min(1, now / whole) : 0;
+}
+
+/**
+ * From the knight to the rectangle's centre when he stands at his rest place (BALANCE-feel.md l.172): he is
+ * shown camera_rest_x across the rectangle and camera_rest_y_landscape (camera_rest_y_portrait in a window
+ * taller than wide) down it.
+ */
+function restOffset(ctx: Ctx, base: CameraWindow, w: number, h: number): { x: number; y: number } {
+  const restY = ctx.data.number(base.h > base.w ? 'camera_rest_y_portrait' : 'camera_rest_y_landscape');
+  return { x: w / 2 - ctx.data.number('camera_rest_x') * w, y: h / 2 - restY * h };
 }
 
 function ownOf(state: State): RiderOwn {
@@ -436,11 +556,16 @@ export const rider: RiderModule = {
     r.reviveLeft = state.meta.start.purchases.revive ? ctx.data.number('revive_charges') : 0;
     const zero = (): KindCount => ({ met: 0, turned: 0, waived: 0, landed: 0 });
     const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, graceUntil: 0, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() },
-      cam: { zoom: ZOOM_NONE, on: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onFrom: 0, onTo: 0, easeAt: 0, ax: 0, ay: 0, slipX: 0, slipY: 0, locked: false },
+      cam: { fx: 0, fy: 0, zoom: ZOOM_NONE, onX: 0, onY: 0, zoomFrom: ZOOM_NONE, zoomTo: ZOOM_NONE, onXFrom: 0, onXTo: 0, onYFrom: 0, onYTo: 0, easeAt: 0, ax: 0, ay: 0, slipX: 0, slipY: 0, locked: false },
     };
     r.own = own as unknown as State['rider']['own'];
-    state.view.x = r.pos.x;
-    state.view.y = r.pos.y;
+    // The run starts with the knight at his rest place in the window (BALANCE-feel.md l.172).
+    const base = state.view.base;
+    const rest = restOffset(ctx, base, base.w, base.h);
+    own.cam.fx = r.pos.x + rest.x;
+    own.cam.fy = r.pos.y + rest.y;
+    state.view.x = own.cam.fx;
+    state.view.y = own.cam.fy;
   },
 
   /** Step 1: the steering of this tick, on the grid of STEER_GRID. */
@@ -486,10 +611,19 @@ export const rider: RiderModule = {
     const flip = ctx.data.number('facing_flip_deadzone');
     if (tx > flip) r.facing = 1;
     else if (tx < -flip) r.facing = -1;
-    // PICK (game-plan/BALANCE-feel.md l.398 to l.404): in the field the logical camera rectangle of the rules
-    // is centred on the rider. The lead and the shake are the drawing's. In a ring fight the rules hold the
-    // rectangle really shown (work/CAMERA.md).
+    // The logical camera rectangle of the rules (BALANCE-feel.md l.398 to l.404) is the rectangle really
+    // shown, in the field and at a ring: the field camera of l.172 to l.175 runs here (the manager's ruling
+    // of Dec 2, 2026, 8:40 PM MT). The shake alone is the drawing's.
     camera(state, ctx);
+  },
+
+  /**
+   * The camera's step of a tick of the settling, where no step 5 runs (the loop's settleTick calls it before
+   * field.settle): the way back from the last ring goes on. It writes the view and the rider's own camera
+   * state alone: it moves no body, reads no input and draws no random number.
+   */
+  settleCamera(state, ctx) {
+    camera(state, ctx, false);
   },
 
   /** Step 10: every live hazard and every body with `contact`, in id order, through `hurt`. */

@@ -48,7 +48,10 @@ describe('the rider starts', () => {
     expect(r.vel).toEqual({ x: 0, y: 0 });
     expect(r.hp).toBe(settingNumber('knight_health'));
     expect(r.maxHp).toBe(settingNumber('knight_health'));
-    expect({ x: f.state.view.x, y: f.state.view.y }).toEqual(r.pos);
+    // The view shows him at his rest place (BALANCE-feel.md l.172; tests/sim/rider/camera.test.ts has the camera).
+    const v = f.state.view;
+    expect((r.pos.x - (v.x - v.w / 2)) / v.w).toBeCloseTo(settingNumber('camera_rest_x'), 12);
+    expect((r.pos.y - (v.y - v.h / 2)) / v.h).toBeCloseTo(settingNumber(v.base.h > v.base.w ? 'camera_rest_y_portrait' : 'camera_rest_y_landscape'), 12);
   });
   it('with no input he stands still', () => {
     const f = fixture();
@@ -87,7 +90,6 @@ describe('keyboard steering', () => {
       expect(Math.sign(r.pos.x - before.x)).toBe(Math.sign(x));
       expect(Math.sign(r.pos.y - before.y)).toBe(Math.sign(y));
       expect(r.prev).toEqual(before);
-      expect({ x: f.state.view.x, y: f.state.view.y }).toEqual(r.pos);
     });
   }
 

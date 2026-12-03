@@ -1,11 +1,13 @@
-// The camera at a ring (work/CAMERA.md, The rule; game-plan/BALANCE-feel.md l.132 to l.149, l.176), on the
-// plan's four windows. The windows, their top HUD shares and the zooms are read from the plan's own tables
+// The camera: the field camera (game-plan/BALANCE-feel.md l.172 to l.175) and the camera at a ring
+// (work/CAMERA.md, The rule; BALANCE-feel.md l.132 to l.149, l.176), on the plan's four windows. The windows, their top HUD shares and the zooms are read from the plan's own tables
 // (src/data/plan-tables/BALANCE-feel.json, the tables of l.55 and l.139); no number of the game is typed.
+import { existsSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import showcase from '../../../config/showcase.json';
 import { proseNumber, settingNumber } from '../../../src/data/index';
-import { STEER_GRID, ZOOM_NONE, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
+import { STEER_GRID, ZOOM_NONE, makeFixture, optionOn, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture } from '../../../src/sim/contract/index';
-import { rider } from '../../../src/sim/rider/index';
+import { ringFit, rider } from '../../../src/sim/rider/index';
 import { planTables } from './helpers';
 
 const RING_R = settingNumber('boss_arena_radius_L');
@@ -51,6 +53,36 @@ function tick(f: Fixture, n = 1): void {
     rider.move(f.state, f.ctx);
   }
 }
+/** From the knight to the rectangle's centre when he is shown at his rest place (BALANCE-feel.md l.172). */
+function rest(f: Fixture): { x: number; y: number } {
+  const v = f.state.view;
+  const down = settingNumber(v.base.h > v.base.w ? 'camera_rest_y_portrait' : 'camera_rest_y_landscape');
+  return { x: v.w / 2 - settingNumber('camera_rest_x') * v.w, y: v.h / 2 - down * v.h };
+}
+/** What is left of a gap after one tick of the catch-up (l.174). */
+const LEFT = Math.exp(-settingNumber('camera_catchup_rate') * stepSeconds());
+/** The field camera, worked beside the rider's: the rest place, the lead, the catch-up. */
+function follower(f: Fixture): { step: () => void; at: () => { x: number; y: number } } {
+  const at = { x: f.state.rider.pos.x + rest(f).x, y: f.state.rider.pos.y + rest(f).y };
+  return {
+    step: () => {
+      const r = f.state.rider;
+      const speed = Math.sqrt(r.vel.x * r.vel.x + r.vel.y * r.vel.y);
+      const lead = Math.min(speed * settingNumber('camera_lead_s'), settingNumber('camera_lead_max_L'));
+      const toX = r.pos.x + rest(f).x + (speed > 0 ? (r.vel.x / speed) * lead : 0);
+      const toY = r.pos.y + rest(f).y + (speed > 0 ? (r.vel.y / speed) * lead : 0);
+      at.x = toX + (at.x - toX) * LEFT;
+      at.y = toY + (at.y - toY) * LEFT;
+    },
+    at: () => at,
+  };
+}
+/** He stops and the camera comes to rest on him. */
+function settle(f: Fixture): void {
+  steer(f, 0, 0);
+  tick(f, ticksOf(settingNumber('rider_stop_s')) + EASE * (PER_CENT / (1 + 1 + 1 + 1 + 1)));
+}
+const SMALL = 1 / (PER_CENT * PER_CENT * PER_CENT);
 /** The warning starts, as the boss module starts it: a faint ring that is not locked. */
 function warn(f: Fixture): BossFight {
   const fight: BossFight = {
@@ -109,14 +141,32 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
 
   for (const w of WINDOWS) {
     describe(w.name, () => {
-      it('in the field: the rectangle is the window at ZOOM_NONE, centred on the knight', () => {
+      it('in the field: the rectangle is the window at ZOOM_NONE; the knight starts at his rest place, the camera leads him by camera_lead_s of his way up to camera_lead_max_L and catches up by camera_catchup_rate', () => {
         const f = fixture(w);
+        const cam = follower(f);
+        // At the start he is shown camera_rest_x across the window and camera_rest_y down it.
+        const v = f.state.view;
+        const down = settingNumber(v.base.h > v.base.w ? 'camera_rest_y_portrait' : 'camera_rest_y_landscape');
+        expect((f.state.rider.pos.x - (v.x - v.w / 2)) / v.w).toBeCloseTo(settingNumber('camera_rest_x'), 12);
+        expect((f.state.rider.pos.y - (v.y - v.h / 2)) / v.h).toBeCloseTo(down, 12);
         steer(f, STEER_GRID, -STEER_GRID);
-        for (let i = 0; i < EASE; i++) {
+        for (let i = 0; i < EASE + EASE; i++) {
           tick(f);
-          const v = f.state.view;
-          expect({ x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom }).toEqual({ ...f.state.rider.pos, w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
+          cam.step();
+          expect({ w: v.w, h: v.h, zoom: v.zoom }).toEqual({ w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
+          expect(v.x).toBeCloseTo(cam.at().x, 9);
+          expect(v.y).toBeCloseTo(cam.at().y, 9);
         }
+        // Riding evenly, the rectangle stands ahead of his rest place by the lead less the catch-up's lag.
+        const r = f.state.rider;
+        const speed = Math.sqrt(r.vel.x * r.vel.x + r.vel.y * r.vel.y);
+        const lead = Math.min(speed * settingNumber('camera_lead_s'), settingNumber('camera_lead_max_L'));
+        const ahead = lead - speed * stepSeconds() * LEFT / (1 - LEFT);
+        expect((v.x - r.pos.x - rest(f).x) * (r.vel.x / speed) + (v.y - r.pos.y - rest(f).y) * (r.vel.y / speed)).toBeCloseTo(ahead, 3);
+        // He stops: the lead is gone and he is at his rest place again.
+        settle(f);
+        expect(v.x).toBeCloseTo(r.pos.x + rest(f).x, 9);
+        expect(v.y).toBeCloseTo(r.pos.y + rest(f).y, 9);
       });
 
       it('the zoom of the fight is the table\'s "Zoom applied" to its two places, reached at the end of the ease and held', () => {
@@ -156,10 +206,12 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
         const atLock = step();
         // At the lock the ring is where he stood: the rectangle that rode with him stands still, or (where
         // the ring does not fit) rides on with him.
-        expect(atLock).toBeLessThanOrEqual(speed + ROUNDING(f));
-        // In the warning: his step, and the strip's half easing in with the zoom.
-        expect(most).toBeLessThanOrEqual(speed + f.state.view.base.hudTop * f.state.view.zoom / EASE + ROUNDING(f));
-        for (let i = 0; i < WARNING; i++) { tick(f); expect(step()).toBeLessThanOrEqual(speed + ROUNDING(f)); }
+        expect(atLock).toBeLessThanOrEqual(speed + SMALL);
+        // In the warning: his step, and the way from the field camera to the ring's stand (the strip's half,
+        // his rest place, the lead) easing in with the zoom, at the smooth step's steepest (3/2 of an even one).
+        const way = f.state.view.base.hudTop * f.state.view.zoom + Math.abs(rest(f).x) + Math.abs(rest(f).y) + settingNumber('camera_lead_max_L');
+        expect(most).toBeLessThanOrEqual(speed + way * (1 + 1) / EASE + SMALL);
+        for (let i = 0; i < WARNING; i++) { tick(f); expect(step()).toBeLessThanOrEqual(speed + SMALL); }
       });
 
       if (w.fits) {
@@ -231,38 +283,71 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
             before = { ...v };
           }
           const v = f.state.view;
-          expect({ x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom }).toEqual({ ...f.state.rider.pos, w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
-          tick(f, EASE);
-          expect({ x: f.state.view.x, y: f.state.view.y, zoom: f.state.view.zoom }).toEqual({ ...f.state.rider.pos, zoom: ZOOM_NONE });
+          expect({ w: v.w, h: v.h, zoom: v.zoom }).toEqual({ w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
+          // The rectangle is the field camera's again: he stops, and he is at his rest place.
+          settle(f);
+          expect(v.zoom).toBe(ZOOM_NONE);
+          expect(v.x).toBeCloseTo(f.state.rider.pos.x + rest(f).x, 9);
+          expect(v.y).toBeCloseTo(f.state.rider.pos.y + rest(f).y, 9);
         });
 
-        it('after the last boss the fight stays with its ring, dead: the rectangle does not move', () => {
-          const f = fixture(w);
-          toFight(f);
-          tick(f, EASE);
-          f.state.boss!.stage = 'dead';
-          f.state.boss!.last = true;
-          f.state.clock.held = 'cleared';
-          const stands = JSON.stringify(f.state.view);
-          // The loop calls no move of his in the settling; were it called, the rectangle would stand all the same.
-          expect(JSON.stringify(f.state.view)).toBe(stands);
-          tick(f, EASE + EASE);
-          expect(JSON.stringify(f.state.view)).toBe(stands);
-        });
+        // The manager's point 6 of Dec 2, 2026, 8:40 PM MT: the way back starts however the fight ends.
+        const ENDS: { name: string; end: (f: Fixture) => void }[] = [
+          { name: 'the middle boss dead (the fight gone)', end: (f) => { f.state.boss = null; } },
+          { name: 'the last boss dead (the fight stays with its ring, the clock held cleared)', end: (f) => { f.state.boss!.stage = 'dead'; f.state.boss!.last = true; f.state.clock.held = 'cleared'; } },
+          { name: 'the rider dead (the run in its settling)', end: (f) => { f.state.rider.hp = 0; f.state.run.phase = 'settling'; } },
+          { name: 'the rider dead (the run at its defeat)', end: (f) => { f.state.rider.hp = 0; f.state.run.phase = 'defeat'; } },
+          { name: 'the level\'s end (the run at its victory)', end: (f) => { f.state.run.phase = 'victory'; } },
+        ];
+        for (const how of ENDS) {
+          it(`the way back starts at the next step of his, however the fight ends: ${how.name}`, () => {
+            const f = fixture(w);
+            toFight(f);
+            tick(f, EASE);
+            const stood = { x: f.state.view.x, y: f.state.view.y, zoom: f.state.view.zoom };
+            steer(f, 0, 0);
+            how.end(f);
+            // The first step after the end is the first of the ease back: by the smooth step's first share.
+            tick(f);
+            const v = f.state.view;
+            const t = 1 / EASE;
+            const share = t * t * (1 + 1 + 1 - (t + t));
+            expect(v.zoom).toBeCloseTo(stood.zoom + (ZOOM_NONE - stood.zoom) * share, 12);
+            if (stood.zoom > ZOOM_NONE) expect(v.zoom).toBeLessThan(stood.zoom);
+            expect(v.x !== stood.x || v.y !== stood.y).toBe(true);
+            let before = v.zoom;
+            for (let i = 1; i < EASE; i++) {
+              tick(f);
+              expect(v.zoom).toBeLessThanOrEqual(before);
+              before = v.zoom;
+            }
+            expect({ w: v.w, h: v.h, zoom: v.zoom }).toEqual({ w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
+            settle(f);
+            expect(v.x).toBeCloseTo(f.state.rider.pos.x + rest(f).x, 9);
+            expect(v.y).toBeCloseTo(f.state.rider.pos.y + rest(f).y, 9);
+          });
+        }
       } else {
-        it('the ring does not fit at the cap: the zoom stays ZOOM_NONE and the rectangle follows the knight at 1.00, in the warning and in the fight', () => {
+        it('the ring does not fit at the cap: the zoom stays ZOOM_NONE and the rectangle is the field camera\'s at 1.00, in the warning and in the fight, with no pull of the ring', () => {
           const f = fixture(w);
+          const cam = follower(f);
           const follows = () => {
             const v = f.state.view;
-            expect({ x: v.x, y: v.y, w: v.w, h: v.h, zoom: v.zoom }).toEqual({ ...f.state.rider.pos, w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
+            expect({ w: v.w, h: v.h, zoom: v.zoom }).toEqual({ w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
+            expect(v.x).toBeCloseTo(cam.at().x, 9);
+            expect(v.y).toBeCloseTo(cam.at().y, 9);
           };
-          toFight(f, follows);
-          for (let i = 0; i < WARNING; i++) { tick(f); follows(); }
+          steer(f, STEER_GRID, -STEER_GRID);
+          for (let i = 0; i < EASE; i++) { tick(f); cam.step(); follows(); }
+          warn(f);
+          for (let i = 0; i < WARNING; i++) { tick(f); cam.step(); follows(); }
+          lock(f);
+          for (let i = 0; i < WARNING; i++) { tick(f); cam.step(); follows(); }
           // The whole floor fits side to side (the table's "Floor fits"), the outer ring does not.
           expect(f.state.view.w).toBeGreaterThanOrEqual(RING_R + RING_R);
           expect(f.state.view.w).toBeLessThan(OUTER + OUTER);
           f.state.boss = null;
-          for (let i = 0; i < EASE; i++) { tick(f); follows(); }
+          for (let i = 0; i < EASE; i++) { tick(f); cam.step(); follows(); }
         });
       }
     });
@@ -282,5 +367,200 @@ describe('the camera at a ring, on the plan\'s four windows', () => {
     tick(f, EASE);
     expect(f.state.view.zoom.toFixed(2)).toBe(to.zoom.toFixed(2));
     expect(slack(f)).toBeGreaterThanOrEqual(-ROUNDING(f));
+  });
+
+  // The lead's ruling of Dec 2, 2026, 9:11 PM MT: the ease runs in the settling, by the contract's
+  // RiderModule.settleCamera, which the loop's settleTick calls once a tick before field.settle.
+  describe('the way back in the settling, where no step of the rider runs', () => {
+    const w = WINDOWS.find((x) => x.fits && x.zoom > ZOOM_NONE)!;
+    /** A tick of the settling as the loop runs it for the rider: the clock's tick, then his camera. */
+    const settleTick = (f: Fixture): void => {
+      f.state.clock.tick += 1;
+      rider.settleCamera!(f.state, f.ctx);
+    };
+    const CASES: { name: string; end: (f: Fixture) => void }[] = [
+      { name: 'after the last boss (Clear: the fight stays with its ring, dead)', end: (f) => { f.state.boss!.stage = 'dead'; f.state.boss!.last = true; f.state.clock.held = 'cleared'; f.state.run.phase = 'settling'; } },
+      { name: 'after a death (were a tick to run after it)', end: (f) => { f.state.rider.hp = 0; f.state.run.phase = 'defeat'; } },
+    ];
+    for (const how of CASES) {
+      it(`${how.name}: the zoom eases to ZOOM_NONE and the rectangle to his rest place over boss_camera_ease_s, by no jump; no body moves and no random number is drawn`, () => {
+        const f = fixture(w);
+        toFight(f);
+        tick(f, EASE);
+        how.end(f);
+        const stood = { ...f.state.view };
+        const knight = JSON.stringify({ pos: f.state.rider.pos, vel: f.state.rider.vel, prev: f.state.rider.prev });
+        expect(Math.sqrt(f.state.rider.vel.x * f.state.rider.vel.x + f.state.rider.vel.y * f.state.rider.vel.y)).toBeGreaterThan(0);
+        f.ctx.syncStreams();
+        const streams = JSON.stringify(f.state.rng);
+        const far = Math.sqrt((stood.x - f.state.rider.pos.x) * (stood.x - f.state.rider.pos.x) + (stood.y - f.state.rider.pos.y) * (stood.y - f.state.rider.pos.y)) + Math.abs(rest(f).x) + Math.abs(rest(f).y) + settingNumber('camera_lead_max_L');
+        let before = { ...stood };
+        const v = f.state.view;
+        for (let i = 1; i <= EASE; i++) {
+          settleTick(f);
+          // It moves from the first tick, and never by more than the smooth step's steepest share of the way.
+          if (i === 1) expect(v.zoom).toBeLessThan(stood.zoom);
+          expect(v.zoom).toBeLessThanOrEqual(before.zoom);
+          const d = Math.sqrt((v.x - before.x) * (v.x - before.x) + (v.y - before.y) * (v.y - before.y));
+          expect(d).toBeLessThanOrEqual(far * (1 + 1) / EASE + settingNumber('camera_lead_max_L') * (1 - LEFT) + SMALL);
+          before = { ...v };
+        }
+        expect({ w: v.w, h: v.h, zoom: v.zoom }).toEqual({ w: v.base.w, h: v.base.h, zoom: ZOOM_NONE });
+        // He is not stepped there: no lead of the velocity that stands in the state; the camera rests on his rest place.
+        for (let i = 0; i < EASE * (PER_CENT / (1 + 1 + 1 + 1 + 1)); i++) settleTick(f);
+        expect(v.x).toBeCloseTo(f.state.rider.pos.x + rest(f).x, 9);
+        expect(v.y).toBeCloseTo(f.state.rider.pos.y + rest(f).y, 9);
+        expect(JSON.stringify({ pos: f.state.rider.pos, vel: f.state.rider.vel, prev: f.state.rider.prev })).toBe(knight);
+        f.ctx.syncStreams();
+        expect(JSON.stringify(f.state.rng)).toBe(streams);
+      });
+    }
+  });
+
+  it('with Reduce motion on the camera does not lead: riding evenly it stands behind his rest place by the catch-up\'s lag alone, and it leads again with the option off', () => {
+    const w = WINDOWS[0]!;
+    const ride = (reduce: boolean | undefined): number => {
+      const f = makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share), ...(reduce === undefined ? {} : { options: { reduceMotion: reduce } }) } });
+      steer(f, STEER_GRID, 0);
+      tick(f, EASE + EASE);
+      return f.state.view.x - f.state.rider.pos.x - rest(f).x;
+    };
+    const f = fixture(w);
+    steer(f, STEER_GRID, 0);
+    tick(f, EASE + EASE);
+    const speed = f.state.rider.vel.x;
+    const lag = speed * stepSeconds() * LEFT / (1 - LEFT);
+    const lead = Math.min(speed * settingNumber('camera_lead_s'), settingNumber('camera_lead_max_L'));
+    expect(lead).toBeGreaterThan(0);
+    expect(ride(true)).toBeCloseTo(-lag, 3);
+    expect(ride(false)).toBeCloseTo(lead - lag, 3);
+    // The option not given: the data's default (the contract's one reader).
+    expect(ride(undefined)).toBeCloseTo(optionOn(f.state, f.ctx.data, 'reduceMotion') ? -lag : lead - lag, 3);
+  });
+
+  // The manager's point 5 of Dec 2, 2026, 8:40 PM MT; BALANCE-feel.md l.176. A window wider than tall whose
+  // ring does not fit at the cap: here the widest window the game takes (view_max_aspect) under the top HUD
+  // share of the plan's widest window.
+  describe('a wide window whose ring does not fit at the cap', () => {
+    const widest = WINDOWS.reduce((a, b) => (b.aspect > a.aspect ? b : a));
+    const wide: Window = { name: 'the widest window', aspect: settingNumber('view_max_aspect'), share: widest.share, zoom: settingNumber('boss_camera_max_zoom_out'), fits: false };
+    const KEEP = proseNumber('camera_ring_knight_min_edge_L');
+    const RING_SHARE = 1 - settingNumber('camera_ring_follow_weight');
+
+    it('it asks for more than the cap, top to bottom alone', () => {
+      const f = fixture(wide);
+      const fit = ringFit(f.ctx.data, f.state.view.base, RING_R);
+      expect(fit.need).toBeGreaterThan(fit.cap);
+      expect(fit.zoom).toBe(fit.cap);
+      expect(fit.fitsX).toBe(true);
+      expect(fit.fitsY).toBe(false);
+      // The ring's weight of the plan's sentence and the data's view of it are one number.
+      expect(RING_SHARE).toBeCloseTo(proseNumber('camera_ring_centre_weight'), 12);
+    });
+
+    it('the zoom goes to the cap; side to side the rectangle stands on the ring, whole; top to bottom it is camera_ring_follow_weight of the field camera and the rest of the ring\'s stand', () => {
+      const f = fixture(wide);
+      toFight(f);
+      settle(f);
+      const v = f.state.view;
+      const ring = f.state.boss!.ring!;
+      const r = f.state.rider;
+      expect(v.zoom).toBe(settingNumber('boss_camera_max_zoom_out'));
+      expect(v.x).toBeCloseTo(ring.x, 9);
+      const c = clear(f);
+      expect(ring.x - OUTER).toBeGreaterThanOrEqual(c.left);
+      expect(ring.x + OUTER).toBeLessThanOrEqual(c.right);
+      // Top to bottom the outer ring is not whole in the HUD-clear rectangle.
+      expect(c.bottom - c.top).toBeLessThan(OUTER + OUTER);
+      // He stands still inside the ring, well off the edges: the plain blend.
+      const field = r.pos.y + rest(f).y;
+      const stand = ring.y - v.base.hudTop * v.zoom / 2;
+      expect(v.y).toBeCloseTo(field + RING_SHARE * (stand - field), 9);
+    });
+
+    // In the ring of boss_arena_radius_L the blend alone holds him further from the edges than the keeping
+    // asks; in a ring three times as wide (no ring of LA1.1: it shows the keeping at work) the keeping holds him.
+    const RINGS = [{ ring: 'the ring of boss_arena_radius_L', r: RING_R, held: false }, { ring: 'a ring three times as wide', r: RING_R + RING_R + RING_R, held: true }];
+    for (const [name, way, { ring, r, held }] of [['up', -STEER_GRID, RINGS[0]!], ['down', STEER_GRID, RINGS[0]!], ['up', -STEER_GRID, RINGS[1]!], ['down', STEER_GRID, RINGS[1]!]] as const) {
+      it(`${ring}: riding ${name} to the ring's wall and along it, the knight is never nearer than camera_ring_knight_min_edge_L to the top or the bottom of the HUD-clear rectangle, and the rectangle moves by no jump`, () => {
+        const f = fixture(wide);
+        steer(f, STEER_GRID, -STEER_GRID);
+        tick(f, EASE);
+        warn(f).ring!.r = r;
+        tick(f, WARNING);
+        lock(f);
+        const speed = f.state.build.derived.mountSpeed * stepSeconds();
+        steer(f, 0, way);
+        let before = { x: f.state.view.x, y: f.state.view.y };
+        let nearest = Infinity;
+        const ride = WARNING * (r / RING_R);
+        for (let i = 0; i < ride + ride; i++) {
+          if (i === ride) steer(f, STEER_GRID, way);
+          tick(f);
+          const c = clear(f);
+          const y = f.state.rider.pos.y;
+          nearest = Math.min(nearest, y - c.top, c.bottom - y);
+          expect(y - c.top).toBeGreaterThanOrEqual(KEEP - SMALL);
+          expect(c.bottom - y).toBeGreaterThanOrEqual(KEEP - SMALL);
+          const d = Math.sqrt((f.state.view.x - before.x) * (f.state.view.x - before.x) + (f.state.view.y - before.y) * (f.state.view.y - before.y));
+          // No step longer than his own and the lead's coming and going.
+          expect(d).toBeLessThanOrEqual(speed + settingNumber('camera_lead_max_L') * (1 - LEFT) + SMALL);
+          before = { x: f.state.view.x, y: f.state.view.y };
+        }
+        // Whether he came to where the keeping holds him.
+        expect(nearest < KEEP + SMALL).toBe(held);
+        // The way back from there: by no jump.
+        f.state.boss = null;
+        const far = f.state.view.h;
+        for (let i = 0; i < EASE; i++) {
+          tick(f);
+          const d = Math.sqrt((f.state.view.x - before.x) * (f.state.view.x - before.x) + (f.state.view.y - before.y) * (f.state.view.y - before.y));
+          expect(d).toBeLessThanOrEqual(speed + far * (1 + 1) / EASE);
+          before = { x: f.state.view.x, y: f.state.view.y };
+        }
+        expect(f.state.view.zoom).toBe(ZOOM_NONE);
+      });
+    }
+  });
+
+  // The table the lead owes the manager (the lead's mails of Dec 2, 2026, 8:51 PM and 8:57 PM MT): for the four
+  // judged windows of config/showcase.json, under each top strip, the zoom the ring of LA1.1 needs, the cap,
+  // and whether it fits. Every ring the boss module makes has boss_arena_radius_L (src/sim/boss/kit.ts, ringR).
+  // The strips: the plan's share (BALANCE-feel.md l.55 to l.60); the top row as composed and the row with the
+  // boss's bar, measured by src/ui/hud-top.ts where that file is on the branch (it is the screens').
+  it('the table of the four windows: the zoom the ring needs, the cap, fits or not, under each top strip', async () => {
+    const data = makeFixture({ modules: { rider } }).ctx.data;
+    const judged = Object.entries(showcase.windows as Record<string, unknown>)
+      .filter((e): e is [string, { width: number; height: number }] => typeof e[1] === 'object' && e[1] !== null && 'width' in e[1]);
+    expect(judged.length).toBe(WINDOWS.length);
+    const strips: { name: string; share: (key: string, win: { width: number; height: number }) => number }[] = [
+      { name: 'the plan\'s share', share: (_key, win) => WINDOWS.reduce((a, b) => (Math.abs(b.aspect - win.width / win.height) < Math.abs(a.aspect - win.width / win.height) ? b : a)).share },
+    ];
+    const measured = 'src/ui/hud-top.ts';
+    if (existsSync(measured)) {
+      const from = (file: string): string => `../../../${file.replace(/\.ts$/, '')}`;
+      const top = await import(/* @vite-ignore */ from(measured));
+      const rule = await import(/* @vite-ignore */ from('src/ui/window-rule.ts'));
+      const base = rule.textScales()[0] * PER_CENT;
+      const bottom = (parts: string[]) => (key: string, win: { width: number; height: number }): number => {
+        const lay = rule.layoutWindow(rule.referenceWindow(key, win));
+        return top.stripBottomPx(top.bossBarFile(lay, base), lay, parts) / lay.heightPx;
+      };
+      strips.push({ name: 'the top row as composed', share: bottom(['row']) }, { name: 'the row with the boss\'s bar', share: bottom(['row', 'boss']) });
+    }
+    const lines: string[] = [];
+    for (const [key, win] of judged) {
+      for (const strip of strips) {
+        const share = strip.share(key, win);
+        const size = viewOf(win.width / win.height, data, share);
+        const base = { w: size.w, h: size.h, hudTop: size.hudTop ?? 0 };
+        const fit = ringFit(data, base, RING_R);
+        const whole = fit.fitsX && fit.fitsY;
+        expect(fit.zoom).toBeLessThanOrEqual(fit.cap);
+        expect(whole).toBe(fit.need <= fit.cap);
+        lines.push(`${key} ${win.width}x${win.height} | ${strip.name} ${(share * PER_CENT).toFixed(1)}% = ${base.hudTop.toFixed(2)} L of ${base.h.toFixed(2)} L | ring ${fit.outer.toFixed(1)} L across | needs ${fit.need.toFixed(3)} | cap ${fit.cap.toFixed(2)} | goes to ${fit.zoom.toFixed(3)} | ${whole ? 'fits' : 'does NOT fit'}`);
+      }
+    }
+    console.log(`THE RING OF LA1.1 IN THE FOUR WINDOWS${strips.length === 1 ? ' (src/ui/hud-top.ts is not on this branch: the plan\'s shares alone)' : ''}\n${lines.join('\n')}`);
   });
 });
