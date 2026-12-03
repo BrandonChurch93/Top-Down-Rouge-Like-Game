@@ -142,10 +142,46 @@ function heldBack(state: State, e: Enemy): boolean {
  * the soil; 'air' for a body that flies, but for a Flier from the tick its feet touch to its recovery's
  * end; nothing, which reads as the ground, for every other.
  */
-function setPose(state: State, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+function setPose(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | undefined): void {
+  const was = e.pose;
   if (hand === burrower && underground(e)) e.pose = 'under';
   else if (def.flies && !(hand === flier && landed(state, e))) e.pose = 'air';
   else delete e.pose;
+  // Contract 3, V2 (SOUND.md, E032: the loop of a body under the ground starts and ends with these two).
+  if (e.pose === 'under' && was !== 'under') ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'under' });
+  if (was === 'under' && e.pose !== 'under') ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'surface' });
+}
+
+/** Where a hazard's strike lands: the middle of its shape. */
+function landsAt(h: Hazard): Vec {
+  const s = h.shape;
+  if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
+  if (s.kind === 'sector') {
+    const mid = (s.rInner + s.rOuter) / 2;
+    return { x: s.x + cos(s.dir) * mid + 0, y: s.y + sin(s.dir) * mid + 0 };
+  }
+  return { x: s.x, y: s.y };
+}
+
+/**
+ * Contract 3, V1 (ENEMIES-behaviours.md l.81; SOUND.md, section 6): the beat of an attack on the tick its
+ * stage begins: 'tell' with the tick the strike goes live, 'strike', 'recovery'. The hazard is the one of the
+ * attack under way (-1 on a beat that lays none); the class is that hazard's, 'none' for a mark that hurts
+ * nothing, and the card's own where no hazard is laid yet. At a strike `pos` is where the strike lands.
+ * PICK (src/sim/contract/events.ts l.121, "one beat of an attack, one event a hazard"; a card of several
+ * hazards in one stage, a volley or a pair of cuts, is one attack whose stage begins once): one event a
+ * stage, with the first hazard of the attack. To undo: send one for each hazard where a hand lays them.
+ */
+function sendBeat(state: State, ctx: Ctx, e: Enemy, stage: 'tell' | 'strike' | 'recover', heading: string, own: CardDef | undefined, until: number): void {
+  const h = hazardOf(state, aiOf(e));
+  const neutral = h !== undefined && (h.effect !== undefined || h.own['effect'] === 'none');
+  const cls: DamageClass | 'none' = neutral ? 'none' : h ? h.class : own ? own.class : classOrNone(heading);
+  const pos = stage === 'strike' && h ? landsAt(h) : { x: e.pos.x, y: e.pos.y };
+  const beat = stage === 'recover' ? 'recovery' : stage;
+  ctx.emit({
+    type: 'attackBeat', id: e.id, hazard: h ? h.id : -1, body: e.body, attack: heading.split(',')[0]!.trim(), class: cls, beat, pos,
+    ...(stage === 'tell' ? { liveAt: until } : {}),
+  });
 }
 
 /**
@@ -166,15 +202,33 @@ function setAct(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | und
     delete e.act;
     return;
   }
-  const card = hand?.card ? hand.card(ctx, e) : def.cards[ai.card]!.heading;
+  const own = hand ? undefined : def.cards[ai.card]!;
+  const card = hand?.card ? hand.card(ctx, e) : own!.heading;
   const was = e.act;
-  const since = was && was.state === ai.st && was.card === card ? was.since : state.clock.tick;
+  const began = !(was && was.state === ai.st && was.card === card);
+  const since = began ? state.clock.tick : was.since;
   // A hand that locks no bearing (a Rally) leaves the keys at nought: the way the body faces then. The sum
   // with nought makes a plain zero of either zero.
   const locked = ai.dx !== 0 || ai.dy !== 0;
   e.act = { state: ai.st, since, until: ai.until, card, dir: { x: (locked ? ai.dx : ai.fx) + 0, y: (locked ? ai.dy : ai.fy) + 0 } };
   const h = hazardOf(state, ai);
   if (h && h.card === undefined) h.card = card;
+  if (began) sendBeat(state, ctx, e, ai.st, card, own, ai.until);
+}
+
+/**
+ * Contract 3, H6 (ENEMIES-behaviours.md l.37): the tick a hazard's tell began, on every hazard of the
+ * enemies that is first met in its tell: asked at the end of `move` and of `cleanUp`, so the tick is the
+ * one it was laid on. A hazard of a body the second hand plays is left to that hand.
+ */
+function stampTells(state: State): void {
+  for (const h of state.hazards) {
+    if (h.owner !== 'enemies' || h.phase !== 'tell' || h.tellAt !== undefined) continue;
+    const by = h.ownerId < 0 ? undefined : enemyById(state, h.ownerId);
+    const hand = by ? handOf(by) : undefined;
+    if (hand && !hand.card) continue;
+    h.tellAt = state.clock.tick;
+  }
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -283,6 +337,9 @@ function placesUsed(b: Book, but: Enemy): number {
  *    is kept until the role's first tell of the beat was seen under way (the director's note), and not for the
  *    whole beat; after it the role is held to one warning and the others to the plain count. To undo: `reserve`
  *    below without `!b.told`.
+ *    PICK (l.38, "earliest ready ordinary enemy"; l.646, "at most one active warning of that new role"): a
+ *    body of the new role that is refused by that hold notes no claim, as a StartGap refusal notes none: it is
+ *    not ready while the hold stands. To undo: note the claim before that return.
  */
 function takePlace(state: State, ctx: Ctx, e: Enemy, unmarked: boolean): boolean {
   const ai = aiOf(e);
@@ -1312,8 +1369,10 @@ export const enemies: EnemiesModule = {
         const ai = aiOf(e);
         if (ai.fx > 0) ai.face = 1;
         else if (ai.fx < 0) ai.face = -1;
-        setPose(state, e, def, hand);
+        setPose(state, ctx, e, def, hand);
         setAct(state, ctx, e, def, hand);
+        // Contract 3, E4 (ENEMIES-behaviours.md l.163): the way the body faces, the one its guard is measured by.
+        e.facing = { x: ai.fx, y: ai.fy };
         settlePlace(state, ctx, e, def, hand);
       }
     } finally {
@@ -1351,6 +1410,7 @@ export const enemies: EnemiesModule = {
         e.contact = false;
       } else enemies.remove(state, ctx, e.id, 'silent');
     }
+    stampTells(state);
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
   },

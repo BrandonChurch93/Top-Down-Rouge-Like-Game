@@ -228,7 +228,10 @@ export const splitter: Hand = {
     const count = childCount(ctx, e.body);
     const away = bearing(state.rider.pos, e.pos, { x: keysOf(e).fx, y: keysOf(e).fy });
     const first = atan2(away.y, away.x);
-    for (const p of broodPlaces(state, ctx, e.pos, first, count, r)) layBirth(state, ctx, p, r, e.id, e.body, num(SPLIT, 'tell_s'));
+    const places = broodPlaces(state, ctx, e.pos, first, count, r);
+    for (const p of places) layBirth(state, ctx, p, r, e.id, e.body, num(SPLIT, 'tell_s'));
+    // Contract 3, V2: the body splits, on the tick its brood's circles are laid.
+    if (places.length > 0) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'split' });
     if (tierOf(e) !== 'elite') return;
     // "Reserve one brood place through both groups. Start the second cue 0.55 s after the first strike ends"
     // (l.351). The wait has no body to stand in and the module no bag of its own in the state: it is a
