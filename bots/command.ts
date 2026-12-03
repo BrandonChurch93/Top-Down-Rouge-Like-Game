@@ -3,7 +3,7 @@
 // each run's replay file and prints the table. All reading and writing of files goes through `io`, which
 // bots/run.mjs gives; nothing here reads the machine.
 import type * as SimModule from '../src/sim/index';
-import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
+import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State } from '../src/sim/contract/index';
 import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readRecipes, readTargets, readTopHudShare } from './plan';
 import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
@@ -144,12 +144,10 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const modelSeeds = readModelSeeds(modelText).value;
   const recipes = readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value;
   const wide = (JSON.parse(io.read(SHOWCASE_FILE)) as { windows: { wide: { width: number; height: number } } }).windows.wide;
-  // The window's view with its top HUD strip (work/CAMERA.md): the plan's share of the height for the window's shape.
-  // viewOf(aspect, data, share) of the camera's contract gives hudTop = share x h; the same is laid here by hand so
-  // that the riders start alike on a tree whose viewOf does not take the share yet.
+  // The window's view with its top HUD strip (work/CAMERA.md): the plan's share of the height for the window's shape,
+  // through the contract's viewOf, which gives hudTop = share x h.
   const hud = readTopHudShare(io.read(FEEL_FILE), wide.width / wide.height);
-  const window = sim.viewOf(wide.width / wide.height, data);
-  const view: ViewSize & { hudTop?: number } = { w: window.w, h: window.h, hudTop: hud.value * window.h };
+  const view = sim.viewOf(wide.width / wide.height, data, hud.value);
   const seeds = args.seeds ?? modelSeeds.seeds;
   const aliveAtS = model.opening?.value.alive.map((a) => a.atS) ?? [];
   const ways = args.modelWay ? [false, true] : [false];
@@ -205,7 +203,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const stubs = sim.stubModules();
   const standIns = sim.MODULE_NAMES.filter((name) => real[name] === stubs[name]);
   const sameNote = same.length === 0 ? '' : ` The start of ${same.join(' and of ')} equals that of a rider played before it (on a new save the expected rider holds no rank, as the model's own cell reads): its rows are of the same runs, played once.`;
-  const viewNote = `The window: ${show(view.w)} by ${show(view.h)} L (the wide window of ${SHOWCASE_FILE}), its top HUD strip ${show(hud.value * 100, '%')} of the height (${hud.file} l.${hud.line}), so hudTop ${view.hudTop} L in the start.`;
+  const viewNote = `The window: ${show(view.w)} by ${show(view.h)} L (the wide window of ${SHOWCASE_FILE}), its top HUD strip ${show(hud.value * 100, '%')} of the height (${hud.file} l.${hud.line}), so hudTop ${show(view.hudTop ?? 0)} L in the start.`;
   const note = `${RIDER_NOTE}\n\n${viewNote}\n\n` + (standIns.length === 0
     ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`
     : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`);
