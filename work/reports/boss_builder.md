@@ -7,6 +7,19 @@ Branch agent/boss, tip 3c8afec7 = 5cf74e5e (the giant) + one commit of tests (th
 kit landing 31, two commits, not merged in: no word of the lead that main moved). A rule mover: src/sim/boss/
 index.ts and kit.ts. src/data/MANIFEST.json is not moved.
 
+### After T28 LANDED: the rev to merge is b3e17f9b (6:24 AM MT)
+
+b3e17f9b = 3c8afec7 with origin/main b636686e merged in (clean, the trailer on the merge). Nothing of the rules
+differs from 3c8afec7.
+
+- MEASURED on b3e17f9b alone: `npx vitest run tests/sim/boss tests/sim/integration tests/sim/director`
+  116 files: 115 passed, 1 failed; 1,930 passed, 2 failed, 39 skipped, 19 todo; the 2 are
+  tests/sim/boss/elites-t0.test.ts, which ask the `pos` D's 7adb2899 sends (one list, in t29).
+  `npx tsc --noEmit -p .` exit 0.
+- MEASURED on a scratch never pushed, b3e17f9b + D's 7adb2899 (clean): the same command 117 files passed,
+  0 failed; 2,015 passed, 0 failed, 39 skipped, 19 todo; `npx tsc --noEmit -p .` exit 0.
+- NOT RUN: the whole npm test and npm run build on b3e17f9b (the lead's word of 5:40 AM MT; t29 starts 6:30).
+
 ### What it holds
 
 - The giant made of the Pack Flanker (`giantOf[0]` "Pack Flanker": LA1.2, 2.1, 3.2, 4.1, 5.2, 6.1, 7.2, 8.1)
