@@ -237,6 +237,50 @@ try {
   const cAsked = await tabC.evaluate(() => ({ ...window.saveCheck.state(), events: window.saveCheck.events() }));
   say(aAgain.status === 'saved' && cAsked.status === 'elsewhere' && cAsked.events[cAsked.events.length - 1] === 'asked' && !cAsked.events.includes('lost'),
     `the first tab takes over in its turn: the third was asked and let go ("${cAsked.status}"), nothing was taken from it; the first writes ("${aAgain.status}")`);
+
+  // 7. SAVES 10: the guard at the write (src/app/save/claim.ts, `holds`). The first tab writes again; its
+  // page runs no task for twice take_over_reply_s, and the very task that was silent then makes the tab's own
+  // writes, a click on its ride and a change of its wallet, before the page has been told anything: neither
+  // the asking on the line nor the word of the taking has reached it. Each write asks the browser who holds
+  // the claim, and is refused by that answer.
+  await tabA.evaluate(() => window.saveCheck.resume());
+  await tabA.evaluate((n) => window.saveCheck.ride(n), Math.floor(stretch / 2));
+  const firstTask = (act) => tabA.evaluate(async ([ms, gold, what]) => {
+    const tokenOf = () => Object.entries(localStorage).filter(([k]) => k.endsWith('claim')).map(([, v]) => v).join();
+    const before = tokenOf();
+    const end = performance.now() + ms;
+    while (performance.now() < end);
+    // Still the silent task: what the page reads of the token here, and its own writes.
+    const read = tokenOf();
+    const acts = what === 'leave' ? [window.saveCheck.leave()] : [window.saveCheck.click(), window.saveCheck.gold(gold)];
+    return { before, read, saved: await Promise.all(acts) };
+  }, [BUSY_MS, aGold + 9, act]);
+  const tokenNow = () => tabC.evaluate(() => Object.entries(localStorage).filter(([k]) => k.endsWith('claim')).map(([, v]) => v).join());
+  const keysNow = (tab) => tab.evaluate(() => JSON.stringify(Object.entries(localStorage).sort()));
+  const silent = firstTask('write');
+  const cGuard = await tabC.evaluate(() => window.saveCheck.takeOver());
+  const cGuardPaid = await tabC.evaluate((g) => window.saveCheck.gold(g), aGold + 5);
+  const keysGuard = await keysNow(tabC);
+  const tokenGuard = await tokenNow();
+  const wrote = await silent;
+  await tabA.waitForFunction(() => window.saveCheck.state().status === 'elsewhere');
+  const aRefused = await tabA.evaluate(() => ({ ...window.saveCheck.state(), events: window.saveCheck.events() }));
+  say(cGuard.status === 'saved' && cGuardPaid === true && wrote.saved.every((saved) => saved === false) && wrote.read === wrote.before && wrote.read !== tokenGuard
+    && aRefused.status === 'elsewhere' && aRefused.paused === true && aRefused.events[aRefused.events.length - 1] === 'lost' && (await keysNow(tabA)) === keysGuard,
+    `the guard at the write: the first tab's first task after its silence was its own click and its change of the wallet, and in that task it still read its own token (${wrote.read}; the storage held ${tokenGuard}): the browser's answer refused both, the storage stands as the third tab left it, letter for letter, and the first tab reads ("${aRefused.status}")`);
+  // What no guard stops, measured and not judged (the open item of SAVES 10): the same, with the tab's own
+  // going out of sight as its first task. That write may not wait for the browser (a page that ends runs no
+  // later task), so the token alone is checked.
+  const aOnceMore = await tabA.evaluate(() => window.saveCheck.takeOver());
+  await tabA.evaluate(() => window.saveCheck.resume());
+  await tabA.evaluate((n) => window.saveCheck.ride(n), Math.floor(stretch / 2));
+  const going = firstTask('leave');
+  const cHole = await tabC.evaluate(() => window.saveCheck.takeOver());
+  const keysHole = await keysNow(tabC);
+  const tokenHole = await tokenNow();
+  const went = await going;
+  const overwritten = (await keysNow(tabC)) !== keysHole;
+  console.log(`save page-check: NOTE  not guarded (${aOnceMore.status}, ${cHole.status}): the first tab's first task after its silence was its own going out of sight; it read the token ${went.read} where the storage held ${tokenHole}, its save answered ${JSON.stringify(went.saved)}, and the ride's record of the third tab was ${overwritten ? 'WRITTEN OVER' : 'not written over'}`);
   await shared.close();
 
   say(faults.length === 0, `no fault of the page${faults.length ? ': ' + faults.join(' | ').slice(0, 400) : ''}`);

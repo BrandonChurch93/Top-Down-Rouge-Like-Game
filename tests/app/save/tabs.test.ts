@@ -711,8 +711,12 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     // Only the ride's record went that way: the wallet waits for the browser, and so does the click.
     const left = whole(store.kept);
     let answered = 0;
-    void a.saves.changeAccount((draft) => { draft.gold = 6; }).then(() => { answered += 1; });
     void a.saves.checkpoint(a.sim!.saved(), 'pick').then(() => { answered += 1; });
+    await turn();
+    await turn();
+    expect(answered).toBe(0);
+    expect(whole(store.kept)).toEqual(left);
+    void a.saves.changeAccount((draft) => { draft.gold = 6; }).then(() => { answered += 1; });
     await turn();
     await turn();
     expect(answered).toBe(0);
@@ -724,12 +728,38 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(whole(store.kept)).not.toEqual(left);
   }, LONG);
 
+  it('SAVES 10, the page that goes out of sight with a wallet the store did not take: the account waits for the browser\'s answer as ever, and the ride\'s record behind it', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const door = faultyDoor(store.door());
+    const a = await openPage(door, web.tab());
+    await a.begin();
+    door.failWrites = true;
+    expect((await a.saves.changeAccount((draft) => { draft.gold = 8; })).saved).toBe(false);
+    expect(a.saves.status()).toBe('cannotSave');
+    door.failWrites = false;
+    const before = whole(store.kept);
+    a.tab.freeze();
+    a.sim!.step([{ type: 'background' }]);
+    let left: { saved: boolean } | null = null;
+    void a.saves.leave(a.sim!.saved(), 'background').then((saved) => { left = saved; });
+    await turn();
+    await turn();
+    expect(left).toBeNull();
+    expect(whole(store.kept)).toEqual(before);
+    await a.tab.wake();
+    await turn();
+    expect(left).toEqual({ saved: true });
+    const b = await openPage(store.door(), web.tab());
+    expect(b.saves.account().gold).toBe(8);
+    expect(await b.saves.open()).toMatchObject({ run: { kind: 'ready', why: 'background' } });
+  }, LONG);
+
   it('SAVES 10, what no guard stops (the open item): the wrong order forced and the old tab\'s first task is its own going out of sight: its ride\'s record, and nothing else, is written over the new writer\'s, and stands until the new writer\'s next checkpoint', async () => {
     const { store, web, a, b, sight, after, offered } = await takenUnheard(true);
     const rideOf = (lines: string[]): string[] => lines.filter((line) => line.startsWith('run'));
     const restOf = (lines: string[]): string[] => lines.filter((line) => !line.startsWith('run'));
     expect(rideOf(after).length).toBeGreaterThan(0);
-    // The old tab had unsaved changes of its wallet and its settings: they wait for the browser, and are refused.
     a.sim!.step([{ type: 'background' }]);
     const left = a.saves.leave(a.sim!.saved(), 'background');
     expect((await within(left)).saved).toBe(true);
@@ -803,6 +833,26 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(await within(b.saves.takeOver())).toMatchObject({ status: 'saved' });
     expect(whole(store.kept)).not.toEqual(before);
     expect((await b.saves.changeAccount((draft) => { draft.gold = 4; })).saved).toBe(true);
+
+    // The same at Retry save, for a page whose store took no write at launch: no token, the claim let go, the banner stays.
+    b.tab.end();
+    const faulty = faultyDoor(store.door());
+    faulty.failWrites = true;
+    const third = web.tab();
+    const thirdSays = { holds: false };
+    const thirdClaim: WriterClaim = { ...third.tabs.claim, holds: () => (thirdSays.holds ? third.tabs.claim.holds() : Promise.resolve(false)) };
+    const c = await openPage(faulty, { ...third, tabs: { claim: thirdClaim, line: third.tabs.line } });
+    expect(c.saves.status()).toBe('cannotSave');
+    faulty.failWrites = false;
+    const kept = whole(store.kept);
+    expect((await c.saves.retry()).saved).toBe(false);
+    expect(c.saves.status()).toBe('cannotSave');
+    expect(web.holder()).toBeNull();
+    expect(whole(store.kept)).toEqual(kept);
+    thirdSays.holds = true;
+    expect((await c.saves.retry()).saved).toBe(true);
+    expect(web.holder()).toBe(2);
+    expect(whole(store.kept)).not.toEqual(kept);
   });
 
   it('an old tab that answers in its time lets go itself: the timer is stopped and nothing is taken when the time is up', async () => {
@@ -1342,8 +1392,15 @@ describe('the claim on the browser\'s locks and the line on its channel (src/app
     await turn();
     expect(told).toBe(1);
     expect(await a.tabs.claim.holds()).toBe(false);
-    // A page that let go holds nothing, and the next to take it does.
+    // A page that let go holds nothing, and the next to take it does: also when it let go while the answer
+    // was on its way, which still named it.
+    b.freeze();
+    const onItsWay = b.tabs.claim.holds();
+    await turn();
+    await turn();
     b.tabs.claim.release();
+    await b.wake();
+    expect(await onItsWay).toBe(false);
     await turn();
     expect(await b.tabs.claim.holds()).toBe(false);
     expect(await a.tabs.claim.take()).toBe(true);

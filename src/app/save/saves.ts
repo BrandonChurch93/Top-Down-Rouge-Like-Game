@@ -243,12 +243,8 @@ export function createSaves(options: SavesOptions): Saves {
     write: async (key, text) => { await owns(); await door.write(key, text); },
     remove: async (key) => { await owns(); await door.remove(key); },
   };
-  /** The same for the ride's record, which alone a page going out of sight writes without the browser's answer. */
-  const guardedRide: SaveDoor = {
-    read: (key) => door.read(key),
-    write: async (key, text) => { await owns(leaving); await door.write(key, text); },
-    remove: async (key) => { await owns(leaving); await door.remove(key); },
-  };
+  /** The same for the ride's record: its write alone a page going out of sight makes without the browser's answer. */
+  const guardedRide: SaveDoor = { ...guarded, write: async (key, text) => { await owns(leaving); await door.write(key, text); } };
   const accountSlot = slot(guarded, KEY.account);
   const runSlot = slot(guardedRide, KEY.run);
 

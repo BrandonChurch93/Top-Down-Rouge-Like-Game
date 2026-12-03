@@ -94,7 +94,7 @@ function holdersIn(answer: unknown): Map<string, string> | null {
   if (!Array.isArray(rows)) return null;
   const holders = new Map<string, string>();
   for (const row of rows as Array<{ name?: unknown; clientId?: unknown } | null>) {
-    if (typeof row?.name === 'string' && typeof row.clientId === 'string' && !holders.has(row.name)) holders.set(row.name, row.clientId);
+    if (typeof row?.name === 'string' && typeof row.clientId === 'string') holders.set(row.name, row.clientId);
   }
   return holders;
 }
