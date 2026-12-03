@@ -37,6 +37,7 @@ import type { KeyGround } from './inputs/keyboard';
 import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
 import { createLevelScene } from './scene';
+import type { Saves } from './save/index';
 import { choicesOf } from './store';
 import { failedPacks, WorldBoot } from './world';
 import type { TakesQuality, WorldReport } from './world';
@@ -96,14 +97,21 @@ function askedWindow(ask: GameWindowAsk | undefined): WindowSpec {
   return { name: null, width: ask.width, height: ask.height, deviceScale: ask.deviceScale ?? 1, touch: ask.touch ?? false, insets: { ...noInsets(), ...ask.insets } };
 }
 
-export const createGame: CreateGame = (options): AppGame => {
+export const createGame: CreateGame = (options): AppGame => createAppGame(options);
+
+/**
+ * The game with the save of the page behind it, where one is given: opened by the caller before this call
+ * (src/app/main.ts; game-plan/GAME-PLAN-exact-rules.md l.141, I1). Without one the account and the settings
+ * are held in memory, as `createGame` makes it for the capture's page and the tests.
+ */
+export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves): AppGame {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
   // Reduce motion on `auto` follows the device (game-plan/BALANCE-feel.md l.467). A window asked for by name is a
   // reference window and no device: it asks for nothing, so a still or a recording is the same on every machine.
   const calm = options.window === undefined ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
-  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false });
+  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, ...(saves === undefined ? {} : { saves }) });
   calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
   // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
@@ -540,4 +548,4 @@ export const createGame: CreateGame = (options): AppGame => {
     },
   };
   return game;
-};
+}
