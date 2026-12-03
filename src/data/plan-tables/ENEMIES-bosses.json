@@ -2646,16 +2646,16 @@
         [
           "D1",
           "A 3 s warning: name banner, horn, edge marker, three vignette pulses",
-          "UNKNOWN whether there is a general boss warning; one Steam thread asks for a warning by sound or by sight ([Steam](https://steamcommunity.com/app/1794680/discussions/0/4634861089657535404/))",
-          "STATED: the player is told when the fight begins ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); length UNKNOWN",
+          "UNKNOWN whether there is a general boss warning; one Steam thread asks for a warning by sound or by sight (Steam)",
+          "STATED: the player is told when the fight begins (PocketGamer.biz); length UNKNOWN",
           "3.0 s, `boss_warning_s`",
           "Follows SIO; the 3 s lets the rider finish a pickup and turn to face the boss, and the marker says where it comes from"
         ],
         [
           "D2",
           "The field clears to ash on the screen; the clearing counts as no kill; gems and coins stay where they fall",
-          "Ordinary bosses join the waves at fixed times ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/)); a general field clearing was not found in an opened source (UNKNOWN)",
-          "STATED: every other enemy on the map dies ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); the boss clears the mobs as the bomb item does (one player, [HONOR Club](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)); what happens to their gems and to kill effects UNKNOWN",
+          "Ordinary bosses join the waves at fixed times (Game Design Lab); a general field clearing was not found in an opened source (UNKNOWN)",
+          "STATED: every other enemy on the map dies (PocketGamer.biz); the boss clears the mobs as the bomb item does (one player, HONOR Club); what happens to their gems and to kill effects UNKNOWN",
           "Lead ruling LR33: on-screen enemies die leaving gems and coins, no kill count, no on-kill effects; off-screen enemies removed with no gems; lead ruling LR62: no pull, the loot stays where it fell",
           "SIO is the floor; counting the clearing as no kill stops every warning becoming a free burst of kill effects; leaving the loot on the ground keeps gathering a choice the rider makes during the warning and after the fight, and keeps pickup reach worth buying"
         ],
@@ -2663,7 +2663,7 @@
           "D3",
           "Living elites withdraw and return; no free chest",
           "No elite tier found (`bosses.md`)",
-          "One player post says the boss also clears the elite zombie that gives lucky drops (STATED) ([HONOR Club](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)); whether that is current in every mode, and what the elite drops then, UNKNOWN",
+          "One player post says the boss also clears the elite zombie that gives lucky drops (STATED) (HONOR Club); whether that is current in every mode, and what the elite drops then, UNKNOWN",
           "Lead ruling LR4",
           "Goes beyond the one SIO report: the rider keeps the elite and its chest to win after the fight, instead of rushing to kill it before the boss arrives"
         ],
@@ -2671,7 +2671,7 @@
           "D4",
           "A round ring, radius 6 L, the same on every device; the camera eases out on an iPad or wide screen only if it must",
           "No boss arena found in an opened source (UNKNOWN); a Flower Wall ring event exists (`enemy_spawn_researcher.md`)",
-          "STATED: a fixed arena the player cannot leave ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); its size UNKNOWN",
+          "STATED: a fixed arena the player cannot leave (PocketGamer.biz); its size UNKNOWN",
           "`boss_arena_radius_L` = 6; Runner 9; lords 8",
           "The same fight on every screen; 12 L across leaves room for a 1.6 L body and 8 L lanes; the phone keeps large figures"
         ],
@@ -2679,7 +2679,7 @@
           "D5",
           "The ring wall is solid and does not hurt (PROPOSAL)",
           "Flower Wall is durable flowers to break through (`enemy_spawn_researcher.md`)",
-          "STATED: an arena the player cannot leave ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); whether its wall hurts UNKNOWN",
+          "STATED: an arena the player cannot leave (PocketGamer.biz); whether its wall hurts UNKNOWN",
           "Solid, a rasp and a puff, no damage",
           "A charging boss plus a damaging wall would punish one mistake twice; 20 Minutes Till Dawn uses an electric barrier (`enemy_spawn_researcher.md`), which we judge worse for a large mount"
         ],
@@ -2687,7 +2687,7 @@
           "D6",
           "Name and a large bar at the top; on the phone the bar fills the open space right of the slots",
           "Players ask for larger boss health bars that show the name (`bosses.md`)",
-          "A red health bar at the top, from one player post about one mode ([r/Survivorio](https://www.reddit.com/r/Survivorio/comments/1j6afjf/can_someone_explain/)); other modes UNKNOWN",
+          "A red health bar at the top, from one player post about one mode (r/Survivorio); other modes UNKNOWN",
           "HIS phone rule (message 37) as set by LR11: x 389 to 927 on the 941 px picture, name centred above",
           "His words; all the space gives the longest bar a thumb-held screen can show"
         ],
@@ -2695,23 +2695,23 @@
           "D7",
           "Stronger forms add Dread to the name and an iron band on the bar",
           "New names for giant and recoloured versions (`bosses.md`)",
-          "STATED: the stronger form carries a new name, Mega Devourer ([Simple Game Guide](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/))",
+          "STATED: the stronger form carries a new name, Mega Devourer (Simple Game Guide)",
           "Dread prefix",
           "The player knows before the first attack that this one has a new move"
         ],
         [
           "D8",
           "Helpers by role with caps (0, 0, 3, 4, 6, 2); no experience, gold or chest from helpers; the fight pays once when the ring breaks into gems (LR1)",
-          "The Giant Enemy Crab can summon Drowners (STATED) ([VS Wiki](https://vampire.survivors.wiki/w/Enemies)); what summons drop UNKNOWN",
-          "STATED: the Devourer can call mobs; Queen Papillon calls smaller papillon mobs ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)); the cage walls dissolve and become ability energy (source in `GAME-PLAN-systems.md`, D28); what summoned mobs drop UNKNOWN",
+          "The Giant Enemy Crab can summon Drowners (STATED) (VS Wiki); what summons drop UNKNOWN",
+          "STATED: the Devourer can call mobs; Queen Papillon calls smaller papillon mobs (The Clashify); the cage walls dissolve and become ability energy (source in `GAME-PLAN-systems.md`, D28); what summoned mobs drop UNKNOWN",
           "`boss_helper_cap`; ring-break payment sized in `BALANCE.md`",
           "Both games use summons; caps keep the fight readable; one payment on the kill cannot be farmed (LR1) and gives the win a shower like SIO's dissolving cage"
         ],
         [
           "D9",
           "The clock stops from the warning to the boss's death",
-          "The wave table fires at fixed times; the clock is not stopped for bosses ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/))",
-          "STATED: the timer stops for every level-up, chest open and boss fight (one player, [r/Survivorio](https://www.reddit.com/r/Survivorio/comments/y78ark/15_minutes_of_game_play_why/))",
+          "The wave table fires at fixed times; the clock is not stopped for bosses (Game Design Lab)",
+          "STATED: the timer stops for every level-up, chest open and boss fight (one player, r/Survivorio)",
           "Clock parks",
           "A boss fight never eats the level's time; follows SIO, whose boss rules we follow"
         ],
@@ -2719,7 +2719,7 @@
           "D10",
           "No boss timer and no slow-kill",
           "The Reaper ends the run at the time limit (`bosses.md`)",
-          "In the Regular Challenge mode the final boss has a time limit, then the player is struck by lightning until dead (STATED) ([r/Survivorio](https://www.reddit.com/r/Survivorio/comments/1dfvp7y/whats_the_deal_with_the_regular_challenge_61424/)); players call it the most frustrating part ([r/Survivorio](https://www.reddit.com/r/Survivorio/comments/1dz7bm6/nightmare_mode_next_to_impossible/)); other modes UNKNOWN",
+          "In the Regular Challenge mode the final boss has a time limit, then the player is struck by lightning until dead (STATED) (r/Survivorio); players call it the most frustrating part (r/Survivorio); other modes UNKNOWN",
           "None",
           "Brandon set no limit; players dislike it where it exists; the Runner's bar ends the chase, not the rider"
         ],
@@ -2734,8 +2734,8 @@
         [
           "D12",
           "A fixed loop with rests by land (0.80 s in land 1 to 0.55 s in land 8) and a 2.0 s opening; triggers at most once per loop",
-          "Enemies attack just by coming close (STATED) ([VS Wiki](https://vampire.survivors.wiki/w/Enemies))",
-          "A guide treats boss attacks as repeatable patterns (STATED) ([Tap Guides](https://tap-guides.com/2026/09/04/survivor-io-boss-guide-read-attack-patterns-and-survive-every-phase/)); the Manager leaves a second or two to hit back ([AppGamer](https://www.appgamer.com/survivorio/chapter-11-armory-warning)); whether SIO bosses run one fixed loop UNKNOWN",
+          "Enemies attack just by coming close (STATED) (VS Wiki)",
+          "A guide treats boss attacks as repeatable patterns (STATED) (Tap Guides); the Manager leaves a second or two to hit back (AppGamer); whether SIO bosses run one fixed loop UNKNOWN",
           "`boss_rest_by_land_s` from 0.80 in land 1 to 0.55 in land 8 (LR64), `boss_opening_s` = 2.0",
           "A fixed loop goes beyond repeatable patterns: it can be learned exactly, and a rest can be used; never random soup"
         ],
@@ -2745,7 +2745,7 @@
           "UNKNOWN",
           "UNKNOWN",
           "`boss_first_loop_extra_tell_s` = 0.2",
-          "Halls of Torment's Lord of Pain opens with a long first strike that gives time to dodge (STATED) ([Gamepressure](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc))"
+          "Halls of Torment's Lord of Pain opens with a long first strike that gives time to dodge (STATED) (Gamepressure)"
         ],
         [
           "D14",
@@ -2758,7 +2758,7 @@
         [
           "D15",
           "Bosses resist knockback; a heavy hit in an opening staggers",
-          "STATED: bosses often resist some effects, knockback among them ([VS Wiki](https://vampire.survivors.wiki/w/Enemies))",
+          "STATED: bosses often resist some effects, knockback among them (VS Wiki)",
           "UNKNOWN",
           "Stagger only in openings",
           "Follows VS; the stagger rewards hitting at the right time"
@@ -2766,16 +2766,16 @@
         [
           "D16",
           "A middle boss always drops a chest (1, 3 or 5) and gold; the last boss pays the clear bonus; the Runner's war chest is always 3 or 5",
-          "STATED: odds are set separately for each boss; evolving chests usually drop from bosses that spawn after 10:00 (STATED), with exceptions ([VS Wiki, Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
-          "Bosses drop a chest with 1, 3 or 5 items plus gold ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "STATED: odds are set separately for each boss; evolving chests usually drop from bosses that spawn after 10:00 (STATED), with exceptions (VS Wiki, Treasure Chest)",
+          "Bosses drop a chest with 1, 3 or 5 items plus gold (Level Winner)",
           "Spine rule; better odds of 3 and 5 from level 5 (`boss_chest_odds_from_level5`)",
           "Follows SIO; every middle boss is worth killing; later levels pay more, as VS's later chests do"
         ],
         [
           "D17",
           "A death ends the run as any death; a revive clears every shot and mark, makes pools harmless during the safety window, pushes near enemies back, and restarts the boss's loop after 2.0 s at rest",
-          "STATED: each Revival brings the player back once with 50% health ([VS Wiki, Revival](https://vampire.survivors.wiki/w/Revival)); what happens to shots in the air UNKNOWN",
-          "Players mention a revive token ([r/Survivorio](https://www.reddit.com/r/Survivorio/comments/1n62cyo/regular_challenge/)); its rules UNKNOWN",
+          "STATED: each Revival brings the player back once with 50% health (VS Wiki, Revival); what happens to shots in the air UNKNOWN",
+          "Players mention a revive token (r/Survivorio); its rules UNKNOWN",
           "Lead ruling LR34; `revive_boss_rest_s` = 2.0; the boss keeps its health, helpers stay",
           "No death right after rising from a shot already in the air, no free reset of the boss, and a clean restart the rider can read from the first attack"
         ],
@@ -2783,7 +2783,7 @@
           "D18",
           "From level 5 a stronger form: one added attack and one visible change",
           "Giant and recoloured versions of the same enemies (`bosses.md`)",
-          "The Mega Devourer charges several times; the plain one only once (STATED) ([Simple Game Guide](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/), [The Clashify](https://theclashify.com/survivor-io-chapter-guide)); a general SIO rule for stronger forms UNKNOWN",
+          "The Mega Devourer charges several times; the plain one only once (STATED) (Simple Game Guide, The Clashify); a general SIO rule for stronger forms UNKNOWN",
           "Six fourth cards (B4 to R4)",
           "Our own rule (PROPOSAL), led by the one SIO example: the rider meets an old enemy with one new thing to learn and one sign on the body that warns him"
         ],
@@ -2791,7 +2791,7 @@
           "D19",
           "Three giants per land, each its own painting, with one added attack",
           "5 of Mad Forest's 9 boss designs are Giant regulars (`bosses.md`)",
-          "Elites are larger regulars with a red aura ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/))",
+          "Elites are larger regulars with a red aura (Level Winner)",
           "G1 to G4",
           "A giant that only grows would be dull; one new attack makes it a fight. Painted, not scaled, so it stays sharp"
         ],
@@ -2801,13 +2801,13 @@
           "UNKNOWN for a fleeing boss",
           "UNKNOWN",
           "Lead ruling LR32 (revised about 6:45 PM MT); `runner.escape_s` = 30, `runner.escape_payout_levels`, `runner.trail_gold_cap`, `runner_chest_min` = 3",
-          "Fleeing loot carriers exist in the genre: DRG: Survivor's Huuli Hoarders run away fast when attacked and drop a loot crate (STATED) ([DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)); the far gate gives a close rider the longest last chance, the lost chest is the price, and the experience keeps one miss from spoiling the run"
+          "Fleeing loot carriers exist in the genre: DRG: Survivor's Huuli Hoarders run away fast when attacked and drop a loot crate (STATED) (DRG: Survivor Wiki); the far gate gives a close rider the longest last chance, the lost chest is the price, and the experience keeps one miss from spoiling the run"
         ],
         [
           "D21",
           "Land 1 keeps the teaching order by role; lands 2 to 8 each have their own order under fixed rules (section 5)",
-          "Mad Forest has boss spawns at 21 distinct times before the Reaper at 30:00 (20 without Arcana), from 9 designs, in a fixed table per stage ([VS Wiki, Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest))",
-          "Chapter 1 has bosses at 5, 10 and 15 minutes ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)); other chapters UNKNOWN",
+          "Mad Forest has boss spawns at 21 distinct times before the Reaper at 30:00 (20 without Arcana), from 9 designs, in a fixed table per stage (VS Wiki, Mad Forest)",
+          "Chapter 1 has bosses at 5, 10 and 15 minutes (Level Winner); other chapters UNKNOWN",
           "Lead ruling LR31; 28 fights per land at the spine's times; every fight on levels 8 to 10 of lands 2 to 8 a stronger form",
           "HIS (Nov 27, 2026): \"two or three bosses\"; one order for all eight lands would make later lands the Keep in new paint, so each land's order follows its theme while keeping the counts and the fairness rules"
         ],
@@ -2815,7 +2815,7 @@
           "D22",
           "Every attack shows a mark; aim locks when the mark appears",
           "No standard ground warnings found (`feel_and_telegraphs.md`)",
-          "Red arrows show a boss's charge direction ([r/Survivorio](https://www.reddit.com/r/Survivorio/comments/125zkfm/red_arrows/)); red target areas on the ground ([TalkAndroid](https://www.talkandroid.com/24372-survivor-io-ultimate-game-guide-with-tips-2023/))",
+          "Red arrows show a boss's charge direction (r/Survivorio); red target areas on the ground (TalkAndroid)",
           "FX6 marks, Cone and Arena ring to be drawn",
           "His rule of Nov 28 on marks; follows SIO and goes further, every attack and not only some"
         ],
@@ -2823,7 +2823,7 @@
           "D23",
           "Breaker charges into the wall are stunned 1.8 s",
           "UNKNOWN",
-          "STATED: against Corpsehound, move at 90 degrees while it winds up its rush ([The Clashify](https://theclashify.com/survivor-io-chapter-guide)); a wall stun UNKNOWN",
+          "STATED: against Corpsehound, move at 90 degrees while it winds up its rush (The Clashify); a wall stun UNKNOWN",
           "`breaker.wall_stun_s`",
           "A charge becomes something the rider can use, not only dodge"
         ],
@@ -2841,7 +2841,7 @@
           "UNKNOWN",
           "UNKNOWN",
           "One bar, Crossfire twist",
-          "DRG: Survivor's twins have a bar each and heal each other when their health drifts too far apart (STATED) ([DRG: Survivor Wiki](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)); one shared bar shows the pair's state in one place, and Crossfire gives the rider a trick to find (PROPOSAL)"
+          "DRG: Survivor's twins have a bar each and heal each other when their health drifts too far apart (STATED) (DRG: Survivor Wiki); one shared bar shows the pair's state in one place, and Crossfire gives the rider a trick to find (PROPOSAL)"
         ],
         [
           "D26",
@@ -2879,7 +2879,7 @@
           "D30",
           "Every living elite withdraws during a fight, keeping its health and timers, and returns after a middle boss in the order it first arrived, 0.5 s apart, through the nearest clear edge; lost if the boss ends the level",
           "UNKNOWN",
-          "One player post says the boss clears the elite ([HONOR Club](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)); current behaviour in every mode UNKNOWN",
+          "One player post says the boss clears the elite (HONOR Club); current behaviour in every mode UNKNOWN",
           "`elite_return_gap_s` = 0.5; lead ruling LR4",
           "Elites arrive on their own clock, so several may be alive; a fixed order and gap means they never pile in at once on a rider just out of a fight, and he keeps the chests he was chasing"
         ],
@@ -2887,7 +2887,7 @@
           "D31",
           "During the warning the ring is faint and follows the knight; it locks at the end, slides off map walls, and every safe gap must be reachable in the tell less 0.3 s at 4.0 L/s or the attack becomes the role's plain attack",
           "UNKNOWN (no boss arena found in an opened source)",
-          "STATED: the ring is a boss arena that does not move ([PocketGamer.biz](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)); whether it follows during a warning UNKNOWN",
+          "STATED: the ring is a boss arena that does not move (PocketGamer.biz); whether it follows during a warning UNKNOWN",
           "Lead ruling LR29; `boss_arena_slide_keep_inside_L` = 2, `boss_reach_margin_s` = 0.3, `boss_entry_min_L` = 4",
           "Goes beyond SIO's fixed ring: a rider who rides during the warning is never left outside, nothing teleports, and no safe wedge is drawn where he cannot get to it"
         ]

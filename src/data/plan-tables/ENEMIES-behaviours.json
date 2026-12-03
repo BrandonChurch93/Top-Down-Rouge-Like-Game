@@ -1093,224 +1093,224 @@
       "rows": [
         [
           "D1. World scale, chase, side movement and separation",
-          "Standard foes mostly approach in a straight chase; exact neighbour-spacing algorithm UNKNOWN ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
-          "Chapter 1 varies regular pursuit and timed cross, surround and diagonal movement; exact separation rule UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Standard foes mostly approach in a straight chase; exact neighbour-spacing algorithm UNKNOWN (Game Design Lab enemy design).",
+          "Chapter 1 varies regular pursuit and timed cross, surround and diagonal movement; exact separation rule UNKNOWN (Level Winner waves).",
           "Preserve direct horde pressure, but use readable layered sizes and sliding fronts, side orbits and obstacle handling. An open riding arc is a skill choice, not luck about stacked invisible bodies. Separate the solid body and hurt circle and use the named dimensions and crowd-yield speeds in `BALANCE-feel.md`; test both narrow and open maps so collision and visible contact feel consistent."
         ],
         [
           "D2. Contact class, rider-wide gate, first-hit and overlap priority",
-          "The wiki defines enemy Power on contact and a 0.24 s additive immunity stat; Game Design Lab reports a flashing window of approximately 0.5 s, not a game code verification ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies), [Vampire Survivors Wiki: Invulnerability Time](https://vampire.survivors.wiki/w/Invulnerability_Time), [Game Design Lab tuning matrix](https://teemo.dev/game-design/vampire-survivors/systems/balancing-levers-and-tuning-matrix/)).",
-          "Exact contact interval and overlap priority UNKNOWN in the [Level Winner combat guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). Brotato uses 0.20 to 0.40 s outside Endless Mode and separates Spitter contact/projectile scaling per wave ([Brotato Wiki: Iframes](https://brotato.wiki.spellsandguns.com/Iframes), [Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)).",
+          "The wiki defines enemy Power on contact and a 0.24 s additive immunity stat; Game Design Lab reports a flashing window of approximately 0.5 s, not a game code verification (Vampire Survivors Wiki: Enemies, Vampire Survivors Wiki: Invulnerability Time, Game Design Lab tuning matrix).",
+          "Exact contact interval and overlap priority UNKNOWN in the Level Winner combat guide. Brotato uses 0.20 to 0.40 s outside Endless Mode and separates Spitter contact/projectile scaling per wave (Brotato Wiki: Iframes, Brotato Wiki: Enemies).",
           "Use the rider-wide `safety_after_hit_s` in `BALANCE.md`, not a timer per foe; one hit per attack, and strongest first at the same moment. The rider can feel one mistake, then steer clear, instead of losing the whole run because enemies overlap. Body pressure still matters if they stay put."
         ],
         [
           "D3. Pushback, guards, anchored tells and recoveries",
-          "Knockback multipliers differ by enemy; some are resistant ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "The Baseball Bat is used for high knockback in the [Pro Game Guides Chapters 1 to 10 guide](https://progameguides.com/survivor-io/how-to-clear-chapters-1-10-in-survivor-io/); exact enemy resistance values UNKNOWN. Brotato lists distinct resistance by enemy ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)).",
+          "Knockback multipliers differ by enemy; some are resistant (Vampire Survivors Wiki: Enemies).",
+          "The Baseball Bat is used for high knockback in the Pro Game Guides Chapters 1 to 10 guide; exact enemy resistance values UNKNOWN. Brotato lists distinct resistance by enemy (Brotato Wiki: Enemies).",
           "Use the class-and-phase ceilings in `BALANCE-build.md`, not flat immunities or bonus push for dropping a guard. Planted feet preserve honest aim under many small hits. Frost can earn a longer opening on a big body without delaying an announced hit."
         ],
         [
           "D4. Entry, far removal, protect chest elites",
-          "Periodic arrivals are off camera, normals may despawn and bosses return to view ([Game Design Lab spawn director](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/), [Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "Scheduled arrivals and rewards are documented; exact regular removal and elite return distances UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Periodic arrivals are off camera, normals may despawn and bosses return to view (Game Design Lab spawn director, Vampire Survivors Wiki: Enemies).",
+          "Scheduled arrivals and rewards are documented; exact regular removal and elite return distances UNKNOWN (Level Winner waves).",
           "Entry from outside, visible grace, no pop-in or surprise hurt, and no delete for a chest elite. An edge-cued return with preserved health is readable and keeps damage earned in a chase."
         ],
         [
           "D5. Mark family, locked size, floors and sound",
-          "Contact pressure dominates; an Undead Mage fires regularly, but a standard ground-mark system was not verified ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/), [Vampire Survivors Wiki: Undead Mage](https://vampire.survivors.wiki/w/Undead_Mage)).",
-          "Red boss danger areas and directional arrows are reported ([TalkAndroid combat guide](https://www.talkandroid.com/24372-survivor-io-ultimate-game-guide-with-tips-2023/), [Survivor.io player report on charge arrows](https://www.reddit.com/r/Survivorio/comments/125zkfm/red_arrows/)). Halls of Torment uses marked ground eruptions and charged attacks ([Gamepressure Halls of Torment boss guide](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc)).",
+          "Contact pressure dominates; an Undead Mage fires regularly, but a standard ground-mark system was not verified (Game Design Lab enemy design, Vampire Survivors Wiki: Undead Mage).",
+          "Red boss danger areas and directional arrows are reported (TalkAndroid combat guide, Survivor.io player report on charge arrows). Halls of Torment uses marked ground eruptions and charged attacks (Gamepressure Halls of Torment boss guide).",
           "Use a fixed shape to show where, with FX6 Way A ticks or arrows and Way B fills or bands showing when (LR17). Extend this to ranged and most close authored strikes so the warning still reads on touch controls, without sound or in a crowd. Superseded for regulars' close strikes and shots by LR467 (1) (HIS, Nov 30, 2026). A louder impact never substitutes for lead time."
         ],
         [
           "D6. Hit feedback and target state",
-          "Describes a player flash during post-hit immunity; enemy flash and stagger timings UNKNOWN ([Game Design Lab controls](https://teemo.dev/game-design/vampire-survivors/systems/player-controls-and-interaction-model/)).",
-          "Enemy recoil frame count and timing UNKNOWN in the [Level Winner guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). No exact peer timing copied; the local Round 4 report cites feedback layering in action games.",
+          "Describes a player flash during post-hit immunity; enemy flash and stagger timings UNKNOWN (Game Design Lab controls).",
+          "Enemy recoil frame count and timing UNKNOWN in the Level Winner guide. No exact peer timing copied; the local Round 4 report cites feedback layering in action games.",
           "One 0.05 s local pulse and a weight-appropriate enemy recoil, with optional dimming. The rider's hit recoil is visual only, so a hit does not steer the mount into a new hazard. The swing reads as a hit, not a strobe or a frozen horde. A passing flinch cannot erase a readable attack tell."
         ],
         [
           "D7. Elemental death art, blood and drop moment",
-          "Contact chase focus is documented; an equivalent six-element death system was not verified ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
-          "Defeated enemies drop experience; no comparable element/death setting verified in the [Level Winner guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). Hades offers a readable visual hierarchy in a busy frame, not these specific deaths ([Game Design Lab Hades art analysis](https://teemo.dev/game-design/hades/systems/art-direction-and-visual-language/)).",
+          "Contact chase focus is documented; an equivalent six-element death system was not verified (Game Design Lab enemy design).",
+          "Defeated enemies drop experience; no comparable element/death setting verified in the Level Winner guide. Hades offers a readable visual hierarchy in a busy frame, not these specific deaths (Game Design Lab Hades art analysis).",
           "At death, turn off body damage and pay experience immediately; show six shape-based effects, no gore, and short optional Steel blood replaced by equivalent dust/sparks. This follows Brandon and stays legible over loot; decorative art never hurts."
         ],
         [
           "D8. Solid terrain and elite boundaries",
-          "One wiki enemy explicitly ignores collision and bosses return to view; no mapped terrain rule to copy ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "Bosses enclose the stage; regular obstacle policy UNKNOWN ([PocketGamer.biz genre analysis](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)). Deep Rock Galactic: Survivor distinguishes digging and flight from grounded motion ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "One wiki enemy explicitly ignores collision and bosses return to view; no mapped terrain rule to copy (Vampire Survivors Wiki: Enemies).",
+          "Bosses enclose the stage; regular obstacle policy UNKNOWN (PocketGamer.biz genre analysis). Deep Rock Galactic: Survivor distinguishes digging and flight from grounded motion (DRG: Survivor creature guide).",
           "Grounded bodies stop at pillars; shots and marks stay readable and pass over. Fliers clear pillars but not a boss boundary. A Breaker still pays for a pillar collision; riders can bait it without trusting a pillar to shield them from bolts."
         ],
         [
           "D9. In-progress budgets, off-screen arrows and route fairness",
-          "Mad Forest adds Flower Walls and sweeps, making reading a route important; exact regular attack concurrency UNKNOWN ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "Waves can surround or cross; some charges display arrows, but an authored same-kind concurrency limit was not verified ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [Survivor.io player report on charge arrows](https://www.reddit.com/r/Survivorio/comments/125zkfm/red_arrows/)).",
+          "Mad Forest adds Flower Walls and sweeps, making reading a route important; exact regular attack concurrency UNKNOWN (Vampire Survivors Wiki: Mad Forest).",
+          "Waves can surround or cross; some charges display arrows, but an authored same-kind concurrency limit was not verified (Level Winner waves, Survivor.io player report on charge arrows).",
           "Reserve tell places through harm, stagger same-kind starts, keep a route with physical clearance and teach an edge cue before off-screen initiation. Use the gold rim from EN11/EN27 for a loot-bearing elite and match its arrow; neither is danger crimson. This preserves the feel of a large crowd without a forty-shot surprise or a wall that always hits."
         ],
         [
           "D10. Swarmer Hook, Crow Sweep and elite pair",
-          "Ordinary contact chasers and scripted bat/ghost line sweeps ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/), [Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "The first chapter uses diagonal fly sweeps ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Death Must Die gives even its Skeleton Knight a melee attack ([Death Must Die Wiki: Monster](https://dmd.fandom.com/wiki/Monster)).",
+          "Ordinary contact chasers and scripted bat/ghost line sweeps (Game Design Lab enemy design, Vampire Survivors Wiki: Mad Forest).",
+          "The first chapter uses diagonal fly sweeps (Level Winner waves). Death Must Die gives even its Skeleton Knight a melee attack (Death Must Die Wiki: Monster).",
           "A low-health crowd stays mostly a moving obstacle while a few readable close Hooks teach axe and claw timing. The elite pair changes flank choice; the marked crow wave asks for a lane crossing rather than adding live attack spam."
         ],
         [
           "D11. Pack Flanker Cut-in and crossing pair",
-          "Straight chasers dominate; a predictive regular flanker is UNKNOWN ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
-          "Dogs arrive as timed pressure; predictive steering and group logic UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). DRG: Survivor's Fast Grunts are quick cousins; its Q'ronar Youngling Mini Elites have slight steering ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Straight chasers dominate; a predictive regular flanker is UNKNOWN (Game Design Lab enemy design).",
+          "Dogs arrive as timed pressure; predictive steering and group logic UNKNOWN (Level Winner waves). DRG: Survivor's Fast Grunts are quick cousins; its Q'ronar Youngling Mini Elites have slight steering (DRG: Survivor creature guide).",
           "Run with capped lead and staggered left/right assignment, then commit to a short narrow lunge. Show coil, straight extension and skid. The rider gets rewarded for changing line, not merely for a higher speed stat."
         ],
         [
           "D12. Shield Shove, frontal guard and unguarded recovery",
-          "Records resistant high-health foes; an equivalent front guard was not verified ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "Chapter 1 replaces ordinary zombies with armoured zombies; exact front/back mitigation UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). DRG: Survivor has durable Praetorians; this supports mass, not half frontal damage ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Records resistant high-health foes; an equivalent front guard was not verified (Vampire Survivors Wiki: Enemies).",
+          "Chapter 1 replaces ordinary zombies with armoured zombies; exact front/back mitigation UNKNOWN (Level Winner waves). DRG: Survivor has durable Praetorians; this supports mass, not half frontal damage (DRG: Survivor creature guide).",
           "A deterministic front block, armoured wind-up, marked shove and guaranteed stance break make flank and piercing choices visible. Wider elite shove creates new room after it, rather than adding an invisible block chance. Since LR467 (1) (HIS, Nov 30, 2026) a regular's shove carries no ground mark; the mark is the elite's and the giant's."
         ],
         [
           "D13. Ram, tougher reach and marked return",
-          "Most regulars contact-chase; scripted straight sweeps are its closest baseline here ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/), [Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "Raging Bull charges; Mega Devourer repeats, and players report directional arrows ([Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/), [Simple Game Guide Chapter 2](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/), [Survivor.io player report on charge arrows](https://www.reddit.com/r/Survivorio/comments/125zkfm/red_arrows/)).",
+          "Most regulars contact-chase; scripted straight sweeps are its closest baseline here (Game Design Lab enemy design, Vampire Survivors Wiki: Mad Forest).",
+          "Raging Bull charges; Mega Devourer repeats, and players report directional arrows (Touch, Tap, Play Chapter 3, Simple Game Guide Chapter 2, Survivor.io player report on charge arrows).",
           "Lock the rumbling rectangular lane before release; only the moving leading body hits. The elite gives a fresh tell on return. This is more committal than the flanker and more readable than a chase that swivels mid-dodge."
         ],
         [
           "D14. Single Bolt, retreat band and elite fan",
-          "Undead Mage is a periodic shooter, while ranged behaviour is rare ([Vampire Survivors Wiki: Undead Mage](https://vampire.survivors.wiki/w/Undead_Mage), [Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
-          "Shooters enter in small numbered groups, later a cross ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). DRG: Survivor's Acid Spitter retreats and its stronger forms broaden the shot ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Undead Mage is a periodic shooter, while ranged behaviour is rare (Vampire Survivors Wiki: Undead Mage, Game Design Lab enemy design).",
+          "Shooters enter in small numbered groups, later a cross (Level Winner waves). DRG: Survivor's Acid Spitter retreats and its stronger forms broaden the shot (DRG: Survivor creature guide).",
           "Paint a shoulder-led aim, tension and physical release. A moving slip-out projectile with a visible shadow never damages outside the reserved Bolt line; each fan ray is promised. A precise steer beats circling forever or needing a shield item. Since LR467 (1) (HIS, Nov 30, 2026) a regular's line is not painted before release; the shot still never damages off that line."
         ],
         [
           "D15. Lit Fuse, Dead Fuse and chain rules",
-          "Poltergeist detonates after proximity and a delay, ignores knockback ([Vampire Survivors Wiki: Poltergeist](https://vampire.survivors.wiki/w/Poltergeist)).",
-          "Sapper Worm uses explosive projectiles; a normal bug-harming on-death fuse wasn't verified ([Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)). DRG: Survivor Exploders harm other bugs and chain ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Poltergeist detonates after proximity and a delay, ignores knockback (Vampire Survivors Wiki: Poltergeist).",
+          "Sapper Worm uses explosive projectiles; a normal bug-harming on-death fuse wasn't verified (Touch, Tap, Play Chapter 3). DRG: Survivor Exploders harm other bugs and chain (DRG: Survivor creature guide).",
           "The live fuse threatens everyone inside a blunt red disk. Killing it before the hit removes all rider danger and still rewards crowd positioning. Distinct visuals and one reward per dead body make cause, risk and the chain obvious."
         ],
         [
           "D16. Shell Snap, death brood and grace",
-          "No comparable on-death brood verified in the [Game Design Lab enemy design survey](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/).",
-          "No comparable regular on-death brood verified in [Level Winner chapter guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). Brotato's Spawner drops three Junkie Aliens ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)).",
+          "No comparable on-death brood verified in the Game Design Lab enemy design survey.",
+          "No comparable regular on-death brood verified in Level Winner chapter guide. Brotato's Spawner drops three Junkie Aliens (Brotato Wiki: Enemies).",
           "A straight rectangular clamp with a two-sided tell, not the Swarmer's fan, followed by marked, harmless births on death (LR42), with no extra unearned loot. A rider can kill and keep an open line instead of being hurt immediately by the kill. Elite's delayed brood tests return path. Fae Glamour changes where Shell Snap can start, not how the death brood works; see D34."
         ],
         [
           "D17. Raise, capped summoned adds and hostile fairy-ring variant",
-          "Flower Walls introduce bodies in a group; a normal field ritual equivalent was not verified ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "Waves introduce timed surrounds; no similar regular casting loop verified ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Death Must Die's Summoner wanders and makes adds ([Death Must Die Wiki: Monster](https://dmd.fandom.com/wiki/Monster)).",
+          "Flower Walls introduce bodies in a group; a normal field ritual equivalent was not verified (Vampire Survivors Wiki: Mad Forest).",
+          "Waves introduce timed surrounds; no similar regular casting loop verified (Level Winner waves). Death Must Die's Summoner wanders and makes adds (Death Must Die Wiki: Monster).",
           "Make births local, small and interruptible by killing the caster, with clear spots and no same-frame contact. In one land the conjuration itself hits, behind a true red Landing ring; the visual difference makes a new risk learnable."
         ],
         [
           "D18. Rally, target cap, one boosted strike and visible links",
-          "No comparable normal buff bearer was verified ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
-          "The Chapter 1 guide does not verify a buff caster on regular waves ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Brotato has a crowd Buffer; DRG: Survivor Wardens give resistance through a link ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies), [DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "No comparable normal buff bearer was verified (Game Design Lab enemy design).",
+          "The Chapter 1 guide does not verify a buff caster on regular waves (Level Winner waves). Brotato has a crowd Buffer; DRG: Survivor Wardens give resistance through a link (Brotato Wiki: Enemies, DRG: Survivor creature guide).",
           "A non-red support cue and pennants show the four bodies that actually gain speed and one announced strike. Never buff bosses, stack, or apply it to touch; priority kills visibly tear down support and don't turn a crowd into a silent health wall."
         ],
         [
           "D19. Dive, shadow, landing and second strike",
-          "Bats and ghosts sweep through map events; no collision-shadow dive standard verified ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "Flies sweep diagonally; Chapter 2's first butterfly boss fires projectiles ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [Simple Game Guide Chapter 2](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/)). DRG: Survivor's Mactera cross terrain; its Dreadnought telegraphs a long leap ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Bats and ghosts sweep through map events; no collision-shadow dive standard verified (Vampire Survivors Wiki: Mad Forest).",
+          "Flies sweep diagonally; Chapter 2's first butterfly boss fires projectiles (Level Winner waves, Simple Game Guide Chapter 2). DRG: Survivor's Mactera cross terrain; its Dreadnought telegraphs a long leap (DRG: Survivor creature guide).",
           "Keep the flier targetable above its shadow. Only its marked point and impact hit, not the invisible air corridor. A second elite landing uses a new tell. This gives cover counterplay without invisible damage or universal aerial immunity."
         ],
         [
           "D20. Dig travel, Erupt and Double Break",
-          "A regular trace-to-eruption cycle was not verified ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
-          "Chapter 3's named Sapper Worm uses projectiles, not a verified tunnelling cycle ([Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)). DRG: Survivor verifies dig-aware monsters; Halls of Torment has ground-marked eruptions ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures), [Gamepressure Halls of Torment boss guide](https://www.gamepressure.com/newsroom/halls-of-torment-how-to-beat-lord-of-pain-first-final-boss-explai/zc5acc)).",
+          "A regular trace-to-eruption cycle was not verified (Game Design Lab enemy design).",
+          "Chapter 3's named Sapper Worm uses projectiles, not a verified tunnelling cycle (Touch, Tap, Play Chapter 3). DRG: Survivor verifies dig-aware monsters; Halls of Torment has ground-marked eruptions (DRG: Survivor creature guide, Gamepressure Halls of Torment boss guide).",
           "Trace bounded travel, announce a fixed lengthwise strip and expose the Burrower before it strikes. Cross its narrow side; do not use the Flier's step-out-of-the-disk answer (LR42). A failed location comes up harmlessly instead of hiding forever. Movement wins, and the rider gets a long real opening."
         ],
         [
           "D21. Plunderer chase, once-only kick and gold",
-          "Boss and special event drops documented; a fleeing regular analogue was not verified ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies)).",
-          "Loot crates and mini-boss chests documented; a fleeing regular equivalent was not verified ([Level Winner guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)). Brotato's Looter flees and pays a crate and materials ([Brotato Wiki: Enemies](https://brotato.wiki.spellsandguns.com/Enemies)).",
+          "Boss and special event drops documented; a fleeing regular analogue was not verified (Vampire Survivors Wiki: Enemies).",
+          "Loot crates and mini-boss chests documented; a fleeing regular equivalent was not verified (Level Winner guide). Brotato's Looter flees and pays a crate and materials (Brotato Wiki: Enemies).",
           "The kill pays its regular class gem and gold, not a chest, with a single aimed, dodgeable kick if ridden straight down. An optional route and reward are useful; losing it never deprives a run of a needed chest. A walled-field gate gives a visible end to the chase rather than a disappearance behind a pillar; on Open Field the thief must run out of view. No scheduled elite variant."
         ],
         [
           "D22. Key pose cadence, mirror, separate layers and motion review",
-          "Most regulars are contact movers, not a published phase-key standard ([Game Design Lab enemy design](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/)).",
-          "Enemy phase-key minimum UNKNOWN in the [Level Winner guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). Hades is a benchmark for telegraphs and silhouettes that read above scenery and decorative effects ([Game Design Lab Hades art analysis](https://teemo.dev/game-design/hades/systems/art-direction-and-visual-language/)).",
+          "Most regulars are contact movers, not a published phase-key standard (Game Design Lab enemy design).",
+          "Enemy phase-key minimum UNKNOWN in the Level Winner guide. Hades is a benchmark for telegraphs and silhouettes that read above scenery and decorative effects (Game Design Lab Hades art analysis).",
           "Give every warning regular keys across its actual length, strike keys on damage beats and a breathing recovery silhouette (LR39). Mirror one painted facing and ease independent moving layers; Crow needs five tell keys, not the same three as a short swing. Giant Hook needs three distinct strike keys, including its exact first impact and separate follow-through and overshoot; one held key loses the weight change. Review at phone size instead of enforcing identical key counts."
         ],
         [
           "D23. Wave clocks, ramp and boss intervals",
-          "Per-minute table, rising minimums, scripted events and timer clear ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest), [Vampire Survivors Wiki: Stages](https://vampire.survivors.wiki/w/Stages)).",
-          "Chapter 1 tempo changes, timed waves, 5/10/15-minute bosses ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Per-minute table, rising minimums, scripted events and timer clear (Vampire Survivors Wiki: Mad Forest, Vampire Survivors Wiki: Stages).",
+          "Chapter 1 tempo changes, timed waves, 5/10/15-minute bosses (Level Winner waves).",
           "Follow timed surges, but teach one baseline counter at a time, rebuild after middle fights, and peak just before each last fight. The 600/900 s formats get distinct rhythms without longer periods of identical circling. Balance's ordered arrival shares give each new warning enough attempts to teach without erasing ordinary pursuit; a brief event cannot accidentally consume a whole minute's spawn stream."
         ],
         [
           "D24. Five elite times, overlapping elites and boss withdrawal",
-          "Scripted bosses are added independently and persist when left behind; Mad Forest has overlapping listed boss times. Exact prior-boss-alive condition UNKNOWN ([Vampire Survivors Wiki: Enemies](https://vampire.survivors.wiki/w/Enemies), [Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest), [Game Design Lab spawn director](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/)).",
-          "Chapter 1 lists five red-aura mini-boss arrivals and three bosses. A community guide reports that the clear includes living elite zombies; exact chest conditions UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [HONOR Club Survivor.io guide](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)).",
+          "Scripted bosses are added independently and persist when left behind; Mad Forest has overlapping listed boss times. Exact prior-boss-alive condition UNKNOWN (Vampire Survivors Wiki: Enemies, Vampire Survivors Wiki: Mad Forest, Game Design Lab spawn director).",
+          "Chapter 1 lists five red-aura mini-boss arrivals and three bosses. A community guide reports that the clear includes living elite zombies; exact chest conditions UNKNOWN (Level Winner waves, HONOR Club Survivor.io guide).",
           "Keep independently scheduled chest elites and a clean boss duel. Elites withdraw with health intact and return after non-final fights instead of donating a chest or wiping progress; final boss ends the run. Adjust the working two-boss times and keep a boss-first safety net. Better focus than fighting an elite plus a lord and better reward integrity than a free chest."
         ],
         [
           "D25. Levels 1 to 10, tougher recolours, elite and giant forms",
-          "Mad Forest introduces different named variants in order, with giant familiar bodies as bosses ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "Chapter 1 swaps plain zombies for armour, and Chapter 2 upgrades a charge into repeats ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [Simple Game Guide Chapter 2](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/)).",
+          "Mad Forest introduces different named variants in order, with giant familiar bodies as bosses (Vampire Survivors Wiki: Mad Forest).",
+          "Chapter 1 swaps plain zombies for armour, and Chapter 2 upgrades a charge into repeats (Level Winner waves, Simple Game Guide Chapter 2).",
           "Teach each pair in separate blocks, not all new answers together; level 6 tougher forms keep readable shape and add one tuning change. Elites add a marked pattern and chest. Early giants reuse the regular's move and applicable land rule at giant size with shared giant moves. They do not receive a signature. Repetition makes the rider's newly learned tell useful against a large body."
         ],
         [
           "D26. Fixed tells and rising land pressure (LR50)",
-          "Inverse scales speed and health over time, while stages vary mixtures and terrain events; stage-wide shortening of a given tell is UNKNOWN ([Vampire Survivors Wiki: Stages](https://vampire.survivors.wiki/w/Stages), [Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "Harder variants, shooting lines and repeated charges are documented; systematic stage-wide shortening of the same tell is UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [Simple Game Guide Chapter 2](https://simplegameguide.com/how-to-beat-chapter-2-survivor-io/)).",
+          "Inverse scales speed and health over time, while stages vary mixtures and terrain events; stage-wide shortening of a given tell is UNKNOWN (Vampire Survivors Wiki: Stages, Vampire Survivors Wiki: Mad Forest).",
+          "Harder variants, shooting lines and repeated charges are documented; systematic stage-wide shortening of the same tell is UNKNOWN (Level Winner waves, Simple Game Guide Chapter 2).",
           "A learned mark keeps its timing. Increase difficulty by the land rule, new pairings, the higher global warning ceiling and tougher forms, not a tiny unseen change to the rider's reaction window. Keep the route and tell-floor tests at every level."
         ],
         [
           "D27. Fight helpers and the once-only ring payment",
-          "Comparable reward policy for boss-called helpers and arena-ring experience UNKNOWN in the [Vampire Survivors Wiki enemy survey](https://vampire.survivors.wiki/w/Enemies).",
+          "Comparable reward policy for boss-called helpers and arena-ring experience UNKNOWN in the Vampire Survivors Wiki enemy survey.",
           "The boss cage dissolves into ability energy (the source in `GAME-PLAN-systems.md` D28). Whether called helpers yield individual rewards there is UNKNOWN; the ring payment, not a helper rule, is the precedent.",
           "LR1 gives called helpers no drops, preserves actual kills for on-kill weapons, and pays experience once on ring break. This keeps helpers useful to fight and the win rewarding without letting an untimed fight become a farm."
         ],
         [
           "D28. LA3 acid glob and fixed puddle",
-          "A comparable glob-to-ground pool on a normal enemy is UNKNOWN in the [Game Design Lab enemy design survey](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/).",
-          "Chapter 3 has a boss poison trail; a player guide also reports poison ground left by killed butterflies. A glob landing in a telegraphed pool is not verified ([Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/), [HONOR Club Survivor.io guide](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)).",
+          "A comparable glob-to-ground pool on a normal enemy is UNKNOWN in the Game Design Lab enemy design survey.",
+          "Chapter 3 has a boss poison trail; a player guide also reports poison ground left by killed butterflies. A glob landing in a telegraphed pool is not verified (Touch, Tap, Play Chapter 3, HONOR Club Survivor.io guide).",
           "LA3 gives one toad projectile a separately warned puddle. Bolt and disk teach two different dodges without spawning instant ground damage under the rider. Share the deposit limit with the other carriers, show a clear rim as long as it hurts, and cancel a deposit with no escape route."
         ],
         [
           "D29. Weald: slowing root patch",
-          "Flower Walls reserve space but do not establish a marked slow patch on a normal attack ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "A poison trail is reported, not a neutral slow patch ([Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)). City of Heroes has a targeted Quicksand zone that slows foes while inside; that is a player power, not the proposed source ([Paragon Wiki: Earth Control](https://archive.paragonwiki.com/wiki/Earth_Control)).",
+          "Flower Walls reserve space but do not establish a marked slow patch on a normal attack (Vampire Survivors Wiki: Mad Forest).",
+          "A poison trail is reported, not a neutral slow patch (Touch, Tap, Play Chapter 3). City of Heroes has a targeted Quicksand zone that slows foes while inside; that is a player power, not the proposed source (Paragon Wiki: Earth Control).",
           "Briar Snags teach clean footing before later land rules. One small, neutrally marked patch in a lesson, then separate safe patches up to the late cap; no damage or lingering loss of input."
         ],
         [
           "D30. Mire: after-hit acid on three local roles",
-          "A comparable lingering pool left by an attack is UNKNOWN in the [Game Design Lab enemy design survey](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/).",
-          "A poison trail and reported poison ground teach persistence; see D28. Diablo Immortal's Fleshcraft Hydra is reported to leave acid after its charge, a boss precedent, not an ordinary wave rule ([Icy Veins: Kulle's Hidden Chambers](https://www.icy-veins.com/diablo-immortal/kulles-hidden-chambers-zone-event-guide)).",
+          "A comparable lingering pool left by an attack is UNKNOWN in the Game Design Lab enemy design survey.",
+          "A poison trail and reported poison ground teach persistence; see D28. Diablo Immortal's Fleshcraft Hydra is reported to leave acid after its charge, a boss precedent, not an ordinary wave rule (Icy Veins: Kulle's Hidden Chambers).",
           "Teach the same closed crimson rim after a rush, a glob and then an actual live blast across the first three levels. Start with one pending or live disk, move to separate disks at the late cap, and always give the second tell: no unseen acid at the horse's feet."
         ],
         [
           "D31. Wastes: Sand Ridges as obstacles and cover",
-          "The Inlaid Library's walls constrain routing; Dairy Plant uses fixed trap plates and rail carts that knock the player back without dealing player damage. Short-lived cover created by a regular enemy was not verified ([Game Design Lab world design](https://teemo.dev/game-design/vampire-survivors/systems/level-world-encounter-design/)).",
-          "A recorded Daily Challenge guide shows walls that stop most enemy projectiles and return after a moving boss breaks them; Chapter 3's boss poison trail is a damaging ground hazard, not cover ([PlayMe Daily Challenge walls](https://www.youtube.com/watch?v=-OjUJmZDGtw), [Touch, Tap, Play Chapter 3](https://www.touchtapplay.com/how-to-beat-chapter-3-in-survivor-io-chapter-guide/)). Regular enemies raising temporary cover are UNKNOWN in both baselines. Diablo III's Waller enemies raise short-lived walls that block travel and most projectiles and can also trap the player, a risk not to copy ([DiabloWiki Waller](https://www.diablowiki.net/Waller)).",
+          "The Inlaid Library's walls constrain routing; Dairy Plant uses fixed trap plates and rail carts that knock the player back without dealing player damage. Short-lived cover created by a regular enemy was not verified (Game Design Lab world design).",
+          "A recorded Daily Challenge guide shows walls that stop most enemy projectiles and return after a moving boss breaks them; Chapter 3's boss poison trail is a damaging ground hazard, not cover (PlayMe Daily Challenge walls, Touch, Tap, Play Chapter 3). Regular enemies raising temporary cover are UNKNOWN in both baselines. Diablo III's Waller enemies raise short-lived walls that block travel and most projectiles and can also trap the player, a risk not to copy (DiabloWiki Waller).",
           "A warned short ridge changes the route and who has a clear shot, without a push or another damaging patch. The rider loses the direct route and time if they ignore it, but can gain breathing room by using it as cover. No overlapping ridges, boxing in or forced movement. A moving dust devil would chiefly teach dodging another moving hazard; a solid creates a distinct choice."
         ],
         [
           "D32. Frostpeak: marked secondary shards",
-          "A three-way fragment follow-up after a normal hit is UNKNOWN in the [Game Design Lab enemy design survey](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/).",
-          "Same delayed endpoint follow-up UNKNOWN in the [Level Winner chapter guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). DRG: Survivor's Acid Spitter Mini Elite fires three spread shots, a directional precedent rather than an ice endpoint rule ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "A three-way fragment follow-up after a normal hit is UNKNOWN in the Game Design Lab enemy design survey.",
+          "Same delayed endpoint follow-up UNKNOWN in the Level Winner chapter guide. DRG: Survivor's Acid Spitter Mini Elite fires three spread shots, a directional precedent rather than an ice endpoint rule (DRG: Survivor creature guide).",
           "Three thin marks at the stopped hit teach a diagonal exit and reward waiting to turn back. All fragments are shown before release; no residual patch or unwarned burst."
         ],
         [
           "D33. Citadel: separately marked death pulse",
-          "Poltergeist approaches and detonates on proximity plus a delay, not a standard delayed corpse attack ([Vampire Survivors Wiki: Poltergeist](https://vampire.survivors.wiki/w/Poltergeist)).",
-          "A player guide reports poison ground from slain butterflies, not a single delayed ember hit ([HONOR Club Survivor.io guide](https://www.honor.com/globalgm/club/topicdetail/topicid-3490734237908992/)). DRG: Survivor Exploders can be set off by killing them, a death-position precedent ([DRG: Survivor creature guide](https://deeprockgalactic.wiki.gg/wiki/Survivor:Creatures)).",
+          "Poltergeist approaches and detonates on proximity plus a delay, not a standard delayed corpse attack (Vampire Survivors Wiki: Poltergeist).",
+          "A player guide reports poison ground from slain butterflies, not a single delayed ember hit (HONOR Club Survivor.io guide). DRG: Survivor Exploders can be set off by killing them, a death-position precedent (DRG: Survivor creature guide).",
           "Finishing a named body starts a local red warning, then one modest pulse, not a pool, a change in drop value or an unmarked hazard. Teaches riding a clean loot loop."
         ],
         [
           "D34. Glade: disruptible alternate attack origins",
-          "A shadowless false copy on regular approach is UNKNOWN in the [Game Design Lab enemy design survey](https://teemo.dev/game-design/vampire-survivors/systems/enemy-opponent-design/).",
-          "A comparable approach decoy is UNKNOWN in the [Level Winner chapter guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/). Hades II's Hecate uses copies that can attack but cannot be hurt ([Gamepressure: Hecate](https://www.gamepressure.com/hades-2/hecate/zf11418)).",
+          "A shadowless false copy on regular approach is UNKNOWN in the Game Design Lab enemy design survey.",
+          "A comparable approach decoy is UNKNOWN in the Level Winner chapter guide. Hades II's Hecate uses copies that can attack but cannot be hurt (Gamepressure: Hecate).",
           "Keep Hecate's choice of which side to watch, not her attacking doubles. A visible, disruptible copy lets the real body take a different starting point and threaten an escape line without claiming its damage area until the full true warning. One copy per carrier encourages a deliberate crossing or shot. The same-sided route still works even if the rider cannot reach the copy. The cap and shifted-release target keep the answer worth learning without flooding the field."
         ],
         [
           "D35. Terrace: readable grid formations",
-          "Mad Forest uses recognisable formations including Flower Walls ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "Chapter 1 puts shooters in a cross and uses diagonal fly sweeps ([Level Winner chapter guide](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Mad Forest uses recognisable formations including Flower Walls (Vampire Survivors Wiki: Mad Forest).",
+          "Chapter 1 puts shooters in a cross and uses diagonal fly sweeps (Level Winner chapter guide).",
           "Add ordered files, strictly aimed grid rays and safely separated parallel lanes in that lesson order. The building grid teaches alignment, but only real enemy marks warn damage. Separate start times keep the busiest land readable."
         ],
         [
           "D36. Frequency and caps after each land lesson",
-          "Mad Forest reuses signature wall formations in different timed waves; concurrent per-carrier effect caps UNKNOWN ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "Chapter 1 reuses groups and directional sweeps across waves; per-carrier attempt and effect frequencies UNKNOWN ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Mad Forest reuses signature wall formations in different timed waves; concurrent per-carrier effect caps UNKNOWN (Vampire Survivors Wiki: Mad Forest).",
+          "Chapter 1 reuses groups and directional sweeps across waves; per-carrier attempt and effect frequencies UNKNOWN (Level Winner waves).",
           "Start with one in the lesson, then allow two distinct sites for slow, damage or obstruction. Allow up to three for non-damaging origins or files, provided their real follow-ups still fit the warning budget. Keep the original global warning ceiling, reject overlap and measure recurring exposure instead of mistaking high theoretical concurrency for frequent readable examples."
         ],
         [
           "D37. Which elite uses each clock slot",
-          "Mad Forest's scripted elite-sized enemies associate set times with known bodies ([Vampire Survivors Wiki: Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "Chapter 1 assigns recognisable mini-boss types at scripted times ([Level Winner waves](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "Mad Forest's scripted elite-sized enemies associate set times with known bodies (Vampire Survivors Wiki: Mad Forest).",
+          "Chapter 1 assigns recognisable mini-boss types at scripted times (Level Winner waves).",
           "Introduce each named elite when its roster says it first appears. Interleave with readable elite forms of known silhouettes, then shuffle their order by level band so no new move is taught during a final duel or guessed at a clock tick."
         ]
       ],
