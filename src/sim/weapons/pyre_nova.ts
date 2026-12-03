@@ -1,0 +1,59 @@
+// Weapon 7, the Pyre Nova (game-plan/BALANCE-weapons.md l.422 to l.465; timing l.130). Aim: Around the
+// knight; fires on every cooldown. A ring of flame grows from the knight over its hit span, a band
+// w_pyre_ring_band_L thick whose centre goes with the knight; each foe is hit once a ring and pushed outward.
+// Evolved (Pyre of Kings): two rings, the second a set time after the first, and the second leaves Burn.
+// Area scales the ring's last radius up to w_pyre_radius_cap_L; attack speed shortens the cooldown; Projectile
+// count, Duration, Projectile speed and pierce do nothing; a crit rolls for each foe of each ring.
+import type { Json, JsonObject, Tick } from '../contract/index';
+import { addBurn, animScale, cycle, foes, hit, inRing, num, ownList, periodS, push, row, rowHas, strikeProps } from './frame';
+import type { Fire, WeaponDef } from './frame';
+import { planWord } from './plan_words';
+import { radial } from './shapes';
+
+/** A ring: the tick its attack's clock starts for it, its place in the attack (0 the first), the bodies it has hit. */
+interface Ring extends JsonObject { at: Tick; no: number; hit: number[] }
+
+function tick(f: Fire): void {
+  const cooldown = row(f, 'cooldown_s');
+  const scale = animScale(periodS(f, cooldown), num('w_pyre_anim_s'));
+  const rings = ownList<Ring>(f.own, 'rings');
+  if (cycle(f, cooldown)) {
+    const count = rowHas(f, 'rings') ? row(f, 'rings') : 1;
+    // "Evolved: the second ring starts 0.50 s after the first" (l.130): each ring after the first, that long
+    // after the one before it.
+    for (let no = 0; no < count; no++) rings.push({ at: f.now + f.ctx.ticks(no * planWord('w_pyre_second_ring_after_s') * scale), no, hit: [] });
+  }
+  const from = f.ctx.ticks(num('w_pyre_windup_s') * scale);
+  const span = f.ctx.ticks(num('w_pyre_hit_s') * scale);
+  const at = f.state.rider.pos;
+  // The last radius: Area scales it, held as every rider-centred radial (shapes.ts) and never past the
+  // weapon's own cap (l.438, "whatever Area gives").
+  const last = Math.min(radial(f, row(f, 'radius_L')), num('w_pyre_radius_cap_L'));
+  const band = num('w_pyre_ring_band_L');
+  const damage = row(f, 'damage');
+  const reach = row(f, 'push_L');
+  for (const r of rings) {
+    const into = f.now - (r.at + from);
+    if (into < 0 || into >= span) continue;
+    // "The ring grows from 0.5 L to its last radius between 0.25 and 0.85 s" (l.130): the two times are the
+    // row's own wind-up and hit span; the outer edge grows evenly from the start radius, reaching the last
+    // radius on the span's last tick (as the Bulwark's wave does); the band lies inside the outer edge.
+    const start = Math.min(planWord('w_pyre_ring_from_L'), last);
+    const outer = start + ((last - start) * (into + 1)) / span;
+    const inner = Math.max(0, outer - band);
+    strikeProps(f, (b) => inRing(b, at.x, at.y, inner, outer));
+    for (const e of foes(f.state)) {
+      if (r.hit.includes(e.id) || !inRing(e, at.x, at.y, inner, outer)) continue;
+      r.hit.push(e.id);
+      // For a guard: the kind of l.424: an area hit; the ring's centre is the knight's place.
+      const result = hit(f, e, damage, { from: at, area: true });
+      // "Push: outward from the knight, the listed distance" (l.439); none on a giant or a boss (the frame's push).
+      push(f, e, at, reach);
+      // "the second leaves Burn" (l.426): every ring after the first of an attack.
+      if (r.no > 0) addBurn(f, e, result.basis);
+    }
+  }
+  f.own['rings'] = rings.filter((r) => f.now < r.at + from + span - 1) as Json;
+}
+
+export const pyreNova: WeaponDef = { id: 'pyre_nova', key: 'pyre', prefix: 'w', tick };
