@@ -175,6 +175,22 @@ export function owedSince(fight: BossFight | null, tick: Tick): LordOwed[] {
   return (fight.own as LordOwn).owed.filter((e) => e.tick >= tick);
 }
 
+/** The one empty list of props, handed for every fight that is no lord's: frozen, so no reader writes in it. */
+const NO_PROPS: readonly LordProp[] = Object.freeze([]);
+
+/**
+ * The props of a lord's fight for the picture, by the fight alone (the scene's NEED, the mapper's O773: "A
+ * reader of the props that takes the fight alone and allocates nothing"): the fight's own list as it stands
+ * at the call, the list `lordView` hands as `props`; the one empty list when there is no fight or the fight
+ * is no lord's. Nothing is built: no data, no view, no array. The list is the fight's: a reader reads it on
+ * the tick it asked and writes nothing in it (a card may hand the fight a new list on a later tick, so a
+ * reader asks again each picture and keeps none).
+ */
+export function lordProps(fight: BossFight | null): readonly LordProp[] {
+  if (fight === null || fight.own['kind'] !== 'lord') return NO_PROPS;
+  return (fight.own as LordOwn).props;
+}
+
 /** The view of a lord's fight; null when the fight is no lord's. `body` is the lord's body (for the notches). */
 export function lordView(data: SimData, fight: BossFight | null, body: Enemy | undefined): LordView | null {
   if (fight === null || fight.own['kind'] !== 'lord') return null;
