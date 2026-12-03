@@ -2,7 +2,7 @@
 
 ## Dec 3, 2026, OGRE 3 (the entry's first key without stakes; the Wrong Foot's open time by its setting's name; holds main b636686e; branch agent/world-giants)
 
-Start: 2:32 AM MT. Written at 6:09 AM MT, the proof made again at 6:40 AM MT on main b636686e. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
+Start: 2:32 AM MT. Written at 6:09 AM MT, the proof made again at 6:32 AM MT on main b636686e, the run's boots measured at 6:35 AM MT. MEASURED is what I ran or measured on the files; STATED is what a file or a mail says; UNKNOWN is said so.
 
 ### What the rev holds, over OGRE 2 6f1fbdcf
 
@@ -12,6 +12,7 @@ Start: 2:32 AM MT. Written at 6:09 AM MT, the proof made again at 6:40 AM MT on 
 - The Ogre's `entry-1`, take 2 of the entry, kept. What take 1 lacked: a first entry key that holds only his body and his gear. Its two stakes were asked for in my own words; painted into the key, they travelled with his body for that key's time and left with it, and they crossed his leg, so no cut took them out. The words changed: the wall is not drawn, no wood but the one club, the pose alone says the push; two figures only, so the key is brought down (0.54) and not enlarged. Judged beside take 1's key at the upright phone's size and at 400 percent (`proof/`, `entry key 1 take 1 beside take 2`). `t1_entry.png` gives `entry-2` to `entry-4` still.
 - Q1's word of 5:59 AM MT (STATED: `b.wrongFoot.openS` is gone from the boss kit in trial/t28, tsc exit 1 there on `src/world/bodies/big/ogre.ts` and its test): both lines read `settingNumber('ogre.wrongfoot_open_s')` now. MEASURED on this main: tsc exit 0, the folder's tests pass. Not measured by me on the trial (no trial branch is merged here).
 - One row added at the end of table Pictures of `ASSETS.md`.
+- The run's slipping boot, named as a fault until measured (the lead's word of 6:11 AM MT), is MEASURED: `assets-src/body-la1-siege-breaker-ogre/run-steps.py` with `src/world/bodies/big/dev/run-ground.mjs` (the rules read by name). One cycle of the four step keys is painted over 2.264 L of ground; the rules cover 2.286 L in the cycle's time (99.0 percent): over a cycle the boots keep their ground. Key to key they do not: the boot on the ground asks for 0.768, 0.242, 0.65 and 0.603 L where the rules give 0.571 L a pose (0.2 L short into the rise, 0.33 L past its place into the far step). No key and no time was changed for it: the keys are set on the club's leading end, and setting them on the boots would shake the club.
 
 ### Proof (`assets-src/body-la1-siege-breaker-ogre/proof/`, names holding `Ogre entry`)
 
@@ -32,7 +33,7 @@ Start: 2:32 AM MT. Written at 6:09 AM MT, the proof made again at 6:40 AM MT on 
 - FALLBACK, open item: whole painted keys with squash and tilt by code; no layers (three tries on the giant, none held).
 - The Smash's raised club was looked at as the next piece and is no fault: laid beside EN4-1 it is the same club (thin haft, fat banded head); no take made. The line of the Ogre's recipe that calls it longer and thinner stays until it is measured key by key.
 - The whole npm test and the build on this rev wait for the main that T29 lands (the lead's word of 6:20 AM MT).
-- The Charge's faults of OGRE 2 stand (the two long steps read alike; poses not timed to the ground; no smear into and out of the run).
+- The Charge's faults of OGRE 2 stand (the two long steps read alike; the boot's place key to key, measured above; no smear into and out of the run).
 - Q7's `bigDeathSpray` is not called (not on main). The proof from the committed replay waits for H's ride.
 
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
