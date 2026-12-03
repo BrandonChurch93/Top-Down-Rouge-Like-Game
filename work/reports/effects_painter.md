@@ -1,6 +1,6 @@
 # effects_painter: report (newest on top)
 
-## The fire trail's weak half: a pick, its cure, a sheet before any rev (written 4:48 PM MT, Dec 3, 2026)
+## The fire trail's weak half: a pick, its cure, a sheet before any rev (written 4:47 PM MT, Dec 3, 2026)
 
 Ordered by the lead at 4:40 PM MT ("the trail's weak half (your told.py: say in one line whether it is a fault by a plan line or a pick, and your cure with a sheet before any rev)"). NOT A REV: no file of `src/`, `tests/` or of a part differs from FX 18 8bb40996; this commit holds the sheet, its script `assets-src/fx-trail/weak_proof.py`, `told.py` parted into `read` and `lines` (the same numbers: its lines of 4:29 PM MT are printed again on the sheet under BEFORE) and this section. No picture was generated: takes of all my pieces 15 made, 15 kept, all `gpt_image_2_6_flare`, none new.
 
