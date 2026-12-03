@@ -141,7 +141,7 @@ try {
     from: `src/ui/window-rule.ts l.${lineOf('src/ui/window-rule.ts', 'export function layoutWindow')}, layoutWindow, on the reference window of each shape; the top HUD strip of src/ui/hud-top.ts, hudTopShareOf, at Text ${textPct}%`,
   };
   // The commit and the tree are read once, before the first ride: the table's head and the record name the same one.
-  const made = { commit: gitWord('rev-parse', 'HEAD'), tree: gitWord('rev-parse', 'HEAD^{tree}') };
+  const made = { commit: gitWord('rev-parse', 'HEAD'), tree: gitWord('rev-parse', 'HEAD^{tree}'), srcTree: gitWord('rev-parse', 'HEAD:src') };
   const options = { buildCommit: gitWord('rev-parse', '--short', 'HEAD'), rules: rulesOf(sim.MODULE_NAMES), windowRule, cues: await cueMap(ts) };
   const plan = levels.levelsPlan(args, sim, io, options);
   if (args.part !== null) {
@@ -168,7 +168,7 @@ try {
     process.stdout.write(result.text);
     // PICK (the gate reads one record): a ride of a part of the levels writes its record beside the whole one's, not over it.
     const recordFile = whole ? levels.LEVELS_RECORD : levels.LEVELS_RECORD.replace(/\.json$/, '-part.json');
-    io.write(recordFile, levels.levelsRecordOf(result, { ...made, dataHash: sim.buildData().hash, table: args.out }));
+    io.write(recordFile, levels.levelsRecordOf(result, { ...made, dataHash: sim.buildData().hash, table: args.out, cuesRead: options.cues !== undefined }));
     process.stderr.write(`${result.rides.length} rides in ${seconds.toFixed(1)} s of wall time, ${jobs} side by side.\n`);
     const pass = result.pass;
     process.stdout.write(`levels: ${pass ? 'PASS' : 'FAIL'}  ${result.levelsEnded} of ${result.levels.length} levels reached their own end in every ride; ${result.thrown} of ${result.rides.length} rides threw; ${result.cuesOutside.length} sound cues fired that the list does not name; record: ${recordFile}${args.out === null ? '' : `; table: ${args.out}`}\n`);

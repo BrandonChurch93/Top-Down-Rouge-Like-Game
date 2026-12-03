@@ -534,6 +534,8 @@ export interface LevelsResult {
   caps: CapLine[];
   /** The cues fired that the sound list does not name (M10: there must be none). */
   cuesOutside: string[];
+  /** The cues the rules of today can fire that no ride reached; null when no list of them was handed in. */
+  cuesNotReached: string[] | null;
   /** True when every level reached its own end in every ride and no cue fired outside the list. */
   pass: boolean;
 }
@@ -773,16 +775,89 @@ export function printLevels(input: LevelsTableInput): string {
  * tools/GATE-2.md): `levels` holds every level once, its line with `end`, `ownEnd`, `named` and `error`;
  * `cues` the count of each cue fired across the rides; `cuesOutside` the cues fired that the list does not
  * name; `caps` the six caps beside the highest count. `rides` holds every ride, for a reader.
+ * For the riders' command (M10, `soundSaid`): `srcTree`, the tree of src/ the rides were ridden on;
+ * `cuesRead`, whether a list of the cues was handed to the ride; `cuesNotReached`; `ridesCount`.
  */
-export function levelsRecordOf(result: LevelsResult, facts: { commit: string; tree: string; dataHash: string; table: string | null }): string {
+export function levelsRecordOf(result: LevelsResult, facts: { commit: string; tree: string; dataHash: string; table: string | null; srcTree?: string; cuesRead?: boolean }): string {
   const rides = result.rides.map((r) => ({
     level: r.level, window: r.window, capRow: r.capRow, seed: r.seed, end: r.end?.route ?? null, waveS: r.waveS, ticks: r.ticks, steps: r.end?.steps ?? null,
     mostAlive: r.mostAlive, mostAliveS: r.mostAliveS, mostOnScreen: r.mostOnScreen, most: r.most, fights: r.fights, eliteSlots: r.eliteSlots, thrown: r.thrown, cues: r.cues, events: r.events,
   }));
   return `${JSON.stringify({
-    commit: facts.commit, tree: facts.tree, dataHash: facts.dataHash, table: facts.table, pass: result.pass, levels: result.lines, cues: cueSums(result.rides), cuesOutside: result.cuesOutside,
+    commit: facts.commit, tree: facts.tree, srcTree: facts.srcTree ?? '', dataHash: facts.dataHash, table: facts.table, pass: result.pass, levels: result.lines, cues: cueSums(result.rides),
+    cuesRead: facts.cuesRead ?? result.cuesNotReached !== null, cuesOutside: result.cuesOutside, cuesNotReached: result.cuesNotReached, ridesCount: result.rides.length,
     caps: result.caps, levelsEnded: result.levelsEnded, thrown: result.thrown, rides,
   }, null, 1)}\n`;
+}
+
+/** What the riders' command reads of the record of the levels' ride (M10). */
+export interface SoundRecord {
+  commit: string;
+  srcTree: string;
+  cues: Readonly<Record<string, number>>;
+  cuesRead: boolean;
+  cuesOutside: readonly string[];
+  cuesNotReached: readonly string[] | null;
+  ridesCount: number;
+}
+
+/** The record as the riders' command reads it; null when the text is no whole record of the levels' ride. */
+export function soundRecordOf(text: string | null): SoundRecord | null {
+  if (text === null) return null;
+  let read: unknown;
+  try {
+    read = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (typeof read !== 'object' || read === null) return null;
+  const r = read as Partial<SoundRecord>;
+  const words = (list: unknown): list is string[] => Array.isArray(list) && list.every((w) => typeof w === 'string');
+  if (typeof r.commit !== 'string' || typeof r.srcTree !== 'string' || typeof r.cuesRead !== 'boolean' || typeof r.ridesCount !== 'number') return null;
+  if (typeof r.cues !== 'object' || r.cues === null || !words(r.cuesOutside) || !(r.cuesNotReached === null || words(r.cuesNotReached))) return null;
+  return { commit: r.commit, srcTree: r.srcTree, cues: r.cues, cuesRead: r.cuesRead, cuesOutside: r.cuesOutside, cuesNotReached: r.cuesNotReached, ridesCount: r.ridesCount };
+}
+
+/**
+ * True when a record of the levels' ride is of this tree.
+ * PICK (the lead's mail of Dec 3, 2026, 1:28 AM MT, orders the count "over the 80 rides" from `npm run bots`
+ * and does not say when a record is too old to read): a record is of this tree when it was ridden on the same
+ * tree of src/ (the rules and the data), as git names it; a commit that moves no file of src/ keeps it. To
+ * undo: this one function.
+ */
+export function soundRecordFresh(record: SoundRecord | null, srcTree: string): record is SoundRecord {
+  return record !== null && srcTree !== '' && record.srcTree === srcTree;
+}
+
+/**
+ * M10 as the riders' command prints it (the lead's mail of Dec 3, 2026, 1:28 AM MT, order 2): the count of
+ * every sound event over the rides of the levels, the events never reached by name, and a failure on an event
+ * the list does not name. It fails too when there is no record, or when the ride was handed no list.
+ */
+export function soundSaid(record: SoundRecord | null, file = LEVELS_RECORD): { text: string; last: string; pass: boolean } {
+  const head = '## The sound events fired over the rides of the levels (M10)';
+  if (record === null) {
+    const none = `there is no whole record of the levels' ride at ${file}`;
+    return { text: `\n${head}\n\nM10 is not measured: ${none}.\n`, last: `M10 not measured: ${none}`, pass: false };
+  }
+  if (!record.cuesRead) {
+    const none = `the ride of the levels of ${file} was handed no list of the sound cues`;
+    return { text: `\n${head}\n\nM10 is not measured: ${none}.\n`, last: `M10 not measured: ${none}`, pass: false };
+  }
+  const fired = Object.keys(record.cues).filter((cue) => (record.cues[cue] ?? 0) > 0).sort();
+  const times = fired.reduce((a, cue) => a + (record.cues[cue] ?? 0), 0);
+  const out = ['', head, '', `From ${file}, the ride of the levels made on commit ${record.commit.slice(0, 9)} (${LEVELS_TABLE} is its table): ${fired.length} cues fired ${times} times in ${record.ridesCount} rides.`, ''];
+  out.push(bar(['Cue', 'Fired, all rides']), bar(['---', '---']));
+  for (const cue of fired) out.push(bar([cue, record.cues[cue]!]));
+  const never = record.cuesNotReached;
+  if (never) out.push('', `Of the cues the rules of today can fire, not reached by any ride (${never.length}): ${never.length === 0 ? 'none' : never.join(' ')}.`);
+  const outside = record.cuesOutside;
+  out.push('', `Fired and not named by the list (${outside.length}; there must be none): ${outside.length === 0 ? 'none' : `${outside.join(' ')}. M10 FAILS`}.`);
+  const pass = outside.length === 0;
+  return {
+    text: `${out.join('\n')}\n`, pass,
+    last: `M10: ${fired.length} cues fired in ${record.ridesCount} rides of the levels${never ? `, ${never.length} not reached` : ''}, ${outside.length} outside the list`,
+  };
 }
 
 /** What is ridden, settled before the first ride: the same for every command that rides a share of it. */
@@ -852,10 +927,11 @@ export function levelsResult(plan: LevelsPlan, rides: LevelRide[], args: LevelsA
   if (args.out !== null) io.write(args.out, text);
   const ofLevel = (level: LevelId) => rides.filter((r) => r.level === level);
   const levelsEnded = levels.filter((level) => ofLevel(level).length > 0 && ofLevel(level).every((r) => r.end?.route === OWN_END)).length;
-  const cuesOutside = cueReach(cueSums(rides), options.cues).outside ?? [];
+  const reach = cueReach(cueSums(rides), options.cues);
+  const cuesOutside = reach.outside ?? [];
   return {
     text, rides, thrown: rides.filter((r) => r.thrown !== null).length, levels, lines: levels.map((level) => levelLine(level, ofLevel(level), data)), levelsEnded,
-    caps: capLines(rides, data), cuesOutside, pass: levelsEnded === levels.length && cuesOutside.length === 0,
+    caps: capLines(rides, data), cuesOutside, cuesNotReached: reach.notReached, pass: levelsEnded === levels.length && cuesOutside.length === 0,
   };
 }
 

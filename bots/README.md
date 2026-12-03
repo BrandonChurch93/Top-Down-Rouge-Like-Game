@@ -26,8 +26,23 @@ node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model
 | `play.ts` | One run played to its end and measured from the state's own counts and the events |
 | `table.ts` | The table and the sections under it |
 | `command.ts`, `run.mjs` | The command; `run.mjs` is the only file that reads or writes a file or the wall clock |
+| `bands.ts` | The band forms of the plan's targets table that the reader of `plan.ts` refuses (`readTargetsMore`), so that every level of the data is read |
+| `levels-ride.ts`, `levels.mjs` | The ride of the levels (`npm run levels`): every level once to its own end by a test rider the ride keeps alive, one line a level, the caps (M6) and the sound events (M10) |
 
 No number of the game is typed here. The rider's own numbers (how many headings he chooses among, how far he looks ahead) are in `OWN` of `policy.ts`, marked PICK.
+
+## The ride of the levels
+
+```
+node bots/levels.mjs [--levels A,B | --land N] [--windows a,b] [--rider none|expected|all|kept-alive] [--seeds N] [--out FILE] [--jobs N]
+```
+
+- With no word it rides every level of the data in every window of `config/showcase.json` on one seed, by the test rider `kept-alive`, as many commands side by side as the machine has cores, and writes the committed table `bots/out/levels.md` and the record the gate reads, `out/work/bots/levels.json`. A ride of a part writes `levels-part.json` and no committed table.
+- The test rider starts and thinks as the all-upgrades rider, and the ride sets his health whole before every step. He is no rider of the plan: the command of M5's table (`run.mjs`, `parseArgs`) refuses his name.
+- One line a level: the level, the seed, the end (the level's own, another end by name, or `not built` with what throws, its file and line and whose it is), the ticks, the waves, elites, giants, boss and lord met, the throws, the sound events fired.
+- Under the lines: the throws by their place, the six caps beside the highest count seen (M6), the count of every sound cue with the cues never reached and the cues the list does not name (M10), and the count of every event of the rules.
+- Exit 0 only when every level reached its own end in every ride and no cue fired outside the list.
+- `npm run bots` (the gate's ride of `run.mjs`) prints M10 under the riders' table from that record. When the record is not of this tree's `src/` (git's name of the tree of `src/`), it rides the levels first. It fails on a cue the list does not name, and when there is no record to read.
 
 ## The model's readings
 

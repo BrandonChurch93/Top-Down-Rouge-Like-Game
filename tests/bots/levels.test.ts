@@ -7,6 +7,7 @@ import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import { CAP_ROW_NAMES, levelId, parseLevelId } from '../../src/sim/contract/index';
 import type { CapRowName, LevelId, RunStart, SimData, State } from '../../src/sim/contract/index';
+import * as botsIndex from '../../bots/index';
 import { SHOWCASE_FILE, parseArgs } from '../../bots/command';
 import type { SimApi } from '../../bots/command';
 import { MODEL_FILE, RIDER_NAMES, S_PER_MIN, readModelSeeds } from '../../bots/plan';
@@ -14,6 +15,7 @@ import {
   CAP_KINDS, EVENT_FORM, FAMILY_COMPUTER, FAMILY_IPAD, FIGHT_KINDS, LEVELS_RECORD, LEVELS_RIDER, LEVELS_RIDERS, LEVELS_TABLE, NOT_BUILT, NO_ELITE_TIMES, OWN_END, TEST_RIDER, TEST_RIDER_AS,
   capLines, capRowOfFamily, cueReach, everyLevel, fightKind, keepAlive, levelLine, levelsAsked, parseLevelsArgs, planRiderOf, printLevels, wavesOf, whoseOf,
   gatherRides, levelsCommand, levelsPlan, levelsRecordOf, levelsResult, levelRide, levelRides, levelsSetup, rideWindows, thrownAt,
+  cueSums, soundRecordFresh, soundRecordOf, soundSaid,
 } from '../../bots/levels-ride';
 import type { CueMap, LevelLine, LevelsIo, LevelRide, WindowRule } from '../../bots/levels-ride';
 import { DoubleSim } from './doubles';
@@ -420,6 +422,51 @@ describe('the ride of the levels', () => {
     expect(record.caps.length).toBe(CAP_ROW_NAMES.length * CAP_KINDS.length);
     for (const c of record.caps) expect(c.cap).toBe(data.number((c.kind === 'ordinary' ? `cap_${c.row}` : `cap_event_${c.row}`) as Parameters<typeof data.number>[0]));
     expect(record.rides.length).toBe(result.rides.length);
+  });
+
+  it('gives the riders\' command M10 from the record: every cue\'s count, the cues never reached, and a failure on a cue outside the list', () => {
+    const text = levelsRecordOf(result, { commit: 'c', tree: 't', dataHash: data.hash, table: LEVELS_TABLE, srcTree: 'src-tree' });
+    const record = soundRecordOf(text)!;
+    expect(record).toMatchObject({ commit: 'c', srcTree: 'src-tree', cuesRead: true, cuesOutside: ['kill too'], cuesNotReached: ['never'], ridesCount: result.rides.length });
+    expect(record.cues).toEqual(cueSums(result.rides));
+    const said = soundSaid(record);
+    const saidLines = said.text.split('\n');
+    for (const [cue, n] of Object.entries(cueSums(result.rides))) expect(saidLines).toContain(`| ${cue} | ${n} |`);
+    expect(said.text).toContain(LEVELS_RECORD);
+    expect(said.text).toContain('not reached by any ride (1): never.');
+    expect(said.text).toContain('Fired and not named by the list (1; there must be none): kill too. M10 FAILS.');
+    expect(said.pass).toBe(false);
+    expect(said.last).toContain(`in ${result.rides.length} rides of the levels, 1 not reached, 1 outside the list`);
+    // Every cue in the list: M10 passes, though levels of the ride are not built.
+    const inList = soundSaid({ ...record, cuesOutside: [] });
+    expect(inList.pass).toBe(true);
+    expect(inList.text).toContain('Fired and not named by the list (0; there must be none): none.');
+  });
+
+  it('does not say M10 from no record, from a record of another tree of src/, or from a ride that was handed no list', () => {
+    expect(soundRecordOf(null)).toBeNull();
+    expect(soundRecordOf('not a record')).toBeNull();
+    expect(soundRecordOf('{"commit":"c"}')).toBeNull();
+    expect(soundSaid(null)).toMatchObject({ pass: false });
+    expect(soundSaid(null).text).toContain('M10 is not measured');
+    const record = soundRecordOf(levelsRecordOf(result, { commit: 'c', tree: 't', dataHash: data.hash, table: LEVELS_TABLE, srcTree: 'src-tree' }));
+    expect(soundRecordFresh(record, 'src-tree')).toBe(true);
+    expect(soundRecordFresh(record, 'another')).toBe(false);
+    expect(soundRecordFresh(record, '')).toBe(false);
+    expect(soundRecordFresh(null, 'src-tree')).toBe(false);
+    // A record with no word of the tree of src/ (one made before the field) is of no tree.
+    expect(soundRecordFresh(soundRecordOf(levelsRecordOf(result, { commit: 'c', tree: 't', dataHash: data.hash, table: LEVELS_TABLE })), '')).toBe(false);
+    const noList = levelsCommand(parseLevelsArgs(['--levels', first]), api((start, seed, capRow, d) => new DoubleSim(start, seed, capRow, script(), d)), io().made, { windowRule: rule });
+    const blind = soundRecordOf(levelsRecordOf(noList, { commit: 'c', tree: 't', dataHash: data.hash, table: null, srcTree: 'src-tree' }))!;
+    expect(blind.cuesRead).toBe(false);
+    expect(soundSaid(blind)).toMatchObject({ pass: false });
+    expect(soundSaid(blind).text).toContain('was handed no list of the sound cues');
+  });
+
+  it('is named by the riders\' index beside the band forms', () => {
+    expect(botsIndex.soundSaid).toBe(soundSaid);
+    expect(botsIndex.LEVELS_RECORD).toBe(LEVELS_RECORD);
+    expect(typeof botsIndex.readTargetsMore).toBe('function');
   });
 
   it('gives the same table twice', () => {
