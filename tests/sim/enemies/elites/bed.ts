@@ -258,7 +258,8 @@ export function makeEliteBed(elite: string, takes = false, veteran = false): Eli
       }
     },
     hazards: () => state.hazards.filter((h) => h.ownerId === e.id),
-    touched: (p) => bed.hazards().some((h) => h.phase === 'live' && shapeTouchesRider(h.shape, p, p, data.number('rider_hurt_radius_L'))),
+    // A hazard with an effect never hurts (CONTRACT 3, H4, H5): a slow patch over a place touches no rider.
+    touched: (p) => bed.hazards().some((h) => h.phase === 'live' && h.effect === undefined && shapeTouchesRider(h.shape, p, p, data.number('rider_hurt_radius_L'))),
   };
   return bed;
 }
@@ -317,9 +318,6 @@ export function cued(trigger: 'attackBeat' | 'enemyBeat', parts: string[]): bool
     return want.length === parts.length && want.every((w, i) => w === SOUND_KEY_ANY || w === parts[i]);
   });
 }
-
-/** The cards the sound's data holds no cue for under their own name (see `prove`). */
-const OWED_CUES: readonly string[] = ['Obsidian Lance-Charge'];
 
 /** A tick no cooldown of a test reaches. */
 export const NEVER = Number.MAX_SAFE_INTEGER;
@@ -421,7 +419,8 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
     if (canHurtNow(bed)) lastHarm = tick;
     const live = bed.hazards().filter((h) => h.phase === 'live');
     if (live.length > 0 && tick < began + ctx.ticks(n(tellKey))) early = true;
-    if (live.some((h) => h.own['harm'] !== true)) neutralLive = true;
+    // A slow patch is no mark of a strike: it is live while it slows, and never hurts (CONTRACT 3, H5).
+    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow')) neutralLive = true;
     hits.forEach((spot, i) => { if (bed.touched(spot)) hit[i] = true; });
     misses.forEach((spot, i) => { if (bed.touched(spot)) missed[i] = true; });
   });
@@ -470,12 +469,9 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   const recoveries = (card.chain ? beatsOf(bed) : beats).filter((b) => b.beat === 'recovery');
   expect(recoveries.map((b) => b.hazard)).toEqual([-1]);
   if (card.acts.length === 1 && !card.chain) expect(seen.end - recoveries[0]!.tick).toBe(card.from === 'start' ? card.recovery - card.acts[0]!.strike : card.recovery);
-  // OWED by the sound's data, not by the hand (found Dec 3, 2026, 5:33 AM MT; the data's owner measured it and
-  // passed it to the sound's owner at 5:52 AM MT): the cues L032 and L033 are keyed `Lance-Charge` where the
-  // card's name is `Obsidian Lance-Charge` (ENEMIES-elites.md l.238), so no cue answers this card's beats yet.
-  // The list says so and is asked to be true: the day the key is mended this goes red and the name comes off.
-  const owed = OWED_CUES.includes(card.name);
-  for (const beat of ['tell', 'strike']) expect(cued('attackBeat', [bed.e.body, card.name, beat]), `a cue for ${card.name}, ${beat}`).toBe(!owed);
+  // The sound answers the card under its own name: a cue of the data for its tell and one for its strike, keyed by
+  // the body, the card's name and the beat (the keys of L032 and L033 were `Lance-Charge` until the data's DV22).
+  for (const beat of ['tell', 'strike']) expect(cued('attackBeat', [bed.e.body, card.name, beat]), `a cue for ${card.name}, ${beat}`).toBe(true);
 
   // It ends: the body is the module's again and the card waits its cooldown from the recovery's end (a card
   // whose effect stays: from that effect's end, which its own test measures).
