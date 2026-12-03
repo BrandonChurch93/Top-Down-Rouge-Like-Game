@@ -83,7 +83,9 @@ function tick(f: Fire): void {
     for (const e of inLane) {
       taken.push(e.id);
       const far = sunder && dist(e.pos, r.pos) > near;
-      hit(f, e, row(f, 'couch_damage'), { local: far ? num('w_lance_far_share_evolved') : 1, smite: rowFlag(f, 'couch_smite') });
+      // For a guard: a thrust from the knight's place, direct; a couched thrust pierces all
+      // (w_lance_couch_pierce, BALANCE-weapons.md l.206).
+      hit(f, e, row(f, 'couch_damage'), { local: far ? num('w_lance_far_share_evolved') : 1, smite: rowFlag(f, 'couch_smite'), from: r.pos, pierces: true });
     }
     if (sunder && f.own['burst'] !== true) {
       // The light burst at the far end of the line, once an attack. PICK (WPN l.221): it lands as the
@@ -92,7 +94,9 @@ function tick(f: Fire): void {
       const radius = sized(f, row(f, 'burst_radius_L'));
       strikeProps(f, (b) => inCircle(b, endX, r.pos.y, radius));
       for (const e of foes(f.state)) {
-        if (inCircle(e, endX, r.pos.y, radius)) hit(f, e, row(f, 'couch_damage'), { local: row(f, 'burst_share') });
+        // PICK (BALANCE-weapons.md l.210, "the light burst"; l.50 gives the Lance the one kind, line): for a
+        // guard the burst at the line's end is an area hit from its own centre, as a burst is.
+        if (inCircle(e, endX, r.pos.y, radius)) hit(f, e, row(f, 'couch_damage'), { local: row(f, 'burst_share'), from: { x: endX, y: r.pos.y }, area: true });
       }
     }
   } else {
@@ -100,7 +104,8 @@ function tick(f: Fire): void {
     for (const e of inLane) {
       if (taken.length >= most) break;
       taken.push(e.id);
-      hit(f, e, row(f, 'jab_damage'));
+      // For a guard: a thrust from the knight's place, direct; a jab pierces by w_lance_jab_pierce (l.205).
+      hit(f, e, row(f, 'jab_damage'), { from: r.pos, pierces: num('w_lance_jab_pierce') > 0 });
     }
   }
   f.own['hitIds'] = taken as Json;

@@ -121,7 +121,6 @@ describe('the field clearing (ENEMIES-bosses.md l.63 to l.72; LR33, LR4; ruling 
     expect(at).toBeLessThan(f.ctx.ticks(f.data.number('boss_warning_s')));
     ticks(f, at - 1);
     expect(f.calls.removed).toEqual([]);
-    expect(f.calls.withdrawals).toBe(0);
     expect(events(f, 'fieldCleared')).toEqual([]);
     tick(f);
     expect(f.calls.removed.length).toBeGreaterThan(0);
@@ -146,8 +145,10 @@ describe('the field clearing (ENEMIES-bosses.md l.63 to l.72; LR33, LR4; ruling 
       { id: b.far.id, how: 'silent' },
       { id: b.event.id, how: 'clearedOnScreen' },
     ]);
-    // The elites are the director's: it is asked once, and the boss takes none of them off.
+    // The elites are the director's: it was asked once, on the warning's first tick, and the clearing takes
+    // none of them off.
     expect(f.calls.withdrawals).toBe(1);
+    expect(f.calls.withdrawnAt).toEqual([f.state.clock.tick - f.ctx.ticks(planNumber('warning.clear_at_s'))]);
     expect(b.elite.gone).toBe(false);
     expect(b.named.gone).toBe(false);
     const onScreen = f.calls.removed.filter((r) => r.how === 'clearedOnScreen').length;
