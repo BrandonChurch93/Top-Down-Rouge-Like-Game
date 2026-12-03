@@ -2,6 +2,86 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 6, the Captain's push cap and Run stays Run (Dec 3, 2026, 7:16 AM MT), branch agent/elites, code rev 852debab
+
+The lead's order of 6:11 AM MT (the manager's BUILD-26), parts (a) and (b), on the owner's ENEMIES 4 38a325a2.
+Part (c), the lanes, is ELITES 5 below. This rev holds ELITES 5 whole.
+
+`src/data/MANIFEST.json` MOVED on this branch: by the merge of the owner's 38a325a2 (local merge 73114fb0),
+which holds the data agent's DV19 d0974678. I ran no `npm run data` and typed nothing of src/data.
+
+### 1. What changed
+
+- (a) BUILD-26 point 4, "CaptainBraceKnockback is not built: `0.50x push cap on linked regulars while linked`
+  (game-plan/ENEMIES-elites.md l.45)". Agreed with the owner at 6:24 AM MT: the hand hands the cap, the
+  module keeps it. cards.ts: `Rally.pushCap: number | null`; the Shield-Wall Rally's is
+  `proseNumber('CaptainBraceKnockback')` (the data agent's DV19), every other rally's is null. play.ts: the
+  one line that lays a rally's links passes it as the fifth argument of `Host.link`. The module (the
+  owner's, STATED by its mail of 6:57 AM MT, and read by me in src/sim/enemies/index.ts) keeps it as
+  `ai.rallyPush` and takes the smaller of it and the body's class share while linked.
+- The zone's links (Solar Standard) and the refresh (Harmonic Cadence) hand no cap: their cards name none.
+- (b) BUILD-26 point 6, "Run stays Run is not kept" (l.25; Pack Snarl l.122). The top is the owner's line
+  (`gaitOf` of src/sim/enemies/index.ts, in ENEMIES 4). Nothing of my folder changed for it; my part is the
+  test: a Run body the Snarl links stays Run.
+- The bed (tests/sim/enemies/elites/bed.ts): a recorded `Link` holds `pushCap` only where the hand handed one.
+
+### 2. The tests (tests/sim/enemies/elites/rallies.test.ts, 40 tests, 9 of them new)
+
+- The cap is a share between nothing and the whole, and the five rally cards are found by their `rally`.
+- In the hand's bed: every link of the Captain's Rally carries `proseNumber('CaptainBraceKnockback')`; Pack
+  Snarl, Solar Standard and Harmonic Cadence hand none (the key is absent, not zero); Drowned Toll, whose
+  links are laid behind its own gate (l.206), hands none.
+- In the real module on LA1.1 (tests/sim/enemies/driver.ts): a Boar Raider the Captain links holds the cap
+  as `ai.rallyPush` on every linked tick; the link is seen to end; no cap after it.
+- The roster names the Dire Wolf a runner and the Briar Thrall a walker.
+- In the real module, through its own Host (`hostOf(state, ctx)`): unlinked, Walk is slower than Run and Run
+  slower than Sprint; while Pack Snarl links both, the wolf's Run stride is the unlinked Run stride (Run
+  stays Run), the thrall's Walk stride is the Run stride (Walk to Run), the thrall's Run stride is still the
+  Run stride, and a Sprint keeps its own.
+
+### 3. Rules taken off, each one alone (MEASURED, rallies.test.ts, 40 tests)
+
+| Rule taken off | Result |
+| --- | --- |
+| none (the rev as it is) | 40 passed |
+| the hand hands no cap | 2 failed |
+| every rally of `rallyCard` hands the cap | 3 failed |
+| Drowned Toll hands the cap | 1 failed |
+| the module's top at Run taken off (a local copy of the owner's line, restored, never committed) | 1 failed |
+| the module keeps the cap after the link (a local copy, restored, never committed) | 1 failed |
+
+The last was 0 failed at first: the test asked "no cap after the link" only if it saw the link end. It now
+asks that the link is seen to end, and the rule-off is red.
+
+### 4. MEASURED on 852debab
+
+- Whole `npm test`, 7:05 to 7:15 AM MT: exit 1. 419 files: 418 passed, 1 failed. 6293 tests: 6176 passed,
+  2 failed, 93 skipped, 22 todo. plan-values --check and tsc --noEmit passed (vitest ran after them).
+- The 2 failed are tests/sim/boss/elites-t0.test.ts l.135 and l.183, the same two as on ELITES 5: the event
+  `eliteWithdrawn` holds five fields where the test names four (the `pos` of the owner's 7adb2899). Not of
+  my folder. STATED by the lead: cured by the boss agent's 664d8549, which trial t29b holds. That commit is
+  not in this tree, so I have not seen these two green.
+- `npm run build`: exit 0.
+- tests/sim/enemies in that run: 55 files, 721 tests, all passed. The elites folder alone, run again by
+  itself: 27 files, 341 passed. tests/engine-math.test.ts 14 passed; tests/no-clock.test.ts 2 passed.
+- The elites folder was 332 tests on ELITES 5; the 9 new ones make the 341.
+- `tsc --noEmit` by itself on 852debab: exit 0.
+
+### 5. PICKS
+
+None new in this rev. Lines holding the word PICK by `rg -c`: play.ts 26, cards.ts 12, reads.ts 1 (39).
+
+### 6. NOT DONE (unchanged from ELITES 5 but for the two parts above)
+
+- The way out rule (EscapeGap) of my four cards: the lead's pick of 7:02 AM MT is one function built by the
+  rider and field agent, its signature mailed to me and the owner first. I build my cards' asks on it then.
+- Trims on the DV18 views; Ashen Finality in `died`; Briar Snag and Root Glyph; Sand Ridge as a solid;
+  Chime-Staff as a `part`; `Hand.settle` if the owner adds it.
+- 'Obsidian Lance-Charge' stays in OWED_CUES of bed.ts until the sound key is mended (STATED by the data
+  agent: SOUND 8 5c31be9e, then DV20). The test goes red on the day it is mended, by design.
+- Main is not merged past b636686e: no T29 LANDED mail yet. origin/main stands at 5e88c7a7 (a planning
+  record over b636686e), which I have not merged.
+
 ## ELITES 5, the lanes and the mend of ELITES 4 (Dec 3, 2026, 7:01 AM MT), branch agent/elites, code rev e015b10f
 
 The lead's order of 6:11 AM MT (the manager's BUILD-26, point 2a) and its picks of 6:22 AM MT, built so
