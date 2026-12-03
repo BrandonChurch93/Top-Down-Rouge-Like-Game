@@ -3,6 +3,84 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29: the kind `status` (R62): a body's slowed ring, stun mark and gold dot as items of their own (written Dec 3, 9:40 AM MT)
+
+Branch `agent/scene-29`. For t33. Code head cffb1f59; this report is the commit after it. It stands on SCENE
+28's head f0608389 (received for t32, not on main yet: the mend of standIns() it reads is there), and so on
+main d2f4fe5b; main is merged again when the lead says it moved. `src/data/MANIFEST.json` not moved.
+`src/contracts/world.ts` MOVED by the one word `status` in `WorldKind` (lent, the lead's mail of 9:30 AM MT;
+R62), after `enemy`; nothing else of `src/contracts/`. Every other file is of `src/scenes/level/`,
+`tests/scenes/level/` and this report.
+
+What it holds
+- kinds.ts: `ITEM_KINDS` gains `status` between `enemy` and `health`; `STATUS_MARKS` (each look with the bit
+  of the body's flags it stands for: slowed, stunned, gold) and `STATUS_LOOKS`.
+- model.ts: right after each living body's item, one item of the kind `status` for each of the three facts
+  the body carries, in the order slowed, stunned, gold. Each has the body's id, its drawn place (x, y), its
+  radius as `size`, its facing and its flags; form `''`, t 0. An elite going off has none; a dead body has
+  none. A winding body's second item (over the rider) has none: the marks stay with the body's first item.
+- table.ts: the row `status` lays a look by the stand-in `level.enemy.flash` where no painter of src/world/
+  is named for it, and by the painter where one is (`register('status', look, ...)`). The body's row lays
+  none of the three any more. `Row.over` and `KEPT_OVER` are gone: the scene lays nothing over a painted
+  thing. `casesOf('status')` is the three looks with the form `''`.
+- standIns(): `level.enemy.flash` is tied to the land's bodies and to the three looks, and leaves when all
+  of them have painters; before, it could never leave. Its line in standins.ts and STAND-INS.md says so.
+- The ids left on land 1 are the same 8 by this change (STATED, from the cases; not run on a built page).
+
+What changed to the eye, with no painter (STATED from the code; SEEN on the still below)
+- The stand-in's slowed ring was laid under the silhouette and is now laid over it, since it is an item
+  after the body. It is a thin ring wider than the body, so the body hides none of it either way.
+- Nothing else of a stand-in's picture moved: the same shapes, places, sizes and colours.
+
+Tests (tests/scenes/level/status.test.ts, new, 8 tests)
+- the looks and their bits; the table asked for exactly the three;
+- in every window of Phase 1, at three places between two ticks: each body's marks follow it with no other
+  item between, are exactly the facts the state gives it (read from Enemy.slowMult, stunUntil, carriesGold),
+  and carry the body's id, place, radius, facing and flags; each look is seen at least once;
+- a body with no fact has none; one with all has three in order; a stun that is over has none;
+- an elite going off has none, whatever he carried;
+- each look by the stand-in: one part, the ring about the body and wider, the stun mark over its top, the
+  dot within it, faint on a body nothing can aim at; a look the scene does not know throws;
+- a painter of one look takes that look alone and reads the body's id, place, radius and flags;
+- a painted body's marks by the stand-in, a stand-in body's marks by their painter;
+- `level.enemy.flash` leaves with the last of the bodies and the three looks, and names what is open.
+Moved with the kind: model.test (the layers: `status` lies among the bodies), table.test (the body's picture
+no longer changes with the three facts; each look is a picture of its own), seam.test (nothing is kept over
+a painted body; every id can leave look by look), wind-up.test and cleared-solids.test (the marks move among
+the bodies as the bodies' own order does, so they are counted and the other kinds held to their order).
+
+CONTROLS, MEASURED (each put back, `cmp` clean)
+- a mark listed for every body whatever it carries: status.test fails (2);
+- the body's flags not written on the mark: status.test fails (1);
+- one look not asked of the table: seam.test and status.test fail (3);
+- the body's row laying a gold dot again: table.test fails (1).
+
+MEASURED on cffb1f59 (Dec 3, 9:38 to 9:39 AM MT)
+- `npx tsc --noEmit`: clean.
+- `nice -n 15 npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts`:
+  34 files, 227 passed, 0 failed, 0 skipped.
+- `nice -n 15 npx vitest run tests/world tests/scene.test.ts` with two of my files, on the tree before the
+  commit: 32 files, 457 passed, 0 failed, 4 skipped (the painters' tests that read the scene's list hold).
+- `node pipeline/parts.mjs --check`: PASS. `nice -n 15 npm run build`: exit 0.
+- The whole `npm test`: NOT RUN (not owed, the lead's mail of 6:55 AM MT).
+
+Still (out/work/scene/, git ignores it; looked at)
+- `node src/scenes/level/dev/still.mjs --windows wide`: level-wide.png (sha256 ac9765ec287b), the demo state
+  from the source, 35 bodies, 560 parts, 0 requests to another site. A crop of its middle is
+  attach/scene29-status-demo-wide-crop.png (8e0df4a166e2).
+- What I see: gold dots inside five or six red and grey bodies; thin pale blue rings about three bodies to
+  the right of the knight; small dashed yellow rings over the tops of three bodies. FAULTS: the slowed ring
+  is one thin line and is hard to find among the weapon's sweep and the white hit bodies; a dashed ring over
+  a body's top reads as a mark and does not say "stunned" by itself. Both are the stand-in's as it was.
+
+PICKS: 65 in my folders (`node tools/picks.mjs`, counted and put back), none new.
+- Not a PICK, the lead's ruling: the order of a body's marks is the order the ruling names them.
+
+NOT DONE
+- No built-page ride and no count of ids on a built page for this rev (no ride was ordered).
+- `ENTRY_MARK_LOOK` = `WARNING_ENTRY` again: waits for the marks' `entry` case on main.
+- `FORMS_OF_KIND` read from the data's table: waits for that table.
+
 ## SCENE 28: ground shapes under the bodies (R60), the stand-in list by the land in hand, the lanes' ride, on main d2f4fe5b (written Dec 3, 9:24 AM MT)
 
 Branch `agent/scene-28`. For t32. Over SCENE 27's listed head 3adc6c36 (which stays on `agent/scene-27`) and
