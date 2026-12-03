@@ -7,9 +7,9 @@
 // game-plan/BALANCE.md (health l.177, payment l.363 to l.373, pile l.399, opening bonus l.1029).
 // Every number is read in kit.ts; this file holds none.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidGap, solidsOf } from '../contract/index';
+import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidGap, solidNormal, solidsOf } from '../contract/index';
 import type { SettingName } from '../../data/index';
-import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import type { BossFight, BossModule, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { bodyIdOf, bossHealth, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, Kit } from './kit';
 
@@ -69,6 +69,13 @@ export type BossOwn = {
   tripped: boolean;
   /** True once the rider rose again in this fight: the loop it starts again tells plain (LR34; l.196). */
   rose: boolean;
+  /**
+   * The turn it keeps round a solid that stands in its walk (wayRound): 1 or -1, 0 when it keeps none; the
+   * solid's id, -1 with none; and whether it has turned to that solid's other side, the first being shut.
+   */
+  round: number;
+  roundOf: number;
+  roundTurned: boolean;
   /** The latest freeze that fell in a tell or a strike: it holds nothing (LR67). */
   unheld: Tick;
   /**
@@ -1028,6 +1035,15 @@ function startTell(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, attack
       const end = met === null ? wall : Math.min(wall, met.t * c.lengthL);
       own.toWall = end <= c.lengthL;
       own.lane = Math.min(c.lengthL, end);
+      // PICK (ENEMIES-behaviours.md l.25 "A Breaker whose charge meets a pillar is stunned as on a wall" names
+      // a charge that runs into a pillar, and no line names an Ogre that already leans on one; the lead's order
+      // of Dec 3, 2026, 1:15 AM MT): a solid that leaves the lane shorter than one tick of the run at the
+      // Charge's pace leaves no run to tell. The Ogre takes its rest in the Charge's place, as where the plain
+      // attack fails its check (l.145; restInstead), and walks round the solid in it. Told all the same, the
+      // Charge ended at once in a Wall Stun that takes the next rest's place, so an Ogre leaning on a solid
+      // with the knight behind it never walked again: MEASURED on the bed, 24,104 ticks against one solid.
+      // To undo: drop the line.
+      if (met !== null && own.lane < c.paceLs / ctx.data.stepHz) return restInstead(state, ctx, fight);
       strikeS = own.lane / c.paceLs;
       const lane: Shape & { kind: 'capsule' } = { kind: 'capsule', x0: f.x, y0: f.y, x1: f.x + cos(own.aim) * own.lane, y1: f.y + sin(own.aim) * own.lane, r: boss.hurtRadius };
       // The way-out check on the plain attack itself (l.145): no place clear of the lane in reach, and the Ogre rests.
@@ -1189,9 +1205,12 @@ function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
   return true;
 }
 
-/** Walk straight at the rider (Walk), held inside the ring. */
+/**
+ * Walk at the rider (Walk), held inside the ring; round a solid that stands in the way (wayRound).
+ */
 function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const kit = kitFor(state, ctx);
+  const own = bossOwn(fight);
   const rider = state.rider.pos;
   const away = dist(rider, boss.pos);
   // It stops when its body meets the rider's.
@@ -1203,16 +1222,94 @@ function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   // A solid prop stops its body as it stops every ground body's (BALANCE-feel.md l.326; LR71): the step is
   // slid past the solid it would enter, by the contract's one helper.
   const solids = solidsOf(state);
-  const to = moveRound(solids, from.x, from.y, boss.radius, ((rider.x - from.x) / away) * stride, ((rider.y - from.y) / away) * stride);
+  const ux = (rider.x - from.x) / away;
+  const uy = (rider.y - from.y) / away;
+  const way = wayRound(solids, kit, own, boss, ux, uy, room);
+  const to = moveRound(solids, from.x, from.y, boss.radius, way.x * stride, way.y * stride);
   boss.pos.x = to.x;
   boss.pos.y = to.y;
   holdInRing(fight, boss);
+  const walled = boss.pos.x !== to.x || boss.pos.y !== to.y;
   // In the corner of a solid and the ring's wall the wall may put it back into the solid: it then stands
   // where it stood at the tick's start, as the knight does there.
   if (!placeFree(solids, boss.pos.x, boss.pos.y, boss.radius, -EDGE)) {
     boss.pos.x = from.x;
     boss.pos.y = from.y;
   }
+  // The ring's wall held it on a step round a solid: that side of the solid is shut. It turns to the solid's
+  // other side, once for that solid (wayRound's PICK).
+  if (walled && own.round !== 0 && !own.roundTurned) {
+    own.round = -own.round;
+    own.roundTurned = true;
+  }
+}
+
+/**
+ * The way a boss or a giant takes on a tick of its walk (BALANCE-feel.md l.331: "lightweight local avoidance
+ * (tangent slide plus two forward feeler rays at 1.2 L ahead, steering toward the clearer side)";
+ * ENEMIES-behaviours.md l.25: a ground body "walks straight if clear, and otherwise keeps the nearer free
+ * side of a solid object until the goal opens. If both sides are equally clear, keep the side picked on
+ * arrival"; BALANCE-feel.md l.326: solids stop "the knight, ground enemies and bosses"). (ux, uy) is the
+ * straight way at the rider, `room` how far it walks before its body meets his. The answer is a unit vector:
+ * the straight way where nothing is felt, else the way along the edge of the solid felt first, on its nearer
+ * free side. The slide itself is moveRound's, where the step is taken.
+ * It is this module's own, built as the enemies' module builds a ground body's (the same lines of the plan):
+ * a module of the rules reads no other module's folder.
+ * PICK (l.331 gives the feelers' length and their count and no more; the lead's order of Dec 3, 2026, 1:15 AM
+ * MT, on a boss held by a solid): the feelers leave the body's two sides, at its radius from its centre, and
+ * run level with the straight way, no longer than the walk left; and the body itself is felt for over the
+ * same length, since a Small prop is narrower than a boss's body and can stand between its two feelers. The
+ * nearer free side of the solid is the side of the straight way its middle does not lie on; with its middle
+ * on the way itself, the side the boss entered by (own.side, "the side picked on arrival"). The side is kept
+ * as the turn round that solid until the goal opens: until the body, swept straight to where it would stop
+ * by the rider, no longer meets that solid. Where the ring's wall shuts the kept side the boss turns to the
+ * other side, once for that solid (walk). To undo: answer (ux, uy).
+ */
+function wayRound(solids: readonly Solid[], kit: Kit, own: BossOwn, boss: Enemy, ux: number, uy: number, room: number): Vec {
+  if (solids.length === 0) return { x: ux, y: uy };
+  const stop = { x: boss.pos.x + ux * room, y: boss.pos.y + uy * room };
+  if (own.round !== 0) {
+    const kept = solids.find((s) => s.id === own.roundOf);
+    if (kept !== undefined) {
+      const n = solidNormal(kept.shape, boss.pos.x, boss.pos.y);
+      // The goal is open when the body, swept straight to where it would stop by the rider, no longer meets
+      // the solid: a stop that lies in the solid is not open either.
+      const shut = solidGap(kept.shape, stop.x, stop.y, boss.radius) < 0 || firstHit([kept], boss.pos.x, boss.pos.y, stop.x, stop.y, boss.radius - EDGE) !== null;
+      if (shut) return { x: (0 - n.y) * own.round, y: n.x * own.round };
+    }
+    own.round = 0;
+    own.roundOf = -1;
+    own.roundTurned = false;
+  }
+  const ahead = Math.min(kit.feelerAheadL, room);
+  let near: SolidHit | null = firstHit(solids, boss.pos.x, boss.pos.y, boss.pos.x + ux * ahead, boss.pos.y + uy * ahead, boss.radius - EDGE);
+  // The side +1 of the straight way is (-uy, ux); the rays stand from the body's one side to the other.
+  for (let i = 0; i < kit.feelerRays; i++) {
+    const off = kit.feelerRays > 1 ? boss.radius * ((2 * i) / (kit.feelerRays - 1) - 1) : 0;
+    const x0 = boss.pos.x - uy * off;
+    const y0 = boss.pos.y + ux * off;
+    const hit = firstHit(solids, x0, y0, x0 + ux * ahead, y0 + uy * ahead);
+    if (hit !== null && (near === null || hit.t < near.t)) near = hit;
+  }
+  if (near === null) {
+    own.roundOf = -1;
+    own.roundTurned = false;
+    return { x: ux, y: uy };
+  }
+  const met = near.solid;
+  if (own.roundOf !== met.id) {
+    own.roundOf = met.id;
+    own.roundTurned = false;
+  }
+  // Which side of the straight way the solid's middle lies on: over 0 the side +1.
+  const mid = (met.shape.y - boss.pos.y) * ux - (met.shape.x - boss.pos.x) * uy;
+  const side = mid < 0 ? 1 : mid > 0 ? -1 : own.side;
+  // Along the solid's edge: square to the way out of it, toward that side; where that is square to the
+  // side too, forward. Kept as the turn round the solid, which the rider's moving does not change.
+  const out = solidNormal(met.shape, boss.pos.x, boss.pos.y);
+  const lateral = (out.x * ux + out.y * uy) * side;
+  own.round = lateral > 0 || (lateral === 0 && out.x * uy - out.y * ux >= 0) ? 1 : -1;
+  return { x: (0 - out.y) * own.round, y: out.x * own.round };
 }
 
 // The ring wall and the rider (ENEMIES-bosses.md l.84): the rider module holds him, in its step 5, while the
@@ -1523,6 +1620,9 @@ export const boss: BossModule = {
       turns: [],
       tripped: false,
       rose: false,
+      round: 0,
+      roundOf: -1,
+      roundTurned: false,
       unheld: 0,
       // It appears where the ring would lock now: there is nothing yet to glide from.
       ringShown: { x: spot.x, y: spot.y },
