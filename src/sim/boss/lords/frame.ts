@@ -498,7 +498,13 @@ function clearField(state: State, ctx: Ctx, lordId: number): void {
   }
   ctx.modules.director.withdrawElites(state, ctx);
   // "Clear existing hostile shots and damaging ground" (l.26).
-  for (const h of state.hazards) if (h.phase !== 'spent') h.phase = 'spent';
+  // PICK (l.26 names shots and damaging ground; ENEMIES-bosses.md l.72 "Enemy shots and harmful ground marks
+  // still on screen vanish"): a hazard that stands as a wall (contract 3B, Hazard.effect 'solid': a Sand
+  // Ridge) is neither, and its barrier is its maker's to lower: spent here, the hazard left the list in the
+  // clean-up of this tick and its crest stood on to its `until` with no hazard (MEASURED, Sand Ridges 4).
+  // It is left to its maker, which drops it on the tick the ring locks (ENEMIES-behaviours.md l.517, "Drop
+  // pending or live land effects on an arena boundary"), as in a middle boss's warning.
+  for (const h of state.hazards) if (h.phase !== 'spent' && h.effect !== 'solid') h.phase = 'spent';
   ctx.emit({ type: 'fieldCleared', left, removed });
 }
 
