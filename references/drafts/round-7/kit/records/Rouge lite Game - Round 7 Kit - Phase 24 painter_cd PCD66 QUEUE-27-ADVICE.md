@@ -1,0 +1,72 @@
+# QUEUE-27-ADVICE | PCD66 Job 2
+
+Draft decisions for root, not orders or new bins. In the exact order of `r6/marks/out/pcd63/QUEUE-27.md`. Parentheticals name its row line and the corresponding public source. A count is not an approval.
+
+## Proof first
+
+The suggested answer is QUALIFY where the row uses that word; elsewhere the affirmative words authorize only that row’s preflight, not a target read. Use the single off-target exercise below for the two questions it actually tests. Do not treat it as qualification for a different definition or a fresh no-record screen.
+
+- **4 | AT1-1_m3_t1 | QUALIFY:** 3b body and 4o carryover need separate off-strip proof; a2 and 5b are independent. Off-target exercise only; keep strip-wide exposure hold until cleared. (Q27:11; PF:5–24.)
+- **5 | AT1-1_m4_t1 | QUALIFY:** Both questions need proof and their decision areas overlap; put different proved readers on the two target questions or lock 3b before 4o only if root permits shared exposure. KBB’s linked m9 record is a separate hold; exact viewing remains unknown. No 5j or a2 inference. (Q27:13; PF:25–44.)
+- **7 | AT93-1_m6_t2 | QUALIFY:** Separate 3b and 4o proof without exposing target cards; keep 5b independent and preserve the 1671-pixel parent width, not witness width, when eventually binding target crops. (Q27:15; PF:45–64; P52:21.)
+- **9 | AT2-5_m1_t1 | QUALIFY:** Exercise only, no reread of the scoped 4o pass. KBB’s earlier exact check bars this row regardless of off-target performance; any future target role still needs an independent assignment. (Q27:17; PF:65–84; P52:31.)
+- **16 | AT3-1_m1_t1 | PROVE BOTH:** Root freezes shield-outline and held-toe as two definitions, each with its own exact positive, negative, and source binding; the earlier HBA replay does not qualify either, and a2 remains not judged. No target dispatch on the general exercise. (Q27:19; PF:85–104.)
+- **19 | AT3-1_m4_t1 | PROVE CHANGED METHOD:** Preflight only: bind the exact _h4 bare comparison and an approach different from the two earlier tries; show a known ink-edge must-find and matched clean edge must-pass before it judges. Preserve the two-ink-pixel mask fault and shield/boot holds meanwhile. No hand is cleared to start this exact read. (Q27:21; PF:105–124.)
+- **36 | AT21-3_m1_t1 | BIND AND PROVE SCOPE(S):** Root reconciles the _d3 identity first; equal counts with unequal hashes do not bind. Then prove held stripe, m2-fed strips and blind floor separately. EF receives none of the technical material and remains only a candidate for a separately cleared blind floor packet. (Q27:23; PF:125–144.)
+- **45 | AT23-6_m3_t1 | AUTHORIZE BOUNDED PROOF:** Freeze separate discrimination tests for the dark sliver and (721,315) cannot-tell; only a qualifying different reader could run the proved scope. No third same-method mend, no a2 promotion; retain the _d2/_d3 mask faults. (Q27:25; PF:145–164.)
+
+Row 36 carries both digest claims; neither is selected here. The maker lists body `9d725216f333022a666f3f6987be22a6966cf0e3e77c94732944a9c6443d9221` and footprint `3b9f53d5685d79045a468c897d213da2b3058bf63f1307b4212650317c839eb5`; root lists body `cd9c76678c08f1e2c2548fc1451b22337caabae69d68f05818a9baa73f3d6776` and footprint `b14459bf3bac1f99b8405d88d1931f619ca2622812ff05100b7f943f69e3d039`. The two records disagree on bytes despite agreeing on counts (`r6/marks/out/pcd56/PHASE24-PATH-8.tsv:36`, citing maker hand-in :13–16 and root check :3–6).
+
+## Recovery
+
+- **21 | AT3-1_m6_t1 | TARGET OR RECEIPT ONLY:** The replacement and D002 target are recorded, not the exact qualified gear/sole disposition. No reissue; keep PAINT-1 held if the join is unproved. (Q27:29; RC:81–109.)
+- **43 | AT23-5_m3_t1 | TARGET OR RECEIPT ONLY:** The S12 D006 route is recorded, not a joined old-mark/cyan-halo outcome; neither D002/lamp nor N7 transfers. (Q27:31; RC:272–302.)
+- **46 | AT23-6_m4_t1 | TARGET OR RECEIPT ONLY:** The D001 mirror-lip target is recorded without its qualified exact return bound here. Keep the red line separate and do not paint. (Q27:33; RC:303–332.)
+- **29 | AT4-1_m1_t1 | TARGET OR RECEIPT ONLY:** S13 replacement/receipt and public selectors are reported; neither applicable GM002 nor RM001 disposition is joined. Do not borrow the W1 fault. (Q27:35; RC:136–163.)
+- **30 | AT4-1_m2_t1 | UNBOUND:** The public S13 selector has no m2 while the path and state route m2 to S13; neither proves exact sent membership here. Keep both statements and leave W1 alone. (Q27:37; RC:164–191.)
+- **31 | AT4-1_m3_t1 | TARGET OR RECEIPT ONLY:** S13 RM001 target and custody do not prove the qualified scoped return; keep the W1 floor fault and C1 loaded-head glint separate. (Q27:39; RC:192–220.)
+- **8 | AT1-3_m1_t1 | TARGET OR RECEIPT ONLY:** The N10 dispatch and target are recorded but the qualified claw/rim bin is not joined. No reissue and no mask change. (Q27:41; RC:55–80.)
+- **47 | AT1-3_m2_t1 | TARGET OR RECEIPT ONLY:** The N10 dispatch and target are recorded but the hook-tip disposition is not joined. Leave the 7552 amber cue pixels separate. (Q27:43; RC:333–358.)
+- **3 | AT1-1_m2_t1 | NO USABLE PAIR:** No cleared exact paired return for the 12-pixel carry from _d3 to checked _d4; preserve the geometry-only pass. Root can bind an opaque selection, not issue it without two proved independent readers. (Q27:45; RC:7–30.)
+- **6 | AT1-1_m5_t1 | NO USABLE PAIR:** The 169-pixel _d3 region has no cleared exact paired return; overall not judged. Root must bind and clear two readers before any dispatch. (Q27:47; RC:31–54.)
+- **27 | AT97-1_m5_c_t1 | HOLD:** The seven-pixel claw packet has no proved appointment; hold the exact scope without a draw or replacement, and keep EF excluded. (Q27:49; RC:110–135.)
+- **35 | AT21-1_m1_t1 | UNBOUND:** Exact native tangent selector, class and source pair are not bound; no replay and no transfer from B8 or the lane tip. (Q27:51; RC:221–246.)
+- **40 | AT22-4_m2_t1 | HOLD:** No proved bin binds either the x1110 edge or the 623 off-core removals. Keep the two cured cores distinctly passed; no 4o extrapolation. (Q27:53; RC:247–271.)
+
+## Root decision
+
+- **10 | AT2-5_m2_t1 | RETAIN:** Keep the scoped 4o pass and 3b/5b not judged; no independent exact check is cleared and retrospective M4 cannot judge. (Q27:57; RD:9–38.)
+- **13 | AT2-5_m5_t1 | RETAIN:** Keep the scoped 4o pass and 3b/5b not judged; the local lobe and diagnostic M4 do not settle 5b. (Q27:59; RD:39–72.)
+- **14 | AT2-5_m6_t1 | RETAIN:** Keep 3b/a1/4o/5b not judged; a zero on the own-mark test is not a clean negative, and separate proof and independence are missing. (Q27:61; RD:73–100.)
+- **17 | AT3-1_m2_t1 | RETAIN:** Keep the scoped 5b pass only; the pale spot remains a2 not judged pending its own test on registered floor. (Q27:63; RD:101–128.)
+- **18 | AT3-1_m3_t1 | RETAIN:** Preserve 5b not judged, the eye note and the separate a2 tangent; neither a third same-method attempt nor a qualitative eye substitutes for proved changed seam testing. (Q27:65; RD:129–166.)
+- **20 | AT3-1_m5_t1 | RETAIN:** Held exact window remains overall not judged; 4o passes only outside that hold. No new read without exact _h2/parent/body/witness and distinct material controls. (Q27:67; RD:167–209.)
+
+## Orders and what can start
+
+- **Root can start now:** The exact-presentation preflight, candidate-source and recipient-exposure checks below, plus root-only recovery joins as listed. The only reader work proposed for today is the two independent runs of the same off-target exercise for knight_builder_a and knight_builder_b, after the freeze. There is no target payload ready on this evidence, no helper recovery order, and no new convenience assignment just because a hand is idle.
+- **STATED availability (PCD66 order):** look_developer_a released from 37-out at pick 489; also idle look_developer_b, knight_builder_a, knight_builder_b, horse_builder_a (room-limited), horse_builder_b, painter_ef (blind looks only). painter_ab is on PAB87. Idle does not establish no exposure. An independent verifier, if root appoints one, may start only after an off-strip exposure clearance and must not be a candidate on this exercise. Root can do the prescribed byte/geometry check without any helper order.
+- **UNKNOWN:** No later qualification freeze, applicable prior scoped qualification, or clean exposure confirmation was established in the allowed sources. Keep KBB off row 9, hold row 5’s related witness issue, and check strip-wide AT1-1 exposure separately including AT93-1’s mapping. Do not show painter_ef any technical or already-read target packet.
+
+## Root’s release checklist for the single off-target exercise
+
+Use the neutral reader copy `OFF-TARGET-READER-ORDER.txt` as written, separately to knight_builder_a and knight_builder_b. Send just the body and the verified neutral files in the proper blocks. This checklist, the provenance, the controls’ roles and the pass line stay with root; no other reader receives them.
+
+1. **Source strips, receptor screen.** Exclude AT1-1, AT93-1 and AT2-5 entirely; no previously disputed box, examined bare case, generated take, proof/target card or vial (PCD54 sent:13). The changed 3b candidate M63 is from AT61-1 m3, registered to m4 (STATED PCD54 hand-in:2). For the three retained PCD53 drafts, their off-strip status is STATED by the maker; exact strip names and native selectors are UNKNOWN here. Root binds them from its filed PCD53 source register, and the M63 source/selector from the superseding PCD54 register, keeping the details private. Require both written self-disclosure and root’s source/strip/card exposure check per recipient before giving any affected block; if uncleared, hold that block. Do not use any card previously shown to that recipient.
+2. **Verify the same presentation before issue.** For each draft bind actual parent and registered floor/witness, native grid, exact half-open decision selector, protected/changed/allowed supports, control role, final neutral image digest and display mapping, at 100% native context and 200% nearest-neighbor. Same paired context/crop, equal margin, separate locator without lines on decision pixels; no differing labels, overlay, count, colour hint or presentation shortcut. Root independently checks exact card bytes and native composition, and requires an independent final-size read of whether each appears as intended with no giveaway. Reject if a notch, leftover red margin, transfer edge, or mismatched context is the easier tell, or if other opaque gear changed. In particular PCD54’s M63 colour test is maker-STATED, not an independent exact-presentation pass. F28 was rejected; it is not an alternate or a fifth card. If an independent verifier is used, do not give that hand the candidate exercise later on these cards.
+3. **Choose and freeze the two pairs.** 3b positive: a real opaque body/gear sliver replaced by the same adjacent registered floor that clears the mark, not a shadow or transparent fringe. 3b clean negative: comparable mark clearing, opaque gear intact, clean floor/context. 4o positive: a genuine old-mark trace visibly surviving on supported floor just outside the original footprint, not cue, smoke, cast shadow or floor texture. 4o clean negative: matching supported floor with no old-mark trace; retain any harmless material so it cannot be used as a presentation shortcut. Use the original private role map plus only the verified replacement; bind the anonymous order and membership of each block, exact private permissible locate region and native-to-crop transform before either return. If the independent verifier cannot confirm both members of a pair at the final decision size, freeze nothing for that pair.
+4. **Private pass line, frozen before results.** Per reader and per question independently: the must-find must be “Yes” with an unambiguous point in the frozen private positive region; the clean negative must be “No.” Missing point, point outside, false positive, “Cannot tell,” or invalid display/return is not a qualification. No pooling, averaging, or compensation between readers or questions. Require clean exposure, matching issued/returned identity and both controls for that scope. Root locks 3b before 4o per reader; never share either reader’s responses with the other. Retain the private result and hand-in digests, but give no score, missed-control indication, answer locations, or control identity to either hand.
+5. **Root binds before any later target order.** Exact input and card manifests, control freeze and clock, private acceptance line, independent verifier evidence, separate signed/hashed returns, scope disposition, updated target exposure and no-record status, and, for row 5, its overlap policy. A 3b/4o qualification neither opens the other four preflights nor moves any target bin. No root approval of a look is implied.
+
+### Frozen candidate attachments (root’s routing only)
+
+Measured the four existing neutral PNG files by bytes and SHA-256; no image was copied or generated. Their proposed form and current verification limits are from PCD53/54, not a new verification of their rendered controls. Root gives only the two privately routed files for each block as unlocked; it does not send this table, source register, control map, rejected card, or earlier form. The reader order provides a new inline hand-in format, so no old form is needed.
+
+| File | Bytes | SHA-256 |
+|---|---:|---|
+| r6/marks/out/pcd53/qual/H35.png | 69232 | 691bf0788db0a1f58bcedccf3a6b5530a9433874752fb4c9fe0c335026fea1cb |
+| r6/marks/out/pcd53/qual/K16.png | 61859 | fd927a29d576bdd466e369790cbe8748ef60e8fa70f9decc56dcdcecff48dc10 |
+| r6/marks/out/pcd53/qual/R72.png | 59838 | 9f0cbfbf421be775e78233d69295546df130ad8c784ccb260fd0f13ae1a2bad2 |
+| r6/marks/out/pcd54/qual/M63.png | 64654 | 9291ac985e9457ea1a59855f84e5a90444e962de3b8df8856e9a3464780baa34 |
+
+Q27 = `r6/marks/out/pcd63/QUEUE-27.md`; PF/RC/RD = `r6/marks/out/pcd59/{PROOF-FIRST,RECOVERY-SHEETS,ROOT-DECISIONS}.md`; P52 = `r6/marks/out/pcd52/PACKET-PLAN.md`. Picks 419, 425 and 489 = `r6/kit/ROOT-PICKS-376-ON.md:77,86,160`. Draft state and replacement: `r6/kit/redraw/inbox/x_mail_dec2/MAIL-0719AM-painter_cd-PCD53-job2-handin.txt:2` and `r6/kit/redraw/inbox/x_mail_dec2/MAIL-0754AM-painter_cd-PCD54-job2-handin.txt:2`; root rejection/rebuild rules `r6/marks/briefs/dec01_p24/PCD54_sent.txt:5,12–16`. Private source registers, prior forms, control maps and outcomes were not opened.

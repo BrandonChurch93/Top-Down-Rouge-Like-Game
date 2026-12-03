@@ -1,0 +1,38 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Wednesday, December 02, 2026, 4:54 PM MST" (the reminder that came with it); saved by root, clock read 4:55:10 PM MT, Wed Dec 2 2026]
+PAB86 JOB 2 hand-in (DISK-PLAN-9), 4:54:23 PM MT. Folder: r6/marks/out/pab86/. All of pab86 (both jobs) is 836,814 B; JOB 2's part is 218,286 B. Nothing was removed, moved, linked or packed on the disk; packing was done in memory only to count. game/ was not entered. No Git. Nothing written outside pab86/.
+
+Free bytes: at start (4:41:42) / 1,363,312,640 and /dev/shm 159,801,344; at end / 1,361,870,848 and /dev/shm 159,801,344.
+
+Files (bytes, SHA-256):
+- DISK-PLAN-9.md 12,514, 2e119a630367e1ed19faafaf88bd6272fcd8465f8a9315e1170a796a793ca1d9
+- DISK-PLAN-9.tsv 142,198, ab0051c5a23bde7e94f035160b98a18583cc6b8ef3a962c3bd73c38320aa2075
+- XZ-OFFER-9.txt 7,401, 2c71a8616abd122eb4117f5f66650dd1b9bf8d29823497fb984e6b4aa557e47e (list for xz_cold10.py)
+- ATT-TWIN-PLAN-9.tsv 32,651, ec659702638698259f53218083aa7a00c7cdc933856c082ab1886520bc1ad9db (PLAN for att_twin_link1.py)
+- SHA256SUMS 947, f26c2b68ced23e550e083bd6f41b277c15ee558cc2f2b972dd162a51827ba24b (also covers the runners survey86, status86, full86, mk9, mkmd9 and .full86.json)
+
+Result (MEASURED): the offered steps do not reach 1,500,000,000 B.
+- Free now: 1,356,980,224.
+- Step 1, att_twin_link1.py: 195 twins, +13,942,784.
+- Step 2, xz_cold10.py: 106 files, +114,622,464.
+- Landing R27B: about -4,386,816 (my estimate: loose blobs at zlib level 1; the real cost is UNKNOWN).
+- That ends near 1,481,158,656, which is 18,841,344 B short.
+- Four held files would close the gap with about 930,048 B to spare: rr6-deploy/data6.js 8,691,712, rr5-deploy/data5.js 2,961,408, rr-deploy/data5.js 2,953,216 and r6/state/landed.json 5,165,056. They are held because a tool or page names them, or they sit in your state folder. Your call.
+- DISK-PLAN-8 C, B and E (about 21.4 MB of removals) would also close it, but they are removals, not a job for these two tools.
+
+Commands (run from /home/user/workspace, DRYRUN=1 first):
+- PLAN=r6/marks/out/pab86/ATT-TWIN-PLAN-9.tsv DRYRUN=1 python3 -B r6/tools/att_twin_link1.py
+- xargs -d '\n' -a r6/marks/out/pab86/XZ-OFFER-9.txt env DRYRUN=1 python3 -B r6/tools/xz_cold10.py
+- The per-file commands are in the tsv.
+
+DISK-PLAN-8 status: nothing carried out. All lines are still open: A 244, C 32, B 21, E 2, D 1. No ATT-TWIN-LINK or COLD-TEXT-XZ manifest is later than 10:34 AM. 55 of the 195 att rows are DISK-PLAN-8 A rows. The tsv and md also list the twenty largest files and ten largest folders under r6/ that no plan of mine covers.
+
+Doubts:
+1. Offered xz files are named outside my folders only in records, or nowhere (rg by name, game/ not entered). But old stage plans (STAGE-PLAN-2*.md, 3A) name many kit inbox tars as sources, so re-running such a plan would fail until the tar is unpacked again.
+2. xz_cold10.py writes each .xz before it removes the original. The largest packed file is 25,969,764 B, so that much must be free first.
+3. 71 DISK-PLAN-8 A rows fail no test I made yet are not in my twin list. Why is UNKNOWN; most likely another copy took the same attachment first.
+4. To stay under 900,000 B I removed my own scratch data after use: .s86.json (4.5 MB), .readers86.txt, .names86.txt, .status86.json and .mk9.json. survey86.py, status86.py and the rg line in mk9's header comment make them again. I also removed my first-written DISK-PLAN-9 md, tsv and the two lists before hand-in (too large; not handed in) and wrote them again with a slimmer tsv.
+5. One line in DISK-PLAN-9.md says "STATED by root: free on / falls while the painters work". The figures on that line are MEASURED by me. The label is wrong; I did not rewrite the file.
+6. JOB 1's land_r27b/ (618,528 B) is counted in the 836,814 total.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

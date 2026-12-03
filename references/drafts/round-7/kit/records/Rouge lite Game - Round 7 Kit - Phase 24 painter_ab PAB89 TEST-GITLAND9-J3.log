@@ -1,0 +1,32 @@
+start 05:51:23 PM MT, Wed Dec 02 2026; git 2.53.0; free / and /dev/shm: 1341140992  149729280 
+RESULT scale setup: index entries 22188; blobs held 0; status lines 1; origin delta   31186 A      47 D     376 M ; /dev/shm free 144035840
+incoming: 1 commit(s), 31609 path(s): A 31186, D 47, M 376
+to write: 101 file(s), 0 B held in the store, 101 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 31461 file(s), 0 B held, 31461 not held; skipped working files to remove: 335 (0 B)
+to delete: 47 path(s), 47 working file(s) (0 B); floor 60000000 B, free on / 1341784064 B
+written 101 file(s) 2889 B; skipped 31461 (skip-worktree); skipped working files removed 335 (0 B); deleted paths 47
+fast-forwarded be0abcc -> c8a0945 (origin/main); blobs fetched one by one: 101; index differs from HEAD outside root's folders on 0 path(s)
+NOTE: origin moved. Run mkspec6.py and assign6.py if references/ROUND6-ENTRIES.json changed.
+committed 00b8ede Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> Land: scale
+changes:       1 A 
+landcheck1: base c8a0945a94c5 commit 00b8ede1cca1 allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+landcheck1: PASS
+pushed: 00b8ede; behind 0 ahead 0; free 140283904 B
+https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/00b8ede
+SCALE exit 0 wall 17.3 s peak RSS of the largest child 59788 KiB
+RESULT scale run: SCALE exit 0 wall 17.3 s peak RSS of the largest child 59788 KiB; git processes started through PATH 237; written 101 file(s) 2889 B; skipped 31461 (skip-worktree); skipped working files removed 335 (0 B); deleted paths 47
+RESULT scale after: origin main = HEAD yes; skip-worktree entries 31461; status lines 0; blobs held 102; landcheck of the push: landcheck1: PASS; /dev/shm free 140283904; repo bytes 8784098
+RESULT modes incoming exec bit: gitland9 exit 0; plain/run.sh mode 755; index 100755
+RESULT modes incoming symlink: gitland9 exit 5; 'STOP: 1 incoming paths are links or submodules, e.g. plain/link'; HEAD moved no
+RESULT modes root's own: gitland9 exit 0; origin holds 100644 references/drafts/round-7/kit/records/r1.txt;120000 references/drafts/round-7/kit/records/tool.lnk;100755 references/drafts/round-7/kit/records/tool.sh;; landcheck landcheck1: PASS
+RESULT dry: DRYRUN=1 exit 0, DRYRUN=1 ONLY= exit 0, gitff8 --dry exit 0; working tree same yes; index same yes; HEAD same yes; blobs 0 -> 0; origin same yes
+RESULT dry DRYRUN=1 says: DRYRUN: would git add -A references/drafts/round-7/kit references/kit/parts;DRYRUN: counts:       2 ?? ;
+RESULT dry DRYRUN=1 ONLY= says: DRYRUN: would git add -A references/drafts/round-7/kit;DRYRUN: counts:       1 ?? ;
+RESULT dry gitff8 --dry vs real: count lines equal yes; real exit 0; written 4 file(s) 25 B; skipped 4 (skip-worktree); skipped working files removed 2 (14 B); deleted paths 2
+RESULT ONLY= real: exit 0; landed A references/drafts/round-7/kit/records/mine1.txt;; part1.txt left untracked ?? references/kit/parts/part1.txt;
+RESULT full gitland9: FLOOR_B above /dev/shm free: exit 3 'STOP: disk has 137355264 B free, floor 138355264 B'; tree same yes; index same yes; HEAD same yes
+RESULT full gitff8: FLOOR_B above / free: exit 1 'STOP (working tree partly written: 0 file(s), 0 B; index and HEAD untouched; a rerun finishes): free on / 1339830272 B less 5 B is under the'; tree same yes; index same yes; HEAD same yes
+RESULT stage8 DRYRUN=1: exit 0; game files after 0; folders it would create: game/references/drafts/round-7, game/references/drafts/round-7/kit, game/references/drafts/round-7/kit/raw, game/references/drafts/round-7/kit/records, game/references/drafts/round-7/kit/readings, game/references/drafts/round-7/kit/proofs;target names unique: yes  checks failed: 0  free disk 1277 MiB (floor 1200);
+RESULT stage8 real: exit 0; one links 2 same inode yes; two links 2 same inode yes;  made 2 hard links, created 6 folders; ran no git command.
+end 05:53:31 PM MT; free / and /dev/shm: 1339731968  137310208 
