@@ -1,5 +1,35 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SAVES 9 on main 34a176cf (T31, holds 2b954df4): handed in for t33, Dec 3, 2026
+
+Written Dec 3, 2026, 11:11 AM MT, on the lead's mail of 11:02 AM MT ("YOURS for t33: addendum 012's rules 5
+and 6, on main 2b954df4"). That word is later than the one of 9:45 AM MT, so the rev is pushed now and does
+not wait for DV22; no data rev is in it. The code is 69938576, unchanged; the merge of main is 914a7278 (no
+conflict, trailer on the merge; no file of src/app/save/ or tests/app/save/ moved by it). The whole account
+of the rev is the section below.
+
+MEASURED on 914a7278 (runs niced, one at a time):
+
+- `npx tsc --noEmit` 0. `npx vitest run tests/sim/boss/ tests/core/ tests/capture/ tests/app/ tests/tools/
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 175 files, 3038 passed, 11 skipped, 11 todo, 0 failed.
+  `npm run build` 0.
+- `node tests/app/save/page-check.mjs` 23 lines ALL PASS; `hidden-page-check.mjs` 11 lines ALL PASS;
+  `node tests/core/context-page-check.mjs` 15 lines ALL PASS.
+- The test that goes red without the rule: tests/app/save/tabs.test.ts l.414, "addendum 012, rule 6, beside
+  J20: an old tab that holds the claim and never replies". Four changes of src/app/save/saves.ts, each put
+  back, each red in it: the Take over hands the claim no time (l.712); a page whose claim was taken does
+  nothing (l.491); the asking is answered before the browser has answered (l.459); the store is read again
+  in the task that tells of the taking (l.495).
+- Over DV22 (0012a75e merged into a scratch tree that is never pushed): tsc 0; `npx vitest run tests/app/
+  tests/no-clock.test.ts tests/engine-math.test.ts` 26 files, 374 passed, with "src/data holds
+  take_over_reply_s"; build 0; page-check 23 lines ALL PASS.
+
+STATED: on main 34a176cf src/data/settings.json holds no `take_over_reply_s` (MEASURED: 0 lines), so in
+the app a Take over waits there as before the addendum; the tests lay the addendum's own time. The rule is
+live in the app from the main that holds DV22, with no change of a file of mine.
+
+NOT RUN: the whole `npm test`; mathcheck, hostcheck and seams on this tree.
+
 ## SAVES 9: addendum 012, rules 5 and 6 (a Take over from an old tab that never replies), Dec 3, 2026
 
 Written Dec 3, 2026, 10:11 AM MT, on the lead's mails of 9:30 and 9:45 AM MT. The code is commit 69938576,
