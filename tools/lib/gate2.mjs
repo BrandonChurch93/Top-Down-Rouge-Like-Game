@@ -38,7 +38,8 @@ export function testsOf(report, root = '') {
  * PICK (kit/07-QUALITY-BAR.md l.39 to l.45, rows M7 to M13, whose command is `npm test` and whose evidence is
  * "the tests by name"; the kit names no way to tell a measure's tests from the rest): a test is a measure's
  * when one of its titles, its own or a describe above it, begins with the measure's id and a colon ("M7: ...").
- * @param {{ titles: string[] }[]} tests @param {string} id
+ * @template {{ titles: string[] }} T
+ * @param {T[]} tests @param {string} id @returns {T[]}
  */
 export function testsOfMeasure(tests, id) {
   return tests.filter((t) => t.titles.some((title) => title.startsWith(`${id}:`)));
@@ -168,8 +169,12 @@ export const CAP_KINDS = ['ordinary', 'event'];
 /** The setting that holds a cap, by its name in the plan (kit/07-QUALITY-BAR.md l.38; src/sim/contract/data.ts, capRow). */
 export const capSetting = (row, kind) => (kind === 'event' ? `cap_event_${row}` : `cap_${row}`);
 
-/** The caps of the data, a row and a kind, read by name from src/data/settings.json. Null where the setting holds no number. */
+/**
+ * The caps of the data, a row and a kind, read by name from src/data/settings.json. Null where the setting holds no number.
+ * @param {any} settings @param {string[]} [rows] @param {string[]} [kinds] @returns {Record<string, Record<string, number | null>>}
+ */
 export function capsOfData(settings, rows = CAP_ROWS, kinds = CAP_KINDS) {
+  /** @type {Record<string, Record<string, number | null>>} */
   const out = {};
   for (const row of rows) {
     out[row] = {};
@@ -441,12 +446,13 @@ function endOf(end) {
 /**
  * The lands of src/data/levels.json by their code, and every level by its id, in the data's order. A level's
  * id is its land's code, a full stop and its number in the land ("LA1.1": src/sim/contract/data.ts, levelId).
+ * @param {any} levels @returns {{ lands: string[], levels: string[] }}
  */
 export function levelsOfData(levels) {
   const lands = Array.isArray(levels?.lands) ? levels.lands : [];
   return {
-    lands: lands.map((l) => String(l.code)),
-    levels: lands.flatMap((l) => (Array.isArray(l.levels) ? l.levels : []).map((v) => `${l.code}.${v.level}`)),
+    lands: lands.map((/** @type {any} */ l) => String(l.code)),
+    levels: lands.flatMap((/** @type {any} */ l) => (Array.isArray(l.levels) ? l.levels : []).map((/** @type {any} */ v) => `${l.code}.${v.level}`)),
   };
 }
 
