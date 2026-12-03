@@ -2,6 +2,77 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## DV25 (a word's default line height; the child of a roster body; W076 on the volley), written Dec 3, 2026, 1:22 PM MT
+
+Three asks in one move of the data set. Branch agent/data-views: DV24 f1ed3a93 (its final head holds main d6a3d888; the block below says ba580d08, written before two kit-only merges), commit fb7d5dcb, a merge of origin/main 470a8a74 (T32 landed; merged, never rebased) and commit 43769785, then this report. src/data/MANIFEST.json MOVES: data set sha256 `040f25b820e066256872aed506f3ed199db74207dc086d6632a2e13f2a326d42` (DV24: c7e1bc39).
+
+It rides after SOUND 12 339def73 (in t33): the view's W076 is the sound's key, and tests/sound/pairing.test.ts on main as it stands (the sound's maker of before SOUND 12) holds W076 on `fire`.
+
+### What it holds
+
+- `views.composeDefaults` (asked by the screens and app agent, 12:37 PM MT, on the lead's ruling of 12:29 PM MT): what a key of a composed element stands at when the element does not give it. One key today, `line_height`, value 1.2, read by `composeDefault('line_height')`. Read from research/round7/compose/SCHEMA.md l.134 (the row of `` `line_height` `` in the table of keys, the cell under "meaning": "default 1.2") and held against l.270 ("`line-height` 1.2 unless given"); both lines are kept whole in the view (`raw`, `alsoRaw`), the provenance names the file and both lines, and the file is a source of MANIFEST.json (read from the plan commit where a clone does not hold it). pipeline/compose-defaults.where.tsv names the key, the file, the column and the words of the two lines with <n> where the number stands; it holds no number, and a number in it stops the build. New reader pipeline/lib/composedefaults.mjs.
+- `views.rosterChildren` (asked by the elites' agent, 12:55 PM MT, on BUILD-31 item 7a): the child a roster body leaves when it dies, read by `rosterChild(body)`: `{ land, body, child, count, words, twistWords }`, null where the body's lines name none. Seven bodies (game-plan/ENEMIES-rosters.md): Bramble Pod, Briarling, 3 (l.197, held against l.198); Leech Broodmother, Marsh Leech, 3 (l.309, held against l.310); Sand Wraith, Dust Shade, 2 (l.429); Frost Revenant, Rime Shard, 2 (l.541); Ember Husk, Ash Thrall, 2 (l.653); Glamour Changeling, Changeling Shard, 2 (l.759); Shattered Idol, Idol Shard, 2 (l.881). New reader pipeline/lib/rosterchildren.mjs; no where file (every body of the rosters is read).
+- W076 keyed `the_wild_hunt|volley` (weaponFired) in src/data/sound-triggers.json: one cell of pipeline/sound-triggers.where.tsv (l.318), as SOUND 12 has it in its maker (the manager's BUILD-30 point 1; CONTRACT 3B, 'volley' in WEAPON_BEATS). The lead, 11:45 AM MT: "stands, with the next move of the view".
+- What moves: views.json, provenance/views.json, views.ts (two views, two accessors, four types added), sound-triggers.json (one key), MANIFEST.json (counts.views 44, one more source). No name is renamed, no entry already there changes shape or kind; settings.json, rosters.json, ui/rules.json and index.ts are as they were.
+- Tests new: pipeline/tests/composedefaults.test.mjs (2), pipeline/tests/rosterchildren.test.mjs (2), tests/data/compose-defaults.test.ts (3), tests/data/roster-children.test.ts (3). Each fault is made from the plan's own text; no value is typed. pipeline/tests/views.test.mjs: the two views named among those readViews does not make.
+- pipeline/README.md: two sections and one line of the hand-typed files.
+
+### Decisions (what, why, file and line)
+
+- The line height is a view of its own, not a row of src/data/ui/rules.json. Why: rules.json is research/round7/compose/rules.json carried whole (pipeline/lib/build.mjs, the list `uiFiles`), and the default stands in the schema, not in the rules; a key added to the carried file would be the data's word in the plan's file. The name kept is the schema's own, `line_height` (SCHEMA.md l.134, in code marks).
+- The child is a view of its own, not a field on the roster body's entry as the elites' agent picked. Why: the hard rule (no entry already in a made file changes shape; agents' tests hold entries equal). `rosterChild(body)` gives what the field would.
+- The child's name is the words of "<n> <words> children" that are written with capitals. Why: the seven lines write the phrase seven ways ("3 small Briarling children", "2 smaller Dust Shade children", "2 Ash Thrall brood children", "2 small winged bronze Idol Shard children"), and in each the small words are a look and the capitals a name; the words read are kept whole beside the name (`words`), and a phrase with no capitals stops the build. pipeline/lib/rosterchildren.mjs, the pattern PHRASE.
+- kit/addenda/015-the-save-at-the-hiding.md (on main with T32) lists no setting (no line "- `name` = value"): no row of pipeline/addenda.where.tsv is made for it. MEASURED by reading the file's headings and list lines.
+
+### MEASURED on 43769785 (the tree holds origin/main 470a8a74)
+
+- npm run data: exit 0; 1,240 settings read, 0 differ; pipeline tests 150 pass, 0 fail.
+- npm run data:check: equals a fresh build, 99 files. plan-values --check: exit 0. tsc --noEmit: exit 0.
+- npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/sim/weapons tests/tools tests/ui tests/engine-math.test.ts tests/no-clock.test.ts: 391 files, 390 passed, 1 failed; 6,036 tests passed, 2 failed, 14 skipped, 10 todo; 640 s. The one red file is tests/sound/pairing.test.ts (2 tests): the sound's maker on main gives W076 `fire`, the view `volley`; cured by SOUND 12.
+- npm run build: exit 0, dist/ 2,911 files; npm run hostcheck: PASS.
+- With SOUND 12 339def73 and WEAPONS 10 81dcd209 on a never-pushed local merge (tmp/dv25-sound12, 6966e9a2): data:check exit 0; npx vitest run tests/sound tests/data, the three Wild Hunt and contract tests of tests/sim/weapons, tests/engine-math.test.ts, tests/no-clock.test.ts: 48 files, 48 passed; 517 tests passed, 0 failed. The sound's line: "1356 cues by the data's view; 0 ahead of it (31 more of the file the view holds by now)".
+- With SOUND 12 alone (no WEAPONS 10), on the commit before the roster view: tests/sound/hunt.test.ts is red (2 tests: the Hunt does not tell 'volley' without the weapons' rev) and tsc gives 3 errors in src/scenes/level/model.ts and tests/sim/boss/warlord-ride.ts. UNKNOWN whether those three are of CONTRACT 3B without its pairs (not looked into; the files are not the data's and DV25 alone is tsc 0).
+
+### PICKS
+
+None new (no comment of this rev opens a sentence with the word).
+
+### NOT DONE
+
+- A whole npm test on this rev: not run (UNKNOWN; the trial is the judge).
+- Other defaults of the schema's keys (`lines`, `pad`, `gap`): not asked, not laid; each is one row of pipeline/compose-defaults.where.tsv where the schema says it in two places.
+- Still open from before: `ettin.chunk.count`; mark_paint.py-only numbers; lesson-showing rules; 8 word-valued appendix rows; an Overrides view; the forms table (not in the plan; the scene's PICK, with the manager).
+
+## DV24 (addendum 013's setting), written Dec 3, 2026, 11:38 AM MT
+
+The lead's order of 11:34 AM MT: the one setting of kit/addenda/013-the-rear-hoof-point.md, laid as addendum 012's nine were. Branch agent/data-views: DV23 7b122c42, the report commit 06afc04e, a merge of origin/main ba580d08 (T31's main 2b954df4 and the commits after it, addendum 013 among them; merged, never rebased) and one commit. src/data/MANIFEST.json MOVES: data set sha256 c7e1bc39ca014f476dac871fbabab4697d83b793d1dd14bedde271f1a4c7c0f6 (DV23: 4e0298f7).
+
+### What it holds
+
+- One new row of pipeline/addenda.where.tsv (013-the-rear-hoof-point.md, heading "## The setting"). No code of the pipeline changed: the reader of DV22 takes the row.
+- `rider_rear_hoof_back_L` in src/data/settings.json: kind number, raw "0.36 L", value 0.36, unitInValue L; read by settingNumber / ctx.data.number; SettingName gains the name. provenance/settings.json: kit/addenda/013-the-rear-hoof-point.md l.11, source 'addendum', the heading, the row of the where file. MANIFEST.json: the addendum is a source with its hash; counts.settings 1,240, counts.settingsFromAddenda 10, counts.addendaRead two files.
+- What moves: settings.json (one key added), provenance/settings.json (one key added), settings.ts (one name added), MANIFEST.json. No view moves; views.json, index.ts and every other made file equal DV23. No name is renamed, no entry changes shape or kind.
+- Tests: none new and none changed. tests/data/addenda-settings.test.ts and pipeline/tests/addenda.test.mjs read every addendum of the where file from its own lines, so they hold the new line as they hold the nine (MEASURED: both green with the new row).
+- The pair: the reader in src/sim/rider/index.ts is the rider and field agent's (told 11:38 AM MT with the name's place); the lead: "both land or neither". The data alone changes no step: `rider_body_radius_L` stands as it was.
+
+### MEASURED on this rev (the tree holds origin/main ba580d08)
+
+- npm run data: exit 0; 1,240 settings read (765 tables, 349 sentences, 116 the plan's words, 10 the addenda), 0 differ; OVERRIDES rows 4; pipeline tests 146 pass, 0 fail.
+- npm run data:check: equals a fresh build, 99 files. plan-values --check: passes. tsc: 0.
+- npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/tools tests/engine-math.test.ts tests/no-clock.test.ts: 239 files, 238 passed, 1 failed; 3,521 tests passed, 1 failed, 11 skipped, 11 todo. The one red is DV23's, not this rev's: tests/sim/enemies/elites/obsidian-scarab-guard.test.ts (OWED_CUES), cured by ELITES 12 b7f92c05, which is in t32 with DV23 and not yet on main.
+- With ELITES 12 b7f92c05 on a never-pushed local merge (tmp/dv24-elites12): npx vitest run tests/sim/enemies tests/data tests/sound: 105 files, 105 passed; 1,190 tests passed, 0 failed.
+- npm run build: dist/ 2,782 files; npm run hostcheck: PASS.
+
+### PICKS
+
+None new.
+
+### NOT DONE
+
+- A whole npm test on this rev: not run (UNKNOWN; the trial is the judge).
+- STATED by the sound, 11:23 AM MT (SOUND 12 4c7f6474): W076 is keyed `the_wild_hunt|volley` by the manager's ruling BUILD-30; it is one new row of the sound's pairing-ahead file. The view still gives the old key; a move of the view to it is not ordered and not in this rev.
+- The scene's flash (the lead, 11:02 AM MT): the data holds the name already, `flash_hit_pulse_s` (proseNumber, 0.05; game-plan/GAME-PLAN-settings.md l.96, "0.05 s local warm-white hit pulse"); told to the scene agent.
+
 ## DV23 (the rest of the one move), written Dec 3, 2026, 9:46 AM MT
 
 Branch agent/data-views: DV22 0012a75e (addendum 012's settings, the block below) and one merge commit that brings the four commits of this move (the elites' keys; the boss attacks' names and what a boss owns; the PICK's lines; views.landRuleAttacks), built on DV21 before the lead's order of 9:30 AM MT put the addendum first; merged, never rebased; src/data made again by `npm run data` in the merge. The tree holds origin/main 261d92f5. src/data/MANIFEST.json MOVES: data set sha256 `4e0298f7cd449b056588b7ffcc1483068614fe842e297ec532ad79cb6343d641` (DV22: `18904aaa...`). The second move within the hour, by the lead's yes of 9:42 AM MT ("the rest of the one move as DV23 on top of DV22, for t32"). The push time and the head are in the mail.
@@ -38,7 +109,7 @@ This rev CHANGES entries that were there: the keys of 30 cues of src/data/sound-
 - npx vitest run tests/data tests/sound tests/sim/boss tests/sim/enemies tests/tools tests/engine-math.test.ts tests/no-clock.test.ts: 233 files, 232 passed, 1 failed (the elites' test above and no other); 3,384 tests passed, 1 failed, 11 skipped, 11 todo.
 - npm run build: dist/ 2,708 files; npm run hostcheck: PASS; npm run seams: 4 passed, 0 failed.
 - Additive against DV22: sound-triggers.json (the keys of the 30 cues, counts.lines) and its provenance change; views.json and views.ts only gain; MANIFEST.json (hashes, three counts). MEASURED on the commits before the merge against DV21 (`git diff abb56015 -- 'src/data/*.ts'` removes no line); the merge adds DV22's nine settings and nothing else.
-- A whole npm test: started at 9:22 AM MT on the earlier tree of this move and stopped at 9:34 AM MT for the lead's order (32 files passed, the elites' one failed, by then); NOT run whole on this rev (UNKNOWN; the trial is the judge).
+- A whole npm test: started at 9:22 AM MT on the earlier tree of this move and stopped at 9:34 AM MT for the lead's order (32 files passed, the elites' one failed, by then); Run whole on this rev after the push (niced, 9:47:25 to about 10:08 AM MT), MEASURED: 575 files, 573 passed, 2 failed; 8,821 tests passed, 2 failed, 47 skipped, 14 todo; 1,273.69 s. The two reds: the elites' test above (cured by ELITES 12 b7f92c05; STATED by the elites, 10:05 AM MT: the pair's whole run 578 files passed, 8,880 tests passed) and tests/ui/carry.test.ts, "a whole carry into a folder aside", timed out at 120,000 ms after 411 s (the red the lead named for t30's partial clone; not the data's). No other test is coupled to the changed keys. STATED by the lead, 10:05 AM MT: DV23 7b122c42 is listed for t32 as a pair with ELITES 12 b7f92c05.
 
 ### PICKS
 
