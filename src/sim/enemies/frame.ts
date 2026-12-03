@@ -109,4 +109,10 @@ export interface Hand {
    * a Dead Fuse). `weapon` is the kill's, null when no weapon of the rider dealt it.
    */
   died?(state: State, ctx: Ctx, e: Enemy, host: Host, weapon: DataId | null): void;
+  /**
+   * The heading of the card the body has under way, as the data's tables of the cards are keyed: the module
+   * asks it while the body's stage is not `move` and copies it into `Enemy.act.card` (contract 3, E15). A
+   * hand without it writes its bodies' `act` itself (the second hand).
+   */
+  card?(ctx: Ctx, e: Enemy): string;
 }
