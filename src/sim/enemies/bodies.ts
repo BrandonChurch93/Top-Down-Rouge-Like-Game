@@ -34,6 +34,7 @@ export const CARD_READS = {
   coneDeg: ['Strike', 'degree', 0],
   rallyS: ['Strike', 's', 1],
   recoveryS: ['Recovery', 's', 0],
+  recoveryPush: ['Recovery', 'x', 0],
 } as const;
 
 /** The nth measure of a unit in a field of a card; null when the card holds none. */
@@ -72,6 +73,11 @@ export interface CardDef {
   turn: number;
   /** The Rally's radius is rangeL; how long its links last. */
   rallyS: number;
+  /**
+   * The share of a push the card's own Recovery names ("0.25x guarded push", "elite recovery push (0.50x"):
+   * BALANCE-build.md l.112, "an enemy card may only lower it for a pose". Null when the card names none.
+   */
+  recoveryPush: number | null;
 }
 
 /** The card's heading when the data names its measures; null for a card read by position. */
@@ -85,7 +91,7 @@ function classOf(word: string | null): DamageClass | undefined {
 }
 
 /** A card of the view enemyAttacks, read by the names of its measures. */
-function namedCardDef(heading: EnemyAttackCard): CardDef {
+function namedCardDef(heading: EnemyAttackCard): Omit<CardDef, 'recoveryPush'> {
   const n = (name: Parameters<typeof enemyAttackNumber>[1]): number => enemyAttackNumber(heading, name);
   const has = (name: Parameters<typeof enemyAttackHas>[1]): boolean => enemyAttackHas(heading, name);
   // A card with a cone's angle is a cone; one with the Rally's duration is the Rally; any other is a lane.
@@ -108,12 +114,17 @@ function namedCardDef(heading: EnemyAttackCard): CardDef {
 
 export function cardDef(card: EnemyCard, role: string): CardDef {
   const heading = namedCard(card);
-  if (heading) return namedCardDef(heading);
-  return placedCardDef(card, role);
+  // A stand-in (the view enemyAttacks names no measure for the Recovery's push share yet; the data's agent is
+  // asked for it, the lead's word of Dec 2, 2026, 10:47 PM MT): the share is read from the card itself, the
+  // first measure of the unit x in its Recovery field (CARD_READS.recoveryPush), under the PICK at this
+  // file's head. When the view names it, it is read by that name here.
+  const [field, unit, n] = CARD_READS.recoveryPush;
+  const recoveryPush = measure(card, field, unit, n);
+  return { ...(heading ? namedCardDef(heading) : placedCardDef(card, role)), recoveryPush };
 }
 
 /** A card the data does not name measure by measure: read by field, unit and place (CARD_READS). */
-function placedCardDef(card: EnemyCard, role: string): CardDef {
+function placedCardDef(card: EnemyCard, role: string): Omit<CardDef, 'recoveryPush'> {
   const name = card.heading.split(',')[0]!.trim();
   const strike = card.fields['Strike'];
   const tell = card.fields['Tell'];

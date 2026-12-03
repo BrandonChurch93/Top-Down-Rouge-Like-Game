@@ -160,14 +160,21 @@ function planted(e: Enemy): boolean {
  * in a tell or a strike; any other elite other_elite_push_share_most, _planted in a tell or a strike; none on
  * a giant or a boss.
  * PICK (BALANCE-build.md l.102, l.103, l.112, "a pose written as planted"): the data marks no pose of a card
- * as planted, so every tell and strike of an elite's card is taken as planted and every recovery of the named
- * elite as a named recovery. A body another module owns shows no pose here: it takes its moving share.
+ * as planted, so every tell and strike of an elite's card is taken as planted. A body another module owns
+ * shows no pose here: it takes its moving share.
+ * A named elite's recovery (the manager's ruling 2 of Dec 2, 2026, 10:43 PM MT): the lower of the table and
+ * the card, once (l.112: "the push table above is the class ceiling; an enemy card may only lower it for a
+ * pose"): the Rally's Recovery is a "0.25x guarded push" (ENEMIES-elites.md l.46), the Cleave's the table's
+ * own (l.57). A card whose Recovery names no share takes the table's.
  */
-function shareOf(e: Enemy): number {
+function shareOf(ctx: Ctx, e: Enemy): number {
   if (e.form === 'giant' || e.form === 'boss') return 0;
   if (e.form === 'namedElite') {
     if (planted(e)) return planNumber('named_elite_push_share_planted');
-    return e.owner === 'enemies' && aiOf(e).st === 'recover' ? planNumber('named_elite_push_share_named_recovery') : planNumber('named_elite_push_share_moving');
+    if (e.owner !== 'enemies' || aiOf(e).st !== 'recover') return planNumber('named_elite_push_share_moving');
+    const table = planNumber('named_elite_push_share_named_recovery');
+    const card = bodyDef(ctx.data, e.body, e.form).cards[aiOf(e).card]?.recoveryPush ?? null;
+    return card === null ? table : Math.min(table, card);
   }
   if (e.form === 'elite') return planted(e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
   return e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
@@ -327,7 +334,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   const shared = sharedStatus(e);
   if (shared.push) {
     // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring.
-    const share = (planted(e) ? shareOf(e) : 1) * clipShare(state, e, shared.push);
+    const share = (planted(e) ? shareOf(ctx, e) : 1) * clipShare(state, e, shared.push);
     e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
     delete shared.push;
   }
@@ -387,8 +394,10 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   if (ai.st !== 'move') return;
 
   if (ai.lane === 1) {
-    // A stampede body keeps its heading and never tells.
-    const speed = speedOf(state, ctx, e, def);
+    // A stampede body keeps its heading and never tells. It crosses at the Sprint in place of its gait
+    // (BALANCE-feel.md l.114, the row Event Stampede: 4.40 L/s, the Sprint of BALANCE.md l.86; the manager's
+    // ruling 4 of Dec 2, 2026, 10:43 PM MT); what slows a body slows it as before.
+    const speed = gaitSpeed(ctx.data, GAITS.indexOf('Sprint')) * e.slowMult;
     e.vel = { x: ai.fx * speed, y: ai.fy * speed };
     e.pos = { x: e.pos.x + e.vel.x * dt, y: e.pos.y + e.vel.y * dt };
     return;
@@ -677,8 +686,8 @@ export const enemies: EnemiesModule = {
   // push a body takes for its class and its pose on this tick (BALANCE-build.md l.100 to l.112). A number
   // from 0 to 1; the asker multiplies its distance by it once, then caps the product at control_push_cap_L.
   // It reads the body alone (a boss's body too) and moves nothing; it does not ask whether the body lives.
-  pushShare(_state: State, _ctx: Ctx, enemy: Enemy): number {
-    return shareOf(enemy);
+  pushShare(_state: State, ctx: Ctx, enemy: Enemy): number {
+    return shareOf(ctx, enemy);
   },
 
   push(state: State, ctx: Ctx, from: Vec, radius: number, distance: number): void {
@@ -690,7 +699,7 @@ export const enemies: EnemiesModule = {
     const cap = ctx.data.number('control_push_cap_L');
     for (const e of state.enemies) {
       if (e.gone || e.hp <= 0) continue;
-      const share = shareOf(e);
+      const share = shareOf(ctx, e);
       if (share === 0) continue;
       const dx = e.pos.x - from.x;
       const dy = e.pos.y - from.y;
