@@ -2,6 +2,53 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## ON T26 (Dec 3, 2026, about 5:05 AM MT): main 4d7e88cd merged; CONTRACT 3 read; the table made anew
+
+Head 533c18ec and this report on top. It holds origin/main 4d7e88cd (T26; merge 3f1a4e47), G's 63c54853 and the
+door c7d730c2. src/data/MANIFEST.json: not moved by me.
+
+MEASURED on 1669b830 (three commits under the head), 4:51 to 5:01 AM MT, whole, my clone (four cores), no kit pack
+in the tree: `npm test` exit 1; 392 files: 390 passed, 2 failed, 0 skipped; 5,411 tests: 5,307 passed, 2 failed,
+91 skipped, 11 todo; `npm run build` exit 0, dist/ 2,532 files, 49,183,679 bytes.
+The two reds, both of main's PACKS against G's 63c54853 in my history (the lead's mail of 4:17 AM MT: "the
+door's rev against PACKS"); neither test file nor any file they name is mine:
+- tests/packs/states.test.ts, packs_card_opens_page_only: "ipad sample_long: expected false to be true" (l.87).
+- tests/packs/off-build.test.ts, M12.5: 52 faults: 51 of `src/ui/layouts/settings/packs_*.json holds
+  menu.settings.restore`, and one that WAS MINE: "Sample pack of 25 letters" 4 times in the built game's chunk.
+  It came from the widths' table once it lay under src/ui: its proof held strings of the text as it was before
+  DV16. Mended in 678cbe65 and 533c18ec (below).
+MEASURED after the mends, focused: on the head the same two tests fail with 51 faults and the one line of l.87,
+and on the door c7d730c2 merged with main 4d7e88cd in a scratch worktree (not pushed, nothing of C.4 in it) they
+fail with the same 51 and the same line: what is left is not of this branch's own commits. The whole npm test
+was not run again on the head: it stays red until G's WORLD BOOT 3 is in my history; I run it whole on the merge
+of that.
+MEASURED on the head, focused: tsc --noEmit no error; fit, fit-measure, code-marks, own-words, the three Codex
+binders: 7 files, 152 tests passed; land_rules, post_revive, found_banner, fusion, revive_prompt: 5 files, 25
+tests passed; `npm run build` exit 0, dist/ 2,532 files.
+
+### CONTRACT 3 (src/sim/contract/README.md l.447 to l.459 names no row of mine; these are the lines that read it)
+
+- 1669b830, `src/ui/binders/post_revive.ts`: `safetyEnds(state)` is `rider.reviveSafetyUntil`, none when 0;
+  `RunFacts.reviveSafetyUntil` is gone. The screen shows when B's rider writes the field at a rise (not yet on
+  main: MEASURED by rg, src/sim/rider does not name it).
+- 1669b830, `src/ui/run-moments.ts`: `ruleMetAt(events, land, known)` reads the tick of the event `landRuleMet`
+  of that land from a step's events; the app keeps it in `RunFacts.landRuleMetAt` (an event is gone after its
+  step; "once over the save is the app's", events.ts l.200). `land_rules.ts` reads it as before.
+- `tests/ui/binders/land_rules.test.ts`: the tripwire on EVENT_TYPES is gone. It was green on 4d7e88cd (the name
+  is in CONTRACT_3_EVENTS) and would have gone red the day CONTRACT 3B moves the names into EVENT_TYPES. G's
+  63c54853 still holds it; G takes 1669b830 by merge in the road's rev (G, 4:53 AM MT).
+- Done of the contract's four flips of the lead's mail B: none names a line of mine.
+
+### The widths' table made anew (678cbe65; G's word of 4:53 AM MT) and kept out of the build's words (533c18ec)
+
+- By `python3 tests/ui/fit/face-widths.py` alone on this tree; `--check` after it: "the file on hand equals what
+  the fonts give". MEASURED against the table before: 0 widths changed, 0 gone, 76 entries added (the character
+  "²": 4 widths and 72 pairs), `chars` 109 to 110; the proof's 23 lines: 4 gone, 4 new; 142,514 to 143,969 bytes.
+  The places that do not fit stay 123 (Armoury 99, Bestiary 24).
+- `src/ui/own-words.ts` imports the table's `faces` alone, so the proof (strings of the text) is not built into
+  the game. MEASURED in dist: the widths are 86,111 bytes inside dist/assets/game-*.js (1,823,720 bytes), 14,358
+  gzipped alone; no proof string and no note of the table in the chunk.
+
 ## OWED of 4:42 AM MT (Dec 3, 2026, about 4:50 AM MT): the widths' table moved under src/ui; what the built site's 1,829 files are
 
 ### 2. dist/ holds 2,532 files where main's holds 703
