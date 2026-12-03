@@ -18,7 +18,7 @@
 // picture's header. The pictures: the kit's own files (references/kit/parts/), byte for byte.
 //
 // WHAT IT WRITES. public/assets/ui/kit/<name>.<png|webp>, a byte copy of the kit's file; the face under
-// public/assets/ui/fonts/ (its licence's text stays under assets-src/ui-kit/fonts/: the face carries it); and public/assets/ui/kit/register.json in the shape the screens'
+// public/assets/ui/fonts/ (its licence's text beside it as fonts/OFL.txt, a byte copy of the one under assets-src/ui-kit/fonts/); and public/assets/ui/kit/register.json in the shape the screens'
 // painter reads (src/ui/kit-register.ts of the build team: `parts{}` by the layout's name with `file`, `size`,
 // `kind` frame, plate or piece, `slice` and `slice_pt`, `caps`, `states`, `from`; `originals{}` path to sha256;
 // `fonts`). A row is written only when its file is written too. Beside these it holds `frame` (the part's box
@@ -42,6 +42,8 @@ export const LAYOUTS = 'src/ui/layouts';
 export const RECORD = 'research/round7/compose/parts/parts.json';
 export const KIT_FILES = 'references/kit/parts/';
 /** The face (kit/06-ASSETS.md l.366: the file and its licence beside the compose tool). */
+/** The name the face's licence ships under, beside the face: one that src/app/doorways/rights.mjs `LICENCE_NAME` takes. */
+export const LICENCE_FILE = 'OFL.txt';
 export const FACE = { role: 'display', from: 'research/round7/compose/fonts/Vollkorn-wght.ttf', licence: 'research/round7/compose/fonts/Vollkorn-OFL.txt' };
 /** My folder and what ships. */
 export const SRC = 'assets-src/ui-kit';
@@ -336,6 +338,7 @@ export function build(root = ROOT) {
 
   // The face.
   const fonts = {};
+  const licences = new Map();
   for (const [role, f] of Object.entries(kit.fonts ?? {})) {
     const path = join(root, SRC, f.file), lic = join(root, SRC, f.licence);
     if (!existsSync(path) || !existsSync(lic)) { faults.push(`the face ${f.file} or its licence is not there (run --take)`); continue; }
@@ -343,19 +346,23 @@ export function build(root = ROOT) {
     if (sha256(bytes) !== f.sha256 || sha256(text) !== f.licence_sha256) faults.push(`the face ${f.file} or its licence is not the file kit.json holds (sha256)`);
     const { family, weights } = faceOf(bytes);
     if (!family) { faults.push(`the face ${f.file} names no family`); continue; }
-    // The licence's text names its home by an address, and the built site may name no outside address
-    // (tools/build.mjs, MEASURED Dec 3, 2026: the build fails on the text under public/). So the text stays
-    // beside the source, and what ships is the face alone, which carries its notice and its licence in its
-    // own name table: checked here, by the licence's name as the text's heading writes it.
+    // The licence's text ships beside the face, under a licence's own name (the lead's ruling of Dec 3, 2026,
+    // 5:09 AM MT, by game-plan/STORES.md l.180: "Licence files stand beside the fonts"; the name is one that
+    // src/app/doorways/rights.mjs `LICENCE_NAME` takes, held by the kit's test). It is the one shipped text
+    // that may name an outside address: the licence names its home. The face must also carry the licence's
+    // name in its own name table: checked here, by the licence's name as the text's heading writes it.
     const heading = text.toString('utf8').split('\n').map((l) => l.trim()).find((l) => /^SIL OPEN FONT LICENSE/i.test(l)) ?? '';
     const words = heading.split(/\s+/).slice(0, 4).join(' ');
     const held = words !== '' && bytes.toString('latin1').replaceAll('\0', '').toLowerCase().includes(words.toLowerCase());
-    if (!held) faults.push(`the face ${f.file} does not carry its licence's name in itself, and the licence's text cannot ship (the built site names no outside address)`);
+    if (!held) faults.push(`the face ${f.file} does not carry its licence's name in itself`);
+    const licenceFile = `${f.file.slice(0, f.file.lastIndexOf('/') + 1)}${LICENCE_FILE}`;
+    files.set(licenceFile, text);
+    licences.set(licenceFile, { from: `${SRC}/${f.licence}`, sha256: f.licence_sha256 });
     files.set(f.file, bytes);
     // The features the screens were composed and measured with (research/round7/compose/SCHEMA.md l.268:
     // the lining, even figures): the styles' own word, carried so that the painter can hand it to the face.
     const features = readJson(join(root, STYLES)).features;
-    fonts[role] = { family, file: f.file, ...(weights ? { weights } : {}), ...(typeof features === 'string' && features !== '' ? { features } : {}), licence: heading, licence_in: 'the face itself (its name table)', licence_text: `${SRC}/${f.licence}`, licence_sha256: f.licence_sha256, from: `${SRC}/${f.file}`, sha256: f.sha256 };
+    fonts[role] = { family, file: f.file, ...(weights ? { weights } : {}), ...(typeof features === 'string' && features !== '' ? { features } : {}), licence: heading, licence_file: licenceFile, licence_in: 'the file beside the face, and the face itself (its name table)', licence_text: `${SRC}/${f.licence}`, licence_sha256: f.licence_sha256, from: `${SRC}/${f.file}`, sha256: f.sha256 };
   }
 
   const asked = (name) => asks.get(name)?.screens;
@@ -372,9 +379,9 @@ export function build(root = ROOT) {
     lacking,
   };
   files.set('kit/register.json', Buffer.from(json(register)));
-  // No shipped text names an outside address: the build would fail on it (tools/build.mjs).
+  // No shipped text names an outside address but a face's licence: the build would fail on it (tools/build.mjs).
   for (const [path, bytes] of files) {
-    if (/\.(html|js|css|json|svg|txt|map)$/.test(path) && /https?:\/\//i.test(bytes.toString('utf8'))) faults.push(`${path} names an outside address: the built site may name none`);
+    if (!licences.has(path) && /\.(html|js|css|json|svg|txt|map)$/.test(path) && /https?:\/\//i.test(bytes.toString('utf8'))) faults.push(`${path} names an outside address: the built site may name none`);
   }
 
   // The row of what ships, in the shape `npm run marks` reads (rule 3): every file by name, each with the
@@ -383,6 +390,7 @@ export function build(root = ROOT) {
   const sheets = [];
   const frames = {};
   const packOriginals = { ...originals };
+  const texts = {};
   for (const [path, bytes] of [...files].sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0))) {
     const at = sheets.length;
     sheets.push({ file: path, bytes: bytes.length, sha256: sha256(bytes) });
@@ -394,15 +402,22 @@ export function build(root = ROOT) {
       packOriginals[from] = font.sha256;
       continue;
     }
+    // A licence's text: a byte copy written by this script, a text and no picture. `npm run marks` takes only a
+    // picture or a typeface for an original (tools/marks.mjs), so its frame names none and stands under the
+    // part made by code; what it is a copy of, with the sha256, stands in `texts` below, and the kit's test
+    // holds the bytes.
+    const licence = licences.get(path);
+    if (licence) { frames[`${made.part}/licence`] = { sheet: at }; texts[path] = { copy_of: licence.from, sha256: licence.sha256 }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
     const [w, h] = kit.rows[name].size;
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
     packer: PACKER,
-    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of. The screens read kit/register.json, not this file.',
+    note: 'Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of; `texts` names a shipped text that is a byte copy of a text kept beside the sources (the face\'s licence), which is no original of a picture. The screens read kit/register.json, not this file.',
     sources: { [`${SRC}/${MADE}`]: sha256(readFileSync(join(root, SRC, MADE))), [`${SRC}/kit.json`]: sha256(readFileSync(join(root, SRC, 'kit.json'))) },
     originals: sorted(packOriginals),
+    texts: sorted(texts),
     sheets,
     frames,
   };

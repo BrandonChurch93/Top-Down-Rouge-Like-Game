@@ -6,12 +6,13 @@ import { createHash } from 'node:crypto';
 import { existsSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { LICENCE_FILE, OUT, PACKER, ROOT, SCREENS, SRC, asksOf, build, check, faceOf, listOf, sizeOf, write } from '../../../pipeline/art/ui_kit.mjs';
+import { LICENCE_NAME } from '../../../src/app/doorways/rights.mjs';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
 type Row = { file: string; size: [number, number]; frame: { x: number; y: number; w: number; h: number }; kind: string; slice?: Sides; slice_pt?: number; caps?: [number, number]; states?: Record<string, string>; from: string; floor?: string; copy_of?: string; ink?: boolean; asked_by?: string[] };
 type Lack = { name: string; what: string; states?: string[]; screens: string[]; why: string };
-type Register = { version: number; originals: Record<string, string>; fonts: Record<string, { family: string; file: string; weights?: string; features?: string; licence: string; licence_text: string }>; parts: Record<string, Row>; by_code: Record<string, unknown>; lacking: Lack[] };
+type Register = { version: number; originals: Record<string, string>; fonts: Record<string, { family: string; file: string; weights?: string; features?: string; licence: string; licence_file: string; licence_text: string }>; parts: Record<string, Row>; by_code: Record<string, unknown>; lacking: Lack[] };
 
 const WORK = join(ROOT, 'out/work/kit-vitest');
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
@@ -88,20 +89,27 @@ describe('the interface kit, sliced for the HUD, the Level up screen and the che
     }
   });
 
-  it('ships the face that carries its licence, the family and the weights read from the file, and no outside address', () => {
+  it('ships the face with its licence beside it under a licence\'s name, the family and the weights read from the file, and no other outside address', () => {
     const face = register.fonts.display;
     expect(face).toBeDefined();
     const bytes = files.get(face!.file)!;
     expect(faceOf(bytes)).toEqual({ family: face!.family, weights: face!.weights ?? null });
     expect(face!.family.length).toBeGreaterThan(0);
-    // The licence's text stays beside the source (it names an address, and the built site names none);
-    // the face carries its licence in itself, and the register says where the text lies.
+    // The licence's text stands beside the face (game-plan/STORES.md l.180; the lead's ruling of Dec 3, 2026,
+    // 5:09 AM MT): in the face's own folder, under a name the doorways' rights reader takes for a licence,
+    // the bytes of the text kept beside the source. The face carries its licence's name in itself too.
     expect(face!.licence).toMatch(/^SIL OPEN FONT LICENSE/i);
+    const folder = face!.file.slice(0, face!.file.lastIndexOf('/') + 1);
+    expect(face!.licence_file).toBe(`${folder}${LICENCE_FILE}`);
+    expect(LICENCE_NAME.test(LICENCE_FILE)).toBe(true);
+    const text = readFileSync(join(ROOT, face!.licence_text));
+    expect(Buffer.from(files.get(face!.licence_file)!).equals(text)).toBe(true);
+    expect(new TextDecoder().decode(text)).toMatch(/^SIL OPEN FONT LICENSE/im);
     // The figures: the styles' own features (the lining, even figures the screens were composed with).
     expect(face!.features).toBe((JSON.parse(readFileSync(join(ROOT, 'src/data/ui/styles.json'), 'utf8')) as { features?: string }).features);
-    expect(existsSync(join(ROOT, face!.licence_text))).toBe(true);
+    // No other shipped text names an outside address: the licence alone names its home.
     for (const [path, held] of files) {
-      if (/\.(html|js|css|json|svg|txt|map)$/.test(path)) expect(/https?:\/\//i.test(new TextDecoder().decode(held)), path).toBe(false);
+      if (path !== face!.licence_file && /\.(html|js|css|json|svg|txt|map)$/.test(path)) expect(/https?:\/\//i.test(new TextDecoder().decode(held)), path).toBe(false);
     }
   });
 
@@ -113,6 +121,14 @@ describe('the interface kit, sliced for the HUD, the Level up screen and the che
       expect(pack.sheets[f.sheet], key).toBeDefined();
       if (f.from === undefined) { expect(key.split('/')[0], key).toBe(JSON.parse(readFileSync(join(ROOT, SRC, 'made/part.json'), 'utf8')).part); continue; }
       for (const o of f.from) expect(pack.originals[o], `${key}: ${o}`).toBe(sha(readFileSync(join(ROOT, o))));
+    }
+    // A frame with no original is the register, or a text `texts` names with what it is a byte copy of.
+    const bare = Object.entries(pack.frames as Record<string, { sheet: number; from?: string[] }>).filter(([, f]) => f.from === undefined).map(([, f]) => pack.sheets[f.sheet].file as string).sort();
+    expect(bare).toEqual(['kit/register.json', ...Object.keys(pack.texts as Record<string, unknown>)].sort());
+    for (const [path, t] of Object.entries(pack.texts as Record<string, { copy_of: string; sha256: string }>)) {
+      const source = readFileSync(join(ROOT, t.copy_of));
+      expect(sha(source), path).toBe(t.sha256);
+      expect(Buffer.from(files.get(path)!).equals(source), path).toBe(true);
     }
   });
 

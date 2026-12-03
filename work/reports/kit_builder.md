@@ -2,6 +2,22 @@
 
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
+## KIT 2 (the face's licence beside the face; the three screens drawn again on PAINT 2)
+
+Takes made: 2. Takes kept: 0. Nothing new was generated. Holds main 4d7e88cd (T26).
+
+### The licence (the lead's ruling of Dec 3, 2026, 5:09 AM MT; game-plan/STORES.md l.180)
+
+- `pipeline/art/ui_kit.mjs` writes `public/assets/ui/fonts/OFL.txt` beside the face: a byte copy of `assets-src/ui-kit/fonts/Vollkorn-OFL.txt`; the name is the script's `LICENCE_FILE`, held by the kit's test against `LICENCE_NAME` of `src/app/doorways/rights.mjs`. The register's face row gains `licence_file`.
+- MEASURED with the kit written: `tests/doorways/rights.test.ts` 5 passed (red before by the face with no licence beside it, as the sheets' agent found); `npm run build` exit 1 on the text's two outside addresses, which the tools' rev BUILD LICENCE is ordered to let be; without the kit written the build is as before.
+- `npm run marks`, MEASURED in a scratch tree with the tools' MARKS KIT c80eb0c4 (agent/gate 29a78c95) and the kit written: PASS, 0 faults, 56 files under public/assets traced. The licence's frame in `public/assets/ui/pack.json` names no original, because marks takes only a picture or a typeface for one (with a `from` it gave 2 faults that no row could cure): marks therefore prints it as "made by code: register". What it truly is, a byte copy of a text, stands in pack.json `texts` (source and sha256) and in `assets-src/ui-kit/made/part.json`, and the kit's test holds the bytes. ASKED of the lead: a row for the tools' agent so that marks knows a licence text beside a font as a text original by its sha256; then the frame names it.
+
+### The three screens on PAINT 2
+
+- Stills drawn Dec 3, 2026, 5:08 to 5:09 AM MT on a local tree pushed nowhere: `agent/world-kit` 7082323a with `origin/agent/screens-3` 468fd424 (PAINT 2 51a3cca7 and after). MEASURED: 80 stills, the kit's 51 files answered in each of the four windows. The twelve sheets `assets-src/ui-kit/proof/Dusk Knight - kit painted, ... .png` are made anew from them.
+- MENDED since KIT, seen on the stills: the figures are the lining ones (07:42, 79 / 100, as the approved pictures draw them); the cards and the chest's panels carry their parchment floor.
+- What a fresh eye still faults (kit/FAULTS.md's kinds), none of it mine to draw: the experience bar's fill lies flat over its track and hides the rim along its length; the health fill runs past the plate's right cap; the item pictures are dark stand-in squares (hand, chest, slots); the chest's tally shows a ring where the coin icon belongs (icons as pieces: G's compose); no chest and no burst (the effects' and the scene's); black four-pointed marks stand on the field behind the HUD. The sideways phone has no approved picture: its sheets stand alone.
+
 ## KIT FIELD and the icons offered (the numbers and an enemy's health mark as a part of the pack; two takes shown, none kept)
 
 Takes made: 2. Takes kept: 0 (both gpt_image_2_6_flare: `icon.guide_arrow` take 1, `icon.close` take 1; offered to the lead, used nowhere). Start Dec 3, 2026, 2:32 AM MT.
