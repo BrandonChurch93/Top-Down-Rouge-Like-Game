@@ -2,7 +2,7 @@
 // recovery (game-plan/ENEMIES-lords.md l.217 to l.275). What a test expects is the plan's own line
 // (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside, of the boss's tests).
 import { describe, expect, it } from 'vitest';
-import type { Enemy, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
+import type { AnyShape, Enemy, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
 import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
 import { baronAnswer } from './baron-answers';
@@ -28,7 +28,7 @@ const live = (f: LordFixture): Hazard[] => hazards(f).filter((h) => h.phase === 
 /** The tick of the strike under way, from 0, and its whole length. */
 const strikeTick = (f: LordFixture): number => f.state.clock.tick - own(f).from;
 const strikeTicks = (f: LordFixture): number => own(f).until - own(f).from;
-const sector = (s: Shape): Shape & { kind: 'sector' } => {
+const sector = (s: AnyShape): Shape & { kind: 'sector' } => {
   if (s.kind !== 'sector') throw new Error(`a ${s.kind} is no sector`);
   return s;
 };

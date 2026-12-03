@@ -11,7 +11,7 @@
 // today's contract does not carry stands behind one seam, seam.ts.
 import { atan2 } from '../../../core/math';
 import { addEnemy, addHazard, enemyById, firstHit, moveRound, noteDeparture, placeFree, solidCircle, solidsOf } from '../../contract/index';
-import type { BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, DataId, Enemy, EnemyHit, EnemyHitResult, Hazard, JsonObject, Shape, Solid, SolidShape, State, Tick, Vec } from '../../contract/index';
 import { bodyIdOf } from '../kit';
 import { marksOf, sayBeat, sayMarks } from './beats';
 import type { StoodMark } from './beats';
@@ -743,7 +743,7 @@ export function blocks(c: CardCtx): readonly Solid[] {
 }
 
 /** Room to answer (l.30) for the marks of a card: see the note above `blocks`. What it found is kept in own.way. */
-export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: Vec) => boolean, places: Vec[] = []): boolean {
+export function wayOut(c: CardCtx, shapes: AnyShape[], tellS: number, refuge?: (p: Vec) => boolean, places: Vec[] = []): boolean {
   const way = wayOutOf(c, shapes, tellS, refuge, places);
   c.own.way = way;
   return way !== null;
@@ -757,7 +757,7 @@ export type LordWay = {
   place: { x: number; y: number };
 };
 
-function wayOutOf(c: CardCtx, shapes: Shape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
+function wayOutOf(c: CardCtx, shapes: AnyShape[], tellS: number, refuge: ((p: Vec) => boolean) | undefined, places: Vec[]): LordWay | null {
   const { state, ctx, body } = c;
   const ring = c.fight.ring!;
   const fromSolid = c.kit.wayOutClearL / 2;

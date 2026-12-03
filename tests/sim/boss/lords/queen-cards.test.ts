@@ -4,7 +4,7 @@
 // of the boss's tests). Where the plan's line is silent the test holds the PICK that queen.ts names.
 import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
-import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
+import type { AnyShape, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { inShape } from '../../../../src/sim/boss/lords/geometry';
 import { NEAR, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toGate, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
@@ -61,14 +61,14 @@ const near = (list: Vec[], p: Vec): boolean => list.some((q) => away(q, p) < NEA
 const GRID = 96;
 const TURN_STEPS = 32;
 /** A mark turned about the ring's middle. */
-function turned(f: LordFixture, shape: Shape, by: number): Shape {
+function turned(f: LordFixture, shape: AnyShape, by: number): Shape {
   const ring = ringOf(f);
   const s = shape as Shape & { kind: 'sector' };
   const p = at(ring, Math.atan2(s.y - ring.y, s.x - ring.x) + by, away(s, ring));
   return { ...s, x: p.x, y: p.y, dir: s.dir + by };
 }
 /** True when some place inside the wall is boss_safe_gap_L / 2 clear of every one of the shapes (l.30), by a fine grid. */
-function room(f: LordFixture, shapes: Shape[]): boolean {
+function room(f: LordFixture, shapes: AnyShape[]): boolean {
   const ring = ringOf(f);
   const k = kit(f);
   for (let i = 0; i <= GRID; i++) {
