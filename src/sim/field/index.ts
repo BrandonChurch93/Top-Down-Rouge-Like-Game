@@ -14,6 +14,8 @@ import type { SettingName } from '../../data/index';
 
 /** The kind words of the pickups (GAME-PLAN-systems.md l.118 to l.129). The shown names are text keys. */
 export const PICKUP = { food: 'food', horn: 'horn', keg: 'keg', phial: 'phial' } as const;
+/** The role word of the body that is never a carrier (BALANCE-build.md l.130). */
+const PLUNDERER = 'Plunderer';
 /** The kind words of the breakable props: a standard one (gold) and a food one (BALANCE-build.md l.122, l.130). */
 export const PROP = { standard: 'standard', food: 'food' } as const;
 /**
@@ -53,6 +55,11 @@ export interface Receipt {
   /** Every gold line of the run by its name, as credited (fractional, before the one rounding). */
   lines: Record<string, number>;
   damageByWeapon: Record<string, number>;
+  /**
+   * Exact-rules G7: on a loss inside a formed boss or lord ring, the fight's identity and the boss's
+   * remaining and maximum health from the last live state; null on Clear and outside a ring. Nothing is paid for it.
+   */
+  fight: { fight: number; card: string; hp: number; maxHp: number } | null;
 }
 
 /**
@@ -254,8 +261,10 @@ function schedule(state: State, ctx: Ctx): void {
     else own.foodMarkUntil = wave + ctx.ticks(ctx.data.number('food_carrier_fallback_s'));
   }
   if (own.foodMarkUntil >= 0) {
-    // Eligible: a natural, payout-eligible ordinary regular (BALANCE-build.md l.130), the first in id order.
-    const mark = state.enemies.find((e) => !e.gone && e.owner === 'enemies' && e.form === 'regular');
+    // Eligible: a natural, payout-eligible ordinary regular, no helper, elite, boss or Plunderer
+    // (BALANCE-build.md l.130). PICK (l.122, "mark the next eligible regular in stable order"): the first
+    // live one in id order, at once if one is on the field, else the first that comes inside the fallback.
+    const mark = state.enemies.find((e) => !e.gone && e.owner === 'enemies' && e.form === 'regular' && e.role !== PLUNDERER);
     if (mark) {
       own.foodCarrier = mark.id;
       own.foodMarkUntil = -1;
@@ -305,7 +314,7 @@ function usePickup(state: State, ctx: Ctx, kind: string, amount: number): void {
     const pairs = ctx.data.numbers('keg_large_hit_by_class');
     const largeOrder = ['elite', 'giant', 'boss', 'lord'];
     for (const e of [...state.enemies]) {
-      if (e.gone || !e.targetable || !inView(state, e.pos)) continue;
+      if (e.gone || !e.targetable || !inView(state, e.pos, e.radius)) continue;
       const form = e.form === 'namedElite' ? 'elite' : e.form;
       const large = largeOrder.indexOf(e.hpClass === 'Lord' ? 'lord' : form);
       if (large < 0) ctx.modules.enemies.kill(state, ctx, e.id, null);
@@ -363,10 +372,17 @@ function settleRun(state: State, ctx: Ctx, route: EndRoute, phase: RunPhase): vo
   if (defeatFloor > 0) lines[LINE.defeatFloor] = defeatFloor;
   gold.lines = lines;
   gold.banked = total;
+  // Exact-rules G7: the fight a loss ended in, for Defeat and the terminal receipt.
+  let fight: Receipt['fight'] = null;
+  const boss = state.boss;
+  if (route !== 'clear' && boss !== null && boss.stage === 'fight' && boss.ring !== null) {
+    const body = enemyById(state, boss.enemyId);
+    if (body) fight = { fight: boss.fight, card: boss.card, hp: Math.max(0, body.hp), maxHp: body.maxHp };
+  }
   const receipt: Receipt = {
     route, tick: state.clock.tick, waveTick: state.clock.wave, runLevel: state.xp.level, kills: state.stats.kills,
     collected, kept, notKept: collected - kept, quarters: gold.quarters, quarterGold, clearBonus, firstClearBonus, defeatFloor,
-    chestGoldAtEnd: gold.chestGoldAtEnd, total, lines: { ...lines }, damageByWeapon: { ...state.stats.damageByWeapon },
+    chestGoldAtEnd: gold.chestGoldAtEnd, total, lines: { ...lines }, damageByWeapon: { ...state.stats.damageByWeapon }, fight,
   };
   ownOf(state).receipt = receipt;
   state.run.phase = phase;

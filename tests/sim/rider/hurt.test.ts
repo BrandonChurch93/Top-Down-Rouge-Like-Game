@@ -362,4 +362,37 @@ describe('ruling O10: the riders\' "model\'s way"', () => {
     expect(result.waived).toBe(true);
     expect(f.state.rider.safetyUntil).toBeLessThanOrEqual(f.state.clock.tick);
   });
+
+  it('each kind of attack is counted apart and dodged by its own share: a touch, a wave\'s strike, a boss\'s, a lord\'s', () => {
+    const f = fixture({ modelWay: true });
+    const raw = classDamage(f.state, f.ctx, 'Graze');
+    deepPool(f, (HITS + 1) * (SAFETY + CONTACT), raw);
+    const boss = body(f, f.state.view.w, 0, { owner: 'boss', form: 'boss', hpClass: 'Boss', contact: false });
+    const lord = body(f, f.state.view.w, 0, { owner: 'boss', form: 'boss', hpClass: 'Lord', contact: false });
+    const makers = [
+      { kind: 'contact', setting: 'dodge_contact', hit: hitOf(raw, 'Graze', true) },
+      { kind: 'tell', setting: 'dodge_tell', hit: hitOf(raw, 'Graze') },
+      { kind: 'boss', setting: 'dodge_boss', hit: { ...hitOf(raw, 'Graze'), from: boss.id } },
+      { kind: 'lord', setting: 'dodge_lord', hit: { ...hitOf(raw, 'Graze'), from: lord.id } },
+    ] as const;
+    const twin = fixture({ modelWay: true }).ctx.stream(MODEL_WAY_STREAM);
+    const want = { contact: 0, tell: 0, boss: 0, lord: 0 };
+    for (let i = 0; i < makers.length * HITS; i++) {
+      const m = makers[i % makers.length]!;
+      f.state.clock.tick = 1 + i * (SAFETY + CONTACT);
+      const result = rider.hurt(f.state, f.ctx, m.hit);
+      const waived = twin.next() < settingNumber(m.setting);
+      if (waived) want[m.kind] += 1;
+      expect(result.waived, `attack ${i}, ${m.kind}`).toBe(waived);
+    }
+    const kinds = (f.state.rider.own as unknown as { kinds: Record<string, { met: number; turned: number; waived: number; landed: number }> }).kinds;
+    for (const m of makers) {
+      expect(kinds[m.kind]).toEqual({ met: HITS, turned: 0, waived: want[m.kind], landed: HITS - want[m.kind] });
+    }
+    // A boss's hit shape in step 10 is a boss's attack as well.
+    f.state.clock.tick += SAFETY + CONTACT;
+    hazard(f, { kind: 'circle', x: 0, y: 0, r: 0 }, 'Graze', { owner: 'boss', ownerId: boss.id });
+    rider.takeHits(f.state, f.ctx);
+    expect(kinds['boss']!.met).toBe(HITS + 1);
+  });
 });

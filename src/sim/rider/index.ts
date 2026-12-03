@@ -10,8 +10,8 @@ import type { SettingName } from '../../data/index';
 import { shapeTouchesRider } from './geometry';
 
 /** The kinds of attack the riders' table tells apart (ruling O10). */
-export type HitKind = 'contact' | 'tell' | 'boss';
-export const HIT_KINDS = ['contact', 'tell', 'boss'] as const satisfies readonly HitKind[];
+export type HitKind = 'contact' | 'tell' | 'boss' | 'lord';
+export const HIT_KINDS = ['contact', 'tell', 'boss', 'lord'] as const satisfies readonly HitKind[];
 
 /** What the rider counts of each kind of attack that reached him (rider.own.kinds). */
 export interface KindCount {
@@ -52,7 +52,7 @@ function classSetting(cls: DamageClass): SettingName {
 }
 
 /** The setting that holds the model's share of attacks dodged, by kind (ruling O10). */
-const DODGE_SETTING: Record<HitKind, SettingName> = { contact: 'dodge_contact', tell: 'dodge_tell', boss: 'dodge_boss' };
+const DODGE_SETTING: Record<HitKind, SettingName> = { contact: 'dodge_contact', tell: 'dodge_tell', boss: 'dodge_boss', lord: 'dodge_lord' };
 
 /**
  * The damage of a class on this level before armour: the class's number times the level's and the land's
@@ -96,10 +96,16 @@ export function speedShareOfTilt(ctx: Ctx, tilt: number): number {
   return min + (1 - min) * Math.pow(tilt / full, ctx.data.number('steer_analog_curve'));
 }
 
-function kindOf(state: State, hit: RiderHit): HitKind {
-  if (hit.contact) return 'contact';
-  const from = hit.from >= 0 ? enemyById(state, hit.from) : undefined;
-  return from && from.owner === 'boss' ? 'boss' : 'tell';
+/**
+ * The kind of an attack, as the plan's model tells them apart (game-plan/model/balance_model.py l.488,
+ * l.497): a body's touch, an attack of a lord, of a boss (or of a boss's helper, which the boss module
+ * owns), or a telegraphed attack of the wave.
+ */
+function kindOf(state: State, contact: boolean, from: number, owner: 'enemies' | 'boss' | null): HitKind {
+  if (contact) return 'contact';
+  const maker = from >= 0 ? enemyById(state, from) : undefined;
+  if (maker && maker.hpClass === 'Lord') return 'lord';
+  return (owner ?? maker?.owner) === 'boss' ? 'boss' : 'tell';
 }
 
 /** How a body stands against the rider's mount (BALANCE-feel.md l.249, l.250). */
@@ -251,7 +257,7 @@ export const rider: RiderModule = {
     // The single purchase Revive gives revive_charges; a new save owns none (exact-rules G1; LR21).
     r.reviveLeft = state.meta.start.purchases.revive ? ctx.data.number('revive_charges') : 0;
     const zero = (): KindCount => ({ met: 0, turned: 0, waived: 0, landed: 0 });
-    const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, kinds: { contact: zero(), tell: zero(), boss: zero() } };
+    const own: RiderOwn = { speedUnits: 0, dirX: 1, dirY: 0, riseTick: -1, kinds: { contact: zero(), tell: zero(), boss: zero(), lord: zero() } };
     r.own = own as unknown as State['rider']['own'];
     state.view.x = r.pos.x;
     state.view.y = r.pos.y;
@@ -315,7 +321,7 @@ export const rider: RiderModule = {
       if (!shapeTouchesRider(h.shape, r.prev, r.pos, radius)) continue;
       const given = h.own['raw'];
       const raw = typeof given === 'number' ? given : classDamage(state, ctx, h.class);
-      const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, h.owner === 'boss' ? 'boss' : 'tell');
+      const result = land(state, ctx, { class: h.class, raw, attack: h.attack, from: h.ownerId, contact: false }, kindOf(state, false, h.ownerId, h.owner));
       // A shot is spent by its first landed hit; a pool stays.
       if (result.landed && h.once) h.phase = 'spent';
       if (r.hp <= 0) return;
@@ -403,7 +409,7 @@ export const rider: RiderModule = {
 
   /** For the enemies and the boss: a hit that is no hazard and no contact of step 10. */
   hurt(state, ctx, hit) {
-    return land(state, ctx, hit, kindOf(state, hit));
+    return land(state, ctx, hit, kindOf(state, hit.contact, hit.from, null));
   },
 
   /** For the field and the cards: heal by an amount; none at zero health or under (ruling O11). */

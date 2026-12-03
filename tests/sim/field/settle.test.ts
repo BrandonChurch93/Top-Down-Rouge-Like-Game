@@ -8,7 +8,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import type { EndRoute, InputEvent } from '../../../src/sim/contract/index';
 import { LINE, field, receiptOf } from '../../../src/sim/field/index';
 import { rider } from '../../../src/sim/rider/index';
-import { exactCase, hazard } from '../rider/helpers';
+import { body, exactCase, hazard } from '../rider/helpers';
 import { fieldFixture } from './helpers';
 import type { FieldFixture } from './helpers';
 
@@ -219,5 +219,38 @@ describe('a full clear', () => {
     field.beginClear(f.state, f.ctx);
     expect(f.state.gold.collected).toBe(base);
     expect(f.state.gold.chestGoldAtEnd).toBe(base);
+  });
+});
+
+describe('exact-rules G7: a loss inside a formed ring', () => {
+  /** A fight under way: a ring, and the boss's body part hurt. Its sizes are the test's. */
+  function inFight(f: FieldFixture): { hp: number; maxHp: number } {
+    const maxHp = settingNumber('knight_health');
+    const hp = maxHp * settingNumber('gold_kept_on_death');
+    const boss = body(f, f.state.view.w, 0, { form: 'boss', hpClass: 'Boss', owner: 'boss', contact: false, hp, maxHp });
+    f.state.boss = { fight: 0, last: false, card: 'test-card', enemyId: boss.id, stage: 'fight', warningUntil: 0, ring: { x: 0, y: 0, r: f.state.view.w, locked: true }, open: false, openUntil: 0, own: {} };
+    return { hp, maxHp };
+  }
+
+  it('Defeat and End the run store the fight and the boss\'s remaining and maximum health; nothing is paid for it', () => {
+    for (const route of ['death', 'endRun'] as const) {
+      const f = caseState();
+      const { hp, maxHp } = inFight(f);
+      field.endRun(f.state, f.ctx, route);
+      expect(receiptOf(f.state)?.fight).toEqual({ fight: 0, card: 'test-card', hp, maxHp });
+      expect(f.state.gold.banked).toBe(route === 'death' ? DEFEAT : END_RUN);
+    }
+  });
+
+  it('outside a ring and during a warning there is none', () => {
+    const out = caseState();
+    field.endRun(out.state, out.ctx, 'death');
+    expect(receiptOf(out.state)?.fight).toBeNull();
+    const warned = caseState();
+    inFight(warned);
+    warned.state.boss!.stage = 'warning';
+    warned.state.boss!.ring = null;
+    field.endRun(warned.state, warned.ctx, 'death');
+    expect(receiptOf(warned.state)?.fight).toBeNull();
   });
 });

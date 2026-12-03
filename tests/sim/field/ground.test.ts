@@ -351,3 +351,59 @@ describe('food and the breakable props (BALANCE-build.md l.122, l.130, l.132)', 
     expect(f.state.gold.lines).toEqual({ [LINE.breakable]: gold });
   });
 });
+
+describe('the Rallying Horn and the Powder Keg (BALANCE-build.md l.123, l.124)', () => {
+  it('the Horn pulls every visible gem to the rider, as ordinary experience on arrival; no gem off screen and no gold', () => {
+    const f = fieldFixture();
+    const edge = f.state.view.w / 2 - TOUCH; // on screen, far out of his reach
+    const xp = settingNumber('xp_heavy');
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { x: edge, y: 0 }, xp });
+    field.place(f.state, f.ctx, { kind: 'gem', pos: { x: -edge, y: 0 }, xp: settingNumber('xp_elite') });
+    field.place(f.state, f.ctx, { kind: 'gem', pos: farPlace(f, 0), xp });
+    field.place(f.state, f.ctx, { kind: 'coin', pos: { x: 0, y: edge }, gold: settingNumber('pouch'), line: LINE.pouch });
+    field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: 0, y: 0 }, pickup: PICKUP.horn, amount: 0 });
+    tick(f);
+    expect(f.state.field.pickups).toEqual([]);
+    expect(f.xp).toEqual([]); // on arrival, not at the touch of the Horn
+    const flight = Math.ceil(edge / (settingNumber('pickup_pull_speed_L_s') * stepSeconds()));
+    tick(f, flight);
+    expect(f.xp).toEqual([{ amount: xp, source: 'gem' }, { amount: settingNumber('xp_elite'), source: 'gem' }]);
+    expect(f.state.field.gems).toMatchObject([{ pos: farPlace(f, 0) }]);
+    expect(f.state.field.coins).toMatchObject([{ pos: { x: 0, y: edge } }]);
+    expect(f.state.gold.collected).toBe(0);
+  });
+
+  it('the Keg kills the visible ordinary bodies and helpers, and sends one hit of min(max health x share, cap) to an elite, a giant and a boss', () => {
+    const killed: number[] = [];
+    const hits: { enemyId: number; amount: number; weapon: string; crit: boolean }[] = [];
+    const f = fieldFixture({}, {
+      enemies: {
+        init() {}, move() {}, cleanUp() {},
+        spawn: () => { throw new Error('not used'); },
+        damage(_s, _c, hit) { hits.push({ enemyId: hit.enemyId, amount: hit.amount, weapon: hit.weapon, crit: hit.crit }); return { dealt: hit.amount, killed: false }; },
+        kill(_s, _c, id) { killed.push(id); },
+        remove() {},
+      },
+    });
+    const pairs = f.ctx.data.numbers('keg_large_hit_by_class');
+    const edge = f.state.view.w / 2 - TOUCH;
+    const regular = body(f, edge, 0);
+    const helper = body(f, -edge, 0, { form: 'helper' });
+    const off = body(f, farPlace(f, 0).x, farPlace(f, 0).y);
+    const warded = body(f, 0, edge, { targetable: false });
+    // An elite whose share is under the cap, a giant whose share is over it, a boss at the cap's own health.
+    const elite = body(f, 0, -edge, { form: 'elite', hpClass: 'Elite', maxHp: pairs[1]! });
+    const giant = body(f, edge, edge, { form: 'giant', hpClass: 'Heavy', maxHp: (pairs[3]! / pairs[2]!) * 2 });
+    const boss = body(f, -edge, edge, { form: 'boss', hpClass: 'Boss', owner: 'boss', maxHp: pairs[5]! / pairs[4]! });
+    field.place(f.state, f.ctx, { kind: 'pickup', pos: { x: 0, y: 0 }, pickup: PICKUP.keg, amount: 0 });
+    tick(f);
+    expect(killed).toEqual([regular.id, helper.id]);
+    expect(killed).not.toContain(off.id);
+    expect(killed).not.toContain(warded.id);
+    expect(hits).toEqual([
+      { enemyId: elite.id, amount: pairs[1]! * pairs[0]!, weapon: PICKUP.keg, crit: false },
+      { enemyId: giant.id, amount: pairs[3]!, weapon: PICKUP.keg, crit: false },
+      { enemyId: boss.id, amount: pairs[5]!, weapon: PICKUP.keg, crit: false },
+    ]);
+  });
+});
