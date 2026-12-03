@@ -16,7 +16,7 @@ export interface SimLike {
 }
 
 /**
- * How many calls of step() a run may take, as a multiple of the level's length in ticks, before the command
+ * PICK (no line of the plan; a guard of the command): how many calls of step() a run may take, as a multiple of the level's length in ticks, before the command
  * says it did not reach an end. A guard of the command against a run that hangs, not a number of the game:
  * fights and settling stand outside the wave clock, and every hand and chest takes calls of its own.
  */
@@ -112,13 +112,14 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   let maxAlive = 0;
   let maxOnScreen = 0;
   let steps = 0;
-  // The model's lines read the level and the kills when the wave clock shows each whole minute (balance_model.py
-  // l.609 to 611); they are read here from the state at the same clocks, whoever writes the lists of stats.
+  // PICK (the plan's rows do not say at which clock; research/round8/model/balance_model.py l.609 to 611 does):
+  // the model's lines read the level and the kills when the wave clock shows each whole minute; they are read here from the state at the same clocks, whoever writes the lists of stats.
   const minuteTicks = S_PER_MIN * hz;
   const wholeMinutes = Math.floor(level.lengthS / S_PER_MIN);
   const levelAt: number[] = [state.xp.level];
   const killsAt: number[] = [state.stats.kills];
-  // The XP of gems gathered, as the gems held it (the rider's gain multiple taken off again), and the ground at each whole minute.
+  // PICK (the plan gives the model's pickup share and no way to measure it in a run): the share gathered is the
+  // XP of gems gathered over that and the XP still lying. The XP of gems gathered, as the gems held it (the rider's gain multiple taken off again), and the ground at each whole minute.
   let gathered = 0;
   const lyingXp = (): number => state.field.gems.reduce((a, g) => a + g.xp, 0);
   const shareNow = (): number | null => {
@@ -139,6 +140,8 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
       events[event.type] = (events[event.type] ?? 0) + 1;
       if (event.type === 'xpGained' && event.source === GEM_SOURCE) gathered += event.amount / state.build.derived.xpMult;
       if (event.type === 'riderHit' && event.taken > 0) {
+        // PICK (ruling O10 names the three kinds and not how a landed hit is told apart): a touch is contact; a
+        // hit from a boss's body or by a boss's attack is boss; every other is a tell.
         const kind: AttackKind = event.attack === 'contact' ? 'contact' : bossIds.has(event.from) || bossAttacks.has(event.attack) ? 'boss' : 'tell';
         landed[kind]++;
         const body = bodyOf.get(event.from) ?? state.enemies.find((e) => e.id === event.from)?.body ?? 'a body not seen';
@@ -187,10 +190,12 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   const waveS = state.clock.wave / hz;
   const maxHp = state.rider.maxHp;
   const lost = stats.lostByMinute.reduce((a, b) => a + b, 0);
+  // PICK (the target row "Health lost per minute" names no clock): the minutes are the wave clock's, with no
+  // floor of half a minute as the model has.
   const minutes = Math.max(waveS, 1 / hz) / S_PER_MIN;
   const seconds = (tick: number) => (tick < 0 ? null : tick / hz);
   const cleared = end.route === 'clear';
-  // The model's line: the level at each whole minute; a run that has ended counts as 0 from then on; a clear holds its last level at the level's end.
+  // PICK (as the model counts, no line of the plan): the level at each whole minute; a run that has ended counts as 0 from then on; a clear holds its last level at the level's end.
   const levelByMinute = Array.from({ length: wholeMinutes + 1 }, (_, m) => (m === wholeMinutes && cleared ? state.xp.level : (levelAt[m] ?? 0)));
   // Kills by the end of each minute; the model prints this line for clearing runs only.
   const killsByMinute = Array.from({ length: wholeMinutes }, (_, m) => (m === wholeMinutes - 1 && cleared ? stats.kills : (killsAt[m + 1] ?? stats.kills)));

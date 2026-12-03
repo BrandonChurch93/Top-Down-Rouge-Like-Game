@@ -363,7 +363,7 @@ const VERDICT_MEASURE: Record<Measure, RegExp> = {
 const VERDICT_RIDER: Record<RiderName, RegExp> = { none: /no[- ]upgrades/i, expected: /expected/i, all: /all[- ]upgrades/i };
 
 /**
- * The settings the plan names as levers for a measure and a rider: the names in backticks of the verdict cell
+ * PICK (game-plan/BALANCE.md, "Targets met or not", is prose and no table of levers): the settings the plan names as levers for a measure and a rider are the names in backticks of the verdict cell
  * of the row of "Targets met or not" that speaks of them. A lever the plan ties to another land ("(land 8)") is
  * left out. A row that names no rider is read for the expected rider (the plan tuned for him alone, LR93).
  */

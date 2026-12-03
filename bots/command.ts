@@ -38,7 +38,8 @@ export interface Args {
 
 /**
  * What the command rides when no level and no count is named: what the Phase 1 gate names (the lead's ruling of
- * Dec 2, 2026, 9:34 PM MT, (b); the level id by ruling O1). Names of the gate, no number of the game.
+ * Dec 2, 2026, 9:34 PM MT, (b); the level id by ruling O1). PICK (the gate's count stands in no setting): the
+ * two are typed here as names of the gate, no number of the game.
  */
 export const GATE_LEVEL: LevelId = 'LA1.1';
 export const GATE_SEEDS = 20;
@@ -114,7 +115,7 @@ export function levelFactsOf(levelId: LevelId, data: SimData): LevelFacts {
   const level = data.level(levelId);
   const last = level.fights[level.fights.length - 1];
   const first = level.fights.length > 1 ? level.fights[0] : undefined;
-  // kit/addenda/004-the-model-corrected.md, rule 3: the giant fights are the rows whose role begins with Giant
+  // PICK (the data gives a fight no flag for "giant"). kit/addenda/004-the-model-corrected.md, rule 3: the giant fights are the rows whose role begins with Giant
   // (the data keeps such a row with the role it is a giant of, `giantOf`, and its words `who`).
   const giantMiddle = first !== undefined && (first.row.giantOf !== undefined || first.row.who.startsWith('Giant'));
   return { land: level.land, level: level.level, lengthS: level.lengthS, fights: level.fights.length, lord: last?.row.lord === true, giantMiddle };
@@ -160,7 +161,7 @@ export function runRecordOf(result: CommandResult, facts: { commit: string; tree
 }
 
 /**
- * A table's text with every commit taken out of it: a short or whole commit hash after a word ("build 21b770a",
+ * PICK (the lead's ruling of Dec 2, 2026, 9:34 PM MT, (b), says "compares" and not what of): a table's text with every commit taken out of it: a short or whole commit hash after a word ("build 21b770a",
  * "main 616a045b", "rider 9d89f6e"). Nothing else is taken out: the data set's hash and every reading stay, so
  * two tables are equal here only when they are of the same data and say the same of every ride. (The table
  * reads no clock, so it names no date of its own making; the dates in its notes are words of the code.)
@@ -179,6 +180,7 @@ export function tableDifference(made: string, committed: string): { line: number
   return null;
 }
 
+/** PICK (the gate names out/work/bots/<level>/<rider>/seed-<n>.json and no place for the model's way): its rides lie in <rider>.model-way beside. */
 export function replayPath(level: LevelId, rider: RiderName, modelWay: boolean, seed: number): string {
   return `${REPLAY_FOLDER}/${level}/${rider}${modelWay ? '.model-way' : ''}/seed-${seed}.json`;
 }
@@ -197,7 +199,10 @@ export interface HudStrip {
   from: string;
 }
 
-/** The window the riders start in: the wide window of config/showcase.json with its top HUD strip. */
+/**
+ * PICK (the plan names no window and no cap row for the riders): the wide window of config/showcase.json with
+ * its top HUD strip at the first Text size, on the cap row Computer.
+ */
 export function startWindow(sim: Pick<SimApi, 'viewOf'>, io: Pick<CommandIo, 'read'>, data: SimData, strip?: HudStrip) {
   const wide = (JSON.parse(io.read(SHOWCASE_FILE)) as { windows: Record<string, { width: number; height: number }> }).windows[WINDOW_NAME]!;
   const hud = readTopHudShare(io.read(FEEL_FILE), wide.width / wide.height);
@@ -231,7 +236,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const replays: string[] = [];
   const runs: RiderRuns[] = [];
   let done = 0;
-  // Two riders whose starts are equal ride the same runs (on a new save the expected rider has banked nothing
+  // PICK (no line of the plan): two riders whose starts are equal ride the same runs (on a new save the expected rider has banked nothing
   // and holds no rank, as the model's own cell says): a run is played once and counted for each.
   const played = new Map<string, RunRecord>();
   const hashes = new Map<string, string>();
@@ -265,7 +270,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
           hashes.set(`${startKey}|${seed}`, hash);
           rides.push({ rider: riderWords, seed, end: record.route, steps: record.steps, hash, error: null });
           io.write(replayPath(args.level, rider, modelWay, seed), `${JSON.stringify(record.replay)}\n`);
-          // The first run of each rider is played again from its file (map 5.4: a sample of the replays).
+          // PICK (work/PHASE-1-MAP.md 5.4 says "a sample of the replays" and not which): the first run of each rider is played again from its file.
           if (seed === modelSeeds.from && sim.checkReplay) {
             const check = sim.checkReplay(record.replay, sim.buildModules(), { data });
             replays.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: ${check.equal ? 'equal' : 'NOT EQUAL'} at ${check.matched} of ${check.checkpoints} checkpoints and at the end`);

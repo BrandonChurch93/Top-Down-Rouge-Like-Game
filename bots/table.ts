@@ -114,6 +114,7 @@ function showReading(r: Reading, measure: Measure, band: Band): string {
 export function verdictOf(r: Reading, band: Band): string {
   if (band.kind === 'none') return 'no band for this rider';
   if (r.value === null) return 'no reading';
+  // PICK (LR88, "about two minutes", gives no edge): such a band is printed and not judged.
   if (band.kind === 'about') return 'not judged: the plan gives no edge';
   if (band.kind === 'never') return r.value === 0 ? 'met' : 'not met';
   return readLr93(r.value, r.interval, band);
@@ -217,6 +218,8 @@ function attackLines(input: TableInput, group: RiderRuns[]): string[] {
         landed += r.attacks[kind].landed;
       }
       // A hit can land from an attack the rider never met as one (a body that came from behind); the share never reads under 0.
+      // PICK (ruling O10 asks for the really-avoided share and gives no rule): 1 less the hits landed over the
+      // attacks met, never under 0.
       const avoided = Math.max(0, met - landed);
       const i = rateInterval(avoided, met);
       const model = kind === 'boss' && input.level.lord ? `${share.value.boss} (a lord: ${share.value.lord})` : String(share.value[kind]);

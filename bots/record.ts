@@ -1,6 +1,7 @@
 // The committed replays recorded again: `node bots/run.mjs --record replays`.
 // A committed replay plays equal only on the rules and the data it was recorded on, so after a merge that moves
-// either, machine check M4 (npm run replay, npm run determinism) fails until the files are recorded again. This
+// either, machine check M4 (npm run replay, npm run determinism) fails until the files are recorded again.
+// PICK (the replays' ruling asks for one line each and no command): this
 // reads the lines of <folder>/README.md (the file, the level, the rider, the seed), plays each of those runs
 // once on the rules of this tree, plays it again from its file, and writes the file and its line anew.
 import type { CapRowName, LevelId } from '../src/sim/contract/index';
@@ -78,6 +79,7 @@ export function recordCommand(folder: string, sim: SimApi, io: CommandIo, buildC
         const check = sim.checkReplay(replay, sim.buildModules(), { data });
         if (!check.equal) failures.push(`${want.file}: the replay of the run is not equal to the run (${check.matched} of ${check.checkpoints} checkpoints)`);
       }
+      // PICK (as above): a run that now ends another way than its line says is a failure, since what it proves no longer holds.
       if (want.route !== '' && want.route !== end.route) failures.push(`${want.file}: the run now ends in ${end.route} where its line said ${want.route}; read what it proves again, or choose another seed`);
       io.write(`${folder}/${want.file}`, text);
       lines.set(want.file, `- \`${want.file}\`: level ${want.level}, rider ${want.rider}, seed ${want.seed}, data ${replay.dataHash}, build ${buildCommit || 'not said'}, ${replay.steps} steps, ${replay.checkpoints.length} checkpoints, ends in ${end.route} at tick ${end.tick}, ${text.length} characters. ${PROVES}${want.proves}`);
