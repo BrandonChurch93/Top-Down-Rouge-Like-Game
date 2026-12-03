@@ -475,8 +475,11 @@ export const FEEL_FILE = 'game-plan/BALANCE-feel.md';
 /**
  * The top HUD share of the window whose aspect is nearest the one asked for, from the plan's table of device
  * shapes (BALANCE-feel.md, the columns Aspect and Top HUD share), as a share of the height.
- * PICK (work/CAMERA.md, "Who builds what", G and H; the lead's mail of Dec 2, 2026, 8:17 PM MT): the plan's
- * share stands for the strip until the function of src/ui/ that measures the composed HUD is on main.
+ * The riders do not ride this share: the command rides the window as the app sends it, the block composed
+ * with the boss's bar, from src/ui/hud-top.ts hudTopShareOf (bots/run.mjs hands it in; the manager's ruling of
+ * Dec 2, 2026, 9:16 PM MT, work/CAMERA.md, last section). The plan's share is read to be printed beside it in
+ * the table's head, and it stands for the strip only where the command is called without that function (a
+ * test on the doubles).
  */
 export function readTopHudShare(feelText: string, aspect: number): Cited<number> {
   const table = tableWith(feelText, FEEL_FILE, 'Device shape', 'Aspect', 'Top HUD share');
