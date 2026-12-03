@@ -2,6 +2,38 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 3:45 PM MT, Dec 3: FLOOR 8: BUILD-32's three points answered (the gems' edge by pixels; the strips, the hard-seam dummy and the mirrored floor; the owed list); holds main f7c9f80a
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+No picture generated, no take, no row of ASSETS.md. The tool's files are unchanged.
+
+### 2 (b), the gems' edge: held by the pixels
+
+- MEASURED on the files of 156b3dda by the pixels: the dark round a gem read 3.3 to 3.5 device px on the upright phone and 2.7 to 2.9 at the wide window. The kept gem sheet has a dark outline of its own; the script laid the plan's edge outside it.
+- MENDED by script, no take (`assets-src/props-la1/make.py`: `RIM_OFF` 48, a PICK; `core_of`; `edged`): the edge is counted from the gem's own colour and the outline is cut away. `gem_tier0.png` (72 x 110), `gem_tier1.png` (133 x 138), `gem_tier2.png` (163 x 157), `part.json` and `src/world/floors/things.json` made anew. MEASURED after: 10.18 pixels of the file = 3.00 px on the phone (upright and sideways), 3.07 on the iPad, 2.49 at the wide window.
+- THE TEST: `tests/world/floors/props.test.ts`, "paints each gem's dark edge as wide as the plan says for the upright phone, read from the pixels" (new; the older line that reads the script's own word stays). MEASURED: fails on the frames of 156b3dda, passes on these.
+- The plan's second number (2 px at computer size) is not held and cannot be by one sprite: 2.49. The lead's word of 3:07 PM MT: the pick stands and goes to the manager.
+
+### 2 (k), the floor read with the decals on
+
+The table, the words and what a fresh eye finds are in `assets-src/floor-la1/RECIPE.md`, section "FLOOR 8". In short, all MEASURED by `tests/world/floors/floor_pixels.py`:
+
+- The sixth dummy is paid: a second seam meter (`seam_local`, a test) finds the tool's take 9 laid without its join, under the decals, in each of the four windows (1.21 to 1.44 of its bound) and a slope (7.6 to 147); the floor's 35 tile lines in 10 layouts read 0.63 to 0.93 of their bound. The todo of `floor.test.ts` is a test; six dummies stand.
+- Two strips one tile apart, the four windows, decals on: a machine finds the plain floor's repeat at the blade (0.306 to 0.496; any other two strips at most 0.015) and at the tuft (0.276 to 0.466), 16 of 16; not at the landmark's size (inside the others' own range). The dummy reads the same (0.439 to 0.500): STRIPS finds it, and cannot tell it from the floor, because every tile laid plainly is the same painting one tile on. So STRIPS is a reading and no pass line, and is said so.
+- The same floor laid mirrored (kit/03-METHOD.md l.82), read the same way: no seam (0.52 to 0.81 of the bound); one tile apart nothing (at most 0.012 at the blade); folded about a tile line the same likeness as the plain floor one tile on (blade 0.332 to 0.451, 8 of 8), and two tiles apart again (0.369 to 0.471, 3 of 3). The plain floor folded: nothing (at most 0.006).
+- One eye (mine): plainly laid, no line and no shape found again at 100% on the four windows; mirrored, a figure with two like halves where four tiles meet, plain at 300% and to be found at 100% once seen. Three blind readers (LR330, proof 1) have not read the sheets.
+- My pick for the manager's ruling: keep it laid plainly. By the machine both repeat alike; the mirror puts the likeness beside the line, where an eye rests, and the plain lay puts it 11.1 L away under decals that never repeat one tile on.
+
+### 1 (d), the owed list
+
+No change needed: `tests/world/floors/solids.test.ts` l.45 holds `OWED` by name (empty since the pillar), and its classes are `SOLID_CLASSES`; a class the rules add later reddens l.62 until it is painted or named owed. A lord's barrier counted by `PROP_CLASSES` is the rules' owner's (B) and the scene's; no file of mine takes `barrier` away.
+
+### Observed, not mended
+
+- `floor_pixels.py` now runs about 7 minutes (2 minutes 20 before): the broad blurs and the folds. It is run by hand when a layout or a frame changes; no test runs it.
+- In the layouts where four tiles meet the floor's line across (y) reads far under the picture's own lines (rank about 0.001), by the old meter and the new. Cause not found; no seam is hidden by a low reading.
+
 ## 2:36 PM MT, Dec 3: FLOOR 7, floor pass 5: the wear and the paving beside LA1 by script and layout, no new take (the lead's order of 1:58 PM MT); holds main 470a8a74
 
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
