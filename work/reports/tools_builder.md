@@ -1,5 +1,218 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## GATE WALK and SEAMS ROWS (Dec 3, 2026, 9:33 AM MT), on main d2f4fe5b (T30 LANDED)
+
+Three commits on agent/gate over GATE T29 971330f2: 5378dddc (the WALK mend and its tests), the merge of
+origin/main d2f4fe5b (7f17b1f9, which also holds the gate's page), 87526a9a (two rows of the seams' ledger).
+
+### WALK: a screen is owed in a window only where its folder holds a layout of the window's family
+
+The gate on 8f201431 printed "WALK FAIL 180 of 188 screens and windows ...; 8 with no still" where the walk
+had passed (`node tools/walk.mjs` exit 0; `pass: true`, `whole: true`, 0 failed, 814 stills). The eight:
+app_icon and kit_swatch in ipad, phoneUpright and phoneSideways (their folders hold the computer's layouts
+alone, 3 files each), and remap_keys in the two phones (no layout of either phone family). The gate asked
+every folder in every window, 47 x 4 = 188.
+
+PICK (tools/lib/gate2.mjs, `readWalk`; the lead's ruling of Dec 3, 2026, 12:27 AM MT, (2)(b), and
+work/PHASE-2-MAP.md, 4.3; no file says that every screen is composed for every window): a screen is owed in a
+window only where its folder holds a layout of that window's family: a file that ends `_<family>.json` or
+`_<family>_t<pct>.json`, the family as the walk's record names it for the window (`windows[].family`). Such a
+screen and window is named in the line and counted apart, never as a still that lacks. A layout that is there
+with no still fails as before; with no family in the record, or no reader of the folders, every screen is
+owed in every window as before. Easy to undo: `composedFor` in `readWalk`, and the `layouts` that
+tools/gate.mjs hands it. tools/GATE-2.md's row of WALK says the same. The lead, 9:13 AM MT: whether
+remap_keys is owed a phone layout is asked of G; the gate does not rule it.
+
+MEASURED, 9:05 AM MT, the gate's reader on the record and the build the gate of T29 read (dist 2,536 files,
+67,974,752 bytes): "WALK PASS 180 of 180 screens and windows with every still kept: the 47 composed screens
+of src/ui/layouts/ in the 4 windows (wide, ipad, phoneUpright, phoneSideways), on this build; 8 not composed
+for the window, no layout of its family in the screen's folder, and not owed: app_icon in ipad, app_icon in
+phoneUpright, app_icon in phoneSideways, kit_swatch in ipad, kit_swatch in phoneUpright, kit_swatch in
+phoneSideways, remap_keys in phoneUpright, remap_keys in phoneSideways". The whole gate was not run again.
+
+Tests: one more in tests/tools/gate2.test.ts ("owes a screen in a window only where its folder holds a
+layout of the window's family": the green line with the screen named, a layout with no still still red, a
+family as a whole word, the two fallbacks, a still that is there counted whatever the folder holds).
+
+### The seams' ledger: the scaffold's two commands
+
+Both files are on main since T30. tools/store-seams.tsv: a second `command` row of seam 7, `node
+tests/core/context-page-check.mjs` (the stage's watch of its graphics context on the built site), and seam
+12's row, till now `none`, is the command `node tests/app/save/hidden-page-check.mjs` (the browser's own
+visibilitychange, started with no playwright in between), beside its tests of npm test. `npm run seams` and
+the gate run them by the same ledger; no code changed for it.
+
+MEASURED on 87526a9a's tree, `npm run build` exit 0 (2,708 files, 69,383,286 bytes; the sum of dist/ sha256
+07da13f19ca0...), then `npm run seams`, 9:17 AM MT, exit 0, 52.5 s: 6 commands, 6 passed, 0 failed, 0 not
+built: hostcheck (M12.1, M12.2; 1.0 s), lost-context-check (M12.7; 27.3 s), context-page-check (M12.7; 9.1
+s), picture-memory-check (M12.8; 11.0 s), hidden-page-check (M12.12; 3.9 s), touch-wordings (M12.16; 0.1 s).
+The two faults of main 7fcf9876 (G3's path, the lost context) are gone on this main.
+
+`npm run marks` on the same tree, exit 0: 195 pictures read, 144 with a block, 56 of 56 shipped traced, 0
+faults.
+
+### The play proof of T29's main: stopped
+
+`node tools/playproof.mjs --gate 2` ran on 8f201431's build from 9:04 AM MT and was stopped at 9:16 on the
+lead's word (that main is behind; the lead's play proof runs on d2f4fe5b). Four pairs had passed (wide
+keyboard, touch and controller, ipad keyboard); the five lines it then printed as FAIL are of the browser I
+closed, not of the game. Its record and stills are removed; nothing reads them.
+
+### The gate and a record played on another machine (NOT BUILT; a question)
+
+The gate reads PLAY from out/work/playproof/phase-2.json of this clone and fails a pair whose stills' files
+are not there. The lead's record of the nine pairs lies on his machine (/tmp/v/t30/..., which this machine
+does not hold). To read it "by copy" the gate needs the record's file here and a rule for the stills it
+cannot see. My pick, built only on the lead's word: `--play-record <file>`, which reads that file in place
+of the clone's, still asks that its dist sum equals the fresh build's (so the same site), and says the
+stills as "named by the record, kept where it was played, not looked for here" in the line.
+
+### The checks of this rev (MEASURED)
+
+On 87526a9a (it holds origin/main d2f4fe5b; this report is the one commit over it, no code):
+- `npx tsc --noEmit` exit 0. `npm run build` exit 0: 2,708 files, 69,383,286 bytes.
+- tests/tools alone, which hold every file this rev changes: 16 files, 16 passed; 321 tests passed, 0 failed.
+- `npm run seams` exit 0, 6 of 6; `npm run marks` exit 0 (above).
+- The whole `nice -n 15 npm test` on 87526a9a, 9:18:48 to 9:34:57 AM MT (16 min 9 s), exit 0: 571 files, 571
+  passed, 0 failed; 8,807 tests passed, 0 failed, 46 skipped, 14 todo (the json of the run). It ended after
+  the mail of 9:34 AM MT, which said it NOT DONE. The merge of addendum 012 (two files of kit/addenda) was
+  laid into the tree at 9:33, while it ran. The trial t30's count on its own tree was 8,805 passed and 1
+  failed (tests/ui/carry.test.ts, by its partial clone), 8,806 run; here the carry passed (its 9 tests, 11
+  s), and the one test more is this rev's, in tests/tools/gate2.test.ts.
+- PICKS: 1 (tools/lib/gate2.mjs, `readWalk`). Nothing of work/PICKS.md; src/data/MANIFEST.json not moved.
+
+NOT DONE: no gate on d2f4fe5b (it waits for the lead's word and H's replays); no walk and no play proof on
+this build; `--play-record` (above).
+
+## GATE T29 (Dec 3, 2026, 9:10 AM MT): the gate of Phase 2 on main 717d0290 (T29 LANDED 7fcf9876 and addendum 010), with M9 by owner
+
+The order (the lead, 7:30 AM MT and 7:06 AM MT): "the gate on 7fcf9876 with M9 by owner starts now; mail the 37
+lines"; "say per owner which M9 line is present and which is owed, and what the sum would be with the three
+t30 revs laid over in a scratch. No whole npm test is owed for it."
+
+### The run (MEASURED)
+
+`nice -n 15 npm run gate -- --phase 2` on 8f201431 (agent/gate: main 717d0290, which is 7fcf9876 and the
+kit's addendum 010, and the tools' files), 7:53:21 AM to 9:02:53 AM MT, 69 min 32 s, exit code 1. Before it,
+on the same tree: `npm run build` exit 0 (2,536 files, 67,974,752 bytes) and `node tools/walk.mjs` exit 0 (814
+stills, 0 failed, the 47 composed screens; wide 47 screens, ipad 45, phoneUpright 44, phoneSideways 44). Two
+narrow scratch runs of the M9 files alone ran beside its first ten minutes.
+
+The 37 lines: 19 PASS, 8 FAIL, 7 NOT BUILT, 2 NOT GREEN, 1 NOT DUE.
+
+M1's whole `npm test` inside the gate: 521 files, all passed; 7,986 tests passed, 0 failed, 45 skipped, 21
+todo; 897.6 s (the gate's json, out/work/gate/phase-2-tests.json). The trial t29b's count on 7fcf9876 was 520
+files and 7,972 passed: the one file and 14 tests more are tests/tools/seams.test.ts (7) and the tools' tests
+of R49 and of M9 that ride on agent/gate.
+
+PASS, 19:
+- M1 (above; the approved pictures, all 172 hashes equal).
+- M2: 2,310 parts beside the data's 2,310; 27 lines kept of parts gone, counted apart.
+- M3: 1,228 settings read, 0 differ from the plan and the overrides; 130 first tests passed.
+- M7, new since T28: 47 tests of tests/ui/fit.test.ts; 47 screens, 2,452 layouts, 61,877 words measured;
+  489 keys drawn, 0 not in the text file, 0 that do not fit.
+- M8, new: 49 tests of tests/ui/touch.test.ts; 12,709 touch things (ipad 4,814, sideways_phone 3,991,
+  upright_phone 3,904), 0 miss.
+- M11: 57 tests of the three save files.
+- M12.3, M12.4, M12.5, M12.8, M12.9, M12.12, M12.13, M12.16; and new since T28: M12.10 (25 tests of
+  tests/app/store-seams.test.ts) and M12.11 (5 tests of the same file).
+- M13: 29 tests named by game-plan/PACKS.md, 1 on the showcase build, 28 of 28 on the proof build.
+- M15: the largest tracked file 17.236 MiB against 50.
+- MARKS: 195 pictures read, 144 with a block, all 144 whole; 56 of 56 shipped files traced. The record's
+  `texts` is empty: no licence beside a font is an original of a pack on this main yet (R49 waits for Q8's
+  pack.json to name it).
+
+FAIL, 8, by owner:
+- M4 and M12.6, the riders (H): the 3 committed replays are refused, ReplayDataSetError (they are of the
+  data set before DV18); `npm run replay` exit 1, `node tools/determinism.mjs --replays-only` exit 1.
+- M5, the riders (H): 60 of 60 rides reached an end, 60 clear, 60 of 60 replay exactly; the one fault is the
+  committed table's data set (bots/out/LA1.1.md says c6ca5081..., the run made 941f3be4...); 7 rows read not
+  met, which is no failed check.
+- M9, by owner below: 1 printed line read, 30 of the list's 228 cards.
+- M12.1 and M12.2, G3: hostcheck exit 1, the path from the root `/public/assets/ui/kit/register.json`
+  (the lead's mail of 7:38 AM MT; G3's f954bd63 is in t30).
+- M12.7, K1 and the saves: `node tests/doorways/lost-context-check.mjs` exit 1 (the same mail; SAVES 8 is in
+  t30 for one of its two lines).
+- WALK: the gate's own misreading, not a fault of the walk or of a screen (below).
+
+NOT BUILT, 7: M6 (H2: no record of the riders carries `caps`), LEVELS (H2), M10 (S1 and H2: no count of the
+cues fired), M12.14 (the lead: the icon, Phase 4), M12.17 (B1 with the saves; B's rev is in the trials),
+JUDGED (the lead for the list, the builders for the views: list none, 70 views not set), FLOOR (Q6: "not built
+for LA2" by name; LA1 4.25:1 in colour, 4.24:1 in grey, 99.9% paired and LA8 6.27:1, 6.25:1, 100.0%, both
+passed).
+
+NOT GREEN, 2: PLAY and LANDS: no record of the play proof was on this build when the gate read them (the gate
+reads the records, it never runs the play proof, and I had not run it before this gate: mine). `node
+tools/playproof.mjs --gate 2` and `--lands` run on this same build since 9:04 AM MT; their two lines, read by
+the gate's own readers, come with the next rev. The lead's own measure of the nine pairs on this main's
+built page (his mail of 8:01 AM MT) is 9 of 9.
+
+NOT DUE, 1: M12.15 (Phase 6).
+
+### What moved since GATE T28 (on 3c65545a, 5e88c7a7's main)
+
+- NOT BUILT to PASS: M7, M8, M12.10, M12.11.
+- NOT BUILT to a state read from a record: WALK, PLAY, LANDS (CAPTURE C3's tools are on main).
+- PASS to FAIL: M12.1, M12.2 (G3's path), M12.7 (the owner's check now runs and fails).
+- FLOOR: from NOT BUILT whole to "not built for LA2" by name, two lands measured and passed.
+- M1: from 398 files and 5,839 tests passed to 521 files and 7,986.
+
+### M9 by owner
+
+The list pipeline/GROUND-MARKS.tsv on this main: 228 cards, 203 with a mark, 25 with none; by set: behaviours
+41 (31 and 10), elites 32 (23 and 9), lords 55 (51 and 4), kit 28 (26 and 2), boss 48 (48 and 0), giant 24 (24
+and 0). The gate sums the lines the tests titled "M9: ..." print and holds the sum against the list.
+
+On main 717d0290 (MEASURED, the gate's line): one line is present, the enemies' (D), tests/sim/enemies/m9.test.ts,
+31 tests: 17 with a mark, 13 without, 30 cards. Owed on main: the elites' (D2), the lords' of lands 1 to 4
+and of lands 5 to 8 (L1), the roles' (J2), the bosses' loop and the giants (J).
+
+In a scratch (a narrow worktree in /tmp, the M9 files alone by vitest, never pushed; MEASURED):
+- main and the three revs the lead named (the roles' 44a49ce7, the lords' late line fd1e8d43, the elites'
+  0841366a): 4 lines, 126 with and 26 without, 152 of 228. With J GIANTS 57fb7bc4 too: 5 lines, 170 and 26,
+  196 of 228.
+- main and the six M9 revs of the trial t30 (ENEMIES 6 f202dec5, ELITES 7 dc98c1f3, LORD 5-8 6 1ec741aa,
+  LORD RESET 614ad8d1, J GIANTS 2 49f641a5, bda85a14, which holds the roles' line): 6 files, 195 tests
+  passed, 0 failed, 6 lines: the lords of lands 1 to 4, 23 and 2; the lords of lands 5 to 8, 28 and 2; the
+  roles, 58 and 2 (60 cards: kit 20, boss 40); the bosses' loop, 44 and 0 (24 giants, 8 Breakers, the kit's
+  B1 to B4 and G1 to G4, 4 inherited giant moves); the elites, 23 and 9; the enemies, 17 and 13. Sum: 193
+  with and 28 without, 221 of 228. M9 would still read FAIL after t30: the enemies' line there counts by
+  the form played, not by the list's cell `mark`.
+- the same and ENEMIES 7 c12899f4 (t31), whose line counts by the list's cell (23 and 7): 199 with and 22
+  without, 221 of 228. Owed then, all D's: the seven land rules of the set behaviours (Briar Snags,
+  Lingering Bile, Sand Ridges, Shatter Shards, Cinder Fall, Fae Glamour, Geometric Formation; 4 with a mark
+  and 3 without), which close the list at 203 and 25. D's mail of 7:57 AM MT: "one a rev from here".
+- By owner after t30 and ENEMIES 7: whole: the elites (D2, 32 of 32), the lords (L1, 55 of 55), the kit, the
+  boss and the giant sets (J and J2, 100 of 100); owed: D, 7 of the 41 behaviours.
+
+The lead's ruling of 7:59 AM MT (in D's mail of 8:26 AM MT) stands in the gate as it was built: a card is
+counted with a mark where the list's cell `mark` is not `none`, so the six regular's cards whose mark is an
+elite's, a giant's, a boss's or a lord's count in the 23.
+
+### WALK: the gate's misreading
+
+The gate printed "WALK FAIL 180 of 188 screens and windows ...; 8 with no still". The walk itself passed
+(`node tools/walk.mjs` exit 0; its record says `pass: true`, `whole: true`, 0 failed, 814 stills): the eight
+are screens whose folder holds no layout for the window's family, which the walk says a window ("moments not
+composed for it"). MEASURED on src/ui/layouts/ of this main: app_icon and kit_swatch hold the computer's
+layouts alone (3 files each), in ipad, phoneUpright and phoneSideways (6); remap_keys holds no layout of the
+two phone families (2). The gate asked every folder in every window, 47 x 4 = 188; the other 180 have every
+still kept. The mend (a screen is owed in a window only where its folder holds a layout of that window's
+family; the eight said by name and counted apart) is built and measured in my working tree, where the gate's
+reader on this same record reads "WALK PASS 180 of 180 ...; 8 not composed for the window ... and not owed";
+it comes as its own rev with its tests, with PLAY and LANDS.
+
+### Not in the ledger yet
+
+The scaffold's two commands (`node tests/core/context-page-check.mjs` for M12.7, `node
+tests/app/save/hidden-page-check.mjs` for M12.12) are not on this main (MEASURED: neither file is in the
+tree); they become `command` rows of tools/store-seams.tsv when their files land, and `npm run seams` and the
+gate then run them by the same ledger.
+
+### Disk
+
+MEASURED 9:05 AM MT: 5.9 GB free of 25 GB; out/work/walk holds about 1.9 GB of stills.
+
 ## SEAMS (Dec 3, 2026, 7:45 AM MT): `npm run seams`, the seams' commands of M12 alone, on a built tree
 
 The ask (the lead, 7:38 AM MT): "one command that runs only the seams' commands of M12 on a built tree (the
