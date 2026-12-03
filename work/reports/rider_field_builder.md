@@ -2,6 +2,18 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 9:01 AM MT: B KEG PART d24adc35 (a keg never kills a boss's part)
+
+Not ordered by the lead: a finding of J2 (boss_roles_builder) in my file, mailed to me at 8:49 AM MT, MEASURED by J2 in the real loop (LA1.6 and LA1.9, the Warchief's fight): a Powder Keg killed the Warchief's planted standard (form 'part' from J2's rev 824e409d; 'event' on main 7fcf9876), one enemyKilled with credit, stats.kills +1.
+
+- `src/sim/field/index.ts`, usePickup, the keg: a body of the form 'part' is sorted as the boss's: one hit through enemies.damage, never enemies.kill. The contract's word: src/sim/contract/types.ts l.449 to l.453 (B15), "hit like the boss", "never removes the body by its health".
+- PICK (one new, src/sim/field/index.ts, the keg): BALANCE-build.md l.124 names the elite, the giant, the boss and the lord, and no part; a part takes the boss's pair of keg_large_hit_by_class (a part whose hpClass is 'Lord' the lord's, by the line that sorts a lord). To undo: the word 'boss'.
+- `tests/sim/field/ground.test.ts`: a part and a lord's part on screen beside an ordinary body: the ordinary one is killed, the two parts take one hit each of the boss's and the lord's pair, none is killed.
+- Not changed: a body of the form 'event' or 'child' is killed as before (ordinary to l.124's words; nobody asked).
+
+MEASURED: `npx tsc --noEmit` clean; `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 39 files, 754 passed, 0 failed, 0 skipped; `npm run build` passed. The line put back: 1 test fails. No whole npm test on this rev (the last whole, on 2579b5e0, is one line of src and one test behind it).
+NOT DONE: no ride in the real loop of mine with a keg on the standard (J2's roles are not on my tree); UNKNOWN until J2's rev and this one stand on one tree.
+
 ## Dec 3, 2026, 8:45 AM MT: B PILLAR 2579b5e0 (a Courtyard's pillars carry the class 'pillar')
 
 Main held: 7fcf9876 (no new merge; T30 has not landed by the lead's word).
@@ -31,7 +43,7 @@ The lead's mail of 8:26 AM MT: undo the word of src/sim/field/solids.ts l.166-17
 
 - `npm test`, whole, 8:29 to 8:44 AM MT, on the tree before the mend below: plan-values passed, tsc clean, vitest 523 files: 522 passed, 1 failed; 8133 tests: 8065 passed, 1 failed, 46 skipped, 21 todo; 916 s. The one failure: tests/sim/field/solids.test.ts, "a Walled Courtyard holds its pinned pillars and no solid of a cell", a test of mine that asked the old word 'small' of a pillar. Mended in that test alone (it asks 'pillar' now, the order's change; `src` untouched after the whole run).
 - After the mend: `npx vitest run tests/sim/rider tests/sim/field tests/engine-math.test.ts tests/no-clock.test.ts`: 39 files, 753 passed, 0 failed, 0 skipped. `npx tsc --noEmit` clean. `npm run build` passed.
-- A second whole `npm test` on 2579b5e0 was started at 8:45 AM MT; its count is written below when it ends.
+- A second whole `npm test` on 2579b5e0, 8:45 to 9:00 AM MT: plan-values passed, tsc clean, vitest 523 files passed, 0 failed; 8133 tests: 8066 passed, 0 failed, 46 skipped, 21 todo; 873 s.
 - Bites (`python3 /tmp/bites3.py`, tests/sim/field): the word put back to 'small': 5 tests fail in 3 files; the clearing without its props-only line: 1 test fails.
 - The ride: see above (LA1.3, both bed seeds, 3600 of 3600 steps, no throw, no end; kills 151 and 130 at the end of the minute, 18 bodies alive: read once by a console line, not kept in the test).
 
@@ -41,7 +53,6 @@ One fewer: the PICK of courtyardSolids (src/sim/field/solids.ts) is undone by th
 
 ### NOT DONE
 
-- A second whole npm test on the final tree had not ended when the mail went (see MEASURED).
 - DV20's two names and 3A5's four types: after T30 lands.
 
 ## Dec 3, 2026, 7:55 AM MT: B WAY OUT 2 fee5eb1a (the cost, and one fault of rev 1 mended)
