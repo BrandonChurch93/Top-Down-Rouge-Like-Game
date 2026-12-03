@@ -1,0 +1,132 @@
+{
+  "note": "Written by `python3 assets-src/ui-kit/wells/make.py`; never by hand. The shape of each track's well as a picture of the track picture's own size, read by the record's own measure (`measure`). `well` and `record_well` are px in from the left, the top, the right and the bottom of the picture as the measure reads it (a `turned` picture lying down); `dropped_px` counts the pixels of the measure's well that are not reached from the middle and are left out (see make.py).",
+  "measure": {
+    "file": "research/round7/compose/compose.py",
+    "blob": "a014e7210122e8c5e56dff3b9df29787f8adf28a",
+    "lines": [
+      582,
+      620
+    ],
+    "sha256": "62d84beb2385b03e6f2f2e1f9b325374ffab3df535c207993cda9078ed29384f",
+    "method": "well",
+    "lift": 30
+  },
+  "rows": {
+    "bar.boss.track": {
+      "file": "wells/bar.boss.track.well.png",
+      "sha256": "b6388278c511123fe2bd9115c215bd1e9a0fb979ffb7f8320df6df3c5069c41f",
+      "size": [
+        2074,
+        94
+      ],
+      "of": "original/redraw/bar.boss.track.track.png",
+      "of_sha256": "43a6c26b76bb40e6351c451f73b636985180ee54a18decb309d612c808a68b28",
+      "record_well": [
+        41,
+        15,
+        42,
+        17
+      ],
+      "well": [
+        41,
+        15,
+        42,
+        17
+      ],
+      "dropped_px": 0
+    },
+    "bar.groove.track": {
+      "file": "wells/bar.groove.track.well.png",
+      "sha256": "6035f62308a17cfe4354383cf2a3984c66d8ddc5ba36e49a8e0dc9113a6bd2b9",
+      "size": [
+        515,
+        30
+      ],
+      "of": "original/redraw/bar.groove.track.track.png",
+      "of_sha256": "ce4196690bb61a35ad5063588497e628a2266102b134af91d0f8f098d3fa0139",
+      "record_well": [
+        10,
+        6,
+        10,
+        7
+      ],
+      "well": [
+        10,
+        6,
+        10,
+        7
+      ],
+      "dropped_px": 0
+    },
+    "bar.health.track": {
+      "file": "wells/bar.health.track.well.png",
+      "sha256": "7ffaf1b8a703ae8ba8ba62cb64b120eda290039cab69febf2888da676238b5a6",
+      "size": [
+        943,
+        130
+      ],
+      "of": "original/redraw/bar.health.track.track.png",
+      "of_sha256": "64a156b31b529dc54f79d631a17ac15120d7daa642ab82b85ccdd7c9512a8010",
+      "record_well": [
+        26,
+        18,
+        27,
+        19
+      ],
+      "well": [
+        26,
+        18,
+        27,
+        19
+      ],
+      "dropped_px": 0
+    },
+    "bar.xp.track": {
+      "file": "wells/bar.xp.track.well.png",
+      "sha256": "a434ca5cbbb70b066d42cb59de371cc745f2ffa9d338c9f37f7864965aedb657",
+      "size": [
+        2056,
+        52
+      ],
+      "of": "original/redraw/bar.xp.track.track.webp",
+      "of_sha256": "bd7dffdb39d529597a51cd6c31712e03c5b5c611ae2e1d4b55e239061cb9ee03",
+      "record_well": [
+        9,
+        9,
+        29,
+        11
+      ],
+      "well": [
+        28,
+        9,
+        29,
+        11
+      ],
+      "dropped_px": 34
+    },
+    "scroll.track": {
+      "file": "wells/scroll.track.well.png",
+      "sha256": "a464e308ed9ee0470ecbb93d3a9ac620d390cd81cb0468f7b06491cadb53254d",
+      "size": [
+        206,
+        538
+      ],
+      "of": "original/scroll.track.webp",
+      "of_sha256": "661a3e56bd40c03538ce97dbc06d866b8bee930f0492a4ff55066cc2e2f5b748",
+      "record_well": [
+        19,
+        19,
+        20,
+        19
+      ],
+      "well": [
+        19,
+        19,
+        20,
+        19
+      ],
+      "turned": true,
+      "dropped_px": 0
+    }
+  }
+}

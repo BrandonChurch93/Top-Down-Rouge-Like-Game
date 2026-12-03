@@ -5,6 +5,8 @@
 import { beforeAll, describe, expect, it, vi } from 'vitest';
 import type { Container } from 'pixi.js';
 import { settingNumber } from '../../../src/data/index';
+import { addHazard, ticksOf } from '../../../src/sim/contract/index';
+import { GROUND_SHAPE_LOOKS, isGroundShape, riderRadius } from '../../../src/scenes/level/kinds';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { rowOf } from '../../../src/scenes/level/table';
@@ -19,6 +21,9 @@ let pixi: typeof import('pixi.js');
 beforeAll(async () => {
   vi.stubGlobal('navigator', { userAgent: 'node', maxTouchPoints: 0 });
   pixi = await import('pixi.js');
+  // A filter's program asks the page for a canvas to learn the card's float precision (the ground looks'
+  // layer, R70); here there is no page, and a canvas with no context is the engine's 'not known'.
+  pixi.DOMAdapter.set({ ...pixi.DOMAdapter.get(), createCanvas: () => ({ getContext: () => null }) as never });
   viewModule = await import('../../../src/scenes/level/view');
 });
 
@@ -293,6 +298,8 @@ describe('the view\'s turns of the wash\'s gate (R28)', () => {
     for (const c of (scene.root.children[0] as Container).children as Container[]) {
       if (!c.visible) continue;
       if (c.label === WASH_TURN) (c as unknown as { render(renderer: unknown): void }).render(r.it);
+      // The ground looks' layer (view.ts, GROUND_LAYER; R70) is no part: its parts are drawn in its place.
+      else if (c.label === viewModule.GROUND_LAYER) for (const g of c.children as Container[]) { if (g.visible) out.push({ open: px.testsOn > 0, depth: px.rangeNow[0]!, laid: px.fragment(0) }); }
       else out.push({ open: px.testsOn > 0, depth: px.rangeNow[0]!, laid: px.fragment(0) });
     }
     return out;
@@ -342,6 +349,64 @@ describe('the view\'s turns of the wash\'s gate (R28)', () => {
       }
       scene.destroy();
     }
+  });
+
+  it('shuts the gate before the ground looks\' layer where a wash stood open before it (R70): no part of the layer is counted as a wash', () => {
+    const name = PHASE_1_WINDOWS[0];
+    const dev = demoScene(aspectOf(name));
+    // One mark at the first moment of its tell, a cone from its point: its front has not left the point, so
+    // its wash is its last part (what the table lays is read below, not believed); and after it in the
+    // list a ground look of the knight's weapons.
+    const R = riderRadius();
+    const { x, y } = dev.state.rider.pos;
+    const tick = dev.state.clock.tick;
+    const span = ticksOf(settingNumber('arrival_grace_s'));
+    dev.state.hazards = [];
+    addHazard(dev.state, { ownerId: -1, owner: 'boss', attack: 'a test', class: 'Hit', phase: 'tell', shape: { kind: 'sector', x, y, rInner: 0, rOuter: R * 2, dir: 0, halfAngle: Math.PI / 4 }, tellAt: tick, liveAt: tick + span, endAt: tick + span * 2, once: false, own: {} });
+    dev.state.shapes = [{ id: 1, slot: 0, weapon: GROUND_SHAPE_LOOKS[0]!, form: 'base', from: tick, until: tick + span, phase: 'live', shape: { kind: 'circle', x, y, r: R } }];
+    const model = new SceneModel();
+    model.tick(dev.state, dev.events);
+    // What the table lays, in the list's order: a wash, a part that is none, or a part of a ground look.
+    const want: ('wash' | 'plain' | 'ground')[] = [];
+    for (const item of copy(model.list(dev.state, 0))) {
+      const rec = recorder();
+      const washed: boolean[] = [];
+      const add = rec.sink.add;
+      rowOf(item.kind).parts(item, { ...rec.sink, add: (...a) => { washed.push(false); add(...a); }, wash: (...a) => { washed.push(true); add(...a); } });
+      const ground = item.kind === 'shape' && isGroundShape(item.look);
+      rec.parts.forEach((p, k) => { if (p.sx !== 0 && p.sy !== 0 && p.alpha > 0) want.push(ground ? 'ground' : washed[k]! ? 'wash' : 'plain'); });
+    }
+    const first = want.indexOf('ground');
+    // The state is the one the test is about: a wash right before the first ground part, or nothing is proved.
+    expect(first).toBeGreaterThan(0);
+    expect(want[first - 1]).toBe('wash');
+    const size = windowPx(name);
+    const scene = new viewModule.LevelView();
+    scene.resize(size.width, size.height);
+    scene.tick(dev.state, dev.events);
+    for (let round = 0; round < 2; round++) {
+      scene.draw(dev.state, 0);
+      const px = new Pixels(1);
+      const r = renderer(px, false);
+      const got = drawn(scene, px, r);
+      expect(got.length).toBe(want.length);
+      // The gate stands open for the washes and for no other part: not for a part of the ground looks' layer.
+      expect(got.map((g) => g.open)).toEqual(want.map((w) => w === 'wash'));
+      expect(got[first]!.laid).toBe(true);
+      expect(px.testsOn).toBe(0);
+      expect(r.asked.forgot).toBe(r.asked.forced);
+    }
+    // RED CONTROL: with the turn before the layer taken out of the picture, the layer's part is drawn with
+    // the gate open, and this test's judge says so.
+    const box = scene.root.children[0] as Container;
+    const layer = (box.children as Container[]).find((c) => c.label === viewModule.GROUND_LAYER)!;
+    const turn = box.children[box.getChildIndex(layer) - 1] as Container;
+    expect(turn.label).toBe(WASH_TURN);
+    expect(turn.visible).toBe(true);
+    turn.visible = false;
+    const px = new Pixels(1);
+    expect(drawn(scene, px, renderer(px, false))[first]!.open).toBe(true);
+    scene.destroy();
   });
 
   it('leaves the graphics card alone where a mask holds the stencil: the washes are laid uncounted', () => {

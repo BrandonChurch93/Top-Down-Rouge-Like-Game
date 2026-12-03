@@ -28,6 +28,18 @@ export function planNumbers(): { accountVersion: number; runVersion: number; wal
   return { accountVersion: Number(versions[1]), runVersion: Number(versions[2]), walletMax: Number(bound[1]!.replace(/,/g, '')) };
 }
 
+const ADDENDUM_012 = 'kit/addenda/012-sizes-and-lengths.md';
+/** The old tab's time to reply, as kit/addenda/012-sizes-and-lengths.md writes it (The settings; rule 5). */
+export function addendumReplyS(): number {
+  // The name is the one the save's reader asks the data for: a reader that asks another name finds no line here.
+  return Number(oneLine(ADDENDUM_012, new RegExp('^- `' + SAVE_SETTING_NAMES.takeOverReply + '` = ([\\d.]+) s$'))[1]);
+}
+/** The notice of an old tab that lost its claim and the notice's offer, as rule 5 of that addendum names them. */
+export function addendumNotice(): { says: string; offers: string } {
+  const m = oneLine(ADDENDUM_012, /^5\. Take over\..* it shows the notice `([^`]+)` with `([^`]+)`\./);
+  return { says: m[1]!, offers: m[2]! };
+}
+
 const numberSetting = (value: number): Setting => ({ kind: 'number', raw: String(value), value, parsed: true });
 
 /**
@@ -40,6 +52,7 @@ export function planSource(): Record<string, Setting | undefined> {
     [SAVE_SETTING_NAMES.accountVersion]: numberSetting(plan.accountVersion),
     [SAVE_SETTING_NAMES.runVersion]: numberSetting(plan.runVersion),
     [SAVE_SETTING_NAMES.walletMax]: numberSetting(plan.walletMax),
+    [SAVE_SETTING_NAMES.takeOverReply]: numberSetting(addendumReplyS()),
   };
   return { ...lacking, ...(settings as Record<string, Setting | undefined>) };
 }

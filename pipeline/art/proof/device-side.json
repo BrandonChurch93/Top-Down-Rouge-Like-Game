@@ -19,7 +19,7 @@
     "pool": 295,
     "dynamicShapes": 1,
     "pictures": 0,
-    "standIns": 32,
+    "standIns": 25,
     "standInIds": [
       "level.ground",
       "level.rider",
@@ -45,14 +45,7 @@
       "level.guard.spark",
       "level.burst",
       "level.ring",
-      "level.number",
-      "level.ground.LA2",
-      "level.ground.LA3",
-      "level.ground.LA4",
-      "level.ground.LA5",
-      "level.ground.LA6",
-      "level.ground.LA7",
-      "level.ground.LA8"
+      "level.number"
     ]
   },
   "held": {
@@ -66,11 +59,11 @@
     ],
     "ground": false,
     "counts": {
-      "parts": 275,
-      "pool": 295,
+      "parts": 395,
+      "pool": 395,
       "dynamicShapes": 1,
-      "pictures": 13,
-      "standIns": 25,
+      "pictures": 133,
+      "standIns": 16,
       "standInIds": [
         "level.ground",
         "level.enemy",
@@ -87,16 +80,7 @@
         "level.solid.long",
         "level.prop",
         "level.weapon.trace",
-        "level.weapon.spark",
-        "level.guard.spark",
-        "level.ring",
-        "level.ground.LA2",
-        "level.ground.LA3",
-        "level.ground.LA4",
-        "level.ground.LA5",
-        "level.ground.LA6",
-        "level.ground.LA7",
-        "level.ground.LA8"
+        "level.ring"
       ]
     },
     "bodies": {
@@ -127,11 +111,11 @@
     "faults": [],
     "ground": true,
     "counts": {
-      "parts": 240,
-      "pool": 295,
+      "parts": 360,
+      "pool": 395,
       "dynamicShapes": 1,
-      "pictures": 239,
-      "standIns": 16,
+      "pictures": 359,
+      "standIns": 7,
       "standInIds": [
         "level.enemy",
         "level.enemy.form",
@@ -139,16 +123,7 @@
         "level.elite.going",
         "level.shot",
         "level.weapon.trace",
-        "level.weapon.spark",
-        "level.guard.spark",
-        "level.ring",
-        "level.ground.LA2",
-        "level.ground.LA3",
-        "level.ground.LA4",
-        "level.ground.LA5",
-        "level.ground.LA6",
-        "level.ground.LA7",
-        "level.ground.LA8"
+        "level.ring"
       ]
     },
     "bodies": {
@@ -171,8 +146,8 @@
   },
   "file": {
     "file": "pipeline/art/proof/Dusk Knight - the level through the door on a device held to 2048 px, la1 refused, seed 20261202 tick 1800 - 1920x1080.png",
-    "bytes": 161419,
-    "sha256": "ca3f771285b02772d719caf80ee49d4844d5f1d0f6a840de71a78f3444691a51"
+    "bytes": 166991,
+    "sha256": "1fdf0ebe31021d0831e10395e9f706bef00e14e5d81ef20855ef9192be8cbe24"
   },
   "outside": 0,
   "errors": []
