@@ -17,7 +17,10 @@
 //                         first-launch route of each (--routes both | returning for more), the level of the first ride
 //                         and the model's seeds unless --level, --seeds say; writes out/work/playproof/phase-1.json
 //                         { commit, tree, dirty, dist: { files, bytes, sha256 }, pairs: [{ pair, pass, routes: [{ route,
-//                         seed, end, steps, hash, checkpoints, equal, stills }] }] }. With --pairs the pairs played are
+//                         seed, end, steps, hash, checkpoints, equal, stills, steers, answers }] }] }; `answers` is
+//                         { given, asGiven, neverGiven: { kind: count }, never, chestSkips, focus, focusApart }: the
+//                         rider's answers, how many the page took as given, and the page's inputs he never gave
+//                         (`never` is their sum: 0 when the device presses what he says). With --pairs the pairs played are
 //                         laid into the record of the same commit, tree and site (so the windows can run side by side).
 //   --pairs a-b,c-d       only these windows and inputs of the grid (wide-keyboard,ipad-touch,phoneUpright-touch)
 //   --text-change PCT     with --live: the Text size set to PCT once inside each run (the app then sends the input 'view')
@@ -187,6 +190,89 @@ export function padScript(buttons = SEAM.pad.buttons) {
 }
 
 /**
+ * The focus of the keys and the controller, followed as the app keeps it (src/app/inputs/intents.ts, Focus;
+ * tests/capture/playproof.test.ts holds the two side by side): on a screen it did not stand on, or when its
+ * control no longer takes a press, the first control that does; kept else; a move goes round. The app asks
+ * for its focus at every picture it draws and at every press of a key or a button, so the proof calls `on`
+ * at those same moments with the controls of that moment. Where the page gives its focus
+ * (window.showcase.focus()) the proof reads it and `set` brings the follower to it.
+ */
+export function focusFollower(noFocus = SEAM.noFocus) {
+  let key = '';
+  let id = null;
+  const live = (controls) => controls.filter((c) => c.enabled && !noFocus.includes(c.id));
+  const follower = {
+    on(screen, controls) {
+      const here = `${screen.id}/${screen.moment}`;
+      const list = live(controls);
+      if (here !== key || id === null || !list.some((c) => c.id === id)) { key = here; id = list[0]?.id ?? null; }
+      return id;
+    },
+    move(screen, controls, step = 1) {
+      const list = live(controls);
+      const now = follower.on(screen, controls);
+      if (now === null || list.length < 2) return false;
+      id = list[(list.findIndex((c) => c.id === now) + step + list.length) % list.length].id;
+      return true;
+    },
+    /** The focus as the page gave it: taken where it is a control that takes a press on this screen. */
+    set(screen, controls, read) {
+      if (!live(controls).some((c) => c.id === read)) return false;
+      key = `${screen.id}/${screen.moment}`;
+      id = read;
+      return true;
+    },
+  };
+  return follower;
+}
+
+/** The inputs of an open reward (a hand, a chest, a prompt): what a rider answers with, and what a press on a wrong control sends. */
+export const ANSWER_KINDS = ['pick', 'reroll', 'banish', 'hold', 'skip', 'confirm', 'cancel', 'prompt'];
+
+/**
+ * What the page took of the rider's answers. `inputs`: the page's replay. `asked`: the state-reading rider's
+ * answers in their order, each with the step it was given at, the hand's number and the place in `stood`
+ * (he gives an answer again at every step until the page takes it: the same answer on the same hand or
+ * chest is one answer). `stood`: the screens of the run with the step each stood from.
+ * Gives: `given`, the answers he gave; `asGiven`, how many of them the page took as he gave them; `neverGiven`,
+ * the page's inputs of an open reward that are no answer of his, by kind (a pick of another card is a
+ * `pick`); `never`, their sum; `chestSkips`, the Skip of a chest's reveal, which the proof presses itself
+ * where he asked for Collect and which is no fault.
+ * PICK (the lead's ruling of Dec 2, 11:06 PM MT, point 3, names the counts and no rule for an answer given
+ * again): the same answer on the same hand or chest, while the same screen stands, is one answer.
+ * PICK (the same ruling, "so the gate can fail PLAY on a count above 0 from Phase 2"): the counts are said in
+ * the route's line and kept in the record; they fail no route here.
+ */
+export function answersTaken(inputs, asked, stood, chestScreen = SEAM.screens.chest) {
+  const same = (x, y) => x.type === y.type && x.position === y.position && x.prompt === y.prompt && x.choice === y.choice && x.rise === y.rise;
+  const groups = [];
+  for (const e of asked) {
+    const last = groups[groups.length - 1];
+    if (last && same(last, e) && last.hand === e.hand && last.stood === e.stood) continue;
+    groups.push({ ...e, taken: 0 });
+  }
+  const lastAt = (list, tick) => { let found = null; for (const e of list) { if (e.step > tick) break; found = e; } return found; };
+  const out = { given: groups.length, asGiven: 0, neverGiven: {}, never: 0, chestSkips: 0 };
+  for (const input of inputs) {
+    if (!ANSWER_KINDS.includes(input.type)) continue;
+    const g = lastAt(groups, input.tick);
+    const mine = { type: input.type, position: input.type === 'pick' ? input.position : undefined, prompt: input.prompt, choice: input.prompt === 'chestChoice' ? JSON.stringify(input.choice ?? null) : undefined, rise: input.prompt === 'revive' ? input.rise : undefined };
+    if (g !== null && same(g, mine)) {
+      // The same answer taken twice is two answers of two rewards that stood back to back.
+      if (g.taken > 0) out.given += 1;
+      g.taken += 1;
+      out.asGiven += 1;
+      continue;
+    }
+    if (input.type === 'skip' && lastAt(stood, input.tick)?.id === chestScreen) { out.chestSkips += 1; continue; }
+    const kind = input.type === 'prompt' ? String(input.prompt) : input.type;
+    out.neverGiven[kind] = (out.neverGiven[kind] ?? 0) + 1;
+    out.never += 1;
+  }
+  return out;
+}
+
+/**
  * The inputs of the proof on a window; the first is the one the first-launch route is played with when not all are.
  * PICK (ruling O2 of the manager asks for both routes proven and names no input for each): the first-launch
  * route is played by the window's own input (touch on a touch window, else the keyboard); --first-launch all
@@ -258,39 +344,58 @@ function needControl(controls, id, what) {
   return control;
 }
 
-/** The device under test. Each gives press(control, controls), steer(x, y), rest() and a count of its events. */
+/**
+ * The device under test. Each gives press(control, controls, screen, look), steer(x, y), rest(), saw(screen,
+ * controls) for every picture the proof draws, and a count of its events. `look` gives the screen and its
+ * controls afresh; a press gives false when the control went or takes no press by the time the focus is there.
+ */
 function driver(input, { page, cdp }, grid, zonePct) {
   const sent = { events: 0 };
-  // The focus of the keys and the controller, as the app keeps it (src/app/inputs/intents.ts, Focus): on a
-  // new screen the first control that takes a press; kept while the screen stands; a move goes round.
-  const focus = { key: '', id: null };
-  const focusSteps = (control, controls, screen) => {
-    const live = controls.filter((c) => c.enabled && !SEAM.noFocus.includes(c.id));
-    const key = `${screen.id}/${screen.moment}`;
-    if (key !== focus.key || !live.some((c) => c.id === focus.id)) { focus.key = key; focus.id = live[0]?.id ?? null; }
-    const from = live.findIndex((c) => c.id === focus.id);
-    const to = live.findIndex((c) => c.id === control.id);
-    if (to < 0) return -1;
-    focus.id = control.id;
-    return (to - from + live.length) % live.length;
+  // The focus of the keys and the controller. Where the page gives it (window.showcase.focus(), a thin call
+  // onto the app's own) it is read; where it does not, it is reckoned as the app keeps it. The app asks for it
+  // at a picture only once a key or a button was the last device (src/app/game.ts, paint): `used` says when.
+  // PICK (the lead's ruling of Dec 2, 11:06 PM MT, point 2, "until it stands, reckon it at every picture the
+  // proof draws"): reckoned by the follower above at each picture and at each press, as intents.ts keeps it.
+  const focus = focusFollower();
+  let used = false;
+  const saw = (screen, controls) => { if (used) focus.on(screen, controls); };
+  const readFocus = () => page.evaluate(() => (typeof window.showcase.focus === 'function' ? window.showcase.focus() : undefined));
+  /** Goes to a control one move at a time, with the controls of each moment, and confirms on it. */
+  const walk = async (what, control, controls, screen, look, next, confirm) => {
+    if (SEAM.noFocus.includes(control.id)) throw new Error(`The ${what} has no way to the control ${control.id}.`);
+    for (let moved = 0; ; moved++) {
+      const now = moved === 0 || !look ? { screen, controls } : await look();
+      if (!now.controls.some((c) => c.id === control.id && c.enabled)) return false;
+      const reckoned = focus.on(now.screen, now.controls);
+      // The page's focus, read: undefined where the page has no such call, null where no key and no button
+      // was used yet (a press then takes the first control, as the follower has it).
+      const read = (await readFocus()) ?? null;
+      if (read !== null) sent.focus = 'read';
+      else sent.focus ??= 'reckoned';
+      // Where the page's focus is not where the proof's presses alone would have put it, the page moved it
+      // by itself (a stick held into a hand that was not at rest first, for one): counted, and followed.
+      if (read !== null && read !== reckoned) { sent.focusApart = (sent.focusApart ?? 0) + 1; focus.set(now.screen, now.controls, read); }
+      if ((read ?? reckoned) === control.id) { await confirm(); return true; }
+      if (moved > now.controls.length) throw new Error(`The ${what} has no way to the control ${control.id}.`);
+      await next();
+      focus.move(now.screen, now.controls, 1);
+    }
   };
 
   if (input === 'keyboard') {
     let held = [];
-    const tap = async (code) => { await page.keyboard.press(code); sent.events += 2; };
+    const tap = async (code) => { await page.keyboard.press(code); used = true; sent.events += 2; };
     return {
       sent,
-      async press(control, controls, screen) {
-        if (SEAM.controls.isCard(control.id) && screen.id === SEAM.screens.hand) return tap(SEAM.keys.card(controls.filter((c) => SEAM.controls.isCard(c.id)).findIndex((c) => c.id === control.id)));
-        const steps = focusSteps(control, controls, screen);
-        if (steps < 0) throw new Error(`The keyboard has no way to the control ${control.id}.`);
-        for (let i = 0; i < steps; i++) await tap(SEAM.keys.next);
-        return tap(SEAM.keys.confirm);
+      saw,
+      async press(control, controls, screen, look) {
+        if (SEAM.controls.isCard(control.id) && screen.id === SEAM.screens.hand) { await tap(SEAM.keys.card(controls.filter((c) => SEAM.controls.isCard(c.id)).findIndex((c) => c.id === control.id))); return true; }
+        return walk('keyboard', control, controls, screen, look, () => tap(SEAM.keys.next), () => tap(SEAM.keys.confirm));
       },
       async steer(x, y) {
         const want = keysOf(x, y);
         for (const code of held.filter((k) => !want.includes(k))) { await page.keyboard.up(code); sent.events += 1; }
-        for (const code of want.filter((k) => !held.includes(k))) { await page.keyboard.down(code); sent.events += 1; }
+        for (const code of want.filter((k) => !held.includes(k))) { await page.keyboard.down(code); used = true; sent.events += 1; }
         held = want;
       },
       pause: () => tap(SEAM.keys.pause),
@@ -309,6 +414,7 @@ function driver(input, { page, cdp }, grid, zonePct) {
     const lift = async () => { if (finger !== null) { await touch('touchEnd', []); finger = null; } };
     return {
       sent,
+      saw() {},
       async press(control) {
         // One finger: it leaves the stick to press, as a thumb does.
         await lift();
@@ -316,6 +422,7 @@ function driver(input, { page, cdp }, grid, zonePct) {
         const at = await pagePoint(page, p.x, p.y);
         await touch('touchStart', [at]);
         await touch('touchEnd', []);
+        return true;
       },
       async steer(x, y) {
         if (x === 0 && y === 0) return lift();
@@ -336,26 +443,27 @@ function driver(input, { page, cdp }, grid, zonePct) {
     };
   }
 
-  // The controller: its state is set in the page, and the page reads it when asked for steps.
+  // The controller: its state is set in the page, and the page reads it when asked for steps. The stick
+  // stays held through a hand, a chest and a menu, as a player's does (the lead's ruling of Dec 2, 11:06 PM MT).
   const poll = () => call(page, 'advance', SEAM.pad.pollSteps);
   const button = async (index) => {
     await page.evaluate((i) => window.__proofPad.button(i, true), index);
     await poll();
     await page.evaluate((i) => window.__proofPad.button(i, false), index);
     await poll();
+    used = true;
     sent.events += 2;
   };
   return {
     sent,
+    saw,
     connect: () => page.evaluate(() => window.__proofPad.connect()),
-    async press(control, controls, screen) {
-      const steps = focusSteps(control, controls, screen);
-      if (steps < 0) throw new Error(`The controller has no way to the control ${control.id}.`);
-      for (let i = 0; i < steps; i++) await button(SEAM.pad.next);
-      return button(SEAM.pad.confirm);
+    press(control, controls, screen, look) {
+      return walk('controller', control, controls, screen, look, () => button(SEAM.pad.next), () => button(SEAM.pad.confirm));
     },
     async steer(x, y) {
       await page.evaluate((values) => window.__proofPad.axes(values), axesOf(x, y, grid));
+      if (x !== 0 || y !== 0) used = true;
       sent.events += 1;
     },
     pause: () => button(SEAM.pad.pause),
@@ -399,24 +507,37 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
   const stills = [];
   const met = [];
   const laid = new Set();
+  // Every picture the proof draws goes through here: the app asks for its focus at a picture, so the device
+  // that follows the focus is told the screen and the controls of that moment.
+  const picture = async (draw) => {
+    const out = await draw();
+    device.saw(await call(page, 'screen'), await call(page, 'controls'));
+    return out;
+  };
+  const keep = (name) => picture(() => still(page, dir, name, stills));
+  /** The screens of the route with the step each stood from, in their order (the last is the one that stands). */
+  const stood = [];
   const meet = async (screen, clock) => {
     const key = screen.id;
+    if (stood[stood.length - 1]?.id !== key) stood.push({ id: key, step: clock?.step ?? 0 });
     laid.add(`${screen.id}/${screen.moment}`);
     if (met.includes(key)) return;
     met.push(key);
-    await still(page, dir, `${routeName}-${key}${clock ? `-step${clock.step}` : ''}`, stills);
+    await keep(`${routeName}-${key}${clock ? `-step${clock.step}` : ''}`);
   };
   // The app loads a screen's layout the first time the screen shows, and a picture waits for it: the
   // controls of a screen not yet drawn on this page are asked for after one picture.
   const controlsNow = async (screen) => {
     const key = `${screen.id}/${screen.moment}`;
-    if (!laid.has(key)) { await call(page, 'renderGame'); laid.add(key); }
+    if (!laid.has(key)) { await picture(() => call(page, 'renderGame')); laid.add(key); }
     const controls = await call(page, 'controls');
     if (controls.length) return controls;
     // A screen that gives no control at all has not been laid yet: one picture, and the controls are asked for again.
-    await call(page, 'renderGame');
+    await picture(() => call(page, 'renderGame'));
     return call(page, 'controls');
   };
+  /** The screen and its controls afresh, for a device that goes to a control one move at a time. */
+  const look = async () => { const now = await call(page, 'screen'); return { screen: now, controls: await controlsNow(now) }; };
 
   // The seed of the rider's run, for the run this route starts from a screen.
   const seeded = await page.evaluate((seed) => {
@@ -428,7 +549,7 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
     const id = SEAM.lead(screen);
     if (id === null || guard > 12) throw new Error(`The route ${routeName} stands on the screen ${screen.id}${screen.moment ? `/${screen.moment}` : ''} and the proof knows no control that leads on.`);
     const controls = await controlsNow(screen);
-    await device.press(needControl(controls, id, `the way on from ${screen.id}`), controls, screen);
+    await device.press(needControl(controls, id, `the way on from ${screen.id}`), controls, screen, look);
     // A press that the page takes only when asked for a step: one step, when nothing moved by itself.
     const now = await call(page, 'screen');
     if (now.id === screen.id && now.moment === screen.moment && (await call(page, 'clock')) === null) await call(page, 'advance', 1);
@@ -448,6 +569,8 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
   const started = Date.now();
   let advanceMs = 0;
   let asked = null;
+  /** The answers of the state-reading rider that are no steering, with the step each was given at. */
+  const answers = [];
   const advanceUntil = async (steps) => {
     const t = Date.now();
     const r = await call(page, 'advanceUntil', steps);
@@ -456,15 +579,14 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
     clock = r.clock;
     if (clock !== null && clock.minute !== minute) {
       minute = clock.minute;
-      if (!SEAM.screens.results.includes(screen.id)) await still(page, dir, `${routeName}-minute${String(minute).padStart(2, '0')}`, stills);
+      if (!SEAM.screens.results.includes(screen.id)) await keep(`${routeName}-minute${String(minute).padStart(2, '0')}`);
     }
   };
   const pressHere = async (id) => {
     const controls = await controlsNow(screen);
     const control = needControl(controls, id, `the screen ${screen.id}`);
     if (!control.enabled) return false;
-    await device.press(control, controls, screen);
-    return true;
+    return (await device.press(control, controls, screen, look)) !== false;
   };
 
   // The rider who reads the page's state: he says what his device sends, the proof sends it, one step is taken.
@@ -497,7 +619,7 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
       clock = r.clock;
       if (clock !== null && clock.minute !== minute) {
         minute = clock.minute;
-        if (!SEAM.screens.results.includes(screen.id)) await still(page, dir, `${routeName}-minute${String(minute).padStart(2, '0')}`, stills);
+        if (!SEAM.screens.results.includes(screen.id)) await keep(`${routeName}-minute${String(minute).padStart(2, '0')}`);
       }
       await relayNow();
       // --text-change PCT: the Text size is changed once inside the run; the app then sends the rules the
@@ -510,10 +632,11 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
       if (live.options?.quickChests !== undefined && optionsGiven.length === 0 && collected > 0 && clock !== null && SEAM.screens.run.includes(screen.id)) await give({ quickChests: live.options.quickChests });
       if (r.inputs.length === 0) continue;
       await meet(screen, clock);
-      const stood = `${clock.step}`;
+      const stoodAt = `${clock.step}`;
       for (const input of r.inputs) {
         if (input.type === 'steer') { aim = { x: input.x, y: input.y }; asked.push({ step: clock.step, x: aim.x, y: aim.y }); await device.steer(aim.x, aim.y); continue; }
         const controls = await controlsNow(screen);
+        if (ANSWER_KINDS.includes(input.type)) answers.push({ step: clock.step, hand: clock.handNo, stood: stood.length, type: input.type, position: input.type === 'pick' ? input.position : undefined, prompt: input.prompt, choice: input.prompt === 'chestChoice' ? JSON.stringify(input.choice ?? null) : undefined, rise: input.prompt === 'revive' ? input.rise : undefined });
         if (input.type === 'resume') await device.resume(controls);
         else {
           let id = null;
@@ -529,7 +652,7 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
           }
           control ??= controls.find((c) => c.enabled && !SEAM.noFocus.includes(c.id));
           if (!control) throw new Error(`The screen ${screen.id} gives no control for the rider's ${JSON.stringify(input)}; it gives: ${controls.map((c) => c.id).join(', ') || 'none'}.`);
-          await device.press(control, controls, screen);
+          await device.press(control, controls, screen, look);
         }
         // A finger that pressed left the stick: the heading he holds is given again once the ride shows
         // (a finger that lands while a reward is open is no stick to the app).
@@ -542,7 +665,7 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
       again = said === lastSaid && r.inputs.some((i) => i.type !== 'steer') ? again + 1 : 0;
       lastSaid = said;
       if (again > LIVE_STALL) throw new Error(`The page does not take the rider's ${JSON.stringify(r.inputs)} on the screen ${screen.id} (pressed ${again} times, step ${clock?.step}).`);
-      same = `${clock?.step}` === stood ? same + 1 : 0;
+      same = `${clock?.step}` === stoodAt ? same + 1 : 0;
       if (same > LIVE_CHUNK) throw new Error(`The page takes no step on the screen ${screen.id} after the rider's ${JSON.stringify(r.inputs)}.`);
     }
   }
@@ -617,6 +740,8 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
     const near = (e, t) => t !== undefined && Math.abs(t.x - e.x) <= STEER_NEAR && Math.abs(t.y - e.y) <= STEER_NEAR;
     steers = { asked: asked.length, asGiven: asked.filter((e) => near(e, took.get(e.step)) || near(e, took.get(e.step + 1))).length };
   }
+  // What the page took of the answers the state-reading rider gave.
+  const taken = asked !== null ? { ...answersTaken(file.inputs, answers, stood), focus: device.sent.focus ?? 'none', focusApart: device.sent.focusApart ?? 0 } : null;
   // The view the run carries (work/CAMERA.md): the start's, and the inputs of type view the page recorded. The
   // proof writes neither: both go to the headless replay as the page recorded them.
   const viewInputs = file.inputs.filter((i) => i.type === 'view');
@@ -625,7 +750,7 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
   const view = { start: file.start?.view ?? null, inputs: viewInputs.length, withHudTop: viewInputs.filter((i) => i.hudTop !== undefined).length, list: viewInputs.slice(0, 4).map((i) => ({ ...i })) };
   return {
     route: routeName, words: route.words, seeded, screens: met, stills, end: run.end, steps: run.step, tick: run.tick, hash: run.hash, view, options,
-    picked, collected, steers, askedSteers: process.env.PROOF_DEBUG ? asked : undefined, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
+    picked, collected, steers, answers: taken, askedSteers: process.env.PROOF_DEBUG ? asked : undefined, deviceEvents: device.sent.events, wallMs: Date.now() - started, advanceMs, replay: file,
   };
 }
 
@@ -997,7 +1122,7 @@ export async function main(a = args()) {
         }
         if (!result.pass) failed++;
         results.push(result);
-        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given, ` : ''}${r.view ? `view at start ${r.view.start ? `${r.view.start.w} x ${r.view.start.h}, ${r.view.start.hudTop === undefined ? 'no hudTop' : `hudTop ${r.view.start.hudTop}`}` : 'none'}, ${r.view.inputs} view input(s), ${r.view.withHudTop} with hudTop${r.view.list.length ? ` (${r.view.list.map((v) => `tick ${v.tick}: ${v.w} x ${v.h}, hudTop ${v.hudTop}`).join('; ')})` : ''}, ` : ''}${r.options && (r.options.start || r.options.given.length || r.options.inputs.length) ? `options: at start ${r.options.start ? JSON.stringify(r.options.start) : 'none'}, given by the proof ${r.options.given.map((g) => JSON.stringify(g)).join(' ') || 'none'}, in the page's replay ${r.options.inputs.map((g) => JSON.stringify(g)).join(' ') || 'none'}, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
+        const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given, ` : ''}${r.answers ? `${r.answers.asGiven} of the rider's ${r.answers.given} answers taken as given, ${r.answers.never ? `${r.answers.never} INPUT(S) THE RIDER NEVER GAVE (${Object.entries(r.answers.neverGiven).map(([k, n]) => `${n} ${k}`).join(', ')})` : '0 inputs the rider never gave'}${r.answers.focus === 'none' ? '' : `, the focus ${r.answers.focus}${r.answers.focus === 'read' ? ` (${r.answers.focusApart} time(s) not where the proof's presses put it)` : ''}`}, ` : ''}${r.view ? `view at start ${r.view.start ? `${r.view.start.w} x ${r.view.start.h}, ${r.view.start.hudTop === undefined ? 'no hudTop' : `hudTop ${r.view.start.hudTop}`}` : 'none'}, ${r.view.inputs} view input(s), ${r.view.withHudTop} with hudTop${r.view.list.length ? ` (${r.view.list.map((v) => `tick ${v.tick}: ${v.w} x ${v.h}, hudTop ${v.hudTop}`).join('; ')})` : ''}, ` : ''}${r.options && (r.options.start || r.options.given.length || r.options.inputs.length) ? `options: at start ${r.options.start ? JSON.stringify(r.options.start) : 'none'}, given by the proof ${r.options.given.map((g) => JSON.stringify(g)).join(' ') || 'none'}, in the page's replay ${r.options.inputs.map((g) => JSON.stringify(g)).join(' ') || 'none'}, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
         const line = `playproof: ${result.pass ? 'PASS' : 'FAIL'}  ${name}  ${said}${result.faults.length ? `${said ? ' | ' : ''}${result.faults.join('; ')}` : ''}`;
         lines.push(line);
         console.log(line);
@@ -1020,7 +1145,7 @@ export async function main(a = args()) {
         pair: `${r.window}-${r.input}`, window: r.window, input: r.input, pass: r.pass && !moved, faults: r.faults,
         routes: r.routes.map((x) => ({
           route: x.route, seed: x.seed, tried: x.tried, end: x.end?.route ?? null, cleared: x.end?.route === 'clear', steps: x.steps, tick: x.tick, hash: x.hash,
-          checkpoints: x.checkpoints, equal: x.headless.equal, stills: x.stills, view: x.view, options: x.options, wallMs: x.wallMs,
+          checkpoints: x.checkpoints, equal: x.headless.equal, stills: x.stills, view: x.view, options: x.options, steers: x.steers, answers: x.answers, wallMs: x.wallMs,
         })),
       }));
       // PICK (the lead's ruling of the gate, Dec 2, 9:34 PM MT, names one record of nine pairs and not how it is filled): a run of some pairs (--pairs)

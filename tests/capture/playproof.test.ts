@@ -1,7 +1,9 @@
 // The parts of tools/playproof.mjs with no browser in them: a rider's replay turned into device actions.
 // The whole proof runs in the machine's Chromium (`node tools/playproof.mjs`), not here.
 import { describe, expect, it } from 'vitest';
-import { GATE_PHASES, INPUTS, OUT, SEAM, WINDOWS, axesOf, firstLaunchInput, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import { ANSWER_KINDS, GATE_PHASES, INPUTS, OUT, SEAM, WINDOWS, answersTaken, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import { Focus } from '../../src/app/inputs/intents';
+import { Stream, hashString } from '../../src/core/rng';
 import { STEER_GRID, firstRideStart } from '../../src/sim/index';
 import type { InputEvent, ReplayFile } from '../../src/sim/index';
 import showcase from '../../config/showcase.json';
@@ -97,5 +99,113 @@ describe('the gate of a phase (--gate N)', () => {
 
   it('keeps one record a phase beside the stills', () => {
     for (const phase of GATE_PHASES) expect(gateRecord(phase)).toBe(`${OUT}/phase-${phase}.json`);
+  });
+});
+
+describe('the focus of the keys and the controller, followed', () => {
+  const hand = SEAM.screens.hand;
+  const box = (id: string, enabled = true) => ({ id, enabled });
+  const cards = [box(SEAM.controls.card(0)), box(SEAM.controls.card(1)), box(SEAM.controls.card(2))];
+
+  it('stands where the app\'s own focus stands, move by move, while screens and controls change', () => {
+    // The app's Focus and the proof's follower side by side over a walk drawn from the build's own random
+    // stream: screens that come and go, controls that stop taking a press, moves both ways.
+    const app = new Focus();
+    const proof = focusFollower();
+    const draw = new Stream(hashString('capture/focus'), 'capture/focus');
+    const kinds = ['screen', 'controls', 'next', 'back'] as const;
+    const ids = [...cards.map((c) => c.id), SEAM.controls.pause, 'a', 'b'];
+    const screens = [{ id: hand, moment: null }, { id: SEAM.screens.chest, moment: null }, { id: hand, moment: 'again' }];
+    let screen = screens[0]!;
+    let controls = ids.map((id) => box(id));
+    const walk = ids.length * ids.length * screens.length;
+    let moved = 0;
+    for (let n = 0; n < walk; n++) {
+      const what = kinds[draw.int(kinds.length)]!;
+      if (what === 'screen') screen = screens[draw.int(screens.length)]!;
+      else if (what === 'controls') controls = ids.filter(() => draw.int(ids.length) > 0).map((id) => box(id, draw.int(ids.length) > 0));
+      else {
+        const step = what === 'next' ? 1 : -1;
+        const a = app.move(screen, controls, step);
+        expect(proof.move(screen, controls, step)).toBe(a);
+        if (a) moved += 1;
+      }
+      expect(proof.on(screen, controls)).toBe(app.on(screen, controls));
+    }
+    expect(moved).toBeGreaterThan(0);
+  });
+
+  it('never stands on the Pause button, and takes the first control anew on a screen it did not stand on', () => {
+    const proof = focusFollower();
+    const first = { id: hand, moment: null };
+    expect(proof.on(first, [box(SEAM.controls.pause), ...cards])).toBe(cards[0]!.id);
+    proof.move(first, cards);
+    expect(proof.on(first, cards)).toBe(cards[1]!.id);
+    expect(proof.on({ id: SEAM.screens.chest, moment: null }, cards)).toBe(cards[0]!.id);
+    expect(proof.on(first, [box(SEAM.controls.pause)])).toBe(null);
+  });
+
+  it('is brought to the focus the page gave, where that is a control that takes a press', () => {
+    const proof = focusFollower();
+    const screen = { id: hand, moment: null };
+    expect(proof.set(screen, cards, cards[2]!.id)).toBe(true);
+    expect(proof.on(screen, cards)).toBe(cards[2]!.id);
+    expect(proof.set(screen, cards, SEAM.controls.pause)).toBe(false);
+    expect(proof.on(screen, cards)).toBe(cards[2]!.id);
+  });
+});
+
+describe('the rider\'s answers against what the page took', () => {
+  const hand = SEAM.screens.hand;
+  const chest = SEAM.screens.chest;
+  const ride = SEAM.screens.run[0]!;
+  // Steps of a made-up run, each one later than the one before: no number of the game.
+  const at = (n: number): number => n * INPUTS.length;
+  const pick = (step: number, handNo: number, position: number) => ({ step, hand: handNo, stood: 1, type: 'pick', position });
+  const input = (tick: number, body: Record<string, unknown>) => ({ tick, ...body });
+
+  it('counts an answer taken as given once, however often the rider gave it', () => {
+    const asked = [pick(at(1), 1, 0), pick(at(1) + 1, 1, 0), pick(at(3), 2, 0)];
+    const stood = [{ id: ride, step: 0 }, { id: hand, step: at(1) }, { id: ride, step: at(2) }, { id: hand, step: at(3) }];
+    const got = answersTaken([input(at(1) + 1, { type: 'pick', position: 0 }), input(at(3), { type: 'pick', position: 0 }), input(at(3) + 1, { type: 'steer', x: 0, y: 0 })], asked, stood);
+    expect(got).toEqual({ given: 2, asGiven: 2, neverGiven: {}, never: 0, chestSkips: 0 });
+  });
+
+  it('names by kind what the page took and the rider never gave: another card, a tool of the hand, a cancel', () => {
+    const asked = [pick(at(1), 1, 0), pick(at(3), 2, 1), pick(at(5), 3, 0), { step: at(6), hand: 3, stood: 2, type: 'cancel' }, pick(at(7), 3, 0)];
+    const stood = [{ id: ride, step: 0 }, { id: hand, step: at(1) }];
+    const got = answersTaken([
+      input(at(1), { type: 'skip' }),
+      input(at(3), { type: 'pick', position: 0 }),
+      input(at(5), { type: 'banish', position: 0 }),
+      input(at(6), { type: 'cancel' }),
+      input(at(7), { type: 'pick', position: 0 }),
+      input(at(7) + 1, { type: 'reroll' }),
+    ], asked, stood);
+    expect(got.given).toBe(asked.length);
+    expect(got.asGiven).toBe(2);
+    expect(got.neverGiven).toEqual({ skip: 1, pick: 1, banish: 1, reroll: 1 });
+    expect(got.never).toBe(4);
+    expect(got.chestSkips).toBe(0);
+  });
+
+  it('keeps the Skip of a chest\'s reveal aside, and tells one chest choice from another', () => {
+    const collect = (step: number) => ({ step, hand: null, stood: 2, type: 'prompt', prompt: 'chestCollect' });
+    const choice = (step: number, id: string | null) => ({ step, hand: null, stood: 2, type: 'prompt', prompt: 'chestChoice', choice: JSON.stringify(id) });
+    const stood = [{ id: ride, step: 0 }, { id: chest, step: at(1) }];
+    const got = answersTaken([
+      input(at(1), { type: 'skip' }),
+      input(at(2), { type: 'prompt', prompt: 'chestChoice', choice: 'b' }),
+      input(at(3), { type: 'prompt', prompt: 'chestCollect' }),
+      input(at(4), { type: 'prompt', prompt: 'chestCollect' }),
+    ], [choice(at(1), 'a'), collect(at(3))], stood);
+    // Two Collects taken on one answer: two chests that stood back to back.
+    expect(got).toEqual({ given: 3, asGiven: 2, neverGiven: { chestChoice: 1 }, never: 1, chestSkips: 1 });
+  });
+
+  it('counts only the inputs of an open reward', () => {
+    for (const kind of ['steer', 'view', 'options', 'pause', 'resume', 'thaw', 'freeze']) expect(ANSWER_KINDS).not.toContain(kind);
+    const got = answersTaken([input(at(1), { type: 'pause' }), input(at(2), { type: 'view' })], [], [{ id: ride, step: 0 }]);
+    expect(got).toEqual({ given: 0, asGiven: 0, neverGiven: {}, never: 0, chestSkips: 0 });
   });
 });
