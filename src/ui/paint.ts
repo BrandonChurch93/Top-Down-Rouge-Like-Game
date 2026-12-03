@@ -7,10 +7,13 @@
 // (from the site's own folder, never from an outside address); with no file, or until it has loaded, in the
 // browser's own serif face (the stand-in). A word wider than its box is scaled down to fit, so no word leaves
 // its box.
+// BY CODE: a part the slicing record draws by code and the register carries under `by_code` (a bar's fill, the
+// spent tool's dashed plate) is drawn here from the record's own numbers, where the register has no picture of
+// that name; the sums are kit-register.ts `rampBands` and `dashesOf`, the compose tool's own.
 import { Assets, Container, Graphics, NineSliceSprite, Rectangle, Sprite, Text, Texture } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { parsePaint, type Composed, type Item } from './compose';
-import { addressOf, addressesOf, COMMITTED, floorOf, lay, shadowSteps, type FloorTile, type KitRegister, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, lay, rampBands, shadowSteps, type FloorTile, type KitRegister, type Piece } from './kit-register';
 import type { Rect } from './window-rule';
 
 /** PICK (the task's "safest way that keeps the build's check"): a generic family name; nothing is fetched. */
@@ -30,6 +33,9 @@ export interface Kit {
   /** The addresses that did not load (each part of them stays its stand-in). */
   faults(): readonly string[];
 }
+
+/** A quarter of a full turn, in the canvas's angles. */
+const QUARTER_TURN = Math.PI / 2;
 
 /** How many bands the soft edge inside a frame is drawn in (a fineness of the drawing, no number of the game). */
 const SHADOW_STEPS = 12;
@@ -163,7 +169,7 @@ export class ScreenPainter {
   private painted(item: Item): Container[] | null {
     const piece = pieceOf(item);
     const laid = lay(this.kit.register, piece, item.rect);
-    if (laid.kind === 'stand_in') return null;
+    if (laid.kind === 'stand_in') return this.coded(item, piece);
     const texture = this.kit.texture(laid.address);
     if (texture === undefined) return null;
     if (laid.kind === 'tiles') return this.tiles(laid.part, laid.address, texture, laid.tiles, item.alpha);
@@ -187,6 +193,39 @@ export class ScreenPainter {
     part.alpha = item.alpha;
     made.push(part);
     return made;
+  }
+
+  /**
+   * A part the record draws by code (the register's `by_code`), or null where the register names none for the
+   * part: a bar's fill as its bands over the item's box (compose.ts has cut the box to the bar's amount; the
+   * look does not depend on its length), the spent tool's plate as its face and its dashes.
+   */
+  private coded(item: Item, piece: Piece | undefined): Container[] | null {
+    const code = codeOf(this.kit.register, piece);
+    if (code === null || piece === undefined) return null;
+    const g = new Graphics();
+    g.label = code.name;
+    if (code.row.kind === 'ramp') {
+      const bands = rampBands(code.row, item.rect);
+      if (bands.length === 0) return null;
+      for (const band of bands) g.rect(band.rect.x, band.rect.y, band.rect.width, band.rect.height).fill({ color: band.color, alpha: item.alpha });
+      return [g];
+    }
+    const dashes = dashesOf(code.row, piece.pt, item.rect);
+    const face = dashes !== null ? parsePaint(dashes.face.color) : null;
+    const stroke = dashes !== null ? parsePaint(dashes.stroke) : null;
+    if (dashes === null || face === null || stroke === null) return null;
+    const r = dashes.face.rect;
+    if (dashes.face.radius > 0) g.roundRect(r.x, r.y, r.width, r.height, dashes.face.radius);
+    else g.rect(r.x, r.y, r.width, r.height);
+    g.fill({ color: face.color, alpha: dashes.face.alpha * item.alpha });
+    for (const line of dashes.lines) g.moveTo(line.x1, line.y1).lineTo(line.x2, line.y2);
+    for (const arc of dashes.arcs) {
+      const from = arc.quarter * QUARTER_TURN;
+      g.moveTo(arc.x + arc.radius * Math.cos(from), arc.y + arc.radius * Math.sin(from)).arc(arc.x, arc.y, arc.radius, from, from + QUARTER_TURN);
+    }
+    g.stroke({ color: stroke.color, alpha: item.alpha, width: dashes.line, cap: 'butt' });
+    return [g];
   }
 
   /** What lies behind a frame: its floor's crops (or a flat fill) and the soft dark edge; nothing for any other part, or until the floor's picture has loaded. */
