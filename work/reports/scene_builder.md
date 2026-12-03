@@ -22,14 +22,15 @@ WHAT IT HOLDS
   part behind the body cleared, the part ahead kept); in the tell the whole lane stands. The tell's share is
   counted from `Hazard.tellAt` where the maker wrote it (else from the tick the scene first saw it).
 - `turnFrom` on the rider's item wherever `since` is, by Q4's rule to the letter (the flip is
-  `facing_flip_s` in ticks, read from the data). It is on the scene's own `DrawItem` only: the loan of
-  src/contracts/world.ts for `WorldItem.turnFrom` was asked of the lead at 8:04 AM MT and is not answered.
+  `facing_flip_s` in ticks, read from the data). `WorldItem.turnFrom?: number` is in
+  src/contracts/world.ts with its comment (lent by the lead at 8:09 AM MT, the second lent line of the rev).
 - `src/scenes/level/dev/dev.ts` (`sceneDev.loadLane`) and `dev/lane-still.mjs`: the still of a lane.
 
-PICKS (4 new; the list of my folders stands at 60, MEASURED `node tools/picks.mjs`, work/PICKS.md put back)
-1. footprint.ts `GROUND_AND_SHOT = ['boltLine']`: a swept shot is listed twice while live, the ground of its
+PICKS (3 new, 2 to 4 below; the list of my folders stands at 59, MEASURED `node tools/picks.mjs`,
+work/PICKS.md put back). The first is no pick any more: it was ruled.
+1. RULED: footprint.ts `GROUND_AND_SHOT = ['boltLine']`: a swept shot is listed twice while live, the ground of its
    footprint and the shot of its own shape (the disk is a thing the player sees fly). Every other kind is
-   ground only. Asked of the lead at 8:03 AM MT, not answered. Undo: empty the list, and test 3 turns.
+   ground only. RULED so by the lead at 8:09 AM MT; the comment keeps the plan line it rests on.
 2. footprint.ts `laneOf`: a box shorter than it is wide has no capsule inside it along its length; it is
    given as a capsule of no length, as wide as the box is long (a round spot). No maker writes one today.
 3. footprint.ts `keptLane`: "behind the body" is read as behind the hindmost point of the shape that hurts
@@ -39,7 +40,7 @@ PICKS (4 new; the list of my folders stands at 60, MEASURED `node tools/picks.mj
 4. model.ts: `Hazard.preview === true` is shown at the first moment of its tell (t 0), for the seam has no
    word for "a preview". NEED: a word on the item, or a look, for a previewed mark (the Skylord's stampede).
 
-MEASURED 8:09 AM MT on the tree of this rev
+MEASURED 8:09 AM MT, and again at 8:11 AM MT on the tree of this rev after the lent `turnFrom` line
 - `npx tsc --noEmit`: clean. `npx vitest run tests/scenes/level tests/no-clock.test.ts
   tests/engine-math.test.ts`: 31 files, 209 passed, 0 failed, 0 skipped. `node pipeline/parts.mjs --check`:
   PASS. `npm run build`: exit 0, 0 outside addresses, 0 paths that are not relative.
@@ -69,7 +70,7 @@ out/work/scene/attach/ (hashes from the copies), each the lane cut out at 200 pe
 
 NOT DONE
 - No ride with J's real lanes (J GIANTS 2 is not on main until T30 lands) and no still on the built page.
-- `WorldItem.turnFrom` in the contract (the loan is not answered). The whole `npm test`.
+- The whole `npm test`.
 - `ENTRY_MARK_LOOK` back to `WARNING_ENTRY`: when Q6's case is on main.
 
 TOLD TO OTHER PARTS: Q6 (the marks' painter can read `item.mark`; a hazard of the kind `none` is no longer

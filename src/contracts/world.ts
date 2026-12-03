@@ -137,6 +137,16 @@ export interface WorldItem {
   readonly hitAt?: number | undefined;
   readonly deadAt?: number | undefined;
   /**
+   * kind rider: the tick a whole flip to his facing would have begun for him to stand where he stands now
+   * (the knight's painter's rule, mailed Dec 3, 2026, 8:03 AM MT; lent by the lead at 8:09 AM MT). On the
+   * tick `now` his facing changes, with `T` the flip in ticks (`facing_flip_s`, game-plan/BALANCE-feel.md):
+   * `p` is `T` where he never turned before, else the lesser of `T` and `now - turnFrom`; then
+   * `turnFrom = now - (T - p)`. So a turn begun inside an unfinished flip starts where that flip stood,
+   * through any row of turns. It can lie before tick 0. Given wherever `since` is given, absent wherever
+   * `since` is absent; `since` and `sinceBefore` stand as they were. On every other kind it is absent.
+   */
+  readonly turnFrom?: number | undefined;
+  /**
    * kind solid: the tick a lord's ring cleared it (kit/addenda/009-a-lords-ring.md, rule 2: it blocks nobody
    * from that tick). Absent on a solid that stands and on every other kind. The scene lists a cleared solid
    * for the length of its leaving and no longer, beneath every danger mark as every solid is, with `t` the

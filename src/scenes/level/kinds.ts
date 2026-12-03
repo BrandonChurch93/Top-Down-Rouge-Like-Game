@@ -79,7 +79,7 @@ export interface DrawItem {
   sinceBefore: number | undefined;
   /**
    * kind rider: the tick a whole flip to his facing would have begun for him to stand where he stands now;
-   * given wherever `since` is. The scene's own until the seam's item has the field (asked of the lead).
+   * given wherever `since` is (src/contracts/world.ts, WorldItem.turnFrom).
    */
   turnFrom: number | undefined;
   hitAt: number | undefined;

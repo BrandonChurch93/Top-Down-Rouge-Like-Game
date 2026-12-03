@@ -9,11 +9,12 @@ export interface Lane { x0: number; y0: number; x1: number; y1: number; r: numbe
 /**
  * The kinds of a printed footprint whose hazard is ground AND a missile: the ground from `Hazard.mark.shape`
  * and, over the bodies, the shot from `Hazard.shape` as before the mark.
- * PICK (the lead's ruling of Dec 3, 2026, 7:59 AM MT, point 2: "a live `once` capsule with a mark is ground,
+ * The lead's rulings of Dec 3, 2026 (7:59 AM MT, point 2: "a live `once` capsule with a mark is ground,
  * not a missile"; game-plan/ENEMIES-elites.md l.341 "launches 5 crystal shard disks ... along locked lines"):
  * the swept shot's disk still flies, so for `boltLine` the scene lists both; every other kind with a mark is
- * ground only (a giant's lunge: its body is the giant). Asked of the lead by mail the same hour. To undo:
- * empty this list.
+ * ground only (a giant's lunge: its body is the giant). So ruled at 8:09 AM MT: "The scene lists both: the
+ * ground from Hazard.mark.shape and over it the shot from Hazard.shape; every other kind with a mark is
+ * ground only."
  */
 export const GROUND_AND_SHOT: readonly HazardMark['kind'][] = ['boltLine'];
 
