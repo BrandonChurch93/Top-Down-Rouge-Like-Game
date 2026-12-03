@@ -173,112 +173,112 @@
    "sha256": "76dfa20075bf4118ea6d0db464329b50a4016e92f0af62dd6f17bb33367338fd"
   },
   "assets-src/body-la1-gargoyle-hound/keys/recovery-1.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png",
-   "sha256": "a95891fd0add5350bccb32cf9854cb0e373dc2d3007563fd0903eb77a13add88"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t3_recovery.png",
+   "sha256": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a"
   },
   "assets-src/body-la1-gargoyle-hound/edge/recovery-1.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png",
-   "sha256": "a95891fd0add5350bccb32cf9854cb0e373dc2d3007563fd0903eb77a13add88"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t3_recovery.png",
+   "sha256": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a"
   },
   "assets-src/body-la1-gargoyle-hound/flash/recovery-1.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png",
-   "sha256": "a95891fd0add5350bccb32cf9854cb0e373dc2d3007563fd0903eb77a13add88"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t3_recovery.png",
+   "sha256": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a"
   },
   "assets-src/body-la1-gargoyle-hound/keys/recovery-2.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png",
-   "sha256": "a95891fd0add5350bccb32cf9854cb0e373dc2d3007563fd0903eb77a13add88"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t3_recovery.png",
+   "sha256": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a"
   },
   "assets-src/body-la1-gargoyle-hound/edge/recovery-2.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png",
-   "sha256": "a95891fd0add5350bccb32cf9854cb0e373dc2d3007563fd0903eb77a13add88"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t3_recovery.png",
+   "sha256": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a"
   },
   "assets-src/body-la1-gargoyle-hound/flash/recovery-2.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png",
-   "sha256": "a95891fd0add5350bccb32cf9854cb0e373dc2d3007563fd0903eb77a13add88"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t3_recovery.png",
+   "sha256": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a"
   },
   "assets-src/body-la1-gargoyle-hound/keys/recovery-3.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png",
-   "sha256": "a95891fd0add5350bccb32cf9854cb0e373dc2d3007563fd0903eb77a13add88"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t3_recovery.png",
+   "sha256": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a"
   },
   "assets-src/body-la1-gargoyle-hound/edge/recovery-3.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png",
-   "sha256": "a95891fd0add5350bccb32cf9854cb0e373dc2d3007563fd0903eb77a13add88"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t3_recovery.png",
+   "sha256": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a"
   },
   "assets-src/body-la1-gargoyle-hound/flash/recovery-3.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t2_recovery.png",
-   "sha256": "a95891fd0add5350bccb32cf9854cb0e373dc2d3007563fd0903eb77a13add88"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t3_recovery.png",
+   "sha256": "a0d2dc3c1a3d9f206d6e3291b36f1c18a88f73b01d332d29eda0e7f367d5607a"
   },
   "assets-src/body-la1-gargoyle-hound/keys/strike-1.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_strike.png",
-   "sha256": "73ee0b4359fa52df8f2e54fc289dcb5011d7dbb8517e4991f0d8fbc29c5af3e6"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_strike.png",
+   "sha256": "bb7d41af60b65a760f741c1faae2dd70264589bf988046dec68af77385b8a0ad"
   },
   "assets-src/body-la1-gargoyle-hound/edge/strike-1.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_strike.png",
-   "sha256": "73ee0b4359fa52df8f2e54fc289dcb5011d7dbb8517e4991f0d8fbc29c5af3e6"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_strike.png",
+   "sha256": "bb7d41af60b65a760f741c1faae2dd70264589bf988046dec68af77385b8a0ad"
   },
   "assets-src/body-la1-gargoyle-hound/flash/strike-1.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_strike.png",
-   "sha256": "73ee0b4359fa52df8f2e54fc289dcb5011d7dbb8517e4991f0d8fbc29c5af3e6"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_strike.png",
+   "sha256": "bb7d41af60b65a760f741c1faae2dd70264589bf988046dec68af77385b8a0ad"
   },
   "assets-src/body-la1-gargoyle-hound/keys/strike-2.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_strike.png",
-   "sha256": "73ee0b4359fa52df8f2e54fc289dcb5011d7dbb8517e4991f0d8fbc29c5af3e6"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_strike.png",
+   "sha256": "bb7d41af60b65a760f741c1faae2dd70264589bf988046dec68af77385b8a0ad"
   },
   "assets-src/body-la1-gargoyle-hound/edge/strike-2.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_strike.png",
-   "sha256": "73ee0b4359fa52df8f2e54fc289dcb5011d7dbb8517e4991f0d8fbc29c5af3e6"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_strike.png",
+   "sha256": "bb7d41af60b65a760f741c1faae2dd70264589bf988046dec68af77385b8a0ad"
   },
   "assets-src/body-la1-gargoyle-hound/flash/strike-2.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_strike.png",
-   "sha256": "73ee0b4359fa52df8f2e54fc289dcb5011d7dbb8517e4991f0d8fbc29c5af3e6"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_strike.png",
+   "sha256": "bb7d41af60b65a760f741c1faae2dd70264589bf988046dec68af77385b8a0ad"
   },
   "assets-src/body-la1-gargoyle-hound/keys/strike-3.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_strike.png",
-   "sha256": "73ee0b4359fa52df8f2e54fc289dcb5011d7dbb8517e4991f0d8fbc29c5af3e6"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_strike.png",
+   "sha256": "bb7d41af60b65a760f741c1faae2dd70264589bf988046dec68af77385b8a0ad"
   },
   "assets-src/body-la1-gargoyle-hound/edge/strike-3.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_strike.png",
-   "sha256": "73ee0b4359fa52df8f2e54fc289dcb5011d7dbb8517e4991f0d8fbc29c5af3e6"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_strike.png",
+   "sha256": "bb7d41af60b65a760f741c1faae2dd70264589bf988046dec68af77385b8a0ad"
   },
   "assets-src/body-la1-gargoyle-hound/flash/strike-3.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_strike.png",
-   "sha256": "73ee0b4359fa52df8f2e54fc289dcb5011d7dbb8517e4991f0d8fbc29c5af3e6"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_strike.png",
+   "sha256": "bb7d41af60b65a760f741c1faae2dd70264589bf988046dec68af77385b8a0ad"
   },
   "assets-src/body-la1-gargoyle-hound/keys/windup-1.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_windup.png",
-   "sha256": "6ebfe35b0ebc59251e90ec84de23a0f9a5752152f0564061922e493b01e3c282"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_windup.png",
+   "sha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a"
   },
   "assets-src/body-la1-gargoyle-hound/edge/windup-1.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_windup.png",
-   "sha256": "6ebfe35b0ebc59251e90ec84de23a0f9a5752152f0564061922e493b01e3c282"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_windup.png",
+   "sha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a"
   },
   "assets-src/body-la1-gargoyle-hound/flash/windup-1.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_windup.png",
-   "sha256": "6ebfe35b0ebc59251e90ec84de23a0f9a5752152f0564061922e493b01e3c282"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_windup.png",
+   "sha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a"
   },
   "assets-src/body-la1-gargoyle-hound/keys/windup-2.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_windup.png",
-   "sha256": "6ebfe35b0ebc59251e90ec84de23a0f9a5752152f0564061922e493b01e3c282"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_windup.png",
+   "sha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a"
   },
   "assets-src/body-la1-gargoyle-hound/edge/windup-2.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_windup.png",
-   "sha256": "6ebfe35b0ebc59251e90ec84de23a0f9a5752152f0564061922e493b01e3c282"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_windup.png",
+   "sha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a"
   },
   "assets-src/body-la1-gargoyle-hound/flash/windup-2.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_windup.png",
-   "sha256": "6ebfe35b0ebc59251e90ec84de23a0f9a5752152f0564061922e493b01e3c282"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_windup.png",
+   "sha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a"
   },
   "assets-src/body-la1-gargoyle-hound/keys/windup-3.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_windup.png",
-   "sha256": "6ebfe35b0ebc59251e90ec84de23a0f9a5752152f0564061922e493b01e3c282"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_windup.png",
+   "sha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a"
   },
   "assets-src/body-la1-gargoyle-hound/edge/windup-3.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_windup.png",
-   "sha256": "6ebfe35b0ebc59251e90ec84de23a0f9a5752152f0564061922e493b01e3c282"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_windup.png",
+   "sha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a"
   },
   "assets-src/body-la1-gargoyle-hound/flash/windup-3.png": {
-   "original": "assets-src/body-la1-gargoyle-hound/original/t1_windup.png",
-   "sha256": "6ebfe35b0ebc59251e90ec84de23a0f9a5752152f0564061922e493b01e3c282"
+   "original": "assets-src/body-la1-gargoyle-hound/original/t2_windup.png",
+   "sha256": "df8f8b8ffa601aa23d2d3754c49f0a655269f6983e6f5db195fd63492ae21c5a"
   }
  }
 }
