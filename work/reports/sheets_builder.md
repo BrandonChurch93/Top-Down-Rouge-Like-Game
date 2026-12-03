@@ -4,25 +4,32 @@
 
 Started 12:53 AM MT, Thursday December 3 2026. The full account of the pack is `pipeline/art/PACK.md`; this file holds what the mail has no room for.
 
+### After the lead's word of 1:30 AM MT
+
+- The command is `npm run art` and `npm run art -- --check` (the name `pack` is the reviewers' pack's, kit/05-ARCHITECTURE.md l.129, l.142). The one line of package.json is now `"art": "node pipeline/art/pack.mjs"`; /root/tools_builder was told. Where this report says "the pack" it means this command.
+- THE MARK: a manifest names, as `from`, the tool's untouched file its frames were made from; the pack writes each original's path and sha256 into `pack.json` (`originals`, and `from` on each frame) and the check holds the original to that hash. A part made by code says `"made": "code"`. A frame with neither is refused. The pack reads an original only to hash it. A test proves the line, and that a changed original is named.
+- The row in ASSETS.md's form is not written by the pack: ASSETS.md is not my file and its rows are added by whoever keeps the picture. `pack.json` is the packed files' row. QUESTION in the mail.
+- The Boar Raider's trial below was run before `from` was owed: its `part.json` of 875c1de6 names no `from`, so today's pack refuses it until bodies_builder adds one line (`keys/index.json` there already holds each key's original and its sha256).
+
 ### What stands
 
 | Thing | Where |
 | --- | --- |
-| `npm run pack`, `npm run pack -- --check` | `pipeline/art/pack.mjs`, `pipeline/art/lib/` (PNG read and write, picture work, the WebP writer) |
+| `npm run art`, `npm run art -- --check` | `pipeline/art/pack.mjs`, `pipeline/art/lib/` (PNG read and write, picture work, the WebP writer) |
 | The loader, `lay`, the plain painter of a manifest's look | `src/world/sheets/pack.ts`, `src/world/sheets/load.ts` |
 | `enter`, `leave`, `entered`, `paint`, `frame`, `frameInfo`, `scaleFor` beside the scene's register | `src/world/index.ts` |
 | The measure of the texture format | `pipeline/art/measure.mjs`, numbers in `pipeline/art/PACK.md` and `pipeline/art/proof/measure.json` |
 | The code-made test part | `pipeline/art/test-part/` (`make.mjs`, `test-body/`, `test-floor/`) |
 | The proof pages and their stills | `src/world/sheets/dev/` (`index.html` the sheets' own page, `level.html` the real level, `still.mjs`), `pipeline/art/proof/` |
 | Tests | `tests/world/sheets/pack.test.ts`, `tests/world/sheets/loader.test.ts` |
-| The one lent line | `package.json`: `"pack": "node pipeline/art/pack.mjs"` |
+| The one lent line | `package.json`: `"art": "node pipeline/art/pack.mjs"` |
 
 The branch holds SEAM 9a597e20 (merged from agent/seam-pictures) and origin/main as of the rev.
 
 ### MEASURED
 
 - The pack writes the same bytes on every run: a test packs the test part twice and compares the hashes of every file.
-- `npm run pack -- --check` on the repo: 0 parts, 0 packs, whole, exit 0 (no part's folder is on this branch). The tests break a pack three ways (a source changed since the pack, a packed file changed or laid there by hand, a frame's file gone) and the check names each and fails. The limits of 4096 a side and of 50 MB a file are read in the check's code; no test breaks them on a packed folder (one test lays frames into several sheets and finds none over the limit).
+- `npm run art -- --check` on the repo: 0 parts, 0 packs, whole, exit 0 (no part's folder is on this branch). The tests break a pack three ways (a source changed since the pack, a packed file changed or laid there by hand, a frame's file gone) and the check names each and fails. The limits of 4096 a side and of 50 MB a file are read in the check's code; no test breaks them on a packed folder (one test lays frames into several sheets and finds none over the limit).
 - Pixels a L: wide 80.00, iPad 98.53, both phones 96.44. The pack scales to 98.53 and never up.
 - Texture format, Chromium 159.0.8154.6 on software drawing, median of 21 loads. Bodies sheet 1024x408: PNG 428,452 bytes, 10.3 ms; lossless WebP method 4 322,154 bytes, 12.6 ms; lossy 90 126,636 bytes, 15.5 ms, colour off by 9.88 on average and 87 at most. Floor 940x1673: PNG 3,073,102 bytes, 37.7 ms; lossless 2,482,446 bytes, 60.2 ms; lossy 90 586,946 bytes, 50.4 ms, colour off by 4.82 on average and 59 at most. Full table in PACK.md.
 - RULING: lossless WebP for every sheet with alpha (25% under PNG on bodies, 19% on the floor). A floor tile that stands alone and is opaque may ask for lossy in its manifest; the default is lossless. `--format png` remains.

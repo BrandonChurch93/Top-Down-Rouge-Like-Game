@@ -6,24 +6,26 @@ Labels: MEASURED (run here, the command beside it), STATED (read in a file named
 ## The path in one look
 
 1. A painter lays pictures and one `part.json` in `assets-src/<part>/`.
-2. `npm run pack` cuts, trims, scales and packs them into `public/assets/<pack>/`: sheets and one `pack.json`. Nothing else writes there.
+2. `npm run art` cuts, trims, scales and packs them into `public/assets/<pack>/`: sheets and one `pack.json`. Nothing else writes there.
 3. Whoever shows a level calls `enter(pack)` of `src/world/index.ts`; the loader of `src/world/sheets/` turns the sheets into textures.
 4. A painter registered for a kind, a look and a form lays frames with `lay(sink, name, x, y, ...)`; the scene's sink draws `frame(name)`.
-5. `npm run pack -- --check` says whether what lies in `public/assets/` was made from the sources as they are now.
+5. `npm run art -- --check` says whether what lies in `public/assets/` was made from the sources as they are now.
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `npm run pack` | every `assets-src/<part>/part.json` into `public/assets/<pack>/` |
-| `npm run pack -- --check` | writes nothing; exit 0 only when all the lines of "The check" hold |
-| `npm run pack -- --src <dir> --out <dir>` | other folders (the test part goes to `out/work/pack-test/`) |
-| `npm run pack -- --format png` | sheets as PNG by Node alone (no Python); the game loads either |
+| `npm run art` | every `assets-src/<part>/part.json` into `public/assets/<pack>/` |
+| `npm run art -- --check` | writes nothing; exit 0 only when all the lines of "The check" hold |
+| `npm run art -- --src <dir> --out <dir>` | other folders (the test part goes to `out/work/pack-test/`) |
+| `npm run art -- --format png` | sheets as PNG by Node alone (no Python); the game loads either |
 | `node pipeline/art/test-part/make.mjs` | draws the test part's PNGs anew by code |
 | `node src/world/sheets/dev/still.mjs` | packs the test part and stills it at the four windows into `pipeline/art/proof/`: on the sheets' own page and in the real level (`--seed`, `--at` seconds) |
 | `node pipeline/art/measure.mjs` | the measure of the texture format, below |
 
-`npm run pack` needs python3 with Pillow for lossless WebP, as `npm run data` does (STATED, kit/PROGRESS.md l.211). `--check`, `--format png` and `npm test` need no Python (kit/PROGRESS.md l.264: `npm test` stays hermetic).
+The name is `art`, not `pack` (the lead's word of 1:30 AM MT: kit/05-ARCHITECTURE.md l.129 and l.142 give `pack` to the reviewers' pack). The file stays `pipeline/art/pack.mjs`.
+
+`npm run art` needs python3 with Pillow for lossless WebP, as `npm run data` does (STATED, kit/PROGRESS.md l.211). `--check`, `--format png` and `npm test` need no Python (kit/PROGRESS.md l.264: `npm test` stays hermetic).
 
 ## A part's folder
 
@@ -35,6 +37,7 @@ Labels: MEASURED (run here, the command beside it), STATED (read in a file named
   "pack": "la1",
   "size": { "px": 768, "setting": "enemy_light_body_radius_L", "times": 10 },
   "anchor": "feet",
+  "from": "original/take-3.png",
   "frames": [
     { "name": "idle", "file": "idle.png" },
     { "name": "walk", "sheet": "walk.png", "grid": "4x2" },
@@ -54,6 +57,8 @@ Labels: MEASURED (run here, the command beside it), STATED (read in a file named
 | `size.L`, `size.pick` | for a look value the data does not hold: `px` pixels stand for `L`; `pick` must say why, with a file and a line, or the part is refused. |
 | `size.upTo` | optional: a second setting in L. The picture is also drawn for things up to that size (an elite of the same look), so the pack keeps more pixels, never more than the source has. |
 | `anchor` | the point of the picture that lies on the thing's x, y of the rules, its place on the ground. `"feet"`: the middle of the paint across (the alpha's centre of mass), the lowest painted row. `"centre"` (default): the middle of the painted box. `[x, y]`: pixels of the source file from its top left; in a `sheet`, of one cell. A frame may carry its own. |
+| `from` | THE MARK (the partner's ruling of 1:16 AM MT): the tool's untouched file, or a list of them, that the frames were made from, inside the part's folder (`original/...`). On the part for all its frames, or on a frame for that frame. The pack reads the file only to take its sha256; it never writes it. A frame with no `from` is refused. |
+| `made` | `"code"`: no generated picture stands behind this part (the test part; a floor drawn by a script). Then no `from` is named. |
 | `alpha` | `"clean"` (default): alpha 12..236 stretched to 0..255. `"asis"`: kept. |
 | `frames[].file` | one picture a file; trimmed to its paint. |
 | `frames[].sheet`, `grid` | a grid of columns by rows, cut by alpha into `<name>_0 ..` in reading order. An empty cell is a warning at the pack and a fault at the check. |
@@ -96,9 +101,10 @@ Same bytes on every run: no clock, no random number, a fixed order (by size, the
 | `pack`, `packer`, `format`, `pxPerL` | the name; the shape's version (1); `webp` or `png`; the pixels for 1 L the pack was cut for |
 | `sheets[]` | `file`, `width`, `height`, `bytes`, `sha256`, and `lossy` where a file is lossy |
 | `parts{}` | a part's `sizeL`, `pxPerL`, and `unitL` with `setting` where the size names one |
-| `frames{}` | by `<part>/<frame>`: `sheet`, `x`, `y`, `w`, `h` in pixels; `wL`, `hL` the size it stands for in L; `ax`, `ay` the anchor in shares of the frame |
+| `frames{}` | by `<part>/<frame>`: `sheet`, `x`, `y`, `w`, `h` in pixels; `wL`, `hL` the size it stands for in L; `ax`, `ay` the anchor in shares of the frame; `from`, the originals it was made from, by path |
 | `looks[]` | the manifests' looks, their frames by full name |
 | `sources{}` | every file the pack read (manifests and pictures) with its sha256 |
+| `originals{}` | the mark: every original a frame was made from, by its path in the repo, with its sha256. From a sheet's frames to their `from` to this line, each shipped file is traced to its marked original. |
 | `memoryBytes` | the sheets once loaded, 4 bytes a pixel: a line for the ledger of picture memory (game-plan/STORES.md l.175) |
 
 ## In the game
@@ -124,15 +130,16 @@ The pack reads `assets-src/` and writes only under `public/assets/` (or `--out`)
 
 ## The check
 
-`npm run pack -- --check` exits 0 only when all of these hold. It reads; it encodes nothing.
+`npm run art -- --check` exits 0 only when all of these hold. It reads; it encodes nothing.
 
 1. Every manifest is well formed and every file it names is there.
 2. Every frame a manifest names is in its pack's `pack.json`.
 3. Every source's sha256 in `pack.json` is the source's sha256 now, and `pack.json` names no source that no manifest names.
-4. Every packed file is the one `pack.json` names (sha256), with the size it says.
-5. No sheet is over 4096 a side.
-6. No file is of the limit of `config/showcase.json` `repo.maxFileMb` (50 MB) or more.
-7. No file lies in a pack's folder that `pack.json` does not name, and no pack is left that no part goes to.
+4. Every original a manifest names stands in `pack.json` with its sha256 of now (an original that has changed is named: it is never changed), and `pack.json` names no other.
+5. Every packed file is the one `pack.json` names (sha256), with the size it says.
+6. No sheet is over 4096 a side.
+7. No file is of the limit of `config/showcase.json` `repo.maxFileMb` (50 MB) or more.
+8. No file lies in a pack's folder that `pack.json` does not name, and no pack is left that no part goes to.
 
 A folder of `assets-src/` with no `part.json` is a NOTE, not a fault.
 
@@ -189,7 +196,7 @@ UNKNOWN: the load time on a phone and on a graphics card (measured here in softw
 | No mipmaps, linear filtering | a frame is never shown under 0.65 of its pixels (80 / 98.53 / 1.25, the wide window at the boss's zoom); mipmaps add a third to picture memory (game-plan/STORES.md l.175). UNKNOWN: shimmer of a moving body at 0.65, not measured; one word in `src/world/sheets/load.ts` turns them on. |
 | Frames are trimmed, with no `Texture.trim`; the anchor may lie outside 0..1 | the scene builder's ruling 1 on SEAM SHAPE dca88c53 |
 | A pack's painters stand in the register only while its textures stand | the scene builder's rulings 6 and 8 |
-| `npm run pack` needs Python with Pillow; the check and the tests do not | kit/PROGRESS.md l.211, l.264 |
+| `npm run art` needs Python with Pillow; the check and the tests do not | kit/PROGRESS.md l.211, l.264 |
 | The source's size: 4 times the wide window (320 px a L) | work/SAMPLE-MAP.md l.216 (D7) |
 
 ## The test part and the proof

@@ -1,6 +1,7 @@
 {
   "part": "test-floor",
   "pack": "test",
+  "made": "code",
   "size": { "px": 640, "L": 2, "pick": "a test tile two L across at 320 px a L (four times the wide window, work/SAMPLE-MAP.md D7); no size of the game, the floor's own tile size is the floor builder's" },
   "frames": [
     { "name": "tile", "file": "tile.png", "alone": true, "opaque": true }

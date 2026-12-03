@@ -2,7 +2,7 @@
 // Empty until a group of src/world/ registers a painter: `lookFor` answers null and the scene lays its
 // stand-in. The scene reads this file and nothing else of src/world/.
 //
-// The sheets (src/world/sheets/, PACK.md of pipeline/art/): `enter(pack)` loads a pack that `npm run pack`
+// The sheets (src/world/sheets/, PACK.md of pipeline/art/): `enter(pack)` loads a pack that `npm run art`
 // made and `leave(pack)` releases it (kit/05-ARCHITECTURE.md: a land's sheets are loaded when the land is
 // entered and released when it is left). Whoever shows the scene calls them (the app, the capture, a dev page);
 // the scene's draw never waits, and the tests and the bots never call them: under Node no picture is loaded.

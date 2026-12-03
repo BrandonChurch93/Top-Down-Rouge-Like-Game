@@ -1,4 +1,4 @@
-// npm run pack (pipeline/art/pack.mjs): the same sources give the same bytes, the check passes on what the
+// npm run art (pipeline/art/pack.mjs): the same sources give the same bytes, the check passes on what the
 // pack made and names what is wrong when a source or a packed file moved, and the pack's pixels for 1 L are
 // those of the sharpest judged window by the rule of src/core/window.ts.
 import { createHash } from 'node:crypto';
@@ -20,7 +20,7 @@ const hashes = (r: ReturnType<typeof buildAll>) => [...r.packs].flatMap(([pack, 
 
 afterAll(() => rmSync(WORK, { recursive: true, force: true }));
 
-describe('npm run pack', () => {
+describe('npm run art', () => {
   const first = buildAll({ src: TEST_PART, format });
   const json = first.packs.get('test')!.json;
 
@@ -93,7 +93,7 @@ describe('npm run pack', () => {
   });
 });
 
-describe('npm run pack -- --check', () => {
+describe('npm run art -- --check', () => {
   const src = join(WORK, 'src');
   const out = join(WORK, 'out');
   rmSync(WORK, { recursive: true, force: true });
@@ -150,6 +150,38 @@ describe('npm run pack -- --check', () => {
     writeFileSync(manifest, JSON.stringify({ ...m, size: { px: 640, setting: 'view_area_L2' } }));
     expect(readPart(join(src, 'test-floor')).faults.join('\n')).toMatch(/is no length in L/);
     writeFileSync(manifest, text);
+  });
+
+  it('writes the mark: the original a frame was made from, by path and sha256, and holds the original to it', () => {
+    const manifest = join(src, 'test-floor', 'part.json');
+    const text = readFileSync(manifest, 'utf8');
+    const { made: _made, ...m } = JSON.parse(text);
+    // a part that is not made by code and names no original is not packed
+    writeFileSync(manifest, JSON.stringify(m));
+    expect(readPart(join(src, 'test-floor')).faults.join('\n')).toMatch(/names no "from"/);
+    // a file standing for the tool's (here the tile itself, made by code), named by the part
+    const original = join(src, 'test-floor', 'original', 'take.png');
+    mkdirSync(join(src, 'test-floor', 'original'), { recursive: true });
+    const bytes = readFileSync(join(src, 'test-floor', 'tile.png'));
+    writeFileSync(original, bytes);
+    writeFileSync(manifest, JSON.stringify({ ...m, from: 'original/take.png' }));
+    pack();
+    expect(checkAll({ src, out }).faults).toEqual([]);
+    const json = JSON.parse(readFileSync(join(out, 'test', 'pack.json'), 'utf8'));
+    const [path, ...more] = Object.keys(json.originals);
+    expect(more).toEqual([]);
+    expect(path).toMatch(/test-floor\/original\/take\.png$/);
+    expect(json.originals[path!]).toBe(createHash('sha256').update(bytes).digest('hex'));
+    expect(json.frames['test-floor/tile'].from).toEqual([path]);
+    expect(json.frames['test-body/disc'].from).toBeUndefined();
+    // the pack left the original as it was; an original that changes is named
+    expect(readFileSync(original).equals(bytes)).toBe(true);
+    writeFileSync(original, Buffer.concat([bytes, Buffer.from([0])]));
+    expect(checkAll({ src, out }).faults.join('\n')).toMatch(/take\.png is not the file the pack was made from/);
+    rmSync(join(src, 'test-floor', 'original'), { recursive: true });
+    writeFileSync(manifest, text);
+    pack();
+    expect(checkAll({ src, out }).faults).toEqual([]);
   });
 });
 

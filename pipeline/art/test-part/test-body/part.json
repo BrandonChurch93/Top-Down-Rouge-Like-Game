@@ -1,6 +1,7 @@
 {
   "part": "test-body",
   "pack": "test",
+  "made": "code",
   "size": { "px": 768, "setting": "enemy_light_body_radius_L", "times": 10 },
   "anchor": "centre",
   "alpha": "asis",
