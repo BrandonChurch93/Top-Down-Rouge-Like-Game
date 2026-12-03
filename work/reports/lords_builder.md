@@ -88,8 +88,12 @@ MEASURED on this rev's tree (/tmp scratch worktree of my clone, node_modules of 
 - `npx vitest run tests/sim/enemies tests/engine-math.test.ts tests/no-clock.test.ts`: 67 files passed,
   937 tests passed, 0 failed.
 - `npm run build`: exit 0.
-- whole `npm test` (niced): started 9:56 AM MT and not ended at this commit (75 of 578 files
-  read at 10:03 AM MT, none failed); its count is in a line added below when it ends, else UNKNOWN.
+- whole `npm test` (niced, 9:56 to 10:16 AM MT, on the tree of 384914e9): exit 1. 578 files: 577 passed, 1
+  failed; tests 8,952 passed, 1 failed, 46 skipped, 14 todo. The one: tests/ui/carry.test.ts, "the carry
+  writes nothing under pipeline/compose/ ...", TestTimeoutError at its 120 s (it ran 461 s). Run alone after
+  the whole (niced): 1 file passed, 7 passed, 2 skipped, 7.46 s. The cause is UNKNOWN; I committed and pushed
+  in that tree while the whole ran (10:04 AM MT) and that test reads git. No line of this rev is under
+  tests/ui/ or in what that test reads.
 
 NOT DONE:
 - The dust of the recovery (l.577, 0.30 s harmless) and the sound (l.573): no rule; the picture's and the
