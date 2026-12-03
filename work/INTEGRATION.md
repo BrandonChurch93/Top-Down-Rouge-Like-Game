@@ -743,3 +743,17 @@ MEASURED on this tree, Dec 3, 2026, 12:18 to 12:24 PM MT:
 - Red by hand, each put back after: the barrier's test taken out of the watch, 3 tests fail (the red control's ride among them); the place taken out of `isWallOf`, 1 fails; the end's tick taken out of `isWallOf`, 1 fails.
 
 NOT DONE: no whole `npm test` and no build of this rev. The bed rides no land where a maker writes `effect: 'solid'`; the lords' ridge is asked on a scratch merge, below if measured.
+
+MEASURED after the cut, Dec 3, 2026, 12:24 PM MT, on a local scratch merge never pushed (R74 `cd5e18b9` with the lords' `5c8630ba`), by a scratch test kept out of the repo that plays the lords' own bed (`tests/sim/enemies/driver.ts`) under `solidFaults` at every tick: six Sand Ridges (a Jackal Raider's Cut-in, a Sandstone Golem's Shield Shove, a Dune Scorpion's Ram; regular and elite), each written with `effect: 'solid'`, each live for 120 ticks from `liveAt` to its `endAt`, each with its barrier under it on every one of them: 0 faults, "hazards of effect solid 1, stood live 1, live with no barrier under it 0" six times. Not asked there: the field's own barriers in a whole ride of LA4 (the lords' bed raises through the stubs' `field.raise`).
+
+## R73: a called guard's post (`agent/integration`, on R74 `cd5e18b9`; Dec 3, 2026, 12:35 PM MT)
+
+The lead's order of 12:10 PM MT, the scaffold's and the enemies' ask through the mapper of 12:09 PM MT (addendum 014, rules 8 and 10; `LA8-dawnreach-terrace.md` l.170, l.171). One optional field, `Enemy.post?: EnemyPost` (`{ x, y, face: Vec, clear: boolean }`), no event, no call; `src/sim/contract/post.ts` (`COMPASS_FACES`, `isCompassFace`, `postStrays`); the words in `src/sim/contract/README.md`, section R73. The bed (`tests/sim/integration/posts.ts`, wired in `bed.ts`; the spy gained a hook before each call) holds on every ride that only a function of the module `boss` sets, changes or takes off a post, and that every post that stands at a tick's end is whole.
+
+MEASURED on this tree, Dec 3, 2026, 12:28 to 12:35 PM MT:
+- `npx tsc --noEmit -p .`: 2 lines, the two of R71 and R74; none new.
+- `npx vitest run tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts`: 32 files, 414 passed, 0 failed, 29 skipped, 216 s (R74's run of the same list less the two new files: 30 files, 393 passed). New: `tests/sim/contract/r73.test.ts` (6), `tests/sim/integration/posts.test.ts` (15).
+- The eight rides each print "the posts: bodies that carried one 0; writes none; by another hand than boss 0; not whole 0": no module of this tree writes the key.
+- Red by hand, each put back after, on the two new files (21 tests): every hand taken for the boss's, 7 fail; the bed's hook before a call taken out, 1 fails (the control of a call inside a call); the tick's end look taken out of the bed, 1 fails (the control of the form); the minus zero let through `isCompassFace`, 3 fail.
+
+No PICK. NOT DONE: no whole `npm test` and no build of this rev; no maker and no reader of the key on this tree (the stores' agent, the second boss agent and the enemies' agent, addendum 014's set); the bed does not hold that the body is a guard of a standing square nor that `clear` agrees with the distance to the knight (the state does not say a square).

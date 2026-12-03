@@ -501,6 +501,23 @@ export interface EnemyAct {
   dir: Vec;
 }
 
+/**
+ * R73: where a called guard stands on its boss's square, and which way it looks from there.
+ *  - (x, y): the place the guard walks to and stands on, on the state's ground.
+ *  - face: the outward unit vector of its side of the square, one of the four exact compass values
+ *    (COMPASS_FACES of post.ts): its parts are 0, 1 or -1, and never a negative zero (a minus zero is
+ *    hashed as zero and a save drops its sign: no rule may read the sign of a zero).
+ *  - clear: false while the post lies within `hierarch.post_clear_L` of the knight: the guard waits where it
+ *    is. True: it walks to the post and stands on it.
+ * postStrays(post) of post.ts names what a post breaks of this form; the bed holds it on every ride.
+ */
+export interface EnemyPost {
+  x: number;
+  y: number;
+  face: Vec;
+  clear: boolean;
+}
+
 /** One body on the field. Kept in state.enemies in id order (ids rise in spawn order). */
 export interface Enemy {
   id: number;
@@ -575,6 +592,15 @@ export interface Enemy {
    * no stack; it has no field here.
    */
   holdAttackUntil?: Tick;
+  /**
+   * R73 (boss-cards/LA8-dawnreach-terrace.md l.170, l.171; addendum 014, rule 8; the scaffold's and the
+   * enemies' ask through the mapper, the lead's order of Dec 3, 2026, 12:10 PM MT): the post of a called
+   * guard on a standing square. Absent = none: the normal chase. Written by the boss
+   * (src/sim/boss/warlord-la8.ts) in boss.move on each living guard with a post in a standing square, every
+   * tick, and deleted on the tick the square breaks; no other hand writes it. Read by enemies.move one tick
+   * later (step 6 calls enemies.move before boss.move). No event and no call go with it.
+   */
+  post?: EnemyPost;
   /**
    * E14: the statuses the body shows now, in the order of SHOWN_STATUSES (the draw order), each at most
    * once; absent = none. The weapons write it once a tick in step 7 from their own bag; the scene reads it,
