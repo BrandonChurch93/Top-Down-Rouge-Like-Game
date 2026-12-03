@@ -40,6 +40,9 @@ def font(size):
         if os.path.exists(p): return ImageFont.truetype(p, size)
     return ImageFont.load_default()
 
+# The pale warm grey the references were asked on (the props' reference came on it: its corner pixel).
+PALE = (219, 212, 206)
+
 def on_grey(path, high):
     im = Image.open(path).convert('RGBA')
     bg = Image.new('RGBA', im.size, (128, 128, 128, 255)); bg.alpha_composite(im)
@@ -61,10 +64,11 @@ def main():
         return f, sheets[f['sheet']].crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h']))
     H1, PAD, LAB = 470, 8, 22
     f14 = font(15)
-    ref = Image.open(REFERENCE).convert('RGB'); ref = ref.resize((round(ref.width * H1 / ref.height), H1), Image.LANCZOS)
+    # the reference came with a clear ground (alpha): it is shown on the pale ground that was asked, never on black
+    ref = Image.open(REFERENCE).convert('RGBA'); pale = Image.new('RGBA', ref.size, PALE + (255,)); pale.alpha_composite(ref); ref = pale.convert('RGB'); ref = ref.resize((round(ref.width * H1 / ref.height), H1), Image.LANCZOS)
     take = on_grey(os.path.join(HERE, 'original', 'loot_sheet_t1.png'), H1)
     sc1 = approved('SC1').crop((1090, 395, 1090 + H1, 395 + H1))
-    row1 = [('the working reference the gems and the gold were painted to (take 1), whole', ref), ('the sheet, take 1, as the tool gave it, on grey, whole', take),
+    row1 = [('the working reference (take 1), whole; its clear ground shown pale', ref), ('the sheet, take 1, as the tool gave it, on grey, whole', take),
             ('approved SC1 round its gems and coins: crop at 100%', sc1)]
     W = sum(p.width for _, p in row1) + PAD * (len(row1) + 1)
     # the packed frames on the floor, at each window's pixels a L, over the plan's shadow as the painter lays it
@@ -77,7 +81,7 @@ def main():
         floor = Image.open(os.path.join(RENDERS, f'{key}-far-high.png')).convert('RGBA')
         x0, y0 = (floor.width - pw) // 2, (floor.height - ph) // 2
         panel = floor.crop((x0, y0, x0 + pw, y0 + ph))
-        things = THINGS['things']
+        things = [t for t in THINGS['things'] if t['kind'] in ('prop', 'gem', 'coin')]
         for i, t in enumerate(things):
             f, pic = frame(t['frame'])
             w, h = max(1, round(f['wL'] * ppl)), max(1, round(f['hL'] * ppl))
@@ -93,7 +97,7 @@ def main():
                 panel.alpha_composite(layer)
             up = look('HOVER', 'lowL') * ppl if t['hovers'] else 0
             panel.alpha_composite(pic, (round(cx - f['ax'] * w), round(cy - up - f['ay'] * h)))
-        row2.append((f'{word} window, {ppl:.1f} px a L: the packed things on the floor, 100%', panel.convert('RGB')))
+        row2.append((f'{word} window, {ppl:.1f} px a L: packed, on the floor, 100%', panel.convert('RGB')))
     # the scene's fixture through the seam, wide window
     row3 = []
     for label, file, box in (('the scene\'s fixture, wide window: the stand-in gems and gold, 200%', 'floor-wide-demo-standin-ground.png', (100, 20, 1100, 120)),

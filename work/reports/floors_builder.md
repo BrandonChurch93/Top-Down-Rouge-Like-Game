@@ -2,6 +2,34 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 3:25 AM MT, Dec 3: CHEST (the three chests and the four pickups of land 1); holds main fa0ae7a1 (t22)
+
+By the lead's orders of 2:38 AM MT (then the chest) and 3:10 AM MT (the chest, the four pickups, the three solids and the break frames first), and of 3:15 AM MT (merge fa0ae7a1).
+
+What the rev holds:
+
+- The merges of origin/main 83c5599a (addendum 009) and fa0ae7a1 (t22), no conflict.
+- The reference first: `references/working/Dusk Knight - Working - Chests and pickups LA1 - take 1 - 1536x1024.png` with its recipe and prompt (generated; `gpt_image_2_6_flare`; passed in SC1, UI13-1_m1, PA4 without its withdrawn vial, my props' reference, LA1; take 1 of 1).
+- Two sheets, each take 1 of 1, `gpt_image_2_6_flare`, the tool's files untouched: `assets-src/props-la1/original/chest_sheet_t1.png` and `pickup_sheet_t1.png` (passed in the reference and SC1). `make.py` cuts them into `chest_elite`, `chest_boss`, `chest_war`, `pickup_food`, `pickup_horn`, `pickup_keg`, `pickup_phial`; `part.json` gives the scene's kind `chest` its three forms and the kind `pickup` its four looks, each frame with its `from`. The danger window: 0.0% of each, before and after (MEASURED by make.py).
+- The painter (`src/world/floors/things.ts`) is unchanged: the new rows of `things.json` give each chest and pickup the plan's contact shadow and its one picture. `paintFloors()` names them; no new call for Q1.
+- Proofs (JPEG of quality 92) in `assets-src/props-la1/proof/`: the chests and pickups (3784 x 1238); the loot's sheet made again (4024 x 1358).
+
+A correction of LOOT 3a26af26: the loot's reference has a clear ground (alpha) and no glow. My proof script dropped the alpha and showed its clear pixels black, with what looked like a glow, and I wrote that into the reference's recipe as a fault of the tool. Both are mended in this rev: the proof shows the reference on the pale ground that was asked, the recipe says what happened. The reference's file itself was always right; the sheet mailed at 3:07 AM MT showed it wrongly.
+
+MEASURED on this tree: `npm test` exit 0: 233 files, 232 passed, 0 failed, 1 skipped; 3,189 tests, 3,147 passed, 0 failed, 42 skipped (3:16 to 3:23 AM MT, on the merge 3e6df41d). `npx tsc --noEmit` exit 0. `npm run build` exit 0, dist 702 files. `python3 assets-src/props-la1/make.py --check` ok (17 files). Marks (`node tools/marks.mjs --rev 74e1b32b...` of origin/agent/gate 16a06c64, on the commit before this line): PASS, 32 pictures read, 32 with a block, 0 faults.
+
+Takes (made, kept): chests' and pickups' reference 1, 1; chests' sheet 1, 1; pickups' sheet 1, 1 (all `gpt_image_2_6_flare`). Standing: loot reference 1, 1; loot sheet 1, 1; floor reference 2, 1; base 10 made, 1 in use; decals 4 made, 3 in use; earth 6 made, 1 in use; drifts 2 made, 0 in use; props reference 1, 1; crate 1, 1; barrel 1, 1.
+
+PICKS: 5 kinds, all in `assets-src/props-la1/RECIPE.md` under PICKS with their lines: the chests' widths (0.54, 0.64, 0.88 L; the elite's by ruler on SC1), the pickups' sizes (0.50 to 0.58 L), which chest is which (elite SC1's, boss UI13-1_m1's, war new), the pickups' looks (haunch, horn, keg without flame, phial new), the pivots and `SHADOW_WIDE`.
+
+What a fresh eye would fault (no number): the elite's chest is half as wide as the stand-in it replaces (SC1's size); all seven are cleaner and more like icons than SC1's chest; the keg is dark and small and may be taken for a prop; the war chest's gold is only a bright line at game size; a touched chest is painted as an untouched one; the pickup's haunch and the barrel's haunch are two paintings.
+
+Proof and replays (the lead, 3:15 AM MT): my stills ride no committed replay. They are the scene's own fixture (`src/scenes/level/table.ts`, the demo list) through the seam, and the floor's renders hold no run.
+
+NOT DONE: the three solids; the props' break frames; the open frame of a touched chest; a soft-edged shadow frame; the show of addendum 009 on a painted solid (no solid is painted yet); the loot's second pass; floor pass 3; the frame time at the upright phone's window; the outline measure on painted bodies; a real run (waits for Q1's WORLD).
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## 3:05 AM MT, Dec 3: LOOT (the gems and the gold of land 1), the props' shadow and size mended; holds main d8ad8b5b
 
 By the lead's orders of 2:38 AM MT (gems and coins first, each to a reference first beside SC1; with that rev the props' shadow and size) and of 2:53 AM MT (merge origin/main d8ad8b5b).

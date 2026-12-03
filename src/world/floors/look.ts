@@ -70,7 +70,7 @@ export const SECOND_LAYER = { shiftX: 0.382, shiftY: 0.618, alpha: 0.5 } as cons
  * round the foot of a thing seen from above (MEASURED in the scene's fixture: as wide as the body, the body
  * hides it whole), and narrower under a gem, which stands on its point.
  */
-export const SHADOW_WIDE: Readonly<Record<string, number>> = { prop: 1.3, coin: 1.25, gem: 0.7 };
+export const SHADOW_WIDE: Readonly<Record<string, number>> = { prop: 1.3, coin: 1.25, gem: 0.7, chest: 1.2, pickup: 1.2 };
 
 /**
  * The shadow's soft edge is laid as this many discs, each smaller (the sink has no soft shape). PICK: two, the

@@ -1,5 +1,5 @@
-// The things on the ground of land 1 (work/SAMPLE-MAP.md 3.2, P10; LR282): the breakable props, the gems and
-// the gold, each painted once, a cut-out with no shadow of its own (the plan's contact shadow is laid by
+// The things on the ground of land 1 (work/SAMPLE-MAP.md 3.2, P10; LR282): the breakable props, the gems, the
+// gold, the chests and the pickups, each painted once, a cut-out with no shadow of its own (the plan's contact shadow is laid by
 // code), sized by the data's names and by picks that make.py says, and traced to the tool's own file.
 // What `assets-src/props-la1/make.py` writes is held here to the data, to the scene's looks and to the
 // originals as they are now. No Python is needed: the pictures are read by the pack's own reader.
@@ -11,7 +11,7 @@ import { alphaBox } from '../../../pipeline/art/lib/image.mjs';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import settings from '../../../src/data/settings.json';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { COIN_LOOKS, PROP_LOOKS, blankItem, gemLook, gemTiers } from '../../../src/scenes/level/kinds';
+import { CHEST_SOURCES, COIN_LOOKS, PICKUP_LOOKS, PROP_LOOKS, blankItem, gemLook, gemTiers } from '../../../src/scenes/level/kinds';
 import { ticksOf } from '../../../src/sim/contract/index';
 import { lookFor } from '../../../src/world/index';
 import { HOVER, SHADOW_STEPS, SHADOW_WIDE } from '../../../src/world/floors/look';
@@ -19,6 +19,7 @@ import { THINGS, THINGS_PACK, hoverOf, registerThings, unregisterThings } from '
 import things from '../../../src/world/floors/things.json';
 import { hold, drop } from '../../../src/world/sheets/pack';
 import { PACK } from '../../../src/world/floors/layout';
+import layouts from './layouts.json';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const SRC = join(ROOT, 'assets-src', 'props-la1');
@@ -29,7 +30,7 @@ interface Fact { original: string; original_sha256: string; body_px_in_the_origi
 interface Part {
   part: string; pack: string; size: { px: number; setting: string; times: number; L?: number };
   frames: Frame[]; looks: { kind: string; look: string; form: string; sets: Record<string, string[]> }[];
-  facts: Record<string, Fact>;
+  facts: Record<string, Fact>; danger_window: { from: string; most_pct: number };
 }
 const part = JSON.parse(readFileSync(join(SRC, 'part.json'), 'utf8')) as Part;
 // The body is the solid paint (make.py, SOLID).
@@ -49,20 +50,23 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
     expect(part.size.times).toBe(2);
   });
 
-  it('give every look of the scene\'s props, gems and gold one frame, and no other look', () => {
+  it('give every look of the scene\'s props, gems, gold, pickups and chests one frame, and no other look', () => {
     const want = [
-      ...PROP_LOOKS.map((l) => `prop ${l}`),
-      ...Array.from({ length: gemTiers() }, (_, t) => `gem ${gemLook(t)}`),
-      ...COIN_LOOKS.map((l) => `coin ${l}`),
+      ...PROP_LOOKS.map((l) => `prop ${l} *`),
+      ...Array.from({ length: gemTiers() }, (_, t) => `gem ${gemLook(t)} *`),
+      ...COIN_LOOKS.map((l) => `coin ${l} *`),
+      ...PICKUP_LOOKS.map((l) => `pickup ${l} *`),
+      // a chest is told by its source, the item's form; its look is empty (src/scenes/level/table.ts, case 'chest')
+      ...CHEST_SOURCES.map((f) => `chest  ${f}`),
     ].sort();
-    expect(part.looks.map((l) => `${l.kind} ${l.look}`).sort()).toEqual(want);
-    expect(THINGS.map((t) => `${t.kind} ${t.look}`).sort()).toEqual(want);
+    expect(part.looks.map((l) => `${l.kind} ${l.look} ${l.form}`).sort()).toEqual(want);
+    expect(THINGS.map((t) => `${t.kind} ${t.look} ${t.form}`).sort()).toEqual(want);
     for (const l of part.looks) {
       const frames = Object.values(l.sets).flat();
       expect(frames).toHaveLength(1);
       expect(part.frames.some((f) => f.name === frames[0])).toBe(true);
       // the painter's row names the same frame
-      expect(THINGS.find((t) => t.kind === l.kind && t.look === l.look)!.frame).toBe(`${part.part}/${frames[0]}`);
+      expect(THINGS.find((t) => t.kind === l.kind && t.look === l.look && t.form === l.form)!.frame).toBe(`${part.part}/${frames[0]}`);
     }
   });
 
@@ -98,11 +102,11 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
     }
   });
 
-  it('hold each gem larger than the one before, in the plan\'s dark edge, and each kind of gold larger than the one before', () => {
+  it('hold each gem, each kind of gold and each chest larger than the one before, a gem in the plan\'s dark edge', () => {
     const pxPerL = part.size.px / (part.size.times * (setting(part.size.setting).value as number));
     const edge = (setting('gem_edge_rgb').value as string).toLowerCase();
     const rgb = [1, 3, 5].map((i) => parseInt(edge.slice(i, i + 2), 16));
-    for (const kind of ['gem', 'coin']) {
+    for (const kind of ['gem', 'coin', 'chest']) {
       const sides = framesOf(kind).map((f) => part.facts[f.name]!.longest_side_L!);
       expect(sides, kind).toEqual([...sides].sort((a, b) => a - b));
       expect(new Set(sides).size, kind).toBe(sides.length);
@@ -117,12 +121,20 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
         expect([img.data[i], img.data[i + 1], img.data[i + 2]], `${f.name} at ${x},${y}`).toEqual(rgb);
       }
       // and it is as wide as the plan says for the upright phone, in this file's pixels
-      expect(part.facts[f.name]!.edge_px_of_this_file! / pxPerL * 96.441692).toBeCloseTo(setting('gem_edge_px').value as number, 2);
+      expect(part.facts[f.name]!.edge_px_of_this_file! / pxPerL * layouts.layouts['phoneUpright-far-high'].pxPerL).toBeCloseTo(setting('gem_edge_px').value as number, 2);
       // its point stands on the ground pivot
       expect(Math.abs(f.anchor[1] - all[3]!), f.name).toBeLessThanOrEqual(1);
     }
     // no thing of the sheet keeps a pixel share in the danger window over the plan's line (make.py refuses it too)
-    for (const f of [...framesOf('gem'), ...framesOf('coin')]) expect(part.facts[f.name]!.danger_window_pct_after, f.name).toBeLessThanOrEqual(0.1);
+    const loose = ['gem', 'coin', 'chest', 'pickup'].flatMap(framesOf);
+    expect(loose).toHaveLength(gemTiers() + COIN_LOOKS.length + CHEST_SOURCES.length + PICKUP_LOOKS.length);
+    for (const f of loose) expect(part.facts[f.name]!.danger_window_pct_after, f.name).toBeLessThanOrEqual(part.danger_window.most_pct);
+    // a thing that lies or stands on the ground holds its pivot inside its paint, in its lower half
+    for (const f of [...framesOf('coin'), ...framesOf('chest'), ...framesOf('pickup')]) {
+      const all = alphaBox(decodePng(readFileSync(join(SRC, f.file))), 127)!;
+      expect(f.anchor[1], f.name).toBeGreaterThan((all[1]! + all[3]!) / 2);
+      expect(f.anchor[1], f.name).toBeLessThanOrEqual(all[3]!);
+    }
   });
 });
 
@@ -135,7 +147,8 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
   }) as WorldSink;
   // the pack's facts of the frames, with no picture at all: each frame as wide as its row says
   const json = { packer: 1, pack: PACK, frames: Object.fromEntries(THINGS.map((t) => [t.frame, { sheet: 0, x: 0, y: 0, w: 8, h: 8, wL: t.wL, hL: t.wL, ax: 0.5, ay: 1, from: [] }])) };
-  const thing = (kind: string, look: string, id: number): WorldItem => Object.freeze({ ...blankItem(), kind, id, look, x: 3, y: -2, size: 0.4 }) as unknown as WorldItem;
+  const formOf = (form: string): string => (form === '*' ? '' : form);
+  const thing = (kind: string, look: string, form: string, id: number): WorldItem => Object.freeze({ ...blankItem(), kind, id, look, form: formOf(form), x: 3, y: -2, size: 0.4 }) as unknown as WorldItem;
 
   it('lays the plan\'s contact shadow first, on the ground pivot, then the one picture; it changes nothing', () => {
     hold(json as never);
@@ -143,8 +156,8 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
     try {
       for (const t of THINGS) {
         laid.length = 0;
-        const item = thing(t.kind, t.look, 7);
-        lookFor(t.kind as never, t.look, '')!(item, sink(0));
+        const item = thing(t.kind, t.look, t.form, 7);
+        lookFor(t.kind as never, t.look, formOf(t.form))!(item, sink(0));
         expect(laid).toHaveLength(SHADOW_STEPS + 1);
         const shadows = laid.slice(0, SHADOW_STEPS);
         for (const s of shadows) {

@@ -73,6 +73,62 @@
       "frame": "props-la1/purse",
       "wL": 0.5328,
       "hovers": false
+    },
+    {
+      "kind": "chest",
+      "look": "",
+      "form": "elite",
+      "frame": "props-la1/chest_elite",
+      "wL": 0.5371,
+      "hovers": false
+    },
+    {
+      "kind": "chest",
+      "look": "",
+      "form": "boss",
+      "frame": "props-la1/chest_boss",
+      "wL": 0.6381,
+      "hovers": false
+    },
+    {
+      "kind": "chest",
+      "look": "",
+      "form": "war",
+      "frame": "props-la1/chest_war",
+      "wL": 0.8787,
+      "hovers": false
+    },
+    {
+      "kind": "pickup",
+      "look": "food",
+      "form": "*",
+      "frame": "props-la1/pickup_food",
+      "wL": 0.5393,
+      "hovers": false
+    },
+    {
+      "kind": "pickup",
+      "look": "horn",
+      "form": "*",
+      "frame": "props-la1/pickup_horn",
+      "wL": 0.5801,
+      "hovers": false
+    },
+    {
+      "kind": "pickup",
+      "look": "keg",
+      "form": "*",
+      "frame": "props-la1/pickup_keg",
+      "wL": 0.3652,
+      "hovers": false
+    },
+    {
+      "kind": "pickup",
+      "look": "phial",
+      "form": "*",
+      "frame": "props-la1/pickup_phial",
+      "wL": 0.3566,
+      "hovers": false
     }
   ]
 }
