@@ -34,7 +34,7 @@ async function look(): Promise<void> {
     const dress = treatmentDress(name);
     const text = `${name} ${dress?.base?.stroke ?? ''}`;
     const color = { color: GROUNDS[(g + 1) % GROUNDS.length] ?? 0, alpha: 1 };
-    const word = (rect: Item['rect'], sizePx: number, lines: number): Item => ({ kind: 'text', rect, text, color, sizePx, weight, align: 'center', valign: 'middle', lines, lineHeight: 1, alpha: 1, treatment: name } as Item);
+    const word = (rect: Item['rect'], sizePx: number, lines: number): Item => ({ kind: 'text', rect, text, color, sizePx, weight, align: 'center', valign: 'middle', lines, lineHeight: 1, alpha: 1, treatment: name });
     const x = g * half;
     const y = r * band;
     items.push(word({ x, y, width: one, height: (band * 2) / 3 }, band / LARGE, 1));

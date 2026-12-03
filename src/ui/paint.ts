@@ -92,12 +92,8 @@ export function committedKit(): Kit {
 const pieceOf = (item: Item): Piece | undefined => (item as { piece?: Piece }).piece;
 /** The track a fill lies in, told on the fill's item: the track's piece and the rect the track is drawn in. */
 const trackOf = (item: Item): { piece: Piece; rect: Rect } | undefined => (item.kind !== 'text' ? item.well : undefined);
-/**
- * The treatment of the styles a word is drawn in, told on the word's item by its name. STAND-IN of the field:
- * compose.ts tells a word one colour and no treatment yet (asked of G, Dec 3, 2026, 11:33 AM MT: `treatment`,
- * the style's own or the dead label's); read through this until the field is in `Item`.
- */
-const treatmentOf = (item: Item & { kind: 'text' }): string | undefined => (item as { treatment?: string }).treatment;
+/** The treatment of the styles a word is drawn in, told on the word's item by its name (compose.ts: the style's own, or the dead label's). */
+const treatmentOf = (item: Item & { kind: 'text' }): string | undefined => item.treatment;
 /**
  * The lines of a word as the compose tool's page lays them, in the pixels of the word's own canvas: `top` is
  * where the first line begins under the canvas's top (over it where negative), `height` all the lines, each
