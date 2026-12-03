@@ -184,6 +184,17 @@ export type BehaviourAttackCard =${union([...views.behaviourAttacks.order])};
 export type BehaviourAttackMeasure =${union([...views.behaviourAttacks.names])};
 export interface BehaviourAttack { heading: BehaviourAttackCard; file: string; numbers: Partial<Record<BehaviourAttackMeasure, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
+/** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
+export type EliteBodyName =${union([...views.eliteBodies.order])};
+/** The keys of the named elites' bodies: _L in L. bandFrom_L and bandTo_L are the two ends of the band the elite keeps to the rider; retreatInside_L the distance inside which it retreats. */
+export type EliteBodyMeasure =${union([...views.eliteBodies.names])};
+export interface EliteBody { name: EliteBodyName; heading: string; land: string; file: string; numbers: Partial<Record<EliteBodyMeasure, number>> }
+/** A lord whose fight the view holds, by the name of its heading in the lords' file. */
+export type LordFightName =${union([...views.lordFights.order])};
+/** The helpers a lord calls: the body (a Bestiary id), how many a call brings, the most alive at once and the plan's words for that cap, the card that calls them, the rest after a call, and the helper's own attack where the lord's line gives it. */
+export interface LordHelpers { body: string; words: string; count: number; cap: number; capBy: string; calledBy: string; postCallRest_s: number; regular?: { attack: string; lane_L: number; tell_s: number; charge_s: number; recovery_s: number } }
+/** A lord's fight: the card codes of each phase's loop, the card used once at a phase's entry (or null), the plain fallback, the signature, the helpers (or null) and what the first clear gives. */
+export interface LordFight { land: string; name: LordFightName; phases: string[][]; phaseEntry: (string | null)[]; fallback: string; signature: string; helpers: LordHelpers | null; firstClear: { mount: string; picture: string; opensLand: string | null; words: string } }
 /** A ring of the Walled Courtyard's pinned pillars, by the plan's word. */
 export type CourtyardPillarRing =${union([...views.courtyardPillars.order])};
 /** A point of the Walled Courtyard, in L from its centre, as the plan writes its pairs. */
@@ -226,6 +237,8 @@ export interface Views {
   eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
+  eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
+  lordFights: { file: string; order: LordFightName[]; lords: Record<LordFightName, LordFight> };
   courtyardPillars: { ofSetting: SettingName; centre: CourtyardPoint; order: CourtyardPillarRing[]; rings: Record<CourtyardPillarRing, CourtyardRing> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
@@ -295,6 +308,28 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
 export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
 /** boss_helper_cap by role: the helpers a boss of each role may have alive at once (a stronger form keeps its role's cap). The giant's cap is not here: it stands on the giant's kit card. */
 export function bossHelperCaps(): Record<BossHelperRole, number> { return { ...views.bossHelperCaps.caps }; }
+/** Whether the view of the named elites' bodies holds this key for this elite. */
+export function eliteBodyHas(elite: string, name: string): boolean {
+  return (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.numbers[name as EliteBodyMeasure] !== undefined;
+}
+/** A number of a named elite's body (its band, its retreat distance), by the elite's name and the key. Throws for what the view does not hold: no number is fallen back to. */
+export function eliteBodyNumber(elite: string, name: string): number {
+  const v = (views.eliteBodies.elites as Record<string, EliteBody | undefined>)[elite]?.numbers[name as EliteBodyMeasure];
+  if (v === undefined) throw new Error('the view of the named elites holds no ' + name + ' for ' + elite);
+  return v;
+}
+/** The fight of a lord by its name. Throws for a name the lords' file has no heading for. */
+export function lordFight(lord: string): LordFight {
+  const f = (views.lordFights.lords as Record<string, LordFight | undefined>)[lord];
+  if (f === undefined) throw new Error('the plan holds no fight of a lord called ' + lord);
+  return f;
+}
+/** The fight of the lord of a land, by the land's code (LA1 to LA8). Throws for a land that has no lord. */
+export function lordFightOfLand(land: string): LordFight {
+  const name = views.lordFights.order.find((n) => views.lordFights.lords[n].land === land);
+  if (name === undefined) throw new Error('the plan holds no lord for the land ' + land);
+  return views.lordFights.lords[name];
+}
 /** One ring of the Walled Courtyard's pinned pillars (the plan's words: inner, outer). Throws for a ring the plan's line does not name. */
 export function courtyardPillarRing(ring: string): CourtyardRing {
   const r = (views.courtyardPillars.rings as Record<string, CourtyardRing | undefined>)[ring];

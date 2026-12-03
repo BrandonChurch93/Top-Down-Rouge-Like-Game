@@ -284,6 +284,13 @@
     "raw": "2.0",
     "value": 2
   },
+  "bellcaptain.bank.inset_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "1.5 L",
+    "unitInValue": "L",
+    "value": 1.5
+  },
   "bellcaptain.bank.tell_s": {
     "kind": "number",
     "parsed": true,

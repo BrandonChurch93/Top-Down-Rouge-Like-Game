@@ -640,6 +640,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "bellcaptain.bank.inset_L": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 140,
+    "nameIsThePlans": "The name is the plan's own, in code marks on the same line (game-plan/boss-cards/LA3-blighted-mire.md l.140; mirrored in game-plan/BALANCE.md l.1168): the sentence writes the value before the name, a form the settings' reader does not take, so the row reads it by the plan's words; asked by the owner of the signatures of lands one to five",
+    "ownerBy": "the plan's words; the name is the plan's own, in code marks on the same line",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 53
+    },
+    "words": "Two neutral bell stands sit 1.5 L inside opposite sides of the ring (`bellcaptain.bank.inset_L`)"
+  },
   "bellcaptain.bank.tell_s": {
     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
     "line": 140,

@@ -18,6 +18,8 @@ import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
 import { readKitNumbers, KitNumberError } from './kitnumbers.mjs';
 import { readCourtyardPillars, CourtyardError } from './courtyard.mjs';
+import { readLordFights, LordFightError } from './lordfights.mjs';
+import { readEliteBodies, EliteBodyError } from './elitebodies.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -266,6 +268,27 @@ export function buildData(root, opt = {}) {
   const tablesWhere = 'pipeline/tables.where.tsv';
   const ownTables = readOwnTables(firstRun.byPath, planDir, settings, { ...words.strings, ...otherWords.strings }, { path: tablesWhere, text: fs.readFileSync(path.join(root, tablesWhere), 'utf8') });
 
+  // The fight of each land's lord: the order of its cards by phase, its fallback and signature, its helpers and
+  // what its first clear opens, read from the lord's own lines into a view of its own (views.lordFights).
+  const lordFights = (() => {
+    const lordsFile = levels.provenance.lands[0].lord?.file;
+    if (!lordsFile || !firstRun.byPath.has(lordsFile)) throw new BuildError(`the lords' fights: the levels name no file of the lords (${lordsFile})`);
+    const shown = new Map();
+    for (const [group, g] of Object.entries(catalogue.values.groups)) {
+      const m = /^Bestiary \/ LA(\d+): /.exec(group);
+      if (!m) continue;
+      for (const id of g.order) { const key = `${m[1]}|${g.items[id]['Shown name'].raw}`; shown.set(key, shown.has(key) ? null : id); }
+    }
+    const bodyId = (name, land) => shown.get(`${land}|${name}`) ?? undefined;
+    let r;
+    try { r = readLordFights({ file: lordsFile, lines: firstRun.byPath.get(lordsFile).lines }, levels.values.lands, levels.provenance.lands, bodyId, ownTables.values.tables.mounts); }
+    catch (e) { if (e instanceof LordFightError) throw new BuildError(e.message); throw e; }
+    views.values.lordFights = r.value;
+    views.provenance.lordFights = { file: lordsFile, line: r.provenance[r.value.order[0]].line, how: 'each lord by three lines of its own section: "Fight order" (the cards of each phase, a card used once at a phase\'s entry apart, the plain fallback, the signature), "Helpers" ("None." or the count, the bodies by their shown name in the land\'s Bestiary, the cap, the post-call rest, the helper\'s own attack where the line gives it) and "Death and reward" (the mount of the first clear by its picture in the Stable, the land it opens by its name)', counts: r.counts, lords: r.provenance };
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // The attack cards under one shape: form, ground mark and the shared measures of every enemy card, kit card
   // and boss card (the count M9 must equal).
   const marksWhere = 'pipeline/marks.where.tsv', attackCardsWhere = 'pipeline/attack-cards.where.tsv';
@@ -284,6 +307,18 @@ export function buildData(root, opt = {}) {
     views.values.eliteAttacks = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
     views.counts.views++;
     views.provenance.eliteAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: eliteNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, or the plan\'s words before the number)', counts: r.counts, cards: r.provenance };
+    return r;
+  })();
+  // The numbers a named elite holds between its cards (its band, its retreat distance): the lines of the elite's
+  // own section, a view of their own by the elite's name (views.eliteBodies).
+  const eliteBodiesWhere = 'pipeline/elite-bodies.where.tsv';
+  const eliteBodies = (() => {
+    let r;
+    try { r = readEliteBodies(enemyCards.values, enemyCards.provenance, `${planDir}/ENEMIES-elites.md`, { path: eliteBodiesWhere, text: fs.readFileSync(path.join(root, eliteBodiesWhere), 'utf8') }); }
+    catch (e) { if (e instanceof EliteBodyError) throw new BuildError(e.message); throw e; }
+    views.values.eliteBodies = r.value;
+    views.counts.views++;
+    views.provenance.eliteBodies = { file: r.provenance[r.value.order[0]].file, line: r.provenance[r.value.order[0]].line, where: eliteBodiesWhere, how: 'the named elites of the where file, by the name in the heading of the elite\'s own section: each key by its read (the plan\'s words before the number, or the plan\'s words as a pattern with one group)', counts: r.counts, elites: r.provenance };
     return r;
   })();
   // The behaviours' numbers: the same reader, their own where file, their own view (views.behaviourAttacks).
@@ -492,5 +527,7 @@ export function buildData(root, opt = {}) {
   counts.eliteNumbers = eliteNumbers.counts;
   counts.behaviourNumbers = behaviourNumbers.counts;
   counts.kitNumbers = kitNumbers.counts;
+  counts.lordFights = lordFights.counts;
+  counts.eliteBodies = eliteBodies.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }

@@ -70,6 +70,7 @@ export type SettingName =
   | "behemoth.armour_break_open_s"
   | "behemoth.crack_hot_s"
   | "behemoth.plate_cool_s"
+  | "bellcaptain.bank.inset_L"
   | "bellcaptain.bank.tell_s"
   | "bellcaptain.clapper.open_s"
   | "bellcaptain.clapper.range_L"

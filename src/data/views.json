@@ -1546,7 +1546,8 @@
           "recovery_s": 0.45,
           "strike_s": 0.2,
           "targets": 6,
-          "tell_s": 0.9
+          "tell_s": 0.9,
+          "tether_L": 2.5
         },
         "strikeClass": null
       },
@@ -1703,6 +1704,7 @@
       "tell2_s",
       "tell3_s",
       "tell_s",
+      "tether_L",
       "thick_L",
       "travel_L",
       "travel_s",
@@ -1739,6 +1741,73 @@
       "Judgement Halberd-Cross, Judicator of the Gate",
       "Resonant Chime-Staff, Chime Caller",
       "Harmonic Cadence, Chime Caller"
+    ]
+  },
+  "eliteBodies": {
+    "elites": {
+      "Armillary Countess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "14. Armillary Countess (LA7 Named Elite 2)",
+        "land": "LA7",
+        "name": "Armillary Countess",
+        "numbers": {
+          "bandFrom_L": 3.2,
+          "bandTo_L": 5
+        }
+      },
+      "Blizzard Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "10. Blizzard Caller (LA5 Named Elite 2)",
+        "land": "LA5",
+        "name": "Blizzard Caller",
+        "numbers": {
+          "bandFrom_L": 3,
+          "bandTo_L": 5,
+          "retreatInside_L": 2
+        }
+      },
+      "Elder Briar Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "4. Elder Briar Witch (LA2 Named Elite 2)",
+        "land": "LA2",
+        "name": "Elder Briar Witch",
+        "numbers": {
+          "bandFrom_L": 3,
+          "bandTo_L": 4.8
+        }
+      },
+      "Houndmaster": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "2. Houndmaster (LA1 Named Elite 2)",
+        "land": "LA1",
+        "name": "Houndmaster",
+        "numbers": {
+          "bandFrom_L": 2.6,
+          "bandTo_L": 4.4
+        }
+      },
+      "Sun-Priestess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "8. Sun-Priestess (LA4 Named Elite 2)",
+        "land": "LA4",
+        "name": "Sun-Priestess",
+        "numbers": {
+          "bandFrom_L": 2.8,
+          "bandTo_L": 4.6
+        }
+      }
+    },
+    "names": [
+      "bandFrom_L",
+      "bandTo_L",
+      "retreatInside_L"
+    ],
+    "order": [
+      "Houndmaster",
+      "Elder Briar Witch",
+      "Sun-Priestess",
+      "Blizzard Caller",
+      "Armillary Countess"
     ]
   },
   "eliteTimes": {
@@ -2149,6 +2218,341 @@
       "word": "half"
     },
     "setting": "land_rule_damage_share"
+  },
+  "lordFights": {
+    "file": "game-plan/ENEMIES-lords.md",
+    "lords": {
+      "Castellan Vane": {
+        "fallback": "V2",
+        "firstClear": {
+          "mount": "mount_giant_boar",
+          "opensLand": "LA2",
+          "picture": "MO7-1",
+          "words": "Blackwood Weald"
+        },
+        "helpers": {
+          "body": "enemy_la1_battering_rammer",
+          "calledBy": "V6",
+          "cap": 2,
+          "capBy": "cap two",
+          "count": 2,
+          "postCallRest_s": 2.25,
+          "regular": {
+            "attack": "Ram",
+            "charge_s": 0.55,
+            "lane_L": 3.2,
+            "recovery_s": 0.72,
+            "tell_s": 0.9
+          },
+          "words": "Battering Rammers"
+        },
+        "land": "LA1",
+        "name": "Castellan Vane",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "V1",
+            "V1",
+            "V2"
+          ],
+          [
+            "V3",
+            "V6",
+            "V2"
+          ],
+          [
+            "V5",
+            "V2",
+            "V4"
+          ]
+        ],
+        "signature": "V4"
+      },
+      "Pharaoh of Dust": {
+        "fallback": "D4",
+        "firstClear": {
+          "mount": "mount_sabre_cat",
+          "opensLand": "LA5",
+          "picture": "MO9-3",
+          "words": "Frostpeak Pass"
+        },
+        "helpers": null,
+        "land": "LA4",
+        "name": "Pharaoh of Dust",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "D1",
+            "D4",
+            "D2"
+          ],
+          [
+            "D3",
+            "D6",
+            "D4",
+            "D1"
+          ],
+          [
+            "D5",
+            "D4",
+            "D6",
+            "D7"
+          ]
+        ],
+        "signature": "D7"
+      },
+      "The Ashen Monarch": {
+        "fallback": "A4",
+        "firstClear": {
+          "mount": "mount_wingless_drake",
+          "opensLand": "LA7",
+          "picture": "MO14-2",
+          "words": "Gloaming Glade"
+        },
+        "helpers": null,
+        "land": "LA6",
+        "name": "The Ashen Monarch",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "A1",
+            "A2",
+            "A4"
+          ],
+          [
+            "A6",
+            "A4",
+            "A2",
+            "A3"
+          ],
+          [
+            "A5",
+            "A4",
+            "A6",
+            "A7"
+          ]
+        ],
+        "signature": "A7"
+      },
+      "The Dawn Archon": {
+        "fallback": "R7",
+        "firstClear": {
+          "mount": "mount_gryphon",
+          "opensLand": null,
+          "picture": "MO12-3",
+          "words": "game completion"
+        },
+        "helpers": null,
+        "land": "LA8",
+        "name": "The Dawn Archon",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "R1",
+            "R2",
+            "R7",
+            "R3"
+          ],
+          [
+            "R4",
+            "R7",
+            "R3",
+            "R5"
+          ],
+          [
+            "R8",
+            "R7",
+            "R2",
+            "R6"
+          ]
+        ],
+        "signature": "R6"
+      },
+      "The Drowned Baron": {
+        "fallback": "B3",
+        "firstClear": {
+          "mount": "mount_aurochs",
+          "opensLand": "LA4",
+          "picture": "MO2-2",
+          "words": "Scorched Wastes"
+        },
+        "helpers": null,
+        "land": "LA3",
+        "name": "The Drowned Baron",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "B1",
+            "B3",
+            "B1"
+          ],
+          [
+            "B4",
+            "B3",
+            "B2"
+          ],
+          [
+            "B6",
+            "B3",
+            "B5"
+          ]
+        ],
+        "signature": "B5"
+      },
+      "The Gloaming Queen": {
+        "fallback": "G3",
+        "firstClear": {
+          "mount": "mount_ninth",
+          "opensLand": "LA8",
+          "picture": "MO15-1",
+          "words": "Highdawn Terrace"
+        },
+        "helpers": {
+          "body": "enemy_la7_gloam_hound",
+          "calledBy": "G4",
+          "cap": 2,
+          "capBy": "at most",
+          "count": 2,
+          "postCallRest_s": 1.55,
+          "words": "Gloam Hounds"
+        },
+        "land": "LA7",
+        "name": "The Gloaming Queen",
+        "phaseEntry": [
+          null,
+          "G4",
+          null
+        ],
+        "phases": [
+          [
+            "G1",
+            "G2",
+            "G3"
+          ],
+          [
+            "G6",
+            "G1",
+            "G5"
+          ],
+          [
+            "G7",
+            "G1",
+            "G2",
+            "G8"
+          ]
+        ],
+        "signature": "G8"
+      },
+      "The Horned Warden": {
+        "fallback": "W1",
+        "firstClear": {
+          "mount": "mount_war_wolf",
+          "opensLand": "LA3",
+          "picture": "MO4-1",
+          "words": "Blighted Mire"
+        },
+        "helpers": {
+          "body": "enemy_la2_dire_wolf",
+          "calledBy": "W4",
+          "cap": 2,
+          "capBy": "at once",
+          "count": 2,
+          "postCallRest_s": 2.95,
+          "words": "Dire Wolves"
+        },
+        "land": "LA2",
+        "name": "The Horned Warden",
+        "phaseEntry": [
+          null,
+          null,
+          null
+        ],
+        "phases": [
+          [
+            "W1",
+            "W3",
+            "W2"
+          ],
+          [
+            "W4",
+            "W2",
+            "W5"
+          ],
+          [
+            "W1",
+            "W5",
+            "W6"
+          ]
+        ],
+        "signature": "W6"
+      },
+      "The Winter Sovereign": {
+        "fallback": "F2",
+        "firstClear": {
+          "mount": "mount_war_bear",
+          "opensLand": "LA6",
+          "picture": "MO5-3",
+          "words": "Ashen Citadel"
+        },
+        "helpers": null,
+        "land": "LA5",
+        "name": "The Winter Sovereign",
+        "phaseEntry": [
+          null,
+          "F3",
+          null
+        ],
+        "phases": [
+          [
+            "F1",
+            "F2",
+            "F4"
+          ],
+          [
+            "F4",
+            "F2",
+            "F6"
+          ],
+          [
+            "F5",
+            "F2",
+            "F4",
+            "F7"
+          ]
+        ],
+        "signature": "F7"
+      }
+    },
+    "order": [
+      "Castellan Vane",
+      "The Horned Warden",
+      "The Drowned Baron",
+      "Pharaoh of Dust",
+      "The Winter Sovereign",
+      "The Ashen Monarch",
+      "The Gloaming Queen",
+      "The Dawn Archon"
+    ]
   },
   "pricePerRank": {
     "note": "they add up to 15, as base x rank did",

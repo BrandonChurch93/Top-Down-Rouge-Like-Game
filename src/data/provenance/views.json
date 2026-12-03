@@ -6184,6 +6184,17 @@
               "file": "pipeline/elite-numbers.where.tsv",
               "line": 123
             }
+          },
+          "tether_L": {
+            "field": "Strike",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"steps free within\"",
+            "line": 275,
+            "read": "Strike~steps free within",
+            "where": {
+              "file": "pipeline/elite-numbers.where.tsv",
+              "line": 316
+            }
           }
         }
       },
@@ -6881,14 +6892,179 @@
     "counts": {
       "byName": 207,
       "byPlace": 82,
-      "byWords": 25,
+      "byWords": 26,
       "cards": 30,
-      "numbers": 314
+      "numbers": 315
     },
     "file": "game-plan/ENEMIES-elites.md",
     "how": "the cards of the where file: each key by its read (a named measure, a place among the field's measures, or the plan's words before the number)",
     "line": 72,
     "where": "pipeline/elite-numbers.where.tsv"
+  },
+  "eliteBodies": {
+    "counts": {
+      "byPattern": 6,
+      "byWords": 5,
+      "elites": 5,
+      "numbers": 11
+    },
+    "elites": {
+      "Armillary Countess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 461,
+        "names": {
+          "bandFrom_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"Holds `RitualBand`\"",
+            "line": 465,
+            "read": "Class words~Holds `RitualBand`",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 11
+            }
+          },
+          "bandTo_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Holds `RitualBand` [\\d.]+ to ([\\d.]+) L/",
+            "line": 465,
+            "read": "Class words/Holds `RitualBand` [\\d.]+ to ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 12
+            }
+          }
+        }
+      },
+      "Blizzard Caller": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 328,
+        "names": {
+          "bandFrom_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"Holds `RitualBand`\"",
+            "line": 331,
+            "read": "Class words~Holds `RitualBand`",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 8
+            }
+          },
+          "bandTo_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Holds `RitualBand` [\\d.]+ to ([\\d.]+) L/",
+            "line": 331,
+            "read": "Class words/Holds `RitualBand` [\\d.]+ to ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 9
+            }
+          },
+          "retreatInside_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"if rider closes inside\"",
+            "line": 331,
+            "read": "Class words~if rider closes inside",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 10
+            }
+          }
+        }
+      },
+      "Elder Briar Witch": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 130,
+        "names": {
+          "bandFrom_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"Holds `RitualBand`\"",
+            "line": 133,
+            "read": "Class words~Holds `RitualBand`",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 4
+            }
+          },
+          "bandTo_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Holds `RitualBand` [\\d.]+ to ([\\d.]+) L/",
+            "line": 133,
+            "read": "Class words/Holds `RitualBand` [\\d.]+ to ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 5
+            }
+          }
+        }
+      },
+      "Houndmaster": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 64,
+        "names": {
+          "bandFrom_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the first number after the plan's words \"Retreats along `RitualBand`\"",
+            "line": 67,
+            "read": "Class words~Retreats along `RitualBand`",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 2
+            }
+          },
+          "bandTo_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Retreats along `RitualBand` [\\d.]+ to ([\\d.]+) L/",
+            "line": 67,
+            "read": "Class words/Retreats along `RitualBand` [\\d.]+ to ([\\d.]+) L/",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 3
+            }
+          }
+        }
+      },
+      "Sun-Priestess": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "line": 262,
+        "names": {
+          "bandFrom_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Holds ([\\d.]+) to [\\d.]+ L range/",
+            "line": 265,
+            "read": "Class words/Holds ([\\d.]+) to [\\d.]+ L range/",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 6
+            }
+          },
+          "bandTo_L": {
+            "field": "Class words",
+            "file": "game-plan/ENEMIES-elites.md",
+            "how": "the plan's words at the group of the pattern /Holds [\\d.]+ to ([\\d.]+) L range/",
+            "line": 265,
+            "read": "Class words/Holds [\\d.]+ to ([\\d.]+) L range/",
+            "where": {
+              "file": "pipeline/elite-bodies.where.tsv",
+              "line": 7
+            }
+          }
+        }
+      }
+    },
+    "file": "game-plan/ENEMIES-elites.md",
+    "how": "the named elites of the where file, by the name in the heading of the elite's own section: each key by its read (the plan's words before the number, or the plan's words as a pattern with one group)",
+    "line": 64,
+    "where": "pipeline/elite-bodies.where.tsv"
   },
   "eliteTimes": {
     "file": "game-plan/BALANCE.md",
@@ -7591,6 +7767,79 @@
     "file": "game-plan/BALANCE.md",
     "how": "the setting's text: one share for each land in the plan's order, then the word of the part that stands on the named levels",
     "line": 1040
+  },
+  "lordFights": {
+    "counts": {
+      "entryCards": 2,
+      "landsOpened": 7,
+      "lords": 8,
+      "mounts": 8,
+      "phases": 24,
+      "slots": 81,
+      "withHelpers": 3,
+      "withoutHelpers": 5
+    },
+    "file": "game-plan/ENEMIES-lords.md",
+    "how": "each lord by three lines of its own section: \"Fight order\" (the cards of each phase, a card used once at a phase's entry apart, the plain fallback, the signature), \"Helpers\" (\"None.\" or the count, the bodies by their shown name in the land's Bestiary, the cap, the post-call rest, the helper's own attack where the line gives it) and \"Death and reward\" (the mount of the first clear by its picture in the Stable, the land it opens by its name)",
+    "line": 48,
+    "lords": {
+      "Castellan Vane": {
+        "deathAndReward": 59,
+        "fightOrder": 54,
+        "file": "game-plan/ENEMIES-lords.md",
+        "helpers": 57,
+        "line": 48
+      },
+      "Pharaoh of Dust": {
+        "deathAndReward": 293,
+        "fightOrder": 289,
+        "file": "game-plan/ENEMIES-lords.md",
+        "helpers": 291,
+        "line": 283
+      },
+      "The Ashen Monarch": {
+        "deathAndReward": 471,
+        "fightOrder": 467,
+        "file": "game-plan/ENEMIES-lords.md",
+        "helpers": 469,
+        "line": 461
+      },
+      "The Dawn Archon": {
+        "deathAndReward": 660,
+        "fightOrder": 656,
+        "file": "game-plan/ENEMIES-lords.md",
+        "helpers": 658,
+        "line": 650
+      },
+      "The Drowned Baron": {
+        "deathAndReward": 215,
+        "fightOrder": 211,
+        "file": "game-plan/ENEMIES-lords.md",
+        "helpers": 213,
+        "line": 205
+      },
+      "The Gloaming Queen": {
+        "deathAndReward": 560,
+        "fightOrder": 556,
+        "file": "game-plan/ENEMIES-lords.md",
+        "helpers": 558,
+        "line": 550
+      },
+      "The Horned Warden": {
+        "deathAndReward": 137,
+        "fightOrder": 133,
+        "file": "game-plan/ENEMIES-lords.md",
+        "helpers": 135,
+        "line": 127
+      },
+      "The Winter Sovereign": {
+        "deathAndReward": 382,
+        "fightOrder": 378,
+        "file": "game-plan/ENEMIES-lords.md",
+        "helpers": 380,
+        "line": 372
+      }
+    }
   },
   "pricePerRank": {
     "file": "game-plan/BALANCE.md",
