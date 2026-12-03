@@ -53,7 +53,7 @@
 //   data names them since its DV16 (main 4d7e88cd). On a data set with no `align_s` or no `reform_s` the rings
 //   never swing and the square never turns; with no `post_clear_L` no post waits for the knight to clear it.
 import { cos, hypot } from '../../core/math';
-import type { BossFight, Ctx, Json, Shape, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
 import { leftOf, rightOf } from '../contract/index';
 import { dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
 import type { Signature } from './role';
@@ -131,9 +131,27 @@ function alongOf(side: number): Vec {
   return outOf((side + 1) % SIDES);
 }
 
-/** True when a mark holds a place. */
-function holds(shape: Shape, p: Vec): boolean {
+/**
+ * True when a mark holds a place. Every shape of the contract, the box among them (contract 3, H1: a
+ * hazard's shape takes the box in the contract's next cut, src/sim/contract/types.ts, AnyShape).
+ */
+function holds(shape: AnyShape, p: Vec): boolean {
   switch (shape.kind) {
+    case 'box': {
+      // The contract's box (types.ts, BoxShape): a middle, the HALF length along its long side as a
+      // vector, the HALF width across. A place is in it when it lies within both halves.
+      // PICK (src/sim/contract/types.ts l.620 to l.624 give the box its corners by the unit normal of
+      // its half vector and say nothing of a box with no length): it has no direction, so it holds its
+      // own middle and nothing else. The rider's reader reads it so too (src/sim/rider/geometry.ts
+      // l.70, boxTouchesRider: a point). To undo: the one line under this comment.
+      const long = hypot(shape.hx, shape.hy);
+      if (long === 0) return p.x === shape.x && p.y === shape.y;
+      const dx = p.x - shape.x;
+      const dy = p.y - shape.y;
+      const along = (dx * shape.hx + dy * shape.hy) / long;
+      const across = (dy * shape.hx - dx * shape.hy) / long;
+      return Math.abs(along) <= long && Math.abs(across) <= shape.w;
+    }
     case 'circle':
       return hypot(p.x - shape.x, p.y - shape.y) <= shape.r;
     case 'ring': {
