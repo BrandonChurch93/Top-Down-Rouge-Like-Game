@@ -1,0 +1,47 @@
+{
+  "sheet": "original/t1_fireball.png",
+  "sha256": "24646145a09966bb9c9f479f359b5d1a902407813587f94e45df10d2e840661c",
+  "canvas": 1024,
+  "blastBox": [
+    596,
+    143,
+    1170,
+    722
+  ],
+  "blastRadiusPainted": 227,
+  "radiusPx": 200,
+  "share": 0.8810572687224669,
+  "ballShare": 0.45,
+  "ballPx": [
+    195,
+    78
+  ],
+  "ballHeadPx": 39.0,
+  "embersReachPx": 199,
+  "pieces": {
+    "ball": {
+      "paintBox": [
+        356,
+        473,
+        551,
+        551
+      ]
+    },
+    "blast": {
+      "paintBox": [
+        259,
+        257,
+        765,
+        767
+      ]
+    },
+    "embers": {
+      "paintBox": [
+        286,
+        273,
+        737,
+        751
+      ]
+    }
+  }
+}

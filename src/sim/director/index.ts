@@ -138,7 +138,9 @@ function pastEdge(state: State, pos: Vec, radius: number): number {
 
 /** The bodies the enemies module moves that are on the field. */
 function bodies(state: State): Enemy[] {
-  return state.enemies.filter((e) => e.owner === 'enemies' && !e.gone);
+  // A part (contract 3A3: a thing an elite planted) is no body of the field: it stands in no cap and leaves
+  // with the body that holds it.
+  return state.enemies.filter((e) => e.owner === 'enemies' && !e.gone && e.form !== 'part');
 }
 
 /**

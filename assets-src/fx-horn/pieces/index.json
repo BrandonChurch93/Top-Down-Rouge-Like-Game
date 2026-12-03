@@ -1,0 +1,68 @@
+{
+  "sheet": "original/t1_horn.png",
+  "sha256": "21ccbb6322f5c0efb67c0b9de922a6eee9452d6b779955899f0321511c635685",
+  "canvas": 1024,
+  "lengthPx": 440,
+  "angles": [
+    60,
+    80
+  ],
+  "gust": {
+    "box": [
+      45,
+      35,
+      848,
+      846
+    ],
+    "pointRow": 410.0,
+    "lengthPainted": 787,
+    "angleDegPainted": 70,
+    "middleDeg": 0.5
+  },
+  "after": {
+    "box": [
+      932,
+      65,
+      1737,
+      831
+    ],
+    "pointRow": 379.5,
+    "lengthPainted": 778,
+    "angleDegPainted": 61,
+    "middleDeg": 1.0
+  },
+  "pieces": {
+    "gust-60": {
+      "paintBox": [
+        512,
+        310,
+        961,
+        704
+      ]
+    },
+    "after-60": {
+      "paintBox": [
+        512,
+        295,
+        962,
+        721
+      ]
+    },
+    "gust-80": {
+      "paintBox": [
+        512,
+        252,
+        961,
+        761
+      ]
+    },
+    "after-80": {
+      "paintBox": [
+        512,
+        234,
+        960,
+        781
+      ]
+    }
+  }
+}
