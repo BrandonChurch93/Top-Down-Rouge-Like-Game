@@ -2,13 +2,14 @@
 // planned view, the views as the config holds them once set, the folder's README, a replay's file name, what
 // a state gives the finders, and the start of a ride in a named window. The rides themselves are the
 // command's (three of about 45 seconds each for the two units of the first level), not this file's.
-import { readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { FOLDER, PLAN, README, readme, readmeEntries, replaysNamed, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS } from '../../tools/lib/judged-find.mjs';
 import { factsOf, fileWord, replayName, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
+import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
 import * as windowRule from '../../src/ui/window-rule';
 import * as hudTop from '../../src/ui/hud-top';
@@ -204,5 +205,26 @@ describe('the start of a ride in a named window', () => {
 
   it('refuses a window the config does not hold', async () => {
     await expect(windowStart(rules, cfg, 'no-such-window')).rejects.toThrow(/There is no window "no-such-window"/);
+  });
+});
+
+describe('the committed replays that M4\'s proof plays', () => {
+  it('are the riders\' folder and the judged list\'s, the riders\' first, each in name order; a folder that is not there holds none', () => {
+    expect(REPLAY_DIRS).toEqual([REPLAY_DIR, JUDGED_DIR]);
+    expect(FOLDER).toBe(JUDGED_DIR);
+    // Two folders of this test's own, under the folder git ignores.
+    const base = `out/work/test-judged-set-${process.pid}`;
+    const [one, two] = [`${base}/one`, `${base}/two`];
+    try {
+      for (const dir of [one, two]) mkdirSync(join(ROOT, dir), { recursive: true });
+      for (const file of [`${one}/b.json`, `${one}/a.json`, `${one}/README.md`, `${two}/c.json`]) writeFileSync(join(ROOT, file), '{}');
+      expect(committedReplays([one, two])).toEqual([`${one}/a.json`, `${one}/b.json`, `${two}/c.json`]);
+      expect(committedReplays([two, `${base}/not-there`, one])).toEqual([`${two}/c.json`, `${one}/a.json`, `${one}/b.json`]);
+      expect(committedReplays([`${base}/not-there`])).toEqual([]);
+    } finally {
+      rmSync(join(ROOT, base), { recursive: true, force: true });
+    }
+    // The folders of the repo as they stand: every file named lies in one of the two and is a .json.
+    for (const file of committedReplays() as string[]) expect(REPLAY_DIRS.some((dir: string) => file.startsWith(`${dir}/`)) && file.endsWith('.json'), file).toBe(true);
   });
 });
