@@ -1,0 +1,221 @@
+// The painted rider: the knight on the Destrier, laid in layers in the place of the scene's stand-in
+// (kind `rider`). Painted keys: the horse's body and legs (six of a gallop, two of a halt), the mane and the
+// tail (three each), the knight's upper body with his lance (one), the cape (three); kit/03 l.93,
+// game-plan/ENEMIES-animation.md l.36. The code picks the keys by the tick of the rules and by the rider's
+// speed, mirrors and squashes the turn (`facing_flip_s`), throws him back on a hit (`rider_hit_recoil_L`
+// over `rider_hit_recoil_s`), and lays the contact shadow and the outline pair (LR323, LR113, LR114;
+// game-plan/BALANCE-feel.md, Mounted rider edge and contact shadow).
+//
+// It keeps no memory and reads no clock but `sink.now`: the same run gives the same pictures, live or replayed.
+// Where the layers join is rig.json, made from the pictures by assets-src/rider/build-rig.py.
+import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
+import { settingNumber } from '../../data/index';
+import { stepHz } from '../../sim/contract/ticks';
+import * as world from '../index';
+import { lineColour, lineNumber, regularClipTable } from '../bodies/plan';
+import rigJson from './rig.json';
+
+/** A frame's size in L and its anchor as shares of it (the sheets' `frameInfo`). */
+export type FrameBook = (name: string) => { wL: number; hL: number; ax: number; ay: number } | null;
+
+export const PACK = 'common';
+export const MOUNT = 'mount-destrier';
+export const KNIGHT = 'rider';
+/** The contact shadow every body stands on (assets-src/body-common/, made by code). */
+export const SHADOW_FRAME = 'body-common/shadow';
+
+interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; maneRot: number }
+const RIG = rigJson as unknown as {
+  gallop: string[]; halt: string[]; states: Record<string, Join>;
+  mane: string[]; tail: string[]; cape: string[]; collar: number[];
+  haltTurn: { tail: number; cape: number; swing: number };
+};
+
+const WHITE = 0xffffff;
+const PER_CENT = 100;
+/** A whole turn of a swing, in radians: a unit of angle, not a number of the game. */
+const TURN = Math.PI * 2;
+
+/** What the rider's painter reads of the plan, each by its name. */
+export interface RiderPlan {
+  /** Keys a second of the gallop and of the halt. */
+  gallopRate: number;
+  haltRate: number;
+  /** `facing_flip_s`, `rider_hit_recoil_s` in ticks; `rider_hit_recoil_L`. */
+  flipTicks: number;
+  recoilTicks: number;
+  recoilL: number;
+  shadowWL: number;
+  shadowRgb: number;
+  shadowAlpha: number;
+  /** The share a rider at no health is drawn at. */
+  downAlpha: number;
+}
+
+let plan: RiderPlan | null = null;
+export function riderPlan(): RiderPlan {
+  if (plan) return plan;
+  const clips = regularClipTable();
+  const hz = stepHz();
+  plan = {
+    // PICK (game-plan/ENEMIES-animation.md l.36 gives the mount painted gallop keys and no rate of its own;
+    // game-plan/ENEMIES-behaviours.md, The animation set, row Move: `regular_move_pose_rate_per_s`): the
+    // gallop steps its keys at the Sprint rate of the regulars' walk, the halt at their idle's rate.
+    gallopRate: clips.movePoseRate.Sprint,
+    haltRate: clips.idlePoseRate,
+    flipTicks: settingNumber('facing_flip_s') * hz,
+    recoilTicks: settingNumber('rider_hit_recoil_s') * hz,
+    recoilL: settingNumber('rider_hit_recoil_L'),
+    shadowWL: lineNumber('contact_shadow_w_L'),
+    shadowRgb: lineColour('contact_shadow_rgb'),
+    shadowAlpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT,
+    // PICK (game-plan/BALANCE-feel.md l.214 names one share of alpha, the contour's; the plan gives the fallen
+    // rider none): the rider at no health is drawn at that share, as the bodies draw one that cannot be hit.
+    downAlpha: lineNumber('edge_contour_alpha_pct') / PER_CENT,
+  };
+  return plan;
+}
+
+/** The moment of the rider, as R9 of kit/REQUESTS.md asks the scene to give it; each absent until then. */
+export interface RiderMoment {
+  /** L a second; 0 at a halt. Absent: the scene does not say, and he is drawn at a gallop. */
+  speed: number | undefined;
+  /** The tick of the last hit, and the direction away from who dealt it (the item's `angle`). */
+  hitAt: number | undefined;
+  /** The tick the facing last changed. */
+  since: number | undefined;
+}
+export function momentOf(item: WorldItem): RiderMoment {
+  return { speed: item.speed, hitAt: item.hitAt, since: item.since };
+}
+
+/** There and back over a row of keys: 0, 1, 2, 1, 0, 1, ... */
+export function pingPong(step: number, keys: number): number {
+  if (keys < 2) return 0;
+  const lap = (keys - 1) * 2;
+  const at = ((Math.floor(step) % lap) + lap) % lap;
+  return at < keys ? at : lap - at;
+}
+
+/** What is laid of the rig at a moment: the keys, the turn's width and the throw of a hit. */
+export interface RiderPose {
+  halted: boolean;
+  state: string;
+  mane: string;
+  tail: string;
+  cape: string;
+  /** The turn of the tail and of the cape about their roots, for a rider looking right. */
+  tailRot: number;
+  capeRot: number;
+  /** From -1 to 1: the facing times the share of the squash flip. */
+  width: number;
+  /** The throw of a hit, in L. */
+  dx: number;
+  dy: number;
+}
+
+export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan()): RiderPose {
+  const m = momentOf(item);
+  const down = (item.flags & world.FLAG.down) !== 0;
+  const halted = down || m.speed === 0;
+  const seconds = now / stepHz();
+  let state: string, mane: string, tail: string, cape: string, tailRot = 0, capeRot = 0;
+  if (halted) {
+    const step = down ? 0 : seconds * p.haltRate;
+    state = RIG.halt[Math.floor(step) % RIG.halt.length]!;
+    mane = RIG.mane[0]!;
+    tail = RIG.tail[pingPong(step, RIG.tail.length)]!;
+    cape = RIG.cape[pingPong(step + 1, RIG.cape.length)]!;
+    // the tail and the cape hang, and swing a little by the tick, so a halt is never a still picture
+    const swing = down ? 0 : Math.sin(seconds * p.haltRate / RIG.halt.length * TURN) * RIG.haltTurn.swing;
+    tailRot = RIG.haltTurn.tail + swing;
+    capeRot = RIG.haltTurn.cape - swing;
+  } else {
+    const step = seconds * p.gallopRate;
+    state = RIG.gallop[Math.floor(step) % RIG.gallop.length]!;
+    mane = RIG.mane[pingPong(step, RIG.mane.length)]!;
+    tail = RIG.tail[pingPong(step + 1, RIG.tail.length)]!;
+    cape = RIG.cape[pingPong(step / 2, RIG.cape.length)]!;
+  }
+  // the squash flip: the width runs from the old facing through nothing to the new one over `facing_flip_s`
+  let width: number = item.facing;
+  if (m.since !== undefined && p.flipTicks > 0) {
+    const t = (now - m.since) / p.flipTicks;
+    if (t >= 0 && t < 1) width = item.facing * (2 * t - 1);
+  }
+  // the hit: thrown `rider_hit_recoil_L` away from who dealt it, back in place over `rider_hit_recoil_s`
+  let dx = 0, dy = 0;
+  if (m.hitAt !== undefined && p.recoilTicks > 0) {
+    const t = (now - m.hitAt) / p.recoilTicks;
+    if (t >= 0 && t < 1) {
+      const far = p.recoilL * (1 - t);
+      dx = Math.cos(item.angle) * far;
+      dy = Math.sin(item.angle) * far;
+    }
+  }
+  return { halted, state, mane, tail, cape, tailRot, capeRot, width, dx, dy };
+}
+
+/** The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`). */
+export function riderPainter(frames: FrameBook): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    const p = riderPlan();
+    const pose = poseAt(item, sink.now ?? 0, p);
+    const join = RIG.states[pose.state];
+    if (!join || !frames(`${MOUNT}/horse-${pose.state}`)) return;
+    const alpha = (item.flags & world.FLAG.down) !== 0 ? p.downAlpha : 1;
+    const flash = (item.flags & world.FLAG.flash) !== 0;
+    const w = pose.width;
+    const side = w < 0 ? -1 : 1;
+    // the shadow stays on the rider's place on the ground; the throw of a hit moves the picture only (LR69)
+    const shadow = frames(SHADOW_FRAME);
+    if (shadow) {
+      const k = p.shadowWL / shadow.wL;
+      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * k, shadow.hL * k, 0, p.shadowRgb, p.shadowAlpha * alpha, shadow.ax, shadow.ay);
+    }
+    const x0 = item.x + pose.dx, y0 = item.y + pose.dy;
+    const one = (name: string, at: readonly number[], rot: number, add = false): void => {
+      const f = frames(name);
+      if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, WHITE, alpha, f.ax, f.ay, add ? true : undefined);
+    };
+    const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
+      one(`${part}/${key}`, at, rot);
+      if (edged) one(`${part}/edge-${key}`, at, rot);
+    };
+    const collar = [join.seat[0]! + RIG.collar[0]!, join.seat[1]! + RIG.collar[1]!];
+    const here = [0, 0];
+    layer(MOUNT, pose.tail, join.dock, pose.tailRot, true);
+    layer(MOUNT, `horse-${pose.state}`, here, 0, true);
+    layer(MOUNT, pose.mane, join.poll, join.maneRot, true);
+    // the cape casts no outline (game-plan/BALANCE-feel.md l.212)
+    layer(KNIGHT, pose.cape, collar, pose.capeRot, false);
+    layer(KNIGHT, 'knight', join.seat, 0, true);
+    if (flash) {
+      one(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
+      one(`${MOUNT}/flash-horse-${pose.state}`, here, 0);
+      one(`${MOUNT}/flash-${pose.mane}`, join.poll, join.maneRot);
+      one(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
+      one(`${KNIGHT}/flash-knight`, join.seat, 0);
+    }
+  };
+}
+
+/** What the sheets add to src/world/index.ts: read where it stands. */
+interface Sheets {
+  paint?(pack: string, kind: 'rider', look: string, form: string, painter: WorldPainter): void;
+  frameInfo?: FrameBook;
+  ANY?: string;
+}
+
+/**
+ * Name the rider's painter for the pack `common` (kind `rider`, every look, every form). Safe twice; loads
+ * nothing: its line stands in the register only while the pack's textures stand, and until then the scene
+ * lays its stand-in. Answers how many lines were named.
+ */
+export function installRider(register: Sheets = world as Sheets): number {
+  const { paint, frameInfo } = register;
+  if (!paint || !frameInfo) return 0;
+  const any = register.ANY ?? '*';
+  paint(PACK, 'rider', any, any, riderPainter(frameInfo));
+  return 1;
+}
