@@ -12,10 +12,12 @@
       "stood": false,
       "ready": false,
       "pictures": 0,
+      "parts": 818,
+      "standIns": 22,
       "faults": [
         "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
-        "la1: The pack /no-such-assets/la1/pack.json did not load (no pack lies there). Run: npm run art",
-        "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art"
+        "common: The pack /no-such-assets/common/pack.json did not load (no pack lies there). Run: npm run art",
+        "la1: The pack /no-such-assets/la1/pack.json did not load (no pack lies there). Run: npm run art"
       ]
     },
     "level": "LA1.1",
@@ -26,8 +28,13 @@
     "ground": true,
     "left": {
       "entered": false,
+      "pictures": 12,
+      "parts": 796
+    },
+    "bare": {
+      "entered": false,
       "pictures": 0,
-      "parts": 822
+      "parts": 818
     }
   },
   "clockS": 120,
@@ -37,7 +44,7 @@
     "la1": true
   },
   "base": "/assets/",
-  "named": 2,
+  "named": 4,
   "before": {
     "parts": 822,
     "pool": 822,
@@ -60,11 +67,11 @@
     }
   },
   "after": {
-    "parts": 437,
+    "parts": 410,
     "pool": 822,
     "dynamicShapes": 0,
-    "pictures": 324,
-    "standIns": 23,
+    "pictures": 349,
+    "standIns": 11,
     "looks": {
       "enemy_la1_boar_raider": {
         "count": 65,
@@ -88,8 +95,8 @@
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - the level through the door painted, seed 20261202 tick 7200 - 1920x1080.png",
-      "bytes": 4973611,
-      "sha256": "3b1d746ed03e6d4b22135c3dea58f27c0d6a135fec0ca1656b55f8a35fdfd4c3"
+      "bytes": 4966233,
+      "sha256": "20be35f48abcf89f3f34290046008b53b47a955e2a0e5716e9ed734b5c35ea0c"
     }
   },
   "outside": 0,

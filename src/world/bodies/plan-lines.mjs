@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 // The numbers of the plan that the bodies draw by and that src/data/ does not hold by name yet: the rule of a
 // tell's keys and of a hold (game-plan/ENEMIES-animation.md, sections 4 and 5) and the outline pair and the
-// contact shadow (game-plan/BALANCE-feel.md, Mounted rider edge and contact shadow; LR323). Nothing here is
+// contact shadow (game-plan/BALANCE-feel.md, Mounted rider edge and contact shadow; LR323), and the elite rim
+// (game-plan/LEAD-RULINGS.md, LR175, which words LR70's rim as LR202 draws it). Nothing here is
 // typed: every value is matched on its one line of game-plan/ and kept with the file and the line it stood on.
 //   node src/world/bodies/plan-lines.mjs           writes src/world/bodies/plan-lines.json
 //   node src/world/bodies/plan-lines.mjs --check   exit 1 when the kept file differs from the plan
@@ -15,8 +16,11 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const OUT = 'src/world/bodies/plan-lines.json';
 const ANIMATION = 'game-plan/ENEMIES-animation.md';
 const FEEL = 'game-plan/BALANCE-feel.md';
+const RULINGS = 'game-plan/LEAD-RULINGS.md';
+/** LR175's sentence of the elite rim: its two lines, and the two proofs it was drawn on, each the px of a body of the Elite's length. */
+const RIM = /use the LR70 elite rim as LR202 draws it by code: a (\d+) px gold `(#[0-9A-Fa-f]{6})` line round the body with a (\d+) px dark `(#[0-9A-Fa-f]{6})` line outside it\. The two proofs measure (\d+) desktop and (\d+) upright phone px before the rim/;
 
-/** name, file, the pattern of its one line, the unit; a text value where `text` is true. */
+/** name, file, the pattern of its one line, the unit; a text value where `text` is true; which group of the pattern (the first where none is named). */
 const READS = [
   ['tell_keys_min', ANIMATION, /Number of keys n = max\((\d+), ceil\(T \/ [\d.]+\)\)/, 'keys'],
   ['tell_key_every_s', ANIMATION, /Number of keys n = max\(\d+, ceil\(T \/ ([\d.]+)\)\)/, 's'],
@@ -35,18 +39,24 @@ const READS = [
   ['contact_shadow_h_L', FEEL, /\*\*Contact shadow:\*\* .* ellipse `[\d.]+ L × ([\d.]+) L`/, 'L'],
   ['contact_shadow_alpha_pct', FEEL, /\*\*Contact shadow:\*\* .* opacity up to (\d+)%/, '%'],
   ['contact_shadow_feather_L', FEEL, /\*\*Contact shadow:\*\* .* feathering to zero over `([\d.]+) L` on the short axis/, 'L'],
+  ['elite_rim_gold_px', RULINGS, RIM, 'px', false, 1],
+  ['elite_rim_gold_rgb', RULINGS, RIM, 'rgb', true, 2],
+  ['elite_rim_dark_px', RULINGS, RIM, 'px', false, 3],
+  ['elite_rim_dark_rgb', RULINGS, RIM, 'rgb', true, 4],
+  ['elite_rim_proof_desktop_px', RULINGS, RIM, 'px', false, 5],
+  ['elite_rim_proof_phone_px', RULINGS, RIM, 'px', false, 6],
   ['enemy_contact_shadow_w_L', FEEL, /apply the same neutral dark edge .* soft contact shadow \(([\d.]+) L × [\d.]+ L, up to \d+%, [\d.]+ L feather\) in code/, 'L'],
 ];
 
 export function read(root = ROOT) {
   const files = new Map();
   const values = {};
-  for (const [name, file, re, unit, text] of READS) {
+  for (const [name, file, re, unit, text, group = 1] of READS) {
     if (!files.has(file)) files.set(file, readFileSync(join(root, file), 'utf8').split('\n'));
     const hits = [];
     files.get(file).forEach((line, i) => { const m = re.exec(line); if (m) hits.push({ m, line: i + 1 }); });
     if (hits.length !== 1) throw new Error(`plan-lines: ${name}: one line of ${file} must match, ${hits.length} do`);
-    const raw = hits[0].m[1];
+    const raw = hits[0].m[group];
     const value = text ? raw : Number(raw);
     if (!text && !Number.isFinite(value)) throw new Error(`plan-lines: ${name}: "${raw}" is no number`);
     values[name] = { value, unit, file, line: hits[0].line };
