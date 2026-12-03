@@ -2,6 +2,44 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## CARRY 1: the carry takes the build's own composed files as a second source, named not approved. Dec 3, 2026, 7:42 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It stands on ROAD 5 (574f60b7) and holds main 7fcf9876 (T29 LANDED), G2's COMPOSER 4 79201e6b and its two more banner moments 3dac8a21 (the source, `pipeline/compose/layouts/`), and G2's binders of the carry 133d83c9 (merged whole at 5607e5b8; G2's SCREEN ROAD 4 f18e7d11 stands on this rev's code 8d0e77af). `src/data/MANIFEST.json` is not moved.
+
+### What the rev holds
+
+- `src/ui/carry-screen.mjs`, `src/ui/carry-layouts.mjs`: two sources. The planning's (`research/round7/compose/layouts`) as before; the build's (`pipeline/compose/layouts`, G2's) for a moment the planning does not hold. A build file whose moment's name does not hold `not_approved` stops the carry. `--to <folder>` lays the copies and the lists aside (the test's way).
+- The ledgers: `src/ui/layouts/MANIFEST.json` and each list of `src/ui/carry/` name every copy of the build's source `notApproved: true`, by file; `src/ui/layouts/CARRY.json` `build` and a list's `build.moments` name the moments.
+- Carried from the build's source, 96 files: Title `returning_cannot_save_not_approved`, `returning_other_tab_not_approved`, `first_ride_other_tab_not_approved`; Main `cannot_save_not_approved`, `cannot_save_saved_not_approved`, `other_tab_not_approved` (72); Stable `stall_turned_not_approved`, Outfitter `look_turned_not_approved` (24).
+- `tests/ui/carry.test.ts` (9 tests), `tests/ui/carry-screen.test.ts`; `tests/app/trouble.test.ts` (the banner views in the app, the moments read from G2's `momentOf`); `tests/app/page-check.mjs` `only=save`: 2 checks more, in the browser's own tabs and storage.
+
+### The lead's three conditions (7:12 AM MT)
+
+1. The carry only reads the build's folder: `tests/ui/carry.test.ts` runs a whole carry `--to out/work/carry-aside` and holds `git status --porcelain --untracked-files=all` of `pipeline/compose`, `research`, `references`, `game-plan`, `prompts` equal before and after, and the count of the tracked files of the build's folder equal. MEASURED once, after the runs below: `git status --short -- pipeline/compose research references game-plan prompts` 0 lines.
+2. Not approved by file: each copy of the second source has `notApproved: true` in the ledger; the test holds that the set so marked is the set the lists name, that each such moment's name says so, and that no planning copy is marked. `fromOf(name, planned, offered)` gives the planning's where both hold a name (a test): the day a planning file of that name is there it wins, and the build's line goes out of `CARRY.json` `build`.
+3. The banner views say why: with the save `elsewhere` or `cannotSave`, the Title (fresh and returning) and Main (no ride saved) show the composed banner with its offers live. Not reachable yet: Main with a ride saved under either banner (`cannot_save_saved_not_approved`, `second_tab`) waits on Resume.
+
+### MEASURED
+
+- No whole `npm test` (the lead's ruling of 5:40 AM MT). On the rev's tree (code 8d0e77af + the page check; it holds main 7fcf9876, so it is the tree t30 starts from plus this rev): `npx tsc --noEmit` clean; `npx vitest run tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts`: 145 files passed, 0 failed; 1,874 tests passed, 0 failed, 4 skipped; exit 0 (run alone).
+- `npm run build`: exit 0; dist/ 2,708 files, 69,235,928 bytes in this clone; paths not relative 0; outside addresses 0.
+- `node src/ui/carry-layouts.mjs --check`: 828 layouts, 18,163,426 bytes; 72 the build's own; 0 missing; 0 differ.
+- `node tests/app/page-check.mjs stills only=save`: 12 PASS, 0 FAIL. The two new: a second tab opened beside the live page that writes shows Title `returning_other_tab_not_approved` and Main `other_tab_not_approved`, `menu.save.take_over` live on both, page faults 0; a tab whose `Storage.prototype.setItem` throws shows Title `returning_cannot_save_not_approved` and Main `cannot_save_not_approved`, `menu.save.retry` and `menu.save.export_btn` live on both, page faults 0. Seen by eye at wide: `out/work/screens/wide--save--other_tab_title.png`, `--other_tab_main.png`, `--cannot_save_returning_main.png` (the banner across the top with its words and buttons; under the other tab Main's Level Select, Upgrades and Store are dim).
+- `node tests/app/page-check.mjs` (whole, without `bound`): 64 PASS, 0 FAIL, exit 0.
+- A first run of the same folders on ROAD 5 + main 7fcf9876 alone, beside a tsc and a vitest of another tree: 4 failed, each `Test timed out in 5000ms` (code-marks, piece, held, codex_bestiary); not rerun on that tree, which this rev replaces. The run above, alone, is the one counted.
+
+### PICKS (0 of mine)
+
+G2's three orders of the banner against VIEW VICTORY and a lock tip are in `src/ui/binders/main_menu.ts` `momentOf` (G2's, in its mail).
+
+### NOT DONE
+
+- `cannot_save_saved_not_approved` and `second_tab` of Main are shown by no road until a saved ride shows (Resume, next).
+- `view_victory` under the storage banner has no composed file: VIEW VICTORY wins and the banner stands again on the Main it returns to (G2's PICK). A lock tip pressed under a banner shows nothing (no composed file).
+- The fresh Title under a refused store after a profile was stored: `saves.retry()` rightly does not write over the stored profile (H7); the banner stays and only Export code helps. No screen tells that (H9's views, not built).
+- Take over is proven with fakes of the locks and the channel only; the second real tab is proven to read only, not to take over (owed before Play review 2).
+- The capture's stills of the eight not-approved moments were not made by me (G2's page-check `bound` of the four screens: 32 PASS each, its mail).
+
 ## ROAD 5: the save's banners on the Title and Main, Retry save, Take over, a page that only reads. Dec 3, 2026, 7:11 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. It stands on ROAD 4 (1a272aaf) and holds V1's SAVES 8 3b377183 (`agent/saves`, merged whole at 744ac57e, no line of it changed; SAVES 8 holds SAVES 5 to 7): it must stand after SAVES 8. The code of the rev is 256e268a. The mapper's row O351.
