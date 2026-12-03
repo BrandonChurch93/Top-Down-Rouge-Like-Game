@@ -230,6 +230,16 @@ describe('Twin Charge (card B4)', () => {
     expect(marks.length).toBe(2);
     expect(marks[0]!.id).toBe(first.id);
     expect(marks.every((h) => h.phase === 'spent')).toBe(true);
+    // Each run keeps its told lane on its hazard as the printed footprint (the contract's Hazard.mark), from
+    // the tick its tell began: the middle of the line the Ogre ran out and back is in both.
+    const middle = { x: from.x + n('breaker.charge.length_L') / 2, y: from.y };
+    for (const h of marks) {
+      expect(h.mark!.kind).toBe('lane');
+      expect(h.mark!.from).toBe(h.tellAt);
+      expect(h.liveAt - h.tellAt!).toBe(T(n('breaker.twin.tell_s') + extra));
+      expect(inside(h.mark!.shape, middle)).toBe(true);
+    }
+    expect(marks[1]!.tellAt).toBe(marks[0]!.endAt);
     // It ran back to where it started, and was never open before the loop's own opening.
     expect(bossBody(f).pos.x).toBeCloseTo(from.x);
     expect(bossBody(f).pos.y).toBeCloseTo(from.y);

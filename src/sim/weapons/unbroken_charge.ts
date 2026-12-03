@@ -60,6 +60,10 @@ function tick(f: Fire): void {
     // "half damage past 4.5 L" (WPN l.1101), the data's view; PICK: scaled by Area with the lane it lies in.
     const near = sized(f, proseNumber('f_unbroken_far_past_L'));
     const taken = ownList<number>(f.own, 'hitIds');
+    // For the scene (contract 3, W1): the lane while the thrust hits, from the knight to its end, as the Lance's.
+    show(f, `lane@${startAt}`, { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + r.facing * length, y1: r.pos.y, r: half }, {
+      from: startAt + f.ctx.ticks(times.from * scale), until: startAt + f.ctx.ticks(times.to * scale) - 1,
+    });
     const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half)).sort(byNearThenOld(r.pos));
     strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half));
     const most = couched ? Infinity : 1 + num('w_lance_jab_pierce');

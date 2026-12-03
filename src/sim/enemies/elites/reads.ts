@@ -10,7 +10,7 @@
 //   - an elite's gait: the roster's class word.
 // No read by place, none by the card's words and no stand-in is left. The plan line of every card is in
 // ELITE_CARDS of ./cards.ts.
-import { attackCard, eliteBodyHas, eliteBodyNumber, rosters, views } from '../../../data/index';
+import { attackCard, eliteBodyHas, eliteBodyNumber, eliteTrimClass, eliteTrimNumber, eliteTrimOfCard, rosters, views } from '../../../data/index';
 import type { DamageClass } from '../../contract/index';
 
 const CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
@@ -46,6 +46,25 @@ export function eliteClass(heading: string, nth = 0): DamageClass | null {
   if (!held) throw new Error(`The data's views hold no card "${heading}"`);
   if (nth === 0) return asClass(held.strikeClass);
   return asClass(attackCard('elites', heading).strikeClasses?.[nth]);
+}
+
+/** A veteran trim as a card plays it: the plan's name of the thing, its numbers by key and its class. */
+export interface Trim {
+  name: string;
+  n(key: string): number;
+  /** Null where the trim's Changes write no class of their own. */
+  cls: DamageClass | null;
+}
+
+/**
+ * The veteran trim an attack card bears (ENEMIES-elites.md l.24: "each elite's veteran trim adds EXACTLY ONE new
+ * thing the rider must answer, stated on ONE move card"), BY NAME of the data's views (`eliteTrimOfCard`,
+ * `eliteTrimNumber`, `eliteTrimClass`); null for a card that bears none.
+ */
+export function eliteTrimOf(heading: string): Trim | null {
+  const t = eliteTrimOfCard(heading);
+  if (!t) return null;
+  return { name: t.trim, n: (key) => eliteTrimNumber(t.name, key), cls: asClass(eliteTrimClass(t.name)) };
 }
 
 /** The distances an elite keeps to the rider between his cards, in L: the band's two edges, and where he backs off. */
