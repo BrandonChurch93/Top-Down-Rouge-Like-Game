@@ -3,6 +3,53 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDE T22 (Dec 3, 2026, 3:37 AM MT), branch agent/riders
+
+The lead's order of 3:15 AM: T22 landed on main fa0ae7a11; ride main's tree. The merge is bd6b5034d (clean, no
+conflict mended; it also holds batch 1, d8ad8b5ba, merged at ff38b0abf). The data set did not move (eaac330b);
+the rules did (rider 5759c04e0, boss 02ac19596).
+
+MEASURED, all on bd6b5034d:
+
+- `node bots/run.mjs --out bots/out/LA1.1.md`: 60 of 60 rides played and the table written. Its head: 20 seeds
+  a rider (seeds 0 to 19), data eaac330b8a2ded0d26824c09d7083e4152a250d3490a742b972fc90282d85327, build
+  bd6b5034d, cap row computer; the tree holds main fa0ae7a1; the last commit of each module: rider 5759c04e0,
+  field ba5868bb6, weapons ade637fe8, enemies 81e9eb03b, director e1c8a8044, boss 02ac19596, cards d9fec88e8,
+  chests 2dfc96edf. The command's own last line and exit are NOT in this section: after the table it rides
+  the levels for M10 (below), which was still riding when this was committed.
+- `node bots/run.mjs --record replays`: exit 0, 3 of 3, each ending as its line says (none seed 0 clear at
+  tick 40521; none seed 1 death at tick 11744; all seed 0 clear at tick 38146).
+- `npm run replay`: exit 0, 3 of 3 equal at every checkpoint and at the end, at 30, 60 and 120 pictures a second.
+- `node tools/determinism.mjs --replays-only`: exit 0, 3 of 3 equal over two plays.
+- `npm test`: 232 files passed, 1 skipped; 3,163 tests passed, 0 failed, 43 skipped (with the new replays in
+  the tree, beside the table's ride). `npx tsc --noEmit` exit 0. `npm run build` exit 0 (702 files,
+  14,882,318 bytes, 0 outside addresses).
+- Against RIDE DV15's table (t21's rules, the same data): 20 of 43 judged cells moved their number; one reading
+  moved: the last boss's kill time of the all-upgrades rider, not met to at the edge (12.7 s to 13.1 s).
+  Readings now: 13 met, 6 at the edge, 4 not met.
+- Addendum 007, rule 9, rules 1 and 2 (t22), by the table's riders: the giant killed in 15 of 20 runs by the
+  no-upgrades rider (median 35.5 s; on t21 15 of 20, 44.0 s) and in 20 of 20 by the all-upgrades rider (13.0 s;
+  on t21 12.0 s). The six rides and the seconds in a pocket are J's (the lead's word of 2:42 AM).
+- The ride's time: the table was written 15 to 19 minutes after the start (3:16 AM), with the record, replay,
+  determinism and npm test (520 s) beside it on 4 cores.
+
+Addendum 009, my readers of solids (STATED, read in the files): `bots/policy.ts` l.511 reads the list through
+the contract's `solidsOf(state)`; `bots/solids.ts` takes the list it is handed. No file of `bots/` reads
+`state.field.solids` bare, and none calls `field.solidsNear`.
+
+### O90 (the mapper's row), in f43200b00, on main since nothing: edits of existing files after T21 LANDED
+
+- `npm run bots` (the gate's ride of `bots/run.mjs`: no `--level`, `--seeds`, `--rider`, `--model-way`) prints
+  M10 under the riders' table: the count of every sound cue over the rides of the levels, the cues never
+  reached, and it fails on a cue the list does not name, or when there is no record. It reads
+  `out/work/bots/levels.json`; when that record is not of this tree's `src/` (`git rev-parse HEAD:src`, a new
+  field `srcTree` of the record) it rides the levels first (`node bots/levels.mjs`). PICK twice:
+  `bots/levels-ride.ts` (`soundRecordFresh`: of this tree when the tree of src/ is the same) and `bots/run.mjs`
+  (the gate's ride alone prints it). Tests: tests/bots/levels.test.ts, three new (31 in the file).
+- `bots/command.ts` reads the targets through `readTargetsMore` (every band form).
+- `bots/index.ts` exports `bands` and `levels-ride`; `bots/README.md` names the ride of the levels.
+- The record of the levels gains `srcTree`, `cuesRead`, `cuesNotReached`, `ridesCount` (none removed).
+
 ## RIDE DV15 (Dec 3, 2026, 2:42 AM MT), branch agent/riders
 
 The lead's order of 2:21 AM: ride the tree that holds origin/agent/data-views 6079b13bb (DV15 on main d39603596,
