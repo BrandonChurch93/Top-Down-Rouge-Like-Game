@@ -18,6 +18,17 @@ import { readEnemyAttacks } from './attacks.mjs';
 import { readKitCards, nameEnemyCards } from './kitcards.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
+import { readOwnTables } from './owntables.mjs';
+import { readProseSettings } from './prosesettings.mjs';
+import { readAttackCards } from './attackcards.mjs';
+import { readSoundTriggers } from './soundtriggers.mjs';
+import { readWindowPromise } from './windowpromise.mjs';
+import { makeGroundMarks } from './groundmarks.mjs';
+import { readEliteNumbers } from './elitenumbers.mjs';
+
+// The plan file of the packs, and the plan's own words for the list a pack's name is filled from.
+const PACKS_PLAN_FILE = 'PACKS.md';
+const PACK_LIST_WORDS = 'the pack list';
 import { makeIndexTs } from './indexts.mjs';
 import { sha256, gitBlobId, stableJson, cmp, withoutAddresses, ADDRESS } from './util.mjs';
 
@@ -76,6 +87,13 @@ export function buildData(root, opt = {}) {
   const planSettingCount = Object.keys(settings).length;
   const proseOverrides = []; // the lines that name no setting: numbers of the prose, laid over once the views are read
   applyOverrides(settings, settingsProv, overrides, overridesName, { later: proseOverrides });
+
+  // The settings the plan states only in its words (no name in code marks): the name is a PICK of the where file.
+  const proseWhere = 'pipeline/settings.prose.tsv';
+  const proseSettings = readProseSettings(new Map(mds.map((m) => [m.path, m.md])), planDir, settings, { path: proseWhere, text: fs.readFileSync(path.join(root, proseWhere), 'utf8') });
+  Object.assign(settings, proseSettings.values);
+  Object.assign(settingsProv, proseSettings.provenance);
+  for (const name of Object.keys(settings).sort(cmp)) { const s = settings[name], p = settingsProv[name]; delete settings[name]; delete settingsProv[name]; settings[name] = s; settingsProv[name] = p; }
 
   const notParsed = [];
   for (const name of Object.keys(settings).sort(cmp)) {
@@ -192,6 +210,10 @@ export function buildData(root, opt = {}) {
     ui[name] = JSON.parse(readSource(p));
     uiProv[name] = { file: p, sha256: sources[p].sha256 };
   }
+  // What is promised on a touch window (the plan's ruling, not the composed rules): three names added under
+  // window_rule, nothing changed. The provenance keeps the carried file's own hash and names what was added.
+  const windowPromise = readWindowPromise(firstRun.byPath, `${planDir}/rulings/LR515.md`, ui.rules);
+  uiProv.rules.added = { by: 'pipeline/lib/windowpromise.mjs', note: windowPromise.note, values: windowPromise.provenance };
 
   // The order of a relic's card lines as the plan's rows have it, and the sizes of a number in the field.
   // PICK: a file of the planning record that a view reads and that is not in this clone is read from the plan
@@ -229,6 +251,38 @@ export function buildData(root, opt = {}) {
     views.names = Object.keys(views.values).sort(cmp);
   }
 
+  // The tables of their own: the statuses, the pickups, the mutations, the mounts, the upgrades, the store, the
+  // achievements and the lessons, each a table of the plan found by a row of pipeline/tables.where.tsv.
+  const tablesWhere = 'pipeline/tables.where.tsv';
+  const ownTables = readOwnTables(firstRun.byPath, planDir, settings, { ...words.strings, ...otherWords.strings }, { path: tablesWhere, text: fs.readFileSync(path.join(root, tablesWhere), 'utf8') });
+
+  // The attack cards under one shape: form, ground mark and the shared measures of every enemy card, kit card
+  // and boss card (the count M9 must equal).
+  const marksWhere = 'pipeline/marks.where.tsv', attackCardsWhere = 'pipeline/attack-cards.where.tsv';
+  const attackCards = readAttackCards({ byPath: firstRun.byPath, planDir, settings, settingsProv, enemyCards: enemyCards.values, enemyProv: enemyCards.provenance, kitCards: kitCards.values, kitProv: kitCards.provenance, bossCards: levels.cards.values, bossProv: levels.cards.provenance, planTables },
+    { path: marksWhere, text: fs.readFileSync(path.join(root, marksWhere), 'utf8') }, { path: attackCardsWhere, text: fs.readFileSync(path.join(root, attackCardsWhere), 'utf8') });
+  // The named elites' numbers: a view of their own (views.eliteAttacks), in the shape of a card of the view of
+  // the enemy attacks. They do not join that view: its list of cards is what the enemies' machine reads today,
+  // and a list that grows is a list that changed. A card that view holds already is a fault here.
+  const eliteNumbersWhere = 'pipeline/elite-numbers.where.tsv';
+  const eliteNumbers = (() => {
+    const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'elites').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
+    const r = readEliteNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-elites.md`,
+      (heading) => { if (!classes.has(heading)) throw new BuildError(`${eliteNumbersWhere}: the attack cards hold no elite card "${heading}"`); return classes.get(heading); },
+      { path: eliteNumbersWhere, text: fs.readFileSync(path.join(root, eliteNumbersWhere), 'utf8') });
+    for (const h of r.order) if (Object.hasOwn(views.values.enemyAttacks.cards, h)) throw new BuildError(`${eliteNumbersWhere}: the view of the enemy attacks holds "${h}" already by pipeline/attacks.where.tsv; one of the two rows must go`);
+    views.values.eliteAttacks = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
+    views.counts.views++;
+    views.provenance.eliteAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: eliteNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, or the plan\'s words before the number)', counts: r.counts, cards: r.provenance };
+    return r;
+  })();
+
+  // What fires each sound cue: the plan's cue rows and its own map of which thing uses which sound, read by the
+  // sound owner's rules, with the names of the events from pipeline/sound-triggers.where.tsv.
+  const soundWhere = 'pipeline/sound-triggers.where.tsv', coveragePath = `${soundDir}/coverage.tsv`;
+  const soundTriggers = readSoundTriggers({ cues: cues.rows, cueOrder: cues.order, cueProv: cues.provenance, musicOrder: music.order, catalogue: catalogue.values.groups, weapons: catalogue.weapons.values.weapons, fusions: catalogue.weapons.values.fusions, kitCards: kitCards.values, lands: levels.values.lands, firstRun: firstRun.values },
+    { path: coveragePath, text: readSource(coveragePath) }, { path: soundWhere, text: fs.readFileSync(path.join(root, soundWhere), 'utf8') });
+
   // The plan commit: every plan file read must be the file of that commit.
   let planCommitFull = null;
   if (opt.git !== false) {
@@ -258,7 +312,21 @@ export function buildData(root, opt = {}) {
   };
   put('settings.json', settings);
   put('provenance/settings.json', settingsProv);
-  put('text.json', { strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, placeholders: words.placeholders });
+  // What only the purchase code may hold (game-plan/PACKS.md, "What a build with the setting off must not
+  // contain": "the purchase plugin, the pack list and the sample list"; its test searches every file of the
+  // build for the plugins' names and the sample packs' names). The tables of that plan file and the placeholder
+  // the text file fills "from the pack list" therefore stand in no file that index.ts or one of its modules
+  // imports: the tables stay in their own file, the placeholder goes to a file of its own, and the one module
+  // packs.ts, which index.ts does not name, gives both to src/packs/ alone.
+  const packsSlug = PACKS_PLAN_FILE.replace(/\.md$/, '');
+  if (!Object.hasOwn(planTables.values, packsSlug)) throw new BuildError(`${planDir}/${PACKS_PLAN_FILE} gives no table, so what only the packs read cannot be kept out of the game's files`);
+  const packPlaceholders = {}, gamePlaceholders = {};
+  for (const [n, v] of Object.entries(words.placeholders)) {
+    (String(words.provenance[`{${n}}`]?.filledFrom ?? '').includes(PACK_LIST_WORDS) ? packPlaceholders : gamePlaceholders)[n] = v;
+  }
+  if (!Object.keys(packPlaceholders).length) throw new BuildError(`no placeholder of the text file is filled from "${PACK_LIST_WORDS}" any more; the row that held the sample pack's name no longer reads so`);
+  put('text.json', { strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, placeholders: gamePlaceholders });
+  put('packs-text.json', { placeholders: packPlaceholders });
   put('provenance/text.json', { ...words.provenance, ...otherWords.provenance });
   put('sound.json', { cues: cues.rows, cueOrder: cues.order, music: music.rows, musicOrder: music.order });
   put('provenance/sound.json', { cues: cues.provenance, music: music.provenance, columns: { cues: cues.columns, music: music.columns }, numericColumns: { cues: cues.numericColumns, music: music.numericColumns } });
@@ -278,6 +346,12 @@ export function buildData(root, opt = {}) {
   put('provenance/kit-cards.json', kitCards.provenance);
   put('enemy-card-measures.json', cardMeasures.values);
   put('provenance/enemy-card-measures.json', cardMeasures.provenance);
+  put('tables.json', ownTables.values);
+  put('provenance/tables.json', ownTables.provenance);
+  put('attack-cards.json', attackCards.value);
+  put('provenance/attack-cards.json', attackCards.provenance);
+  put('sound-triggers.json', soundTriggers.value);
+  put('provenance/sound-triggers.json', soundTriggers.provenance);
   put('views.json', views.values);
   put('provenance/views.json', views.provenance);
   put('levels.json', levels.values);
@@ -300,6 +374,10 @@ export function buildData(root, opt = {}) {
     settings: Object.keys(settings).length,
     settingsFromTables: Object.values(settingsProv).filter((p) => p.source === 'table').length,
     settingsFromSentences: Object.values(settingsProv).filter((p) => p.source === 'sentence').length,
+    settingsFromProse: proseSettings.count,
+    ownTables: ownTables.counts,
+    attackCards: attackCards.counts,
+    soundTriggers: soundTriggers.counts,
     settingsByFile: bySource,
     settingsParsed: Object.values(settings).filter((s) => s.parsed).length,
     settingsNotParsed: Object.values(settings).filter((s) => !s.parsed).length,
@@ -347,10 +425,23 @@ export function buildData(root, opt = {}) {
     dataSetHashCovers: 'every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines "<name>\\n<sha256 of the file>\\n" in name order',
     provenanceHash: hashOf(provFiles),
   };
-  const typed = makeIndexTs({ views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values), settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
+  const typed = makeIndexTs({ soundTriggers: soundTriggers.value, attackCards: attackCards.value, ownTables: ownTables.values, views: views.values, kitCardCodes: kitCards.values.order, relicIds: relics.values.order, planTableSlugs: Object.keys(planTables.values).filter((n) => n !== packsSlug), packs: { slug: packsSlug }, settings, strings: { ...words.strings, ...otherWords.strings }, rankCards: words.rankCards, cues: cues.order, music: music.order });
   for (const [n, t] of Object.entries(typed)) { if (Object.hasOwn(files, n)) throw new Error(`data: two made files are named ${n}`); files[n] = t; }
   manifest.indexTsSha256 = sha256(files['index.ts']);
+  manifest.onlyThePacksRead = { module: 'packs.ts', files: [`plan-tables/${packsSlug}.json`, 'packs-text.json'], why: `${planDir}/${PACKS_PLAN_FILE}: a build with packs off holds no pack list, no sample list and no plugin name; index.ts and its modules import none of these` };
   manifest.typedModulesSha256 = Object.fromEntries(Object.keys(typed).filter((n) => n !== 'index.ts').sort(cmp).map((n) => [n, sha256(typed[n])]));
   files['MANIFEST.json'] = stableJson(manifest);
-  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv };
+  // For a setting kept as the plan's text: the view that reads it, found by the plan line the two share.
+  const viewOfSetting = {};
+  for (const n of notParsed) {
+    if (n.what !== 'setting') continue;
+    const at = (p) => p && typeof p === 'object' && p.file === n.file && (p.line === n.line || (Array.isArray(p.rows) ? p.rows.includes(n.line) : p.rows && typeof p.rows === 'object' && (Object.values(p.rows).includes(n.line) || Object.hasOwn(p.rows, n.name))));
+    const names = Object.keys(views.provenance).filter((v) => { const p = views.provenance[v]; return at(p) || (p && typeof p === 'object' && Object.values(p).some(at)); }).sort(cmp);
+    if (names.length) viewOfSetting[n.name] = names.join(', ');
+  }
+  // The list quality bar M9 is held against: a file of pipeline/, not of the data (no page reads it).
+  const groundMarks = makeGroundMarks(attackCards.value, attackCards.provenance, ['kit']);
+  counts.groundMarks = groundMarks.counts;
+  counts.eliteNumbers = eliteNumbers.counts;
+  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }
