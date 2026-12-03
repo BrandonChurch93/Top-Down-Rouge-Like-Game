@@ -7,9 +7,12 @@
 // two calls of its own, walls and gates, which the rider reads as it reads solidsNear, and every other
 // module reads nothing: the enemies are not held by the walls yet.
 //
-// OWED, the Courtyard's eight pillars (l.305): their places, "(-7.5, +7.5) ..." and "(-12.5, +12.5) ...",
-// are in the plan's prose and in no setting or view of the data, and no number of the game is typed here.
-// Asked of the lead for the data agent on Dec 3, 2026.
+// The Courtyard's eight pillars (l.305) are solids of the field: solids.ts, courtyardSolids.
+//
+// Which way y grows (src/sim/contract/README.md, "Which way y grows"; ground.ts): the plan's y grows north,
+// the state's y grows down the screen, and every point the plan gives in L goes through planPoint. So the
+// gate G1 North stands at (0, -18) in the state, at the top of the screen.
+import { planPoint } from '../contract/index';
 import type { Ctx, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { planTable } from '../../data/index';
@@ -163,11 +166,9 @@ export interface Gate {
 
 /**
  * The Courtyard's gates in the plan's order: "IDs G1 North at (0, +18), G2 East at (+18, 0), G3 South at
- * (0, -18), G4 West at (-18, 0)" (l.307), each "centred on its four walls". The places are the plan's
- * coordinates as written, on the walls of wallsOf.
- * PICK (BALANCE-feel.md l.307 names North at +y; the rider's own pick has y grow down the screen): the
- * coordinates stand as the plan writes them and the gate keeps its ID; which wall the screen shows on top
- * is the scene's. The layout is the same turned either way.
+ * (0, -18), G4 West at (-18, 0)" (l.307), each "centred on its four walls". The places here are the plan's
+ * coordinates as written, in units of the walls' half side; each goes to the state through planPoint (the
+ * contract's ground.ts), so North is the top of the screen and the gate keeps its ID.
  */
 const COURTYARD_GATES: readonly { id: string; x: -1 | 0 | 1; y: -1 | 0 | 1 }[] = [
   { id: 'G1', x: 0, y: 1 },
@@ -180,14 +181,15 @@ const GATE_COUNT: SettingName = 'courtyard_escape_gate_count';
 
 /**
  * The gates of the run's level whose middle lies within x0 to x1 along x, in a fixed order: the
- * Courtyard's by their IDs; the Bridge's by their place along it, the +y wall's before the -y wall's at
+ * Courtyard's by their IDs; the Bridge's by their place along it, the north wall's before the south wall's at
  * one place. None on an Open Field.
  *  - Bridge: "side-wall gates every bridge_escape_gate_spacing_L = 24.0 L along both parapets, staggered
  *    12.0 L between top and bottom walls" (l.307): half the spacing.
  *    PICK (l.307 does not say where the row starts, nor which wall is the staggered one, nor the gates'
- *    names): the wall at +y has a gate at every whole spacing from the start's x (one of them level with
- *    the start), the wall at -y half a spacing on; the IDs are N and S (as the Courtyard's North is +y)
- *    with the gate's whole number along the bridge, "N0", "S0", "N-1".
+ *    names): the north wall (the plan's +y, the top of the screen, the state's -y by planPoint) has a gate
+ *    at every whole spacing from the start's x (one of them level with the start), the south wall half a
+ *    spacing on; the IDs are N and S (as the Courtyard's North is the plan's +y) with the gate's whole
+ *    number along the bridge, "N0", "S0", "N-1".
  */
 export function gatesOf(state: State, ctx: Ctx, x0 = -Infinity, x1 = Infinity): Gate[] {
   const shape = mapShape(state);
@@ -200,7 +202,7 @@ export function gatesOf(state: State, ctx: Ctx, x0 = -Infinity, x1 = Infinity): 
       throw new Error(`the plan places ${COURTYARD_GATES.length} gates on the Courtyard's walls (BALANCE-feel.md l.307) and ${GATE_COUNT} is ${ctx.data.number(GATE_COUNT)}`);
     }
     return COURTYARD_GATES
-      .map((g): Gate => ({ id: g.id, x: g.x * half, y: g.y * half, along: g.x === 0 ? 'x' : 'y', width }))
+      .map((g): Gate => ({ id: g.id, ...planPoint(g.x * half, g.y * half), along: g.x === 0 ? 'x' : 'y', width }))
       .filter((g) => g.x >= x0 && g.x <= x1);
   }
   if (!Number.isFinite(x0) || !Number.isFinite(x1)) throw new Error('the Bridge is endless along x: its gates are asked for between two places');
@@ -210,8 +212,8 @@ export function gatesOf(state: State, ctx: Ctx, x0 = -Infinity, x1 = Infinity): 
   for (let k = Math.ceil(x0 / spacing - 1); k <= Math.floor(x1 / spacing); k++) {
     const north = k * spacing;
     const south = north + spacing / 2;
-    if (north >= x0 && north <= x1) out.push({ id: `N${k}`, x: north, y: half, along: 'x', width });
-    if (south >= x0 && south <= x1) out.push({ id: `S${k}`, x: south, y: -half, along: 'x', width });
+    if (north >= x0 && north <= x1) out.push({ id: `N${k}`, ...planPoint(north, half), along: 'x', width });
+    if (south >= x0 && south <= x1) out.push({ id: `S${k}`, ...planPoint(south, -half), along: 'x', width });
   }
   return out;
 }
