@@ -24,7 +24,8 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCard } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
-import type { BossFight, Ctx, DamageClass, Enemy, Json, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import { addEnemy } from '../contract/index';
+import type { BossFight, Ctx, DamageClass, Enemy, EnemyForm, Json, Shape, SimData, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier';
@@ -423,3 +424,55 @@ export function leadingBand(lane: { x0: number; y0: number; x1: number; y1: numb
 
 // A signature's beats, stands and ground are beat.ts's; their types are given on from here.
 export type { Beat, BeatEnd, BeatMark, BeatNow, BeatSeams, Ground, Joint } from './beat';
+
+// ---------------------------------------------------------------------------------------------------
+// A boss's part
+
+/**
+ * A boss's part (the mapper's CONTRACT-3 ask B15): a body of the fight that the rider's weapons aim at and
+ * hit and that is neither the boss nor a helper (the Warchief's planted standard, LA1 l.148). It is
+ * `owner: 'boss'`, `targetable` while its role says so, never hurts by touch, never blocks riding, pays no
+ * reward and has no place in any cap. Its bar is its `hp` over its `maxHp`, which its role writes. The
+ * frame's `boss.damage` lowers its health by the hit and never removes it; its role reads what it lost.
+ * PICK (the contract of today names no form of a part: `EnemyForm` gains the word `'part'` with CONTRACT 3,
+ * B15, "Until the cut J2's role knows its part as a boss-owned body whose id is not `fight.enemyId`"): until
+ * the cut a part carries the form `'event'` and no health class. Of the forms of today it is the one no rule
+ * reads for a body of the boss's: `'boss'` and `'giant'` stand solid against the mount (the rider's standOf)
+ * and count kill effects by steps of their health (the weapons' `stepped`), `'helper'` is counted in every
+ * helper cap, `'elite'` takes an elite's push share. With no health class the mount rides through it.
+ */
+export const PART_FORM: EnemyForm = 'event';
+
+/** The word a part carries in its `ai` bag under `part`: which part of its boss it is ("standard"). */
+export function partName(e: Enemy): string | null {
+  const name = e.ai['part'];
+  return e.owner === 'boss' && typeof name === 'string' ? name : null;
+}
+
+/** True for a part of this fight's boss. */
+export function isPart(fight: BossFight, e: Enemy): boolean {
+  return e.id !== fight.enemyId && partName(e) !== null;
+}
+
+/**
+ * Put a part of a boss on the field: a circle of a radius about a place, with a bar of that much health.
+ * It carries its boss's catalogue id (a part is drawn by its `body`, B15; the data names no id of its own).
+ */
+export function addPart(state: State, ctx: Ctx, boss: Enemy, name: string, pos: Vec, radiusL: number, hp: number): Enemy {
+  const part = addEnemy(state, {
+    body: boss.body, role: boss.role, hpClass: '', form: PART_FORM, owner: 'boss',
+    pos: { x: pos.x + 0, y: pos.y + 0 }, prev: { x: pos.x + 0, y: pos.y + 0 }, vel: { x: 0, y: 0 },
+    radius: radiusL, hurtRadius: radiusL, hp, maxHp: hp,
+    spawnTick: state.clock.tick, onScreenTick: state.clock.tick, targetable: false, contact: false, contactClass: 'Hit',
+    slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: { part: name },
+  });
+  ctx.emit({ type: 'enemySpawned', id: part.id, body: part.body, form: part.form, pos: { x: part.pos.x, y: part.pos.y } });
+  return part;
+}
+
+/** A part leaves the field with no kill and no reward (its boss died, or its role lays it by). */
+export function fadePart(state: State, ctx: Ctx, part: Enemy): void {
+  if (part.gone) return;
+  part.targetable = false;
+  ctx.modules.enemies.remove(state, ctx, part.id, 'faded');
+}
