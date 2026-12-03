@@ -41,6 +41,17 @@ merged yet). New files only, in `src/app/doorways/`, `src/packs/`, `tests/`, and
   agent's mail of 1:52 AM MT: 0 hits of "pack" there on agent/saves b8e2ce3, STATED by it; on agent/packs the
   folder is not there yet, so that half of the test is idle until the saves land).
 
+- (Added 2:05 AM MT, MEASURED on 6b11724.) `npm run packs` (agent/gate 99779c6's `tools/packs.mjs` and
+  `tools/lib/gate2.mjs` copied beside for the run and removed, not committed): 43 tests in 5 files, 42 passed,
+  1 failed (M12.5), 0 did not run. Each of the 29 names of PACKS.md section 12 stands as a whole word in a
+  title of that run; 28 of them passed, the one red is M12.5.
+- (The same.) `node tests/packs/preview-check.mjs` on the proof build, the four judged windows opened as the
+  devices they are (points, pixels a point, touch, from `shapes` of rules.json): PASS, 21 lines. The window
+  rule gives each window its own shape; the page laid after a tap on the armour, after the keys' focus on it
+  and after the focus on Back holds the elements of the composed page of that moment by name; no fault of the
+  page. Stills in `out/work/packs/shots/preview_*.png` (not committed; the previewed thing's art is a
+  stand-in that draws nothing yet, so the plinth's box is empty to the eye). Headless Chromium, no phone.
+
 ### Q1, the second half
 
 The long sample of twelve is NOT laid on a composed page of twelve, for none was composed: it stands on the
@@ -89,7 +100,7 @@ and `packs.turn_right`; `packs.frame` takes a tap on a phone while a preview sta
   with their own page's boxes (PICK 8); the plinth's turning itself (the count is kept, nothing draws it).
 - Seam 8's two unproved halves; M12.16 (waits for the text file after T21 LANDED, with G); the wiring in
   files that exist (the door on Main, the Settings row, the run's hooks) after T21 LANDED.
-- (Done after this entry was written, 2:03 AM MT, MEASURED on 6b11724 = 6279b1f merged with main 3da2954:
+- (Done after this entry was written, 2:01 AM MT, MEASURED on 6b11724 = 6279b1f merged with main 3da2954:
   `npm test` 173 files, 172 passed, 1 failed; 2302 tests, 2269 passed, 1 failed (M12.5), 32 skipped; tsc exit
   0 inside it; `npm run build` exit 0. M12.13 since takes the reader's field `code`: a sheet of parts that
   code made owes no original, as agreed with the tools agent at 1:59 AM MT.)

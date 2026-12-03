@@ -89,7 +89,9 @@ async function start(): Promise<void> {
   const pack = ask.get('pack');
   if (pack !== null) pages.act(`packs.card.${pack}`);
   // The proof run scripts the store (approve, decline, refund) and asks for the picture again.
-  Object.assign(window, { __packs: { store: testStore, pages, redraw } });
+  // `drawn` answers when the picture asked last stands; `family` is the shape the window rule gives this window.
+  const drawn = async (): Promise<void> => { if (settled !== undefined) await settled(); await draw(); };
+  Object.assign(window, { __packs: { store: testStore, pages, redraw, drawn, family: () => layoutWindow(win()).family, textPct } });
   await draw();
   redraw(); // and again when the prices have been read
 }
