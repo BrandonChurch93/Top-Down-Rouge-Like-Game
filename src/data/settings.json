@@ -5237,6 +5237,13 @@
     "unit": "L",
     "value": 0.32
   },
+  "rider_rear_hoof_back_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "0.36 L",
+    "unitInValue": "L",
+    "value": 0.36
+  },
   "rider_small_crowd_floor": {
     "kind": "number",
     "parsed": true,

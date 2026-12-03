@@ -403,11 +403,13 @@ function shapeEnd(shape: SolidShape, rho: number, px: number, py: number, wx: nu
 /**
  * The first place from `pos` along the unit way (wx, wy), never back, where a thing of that radius is free
  * of every solid by the knight's way: for a thing that must not come nearer the view than it was laid (a
- * breakable prop, BALANCE-feel.md l.404). A place that is free already comes back as it is.
+ * breakable prop, BALANCE-feel.md l.404). A place that is free already comes back as it is. A way of no
+ * length leads nowhere: the place comes back as it is, free or not.
  */
 export function freePlaceAlong(state: State, ctx: Ctx, pos: Vec, radius: number, wx: number, wy: number): Vec {
   const rho = radius + wayClear(ctx);
   const out = { x: pos.x, y: pos.y };
+  if (wx === 0 && wy === 0) return out;
   const far = cellSide(ctx);
   // Every solid the way can meet before it is past the first: those of the cells about the place.
   const near = solidsNear(state, ctx, pos, rho + far);

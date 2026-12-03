@@ -191,7 +191,7 @@
    "style": "button_on_gold",
    "size": 56.0,
    "scales": false,
-   "icon": "references/kit/parts/redraw/seal.seal.png",
+   "icon": "seal",
    "icon_h": 51.0,
    "text_key": "menu.main.view_victory",
    "note": "STAND-IN: the seal worn as this button's icon is the kit's `seal` without the star `seal.star.wax` that the library lays on every seal it draws: a button's icon is one picture."
