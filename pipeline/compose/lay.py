@@ -25,7 +25,7 @@ PLANNING = os.path.join('research', 'round7', 'compose')
 TAGS = {1.0: '', 1.25: '_t125', 1.5: '_t150'}         # floats, as make.py gives the Text size to dk.shapes
 MARK = 'not_approved'
 KIT_AT = '/home/user/workspace/tdr_r6/'          # the root the planning's parts/parts.json names its kit pictures from
-ROOTS = (KIT_AT, '/home/user/workspace/r6_drafts/')     # the planning machine's roots: a module names a picture from one, main's file names it from the repo
+ROOTS = (KIT_AT, '/home/user/workspace/r6_drafts/', '/home/user/workspace/tdr/')     # the planning machine's roots: a module names a picture from one, main's file names it from the repo
 
 
 def _rootless(b):
