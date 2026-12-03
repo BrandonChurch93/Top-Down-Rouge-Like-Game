@@ -1,9 +1,9 @@
 # J, the bosses (boss_builder): reports, newest on top
 
-## J RINGSPOT d62006f (Dec 3, 2026, 1:37 AM MT)
+## J RINGSPOT e183bae (Dec 3, 2026, 2:00 AM MT)
 
-Branch agent/boss, over J T21 0de83a5. Holds origin/main f878077. Built to kit/addenda/007-a-ring-and-the-
-solids.md and the lead's glide pick of 1:30 AM MT. It moves src/sim/boss/index.ts and
+Branch agent/boss, over J T21 0de83a5. Holds origin/main c3d63e1 (addendum 008). Built to kit/addenda/007-a-
+ring-and-the-solids.md and the lead's glide pick of 1:30 AM MT. It moves src/sim/boss/index.ts and
 tests/sim/boss/ringspot.test.ts and adds tests/sim/boss/ringshown.test.ts.
 
 ### What it holds
@@ -18,15 +18,20 @@ tests/sim/boss/ringspot.test.ts and adds tests/sim/boss/ringshown.test.ts.
   and the props near him (`field.solidsNear` where the field gives it, else the state's list). It can jump as
   he passes a prop. At the lock it locks whole and at once at that tick's spot. No rule reads a gliding
   number: B's clamp, the entry, the way-out check and the steer read `fight.ring`.
-- RULE 6, THE SHOWN SPOT (`glideRing`; fields in `fight.own`, the mapper's B12, until CONTRACT 3 carries
-  them): `ringShown {x, y}` from the warning's first tick through 'dead'; `ringShownOff {x, y}`, its offset
-  from the knight, through the warning, `null` from the lock on. THE LAW, the lead's pick: a fixed length a
-  tick, `knight_ride_speed_L_s x (ring.r - boss_arena_slide_keep_inside_L) / boss_arena_slide_keep_inside_L /
-  stepHz`. Through the warning the offset moves by it at most toward the would-be spot's offset, and the shown
-  spot is the knight's place plus the offset: with no prop in reach it is centred on him on every tick,
-  however fast he rides. From the lock on the shown spot moves by it toward the locked centre and rests on it
-  exactly. The contract carries no top speed of the knight for a tick, so the setting stands for it (said in
-  the PICK).
+- RULE 6, THE SHOWN SPOT (`glideRing`; two fields in `fight.own`, the mapper's B12, until CONTRACT 3 carries
+  them). THE LAW, the lead's pick: a fixed length a tick, `knight_ride_speed_L_s x (ring.r -
+  boss_arena_slide_keep_inside_L) / boss_arena_slide_keep_inside_L / stepHz`. The contract carries no top
+  speed of the knight for a tick, so the setting stands for it (said in the PICK).
+  - `ringShownOff {x, y}`, never null, is what the CAMERA reads: its aim is `(ring.locked ? ring : knight) +
+    ringShownOff`. Through the warning the offset moves by the length at most toward the would-be spot's
+    offset from the knight; at the lock it is counted from the locked centre; from then it moves by the
+    length toward nothing and rests there. With no prop in reach it is {0, 0} on every tick, so the shown
+    ring is centred on the knight however fast he rides.
+  - `ringShown {x, y}` is what the SCENE reads: the spot of this tick, from the warning's first tick through
+    'dead'. The camera runs before this module in a tick (the rider's step 5), so the spot of a tick is made
+    of the offset the tick before left: it is the camera's own sum of that tick to the last bit. One spot.
+    (The first form, d62006f, made the spot from this tick's offset, and the camera trailed it by one glide
+    step: MEASURED on the bed, a cut of 0.012 L and 0.0038 L in the warning.)
 - WHO READS `fight.ring` (MEASURED: `rg "boss\??\.ring|fight\.ring|ring\.locked" src` outside src/sim/boss and
   the contract): src/sim/rider/index.ts (the camera l.185 to l.212, the knight's clamp l.533), src/sim/enemies/
   clip.ts l.21, src/sim/field/index.ts l.533, src/ui/flow.ts l.27, src/scenes/level/model.ts l.230, l.630. So by
@@ -34,17 +39,30 @@ tests/sim/boss/ringspot.test.ts and adds tests/sim/boss/ringshown.test.ts.
 
 ### MEASURED
 
-- d62006f, in a worktree of its own: `npm test` exit 0, 169 files, 2,253 passed, 0 failed, 35 skipped;
-  `npm run build` exit 0; `npx tsc --noEmit -p .` exit 0.
+- e183bae, in a worktree of its own: `npm test` exit 0, 169 files, 2,253 passed, 0 failed, 35 skipped;
+  `npm run build` exit 0; `npx tsc --noEmit -p .` exit 0. (A first run of it, beside a second heavy run on
+  the same machine, had 1 failed: tests/scenes/level/going.test.ts timed out at 5,000 ms, 5,676 ms taken.
+  Run again alone it passed: the count above.)
 - tests/sim/boss alone: 16 files, 161 passed, 2 skipped.
 - Bite of "the shown spot never steps": with the glide's length made nine times as long the test fails
   (`expected 0.9996 to be less than or equal to 0.1343`); put back, 4 passed, 1 skipped.
-- Rule 9's fourth measure, in a fixture (one prop set at the wall `back` ticks before the lock, the knight
-  still; a scratch test, not kept): a Medium prop on the lock's own tick leaves 0.867 L between the shown ring
-  and the locked wall, closed in 7 ticks; one tick before 0.733 L, 6 ticks; five ticks before 0.200 L, 2
-  ticks; a Small prop on the lock's tick 0.417 L, 4 ticks. By the law the most it can be is the whole slide
-  less one step, (ring.r - keep) - step = 3.866 L, closed in 29 ticks (STATED: arithmetic of the named numbers,
-  no ride). The largest in real rides is NOT MEASURED yet.
+- THE BED (a scratch merge of e183bae with origin/agent/integration d493141, never pushed):
+  - as it stands: 2 failed, both "from the ease's end to the fight's end the whole outer ring lies inside
+    the HUD-clear rectangle" (run-wide-block tick 42909, run-wide tick 43071): B's camera still closes a slid
+    ring by its catch-up after the lock.
+  - with two changes that are B's and A's (the camera's aim `(ring.locked ? ring : r.pos) + ringShownOff` in
+    src/sim/rider/index.ts; the bed's tests/sim/integration/ring.ts l.171 measuring `own.ringShown` in place
+    of the knight's place and the locked centre): tests/sim/integration 10 files, 0 failed. tests/sim/rider/
+    camera.test.ts then has 5 failed, all "a ring that slid at its lock is closed on by the catch-up rule":
+    the slip is gone, the test is B's to rewrite to the glide. The text of the two changes went to B, F and A
+    by mail at 1:58 AM MT.
+- Rule 9's fourth measure, in a fixture on d62006f (one prop set at the wall `back` ticks before the lock,
+  the knight still; a scratch test, not kept): a Medium prop on the lock's own tick leaves 0.867 L between the
+  shown ring and the locked wall, closed in 7 ticks; one tick before 0.733 L, 6 ticks; five ticks before
+  0.200 L, 2 ticks; a Small prop on the lock's tick 0.417 L, 4 ticks. By the law the most it can be is the
+  whole slide, ring.r - keep = 4 L, closed in 30 ticks (STATED: arithmetic of the named numbers, no ride). In
+  e183bae a jump shows a tick later, so each count is one tick more (STATED). The largest in real rides is
+  NOT MEASURED yet.
 
 ### PICKS
 
@@ -61,7 +79,8 @@ and `ringSpot`'s rule are RULED by addendum 007 (rules 2, 4, 10) and their comme
 - Rule 8: the Runner's ring and a lord's ring are not built here.
 - Rule 9's first three measures (the six rides; the locks with no spot free by field shape; the walled
   fields' cases).
-- J STEER: next rev.
+- The bed is red with this rev alone (above): it goes green with B's camera read and A's line.
+- J OVER (addendum 008) and J STEER: the next revs.
 
 ## J T21 f45fa88 (Dec 3, 2026, 1:24 AM MT)
 
