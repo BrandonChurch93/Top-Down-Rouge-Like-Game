@@ -188,6 +188,11 @@ export type InheritedAttackCard =${union([...views.inheritedAttacks.order])};
 /** The keys of the inherited moves' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
 export type InheritedAttackMeasure =${union([...views.inheritedAttacks.names])};
 export interface InheritedAttack { heading: InheritedAttackCard; file: string; numbers: Partial<Record<InheritedAttackMeasure, number>>; strikeClass: string | null }
+/** A land rule's own card (a card of the behaviours) whose numbers the view reads by the keys of pipeline/landrule-numbers.where.tsv. */
+export type LandRuleAttackCard =${union([...views.landRuleAttacks.order])};
+/** The keys of the land rules' numbers: _L in L, _s in seconds; a key without a unit is a count. */
+export type LandRuleAttackMeasure =${union([...views.landRuleAttacks.names])};
+export interface LandRuleAttack { heading: LandRuleAttackCard; file: string; numbers: Partial<Record<LandRuleAttackMeasure, number>>; strikeClass: string | null }
 /** A kit card whose numbers the view reads by the keys of pipeline/kit-numbers.where.tsv. */
 /** A named elite whose body's numbers the view holds, by the name in the heading of its section. */
 export type EliteBodyName =${union([...views.eliteBodies.order])};
@@ -271,6 +276,7 @@ export interface Views {
   eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
   behaviourAttacks: { order: BehaviourAttackCard[]; names: BehaviourAttackMeasure[]; cards: Record<BehaviourAttackCard, BehaviourAttack> };
   inheritedAttacks: { order: InheritedAttackCard[]; names: InheritedAttackMeasure[]; cards: Record<InheritedAttackCard, InheritedAttack> };
+  landRuleAttacks: { order: LandRuleAttackCard[]; names: LandRuleAttackMeasure[]; cards: Record<LandRuleAttackCard, LandRuleAttack> };
   kitNumbers: { order: KitNumberCard[]; names: KitNumberKey[]; cards: Record<KitNumberCard, KitNumbers> };
   eliteBodies: { order: EliteBodyName[]; names: EliteBodyMeasure[]; elites: Record<EliteBodyName, EliteBody> };
   eliteTrims: { fromLevel: number; order: string[]; verbs: string[]; elites: Record<string, EliteTrim>; cards: Record<string, string | null>; strikeClasses: Record<string, string[]> };
@@ -523,6 +529,14 @@ export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure):
 /** One number of a named elite's card by its key. Throws when the card holds none. */
 export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
   const v = views.eliteAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A land rule's own card: its numbers by key and the damage class of its strike (null: no direct damage). */
+export function landRuleAttack(card: LandRuleAttackCard): LandRuleAttack { return views.landRuleAttacks.cards[card]; }
+/** One number of a land rule's own card by its key. Throws when the card holds none. */
+export function landRuleAttackNumber(card: LandRuleAttackCard, name: LandRuleAttackMeasure): number {
+  const v = views.landRuleAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }

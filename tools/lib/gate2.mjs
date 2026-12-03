@@ -803,7 +803,14 @@ export function otherBuild(record, fresh, freshNote = '') {
  * the site it walked) and `stills`, one { screen, window, still } or more a screen and window; no such tool reads
  * NOT BUILT; no record, or a record of another build, reads NOT GREEN with the command (the gate does not
  * open a browser itself); a screen and window with no still, or whose still is gone, reads FAIL.
- * @param {{ built: boolean, path: string, record: any, command: string, screens: string[], windows: string[], exists: (p: string) => boolean, fresh: any, freshNote?: string }} m
+ * PICK (the same ruling and line of the map; the walk's own record, which counts "moments not composed
+ * for it" a window and passes; no file says that every screen is composed for every window): a screen is
+ * owed in a window only where its folder holds a layout of that window's family (a file that ends
+ * `_<family>.json` or `_<family>_t<pct>.json`, the family as the walk's record names it for the window): the
+ * key remap has no phone layout, the app icon and the kit's swatch are the computer's alone. Such a screen
+ * and window is said and counted apart, never as a still that lacks. With no family in the record, or no
+ * reader of the folders, every screen is owed in every window as before. Easy to undo: `composedFor`.
+ * @param {{ built: boolean, path: string, record: any, command: string, screens: string[], windows: string[], exists: (p: string) => boolean, fresh: any, freshNote?: string, layouts?: (screen: string) => string[] }} m
  */
 export function readWalk(m) {
   if (!m.built) return { state: 'NOT BUILT', text: `not built: there is no walk of every composed screen yet (${m.command}, which writes ${m.path}). Owner: the capture (I1)` };
@@ -824,10 +831,18 @@ export function readWalk(m) {
   }
   const lacking = [];
   const gone = [];
+  const notComposed = [];
   let kept = 0;
+  const families = new Map((Array.isArray(m.record.windows) ? m.record.windows : []).filter((w) => w && typeof w.family === 'string' && w.family !== '').map((w) => [w.window, w.family]));
+  const composedFor = (screen, window) => {
+    const family = families.get(window);
+    if (!m.layouts || family === undefined) return true;
+    return m.layouts(screen).some((f) => f.endsWith(`_${family}.json`) || new RegExp(`_${family.replace(/[^A-Za-z0-9_]/g, '\\$&')}_t\\d+\\.json$`).test(f));
+  };
   for (const screen of m.screens) {
     for (const window of m.windows) {
       const of = have.get(`${screen} ${window}`) ?? [];
+      if (of.length === 0 && !composedFor(screen, window)) { notComposed.push(`${screen} in ${window}`); continue; }
       const bad = of.find((s) => typeof s.still !== 'string' || s.fault);
       if (of.length === 0 || bad) { lacking.push(`${screen} in ${window}${bad?.fault ? ` (${String(bad.fault).slice(0, 60)})` : ''}`); continue; }
       const lost = of.filter((s) => !there(s.still));
@@ -841,7 +856,8 @@ export function readWalk(m) {
   if (m.screens.length === 0) faults.push('src/ui/layouts/ holds no composed screen');
   if (lacking.length) faults.push(`${plural(lacking.length, 'screen and window')} with no still: ${list(lacking, 5)}`);
   if (gone.length) faults.push(`${plural(gone.length, 'still')} named and gone: ${list(gone, 3)}`);
-  const text = `${kept} of ${m.screens.length * m.windows.length} screens and windows with every still kept: the ${plural(m.screens.length, 'composed screen')} of src/ui/layouts/ in the ${m.windows.length} windows (${m.windows.join(', ')}), on this build; record ${m.path}` +
+  const text = `${kept} of ${m.screens.length * m.windows.length - notComposed.length} screens and windows with every still kept: the ${plural(m.screens.length, 'composed screen')} of src/ui/layouts/ in the ${m.windows.length} windows (${m.windows.join(', ')}), on this build` +
+    `${notComposed.length ? `; ${notComposed.length} not composed for the window, no layout of its family in the screen's folder, and not owed: ${list(notComposed, 8)}` : ''}; record ${m.path}` +
     `${faults.length ? `; ${plural(faults.length, 'fault')}: ${faults.join('; ')}` : ''}`;
   return { state: faults.length ? 'FAIL' : 'PASS', text };
 }

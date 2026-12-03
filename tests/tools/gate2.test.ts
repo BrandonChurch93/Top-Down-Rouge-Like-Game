@@ -459,6 +459,29 @@ describe('the blockout proof', () => {
       expect(g.readWalk({ ...base, record: { dist, stills, pass: false } }).state).toBe('FAIL');
       expect(g.readWalk({ ...base, record: { dist, stills, whole: false } }).state).toBe('FAIL');
     });
+    it('owes a screen in a window only where its folder holds a layout of the window\'s family', () => {
+      const families = [{ window: 'wide', family: 'computer' }, { window: 'phone', family: 'upright_phone' }];
+      const files: Record<string, string[]> = { pause: ['pause_build_computer.json', 'pause_build_computer_t125.json', 'pause_build_upright_phone_t150.json'], title: ['title_computer.json'] };
+      const layouts = (screen: string) => files[screen] ?? [];
+      const noPhoneTitle = stills.filter((s) => !(s.screen === 'title' && s.window === 'phone'));
+      // The title has no phone layout: it is said, counted apart, and the line is green.
+      const read = g.readWalk({ ...base, record: { dist, stills: noPhoneTitle, windows: families }, layouts });
+      expect(read.state).toBe('PASS');
+      expect(read.text).toContain('3 of 3 screens and windows with every still kept');
+      expect(read.text).toContain('1 not composed for the window, no layout of its family in the screen\'s folder, and not owed: title in phone');
+      // A layout that is there with no still still fails, by a text size's file alone too.
+      const noPhonePause = stills.filter((s) => !(s.screen === 'pause' && s.window === 'phone'));
+      expect(g.readWalk({ ...base, record: { dist, stills: noPhonePause, windows: families }, layouts }).text).toContain('1 screen and window with no still: pause in phone');
+      // A family is the whole word: `phone` is not `upright_phone`, `computer` not `supercomputer`.
+      const other = g.readWalk({ ...base, record: { dist, stills: noPhoneTitle, windows: families }, layouts: () => ['title_x_upright_phone_extra.json', 'title_supercomputer.json.bak'] });
+      expect(other.text).toContain('and not owed: title in phone');
+      expect(other.state).toBe('PASS');
+      // With no family in the record, or no reader of the folders, every screen is owed in every window.
+      expect(g.readWalk({ ...base, record: { dist, stills: noPhoneTitle }, layouts }).state).toBe('FAIL');
+      expect(g.readWalk({ ...base, record: { dist, stills: noPhoneTitle, windows: families } }).state).toBe('FAIL');
+      // A still that is there is counted, whatever the folder holds.
+      expect(g.readWalk({ ...base, record: { dist, stills, windows: families }, layouts }).text).toContain('4 of 4 screens and windows');
+    });
   });
 
   describe('a ride a land', () => {

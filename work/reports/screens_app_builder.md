@@ -2,6 +2,267 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## RESULTS 2 with main and the Bestiary's unmet body: the second sha for t32. Dec 3, 2026, 10:04 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. It is RESULTS 2 007473e9 with two merges and nothing else: main 261d92f5 (addendum 012 and T30's replays; merged as 25363c01) and G3's f0b0d421 (BESTIARY UNMET, which holds a9b5aaba the Bestiary's page plan and 7b2aa78d `tests/ui/kit_lacking.test.ts`; merged as 6c724b6e). No file of mine changed. Nothing of the data: DV22 0012a75e is NOT in it (the lead's 9:44 AM MT).
+
+### MEASURED on 6c724b6e (this commit adds the report alone)
+
+- `npm test` (whole, `nice -n 15`, alone), 9:47 to 10:03 AM MT: 584 files passed, 0 failed; 8,881 passed, 45 skipped, 14 todo; 936.49 s; exit 0.
+- `npx tsc --noEmit`: exit 0.
+- The quick list (the six folders, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`) in one run: 159 files passed, 0 failed; 1,970 passed, 4 skipped; 114.37 s; exit 0.
+- `npm run build`: exit 0; dist/ 2,894 files, 71,073,898 bytes.
+- `npm run hostcheck -- --no-build`, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- `node src/ui/carry-layouts.mjs --check`: 900 layouts, 18,724,606 bytes; 144 the build's own; 0 missing; 0 differ.
+- NOT measured on it: page-check (run on 0aa0b848: 64 PASS, 0 FAIL), the contrast pairs.
+
+### NOT in it, for t33
+
+- G3's ca24f550e (the Bestiary's wide tile on the upright phone; handed 9:54 AM MT while the whole run of this tree stood): a whole run over it ends after 10:15 AM MT.
+- G2's 3dcd06c65 (the seal's row, the Store's forms: 180 files and 24 changed of Main to carry, and the Store's row of `src/app/roads.ts`).
+- R58; addendum 012's rules 9 and 4 (on a local branch over DV22, pushed after T32 lands); `flip` read by no file of src/ui (O539).
+- Q8's find of 10:04 AM MT (a picture in a clipped window squeezed, `cut` of compose.ts): STATED from the code, not seen on a still: DEAD 1 (1b5b0b92, in 007473e9 and here) already has a part of the kit cut by a window keep its box and carry the part in sight as `clip`, which paint.ts masks (G3's 29e285fb); Q8 measured a tree without it. A test that holds the page frame's drawn source rect is owed.
+
+## RESULTS 2 (holds CARRY 4, DEAD 1, ROOM 1): the screens' whole line for t32, one sha. Dec 3, 2026, 9:43 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its parent 0aa0b848 is the tree every MEASURED line below was run on unless it says another; this commit changes `work/reports/screens_app_builder.md` alone. It holds main d2f4fe5b (T30 LANDED, merged 9:16 AM MT as 9a572acc), G2's 37de6ebdc (HOST ROOT 2 1cbc62c8 and its Upgrades mend) and G3's 29e285fb (862ef708 and its report). G3's later 7b2aa78d (one test, `tests/ui/kit_lacking.test.ts`, and its report) is NOT in it.
+
+### What it holds
+
+- CARRY 4 (11090bcb): G2's composed files carried by their folders as not approved: `mount_won` 48 files (four moments), `upgrades` 36 (three moments); `src/ui/carry/mount_won.json` and `upgrades.json` name them under `build`. With the 24 mended files of Main (RESULTS 1) and G3's 30 of the Bestiary (862ef708) the carry is whole over 1cbc62c8.
+- The road (`src/app/roads.ts`): the Bestiary's row is G3's line of 8:43 (`viewMoment` and `press` with the window's moments); the forge's row hands the window's moments to G2's `momentOf` (G2's ask of 8:52), so the three new moments of Upgrades are reached.
+- The road walk (`tests/app/road-walk.test.ts`): a prompt answered returns to its own opener and is no screen's opener (G2's pick, agreed): a press that leads back to the opener of the place pressed takes the opener's own opener; the same screen and a sibling tab of the Codex keep theirs. Back from the screen reached is still asked to give that opener, so the walk asks more than before, not less.
+- DEAD 1 (1b5b0b92; `src/ui/compose.ts`; the lead's 8:18 point 2 and 8:46, Q8 and KIT 5):
+  - a control a binder turned off (`el.off`) asks the kit's state `disabled`: its plate is the kit's dead plate (`button.disabled` for `button.gold`, `button.iron` and the small ones, as the composed files give the same button alive and dead), drawn whole, and its word is the dead label's ink, whole. Half alpha is gone from the plate and the word;
+  - a word of a file's own dead state (`disabled`, `locked`, `used up`) wears the ink styles.json names under `states.<state>.label` (`treatments.disabled`), whatever its style (SCHEMA.md l.265), and a child marked `as_label` under one wears it too (l.59). A plate painted dead (`button.disabled`, `button.disabled.run970`, `button.tool.spent`; SCHEMA.md l.555) is whole; any other part in a dead state stays at half alpha (STAND-IN of the state's grey);
+  - a part of the kit cut by a list or a pane keeps its box and carries the part in sight as `clip` (G3's ask of 8:52; paint.ts masks it), where it was shrunk and so redrawn small and whole; a list that scrolls moves a `clip` with its item.
+- ROOM 1 (0aa0b848; G3's two lines of 9:05, the lead's 9:13 point 2):
+  - a word that names no `valign` stands in the middle of its room (SCHEMA.md l.132; LR472 (1)); it stood at the top where it had more than one line and was no control;
+  - a word a pane cuts is kept by any part of it in sight, with that part as its `clip`; it was dropped whole where its middle lay past the pane (the iPad's Bestiary lore);
+  - the carry in a partial clone (the lead's 9:13 point 1; `src/ui/carry-screen.mjs` `gather`): before a source is read from the commit, ONE request brings every file of it the clone lacks; no limit raised (`CARRY_MS` as it was).
+- Tests new: `tests/ui/compose-dead.test.ts` (4), `tests/ui/compose-room.test.ts` (2), two in `tests/ui/carry-screen.test.ts` (the one request). Changed: `tests/ui/scroll.test.ts` (what shows of a face is its `clip` where it carries one; a `clip` only on a part of the kit: not looser), `tests/app/road-walk.test.ts` (above).
+
+### Which controls still go off (the lead's 8:48 ask), each now on the dead plate with the dead ink
+
+- Victory on a lord's level: CONTINUE (`src/ui/binders/results.ts`; STAND-IN until the mount's reveal).
+- Pause, the leave prompt: SAVE AND LEAVE (`pause.ts`; until Resume stands).
+- Level up: a tool with no charge left (`level_up.ts`). Chest: REDRAW when the plan dims it (`chest.ts`, exact-rules D6).
+- World map: ENTER where the land is not up (`world_map.ts`, G2's).
+- NEXT LEVEL, UPGRADES, RETRY and MAIN MENU are live on the Victory and the Defeat since RESULTS 1.
+
+### MEASURED
+
+- `npm test` (whole, `nice -n 15`, alone) on 0aa0b848: 581 files passed, 0 failed; 8,871 passed, 45 skipped, 14 todo; 937.44 s; exit 0 (9:21 to 9:37 AM MT).
+- The same whole run on the tree before main was merged and before ROOM 1 (1b5b0b92, 9:00 to 9:15 AM MT): 532 files passed, 0 failed; 8,101 passed, 45 skipped, 21 todo; 936.89 s; exit 0.
+- `npx tsc --noEmit`: clean (inside `npm test`, and alone before each run).
+- The six quick folders with `tests/engine-math.test.ts` and `tests/no-clock.test.ts` on the tree of 0aa0b848 less `tests/ui/compose-room.test.ts`: 155 files passed; 1,958 passed, 4 skipped. `tests/ui/compose-room.test.ts` alone: 2 passed.
+- `npm run build` on 0aa0b848: exit 0; dist/ 2,894 files, 71,037,052 bytes; paths not relative 0; outside addresses 0.
+- `npm run hostcheck -- --no-build` on that build, its last line: `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`
+- `node src/ui/carry-layouts.mjs --check`: 900 layouts, 18,724,606 bytes; 144 the build's own; 0 missing; 0 differ. `node src/ui/carry-screen.mjs mount_won upgrades`: mount_won 8 moments, 96 layouts, 48 the build's own; upgrades 12 moments, 144 layouts, 36 the build's own; 0 not in the source.
+- The one request, live in this clone (`gather('research/round7/compose/proof')`, a folder this clone lacked 4 files of): first call 4, one fetch; second call 0. By hand before it: 3 lacking files in one `git fetch --stdin`, 0.87 s.
+- `tests/ui/compose-dead.test.ts`: the dead ink on the middle row of the kit's `button.disabled` between its caps, 1,995 pixels: least 7.77, middle 8.09, most 8.42 to 1; asked 3 (rules.json `contrast.disabled`). 252 controls of the Victory and the Defeat turned off, each on the dead plate with the dead ink, whole; 882 dead labels and 144 `as_label` children over every carried file in the dead ink. Live plate to dead plate off the files: button.iron -> button.disabled | button.disabled.run970; button.gold -> button.disabled; button.small.gold -> button.disabled | button.tool.spent; button.small.iron -> button.disabled.
+- `tests/ui/compose-room.test.ts`: 2,000 words stand where they name (top, bottom), 48,269 in the middle of their room; 21,623 elements of more than one line name no place (the ones that moved from the top); 719 words cut by a pane, 234 of them kept though their middle is out of sight.
+- `node tests/app/page-check.mjs` (whole, the built page in a real browser) on the build of 0aa0b848, 9:37 to 9:42 AM MT: 64 PASS, 0 FAIL; exit 0; its last lines `page-check: PASS  devices: page faults: 0` and `page-check: all passed`.
+
+### The lead's asks of 8:48 to 9:42, a line each
+
+- The red in `tests/ui/binders/upgrades.test.ts` (3 tests): brought by CARRY 4 11090bcb, mine. It carried G2's 36 not approved files of Upgrades into `src/ui/layouts/upgrades/`, and G2's test reads every file of that folder and asked of the three new moments what the binder of that hour did not give. It stood on 0c33ad59 (pushed 8:49 AM MT, never mailed as a rev). Cured by G2's 37de6ebdc, merged here as 560b7a4b; the walk's four reds G2 saw on its own head are cured by 60b44c77 (the walk) and the forge's row (`src/app/roads.ts`), both in this sha.
+- Not in this sha: main past d2f4fe5b (`git ls-remote origin main` at 9:43 AM MT: 261d92f5; addendum 012), the data's DV22 0012a75e, G3's 7b2aa78d and f0b0d421, G2's 9ed35ba1 (the Store's forms), R58. A second sha that holds main, DV22 and f0b0d421 is tried after this one and mailed only if green.
+- Addendum 012 rule 9 (the evolution's and the fusion's reveal: Moments 1, 2 and 3 by themselves, Moment 4 until CONTINUE): mine, G's (`src/ui/binders/evolution.ts`, `fusion.ts`, `evolve_fuse_choice.ts`). Rule 4 (Defeat opens when the death moment ends): mine too, counted in gate ticks from the step of `runEnded{route:'death'}` (B's mail of 9:33 and 9:42). Neither is coded: after R58, as the lead's 9:30 orders.
+- The seal (the lead's 9:21 point 2): G2 mends its source over this sha.
+
+### The contrast of every word of the Victory and the Defeat, against src/data/ui/rules.json
+
+How: the stills of the built page (`node tests/app/page-check.mjs stills bound only=victory`, then `only=defeat`: 32 PASS, 0 FAIL each), the 24 stills of the moments as composed (3 moments of each screen at the 4 windows), read by a scratch test (not committed) that composes the same moment at the same window and, for each word, takes the pixels within 48 of its ink (RGB distance) as the letters and the other pixels of the letters' own box, further than 96, as the ground; the figure is WCAG's contrast of the ink against the ground's middle (and against the worst tenth of the ground toward the ink). Judged as `large` where the word's size is `shapes.<family>.large_text` or more, as `disabled` where its ink is the dead label's, else `normal`. MEASURED on the build of 1b5b0b92 (DEAD 1), before main was merged and before ROOM 1 moved the words of more than one line; not measured again on 0aa0b848.
+
+- 816 words measured in 24 stills; 160 rows (a word, a screen, a rule): 158 meet, 2 are under.
+- The 2 under are one mark, the dash `–` of an empty figure on the Defeat (1.91 as large, 2.06 as normal). I hold this the measure's fault and not the screen's, STATED not proven: the dash is a pixel or two high, so its own box holds only its blurred edge as "ground"; the same ink on the same panel reads 13.86 to 1 in `Survival bonus, – quarters`. UNKNOWN until measured another way.
+- The least that meet: GOLD on the strip 3.64 (Defeat, wide) and 3.81 (Victory, upright phone), asked 3 (its worst tenth of the ground 2.37 and 2.31: the strip's light grain); RETRY 6.60; NEXT LEVEL 6.67.
+- No word of these 24 stills is dead (the moments as composed turn no control off); the dead pair is the line of `compose-dead` above.
+
+| Screen | Word (first 40 letters) | Judged as | Ink | Least, to 1 (worst tenth of the ground) | Asked | Verdict | Places | Where the least stands |
+|---|---|---|---|---|---|---|---|---|
+| defeat | +461 | large | #f6c95a | 8.98 (worst tenth 8.05) | 3 | meets | 6 | wide/defeat_standard |
+| defeat | 06:39 | large | #f4ecd8 | 15.08 (worst tenth 4.06) | 3 | meets | 8 | wide/defeat_standard |
+| defeat | 10 | large | #f4ecd8 | 15.08 (worst tenth 4.82) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | 10 | normal | #f4ecd8 | 13.55 (worst tenth 7.66) | 4.5 | meets | 3 | phoneUpright/defeat_standard |
+| defeat | 13,913 | large | #f6c95a | 11.34 (worst tenth 11.34) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | 13,913 | normal | #f6c95a | 11.34 (worst tenth 11.34) | 4.5 | meets | 3 | phoneUpright/defeat_standard |
+| defeat | 134 | large | #f4ecd8 | 15.08 (worst tenth 5.85) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | 134 | normal | #f4ecd8 | 13.58 (worst tenth 8.17) | 4.5 | meets | 4 | phoneUpright/defeat_standard |
+| defeat | 17 DPS | large | #d9d0bd | 11.59 (worst tenth 3.94) | 3 | meets | 2 | wide/defeat_standard |
+| defeat | 17 DPS | normal | #d9d0bd | 11.59 (worst tenth 4.73) | 4.5 | meets | 3 | ipad/defeat_standard |
+| defeat | 19 | large | #f4ecd8 | 15.08 (worst tenth 4.35) | 3 | meets | 8 | wide/defeat_standard |
+| defeat | 19 DPS | large | #d9d0bd | 11.59 (worst tenth 3.59) | 3 | meets | 2 | wide/defeat_standard |
+| defeat | 19 DPS | normal | #d9d0bd | 11.59 (worst tenth 3.99) | 4.5 | meets | 2 | ipad/defeat_standard |
+| defeat | 2,014 | large | #f4ecd8 | 15.08 (worst tenth 7.78) | 3 | meets | 8 | wide/defeat_standard |
+| defeat | 2,609 | large | #f4ecd8 | 15.08 (worst tenth 5.04) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | 22 DPS | large | #d9d0bd | 11.59 (worst tenth 3.61) | 3 | meets | 2 | wide/defeat_standard |
+| defeat | 22 DPS | normal | #d9d0bd | 11.59 (worst tenth 4.23) | 4.5 | meets | 3 | ipad/defeat_standard |
+| defeat | 24 DPS | large | #d9d0bd | 11.59 (worst tenth 3.76) | 3 | meets | 2 | wide/defeat_standard |
+| defeat | 24 DPS | normal | #d9d0bd | 11.59 (worst tenth 4.80) | 4.5 | meets | 4 | ipad/defeat_standard |
+| defeat | 3,306 | large | #f4ecd8 | 15.08 (worst tenth 5.54) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | 35 DPS | large | #d9d0bd | 11.59 (worst tenth 4.66) | 3 | meets | 2 | wide/defeat_standard |
+| defeat | 35 DPS | normal | #d9d0bd | 11.59 (worst tenth 5.01) | 4.5 | meets | 5 | ipad/defeat_standard |
+| defeat | 4,483 | large | #f4ecd8 | 15.08 (worst tenth 6.55) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | 4,483 | normal | #f4ecd8 | 15.08 (worst tenth 8.51) | 4.5 | meets | 1 | phoneSideways/defeat_standard |
+| defeat | 401 | large | #f4ecd8 | 15.08 (worst tenth 4.41) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | 401 | normal | #f4ecd8 | 13.66 (worst tenth 7.92) | 4.5 | meets | 4 | phoneUpright/defeat_weapon_revealed |
+| defeat | 50 | large | #f4ecd8 | 15.08 (worst tenth 3.20) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | 50 | normal | #f4ecd8 | 13.85 (worst tenth 5.38) | 4.5 | meets | 3 | phoneUpright/defeat_weapon_revealed |
+| defeat | 8,404 | large | #f4ecd8 | 15.08 (worst tenth 6.32) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | 8,404 | normal | #f4ecd8 | 15.08 (worst tenth 9.66) | 4.5 | meets | 1 | phoneSideways/defeat_standard |
+| defeat | 8 DPS | large | #d9d0bd | 11.59 (worst tenth 2.98) | 3 | meets | 2 | wide/defeat_standard |
+| defeat | 8 DPS | normal | #d9d0bd | 11.59 (worst tenth 4.57) | 4.5 | meets | 2 | ipad/defeat_standard |
+| defeat | 9,004 | large | #f4ecd8 | 15.08 (worst tenth 5.27) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | 9,004 | normal | #f4ecd8 | 15.08 (worst tenth 10.79) | 4.5 | meets | 2 | phoneSideways/defeat_standard |
+| defeat | Already in your purse | large | #d9d0bd | 11.59 (worst tenth 6.84) | 3 | meets | 6 | wide/defeat_boss_ring |
+| defeat | Already in your purse | normal | #d9d0bd | 10.57 (worst tenth 9.40) | 4.5 | meets | 3 | phoneUpright/defeat_standard |
+| defeat | Base pay | large | #f4ecd8 | 15.08 (worst tenth 7.08) | 3 | meets | 6 | wide/defeat_boss_ring |
+| defeat | Base pay | normal | #f4ecd8 | 13.69 (worst tenth 11.73) | 4.5 | meets | 4 | phoneUpright/defeat_boss_ring |
+| defeat | Buy it in the Store or Loadout for 400 g | large | #f4ecd8 | 15.08 (worst tenth 7.41) | 3 | meets | 2 | wide/defeat_weapon_revealed |
+| defeat | Buy it in the Store or Loadout for 400 g | normal | #f4ecd8 | 15.08 (worst tenth 15.08) | 4.5 | meets | 2 | phoneUpright/defeat_weapon_revealed |
+| defeat | Censer | large | #fbf4de | 16.14 (worst tenth 7.70) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | DEFEAT | large | #ffeb9c | 13.53 (worst tenth 12.21) | 3 | meets | 12 | wide/defeat_boss_ring |
+| defeat | Damage by weapon | large | #fbf4de | 15.14 (worst tenth 6.35) | 3 | meets | 6 | wide/defeat_boss_ring |
+| defeat | Damage by weapon | normal | #fbf4de | 15.14 (worst tenth 9.26) | 4.5 | meets | 4 | phoneUpright/defeat_standard |
+| defeat | Defeat art | large | #f4ecd8 | 9.64 (worst tenth 4.25) | 3 | meets | 3 | wide/defeat_boss_ring |
+| defeat | Defeat art | normal | #f4ecd8 | 9.62 (worst tenth 4.26) | 4.5 | meets | 6 | ipad/defeat_boss_ring |
+| defeat | Defeat background: the knight here | normal | #f4ecd8 | 9.69 (worst tenth 8.09) | 4.5 | meets | 3 | phoneUpright/defeat_boss_ring |
+| defeat | Frost Horn | large | #fbf4de | 16.14 (worst tenth 6.80) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | Frost Horn | normal | #fbf4de | 16.14 (worst tenth 7.79) | 4.5 | meets | 1 | phoneSideways/defeat_standard |
+| defeat | GOLD | large | #2e1b07 | 3.64 (worst tenth 2.37) | 3 | meets | 12 | wide/defeat_boss_ring |
+| defeat | Giant Boar Raider | large | #fbf4de | 14.67 (worst tenth 6.04) | 3 | meets | 2 | wide/defeat_boss_ring |
+| defeat | Giant Boar Raider | normal | #fbf4de | 14.57 (worst tenth 8.14) | 4.5 | meets | 2 | phoneUpright/defeat_boss_ring |
+| defeat | Gold kept | large | #f4ecd8 | 15.08 (worst tenth 8.77) | 3 | meets | 6 | wide/defeat_boss_ring |
+| defeat | Gold kept | normal | #f4ecd8 | 13.86 (worst tenth 11.80) | 4.5 | meets | 6 | phoneUpright/defeat_standard |
+| defeat | Gold lost | large | #d9d0bd | 11.59 (worst tenth 4.51) | 3 | meets | 6 | wide/defeat_boss_ring |
+| defeat | Gold lost | normal | #d9d0bd | 10.43 (worst tenth 6.86) | 4.5 | meets | 6 | phoneUpright/defeat_standard |
+| defeat | Greatsword | large | #fbf4de | 16.14 (worst tenth 6.49) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | Greatsword | normal | #fbf4de | 16.14 (worst tenth 7.47) | 4.5 | meets | 3 | phoneUpright/defeat_standard |
+| defeat | Iron Bulwark | large | #fbf4de | 16.14 (worst tenth 8.16) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | KILLS | large | #f4ecd8 | 15.08 (worst tenth 3.16) | 3 | meets | 6 | wide/defeat_boss_ring |
+| defeat | KILLS | normal | #f4ecd8 | 15.08 (worst tenth 5.27) | 4.5 | meets | 6 | phoneUpright/defeat_boss_ring |
+| defeat | Knight's Lance | large | #fbf4de | 16.14 (worst tenth 14.15) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | Knight's Lance | normal | #fbf4de | 16.14 (worst tenth 16.14) | 4.5 | meets | 2 | phoneSideways/defeat_standard |
+| defeat | LEVEL | large | #f4ecd8 | 15.08 (worst tenth 3.71) | 3 | meets | 6 | wide/defeat_boss_ring |
+| defeat | LEVEL | normal | #f4ecd8 | 15.08 (worst tenth 6.73) | 4.5 | meets | 6 | phoneUpright/defeat_boss_ring |
+| defeat | MAIN MENU | large | #fbf4de | 16.14 (worst tenth 8.46) | 3 | meets | 12 | wide/defeat_boss_ring |
+| defeat | RETRY | large | #2e1b07 | 6.60 (worst tenth 3.99) | 3 | meets | 12 | phoneSideways/defeat_boss_ring |
+| defeat | Spiked Flail | large | #fbf4de | 16.14 (worst tenth 13.45) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | Spiked Flail | normal | #fbf4de | 16.14 (worst tenth 15.83) | 4.5 | meets | 1 | phoneSideways/defeat_standard |
+| defeat | Survival bonus, 2 quarters | large | #f4ecd8 | 15.08 (worst tenth 9.33) | 3 | meets | 4 | wide/defeat_standard |
+| defeat | Survival bonus, 2 quarters | normal | #f4ecd8 | 13.74 (worst tenth 12.07) | 4.5 | meets | 3 | phoneUpright/defeat_weapon_revealed |
+| defeat | Survival bonus, – quarters | large | #f4ecd8 | 15.08 (worst tenth 10.37) | 3 | meets | 2 | wide/defeat_boss_ring |
+| defeat | Survival bonus, – quarters | normal | #f4ecd8 | 13.86 (worst tenth 12.48) | 4.5 | meets | 2 | phoneUpright/defeat_boss_ring |
+| defeat | TIME | large | #f4ecd8 | 15.08 (worst tenth 2.85) | 3 | meets | 6 | wide/defeat_boss_ring |
+| defeat | TIME | normal | #f4ecd8 | 15.08 (worst tenth 4.61) | 4.5 | meets | 6 | phoneUpright/defeat_boss_ring |
+| defeat | UPGRADES | large | #fbf4de | 16.14 (worst tenth 5.74) | 3 | meets | 12 | wide/defeat_boss_ring |
+| defeat | Weapon revealed: Pyre Nova | large | #ffeb9c | 14.89 (worst tenth 14.89) | 3 | meets | 2 | wide/defeat_weapon_revealed |
+| defeat | Weapon revealed: Pyre Nova | normal | #ffeb9c | 14.89 (worst tenth 14.89) | 4.5 | meets | 2 | phoneUpright/defeat_weapon_revealed |
+| defeat | Your gold can buy MIGHT. | large | #f4ecd8 | 13.86 (worst tenth 6.48) | 3 | meets | 2 | wide/defeat_standard |
+| defeat | Your gold can buy MIGHT. | normal | #f4ecd8 | 13.89 (worst tenth 11.96) | 4.5 | meets | 2 | phoneUpright/defeat_standard |
+| defeat | – | large | #f4ecd8 | 1.91 (worst tenth 1.91) | 3 | UNDER | 35 | phoneUpright/defeat_boss_ring |
+| defeat | – | normal | #f4ecd8 | 2.06 (worst tenth 2.06) | 4.5 | UNDER | 11 | phoneUpright/defeat_boss_ring |
+| victory | +1,250 | large | #f6c95a | 8.98 (worst tenth 7.25) | 3 | meets | 7 | wide/victory_first_clear |
+| victory | +1,310 | large | #f6c95a | 8.98 (worst tenth 7.33) | 3 | meets | 4 | wide/victory_unopened_chests |
+| victory | 10:00 | large | #f4ecd8 | 15.08 (worst tenth 3.85) | 3 | meets | 12 | wide/victory_first_clear |
+| victory | 11,007 | large | #f4ecd8 | 15.08 (worst tenth 8.51) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 13,277 | large | #f4ecd8 | 15.08 (worst tenth 9.01) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 13,277 | normal | #f4ecd8 | 15.08 (worst tenth 15.08) | 4.5 | meets | 2 | phoneSideways/victory_first_clear |
+| victory | 14 DPS | large | #d9d0bd | 11.59 (worst tenth 3.87) | 3 | meets | 3 | wide/victory_first_clear |
+| victory | 14 DPS | normal | #d9d0bd | 11.59 (worst tenth 4.44) | 4.5 | meets | 3 | ipad/victory_first_clear |
+| victory | 150 | large | #f4ecd8 | 15.08 (worst tenth 4.75) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 150 | normal | #f4ecd8 | 13.70 (worst tenth 7.09) | 4.5 | meets | 3 | phoneUpright/victory_first_clear |
+| victory | 18,059 | large | #f4ecd8 | 15.08 (worst tenth 6.65) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 18,059 | normal | #f4ecd8 | 15.08 (worst tenth 12.39) | 4.5 | meets | 3 | phoneUpright/victory_first_clear |
+| victory | 200 | large | #f4ecd8 | 15.08 (worst tenth 3.29) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 200 | normal | #f4ecd8 | 13.50 (worst tenth 4.83) | 4.5 | meets | 3 | phoneUpright/victory_weapon_revealed |
+| victory | 20 DPS | large | #d9d0bd | 11.59 (worst tenth 3.34) | 3 | meets | 3 | wide/victory_first_clear |
+| victory | 20 DPS | normal | #d9d0bd | 11.59 (worst tenth 4.36) | 4.5 | meets | 3 | ipad/victory_first_clear |
+| victory | 22,095 | large | #f4ecd8 | 15.08 (worst tenth 6.22) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 22,095 | normal | #f4ecd8 | 15.08 (worst tenth 11.63) | 4.5 | meets | 5 | phoneUpright/victory_first_clear |
+| victory | 27 | large | #f4ecd8 | 15.08 (worst tenth 5.04) | 3 | meets | 12 | wide/victory_first_clear |
+| victory | 3,846 | large | #f4ecd8 | 15.08 (worst tenth 5.46) | 3 | meets | 12 | wide/victory_first_clear |
+| victory | 31 DPS | large | #d9d0bd | 11.59 (worst tenth 3.46) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 31 DPS | normal | #d9d0bd | 11.59 (worst tenth 5.01) | 4.5 | meets | 11 | ipad/victory_first_clear |
+| victory | 37 DPS | large | #d9d0bd | 11.59 (worst tenth 3.94) | 3 | meets | 3 | wide/victory_first_clear |
+| victory | 37 DPS | normal | #d9d0bd | 11.59 (worst tenth 4.80) | 4.5 | meets | 8 | ipad/victory_first_clear |
+| victory | 38,077 | large | #f6c95a | 11.34 (worst tenth 11.34) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 38,077 | normal | #f6c95a | 11.34 (worst tenth 11.34) | 4.5 | meets | 5 | phoneUpright/victory_first_clear |
+| victory | 4,066 | large | #f4ecd8 | 15.08 (worst tenth 5.85) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 60 | large | #f4ecd8 | 15.08 (worst tenth 3.29) | 3 | meets | 2 | wide/victory_unopened_chests |
+| victory | 60 | normal | #f4ecd8 | 13.73 (worst tenth 4.70) | 4.5 | meets | 2 | phoneUpright/victory_unopened_chests |
+| victory | 65 DPS | large | #d9d0bd | 11.59 (worst tenth 4.51) | 3 | meets | 3 | wide/victory_first_clear |
+| victory | 65 DPS | normal | #d9d0bd | 11.59 (worst tenth 4.73) | 4.5 | meets | 8 | ipad/victory_first_clear |
+| victory | 75 | large | #f4ecd8 | 15.08 (worst tenth 5.70) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 75 | normal | #f4ecd8 | 13.73 (worst tenth 7.69) | 4.5 | meets | 5 | phoneUpright/victory_first_clear |
+| victory | 825 | large | #f4ecd8 | 15.08 (worst tenth 3.77) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | 825 | normal | #f4ecd8 | 13.62 (worst tenth 4.83) | 4.5 | meets | 6 | phoneUpright/victory_weapon_revealed |
+| victory | Already in your purse | large | #d9d0bd | 11.59 (worst tenth 6.84) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | Already in your purse | normal | #d9d0bd | 10.55 (worst tenth 9.31) | 4.5 | meets | 5 | phoneUpright/victory_first_clear |
+| victory | Blight Curse | large | #fbf4de | 16.14 (worst tenth 12.28) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | Blight Curse | normal | #fbf4de | 16.14 (worst tenth 15.83) | 4.5 | meets | 2 | phoneSideways/victory_first_clear |
+| victory | Buy it in the Store or Loadout for 400 g | large | #f4ecd8 | 15.08 (worst tenth 7.41) | 3 | meets | 2 | wide/victory_weapon_revealed |
+| victory | Buy it in the Store or Loadout for 400 g | normal | #f4ecd8 | 15.08 (worst tenth 15.08) | 4.5 | meets | 2 | phoneUpright/victory_weapon_revealed |
+| victory | Censer | large | #fbf4de | 16.14 (worst tenth 7.70) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | Clear bonus | large | #f4ecd8 | 15.08 (worst tenth 4.56) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | Clear bonus | normal | #f4ecd8 | 13.66 (worst tenth 8.22) | 4.5 | meets | 3 | phoneUpright/victory_weapon_revealed |
+| victory | Collected | large | #f4ecd8 | 15.08 (worst tenth 3.89) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | Collected | normal | #f4ecd8 | 13.73 (worst tenth 8.28) | 4.5 | meets | 6 | phoneUpright/victory_weapon_revealed |
+| victory | Damage by weapon | large | #fbf4de | 15.14 (worst tenth 8.18) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | Damage by weapon | normal | #fbf4de | 15.14 (worst tenth 6.54) | 4.5 | meets | 6 | phoneUpright/victory_first_clear |
+| victory | Fireball | large | #fbf4de | 16.14 (worst tenth 6.80) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | Fireball | normal | #fbf4de | 16.14 (worst tenth 8.46) | 4.5 | meets | 3 | phoneUpright/victory_first_clear |
+| victory | First clear bonus | large | #f4ecd8 | 15.08 (worst tenth 4.97) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | First clear bonus | normal | #f4ecd8 | 13.62 (worst tenth 8.07) | 4.5 | meets | 3 | phoneUpright/victory_unopened_chests |
+| victory | Frost Horn | large | #fbf4de | 16.14 (worst tenth 6.80) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | GOLD | large | #2e1b07 | 3.81 (worst tenth 2.31) | 3 | meets | 12 | phoneUpright/victory_weapon_revealed |
+| victory | Greatsword | large | #fbf4de | 16.14 (worst tenth 6.49) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | Greatsword | normal | #fbf4de | 16.14 (worst tenth 7.47) | 4.5 | meets | 5 | phoneUpright/victory_first_clear |
+| victory | KILLS | large | #f4ecd8 | 15.08 (worst tenth 3.16) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | KILLS | normal | #f4ecd8 | 15.08 (worst tenth 5.27) | 4.5 | meets | 6 | phoneUpright/victory_first_clear |
+| victory | LEVEL | large | #f4ecd8 | 15.08 (worst tenth 3.71) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | LEVEL | normal | #f4ecd8 | 15.08 (worst tenth 6.73) | 4.5 | meets | 6 | phoneUpright/victory_first_clear |
+| victory | Longbow | large | #fbf4de | 16.14 (worst tenth 15.01) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | Longbow | normal | #fbf4de | 16.14 (worst tenth 16.14) | 4.5 | meets | 5 | phoneUpright/victory_first_clear |
+| victory | MAIN MENU | large | #fbf4de | 16.14 (worst tenth 8.46) | 3 | meets | 9 | wide/victory_first_clear |
+| victory | MAIN MENU | normal | #fbf4de | 16.14 (worst tenth 7.21) | 4.5 | meets | 3 | phoneSideways/victory_first_clear |
+| victory | NEXT LEVEL | large | #2e1b07 | 6.67 (worst tenth 4.93) | 3 | meets | 12 | ipad/victory_first_clear |
+| victory | RETRY | large | #fbf4de | 16.14 (worst tenth 6.49) | 3 | meets | 9 | wide/victory_first_clear |
+| victory | RETRY | normal | #fbf4de | 16.14 (worst tenth 5.32) | 4.5 | meets | 3 | phoneSideways/victory_first_clear |
+| victory | Survival bonus, 3 quarters | large | #f4ecd8 | 15.08 (worst tenth 9.48) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | Survival bonus, 3 quarters | normal | #f4ecd8 | 13.77 (worst tenth 12.24) | 4.5 | meets | 5 | phoneUpright/victory_weapon_revealed |
+| victory | TIME | large | #f4ecd8 | 15.08 (worst tenth 2.85) | 3 | meets | 6 | wide/victory_first_clear |
+| victory | TIME | normal | #f4ecd8 | 15.08 (worst tenth 4.61) | 4.5 | meets | 6 | phoneUpright/victory_first_clear |
+| victory | UPGRADES | large | #fbf4de | 16.14 (worst tenth 5.74) | 3 | meets | 9 | wide/victory_first_clear |
+| victory | UPGRADES | normal | #fbf4de | 16.14 (worst tenth 6.10) | 4.5 | meets | 3 | phoneSideways/victory_first_clear |
+| victory | Unopened chests | large | #f4ecd8 | 15.08 (worst tenth 7.54) | 3 | meets | 2 | wide/victory_unopened_chests |
+| victory | Unopened chests | normal | #f4ecd8 | 13.89 (worst tenth 12.09) | 4.5 | meets | 2 | phoneUpright/victory_unopened_chests |
+| victory | VICTORY | large | #ffeb9c | 13.56 (worst tenth 12.01) | 3 | meets | 12 | ipad/victory_first_clear |
+| victory | Weapon revealed: Pyre Nova | large | #ffeb9c | 14.89 (worst tenth 14.89) | 3 | meets | 2 | wide/victory_weapon_revealed |
+| victory | Weapon revealed: Pyre Nova | normal | #ffeb9c | 14.89 (worst tenth 14.89) | 4.5 | meets | 2 | phoneUpright/victory_weapon_revealed |
+
+### PICKS (2 new; RESULTS 1's one stands)
+
+1. `src/ui/compose.ts` `DEAD_PLATE` (the files give a dead `button.small.gold` two plates, `button.disabled` and Level up's `button.tool.spent`; game-plan/SCREENS-run.md names no plate for a tool turned off by the binder): the one the kit holds, `button.disabled`. Undone by one row of the table.
+2. `src/ui/compose.ts` (SCHEMA.md l.555 says the children of a dead control "keep the grey"; no item carries a filter yet): what an off control holds, but its `as_label` words, stays at half alpha, and a part not painted dead stays at half alpha under a dead state: the STAND-IN of `states.<state>.filter` until an item carries it (`Item.shade`, for G3's paint.ts to tint).
+
+### NOT DONE
+
+- R58 (the lead's 9:21, from the kit's painter): an icon beside words lays no box (compose.ts, "An icon beside words has no box here yet"): NOT in this sha, and not small. STATED from research/round7/compose/compose.py l.1373 to l.1396: the icon and the words are one group in a row (`icon_side` left, right or top; the icon `icon_h` high, half the box where none is named; `gap`, 8 where none is named; the group placed by `align` inside the box less its `pad`), so the icon's place hangs on the width of the words as drawn, which compose.ts does not know (paint.ts measures a word). It asks a field on the item for the painter (G3's file) to place the icon by, both sides built and tested, and a whole `npm test` (16 minutes here) after: the next rev, with G3. The `gap` of 8 stands in no file of src/data/: a PICK to make then.
+- The lead's 9:21 point 2 (main_menu view_victory names a file for its icon where the kit's row is `seal`): the source is G2's (pipeline/compose/); mailed to G2 at 9:22; carried in the rev after G2's mend.
+- `Item.shade` (the state's grey as a filter on a plate not painted dead, and on a dead control's children): not given; half alpha stands in (PICK 2).
+- The dash `–` on the Defeat: its contrast UNKNOWN (above).
+- The contrast pairs were not measured again after ROOM 1 and the merge of main.
+- A lord's CONTINUE stays dead (the mount's reveal, the World Map). NEXT asks no proof that the next level is open.
+- Resume and Abandon on the road (ROAD 6: `resume_panel`, `abandon_confirm`, Save and leave live, the saved run kept by the core): designed in this file's notes, not coded.
+- `LevelView.setFlashing` where `sink.flashing` shows; take over proven with two real tabs (owed before Play review 2); and the rest of DOORWAYS 1's list below, unchanged.
+
+### QUESTIONS, each with my pick
+
+1. remap_keys on the two phones (the tools builder's question, the lead's 9:13 point 3). STATED from the files, nothing run (G2's reading of 9:24, mine agrees): by the plan's words the keyboard is the condition, not the shape (SCREENS-menus.md l.542, "shown only with a keyboard"; GAME-PLAN-settings.md l.55), but the planning composed it for no phone: its list lays remap_keys for the computer and the iPad only (research/round7/compose/list/SCREENS-menus.md l.31, "PROPOSAL: draw on the computer, and on the iPad with a keyboard"), and the phones' Controls group (l.78) names no REMAP KEYS; 27 files each for the computer and the iPad, none for a phone. My pick: no layout owed on the two phones; the button is not shown there (it is not: no file of the phones' Settings holds it). The gap between l.542 and the list is the planning's to rule.
+
 ## RESULTS 1 (holds CARRY 3, the cure of DOORWAYS 1's hostcheck): the results' buttons open what the plan names. Dec 3, 2026, 8:45 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`, on top of DOORWAYS 1 595a1b8c. Main is not merged (7fcf9876 still; T30 not broadcast as landed).

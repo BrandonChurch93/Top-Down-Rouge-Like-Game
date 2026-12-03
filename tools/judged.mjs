@@ -32,11 +32,13 @@ import { call, openGamePage, windowsAsked } from './lib/game-page.mjs';
 import { CONFIG, kindOf, secondOfStep, stepOfSecond } from './lib/views-read.mjs';
 import { JUDGED_DIR, checkFile, differenceWords, openRules } from './lib/replay-run.mjs';
 import { findMoment } from './lib/judged-find.mjs';
-import { endScreen, keptAlive, recordRide, replayName, rideReadings, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
+import { endScreen, firstMomentOf, keptAlive, recordRide, replayName, rideReadings, traceOf, wayOutOf, wayOutWords, windowStart } from './lib/judged-ride.mjs';
 
 /** The folder of the replays the judged views come from, and its list. */
 export const FOLDER = JUDGED_DIR;
 export const README = `${FOLDER}/README.md`;
+/** The word that asks for every unit with a plan: `--set all`. */
+export const ALL = 'all';
 /** How many seeds are tried before the command gives up. A measure of this tool. */
 export const TRIES = 5;
 /** The places a second is written with: enough that it names one step and no other at any step rate a game runs at. */
@@ -50,6 +52,14 @@ const SECOND_PLACES = 3;
  * bought nothing, the start of a new save; a view whose window the table leaves open (a clip, the first
  * Level up of `game`) takes the window of the unit's first still; the sample's clip is 20 seconds and the
  * game's 120, "the first minutes". A unit that is not here is set when its parts play.
+ * PICK (kit/07-QUALITY-BAR.md l.97 leaves the second to the Builder; the lead's word of Dec 3, 2026, 8:01 AM MT:
+ * "the 8 rows are JUDGED 5"): the eight views that wait on the capture alone are set from the same rides of the
+ * first level, and a unit keeps its other views as the config holds them. The rider's start is a new save's, so
+ * his horse is the first horse; "at a gallop" is the whole of the mount's speed; "its first level against a few
+ * enemies" is the ride before the first card moves the build; "the HUD in a boss fight" is the middle of the
+ * last fight; "Level up" of the run's screens is the ride's last hand (the first is the game's still 2); "Chest"
+ * is the first chest's summary; "Results" is the end of the ride in the sideways phone. "Main" and "Loadout" are
+ * each the screen at the first moment the plan's list gives it (src/data/ui/screens_menus.json).
  */
 export const PLAN = {
   sample: {
@@ -62,9 +72,19 @@ export const PLAN = {
     views: { still1: 'firstScreen', still2: 'firstHand', still3: 'firstBossMarks', still4: 'results', clip: 'opening' },
     clipSeconds: 120,
   },
+  rider: { rider: 'none', views: { still1: 'gallopInCrowd' } },
+  arsenal: { rider: 'none', views: { still4: 'oneWeaponFewEnemies' } },
+  'screens-run': { rider: 'none', views: { still1: 'lastBossMidFight', still2: 'lastHand', still3: 'chestSummary', still4: 'results' } },
+  'screens-menus': { rider: 'none', views: { still1: 'screen:main_menu', still3: 'screen:loadout' } },
 };
 /** The rule that is no moment of a ride: the screen the game's page opens on, read from the page itself. */
-const FIRST_SCREEN = 'firstScreen';
+export const FIRST_SCREEN = 'firstScreen';
+/** The rule of a screen by its id in the plan's lists, at the first moment the list gives it: `screen:main_menu`. */
+export const SCREEN_RULE = 'screen:';
+/** The id of the screen a rule names, or null for a rule of another kind. */
+export const screenOfRule = (rule) => (typeof rule === 'string' && rule.startsWith(SCREEN_RULE) && rule.length > SCREEN_RULE.length ? rule.slice(SCREEN_RULE.length) : null);
+/** True for a rule whose view is a screen and no moment of a ride. */
+export const isScreenRule = (rule) => rule === FIRST_SCREEN || screenOfRule(rule) !== null;
 
 const roundSecond = (step, hz) => {
   const second = Number(secondOfStep(step, hz).toFixed(SECOND_PLACES));
@@ -90,17 +110,25 @@ const git = (...words) => {
   try { return execFileSync('git', words, { cwd: at('.'), encoding: 'utf8' }).trim(); } catch { return ''; }
 };
 
-/** The screen the game's page opens on in a window, read from the built page: what a new visitor sees first. */
-async function firstScreen(windowName, cfg) {
+/**
+ * A screen of the built page in a window: with no `open`, the screen the page opens on, what a new visitor sees
+ * first; with `open`, that screen at that moment, which must stand once the page is asked for it.
+ * @param {string} windowName
+ * @param {object} cfg
+ * @param {{ id: string, moment: string } | null} [open]
+ */
+async function pageScreen(windowName, cfg, open = null) {
   ensureBuilt();
   const site = await serveDist();
   const launched = await launch({});
   try {
     const [window] = windowsAsked([windowName], cfg);
-    const opened = await openGamePage(launched.browser, site.url, window, { needs: ['screen'] });
+    const opened = await openGamePage(launched.browser, site.url, window, { needs: open === null ? ['screen'] : ['screen', 'openScreen'] });
     try {
+      if (open !== null) await call(opened.page, 'openScreen', open.id, open.moment);
       const screen = await call(opened.page, 'screen');
       if (!screen || typeof screen.id !== 'string') throw new Error('the page names no screen as it opens');
+      if (open !== null && (screen.id !== open.id || screen.moment !== open.moment)) throw new Error(`the page was asked for the screen ${open.id}/${open.moment} in ${windowName}, and ${screen.id}/${screen.moment} stands`);
       return { screen: screen.id, moment: typeof screen.moment === 'string' ? screen.moment : null };
     } finally {
       await opened.close();
@@ -127,7 +155,7 @@ async function ride(units, cfg, rules, ask) {
   for (const unit of units) {
     windows[unit] = windowsOfUnit(unit, cfg);
     for (const [view, rule] of Object.entries(PLAN[unit].views)) {
-      if (rule === FIRST_SCREEN) continue;
+      if (isScreenRule(rule)) continue;
       const key = `${PLAN[unit].rider}\n${windows[unit][view]}`;
       if (!wanted.has(key)) wanted.set(key, []);
       wanted.get(key).push({ unit, view, rule });
@@ -184,8 +212,9 @@ async function ride(units, cfg, rules, ask) {
   }
   for (const unit of units) {
     for (const [view, rule] of Object.entries(PLAN[unit].views)) {
-      if (rule !== FIRST_SCREEN) continue;
-      found[unit][view] = { window: windows[unit][view], rule, ...(await firstScreen(windows[unit][view], cfg)) };
+      if (!isScreenRule(rule)) continue;
+      const id = screenOfRule(rule);
+      found[unit][view] = { window: windows[unit][view], rule, ...(await pageScreen(windows[unit][view], cfg, id === null ? null : { id, moment: firstMomentOf(io, id) })) };
     }
   }
   return { rides, found, level, hz };
@@ -241,7 +270,7 @@ export function viewsSet(unit, cfg, found, folder) {
     if (!f) { out[name] = view; continue; }
     // `end` is of the ride that was: it is written anew below where the view is a ride's end.
     const { waitsOn: _gone, end: _was, ...kept } = view;
-    if (f.rule === FIRST_SCREEN) out[name] = { ...kept, window: f.window, screen: f.screen, ...(f.moment === null ? {} : { moment: f.moment }) };
+    if (isScreenRule(f.rule)) out[name] = { ...kept, window: f.window, screen: f.screen, ...(f.moment === null ? {} : { moment: f.moment }) };
     else {
       out[name] = { ...kept, window: f.window, seed: f.seed, level: f.level, second: f.second, ...(kindOf(name) === 'clip' ? { lengthSeconds: PLAN[unit].clipSeconds } : {}), ...(typeof f.end === 'string' ? { end: f.end } : {}), replay: `${folder}/${f.ride.name}` };
     }
@@ -302,7 +331,8 @@ export function replaysNamed(cfg, folder) {
 }
 
 async function set(a) {
-  const units = String(a.set).split(',').map((s) => s.trim()).filter(Boolean);
+  // `all` is every unit with a plan: the one way that keeps one seed over every window and every unit.
+  const units = a.set === ALL ? Object.keys(PLAN) : String(a.set).split(',').map((s) => s.trim()).filter(Boolean);
   const unknown = units.filter((u) => !Object.hasOwn(PLAN, u));
   if (units.length === 0 || unknown.length) throw new Error(`This command sets ${Object.keys(PLAN).join(', ')}${unknown.length ? `; it has no plan for "${unknown.join('", "')}" yet` : ''}.`);
   const cfg = readJson(CONFIG);
@@ -334,7 +364,7 @@ async function set(a) {
       cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${moved === '' ? '' : `, recorded again: ${moved}`}. First values: they may move until the unit's first round, not after.`;
       if (moved !== '') console.log(`judged:   ${unit}, recorded again: ${moved}`);
       for (const [name, f] of Object.entries(made.found[unit])) {
-        console.log(`judged:   ${unit} ${name} (${f.window}): ${f.rule === FIRST_SCREEN ? `the screen ${f.screen}${f.moment === null ? '' : `/${f.moment}`}` : `second ${f.second} (step ${f.step}) of seed ${f.seed}: ${f.words}`}`);
+        console.log(`judged:   ${unit} ${name} (${f.window}): ${isScreenRule(f.rule) ? `the screen ${f.screen}${f.moment === null ? '' : `/${f.moment}`}` : `second ${f.second} (step ${f.step}) of seed ${f.seed}: ${f.words}`}`);
       }
       if (trial !== null) {
         mkdirSync(dirname(at(trial, `${unit}.json`)), { recursive: true });
@@ -374,7 +404,7 @@ async function check() {
     for (const [unit, plan] of Object.entries(PLAN)) {
       for (const [name, rule] of Object.entries(plan.views)) {
         const view = cfg.units?.[unit]?.views?.[name];
-        if (!view || typeof view.replay !== 'string' || rule === FIRST_SCREEN) continue;
+        if (!view || typeof view.replay !== 'string' || isScreenRule(rule)) continue;
         try {
           if (!traces.has(view.replay)) {
             if (!existsSync(at(view.replay))) throw new Error(`${view.replay} is missing`);
@@ -418,7 +448,7 @@ async function check() {
 export async function main(a = args()) {
   if (a.check !== undefined) return check();
   if (typeof a.set === 'string') return set(a);
-  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>] [--trial <dir>] [--seed N] [--tries N] | --check   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
+  throw new Error(`Usage: node tools/judged.mjs --set <unit>[,<unit>]|all [--trial <dir>] [--seed N] [--tries N] | --check   (units with a plan: ${Object.keys(PLAN).join(', ')})`);
 }
 
 if (process.argv[1] && at(process.argv[1]) === at('tools/judged.mjs')) {
