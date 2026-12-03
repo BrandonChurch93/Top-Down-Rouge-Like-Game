@@ -78,7 +78,7 @@ console.log(`sound triggers: ${c.soundTriggers.cues} cues (${c.soundTriggers.mus
   if (!check) fs.writeFileSync(at, built.groundMarks.text);
   else if (!opt('--out') && (!fs.existsSync(at) || fs.readFileSync(at, 'utf8') !== built.groundMarks.text)) groundMarksDiffer = true;
 }
-console.log(`elite numbers: ${c.eliteNumbers.numbers} on ${c.eliteNumbers.cards} cards of the view of the enemy attacks (${c.eliteNumbers.byName} by a named measure, ${c.eliteNumbers.byPlace} by place, ${c.eliteNumbers.byWords} by the plan's words)`);
+console.log(`elite numbers: ${c.eliteNumbers.numbers} on ${c.eliteNumbers.cards} cards in the view of the named elites' attacks, views.eliteAttacks (${c.eliteNumbers.byName} by a named measure, ${c.eliteNumbers.byPlace} by place, ${c.eliteNumbers.byWords} by the plan's words)`);
 console.log(`data set sha256: ${built.manifest.dataSetHash}`);
 for (const d of v.differ) console.error(`DIFFERS: ${d.name}: ${d.why}`);
 

@@ -1,5 +1,5 @@
 // The numbers the named elites' attack cards play, under one set of names in the view of the enemy attacks
-// (views.enemyAttacks.cards[<heading>].numbers[<key>]), for the cards pipeline/elite-numbers.where.tsv names.
+// (views.eliteAttacks.cards[<heading>].numbers[<key>]), for the cards pipeline/elite-numbers.where.tsv names.
 // The where file holds no value of the game: a row is a card (the plan's heading), a key and where the key's
 // number stands in the card, one of three reads (the elites owner's, kept as he mailed them):
 //   Field.name     the named measure of that field (src/data/enemy-card-measures.json)

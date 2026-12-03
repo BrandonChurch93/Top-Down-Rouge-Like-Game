@@ -261,23 +261,19 @@ export function buildData(root, opt = {}) {
   const marksWhere = 'pipeline/marks.where.tsv', attackCardsWhere = 'pipeline/attack-cards.where.tsv';
   const attackCards = readAttackCards({ byPath: firstRun.byPath, planDir, settings, settingsProv, enemyCards: enemyCards.values, enemyProv: enemyCards.provenance, kitCards: kitCards.values, kitProv: kitCards.provenance, bossCards: levels.cards.values, bossProv: levels.cards.provenance, planTables },
     { path: marksWhere, text: fs.readFileSync(path.join(root, marksWhere), 'utf8') }, { path: attackCardsWhere, text: fs.readFileSync(path.join(root, attackCardsWhere), 'utf8') });
-  // The named elites' numbers under the view of the enemy attacks: new cards of the view, beside the ones the
-  // view had. A card the view holds already is a fault (its own row of pipeline/attacks.where.tsv stands).
+  // The named elites' numbers: a view of their own (views.eliteAttacks), in the shape of a card of the view of
+  // the enemy attacks. They do not join that view: its list of cards is what the enemies' machine reads today,
+  // and a list that grows is a list that changed. A card that view holds already is a fault here.
   const eliteNumbersWhere = 'pipeline/elite-numbers.where.tsv';
   const eliteNumbers = (() => {
     const classes = new Map(attackCards.value.cards.filter((c) => c.set === 'elites').map((c) => [c.card, c.strikeClass ?? c.strikeClasses?.[0] ?? null]));
     const r = readEliteNumbers(enemyCards.values, enemyCards.provenance, cardMeasures.values, `${planDir}/ENEMIES-elites.md`,
       (heading) => { if (!classes.has(heading)) throw new BuildError(`${eliteNumbersWhere}: the attack cards hold no elite card "${heading}"`); return classes.get(heading); },
       { path: eliteNumbersWhere, text: fs.readFileSync(path.join(root, eliteNumbersWhere), 'utf8') });
-    const view = views.values.enemyAttacks, prov = views.provenance.enemyAttacks;
-    for (const h of r.order) {
-      if (Object.hasOwn(view.cards, h)) throw new BuildError(`${eliteNumbersWhere}: the view of the enemy attacks holds "${h}" already by pipeline/attacks.where.tsv; one of the two rows must go`);
-      view.cards[h] = r.cards[h];
-      prov.cards[h] = r.provenance[h];
-      view.order.push(h);
-    }
-    view.names = [...new Set([...view.names, ...r.names])].sort(cmp);
-    prov.eliteNumbers = { where: eliteNumbersWhere, how: 'the cards of this file: each key by its read (a named measure, a place among the field\'s measures, or the plan\'s words before the number)', counts: r.counts };
+    for (const h of r.order) if (Object.hasOwn(views.values.enemyAttacks.cards, h)) throw new BuildError(`${eliteNumbersWhere}: the view of the enemy attacks holds "${h}" already by pipeline/attacks.where.tsv; one of the two rows must go`);
+    views.values.eliteAttacks = { order: [...r.order], names: [...r.names].sort(cmp), cards: r.cards };
+    views.counts.views++;
+    views.provenance.eliteAttacks = { file: r.provenance[r.order[0]].file, line: r.provenance[r.order[0]].line, where: eliteNumbersWhere, how: 'the cards of the where file: each key by its read (a named measure, a place among the field\'s measures, or the plan\'s words before the number)', counts: r.counts, cards: r.provenance };
     return r;
   })();
 

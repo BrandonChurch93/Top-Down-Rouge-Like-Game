@@ -7,10 +7,10 @@ import path from 'node:path';
 import { ROOT, loadData } from './helpers.mjs';
 import { readEliteNumbers, EliteNumberError } from '../lib/elitenumbers.mjs';
 
-const view = loadData('views.json').enemyAttacks, prov = loadData('provenance/views.json').enemyAttacks;
+const allViews = loadData('views.json'), view = allViews.eliteAttacks, prov = loadData('provenance/views.json').eliteAttacks;
 const enemyCards = loadData('enemy-cards.json'), enemyProv = loadData('provenance/enemy-cards.json'), measures = loadData('enemy-card-measures.json');
 const attackCards = loadData('attack-cards.json');
-const wherePath = prov.eliteNumbers.where, whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
+const wherePath = prov.where, whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
 const rows = whereText.split('\n').filter(Boolean).slice(1).map((l) => l.split('\t'));
 const headings = [...new Set(rows.map((r) => r[0]))];
 const file = prov.cards[headings[0]].file, plan = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n');
@@ -22,14 +22,15 @@ const numbersOf = (line) => [...line.matchAll(/\d+(?:\.\d+)?/g)].map((m) => Numb
 test('elite numbers: the view holds what the reader makes for every card of the where file; every number stands on the plan line its provenance names', () => {
   const r = run();
   assert.deepEqual(r.order, headings);
-  assert.deepEqual(r.counts, prov.eliteNumbers.counts);
+  assert.deepEqual(r.counts, prov.counts);
+  assert.deepEqual(view.order, headings);
+  assert.deepEqual(view.names, [...r.names].sort());
   assert.equal(r.counts.numbers, rows.length);
   let n = 0;
   for (const h of headings) {
     assert.deepEqual(clone(r.cards[h]), view.cards[h], h);
     assert.deepEqual(clone(r.provenance[h]), prov.cards[h], h);
-    assert.ok(view.order.includes(h), h);
-    assert.ok(view.cards[h].strikeClass === null || view.classes.includes(view.cards[h].strikeClass), h);
+    assert.ok(view.cards[h].strikeClass === null || allViews.enemyAttacks.classes.includes(view.cards[h].strikeClass), h);
     for (const [key, value] of Object.entries(view.cards[h].numbers)) {
       const p = prov.cards[h].names[key];
       assert.ok(numbersOf(plan[p.line - 1]).includes(value), `${h}: ${key} ${value} is not on ${file} line ${p.line}`);
@@ -38,8 +39,8 @@ test('elite numbers: the view holds what the reader makes for every card of the 
     }
   }
   assert.equal(n, rows.length);
-  // The cards the view held before stand as they were: none of them is a card of the where file.
-  for (const h of view.order.filter((x) => !headings.includes(x))) assert.ok(!prov.cards[h].names[Object.keys(view.cards[h].numbers)[0]].read, h);
+  // The view of the enemy attacks stands as it was: none of these cards is a card of it.
+  for (const h of headings) assert.ok(!allViews.enemyAttacks.order.includes(h), h);
   console.log(`elite numbers: ${n} on ${headings.length} cards (${r.counts.byName} by a named measure, ${r.counts.byPlace} by place, ${r.counts.byWords} by the plan's words)`);
 });
 

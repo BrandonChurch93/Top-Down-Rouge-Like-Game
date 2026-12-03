@@ -173,6 +173,31 @@ export type BossHelperRole =
   | "Skylord"
   | "Warlord";
 export type EnemyAttackCard =
+  | "Crossing Pair, elite Pack Flanker"
+  | "Cut-in, Pack Flanker"
+  | "Heavy Cleave, Ironclad Captain"
+  | "Hook, Swarmer"
+  | "Raking Pair, elite Swarmer"
+  | "Shield-Wall Rally, Ironclad Captain";
+/** The names of the measures: _L in L, _s in seconds, _deg in degrees; cuts is a count. A name of the plan in code marks keeps its spelling. */
+export type EnemyAttackMeasure =
+  | "CaptainRallyDuration_s"
+  | "GuardArc_deg"
+  | "cone_deg"
+  | "cooldown_s"
+  | "cuts"
+  | "laneWidth_L"
+  | "rangeFrom_L"
+  | "range_L"
+  | "reach_L"
+  | "recoveryPushShare"
+  | "recovery_s"
+  | "secondFanTurn_deg"
+  | "strike_s"
+  | "tell_s";
+export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
+/** A named elite's card whose numbers the view reads by the keys of pipeline/elite-numbers.where.tsv. */
+export type EliteAttackCard =
   | "Acid Stampede, Bile-Belly Troll"
   | "Armillary Ring-Volley, Armillary Countess"
   | "Belly Belch, Bile-Belly Troll"
@@ -182,9 +207,7 @@ export type EnemyAttackCard =
   | "Chain-Snare Orbit, Huntsman of the Glade"
   | "Cinder Muster, Brimstone Warlock"
   | "Crossed Hex-Wands, Elder Briar Witch"
-  | "Crossing Pair, elite Pack Flanker"
   | "Crystal Hail Fan, Blizzard Caller"
-  | "Cut-in, Pack Flanker"
   | "Drift Summon, Blizzard Caller"
   | "Drowned Toll, Coven Mire-Witch"
   | "Fairy Ring Snare, Armillary Countess"
@@ -192,27 +215,21 @@ export type EnemyAttackCard =
   | "Glacial Cleave, Frost Giant Jarl"
   | "Glamour Spear-Vault, Huntsman of the Glade"
   | "Harmonic Cadence, Chime Caller"
-  | "Heavy Cleave, Ironclad Captain"
-  | "Hook, Swarmer"
   | "Horn-Toss Fissure, Obsidian Scarab-Guard"
   | "Judgement Halberd-Cross, Judicator of the Gate"
   | "Kennel Call, Houndmaster"
   | "Mire Grasp, Coven Mire-Witch"
   | "Obsidian Lance-Charge, Obsidian Scarab-Guard"
   | "Pack Snarl, Alpha Dire Wolf"
-  | "Raking Pair, elite Swarmer"
   | "Resonant Chime-Staff, Chime Caller"
-  | "Shield-Wall Rally, Ironclad Captain"
   | "Solar Standard, Sun-Priestess"
   | "Sunburst Split-Orb, Sun-Priestess"
   | "Tri-Orb Barrage, Brimstone Warlock"
   | "Triple Briar Lunge, Alpha Dire Wolf"
   | "Twin-Blade Rush, Dread Champion"
   | "X-Cleave Finish, Dread Champion";
-/** The names of the measures: _L in L, _s in seconds, _deg in degrees; cuts is a count. A name of the plan in code marks keeps its spelling. */
-export type EnemyAttackMeasure =
-  | "CaptainRallyDuration_s"
-  | "GuardArc_deg"
+/** The keys of the named elites' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
+export type EliteAttackMeasure =
   | "again_L"
   | "ahead2_L"
   | "ahead_L"
@@ -225,7 +242,6 @@ export type EnemyAttackMeasure =
   | "cone_deg"
   | "cooldown_s"
   | "core_L"
-  | "cuts"
   | "duration_s"
   | "far_deg"
   | "gap_s"
@@ -247,10 +263,8 @@ export type EnemyAttackMeasure =
   | "rangeFrom_L"
   | "range_L"
   | "reach_L"
-  | "recoveryPushShare"
   | "recovery_s"
   | "refresh_s"
-  | "secondFanTurn_deg"
   | "shot_L"
   | "side_L"
   | "span_deg"
@@ -274,7 +288,7 @@ export type EnemyAttackMeasure =
   | "travel_L"
   | "travel_s"
   | "wave_s";
-export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
+export interface EliteAttack { heading: EliteAttackCard; file: string; numbers: Partial<Record<EliteAttackMeasure, number>>; strikeClass: string | null }
 /** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
 export type FieldNumberFace =
   | "big"
@@ -310,6 +324,7 @@ export interface Views {
   armourSetPrices: { setting: SettingName; raw: string; from: number; to: number; by: number; lastCount: number; lastPrice: number; prices: number[]; order: string[]; sets: Record<string, number> };
   bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
+  eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
@@ -399,6 +414,16 @@ export function enemyAttackHas(card: EnemyAttackCard, name: EnemyAttackMeasure):
 /** One measure of an enemy attack by its name. Throws when the card's words name none. */
 export function enemyAttackNumber(card: EnemyAttackCard, name: EnemyAttackMeasure): number {
   const v = views.enemyAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A named elite's card: its numbers by key and the damage class of its strike (null: no direct damage; the first where the card names two). */
+export function eliteAttack(card: EliteAttackCard): EliteAttack { return views.eliteAttacks.cards[card]; }
+/** True when the named elite's card holds this key. */
+export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure): boolean { return views.eliteAttacks.cards[card].numbers[name] !== undefined; }
+/** One number of a named elite's card by its key. Throws when the card holds none. */
+export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
+  const v = views.eliteAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }

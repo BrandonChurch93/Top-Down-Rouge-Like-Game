@@ -172,6 +172,11 @@ export type EnemyAttackCard =${union([...views.enemyAttacks.order])};
 /** The names of the measures: _L in L, _s in seconds, _deg in degrees; cuts is a count. A name of the plan in code marks keeps its spelling. */
 export type EnemyAttackMeasure =${union([...views.enemyAttacks.names])};
 export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
+/** A named elite's card whose numbers the view reads by the keys of pipeline/elite-numbers.where.tsv. */
+export type EliteAttackCard =${union([...views.eliteAttacks.order])};
+/** The keys of the named elites' numbers: _L in L, _s in seconds, _deg in degrees; a key without a unit is a count. */
+export type EliteAttackMeasure =${union([...views.eliteAttacks.names])};
+export interface EliteAttack { heading: EliteAttackCard; file: string; numbers: Partial<Record<EliteAttackMeasure, number>>; strikeClass: string | null }
 /** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
 export type FieldNumberFace =${union([...views.fieldNumberSizes.order])};
 /** The window families the sizes are given for: the families of the composed rules' shapes. */
@@ -201,6 +206,7 @@ export interface Views {
   armourSetPrices: { setting: SettingName; raw: string; from: number; to: number; by: number; lastCount: number; lastPrice: number; prices: number[]; order: string[]; sets: Record<string, number> };
   bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
+  eliteAttacks: { order: EliteAttackCard[]; names: EliteAttackMeasure[]; cards: Record<EliteAttackCard, EliteAttack> };
   relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
   fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
@@ -290,6 +296,16 @@ export function enemyAttackHas(card: EnemyAttackCard, name: EnemyAttackMeasure):
 /** One measure of an enemy attack by its name. Throws when the card's words name none. */
 export function enemyAttackNumber(card: EnemyAttackCard, name: EnemyAttackMeasure): number {
   const v = views.enemyAttacks.cards[card].numbers[name];
+  if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
+  return v;
+}
+/** A named elite's card: its numbers by key and the damage class of its strike (null: no direct damage; the first where the card names two). */
+export function eliteAttack(card: EliteAttackCard): EliteAttack { return views.eliteAttacks.cards[card]; }
+/** True when the named elite's card holds this key. */
+export function eliteAttackHas(card: EliteAttackCard, name: EliteAttackMeasure): boolean { return views.eliteAttacks.cards[card].numbers[name] !== undefined; }
+/** One number of a named elite's card by its key. Throws when the card holds none. */
+export function eliteAttackNumber(card: EliteAttackCard, name: EliteAttackMeasure): number {
+  const v = views.eliteAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
 }

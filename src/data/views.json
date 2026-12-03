@@ -509,61 +509,7 @@
     "raw": "one categorical tactical roll: Horn 8%, Keg 6%, Phial 4%, no tactical 82%.",
     "readFromProse": true
   },
-  "eliteTimes": {
-    "rows": [
-      {
-        "label": "two-boss",
-        "levels": [
-          1,
-          2
-        ],
-        "marked": {},
-        "times_s": [
-          90,
-          180,
-          375,
-          450,
-          525
-        ]
-      },
-      {
-        "label": "three-boss",
-        "levels": [
-          3,
-          4,
-          5,
-          6,
-          7,
-          8,
-          9
-        ],
-        "marked": {},
-        "times_s": [
-          90,
-          165,
-          300,
-          375,
-          510
-        ]
-      },
-      {
-        "label": "level 10",
-        "levels": [
-          10
-        ],
-        "marked": {},
-        "times_s": [
-          120,
-          240,
-          450,
-          720,
-          810
-        ]
-      }
-    ],
-    "setting": "elite_times_s"
-  },
-  "enemyAttacks": {
+  "eliteAttacks": {
     "cards": {
       "Acid Stampede, Bile-Belly Troll": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -712,22 +658,6 @@
         },
         "strikeClass": "Hit"
       },
-      "Crossing Pair, elite Pack Flanker": {
-        "file": "game-plan/ENEMIES-behaviours.md",
-        "heading": "Crossing Pair, elite Pack Flanker",
-        "numbers": {
-          "cooldown_s": 2.6,
-          "cuts": 2,
-          "laneWidth_L": 0.52,
-          "rangeFrom_L": 0.7,
-          "range_L": 1.6,
-          "reach_L": 1.5,
-          "recovery_s": 0.45,
-          "strike_s": 0.26,
-          "tell_s": 0.85
-        },
-        "strikeClass": "Hit"
-      },
       "Crystal Hail Fan, Blizzard Caller": {
         "file": "game-plan/ENEMIES-elites.md",
         "heading": "Crystal Hail Fan, Blizzard Caller",
@@ -743,22 +673,6 @@
           "tell_s": 1.05,
           "travel_L": 5.2,
           "travel_s": 0.68
-        },
-        "strikeClass": "Hit"
-      },
-      "Cut-in, Pack Flanker": {
-        "file": "game-plan/ENEMIES-behaviours.md",
-        "heading": "Cut-in, Pack Flanker",
-        "numbers": {
-          "cooldown_s": 2.6,
-          "cuts": 1,
-          "laneWidth_L": 0.52,
-          "rangeFrom_L": 0.7,
-          "range_L": 1.6,
-          "reach_L": 1.5,
-          "recovery_s": 0.45,
-          "strike_s": 0.26,
-          "tell_s": 0.72
         },
         "strikeClass": "Hit"
       },
@@ -890,38 +804,6 @@
         },
         "strikeClass": null
       },
-      "Heavy Cleave, Ironclad Captain": {
-        "file": "game-plan/ENEMIES-elites.md",
-        "heading": "Heavy Cleave, Ironclad Captain",
-        "numbers": {
-          "GuardArc_deg": 100,
-          "cone_deg": 110,
-          "cooldown_s": 3.4,
-          "cuts": 1,
-          "range_L": 2.3,
-          "reach_L": 2.5,
-          "recoveryPushShare": 0.5,
-          "recovery_s": 0.78,
-          "strike_s": 0.16,
-          "tell_s": 0.95
-        },
-        "strikeClass": "Heavy"
-      },
-      "Hook, Swarmer": {
-        "file": "game-plan/ENEMIES-behaviours.md",
-        "heading": "Hook, Swarmer",
-        "numbers": {
-          "cone_deg": 55,
-          "cooldown_s": 2.1,
-          "cuts": 1,
-          "range_L": 0.85,
-          "reach_L": 0.75,
-          "recovery_s": 0.32,
-          "strike_s": 0.1,
-          "tell_s": 0.7
-        },
-        "strikeClass": "Graze"
-      },
       "Horn-Toss Fissure, Obsidian Scarab-Guard": {
         "file": "game-plan/ENEMIES-elites.md",
         "heading": "Horn-Toss Fissure, Obsidian Scarab-Guard",
@@ -1017,22 +899,6 @@
         },
         "strikeClass": null
       },
-      "Raking Pair, elite Swarmer": {
-        "file": "game-plan/ENEMIES-behaviours.md",
-        "heading": "Raking Pair, elite Swarmer",
-        "numbers": {
-          "cone_deg": 55,
-          "cooldown_s": 2.1,
-          "cuts": 2,
-          "range_L": 0.85,
-          "reach_L": 0.75,
-          "recovery_s": 0.32,
-          "secondFanTurn_deg": 35,
-          "strike_s": 0.1,
-          "tell_s": 0.76
-        },
-        "strikeClass": "Graze"
-      },
       "Resonant Chime-Staff, Chime Caller": {
         "file": "game-plan/ENEMIES-elites.md",
         "heading": "Resonant Chime-Staff, Chime Caller",
@@ -1050,23 +916,6 @@
           "tell_s": 1.4
         },
         "strikeClass": "Hit"
-      },
-      "Shield-Wall Rally, Ironclad Captain": {
-        "file": "game-plan/ENEMIES-elites.md",
-        "heading": "Shield-Wall Rally, Ironclad Captain",
-        "numbers": {
-          "CaptainRallyDuration_s": 4,
-          "GuardArc_deg": 100,
-          "cooldown_s": 6,
-          "cuts": 1,
-          "range_L": 3,
-          "reach_L": 3,
-          "recoveryPushShare": 0.25,
-          "recovery_s": 0.45,
-          "strike_s": 0.2,
-          "tell_s": 0.9
-        },
-        "strikeClass": null
       },
       "Solar Standard, Sun-Priestess": {
         "file": "game-plan/ENEMIES-elites.md",
@@ -1175,15 +1024,7 @@
         "strikeClass": "Heavy"
       }
     },
-    "classes": [
-      "Crushing",
-      "Graze",
-      "Heavy",
-      "Hit"
-    ],
     "names": [
-      "CaptainRallyDuration_s",
-      "GuardArc_deg",
       "again_L",
       "ahead2_L",
       "ahead_L",
@@ -1196,7 +1037,6 @@
       "cone_deg",
       "cooldown_s",
       "core_L",
-      "cuts",
       "duration_s",
       "far_deg",
       "gap_s",
@@ -1218,10 +1058,8 @@
       "rangeFrom_L",
       "range_L",
       "reach_L",
-      "recoveryPushShare",
       "recovery_s",
       "refresh_s",
-      "secondFanTurn_deg",
       "shot_L",
       "side_L",
       "span_deg",
@@ -1247,12 +1085,6 @@
       "wave_s"
     ],
     "order": [
-      "Hook, Swarmer",
-      "Raking Pair, elite Swarmer",
-      "Cut-in, Pack Flanker",
-      "Crossing Pair, elite Pack Flanker",
-      "Shield-Wall Rally, Ironclad Captain",
-      "Heavy Cleave, Ironclad Captain",
       "Kennel Call, Houndmaster",
       "Chain-Collar Lash, Houndmaster",
       "Triple Briar Lunge, Alpha Dire Wolf",
@@ -1283,6 +1115,191 @@
       "Judgement Halberd-Cross, Judicator of the Gate",
       "Resonant Chime-Staff, Chime Caller",
       "Harmonic Cadence, Chime Caller"
+    ]
+  },
+  "eliteTimes": {
+    "rows": [
+      {
+        "label": "two-boss",
+        "levels": [
+          1,
+          2
+        ],
+        "marked": {},
+        "times_s": [
+          90,
+          180,
+          375,
+          450,
+          525
+        ]
+      },
+      {
+        "label": "three-boss",
+        "levels": [
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "marked": {},
+        "times_s": [
+          90,
+          165,
+          300,
+          375,
+          510
+        ]
+      },
+      {
+        "label": "level 10",
+        "levels": [
+          10
+        ],
+        "marked": {},
+        "times_s": [
+          120,
+          240,
+          450,
+          720,
+          810
+        ]
+      }
+    ],
+    "setting": "elite_times_s"
+  },
+  "enemyAttacks": {
+    "cards": {
+      "Crossing Pair, elite Pack Flanker": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Crossing Pair, elite Pack Flanker",
+        "numbers": {
+          "cooldown_s": 2.6,
+          "cuts": 2,
+          "laneWidth_L": 0.52,
+          "rangeFrom_L": 0.7,
+          "range_L": 1.6,
+          "reach_L": 1.5,
+          "recovery_s": 0.45,
+          "strike_s": 0.26,
+          "tell_s": 0.85
+        },
+        "strikeClass": "Hit"
+      },
+      "Cut-in, Pack Flanker": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Cut-in, Pack Flanker",
+        "numbers": {
+          "cooldown_s": 2.6,
+          "cuts": 1,
+          "laneWidth_L": 0.52,
+          "rangeFrom_L": 0.7,
+          "range_L": 1.6,
+          "reach_L": 1.5,
+          "recovery_s": 0.45,
+          "strike_s": 0.26,
+          "tell_s": 0.72
+        },
+        "strikeClass": "Hit"
+      },
+      "Heavy Cleave, Ironclad Captain": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Heavy Cleave, Ironclad Captain",
+        "numbers": {
+          "GuardArc_deg": 100,
+          "cone_deg": 110,
+          "cooldown_s": 3.4,
+          "cuts": 1,
+          "range_L": 2.3,
+          "reach_L": 2.5,
+          "recoveryPushShare": 0.5,
+          "recovery_s": 0.78,
+          "strike_s": 0.16,
+          "tell_s": 0.95
+        },
+        "strikeClass": "Heavy"
+      },
+      "Hook, Swarmer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Hook, Swarmer",
+        "numbers": {
+          "cone_deg": 55,
+          "cooldown_s": 2.1,
+          "cuts": 1,
+          "range_L": 0.85,
+          "reach_L": 0.75,
+          "recovery_s": 0.32,
+          "strike_s": 0.1,
+          "tell_s": 0.7
+        },
+        "strikeClass": "Graze"
+      },
+      "Raking Pair, elite Swarmer": {
+        "file": "game-plan/ENEMIES-behaviours.md",
+        "heading": "Raking Pair, elite Swarmer",
+        "numbers": {
+          "cone_deg": 55,
+          "cooldown_s": 2.1,
+          "cuts": 2,
+          "range_L": 0.85,
+          "reach_L": 0.75,
+          "recovery_s": 0.32,
+          "secondFanTurn_deg": 35,
+          "strike_s": 0.1,
+          "tell_s": 0.76
+        },
+        "strikeClass": "Graze"
+      },
+      "Shield-Wall Rally, Ironclad Captain": {
+        "file": "game-plan/ENEMIES-elites.md",
+        "heading": "Shield-Wall Rally, Ironclad Captain",
+        "numbers": {
+          "CaptainRallyDuration_s": 4,
+          "GuardArc_deg": 100,
+          "cooldown_s": 6,
+          "cuts": 1,
+          "range_L": 3,
+          "reach_L": 3,
+          "recoveryPushShare": 0.25,
+          "recovery_s": 0.45,
+          "strike_s": 0.2,
+          "tell_s": 0.9
+        },
+        "strikeClass": null
+      }
+    },
+    "classes": [
+      "Crushing",
+      "Graze",
+      "Heavy",
+      "Hit"
+    ],
+    "names": [
+      "CaptainRallyDuration_s",
+      "GuardArc_deg",
+      "cone_deg",
+      "cooldown_s",
+      "cuts",
+      "laneWidth_L",
+      "rangeFrom_L",
+      "range_L",
+      "reach_L",
+      "recoveryPushShare",
+      "recovery_s",
+      "secondFanTurn_deg",
+      "strike_s",
+      "tell_s"
+    ],
+    "order": [
+      "Hook, Swarmer",
+      "Raking Pair, elite Swarmer",
+      "Cut-in, Pack Flanker",
+      "Crossing Pair, elite Pack Flanker",
+      "Shield-Wall Rally, Ironclad Captain",
+      "Heavy Cleave, Ironclad Captain"
     ]
   },
   "fieldNumberSizes": {
