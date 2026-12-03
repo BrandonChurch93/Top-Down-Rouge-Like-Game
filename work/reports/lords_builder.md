@@ -31,10 +31,10 @@ the plan or of a mail; UNKNOWN means neither.
     frame waits for the drain, then plays the plain fallback once in that slot; one hit across the kept mark
     and its fellows; a gate, the death and the rest end it.
   - `LordCard.fits?(c)`: false means the card names the fallback for this lock (D3); asked after the aim locks.
-  - The way out counts a place that only TOUCHES the damage gap (an arithmetic edge of 1e-9, no measure): D1's
-    seam and D7's corridor are exactly `boss_safe_gap_L` wide, "with no margin" (l.363), and a rider on the
-    seam's middle line is exactly the gap's half from each beam. Without it both cards fell to the fallback
-    (MEASURED while writing).
+  - TAKEN OUT AGAIN before this rev: a way out that counts a place only touching the damage gap. I wrote it
+    for D1's seam and D7's corridor (exactly `boss_safe_gap_L` wide) and told the second lords' agent it was
+    coming; MEASURED with it and without it: the same 25 tests of the Pharaoh pass, so nothing needs it, and
+    the way-out check is as it was at fed6072.
 - `numbers.ts`: the comment of `hitMultOf` cites BALANCE.md l.254 and l.263 (the data agent's mail, DV15).
 - Tests: `pharaoh-cards.test.ts` (25), `pharaoh-fight.test.ts` (8: the suite, no helpers, no reset),
   `pharaoh-answers.ts`, `ride-la4-10.test.ts` (8), `hold.test.ts` (9, on a lord of plain cards made in the

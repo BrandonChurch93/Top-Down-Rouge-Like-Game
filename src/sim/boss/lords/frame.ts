@@ -602,7 +602,7 @@ export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: 
   const reach = rideS * c.kit.rideLs + fromSolid;
   const stride = c.kit.rideLs / ctx.data.stepHz;
   const counts = (p: Vec): boolean =>
-    dist(p, ring) <= ring.r - fromSolid && shapes.every((s) => !inShape(s, p, fromDamage - EDGE)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)
+    dist(p, ring) <= ring.r - fromSolid && shapes.every((s) => !inShape(s, p, fromDamage)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)
     && (refuge === undefined || refuge(p));
   const reached = (p: Vec): boolean =>
     firstHit(solids, rider.x, rider.y, p.x, p.y, riderR - EDGE) === null
