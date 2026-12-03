@@ -3,6 +3,54 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 11, LORD DATA 1, Dec 3, 2026, 5:52 AM MT: 66e45e44, a lord's section and helpers from the data's view
+
+THE REV: 66e45e44 (the commit after it changes this file alone). It touches src/sim/boss/lords/ (numbers.ts,
+frame.ts, vane.ts, warden.ts) and tests/sim/boss/lords/section.test.ts (new) and nothing else. No merge of
+main since 08aa13e8 (main 4d7e88cd, which holds DV16).
+
+MEASURED, 5:48 to 5:51 AM MT. NO WHOLE `npm test` on this rev, by the lead's order of 5:40 AM MT (none beside
+a trial; focused folders over the trial's tree):
+- on 66e45e44: tsc 0; tests/sim/boss/lords 36 files, 544 passed, 0 failed; `npm run build` exit 0, dist/ 703
+  files, 18,557,122 bytes.
+- merged over trial/t28 001e0d06 in a scratch, never pushed: clean by git, tsc 0; tests/sim/boss (J's and the
+  lords'), tests/engine-math.test.ts, tests/no-clock.test.ts and tests/data/modules.test.ts: 97 files passed,
+  0 failed; 1,683 tests passed, 0 failed, 10 skipped, 19 todo.
+
+What it holds:
+
+- `lordSection` (numbers.ts) reads the data's view of the lords' fights, `lordFightOfLand(<the land's code>)`
+  (DV16, on main since 4d7e88cd): each phase's loop, the entry cards, the plain fallback, the signature, the
+  mount's id and the land the first clear opens. The three patterns over the plan's words that read these
+  (the Fight order, the "once ..., then" entry, the First clear) and the search of the Stable by a mount's
+  shown name are gone from the rules. It throws where the levels and the view name different lords for a
+  land, or the view names a card the lord has none of, or a land the levels have none of.
+- `lordHelpers` (numbers.ts): a lord's helpers from the same view, by the body's id, with the most alive at
+  once and the rest after a call. Vane and the Warden read it; their two patterns over the Helpers line, the
+  count words and the search of the catalogue by a plural's stem are gone. `LordHelpers.body?` (frame.ts):
+  the frame calls the helper by the id where it is given, else by `name` as before (the Queen's, L2's file,
+  untouched).
+- THE SAME SECTIONS, MEASURED: the section and the helpers of all eight lands written out before and after the
+  swap differ in nothing but the two new `body` ids.
+- PROOF, tests/sim/boss/lords/section.test.ts (33 tests): the patterns the rules had are now the test's second
+  reading, for all eight lords: the loops, entries, fallback and signature against the Fight order; the mount
+  and the land against the First clear; the helpers' rest and cap against the Helpers line, and the body's id
+  against the id the land's catalogue gives its shown name. FAULTS BY HAND: 7 put into numbers.ts one at a
+  time (fallback and signature swapped, no entry card, the cap wrong, the rest another number of the view, no
+  mount, the land his own, the loops reversed): 7 red.
+
+WHAT STILL READS THE PLAN'S WORDS in the rules of lands 1 to 4, and what it waits for:
+- `resets` (Vane's "Reset in the gate-side half", l.54): one pattern, numbers.ts RESETS; the view carries no
+  such word. ASKED of the data agent by mail with this rev (a word on the lord's fight).
+- THE SEAM OF THE DATA, `measure(card, field, unit, nth)`: MEASURED calls: numbers.ts 5, cards.ts 3, vane.ts 2,
+  warden.ts 14, baron.ts 14, pharaoh.ts 17. Each waits for its measure's name (the list "The measures asked"
+  further down in this file).
+- the kit's base rest by land (the table "Fight tempo") and the gates' shares: DV17's `views.lordRules` (in
+  trial/t28, not on main): LORD DATA 2, when DV17 is on main.
+- the march's step: DV18 `lord_march_step_L` (c56a8316, not on main), then the `bossBeat` 'step'.
+
+PICKS: 0 new.
+
 ## Rev 10, LORD BEATS and LORD 009 2, Dec 3, 2026: a lord's attacks say their beats, his marks their ends
 
 THE REV: 49b3933c (this report's last words are in the commit after it, which changes this file alone).
