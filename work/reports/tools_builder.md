@@ -1,5 +1,49 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## SEAMS (Dec 3, 2026, 7:45 AM MT): `npm run seams`, the seams' commands of M12 alone, on a built tree
+
+The ask (the lead, 7:38 AM MT): "one command that runs only the seams' commands of M12 on a built tree (the
+rows of the seams' ledger, each PASS or FAIL in one line, exit 1 on a FAIL), so the trial runs it after its
+build; tell me its words and how long it takes on your machine."
+
+Its words: `npm run build && npm run seams` (the script line `seams`: `node tools/seams.mjs`). It builds
+nothing and runs no test: it reads tools/store-seams.tsv, takes the rows whose `how` is `command`, and runs
+each command once on dist/ as it lies: `hostcheck` as `node tools/hostcheck.mjs --no-build`, and the words
+`node <file> ...`. One line a command: PASS (exit code 0), FAIL (any other; with the command's own last line)
+or NOT BUILT (its file is not in the tree; no failure, as the gate reads it), each with the seams it proves
+and its seconds. Exit code 1 on a FAIL or on a ledger row that is no such command; 2 when there is no
+dist/index.html. Every command's own output goes to out/work/seams/seams.log, the record to
+out/work/seams/seams.json. The gate runs the same commands by the same ledger (a test holds the two lists
+equal), so a row added to the ledger is run by both.
+
+What it does not run: the tests titled "M12.<n>: ..." (npm test's), the row `line` (seam 6 is M4) and the
+row `file` (seam 8's list). The whole of M12 stays the gate's.
+
+MEASURED on b4ee1183 (main 7fcf9876 and the tools' files), dist/ built by `npm run build` exit 0 (2,536
+files, 67,974,752 bytes):
+
+- `node tools/seams.mjs`, 7:40 AM MT, exit 1, 153.6 s (a pack's check ran beside it): 4 commands, 2 passed, 2
+  failed, 0 not built. FAIL M12.1 and M12.2, hostcheck exit 1 (1.1 s): 2 faults, both
+  `/public/assets/ui/kit/register.json`, a path from the root, in assets/game-CENL1yGK.js. FAIL M12.7,
+  `node tests/doorways/lost-context-check.mjs` exit 1 (99.8 s): two lines ("wide: the pictures load again"
+  and "played: the run goes on after the return"). PASS M12.8, `node tests/doorways/picture-memory-check.mjs`
+  (52.4 s). PASS M12.16, `node src/app/doorways/touch-wordings.mjs` (0.2 s). These are the two faults of
+  main the lead named at 7:38 AM MT.
+- `npm run seams` again, 7:44 AM MT, with nothing beside it: exit 1, 36.8 s, the same four lines (hostcheck
+  1.1 s, lost-context 23.7 s, picture-memory 11.8 s, touch-wordings 0.2 s).
+- `node node_modules/vitest/vitest.mjs run tests/tools`: 16 files, 320 passed, 0 failed (tests/tools/seams.test.ts:
+  7). `tsc --noEmit` exit 0.
+
+PICKS (1, tools/seams.mjs): a command whose file is not in the tree reads NOT BUILT and does not fail the
+command, as the gate reads it.
+
+The disk (MEASURED): at 7:37 AM MT the machine fell to 5.1 MB free: `node tools/walk.mjs` on main 7fcf9876
+keeps 732 stills of 47 screens in 4 windows (1.7 GB under out/work/walk/) and 82 more failed on ENOSPC. Cured
+on my side: .git held two packs of 7.2 GB and 6.7 GB, and every one of the 38,519 objects of the second is
+in the first (`git show-index` of both, compared; `git verify-pack` of the first exit 0), so the second was
+removed: 7.9 GB free. Nothing of the repo changed. The walk now needs about 2 GB free on any machine that
+runs it.
+
 ## GATE T28 (Dec 3, 2026, 7:14 AM MT): the whole gate on 3c65545a, which holds origin/main b636686e
 
 The order (the lead, 6:11 AM MT): "the whole gate again on main b636686e (T28 LANDED), mailed as 37 lines."
