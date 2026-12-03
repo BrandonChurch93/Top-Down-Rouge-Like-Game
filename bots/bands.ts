@@ -6,7 +6,7 @@
 //   l.47  "later lands near 0"                                           levels 5 to 9 of lands 2 to 8, No upgrades
 //   l.49  "reported, no target: LR87 withdraws the second half of LR47"  every lord level, Expected
 //   l.50  "Many or never" and "0"                                        every lord level, No upgrades and All upgrades
-//   l.58  "each land's kill target ...: 130, 135, ... s, within 15 s"    every lord level, Expected
+//   l.58  "each land's kill target ...: N, N, ... s, within N s"      every lord level, Expected
 //
 // This file reads them beside the reader of plan.ts, which it leaves as it is (Wave 0: new files only until
 // T21 LANDED): a cell of one of these forms is handed to that reader under a word it knows for a band with
@@ -109,7 +109,7 @@ export function parseBandMore(cell: string, level: LevelFacts): Band {
 /**
  * The targets table read for a level, the forms with it. A level the reader of plan.ts reads gives the same
  * rows here.
- * PICK (game-plan/BALANCE.md l.49: the row is of "a rider who skips the Revive and puts its 15,000 into
+ * PICK (game-plan/BALANCE.md l.49: the row is of "a rider who skips the Revive and puts its ... into
  * ranks", who is none of the three riders of section 1 and is not built): a row with a cell of the form
  * `reported` answers to no measure of the riders, so the table prints it as a row no measure answers and
  * puts no rider's clear rate under it. To undo: leave `measure` as plan.ts gave it.

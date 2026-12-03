@@ -134,6 +134,8 @@ try {
     familyOf: (name, size) => rule.layoutWindow(rule.referenceWindow(name, size)).family,
     from: `src/ui/window-rule.ts l.${lineOf('src/ui/window-rule.ts', 'export function layoutWindow')}, layoutWindow, on the reference window of each shape; the top HUD strip of src/ui/hud-top.ts, hudTopShareOf, at Text ${textPct}%`,
   };
+  // The commit and the tree are read once, before the first ride: the table's head and the record name the same one.
+  const made = { commit: gitWord('rev-parse', 'HEAD'), tree: gitWord('rev-parse', 'HEAD^{tree}') };
   const options = { buildCommit: gitWord('rev-parse', '--short', 'HEAD'), rules: rulesOf(sim.MODULE_NAMES), windowRule, cues: await cueMap(ts) };
   const plan = probe.probePlan(args, sim, io, options);
   if (args.part !== null) {
@@ -160,7 +162,7 @@ try {
     process.stdout.write(result.text);
     // PICK (the gate reads one record): a probe of a part of the levels writes its record beside the whole one's, not over it.
     const recordFile = whole ? probe.PROBE_RECORD : probe.PROBE_RECORD.replace(/\.json$/, '-part.json');
-    io.write(recordFile, probe.probeRecordOf(result, { commit: gitWord('rev-parse', 'HEAD'), tree: gitWord('rev-parse', 'HEAD^{tree}'), dataHash: sim.buildData().hash, table: args.out }));
+    io.write(recordFile, probe.probeRecordOf(result, { ...made, dataHash: sim.buildData().hash, table: args.out }));
     process.stderr.write(`${result.rides.length} rides in ${seconds.toFixed(1)} s of wall time, ${jobs} side by side.\n`);
     const pass = result.levelsEnded === result.levels.length;
     process.stdout.write(`probe: ${pass ? 'PASS' : 'FAIL'}  ${result.levelsEnded} of ${result.levels.length} levels reached an end in every ride; ${result.thrown} of ${result.rides.length} rides threw; record: ${recordFile}${args.out === null ? '' : `; table: ${args.out}`}\n`);
