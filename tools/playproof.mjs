@@ -123,7 +123,11 @@ export function windowSpecs(names = WINDOWS) {
   });
 }
 
-/** A steering as held keys: the nearest of the eight ways; no key for no tilt. Sorted. */
+/**
+ * A steering as held keys; no key for no tilt. Sorted.
+ * PICK (no line of the plan turns a heading into keys; a property of the proof, no number of the game): the
+ * nearest of the eight ways the four keys can hold, whatever the tilt.
+ */
 export function keysOf(x, y, keys = SEAM.keys.steer) {
   if (x === 0 && y === 0) return [];
   const way = Math.round(Math.atan2(y, x) / (Math.PI / 4));
@@ -182,7 +186,12 @@ export function padScript(buttons = SEAM.pad.buttons) {
 })();`;
 }
 
-/** The inputs of the proof on a window; the first is the one the first-launch route is played with when not all are. */
+/**
+ * The inputs of the proof on a window; the first is the one the first-launch route is played with when not all are.
+ * PICK (ruling O2 of the manager asks for both routes proven and names no input for each): the first-launch
+ * route is played by the window's own input (touch on a touch window, else the keyboard); --first-launch all
+ * plays it by every input.
+ */
 export function firstLaunchInput(window, inputs) {
   const own = window.touch ? 'touch' : 'keyboard';
   return inputs.includes(own) ? own : inputs[0];
@@ -201,7 +210,9 @@ const NEEDED_CALLS = ['openScreen', 'controls', 'screen', 'layout', 'renderGame'
 
 async function openPage(browser, baseUrl, window, input) {
   // The viewport is the window's size in device pixels at a device scale factor of 1 (Phase 0's convention).
-  // A finger needs a screen that takes one: the window stays the named one, with or without touch.
+  // PICK (the plan's reference shapes give the wide window no touch; the proof's nine pairs ask for touch on
+  // every window): a finger needs a screen that takes one, so the page of a touch pair is opened with touch
+  // and the window stays the named one, with or without touch.
   const context = await browser.newContext({
     viewport: { width: window.width, height: window.height }, deviceScaleFactor: 1, hasTouch: window.touch || input === 'touch',
     colorScheme: 'dark', reducedMotion: 'no-preference',
@@ -290,8 +301,9 @@ function driver(input, { page, cdp }, grid, zonePct) {
 
   if (input === 'touch') {
     let finger = null;
-    // The browser hands a finger's move to the page with its next picture frame, not when the event is sent
-    // (measured: without this wait the page took 72 of 247 moves). The proof waits for that frame.
+    // PICK (a property of the proof, no number of the game): the proof waits one picture frame after each
+    // touch event. The browser hands a finger's move to the page with its next picture frame, not when the
+    // event is sent (measured: without this wait the page took 72 of 247 moves).
     const frame = () => page.evaluate(() => new Promise((done) => requestAnimationFrame(() => done(null))));
     const touch = async (type, points) => { await cdp.send('Input.dispatchTouchEvent', { type, touchPoints: points.map((p) => ({ x: Math.round(p.x), y: Math.round(p.y), id: 1 })) }); await frame(); sent.events += 1; };
     const lift = async () => { if (finger !== null) { await touch('touchEnd', []); finger = null; } };
@@ -371,11 +383,14 @@ async function still(page, dir, name, stills) {
  * One route, from its Title moment to results, by one device. Gives the route's record; throws with the
  * reason when the page does not go where the route goes.
  */
-/** How many steps the page may take in one call while the state-reading rider has nothing to send. */
+// The three bounds below are the proof's own, kept here in one place and named in the report: no line of the
+// plan holds them and none is a number of the game. They change how long the proof waits and what it counts,
+// never a run.
+/** PICK: how many steps the page may take in one call while the state-reading rider has nothing to send. */
 const LIVE_CHUNK = 600;
-/** How far a heading the page took may lie from the rider's and still count as his, on the steering grid of 1000. */
+/** PICK: how far a heading the page took may lie from the rider's and still count as his, in units of the steering grid. It is counted for the report only. */
 const STEER_NEAR = 10;
-/** How many times running the rider may give one answer on one screen before the proof says the page does not take it. */
+/** PICK: how many times running the rider may give one answer on one screen before the proof says the page does not take it. */
 const LIVE_STALL = 600;
 
 async function playRoute(opened, device, tape, routeName, dir, live = null) {
@@ -464,8 +479,10 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
     let lastSaid = '';
     let relay = false;
     // --options: the player's option goes into the run as the contract's input 'options', through the
-    // frame interface's queueInputs (the Settings screen's own control is the app's to give): Reduce motion
-    // on from the first step; Quick Chests changed after the first chest is collected.
+    // frame interface's queueInputs (the Settings screen's own control is the app's to give).
+    // PICK (the lead's order of Dec 2, 8:51 PM MT, "a run with Reduce motion on, and one with Quick Chests
+    // changed inside the run", names no moment): Reduce motion on from the first step; Quick Chests changed
+    // after the first chest is collected.
     const give = async (body) => { await page.evaluate((i) => window.showcase.queueInputs([i]), { type: 'options', ...body, tick: 0 }); optionsGiven.push({ step: clock?.step ?? 0, ...body }); };
     if (live.options?.reduceMotion !== undefined) await give({ reduceMotion: live.options.reduceMotion });
     const relayNow = async () => { if (relay && clock !== null && SEAM.screens.run.includes(screen.id)) { await device.steer(aim.x, aim.y); relay = false; } };
@@ -483,8 +500,9 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
         if (!SEAM.screens.results.includes(screen.id)) await still(page, dir, `${routeName}-minute${String(minute).padStart(2, '0')}`, stills);
       }
       await relayNow();
-      // --text-change PCT: the Text size is changed once inside the run, at the first new minute; the app then
-      // sends the rules the input 'view' with the strip's new height (work/CAMERA.md), and the replay holds it.
+      // --text-change PCT: the Text size is changed once inside the run; the app then sends the rules the
+      // input 'view' with the strip's new height (work/CAMERA.md), and the replay holds it.
+      // PICK (work/CAMERA.md names the input and no moment for a proof of it): at the first new minute.
       if (live.textChange !== undefined && !textChanged && clock !== null && clock.minute > 0 && SEAM.screens.run.includes(screen.id)) {
         await page.evaluate((pct) => window.showcase.setTextSize(pct), live.textChange);
         textChanged = true;
@@ -502,7 +520,7 @@ async function playRoute(opened, device, tape, routeName, dir, live = null) {
           if (input.type === 'pick') { id = SEAM.controls.card(input.position); picked += 1; }
           else if (input.type === 'prompt' && input.prompt === 'chestCollect') { id = SEAM.controls.collect; collected += 1; }
           else if (input.type === 'prompt' && input.prompt === 'chestChoice') id = input.position >= 0 ? SEAM.controls.card(input.position) : SEAM.controls.notNow;
-          // PICK: an answer the seam names no control for (the revive prompt): the first control of the screen that takes a press.
+          // PICK (G's mail of Dec 2, 6:51 PM MT, names no control for the revive prompt): an answer the seam names no control for takes the first control of the screen that takes a press.
           let control = controls.find((c) => c.id === id && c.enabled) ?? null;
           if (control === null && input.type === 'prompt' && input.prompt.startsWith('chest')) {
             // A chest that is still being revealed has no Collect yet: its Skip when it shows one, or the rider waits a step.
@@ -729,7 +747,10 @@ window.__proofRider = {
 /**
  * A hand-made rider: the rules of a registry (the fake's, or the game's), steered a new way each second, a
  * card of each hand, Collect on a chest, Fall at a revive prompt, one Pause. It is no rider of bots/: it
- * gives the devices something to do where those riders do not steer yet. Its numbers are the proof's own.
+ * gives the devices something to do where those riders do not steer yet.
+ * PICK (no line of the plan; the riders of the build are bots/'s): its numbers (a new way each second, a card
+ * of each hand, one Pause) are the proof's own and no number of the game; it plays only with --fake or
+ * --hand-rider.
  */
 function handRider(rules, modules) {
   const { sim, data } = rules;
@@ -869,7 +890,8 @@ export async function main(a = args()) {
     if (typeof a.options === 'string') {
       if (!live) throw new Error('--options goes with --live.');
       if (typeof rules.sim.optionOn !== 'function') throw new Error('--options: the contract of this tree has no optionOn (CONTRACT OPTIONS is not in it).');
-      // Reduce motion: on. Quick Chests: the other of what stands with no option given (the data's default).
+      // PICK (the lead's order of Dec 2, 8:51 PM MT, for the options' runs names no value): Reduce motion on; Quick Chests the other of what stands with no
+      // option given (the data's default, read by optionOn).
       live.options = {};
       for (const name of a.options.split(',')) {
         if (!rules.sim.OPTION_NAMES.includes(name)) throw new Error(`--options: no option ${name}; the contract names ${rules.sim.OPTION_NAMES.join(', ')}.`);
@@ -935,8 +957,9 @@ export async function main(a = args()) {
               saidStandIns = result.standIns;
               console.log(`playproof: the page names ${saidStandIns.length} stand-in(s)${saidStandIns.length ? `: ${saidStandIns.join(', ')}. A stand-in that changes the rules makes the page's run another run than the registry's, and the headless replay then differs` : ''}`);
             }
-            // The state-reading rider may be given more seeds than one (--seeds a,b,c): he rides each in turn
-            // until a run ends at Clear. Every run tried is named in the line; the stills kept are the last run's.
+            // PICK (the lead's ruling of the gate, Dec 2, 9:34 PM MT, asks each pair "from Main to its results" and
+            // names no seed): the state-reading rider may be given more seeds than one (--seeds a,b,c) and rides
+            // each in turn until a run ends at Clear. Every run tried is named in the line; the stills kept are the last run's.
             const seeds = live && typeof a.seeds === 'string' ? a.seeds.split(',').map(Number) : [tape.seed];
             const tried = [];
             let played = null;
@@ -961,6 +984,9 @@ export async function main(a = args()) {
             played.checkpoints = played.replay?.checkpoints?.length ?? 0;
             const { replay: _replay, ...kept } = played;
             result.routes.push({ ...kept, headless: again, compared: inputsOf });
+            // PICK (the lead's ruling of the gate, Dec 2, 9:34 PM MT: "each from Main to its results with the headless replay equal"): a route passes
+            // when the run reached its results and the headless replay is equal, by a death as by a Clear; the
+            // record's `end` and `cleared` say which.
             if (!again.equal || played.end === null) result.pass = false;
           }
         } catch (e) {
@@ -985,7 +1011,8 @@ export async function main(a = args()) {
       const distAfter = distSum(site);
       const moved = !sameDist(distBefore, distAfter);
       const file = gateRecord(gate);
-      // dirty as tools/browser.mjs's record() has it: a tracked file changed. What is not tracked is counted beside it.
+      // PICK (the lead's ruling of the gate, Dec 2, 9:34 PM MT, names `dirty` and not what counts as it): dirty as tools/browser.mjs's record() has it,
+      // a tracked file changed. What is not tracked is counted beside it.
       const dirtyPaths = (git('status', '--porcelain', '--untracked-files=no') ?? '').split('\n').filter(Boolean);
       const untracked = (git('status', '--porcelain') ?? '').split('\n').filter((l) => l.startsWith('??')).length;
       const head = { commit: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), dirty: dirtyPaths.length > 0, dist: { files: distBefore.files, bytes: distBefore.bytes, sha256: distBefore.sha256 } };
@@ -996,7 +1023,8 @@ export async function main(a = args()) {
           checkpoints: x.checkpoints, equal: x.headless.equal, stills: x.stills, view: x.view, options: x.options, wallMs: x.wallMs,
         })),
       }));
-      // A run of some pairs (--pairs) is laid into the record of the same commit, tree and site; any other record is begun anew.
+      // PICK (the lead's ruling of the gate, Dec 2, 9:34 PM MT, names one record of nine pairs and not how it is filled): a run of some pairs (--pairs)
+      // is laid into the record of the same commit, tree and site; any other record is begun anew.
       let old = null;
       try { old = existsSync(at(file)) ? readJson(file) : null; } catch { old = null; }
       const same = old !== null && old.commit === head.commit && old.tree === head.tree && sameDist(old.dist, head.dist) && Array.isArray(old.pairs);

@@ -25,7 +25,9 @@
 //   window.showcase.info()                       Phase 0's, with `game`: the screen, the layout, the run, the
 //                                                replay and the stand-ins of the scene and the screens
 //
-// The names of the calls are the Builder's (kit/05: "The names of the calls are the Builder's, logged").
+// PICK (kit/05-ARCHITECTURE.md l.112, The frame interface: "The names of the calls are the Builder's, logged"):
+// the names above. PICK (the same line asks for a call to "go to a tick of it" and names no clock): toTick counts on the steps
+// taken (the tick of an input) unless the caller names the world tick or the wave clock.
 import { DATA_SET_HASH } from '../data/index';
 import type { Game, GameWindowAsk, ControlBox, LayoutNow, ScreenNow } from '../contracts/game';
 import type { SceneStandIn } from '../contracts/level-scene';
