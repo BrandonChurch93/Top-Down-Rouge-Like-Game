@@ -112,6 +112,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   // reference window and no device: it asks for nothing, so a still or a recording is the same on every machine.
   const calm = options.window === undefined ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
   const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, ...(saves === undefined ? {} : { saves }) });
+  // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
+  core.onExport = (code) => { void navigator.clipboard?.writeText(code).catch(() => undefined); };
   calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
   // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before

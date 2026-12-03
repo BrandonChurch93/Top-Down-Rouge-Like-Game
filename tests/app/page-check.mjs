@@ -263,6 +263,30 @@ try {
     say(liveOpens.id === 'title' && liveOpens.moment === 'returning_main', `save: the live page reads the same profile: ${JSON.stringify(liveOpens)}`);
     say(faults.length === 0, `save: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
+
+    // Storage refused by the browser (H7): the first launch's Title carries the banner with its two offers at
+    // every window, and Ride rides under it.
+    for (const [shape] of windows) {
+      const shut = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const blocked = await shut.newPage();
+      const shutFaults = [];
+      blocked.on('pageerror', (e) => shutFaults.push(String(e.message)));
+      await blocked.addInitScript(() => { Object.defineProperty(window, 'localStorage', { configurable: true, get() { throw new DOMException('storage is blocked', 'SecurityError'); } }); });
+      await blocked.goto(`${site.url}?mode=capture&window=${shape}&scene=game&save=page`);
+      const under = await blocked.evaluate(async () => {
+        await window.showcase.ready;
+        const g = window.game;
+        await g.draw();
+        const at = g.screen();
+        const offers = g.controls().filter((c) => c.enabled && c.id.startsWith('menu.save.')).map((c) => c.id);
+        return { at, offers };
+      }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      if (shape === windows[0][0]) { const page = blocked; await still(page, `${shape}--save--cannot_save`); }
+      const rode = await blocked.evaluate(() => { const g = window.game; const took = g.pressControl('menu.title.ride'); g.advance(2); return { took, run: g.state() !== null }; }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      say(!under.fault && under.at.id === 'title' && under.at.moment === 'first_ride_cannot_save' && under.offers.includes('menu.save.retry') && under.offers.includes('menu.save.export_btn') && rode.took === true && rode.run === true && shutFaults.length === 0,
+        `save: ${shape}: storage refused: the Title carries the banner and its offers, Ride rides: ${JSON.stringify({ under, rode, faults: shutFaults }).slice(0, 400)}`);
+      await shut.close();
+    }
   }
   // The devices' wiring in the built page (APP 10): a key, a finger and a controller held across the change of
   // screen. The record of the run (window.game.replay()) says what reached the rules.
