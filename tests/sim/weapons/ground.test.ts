@@ -165,9 +165,29 @@ describe('the Flail\'s ball turns clockwise as the player sees it (BALANCE-weapo
 });
 
 describe('the Saint\'s Ray (BALANCE-weapons.md l.139, "turns one full circle clockwise")', () => {
-  it('is a weapon of the game outside this phase\'s pool: no file turns it yet, so its turn is not measured here', () => {
-    // When the Ray gets its file this fails: measure its beam here as the Flail's ball is measured above.
+  it('has its file now (C2), so its turn is measured here as the Flail\'s ball is above', () => {
     expect(factsOf('saints_ray')).toBeDefined();
-    expect(WEAPONS['saints_ray']).toBeUndefined();
+    expect(WEAPONS['saints_ray']).toBeDefined();
   });
+
+  for (const r of checkRows('saints_ray')) {
+    for (const facing of FACINGS) {
+      it(`${r.label}, facing ${way(facing)}: from the facing the beam comes first to the knight's right hand, then to his left`, () => {
+        const fx = weaponFixture('saints_ray', r.rank, r.form);
+        fx.state.rider.facing = facing;
+        const away = rowSetting('w_ray_length_L', r) / (1 + 1);
+        const right = onRight(fx, away, QUARTER);
+        const left = onLeft(fx, away, QUARTER);
+        run(fx, fx.ctx.ticks(settingNumber('w_ray_windup_s') + rowSetting('w_ray_sweep_s', r)));
+        if (rowSetting('w_ray_beams', r) === 1) {
+          expect(firstTick(fx.hits, right)!).toBeLessThan(firstTick(fx.hits, left)!);
+        } else {
+          // Two beams opposite each other: the one on the facing comes to the right hand as the one behind
+          // comes to the left, in one tick.
+          expect(firstTick(fx.hits, right)).toBeDefined();
+          expect(firstTick(fx.hits, right)).toBe(firstTick(fx.hits, left));
+        }
+      });
+    }
+  }
 });

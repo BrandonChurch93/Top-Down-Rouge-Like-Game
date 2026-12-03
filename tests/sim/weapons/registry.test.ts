@@ -8,7 +8,7 @@ import { WEAPONS, weaponOf } from '../../../src/sim/weapons/registry';
  * The fusions of the data no file is written for yet (work/PHASE-2-MAP.md, 3.1, C3). This list ends empty:
  * a fusion is taken off it by the commit that writes its file.
  */
-const NOT_YET: string[] = ['cathedral_of_dawn', 'frostfire_maelstrom', 'stormward_snares', 'the_wild_hunt'];
+const NOT_YET: string[] = ['cathedral_of_dawn', 'stormward_snares', 'the_wild_hunt'];
 
 const throwsOn = (id: string): boolean => {
   try {

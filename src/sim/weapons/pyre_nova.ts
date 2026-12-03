@@ -13,6 +13,18 @@ import { radial } from './shapes';
 /** A ring: the tick its attack's clock starts for it, its place in the attack (0 the first), the bodies it has hit. */
 interface Ring extends JsonObject { at: Tick; no: number; hit: number[] }
 
+/**
+ * The growing ring on tick `into` of its `span` ticks, for a last radius already scaled and capped.
+ * "The ring grows from 0.5 L to its last radius between 0.25 and 0.85 s" (l.130): the two times are the
+ * row's own wind-up and hit span; the outer edge grows evenly from the start radius, reaching the last
+ * radius on the span's last tick (as the Bulwark's wave does); the band lies inside the outer edge.
+ */
+export function bandAt(last: number, into: number, span: number): { inner: number; outer: number } {
+  const start = Math.min(planWord('w_pyre_ring_from_L'), last);
+  const outer = start + ((last - start) * (into + 1)) / span;
+  return { inner: Math.max(0, outer - num('w_pyre_ring_band_L')), outer };
+}
+
 function tick(f: Fire): void {
   const cooldown = row(f, 'cooldown_s');
   const scale = animScale(periodS(f, cooldown), num('w_pyre_anim_s'));
@@ -29,18 +41,12 @@ function tick(f: Fire): void {
   // The last radius: Area scales it, held as every rider-centred radial (shapes.ts) and never past the
   // weapon's own cap (l.438, "whatever Area gives").
   const last = Math.min(radial(f, row(f, 'radius_L')), num('w_pyre_radius_cap_L'));
-  const band = num('w_pyre_ring_band_L');
   const damage = row(f, 'damage');
   const reach = row(f, 'push_L');
   for (const r of rings) {
     const into = f.now - (r.at + from);
     if (into < 0 || into >= span) continue;
-    // "The ring grows from 0.5 L to its last radius between 0.25 and 0.85 s" (l.130): the two times are the
-    // row's own wind-up and hit span; the outer edge grows evenly from the start radius, reaching the last
-    // radius on the span's last tick (as the Bulwark's wave does); the band lies inside the outer edge.
-    const start = Math.min(planWord('w_pyre_ring_from_L'), last);
-    const outer = start + ((last - start) * (into + 1)) / span;
-    const inner = Math.max(0, outer - band);
+    const { inner, outer } = bandAt(last, into, span);
     strikeProps(f, (b) => inRing(b, at.x, at.y, inner, outer));
     for (const e of foes(f.state)) {
       if (r.hit.includes(e.id) || !inRing(e, at.x, at.y, inner, outer)) continue;

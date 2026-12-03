@@ -7,6 +7,7 @@ import { cinderHatchets } from './cinder_hatchets';
 import { cometFlail } from './comet_flail';
 import { fireball } from './fireball';
 import type { WeaponDef } from './frame';
+import { frostfireMaelstrom } from './frostfire_maelstrom';
 import { frostHorn } from './frost_horn';
 import { greatsword } from './greatsword';
 import { ironBulwark } from './iron_bulwark';
@@ -37,6 +38,8 @@ const LIST: WeaponDef[] = [
   stormFalcons,
   // The two fusions whose parents are both in the pool (BALANCE-weapons.md l.1097, l.1134).
   unbrokenCharge, cometFlail,
+  // Phase 2 (work/PHASE-2-MAP.md, 3.1, C3): one line a fusion.
+  frostfireMaelstrom,
 ];
 
 export const WEAPONS: Record<DataId, WeaponDef> = Object.fromEntries(LIST.map((w) => [w.id, w]));
