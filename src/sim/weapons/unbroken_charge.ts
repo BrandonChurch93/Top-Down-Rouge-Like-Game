@@ -57,8 +57,10 @@ function tick(f: Fire): void {
     for (const e of inLane) {
       if (taken.length >= most) break;
       taken.push(e.id);
-      if (couched) hit(f, e, row(f, 'couch_damage'), { local: dist(e.pos, r.pos) > near ? row(f, 'far_share') : 1, smite: true });
-      else hit(f, e, row(f, 'jab_damage'));
+      // For a guard: a thrust from the knight's place, direct; couched it pierces all, a jab by the Lance's
+      // jab pierce.
+      if (couched) hit(f, e, row(f, 'couch_damage'), { local: dist(e.pos, r.pos) > near ? row(f, 'far_share') : 1, smite: true, from: r.pos, pierces: true });
+      else hit(f, e, row(f, 'jab_damage'), { from: r.pos, pierces: num('w_lance_jab_pierce') > 0 });
     }
     f.own['hitIds'] = taken as Json;
     if (taken.length > 0 && f.own['waved'] !== true) {
@@ -76,7 +78,8 @@ function tick(f: Fire): void {
     for (const e of foes(f.state)) {
       if (taken.includes(e.id) || !inCircle(e, r.pos.x, r.pos.y, radius)) continue;
       taken.push(e.id);
-      hit(f, e, row(f, 'wave_damage'));
+      // For a guard: the Bulwark's wave, a burst: an area hit from the knight's place.
+      hit(f, e, row(f, 'wave_damage'), { from: r.pos, area: true });
       push(f, e, r.pos, row(f, 'wave_push_L'));
     }
     f.own['waveIds'] = taken as Json;
