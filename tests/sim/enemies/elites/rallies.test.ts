@@ -10,7 +10,7 @@ import { eliteCards, eliteHas, eliteNumber, named } from '../../../../src/sim/en
 import { hostOf } from '../../../../src/sim/enemies/index';
 import { childClass } from '../../../../src/sim/enemies/splitter';
 import { hazardsOf, makeBed } from '../driver';
-import { gaitWord, half, healthWord, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
+import { gaitWord, half, idByName, makeEliteBed, NEVER, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
 const probe = makeBed();
@@ -202,12 +202,15 @@ describe('Pack Snarl, Alpha Dire Wolf (l.119): the three bodies of its brackets 
     for (const n of names.filter((x) => x !== child[0])) expect(rosterChild(n), n).toBeNull();
   });
 
-  /** A Bramble Pod's child as the module puts it down: the Pod's body, the id of the Pod it broke from, the class of a child. */
+  /**
+   * A Bramble Pod's child as the module puts it down: the Pod's body, the id of the Pod it broke from, the class
+   * of a child, and the host's word that it is a Small Child (../frame.ts, Host.small).
+   */
   const briarling = (bed: EliteBed, x: number, y: number): Enemy => {
     const o = bed.named(POD, x, y);
     o.parent = o.id + bed.state.enemies.length;
     o.hpClass = childClass(bed.state, bed.ctx);
-    return o;
+    return bed.small(o);
   };
 
   it('a child\'s class is not the Pod\'s own, and the bed lays a named body with its roster\'s class', () => {
@@ -245,7 +248,21 @@ describe('Pack Snarl, Alpha Dire Wolf (l.119): the three bodies of its brackets 
     expect(staysShut(bed, at)).toBe(true);
   });
 
-  it('a child of a body whose lines name no Briarling is none: a Briar Thrall of a child\'s class is linked as a Briar Thrall, a Thorn Archer of one is not', () => {
+  it('a Pod that came of another body and has a child\'s class is no Briarling unless the host calls it a Small Child (Host.small: the class is not read)', () => {
+    const { bed, at } = laid(SNARL, []);
+    const reach = card.rally!.reach;
+    const looks = bed.named(POD, half(reach), half(half(reach)));
+    looks.parent = looks.id + bed.state.enemies.length;
+    looks.hpClass = childClass(bed.state, bed.ctx);
+    expect(staysShut(bed, at)).toBe(true);
+    // The same body once the host says it is one: the Snarl opens and links it.
+    const said = laid(SNARL, []);
+    const child = briarling(said.bed, half(reach), half(half(reach)));
+    runOut(said.bed, start(said.bed, SNARL));
+    expect(said.bed.links.flatMap((l) => l.targets)).toEqual([child.id]);
+  });
+
+  it('a body that came of another and is no Small Child bears its own name: a Briar Thrall of a child\'s class is linked as a Briar Thrall, a Thorn Archer of one is not', () => {
     const { bed } = laid(SNARL, []);
     const reach = card.rally!.reach;
     const thrall = bed.named('Briar Thrall', half(reach), half(half(reach)));
@@ -258,6 +275,15 @@ describe('Pack Snarl, Alpha Dire Wolf (l.119): the three bodies of its brackets 
     expect(bed.links.flatMap((l) => l.targets)).toEqual([thrall.id]);
   });
 
+  it('a Small Child of a body whose lines name no child bears no name: a Briar Thrall the host calls one is not linked', () => {
+    const { bed, at } = laid(SNARL, []);
+    const reach = card.rally!.reach;
+    expect(rosterChild('Briar Thrall')).toBeNull();
+    const thrall = bed.small(bed.named('Briar Thrall', half(reach), half(half(reach))));
+    thrall.parent = thrall.id + bed.state.enemies.length;
+    expect(staysShut(bed, at)).toBe(true);
+  });
+
   it('a child bears the name the data gives its own body and no other child\'s: of the roster\'s other bodies that leave children, none\'s child is a Briarling', () => {
     // The Snarl links its own land, and the Weald holds one body that leaves a child: no play of the card
     // shows another land's child beside the Wolf, so the hand's own reading is asked here, body by body.
@@ -265,20 +291,18 @@ describe('Pack Snarl, Alpha Dire Wolf (l.119): the three bodies of its brackets 
     const names = card.rally!.who.names!;
     const others = views.rosterChildren.order.filter((b) => b !== POD);
     expect(others.length).toBeGreaterThan(0);
-    const small = childClass(bed.state, bed.ctx);
-    // Those whose own class is not a child's: a body of a child's class and a parent is read as a child.
-    const told = others.filter((b) => healthWord(idByName(b).land, b) !== small);
-    expect(told.length).toBeGreaterThan(0);
-    for (const b of told) {
+    for (const b of others) {
       const o = bed.named(b, half(card.rally!.reach), 0);
-      expect(named(o, names), `a whole ${b}`).toBe(false);
-      expect(named(o, [b]), `a whole ${b} by its own name`).toBe(true);
-      o.parent = o.id + bed.state.enemies.length;
-      o.hpClass = small;
+      expect(named(o, names, bed.host), `a whole ${b}`).toBe(false);
+      expect(named(o, [b], bed.host), `a whole ${b} by its own name`).toBe(true);
+      // The host's word alone makes it a child: its class and its parent are not read.
+      bed.small(o);
       const child = rosterChild(b)!.child;
-      expect(named(o, names), `the ${child} of a ${b} among the Snarl's names`).toBe(false);
-      expect(named(o, [child]), `the ${child} of a ${b} by its own name`).toBe(true);
-      expect(named(o, [b]), `the ${child} of a ${b} by its body's name`).toBe(false);
+      expect(named(o, names, bed.host), `the ${child} of a ${b} among the Snarl's names`).toBe(false);
+      expect(named(o, [child], bed.host), `the ${child} of a ${b} by its own name`).toBe(true);
+      expect(named(o, [b], bed.host), `the ${child} of a ${b} by its body's name`).toBe(false);
+      // A host that keeps no Small Child (a bed of one hand with no `small`): the body bears its own name.
+      expect(named(o, [b], {}), `a ${b} under a host with no small`).toBe(true);
     }
   });
 

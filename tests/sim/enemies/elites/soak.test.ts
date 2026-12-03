@@ -60,6 +60,12 @@ function ride(name: string, freeze: boolean): Ride {
       expect(whole(o.pos.x) && whole(o.pos.y) && whole(o.vel.x) && whole(o.vel.y), `${name}: a body's place at tick ${at}`).toBe(true);
     }
     for (const h of hazardsOf(bed, e) as Hazard[]) {
+      // The rest of a rule's site is the module's mark, laid at the hand's asking (../frame.ts, Host.rest):
+      // no mark of the hand, and it rests for a land's rule one of the cards lays.
+      if (h.own['rest'] === true) {
+        expect(cards.filter((c) => c.patch?.rule).map((c) => c.patch!.of), `${name}: a rest of ${h.attack}`).toContain(h.attack);
+        continue;
+      }
       laid.add(h.attack);
       if (!seen.has(h.id)) {
         seen.add(h.id);
