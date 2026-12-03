@@ -2,6 +2,103 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## BESTIARY: THE LISTS' PAGE PLAN PORTED, AND THE PAGE OF A BODY NOT MET (Dec 3, 2026, 9:31 AM MT)
+
+The lead's mails of 8:54, 8:56, 9:06 and 9:21 AM MT. Holds origin/main d2f4fe5b (T30 landed) and
+origin/agent/screens 0c33ad59, both merged, never rebased.
+
+### 1. The page plan (`src/ui/binders/codex_bestiary.ts`: `planTiles`, `gridOf`, `tileAt`)
+
+- WHAT: a land's page whose names do not hold their tiles takes fewer columns, as the lists' `page_plan` takes
+  them (research/round7/compose/list/screens/codex_bestiary.py; dk/tiles.py `tile_grid`; dk/box.py `across`,
+  `r05`). The lists composed each page for the names of the bodies their fixture had met; a view that has met
+  more brings names the page's tiles do not hold.
+- HOW: the grid is read from the file's own tiles (the row's width and gap, the tile's shape, the rim's reach,
+  the air between picture and name, the padlock's share). A tile of fewer columns is laid from those. The kit's
+  numbers are in no file of src/data, so height, inset and padlock are true to the half unit, not to the hair.
+- MEASURED (`tests/ui/binders/codex_bestiary_plan.test.ts`, 4 tests): 22 of 24 land files are grids of this
+  plan (the other 2 the lists' wide tiles); 28 pairs of composed files (one window, more columns against
+  fewer): the row to the hair on all 28, 17 on the lists' own boxes to the hair, 11 off by a half unit (9 the
+  iPad's padlock, 2 the sideways phone's inset); of 96 pages (a land file, a land of its kind, every body met)
+  45 take fewer columns, and on each every name fits, no tile is cut or lies on another, the pane ends under
+  its last tile as composed.
+- OWED on the land pages (names that do not fit with every body of the land met): 35 before, 10 now
+  (`tests/ui/binders/codex_owed.json` `codex_bestiary_lands_owed`), all on the upright phone at Larger Text
+  (t125: 2, t150: 8; 8 bodies), where the plan stands at its 2 columns and the lists lay THE WIDE TILE (the
+  name at the picture's right, one column). NOT BUILT: asked (QUESTION 1 below).
+- ONE PAIR LAID ANEW: `land_page_lord_entry_not_approved_computer_t150.json` stands in 2 columns (the lord's
+  name does not hold a tile of 3 at that size). Not approved, as all 30 of the pairs.
+- FOUND AND CURED in my binder: a body's pane whose words grew (`growOwnWords`, `growHead`) kept the file's
+  `content_h`, so a grown page did not scroll to its foot (MEASURED: entry_computer_t125 with another body,
+  the panel's foot 1205.5, `content_h` 1160.5). `show` now moves a pane's `content_h` with the foot of what it
+  holds. 7 of the 30 pair files, laid anew, change with it (each not approved).
+
+### 2. The page of a body not met: the lock's detail (THE BUILD'S OWN LAYOUT, NOT APPROVED)
+
+HIS RULING (the lead, 9:06 AM MT; game-plan/LEAD-RULINGS.md l.330, LR243 (1) "can still be selected" and (2);
+rulings/LR487.md l.79 point 30; GAME-PLAN-text.md l.607 `menu.codex.unmet_enemy`).
+
+- A PRESS on the tile of a body not met selects it (`press`; its control is the tile's own, named by the
+  body's id). No control of the tab is dead now.
+- ITS PAGE (`pageIn`, `veil`): the plain body's file (`entry`), whatever the body's kind. PICK (LR487 point
+  30, "a thing the plan keeps unknown"): the attacks of an elite, the phases of a lord and the rule a body
+  teaches are not told before the body is met, so `show` refuses a body not met on those three pages.
+- WHAT IT HOLDS: the body's picture darkened as the grid's dark tile (`darken`), the padlock at the tile's
+  foot, the well of the locked where the picture stands in a well, no painting behind it; no name, no lore, no
+  classes; the land, standing where the name stood; the slain line's key changed to `menu.codex.unmet_enemy`,
+  in its own room. The panel ends as far under the last word as composed. In the grid beside it the tile
+  stays the silhouette and takes the glow of the chosen (LR487 point 30, read with LR514).
+- PICK (SCREENS-menus.md l.524, the land jump row): where a page stands beside the grid, the chip of a land
+  with no body met opens the land's page with its first body's lock beside it (the chip was dead there). With
+  Save A all 8 chips now open a land's page (1 before).
+- PICK: the land's name stays on the lock's detail. The land chips already sort every silhouette under its
+  land, so it tells nothing new.
+- The lists' look of the unknown is typed once in the binder (`SILHOUETTE`: darken, icon, share, well; numbers
+  and names of the layout, none of the game), because a phone's page holds no grid to read it off. MEASURED
+  against all 11,178 dark tiles carried.
+- MEASURED (`tests/ui/binders/codex_bestiary_unmet.test.ts`, 5 tests): 171 bodies Save A has not met, of all
+  four kinds, each opens `entry`; the lock's detail laid 1,116 times on 42 files (computer 465, iPad 465,
+  sideways phone 93, upright phone 93): `show` throws on none; no element says or holds the body's name or
+  lore; the page says its land and the lock line alone, both judged to fit.
+- STILLS (`node tests/ui/stills/unmet3.mjs <control> ...`, out/work/stills/screens-3/unmet/, not committed), 8
+  looked at: `tile_unmet_enemy_la1_warhorn_herald` and `chip_blackwood_weald` in the four windows. SEEN: the
+  picture's tile is the plain plate and the padlock a ring (the register holds no `well.art.locked` and no
+  picture of a body is painted yet); on the upright phone the pane under the panel is empty.
+
+### 3. Fault 6, UNKNOWN: nothing tells the eye that the pane scrolls
+
+`src/ui/layouts/codex_bestiary/entry_computer.json`: the pane `entry` (`clip: "y"`, 781.5 high, `content_h`
+1027.5); `elite_entry_ipad.json`: 446 high, `content_h` 963. No element of either file is a mark of more
+below (no thumb, no track, no fade). UNKNOWN whether the plan wants one. The lead's pick: no new mark until
+Brandon has seen the page.
+
+### 4. The painter and the four things of the kit's painter (the lead, 9:21 AM MT)
+
+MEASURED by reading `src/ui/paint.ts` (303 lines) and `src/ui/kit-register.ts` on this head:
+
+- DONE: a part's picture by its register row (whole, nine slices, tiles, a frame's floor); a state the
+  register names a part for (`states`); the part in sight (`Item.clip`).
+- OWED (1): the parts drawn by code. The painter does not read `by_code` (the register here holds 3 rows:
+  bar.fill.cyan, bar.fill.red, button.tool.spent; no bar.fill.gold yet).
+- OWED (2): the 10 states the styles make (a glow or a filter, src/data/ui/styles.json `states`): none drawn.
+- OWED (3): icon.arrow and icon.plus as two strokes: the painter draws no icon; the mark an icon gets today
+  is compose.ts's stand-in (G's).
+- OWED (4): a part the register marks `turned`: not read (the register here marks none).
+
+### 5. Not mine, seen in the quick list
+
+`tests/ui/binders/upgrades.test.ts` 2 red on this head (3 in a run under load, the third its 5 s limit). My tree's upgrades files are origin/agent/screens'
+own (no difference); the red came with its CARRY 4 (11090bcb, 36 upgrades files carried as not approved).
+G2's test, G's carry.
+
+### 6. MEASURED on this head (9:27 to 9:30 AM MT, my machine; the trial in a fresh clone is the judge)
+
+- Quick list (tests/ui, tests/app, tests/packs, engine-math, no-clock): 112 files, 111 passed, 1 failed
+  (upgrades.test.ts, section 5); 1,337 tests: 1,333 passed, 2 failed, 2 skipped. The five Bestiary files of
+  mine: 56 tests passed.
+- tsc --noEmit clean. `npm run build` 0; dist 2,894 files, 71,040,685 bytes. hostcheck PASS.
+- Whole `npm test`: NOT RUN on this head.
+
 ## THE KIT'S MEASURE: WHAT THE CARRIED LAYOUTS NAME AND THE REGISTER LACKS (Dec 3, 2026, 9:00 AM MT)
 
 The lead's order of 8:56 AM MT, after fault 3's cause (a chosen tile drawn as the same dark plate as a locked

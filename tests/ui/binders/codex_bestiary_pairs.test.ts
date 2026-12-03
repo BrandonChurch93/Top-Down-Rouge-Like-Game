@@ -123,7 +123,7 @@ describe('the Bestiary\'s pages of the build\'s own: a land\'s page with a body\
     console.log(`bestiary pairs: ${shown} pages of a land and a body shown on the ${laid.length} laid files`);
   }, SHOW_MS);
 
-  it('with the pairs among the road\'s moments every body of a land opens beside its land\'s page, and every chip of a land with a body met opens it; without them, as before', () => {
+  it('with the pairs among the road\'s moments every body of a land opens beside its land\'s page, and every chip of a land opens it; without them, as before', () => {
     for (const land of lands) {
       for (const id of bodiesOf(land)) {
         const view: BestiaryView = { ...a, met: [id], land, opened: id };
@@ -142,11 +142,12 @@ describe('the Bestiary\'s pages of the build\'s own: a land\'s page with a body\
         // Where a page stands alone the pairs change nothing.
         expect(viewMoment(view, false, names), id).toBe(bestiaryMoment(id));
       }
-      // No body of the land met: the chip does nothing.
-      expect(press({ ...a, met: [] }, chip(land), true, names), land).toBeNull();
+      // No body of the land met: the land's page with its first body's lock beside it (codex_bestiary_unmet.test.ts).
+      expect(press({ ...a, met: [] }, chip(land), true, names), land).toEqual({ kind: 'stay', view: { ...a, met: [], land, opened: bodiesOf(land)[0] } });
     }
     const own = lands.filter((land) => press(a, chip(land), true, names) !== null);
-    expect(own).toEqual(lands.filter((land) => a.met.some((id) => landOf(id) === land)));
+    expect(own).toEqual(lands);
+    expect(lands.filter((land) => a.met.some((id) => landOf(id) === land)).length).toBeGreaterThan(0);
     console.log(`bestiary pairs: with Save A, beside the grid, the chips that open a land's page: ${own.join(', ')} of ${lands.length}`);
   });
 

@@ -6,7 +6,7 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { bestiaryClasses, bestiaryLore, catalogue, lordFightOfLand, planTable, rosters } from '../../data/index';
 import { hasWords, nameOf } from '../words';
-import { growHead, growOwnWords, needOf, ownNeeds, saidBy, wordWidth } from '../own-words';
+import { growHead, growOwnWords, needOf, ownNeeds, panesOf, saidBy, wordWidth } from '../own-words';
 import type { Picked } from '../own-words';
 import type { LayoutFile } from '../layouts';
 import { controlOf, entryOf, isDark, tabStep, wear } from './codex_armoury';
@@ -82,6 +82,15 @@ export function bestiaryMoment(opened: string | null): string | null {
 }
 
 /**
+ * The page of a body in a view. A body met: its own kind's (`bestiaryMoment`). A body not met (HIS RULING, the
+ * lead's mail of Dec 3, 2026, 9:06 AM MT; game-plan/LEAD-RULINGS.md l.330, LR243 (1) "can still be selected"
+ * and (2); rulings/LR487.md point 30): the plain body's page, laid as the lock's detail (`veil`): the attacks
+ * of an elite, the phases of a lord and the rule a body teaches are knowledge the plan keeps until it is met.
+ * A layout of the build's own, NOT APPROVED until Brandon has seen it.
+ */
+export const pageIn = (view: Pick<BestiaryView, 'met'>, id: string): string | null => (isBody(id) && !view.met.includes(id) ? PAGES.body : bestiaryMoment(id));
+
+/**
  * The pages of a land, in the grid's place (research/round7/compose/screens/codex_bestiary.py l.614, the lists'
  * own line: "a land chosen in the row shows that land's page in the grid's place: its painting, its name, its
  * rule, then its 22 bodies, each met body named under its picture"): the two the lists composed, one for a
@@ -120,11 +129,10 @@ export function pairs(): { landPage: string; bodyPage: string; moment: string }[
   return out;
 }
 /** The moment of a land's page with a body of that land beside it, where `moments` (the road's) hold it; null where no file does. */
-export function besideMoment(id: string, land: string, moments: readonly string[] = []): string | null {
-  if (landOf(id) !== land) return null;
-  if (fitsLand(id, land)) return landMoment(land);
-  const pair = pairMoment(landMoment(land), bestiaryMoment(id)!);
-  return moments.includes(pair) ? pair : null;
+export function besideMoment(id: string, land: string, moments: readonly string[] = [], page: string | null = bestiaryMoment(id)): string | null {
+  if (landOf(id) !== land || page === null) return null;
+  const pair = pairMoment(landMoment(land), page);
+  return pair === landMoment(land) || moments.includes(pair) ? pair : null;
 }
 /**
  * The moment of a view. With no land chosen, the body's page or the grid (`bestiaryMoment`). With a land
@@ -134,10 +142,10 @@ export function besideMoment(id: string, land: string, moments: readonly string[
  * the body's own moment, whose grid holds every land.
  */
 export function viewMoment(view: BestiaryView, beside = false, moments: readonly string[] = []): string | null {
-  const page = bestiaryMoment(view.opened ?? null);
+  const page = view.opened === undefined ? bestiaryMoment(null) : pageIn(view, view.opened);
   if (view.land === undefined) return page;
   if (!beside) return view.opened === undefined ? landMoment(view.land) : page;
-  return (view.opened === undefined ? null : besideMoment(view.opened, view.land, moments)) ?? page;
+  return (view.opened === undefined ? null : besideMoment(view.opened, view.land, moments, page)) ?? page;
 }
 
 /**
@@ -421,6 +429,7 @@ const GAP_STEPS = [0, 1, 2, 3];
 const nameIn = (tile: LayoutElement): LayoutElement | undefined => kids(tile).find((k) => k.name_id !== undefined);
 const pictureIn = (tile: LayoutElement): LayoutElement | undefined => kids(tile).find((k) => k.picture !== undefined);
 const PADLOCK_END = ' padlock';
+const PICTURE_END = ' picture';
 const lockIn = (tile: LayoutElement): LayoutElement | undefined => kids(tile).find((k) => k.name.endsWith(PADLOCK_END));
 /** A tile whose name stands under its picture (or that has no name): not the lists' wide tile, the name at the picture's right. */
 function nameUnder(tile: LayoutElement): boolean {
@@ -594,6 +603,67 @@ const HEAD_RULE = 'entry panel head rule';
 export const isHead = (el: LayoutElement): boolean => el.name === HEAD_WORD;
 const isHeadRule = (el: LayoutElement): boolean => el.name === HEAD_RULE;
 
+// ---------------------------------------------------------------------------------------------------------
+// THE LOCK'S DETAIL: the page of a body not met (`pageIn`). The build's own layout, NOT APPROVED.
+/** The lock line of a body not met (game-plan/GAME-PLAN-text.md l.607, in the room of the slain line, l.602). */
+const UNMET_LINE = 'menu.codex.unmet_enemy';
+/**
+ * The lists' own look of a thing the plan keeps unknown (research/round7/compose/dk/tiles.py l.127 SILHOUETTE,
+ * l.129 LOCK_SHARE, l.681 the icon, and the well of the locked): numbers and names of the layout, none of the game. A phone's page holds no grid to
+ * read them off; tests/ui/binders/codex_bestiary_unmet.test.ts holds them against every dark tile carried.
+ */
+export const SILHOUETTE = { darken: 0.9, icon: 'icon.padlock', share: 0.18, well: 'well.art.locked' } as const;
+/**
+ * Lay the page of a file composed for a plain body as the lock's detail of a body not met: the picture is the
+ * silhouette with the padlock, as the grid's tile of a body not met draws it (no painting behind it, the well of
+ * the locked where the picture stands in a well); the name, the two sentences and the class words are taken
+ * out; the land stands where the name stood, and the slain line says the lock line in its own room. The panel
+ * ends as far under the last word as composed (and the pane's content with it: `show`).
+ */
+function veil(elements: LayoutElement[], opened: string): void {
+  type Loose = LayoutElement & Record<string, unknown>;
+  const page = pageOf(elements);
+  const all = [...each(page)];
+  const parentOf = (el: LayoutElement): LayoutElement | undefined => all.find((p) => kids(p).includes(el));
+  const head = `${UNMET}${opened}`;
+  const land = landOf(opened)!;
+  // The picture: the body's silhouette and the padlock at the foot of the tile's room, in its middle.
+  for (const tile of all.filter((el) => el.name.startsWith(TILE) && kids(el).some((k) => k.picture !== undefined))) {
+    const inset = Math.min(...kids(tile).map((k) => k.box![X]!));
+    const [wide, high] = [tile.box![W]!, tile.box![H]!];
+    const side = toHalf(SILHOUETTE.share * Math.min(wide, high));
+    const pictures = kids(tile).filter((k) => k.picture !== undefined && ART.test(k.picture)) as Loose[];
+    for (const k of pictures) {
+      k.picture = (k.picture as string).replace(ART, `${opened}.webp`);
+      k.name = `${head}${PICTURE_END}${PICTURE_END}`;
+      k['darken'] = SILHOUETTE.darken;
+    }
+    tile.name = `${TILE}${head}${PICTURE_END}`;
+    if (tile.part !== undefined) tile.part = SILHOUETTE.well;
+    tile.children = [...pictures, { name: `${head}${PADLOCK_END}`, box: [upToHalf((wide - side) / HALVES), high - inset - side, side, side], icon: SILHOUETTE.icon, icon_h: side }];
+  }
+  const panel = named(page, 'entry panel');
+  const [where, slain, lore, classes] = [named(page, 'land'), named(page, 'slain'), named(page, 'lore'), named(page, 'classes')];
+  const word = kids(panel ?? { name: '' }).find(isHead);
+  if (panel === null || where === null || slain === null || word === undefined) throw new Error("The Bestiary's page of a plain body holds no panel, land, slain line or name to lay the lock's detail by.");
+  where.vars = { ...where.vars, land_caps: nameOf(land).toUpperCase() };
+  slain.text_key = UNMET_LINE;
+  delete slain.vars;
+  // The words that stay go up to where the name stood; what held the name, the sentences and the classes is taken out.
+  const host = parentOf(where);
+  const words = [where, slain, lore, classes].filter((el): el is LayoutElement => el !== null);
+  const foot = (els: LayoutElement[]): number => Math.max(...els.map((el) => el.box![Y]! + el.box![H]!));
+  const footWas = foot(words);
+  const shared = host === parentOf(panel);
+  const by = (shared ? 0 : host?.box![Y] ?? 0) + where.box![Y]! - (panel.box![Y]! + word.box![Y]!);
+  if (shared) for (const el of [where, slain]) el.box = [el.box![X]!, el.box![Y]! - by, el.box![W]!, el.box![H]!];
+  else if (host !== undefined) host.box = [host.box![X]!, host.box![Y]! - by, host.box![W]!, host.box![H]!];
+  const cut = footWas - foot([where, slain]);
+  if (shared) panel.box = [panel.box![X]!, panel.box![Y]!, panel.box![W]!, panel.box![H]! - cut];
+  const gone = new Set<LayoutElement>([word, ...kids(panel).filter(isHeadRule), ...words.filter((el) => el !== where && el !== slain)]);
+  for (const el of all) if (el.children !== undefined) el.children = el.children.filter((k) => !gone.has(k));
+}
+
 /** The Text size and the window a file was composed for: what the measure of a body's own words needs. */
 export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
 
@@ -606,13 +676,18 @@ export type Room = Pick<LayoutFile, 'shape' | 'text_scale'>;
 export function show(elements: LayoutElement[], view: BestiaryView, room?: Room): Picked[] {
   let picked: Picked[] = [];
   const composed = room === undefined ? undefined : ownNeeds(elements, room, isOwn);
+  // A pane of a body's page scrolls to the foot of what it holds: where that foot goes (words that grow or
+  // close, the lock's detail), the pane's content goes with it.
+  type Pane = LayoutElement & { content_h?: number };
+  const footIn = (pane: LayoutElement): number => Math.max(0, ...kids(pane).map((k) => (k.box === undefined ? 0 : k.box[Y]! + k.box[H]!)));
+  const feet = new Map(panesOf(pageOf(elements)).map((pane): [Pane, number] => [pane, footIn(pane)]));
   setText(named(elements, 'wallet'), count(view.wallet));
   const tiles = tilesOf(elements);
   const sample = entryIn(elements);
   const entry = view.opened ?? sample;
-  if (entry !== null && !view.met.includes(entry)) throw new Error(`The Bestiary's layouts hold no page of a body not met ("${entry}").`);
-  if (entry !== sample && (sample === null || bestiaryMoment(entry) !== bestiaryMoment(sample))) {
-    throw new Error(`The Bestiary's page of "${entry}" is the moment ${bestiaryMoment(entry)}, not this file's (the page of "${sample}").`);
+  const locked = entry !== null && !view.met.includes(entry);
+  if (entry !== null && (entry !== sample || locked) && (sample === null || pageIn(view, entry) !== bestiaryMoment(sample))) {
+    throw new Error(`The Bestiary's page of "${entry}"${locked ? ', a body not met,' : ''} is the moment ${pageIn(view, entry)}, not this file's (the page of "${sample}").`);
   }
   const was = landIn(elements);
   const land = was === null ? null : view.land ?? was;
@@ -650,17 +725,19 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
     tile.name = `${TILE}${head}`;
     wear(tile, head, worn);
   }
-  if (entry !== sample && look !== null) {
+  if ((entry !== sample || locked) && look !== null) {
     const to = tilesOf(elements).find((t) => t.id === entry)?.tile as Loose | undefined;
     if (to !== undefined) {
-      to.part = look.part;
-      if (look.effect !== undefined) to['effect'] = look.effect;
+      // A body not met keeps the silhouette's tile; the glow of the chosen is drawn on it as on any tile (LR487 point 30, read with LR514).
+      if (!locked) to.part = look.part;
+      if (look.effect !== undefined) to['effect'] = look.effect; else delete to['effect'];
       const name = nameIn(to);
       if (name !== undefined && look.style !== undefined) name.style = look.style;
     }
   }
-  const reopened = entry !== null && sample !== null && entry !== sample;
+  const reopened = !locked && entry !== null && sample !== null && entry !== sample;
   if (reopened) retarget(elements, sample, entry);
+  if (locked && sample !== null) veil(elements, entry);
   if (room !== undefined && (reopened || relanded)) {
     if (reopened) settlePhases(elements, room);
     growOwnWords(elements, room, isOwn, composed);
@@ -669,10 +746,11 @@ export function show(elements: LayoutElement[], view: BestiaryView, room?: Room)
   // A land's page whose head took or gave height: the pane's content ends as far under its last tile as composed.
   const pane = named(elements, 'bodies') as (LayoutElement & { content_h?: number }) | null;
   if (was !== null && pane !== null && typeof pane.content_h === 'number') pane.content_h += footOf(tilesOf(elements)) - footWas;
+  for (const [held, foot] of feet) if (typeof held.content_h === 'number') held.content_h += footIn(held) - foot;
   const tally = named(elements, 'count');
   if (tally !== null) tally.vars = { ...tally.vars, met: count(view.met.length), met_total: count(bodyIds().length) };
   const slain = named(elements, 'slain');
-  if (slain !== null && entry !== null) slain.vars = { ...slain.vars, count: view.slain[entry] === undefined ? NO_VALUE : count(view.slain[entry]) };
+  if (slain !== null && entry !== null && !locked) slain.vars = { ...slain.vars, count: view.slain[entry] === undefined ? NO_VALUE : count(view.slain[entry]) };
   return picked;
 }
 
@@ -725,7 +803,7 @@ export const bind: Binder = (elements, ctx) => {
   const entry = entryIn(elements);
   const given = viewIn<BestiaryView>(ctx);
   const opened = given?.opened ?? entry;
-  if (given !== undefined && (opened === null || (given.met.includes(opened) && entry !== null && bestiaryMoment(opened) === bestiaryMoment(entry)))) { show(elements, given, ctx.file); return; }
+  if (given !== undefined && (opened === null || (entry !== null && (given.met.includes(opened) || given.opened !== undefined) && pageIn(given, opened) === bestiaryMoment(entry)))) { show(elements, given, ctx.file); return; }
   const view = shownView();
   if (entry === null || view.met.includes(entry)) show(elements, view, ctx.file);
 };
@@ -747,8 +825,9 @@ export function closed(view: BestiaryView): BestiaryView {
 }
 /**
  * A press on the Bestiary (src/ui/road.ts). A tab; a chip of the land jump row (SCREENS-menus.md l.524: all
- * lands, or one land by its code); the tile of a body met (its page, on the moment `bestiaryMoment` names).
- * Null for a body not met (SCREENS-menus.md l.246, "A lock stays a silhouette until its entry is earned").
+ * lands, or one land by its code); the tile of a body (its page, on the moment `pageIn` names: a body not met
+ * is selected too and its page is the lock's detail, LR243 (1) and (2); it stays a silhouette, SCREENS-menus.md
+ * l.246, "A lock stays a silhouette until its entry is earned").
  * The road's Back comes here first (G's mail of Dec 3, 2:23 AM): where a body's page stands alone (`pagedIn`)
  * Back closes the page and the grid is laid again (SCREENS-menus.md l.586, "Back from a detail restores the same
  * tab and scroll"); with no page open, or where the page stands beside the grid (`beside`), it is null and the
@@ -765,13 +844,15 @@ export function press(view: BestiaryView, control: string, beside = false, momen
   const land = rosters.find((l) => controlOf(`${CHIP}${nameOf(l.code)}`) === control);
   if (land !== undefined) {
     if (!beside) return { kind: 'stay', view: { ...view, land: land.code } };
-    const held = (id: string): boolean => besideMoment(id, land.code, moments) !== null;
-    const opened = view.opened !== undefined && held(view.opened) ? view.opened : bodiesOf(land.code).find((id) => view.met.includes(id) && held(id));
+    const held = (id: string): boolean => besideMoment(id, land.code, moments, pageIn(view, id)) !== null;
+    // The land's page opens with a body beside it: the one open if it is the land's, else the land's first met, else its first.
+    const opened = view.opened !== undefined && held(view.opened) ? view.opened : bodiesOf(land.code).find((id) => view.met.includes(id) && held(id)) ?? bodiesOf(land.code).find(held);
     return opened === undefined ? null : { kind: 'stay', view: { ...view, land: land.code, opened } };
   }
-  const body = bodyIds().find((id) => controlOf(`${TILE}${nameOf(id)}`) === control);
-  if (body === undefined || !view.met.includes(body)) return null;
-  if (beside && view.land !== undefined && besideMoment(body, view.land, moments) === null) {
+  // A tile is named by its body's name where the body is met, and by its id where it is not (`dress`, `show`).
+  const body = bodyIds().find((id) => controlOf(`${TILE}${view.met.includes(id) ? nameOf(id) : `${UNMET}${id}`}`) === control);
+  if (body === undefined) return null;
+  if (beside && view.land !== undefined && besideMoment(body, view.land, moments, pageIn(view, body)) === null) {
     const { land: _land, ...rest } = view;
     return { kind: 'stay', view: { ...rest, opened: body } };
   }

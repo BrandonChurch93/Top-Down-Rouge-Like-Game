@@ -236,13 +236,16 @@ describe('the Bestiary\'s reducer and its moment, with a land chosen', () => {
     }
   });
 
-  it('where a page stands beside the grid: a chip opens the land\'s page with a body of the kind composed beside it, or does nothing where none is met', () => {
+  it('where a page stands beside the grid: a chip opens the land\'s page with a body of the kind composed beside it, or does nothing where no file holds a page beside the land\'s', () => {
     for (const land of lands) {
       const fitting = bodiesOf(land).filter((id) => fitsLand(id, land));
       expect(fitting.length, land).toBeGreaterThan(0);
       const other = bodiesOf(land).find((id) => !fitsLand(id, land))!;
-      // None of the kind met: the chip does nothing.
-      expect(press({ ...a, met: [other] }, chip(land), true), land).toBeNull();
+      // None of the kind met: the land's first body not met, whose page is the plain one (the lock's detail),
+      // where the lists composed that page beside the land's; nothing where no file holds the two.
+      const none: BestiaryView = { ...a, met: [other] };
+      const first = bodiesOf(land).find((id) => id !== other)!;
+      expect(press(none, chip(land), true), land).toEqual(BESIDE[landMoment(land)] === PAGES.body ? { kind: 'stay', view: { ...none, land, opened: first } } : null);
       // One met: the land's page, that body opened beside it.
       const met = [other, fitting[fitting.length - 1]!];
       const chosen = press({ ...a, met }, chip(land), true)!;
