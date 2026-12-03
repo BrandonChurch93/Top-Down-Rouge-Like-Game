@@ -2,6 +2,93 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES rev 7 (Dec 3, 2026, 3:46 AM MT), branch agent/elites
+
+On top of rev 6 (below). Holds main fa0ae7a1 and agent/enemies 5e8c2e2, as rev 6. The two questions of rev
+6, each answered by the lead at 3:32 AM MT and by the enemies' owner at 3:36 AM MT ("your pick, in your
+hand"; the module's pursuit stays as it is).
+
+### MANAGER (a rule the plan does not write, behind one switch)
+
+`switches.backOffToLeastRange` in src/sim/enemies/elites/play.ts, ON by my pick. Off, nothing else moves:
+an elite of no band is the module's between his cards, as in rev 6.
+
+- The fact, MEASURED in the real module (the enemies' driver, a rider who stands, the elite set down at 1 L,
+  20 s, a throwaway test not kept): the module's pursuit brings a named elite to 0.00 L of the rider. The
+  plan gives eleven of the sixteen no band and no approach distance (their "Class words": l.35, l.101,
+  l.167, l.199, l.233, l.299, l.365, l.397, l.432, l.500, l.533). The first card of nine of them asks the
+  rider no nearer than a least range, and their second card waits for the first, so with the switch OFF
+  these nine lay NO card in the 20 s:
+  - Alpha Dire Wolf: Triple Briar Lunge, "1.10 to 3.00 L" (l.108).
+  - Bile-Belly Troll: Acid Stampede, "1.20 to 3.40 L" (l.174).
+  - Coven Mire-Witch: Mire Grasp, "1.60 to 5.00 L" (l.217); her Drowned Toll finds no site that near.
+  - Obsidian Scarab-Guard: Obsidian Lance-Charge, "1.30 to 3.60 L" (l.240); Horn-Toss Fissure, "1.00 to
+    2.50 L ... while Lance-Charge is on cooldown" (l.251).
+  - Dread Champion: Twin-Blade Rush, "1.20 to 3.50 L" (l.372).
+  - Brimstone Warlock: Tri-Orb Barrage, "2.20 to 5.20 L" (l.415); his Cinder Muster finds no site that near.
+  - Huntsman of the Glade: Glamour Spear-Vault, "1.50 to 4.20 L" (l.439).
+  - Judicator of the Gate: Cardinal Bastion March, "1.20 to 3.40 L" (l.507).
+  - Chime Caller: Resonant Chime-Staff, "2.20 to 4.80 L" (l.540).
+  The other two: the Ironclad Captain names no least range (Heavy Cleave 4 marks, on or off); the Frost Giant
+  Jarl's Frost-Wake Drag asks "0.90 to 2.40 L" (l.317) and his Glacial Cleave no least range (off: Glacial
+  Cleave 15 marks and no Drag; on: Glacial Cleave 15, Frost-Wake Drag 3).
+- The rule (the pick): when no card of his is under way and none starts, and the rider is nearer than the
+  least range of the first of his cards, in the plan's order, that is ready (its cooldown over, nothing of
+  it in play) and names one, the elite steps directly away from the rider at his own gait (the roster's:
+  Run, Walk or Slow) until he is at that range; there the card starts by its own "When". On the edge he
+  stands; a stride past it and beyond, and whenever no such card is ready, he is the module's (pursuit, body
+  contact). The first card and not the nearest: the hand tries the cards in the plan's order and the
+  Horn-Toss waits for the Lance-Charge's cooldown (with the nearest, MEASURED: the Scarab-Guard backed off
+  to 1.00 L and laid nothing).
+- MEASURED with the switch ON, the same throwaway, marks laid in 20 s and where he ends: Alpha Dire Wolf:
+  Triple Briar Lunge 7, 0.72 L. Bile-Belly Troll: Acid Stampede 3, Belly Belch 3, 0.00 L. Coven Mire-Witch:
+  Drowned Toll 8, Mire Grasp 4, 0.56 L. Obsidian Scarab-Guard: Lance-Charge 3, Horn-Toss Fissure 3, 0.00 L.
+  Dread Champion: Twin-Blade Rush 3, X-Cleave Finish 8, 1.23 L. Brimstone Warlock: Cinder Muster 6, Tri-Orb
+  Barrage 6, 2.21 L. Huntsman of the Glade: Glamour Spear-Vault 3, Chain-Snare Orbit 3, 1.23 L. Judicator
+  of the Gate: Cardinal Bastion March 3, Judgement Halberd-Cross 12, 0.00 L. Chime Caller: Resonant
+  Chime-Staff 3, 0.00 L. The five of the bands are the same on and off.
+- What it costs, STATED: a rider who rides into such an elite sees him step back before his first card; his
+  body contact (Hit) is his while every card that names a least range is on its cooldown.
+- UNKNOWN: how it reads at a play review; whether the manager would rather give each of the nine a band.
+
+### What changed (each with its test)
+
+- A READING, the lead's ruling, gone to the manager: the Blizzard Caller's retreat begins "inside 2.00 L"
+  (l.331) and ends at her band's near edge, 3.00 L (l.331 "Holds `RitualBand` 3.00 to 5.00 L"), because her
+  Crystal Hail Fan asks "2.20 to 5.00 L" (l.338). Between the two she stands unless she is on her way back
+  (`bag.back`). Both lines are in the comment at `keepBand`. MEASURED in the real module, set down at 1 L,
+  20 s: rev 6 Drift Summon 6 and no Fan, ends at 2.02 L; now Drift Summon 6, Crystal Hail Fan 15, ends at
+  3.01 L.
+- The switch and its rule (`keepClear`), above.
+- On the edge he stands: where the module's pursuit takes a body (the Houndmaster in his band with a move
+  ready; an elite of no band past his card's least range) it does so from a stride past the edge on, so a
+  move that is ready and held (the WarningBudget full) does not step him in and out tick by tick.
+- `eliteGait` reads the roster's `speed` or `gait` class ("Run gait").
+- bands.test.ts: 59 tests (was 23): the Blizzard Caller's two edges and the Fan's range from the near one;
+  the Houndmaster on his band's edge; the switch: ON for each of the ten elites of no band that name a least
+  range, in my bed (steps away at the roster's gait to it, stands on it, 'free' a stride past it and with
+  every card on cooldown) and in the REAL module (set down inside it, a card is laid); OFF for each of the
+  ten (the hand says 'free' and moves nothing) and for the five of the bands (the band stands all the same).
+
+### PICKS (23 in all: cards.ts 10, play.ts 13; the new one is `keepClear`'s, the rule behind the switch)
+
+### MEASURED
+
+- At 89a1d29, in the foreground in this clone, 3:36 to 3:43 AM MT: `npm test` exit 0 (plan-values --check,
+  tsc, vitest): 265 files passed, 0 failed, 1 skipped; 3444 tests passed, 0 failed, 42 skipped; `npm run
+  build` exit 0, dist 702 files. tests/sim/enemies: 42 files, 443 tests passed. My folder: 20 files, 138
+  tests (16 elites' files 35, the machine 18, module 22, reads 4, bands 59). No worker was ended in this run.
+- Rules turned off, bands.test.ts run, the file restored: the retreat ending where it begins, 2 fail (the
+  Blizzard Caller's); the stand on the edge off, 10 fail; the nearest card in place of the first, 1 fails
+  (the Scarab-Guard in the real module). The switch has a test for each side.
+- src/data/MANIFEST.json: not moved by me.
+
+### NOT DONE
+
+- The Sun-Priestess's 2.50 L tether and DV16's views in place of the by-name reads: after DV16 lands, as
+  ELITES 2 (the lead's word).
+- Unchanged: the Level 6 trims; the CONTRACT 3 things; a shot clipped at a boundary wall; EscapeGap.
+
 ## ELITES rev 6 (Dec 3, 2026, 3:32 AM MT), branch agent/elites
 
 On top of rev 5 (below). Holds main fa0ae7a1 (T22 LANDED, with addendum 009) and agent/enemies 5e8c2e2. No
