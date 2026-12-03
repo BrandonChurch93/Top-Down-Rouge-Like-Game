@@ -1,0 +1,219 @@
+// S6 of work/PHASE-1-MAP.md, 3.8: what the death of each boss does.
+// The middle boss: the payout (boss_payout_levels), the pile (boss_gold_pile), its chest through enemies.kill,
+// the helpers faded, director.resume, the wave clock released.
+// The last boss: clock.held is 'cleared' at the hit (the last kill wins before pending enemy damage); no hand
+// opens; no chest drops, and a ground chest is left as it lies, to pay its base gold only (exact-rules F1, J7).
+// Every expected number is read from the settings.
+import { describe, expect, it } from 'vitest';
+import { hashState, takeId } from '../../../src/sim/contract/index';
+import { boss } from '../../../src/sim/boss/index';
+import { TEST_WEAPON, bossBody, bossFixture, enter, events, hit, hookMeasure, own, rideRound, tick, ticks, untilPhase, warn } from './helpers';
+import type { BossFixture } from './helpers';
+
+/** The middle boss in its fight, with the rider in the Hook's range. */
+function middle(): BossFixture {
+  const f = bossFixture();
+  enter(f, 0);
+  rideRound(f, hookMeasure('When', 'L') / 2, Math.PI);
+  return f;
+}
+
+describe('damage to the boss', () => {
+  it('a hit takes its amount off the health and is told back; the hit that empties it kills', () => {
+    const f = middle();
+    const b = bossBody(f);
+    const part = b.maxHp / 4;
+    expect(hit(f, part)).toEqual({ dealt: part, killed: false });
+    expect(b.hp).toBe(b.maxHp - part);
+    // A hit larger than what is left deals what is left.
+    expect(hit(f, b.maxHp)).toEqual({ dealt: b.maxHp - part, killed: true });
+    expect(b.hp).toBe(0);
+  });
+
+  it('a hit on a boss that is dead, or of no amount, does nothing', () => {
+    const f = middle();
+    const b = bossBody(f);
+    expect(hit(f, 0)).toEqual({ dealt: 0, killed: false });
+    hit(f, b.maxHp);
+    const calls = structuredClone(f.calls);
+    expect(boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount: b.maxHp, weapon: TEST_WEAPON, crit: false })).toEqual({ dealt: 0, killed: false });
+    expect(f.calls).toEqual(calls);
+  });
+
+  it('counts one kill effect for every boss_kill_proc_every_share of its health taken', () => {
+    const f = middle();
+    const b = bossBody(f);
+    const share = f.data.number('boss_kill_proc_every_share');
+    expect(own(f).killProcs).toBe(0);
+    hit(f, b.maxHp * share * (2 + 1 / 2));
+    expect(own(f).killProcs).toBe(2);
+    hit(f, b.maxHp * share);
+    expect(own(f).killProcs).toBe(3);
+  });
+});
+
+describe('the death of the middle boss', () => {
+  it('pays boss_payout_levels of the level-ups the rider needs, once, through cards.gainXp', () => {
+    const f = middle();
+    hit(f, bossBody(f).maxHp);
+    expect(f.calls.xp).toEqual([{ amount: f.data.number('boss_payout_levels') * f.xpNeed, source: 'boss' }]);
+  });
+
+  it('leaves the pile where it fell: one coin of boss_gold_pile, raw, on its own gold line', () => {
+    const f = middle();
+    const b = bossBody(f);
+    const where = { ...b.pos };
+    hit(f, b.maxHp);
+    expect(f.calls.placed).toEqual([{ kind: 'coin', pos: where, gold: f.data.number('boss_gold_pile'), line: 'boss_gold_pile' }]);
+    // Nothing is credited at once: the field credits the coin when the rider takes it.
+    expect(f.calls.gold).toEqual([]);
+  });
+
+  it('is a kill through enemies.kill (which counts it and drops its chest), with the weapon of the hit', () => {
+    const f = middle();
+    const b = bossBody(f);
+    hit(f, b.maxHp);
+    expect(f.calls.killed).toEqual([{ id: b.id, weapon: TEST_WEAPON }]);
+    expect(b.gone).toBe(true);
+  });
+
+  it('its helpers fade with it: taken off by faded, with no kill', () => {
+    const f = middle();
+    untilPhase(f, 'strike', 'warcry');
+    const helpers = f.state.enemies.filter((e) => e.form === 'helper').map((e) => e.id);
+    expect(helpers.length).toBe(f.data.number('boss_helper_cap'));
+    const b = bossBody(f);
+    hit(f, b.maxHp);
+    expect(f.calls.removed.filter((r) => r.how === 'faded').map((r) => r.id)).toEqual(helpers);
+    expect(f.calls.killed).toEqual([{ id: b.id, weapon: TEST_WEAPON }]);
+  });
+
+  it('the waves go on: director.resume once, the clock released, the fight closed and noted as done', () => {
+    const f = middle();
+    untilPhase(f, 'tell', 'hook');
+    expect(f.state.clock.held).toBe('fight');
+    hit(f, bossBody(f).maxHp);
+    expect(f.calls.resumes).toBe(1);
+    expect(f.state.clock.held).toBe('none');
+    expect(f.state.boss).toBeNull();
+    expect(f.state.fightsDone).toEqual([0]);
+    expect(f.state.stats.bossKillTicks).toEqual([f.state.clock.tick]);
+    const row = f.data.level(f.state.meta.start.level).fights[0]!;
+    expect(events(f, 'bossKilled')).toEqual([{ type: 'bossKilled', fight: 0, card: row.card, last: false, tick: f.state.clock.tick }]);
+    expect(f.ctx.asks).toEqual(['bossWarning', 'bossDeath']);
+    // Its mark on the ground is spent with it.
+    expect(f.state.hazards.every((h) => h.phase === 'spent')).toBe(true);
+    // The module rests until the next warning.
+    const hash = hashState(f.state);
+    boss.move(f.state, f.ctx);
+    expect(hashState(f.state)).toBe(hash);
+  });
+
+  it('the last boss can be warned of after it: the second fight starts clean', () => {
+    const f = middle();
+    hit(f, bossBody(f).maxHp);
+    tick(f);
+    warn(f, 1);
+    expect(f.state.boss!.fight).toBe(1);
+    expect(f.state.boss!.last).toBe(true);
+    expect(f.state.boss!.stage).toBe('warning');
+    expect(f.state.clock.held).toBe('warning');
+  });
+});
+
+describe('the death of the last boss', () => {
+  function last(): BossFixture {
+    const f = bossFixture();
+    enter(f, 1);
+    return f;
+  }
+
+  it('the kill marks Clear at the hit: clock.held is cleared, and every mark and strike of the boss is spent before enemy damage', () => {
+    const f = last();
+    // The Smash is coming down on the rider: its ring is live on this tick.
+    untilPhase(f, 'strike', 'smash');
+    expect(f.state.hazards.some((h) => h.owner === 'boss' && h.phase === 'live')).toBe(true);
+    expect(f.state.clock.held).toBe('fight');
+    const result = hit(f, bossBody(f).maxHp);
+    expect(result.killed).toBe(true);
+    expect(f.state.clock.held).toBe('cleared');
+    expect(f.state.hazards.every((h) => h.phase === 'spent')).toBe(true);
+    expect(f.state.boss!.stage).toBe('dead');
+    expect(f.state.boss!.open).toBe(false);
+    expect(f.state.fightsDone).toEqual([1]);
+    expect(f.state.stats.bossKillTicks).toEqual([f.state.clock.tick]);
+    const row = f.data.level(f.state.meta.start.level).fights[1]!;
+    expect(events(f, 'bossKilled')).toEqual([{ type: 'bossKilled', fight: 1, card: row.card, last: true, tick: f.state.clock.tick }]);
+    expect(f.ctx.asks).toEqual(['bossWarning', 'bossDeath']);
+  });
+
+  it('no hand opens and nothing stops the world: the payment is last_boss_payout_levels through cards.gainXp alone', () => {
+    const f = last();
+    hit(f, bossBody(f).maxHp);
+    expect(f.calls.xp).toEqual([{ amount: f.data.number('last_boss_payout_levels') * f.xpNeed, source: 'boss' }]);
+    expect(f.calls.handsOpened).toBe(0);
+    expect(f.state.run.overlay).toBeNull();
+    expect(f.calls.resumes).toBe(0);
+  });
+
+  it('drops no chest, and a chest on the ground is left as it lies, to pay its base gold only', () => {
+    const f = last();
+    // A chest an elite left, never touched. Its base gold is the chests module's to fix: any amount here.
+    const chest = { id: takeId(f.state, 'chest'), pos: { x: 1, y: 1 }, source: 'elite' as const, baseGold: f.data.number('boss_gold_pile'), opened: false, touched: false };
+    f.state.field.chests.push(chest);
+    const before = structuredClone(chest);
+    const b = bossBody(f);
+    const kills = f.state.stats.kills;
+    hit(f, b.maxHp);
+    expect(f.calls.chestsDropped).toBe(0);
+    // The last boss is not handed to enemies.kill, which drops a boss's chest; the kill is still counted, once.
+    expect(f.calls.killed).toEqual([]);
+    expect(f.state.stats.kills).toBe(kills + 1);
+    expect(b.gone).toBe(true);
+    expect(events(f, 'enemyKilled').length).toBe(1);
+    expect(f.state.field.chests).toEqual([before]);
+    expect(f.state.field.touchedChests).toEqual([]);
+    expect(events(f, 'chestDropped')).toEqual([]);
+    // The pile lies on the ground for the settlement of Clear.
+    expect(f.calls.placed).toEqual([{ kind: 'coin', pos: { ...b.pos }, gold: f.data.number('boss_gold_pile'), line: 'boss_gold_pile' }]);
+  });
+
+  it('after it nothing of the boss moves or hurts again, and a later hit does nothing', () => {
+    const f = last();
+    untilPhase(f, 'tell', 'quake');
+    const b = bossBody(f);
+    hit(f, b.maxHp);
+    const hash = hashState(f.state);
+    const calls = structuredClone(f.calls);
+    boss.move(f.state, f.ctx);
+    expect(boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount: b.maxHp, weapon: TEST_WEAPON, crit: false })).toEqual({ dealt: 0, killed: false });
+    expect(hashState(f.state)).toBe(hash);
+    expect(f.calls).toEqual(calls);
+    expect(f.state.clock.held).toBe('cleared');
+  });
+
+  it('an open last boss dies to a hit that the opening bonus makes large enough', () => {
+    const f = last();
+    untilPhase(f, 'opening');
+    const b = bossBody(f);
+    const bonus = f.data.number('open_bonus_boss');
+    // Just under its health as a plain hit; with the bonus it is more than enough.
+    expect(hit(f, b.hp / (1 + bonus / 2)).killed).toBe(true);
+    expect(f.state.clock.held).toBe('cleared');
+  });
+});
+
+describe('the same fight twice', () => {
+  it('two runs driven the same way end in the same state', () => {
+    const run = () => {
+      const f = bossFixture();
+      enter(f, 1);
+      untilPhase(f, 'recovery', 'smash');
+      hit(f, bossBody(f).maxHp / 3);
+      untilPhase(f, 'strike', 'quake');
+      ticks(f, 3);
+      return hashState(f.state);
+    };
+    expect(run()).toBe(run());
+  });
+});
