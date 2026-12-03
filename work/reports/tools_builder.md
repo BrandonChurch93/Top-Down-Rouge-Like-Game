@@ -1,5 +1,210 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## GATE BATCH 1, MARKS 2 and MARKS KIT (Dec 3, 2026, 4:16 AM MT), holds origin/main 1f6cef35
+
+Three orders in one section: the whole gate on main d8ad8b5b (the lead's mail of 2:53 AM MT), the mapper's row
+O150 (the lead's order of 2:35 AM MT), and R13, MARKS KIT (the lead's mail of 3:10 AM MT). The revs: 0f3bb4e9
+(O150), 8dfcab07 (merge of d8ad8b5b), f58192b0 (the gate's line MARKS; the gate was run on this tree),
+06a2c778 (MARKS KIT), ef21dbe6 (merge of fa0ae7a1, T22), f8052bb2 (M15's false alarm in a test of mine),
+dd00a0be (merge of 1f6cef35, T23).
+
+### GATE BATCH 1: `npm run gate -- --phase 2` on f58192b0 = d8ad8b5b and the tools' own files
+
+MEASURED, this clone (sparse, Node v20.20.2), Dec 3, 2026, 2:57 to 3:41 AM MT, working tree clean; before it,
+`npm run build` and `node tools/walk.mjs` (exit 0: 228 stills of the 20 composed screens in 4 windows, 0
+failed), so that WALK reads a record of this build. `git diff --stat origin/main f58192b0` names 11 files, all
+tools': tests/tools/gate2.test.ts, tests/tools/marks.test.ts, tools/GATE-2.md, tools/gate.mjs,
+tools/lib/c2pa-proof.mjs, tools/lib/c2pa.mjs, tools/lib/gate2.mjs, tools/marks.mjs, tools/store-seams.tsv,
+work/gate/m7-check_text_real_output.txt, work/reports/tools_builder.md. Nothing was written under research/.
+
+The last line: FAIL, 25 red of 36 lines. Fail 5: M2, M4, M5, M12.6, M15. Not built 20: M6, M7, M8, M9, M10,
+M12.4, M12.5, M12.7, M12.8, M12.10, M12.11, M12.13, M12.14, M12.16, M12.17, M13, LEVELS, PLAY, LANDS, JUDGED.
+Not green: none. Pass 10: M1, M3, M11, M12.1, M12.2, M12.3, M12.9, M12.12, WALK, MARKS. Not due: M12.15.
+
+M1 (PASS): npm run build exit 0; npm test exit 0, 223 files, 3,066 passed, 0 failed, 33 skipped (3,099); the
+approved pictures: all 172 hashes equal the manifest.
+
+The five that FAIL, each with its owner:
+
+- M2, the parts' keeper (PARTS 3 c2435791 on main, `npm run parts`): `npm run parts -- --check` exits 0, and
+  parts/PARTS.json holds 2,334 parts beside the data's 2,310. 4 faults: 67 ids stand twice; the register's
+  count is not the data's; the counts differ in 1 kind, music_line (24 in the register, 0 in the data); 24
+  removed from the register by the data's reading (music_line:S001 to S024), where nothing is removed from it
+  (kit/05-ARCHITECTURE.md l.106). Every other kind is equal, kind by kind (26 kinds). STATED: DV15 moved the
+  data set to eaac330b after the register was laid; whether music_line left the data's view or the gate's
+  reading of the data misses it is the parts' keeper's and the data views' to say. The states: stand-in 2,334.
+- M4, the riders (H), by RIDE T22: the 3 committed replays are refused (ReplayDataSetError): they were made on
+  the data set c6ca5081 and main's is eaac330b since DV15. `npm run replay` exit 1, `node tools/determinism.mjs
+  --replays-only` exit 1; no replay was played, so no end hash is said. The same end at 30, 60, 120 pictures a
+  second holds in the sim's own test.
+- M5, the riders (H), by RIDE T22: the ride itself is whole on this tree (60 rides of LA1.1, 60 reached an end
+  with no error: 48 clear, 12 death; 60 of 60 replays of the run play again exactly); `npm run bots -- --check`
+  exits 1 on one thing: the committed table bots/out/LA1.1.md was made on the data set c6ca5081 and the run's
+  is eaac330b (line 3 of the table). 7 rows read not met (no failed check; each is logged with its lever).
+- M12.6, the riders (H): its proof is the line M4.
+- M15, tools (mine), mended in f8052bb2: the search for keys found 1, tests/tools/picture-helpers.test.ts
+  l.315, a made-up source's name held in a variable named `secret` (no key: the words `dusk-knight-builder-
+  take`). The variable has another name now; the search is not loosened. The rest of M15: the largest tracked
+  file is 5.371 MiB against 50; 2,139 of 55,667 tracked files were sized (the others are not checked out in
+  this sparse clone and the host could not list a commit that was not pushed: NOT MEASURED here).
+
+The twenty NOT BUILT, by owner (the gate's line says what each waits for):
+
+- The screens (G1): M7 (no test titled `M7:`), M8 (no test titled `M8:`). The screens in the app (G): M12.10
+  (Layout), M12.11 (Input), each "proof none". M7's check of record ran on a copy: exit 0; the fresh report
+  equals the build's kept one, and differs from the plan's kept one in 12 lines (said, fails nothing).
+- The enemies (D1) with the bosses (J): M9 (no test titled `M9:`; the list pipeline/GROUND-MARKS.tsv: 228
+  cards, 203 with a mark, 25 with none).
+- The riders (H2): M6 (no record carries the counts by row, the field `caps`; the test scene holds the caps
+  in the four windows: 450 of 450, 300 of 300, 220 of 220, 220 of 220), LEVELS (no bots/levels.mjs on main),
+  and with the sound events (S1) M10 (no count of the cues fired, the field `cues`).
+- The store seams and the packs (K1): M12.4, M12.5, M12.13 (proof none), M12.7 and M12.8 (the owner's files
+  under tests/doorways/ and pipeline/PICTURE-MEMORY.tsv are not on main), M12.16 with the screens (G) (the
+  owner's src/app/doorways/touch-wordings.mjs is not on main), M13 (none of the 29 tests of PACKS.md, section
+  12, stands in npm test; no pack code under src/).
+- The rider (B1) with the saves (V1): M12.17 (proof none). The lead: M12.14 (the icon, Phase 4).
+- The capture (I): PLAY (the play proof knows no gate of phase 2; its phases today: 1). LANDS: no owner named
+  by a file; the gate's reading is the capture's play proof with the saves (V1).
+- The lead (the list), the builders of each unit (the views), the riders and the capture (the replays):
+  JUDGED (kit/PROGRESS.md, Judged list, reads none; 70 views of the 14 units, 0 set, 0 with a committed replay
+  that passes M4).
+
+What changed against the last whole run (GATE2, before the batch): WALK is green for the first time (the
+capture's tools/walk.mjs is on main); M11 is green (45 tests of the saves); M2 moved from NOT BUILT to FAIL
+(the register is on main and does not equal the data); MARKS is a line and green; M4, M5 and M12.6 are red on
+the data set's move alone.
+
+
+### MARKS 2: the mapper's row O150, the four parts (0f3bb4e9 and f58192b0)
+
+1. "No signature is checked": `tools/lib/c2pa-proof.mjs` (new), `proofOf(file, block, { at })`. Three things
+   are asked of a block, from the bytes of the file and the block alone:
+   - the claim's assertions: each assertion the claim names is in the block and its sha is the one the claim
+     holds (the model's name stands in the assertion `c2pa.actions.v2`);
+   - the binding: the hash the block holds of the file (`c2pa.hash.data`, with the ranges it leaves out) is
+     the hash of this file's bytes;
+   - the signature: the COSE_Sign1 over the claim holds under the first certificate the block carries; each
+     certificate carried is signed by the next; each was good at the second of making (the block's `when`).
+   `tools/marks.mjs` asks it of every picture with a block (rule 4 in its head): a block that does not hold
+   fails the picture by name, kept or not ("what it could not ask it does not pass"). Each line says who
+   signed and what was not asked.
+2. "A shipped file outside public/assets/ is not held by rule 3": a picture (`.png`, `.jpg`, `.jpeg`, `.webp`)
+   under `public/` outside `public/assets/`, or under `src/`, fails by name; `MARKS.roots` reads `public` and
+   `src` whole, in the tree and with `--rev`.
+3. "A block in a JPEG or WebP file is not read": `tools/lib/c2pa.mjs` reads a JPEG's APP11 segments (the box
+   put together in the order of the packets' numbers) and a WebP's chunk `C2PA`; `markOf` tells the kind by
+   the first bytes; the proof is the same for the three kinds.
+4. "Marks as a line of the gate from the first pack's landing": the line MARKS of `npm run gate -- --phase 2`
+   (`readMarks`, tools/lib/gate2.mjs): the gate runs `npm run marks` and reads its exit code, last line and
+   record. The first pack is on main with d8ad8b5b.
+
+PICKS (3, each marked in a comment):
+
+- tools/marks.mjs, `judge`: a block that does not hold fails every picture that carries it, kept or not.
+  Easy to undo: one line of `judge` and one of `check`.
+- tools/marks.mjs, `tracesOf`: a picture that ships from outside the packs fails by name ("move it into a
+  pack"). Easy to undo: `MARKS.shipsToo`.
+- tools/lib/gate2.mjs, `readMarks`: the line's name MARKS; the gate runs the command itself; a tree on which
+  nothing ships passes with that said.
+
+MEASURED (this clone, Node v20.20.2):
+
+- The proof on one real original (`origin/agent/world-bodies:assets-src/body-la1-boar-raider/original/
+  not-kept/t1_arrival.png`, 9 ms): assertions, binding, signature (ES256), chain all true; signer "OpenAI
+  OpCo, LLC, OpenAI Media Service", issuer "Trufo Inc., Trufo C2PA Claim Signing CA (2025)", 2 certificates.
+  One byte of the picture flipped: "it is not of this file's bytes". The model's name changed inside the
+  block: "its assertions are not the ones the claim was signed over: c2pa.actions.v2 ...".
+- `node tools/marks.mjs --rev origin/<branch>`, every block asked: agent/world-bodies be9d32d2: 23 pictures,
+  23 blocks hold (14 ES256, 9 PS256), exit 0. agent/world-floors 73d7ef7d: 12, 12 hold (5, 7), exit 0.
+  agent/world-sheets-painted 19dd0583: 15, 15 hold (7, 8), exit 0. agent/world-sheets efb9453e: 32, 32 hold
+  (17, 15), exit 1 on one fault that is not of this rev's rules: `references/working/Dusk Knight - Working -
+  Floor LA1 Borderland Keep flat calm - take 2 - 1254x1254.png` says `gpt-image` and its row (ASSETS.md l.76)
+  names no model (rule 1, as before). All 82 readings: signer OpenAI OpCo, LLC, OpenAI Media Service, 2
+  certificates each signed by the next; 77 name the model gpt-image-2.6-flare, 5 gpt-image. No real block
+  failed the proof.
+- `node tools/marks.mjs` on the tree that holds d8ad8b5b, and again on the one that holds fa0ae7a1: exit 0; 15
+  pictures read (8 named by a row), 15 with a block, 15 hold; 2 files under public/assets/, 2 traced; 0 faults.
+
+NOT DONE, and what the proof does not reach (STATED, each said in the tool's lines or its head):
+
+- No root is held: that the certificate the block carries is the maker's rests on its words (a forger with
+  his own key and a certificate that says "OpenAI" would pass the proof; he would not pass rule 1 only if he
+  also named a refused model). Mending it needs a list of roots in the repo, which is a plan choice.
+- Revocation is not asked, nor the time stamp's own signature.
+- A file bound by another kind of hash than `c2pa.hash.data` (`c2pa.hash.bmff`, `c2pa.hash.boxes`) fails as
+  "a kind this reader does not know": no such file is in the repo.
+- Only the newest manifest of a block is asked; an ingredient's manifest inside it is not.
+- JPEG and WebP: no picture of either kind with a block is in the repo or on a branch (the picture tool
+  writes PNG), so both readers are proved on files laid in the test by the standards' words alone.
+- Rule 3's new reach stops at files: a picture written into code or a style sheet as a data address, a
+  picture of a kind `MARKS.picture` does not name (SVG, GIF, AVIF), and one a script draws are not seen.
+- The test's certificates are made as the test starts (`generateKeyPairSync`), laid in DER by the test; no
+  key is in the repo.
+
+### MARKS KIT: R13 of kit/REQUESTS.md (06a2c778)
+
+The order: "tools/marks.mjs holds a kept original that is a WebP, and a typeface file, to its row's sha256 and
+its why-line, and does not fault them as 'not a PNG file' or 'no row'. No check on a generated picture is
+loosened."
+
+- A WebP kept original: read since O150 above (the chunk `C2PA`; "none (no chunk C2PA)" where it has none). It
+  is held as a PNG is: its row, the why-line where it has no block (the row's cell Tool and model, or a line
+  of the part's RECIPE.md that names it), and in rule 3 the sha256 its pack.json holds.
+- A typeface: a file named `.ttf`, `.otf`, `.woff` or `.woff2` under `assets-src/<part>/` whose first four
+  bytes are a typeface's is asked for no block. It is held to its row in the table Pictures (`rowsOf` gives a
+  row's `faces` beside its `files`), to the sha256 of its pack's row, and to a why-line. A row that names one
+  that is not in the tree fails, as for a picture.
+- Nothing is loosened for a picture: a file named as a typeface whose first bytes are a picture's fails by
+  name ("a picture is kept under a picture's name, where its block is read"); a WebP with a block is judged
+  by its block, the refused model and the proof as a PNG is (both tested).
+- PICK (in the comment of `check`, tools/marks.mjs; R13 names no way to tell a typeface): by its name and its
+  first four bytes, both. Easy to undo: `MARKS.typeface` and `MARKS.typefaceSigns`.
+
+MEASURED on the kit's own tree (a throwaway worktree of origin/agent/world-kit 3e7cced0, removed after; `node
+pipeline/art/ui_kit.mjs` wrote public/assets/ui/: 56 parts on 49 pictures, 52 files; then this rev's
+`node tools/marks.mjs`):
+
+- Before (main's marks on 295168e without the pack: 12 faults; Q8's count with the pack written: 14). After: 1
+  fault, exit 1. 81 pictures read (74 named by a row), 1 typeface named by a row, 32 with a block, 49 with
+  none, 0 not read; 54 files under public/assets/, 54 traced.
+- The 11 WebP originals each read "none (no chunk C2PA); row at ASSETS.md l.94; the row says so". The face:
+  "a typeface, no picture: no block is asked of it; the row says so; row at ASSETS.md l.95", and its shipped
+  copy "from assets-src/ui-kit/fonts/Vollkorn-wght.ttf (sha256 as the row holds, a typeface, no block (the row
+  says so), row l.95)".
+- The one fault left, "main's own l.76", is not main's and not the tool's: main's ASSETS.md has 75 lines and
+  `node tools/marks.mjs --rev origin/main` (fa0ae7a1) exits 0. On the kit's tree l.76 is the floors' painter's
+  (Q2) row of `references/working/Dusk Knight - Working - Floor LA1 Borderland Keep flat calm - take 2 -
+  1254x1254.png`, as his commit acfa0275 wrote it: its cell Tool and model reads "`generate_image`, model
+  unset (the default model; which of the two ran: UNKNOWN)", and the file's own block says `gpt-image`, so
+  rule 1 faults it rightly ("write `gpt-image` in its cell"). Q2 has mended the row on agent/world-floors
+  (73d7ef7d: "the file's own block names the model `gpt-image`"; marks exits 0 there). The kit's branch and
+  agent/world-sheets (efb9453e) still carry the older row: a merge of the floors' head mends it. ASSETS.md is
+  not the tools' to write.
+
+NOT DONE (STATED):
+
+- A typeface that ships from outside a pack (under `public/` outside `public/assets/`, or under `src/`) is
+  not faulted as a picture there is: R13 does not ask it, and none is on main.
+- A typeface's licence file is not asked for (the kit's row names it; the check does not read it).
+
+### MEASURED on the last rev, dd00a0be (holds 1f6cef35, T23)
+
+- `npm test -- --reporter=default --reporter=json`: exit 0, 4:08 to 4:15 AM MT: 237 files (236 passed, 1
+  skipped), 3,231 tests passed, 0 failed, 42 skipped (3,273).
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0, dist/ 703 files, 18,233,357 bytes.
+- tests/tools: 13 files; tests/tools/marks.test.ts 50 tests (26 before), tests/tools/gate2.test.ts 2 more.
+- On f8052bb2 (held fa0ae7a1, T22), 3:42 to 3:49 AM MT: npm test exit 0, 231 files (230 passed, 1 skipped),
+  3,160 passed, 0 failed, 42 skipped (3,202).
+- `node tools/marks.mjs` on dd00a0be: exit 0; 35 pictures read (28 named by a row), 35 with a block, 35 hold
+  the proof; 3 files under public/assets/, 3 traced; 0 faults.
+- `git diff --stat origin/main...HEAD -- research/ work/PICKS.md`: empty.
+- A first whole run on dd00a0be died at 3:50 AM MT with no result: this clone's disk filled (git's own
+  automatic repack of 53 packs wrote 3.37 GiB beside them). The half-written pack is removed and the automatic
+  repack is off in this clone (`gc.auto 0`); the run above is the second, whole. Nothing of the repo moved.
+- The whole gate was not run again on fa0ae7a1 or 1f6cef35 (it takes 44 minutes): the lines M4, M5, M12.6 stay red until
+  RIDE T22 by what was read above; M15's fault is mended and was re-read by the search's own pattern over the
+  tools' files (0 found), not by a whole gate.
+
 ## GATE 19B (Dec 3, 2026, 2:44 AM MT), on GATE 19 d40ca017, holds origin/main d3960359
 
 The lead's mail of Dec 3, 2026, 2:35 AM MT: no file under research/ is the build's to edit, so the renewal of
