@@ -6,6 +6,35 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### COMPOSER 2 (Dec 3, 2026, 6:30 AM MT): everything of COMPOSER 1 moved out of research/ into pipeline/compose/; loadout through the gate
+
+- The manager's BUILD-27 and the lead's mail of 6:11 AM MT: nothing is laid, changed, moved or removed under
+  `research/`. Done in 03b344b1: `research/` stands as on main. MEASURED on this rev:
+  `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
+  COMPOSER 1 (0e4e2545, 81dbf682) is superseded: its paths under `research/` are gone.
+- The folder (one line for the manager): the build's own composed files stand in
+  `pipeline/compose/layouts/<screen>/`, each with `not_approved` in its name. No planning file is mended yet.
+- `pipeline/compose/lay.py`: runs the planning's composer where it stands and writes nothing there (no
+  bytecode, no picture cache, no layout; MEASURED: `git status` shows only `pipeline/compose/` after every
+  run). The build's moments are `pipeline/compose/moments/main_menu.py` and `title.py` (`more(mod)`), laid over
+  the planning's modules by import: `screens/main_menu.py` and `screens/title.py` are byte-equal to main.
+- `pipeline/compose/standin/` (artlib.py, standin_index.json, README.md): the stand-in for the composer's `art/`.
+  The scripts of COMPOSER 1 (prove.sh, render_new.sh) are `lay.py --prove` and `lay.py --tool --render` now.
+- The gate, MEASURED with `lay.py <screen> --prove` on main b636686e's composer: title 84 equal; main_menu 207
+  equal and 12 equal but for the root of a path (the seal's `icon`, as the lead took it at 6:11); loadout 21
+  equal and 36 equal but for the root of a path (the `ref` line: `screens/loadout.py` names the reference from
+  `/home/user/workspace/r6_drafts/`, main's file from the repo root); 0 differ on the three.
+- Fitted for loadout: the knight's source 792 by 543; nine mounts, each the one whole-pixel size (searched 40 to
+  640 each way) that gives its 11 distinct head crops of main. Title and main_menu proven again with them.
+- The 48 files of `layouts/main_menu/` and `layouts/title/`: laid again by `lay.py` on the composer where it
+  stands; MEASURED byte-equal, each, to the 48 of COMPOSER 1 (81dbf682); lint PASS. One moment drawn after the
+  move on a copy of the composer in /tmp (`--tool --render`): 12 pictures, tool exit 0, 0 MISS lines.
+- Not through the gate, nothing laid: stable (57 equal, 24 but for a root, 3 differ, `mutation_preview` not
+  built: an id the index lacks), outfitter (99 differ), store (36 equal, 146 differ). Loadout has no moment
+  owed that I know of; the turn on the Outfitter and the Stable (O76) waits for their gate.
+- The word: the planning's composed file is "the planning's one"; where a section below says "approved" of a
+  planning file, read that.
+
 ### COMPOSER 1 on 0e4e2545 (Dec 3, 2026, 6:01 AM MT): the stand-in for art/ proven on two screens; four moments laid for O88, NOT APPROVED
 
 - The gate the lead set (5:40 AM MT: a stand-in index for a screen only if every composed file of it rebuilds

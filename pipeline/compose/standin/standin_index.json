@@ -1,0 +1,193 @@
+{
+ "knight": {
+  "size": [
+   792,
+   543
+  ],
+  "ratio_interval": [
+   1.45845,
+   1.45885
+  ],
+  "proof": "291 builds of main_menu and title (every moment of main that draws him, 4 shapes, 3 Text sizes): each `rider layer` box equal to main's at every ratio sampled in the interval; the size itself: 171 knight pictures of the 57 composed files of loadout on main (the head crop, and which of knight.webp and knight_1280.webp is named), and title and main_menu rebuilt again with it"
+ },
+ "armour_tourney_champion": {
+  "size": [
+   1459.5,
+   1000.0
+  ],
+  "ratio_interval": [
+   1.459225,
+   1.4598
+  ],
+  "proof": "as the knight, over the `look` moments of main_menu"
+ },
+ "LA1": {
+  "size": null,
+  "long": 640
+ },
+ "greatsword": {
+  "size": null
+ },
+ "fireball": {
+  "size": null
+ },
+ "frost_horn": {
+  "size": null
+ },
+ "longbow": {
+  "size": null
+ },
+ "spiked_flail": {
+  "size": null
+ },
+ "thunder_bell": {
+  "size": null
+ },
+ "relic_barding": {
+  "size": null
+ },
+ "relic_fletching": {
+  "size": null
+ },
+ "relic_grimoire": {
+  "size": null
+ },
+ "relic_whetstone": {
+  "size": null
+ },
+ "enemy_la1_boar_raider": {
+  "size": [
+   843.125,
+   1000.0
+  ],
+  "long": 640,
+  "ratio_interval": [
+   0.8425,
+   0.84375
+  ],
+  "proof": "9,280 `foe N` boxes of 1,160 composed files of main; every cache path of it there is the 640 one"
+ },
+ "enemy_la1_camp_looter": {
+  "size": [
+   864.1768,
+   1000.0
+  ],
+  "long": 640,
+  "ratio_interval": [
+   0.8625,
+   0.8658536585365854
+  ],
+  "proof": "9,280 `foe N` boxes of 1,160 composed files of main; every cache path of it there is the 640 one"
+ },
+ "enemy_la1_brigand_crossbowman": {
+  "size": [
+   1037.0427,
+   1000.0
+  ],
+  "long": 640,
+  "ratio_interval": [
+   1.0365853658536586,
+   1.0375
+  ],
+  "proof": "9,280 `foe N` boxes of 1,160 composed files of main; every cache path of it there is the 640 one"
+ },
+ "enemy_la1_siege_sapper": {
+  "size": [
+   839.4817,
+   1000.0
+  ],
+  "long": 640,
+  "ratio_interval": [
+   0.8375,
+   0.8414634146341463
+  ],
+  "proof": "9,280 `foe N` boxes of 1,160 composed files of main; every cache path of it there is the 640 one"
+ },
+ "enemy_la1_ironclad_captain": {
+  "size": [
+   829.375,
+   1000.0
+  ],
+  "long": 640,
+  "ratio_interval": [
+   0.8275,
+   0.83125
+  ],
+  "proof": "9,280 `foe N` boxes of 1,160 composed files of main; every cache path of it there is the 640 one"
+ },
+ "mount_destrier": {
+  "size": [
+   515,
+   401
+  ],
+  "proof": "the one whole-pixel size (width and height searched from 40 to 640) under which each of its 11 distinct head crops in the 57 composed files of loadout on main comes out as it stands there"
+ },
+ "knight_lance": {
+  "size": null,
+  "long": 640
+ },
+ "mount_aurochs": {
+  "size": [
+   539,
+   403
+  ],
+  "proof": "the one whole-pixel size (width and height searched from 40 to 640) under which each of its 11 distinct head crops in the 57 composed files of loadout on main comes out as it stands there"
+ },
+ "mount_giant_boar": {
+  "size": [
+   522,
+   409
+  ],
+  "proof": "the one whole-pixel size (width and height searched from 40 to 640) under which each of its 11 distinct head crops in the 57 composed files of loadout on main comes out as it stands there"
+ },
+ "mount_gryphon": {
+  "size": [
+   523,
+   411
+  ],
+  "proof": "the one whole-pixel size (width and height searched from 40 to 640) under which each of its 11 distinct head crops in the 57 composed files of loadout on main comes out as it stands there"
+ },
+ "mount_ninth": {
+  "size": [
+   640,
+   438
+  ],
+  "proof": "the one whole-pixel size (width and height searched from 40 to 640) under which each of its 11 distinct head crops in the 57 composed files of loadout on main comes out as it stands there"
+ },
+ "mount_sabre_cat": {
+  "size": [
+   495,
+   400
+  ],
+  "proof": "the one whole-pixel size (width and height searched from 40 to 640) under which each of its 11 distinct head crops in the 57 composed files of loadout on main comes out as it stands there"
+ },
+ "mount_war_bear": {
+  "size": [
+   506,
+   437
+  ],
+  "proof": "the one whole-pixel size (width and height searched from 40 to 640) under which each of its 11 distinct head crops in the 57 composed files of loadout on main comes out as it stands there"
+ },
+ "mount_war_wolf": {
+  "size": [
+   514,
+   358
+  ],
+  "proof": "the one whole-pixel size (width and height searched from 40 to 640) under which each of its 11 distinct head crops in the 57 composed files of loadout on main comes out as it stands there"
+ },
+ "mount_wingless_drake": {
+  "size": [
+   640,
+   480
+  ],
+  "proof": "the one whole-pixel size (width and height searched from 40 to 640) under which each of its 11 distinct head crops in the 57 composed files of loadout on main comes out as it stands there"
+ },
+ "pyre_nova": {
+  "size": null,
+  "long": 640
+ },
+ "rune_stones": {
+  "size": null,
+  "long": 640
+ }
+}
