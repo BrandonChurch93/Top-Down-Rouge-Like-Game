@@ -36,7 +36,19 @@ interface Line {
   caps: { tell: { far: boolean; behind: boolean } | null; live: { far: boolean; behind: boolean } };
   /** The kind of the printed footprint the hazard held when first seen (Hazard.mark); null: none. */
   marked: string | null;
+  /**
+   * The printed footprint beside the hazard: whether it was the shape the tell drew when first seen, the tick
+   * it says it shows from beside the tick the tell began, and whether it stood unchanged to the hazard's end.
+   */
+  printed: { asLaid: boolean; from: number; began: number; kept: boolean } | null;
 }
+
+/**
+ * The footprint each form prints, by the word its cards' Tells give it (ENEMIES-elites.md): "Bolt lines" for
+ * the shots, "Charge lane" for the rushes and the lash (l.86), "Fissure strip" and "Fissure-style arms" for
+ * the strips (l.252, l.519). The lead's rulings of Dec 3, 2026, 7:59 and 8:22 AM MT.
+ */
+const PRINTS: Record<LaneForm, NonNullable<Hazard['mark']>['kind']> = { shot: 'boltLine', rush: 'lane', lash: 'lane', strip: 'fissure' };
 
 /** The places a rider may stand for a card to begin, of the card's own numbers. */
 function riderSpots(heading: string): Vec[] {
@@ -60,7 +72,7 @@ function lineOf(bed: EliteBed, heading: string, h: Hazard): Line | null {
   const form = FORMS.find((f) => f === h.own['form']);
   if (!form || h.shape.kind !== 'capsule') return null;
   const m = h.own['m'] as { k: string; x?: number; y?: number; ox?: number; oy?: number; ux?: number; uy?: number; len?: number; r?: number };
-  const blank = { tell: null, live: { far: false, past: false, behind: false, ticks: 0 }, caps: { tell: null, live: { far: false, behind: false } }, marked: null };
+  const blank = { tell: null, live: { far: false, past: false, behind: false, ticks: 0 }, caps: { tell: null, live: { far: false, behind: false } }, marked: null, printed: null };
   // A lash and a rush go their card's reach, by name; a shot's length is its card's travel or, for the shots a
   // card lays after its first (the Split-Orb's pair, the Cleave's splinters), the length its motion says.
   if (form === 'lash' || form === 'rush') expect(m.len, `${heading}: the ${form}'s length`).toBe(eliteNumber(heading, 'reach_L'));
@@ -85,6 +97,7 @@ function ride(card: Card): Line[] {
     if (bag.card !== index) continue;
     bag.cds = bag.cds.map(() => NEVER);
     const seen = new Map<number, Line>();
+    const first = new Map<number, string>();
     const note = (): void => {
       for (const h of bed.hazards()) {
         let line = seen.get(h.id);
@@ -93,8 +106,11 @@ function ride(card: Card): Line[] {
           if (!made) continue;
           line = made;
           line.marked = h.mark?.kind ?? null;
+          if (h.mark) line.printed = { asLaid: JSON.stringify(h.mark.shape) === JSON.stringify(h.shape), from: h.mark.from, began: h.tellAt ?? NEVER, kept: true };
+          first.set(h.id, JSON.stringify(h.mark ?? null));
           seen.set(h.id, line);
         }
+        if (line.printed && JSON.stringify(h.mark ?? null) !== first.get(h.id)) line.printed.kept = false;
         // Clear of the mark's end, and of its beginning, by the rider's own reach and half the mark's half width.
         const clear = round(line) + hurt + half(line.r);
         const now = { far: touches(h, at(line, line.len)), past: touches(h, at(line, line.len + clear)), behind: touches(h, at(line, -clear)) };
@@ -125,6 +141,31 @@ describe('the elites\' lanes reach their length and no farther, and nothing behi
     for (const f of FORMS) expect(cards.some((c) => formsOf(c).includes(f)), f).toBe(true);
   });
 
+  it('a mark whose shape is no capsule prints no footprint of its own: a cone, a disk, a ring', () => {
+    let seen = 0;
+    for (const card of all.filter((c) => formsOf(c).length === 0 && c.acts.some((a) => a.marks.some((m) => m.cls !== null)))) {
+      for (const spot of riderSpots(card.heading)) {
+        const bed = makeEliteBed(card.elite);
+        bed.rider(spot.x, spot.y);
+        const index = bed.cards.findIndex((c) => c.heading === card.heading);
+        const bag = bed.bag();
+        bag.cds = bag.cds.map((_, i) => (i === index ? 0 : NEVER));
+        bed.step();
+        if (bag.card !== index) continue;
+        bag.cds = bag.cds.map(() => NEVER);
+        runOut(bed, index, () => {
+          for (const h of bed.hazards()) {
+            if (h.shape.kind === 'capsule') continue;
+            seen += 1;
+            expect(h.mark, `${card.heading}: a ${h.shape.kind}`).toBeUndefined();
+          }
+        });
+        break;
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+  });
+
   for (const card of cards) {
     const name = card.heading.slice(0, card.heading.indexOf(','));
     it(`${name} (${formsOf(card).join(', ')}): the far point is touched, a place past it and a place behind the origin are not`, () => {
@@ -141,8 +182,11 @@ describe('the elites\' lanes reach their length and no farther, and nothing behi
         // on the ground as in the flight; a lane's ends at its length and begins at its origin.
         expect(l.caps.tell, `${what}: the ends of the mark on the ground`).toEqual({ far: l.form === 'shot', behind: l.form === 'shot' });
         expect(l.caps.live, `${what}: the ends while it hurts`).toEqual({ far: l.form === 'shot', behind: l.form === 'shot' });
-        // Only a shot prints a footprint apart from the shape that hurts.
-        expect(l.marked, `${what}: Hazard.mark`).toBe(l.form === 'shot' ? 'boltLine' : null);
+        // Each prints its card's own footprint apart from the shape that hurts: the mark as the tell drew it,
+        // from the tick the tell began, and it stands as laid while the shape that hurts moves (open floor).
+        expect(l.marked, `${what}: Hazard.mark`).toBe(PRINTS[l.form]);
+        expect(l.printed, `${what}: the printed footprint`).toMatchObject({ asLaid: true, kept: true });
+        expect(l.printed!.from, `${what}: shown from the tick its tell began`).toBe(l.printed!.began);
       });
     });
   }

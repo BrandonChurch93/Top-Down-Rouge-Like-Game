@@ -120,18 +120,17 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
       const first = open.lines[0]!;
       expect(first.laidLen).toBeCloseTo(first.len);
       expect(first.flew).toBeCloseTo(first.len);
-      // A shot's printed line is the ground its disk sweeps, and ends where the shot will; a strip prints none of its own.
-      if (form === 'shot') expect(first.mark).toBeCloseTo(first.len);
-      else expect(first.mark).toBeNull();
+      // A shot's printed line is the ground its disk sweeps, and ends where the shot will; a strip's printed
+      // footprint is its lane as laid, whose two points lie its radius inside its ends.
+      expect(first.mark).toBeCloseTo(form === 'shot' ? first.len : first.len - first.r - first.r);
       const walled = ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, 'wall')]; });
       const cut = walled.lines[0]!;
       // It reaches as far as it is open and no farther, in its tell as in its flight; a shot is over there.
       expect(cut.laidLen).toBeCloseTo(cutAt(first));
       expect(cut.flew).toBeCloseTo(cutAt(first));
-      if (form === 'shot') {
-        expect(cut.last).toBeLessThan(first.last);
-        expect(cut.mark).toBeCloseTo(cutAt(first));
-      }
+      if (form === 'shot') expect(cut.last).toBeLessThan(first.last);
+      // The printed footprint ends where the mark does.
+      expect(cut.mark).toBeCloseTo(form === 'shot' ? cutAt(first) : cutAt(first) - first.r - first.r);
       // The others of the cast go as they went ("clipped individually", l.143, l.341), but for one whose own
       // line meets that wall, and for what waits on the first's clean travel (the Split-Orb's pair, l.286).
       expect(walled.lines.length).toBeLessThanOrEqual(open.lines.length);

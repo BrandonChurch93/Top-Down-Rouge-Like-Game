@@ -327,6 +327,26 @@ function stoppedKey(cast: number, group: number): string {
   return `${cast}:${group}:wall`;
 }
 
+/**
+ * The printed footprint of a mark whose shape that hurts is a capsule (CONTRACT 3, H7, `Hazard.mark.kind`; the
+ * lead's rulings of Dec 3, 2026, 7:59 and 8:22 AM MT: "each carries its card's own footprint"), by the word
+ * its card's Tell gives the footprint:
+ *  - a shot: 'boltLine' ("Bolt lines", l.141, l.284, l.339, l.405, l.484; the Jarl's "frost-ray lanes" of
+ *    l.309 fly as shots and are ruled with the six, BUILD-28, 2d);
+ *  - a rush: 'lane' ("Charge lane", l.109, l.175, l.241, l.373, l.440, l.508);
+ *  - a lash: 'lane' ("Charge lane FX6-2 ... anchored at his boots", l.86; "a second 3.20 L by 0.55 L lane",
+ *    l.92): the chain's head is the hurt shape that runs down a lane printed on the ground, as a rush's box;
+ *  - a strip: 'fissure' ("Fissure strip", l.252; "four perpendicular crimson Fissure-style arms", l.519).
+ * The shape printed is the mark as it was laid (a lane or a strip as far as its wall, a shot's line as far
+ * as its disk flies); the tick is the one its tell began on.
+ */
+function printedOf(form: Mark['form'], motion: Motion): NonNullable<Hazard['mark']>['kind'] | null {
+  if (form === 'shot') return motion.k === 'sweep' && motion.disk === true ? 'boltLine' : null;
+  if (form === 'rush' || form === 'lash') return 'lane';
+  if (form === 'strip') return 'fissure';
+  return null;
+}
+
 /** Lay one mark of a card as a hazard in its tell. */
 function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: Card, m: Mark, lock: Lock, cast: number, toKeys: boolean, flock = 0): void {
   // "Direct rider impact, a solid boundary wall, or an LA4 Sand Ridge stops the orb cleanly as a harmless
@@ -357,6 +377,7 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     laid.shape = lane(c.x, c.y, c.ux, c.uy, openTo(wallsOf(state, false), c.x, c.y, c.ux, c.uy, c.len), c.wide);
   }
   const liveAt = tick + m.tell;
+  const printed = m.cls !== null && laid.shape.kind === 'capsule' ? printedOf(m.form, sweep) : null;
   // PICK (the contract holds no mark apart from a hazard; CONTRACT 3 asks one): a neutral mark is a hazard
   // that ends on the tick its tell does, so it is drawn as a tell and never hurts (as the module's Bolt line).
   // PICK (the cards give a strike's time and, for most, no shorter time of harm): a mark with no time of its
@@ -373,7 +394,9 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     // CONTRACT 3, H7, by the lead's ruling of Dec 3, 2026, 7:59 AM MT on the manager's BUILD-28, 2d: a shot
     // says its printed footprint, the ground its disk sweeps, under the kind 'boltLine', from the tick its tell
     // began; the shape that hurts is the disk's flight of the tick. So a reader tells the line from a missile.
-    ...(sweep.k === 'sweep' && sweep.disk === true ? { mark: { kind: 'boltLine' as const, shape: { ...laid.shape }, from: tick } } : {}),
+    // By the lead's ruling of 8:22 AM MT the other marks whose shape that hurts is a capsule say theirs too
+    // (`printedOf` above): a live `once` capsule with no printed footprint is drawn as a missile.
+    ...(printed ? { mark: { kind: printed, shape: { ...laid.shape }, from: tick } } : {}),
   });
   // CONTRACT 3, H2: the marks of one cast that share one hit carry one number, "a hazard id of the cast": the
   // id of the first of them that still stands, and its own id for the first. This hand keeps its own count of
