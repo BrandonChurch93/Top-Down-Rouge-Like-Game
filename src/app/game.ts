@@ -8,10 +8,12 @@ import type { SceneStandIn } from '../contracts/level-scene';
 import { createStage, finish } from '../core/renderer';
 import type { Stage } from '../core/renderer';
 import { noInsets } from '../core/window';
+import { optionOn } from '../sim/contract/index';
 import type { Insets, WindowSpec } from '../core/window';
 import { bound } from '../ui/bound';
 import { compose } from '../ui/compose';
-import { bossMarker, bossMarkerForm, markerSource } from '../ui/edge-marker';
+import { bossMarker, bossMarkerForm, CHEVRON_SOURCE, entryChevrons, eventMarks, markerSource } from '../ui/edge-marker';
+import { hudRowShare } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import { ScreenPainter, STAND_IN_FACE } from '../ui/paint';
@@ -83,7 +85,11 @@ export const createGame: CreateGame = (options): AppGame => {
   const canvas = options.canvas;
   const driven = options.drive === 'driven';
   let followsPage = options.window === undefined;
-  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config });
+  // Reduce motion on `auto` follows the device (game-plan/BALANCE-feel.md l.467). A window asked for by name is a
+  // reference window and no device: it asks for nothing, so a still or a recording is the same on every machine.
+  const calm = options.window === undefined ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false });
+  calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
   const painter = new ScreenPainter();
   const root = new Container();
@@ -111,8 +117,19 @@ export const createGame: CreateGame = (options): AppGame => {
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
 
-  core.onStep = (state, events) => scene.tick(state, events);
-  core.onRun = () => scene.reset();
+  // Reduce motion is one value set in two places (the lead's word of Dec 2, 9:10 PM MT): the rules hold it
+  // (RunStart.options and the input `options`, src/app/core.ts), and the scene is told here, at the start of a
+  // run and at each change. The scene is told what the rules hold, so a replay shows as it was recorded.
+  let calmTold: boolean | null = null;
+  const tellCalm = (): void => {
+    const state = core.state();
+    const on = state !== null ? optionOn(state, core.data, 'reduceMotion') : core.options().reduceMotion;
+    if (on === calmTold) return;
+    scene.setReduceMotion(on);
+    calmTold = on;
+  };
+  core.onStep = (state, events) => { tellCalm(); scene.tick(state, events); };
+  core.onRun = () => { scene.reset(); calmTold = null; tellCalm(); };
 
   function fit(): void {
     const win = core.window();
@@ -147,18 +164,25 @@ export const createGame: CreateGame = (options): AppGame => {
     stale = false;
     const state = core.fixed() ? null : core.state();
     let laid = bound(screen.id, file, state, core.ui(), !core.fixed());
-    // The marker of a boss out of view, on the HUD-safe border (src/ui/edge-marker.ts): its form is the warning's composed marker.
-    const source = state === null ? null : markerSource(state);
-    if (state !== null && source !== null && screen.id === 'boss_bar') {
-      const from = loadedLayout(source.id, source.moment, lay.family, pct);
-      if (from === null) {
+    // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
+    // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
+    if (state !== null && LIVE.includes(screen.id)) {
+      const source = markerSource(state) ?? (eventMarks(state) ? CHEVRON_SOURCE : null);
+      const from = source === null ? null : loadedLayout(source.id, source.moment, lay.family, pct);
+      if (source !== null && from === null) {
         const load = loadLayout(source.id, source.moment, lay.family, pct);
         pending.add(load);
         void load.finally(() => pending.delete(load));
       }
       const form = from === null ? null : bossMarkerForm(from);
-      const marker = form === null ? null : bossMarker(form, state, lay);
-      if (marker !== null) laid = { ...laid, elements: [...laid.elements, marker] };
+      if (form !== null) {
+        // The view's strip is the boss's block (src/ui/hud-top.ts): the boss's marker stands under it. In the
+        // field no boss's block stands on the screen, and the chevrons' border is laid from the row alone.
+        const barShown = screen.id === 'boss_bar';
+        const marker = barShown ? bossMarker(form, state, lay) : null;
+        const more = [...entryChevrons(form, state, lay, barShown ? undefined : hudRowShare(lay, pct)), ...(marker === null ? [] : [marker])];
+        if (more.length > 0) laid = { ...laid, elements: [...laid.elements, ...more] };
+      }
     }
     const stands = `${screen.id}/${moment}`;
     if (stands !== scrollOf) { scrollOf = stands; scrollAt = {}; drag = null; }

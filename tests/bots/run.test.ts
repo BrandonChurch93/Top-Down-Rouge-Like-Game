@@ -3,10 +3,10 @@
 import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import type { CapRowName, RunStart, SimData, State } from '../../src/sim/contract/index';
-import { CAP_ROW, REPLAY_FOLDER, parseArgs, replayPath, runCommand } from '../../bots/command';
+import { CAP_ROW, GATE_LEVEL, GATE_SEEDS, REPLAY_FOLDER, SHOWCASE_FILE, WINDOW_NAME, comparable, parseArgs, replayPath, runCommand, runRecordOf, runRecordPath, tableDifference, tablePath } from '../../bots/command';
 import type { CommandIo, SimApi } from '../../bots/command';
 import { GIANT_LEVERS } from '../../bots/manager';
-import { BALANCE_FILE, RIDER_NAMES, modelGold, modelReading, readCardScore, readLevers, readModelOutput, readModelSeeds, readRecipes, readTargets } from '../../bots/plan';
+import { BALANCE_FILE, FEEL_FILE, RIDER_NAMES, readTopHudShare, modelGold, modelReading, readCardScore, readLevers, readModelOutput, readModelSeeds, readRecipes, readTargets } from '../../bots/plan';
 import { STEP_GUARD, playRun } from '../../bots/play';
 import { makeMind } from '../../bots/policy';
 import { riderStart } from '../../bots/riders';
@@ -17,6 +17,9 @@ import { weaponIdsByName } from '../../bots/command';
 import { DoubleSim } from './doubles';
 import type { DoubleScript } from './doubles';
 import { LEVEL_ID, balanceText, buildText, correctedOutputText, data, level, modelOutputText, modelText, read, systemsText } from './files';
+
+/** The window the riders play in, as config/showcase.json holds it. */
+const SHOWCASE = (JSON.parse(read(SHOWCASE_FILE)) as { windows: Record<string, { width: number; height: number }> }).windows[WINDOW_NAME]!;
 
 const score = readCardScore(modelText).value;
 const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
@@ -314,8 +317,11 @@ describe('the command', () => {
   };
 
   it('reads its words and refuses those it does not know', () => {
-    expect(parseArgs(['--level', LEVEL_ID, '--seeds', '20'])).toEqual({ level: LEVEL_ID, seeds: 20, riders: [...RIDER_NAMES], modelWay: false, out: null });
-    expect(parseArgs(['--level', LEVEL_ID, '--rider', 'all', '--model-way', '--out', 'x.md'])).toEqual({ level: LEVEL_ID, seeds: null, riders: ['all'], modelWay: true, out: 'x.md' });
+    expect(parseArgs(['--level', LEVEL_ID, '--seeds', '20'])).toEqual({ level: LEVEL_ID, seeds: 20, riders: [...RIDER_NAMES], modelWay: false, out: null, check: false });
+    expect(parseArgs(['--level', LEVEL_ID, '--rider', 'all', '--model-way', '--out', 'x.md'])).toEqual({ level: LEVEL_ID, seeds: null, riders: ['all'], modelWay: true, out: 'x.md', check: false });
+    // With neither a level nor a count it rides what the gate names; --check asks for the committed table's compare.
+    expect(parseArgs([])).toEqual({ level: GATE_LEVEL, seeds: GATE_SEEDS, riders: [...RIDER_NAMES], modelWay: false, out: null, check: false });
+    expect(parseArgs(['--check'])).toEqual({ level: GATE_LEVEL, seeds: GATE_SEEDS, riders: [...RIDER_NAMES], modelWay: false, out: null, check: true });
     expect(() => parseArgs(['--seeds', '2'])).toThrow(/--level is needed/);
     expect(() => parseArgs(['--level', LEVEL_ID, '--seeds', '0'])).toThrow(/whole number/);
     expect(() => parseArgs(['--level', LEVEL_ID, '--rider', 'some'])).toThrow(/none, expected or all/);
@@ -356,6 +362,58 @@ describe('the command', () => {
     expect(runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'none']), stubbed, io().made, 'abc').text).toContain('STAND-IN RULES');
     // What took health is listed by the minute it landed in.
     expect(result.text).toContain('### What the riders lose health to, minute by minute');
+  });
+
+  it('gives the gate one line for each ride, and compares two tables with the commits apart', () => {
+    const args = parseArgs(['--level', LEVEL_ID, '--seeds', '2']);
+    const sims = api((start, seed, capRow, d) => new DoubleSim(start, seed, capRow, script(seed % 2 === 0 ? 'clear' : 'death'), d));
+    const first = runCommand(args, sims, io().made, 'abc1234', 'The tree holds main 1e563f6b; the last commit of each module: rider 9d89f6e.');
+    expect(first.rides.length).toBe(first.runs);
+    expect(first.rides.map((r) => r.rider)).toEqual(RIDER_NAMES.flatMap((r) => [r, r]));
+    for (const ride of first.rides) {
+      expect(ride.error).toBeNull();
+      expect(ride.end).toBe(ride.seed % 2 === 0 ? 'clear' : 'death');
+      expect(ride.steps).toBeGreaterThan(0);
+    }
+    const record = JSON.parse(runRecordOf(first, { commit: 'c', tree: 't', dataHash: data.hash, table: tablePath(LEVEL_ID) })) as { commit: string; tree: string; dataHash: string; rides: unknown[]; table: string };
+    expect(record).toEqual({ commit: 'c', tree: 't', dataHash: data.hash, rides: first.rides, table: tablePath(LEVEL_ID) });
+    expect(runRecordPath(LEVEL_ID)).toBe(`${REPLAY_FOLDER}/${LEVEL_ID}/run.json`);
+    // The same rides on another commit: equal, commits apart. The data set's hash is no commit and stays.
+    const second = runCommand(args, sims, io().made, 'def5678', 'The tree holds main 616a045b; the last commit of each module: rider 0a1b2c3.');
+    expect(second.text).not.toBe(first.text);
+    expect(tableDifference(second.text, first.text)).toBeNull();
+    expect(comparable(first.text).join('\n')).toContain(data.hash);
+    // Another reading is a difference, and it is named by its line.
+    const other = runCommand(args, api((start, seed, capRow, d) => new DoubleSim(start, seed, capRow, script('clear'), d)), io().made, 'abc1234');
+    const diff = tableDifference(other.text, first.text);
+    expect(diff).not.toBeNull();
+    expect(diff!.made).not.toBe(diff!.committed);
+    // A ride that ends in an error is in the list with its error.
+    const broken = runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'none']), api(() => {
+      throw new Error('a made-up fault');
+    }), io().made);
+    expect(broken.rides).toEqual([{ rider: 'none', seed: broken.rides[0]!.seed, end: null, steps: 0, hash: '', error: 'a made-up fault' }]);
+  });
+
+  it('starts every rider from the window with its top HUD strip: the plan\'s share, or the share the caller hands in', () => {
+    const feel = readTopHudShare(read(FEEL_FILE), SHOWCASE.width / SHOWCASE.height);
+    const starts: RunStart[] = [];
+    const sims = api((start, seed, capRow, d) => {
+      starts.push(start);
+      return new DoubleSim(start, seed, capRow, script('clear'), d);
+    });
+    const args = parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'none']);
+    const plain = runCommand(args, sims, io().made);
+    const window = simIndex.viewOf(SHOWCASE.width / SHOWCASE.height, data, feel.value);
+    expect(starts[0]!.view).toEqual(window);
+    expect(starts[0]!.view.hudTop).toBeCloseTo(feel.value * window.h);
+    expect(plain.text).toContain(`l.${feel.line}`);
+    // A share handed in (the app's own function in bots/run.mjs) stands in the start, and the head says where it is from.
+    const handed = feel.value / 2;
+    const given = runCommand(args, sims, io().made, '', '', { shareOf: (name, size) => (name === WINDOW_NAME && size.width === SHOWCASE.width ? handed : 0), from: 'a test of the strip' });
+    expect(starts[1]!.view.hudTop).toBeCloseTo(handed * window.h);
+    expect(given.text).toContain('a test of the strip');
+    expect(given.text).toContain(`the plan's share is ${show(feel.value * 100, '%')}`);
   });
 
   it('plays the model\'s seed count when none is asked, and the model\'s way only when asked, named in the replay', () => {
