@@ -2,7 +2,7 @@
 // and J14 of game-plan/GAME-PLAN-exact-rules.md, section J. Every expected number is read from the data or
 // from the worked example's own text; none is typed.
 import { describe, expect, it } from 'vitest';
-import { fusions, settingNumber } from '../../../src/data/index';
+import { fusions, proseNumber, settingNumber } from '../../../src/data/index';
 import type { DataId, HandCard, State } from '../../../src/sim/contract/index';
 import { SKIP_FLOOR_XP } from '../../../src/sim/cards/index';
 import { legalPicks, poolOf } from '../../../src/sim/cards/hand';
@@ -327,8 +327,8 @@ describe('the four tools (exact-rules, section C)', () => {
     openQueued(r, cost);
     answer(r, { type: 'skip' });
     expect(r.state.xp.current).toBe(SKIP_FLOOR_XP);
-    // The floor is the least a gem pays: XP is counted in ones.
-    expect(SKIP_FLOOR_XP).toBe(settingNumber('xp_fodder'));
+    // The floor is the plan's own word, by the data's view of it (exact-rules C5).
+    expect(SKIP_FLOOR_XP).toBe(proseNumber('skip_credit_least_xp'));
   });
 
   it('Skip\'s credit is not multiplied by the Experience gain, can cross a threshold, and that hand queues at the tail', () => {

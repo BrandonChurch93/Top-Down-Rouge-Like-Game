@@ -2,7 +2,7 @@
 // game-plan/GAME-PLAN-exact-rules.md, section J, the chest counts over many seeds by chest_odds, and the first
 // chest of a first run. Every expected number is read from the data or from the plan's own text; none is typed.
 import { describe, expect, it } from 'vitest';
-import { catalogue, fusions, gamblersBonesChestShift, levels, settingFlag, settingNumber, settingNumbers, settings, warChestOdds } from '../../../src/data/index';
+import { bossChestOddsFromLevel, catalogue, fusions, gamblersBonesChestShift, levels, settingFlag, settingNumber, settingNumbers, settings, warChestOdds } from '../../../src/data/index';
 import { levelId } from '../../../src/sim/contract/index';
 import type { ChestPlace, DataId, GroundChest, InputEvent, Recipe, State } from '../../../src/sim/contract/index';
 import { poolOf } from '../../../src/sim/cards/hand';
@@ -93,10 +93,10 @@ describe('the drop of a chest (exact-rules D1)', () => {
     expect(counts(COUNTS.length)).toEqual(counts(COUNTS.length));
   });
 
-  it('a middle boss uses boss_chest_odds_from_level5 from the level its name ends with, chest_odds before; an elite always chest_odds', () => {
+  it('a middle boss uses boss_chest_odds_from_level5 from the level the view of the data gives, chest_odds before; an elite always chest_odds', () => {
     const boss = Object.entries(settings.boss_chest_odds_from_level5.value as Record<string, number>).map(([count, points]) => ({ count: Number(count), points })).sort((a, b) => a.count - b.count);
     expect(boss).not.toEqual(odds);
-    const from = numbersIn('boss_chest_odds_from_level5')[0]!;
+    const from = bossChestOddsFromLevel();
     const r = rig();
     const seenLevels = levels[0]!.levels.map((l) => l.level);
     expect(seenLevels).toContain(from);
