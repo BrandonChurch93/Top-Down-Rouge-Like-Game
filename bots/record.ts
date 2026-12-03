@@ -101,5 +101,5 @@ export function recordCommand(folder: string, sim: SimApi, io: CommandIo, buildC
   const written = [...lines.values()];
   let text = `${written.length} of ${wanted.length} replays recorded into ${folder}/:\n${written.join('\n')}\n`;
   if (failures.length > 0) text += `\nNOT WHOLE (${failures.length}):\n${failures.map((f) => `- ${f}`).join('\n')}\n`;
-  return { text, failures, runs: wanted.length };
+  return { text, failures, runs: wanted.length, rides: [] };
 }

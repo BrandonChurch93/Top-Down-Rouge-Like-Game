@@ -32,13 +32,25 @@ export interface Args {
   modelWay: boolean;
   /** A file to write the table to as well, from the repo's root; null for none. */
   out: string | null;
+  /** Compare the table made with the committed one (bots/out/<level>.md): the gate's reading of M5. */
+  check: boolean;
 }
+
+/**
+ * What the command rides when no level and no count is named: what the Phase 1 gate names (the lead's ruling of
+ * Dec 2, 2026, 9:34 PM MT, (b); the level id by ruling O1). Names of the gate, no number of the game.
+ */
+export const GATE_LEVEL: LevelId = 'LA1.1';
+export const GATE_SEEDS = 20;
+/** The committed table of a level, and the record of a run the gate reads. */
+export const tablePath = (level: LevelId): string => `bots/out/${level}.md`;
+export const runRecordPath = (level: LevelId): string => `${REPLAY_FOLDER}/${level}/run.json`;
 
 /** The words after the command, read. Throws with the usage on a word it does not know. */
 export function parseArgs(argv: readonly string[]): Args {
-  const usage = 'Usage: node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-way] [--out FILE]';
+  const usage = 'Usage: node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model-way] [--out FILE] [--check]';
   let level: LevelId | null = null;
-  const args: Args = { level: 'LA0.0', seeds: null, riders: [...RIDER_NAMES], modelWay: false, out: null };
+  const args: Args = { level: 'LA0.0', seeds: null, riders: [...RIDER_NAMES], modelWay: false, out: null, check: false };
   for (let i = 0; i < argv.length; i++) {
     const word = argv[i]!;
     const value = () => {
@@ -61,8 +73,11 @@ export function parseArgs(argv: readonly string[]): Args {
       args.riders = [v as RiderName];
     } else if (word === '--model-way') args.modelWay = true;
     else if (word === '--out') args.out = value();
+    else if (word === '--check') args.check = true;
     else throw new Error(`"${word}" is no word of this command. ${usage}`);
   }
+  // Neither a level nor a count named: the gate's ride.
+  if (level === null && args.seeds === null) return { ...args, level: GATE_LEVEL, seeds: GATE_SEEDS };
   if (level === null) throw new Error(`--level is needed. ${usage}`);
   return { ...args, level };
 }
@@ -123,6 +138,45 @@ export interface CommandResult {
   /** One line for each run that did not reach an end without error. Empty when the command passes. */
   failures: string[];
   runs: number;
+  /** One line for each ride, in the order played: how it ended, or the error that ended it. */
+  rides: Ride[];
+}
+
+/** One ride as the gate reads it (out/work/bots/<level>/run.json). */
+export interface Ride {
+  rider: string;
+  seed: number;
+  /** The route of its end; null when it reached none. */
+  end: string | null;
+  steps: number;
+  /** The hash of the state at its end; '' when the sim gives none. */
+  hash: string;
+  error: string | null;
+}
+
+/** The record of a run for the gate: which commit and tree, which data, every ride, and the table compared with. */
+export function runRecordOf(result: CommandResult, facts: { commit: string; tree: string; dataHash: string; table: string }): string {
+  return `${JSON.stringify({ commit: facts.commit, tree: facts.tree, dataHash: facts.dataHash, rides: result.rides, table: facts.table }, null, 1)}\n`;
+}
+
+/**
+ * A table's text with every commit taken out of it: a short or whole commit hash after a word ("build 21b770a",
+ * "main 616a045b", "rider 9d89f6e"). Nothing else is taken out: the data set's hash and every reading stay, so
+ * two tables are equal here only when they are of the same data and say the same of every ride. (The table
+ * reads no clock, so it names no date of its own making; the dates in its notes are words of the code.)
+ */
+export function comparable(text: string): string[] {
+  return text.split('\n').map((line) => line.replace(/\b([A-Za-z]+) [0-9a-f]{7,40}\b/g, '$1 <commit>').trimEnd());
+}
+
+/** The first line at which two tables differ, commits apart; null when they are equal. */
+export function tableDifference(made: string, committed: string): { line: number; made: string; committed: string } | null {
+  const a = comparable(made);
+  const b = comparable(committed);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) {
+    if (a[i] !== b[i]) return { line: i + 1, made: a[i] ?? '(no line)', committed: b[i] ?? '(no line)' };
+  }
+  return null;
 }
 
 export function replayPath(level: LevelId, rider: RiderName, modelWay: boolean, seed: number): string {
@@ -180,6 +234,8 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   // Two riders whose starts are equal ride the same runs (on a new save the expected rider has banked nothing
   // and holds no rank, as the model's own cell says): a run is played once and counted for each.
   const played = new Map<string, RunRecord>();
+  const hashes = new Map<string, string>();
+  const rides: Ride[] = [];
   const same: string[] = [];
   for (const modelWay of ways) {
     for (const rider of args.riders) {
@@ -187,11 +243,13 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
       const start = riderStart(rider, { level: args.level, view, modelWay, data });
       const startKey = JSON.stringify(start);
       let reused = 0;
+      const riderWords = `${rider}${modelWay ? '.model-way' : ''}`;
       for (let seed = modelSeeds.from; seed < modelSeeds.from + seeds; seed++) {
         let record: RunRecord | null = played.get(`${startKey}|${seed}`) ?? null;
         if (record) {
           records.push(record);
           io.write(replayPath(args.level, rider, modelWay, seed), `${JSON.stringify(record.replay)}\n`);
+          rides.push({ rider: riderWords, seed, end: record.route, steps: record.steps, hash: hashes.get(`${startKey}|${seed}`) ?? '', error: null });
           reused++;
           done++;
           io.progress?.(done, total, record);
@@ -203,15 +261,24 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
           record = playRun(run, mind, { data, aliveAtS });
           records.push(record);
           played.set(`${startKey}|${seed}`, record);
+          const hash = run.hash?.() ?? '';
+          hashes.set(`${startKey}|${seed}`, hash);
+          rides.push({ rider: riderWords, seed, end: record.route, steps: record.steps, hash, error: null });
           io.write(replayPath(args.level, rider, modelWay, seed), `${JSON.stringify(record.replay)}\n`);
           // The first run of each rider is played again from its file (map 5.4: a sample of the replays).
           if (seed === modelSeeds.from && sim.checkReplay) {
             const check = sim.checkReplay(record.replay, sim.buildModules(), { data });
             replays.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: ${check.equal ? 'equal' : 'NOT EQUAL'} at ${check.matched} of ${check.checkpoints} checkpoints and at the end`);
-            if (!check.equal) failures.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: the replay of the run is not equal to the run (${check.matched} of ${check.checkpoints} checkpoints)`);
+            if (!check.equal) {
+              const words = `the replay of the run is not equal to the run (${check.matched} of ${check.checkpoints} checkpoints)`;
+              failures.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: ${words}`);
+              rides[rides.length - 1]!.error = words;
+            }
           }
         } catch (error) {
-          failures.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: ${error instanceof Error ? error.message : String(error)}`);
+          const words = error instanceof Error ? error.message : String(error);
+          failures.push(`${rider}${modelWay ? ", the model's way" : ''}, seed ${seed}: ${words}`);
+          rides.push({ rider: riderWords, seed, end: null, steps: 0, hash: '', error: words });
         }
         done++;
         io.progress?.(done, total, record);
@@ -236,5 +303,5 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   if (replays.length > 0) text += `\n## Replays played again from their files (the first seed of each rider)\n\n${replays.map((r) => `- ${r}`).join('\n')}\n`;
   if (failures.length > 0) text += `\n## Runs that did not reach an end without error (${failures.length} of ${total})\n\n${failures.map((f) => `- ${f}`).join('\n')}\n`;
   if (args.out !== null) io.write(args.out, text);
-  return { text, failures, runs: total };
+  return { text, failures, runs: total, rides };
 }

@@ -1,6 +1,7 @@
 // The riders' command (kit/07-QUALITY-BAR.md, M5; work/PHASE-1-MAP.md, 5.4):
 //
-//   node bots/run.mjs --level LA1.1 --seeds N [--rider none|expected|all] [--model-way] [--out FILE]
+//   node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model-way] [--out FILE] [--check]
+//   node bots/run.mjs --check               the gate's ride (LA1.1, 20 seeds, the three riders) against the committed table
 //   node bots/run.mjs --record replays      the committed replays alone, recorded again on this tree
 //
 // It plays every seed of each rider to an end through the loop of the rules, writes each run's replay file
@@ -35,6 +36,15 @@ function rulesOf(names) {
   }
 }
 
+/** One word of git, or '' when git does not say. */
+function gitWord(...words) {
+  try {
+    return execFileSync('git', words, { cwd: ROOT, encoding: 'utf8' }).trim();
+  } catch {
+    return '';
+  }
+}
+
 function lastCommit(file) {
   try {
     return execFileSync('git', ['log', '-1', '--format=%h', '--', file], { cwd: ROOT, encoding: 'utf8' }).trim();
@@ -52,6 +62,9 @@ try {
   const words = process.argv.slice(2);
   const record = words[0] === '--record' && words.length === 2 ? words[1] : null;
   const args = record === null ? bots.parseArgs(words) : null;
+  // The folder of this level's rides is emptied first: the gate plays again every replay it finds there (M5),
+  // and a file of an earlier run, of other rules, would be read as one of this run.
+  if (record === null) fs.rmSync(path.join(ROOT, bots.REPLAY_FOLDER, args.level), { recursive: true, force: true });
   const began = process.hrtime.bigint();
   const io = {
     read: (file) => fs.readFileSync(path.join(ROOT, file), 'utf8'),
@@ -77,6 +90,34 @@ try {
     : bots.recordCommand(record.replace(/\/+$/, ''), sim, io, commit(), rulesOf(sim.MODULE_NAMES), strip);
   const seconds = Number(process.hrtime.bigint() - began) / 1e9;
   process.stdout.write(result.text);
+  let last = '';
+  if (record === null) {
+    // The record the gate reads (machine check M5), and with --check the table against the committed one.
+    const table = bots.tablePath(args.level);
+    const recordFile = bots.runRecordPath(args.level);
+    io.write(recordFile, bots.runRecordOf(result, { commit: gitWord('rev-parse', 'HEAD'), tree: gitWord('rev-parse', 'HEAD^{tree}'), dataHash: sim.buildData().hash, table }));
+    const ends = result.rides.filter((r) => r.error === null).length;
+    let pass = result.failures.length === 0;
+    let said = `${ends} of ${result.rides.length} rides reached an end without error`;
+    if (args.check) {
+      let committed = null;
+      try {
+        committed = io.read(table);
+      } catch {
+        committed = null;
+      }
+      const diff = committed === null ? null : bots.tableDifference(result.text, committed);
+      if (committed === null) {
+        pass = false;
+        said += `; there is no committed table ${table} to compare with`;
+      } else if (diff) {
+        pass = false;
+        said += `; the table differs from ${table} at line ${diff.line}, commits apart: made "${diff.made.slice(0, 200)}" against committed "${diff.committed.slice(0, 200)}"`;
+      } else said += `; the table equals ${table}, commits apart`;
+    } else said += `; the table was not compared (no --check)`;
+    last = `bots: ${pass ? 'PASS' : 'FAIL'}  ${said}; record: ${recordFile}\n`;
+    if (!pass) code = 1;
+  }
   process.stderr.write(`${result.runs} runs in ${seconds.toFixed(1)} s of wall time: ${(seconds / result.runs).toFixed(2)} s a run. Replay files under ${record === null ? `${bots.REPLAY_FOLDER}/${args.level}` : record}/.\n`);
   if (result.failures.length > 0) {
     process.stderr.write(record === null
@@ -84,6 +125,7 @@ try {
       : `FAILED: ${result.failures.length} of the replays' lines are not whole (see above).\n`);
     code = 1;
   }
+  process.stdout.write(last);
 } catch (error) {
   process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
   code = 1;
