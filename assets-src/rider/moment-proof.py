@@ -116,6 +116,9 @@ elif mode == 'revive':
     folder = os.path.join(ROOT, 'out/work/rider/revive')
     fact = json.load(open(os.path.join(folder, 'revive.json')))
     ages, ticks = fact['promptAges'], fact['riseTicks']
+    if 'lastTicks' in fact:
+        # a run with --last: of the ticks round the safety's end this sheet keeps its last tick and the tick it ends (the sheet of `end` holds each)
+        ticks = [t for t in ticks if t not in fact['lastTicks'] or t in (fact['life'] - 1, fact['life'])]
     cx, cy = round(fact['riseRider']['x']), round(fact['riseRider']['y'])
     reduce = fact.get('reduce') == 'on'
     CW, CH, BIG, BW, BH, LIFT = 240, 200, 4, 240, 170, 30
