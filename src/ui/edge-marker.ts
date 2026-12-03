@@ -263,6 +263,58 @@ export function guideMarkers(forms: { chest: LayoutElement | null; elite: Layout
   return out;
 }
 
+// The cue of an elite that withdraws at a boss's warning (game-plan/ENEMIES-bosses.md l.71: an elite "withdraws
+// off the screen with an edge cue"; game-plan/ENEMIES-elites.md l.19: it "withdraws cleanly off the nearest edge
+// with a gold departure cue (LR70)"; LEAD-RULINGS.md l.96, LR70: "The elite's edge arrow is the same gold").
+// The look names no piece and no moment for it (research/round7/compose/look/hud/RULES.md l.160, l.184), and no
+// setting gives it a time. The lead's word of Dec 2, 10:31 PM MT: build it on the picks below; the three open
+// points (how long, the form, the place along the edge) are with the manager.
+// PICK (ENEMIES-elites.md l.19 names a cue and no form): the cue is the elite's own edge marker as guideMarkers
+// draws it, the backing and the guide arrow at the arrows' dim; no new form.
+// PICK (ENEMIES-elites.md l.19 says "off the nearest edge" and no place along it): the side is the screen's edge
+// with the least ground left to it from where the elite stood, as the director takes it for the return
+// (src/sim/director/index.ts, nearestEdge: "the nearer edge is the one with less ground left to it"); on that
+// side the cue stands at the HUD-safe border's point nearest that place, pointing off the edge. The place is
+// held from the view's middle, as the director holds it, so the cue stays on its edge while the view moves.
+// PICK (ENEMIES-bosses.md l.71 gives the cue no time): it shows from the event eliteWithdrawn while the boss's
+// warning stands (the state's own stage, which boss_warning_s ends), then it is gone; nothing here counts time.
+// PICK (LEAD-RULINGS.md l.109, LR83: the elites' arrows are hidden by offscreen_arrows; the cue is not named):
+// it goes with the setting, as the elite's standing arrow does; the caller asks for it or not.
+export const WITHDRAW_CUE = 'elite withdrawal cue';
+/** An elite that withdrew: the id it had, and where it stood from the view's middle, in L. Remembered by the app (src/app/elite-cue.ts): the state holds a body that left for one tick. */
+export interface Leaving { id: number; rx: number; ry: number }
+/** True while a boss's warning stands in the state. */
+export const warningStands = (state: State): boolean => state.boss !== null && state.boss.stage === 'warning';
+
+/** Where a cue stands on the border: the side by the screen's edges, the point by the HUD-safe rectangle. */
+export function leavingPin(state: State, safe: SafeRect, left: Leaving): { x: number; y: number; side: Side } {
+  const HALF = 2;
+  const view = state.view;
+  const sideways = view.w / HALF - Math.abs(left.rx) <= view.h / HALF - Math.abs(left.ry);
+  // Straight above or below the middle the director takes the side the rider faces.
+  const side: Side = sideways ? (left.rx > 0 || (left.rx === 0 && state.rider.facing > 0) ? 'right' : 'left') : left.ry > 0 ? 'bottom' : 'top';
+  const x = Math.min(safe.right, Math.max(safe.left, view.x + left.rx));
+  const y = Math.min(safe.bottom, Math.max(safe.top, view.y + left.ry));
+  return { x: side === 'left' ? safe.left : side === 'right' ? safe.right : x, y: side === 'top' ? safe.top : side === 'bottom' ? safe.bottom : y, side };
+}
+
+/**
+ * The cues of the elites that withdrew at the warning that stands, as elements to lay over the HUD; none when no
+ * warning stands. `form` is the composed boss's marker (the elite's is that without the boss's mark);
+ * `stripShare` is the top strip as it stands on the screen, as guideMarkers takes it.
+ */
+export function withdrawCues(form: LayoutElement, state: State, lay: WindowLayout, leaving: readonly Leaving[], stripShare?: number): LayoutElement[] {
+  if (!warningStands(state)) return [];
+  const view = state.view;
+  const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
+  return leaving.map((left) => {
+    const pin = leavingPin(state, safe, left);
+    const cue = place(form, `${WITHDRAW_CUE}, ${pin.side}`, pin, pin.side, view, lay, isChevronPart);
+    cue.off = true;
+    return cue;
+  });
+}
+
 /**
  * A marker stands on no part of the HUD: one whose box would lie over a piece pinned to the window's top (the
  * build's slots, the boss's block, the row) goes under that piece instead, by the inset the plan keeps under
