@@ -1,0 +1,286 @@
+# Weapons (agent C) — reports, newest on top
+
+Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
+
+## WEAPONS 4 (Dec 3, 2026, 4:51 AM MT): main 4d7e88cd (T26) merged, and CONTRACT 3 for the weapons (beats, statuses laid and shown, shapes, build.own, the rear hoof, parts, a barrier that stops shots)
+
+The rev is the commit that adds this section. It stands on main 4d7e88cd (T26; CONTRACT 3 is on it), merged in aa07a1de, never rebased. The whole `npm test` and the build were run on this commit itself after it was made, so their numbers, and the two numbers of the evolved Iron Snares' ride, are in the mail WEAPONS 4 and not here (a report cannot hold the measure of its own commit). MEASURED before the commit, on this tree: `npx tsc --noEmit` prints nothing; `npx vitest run tests/sim/weapons --exclude '**/*.real.test.ts'`: 41 files passed, 1260 tests passed, 0 failed (5:00 AM MT).
+
+The row "C, weapons" of src/sim/contract/README.md l.453, a thing a line:
+- `state.shapes`: done (the list of what is not shown is under NOT DONE).
+- `build.own`: done.
+- `weaponFired`, `statusLaid`: worked out and tested, and NOT SENT on this main (fault 19): the weapons send the two only when `EVENT_TYPES` names them (frame.ts, `contract3Events`), which is the day the contract moves the names; no edit of mine is needed then.
+- `enemyHit.shockSpent`: NOT DONE, and not mine to do alone (fault 15).
+- `Enemy.shown`: done.
+- A null `weapon` in the two tests of pick 10: done. tests/sim/weapons/burn.test.ts l.26 (the type the line 47 fills) and tests/sim/weapons/mutation.test.ts l.98 take a null. MEASURED: with `weapon: DataId | null` typed by hand into src/sim/contract/modules.ts l.90 and events.ts l.65 (then put back; `git diff --stat -- src/sim/contract` prints nothing), `npx tsc --noEmit` named those two lines and src/sound/signals.ts l.100 before the change; after it the two lines of mine compile under both types. No assertion changed: a hit whose weapon is null is no line's hit, as before.
+- `Barrier.stopsShots`: done for the Longbow; the Glaive, the Stones and The Wild Hunt's arrows are the helper's next (NOT DONE).
+
+What it holds (all in src/sim/weapons and tests/sim/weapons; no rule of damage changed, MEASURED by the weapons' own tests of before, which pass unchanged but for tests/sim/weapons/mutation.test.ts, whose two reads of the lines' ledger now read `state.build.own`, same assertions):
+- The event `weaponFired` (W3), sent through one function of the frame (`beat`): slot index (-1 for a line), the slot's item id (`mutation_<line>` for a line), the slot's form (`base` for a line), the beat, the place, and `last` on `end` alone.
+  - `fire`: every weapon whose attack starts on its cooldown's clock, from the frame's `cycle`; the Storm Falcons' dive; the Bulwark's wave after a block; the Comet Flail's hurled fireball; a line's effect going off (once a tick for a contact or a scan that acts).
+  - No `fire` by design: the Censer (its beat is `burn`, once on a tick of the circle that burns a foe), the Cathedral's smoke (its star's flash is `fire`), the Lance and the Unbroken Charge on a couched attack (`couchedThrust` in its place, `couched` on the first tick the couch is full), the Spiked Flail (`pass`, a ball crossing the facing), The Wild Hunt's dives (its `fire` is the arrows').
+  - The others: Fireball `land`; Hatchets `burst`; Lance Sunder `burst`; Pyre `second`; Bulwark `block`, `ready`; Snares `snap`, `end`, the Maw's `pull`, `bite`; Bell `land`, `jump`; Blight `jump`, Pestilence `burst`; Mire `end`; Frostfire `shatter`; Ray `end`; Glaive `catch`; Stones `bounce`, `end`; Falcons `summon`, `land`; Stormward `snap`, `end`, `jump`; Unbroken Charge `land`, `block`.
+- The event `statusLaid` (W4) and `Enemy.shown` (E14), both written once a tick at the end of step 7: `shown` in the order of SHOWN_STATUSES, absent when a body shows nothing; `statusLaid` once for a body and a status on the tick the body starts to show it, under the first that laid it. A giant, a boss or a part that takes a hard body's slow for a root or a Freeze is told no `root` and no `freeze`, and shows `slow`.
+- `state.shapes` (W1), written whole at the end of step 7 in the order said (weapons in slot order, then the lines). A shape keeps its id for its whole life; the ids are kept in `state.build.own` (`shapeIds`, `shapeNext`). Shown: Greatsword cut sectors; Lance lane and Sunder circle; Flail and Comet balls; Fireball blast (tell, live); Hatchets and Longbow in flight, hatchet burst; Pyre rings; Horn sector; Bulwark wave; Snares (tell, armed, live); Bell bolts; Mire pools (tell, live); Censer and Cathedral smoke, Cathedral beams; Frostfire rings; Ray beams; Glaive, Stones and dives in flight; Stormward bolts; Unbroken wave; the Fire line's trail, the Steel pulse, the Frost breath.
+- `state.build.own` (W2): the lines' ledgers moved there from the slot they were kept in.
+- `Rider.rearHoof` (O16): the Fire line's trail is laid from it, from the knight's place when it is absent.
+- EnemyForm `part` is read as the boss's (big, counted by steps, a hard body); `child` is a small foe for the lines.
+- `Barrier.stopsShots`: a Longbow arrow ends at the near edge of a barrier that stops shots; what stood before the edge is hit, nothing past it.
+- tests/sim/weapons/contract3.test.ts, 229 tests, no typed number: every weapon at its first rank and its evolved row and every fusion (beats are the contract's and carry the slot's item, index and form; shape ids, starts and kinds hold for a life and no id comes back; the tick lies inside a shape's own life; a status is told laid on the tick a body starts to show it and on no other; the shown order), `fire` counted against the slot's own count of attacks, and the cases of each weapon and each line.
+
+The run hash moves by design (STATED: the contract hashes `state.shapes` when it is not empty and `build.own` when it holds a key; the slots gain the keys `named`, `couchTold`, `born`, `n`, `cast`, `birds`).
+
+PICKS added in this rev (11; the marks are in the code, each with its file and line):
+1. frame.ts, statusLaid: sent once for a body and a status at the end of step 7 of the tick the body starts to show it. A Shock spent and laid again inside one tick is told once; Chill's stacks that a Freeze takes on the tick they are laid are told as the Freeze alone. (Found by the new test: before it, a Doom Bell sent `shock` three times on one body in one tick.)
+2. frame.ts, `smite` is shown on the tick a hit took the bonus, and on that tick only (BALANCE-build.md l.89).
+3. frame.ts, `slow` is shown while slowMult is under the whole, whatever slows the body.
+4. frame.ts, shotStop: of the weapons' shots the Longbow's arrows alone are straight floor-level shots (ENEMIES-behaviours.md l.564).
+5. frame.ts, shotStop: the shot ends where its own circle first touches the barrier.
+6. censer.ts: `burn` once on a tick of the circle that burns a foe, none on a tick that burns none (SOUND.md l.322).
+7. fireball.ts: `land` once a tick, however many blasts land on it (SOUND.md l.287, l.288).
+8. knight_lance.ts (and unbroken_charge.ts): `couchedThrust` in place of `fire`, never both (SOUND.md l.277, l.279).
+9. mutation.ts: a `child` is a small foe (BALANCE-build.md l.157).
+10. storm_falcons.ts: The Wild Hunt's dives send no beat of their start; `fire` is its arrows' (SOUND.md l.318, l.350).
+11. unbroken_charge.ts: `land` once for an attack that hits, on the tick the wave is called (SOUND.md l.346).
+
+Faults of the contract and the plan found in this work:
+- 15. `shockSpent` cannot be told by the weapons: the request EnemyHit (src/sim/contract/modules.ts, l.77 to l.100 on main 4d7e88cd) has no field for it, and the weapons never send the event enemyHit (events.ts l.65 has the field; whoever lands the hit sends it, as with `smite`). Mailed to A (4:23 AM MT). One line mends it: `shockSpent?: true` on the request, copied by enemies.damage and boss.damage as `smite` is. The weapons know it at the hit (frame.ts, the charge taken off the body) and will set it the rev after. No stand-in is possible on my side.
+- 16. WEAPON_BEATS has one name for an attack's start, and The Wild Hunt has two attacks (its arrows, SOUND.md l.350; its falcons' dives, l.318). My pick is PICK 10; a name of its own for the dive would undo it.
+- 17. The events carry the slot's item id (the base id in both forms; `form` says evolved) and `mutation_<line>` for a line. SOUND.md's table of cues (l.1771 on) keys by the evolved ids (`evolved_wyrd_stones`) and by a stage's name for a line. The reader of the sound must map by item and form; nothing in the weapons can send the evolved id without another table.
+- 18. A Freeze laid by another step than step 7 (the Phial, `weapons.freeze`) is told laid at the next end of step 7: the same tick when the field's step is before step 7, the tick after when it is later.
+- 19. The first module that sends an event of contract 3 turns the integration bed red. MEASURED 4:54 to 4:57 AM MT on 8b81b7d3 (this rev before the switch): `npm test` showed tests/sim/integration/run-wide.test.ts, run-wide-block.test.ts and run-away.test.ts failed at "holds at every tick" (the run was stopped there); `npx vitest run tests/sim/integration/run-away.test.ts`: 2 failed, 1169 and 1505 faults, of two kinds: "an event of no kind of the contract: weaponFired" and "... statusLaid". Why: tests/sim/integration/bed.ts l.326 reads `KINDS = EVENT_TYPES`, and the names of contract 3 stand in `CONTRACT_3_EVENTS` (src/sim/contract/events.ts l.222, the contract's pick 14: the sound's count holds one event for each name of EVENT_TYPES). The README's "nothing breaks until he does" (l.447) does not hold for the events: every owner's first sent event of that list does the same. The mend is not mine: the bed reads both lists, or the names move. My stand-in: the switch `contract3Events` of frame.ts, on exactly when EVENT_TYPES names both events; contract3.test.ts sets it for itself and proves the events as they will be sent, and holds two tests of the switch as shipped (it follows EVENT_TYPES; no weapon or fusion sends an event EVENT_TYPES does not name). No test was changed to pass.
+
+NOT DONE:
+- `weaponFired` and `statusLaid` are not sent on this main (fault 19; they are sent with no edit when EVENT_TYPES names them).
+- `shockSpent` (fault 15).
+- A barrier that stops shots and the Rime Glaive, the Rune Stones, The Wild Hunt's arrows (the helper's picks, mailed to me 4:53 AM MT: the glaive turns back at the near edge, a stone turns as at the box's edge, an arrow ends): the helper's next rev on top of this one.
+- Terrain: no weapon reads the level's solids. Only a barrier that stops shots ends an arrow. OWED O19 is CONTRACT 4's by the asks' own line (work/CONTRACT-3-ASKS.md l.293).
+- Shapes not shown: the Blight Curse's threads (a strike on a body has no shape of its own), the Lance's and the Bulwark's tells before the hit, The Wild Hunt's arrows, the Unbroken Charge's lane, the Comet's hurled fireball in flight, the Holy and Blight lines, the Storm line's arc.
+- The Censer's heal ledger (O21, not owed).
+- No bots ride and no play proof (not asked).
+
+## WEAPONS 2 (Dec 3, 2026, 3:34 AM MT): the loosened test put back, two fixed cases added
+
+The rev is the commit that adds this section. Its code and tests are those of 49bd35d9 (the section below) with two files of tests changed. The whole `npm test` and the build were run on this commit itself after it was made, so their numbers are in the mail WEAPONS 2 and not here (a report cannot hold the measure of its own commit).
+
+What changed since 49bd35d9 (the lead's word of 3:29 AM MT: no test is weakened):
+- tests/sim/weapons/iron_snares.real.test.ts is again the file of 1bee5b9, byte for byte (MEASURED: `git diff 1bee5b9 HEAD -- tests/sim/weapons/iron_snares.real.test.ts` prints nothing): the evolved ride asks damage inside the fight again.
+- tests/sim/weapons/iron_snares.test.ts, four tests added (two cases, each at the giant's and the boss's hurt radius of the data), no ride in them:
+  - a boss that stands on a jaw is bitten by every bite of it, each the row's hit;
+  - a boss the knight stands on is struck by no jaw, and why: the ring's radius is more than the trigger's reach and the boss's hurt circle together.
+- No file of src/ changed.
+
+Why the fight's damage of the evolved ride moved (MEASURED by a trace of the same ride on three trees, a test file of my own that is not committed; `B` lines are the giant's attack, phase and step, `HIT` lines the Snares' hits in the fight):
+- What it is: the Giant Boar Raider's own helpers. The loop of the giant is hook, hook, Warcry Rally; the cry calls the helpers; two of them walk onto a jaw and are bitten once each (10.8 and 10.8).
+- On fa0ae7a1 (49bd35d9): the cry's tell at +370 ticks of the fight, its strike at +436, the two bites at +564 and +578 of the 600 ticks the ride goes on.
+- On d8ad8b5b with the pull over its time (ef2a1630): no `warcry` in the whole trace. The first hook struck at +114; at step 1 the hook went from `approach` (+220) to `rest` (+310) with no tell and no strike; at the loop's last step the attack reads `hook` in the phase `opening` (+406), again with no tell; no helper was called and the Snares dealt 0.0. The knight stood on the giant's body, 0.35 L from its centre, from +240 to the end.
+- On d8ad8b5b with the pull asked whole (1bee5b9): the knight was moved about the giant (0.24 to 0.96 L from its centre), helpers stood on the field by +480, and the bites came at +531 and +580.
+- What in t22 changed it: with the knight standing on the giant's body, the giant of d8ad8b5b played neither its second hook nor its cry; the giant of fa0ae7a1 plays both (tell at +220 and strike at +286 of the second hook, then the cry). src/sim/rider and src/sim/boss are the only folders of src/ that differ between the two mains (MEASURED by `git diff --stat d8ad8b5b fa0ae7a1 -- src`). The cry gives way to the plain attack when the way-out check finds the rider no place clear of it (src/sim/boss/index.ts l.1010, LR29), so my reading is the rider's side of the way-out check over a body (addendum 008, rules 3 and 4): STATED from the two traces, not proved rule by rule; which rule let the second hook strike is UNKNOWN. The rides also part long before the fight (equal at tick 3600, different at 5400).
+- So the test hangs on no random luck (the same tree gives the same ride), and it does hang on the ride: on the cry being played, and on a helper reaching a jaw in the last 36 ticks of the 600. The two fixed cases above ask the same damage of a fixture.
+
+MANAGER (a finding, not tuned): the Maw of the Pit and a boss the knight stands against.
+- The plan: the Maw's four jaws lie "at 2.2 L round the knight at 45, 135, 225 and 315 deg from the facing" (game-plan/BALANCE-weapons.md l.134; l.635 "four snares in a ring at 2.2 L"); a foe springs a jaw when its hurt circle touches the trigger circle, `w_snares_trigger_radius_L` = 0.4 (l.618); a giant's and a boss's hurt radius is 0.80 L (game-plan/BALANCE-feel.md l.498, l.500); a boss enters at least 4 L from the knight (game-plan/ENEMIES-bosses.md l.79).
+- What follows (computed from those numbers, and held by the new fixed case): a jaw springs on a boss only when the boss's centre is within 1.2 L of the jaw, so not while the knight is nearer than 1.0 L to the boss's centre, and not on a boss that stands straight ahead of, behind or beside him at any distance (the nearest jaw is then 1.56 L from the boss's centre). It does bite a boss that stands 1.0 to 3.4 L from the knight within about 33 deg of one of the four diagonals.
+- MEASURED in the real loop: to the boss 0.0 in all three evolved rides (the ride's knight rides straight onto the boss). The ranks' line behind the knight does strike it (rank 1 ride: to the boss 62.1 on fa0ae7a1).
+- My pick: leave the rule as the plan has it. The jaws are a ring for what closes on the knight; the pull does not move a boss; a player bites a boss by holding it on a diagonal at the ring's distance. If the manager wants the Maw to strike a boss the knight stands against, that is a change of the plan's line 134 (the ring's radius or its place), not of my code.
+
+Standing from the section below, unchanged: the PICK marks (79 in 24 files), fault 13 (Halo for a line's own kill: the lead's word of 3:29 AM MT, my pick stands), fault 14, and NOT DONE (all of CONTRACT 3: on origin/agent/contract-3 83b27c6f by A's mail of 3:26 AM MT, not on main; H13 there: when burn.test.ts l.47 and mutation.test.ts l.98 take a null weapon, tell A).
+
+## WEAPONS on T22 (Dec 3, 2026, 3:28 AM MT): holds main fa0ae7a1 and the helper's 035c7207
+
+The rev is the commit that adds this section; the code and the tests are those of 430c8666 (on which all below was run) but for one comment of a test that came with the helper's 035c7207. src/data/MANIFEST.json is not moved by me (it is main's: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json work/PICKS.md src/sim/contract package.json` prints nothing, MEASURED).
+
+What came in since bcd75f4 (the rev of the section below):
+- 3c180de: tests/sim/weapons/real_ride.ts takes a fusion (its one check row); frostfire_maelstrom.real.test.ts, cathedral_of_dawn.real.test.ts. OWED O15, my half.
+- 77dd1f8: frame.ts `frozen(f, e)`, the one reader of a Freeze; frostfire_maelstrom.ts reads it. OWED O24.
+- 1a4aa38: three stand-ins of mutation.ts end (the lead's yes of 2:35 AM MT). OWED O17, O18, O20.
+  - frame.ts `deal(state, ctx, e, sent, charge?)` is ONE damage event: the hit under it (a weapon's Rot and a weapon's own Shock inside), then a line's Shock gain, then a line's Rot gain above the weapon's, each cut to its line's ledger and the build's, and written to both by the share of the sent amount the body took. `hit()` and `dotTick()` go through it. A Shock carries the line that owns its charge.
+  - mutation.ts `pushOf`: the lines' push on one body is a sum over a rolling second (`mutation_cc_cap`, its second word), kept on the body.
+  - mutation.ts `payHalo`: Halo is paid for a kill before the Thurible's heal of the same kill (censer.ts calls it), and at the start of `tickMutations` for kills not yet asked.
+  - real_ride.ts reads the Curse's `marks` and `threads` for blight_curse alone (the helper's fault of 2:49 AM MT).
+  - mutation.test.ts: six new tests, "the rules that were stand-ins until T21".
+- 778be87: merge of agent/weapons-2 6329ac4: the_wild_hunt.real.test.ts, stormward_snares.real.test.ts. OWED O15, whole.
+- 1bee5b9: merge of main d8ad8b5b (BATCH 1, DV15). No conflict.
+- ef2a1630: plan_words.ts reads the data's views and nothing else (`proseNumber`, `proseNumbers`); the table of plan files and lines is gone. OWED O23.
+  - The Maw's jaws stand at the angles of the view `w_snares_ring_deg_evolved`, in their written order.
+  - The Maw's pull is asked over the time of the view `w_snares_pull_s_evolved`, in equal steps a tick, of every foe within the pull radius on that tick (it was asked whole on the tick a jaw sprang). A jaw is kept until its pull has ended.
+  - iron_snares.test.ts: the pull carried tick by tick to its end; plan_words.test.ts: each name is a view.
+  - iron_snares.real.test.ts, the evolved ride: the fight's own seconds are no longer asked (see the fault below).
+- 430c8666: merge of main fa0ae7a1 (T22). No conflict, nothing mended.
+
+MEASURED on 430c8666:
+- `npm test`, 3:17 to 3:26 AM MT: exit 0. Test Files 257 passed, 1 skipped (258). Tests 3607 passed, 0 failed, 43 skipped (3650). The skipped file is tests/sim/rider/rise.test.ts (not mine).
+- `npx tsc --noEmit`: exit 0.
+- `npm run build`: exit 0; dist/ holds 702 files, 14,899,832 bytes.
+- The rev itself is 430c8666 + the merge of agent/weapons-2 035c7207 (a83ecebc: a comment of tests/sim/weapons/stormward_snares.real.test.ts and the helper's report file, no assertion changed, STATED by the helper and read in the diff's names) + this file. On a83ecebc: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/weapons/stormward_snares.real.test.ts`: 1 file, 1 passed. The whole `npm test` was NOT run again on a83ecebc.
+- The helper's own whole run on its merge of fa0ae7a1 (STATED by the helper, 3:28 AM MT): the same counts.
+- On the tree before T22 (ef2a1630's code on main d8ad8b5b), 2:59 to 3:09 AM MT, with the evolved ride's old assertion: exit 1; 249 files passed, 1 failed; 3517 passed, 1 failed, 34 skipped. The one red was tests/sim/weapons/iron_snares.real.test.ts, "owned at its evolved form from the start" (`dealtInFight` 0): fault 12 below. That tree was not run whole again after the mend; the T22 tree was.
+
+The count that plays today (MEASURED, tests/sim/weapons/plays.test.ts in the run above): 18 of 18 weapons, 18 of 18 evolved forms, 6 of 6 fusions send damage under their own id, carried alone over still bodies (step 7 alone). In the real loop: 17 `.real.test.ts` files, the 13 weapons of before and the four fusions of Phase 2.
+
+The real rides of this rev (MEASURED with `RIDE_FACTS`, the first level to the first fight and one checkpoint into it):
+- iron_snares base: fight at tick 18180, stopped at 18780; dealt 4233.9 (in the fight 63.2, to the boss 62.1); a second 13.53, an active second 16.94 of 250; replay true at 34 checkpoints
+- stormward_snares fusion: fight at tick 18180, stopped at 18780; dealt 15294.0 (in the fight 122.8, to the boss 122.8); a second 48.86, an active second 65.08 of 235; replay true at 43 checkpoints
+- frostfire_maelstrom fusion: fight at tick 18180, stopped at 18780; dealt 9128.7 (in the fight 545.6, to the boss 524.0); a second 29.17, an active second 48.82 of 187; replay true at 40 checkpoints
+- the_wild_hunt fusion: fight at tick 18180, stopped at 18780; dealt 24146.7 (in the fight 1384.7, to the boss 1384.7); a second 77.15, an active second 78.40 of 308; replay true at 40 checkpoints
+- iron_snares evolved: fight at tick 18180, stopped at 18780; dealt 12922.9 (in the fight 21.6, to the boss 0.0); a second 41.29, an active second 51.69 of 250; replay true at 43 checkpoints
+- cathedral_of_dawn fusion: fight at tick 18180, stopped at 18780; dealt 5627.4 (in the fight 479.1, to the boss 468.3); a second 17.98, an active second 26.93 of 209; replay true at 37 checkpoints
+
+PICK marks (MEASURED by `rg -c` of comment sentences that open with the word, src/sim/weapons): 79 in 24 files. Two are new since bcd75f4, one is reworded:
+- frame.ts l.494 (BALANCE-build.md l.198): a line's gain is written to the ledgers by the share of the sent amount the body took, so overkill and warded damage are not charged.
+- mutation.ts l.210 (BALANCE-build.md l.172, l.194): the sum of a second is taken after f and before the class's share.
+- iron_snares.ts l.84 (BALANCE-weapons.md l.622), reworded: the plan names the pull's distance and time, and not who is pulled once it has begun; every foe within the pull radius on a tick is asked that tick's step.
+
+Faults and things seen:
+12. The Maw of Iron in the fight (MEASURED, the evolved real ride, `dealtInFight` and `toBoss`): 21.6 and 0.0 on 1bee5b9 (main d8ad8b5b, the pull asked whole); 0.0 and 0.0 on the same main with the pull asked over its time; 21.6 and 0.0 on fa0ae7a1 with the pull asked over its time. The knight of the ride rides onto the boss, the boss stands inside the ring of jaws (BALANCE-weapons.md l.134) and no jaw springs on it; what the jaws bite in the fight is a body of the fight's wave that walks onto one, and whether one does turns with any change of the ride. The test asked `dealtInFight > 0` of that; it no longer does for the evolved form, and says why. The rank 1 ride asks both the fight and the boss.
+13. Halo and a line's own kill (BALANCE-build.md l.160, "per credited kill"; l.200, "Resolve mutation before weapon on a shared kill"): Halo is paid for a kill a line's own strike makes at the next asking (the Thurible's heal, or the next tick's start), not inside the strike. Whether the plan asks more: UNKNOWN.
+14. The Stormward Snares in the fight: on main d8ad8b5b its ride did not strike the boss (STATED by the helper, 2:49 AM MT: a snare lay 0.07 L short); on fa0ae7a1 it does (MEASURED, the line above). Its test asks neither the fight's seconds nor the boss.
+
+NOT DONE:
+1. Waits for CONTRACT 3: the rear hoof point (O16), terrain's clip of a line's reach by `solidsOf` (O19), `weaponFired` with its beats (`second`, `burn`, `last?` at `end`), `statusLaid`, `shockSpent`, `state.shapes`, `Enemy.shown` (O22), the form 'part' (frame.ts sorts by form in three places), a barrier's `stopsShots`.
+2. The Censer's ledger of the per-kill weapon heals stays in its own state (O21): it moves to the frame only when a second healing weapon comes.
+3. The check's columns that the game cannot meet (faults 1 to 11 below): none is mended, each is built as the rule says.
+4. No ride of the bots and no play proof by me (not in my order).
+
+## WEAPONS on T21 (Dec 3, 2026, 2:33 AM MT): one rev for agent/weapons and agent/weapons-2
+
+The rev is the commit that adds this section; the code and the tests are those of 0a6f039, on which all below was run. It holds main d3960359 (T21 LANDED, the bed 21B) and the helper's 656230e.
+
+What came in since 2c7c1f7:
+- 9a48908: merge of agent/weapons-2 97ddf21 (the helper's report file, main b9888f8). No conflict.
+- ca1b387: merge of main d3960359. No conflict, nothing mended. src/data/MANIFEST.json, work/PICKS.md and src/sim/contract/ are main's (MEASURED: `git diff --stat origin/main HEAD -- src/data/MANIFEST.json work/PICKS.md src/sim/contract` prints nothing).
+- a4b8415: merge of agent/weapons-2 656230e (its report file alone). No conflict.
+- 0a6f039: one new file, tests/sim/weapons/plays.test.ts (4 tests).
+
+MEASURED on 0a6f039:
+- `npm test`, 2:22 to 2:32 AM MT: exit 0. Test Files 211 passed (211). Tests 3085 passed, 0 failed, 35 skipped (3120). tests/sim/integration/run-wall.test.ts is green.
+- The same on ca1b387 (before plays.test.ts), 2:09 to 2:18 AM MT: 210 files passed (210); 3081 passed, 0 failed, 35 skipped (3116).
+- `npx tsc --noEmit`: exit 0.
+- `npm run build`: exit 0; dist/ holds 698 files, 13.08 MiB.
+- What differs from origin/main d3960359 (`git diff --name-only origin/main HEAD`): 14 files of src/sim/weapons, 25 of tests/sim/weapons, 2 of work/reports. Nothing else.
+
+The count that plays today (MEASURED, tests/sim/weapons/plays.test.ts, its log line "PLAYS: 18 weapons, 18 evolved forms, 6 fusions", all four tests green):
+- 18 of 18 weapons at rank 1, 18 of 18 evolved forms, 6 of 6 fusions: each, carried alone, sends damage under its own id within one checkpoint's time over a field of still bodies. This is step 7 alone with the tests' stand-in of the enemies' damage (tests/sim/weapons/helper.ts), not the real loop.
+- `weaponOf` throws on no id of the data (registry.test.ts, green in the run above).
+- In the real loop (STATED from the files, all green in the run above): 13 weapons have a `.real.test.ts` (the eight of Phase 2 and blight_curse, censer, frost_horn, iron_bulwark, thunder_bell); whole_run.test.ts rides the first Ride's pool and the fusions in its reach. The four fusions of Phase 2 have no ride in the real loop yet.
+- Against the plan's check rows: each of the 8 weapons and 4 fusions of Phase 2 has its own test file reading its rows (the numbers and where a row cannot be met are in the sections below, faults 1 to 11).
+
+PICK marks in the Phase 2 files (MEASURED by `rg -c` of comment sentences that open with the word): 42 in 11 files. Mine 16: cinder_hatchets 3, iron_snares 3, plague_mire 4, frostfire_maelstrom 4, cathedral_of_dawn 2. The helper's 26: saints_ray 2, rime_glaive 2, rune_stones 5, storm_falcons 8, the_wild_hunt 5, stormward_snares 4. The helper's count of 26 was right and my 25 was wrong (storm_falcons holds 8). `node tools/picks.mjs --check` is red on this tree as on any tree with new marks (work/PICKS.md is the lead's).
+
+NOT DONE:
+1. A ride in the real loop for each of the four fusions of Phase 2 (the one change of tests/sim/weapons/real_ride.ts; the lead's yes of 1:30 AM MT). Next.
+2. The five stand-ins of mutation.ts stand: the rear hoof point is the rider's place; the Shock and Rot marks' further damage is not charged to the ledgers; the cc cap's push is held for each request; terrain clips nothing; Halo is paid after the weapons' kill heals.
+3. Nothing of CONTRACT 3 (not cut yet): `weaponFired` (with `last?` at the beat end, V8), `statusLaid`, `shockSpent`, `state.shapes`, `Enemy.shown`, the form 'part' (B15: frame.ts l.373, l.406, l.512 sort by form), a barrier's `stopsShots` (the sand ridge, ENEMIES-behaviours.md l.564).
+4. plan_words.ts still reads seven numbers out of the plan's prose by a stand-in; it ends when DV14 is on main (`w_snares_ring_deg_evolved` is not in src/data on d3960359, MEASURED by `rg`).
+5. frostfire_maelstrom.ts reads a Freeze by the status name (STAND-IN); a reader in frame.ts ends it.
+6. The check's columns that are the model's own counts and that the game cannot meet are listed as faults 1 to 11 below; none is mended, each is built as the rule says.
+
+A slip of mine: my mail to the helper of this stretch is headed 2:33 AM MT; it was sent near 2:22 AM MT by the clock.
+
+## Notes after the rev (Dec 3, 2026, 1:32 AM MT by the clock; my two S1 mails are headed 1:34 AM, two minutes fast)
+
+- The lead, 1:30 AM MT: 2c7c1f7 is not listed while run-wall.test.ts is red on it. It is green on main b9888f88 (STATED by the lead; not run by me). After T21 LANDED: merge main and agent/weapons-2 97ddf21 (its report file and main alone, STATED by the helper), run the whole, mail one green rev for both branches.
+- A real ride a fusion: yes after T21 LANDED, by the one change of tests/sim/weapons/real_ride.ts, with the stand-ins' end (the lead).
+- S1 of the CONTRACT 3 list, answered to the lead and the mapper (STATED, read in the plan): the weapons' shots end at no solid prop (GAME-PLAN-systems.md l.451; BALANCE-feel.md l.326, `blocks_shots_and_marks = false`). The plan has no line on a ring's wall or a map wall for the player's weapons; my pick is that they end at no wall. A solid clips a push only (BALANCE-build.md l.112).
+- The count of the helper's PICK marks: I count 25 comment lines that open with the word, the helper 26 words (storm_falcons.ts 8, one inside a sentence). `npm run picks` settles it at the merge.
+
+## WEAPONS P2, C1 + C2 + C3 — rev 679cb94 (Dec 3, 2026, 1:22 AM MT)
+
+### What the rev holds
+
+- All 18 weapons and all 6 fusions of the data have a file. `tests/sim/weapons/registry.test.ts`: `NOT_YET` is empty; `weaponOf` throws on no weapon and no fusion of the data.
+- C3, mine (86b8bbf, c824f62), each a new file and a new test, one line of registry.ts:
+  - `src/sim/weapons/frostfire_maelstrom.ts`, `tests/sim/weapons/frostfire_maelstrom.test.ts` (15 tests)
+  - `src/sim/weapons/cathedral_of_dawn.ts`, `tests/sim/weapons/cathedral_of_dawn.test.ts` (15 tests)
+- C3, the helper's (agent/weapons-2 b9c8865 merged as 5f57004, b01fe1b merged as 679cb94): `the_wild_hunt.ts` (19 tests), `stormward_snares.ts` (21 tests). The first merge brought main 89d4251 with it.
+- Exports added to files of this wave, no rule changed: `iron_snares.ts` (`Snare`, `drop`, `spring`, `dropOnCooldown`), `pyre_nova.ts` (`bandAt`), `saints_ray.ts` (`inBeam`), the helper's `storm_falcons.ts` (`Flock`, `flock`).
+- The two Phase 1 tests mended, by the lead's word of 1:03 AM MT (86b8bbf): `ground.test.ts` measures the Ray's turn at every rank and both facings; `recipes.test.ts` holds the pool against the data.
+
+### MEASURED
+
+- `npm test` on 679cb94, started 1:16 AM MT: Test Files 183 passed, 1 failed (184); Tests 2718 passed, 1 failed, 32 skipped (2751). The one failure is `tests/sim/integration/run-wall.test.ts` "in a real fight a push meets the ring's wall": another owner's, named by the lead as going green on the bed.
+- `npx tsc --noEmit` on 679cb94: clean. `npm run build` on 679cb94: exit 0, dist/ 698 files, 13.06 MiB.
+- `npm test` on c824f62 (before the last merge), 1:11 AM MT: files 182 passed, 1 failed; tests 2695 passed, 1 failed, 32 skipped. Same one failure.
+- Frostfire Maelstrom, one still ordinary foe at half the radius, by a probe at 1:21 AM MT: 47.55 against the check's 46.9 (see Faults 7).
+- The helper's per-file numbers for its two fusions are STATED by it (136 passed in 8 files at b9c8865; 187 passed in 9 files at b01fe1b); the whole run above holds them.
+
+### PICKS of Phase 2 (41 comment lines that open with the word, in 11 files)
+
+Mine, 16: the 10 of C1 below, and
+- `frostfire_maelstrom.ts` (4): a ring grows for the Pyre's hit span `w_pyre_hit_s`, with the Pyre's start radius and band (BALANCE-weapons.md l.1033, l.1115, l.1239: the time stands in words alone); the ice ring starts on the tick the cooldown starts, no wind-up (l.1032); a shatter does not thaw the foe (l.1115); the Burn's basis is the fire ring's hit without the shatter (l.1115; check_weapons.py l.490).
+- `cathedral_of_dawn.ts` (2): the flash is one tick, the tick its cooldown starts, no wind-up (l.1129); a foe two beams cross is hit once a flash (l.1129).
+
+Helper's, 25: the 16 of C2 below, `the_wild_hunt.ts` (5), `stormward_snares.ts` (4). They are listed with their plan lines in its mails and its report file.
+
+Stand-ins, not PICKs: `plan_words.ts` (below); `frostfire_maelstrom.ts` reads the frame's Freeze mark `status.frozenUntil` by name, since frame.ts exports no reader and is not edited before T21 LANDED.
+
+### Faults of the plan or the data (added to the six below)
+
+7. Frostfire Maelstrom, the shatter share. check_weapons.py l.457 has `shatter_share=0.4`; BALANCE-weapons.md l.1116 says "Freeze immunity of 4.0 s stops every second pair". By the settings (status_freeze_s 0.75 + status_freeze_immunity_s 4.0 against a 2.4 s cooldown) a still ordinary foe shatters on 1 pair in 2, a share of 0.5. MEASURED 47.55 against 46.9, inside the check's tolerance; the test holds the column to the tolerance and counts the shatters exactly.
+8. Frostfire Maelstrom on an elite: boss_freeze_resistance halves the Freeze to 0.375 s, shorter than the 0.6 s delay, so the fire ring never shatters an elite, a giant or a boss with these settings (MEASURED in the test, computed from the settings). The plan's words (l.1115) do not say whether that is meant.
+9. Cathedral of Dawn, `One target` 27.6 and `Crowd` 209.8 are the model's own counts (beam_lone_share 0.3; H foes in the smoke; 1.2 foes a beam, check_weapons.py l.501 to l.508). No one crowd a run can stand up gives them. The test runs the whole cases either side of each count and reads the column between them.
+10. Cathedral of Dawn, "turned with the facing" (l.1130): the row's six beams 60 deg apart are the same star after a half turn, and the knight faces only the screen's right or left, so the turn cannot be seen or tested with this row.
+11. Cathedral of Dawn, the smoke's tick 0.25 s is 15 ticks; one rank of the attack speed upgrade (up_attack_speed 0.03) shortens it by less than a whole tick, so it changes nothing until more ranks are held (MEASURED: the test uses the upgrade at every rank).
+
+### NOT DONE
+
+- No `.real.test.ts` for the four new fusions: the order asks it of the weapons of C1 and C2; `tests/sim/weapons/real_ride.ts` reads `checkRows`, which holds no fusion's row.
+- The five stand-ins of mutation.ts; `weaponFired` and its beats, `statusLaid`, `shockSpent`, `state.shapes`, `Enemy.shown` (wait on T21 LANDED and CONTRACT 3).
+- plan_words.ts onto the data's views (waits on DV14 reaching main).
+- A reader of the Freeze in frame.ts (waits on T21 LANDED).
+
+## WEAPONS P2, C1 + C2 — rev 2232e3e (Dec 3, 2026, 1:02 AM MT)
+
+### What the rev holds
+
+- C1 (mine, commit 0ac9fc0): four weapons, each one new file, ranks 1 to 5 and the evolved form.
+  - `src/sim/weapons/cinder_hatchets.ts` (Cinder Hatchets, Wildfire Axes)
+  - `src/sim/weapons/pyre_nova.ts` (Pyre Nova, its evolved form)
+  - `src/sim/weapons/iron_snares.ts` (Iron Snares, Maw of the Pit)
+  - `src/sim/weapons/plague_mire.ts` (Plague Mire, its evolved form)
+  - `src/sim/weapons/plan_words.ts`: a stand-in reader of the seven numbers that stood in the plan's prose alone (see Faults 5).
+  - `src/sim/weapons/registry.ts`: four imports and four LIST lines, nothing else.
+  - Tests, all new files: `tests/sim/weapons/{cinder_hatchets,pyre_nova,iron_snares,plague_mire}.test.ts`, the four `.real.test.ts`, `plan_words.test.ts`.
+- C2 (helper, agent/weapons-2 at 866caa2, merged as a878210): `saints_ray.ts`, `rime_glaive.ts`, `rune_stones.ts`, `storm_falcons.ts`, each with its `.test.ts` and `.real.test.ts`, and four registry lines.
+- `tests/sim/weapons/registry.test.ts` (017e4d0): `weaponOf` throws on no weapon of the data (all 18); the four fusions with no file yet are named in `NOT_YET` and the list is held against the data, so it must end empty at C3.
+- 2232e3e: `iron_snares.ts` exports `Snare`, `drop`, `spring` for the helper's Stormward Snares. No rule changed.
+
+### MEASURED
+
+- `npm test` on 017e4d0, started 12:53 AM MT: Test Files 3 failed, 177 passed (180); Tests 3 failed, 2626 passed, 32 skipped (2661). The plan-values check and `tsc --noEmit` ran before vitest in that command and did not stop it.
+- The three failures, by name:
+  1. `tests/sim/integration/run-wall.test.ts` "in a real fight a push meets the ring's wall". Not of the weapons. The helper MEASURED it failing at b2d80f9 too (my 4a01d04 + main, before C1 and C2); I did not run that rev myself (STATED from its mail).
+  2. `tests/sim/weapons/ground.test.ts` "the Saint's Ray ... no file turns it yet". Mine, of Phase 1. It asserts `WEAPONS['saints_ray']` is undefined and says in its own comment that it fails when the Ray gets its file. The Ray has its file now.
+  3. `tests/sim/weapons/recipes.test.ts` "holds ten weapons, and the two fusions whose parents are both in it". Mine, of Phase 1. It asserts no fusion without a file has both parents in the pool. With all 18 weapons in, the four fusions not written yet break it. It goes green by itself when the four fusions are in (STATED, not run).
+- 2 and 3 are NOT mended in this rev. Both are files that stood before Wave 0, and the rule is new files only until T21 LANDED. I wrote the mend (the Ray's turn measured at every rank and both facings in ground.test.ts; the pool held against the data in recipes.test.ts), MEASURED it green at 12:58 AM MT (`npx vitest run tests/sim/weapons/ground.test.ts`: 48 passed; `recipes.test.ts` + `registry.test.ts`: 28 passed), and took it back out of the tree. It is not in any commit. It waits on the lead's word.
+- On 2232e3e (only iron_snares.ts differs from 017e4d0): `npx tsc --noEmit` clean; `npx vitest run tests/sim/weapons/iron_snares.test.ts tests/sim/weapons/iron_snares.real.test.ts`: 2 files, 36 passed; `npm run build`: exit 0, dist/ 698 files, 13.05 MiB. The whole `npm test` was NOT run again on 2232e3e.
+- Per-file runs of C1, 12:40 to 12:52 AM MT: cinder_hatchets.test 39 passed; pyre_nova.test 40; iron_snares.test 34; plague_mire.test 27; the four `.real` tests 8; plan_words.test 9; registry.test 3.
+- The helper's own per-file numbers (STATED by it, not run by me apart from the whole run above): saints_ray 42; rime_glaive + engine-math 64; rune_stones + engine-math 79; storm_falcons + engine-math 69.
+
+### PICKS (26 comment lines that open with the word, in 7 files)
+
+Mine, 10:
+- `cinder_hatchets.ts` (3): Quiver's extras fly outside the fan's edges, left edge first, and a one-hatchet row's spacing is the whole fan (BALANCE-build.md l.24); the burst is on the tick the hatchet ends, at the place of the last body it hit (BALANCE-weapons.md l.392 against l.379 and l.381); the burst lays Burn too (l.393).
+- `iron_snares.ts` (3): the armed life runs from the arming tick (l.619); the Maw's pull is asked whole on the spring tick and the 0.40 s is not read (l.622); the first bite is on the spring tick (l.623).
+- `plague_mire.ts` (4): "the others" are the pools of the same cast (l.948); the spots are chosen as the cast starts (l.141, l.968); the first tick is as the pool opens (l.141); Rot is laid after all the pools' ticks of one simulation tick (l.951).
+
+Helper's, 16: `saints_ray.ts` (2), `rime_glaive.ts` (2), `rune_stones.ts` (5), `storm_falcons.ts` (7). Its mails counted 17 (3 in saints_ray.ts); I count 2 there by `rg` of comment lines opening with PICK. The difference is not resolved.
+
+Not a PICK but a stand-in: `plan_words.ts` reads seven numbers from the plan's kept timing-table cells and the mire's place-rule words. That is against ruling O9 until the data's views land (DV14 0cfdf524 on agent/data-views, not on main). It ends then: `proseNumber` only, the ring's angles from the list `w_snares_ring_deg_evolved`, the pull over `w_snares_pull_s_evolved`.
+
+### Faults of the plan or the data
+
+1. `game-plan/model/check_weapons.py` l.418, `up = min(1, life/cd)`, against the rule at BALANCE-weapons.md l.948: Plague Mire at ranks 4, 5 and evolved deals more than the check column. MEASURED in plague_mire.test.ts: 7.47 against 6.4; 9.8 against 8.4; 17.07 against 12.8. The tests hold those rows to the rule's settings and show the fault.
+2. Cinder Hatchets, the burst's place: BALANCE-weapons.md l.379 and l.381 against l.392.
+3. Cinder Hatchets, the Crowd column is the model's find rate (check_weapons.py l.186, `hr`), which no run can reproduce. The test shows only that it stands under count × (1 + pierce) × damage. The one-target test reads the model's target width (15 deg) from check_weapons.py l.185.
+4. Maw of the Pit cannot reach a boss the knight rides onto. MEASURED by a probe on the first fight of LA1, evolved: boss hurtRadius 0.8, the nearest armed jaw 1.37 L outside its hurt circle, damage to the boss 0. The check's "Boss in reach" 26.9 assumes the boss stands on a jaw. `iron_snares.real.test.ts` therefore does not ask the boss strike of the evolved form (reason in its comment).
+5. Seven numbers stood in prose alone: BALANCE-weapons.md l.130 (pyre), l.134 (snares), l.1304, l.1329; timing table header l.122, hatchets l.129, mire l.141. Now views on DV14, not on main.
+6. Reported before and standing: BALANCE-weapons.md l.124, l.346, l.48 to l.58; ENEMIES-behaviours.md l.163.
+
+### NOT DONE
+
+- C3: the four fusions (cathedral_of_dawn and frostfire_maelstrom mine; the_wild_hunt and stormward_snares the helper's). `NOT_YET` in registry.test.ts still names all four.
+- The five stand-ins of mutation.ts (wait on T21 LANDED and CONTRACT 3).
+- `weaponFired` and its beats, `statusLaid`, `shockSpent`, `state.shapes`, `Enemy.shown` (wait on CONTRACT 3).
+- plan_words.ts onto the data's views (waits on DV14 reaching main).
+- The mend of ground.test.ts and recipes.test.ts (waits on the lead's word or T21 LANDED).

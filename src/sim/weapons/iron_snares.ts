@@ -1,0 +1,188 @@
+// Weapon 11, the Iron Snares (game-plan/BALANCE-weapons.md l.603 to l.652; timing l.134). Aim: a fixed
+// pattern behind the knight; drops on every cooldown. A snare lands at the end of the wind-up, arms a set
+// time after, and springs when a foe's hurt circle touches its trigger circle: the snap hits every foe in
+// the snap radius once, roots it and lays Bleed. Evolved (Maw of the Pit): four jaws in a ring round the
+// knight; a jaw that springs pulls the foes near it in and bites three times.
+// Area scales the snap radius and the Maw's ring and jaws; Duration lengthens the armed life; attack speed
+// shortens the cooldown; Projectile count, Projectile speed and pierce do nothing; a crit rolls for each
+// foe of each snap or bite. Snares stay on the ground.
+import { cos, sin } from '../../core/math';
+import type { Json, JsonObject, Tick, Vec } from '../contract/index';
+import {
+  addBleed, animScale, beat, byNearThenOld, cycle, DEG, dist, facingAngle, foes, hit, inCircle, LEFT, nameOf, num,
+  ownList, ownNumber, periodS, push, root, row, rowHas, show, strikeProps, TURN,
+} from './frame';
+import type { Fire, WeaponDef } from './frame';
+import { planWord, planWords } from './plan_words';
+import { sized } from './shapes';
+
+export interface Snare extends JsonObject {
+  x: number; y: number;
+  /** The tick it arms, and the tick it vanishes when nothing has sprung it. */
+  armAt: Tick; until: Tick;
+  /** The tick it sprang, -1 while it waits; the bites it has begun; the bodies its live snap or bite has hit. */
+  sprungAt: Tick; bites: number; hit: number[];
+  /** The tick it was dropped, and its own number for the scene (frame.ts, nameOf). */
+  born: Tick; n: number;
+}
+
+/** The places of one drop. */
+function places(f: Fire): Vec[] {
+  const at = f.state.rider.pos;
+  const count = row(f, 'count');
+  const facing = facingAngle(f.state);
+  const out: Vec[] = [];
+  if (rowHas(f, 'bites')) {
+    // "Evolved: four snares at 2.2 L round the knight at 45, 135, 225 and 315 deg from the facing" (l.134):
+    // the row's count of jaws, evenly round the knight from the first angle; Area scales the ring (l.626).
+    const ring = sized(f, planWord('w_snares_ring_L_evolved'));
+    const degs = planWords('w_snares_ring_deg_evolved');
+    for (let i = 0; i < count; i++) {
+      // The plan's own angles in their written order; a jaw past the list stands evenly on from the first.
+      const a = facing + LEFT * (degs[i] ?? degs[0]! + (i * TURN) / count / DEG) * DEG;
+      out.push({ x: at.x + cos(a) * ring, y: at.y + sin(a) * ring });
+    }
+    return out;
+  }
+  // "Ranks: a line straight behind the knight, first snare 0.8 L behind, then every 0.9 L" (l.134).
+  for (let i = 0; i < count; i++) {
+    const back = planWord('w_snares_line_first_L') + i * planWord('w_snares_line_gap_L');
+    out.push({ x: at.x - cos(facing) * back, y: at.y - sin(facing) * back });
+  }
+  return out;
+}
+
+/** One drop: the row's count of snares at their places, the oldest waiting ones gone past the cap. */
+export function drop(f: Fire, snares: Snare[]): void {
+  const armAt = f.now + f.ctx.ticks(planWord('w_snares_armed_after_s'));
+  // "a snare that is not sprung vanishes after this; Duration lengthens it" (l.619).
+  // PICK (BALANCE-weapons.md l.619 names the setting the armed life and no start): the life runs from the
+  // tick the snare arms.
+  const until = armAt + f.ctx.ticks(num('w_snares_armed_s') * f.d.durationMult);
+  for (const p of places(f)) {
+    // "the oldest unsprung snare vanishes when a new one would pass this" (l.620).
+    const waiting = snares.filter((s) => s.sprungAt < 0);
+    if (waiting.length >= num('w_snares_max_alive')) {
+      // The beat `end` (game-plan/SOUND.md l.305, "or when a 13th would be placed"): the oldest waiting snare goes.
+      beat(f, 'end', waiting[0]!, false);
+      snares.splice(snares.indexOf(waiting[0]!), 1);
+    }
+    snares.push({ x: p.x, y: p.y, armAt, until, sprungAt: -1, bites: 0, hit: [], born: f.now, n: nameOf(f) });
+  }
+}
+
+/** A live snap or bite: every foe in the snap radius once, the damage given, the row's root, and Bleed when it has a time. */
+function snap(f: Fire, s: Snare, damage: number, bleedS: number): void {
+  const at: Vec = { x: s.x, y: s.y };
+  const radius = sized(f, row(f, 'snap_radius_L'));
+  strikeProps(f, (b) => inCircle(b, at.x, at.y, radius));
+  for (const e of foes(f.state).filter((b) => !s.hit.includes(b.id) && inCircle(b, at.x, at.y, radius)).sort(byNearThenOld(at))) {
+    s.hit.push(e.id);
+    // For a guard: a burst (l.605), an area hit from the snare's place.
+    const result = hit(f, e, damage, { from: at, area: true });
+    // "a boss springs a snare like any foe and takes full damage; root becomes a short slow" (l.626): the frame's root.
+    root(f, e, row(f, 'root_s'));
+    if (bleedS > 0) addBleed(f, e, result.basis, bleedS, num('w_snares_bleed_stacks_per_hit'));
+  }
+}
+
+/**
+ * The Maw's pull, from the tick a jaw springs: every foe within the pull radius of the jaw, toward it, no
+ * further than the jaw itself; by class through the frame's push (l.622, "pull distance over 0.40 s toward
+ * the jaw"; the time is the data's view w_snares_pull_s_evolved).
+ * PICK (BALANCE-weapons.md l.622 names the distance and the time, and not who is pulled once the pull has
+ * begun): the distance is asked in equal steps, one on each tick of the time, of every foe that stands
+ * within the pull radius on that tick.
+ */
+function pull(f: Fire, s: Snare, ticks: number): void {
+  const at: Vec = { x: s.x, y: s.y };
+  const reach = num('w_snares_pull_radius_L_evolved');
+  const step = num('w_snares_pull_L_evolved') / ticks;
+  for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, reach)).sort(byNearThenOld(at))) {
+    push(f, e, at, -Math.min(step, dist(e.pos, at)));
+  }
+}
+
+/**
+ * The drop on its cooldown: an attack starts on every cooldown and its snares land at the end of the
+ * wind-up, the wind-up scaled when the period is shorter than the attack (weapon_anim_scale_rule).
+ */
+export function dropOnCooldown(f: Fire, cooldown: number, snares: Snare[]): void {
+  if (cycle(f, cooldown)) f.own['dropped'] = false;
+  const startAt = ownNumber(f.own, 'startAt', -1);
+  const scale = animScale(periodS(f, cooldown), num('w_snares_anim_s'));
+  if (startAt >= 0 && f.own['dropped'] === false && f.now >= startAt + f.ctx.ticks(num('w_snares_windup_s') * scale)) {
+    f.own['dropped'] = true;
+    drop(f, snares);
+  }
+}
+
+function tick(f: Fire): void {
+  const snares = ownList<Snare>(f.own, 'snares');
+  dropOnCooldown(f, row(f, 'cooldown_s'), snares);
+  f.own['snares'] = spring(f, snares, row(f, 'damage'), row(f, 'bleed_s')) as Json;
+}
+
+/**
+ * The snares' own turn of a tick: the waiting ones vanish at their life's end or spring on a foe, the sprung
+ * ones snap (the Maw pulls and bites). Returns the snares still alive; `sprung` is told of each snare on the
+ * tick it springs, before its snap. A Bleed time of 0 lays no Bleed (a fusion's row with none).
+ */
+export function spring(f: Fire, snares: Snare[], damage: number, bleedS: number, sprung?: (s: Snare) => void): Snare[] {
+  const maw = rowHas(f, 'bites');
+  const bites = maw ? row(f, 'bites') : 1;
+  // "a snap is live for 0.10 s" (l.134): the hit span of the row; a bite is a snap.
+  const live = f.ctx.ticks(num('w_snares_hit_s'));
+  const gap = maw ? f.ctx.ticks(num('w_snares_bite_gap_s_evolved')) : 0;
+  const trigger = num('w_snares_trigger_radius_L');
+  const pullTicks = maw ? f.ctx.ticks(planWord('w_snares_pull_s_evolved')) : 0;
+  const kept: Snare[] = [];
+  /** The unsprung snares whose time ran out on this tick: each sends the beat `end` once the tick's count is known. */
+  const ended: Snare[] = [];
+  const snapRadius = sized(f, row(f, 'snap_radius_L'));
+  for (const s of snares) {
+    if (s.sprungAt < 0) {
+      if (f.now >= s.until) {
+        ended.push(s);
+        continue;
+      }
+      // "a foe whose hurt circle touches this circle springs the snare" (l.618), once it is armed.
+      if (f.now < s.armAt || !foes(f.state).some((e) => inCircle(e, s.x, s.y, trigger))) {
+        // For the scene (contract 3, W1): a waiting snare, a tell until it arms, armed after.
+        show(f, `snare${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: trigger }, { from: s.born, until: s.until - 1, phase: f.now < s.armAt ? 'tell' : 'armed' });
+        kept.push(s);
+        continue;
+      }
+      s.sprungAt = f.now;
+      // The beats of a sprung snare (game-plan/SOUND.md l.304, l.306): it snaps shut; the Maw's jaws pull.
+      beat(f, 'snap', s);
+      if (maw) {
+        beat(f, 'pull', s);
+        pull(f, s, pullTicks);
+      }
+      sprung?.(s);
+    } else if (maw && f.now - s.sprungAt < pullTicks) {
+      pull(f, s, pullTicks);
+    }
+    // PICK (BALANCE-weapons.md l.623, "time between the three bites", names no time of the first): the
+    // first bite begins on the tick the jaw springs, each later one a gap after the one before.
+    const into = f.now - s.sprungAt;
+    while (s.bites < bites && into >= s.bites * gap) {
+      s.bites += 1;
+      s.hit = [];
+      // The beat `bite` (game-plan/SOUND.md l.307, "each catch bites three times"): sent as each bite of the Maw begins.
+      if (maw) beat(f, 'bite', s);
+    }
+    if (into < (s.bites - 1) * gap + live) snap(f, s, damage, bleedS);
+    const stays = s.bites < bites || into < (bites - 1) * gap + live - 1 || into < pullTicks - 1;
+    // For the scene: a sprung snare, live on its place until its last bite and its pull are through.
+    show(f, `snare${s.n}`, { kind: 'circle', x: s.x, y: s.y, r: snapRadius }, { from: s.born, until: s.sprungAt + Math.max((bites - 1) * gap + live, pullTicks) - 1 });
+    if (stays) kept.push(s);
+  }
+  // The beat `end` (game-plan/SOUND.md l.305, "A snare that was not sprung vanishes after 6 s"); `last` is
+  // true on the one after which no snare of this weapon is on the field (contract 3, V8).
+  ended.forEach((s, i) => beat(f, 'end', s, kept.length === 0 && i === ended.length - 1));
+  return kept;
+}
+
+export const ironSnares: WeaponDef = { id: 'iron_snares', key: 'snares', prefix: 'w', tick };
