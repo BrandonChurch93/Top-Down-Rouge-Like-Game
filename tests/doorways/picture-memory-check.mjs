@@ -19,8 +19,9 @@
 // that has a layout is shown first (window.game.moments(): all in the first window, each screen's first moment
 // in the others); the menus' pictures are then held, are not held in the run, the peak of that page stands
 // under the danger line, and they are held again when the screens are shown after the run: as many of them as
-// the same showing held before it. The kit loads them again in its own time, so that showing is made again
-// after a rest, a bounded number of times. While no pack marks a picture so, the check says it in a NOTE line
+// the same showing held before it. The kit releases and loads them in its own time, so the ride is drawn until
+// none is held and that showing is made again after a rest until it holds them: each wait a condition under a
+// far limit of the clock (PATIENCE_MS), never a count of rests. While no pack marks a picture so, the check says it in a NOTE line
 // and proves nothing of the menus.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
@@ -41,10 +42,16 @@ const windows = Object.entries(cfg.windows).filter(([, w]) => typeof w === 'obje
 // A second of the run for each stop; the rate is the plan's, read by its name.
 const STEPS = JSON.parse(readFileSync(at('src', 'data', 'settings.json'), 'utf8'))[cfg.simulation?.simStepSetting ?? 'sim_step_hz'].value;
 const measures = [];
-// The check's own patience for the kit's loading after a ride (no number of the game): how many times the
-// screens are shown, and the rest between two showings.
-const SHOWINGS = 40;
+// The check's own patience (no number of the game). The kit releases and loads in its own time (src/ui/paint.ts,
+// `Kit.hold`: a promise, and the page gives no word of its end), so each wait of this check is a condition,
+// the very count its line asks, asked again after a rest until it holds. No count of rests ends a wait. A
+// wait is given up only when an asking begun after the far limit below (the machine's clock) came no nearer
+// to the condition than the asking before it, so a slow machine waits longer and outruns nothing; the limit is
+// reached only where the condition never comes, and the line is then red and says so. One wait given up
+// spends the patience of every wait after it (the check is red already, and is not made to wait again).
+const PATIENCE_MS = 900000;
 const REST_MS = 250;
+let patienceLeft = PATIENCE_MS;
 
 try {
   // The files: every picture of the build stands in the ledger.
@@ -118,7 +125,7 @@ try {
       const faults2 = [];
       second.on('pageerror', (e) => faults2.push(String(e.message)));
       await second.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
-      const w = await second.evaluate(async ({ steps, all, own, tries, restMs }) => {
+      const w = await second.evaluate(async ({ steps, all, own, patienceMs, restMs }) => {
         try { await window.showcase.ready; } catch (e) { return { fault: String(e.message ?? e) }; }
         const g = window.game;
         const snap = () => ({ ...window.__pictureMemory, held: { ...window.__pictureMemory.held } });
@@ -150,31 +157,50 @@ try {
           g.pressControl('menu.title.ride');
           if (g.state() === null) return { fault: 'Ride started no run after the menus were shown.' };
           for (let i = 0; i < 3; i++) { g.advance(steps); await g.draw(); }
-          const run = snap();
+          // A wait of the check. `ask` tells how far the page is from the condition (0: it holds). It is asked,
+          // and asked again after a rest, until it holds. The wait gives up only on an asking that was begun
+          // after the far limit had passed on the page's clock and came no nearer than the asking before it:
+          // however long an asking takes and however slowly the pictures come, a machine that is still coming
+          // nearer is waited for. A wait given up spends the patience of the waits after it.
+          let patience = patienceMs;
+          const until = async (ask) => {
+            const from = performance.now();
+            let before = Infinity;
+            for (let asked = 1; ; asked++) {
+              const late = performance.now() - from >= patience;
+              const far = await ask();
+              const ms = Math.round(performance.now() - from);
+              if (far === 0) return { met: true, asked, ms };
+              if (late && far >= before) { patience = 0; return { met: false, asked, ms }; }
+              before = far;
+              await new Promise((done) => setTimeout(done, restMs));
+            }
+          };
+          // The kit gives the menus' pictures back in its own time once the ride has begun: the ride stands
+          // (no step more) and is drawn until none of them is held. The peak below is the page's own since its
+          // beginning, so whatever was held beside the land meanwhile is counted in it.
+          const atOnce = snap();
+          let run = atOnce;
+          const releasedWait = await until(async () => { await g.draw(); run = snap(); return count(run.held); });
           g.openScreen('title', 'first_ride');
           await g.draw(); await g.draw();
-          // The kit loads the menus' pictures again in its own time once the ride is left (src/ui/paint.ts,
-          // `Kit.hold`; a part asked meanwhile is its stand-in, and the page gives no word of the loading's
-          // end): the screens are shown, and shown again after a rest, until the first showing's pictures
-          // stand or the check's patience ends.
-          let shownAgain = 0, again = snap(), showings = 0;
-          while (showings < tries) {
-            shownAgain = await show(false);
-            again = snap();
-            showings += 1;
-            if (count(again.held) >= count(first.held)) break;
-            await new Promise((done) => setTimeout(done, restMs));
-          }
-          return { shown, first, stand, run, shownAgain, again, showings };
+          // The kit loads the menus' pictures again in its own time once the ride is left (a part asked
+          // meanwhile is its stand-in): the screens are shown, and shown again after a rest, until the first
+          // showing's pictures stand.
+          let shownAgain = 0, again = snap();
+          const againWait = await until(async () => { shownAgain = await show(false); again = snap(); return Math.max(0, count(first.held) - count(again.held)); });
+          return { shown, first, stand, atOnce, run, releasedWait, shownAgain, again, againWait };
         } catch (e) { return { fault: String(e.message ?? e) }; }
-      }, { steps: STEPS, all: name === windows[0][0], own: menusOwn, tries: SHOWINGS, restMs: REST_MS });
+      }, { steps: STEPS, all: name === windows[0][0], own: menusOwn, patienceMs: patienceLeft, restMs: REST_MS });
       if (w.fault || faults2.length) say(false, `${name}: the menus shown: ${w.fault ?? faults2.join(' | ').slice(0, 300)}`);
       else {
         measures[measures.length - 1].menus = w;
+        const given = (wait) => (wait.met ? '' : `: given up, the check's patience (${patienceLeft} ms) ended`);
         say(ofMenus(w.stand.held) > 0, `${name}: the menus' pictures are held while the menus stand (${w.shown} moments shown; ${ofMenus(w.stand.held)} textures of the menus' own sizes held, ${mb(w.stand.liveBytes)} MB held in all)`);
-        say(ofMenus(w.run.held) === 0, `${name}: the menus' pictures are released when the land is loaded (${ofMenus(w.run.held)} textures of the menus' own sizes held in the run; ${mb(w.run.liveBytes)} MB held in the run)`);
+        say(ofMenus(w.run.held) === 0, `${name}: the menus' pictures are released when the land is loaded (${ofMenus(w.run.held)} textures of the menus' own sizes held in the run; ${mb(w.run.liveBytes)} MB held in the run; ${ofMenus(w.atOnce.held)} held at the first count, the ride drawn ${w.releasedWait.asked} time${w.releasedWait.asked === 1 ? '' : 's'} more in ${w.releasedWait.ms} ms${given(w.releasedWait)})`);
         say(w.run.peakBytes < plan.dangerBytes, `${name}: the peak with the menus shown and the land then loaded is ${mb(w.run.peakBytes)} MB, under the danger line of ${plan.dangerMb} MB`);
-        say(ofMenus(w.first.held) > 0 && ofMenus(w.again.held) >= ofMenus(w.first.held), `${name}: the menus' pictures are loaded again when the menus stand again (${w.shownAgain} moments shown after the run, ${w.showings} time${w.showings === 1 ? '' : 's'}; ${ofMenus(w.again.held)} textures of the menus' own sizes held, ${ofMenus(w.first.held)} by the same showing before the run)`);
+        say(ofMenus(w.first.held) > 0 && ofMenus(w.again.held) >= ofMenus(w.first.held), `${name}: the menus' pictures are loaded again when the menus stand again (${w.shownAgain} moments shown after the run, ${w.againWait.asked} time${w.againWait.asked === 1 ? '' : 's'} in ${w.againWait.ms} ms${given(w.againWait)}; ${ofMenus(w.again.held)} textures of the menus' own sizes held, ${ofMenus(w.first.held)} by the same showing before the run)`);
+        if (!w.releasedWait.met || !w.againWait.met) patienceLeft = 0;
       }
     }
     await context.close();

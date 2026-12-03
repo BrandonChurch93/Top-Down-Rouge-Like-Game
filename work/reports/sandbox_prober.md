@@ -2,6 +2,39 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 3:20 PM MT: the check's waits made conditions under a far limit (the lead's ask of 2:48 PM MT)
+
+WHAT 051f1f71 WAITED: for "loaded again", at most 40 showings (a count), a rest of 250 ms between two. A showing
+is itself long (each screen's first moment, 44 to 47 moments: about 12 to 19 s on four cores, about 43 s on two),
+so the count was hard to outrun, but it was a count. For "released" it waited NOT AT ALL: the count was read
+after the ride's three drawn seconds, and `Kit.hold('run')` gives the pictures back in its own time (a promise):
+that line a slow machine could outrun.
+NOW (tests/doorways/picture-memory-check.mjs): `PATIENCE_MS` (900,000 ms, the check's own, no number of the
+game). Each wait asks how far the page is from the line's own count (0: it holds), again after a rest of 250 ms,
+until it holds. A wait is given up only on an asking begun after PATIENCE_MS has passed on the page's clock
+that came no nearer than the asking before it; so an asking's own length never ends a wait, and a machine still
+coming nearer is waited for. A wait given up spends the patience of the waits after it (a red check is not made
+to wait again in every window). The released line: the ride stands and is drawn until none of the menus'
+pictures is held; the line names what was held at the first count; the peak is the page's own since its
+beginning, so anything held beside the land meanwhile is in it. No line asks less than before.
+tests/doorways/lost-context-check.mjs: the two limits of the wait for the browser's "context restored" (5 s
+each) are the named `PATIENCE_MS` (120,000 ms); the wait ends at the browser's word as before.
+MEASURED, scratch never pushed (t33d 50d5c2e4 + PACKS c372a968 + screens bbef0f35 + these two files), niced:
+- four cores, 3:07:57 to 3:13:01 PM MT (304 s): exit 0, 42 PASS, 0 FAIL. Released: 0 held at the first count in
+  the four windows (the ride drawn once more, 222 to 337 ms). Loaded again at the second showing: wide 42 of 42
+  in 24.5 s, iPad 40 of 40 in 38.1 s, upright phone 30 of 30 in 34.4 s, sideways phone 35 of 35 in 33.6 s.
+- pinned to two cores (taskset, another run on the other two), 2:58 to 3:07 PM MT, the wide window only (the
+  run was stopped after it to free the machine): released PASS (0 held, 1,276 ms); loaded again PASS at the
+  THIRD showing, 129.9 s after the ride was left. So on two cores the kit's loading ended inside the second
+  showing, 43 to 86 s after the ride: a limit of two minutes checked after an asking (my first draft) would
+  have been red on a slower machine; hence the rule above.
+- the giving up, a scratch copy of the check with the condition made impossible and a patience of 2 s, two
+  windows, 3:13 to 3:17 PM MT: the first window gave up at the third asking (52 s), the second window's patience
+  read 0 ms: the branch runs and ends.
+- on this head (no pack names a hold): tsc 0; `npm run seams` PASS, 6 of 6, 59.8 s (lost-context 17 PASS; the
+  picture check 25 PASS and the NOTE line).
+NOT MEASURED: the whole check on two cores (about 9 minutes for the wide window alone here; the lead times it).
+
 ## Dec 3, 2026, 2:46 PM MT: the menus' release, proved on a scratch of trial t33d (the lead's order of 1:58 PM MT)
 
 The scratch (a worktree in /tmp, never pushed, removed after): origin trial/t33d 50d5c2e4 (main 3717e06c and
