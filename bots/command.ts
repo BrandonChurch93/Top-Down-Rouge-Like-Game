@@ -19,6 +19,8 @@ export const REPLAY_FOLDER = 'out/work/bots';
 /** The window the riders play in: the wide screen of config/showcase.json, which takes the Computer cap row (map 5.4, 6.3). */
 export const SHOWCASE_FILE = 'config/showcase.json';
 export const CAP_ROW: CapRowName = 'computer';
+/** The window's name in `windows` of config/showcase.json. */
+export const WINDOW_NAME = 'wide';
 /** What the lead named as coming and not yet in the rules a table of this build runs on: said in the table's head. */
 export const PENDING_NOTE = "Named by the lead as coming and not in the rules of this table unless the line of the rules below shows it (mail of Dec 2, 2026, 8:51 PM MT): the field camera (B CAMERA 3), and the boss's way-out mend, which moves the check of the giant's Rally at the wall (STATED by the manager, not run here: it passes from 3.18 L where it passes from 2.79 L today), so the giant's and the last boss's rows may move with it.";
 
@@ -131,7 +133,17 @@ export function replayPath(level: LevelId, rider: RiderName, modelWay: boolean, 
  * Play the riders and print the table. `buildCommit` is the commit of the build, '' when not known; `rules`
  * is a line for the table's head saying which main and which commit of each module it ran on.
  */
-export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit = '', rules = ''): CommandResult {
+/**
+ * The top HUD strip as the app composes it (work/CAMERA.md, G and H): the share of the window's height, from the
+ * pure function of src/ui/ the command's caller hands in, with a word on where it is from. Without it the plan's
+ * share of the window's shape stands.
+ */
+export interface HudStrip {
+  shareOf(windowName: string, size: { width: number; height: number }): number;
+  from: string;
+}
+
+export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit = '', rules = '', strip?: HudStrip): CommandResult {
   if (!sim.createSim) throw new Error('src/sim/index.ts gives no createSim: the loop of the rules (src/sim/loop/) is not on this branch yet');
   const createSim = sim.createSim;
   const data = sim.buildData();
@@ -145,11 +157,13 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const score = readCardScore(modelText).value;
   const modelSeeds = readModelSeeds(modelText).value;
   const recipes = readRecipes(io.read(SYSTEMS_FILE), io.read(BUILD_FILE), weaponIdsByName(data)).value;
-  const wide = (JSON.parse(io.read(SHOWCASE_FILE)) as { windows: { wide: { width: number; height: number } } }).windows.wide;
-  // The window's view with its top HUD strip (work/CAMERA.md): the plan's share of the height for the window's shape,
-  // through the contract's viewOf, which gives hudTop = share x h.
+  const wide = (JSON.parse(io.read(SHOWCASE_FILE)) as { windows: Record<string, { width: number; height: number }> }).windows[WINDOW_NAME]!;
+  // The window's view with its top HUD strip (work/CAMERA.md): the share of the height the app's own function
+  // measures on the composed HUD, or without it the plan's share for the window's shape; through the contract's
+  // viewOf, which gives hudTop = share x h.
   const hud = readTopHudShare(io.read(FEEL_FILE), wide.width / wide.height);
-  const view = sim.viewOf(wide.width / wide.height, data, hud.value);
+  const share = strip ? strip.shareOf(WINDOW_NAME, wide) : hud.value;
+  const view = sim.viewOf(wide.width / wide.height, data, share);
   const seeds = args.seeds ?? modelSeeds.seeds;
   const aliveAtS = model.opening?.value.alive.map((a) => a.atS) ?? [];
   const ways = args.modelWay ? [false, true] : [false];
@@ -205,7 +219,7 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   const stubs = sim.stubModules();
   const standIns = sim.MODULE_NAMES.filter((name) => real[name] === stubs[name]);
   const sameNote = same.length === 0 ? '' : ` The start of ${same.join(' and of ')} equals that of a rider played before it (on a new save the expected rider holds no rank, as the model's own cell reads): its rows are of the same runs, played once.`;
-  const viewNote = `The window: ${show(view.w)} by ${show(view.h)} L (the wide window of ${SHOWCASE_FILE}), its top HUD strip ${show(hud.value * 100, '%')} of the height (${hud.file} l.${hud.line}), so hudTop ${show(view.hudTop ?? 0)} L in the start.`;
+  const viewNote = `The window: ${show(view.w)} by ${show(view.h)} L (the ${WINDOW_NAME} window of ${SHOWCASE_FILE}), its top HUD strip ${show(share * 100, '%')} of the height (${strip ? `${strip.from}; the plan's share is ${show(hud.value * 100, '%')}, ${hud.file} l.${hud.line}` : `the plan's share, ${hud.file} l.${hud.line}`}), so hudTop ${show(view.hudTop ?? 0)} L in the start.`;
   const note = `${RIDER_NOTE}\n\n${viewNote}\n\n${PENDING_NOTE}\n\n` + (standIns.length === 0
     ? `The rules under the riders: every module of src/sim/ is the real one.${rules ? ` ${rules}` : ''}${sameNote}`
     : `STAND-IN RULES: ${standIns.length} of the ${sim.MODULE_NAMES.length} modules of src/sim/ are the contract's stubs in this build (${standIns.join(', ')}). The riders' readings below are of those stand-ins, not of the game, and no row of them says anything of the balance.`);

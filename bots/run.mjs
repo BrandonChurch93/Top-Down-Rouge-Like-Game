@@ -34,6 +34,14 @@ function rulesOf(names) {
   }
 }
 
+function lastCommit(file) {
+  try {
+    return execFileSync('git', ['log', '-1', '--format=%h', '--', file], { cwd: ROOT, encoding: 'utf8' }).trim();
+  } catch {
+    return 'not said by git';
+  }
+}
+
 const ts = await openTs();
 let code = 0;
 try {
@@ -52,7 +60,15 @@ try {
       if (process.stderr.isTTY || done === total || done % 20 === 0) process.stderr.write(`\rruns played: ${done} of ${total}${done === total ? '\n' : ''}`);
     },
   };
-  const result = bots.runCommand(args, sim, io, commit(), rulesOf(sim.MODULE_NAMES));
+  // The top HUD strip from the app's own pure function (work/CAMERA.md, G and H), at the first Text size.
+  const hudTop = await ts.load('src/ui/hud-top.ts');
+  const windowRule = await ts.load('src/ui/window-rule.ts');
+  const textPct = windowRule.textScales()[0] * 100;
+  const strip = {
+    shareOf: (name, size) => hudTop.hudTopShareOf(windowRule.referenceWindow(name, size), textPct),
+    from: `src/ui/hud-top.ts hudTopShareOf at Text ${textPct}%, last commit ${lastCommit('src/ui/hud-top.ts')}`,
+  };
+  const result = bots.runCommand(args, sim, io, commit(), rulesOf(sim.MODULE_NAMES), strip);
   const seconds = Number(process.hrtime.bigint() - began) / 1e9;
   process.stdout.write(result.text);
   process.stderr.write(`${result.runs} runs in ${seconds.toFixed(1)} s of wall time: ${(seconds / result.runs).toFixed(2)} s a run. Replay files under ${bots.REPLAY_FOLDER}/${args.level}/.\n`);
