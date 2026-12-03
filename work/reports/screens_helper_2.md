@@ -6,6 +6,39 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### MAIN MOMENTS 1 (Dec 3, 2026, 8:08 AM MT): a lock tip and VIEW VICTORY beside each banner
+
+Asked by the lead (7:50 AM MT): "the two NOT LAID moments of Main, composed as not approved". Holds G's carry
+2602db37 (CHEVRONS 1 6cbad24e + my f17594e7 + the carry of the six).
+
+- Composed, `pipeline/compose/moments/main_menu.py`, 72 files in `pipeline/compose/layouts/main_menu/`, lint
+  (dk.measure --fit-layout) PASS, the planning's module not changed:
+  `cannot_save_tooltip_not_approved`, `cannot_save_tooltip_codex_not_approved`,
+  `other_tab_tooltip_not_approved`, `other_tab_tooltip_codex_not_approved`,
+  `cannot_save_view_victory_not_approved`, `other_tab_view_victory_not_approved`.
+- MEASURED on the 48 tooltip files (boxes of the top-level elements): the tooltip, or on the upright phone the
+  notice of P2C-147 (g), covers no control and not the banner. On the upright phone 10 of its 12 files lap
+  the foot of the rider's box by 6.5 to 31 pt of its 204.5 (the banner takes the page's top and the rider
+  stands lower); the planning's two tooltip moments lap him on the sideways phone and on iPad at 125% and 150%,
+  not on the upright phone.
+- SEEN by me, 16 pictures rendered outside the repo at 100% (and the upright other-tab tooltip at 150%): the
+  four shapes of `other_tab_tooltip`, `cannot_save_tooltip_codex`, `other_tab_view_victory`,
+  `cannot_save_view_victory`. Nothing cut, nothing over a control. Brandon has seen none of them.
+- Bound, `src/ui/binders/main_menu.ts`: `momentOf` answers fifteen moments (under no banner, the storage banner
+  and the other tab's: the menu alone, each lock tip, VIEW VICTORY, the Resume card). The three PICKS of an order
+  between a banner and a tip or VIEW VICTORY (SCREEN ROAD 4) are gone: both are shown.
+- PICK (exact rules H6, F6), in the composed moment and in `SHUT_READ_ONLY`: VIEW VICTORY is shown disabled and
+  takes no press in a read-only tab, as the Resume card of the planning's `second_tab` is: H6 names "starting,
+  resuming, buying ..." and not the reveal, and F6's Next "plays the mount reveal, then opens the revealed land",
+  which changes a profile this tab cannot write. The banner is its one reason line (P2C-111 (b)).
+- PICK (H6 "can view the last saved menu ... read-only"; P2C-189 (d) "looking stays open"): a locked door still
+  opens its lock tip in a read-only tab.
+- `tests/ui/binders/main_menu.test.ts` restated: each of the fifteen is a moment of its own with as many files as
+  the early menu; under the storage banner VIEW VICTORY and a locked door are pressed as without it; read-only,
+  what is shut is absent from every file's live controls and wears one state.
+- NOT DONE: a lock tip beside VIEW VICTORY (VIEW VICTORY is shown, the tip is not) and a lock tip or VIEW VICTORY
+  beside the Resume card are not composed; the planning's module lays neither.
+
 ### COMPOSER 5 (Dec 3, 2026, 7:55 AM MT): the gate over the other 35 modules, counts only
 
 - MEASURED, `lay.py <module> --prove`, one module at a time, three Text sizes, four shapes: 35 modules,
