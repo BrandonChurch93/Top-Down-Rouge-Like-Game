@@ -1,5 +1,5 @@
 // The painter of a regular painted body, and of its elite: its contact shadow, the elite rim where it is an
-// elite, the key of its moment, the outline pair over it, the flash of a hit. It reads the item and the moment (`sink.now`) and changes nothing; it keeps no
+// elite, the key of its moment, the outline pair over it, the flash of a hit, the ice block of a Freeze. It reads the item and the moment (`sink.now`) and changes nothing; it keeps no
 // memory, so the same run gives the same pictures.
 //
 // The keys are whole painted pictures (kit/03-METHOD.md l.91, the bodies' fallback: whole painted keys with
@@ -8,7 +8,8 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
-import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, regularClipTable, ringPxAt, veteranRing } from './plan';
+import { layIce } from './ice';
+import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, ringPxAt, ringScreenWidthPx, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
@@ -96,6 +97,19 @@ export function headShift(part: string, key: string, toward: string | undefined,
 }
 
 /**
+ * Whether the item is a body frozen in ice (game-plan/GAME-PLAN-systems.md l.175, Freeze).
+ * PICK (the item carries `stunned` and no word of why; asked of the lead for kit/REQUESTS.md, Dec 3, 2026,
+ * 12:32 PM MT, as a fact `frozen` of its own): the rules stun a body in two places, the weapons' Freeze
+ * (src/sim/weapons/frame.ts l.932, l.964) and a lord's hold of its helper (src/sim/boss/lords/frame.ts l.441);
+ * so a stunned body of any form but `helper` is frozen, and a helper is never. A dead body is not frozen.
+ */
+export function frozenOf(item: WorldItem): boolean {
+  return (item.flags & FLAG.stunned) !== 0 && item.form !== HELPER_FORM && (item as { readonly deadAt?: number }).deadAt === undefined;
+}
+/** The form of a lord's helper (src/world/bodies/index.ts, the Boar Raider's third form). */
+const HELPER_FORM = 'helper';
+
+/**
  * The bit of an item's `flags` that says a veteran (the contract's `WorldFlags.veteran`, R46: the scene sets it
  * on a named elite of a level from the plan's on, game-plan/ENEMIES-elites.md l.24). Read by its name from the
  * world's `FLAG` where it stands; 0 while that table does not carry it, and no item is a veteran then.
@@ -150,8 +164,10 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
   // farther from its place in a key than the squash limit's share of the body's drawn length, so that it never
   // leaves its neck (the body under it is closed by code, not painted).
   const headCapL = body.drawnL * body.clips.motion.squashShare;
+  const tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
-    const pose = poseAt(body.clips, momentOf(item), sink.now ?? 0);
+    const frozen = frozenOf(item);
+    const pose = poseAt(body.clips, frozen ? { ...momentOf(item), held: true } : momentOf(item), sink.now ?? 0);
     const key = frameOf(pose);
     const f = frames(`${body.part}/${key}`);
     if (!f) return;
@@ -184,8 +200,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // since a line laid under a body shows through it once the body is clear.
     if (alpha >= 1) {
       const worn = ring && (body.veteran || (veteran !== 0 && (item.flags & veteran) !== 0));
-      // `widthPx` (R47) is read where the sink gives it; a sink that gives none draws the upright phone's count
-      const rings = worn ? ringLines((sink as { readonly widthPx?: number }).widthPx ?? 0) : rimLines;
+      // `widthPx` (R47) is read where the sink gives it; a sink that gives none draws the upright phone's count.
+      // The window's height and its cap row are read where the sink gives them (asked of the lead for
+      // kit/REQUESTS.md, Dec 3, 2026, 12:32 PM MT): a phone held sideways is the upright phone's screen
+      // (plan.ts, ringScreenWidthPx); a sink that gives neither scales by the width, as before.
+      const win = sink as { readonly widthPx?: number; readonly heightPx?: number; readonly capRow?: string };
+      const rings = worn ? ringLines(ringScreenWidthPx(win.widthPx ?? 0, win.heightPx ?? 0, win.capRow)) : rimLines;
       const shape = rings.length ? frames(`${body.part}/flash-${key}`) : null;
       if (shape) {
         const dark = pose.rimDark ?? 0;
@@ -209,6 +229,21 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       one(`nohead-${key}`, item.x, item.y, WHITE, alpha);
       one(`head-${key}`, item.x, item.y, WHITE, alpha, shift[0], shift[1]);
     }
-    if ((item.flags & FLAG.flash) !== 0) lay('flash-', item.x, item.y, WHITE, alpha);
+    // The hit: the white shape; under the player's `flashing` (sink.flashing, the scene's) `reduced` the
+    // gentle dark tint in its place, and `off` nothing (plan.ts, hitLookOf, reducedHitTint).
+    if ((item.flags & FLAG.flash) !== 0) {
+      const hit = hitLookOf(sink.flashing);
+      if (hit === 'white') lay('flash-', item.x, item.y, WHITE, alpha);
+      else if (hit === 'tint') {
+        // the tint's own time from the hit, where the item gives the hit's tick; else the flag's length
+        const since = (item as { readonly hitAt?: number }).hitAt;
+        if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', item.x, item.y, tint.rgb, tint.alpha * alpha);
+      }
+    }
+    // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it is held in.
+    if (frozen) {
+      const [mx, my] = middleOf(f);
+      layIce(sink, item.x + mx * scale * item.facing, item.y + my * scale, f.wL * scale, f.hL * scale, item.id, alpha);
+    }
   };
 }
