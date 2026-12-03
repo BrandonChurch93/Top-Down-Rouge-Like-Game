@@ -2,6 +2,45 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 7:18 AM MT, Dec 3: FLOOR 5, rev 2 (take 2 of the pillar's sheet, in use); holds main 5e88c7a7
+
+Ordered by the lead at 6:59 AM MT after FLOOR 5 23d516f7: one take more of the sheet (the outline at the small solids' weight; no leaf skirt; the stone warmer and more weathered, the blocks smaller; the three unlike at a glance), the prompt written down before the call, take 1 kept by name, no take 3 without the lead's word. Tested tree 6547bb3af5e469a00fd05e2eaba3ea58038e84da; the rev mailed adds this block alone.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds
+
+- Take 2 (generated, `gpt_image_2_6_flare` named in the call; the file's block says `gpt-image-2.6-flare`): `assets-src/floor-la1/original/solid_pillar_sheet_t2.png`, 2172 x 724, sha256 `d982fc72568937da5290fe9c8b79ae54b82ae0a22c12553c442be68166be5cf8`, bytes untouched. Passed in: LA1 and my own kept sheet of the small solids; neither take 1 nor the pillar's reference, since both carry what was faulted. The prompt (`prompts/prompt solid pillar sheet take 2.txt`) was written to its file before the call.
+- In use: `solid_pillar_a.png` 130 x 162 (whole), `solid_pillar_b.png` 128 x 151 (broken at two thirds), `solid_pillar_c.png` 126 x 110 (a stub, its fallen blocks on its own plinth) are made from take 2 under the same names, each with its `from`. Take 1 stays in `original/` by name, in no frame.
+- `solids.py`: the round cut is a function of its own (`round_things`); every other frame came out with the same bytes (take 1's three compared by `cmp` before the switch of the sheet). `proof_pillar.py` reads it to lay take 1 beside take 2.
+- The rows still wait (`WAITING = ('pillar',)`, `OWED = ['pillar']`); the switch commit is mine to make once main holds the class (the lead, 6:59 AM MT).
+
+### My eye, take 2 beside take 1 and beside LA1 at the wide window's size
+
+Better on each point asked, so take 2 is kept: the three are unlike at a glance by height and outline; no leaf skirt, the plinth's edge bare stone with a few tufts and two flowers; four blocks to a side; the outline thinner and the shaft narrower than the plinth, so it no longer reads as a sticker; the stub's blocks lie on the plinth, so the round the rules stop a body at is the plinth's as before.
+
+What a fresh eye would still fault (kinds of kit/FAULTS.md; no number given): does not match the approved picture (the stone is warmer than take 1's but still paler and pinker than LA1's brown, stained pillars, and its blocks are a regular grid where LA1's masonry is uneven); one thing reads as another (the same yellow flower at the left corner and the same violet spray at the right stand at all three, so eight pillars will show the repeat); at the wide window's size the small blocks are busy.
+
+### MEASURED
+
+- The whole run on 6547bb3a, 7:06 to 7:16 AM MT: `npm test` exit 1: 397 files, 396 passed, 1 failed; 5,828 tests passed, 1 failed, 93 skipped, 22 todo; 588.53 s. The one red is `tests/world/sheets/held.test.ts` l.58, the known case (44 faults, each that the pack of public/assets/la1 is behind `assets-src/floor-la1` or `assets-src/props-la1`). `npm run build` exit 0: 703 files, 23,552,172 bytes. `npx tsc --noEmit` 0.
+- Marks (gate 16a06c64, `--rev 6547bb3a...`): PASS, 108 pictures read, 108 with a block.
+- Own: `npx vitest run tests/world/floors tests/scenes/level` 23 files, 175 passed; `make.py --check` 0; the pack tried with `--out` to a thrown-away folder: `--check` whole, 11 parts, 498 frames.
+- The switch, tried again in the thrown-away worktree with take 2 (this branch + SCENE 21 510fd482, `WAITING` and `OWED` emptied, `make.py`): 26 files, 197 passed; tsc 0. It moves `solids.py`, `solids.json` and the test, nothing else.
+- The sheet's own scale: 309.1 to 314.5 px a L against the part's 98.534446, so each frame is scaled down once.
+
+### NOT DONE
+
+- As FLOOR 5's block below: the painter lays no pillar until main holds the class; no still from the game's painter (the proof lays the frames by script, no shadow); a pillar against a crowd is unseen.
+
+### Takes (made / in use)
+
+pillar sheet 2/1 (take 2 in use); pillar reference 1/1; all others as in the block below.
+
+### Proof
+
+`assets-src/floor-la1/proof/Dusk Knight - Courtyard pillar LA1 take 2 beside take 1 at the wide window beside LA1 - 3096x1486.jpg` (`proof_pillar.py`). The earlier proof of take 1 stays in the folder as committed.
+
 ## 6:58 AM MT, Dec 3: FLOOR 5 (the pillar of a Walled Courtyard: reference, sheet, three frames; their rows wait for the scene's class); holds main 5e88c7a7 (T28 b636686e and the planning record after it)
 
 Ordered by the lead at 6:31 AM MT: "a pillar's picture for land 1, reference first, as FLOOR 5", after the cure of the lead's trial t29 (PILLAR CURE a15d2de2 on `agent/world-floors-pillar`, the test file alone; the trial branch t29b holds it, MEASURED by `git merge-base --is-ancestor`). Tested tree 2fca29f69a63a1b880d56ff485e2ae06f6f99cde; the rev mailed adds this report alone (two commits).

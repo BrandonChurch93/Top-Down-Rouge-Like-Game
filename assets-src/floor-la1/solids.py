@@ -47,7 +47,7 @@ ROUND = [
     ('solid_medium_sheet_t1.png', 'medium', 'prop_medium_radius_L', ['solid_medium_tower', 'solid_medium_rubble']),
     # the pillar of a Walled Courtyard (game-plan/BALANCE-feel.md l.305: a `Small solid`, `prop_small_radius_L`),
     # a class of its own in the scene's list since SCENE 19: one pillar painted three times
-    ('solid_pillar_sheet_t1.png', 'pillar', 'prop_small_radius_L', ['solid_pillar_a', 'solid_pillar_b', 'solid_pillar_c']),
+    ('solid_pillar_sheet_t2.png', 'pillar', 'prop_small_radius_L', ['solid_pillar_a', 'solid_pillar_b', 'solid_pillar_c']),
 ]
 # Classes that are painted, cut and packed here while the scene's list of classes on main does not hold them yet
 # (the pillar: SCENE 19, in the lead's trial t29 on Dec 3, 2026). Their rows go to solids.json under `waiting`,
@@ -84,6 +84,22 @@ def cut_out(sheet, a, mask, pad=4):
     own = a.copy(); own[~ndimage.binary_dilation(mask, iterations=2)] = 0
     return Image.fromarray(own, 'RGBA').crop((x0, y0, x1, y1)), (int(x0), int(y0), int(x1), int(y1))
 
+def round_things(sheet, a, radius, px_per_l):
+    """The round things of one sheet from the left, each as (its picture at `px_per_l`, its ground pivot's x and y
+    in it, the sheet's own pixels a L): the body as wide as two of `radius`. Also read by proof_pillar.py, to lay
+    a take that is not in use beside the one that is."""
+    got = []
+    for mask in sorted(joined(a[..., 3]), key=lambda m: np.nonzero(m)[1].mean()):
+        ys, xs = np.nonzero(body_of(a, mask))
+        bx0, bx1 = np.percentile(xs, [ENDS, 100 - ENDS]); by1 = np.percentile(ys, 100 - ENDS)
+        src_px_per_l = (bx1 - bx0) / (2 * radius)
+        factor = px_per_l / src_px_per_l
+        c, (x0, y0, _, _) = cut_out(sheet, a, mask)
+        ax = ((bx0 + bx1) / 2 - x0) * factor
+        ay = (by1 - y0 - FOOT_FLAT * radius * src_px_per_l) * factor
+        got.append((scaled(c, factor), ax, ay, src_px_per_l))
+    return got
+
 def build_solids(px_per_l, png_bytes):
     """Gives (files, frames of part.json, the rows of solids.json, the originals with their sha256)."""
     files, frames, rows, originals = {}, [], [], {}
@@ -100,18 +116,11 @@ def build_solids(px_per_l, png_bytes):
 
     for original, cls, setting, names in ROUND:
         sheet, a = sheet_of(original)
-        things = sorted(joined(a[..., 3]), key=lambda m: np.nonzero(m)[1].mean())
-        assert len(things) == len(names), f'{original} holds {len(things)} joined things, {len(names)} are named'
         radius = SETTINGS[setting]['value']
-        for name, mask in zip(names, things):
-            ys, xs = np.nonzero(body_of(a, mask))
-            bx0, bx1 = np.percentile(xs, [ENDS, 100 - ENDS]); by1 = np.percentile(ys, 100 - ENDS)
-            src_px_per_l = (bx1 - bx0) / (2 * radius)
-            factor = px_per_l / src_px_per_l
-            c, (x0, y0, _, _) = cut_out(sheet, a, mask)
-            ax = ((bx0 + bx1) / 2 - x0) * factor
-            ay = (by1 - y0 - FOOT_FLAT * radius * src_px_per_l) * factor
-            keep(name, scaled(c, factor), ax, ay, original,
+        things = round_things(sheet, a, radius, px_per_l)
+        assert len(things) == len(names), f'{original} holds {len(things)} joined things, {len(names)} are named'
+        for name, (out, ax, ay, src_px_per_l) in zip(names, things):
+            keep(name, out, ax, ay, original,
                  {'class': cls, 'setting': setting, 'bodyL': round(2 * radius, 4), 'source_px_per_L': round(src_px_per_l, 3)})
 
     original, cls, setting, names, n_rows = LONG
