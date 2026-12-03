@@ -18,3 +18,4 @@ export function buildModules(): Modules {
 }
 
 export * from './contract/index';
+export * from './loop/index';
