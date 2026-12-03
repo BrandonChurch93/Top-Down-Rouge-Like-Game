@@ -50,7 +50,7 @@ function dashesOf(ctx: GraphicsContext, inner: number, outer: number, dashes: nu
 
 // A digit in a box 1 tall and 0.5 wide, of seven strokes: a top, b upper right, c lower right, d bottom,
 // e lower left, f upper left, g middle.
-const STROKE = 0.13;
+const STROKE = 0.16;
 const SEGMENTS: Record<string, [number, number, number, number]> = {
   a: [-0.25, -0.5, 0.5, STROKE],
   b: [0.25 - STROKE, -0.5, STROKE, 0.5],
@@ -63,6 +63,14 @@ const SEGMENTS: Record<string, [number, number, number, number]> = {
 const DIGIT_STROKES = ['abcdef', 'bc', 'abged', 'abgcd', 'fgbc', 'afgcd', 'afgedc', 'abc', 'abcdefg', 'abcdfg'];
 
 function digit(ctx: GraphicsContext, n: number): void {
+  if (n === 1) {
+    // A one is no bare bar (two of them side by side read as two bars): a stem in the middle, a flag that
+    // falls from its top to the left, and a foot.
+    ctx.rect(-STROKE / 2, -0.5, STROKE, 1).fill(WHITE);
+    ctx.poly([-STROKE / 2, -0.5, -STROKE / 2, -0.5 + STROKE * 1.5, -0.25, -0.2, -0.25, -0.2 - STROKE * 1.5]).fill(WHITE);
+    ctx.rect(-0.22, 0.5 - STROKE, 0.44, STROKE).fill(WHITE);
+    return;
+  }
   for (const seg of DIGIT_STROKES[n]!) {
     const [x, y, w, h] = SEGMENTS[seg]!;
     ctx.rect(x, y, w, h).fill(WHITE);

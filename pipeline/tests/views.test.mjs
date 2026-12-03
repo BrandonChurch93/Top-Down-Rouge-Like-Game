@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, CONFIG, loadData, numbersIn } from './helpers.mjs';
 import { parseMd } from '../lib/md.mjs';
-import { readViews, readBossHelperCaps, ViewError } from '../lib/views.mjs';
+import { readViews, readBossHelperCaps, ViewError, NUMBER_WORDS } from '../lib/views.mjs';
 import { readEnemyAttacks } from '../lib/attacks.mjs';
 import { dropAddresses } from '../lib/util.mjs';
 
@@ -430,13 +430,17 @@ test('views: a value of a table\'s row is bound to its row, and a row that says 
   const bound = text.split('\n').slice(1).filter(Boolean).map((l) => l.split('\t')).filter((cells) => cells[2].includes('<cells>'));
   const withSetting = bound.filter((cells) => (cells[3] ?? '').startsWith('setting:'));
   assert.ok(bound.length > withSetting.length && withSetting.length > 0);
-  for (const [view, , pattern, agrees] of bound) {
-    const v = views.prose[view], pp = prov.prose.values[view], line = planLine(pp.file, pp.line);
-    // the words open with the row's first cell, and the line of the record is that row
-    const head = pattern.slice(0, pattern.indexOf('<cells>'));
-    assert.ok(head.startsWith('| ') && line.startsWith(head) && line.includes(v.raw), `${view}: ${pp.file}:${pp.line}`);
-    assert.equal(v.value, numbersIn(v.raw).at(-1), view);
-    if (agrees) { assert.equal(v.value, settings[agrees.slice('setting:'.length)].value, view); assert.equal(pp.agreesWith, agrees); }
+  for (const [cell, , pattern, agrees] of bound) {
+    const head = pattern.slice(0, pattern.indexOf('<cells>')), names = cell.split(', ');
+    names.forEach((view, i) => {
+      const v = views.prose[view], pp = prov.prose.values[view], line = planLine(pp.file, pp.line);
+      // the words open with the row's first cell, and the line of the record is that row
+      assert.ok(head.startsWith('| ') && line.startsWith(head) && line.includes(v.raw), `${view}: ${pp.file}:${pp.line}`);
+      // the value is a number of the words quoted (the words after <cells>), in the order of the names
+      assert.ok(v.raw.endsWith(pp.words) && pp.words.length < v.raw.length, view);
+      assert.equal(v.value, numbersIn(pp.words).at(i - names.length), view);
+      if (agrees) { assert.equal(v.value, settings[agrees.slice('setting:'.length)].value, view); assert.equal(pp.agreesWith, agrees); }
+    });
   }
   // the same words on another row are not read: the row's name moved away from the number
   const [view, file, pattern, agrees] = withSetting[0];
@@ -452,4 +456,66 @@ test('views: a value of a table\'s row is bound to its row, and a row that says 
   assert.throws(() => run(byPath, { ...settings, [name]: { ...settings[name], kind: 'text' } }), (e) => e instanceof ViewError && e.message.includes('holds one number'));
   assert.throws(() => readViews(byPath, planDir, settings, settingsProv, { path: wherePath, text: text.replace(agrees, 'setting:no_setting_of_the_plan') }), (e) => e instanceof ViewError && e.message.includes('holds one number'));
   assert.ok(file.endsWith('.md'));
+});
+
+test('views: every value of the prose has the plan\'s words quoted in its record, standing on the line the record names, and the value is a number of those words', () => {
+  for (const [name, v] of Object.entries(views.prose)) {
+    const p = prov.prose.values[name];
+    assert.equal(typeof p.words, 'string', name);
+    assert.ok(planLine(p.file, p.line).includes(p.words) && v.raw.includes(p.words), `${name}: ${p.file}:${p.line}`);
+    if (v.items) continue;
+    const digits = numbersIn(p.words);
+    for (const n of v.values ?? [v.value]) assert.ok(digits.includes(n) || Object.entries(NUMBER_WORDS).some(([w, k]) => k === n && new RegExp(`\\b${w}\\b`).test(p.words)), `${name}: ${n} of "${p.words}"`);
+  }
+});
+
+test('views: a row of several names gives each number of its words its own name, in the order of the words, with the unit the words give; a wrong count of names fails the build', () => {
+  const planDir = path.dirname(CONFIG.plan.door);
+  const byPath = new Map();
+  readPlan(planDir, byPath);
+  const wherePath = 'pipeline/views.where.tsv';
+  const text = fs.readFileSync(path.join(ROOT, wherePath), 'utf8').trimEnd();
+  const rows = text.split('\n').slice(1).map((l) => l.split('\t')).filter((cells) => cells[0].includes(', '));
+  assert.ok(rows.length > 0);
+  const UNITS = { _s: 's', _L: 'L', _deg: 'degree' };
+  for (const [cell, file, pattern] of rows) {
+    const names = cell.split(', ');
+    const p0 = prov.prose.values[names[0]];
+    assert.equal(p0.file, `${planDir}/${file}`);
+    // the numbers of the plan's own words, in their order, are the values of the names in their order
+    const inWords = numbersIn(p0.words);
+    assert.deepEqual(names.map((n) => views.prose[n].value), inWords, cell);
+    assert.equal(pattern.split(/<n>|<w>/).length - 1, names.length, cell);
+    names.forEach((n, i) => {
+      const v = views.prose[n], p = prov.prose.values[n];
+      assert.deepEqual([p.file, p.line, p.words], [p0.file, p0.line, p0.words], n);
+      assert.ok(p.how.startsWith(`number ${i + 1} of ${names.length} `), n);
+      assert.equal(v.readFromProse, true);
+      // a name that ends with a unit holds a value of that unit
+      for (const [end, unit] of Object.entries(UNITS)) if (n.endsWith(end) || n.includes(`${end}_`)) assert.equal(v.unit, unit, n);
+    });
+  }
+  const run = (extra, plan = byPath) => readViews(plan, planDir, settings, settingsProv, { path: wherePath, text: `${text}\n${extra}\n` });
+  const [cell, file, pattern] = rows.find((r) => r[0].split(', ').length > 2);
+  const names = cell.split(', ').map((n) => `x_${n}`);
+  const p = prov.prose.values[cell.split(', ')[0]];
+  // the plan's line doubled under another row name, so the same words can be read again by a new row
+  const md = byPath.get(p.file), head = pattern.slice(0, pattern.indexOf('<cells>'));
+  const twice = new Map([...byPath, [p.file, parseMd([...md.lines, md.lines[p.line - 1].replace(head, '| a row of the test |')].join('\n'))]]);
+  const again = pattern.replace(head, '| a row of the test |');
+  const got = run([names.join(', '), file, again].join('\t'), twice);
+  assert.deepEqual(names.map((n) => got.values.prose[n].value), cell.split(', ').map((n) => views.prose[n].value));
+  assert.throws(() => run([names.slice(1).join(', '), file, again].join('\t'), twice), (e) => e instanceof ViewError && /names for \d+ numbers/.test(e.message));
+  assert.throws(() => run([[...names, 'x_one_more'].join(', '), file, again].join('\t'), twice), (e) => e instanceof ViewError && /names for \d+ numbers/.test(e.message));
+  assert.throws(() => run([names.join(', '), file, again, 'setting:rank_cap'].join('\t'), twice), (e) => e instanceof ViewError && e.message.includes('says no agrees_with'));
+  assert.throws(() => run([[cell.split(', ')[0], ...names.slice(1)].join(', '), file, again].join('\t'), twice), (e) => e instanceof ViewError && e.message.includes('stands twice'));
+  // a number changed in the plan is the number given; the words gone stop the build
+  const line = md.lines[p.line - 1], first = views.prose[cell.split(', ')[0]];
+  const changedWords = p.words.replace(/\d+(?:\.\d+)?/, (n) => String(Number(n) + 1));
+  const changed = new Map([...byPath, [p.file, parseMd(md.lines.map((l, i) => (i === p.line - 1 ? line.replace(p.words, changedWords) : l)).join('\n'))]]);
+  assert.equal(readViews(changed, planDir, settings, settingsProv, { path: wherePath, text }).values.prose[cell.split(', ')[0]].value, first.value + 1);
+  const gone = new Map([...byPath, [p.file, parseMd(md.lines.map((l, i) => (i === p.line - 1 ? line.replace(p.words, 'other words') : l)).join('\n'))]]);
+  assert.throws(() => readViews(gone, planDir, settings, settingsProv, { path: wherePath, text }), (e) => e instanceof ViewError && e.message.includes('stand 0 times'));
+  // a number before <cells> is not read
+  assert.throws(() => run(['x_a_view', file, `<n> ${again}`].join('\t'), twice), (e) => e instanceof ViewError && e.message.includes('a number stands before <cells>'));
 });
