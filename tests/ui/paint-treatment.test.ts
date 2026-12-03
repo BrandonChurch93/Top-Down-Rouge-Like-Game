@@ -342,11 +342,19 @@ describe('a word whose lines are told, and its letter spacing', () => {
     if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
     paint = await import('../../src/ui/paint');
   });
-  const item = { lines: 2, sizePx: 20 };
+  const item = { text: 'a b c', lines: 2, sizePx: 20 };
+  const laying = { wrap: true, many: true, spacing: 0, drawn: item.text };
   it('the page wraps a word of more lines than one by its room, a told one never', () => {
-    expect(paint.layingOf(item)).toEqual({ wrap: true, many: true, spacing: 0 });
-    expect(paint.layingOf({ ...item, told: true })).toEqual({ wrap: false, many: true, spacing: 0 });
-    expect(paint.layingOf({ ...item, lines: 1 })).toEqual({ wrap: false, many: false, spacing: 0 });
+    expect(paint.layingOf(item)).toEqual(laying);
+    expect(paint.layingOf({ ...item, told: true })).toEqual({ ...laying, wrap: false });
+    expect(paint.layingOf({ ...item, lines: 1 })).toEqual({ ...laying, wrap: false, many: false });
+  });
+  it('a word told its lines as a list is drawn as those lines, a line end between them; its text stays the words as given', () => {
+    const told = item.text.split(' ');
+    const word = { ...item, told };
+    expect(paint.layingOf(word)).toEqual({ ...laying, wrap: false, drawn: told.join('\n') });
+    expect(word.text).toBe(item.text);
+    expect(paint.layingOf({ ...item, told: [item.text] })).toEqual({ ...laying, wrap: false });
   });
   it('the letter spacing is the word\'s tracking, in em of its size', () => {
     const tracking = 1 / 32;

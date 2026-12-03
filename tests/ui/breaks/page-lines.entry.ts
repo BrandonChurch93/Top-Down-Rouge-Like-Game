@@ -25,13 +25,13 @@ const broken = new Map<string, { lines: string[]; width: number }>();
 /** The lines the canvas makes of a word, with the painter's own style of it, in the painter's own room: beside an icon, what the icon and its gap leave (paint.ts `beside`). */
 function pageLines(word: Word): { lines: string[]; width: number } {
   const item = word.icon === undefined ? word : { ...word, rect: wordsRoom(word.rect, { width: iconWidth(kit.register, word.icon.piece, word.icon.h), height: word.icon.h, gap: word.icon.gap, side: word.icon.side }) };
-  const { wrap, spacing } = layingOf(item);
+  const { wrap, spacing, drawn } = layingOf(item);
   const face = kit.face();
-  const key = JSON.stringify([item.text, item.sizePx, item.weight, wrap ? item.rect.width : 0, face, spacing]);
+  const key = JSON.stringify([drawn, item.sizePx, item.weight, wrap ? item.rect.width : 0, face, spacing]);
   let got = broken.get(key);
   if (got === undefined) {
     const style = new TextStyle({ fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), letterSpacing: spacing });
-    const laid = CanvasTextMetrics.measureText(item.text, style);
+    const laid = CanvasTextMetrics.measureText(drawn, style);
     got = { lines: [...laid.lines], width: laid.maxLineWidth };
     broken.set(key, got);
   }
@@ -48,7 +48,7 @@ function rowsOf(file: LayoutFile): { face: string; els: ElRow[]; items: ItemRow[
     if (item.kind !== 'text') continue;
     const unit = item.unit ?? 1;
     const got = pageLines(item);
-    items.push({ text: item.text, w: item.rect.width / unit, s: item.sizePx / unit, lines: item.lines, icon: item.icon !== undefined, widthPx: item.rect.width, sizePx: item.sizePx, page: got.lines, wide: got.width, told: (item as { told?: true }).told === true, spacing: layingOf(item).spacing });
+    items.push({ text: item.text, w: item.rect.width / unit, s: item.sizePx / unit, lines: item.lines, icon: item.icon !== undefined, widthPx: item.rect.width, sizePx: item.sizePx, page: got.lines, wide: got.width, told: (item as { told?: unknown }).told !== undefined, spacing: layingOf(item).spacing });
   }
   const els: ElRow[] = [];
   const walk = (el: LayoutElement, trail: string[], hidden: boolean): void => {
