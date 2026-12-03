@@ -133,3 +133,30 @@ test('attack cards: a row that says another mark than the plan, a card without a
   const v = readMarkWords(byPath(), planDir, { path: marksPath, text: marksText });
   assert.deepEqual(marksIn(`${first.groundMark.marks[0].words[0]} here`, v).map((x) => x.term), [first.groundMark.marks[0].term]);
 });
+
+test('attack cards: a shot\'s strike_s is the body\'s strike (the source\'s strike or its release poses), never the shot\'s travel', () => {
+  const cards = Object.values(made.cards), provCards = Object.values(prov.cards);
+  let source = 0, release = 0;
+  for (const p of provCards) {
+    const from = p.common?.strike_s;
+    if (!from || !/shot's travel/.test(from.how)) continue;
+    const card = cards.find((c) => c.card === p.card && c.set === p.set) ?? cards.find((c) => c.card === p.card);
+    const words = line(from.file, from.line);
+    const travel = /L (?:maximum travel in|over) ([\d.]+) s\b/.exec(line(from.file, prov.cards[Object.keys(prov.cards).find((k) => prov.cards[k] === p)].common.strikeClass.line));
+    assert.ok(travel, `${p.card}: its Strike times a shot's travel`);
+    assert.notEqual(card.strike_s, Number(travel[1]), `${p.card}: strike_s is not the travel`);
+    if (from.field === 'Strike') { const m = /Source strike ([\d.]+) s\b/.exec(words); assert.ok(m, p.card); assert.equal(card.strike_s, Number(m[1]), p.card); source++; }
+    else { assert.equal(from.field, 'Recovery'); const m = /after the ([\d.]+) s release pose sequence/.exec(words); assert.ok(m, p.card); assert.equal(card.strike_s, Number(m[1]), p.card); release++; }
+    assert.ok(!card.unclear.some((u) => u.name === 'strike_s'), p.card);
+  }
+  assert.ok(source > 0, 'a card with the source\'s strike is read');
+  assert.ok(release > 0, 'a card with the release poses is read');
+  // no enemy card keeps a shot's travel as its strike: where the Strike's first sentence times a travel and the
+  // card has a strike_s, it came by one of the two rules above
+  for (const p of provCards) {
+    const from = p.common?.strike_s;
+    if (!from || from.field !== 'Strike' || /shot's travel/.test(from.how)) continue;
+    const first = line(from.file, from.line).split(/(?<=\.) /)[0];
+    assert.ok(!/L maximum travel in [\d.]+ s\b/.test(first), `${p.card}: its strike_s is read from a sentence that times a travel`);
+  }
+});
