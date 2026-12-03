@@ -933,9 +933,9 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
    * is held up, and is a target while it is planted and stands. What its health lost since the last look
    * goes to the signature (`struck`), whose answer topples it. Its bar is empty while it lies and full the
    * tick it stands again (LA1 l.149 "Then the standard stands again with a full bar").
-   * The frame lowers a part's health by a hit and never removes it (the mapper's B15, with CONTRACT 3).
-   * Today's frame kills a body of the boss's whose health is at nothing (src/sim/boss/index.ts, `damage`):
-   * a standard so removed has toppled all the same, and a new body is made the tick it stands again.
+   * The frame lowers a part's health by a hit and never removes it (CONTRACT 3, B15; src/sim/boss/index.ts,
+   * `damage`). A standard another module removed all the same (a kill that goes round the frame) has
+   * toppled, and a new body is made the tick it stands again.
    */
   function tend(state: State, ctx: Ctx, fight: BossFight, body: Enemy, place: boolean): void {
     const own = warlordOwn(fight);

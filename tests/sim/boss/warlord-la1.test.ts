@@ -10,6 +10,7 @@ import { kitCardNumber } from '../../../src/data/index';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
 import { PART_FORM, isPart, partName } from '../../../src/sim/boss/role';
 import { STANDARD, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
+import { isBig, stepped } from '../../../src/sim/weapons/frame';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { standardOwn, strikeTheStandard, STRIKE_THE_STANDARD_KEY } from '../../../src/sim/boss/warlord-la1';
 import { at, events, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
@@ -109,6 +110,31 @@ describe('Strike the Standard, Sees (LA1 l.148)', () => {
       until(f, () => own(f).loop === 1, 'the next loop');
       expect(f.state.enemies.filter((e) => isPart(f.fight, e))).toHaveLength(1);
       expect(events(f, 'enemySpawned').filter((e) => e.type === 'enemySpawned' && e.form === PART_FORM)).toHaveLength(1);
+    }
+  });
+
+  it('the standard carries the contract\'s form of a part (CONTRACT 3, B15), and the weapons\' readers that sort by form read it as they read its boss', () => {
+    for (const strong of [false, true]) {
+      const f = chief(strong);
+      untilPhase(f, 'tell', 'call');
+      const part = standard(f);
+      // The contract's word (src/sim/contract/types.ts, EnemyForm): no word of the role's own stands in for it.
+      expect(PART_FORM).toBe('part');
+      expect(part.form).toBe('part');
+      expect(events(f, 'enemySpawned')).toMatchObject([{ type: 'enemySpawned', id: part.id, form: 'part' }]);
+      // "A reader that sorts by form treats a part as the boss's: aimed at and hit like the boss". The
+      // weapons' two readers a test can call say of it what they say of the Warchief (src/sim/weapons/frame.ts):
+      // big (Smite, the aim of the weapons that take the big first) and stepped (the kill effects by the
+      // steps of its health). A body of the boss's with the form of an event is neither.
+      expect(isBig(f.body)).toBe(true);
+      expect(stepped(f.body)).toBe(true);
+      expect(isBig(part)).toBe(true);
+      expect(stepped(part)).toBe(true);
+      expect(isBig({ ...part, form: 'event' })).toBe(false);
+      expect(stepped({ ...part, form: 'event' })).toBe(false);
+      // It is still no body the mount stands against and no helper of a cap.
+      expect(part.hpClass).toBe('');
+      expect(part.form).not.toBe('helper');
     }
   });
 
