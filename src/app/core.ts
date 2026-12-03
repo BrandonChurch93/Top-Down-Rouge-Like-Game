@@ -14,7 +14,7 @@ import { windowRestS, windowSideChangeShare } from './open';
 import { buildModules, createSim, frame, frameRules, VIEW_UNITS_PER_L } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundCounts } from './sounds';
-import { cardsAreStub, withStandInCards } from './standins/modules';
+import { withStandInXp, xpIsStandIn } from './standins/modules';
 import { createStore } from './store';
 import type { Store } from './store';
 import type { Modules } from '../sim/contract/index';
@@ -78,7 +78,7 @@ export function createCore(options: CoreOptions): Core {
   const store = createStore();
   const sounds = new SoundCounts();
   // STAND-IN (src/app/standins/modules.ts): while the registry's cards are the stub, a hand opens by the app's own few lines.
-  const modules = options.modules ?? ((): Modules => withStandInCards(buildModules()));
+  const modules = options.modules ?? ((): Modules => withStandInXp(buildModules()));
   const rules: FrameRules = frameRules(data, frameStallPauseS());
   let win = options.window;
   let lay = layoutWindow(win);
@@ -359,7 +359,7 @@ export function createCore(options: CoreOptions): Core {
     stateHash: () => (sim === null ? null : sim.hash()),
     replay: () => (sim === null ? null : sim.replay()),
     soundCounts: () => sounds.all(),
-    standInCards: () => options.modules === undefined && cardsAreStub(buildModules()),
+    standInCards: () => options.modules === undefined && xpIsStandIn(buildModules()),
   };
   return core;
 }

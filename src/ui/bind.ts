@@ -1,13 +1,22 @@
 // What a screen shows of the run on hand: a layout file holds the sample content of its moment (the cards
-// of a painted hand, a clock at a painted time); a binder lays the state's own content over a copy of it,
-// element by element, by the element's name. A screen opened from outside at a moment (Game.openScreen)
-// is shown as its file stands. Binders are added in BINDERS, one per screen id.
+// of a painted hand, a clock at a painted time); a binder lays the run's own content over a copy of it,
+// element by element, by the element's name or text key. A binder is one file of src/ui/binders/ (see
+// src/ui/bound.ts for how it is found). This file holds the binder's shape and what the binders share.
+// Every number shown is read from the state of the rules or from a named setting; every word is a text key
+// or a shown name of the data. Where the rules hold no value yet, a line shows the dash the layouts
+// themselves use for "no value" and nothing is made up.
 import type { State } from '../sim/contract/index';
+import { xpNeed } from '../sim/cards/xp';
+import { stepHz } from '../sim/contract/ticks';
 import type { RunUi } from './flow';
 import type { LayoutElement, LayoutFile } from './layouts';
 
-export interface BindContext { state: State; ui: RunUi; file: LayoutFile }
+/** What a binder is given. `screen` is the screen's id in the composed lists (its folder under src/ui/layouts/; a file's own screen_id is a code of the composing round and is not it). `state` is the run's state, null on a screen of the menus (no run on hand). */
+export interface BindContext { screen: string; state: State | null; ui: RunUi; file: LayoutFile }
+/** A binder changes the elements it is given (a copy of the file's) in place and returns nothing. */
 export type Binder = (elements: LayoutElement[], ctx: BindContext) => void;
+/** What a file of src/ui/binders/ exports: the screen ids it binds, and the binder. */
+export interface BinderModule { screens: readonly string[]; bind: Binder }
 
 /** Every element of a tree, parents first. */
 export function* each(elements: LayoutElement[]): Generator<LayoutElement> {
@@ -27,13 +36,62 @@ export function setText(el: LayoutElement | null, text: string): void {
   el.text = text;
 }
 
-export const BINDERS: Record<string, Binder> = {};
+/** The layouts' own mark of a value that is not there (defeat_standard's samples). */
+export const NO_VALUE = '–';
+export const SECONDS_PER_MINUTE = 60; // a unit of time, not a number of the game
+export const TWO_DIGITS = 2; // the clock's "mm:ss", the form of run.hud.clock's sample
 
-/** The layout of a screen with the run's content laid over it; the file itself is never changed. */
-export function bound(file: LayoutFile, state: State | null, ui: RunUi): LayoutFile {
-  const binder = BINDERS[file.screen_id];
-  if (state === null || binder === undefined) return file;
-  const copy: LayoutFile = { ...file, elements: structuredClone(file.elements) };
-  binder(copy.elements, { state, ui, file: copy });
-  return copy;
+/** A count as the layouts write it: whole, thousands apart. */
+export const count = (n: number): string => Math.round(n).toLocaleString('en-US');
+/** A length of ticks as the clock shows it. */
+export function clockText(ticks: number): string {
+  const s = Math.floor(ticks / stepHz());
+  const pad = (n: number): string => String(n).padStart(TWO_DIGITS, '0');
+  return `${pad(Math.floor(s / SECONDS_PER_MINUTE))}:${pad(s % SECONDS_PER_MINUTE)}`;
+}
+
+export const byKey = (elements: LayoutElement[], key: string): LayoutElement[] => [...each(elements)].filter((el) => el.text_key === key);
+export function setVars(elements: LayoutElement[], key: string, vars: Record<string, string | number>): void {
+  for (const el of byKey(elements, key)) el.vars = { ...el.vars, ...vars };
+}
+export const kids = (el: LayoutElement): LayoutElement[] => el.children ?? [];
+export const share = (part: number, whole: number): number => (whole > 0 ? Math.max(0, Math.min(1, part / whole)) : 0);
+
+/** The pips of a rank: the first `rank` take the look of the sample's filled pip, the others its empty one. */
+export function setPips(pips: LayoutElement[], rank: number): void {
+  const filled = pips.find((p) => p.state?.includes('filled'))?.state;
+  const empty = pips.find((p) => p.state?.includes('empty'))?.state ?? filled?.replace('filled', 'empty');
+  pips.forEach((p, i) => { const s = i < rank ? filled : empty; if (s !== undefined) p.state = s; });
+}
+
+/** The HUD's readings; it is part of every layout of a run that shows it. */
+export function bindHud(elements: LayoutElement[], state: State): void {
+  const { rider, xp, clock, gold, stats, build } = state;
+  setVars(elements, 'run.hud.health', { hp: count(Math.ceil(rider.hp)), max_hp: count(rider.maxHp) });
+  setVars(elements, 'run.hud.level', { run_level: xp.level });
+  setVars(elements, 'run.hud.clock', { clock: clockText(clock.wave) });
+  setVars(elements, 'run.hud.gold', { gold: count(gold.collected) });
+  setVars(elements, 'run.hud.kills', { kills: count(stats.kills) });
+  const waiting = xp.handQueue.length;
+  for (const el of byKey(elements, 'run.hud.levelups_waiting')) { if (waiting > 0) el.vars = { n: waiting }; else el.hidden = true; }
+  const health = named(elements, 'health bar fill');
+  if (health) health.amount = share(rider.hp, rider.maxHp);
+  const need = xp.handQueue.length > 0 ? 1 : xpShare(state);
+  const bar = named(elements, 'experience bar fill');
+  if (bar) bar.amount = need;
+  for (const [word, slots] of [['weapon', build.weapons], ['relic', build.relics]] as const) {
+    for (const el of each(elements)) {
+      const m = el.name.match(new RegExp(`^${word} slot (\\d+)( .*)?$`));
+      if (!m) continue;
+      const slot = slots[Number(m[1]) - 1];
+      if (m[2] !== undefined) { if (kids(el).length === 0) el.hidden = true; continue; } // the ready frame and star: no evolution is told by the stubs
+      if (slot === undefined) { delete el.children; continue; }
+      setPips(kids(el).filter((k) => / rank pip /.test(k.name)), slot.rank);
+    }
+  }
+}
+
+/** How full the experience bar is: the experience held toward the next run level over what that level costs. */
+export function xpShare(state: State): number {
+  return share(state.xp.current, xpNeed(state.xp.level));
 }

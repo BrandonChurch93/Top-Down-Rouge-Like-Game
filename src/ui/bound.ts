@@ -1,0 +1,28 @@
+/// <reference types="vite/client" />
+// The layout of a screen with the run's content laid over it. Every file of src/ui/binders/ is a binder:
+// it exports `screens` (the screen ids it binds) and `bind` (src/ui/bind.ts, Binder). A file is found by
+// being there: nothing is listed by hand, so two people add binders without touching one file.
+import type { BinderModule } from './bind';
+import type { State } from '../sim/contract/index';
+import type { RunUi } from './flow';
+import type { LayoutFile } from './layouts';
+
+const found = import.meta.glob<BinderModule>('./binders/*.ts', { eager: true });
+
+/** The binder of each screen id. Two files that name one screen are a fault, told at once. */
+export const BINDERS: Record<string, BinderModule['bind']> = {};
+for (const [path, mod] of Object.entries(found)) {
+  for (const id of mod.screens) {
+    if (id in BINDERS) throw new Error(`Two binders name the screen "${id}" (the second is ${path}).`);
+    BINDERS[id] = mod.bind;
+  }
+}
+
+/** The file as it stands when the screen was opened from outside at a fixed moment (live false); else a copy with the binder's content. The file itself is never changed. */
+export function bound(screen: string, file: LayoutFile, state: State | null, ui: RunUi, live: boolean): LayoutFile {
+  const binder = BINDERS[screen];
+  if (!live || binder === undefined) return file;
+  const copy: LayoutFile = { ...file, elements: structuredClone(file.elements) };
+  binder(copy.elements, { screen, state, ui, file: copy });
+  return copy;
+}

@@ -97,11 +97,13 @@
     ],
     "victory": [
       "victory_first_clear",
-      "victory_unopened_chests"
+      "victory_unopened_chests",
+      "victory_weapon_revealed"
     ],
     "defeat": [
       "defeat_standard",
-      "defeat_boss_ring"
+      "defeat_boss_ring",
+      "defeat_weapon_revealed"
     ]
   }
 }

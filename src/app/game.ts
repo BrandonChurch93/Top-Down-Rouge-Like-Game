@@ -9,7 +9,7 @@ import { createStage, finish } from '../core/renderer';
 import type { Stage } from '../core/renderer';
 import { noInsets } from '../core/window';
 import type { Insets, WindowSpec } from '../core/window';
-import { bound } from '../ui/bind';
+import { bound } from '../ui/bound';
 import { compose } from '../ui/compose';
 import type { Composed } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
@@ -131,8 +131,8 @@ export const createGame: CreateGame = (options): AppGame => {
       return;
     }
     const state = core.fixed() ? null : core.state();
-    const laid = bound(file, state, core.ui());
-    const key = JSON.stringify([screen, lay, pct, state === null ? 0 : laid.elements]);
+    const laid = bound(screen.id, file, state, core.ui(), !core.fixed());
+    const key = JSON.stringify([screen, lay, pct, laid === file ? 0 : laid.elements]);
     if (key === composedKey) return;
     composedKey = key;
     composed = compose(laid, lay, { overScene: core.state() !== null, words, nameOf, deviceScale: core.window().deviceScale });
@@ -311,7 +311,7 @@ export const createGame: CreateGame = (options): AppGame => {
       scene: scene.standIns(),
       screens: [
         { id: 'ui.face', what: `Every word is set in the browser's own "${STAND_IN_FACE}" face.`, endsWhen: 'The pipeline ships the font files of styles.json.' },
-        ...(core.standInCards() ? [{ id: 'app.cards', what: 'A hand opens once a minute of the wave clock with the first weapons of the catalogue, by src/app/standins/modules.ts over the stub of the cards.', endsWhen: 'buildModules() of src/sim/index.ts gives the real cards module.' }] : []),
+        ...(core.standInCards() ? [{ id: 'app.xp', what: 'While the enemies are the stub no body falls and no experience comes: at each new minute of the wave clock the rider is given what is missing to the next run level through the real cards module (src/app/standins/modules.ts). The hand itself is the real one.', endsWhen: 'buildModules() of src/sim/index.ts gives the real enemies module.' }] : []),
         { id: 'ui.kit', what: 'Every part of the kit is a face drawn by code in a colour of the data; every picture is a plain plate; every icon but Pause is a ring.', endsWhen: 'The kit\'s cut pieces and the pictures are in the build.' },
       ],
     }),

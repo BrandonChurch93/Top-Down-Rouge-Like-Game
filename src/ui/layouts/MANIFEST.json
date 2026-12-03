@@ -2354,6 +2354,54 @@
    "sha256": "d404194eed263992ab3776ae5f65c0d9ffa14960925476d4274ef6778e0768d7",
    "bytes": 33235
   },
+  "victory/victory_weapon_revealed_computer.json": {
+   "sha256": "5056f21e27330368ecab87393c54dd1ae56499366dff376e407228bf1eb28a64",
+   "bytes": 29240
+  },
+  "victory/victory_weapon_revealed_computer_t125.json": {
+   "sha256": "917a402af37667048c443b8d121931e703d5033b902d4414804f07f854235ea8",
+   "bytes": 30475
+  },
+  "victory/victory_weapon_revealed_computer_t150.json": {
+   "sha256": "fca88888fafd6e5eb51d9497249169d61937d504ca34bc710aae74b351566734",
+   "bytes": 31159
+  },
+  "victory/victory_weapon_revealed_ipad.json": {
+   "sha256": "d0d69bfffdebfb42d2a62bb03cdf1eb220cf81c796b34b8f4cf85a56ad2659d0",
+   "bytes": 29144
+  },
+  "victory/victory_weapon_revealed_ipad_t125.json": {
+   "sha256": "2207222fadc2700be05ca8cdc488a87f0ae63caab9863c98cbfecb1cc11d2b54",
+   "bytes": 29833
+  },
+  "victory/victory_weapon_revealed_ipad_t150.json": {
+   "sha256": "ab36dd3eecfa568399b62b559a940c2646d917a647b586f8f3314b4c8bd9cb5b",
+   "bytes": 31074
+  },
+  "victory/victory_weapon_revealed_upright_phone.json": {
+   "sha256": "de11afdf9aa80c35dc1afb2870d931161ce2fd1c391f5672897bd326b98450e2",
+   "bytes": 29881
+  },
+  "victory/victory_weapon_revealed_upright_phone_t125.json": {
+   "sha256": "f3f3bdae0ccf4cea2340225f0276211e8bf0455d049a8f89625ec81352e65c2d",
+   "bytes": 30039
+  },
+  "victory/victory_weapon_revealed_upright_phone_t150.json": {
+   "sha256": "f3a0b21f4f071c9cbd750f31ddb69d58d1f5179e697ba383e993081d87186da5",
+   "bytes": 30769
+  },
+  "victory/victory_weapon_revealed_sideways_phone.json": {
+   "sha256": "e88e52ce9dda9ef69c30681970d114e24387307d54f68f989273aa89ae69e41a",
+   "bytes": 32533
+  },
+  "victory/victory_weapon_revealed_sideways_phone_t125.json": {
+   "sha256": "127dbc9249400303de777a79b1339ac93b03dab96f05bf532a9a75a02946540a",
+   "bytes": 32417
+  },
+  "victory/victory_weapon_revealed_sideways_phone_t150.json": {
+   "sha256": "760ee3516772757203029d1594f14a47cfde386b23253f7c949d146bc11f5062",
+   "bytes": 33190
+  },
   "defeat/defeat_standard_computer.json": {
    "sha256": "e9bf6060af15b37af4f5cb03e004a9d6cc8238bbf3c8f00cbb94446612ec2d13",
    "bytes": 24183
@@ -2449,6 +2497,54 @@
   "defeat/defeat_boss_ring_sideways_phone_t150.json": {
    "sha256": "7f07079488148a0c540ca93bb41b8c5f5aab1a3333b78b938a53808e447d0534",
    "bytes": 23438
+  },
+  "defeat/defeat_weapon_revealed_computer.json": {
+   "sha256": "4f2d2b33653c59b56f913c277400eaa29937435ac3aa87479e11979998965fed",
+   "bytes": 24420
+  },
+  "defeat/defeat_weapon_revealed_computer_t125.json": {
+   "sha256": "c6d8e95c25e7fe6cfd7493719e2eaef66f48e0704abc0b39fa234db4347b9e9a",
+   "bytes": 26347
+  },
+  "defeat/defeat_weapon_revealed_computer_t150.json": {
+   "sha256": "7d50c6b1debba54cacaf8c5502d066a58ea1dcb6f7328f8f8a148521313d61de",
+   "bytes": 26345
+  },
+  "defeat/defeat_weapon_revealed_ipad.json": {
+   "sha256": "56c4b5151157cb7ec6d54c283468b7fe1acda76cfe5fbe08ca316ee4b8de09f4",
+   "bytes": 24349
+  },
+  "defeat/defeat_weapon_revealed_ipad_t125.json": {
+   "sha256": "5bea4104c8476524d8f42936e4e6244a822366e6c3556b0c75ad9989735d54f6",
+   "bytes": 26608
+  },
+  "defeat/defeat_weapon_revealed_ipad_t150.json": {
+   "sha256": "a646d99551d55fe88f6bf2972fd82cf85ff009115d8fc57db6f4e7e4c9a83876",
+   "bytes": 26588
+  },
+  "defeat/defeat_weapon_revealed_upright_phone.json": {
+   "sha256": "1cbb08f14c57ce03a41085a3868668aa76a8cf90aff6b7e8608a7e1ebf680bb0",
+   "bytes": 26163
+  },
+  "defeat/defeat_weapon_revealed_upright_phone_t125.json": {
+   "sha256": "aecaef6650002af63c75cd0f2bc559ca7a394cd7088b11fa52c96c88ce9ec6a5",
+   "bytes": 27031
+  },
+  "defeat/defeat_weapon_revealed_upright_phone_t150.json": {
+   "sha256": "cd5a92193837925f1d00d52c0fa4d16ef76eca7eff3c98b667901823b2bf6c2d",
+   "bytes": 27035
+  },
+  "defeat/defeat_weapon_revealed_sideways_phone.json": {
+   "sha256": "9d5bc0371636e5d2bde90f7ae3d39bc5d5b61817d69906d4665596ec12750e88",
+   "bytes": 26995
+  },
+  "defeat/defeat_weapon_revealed_sideways_phone_t125.json": {
+   "sha256": "4eff72c92105ace4feae7ecf4aaa6d83ad74d5f02d180736da3465cce6e458f7",
+   "bytes": 27764
+  },
+  "defeat/defeat_weapon_revealed_sideways_phone_t150.json": {
+   "sha256": "fdd48101cb7e8c73e796f1b0aaeeee2470bb1b318c082a77d14c3fbc36b34b4e",
+   "bytes": 27549
   }
  }
 }
