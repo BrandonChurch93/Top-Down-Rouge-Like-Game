@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { gameCalls, installGameInterface, refuseReplayFile } from '../../src/capture/game-interface';
+import type { Game } from '../../src/contracts/game';
 import { DATA_SET_HASH } from '../../src/data/index';
 import { REPLAY_FORMAT, ReplayDataSetError, ReplayFormatError, buildData, createSim, firstRideStart } from '../../src/sim/index';
 import type { InputBody, ReplayFile } from '../../src/sim/index';
@@ -215,6 +216,20 @@ describe('the window, the text size and the screens', () => {
     const pct = data.number('text_size_pct');
     calls.setTextSize(pct);
     expect(calls.layout().scale).toBe(pct / 100);
+  });
+
+  it('gives the focus only where the Game gives it, and reads it without moving it', () => {
+    const game = fake();
+    const { focus: _own, ...bare } = game;
+    // The contract carries focus() since trial t20; a Game without it is a page of an older build, so it is cast here.
+    expect('focus' in gameCalls(bare as unknown as Game)).toBe(false);
+    const calls = gameCalls(game);
+    // The fake's focus with no key and no button used yet: none. The call hands on what the Game says.
+    expect(calls.focus?.()).toBe(null);
+    const first = game.controls()[0]!.id;
+    const before = game.screen();
+    expect(gameCalls(Object.assign(bare, { focus: () => first })).focus?.()).toBe(first);
+    expect(game.screen()).toEqual(before);
   });
 
   it('opens a screen by id and moment, and plays both routes to a run by the controls', () => {

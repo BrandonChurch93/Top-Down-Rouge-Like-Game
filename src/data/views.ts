@@ -1,6 +1,8 @@
 // MADE BY pipeline/data.mjs from the plan. Never edit by hand: run "node pipeline/data.mjs".
 import viewsJson from './views.json';
 import type { SettingName } from './settings';
+import type { TextKey } from './text';
+import type { RelicId } from './relics';
 
 // The views: values the settings hold only as text, or that stand in the plan's prose, each in a typed shape.
 // The setting's own entry stays as it is; the plan file and line of a view are in ./provenance/views.json.
@@ -34,12 +36,18 @@ export type ProseValueName =
   | "camera_shake_light_hit_min_L"
   | "camera_shake_rider_hit_L"
   | "camera_shake_trauma_max"
+  | "cardinal_bastion_march_recovery_push_share_front"
+  | "cardinal_bastion_march_recovery_push_share_rear"
   | "cut_in_range_L"
   | "cut_ins_active_max"
   | "edge_marker_inset_below_top_hud_L"
   | "edge_marker_inset_sides_bottom_L"
+  | "elite_due_in_fight_arrives_after_s"
+  | "elite_due_in_fight_arrives_after_s_spine"
+  | "elite_return_wait_s"
   | "f_unbroken_couched_lane_L"
   | "f_unbroken_far_past_L"
+  | "field_clearing_ash_fade_s"
   | "flank_near_L"
   | "flanker_lead_cap_L"
   | "flanker_lead_time_s"
@@ -48,6 +56,8 @@ export type ProseValueName =
   | "flash_vignette_pulse_max_per_s"
   | "giant_entry_keys"
   | "giant_entry_s"
+  | "ground_enemy_feeler_ahead_L"
+  | "ground_enemy_feeler_rays"
   | "heavy_regular_push_share"
   | "lesson_beat_s"
   | "mutation_carried_stage"
@@ -57,12 +67,17 @@ export type ProseValueName =
   | "named_elite_push_share_moving"
   | "named_elite_push_share_named_recovery"
   | "named_elite_push_share_planted"
+  | "obsidian_lance_charge_recovery_push_share_flanks_or_rear"
+  | "obsidian_lance_charge_recovery_push_share_front"
   | "other_elite_push_share_most"
   | "other_elite_push_share_planted"
   | "pickup_pull_ramp_after_s"
   | "pickup_pull_ramp_speed_L_s"
   | "pickup_pull_ramps_to_L_s"
   | "plinth_turn_deg_per_s"
+  | "prop_density_per_100L2_bridge"
+  | "prop_long_depth_L"
+  | "prop_long_length_L"
   | "reduce_motion_HitFlash_tint_s"
   | "reduce_motion_boss_camera_crossfade_s"
   | "reduce_motion_camera_lead_s"
@@ -164,11 +179,25 @@ export type EnemyAttackMeasure =
   | "rangeFrom_L"
   | "range_L"
   | "reach_L"
+  | "recoveryPushShare"
   | "recovery_s"
   | "secondFanTurn_deg"
   | "strike_s"
   | "tell_s";
 export interface EnemyAttack { heading: EnemyAttackCard; file: string; numbers: Partial<Record<EnemyAttackMeasure, number>>; strikeClass: string | null }
+/** A size of a number in the field, under the field's own name (pipeline/field-numbers.where.tsv names the type role it is read from). */
+export type FieldNumberFace =
+  | "big"
+  | "plain";
+/** The window families the sizes are given for: the families of the composed rules' shapes. */
+export type FieldNumberFamily =
+  | "computer"
+  | "ipad"
+  | "sideways_phone"
+  | "upright_phone";
+export interface FieldNumberSize { role: string; growsWithTextSize: boolean; sizes: Record<FieldNumberFamily, number>; raw: string }
+/** The text keys of a relic's card in the order of the plan's rows: its description, then its tag lines. */
+export interface RelicCardLines { desc: TextKey; lines: TextKey[] }
 export interface Views {
   bossTimes: { setting: SettingName; rows: TimesByLevels[] };
   eliteTimes: { setting: SettingName; rows: TimesByLevels[] };
@@ -191,6 +220,8 @@ export interface Views {
   armourSetPrices: { setting: SettingName; raw: string; from: number; to: number; by: number; lastCount: number; lastPrice: number; prices: number[]; order: string[]; sets: Record<string, number> };
   bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
+  relicCardLines: { textFile: string; order: RelicId[]; relics: Record<RelicId, RelicCardLines> };
+  fieldNumberSizes: { file: string; order: FieldNumberFace[]; families: FieldNumberFamily[]; unit: Record<FieldNumberFamily, string>; columns: Record<FieldNumberFamily, string>; faces: Record<FieldNumberFace, FieldNumberSize> };
   prose: Record<ProseValueName, ProseValue>;
 }
 export const views = viewsJson as unknown as Views;
@@ -280,6 +311,32 @@ export function enemyAttackNumber(card: EnemyAttackCard, name: EnemyAttackMeasur
   const v = views.enemyAttacks.cards[card].numbers[name];
   if (v === undefined) throw new Error('the card ' + card + ' names no ' + name);
   return v;
+}
+/** The text keys of a relic's tag lines in the order of the plan's rows (text.json's own keys come out by the alphabet). A fresh list. */
+export function relicCardLineKeys(id: RelicId): TextKey[] {
+  const r = views.relicCardLines.relics[id];
+  if (!r) throw new Error('the text file holds no card lines for the relic ' + id);
+  return [...r.lines];
+}
+/** The text key of a relic's description: the first row of its card in the text file. */
+export function relicCardDescKey(id: RelicId): TextKey {
+  const r = views.relicCardLines.relics[id];
+  if (!r) throw new Error('the text file holds no card lines for the relic ' + id);
+  return r.desc;
+}
+/** The size of a number in the field for a window family, in that family's unit (fieldNumberUnit). It does not grow with Text size. */
+export function fieldNumberSize(face: FieldNumberFace, family: FieldNumberFamily): number {
+  const f = views.fieldNumberSizes.faces[face];
+  if (!f) throw new Error('the field has no number size named ' + face);
+  const v = f.sizes[family];
+  if (v === undefined) throw new Error('the number size ' + face + ' holds no size for the window family ' + family);
+  return v;
+}
+/** The unit of the field's number sizes for a window family, as the type table gives it. */
+export function fieldNumberUnit(family: FieldNumberFamily): string {
+  const u = views.fieldNumberSizes.unit[family];
+  if (u === undefined) throw new Error('the number sizes name no window family ' + family);
+  return u;
 }
 /** A row of the feel file's table of attacks and speed classes (the enemies' shots among them). */
 export function attackSpeed(name: AttackSpeedClass): AttackSpeed { return views.attackSpeeds.classes[name]; }

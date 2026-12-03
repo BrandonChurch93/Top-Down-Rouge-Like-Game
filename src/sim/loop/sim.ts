@@ -186,6 +186,9 @@ class Loop implements Sim {
         // The camera at a ring (work/CAMERA.md): the window at 1.00x and its top HUD strip go to view.base; w
         // and h follow as the base's times the zoom that stands.
         setViewBase(state, input.w / VIEW_UNITS_PER_L, input.h / VIEW_UNITS_PER_L, (input.hudTop ?? 0) / VIEW_UNITS_PER_L);
+        // Contract 2: the window of the solids follows the view at once, under a closed gate too, where no
+        // step of the field runs. It draws nothing and moves no body.
+        modules.field.solidsWindow?.(state, ctx);
         return;
       case 'options':
         // The player's options (GAME-PLAN-settings.md l.18: "Every setting takes effect immediately without
