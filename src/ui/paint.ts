@@ -27,7 +27,7 @@ import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item } from './compose';
 import { iconStrokes, STROKED_ICONS } from './icon-strokes';
-import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type KitRegister, type Laid, type Piece } from './kit-register';
+import { addressOf, addressesOf, codeOf, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
 import type { Rect } from './window-rule';
 
@@ -475,6 +475,12 @@ function pictureOf(laid: Exclude<Laid, { kind: 'stand_in' | 'tiles' }>, texture:
   part.label = laid.part;
   part.position.set(laid.x, turned ? laid.y + foot : laid.y);
   if (turned) part.rotation = -QUARTER_TURN;
+  if (laid.ink !== undefined) {
+    // An icon the register draws in one ink (`ink_colour`): the picture's shape in that colour, its alpha kept.
+    const ink = new ColorMatrixFilter();
+    ink.matrix = inkMatrix(laid.ink) as ColorMatrix;
+    part.filters = [ink];
+  }
   return part;
 }
 

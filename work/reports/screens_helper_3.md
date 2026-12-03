@@ -2,6 +2,66 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## PAINT: R68 SEEN, THE ICONS IN ONE INK, AND MAIN (Dec 3, 2026, 11:18 AM MT)
+
+The lead's mail of 11:02 AM MT: merge main, R68 in my next rev through G, a still of the bar's fill in its well.
+Holds origin/main 34a176cf0 (T31's 2b954df4 and kit landing 32, merged) and origin/agent/screens f4cc800e.
+
+R68, the experience bar cyan-blue by the register's row:
+
+- MEASURED (tests/ui/paint-fill-rows.test.ts, new, 2 tests): 1,218 drawn fills in the carried files; 1,159 lie
+  in a well and each asks a part the committed register draws by code, a ramp. A track, its fills:
+  bar.xp.track bar.fill.cyan 497 (row #06A5EF to #06A5EF); bar.health.track bar.fill.red 614 and bar.boss.track
+  bar.fill.red 48 (row #E00C08 to #B00806); bar.groove.track bar.fill.gold 59 (no row, no well in this
+  register). No track is asked with two fill parts.
+- SEEN (`STILL_MOMENT=wave node tests/ui/stills/screens3.mjs hud`, out/work/stills/screens-3/hud/, not
+  committed; the four windows at Text size 100): the experience bar's fill is cyan-blue with a paler band near
+  its top; MEASURED on the wide still, a column of the fill reads #06A5EF and #AAFFFF, the row's two colours.
+  The fill stands between the track's upper and lower rims.
+- SEEN, A FAULT, not mine to cure: in all four windows the fill's left end is a square edge about 10 px (at
+  1920 wide) left of the dark floor: it lies over the gold stud and the tip's rim. Two causes.
+  (1) The register's `well` of bar.xp.track is [9, 9, 29, 11] and its left looks misread. MEASURED on
+  public/assets/ui/kit/bar.xp.track.webp (2056 x 52), row 26: columns 0 to 29 are the tip's rim and the stud
+  (luminance 57 to 199), the floor (20 to 36) begins at column 30; the row's own `clear_from` is [31, 30].
+  bar.health.track and bar.boss.track agree with their pictures at the middle row (floor from column 27 and 41).
+  (2) The fill is the well's box, not its shape (rev 17e6a5b1e, below: waits for `well_mask`).
+  Both asked of the kit's painter (11:14 AM MT): the left bound re-measured and the shapes, in its rev 4.
+
+The icons in one ink (found while reading the kit's painter's answer of 11:09 AM MT on icon.tick.dark):
+
+- The committed register holds 4 rows that say `ink: true` with `ink_colour`: icon.banish.light, icon.hold.light
+  and icon.reroll.light (#f4ecd8), icon.horseshoe.ink (#070100). The painter did not read the two fields and drew
+  each in its base picture's own colours: a fault of mine. MEASURED asks in the carried files: 36, 72, 96 and 96
+  elements, in 1, 2, 3 and 3 screens.
+- `src/ui/kit-register.ts`: the row's `ink` and `ink_colour` are checked (a row that says ink and gives no
+  `#RRGGBB` is no row: no colour is made up) and the colour is carried on what `lay` tells; `inkMatrix(hex)` is
+  the matrix that gives every pixel the ink and keeps its alpha (RULINGS-G2 P2C-147 (i); compose.py l.148). A
+  well's shape is never laid in an ink.
+- `src/ui/paint.ts` `pictureOf`: a picture with an ink carries that one colour matrix.
+- tests/ui/paint-ink.test.ts (new, 7 tests), on a made register and the committed one.
+- SEEN (`STILL_MOMENT=hand_tools_used_up` and `hand_standard`, screen level_up, wide): the Hold and Banish icons
+  on the two spent plates are pale, as their dimmed words are; the horseshoe before "Your mount gains War
+  Barding." is dark on the parchment; the horseshoe on the Mutation chip stays gold.
+- STATED: the filter's cost on a phone is not measured (carried with the states' filters).
+
+Also: a comment in kit-register.ts that the well's shape had parted from its function is back over it.
+
+The kit's painter's answers of 11:09 AM MT (STATED by it, on KIT 6 rev 3, which rides WORLD 8 into t33; not
+in this tree, so NOT SEEN here): the 14 icon names are rows, kind piece (icon.tick.dark by `ink_colour`,
+drawn by this rev's code); `by_code` holds bar.fill.gold; bar.groove.track is a part with a well; scroll.thumb
+and scroll.track carry `turned: true`, read as rev 0ca0a25cf reads them; knob.round and the `well_mask`
+shapes come in its rev 4. The path `references/kit/parts/redraw/seal.seal.png` on Main's view_victory is the
+row `seal`: the layout's name is G's to change.
+
+MEASURED (11:15 to 11:17 AM MT, on acbebd1ac, niced): quick list (tests/ui, tests/app, tests/packs,
+engine-math, no-clock, scenes/level/seam-18) 127 files passed; 1,441 tests: 1,439 passed, 0 failed, 2 skipped.
+tsc clean. Build 0: dist 3,183 files, 79,226,885 bytes. hostcheck PASS. Before it, on f14fd854e (the merge of
+main and the R68 test, 11:09 to 11:12 AM MT): 126 files passed; 1,434 tests: 1,432 passed, 0 failed, 2 skipped;
+build 0, hostcheck PASS.
+
+NOT DONE: nothing of the well's shape shows until the kit holds a shape and an item names its track; the rings
+beside words stay until the tree holds the 14 rows (a PICK, with the manager); no whole npm test on this rev.
+
 ## PAINT: A FILL SHOWN ONLY INSIDE ITS TRACK'S WELL (Dec 3, 2026, 10:58 AM MT)
 
 G's ask of 10:52 AM MT: the fill is the well's bounding rect, not its shape (SEEN by G on the wide hud_wave
