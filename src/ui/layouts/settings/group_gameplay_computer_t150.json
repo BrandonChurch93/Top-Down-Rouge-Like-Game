@@ -1,0 +1,589 @@
+{
+ "screen": "Settings, group_gameplay",
+ "screen_id": "settings",
+ "shape": "computer",
+ "proposals": [
+  "The key legend stands inside the panel, at the foot of its room at the left. Why: the panel of settings 1 reaches the design box's foot on the sideways phone and the iPad and leaves 22 px under it on the computer, so a legend at the page's foot would lie on the panel's frame; Part 2 names no place for it.",
+  "On the wide shapes a button of the list (Export, Import, Delete, Credits, Remap keys) stands inside its row's sides. Why: painted so on UI69-1_m8 (the buttons narrower than the lines between them); no number of its own.",
+  "Where the save's version and its scope notice hold on one line they share it, the version at the left. Why: on the sideways phone the Save group then needs one line less of a window about 190 pt high.",
+  "At Text size 125% and 150% each row is as high as its own words need; at 100% the rows of a list share one height. Why: at 150% on the upright phone one label on three lines would make all eleven Display rows 142 pt high.",
+  "In the read-only second tab the three dimmed buttons carry no reason line of their own. Why: the banner and the Save status directly above them already say Dusk Knight is open in another tab; a third copy adds nothing.",
+  "Screen shake is dimmed while Reduce Motion holds it at 0. Why: its value says the reason (0 (Reduce Motion)) and a live-looking slider that does nothing misleads.",
+  "The legend names the group keys with the Remap view's action names: Previous Tab, Next Tab, and BACK. Why: they are the words the player meets when remapping; the plan gives the legend no words of its own.",
+  "The room for a focus ring round the rows is kept only when keys or a controller were used last; on touch the rows start at the top of their window. Why: no ring is drawn on touch."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: the kept menu landscape, 1920 x 1080 px",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    1920.0,
+    1080.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "Settings panel",
+   "box": [
+    240.0,
+    70.0,
+    1440.0,
+    940.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Back",
+     "box": [
+      28.0,
+      76.5,
+      76.0,
+      76.0
+     ],
+     "role": "iconbox",
+     "part": "button.iconbox",
+     "icon": "icon.back",
+     "icon_h": 38.0
+    },
+    {
+     "name": "Settings panel head crest",
+     "box": [
+      507.5,
+      -45.0,
+      425.0,
+      112.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Settings panel head crest sprig left",
+       "box": [
+        0.0,
+        62.5,
+        175.5,
+        48.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest sprig right",
+       "box": [
+        249.5,
+        62.5,
+        175.5,
+        48.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest seal",
+       "box": [
+        156.5,
+        0.0,
+        112.0,
+        112.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Settings panel head crest seal star",
+         "box": [
+          29.0,
+          28.0,
+          53.5,
+          56.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ],
+     "note": "bleed: the head's crest laps the panel's top edge (13a point 18) and goes with its block, the panel (P2C-170 (b) (2)); it lies inside the design box, and Settings is one block with no pin"
+    },
+    {
+     "name": "Settings panel head word",
+     "box": [
+      518.0,
+      73.5,
+      404.0,
+      82.0
+     ],
+     "style": "title",
+     "size": 82.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.settings.title"
+    },
+    {
+     "name": "Settings panel head rule",
+     "box": [
+      522.5,
+      145.5,
+      395.0,
+      12.0
+     ],
+     "children": [
+      {
+       "name": "Settings panel head rule left",
+       "box": [
+        0.0,
+        5.5,
+        186.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "Settings panel head rule right",
+       "box": [
+        209.0,
+        5.5,
+        186.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "Settings panel head rule diamond",
+       "box": [
+        191.5,
+        0.0,
+        12.0,
+        12.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "key legend",
+   "box": [
+    268.0,
+    931.0,
+    750.5,
+    51.0
+   ],
+   "role": "read",
+   "children": [
+    {
+     "name": "cap Q",
+     "box": [
+      0.0,
+      0.0,
+      51.0,
+      51.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "Q",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend Previous Tab",
+     "box": [
+      56.5,
+      0.0,
+      239.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.previous_tab"
+    },
+    {
+     "name": "cap E",
+     "box": [
+      315.5,
+      0.0,
+      51.0,
+      51.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "E",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend Next Tab",
+     "box": [
+      372.0,
+      0.0,
+      162.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.remap.next_tab"
+    },
+    {
+     "name": "cap Esc",
+     "box": [
+      554.0,
+      0.0,
+      83.0,
+      51.0
+     ],
+     "part": "key.wide",
+     "style": "small_bold",
+     "text": "Esc",
+     "free": true,
+     "size": 26,
+     "scales": true
+    },
+    {
+     "name": "legend BACK",
+     "box": [
+      642.5,
+      0.0,
+      108.0,
+      51.0
+     ],
+     "style": "small",
+     "size": 26,
+     "scales": true,
+     "align": "left",
+     "text_key": "menu.common.back"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    268.0,
+    238.5,
+    322.0,
+    505.0
+   ],
+   "children": [
+    {
+     "name": "tab Sound",
+     "box": [
+      0.0,
+      0.0,
+      322.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.settings.group_sound",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): a rail of 6 tabs one under the other, 322 wide; every label 38 px on one line; 28.6 px or more beside every label"
+    },
+    {
+     "name": "tab Display",
+     "box": [
+      0.0,
+      86.0,
+      322.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.settings.group_display"
+    },
+    {
+     "name": "tab Danger Marks",
+     "box": [
+      0.0,
+      172.0,
+      322.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.settings.group_danger"
+    },
+    {
+     "name": "tab Controls",
+     "box": [
+      0.0,
+      258.0,
+      322.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.settings.group_controls"
+    },
+    {
+     "name": "tab Gameplay",
+     "box": [
+      0.0,
+      344.0,
+      322.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "focus": true,
+     "style": "tab_selected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.settings.group_gameplay"
+    },
+    {
+     "name": "tab Save",
+     "box": [
+      0.0,
+      430.0,
+      322.0,
+      75.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 26.0,
+     "size": 38.0,
+     "scales": false,
+     "text_key": "menu.settings.group_save"
+    }
+   ]
+  },
+  {
+   "name": "gameplay well",
+   "box": [
+    610.0,
+    238.5,
+    1042.0,
+    681.5
+   ],
+   "fill": "rgba(12,9,6,.55)",
+   "stroke": "rgba(181,138,46,.45)",
+   "stroke_w": 1,
+   "radius": 5.5
+  },
+  {
+   "name": "gameplay rows",
+   "clip": "y",
+   "box": [
+    615.5,
+    244.0,
+    1031.0,
+    670.5
+   ],
+   "content_h": 670.5,
+   "children": [
+    {
+     "name": "row Pause on focus loss",
+     "box": [
+      7.0,
+      12.5,
+      999.5,
+      73.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Pause on focus loss label",
+       "box": [
+        20.0,
+        8.5,
+        750.5,
+        56.5
+       ],
+       "style": "label",
+       "size": 32,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.pause_on_focus_loss.label"
+      },
+      {
+       "name": "Pause on focus loss line",
+       "box": [
+        20.0,
+        77.5,
+        959.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Pause on focus loss word",
+       "box": [
+        790.5,
+        -5.5,
+        73.0,
+        84.0
+       ],
+       "style": "label",
+       "size": 32,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Pause on focus loss toggle",
+       "box": [
+        874.5,
+        14.0,
+        105.0,
+        45.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "row Quick chests",
+     "box": [
+      7.0,
+      96.5,
+      999.5,
+      73.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Quick chests label",
+       "box": [
+        20.0,
+        8.5,
+        750.5,
+        56.5
+       ],
+       "style": "label",
+       "size": 32,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.quick_chests.label"
+      },
+      {
+       "name": "Quick chests line",
+       "box": [
+        20.0,
+        77.5,
+        959.5,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Quick chests word",
+       "box": [
+        790.5,
+        -5.5,
+        73.0,
+        84.0
+       ],
+       "style": "label",
+       "size": 32,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.off"
+      },
+      {
+       "name": "Quick chests toggle",
+       "box": [
+        874.5,
+        14.0,
+        105.0,
+        45.0
+       ],
+       "role": "toggle",
+       "on": false
+      }
+     ]
+    },
+    {
+     "name": "row Card input delay",
+     "box": [
+      7.0,
+      180.5,
+      999.5,
+      63.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Card input delay label",
+       "box": [
+        20.0,
+        3.5,
+        631.5,
+        56.5
+       ],
+       "style": "label",
+       "size": 32,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.card_input_delay_s.label"
+      },
+      {
+       "name": "Card input delay stepper",
+       "box": [
+        671.5,
+        2.0,
+        308.0,
+        59.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "size": 34,
+       "scales": true,
+       "text_key": "menu.settings.choice.delay_s",
+       "vars": {
+        "s": "0.35"
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

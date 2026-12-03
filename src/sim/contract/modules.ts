@@ -99,6 +99,14 @@ export interface EnemyHit {
    */
   smite?: boolean;
   /**
+   * Contract 3A2 (W4; BALANCE-build.md l.88; C's ask of Dec 3, 2026, 4:23 AM MT, the lead's order of
+   * 5:17 AM MT): true when this hit spent a Shock that stood on the body, so the Shock's bonus is in
+   * `amount`. The weapons set it, as they set `smite`; whoever lands the hit (enemies.damage, boss.damage)
+   * copies it to the event enemyHit, which has carried `shockSpent?: true` since contract 3. Absent when no
+   * Shock was spent: never false.
+   */
+  shockSpent?: true;
+  /**
    * Contract 2: the place this hit comes from, on the state's ground (l.163: "the attack origin or incoming
    * projectile"). For a body of a weapon that flies or turns on its own (an arrow, a hatchet, a falcon, the
    * Flail's ball): that body's place at the hit. For a cut or a thrust made from the knight: the knight's

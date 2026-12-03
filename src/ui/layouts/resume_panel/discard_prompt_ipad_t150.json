@@ -1,0 +1,801 @@
+{
+ "screen": "Resume Run panel, discard_prompt",
+ "screen_id": "resume_panel",
+ "shape": "ipad",
+ "proposals": [
+  "The panel of a run this build cannot read shows no land, level, clock or build: the reason on a notice plate in the land's place, RESUME dimmed, DISCARD RUN. Why: the build cannot read them, and exact rules H9 allow no invented run value.",
+  "The focus opens on DISCARD RUN, the first control that is open. Why: RESUME is dimmed; the prompt DISCARD RUN opens starts on CANCEL, so one press cannot lose the run."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: Title painting, 2048 x 1536 px",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words ART OWED: Title painting, 2048 x 1536 px",
+     "box": [
+      494.0,
+      696.5,
+      506.0,
+      32.5
+     ],
+     "text": "ART OWED: Title painting",
+     "free": true,
+     "style": "small",
+     "size": 16,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "rider layer (knight; Greatsword rider owed)",
+   "box": [
+    531.0,
+    296.0,
+    456.0,
+    312.5
+   ],
+   "picture": "art/cache/knight_1280.webp",
+   "fit": "contain",
+   "bleed": true
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    360.0,
+    46.0,
+    304.0,
+    80.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      44.5,
+      125.5,
+      35.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      178.5,
+      44.5,
+      125.5,
+      35.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      112.0,
+      0.0,
+      80.0,
+      80.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        21.0,
+        20.0,
+        38.5,
+        40.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    24.0,
+    118.0,
+    976.0,
+    80.0
+   ],
+   "style": "title",
+   "size": 66.5,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.title.logo",
+   "note": "Title lettering: STAND-IN, the word set by code; the painted lettering is art owed (LR246 (3)) and the kit holds no part for it"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    280.0,
+    181.5,
+    464.0,
+    20.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "wallet",
+   "box": [
+    728.5,
+    52.0,
+    199.5,
+    52.0
+   ],
+   "role": "read",
+   "part": "plate.wallet",
+   "icon": "icon.coin",
+   "icon_h": 40.0,
+   "gap": 4.0,
+   "pad": [
+    20.0,
+    20.0
+   ],
+   "style": "number_gold",
+   "size": 30,
+   "scales": true,
+   "text": "1,997",
+   "free": true
+  },
+  {
+   "name": "Settings",
+   "box": [
+    936.0,
+    46.0,
+    64.0,
+    64.0
+   ],
+   "role": "iconbox",
+   "part": "button.iconbox",
+   "icon": "icon.gear",
+   "icon_h": 32.0
+  },
+  {
+   "name": "Resume card, unreadable run",
+   "box": [
+    24.0,
+    215.5,
+    456.0,
+    224.0
+   ],
+   "role": "row",
+   "part": "card.frame.dark",
+   "children": [
+    {
+     "name": "Resume card, unreadable run, heading",
+     "box": [
+      14.0,
+      14.0,
+      374.0,
+      48.0
+     ],
+     "style": "heading",
+     "size": 40,
+     "scales": false,
+     "align": "left",
+     "text_key": "menu.title.resume"
+    },
+    {
+     "name": "Resume card, unreadable run, reason line",
+     "box": [
+      14.0,
+      66.0,
+      374.0,
+      144.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 8,
+     "icon": "icon.warning",
+     "icon_h": 28.5,
+     "gap": 4.0,
+     "text_key": "menu.resume.incompatible"
+    },
+    {
+     "name": "Resume card, unreadable run, open mark",
+     "box": [
+      402.0,
+      92.0,
+      40.0,
+      40.0
+     ],
+     "part": "button.iconbox",
+     "icon": "icon.arrow",
+     "icon_h": 20.0
+    }
+   ]
+  },
+  {
+   "name": "LEVEL SELECT",
+   "box": [
+    24.0,
+    447.5,
+    456.0,
+    84.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "kind": "second2",
+   "children": [
+    {
+     "name": "LEVEL SELECT word",
+     "box": [
+      0.0,
+      9.5,
+      456.0,
+      36.0
+     ],
+     "style": "button_on_gold",
+     "size": 30.0,
+     "scales": false,
+     "icon": "icon.castle",
+     "icon_h": 29.0,
+     "text_key": "menu.main.level_select"
+    },
+    {
+     "name": "LEVEL SELECT helper",
+     "box": [
+      27.5,
+      45.5,
+      401.0,
+      29.0
+     ],
+     "style": "ink_text",
+     "size": 16,
+     "scales": true,
+     "text_key": "menu.main.land_line",
+     "vars": {
+      "land": "Borderland Keep",
+      "level": 4
+     }
+    }
+   ],
+   "note": "STAND-IN on `button.gold`: the icon `icon.castle` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "UPGRADES",
+   "box": [
+    24.0,
+    539.5,
+    456.0,
+    68.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 30.0,
+   "scales": false,
+   "icon": "icon.crossed_swords",
+   "icon_h": 29.0,
+   "text_key": "menu.main.upgrades",
+   "note": "STAND-IN on `button.iron`: the icon `icon.crossed_swords` has no seat at the plate's left end with a rule after it, as painted (title 10): the library sets icon and word as one centred group. The icon itself is the kit's (P2C-147 (p))."
+  },
+  {
+   "name": "door STORE with its badge",
+   "box": [
+    24.0,
+    633.5,
+    146.5,
+    80.0
+   ],
+   "children": [
+    {
+     "name": "door STORE",
+     "box": [
+      0.0,
+      0.0,
+      146.5,
+      80.0
+     ],
+     "role": "secondary",
+     "part": "button.dock",
+     "style": "button_on_iron",
+     "size": 20.0,
+     "scales": false,
+     "icon": "icon.coin",
+     "icon_h": 28.5,
+     "kind": "dock",
+     "text_key": "menu.main.store"
+    },
+    {
+     "name": "NEW badge",
+     "box": [
+      41.5,
+      -18.0,
+      97.0,
+      36.0
+     ],
+     "part": "tag.new",
+     "style": "ink_tag",
+     "size": 16,
+     "scales": true,
+     "text_key": "menu.main.new"
+    }
+   ]
+  },
+  {
+   "name": "door STABLE",
+   "box": [
+    178.5,
+    633.5,
+    146.5,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "icon": "icon.horse.gold",
+   "icon_h": 37.5,
+   "kind": "dock",
+   "text_key": "menu.main.stable"
+  },
+  {
+   "name": "door CODEX",
+   "box": [
+    333.5,
+    633.5,
+    146.5,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.dock",
+   "style": "button_on_iron",
+   "size": 20.0,
+   "scales": false,
+   "icon": "icon.book",
+   "icon_h": 24.5,
+   "kind": "dock",
+   "text_key": "menu.main.codex"
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "panel",
+   "box": [
+    272.0,
+    228.5,
+    480.0,
+    350.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Close",
+     "box": [
+      420.0,
+      20.0,
+      40.0,
+      40.0
+     ],
+     "role": "icon",
+     "part": "button.iconbox",
+     "icon": "icon.close",
+     "icon_h": 20.0
+    },
+    {
+     "name": "panel head crest",
+     "box": [
+      88.0,
+      -32.0,
+      303.5,
+      80.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "panel head crest sprig left",
+       "box": [
+        0.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "panel head crest sprig right",
+       "box": [
+        178.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "panel head crest seal",
+       "box": [
+        112.0,
+        0.0,
+        80.0,
+        80.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "panel head crest seal star",
+         "box": [
+          21.0,
+          20.0,
+          38.5,
+          40.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "panel head word",
+     "box": [
+      68.0,
+      53.0,
+      344.0,
+      52.0
+     ],
+     "style": "title",
+     "size": 52.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.resume.title"
+    },
+    {
+     "name": "panel head rule",
+     "box": [
+      100.0,
+      97.5,
+      280.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "panel head rule left",
+       "box": [
+        0.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "panel head rule right",
+       "box": [
+        149.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "panel head rule diamond",
+       "box": [
+        135.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "reason plate",
+   "box": [
+    292.0,
+    344.5,
+    440.0,
+    120.0
+   ],
+   "part": "plate.lesson",
+   "role": "read",
+   "children": [
+    {
+     "name": "reason plate stud 1",
+     "box": [
+      6.0,
+      57.0,
+      6.0,
+      6.0
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "reason plate stud 2",
+     "box": [
+      428.0,
+      57.0,
+      6.0,
+      6.0
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "reason plate lead",
+     "box": [
+      14.0,
+      42.0,
+      36.0,
+      36.0
+     ],
+     "icon": "icon.warning",
+     "icon_h": 36.0
+    },
+    {
+     "name": "reason plate words",
+     "box": [
+      58.0,
+      0.0,
+      368.0,
+      120.0
+     ],
+     "style": "small_bold",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 3,
+     "break": "sentence",
+     "text_key": "menu.resume.incompatible"
+    }
+   ],
+   "note": "STUD AIR: with the stud a capital's height from the words this plate would take a line more (or lose its lead's size); the stud stands as near as before stamp 24 (the cure is a wider plate)"
+  },
+  {
+   "name": "DISCARD RUN",
+   "box": [
+    292.0,
+    478.5,
+    254.5,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.iron",
+   "style": "button_on_iron",
+   "size": 25.0,
+   "scales": false,
+   "text_key": "menu.resume.discard"
+  },
+  {
+   "name": "RESUME",
+   "box": [
+    554.5,
+    478.5,
+    177.5,
+    80.0
+   ],
+   "role": "primary",
+   "part": "button.disabled",
+   "state": "disabled",
+   "style": "button_on_gold",
+   "size": 27.0,
+   "scales": false,
+   "text_key": "menu.resume.resume"
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "prompt",
+   "box": [
+    127.0,
+    228.5,
+    770.0,
+    303.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "prompt head crest",
+     "box": [
+      233.0,
+      -32.0,
+      303.5,
+      80.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "prompt head crest sprig left",
+       "box": [
+        0.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "prompt head crest sprig right",
+       "box": [
+        178.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "prompt head crest seal",
+       "box": [
+        112.0,
+        0.0,
+        80.0,
+        80.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "prompt head crest seal star",
+         "box": [
+          21.0,
+          20.0,
+          38.5,
+          40.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "prompt head word",
+     "box": [
+      163.5,
+      53.5,
+      443.0,
+      44.0
+     ],
+     "style": "title",
+     "size": 44.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.resume.discard_title"
+    },
+    {
+     "name": "prompt head rule",
+     "box": [
+      245.0,
+      90.5,
+      280.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "prompt head rule left",
+       "box": [
+        0.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "prompt head rule right",
+       "box": [
+        149.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "prompt head rule diamond",
+       "box": [
+        135.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ],
+   "note": "OVER PARENT: seal on seal: the panel takes the top of the panel under it, moved by -23.5 pt | PROMPT CUTS 1: LEVEL SELECT; plates only 2"
+  },
+  {
+   "name": "prompt line 1",
+   "box": [
+    147.0,
+    337.5,
+    730.0,
+    72.0
+   ],
+   "style": "small_bold",
+   "size": 20,
+   "scales": true,
+   "lines": 6,
+   "break": "sentence",
+   "text_key": "menu.resume.discard_body"
+  },
+  {
+   "name": "CANCEL",
+   "box": [
+    147.0,
+    431.5,
+    361.0,
+    80.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 38.0,
+   "scales": false,
+   "text_key": "menu.common.cancel"
+  },
+  {
+   "name": "DISCARD",
+   "box": [
+    516.0,
+    431.5,
+    361.0,
+    80.0
+   ],
+   "role": "secondary",
+   "part": "button.warn",
+   "style": "button_on_warn",
+   "size": 35.0,
+   "scales": false,
+   "text_key": "menu.resume.discard_btn"
+  }
+ ],
+ "notes": [
+  "Layout fixture: values not modelled (rule FX): no checked save is a run this build cannot read. The panel shows no value of the run; the Main under it is Save A's, and what its Resume card shows for such a run is not modelled."
+ ]
+}

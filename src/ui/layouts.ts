@@ -36,11 +36,25 @@ export interface LayoutElement {
   /** Whether the word grows with the Text size setting; false for a label in capitals, a title, a numeral. */
   scales?: boolean;
   line_height?: number;
+  /** A frame's band, in units of the layout, where the file gives its own (research/round7/compose, `frame()`). */
+  slice_pt?: number;
+  /** What lies behind a frame: a floor's name, or false for a hollow frame. */
+  floor?: string | false;
   icon?: string;
   icon_h?: number;
   /** The turn of an icon, in degrees clockwise from its own drawing. */
   rotate?: number;
+  /** 0 to 1: only this share of the piece's width is shown, from the left (a bar's fill; research/round7/compose/SCHEMA.md l.108). */
   amount?: number;
+  /** A bar's fill cut to its track's well: a child of the track with no box of its own (SCHEMA.md l.544). */
+  well?: boolean;
+  /** A toggle's side (research/round7/compose/SCHEMA.md, toggle). */
+  on?: boolean;
+  /** A slider's place, 0 to 1 along its track. */
+  value?: number;
+  /** A stepper at its first choice, at its last: the arrow of that end is dim and takes no press. */
+  at_start?: boolean;
+  at_end?: boolean;
   children?: LayoutElement[];
   /** Set by a screen's binder, never by a file: leave the element and its children out. */
   hidden?: boolean;

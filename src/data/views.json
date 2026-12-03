@@ -922,6 +922,1068 @@
       "Fairy-ring Rank Raise, LA7 elite Summoner"
     ]
   },
+  "bestiaryClasses": {
+    "entries": {
+      "enemy_la1_battering_rammer": {
+        "damage": "HEAVY",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la1_battlement_gargoyle": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la1_boar_raider": {
+        "damage": "GRAZE",
+        "health": "FODDER",
+        "speed": "WALK"
+      },
+      "enemy_la1_brigand_crossbowman": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la1_brigand_quarrelmaster": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la1_camp_looter": {
+        "damage": "GRAZE",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la1_carrion_crow_swarm": {
+        "damage": "GRAZE",
+        "health": "FODDER",
+        "speed": "RUN"
+      },
+      "enemy_la1_castellan_vane": {
+        "damage": "CRUSHING",
+        "health": "LORD",
+        "speed": "WALK"
+      },
+      "enemy_la1_fox_plunder_rider": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SPRINT"
+      },
+      "enemy_la1_gargoyle_hound": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la1_giant_battering_rammer": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la1_giant_boar_raider": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la1_giant_gargoyle_hound": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la1_houndmaster": {
+        "damage": "HIT",
+        "health": "ELITE",
+        "speed": "RUN"
+      },
+      "enemy_la1_ironclad_captain": {
+        "damage": "HEAVY",
+        "health": "ELITE",
+        "speed": "WALK"
+      },
+      "enemy_la1_ogre_knight": {
+        "damage": "HIT",
+        "health": "HEAVY",
+        "speed": "SLOW"
+      },
+      "enemy_la1_powder_badger": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la1_rookery_gargoyle": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la1_siege_breaker_ogre": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la1_siege_sapper": {
+        "damage": "HEAVY",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la1_skull_banner_warchief": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la1_warhorn_herald": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "SLOW"
+      },
+      "enemy_la2_alpha_dire_wolf": {
+        "damage": "HEAVY",
+        "health": "ELITE",
+        "speed": "RUN"
+      },
+      "enemy_la2_barkskin_treant": {
+        "damage": "HIT",
+        "health": "HEAVY",
+        "speed": "SLOW"
+      },
+      "enemy_la2_bramble_pod": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la2_briar_huntmistress": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la2_briar_thrall": {
+        "damage": "GRAZE",
+        "health": "FODDER",
+        "speed": "WALK"
+      },
+      "enemy_la2_coven_hexer": {
+        "damage": "GRAZE",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la2_dire_wolf": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la2_elder_briar_witch": {
+        "damage": "HIT",
+        "health": "ELITE",
+        "speed": "SLOW"
+      },
+      "enemy_la2_giant_barkskin_treant": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la2_giant_briar_thrall": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la2_giant_dire_wolf": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la2_hollow_sentinel": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la2_hollowmoon_owl": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la2_night_owlkin": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la2_relic_stag": {
+        "damage": "GRAZE",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la2_reliquary_hart": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SPRINT"
+      },
+      "enemy_la2_root_creeper": {
+        "damage": "HIT",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la2_rotcap_sporemother": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la2_spore_puff": {
+        "damage": "HEAVY",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la2_the_horned_warden": {
+        "damage": "CRUSHING",
+        "health": "LORD",
+        "speed": "WALK"
+      },
+      "enemy_la2_thorn_archer": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la2_wolfmother_thane": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la3_bile_belly_troll": {
+        "damage": "HEAVY",
+        "health": "ELITE",
+        "speed": "WALK"
+      },
+      "enemy_la3_bloat_corpse": {
+        "damage": "HEAVY",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la3_bloodfen_mosquito_queen": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la3_bog_drowned": {
+        "damage": "GRAZE",
+        "health": "FODDER",
+        "speed": "WALK"
+      },
+      "enemy_la3_coven_mire_witch": {
+        "damage": "HIT",
+        "health": "ELITE",
+        "speed": "SLOW"
+      },
+      "enemy_la3_drowned_bell_captain": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la3_drowned_colossus": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la3_fen_hydra_spawn": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la3_giant_bog_drowned": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la3_giant_marsh_leech": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la3_giant_mire_troll": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la3_leech_broodmother": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la3_marsh_gas_ferryman": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la3_marsh_leech": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la3_mire_troll": {
+        "damage": "HIT",
+        "health": "HEAVY",
+        "speed": "SLOW"
+      },
+      "enemy_la3_mud_lurker": {
+        "damage": "HIT",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la3_plague_mosquito": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la3_sunken_peddler": {
+        "damage": "GRAZE",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la3_swamp_hag": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "SLOW"
+      },
+      "enemy_la3_the_drowned_baron": {
+        "damage": "CRUSHING",
+        "health": "LORD",
+        "speed": "WALK"
+      },
+      "enemy_la3_toadback_smuggler": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SPRINT"
+      },
+      "enemy_la3_venom_toad": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la4_cinder_dung_roller": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la4_cinder_scarab": {
+        "damage": "HEAVY",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la4_desert_roc_chick": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la4_dune_scorpion": {
+        "damage": "HEAVY",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la4_dune_wyrmling": {
+        "damage": "HIT",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la4_giant_dune_scorpion": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la4_giant_jackal_raider": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la4_giant_sand_skitterer": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la4_giant_sandstone_golem": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la4_gold_thief_on_a_sand_strider": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SPRINT"
+      },
+      "enemy_la4_great_roc": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la4_jackal_raider": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la4_jackal_sun_archer": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la4_mirage_priest": {
+        "damage": "GRAZE",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la4_obsidian_scarab_guard": {
+        "damage": "HEAVY",
+        "health": "ELITE",
+        "speed": "WALK"
+      },
+      "enemy_la4_pharaoh_of_dust": {
+        "damage": "CRUSHING",
+        "health": "LORD",
+        "speed": "WALK"
+      },
+      "enemy_la4_sand_khan_of_the_jackals": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la4_sand_skitterer": {
+        "damage": "GRAZE",
+        "health": "FODDER",
+        "speed": "WALK"
+      },
+      "enemy_la4_sand_wraith": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la4_sandstone_golem": {
+        "damage": "HIT",
+        "health": "HEAVY",
+        "speed": "SLOW"
+      },
+      "enemy_la4_sun_cult_archer": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la4_sun_priestess": {
+        "damage": "HIT",
+        "health": "ELITE",
+        "speed": "SLOW"
+      },
+      "enemy_la5_avalanche_ettin": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la5_blizzard_caller": {
+        "damage": "HIT",
+        "health": "ELITE",
+        "speed": "SLOW"
+      },
+      "enemy_la5_crag_wyvern": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la5_crag_wyvern_matriarch": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la5_draugr_sled_robber": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SPRINT"
+      },
+      "enemy_la5_frost_draugr": {
+        "damage": "GRAZE",
+        "health": "FODDER",
+        "speed": "WALK"
+      },
+      "enemy_la5_frost_giant_jarl": {
+        "damage": "HEAVY",
+        "health": "ELITE",
+        "speed": "SLOW"
+      },
+      "enemy_la5_frost_revenant": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la5_frostbow_draugr": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la5_giant_frost_draugr": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la5_giant_glacial_ram": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la5_giant_snow_stalker": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la5_glacial_ram": {
+        "damage": "HEAVY",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la5_ice_burrower": {
+        "damage": "HIT",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la5_icebound_huskarl": {
+        "damage": "HIT",
+        "health": "HEAVY",
+        "speed": "SLOW"
+      },
+      "enemy_la5_icebound_mortarman": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la5_mammoth_bull": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la5_rime_javelineer": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la5_runecarver": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "SLOW"
+      },
+      "enemy_la5_shatter_wisp": {
+        "damage": "HEAVY",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la5_snow_stalker": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la5_the_winter_sovereign": {
+        "damage": "CRUSHING",
+        "health": "LORD",
+        "speed": "WALK"
+      },
+      "enemy_la6_ash_drake": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la6_ash_thrall": {
+        "damage": "GRAZE",
+        "health": "FODDER",
+        "speed": "WALK"
+      },
+      "enemy_la6_ashen_tithe_rider": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SPRINT"
+      },
+      "enemy_la6_banner_of_ruin": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "SLOW"
+      },
+      "enemy_la6_basalt_behemoth": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la6_brimstone_warlock": {
+        "damage": "HIT",
+        "health": "ELITE",
+        "speed": "SLOW"
+      },
+      "enemy_la6_cinder_acolyte": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la6_dread_champion": {
+        "damage": "HEAVY",
+        "health": "ELITE",
+        "speed": "RUN"
+      },
+      "enemy_la6_dread_herald": {
+        "damage": "GRAZE",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la6_ember_husk": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la6_ember_wyrm": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la6_giant_ash_thrall": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la6_giant_hellhound": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la6_giant_iron_juggernaut": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la6_hellhound": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la6_iron_juggernaut": {
+        "damage": "HEAVY",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la6_magma_imp": {
+        "damage": "HEAVY",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la6_marshal_of_ruin": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la6_obsidian_knight": {
+        "damage": "HIT",
+        "health": "HEAVY",
+        "speed": "SLOW"
+      },
+      "enemy_la6_ruin_arbalester": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la6_the_ashen_monarch": {
+        "damage": "CRUSHING",
+        "health": "LORD",
+        "speed": "WALK"
+      },
+      "enemy_la6_twin_forge_wardens": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la7_armillary_countess": {
+        "damage": "HIT",
+        "health": "ELITE",
+        "speed": "SLOW"
+      },
+      "enemy_la7_blackthorn_knight": {
+        "damage": "HIT",
+        "health": "HEAVY",
+        "speed": "SLOW"
+      },
+      "enemy_la7_briar_boggart": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la7_cap_blight_toadstool": {
+        "damage": "HEAVY",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la7_deaths_head_moth": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la7_giant_blackthorn_knight": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la7_giant_gloam_hound": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la7_giant_redcap_cutthroat": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la7_gilded_hob": {
+        "damage": "GRAZE",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la7_glamour_changeling": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la7_gloam_hound": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la7_gloom_piper": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "SLOW"
+      },
+      "enemy_la7_gorget_moth": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la7_hob_horse_thief": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SPRINT"
+      },
+      "enemy_la7_hollow_herald": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la7_huntsman_of_the_glade": {
+        "damage": "HEAVY",
+        "health": "ELITE",
+        "speed": "RUN"
+      },
+      "enemy_la7_lantern_courtier": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la7_redcap_cutthroat": {
+        "damage": "GRAZE",
+        "health": "FODDER",
+        "speed": "WALK"
+      },
+      "enemy_la7_ring_weaver": {
+        "damage": "GRAZE",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la7_spore_duchess": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la7_the_gloaming_queen": {
+        "damage": "CRUSHING",
+        "health": "LORD",
+        "speed": "WALK"
+      },
+      "enemy_la7_will_o_wisp": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la8_arbiter_of_rays": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la8_brazen_eye_wheel": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la8_chime_caller": {
+        "damage": "HIT",
+        "health": "ELITE",
+        "speed": "SLOW"
+      },
+      "enemy_la8_choir_cantor": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la8_dawn_lancer": {
+        "damage": "HEAVY",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la8_gate_prelate": {
+        "damage": "GRAZE",
+        "health": "LIGHT",
+        "speed": "WALK"
+      },
+      "enemy_la8_giant_brazen_eye_wheel": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la8_giant_dawn_lancer": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la8_giant_marble_acolyte": {
+        "damage": "HIT",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la8_gold_seam_titan": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "WALK"
+      },
+      "enemy_la8_hierarch_of_the_host": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SLOW"
+      },
+      "enemy_la8_judicator_of_the_gate": {
+        "damage": "HEAVY",
+        "health": "ELITE",
+        "speed": "WALK"
+      },
+      "enemy_la8_marble_acolyte": {
+        "damage": "GRAZE",
+        "health": "FODDER",
+        "speed": "WALK"
+      },
+      "enemy_la8_marble_praetor": {
+        "damage": "HIT",
+        "health": "HEAVY",
+        "speed": "SLOW"
+      },
+      "enemy_la8_seraph_of_the_long_watch": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la8_shattered_idol": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "WALK"
+      },
+      "enemy_la8_smoke_chain_bearer": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "RUN"
+      },
+      "enemy_la8_standard_of_dawn": {
+        "damage": "GRAZE",
+        "health": "MEDIUM",
+        "speed": "SLOW"
+      },
+      "enemy_la8_the_dawn_archon": {
+        "damage": "CRUSHING",
+        "health": "LORD",
+        "speed": "WALK"
+      },
+      "enemy_la8_treasury_chariot": {
+        "damage": "HEAVY",
+        "health": "BOSS",
+        "speed": "SPRINT"
+      },
+      "enemy_la8_votive_censer": {
+        "damage": "HEAVY",
+        "health": "LIGHT",
+        "speed": "RUN"
+      },
+      "enemy_la8_winged_sentinel": {
+        "damage": "HIT",
+        "health": "LIGHT",
+        "speed": "RUN"
+      }
+    },
+    "order": [
+      "enemy_la1_boar_raider",
+      "enemy_la1_gargoyle_hound",
+      "enemy_la1_ogre_knight",
+      "enemy_la1_brigand_crossbowman",
+      "enemy_la1_siege_sapper",
+      "enemy_la1_warhorn_herald",
+      "enemy_la1_battering_rammer",
+      "enemy_la1_rookery_gargoyle",
+      "enemy_la1_carrion_crow_swarm",
+      "enemy_la1_camp_looter",
+      "enemy_la1_ironclad_captain",
+      "enemy_la1_houndmaster",
+      "enemy_la1_giant_boar_raider",
+      "enemy_la1_giant_gargoyle_hound",
+      "enemy_la1_giant_battering_rammer",
+      "enemy_la1_siege_breaker_ogre",
+      "enemy_la1_brigand_quarrelmaster",
+      "enemy_la1_powder_badger",
+      "enemy_la1_battlement_gargoyle",
+      "enemy_la1_skull_banner_warchief",
+      "enemy_la1_fox_plunder_rider",
+      "enemy_la1_castellan_vane",
+      "enemy_la2_briar_thrall",
+      "enemy_la2_dire_wolf",
+      "enemy_la2_barkskin_treant",
+      "enemy_la2_thorn_archer",
+      "enemy_la2_spore_puff",
+      "enemy_la2_bramble_pod",
+      "enemy_la2_coven_hexer",
+      "enemy_la2_night_owlkin",
+      "enemy_la2_root_creeper",
+      "enemy_la2_relic_stag",
+      "enemy_la2_alpha_dire_wolf",
+      "enemy_la2_elder_briar_witch",
+      "enemy_la2_giant_briar_thrall",
+      "enemy_la2_giant_dire_wolf",
+      "enemy_la2_giant_barkskin_treant",
+      "enemy_la2_hollow_sentinel",
+      "enemy_la2_briar_huntmistress",
+      "enemy_la2_rotcap_sporemother",
+      "enemy_la2_hollowmoon_owl",
+      "enemy_la2_wolfmother_thane",
+      "enemy_la2_reliquary_hart",
+      "enemy_la2_the_horned_warden",
+      "enemy_la3_bog_drowned",
+      "enemy_la3_marsh_leech",
+      "enemy_la3_mire_troll",
+      "enemy_la3_venom_toad",
+      "enemy_la3_bloat_corpse",
+      "enemy_la3_leech_broodmother",
+      "enemy_la3_swamp_hag",
+      "enemy_la3_plague_mosquito",
+      "enemy_la3_mud_lurker",
+      "enemy_la3_sunken_peddler",
+      "enemy_la3_bile_belly_troll",
+      "enemy_la3_coven_mire_witch",
+      "enemy_la3_giant_bog_drowned",
+      "enemy_la3_giant_marsh_leech",
+      "enemy_la3_giant_mire_troll",
+      "enemy_la3_drowned_colossus",
+      "enemy_la3_fen_hydra_spawn",
+      "enemy_la3_marsh_gas_ferryman",
+      "enemy_la3_bloodfen_mosquito_queen",
+      "enemy_la3_drowned_bell_captain",
+      "enemy_la3_toadback_smuggler",
+      "enemy_la3_the_drowned_baron",
+      "enemy_la4_sand_skitterer",
+      "enemy_la4_jackal_raider",
+      "enemy_la4_sandstone_golem",
+      "enemy_la4_sun_cult_archer",
+      "enemy_la4_cinder_scarab",
+      "enemy_la4_dune_scorpion",
+      "enemy_la4_sand_wraith",
+      "enemy_la4_mirage_priest",
+      "enemy_la4_desert_roc_chick",
+      "enemy_la4_dune_wyrmling",
+      "enemy_la4_obsidian_scarab_guard",
+      "enemy_la4_sun_priestess",
+      "enemy_la4_giant_sand_skitterer",
+      "enemy_la4_giant_jackal_raider",
+      "enemy_la4_giant_sandstone_golem",
+      "enemy_la4_giant_dune_scorpion",
+      "enemy_la4_jackal_sun_archer",
+      "enemy_la4_cinder_dung_roller",
+      "enemy_la4_great_roc",
+      "enemy_la4_sand_khan_of_the_jackals",
+      "enemy_la4_gold_thief_on_a_sand_strider",
+      "enemy_la4_pharaoh_of_dust",
+      "enemy_la5_frost_draugr",
+      "enemy_la5_snow_stalker",
+      "enemy_la5_icebound_huskarl",
+      "enemy_la5_rime_javelineer",
+      "enemy_la5_shatter_wisp",
+      "enemy_la5_glacial_ram",
+      "enemy_la5_frost_revenant",
+      "enemy_la5_runecarver",
+      "enemy_la5_crag_wyvern",
+      "enemy_la5_ice_burrower",
+      "enemy_la5_frost_giant_jarl",
+      "enemy_la5_blizzard_caller",
+      "enemy_la5_giant_frost_draugr",
+      "enemy_la5_giant_snow_stalker",
+      "enemy_la5_giant_glacial_ram",
+      "enemy_la5_avalanche_ettin",
+      "enemy_la5_frostbow_draugr",
+      "enemy_la5_icebound_mortarman",
+      "enemy_la5_crag_wyvern_matriarch",
+      "enemy_la5_mammoth_bull",
+      "enemy_la5_draugr_sled_robber",
+      "enemy_la5_the_winter_sovereign",
+      "enemy_la6_ash_thrall",
+      "enemy_la6_hellhound",
+      "enemy_la6_obsidian_knight",
+      "enemy_la6_cinder_acolyte",
+      "enemy_la6_magma_imp",
+      "enemy_la6_iron_juggernaut",
+      "enemy_la6_ember_husk",
+      "enemy_la6_dread_herald",
+      "enemy_la6_banner_of_ruin",
+      "enemy_la6_ash_drake",
+      "enemy_la6_dread_champion",
+      "enemy_la6_brimstone_warlock",
+      "enemy_la6_giant_ash_thrall",
+      "enemy_la6_giant_hellhound",
+      "enemy_la6_giant_iron_juggernaut",
+      "enemy_la6_basalt_behemoth",
+      "enemy_la6_ruin_arbalester",
+      "enemy_la6_twin_forge_wardens",
+      "enemy_la6_ember_wyrm",
+      "enemy_la6_marshal_of_ruin",
+      "enemy_la6_ashen_tithe_rider",
+      "enemy_la6_the_ashen_monarch",
+      "enemy_la7_redcap_cutthroat",
+      "enemy_la7_gloam_hound",
+      "enemy_la7_blackthorn_knight",
+      "enemy_la7_will_o_wisp",
+      "enemy_la7_cap_blight_toadstool",
+      "enemy_la7_glamour_changeling",
+      "enemy_la7_ring_weaver",
+      "enemy_la7_gloom_piper",
+      "enemy_la7_gorget_moth",
+      "enemy_la7_gilded_hob",
+      "enemy_la7_huntsman_of_the_glade",
+      "enemy_la7_armillary_countess",
+      "enemy_la7_giant_redcap_cutthroat",
+      "enemy_la7_giant_gloam_hound",
+      "enemy_la7_giant_blackthorn_knight",
+      "enemy_la7_briar_boggart",
+      "enemy_la7_lantern_courtier",
+      "enemy_la7_spore_duchess",
+      "enemy_la7_deaths_head_moth",
+      "enemy_la7_hollow_herald",
+      "enemy_la7_hob_horse_thief",
+      "enemy_la7_the_gloaming_queen",
+      "enemy_la8_marble_acolyte",
+      "enemy_la8_brazen_eye_wheel",
+      "enemy_la8_marble_praetor",
+      "enemy_la8_choir_cantor",
+      "enemy_la8_votive_censer",
+      "enemy_la8_dawn_lancer",
+      "enemy_la8_shattered_idol",
+      "enemy_la8_gate_prelate",
+      "enemy_la8_standard_of_dawn",
+      "enemy_la8_winged_sentinel",
+      "enemy_la8_judicator_of_the_gate",
+      "enemy_la8_chime_caller",
+      "enemy_la8_giant_marble_acolyte",
+      "enemy_la8_giant_brazen_eye_wheel",
+      "enemy_la8_giant_dawn_lancer",
+      "enemy_la8_gold_seam_titan",
+      "enemy_la8_arbiter_of_rays",
+      "enemy_la8_smoke_chain_bearer",
+      "enemy_la8_seraph_of_the_long_watch",
+      "enemy_la8_hierarch_of_the_host",
+      "enemy_la8_treasury_chariot",
+      "enemy_la8_the_dawn_archon"
+    ]
+  },
   "bestiaryWords": {
     "entries": {
       "enemy_la1_battering_rammer": {
@@ -3144,6 +4206,9 @@
           "reach_L": 2.6,
           "recovery_s": 0.8,
           "ridgeAhead_L": 0.1,
+          "ridgeCap": 1,
+          "ridgeCapLater": 2,
+          "ridgeCapLaterFromLevel": 4,
           "ridgeDeep_L": 0.45,
           "ridgeLong_L": 1.5,
           "ridgeSiteRest_s": 1.5,
@@ -3220,6 +4285,9 @@
           "recovery_s": 0.68,
           "ridgeAheadOfBody_L": 0.05,
           "ridgeAhead_L": 0.48,
+          "ridgeCap": 1,
+          "ridgeCapLater": 2,
+          "ridgeCapLaterFromLevel": 4,
           "ridgeDeep_L": 0.45,
           "ridgeLong_L": 1.5,
           "ridgeSiteRest_s": 1.5,
@@ -3334,6 +4402,9 @@
           "range_L": 3,
           "reach_L": 2.4,
           "recovery_s": 0.75,
+          "snagCap": 1,
+          "snagCapLater": 2,
+          "snagCapLaterFromLevel": 4,
           "snagDiameter_L": 0.9,
           "snagLive_s": 2,
           "snagSiteRest_s": 1.5,
@@ -3461,6 +4532,9 @@
       "refresh_s",
       "ridgeAheadOfBody_L",
       "ridgeAhead_L",
+      "ridgeCap",
+      "ridgeCapLater",
+      "ridgeCapLaterFromLevel",
       "ridgeDeep_L",
       "ridgeLong_L",
       "ridgeSiteRest_s",
@@ -3470,6 +4544,9 @@
       "ridgeToSolid_L",
       "shot_L",
       "side_L",
+      "snagCap",
+      "snagCapLater",
+      "snagCapLaterFromLevel",
       "snagDiameter_L",
       "snagLive_s",
       "snagSiteRest_s",
@@ -3652,6 +4729,289 @@
       }
     ],
     "setting": "elite_times_s"
+  },
+  "eliteTrimNumbers": {
+    "elites": {
+      "Alpha Dire Wolf": {
+        "card": "Triple Briar Lunge, Alpha Dire Wolf",
+        "class": "Heavy",
+        "name": "Alpha Dire Wolf",
+        "numbers": {
+          "trimLaneWidth_L": 0.65,
+          "trimReach_L": 2.4,
+          "trimRecovery_s": 0.75,
+          "trimSettle_s": 0.3,
+          "trimTell_s": 0.82,
+          "trimWithin_L": 3
+        },
+        "trim": "Fourth Snapping Lunge"
+      },
+      "Armillary Countess": {
+        "card": "Fairy Ring Snare, Armillary Countess",
+        "class": "Graze",
+        "name": "Armillary Countess",
+        "numbers": {
+          "trimAfter_s": 0.2,
+          "trimFade_s": 0.3,
+          "trimInner_L": 1.4,
+          "trimOuter_L": 2.1,
+          "trimStrike_s": 0.14,
+          "trimTell_s": 0.85
+        },
+        "trim": "Closing Rim Echo"
+      },
+      "Bile-Belly Troll": {
+        "card": "Belly Belch, Bile-Belly Troll",
+        "class": "Graze",
+        "name": "Bile-Belly Troll",
+        "numbers": {
+          "poolDiameter_L": 1,
+          "poolEscapeGap_L": 2.1,
+          "poolLive_s": 2.5,
+          "poolSiteRest_s": 1.5,
+          "poolTell_s": 0.74,
+          "trimFlank_deg": 90,
+          "trimPools": 2,
+          "trimRing_L": 2
+        },
+        "trim": "Flank Bile Spill"
+      },
+      "Blizzard Caller": {
+        "card": "Crystal Hail Fan, Blizzard Caller",
+        "class": "Hit",
+        "name": "Blizzard Caller",
+        "numbers": {
+          "trimWave1Rays": 3,
+          "trimWave1Step_deg": 90,
+          "trimWave1Tell_s": 1,
+          "trimWave2After_s": 0.2,
+          "trimWave2Rays": 2,
+          "trimWave2Release_s": 1.1,
+          "trimWave2Step_deg": 45,
+          "trimWave2Tell_s": 0.9
+        },
+        "trim": "Staggered Twin-Wave"
+      },
+      "Brimstone Warlock": {
+        "card": "Tri-Orb Barrage, Brimstone Warlock",
+        "class": "Graze",
+        "name": "Brimstone Warlock",
+        "numbers": {
+          "trimRadius_L": 1,
+          "trimStrike_s": 0.14,
+          "trimTell_s": 0.8
+        },
+        "trim": "Cinder Burst"
+      },
+      "Chime Caller": {
+        "card": "Resonant Chime-Staff, Chime Caller",
+        "class": "Hit",
+        "name": "Chime Caller",
+        "numbers": {
+          "trimCone_deg": 120,
+          "trimRadius_L": 2.6,
+          "trimStrike_s": 0.16,
+          "trimTell_s": 0.9
+        },
+        "trim": "Harmonic Echo-Ring"
+      },
+      "Coven Mire-Witch": {
+        "card": "Mire Grasp, Coven Mire-Witch",
+        "class": null,
+        "name": "Coven Mire-Witch",
+        "numbers": {
+          "trimAlong_L": 2.8,
+          "trimRing_L": 1.35,
+          "trimStrikeLonger_s": 0.3,
+          "trimStrike_s": 0.14,
+          "trimTell_s": 1.55
+        },
+        "trim": "Three-Ring Snare"
+      },
+      "Dread Champion": {
+        "card": "X-Cleave Finish, Dread Champion",
+        "class": "Hit",
+        "name": "Dread Champion",
+        "numbers": {
+          "finalityEscapeGap_L": 2.1,
+          "finalityFadeKeys": 3,
+          "finalityFade_s": 0.4,
+          "finalityRadius_L": 1.1,
+          "finalityStrike_s": 0.14,
+          "finalityTell_s": 0.9
+        },
+        "trim": "Ashen Finality"
+      },
+      "Elder Briar Witch": {
+        "card": "Crossed Hex-Wands, Elder Briar Witch",
+        "class": "Hit",
+        "name": "Elder Briar Witch",
+        "numbers": {
+          "trimOriginSide_L": 0.95,
+          "trimRecovery_s": 0.56,
+          "trimTell_s": 0.82,
+          "trimWithin_L": 4.8
+        },
+        "trim": "Double-X Volley"
+      },
+      "Frost Giant Jarl": {
+        "card": "Glacial Cleave, Frost Giant Jarl",
+        "class": "Graze",
+        "name": "Frost Giant Jarl",
+        "numbers": {
+          "trimRays": 5,
+          "trimSpreadFar_deg": 70,
+          "trimSpread_deg": 35,
+          "trimTell_s": 0.78
+        },
+        "trim": "Jarl Frost-Splinters"
+      },
+      "Houndmaster": {
+        "card": "Chain-Collar Lash, Houndmaster",
+        "class": "Hit",
+        "name": "Houndmaster",
+        "numbers": {
+          "trimAngle_deg": 30,
+          "trimLaneWidth_L": 0.55,
+          "trimReach_L": 3.2,
+          "trimRecovery_s": 0.65,
+          "trimTell_s": 0.78,
+          "trimWithin_L": 3.2
+        },
+        "trim": "Cross-Snap"
+      },
+      "Huntsman of the Glade": {
+        "card": "Chain-Snare Orbit, Huntsman of the Glade",
+        "class": "Hit",
+        "name": "Huntsman of the Glade",
+        "numbers": {
+          "trimRadius_L": 1.6,
+          "trimRecovery_s": 0.7,
+          "trimStrike_s": 0.16,
+          "trimTell_s": 0.85
+        },
+        "trim": "Inward Chain Snap"
+      },
+      "Ironclad Captain": {
+        "card": "Heavy Cleave, Ironclad Captain",
+        "class": "Hit",
+        "name": "Ironclad Captain",
+        "numbers": {
+          "trimCone_deg": 70,
+          "trimReach_L": 1.9,
+          "trimRecovery_s": 0.9,
+          "trimStrike_s": 0.14,
+          "trimTell_s": 0.8,
+          "trimWithin_L": 1.9
+        },
+        "trim": "Backhand Follow-Through"
+      },
+      "Judicator of the Gate": {
+        "card": "Judgement Halberd-Cross, Judicator of the Gate",
+        "class": "Hit",
+        "name": "Judicator of the Gate",
+        "numbers": {
+          "trimLaneWidth_L": 0.6,
+          "trimReach_L": 2.4,
+          "trimRecovery_s": 0.85,
+          "trimTell_s": 0.95,
+          "trimTurn_deg": 45,
+          "trimWithin_L": 2.6
+        },
+        "trim": "45-Degree Star-Turn"
+      },
+      "Obsidian Scarab-Guard": {
+        "card": "Obsidian Lance-Charge, Obsidian Scarab-Guard",
+        "class": "Heavy",
+        "name": "Obsidian Scarab-Guard",
+        "numbers": {
+          "trimLaneWidth_L": 0.9,
+          "trimReach_L": 2.4,
+          "trimRecovery_s": 0.78,
+          "trimTell_s": 0.9,
+          "trimTurn_s": 0.3,
+          "trimWithin_L": 2.6
+        },
+        "trim": "Turnback Lance"
+      },
+      "Sun-Priestess": {
+        "card": "Sunburst Split-Orb, Sun-Priestess",
+        "class": "Hit",
+        "name": "Sun-Priestess",
+        "numbers": {
+          "trimDisk_L": 0.2,
+          "trimRay_L": 1.8,
+          "trimTell_s": 0.76
+        },
+        "trim": "Four-Way Solar Cross"
+      }
+    },
+    "names": [
+      "finalityEscapeGap_L",
+      "finalityFadeKeys",
+      "finalityFade_s",
+      "finalityRadius_L",
+      "finalityStrike_s",
+      "finalityTell_s",
+      "poolDiameter_L",
+      "poolEscapeGap_L",
+      "poolLive_s",
+      "poolSiteRest_s",
+      "poolTell_s",
+      "trimAfter_s",
+      "trimAlong_L",
+      "trimAngle_deg",
+      "trimCone_deg",
+      "trimDisk_L",
+      "trimFade_s",
+      "trimFlank_deg",
+      "trimInner_L",
+      "trimLaneWidth_L",
+      "trimOriginSide_L",
+      "trimOuter_L",
+      "trimPools",
+      "trimRadius_L",
+      "trimRay_L",
+      "trimRays",
+      "trimReach_L",
+      "trimRecovery_s",
+      "trimRing_L",
+      "trimSettle_s",
+      "trimSpreadFar_deg",
+      "trimSpread_deg",
+      "trimStrikeLonger_s",
+      "trimStrike_s",
+      "trimTell_s",
+      "trimTurn_deg",
+      "trimTurn_s",
+      "trimWave1Rays",
+      "trimWave1Step_deg",
+      "trimWave1Tell_s",
+      "trimWave2After_s",
+      "trimWave2Rays",
+      "trimWave2Release_s",
+      "trimWave2Step_deg",
+      "trimWave2Tell_s",
+      "trimWithin_L"
+    ],
+    "order": [
+      "Ironclad Captain",
+      "Houndmaster",
+      "Alpha Dire Wolf",
+      "Elder Briar Witch",
+      "Bile-Belly Troll",
+      "Coven Mire-Witch",
+      "Obsidian Scarab-Guard",
+      "Sun-Priestess",
+      "Frost Giant Jarl",
+      "Blizzard Caller",
+      "Dread Champion",
+      "Brimstone Warlock",
+      "Huntsman of the Glade",
+      "Armillary Countess",
+      "Judicator of the Gate",
+      "Chime Caller"
+    ]
   },
   "eliteTrims": {
     "cards": {
@@ -3837,6 +5197,52 @@
       "Judicator of the Gate",
       "Chime Caller"
     ],
+    "strikeClasses": {
+      "Alpha Dire Wolf": [
+        "Heavy"
+      ],
+      "Armillary Countess": [],
+      "Bile-Belly Troll": [
+        "Graze"
+      ],
+      "Blizzard Caller": [
+        "Hit"
+      ],
+      "Brimstone Warlock": [
+        "Graze"
+      ],
+      "Chime Caller": [
+        "Hit"
+      ],
+      "Coven Mire-Witch": [],
+      "Dread Champion": [
+        "Hit"
+      ],
+      "Elder Briar Witch": [
+        "Hit"
+      ],
+      "Frost Giant Jarl": [
+        "Graze"
+      ],
+      "Houndmaster": [
+        "Hit"
+      ],
+      "Huntsman of the Glade": [
+        "Hit"
+      ],
+      "Ironclad Captain": [
+        "Hit"
+      ],
+      "Judicator of the Gate": [
+        "Hit"
+      ],
+      "Obsidian Scarab-Guard": [
+        "Heavy"
+      ],
+      "Sun-Priestess": [
+        "Hit"
+      ]
+    },
     "verbs": [
       "adds",
       "upgrades",
@@ -4991,6 +6397,36 @@
       "unit": "",
       "value": 0.5
     },
+    "cone_arc_side_deg": {
+      "raw": "spanning the card's angle less 1.5 degrees at each side",
+      "readFromProse": true,
+      "unit": "degree",
+      "value": 1.5
+    },
+    "cone_front_from": {
+      "raw": "its radius is (0.25 + 0.46 x progress) / 0.71 of the distance from the apex",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.25
+    },
+    "cone_front_of": {
+      "raw": "its radius is (0.25 + 0.46 x progress) / 0.71 of the distance from the apex",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.71
+    },
+    "cone_front_run": {
+      "raw": "its radius is (0.25 + 0.46 x progress) / 0.71 of the distance from the apex",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.46
+    },
+    "core_stroke_strength": {
+      "raw": "are `Core stroke` at 0.82 strength",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.82
+    },
     "cut_in_range_L": {
       "raw": "- **When**: From 0.70 to 1.60 L, after approaching the assigned half",
       "readFromProse": true,
@@ -5008,6 +6444,30 @@
         2,
         1
       ]
+    },
+    "danger_border_L": {
+      "raw": "| Danger mark dark outer border | 0.06 L (min",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.06
+    },
+    "disk_front_from": {
+      "raw": "its radius is (0.17 + 1.10 x progress) / 1.35 of the painted radius",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.17
+    },
+    "disk_front_of": {
+      "raw": "its radius is (0.17 + 1.10 x progress) / 1.35 of the painted radius",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1.35
+    },
+    "disk_front_run": {
+      "raw": "its radius is (0.17 + 1.10 x progress) / 1.35 of the painted radius",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1.1
     },
     "edge_marker_inset_below_top_hud_L": {
       "raw": "an inner rectangle inset `0.50 L` from left, right, and bottom edges and `0.30 L` below the bottom of the top HUD strip",
@@ -5093,6 +6553,12 @@
       "unit": "",
       "value": 1
     },
+    "front_surround_min_px": {
+      "raw": "never under 2 px, written as a width in L",
+      "readFromProse": true,
+      "unit": "px",
+      "value": 2
+    },
     "giant_entry_keys": {
       "raw": "s and a giant's three take",
       "readFromProse": true,
@@ -5135,11 +6601,35 @@
       "unit": "degree",
       "value": 120
     },
+    "highlight_dark_rim_add_pt": {
+      "raw": "dark outer rim by +1.0 pt above",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 1
+    },
+    "highlight_mark_fill_add_pct": {
+      "raw": "raises `MarkFill` opacity by +10 percentage points",
+      "readFromProse": true,
+      "unit": "",
+      "value": 10
+    },
     "lesson_beat_s": {
       "raw": "The 18 s `lesson_beat_s` reserves",
       "readFromProse": true,
       "unit": "s",
       "value": 18
+    },
+    "mark_fill_from_pct": {
+      "raw": "a translucent `MarkFill` (25% climbing to 35% at release)",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 25
+    },
+    "mark_fill_release_pct": {
+      "raw": "a translucent `MarkFill` (25% climbing to 35% at release)",
+      "readFromProse": true,
+      "unit": "%",
+      "value": 35
     },
     "mutation_carried_stage": {
       "raw": "Carry one matching weapon to show stage 1,",
@@ -5206,6 +6696,18 @@
       "readFromProse": true,
       "unit": "",
       "value": 0
+    },
+    "pale_edge_dark_share": {
+      "raw": "the pale edge and the front are half the dark edge's width",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.5
+    },
+    "pale_edge_min_pt": {
+      "raw": "the dark edge's width and never under 1.0 pt",
+      "readFromProse": true,
+      "unit": "pt",
+      "value": 1
     },
     "pickup_pull_ramp_after_s": {
       "raw": "L/s` after `0.25 s` of flight",
@@ -5729,6 +7231,143 @@
       }
     },
     "textFile": "game-plan/GAME-PLAN-text.md"
+  },
+  "runnerLands": {
+    "byLand": {
+      "LA1": {
+        "boss": "Fox Plunder-Rider",
+        "events": {
+          "cart_thump": {
+            "coins": 5
+          },
+          "headoff": {
+            "coins": 5
+          }
+        },
+        "runner": "fox",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 0
+      },
+      "LA2": {
+        "boss": "Reliquary Hart",
+        "events": {},
+        "runner": "hart",
+        "spill": {
+          "coins": 15,
+          "pouches": 0
+        },
+        "unreachable_max_s": 0
+      },
+      "LA3": {
+        "boss": "Toadback Smuggler",
+        "events": {},
+        "runner": "smuggler",
+        "spill": {
+          "coins": 0,
+          "pouches": 2
+        },
+        "unreachable_max_s": 0
+      },
+      "LA4": {
+        "boss": "Gold-Thief on a Sand Strider",
+        "events": {
+          "collapse": {
+            "coins": 5
+          },
+          "sledge_thump": {
+            "coins": 5
+          }
+        },
+        "runner": "goldthief",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 1.5
+      },
+      "LA5": {
+        "boss": "Draugr Sled-Robber",
+        "events": {
+          "fishtail": {
+            "coins": 5
+          }
+        },
+        "runner": "sled",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 0
+      },
+      "LA6": {
+        "boss": "Ashen Tithe-Rider",
+        "events": {
+          "trail_puddle": {
+            "coins": 1
+          },
+          "whip": {
+            "coins": 5
+          }
+        },
+        "runner": "tithe_rider",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 0
+      },
+      "LA7": {
+        "boss": "Hob Horse-Thief",
+        "events": {
+          "coffer_thump": {
+            "coins": 5
+          }
+        },
+        "runner": "horsethief",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 0
+      },
+      "LA8": {
+        "boss": "Treasury Chariot",
+        "events": {
+          "lid_slam": {
+            "coins": 5
+          }
+        },
+        "runner": "chariot",
+        "spill": {
+          "coins": 5,
+          "pouches": 1
+        },
+        "unreachable_max_s": 0
+      }
+    },
+    "names": [
+      "unreachable_max_s",
+      "spill.pouches",
+      "spill.coins"
+    ],
+    "order": [
+      "LA1",
+      "LA2",
+      "LA3",
+      "LA4",
+      "LA5",
+      "LA6",
+      "LA7",
+      "LA8"
+    ],
+    "role": "runner",
+    "spillWords": [
+      "pouches",
+      "coins"
+    ]
   },
   "splitterChildren": {
     "count": 2,

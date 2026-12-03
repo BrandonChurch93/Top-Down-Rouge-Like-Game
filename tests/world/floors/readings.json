@@ -1,20 +1,16 @@
 {
  "made_by": "tests/world/floors/floor_pixels.py",
- "layouts_sha256": "ad3756c98f7fc87880d2e8981285917ce14c69098b8fbca282e673d87afdde01",
+ "layouts_sha256": "f2efd11d1d40a00cd58411aa321d901729a8d699efee39e7553815a80b1e991a",
  "frames_sha256": {
-  "base.png": "5df3984a747d6e390023ae071da40cfcc741a0a9beb0e80f28029b1a6f231c2b",
-  "earth_a.png": "47bd59f6c41c495004176af37901cbee9190368bd04d929de54d0782ed94e6bd",
-  "earth_b.png": "cad86496c0c8826ef3fe8480fb433967a3abbc1c2f3dfa9e800947e27068397d",
-  "earth_c.png": "3d21f8651fde77b450c2d87235dab50becde1b483eb87842abab7e51321a2b04",
-  "earth_d.png": "2faa98ced531fa65cf6f5f51451db444269f55ebfe370ec4a480783d65acb7d1",
-  "earth_e.png": "d7ffd0a91e174747e3b52c4cc977dc48704049c486ba3cd7f35e1d613eba3d84",
+  "base.png": "8f02a16048614a9ec2643822c183857748222acd865cbf27e0185afe139f61b5",
   "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
   "flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
-  "paving_a.png": "0692a8ec92a887a14c4384a2b0dccf3dba3f0e1247b7de72faaf75fd34ac5fb0",
-  "paving_b.png": "a3f7c0c03e7ece46f3f24c12e2054a7852ea2ff493706626eb1abd419eada085",
-  "paving_c.png": "a3110e07cd39513a36796091eb6834e9c8c67a7867b0d3537110bc2fd8c6d5cd",
-  "paving_d.png": "61c8cf5834157cfef5fa4b7e7fb905fd715006be84e025509f2d1ec873686ea0",
-  "paving_e.png": "574df230ab6ceb82f13f3db4b3c592e22d4412abd2a4820e4e258b427d099282",
+  "paving_a.png": "e5ba633b49cf94d8d165b55ddd954e8d0dbb5568dee0d12dea3a2af82dacdddc",
+  "paving_b.png": "bed7bfa46b0e3fd851aeb705447bf782f079c95f693be9f7736c7b3536b66ff6",
+  "paving_c.png": "607afe7c5a5984a55ec8086a17706d28da1680987d1f24651e48e649ebfc3179",
+  "paving_d.png": "be7fc4ffe48381d81e30af05e6209bc21a9cab5eea966a691be62125d637482d",
+  "paving_e.png": "16f0ea936921afce63779f2d83cfc11da8f45047f451867533fd99cb98761d1b",
+  "paving_f.png": "0c988321cf2b0b703fc6671606d1c7fc0065283ba6578d1a3a2885f266dc78d6",
   "solid_long_a.png": "c2d00e8b13396147123f8ff22c0595dfa9e6b839b435ed315f21a31f8eae18d1",
   "solid_long_b.png": "8f411d50e0b060c9be64649c38e3b93541588580e99ea1964e1348e836bdc244",
   "solid_long_c.png": "bb0bc8db9207bbf3e8377ef43d5e3abc5568fe7ca1ee37e40cb6c800af1bd98e",
@@ -28,1825 +24,1063 @@
   "stones_a.png": "11756ee5347439265632c1b128482f7eefe4ea947a39404e1211ce9c2a5fe2f7",
   "stones_b.png": "22bee1839af59b287850343c149caa0f5d2dd23347ccd61af50fd72b6c9e99ef",
   "stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
-  "stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f"
+  "stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f",
+  "wear_a.png": "ed995596fe42fe4bd2561594646fa36ae3da876a0e1a185db0981ff1914a9dce",
+  "wear_b.png": "295f8fd8d1374933c3b325c03d2a4e5fe4ad7f40803953be29dbd0b22d66f249",
+  "wear_c.png": "bab316f4a2dad96aeefd393988ce676149317aa47036d9fad381a8da80e54d67",
+  "wear_d.png": "8dcf48854fb0e60ed27c0a37b5301dd3954bb80d3dddea3dcd465b719d235648",
+  "wear_e.png": "739c9b5be3c4ec1bbd717502dc233beb47a068eed9fc79adfe52ccd80ef95f5f"
  },
  "tolerances": {
-  "seam": 1.1,
-  "seam_rank_with_decals": 0.99,
-  "loud_Lstar": 1.75,
-  "strip_L": 2.0,
-  "fine_L": 0.08,
-  "broad_L": 1.0
+  "seam_rank": 0.99,
+  "join_rank": 0.99,
+  "landmark_Lab": 4.5,
+  "land_fine_L": 0.3,
+  "land_broad_L": 2.0
  },
  "floor": {
   "wide-corner-high": {
    "seam_base_alone": {
     "pass": true,
-    "lines": 5
+    "lines": 4
    },
    "seam_lines": [
     {
      "axis": "x",
-     "at": 331,
-     "fine": 1.897,
-     "fine_else": 1.997,
-     "coarse": 0.131,
-     "coarse_else": 0.199,
+     "at": 72,
+     "fine": 2.75,
+     "fine_rank": 0.7881,
+     "fine_bound": 3.031,
+     "coarse": 0.272,
+     "coarse_rank": 0.4911,
+     "coarse_bound": 0.378,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 1.657,
-     "fine_else": 1.997,
-     "coarse": 0.138,
-     "coarse_else": 0.199,
+     "fine": 2.64,
+     "fine_rank": 0.5547,
+     "fine_bound": 3.031,
+     "coarse": 0.272,
+     "coarse_rank": 0.4895,
+     "coarse_bound": 0.378,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1349,
-     "fine": 1.839,
-     "fine_else": 1.997,
-     "coarse": 0.142,
-     "coarse_else": 0.199,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 151,
-     "fine": 1.86,
-     "fine_else": 2.088,
-     "coarse": 0.144,
-     "coarse_else": 0.267,
+     "at": 1848,
+     "fine": 2.641,
+     "fine_rank": 0.5594,
+     "fine_bound": 3.031,
+     "coarse": 0.273,
+     "coarse_rank": 0.4958,
+     "coarse_bound": 0.378,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 1.789,
-     "fine_else": 2.088,
-     "coarse": 0.216,
-     "coarse_else": 0.267,
+     "fine": 2.521,
+     "fine_rank": 0.0207,
+     "fine_bound": 3.323,
+     "coarse": 0.404,
+     "coarse_rank": 0.6234,
+     "coarse_bound": 0.509,
      "pass": true
     }
    ],
    "seam_with_decals": {
     "pass": true,
-    "lines": 5
+    "lines": 4
    },
    "seam_with_decals_lines": [
     {
      "axis": "x",
-     "at": 331,
-     "fine": 2.306,
-     "fine_else": 3.215,
-     "coarse": 0.274,
-     "coarse_else": 0.457,
+     "at": 72,
+     "fine": 2.638,
+     "fine_rank": 0.8134,
+     "fine_bound": 2.901,
+     "coarse": 0.484,
+     "coarse_rank": 0.959,
+     "coarse_bound": 0.522,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 1.831,
-     "fine_else": 3.215,
-     "coarse": 0.159,
-     "coarse_else": 0.457,
+     "fine": 2.412,
+     "fine_rank": 0.2976,
+     "fine_bound": 2.901,
+     "coarse": 0.291,
+     "coarse_rank": 0.0878,
+     "coarse_bound": 0.522,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1349,
-     "fine": 1.978,
-     "fine_else": 3.215,
-     "coarse": 0.153,
-     "coarse_else": 0.457,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 151,
-     "fine": 2.008,
-     "fine_else": 3.718,
-     "coarse": 0.18,
-     "coarse_else": 0.476,
+     "at": 1848,
+     "fine": 2.445,
+     "fine_rank": 0.3854,
+     "fine_bound": 2.901,
+     "coarse": 0.35,
+     "coarse_rank": 0.4616,
+     "coarse_bound": 0.522,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 1.789,
-     "fine_else": 3.718,
-     "coarse": 0.213,
-     "coarse_else": 0.476,
+     "fine": 2.439,
+     "fine_rank": 0.0847,
+     "fine_bound": 3.282,
+     "coarse": 0.416,
+     "coarse_rank": 0.2203,
+     "coarse_bound": 0.602,
      "pass": true
     }
-   ],
-   "repeat": {
-    "pass": true,
-    "lines": 5,
-    "loudest": 0.486
-   },
-   "repeat_lines": [
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 331,
-     "shared": 1.615,
-     "differ": 1.196,
-     "loud": 0.419
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 960,
-     "shared": 1.691,
-     "differ": 1.256,
-     "loud": 0.435
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1349,
-     "shared": 1.393,
-     "differ": 1.028,
-     "loud": 0.365
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 151,
-     "shared": 1.583,
-     "differ": 1.254,
-     "loud": 0.329
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 540,
-     "shared": 1.59,
-     "differ": 1.104,
-     "loud": 0.486
-    }
-   ],
-   "repeat_base_alone": {
-    "pass": true,
-    "lines": 5,
-    "loudest": 0.648
-   }
+   ]
   },
   "wide-corner-medium": {
    "seam_base_alone": {
     "pass": true,
-    "lines": 5
+    "lines": 4
    },
    "seam_lines": [
     {
      "axis": "x",
-     "at": 331,
-     "fine": 1.897,
-     "fine_else": 1.997,
-     "coarse": 0.131,
-     "coarse_else": 0.199,
+     "at": 72,
+     "fine": 2.75,
+     "fine_rank": 0.7881,
+     "fine_bound": 3.031,
+     "coarse": 0.272,
+     "coarse_rank": 0.4911,
+     "coarse_bound": 0.378,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 1.657,
-     "fine_else": 1.997,
-     "coarse": 0.138,
-     "coarse_else": 0.199,
+     "fine": 2.64,
+     "fine_rank": 0.5547,
+     "fine_bound": 3.031,
+     "coarse": 0.272,
+     "coarse_rank": 0.4895,
+     "coarse_bound": 0.378,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1349,
-     "fine": 1.839,
-     "fine_else": 1.997,
-     "coarse": 0.142,
-     "coarse_else": 0.199,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 151,
-     "fine": 1.86,
-     "fine_else": 2.088,
-     "coarse": 0.144,
-     "coarse_else": 0.267,
+     "at": 1848,
+     "fine": 2.641,
+     "fine_rank": 0.5594,
+     "fine_bound": 3.031,
+     "coarse": 0.273,
+     "coarse_rank": 0.4958,
+     "coarse_bound": 0.378,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 1.789,
-     "fine_else": 2.088,
-     "coarse": 0.216,
-     "coarse_else": 0.267,
+     "fine": 2.521,
+     "fine_rank": 0.0207,
+     "fine_bound": 3.323,
+     "coarse": 0.404,
+     "coarse_rank": 0.6234,
+     "coarse_bound": 0.509,
      "pass": true
     }
    ],
    "seam_with_decals": {
     "pass": true,
-    "lines": 5
+    "lines": 4
    },
    "seam_with_decals_lines": [
     {
      "axis": "x",
-     "at": 331,
-     "fine": 2.289,
-     "fine_else": 2.754,
-     "coarse": 0.26,
-     "coarse_else": 0.334,
+     "at": 72,
+     "fine": 2.706,
+     "fine_rank": 0.8717,
+     "fine_bound": 2.886,
+     "coarse": 0.399,
+     "coarse_rank": 0.8696,
+     "coarse_bound": 0.507,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 1.657,
-     "fine_else": 2.754,
-     "coarse": 0.138,
-     "coarse_else": 0.334,
+     "fine": 2.413,
+     "fine_rank": 0.2445,
+     "fine_bound": 2.886,
+     "coarse": 0.298,
+     "coarse_rank": 0.235,
+     "coarse_bound": 0.507,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1349,
-     "fine": 1.839,
-     "fine_else": 2.754,
-     "coarse": 0.141,
-     "coarse_else": 0.334,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 151,
-     "fine": 1.86,
-     "fine_else": 2.844,
-     "coarse": 0.139,
-     "coarse_else": 0.382,
+     "at": 1848,
+     "fine": 2.407,
+     "fine_rank": 0.2361,
+     "fine_bound": 2.886,
+     "coarse": 0.341,
+     "coarse_rank": 0.5589,
+     "coarse_bound": 0.507,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 1.789,
-     "fine_else": 2.844,
-     "coarse": 0.212,
-     "coarse_else": 0.382,
+     "fine": 2.439,
+     "fine_rank": 0.0706,
+     "fine_bound": 3.3,
+     "coarse": 0.416,
+     "coarse_rank": 0.3672,
+     "coarse_bound": 0.596,
      "pass": true
     }
-   ],
-   "repeat": {
-    "pass": true,
-    "lines": 5,
-    "loudest": 0.541
-   },
-   "repeat_lines": [
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 331,
-     "shared": 1.558,
-     "differ": 1.093,
-     "loud": 0.465
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 960,
-     "shared": 1.559,
-     "differ": 1.152,
-     "loud": 0.407
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1349,
-     "shared": 1.365,
-     "differ": 0.946,
-     "loud": 0.419
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 151,
-     "shared": 1.459,
-     "differ": 0.918,
-     "loud": 0.541
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 540,
-     "shared": 1.545,
-     "differ": 1.004,
-     "loud": 0.541
-    }
-   ],
-   "repeat_base_alone": {
-    "pass": true,
-    "lines": 5,
-    "loudest": 0.648
-   }
+   ]
   },
   "wide-corner-low": {
    "seam_base_alone": {
     "pass": true,
-    "lines": 5
+    "lines": 4
    },
    "seam_lines": [
     {
      "axis": "x",
-     "at": 331,
-     "fine": 1.897,
-     "fine_else": 1.997,
-     "coarse": 0.131,
-     "coarse_else": 0.199,
+     "at": 72,
+     "fine": 2.75,
+     "fine_rank": 0.7881,
+     "fine_bound": 3.031,
+     "coarse": 0.272,
+     "coarse_rank": 0.4911,
+     "coarse_bound": 0.378,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 1.657,
-     "fine_else": 1.997,
-     "coarse": 0.138,
-     "coarse_else": 0.199,
+     "fine": 2.64,
+     "fine_rank": 0.5547,
+     "fine_bound": 3.031,
+     "coarse": 0.272,
+     "coarse_rank": 0.4895,
+     "coarse_bound": 0.378,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1349,
-     "fine": 1.839,
-     "fine_else": 1.997,
-     "coarse": 0.142,
-     "coarse_else": 0.199,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 151,
-     "fine": 1.86,
-     "fine_else": 2.088,
-     "coarse": 0.144,
-     "coarse_else": 0.267,
+     "at": 1848,
+     "fine": 2.641,
+     "fine_rank": 0.5594,
+     "fine_bound": 3.031,
+     "coarse": 0.273,
+     "coarse_rank": 0.4958,
+     "coarse_bound": 0.378,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 1.789,
-     "fine_else": 2.088,
-     "coarse": 0.216,
-     "coarse_else": 0.267,
+     "fine": 2.521,
+     "fine_rank": 0.0207,
+     "fine_bound": 3.323,
+     "coarse": 0.404,
+     "coarse_rank": 0.6234,
+     "coarse_bound": 0.509,
      "pass": true
     }
    ],
    "seam_with_decals": {
     "pass": true,
-    "lines": 5
+    "lines": 4
    },
    "seam_with_decals_lines": [
     {
      "axis": "x",
-     "at": 331,
-     "fine": 1.897,
-     "fine_else": 2.548,
-     "coarse": 0.131,
-     "coarse_else": 0.314,
+     "at": 72,
+     "fine": 2.727,
+     "fine_rank": 0.827,
+     "fine_bound": 2.945,
+     "coarse": 0.395,
+     "coarse_rank": 0.9606,
+     "coarse_bound": 0.478,
      "pass": true
     },
     {
      "axis": "x",
      "at": 960,
-     "fine": 1.657,
-     "fine_else": 2.548,
-     "coarse": 0.138,
-     "coarse_else": 0.314,
+     "fine": 2.553,
+     "fine_rank": 0.4574,
+     "fine_bound": 2.945,
+     "coarse": 0.296,
+     "coarse_rank": 0.5053,
+     "coarse_bound": 0.478,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1349,
-     "fine": 1.839,
-     "fine_else": 2.548,
-     "coarse": 0.142,
-     "coarse_else": 0.314,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 151,
-     "fine": 1.86,
-     "fine_else": 2.741,
-     "coarse": 0.148,
-     "coarse_else": 0.383,
+     "at": 1848,
+     "fine": 2.641,
+     "fine_rank": 0.694,
+     "fine_bound": 2.945,
+     "coarse": 0.273,
+     "coarse_rank": 0.2839,
+     "coarse_bound": 0.478,
      "pass": true
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 1.789,
-     "fine_else": 2.741,
-     "coarse": 0.213,
-     "coarse_else": 0.383,
+     "fine": 2.512,
+     "fine_rank": 0.0339,
+     "fine_bound": 3.305,
+     "coarse": 0.399,
+     "coarse_rank": 0.4454,
+     "coarse_bound": 0.547,
      "pass": true
     }
-   ],
-   "repeat": {
-    "pass": true,
-    "lines": 5,
-    "loudest": 0.647
-   },
-   "repeat_lines": [
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 331,
-     "shared": 1.481,
-     "differ": 0.834,
-     "loud": 0.647
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 960,
-     "shared": 1.544,
-     "differ": 1.038,
-     "loud": 0.506
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1349,
-     "shared": 1.365,
-     "differ": 0.924,
-     "loud": 0.441
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 151,
-     "shared": 1.443,
-     "differ": 0.884,
-     "loud": 0.559
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 540,
-     "shared": 1.494,
-     "differ": 0.848,
-     "loud": 0.647
-    }
-   ],
-   "repeat_base_alone": {
-    "pass": true,
-    "lines": 5,
-    "loudest": 0.648
-   }
+   ]
   },
   "wide-far-high": {
    "seam_base_alone": {
     "pass": true,
-    "lines": 6
+    "lines": 3
    },
    "seam_lines": [
     {
      "axis": "x",
-     "at": 67,
-     "fine": 1.59,
-     "fine_else": 1.993,
-     "coarse": 0.138,
-     "coarse_else": 0.196,
-     "pass": true
-    },
-    {
-     "axis": "x",
      "at": 696,
-     "fine": 1.927,
-     "fine_else": 1.993,
-     "coarse": 0.129,
-     "coarse_else": 0.196,
+     "fine": 2.63,
+     "fine_rank": 0.5789,
+     "fine_bound": 2.94,
+     "coarse": 0.286,
+     "coarse_rank": 0.6577,
+     "coarse_bound": 0.371,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1085,
-     "fine": 1.803,
-     "fine_else": 1.993,
-     "coarse": 0.178,
-     "coarse_else": 0.196,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 1714,
-     "fine": 1.82,
-     "fine_else": 1.993,
-     "coarse": 0.141,
-     "coarse_else": 0.196,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 479,
-     "fine": 1.8,
-     "fine_else": 2.091,
-     "coarse": 0.211,
-     "coarse_else": 0.267,
+     "at": 1584,
+     "fine": 2.697,
+     "fine_rank": 0.7287,
+     "fine_bound": 2.94,
+     "coarse": 0.286,
+     "coarse_rank": 0.6635,
+     "coarse_bound": 0.371,
      "pass": true
     },
     {
      "axis": "y",
      "at": 868,
-     "fine": 1.835,
-     "fine_else": 2.091,
-     "coarse": 0.148,
-     "coarse_else": 0.267,
+     "fine": 2.513,
+     "fine_rank": 0.0207,
+     "fine_bound": 3.338,
+     "coarse": 0.401,
+     "coarse_rank": 0.6347,
+     "coarse_bound": 0.529,
      "pass": true
     }
    ],
    "seam_with_decals": {
     "pass": true,
-    "lines": 6
+    "lines": 3
    },
    "seam_with_decals_lines": [
     {
      "axis": "x",
-     "at": 67,
-     "fine": 1.835,
-     "fine_else": 3.267,
-     "coarse": 0.205,
-     "coarse_else": 0.409,
-     "pass": true
-    },
-    {
-     "axis": "x",
      "at": 696,
-     "fine": 2.613,
-     "fine_else": 3.267,
-     "coarse": 0.157,
-     "coarse_else": 0.409,
+     "fine": 2.608,
+     "fine_rank": 0.7587,
+     "fine_bound": 2.89,
+     "coarse": 0.333,
+     "coarse_rank": 0.3759,
+     "coarse_bound": 0.576,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1085,
-     "fine": 1.858,
-     "fine_else": 3.267,
-     "coarse": 0.198,
-     "coarse_else": 0.409,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 1714,
-     "fine": 2.136,
-     "fine_else": 3.267,
-     "coarse": 0.236,
-     "coarse_else": 0.409,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 479,
-     "fine": 1.909,
-     "fine_else": 2.968,
-     "coarse": 0.232,
-     "coarse_else": 0.436,
+     "at": 1584,
+     "fine": 2.517,
+     "fine_rank": 0.5652,
+     "fine_bound": 2.89,
+     "coarse": 0.326,
+     "coarse_rank": 0.3312,
+     "coarse_bound": 0.576,
      "pass": true
     },
     {
      "axis": "y",
      "at": 868,
-     "fine": 2.221,
-     "fine_else": 2.968,
-     "coarse": 0.226,
-     "coarse_else": 0.436,
+     "fine": 2.467,
+     "fine_rank": 0.0847,
+     "fine_bound": 3.331,
+     "coarse": 0.4,
+     "coarse_rank": 0.1733,
+     "coarse_bound": 0.636,
      "pass": true
     }
-   ],
-   "repeat": {
-    "pass": true,
-    "lines": 5,
-    "loudest": 0.554
-   },
-   "repeat_lines": [
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 696,
-     "shared": 1.604,
-     "differ": 1.065,
-     "loud": 0.539
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1085,
-     "shared": 1.564,
-     "differ": 1.01,
-     "loud": 0.554
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1714,
-     "shared": 1.665,
-     "differ": 1.518,
-     "loud": 0.148
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 479,
-     "shared": 1.57,
-     "differ": 1.016,
-     "loud": 0.554
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 868,
-     "shared": 1.609,
-     "differ": 1.237,
-     "loud": 0.373
-    }
-   ],
-   "repeat_base_alone": {
-    "pass": true,
-    "lines": 5,
-    "loudest": 0.695
-   }
+   ]
   },
   "ipad-corner-high": {
    "seam_base_alone": {
     "pass": true,
-    "lines": 5
+    "lines": 2
    },
    "seam_lines": [
     {
      "axis": "x",
-     "at": 249,
-     "fine": 1.831,
-     "fine_else": 1.892,
-     "coarse": 0.162,
-     "coarse_else": 0.226,
-     "pass": true
-    },
-    {
-     "axis": "x",
      "at": 1024,
-     "fine": 1.549,
-     "fine_else": 1.892,
-     "coarse": 0.145,
-     "coarse_else": 0.226,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 1503,
-     "fine": 1.659,
-     "fine_else": 1.892,
-     "coarse": 0.154,
-     "coarse_else": 0.226,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 289,
-     "fine": 1.681,
-     "fine_else": 1.977,
-     "coarse": 0.184,
-     "coarse_else": 0.329,
+     "fine": 2.95,
+     "fine_rank": 0.9005,
+     "fine_bound": 3.133,
+     "coarse": 0.327,
+     "coarse_rank": 0.5985,
+     "coarse_bound": 0.439,
      "pass": true
     },
     {
      "axis": "y",
      "at": 768,
-     "fine": 1.645,
-     "fine_else": 1.977,
-     "coarse": 0.269,
-     "coarse_else": 0.329,
+     "fine": 2.613,
+     "fine_rank": 0.0237,
+     "fine_bound": 3.415,
+     "coarse": 0.484,
+     "coarse_rank": 0.5283,
+     "coarse_bound": 0.615,
      "pass": true
     }
    ],
    "seam_with_decals": {
     "pass": true,
-    "lines": 5
+    "lines": 2
    },
    "seam_with_decals_lines": [
     {
      "axis": "x",
-     "at": 249,
-     "fine": 2.368,
-     "fine_else": 2.83,
-     "coarse": 0.327,
-     "coarse_else": 0.399,
-     "pass": true
-    },
-    {
-     "axis": "x",
      "at": 1024,
-     "fine": 1.681,
-     "fine_else": 2.83,
-     "coarse": 0.179,
-     "coarse_else": 0.399,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 1503,
-     "fine": 1.818,
-     "fine_else": 2.83,
-     "coarse": 0.165,
-     "coarse_else": 0.399,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 289,
-     "fine": 1.866,
-     "fine_else": 3.344,
-     "coarse": 0.203,
-     "coarse_else": 0.547,
+     "fine": 2.711,
+     "fine_rank": 0.7857,
+     "fine_bound": 2.996,
+     "coarse": 0.326,
+     "coarse_rank": 0.0906,
+     "coarse_bound": 0.589,
      "pass": true
     },
     {
      "axis": "y",
      "at": 768,
-     "fine": 1.645,
-     "fine_else": 3.344,
-     "coarse": 0.269,
-     "coarse_else": 0.547,
+     "fine": 2.595,
+     "fine_rank": 0.2055,
+     "fine_bound": 3.381,
+     "coarse": 0.458,
+     "coarse_rank": 0.1607,
+     "coarse_bound": 0.7,
      "pass": true
     }
-   ],
-   "repeat": {
-    "pass": true,
-    "lines": 5,
-    "loudest": 0.484
-   },
-   "repeat_lines": [
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 249,
-     "shared": 1.617,
-     "differ": 1.285,
-     "loud": 0.332
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1024,
-     "shared": 1.727,
-     "differ": 1.337,
-     "loud": 0.39
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1503,
-     "shared": 1.423,
-     "differ": 1.127,
-     "loud": 0.296
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 289,
-     "shared": 1.574,
-     "differ": 1.195,
-     "loud": 0.379
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 768,
-     "shared": 1.573,
-     "differ": 1.089,
-     "loud": 0.484
-    }
-   ],
-   "repeat_base_alone": {
-    "pass": true,
-    "lines": 5,
-    "loudest": 0.657
-   }
+   ]
   },
   "ipad-far-high": {
    "seam_base_alone": {
     "pass": true,
-    "lines": 5
+    "lines": 4
    },
    "seam_lines": [
     {
      "axis": "x",
      "at": 699,
-     "fine": 1.702,
-     "fine_else": 1.773,
-     "coarse": 0.155,
-     "coarse_else": 0.226,
+     "fine": 2.847,
+     "fine_rank": 0.9197,
+     "fine_bound": 2.98,
+     "coarse": 0.343,
+     "coarse_rank": 0.7039,
+     "coarse_bound": 0.423,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1178,
-     "fine": 1.621,
-     "fine_else": 1.773,
-     "coarse": 0.197,
-     "coarse_else": 0.226,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 1953,
-     "fine": 1.559,
-     "fine_else": 1.773,
-     "coarse": 0.15,
-     "coarse_else": 0.226,
+     "at": 1793,
+     "fine": 2.847,
+     "fine_rank": 0.9182,
+     "fine_bound": 2.98,
+     "coarse": 0.343,
+     "coarse_rank": 0.703,
+     "coarse_bound": 0.423,
      "pass": true
     },
     {
      "axis": "y",
-     "at": 693,
-     "fine": 1.556,
-     "fine_else": 1.907,
-     "coarse": 0.269,
-     "coarse_else": 0.34,
+     "at": 78,
+     "fine": 2.508,
+     "fine_rank": 0.0119,
+     "fine_bound": 3.341,
+     "coarse": 0.477,
+     "coarse_rank": 0.5092,
+     "coarse_bound": 0.608,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1172,
-     "fine": 1.599,
-     "fine_else": 1.907,
-     "coarse": 0.181,
-     "coarse_else": 0.34,
+     "fine": 2.508,
+     "fine_rank": 0.0112,
+     "fine_bound": 3.341,
+     "coarse": 0.477,
+     "coarse_rank": 0.5132,
+     "coarse_bound": 0.608,
      "pass": true
     }
    ],
    "seam_with_decals": {
     "pass": true,
-    "lines": 5
+    "lines": 4
    },
    "seam_with_decals_lines": [
     {
      "axis": "x",
      "at": 699,
-     "fine": 2.184,
-     "fine_else": 2.831,
-     "coarse": 0.18,
-     "coarse_else": 0.381,
+     "fine": 2.743,
+     "fine_rank": 0.9128,
+     "fine_bound": 2.915,
+     "coarse": 0.379,
+     "coarse_rank": 0.4655,
+     "coarse_bound": 0.565,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1178,
-     "fine": 1.693,
-     "fine_else": 2.831,
-     "coarse": 0.218,
-     "coarse_else": 0.381,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 1953,
-     "fine": 1.981,
-     "fine_else": 2.831,
-     "coarse": 0.274,
-     "coarse_else": 0.381,
+     "at": 1793,
+     "fine": 2.65,
+     "fine_rank": 0.8044,
+     "fine_bound": 2.915,
+     "coarse": 0.4,
+     "coarse_rank": 0.5635,
+     "coarse_bound": 0.565,
      "pass": true
     },
     {
      "axis": "y",
-     "at": 693,
-     "fine": 1.66,
-     "fine_else": 2.748,
-     "coarse": 0.287,
-     "coarse_else": 0.482,
+     "at": 78,
+     "fine": 2.34,
+     "fine_rank": 0.025,
+     "fine_bound": 3.235,
+     "coarse": 0.518,
+     "coarse_rank": 0.4881,
+     "coarse_bound": 0.696,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1172,
-     "fine": 1.849,
-     "fine_else": 2.748,
-     "coarse": 0.218,
-     "coarse_else": 0.482,
+     "fine": 2.406,
+     "fine_rank": 0.0685,
+     "fine_bound": 3.235,
+     "coarse": 0.443,
+     "coarse_rank": 0.1278,
+     "coarse_bound": 0.696,
      "pass": true
     }
-   ],
-   "repeat": {
-    "pass": true,
-    "lines": 4,
-    "loudest": 0.561
-   },
-   "repeat_lines": [
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 699,
-     "shared": 1.574,
-     "differ": 1.043,
-     "loud": 0.531
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1178,
-     "shared": 1.557,
-     "differ": 1.023,
-     "loud": 0.534
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 693,
-     "shared": 1.578,
-     "differ": 1.017,
-     "loud": 0.561
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 1172,
-     "shared": 1.608,
-     "differ": 1.214,
-     "loud": 0.395
-    }
-   ],
-   "repeat_base_alone": {
-    "pass": true,
-    "lines": 4,
-    "loudest": 0.686
-   }
+   ]
   },
   "phoneUpright-corner-high": {
    "seam_base_alone": {
     "pass": true,
-    "lines": 7
+    "lines": 4
    },
    "seam_lines": [
     {
      "axis": "x",
      "at": 590,
-     "fine": 1.407,
-     "fine_else": 1.676,
-     "coarse": 0.139,
-     "coarse_else": 0.215,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 1058,
-     "fine": 1.363,
-     "fine_else": 1.676,
-     "coarse": 0.147,
-     "coarse_else": 0.215,
+     "fine": 2.875,
+     "fine_rank": 0.9759,
+     "fine_bound": 2.892,
+     "coarse": 0.334,
+     "coarse_rank": 0.7726,
+     "coarse_bound": 0.408,
      "pass": true
     },
     {
      "axis": "y",
-     "at": 51,
-     "fine": 1.479,
-     "fine_else": 1.755,
-     "coarse": 0.193,
-     "coarse_else": 0.316,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 809,
-     "fine": 1.503,
-     "fine_else": 1.755,
-     "coarse": 0.19,
-     "coarse_else": 0.316,
+     "at": 207,
+     "fine": 2.401,
+     "fine_rank": 0.0126,
+     "fine_bound": 3.251,
+     "coarse": 0.499,
+     "coarse_rank": 0.6852,
+     "coarse_bound": 0.618,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1278,
-     "fine": 1.599,
-     "fine_else": 1.755,
-     "coarse": 0.228,
-     "coarse_else": 0.316,
+     "fine": 2.47,
+     "fine_rank": 0.0418,
+     "fine_bound": 3.251,
+     "coarse": 0.499,
+     "coarse_rank": 0.6816,
+     "coarse_bound": 0.618,
      "pass": true
     },
     {
      "axis": "y",
-     "at": 2037,
-     "fine": 1.551,
-     "fine_else": 1.755,
-     "coarse": 0.252,
-     "coarse_else": 0.316,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 2505,
-     "fine": 1.505,
-     "fine_else": 1.755,
-     "coarse": 0.194,
-     "coarse_else": 0.316,
+     "at": 2349,
+     "fine": 2.508,
+     "fine_rank": 0.0674,
+     "fine_bound": 3.251,
+     "coarse": 0.499,
+     "coarse_rank": 0.6836,
+     "coarse_bound": 0.618,
      "pass": true
     }
    ],
    "seam_with_decals": {
     "pass": true,
-    "lines": 7
+    "lines": 4
    },
    "seam_with_decals_lines": [
     {
      "axis": "x",
      "at": 590,
-     "fine": 1.473,
-     "fine_else": 2.9,
-     "coarse": 0.159,
-     "coarse_else": 0.342,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 1058,
-     "fine": 1.509,
-     "fine_else": 2.9,
-     "coarse": 0.151,
-     "coarse_else": 0.342,
+     "fine": 2.641,
+     "fine_rank": 0.9044,
+     "fine_bound": 2.829,
+     "coarse": 0.367,
+     "coarse_rank": 0.3747,
+     "coarse_bound": 0.534,
      "pass": true
     },
     {
      "axis": "y",
-     "at": 51,
-     "fine": 1.77,
-     "fine_else": 3.297,
-     "coarse": 0.246,
-     "coarse_else": 0.562,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 809,
-     "fine": 1.782,
-     "fine_else": 3.297,
-     "coarse": 0.227,
-     "coarse_else": 0.562,
+     "at": 207,
+     "fine": 2.342,
+     "fine_rank": 0.076,
+     "fine_bound": 3.231,
+     "coarse": 0.475,
+     "coarse_rank": 0.2931,
+     "coarse_bound": 0.72,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1278,
-     "fine": 1.599,
-     "fine_else": 3.297,
-     "coarse": 0.229,
-     "coarse_else": 0.562,
+     "fine": 2.47,
+     "fine_rank": 0.2045,
+     "fine_bound": 3.231,
+     "coarse": 0.463,
+     "coarse_rank": 0.2585,
+     "coarse_bound": 0.72,
      "pass": true
     },
     {
      "axis": "y",
-     "at": 2037,
-     "fine": 2.251,
-     "fine_else": 3.297,
-     "coarse": 0.317,
-     "coarse_else": 0.562,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 2505,
-     "fine": 2.209,
-     "fine_else": 3.297,
-     "coarse": 0.268,
-     "coarse_else": 0.562,
+     "at": 2349,
+     "fine": 2.483,
+     "fine_rank": 0.2254,
+     "fine_bound": 3.231,
+     "coarse": 0.58,
+     "coarse_rank": 0.7352,
+     "coarse_bound": 0.72,
      "pass": true
     }
-   ],
-   "repeat": {
-    "pass": true,
-    "lines": 6,
-    "loudest": 0.739
-   },
-   "repeat_lines": [
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 590,
-     "shared": 1.625,
-     "differ": 1.27,
-     "loud": 0.355
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1058,
-     "shared": 1.453,
-     "differ": 1.027,
-     "loud": 0.427
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 809,
-     "shared": 1.613,
-     "differ": 1.21,
-     "loud": 0.403
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 1278,
-     "shared": 1.556,
-     "differ": 1.015,
-     "loud": 0.541
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 2037,
-     "shared": 1.653,
-     "differ": 1.379,
-     "loud": 0.273
-    },
-    {
-     "kind": "period",
-     "axis": "y",
-     "width_px": 101,
-     "shared": 1.603,
-     "differ": 0.864,
-     "loud": 0.739
-    }
-   ],
-   "repeat_base_alone": {
-    "pass": true,
-    "lines": 6,
-    "loudest": 1.423
-   }
+   ]
   },
   "phoneUpright-far-high": {
    "seam_base_alone": {
     "pass": true,
-    "lines": 6
+    "lines": 3
    },
    "seam_lines": [
     {
      "axis": "x",
      "at": 271,
-     "fine": 1.551,
-     "fine_else": 1.688,
-     "coarse": 0.179,
-     "coarse_else": 0.224,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 740,
-     "fine": 1.674,
-     "fine_else": 1.688,
-     "coarse": 0.174,
-     "coarse_else": 0.224,
+     "fine": 2.721,
+     "fine_rank": 0.8303,
+     "fine_bound": 2.941,
+     "coarse": 0.322,
+     "coarse_rank": 0.6158,
+     "coarse_bound": 0.414,
      "pass": true
     },
     {
      "axis": "y",
-     "at": 446,
-     "fine": 1.541,
-     "fine_else": 1.759,
-     "coarse": 0.309,
-     "coarse_else": 0.337,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 1205,
-     "fine": 1.42,
-     "fine_else": 1.759,
-     "coarse": 0.316,
-     "coarse_else": 0.337,
+     "at": 603,
+     "fine": 2.609,
+     "fine_rank": 0.1875,
+     "fine_bound": 3.341,
+     "coarse": 0.457,
+     "coarse_rank": 0.4236,
+     "coarse_bound": 0.606,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1673,
-     "fine": 1.423,
-     "fine_else": 1.759,
-     "coarse": 0.197,
-     "coarse_else": 0.337,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 2432,
-     "fine": 1.561,
-     "fine_else": 1.759,
-     "coarse": 0.176,
-     "coarse_else": 0.337,
+     "fine": 2.579,
+     "fine_rank": 0.1351,
+     "fine_bound": 3.341,
+     "coarse": 0.457,
+     "coarse_rank": 0.42,
+     "coarse_bound": 0.606,
      "pass": true
     }
    ],
    "seam_with_decals": {
     "pass": true,
-    "lines": 6
+    "lines": 3
    },
    "seam_with_decals_lines": [
     {
      "axis": "x",
      "at": 271,
-     "fine": 2.08,
-     "fine_else": 2.52,
-     "coarse": 0.199,
-     "coarse_else": 0.347,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 740,
-     "fine": 1.929,
-     "fine_else": 2.52,
-     "coarse": 0.221,
-     "coarse_else": 0.347,
+     "fine": 2.616,
+     "fine_rank": 0.8915,
+     "fine_bound": 2.837,
+     "coarse": 0.398,
+     "coarse_rank": 0.4849,
+     "coarse_bound": 0.555,
      "pass": true
     },
     {
      "axis": "y",
-     "at": 446,
-     "fine": 1.81,
-     "fine_else": 2.892,
-     "coarse": 0.327,
-     "coarse_else": 0.553,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 1205,
-     "fine": 1.42,
-     "fine_else": 2.892,
-     "coarse": 0.317,
-     "coarse_else": 0.553,
+     "at": 603,
+     "fine": 2.463,
+     "fine_rank": 0.253,
+     "fine_bound": 3.227,
+     "coarse": 0.509,
+     "coarse_rank": 0.4752,
+     "coarse_bound": 0.74,
      "pass": true
     },
     {
      "axis": "y",
      "at": 1673,
-     "fine": 1.621,
-     "fine_else": 2.892,
-     "coarse": 0.2,
-     "coarse_else": 0.553,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 2432,
-     "fine": 1.999,
-     "fine_else": 2.892,
-     "coarse": 0.237,
-     "coarse_else": 0.553,
+     "fine": 2.093,
+     "fine_rank": 0.0059,
+     "fine_bound": 3.227,
+     "coarse": 0.42,
+     "coarse_rank": 0.1103,
+     "coarse_bound": 0.74,
      "pass": true
     }
-   ],
-   "repeat": {
-    "pass": true,
-    "lines": 7,
-    "loudest": 0.745
-   },
-   "repeat_lines": [
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 271,
-     "shared": 1.613,
-     "differ": 1.045,
-     "loud": 0.568
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 740,
-     "shared": 1.612,
-     "differ": 1.137,
-     "loud": 0.475
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 446,
-     "shared": 1.544,
-     "differ": 1.236,
-     "loud": 0.308
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 1205,
-     "shared": 1.582,
-     "differ": 0.975,
-     "loud": 0.607
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 1673,
-     "shared": 1.524,
-     "differ": 1.101,
-     "loud": 0.422
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 2432,
-     "shared": 1.482,
-     "differ": 1.24,
-     "loud": 0.241
-    },
-    {
-     "kind": "period",
-     "axis": "y",
-     "width_px": 101,
-     "shared": 1.881,
-     "differ": 1.136,
-     "loud": 0.745
-    }
-   ],
-   "repeat_base_alone": {
-    "pass": true,
-    "lines": 7,
-    "loudest": 1.609
-   }
+   ]
   },
   "phoneSideways-corner-high": {
    "seam_base_alone": {
     "pass": true,
-    "lines": 7
+    "lines": 4
    },
    "seam_lines": [
     {
      "axis": "x",
-     "at": 51,
-     "fine": 1.459,
-     "fine_else": 1.688,
-     "coarse": 0.195,
-     "coarse_else": 0.224,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 519,
-     "fine": 1.587,
-     "fine_else": 1.688,
-     "coarse": 0.163,
-     "coarse_else": 0.224,
+     "at": 207,
+     "fine": 2.674,
+     "fine_rank": 0.7273,
+     "fine_bound": 2.991,
+     "coarse": 0.316,
+     "coarse_rank": 0.5646,
+     "coarse_bound": 0.416,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1278,
-     "fine": 1.456,
-     "fine_else": 1.688,
-     "coarse": 0.147,
-     "coarse_else": 0.224,
+     "fine": 2.792,
+     "fine_rank": 0.9023,
+     "fine_bound": 2.991,
+     "coarse": 0.317,
+     "coarse_rank": 0.5788,
+     "coarse_bound": 0.416,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1747,
-     "fine": 1.521,
-     "fine_else": 1.688,
-     "coarse": 0.164,
-     "coarse_else": 0.224,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 2505,
-     "fine": 1.449,
-     "fine_else": 1.688,
-     "coarse": 0.189,
-     "coarse_else": 0.224,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 121,
-     "fine": 1.497,
-     "fine_else": 1.765,
-     "coarse": 0.183,
-     "coarse_else": 0.322,
+     "at": 2349,
+     "fine": 2.81,
+     "fine_rank": 0.9165,
+     "fine_bound": 2.991,
+     "coarse": 0.318,
+     "coarse_rank": 0.5883,
+     "coarse_bound": 0.416,
      "pass": true
     },
     {
      "axis": "y",
      "at": 590,
-     "fine": 1.498,
-     "fine_else": 1.765,
-     "coarse": 0.252,
-     "coarse_else": 0.322,
+     "fine": 2.5,
+     "fine_rank": 0.0517,
+     "fine_bound": 3.293,
+     "coarse": 0.474,
+     "coarse_rank": 0.5435,
+     "coarse_bound": 0.618,
      "pass": true
     }
    ],
    "seam_with_decals": {
     "pass": true,
-    "lines": 7
+    "lines": 4
    },
    "seam_with_decals_lines": [
     {
      "axis": "x",
-     "at": 51,
-     "fine": 1.457,
-     "fine_else": 2.869,
-     "coarse": 0.211,
-     "coarse_else": 0.455,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 519,
-     "fine": 1.952,
-     "fine_else": 2.869,
-     "coarse": 0.305,
-     "coarse_else": 0.455,
+     "at": 207,
+     "fine": 2.62,
+     "fine_rank": 0.8377,
+     "fine_bound": 2.844,
+     "coarse": 0.501,
+     "coarse_rank": 0.9354,
+     "coarse_bound": 0.56,
      "pass": true
     },
     {
      "axis": "x",
      "at": 1278,
-     "fine": 1.618,
-     "fine_else": 2.869,
-     "coarse": 0.17,
-     "coarse_else": 0.455,
+     "fine": 2.5,
+     "fine_rank": 0.6084,
+     "fine_bound": 2.844,
+     "coarse": 0.313,
+     "coarse_rank": 0.0918,
+     "coarse_bound": 0.56,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1747,
-     "fine": 1.647,
-     "fine_else": 2.869,
-     "coarse": 0.169,
-     "coarse_else": 0.455,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 2505,
-     "fine": 1.884,
-     "fine_else": 2.869,
-     "coarse": 0.233,
-     "coarse_else": 0.455,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 121,
-     "fine": 1.587,
-     "fine_else": 2.905,
-     "coarse": 0.206,
-     "coarse_else": 0.481,
+     "at": 2349,
+     "fine": 2.544,
+     "fine_rank": 0.7171,
+     "fine_bound": 2.844,
+     "coarse": 0.39,
+     "coarse_rank": 0.5406,
+     "coarse_bound": 0.56,
      "pass": true
     },
     {
      "axis": "y",
      "at": 590,
-     "fine": 1.498,
-     "fine_else": 2.905,
-     "coarse": 0.249,
-     "coarse_else": 0.481,
+     "fine": 2.43,
+     "fine_rank": 0.1637,
+     "fine_bound": 3.217,
+     "coarse": 0.477,
+     "coarse_rank": 0.2274,
+     "coarse_bound": 0.644,
      "pass": true
     }
-   ],
-   "repeat": {
-    "pass": true,
-    "lines": 6,
-    "loudest": 1.07
-   },
-   "repeat_lines": [
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 519,
-     "shared": 1.617,
-     "differ": 1.166,
-     "loud": 0.451
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1278,
-     "shared": 1.665,
-     "differ": 1.163,
-     "loud": 0.502
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1747,
-     "shared": 1.398,
-     "differ": 0.996,
-     "loud": 0.401
-    },
-    {
-     "kind": "period",
-     "axis": "x",
-     "width_px": 101,
-     "shared": 1.692,
-     "differ": 0.622,
-     "loud": 1.07
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 121,
-     "shared": 1.634,
-     "differ": 1.123,
-     "loud": 0.511
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 590,
-     "shared": 1.588,
-     "differ": 1.078,
-     "loud": 0.509
-    }
-   ],
-   "repeat_base_alone": {
-    "pass": true,
-    "lines": 6,
-    "loudest": 1.578
-   }
+   ]
   },
   "phoneSideways-far-high": {
    "seam_base_alone": {
     "pass": true,
-    "lines": 6
+    "lines": 3
    },
    "seam_lines": [
     {
      "axis": "x",
-     "at": 201,
-     "fine": 1.349,
-     "fine_else": 1.688,
-     "coarse": 0.147,
-     "coarse_else": 0.22,
-     "pass": true
-    },
-    {
-     "axis": "x",
      "at": 960,
-     "fine": 1.612,
-     "fine_else": 1.688,
-     "coarse": 0.156,
-     "coarse_else": 0.22,
+     "fine": 2.84,
+     "fine_rank": 0.9539,
+     "fine_bound": 2.944,
+     "coarse": 0.324,
+     "coarse_rank": 0.6379,
+     "coarse_bound": 0.407,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1429,
-     "fine": 1.461,
-     "fine_else": 1.688,
-     "coarse": 0.198,
-     "coarse_else": 0.22,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 2187,
-     "fine": 1.561,
-     "fine_else": 1.688,
-     "coarse": 0.17,
-     "coarse_else": 0.22,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 516,
-     "fine": 1.524,
-     "fine_else": 1.766,
-     "coarse": 0.261,
-     "coarse_else": 0.322,
+     "at": 2031,
+     "fine": 2.877,
+     "fine_rank": 0.9775,
+     "fine_bound": 2.944,
+     "coarse": 0.324,
+     "coarse_rank": 0.647,
+     "coarse_bound": 0.407,
      "pass": true
     },
     {
      "axis": "y",
      "at": 985,
-     "fine": 1.536,
-     "fine_else": 1.766,
-     "coarse": 0.177,
-     "coarse_else": 0.322,
+     "fine": 2.556,
+     "fine_rank": 0.112,
+     "fine_bound": 3.293,
+     "coarse": 0.473,
+     "coarse_rank": 0.5719,
+     "coarse_bound": 0.598,
      "pass": true
     }
    ],
    "seam_with_decals": {
     "pass": true,
-    "lines": 6
+    "lines": 3
    },
    "seam_with_decals_lines": [
     {
      "axis": "x",
-     "at": 201,
-     "fine": 1.578,
-     "fine_else": 3.378,
-     "coarse": 0.21,
-     "coarse_else": 0.515,
-     "pass": true
-    },
-    {
-     "axis": "x",
      "at": 960,
-     "fine": 2.271,
-     "fine_else": 3.378,
-     "coarse": 0.191,
-     "coarse_else": 0.515,
+     "fine": 2.77,
+     "fine_rank": 0.9641,
+     "fine_bound": 2.838,
+     "coarse": 0.368,
+     "coarse_rank": 0.4381,
+     "coarse_bound": 0.595,
      "pass": true
     },
     {
      "axis": "x",
-     "at": 1429,
-     "fine": 1.543,
-     "fine_else": 3.378,
-     "coarse": 0.223,
-     "coarse_else": 0.515,
-     "pass": true
-    },
-    {
-     "axis": "x",
-     "at": 2187,
-     "fine": 1.643,
-     "fine_else": 3.378,
-     "coarse": 0.202,
-     "coarse_else": 0.515,
-     "pass": true
-    },
-    {
-     "axis": "y",
-     "at": 516,
-     "fine": 1.694,
-     "fine_else": 2.629,
-     "coarse": 0.279,
-     "coarse_else": 0.497,
+     "at": 2031,
+     "fine": 2.632,
+     "fine_rank": 0.8542,
+     "fine_bound": 2.838,
+     "coarse": 0.312,
+     "coarse_rank": 0.1076,
+     "coarse_bound": 0.595,
      "pass": true
     },
     {
      "axis": "y",
      "at": 985,
-     "fine": 1.899,
-     "fine_else": 2.629,
-     "coarse": 0.244,
-     "coarse_else": 0.497,
+     "fine": 2.482,
+     "fine_rank": 0.1783,
+     "fine_bound": 3.153,
+     "coarse": 0.443,
+     "coarse_rank": 0.1507,
+     "coarse_bound": 0.686,
      "pass": true
     }
-   ],
-   "repeat": {
-    "pass": true,
-    "lines": 7,
-    "loudest": 0.544
-   },
-   "repeat_lines": [
+   ]
+  }
+ },
+ "tile": {
+  "join": {
+   "pass": true,
+   "lines": [
     {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 201,
-     "shared": 1.544,
-     "differ": 1.382,
-     "loud": 0.162
+     "line": "the first join (it runs down the tile)",
+     "step": 5.063,
+     "rank": 0.0417,
+     "bound": 6.124,
+     "middle_aside": 5.48,
+     "pass": true
     },
     {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 960,
-     "shared": 1.586,
-     "differ": 1.083,
-     "loud": 0.503
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 1429,
-     "shared": 1.56,
-     "differ": 1.017,
-     "loud": 0.544
-    },
-    {
-     "kind": "mirror",
-     "axis": "x",
-     "at": 2187,
-     "shared": 1.661,
-     "differ": 1.458,
-     "loud": 0.203
-    },
-    {
-     "kind": "period",
-     "axis": "x",
-     "width_px": 101,
-     "shared": 1.747,
-     "differ": 1.358,
-     "loud": 0.39
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 516,
-     "shared": 1.59,
-     "differ": 1.088,
-     "loud": 0.502
-    },
-    {
-     "kind": "mirror",
-     "axis": "y",
-     "at": 985,
-     "shared": 1.589,
-     "differ": 1.229,
-     "loud": 0.36
+     "line": "the second join (it runs across the tile)",
+     "step": 4.708,
+     "rank": 0.0,
+     "bound": 6.491,
+     "middle_aside": 5.732,
+     "pass": true
     }
+   ]
+  },
+  "repeat": {
+   "pass": true,
+   "largest": 3.266,
+   "at_px": [
+    172,
+    612
    ],
-   "repeat_base_alone": {
-    "pass": true,
-    "lines": 7,
-    "loudest": 1.502
-   }
+   "root_mean_square": 0.99
   }
  },
  "dummies": {
-  "slope laid plainly: a seam must be found": {
+  "a slope laid plainly: a seam must be found": {
    "found": true,
    "lines": [
     {
      "axis": "x",
-     "at": 960,
-     "fine": 32.434,
-     "fine_else": 0.0,
-     "coarse": 6.48,
-     "coarse_else": 0.253,
+     "at": 72,
+     "fine": 20.764,
+     "fine_rank": 1.0,
+     "fine_bound": 1.838,
+     "coarse": 6.444,
+     "coarse_rank": 0.9968,
+     "coarse_bound": 6.387,
      "pass": false
     }
    ]
   },
-  "working reference laid mirrored in one layer: a repeat must be found": {
+  "the tool's take 9 laid plainly without its join: a seam must be found": {
    "found": true,
-   "loudest": 2.227
-  },
-  "the kept base in one layer alone: a repeat must be found": {
-   "found": true,
-   "loudest": 2.486
-  },
-  "the kept base laid plainly, not mirrored (for the record, no demand)": {
-   "seam_found": true,
    "lines": [
     {
      "axis": "x",
      "at": 960,
-     "fine": 5.576,
-     "fine_else": 2.672,
+     "fine": 3.284,
+     "fine_rank": 1.0,
+     "fine_bound": 2.925,
      "coarse": 0.288,
-     "coarse_else": 0.277,
+     "coarse_rank": 0.6272,
+     "coarse_bound": 0.365,
      "pass": false
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 4.433,
-     "fine_else": 2.781,
+     "fine": 2.722,
+     "fine_rank": 0.2768,
+     "fine_bound": 3.34,
      "coarse": 0.326,
-     "coarse_else": 0.378,
-     "pass": false
+     "coarse_rank": 0.1412,
+     "coarse_bound": 0.538,
+     "pass": true
     }
    ]
   },
-  "the kept base laid plainly, not mirrored, the decals on, read by rank: a seam must be found": {
+  "the same with the decals on: a seam must be found": {
    "found": true,
    "lines": [
     {
      "axis": "x",
      "at": 960,
-     "fine": 5.579,
-     "fine_else": 3.785,
-     "coarse": 0.281,
-     "coarse_else": 0.509,
+     "fine": 3.07,
+     "fine_rank": 1.0,
+     "fine_bound": 2.876,
+     "coarse": 0.367,
+     "coarse_rank": 0.5126,
+     "coarse_bound": 0.528,
      "pass": false
     },
     {
      "axis": "y",
      "at": 540,
-     "fine": 4.433,
-     "fine_else": 4.125,
-     "coarse": 0.326,
-     "coarse_else": 0.532,
+     "fine": 2.7,
+     "fine_rank": 0.4765,
+     "fine_bound": 3.229,
+     "coarse": 0.405,
+     "coarse_rank": 0.1855,
+     "coarse_bound": 0.645,
+     "pass": true
+    }
+   ]
+  },
+  "take 9 joined straight down the middle of its overlap: a join must be found": {
+   "found": true,
+   "lines": [
+    {
+     "line": "the first join (it runs down the tile)",
+     "step": 7.195,
+     "rank": 1.0,
+     "bound": 6.164,
+     "middle_aside": 5.495,
      "pass": false
     }
    ]
+  },
+  "the working reference with its groups of paving: a repeat must be found": {
+   "found": true,
+   "largest": 17.373
+  },
+  "the kept tile with one spot 1 L wide made 12 of 100 darker: a repeat must be found": {
+   "found": true,
+   "largest": 5.328
   }
  },
  "calibration": {
-  "the base in its two layers, loudest of all layouts": 1.609,
-  "the base in one layer alone": 2.486,
-  "working reference mirrored in one layer": 2.227,
-  "takes not kept, one layer alone (read once on Dec 3, 2026, files not in the repo)": {
-   "base take 2": 1.469,
-   "base take 6": 1.805,
-   "base take 4": 2.089,
-   "base take 1": 2.332
-  },
-  "LOUD": 1.75
+  "the kept tile": 3.266,
+  "the kept tile with a spot 12 of 100 darker": 5.328,
+  "the working reference": 17.373,
+  "base take 5 (read once on Dec 3, 2026, with the fine shapes of the full-size tile)": 6.377,
+  "LANDMARK": 4.5
  },
  "pass": true
 }

@@ -205,6 +205,37 @@ describe('the camera stands on the ring\'s shown spot', () => {
         expect(shown(f)).toEqual({ x: ring.x, y: ring.y });
         expect(f.state.view.x).toBeCloseTo(ring.x, 9);
       });
+
+      it('the offset as the fight\'s own field (Contract 3, B12: BossFight.ringShownOff): the view is, to the bit, what it is by the key of the boss\'s own part, and the field stands over the key', () => {
+        const byKey = fixture(w);
+        const byField = fixture(w);
+        const both = fixture(w);
+        for (const f of [byKey, byField, both]) steer(f, STEER_GRID, 0);
+        warn(byKey);
+        warn(byField, false);
+        warn(both);
+        let moved = false;
+        for (let i = 1; i <= EASE + GLIDES + WARNING; i++) {
+          // A jump after the ease, and the lock in the middle of the glide.
+          const wouldBe = i > EASE ? ASIDE : NONE;
+          tick(byKey, wouldBe, i === EASE + 1 + 1);
+          const off = byKey.state.boss!.own.ringShownOff as unknown as Vec;
+          if (off.x !== 0 || off.y !== 0) moved = true;
+          for (const f of [byField, both]) {
+            f.state.clock.tick += 1;
+            rider.move(f.state, f.ctx);
+            const fight = f.state.boss!;
+            fight.ring = { ...byKey.state.boss!.ring! };
+            fight.stage = byKey.state.boss!.stage;
+            // The field carries the offset; in `both` the key holds another, which is not read.
+            fight.ringShownOff = { ...off };
+            if (f === both) fight.own.ringShownOff = { x: off.x + RING_R, y: off.y - RING_R };
+            expect(f.state.view).toEqual(byKey.state.view);
+          }
+        }
+        // The offset was not nothing all the way: the three were asked a thing.
+        expect(moved).toBe(true);
+      });
     });
   }
 });

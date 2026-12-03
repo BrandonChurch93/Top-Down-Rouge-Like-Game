@@ -1,0 +1,547 @@
+// Contract 3 for the weapons (src/sim/contract; work/CONTRACT-3-ASKS.md W1, W3, W4, E14, V8, B15): the named
+// moments (the event weaponFired), the status laid (statusLaid), what a body shows (Enemy.shown) and the
+// shapes for the scene (state.shapes). No rule reads any of them: these tests read what the weapons say
+// against what the weapons did (the slot's own counts, the hits sent, the status a body shows). Every
+// expected number is read from the data, from the slot or from the hits.
+import { afterAll, describe, expect, it } from 'vitest';
+import { cos, sin } from '../../../src/core/math';
+import { fusions, settingNumber, weapons as weaponRows } from '../../../src/data/index';
+import { CONTRACT_3_EVENTS, EVENT_TYPES, LAID_STATUSES, SHOWN_STATUSES, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
+import type { BarrierAsk, Enemy, Fixture, LaidStatus, RiderHit, ShownStatus, SimEvent, WeaponShape } from '../../../src/sim/contract/index';
+import { contract3Events, DEG, facingAngle, LEFT, LINE_SLOT } from '../../../src/sim/weapons/frame';
+import { weapons } from '../../../src/sim/weapons/index';
+import { bulwarkBlock } from '../../../src/sim/weapons/iron_bulwark';
+import { mutationId } from '../../../src/sim/weapons/mutation';
+import { planWord, planWords } from '../../../src/sim/weapons/plan_words';
+import { factsOf } from '../../../src/sim/weapons/recipes';
+import { checkRows, fusionRow, rideStraight, rowSetting, still, weaponFixture } from './helper';
+import type { CheckRow, WeaponFixture } from './helper';
+
+// The weapons send weaponFired and statusLaid only when the contract's EVENT_TYPES names them (frame.ts,
+// contract3Events: the integration bed faults an event of any other name). This file proves the events as
+// they will be sent, so it sets the switch for itself (before its cases are laid out: some ride as they are
+// listed) and puts it back.
+const AS_SHIPPED = contract3Events.on;
+contract3Events.on = true;
+afterAll(() => { contract3Events.on = AS_SHIPPED; });
+
+describe('the switch of the two events', () => {
+  const names: readonly string[] = EVENT_TYPES;
+  const mine = ['weaponFired', 'statusLaid'] as const;
+
+  it('as shipped, it is on exactly when EVENT_TYPES names both events', () => {
+    for (const name of mine) expect((CONTRACT_3_EVENTS as readonly string[]).includes(name) || names.includes(name)).toBe(true);
+    expect(AS_SHIPPED).toBe(mine.every((name) => names.includes(name)));
+  });
+
+  it('as shipped, every weapon at its first rank and its evolved row and every fusion sends only events that EVENT_TYPES names', () => {
+    contract3Events.on = AS_SHIPPED;
+    try {
+      for (const c of CARRIED) {
+        const id = `${c.id}, ${c.row.label}`;
+        const fx = weaponFixture(c.id, c.row.rank, c.row.form);
+        still(fx, 1, 0);
+        const sent = new Set<string>();
+        for (let i = 0; i < fx.ctx.ticks(settingNumber('status_shock_s')); i++) {
+          weapons.fire(fx.state, fx.ctx);
+          for (const e of fx.ctx.takeEvents()) sent.add(e.type);
+          fx.state.clock.tick += 1;
+        }
+        expect([...sent].filter((type) => !names.includes(type)), id).toEqual([]);
+      }
+    } finally {
+      contract3Events.on = true;
+    }
+  });
+});
+
+type Fired = Extract<SimEvent, { type: 'weaponFired' }> & { tick: number };
+type Laid = Extract<SimEvent, { type: 'statusLaid' }> & { tick: number };
+
+/** What the weapons said, tick by tick. */
+interface Seen {
+  fired: Fired[];
+  laid: Laid[];
+  /** The tick of each entry of `shapes` and `shown`. */
+  ticks: number[];
+  shapes: WeaponShape[][];
+  /** What every body on the field shows after the tick; a body that shows nothing has no entry. */
+  shown: Map<number, ShownStatus[]>[];
+}
+
+const nothing = (): Seen => ({ fired: [], laid: [], ticks: [], shapes: [], shown: [] });
+
+/** Step 7 alone for `ticks` ticks, as helper.ts's `run`, with everything the weapons said kept. */
+function watch(fx: Fixture, ticks: number, each?: (fx: Fixture) => void, seen: Seen = nothing()): Seen {
+  for (let i = 0; i < ticks; i++) {
+    each?.(fx);
+    fx.ctx.takeEvents();
+    weapons.fire(fx.state, fx.ctx);
+    const tick = fx.state.clock.tick;
+    for (const e of fx.ctx.takeEvents()) {
+      if (e.type === 'weaponFired') seen.fired.push({ ...e, tick });
+      if (e.type === 'statusLaid') seen.laid.push({ ...e, tick });
+    }
+    seen.ticks.push(tick);
+    seen.shapes.push(fx.state.shapes.map((s) => ({ ...s })));
+    seen.shown.push(new Map(fx.state.enemies.filter((e) => e.shown).map((e) => [e.id, [...e.shown!]])));
+    fx.state.clock.tick += 1;
+  }
+  return seen;
+}
+
+/** A span every weapon starts an attack in, and a snare's whole armed life (asserted where it is leaned on). */
+const span = (fx: Fixture) => fx.ctx.ticks(settingNumber('w_snares_armed_s'));
+const reach = settingNumber('aim_reach_nearest_L');
+const body = settingNumber('rider_body_radius_L');
+
+/**
+ * Still bodies for every weapon to act on: one a body's width ahead, one half the aim's reach ahead, one
+ * beside, one where the first snare of a line drops and one on the Maw's first jaw (iron_snares.test.ts,
+ * `behind` and `jaw`).
+ */
+function field(fx: Fixture, form: Enemy['form'] = 'regular'): Enemy[] {
+  const facing = fx.state.rider.facing;
+  const jaw = facingAngle(fx.state) + LEFT * planWords('w_snares_ring_deg_evolved')[0]! * DEG;
+  const ring = planWord('w_snares_ring_L_evolved');
+  return [
+    still(fx, body * facing, 0, form),
+    still(fx, (reach / 2) * facing, 0, form),
+    still(fx, 0, body + body, form),
+    still(fx, -planWord('w_snares_line_first_L') * facing, 0, form),
+    still(fx, cos(jaw) * ring, sin(jaw) * ring, form),
+  ];
+}
+
+interface Carried { id: string; row: CheckRow }
+/** Every weapon at its first rank and its evolved row, and every fusion. */
+const CARRIED: Carried[] = [
+  ...Object.keys(weaponRows).flatMap((id) => [checkRows(id)[0]!, checkRows(id).at(-1)!].map((row) => ({ id, row }))),
+  ...Object.keys(fusions).map((id) => ({ id, row: fusionRow(id) })),
+];
+const name = (c: Carried) => `${c.id}, ${c.row.label}`;
+const slotOf = (fx: WeaponFixture) => fx.state.build.weapons.indexOf(fx.slot);
+/** The name `shown` gives the status `statusLaid` names. */
+const shownAs = (s: LaidStatus): ShownStatus => (s === 'freeze' ? 'frozen' : s);
+
+describe('contract 3: what every weapon says holds together', () => {
+  for (const c of CARRIED) {
+    const fx = weaponFixture(c.id, c.row.rank, c.row.form);
+    const bodies = field(fx);
+    const seen = watch(fx, span(fx));
+
+    it(`${name(c)}: every beat is one of the contract's, under the slot's item, index and form; \`last\` only on \`end\``, () => {
+      for (const b of seen.fired) {
+        expect(WEAPON_BEATS).toContain(b.beat);
+        expect({ slot: b.slot, weapon: b.weapon, form: b.form }).toEqual({ slot: slotOf(fx), weapon: c.id, form: c.row.form });
+        if (b.beat !== 'end') expect(b.last).toBeUndefined();
+      }
+    });
+
+    it(`${name(c)}: a shape keeps its id, its start and its kind for its whole life, and no id comes back`, () => {
+      const known = new Map<number, { from: number; kind: string; open: boolean }>();
+      let greatest = 0;
+      seen.shapes.forEach((shapes, i) => {
+        const ids = shapes.map((s) => s.id);
+        expect(new Set(ids).size).toBe(ids.length);
+        for (const s of shapes) {
+          expect({ slot: s.slot, weapon: s.weapon, form: s.form }).toEqual({ slot: slotOf(fx), weapon: c.id, form: c.row.form });
+          // The tick is inside the shape's own life.
+          expect(s.from).toBeLessThanOrEqual(seen.ticks[i]!);
+          expect(s.until).toBeGreaterThanOrEqual(seen.ticks[i]!);
+          const was = known.get(s.id);
+          if (was) expect({ from: s.from, kind: s.shape.kind, open: true }).toEqual(was);
+          else {
+            // A new shape's id is past every id given before.
+            expect(s.id).toBeGreaterThan(greatest);
+            known.set(s.id, { from: s.from, kind: s.shape.kind, open: true });
+          }
+          greatest = Math.max(greatest, s.id);
+        }
+        for (const [id, was] of known) if (!ids.includes(id)) was.open = false;
+      });
+    });
+
+    it(`${name(c)}: a status is told laid on the tick a body starts to show it, once, and on no other`, () => {
+      for (const e of bodies) {
+        for (const status of LAID_STATUSES) {
+          const told = seen.laid.filter((l) => l.id === e.id && l.status === status).map((l) => l.tick);
+          const gained = seen.ticks.filter((_, i) => {
+            const now = seen.shown[i]!.get(e.id)?.includes(shownAs(status)) === true;
+            const before = i > 0 && seen.shown[i - 1]!.get(e.id)?.includes(shownAs(status)) === true;
+            return now && !before;
+          });
+          expect(told).toEqual(gained);
+        }
+      }
+      for (const l of seen.laid) expect(l.weapon).toBe(c.id);
+    });
+
+    it(`${name(c)}: a body shows its statuses in the contract's order, each once, and nothing when it has none`, () => {
+      for (const shown of seen.shown) {
+        for (const list of shown.values()) {
+          expect(list.length).toBeGreaterThan(0);
+          expect(list).toEqual(SHOWN_STATUSES.filter((s) => list.includes(s)));
+        }
+      }
+    });
+  }
+});
+
+describe('contract 3: the beat `fire` is the start of an attack', () => {
+  /** The weapons whose attack starts on their cooldown's own clock (frame.ts, cycle). */
+  const STARTS = [
+    'greatsword', 'fireball', 'longbow', 'cinder_hatchets', 'pyre_nova', 'frost_horn', 'thunder_bell', 'blight_curse',
+    'plague_mire', 'iron_snares', 'iron_bulwark',
+  ];
+  for (const c of CARRIED.filter((x) => STARTS.includes(x.id))) {
+    it(`${name(c)}: one \`fire\` for each attack the slot counts, where the knight stands`, () => {
+      const fx = weaponFixture(c.id, c.row.rank, c.row.form);
+      field(fx);
+      const fires = watch(fx, span(fx)).fired.filter((b) => b.beat === 'fire');
+      expect(fx.slot.own['attackNo']).toBeGreaterThan(0);
+      expect(fires.length).toBe(fx.slot.own['attackNo']);
+      for (const b of fires) expect(b.pos).toEqual(fx.state.rider.pos);
+    });
+  }
+
+  for (const r of checkRows('knight_lance')) {
+    it(`knight_lance, ${r.label}: a standing knight's thrusts are \`fire\`; a couched one is \`couchedThrust\` in its place, told \`couched\` before`, () => {
+      const standing = weaponFixture('knight_lance', r.rank, r.form);
+      field(standing);
+      const jabs = watch(standing, span(standing)).fired;
+      expect(jabs.filter((b) => b.beat === 'fire').length).toBe(standing.slot.own['attackNo']);
+      expect(jabs.filter((b) => b.beat === 'couched' || b.beat === 'couchedThrust')).toEqual([]);
+
+      const riding = weaponFixture('knight_lance', r.rank, r.form);
+      field(riding);
+      const seen = watch(riding, span(riding), rideStraight).fired;
+      const told = seen.filter((b) => b.beat === 'couched');
+      const couched = seen.filter((b) => b.beat === 'couchedThrust');
+      const plain = seen.filter((b) => b.beat === 'fire');
+      expect(couched.length).toBeGreaterThan(0);
+      expect(couched.length + plain.length).toBe(riding.slot.own['attackNo']);
+      // Never both for one attack; the couch is told at or before its first thrust, and before each one.
+      for (const b of couched) expect(plain.some((p) => p.tick === b.tick)).toBe(false);
+      expect(told.length).toBeGreaterThan(0);
+      expect(told[0]!.tick).toBeLessThanOrEqual(couched[0]!.tick);
+      // The couch clock runs from the tick before the first step is seen, so the first thrust is no couched one.
+      expect(told[0]!.tick).toBeGreaterThanOrEqual(riding.ctx.ticks(rowSetting('w_lance_couch_s', r)));
+    });
+  }
+});
+
+describe('contract 3: the Censer', () => {
+  const rows = checkRows('censer');
+  for (const r of rows) {
+    it(`${r.label}: \`burn\` once on each tick of the circle that burns a foe, none with no foe inside, and never \`fire\``, () => {
+      const empty = weaponFixture('censer', r.rank, r.form);
+      still(empty, reach + reach, 0);
+      expect(watch(empty, span(empty)).fired).toEqual([]);
+      expect(empty.slot.own['attackNo']).toBeGreaterThan(0);
+
+      const fx = weaponFixture('censer', r.rank, r.form);
+      still(fx, body, 0);
+      still(fx, 0, body);
+      const seen = watch(fx, span(fx));
+      expect(seen.fired.every((b) => b.beat === 'burn')).toBe(true);
+      expect(seen.fired.length).toBe(fx.slot.own['attackNo']);
+      // The smoke stands for the scene on every tick, with one id.
+      expect(new Set(seen.shapes.map((s) => s.map((x) => x.id).join())).size).toBe(1);
+      expect(seen.shapes[0]!.length).toBeGreaterThan(0);
+    });
+  }
+
+  const smiting = rows.filter((r) => rowSetting('w_censer_smite', r) as unknown as boolean);
+  it('a body shows `smite` on the tick a hit took the bonus on it, and on no other', () => {
+    expect(smiting.length).toBeGreaterThan(0);
+    for (const r of smiting) {
+      const fx = weaponFixture('censer', r.rank, r.form);
+      const big = still(fx, body, 0, 'elite');
+      const small = still(fx, 0, body);
+      const seen = watch(fx, span(fx));
+      const smote = seen.ticks.filter((t) => fx.hits.some((h) => h.tick === t && h.enemyId === big.id && h.smite === true));
+      const shown = seen.ticks.filter((_, i) => seen.shown[i]!.get(big.id)?.includes('smite') === true);
+      expect(smote.length).toBeGreaterThan(0);
+      expect(smote.length).toBeLessThan(seen.ticks.length);
+      expect(shown).toEqual(smote);
+      expect(seen.shown.some((s) => s.get(small.id)?.includes('smite') === true)).toBe(false);
+    }
+  });
+});
+
+describe('contract 3: the things on the field', () => {
+  it('plague_mire: a pool that ends says `end`; `last` is true on the one after which no pool is open, and the shapes are gone', () => {
+    for (const r of checkRows('plague_mire')) {
+      const fx = weaponFixture('plague_mire', r.rank, r.form);
+      const foes = field(fx);
+      const seen = watch(fx, span(fx));
+      expect(seen.shapes.at(-1)!.length).toBeGreaterThan(0);
+      // The foes go: no new pool is laid, and the ones open run out.
+      for (const e of foes) e.gone = true;
+      for (let i = 0; i < settingNumber('w_mire_max_pools') && fx.state.shapes.length > 0; i++) watch(fx, span(fx), undefined, seen);
+      expect(fx.state.shapes).toEqual([]);
+      const ends = seen.fired.filter((b) => b.beat === 'end');
+      expect(ends.length).toBeGreaterThan(0);
+      ends.forEach((b, i) => expect(b.last).toBe(i === ends.length - 1));
+      // After the last, no pool: the tick of the last `end` is the first with no shape.
+      const at = seen.ticks.indexOf(ends.at(-1)!.tick);
+      expect(seen.shapes[at]).toEqual([]);
+      expect(seen.shapes[at - 1]!.length).toBeGreaterThan(0);
+      // Every pool was a tell before it was live, under one id.
+      const phases = new Map<number, string[]>();
+      for (const shapes of seen.shapes) for (const s of shapes) phases.set(s.id, [...(phases.get(s.id) ?? []), s.phase]);
+      for (const list of phases.values()) expect(list).toEqual([...list].sort((a, b) => Number(a === 'live') - Number(b === 'live')));
+    }
+  });
+
+  it('iron_snares: a snare is a tell, then armed; sprung, it says `snap` and is live; unsprung, it says `end` when its life is out', () => {
+    for (const r of checkRows('iron_snares')) {
+      const fx = weaponFixture('iron_snares', r.rank, r.form);
+      const foes = field(fx);
+      const seen = watch(fx, span(fx));
+      const snaps = seen.fired.filter((b) => b.beat === 'snap');
+      expect(snaps.length).toBeGreaterThan(0);
+      // A snap is on a tick a blow of the snares landed, at a snare's place: a live shape of that tick is on it.
+      for (const b of snaps) {
+        expect(fx.hits.some((h) => h.tick === b.tick && h.kind !== 'status')).toBe(true);
+        const live = seen.shapes[seen.ticks.indexOf(b.tick)]!.filter((s) => s.phase === 'live' && s.shape.kind === 'circle');
+        expect(live.some((s) => s.shape.kind === 'circle' && s.shape.x === b.pos.x && s.shape.y === b.pos.y)).toBe(true);
+      }
+      const order = ['tell', 'armed', 'live'];
+      const phases = new Map<number, string[]>();
+      for (const shapes of seen.shapes) for (const s of shapes) phases.set(s.id, [...(phases.get(s.id) ?? []), s.phase]);
+      for (const list of phases.values()) {
+        expect(list[0]).toBe('tell');
+        expect(list).toEqual([...list].sort((a, b) => order.indexOf(a) - order.indexOf(b)));
+      }
+      // With no foe, the snares that wait run their life out: each says `end`, and none of them is the last
+      // while the knight goes on dropping them.
+      for (const e of foes) e.gone = true;
+      const after = watch(fx, span(fx) + span(fx));
+      const ends = after.fired.filter((b) => b.beat === 'end');
+      expect(ends.length).toBeGreaterThan(0);
+      expect(after.fired.filter((b) => b.beat === 'snap')).toEqual([]);
+      for (const b of ends) expect(b.last).toBe(after.shapes[after.ticks.indexOf(b.tick)]!.length === 0);
+    }
+  });
+
+  it('iron_bulwark: a block says `block` and `fire` at once, and `ready` once for each charge that comes back', () => {
+    for (const r of checkRows('iron_bulwark')) {
+      const fx = weaponFixture('iron_bulwark', r.rank, r.form);
+      field(fx);
+      const seen = watch(fx, span(fx));
+      const before = seen.fired.length;
+      expect(seen.fired.every((b) => b.beat === 'fire')).toBe(true);
+      expect(bulwarkBlock(fx.state, fx.ctx)).toBe(true);
+      const said = fx.ctx.takeEvents().filter((e) => e.type === 'weaponFired');
+      expect(said.map((e) => e.beat)).toEqual(['block', 'fire']);
+      // Until the charge is whole again: one `ready`, and no other.
+      for (let i = 0; i < settingNumber('rank_cap') && !seen.fired.some((b) => b.beat === 'ready'); i++) watch(fx, span(fx), undefined, seen);
+      expect(seen.fired.length).toBeGreaterThan(before);
+      expect(seen.fired.filter((b) => b.beat === 'ready').length).toBe(said.filter((e) => e.beat === 'block').length);
+    }
+  });
+
+  it('a giant, a boss and a part take a hard body\'s slow for a root: `slow` is shown, `root` is neither told nor shown', () => {
+    const r = checkRows('iron_snares')[0]!;
+    for (const form of ['giant', 'boss', 'part'] as const) {
+      const fx = weaponFixture('iron_snares', r.rank, r.form);
+      const hard = field(fx, form);
+      const seen = watch(fx, span(fx));
+      expect(seen.fired.some((b) => b.beat === 'snap')).toBe(true);
+      expect(seen.laid.filter((l) => l.status === 'root')).toEqual([]);
+      const all = seen.shown.flatMap((s) => hard.flatMap((e) => s.get(e.id) ?? []));
+      expect(all).toContain('slow');
+      expect(all).not.toContain('root');
+    }
+    const fx = weaponFixture('iron_snares', r.rank, r.form);
+    field(fx);
+    const seen = watch(fx, span(fx));
+    expect(seen.laid.some((l) => l.status === 'root')).toBe(true);
+    expect(seen.shown.some((s) => [...s.values()].some((list) => list.includes('root')))).toBe(true);
+  });
+});
+
+describe('contract 3: the weapons the helper built', () => {
+  const named = (fx: WeaponFixture) => fx.slot.own['named'] as number;
+  const open = (fx: WeaponFixture, key: string) => (fx.slot.own[key] as unknown[]).length;
+  const count = (seen: Seen, beat: Fired['beat']) => seen.fired.filter((b) => b.beat === beat).length;
+
+  for (const r of [checkRows('saints_ray')[0]!, checkRows('saints_ray').at(-1)!]) {
+    it(`saints_ray, ${r.label}: a sweep that is through says \`end\`; \`last\` is true when no sweep is open after it`, () => {
+      const fx = weaponFixture('saints_ray', r.rank, r.form);
+      field(fx);
+      const seen = watch(fx, span(fx));
+      expect(count(seen, 'end')).toBeGreaterThan(0);
+      expect(count(seen, 'fire') - count(seen, 'end')).toBe(open(fx, 'sweeps'));
+      for (const b of seen.fired.filter((x) => x.beat === 'end')) {
+        // The beams of a sweep that ended are not said on its last tick's end; an open sweep's are.
+        expect(b.last).toBe(seen.fired.filter((x) => x.beat === 'fire' && x.tick <= b.tick).length === seen.fired.filter((x) => x.beat === 'end' && x.tick <= b.tick).length);
+      }
+    });
+  }
+
+  for (const r of [checkRows('rime_glaive')[0]!, checkRows('rime_glaive').at(-1)!]) {
+    it(`rime_glaive, ${r.label}: every glaive thrown is in flight for the scene until it says \`catch\``, () => {
+      const fx = weaponFixture('rime_glaive', r.rank, r.form);
+      field(fx);
+      const seen = watch(fx, span(fx));
+      expect(count(seen, 'catch')).toBeGreaterThan(0);
+      expect(count(seen, 'catch') + open(fx, 'glaives')).toBe(named(fx));
+      expect(seen.shapes.at(-1)!.length).toBe(open(fx, 'glaives'));
+      expect(seen.shapes.flat().every((s) => s.flight === true)).toBe(true);
+    });
+  }
+
+  for (const r of [checkRows('rune_stones')[0]!, checkRows('rune_stones').at(-1)!]) {
+    it(`rune_stones, ${r.label}: a stone bounces, and every stone thrown is on the field until it says \`end\``, () => {
+      const fx = weaponFixture('rune_stones', r.rank, r.form);
+      field(fx);
+      const seen = watch(fx, span(fx));
+      expect(count(seen, 'bounce')).toBeGreaterThan(0);
+      expect(count(seen, 'end')).toBeGreaterThan(0);
+      expect(count(seen, 'end') + open(fx, 'stones')).toBe(named(fx));
+    });
+  }
+
+  for (const r of [checkRows('storm_falcons')[0]!, checkRows('storm_falcons').at(-1)!]) {
+    it(`storm_falcons, ${r.label}: every bird says \`summon\` once, every dive \`fire\`, every strike \`land\` on a tick it hits`, () => {
+      const fx = weaponFixture('storm_falcons', r.rank, r.form);
+      field(fx);
+      const seen = watch(fx, span(fx));
+      expect(count(seen, 'summon')).toBe(rowSetting('w_falcons_count', r));
+      expect(seen.fired.filter((b) => b.beat === 'summon').every((b) => b.tick === seen.ticks[0])).toBe(true);
+      expect(count(seen, 'fire')).toBe(fx.slot.own['attackNo']);
+      expect(count(seen, 'land')).toBeGreaterThan(0);
+      expect(count(seen, 'fire') - count(seen, 'land')).toBe(seen.shapes.at(-1)!.filter((s) => s.flight === true || s.phase === 'tell').length);
+      for (const b of seen.fired.filter((x) => x.beat === 'land')) expect(fx.hits.some((h) => h.tick === b.tick)).toBe(true);
+    });
+  }
+
+  it('the_wild_hunt: `fire` is the arrows\' alone; a dive is told by its `land`', () => {
+    const r = fusionRow('the_wild_hunt');
+    const fx = weaponFixture('the_wild_hunt', r.rank, r.form);
+    field(fx);
+    const seen = watch(fx, span(fx));
+    expect(fx.slot.own['attackNo']).toBeGreaterThan(0);
+    expect(count(seen, 'fire')).toBe(fx.slot.own['attackNo']);
+    expect(count(seen, 'land')).toBeGreaterThan(0);
+    expect(count(seen, 'summon')).toBeGreaterThan(0);
+  });
+
+  it('stormward_snares: a snap\'s bolt jumps, at most the row\'s jumps a bolt', () => {
+    const r = fusionRow('stormward_snares');
+    const fx = weaponFixture('stormward_snares', r.rank, r.form);
+    field(fx);
+    const seen = watch(fx, span(fx));
+    expect(count(seen, 'snap')).toBeGreaterThan(0);
+    expect(count(seen, 'jump')).toBeGreaterThan(0);
+    expect(count(seen, 'jump')).toBeLessThanOrEqual(count(seen, 'snap') * settingNumber('f_stormward_jumps'));
+  });
+
+  it('unbroken_charge: the Lance\'s beats, `land` once for an attack that hits, `block` for a hit the shield turns', () => {
+    const r = fusionRow('unbroken_charge');
+    const standing = weaponFixture('unbroken_charge', r.rank, r.form);
+    field(standing);
+    const jabs = watch(standing, span(standing));
+    expect(count(jabs, 'fire')).toBe(standing.slot.own['attackNo']);
+    expect(count(jabs, 'land')).toBeGreaterThan(0);
+    expect(count(jabs, 'land')).toBeLessThanOrEqual(count(jabs, 'fire'));
+    expect(count(jabs, 'couched') + count(jabs, 'couchedThrust') + count(jabs, 'block')).toBe(0);
+
+    const riding = weaponFixture('unbroken_charge', r.rank, r.form);
+    field(riding);
+    const seen = watch(riding, span(riding), rideStraight);
+    expect(count(seen, 'couchedThrust')).toBeGreaterThan(0);
+    expect(count(seen, 'couched')).toBeGreaterThan(0);
+    expect(count(seen, 'couchedThrust') + count(seen, 'fire')).toBe(riding.slot.own['attackNo']);
+    // Couched, the shield turns a hit: the weapons' own answer to the rider (guard of contract 1) says `block`.
+    const blow: RiderHit = { class: 'Hit', raw: riding.state.rider.maxHp, attack: 'contact', from: -1, contact: true };
+    expect(weapons.block?.(riding.state, riding.ctx, blow)).toBe(true);
+    expect(riding.ctx.takeEvents().filter((e) => e.type === 'weaponFired').map((e) => e.beat)).toEqual(['block']);
+  });
+});
+
+describe('contract 3: the mount\'s lines', () => {
+  const cap = settingNumber('rank_cap');
+  const pool = Object.keys(weaponRows).filter((id) => factsOf(id) !== undefined);
+  const lines = [...new Set(pool.map((id) => factsOf(id)!.element.toLowerCase()))];
+  /** The stages by their order (mutation.test.ts, AT): carried at the first rank, at the middle rank, evolved. */
+  const AT: [number, 'base' | 'evolved'][] = [[checkRows(pool[0]!)[0]!.rank, 'base'], [Math.ceil(cap / 2), 'base'], [cap, 'evolved']];
+
+  for (const line of lines) {
+    it(`${line}: a line's beats and shapes are under \`${mutationId(line)}\`, the slot of no weapon and the base form; its statuses are told under it`, () => {
+      const said: Fired[] = [];
+      AT.forEach(([rank, form]) => {
+        const id = pool.find((x) => factsOf(x)!.element.toLowerCase() === line)!;
+        const fx = weaponFixture(id, rank, form);
+        // The fixture takes the lines off; made again, the build shows the line of the weapon it carries.
+        weapons.rebuild(fx.state, fx.ctx);
+        fx.state.build.derived.critChancePct = 0;
+        const bodies = field(fx);
+        // Long enough for the slowest clock of a line to come round (asserted below: every line says a beat).
+        const seen = watch(fx, span(fx) * cap, rideStraight);
+        const own = seen.fired.filter((b) => b.weapon === mutationId(line));
+        for (const b of own) expect({ slot: b.slot, form: b.form, beat: b.beat }).toEqual({ slot: LINE_SLOT, form: 'base', beat: 'fire' });
+        for (const b of seen.fired) expect([id, mutationId(line)]).toContain(b.weapon);
+        for (const s of seen.shapes.flat().filter((x) => x.weapon === mutationId(line))) expect({ slot: s.slot, form: s.form }).toEqual({ slot: LINE_SLOT, form: 'base' });
+        for (const l of seen.laid) expect([id, mutationId(line)]).toContain(l.weapon);
+        // Told laid on the tick a body starts to show it, whoever laid it.
+        for (const e of bodies) {
+          for (const status of LAID_STATUSES) {
+            const told = seen.laid.filter((l) => l.id === e.id && l.status === status).map((l) => l.tick);
+            const gained = seen.ticks.filter((_, i) => seen.shown[i]!.get(e.id)?.includes(shownAs(status)) === true
+              && !(i > 0 && seen.shown[i - 1]!.get(e.id)?.includes(shownAs(status)) === true));
+            expect(told).toEqual(gained);
+          }
+        }
+        said.push(...own);
+      });
+      expect(said.length).toBeGreaterThan(0);
+    });
+  }
+});
+
+describe('contract 3: a barrier that stops shots (Barrier.stopsShots; ENEMIES-behaviours.md l.564)', () => {
+  const quarter = reach / 2 / 2;
+  /** A foe before the barrier, a round barrier of the knight's own width on the arrow's way, a foe behind it. */
+  function shoot(r: CheckRow, stopsShots: boolean | undefined) {
+    const fx = weaponFixture('longbow', r.rank, r.form);
+    const at = { ...fx.state.rider.pos };
+    const facing = fx.state.rider.facing;
+    const near = still(fx, quarter * facing, 0);
+    const far = still(fx, (reach - quarter) * facing, 0);
+    // The barrier touches neither body.
+    expect(quarter).toBeGreaterThan(body + near.hurtRadius + far.hurtRadius);
+    const ask: BarrierAsk = { shape: solidCircle(at.x + (reach / 2) * facing, at.y, body), until: fx.state.clock.tick + span(fx), owner: 'enemies' };
+    if (stopsShots !== undefined) ask.stopsShots = stopsShots;
+    fx.modules.field.raise!(fx.state, fx.ctx, ask);
+    const seen = watch(fx, span(fx));
+    const on = (e: Enemy) => fx.hits.filter((h) => h.enemyId === e.id && h.kind !== 'status').length;
+    const reached = Math.max(...seen.shapes.flat().map((s) => (s.shape.kind === 'capsule' ? (s.shape.x1 - at.x) * facing : 0)));
+    return { near: on(near), far: on(far), reached, attacks: fx.slot.own['attackNo'] as number };
+  }
+
+  const rows = [checkRows('longbow')[0]!, checkRows('longbow').at(-1)!];
+  for (const r of rows) {
+    it(`longbow, ${r.label}: an arrow ends at the near edge of a barrier that stops shots: the foe before it is hit, the foe behind it never`, () => {
+      const stopped = shoot(r, true);
+      expect(stopped.attacks).toBeGreaterThan(0);
+      expect(stopped.near).toBeGreaterThan(0);
+      expect(stopped.far).toBe(0);
+      // No arrow is shown past the barrier's near edge.
+      expect(stopped.reached).toBeLessThan(reach / 2 - body);
+      // A barrier that does not stop shots, by its flag or by having none, changes nothing of the arrows' way.
+      const open = shoot(r, false);
+      const plain = shoot(r, undefined);
+      expect(open).toEqual(plain);
+      expect(open.near).toBe(stopped.near);
+      expect(open.reached).toBeGreaterThan(reach / 2 + body);
+    });
+  }
+
+  it('a row whose arrows pierce reaches the foe behind a barrier that stops no shot', () => {
+    expect(rows.some((r) => shoot(r, false).far > 0)).toBe(true);
+  });
+});
