@@ -5,6 +5,13 @@
 Branch `agent/sound`, from main 7d93ec3d. New files only; `src/sound/cues.ts` is untouched. Nothing outside
 `src/sound/`, `tests/sound/` and this file was written. src/data/MANIFEST.json did not move.
 
+### MEASURED on the code of feaeaab (Dec 3, 1:03 AM MT)
+
+- `npm test`: exit 0. The plan-values check and `tsc --noEmit` passed; vitest: 163 files passed, 0 failed; 2,213 tests passed, 0 failed, 32 skipped.
+- `npm run build`: exit 0. dist/ holds 698 files, 13,669,782 bytes; 0 paths that are not relative; 0 outside addresses.
+- `npx vitest run tests/sound/`: 3 files, 25 tests passed (pairing 4, count 10, engine 11).
+- My clone is sparse: tests/bots/ read research/round8/model/balance_model_corrected_output.txt, so I added that one folder (7 files, 129 KB) to my sparse checkout. Without it 5 files of tests/bots fail to load; that is of the clone, not of the branch.
+
 ### What it holds
 
 | File | What it is |
