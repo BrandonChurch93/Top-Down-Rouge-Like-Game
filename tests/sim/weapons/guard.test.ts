@@ -1,5 +1,5 @@
 // What every hit of the weapons tells a guard (the manager's ruling of Dec 2, 2026, Part 1 point 1; the lead's
-// order of 10:47 PM MT; CONTRACT 2's names on agent/contract-2 7f2fca4e: kind, from, pierces, and smite for a
+// order of 10:47 PM MT; contract 2's names on EnemyHit: kind, from, pierces, and smite for a
 // Smite hit, GAME-PLAN-settings.md l.38). One line a weapon: where the hit comes from (the knight's place, a
 // place of its own, or none), direct or area (burst and field of BALANCE-weapons.md l.48 to l.58 are area),
 // and whether it pierces. A tick of a status is kind status, with no place. Also the body's `burning` key.
@@ -8,14 +8,13 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { stepSeconds } from '../../../src/sim/contract/index';
 import type { Enemy, Fixture, Vec } from '../../../src/sim/contract/index';
-import type { SentHit } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { mutationId } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { checkRows, fusionRow, rideStraight, rowSetting, run, still, weaponFixture } from './helper';
 import type { CheckRow, Landed, WeaponFixture } from './helper';
 
-type Sent = Landed & SentHit;
+type Sent = Landed;
 type Place = 'knight' | 'own' | 'none';
 /** A hit as a guard reads it: its kind, where it comes from, whether it pierces. */
 type Line = `${'direct' | 'area'}, from ${Place}, ${'pierces' | 'no pierce'}`;

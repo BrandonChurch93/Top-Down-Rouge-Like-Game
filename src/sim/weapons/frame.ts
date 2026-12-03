@@ -7,6 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
+import { leftOf } from '../contract/index';
 import type { Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
 
 // ---------------------------------------------------------------------------------------------------
@@ -20,22 +21,13 @@ export const DEG = Math.PI / 180;
 export const TURN = Math.PI * 2;
 
 /**
- * The sign of an angle's change in a turn the player sees as clockwise. The state's ground: x grows to the
- * right of the screen and y grows DOWN it (src/sim/rider/index.ts l.176; the scene draws the state with one
- * scale and no flip, src/scenes/level/view.ts l.167 to l.175), so the angle atan2(y, x) grows in a clockwise
- * turn. The stand-in for CONTRACT 2's `CLOCKWISE` (src/sim/contract/ground.ts on agent/contract-2, not on
- * main): when it lands this line is the contract's, and LEFT is its `leftOf`.
- */
-export const CLOCKWISE = 1;
-
-/**
  * The sign of a turn to the knight's left (game-plan/BALANCE-weapons.md l.120, "Angles are measured from the
- * facing, positive to the knight's left"): his own left hand as the player sees him from above, which is a
- * turn against the clock. The plan's angles are multiplied by it to give angles of the state.
- * PICK (BALANCE-weapons.md l.120; the manager's point 8 (a) of Dec 2, 2026, 9:39 PM MT: left and right are as
- * the player sees them): the left is the body's own left hand seen from above, not the screen's left side.
+ * facing, positive to the knight's left"): the plan's angles are multiplied by it to give angles of the
+ * state. It is the contract's `leftOf` read as a sign (src/sim/contract/ground.ts: y grows down the screen,
+ * the left of a facing is a quarter turn against the clock, the body's own left hand seen from above; the
+ * PICK on l.120 stands there). A turn the player sees as clockwise is the contract's CLOCKWISE.
  */
-export const LEFT = -CLOCKWISE;
+export const LEFT = Math.sign(leftOf(0));
 
 // ---------------------------------------------------------------------------------------------------
 // The shape a weapon file fills
@@ -352,25 +344,13 @@ export interface HitOptions {
   pierces?: boolean;
 }
 
-/** The kind of a hit, for a guard: CONTRACT 2's `HitKind` (agent/contract-2 7f2fca4e, not on main). */
-export type HitKind = 'direct' | 'area' | 'status';
-
 /**
- * A hit as CONTRACT 2 has it (src/sim/contract/modules.ts on agent/contract-2 7f2fca4e): the stand-in on this
- * side until it is on main, the one place the names are written. `smite` is true when Smite acted on this hit
- * (GAME-PLAN-settings.md l.38; BALANCE-build.md l.89: a flag of the hit, not a debuff); `from`, `kind` and
- * `pierces` are what a guard reads. Every hit of this module says its kind.
+ * What a guard reads of a hit, in the contract's words (EnemyHit of contract 2: kind, from, pierces; the
+ * reading is the contract's hitGuarded). Every hit of this module says its kind; `smite` is set beside them
+ * when Smite acted (GAME-PLAN-settings.md l.38; BALANCE-build.md l.89: a flag of the hit, not a debuff).
  */
-export interface SentHit extends EnemyHit {
-  smite?: boolean;
-  from?: Vec;
-  kind?: HitKind;
-  pierces?: boolean;
-}
-
-/** What a guard reads of a hit: its kind, its place where it has one, and whether it pierces. */
-export function guardFacts(state: State, options: Pick<HitOptions, 'from' | 'area' | 'pierces'>): Pick<SentHit, 'from' | 'kind' | 'pierces'> {
-  const out: Pick<SentHit, 'from' | 'kind' | 'pierces'> = { kind: options.area ? 'area' : 'direct' };
+export function guardFacts(state: State, options: Pick<HitOptions, 'from' | 'area' | 'pierces'>): Pick<EnemyHit, 'from' | 'kind' | 'pierces'> {
+  const out: Pick<EnemyHit, 'from' | 'kind' | 'pierces'> = { kind: options.area ? 'area' : 'direct' };
   const from = options.from === undefined ? state.rider.pos : options.from;
   if (from) out.from = { x: from.x, y: from.y };
   if (options.pierces) out.pierces = true;
@@ -465,7 +445,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
   }
   const rotted = rotOn(f.state, e) > 0;
   const before = e.hp;
-  const sent: SentHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };
+  const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit, ...guardFacts(f.state, options) };
   if (smote) sent.smite = true;
   const result = f.ctx.modules.enemies.damage(f.state, f.ctx, sent);
   credit(f.state, f.id, result.dealt);
@@ -482,7 +462,7 @@ export function hit(f: Fire, e: Enemy, rowHit: number, options: HitOptions = {})
 export function send(f: Fire, e: Enemy, amount: number): HitResult {
   const rotted = rotOn(f.state, e) > 0;
   const before = e.hp;
-  const sent: SentHit = { enemyId: e.id, amount, weapon: f.id, crit: false, ...guardFacts(f.state, { from: null }) };
+  const sent: EnemyHit = { enemyId: e.id, amount, weapon: f.id, crit: false, ...guardFacts(f.state, { from: null }) };
   const result = f.ctx.modules.enemies.damage(f.state, f.ctx, sent);
   credit(f.state, f.id, result.dealt);
   noteKills(e, rotted, before, result.killed);
@@ -502,9 +482,9 @@ interface StatusBag {
   bleed?: Dot[];
   burn?: Burn;
   /**
-   * True while a Burn stands on the body, absent when none does: CONTRACT 2's shared key `burning`
-   * (SharedStatus on agent/contract-2, not on main), which noteDeparture reads for the Fire death
-   * (BALANCE-build.md l.92). Written with `burn` and taken off with it, in one place each.
+   * True while a Burn stands on the body, absent when none does: the contract's shared key
+   * (SharedStatus.burning), which noteDeparture reads for the Fire death (BALANCE-build.md l.92). Written
+   * with `burn` and taken off with it, in one place each.
    */
   burning?: boolean;
   chill?: Tick[];
@@ -764,7 +744,7 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
  * more than control_push_cap_L.
  * The share by pose (BLD l.112, LR67, "an enemy card may only lower it for a pose": a named elite's quarter push while moving, its half in a named
  * recovery, none in a planted tell or strike) is the enemies' to tell: the contract's
- * `enemies.pushShare(state, ctx, enemy)` is asked when the module has it, and its answer stands in place of
+ * `enemies.pushShare(state, ctx, enemy, from)` is asked when the module has it, and its answer stands in place of
  * the class share here; without it this module cannot see a pose and takes the class ceiling.
  * The contract's revision 1 (SharedStatus.push): the asked displacement is left in
  * enemy.status.push {x, y, tick} for the body's owner to apply and clear in its next move.
@@ -772,7 +752,8 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
 export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
   if (!alive(e) || hardBody(e) || distance === 0) return;
   // The call is the contract's (EnemiesModule.pushShare; the lead's ruling of Dec 2, 2026, 8:01 PM MT).
-  const share = f.ctx.modules.enemies.pushShare?.(f.state, f.ctx, e) ?? (isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
+  // Contract 2: the place the push comes from goes with it, for a card that splits the share by side.
+  const share = f.ctx.modules.enemies.pushShare?.(f.state, f.ctx, e, { x: from.x, y: from.y }) ?? (isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
   if (share <= 0) return;
   const cap = num('control_push_cap_L');
   const d = Math.max(-cap, Math.min(cap, distance * share));
@@ -804,7 +785,7 @@ function dotTick(state: State, ctx: Ctx, e: Enemy, d: Pick<Dot, 'basis' | 'weapo
   const rotted = rotOn(state, e) > 0;
   const before = e.hp;
   // A tick of a status is no direct hit and has no place: no guard halves it (the manager's Part 1 point 1).
-  const sent: SentHit = { enemyId: e.id, amount, weapon: d.weapon, crit: false, kind: 'status' };
+  const sent: EnemyHit = { enemyId: e.id, amount, weapon: d.weapon, crit: false, kind: 'status' };
   const result = ctx.modules.enemies.damage(state, ctx, sent);
   credit(state, d.weapon, result.dealt);
   gate?.paid(d.weapon, result.dealt);

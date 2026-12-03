@@ -4,9 +4,9 @@
 // (weapon_rehit_gate_s). Every hit renews Rot; the evolved form's heavier Rot replaces the ordinary.
 // Attack speed shortens the circle; Area scales chain and ball.
 import { cos, sin } from '../../core/math';
-import { stepSeconds } from '../contract/index';
+import { CLOCKWISE, stepSeconds } from '../contract/index';
 import type { Json, JsonObject } from '../contract/index';
-import { addRot, CLOCKWISE, facingAngle, foes, has, hit, inCapsule, num, ownNumber, periodS, row, strikeProps, TURN } from './frame';
+import { addRot, facingAngle, foes, has, hit, inCapsule, num, ownNumber, periodS, row, strikeProps, TURN } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { radial, sized } from './shapes';
 

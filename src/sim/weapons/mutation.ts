@@ -13,9 +13,9 @@
 // second for each body; terrain clips nothing; Halo is paid after the weapons' own kill heals of the tick.
 import { fusions, weapons as weaponRows } from '../../data/index';
 import { stepSeconds } from '../contract/index';
-import type { Ctx, DataId, Enemy, Json, JsonObject, Slot, State } from '../contract/index';
+import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, State } from '../contract/index';
 import { DEG, addBleed, addBurn, addChill, addRot, addShock, aimable, byNearThenOld, credit, dist, facingAngle, foes, freeze, guardFacts, inCapsule, inCircle, inSector, isBig, nearestFirst, num, nums, ownList, ownNumber, push, rotOn, mutationId } from './frame';
-import type { Control, DotGate, Fire, HitOptions, Kill, SentHit } from './frame';
+import type { Control, DotGate, Fire, HitOptions, Kill } from './frame';
 
 /** The stage names of each line in stage order: the settings are mutation_<line>_<name> (BLD l.146 to l.163). */
 const LINES: Record<string, [string, string, string]> = {
@@ -143,7 +143,7 @@ function strike(m: M, line: string, own: JsonObject, e: Enemy, hp: number, guard
   if (smote) amount *= 1 + num('status_smite_bonus');
   amount = Math.min(amount * (1 + rotOn(m.state, e)), left(m, line, own));
   if (amount <= 0) return;
-  const sent: SentHit = { enemyId: e.id, amount, weapon: mutationId(line), crit: false, ...guardFacts(m.state, guard) };
+  const sent: EnemyHit = { enemyId: e.id, amount, weapon: mutationId(line), crit: false, ...guardFacts(m.state, guard) };
   if (smote) sent.smite = true;
   const result = m.ctx.modules.enemies.damage(m.state, m.ctx, sent);
   credit(m.state, mutationId(line), result.dealt);

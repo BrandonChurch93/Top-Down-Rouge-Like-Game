@@ -14,8 +14,9 @@
 // is computed from the settings, the data's views and the two unit steps of the screen below.
 import { describe, expect, it } from 'vitest';
 import { proseNumber, settingNumber } from '../../../src/data/index';
+import { CLOCKWISE, leftOf, rightOf } from '../../../src/sim/contract/index';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
-import { CLOCKWISE, DEG, facingAngle, LEFT, TURN } from '../../../src/sim/weapons/frame';
+import { DEG, facingAngle, LEFT, TURN } from '../../../src/sim/weapons/frame';
 import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { flailStep } from '../../../src/sim/weapons/spiked_flail';
@@ -55,9 +56,13 @@ describe('the ground the tests stand on', () => {
     expect(onRight(fx, away, QUARTER).pos.y).toBeGreaterThan(at.y);
   });
 
-  it('the weapons\' two signs are the ground\'s: CLOCKWISE is the growing angle, and the knight\'s left is a turn against the clock (l.120)', () => {
+  it('the contract\'s words are the screen\'s (src/sim/contract/ground.ts): CLOCKWISE is the growing angle, leftOf a quarter turn against the clock, rightOf one with it; the weapons\' LEFT is leftOf\'s sign (l.120)', () => {
     expect(CLOCKWISE).toBe(CLOCKWISE_SEEN);
     expect(LEFT).toBe(-CLOCKWISE_SEEN);
+    for (const facing of [angleOf(SCREEN_RIGHT), angleOf(SCREEN_DOWN)]) {
+      expect(leftOf(facing)).toBeCloseTo(facing - CLOCKWISE_SEEN * QUARTER);
+      expect(rightOf(facing)).toBeCloseTo(facing + CLOCKWISE_SEEN * QUARTER);
+    }
   });
 });
 

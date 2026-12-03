@@ -59,7 +59,7 @@ function tick(f: Fire): void {
     // is the side of the growing angle.
     // PICK (BALANCE-weapons.md l.124, "a full circle starting on the facing and turning clockwise"): the
     // circle's whole round is live for its window, as a side cut's whole arc is for its own, so no body is
-    // hit sooner or later by the turn's way; the turn is the picture's (CLOCKWISE of frame.ts).
+    // hit sooner or later by the turn's way; the turn is the picture's (the contract's CLOCKWISE).
     const grows = (i % 2 === 0 ? 1 : -1) * LEFT > 0;
     const lo = isCircle ? facing : grows ? facing - over : facing - arc + over;
     const hi = isCircle ? facing + TURN : grows ? facing + arc - over : facing + over;
