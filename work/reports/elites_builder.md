@@ -2,7 +2,7 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES rev 7 (Dec 3, 2026, 3:46 AM MT), branch agent/elites
+## ELITES rev 7 (Dec 3, 2026, 3:44 AM MT), branch agent/elites
 
 On top of rev 6 (below). Holds main fa0ae7a1 and agent/enemies 5e8c2e2, as rev 6. The two questions of rev
 6, each answered by the lead at 3:32 AM MT and by the enemies' owner at 3:36 AM MT ("your pick, in your
