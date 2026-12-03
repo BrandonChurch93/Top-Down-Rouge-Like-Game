@@ -12,6 +12,7 @@ import type { GraphicsContext, Texture } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { SimEvent, State } from '../../sim/contract/index';
 import { SceneModel } from './model';
+import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
 import { STAND_INS } from './standins';
 import { STAND_IN_FLAG_COLOUR } from './standin-style';
@@ -159,6 +160,14 @@ export class LevelView implements LevelScene {
 
   tick(state: State, events: readonly SimEvent[]): void {
     this.model.tick(state, events);
+  }
+
+  /**
+   * The signals for the sound since the last taking (prop-sounds.ts). Not yet a word of the contract
+   * (src/contracts/level-scene.ts is the lead's): asked of the lead, and until then a caller reads it by this name.
+   */
+  takeSignals(): PropSignal[] {
+    return this.model.takeSignals();
   }
 
   draw(state: State, alpha: number): void {
