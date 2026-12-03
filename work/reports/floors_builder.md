@@ -2,6 +2,56 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 6:58 AM MT, Dec 3: FLOOR 5 (the pillar of a Walled Courtyard: reference, sheet, three frames; their rows wait for the scene's class); holds main 5e88c7a7 (T28 b636686e and the planning record after it)
+
+Ordered by the lead at 6:31 AM MT: "a pillar's picture for land 1, reference first, as FLOOR 5", after the cure of the lead's trial t29 (PILLAR CURE a15d2de2 on `agent/world-floors-pillar`, the test file alone; the trial branch t29b holds it, MEASURED by `git merge-base --is-ancestor`). Tested tree 2fca29f69a63a1b880d56ff485e2ae06f6f99cde; the rev mailed adds this block alone.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What the rev holds
+
+- The reference (generated, `gpt_image_2_6_flare` named in the call; the file's block says `gpt-image-2.6-flare`): `references/working/Dusk Knight - Working - Pillar LA1 courtyard pillar - take 1 - 1774x887.png`, sha256 `62404767a4d1047899bf6cb1d4977e97fcef0df046765c98291072de0efdc5a8`, the tool's file as it came, with its prompt and its RECIPE beside it. Passed in: LA1, my solids' working reference, SC1. 1 take made, 1 kept.
+- The sheet (generated, the same model named in the call): `assets-src/floor-la1/original/solid_pillar_sheet_t1.png`, sha256 `931aea4d203e72f92643096fa7c78062fbfca9a90a713332a99d0a5c7805ef91`, bytes untouched. Passed in: the reference, LA1. 1 take made, 1 kept.
+- Three frames cut by `make.py` through `solids.py` (the round solids' own cut): `solid_pillar_a.png` 145 x 184, `solid_pillar_b.png` 143 x 189, `solid_pillar_c.png` 145 x 171, each in `part.json` with its `from`, scaled so that the stone's body is as wide as two of `prop_small_radius_L` (read by name; game-plan/BALANCE-feel.md l.305, l.316).
+- Where the rows stand: `src/world/floors/solids.json` holds them under `waiting` (`solids.py` l.55, `WAITING = ('pillar',)`); the painter reads `solids` alone, so it names no painter for `pillar` and the scene's stand-in row draws it, as the lead's cure asks. The test (`tests/world/floors/solids.test.ts` l.45, `OWED`) asks that a waiting row's class is owed, traces every made frame to the tool's file and holds its size.
+- The switch, one commit once main's `SOLID_CLASSES` holds `pillar`: `WAITING = ()` in `solids.py`, `OWED = []` in the test, `make.py`, the readings made anew. The painter (`solids.ts`, by class) needs no change.
+- For Q1: three new frames `solid_pillar_a` to `solid_pillar_c` in `assets-src/floor-la1/part.json`, each with its `from`; no new call of the seam; nothing of public/assets/ or packs.json committed.
+
+### MEASURED
+
+- The whole run on 2fca29f6, 6:47 to 6:56 AM MT: `npm test` exit 1: 397 files, 396 passed, 1 failed; 5,828 tests passed, 1 failed, 93 skipped, 22 todo; 574.68 s. The one red is `tests/world/sheets/held.test.ts` l.58, the known case of a painter's branch (the lead, 6:31 AM MT): 44 faults, every one that the pack of public/assets/la1 is behind `assets-src/floor-la1` or `assets-src/props-la1` (11 sources changed since the pack, 9 frames named and not in the pack, the three pillars among them, and the rest frames the pack holds that no manifest names now). `npm run build` exit 0: 703 files, 23,552,172 bytes. `npx tsc --noEmit` 0.
+- Marks (`/tmp/gate`, gate 16a06c64, `node tools/marks.mjs --rev 2fca29f6...`): PASS, 107 pictures read, 107 with a block, 0 with none.
+- The pack, tried to a thrown-away folder (`--out /tmp/floor4/packtry2`, nothing committed): 428 frames, 2 sheets; `--check`: 11 parts, 2 packs, 3 sheets, 498 frames: whole.
+- The switch, tried in a thrown-away worktree (`/tmp/pillar4b`: this branch with SCENE 21 510fd482 merged, `WAITING` and `OWED` emptied, `make.py`): `npx vitest run tests/world/floors tests/scenes/level` 26 files, 197 passed; tsc 0. The first try of it showed tsc 1 (an empty list of a JSON file has no row type); cured in 2fca29f6's parent by typing the waiting rows, and tried again green. In that worktree the game's own painter drew the pillar of the scene's demo state at the wide window (seen in `floor-still.mjs --demo`), but the demo stands it under the food barrel, a damage number and a health bar, so that still proves little and is not committed.
+- `python3 assets-src/floor-la1/make.py --check` 0.
+
+### PICKS (mine)
+
+1. Which thing: the keep's own square pillar of stone blocks, standing, three times (whole; ivy and a chipped capstone; the capstone gone). The plan says only "pillars" (game-plan/BALANCE-feel.md l.305, l.316); LA1 shows the same pillar broken at its left edge and its bottom middle. It is not the broken pillar of the small solids, so a courtyard's eight read as built, not strewn.
+2. How high: about one and a half times its plinth's width (the reference's is taller); a tall pillar hides what stands behind it. No plan or kit line gives a height.
+3. The frames are packed now and their rows wait (`WAITING`), so that Q1's pack holds them before the class lands and the switch is two words.
+
+### What a fresh eye would fault (kinds of kit/FAULTS.md; no number given)
+
+- Does not match the approved picture: the stone is paler and cleaner than LA1's weathered pillars; the dark outline and the dark leaves at the foot make each stand off the floor like a sticker.
+- One thing reads as another: the three are nearly alike; eight in a courtyard will show the same pillar.
+- The blocks are large for the pillar's size (two to a side).
+
+### NOT DONE
+
+- The painter does not lay the pillar until main holds the class (the switch above).
+- No still of the pillar from the game's painter: the proof lays the frames by script at their ground pivot, with no shadow. The sim's eight pillars are themselves owed (`src/sim/field/maps.ts` l.10), so no run stands one; the scene's demo stands its one under the food barrel (`src/scenes/level/dev/demo-state.ts` l.172, the scene's file).
+- A pillar against a crowd at game size is unseen for the same reason.
+- My slip: the merge commit 2fca29f6 of origin/main carries no trailer; it was pushed before I saw it and is not rewritten (never force).
+
+### Takes (made / in use)
+
+floor reference 2/1; base 10/1; decals 6/3; earth 7/1; drifts 2/0; props reference 1/1; crate 1/1; barrel 1/1; loot reference 1/1; loot sheet 1/1; gems 2/1; chest and pickup reference 1/1; chests' sheet 1/1; pickups' sheet 1/1; keg 2/1; open chest sheet 1/1; solids reference 1/1; small, medium, long sheets 1/1 each; break sheet 1/1; pillar reference 1/1; pillar sheet 1/1.
+
+### Proof
+
+`assets-src/floor-la1/proof/Dusk Knight - Courtyard pillar LA1 reference, sheet and frames at the wide window beside LA1 - 2404x1572.jpg` (`proof_pillar.py`).
+
 ## 6:14 AM MT, Dec 3: FLOOR 4 (floor pass 4: the slabs, the cast and the wear's cover toward LA1; the soft shadow; the outline in four windows); holds main b636686e (T28)
 
 Ordered by the lead at 5:07 AM MT, in this order: the slabs toward LA1's flat tan squares in loose grids; the base's cast toward LA1's by script; the wear's cover toward LA1's 0.34 at its cost; the shadow frame and the outline in the other three windows; one clean frame time after a LANDED. One take made and kept (decals take 6, called `gpt_image_2_6_flare`); no take of the base or of the wear. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
