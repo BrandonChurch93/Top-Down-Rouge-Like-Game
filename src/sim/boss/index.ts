@@ -596,17 +596,11 @@ function wayOut(state: State, ctx: Ctx, fight: BossFight, kit: Kit, rider: Vec, 
   const places: Vec[] = [rider, ...nearestOn(floor, rider), ...corners];
   for (const edge of edges) places.push(...nearestOnEdge(edge, rider), ...edgesCross(edge, floor));
   const boss = enemyById(state, fight.enemyId);
-  const body = ctx.data.number('rider_body_radius_L');
   // The props of the state's list and the boss's own body, a round solid of its own radius (its class is not read).
-  // PICK (the lead's ruling of Dec 3, 2026, 12:13 AM MT, on ENEMIES-bosses.md l.144, names the body as a block
-  // and not a knight who stands in it): the rider's shove off a boss is soft, so a knight held by the ring's wall
-  // can stand inside the boss's body; for him the body blocks by the part of it he is not in, a round solid
-  // that reaches his own edge and no farther. He may leave it any way but through its middle. The whole body
-  // made him a knight no attack is told at for as long as he stayed. To undo: boss.radius for bodyR.
-  const bodyR = boss && !boss.gone ? Math.min(boss.radius, dist(rider, boss.pos) - body) : 0;
-  const solids: readonly Solid[] = bodyR > 0
-    ? [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(boss!.pos.x, boss!.pos.y, bodyR) }]
+  const solids: readonly Solid[] = boss && !boss.gone
+    ? [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(boss.pos.x, boss.pos.y, boss.radius) }]
     : solidsOf(state);
+  const body = ctx.data.number('rider_body_radius_L');
   // What the solids add to the edge of the ground that counts: each solid grown by the disk's half, and
   // the lines of sight past it. The nearest place may stand on one, or where one meets any other edge.
   const added: Edge[] = [];

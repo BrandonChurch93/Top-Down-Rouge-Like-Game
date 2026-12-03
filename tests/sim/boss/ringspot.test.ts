@@ -357,21 +357,4 @@ describe("the boss's own body blocks the way out (ENEMIES-bosses.md l.144, l.145
     expect(own(f).phase).toBe('tell');
     expect(own(f).attack).toBe('hook');
   });
-
-  it('a knight the ring\'s wall holds inside the giant\'s body is told the Hook: the body blocks by the part of it he is not in (measured with the rider\'s soft shove, the Ogre at the wall, tick 1163)', () => {
-    for (const k of [0, 1, 2, 3, 4, 5, 6, 7]) {
-      const f = giantBeforeHook();
-      const ring = f.state.boss!.ring!;
-      const b = bossBody(f);
-      const body = f.data.number('rider_body_radius_L');
-      const a = (k * Math.PI) / 4;
-      // The giant's edge on the wall, the knight's edge on the wall beside its middle: he stands in its body.
-      const giant = at(ring, a, ring.r - b.radius);
-      const knight = at(ring, a, ring.r - body);
-      expect(away(giant, knight)).toBeLessThan(b.radius);
-      lock(f, giant, knight);
-      expect(own(f).phase).toBe('tell');
-      expect(own(f).attack).toBe('hook');
-    }
-  });
 });

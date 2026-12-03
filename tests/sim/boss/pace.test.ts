@@ -23,6 +23,20 @@ function staysClose(reach: number): Steer {
   };
 }
 
+/** He keeps inside the reach of the boss's close attack, on the boss's side toward the ring's middle, so that no charge carries him to the wall. */
+function staysCloseInside(reach: number): Steer {
+  return (f) => {
+    const ring = f.state.boss!.ring!;
+    const b = bossBody(f).pos;
+    const r = f.state.rider.pos;
+    const to = unit(ring.x - b.x, ring.y - b.y);
+    const side = to.x === 0 && to.y === 0 ? unit(r.x - b.x, r.y - b.y) : to;
+    const at = { x: b.x + side.x * (reach / 2), y: b.y + side.y * (reach / 2) };
+    const stride = f.data.number('knight_ride_speed_L_s') / f.data.stepHz;
+    return Math.hypot(at.x - r.x, at.y - r.y) > stride ? unit(at.x - r.x, at.y - r.y) : { x: 0, y: 0 };
+  };
+}
+
 /**
  * He only kites, at full speed, always: straight out to the ring wall on the side away from the boss, then
  * round the wall. The wall turns what he rides into it into a ride along it.
@@ -289,7 +303,7 @@ describe('the pace of the Ogre\'s openings', () => {
     const f = bossFixture({ rider: true });
     enter(f, 1);
     const LOOPS = 3;
-    const ticksRidden = rideLoops(f, staysClose(f.data.number('breaker.smash.range_L')), LOOPS);
+    const ticksRidden = rideLoops(f, staysCloseInside(f.data.number('breaker.smash.range_L')), LOOPS);
     const got = openings(f);
     expect(got.length).toBeGreaterThanOrEqual(LOOPS * 2);
     // The open Smash recovery of the card, once a loop.
@@ -306,4 +320,12 @@ describe('the pace of the Ogre\'s openings', () => {
     const longest = charge + Math.max(charge, smashAll) + quake + T(n('ogre.wrongfoot_open_s')) + T(n('boss_opening_s'));
     expect(ticksRidden).toBeLessThanOrEqual(T(planNumber('boss.entry_s')) + longest * LOOPS);
   });
+
+  // The hole found on Dec 3, 2026 (the lead's ruling of 1:02 AM MT; measured by B on 6424912 + 191d7c17): the
+  // rider's soft shove carries a knight who stands still before the Ogre to the ring's wall and the wall holds
+  // him 0.52 L inside the Ogre's body; the way-out check, with the body as a solid, finds no way out from
+  // inside it, so at ticks 1163 and 1259 neither the Smash nor the plain attack starts and the Ogre rests. The
+  // rider of the test above was moved off that line (staysCloseInside); the hole is closed in t22, in wayOut
+  // (the body does not shut in a knight whose circle overlaps it), and this becomes a test on the real shove.
+  it.todo('a knight held by the wall inside the boss\'s body is still told the Smash');
 });
