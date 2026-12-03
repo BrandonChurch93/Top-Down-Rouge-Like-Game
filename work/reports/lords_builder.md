@@ -3,6 +3,198 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## LAND RULE Shatter Shards 1 (LA5), branch agent/landrule-shards, Dec 3, 2026, 10:03 AM MT
+
+THE ORDER: the lead's mail of 9:26 AM MT (LA5 Shatter Shards and LA4 Sand Ridges are L1's, "a file of your own
+for each rule, landrule.ts and D's files changed by D alone, each rule its own rev with its M9 row played in
+the real module and its rule-offs red"); D's mail of 9:46 AM MT (branch from ENEMIES 12 a98e4608; the stubs
+src/sim/enemies/shards.ts and tests/sim/enemies/shards.m9.ts are mine from then on).
+
+THE BASE: D's ENEMIES 12 a98e4608 (origin/agent/enemies), not main: this branch holds D's frame under one
+commit of mine. It is NOT a branch of agent/lords and holds nothing of the lords since f641ae66 but this
+report file, which is laid here as it stands on agent/lords 77fbac7f with this section on top (so that the
+two merge with no conflict).
+
+FILES, three and this one; no file of D's is touched (MEASURED: `git diff --stat a98e4608` names these alone):
+- src/sim/enemies/shards.ts (over D's stub; the export `shards: LandRule` is kept, RULES of rules.ts reads it).
+- tests/sim/enemies/shatter-shards.test.ts (new, 34 tests).
+- tests/sim/enemies/shards.m9.ts (over D's stub: one row).
+
+THE RULE (game-plan/ENEMIES-behaviours.md l.570 to l.579; the table l.512; the caps l.524, l.530; l.519):
+- Carriers: Snow Stalker, Rime Javelineer, Shatter Wisp, as a regular or an elite, by landrule.ts `carries`.
+- `ended` (D's call, once for a completed attack): at the Stalker's stopped feet after its last completed
+  movement, at the Javelineer's shot's end (of a fan the centre ray), at the Wisp's live blast centre, the
+  cast: three rays from the point, the parent's bearing and the card's angle to either side (Tell, degree),
+  each a capsule of the disk's radius (Strike, L, halved) over the reach (Strike, to_L), in a tell of the
+  card's time (Tell, time_s) with a Bolt line mark; class Graze by the card's own line (reads.ts classOf).
+- Flight (`tick`, by the clock alone, nothing kept from tick to tick): from liveAt each ray is the stretch
+  its disk covers on that tick (the swept capsule, `prev` its tail), reach / ticks(over_s) a tick, its last
+  step ending at the ray's end; endAt = liveAt + the steps flown.
+- One Graze for the group: the three share Hazard.group (the first's id), `once` true.
+- One instance: laid through D's `layRule` with `LandRule.ShatterShardsCap` (the cap, the site, the land's
+  place, the way out asked once with the three on the ground, a rest for each ray's line).
+- Clipped individually: each ray is cut where its centre line first meets a wall or a barrier that stops
+  shots (contract firstHit over solidsOf); props cut nothing; its flight ends at the cut.
+- No shards: an off-screen point (frame's inView with the disk's radius), a bearing of no length, a Dead
+  Fuse, a shot whose shooter fell, a body gone in its strike (the last three are D's: no `ended` comes).
+- The rays stay whatever becomes of the source (own.stays): a Wisp is gone at its blast.
+
+PICKS, 5, all in src/sim/enemies/shards.ts, each with its plan line and its undo:
+1. l.519 "Never slide a locked mark", l.575 "within its warned line": the cut is read once, at the lock.
+2. l.575 names the clip and no test of it: the centre line is cut (as elites/play.ts openTo), not the disk's
+   width, so a ray beside a wall is not cut by its own width.
+3. l.572 "If all indicated ray paths do not fit safely, use the plain endpoint effect": a ray cut to no
+   length is not laid and the others are; none left, or the frame refuses the cast as one: no shards.
+4. l.577 "survive its death once released", l.517: the rays stay from their first tick for all three
+   carriers alike (a Wisp is dead from its blast, so its tell has no source in any case).
+5. l.572 "final Cut-in stop", "cancelled moves ... make no shards": a rush that a solid or a root stopped
+   short (RuleEnd.blocked) came to its stop and was not cancelled: it casts from the stopped feet.
+
+THE M9 ROW (tests/sim/enemies/shards.m9.ts): 'Shatter Shards, LA5 Flanker, Skirmisher and Sapper', regular,
+own LA5 Snow Stalker, rides 'Cut-in': played by m9.test.ts in the real module. MEASURED: m9.test.ts 34 passed;
+its line reads "with a ground mark 25 (the list's 25 ...), without 8 (the list's 8); 33 cards played (9 of
+them the module's own, in the real module), 0 not built".
+
+THE TESTS (tests/sim/enemies/shatter-shards.test.ts, 34): the carriers and the data (the card's class, its
+mark, the measures by name, non-carriers); the cast for each carrier and form from its tell through its
+flight to its end; the bearing made a unit; no minus zero in a ray over eight bearings and a point of minus
+zero; the rays outlive a source killed or removed in the tell or the flight; with the rider's own module
+(src/sim/rider) one Graze for the cast, the hit only when the disk arrives, the wedge between two lines
+untouched; a wall cuts the centre ray alone, a prop cuts nothing, a point inside a wall makes none; the cap
+(one, then the setting from the later level), the cap's own setting asked, the off-screen point, the site
+and its rest, the place held to the end, the way out asked once (refused: none, told cancelled; given: told
+begun); and IN THE MODULE (makeBed, the bodies' own cards run by D's code): a Snow Stalker's Cut-in (none in
+its tell or strike, three at its stop from the stopped feet on the locked bearing), an elite's pair (one
+cast, after the second movement), a rooted rush (PICK 5), a Stalker gone in its strike (none), a regular and
+an elite Rime Javelineer (one cast at the shot's end, the fan's centre alone), a Javelineer fallen with its
+shot in flight (none), a Shatter Wisp's Lit Fuse (one cast at the blast, standing with the Wisp gone), a Dead
+Fuse (none), the same attacks of LA1's Flanker, Skirmisher and Sapper (none).
+
+RULE-OFFS AND FAULTS BY HAND, 22, each put on shards.ts alone, shatter-shards.test.ts and m9.test.ts run, the
+file put back (MEASURED, failed tests of 68; "m9" where m9.test.ts went red too):
+- rule off, no cast at an end: 28, m9. Rule off, no flight: 7. No tell (live at the cast): 13, m9.
+- no group (a Graze a shard): 7. A hit a tick (once false): 6. No class (raw 0): 6. No ground mark: 6.
+- one ray: 25. The angle doubled: 7. The disk of the whole width: 2. The disks do not fly: 7.
+- no view test: 1. No wall cut: 2. The cut read with the disk's width: 1. Zero-length rays laid: 1.
+  A cut ray flies its whole time: 1. No longest-first sort (the place let go early): 1.
+- every body carries: 2. The other rule's cap setting: 1. The rays go with their source: 2.
+- minus zero kept: 1. A blocked rush casts none (PICK 5 undone): 1.
+Two faults stayed green at first and the tests were made to see them: minus zero (no bearing made one; the
+test now hands a point of minus zero) and the blocked rush (the test waited long enough to see the NEXT
+Cut-in's cast; it now waits this Cut-in's strike and recovery alone).
+
+MEASURED on this rev's tree (/tmp scratch worktree of my clone, node_modules of the clone):
+- `npx tsc --noEmit -p .`: exit 0, 0 lines.
+- `npx vitest run tests/sim/enemies tests/engine-math.test.ts tests/no-clock.test.ts`: 67 files passed,
+  937 tests passed, 0 failed.
+- `npm run build`: exit 0.
+- whole `npm test` (niced): started 9:56 AM MT and not ended at this commit (75 of 578 files
+  read at 10:03 AM MT, none failed); its count is in a line added below when it ends, else UNKNOWN.
+
+NOT DONE:
+- The dust of the recovery (l.577, 0.30 s harmless) and the sound (l.573): no rule; the picture's and the
+  sound's. No event is emitted (the enemies' frame holds none for a rule's cue; STATED of reading landrule.ts,
+  frame.ts, skirmisher.ts).
+- A ridge of LA4 as a stop of a shard ("plus LA4 Sand Ridges for floor-level shots", ENEMIES-elites.md l.20):
+  read through `stopsShots` of a barrier, which Sand Ridges will raise; no ridge stands in LA5.
+- Level 5's ride with shards on: UNKNOWN (no ride of mine was run on this base).
+- Sand Ridges: its own rev, next. Its tell lies with effect 'none' until Hazard.effect 'solid' is on main (A's
+  mail of 9:53 AM MT: my pick stands, a widening of an optional field; B's mail of 9:53: the read is one rev
+  of B's after it); my mail to A and B of 9:52 AM MT.
+
+## Rev 17, LORD ON T30, Dec 3, 2026, 9:20 AM MT
+
+THE REV: this file's own commit. Since Rev 16 (f645beea):
+
+1. beb4c637, the merge of origin/main d2f4fe5b (T30 LANDED, the lead's mail of 9:13 AM MT). No conflict.
+   With it agent/lords holds: the reset (614ad8d1, merged by the lead in t30: `resets: fight.reset !==
+   null`; the branch agent/lords-reset has done its work and is not used again), the registry's line
+   (src/sim/index.ts hands `lords` as the boss module, the lead's c62d4245), DV20, the lords of lands 5 to 8
+   as of LORD 5-8 6. Main does not hold LORD PREVIEW f645beea yet (t31, also inside LORD 5-8 8).
+
+2. tests/sim/boss/lords/registry.test.ts, new, 9 tests: `buildModules().boss` is `lords`; level 10 of each
+   of the eight lands, played through `buildModules()` itself with the fights before the lord's marked done
+   and the clock one tick before his, a rider kept alive: the ring locks and the fight that stands is a
+   lord's. Why: the rides of this folder pass `boss: lords` by hand, so none of them saw that the registry
+   handed a lord's fight to nobody (the riders' 96 throws of 7:37 AM MT). FAULT BY HAND (src/sim/index.ts set
+   back to `boss` of ./boss/index in the working tree, put back by git, never committed): 9 of 9 red.
+
+MEASURED ON THIS REV'S TREE (9:14 to 9:20 AM MT, my own machine, niced): tsc --noEmit 0. vitest
+tests/sim/boss, tests/data/modules.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts: 121 files
+passed, 0 failed; 2,081 passed, 10 skipped, 11 todo. The sound rows of the eight lords on main's data: "0
+not said; 0 lines no event can say; 0 waiting" for each of the eight (Vane 27 lines asked, the Warden 27,
+the Baron 28, the Pharaoh 31, the Sovereign 31, the Monarch 31, the Queen 33, the Archon 33). vitest
+tests/sim/integration, tests/sim/contract, tests/sound: 27 files passed, 0 failed; 389 passed, 29 skipped.
+npm run build: exit 0. The whole npm test: NOT run on this tree.
+
+PICKS: 0.
+
+NOT DONE: the 55 cards' reads beside the plan by a second reader.
+
+## Rev 16, LORD PREVIEW, the registry's trial and the reset's branch, Dec 3, 2026, 8:10 AM MT
+
+THE REV: this file's own commit, on 95e9b783 (LORD MARCH). Three things, the first alone is code of the rev.
+
+1. THE PREVIEW'S BEAT AND ITS WAY OUT (asked by the second lords' agent, mail of 7:45 AM MT, with a patch of
+   77 lines over three files of mine; taken as sent, read line by line, the head of beats.ts and a test file
+   added by me). The contract's words: types.ts HazardMark.preview "shown as an outline only and cannot hurt
+   yet ... its owner clears the key when the fill starts"; events.ts "'tell' when its tell starts (for a lane
+   shown as a preview first: when its fill starts); 'preview' when such an outline is first shown". The
+   plan's: ENEMIES-lords.md l.719, R6's later pair is shown from the first moment "so it does not close floor
+   on the first beat".
+   - beats.ts: `StoodMark.preview`; a mark first seen in its tell with `mark.preview === true` says
+     'preview' in the tell's place; a mark that stood as a preview and stands in its tell with the key
+     cleared says 'tell'; a preview cleared on the very tick it goes live says its strike and no tell.
+     The frame only looks: the card sets and clears the key.
+   - frame.ts `answerable`: a laid mark that is a preview yet is left out of the shapes the way-out check
+     counts, until its key is cleared.
+   - No card on this branch sets `mark.preview` (MEASURED: rg "preview" over src/sim/boss/lords finds
+     beats.ts, frame.ts and archon.ts; archon.ts holds the word as the kind of a prop, R6's later pair as it
+     stands today, and sets no key of a hazard's mark), so no beat and no check of a lord on main moves.
+   - tests: beats.test.ts (L2's two lines: what the state shows holds the preview and the tell at its fill);
+     preview.test.ts, new, 6 tests: the four orders of a preview's beats (shown, held, filled, struck, ended;
+     the key false as the key gone; cleared on the live tick; ended as an outline), a plain mark unchanged,
+     `answerable` with a preview over all the reachable ground (true) and with its key cleared (false), a
+     preview beside a filled mark.
+   - FAULTS BY HAND, 3, all red in preview.test.ts: the way-out counts a preview (2 red); a preview says
+     'tell' when first shown (3 red); no tell at the fill (2 red). A fourth, the fill's 'tell' not bound to
+     the tell phase, changes nothing a card can reach (the strike's line catches the live tick first): green,
+     named here so that nobody reads it as proof.
+   - PICKS: 0. L2 lands R6 on it in its own folder; it merges this rev.
+
+2. THE REGISTRY (the lead's question of 7:37 AM MT and order of 7:41 AM MT; no file of mine). MEASURED:
+   - On 95e9b783 (holds main 7fcf9876), a level 10 of each land through `buildModules()`, the clock one tick
+     before the lord's fight, the bed's AwayRider kept alive: LA1.10 to LA8.10, 8 of 8 throw at the first step
+     ("is no fight the boss module holds", src/sim/boss/index.ts `warning`). The module `lords` was imported
+     by no file outside this folder and its tests (rg; git grep on origin/main, agent/boss, agent/boss-2,
+     agent/lords-2).
+   - On a scratch of 95e9b783 with the lead's lead/lords-registry c62d4245 merged (src/sim/index.ts alone):
+     tsc 0; vitest tests/sim, tests/capture, tests/bots, tests/sound, tests/app, tests/scenes, tests/ui,
+     tests/engine-math.test.ts, tests/no-clock.test.ts: 440 files passed, 0 failed; 6,984 passed, 41 skipped,
+     21 todo. LA1.10 to LA8.10: 8 of 8 enter the lord's fight, the ring locks, no throw (on c62d4245 itself,
+     8:00 AM MT, and before on the two-line form of it).
+   - Seed 20261202, LA1.1, cap row computer, the bed's AwayRider('far'), the registry's modules against the
+     same with `boss` of ./boss/index: both ca130a47e6b9fb49, 20,903 steps, death at tick 20883. The lead's
+     own runner (b64e067340dbfbc6, 15,605 steps) is UNKNOWN to me and was not reproduced.
+   - `npm run replay`: exit 1 with and without c62d4245, the same lines: the three committed replays are
+     refused (made on data set c6ca5081..., the tree's is 941f3be4...). Not the swap's; the riders' to record.
+
+3. THE RESET (DV19/DV20: `LordFight.reset`). It compiles only over a tree that holds DV20, and I merge no
+   data branch into agent/lords, so it is its own branch: agent/lords-reset 614ad8d1 = 95e9b783 plus one
+   commit (numbers.ts: `resets: fight.reset !== null`, the pattern RESETS gone; numbers.test.ts: every lord's
+   Fight order against the view). Mailed as LORD RESET at 7:59 AM MT, to be merged after 08bb3421.
+   MEASURED on 95e9b783 + 08bb3421 + the two files: tsc 0; tests/sim/boss/lords, engine-math, no-clock: 44
+   files passed, 658 passed; the sound rows: Vane 27 lines asked, 0 not said; the Warden 27/0; the Baron
+   28/0; the Pharaoh 31/0; "lines no event can say" 0 for each (2 each before: the gates are asked as `|2`,
+   `|3` now). When DV20 is on main, agent/lords merges main and takes that one commit.
+
+MEASURED ON THIS REV'S TREE (8:00 to 8:06 AM MT, my own machine): tsc --noEmit 0. vitest tests/sim/boss,
+tests/data/modules.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts: 108 files passed, 0 failed;
+1,823 passed, 10 skipped, 18 todo. vitest tests/sim/integration, tests/sim/contract, tests/sound: 27 files
+passed, 0 failed; 382 passed, 29 skipped. npm run build: exit 0. The whole npm test: NOT run on this tree.
+
+NOT DONE: the 55 cards' reads beside the plan by a second reader; the whole `npm test` on this tree.
+
 ## Rev 15, LORD MARCH and the 3B line, Dec 3, 2026, 7:40 AM MT
 
 THE REV: the head mailed as LORD MARCH (this file's own commit is that head). Since Rev 14 (6d4e9770):
