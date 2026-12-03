@@ -69,6 +69,22 @@ export function committedKit(): Kit {
 /** The part of a composed item, where compose.ts tells it (an item of a layout's `part`). */
 const pieceOf = (item: Item): Piece | undefined => (item as { piece?: Piece }).piece;
 
+/**
+ * The holder of an item that carries a `clip` (src/ui/compose.ts: a word or a mark kept in a window that cuts,
+ * a list or a pane, and reaching past it: lore grown past a pane's foot, a chip's word past its row). The item
+ * is drawn whole and the holder shows no more of it than the part the composer names, in window pixels.
+ */
+export class Cut extends Container {
+  readonly window: Graphics;
+  constructor(readonly clip: Rect, drawn: readonly Container[]) {
+    super();
+    this.window = new Graphics().rect(clip.x, clip.y, clip.width, clip.height).fill();
+    for (const one of drawn) this.addChild(one);
+    this.addChild(this.window);
+    this.mask = this.window;
+  }
+}
+
 export class ScreenPainter {
   readonly root = new Container();
   private key = '';
@@ -90,12 +106,17 @@ export class ScreenPainter {
     const key = composed === null ? '' : JSON.stringify([composed.items, focus, focus === null ? 0 : over.length, this.kit.stamp()]);
     if (key === this.key) return;
     this.key = key;
-    for (const child of this.root.removeChildren()) {
+    const put = (child: Container): void => {
       if (child instanceof Text) {
         const list = this.pool.get(child.label) ?? [];
         list.push(child);
         this.pool.set(child.label, list);
       } else child.destroy();
+    };
+    for (const child of this.root.removeChildren()) {
+      // A cut word goes back to the pool as any other; its holder and the holder's window are let go.
+      if (child instanceof Cut) { child.mask = null; for (const inner of child.removeChildren()) put(inner); }
+      put(child);
     }
     this.used.clear();
     if (composed === null) { this.drain(); return; }
@@ -109,19 +130,25 @@ export class ScreenPainter {
     this.drain();
   }
 
-  /** The items in their order: the shapes that follow one another share one Graphics; a word or a painted part stands between. */
+  /**
+   * The items in their order: the shapes that follow one another share one Graphics; a word or a painted part
+   * stands between, and so does an item that carries a `clip`, alone in its holder (`Cut`).
+   */
   private lay(items: readonly Item[]): void {
     let g: Graphics | null = null;
+    const add = (item: Item, drawn: readonly Container[]): void => {
+      g = null;
+      if (item.clip !== undefined) this.root.addChild(new Cut(item.clip, drawn));
+      else for (const one of drawn) this.root.addChild(one);
+    };
     for (const item of items) {
-      if (item.kind === 'text') {
-        g = null;
-        this.root.addChild(this.word(item));
-        continue;
-      }
+      if (item.kind === 'text') { add(item, [this.word(item)]); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
-      if (painted !== null) {
-        g = null;
-        for (const one of painted) this.root.addChild(one);
+      if (painted !== null) { add(item, painted); continue; }
+      if (item.clip !== undefined) {
+        const own = new Graphics();
+        shape(own, item);
+        add(item, [own]);
         continue;
       }
       if (g === null) { g = new Graphics(); this.root.addChild(g); }
@@ -230,7 +257,8 @@ export class ScreenPainter {
     }
   }
 
-  private word(item: Item & { kind: 'text' }): Text {
+  /** A word of the screen, from the pool where one like it lies there. Open to a test, which has no canvas to measure a word on. */
+  protected word(item: Item & { kind: 'text' }): Text {
     const wrap = item.lines > 1;
     const face = this.kit.face();
     const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);

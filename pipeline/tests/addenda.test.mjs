@@ -1,0 +1,65 @@
+// The settings of the kit's addenda (pipeline/lib/addenda.mjs): each against the addendum's own line, read here
+// again, and the reader stopping by name. No value of the game is typed here.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import path from 'node:path';
+import { ROOT, loadData } from './helpers.mjs';
+import { readAddendaSettings, AddendumSettingError } from '../lib/addenda.mjs';
+
+const settings = loadData('settings.json'), prov = loadData('provenance/settings.json'), manifest = loadData('MANIFEST.json');
+const names = Object.keys(settings).filter((n) => prov[n].source === 'addendum');
+const wherePath = prov[names[0]]?.where.file, whereText = fs.readFileSync(path.join(ROOT, wherePath), 'utf8');
+const rows = whereText.split('\n').filter(Boolean).slice(1).map((l) => l.split('\t'));
+const read = (p) => (fs.existsSync(path.join(ROOT, p)) ? fs.readFileSync(path.join(ROOT, p), 'utf8') : null);
+const dir = path.dirname(prov[names[0]].file);
+const plans = Object.fromEntries(Object.entries(settings).filter(([n]) => prov[n].source !== 'addendum'));
+
+test('addenda: every line of a list under the heading of a row is a setting of the data, with the addendum\'s file and line', () => {
+  assert.ok(names.length > 0);
+  let lines = 0;
+  for (const [file, heading] of rows) {
+    const text = read(`${dir}/${file}`).split('\n');
+    const start = text.findIndex((l) => l.trim() === heading);
+    assert.ok(start >= 0, `${file}: ${heading}`);
+    for (let i = start + 1; i < text.length && !/^#{1,6} /.test(text[i]); i++) {
+      const m = /^- `([^`]+)` = (\S+)(?: (\S+))?$/.exec(text[i]);
+      if (!m) { assert.ok(!text[i].startsWith('- `'), text[i]); continue; }
+      lines++;
+      const [, name, number, unit] = m;
+      assert.equal(settings[name].kind, 'number', name);
+      assert.equal(settings[name].value, Number(number), name);
+      assert.equal(settings[name].raw, unit ? `${number} ${unit}` : number, name);
+      assert.equal(settings[name].unitInValue, unit, name);
+      assert.deepEqual({ file: prov[name].file, line: prov[name].line, source: prov[name].source, heading: prov[name].heading }, { file: `${dir}/${file}`, line: i + 1, source: 'addendum', heading }, name);
+      assert.ok(Object.hasOwn(manifest.sources, prov[name].file), `${prov[name].file} is a source of the manifest`);
+    }
+  }
+  assert.equal(lines, names.length);
+  assert.equal(manifest.counts.settingsFromAddenda, names.length);
+  assert.deepEqual(manifest.counts.addendaRead, rows.map((r) => `${dir}/${r[0]}`));
+});
+
+test('addenda: the reader makes the data\'s settings again from the files and takes no name of the plan', () => {
+  const made = readAddendaSettings(read, dir, plans, { path: wherePath, text: whereText });
+  assert.deepEqual(Object.keys(made.values).sort(), [...names].sort());
+  for (const n of names) assert.deepEqual(made.values[n], settings[n], n);
+  assert.throws(() => readAddendaSettings(read, dir, { ...plans, [names[0]]: settings[names[0]] }, { path: wherePath, text: whereText }), (e) => e instanceof AddendumSettingError && /is a setting of the plan already/.test(e.message));
+});
+
+test('addenda: the reader stops by name when a file, a heading or a line no longer reads so', () => {
+  const stops = (readFile, text, re) => assert.throws(() => readAddendaSettings(readFile, dir, plans, { path: wherePath, text }), (e) => e instanceof AddendumSettingError && re.test(e.message), String(re));
+  const [file, heading] = rows[0], whole = read(`${dir}/${file}`), first = prov[names[0]].line;
+  const changed = (fn) => (p) => (p === `${dir}/${file}` ? fn(whole) : read(p));
+  const line = (fn) => changed((t) => t.split('\n').map((l, i) => (i + 1 === first ? fn(l) : l)).join('\n'));
+  stops(() => null, whereText, /is not in this clone/);
+  stops(changed((t) => t.replace(heading, heading + ' of old')), whereText, /stands 0 times/);
+  stops(changed((t) => t + '\n' + heading + '\n'), whereText, /stands 2 times/);
+  stops(line((l) => l.replace(' = ', ' is ')), whereText, /does not read as `name` = value/);
+  stops(line((l) => l.replace(/ = .*/, ' = as the painter measures')), whereText, /does not read as a value/);
+  stops(changed((t) => t.split('\n').filter((l) => !l.startsWith('- `')).join('\n')), whereText, /lays a setting/);
+  stops(changed((t) => { const ls = t.split('\n'); ls.splice(first, 0, ls[first - 1]); return ls.join('\n'); }), whereText, /already/);
+  stops(read, whereText.replace(heading, heading.replace(/^#+ /, '')), /is no heading/);
+  stops(read, whereText + rows[0].join('\t') + '\n', /has a row already/);
+  stops(read, whereText.replace(/^[^\n]*/, 'file\theading'), /the header must be/);
+});

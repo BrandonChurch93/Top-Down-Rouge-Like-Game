@@ -186,7 +186,31 @@ export async function endScreen(rules, io, state) {
   throw new Error(`the screen "${id}" at the ride's end has no title in ${SCREEN_LISTS.join(' or ')}`);
 }
 
-/** What one state holds for the rules: the enemies in the view (as bots/play.ts counts them), what stops the world, the boss and its marks. */
+/**
+ * The first moment the plan's lists give a screen (`moments[0].id` of the screen's row in
+ * src/data/ui/screens_run.json or screens_menus.json): the moment a judged view of the screen alone shows.
+ * @param {{ read: (file: string) => string }} io
+ * @param {string} id the screen's id in the lists
+ */
+export function firstMomentOf(io, id) {
+  for (const file of SCREEN_LISTS) {
+    const screen = (JSON.parse(io.read(file)).screens ?? []).find((s) => s.id === id);
+    if (!screen) continue;
+    const first = screen.moments?.[0]?.id;
+    if (typeof first !== 'string') throw new Error(`the screen "${id}" has no moment in ${file}`);
+    return first;
+  }
+  throw new Error(`there is no screen "${id}" in ${SCREEN_LISTS.join(' or ')}`);
+}
+
+/** The places the knight's pace is kept to: a share of the mount's speed, so that a last bit lost in a sum is no slower ride. A measure of this tool. */
+const PACE_PLACES = 6;
+
+/**
+ * What one state holds for the rules: the enemies in the view (as bots/play.ts counts them), what stops the
+ * world, the boss and its marks, the knight's speed as a share of his mount's (build.derived.mountSpeed), and
+ * the weapons he holds, each as `item:rank:form`, joined by commas.
+ */
 export function factsOf(state, step) {
   const { view } = state;
   const halfW = view.w / 2;
@@ -197,9 +221,12 @@ export function factsOf(state, step) {
   for (const h of state.hazards) if (h.owner === 'boss' && h.phase === 'tell') bossMarks += 1;
   const overlay = state.run.overlay;
   const boss = state.boss;
+  const mountSpeed = state.build.derived.mountSpeed;
   return {
     step, inView, overlay: overlay === null ? null : overlay.kind, stage: overlay !== null && typeof overlay.stage === 'string' ? overlay.stage : null,
     paused: state.run.pause !== null, boss: boss === null ? null : { fight: boss.fight, last: boss.last, stage: boss.stage }, bossMarks, ended: state.run.end !== null,
+    pace: mountSpeed > 0 ? Number((Math.hypot(state.rider.vel.x, state.rider.vel.y) / mountSpeed).toFixed(PACE_PLACES)) : 0,
+    held: state.build.weapons.map((w) => `${w.item}:${w.rank}:${w.form}`).join(','),
   };
 }
 
