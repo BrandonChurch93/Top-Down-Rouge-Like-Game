@@ -8,6 +8,7 @@
 // set. This page plays the file's inputs on the rules of this tree all the same and says, in `load`, whether
 // the two data sets are one; where they are not, the ride shown is these inputs on today's rules, not the
 // recorded ride. No part of the built site.
+(globalThis as { RIDER_FLASH_LINE?: string }).RIDER_FLASH_LINE = new URLSearchParams(window.location.search).get('line') ?? 'pale';
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { buildData, buildModules, createSim, viewOf } from '../../../sim/index';

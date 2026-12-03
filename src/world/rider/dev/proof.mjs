@@ -49,7 +49,7 @@ const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
 const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
-const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : ''].filter(Boolean).join('&');
+const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : ''].filter(Boolean).join('&');
 const LEVEL = `/src/world/rider/dev/level.html${asked ? `?${asked}` : ''}`;
 
 const server = await createServer({

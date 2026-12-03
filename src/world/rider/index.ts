@@ -10,7 +10,7 @@
 // It keeps no memory and reads no clock but `sink.now`: the same run gives the same pictures, live or replayed.
 // Where the layers join is rig.json, made from the pictures by assets-src/rider/build-rig.py.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { settingNumber } from '../../data/index';
+import { proseNumber, settingNumber } from '../../data/index';
 import { stepHz } from '../../sim/contract/ticks';
 import * as world from '../index';
 import { lineColour, lineNumber, regularClipTable } from '../bodies/plan';
@@ -41,8 +41,6 @@ const TURN = Math.PI * 2;
 const MID_TICK = 0.5;
 /** How many times a layer's shape is laid round its place for a line of the hurt's outline: a count of lays, not a number of the game. */
 const RING_LAYS = 12;
-/** The middle between two widths, as a share. */
-const HALF = 0.5;
 
 /** What the rider's painter reads of the plan, each by its name. */
 export interface RiderPlan {
@@ -55,6 +53,8 @@ export interface RiderPlan {
   flipTicks: number;
   recoilTicks: number;
   recoilL: number;
+  /** `reduce_motion_rider_hit_jolt_L`: the throw of a hit while Reduce Motion is on (GAME-PLAN-settings.md l.97). */
+  steadyJoltL: number;
   shadowWL: number;
   shadowRgb: number;
   shadowAlpha: number;
@@ -77,6 +77,8 @@ export interface HurtPlan {
   dark: number;
   /** `safety_after_hit_s` in ticks: the outline's length where the item carries no `endAt` (the stopgap). */
   safetyTicks: number;
+  /** `reduce_motion_rider_hit_tint_s` in ticks: how long the steady tint of Reduce Motion stands in the recoil's place. */
+  tintTicks: number;
 }
 
 let plan: RiderPlan | null = null;
@@ -94,6 +96,7 @@ export function riderPlan(): RiderPlan {
     flipTicks: settingNumber('facing_flip_s') * hz,
     recoilTicks: settingNumber('rider_hit_recoil_s') * hz,
     recoilL: settingNumber('rider_hit_recoil_L'),
+    steadyJoltL: proseNumber('reduce_motion_rider_hit_jolt_L'),
     shadowWL: lineNumber('contact_shadow_w_L'),
     shadowRgb: lineColour('contact_shadow_rgb'),
     shadowAlpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT,
@@ -116,6 +119,7 @@ export function riderPlan(): RiderPlan {
       pale: lineColour('edge_ivory_rgb'),
       dark: lineColour('edge_dark_rgb'),
       safetyTicks: settingNumber('safety_after_hit_s') * hz,
+      tintTicks: proseNumber('reduce_motion_rider_hit_tint_s') * hz,
     },
   };
   return plan;
@@ -154,6 +158,13 @@ export interface RiderMoment {
    * item's `flags`.
    */
   steady: boolean;
+  /**
+   * True while the hit's steady tint stands (GAME-PLAN-settings.md l.97, `a steady 0.15 s outline tint`; the
+   * scene's builder times it by `reduce_motion_rider_hit_tint_s` and says it by a bit of the item's `flags`,
+   * asked of it Dec 3, 2026, 12:14 PM MT). Absent on a tree whose `FLAG` names no such bit: the painter then
+   * times it itself while `steady` (HurtPlan.tintTicks, the stopgap).
+   */
+  tint: boolean | undefined;
 }
 export function momentOf(item: WorldItem): RiderMoment {
   // PICK, a stopgap (the lead's word of 9:41 AM MT, Dec 3, 2026; kit/REQUESTS.md R63): on a tree whose scene
@@ -162,10 +173,16 @@ export function momentOf(item: WorldItem): RiderMoment {
   // thrown under every setting. The bit is read by its name and never typed here, so both end by themselves
   // when the scene's rev and the sheets' word are on one tree. To undo then: the cast below, for `world.FLAG`'s own name.
   const bit = (world.FLAG as { reduceMotion?: number }).reduceMotion;
+  // PICK, a stopgap of the same kind (the lead's word of 12:10 PM MT, Dec 3, 2026: the scene carries the steady
+  // state of the hit's tint and reads `reduce_motion_rider_hit_tint_s`; the painter draws it): until `FLAG`
+  // names that bit the painter times the tint itself under Reduce Motion. To undo then: this cast for the
+  // bit's own name, and `tintTicks` out of HurtPlan.
+  const tintBit = (world.FLAG as { hitTint?: number }).hitTint;
   return {
     speed: item.speed, hitAt: item.hitAt, since: item.since, before: item.sinceBefore,
     from: item.turnFrom, end: item.endAt,
     steady: bit !== undefined && (item.flags & bit) !== 0,
+    tint: tintBit === undefined ? undefined : (item.flags & tintBit) !== 0,
   };
 }
 
@@ -197,6 +214,12 @@ export interface RiderPose {
   hurt: number;
 }
 
+/** True while the hit's steady tint stands: the scene's word where the item can carry it, else the stopgap's count under Reduce Motion. */
+export function tinted(m: RiderMoment, now: number, h: HurtPlan): boolean {
+  if (m.tint !== undefined) return m.tint;
+  return m.steady && m.hitAt !== undefined && now >= m.hitAt && now < m.hitAt + h.tintTicks;
+}
+
 /**
  * The hurt's outline at a moment (kit/addenda/012-sizes-and-lengths.md, rule 7): laid from the tick of the hit
  * to the end of the safety that hit began, never thinner than `edge_dark_L`. PICK (game-plan/GAME-PLAN-systems.md
@@ -204,17 +227,20 @@ export interface RiderPose {
  * widest on the tick of the hit and draws in to its least width as the safety runs out, fast at first and
  * slowly at the last, so its width tells how much of the safety is left; on the tick the safety ends it is
  * gone. It changes its width only and never its brightness, so it is no flash (GAME-PLAN-systems.md l.608).
- * `steady` (Reduce Motion): one width from its first tick to its last (GAME-PLAN-settings.md l.96).
- * PICK (the rule says `one strength` and not which): the middle between the least and the widest.
- * PICK (GAME-PLAN-settings.md l.97, `a steady 0.15 s outline tint` in the recoil's place; the lead's word of
- * 10:26 AM MT, Dec 3, 2026): this one steady outline for the whole safety is that tint; no second, shorter one
- * is drawn. Whether a second is meant is the manager's to say.
+ * PICK (rule 7: with Reduce Motion on it `holds one strength from its start to its end ... and line 97 stands
+ * as written`; GAME-PLAN-settings.md l.97, `rider hit recoil becomes a steady 0.15 s outline tint`; the lead's
+ * word of 12:10 PM MT, Dec 3, 2026: build the two steps, marked PICK, named to the manager): two steady steps
+ * and a cut between them, no pulse. `steady` (Reduce Motion): the outline at its least width, `edge_dark_L`,
+ * from the hit to the safety's end, one strength. While the hit's tint stands (`tinted`): the widest width,
+ * the one full motion has on the tick of the hit, steady, in the recoil's place. So the line ends at its
+ * thinnest, as full motion's does. To undo: the two lines below that return `peakL` and `leastL`.
  */
 export function hurtWidth(m: RiderMoment, now: number, h: HurtPlan): number {
   if (m.hitAt === undefined) return 0;
   const end = m.end !== undefined ? m.end : m.hitAt + h.safetyTicks;
   if (!(now >= m.hitAt && now < end)) return 0;
-  if (m.steady) return (h.leastL + h.peakL) * HALF;
+  if (tinted(m, now, h)) return h.peakL;
+  if (m.steady) return h.leastL;
   const left = (end - now) / (end - m.hitAt);
   return h.leastL + (h.peakL - h.leastL) * left * left;
 }
@@ -275,7 +301,14 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
   }
   // the hit: thrown `rider_hit_recoil_L` away from who dealt it, back in place over `rider_hit_recoil_s`
   let dx = 0, dy = 0;
-  if (m.hitAt !== undefined && p.recoilTicks > 0 && !m.steady) {
+  if (m.steady) {
+    // with Reduce Motion on the throw is the plan's own for it, `reduce_motion_rider_hit_jolt_L`, held steady
+    // for as long as the tint stands in the recoil's place (GAME-PLAN-settings.md l.97)
+    if (tinted(m, now, p.hurt)) {
+      dx = Math.cos(item.angle) * p.steadyJoltL;
+      dy = Math.sin(item.angle) * p.steadyJoltL;
+    }
+  } else if (m.hitAt !== undefined && p.recoilTicks > 0) {
     const t = (now - m.hitAt) / p.recoilTicks;
     if (t >= 0 && t < 1) {
       const far = p.recoilL * (1 - t);
@@ -298,6 +331,9 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
 export type CapeLook = 'edged' | 'bare';
 /** THE ONE LINE: the cape the game lays. Write 'bare' here to turn on the cape without the edge. */
 export const CAPE: CapeLook = 'edged';
+
+/** TRIAL (RIDER 11, fault 2): how the hurt's line is laid while the flash stands. */
+const flashLine = (): string => (globalThis as { RIDER_FLASH_LINE?: string }).RIDER_FLASH_LINE ?? 'pale';
 
 /**
  * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `cape` is one of the two
@@ -357,8 +393,13 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
         lay(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
         lay(`${KNIGHT}/flash-knight`, seat, join.lean);
       };
-      ring(h.fromL + pose.hurt + h.rimL, h.dark);
-      ring(h.fromL + pose.hurt, h.pale);
+      if (flash && flashLine() === 'turned') {
+        ring(h.fromL + pose.hurt + h.rimL, h.pale);
+        ring(h.fromL + pose.hurt, h.dark);
+      } else {
+        ring(h.fromL + pose.hurt + h.rimL, h.dark);
+        ring(h.fromL + pose.hurt, h.pale);
+      }
     }
     layer(MOUNT, pose.tail, join.dock, pose.tailRot, true);
     layer(MOUNT, `horse-${pose.state}`, here, 0, true);
@@ -369,11 +410,15 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     layer(KNIGHT, pose.cape, collar, pose.capeRot, cape === 'edged');
     layer(KNIGHT, 'knight', seat, join.lean, true);
     if (flash) {
-      one(`${MOUNT}/flash-${pose.tail}`, join.dock, pose.tailRot);
-      one(`${MOUNT}/flash-horse-${pose.state}`, here, 0);
-      one(`${MOUNT}/flash-${pose.mane}`, join.poll, join.maneRot);
-      one(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
-      one(`${KNIGHT}/flash-knight`, seat, join.lean);
+      const lit = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
+        one(`${part}/flash-${key}`, at, rot);
+        if (edged && flashLine() === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
+      };
+      lit(MOUNT, pose.tail, join.dock, pose.tailRot, true);
+      lit(MOUNT, `horse-${pose.state}`, here, 0, true);
+      lit(MOUNT, pose.mane, join.poll, join.maneRot, true);
+      lit(KNIGHT, pose.cape, collar, pose.capeRot, cape === 'edged');
+      lit(KNIGHT, 'knight', seat, join.lean, true);
     }
   };
 }
