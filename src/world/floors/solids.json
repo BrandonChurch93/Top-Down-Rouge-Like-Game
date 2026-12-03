@@ -69,6 +69,45 @@
       "original_sha256": "a02e1bd831f3a1e01d94c7724e14f696cf7cbf9369e52efb00b600fa5c1f55e0"
     },
     {
+      "frame": "floor-la1/solid_pillar_a",
+      "class": "pillar",
+      "setting": "prop_small_radius_L",
+      "bodyL": 1.1,
+      "source_px_per_L": 310.909,
+      "px": [
+        130,
+        162
+      ],
+      "original": "assets-src/floor-la1/original/solid_pillar_sheet_t2.png",
+      "original_sha256": "d982fc72568937da5290fe9c8b79ae54b82ae0a22c12553c442be68166be5cf8"
+    },
+    {
+      "frame": "floor-la1/solid_pillar_b",
+      "class": "pillar",
+      "setting": "prop_small_radius_L",
+      "bodyL": 1.1,
+      "source_px_per_L": 309.091,
+      "px": [
+        128,
+        151
+      ],
+      "original": "assets-src/floor-la1/original/solid_pillar_sheet_t2.png",
+      "original_sha256": "d982fc72568937da5290fe9c8b79ae54b82ae0a22c12553c442be68166be5cf8"
+    },
+    {
+      "frame": "floor-la1/solid_pillar_c",
+      "class": "pillar",
+      "setting": "prop_small_radius_L",
+      "bodyL": 1.1,
+      "source_px_per_L": 314.545,
+      "px": [
+        126,
+        110
+      ],
+      "original": "assets-src/floor-la1/original/solid_pillar_sheet_t2.png",
+      "original_sha256": "d982fc72568937da5290fe9c8b79ae54b82ae0a22c12553c442be68166be5cf8"
+    },
+    {
       "frame": "floor-la1/solid_long_a",
       "class": "long",
       "setting": "prop_long_length_L",
@@ -138,5 +177,6 @@
       "original": "assets-src/floor-la1/original/solid_long_sheet_t1.png",
       "original_sha256": "e59e86591567770fed7dc3ba27cb4ce40ceb486feb7a2f64ad8846c8e774558d"
     }
-  ]
+  ],
+  "waiting": []
 }

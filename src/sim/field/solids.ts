@@ -4,7 +4,7 @@
 //
 // The shapes, the list's one reader and the geometry are CONTRACT 2's (src/sim/contract/solids.ts, state.ts,
 // types.ts); the three calls of the field module are its FieldModule's (solidsWindow, solidsNear, freePlace).
-import { planPoint, pushOut, solidCapsule, solidCircle, solidGap } from '../contract/index';
+import { planPoint, PROP_CLASSES, pushOut, solidCapsule, solidCircle, solidGap } from '../contract/index';
 import type { Ctx, Solid, SolidClass, SolidShape, State, Vec } from '../contract/index';
 import { hypot, PI } from '../../core/math';
 import { hashString, hashUnit } from '../../core/rng';
@@ -163,12 +163,12 @@ const PILLAR_COUNT: SettingName = 'courtyard_pillar_count';
  * (maps.ts; src/sim/contract/README.md, "Which way y grows"). No seed moves them: every Courtyard of every
  * run has the same eight. A pillar's id is its number in that order, from 0. On a Courtyard no solid
  * stands in a cell, so no id is met twice on a level.
- * PICK (BALANCE-feel.md l.305, "using the named Small solid size class"; l.326, "Every interior prop
- * (Small, Medium, and Long) uses the same collider flags"; src/sim/contract/types.ts l.869, which adds a
- * class 'pillar' for the walled maps): the pillar's class is 'small', the plan's own word for it. The
- * scene has a row for each of the three classes of a prop and throws on any other
- * (src/scenes/level/table.ts, SOLID_ROW), so a 'pillar' in the list would stop every Courtyard level
- * today. To undo: the one word below, once the scene draws a 'pillar'.
+ * A pillar's class is the contract's 'pillar' (src/sim/contract/types.ts l.869, "the walled maps add 'wall',
+ * 'pillar' and 'gate'"), and its size is the plan's Small (BALANCE-feel.md l.305, "using the named Small
+ * solid size class": prop_small_radius_L). The lead's order of Dec 3, 2026, 8:26 AM MT: until then it was
+ * 'small', while the scene had no row for a 'pillar'; the scene has drawn one since SCENE 19
+ * (src/scenes/level/table.ts, SOLID_ROW). A pillar is no prop (PROP_CLASSES): a lord's ring does not clear
+ * it (clearSolids).
  */
 function courtyardSolids(ctx: Ctx): Solid[] {
   const points = courtyardPillars();
@@ -178,7 +178,7 @@ function courtyardSolids(ctx: Ctx): Solid[] {
   const r = reachOf(ctx, 'small');
   return points.map((p, id) => {
     const at = planPoint(p.x_L, p.y_L);
-    return { id, class: 'small', shape: solidCircle(at.x, at.y, r) };
+    return { id, class: 'pillar', shape: solidCircle(at.x, at.y, r) };
   });
 }
 
@@ -243,12 +243,18 @@ function clearedOf(state: State): Readonly<Record<string, number>> {
  *
  * The solids' places are made from the seed on every tick and are not kept, so a mark on a list entry
  * alone would be gone by the next tick: the clearing is kept here and laid on what is made.
+ *
+ * Props only (rule 2, "every solid prop"; the contract's PROP_CLASSES, as its stub clears): a Walled
+ * Courtyard's pillar stays (BALANCE-feel.md l.326, "pillars and solid props stay in place when a boss ring
+ * forms"; LEAD-RULINGS.md l.97, LR71, "Pillars stay when a ring forms."; addendum 009 l.11: no lord fights
+ * there).
  */
 export function clearSolids(state: State, ctx: Ctx, x: number, y: number, r: number): Solid[] {
   const own = state.field.own as { cleared?: Record<string, number> };
   if (own.cleared === undefined) own.cleared = {};
   const out: Solid[] = [];
   for (const s of solidsOfCells(state, ctx, x - r, y - r, x + r, y + r)) {
+    if (!PROP_CLASSES.some((c) => c === s.class)) continue;
     if (own.cleared[s.id] !== undefined || !(solidGap(s.shape, x, y, 0) < r)) continue;
     own.cleared[s.id] = state.clock.tick;
     out.push({ ...s, clearedAt: state.clock.tick });

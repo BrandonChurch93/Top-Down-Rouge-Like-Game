@@ -2,7 +2,7 @@
 // the panel and on the Resume card behind it. Every expectation is read from the data, from the view or from
 // the layout as carried; no number of the game is typed.
 import { describe, expect, it } from 'vitest';
-import { levels, relics, settingNumber, weapons } from '../../../src/data/index';
+import { fusions, levels, relics, settingNumber, weapons } from '../../../src/data/index';
 import { clockText, count, each, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
@@ -14,8 +14,16 @@ import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, fileOf, inWindow, keysOf, momentsOf, said, wordFaults } from './screens3_helpers';
 import * as reducer from '../../../src/ui/binders/resume_panel';
+import { evolvedOf } from '../../../src/ui/binders/codex_armoury';
+import { needOf, widths } from '../../../src/ui/own-words';
+import { designBox } from '../../../src/ui/window-rule';
+import type { Family } from '../../../src/ui/window-rule';
+import { judge } from '../fit/measure';
 import { liveControls, pressFaults } from './screens3_helpers';
 import type { Dead } from './screens3_helpers';
+
+// The table of widths is its own chunk of the game: it is here before anything is measured.
+await widths();
 
 const SCREEN = 'resume_panel';
 const files = everyFile(SCREEN);
@@ -174,7 +182,7 @@ describe('the binder of the Resume Run panel', () => {
     };
     const laid = (file: LayoutFile, view: ResumeView): LayoutElement[] => {
       const elements = structuredClone(file.elements);
-      show(elements, view);
+      show(elements, view, file);
       return elements;
     };
     for (const { file } of readable) {
@@ -282,5 +290,147 @@ describe('the Resume panel\'s reducer', () => {
     expect(reducer.press(asked.view, reducer.CANCEL)).toEqual({ kind: 'stay', view: { ...lost, discarding: false } });
     expect(reducer.press(asked.view, reducer.DISCARD_GO)).toEqual({ kind: 'deed', view: { ...lost, discarding: false }, deed: { type: 'discard_run' }, then: 'back' });
     expect(reducer.press(asked.view, reducer.CLOSE)).toBeNull();
+  });
+});
+
+describe('the name plate of a tile (the sideways phone: game-plan/SCREENS-menus.md l.545, LR500)', () => {
+  const tips = files.filter((c) => c.moment === reducer.TILE_NAME);
+  const saved = shownView();
+  type Abs = { x: number; y: number; w: number; h: number };
+  /** Every element with its box in the file's own units. */
+  const placed = (elements: LayoutElement[]): Map<LayoutElement, Abs> => {
+    const out = new Map<LayoutElement, Abs>();
+    const walk = (list: LayoutElement[], x: number, y: number): void => {
+      for (const el of list) {
+        if (el.box === undefined) continue;
+        const [bx, by, w, h] = el.box as [number, number, number, number];
+        out.set(el, { x: x + bx, y: y + by, w, h });
+        walk(kids(el), x + bx, y + by);
+      }
+    };
+    walk(elements, 0, 0);
+    return out;
+  };
+  const tipOf = (elements: LayoutElement[]): { tip: LayoutElement; plate: LayoutElement; pointer: LayoutElement } => {
+    const tip = [...each(elements)].find((el) => el.name.startsWith('tile name, ') && kids(el).length > 0)!;
+    const plate = kids(tip).find((k) => k.name_id !== undefined)!;
+    return { tip, plate, pointer: kids(tip).find((k) => k !== plate)! };
+  };
+  /** Every item a run may carry on a tile: the weapons, their evolved forms and the fusions; the relics. */
+  const carried: Record<Kind, string[]> = {
+    weapons: [...new Set([...Object.keys(weapons), ...Object.keys(weapons).map(evolvedOf).filter((id) => id !== ''), ...Object.keys(fusions)])],
+    relics: [...relics.order],
+  };
+  /** The run of `runOf` with `id` on the cell `n` of its kind (the item that stood there takes the place `id` had, if it had one). */
+  const withAt = (run: SavedRun, kind: Kind, n: number, id: string): SavedRun => {
+    const row = run[kind].map((item) => ({ ...item }));
+    const had = row.findIndex((item) => item.id === id);
+    if (had >= 0) row[had]!.id = row[n - 1]!.id;
+    row[n - 1]!.id = id;
+    return { ...run, [kind]: row };
+  };
+
+  it('is a moment of the sideways phone alone; a view with a tile named asks for it where the family holds it, and for the panel where it does not', () => {
+    expect(tips.length).toBeGreaterThan(0);
+    for (const c of tips) expect(files.filter((o) => o.moment === c.moment && o.size === c.size).map((o) => o.family)).toEqual([c.family]);
+    const id = (saved.run as SavedRun).weapons[0]!.id;
+    const named: ResumeView = { ...saved, named: id };
+    const held = [...new Set(files.filter((c) => c.family === tips[0]!.family).map((c) => c.moment))];
+    expect(resumeMoment(named, false, held)).toBe(reducer.TILE_NAME);
+    const without = [...new Set(files.filter((c) => c.family !== tips[0]!.family).map((c) => c.moment))];
+    expect(resumeMoment(named, false, without)).toBe(resumeMoment(saved));
+    expect(resumeMoment(named)).toBe(resumeMoment(saved));
+    expect(resumeMoment(saved, false, held)).toBe(resumeMoment(saved));
+    const atBoss: ResumeView = { ...named, run: { ...(saved.run as SavedRun), atBoss: true } };
+    expect(resumeMoment(atBoss, false, held)).toBe(resumeMoment({ ...atBoss, named: undefined }));
+  });
+
+  it('lays the file\'s own plate where the lists laid it: the rule of the plate gives the composed box at each Text size', () => {
+    for (const { file } of tips) {
+      const elements = structuredClone(file.elements);
+      show(elements, saved, file);
+      expect(elements).toEqual(file.elements);
+      const named = structuredClone(file.elements);
+      show(named, { ...saved, named: tipOf(file.elements).plate.name_id! }, file);
+      expect(named).toEqual(file.elements);
+    }
+  });
+
+  it('gives the plate to the tile named, for every item on every cell: its name on one line, clear of its tile and of the head\'s word, inside the design box, the pointer at the tile', () => {
+    const widest: string[] = [];
+    for (const { file, family, size } of tips) {
+      const box = designBox(family as Family);
+      const was = tipOf(file.elements);
+      // The file's own measures: how far its pointer stands from its tile, the pointer's height, and how far it stands into the plate.
+      const drawn = placed(file.elements);
+      const [p0, a0] = [drawn.get(was.plate)!, drawn.get(was.pointer)!];
+      const t0 = drawn.get([...cellsOf(file.elements, 'weapons').values()].find((c) => c.tile !== null && shownId(c.tile) === was.plate.name_id)!.tile!)!;
+      const under = p0.y >= t0.y + t0.h;
+      const gap = under ? a0.y - (t0.y + t0.h) : t0.y - (a0.y + a0.h);
+      const ph = a0.h;
+      const into = under ? a0.y + a0.h - p0.y : p0.y + p0.h - a0.y;
+      let most = { wide: 0, id: '' };
+      for (const kind of KINDS) {
+        const cells = cellsOf(file.elements, kind);
+        for (const n of cells.keys()) {
+          for (const id of carried[kind]) {
+            const view: ResumeView = { ...viewOf(withAt(runOf(cellsOf(file.elements, 'weapons').size, cellsOf(file.elements, 'relics').size), kind, n, id)), named: id };
+            const elements = structuredClone(file.elements);
+            show(elements, view, file);
+            const at = `${id} on ${kind} ${n}, ${family}${size}`;
+            const { tip, plate, pointer } = tipOf(elements);
+            expect(tip.hidden, at).toBeUndefined();
+            expect(said(plate), at).toBe(nameOf(id));
+            expect(judge(plate, file, said(plate)).fits, at).toBe(true);
+            expect(needOf(plate, file)!.lines, at).toBe(needOf(was.plate, file)!.lines);
+            const where = placed(elements);
+            const [p, a, tile] = [where.get(plate)!, where.get(pointer)!, where.get(cellsOf(elements, kind).get(n)!.tile!)!];
+            expect(p.h, at).toBe(was.plate.box![3]);
+            // Inside the design box.
+            expect(p.x >= box.x && p.y >= box.y && p.x + p.w <= box.x + box.width && p.y + p.h <= box.y + box.height, at).toBe(true);
+            // Above its tile or under it, the pointer between them and into the plate as the file's is, its middle at the tile's.
+            const above = p.y + p.h <= tile.y;
+            expect(above || p.y >= tile.y + tile.h, at).toBe(true);
+            expect(pointer.rotate, at).toBe(above ? undefined : was.pointer.rotate ?? pointer.rotate);
+            expect(a.x + a.w / 2, at).toBeCloseTo(tile.x + tile.w / 2);
+            expect(above ? tile.y - (a.y + a.h) : a.y - (tile.y + tile.h), at).toBeCloseTo(gap);
+            expect(above ? a.y + a.h - (p.y + p.h) : p.y - a.y, at).toBeCloseTo(ph - into);
+            // The head's word is never covered.
+            for (const [el, h] of where) {
+              if (el.name !== 'panel head word') continue;
+              expect(h.x < p.x + p.w && h.x + h.w > p.x && h.y < p.y + p.h && h.y + h.h > p.y, at).toBe(false);
+            }
+            if (p.w > most.wide) most = { wide: p.w, id };
+          }
+        }
+      }
+      widest.push(`${family}${size}: ${most.wide} (${most.id}) of a design box ${box.width} wide`);
+    }
+    console.log(['resume: the widest name plate, by Text size', ...widest].join('\n'));
+  });
+
+  it('a run with no item on the file\'s tile and none named shows no plate; a name that is on no tile shows none', () => {
+    for (const { file } of tips) {
+      const none = structuredClone(file.elements);
+      show(none, viewOf(runOf(0, 0)), file);
+      expect(tipOf(none).tip.hidden).toBe(true);
+      const absent = carried.weapons.find((id) => !(saved.run as SavedRun).weapons.some((item) => item.id === id))!;
+      const off = structuredClone(file.elements);
+      show(off, { ...saved, named: absent }, file);
+      expect(tipOf(off).tip.hidden).toBe(true);
+    }
+  });
+
+  it('a press on a tile names it, a press on the tile named puts the name away, and so does every other press', () => {
+    const run = saved.run as SavedRun;
+    const tileOf = (id: string): string => [...cellsOf(fileOf(SCREEN, resumeMoment(saved)).elements, 'weapons').values()].find((c) => c.tile !== null && shownId(c.tile) === id)!.tile!.name.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+    const [one, two] = [run.weapons[0]!.id, run.weapons[1]!.id];
+    const named = reducer.press(saved, tileOf(one))!;
+    expect(named).toEqual({ kind: 'stay', view: { ...saved, named: one } });
+    expect(reducer.press(named.view, tileOf(two))).toEqual({ kind: 'stay', view: { ...saved, named: two } });
+    expect(reducer.press(named.view, tileOf(one))).toEqual({ kind: 'stay', view: saved });
+    expect(reducer.press(named.view, reducer.CLOSE)).toEqual({ kind: 'back', view: saved });
+    expect(reducer.press(named.view, reducer.ABANDON)).toEqual({ kind: 'open', view: saved, screen: reducer.ABANDON_CONFIRM, with: { road: 'resume' } });
+    expect(reducer.press(named.view, reducer.RESUME)).toEqual({ kind: 'deed', view: saved, deed: { type: 'resume' }, then: { screen: reducer.RIDE } });
   });
 });
