@@ -2,6 +2,32 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## HOSTCHECK's two faults cured: the kit's register named by no path from the root (Dec 3, 2026, 7:39 AM MT)
+
+By the lead's order of 7:36 AM MT. Rev 2b32fe11, one commit on d8477104 (which holds main 7fcf9876). MANIFEST.json
+not moved; tools/hostcheck.mjs not touched; no check loosened.
+
+- The fault: `src/ui/kit-register.ts` held the string '/public/assets/ui/kit/register.json' twice (REGISTER_FILE
+  and the pattern of import.meta.glob); the build writes the glob's key into the game's script, and the host
+  check reads a quoted path from the root as a file the site loads.
+- The cure: the pattern is relative to the file ('../../public/assets/ui/kit/register.json'), the key is the
+  same words, and REGISTER_FILE is the path from the tree's top with no leading slash. The register is read at
+  build time as before; the page loads nothing from it.
+- `tests/ui/paint-kit.test.ts`: REGISTER_FILE starts at no root; the source of kit-register.ts holds no quoted
+  path from a root that ends as a file's name; where the pack is in the tree, COMMITTED equals the register
+  read from the file on disk (it is in the tree now, so this ran).
+
+MEASURED on 2b32fe11's tree, 7:36 to 7:38 AM MT:
+- `npm run build`: exit 0; dist/ 2,612 files, 68,601,392 bytes. The one place the register's name stands in
+  dist/assets/*.js: `Object.assign({"../../public/assets/ui/kit/register.json":...})` in game-*.js.
+- `npm run hostcheck -- --no-build`: exit 0; "paths the site loads: 2640 checked, 0 not relative or not in the
+  site"; PASS. Before the cure I did not run it: the two faults are the lead's measure.
+- The quick list, `npx vitest run tests/ui tests/app tests/packs tests/engine-math.test.ts
+  tests/no-clock.test.ts`: exit 0; 100 files: 100 passed, 0 failed; 1,254 tests: 1,253 passed, 0 failed, 1
+  skipped. `npx tsc --noEmit`: no error. The whole `npm test` was NOT run.
+STATED: the relative key is still a string of the built script; the check passes because it is no path from a
+root, and nothing asks the host for it.
+
 ## RESUME AND ABANDON READ THE ROAD'S VIEW; DV18's classes (Dec 3, 2026, 7:35 AM MT)
 
 On T29 LANDED (the lead, 7:30 AM MT). The branch holds main 7fcf9876 (merge 497c6daa; before it 5e88c7a7 by
