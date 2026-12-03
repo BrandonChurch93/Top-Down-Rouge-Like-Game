@@ -7,7 +7,7 @@
 // Its own state is one bag under `enemy.ai.elite` (PICK, agreed with the module's owner on Dec 3, 2026: the
 // module's keys of ../frame.ts CardKeys are written beside it, so its guard, push share and crowd read the body
 // as any other). The bag is plain JSON: a save carries it.
-import { hypot } from '../../../core/math';
+import { cos, hypot, sin } from '../../../core/math';
 import { catalogue } from '../../../data/index';
 import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from '../../contract/index';
 import type { Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
@@ -229,7 +229,7 @@ function placeOf(s: Hazard['shape']): Vec {
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
   if (s.kind === 'sector') {
     const r = (s.rInner + s.rOuter) / 2;
-    return { x: s.x + Math.cos(s.dir) * r, y: s.y + Math.sin(s.dir) * r };
+    return { x: s.x + cos(s.dir) * r, y: s.y + sin(s.dir) * r };
   }
   return { x: s.x, y: s.y };
 }
