@@ -1,0 +1,358 @@
+#!/usr/bin/env node
+// npm run pack: the path of a picture from a source file to the sheets the game loads. See PACK.md.
+//   npm run pack                      every assets-src/<part>/part.json into public/assets/<pack>/
+//   npm run pack -- --check           writes nothing; exit 0 only when what lies in public/assets/ is whole and
+//                                     was made from the sources as they are now
+//   --src <dir> --out <dir>           other folders (the test part: pipeline/art/test-part into out/work/)
+//   --format webp|png                 the sheets' file format (webp: lossless; PACK.md, the measure)
+// The pack reads only the files a part.json names. It never reads a clock and no random number: the same
+// sources give the same bytes.
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { dirname, join, relative, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { decodePng, encodePng } from './lib/png.mjs';
+import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, shelves } from './lib/image.mjs';
+import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
+
+export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+/** The largest side of a sheet (the order of Q1; a phone's GPU takes 4096 everywhere, kit/06-RISKS.md). */
+export const MAX_SIDE = 4096;
+/** Clear pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter (pack_atlas.py: PAD). */
+export const PAD = 4;
+/** The shape of the JSON. Raised when a reader of an older JSON would read it wrong. */
+export const PACKER = 1;
+const KINDS = ['ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'rider', 'shot', 'trace', 'spark', 'burst', 'ring', 'number'];
+const NAME = /^[a-z0-9][a-z0-9_-]*$/;
+
+const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const round = (v) => Math.round(v * 1e6) / 1e6;
+const posix = (p) => p.split('\\').join('/');
+
+/**
+ * The most pixels a length of 1 L takes in any of the four judged windows: the windows of
+ * config/showcase.json through the equal visible area rule (src/core/window.ts, visibleArea; the same sum
+ * here, and tests/world/sheets/pack.test.ts holds the two together). The camera only ever zooms out
+ * (boss_camera_max_zoom_out), so no picture is shown larger than this.
+ */
+export function sharpest(root = ROOT) {
+  const windows = JSON.parse(readFileSync(join(root, 'config/showcase.json'), 'utf8')).windows;
+  const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
+  const area = settings.view_area_L2.value, lo = settings.view_min_aspect.value, hi = settings.view_max_aspect.value;
+  let best = { name: '', pxPerL: 0 };
+  const all = {};
+  for (const [name, w] of Object.entries(windows)) {
+    if (!w || typeof w !== 'object' || !(w.width > 0)) continue;
+    const ar = w.width / w.height;
+    const clamped = Math.min(hi, Math.max(lo, ar));
+    let widthL = Math.sqrt(area * clamped);
+    const heightL = Math.sqrt(area / clamped);
+    if (ar > hi) widthL = heightL * ar;
+    const pxPerL = w.width / widthL;
+    all[name] = pxPerL;
+    if (pxPerL > best.pxPerL) best = { name, pxPerL };
+  }
+  return { ...best, windows: all };
+}
+
+/** Read and judge one part's manifest. Gives `{ part, faults }`; a part with faults is not packed. */
+export function readPart(dir, root = ROOT) {
+  const faults = [];
+  const folder = posix(relative(root, dir));
+  const file = join(dir, 'part.json');
+  let m;
+  try { m = JSON.parse(readFileSync(file, 'utf8')); } catch (e) { return { part: null, faults: [`${folder}/part.json: ${e.message}`] }; }
+  const say = (t) => faults.push(`${folder}/part.json: ${t}`);
+  const name = dir.split(/[\\/]/).pop();
+  if (m.part !== name) say(`"part" is ${JSON.stringify(m.part)}; it must be the folder's name, "${name}"`);
+  if (!NAME.test(name)) say(`the folder's name "${name}" must be small letters, digits, - and _`);
+  if (typeof m.pack !== 'string' || !NAME.test(m.pack)) say('"pack" must name the sheets it goes to, e.g. "la1" or "common"');
+  // the size: how many L a count of the source's pixels stands for
+  let sizeL = null, unitL = null;
+  const s = m.size;
+  if (!s || !(s.px > 0)) say('"size" must hold "px", the count of source pixels that stands for the size');
+  else if (typeof s.setting === 'string') {
+    const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
+    const row = settings[s.setting];
+    if (!row || row.kind !== 'number' || row.unit !== 'L') say(`"size.setting" ${s.setting} is no length in L of src/data/settings.json`);
+    else { unitL = row.value; sizeL = row.value * (s.times ?? 1); }
+    if (s.times !== undefined && !(s.times > 0)) say('"size.times" must be above 0');
+  } else if (s.L > 0) {
+    if (typeof s.pick !== 'string' || !s.pick.trim()) say('"size.L" is a value typed by hand: "size.pick" must say why, with the file and the line');
+    sizeL = s.L;
+  } else say('"size" must hold "setting" (a name of src/data/settings.json, unit L) or "L" with "pick"');
+  const okAnchor = (a) => a === 'feet' || a === 'centre' || (Array.isArray(a) && a.length === 2 && a.every((v) => typeof v === 'number'));
+  if (m.anchor !== undefined && !okAnchor(m.anchor)) say('"anchor" must be "feet", "centre" or [x, y] in pixels of the source');
+  if (m.alpha !== undefined && m.alpha !== 'clean' && m.alpha !== 'asis') say('"alpha" must be "clean" or "asis"');
+  const frames = [];
+  const seen = new Set();
+  if (!Array.isArray(m.frames) || !m.frames.length) say('"frames" must name at least one frame');
+  for (const f of Array.isArray(m.frames) ? m.frames : []) {
+    if (typeof f.name !== 'string' || !NAME.test(f.name)) { say(`a frame's "name" ${JSON.stringify(f.name)} must be small letters, digits, - and _`); continue; }
+    const src = f.file ?? f.sheet;
+    if (typeof src !== 'string' || (f.file && f.sheet)) { say(`the frame ${f.name} must name one "file" or one "sheet"`); continue; }
+    if (!/\.png$/i.test(src) || src.includes('..') || src.startsWith('/')) { say(`the frame ${f.name}: "${src}" must be a PNG inside the part's folder`); continue; }
+    if (!existsSync(join(dir, src))) { say(`the frame ${f.name}: there is no file ${folder}/${src}`); continue; }
+    if (f.anchor !== undefined && !okAnchor(f.anchor)) say(`the frame ${f.name}: "anchor" must be "feet", "centre" or [x, y]`);
+    let cols = 1, rows = 1;
+    if (f.sheet) {
+      const g = /^(\d+)x(\d+)$/.exec(f.grid ?? '');
+      if (!g || !(+g[1] > 0) || !(+g[2] > 0)) { say(`the frame ${f.name}: a "sheet" needs "grid", columns by rows, e.g. "4x2"`); continue; }
+      cols = +g[1]; rows = +g[2];
+      if (f.alone) say(`the frame ${f.name}: "alone" is for one "file", not for a "sheet"`);
+    }
+    if (f.lossy !== undefined && !(f.alone && f.opaque && Number.isInteger(f.lossy) && f.lossy >= 1 && f.lossy <= 100)) say(`the frame ${f.name}: "lossy" is a quality from 1 to 100, for an "alone", "opaque" file only`);
+    const names = f.sheet ? Array.from({ length: cols * rows }, (_, i) => `${f.name}_${i}`) : [f.name];
+    for (const n of names) { if (seen.has(n)) say(`the frame name ${n} stands twice`); seen.add(n); }
+    frames.push({ name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0 });
+  }
+  const looks = [];
+  for (const l of Array.isArray(m.looks) ? m.looks : []) {
+    if (!KINDS.includes(l.kind)) { say(`a look's "kind" ${JSON.stringify(l.kind)} is no kind of src/contracts/world.ts`); continue; }
+    if (typeof l.look !== 'string' || typeof l.form !== 'string') { say('a look needs "look" and "form" ("*" for every one)'); continue; }
+    const sets = {};
+    for (const [set, list] of Object.entries(l.sets ?? {})) {
+      if (!Array.isArray(list) || !list.length) { say(`the look ${l.look}: the set ${set} is empty`); continue; }
+      for (const n of list) if (!seen.has(n)) say(`the look ${l.look}: the set ${set} names the frame ${n}, which "frames" does not make`);
+      sets[set] = list.map((n) => `${name}/${n}`);
+    }
+    if (!Object.keys(sets).length) say(`the look ${l.look} names no set of frames`);
+    looks.push({ kind: l.kind, look: l.look, form: l.form, part: name, sets, ...(l.ticksPerFrame > 0 ? { ticksPerFrame: l.ticksPerFrame } : {}), ...(l.faces === 'left' ? { faces: 'left' } : {}) });
+  }
+  // a picture drawn larger than its stated size (an elite of the same look) keeps the pixels for it
+  let upTo = 1;
+  if (m.size?.upTo !== undefined) {
+    const settings = JSON.parse(readFileSync(join(root, 'src/data/settings.json'), 'utf8'));
+    const row = settings[m.size.upTo];
+    if (!row || row.unit !== 'L' || !unitL) say('"size.upTo" must be a length in L of src/data/settings.json, beside "size.setting"');
+    else upTo = Math.max(1, row.value / unitL);
+  }
+  return { part: { name, dir, folder, pack: m.pack, px: s?.px, sizeL, unitL, setting: typeof s?.setting === 'string' ? s.setting : null, upTo, alpha: m.alpha ?? 'clean', frames, looks, manifest: file }, faults };
+}
+
+function anchorOf(rule, img, cell) {
+  // in pixels of `img`; `cell` is where img's top left stood in the source file (or in its grid cell)
+  if (Array.isArray(rule)) return [rule[0] - cell[0], rule[1] - cell[1]];
+  const box = alphaBox(img) ?? [0, 0, img.width, img.height];
+  if (rule === 'feet') return [alphaCentre(img)[0], box[3]];
+  return [(box[0] + box[2]) / 2, (box[1] + box[3]) / 2];
+}
+
+/** The frames of one part, cut, trimmed and scaled, with the sources' hashes. */
+export function buildPart(part, target, root = ROOT) {
+  const frames = [];
+  const sources = {};
+  const warnings = [];
+  const srcPxPerL = part.px / part.sizeL;
+  const want = Math.min(srcPxPerL, target * part.upTo);
+  const k = want / srcPxPerL;
+  sources[posix(relative(root, part.manifest))] = sha256(readFileSync(part.manifest));
+  const decoded = new Map();
+  for (const f of part.frames) {
+    const path = join(part.dir, f.src);
+    const rel = posix(relative(root, path));
+    if (!decoded.has(rel)) {
+      const bytes = readFileSync(path);
+      sources[rel] = sha256(bytes);
+      decoded.set(rel, decodePng(bytes, rel));
+    }
+    let img = decoded.get(rel);
+    if (!f.opaque && part.alpha === 'clean') img = cleanAlpha(img);
+    let cuts;
+    if (f.isSheet) {
+      const w = [];
+      const cw = img.width / f.cols, ch = img.height / f.rows;
+      cuts = cutByAlpha(img, f.cols, f.rows, w).map((c, i) => c && { img: c.img, cell: [c.x - (i % f.cols) * cw, c.y - Math.floor(i / f.cols) * ch] });
+      for (const t of w) warnings.push(`${rel}: ${t}`);
+    } else if (f.alone || f.opaque) cuts = [{ img, cell: [0, 0] }];
+    else {
+      const b = alphaBox(img);
+      cuts = [b && { img: crop(img, b[0], b[1], b[2], b[3]), cell: [b[0], b[1]] }];
+    }
+    cuts.forEach((c, i) => {
+      const key = `${part.name}/${f.names[i]}`;
+      if (!c) { warnings.push(`${rel}: the frame ${f.names[i]} is empty and is left out`); return; }
+      const [ax, ay] = anchorOf(f.anchor, c.img, c.cell);
+      const w = Math.max(1, Math.round(c.img.width * k)), h = Math.max(1, Math.round(c.img.height * k));
+      const out = clearHidden(resize(c.img, w, h));
+      if (f.opaque) for (let p = 3; p < out.data.length; p += 4) out.data[p] = 255;
+      frames.push({ key, img: out, alone: f.alone, lossy: f.lossy, wL: c.img.width / srcPxPerL, hL: c.img.height / srcPxPerL, ax: ax / c.img.width, ay: ay / c.img.height });
+    });
+  }
+  return { frames, sources, warnings, pxPerL: want };
+}
+
+/** Every pack of a source folder: `{ packs: Map(pack -> { files: Map(name -> bytes), json }), faults, warnings }`. */
+export function buildAll({ src, format = 'webp', root = ROOT }) {
+  const faults = [], warnings = [];
+  const target = sharpest(root);
+  const parts = [];
+  const dirs = existsSync(src) ? readdirSync(src).sort().map((n) => join(src, n)).filter((d) => statSync(d).isDirectory() && existsSync(join(d, 'part.json'))) : [];
+  for (const d of dirs) {
+    const r = readPart(d, root);
+    faults.push(...r.faults);
+    if (!r.faults.length) parts.push(r.part);
+  }
+  const packs = new Map();
+  if (faults.length) return { packs, faults, warnings, parts, target };
+  const encode = format === 'png' ? encodePng : encodeWebp;
+  for (const name of [...new Set(parts.map((p) => p.pack))].sort()) {
+    const json = { pack: name, packer: PACKER, format, pxPerL: round(target.pxPerL), sheets: [], parts: {}, frames: {}, looks: [], sources: {} };
+    const files = new Map();
+    const packed = [], alone = [];
+    for (const part of parts.filter((p) => p.pack === name)) {
+      let built;
+      try { built = buildPart(part, target.pxPerL, root); } catch (e) { faults.push(`${part.folder}: ${e.message}`); continue; }
+      warnings.push(...built.warnings);
+      json.parts[part.name] = { sizeL: round(part.sizeL), ...(part.unitL ? { unitL: round(part.unitL), setting: part.setting } : {}), pxPerL: round(built.pxPerL) };
+      json.looks.push(...part.looks);
+      Object.assign(json.sources, built.sources);
+      for (const f of built.frames) (f.alone ? alone : packed).push(f);
+    }
+    const info = (f, sheet, x, y) => { json.frames[f.key] = { sheet, x, y, w: f.img.width, h: f.img.height, wL: round(f.wL), hL: round(f.hL), ax: round(f.ax), ay: round(f.ay) }; };
+    const addSheet = (img, lossy = 0) => {
+      const file = `${name}-${json.sheets.length}.${format}`;
+      const bytes = lossy && format === 'webp' ? encodeWebpLossy(img, lossy) : encode(img);
+      files.set(file, bytes);
+      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(lossy && format === 'webp' ? { lossy } : {}) });
+      return json.sheets.length - 1;
+    };
+    try {
+      const laid = packed.length ? shelves(packed.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height })), PAD, MAX_SIDE) : [];
+      const byKey = new Map(packed.map((f) => [f.key, f]));
+      for (const s of laid) {
+        const sheet = blank(s.width, s.height);
+        const index = json.sheets.length;
+        for (const [key, [x, y]] of [...s.at].sort((a, b) => (a[0] < b[0] ? -1 : 1))) { place(sheet, byKey.get(key).img, x, y, PAD); info(byKey.get(key), index, x, y); }
+        addSheet(sheet);
+      }
+      for (const f of alone.sort((a, b) => (a.key < b.key ? -1 : 1))) {
+        if (f.img.width > MAX_SIDE || f.img.height > MAX_SIDE) throw new Error(`the frame ${f.key} is ${f.img.width} by ${f.img.height}, over ${MAX_SIDE} a side`);
+        info(f, addSheet(f.img, f.lossy), 0, 0);
+      }
+    } catch (e) { faults.push(`${name}: ${e.message}`); continue; }
+    json.frames = Object.fromEntries(Object.entries(json.frames).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+    json.sources = Object.fromEntries(Object.entries(json.sources).sort((a, b) => (a[0] < b[0] ? -1 : 1)));
+    files.set('pack.json', Buffer.from(JSON.stringify(json, null, 1) + '\n'));
+    packs.set(name, { files, json });
+  }
+  return { packs, faults, warnings, parts, target };
+}
+
+/** Write the packs; a pack's folder holds what this run made and nothing else. */
+export function writeAll(out, packs) {
+  if (!packs.size && !existsSync(out)) return;
+  mkdirSync(out, { recursive: true });
+  for (const [name, { files }] of packs) {
+    const dir = join(out, name);
+    rmSync(dir, { recursive: true, force: true });
+    mkdirSync(dir, { recursive: true });
+    for (const [file, bytes] of files) writeFileSync(join(dir, file), bytes);
+  }
+  // a pack no part goes to any more is taken away
+  for (const n of readdirSync(out)) if (!packs.has(n) && existsSync(join(out, n, 'pack.json'))) rmSync(join(out, n), { recursive: true, force: true });
+}
+
+function dimensions(bytes, file) {
+  if (file.endsWith('.png')) return [bytes.readUInt32BE(16), bytes.readUInt32BE(20)];
+  // WebP: RIFF....WEBP, then VP8X (the canvas), VP8 (lossy: a start code, then two sizes of 14 bits) or
+  // VP8L (lossless: a byte of 0x2f, 14 bits of width - 1 and 14 of height - 1)
+  if (bytes.toString('latin1', 12, 16) === 'VP8X') return [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1];
+  if (bytes.toString('latin1', 12, 16) === 'VP8 ' && bytes[23] === 0x9d && bytes[24] === 0x01 && bytes[25] === 0x2a) return [bytes.readUInt16LE(26) & 0x3fff, bytes.readUInt16LE(28) & 0x3fff];
+  if (bytes.toString('latin1', 12, 16) !== 'VP8L' || bytes[20] !== 0x2f) throw new Error(`${file} is no WebP this check can read`);
+  const bits = bytes.readUInt32LE(21);
+  return [(bits & 0x3fff) + 1, ((bits >> 14) & 0x3fff) + 1];
+}
+
+/**
+ * --check. Every frame a manifest names exists; no sheet over 4096 a side; no file of the file limit of
+ * config/showcase.json (repo.maxFileMb) or more; every packed file is the one its JSON names (by sha256) and
+ * every source's hash in the JSON is the source's hash now; nothing else lies in the folder.
+ */
+export function checkAll({ src, out, root = ROOT }) {
+  const faults = [], notes = [];
+  const maxBytes = JSON.parse(readFileSync(join(root, 'config/showcase.json'), 'utf8')).repo.maxFileMb * 1024 * 1024;
+  const dirs = existsSync(src) ? readdirSync(src).sort().map((n) => join(src, n)).filter((d) => statSync(d).isDirectory()) : [];
+  const parts = [];
+  for (const d of dirs) {
+    if (!existsSync(join(d, 'part.json'))) { notes.push(`${posix(relative(root, d))}: the folder holds no part.json, so the pack takes nothing from it`); continue; }
+    const r = readPart(d, root);
+    faults.push(...r.faults);
+    if (r.part) parts.push(r.part);
+  }
+  const want = new Map();
+  for (const p of parts) { if (!want.has(p.pack)) want.set(p.pack, []); want.get(p.pack).push(p); }
+  const have = existsSync(out) ? readdirSync(out).filter((n) => statSync(join(out, n)).isDirectory()).sort() : [];
+  const rel = (p) => posix(relative(root, p));
+  for (const name of have) if (!want.has(name)) faults.push(`${rel(join(out, name))}: no part goes to this pack any more; run npm run pack`);
+  let sheets = 0, frames = 0, bytes = 0;
+  for (const [name, list] of [...want].sort()) {
+    const dir = join(out, name);
+    if (!existsSync(join(dir, 'pack.json'))) { faults.push(`${rel(dir)}/pack.json is not there; run npm run pack`); continue; }
+    const json = JSON.parse(readFileSync(join(dir, 'pack.json'), 'utf8'));
+    if (json.packer !== PACKER) faults.push(`${rel(dir)}/pack.json was made by packer ${json.packer}, this is ${PACKER}; run npm run pack`);
+    // the sources: each one named by a manifest stands in the JSON with its hash of now, and no other
+    const now = {};
+    for (const p of list) {
+      now[rel(p.manifest)] = sha256(readFileSync(p.manifest));
+      for (const f of p.frames) now[rel(join(p.dir, f.src))] = sha256(readFileSync(join(p.dir, f.src)));
+    }
+    for (const [file, hash] of Object.entries(now)) {
+      if (!json.sources[file]) faults.push(`${rel(dir)}: the source ${file} is not in pack.json; run npm run pack`);
+      else if (json.sources[file] !== hash) faults.push(`${rel(dir)}: the source ${file} has changed since the pack; run npm run pack`);
+    }
+    for (const file of Object.keys(json.sources)) if (!now[file]) faults.push(`${rel(dir)}: pack.json names the source ${file}, which no manifest names now; run npm run pack`);
+    // the frames: each one a manifest names is in the JSON (an empty cell of a grid is a fault here)
+    for (const p of list) for (const f of p.frames) for (const n of f.names) if (!json.frames[`${p.name}/${n}`]) faults.push(`${rel(dir)}: the frame ${p.name}/${n} is named by the manifest and is not in the pack`);
+    // the files
+    const named = new Set(['pack.json', ...json.sheets.map((s) => s.file)]);
+    for (const n of readdirSync(dir)) if (!named.has(n)) faults.push(`${rel(dir)}/${n} is not named by pack.json (public/assets/ is written by the pack alone)`);
+    for (const s of json.sheets) {
+      const path = join(dir, s.file);
+      if (!existsSync(path)) { faults.push(`${rel(path)} is not there`); continue; }
+      const b = readFileSync(path);
+      sheets++; bytes += b.length;
+      if (sha256(b) !== s.sha256) faults.push(`${rel(path)} is not the file pack.json names (sha256 differs)`);
+      let w = s.width, h = s.height;
+      try { [w, h] = dimensions(b, s.file); } catch (e) { faults.push(e.message); }
+      if (w !== s.width || h !== s.height) faults.push(`${rel(path)} is ${w} by ${h}; pack.json says ${s.width} by ${s.height}`);
+      if (w > MAX_SIDE || h > MAX_SIDE) faults.push(`${rel(path)} is ${w} by ${h}, over ${MAX_SIDE} a side`);
+      if (b.length >= maxBytes) faults.push(`${rel(path)} is ${b.length} bytes, the limit of ${maxBytes} or more`);
+    }
+    for (const [key, f] of Object.entries(json.frames)) {
+      frames++;
+      const s = json.sheets[f.sheet];
+      if (!s || f.x < 0 || f.y < 0 || f.x + f.w > s.width || f.y + f.h > s.height) faults.push(`${rel(dir)}: the frame ${key} lies outside its sheet`);
+    }
+  }
+  return { faults, notes, parts: parts.length, packs: want.size, sheets, frames, bytes };
+}
+
+function main() {
+  const argv = process.argv.slice(2);
+  const opt = (k, d) => { const i = argv.indexOf(`--${k}`); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
+  const src = resolve(ROOT, opt('src', 'assets-src'));
+  const out = resolve(ROOT, opt('out', 'public/assets'));
+  const format = opt('format', 'webp');
+  if (format !== 'webp' && format !== 'png') { console.error(`pack: --format is webp or png, not ${format}`); process.exit(2); }
+  if (argv.includes('--check')) {
+    const r = checkAll({ src, out });
+    for (const n of r.notes) console.warn(`pack --check: NOTE ${n}`);
+    for (const f of r.faults) console.error(`pack --check: ${f}`);
+    console.log(`pack --check: ${r.parts} parts, ${r.packs} packs, ${r.sheets} sheets, ${r.frames} frames, ${r.bytes} bytes: ${r.faults.length ? `${r.faults.length} faults` : 'whole'}`);
+    process.exit(r.faults.length ? 1 : 0);
+  }
+  if (format === 'webp' && !webpEncoder().ok) { console.error(`pack: ${webpEncoder().why}. The sheets are lossless WebP (PACK.md); --format png writes PNG with Node alone.`); process.exit(2); }
+  const r = buildAll({ src, format });
+  for (const w of r.warnings) console.warn(`pack: ${w}`);
+  if (r.faults.length) { for (const f of r.faults) console.error(`pack: ${f}`); console.error(`pack: ${r.faults.length} faults; nothing was written`); process.exit(1); }
+  writeAll(out, r.packs);
+  console.log(`pack: 1 L is at most ${r.target.pxPerL.toFixed(2)} px (${r.target.name}); ${r.parts.length} parts from ${posix(relative(ROOT, src))}/`);
+  for (const [name, { json }] of r.packs) {
+    for (const s of json.sheets) console.log(`pack: ${posix(relative(ROOT, join(out, name, s.file)))}  ${s.width}x${s.height}  ${s.bytes} bytes  ${s.sha256.slice(0, 12)}`);
+    console.log(`pack: ${name}: ${Object.keys(json.frames).length} frames, ${json.sheets.length} sheets, ${json.sheets.reduce((n, s) => n + s.bytes, 0)} bytes`);
+  }
+  if (!r.packs.size) console.log('pack: no part.json was found; nothing to pack');
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main();
