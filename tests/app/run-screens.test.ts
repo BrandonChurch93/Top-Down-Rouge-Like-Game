@@ -13,7 +13,7 @@ import { LIVE_SCREENS } from '../../src/ui/flow';
 import { layoutMoments } from '../../src/ui/layouts';
 import showcase from '../../config/showcase.json';
 import { fallingModules } from '../ui/binders/run_screens_helpers';
-import { SEED, WINDOW_NAMES, composed, makeCore } from './helpers';
+import { SEED, WINDOW_NAMES, composed, makeCore, pastDeathMoment } from './helpers';
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const REVIVE = { extraReroll: false, chestRedraw: false, revive: true };
@@ -45,6 +45,9 @@ describe('the FALLEN prompt', () => {
           expect(LIVE_SCREENS).toContain(core.screen().id);
         } else {
           expect(core.state()!.run.end).not.toBeNull();
+          // The death moment stands first (kit/addenda/012 rule 4), the HUD as it stood; Defeat opens when it ends.
+          expect(LIVE_SCREENS).toContain(core.screen().id);
+          expect(pastDeathMoment(core)).toBeGreaterThan(0);
           expect(core.screen().id).toBe('defeat');
         }
       }

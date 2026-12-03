@@ -180,7 +180,18 @@
      -0.01
     ]
    }
-  }
+  },
+  "lance": [
+   [
+    530,
+    481
+   ],
+   [
+    1631,
+    355
+   ]
+  ],
+  "lanceNote": "the lance's butt and tip on the knight's sheet: the length the sheet of the fall is scaled by"
  },
  "cape": {
   "sheet": "assets-src/rider/original/t1_rider.png",
@@ -216,5 +227,153 @@
   ],
   "claspShare": 0.06,
   "note": "the cape painted hanging, for the halt: hung by its clasp, the upper right end of each shape; claspShare is how much of the cape's length round that end is taken as the clasp"
+ },
+ "rear": {
+  "note": "the rear of the death moment (take 6 of the mount): the left figure is the standing horse painted again and gives the scale, as on the sheet of the halt; the two others rear with both hind hooves on the ground. Marks in that sheet's own pixels: the poll, the withers, the dock and the saddle's seat of each rearing key (the body tilts, so they are marked and not measured from the cloth). cover: small gold marks of the cloth that could be read as signs at the sheet's size; the script lays the cloth beside them over them, in the keys only, the tool's file untouched. The rider's place on the ground stays where the hooves that stand are: the middle of the hooves on the ground of each rearing key lies where the middle of the standing figure's hind hooves lies.",
+  "sheet": "assets-src/mount-destrier/original/t4_rear.png",
+  "keys": [
+   "stand",
+   "rear-1",
+   "rear-2"
+  ],
+  "scaleBy": "stand",
+  "polls": {
+   "rear-1": [
+    932,
+    262
+   ],
+   "rear-2": [
+    1380,
+    137
+   ]
+  },
+  "withers": {
+   "rear-1": [
+    862,
+    408
+   ],
+   "rear-2": [
+    1352,
+    312
+   ]
+  },
+  "docks": {
+   "rear-1": [
+    676,
+    572
+   ],
+   "rear-2": [
+    1246,
+    545
+   ]
+  },
+  "seats": {
+   "rear-1": [
+    800,
+    468
+   ],
+   "rear-2": [
+    1318,
+    378
+   ]
+  },
+  "cover": [
+   [
+    886,
+    414,
+    924,
+    450
+   ],
+   [
+    1406,
+    310,
+    1450,
+    352
+   ]
+  ]
+ },
+ "fall": {
+  "note": "the knight's fall in the death moment (take 4 of the rider): fall-1 thrown backward out of the saddle with his lance in the air above him (two shapes, one key), fall-2 lying on the ground with the lance beside him; the sheet's left figure is not used. at: a point on each shape of a key; anchor: fall-1 his hip, fall-2 the middle of his body on the ground; lance: butt and tip of the lying lance, which scales the sheet to the knight's pixels. All in the sheet's own pixels.",
+  "sheet": "assets-src/rider/original/t4_fall.png",
+  "lance": [
+   [
+    1150,
+    755
+   ],
+   [
+    1654,
+    707
+   ]
+  ],
+  "keys": {
+   "fall-1": {
+    "at": [
+     [
+      850,
+      460
+     ],
+     [
+      1000,
+      196
+     ]
+    ],
+    "anchor": [
+     880,
+     490
+    ]
+   },
+   "fall-2": {
+    "at": [
+     [
+      1380,
+      700
+     ]
+    ],
+    "anchor": [
+     1390,
+     725
+    ]
+   }
+  },
+  "play": {
+   "note": "how the death moment plays, the painter's eye, no number of the game: shares of death_moment_s (the setting gives the length). horse: from which share each key of the horse stands (halt = the first halt key). fly: the share at which the thrown knight has landed; he flies from the saddle's seat of rear-1 to `land` (in L from the rider's place on the ground, behind the horse for a rider looking right), lifted by `arc` L at the middle of the flight, turning from turn[0] to turn[1] radians.",
+   "horse": [
+    [
+     0,
+     "rear-1"
+    ],
+    [
+     0.1,
+     "rear-2"
+    ],
+    [
+     0.6,
+     "rear-1"
+    ],
+    [
+     0.72,
+     "halt"
+    ]
+   ],
+   "fly": 0.3,
+   "land": [
+    -1.05,
+    0.04
+   ],
+   "arc": 0.3,
+   "turn": [
+    0.15,
+    -0.35
+   ]
+  }
+ },
+ "look": {
+  "note": "the painter's picks of the look that no line of the plan gives a number for; each is Brandon's lever. flashCap: under the setting flashing = reduced, the share of the hit's white shape that is laid over him (GAME-PLAN-settings.md l.36: reduced caps luminance pulses). auraShare: the share of one lay of the golden aura round him after a rise, added as light (the lays lie over each other, so it is brightest at his contour and thins outward). auraSheen: the share of gold added over his own layers while the aura stands. auraLeast and auraWide: how many times the reach of the hurt's outline at its widest the aura reaches at its least (the safety's end) and on the tick of the rise. auraRounds: how many rounds of lays lie round him.",
+  "flashCap": 0.45,
+  "auraShare": 0.07,
+  "auraSheen": 0.25,
+  "auraLeast": 2,
+  "auraWide": 3.5,
+  "auraRounds": 3
  }
 }
