@@ -6,6 +6,7 @@ import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { buildModules, stepHz, stubBoss, stubDirector, stubEnemies } from '../../src/sim/index';
 import type { Modules } from '../../src/sim/index';
+import type { Kept } from '../../src/ui/binders/g2/account';
 import { bound } from '../../src/ui/bound';
 import { chestFile, pctOf } from '../../src/ui/chest-extras';
 import { compose } from '../../src/ui/compose';
@@ -18,7 +19,7 @@ const windows = showcase.windows as unknown as Record<string, { width: number; h
 export const WINDOW_NAMES = Object.keys(windows);
 export const windowOf = (name: string) => referenceWindow(name, windows[name]!);
 export const SEED = showcase.seed;
-export const makeCore = (window = 'wide', seed = SEED, modules?: () => Modules): Core => createCore({ window: windowOf(window), seed, ...(modules ? { modules } : {}) });
+export const makeCore = (window = 'wide', seed = SEED, modules?: () => Modules, account?: Kept): Core => createCore({ window: windowOf(window), seed, ...(modules ? { modules } : {}), ...(account ? { account } : {}) });
 
 /** The registry with no foe on the field: the enemies, the director and the boss are the contract's stubs, every other module the real one. The one way a test rides a whole level to its Clear. */
 export const quietField = (): Modules => ({ ...buildModules(), enemies: stubEnemies, director: stubDirector, boss: stubBoss });
