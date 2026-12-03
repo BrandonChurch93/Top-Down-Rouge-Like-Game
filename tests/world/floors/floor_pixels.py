@@ -36,12 +36,14 @@ SEAM_TOL = 1.10
 # with the decals on: the share of all the picture's lines a tile line must not read above (PICK, mine: no plan or kit line gives it)
 SEAM_RANK = 0.99
 # PICK of the floors' builder: the shared contrast above which a mirrored or repeated shape is seen at game
-# size, in L*. Set between the readings it was calibrated on (readings.json, "calibration"): the base in its
-# two layers, where the builder's eye finds no mirror line (0.5 to 1.3 over the four windows), and pictures
-# where it does: the base in one layer alone (1.8), takes not kept (1.8, 2.1, 2.3) and the working reference
-# laid mirrored (2.2).
+# size, in L*. Set between the readings it was calibrated on (readings.json, "calibration"): the kept base
+# (take 9, crisper than take 5 and so louder in every reading) in its two layers, where the builder's eye finds
+# no mirror line (0.65 to 1.61 over the four windows; the readings above 1.5 are of kind "period", two strips
+# a whole period apart at the two far edges of a phone's window), and pictures where it does: the same base in
+# one layer alone (2.49), takes not kept in one layer (1.8, 2.1, 2.3) and the working reference laid mirrored
+# (2.2). It was 1.55 for take 5 (FLOOR 3c210fda).
 # No plan or kit line gives this number (work/reports/floors_builder.md).
-LOUD = 1.55
+LOUD = 1.75
 STRIP_L = 2.0; FINE_L = 0.08; BROAD_L = 1.0
 
 def sha(path): return hashlib.sha256(open(path, 'rb').read()).hexdigest()

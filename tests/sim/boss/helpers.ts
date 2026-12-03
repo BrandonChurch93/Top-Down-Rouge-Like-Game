@@ -109,6 +109,10 @@ export function bossFixture(with_: { rider?: boolean } = {}): BossFixture {
   };
   // The ring's wall is the rider module's (its step 5): a test of the wall takes the real one.
   if (with_.rider) modules.rider = rider;
+  // Without it the rider is the stub, who is moved by nothing; the way out from under the boss's body is the
+  // real rider's all the same (addendum 008 rule 3: one function, read by the check, copied nowhere), so that
+  // a check with the knight over the body is the game's check in every fixture.
+  else modules.rider = { ...stubs.rider, shoveWay: rider.shoveWay } as Modules['rider'];
   return { ...makeFixture({ modules }), calls, xpNeed: STUB_XP_NEED };
 }
 

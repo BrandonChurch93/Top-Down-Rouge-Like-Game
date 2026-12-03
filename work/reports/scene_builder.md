@@ -3,6 +3,110 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 15: the props' sounds, R9 (the rider's moments), no stand-in burst over a painted death, the going's tie (written Dec 3, 2:43 AM MT)
+
+Branch `agent/seam-pictures` on SEAM 2 1af14e7a (main d3960359). The whole `npm test` and `npm run build` are in
+the mail `SCENE 15 <rev>`: run on the tree that holds this file. Outside my folders: the comment on WorldItem in
+`src/contracts/world.ts` (lent by the lead's mail of 2:37 AM for R9; words only, no field).
+`src/world/`, `src/sound/`, `src/scenes/test/`, `src/sim/contract/`, `src/data/MANIFEST.json`: not touched.
+
+### What it holds
+
+- The lead's line 1 (going.test.ts l.200, 5,298 ms of 5,000 ms): already mended in 1af14e7a, and the two
+  reports (A, J) came from the tree before it. One test a window, and a named limit `LONG_TEST_MS` on the
+  long ones; what they assert is what it was. MEASURED in the whole `npm test` of 1af14e7a: the file 3,351 ms
+  for 11 tests, the longest test 769 ms. This rev's whole-run time is in the mail.
+- `src/scenes/level/prop-sounds.ts` (new), the lead's line 3. `soundingProps()`: the cues of
+  `src/data/sound.json` whose `plays_when` names "the drawn prop", in the data's order, a looping one marked
+  (`loop === 'loop'`); none typed. `PropSounds`: the scene's memory, moved once a tick of the rules. A prop
+  that comes into the rules' view gives `{ trigger: 'scene.propInView', key }` once; a looping one that
+  leaves gives `{ trigger: 'scene.propOutOfView', key }`; both again each time it comes back. In view: any of
+  the prop inside `state.view` (its place and its half size `r`). `setPropSource(find)`: who says where the
+  sounding props stand, asked once a tick with the view. `SceneModel.takeSignals()` and `LevelView.takeSignals()`
+  hand the signals since the last taking.
+- `tests/scenes/level/prop-sounds.test.ts` (new, 7 tests, 1 of them skipped on main's tree). Expected lines
+  are worked out from the data, apart from the scene's own reading. The seventh is the sound owner's proof,
+  `expect(unsent('scene', sent)).toEqual([])` and the count of `linesFrom('scene')`: it runs when
+  `src/sound/lines.ts` is in the tree (read by `import.meta.glob`, so that tsc holds without it) and is
+  skipped, visibly, until then. MEASURED with the sound's files laid in for one run and taken out again
+  (origin/agent/sound 309e551, `src/sound/` whole): 7 passed, 0 skipped; `git status` clean of them after.
+  Control, MEASURED: with the model's `this.props.tick(state)` taken out, 4 of the 6 fail.
+- R9, the rider's moments (`model.ts`; `tests/scenes/level/seam-rider.test.ts`, new, 5 tests). The `rider`
+  item carries `speed` (the length of `state.rider.vel`, L a second, 0 at a halt); `hitAt` (the tick of the
+  last riderHit; absent before the first) and with it `angle` (radians: from the body that struck to the
+  rider, where `riderHit.from` names a body that stands on the field at another place than his; else against
+  his facing, pi facing right, 0 facing left); `since` (the tick his facing was last another than at the tick
+  before; absent until it changes). `angle` is 0 while he was never hit. A reset forgets all. No pixel of
+  the stand-in rider reads them.
+- No stand-in burst over a painted death (`model.ts`, enemyKilled). Where `lookFor('enemy', look, form)`
+  answers, the dead body is listed and the scene's own burst is not laid (the bodies painter's pick, 2:20 AM).
+  A burst that a painter answers for (`lookFor('burst', form, '')`) is listed at every death, beside a
+  painted body too: the effects painter (2:38 AM) registers ('burst', ANY, ANY) and would otherwise never be
+  asked once the bodies are painted. With no painter at all the burst is the death, as before.
+  `seam-bodies.test.ts`: the three cases asserted (7 tests).
+- The going's tie (`model.ts`, startGoing; my pick taken by the lead at 1:04 AM): an elite straight above or
+  below the view's middle goes to the side the rider faces, the side the app's cue stands on
+  (`src/ui/edge-marker.ts`, `leavingOf`). New test in going.test.ts: four windows, the middle and four edges,
+  the rider facing each side: the scene's way is the cue's side every time, and both sides were decided by a
+  tie. The older test "goes faster than Run ..." read "the left" for four equal edges: it now reads the side
+  by the rider's facing.
+- Controls, MEASURED before the commit, each restored after (`cmp` with the kept file): the burst laid always
+  and the tie left as it was: 3 tests fail (the dead body's, the faster-than-Run one, the new border one).
+  One break at a time, 1 test red each: the painted burst not listed; the rider's speed 0; no way where no
+  body struck; the way towards the body; the first tick counted as a turn; the turn kept over a reset.
+
+### Stills, looked at (out/work/scene/seam/, made again on this tree)
+
+`node src/scenes/level/dev/seam-still.mjs --windows wide` and `--windows ipad,phoneUpright,phoneSideways`.
+MEASURED: all four runs exit 0, requests to another site 0 in each window. The 16 files were made on the tree
+before R9 and the painted burst's line were written; the wide four, made again after them, are the same
+bytes (`sha256sum` against the list kept before: no difference). The other twelve were not made again.
+What I see in the four `-dead` stills (sha256, first 16: wide e372f9f1f5584ed1, ipad d05943b705a41012,
+phoneUpright 33c817bd5c9af614, phoneSideways b8c7f6f9cf1c0aca):
+- No burst ring in any of the four (SEAM 2's had one over the slab).
+- At the kill's place: the white cross of the hit's spark, a gem dropped there, and in three of them the
+  lance's trace as a thin grey line to it. These are the scene's marks of the hit, not of the death.
+- Fault of the still, not of the scene: the test painter's dead body (the same picture half as tall, half as
+  strong) lies under the gem and the spark and is hard to make out at the whole picture's size. Enlarged
+  (wide, eight times) it is there: a flat teal box under the gem. The log says "dead bodies on the list 1"
+  in each.
+- The rest is as in SEAM 2: the knight, the grass tufts of the test ground, the stones, the gems.
+
+### PICKS: 7 in the files of SEAM 2 and of this rev
+
+- `src/scenes/level/bodies.ts` l.13, l.34 (as in SEAM 2).
+- `src/scenes/level/model.ts` l.362: no stand-in burst where a painter answers for the body; a painted burst
+  is listed always (was: a burst over both).
+- `src/scenes/level/model.ts` l.376: a rider's hit no body dealt throws him against his facing (new, R9).
+- `src/scenes/level/model.ts` l.742: the dead under the living (as in SEAM 2).
+- `src/scenes/level/prop-sounds.ts` l.39: "near the drawn prop" is read as in view (the sound owner's lines
+  carry in view and out of view, no distance).
+- `src/scenes/level/prop-sounds.ts` l.80: a prop is said once when it comes into view, never again "at gaps"
+  (the gap has no setting; the sound's engine can repeat a cue while its prop is in view).
+
+### NOT DONE, and needs
+
+- No signal leaves the scene in the app: `src/contracts/level-scene.ts` (the lead's) has no word for it.
+  Need: `takeSignals?(): { trigger: string; key: string }[]` on LevelScene, drained by the app after each
+  tick and handed to the sound. Until then `LevelView.takeSignals()` is there under that name.
+- No prop sounds in a real run: nobody lays a sounding prop, so nobody calls `setPropSource`. Need: the
+  painter that lays a banner, a stream, a brazier says where they stand, keyed by the cue id (or by a prop
+  name, when the sound's pairing names props). My pick for the place of that word: a query registered in
+  `src/world/index.ts` (the sheets builder's), which the scene asks instead of its own `setPropSource`.
+- R9's "or from the hit's place": the rules' `riderHit` holds no place (src/sim/contract/events.ts l.36).
+  Need: `pos` on riderHit, for a hit a mark or a shot dealt. Until then the PICK above.
+- The burst beside a painted death: two painters now meet there (Q3's death, Q7's burst). The scene lists
+  both and judges nothing; which is seen is theirs to settle, or the lead's.
+- Distance: a looping prop's cue "fades with the distance" (the data). The scene sends no distance; the
+  sound's Signal has two fields. If the sound wants it, the key cannot carry it: a third field is the sound's.
+- The floors' wiring of SCENE 14 (ground row calls `landFloorParts`, the ground item's look, `LAND_STAND_INS`
+  into the register): not in this rev; it needs one doc line in `src/contracts/world.ts` and moves the parts
+  register. Asked of the lead.
+- t22's faint ring at `fight.own.ringShown`: on the lead's word after B CAMERA. CONTRACT 3's rows (`part`,
+  `child`, R7's `state`, `until`, `card`): after it lands.
+- Standing needs, unchanged: shake-slider setter; "this hazard is a warning"; the ring's gap; the boss's
+  entry marks; weapon swings; a tell's start; sizes of ground things; `pos` on eliteWithdrawn.
+
 ## SEAM 2: the bodies' asks 2 to 6, the picture's words, the ground's reach (written Dec 3, 2:05 AM MT)
 
 Branch `agent/seam-pictures`, commit 862a1e2 on SEAM 9a597e20 (main f878077c), then main d396035 (t21) merged in.
