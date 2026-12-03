@@ -15,7 +15,9 @@ What it does, and nothing else:
      reads, so that the painter knows the line's radius);
   4. the starburst is shrunk by the gold ring's share, the two glints by that share times GLINT_SHARE; each is
      set with the middle of its brightest paint on the canvas's middle;
-  5. writes pieces/gem.png, pickup.png, burst.png, heal.png, level.png and pieces/index.json.
+  5. writes pieces/gem.png, pickup.png, burst.png and pieces/index.json; since the redraw inside LR290 the two
+     rings are measured and cut no more (a closed loop is danger's alone), and two more pieces are cut from the
+     same sheet: pieces/spark.png (a gold mote) and pieces/dash.png (a short stretch of the gold ring's line).
 No colour is repainted and nothing is painted in or out.
 """
 import hashlib, json, os
@@ -222,7 +224,9 @@ def main():
     k_heal, k_level = radius / r_heal, radius / r_level
     out, index = {}, {'sheet': SHEET, 'sha256': sha, 'canvas': CANVAS, 'unitPx': UNIT_PX, 'reach': REACH, 'radiusPx': radius,
                       'lineRadiusPainted': {'heal': r_heal, 'level': r_level}, 'share': {'heal': k_heal, 'level': k_level, 'burst': k_level, 'gem': k_level * GLINT_SHARE, 'pickup': k_level * GLINT_SHARE}, 'sizePx': {}}
-    for name, piece, k, ring in (('gem', gem, k_level * GLINT_SHARE, False), ('pickup', pickup, k_level * GLINT_SHARE, False), ('burst', burst, k_level, False), ('heal', heal, k_heal, True), ('level', level, k_level, True)):
+    # R-LR290 (the lead's ruling of Dec 3 2026, 1:52 PM MT): the two closed rings are cut no more; they are still
+    # measured, for the starburst's share and for the dash, which is cut from the gold ring's line.
+    for name, piece, k, ring in (('gem', gem, k_level * GLINT_SHARE, False), ('pickup', pickup, k_level * GLINT_SHARE, False), ('burst', burst, k_level, False)):
         small = scaled(piece, k)
         ox, oy = (small.shape[1] / 2.0, small.shape[0] / 2.0) if ring else heart(small)
         out[name] = place(small, ox, oy)

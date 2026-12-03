@@ -116,3 +116,11 @@ From left to right:
 4. A thin perfect ring of soft spring-green and pale gold light, empty and black in its middle, with a faint glow on both sides of its line and a dozen small soft motes of the same light scattered evenly along it. About two thirds as tall as the sheet.
 5. A thin perfect ring of bright golden light, empty and black in its middle, with a bright pale core to its line, a soft gold halo outside it and many very short fine rays standing outward all round it. About two thirds as tall as the sheet.
 ```
+
+## The rev of the rings and the rays (FX 17), Dec 3, 2026, 1:57 PM MT
+
+- RULED by the lead, 1:52 PM MT, on the two sheets: the three rings are inside LR290 (2) to his eye; the Smite's rays stand in place of the plain spark; ONE rev for both, as working pictures with their faults named on the sheets; two frames cut by script from a kept original are no take.
+- `cut.py` cuts `heal.png` and `level.png` no more (the two closed rings; they are still measured, for the starburst's share and the dash); `part.json` names five frames: `gem`, `pickup`, `burst`, `spark`, `dash`. MEASURED: the five pieces that stay are byte for byte what they were (sha256 before and after the run).
+- `installEffects()` names the painter of the spark of the look `smite` (`src/world/effects/index.ts`), after the guard's; the look is the scene's from its rev 8 (05e31912) on, and on a tree before it the line answers nothing.
+- NO TAKE: nothing was generated. Takes of this part: 1 made, 1 kept (`original/t1_rings.png`, generated, `gpt_image_2_6_flare`).
+- OWED: the revive's dashes under the bodies (asked of the scene, a second item `reviveFloor`); a ride with a Smite of the rules; the other three windows; a clip.

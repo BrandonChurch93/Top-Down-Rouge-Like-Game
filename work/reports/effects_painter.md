@@ -1,5 +1,12 @@
 # effects_painter: report (newest on top)
 
+## FX 17: the rings redrawn and the Smite's rays, one rev (written 1:57 PM MT, Dec 3, 2026)
+
+- RULED by the lead, 1:52 PM MT: R72's swing lands as a working picture, under the knight, in a rev paired with the scene's item kind `swing` (not this rev). The three rings are inside LR290; the revive's dashes go under the bodies (settled with the scene by one mail, sent: a second item `reviveFloor`, my pick). The Smite's rays in place of the plain spark, ONE rev with the rings, named in `installEffects()`.
+- WHAT THE REV HOLDS: the rings' redraw (3acce49e) and the rays (03e77af7) as looked at; `installEffects()` names `('spark','smite')`; `fx-rings` loses the frames `heal` and `level` (cut no more) and holds `gem`, `pickup`, `burst`, `spark`, `dash`; one row at the end of ASSETS.md's Pictures for the two cut pieces (cut by script from a generated original, `gpt_image_2_6_flare`). No take.
+- THEN: the measure of BUILD-33 11 (b) (the greatest sum the ground effects lay on one place, by window), mailed before anything is built; then the three glints, a sheet first (begun and set aside in a stash, not in this rev).
+- The numbers of the whole test are in the mail and in the section above this one once measured.
+
 ## The Smite's rays (R76): a sheet, before the rev
 
 Written 1:50 PM MT, Thursday December 3 2026 (started 2:32 AM MT). Ordered by the lead at 12:32 PM MT: "you lay the short burst of rays (GAME-PLAN-systems.md l.177) in the rev after R72, a sheet first." Branch `agent/world-effects`, on top of 3acce49e.
