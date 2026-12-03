@@ -107,7 +107,7 @@ describe('addendum 014 on the fields of land 8: the standard\'s place and the gu
       expect(nearer).toBeGreaterThan(0);
     });
 
-    it(`${level}: every post of a square about the place, on whichever side it opens, is a place a ground body may stand on: way_out_clear_L or more from every solid's edge, from the ring's wall and from the walls of the map`, () => {
+    it(`${level}: every post of a square about the place, on whichever side it opens, and every corner of it, is a place a ground body may stand on: way_out_clear_L or more from every solid's edge, from the ring's wall and from the walls of the map`, () => {
       let posts = 0;
       for (const { f, ring, solids, bounds, place } of locks(level)) {
         if (place === null) continue;
@@ -115,7 +115,8 @@ describe('addendum 014 on the fields of land 8: the standard\'s place and the gu
         const off = f.ctx.data.number('hierarch.post_offset_L');
         const clear = f.ctx.data.number('way_out_clear_L');
         for (const out of [{ x: 0, y: -1 }, { x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }]) {
-          for (const along of [-off, off]) {
+          // The two posts of the side, and the corner at its end (each corner once, going round).
+          for (const along of [-off, off, half]) {
             const post = { x: place.x + out.x * half - out.y * along, y: place.y + out.y * half + out.x * along };
             let room = ring.r - Math.hypot(post.x - ring.x, post.y - ring.y);
             for (const s of solids) room = Math.min(room, solidGap(s.shape, post.x, post.y));
