@@ -43,3 +43,31 @@ export function parseTsv(text) {
 }
 
 export const cmp = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
+// An outside address in the plan's words: a Markdown link "[words](https://...)". The made data keeps the words
+// and drops the address, so the page (which may load nothing from another site and names no outside address)
+// can import any made file. The whole text with its address is kept under provenance/, which the page never imports.
+const LINK = /\[([^\]]+)\]\((https?:\/\/(?:[^()\s]|\([^()\s]*\))+)\)/g;
+export const ADDRESS = /https?:\/\//;
+export const dropAddresses = (text) => text.replace(LINK, '$1');
+
+/** A deep copy of a value with the addresses dropped from every text (and key); each changed text is noted with its place. */
+export function withoutAddresses(v, found, at = '') {
+  if (typeof v === 'string') {
+    if (!ADDRESS.test(v)) return v;
+    const out = dropAddresses(v);
+    if (out !== v) found.push({ at, text: v });
+    return out;
+  }
+  if (Array.isArray(v)) return v.map((x, i) => withoutAddresses(x, found, `${at}/${i}`));
+  if (v && typeof v === 'object') {
+    const out = {};
+    for (const [k, x] of Object.entries(v)) {
+      const key = ADDRESS.test(k) ? dropAddresses(k) : k;
+      if (key !== k) found.push({ at: `${at}/(key)`, text: k });
+      out[key] = withoutAddresses(x, found, `${at}/${key.replace(/~/g, '~0').replace(/\//g, '~1')}`);
+    }
+    return out;
+  }
+  return v;
+}

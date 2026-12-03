@@ -1270,7 +1270,7 @@
               "raw": "Gem colours (`gem_tier_breaks`)"
             },
             "Start value": {
-              "raw": "blue up to 2, green up to 9, red 10 or more, as Vampire Survivors ([Experience Gem](https://vampire.survivors.wiki/w/Experience_Gem))"
+              "raw": "blue up to 2, green up to 9, red 10 or more, as Vampire Survivors (Experience Gem)"
             }
           },
           {
@@ -1278,7 +1278,7 @@
               "raw": "Gem edge (`gem_edge_px`, `gem_edge_rgb`)"
             },
             "Start value": {
-              "raw": "every gem is drawn with a dark outer edge 3 device px wide on the upright phone (1 pt at 3x; 2 px at computer size), colour #141018 (relative luminance under 0.01), one gem sprite for every land; the edge ring must reach at least 3:1 luminance contrast against the floor ring just outside it on every land floor, as WCAG 2.1 asks of graphical objects ([Non-text Contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)). Required by Highdawn Terrace: its gems as drawn reach only 1.39:1 on its pale floor, 3.39:1 at the worst with the edge (`research/round6/tools/gem_edge_check.py`, `research/round6/gem_edge_LA8_proof.jpg`). The edge is never the danger colour. PROPOSAL (the Terrace bodies reviewer, Round 6)"
+              "raw": "every gem is drawn with a dark outer edge 3 device px wide on the upright phone (1 pt at 3x; 2 px at computer size), colour #141018 (relative luminance under 0.01), one gem sprite for every land; the edge ring must reach at least 3:1 luminance contrast against the floor ring just outside it on every land floor, as WCAG 2.1 asks of graphical objects (Non-text Contrast). Required by Highdawn Terrace: its gems as drawn reach only 1.39:1 on its pale floor, 3.39:1 at the worst with the edge (`research/round6/tools/gem_edge_check.py`, `research/round6/gem_edge_LA8_proof.jpg`). The edge is never the danger colour. PROPOSAL (the Terrace bodies reviewer, Round 6)"
             }
           },
           {
@@ -6621,7 +6621,7 @@
         "rows": [
           {
             "Meaning": {
-              "raw": "Minimum alive at 0:00. Mad Forest's opening minimum is 15 ([Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest))."
+              "raw": "Minimum alive at 0:00. Mad Forest's opening minimum is 15 (Mad Forest)."
             },
             "Setting": {
               "raw": "`alive_min_start`"

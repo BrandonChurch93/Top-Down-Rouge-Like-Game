@@ -114,7 +114,7 @@
           "",
           "8 to 17 s into a run (LR88)",
           "same",
-          "Survivor.io's first level-up is at 8 to 17 s ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/))."
+          "Survivor.io's first level-up is at 8 to 17 s (Dumb Game Lab)."
         ],
         [
           "First chest of the first run",
@@ -1051,7 +1051,7 @@
         [
           "`alive_min_start`",
           "15",
-          "Minimum alive at 0:00. Mad Forest's opening minimum is 15 ([Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest))."
+          "Minimum alive at 0:00. Mad Forest's opening minimum is 15 (Mad Forest)."
         ],
         [
           "`alive_min_end`",
@@ -1227,11 +1227,11 @@
         ],
         [
           "Gem colours (`gem_tier_breaks`)",
-          "blue up to 2, green up to 9, red 10 or more, as Vampire Survivors ([Experience Gem](https://vampire.survivors.wiki/w/Experience_Gem))"
+          "blue up to 2, green up to 9, red 10 or more, as Vampire Survivors (Experience Gem)"
         ],
         [
           "Gem edge (`gem_edge_px`, `gem_edge_rgb`)",
-          "every gem is drawn with a dark outer edge 3 device px wide on the upright phone (1 pt at 3x; 2 px at computer size), colour #141018 (relative luminance under 0.01), one gem sprite for every land; the edge ring must reach at least 3:1 luminance contrast against the floor ring just outside it on every land floor, as WCAG 2.1 asks of graphical objects ([Non-text Contrast](https://www.w3.org/WAI/WCAG21/Understanding/non-text-contrast.html)). Required by Highdawn Terrace: its gems as drawn reach only 1.39:1 on its pale floor, 3.39:1 at the worst with the edge (`research/round6/tools/gem_edge_check.py`, `research/round6/gem_edge_LA8_proof.jpg`). The edge is never the danger colour. PROPOSAL (the Terrace bodies reviewer, Round 6)"
+          "every gem is drawn with a dark outer edge 3 device px wide on the upright phone (1 pt at 3x; 2 px at computer size), colour #141018 (relative luminance under 0.01), one gem sprite for every land; the edge ring must reach at least 3:1 luminance contrast against the floor ring just outside it on every land floor, as WCAG 2.1 asks of graphical objects (Non-text Contrast). Required by Highdawn Terrace: its gems as drawn reach only 1.39:1 on its pale floor, 3.39:1 at the worst with the edge (`research/round6/tools/gem_edge_check.py`, `research/round6/gem_edge_LA8_proof.jpg`). The edge is never the danger colour. PROPOSAL (the Terrace bodies reviewer, Round 6)"
         ],
         [
           "Merge (`gem_merge_over`)",
@@ -5359,15 +5359,15 @@
         [
           "D1",
           "Gold scale",
-          "STATED: coin 1, bag 10, rich bag 100 ([Pickups](https://vampire.survivors.wiki/w/Pickups)); chests 100 to 200, 300 to 600, 500 to 1,000 ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)); 500 for completing a stage ([Stages](https://vampire.survivors.wiki/w/Stages))",
-          "STATED: coin 10, cluster 30, bag 100 ([Pocket Gamer](https://pocketgamer.io/best-ways-to-get-gold-all-methods-and-tips/)); 2,500 gold for a lost run ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/))",
+          "STATED: coin 1, bag 10, rich bag 100 (Pickups); chests 100 to 200, 300 to 600, 500 to 1,000 (Treasure Chest); 500 for completing a stage (Stages)",
+          "STATED: coin 10, cluster 30, bag 100 (Pocket Gamer); 2,500 gold for a lost run (Dumb Game Lab)",
           "The drawn scale: coin 1, pouch 10, purse 50, chests 60, 150, 250, clear 150, prices in the hundreds and thousands",
           "Both games pay in hundreds; a results screen counting up to 1,200 feels like a reward, and every drawn sample stays right."
         ],
         [
           "D2",
           "Knight health 100, 0.50 s safety after a hit, armour flat with a floor",
-          "STATED: 100 health, 240 ms invulnerability after a hit, armour flat, up to 50 ([Stats](https://vampire.survivors.wiki/w/Stats))",
+          "STATED: 100 health, 240 ms invulnerability after a hit, armour flat, up to 50 (Stats)",
           "UNKNOWN",
           "100 health, 0.50 s rider-wide, armour 0.6 a rank (3 at most), a hit never under half",
           "100 makes the class shares easy to read. A longer grace than VS, because a dense crowd on a phone should not shred the rider in a quarter second; agreed with the behaviours part. Armour is capped low so it never removes contact damage, which in the model made late lands trivial."
@@ -5375,7 +5375,7 @@
         [
           "D3",
           "Riding speed 4.0 L/s and the class speeds",
-          "STATED: speeds are relative to the player's (move 100%) ([Stats](https://vampire.survivors.wiki/w/Stats)); a Pipistrello moves at 140 and a Zombie at 100 ([Pipeestrello](https://vampire.survivors.wiki/w/Pipeestrello), [Zombie](https://vampire.survivors.wiki/w/Zombie))",
+          "STATED: speeds are relative to the player's (move 100%) (Stats); a Pipistrello moves at 140 and a Zombie at 100 (Pipeestrello, Zombie)",
           "UNKNOWN",
           "Spine shares 0.45 to 1.10 of 4.0 L/s",
           "Only Sprint is faster than the knight and only in bursts, so riding away always works and charges are a dodge, not a chase."
@@ -5383,7 +5383,7 @@
         [
           "D4",
           "Pickup reach 1.5 L",
-          "STATED: base magnet 30 ([Stats](https://vampire.survivors.wiki/w/Stats)); Magnet PowerUp +25% a rank ([PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
+          "STATED: base magnet 30 (Stats); Magnet PowerUp +25% a rank (PowerUps)",
           "UNKNOWN",
           "1.5 L, +10% a rank",
           "A small reach makes riding over the field worth doing; the upgrade is a comfort, not a must."
@@ -5391,23 +5391,23 @@
         [
           "D5",
           "Experience curve",
-          "STATED: 5 for level 2, then +10 a level to 20, +13 to 40, +16 after, with extra jumps at 20 and 40 ([Level up](https://vampire.survivors.wiki/w/Level_up))",
-          "STATED: first level-up at 8 to 17 s, level 3 at 1:10, level 4 at 1:56 ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/))",
+          "STATED: 5 for level 2, then +10 a level to 20, +13 to 40, +16 after, with extra jumps at 20 and 40 (Level up)",
+          "STATED: first level-up at 8 to 17 s, level 3 at 1:10, level 4 at 1:56 (Dumb Game Lab)",
           "8 + 10 (n - 1) + floor(0.6 (n - 1)^2) (`xp_first` 8, LR88); target first card 8 to 17 s, from Survivor.io; MEASURED first card at 11 s on land 1 level 1 in every run, inside the target, the same 8 to 17 s band the systems file uses; 27 to 34 cards per 10 minute clear",
           "Starts close to VS so the first minute is full of choices, with the first card where Survivor.io puts its first level-up (LR88), then slows smoothly with no sudden jump. Above the repo's older band of 16 to 24 picks because 6 + 6 slots need more picks to reach evolutions."
         ],
         [
           "D6",
           "No full build inside one 10 minute level",
-          "STATED: 30 minute stages ([Stages](https://vampire.survivors.wiki/w/Stages)) give room for a full build late",
-          "STATED: 15 minute chapters, chests at 5, 10 and completion ([Pocket Gamer](https://pocketgamer.io/best-ways-to-get-gold-all-methods-and-tips/))",
+          "STATED: 30 minute stages (Stages) give room for a full build late",
+          "STATED: 15 minute chapters, chests at 5, 10 and completion (Pocket Gamer)",
           "About 36 to 42 of 60 rank points at a 10 minute clear; full build rare in a 15 minute lord level",
           "Every card stays a real choice to the end of the level."
         ],
         [
           "D7",
           "Permanent upgrades: 10 kinds, 5 ranks, price base x rank weight, free refunds, expected rider derived from gold",
-          "STATED: 16 PowerUps with costs Initial x (1 + Bought) + floor(20 x 1.1^TotalBought); full set 42,965,380 gold ([PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
+          "STATED: 16 PowerUps with costs Initial x (1 + Bought) + floor(20 x 1.1^TotalBought); full set 42,965,380 gold (PowerUps)",
           "UNKNOWN for its talent costs",
           "HIS agreed shape; prices without the global surcharge; rank weights 0.2, 2.0, 3.0, 4.2, 5.6 (D46); refunds free",
           "A price that rises only with its own rank is easy to plan; free refunds let a player try a different plan without fear. Deriving the expected rider from gold keeps the economy and the difficulty honest with each other."
@@ -5415,15 +5415,15 @@
         [
           "D8",
           "Defeat keeps 75% of run gold",
-          "STATED: completing a stage pays 500 gold plus 100 per unused revival ([Stages](https://vampire.survivors.wiki/w/Stages)); what a death keeps is UNKNOWN from the pages opened",
-          "STATED: a lost run paid 2,500 gold and 1,000 EXP ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/))",
+          "STATED: completing a stage pays 500 gold plus 100 per unused revival (Stages); what a death keeps is UNKNOWN from the pages opened",
+          "STATED: a lost run paid 2,500 gold and 1,000 EXP (Dumb Game Lab)",
           "75% plus survival quarters plus 10; HIS: \"if you die, you lose a portion of your gold\" (Nov 27, about 7:20 PM MT)",
           "A defeat always pays, so dying is progress, as Brandon asked. The 25% loss keeps a clear worth more."
         ],
         [
           "D9",
           "Chest items 1, 3 or 5 at 80%, 17%, 3%",
-          "STATED: Silver Bat odds of 3% and 10% for bigger chests, rising ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
+          "STATED: Silver Bat odds of 3% and 10% for bigger chests, rising (Treasure Chest)",
           "UNKNOWN",
           "`chest_odds` from `research/round3/rules.md`; boss chests from level 5 better",
           "Rare 5 chests stay exciting; the evolution rides on the chest either way."
@@ -5431,16 +5431,16 @@
         [
           "D10",
           "Director: minimum alive plus flow",
-          "STATED: Mad Forest holds a minimum of 15 at 0:00 rising to about 100 by minute 8, spawn checks every 1.0 to 0.5 s ([Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest), [Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/))",
-          "STATED: about 25 on screen at 0:30, 60 to 80 at 1:30 to 2:00 ([Dumb Game Lab](https://dumbgamelab.com/ref/en/survivor-io/))",
+          "STATED: Mad Forest holds a minimum of 15 at 0:00 rising to about 100 by minute 8, spawn checks every 1.0 to 0.5 s (Mad Forest, Game Design Lab)",
+          "STATED: about 25 on screen at 0:30, 60 to 80 at 1:30 to 2:00 (Dumb Game Lab)",
           "15 rising to 130 (lord level 140), plus 40 to 200 a minute",
           "The screen is never empty, and a strong build sees more enemies to cut through, which is the fun of the kind."
         ],
         [
           "D11",
           "On-screen caps 150, 220, 300",
-          "STATED: soft cap 300, hard 500 ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/))",
-          "STATED: its store text advertises 1000+ monsters at once ([App Store](https://apps.apple.com/us/app/survivor-io/id1528941310))",
+          "STATED: soft cap 300, hard 500 (Game Design Lab)",
+          "STATED: its store text advertises 1000+ monsters at once (App Store)",
           "Phone 150, iPad 220, computer 300; events higher",
           "The marks must stay readable on a phone; the repo's plan put 120 to 220 as peaks with 300 as the stress test (`research/round2/balance_and_testing_plan.md`). Brotato caps near 100 (`research/systems/enemy_spawn_researcher.md`)."
         ],
@@ -5455,7 +5455,7 @@
         [
           "D13",
           "Spawn in a ring just off screen, half ahead of travel",
-          "STATED: a ring just outside the screen ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/))",
+          "STATED: a ring just outside the screen (Game Design Lab)",
           "UNKNOWN",
           "Ring 0.75 L past the edge, half in the 120 degree arc ahead",
           "Riding away never leaves the screen empty, and nothing pops in on top of the knight without a landing ring."
@@ -5463,7 +5463,7 @@
         [
           "D14",
           "Far-behind enemies move ahead; bosses come back",
-          "STATED: far enemies despawn, bosses are teleported back ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/))",
+          "STATED: far enemies despawn, bosses are teleported back (Game Design Lab)",
           "UNKNOWN",
           "Removed past 4.00 L outside the screen for 4.00 s and spawned again ahead; elites and bosses brought back to the edge",
           "No lost budget, no boss left behind."
@@ -5471,7 +5471,7 @@
         [
           "D15",
           "Not adaptive",
-          "STATED: no dynamic difficulty ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/))",
+          "STATED: no dynamic difficulty (Game Design Lab)",
           "UNKNOWN",
           "Never reads health, ranks or wealth",
           "A clear is earned and an upgrade is felt; the lords file asks for the same."
@@ -5479,7 +5479,7 @@
         [
           "D16",
           "Boss health fixed by land, level and slot; bosses take 60% of the growth",
-          "STATED: many bosses use health x player level, locked at spawn ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/)); the Glowing Bat has 50 health x level ([Pipeestrello](https://vampire.survivors.wiki/w/Pipeestrello))",
+          "STATED: many bosses use health x player level, locked at spawn (Game Design Lab); the Glowing Bat has 50 health x level (Pipeestrello)",
           "UNKNOWN",
           "Fixed health; middle boss about 30 to 70 s, lord about 130 to 180 s",
           "Leveling up never makes a boss longer, and every boss can be tuned to a fight length."
@@ -5487,15 +5487,15 @@
         [
           "D17",
           "Scaling by clock, level and land, with damage growing slower than health",
-          "STATED: Mad Forest adds new, tougher enemy types minute by minute and its enemies move at 1.1 times speed ([Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest))",
-          "STATED: the guide says chapter 20's monster damage and health practically double against chapter 19 ([mTurboGamer](https://mturbogamer.com/2026/08/survivor-io-level-20-guide/))",
+          "STATED: Mad Forest adds new, tougher enemy types minute by minute and its enemies move at 1.1 times speed (Mad Forest)",
+          "STATED: the guide says chapter 20's monster damage and health practically double against chapter 19 (mTurboGamer)",
           "Health +70% over the clock, +9% a level, +15% a land; damage +3% and +7%",
           "Smooth steps, no surprise doubling. Damage grows slower than health so late lands are about reading more enemies, not dying to two touches."
         ],
         [
           "D18",
           "A new land resets toward easy",
-          "STATED: every VS stage opens with a low minimum ([Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest))",
+          "STATED: every VS stage opens with a low minimum (Mad Forest)",
           "See D17: walls are later chapters, not the first waves",
           "Land k+1 level 1 is easier than land k level 9",
           "A breather and a lesson after each lord, instead of a second wall."
@@ -5503,7 +5503,7 @@
         [
           "D19",
           "Events: stampede, ring or wall, ambush, gold runner",
-          "STATED: Flower Wall rings at 5:00 and 10:00 ([Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest))",
+          "STATED: Flower Wall rings at 5:00 and 10:00 (Mad Forest)",
           "UNKNOWN beyond elites and bosses",
           "Four events on a clock, each with its warning; HoloCure formations and Brotato's 1 s spawn warning as models (`research/systems/enemy_spawn_researcher.md`)",
           "Moments that change how the player rides, never a hit without a mark."
@@ -5512,14 +5512,14 @@
           "D20",
           "Elite times",
           "UNKNOWN (VS uses bosses on the minute)",
-          "STATED: 15 minute chapters put elites at 2, 9, 11, 12, 13 minutes and bosses at 5, 10, 15 ([Phasecast video](https://www.youtube.com/watch?v=CLXNNX_Vkys))",
+          "STATED: 15 minute chapters put elites at 2, 9, 11, 12, 13 minutes and bosses at 5, 10, 15 (Phasecast video)",
           "The team lead's times, kept: no elite 30 s before or 15 s after a boss",
           "Survivor.io bunches elites late; ours are spread so a chest comes every 75 to 105 s, and each boss has its own space."
         ],
         [
           "D21",
           "Food heals 30 about every 70 s",
-          "STATED: Floor Chicken restores 30 health, from light sources ([Floor Chicken](https://vampire.survivors.wiki/w/Floor_Chicken))",
+          "STATED: Floor Chicken restores 30 health, from light sources (Floor Chicken)",
           "UNKNOWN",
           "30, from breakable props, about every 70 s",
           "Health comes back by playing, so a bad minute is not the end."
@@ -5527,15 +5527,15 @@
         [
           "D22",
           "The lord is the wall: 25 to 50% first attempt for the expected rider, with the Revive owned from land 4 (LR47)",
-          "STATED: Revival revives once with 50% health ([PowerUps](https://vampire.survivors.wiki/w/PowerUps)); a stage's difficulty with a revive owned is not stated",
-          "STATED: chapter 20 is a known wall ([mTurboGamer](https://mturbogamer.com/2026/08/survivor-io-level-20-guide/))",
+          "STATED: Revival revives once with 50% health (PowerUps); a stage's difficulty with a revive owned is not stated",
+          "STATED: chapter 20 is a known wall (mTurboGamer)",
           "MEASURED at 600 seeds (95% interval about 4 points either way): 42.8 to 52.2% first attempt; met in six lands, at the edge in lands 5 and 6 (52.2 and 51.7%; intervals 48.2 to 56.2 and 47.7 to 55.7 reach the band, so no trim under LR93); 1.9 to 2.6 attempts in the campaign. The planner's proposal that each land's lord is the wall is one Brandon agreed to: \"I agree with your recommendations. Sounds great\" (HIS, Nov 27, about 6:23 PM MT)",
           "A lord is a goal worth a few tries; never so hard that the gold of a defeat cannot close the gap. Tuned for the rider who owns the Revive (LR87), because the expected rider buys it before land 4 (in the campaign, at land 3's lord: beaten 5 times, he buys it before attempt 6)."
         ],
         [
           "D23",
           "Store total a little under what the campaign pays",
-          "STATED: PowerUps total 42,965,380 gold ([PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
+          "STATED: PowerUps total 42,965,380 gold (PowerUps)",
           "UNKNOWN",
           "229,750 gold for everything; MEASURED 274,363 earned in the campaign (107 attempts, 21.9 hours), so 44,613 to spare and everything bought in early land 8 (an estimate for the modelled rider)",
           "Nobody has to grind after the story; the spare comes from the defeats of the harder lands 4 to 8, which Brandon asked to pay, and it lets the last ranks arrive before land 8's lord rather than after it. Lowering gold to remove it would make the lords of lands 7 and 8 harder for the same rider."
@@ -5543,7 +5543,7 @@
         [
           "D24",
           "Weapon rank 5 is 2.7 times rank 1; evolved 4.5 times",
-          "STATED: the Whip deals 10 every 1.35 s and gains +5 on several levels ([Whip](https://vampire.survivors.wiki/w/Whip))",
+          "STATED: the Whip deals 10 every 1.35 s and gains +5 on several levels (Whip)",
           "UNKNOWN",
           "Rank multipliers 1.00 to 2.70, evolved 4.5, more targets",
           "Every rank is felt; the evolution is a clear jump."
@@ -5567,8 +5567,8 @@
         [
           "D27",
           "Gold carriers instead of gold from every kill",
-          "STATED: coin 1, bag 10, rich bag 100 ([Pickups](https://vampire.survivors.wiki/w/Pickups)); which enemies drop them is UNKNOWN from the pages opened",
-          "STATED: coins drop on the field ([Pocket Gamer](https://pocketgamer.io/best-ways-to-get-gold-all-methods-and-tips/))",
+          "STATED: coin 1, bag 10, rich bag 100 (Pickups); which enemies drop them is UNKNOWN from the pages opened",
+          "STATED: coins drop on the field (Pocket Gamer)",
           "1 regular in 50 carries a coin, marked by a glint; the systems part's rule",
           "The glint makes gold a choice to ride for."
         ],
@@ -5599,7 +5599,7 @@
         [
           "D31",
           "Single purchases bought once and kept for good (LR21)",
-          "STATED: Revival revives once with 50% health, 1 rank, 10,000 gold; Reroll 5 ranks from 1,000 ([PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
+          "STATED: Revival revives once with 50% health, 1 rank, 10,000 gold; Reroll 5 ranks from 1,000 (PowerUps)",
           "UNKNOWN",
           "Revive 15,000, Extra Reroll 6,000, Chest redraw 6,000 (one charge a run, LR21 revised), each paid once; one revive in every run at 50% health with 2.0 s of safety; the expected rider buys the Revive when the gold it keeps out of ranks reaches 15,000, which MEASURED is land 3 level 10 at attempt 6: beaten 5 times by the land 3 lord, he buys it between attempts and comes back with a second life (60,009 earned); it is the expected rider's first single purchase (LR87)",
           "A revive bought again after every use would be a toll on losing; bought once, it is a goal that makes every later run safer."
@@ -5615,7 +5615,7 @@
         [
           "D33",
           "The Revive stays a whole second life, also in lord fights (LR21, LR87); lands 4 to 8 are tuned for the rider who owns it; LR87 withdraws the second half of LR47, and both riders are still reported",
-          "STATED: Revival revives once with 50% health for 10,000 gold ([PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
+          "STATED: Revival revives once with 50% health for 10,000 gold (PowerUps)",
           "UNKNOWN from the pages opened",
           "MEASURED at 600 seeds: with the Revive, lords 42.8 to 52.2% (lands 4 to 8); without it and with its 15,000 in ranks, 27.8% in land 4, 28.2% in land 5 and 19.7 to 23.8% in lands 6 to 8, so a rider who skips it needs about twice the attempts at each of those lords; the Revive is worth about 45,000 gold of ranks in land 4, about 90,000 in land 5, and more than any ranks can buy in lands 6 to 8. Lowering its health to 30% or 20% hardly moved it (an earlier round's test)",
           "A revive that gives a whole second life cannot also leave a rider who skips it in the same band. The lead keeps the whole second life (LR87), so the bands are kept for the rider most players will be: the Revive is the first single the expected rider buys (D31). The no-Revive rider is reported, not tuned, so the cost of skipping it stays visible for the play review."
@@ -5631,8 +5631,8 @@
         [
           "D35",
           "Revive-era per-land factors from land 4, with boss and lord strikes rising most",
-          "STATED: stages scale health, speed and mix by time and stage ([Stages](https://vampire.survivors.wiki/w/Stages))",
-          "STATED: chapter 20's monster damage and health practically double against chapter 19 ([mTurboGamer](https://mturbogamer.com/2026/08/survivor-io-level-20-guide/))",
+          "STATED: stages scale health, speed and mix by time and stage (Stages)",
+          "STATED: chapter 20's monster damage and health practically double against chapter 19 (mTurboGamer)",
           "Six named per-land tuples (section 5); waves x1.15 to 1.20, crowd x1.08 to 1.10, boss strikes x1.50 to 1.60, lord strikes x1.04 to 1.30",
           "MEASURED at 150 seeds: in lands 4 to 8 the Revive is spent in a boss or lord fight in 65 to 76% of first attempts at the lord level, so the second life is earned or lost in the fights. Raising the fights more than the waves keeps the waves readable and the wall at the lord. Each land has its own row because each lord's own card tempo differs."
         ],
@@ -5647,7 +5647,7 @@
         [
           "D37",
           "Chest redraw 6,000, one charge a run (LR21 revised)",
-          "STATED: Reroll from 1,000 a rank, a count per run ([PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
+          "STATED: Reroll from 1,000 a rank, a count per run (PowerUps)",
           "UNKNOWN",
           "6,000, the same as Extra Reroll",
           "Both are now one charge a run of about the same worth; 8,000 was priced for a redraw on every chest."
@@ -5655,7 +5655,7 @@
         [
           "D38",
           "Skip pays 10% of the experience of the level that earned the hand",
-          "STATED: Skip lets the player skip a level-up choice and get experience instead; Reroll and Banish, where they give experience, give 20% of the next level ([Skip](https://vampire.survivors.wiki/w/Skip)); the exact Skip amount is not stated on that page",
+          "STATED: Skip lets the player skip a level-up choice and get experience instead; Reroll and Banish, where they give experience, give 20% of the next level (Skip); the exact Skip amount is not stated on that page",
           "UNKNOWN",
           "`skip_xp_share` = 0.10",
           "A skip must never be a trap (it pays something) nor a better choice than a card (it pays little), so a full build is not rushed by skipping."
@@ -5663,7 +5663,7 @@
         [
           "D39",
           "Helper heal caps 0.25 and 0.15 health a second (LR48)",
-          "STATED: Pummarola gives +0.2 Recovery a level ([Passive items](https://vampire.survivors.wiki/w/Passive_items))",
+          "STATED: Pummarola gives +0.2 Recovery a level (Passive items)",
           "UNKNOWN",
           "`mutation_heal_cap_per_s` 0.25, `kill_heal_cap_per_s` 0.15: the cap, at most 24 health a minute together, is the rule (LR89), MEASURED as arithmetic; MEASURED pooled by land for the expected and all-upgrades riders only, the lowest fight damage is 29 a minute (ratio 1.19); per caller UNKNOWN, since a pooled median is not a floor; a play-test item, lever: lower the two caps",
           "Healing from kills must work in every fight, or the Holy line reads as broken exactly where sustain matters; it should stay under what the fight deals, so that stalling a fight does not pay. 24 stays under every pooled fight the model measures, for the expected and all-upgrades riders, the only two the check runs; whether it stays under each caller's own fight is UNKNOWN until play, and if a caller sits under it, the two caps come down."
@@ -5671,7 +5671,7 @@
         [
           "D40",
           "Runner payments: escape pays 0.75 of a level; a caught Runner's war chest pays 300 gold and 3 or 5 items; spilled coins at most 120 a fight",
-          "STATED: Treasure Chests hold 1, 3 or 5 items ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest))",
+          "STATED: Treasure Chests hold 1, 3 or 5 items (Treasure Chest)",
           "UNKNOWN",
           "`runner.escape_payout_levels` 0.75, `war_chest_gold` 300, `war_chest_odds` 85/15, `runner.trail_gold_cap` 120 x the land factor",
           "LR32: the lost war chest is the price, and half a middle boss's experience keeps one miss from spoiling the run. The cap stops a long chase from paying more than the catch."
@@ -5679,7 +5679,7 @@
         [
           "D41",
           "Fallbacks when nothing is left: a 10% heal or 25 gold; a chest item with no legal rank pays 25 gold",
-          "STATED: Vampire Survivors offers a coin bag or a Floor Chicken when nothing is left (LR24's record; [Pickups](https://vampire.survivors.wiki/w/Pickups))",
+          "STATED: Vampire Survivors offers a coin bag or a Floor Chicken when nothing is left (LR24's record; Pickups)",
           "UNKNOWN",
           "`full_build_heal` 0.10, `full_build_gold` 25, `chest_overflow_gold` 25, times the land factor",
           "A full build still feels a pick; the gold is small so a full build is never farmed for gold."
@@ -5703,7 +5703,7 @@
         [
           "D44",
           "Lord health calibrated per land to the lords file's kill targets",
-          "STATED: many bosses use health times player level, locked at spawn ([Game Design Lab](https://teemo.dev/game-design/vampire-survivors/systems/spawn-director/))",
+          "STATED: many bosses use health times player level, locked at spawn (Game Design Lab)",
           "UNKNOWN",
           "`lord_hp_land_mult` 1.096, then 1.000 to 1.191; MEASURED at 600 seeds, kill times 126 to 185 s against targets 130 to 180 s, each within 15 s",
           "The lords file sizes each fight from its card loops (three phases, four loops each); health follows that length. The model plays no loops, so whether a kill time of 126 to 185 s gives each phase its loops is UNKNOWN until play. Land 1 rose from 0.961 because LR58's cheap first ranks bring 13 ranks to its lord instead of 8."
@@ -5719,7 +5719,7 @@
         [
           "D46",
           "Rank prices weighted 0.2, 2.0, 3.0, 4.2, 5.6 of the base (LR58), all 50 ranks still 169,500",
-          "STATED: the stat PowerUps start at 200 to 900 gold (Might, Max Health, Recovery and Greed 200; Area, Speed, Duration and Magnet 300; Armor, Move Speed and Luck 600; Cooldown and Growth 900), and each next rank costs more: Initial x (1 + Bought) plus a surcharge that grows with every PowerUp bought ([PowerUps](https://vampire.survivors.wiki/w/PowerUps))",
+          "STATED: the stat PowerUps start at 200 to 900 gold (Might, Max Health, Recovery and Greed 200; Area, Speed, Duration and Magnet 300; Armor, Move Speed and Luck 600; Cooldown and Growth 900), and each next rank costs more: Initial x (1 + Bought) plus a surcharge that grows with every PowerUp bought (PowerUps)",
           "UNKNOWN from the pages opened",
           "Rank 1 costs 160 to 280; MEASURED: a defeat on land 1 level 1 at 5:00 banks 280 to 537 (median 328), enough for rank 1 of any one kind if the player spends the whole wallet (seven cost less, three exactly 280); from 6:00 more than rank 1 of any kind. The model's own 75% rule buys no rank from a 280 defeat (210 is under damage's 280); defeats before 5:00 are not measured",
           "LR58 asks that a first defeat at or after the first boss buys something. A cheap first rank, as in VS, turns the first loss into the first upgrade; the cost moves to ranks 4 and 5, where the player already knows what he wants. The sum stays the same so the campaign's length and the spare (D23) hold."

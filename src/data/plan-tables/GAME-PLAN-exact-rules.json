@@ -483,200 +483,200 @@
       "rows": [
         [
           "A1 to A3, A5: rank and legal items",
-          "STATED: ordinary offers fill the build and no more ordinary item upgrades are offered on a maxed build; Limit Break is a separate rule ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
-          "STATED: active and passive slots are separate; most skills have five base levels plus a separate EVO for active items ([Skills](https://survivorio.fandom.com/wiki/Skills), [Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "STATED: ordinary offers fill the build and no more ordinary item upgrades are offered on a maxed build; Limit Break is a separate rule (Level Up).",
+          "STATED: active and passive slots are separate; most skills have five base levels plus a separate EVO for active items (Skills, Level Winner).",
           "Use separate rows and a cap, with no duplicate owned item or reacquiring a fusion parent. A freed slot visibly changes what can be picked. Chest ranks improve the current build rather than making the player buy a new build at random."
         ],
         [
           "A4, B1, B5: queued offers and input safety",
-          "STATED: the draft pauses action and offers a short safety window afterward; how all queued input is gated is UNKNOWN ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
-          "STATED: an older player report describes the level-up screen stopping the clock; precise input timing and how a queue is drawn are UNKNOWN ([timer discussion](https://www.reddit.com/r/Survivorio/comments/y78ark/15_minutes_of_game_play_why/)).",
+          "STATED: the draft pauses action and offers a short safety window afterward; how all queued input is gated is UNKNOWN (Level Up).",
+          "STATED: an older player report describes the level-up screen stopping the clock; precise input timing and how a queue is drawn are UNKNOWN (timer discussion).",
           "Earn levels now, draw later with the latest build, freeze the chain, and require a fresh press. An XP pickup streak gives useful decisions without a stray double pick."
         ],
         [
           "B2, B4: offer guarantees and weight",
-          "STATED: choices have weighting and Luck may make a fourth slot; the published roll order does not establish the same opening guarantees ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
-          "STATED: the older guide says three choices and a higher chance of upgrades as slots fill; a specific opening weapon guarantee is UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "STATED: choices have weighting and Luck may make a fourth slot; the published roll order does not establish the same opening guarantees (Level Up).",
+          "STATED: the older guide says three choices and a higher chance of upgrades as slots fill; a specific opening weapon guarantee is UNKNOWN (Level Winner).",
           "Three unique offers with protected opening access to weapons and mature access to upgrades when legal. Count what the player sees, not how often a screen was redrawn, and do not leak a failed guarantee into a later hand."
         ],
         [
           "B3, C1: too few item cards",
-          "STATED: when upgrades are gone, the fallback is gold or Floor Chicken outside Limit Break; Reroll and Skip then do not appear ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
-          "STATED: the guide describes three choices and finite skill ranks; short-hand fallback and max-build tools are UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "STATED: when upgrades are gone, the fallback is gold or Floor Chicken outside Limit Break; Reroll and Skip then do not appear (Level Up).",
+          "STATED: the guide describes three choices and finite skill ranks; short-hand fallback and max-build tools are UNKNOWN (Level Winner).",
           "Fill missing places with Heal then Gold without making up an item. Keep the choice and show unavailable tools honestly. Full health does not force a player to Heal."
         ],
         [
           "B5, C6: visible labels, focus and copy",
-          "STATED: ordinary level-up cards communicate levels and known evolution partners; no equivalent held-card state established ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
-          "STATED: the card guide describes synergy text under a pick; exact prompts across every input device are UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "STATED: ordinary level-up cards communicate levels and known evolution partners; no equivalent held-card state established (Level Up).",
+          "STATED: the card guide describes synergy text under a pick; exact prompts across every input device are UNKNOWN (Level Winner).",
           "Label action, type, rank and partner directly; use equipped frames as cosmetics, not a hidden legend. Show all options and explain disabled states before any action spends a use."
         ],
         [
           "C1, C2: Reroll and per-run charges",
-          "STATED: Reroll redraws options and PowerUps grant uses per run; the PowerUp table is a source of uses, not evidence for all ways to get them ([Level Up](https://vampire.survivors.wiki/w/Level_up), [PowerUps](https://vampire.survivors.wiki/w/PowerUps)).",
-          "STATED: the older guide says Reroll needs a particular evolution. Exact current price, charge and mode rules are UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "STATED: Reroll redraws options and PowerUps grant uses per run; the PowerUp table is a source of uses, not evidence for all ways to get them (Level Up, PowerUps).",
+          "STATED: the older guide says Reroll needs a particular evolution. Exact current price, charge and mode rules are UNKNOWN (Level Winner).",
           "A free initial use and permanent extra upgrade give a fair pivot. Preserve promised choices and never spend for an unchanged set."
         ],
         [
           "C3: Hold and release",
-          "UNKNOWN: no comparable ordinary draft Hold established by [Level Up](https://vampire.survivors.wiki/w/Level_up).",
-          "UNKNOWN: no comparable ordinary draft Hold established by [Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/).",
-          "A one-hand reserve gives a way to choose one useful card without losing the next. Refund an invalid reserve, not a delivered one. A separate genre example holds a trait until taken ([Halls of Torment Memorize](https://hot.fandom.com/wiki/Potion)); ours is a narrower, clearer next-hand promise."
+          "UNKNOWN: no comparable ordinary draft Hold established by Level Up.",
+          "UNKNOWN: no comparable ordinary draft Hold established by Level Winner.",
+          "A one-hand reserve gives a way to choose one useful card without losing the next. Refund an invalid reserve, not a delivered one. A separate genre example holds a trait until taken (Halls of Torment Memorize); ours is a narrower, clearer next-hand promise."
         ],
         [
           "A5, C4: carried versus new Banish",
-          "STATED: a carried banished item stays, cannot rank up from ordinary chests, and the draft remains available; the wiki notes exceptions such as Limit Break ([Banish](https://vampire.survivors.wiki/w/Banish), [Level Up](https://vampire.survivors.wiki/w/Level_up)).",
-          "UNKNOWN: equivalent lasting Banish not established in the ordinary skill guide ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "STATED: a carried banished item stays, cannot rank up from ordinary chests, and the draft remains available; the wiki notes exceptions such as Limit Break (Banish, Level Up).",
+          "UNKNOWN: equivalent lasting Banish not established in the ordinary skill guide (Level Winner).",
           "Keep the pick and warn explicitly about freezing carried ranks. Do not remove already paid-for rank, gear or a recipe requirement already met."
         ],
         [
           "C5: Skip",
-          "STATED: Skip passes and keeps some XP; the cited page does not give the amount ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
-          "STATED: the older guide says one cannot skip an ordinary choice ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)); current all-mode behaviour UNKNOWN.",
+          "STATED: Skip passes and keeps some XP; the cited page does not give the amount (Level Up).",
+          "STATED: the older guide says one cannot skip an ordinary choice (Level Winner); current all-mode behaviour UNKNOWN.",
           "Skip is free but returns just the configured part of this hand's paid XP. No new chance at the guarantee, no second gain multiplier and no hidden reroll by endlessly passing."
         ],
         [
           "D1, D2: where and when chests pay",
-          "STATED: treasure counts and early scripted chests depend on source and early openings ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
-          "STATED: bosses and elite-like minibosses drop ordinary chests with 1, 3 or 5 owned-item rewards ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "STATED: treasure counts and early scripted chests depend on source and early openings (Treasure Chest).",
+          "STATED: bosses and elite-like minibosses drop ordinary chests with 1, 3 or 5 owned-item rewards (Level Winner).",
           "Reward actual kills. Use stage-specific encounter schedules and a first-run opening gift but don't guarantee the player a kill or imply all scheduled chests will be collected. Waiting to open gives the player recipe control."
         ],
         [
           "D3, D4: readiness, evolution and fusion",
-          "STATED: some qualifying chests can evolve or unite; the usual later gate has exceptions, and unions remove their parents and occupy one slot ([Evolution](https://vampire.survivors.wiki/w/Evolution), [Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
-          "STATED: some EVOs may appear on level-up and the full Drone A and B combination frees a skill slot ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/), [AllClash EVO guide](https://www.allclash.com/survivor-io-evo-skill-guide-tier-list/)).",
+          "STATED: some qualifying chests can evolve or unite; the usual later gate has exceptions, and unions remove their parents and occupy one slot (Evolution, Treasure Chest).",
+          "STATED: some EVOs may appear on level-up and the full Drone A and B combination frees a skill slot (Level Winner, AllClash EVO guide).",
           "Any chest can offer an already-ready transformation. Show each with its costs, slot change, mutation and closure, or keep the ranks by deferring. Fix readiness before rewards so a preview is a real decision, not a hidden chain."
         ],
         [
           "D5: rank order and overflow",
-          "STATED: Treasure Chests substitute coin bags on a maxed build ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)). Exact comparable partial shortfall at our cap is UNKNOWN.",
-          "STATED: ordinary ranks go to owned skills. Exact partial overflow and repeated allocation rules are UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "STATED: Treasure Chests substitute coin bags on a maxed build (Treasure Chest). Exact comparable partial shortfall at our cap is UNKNOWN.",
+          "STATED: ordinary ranks go to owned skills. Exact partial overflow and repeated allocation rules are UNKNOWN (Level Winner).",
           "Rank in sequence and pay every impossible position in gold. The reward remains useful on a partly or entirely maxed build without lying about the cap."
         ],
         [
           "D6, D8: preview, redraw and commit",
-          "STATED: standard treasure is rolled and rewarded; a comparable ordinary-chest redraw is UNKNOWN from [Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest).",
-          "STATED: the chest gives owned-item ranks and gold; comparable redraw and preview commit are UNKNOWN ([Level Winner](https://www.levelwinner.com/survivor-io-guide-tips-tricks-strategies-to-slay-hordes-of-zombies-and-save-the-city/)).",
+          "STATED: standard treasure is rolled and rewarded; a comparable ordinary-chest redraw is UNKNOWN from Treasure Chest.",
+          "STATED: the chest gives owned-item ranks and gold; comparable redraw and preview commit are UNKNOWN (Level Winner).",
           "Permanent upgrade buys one useful rank redraw per ride, not pressure to redraw every chest. Choice, allocation and gold are one explicit Collect, with no free reroll on reload."
         ],
         [
           "D7: animation and Quick Chests",
-          "STATED: early ordinary chest animations cannot be skipped and Quick Treasures is a later unlock that instantly grants prizes ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
-          "STATED: a player reports tapping to skip; first-chest eligibility and an always-quick setting are UNKNOWN ([Survivor.io chest discussion](https://www.reddit.com/r/Survivorio/comments/17a1sx2/does_anyone_just_leave_this_chest_because_it/)).",
+          "STATED: early ordinary chest animations cannot be skipped and Quick Treasures is a later unlock that instantly grants prizes (Treasure Chest).",
+          "STATED: a player reports tapping to skip; first-chest eligibility and an always-quick setting are UNKNOWN (Survivor.io chest discussion).",
           "First-chest skip and Quick Chests shorten only the presentation. Showing the actual results and required choices protects the player without forcing suspense every time."
         ],
         [
           "D9, F1, F4, F5: final tick and ground rewards",
-          "STATED: Results reports time, kills, gold and damage; a comparable final-loot or same-tick policy is UNKNOWN ([Results](https://vampire.survivors.wiki/w/Results)).",
-          "STATED: defeating the final boss is required for a clear; exact same-tick and floor-loot settlement are UNKNOWN ([PocketGamer.biz interview](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)).",
+          "STATED: Results reports time, kills, gold and damage; a comparable final-loot or same-tick policy is UNKNOWN (Results).",
+          "STATED: defeating the final boss is required for a clear; exact same-tick and floor-loot settlement are UNKNOWN (PocketGamer.biz interview).",
           "Finish on the winning hit, gather earned floor loot, pay ground-chest gold only and suppress unusable cards. Gold breakdown makes clear why the wallet changed."
         ],
         [
           "E1 to E5: loan and buy",
-          "STATED: many weapons unlock after an achievement such as surviving or destroying light sources; a comparable repeatable loan is UNKNOWN ([Unlocks](https://vampire.survivors.wiki/w/Unlocks)).",
-          "STATED: the equipped weapon supplies a starting skill, with additional active skills drafted. A comparable repeatable loan or exact current unlock sequence is UNKNOWN ([Skills](https://survivorio.fandom.com/wiki/Skills)).",
+          "STATED: many weapons unlock after an achievement such as surviving or destroying light sources; a comparable repeatable loan is UNKNOWN (Unlocks).",
+          "STATED: the equipped weapon supplies a starting skill, with additional active skills drafted. A comparable repeatable loan or exact current unlock sequence is UNKNOWN (Skills).",
           "The named map find is a free, repeated try before purchase, not a reward held hostage by victory. Mark it revealed on display, protect it on Reroll, and clearly sell a future pool option, not starting power."
         ],
         [
           "F2, F3: wave/Runner boundaries",
-          "STATED: Mad Forest lists bosses on the ordinary stage clock; an equivalent Runner and payout on escape are UNKNOWN ([Mad Forest](https://vampire.survivors.wiki/w/Mad_Forest)).",
-          "STATED: the field is cleared and enclosed at a boss, and older players describe a stopped wave timer; a comparable escaping boss is UNKNOWN ([PocketGamer.biz interview](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/), [Survivor.io timer discussion](https://www.reddit.com/r/Survivorio/comments/y78ark/15_minutes_of_game_play_why/)).",
+          "STATED: Mad Forest lists bosses on the ordinary stage clock; an equivalent Runner and payout on escape are UNKNOWN (Mad Forest).",
+          "STATED: the field is cleared and enclosed at a boss, and older players describe a stopped wave timer; a comparable escaping boss is UNKNOWN (PocketGamer.biz interview, Survivor.io timer discussion).",
           "The player gets the fight and its reward once, can't farm the warning, and doesn't lose an earned chest when a Runner leaves. Missing a war chest matters without wrecking a viable build."
         ],
         [
           "F6: presentation after the clear",
-          "STATED: defeating The Directer and watching the credits unlock Greatest Jubilee for a later run ([Greatest Jubilee](https://vampire.survivors.wiki/w/Greatest_Jubilee)).",
-          "STATED: killing the boss is required for the clear; comparable finale and replay-presentation behaviour UNKNOWN ([PocketGamer.biz interview](https://www.pocketgamer.biz/how-innovation-and-iteration-has-transformed-survivorio/)).",
+          "STATED: defeating The Directer and watching the credits unlock Greatest Jubilee for a later run (Greatest Jubilee).",
+          "STATED: killing the boss is required for the clear; comparable finale and replay-presentation behaviour UNKNOWN (PocketGamer.biz interview).",
           "Award first, celebrate next, return to the map and make the mount immediately usable for replays. Deferring or closing the show never loses the thing earned."
         ],
         [
           "G1, G2: revive",
-          "STATED: persistent Revival can restore half health ([PowerUps](https://vampire.survivors.wiki/w/PowerUps)). Precise tell reset is UNKNOWN.",
-          "STATED: a 2023 player describes some revives clearing nearby mobs or boss spam and different payments; current universal rules UNKNOWN ([Survivor.io revive discussion](https://www.reddit.com/r/Survivorio/comments/13680ls/anyone_know_how_the_revive_system_works/)).",
+          "STATED: persistent Revival can restore half health (PowerUps). Precise tell reset is UNKNOWN.",
+          "STATED: a 2023 player describes some revives clearing nearby mobs or boss spam and different payments; current universal rules UNKNOWN (Survivor.io revive discussion).",
           "Permanent ownership, optional Rise, preserve progress, clear stale strikes and start a readable attack loop. Have a real second chance without farming a stopped clock or paying a toll."
         ],
         [
           "G3, G6: death and voluntary exit gold",
-          "STATED: player reports say quitting via Pause keeps collected gold; the Results history says quit no longer skips the score page ([Steam discussion](https://steamcommunity.com/app/1794680/discussions/0/4131556827218069245/), [Results](https://vampire.survivors.wiki/w/Results)).",
-          "MEASURED: the Korean return-home confirmation warns that the current game will pay no earnings ([Dumb Game Lab quit capture](https://dumbgamelab.com/ref/img/survivor-io/quit-warning.t.webp)). Exact other modes and behind-the-scenes records are UNKNOWN.",
+          "STATED: player reports say quitting via Pause keeps collected gold; the Results history says quit no longer skips the score page (Steam discussion, Results).",
+          "MEASURED: the Korean return-home confirmation warns that the current game will pay no earnings (Dumb Game Lab quit capture). Exact other modes and behind-the-scenes records are UNKNOWN.",
           "Follow the requested loss on defeat without taking previously banked gold. Keep the same share on voluntary exits but no end bonuses: quitting cannot improve the main run payout, and the warning gives the exact amount before the player commits."
         ],
         [
           "G4, G5: progress on all endings",
-          "STATED: Results records time, kills and damage; Bestiary tracks slain counts. Players report keeping achievements and unlocks when quitting, but special deed exceptions exist ([Results](https://vampire.survivors.wiki/w/Results), [Bestiary](https://vampire.survivors.wiki/w/Bestiary), [Steam discussion](https://steamcommunity.com/app/1794680/discussions/0/4131556827218069245/)).",
-          "MEASURED: the chapter chest view shows Longest Survived. Exact lifetime progress on in-game quit is UNKNOWN ([Chapter Chest capture](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg)).",
+          "STATED: Results records time, kills and damage; Bestiary tracks slain counts. Players report keeping achievements and unlocks when quitting, but special deed exceptions exist (Results, Bestiary, Steam discussion).",
+          "MEASURED: the chapter chest view shows Longest Survived. Exact lifetime progress on in-game quit is UNKNOWN (Chapter Chest capture).",
           "Record real deeds even on loss or Leave, not merely the win. Separate wave time from combat stops, escape from slain, and real kills from non-player clears."
         ],
         [
           "H1 to H4: active run save, seeds and restore",
-          "STATED: Poncle describes manual save-data cloud sharing; live-fight and same-draft restore are UNKNOWN from it ([Poncle Account](https://poncle.games/accounts)).",
-          "STATED: a guide reports continuing after closing with enemies no longer nearby, and a later player video reports new draft outcomes after reopening. Exact checkpoint guarantees across modes are UNKNOWN ([WhatIfGaming reset guide](https://whatifgaming.com/survivor-io-guide/), [Survivor.io player video](https://www.youtube.com/watch?v=S0t6G2v-jYs)).",
+          "STATED: Poncle describes manual save-data cloud sharing; live-fight and same-draft restore are UNKNOWN from it (Poncle Account).",
+          "STATED: a guide reports continuing after closing with enemies no longer nearby, and a later player video reports new draft outcomes after reopening. Exact checkpoint guarantees across modes are UNKNOWN (WhatIfGaming reset guide, Survivor.io player video).",
           "Keep timed local checkpoints and exact pending offers, and disclose a restarted boss. A call or refresh does not erase work, reroll the offer or let a half-resumed strike hit immediately."
         ],
         [
           "H5, H6: bank once and multiple tabs",
-          "STATED: manual cloud upload chooses one save in a conflict, not a merge; duplicate run payout and multiple browser tabs are UNKNOWN ([Poncle Account](https://poncle.games/accounts)).",
-          "UNKNOWN: no published single-settlement or browser ownership rule found in the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "STATED: manual cloud upload chooses one save in a conflict, not a merge; duplicate run payout and multiple browser tabs are UNKNOWN (Poncle Account).",
+          "UNKNOWN: no published single-settlement or browser ownership rule found in the inspected Dumb Game Lab capture.",
           "A receipt makes closing on results harmless; one writer avoids duplicated gold and confusing cross-tab runs. Second tab explains the situation and offers a deliberate handoff."
         ],
         [
           "H7 to H9, I7: storage failure, transfer and older versions",
-          "STATED: manual cloud transfer, with a choice of data instead of merging; local browser failure and export codes UNKNOWN ([Poncle Account](https://poncle.games/accounts)).",
-          "UNKNOWN: comparable browser storage, local code transfer and old-code treatment not verified in the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "STATED: manual cloud transfer, with a choice of data instead of merging; local browser failure and export codes UNKNOWN (Poncle Account).",
+          "UNKNOWN: comparable browser storage, local code transfer and old-code treatment not verified in the inspected Dumb Game Lab capture.",
           "Still play when blocked; show that progress is temporary. A validated preview, deliberate replacement and migration protect existing progress without forcing an account."
         ],
         [
           "I1 to I3: first ride and useful locked entries",
-          "STATED: Main lists Start and Options, and some options unlock later; exact first-render reduce-motion behaviour UNKNOWN ([Main Menu](https://vampire.survivors.wiki/w/Main_menu)).",
-          "MEASURED: the capture shows several locked tabs and opens with a guided battle; exact OS reduce-motion handling UNKNOWN ([Dumb Game Lab fresh profile](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "STATED: Main lists Start and Options, and some options unlock later; exact first-render reduce-motion behaviour UNKNOWN (Main Menu).",
+          "MEASURED: the capture shows several locked tabs and opens with a guided battle; exact OS reduce-motion handling UNKNOWN (Dumb Game Lab fresh profile).",
           "Give comfort settings before combat, and start the first ride directly rather than requiring a long setup. Captions teach reached moments, not a specific success route, and locks tell the next goal."
         ],
         [
           "I4 to I6: Back, controller, focus and rotation",
-          "UNKNOWN: a comparable parent-by-parent and device interruption policy is not established by the [Main Menu](https://vampire.survivors.wiki/w/Main_menu) page.",
-          "UNKNOWN: the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/) does not establish it.",
+          "UNKNOWN: a comparable parent-by-parent and device interruption policy is not established by the Main Menu page.",
+          "UNKNOWN: the inspected Dumb Game Lab capture does not establish it.",
           "Same safe meaning for Back across inputs; no accidental purchase, forfeiture or Collect. Prevent steering and pick-through on device changes, while letting touch or keyboard recover without the missing controller."
         ],
         [
           "I8: find the purchase where it matters",
-          "STATED: PowerUps are persistent upgrades reached from Main. Exact comparison of the label on every purchase is UNKNOWN ([Main Menu](https://vampire.survivors.wiki/w/Main_menu), [PowerUps](https://vampire.survivors.wiki/w/PowerUps)).",
-          "MEASURED: the capture separates the shop and talent menus; exact equivalent cosmetic categories and English BUY copy UNKNOWN ([Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/)).",
+          "STATED: PowerUps are persistent upgrades reached from Main. Exact comparison of the label on every purchase is UNKNOWN (Main Menu, PowerUps).",
+          "MEASURED: the capture separates the shop and talent menus; exact equivalent cosmetic categories and English BUY copy UNKNOWN (Dumb Game Lab capture).",
           "Plain BUY with coin and price, one confirm, separate categories including Horse Cloth, permanent upgrades clearly owned. Explain when a purchase applies so the player doesn't expect new power on a ride already in progress."
         ],
         [
           "G6: save and leave without forfeiting",
-          "STATED: players report that Quit from Pause keeps collected gold. Comparable explicit save-and-leave is UNKNOWN ([Steam discussion](https://steamcommunity.com/app/1794680/discussions/0/4131556827218069245/)).",
-          "MEASURED: returning home warns it will pay no earnings. A guide reports return after closing the app; an explicit save-and-leave choice on that dialog is UNKNOWN ([quit capture](https://dumbgamelab.com/ref/img/survivor-io/quit-warning.t.webp), [WhatIfGaming](https://whatifgaming.com/survivor-io-guide/)).",
+          "STATED: players report that Quit from Pause keeps collected gold. Comparable explicit save-and-leave is UNKNOWN (Steam discussion).",
+          "MEASURED: returning home warns it will pay no earnings. A guide reports return after closing the app; an explicit save-and-leave choice on that dialog is UNKNOWN (quit capture, WhatIfGaming).",
           "Name the two different consequences so a rider who wants a break can save without surrendering the ride. Do not promise a save when storage fails."
         ],
         [
           "B5, D8, G1: reading danger on return",
-          "STATED: a short safety window follows a level-up choice; exact comparable ordinary-hit displacement and post-chest window are UNKNOWN ([Level Up](https://vampire.survivors.wiki/w/Level_up)).",
-          "UNKNOWN: the precise return safety and ordinary hit displacement are not established by the inspected [fresh run capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "STATED: a short safety window follows a level-up choice; exact comparable ordinary-hit displacement and post-chest window are UNKNOWN (Level Up).",
+          "UNKNOWN: the precise return safety and ordinary hit displacement are not established by the inspected fresh run capture.",
           "Give a short live safety window only after decisions forced by earned rewards. Ordinary hits never take over steering; recovery still reads in the rider pose, not in a forced step."
         ],
         [
           "G7: compare progress inside a ring",
-          "STATED: the end report shows stage, time and damage; a map record of lowest remaining lord health is UNKNOWN ([Results](https://vampire.survivors.wiki/w/Results)).",
-          "MEASURED: Longest Survived is shown by chapter. A matching failed-fight health record is UNKNOWN ([Chapter Chest capture](https://medievalfun.com/wp-content/uploads/2023/04/how-to-access-chapter-chest-survivor-io.jpg)).",
+          "STATED: the end report shows stage, time and damage; a map record of lowest remaining lord health is UNKNOWN (Results).",
+          "MEASURED: Longest Survived is shown by chapter. A matching failed-fight health record is UNKNOWN (Chapter Chest capture).",
           "Show the actual bar and phases reached. Wave time alone does not tell a rider whether the latest lord attempt went better. The record does not pay a second reward."
         ],
         [
           "I8: refund ranks and single purchases",
-          "STATED: PowerUps can be refunded without a cost. Comparable snapshot behaviour of a saved ride is UNKNOWN ([PowerUps](https://vampire.survivors.wiki/w/PowerUps)).",
-          "UNKNOWN: a free full talent refund and a live skill snapshot after it are not established by the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "STATED: PowerUps can be refunded without a cost. Comparable snapshot behaviour of a saved ride is UNKNOWN (PowerUps).",
+          "UNKNOWN: a free full talent refund and a live skill snapshot after it are not established by the inspected Dumb Game Lab capture.",
           "Free, full Upgrades refunds make Revive and other purchases reversible experiments. Snapshot the existing ride so it cannot gain fresh uses or have its difficulty changed out from under the player."
         ],
         [
           "D1: off-screen cues",
-          "STATED: chest arrows point to regular and special chests; an equivalent preference that keeps required danger cues is UNKNOWN ([Treasure Chest](https://vampire.survivors.wiki/w/Treasure_Chest)).",
-          "UNKNOWN: an equivalent always-on split for threat and loot markers is not established by the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "STATED: chest arrows point to regular and special chests; an equivalent preference that keeps required danger cues is UNKNOWN (Treasure Chest).",
+          "UNKNOWN: an equivalent always-on split for threat and loot markers is not established by the inspected Dumb Game Lab capture.",
           "Let players reduce loot clutter without losing cues necessary to dodge an attack or follow the Runner's escape."
         ],
         [
           "G4, G5, H5: which mount counts",
-          "STATED: Results includes the character actually used; an identical mount deed is UNKNOWN ([Results](https://vampire.survivors.wiki/w/Results)).",
-          "UNKNOWN: a comparable distinct-mount clear tally was not established by the inspected [Dumb Game Lab capture](https://dumbgamelab.com/ref/en/survivor-io/).",
+          "STATED: Results includes the character actually used; an identical mount deed is UNKNOWN (Results).",
+          "UNKNOWN: a comparable distinct-mount clear tally was not established by the inspected Dumb Game Lab capture.",
           "Count the mount the player rode into a lord clear, not its reward. The starter can count, and collecting a mount is not the same as winning with it."
         ]
       ],
