@@ -236,11 +236,15 @@ describe('a hit, a kill, a removal', () => {
     expect(bed.state.enemies).toEqual([stays]);
   });
 
-  it('a body that leaves in its tell takes its hazard with it', () => {
+  it('a body that leaves in its attack takes its hazard with it', () => {
     const bed = makeBed();
     const rider = bed.state.rider.pos;
     const e = bed.put(regular.body, 'regular', { x: rider.x + regularReach(bed) , y: rider.y });
     bed.step(bed.ctx.ticks(settingNumber('arrival_grace_s')) + 1);
+    expect(attacking(e)).toBe(true);
+    // A regular's card lays no mark in its tell (ENEMIES-behaviours.md l.81): its hazard comes with its strike.
+    expect(hazardsOf(bed, e).length).toBe(0);
+    while (hazardsOf(bed, e).length === 0 && attacking(e)) bed.step();
     expect(attacking(e)).toBe(true);
     expect(hazardsOf(bed, e).length).toBe(1);
     enemies.kill(bed.state, bed.ctx, e.id, null);

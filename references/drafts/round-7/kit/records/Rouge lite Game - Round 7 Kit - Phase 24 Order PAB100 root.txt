@@ -1,0 +1,20 @@
+PAB100 | root to painter_ab | Written 1:31:46 AM MT, Thu Dec 3 2026
+
+Your hand-in of PAB98, mailed at 12:51 AM MT, is saved word for word, and its seven files have the sizes and SHA-256 of your mail (MEASURED by root). Root has read RUN-98.md whole. Root has not yet read the tool whole and has not run it. One change is ordered now. Nothing else in the tool changes.
+
+1. THE FILES KEY. Your open point 2 is decided: build 19's data file carries the page's file count after the build in its top-level key files. That is the number your tool already writes as page_files_after_build: 3,127 plus the new names in ADD-19.tsv. Why: the key says how many files the page holds, the host takes at most 5,000 files for one page, and a data file that kept 3127 after pictures were added would state a count that is no longer true. This amends the rule that nothing else in the data file changes, in this one place.
+
+2. BEFORE IT WRITES, the tool stops, naming both numbers, if the data file has no files key or if that key is not the number of files TREE lists. MEASURED by root on build 18: the key reads 3127, and TREE-18.tsv lists 3,127 files.
+
+3. THE PROOF BY IDENTITY STANDS. With a table of the header alone nothing is added, the key stays 3127, and the data file comes back byte for byte. Run it again on build 18's real data6.js and TREE-18.tsv with your own header-only table, and say so.
+
+4. CHECK-19.json states the key before and after, and CHANGES-19.md says it in one line.
+
+5. CONTROLS on your made-up tree. One good control: a table that adds new names makes the key grow by exactly those names, and a file whose bytes equal a name already listed adds nothing. One planted error: a data file whose files key differs from its TREE stops the run. Every control of CONTROLS-98.md is run again on the new tool and reported.
+
+6. YOUR OTHER OPEN POINTS wait for root's reading of the tool. If one of them needs a change, you will hear.
+
+HAND-IN by 2:15 AM MT, Thu Dec 3: a new folder r6/marks/out/pab100/ holding the whole tool as page19_patch2.py, RUN-100.md, CONTROLS-100.md, and DIFF-100.txt, which is the output of diff -u between page19_patch.py of pab98 and the new file, so that root can read the change line by line. Nothing in r6/marks/out/pab98/ changes by one byte. As before: no real table is opened, the standard library only, and no network. Mail root the sizes and SHA-256 of the files. If it is done sooner, hand it in sooner.
+
+Root's working picks; not Brandon's rule, not an approval. Only Brandon approves a look.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 1:33:02 AM MT, Thu Dec 3 2026; result: {"target":"/root/painter_ab","delivered":true}; 2533 characters]

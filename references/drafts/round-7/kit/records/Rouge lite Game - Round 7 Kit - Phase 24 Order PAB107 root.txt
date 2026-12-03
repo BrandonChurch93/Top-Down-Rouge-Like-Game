@@ -1,0 +1,28 @@
+PAB107 | root to painter_ab | Written 3:52:10 AM MT, Thu Dec 3 2026
+
+Your PAB106 hand-in, mailed at 3:46 AM MT, is saved word for word. The files it names with bytes and SHA-256 equal your mail, and the 29 lines of SHA256SUMS equal the folder (MEASURED by root). The keeper's lines came in at 3:49 AM MT, after your build. Root drops those rows itself, as ordered; you do not build R29 twice.
+
+PAB107, one job: gitff9.py, the fast-forward tool with a longer skip list, proved on a made-up repo, under r6/marks/out/pab107/. You install nothing in r6/tools/ and you do not enter game/.
+
+WHY. Main has moved. Read through the API at 3:48:36 AM MT by r6/tools/apitreediff1.py (root's; the list is r6/state/land_r29/INCOMING-R29-1.tsv, 80,840 B, 804 lines): from landing 28 (fc3cbb68) to 1f6cef35 there are 804 paths, 631 added with 150,040,520 B, 172 changed with 5,932,389 B and 1 gone (MEASURED). gitff8.py would write every one of them into root's clone and fetch each blob into its store as well. Landing 28 wrote 21,139,567 B in 1,020 files, and the disk lost 39,649,280 B from the fast-forward to the push (free 1,311,961,088 B, then 1,272,311,808 B). Free on / now: 1,309,986,816 B. gitland10's floor is 1,250,000,000 B and stage8's is 1,258,291,200 B. So landing 29 cannot fast-forward as the tool stands.
+Almost all of it is the build's pictures: assets-src/ 121,066,349 B in 282 paths, pipeline/ 15,567,294 B in 80, references/working/ 4,990,614 B in 7, public/ 3,570,094 B in 5. Root reads none of these folders. Root's working pick (pick 530): from landing 29 on, root's clone does not write them. Their index entries are set and marked skip-worktree, exactly as gitff8.py already does for research/round7/ and references/approved/. Nothing on main changes by this.
+
+THE TOOL. gitff9.py is r6/tools/gitff8.py (10,333 B, sha256 b1a4b2d68ba91431858d5f98091d2304f4a5b8352541621f3e7fbffb554c875e) with one change and nothing else:
+- an environment variable GITFF_SKIP: path prefixes separated by ":". For that run they are added to the SKIP list of the file. Without the variable the tool behaves as gitff8.py does.
+- a prefix is refused before anything is read or written, with a STOP line and exit 2, when it is empty, does not end with "/", starts with "/", holds ".." or "//", is one of root's four folders, lies under one, or holds one (so "references/" and "references/drafts/" are refused, and "references/working/" is taken).
+- the run prints the whole skip list it uses and how many prefixes came from the variable.
+- the text at the top says what gitff9 adds, as the earlier versions do, and the usage line names gitff9.py.
+Everything else stays as it is: the checks of steps 2 and 3, the floor, --to, --dry, the exit codes. Hand in gitff9-vs-8.diff (diff -u).
+
+THE PROOF, on your made-up origin and clone (the harness of test89 and test90 carried on, GAME= and GITFF= as before). Each case with the tool's own exit code and the state after it (HEAD, git status --porcelain, git ls-files -t for the marks):
+1. No variable: the same incoming set gives the same result as gitff8.py (written files, index, HEAD, exit code).
+2. GITFF_SKIP with two prefixes: added and changed paths under them are not written and their blobs are not fetched; their index entries hold the new blob and are marked skip-worktree; a working file there that equals the old blob is removed; every other incoming path is written as before; HEAD is at origin's head; git status --porcelain is empty; exit 0.
+3. A changed path under a skip prefix whose working file was edited: STOP before anything is written.
+4. Each kind of refused prefix named above: exit 2, with HEAD, index and working files as before.
+5. A second fast-forward after case 2, in which origin changes one skipped path and deletes another: the index follows, nothing is written, exit 0.
+6. Through r6/tools/gitland10.sh (11,196 B) with GITFF=<your gitff9.py> and GITFF_SKIP set: a records commit; origin moved meanwhile by a commit that adds one path under a skip prefix and one outside; the merge by plumbing; landcheck1; the push to the made-up origin. The path under the prefix is not written and the other is.
+7. The floor: with FLOOR_B above the free bytes the tool stops as gitff8.py does.
+A case that cannot be built as written is named with the reason, not dropped in silence. A run that judged nothing is kept and named NOT-PROVED, as you do.
+
+Mail by 4:20 AM MT, Thu Dec 3: every file's bytes and SHA-256, each case with its exit code and one line of what it proved, the diff's line count, and the exact lines root runs for landing 29 (DRYRUN first, then GITFF=... GITFF_SKIP=... bash r6/tools/gitland10.sh <message file>). Keep MEASURED, STATED and UNKNOWN apart. Root's working picks; not Brandon's rule, not an approval.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 3:52:15 AM MT, Thu Dec 3 2026; result: {"target":"/root/painter_ab","delivered":true}; 4787 characters]

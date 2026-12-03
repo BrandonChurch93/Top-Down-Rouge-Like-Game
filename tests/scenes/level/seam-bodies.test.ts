@@ -10,6 +10,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
 import { deadBodyListedS, facingDeadShare, facingHoldS } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { layItem } from '../../../src/scenes/level/table';
@@ -21,9 +22,12 @@ function paintBodies(painter: WorldPainter): void {
   register('enemy', ANY, ANY, painter);
   painted = true;
 }
+let burstPainted = false;
 afterEach(() => {
   if (painted) unregister('enemy', ANY, ANY);
   painted = false;
+  if (burstPainted) unregister('burst', ANY, ANY);
+  burstPainted = false;
 });
 
 /** The steps of the made run a test rides: the run's own count (it kills a body every sixth step), no number of the game. */
@@ -76,10 +80,11 @@ describe('the moment of a body on the scene\'s item', () => {
     expect(never).toBeGreaterThan(0);
   });
 
-  it('lists no dead body while no painter answers for it: the list is the one of the living, as before', () => {
+  it('lists no dead body while no painter answers for it: the list is the one of the living, as before, and the burst is the death', () => {
     const run = madeRun();
     const model = new SceneModel();
     let kills = 0;
+    let bursts = 0;
     for (let n = 0; n < STEPS; n++) {
       const events = run.step();
       kills += events.filter((e) => e.type === 'enemyKilled').length;
@@ -87,11 +92,14 @@ describe('the moment of a body on the scene\'s item', () => {
       const list = model.list(run.dev.state, 0.5);
       expect(dead(list)).toEqual([]);
       expect(living(list).length).toBeLessThanOrEqual(run.dev.state.enemies.length);
+      bursts += list.filter((it) => it.kind === 'burst').length;
     }
     expect(kills).toBeGreaterThan(0);
+    // With no painter the burst is the death: it was on the list.
+    expect(bursts).toBeGreaterThan(0);
   });
 
-  it('lists a dead body for a painter, where it died, for the death\'s time and no longer, with no mark of the scene\'s over it', () => {
+  it('lists a dead body for a painter, where it died, for the death\'s time and no longer, with no mark and no burst of the scene\'s over it', () => {
     const asked: DrawItem[] = [];
     paintBodies((item, s) => {
       asked.push({ ...(item as DrawItem) });
@@ -127,6 +135,8 @@ describe('the moment of a body on the scene\'s item', () => {
       // The dead lie under the living: every dead body is listed before the first living one.
       const order = bodiesOf(list).map((item) => item.deadAt !== undefined);
       expect(order.lastIndexOf(true)).toBeLessThan(order.indexOf(false) < 0 ? order.length : order.indexOf(false));
+      // The painter's death is the whole death: the scene lays no burst of its own for a body a painter answers for.
+      expect(list.filter((item) => item.kind === 'burst')).toEqual([]);
       // A body is on the list once: dead or living.
       expect(new Set(bodiesOf(list).map((item) => item.id)).size).toBe(bodiesOf(list).length);
     }
@@ -139,6 +149,40 @@ describe('the moment of a body on the scene\'s item', () => {
     // The painter was handed the dead body itself: its death's tick, and no speed.
     expect(asked.length).toBeGreaterThan(0);
     for (const item of asked) expect([item.deadAt !== undefined, item.speed]).toEqual([true, 0]);
+  });
+
+  it('lists a burst a painter answers for at every death, beside a painted body too: one a kill, the body its look and its form the form (R16), the blow\'s way its angle (R15)', () => {
+    const asked: DrawItem[] = [];
+    paintBodies(() => {});
+    register('burst', ANY, ANY, (item) => { asked.push({ ...(item as DrawItem) }); });
+    burstPainted = true;
+    const run = madeRun();
+    const model = new SceneModel();
+    const state = run.dev.state;
+    const kills = new Map<string, string>();
+    const seen = new Map<string, string>();
+    for (let n = 0; n < STEPS; n++) {
+      const events = run.step();
+      // The blow's way: from the rider, where he stands at the kill's tick, to the place of the death.
+      for (const e of events) if (e.type === 'enemyKilled') kills.set(`${e.pos.x} ${e.pos.y}`, `${bodyLook(e.body).id} ${e.form} ${Math.atan2(e.pos.y - state.rider.pos.y, e.pos.x - state.rider.pos.x)}`);
+      model.tick(state, events);
+      const list = copy(model.list(state, 0.5));
+      for (const item of list.filter((it) => it.kind === 'burst')) {
+        // The same at every tick of its life: the burst keeps what it was born with.
+        seen.set(`${item.x} ${item.y}`, `${item.look} ${item.form} ${item.angle}`);
+        // The painter's parts and nothing of the scene's: no stand-in ring.
+        const rec = recorder();
+        expect(layItem(item, rec.sink)).toBe(true);
+        expect(rec.parts).toEqual([]);
+      }
+      // The dead body is listed beside it, as with no painter of the burst.
+      if (events.some((e) => e.type === 'enemyKilled')) expect(dead(list).length).toBeGreaterThan(0);
+    }
+    expect(kills.size).toBeGreaterThan(1);
+    expect([...seen]).toEqual([...kills]);
+    expect(asked.length).toBeGreaterThan(0);
+    // The painter got the same words on the contract's item.
+    for (const item of asked) expect([...kills.values()]).toContain(`${item.look} ${item.form} ${item.angle}`);
   });
 
   it('turns a body by a dead zone and a hold, counted in ticks', () => {

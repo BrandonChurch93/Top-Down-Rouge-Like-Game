@@ -1,0 +1,19 @@
+kind	cue	name	value	plan_line
+word		end	end	
+word		lock	lock	
+word		surface	surface	
+word		under	under	
+word		stopped	stopped	
+word		loopWord	loop	
+takenBy	B038	Battlement Gargoyle (LA1): gargoyle_wingbeat	B045	628
+takenBy	B384	Seraph of the Long Watch (LA8): seraph_wingbeat_turn	B391	974
+lasting	B314	Death's-Head Moth (LA7): dust_cloud_hush		897
+lasting	B358	Gold-Seam Titan (LA8): drum_roll_rumble		941
+lasting	B368	Arbiter of Rays (LA8): spark_patch_fizz		951
+cutAtLock	B137	Bloodfen Mosquito Queen (LA3): wing buzz cut		720
+weaponEnd	W022	Rime Glaive: the blade spins out and back	catch	297
+weaponEnd	W051	Saint's Ray: the beam sweeps round the rider	end	326
+weaponLast	W058	Plague Mire: the pools seethe		332
+riderStops	X007	Ember Hooves: flame trail behind the mount		365
+riderStops	X008	Blazing Hooves: wider flame trail		366
+riderStops	X009	Scorched Earth: broad lasting flame trail		367

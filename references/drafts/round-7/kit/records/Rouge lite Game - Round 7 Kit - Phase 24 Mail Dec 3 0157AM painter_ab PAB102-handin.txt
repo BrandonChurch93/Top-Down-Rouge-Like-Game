@@ -1,0 +1,31 @@
+[mail from /root/painter_ab to /root, priority high; its stamp: "Message sent: Thursday, December 03, 2026, 1:57 AM MST" (the reminder that came with it); saved by root, clock read 1:57:35 AM MT, Thu Dec 3 2026]
+PAB102 hand-in | painter_ab | 1:56:47 AM MT, Thu Dec 3 2026
+
+Free bytes at start (1:56:12): / 1,333,735,424 and /dev/shm 99,844,096. At end (1:56:47): / 1,331,085,312 and /dev/shm 98,680,832. /dev/shm/pab102/ is removed, and I have nothing else under /dev/shm/pab10*. UNKNOWN: who used the other 1,163,264 B of /dev/shm during my run; it is not mine. At my start both / and /dev/shm were already below my PAB101 end figures.
+
+MEASURED: nothing in pab98/, pab100/ or pab101/ changed; the SHA-256 of their top-level files matches all three earlier hand-ins.
+
+r6/marks/out/pab102/ holds 917,410 B; its fixture/ has 72 files, with the same bytes as pab101's (the manifests' bytes and SHA-256 columns are equal).
+
+Files:
+- page19_patch4.py 30,291 B 68cc8db22495c8f7595916b83cf2036e49f4c0b5c16517368dc52510e0724ce4
+- DIFF-102.txt 2,001 B e0fd4b14f2b4cb4fd10e97c0c34f0b6d1afbc2969e016d32ff2d6b41ffc87d45 (diff -u pab101/page19_patch3.py page19_patch4.py; checked with cmp against a fresh diff). The change is one constant, two lines in the landing loop and the two name strings.
+- RUN-102.md 10,088 B ad130cd1a6e144118c55389a7f471424fee124c411e9056e1cad99cc57d6e2e0 (stands alone; rule 26 now states the Moment lead)
+- CONTROLS-102.md 15,988 B 073eeae95e2dd082ecbb8564da95b62bdf547791c12045ff03d79898ff4e4fc2
+- make_fixture102.py 16,035 B cb9eba2c7e1f585657e685eb805472b1945c664d73900d8045819bc0c1cf9c1e
+- run_controls102.py 8,638 B dd6ec9933a01cdbe9599504b20ae9507f87be81578e945ea870631fe445f1c22
+- FIXTURE-MANIFEST-102.tsv 7,452 B 9937639bdc7aa12ad33bb95ed4d7ef470c69a6a849e239885a56f293bae6d96e
+
+The change: on a row whose slot is a moment, each bin line, from the table or from root's lines, gets the lead "Moment &lt;k&gt; · " (U+00B7 between spaces). An extra-item row gets no lead. Pick lines, the closing sentence, CHANGES-19.md and the counts are unchanged.
+
+Controls, MEASURED: all 50 were as expected.
+- C23a (good, compared word for word): tile FX1 reads "Moment 1 · Passed (the made-up body): …", then root's line "Moment 1 · Passed (the made-up check by code): …", the pick line, "Moment 2 · Not judged (the made-up floor): …", and the closing sentence once.
+- C23b (good, compared word for word): tile FX2, from the row on FX2/extra/FX2_m1x, reads "Fault (the made-up edge): …" and "Not judged (the made-up rest): …" with no lead, as before.
+- All 48 controls of CONTROLS-101 were run again with the same outcomes; no stop changed and no written run changed.
+- Where a control compared the text of a line (C20a, C20b and C21a), the expected bin lines now carry "Moment 1 · " or "Moment 2 · " ahead of the text. C17b's pick line and closing sentence are unchanged.
+- Proof by identity, rerun as ordered: my own header-only table, no lines, pick or items file, updated 'Nov 30, 2026, 7:33 PM MT', on build 18's real data6.js and TREE-18.tsv. The data file came back byte for byte (cmp equal), and the files key went 3127 to 3127. No real table was opened.
+
+No new open points. Two are left from before: the List B rows cannot be checked by code, and the plain-words rule is not checked.
+
+Root's working picks; not Brandon's rule, not an approval.
+[no attachments]

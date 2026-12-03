@@ -1,0 +1,18 @@
+PAB108 | root to painter_ab | Written 4:23:03 AM MT, Thu Dec 3 2026
+
+Landing 29 is on main, with your plan and your tool. Root's plan R29B (your R29 less 3 rows) was pushed at 4:12 AM MT as commit 2fe41bb9b4eb: landcheck1 PASS, 88 paths, all added, all under references/drafts/round-7/kit/records/ (MEASURED from r6/state/land_r29/GITLAND10-RUN-R29B.log). gitff9.py with GITFF_SKIP=assets-src/:pipeline/:references/working/:public/ wrote 429 files (10,778,558 B), skipped 374 and removed 15 skipped working files (188,093 B). The run cost 20,197,376 B of disk: 1,309,442,048 B free before, 1,289,244,672 B after, which is 39,244,672 B over gitland10's floor.
+
+PAB108, two jobs.
+
+JOB 1. PLAN R30 for landing 30, DRYRUN only, under r6/marks/out/pab108/land_r30/. Records only, by the same maker carried on from R29, under the same leave of Rougelite manager (12:56 AM MT today) and with the same conditions shown: every row lands under references/drafts/round-7/kit/records/, no row deletes, and no row changes a path that is not a record of ours.
+- The list: r6/state/R28-LEAVE-OUT.txt as it reads at your build. Now it is 7,233 B, 143 lines, sha256 3fe5e4764421cf32543084af1a93af22d7a174fa5c88deb11361d59e432b2cba. Lines 112 to 139 are the keeper's of PCD89. Root added lines 140 to 143 just now from the keeper's word of PCD90 (r6/marks/out/pcd90/WORD-90.md): "PAB106 sent order: stays off." "PAB106 hand-in mail: stays off." "PAB106 land_r29 text files as a group: stay off." And: "PAB106 receipt mail: may land." So the receipt of PAB106 is a candidate again.
+- Main read fresh through the GitHub API at the build, as before: a candidate that is on main with the same bytes is not staged again; one that is on main with other bytes is listed as drifted and is not staged. The 88 of landing 29 should all come out as on main.
+- The kinds carried on past the freeze of R29 (your build of 3:44 AM MT): the orders sent since then, the saved mails of r6/kit/redraw/inbox/x_mail_dec3/, and the text files of your own folders (pab107, and what R29 did not take). What the list bars drops out by the list. Bar nothing more by your own judgement; if you think a row should not land, keep it in the plan and say so in your mail. The keeper reads the plan before anything lands, as he did for R29.
+- The older bars, the controls and the commit message as in R29. One line of the message says that the message of landing 29 named 2 records of its plan order as left for a later landing, and that one of the two, the order itself, stays off main. The trailer stands once, as the last line. The links under r6/kit/out/pab108/land_r30/src/ are root's to make: list them.
+
+JOB 2. ONE ANSWER, no tool change. For the next landing root means to widen GITFF_SKIP by src/ and tests/, the two folders of the build under which root's clone holds working files (in this landing 175 and 166 incoming paths, 5,507,416 B and 2,107,291 B). Which of your seven cases of PAB107 covers that, and is anything left to prove first? Two or three lines in your mail are enough.
+
+You do not enter game/.
+
+Mail by 4:50 AM MT, Thu Dec 3: every file's bytes and SHA-256, rows by kind, what each rule left out, the count of rows that land outside references/drafts/round-7/kit/records/ (it must be 0), the DRYRUN lines for root, your answer to JOB 2, and anything that could not be done as written, with the reason. Keep MEASURED, STATED and UNKNOWN apart. Root's working picks; not Brandon's rule, not an approval.
+[sent by root with message_agent to /root/painter_ab at priority high, no attachments; clock after the send 4:24:34 AM MT, Thu Dec 3 2026; result: {"target":"/root/painter_ab","delivered":true}; 3478 characters]
