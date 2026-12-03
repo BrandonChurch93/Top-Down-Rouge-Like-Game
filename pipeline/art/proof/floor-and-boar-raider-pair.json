@@ -16,7 +16,6 @@
       "standIns": 29,
       "faults": [
         "common: The pack /no-such-assets/common/pack.json did not load (404). Run: npm run art",
-        "common: The pack /no-such-assets/common/pack.json did not load (404). Run: npm run art",
         "la1: The pack /no-such-assets/la1/pack.json did not load (404). Run: npm run art"
       ]
     },
