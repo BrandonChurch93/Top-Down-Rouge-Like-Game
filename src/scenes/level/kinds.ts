@@ -8,7 +8,7 @@ import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
-  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'health', 'rider',
+  'ground', 'solid', 'prop', 'arena', 'warning', 'hazard', 'gem', 'coin', 'pickup', 'chest', 'enemy', 'status', 'health', 'rider',
   'shot', 'shape', 'trace', 'spark', 'burst', 'ring', 'number',
 ] as const;
 export type ItemKind = (typeof ITEM_KINDS)[number];
@@ -376,6 +376,20 @@ export function eliteGoing(): { haltS: number; speedLs: number; lastS: number } 
     lastS: settingNumber('boss_warning_s'),
   };
 }
+
+/**
+ * The status marks of a body (kit/REQUESTS.md R62; the lead's ruling of Dec 3, 2026, 9:30 AM MT: "one item a
+ * flag right after its body, looks slowed, stunned, gold, each falling back to your stand-in until
+ * painted"): the kind `status`, one item for each of these facts a living body carries, so that a painter
+ * who is not the body's can take each. The look and the bit of the body's flags it stands for.
+ */
+export const STATUS_MARKS = [
+  { look: 'slowed', flag: FLAG.slowed },
+  { look: 'stunned', flag: FLAG.stunned },
+  { look: 'gold', flag: FLAG.carriesGold },
+] as const;
+export type StatusLook = (typeof STATUS_MARKS)[number]['look'];
+export const STATUS_LOOKS: readonly StatusLook[] = /* @__PURE__ */ (() => STATUS_MARKS.map((m) => m.look))();
 
 /** The forms whose health the scene marks over the body (the boss bar itself is the screens'). */
 export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];

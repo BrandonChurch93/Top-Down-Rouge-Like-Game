@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { catalogue, proseNumber } from '../../../src/data/index';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
+import { CHEST_SOURCES, DAMAGE_CLASSES, ENEMY_FORMS, FLAG, FORMS_WITH_HEALTH, HAZARD_SHAPES, ITEM_KINDS, WARNING_ENTRY, MOUNT_HALF_LENGTH_L, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, STATUS_MARKS, blankItem, bodyLook, gemLook, gemTiers, hazardLook, numberColours } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, GROUND_TILE_L } from '../../../src/scenes/level/standin-style';
@@ -126,9 +126,18 @@ describe('the draw table of a level\'s scene', () => {
     }
     // The states of a body each change its picture.
     const base = picture(partsOf(item('enemy', { look: body, form: 'regular' })), blankItem());
-    for (const flag of [FLAG.flash, FLAG.stunned, FLAG.slowed, FLAG.untargetable, FLAG.carriesGold]) {
+    for (const flag of [FLAG.flash, FLAG.untargetable]) {
       expect(picture(partsOf(item('enemy', { look: body, form: 'regular', flags: flag })), blankItem())).not.toBe(base);
     }
+    // The status marks are no part of the body's row (R62): each is an item of its own, a picture a look.
+    const marks = new Set<string>();
+    for (const m of STATUS_MARKS) {
+      expect(picture(partsOf(item('enemy', { look: body, form: 'regular', flags: m.flag })), blankItem())).toBe(base);
+      const parts = partsOf(item('status', { look: m.look, flags: m.flag }));
+      expect(parts.length, m.look).toBeGreaterThan(0);
+      marks.add(picture(parts, blankItem()));
+    }
+    expect(marks.size).toBe(STATUS_MARKS.length);
     const boss = PHASE_1_BODIES.find((b) => b.form === 'boss')!;
     expect(picture(partsOf(item('enemy', { look: boss.body, form: 'boss', flags: FLAG.open })), blankItem()))
       .not.toBe(picture(partsOf(item('enemy', { look: boss.body, form: 'boss' })), blankItem()));

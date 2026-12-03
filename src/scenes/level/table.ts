@@ -3,8 +3,8 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, asWorldItem, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
-import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape } from './kinds';
+import { FLAG, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, asWorldItem, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
 import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
@@ -109,11 +109,6 @@ export interface Row {
   /** The ids of the stand-ins this row draws (standins.ts). */
   standIns: readonly string[];
   parts(it: DrawItem, s: PartSink): void;
-  /**
-   * What the scene still lays over a thing a painter of src/world/ painted, and the ids of the stand-ins those
-   * parts are: they stay stand-ins, and stay flagged, until they have painters of their own.
-   */
-  over?: { standIns: readonly string[]; parts(it: DrawItem, s: PartSink): void };
 }
 
 const DIGITS: readonly StaticShape[] = ['d0', 'd1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9'];
@@ -304,7 +299,6 @@ function enemy(it: DrawItem, s: PartSink): void {
   }
   shadow(it, s, r);
   mark(it, s, a);
-  enemySlow(it, s, a);
   // The wind-up by code (kinds.ts, windShare; the manager's BUILD-24 point 1): through a tell the body is
   // drawn back along the locked aim, off its shadow and its form's mark, which keep the place the rules
   // hold; at the strike it is let go, ahead of its place, and comes back to it by the strike's end. The
@@ -328,24 +322,22 @@ function enemy(it: DrawItem, s: PartSink): void {
     it.y = y;
     it.size = r;
   }
-  enemyMarks(it, s, a);
-}
-
-/** A slowed body's ring. */
-function enemySlow(it: DrawItem, s: PartSink, a: number): void {
-  const r = it.size;
-  if (it.flags & FLAG.slowed) s.add('edgeThin', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a);
 }
 
 /**
- * The marks laid on a body: a gold carrier's dot and the stun mark. The health mark is an item of its own
- * (the row `health`, kit/REQUESTS.md R38), and so is the cue of an elite's going (the row `ring`, the look
- * `going`, R36).
+ * A status mark of a body (the row `status`, kit/REQUESTS.md R62): by its look, a slowed body's ring, a
+ * stunned body's mark over it, a gold carrier's dot. An item of its own, listed right after its body, so
+ * that a painter who is not the body's can take each look; `size` is the body's radius, `flags` the body's.
  */
-function enemyMarks(it: DrawItem, s: PartSink, a: number): void {
+function status(it: DrawItem, s: PartSink): void {
   const r = it.size;
-  if (it.flags & FLAG.carriesGold) s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a);
-  if (it.flags & FLAG.stunned) s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a);
+  const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
+  switch (it.look as StatusLook) {
+    case 'slowed': s.add('edgeThin', it.x, it.y, r * 1.15, r * 1.15, 0, COLOUR.slow, a); break;
+    case 'stunned': s.add('dash', it.x, it.y - r * 1.5, r * 0.6, r * 0.6, 0, COLOUR.stun, a); break;
+    case 'gold': s.add('disc', it.x, it.y + r * 0.2, r * 0.32, r * 0.32, 0, COLOUR.goldCarrier, a); break;
+    default: throw new Error(`The scene has no row for the status mark "${it.look}" (body ${it.id}): its rows are ${STATUS_LOOKS.join(', ')}`);
+  }
 }
 
 /**
@@ -372,19 +364,6 @@ function health(it: DrawItem, s: PartSink): void {
   const tall = r * RATIO.hpTall;
   s.add('box', it.x, it.y, wide * RATIO.hpBackWide, tall * RATIO.hpBackTall, 0, COLOUR.hpBack, a);
   if (it.value > 0) s.add('box', it.x - (wide * (1 - it.value)) / 2, it.y, wide * it.value, tall, 0, COLOUR.hpFill, a);
-}
-
-/**
- * Over a painted body (the picture seam): the painter lays the shadow, the body, the form's mark and the hit
- * flash; the scene keeps the status marks (the slow ring, the gold carrier's dot, the stun mark), so that
- * no sign is lost by a painted body. The health mark and the going's cue are items of their own.
- */
-function enemyOver(it: DrawItem, s: PartSink): void {
-  // No mark of the scene's over a dead body (src/contracts/world.ts, WorldItem.deadAt).
-  if (it.deadAt !== undefined) return;
-  const a = it.flags & FLAG.untargetable ? ALPHA.untargetable : 1;
-  enemySlow(it, s, a);
-  enemyMarks(it, s, a);
 }
 
 function rider(it: DrawItem, s: PartSink): void {
@@ -901,10 +880,9 @@ export const DRAW_TABLE: Record<ItemKind, Row> = {
   coin: { standIns: ['level.coin'], parts: coin },
   pickup: { standIns: ['level.pickup'], parts: pickup },
   chest: { standIns: ['level.chest'], parts: chest },
-  enemy: {
-    standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.flash', 'level.elite.going'], parts: enemy,
-    over: { standIns: ['level.enemy.flash'], parts: enemyOver },
-  },
+  enemy: { standIns: ['level.enemy', 'level.enemy.form', 'level.enemy.flash', 'level.elite.going'], parts: enemy },
+  // A body's status marks share the stand-in of its hit flash: the one line of the list for both (R62).
+  status: { standIns: ['level.enemy.flash'], parts: status },
   health: { standIns: ['level.enemy.health'], parts: health },
   rider: { standIns: ['level.rider'], parts: rider },
   shot: { standIns: ['level.shot'], parts: shot },
@@ -948,8 +926,9 @@ export function painterOf(it: DrawItem): WorldPainter | null {
 }
 
 /**
- * Lays one thing: by its painter of src/world/ where one is registered for its kind, look and form, and then
- * what the scene keeps over a painted thing (`Row.over`); else by its stand-in, exactly as before the seam.
+ * Lays one thing: by its painter of src/world/ where one is registered for its kind, look and form; else by
+ * its stand-in, exactly as before the seam. The scene lays nothing over a painted thing: what it once kept
+ * over a painted body (the status marks) are items of their own, of the kind `status` (R62).
  * `painting` is told when a painter begins and ends, so the view knows which parts are no stand-in. Gives
  * true where a painter laid it.
  */
@@ -967,7 +946,6 @@ export function layItem(it: DrawItem, s: PictureSink, painting?: (on: boolean) =
   } finally {
     if (painting) painting(false);
   }
-  if (row.over) row.over.parts(it, s);
   return true;
 }
 
@@ -1017,6 +995,7 @@ export function casesOf(kind: ItemKind, land?: string): [string, string][] {
     case 'pickup': return pairs(PICKUP_LOOKS, ['']);
     case 'chest': return pairs([''], CHEST_SOURCES);
     case 'enemy': return bodyCases(land, everyForm);
+    case 'status': return pairs(STATUS_LOOKS, ['']);
     case 'health': return bodyCases(land, (form) => FORMS_WITH_HEALTH.includes(form));
     case 'shot': return pairs(DAMAGE_CLASSES.map((cls) => hazardLook(SHOT_SHAPE, cls)), PHASES);
     case 'shape': return shapeCases();
@@ -1087,33 +1066,22 @@ export function standInCases(land?: string): Map<string, StandInCase[]> {
 }
 
 /**
- * Why each stand-in is still on the list, an id a line: its cases of the land with no painter, and for a
- * stand-in the scene lays over a painted thing (`Row.over`), the words KEPT_OVER. An id that has left is
- * not in it.
+ * Why each stand-in is still on the list, an id a line: its cases of the land with no painter. An id that
+ * has left is not in it.
  */
 export function standInsWhy(land?: string): Map<string, string[]> {
   const why = new Map<string, string[]>();
   for (const [id, cases] of standInCases(land)) {
     const open = cases.filter(([kind, look, form]) => !lookFor(kind, look, form)).map(([kind, look, form]) => `${kind} ${look}/${form}`);
-    if (cases.length > 0 && keptOver(id)) open.push(KEPT_OVER);
     if (open.length > 0) why.set(id, open);
   }
   return why;
 }
 
-/** The reason of a stand-in no painter can take: the scene lays it over a painted thing too (`Row.over`). */
-export const KEPT_OVER = 'laid by the scene over a painted thing';
-
-function keptOver(id: string): boolean {
-  for (const kind of ITEM_KINDS) if (DRAW_TABLE[kind].over?.standIns.includes(id)) return true;
-  return false;
-}
-
 /**
  * The ids of the stand-ins the scene can still lay, true to what is drawn in the land in hand (with no land:
- * in any land): an id leaves when every case it can be laid for has a painter (standInCases), but for those
- * of the parts the scene keeps over a painted thing. An id with one case unpainted stays: nothing is taken
- * off the list by a name alone.
+ * in any land): an id leaves when every case it can be laid for has a painter (standInCases). An id with one
+ * case unpainted stays: nothing is taken off the list by a name alone.
  */
 export function standInIdsLeft(land?: string): Set<string> {
   return new Set(standInsWhy(land).keys());

@@ -12,6 +12,7 @@ import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, So
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WIND_UP_FORMS, RING_GOING, isGroundShape,
+  STATUS_MARKS,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, facingHoldS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
@@ -1055,6 +1056,17 @@ export class SceneModel {
         }
       }
       if (fight && fight.pose !== undefined && fight.pose !== '' && (fight.enemyId === e.id || (fight.enemyIds !== undefined && fight.enemyIds.includes(e.id)))) it.state = fight.pose;
+      // His status marks (kit/REQUESTS.md R62): one item a fact he carries, right after him, so that each
+      // lies over him and under the body in front of him, as the marks of his own picture did.
+      const flags = it.flags;
+      const facing = it.facing;
+      for (const m of STATUS_MARKS) {
+        if ((flags & m.flag) === 0) continue;
+        const st = this.item('status', e.id, x, y, e.radius);
+        st.look = m.look;
+        st.facing = facing;
+        st.flags = flags;
+      }
     }
 
     // The health marks (kit/REQUESTS.md R38): one for each living body that has one, an item of its own, over
