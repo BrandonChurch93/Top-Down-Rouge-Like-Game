@@ -128,8 +128,8 @@ export const RATIO = {
   ringTo: 2.2,
   traceWide: 0.12,
   /** A digit's height, and the step from one digit to the next, as shares of the pickup's collect radius. */
-  digit: 0.5,
-  digitCrit: 0.7,
+  digit: 0.6,
+  digitCrit: 0.8,
   digitStep: 0.62,
   numberRise: 2,
   /** The dark rim round a body's mass, as a share of the body's radius. */

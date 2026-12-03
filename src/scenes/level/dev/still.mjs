@@ -68,9 +68,11 @@ try {
   // HELPERS_AFTER_S seconds after its helpers entered. The script's own patience, not numbers of the game.
   const RALLY_BEFORE_S = 0.25;
   const HELPERS_AFTER_S = 1;
-  const STOPS = [['0m30', 'clock', 30], ['2m00', 'clock', 120], ['ring', 'ring', RING_AFTER_S], ['rally', 'rally', RALLY_BEFORE_S], ['helpers', 'helpers', HELPERS_AFTER_S]];
-  // Seed 2 by default: with it the dev rider lives to the ring in all four windows (with seed 1 he dies at 4:31 in phoneSideways).
-  const seed = typeof a.seed === 'string' ? Number(a.seed) : 2;
+  // An event's ground mark (the ring of an event, the ambush's landing mark): MARK_BEFORE_S seconds before its tell ends.
+  const MARK_BEFORE_S = 0.5;
+  const STOPS = [['0m30', 'clock', 30], ['2m00', 'clock', 120], ['event-ring', 'eventRing', MARK_BEFORE_S], ['ring', 'ring', RING_AFTER_S], ['rally', 'rally', RALLY_BEFORE_S], ['helpers', 'helpers', HELPERS_AFTER_S], ['ambush', 'ambush', MARK_BEFORE_S]];
+  // Seed 1 by default: with it the dev rider lives through every stop in all four windows (on main 0d2aa0e2; with seed 2 he dies in the giant's fight, before the ambush).
+  const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
   const row = typeof a.row === 'string' ? a.row : 'computer';
   const facts = [];
   for (const name of a.run ? names : []) {
@@ -86,7 +88,7 @@ try {
       writeFileSync(at(file), bytes);
       const sha256 = createHash('sha256').update(bytes).digest('hex');
       facts.push({ file, window: name, width, height, view: started.view, row, seed, stop: label, ...got, parts: counts.parts, sha256 });
-      console.log(`scene run: ${file}  ${width}x${height}  ${got.end} at ${got.clockS.toFixed(2)} s of the clock (step ${got.steps}): bodies ${got.enemies}, hazards ${got.hazards} (warnings ${got.warnings}, the boss's ${got.bossHazards}), gems ${got.gems}, helpers ${got.helpers}, health ${Math.round(got.hp)}, boss ${got.boss}, ring locked ${got.ringLocked}, overlay ${got.overlay}, run end ${got.runEnd}; parts ${counts.parts}; ridden in ${Math.round(ms(at0))} ms  sha256 ${sha256}`);
+      console.log(`scene run: ${file}  ${width}x${height}  ${got.end} at ${got.clockS.toFixed(2)} s of the clock (step ${got.steps}): bodies ${got.enemies}, hazards ${got.hazards} (warnings ${got.warnings}, the boss's ${got.bossHazards}), gems ${got.gems}, helpers ${got.helpers} (radius ${got.helperRadius} L, body ${got.helperBody}), health ${Math.round(got.hp)}, boss ${got.boss}, ring locked ${got.ringLocked}, overlay ${got.overlay}, run end ${got.runEnd}; parts ${counts.parts}; ridden in ${Math.round(ms(at0))} ms  sha256 ${sha256}`);
       if (got.end !== 'reached') { failed = true; console.error(`scene run: ${name}: the stop ${label} was not reached (${got.end})`); break; }
     }
     if (p.errors.length) { failed = true; console.error(`scene run: errors of the page at ${name}: ${p.errors.join(' | ')}`); }
