@@ -16,9 +16,11 @@ import type { LevelView } from '../view';
 import { ELITE_FORMS, FLAG, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
+import { shownRing } from '../model';
 import { rowOf } from '../table';
 import { capScene, demoScene } from './demo-state';
 import { rideUntil } from './ride';
+import { atRing } from './ring-reach';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
 const width = window.innerWidth;
@@ -174,6 +176,59 @@ function washProof(row: string, n: number, marked: boolean, texture = false): { 
   }
   return { points, colour: COLOUR.tell[WASH_PROOF_CLASS], alpha: ALPHA.tellFill, cap: markWashCap(), radiusPx: r * k };
 }
+
+/**
+ * A boss's ring of the run shown, for the still of the faint ring near a prop (kit/addenda/007-a-ring-and-
+ * the-solids.md, rules 2 and 6): the wall's own spot (ring.x, y: through the warning, where the ring would
+ * lock on this tick), the spot the ring is drawn on (shownRing: by the contract the camera's aim as well,
+ * BossFight.ringShown), the knight and the middle of the rules' view (where the camera stands), each in L
+ * and, for a picture at the end of the tick with no shake, in pixels of the canvas; and the solid props of
+ * rule 2, measured twice with the ring's radius as its wall (its band is not counted): against a ring round
+ * the knight (`roundKnight`: does the prop make a pocket there, the wall crossing it or its edge inside and
+ * nearer the wall than way_out_clear_L; such a prop is what the ring slides off) and against the ring as it
+ * would lock (`side`, with `gapL` its edge's distance from the wall where it is whole on one side, and
+ * `depthL` how deep the wall is in it where it is crossed: the lesser of the prop's reach past the wall
+ * inward and outward). Listed are the props that make a pocket round the knight and those the would-be
+ * wall crosses or has inside nearer than way_out_clear_L, the nearest to the would-be wall first; `inside`
+ * counts the solids whole inside it. A ring slid to the nearest free spot has its prop at the very limit,
+ * so a crossing no deeper than the rules' own rounding is read from `depthL`, not from `side`. Null where
+ * no fight with a ring stands. It reads the state and writes nothing.
+ */
+function ringSpot(): null | {
+  stage: string; locked: boolean; tick: number; r: number; rPx: number; zoom: number; clearL: number;
+  wall: Spot; shown: Spot; knight: Spot; view: Spot; inside: number;
+  atWall: { id: number; class: string; x: number; y: number; px: number; py: number; roundKnight: Side | 'clear'; side: Side | 'outside'; gapL: number; depthL: number }[];
+} {
+  const st = need();
+  const fight = st.boss;
+  if (!fight || !fight.ring) return null;
+  const v = st.view;
+  const k = Math.max(width / v.w, height / v.h);
+  const spot = (x: number, y: number): Spot => ({ x, y, px: Math.round(width / 2 + (x - v.x) * k), py: Math.round(height / 2 + (y - v.y) * k) });
+  const ring = fight.ring;
+  const shown = shownRing(fight);
+  const clearL = settingNumber('way_out_clear_L');
+  let inside = 0;
+  const atWall: NonNullable<ReturnType<typeof ringSpot>>['atWall'] = [];
+  const knight = st.rider.pos;
+  for (const so of st.field.solids ?? []) {
+    if (so.clearedAt !== undefined) continue;
+    const sh = so.shape;
+    const round = atRing(sh, knight.x, knight.y, ring.r, clearL);
+    const would = atRing(sh, ring.x, ring.y, ring.r, clearL);
+    if (would.side === 'inside') inside += 1;
+    if (!round.pocket && !would.pocket) continue;
+    const at = spot(sh.x, sh.y);
+    atWall.push({ id: so.id, class: so.class, x: sh.x, y: sh.y, px: at.px, py: at.py, roundKnight: round.pocket ? (round.side as Side) : 'clear', side: would.side, gapL: would.gapL, depthL: would.depthL });
+  }
+  atWall.sort((p, q) => p.gapL - q.gapL || q.depthL - p.depthL);
+  return {
+    stage: fight.stage, locked: ring.locked, tick: st.clock.tick, r: ring.r, rPx: ring.r * k, zoom: zoomOf(st), clearL,
+    wall: spot(ring.x, ring.y), shown: spot(shown.x, shown.y), knight: spot(st.rider.pos.x, st.rider.pos.y), view: spot(v.x, v.y), inside, atWall,
+  };
+}
+interface Spot { x: number; y: number; px: number; py: number }
+type Side = 'inside' | 'crossed';
 
 /** The colour of the canvas at points of it, as the graphics card holds it: one picture drawn, then read. */
 function pixelsAt(points: readonly { x: number; y: number }[]): number[][] {
@@ -534,6 +589,7 @@ const sceneDev = {
   windStep,
   washProof,
   pixelsAt,
+  ringSpot,
   /** The same body as it stands now, with no step. */
   windNow(): Record<string, number | string | boolean> {
     return windNow(need());

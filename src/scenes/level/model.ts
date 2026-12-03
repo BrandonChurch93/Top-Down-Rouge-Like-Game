@@ -1368,7 +1368,7 @@ function placeIn(v: unknown): { x: number; y: number } | null {
  * the field until the lead says: src/sim/boss/index.ts, "ringShown is the spot of this tick, for the
  * scene"), else the rules' ring itself. Call it only for a fight with a ring.
  */
-function shownRing(fight: BossFight): { x: number; y: number } {
+export function shownRing(fight: BossFight): { x: number; y: number } {
   return fight.ringShown ?? placeIn(fight.own['ringShown']) ?? fight.ring!;
 }
 
