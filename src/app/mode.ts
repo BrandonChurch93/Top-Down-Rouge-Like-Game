@@ -40,16 +40,25 @@ export interface GameAsk {
   drive: 'clock' | 'driven';
   /** A replay file to play, by a path relative to the page. */
   replay: string | null;
+  /**
+   * The page keeps the save of the game in its own storage. `live` always does. PICK (the save's check in the
+   * built page needs the driven drive with the page's storage; no line of the plan names a word for it):
+   * `capture` and `probe` do where the address says `save=page` beside `scene=game`, and not without it, so a
+   * still or a recording reads no storage. `autopilot` never does: a replay is no ride of the profile.
+   * The word is left out where the page keeps none (tests/capture/rates-page.test.ts holds the ask of a replay whole).
+   */
+  save?: true;
 }
 
-export const GAME_QUERY = { word: 'scene', value: 'game', replay: 'replay' } as const;
+export const GAME_QUERY = { word: 'scene', value: 'game', replay: 'replay', save: 'save', page: 'page' } as const;
 
 export function parseGameAsk(search: string, mode: Mode): GameAsk {
   const params = new URLSearchParams(search);
   const asked = params.get(GAME_QUERY.word) === GAME_QUERY.value;
   const replay = mode === 'autopilot' ? params.get(GAME_QUERY.replay) : null;
   if (replay !== null && /^[a-z][a-z0-9+.-]*:|^\/\//i.test(replay)) throw new Error('A replay file is named by a path relative to the page, never by an outside address.');
-  if (mode === 'live') return { game: true, drive: 'clock', replay: null };
+  if (mode === 'live') return { game: true, drive: 'clock', replay: null, save: true };
   if (mode === 'autopilot') return { game: replay !== null, drive: 'clock', replay };
-  return { game: asked, drive: 'driven', replay: null };
+  const kept = asked && params.get(GAME_QUERY.save) === GAME_QUERY.page;
+  return { game: asked, drive: 'driven', replay: null, ...(kept ? { save: true as const } : {}) };
 }

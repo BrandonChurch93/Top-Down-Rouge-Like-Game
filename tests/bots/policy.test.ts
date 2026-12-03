@@ -3,8 +3,8 @@
 // the data holds; they are not numbers of the game.
 import { describe, expect, it } from 'vitest';
 import { RULE_STREAMS, STEER_GRID, addEnemy, addHazard, hashState, makeFixture } from '../../src/sim/contract/index';
-import type { Enemy, Hazard, HandCard, HandOverlay, Shape, State } from '../../src/sim/contract/index';
-import { ATTACK_KINDS, ELITE_CLASS, OWN, SKILL_STREAM, bestCard, decide, goalOf, graceLeftS, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
+import type { AnyShape, Enemy, Hazard, HandCard, HandOverlay, Shape, State } from '../../src/sim/contract/index';
+import { ATTACK_KINDS, ELITE_CLASS, OWN, SKILL_STREAM, bestCard, boxDistance, decide, goalOf, graceLeftS, makeMind, scoreCard, see, shapeDistance, steerOf, threatShape } from '../../bots/policy';
 import type { Mind } from '../../bots/policy';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
@@ -325,6 +325,31 @@ describe('steering by a plain rule', () => {
     const sector: Shape = { kind: 'sector', x: 0, y: 0, rInner: 0, rOuter: 2, dir: 0, halfAngle: Math.PI / 4 };
     expect(shapeDistance(sector, 1, 0)).toBeLessThanOrEqual(0);
     expect(shapeDistance(sector, -1, 0)).toBeGreaterThan(0);
+  });
+
+  it('measures a box by its middle, its half length as a vector and its half width (CONTRACT 3, BoxShape)', () => {
+    // A box lying along a slanted line: its half length the vector (3, 4), its half width 1.
+    const box = { x: 2, y: -1, hx: 3, hy: 4, w: 1 };
+    const half = Math.hypot(box.hx, box.hy);
+    const ux = box.hx / half;
+    const uy = box.hy / half;
+    const at = (along: number, across: number) => boxDistance(box, box.x + along * ux - across * uy, box.y + along * uy + across * ux);
+    expect(at(0, 0)).toBeCloseTo(-box.w);
+    expect(at(half, 0)).toBeCloseTo(0);
+    expect(at(-half, 0)).toBeCloseTo(0);
+    expect(at(0, box.w)).toBeCloseTo(0);
+    expect(at(0, -box.w)).toBeCloseTo(0);
+    expect(at(half + 2, 0)).toBeCloseTo(2);
+    expect(at(0, -(box.w + 2))).toBeCloseTo(2);
+    expect(at(half + 3, box.w + 4)).toBeCloseTo(Math.hypot(3, 4));
+    expect(at(half - 0.25, 0)).toBeCloseTo(-0.25);
+    // Turned the other way round it is the same box.
+    expect(boxDistance({ ...box, hx: -box.hx, hy: -box.hy }, 7, 7)).toBeCloseTo(boxDistance(box, 7, 7));
+    // A shape of the contract that is a box is measured the same way.
+    const shape: AnyShape = { kind: 'box', ...box };
+    expect(shapeDistance(shape, 7, 7)).toBe(boxDistance(box, 7, 7));
+    // A box of no length is read as its middle.
+    expect(boxDistance({ ...box, hx: 0, hy: 0 }, box.x + 3, box.y + 4)).toBeCloseTo(Math.hypot(3, 4));
   });
 });
 

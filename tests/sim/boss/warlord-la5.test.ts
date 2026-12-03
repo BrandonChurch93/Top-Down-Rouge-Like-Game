@@ -4,11 +4,6 @@
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Mammoth's whole
 // loop run through the role (the last describe), to prove the answers are played.
-//
-// Four numbers the card writes with no name are handed in here (the signature's WAITS): the Bolt line's
-// time, its range, its width and the crew's arc. Their stand-ins are a time, two lengths and an angle read
-// from the data, of no meaning but that they are a time, two lengths and an angle: when the data names the
-// card's own, the hand-in goes.
 import { describe, expect, it } from 'vitest';
 import { bossHelperCap } from '../../../src/data/index';
 import { tellSeconds } from '../../../src/sim/boss/role';
@@ -16,7 +11,6 @@ import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { PLATFORM_CREW, PLATFORM_CREW_KEY, crewOwn, platformCrew } from '../../../src/sim/boss/warlord-la5';
-import type { CrewGiven } from '../../../src/sim/boss/warlord-la5';
 import { NEAR, at, inside, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
@@ -27,14 +21,11 @@ type Capsule = { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number
 const LAND = platformCrew().land;
 const DATA = roleFixture((frame) => warlord(frame, []), 'Warlord', false, LAND).data;
 const n = (name: Parameters<F['data']['number']>[0]) => DATA.number(name);
-/** The stand-ins (see the head). */
-const GIVEN: Required<CrewGiven> = {
-  boltTellS: n('goldthief.plunge_tell_s'),
-  boltLenL: n('greatroc.gust_len_L'),
-  boltWideL: n('rider_body_radius_L'),
-  arcDeg: n('queen.meal.cone_deg'),
-};
-const HALF = radians(GIVEN.arcDeg) / 2;
+/** The Bolt line's time, range and width and the crew's arc (LA5 l.132), by their names. */
+const BOLT_TELL = n('mammoth.crew_bolt_tell_s');
+const BOLT_LEN = n('mammoth.crew_bolt_len_L');
+const BOLT_WIDE = n('mammoth.crew_bolt_wide_L');
+const HALF = radians(n('mammoth.crew_arc_deg')) / 2;
 /** Loops enough for the calls to fill the cap with no guard felled: as many as the cap has places. */
 const LOOPS = bossHelperCap('Warlord');
 const RATTLE = { openS: n('mammoth.platform_stagger_s'), coins: 0, skip: 0, slowTo: null };
@@ -42,9 +33,10 @@ const RATTLE = { openS: n('mammoth.platform_stagger_s'), coins: 0, skip: 0, slow
 const turn = (from: number, to: number) => Math.atan2(Math.sin(to - from), Math.cos(to - from));
 
 /** The Mammoth: the Warlord's role with the Pass's signature. */
-function mammoth(given: CrewGiven = GIVEN, strong = false, land = LAND) {
-  const sign = platformCrew(given);
-  const f: F = roleFixture((frame) => warlord(frame, [sign]), 'Warlord', strong, land);
+function mammoth(strong = false, land = LAND, crew = true) {
+  const sign = platformCrew();
+  // `crew` false: the Warlord's own loop in the same land, with no signature, to hold the crewed loop against.
+  const f: F = roleFixture((frame) => warlord(frame, crew ? [sign] : []), 'Warlord', strong, land);
   f.answer = () => true;
   const seams = sign.seams;
   return {
@@ -63,8 +55,8 @@ const now = (m: Mammoth, phase: BeatNow['phase'] = 'recovery', name = PLATFORM_C
   return { name, phase, from: t, until: t + 1, began: t };
 };
 /** The Mammoth at the ring's middle, facing a way; the rider a turn off its facing, some of its widths off. */
-function facing(way: number, riderTurn: number, given: CrewGiven = GIVEN, strong = false): Mammoth {
-  const m = mammoth(given, strong);
+function facing(way: number, riderTurn: number, strong = false): Mammoth {
+  const m = mammoth(strong);
   const ring = m.f.fight.ring!;
   m.f.body.pos.x = ring.x;
   m.f.body.pos.y = ring.y;
@@ -85,28 +77,16 @@ describe('Platform Crew: its place', () => {
     expect(crewOwn(m.f.fight)).toEqual({ served: '', lines: [], rattled: -1, silenced: false });
     expect(JSON.parse(JSON.stringify(m.f.fight.own[PLATFORM_CREW_KEY]))).toEqual(m.f.fight.own[PLATFORM_CREW_KEY]);
   });
-
-  it('with any hand-in missing it is off whole: no crew beat after W1', () => {
-    for (const missing of ['boltTellS', 'boltLenL', 'boltWideL', 'arcDeg'] as const) {
-      const given: CrewGiven = { ...GIVEN };
-      delete given[missing];
-      const m = mammoth(given);
-      expect(m.beat(m.after('call')), missing).toBeNull();
-      expect(crewOwn(m.f.fight).served, missing).toBe('');
-    }
-  });
-
-  it.todo('the Bolt line\'s 0.90 s, 5.0 L and 0.25 L and the arc\'s 240 deg by their own names: the card writes them with no name (LA5 l.132; asked of the data agent)');
 });
 
 describe('Platform Crew, Sees (LA5 l.132)', () => {
-  it('two Bolt lines, a Hit each, one from each rail toward the rider: the handed range and width, told the handed time, before what follows', () => {
+  it('two Bolt lines, a Hit each, one from each rail toward the rider: mammoth.crew_bolt_len_L long and mammoth.crew_bolt_wide_L wide, told mammoth.crew_bolt_tell_s, before what follows', () => {
     for (const way of [0, Math.PI / 3, -Math.PI / 2]) {
       const m = facing(way, 0);
       const beat = m.beat(m.after('call'))!;
       expect(beat.name).toBe(PLATFORM_CREW);
       expect(beat.instead).toBe(false);
-      expect(beat.tellS).toBe(GIVEN.boltTellS);
+      expect(beat.tellS).toBe(BOLT_TELL);
       expect(beat.openS).toBe(0);
       expect(beat.clearOf).toBeNull();
       expect(beat.by).toBe(m.f.body.id);
@@ -120,8 +100,8 @@ describe('Platform Crew, Sees (LA5 l.132)', () => {
         expect(line.kind).toBe('capsule');
         expect(line.x0).toBeCloseTo(rail.x, 12);
         expect(line.y0).toBeCloseTo(rail.y, 12);
-        expect(Math.hypot(line.x1 - line.x0, line.y1 - line.y0)).toBeCloseTo(GIVEN.boltLenL, 12);
-        expect(line.r).toBe(GIVEN.boltWideL / 2);
+        expect(Math.hypot(line.x1 - line.x0, line.y1 - line.y0)).toBeCloseTo(BOLT_LEN, 12);
+        expect(line.r).toBe(BOLT_WIDE / 2);
         expect(turn(wayOf(line), Math.atan2(rider.y - rail.y, rider.x - rail.x))).toBeCloseTo(0, 12);
         expect(inside(line, rider)).toBe(true);
         expect(crewOwn(m.f.fight).lines[k]).toBeCloseTo(wayOf(line), 12);
@@ -129,7 +109,7 @@ describe('Platform Crew, Sees (LA5 l.132)', () => {
     }
   });
 
-  it('across the arc and never behind the rump: wherever the rider is, each line lies in the handed arc about its facing; a rider in the blind spot is on no line', () => {
+  it('across the arc and never behind the rump: wherever the rider is, each line lies in mammoth.crew_arc_deg about its facing; a rider in the blind spot is on no line', () => {
     const steps = 24;
     let behind = 0;
     for (let k = 0; k < steps; k++) {
@@ -137,6 +117,7 @@ describe('Platform Crew, Sees (LA5 l.132)', () => {
       const m = facing(Math.PI / 5, riderTurn);
       const beat = m.beat(m.after('call'))!;
       const rider = m.f.state.rider.pos;
+      let turned = 0;
       linesOf(beat).forEach((line, r) => {
         const off = turn(m.bag.aim, wayOf(line));
         expect(Math.abs(off)).toBeLessThanOrEqual(HALF * (1 + NEAR));
@@ -148,11 +129,17 @@ describe('Platform Crew, Sees (LA5 l.132)', () => {
           // Turned to the arc's nearer edge.
           expect(off).toBeCloseTo(want < 0 ? -HALF : HALF, 12);
           expect(inside(line, rider)).toBe(false);
+          turned += 1;
         }
       });
-      if (Math.abs(riderTurn) > HALF + Math.PI / 2) behind += 1;
+      // The blind spot behind the rump: neither rail can turn to him.
+      if (turned === rails(m).length) {
+        expect(Math.abs(riderTurn)).toBeGreaterThan(HALF);
+        behind += 1;
+      }
     }
     expect(behind).toBeGreaterThan(0);
+    expect(behind).toBeLessThan(steps);
   });
 
   it('"inserted after W1 and W2": after a call and after a roar, after no other attack, not at a loop\'s start, not after itself', () => {
@@ -178,14 +165,6 @@ describe('Platform Crew, Sees (LA5 l.132)', () => {
     expect(m.riders()).toBe(rails(m).length);
     expect(m.riders()).toBeLessThan(m.f.kit.helperCap);
   });
-
-  it('with any hand-in missing there is no crew, and no place of the cap is kept for it', () => {
-    for (const missing of ['boltTellS', 'boltLenL', 'boltWideL', 'arcDeg'] as const) {
-      const given: CrewGiven = { ...GIVEN };
-      delete given[missing];
-      expect(mammoth(given).riders(), missing).toBe(0);
-    }
-  });
 });
 
 describe('Platform Crew, Happens (LA5 l.133), Can do (l.134)', () => {
@@ -194,7 +173,7 @@ describe('Platform Crew, Happens (LA5 l.133), Can do (l.134)', () => {
     const beat = m.beat(m.after('call'))!;
     for (const mark of beat.marks) expect(mark.once).toBe(true);
     expect(beat.strikeS).toBe(0);
-    expect(beat.recoveryS).toBe(n('mammoth.crew_window_s') - GIVEN.boltTellS);
+    expect(beat.recoveryS).toBe(n('mammoth.crew_window_s') - BOLT_TELL);
     expect(beat.recoveryS).toBeGreaterThan(0);
   });
 
@@ -249,7 +228,7 @@ describe('Platform Crew, Never (LA5 l.135)', () => {
   it('never fires a javelin without the full Bolt line: the lines are danger marks of the beat, told its whole tell', () => {
     const m = facing(0, 0);
     const beat = m.beat(m.after('roar'))!;
-    expect(beat.tellS).toBe(GIVEN.boltTellS);
+    expect(beat.tellS).toBe(BOLT_TELL);
     expect(beat.marks.every((mark) => mark.class !== null)).toBe(true);
   });
 
@@ -263,22 +242,22 @@ describe('Platform Crew, Never (LA5 l.135)', () => {
       return top;
     };
     for (const strong of [false, true]) {
-      const crewed = mammoth(GIVEN, strong);
+      const crewed = mammoth(strong);
       const cap = crewed.f.kit.helperCap;
       expect(most(crewed)).toBe(cap - rails(crewed).length);
-      expect(most(mammoth({}, strong))).toBe(cap);
+      expect(most(mammoth(strong, LAND, false))).toBe(cap);
     }
   });
 });
 
 describe('Platform Crew, the stronger form (LA5 l.136)', () => {
   it('the Dread Mammoth Bull\'s crew throws the same, after W1 and W2 and not after the Shieldwall March', () => {
-    const m = facing(0, 0, GIVEN, true);
+    const m = facing(0, 0, true);
     expect(m.bag.strong).toBe(true);
     expect(m.beat(m.after('muster'))).toBeNull();
     const beat = m.beat(m.after('call'))!;
     expect(beat.marks).toHaveLength(rails(m).length);
-    expect(beat.tellS).toBe(GIVEN.boltTellS);
+    expect(beat.tellS).toBe(BOLT_TELL);
     ridesRound(m, Math.PI);
     expect(m.hit(now(m))).toEqual(RATTLE);
   });
@@ -299,8 +278,8 @@ describe('Platform Crew, through the role (LA5 l.137)', () => {
 
   it('"so the crew never overlaps a Mammoth tell", "never overrides boss_rest_by_land_s": the loop with the crew is the loop without it, each part as long, with a crew beat after each W1 and each W2', () => {
     for (const strong of [false, true]) {
-      const crewed = mammoth(GIVEN, strong);
-      const bare = mammoth({}, strong);
+      const crewed = mammoth(strong);
+      const bare = mammoth(strong, LAND, false);
       // The crew holds two places of the cap (l.132), so a loop with every guard left standing is not the
       // same loop: here the guards are felled as they come, in both, and only the crew's beats differ.
       const loopsOf = (m: Mammoth) => phaseLog(m.f, () => {
@@ -330,7 +309,7 @@ describe('Platform Crew, through the role (LA5 l.137)', () => {
     const m = mammoth();
     until(m.f, () => crewing(m), 'the first crew beat');
     const from = m.f.state.clock.tick;
-    const tell = m.f.ctx.ticks(tellSeconds(m.f.data, m.bag, GIVEN.boltTellS));
+    const tell = m.f.ctx.ticks(tellSeconds(m.f.data, m.bag, BOLT_TELL));
     const facingThen = m.bag.aim;
     const laid = bolts(m).map((h) => JSON.stringify(h.shape));
     expect(laid).toHaveLength(2);
@@ -348,8 +327,8 @@ describe('Platform Crew, through the role (LA5 l.137)', () => {
     expect(bolts(m)).toHaveLength(0);
     const throwAt = m.f.state.clock.tick;
     until(m.f, () => !crewing(m), 'the beat\'s end');
-    expect(m.f.state.clock.tick - throwAt).toBe(m.f.ctx.ticks(n('mammoth.crew_window_s') - GIVEN.boltTellS));
-    expect(m.f.state.clock.tick - from).toBe(tell + 1 + m.f.ctx.ticks(n('mammoth.crew_window_s') - GIVEN.boltTellS));
+    expect(m.f.state.clock.tick - throwAt).toBe(m.f.ctx.ticks(n('mammoth.crew_window_s') - BOLT_TELL));
+    expect(m.f.state.clock.tick - from).toBe(tell + 1 + m.f.ctx.ticks(n('mammoth.crew_window_s') - BOLT_TELL));
     expect(m.bag.aim).toBe(facingThen);
     expect(m.f.fight.open).toBe(false);
   });
@@ -401,7 +380,7 @@ describe('Platform Crew, through the role (LA5 l.137)', () => {
   });
 
   it('in another land the same Warlord has no crew', () => {
-    const m = mammoth(GIVEN, false, LAND - 1);
+    const m = mammoth(false, LAND - 1);
     const log = phaseLog(m.f, () => m.bag.loop > 0);
     expect(log.some((l) => l.phase === 'beat')).toBe(false);
     expect(log.some((l) => l.attack === 'call')).toBe(true);

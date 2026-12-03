@@ -35,14 +35,15 @@
 // judged view to its window): a still of R6 is written in any window with that word; a judged view is not.
 //
 // The exit code is 0 only when every file asked for was written.
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { basename, relative } from 'node:path';
 import { args, at, mt, readJson, writeJson } from './lib.mjs';
 import { ensureBuilt, launch, record, serveDist } from './browser.mjs';
 import { windowNames, windowsAsked } from './lib/game-page.mjs';
 import { committedReplayFiles, configWindows, isCommitted, CONFIG } from './lib/views-read.mjs';
 import { countLine, judgedRows, judgedText } from './lib/judged-list.mjs';
-import { isRefusal, openRules, readReplay } from './lib/replay-run.mjs';
+import { JUDGED_DIR, isRefusal, openRules, readReplay } from './lib/replay-run.mjs';
+import { rideReadings } from './lib/judged-ride.mjs';
 import { encoderFound, headlessHashes, main as unitViews, writeWindow } from './views.mjs';
 
 export const OUT = 'out/work/view';
@@ -133,11 +134,14 @@ export async function list(a) {
   } finally {
     if (rules !== null) await rules.close();
   }
-  const text = judgedText(made, cfg);
+  // The readings of the rides (Keep a way out), as the setter wrote them beside the replays.
+  const readme = `${JUDGED_DIR}/README.md`;
+  const rides = existsSync(at(readme)) ? rideReadings(readFileSync(at(readme), 'utf8')) : [];
+  const text = judgedText(made, cfg, rides);
   process.stdout.write(text);
   mkdirSync(at(out), { recursive: true });
   writeFileSync(at(out, 'judged-list.md'), text);
-  writeJson(`${out}/judged-list.json`, record({ made: mt(), config: CONFIG, views: made.views, set: made.set, units: made.units, unitsWhole: made.unitsWhole, waiting: made.waiting, rows: made.rows }));
+  writeJson(`${out}/judged-list.json`, record({ made: mt(), config: CONFIG, views: made.views, set: made.set, units: made.units, unitsWhole: made.unitsWhole, waiting: made.waiting, rows: made.rows, rides }));
   const faults = made.rows.filter((r) => !r.set && r.seed !== null);
   for (const r of faults) console.error(`view: FAIL  ${r.unit} ${r.viewWord}: ${r.state}`);
   console.error(`view: ${faults.length === 0 ? 'PASS' : 'FAIL'}  ${countLine(made)} Kept: ${out}/judged-list.md`);

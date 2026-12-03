@@ -4,7 +4,7 @@
 // opens them are the Store's rows (./store, from the catalogue). See src/ui/bind.ts for a binder's shape.
 import { NO_VALUE, count, each, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
-import type { LayoutElement } from '../layouts';
+import type { LayoutElement, LayoutFile } from '../layouts';
 import { nameOf, words } from '../words';
 import { FOUND_TAB, ITEMS, LORD_TAB, deedTarget, kindOf, stateOf as stockState, tabControl, tabOn } from './store';
 import type { Item } from './store';
@@ -12,7 +12,7 @@ import type { Step } from '../road';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { DEED } from './g2/deeds';
-import { turnView } from './g2/turn';
+import { STANDS, standTurned, turnOf, turnView } from './g2/turn';
 import { viewIn } from './g2/view';
 
 export const screens = ['outfitter'] as const;
@@ -155,7 +155,7 @@ function lay(elements: LayoutElement[], looks: Item[]): void {
 }
 
 /** Show a view on a file's elements, in place. */
-export function show(elements: LayoutElement[], view: OutfitView): void {
+export function show(elements: LayoutElement[], view: OutfitView, sibling: (moment: string) => LayoutFile | null = () => null): void {
   for (const el of elements) if (el.name === 'wallet') setText(el, view.gold === null ? NO_VALUE : count(view.gold));
 
   // The tabs: the view's is the one picked, in the look the file gives the two.
@@ -219,6 +219,9 @@ export function show(elements: LayoutElement[], view: OutfitView): void {
     if (name !== null) name.name_id = picked.id;
     if (art !== undefined && was !== undefined && art.picture !== undefined) { art.picture = art.picture.replace(was, picked.id); art.name = art.name.replace(was, picked.id); }
   }
+  // The turn: a look turned from its front shows the build's composed stand-in (not approved: no look is painted turned) on the plinth; at the front, its picture.
+  const back = standTurned(elements, turnOf(view), sibling, STANDS.outfitter);
+  if (back !== null && back.picture !== undefined && picked !== undefined) { const of = back.name.slice(STANDS.outfitter.art.length); back.picture = back.picture.replace(of, picked.id); back.name = `${STANDS.outfitter.art}${picked.id}`; }
 
   // The foot: EQUIP for a look owned and not worn; nothing for the one worn; else why it is locked.
   const form = formOf(view);
@@ -259,7 +262,8 @@ export function newSaveView(tab: string): OutfitView {
 // A file is composed on one tab, so the new save is shown on the tab the file is composed on.
 export const bind: Binder = (elements, ctx) => {
   const given = viewIn<OutfitView>(ctx), tab = tabOn(elements);
-  if (given !== undefined) show(elements, given); else if (tab !== undefined) show(elements, newSaveView(tab));
+  const sibling = (moment: string): LayoutFile | null => ctx.sibling?.(moment) ?? null;
+  if (given !== undefined) show(elements, given, sibling); else if (tab !== undefined) show(elements, newSaveView(tab), sibling);
 };
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------

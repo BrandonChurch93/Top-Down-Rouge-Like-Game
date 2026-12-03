@@ -12,6 +12,9 @@ import type { Deal } from './hand';
 import { kindOf } from './pool';
 import { xpNeed } from './xp';
 
+/** The loan of a Ride from the reveal schedule (exact-rules E1), for whoever lays the run's start: `RunStart.loan`. */
+export { loanAt, REVEAL_SCHEDULE } from './pool';
+
 /**
  * The source word of Skip's credit: the one source that is not multiplied by the Experience gain (exact-rules C5, l.41).
  * PICK (the contract's gainXp takes "amount, source" and does not say which side multiplies): every other source

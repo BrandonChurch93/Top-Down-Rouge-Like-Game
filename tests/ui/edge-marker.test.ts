@@ -11,7 +11,7 @@ import { stampedeLaneWidthL } from '../../src/sim/director/index';
 import { STANDING_STAGES } from '../../src/ui/bind';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { compose } from '../../src/ui/compose';
-import { bossMarker, bossMarkerForm, bossSafe, CHEVRON, CHEVRON_SOURCE, entryChevrons, entryOf, eventMarks, hudSafe, markerSource, pinOnBorder, ringBearings } from '../../src/ui/edge-marker';
+import { bossMarker, bossMarkerForm, bossSafe, CHEVRON, CHEVRON_SOURCE, entryChevrons, entryOf, eventMarks, hudSafe, markerSource, pinOnBorder, ringSides } from '../../src/ui/edge-marker';
 import { hudRowShare, hudTopShare } from '../../src/ui/hud-top';
 import type { Side } from '../../src/ui/edge-marker';
 import { textScales } from '../../src/ui/window-rule';
@@ -201,52 +201,70 @@ describe('the attack-entry chevrons of an event\'s warning', () => {
       });
     });
 
-    it(`${window}: a ring's mark has chevrons round the border along the bearings it comes from, and none over the gap`, () => {
+    it(`${window}: a ring's mark has one chevron at the middle of each side it comes over, and none on the side the gap's bearing leaves by`, () => {
       SIDES.forEach((toward, quarter) => {
-        const gapDir = (TAU * quarter) / SIDES.length;
-        let landR = 0;
-        let gapL = 0;
-        const { state, lay, form, rects } = withMark(window, (st, data) => {
-          const v = st.view;
-          landR = hypot(v.w, v.h) / HALF;
-          gapL = data.number('ev_ring_gap_L');
-          const r = gapL / HALF;
-          return { attack: 'Ring', shape: { kind: 'ring', x: v.x, y: v.y, rInner: Math.min(v.w, v.h) / HALF - r, rOuter: Math.min(v.w, v.h) / HALF }, own: { event: 'ring', gapDir, gapL, landR } };
-        });
-        const bearings = ringBearings(gapDir, gapL, landR);
-        const step = gapL / landR;
-        expect(bearings.length).toBe(Math.floor(TAU / step) - 1);
-        // No bearing lies in the gap: each is at least half the gap's own angle from the gap's bearing, both ways round.
-        for (const b of bearings) {
-          const off = (((b - gapDir) % TAU) + TAU) % TAU;
-          expect(Math.min(off, TAU - off)).toBeGreaterThanOrEqual(step / HALF);
-        }
-        const chevrons = entryChevrons(form, state, lay);
-        // The bearings whose place on the border lies in the open lane are left out; the others each have one.
-        expect(chevrons.length).toBeGreaterThan(0);
-        expect(chevrons.length).toBeLessThan(bearings.length + 1);
-        // Every side carries some, and the place the gap's bearing meets the border is bare.
-        for (const side of SIDES) expect(chevrons.some((c) => c.name === `${CHEVRON}, ${side}`)).toBe(true);
-        const v = state.view;
-        const safe = hudSafe(v);
-        const gapX = ((Math.min(safe.right, Math.max(safe.left, v.x + cos(gapDir) * landR)) - (v.x - v.w / HALF)) / v.w) * lay.widthPx;
-        const gapY = ((Math.min(safe.bottom, Math.max(safe.top, v.y + sin(gapDir) * landR)) - (v.y - v.h / HALF)) / v.h) * lay.heightPx;
-        const onGapSide = chevrons.filter((c) => c.name === `${CHEVRON}, ${toward}`);
-        const boxes = rects(onGapSide);
-        expect(boxes.length).toBeGreaterThan(0);
-        for (const box of boxes) {
-          const mid = toward === 'left' || toward === 'right' ? box.y + box.height / HALF - gapY : box.x + box.width / HALF - gapX;
-          // The open lane is gapL wide about the gap's bearing: no chevron's middle stands in it.
-          const half = toward === 'left' || toward === 'right' ? ((gapL / HALF) / v.h) * lay.heightPx : ((gapL / HALF) / v.w) * lay.widthPx;
-          expect(Math.abs(mid) + 1 / 10 ** NEAR).toBeGreaterThanOrEqual(half);
-        }
-        // Each chevron points in, the way the ring comes: against its side.
-        for (const c of chevrons) {
-          const side = c.name.slice(CHEVRON.length + HALF) as Side;
-          const turns = (SIDES.indexOf(FROM[side]) * TURN) / SIDES.length;
-          expect(arrowOf(c).rotate).toBe(((arrowOf(form).rotate ?? 0) + turns) % TURN);
+        // The gap's bearing a little off the side's own, both ways: it leaves by that side still.
+        for (const lean of [0, 1, -1]) {
+          const gapDir = (TAU * quarter) / SIDES.length + (lean * TAU) / (SIDES.length * SIDES.length * SIDES.length);
+          const { state, lay, form, rects } = withMark(window, (st, data) => {
+            const v = st.view;
+            const gapL = data.number('ev_ring_gap_L');
+            // The ring lands beyond every corner of the view.
+            return { attack: 'Ring', shape: { kind: 'ring', x: v.x, y: v.y, rInner: Math.min(v.w, v.h) / HALF - gapL, rOuter: Math.min(v.w, v.h) / HALF }, own: { event: 'ring', gapDir, gapL, landR: hypot(v.w, v.h) / HALF } };
+          });
+          const v = state.view;
+          const safe = hudSafe(v);
+          const others = SIDES.filter((side) => side !== toward);
+          expect(ringSides(safe, { x: v.x, y: v.y }, gapDir, hypot(v.w, v.h) / HALF).sort()).toEqual([...others].sort());
+          const chevrons = entryChevrons(form, state, lay);
+          // One a side, and the side the gap's bearing leaves by is bare.
+          expect(chevrons.map((c) => c.name).sort()).toEqual(others.map((side) => `${CHEVRON}, ${side}`).sort());
+          const toX = (x: number): number => ((x - (v.x - v.w / HALF)) / v.w) * lay.widthPx;
+          const toY = (y: number): number => ((y - (v.y - v.h / HALF)) / v.h) * lay.heightPx;
+          const boxes = rects(chevrons);
+          chevrons.forEach((c) => {
+            const side = c.name.slice(CHEVRON.length + HALF) as Side;
+            // The composed marker's backing and arrow at the composed size: no new form.
+            expect(c.box!.slice(HALF)).toEqual(form.box!.slice(HALF));
+            // It points in, the way the ring comes: against its side.
+            const turns = (SIDES.indexOf(FROM[side]) * TURN) / SIDES.length;
+            expect(arrowOf(c).rotate).toBe(((arrowOf(form).rotate ?? 0) + turns) % TURN);
+            // In the window: its outer side on the border, its middle at the middle of that side.
+            const [, , w, h] = c.box as [number, number, number, number];
+            const box = boxes.find((r) => Math.abs(r.width - w * lay.pxPerUnit) < 1 / 10 ** NEAR && Math.abs(r.height - h * lay.pxPerUnit) < 1 / 10 ** NEAR && (
+              side === 'left' ? Math.abs(r.x - toX(safe.left)) : side === 'right' ? Math.abs(r.x + r.width - toX(safe.right)) : side === 'top' ? Math.abs(r.y - toY(safe.top)) : Math.abs(r.y + r.height - toY(safe.bottom))) < 1 / 10 ** NEAR);
+            expect(box, `${side} of ${toward}`).toBeDefined();
+            if (side === 'left' || side === 'right') expect(box!.y + box!.height / HALF).toBeCloseTo(toY((safe.top + safe.bottom) / HALF), NEAR);
+            else expect(box!.x + box!.width / HALF).toBeCloseTo(toX((safe.left + safe.right) / HALF), NEAR);
+          });
         }
       });
+    });
+
+    it(`${window}: a side the ring does not come over carries no chevron`, () => {
+      const { state, hazard, lay, form } = withMark(window, (st, data) => {
+        const v = st.view;
+        const gapL = data.number('ev_ring_gap_L');
+        return { attack: 'Ring', shape: { kind: 'ring', x: v.x, y: v.y, rInner: 0, rOuter: gapL }, own: { event: 'ring', gapDir: 0, gapL, landR: gapL } };
+      });
+      const v = state.view;
+      const safe = hudSafe(v);
+      // How far each side of the border is from the ring's centre.
+      const far: Record<Side, number> = { left: v.x - safe.left, right: safe.right - v.x, top: v.y - safe.top, bottom: safe.bottom - v.y };
+      const reaches = Object.values(far).sort((a, b) => a - b);
+      // The gap's bearing leaves by the right side (bearing zero): the three others are asked.
+      const asked = SIDES.filter((side) => side !== 'right');
+      // Landing short of the nearest side: none. Between two reaches: the sides nearer than it. Beyond the farthest: all three.
+      const lands = [reaches[0]! / HALF, ...reaches.slice(1).map((r, i) => (r + reaches[i]!) / HALF), reaches.at(-1)! + reaches[0]!];
+      const counts = new Set<number>();
+      for (const landR of lands) {
+        hazard.own = { ...hazard.own, landR };
+        const want = asked.filter((side) => far[side] < landR);
+        expect(entryChevrons(form, state, lay).map((c) => c.name).sort(), String(landR)).toEqual(want.map((side) => `${CHEVRON}, ${side}`).sort());
+        counts.add(want.length);
+      }
+      expect(counts.has(0)).toBe(true);
+      expect(counts.has(asked.length)).toBe(true);
     });
   }
 
