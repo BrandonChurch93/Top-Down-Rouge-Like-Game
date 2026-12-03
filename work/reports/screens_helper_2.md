@@ -6,6 +6,30 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### The lock notice over the rider's box on the upright phone (Dec 3, 2026, 8:14 AM MT): ruled by the planning, not built
+
+The lead (8:09 AM MT) called the lap "a fault to cure, not a pick: say in one line the cure you see, or the
+plan's line it waits on, and build it if it is yours". Read before building, in
+`research/round7/lead/g2/RULINGS-G2.md` (by `git show origin/main:`, nothing checked out), which
+`game-plan/LEAD-RULINGS.md` LR500 point (3) "a locked door's reason" stands on:
+
+- P2C-147 (g), STATED: "Where both sides would cover a control, as on the upright phone's Main, the reason is
+  not drawn by the door: it stands as a notice plate in the nearest free field above the stack of controls,
+  where it covers art or lettering and never a control." And of the practice it follows: "the content is not
+  pushed down."
+- P2C-81 (b), STATED: "The locked doors' tooltip keeps no room of its own (the writer's PROPOSAL of an empty band
+  is not taken). It is laid over whatever stands above the door it names while it shows ... The freed room goes
+  to the rider."
+- MEASURED, the planning's own files: on the sideways phone its two tooltip moments lie over the rider's box in
+  6 of 6 files, and on iPad at 125% and 150% in 2 of 4.
+- So the lap is what the two rulings ask: the notice is laid over art for the moment it shows. The one cure
+  there is (the rider's room ends over the notice's place in every early-menu moment under a banner, tip open
+  or not, so that he does not jump when it opens) is the empty band P2C-81 (b) did not take, and makes him
+  smaller on every visit (to about 0.76 of his size at 150%, FITTED from the boxes, not built). A cure in the
+  tip's moments alone makes him jump when the tip opens.
+- NOT BUILT. It waits on a ruling that changes P2C-81 (b) for a view with a banner; the moments are mine to lay
+  again when it comes (`pipeline/compose/moments/main_menu.py`, then G's carry).
+
 ### A NOT DONE taken back (Dec 3, 2026, 8:07 AM MT): the 6 Outfitter `focus_tab_grid` files
 
 SCREEN ROAD 4 named as NOT DONE: "6 Outfitter `focus_tab_grid` ipad/sideways files keep the picture when
