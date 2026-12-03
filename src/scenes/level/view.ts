@@ -590,6 +590,11 @@ export class LevelView implements LevelScene {
     // A frame the register does not hold is not drawn (a painter is registered only once its frames stand).
     if (!texture || !(texture.width > 0) || !(texture.height > 0)) return;
     const layer = this.into;
+    // PICK (game-plan/BALANCE-weapons.md l.1211, "ground effects ... never draw above this opacity anywhere,
+    // so a ground danger mark under them reads"; the plan says nothing of a picture that adds light): a
+    // ground look's picture that adds light (`add`) is laid in the layer with the others, so it adds to the
+    // layer and not to the ground, and the whole stays under the most. It is fainter than it was laid
+    // alone on the ground. To undo: lay a picture with `add` in the picture's own layer (`this.world`).
     if (layer.most > 0) alpha = Math.min(1, alpha / layer.most);
     const at = layer.used;
     let g = layer.parts[at];
