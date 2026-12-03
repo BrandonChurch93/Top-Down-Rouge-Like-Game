@@ -1,13 +1,17 @@
-// The Boar Raider's painted keys (assets-src/body-la1-boar-raider/): what the pack is handed is whole, comes
-// from the tool's untouched files, and is sized by the plan and not by a typed number.
+// The painted keys of each body (assets-src/body-la1-boar-raider/, assets-src/body-la1-gargoyle-hound/): what
+// the pack is handed is whole, comes from the tool's untouched files, and is sized by the plan and not by a
+// typed number.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { planTable } from '../../../src/data/plan-tables';
 
-const PART = 'assets-src/body-la1-boar-raider';
-const read = <T>(file: string): T => JSON.parse(readFileSync(join(PART, file), 'utf8')) as T;
+/** Each body: its part, its look, its class in the plan's table, and which side of the approved key stands for the drawn length. */
+const BODIES = [
+  { name: 'Boar Raider', part: 'body-la1-boar-raider', look: 'enemy_la1_boar_raider', className: 'Fodder', side: 'heightPx' },
+  { name: 'Gargoyle Hound', part: 'body-la1-gargoyle-hound', look: 'enemy_la1_gargoyle_hound', className: 'Light', side: 'lengthPx' },
+] as const;
 
 interface Part {
   part: string;
@@ -20,11 +24,8 @@ interface Index {
   canvas: { width: number; height: number; footX: number; footY: number };
   keys: Record<string, { sheet: string; sheetSha256: string; box: [number, number, number, number]; factor: number }>;
 }
-interface Spec { reference: { key: string; heightPx: number }; sheets: Record<string, string[]> }
+interface Spec { reference: { key: string; heightPx?: number; lengthPx?: number }; sheets: Record<string, string[]> }
 
-const part = read<Part>('part.json');
-const index = read<Index>('keys/index.json');
-const spec = read<Spec>('keys.json');
 
 /** The first number of a cell of the plan's table of clips: "4 frames: near step ..." gives 4. */
 function leading(cell: string): number {
@@ -42,7 +43,14 @@ function clipRow(clip: string): string {
   throw new Error(`the plan's table of clips has no row ${clip}`);
 }
 
-describe('the Boar Raider\'s keys', () => {
+for (const B of BODIES) {
+const PART = `assets-src/${B.part}`;
+const read = <T>(file: string): T => JSON.parse(readFileSync(join(PART, file), 'utf8')) as T;
+const part = read<Part>('part.json');
+const index = read<Index>('keys/index.json');
+const spec = read<Spec>('keys.json');
+
+describe(`the ${B.name}'s keys`, () => {
   it('names a file that exists for every frame, and every key of the index is a frame', () => {
     const names = part.frames.map((f) => f.name);
     expect(new Set(names).size).toBe(names.length);
@@ -82,15 +90,15 @@ describe('the Boar Raider\'s keys', () => {
     for (const names of Object.values(set)) for (const n of names) expect(index.keys[n], n).toBeDefined();
   });
 
-  it('is sized by the plan: the source\'s reference height stands for the Fodder\'s drawn length', () => {
+  it('is sized by the plan: the approved key\'s height (an upright body) or length (a hound) stands for its class\'s drawn length', () => {
     let drawn = Number.NaN;
     for (const table of planTable('BALANCE-feel').tables) {
       const at = table.header.indexOf('Drawn length (L)');
       if (at < 0) continue;
-      for (const row of table.rows) if (row[0] === 'Fodder') drawn = Number(row[at]);
+      for (const row of table.rows) if (row[0] === B.className) drawn = Number(row[at]);
     }
     expect(part.size.L).toBe(drawn);
-    expect(part.size.px).toBe(spec.reference.heightPx);
+    expect(part.size.px).toBe(spec.reference[B.side]);
     expect(part.size.pick).toMatch(/BALANCE-feel\.md l\.\d+/);
   });
 
@@ -109,7 +117,9 @@ describe('the Boar Raider\'s keys', () => {
     }
   });
 
-  it('is the boar of the data', () => {
-    expect(part.looks[0]).toMatchObject({ kind: 'enemy', look: 'enemy_la1_boar_raider', form: 'regular' });
+  it('is the body of the data', () => {
+    expect(part.part).toBe(B.part);
+    expect(part.looks[0]).toMatchObject({ kind: 'enemy', look: B.look, form: 'regular' });
   });
 });
+}
