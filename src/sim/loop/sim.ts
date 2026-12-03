@@ -16,7 +16,11 @@ import type {
 /** Seconds in a minute: a unit of time, not a number of the game. */
 const S_PER_MIN = 60;
 
-/** The input `view` holds the rectangle in whole thousandths of L: a unit of the file format, not a number of the game. */
+/**
+ * The input `view` holds the rectangle in whole thousandths of L: a unit of the file format, not a number of the game.
+ * PICK (work/PHASE-1-MAP.md section 3.3, the inputs hold whole numbers only): the unit is named here; it could
+ * move beside STEER_GRID in the frozen contract, through the lead.
+ */
 export const VIEW_UNITS_PER_L = 1000;
 
 export interface SimOptions {
@@ -155,6 +159,8 @@ class Loop implements Sim {
     };
   }
 
+  // PICK (work/PHASE-1-MAP.md O16 l.649, the manager's ruling: checkpoints kept in memory from Phase 1): the
+  // state as it stood at the last checkpoint is kept as one copy in memory; saving it to the machine is Phase 2.
   saved(): State {
     return structuredClone(this.kept);
   }
@@ -192,10 +198,14 @@ class Loop implements Sim {
         }
         return;
       case 'resume':
-        // Resume is a row of Pause itself (exact-rules G6): a prompt is cancelled first.
+        // Resume is a row of Pause itself (game-plan/GAME-PLAN-exact-rules.md l.103, G6). PICK: it is taken
+        // from Pause's own rows only, so a prompt is cancelled first; `ask` is taken from any stage, for End the
+        // run stands inside the Leave prompt.
         if (run.pause !== null && run.pause.stage === 'menu') run.pause = null;
         return;
       case 'background':
+        // PICK (game-plan/GAME-PLAN-exact-rules.md l.121 H2 and l.195 I6, against the switch pause_on_focus_loss):
+        // with the switch off the page going to the background neither pauses nor checkpoints.
         if (!data.on('pause_on_focus_loss')) return;
         if (run.pause === null) run.pause = { stage: 'menu' };
         ctx.checkpoint('background');
@@ -254,6 +264,8 @@ class Loop implements Sim {
     if (overlayOf(state) !== null) return;
     // It closed. What waits opens with no live tick between (exact-rules F1, D8): a touched chest, then the
     // oldest queued hand. When nothing waits after a reward, live play goes on with overlay_safety_s.
+    // PICK (game-plan/GAME-PLAN-exact-rules.md l.95, G2): the revive prompt has a safety of its own, so
+    // rider.rewardsClosed is not called when it closes.
     this.openRewards();
     if (overlayOf(state) === null && state.run.phase === 'live' && overlay.kind !== 'revive') modules.rider.rewardsClosed(state, ctx);
   }
@@ -294,7 +306,9 @@ class Loop implements Sim {
     const due = state.due;
 
     // 2. Clocks. The wave clock stands still during a warning and a fight (exact-rules F2), after Clear, and
-    // while a warning that is due waits behind a reward (exact-rules F1).
+    // while a warning that is due waits behind a reward (exact-rules F1). PICK (game-plan/GAME-PLAN-exact-rules.md
+    // l.81, F2, says only "at a boss warning"): the wave clock stands from the tick the warning is due, so a
+    // reward that opens on that tick does not move the fight's time.
     clock.tick += 1;
     clock.sinceCheckpoint += 1;
     const waveRuns = clock.held === 'none' && due.bossWarning === null;
@@ -370,6 +384,8 @@ class Loop implements Sim {
     for (const why of ctx.asks) if (!asks.includes(why)) asks.push(why);
     ctx.asks = [];
     // The checkpoint of live play is for play that had no other (exact-rules H2: "otherwise live play").
+    // PICK (game-plan/GAME-PLAN-exact-rules.md l.121, H2): run_checkpoint_s is counted in world ticks since the
+    // last checkpoint of any cause, and the checkpoint of live play is dropped when another falls in the same call.
     if (asks.length > 1) asks = asks.filter((why) => why !== 'livePlay');
     state.clock.sinceCheckpoint = 0;
     const hash = hashState(state);

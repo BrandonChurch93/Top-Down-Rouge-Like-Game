@@ -54,6 +54,8 @@ export function playReplay(file: ReplayFile, modules: Modules, options: PlayOpti
     while (played < file.steps) one();
     return sim;
   }
+  // PICK (work/PHASE-1-MAP.md l.260, S1; game-plan/STORES.md l.173): a picture rate is played as frames of
+  // 1 / rate of a second through the accumulator, with no stall pause; a tick's inputs go with its own call.
   if (!(options.pictureRate > 0)) throw new Error(`A picture rate is above 0, got ${options.pictureRate}`);
   const rules = frameRules(data, null);
   const frameS = 1 / options.pictureRate;
