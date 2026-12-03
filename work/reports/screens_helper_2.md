@@ -6,7 +6,7 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
-### The lock notice over the rider's box on the upright phone (Dec 3, 2026, 8:14 AM MT): ruled by the planning, not built
+### The lock notice over the rider's box on the upright phone (Dec 3, 2026, 8:11 AM MT): ruled by the planning, not built
 
 The lead (8:09 AM MT) called the lap "a fault to cure, not a pick: say in one line the cure you see, or the
 plan's line it waits on, and build it if it is yours". Read before building, in
