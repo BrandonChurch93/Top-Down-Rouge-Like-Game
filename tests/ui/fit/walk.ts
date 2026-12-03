@@ -18,14 +18,14 @@ export function layoutsOf(screen: string): Held[] {
 }
 
 /** Every element of a layout, children after their parent, each with the names that lead to it. */
-export function everyElement(file: LayoutFile): { el: LayoutElement; who: string }[] {
-  const out: { el: LayoutElement; who: string }[] = [];
-  const walk = (el: LayoutElement, trail: string[]): void => {
+export function everyElement(file: LayoutFile): { el: LayoutElement; who: string; outer: LayoutElement[] }[] {
+  const out: { el: LayoutElement; who: string; outer: LayoutElement[] }[] = [];
+  const walk = (el: LayoutElement, trail: string[], outer: LayoutElement[]): void => {
     const path = [...trail, el.name];
-    out.push({ el, who: path.join(' > ') });
-    for (const child of el.children ?? []) walk(child, path);
+    out.push({ el, who: path.join(' > '), outer });
+    for (const child of el.children ?? []) walk(child, path, [...outer, el]);
   };
-  for (const el of file.elements) walk(el, []);
+  for (const el of file.elements) walk(el, [], []);
   return out;
 }
 

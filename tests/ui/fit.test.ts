@@ -35,10 +35,10 @@ const PLURAL = /\{\s*(\w+)\s*,\s*plural\s*,/g;
 interface Miss { file: string; who: string; key: string; judged: Judged }
 interface Count {
   files: number; perFamily: Record<string, number>; perScale: Record<string, number>; strings: number;
-  keys: Set<string>; unknown: Set<string>; unfilled: Set<string>; noWidth: Set<string>; byCase: Set<string>;
+  keys: Set<string>; unknown: Set<string>; unnamed: Set<string>; unfilled: Set<string>; noWidth: Set<string>; byCase: Set<string>;
   drawn: Miss[]; atLongest: Miss[]; longestJudged: number;
 }
-const fresh = (): Count => ({ files: 0, perFamily: {}, perScale: {}, strings: 0, keys: new Set(), unknown: new Set(), unfilled: new Set(), noWidth: new Set(), byCase: new Set(), drawn: [], atLongest: [], longestJudged: 0 });
+const fresh = (): Count => ({ files: 0, perFamily: {}, perScale: {}, strings: 0, keys: new Set(), unknown: new Set(), unnamed: new Set(), unfilled: new Set(), noWidth: new Set(), byCase: new Set(), drawn: [], atLongest: [], longestJudged: 0 });
 const all = fresh();
 const lines: string[] = [];
 
@@ -70,7 +70,6 @@ describe('M7: every word of a composed screen fits its room in the four windows 
           if (el.text_key === undefined && el.name_id === undefined && el.text === undefined) continue;
           const own = el as LayoutElement & { own_words?: boolean; longest_key?: string };
           const key = el.text_key ?? (el.name_id !== undefined ? `name:${el.name_id}` : `words:${el.name}`);
-          c.strings += 1;
           expect(el.style !== undefined && el.size !== undefined && el.box !== undefined, `${at}: ${who} has words and no style, size or box`).toBe(true);
           let drawn: string;
           if (el.text_key !== undefined) {
@@ -81,8 +80,10 @@ describe('M7: every word of a composed screen fits its room in the four windows 
             if (BLANK.test(drawn)) { c.unfilled.add(el.text_key); drawn = fill(drawn, longest); }
           } else if (el.name_id !== undefined) {
             drawn = nameOf(el.name_id);
-            if (drawn === `[${el.name_id}]`) { c.unknown.add(key); continue; }
+            // An id the build cannot name is drawn as itself in brackets: a fault of src/ui/words.ts, counted apart from the text keys.
+            if (drawn === `[${el.name_id}]`) { c.unnamed.add(el.name_id); continue; }
           } else drawn = el.text!;
+          c.strings += 1;
           for (const ch of unknownChars(drawn, el.style!)) c.noWidth.add(ch);
           const judged = judge(el, file, drawn);
           if (!judged.fits) c.drawn.push({ file: at, who, key, judged });
@@ -97,12 +98,13 @@ describe('M7: every word of a composed screen fits its room in the four windows 
           if (!again.fits) c.atLongest.push({ file: at, who, key, judged: again });
         }
       }
-      lines.push(`fit: ${screen}: ${c.files} layouts (${tally(c.perFamily)}; Text size ${tally(c.perScale)}), ${c.strings} words measured, ${c.keys.size} keys drawn, ${c.unknown.size} keys not in the text file, ${keysOf(c.drawn).length} keys that do not fit (${c.drawn.length} places); with every blank at its longest value: ${keysOf(c.atLongest).length} keys do not fit (${c.atLongest.length} of ${c.longestJudged} places)`);
+      lines.push(`fit: ${screen}: ${c.files} layouts (${tally(c.perFamily)}; Text size ${tally(c.perScale)}), ${c.strings} words measured, ${c.keys.size} keys drawn, ${c.unknown.size} keys not in the text file, ${c.unnamed.size} ids the build cannot name, ${keysOf(c.drawn).length} keys that do not fit (${c.drawn.length} places); with every blank at its longest value: ${keysOf(c.atLongest).length} keys do not fit (${c.atLongest.length} of ${c.longestJudged} places)`);
       all.files += c.files; all.strings += c.strings; all.longestJudged += c.longestJudged;
       for (const [k, n] of Object.entries(c.perFamily)) all.perFamily[k] = (all.perFamily[k] ?? 0) + n;
       for (const [k, n] of Object.entries(c.perScale)) all.perScale[k] = (all.perScale[k] ?? 0) + n;
       for (const k of c.keys) all.keys.add(k);
       for (const k of c.unknown) all.unknown.add(k);
+      for (const k of c.unnamed) all.unnamed.add(k);
       for (const k of c.unfilled) all.unfilled.add(k);
       for (const k of c.noWidth) all.noWidth.add(k);
       for (const k of c.byCase) all.byCase.add(k);
@@ -111,7 +113,8 @@ describe('M7: every word of a composed screen fits its room in the four windows 
       expect(Object.keys(c.perFamily).filter((f) => !(FAMILIES as readonly string[]).includes(f)), `${screen}: a family the window rule does not name`).toEqual([]);
       expect(Object.keys(c.perScale).map(Number).sort(), `${screen}: the Text sizes its layouts are composed at`).toEqual([...textScales].sort());
       expect([...c.noWidth], `${screen}: characters tests/ui/fit/face-widths.json holds no width for (run tests/ui/fit/face-widths.py)`).toEqual([]);
-      expect([...c.unknown].sort(), `${screen}: keys and ids that are not in src/data`).toEqual([]);
+      expect([...c.unknown].sort(), `${screen}: keys that are not in the text file`).toEqual([]);
+      expect([...c.unnamed].sort(), `${screen}: ids of a layout the build cannot name (src/ui/words.ts nameOf)`).toEqual([]);
       expect(c.drawn.map(told), `${screen}: words that do not fit their room as drawn`).toEqual([]);
     });
   }
@@ -126,11 +129,12 @@ describe('M7: every word of a composed screen fits its room in the four windows 
       `fit: ALL: ${screenFolders().length} screens, ${all.files} layouts (${tally(all.perFamily)}; Text size ${tally(all.perScale)}), ${all.strings} words measured`,
       `fit: KEYS DRAWN: ${all.keys.size} of the ${total} of src/data/text.json (${total - all.keys.size} are drawn by no composed layout)`,
       `fit: KEYS NOT IN THE TEXT FILE: ${all.unknown.size}${list([...all.unknown].sort())}`,
+      `fit: IDS THE BUILD CANNOT NAME (src/ui/words.ts nameOf draws "[id]"; not measured): ${all.unnamed.size}${list([...all.unnamed].sort())}`,
       `fit: KEYS THAT DO NOT FIT, as drawn: ${keysOf(all.drawn).length} (${all.drawn.length} places)${list(keysOf(all.drawn))}`,
       `fit: KEYS THAT DO NOT FIT, every blank at its longest value (printed, not failed: the lint's second count): ${late.length} (${all.atLongest.length} of ${all.longestJudged} places)${list(late)}`,
       `fit: keys left out of that second count, their bound being one case of the plan's own by id: ${all.byCase.size}${list([...all.byCase].sort())}`,
       `fit: keys drawn with a blank the layout does not fill (measured at the longest value): ${all.unfilled.size}${list([...all.unfilled].sort())}`,
-      `M7: ${screenFolders().length} screens, ${all.files} layouts, ${all.strings} words measured; keys drawn ${all.keys.size}; keys not in the text file ${all.unknown.size}; keys that do not fit ${keysOf(all.drawn).length}`,
+      `M7: ${screenFolders().length} screens, ${all.files} layouts, ${all.strings} words measured; keys drawn ${all.keys.size}; keys not in the text file ${all.unknown.size}; keys that do not fit ${keysOf(all.drawn).length}; ids the build cannot name ${all.unnamed.size}`,
     ].join('\n'));
   });
 });

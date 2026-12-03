@@ -8,6 +8,7 @@ import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, viewOf
 import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim } from '../ui/binders/chest';
 import { freshRunUi, runScreen } from '../ui/flow';
+import { layoutMoments } from '../ui/layouts';
 import type { RunUi, ScreenNow } from '../ui/flow';
 import { hudTopShare } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow } from '../ui/window-rule';
@@ -91,6 +92,14 @@ export interface Core {
 }
 
 const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment });
+/** The id the way back is pressed by: the Back arrow of a screen (src/ui/compose.ts gives an icon box its name), Escape and the controller's B. */
+export const BACK = 'back';
+/** The gear of the Title and of Main, and the screen it opens. */
+const SETTINGS = 'settings';
+/** A tab of the Settings' rail by its text key, and the moment of its group: `group_<name>`, or `group_<name>_<kind of device>`. */
+const SETTINGS_TAB = /^menu\.settings\.(group_\w+)$/;
+/** PICK (game-plan/SCREENS-menus.md l.516, "The six groups in a left rail of `tab` parts"; no line names the group the Settings open on): the first tab of the rail, Sound. */
+const SETTINGS_FIRST = 'group_sound';
 
 export function createCore(options: CoreOptions): Core {
   const data = buildData();
@@ -107,6 +116,8 @@ export function createCore(options: CoreOptions): Core {
   let ui = freshRunUi();
   let menu: ScreenNow = at('title', 'first_ride');
   let fixed: ScreenNow | null = null;
+  /** The way back: the screens left to come to this one, the opener last (game-plan/SCREENS-menus.md l.569, "Parent and Back"). */
+  let trail: ScreenNow[] = [];
   let held: InputBody[] = [];
   let queued: InputEvent[] = [];
   let playback = false;
@@ -178,7 +189,24 @@ export function createCore(options: CoreOptions): Core {
     sim = null;
     store.setHasSave(true);
     menu = to;
+    // Main's way back is the Title (game-plan/SCREENS-menus.md l.576).
+    trail = [at('title', titleMoment())];
     fixed = null;
+  }
+
+  /** Open a screen of the menus from the one showing, which becomes its way back. */
+  function open(to: ScreenNow): Taken {
+    trail.push({ ...menu });
+    menu = to;
+    return 'screen';
+  }
+
+  /** The moment of a group of the Settings that this window's family has a layout of; null when it has none. */
+  function settingsMoment(group: string): string | null {
+    const held = layoutMoments(lay.family).filter((m) => m.startsWith(`${SETTINGS}/`)).map((m) => m.slice(SETTINGS.length + 1));
+    // The Controls group is composed twice, for the keys and for touch: a touch window shows the touch one where the family holds both.
+    const kinds = held.filter((m) => m.startsWith(`${group}_`));
+    return held.find((m) => m === group) ?? kinds.find((m) => m.endsWith(win.touch ? '_touch' : '_computer')) ?? kinds[0] ?? null;
   }
 
   function send(body: InputBody): Taken { held.push(body); return 'input'; }
@@ -286,12 +314,31 @@ export function createCore(options: CoreOptions): Core {
   }
 
   function actInMenu(control: string): Taken {
+    // The way back: the opener, as it was left (game-plan/SCREENS-menus.md l.571; the Title has none, l.575).
+    if (control === BACK) {
+      const to = trail.pop();
+      if (to === undefined) return 'none';
+      menu = to;
+      return 'screen';
+    }
+    if (menu.id === SETTINGS) {
+      const group = SETTINGS_TAB.exec(control)?.[1];
+      const moment = group === undefined ? null : settingsMoment(group);
+      if (moment === null) return 'none';
+      menu = at(SETTINGS, moment);
+      return 'screen';
+    }
+    // The gear of the Title and of Main opens the Settings (l.575, l.576), on the first group of its rail.
+    if (control === SETTINGS && (menu.id === 'title' || menu.id === 'main_menu')) {
+      const first = settingsMoment(SETTINGS_FIRST);
+      return first === null ? 'none' : open(at(SETTINGS, first));
+    }
     switch (`${menu.id}/${control}`) {
       // Ruling O2: on the first launch the Title's Ride goes straight into the level.
       case 'title/menu.title.ride': ride(true); return 'screen';
-      case 'title/menu.title.main_menu': menu = at('main_menu', 'saved'); return 'screen';
-      case 'main_menu/level_select': menu = at('land_view', 'level_open'); return 'screen';
-      case 'land_view/menu.land.start': menu = at('loadout', 'save_a'); return 'screen';
+      case 'title/menu.title.main_menu': return open(at('main_menu', 'saved'));
+      case 'main_menu/level_select': return open(at('land_view', 'level_open'));
+      case 'land_view/menu.land.start': return open(at('loadout', 'save_a'));
       case 'loadout/menu.loadout.ride_out': ride(false); return 'screen';
       default: return 'none';
     }
@@ -386,6 +433,7 @@ export function createCore(options: CoreOptions): Core {
         if (moment !== undefined) store.setHasSave(moment === 'returning_main');
         if (sim !== null) { sim = null; ui = freshRunUi(); }
         menu = at('title', titleMoment());
+        trail = [];
         fixed = null;
         return;
       }

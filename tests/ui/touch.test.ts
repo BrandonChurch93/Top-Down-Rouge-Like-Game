@@ -19,14 +19,8 @@ import { nameOf, words } from '../../src/ui/words';
 import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
 
 const shapes = (rules as unknown as { shapes: Record<Family, { sizes: Record<string, unknown> }> }).shapes;
-/**
- * Misses the test found on its first run that the build owes, by screen, each with its cause. They are counted
- * and printed as misses; the screen's test asks that they are still there, so a line here cannot outlive its mend.
- * Mended in src/ui/compose.ts after T21 LANDED (the lead's order of 12:27 AM MT, Dec 3, 2026: new files only until then).
- */
-const OWED: Record<string, string> = {
-  loadout: 'a tile out of sight under its list\'s window ("pickers", clip y) is made a live touch thing with its whole box: it lies over RIDE OUT and past the window\'s inset',
-};
+/** The one kind of control the plan sizes that is no touch thing of its own: "a toggle is pressed by its row" (game-plan/rulings/LR515.md l.17, (f)). */
+const BY_ITS_ROW = 'toggle';
 
 /** The parts of a float a sum of halves may lose: a tool's tolerance in device pixels, not a number of the game. */
 const EPS = 1e-6;
@@ -71,20 +65,21 @@ function judgeFile(file: LayoutFile, family: TouchFamily, at: string): { tested:
     if (w < min.width - EPS || h < min.height - EPS) why.push(`its hit rectangle is ${w.toFixed(1)} by ${h.toFixed(1)} pt, under ${min.width} by ${min.height}`);
     if (!within(room, control.hit)) why.push('its hit rectangle leaves the window less the insets');
     // A control inside a control (a small button on a row) and its outer one do not stop each other (LR515 (f)).
-    const over = live.filter((other, j) => j !== i && cross(control.hit, other.hit) && !within(control.drawn, other.drawn) && !within(other.drawn, control.drawn));
-    if (over.length > 0) why.push(`its hit rectangle lies over that of ${over.map((o) => `"${o.name}"`).join(', ')}`);
-    if (why.length > 0) misses.push(`${at}: "${control.name}" (${control.id}): ${why.join('; ')}`);
+    const over = live.map((_, j) => j).filter((j) => j !== i && cross(control.hit, live[j]!.hit) && !within(control.drawn, live[j]!.drawn) && !within(live[j]!.drawn, control.drawn));
+    if (over.length > 0) why.push(`its hit rectangle lies over that of ${over.map((j) => `"${live[j]!.name}"`).join(', ')}`);
+    if (why.length === 0) return;
+    misses.push(`${at}: "${control.name}" (${control.id}): ${why.join('; ')}`);
   });
   return { tested: live.length, notLive: page.controls.length - live.length, misses };
 }
 
-interface Count { layouts: Record<string, number>; tested: Record<string, number>; notLive: Record<string, number>; misses: string[]; owed: Record<string, number> }
-const fresh = (): Count => ({ layouts: {}, tested: {}, notLive: {}, misses: [], owed: {} });
+interface Count { layouts: Record<string, number>; tested: Record<string, number>; notLive: Record<string, number>; misses: string[]; noThing: string[]; byRow: number }
+const fresh = (): Count => ({ layouts: {}, tested: {}, notLive: {}, misses: [], noThing: [], byRow: 0 });
 const add = (to: Record<string, number>, key: string, n = 1): void => { to[key] = (to[key] ?? 0) + n; };
 const sum = (of: Record<string, number>): number => Object.values(of).reduce((a, b) => a + b, 0);
 const all = fresh();
 const lines: string[] = [];
-let owedMisses = 0;
+const noTouch: string[] = [];
 
 describe('M8: every touch thing of a composed screen in the three touch shapes, the insets forced', () => {
   const made = Object.fromEntries(TOUCH_FAMILIES.map((family) => [family, taken(family)])) as Record<TouchFamily, Set<string>>;
@@ -128,21 +123,27 @@ describe('M8: every touch thing of a composed screen in the three touch shapes, 
         if (!(TOUCH_FAMILIES as readonly string[]).includes(family)) continue;
         const at = `${screen}/${held.name}`;
         add(c.layouts, family);
-        // The plan's controls the build does not make a touch thing of yet: counted and printed, see the report.
-        for (const { el } of everyElement(held.file)) if (el.role !== undefined && el.role in shapes[family].sizes && !made[family].has(el.role)) add(c.owed, el.role);
+        // A control the plan sizes that the build makes no touch thing of is a miss; a toggle is pressed by the row it lies in.
+        for (const { el, outer } of everyElement(held.file)) {
+          if (el.role === undefined || !(el.role in shapes[family].sizes) || made[family].has(el.role)) continue;
+          if (el.role === BY_ITS_ROW && outer.some((o) => o.role !== undefined && made[family].has(o.role))) c.byRow += 1;
+          else c.noThing.push(`${at}: "${el.name}" (${el.role}): the build makes no touch thing of it`);
+        }
         const judged = judgeFile(held.file, family, at);
         add(c.tested, family, judged.tested);
         add(c.notLive, family, judged.notLive);
         c.misses.push(...judged.misses);
       }
-      lines.push(`touch: ${screen}: layouts ${tally(c.layouts)}; touch things tested ${tally(c.tested)}; not live (dim, off or under a prompt) ${sum(c.notLive)}; miss ${c.misses.length}; controls of the plan the build makes no touch thing of ${sum(c.owed)}${sum(c.owed) > 0 ? ` (${tally(c.owed)})` : ''}`);
-      for (const part of ['layouts', 'tested', 'notLive', 'owed'] as const) for (const [k, n] of Object.entries(c[part])) add(all[part], k, n);
+      lines.push(sum(c.layouts) === 0
+        ? `touch: ${screen}: no layout of a touch shape (the plan composed it for the computer alone)`
+        : `touch: ${screen}: layouts ${tally(c.layouts)}; touch things tested ${tally(c.tested)}; not live (dim, off, under a prompt, or more than half out of its list's window) ${sum(c.notLive)}; toggles pressed by their row ${c.byRow}; miss ${c.misses.length}; controls of the plan with no touch thing ${c.noThing.length}`);
+      if (sum(c.layouts) === 0) noTouch.push(screen);
+      for (const part of ['layouts', 'tested', 'notLive'] as const) for (const [k, n] of Object.entries(c[part])) add(all[part], k, n);
       all.misses.push(...c.misses);
-      if (screen in OWED) owedMisses += c.misses.length;
-      // Each touch shape has a layout of this screen, or the screen is one the plan composed for fewer (its carry list tells).
-      expect(sum(c.layouts), `${screen}: layouts of a touch shape`).toBeGreaterThan(0);
-      if (screen in OWED) expect(c.misses.length, `${screen} is in OWED of this test (${OWED[screen]}) and misses nothing now: take its line out`).toBeGreaterThan(0);
-      else expect(c.misses, `${screen}: touch things that miss`).toEqual([]);
+      all.noThing.push(...c.noThing);
+      all.byRow += c.byRow;
+      expect(c.misses, `${screen}: touch things that miss`).toEqual([]);
+      expect(c.noThing, `${screen}: controls of the plan the build makes no touch thing of`).toEqual([]);
     });
   }
 
@@ -151,9 +152,9 @@ describe('M8: every touch thing of a composed screen in the three touch shapes, 
     console.log([
       ...lines,
       `touch: ALL: ${screenFolders().length} screens; layouts ${tally(all.layouts)}; not live ${sum(all.notLive)}`,
-      `touch: CONTROLS OF THE PLAN THE BUILD MAKES NO TOUCH THING OF (printed, not failed; src/ui/compose.ts): ${sum(all.owed)}${sum(all.owed) > 0 ? ` (${tally(all.owed)})` : ''}`,
-      ...Object.entries(OWED).map(([screen, why]) => `touch: OWED BY THE BUILD, ${screen}: ${why}`),
-      `M8: touch things tested ${tally(all.tested)} (${sum(all.tested)} in all); miss ${all.misses.length} (${owedMisses} of them owed by the build and named above; ${all.misses.length - owedMisses} others)`,
+      `touch: screens with no layout of a touch shape: ${noTouch.length}${noTouch.length > 0 ? ` (${noTouch.join(', ')})` : ''}`,
+      `touch: toggles pressed by their row (LR515 (f)): ${all.byRow}; controls of the plan with no touch thing: ${all.noThing.length}`,
+      `M8: touch things tested ${tally(all.tested)} (${sum(all.tested)} in all); miss ${all.misses.length + all.noThing.length}`,
     ].join('\n'));
   });
 });
