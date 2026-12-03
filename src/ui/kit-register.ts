@@ -4,6 +4,7 @@
 // A part the register does not name is drawn as the stand-in of compose.ts, as before. Nothing is asked of
 // the disk at run time: the register is read when the site is built, so with no register.json the built site
 // loads nothing and every part is a stand-in. No Pixi here: this file is plain data and sums.
+import { glyphRuns } from './icon-strokes';
 import type { Rect } from './window-rule';
 
 /** How far in from each edge of the picture a cut lies, in the picture's pixels. */
@@ -84,8 +85,19 @@ export interface Ramp { kind: 'ramp'; top: string; bottom: string; gloss: string
  */
 export interface Dashed { kind: 'dashed'; stroke: string; face: string; face_alpha: number; line_pt: number; dash_pt: number; gap_pt: number; radius_pt: number; content?: string; painted_as?: string }
 
+/** How a stroke's ends and its corners are drawn: the canvas's own words for them (and SVG's `stroke-linecap`, `stroke-linejoin`). */
+export const LINE_ENDS = ['butt', 'round', 'square'] as const;
+export const LINE_JOINS = ['miter', 'round', 'bevel'] as const;
+/**
+ * An icon the record draws by strokes in the label's colour, no picture (research/round7/compose/icons.json; the
+ * kit's register carries it as a row of kind glyph): `strokes` are paths of moves and straight lines (SVG's `d`)
+ * in a box of `box`, each `width` wide in that box's measure; `cap` is how a stroke ends, `join` how it turns.
+ * The row's other words (its `ink`, the record's own fragment under `glyph`, where the record lies) are the
+ * kit's notes and are not read: the colour is the one the composer tells on the icon's box.
+ */
+export interface Glyph { kind: 'glyph'; box: [number, number]; strokes: { d: string; width: number }[]; cap: (typeof LINE_ENDS)[number]; join: (typeof LINE_JOINS)[number] }
 /** A part the slicing record draws by code: the record's own numbers, carried by the register under `by_code`. */
-export type ByCode = Ramp | Dashed;
+export type ByCode = Ramp | Dashed | Glyph;
 
 /**
  * `originals` is the pack's mark: each original's path and its sha256 (read by `npm run marks`, not by the painter).
@@ -163,7 +175,18 @@ function codeFaultOf(row: unknown): string | null {
     if (!((row.dash_pt as number) > 0)) return 'is a dashed plate with no dash';
     return null;
   }
-  return 'is drawn by code in no kind this painter draws (ramp, dashed)';
+  if (row.kind === 'glyph') {
+    if (!isPair(row.box) || !(row.box[0] > 0 && row.box[1] > 0)) return 'is a glyph with no box of a width and a height';
+    if (!Array.isArray(row.strokes) || row.strokes.length === 0) return 'is a glyph with no strokes';
+    for (const stroke of row.strokes as unknown[]) {
+      if (!isObject(stroke) || typeof stroke.d !== 'string' || !isSize(stroke.width) || !(stroke.width > 0)) return 'is a glyph with a stroke that gives no d and no width';
+    }
+    if (glyphRuns(row as unknown as Glyph) === null) return 'is a glyph with a stroke that is no run of straight lines';
+    if (!(LINE_ENDS as readonly unknown[]).includes(row.cap)) return `is a glyph with no cap of ${LINE_ENDS.join(', ')}`;
+    if (!(LINE_JOINS as readonly unknown[]).includes(row.join)) return `is a glyph with no join of ${LINE_JOINS.join(', ')}`;
+    return null;
+  }
+  return 'is drawn by code in no kind this painter draws (ramp, dashed, glyph)';
 }
 
 /** The register of a file's content; a row that cannot be drawn is left out and said. */
