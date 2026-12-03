@@ -677,17 +677,24 @@ const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedEl
  * a planted tell, damage still lands but the feet and locked geometry do not move", l.28) and in the travel
  * of a lane ("Ignore external push during authored strike travel", l.28); a body a hand plays, where its
  * hand says so (Hand.planted).
- * PICK (l.28 names the planted tell and the strike's travel, and no strike that stands): a cone's strike of a
- * body that is no elite takes its push as before; the cone lies where it was laid. To undo: `st !== 'recover'`.
+ * A strike that stands is planted as well (the manager's BUILD-31, item 7 (f), Dec 3, 2026, 12:23 PM MT:
+ * "zero push in a pose written planted, for every class"; BALANCE-build.md l.112, "A pose written as planted
+ * has zero movement"; ENEMIES-behaviours.md l.84, "heel planted", "Feet do not lunge"; l.171, "without moving
+ * the feet anchor"): the cone lies where it was laid and the body stays under it. The Recovery is no such
+ * pose (l.85, "Ordinary knockback and no extra damage").
+ * PICK (BUILD-31 item 7 (f) reads the wind-up by l.83, "W1 halts lead foot", as not planted, with the table's
+ * push; l.36 says "the body stays planted for the tell", and the manager's BUILD-26 point 3 built it so): the
+ * tell stays planted, as l.36 and the code had it; the lead put l.36 against l.83 to the manager (12:37 PM
+ * MT). To undo: `ai.st === 'strike'` on the last line.
  */
-function planted(ctx: Ctx, e: Enemy): boolean {
+function planted(e: Enemy): boolean {
   if (e.owner !== 'enemies') return false;
   const ai = aiOf(e);
   if (ai.st !== 'tell' && ai.st !== 'strike') return false;
   if (isElite(e)) return true;
   const hand = handOf(e);
   if (hand) return hand.planted?.(e) ?? false;
-  return ai.st === 'tell' || bodyDef(ctx.data, e.body, e.form).cards[ai.card]?.kind === 'lane';
+  return true;
 }
 
 /**
@@ -720,16 +727,16 @@ function shareOf(state: State, ctx: Ctx, e: Enemy): number {
   // A part stands where it was planted (contract 3A3; ENEMIES-elites.md l.538, "stationary"): no push moves it.
   if (e.form === 'giant' || e.form === 'boss' || e.form === 'part') return 0;
   if (e.form === 'namedElite') {
-    if (planted(ctx, e)) return planNumber('named_elite_push_share_planted');
+    if (planted(e)) return planNumber('named_elite_push_share_planted');
     if (e.owner !== 'enemies' || aiOf(e).st !== 'recover') return planNumber('named_elite_push_share_moving');
     const table = planNumber('named_elite_push_share_named_recovery');
     const heading = eliteCardInPlay(ctx, e);
     const card = heading === null ? null : recoveryPushOf(heading);
     return card === null ? table : Math.min(table, card);
   }
-  if (e.form === 'elite') return planted(ctx, e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
+  if (e.form === 'elite') return planted(e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
   // "A pose written as planted has zero movement" (BALANCE-build.md l.112).
-  if (planted(ctx, e)) return 0;
+  if (planted(e)) return 0;
   const own = e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
   // A rally whose card caps the push of the bodies it links (ENEMIES-elites.md l.45, "0.50x push cap on linked
   // regulars while linked"): the lower of the class's share and the cap, once (BALANCE-build.md l.112).
@@ -1016,7 +1023,7 @@ function takePush(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): v
   if (!shared.push) return;
   // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring and at
   // a solid of the field.
-  const share = (planted(ctx, e) ? shareOf(state, ctx, e) : 1) * clipShare(state, e, shared.push, solids);
+  const share = (planted(e) ? shareOf(state, ctx, e) : 1) * clipShare(state, e, shared.push, solids);
   e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
   delete shared.push;
 }
