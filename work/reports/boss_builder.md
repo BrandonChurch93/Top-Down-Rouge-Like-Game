@@ -1,5 +1,151 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J GIANTS REV: J 3A2, the Giant Charger (G3), the Giant Heavy (G4), M9, the lane mark (Dec 3, 2026, 7:12 AM MT)
+
+Branch agent/boss, on b3e17f9b (J G2, which holds main b636686e). Five parts, each its own commit: 0de2a176
+(J 3A2), 0cbe85cb (G3), 71957fc8 and 8ae8a2d8 (G4), 93b8d373 (M9), 107993b8 (the lane mark); the tip is the
+commit of this report on 107993b8, which moves no code. A rule mover: src/sim/boss/index.ts and kit.ts.
+src/data/MANIFEST.json is not moved. Nothing outside src/sim/boss/, tests/sim/boss/ and this report.
+
+### MEASURED
+
+- A trial runs (t29, from 6:20:21 AM MT): by the lead's word of 6:26 AM MT no whole npm test and no build were
+  run. NOT RUN: `npm test`, `npm run build`.
+- On a scratch never pushed, the rev + D's 7adb2899 (a clean merge), `npx vitest run tests/sim/boss
+  tests/sim/integration tests/sim/director tests/sound tests/bots tests/capture tests/scenes` and
+  `npx tsc --noEmit -p .`:
+  - 0de2a176 (J 3A2): 165 files passed, 0 failed; 2,486 passed, 0 failed, 39 skipped, 19 todo; tsc exit 0.
+  - 0cbe85cb (G3): 166 files passed, 0 failed; 2,504 passed, 0 failed, 39 skipped, 19 todo; tsc exit 0.
+  - 8ae8a2d8 (G4): 167 files passed, 0 failed; 2,522 passed, 0 failed, 39 skipped, 19 todo; tsc exit 0.
+  - 93b8d373 (M9): 168 files passed, 0 failed; 2,555 passed, 0 failed, 39 skipped, 19 todo; tsc exit 0.
+  - 107993b8 (the lane mark): 168 files passed, 0 failed; 2,556 passed, 0 failed, 39 skipped, 19 todo; tsc exit 0.
+- On 93b8d373 alone (no 7adb2899), `npx vitest run tests/sim/boss`, run beside the scratch run and the trial:
+  98 files, 96 passed, 2 failed; 1,718 passed, 3 failed, 10 skipped, 19 todo. Two reds are
+  tests/sim/boss/elites-t0.test.ts, which ask the `pos` of D's 7adb2899 (in t29, not on main; green on the
+  scratch above). The third was a 5 s timeout of tests/sim/boss/lords/over-ride-late.test.ts (L1's) under
+  that load: run alone at once after, `npx vitest run tests/sim/boss/lords/over-ride-late.test.ts`: 8 passed.
+- `npx tsc --noEmit -p .` on 107993b8 in the clone: exit 0.
+
+### M9 (93b8d373)
+
+- tests/sim/boss/m9.test.ts, 33 tests, each title begins `M9:`. The rows are as the mapper laid them (its
+  mail of 7:03 AM MT): 44 rows of pipeline/GROUND-MARKS.tsv, all with a mark: set giant, all 24; set boss,
+  the 8 Breakers; set kit, B1 to B4 and G1 to G4; set behaviours, the 4 inherited giant moves. J2 holds the
+  other 60 (kit 20, boss 40); D's m9 test names no Giant card.
+- Each of the 24 giants and the 8 Breakers (in its stronger form, so that the Twin Charge is played) is
+  entered in the real module in a level of the data that holds it and plays its first loop with the rider
+  kept where every attack of its table is played. For every attack of the row in the list: a hazard of its
+  card is first seen in its tell, a tick or more before it hurts, and hurts after; a card of two marks (G3)
+  lays two shapes; no hazard is laid under a card outside the row's table. The ground of a land's signature
+  carries no card and is not counted (the Behemoth's burning crack, LA6).
+- The one printed line (MEASURED, `npx vitest run tests/sim/boss/m9.test.ts`): `M9: the bosses' loop (24
+  giants, 8 Breakers, the kit's B1 B2 B3 B4 G1 G2 G3 G4, the 4 inherited giant moves): with a ground mark 44,
+  without 0; 44 rows played`.
+- The mapper's row O314 (the giants G2, G3, G4 not built) is answered by this rev and J G2 b3e17f9b.
+
+### The lane mark (107993b8): the marks' painter's row of kit/REQUESTS.md, update 17
+
+- The name is the contract's `Hazard.mark` (H7), with `Hazard.tellAt` (H6): nothing new for A to name.
+- The Breaker Charge (B1) and both runs of the Twin Charge (B4) now write `tellAt` and `mark` (kind `lane`,
+  the lane as it was told, `from` the tell's tick) on their hazard; the mark stays letter for letter through
+  the strike while `shape` is the leading body. No rule reads the mark; the hurt shape is not moved.
+- The giants' lunges (Giant Cut-in, G2, Giant Ram, G3) carry it since J G2 b3e17f9b (their mark is the
+  square-ended lane, a box).
+- Tests: tests/sim/boss/breaker.test.ts (one new test), tests/sim/boss/twin.test.ts (the two runs' marks).
+
+### J 3A2 (0de2a176)
+
+- `TELLS_NEW_EVENTS` is on: the frame sends `bossEscaped` and `ringFell` (main holds CONTRACT 3A2 1191800c,
+  whose bed lists the kinds).
+- The Twin Charge's skid is read by its name, `kitNumber('B4', 'Recovery', 'skid_s')` (DV17 d30a6ea3); the
+  stand-in `twinSkidS` is gone.
+
+### G3, the Giant Charger (0cbe85cb)
+
+- The giant made of the Charger (`giantOf[0]` "Charger": LA1.4's second fight, LA5.4, LA6.4, LA8.2) enters and
+  plays the loop of ENEMIES-bosses.md l.614: Giant Ram, rest, Giant Ram, rest, Wall Breaker (card G3), opening.
+  Before this rev the warning of such a fight threw.
+- Giant Ram (ENEMIES-behaviours.md l.225 to l.234): tried from its near range to its far range with a run and
+  a way out; aimed at the rider, locked at the tell; a lane from the body's feet; the body runs it in the
+  strike's ticks and stops at the ring wall or a solid; Heavy once, by the leading body; recovery not open.
+- Wall Breaker (card G3, l.646 to l.653): tried with the rider its range or more away; the Ram's lane and a
+  ring at the lane's end are told together (two hazards; the ring `once`, mark kind `ring`,
+  `own.fullAt` the tick its fill is whole); the way-out check reads both as one mark; the run hurts along the
+  lane; then the ring hurts for its time while the giant stands at the lane's end (the phase and the pose word
+  `slam`, act.state `strike`, card `G3`); the recovery is open; then the opening. A lane the wall cuts short
+  ends in the ring all the same, round the place the giant stops. No Wall Stun.
+- tests/sim/boss/giant-charger.test.ts, 18 tests.
+- STAND-INS until DV20 (the pipeline's mail of 6:39 AM MT: built as 8a245c5e, pushed no sooner than 7:30:42 AM
+  MT): the Giant Ram's length and leading depth (to be `inheritedAttackNumber(card, 'laneLength_L')` and
+  `'frontDepth_L'`), card G3's `When.from_L` and `Strike.ring_s`, and card G2's `Tell.count`. Today the kit reads
+  the first two off card G3's lane and the Ram's width, and the next two as the one unnamed measure of their
+  unit in their field (`unnamedOfG3`, which throws on none or on two that differ).
+- PICKS of G3 (file and line at 107993b8):
+  1. src/sim/boss/index.ts l.1315: the Ram's range is measured from centre to centre, as the Giant Hook's.
+  2. index.ts l.1316: "a passable straight path" (ENEMIES-behaviours.md l.227) is a run of at least one tick.
+  3. index.ts l.1346: the Wall Breaker's range is measured from centre to centre.
+  4. index.ts l.1361: the end ring's centre is where the body stops, the lane's end as the wall and the solids
+     leave it.
+  5. index.ts l.1363: the ring's `liveAt` is the tick it first hurts (the run's end); the tick its fill is whole
+     is in `own.fullAt`.
+  6. index.ts l.1533: a Wall Breaker's lane that the wall or a solid leaves no run of is as one with no way
+     out: the plain attack in its place.
+  7. index.ts l.2110: the card has no Timeline; the ring's time follows the run and the recovery follows the
+     ring's time.
+  8. index.ts l.1719: the place of the Wall Breaker (and of the Bulwark Slam) in the loop is a slot as rules 1
+     to 3 of addendum 005 make an inherited one (the lead's word of 6:26 AM MT: keep it; it goes to the
+     manager).
+  9. src/sim/boss/kit.ts l.214: the Ram's length and depth (the stand-in above).
+  10. kit.ts l.284: the two unnamed measures of card G3 (the stand-in above).
+  11. kit.ts l.312: the Wall Breaker's leading body is as deep as the Giant Ram's.
+- Addendum 005, rule 6, the reading for the manager in one line (MEASURED, `PACE_READING=1 npx vitest run
+  tests/sim/boss/giant-charger.test.ts`, the Giant Battering Rammer, 300 s): the rider who only rides away:
+  18 loops, 18 openings, 37 Rams, 18 Wall Breakers, 0 places passed; the rider who stays against its body
+  (0.96 L, nearer than the Ram's 1.65 L and the Wall Breaker's 3 L): 25 loops, 25 openings, 1 Ram, 0 Wall
+  Breakers, 25 places passed.
+
+### G4, the Giant Heavy (71957fc8, 8ae8a2d8)
+
+- The giant made of the Heavy (`giantOf[0]` "Heavy": LA2.4, LA3.4, LA4.4, LA7.4) enters and plays Giant Shield
+  Shove, rest, Giant Shield Shove, rest, Bulwark Slam (card G4), opening. A row that names "Charger" first and
+  "Heavy" second (LA1.4) stays the Giant Charger.
+- Giant Shield Shove (ENEMIES-behaviours.md l.188 to l.197): the Giant Hook's shape in its own numbers; tried
+  with the rider within its range and a way out; a fan locked at the rider; it stands; a Hit; recovery not
+  open.
+- Bulwark Slam (card G4, ENEMIES-bosses.md l.655 to l.662): tried with the rider within its range; the tell
+  is the whole band from its inner edge to its outer with a gap of the card's width behind the giant, the
+  shield facing the rider, locked; the way-out check counts the gap (from where it is the safe gap wide: the
+  card's own 1.49 L, which a test reads back) and the ground beyond the band; over the strike a band of the
+  card's thickness grows from the inner edge to the outer, Heavy; the recovery is open from the half behind
+  the giant only: a hit whose place (the contract's `hitOrigin`) is in the front half takes no bonus;
+  `fight.open` is true through it, so F's body shows open; then the opening, open from every side.
+- tests/sim/boss/giant-heavy.test.ts, 18 tests.
+- PICKS of G4 (file and line at 107993b8; run `rg -n PICK src/sim/boss/index.ts` for the lines after a merge):
+  1. index.ts l.1119 (`fanOf`): the Shove's fan starts at the body's feet, its centre (its card, l.193 "Cone at the
+     body's feet"), not at the front edge of ENEMIES-bosses.md l.152. To undo: one word.
+  2. index.ts l.1156 (`bulwarkHolds`): the range is measured from centre to centre.
+  3. index.ts l.1482 (`onShield`): a place on the line across the giant's centre is in front.
+  4. index.ts l.1484 (`onShield`): a strike with no place on the ground does not land on the shield and takes
+     the bonus, as the contract's guard lets it pass.
+  5. index.ts l.1719: the Slam's place in the loop is a slot (pick 8 of G3).
+- Addendum 005, rule 6, the reading in one line (MEASURED, `PACE_READING=1 npx vitest run
+  tests/sim/boss/giant-heavy.test.ts`, the first Giant Heavy of the data, LA2.4, 300 s): the rider who only
+  rides away: 29 loops, 29 openings, 30 Shoves, 29 Bulwark Slams, 0 places passed; the rider who stays against
+  its body: 33 loops, 33 openings, 68 Shoves, 1 Bulwark Slam, 33 Slams swapped for the plain Shove, 0 passed.
+- FINDING (for the manager, with the reading): a rider against the giant's body in front is told the Bulwark
+  Slam only in the first loop (its longer tell). From 0.96 L the ground beyond the band is 4 + 1.05 - 0.58 -
+  0.96 = 3.51 L of riding off and his reach is 2.8 L (the card's own "2.8 L in 0.7 s"); the gap behind is the
+  body's half round away. So LR29 swaps the Slam for the plain Shove, checked, in every later loop: he sees
+  three Shoves and the opening. The card's rider answer is "ride round behind it before the slam". Built as
+  the card and LR29 write it; nothing is typed to mend it.
+
+### NOT DONE
+
+- The whole `npm test` and `npm run build` on this rev (a trial runs).
+- The signatures of lands 4, 5, 7, 8; J BEATS; BossFight.phase and `dread`; BossFight.grounds (CONTRACT 4); the land rules on a giant's
+  lunges (LR74, LR55); the flanker's side approach; the cast of `LoopOwn.card` (goes when J2's d725f5f7 is on
+  main); the stand-ins above (go with DV20).
+
 ## J G2 3c8afec7: the Giant Pack Flanker (Dec 3, 2026, 6:16 AM MT)
 
 Branch agent/boss, tip 3c8afec7 = 5cf74e5e (the giant) + one commit of tests (the 300 s reading), on 7221d71d
@@ -82,7 +228,7 @@ boss's fixture with the real rider's wall, 300 s:
   contract's Hazard.shape holds no box); the box as drawn is in Hazard.mark (kind `lane`).
 - index.ts l.1180: what hurts is a round body, half the card's depth its radius, clamped inside the lane.
 - index.ts l.1251 and l.1266: both ranges are measured centre to centre, as the Giant Hook's is.
-- index.ts l.1306: a later lane with no run is cancelled as one with no way out is.
+- index.ts l.1316: a later lane with no run is cancelled as one with no way out is.
 - index.ts l.1381: a first lane with no run or no way out is not told: the plain attack, checked in its turn.
 - index.ts l.1546: the Pounce Chain's place is a slot as addendum 005 rules 1 to 3 make an inherited one: open
   for the whole chain's length, tried every tick, passed, and the opening follows.
