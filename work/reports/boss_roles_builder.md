@@ -38,7 +38,7 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
-## FOX TRAIL: the rider on the trail ahead of the Fox at R3's place, measured (the lead's word of 2:30 AM MT; Dec 3, 2026, 7:00 AM MT)
+## FOX TRAIL: the rider on the trail ahead of the Fox at R3's place, measured (the lead's word of 2:30 AM MT; Dec 3, 2026, 6:58 AM MT)
 
 On ROLES SOLIDS 6e6a1a49 (main b636686e). No role's rule changed: the rev holds one new test file,
 `tests/sim/boss/fox-trail.test.ts`, and one word of `src/sim/boss/runner.ts` (`orderOf` is exported, so the
@@ -172,9 +172,12 @@ the trail of fox.path_preview_s is 4.80 L long; a rider planted 3.99 L ahead whe
 MEASURED on this rev (the lead's rule of 6:45 AM MT: no whole npm test by an agent while a trial runs; t29b
 runs): `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` equal;
 `npx vitest run tests/sim/boss` 95 files passed, 0 failed; 1,678 tests: 1,650 passed, 0 failed, 10 skipped,
-18 todo (61 s, 6:57 AM MT); `npm run build` exit 0, dist 703 files. The whole `npm test`: NOT RUN on this rev
+18 todo (61 s, 6:56 AM MT); `npm run build` exit 0, dist 703 files. The whole `npm test`: NOT RUN on this rev
 (the rule above); its last whole run is on cdcdefe6 (ROLES SOLIDS, below), and since then one test file is
-new and one function of runner.ts is exported.
+new and one function of runner.ts is exported. Those runs were on the tree of 6c1e309e; main 5e88c7a7 was
+merged after (be6274be: a planning record under research/, nothing of src, tests or tools), and on the
+merged tree `npx tsc --noEmit` exit 0 and the three Runner files (fox-trail, runner-la1, runner) 67 passed,
+2 todo.
 
 ## ROLES SOLIDS: a role's ground body asks the solid props and the walls of a map (Dec 3, 2026, 6:30 AM MT)
 
