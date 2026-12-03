@@ -22,7 +22,7 @@
 // MIRRORED (O539): a part whose item carries `flip` is drawn mirrored in its own box, before any `clip` cuts it.
 // BY STROKES: an icon the record draws by strokes in the label's colour (src/ui/icon-strokes.ts: icon.arrow,
 // icon.plus) is drawn from its glyph in the data, where the register has no picture of that name.
-import { Assets, BlurFilter, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, Texture, type ColorMatrix } from 'pixi.js';
+import { Assets, BlurFilter, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
 import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Item, type Paint } from './compose';
@@ -98,13 +98,57 @@ const trackOf = (item: Item): { piece: Piece; rect: Rect } | undefined => (item.
  * the style's own or the dead label's); read through this until the field is in `Item`.
  */
 const treatmentOf = (item: Item & { kind: 'text' }): string | undefined => (item as { treatment?: string }).treatment;
-/** The ramp of a treatment's fill as the canvas fills letters with it: from the top of a line to its foot, the same on every line. One a treatment, shared by its words. */
+/**
+ * The lines of a word as the compose tool's page lays them, in the pixels of the word's own canvas: `top` is
+ * where the first line begins under the canvas's top (over it where negative), `height` all the lines, each
+ * `line` high. The page centres the FACE's rise and fall on each line (the baseline lies half the line and half
+ * of rise less fall under the line's top); the canvas lays a line from the rise of four letters it measures
+ * (`laid.ascent`; `laid.content` their rise and fall), centred only where the line is the taller. MEASURED Dec 3,
+ * 2026 on the record's proof of hud wave, upright phone: the page's words stood about a tenth of their size
+ * lower than the proof's; by this box they stand where the page's own CSS lays them. With no face to measure
+ * (`face` null: no canvas) the lines are the canvas's own box, as before.
+ */
+export interface LineBox { top: number; height: number }
+export function lineBox(line: number, lines: number, laid: { ascent: number; content: number }, face: { rise: number; fall: number } | null): LineBox {
+  const more = line * (Math.max(1, lines) - 1);
+  if (face === null) return { top: 0, height: Math.max(line, laid.content) + more };
+  return { top: laid.ascent + Math.max(0, (line - laid.content) / 2) - (line + face.rise - face.fall) / 2, height: line + more };
+}
+
+/** Where a word's canvas is put so its lines stand in the room as told: left, middle or right; top, middle or foot. `width` is the canvas's, drawn; `fit` the scale it is drawn at. */
+export function wordPlace(rect: Rect, align: 'left' | 'center' | 'right', valign: 'top' | 'middle' | 'bottom', width: number, box: LineBox, fit: number): { x: number; y: number } {
+  const h = box.height * fit;
+  const top = valign === 'top' ? rect.y : valign === 'bottom' ? rect.y + rect.height - h : rect.y + (rect.height - h) / 2;
+  const x = align === 'left' ? rect.x : align === 'right' ? rect.x + rect.width - width : rect.x + (rect.width - width) / 2;
+  return { x: Math.round(x), y: Math.round(top - box.top * fit) };
+}
+
+/** A face's own rise and fall at a size and weight (the canvas's font line), as the browser lays its lines; null with no canvas to ask. */
+type Pen = { font: string; measureText(text: string): { fontBoundingBoxAscent: number; fontBoundingBoxDescent: number } };
+let pen: Pen | null | undefined;
+const faces = new Map<string, { rise: number; fall: number } | null>();
+function faceOf(font: string): { rise: number; fall: number } | null {
+  if (pen === undefined) pen = typeof document === 'undefined' ? null : document.createElement('canvas').getContext('2d');
+  if (pen === null) return null;
+  let face = faces.get(font);
+  if (face === undefined) {
+    pen.font = font;
+    const m = pen.measureText(' ');
+    face = Number.isFinite(m.fontBoundingBoxAscent) && Number.isFinite(m.fontBoundingBoxDescent) ? { rise: m.fontBoundingBoxAscent, fall: m.fontBoundingBoxDescent } : null;
+    faces.set(font, face);
+  }
+  return face;
+}
+
+/** The ramp of a treatment's fill down a box of a word's canvas. One a treatment and box, shared by the words that have both. */
 const ramps = new Map<string, FillGradient>();
-export function rampFill(name: string, stops: readonly Stop[]): FillGradient {
-  let ramp = ramps.get(name);
+export function rampFill(name: string, stops: readonly Stop[], box: LineBox): FillGradient {
+  const key = JSON.stringify([name, box.top, box.height]);
+  let ramp = ramps.get(key);
   if (ramp === undefined) {
-    ramp = new FillGradient({ type: 'linear', start: { x: 0, y: 0 }, end: { x: 0, y: 1 }, textureSpace: 'local', colorStops: stops.map((stop) => ({ offset: stop.at, color: stop.color })) });
-    ramps.set(name, ramp);
+    // In the canvas's own pixels (`global`): a ramp told in shares of the word (`local`) is laid again on every line.
+    ramp = new FillGradient({ type: 'linear', start: { x: 0, y: box.top }, end: { x: 0, y: box.top + box.height }, textureSpace: 'global', colorStops: stops.map((stop) => ({ offset: stop.at, color: stop.color })) });
+    ramps.set(key, ramp);
   }
   return ramp;
 }
@@ -142,6 +186,8 @@ export class ScreenPainter {
   /** The crops of the floors' pictures, by picture and crop; one not used by the screen shown is let go. */
   private crops = new Map<string, Texture>();
   private used = new Set<string>();
+  /** The lines of each word made here, in its own canvas (`lineBox`). */
+  private boxes = new WeakMap<Text, LineBox>();
 
   constructor(private readonly kit: Kit = committedKit()) {}
 
@@ -425,8 +471,11 @@ export class ScreenPainter {
   private beside(item: Item & { kind: 'text' }, icon: Beside): Container[] {
     const room: IconRoom = { width: iconWidth(this.kit.register, icon.piece, icon.h), height: icon.h, gap: icon.gap, side: icon.side };
     const text = this.word({ ...item, rect: wordsRoom(item.rect, room) });
-    const at = groupOf(item.rect, room, { width: text.width, height: text.height }, item.align, item.valign);
-    text.position.set(Math.round(at.words.x), Math.round(at.words.y));
+    // The words' lines, not their canvas, stand beside the icon (the page lays the two on one line).
+    const lines = this.boxOf(text);
+    const fit = text.scale.y;
+    const at = groupOf(item.rect, room, { width: text.width, height: lines.height * fit }, item.align, item.valign);
+    text.position.set(Math.round(at.words.x), Math.round(at.words.y - lines.top * fit));
     const box: Item & { kind: 'rect' } = { kind: 'rect', rect: at.icon, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: icon.alpha, piece: icon.piece, ink: icon.ink };
     const drawn = this.painted(box) ?? [this.stroked(box, undefined)?.drawn ?? standIn(box, icon)];
     return [...drawn, ...this.dressed(item, text)];
@@ -486,6 +535,11 @@ export class ScreenPainter {
     return text;
   }
 
+  /** The lines of a word in its canvas; of a word not made here (a test's, with no canvas), the canvas's own box. */
+  private boxOf(text: Text): LineBox {
+    return this.boxes.get(text) ?? { top: 0, height: text.height / (text.scale.y || 1) };
+  }
+
   /** A word of the screen, from the pool where one like it lies there. Open to a test, which has no canvas to measure a word on. */
   protected word(item: Item & { kind: 'text' }): Text {
     const wrap = item.lines > 1;
@@ -496,22 +550,24 @@ export class ScreenPainter {
     const label = JSON.stringify([item.text, Math.round(item.sizePx), item.weight, dress !== null ? name : item.color.color, wrap ? Math.round(item.rect.width) : 0, item.align, item.lineHeight, face]);
     let text = this.pool.get(label)?.pop();
     if (!text) {
-      text = new Text({
-        text: item.text,
-        style: {
-          fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: dress !== null ? rampFill(name!, dress.fill) : item.color.color,
-          align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
-        },
+      const style = new TextStyle({
+        fontFamily: face, fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', fill: item.color.color,
+        align: item.align, wordWrap: wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: Math.max(1, item.sizePx * Math.max(item.lineHeight, 1)),
       });
+      const laid = CanvasTextMetrics.measureText(item.text, style);
+      const box = lineBox(laid.lineHeight, laid.lines.length, { ascent: laid.fontProperties.ascent, content: laid.fontProperties.fontSize }, faceOf(style._fontString));
+      // The ramp runs down the word's lines as the page lays them, one ramp from the top of the first to the foot of the last.
+      if (dress !== null && name !== undefined) style.fill = rampFill(name, dress.fill, box);
+      text = new Text({ text: item.text, style });
+      this.boxes.set(text, box);
       text.label = label;
     }
     text.scale.set(1);
-    const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, text.width) : 1, wrap && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, text.height) : 1);
+    const box = this.boxOf(text);
+    const fit = Math.min(1, item.rect.width > 0 ? item.rect.width / Math.max(1, text.width) : 1, wrap && item.rect.height > 0 ? Math.max(item.rect.height, item.sizePx * item.lines) / Math.max(1, box.height) : 1);
     text.scale.set(fit);
-    const w = text.width;
-    const h = text.height;
-    text.x = Math.round(item.align === 'left' ? item.rect.x : item.align === 'right' ? item.rect.x + item.rect.width - w : item.rect.x + (item.rect.width - w) / 2);
-    text.y = Math.round(item.valign === 'top' ? item.rect.y : item.valign === 'bottom' ? item.rect.y + item.rect.height - h : item.rect.y + (item.rect.height - h) / 2);
+    const at = wordPlace(item.rect, item.align, item.valign, text.width, box, fit);
+    text.position.set(at.x, at.y);
     text.alpha = item.alpha * item.color.alpha;
     return text;
   }

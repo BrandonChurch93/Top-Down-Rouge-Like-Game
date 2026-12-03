@@ -200,14 +200,61 @@ describe('the painter lays a word in its treatment', () => {
     painter.destroy();
   });
 
-  it('the fill\'s ramp runs from the top of a line to its foot with the row\'s stops, one a treatment', () => {
+  it('the fill\'s ramp runs down the box it is told, in the canvas\'s own pixels, with the row\'s stops; one a treatment and box', () => {
+    const box = { top: 3, height: 40 };
+    const lower = { top: 5, height: 40 };
     for (const name of TREATMENTS) {
       const dress = treatmentDress(name);
       if (dress === null) continue;
-      const ramp = paint.rampFill(name, dress.fill);
-      expect(paint.rampFill(name, dress.fill)).toBe(ramp);
-      expect([ramp.type, ramp.textureSpace, ramp.start.x, ramp.start.y, ramp.end.x, ramp.end.y]).toEqual(['linear', 'local', 0, 0, 0, 1]);
+      const ramp = paint.rampFill(name, dress.fill, box);
+      expect(paint.rampFill(name, dress.fill, { ...box })).toBe(ramp);
+      expect(paint.rampFill(name, dress.fill, lower)).not.toBe(ramp);
+      expect([ramp.type, ramp.textureSpace, ramp.start.x, ramp.start.y, ramp.end.x, ramp.end.y]).toEqual(['linear', 'global', 0, box.top, 0, box.top + box.height]);
       expect(ramp.colorStops.map((stop) => [stop.offset, colourOf(stop.color)])).toEqual(dress.fill.map((stop) => [stop.at, stop.color]));
     }
+  });
+
+});
+
+describe('a word stands where the page lays its lines', () => {
+  let paint: typeof import('../../src/ui/paint');
+  beforeAll(async () => {
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    paint = await import('../../src/ui/paint');
+  });
+  const line = 40;
+  // Made-up measures of a face: the canvas's four letters rise 38 and fall 12; the face itself rises 36 and falls 16.
+  const laid = { ascent: 38, content: 50 };
+  const face = { rise: 36, fall: 16 };
+
+  it('the lines begin where the page centres the face on them: the baseline half the line and half of rise less fall under the line\'s top', () => {
+    // Letters taller than the line: the canvas lays them from its top, the baseline `ascent` under it.
+    const box = paint.lineBox(line, 1, laid, face);
+    expect(box.top + line / 2 + (face.rise - face.fall) / 2).toBe(laid.ascent);
+    expect(box.height).toBe(line);
+    // A line taller than the letters: the canvas centres its letters on the line, the baseline lower by half the rest.
+    const tall = 60;
+    const roomy = paint.lineBox(tall, 1, laid, face);
+    expect(roomy.top + tall / 2 + (face.rise - face.fall) / 2).toBe(laid.ascent + (tall - laid.content) / 2);
+    // More lines: the same first line, each line one more height.
+    expect(paint.lineBox(line, 3, laid, face)).toEqual({ top: box.top, height: line * 3 });
+  });
+
+  it('with no face to measure the lines are the canvas\'s own box, from its top', () => {
+    expect(paint.lineBox(line, 1, laid, null)).toEqual({ top: 0, height: laid.content });
+    expect(paint.lineBox(line, 2, laid, null)).toEqual({ top: 0, height: laid.content + line });
+    expect(paint.lineBox(line + 20, 2, laid, null)).toEqual({ top: 0, height: (line + 20) * 2 });
+  });
+
+  it('the canvas is put so the lines stand at the room\'s top, middle or foot and the word at its left, middle or right, at the scale it is drawn', () => {
+    const rect = { x: 100, y: 200, width: 300, height: 100 };
+    const box = { top: 6, height: line };
+    expect(paint.wordPlace(rect, 'left', 'top', 120, box, 1)).toEqual({ x: rect.x, y: rect.y - box.top });
+    expect(paint.wordPlace(rect, 'center', 'middle', 120, box, 1)).toEqual({ x: rect.x + (rect.width - 120) / 2, y: rect.y + (rect.height - line) / 2 - box.top });
+    expect(paint.wordPlace(rect, 'right', 'bottom', 120, box, 1)).toEqual({ x: rect.x + rect.width - 120, y: rect.y + rect.height - line - box.top });
+    // Drawn at half its size: the lines and their start are half as large.
+    expect(paint.wordPlace(rect, 'center', 'middle', 60, box, 0.5)).toEqual({ x: rect.x + (rect.width - 60) / 2, y: rect.y + (rect.height - line / 2) / 2 - box.top / 2 });
+    // Lines that begin over the canvas's top: the canvas is put lower.
+    expect(paint.wordPlace(rect, 'left', 'top', 120, { top: -4, height: line }, 1).y).toBe(rect.y + 4);
   });
 });
