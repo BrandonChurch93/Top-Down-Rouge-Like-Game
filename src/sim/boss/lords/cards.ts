@@ -2,6 +2,7 @@
 // down a lane, a run of the lord's own body down a lane, a line with a moving front, a stamp, a call of helpers. A lord's file (vane.ts ...) names
 // which of his cards is which kind and writes what is his alone. No number of the game is typed here: every
 // time, reach, width and angle is the card's own measure in the data (numbers.ts).
+import { attackCard } from '../../../data/index';
 import type { DamageClass, Shape, Vec } from '../../contract/index';
 import { callHelpers, frontFoot, helpersAlive, holdInRing, laid, lay, spend } from './frame';
 import type { CardCtx, LordCard } from './frame';
@@ -10,19 +11,17 @@ import { PLACE, hasField, measure, measureCount, named, words } from './numbers'
 
 const CLASSES: DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
 
-/** The class a card's Strike names ("0.35 s, Heavy."); null when it names none (a call). */
+/**
+ * The class a card's Strike names ("0.35 s, Heavy."); null when it names none (a call). The data's own
+ * reading (the attack cards of DV15, main d8ad8b5b: `strikeClass`, the first where a Strike names two), in
+ * place of this file's search of the Strike's words.
+ */
 export function classOf(heading: string): DamageClass | null {
-  const strike = words(heading, 'Strike');
-  let first: DamageClass | null = null;
-  let at = Infinity;
-  for (const cls of CLASSES) {
-    const found = new RegExp(`\\b${cls}\\b`).exec(strike);
-    if (found && found.index < at) {
-      first = cls;
-      at = found.index;
-    }
-  }
-  return first;
+  const cls = attackCard('lords', heading).strikeClass;
+  if (cls === null) return null;
+  const known = CLASSES.find((k) => k === cls);
+  if (known === undefined) throw new Error(`"${heading}": the data names the class ${cls}, which is no class of damage`);
+  return known;
 }
 
 /** The name of a card on its heading ("V1. Gate Sweep, Castellan Vane" is Gate Sweep). */

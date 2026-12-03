@@ -2,9 +2,10 @@
 // recovery (game-plan/ENEMIES-lords.md l.295 to l.370). What a test expects is the plan's own line
 // (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside, of the boss's tests).
 import { describe, expect, it } from 'vitest';
-import type { Enemy, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
+import type { Enemy, Hazard, Shape, Solid, Vec } from '../../../../src/sim/contract/index';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
-import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
+import { answerable, lordOwn, wayOut } from '../../../../src/sim/boss/lords/frame';
+import type { CardCtx, LordCard } from '../../../../src/sim/boss/lords/frame';
 import { NEAR, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixture, own, radians, rideTo, tick, toPhase, until, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { inRange, lasts, rawOf, toTell } from './lord-suite';
@@ -707,6 +708,169 @@ describe('D7 Pillars of the Last Door', () => {
     expect(inside(parts(f, 'second')[0]!.shape, at(point, back, corridor! / 2 - NEAR))).toBe(false);
     expect(inside(parts(f, 'second')[0]!.shape, at(point, back, corridor! / 2 + NEAR))).toBe(true);
     expect(far(point, ring) + corridor! / 2 + wide! / 2).toBeGreaterThan(ring.r);
+  });
+
+  // "Through a legal interior point" and "choose only a layout with a reachable shared intersection": the
+  // point is the place nearest the locked rider where the clear disk of the way out fits, and the check
+  // counts that place alone.
+  /** The card asked at a place by hand: the rider put there, the aim locked on him, its marks laid. */
+  function asked(place: (c: CardCtx, f: LordFixture) => void): { f: LordFixture; c: CardCtx; card: LordCard; fits: boolean } {
+    const f = pharaoh();
+    const body = enter(f);
+    toPhase(f, 3);
+    const fight = f.state.boss!;
+    const c: CardCtx = { state: f.state, ctx: f.ctx, fight, own: lordOwn(fight), body, kit: kit(f), lord: lordOf(f.ctx, LAND) };
+    const card = c.lord.cards['D7']!;
+    for (const h of hazards(f)) h.phase = 'spent';
+    f.state.hazards.length = 0;
+    c.own.hazards = [];
+    c.own.held = [];
+    c.own.mem = {};
+    place(c, f);
+    const rider = f.state.rider.pos;
+    c.own.aim = Math.atan2(rider.y - body.pos.y, rider.x - body.pos.x);
+    const fits = card.fits!(c);
+    if (fits) card.tell(c, f.state.clock.tick + f.ctx.ticks(card.tellS));
+    return { f, c, card, fits };
+  }
+  const pointOf = (c: CardCtx): Vec => ({ x: c.own.mem['x'] as number, y: c.own.mem['y'] as number });
+  const solid = (id: number, x: number, y: number, r: number): Solid => ({ id, class: 'small', shape: { kind: 'circle', x, y, r } });
+  const riderR = (f: LordFixture): number => f.data.number('rider_body_radius_L');
+  /** A tell with no time to ride in it: the read time alone. */
+  const noRide = (c: CardCtx): number => c.kit.reachMarginS;
+
+  it('in the open the point is the locked rider\'s own place and it is his way out with no time to ride, wherever he stands', () => {
+    const SPOKES = 24;
+    const RINGS = 12;
+    let places = 0;
+    for (let i = 0; i < SPOKES; i++) {
+      for (let j = 1; j <= RINGS; j++) {
+        const { c, card, fits, f } = asked((g, h) => {
+          const ring = g.fight.ring!;
+          rideTo(h, at(ring, (2 * Math.PI * i) / SPOKES + j, ((ring.r - g.kit.wayOutClearL / 2) * j) / RINGS));
+        });
+        const rider = f.state.rider.pos;
+        // In the open: the clear disk fits where he stands (the lord's body is the one solid of this ring).
+        if (far(rider, c.body.pos) < c.body.radius + c.kit.wayOutClearL / 2) continue;
+        places += 1;
+        expect(fits).toBe(true);
+        expect(pointOf(c)).toEqual({ x: rider.x, y: rider.y });
+        // The four lines stand boss_safe_gap_L / 2 from the point "with no margin": the place that touches
+        // that distance counts, and it is the only place the card lets the check count.
+        const shapes = hazards(f).map((h) => h.shape);
+        expect(wayOut(c, shapes, noRide(c), (p) => card.refuge!(c, p), card.places!(c))).toBe(true);
+        expect(answerable(c, card)).toBe(true);
+        expect(card.refuge!(c, at(rider, c.own.aim, NEAR))).toBe(false);
+      }
+    }
+    expect(places).toBeGreaterThan((SPOKES * RINGS * 3) / 4);
+  });
+
+  it('at the wall, at every heading, the point drawn in is a place the check counts', () => {
+    const HEADINGS = 96;
+    for (let k = 0; k < HEADINGS; k++) {
+      const { c, card, fits } = asked((g, h) => {
+        const ring = g.fight.ring!;
+        // The lord in the ring's middle, the rider on the wall.
+        g.body.pos = { x: ring.x, y: ring.y };
+        rideTo(h, at(ring, (2 * Math.PI * k) / HEADINGS + k, ring.r - riderR(h)));
+      });
+      expect(fits).toBe(true);
+      expect(far(pointOf(c), c.fight.ring!)).toBeCloseTo(c.fight.ring!.r - c.kit.wayOutClearL / 2, 8);
+      expect(answerable(c, card)).toBe(true);
+    }
+  });
+
+  it('by a solid the point is drawn straight off it until the clear disk fits, the set stands about that point, and the rider reaches it in the tell', () => {
+    // The test's hand: one solid, the rider touching it on the side away from the lord.
+    const { f } = told((g, b) => {
+      const mid = at(b.pos, QUARTER, FAR);
+      g.state.field.solids = [solid(1, mid.x, mid.y, STEP / 2)];
+      rideTo(g, at(mid, QUARTER, STEP / 2 + riderR(g)));
+    });
+    const prop = f.state.field.solids![0]!.shape;
+    const rider = f.state.rider.pos;
+    const half = kit(f).wayOutClearL / 2;
+    expect(half).toBeGreaterThan(riderR(f));
+    const point = at(prop, Math.atan2(rider.y - prop.y, rider.x - prop.x), prop.r + half);
+    expect(far(point, rider)).toBeCloseTo(half - riderR(f));
+    expectSet(f, point, own(f).aim);
+    // He stands off the point: his own place does not count, the card's does.
+    const c: CardCtx = { state: f.state, ctx: f.ctx, fight: f.state.boss!, own: own(f), body: lordBody(f), kit: kit(f), lord: lordOf(f.ctx, LAND) };
+    const card = c.lord.cards['D7']!;
+    const shapes = hazards(f).map((h) => h.shape);
+    expect(card.places!(c)).toHaveLength(1);
+    expect(far(card.places!(c)[0]!, point)).toBeLessThan(NEAR / 1000);
+    expect(wayOut(c, shapes, card.tellS, (p) => card.refuge!(c, p), card.places!(c))).toBe(true);
+    expect(card.refuge!(c, f.state.rider.pos)).toBe(false);
+    // Without the card's own place the check's grid does not find the one place that counts.
+    expect(wayOut(c, shapes, card.tellS, (p) => card.refuge!(c, p))).toBe(false);
+  });
+
+  it('by his own body the point is drawn off it as off a solid', () => {
+    const { f, body } = told((g, b) => rideTo(g, at(b.pos, QUARTER, b.radius + riderR(g))));
+    const half = kit(f).wayOutClearL / 2;
+    const point = at(body.pos, own(f).aim, body.radius + half);
+    expect(far(point, f.state.rider.pos)).toBeCloseTo(half - riderR(f));
+    expectSet(f, point, own(f).aim);
+  });
+
+  it('between a solid and the wall the point is the corner where the clear disk touches both', () => {
+    const { c, f, fits, card } = asked((g, h) => {
+      const ring = g.fight.ring!;
+      const way = view(h).gate + Math.PI;
+      // A solid that touches the wall, the rider in the corner between the two, touching both.
+      const r = STEP / 2;
+      const mid = at(ring, way, ring.r - r);
+      h.state.field.solids = [solid(1, mid.x, mid.y, r)];
+      const reach = r + riderR(h);
+      const out = ring.r - riderR(h);
+      // The place at `reach` from the solid's middle and `out` from the ring's (two circles' crossing).
+      const d = ring.r - r;
+      const along = (out * out - reach * reach + d * d) / (2 * d);
+      const across = Math.sqrt(out * out - along * along);
+      rideTo(h, at(at(ring, way, along), way + QUARTER, across));
+    });
+    expect(fits).toBe(true);
+    const ring = c.fight.ring!;
+    const half = c.kit.wayOutClearL / 2;
+    const point = pointOf(c);
+    const prop = f.state.field.solids![0]!.shape;
+    expect(far(point, ring)).toBeCloseTo(ring.r - half, 8);
+    expect(far(point, prop)).toBeCloseTo(prop.r + half, 8);
+    expect(far(point, f.state.rider.pos)).toBeLessThan(c.kit.wayOutClearL);
+    expect(marked(f, point)).toBe(false);
+    expect(answerable(c, card)).toBe(true);
+  });
+
+  it('"choose only a layout with a reachable shared intersection": a rider shut in where no clear disk fits near him is given the plain fallback, with no line of the card laid', () => {
+    const CAGE = 6;
+    const cage = (g: LordFixture, mid: Vec): Solid[] => range(0, CAGE).map((i) => {
+      // Solids round him, each touching him and overlapping the next: no way between them.
+      const r = STEP;
+      const p = at(mid, (2 * Math.PI * i) / CAGE, r + riderR(g));
+      return solid(i + 1, p.x, p.y, r);
+    });
+    const { c, fits, f } = asked((g, h) => {
+      rideTo(h, at(g.body.pos, QUARTER, FAR));
+      h.state.field.solids = cage(h, h.state.rider.pos);
+    });
+    expect(fits).toBe(false);
+    expect(hazards(f)).toHaveLength(0);
+    expect(c.own.mem['x']).toBeUndefined();
+    // In the fight: the slot goes to D4 at once, as a fallback.
+    const g = pharaoh();
+    const body = enter(g);
+    toPhase(g, 3);
+    until(g, () => {
+      rideTo(g, at(body.pos, QUARTER, FAR));
+      g.state.field.solids = cage(g, g.state.rider.pos);
+      return own(g).slot === 3 && own(g).step !== 'approach' && own(g).step !== 'rest';
+    }, 'the last slot of the loop');
+    // Shut in, the fallback has no way out either: its harmless recovery (l.30).
+    expect(own(g)).toMatchObject({ card: 'D4', fallback: true, step: 'recovery' });
+    expect(hazards(g)).toHaveLength(0);
+    expect(of(g, 'D7')).toHaveLength(0);
   });
 
   it('hurts a rider in a line of the first pair once, as a Crushing hit; one in a line of the second pair alone at its beat; one who stays in the intersection rides free', () => {

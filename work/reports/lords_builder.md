@@ -3,6 +3,86 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 7, Dec 3, 2026: D7's point and its way out (O125); main d8ad8b5b merged; the class of a card from DV15
+
+Holds main d8ad8b5b (merged at 2:54 AM MT, no conflict; the lords' tests green on it before and after).
+
+### O125: "D7's rotation is written and not proven; D7 by the wall (legal interior point)"
+
+What I MEASURED before I changed a line (the probe is not kept: it asserted nothing). Land 4, phase 3, no
+solid but the lord, 1,958 places of the rider drawn at random over the ring, the card's tell called at each:
+- The card was found answerable at its first heading at 1,957 places and at the turned heading at 1: so the
+  rotation of rev 4 (PICK 12) was reached once in 1,958, and by a rounding, as the next lines show.
+- With no time to ride, the rider's own place, the middle of the shared intersection, counted at 412 of 1,825
+  places in the open and at none of 120 by the wall: the four lines stand exactly boss_safe_gap_L / 2 from the
+  point ("with no margin", l.363) and the check asked for a place strictly farther than that, so the last
+  digit of the arithmetic decided.
+- The card passed all the same, by a place of the check's grid in one of the four outer corners of the cross,
+  about 4.7 L from the rider. So what the check counted was not the card's own answer, the intersection; with
+  those corners shut (solids, the wall) the card would have gone to D4 with the rider standing in his way out.
+
+What is built:
+- `frame.ts`, wayOut: a place that TOUCHES the distance it must keep counts (the width of the arithmetic,
+  1e-9, as the boss agent's `beyond` and `placeFree(..., fromSolid - EDGE)` have it), from a mark and from the
+  wall. This is for every lord's card, not D7 alone.
+- `frame.ts`: a card may name places of its own (`LordCard.places`); the check tries them after the rider's
+  own place and before its grid, each counted by the same measure (clear disk, marks, solids, reach, a way to
+  it). `blocks(c)`: the solids of the check (the props and the lord's body), exported for a card.
+- `pharaoh.ts`, D7: the point is the nearest place to the locked rider where the clear disk fits (PICK 11
+  below); the card names it to the check (`places`) and lets no other place count (`refuge`); where there is
+  no such place the slot goes to D4 at once (`fits`). The loop over a second heading is gone (PICK 12 below).
+
+MEASURED after (a second probe, not kept): 3,679 places with the lord AND a solid of 0.3 to 1.5 L radius both
+put within about a length of the rider (far harder than a fight): a point was found at 3,666, every one legal
+by a check of the probe's own, 3,664 of them answerable (2 lay beyond his reach: the plain fallback); at 13
+none was found (the plain fallback), and at 12 of those a search of the probe's own over a 0.01 L grid did
+find a place within 1.5 L. Of 365 points compared with that grid search, 364 were the nearest place to within
+0.05 L and 1 was a farther corner of the same two bounds. In the ride of LA4.10 the point lay at most 0.29 L
+from the rider at each of its D7s (he rides the wall beside the lord there).
+
+Tests (pharaoh-cards.test.ts, D7: 5 new; way-out.test.ts: 2 new; numbers.test.ts: 1 new), and the faults put
+in by hand, each taken out again:
+- the touching distance off (mark): 9 tests fail, the two new ones of way-out.test.ts and D7's among them;
+- the touching distance off (wall): the sweep of 96 places at the wall fails;
+- the card's places not handed to the check: 5 fail (by the wall, by a solid, by his body, the corner, the
+  ride of LA4.10, where D7 then never strikes);
+- the solids left out of the point: 5 fail;
+- the corner of two bounds not solved: 2 fail (the corner; the ride of LA4.10).
+- A bound I wrote and took out: "a point farther from him than the disk is wide is none". MEASURED: no test
+  failed without it, and the places it refused were true nearest places deep between a large solid and the
+  wall, which the check judges by his reach anyway.
+
+### DV15 (the lead's word of 2:53 AM MT: "your readers' guesses give way to DV15's views")
+
+- MEASURED against `attackCardsOf('lords')` of main d8ad8b5b, all 55 cards: my reads of the class, the tell
+  and the plain recovery equal the data's on 54; the 55th is G2 (land 7, the second agent's), where the
+  measures' file names no tell and the attack card does (1.55 s). The strike time differs in reading on 9
+  cards whose Strike opens "Up to": the lords take those from the card's pace, not from that time.
+- Moved: `classOf` (cards.ts) reads the attack card's `strikeClass`; my search of the Strike's words is now
+  the test's cross-check against the plan's line (numbers.test.ts, lands 1 to 4, with the tell and recovery).
+- NOT moved, because DV15 does not hold them (its report, NOT DONE: "the lords' A and B lists", "a view of
+  lord_hit_land_mult by all eight lands"): the measures read by place (THE SEAM OF THE DATA, numbers.ts) and
+  the factor of lands 1 to 3.
+
+### PICKS changed
+
+11. D7 (l.363) "Through a legal interior point": the nearest place to the locked rider where the clear disk
+    of l.30 fits, way_out_clear_L / 2 from the wall, from every solid and from his own body. Found by: his
+    own place; else straight off the one thing he is too near; else the corner where the disk touches two.
+    Where the search finds none, D4. By the wall a line of a pair that would lie beyond it is not laid
+    ("Clip lines at the rim"); the wall stands where it would, way_out_solid_L from the other line.
+12. D7 (l.363) "Rotate the entire set together": the first corridor along his locked aim; no second heading
+    is tried. The set turns about the point, so no turn of it moves the shared intersection, and the
+    intersection is all the check counts.
+
+### NOT DONE, NOT PROVEN (this rev)
+
+- D7's "or a validated route during the harmless pivot" (l.363) is not built: a rider who waits in the first
+  corridor and crosses in the pause. Where the intersection cannot be reached in the tell the card goes to D4.
+- D7's point is not always the nearest (MEASURED above: 1 of 365), and the search gives up where a finer one
+  would not (13 of 3,679 in the hard probe).
+- The whole of O123 that waits on B SHOVE (t22), CONTRACT 3's moves, and the picture's parts stand as in rev 6.
+
 ## Rev 6, Dec 3, 2026: the lord's body whole in the way-out check (J's wayOut of main read in)
 
 By the lead's word of Dec 3, 2026, 2:28 AM MT: "Read J's wayOut (on main since t21) into the lords' frame.

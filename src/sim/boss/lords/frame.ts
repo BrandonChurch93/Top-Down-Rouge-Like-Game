@@ -145,6 +145,12 @@ export interface LordCard {
   tend?(c: CardCtx): void;
   /** Where the card itself says a place is no way out though no mark lies on it (B5's notch near the seal). */
   refuge?(c: CardCtx, p: Vec): boolean;
+  /**
+   * Places the card itself names as its way out (D7 "a reachable shared intersection"): the way-out check
+   * tries each of them as it tries the rider's own place, before its grid. A place of the card's is counted
+   * by the same measure as any other; the card only says where to look.
+   */
+  places?(c: CardCtx): Vec[];
   /** The strike ended (its hazards are spent by the frame). */
   after?(c: CardCtx): void;
   /** The recovery ended. */
@@ -570,12 +576,21 @@ const EDGE = 1e-9;
 const HELD_SHARE = 1 / 16;
 
 /**
+ * THE WAY-OUT CHECK (wayOut, below) and the solids it counts (blocks: the solid props and the lord's body).
  * Room to answer (l.30): a place where a clear disk way_out_clear_L across fits, its centre boss_safe_gap_L / 2
  * or more from every mark of the card and way_out_clear_L / 2 or more from the ring's wall and from every
  * solid, that the rider can reach in the tell less boss_reach_margin_s at his plain riding speed.
- * PICK (l.30 gives the measure and no way to search): the rider's own place, then a fixed grid of places
- * round him out to his reach; the two built bosses solve their three shapes exactly (src/sim/boss/index.ts,
- * wayOut), and a lord's cards have too many shapes for one closed form.
+ * PICK (l.30 gives the measure and no way to search): the rider's own place, then the places the card names
+ * (LordCard.places), then a fixed grid of places round him out to his reach; the two built bosses solve their
+ * three shapes exactly (src/sim/boss/index.ts, wayOut), and a lord's cards have too many shapes for one
+ * closed form.
+ * A place that TOUCHES the distance it must keep counts (the arithmetic's own width, EDGE, as the boss agent's
+ * `beyond` and its `placeFree(..., fromSolid - EDGE)` have it). Two cards leave a gap of exactly
+ * boss_safe_gap_L "with no margin" (D7's corridor and its intersection, l.363; D1's seam, l.297): the one
+ * place a clear disk fits there is at exactly the distance from both lines, and without the width the rounding
+ * of the last digit decided whether it counted (MEASURED before this line: D7's intersection, the rider
+ * standing on its middle, counted at 412 of 1,825 places in an open ring; the check found its way out at a
+ * place outside the four lines instead).
  * The solids are the solid props of the state's list (solidsOf; BALANCE-feel.md l.326 "boss way-out checks
  * treat pillars as solid") and the lord's own body, whole (kit/addenda/007-a-ring-and-the-solids.md, rule 1;
  * the lead's ruling of Dec 3, 2026, 12:13 AM MT; read from the boss agent's wayOut as main d3960359 has it,
@@ -593,27 +608,34 @@ const HELD_SHARE = 1 / 16;
  * the lord's is live while a tell is laid, but for the named Hit follow-up, whose card hands the old mark in
  * with its own.
  */
-export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: Vec) => boolean): boolean {
-  const { state, ctx, body } = c;
+export function blocks(c: CardCtx): readonly Solid[] {
+  const { state, body } = c;
+  return body.gone
+    ? solidsOf(state)
+    : [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(body.pos.x, body.pos.y, body.radius) }];
+}
+
+/** Room to answer (l.30) for the marks of a card: see the note above `blocks`. */
+export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: Vec) => boolean, places: Vec[] = []): boolean {
+  const { state, ctx } = c;
   const ring = c.fight.ring!;
   const fromSolid = c.kit.wayOutClearL / 2;
   const fromDamage = c.kit.safeGapL / 2;
   const rider = state.rider.pos;
   const riderR = ctx.data.number('rider_body_radius_L');
-  const solids: readonly Solid[] = body.gone
-    ? solidsOf(state)
-    : [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(body.pos.x, body.pos.y, body.radius) }];
+  const solids = blocks(c);
   const rideS = Math.max(0, tellS - c.kit.reachMarginS);
   const reach = rideS * c.kit.rideLs + fromSolid;
   const stride = c.kit.rideLs / ctx.data.stepHz;
   const counts = (p: Vec): boolean =>
-    dist(p, ring) <= ring.r - fromSolid && shapes.every((s) => !inShape(s, p, fromDamage)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)
+    dist(p, ring) <= ring.r - fromSolid + EDGE && shapes.every((s) => !inShape(s, p, fromDamage - EDGE)) && placeFree(solids, p.x, p.y, 0, fromSolid - EDGE)
     && (refuge === undefined || refuge(p));
   const reached = (p: Vec): boolean =>
     firstHit(solids, rider.x, rider.y, p.x, p.y, riderR - EDGE) === null
     || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, ctx.ticks(rideS), 1)
     || ridesTo(solids, ring, rider, p, riderR, fromSolid, stride, ctx.ticks(rideS), -1);
   if (counts(rider)) return true;
+  for (const p of places) if (dist(p, rider) <= reach && counts(p) && reached(p)) return true;
   for (let i = 1; i <= WAY_OUT_RINGS; i++) {
     for (let j = 0; j < WAY_OUT_SPOKES; j++) {
       const p = along(rider, (TURN * j) / WAY_OUT_SPOKES, (reach * i) / WAY_OUT_RINGS);
@@ -683,7 +705,7 @@ export function answerable(c: CardCtx, card: LordCard): boolean {
   // "Recheck LR29 at the follow-up lock against the full current mark and revised rider position" (l.33): a
   // mark the card before left live counts with the card's own.
   for (const h of heldMarks(c)) shapes.push(h.shape);
-  return wayOut(c, shapes, tellSOf(c, card), card.refuge ? (p) => card.refuge!(c, p) : undefined);
+  return wayOut(c, shapes, tellSOf(c, card), card.refuge ? (p) => card.refuge!(c, p) : undefined, card.places ? card.places(c) : []);
 }
 
 /** A tell starts: the aim locks on the rider and the card lays its marks (l.28, l.33). */
