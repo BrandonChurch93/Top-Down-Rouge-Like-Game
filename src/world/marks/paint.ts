@@ -279,15 +279,19 @@ function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldS
 }
 
 /**
- * Whether this picture is the strike's first frame of a mark: it is live and the picture's moment lies in
- * the first `ACCENT_TICKS` of its live time, by the rules' own tick (seam.ts, R29). False where the item
- * carries no such tick or the sink no moment.
+ * Whether this picture is the strike's first frame of a mark: it is live and the picture's moment lies
+ * within `ACCENT_TICKS` of the tick it went live, by the rules' own tick (seam.ts, R29). False where the
+ * item carries no such tick or the sink no moment. Both ends count: the sink's moment is the state's tick
+ * plus the share between two ticks (src/contracts/world.ts, `now`), which a running game draws from 0 up to
+ * 1 and the capture's still at 1 whole (src/capture/game-interface.ts, `alpha ?? 1`), so the first live
+ * state is drawn at an age of 0 to 1 and the one after it from 1 on; with the far end left out a still of
+ * the first live step would never wear the accent.
  */
 export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
   const liveAt = ticksOf(it).liveAt;
   if (it.form !== 'live' || liveAt === undefined || sink.now === undefined) return false;
   const age = sink.now - liveAt;
-  return age >= 0 && age < ACCENT_TICKS;
+  return age >= 0 && age <= ACCENT_TICKS;
 }
 
 /** The row `hazard`: a danger mark in its tell or its strike. */

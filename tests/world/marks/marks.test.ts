@@ -436,10 +436,11 @@ describe('the seam to come', () => {
     expect(settingWord('flashing')).toBe('on');
     expect(n.accent).toBe(true);
     const live = withTicks({ ...lane, form: 'live', t: 1 }, 500, 540);
-    const steady = recorder(1 / 32, 500 + ACCENT_TICKS);
+    const steady = recorder(1 / 32, 500 + ACCENT_TICKS + 1 / 64);
     hazard(live, steady.sink);
     expect(strikesNow(live, steady.sink)).toBe(false);
-    for (const now of [500, 500 + ACCENT_TICKS / 2, 500 + ACCENT_TICKS - 1 / 64]) {
+    // The first live state, drawn at any share between two ticks: a running game's 0 up to 1, a still's 1 whole.
+    for (const now of [500, 500 + ACCENT_TICKS / 2, 500 + ACCENT_TICKS]) {
       const first = recorder(1 / 32, now);
       hazard(live, first.sink);
       expect(strikesNow(live, first.sink)).toBe(true);
@@ -462,6 +463,8 @@ describe('the seam to come', () => {
     const tell = withTicks({ ...lane, form: 'tell', t: 0.999 }, 500, 540);
     expect(strikesNow(tell, recorder(1 / 32, 500).sink)).toBe(false);
     expect(strikesNow(live, recorder(1 / 32, 539).sink)).toBe(false);
+    // The state after the first live one, as a still draws it: no second accent.
+    expect(strikesNow(live, recorder(1 / 32, 500 + ACCENT_TICKS + 1).sink)).toBe(false);
     expect(strikesNow(item('hazard', { ...lane, form: 'live', t: 1 }), recorder(1 / 32, 500).sink)).toBe(false);
     const noMoment = recorder(1 / 32);
     delete (noMoment.sink as { now?: number }).now;
