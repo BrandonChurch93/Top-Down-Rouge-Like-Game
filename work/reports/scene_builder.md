@@ -3,6 +3,71 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 27, since a29b391b: the Stampede's case, the controls, the ride and the built-page still made ready (written Dec 3, 8:31 AM MT)
+
+Branch `agent/scene-27`. The lead's rulings of 8:14 and 8:16 AM MT; the three things owed before it rides.
+
+ON THE REV (243da71d and this report)
+- `footprint.ts` `CUT_BEHIND = ['lane', 'stampede']`: a live footprint of either kind is kept from the back
+  of what hurts (its hindmost middle along the footprint's way, less its radius) to the far end. The way is
+  the footprint's own; a hurt shape of no length (the herd's disc) is read as it is. A preview
+  (`HazardMark.preview`) is never cut and stands at `t` 0; from the tick its key is cleared the tell's share
+  is counted from `Hazard.tellAt`.
+- `tests/scenes/level/stampede.test.ts` (2 tests) on the boss roles' builder's fixture
+  (`roleFixture(skylord, 'Skylord', true)`, tests/sim/boss/role-helpers.ts, read and not changed): the Cross
+  Swoop's second lane is whole as a preview and through its own tell, its share by `tellAt`, then cut from
+  the herd's back, the far end kept, never growing back, more than half the lane cleared by the dive's end.
+  The Swoop's lane and the cross's first lane: with no mark (today's main) drawn from what hurts, as before;
+  with a mark, by the same rule. WHICH REV OF J2's IT NEEDS: the second lane's half needs nothing new; the
+  first lanes' marked half needs J2 STAMPEDE MARK, agent/boss-2 c6620c8d. MEASURED on the scratch tree below
+  with that rev's skylord.ts laid over it: 2 passed, and with `stampede` out of CUT_BEHIND both tests fail
+  (so the marked branch is the one that ran).
+- `tests/scenes/level/hazard-mark.test.ts`: the kinds of CUT_BEHIND, the whole-lane hurt shape (nothing
+  cut), a preview whole, a disc of no length.
+- CONTROLS, each put back after, each fails its one test and no other of the file: an unmarked `once`
+  capsule no shot (fails tests 1 and 4); kind `none` laid; `mark.from` not read; a box not drawn in;
+  `tellAt` not read; `preview` not read for `t`; `stampede` not cut; a live preview cut. On the stampede
+  test: `stampede` not cut, the radius left out of the cut, `tellAt` not read, an unmarked lane drawn
+  another way: each fails. PLAINLY: "`preview` not read for `t`" does NOT fail the stampede test (the
+  Skylord writes `tellAt` at the first dive's end, which gives 0 by itself); the hand-laid test holds it.
+  I wrote "5 of the 7 new tests have no control" in the first mail: the count was 4 tests (5 things).
+- MEASURED 8:19 AM MT on 243da71d: `npx tsc --noEmit` clean; `npx vitest run tests/scenes/level
+  tests/no-clock.test.ts tests/engine-math.test.ts`: 32 files, 211 passed, 0 failed, 0 skipped.
+
+MADE READY ON A SCRATCH TREE, NOT ON THE REV (main has no lane of J's until T30 lands; the order is to merge
+main only after "T30 LANDED"). The scratch tree: a worktree of origin/trial/t30 1827c42b, for reading and
+running only, never merged, with this rev's files of my folders and the two lent lines laid over it.
+- THE RIDE ON J'S REAL LANES: `tests/scenes/level/lane-ride.test.ts` (2 tests; kept in out/work/ until the
+  merge, since it cannot pass on a tree without the giants). The boss's module on its own tests' fixture
+  (tests/sim/boss/helpers.ts), every other module a stub: it is a walk of the boss, NOT a ride of the whole
+  rules. The Siege-Breaker's first loop (Breaker Charge: a lane that stays, the hurt a leading edge) and the
+  Giant Battering Rammer's first loop (two Giant Rams and the Wall Breaker: `once` lanes, the footprint a
+  box, the hurt the ground the body swept). Every tick: one ground mark and no shot; in the tell the whole
+  lane and the share by `tellAt`; in the strike the lane from the back of what hurts, on the lane's line,
+  never growing back, never beginning ahead of the body's middle. MEASURED: 2 passed; `lane` out of
+  CUT_BEHIND: both fail; a marked `once` capsule a shot: the giant's fails ("['hazard', 'shot']").
+  Seen in it: Giant Ram, 72 ticks of tell and 42 of strike, the lane 2.9 L, all of it cleared by the end.
+- THE BUILT PAGE: `npm run build` exit 0 on the scratch tree; `node out/work/scene/built-lane.mjs wide
+  LA1.3` (probe mode, the game, seed 20261202, the knight kept alive by the test's switch, the ride recorded
+  by the bots' rider `all`, route clear at tick 41165), stepped a step at a time to the Siege-Breaker's
+  first Charge. No page error, no fault of a picture. Two pictures, each as it is and under the stand-ins'
+  view; the copy mailed is the four cut out at 200 percent:
+  out/work/scene/attach/scene27-built-lane-t30-overlay-LA1.3-tell12879-live12944-200.png 99f267d65089.
+  WHAT I SEE. Tick 12879, the tell (39 of 78 ticks): the Ogre at the ring's wall on the left; a crimson
+  lane with square ends and a dark outline runs from behind him up and right across the ring to the knight;
+  the half nearer the Ogre is filled denser, a dark line across the lane where the fill's front stands. A
+  pale round wash of the knight's own lies over the lane's far end. Tick 12944, the strike: the Ogre has
+  run about half the lane; the lane now begins at a square edge that crosses his body about at his back
+  foot and runs to its far end as before; behind him the grass is bare. FAULTS, plainly: the edge of the
+  cut passes through the Ogre's painted body and not behind all of it (the hurt shape's back lies ahead of
+  the sprite's back; my pick 3); the cut end is square here (the marks' painter squares a lane) where my
+  stand-in's is round; a hit spark of the knight's weapon lies on the Ogre in the strike's picture.
+- BOTH are run again on the rev after the merge, and the test committed then.
+
+THE STEP AND THE PICTURE (the lead's 8:30, point 2): asked of Q6 at 8:30 AM MT for the exact case; not
+answered yet. STATED from my code: a number lives `LIFE_S.number` from its event's tick, and the scene
+takes events only in `scene.tick(state, events)`.
+
 ## SCENE 27: a hazard's printed footprint, the live lane cut behind its body, the rider's turnFrom (written Dec 3, 8:10 AM MT)
 
 Branch `agent/scene-27`, on SCENE 26 (it holds 22 to 26; the stopgap `ENTRY_MARK_LOOK` is still in). The
