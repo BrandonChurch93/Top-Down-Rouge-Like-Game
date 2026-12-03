@@ -205,15 +205,25 @@ export const splitter: Hand = {
       return 'free';
     }
     // "Rider at most 0.75 L in front" (l.317): a body that walks faces the rider, so in front is in range.
-    if (tick < k.cds[0]! || dist(e.pos, state.rider.pos) > num(heading, 'range_L')) return 'free';
-    if (inProgress(state, ROLE) >= snapCap(state) || !host.mayStart(e)) return 'free';
+    if (tick < k.cds[0]! || inProgress(state, ROLE) >= snapCap(state) || !host.mayStart(e)) return 'free';
+    const inRange = (): boolean => dist(e.pos, state.rider.pos) <= num(heading, 'range_L');
+    // Keep a way out (l.39): the box where it would be locked, from the tell's end through the strike, read
+    // from where the body stands when it is asked.
+    const laid = (): Laid[] => {
+      const to = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
+      const from = tick + ctx.ticks(num(heading, 'tell_s'));
+      return [{ shape: boxOf(e, heading, { dx: to.x, dy: to.y }), from, to: from + ctx.ticks(num(heading, 'strike_s')) }];
+    };
+    // A land rule's start, before the body's own feet are tested (Host.ruleStart; Fae Glamour, l.593).
+    const took = host.ruleStart?.(e, () => (inRange() ? laid() : null)) ?? 'none';
+    if (took === 'step') {
+      e.vel = { x: 0, y: 0 };
+      return 'busy';
+    }
+    // A rule that waits for a place ('wait'): no snap on this tick, the body walks on.
+    if (took === 'wait' || !inRange()) return 'free';
     // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
     const aim = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
-    // Keep a way out (l.39): the box where it would be locked, from the tell's end through the strike.
-    const laid = (): Laid[] => {
-      const from = tick + ctx.ticks(num(heading, 'tell_s'));
-      return [{ shape: boxOf(e, heading, { dx: aim.x, dy: aim.y }), from, to: from + ctx.ticks(num(heading, 'strike_s')) }];
-    };
     if (!takePlace(host, e, laid)) return 'free';
     lock(e, aim);
     e.vel = { x: 0, y: 0 };

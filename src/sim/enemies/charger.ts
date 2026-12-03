@@ -217,7 +217,11 @@ export const charger: Hand = {
 
     // Between attacks the module walks the body after the rider (l.201).
     if (tick < (k.cds[0] ?? 0) || !inRange() || !host.mayStart(e)) return 'free';
-    const dir = toRider();
+    // The first leg's bearing: at the rider, or a land rule's (Host.aim; Geometric Formation, l.605, "a legal
+    // grid-axis Ram"); null is no Ram on this tick. A return leg is never asked.
+    const plain = toRider();
+    const dir = host.aim ? host.aim(e, heading, plain) : plain;
+    if (dir === null) return 'free';
     const lane = legOf(state, ctx, e, 0);
     // "With a straight passable lane" (l.205).
     if (host.way(e, dir.x * lane.len, dir.y * lane.len) < 1 || !mayCharge(state, e, dir, lane.len)) return 'free';

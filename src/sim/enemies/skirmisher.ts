@@ -128,9 +128,7 @@ export function rayBearings(heading: string, aim: Vec): Vec[] {
  * each ray's shot crosses, from its release to the end of its travel. A Toad's pool is a warning of its own,
  * asked for where its glob stops (poolsFollow).
  */
-function shotLaid(state: State, ctx: Ctx, e: Enemy, heading: string): Laid[] {
-  const k = keysOf(e);
-  const aim = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
+function shotLaid(state: State, ctx: Ctx, e: Enemy, heading: string, aim: Vec): Laid[] {
   const reach = num(heading, 'shotReach_L');
   const from = state.clock.tick + ctx.ticks(num(heading, 'tell_s'));
   const to = from + ctx.ticks(num(heading, 'shotTravel_s'));
@@ -139,10 +137,10 @@ function shotLaid(state: State, ctx: Ctx, e: Enemy, heading: string): Laid[] {
   }));
 }
 
-function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string): void {
-  // The aim is taken once, at the rider's ground centre, and never steered after (l.242, l.245, l.256).
+function startTell(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string, aim: Vec): void {
+  // The aim is taken once, at the rider's ground centre, and never steered after (l.242, l.245, l.256): it
+  // is the one the place was asked with (a land rule's, when one has a say of it: Host.aim).
   const k = keysOf(e);
-  const aim = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
   lock(e, aim);
   enter(state, ctx, e, 'tell', num(heading, 'tell_s'));
   e.vel = { x: 0, y: 0 };
@@ -316,6 +314,31 @@ export const skirmisher: Hand = {
     const d = dist(e.pos, state.rider.pos);
     const from = num(heading, 'rangeFrom_L');
     const to = num(heading, 'range_L');
+    // "Wait for the projectile to leave play before starting its next tell" (l.247, l.258).
+    // PICK (ENEMIES-behaviours.md l.268, "Reserve the original Skirmisher and warning place through the
+    // last live damage if there is a pool", names no rule for the Toad's own next tell): the Toad whose
+    // place its pool holds starts no tell until that pool is over, so one Toad never holds two places.
+    const able = (): boolean => {
+      const inPlay = state.hazards.some((h) => h.ownerId === e.id && ((h.own['hand'] === SHOT && h.phase !== 'spent') || isPool(h)));
+      return !inPlay && host.mayStart(e) && tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) + heldByPools(state) < skirmisherCap(state);
+    };
+    // The aim, taken at the rider's ground centre from where the body stands; a land rule may have a say
+    // of it (Host.aim; Geometric Formation, l.605), and null is no shot on this tick.
+    const aimed = (): Vec | null => {
+      const plain = bearing(e.pos, state.rider.pos, { x: k.fx, y: k.fy });
+      return host.aim ? host.aim(e, heading, plain) : plain;
+    };
+    // A land rule's start, before the body's own feet are tested (Host.ruleStart; Fae Glamour, l.593): the
+    // card's "When" and the shapes it would lay, read where the body stands when the rule asks.
+    const took = host.ruleStart !== undefined && able() ? host.ruleStart(e, () => {
+      const at = dist(e.pos, state.rider.pos);
+      const dir = at < from || at > to ? null : aimed();
+      return dir ? shotLaid(state, ctx, e, heading, dir) : null;
+    }) : 'none';
+    if (took === 'step') {
+      e.vel = { x: 0, y: 0 };
+      return 'busy';
+    }
     // Farther than the band: the module's pursuit at the body's gait brings it in.
     if (d > to) return 'free';
     const away = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
@@ -325,13 +348,10 @@ export const skirmisher: Hand = {
       // Nearer than the band: "retreat at Run directly away" (l.238).
       stepLen = host.stride(e, 'Run');
     } else {
-      // "Wait for the projectile to leave play before starting its next tell" (l.247, l.258).
-      // PICK (ENEMIES-behaviours.md l.268, "Reserve the original Skirmisher and warning place through the
-      // last live damage if there is a pool", names no rule for the Toad's own next tell): the Toad whose
-      // place its pool holds starts no tell until that pool is over, so one Toad never holds two places.
-      const inPlay = state.hazards.some((h) => h.ownerId === e.id && ((h.own['hand'] === SHOT && h.phase !== 'spent') || isPool(h)));
-      if (!inPlay && host.mayStart(e) && tick >= (k.cds[0] ?? 0) && inProgress(state, ROLE) + heldByPools(state) < skirmisherCap(state) && takePlace(host, e, () => shotLaid(state, ctx, e, heading))) {
-        startTell(state, ctx, e, host, heading);
+      // A rule that waits for a place (Host.ruleStart, 'wait'): no shot on this tick, the body moves as ever.
+      const aim = took === 'none' && able() ? aimed() : null;
+      if (aim !== null && takePlace(host, e, () => shotLaid(state, ctx, e, heading, aim))) {
+        startTell(state, ctx, e, host, heading, aim);
         return 'busy';
       }
       // In the band with no place to shoot from: "strafe with assigned side" (l.238), at its Walk.
