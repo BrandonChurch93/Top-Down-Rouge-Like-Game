@@ -382,6 +382,13 @@ describe('Break the Square, Sees (LA8 l.170): the astrolabe', () => {
     stand(g, by(g, N, half(g), -half(g) - half(g)));
     chime(g);
     expect(sq(g).open).toBe(E);
+    // Its south side open: it stays, though the east side comes before it round the compass.
+    const h = formed(hierarch(), N);
+    expect(sq(h).open).toBe(SOUTH);
+    stand(h, by(h, N, half(h), -half(h) - half(h)));
+    chime(h);
+    expect(sq(h).open).toBe(SOUTH);
+    expect(sq(h).turns).toBe(0);
   });
 
   named('hierarch.align_s', 'the plan\'s own number stands by its name: the rings swing for hierarch.align_s', () => {
@@ -491,6 +498,43 @@ describe('Break the Square, Happens (LA8 l.171): the square is broken', () => {
     expect(f.fight.open).toBe(false);
   });
 
+  it('one stride over the open side\'s line beyond its end and on into the square by the corner is in by the other side', () => {
+    const f = formed(hierarch(), W);
+    const s = stride(f) / 5;
+    stand(f, by(f, E, s, -half(f) - s - s));
+    tick(f);
+    rideTo(f, by(f, E, -s - s, -half(f) + s));
+    tick(f);
+    expect(sq(f)).toMatchObject({ within: true, through: false });
+    rideIn(f, n(f, 'hierarch.inside_L') / 2);
+    expect(sq(f).formed).toBe(true);
+    // The same stride mirrored, over the line between its ends, is through it.
+    const g = formed(hierarch(), W);
+    stand(g, by(g, E, s, -half(g) + s + s));
+    tick(g);
+    rideTo(g, by(g, E, -s - s, -half(g) + s + s + s));
+    tick(g);
+    expect(sq(g)).toMatchObject({ within: true, through: true });
+  });
+
+  it('exactly hierarch.inside_L from the Hierarch\'s middle is within it', () => {
+    const f = formed(hierarch(), W);
+    stand(f, by(f, E, stride(f) / 2));
+    tick(f);
+    const edge = by(f, E, n(f, 'hierarch.inside_L') - half(f));
+    while (far(f.state.rider.pos, edge) > stride(f)) {
+      const p = f.state.rider.pos;
+      rideTo(f, { x: p.x - OUT[E]!.x * stride(f), y: p.y - OUT[E]!.y * stride(f) });
+      tick(f);
+      expect(sq(f).formed).toBe(true);
+    }
+    rideTo(f, edge);
+    tick(f);
+    expect(far(edge, f.body.pos)).toBe(n(f, 'hierarch.inside_L'));
+    expect(sq(f).formed).toBe(false);
+    expect(f.fight.open).toBe(true);
+  });
+
   it('a knight the square forms round has not come in through it; out and in again by the open side, he has', () => {
     const f = hierarch();
     stand(f, by(f, E, -half(f) / 2));
@@ -572,6 +616,18 @@ describe('Break the Square, Happens (LA8 l.171): the square is broken', () => {
     tick(f);
     expect(own(f).phase).toBe('beat');
     expect(sq(f).owed).toBe(false);
+    expect(f.fight.open).toBe(true);
+  });
+
+  it('broken in a Rallying Roar\'s tell: the stand comes at once and the roar\'s wind-up is cut', () => {
+    const f = formed(hierarch(), W);
+    stand(f, by(f, E, stride(f), half(f)));
+    until(f, () => own(f).phase === 'tell' && own(f).attack === 'roar', 'a Rallying Roar is told');
+    tick(f);
+    comeIn(f, E);
+    rideIn(f, n(f, 'hierarch.inside_L'));
+    expect(sq(f)).toMatchObject({ formed: false, owed: false });
+    expect(own(f).phase).toBe('beat');
     expect(f.fight.open).toBe(true);
   });
 
@@ -715,6 +771,16 @@ describe('Break the Square, Never (LA8 l.173)', () => {
     if (kind === 'ring') k.shape = { kind, x: c.x, y: c.y, rInner: half(g) / 2, rOuter: half(g) - NEAR };
     chime(g);
     expect(sq(g).open).toBe(SOUTH);
+  });
+
+  it('a live ring whose inner edge lies beyond the whole side holds nothing', () => {
+    const f = formed(hierarch(), W);
+    stand(f, outside(f, N));
+    const c = f.body.pos;
+    // The side's ends are the farthest of it from the middle: the square's half diagonal.
+    liveMark(f, c).shape = { kind: 'ring', x: c.x, y: c.y, rInner: half(f) * Math.SQRT2 + NEAR, rOuter: n(f, 'hierarch.square_L') };
+    chime(f);
+    expect(sq(f).open).toBe(SOUTH);
   });
 
   it('the square, its door and its clock are neutral: until it is broken the fight\'s marks and its open time are the kit\'s own, tick for tick', () => {
