@@ -47,7 +47,7 @@ function line(f: RideFacts): string {
     + `carried ${f.carried.join(' + ')}; circles ${f.standardR} L the standard, ${f.chiefR} L the Warchief; bars [${bars}]; `
     + `hits on the standard ${f.hits.length} {${[...by].map(([w, c]) => `${w} ${c.hits}, ${c.alone} of them with no hit of it on the Warchief that tick`).join('; ')}}; `
     + `the standard a target for ${s(f.targetTicks)} s, the Warchief on its point for ${s(f.onPointTicks)} s of them; hits on the standard while the Warchief stood on its point ${onPoint.length}, `
-    + `${onPoint.filter((h) => !h.withChief).length} of them with no hit of that weapon on the Warchief that tick`;
+    + `${onPoint.filter((h) => !h.withChief).length} of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame ${f.lost} times`;
 }
 
 const UNKEPT = process.env['WARCHIEF_UNKEPT'] === '1';

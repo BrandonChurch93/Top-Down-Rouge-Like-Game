@@ -17,7 +17,7 @@
 // What is read: the events of each step (`enemyHit` on the standard's body and on the Warchief's,
 // `bossKilled`, `revived`) and the state after it. Nothing of the game is written during the fight.
 // No number of the game is typed here.
-import { warlordOwn } from '../../../src/sim/boss/warlord';
+import { WARLORD_KEY, warlordOwn } from '../../../src/sim/boss/warlord';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { DataId, State } from '../../../src/sim/contract/index';
 import { STEER_GRID, buildModules, createSim } from '../../../src/sim/index';
@@ -78,6 +78,8 @@ export interface RideFacts {
   /** The ticks of the fight at which the standard was a target, and of them those at which the Warchief's own target circle covered the pole's foot. */
   targetTicks: number;
   onPointTicks: number;
+  /** The times the standard's body was killed by another module, round the frame's hand for a part (the field's Powder Keg). */
+  lost: number;
 }
 
 /** A rider of the bed who, while the standard is a target, rides at the pole's foot. */
@@ -86,7 +88,8 @@ export class AtTheStandard implements BedRider {
 
   inputs(state: State): InputBody[] {
     const fight = state.boss;
-    const id = fight !== null && fight.stage === 'fight' ? warlordOwn(fight).standard : -1;
+    // Only in a Warlord's fight (the level's earlier fights are other roles').
+    const id = fight !== null && fight.stage === 'fight' && fight.own[WARLORD_KEY] !== undefined ? warlordOwn(fight).standard : -1;
     const pole = id < 0 ? undefined : state.enemies.find((e) => e.id === id && !e.gone && e.targetable);
     if (state.run.overlay !== null || pole === undefined) return this.bed.inputs(state);
     const dx = pole.pos.x - state.rider.pos.x;
@@ -123,7 +126,7 @@ export function rideTheWarchief(form: 'plain' | 'strong', name: string, seed: nu
   const state = sim.state;
   const facts: RideFacts = {
     form, rider: name, seed, level: where.level, fight: who, end: 'no fight', endedAtS: -1, fightFrom: -1, fightTicks: 0, carried: [], standardR: 0, chiefR: 0,
-    bars: [], hits: [], chiefHits: 0, chiefLeft: 1, rises: 0, onPointTicks: 0, targetTicks: 0,
+    bars: [], hits: [], chiefHits: 0, chiefLeft: 1, rises: 0, onPointTicks: 0, targetTicks: 0, lost: 0,
   };
   if (options.from === 'fight' || options.skip === true) state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < who);
   if (options.from === 'fight') state.clock.wave = ticksOf(row.fights[who]!.atS) - 1;
@@ -158,7 +161,10 @@ export function rideTheWarchief(form: 'plain' | 'strong', name: string, seed: nu
     const tick = state.clock.tick;
     const events = sim.step(inputs).events;
     steps += 1;
-    for (const e of events) if (e.type === 'bossKilled' && e.fight === who) died = true;
+    for (const e of events) {
+      if (e.type === 'bossKilled' && e.fight === who) died = true;
+      if (e.type === 'enemyKilled' && before !== null && before.part !== undefined && e.id === before.part.id) facts.lost += 1;
+    }
     const now = fightNow() ?? before;
     if (now === null) continue;
     const { fight, body, part } = now;
