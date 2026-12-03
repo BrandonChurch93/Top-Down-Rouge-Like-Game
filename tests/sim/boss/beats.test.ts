@@ -565,10 +565,16 @@ describe('one sender, each cue named at one place', () => {
   });
 });
 
+/**
+ * The time a test that rides every fight of the data may take: a test's own clock, no number of the game.
+ * Two loops of every fight ran 5.3 s on a loaded machine of two cores, over the runner's stock limit.
+ */
+const WHOLE_CAST_MS = 120_000;
+
 describe('every middle boss of the data, two loops of each fight', () => {
   /** Each fight of a middle boss the levels hold, once a land, card and form. */
-  function fights(): { level: LevelId; fight: number; land: number; who: string }[] {
-    const out: { level: LevelId; fight: number; land: number; who: string }[] = [];
+  function fights(): { level: LevelId; fight: number; land: number; who: string; role: string }[] {
+    const out: { level: LevelId; fight: number; land: number; who: string; role: string }[] = [];
     const seen = new Set<string>();
     for (const land of levels) {
       for (const lv of land.levels) {
@@ -577,14 +583,21 @@ describe('every middle boss of the data, two loops of each fight', () => {
           const key = `${land.number} ${x.card} ${x.strongerForm}`;
           if (seen.has(key)) return;
           seen.add(key);
-          out.push({ level: `LA${land.number}.${lv.level}`, fight, land: land.number, who: `${x.who}${x.strongerForm ? ', stronger' : ''}` });
+          out.push({ level: `LA${land.number}.${lv.level}`, fight, land: land.number, who: `${x.who}${x.strongerForm ? ', stronger' : ''}`, role: x.role ?? '' });
         });
       }
     }
     return out;
   }
 
-  it('every mark of every fight says its beats once each on their ticks, every end is said, and every beat carries the fight\'s body; the data\'s keys met are counted', () => {
+  it('every mark of every fight says its beats once each on their ticks, every end is said, and every beat carries the fight\'s body; the data\'s keys met are counted', async () => {
+    // The words each signature file of the folder exports that are no key of fight.own: the names it may say.
+    const folder = join(__dirname, '../../../src/sim/boss');
+    const namesOf = new Map<string, string[]>();
+    for (const file of readdirSync(folder).filter((n) => /-la[0-9]+\.ts$/.test(n))) {
+      const mod = await import(join(folder, file)) as Record<string, unknown>;
+      namesOf.set(file, Object.keys(mod).filter((k) => !k.endsWith('_KEY') && typeof mod[k] === 'string').map((k) => mod[k] as string));
+    }
     const asked = new Map<string, Set<string>>();
     for (const lines of Object.values(soundTriggers.cues)) {
       for (const l of lines) {
@@ -599,6 +612,8 @@ describe('every middle boss of the data, two loops of each fight', () => {
     const inherited = new Set(attackCards.bosses.flatMap((b) => b.attacks).filter((a) => a.kind === 'inherited').map((a) => a.card!.split(',')[0]!));
     const kitNames = new Set(Object.values(kitCards).map((c) => c.name));
     const signs = new Set<string>();
+    /** A name said that is none of the three: by the bodies that said it. */
+    const parts = new Map<string, Set<string>>();
     let marks = 0;
     let beats = 0;
     for (const where of all) {
@@ -617,8 +632,15 @@ describe('every middle boss of the data, two loops of each fight', () => {
       for (const e of said) {
         set.add(`${e.attack}${SOUND_KEY_JOIN}${e.beat}`);
         if (kitNames.has(e.attack) || inherited.has(e.attack)) continue;
-        expect(e.attack, `a name said by ${where.who} of land ${where.land}`).toBe(bossSignature(body.body).name);
-        signs.add(e.attack);
+        if (e.attack === bossSignature(body.body).name) signs.add(e.attack);
+        else {
+          // A signature may lay a thing of its card under that thing's own name (a rift, a shard): the name is
+          // one its own file exports, the file of the body's role and land (`<role>-la<land>.ts`). A name that
+          // no such file gives is red here.
+          const file = `${where.role.toLowerCase()}-la${where.land}.ts`;
+          expect(namesOf.get(file) ?? [], `a name said by ${where.who} of land ${where.land}, of no kit card, no inherited move and not its signature's: one that ${file} exports`).toContain(e.attack);
+          parts.set(e.attack, (parts.get(e.attack) ?? new Set()).add(`${where.who} of land ${where.land}`));
+        }
       }
       met.set(body.body, set);
     }
@@ -633,9 +655,10 @@ describe('every middle boss of the data, two loops of each fight', () => {
       }
     }
     console.log(`READING beats of the middle bosses: ${all.length} fights (${met.size} bodies), ${marks} marks, ${beats} beats said; of the ${want} attackBeat keys the data's sound triggers ask of these bodies, ${got} were met in two loops with a knight that stands still, ${missed.length} not; signatures said by looking: ${[...signs].join(', ')}\n  NOT MET: ${missed.join('; ')}`);
+    console.log(`READING names said that are no kit card's, no inherited move's and not the body's signature's: ${[...parts].map(([name, who]) => `${name} (${[...who].join('; ')})`).join(', ') || 'none'}`);
     expect(marks).toBeGreaterThan(0);
     expect(got).toBeGreaterThan(0);
-  });
+  }, WHOLE_CAST_MS);
 
   it('a giant\'s added card, the knight kept inside its When between two attacks where the When names a near end: every beat the data asks of the body under the card\'s own name is said', () => {
     const giants = attackCards.bosses.filter((b) => b.giantOf !== undefined);
@@ -683,7 +706,7 @@ describe('every middle boss of the data, two loops of each fight', () => {
     expect(kept).toBeLessThan(cards);
     expect(keys).toBeGreaterThan(cards);
     console.log(`READING giants' added cards: ${cards} giants, ${kept} with the knight kept in the When; ${keys} keys of the data asked under the cards' names, all said`);
-  });
+  }, WHOLE_CAST_MS);
 });
 
 /** The attackBeat keys the data's sound triggers ask of a body, each as attack and beat. */
