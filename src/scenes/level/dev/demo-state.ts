@@ -114,7 +114,7 @@ export function demoScene(aspect: number, capRow: CapRowName = 'computer'): DevS
     e.vel = { x: -Math.cos(ang), y: -Math.sin(ang) };
     e.prev = { x: e.pos.x + Math.cos(ang) * step, y: e.pos.y + Math.sin(ang) * step };
     if (i % 7 === 0) e.carriesGold = true;
-    if (i % 9 === 1) e.slowMult = 0.5;
+    if (i % 9 === 1) e.slowMult = 1 - settingNumber('phial_hard_body_slow');
     if (i % 11 === 2) e.stunUntil = tick * 2;
     if (i % 13 === 3) e.targetable = false;
     if (i % 14 === 4) e.form = 'helper';
