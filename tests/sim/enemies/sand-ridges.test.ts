@@ -2,7 +2,7 @@
 // caps of l.522 to l.533; the shared placement of l.519). Every number is read from the data: the card's
 // measures, the settings, the views.
 import { afterEach, describe, expect, it } from 'vitest';
-import { firstHit, makeFixture, placeFree, sharedStatus, solidGap, solidsOf, stubModules } from '../../../src/sim/contract/index';
+import { HAZARD_EFFECTS, firstHit, makeFixture, placeFree, shapeBox, sharedStatus, solidGap, solidsOf, stubModules } from '../../../src/sim/contract/index';
 import type { Barrier, Enemy, EnemyForm, Hazard, Solid, State, Vec } from '../../../src/sim/contract/index';
 import { hypot } from '../../../src/core/math';
 import { attackCardLaysMark, eliteAttackNumber, enemyCardNumber, enemyCards } from '../../../src/data/index';
@@ -11,6 +11,7 @@ import { bodyDef, bodyId, enemies, hostOf } from '../../../src/sim/enemies/index
 import { ruleCap, ruleInPlay, siteFree } from '../../../src/sim/enemies/landrule';
 import { warningBudget } from '../../../src/sim/enemies/plan';
 import { NEUTRAL_CLASS, marksOf, num } from '../../../src/sim/enemies/reads';
+import { tellWayOut, wayOut, wayOutCounts } from '../../../src/sim/rider/way-out';
 import { RIDGE, RIDGE_CARRIERS, RIDGE_RULE, carriesRidges, clearOfSolids, ridgeAt, ridgeMeasures, ridgeSolid, ridges } from '../../../src/sim/enemies/ridges';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
@@ -214,7 +215,9 @@ describe('Sand Ridges: from its bracket to its end (l.562 to l.565)', () => {
     const h = end(bed, e, at)!;
     const tick = bed.state.clock.tick;
     expect(ridgesOf(bed).length).toBe(1);
-    expect([h.attack, h.class, h.raw, h.effect, h.own['effect'], h.phase, h.once, h.card, h.ownerId, h.owner]).toEqual([RIDGE_RULE, NEUTRAL_CLASS, 0, 'none', 'none', 'tell', false, CARD, e.id, 'enemies']);
+    // The contract's word for a shape that will be a solid (3B, HazardEffect): no second word of the rule's own beside it.
+    expect(HAZARD_EFFECTS).toContain(h.effect);
+    expect([h.attack, h.class, h.raw, h.effect, h.own['effect'], h.phase, h.once, h.card, h.ownerId, h.owner]).toEqual([RIDGE_RULE, NEUTRAL_CLASS, 0, 'solid', undefined, 'tell', false, CARD, e.id, 'enemies']);
     expect([h.tellAt, h.liveAt, h.endAt]).toEqual([tick, tick + bed.ctx.ticks(m.tell), tick + bed.ctx.ticks(m.tell) + bed.ctx.ticks(m.solid)]);
     expect([h.own['rule'], h.own['place'], h.own['stays'], h.mark, h.group]).toEqual([RIDGE_RULE, true, true, undefined, undefined]);
     const shape = { ...capsule(h) };
@@ -242,7 +245,7 @@ describe('Sand Ridges: from its bracket to its end (l.562 to l.565)', () => {
     expect(at.x + m.across * hit.t).toBeCloseTo(nearX(at, e.radius));
     // It hurts nothing while it stands, and is raised once.
     until(bed, () => {
-      if (ridgesOf(bed).includes(h)) expect([h.phase, h.raw, h.effect, barriersOf(bed.state).length]).toEqual(['live', 0, 'none', 1]);
+      if (ridgesOf(bed).includes(h)) expect([h.phase, h.raw, h.effect, barriersOf(bed.state).length]).toEqual(['live', 0, 'solid', 1]);
       return !ridgesOf(bed).includes(h);
     });
     expect(bed.state.clock.tick).toBe(h.endAt);
@@ -397,6 +400,44 @@ describe('Sand Ridges: from its bracket to its end (l.562 to l.565)', () => {
       bed.step(bed.ctx.ticks(m.solid) - 1);
       expect(way.asks.length).toBe(2);
     }
+  });
+
+  it('the route at the tell\'s end by the rider\'s own reader (contract 3B): the ridge in its tell is read as the solid it will be. The plug of a doorway before a danger crumbles; with a way round its tips, or read without the word, it is raised', () => {
+    const seen: Record<string, unknown[]> = {};
+    for (const ground of ['plug', 'open tips', 'no word'] as const) {
+      const bed = makeBed();
+      bed.step();
+      doubled.push(bed.ctx.modules.rider);
+      Object.assign(bed.ctx.modules.rider, { wayOut, tellWayOut });
+      const h = end(bed, idle(bed), spot(bed))!;
+      expect([h.effect, h.phase]).toEqual(['solid', 'tell']);
+      // Asked at its lay with nothing that hurts: he is where he is, and the ridge is begun.
+      expect(wayOutCounts(bed.state)).toEqual({ begun: 1, delayed: 0, cancelled: 0, begunWithNone: 0 });
+      const mid = midOf(h);
+      const c = capsule(h);
+      const long = bed.state.view.w + bed.state.view.w;
+      // The knight before its middle, the ridge's own length from it: on no part of it and leaning on nothing.
+      bed.state.rider.pos = { x: mid.x - m.across, y: mid.y };
+      // In the tell the ground changes. A wall from each of its tips outward on its own line: the ridge will
+      // be the plug of a doorway as wide as itself.
+      if (ground !== 'open tips') {
+        const wall = (id: number, side: number): Solid => ({ id, class: 'wall', shape: { kind: 'capsule', x: mid.x, y: mid.y + side * (m.across / 2 + c.r + long), hx: 0, hy: long, r: c.r } });
+        bed.state.field.solids = [wall(900021, 1), wall(900022, -1)];
+        // The doorway alone is open: a way through the ridge's ground, none past a wall.
+        expect(firstHit(solidsOf(bed.state), mid.x - m.across, mid.y, mid.x + m.across, mid.y)).toBeNull();
+        expect(firstHit(solidsOf(bed.state), mid.x - m.across, mid.y + m.across, mid.x + m.across, mid.y + m.across)).not.toBeNull();
+      }
+      // A danger warned over the whole of his side of that line, to hurt from the tick before the crest's
+      // last and on past it: waiting the crest out is no way.
+      bed.state.hazards.push({ id: 800021, ownerId: 0, owner: 'enemies', attack: 'A hit of the test', class: 'Hit', phase: 'tell', shape: shapeBox(mid.x - long, mid.y, mid.x, mid.y, long), liveAt: h.endAt - 1, endAt: h.endAt + bed.ctx.ticks(m.solid), once: true, raw: 1, own: { stays: true } });
+      // The control: the same hazard without the contract's word, as a reader met it before 3B.
+      if (ground === 'no word') h.effect = 'none';
+      bed.step(h.liveAt - bed.state.clock.tick - 1);
+      expect([h.phase, barriersOf(bed.state).length]).toEqual(['tell', 0]);
+      bed.step();
+      seen[ground] = [barriersOf(bed.state).length, ridgesOf(bed).length, h.phase, wayOutCounts(bed.state).begun, wayOutCounts(bed.state).cancelled];
+    }
+    expect(seen).toEqual({ plug: [0, 0, 'spent', 1, 1], 'open tips': [1, 1, 'live', 2, 0], 'no word': [1, 1, 'live', 2, 0] });
   });
 
   it('a ridge that another hand spent before its time is lowered with it', () => {

@@ -183,8 +183,13 @@ interface WayOutSide {
  * of a follow-up at its lay (index.ts, followUp). The frame's Host.room asks nothing where nothing more is
  * laid, so the asking is made here.
  * The ridge is asked of as it was warned, in its tell, on the tick its solid would begin: a reader of the
- * way out takes a solid to be from a hazard in its tell (the contract's owner's word and the rider's
- * builder's, Dec 3, 2026, 9:53 AM MT), and the module made the ridge live before this call.
+ * way out takes a hazard of effect 'solid' in its tell as a solid from `liveAt` to `endAt`, and one that is
+ * live as nothing, the field's barrier standing for it (contract 3B, README.md, "A hazard that will be a
+ * solid"). The module made the ridge live before this call and no barrier is raised yet, so its phase is
+ * put back for the asking and no longer.
+ * STATED of the reader (src/sim/rider/way-out.ts, wayOut): where nothing hurts and nothing is laid it
+ * answers that he is where he is; a route is a way out of a danger, so a ridge is refused here only where a
+ * danger stands or is warned.
  * True where no rider's module answers (a bed).
  */
 function routeOpen(state: State, ctx: Ctx, h: Hazard): boolean {
@@ -198,7 +203,11 @@ function routeOpen(state: State, ctx: Ctx, h: Hazard): boolean {
   return open;
 }
 
-/** The harmless crumble (l.564, l.565): the ridge is over on this tick, and the rest of a site no crest stood on with it. */
+/**
+ * The harmless crumble (l.564, l.565): the ridge is over on this tick, and the rest of a site no crest stood
+ * on with it. Spent on the tick it would have stood from, so that no later asking reads a solid that never
+ * stood (contract 3B).
+ */
 function crumble(state: State, h: Hazard): void {
   h.phase = 'spent';
   for (const rest of state.hazards) if (rest.own['rest'] === true && rest.own['rule'] === RIDGE_RULE && rest.own['of'] === h.id) rest.phase = 'spent';
@@ -212,14 +221,17 @@ export const ridges: LandRule = {
    * Shove or Dune Scorpion Ram"; l.568, "Only the last completed movement of a pair can raise one": the
    * module tells an end once, after the last): the bracket where the ridge would stand, for its tell. One
    * hazard is the ridge from its tell's first tick to its solid's last. It hurts nothing and slows nothing
-   * (l.564, "No damage or speed status"): Hazard.effect 'none'. The frame's cap and the land's place hold it
-   * "from its tell to the last possible ... block" (l.519).
+   * (l.564, "No damage or speed status") and will be a solid: Hazard.effect 'solid' (contract 3B, types.ts
+   * HazardEffect). Its shape is the very footprint of the barrier, `liveAt` the tick the barrier is raised
+   * on and `endAt` the tick it stands until; the word raises nothing, it is for a reader that plans a path
+   * (the rider's way out reads the ridge in its tell as a solid from `liveAt` to `endAt`, and once it is
+   * live the field's barrier in its place). The hazard is kept to `endAt` for the scene, which draws it
+   * neutral. The frame's cap and the land's place hold it "from its tell to the last possible ... block"
+   * (l.519).
    * PICK (l.561, "Once after a completed ..."; the lead's word of Dec 3, 2026, 10:18 AM MT on Shatter Shards,
    * "A stop is not a cancel"): a rush that a root or a solid stopped short (RuleEnd.blocked) is completed
    * where it stopped; whether a ridge may stand before it is the ground's tests' to say (a Ram on a solid:
    * none). To undo: return on end.blocked.
-   * NOT DONE: Hazard.effect 'solid' (the contract's owner's word of 9:53 AM MT, not on main): until it is
-   * there no reader of the way out takes the ridge in its tell for the solid it will be.
    */
   ended(state: State, ctx: Ctx, host: Host, e: Enemy, end: RuleEnd): void {
     if (!carriesRidges(ctx, e)) return;
@@ -230,8 +242,8 @@ export const ridges: LandRule = {
     const liveAt = tick + ctx.ticks(m.tell);
     layRule(state, ctx, host, e, 'LandRule.SandRidgesCap', [{
       ownerId: e.id, owner: 'enemies', attack: RIDGE_RULE, class: NEUTRAL_CLASS, phase: 'tell',
-      shape: shapeOf(ridge), liveAt, endAt: liveAt + ctx.ticks(m.solid), once: false, raw: 0, effect: 'none', card: RIDGES, tellAt: tick,
-      own: { hand: RIDGE, rule: RIDGE_RULE, stays: true, effect: 'none' },
+      shape: shapeOf(ridge), liveAt, endAt: liveAt + ctx.ticks(m.solid), once: false, raw: 0, effect: 'solid', card: RIDGES, tellAt: tick,
+      own: { hand: RIDGE, rule: RIDGE_RULE, stays: true },
     }]);
   },
 
