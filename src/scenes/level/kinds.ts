@@ -4,6 +4,7 @@ import { catalogue, proseNumber, settingNumber, settingNumbers, settingWord } fr
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
+import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
@@ -32,7 +33,7 @@ export const FLAG = {
   down: 256,
   /** An elite going off at a boss's warning (eliteGoing): no health mark, and the gold cue of his going. */
   leaving: 1024,
-} as const;
+} as const satisfies WorldFlags;
 
 /**
  * One thing to draw. Places and sizes are in L, on the ground of the rules (x to the right, y down the
@@ -68,6 +69,17 @@ export interface DrawItem {
 
 export function blankItem(): DrawItem {
   return { kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0 };
+}
+
+/**
+ * The picture seam (src/contracts/world.ts): an item of the scene is the item a painter of src/world/ reads,
+ * and the scene's kinds are the contract's, one for one. Neither side can move alone: this does not compile
+ * when they differ.
+ */
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : never) : never;
+export const KINDS_ARE_THE_SEAMS: Same<ItemKind, WorldKind> = true;
+export function asWorldItem(it: DrawItem): WorldItem {
+  return it;
 }
 
 // ---------------------------------------------------------------------------------------------------
@@ -149,6 +161,12 @@ function buildBodyLooks(): Map<string, BodyLook> {
 let bodyLooks: Map<string, BodyLook> | null = null;
 /** The looks already found, by the text as the state writes it: one look-up a body a picture. */
 const bodyLookAsWritten = new Map<string, BodyLook>();
+
+/** The id of every body of the bestiary, each once: every look an enemy's row can be asked to draw. */
+export function bodyIds(): string[] {
+  bodyLooks ??= buildBodyLooks();
+  return [...new Set([...bodyLooks.values()].map((l) => l.id))];
+}
 
 /** The look of a body of the data. Throws by name on a body the bestiary does not hold. */
 export function bodyLook(body: string): BodyLook {
@@ -244,6 +262,9 @@ export function gemEdgeColour(fallback: number): number {
   const m = /^#([0-9a-fA-F]{6})$/.exec(settingWord('gem_edge_rgb'));
   return m ? parseInt(m[1]!, 16) : fallback;
 }
+
+/** The looks of gold on the ground. */
+export const COIN_LOOKS = ['coin', 'pouch', 'purse'] as const;
 
 /**
  * The look of loose gold by what it holds: a purse from the setting `purse` up, a pouch from `pouch` up,
