@@ -170,6 +170,24 @@ describe('Buck the Downdraft: Never (l.131)', () => {
     }
   });
 
+  it('nor into a wall of the map (contract 3, S3: state.field.bounds) with less than greatroc.gust_clear_L of clear approach, the ring\'s wall far off: then there is no downdraft', () => {
+    for (const [share, blows] of [[1 - NEAR, false], [1 / 2, false], [1 + NEAR, true]] as const) {
+      const r = roc();
+      const ring = r.f.fight.ring!;
+      r.f.body.pos.x = ring.x;
+      r.f.body.pos.y = ring.y;
+      const tip = at(ring, 0, r.f.body.radius);
+      rideTo(r.f, tip);
+      // The ring's wall is no cause: it is farther from the chest than the clear approach.
+      expect(ring.r - r.f.body.radius).toBeGreaterThan(CLEAR * (1 + NEAR));
+      r.f.state.field.bounds = { x0: null, x1: tip.x + CLEAR * share, y0: null, y1: null };
+      expect(r.beat(r.afterCry()) !== null, `the map's wall at ${share} of the clear approach`).toBe(blows);
+      // The same wall behind it, or beside the line, is no wall it is aimed into.
+      r.f.state.field.bounds = { x0: ring.x - r.f.body.radius - CLEAR * share, x1: null, y0: ring.y - CLEAR * share, y1: ring.y + CLEAR * share };
+      expect(r.beat(r.afterCry()) !== null, `a wall behind it and walls beside its line at ${share} of the clear approach`).toBe(true);
+    }
+  });
+
   it('nor into a pillar (LA4 l.131): a solid on the cone\'s middle line nearer its chest than greatroc.gust_clear_L, and there is no downdraft; one a hair beyond it, or beside the line, and it blows', () => {
     const half = n('rider_body_radius_L');
     // How far the pillar's near edge is from the chest, in shares of the clear approach; how far its middle is off the line; does it blow.
