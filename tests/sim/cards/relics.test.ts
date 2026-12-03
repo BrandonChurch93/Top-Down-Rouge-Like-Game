@@ -295,7 +295,7 @@ relic('relic_reliquary', () => {
   // The weapons a duration changes, by the plan's table (BALANCE-weapons.md l.1218, the column \"Duration (Reliquary)\").
   const table = planTable('BALANCE-weapons', (t) => t.header.includes('Duration (Reliquary)'));
   const eligible = table.rows.filter((r) => r[table.header.indexOf('Duration (Reliquary)')] !== 'no').map((r) => r[0]!);
-  it('the plan gives a duration to three weapons, and to none of those the rules play today', () => {
+  it('the plan gives a duration to weapons of the armoury alone; each is owed its proof below', () => {
     expect(eligible.length).toBeGreaterThan(0);
     // NOT WHOLE (reported in work/reports): no weapon file of today reads build.derived.durationMult, because
     // none of the weapons the plan's table marks stands in the registry. Each is owed its own proof (below)
