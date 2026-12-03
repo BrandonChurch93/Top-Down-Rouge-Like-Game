@@ -30,6 +30,8 @@ const SHAPES = [
   [`\\bfrom ${N} L to ${N} L\\b`, ['from_L', 'to_L']],
   [`\\bfrom ${N} L\\b`, ['from_L']],
   [`\\bto ${N} L\\b`, ['to_L']],
+  [`\\b[Cc]alls up to ${N}\\b`, ['callsUpTo']],
+  [`\\(cap ${N}\\)`, ['cap']],
 ].map(([src, names]) => [new RegExp(src, 'g'), names]);
 
 /** The named measures of a field's text: { named, unclear }. */

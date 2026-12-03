@@ -163,6 +163,8 @@ export interface CountByRoster { setting: SettingName; count: number; whereTheRo
 export type WeaponKindName =${union([...views.weaponKindBudgets.order])};
 export type CardWeightWord =${union([...views.cardWeights.order])};
 /** A card of the enemies' attacks that the view reads under one set of names (pipeline/attacks.where.tsv). */
+/** A role of a boss, as the plan's list of boss_helper_cap names it. */
+export type BossHelperRole =${union([...views.bossHelperCaps.order])};
 export type EnemyAttackCard =${union([...views.enemyAttacks.order])};
 /** The names of the measures: _L in L, _s in seconds, _deg in degrees; cuts is a count. A name of the plan in code marks keeps its spelling. */
 export type EnemyAttackMeasure =${union([...views.enemyAttacks.names])};
@@ -187,6 +189,7 @@ export interface Views {
   bossChestOddsFromLevel: { ofSetting: SettingName; level: number };
   attackSpeeds: { header: string[]; order: AttackSpeedClass[]; classes: Record<AttackSpeedClass, AttackSpeed> };
   armourSetPrices: { setting: SettingName; raw: string; from: number; to: number; by: number; lastCount: number; lastPrice: number; prices: number[]; order: string[]; sets: Record<string, number> };
+  bossHelperCaps: { ofSetting: SettingName; order: BossHelperRole[]; caps: Record<BossHelperRole, number>; strongerFormKeepsCap: boolean; record: string };
   enemyAttacks: { order: EnemyAttackCard[]; names: EnemyAttackMeasure[]; classes: string[]; cards: Record<EnemyAttackCard, EnemyAttack> };
   prose: Record<ProseValueName, ProseValue>;
 }
@@ -252,6 +255,14 @@ export function touchStickRadiusPt(size: TouchStickSizeWord): number {
 }
 /** The level from which boss_chest_odds_from_level<n> holds: the plan's words "From level <n> of a land" beside the setting's name, the same as the cell of its row. */
 export function bossChestOddsFromLevel(): number { return views.bossChestOddsFromLevel.level; }
+/** boss_helper_cap by role: the helpers a boss of each role may have alive at once (a stronger form keeps its role's cap). The giant's cap is not here: it stands on the giant's kit card. */
+export function bossHelperCaps(): Record<BossHelperRole, number> { return { ...views.bossHelperCaps.caps }; }
+/** boss_helper_cap of one role. Throws for a role the plan's list does not name. */
+export function bossHelperCap(role: string): number {
+  const cap = (views.bossHelperCaps.caps as Record<string, number>)[role];
+  if (cap === undefined) throw new Error('the plan names no boss_helper_cap for the role ' + role);
+  return cap;
+}
 /** price_armour_sets: the price of every gold set, in order of size (the ladder's rungs, with the named count of sets on its last). */
 export function armourSetPrices(): number[] { return [...views.armourSetPrices.prices]; }
 /** price_armour_sets: the price of one gold set by its id of the catalogue. Throws for a set that has no price in gold. */
