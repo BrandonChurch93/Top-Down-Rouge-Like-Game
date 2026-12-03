@@ -1,0 +1,73 @@
+start 06:26:52 PM MT, Wed Dec 02 2026; git 2.53.0; free / and /dev/shm: 1317384192  133337088 
+incoming: 1 commit(s), 10 path(s): A 4, D 2, M 4
+to write: 4 file(s), 0 B held in the store, 4 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 4 file(s), 0 B held, 4 not held; skipped working files to remove: 2 (14 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 60000000 B, free on / 1317224448 B
+written 4 file(s) 25 B; skipped 4 (skip-worktree); skipped working files removed 2 (14 B); deleted paths 2
+fast-forwarded c50f2b7 -> 7eaaad4 (origin/main); blobs fetched one by one: 4; index differs from HEAD outside root's folders on 0 path(s)
+NOTE: origin moved. Run mkspec6.py and assign6.py if references/ROUND6-ENTRIES.json changed.
+nothing new to commit (ahead of origin by 0)
+nothing to land: no commit made now and HEAD has no commit that origin/main lacks; no merge, no landcheck, no push
+RESULT a: gitland10 exit 0; 'nothing to land: no commit made now and '; origin head 72e6812 second writer during the ff; merge commits: clone 0 origin 0; landcheck lines 0; HEAD 7eaaad4 second writer 1
+RESULT a, gitland9 for contrast: exit 0; origin head 73bb69e Merge origin main b383816 into the landing d2da49f; merge commits: clone 1 origin 1; merge tree equals origin's before it: yes
+nothing new to commit (ahead of origin by 0)
+nothing to land: no commit made now and HEAD has no commit that origin/main lacks; no merge, no landcheck, no push
+RESULT b: gitland10 exit 0; 'nothing to land: no commit made now and '; working tree same yes; index same yes; HEAD same yes; origin same yes; object files 4 -> 4; merge message file no
+committed 65ad4e1 Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> Land: test
+changes:       1 A 
+landcheck1: base 695636ed8c8d commit 65ad4e1ab57e allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+landcheck1: PASS
+To file:///dev/shm/pab90/c/origin.git
+ ! [remote rejected] HEAD -> main (incorrect old value provided)
+error: failed to push some refs to 'file:///dev/shm/pab90/c/origin.git'
+push refused: fetch, merge if main moved, and measure again
+incoming: 2 commit(s), 10 path(s): A 4, D 2, M 4
+to write: 4 file(s), 0 B held in the store, 4 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 4 file(s), 0 B held, 4 not held; skipped working files to remove: 2 (14 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 60000000 B, free on / 1316405248 B
+written 4 file(s) 25 B; skipped 4 (skip-worktree); skipped working files removed 2 (14 B); deleted paths 2
+fast-forwarded 65ad4e1 -> 4f3910f (the merge); blobs fetched one by one: 4; index differs from HEAD outside root's folders on 0 path(s)
+merged 4f3910f: parents 65ad4e1 (root) and c160745 (origin); merges 1
+landcheck1: base c1607454a18c commit 4f3910f3c71a allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+landcheck1: PASS
+To file:///dev/shm/pab90/c/origin.git
+ ! [remote rejected] HEAD -> main (incorrect old value provided)
+error: failed to push some refs to 'file:///dev/shm/pab90/c/origin.git'
+push refused: fetch, merge if main moved, and measure again
+incoming: 2 commit(s), 2 path(s): A 2
+to write: 1 file(s), 0 B held in the store, 1 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 1 file(s), 0 B held, 1 not held; skipped working files to remove: 0 (0 B)
+to delete: 0 path(s), 0 working file(s) (0 B); floor 60000000 B, free on / 1316265984 B
+written 1 file(s) 7 B; skipped 1 (skip-worktree); skipped working files removed 0 (0 B); deleted paths 0
+fast-forwarded 4f3910f -> f8f50bc (the merge); blobs fetched one by one: 1; index differs from HEAD outside root's folders on 0 path(s)
+merged f8f50bc: parents 4f3910f (root) and 8e474b0 (origin); merges 2
+landcheck1: base 8e474b0dc5e6 commit f8f50bc7b577 allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+landcheck1: PASS
+pushed: f8f50bc; behind 0 ahead 0; free 130101248 B
+https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/f8f50bc
+RESULT c: gitland10 exit 0; merges 2; first commit is HEAD^1^1 yes; parents 4f3910f 8e474b0; landcheck PASS 3; origin = HEAD yes; tree diff to the writer's: > 100644 blob 0b577e689f8730d920d3df0d51bcc87dd7f17c46 references/drafts/round-7/kit/records/mine1.txt;; status lines 0; S marks 5
+NOTE: HEAD is ahead by 1 and behind by 1 (a push was refused): no fast-forward now; the merge comes after the commit
+nothing new to commit (ahead of origin by 1)
+incoming: 2 commit(s), 10 path(s): A 4, D 2, M 4
+to write: 4 file(s), 0 B held in the store, 4 blob(s) not held (size unknown until fetched)
+to skip (skip-worktree, not written): 4 file(s), 0 B held, 4 not held; skipped working files to remove: 2 (14 B)
+to delete: 2 path(s), 2 working file(s) (10 B); floor 60000000 B, free on / 1315745792 B
+written 4 file(s) 25 B; skipped 4 (skip-worktree); skipped working files removed 2 (14 B); deleted paths 2
+fast-forwarded 2cfe329 -> 95cd19c (the merge); blobs fetched one by one: 4; index differs from HEAD outside root's folders on 0 path(s)
+merged 95cd19c: parents 2cfe329 (root) and 582f35c (origin); merges 1
+landcheck1: base 582f35c4e18b commit 95cd19c0f53b allow references/drafts/round-7/kit/records/: 1 path(s); by status: A 1
+landcheck1: by folder (first five parts):
+  A references/drafts/round-7/kit/records 1
+landcheck1: PASS
+pushed: 95cd19c; behind 0 ahead 0; free 129150976 B
+https://github.com/BrandonChurch93/Top-Down-Rouge-Like-Game/commit/95cd19c
+RESULT d: run 1 exit 12 (STOP: the push was refused 5 times; nothing forced), HEAD 2cfe329 ahead of origin by 0 before run 2; run 2 exit 0; 'NOTE: HEAD is ahead by 1 and behind by 1 (a push was refused'; staged in run 2: nothing new to commit (ahead of origin by 1); merges 1; HEAD^1 = root's commit yes; landcheck PASS 1; origin = HEAD yes
+RESULT e: DRYRUN=1 output gitland9 vs gitland10 equal (tool name aside) yes; with ONLY= equal yes; counts 'DRYRUN: counts:       2 ?? ' / ONLY= 'DRYRUN: counts:       1 ?? '; working tree same yes; index same yes; HEAD same yes; origin same yes; blobs 0 -> 0
+RESULT e, ONLY= real on gitland10: exit 0; landed A references/drafts/round-7/kit/records/mine1.txt;; merges clone 0 origin 0
+end 06:27:21 PM MT; free / and /dev/shm: 1315225600  128290816 

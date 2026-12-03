@@ -57,6 +57,7 @@ test('attack cards: every mark stands in the plan\'s own line of the card in the
       const text = line(at.file, at.line), v = c[name];
       // a card said to do no damage: the plan's line says so in its own words
       if (v === true) { assert.ok(/\b(?:zero|no) (?:direct )?(?:damage|harm)\b/i.test(text), `${at.file}:${at.line} says ${name} of ${c.card}`); continue; }
+      if (Array.isArray(v)) { for (const x of v) assert.ok(text.includes(x), `${at.file}:${at.line} holds ${name} ${x} of ${c.card}`); continue; }
       assert.ok(typeof v === 'number' ? new RegExp(`(?<![\\d.])${String(v).replace('.', '\\.')}0*(?!\\d)`).test(text) : text.includes(v), `${at.file}:${at.line} holds ${name} ${v} of ${c.card}`);
     }
   });

@@ -79,7 +79,8 @@ describe('the order of a tick', () => {
     const skipped = STEPS.filter((s) => s.skippedAfterClear).flatMap((s) => s.calls as readonly string[]);
     expect(STEPS.filter((s) => s.skippedAfterClear).map((s) => s.n)).toEqual([10, 11, 12, 13, 14]);
     for (const call of log) expect(skipped, call).not.toContain(call);
-    expect(log).toEqual(['director.spawn', 'rider.move', 'enemies.move', 'boss.move', 'weapons.fire', 'field.beginClear', 'field.collect', 'enemies.cleanUp', 'field.cleanUp']);
+    // Contract 3 (C1): the field's beginClear calls the cards once, right after it sets the phase.
+    expect(log).toEqual(['director.spawn', 'rider.move', 'enemies.move', 'boss.move', 'weapons.fire', 'field.beginClear', 'cards.atClear', 'field.collect', 'enemies.cleanUp', 'field.cleanUp']);
     expect(sim.state.run.phase).toBe('settling');
     const cleared = sim.state.clock.tick;
     const wave = sim.state.clock.wave;

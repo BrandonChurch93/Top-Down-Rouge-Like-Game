@@ -5,7 +5,8 @@
 //   rules      an event of the contract as it stands today (src/sim/contract/events.ts, the 34 of EVENT_TYPES),
 //              or a thing told from those events and the run's start alone;
 //   contract3  an event the 34 do not carry: asked of CONTRACT 3 (work/PHASE-2-MAP.md 3.3, ask 5). The names
-//              here are stand-ins until the contract is cut;
+//              here are those of work/CONTRACT-3-ASKS.md rev 18 (a name with a dot is told from the event before
+//              the dot); they stand in until the contract is cut;
 //   app        a move of the screens (the pause, a press, a screen that stands), which the rules do not report;
 //   scene      a thing only the picture knows (a drawn prop in view).
 //
@@ -83,7 +84,7 @@ export const TRIGGERS = {
   // --- the run's start (RunStart: no event of the rules says a run began) --------------------------
   runBegins: starts(),
   'runBegins.land': starts('land'),
-  // --- asked of CONTRACT 3 (stand-in names) -------------------------------------------------------
+  // --- asked of CONTRACT 3 (the names of rev 18 of the asks) ---------------------------------------
   weaponFired: waits('weapon|beat'),
   statusLaid: waits('status'),
   attackBeat: waits('body|attack|beat'),
@@ -101,15 +102,18 @@ export const TRIGGERS = {
   'pickupCollected.size': waits('size'),
   'eliteArrived.veteran': waits(),
   'bossWarning.dread': waits(),
+  // A boss's, a Runner's or a lord's own moment (V3; the Runner's four, V4, are among them).
   bossBeat: waits('body|moment'),
-  runnerBeat: waits('beat'),
-  runnerEscaped: waits('card'),
-  lordWarning: waits('card'),
-  lordRingLocked: waits('card'),
+  // A fight that ends without a kill: the Runner leaves (B5).
+  bossEscaped: waits('card'),
+  // The warning and the ring of a fight whose role is `lord` (B7: `role` on bossWarning and ringLocked).
+  'bossWarning.lord': waits('card'),
+  'ringLocked.lord': waits('card'),
   lordPhase: waits('card|phase'),
   lordKilled: waits('card'),
-  // The ends of loops asked of CONTRACT 3 (asks 5l to 5q; attackBeat's beats `end` and `lock`, enemyBeat's `up`).
-  bossBeatEnded: waits('body|moment'),
+  // The ends of loops (asks 5l to 5q): V6, attackBeat's beats `end` and `lock`; V7, hazardEnded with its owner;
+  // V8, `last` on weaponFired's beat `end`; V9, ringFell at every end of a ring.
+  'hazardEnded.owner': waits('body|attack'),
   'weaponFired.last': waits('weapon'),
   ringFell: waits(),
   // --- the app's ----------------------------------------------------------------------------------

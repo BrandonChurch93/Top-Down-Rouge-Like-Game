@@ -3563,6 +3563,12 @@
           "how": "the one damage class the first sentence names",
           "line": 177
         },
+        "strikeClasses": {
+          "field": "Strike",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the classes the field writes as \"<Class> once\", in its order; the first is the class of the strike",
+          "line": 177
+        },
         "strike_s": {
           "field": "Strike",
           "file": "game-plan/ENEMIES-elites.md",
@@ -3802,6 +3808,12 @@
           "field": "Strike",
           "file": "game-plan/ENEMIES-elites.md",
           "how": "the one damage class the first sentence names",
+          "line": 286
+        },
+        "strikeClasses": {
+          "field": "Strike",
+          "file": "game-plan/ENEMIES-elites.md",
+          "how": "the classes the field writes as \"<Class> once\", in its order; the first is the class of the strike",
           "line": 286
         },
         "strike_s": {

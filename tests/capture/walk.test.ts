@@ -3,7 +3,7 @@
 import { mkdirSync, mkdtempSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { LAYOUTS, againstPlan, composedCounts, composedScreens, layoutNames, planScreens, readLayoutName, stillName, walkSteps } from '../../tools/lib/walk-list.mjs';
+import { LAYOUTS, NOT_IN_PLAN, againstPlan, composedCounts, composedScreens, layoutNames, planScreens, readLayoutName, stillName, walkSteps } from '../../tools/lib/walk-list.mjs';
 import { pngSize, windowNames, windowsAsked } from '../../tools/lib/game-page.mjs';
 import { contactSheet, textAsked } from '../../tools/walk.mjs';
 import { at } from '../../tools/lib.mjs';
@@ -127,12 +127,51 @@ describe('the folders of this tree', () => {
     expect(against.planned).toBe(plan.length);
     expect(against.composed.length + against.waiting.length).toBe(plan.length);
     expect(against.composed.length + against.unplanned.length).toBe(composed.screens.length);
-    // Every moment a folder holds for a screen of the plan is a moment the plan names for it.
-    for (const screen of composed.screens) {
+    // A moment a folder holds that the plan's list does not name for its screen is said, by screen and moment,
+    // and is walked like any other: exactly those, no more and no fewer.
+    const notNamed = composed.screens.flatMap((screen) => {
       const planned = plan.find((s) => s.id === screen.id);
-      if (!planned) continue;
-      for (const moment of screen.moments) expect(planned.moments, `${screen.id}/${moment.id}`).toContain(moment.id);
+      return planned ? screen.moments.filter((m) => !planned.moments.includes(m.id)).map((m) => `${screen.id}/${m.id}`) : [];
+    }).sort();
+    expect(against.unplannedMoments).toEqual(notNamed);
+  });
+
+  it('holds every moment a folder holds as a row of the walk, listed by the plan or marked as composed and not in its lists; nothing is dropped', () => {
+    const plan = planScreens();
+    const against = againstPlan(composed, plan);
+    const listed = new Set(plan.flatMap((s) => s.moments.map((m: string) => `${s.id}/${m}`)));
+    const rows = new Map<string, string | undefined>();
+    for (const family of names.families) {
+      const walk = walkSteps(composed, family, [...names.textPcts], null, against.unplannedMoments);
+      for (const row of [...walk.steps, ...walk.absent] as { screen: string; moment: string; mark?: string }[]) rows.set(`${row.screen}/${row.moment}`, row.mark);
     }
+    const held = composed.screens.flatMap((s) => s.moments.map((m) => `${s.id}/${m.id}`));
+    expect([...rows.keys()].sort()).toEqual([...held].sort());
+    for (const [row, mark] of rows) {
+      const screen = row.slice(0, row.indexOf('/'));
+      // A folder that is no screen of the plan is said as a folder (`unplanned`); its rows carry no moment's mark.
+      if (against.unplanned.includes(screen)) { expect(mark, row).toBeUndefined(); continue; }
+      expect(mark, row).toBe(listed.has(row) ? undefined : NOT_IN_PLAN);
+    }
+    // With no list of such moments given, no row is marked: the walk of a moment is the same either way.
+    for (const family of names.families) expect(walkSteps(composed, family, [...names.textPcts]).steps.some((r: { mark?: string }) => r.mark !== undefined), family).toBe(false);
+  });
+
+  it('names a moment the plan does not hold for its screen and a folder that is no screen of the plan, and fails neither', () => {
+    const made = { screens: [
+      { id: 'one', moments: [{ id: 'a', families: {} }, { id: 'extra', families: {} }] },
+      { id: 'stray', moments: [{ id: 'x', families: {} }] },
+    ], unread: [] };
+    const plan = [{ id: 'one', half: null, moments: ['a', 'b'], from: 'a list' }, { id: 'two', half: null, moments: ['c'], from: 'a list' }];
+    expect(againstPlan(made, plan)).toEqual({ planned: 2, composed: ['one'], waiting: ['two'], unplanned: ['stray'], unplannedMoments: ['one/extra'] });
+    const [family] = names.families as [string];
+    const pct = names.textPcts[0]!;
+    for (const screen of made.screens) for (const moment of screen.moments) (moment.families as Record<string, number[]>)[family] = [pct];
+    expect(walkSteps(made, family, [pct], null, againstPlan(made, plan).unplannedMoments).steps).toEqual([
+      { screen: 'one', moment: 'a', textPct: pct },
+      { screen: 'one', moment: 'extra', textPct: pct, mark: NOT_IN_PLAN },
+      { screen: 'stray', moment: 'x', textPct: pct },
+    ]);
   });
 });
 
