@@ -366,9 +366,10 @@ describe('the model of a level\'s scene', () => {
     const seen = wall();
     expect(seen.map((it) => [it.x, it.y])).toEqual(marks.map((m) => [m.x, m.y]));
     for (const it of seen) expect(Math.hypot(it.x - ring.x, it.y - ring.y)).toBeCloseTo(ring.r);
-    // The entry mark has a word of its own (R27): no event's mark wears it. STOPGAP (kinds.ts,
-    // ENTRY_MARK_LOOK): until the marks' painter knows that word the mark is laid as a circle's and told here
-    // by its size. Each carries the call's two ticks (R29).
+    // The entry mark has a word of its own (R27): no event's mark wears it, and every entry mark does. Each
+    // carries the call's two ticks (R29).
+    expect(seen.length).toBe(n);
+    for (const it of seen) expect(it.look).toBe(WARNING_ENTRY);
     expect((HAZARD_SHAPES as readonly string[]).includes(WARNING_ENTRY)).toBe(false);
     for (const it of seen) expect([it.liveAt, it.endAt]).toEqual([call.liveAt, call.endAt]);
     expect(copy(model.list(dev.state, 0)).filter((it) => it.kind === 'warning' && it.look !== WARNING_ENTRY).every((it) => (HAZARD_SHAPES as readonly string[]).includes(it.look))).toBe(true);

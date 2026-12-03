@@ -465,13 +465,12 @@ for (const shape of HAZARD_SHAPES) {
 export const WARNING_ENTRY = 'entry';
 
 /**
- * STOPGAP (the lead's order, Dec 3, 2026, 7:50 AM MT): the look the scene lays an entry mark with today, a
- * circle's, as before R27. On main 7fcf9876 the marks' painter is named for every look of `warning` and
- * its `cardOf` (src/world/marks/paint.ts l.53) has no case for `entry`: the picture threw in the Giant Boar
- * Raider's War Cry of the built page. The cure is the marks' painter's (Q6: the case in `cardOf`). When
- * that case is on main this line reads `= WARNING_ENTRY` again, and nothing else changes.
+ * The look the scene lays an entry mark with: the word of its own again. It was a circle's from the lead's
+ * order of Dec 3, 2026, 7:50 AM MT (a stop-gap: the marks' painter had no case for `entry` and the picture
+ * threw in the Giant Boar Raider's War Cry) until the painter's case stood on main (src/world/marks/paint.ts,
+ * ENTRY_LOOK, read on main 2b954df4).
  */
-export const ENTRY_MARK_LOOK: string = 'circle' satisfies HazardShape;
+export const ENTRY_MARK_LOOK: string = WARNING_ENTRY;
 
 /**
  * The look of the mark of a hazard whose effect is solid (the manager's BUILD-30, point 2 (f); the lead's
@@ -501,8 +500,8 @@ export const EFFECT_SOLID = 'solid';
  * with `effect` never hurts: step 10 skips it, and it is no danger mark", src/sim/contract/types.ts, H4 and
  * H5), whatever its raw says (the lead's order of Dec 3, 2026, 10:41 AM MT: "neutral is read from the effect
  * too").
- * PICK (types.ts, H5 says of a `slow` patch that it is no danger mark and names no family for it): every
- * effect reads as neutral, `slow` with them. To undo: name the effects here.
+ * Every effect reads so, `slow` with them: the contract's own word (types.ts, H4 and H5, "it is no danger
+ * mark"; the lead's reading of Dec 3, 2026, 11:02 AM MT: no pick).
  */
 export function isNeutralHazard(h: Hazard): boolean {
   return h.raw === 0 || h.effect !== undefined;
@@ -619,8 +618,16 @@ export function propLook(kind: string): PropLook {
 export const CHEST_SOURCES = ['elite', 'boss', 'war'] as const;
 
 /** What a ring of the scene's own marks. */
-export const RING_LOOKS = ['pickup', 'gem', 'heal', 'level', 'chest', 'revive'] as const;
-export type RingLook = (typeof RING_LOOKS)[number];
+const RING_LOOK_WORDS = ['pickup', 'gem', 'heal', 'level', 'chest', 'revive'] as const;
+export type RingLook = (typeof RING_LOOK_WORDS)[number];
+/**
+ * The list as other parts read it, typed as words. STOPGAP: the effects' painter's test
+ * (tests/world/effects/rings.test.ts l.55) compares each word of this list with `riderHit`, the ring this
+ * scene laid at the knight's hit until addendum 012's rule 7 took it off the floor; strict tsc refuses that
+ * comparison of a list whose type cannot hold the word (TS2367). The narrow type comes back when that test
+ * no longer names it.
+ */
+export const RING_LOOKS: readonly string[] = RING_LOOK_WORDS;
 
 /**
  * The look, on the kind `ring`, of the gold cue of an elite going off at a boss's warning (kit/REQUESTS.md

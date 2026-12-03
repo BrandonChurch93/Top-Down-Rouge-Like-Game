@@ -3,6 +3,52 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 29 rev 4b: main 34a176cf merged (it holds T31's 2b954df4); what goes red where the scene's lists and the painters' part (written Dec 3, 11:10 AM MT)
+
+Branch `agent/scene-29`, for t33. `src/data/MANIFEST.json` not moved by me. The merge commit is 7103cd7e;
+this rev's own commit follows it. Files of mine moved after the merge: `src/scenes/level/kinds.ts`,
+`src/scenes/level/model.ts` (a comment), `tests/scenes/level/model.test.ts`.
+
+FOUND AT THE MERGE, AND SAID FIRST: rev 4 bd06a9a4 was green on its base and is NOT green with main.
+- `npx tsc --noEmit` on the merged tree, before any cure: exit 1, one line, tests/world/effects/rings.test.ts
+  (55,75) TS2367: the effects' painter's test compares each word of the scene's RING_LOOKS with `riderHit`,
+  and rev 4 took that word out of the list's type. CURED ON MY SIDE: RING_LOOKS is typed as a list of words
+  (`readonly string[]`; RingLook keeps its narrow type from a list beside it), marked STOPGAP in kinds.ts.
+  tsc exit 0 after it; tests/world/effects/rings.test.ts green (in the run below).
+- Four tests of two other parts are red on the merged tree and are NOT mine to cure (MEASURED, 11:09 AM MT:
+  `nice -n 10 npx vitest run tests/scenes/level tests/no-clock.test.ts tests/engine-math.test.ts
+  tests/world/effects/rings.test.ts tests/world/marks tests/world/sheets/door.test.ts`: 42 files, 397
+  passed, 4 failed, 0 skipped; the same four and no other in a run with all of tests/world at 11:06 AM MT:
+  72 files, 826 passed, 4 failed, 4 skipped, 1 todo):
+  1. tests/world/marks/marks.test.ts, "the row warning: the scene names its looks, 12 cases": the look
+     `solid` has no case in the marks' painter. This is the test that goes red when the scene's list of
+     warning looks and the painter's cases part (the lead's question of 11:02 AM MT).
+  2. tests/world/marks/marks.test.ts, "the row ring riderHit: the scene names its looks, 0 cases": the
+     painter still registers `ring|riderHit` and the scene names no such look now (addendum 012, rule 7).
+  3. tests/world/marks/marks.test.ts, "a look nobody knows never throws the picture away": its list of
+     looks said once gains `warning solid`.
+  4. tests/world/sheets/door.test.ts, "gives every flag a bit of its own": the scene's FLAG has
+     `reduceMotion` (rev 2, R63; the contract has it, src/contracts/world.ts l.55) and the world's FLAG
+     (src/world/sheets/words.ts on main) has not. This one is rev 2's, not rev 4's: the test's line that
+     holds the two lists to each other came to main after my base (82cea57a, WORLD 5), so it was not red on
+     the tree I measured rev 2 on. STATED, read and not run: origin/agent/world-sheets-7c bf55cb4a and
+     world-sheets-7 2acf3a03 have `reduceMotion` in words.ts.
+  So SCENE 29 can land green only with the marks' painter's cases (`solid`; the `riderHit` row gone; and
+  `coming`, which origin/agent/world-marks 2804c03f has, STATED) and the sheets' flag in the same trial.
+- On the built page of the merged tree the marks' painter does not throw at a look it has no case for (its
+  third test above: a plain circle, the look said once). STATED from that test's name and its red line.
+
+WHAT ELSE THIS REV HOLDS
+- `ENTRY_MARK_LOOK` is `WARNING_ENTRY` again: the stop-gap of 7:50 AM MT is over, since the marks' painter's
+  case for `entry` stands on main (src/world/marks/paint.ts, ENTRY_LOOK, l.367 and l.376, READ). The entry
+  marks of a boss's call go to the painter's neutral cue. model.test.ts now asks the word of every entry
+  mark. NOT MEASURED on a built page yet (the still is owed with point 5's ride of the Giant's War Cry).
+- The neutral rule's comment: `slow` with the others is the contract's own word, no pick (the lead's
+  reading, 11:02 AM MT). PICKS in my folders: 72 (73 less this one; MEASURED below).
+
+MEASURED on this rev's tree (11:09 AM MT): tsc exit 0; the run above; `node pipeline/parts.mjs --check`
+PASS; `nice -n 10 npm run build` exit 0, 0 outside addresses.
+
 ## SCENE 29 rev 4: the gold cue of an elite coming on (R67); no floor ring at the knight's hit; his flash by the plan's name; a weapon's shape by its edge alone; a hazard with an effect is neutral, a solid's its own look (written Dec 3, 10:55 AM MT)
 
 Branch `agent/scene-29`, for t33, on rev 3's e4e3f7fd. `src/data/MANIFEST.json` not moved. Nothing of

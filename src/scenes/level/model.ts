@@ -1326,7 +1326,7 @@ export class SceneModel {
       const y = m['y'];
       if (typeof x !== 'number' || typeof y !== 'number') continue;
       const it = this.item('warning', k, x, y, this.riderR);
-      it.look = ENTRY_MARK_LOOK; // STOPGAP: kinds.ts, ENTRY_MARK_LOOK (WARNING_ENTRY again once Q6's case is on main)
+      it.look = ENTRY_MARK_LOOK;
       it.form = call.phase;
       it.t = t;
       it.liveAt = call.liveAt;
