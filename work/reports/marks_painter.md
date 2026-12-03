@@ -3,6 +3,46 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114).
 
+## MARKS 4 (Dec 3, 2026, 5:10 to 5:35 AM MT): the proof out of src/, main 4d7e88cd merged, the screen's list
+
+- THE PROOF FOLDER IS `assets-src/marks/proof/` (the lead's ruling of Dec 3, 2026, 5:10 AM MT: a proof does
+  not live under src/; Q1's mail of 5:08 AM MT: tests/doorways/rights.test.ts was red on main 4d7e88cd by
+  my pictures under `src/world/marks/proof/`, "a picture that ships with no pack.json that names it").
+  MARKS PROOFS 05460e32 (branch `agent/world-marks-proofs`, parent 9417f6d8, the last commit of mine that
+  WORLD 3 e5031175 holds: MEASURED an ancestor): the move of the 21 files then there and this report's
+  path, nothing else. MEASURED in a scratch never pushed (05460e32 + e5031175 + main 4d7e88cd, the last
+  for the test itself, which e5031175 does not hold): `npx vitest run tests/doorways/rights.test.ts
+  tests/world/marks` 2 files, 103 passed, 0 failed.
+- Merged into this branch (6964575a): all 24 proof files of the tip (23 PNG, 1 mp4; each blob the same
+  as before the move, checked by its hash) stand under `assets-src/marks/proof/`; none under src/.
+- Main 4d7e88cd (T26) merged (71c528b8). The data set is another (DV16): my ride
+  `la1-1-none-seed-0-on-1f6cef3.json` is refused on it, so every still of the proof is of main 1f6cef35
+  and is made again when the riders' ride on the new data is committed (STATED by the lead, 4:49 AM MT).
+- THE CONTRAST SCREEN'S LIST (R37; the tools agent's mail of 4:45 AM MT): `src/world/marks/dev/screens.json`,
+  `{ "screens": [ { "land", "marked", "bare", "made" } ] }`, two rows: LA1 (the Breaker Charge's lane at
+  half its tell, step 38916, the wide window, the interface off) and LA8 (the painter's own parts of the
+  same lane on the clean floor picture of land 8). The four stills lie under `tests/world/marks/screens/`
+  (PICK: a file a check reads on a fresh clone is a test's file, and out/ is git-ignored; not under src/,
+  where a picture must be named by a pack). `tests/world/marks/screens.test.ts` holds the list to files
+  of the repo, a land once, the two of a pair of one size, none under src/ or public/.
+  MEASURED by the tools agent's `tools/mark-floor.mjs --check` of origin/agent/gate 29a78c95 (its two
+  files laid into tools/ for the run and taken out again; not on main yet):
+  `PASS LA1: outer edge #240812; dark edge 5658 px, pale edge 2829 px; 10th percentile 4.25:1 in colour,
+  4.24:1 in grey (at least 3); 99.9% of the dark edge has its pale edge within 12 px (at least 95%)`;
+  `PASS LA8: dark edge 8632 px, pale edge 2913 px; 6.27:1 in colour, 6.25:1 in grey; 100.0% within 12 px`;
+  `PASS 2 pairs, 2 measured, 2 passed; of the plan's lands not in the list: LA2; 0 faults`.
+  The same figures as my `dev/screen.py` (4.25/4.24, 6.27/6.25). LA2 has no painted floor in the game.
+- `npm run marks` on this tree (it reads where each picture comes from, not a mark against its floor:
+  that is `mark-floor`): `PASS 35 pictures read of this tree (28 named by a row of ASSETS.md, 7 with no
+  row); 35 with a block, 0 with none, 0 not read; 3 files under public/assets/, 3 traced; 0 faults`.
+- The scene's mail of 4:53 AM MT (agent/scene-18 aef850f9, not on main): the kind `health` (R38) is laid
+  by the scene for ANY look and form; R39 is measured by the scene in a sink off my painter, `healthTopL`
+  is not imported; R27's entry mark is the kind `warning`, look `entry`; R29 gives `liveAt` and `endAt`;
+  R28 lists the marks latest strike first; R30 gives `sink.highlightAttacks` and `sink.markPalette`.
+  NOT DONE until SCENE 18 is on main: the `health` painter's registration, the entry mark by its look,
+  the release flash and the lane cleared behind by `liveAt`/`endAt`, the two settings. My `health`
+  painter lays nothing turned (rot 0: track, fill, rim).
+
 ## After MARKS 3 (Dec 3, 2026, 4:34 to 4:42 AM MT; on the branch, mailed with the next rev)
 
 - The lead's mail of 4:31 AM MT: QUESTION 1 (the health row) and QUESTION 2 (a digit 0.69 em tall) stand
