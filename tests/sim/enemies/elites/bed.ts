@@ -319,9 +319,6 @@ export function cued(trigger: 'attackBeat' | 'enemyBeat', parts: string[]): bool
   });
 }
 
-/** The cards the sound's data holds no cue for under their own name (see `prove`). */
-const OWED_CUES: readonly string[] = ['Obsidian Lance-Charge'];
-
 /** A tick no cooldown of a test reaches. */
 export const NEVER = Number.MAX_SAFE_INTEGER;
 
@@ -472,12 +469,9 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
   const recoveries = (card.chain ? beatsOf(bed) : beats).filter((b) => b.beat === 'recovery');
   expect(recoveries.map((b) => b.hazard)).toEqual([-1]);
   if (card.acts.length === 1 && !card.chain) expect(seen.end - recoveries[0]!.tick).toBe(card.from === 'start' ? card.recovery - card.acts[0]!.strike : card.recovery);
-  // OWED by the sound's data, not by the hand (found Dec 3, 2026, 5:33 AM MT; the data's owner measured it and
-  // passed it to the sound's owner at 5:52 AM MT): the cues L032 and L033 are keyed `Lance-Charge` where the
-  // card's name is `Obsidian Lance-Charge` (ENEMIES-elites.md l.238), so no cue answers this card's beats yet.
-  // The list says so and is asked to be true: the day the key is mended this goes red and the name comes off.
-  const owed = OWED_CUES.includes(card.name);
-  for (const beat of ['tell', 'strike']) expect(cued('attackBeat', [bed.e.body, card.name, beat]), `a cue for ${card.name}, ${beat}`).toBe(!owed);
+  // The sound answers the card under its own name: a cue of the data for its tell and one for its strike, keyed by
+  // the body, the card's name and the beat (the keys of L032 and L033 were `Lance-Charge` until the data's DV22).
+  for (const beat of ['tell', 'strike']) expect(cued('attackBeat', [bed.e.body, card.name, beat]), `a cue for ${card.name}, ${beat}`).toBe(true);
 
   // It ends: the body is the module's again and the card waits its cooldown from the recovery's end (a card
   // whose effect stays: from that effect's end, which its own test measures).
