@@ -2,16 +2,16 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
-## DV18, written Dec 3, 2026, 4:58 AM MT
+## DV18, written Dec 3, 2026, 5:11 AM MT
 
-Branch agent/data-views, on a tree that holds main 4d7e88cd (T26, the lead's mail of 4:49 AM MT; merged, never rebased). src/data/MANIFEST.json MOVED: data set sha256 `d9375066852a09901e29a5a76be535344d62fc69ece7ee0f8acdbb29d55f522c` (DV17: 63ca7460...). One move, pushed no sooner than 5:28:04 AM MT (DV17 was pushed 4:28:04 AM MT).
+Branch agent/data-views, on a tree that holds main 4d7e88cd (T26, the lead's mail of 4:49 AM MT; merged, never rebased). src/data/MANIFEST.json MOVED: data set sha256 `2efde0307a834c331f76cdd08f3154423e33a450ee03b35994bca300995bb656` (DV17: 63ca7460...). One move, pushed no sooner than 5:28:04 AM MT (DV17 was pushed 4:28:04 AM MT).
 
-### MEASURED (this clone, node v20, one chain on the tree of 69936cef, exit 0; the rev's last commit adds this report and nothing else)
+### MEASURED (this clone, node v20, one chain on the tree of e5f3e19a, exit 0; the rev's last commit adds this report and nothing else)
 
-- `npm run data`: exit 0. settings read: 1224 (765 from setting tables, 349 from sentences, 110 from the plan's words by a row of pipeline/settings.prose.tsv; DV17: 1191 and 77); "settings that differ from the plan plus the overrides: 0 (none)" (2 rows of pipeline/OVERRIDES.tsv, as in DV17). Settings not parsed: 24. Views: 36 (34 in DV17); values of the prose: 144 (128).
+- `npm run data`: exit 0. settings read: 1226 (765 from setting tables, 349 from sentences, 112 from the plan's words by a row of pipeline/settings.prose.tsv; DV17: 1191 and 77); "settings that differ from the plan plus the overrides: 0 (none)" (2 rows of pipeline/OVERRIDES.tsv, as in DV17). Settings not parsed: 24. Views: 36 (34 in DV17); values of the prose: 144 (128).
 - `npm run data:check`: --check: src/data/ equals a fresh build, 99 files.
 - Pipeline tests (`node --test pipeline/tests/`): 128 pass, 0 fail (DV17: 120).
-- `npm test`: 353 files, 353 passed, 0 failed, 4,665 tests passed, 0 failed, 92 skipped, 11 todo (the trial t26 on main alone, STATED by the lead: 346 files, 4,641 passed, 91 skipped, 11 todo). `npx tsc --noEmit`: exit 0. `npm run build`: dist/ holds 703 files. `npm run hostcheck`: PASS.
+- `npm test`: 353 files, 353 passed, 0 failed, 4,666 tests passed, 0 failed, 92 skipped, 11 todo (the trial t26 on main alone, STATED by the lead: 346 files, 4,641 passed, 91 skipped, 11 todo). An earlier chain of this rev without the two class words (tree of 69936cef, data set d9375066...) was green too: 353 files, 4,665 passed. `npx tsc --noEmit`: exit 0. `npm run build`: dist/ holds 703 files. `npm run hostcheck`: PASS.
 - Additive against DV17 (d30a6ea3), by a script over the made JSON (/tmp, not committed): in `settings.json`, `views.json` and their provenance no entry of DV17 is gone or changed; the only entries that differ are 20 counts of `MANIFEST.json`. `git diff d30a6ea3 -- src/data/*.ts` removes one line, the type of `views.eliteTrims`, which stands again with one key more (`strikeClasses`); no export is renamed or removed. `src/data/text.json` is unchanged, so the seven strings of `src/app/doorways/app-wordings.json` did not move (no `touch-wordings` run was needed).
 - NOT MEASURED: a fresh clone on another machine (the lead's trial does that).
 
@@ -34,20 +34,20 @@ Branch agent/data-views, on a tree that holds main 4d7e88cd (T26, the lead's mai
    - LA5-frostpeak-pass.md l.28: `ettin.blind_arc_deg` 120, `ettin.blind_from_L` 1.5, `ettin.blind_to_L` 3.5, `ettin.chunk.ring_L` 1.2, `ettin.chunk.tell_s` 1.0, `ettin.chunk.bearing_first_deg` 90, `ettin.chunk.bearing_second_deg` 180, `ettin.chunk.bearing_third_deg` 270;
    - LA7-gloaming-glade.md: `boggart.stone_across_L` 1.5 (l.53), `boggart.stone_min_from_L` 1.2 (l.56);
    - LA8-dawnreach-terrace.md l.56: `titan.drum_long_L` 1.0, `titan.drum_across_L` 0.7, `titan.drum_line_within_L` 1.
-   NOT DONE: the class words of the spray ("Hit each") and of the chunks' rings ("Hit"): they are words, not numbers, and no view of a signature's class exists yet.
+   The two class words J named are settings too, of kind `word`, read by `settingWord(name)`: `scorpion.spray_class` "Hit" (LA4 l.42, "fire together for 0.25 s (Hit each") and `ettin.chunk.class` "Hit" (LA5 l.28, "Landing rings of radius 1.2 L (1.0 s tell, Hit)"). A row of `pipeline/settings.prose.tsv` reads them at a new place mark `<k>`: one word with a capital, taken only when the word in small letters is a setting of the plan (the four damage classes are); a word the plan does not set stops the build ("is no named value of the plan"). The record keeps the setting named in `namedValue`; `pipeline/lib/verify.mjs`, `pipeline/tests/owntables.test.mjs` and `tests/data/tables.test.ts` hold the same reading. No entry of settings.json before this rev is of this making, and none changed.
 6. The clock of lingering ground (J; J2's ask of 1:22 AM MT): `lingering_ground_every_s` 1 (game-plan/ENEMIES-bosses.md l.158, "is one Graze at most once a second, on one shared clock"). The plan writes no figure. PICK, said in `pipeline/lib/prosesettings.mjs` and in the row: the word "a" before a unit reads as one of it, only in a row that sets `<w>` in that place; the checker (`pipeline/lib/verify.mjs`) and the test hold the same reading on their own lists. The setting's raw text is "a".
 7. The Runner of each land (J2, 1:22 AM MT; the mapper's O137): `views.runnerLands` (`pipeline/lib/runnerlands.mjs`), `runnerLand(land)` = `{ boss, runner, unreachable_max_s, spill: { pouches, coins }, events }`. The role's word and the three names are read from the code marks `<runner>.<name>` of game-plan/ENEMIES-bosses.md (l.542, l.545); none is typed. MEASURED: LA1 fox (spill 1 pouch, 5 coins; events cart_thump 5, headoff 5); LA2 hart (0, 15); LA3 smuggler (2, 0); LA4 goldthief (1, 5; unreachable 1.5 s; collapse 5, sledge_thump 5); LA5 sled (1, 5; fishtail 5); LA6 tithe_rider (1, 5; trail_puddle 1, whip 5); LA7 horsethief (1, 5; coffer_thump 5); LA8 chariot (1, 5; lid_slam 5); unreachable 0 on the seven others. The shape is a PICK where J2 asked for `spillPouches`, `spillCoins`, `cartCoins`, `headoffCoins`, `unreachableMaxS`: the plan's own dotted names are kept (the manager's third rule), and the events differ by land.
 8. The classes a veteran trim writes (the elites' owner, 4:37 AM MT): `views.eliteTrims.strikeClasses`, `eliteTrimClasses(elite)`: the damage classes the Changes of the card that bears the trim write as "<Class> once", in the plan's order. Dread Champion: ["Hit"] (Ashen Finality, game-plan/ENEMIES-elites.md l.390). 14 of the 16 elites have one class, two have none (Armillary Countess, Coven Mire-Witch). PICK of the place: a key of its own beside the trims, not `strikeClasses` of the attack card (the card's strike stays Heavy; the trim's hit stands only from the level of the trim). The entries of `elites` and `cards` stand as they were.
 
 ### PICKS new in this rev
 
-- 33 rows of `pipeline/settings.prose.tsv` whose last column opens "PICK: " (106 of its 110 rows now; DV17: 73 of 77. The count of 24 in my DV17 mail was not the file's count: MEASURED now by `awk` over the file at d30a6ea3, 73).
+- 35 rows of `pipeline/settings.prose.tsv` whose last column opens "PICK: " (108 of its 112 rows now; DV17: 73 of 77. The count of 24 in my DV17 mail was not the file's count: MEASURED now by `awk` over the file at d30a6ea3, 73).
 - 16 names of `pipeline/views.where.tsv` (item 4): the file has no column that says PICK; the names are said here and in `pipeline/README.md`.
 - 2 comments in `pipeline/lib/bestiaryclasses.mjs` (item 1); 1 in `pipeline/lib/prosesettings.mjs` (the word "a", item 6); the shape of `runnerLands` (item 7) and the place of the trims' classes (item 8), said here.
 
 ### NOT DONE (asked, not in this rev)
 
-- The class words of a signature (item 5). The elites' other Level 6 trims' numbers (the owner mails the rows). The 33 CONTRACT-3 re-keys and the 16 lord gates of the sound (not before the SOUND 6 mail). `warchief.standard_radius_*` (no plan line; the lead's ruling).
+- The numbers of the elites' other Level 6 trims and their two caps (the owner's rows came at 4:58 AM MT, after this rev's work: DV19). The sound's 34 cues of SOUND 6 (agent/sound cdd9dcfc, mailed 5:00 AM MT: DV19). `warchief.standard_radius_*` (no plan line; the lead's ruling).
 - G2's items (parsed locks, mount land, value kind, charge setting); the lesson-showing rules (SCREENS-run.md l.883 to l.907); the other 8 word-valued rows of the appendix (BALANCE.md l.1249 to l.1283); a view of the land cards' Overrides.
 - The length of R2's lines: the plan's Tell gives none (ENEMIES-bosses.md l.568); the kit card names `within_L` 6 on its When and `wide_L` 0.25 on its Tell already (MEASURED: a row of mine for either is refused, "names ... itself already").
 - What stands only in research/round6/tools/mark_paint.py (item 4).
