@@ -1,0 +1,953 @@
+{
+ "screen": "Storage and tab notices, cannot_save_banner",
+ "screen_id": "save_notices",
+ "shape": "sideways_phone",
+ "ref": "references/drafts/round-6/clean/Rouge lite Game - Round 6 UI69-3_m6_c take 2 - Clean - 794x1741.webp",
+ "proposals": [
+  "The moment is the parent view built whole with the banner of rule BN on it, and nothing drawn over it. Why: the banner moves the view down by its height, so only the parent can lay it truly."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: the kept menu landscape, 2556 x 1179 px",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "Settings panel",
+   "box": [
+    59.0,
+    29.0,
+    734.0,
+    340.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Back",
+     "box": [
+      19.0,
+      23.5,
+      48.0,
+      48.0
+     ],
+     "role": "iconbox",
+     "part": "button.iconbox",
+     "icon": "icon.back",
+     "icon_h": 24.0
+    },
+    {
+     "name": "Settings panel head crest",
+     "box": [
+      287.0,
+      -17.0,
+      159.5,
+      42.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Settings panel head crest sprig left",
+       "box": [
+        0.0,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest sprig right",
+       "box": [
+        93.5,
+        23.5,
+        66.0,
+        18.5
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest seal",
+       "box": [
+        59.0,
+        0.0,
+        42.0,
+        42.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Settings panel head crest seal star",
+         "box": [
+          11.0,
+          10.5,
+          20.0,
+          21.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ],
+     "note": "bleed: the head's crest laps the panel's top edge (13a point 18) and goes with its block, the panel (P2C-170 (b) (2)); it lies inside the design box, and Settings is one block with no pin"
+    },
+    {
+     "name": "Settings panel head word",
+     "box": [
+      287.5,
+      31.5,
+      159.0,
+      32.0
+     ],
+     "style": "title",
+     "size": 32.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.settings.title"
+    }
+   ]
+  },
+  {
+   "name": "banner cannot_save",
+   "box": [
+    78.0,
+    108.5,
+    696.0,
+    56.0
+   ],
+   "role": "read",
+   "part": "banner.save",
+   "children": [
+    {
+     "name": "banner cannot_save words 1",
+     "box": [
+      10.0,
+      11.0,
+      422.0,
+      34.0
+     ],
+     "style": "label",
+     "size": 20,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "icon": "icon.warning",
+     "icon_h": 26.5,
+     "gap": 4.0,
+     "text_key": "menu.save.cannot_save"
+    },
+    {
+     "name": "Retry save",
+     "box": [
+      442.0,
+      8.0,
+      111.0,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.retry"
+    },
+    {
+     "name": "Export code",
+     "box": [
+      561.0,
+      8.0,
+      125.0,
+      40.0
+     ],
+     "role": "small",
+     "part": "button.small",
+     "state": "iron",
+     "style": "button_on_iron",
+     "size": 18.0,
+     "scales": false,
+     "text_key": "menu.save.export_btn"
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    78.0,
+    172.5,
+    696.0,
+    52.0
+   ],
+   "children": [
+    {
+     "name": "tab Sound",
+     "box": [
+      0.0,
+      0.0,
+      91.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_sound",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (c): one row of 6, each tab as wide as its word asks (the same room beside each label); every label 15 pt on one line; 22.3 pt or more beside every label; rows allowed: 1 (the writer named none)"
+    },
+    {
+     "name": "tab Display",
+     "box": [
+      99.0,
+      0.0,
+      100.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_display"
+    },
+    {
+     "name": "tab Danger Marks",
+     "box": [
+      207.5,
+      0.0,
+      149.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_danger"
+    },
+    {
+     "name": "tab Controls",
+     "box": [
+      365.0,
+      0.0,
+      108.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_controls"
+    },
+    {
+     "name": "tab Gameplay",
+     "box": [
+      481.5,
+      0.0,
+      118.5,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_gameplay"
+    },
+    {
+     "name": "tab Save",
+     "box": [
+      608.0,
+      0.0,
+      88.0,
+      52.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 18.0,
+     "size": 15,
+     "scales": false,
+     "text_key": "menu.settings.group_save"
+    }
+   ]
+  },
+  {
+   "name": "display well",
+   "box": [
+    78.0,
+    232.5,
+    696.0,
+    117.5
+   ],
+   "fill": "rgba(12,9,6,.55)",
+   "stroke": "rgba(181,138,46,.45)",
+   "stroke_w": 1,
+   "radius": 4.0
+  },
+  {
+   "name": "display rows",
+   "clip": "y",
+   "box": [
+    82.0,
+    236.5,
+    688.0,
+    109.5
+   ],
+   "content_h": 685.0,
+   "children": [
+    {
+     "name": "row Health bar under mount",
+     "box": [
+      0.0,
+      4.0,
+      676.0,
+      52.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Health bar under mount label",
+       "box": [
+        10.0,
+        9.0,
+        519.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.show_mount_health_bar.label"
+      },
+      {
+       "name": "Health bar under mount line",
+       "box": [
+        10.0,
+        55.0,
+        656.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Health bar under mount word",
+       "box": [
+        539.0,
+        -4.0,
+        44.0,
+        60.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Health bar under mount toggle",
+       "box": [
+        591.0,
+        10.0,
+        75.0,
+        32.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "row Blood",
+     "box": [
+      0.0,
+      64.0,
+      676.0,
+      52.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Blood label",
+       "box": [
+        10.0,
+        9.0,
+        519.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.blood_effects.label"
+      },
+      {
+       "name": "Blood line",
+       "box": [
+        10.0,
+        55.0,
+        656.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Blood word",
+       "box": [
+        539.0,
+        -4.0,
+        44.0,
+        60.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Blood toggle",
+       "box": [
+        591.0,
+        10.0,
+        75.0,
+        32.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "row Effect brightness",
+     "box": [
+      0.0,
+      124.0,
+      676.0,
+      48.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Effect brightness label",
+       "box": [
+        10.0,
+        7.0,
+        333.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.vfx_brightness_pct.label"
+      },
+      {
+       "name": "Effect brightness line",
+       "box": [
+        10.0,
+        51.0,
+        656.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Effect brightness slider",
+       "box": [
+        353.0,
+        0.0,
+        240.0,
+        48.0
+       ],
+       "role": "slider",
+       "value": 1.0
+      },
+      {
+       "name": "Effect brightness value",
+       "box": [
+        603.0,
+        -4.0,
+        63.0,
+        56.0
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.text_100"
+      }
+     ]
+    },
+    {
+     "name": "row Screen shake",
+     "box": [
+      0.0,
+      180.0,
+      676.0,
+      48.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Screen shake label",
+       "box": [
+        10.0,
+        7.0,
+        333.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.screen_shake_pct.label"
+      },
+      {
+       "name": "Screen shake line",
+       "box": [
+        10.0,
+        51.0,
+        656.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Screen shake slider",
+       "box": [
+        353.0,
+        0.0,
+        240.0,
+        48.0
+       ],
+       "role": "slider",
+       "value": 1.0
+      },
+      {
+       "name": "Screen shake value",
+       "box": [
+        603.0,
+        -4.0,
+        63.0,
+        56.0
+       ],
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.text_100"
+      }
+     ]
+    },
+    {
+     "name": "row Flashing",
+     "box": [
+      0.0,
+      236.0,
+      676.0,
+      48.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Flashing label",
+       "box": [
+        10.0,
+        7.0,
+        426.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.flashing.label"
+      },
+      {
+       "name": "Flashing line",
+       "box": [
+        10.0,
+        51.0,
+        656.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Flashing stepper",
+       "box": [
+        446.0,
+        4.0,
+        220.0,
+        40.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "at_start": true,
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.settings.choice.on"
+      }
+     ]
+    },
+    {
+     "name": "row Reduce motion",
+     "box": [
+      0.0,
+      292.0,
+      676.0,
+      48.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Reduce motion label",
+       "box": [
+        10.0,
+        7.0,
+        426.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.reduce_motion.label"
+      },
+      {
+       "name": "Reduce motion line",
+       "box": [
+        10.0,
+        51.0,
+        656.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Reduce motion stepper",
+       "box": [
+        446.0,
+        4.0,
+        220.0,
+        40.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "at_start": true,
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.settings.choice.auto"
+      }
+     ]
+    },
+    {
+     "name": "row Damage numbers",
+     "box": [
+      0.0,
+      348.0,
+      676.0,
+      48.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Damage numbers label",
+       "box": [
+        10.0,
+        7.0,
+        426.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.damage_numbers.label"
+      },
+      {
+       "name": "Damage numbers line",
+       "box": [
+        10.0,
+        51.0,
+        656.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Damage numbers stepper",
+       "box": [
+        446.0,
+        4.0,
+        220.0,
+        40.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.settings.choice.big_hits"
+      }
+     ]
+    },
+    {
+     "name": "row Guide arrows",
+     "box": [
+      0.0,
+      404.0,
+      676.0,
+      52.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Guide arrows label",
+       "box": [
+        10.0,
+        9.0,
+        519.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.offscreen_arrows.label"
+      },
+      {
+       "name": "Guide arrows word",
+       "box": [
+        539.0,
+        -4.0,
+        44.0,
+        60.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Guide arrows toggle",
+       "box": [
+        591.0,
+        10.0,
+        75.0,
+        32.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "line offscreen_arrows_help",
+     "box": [
+      10.0,
+      464.0,
+      656.0,
+      52.0
+     ],
+     "style": "small_bold",
+     "size": 14,
+     "scales": true,
+     "align": "left",
+     "lines": 3,
+     "text_key": "menu.settings.offscreen_arrows.help"
+    },
+    {
+     "name": "line under offscreen_arrows_help",
+     "box": [
+      10.0,
+      520.0,
+      656.0,
+      1.0
+     ],
+     "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+    },
+    {
+     "name": "row Text size",
+     "box": [
+      0.0,
+      525.0,
+      676.0,
+      48.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Text size label",
+       "box": [
+        10.0,
+        7.0,
+        426.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.text_size_pct.label"
+      },
+      {
+       "name": "Text size line",
+       "box": [
+        10.0,
+        51.0,
+        656.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Text size stepper",
+       "box": [
+        446.0,
+        4.0,
+        220.0,
+        40.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "at_start": true,
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.settings.choice.text_100"
+      }
+     ]
+    },
+    {
+     "name": "row Graphics quality",
+     "box": [
+      0.0,
+      581.0,
+      676.0,
+      48.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Graphics quality label",
+       "box": [
+        10.0,
+        7.0,
+        426.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.graphics_quality.label"
+      },
+      {
+       "name": "Graphics quality line",
+       "box": [
+        10.0,
+        51.0,
+        656.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Graphics quality stepper",
+       "box": [
+        446.0,
+        4.0,
+        220.0,
+        40.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "at_end": true,
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.settings.choice.high"
+      }
+     ]
+    },
+    {
+     "name": "row Frame cap",
+     "box": [
+      0.0,
+      637.0,
+      676.0,
+      48.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Frame cap label",
+       "box": [
+        10.0,
+        7.0,
+        426.0,
+        34.0
+       ],
+       "style": "label",
+       "size": 20,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.frame_cap.label"
+      },
+      {
+       "name": "Frame cap stepper",
+       "box": [
+        446.0,
+        4.0,
+        220.0,
+        40.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "size": 16,
+       "scales": true,
+       "text_key": "menu.settings.choice.fps_60"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -5,20 +5,47 @@
 import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import type { LayoutElement, LayoutFile } from './layouts';
-import { blockRect, hitRects, pinnedRect, referenceSize } from './window-rule';
+import { sizeAt } from './text-size';
+import { blockRect, FAMILIES, hitRects, pinnedRect, referenceSize, unitsPerPt } from './window-rule';
+import type { Piece } from './kit-register';
 import type { Pin, Rect, WindowLayout } from './window-rule';
 
 export interface Paint { color: number; alpha: number }
 
+/**
+ * The kit part an item stands for, where its element names one (src/ui/kit-register.ts, the painter's own type):
+ * the part, its state, how many screen pixels one pt of the kit is at the element (`pt`) and one unit of the
+ * layout (`unit`), and the element's own `slice_pt` and `floor` where its file gives them. The painter draws the
+ * part's picture where it has one; the item itself is the stand-in.
+ */
+export type { Piece } from './kit-register';
+
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number };
 
 /**
  * A control of the screen. `over` are the control's own parts that stand over its edge (the tags of a card, half
  * above its top): the ring of the focus passes under them, so no word stands on the ring.
  */
-export interface Control { id: string; name: string; drawn: Rect; hit: Rect; enabled: boolean; over: Item[] }
+export interface Control {
+  id: string; name: string; drawn: Rect; hit: Rect;
+  /** The control is live: not covered, not spent, not off. One that waits out of sight in a list that scrolls is live too (`unseen`). */
+  enabled: boolean;
+  over: Item[];
+  /** The control is of the header's own (an icon box or an icon: Back, the gear, a panel's X): pressed, never where the focus first lands. */
+  aside: boolean;
+  /**
+   * More than half of the control is outside its list's window (IN_SIGHT): no pointer reaches it and it has no
+   * hit box of its own (`hit` is `drawn`, its place under the window's edge). The keys and the pad reach it:
+   * the list is moved to `reach` first.
+   */
+  unseen: boolean;
+  /** The list that scrolls and holds the control (a Scroll's name), where one does. */
+  list?: string;
+  /** How far that list must have moved for the control to stand whole in its window; not there where it stands whole now. */
+  reach?: number;
+}
 
 /** A list longer than its box (LEAD-RULINGS.md LR363, LR377): where it stands on the window, how far it can move, how far it has. In pixels. */
 export interface Scroll { name: string; rect: Rect; over: number; at: number }
@@ -35,6 +62,8 @@ export interface ComposeOptions {
   deviceScale: number;
   /** How far each list that scrolls has been moved, in pixels, by the list's name; none is at its top. */
   scroll?: Record<string, number>;
+  /** True for a part the kit has cut (the painter's register holds it): an icon of that name lays no stand-in face. */
+  cut?(part: string): boolean;
 }
 
 const HEX = 16;
@@ -170,7 +199,41 @@ function textPaint(style: string | undefined): { color: Paint; weight: number } 
 }
 
 const OFF_STATES = ['disabled', 'dimmed', 'locked'];
-const CONTROL_ROLES = ['primary', 'secondary', 'row', 'pause', 'tab', 'seal'];
+/**
+ * The roles that take a press: the kinds of control the plan sizes (rules.json shapes.<family>.sizes), but the
+ * toggle, which is pressed by its row (game-plan/rulings/LR515.md l.17, (f)). A stepper is its two arrows.
+ */
+const CONTROL_ROLES = Object.keys((rules.shapes as unknown as Record<string, { sizes: Record<string, unknown> }>)[FAMILIES[0]]!.sizes).filter((role) => role !== 'toggle');
+/** The roles of the header's own controls (game-plan/SCREENS-menus.md l.571, LR242: "an arrow in an icon box", "an X icon box"). */
+const ASIDE_ROLES = ['iconbox', 'icon'];
+/** The two arrows of a stepper, from its left end to its right, as the ends of its control's id. */
+export const STEPPER_ENDS = ['less', 'more'] as const;
+
+/**
+ * STAND-IN, PICK (the lead's ruling of Dec 3, 2026, 1:52 AM MT; the composed files
+ * src/ui/layouts/remap_keys/controller_caps_playstation_<family>[_t125|_t150].json, the elements `cap ✕` and
+ * `cap ○` of `key legend`): the two marks of a PlayStation controller's caps are in no face of the plan
+ * (src/ui/face-widths.json, `missing`), so a word that is one of them is a picture drawn by code in the
+ * middle of the element's box, as high as its word would stand: the ring as the icons' ring, the cross as two
+ * rows of squares corner to corner (no item of the composer is a slanted line). It ends when the kit's cut
+ * caps bear the marks.
+ */
+export const CODE_MARKS = { ring: '\u25cb', cross: '\u2715' } as const;
+/** How many strokes wide a mark is: the share of the icons' ring (its stroke is an eighth of its height). */
+const MARK_STROKES = 8;
+function codeMark(words: string, rect: Rect, sizePx: number, color: Paint, alpha: number): Item[] | null {
+  if (words !== CODE_MARKS.ring && words !== CODE_MARKS.cross) return null;
+  const h = Math.min(sizePx, rect.width, rect.height), w = Math.max(1, h / MARK_STROKES);
+  const x = rect.x + (rect.width - h) / 2, y = rect.y + (rect.height - h) / 2;
+  if (words === CODE_MARKS.ring) return [{ kind: 'ring', rect: { x, y, width: h, height: h }, fill: null, stroke: color, strokeW: w, radius: 0, alpha }];
+  const out: Item[] = [];
+  for (let i = 0; i < MARK_STROKES; i++) {
+    for (const row of new Set([i, MARK_STROKES - 1 - i])) out.push({ kind: 'rect', rect: { x: x + i * (h / MARK_STROKES), y: y + row * (h / MARK_STROKES), width: h / MARK_STROKES, height: h / MARK_STROKES }, fill: color, stroke: null, strokeW: 0, radius: 0, alpha });
+  }
+  return out;
+}
+/** The share of a control that must be in sight inside its list's window for it to take a press: a control more than half cut off is no touch thing (research/round7/compose/proof/touch_p2c141.py, its head). */
+const IN_SIGHT = 1 / 2;
 
 /** The id a control is pressed by: its text key; a card by its place; a tool by its tool; else its name in small letters. */
 export function controlId(el: LayoutElement, cards: number): string {
@@ -188,6 +251,15 @@ export function controlId(el: LayoutElement, cards: number): string {
  * "whole rows and one cut row; rows and text never shrink"; LR377 for Defeat): its rows are moved up by as far
  * as it has been scrolled, never past its last row.
  */
+/** The part of a box inside a list's window on the axes the window cuts; null when none of it is. */
+function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
+  const top = y ? Math.max(r.y, box.y) : r.y;
+  const bottom = y ? Math.min(r.y + r.height, box.y + box.height) : r.y + r.height;
+  const left = x ? Math.max(r.x, box.x) : r.x;
+  const right = x ? Math.min(r.x + r.width, box.x + box.width) : r.x + r.width;
+  return bottom <= top || right <= left ? null : { x: left, y: top, width: right - left, height: bottom - top };
+}
+
 function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
   const kept: Item[] = [];
   for (const item of items.splice(from)) {
@@ -238,7 +310,7 @@ function crosses(part: Rect, box: Rect): boolean {
 
 export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOptions): Composed {
   const items: Item[] = [];
-  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; over: Item[] }[] = [];
+  const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number }[] = [];
   const scrolls: Scroll[] = [];
   const ref = referenceSize(lay.family);
   const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
@@ -247,7 +319,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   /** The stand-in faces that are a plain light or dark ground: readFaces gives each the one its words read on. */
   const plainFaces = new Set<Item>();
 
-  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean): void {
+  function walk(el: LayoutElement, origin: { x: number; y: number }, k: number, alpha: number, top: boolean, within: Rect | null = null): void {
     if (el.hidden === true) return;
     const [bx, by, bw, bh] = (el.box ?? [0, 0, 0, 0]) as [number, number, number, number];
     const box = { x: bx, y: by, width: bw, height: bh };
@@ -261,7 +333,13 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         if (options.overScene && el.dim === undefined && (el.children !== undefined || el.picture !== undefined)) return;
       } else if (el.pin !== undefined) rect = pinnedRect(lay, box, el.pin as Pin);
       else rect = blockRect(lay, box);
+    } else if (el.well === true && el.box === undefined && within !== null) {
+      // A fill in its track's well has no box of its own (SCHEMA.md l.544). STAND-IN (ui.kit): the track is a plain
+      // face with no picture to read a well from, so the well is the track's whole box.
+      rect = { ...within };
     } else rect = { x: origin.x + bx * k, y: origin.y + by * k, width: bw * k, height: bh * k };
+    // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
+    if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
     // A control a binder turned off shows dim (half, as the kit's own disabled states are drawn here).
     const a = alpha * (el.opacity ?? 1) / (el.off === true ? 2 : 1);
     let mine: (typeof found)[number] | null = null;
@@ -279,6 +357,8 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       let stroke: Paint | null = el.stroke !== undefined ? parsePaint(el.stroke) : null;
       let radius = (el.radius ?? 0) * scale;
       let plain = false;
+      const pt = scale * unitsPerPt(lay.family);
+      const piece: Piece | null = el.part === undefined ? null : { part: el.part, ...(el.state !== undefined ? { state: el.state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
       if (el.part !== undefined) {
         fill = faceOf(el.part, el.role, el.state);
         plain = fill === FACE.light || fill === FACE.dark || (fill === FACE.gold && !el.part.startsWith('bar') && !el.part.startsWith('pips'));
@@ -292,17 +372,24 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
-      } else if (fill !== null || stroke !== null) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: off ? a / 2 : a });
+      } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
+        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: off ? a / 2 : a, ...(piece !== null ? { piece } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       if (el.icon !== undefined) {
         const h = (el.icon_h ?? bh / 2) * scale;
         const on = el.part !== undefined && fill === FACE.gold ? FACE.dark : FACE.light;
         const mid = { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
-        if (el.icon === 'icon.pause') {
+        const alone = el.text_key === undefined && el.text === undefined;
+        // The icon's own box, told to the painter by its part (the kit's piece of that name, where one is cut).
+        // It draws nothing as a stand-in; the faces below are the stand-in, left out where the kit has the piece.
+        // An icon beside words has no box here yet: the compose tool's rule for that place is not built.
+        if (alone) items.push({ kind: 'rect', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a, piece: { part: el.icon, pt, unit: scale } });
+        if (alone && options.cut?.(el.icon) === true) {
+          // the kit's piece stands for it
+        } else if (el.icon === 'icon.pause') {
           for (const side of [-1, 1]) items.push({ kind: 'rect', rect: { x: mid.x + side * h / 4 - h / 8, y: mid.y - h / 2, width: h / 4, height: h }, fill: on, stroke: null, strokeW: 0, radius: 0, alpha: off ? a / 2 : a });
-        } else if (el.text_key === undefined && el.text === undefined) {
+        } else if (alone) {
           // STAND-IN: every other icon is a ring until the kit's icons are cut.
           items.push({ kind: 'ring', rect: { x: mid.x - h / 2, y: mid.y - h / 2, width: h, height: h }, fill: null, stroke: on, strokeW: Math.max(1, h / 8), radius: 0, alpha: off ? a / 2 : a });
         }
@@ -313,8 +400,10 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const isControl = el.role !== undefined && el.role !== 'read';
         // Only among the screen's own elements: inside a card or a row the layout's boxes are the sample's.
         const lines = top ? clearLines(el, file.elements) : el.lines ?? 1;
-        items.push({
-          kind: 'text', rect, text: words, color: paint.color, sizePx: el.size * scale, weight: paint.weight,
+        const mark = codeMark(words, rect, sizeAt(el, file) * scale, paint.color, off ? a / 2 : a);
+        if (mark !== null) items.push(...mark);
+        else items.push({
+          kind: 'text', rect, text: words, color: paint.color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
           align: el.align === 'left' || el.align === 'right' ? el.align : 'center',
           valign: el.valign === 'top' || el.valign === 'bottom' || el.valign === 'middle' ? el.valign : lines > 1 && !isControl ? 'top' : 'middle',
           lines, lineHeight: el.line_height ?? 1, alpha: off ? a / 2 : a,
@@ -323,13 +412,19 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       if (el.role !== undefined && CONTROL_ROLES.includes(el.role)) {
         const id = controlId(el, cards);
         if (el.name.startsWith('card ')) cards += 1;
-        found.push({ el, id, drawn: rect, covered: false, over: [] });
-        mine = found[found.length - 1]!;
+        if (el.role === 'stepper') {
+          // LR515 (f): a stepper's touch things are its two arrows, each a cell as wide as the plate is high, at its two ends.
+          const cell = Math.min(rect.height, rect.width / STEPPER_ENDS.length);
+          STEPPER_ENDS.forEach((end, i) => found.push({ el, id: `${id}:${end}`, drawn: { x: i === 0 ? rect.x : rect.x + rect.width - cell, y: rect.y, width: cell, height: rect.height }, covered: false, cut: false, over: [] }));
+        } else {
+          found.push({ el, id, drawn: rect, covered: false, cut: false, over: [] });
+          mine = found[found.length - 1]!;
+        }
       }
     }
     const from = items.length;
     const foundFrom = found.length;
-    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false);
+    for (const child of el.children ?? []) walk(child, { x: rect.x, y: rect.y }, scale, a, false, rect);
     // The control's own parts that cross its edge by a pixel or more (less is the stroke of a face).
     if (mine !== null) mine.over = items.slice(from).filter((item) => crosses(item.rect, rect));
     if (el.clip === 'y') {
@@ -342,16 +437,44 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         for (let i = from; i < items.length; i++) items[i]!.rect = { ...items[i]!.rect, y: items[i]!.rect.y - at };
         for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = { ...found[i]!.drawn, y: found[i]!.drawn.y - at };
         scrolls.push({ name: el.name, rect, over, at });
+        // A control of the list (of the innermost list that scrolls): where the list must stand for it to be whole
+        // in the window, its top at the window's top where it is taller than the window or lies above it.
+        for (let i = foundFrom; i < found.length; i++) {
+          const f = found[i]!;
+          if (f.list !== undefined) continue;
+          f.list = el.name;
+          const above = rect.y - f.drawn.y;
+          const below = f.drawn.y + f.drawn.height - (rect.y + rect.height);
+          const to = above > 0 || f.drawn.height > rect.height ? at - above : below > 0 ? at + below : at;
+          const reach = Math.min(over, Math.max(0, to));
+          if (reach !== at) f.reach = reach;
+        }
       }
     }
-    if (el.clip !== undefined && el.clip !== false) cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
+    if (el.clip !== undefined && el.clip !== false) {
+      cut(items, from, rect, el.clip !== 'x', el.clip !== 'y');
+      // A control of the list is the part of it in sight; one more than half out of sight takes no pointer.
+      for (let i = foundFrom; i < found.length; i++) {
+        const f = found[i]!;
+        const seen = sight(f.drawn, rect, el.clip !== 'x', el.clip !== 'y');
+        if (seen === null || seen.width * seen.height < f.drawn.width * f.drawn.height * IN_SIGHT) f.cut = true;
+        else f.drawn = seen;
+      }
+    }
   }
 
   for (const el of file.elements) walk(el, { x: 0, y: 0 }, lay.pxPerUnit, 1, true);
   readFaces(items, plainFaces);
-  const live = found.map((f) => !f.covered && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
-  const hits = hitRects(lay, found.filter((_, i) => live[i]).map((f) => f.drawn), options.deviceScale);
+  // A stepper at an end: the arrow of that end takes no press (its id ends in the end's name, STEPPER_ENDS).
+  const spent = (f: { el: LayoutElement; id: string }): boolean => f.el.role === 'stepper' && ((f.el.at_start === true && f.id.endsWith(`:${STEPPER_ENDS[0]}`)) || (f.el.at_end === true && f.id.endsWith(`:${STEPPER_ENDS[STEPPER_ENDS.length - 1]}`)));
+  // Out of sight in a list that moves, a control waits and is live; cut by a box that never moves, it is none.
+  const live = found.map((f) => !f.covered && !(f.cut && f.list === undefined) && !spent(f) && f.el.off !== true && !(f.el.state !== undefined && OFF_STATES.includes(f.el.state)));
+  const reached = found.map((f, i) => live[i]! && !f.cut);
+  const hits = hitRects(lay, found.filter((_, i) => reached[i]).map((f) => f.drawn), options.deviceScale);
   let h = 0;
-  const controls = found.map((f, i) => ({ id: f.id, name: f.el.name, drawn: f.drawn, hit: live[i] ? hits[h++]! : f.drawn, enabled: live[i]!, over: f.over }));
+  const controls = found.map((f, i): Control => ({
+    id: f.id, name: f.el.name, drawn: f.drawn, hit: reached[i] ? hits[h++]! : f.drawn, enabled: live[i]!, over: f.over, aside: ASIDE_ROLES.includes(f.el.role ?? ''), unseen: f.cut,
+    ...(f.list === undefined ? {} : { list: f.list }), ...(f.reach === undefined ? {} : { reach: f.reach }),
+  }));
   return { items, controls, scrolls };
 }

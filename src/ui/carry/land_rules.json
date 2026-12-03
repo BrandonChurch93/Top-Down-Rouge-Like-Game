@@ -1,0 +1,350 @@
+{
+ "source": "research/round7/compose/layouts",
+ "moments": [
+  "land_rule_la2",
+  "land_rule_la3",
+  "land_rule_la4",
+  "land_rule_la5",
+  "land_rule_la6",
+  "land_rule_la7",
+  "land_rule_la8"
+ ],
+ "files": {
+  "land_rule_la2_computer.json": {
+   "sha256": "456a391d59410573d40d48e45c1fbab42f3e8239f7c7b0f492045d4f5a785513",
+   "bytes": 70204
+  },
+  "land_rule_la2_computer_t125.json": {
+   "sha256": "8c8c8fa3f97c46df0b3af8379e11a8483f032513ce787ef54cfb1c83baec1b9e",
+   "bytes": 70371
+  },
+  "land_rule_la2_computer_t150.json": {
+   "sha256": "668f447aee670c7e0757e904c77ea73ebc95ab10b500520b7fe6ae4371f866a2",
+   "bytes": 70370
+  },
+  "land_rule_la2_ipad.json": {
+   "sha256": "ce8b413139a0f7c4c2ca3237a4fffd4496a933762bb463790ac22d37b226a38e",
+   "bytes": 70210
+  },
+  "land_rule_la2_ipad_t125.json": {
+   "sha256": "f06d868da0dbdc94d104ffe17899a3aa2d509f1a49d27c82d423e96c58cbf383",
+   "bytes": 70571
+  },
+  "land_rule_la2_ipad_t150.json": {
+   "sha256": "c2f583cdc7c9f5db8e0bab9f22851ec7f3b3ff593032439a14184e1108e92b57",
+   "bytes": 70657
+  },
+  "land_rule_la2_sideways_phone.json": {
+   "sha256": "95d3a1dacd73a7d9441092f2feeaf81029272533a846c77ae33b415a6dbde0e2",
+   "bytes": 69868
+  },
+  "land_rule_la2_sideways_phone_t125.json": {
+   "sha256": "d526c80d4da70292773cd35ec45117a81903d9e2afcc32ed8562925466982770",
+   "bytes": 70237
+  },
+  "land_rule_la2_sideways_phone_t150.json": {
+   "sha256": "f4a795d3396cceac2acd5b9d72d1d338038ce46e5e13bcd55c210699f8c51a92",
+   "bytes": 70558
+  },
+  "land_rule_la2_upright_phone.json": {
+   "sha256": "793f128aedebf12ed64354dd015edcdeb692485a40ffb18469f58450c007cc96",
+   "bytes": 69541
+  },
+  "land_rule_la2_upright_phone_t125.json": {
+   "sha256": "9efe9fa9af2788553e067e862813605627c8ae4dc5c5dcf1d96a5b360f213558",
+   "bytes": 69910
+  },
+  "land_rule_la2_upright_phone_t150.json": {
+   "sha256": "ccf3303844f02f203bd8b20a9a4eadc0accf8ae5751f80184523709f146b5ab1",
+   "bytes": 70080
+  },
+  "land_rule_la3_computer.json": {
+   "sha256": "ec0e6a55396f7a1c902a0c89a6094d5cd5fb6a8d8f1996c586e113befb5996ea",
+   "bytes": 62556
+  },
+  "land_rule_la3_computer_t125.json": {
+   "sha256": "378a38fa74b6faa65a1865dc1679ec7676fef23a3445fe8db9c2c9a95b38234b",
+   "bytes": 62721
+  },
+  "land_rule_la3_computer_t150.json": {
+   "sha256": "cf5613e452115fb1f76072a9ad6f54fe5812881cf3ed2e4aa58f2da02d05e545",
+   "bytes": 62898
+  },
+  "land_rule_la3_ipad.json": {
+   "sha256": "c0af1861643f24d8ec42e8b3a663f8ebf6762d87482eb06b64a27540ff353e27",
+   "bytes": 62497
+  },
+  "land_rule_la3_ipad_t125.json": {
+   "sha256": "b1467c02cb3ea8f4210d74ff538613a0810ca845c2c29788483f2108ec42f1ff",
+   "bytes": 62662
+  },
+  "land_rule_la3_ipad_t150.json": {
+   "sha256": "e7b4c3ddeb39b878253f54cfcdb5f2a8b6f4351b7d04fbcb646389c9afc4e03d",
+   "bytes": 62661
+  },
+  "land_rule_la3_sideways_phone.json": {
+   "sha256": "5a774261066ca965b9f7880e6474f9bc39c44ad0bfae504bb2fcf063d09ac519",
+   "bytes": 62437
+  },
+  "land_rule_la3_sideways_phone_t125.json": {
+   "sha256": "8350425a281cdbe6926e03ff36709395dc8d7540488e79e04a394bcd36a980f3",
+   "bytes": 62602
+  },
+  "land_rule_la3_sideways_phone_t150.json": {
+   "sha256": "4e8d58a3844569142faf2af692f9f019b80ac99e7db5dea260c7ef81ac679cac",
+   "bytes": 62601
+  },
+  "land_rule_la3_upright_phone.json": {
+   "sha256": "bd8d1071417c21cc75310f477b1b15d5a108222c3b1972a4d1315bfc8d795396",
+   "bytes": 62065
+  },
+  "land_rule_la3_upright_phone_t125.json": {
+   "sha256": "ed868e2b45d9b19725d356c7820c7d829794cefed7a00e9980c1c6ca186efdb9",
+   "bytes": 62230
+  },
+  "land_rule_la3_upright_phone_t150.json": {
+   "sha256": "94a416b42f6c739ac39add24d15e7612a25dfe55a3a8eeffdfd16cfec8fdd784",
+   "bytes": 62229
+  },
+  "land_rule_la4_computer.json": {
+   "sha256": "9a0c1e8585f068ce38cb53425c9fecad21f6b3b7786b013ef1b4055eecb0efeb",
+   "bytes": 64535
+  },
+  "land_rule_la4_computer_t125.json": {
+   "sha256": "7f84d9f5bb6a5e12239814ad4c8fe3f5e25bb38c2290a790fae965ceafcc9503",
+   "bytes": 64700
+  },
+  "land_rule_la4_computer_t150.json": {
+   "sha256": "6080c38df4eb33e053ab58a92993c806ee4bec2e8bb6a8cf0d17ce98424121c5",
+   "bytes": 64879
+  },
+  "land_rule_la4_ipad.json": {
+   "sha256": "60649d9fc687007168a8bc9e3b9f61b10d3fdbabfa8bc575c9eb0cdac96209c5",
+   "bytes": 64471
+  },
+  "land_rule_la4_ipad_t125.json": {
+   "sha256": "8499a94d2105e0d3c5858d4fd658e05a7936273454566c439efb35307066d84d",
+   "bytes": 64636
+  },
+  "land_rule_la4_ipad_t150.json": {
+   "sha256": "392a14ca1caf14857207bc43a0e2edffcd8e291cd91ef8fad9d283d732b0ed48",
+   "bytes": 64839
+  },
+  "land_rule_la4_sideways_phone.json": {
+   "sha256": "7fa7afc7cc6617705887d4dfd8b20e09cc7f922c3b7be7583698e23c8a342693",
+   "bytes": 64521
+  },
+  "land_rule_la4_sideways_phone_t125.json": {
+   "sha256": "784511039d35171163c2f004794f70919de9aae46b6e6c530971b9cb3bcb1ba6",
+   "bytes": 64686
+  },
+  "land_rule_la4_sideways_phone_t150.json": {
+   "sha256": "f5cb48b55f8f478495c6f738bb2a197b91832178a6537791e119b10999f354c8",
+   "bytes": 64685
+  },
+  "land_rule_la4_upright_phone.json": {
+   "sha256": "20c51daf1b139f3172caa2ade78dd0d9f729186c2277452e676a29d26d191f49",
+   "bytes": 64128
+  },
+  "land_rule_la4_upright_phone_t125.json": {
+   "sha256": "28276028c5ee088bc06c8d7ccda2976b3f957ae6ae8d408ea17f02a66d5d404a",
+   "bytes": 64293
+  },
+  "land_rule_la4_upright_phone_t150.json": {
+   "sha256": "9f7372938b7d2c59efdfaa74420d25237d849c2c96e7f86280796422817b07ce",
+   "bytes": 64473
+  },
+  "land_rule_la5_computer.json": {
+   "sha256": "9797f79d2dabae114e3eb9f68c109d6af5a38396d168341b66003cf62d399956",
+   "bytes": 67875
+  },
+  "land_rule_la5_computer_t125.json": {
+   "sha256": "cd69cd5b09cf32fe9dbb191cdf80e297cbc714fef9d6cd392977048e3675504b",
+   "bytes": 68040
+  },
+  "land_rule_la5_computer_t150.json": {
+   "sha256": "32c4020e7a09b34c1ec1d81ea21248dd72fa93ff86a542e4c7a7b96c7a5562d5",
+   "bytes": 68220
+  },
+  "land_rule_la5_ipad.json": {
+   "sha256": "3a1a7c22e2953b0a3b2cbdede51797c8d7b3b7dea7720309ee909e58053ee49e",
+   "bytes": 68030
+  },
+  "land_rule_la5_ipad_t125.json": {
+   "sha256": "a2053dd599e61a37a931ec9279e7f02cfad7769a8beb3deac2fe33de6c2baf34",
+   "bytes": 68195
+  },
+  "land_rule_la5_ipad_t150.json": {
+   "sha256": "ed0bd0900f3682905fcc2e9431548e32dc22f44abb041ad962574ab9e9714b22",
+   "bytes": 68281
+  },
+  "land_rule_la5_sideways_phone.json": {
+   "sha256": "979fef6dcf0853bedaba0b3b5ca8220acab3c73f4bfff600c033863127e7153f",
+   "bytes": 67721
+  },
+  "land_rule_la5_sideways_phone_t125.json": {
+   "sha256": "681b8c318f4784a7eee5f2c7ebcd6e3df574a9a0ceb069ff5d572012c37a3fc5",
+   "bytes": 67886
+  },
+  "land_rule_la5_sideways_phone_t150.json": {
+   "sha256": "ad5a7628075f5f3036652488e1398e9bcba15b1008ab3892b13500261e61ae13",
+   "bytes": 67972
+  },
+  "land_rule_la5_upright_phone.json": {
+   "sha256": "e3c143ff37552a99c5537beceb85fbeda553c4353f30085723daa24462090503",
+   "bytes": 67324
+  },
+  "land_rule_la5_upright_phone_t125.json": {
+   "sha256": "22d3893343773112bac622c732f2cbcbe4f269e5d81245fa8028f440ca20b2c1",
+   "bytes": 67489
+  },
+  "land_rule_la5_upright_phone_t150.json": {
+   "sha256": "f655975e754c9009a770c1b2366b01cd39db7bb2569caaa47e18b4de7beed5a4",
+   "bytes": 67575
+  },
+  "land_rule_la6_computer.json": {
+   "sha256": "f0245e7d53a2edc847fe4483032befd24335709fbf050ab163d6863492c85c5c",
+   "bytes": 62540
+  },
+  "land_rule_la6_computer_t125.json": {
+   "sha256": "631e8eebade50f40ea906e43777a703f3ec71ebc541b6eab564bfc425f09012a",
+   "bytes": 62707
+  },
+  "land_rule_la6_computer_t150.json": {
+   "sha256": "5406ba3ac6c70d70475044ab6673bac75799f970fe3dca2efc53df06f695622e",
+   "bytes": 62887
+  },
+  "land_rule_la6_ipad.json": {
+   "sha256": "a21d274e308b479438439d41d1d5a6b51c5bc0e9aaab05821bab2ea8dc9c2e2c",
+   "bytes": 62428
+  },
+  "land_rule_la6_ipad_t125.json": {
+   "sha256": "da7ea87a9fe95d3e809f1e6b6a5da0ea0116b3f00a469ef5930ffc13cafcf3b4",
+   "bytes": 62695
+  },
+  "land_rule_la6_ipad_t150.json": {
+   "sha256": "5c30bb876e4b16d43c63f260f014d37cce3d5d9492dc51ee0224192ecea63669",
+   "bytes": 62898
+  },
+  "land_rule_la6_sideways_phone.json": {
+   "sha256": "1eb0ab88c9e8135bd3efbd3924ada3a6136c791dbaebcc7c750bf12af17c3ab8",
+   "bytes": 62300
+  },
+  "land_rule_la6_sideways_phone_t125.json": {
+   "sha256": "47a9becdef19bcc2824eb52373e7715befa043088aedda7b098bf307fefad8c6",
+   "bytes": 62746
+  },
+  "land_rule_la6_sideways_phone_t150.json": {
+   "sha256": "6bd6b254e957cc81d725d1fa29d90412a18b2cc95b100865f50ae4c14f1180a1",
+   "bytes": 62896
+  },
+  "land_rule_la6_upright_phone.json": {
+   "sha256": "82af58b977cd618f32605a122944289533e7be159314c2935e97f59ab10871b5",
+   "bytes": 61941
+  },
+  "land_rule_la6_upright_phone_t125.json": {
+   "sha256": "32bef4376a9ea22be136f0973d413608dbb4b0b5ceef1d4e4acdd24cc4414847",
+   "bytes": 62387
+  },
+  "land_rule_la6_upright_phone_t150.json": {
+   "sha256": "597df55824cac07b6e0546401197ee3eba7f62c3658f3886cb25eed4116fc624",
+   "bytes": 62386
+  },
+  "land_rule_la7_computer.json": {
+   "sha256": "b112d0c1c26802af99f1bab06a5cc878a18b3088ddeec47eea099024f211e87e",
+   "bytes": 64553
+  },
+  "land_rule_la7_computer_t125.json": {
+   "sha256": "8b7aa529ca92ffe5c1f53b6b6b4dc949e56d20a1bc508fb8591d694807ee5967",
+   "bytes": 64720
+  },
+  "land_rule_la7_computer_t150.json": {
+   "sha256": "e952d132b1e3e85dcbf810c6e9659a70985c35f569115c4a566e86fe5421d3ea",
+   "bytes": 64719
+  },
+  "land_rule_la7_ipad.json": {
+   "sha256": "0e29168f2a50318ca53c37434e39e22f3c814819ceec304778638f2de7b08ff5",
+   "bytes": 64395
+  },
+  "land_rule_la7_ipad_t125.json": {
+   "sha256": "8225a530c8e1a13cb2c37693faa771dc998027b13c232bb4db40dcc516c72679",
+   "bytes": 64843
+  },
+  "land_rule_la7_ipad_t150.json": {
+   "sha256": "2f00da466da0ed902923c4deb91c0fd51f94378454d7114ac970768c98ba2f29",
+   "bytes": 64842
+  },
+  "land_rule_la7_sideways_phone.json": {
+   "sha256": "aed8e7375f4b04d651534a403d3f8860a8a27c5bca77dd7030ebfa5560508eae",
+   "bytes": 64344
+  },
+  "land_rule_la7_sideways_phone_t125.json": {
+   "sha256": "a4bd73b100ed3c9d2a70b2ef16ed5492e82a20485d8985dacb7a6d5280bbf63b",
+   "bytes": 64971
+  },
+  "land_rule_la7_sideways_phone_t150.json": {
+   "sha256": "f177e7a33a2bf4b41de18b28a9622b2296f6335b7380ed7f995552a022f6f85b",
+   "bytes": 64940
+  },
+  "land_rule_la7_upright_phone.json": {
+   "sha256": "1d1a8170b7bfe320eee97d0bfb4f103e960f863e522f0587ed05dc5b8bfafa62",
+   "bytes": 63867
+  },
+  "land_rule_la7_upright_phone_t125.json": {
+   "sha256": "a02028ae77bdb7f1317b6406560a6a9c91bb869e2f956f91f3b07803adffb549",
+   "bytes": 64494
+  },
+  "land_rule_la7_upright_phone_t150.json": {
+   "sha256": "85ad73619d6273907b41fb71c8c5cb003fa8a479f9c99edda3358fd411212f2f",
+   "bytes": 64312
+  },
+  "land_rule_la8_computer.json": {
+   "sha256": "aba24e484eb511169a02452a271fdd49db9038efff315ba7bfda54cdb9054af0",
+   "bytes": 67873
+  },
+  "land_rule_la8_computer_t125.json": {
+   "sha256": "96530aaeea0e6ef79f5490d0adf7e4d57ebbfe3513cbd93aac3fbc7da674c688",
+   "bytes": 68127
+  },
+  "land_rule_la8_computer_t150.json": {
+   "sha256": "c421b86f93ddfafd6da30601ec55d9b187931c02cadcc214cf297c1baf95c1d6",
+   "bytes": 68126
+  },
+  "land_rule_la8_ipad.json": {
+   "sha256": "41d81177f37b63b97d21e7c629083824cfccb8c5ca05d6362842228ccd3b3dd0",
+   "bytes": 67940
+  },
+  "land_rule_la8_ipad_t125.json": {
+   "sha256": "a98232774d819367fd0134e011fa91d069f7b37bd1738fc368ddd28c455593a0",
+   "bytes": 68301
+  },
+  "land_rule_la8_ipad_t150.json": {
+   "sha256": "3ad805ea19591492bed1a0c9a2a29f2089b7a4ceee3058a9b6c80bff092ded7a",
+   "bytes": 68481
+  },
+  "land_rule_la8_sideways_phone.json": {
+   "sha256": "0ccb1dd5d4e9fab01abd372190c6600abb47cf3867a1bbf78f5a16c0f5f4c8c2",
+   "bytes": 67715
+  },
+  "land_rule_la8_sideways_phone_t125.json": {
+   "sha256": "229f9b357058f024388ca1a7a2a8127271fea5c26678bdc4fa7d56cb1b281919",
+   "bytes": 68084
+  },
+  "land_rule_la8_sideways_phone_t150.json": {
+   "sha256": "f70ee9d279a81f37a7a78b3d29a9466435d22c0b0d982de5d662bea1d5e45abb",
+   "bytes": 68224
+  },
+  "land_rule_la8_upright_phone.json": {
+   "sha256": "c94c441b8fb46e70b73d07ce8d39912f49842666cc89c3814e753a8e1b9381fe",
+   "bytes": 67327
+  },
+  "land_rule_la8_upright_phone_t125.json": {
+   "sha256": "c123da96cf95e286081db89142ac7d7baf9a6688f94254d63ece9360293728d7",
+   "bytes": 67696
+  },
+  "land_rule_la8_upright_phone_t150.json": {
+   "sha256": "e3f483518eb31af5d5984da10f2151cbe3e854ed5282814d43f3a18d520066a6",
+   "bytes": 67685
+  }
+ }
+}

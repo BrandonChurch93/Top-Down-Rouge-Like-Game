@@ -1,0 +1,492 @@
+{
+ "screen": "Campaign ending, ending",
+ "screen_id": "campaign_ending",
+ "shape": "ipad",
+ "proposals": [
+  "P2C-62 (a), (b): the Ending keeps the Title's lettering at its named width, 630, on this shape (its room is 976 wide); the word is set at the size that fills that width, and the Round 5 painted widths are not taken.",
+  "P2C-62 (h), P2C-96 (d), P2C-147 (o): the riveted frame at the page's edge is the library's `w.page_frame`, over the scene and under the lettering and CONTINUE; the crest's seal lies on the top rail where the lettering hangs from the top edge, as painted. The frame is ground (P2C-161 (c)). STAND-IN: the page frame is laid from the kit's two pieces `frame.page.corners.t2` and `frame.page.rails.t1`, which both carry the status `fault` in the kit (P2C-147 (o)); it ends when the kit holds frame pieces that have passed.",
+  "P2C-162 (a): CONTINUE does not rise inside the frame (`RISE = 0`); P2C-62 (h) keeps \"wears it as painted\". MEASURED on UI46-1 and UI46-2 m4, the painted plate's foot stands at about 1030 of 1080 px and about 735 of 768 pt, the composed one at 1032 and 729, inside the rails."
+ ],
+ "text_scale": 1.0,
+ "elements": [
+  {
+   "name": "backdrop",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "part": "floor.iron",
+   "bleed": true
+  },
+  {
+   "name": "PLACEHOLDER backdrop owed: the Ending painting",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "bleed": true
+  },
+  {
+   "name": "page frame",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "bleed": true,
+   "page_frame": true,
+   "children": [
+    {
+     "name": "page frame corner, top left",
+     "box": [
+      0.0,
+      0.0,
+      30.0,
+      30.0
+     ],
+     "clip": true,
+     "page_frame": "top_left",
+     "children": [
+      {
+       "name": "page frame corner piece, top left",
+       "box": [
+        0.0,
+        0.0,
+        750.0,
+        400.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame corner, top right",
+     "box": [
+      994.0,
+      0.0,
+      30.0,
+      30.0
+     ],
+     "clip": true,
+     "page_frame": "top_right",
+     "children": [
+      {
+       "name": "page frame corner piece, top right",
+       "box": [
+        -720.0,
+        0.0,
+        750.0,
+        400.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame corner, foot left",
+     "box": [
+      0.0,
+      738.0,
+      30.0,
+      30.0
+     ],
+     "clip": true,
+     "page_frame": "bottom_left",
+     "children": [
+      {
+       "name": "page frame corner piece, foot left",
+       "box": [
+        0.0,
+        -370.0,
+        750.0,
+        400.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame corner, foot right",
+     "box": [
+      994.0,
+      738.0,
+      30.0,
+      30.0
+     ],
+     "clip": true,
+     "page_frame": "bottom_right",
+     "children": [
+      {
+       "name": "page frame corner piece, foot right",
+       "box": [
+        -720.0,
+        -370.0,
+        750.0,
+        400.0
+       ],
+       "part": "frame.page.corners.t2"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, top 1",
+     "box": [
+      30.0,
+      0.0,
+      595.5,
+      30.0
+     ],
+     "clip": true,
+     "page_frame": "top",
+     "children": [
+      {
+       "name": "page frame rail piece, top 1",
+       "box": [
+        -30.0,
+        0.0,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, top 2",
+     "box": [
+      625.5,
+      0.0,
+      368.5,
+      30.0
+     ],
+     "clip": true,
+     "page_frame": "top",
+     "children": [
+      {
+       "name": "page frame rail piece, top 2",
+       "box": [
+        -30.5,
+        0.0,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "h"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, foot 1",
+     "box": [
+      30.0,
+      738.0,
+      383.0,
+      30.0
+     ],
+     "clip": true,
+     "page_frame": "bottom",
+     "children": [
+      {
+       "name": "page frame rail piece, foot 1",
+       "box": [
+        -30.0,
+        -320.0,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, foot 2",
+     "box": [
+      413.0,
+      738.0,
+      184.0,
+      30.0
+     ],
+     "clip": true,
+     "page_frame": "bottom",
+     "children": [
+      {
+       "name": "page frame rail piece, foot 2",
+       "box": [
+        -243.0,
+        -320.0,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "h"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, foot 3",
+     "box": [
+      597.0,
+      738.0,
+      397.0,
+      30.0
+     ],
+     "clip": true,
+     "page_frame": "bottom",
+     "children": [
+      {
+       "name": "page frame rail piece, foot 3",
+       "box": [
+        -228.5,
+        -320.0,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, left 1",
+     "box": [
+      0.0,
+      30.0,
+      30.0,
+      213.5
+     ],
+     "clip": true,
+     "page_frame": "left",
+     "children": [
+      {
+       "name": "page frame rail piece, left 1",
+       "box": [
+        0.0,
+        -30.0,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, left 2",
+     "box": [
+      0.0,
+      243.5,
+      30.0,
+      209.0
+     ],
+     "clip": true,
+     "page_frame": "left",
+     "children": [
+      {
+       "name": "page frame rail piece, left 2",
+       "box": [
+        0.0,
+        -106.5,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "v"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, left 3",
+     "box": [
+      0.0,
+      452.5,
+      30.0,
+      285.5
+     ],
+     "clip": true,
+     "page_frame": "left",
+     "children": [
+      {
+       "name": "page frame rail piece, left 3",
+       "box": [
+        0.0,
+        -34.5,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 1",
+     "box": [
+      994.0,
+      30.0,
+      30.0,
+      243.5
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 1",
+       "box": [
+        -626.0,
+        -30.0,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 2",
+     "box": [
+      994.0,
+      273.5,
+      30.0,
+      209.5
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 2",
+       "box": [
+        -626.0,
+        -76.0,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1",
+       "flip": "v"
+      }
+     ]
+    },
+    {
+     "name": "page frame rail, right 3",
+     "box": [
+      994.0,
+      483.0,
+      30.0,
+      255.0
+     ],
+     "clip": true,
+     "page_frame": "right",
+     "children": [
+      {
+       "name": "page frame rail piece, right 3",
+       "box": [
+        -626.0,
+        -65.0,
+        656.0,
+        350.0
+       ],
+       "part": "frame.page.rails.t1"
+      }
+     ]
+    }
+   ],
+   "note": "STAND-IN: the page frame is laid from the kit's two pieces `frame.page.corners.t2` and `frame.page.rails.t1`, which both carry the status `fault` in the kit (P2C-147 (o)); it ends when the kit holds frame pieces that have passed"
+  },
+  {
+   "name": "lettering crest",
+   "box": [
+    360.0,
+    40.0,
+    304.0,
+    80.0
+   ],
+   "children": [
+    {
+     "name": "lettering crest sprig left",
+     "box": [
+      0.0,
+      44.5,
+      125.5,
+      35.0
+     ],
+     "part": "panel.crest"
+    },
+    {
+     "name": "lettering crest sprig right",
+     "box": [
+      178.5,
+      44.5,
+      125.5,
+      35.0
+     ],
+     "part": "panel.crest",
+     "flip": "h"
+    },
+    {
+     "name": "lettering crest seal",
+     "box": [
+      112.0,
+      0.0,
+      80.0,
+      80.0
+     ],
+     "part": "seal",
+     "children": [
+      {
+       "name": "lettering crest seal star",
+       "box": [
+        21.0,
+        20.0,
+        38.5,
+        40.0
+       ],
+       "part": "seal.star.wax"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "lettering word",
+   "box": [
+    24.0,
+    120.0,
+    976.0,
+    108.0
+   ],
+   "style": "title",
+   "size": 90.0,
+   "scales": false,
+   "line_height": 1.2,
+   "text_key": "menu.ending.title"
+  },
+  {
+   "name": "lettering divider",
+   "box": [
+    198.0,
+    236.0,
+    628.0,
+    20.0
+   ],
+   "part": "divider"
+  },
+  {
+   "name": "CONTINUE",
+   "box": [
+    283.5,
+    641.0,
+    457.0,
+    88.0
+   ],
+   "role": "primary",
+   "part": "button.gold",
+   "style": "button_on_gold",
+   "size": 50.0,
+   "scales": false,
+   "kind": "hero",
+   "text_key": "menu.common.continue"
+  }
+ ]
+}

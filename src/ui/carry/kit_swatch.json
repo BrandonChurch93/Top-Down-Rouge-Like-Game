@@ -1,0 +1,20 @@
+{
+ "source": "research/round7/compose/layouts",
+ "moments": [
+  "swatch"
+ ],
+ "files": {
+  "swatch_computer.json": {
+   "sha256": "5d61ce0fbef6ff0c778aa66a49fcc6aab46d6062d725c3d6528a6a745ab2d68e",
+   "bytes": 19261
+  },
+  "swatch_computer_t125.json": {
+   "sha256": "ff5ed35ab235b2ace10ef93a742168d3c0e2291491639908df5d862c4e2b33be",
+   "bytes": 19262
+  },
+  "swatch_computer_t150.json": {
+   "sha256": "e5967ca75b443c0b5638419b0b665640164b5b8cbabd1d597fa77fdda9d1c9e4",
+   "bytes": 19262
+  }
+ }
+}

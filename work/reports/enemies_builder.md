@@ -1,5 +1,226 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 5:28 AM MT. ENEMIES POS: eliteWithdrawn says where the elite stood (on ENEMIES ACT 300ef162)
+
+By the lead's answer of 5:17 AM MT and J's mail of 5:23 AM MT: one list for this rev and J's.
+
+- `eliteWithdrawn.pos` (contract 3, E13): the elite's own place on the tick it is withdrawn, a copy and not
+  the body's object. One line in src/sim/director/index.ts; tests/sim/director/elite-return.test.ts holds it.
+- MEASURED on this rev's tree: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/director
+  tests/sim/enemies/contract3.test.ts tests/sim/boss/elites-t0.test.ts`: 11 files passed, 1 failed; 224
+  tests passed, 2 failed. The 2 are tests/sim/boss/elites-t0.test.ts (J's; the two tests that hold the
+  event with toEqual to its fields of contract 2, l.135 and l.183 by J's word). This rev alone is RED on
+  them until J's rev that names the fifth field lies with it. It is not a rev for a trial's list by itself.
+- NOT run on this rev: the rest of tests/sim/enemies, the whole `npm test`, the build.
+
+## Dec 3, 2026, 5:26 AM MT. ENEMIES ACT: a regular's body says what its card does (on ENEMIES 2 120d3fa2, main 4d7e88cd)
+
+The lead's order of 5:17 AM MT, on the manager's BUILD-24, point 1: a regular's strike with `No ground
+mark` came with nothing drawn before it, because nothing under src/sim/enemies wrote `Enemy.act`.
+
+**What it holds**
+
+- `Enemy.act` (contract 3, E15) is written for every attack card of a regular's body, the module's own
+  cards and my ten hands' (Banner, Charger, Splitter, Flier, Burrower, Sapper, Crow, Plunderer, Summoner,
+  Skirmisher and its Toad): `state` tell, strike or recover; `since` the tick the stage began; `until` the
+  tick it ends (it moves with a held body, as the stage's own end does); `card`; `dir` the locked bearing
+  (the facing for a card that locks none). It is there from the tell's first tick and absent when the body
+  moves. `setAct` in src/sim/enemies/index.ts, called once a tick for each body after every body has
+  thought, beside `setPose`.
+- `Hand.card?(ctx, e)` in frame.ts, optional: the heading of the card under way. A hand without it (the
+  second hand, the elites') is left alone: it writes its own bodies' act.
+- `Hazard.card` on the hazard of the attack under way (the body's `hz`), when it has none: the same word.
+- Nothing changes in when a mark is laid.
+
+**The test** (tests/sim/enemies/act.test.ts, 10 tests)
+
+- The cards of src/data/enemy-cards.json whose Tell opens `No ground mark`: MEASURED 7. Hook, Swarmer;
+  Cut-in, Pack Flanker; Shield Shove, Heavy Shieldbearer; Single Bolt, Skirmisher; Acid Glob and Puddle,
+  LA3 Venom Toad; Shell Snap, Splitter; Back Kick, Plunderer. For each, a regular of the rosters that plays
+  it, in the real module: act is absent, then says 'tell' on every tick of the card's own tell (since,
+  until and card checked on each tick), the strike is live on the tick the tell ends and on none before
+  it (equal for all seven), then strike, recover, and absent again.
+- A held body: `until` moves a tick for each tick held, `since` stands.
+- A ride of LA1.1, seed 20261202, to the first elite's time, real director and enemies: every Hook and
+  every Cut-in that goes live is on a body whose act said 'tell' of that card for the whole tell on the
+  ticks before; both names occur.
+- MEASURED the mutation: with the one call `setAct(...)` taken out, 9 of the 10 tests fail (the one that
+  stands only reads the data); put back, 10 pass.
+
+**MEASURED** on this rev's tree: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/enemies
+tests/sim/director tests/engine-math.test.ts tests/no-clock.test.ts`: 57 files passed, 696 tests passed,
+0 failed. The whole `npm test` and `npm run build` are NOT run on this rev, by the order.
+
+**PICK** (1 new; 70 lines in 16 files): `act.card` and `Hazard.card` are the card's heading, as the
+data's views are keyed (types.ts l.781 to l.785, H8, leaves the form of the code to the data, and the
+data names no shorter code). To undo: one line in `setAct`.
+
+**NOT DONE**
+
+- A named elite's cards: the second hand's (D2, told by the lead). A fight's body: J's.
+- A Burrower under ground and a Flier aloft are poses (`Enemy.pose`), not stages of a card: no act there
+  beyond the card's own tell, strike and recover.
+- `eliteWithdrawn.pos`: in the rev after this one; J names the fifth field in the same list (J's mail of
+  5:23 AM: until J's rev lies with it, tests/sim/boss/elites-t0.test.ts l.135 and l.183 are red on mine).
+- The rest of my CONTRACT 3 row: attackBeat, enemyBeat, hazardEnded, form 'child', facing, tellAt,
+  Hazard.mark, box, landRuleMet. D2's tether finding (a tethered Sun-Priestess carried past its tether by
+  my separation): my pick, an optional `Hand.settle?` after separation, not built.
+
+## Dec 3, 2026, 5:15 AM MT. ENEMIES 2: the stand-ins are out, on DV16 (holds main 4d7e88cd)
+
+MEASURED on this rev's tree (094b59bd; this rev adds this report alone): `npm test` (the plan-values
+check, tsc --noEmit, vitest run) exit 0: 349 test files passed, 0 failed; 4,772 tests passed, 0 failed, 92 skipped, 11 todo; `npm run build` exit 0, 703 files, 18,550,147 bytes.
+
+**What it holds**
+
+- Merge: main 4d7e88cd (T26: CONTRACT 3, DV16 and the rest of the batch). src/data/MANIFEST.json is not
+  moved by me.
+- The stand-ins are out. `reads.ts` reads a measure by its name from the data alone: the view enemyAttacks,
+  then the view behaviourAttacks (DV16: 24 cards, 86 names, 267 numbers). A name neither view holds throws.
+  Gone: the table `STAND` and every hand's `standIns({...})` block (202 lines of measures by place or by the
+  plan's words), `standInTable`, `STANDS_OVER`, the attack-card time fallback (`TIMES`, `timeOf` of reads.ts),
+  `at`, `like`, `words`, `LOW`. The Fan Shot's and the Acid Glob's strike is the view's 0.14 s (the data
+  agent's DV17 sets the attack cards' own to 0.14 too; no hand reads a time off an attack card any more).
+  `classOf` is the data's strikeClass (a view's, then the attack card's) and throws for a card with none.
+- ONE read by the plan's words is left in reads.ts, a class and no number: `classesOf` where the attack card
+  names one class (the Toad's pool, "deals Graze once", ENEMIES-behaviours.md l.268: the data names the
+  glob's Hit alone). Two more of the same kind stand in their hands, as before: the Splitter's child class
+  ("Children are ...", splitter.ts) and the roster's count word (summoner.ts, splitter.ts).
+- Three settings of DV16, by name: `burrower_soil_travel_s` (the first travel ends at it; the second's is
+  the card's `secondTravel_s`, as before); `summoner_retreat_inside_L` (inside it the Summoner walks directly
+  away; between it and the band it walks out to the band, a PICK on "preferring `RitualBand`", l.362);
+  `flier_orbit_L`: the orbit is BUILT. While it plays no card the Flier is its hand's to move: a stride of
+  its Run a tick, as much of it straight to the ring of that distance as the ring is away, the rest along
+  the ring by the body's side (l.436). The module's pursuit no longer takes a Flier.
+- A rally's raise on the cards a hand plays (commit 1076f827): `strikeClass` of hand.ts is the one rule
+  (BALANCE.md l.194: the next Graze strike of a linked body takes `rally_strike_class`, once); the module's
+  own cards ask it, and so do the Plunderer's Back Kick, the Splitter's Shell Snap and the disk of the
+  Ring-Weaver's Fairy-ring Raise (spent where the hazard is laid, as for the module's own).
+- CONTRACT 3, the enemies' row of "What each owner fills" (README l.447 to l.459), first cut: E1 `SpawnRequest.heading` (the director writes a stampede's and a sweep's
+  heading into the request; the enemies' spawn makes the body a lane body facing that way; the two stand-ins
+  by the spawn tick's velocity are out, in the director and in the enemies); E2 `SpawnRequest.parent` and
+  `Enemy.parent` (a child's request names the body it broke from or was raised by; `ai.parent` stays for
+  the hands); H9 `Hazard.prev` on the Skirmisher's and the Toad's travelling shots; H10 `Hazard.gapDir` and
+  `gapL` on the ring event's mark (the same pair stays in `own`). E3 `Enemy.pose`, written once a tick after
+  every body has thought: 'under' while a Burrower is under the soil; 'air' for a body that flies, but for a
+  Flier from the tick its feet touch to its recovery's end (l.443, l.444); absent for the ground. E5
+  `Enemy.rallyUntil` on every body a rally links (Host.link, so the Banner's and the Captain's), taken off
+  when the link snaps. E7 (c) `holdAttackUntil`: no body starts a tell before it (Host.mayStart for every
+  hand and the second hand, and the module's own cards); a card under way goes on. E7 (b) `takenMult` in
+  enemies.damage, before the guard's share.
+
+**Tests** (new or changed): `hands.test.ts` (every one of the view's numbers is what `num` gives, by the
+data's own typed reader; a name the data does not hold throws; class and marks from the data's card);
+`flier.test.ts` (the orbit from inside, on and outside the ring, both sides: a Run stride a tick, never
+farther from the ring but by its bend, the turn by the side, facing the rider); `summoner.test.ts` (the
+retreat); `rally-class.test.ts` (new: the rule, the Splitter, the Plunderer); `solids.test.ts`,
+`crow.test.ts`, `sweep.test.ts` (the heading of the request in place of the velocity); `wiring.test.ts`
+(`parent`); `skirmisher.test.ts` (`prev`); `stampede-ring.test.ts` (`gapDir`, `gapL`); `contract3.test.ts`
+(new: the hold on a hand's body and on a body of the module's own cards, the share in damage, the rally's
+end on the body, the three poses).
+
+**PICKS**: 69 PICK lines in 16 files of src/sim/enemies and src/sim/director, the elites' folder not counted (one fell: "retreat at Walk inside 2.40 L", the data names it; one new in
+summoner.ts: the ground between the retreat's distance and the band).
+
+**NOT DONE**
+
+- CONTRACT 3, E13 `eliteWithdrawn.pos`: built, MEASURED red in the boss owner's test and taken out again
+  (tests/sim/boss/elites-t0.test.ts l.135 holds the event to its four fields by toEqual; the whole test of
+  76c40c8b: 1 file failed, 2 tests failed, both there, 4,770 passed). It is one line of the director once
+  that test lets a fifth field through.
+- D2's finding (ELITES 2): the crowd's separation carries a tethered Sun-Priestess past her `tether_L` when a
+  regular walks into her. Not mended; my pick for the next rev is an optional `Hand.settle`, called after
+  the separation.
+- CONTRACT 3, the rest of my row: the events `attackBeat`, `enemyBeat`, `hazardEnded` (the module sends
+  no beat event of its own today, so nothing is replaced yet); the form `child` (a child is still 'regular',
+  or 'helper' under a helper: the field's clearing, the director's counts, the gold carrier, the rally's
+  targets and the weapons' small-body test all read 'regular', so the move is not one line); `Enemy.facing`
+  and `Enemy.act`; `eliteArrived.veteran` (no setting names the veteran's level, ENEMIES-elites.md l.24);
+  `landRuleMet` (the land twists are not built); H6 `tellAt`, H7 `Hazard.mark`, H8 `Hazard.card`, the shape
+  'box' for the Clamp box and the strips (they stay capsules); an enemy's shot ending at the first 'wall'
+  (l.246). A pose of a named elite that flies is 'air' on every tick (the second hand's landing is not asked).
+- The Flier's "cannot leave the playable world or cross an arena wall" beyond the locked ring's wall.
+- The ring event's gap is still read by the enemies from the director's own bag (`state.director.own.gap`);
+  it could be read from the mark's `gapDir` and `gapL` now.
+- As before: the card of two cuts by Tell's first word (bodies.ts PICK); "only familiar Swarmer pressure" of the
+  event-only lesson; the Sapper's blast on boss-owned bodies; WarningBudget per card name; clip.ts B13; land
+  twists; the Cantor's ray; the way out rule; Banner group seeking; tougher-tier health classes; the
+  Plunderer's escape gates and its burst (the data names no `burstWithin_L`); pool extras.
+
+## Dec 3, 2026, 3:43 AM MT. ENEMIES on DV15 (holds main fa0ae7a1, ELITES f2ebed5)
+
+MEASURED on this rev's tree: on 022e0226 (this rev adds this report alone): `npm test` (the
+plan-values check, tsc --noEmit, vitest run) exit 0: 266 files passed, 1 skipped; 3,494 tests passed, 0
+failed, 43 skipped; `npm run build` exit 0, 702 files.
+
+**What it holds**
+
+- Merges: main d8ad8b5b (batch 1: DV15, the data set eaac330b), 83c5599a (addendum 009, kit alone) and
+  fa0ae7a1 (T22 LANDED); origin/agent/elites 6a79cab (ELITES rev 5) and f2ebed5 (rev 6). No conflict. src/data/MANIFEST.json is not moved by me (main's
+  DV15 moved it).
+- `bodies.ts`: the reader's guess is out. A card's form is the data's (`attackCardForm('behaviours', ...)`):
+  a cone or a lane, and a card of any other form throws ("a card with no named form throws": the data names
+  a form for every card, so the throw is for a form the module's own code does not play). Its ground mark is
+  `attackCardLaysMark` (for a regular or not), its class the attack card's `strikeClass`, its four times
+  (tell, strike, recovery, cooldown) the attack card's. Still by place, for a card outside the view
+  enemyAttacks (the Shield Shove, the Braced Shove): the range, the reach, the width, the angles (the PICK at
+  the file's head, narrowed). `cardDef(card, role, regular)`.
+- `reads.ts`, the hands' reader: the four times are read from the data's attack card where a hand holds no
+  stand-in; 65 stand-ins of times fall (MEASURED by the edit's count; each was equal to the data's value,
+  MEASURED by a one-off comparison before the edit). The class is the attack card's `strikeClass`
+  (`strikeClasses` for the Deep Fuse); the marks are `marksOf(heading, regular)` by the plan's terms and
+  `marked(heading, regular, term?)`; the Skirmisher asks for its Bolt line by the term.
+- Stand-ins of a time that stay, each because the data's card names none (its `unclear`): Single Bolt
+  strike_s; Rally tell_s and strike_s; Double Break tell_s; Turnback Ram tell_s and strike_s. And ONE that
+  stands over the data (`STANDS_OVER`): the Fan Shot's strike_s. The data's card says 0.65 s, which is the
+  shots' travel ("5.00 L maximum travel in 0.65 s"); the body's strike is "Source strike 0.14 s total"
+  (ENEMIES-behaviours.md l.257). The same reading is in the Acid Glob's card (0.65 s, "over 0.65 s", l.268;
+  no hand reads it). Told to the lead for the data.
+- `m9.test.ts`: the plan's side is `attackCardLaysMark`, the stand-in is out. The line: `M9: enemies' hands:
+  with a ground mark 17 (the plan's 17), without 13 (the plan's 13); 30 cards played (6 of them the module's
+  own, in the real module), 0 not built; the plan's side is the data's attack cards
+  (pipeline/GROUND-MARKS.tsv)` (MEASURED).
+- `hands.test.ts`, 4 new tests: a stand-in of a time stands only where the data names none or in
+  STANDS_OVER (where the two differ: the list falls when the data mends); a time with no stand-in is the
+  data's; class and marks are the data's; the module's own six cards carry the data's form, mark, class and
+  times, and a card of another form throws.
+
+- The lead's order of 3:10 AM MT (a ride of LA1.6 threw at a Plunderer's spawn: `The card "Back Kick,
+  Plunderer" holds no s measure 0 in its field When`): mended since 2bc7639 (a Plunderer's cards are its
+  hand's). New `tests/sim/director/first-minute.test.ts` (83 tests): each of the 80 levels in the loop of the
+  rules with the real director and the real enemies' module, to the tick the wave clock enters its next
+  minute, no throw; and LA1.6 played on until a body of a hand is on the field, and as long again. MEASURED
+  beside it: the first minute of every level holds bodies of the module's own three roles alone, so the
+  hands' bodies in the director's run are held by the LA1.6 test and, body by body, by wiring.test.ts.
+  MEASURED once by a throwaway (not in the suite: 75 to 134 s a level): LA1.6, LA3.9 and LA7.9 played for
+  their whole length (36,000 ticks each) with a rider who stands, no throw; LA1.6 showed Swarmer, Plunderer,
+  the Crow-Swarm's event, Pack Flanker, Heavy Shieldbearer and War Banner.
+- `reads.ts` asks a card's named numbers of views.enemyAttacks, then of views.behaviourAttacks by its name
+  (DV16, d79eb59 on agent/data-views, not on this tree): STATED by the data agent at 3:28 AM MT, its 267
+  numbers equal my stand-in table; so every stand-in is shadowed from the tick DV16 is on main, with no
+  change here. NOT MEASURED on a tree that holds DV16.
+- Answered to the elites (3:07 and 3:34 AM MT), their picks: their hand keeps a named elite in its band and
+  steps it away inside a ready card's least range; my pursuit is unchanged.
+
+**Addendum 009 (the lead's two mails of 3:06 and 3:08 AM MT)**
+
+- STATED from a search of my folders: one reader of solids, `src/sim/enemies/index.ts` l.247, through
+  `solidsOf(state)` (a flying body reads none); the Host's `way` and `step` and the module's clip of bodies
+  use that one. No file of mine reads `state.field.solids` bare. `spawnChild` asks `field.freePlace`. The
+  director reads no solid. So a prop that `solidsOf` leaves out stops no body of mine, with no change here.
+
+**PICKS**: none new; one falls (bodies.ts, `mark`). 69 lines in 16 files.
+
+**NOT DONE**
+
+- The other measures of the hands' cards (202 stand-ins by the count 267 less 65, the first STATED from my
+  1:47 AM section) stand until DV16 is on main; then the tables are to be taken out of the files (they are
+  shadowed, not gone), and my three settings read by their names (flier_orbit_L, burrower_soil_travel_s,
+  summoner_retreat_inside_L).
+- A card of two cuts is still known by its Tell's first word (bodies.ts l.166, a PICK); the attack card's
+  mark count would say it, but a mark's count is not a cut's count by any line I found.
+- The NOT DONE list of the 2:48 AM section stands, less its second line (the reader's guess).
+
 ## Dec 3, 2026, 2:48 AM MT. ENEMIES, the wiring rev (on main d3960359): the reader, the Host, the director's sweep, M9's mend
 
 MEASURED on this rev's tree: `npm test` (the plan-values check, tsc --noEmit, vitest run) exit 0: 220 files,

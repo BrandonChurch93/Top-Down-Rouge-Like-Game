@@ -9,7 +9,7 @@ import {
   PROP_CLASSES, shapeBox, SHOWN_STATUSES, solidCircle, solidsOf, stubModules, WEAPON_BEATS,
 } from '../../../src/sim/contract/index';
 import type {
-  AnyShape, Barrier, BarrierAsk, BossFight, CardsModule, EnemyForm, SimEvent, Solid, State, WeaponShape,
+  AnyShape, Barrier, BarrierAsk, BossFight, CardsModule, EnemyForm, EnemyHit, SimEvent, Solid, State, WeaponShape,
 } from '../../../src/sim/contract/index';
 
 const SMALL = settingNumber('prop_small_radius_L');
@@ -283,6 +283,25 @@ describe('contract 3: the box, the forms and the closed lists', () => {
     expect(events.map((x) => x.type)).toEqual(['enemyHit', 'attackBeat', 'hazardEnded', 'weaponFired', 'ringFell']);
     expect(events.every((x) => x.tick === state.clock.tick)).toBe(true);
     for (const x of events) expect([...EVENT_TYPES, ...CONTRACT_3_EVENTS]).toContain(x.type);
+  });
+});
+
+describe('contract 3A2: the Shock a hit spent', () => {
+  it('a request may say that it spent a Shock, and the event carries it as the request said it; absent stays absent', () => {
+    const { state, ctx, modules } = makeFixture({});
+    const e = modules.enemies.spawn(state, ctx, { body: 'none', form: 'regular', pos: state.rider.pos, hpMult: FULL, hp: null, slot: -1 });
+    const spent: EnemyHit = { enemyId: e.id, amount: e.hp, weapon: state.meta.start.loadout.starter, crit: false, shockSpent: true };
+    const plain: EnemyHit = { enemyId: e.id, amount: e.hp, weapon: state.meta.start.loadout.starter, crit: false };
+    // What a module that lands a hit does with it: the flag goes to the event only when the request holds it.
+    for (const hit of [spent, plain]) {
+      ctx.emit({ type: 'enemyHit', id: hit.enemyId, weapon: hit.weapon, amount: hit.amount, crit: hit.crit, pos: { ...e.pos }, ...(hit.shockSpent ? { shockSpent: hit.shockSpent } : {}) });
+    }
+    const events = ctx.takeEvents().filter((x): x is Extract<SimEvent, { type: 'enemyHit' }> => x.type === 'enemyHit');
+    expect(events.map((x) => x.shockSpent)).toEqual([true, undefined]);
+    expect(events.map((x) => 'shockSpent' in x)).toEqual([true, false]);
+    // The request and the event say it with the same type: `true` or absent. tsc holds these two lines.
+    const same: [EnemyHit['shockSpent']] extends [Extract<SimEvent, { type: 'enemyHit' }>['shockSpent']] ? true : false = true;
+    expect(same).toBe(true);
   });
 });
 

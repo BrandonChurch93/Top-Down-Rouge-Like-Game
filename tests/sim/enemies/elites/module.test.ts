@@ -5,8 +5,8 @@
 // The bed is the enemies' own (../driver.ts); the distances and the time are the cards' numbers, by their keys.
 import { describe, expect, it } from 'vitest';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
-import { bodiesOf, hazardsOf, makeBed } from '../driver';
-import { idByName } from './bed';
+import { hazardsOf, makeBed } from '../driver';
+import { idByName, walkerOf } from './bed';
 
 const probe = makeBed();
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
@@ -49,7 +49,8 @@ describe('the named elites in the real module', () => {
     const bed = makeBed();
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(card.elite).id, 'namedElite', { x: rider.x + far, y: rider.y });
-    const regular = bodiesOf(bed).find((b) => b.form === 'regular')!;
+    // A walking regular of the elite's own land: the body every rally's When line names.
+    const regular = { body: idByName(walkerOf(idByName(card.elite).land)).id };
     // Behind the elite, half the rally's reach from it: in the rally and farther from the rider than its caster.
     const by = bed.put(regular.body, 'regular', { x: e.pos.x + card.rally!.reach / 2, y: e.pos.y });
     let laid = false;
@@ -75,7 +76,8 @@ describe('the named elites in the real module', () => {
     const bed = makeBed();
     const rider = bed.state.rider.pos;
     const e = bed.put(idByName(NAME).id, 'namedElite', { x: rider.x + far, y: rider.y });
-    const regular = bodiesOf(bed).find((b) => b.form === 'regular')!;
+    // A walking regular of the elite's own land: the body every rally's When line names.
+    const regular = { body: idByName(walkerOf(idByName(card.elite).land)).id };
     // The regular stands beside her, off the line to the rider, so that its own way to the rider does not lead
     // through her: the module's separation moves a body another walks into, tether or none (MEASURED: a
     // linked regular set behind her on that line carried her past the tether; that push is the module's).

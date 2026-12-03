@@ -1,0 +1,105 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Ironclad Captain of EN3 (EN3-1, the top left figure); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose feet the script cannot read alone, the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the body, where a thing lies on the ground in front of it. 'notInUse' names the sheets that stay in original/ with their bytes untouched and are cut into no key.",
+ "reference": {
+  "key": "EN3-1 Ironclad Captain",
+  "heightPx": 374
+ },
+ "canvas": {
+  "width": 1000,
+  "height": 800,
+  "footX": 500,
+  "footY": 680
+ },
+ "sheets": {
+  "t2_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "move-5",
+   "move-6"
+  ],
+  "t2_idle.png": [
+   "cal",
+   "idle-1",
+   "idle-2",
+   "idle-3"
+  ],
+  "t1_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3",
+   "arrival-4"
+  ],
+  "t1_rallytell.png": [
+   "cal",
+   "rally-tell-1",
+   "rally-tell-2",
+   "rally-tell-3",
+   "rally-tell-4"
+  ],
+  "t2_rallystrike.png": [
+   "cal",
+   "rally-strike-1",
+   "rally-strike-2",
+   "rally-strike-3",
+   "rally-strike-4"
+  ],
+  "t1_rallyrecovery.png": [
+   "cal",
+   "rally-recovery-1",
+   "rally-recovery-2",
+   "rally-recovery-3"
+  ],
+  "t1_cleavetell.png": [
+   "cal",
+   "cleave-tell-1",
+   "cleave-tell-2",
+   "cleave-tell-3",
+   "cleave-tell-4"
+  ],
+  "t1_cleavestrike.png": [
+   "cal",
+   "cleave-strike-1",
+   "cleave-strike-2",
+   "cleave-strike-3",
+   "cleave-strike-4"
+  ],
+  "t1_cleaverecovery.png": [
+   "cal",
+   "cleave-recovery-1",
+   "cleave-recovery-2",
+   "cleave-recovery-3"
+  ],
+  "t1_hit.png": [
+   "cal",
+   "hit-1",
+   "hit-2",
+   "hit-3"
+  ],
+  "t1_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4"
+  ]
+ },
+ "stance": {},
+ "ground": {
+  "cleave-strike-4": 585,
+  "death-2": 580,
+  "death-3": 580,
+  "death-4": 580
+ },
+ "notInUse": {
+  "note": "A sheet that stays in original/ with its bytes untouched and is cut into no key (RECIPE.md says what it lacked).",
+  "sheets": [
+   "t1_move.png",
+   "t1_idle.png",
+   "t1_rallystrike.png"
+  ]
+ }
+}

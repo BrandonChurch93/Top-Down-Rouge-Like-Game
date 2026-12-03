@@ -5,8 +5,9 @@
 // boss_kill_proc_every_share of its health (D14). Attack speed shortens the tick; Area scales the radius;
 // a crit rolls for each foe on each tick.
 import type { Json } from '../contract/index';
-import { cycle, foes, hit, inCircle, killEffects, num, ownList, row, rowFlag, rowHas, strikeProps } from './frame';
+import { beat, cycle, foes, hit, inCircle, killEffects, num, ownList, row, rowFlag, rowHas, show, strikeProps } from './frame';
 import type { Fire, WeaponDef } from './frame';
+import { payHalo } from './mutation';
 import { radial } from './shapes';
 
 /** One paid heal of the rolling second: the tick it was paid and the health restored. */
@@ -35,17 +36,25 @@ function healFor(f: Fire, kills: number): void {
 }
 
 function tick(f: Fire): void {
-  if (!cycle(f, row(f, 'tick_s'))) return;
   const at = f.state.rider.pos;
   // A rider-centred radial: Area scales it under the radial cap (BALANCE-build.md l.36), as shapes.ts has it.
   const radius = radial(f, row(f, 'radius_L'));
+  // For the scene (contract 3, W1): the smoke stands round the knight all the time the weapon is carried.
+  show(f, 'smoke', { kind: 'circle', x: at.x, y: at.y, r: radius }, { from: f.slot.since, until: f.now });
+  // The circle's tick is no attack's start: it sends no `fire`; the beat `burn` is sent below.
+  if (!cycle(f, row(f, 'tick_s'), true, null)) return;
   const damage = row(f, 'damage');
   const smite = rowFlag(f, 'smite');
   const heals = rowHas(f, 'heal_per_kill');
   let kills = 0;
   strikeProps(f, (b) => inCircle(b, at.x, at.y, radius));
+  const inside = foes(f.state).filter((b) => inCircle(b, at.x, at.y, radius)).sort((a, b) => a.id - b.id);
+  // PICK (game-plan/SOUND.md l.322, "once for the whole circle when it burns, however many foes are inside;
+  // no play for each foe and none for each tick of damage"): the beat `burn` is sent once on a tick of the
+  // circle that burns one foe or more, and on no tick that burns none.
+  if (inside.length > 0) beat(f, 'burn', at);
   // Stable id order (BALANCE-build.md l.200: deaths are processed in stable id order).
-  for (const e of foes(f.state).filter((b) => inCircle(b, at.x, at.y, radius)).sort((a, b) => a.id - b.id)) {
+  for (const e of inside) {
     const before = e.hp;
     // For a guard: a field, an area hit; its centre is the knight's place.
     const result = hit(f, e, damage, { smite, from: at, area: true });
@@ -54,7 +63,11 @@ function tick(f: Fire): void {
     // (BALANCE-weapons.md l.815; ENEMIES-bosses.md l.175): the one count of frame.ts, killEffects.
     kills += killEffects(e, before, result.killed);
   }
-  if (kills > 0) healFor(f, kills);
+  // "Resolve mutation before weapon on a shared kill" (BALANCE-build.md l.200): Halo first, then the Thurible.
+  if (kills > 0) {
+    payHalo(f.state, f.ctx);
+    healFor(f, kills);
+  }
 }
 
 export const censer: WeaponDef = { id: 'censer', key: 'censer', prefix: 'w', tick };
