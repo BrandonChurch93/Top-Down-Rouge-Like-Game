@@ -10,6 +10,7 @@ import type { Family } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import widths from '../../src/ui/face-widths.json';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 const missing = (widths as unknown as { missing: string[] }).missing;
 const marks: string[] = Object.values(CODE_MARKS);
@@ -22,9 +23,6 @@ function made(file: LayoutFile): Item[] {
   return compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale }).items;
 }
 const inside = (inner: Item['rect'], outer: Item['rect']): boolean => inner.x >= outer.x - EPS && inner.y >= outer.y - EPS && inner.x + inner.width <= outer.x + outer.width + EPS && inner.y + inner.height <= outer.y + outer.height + EPS;
-
-/** The time a walk of every carried file may take, in ms: a test's patience under a full run, not a number of the game. */
-const WALK_MS = 60_000;
 
 describe('the marks the face lacks are drawn by code', () => {
   it('the composer\'s marks are the face table\'s missing ones, each one', () => {
@@ -52,5 +50,5 @@ describe('the marks the face lacks are drawn by code', () => {
     }
     console.log(`code marks: ${caps} caps of ${files} layouts bear a mark the face lacks, each drawn by code`);
     expect(caps).toBeGreaterThan(0);
-  }, WALK_MS);
+  }, patience('codeMarksInCap'));
 });

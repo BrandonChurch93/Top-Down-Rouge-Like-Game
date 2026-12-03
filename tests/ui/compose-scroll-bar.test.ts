@@ -15,9 +15,8 @@ import { nameOf, words } from '../../src/ui/words';
 import rules from '../../src/data/ui/rules.json';
 import styles from '../../src/data/ui/styles.json';
 import { everyElement, layoutsOf, screenFolders, tally } from './fit/walk';
+import { patience } from './fit/patience';
 
-/** The time a walk of every carried file may take, in ms: a test's patience under a full run, not a number of the game. */
-const WALK_MS = 240_000;
 /** Less than this of a pixel is the arithmetic's own. */
 const NEAR = 1e-6;
 /** The record's own slack between a list's rows and its box, in its units (compose.py l.1438: `ch > bh + 0.01`). */
@@ -121,7 +120,7 @@ describe('the scroll bar of a list that scrolls', () => {
     expect(wrong).toEqual([]);
     console.log(`compose-scroll-bar: against the record's own rule (a bar where the file's content_h is more than its box): ${agreed} lists carry a bar in both, ${fits} in neither, 0 here alone; ${recordAlone} in the record alone (their rows as drawn end inside the box: only the foot's room of content_h reaches below it)`);
     console.log(`compose-scroll-bar: ${files} carried files with a list that scrolls; ${bars} lists carry the bar (at their top and at their last row), ${none} say no bar; ${least} thumbs at the least length; by screen: ${tally(lists)}`);
-  }, WALK_MS);
+  }, patience('scrollBarEveryList'));
 
   it('the bar under a mouse: the thumb dragged its whole way moves the list its whole way; a press on the track brings the thumb there, never past an end', () => {
     let tried = 0;
@@ -154,7 +153,7 @@ describe('the scroll bar of a list that scrolls', () => {
     }
     expect(tried).toBeGreaterThan(0);
     console.log(`compose-scroll-bar: the bar dragged and pressed on a list of ${tried} screens`);
-  }, WALK_MS);
+  }, patience('scrollBarMouse'));
 
   it('a list told to carry no bar draws none: two pills fewer, the list as it was', () => {
     let turned = 0;
@@ -175,5 +174,5 @@ describe('the scroll bar of a list that scrolls', () => {
       turned += 1;
     }
     expect(turned).toBeGreaterThan(0);
-  }, WALK_MS);
+  }, patience('scrollBarNone'));
 });
