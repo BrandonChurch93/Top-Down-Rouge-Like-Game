@@ -1,11 +1,11 @@
-// S6 of work/PHASE-1-MAP.md, 3.8, inside the loop of the rules (src/sim/loop): the boss module in the registry
+// S6 of work/PHASE-1-MAP.md, 3.8, inside the loop of the rules (src/sim/loop): the boss module in a registry
 // with the stubs of the other modules, run by step() from the Ride's start through the first fight.
 // It checks what the unit tests cannot: that the loop's steps 6 and 14 drive the module as the contract says,
 // that the wave clock stands for the warning and the fight and runs again after the kill, and that the run,
 // boss and all, plays back to the same hashes from its replay file.
 // Every expected number is read from the data.
 import { describe, expect, it } from 'vitest';
-import { buildModules, checkReplay, createSim, enemyById, firstRideStart } from '../../../src/sim/index';
+import { checkReplay, createSim, enemyById, firstRideStart, stubModules } from '../../../src/sim/index';
 import type { Modules, Sim, SimEvent } from '../../../src/sim/index';
 import { boss } from '../../../src/sim/boss/index';
 import { TEST_WEAPON } from './helpers';
@@ -18,7 +18,9 @@ const SEED = 7;
  * way once a tick, for a share of its health read from the data, through boss.damage.
  */
 function registry(strikes: boolean): Modules {
-  const modules = buildModules();
+  // The stubs by name, not the registry of src/sim/index.ts: that one changes as each module lands, and a real
+  // cards module opens a hand at the payout, which closes the gate until an input answers it.
+  const modules = stubModules();
   modules.boss = boss;
   if (!strikes) return modules;
   modules.weapons = {
