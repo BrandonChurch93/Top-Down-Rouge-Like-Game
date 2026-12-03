@@ -7,7 +7,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
-import type { Ctx, DataId, Derived, Enemy, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
+import type { Ctx, DataId, Derived, Enemy, EnemiesModule, Json, JsonObject, Slot, State, Tick, Vec } from '../contract/index';
 
 // ---------------------------------------------------------------------------------------------------
 // Units (no number of the game)
@@ -350,20 +350,32 @@ export function takeKills(): Kill[] {
 }
 
 /**
- * D14, the ONE count of a boss's kill effects (the contract's revision 1, line 13; ENEMIES-bosses.md l.175):
- * the whole steps of boss_kill_proc_every_share of its full health a boss has lost at a health `hp`. Every
- * kill effect of this module counts a boss by these steps and by nothing else; the boss keeps no count.
+ * D14, the ONE count of a boss's kill effects (the contract's revision 1, line 13; ENEMIES-bosses.md l.175,
+ * and l.601 for a giant): the whole steps of boss_kill_proc_every_share of its full health a boss or a giant
+ * has lost at a health `hp`. Every kill effect of this module counts them by these steps and by nothing
+ * else; the boss module keeps no count.
  */
 export function bossSteps(e: Enemy, hp: number = e.hp): number {
   return Math.floor((e.maxHp - Math.max(hp, 0)) / e.maxHp / num('boss_kill_proc_every_share'));
 }
 
 /**
+ * True for a body whose kill effects go by health steps: a boss, and a giant as a boss (ENEMIES-bosses.md
+ * l.601, "They run every boss rule of section 1", and l.175 stands in section 1; the lead's ruling of Dec 2,
+ * 2026, 8:05 PM MT): a body the boss module owns whose form is 'boss' or 'giant'. A body, or its record in
+ * state.departed.
+ */
+export function stepped(e: Pick<Enemy, 'form' | 'owner'>): boolean {
+  return e.owner === 'boss' && (e.form === 'boss' || e.form === 'giant');
+}
+
+/**
  * The kill effects a loss of health sets off, read after the damage: one for a body it killed; for a boss
- * one for each step its health went past since `before` (its death is the last of those steps, not one more).
+ * or a giant (stepped) one for each step its health went past since `before` (its death is the last of
+ * those steps, not one more).
  */
 export function killEffects(e: Enemy, before: number, killed: boolean): number {
-  if (e.form !== 'boss') return killed ? 1 : 0;
+  if (!stepped(e)) return killed ? 1 : 0;
   return bossSteps(e) - bossSteps(e, before);
 }
 
@@ -533,8 +545,8 @@ function controlShare(e: Enemy): number {
  */
 export interface Control { share: number; slowMax?: number; freezeMaxS?: number }
 
-/** What a control needs of a firing: the tick and the run's services. */
-export type Clock = Pick<Fire, 'now' | 'ctx'>;
+/** What a control needs of a firing: the tick, the run's services and the state. */
+export type Clock = Pick<Fire, 'now' | 'ctx' | 'state'>;
 
 /**
  * A Freeze that is no weapon's, on one body (the contract's revision 1: the Stillwater Phial,
@@ -560,9 +572,18 @@ export function freezeFrom(c: Clock, e: Enemy, freezeS: number, hardSlow: number
 }
 
 /**
- * Freeze. A regular or an elite stops (stunUntil); its Chill is consumed; immunity follows the thaw.
- * PICK (BLD l.73, LR67): a giant or a boss may hard-freeze only outside a committed tell, which this module
- * cannot see; it always takes the substituted slow (hard_body_control_slow) for the resisted length.
+ * True while a hard body has a committed hostile tell or strike (LR67, BALANCE-build.md l.96): a hazard of
+ * its own that is in its tell or live (the lead's ruling, Dec 2, 2026, 7:44 PM MT).
+ */
+function committed(state: State, e: Enemy): boolean {
+  return state.hazards.some((h) => h.ownerId === e.id && h.owner === e.owner && (h.phase === 'tell' || h.phase === 'live'));
+}
+
+/**
+ * Freeze. The body stops (stunUntil); its Chill is consumed; immunity follows the thaw. An elite, a giant
+ * and a boss take it for boss_freeze_resistance of its length. A giant or a boss hard-freezes only with no
+ * committed tell or strike (LR67); with one it takes the substituted slow (hard_body_control_slow) for the
+ * resisted length, and the immunity all the same.
  */
 export function freeze(f: Clock, e: Enemy, control?: Control): void {
   if (!alive(e)) return;
@@ -573,7 +594,7 @@ export function freeze(f: Clock, e: Enemy, control?: Control): void {
   s.chill = [];
   delete s.chillShare;
   s.freezeImmuneUntil = until + f.ctx.ticks(num('status_freeze_immunity_s'));
-  if (hardBody(e)) {
+  if (hardBody(e) && committed(f.state, e)) {
     slow(f, e, num('hard_body_control_slow'), until);
     return;
   }
@@ -636,18 +657,27 @@ export function root(f: Fire, e: Enemy, seconds: number): void {
   s.rootUntil = Math.max(s.rootUntil ?? 0, until);
 }
 
+/** The contract's enemies.pushShare: the share of a push a body takes on this tick, for its class and its pose. */
+type PushShare = (state: State, ctx: Ctx, enemy: Enemy) => number;
+
 /**
  * Push a body away from a point (a pull: a negative distance). The recipient table of BLD l.67: full on an
  * ordinary body, elite_push_root_share on a Heavy regular and an elite, none on a giant or a boss; never
  * more than control_push_cap_L.
- * PICK (BLD l.71, l.72): the named elite's quarter push while moving and the planted poses are the enemy
- * cards'; this module cannot see a pose and asks the class ceiling.
+ * The share by pose (BLD l.107, l.108: a named elite's quarter push while moving, its half in a named
+ * recovery, none in a planted tell or strike) is the enemies' to tell: the contract's
+ * `enemies.pushShare(state, ctx, enemy)` is asked when the module has it, and its answer stands in place of
+ * the class share here; without it this module cannot see a pose and takes the class ceiling.
  * The contract's revision 1 (SharedStatus.push): the asked displacement is left in
  * enemy.status.push {x, y, tick} for the body's owner to apply and clear in its next move.
  */
 export function push(f: Fire, e: Enemy, from: Vec, distance: number): void {
   if (!alive(e) || hardBody(e) || distance === 0) return;
-  const share = isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1;
+  // The call is the contract's (the lead's ruling of Dec 2, 2026, 8:01 PM MT); read through a type of this
+  // module's own so that it stands with the contract's line and before it.
+  const enemies: EnemiesModule & { pushShare?: PushShare } = f.ctx.modules.enemies;
+  const share = enemies.pushShare?.(f.state, f.ctx, e) ?? (isBig(e) || e.hpClass === 'Heavy' ? num('elite_push_root_share') : 1);
+  if (share <= 0) return;
   const cap = num('control_push_cap_L');
   const d = Math.max(-cap, Math.min(cap, distance * share));
   const dx = e.pos.x - from.x;

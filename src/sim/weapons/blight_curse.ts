@@ -7,7 +7,7 @@
 // which strikes the nearest foe within the jump range of the dead foe and jumps w_curse_pest_jumps times.
 // Area, Projectile count, Duration and pierce do nothing; a crit rolls for each strike.
 import type { Enemy, Json, JsonObject, Tick } from '../contract/index';
-import { addRot, aimable, animScale, bossSteps, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row, rowHas, send } from './frame';
+import { addRot, aimable, animScale, bossSteps, cycle, foes, hit, nearest, num, ownList, ownNumber, periodS, row, rowHas, send, stepped } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { settingFlag } from '../../data/index';
 
@@ -105,12 +105,12 @@ function bursts(f: Fire, threads: Thread[], marks: Mark[]): Mark[] {
     if (left) {
       // Dead inside its Rot time: one burst; a removal (credit false) bursts into nothing. For a boss
       // (BALANCE-weapons.md l.112; ENEMIES-bosses.md l.175) its death is the last of its steps, not one more.
-      if (left.credit && left.tick < m.until) born = left.form === 'boss' ? m.all - m.steps : 1;
+      if (left.credit && left.tick < m.until) born = stepped(left) ? m.all - m.steps : 1;
     } else if (m.until <= f.now) {
       // Its Rot time ran out before it died: cursed no more.
     } else if (e === undefined) {
       // It left the list with no record of the tick before: nothing to burst from.
-    } else if (e.form === 'boss' && !e.gone) {
+    } else if (stepped(e) && !e.gone) {
       // A cursed boss bursts once for each whole boss_kill_proc_every_share of its full health it has lost
       // since the last look (the one count of frame.ts, bossSteps).
       const steps = bossSteps(e);

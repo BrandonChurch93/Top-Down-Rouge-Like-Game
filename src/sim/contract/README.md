@@ -79,6 +79,7 @@ When an overlay closes at the gate, the loop opens what waits, with no live tick
 | enemies, boss | `enemies.kill(id, weapon)` | a death: the kill count, `field.drop(enemy, true)`, `chests.drop(pos, 'elite')` for an elite, `enemyKilled` with `credit: true`, `noteDeparture`. The middle boss's chest is dropped by the boss: `chests.drop(pos, 'boss')` |
 | boss, director | `enemies.remove(id, how)` | the field clearing (`clearedOnScreen` calls `field.drop(enemy, false)`; `silent` nothing), the withdrawal, the fade; `noteDeparture` with credit false |
 | rider (Rise again), weapons | `enemies.push?.(from, radius, distance)` | revision 1: a push of every body in a circle, left in `enemy.status.push` for the owner's next move |
+| weapons | `enemies.pushShare?.(enemy)` | after revision 1: the share of a push the body takes for its class and its pose; read only |
 | rider (`hurt`) | `weapons.block?.(hit)` | revision 1: the Iron Bulwark, after the safety windows and the model's way, before armour |
 | rider (Rise again) | `boss.rest?.(seconds)` | revision 1: the boss's rest of `revive_boss_rest_s` (exact-rules J10) |
 | field | `weapons.freeze?.(enemyId, freezeS, hardSlow, hardSlowS, source)` | revision 1: the Stillwater Phial, for each body in its reach |
@@ -181,6 +182,7 @@ One commit, `The contract, revision 1`. Additive: each new call is an optional m
 | 15 | `enemies.kill` drops an elite's chest only (the boss drops its own); the two counts of `fieldCleared` | `modules.ts`, `events.ts` (words) |
 | 16 | `chests.payUnopened` gives the RAW sum; the field credits it at the clear with the land and Gold gain multipliers once. `field.addGold` takes raw gold | `modules.ts` (words) |
 | 17 | A hit on a gone or untargetable body is turned away in `enemies.damage`, for the boss's bodies too: one place | `modules.ts` (words) |
+| after | `EnemiesModule.pushShare?(state, ctx, enemy): number` (Dec 2, 8:01 PM MT, after the revision's commit): the share of a push a body takes for its class and its pose on this tick (`BALANCE-build.md` l.102 to l.112). D fills it; C's frame asks it for a weapon's own push in place of `elite_push_root_share`. The stub holds none | `modules.ts` |
 | - | `CheckpointWhy` takes `discovery` and `runnerExit` (exact-rules H2); `VIEW_UNITS_PER_L` moved to `inputs.ts`; Save and leave ends nothing | `types.ts`, `inputs.ts`, this page |
 
 **The kill's credit (the manager's ruling of Dec 2, 2026, 7:08 PM MT; `GAME-PLAN-exact-rules.md` l.99, G4; `BALANCE-build.md` l.200 and l.213).** The kill's credit has three kinds, not two.
