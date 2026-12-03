@@ -123,6 +123,19 @@ export interface Host {
    */
   ended?(e: Enemy, end: RuleEnd): void;
   /**
+   * The land rules' say of a card's aim (LandRule.aim), asked by a hand where it takes its aim: absent
+   * while no rule of the list has one, and in a bed of one hand.
+   */
+  aim?(e: Enemy, heading: string, plain: Vec): Vec | null;
+  /**
+   * A land rule's start before the hand's own (LandRule.start): absent while no rule of the list has one.
+   * A hand asks it once its card is ready but for the feet's own "When", the place and the way out.
+   * 'none': no rule took the tick, the hand goes on as ever. 'step': a rule took the body's place and began
+   * a step; the hand does nothing more and says `busy`. 'wait': a rule took the tick with no place (it
+   * waits for one); the hand begins no card on this tick and moves as ever.
+   */
+  ruleStart?(e: Enemy, ready: () => readonly Laid[] | null): 'none' | 'wait' | 'step';
+  /**
    * The place is given back: said by a hand with `places` on the tick the last possible damage of the card
    * is over; twice does nothing. The module gives it back itself when the body is gone, and for every body
    * of a hand without `places` by its own rule (the stage, the hazards that can still hurt, `keeps`).
@@ -262,5 +275,39 @@ export interface LandRule {
   died?(state: State, ctx: Ctx, host: Host, e: Enemy): void;
   /** Once a tick, before any body thinks, beside the hands' own tick; whether bodies stand or none. */
   tick?(state: State, ctx: Ctx, host: Host): void;
+  /**
+   * The aim of a card, asked where the body takes it and before its lane, its place and its way out are
+   * asked (a Skirmisher's shot, a Charger's first leg; never a return leg): `plain` is the body's own unit
+   * bearing to the rider. A rule answers `plain` for a body it has no say of, a unit bearing of its own, or
+   * null: the card does not begin on this tick. The rules of the list are asked in the list's order, each
+   * with the answer of the one before it.
+   */
+  aim?(state: State, ctx: Ctx, host: Host, e: Enemy, heading: string, plain: Vec): Vec | null;
+  /**
+   * True while a step of the rule carries the body (asked once a tick for a body that is between its cards,
+   * after the push, the freeze and the stun): the rule moved it on this tick, the body's own think is not
+   * run, the body gives no touch and the place it holds stays its own. On the first tick the rule says
+   * false the body thinks as ever, from where it stands, with the place still its own: a card that begins
+   * keeps it, and the module gives it back on that tick's end otherwise. Through a freeze or a stun the rule
+   * is not asked: the place is kept, and the step goes on at the thaw if the rule says true again.
+   */
+  step?(state: State, ctx: Ctx, host: Host, e: Enemy): boolean;
+  /**
+   * A card of the body is ready to make an attempt (its cooldown over, its behaviour's cap free, the grace
+   * over, on screen, not held back), asked before the body's own feet are tested and before its place:
+   * `ready` reads the card's own "When" at `e.pos` as it stands when called and gives the shapes the card
+   * would lay from there, or null when it would not begin. A rule may set `e.pos` for the call and must set
+   * it back. True with the body's place taken by the rule itself (Host.place): a step began; the body does
+   * nothing more on this tick, gives no touch, and `step` is asked from the next tick on. True with no
+   * place taken: the rule waits (for a place); no card begins on this tick and the body moves as ever.
+   * False: the body goes on as ever.
+   */
+  start?(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readonly Laid[] | null): boolean;
+  /**
+   * Asked once a tick for a body of the module's own think that is between its cards, before a card may
+   * begin: true, and the rule marched the body on this tick (Host.step), so its cards and its pursuit are
+   * not run; the body's touch stands as the module wrote it.
+   */
+  march?(state: State, ctx: Ctx, host: Host, e: Enemy): boolean;
 }
 
