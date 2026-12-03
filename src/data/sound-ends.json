@@ -15,6 +15,7 @@
       "riderMoved": 6,
       "ringFell": 2,
       "ringLocked": 8,
+      "ringLocked.lord": 8,
       "runBegins": 9,
       "runEnded": 73,
       "scene.propOutOfView": 4,
@@ -22,7 +23,7 @@
       "weaponFired.last": 1,
       "weaponLaidDown": 3
     },
-    "lines": 233,
+    "lines": 241,
     "loops": 83
   },
   "ends": {
@@ -691,6 +692,10 @@
       },
       {
         "key": "*",
+        "trigger": "ringLocked.lord"
+      },
+      {
+        "key": "*",
         "trigger": "runEnded"
       }
     ],
@@ -698,6 +703,10 @@
       {
         "key": "*",
         "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "ringLocked.lord"
       },
       {
         "key": "*",
@@ -711,6 +720,10 @@
       },
       {
         "key": "*",
+        "trigger": "ringLocked.lord"
+      },
+      {
+        "key": "*",
         "trigger": "runEnded"
       }
     ],
@@ -718,6 +731,10 @@
       {
         "key": "*",
         "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "ringLocked.lord"
       },
       {
         "key": "*",
@@ -731,6 +748,10 @@
       },
       {
         "key": "*",
+        "trigger": "ringLocked.lord"
+      },
+      {
+        "key": "*",
         "trigger": "runEnded"
       }
     ],
@@ -738,6 +759,10 @@
       {
         "key": "*",
         "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "ringLocked.lord"
       },
       {
         "key": "*",
@@ -751,6 +776,10 @@
       },
       {
         "key": "*",
+        "trigger": "ringLocked.lord"
+      },
+      {
+        "key": "*",
         "trigger": "runEnded"
       }
     ],
@@ -758,6 +787,10 @@
       {
         "key": "*",
         "trigger": "ringLocked"
+      },
+      {
+        "key": "*",
+        "trigger": "ringLocked.lord"
       },
       {
         "key": "*",

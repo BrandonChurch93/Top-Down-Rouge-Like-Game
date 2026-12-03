@@ -27,7 +27,7 @@ test('lord fights: the view is what the reader makes of the lords\' lines; every
   assert.deepEqual(r.counts, prov.counts);
   assert.deepEqual(view.order, levels.lands.map((l) => l.lord.name));
   assert.equal(prov.counts.lords, levels.lands.length);
-  let slots = 0;
+  let slots = 0, resets = 0;
   view.order.forEach((name, i) => {
     const f = view.lords[name], land = levels.lands[i], p = prov.lords[name];
     assert.equal(f.land, land.code);
@@ -44,6 +44,9 @@ test('lord fights: the view is what the reader makes of the lords\' lines; every
       slots += loop.length;
     });
     assert.ok(fo.includes(`Plain fallback: ${f.fallback}.`) && fo.includes(`Signature: ${f.signature}.`), name);
+    // the place of a reset is the close of the line; a lord without one has a line that says no reset
+    if (f.reset !== null) { assert.ok(fo.endsWith(`Reset in the ${f.reset}.`), name); resets++; }
+    else assert.ok(!/reset/i.test(fo), name);
     assert.ok(codes.includes(f.fallback) && codes.includes(f.signature), name);
     if (f.helpers === null) assert.ok(he.includes('**: None. '), name);
     else {
@@ -59,6 +62,8 @@ test('lord fights: the view is what the reader makes of the lords\' lines; every
     if (f.firstClear.opensLand !== null) assert.equal(levels.lands.find((l) => l.code === f.firstClear.opensLand).name, f.firstClear.words);
   });
   assert.equal(slots, prov.counts.slots);
+  assert.equal(resets, prov.counts.resets);
+  assert.ok(resets > 0);
   // each land but the last is opened by the lord of the land before it; the last lord opens no land
   assert.deepEqual(view.order.map((n) => view.lords[n].firstClear.opensLand), [...levels.lands.slice(1).map((l) => l.code), null]);
   assert.equal(new Set(view.order.map((n) => view.lords[n].firstClear.mount)).size, view.order.length);
@@ -67,6 +72,10 @@ test('lord fights: the view is what the reader makes of the lords\' lines; every
 test('lord fights: a line that no longer reads so stops the reader by name; nothing is fallen back to', () => {
   const first = view.order[0], p = prov.lords[first], f = view.lords[first];
   fails({ lines: swap(p.fightOrder, (l) => l.replace('Plain fallback: ', 'Fallback: ')) }, /the line "Fight order" of .* no longer reads/);
+  // a reset said in other words, or said twice, stops the reader
+  const withReset = view.order.find((n) => view.lords[n].reset !== null), pr = prov.lords[withReset];
+  fails({ lines: swap(pr.fightOrder, (l) => l.replace(/Reset in the /, 'Resets at the ')) }, /speaks 1 times of a reset and no longer ends/);
+  fails({ lines: swap(pr.fightOrder, (l) => l + ' ' + l.slice(l.lastIndexOf('Reset in the '))) }, /speaks 2 times of a reset/);
   fails({ lines: swap(p.fightOrder, (l) => l.replace(`Signature: ${f.signature}.`, 'Signature: ZZ9.')) }, /the signature names ZZ9, which is no card of/);
   fails({ lines: swap(p.fightOrder, (l) => l.replace(`I: ${f.phases[0][0]}, `, 'I: the first, ')) }, /which is no card code/);
   fails({ lines: swap(p.fightOrder, (l) => l.replace('- **Fight order**: ', '- **Order**: ')) }, /holds 0 lines "Fight order"/);

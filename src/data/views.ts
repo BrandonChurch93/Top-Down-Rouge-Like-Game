@@ -11,10 +11,12 @@ export interface TimesByLength { label: string; levelLength_s: number; times_s: 
 /** A value that stands only in the plan's prose: one number (value) or several in the order of the words (values). */
 export interface ProseValue { unit: string; raw: string; readFromProse: boolean; value?: number; values?: number[]; overridden?: boolean }
 export type ProseValueName =
+  | "CaptainBraceKnockback"
   | "CaptainRallyTargets"
   | "GuardMultiplier"
   | "HitFlash_lasts_s"
   | "HitFlash_s"
+  | "StartGap"
   | "WarningBudget"
   | "bell_chain_jump_gap_s"
   | "boss_arena_band_L"
@@ -113,6 +115,7 @@ export type ProseValueName =
   | "rune_stone_jump_gap_s"
   | "skip_credit_least_xp"
   | "stampede_lane_wide_L"
+  | "status_icon_L"
   | "swarmer_hooks_in_progress_max"
   | "swarmer_hooks_in_progress_max_from_land"
   | "tell_key_curve_x1"
@@ -504,6 +507,12 @@ export interface EliteTrimMeasures { name: string; card: string; trim: string; c
 /** The three class words of a Bestiary entry in capitals, as the capitals lines menu.codex.health, menu.codex.damage and menu.codex.speed show them. */
 export interface BestiaryEntryClasses { health: string; damage: string; speed: string }
 /** What the Runner of a land spills and how long it can be out of reach: the settings of the plan's pattern of a role's card (role, then name), and its other spills by the event's own name. */
+/** What opens an entry of the store or a mount: the words of the plan's cell and their parts. A part the words do not give is null. */
+export interface Unlock { table: string; words: string; kind: string; land: string | null; level: number | null; achievement: string | null; lord: string | null; starter: boolean }
+/** A value no line of the plan gives: a word laid by an order, with its source (it opens with the mark of a pick). */
+export interface PickValue { value: string; source: string }
+/** The charge a single purchase gives: the setting's name and its number. */
+export interface SingleCharge { chargeSetting: string; charges: number }
 export interface RunnerLand { boss: string; runner: string; unreachable_max_s: number; spill: { pouches: number; coins: number }; events: Record<string, { pouches?: number; coins?: number }> }
 /** The two sentences of a Bestiary entry: the body by the catalogue's id, its shown name, land and kind, and which of the plan's three places holds the words (rosters, lords or text). */
 export interface BestiaryEntryWords { id: string; name: string; land: string; kind: string; from: 'rosters' | 'lords' | 'text'; lore: string; healthCaps?: string }
@@ -530,7 +539,7 @@ export type LordFightName =
 /** The helpers a lord calls: the body (a Bestiary id), how many a call brings, the most alive at once and the plan's words for that cap, the card that calls them, the rest after a call, and the helper's own attack where the lord's line gives it. */
 export interface LordHelpers { body: string; words: string; count: number; cap: number; capBy: string; calledBy: string; postCallRest_s: number; regular?: { attack: string; lane_L: number; tell_s: number; charge_s: number; recovery_s: number } }
 /** A lord's fight: the card codes of each phase's loop, the card used once at a phase's entry (or null), the plain fallback, the signature, the helpers (or null) and what the first clear gives. */
-export interface LordFight { land: string; name: LordFightName; phases: string[][]; phaseEntry: (string | null)[]; fallback: string; signature: string; helpers: LordHelpers | null; firstClear: { mount: string; picture: string; opensLand: string | null; words: string } }
+export interface LordFight { land: string; name: LordFightName; phases: string[][]; phaseEntry: (string | null)[]; fallback: string; signature: string; reset: string | null; helpers: LordHelpers | null; firstClear: { mount: string; picture: string; opensLand: string | null; words: string } }
 /** A per-land factor of the plan's table (BALANCE.md), by the setting's own name. */
 export type LandMultName =
   | "boss_hit_land_mult"
@@ -634,6 +643,8 @@ export interface Views {
   eliteTrimNumbers: { order: string[]; names: string[]; elites: Record<string, EliteTrimMeasures> };
   bestiaryClasses: { order: string[]; entries: Record<string, BestiaryEntryClasses> };
   runnerLands: { role: string; names: string[]; spillWords: string[]; order: string[]; byLand: Record<string, RunnerLand> };
+  picks: { order: string[]; values: Record<string, PickValue> };
+  unlocks: { cell: string; kinds: string[]; starterWord: string | null; order: string[]; locks: Record<string, Unlock>; singles: { order: string[]; bySingle: Record<string, SingleCharge> } };
   bestiaryWords: { order: string[]; entries: Record<string, BestiaryEntryWords>; lordClassCaps: { order: string[]; words: Record<string, string> }; healthCaps: Record<string, string> };
   lordRules: { gateShares: { order: LordGateShareName[]; shares: Record<LordGateShareName, LordGateShare> }; gateKeys_s: LordKeys; deathKeys_s: LordKeys; baseRest: LordBaseRest };
   lordFights: { file: string; order: LordFightName[]; lords: Record<LordFightName, LordFight> };
@@ -734,6 +745,24 @@ export function bestiaryHealthCaps(id: string): string {
 export function bestiaryClasses(id: string): BestiaryEntryClasses {
   const e = (views.bestiaryClasses.entries as Record<string, BestiaryEntryClasses | undefined>)[id];
   if (e === undefined) throw new Error('the Bestiary holds no body ' + id);
+  return e;
+}
+/** The word of a value no line of the plan gives, laid by an order, by its name (elite_boar_raider_weapon_hand). Throws for a name the picks do not hold. */
+export function pickWord(name: string): string {
+  const e = (views.picks.values as Record<string, PickValue | undefined>)[name];
+  if (e === undefined) throw new Error('the picks hold no value named ' + name);
+  return e.value;
+}
+/** What opens an entry of the store or a mount, by its id (greatsword, armour_default, mount_aurochs). Throws for an id neither table holds. */
+export function unlockOf(id: string): Unlock {
+  const e = (views.unlocks.locks as Record<string, Unlock | undefined>)[id];
+  if (e === undefined) throw new Error('neither the store nor the mounts hold ' + id);
+  return e;
+}
+/** The charge a single purchase gives, by its id (single_revive). Throws for another id. */
+export function singleCharge(id: string): SingleCharge {
+  const e = (views.unlocks.singles.bySingle as Record<string, SingleCharge | undefined>)[id];
+  if (e === undefined) throw new Error('the plan holds no single purchase ' + id);
   return e;
 }
 /** What the Runner of a land spills and how long it can be out of reach, by the land's code (LA1 to LA8). Throws for a land the plan holds no Runner of. */

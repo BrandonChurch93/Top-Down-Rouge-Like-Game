@@ -12,7 +12,7 @@
 // The cards this file reads are those of the behaviours the module's own code plays (OWN_ROLES: a cone that
 // stands, a lane the body travels). Every other body's cards are its hand's (./hands.ts): the nine other
 // behaviours', the event's and the sixteen named elites'. Such a body is read here for all but its cards.
-import { attackCard, attackCardForm, attackCardLaysMark, enemyAttack, enemyAttackHas, enemyAttackNumber, views } from '../../data/index';
+import { attackCard, attackCardForm, attackCardLaysMark, enemyAttack, enemyCardMeasures, enemyAttackHas, enemyAttackNumber, views } from '../../data/index';
 import type { AttackCard, EnemyAttackCard, EnemyCard, RosterBody, SettingName } from '../../data/index';
 import type { DamageClass, DataId, EnemyForm, SimData } from '../contract/index';
 import { planNumber } from './plan';
@@ -72,6 +72,8 @@ export interface CardDef {
   /** A cone's reach or a lane's length, and a lane's width. */
   reachL: number;
   widthL: number;
+  /** A lane's hurtbox: how deep the leading box is that the strike moves along the lane (l.133, l.144). */
+  depthL: number;
   halfAngle: number;
   /** True for a card of two cuts (Raking Pair, Crossing Pair); the turn of the second fan. */
   pair: boolean;
@@ -117,6 +119,15 @@ export function recoveryPushOf(heading: string): number | null {
   return named && enemyAttackHas(named, 'recoveryPushShare') ? enemyAttackNumber(named, 'recoveryPushShare') : null;
 }
 
+/**
+ * How deep a lane's leading hurtbox is: the Strike's own `deep_L` where the card names it (the Cut-in, "a
+ * 0.52 L deep hurtbox", ENEMIES-behaviours.md l.133); else the lane's width, as the Crossing Pair's one
+ * measure says of both ("a 0.52 L wide and deep leading body", l.144).
+ */
+function depthOf(heading: string, width: number): number {
+  return enemyCardMeasures[heading]?.['Strike']?.named['deep_L'] ?? width;
+}
+
 /** The card's heading when the data names its measures; null for a card read by position. */
 function namedCard(card: EnemyCard): EnemyAttackCard | null {
   return views.enemyAttacks.order.find((h) => h === card.heading) ?? null;
@@ -140,6 +151,7 @@ function namedCardDef(heading: EnemyAttackCard, regular: boolean): CardDef {
     cooldownS: n('cooldown_s'), tellS: n('tell_s'), strikeS: n('strike_s'), recoveryS: n('recovery_s'),
     reachL: n('reach_L'),
     widthL: kind === 'lane' ? n('laneWidth_L') : 0,
+    depthL: kind === 'lane' ? depthOf(heading, n('laneWidth_L')) : 0,
     halfAngle: kind === 'cone' ? radians(n('cone_deg')) / 2 : 0,
     pair,
     turn: pair && has('secondFanTurn_deg') ? radians(n('secondFanTurn_deg')) : 0,
@@ -176,6 +188,7 @@ function placedCardDef(card: EnemyCard, role: string, regular: boolean): CardDef
     cooldownS: timeOf(card.heading, 'cooldown_s'), tellS: timeOf(card.heading, 'tell_s'), strikeS: timeOf(card.heading, 'strike_s'), recoveryS: timeOf(card.heading, 'recovery_s'),
     reachL: need(card, 'reachL'),
     widthL: kind === 'lane' ? need(card, 'widthL') : 0,
+    depthL: kind === 'lane' ? depthOf(card.heading, need(card, 'widthL')) : 0,
     halfAngle: kind === 'cone' ? radians(need(card, 'coneDeg')) / 2 : 0,
     pair,
     turn: pair && kind === 'cone' ? radians(need(card, 'turnDeg')) : 0,
