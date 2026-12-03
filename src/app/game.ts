@@ -19,6 +19,7 @@ import { hudRowShare } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
 import { hasLayout, layoutMoments, loadLayout, loadedLayout } from '../ui/layouts';
 import type { LayoutElement, LayoutFile } from '../ui/layouts';
+import { widthsOwed } from '../ui/own-words';
 import { committedKit, ScreenPainter, STAND_IN_FACE } from '../ui/paint';
 import { nameOf, words } from '../ui/words';
 import { referenceWindow } from '../ui/window-rule';
@@ -221,6 +222,10 @@ export const createGame: CreateGame = (options): AppGame => {
     };
     let laid = bound(screen.id, whole, state, core.ui(), !core.fixed(), sibling, core.view());
     if (owed) { stale = true; return; }
+    // A binder that measures its own words asked for the widths' table before it had come (src/ui/own-words.ts,
+    // G3's seam): the screen is not laid until it has, as with a sibling's file, and is laid again then.
+    const table = widthsOwed();
+    if (table !== null) { pending.add(table); void table.finally(() => pending.delete(table)); stale = true; return; }
     // What stands on the HUD-safe border (src/ui/edge-marker.ts): the marker of a boss out of view, below the
     // boss's bar, and the attack-entry chevrons of an event's warning. Their form is the warning's composed marker.
     if (state !== null && LIVE.includes(screen.id)) {
