@@ -1,5 +1,48 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## GATE 19B (Dec 3, 2026, 2:44 AM MT), on GATE 19 d40ca017, holds origin/main d3960359
+
+The lead's mail of Dec 3, 2026, 2:35 AM MT: no file under research/ is the build's to edit, so the renewal of
+the plan's kept report (857d3e62, made on the order of 2:28 AM) is taken out, and the build keeps its own.
+
+- d7b16602: the revert of 857d3e62. MEASURED: `git diff --stat origin/main...HEAD -- research/` prints nothing
+  (0 lines): the branch's tree under research/ equals main's. The section GATE 19 below still tells of the
+  renewal; this section is what stands.
+- b59b4dea: `work/gate/m7-check_text_real_output.txt` (lent by that mail): the fresh report of the gate's M7
+  step on HEAD's plan (58 placeholders, 864 keys; 10 lines, no clock and no path in it). The gate's M7 line now
+  says two things, and neither fails it: the fresh report against the build's kept one, and how the plan's kept
+  one in research/ differs from the fresh one (the first two lines that differ are shown both ways).
+  `check_text_diff.md` is renewed by nobody and kept by nobody.
+- PICK, in the comment of `readTextCheck` (tools/lib/gate2.mjs; kit/05-ARCHITECTURE.md l.139, "only `keep` and
+  `status` write to tracked folders"): the gate does not write work/gate/ itself. Where the fresh report
+  differs from the build's kept one, or there is none, the line names the copy that renews it
+  (`cp out/work/gate/m7/research/round7/compose/list/check_text_real_output.txt
+  work/gate/m7-check_text_real_output.txt`), and a commit keeps it. Easy to undo: one write in tools/gate.mjs.
+
+MEASURED (this clone, Node v20.20.2):
+
+- `npm test -- --reporter=default --reporter=json` on b59b4dea: exit 0; 193 files, 2,738 passed, 0 failed, 34 skipped (2,772).
+- `npx tsc --noEmit`: exit 0. `npm run build`: exit 0; dist/ 698 files, 13,693,715 bytes.
+- `textCheckRun()` and `readTextCheck` on this tree, before the build's kept report was laid: "the build's
+  kept report work/gate/m7-check_text_real_output.txt is not there ...; to renew it: cp ..."; after: "the fresh
+  report equals the build's kept one (work/gate/m7-check_text_real_output.txt); the fresh report differs from
+  the plan's kept one, which the build does not edit (research/round7/compose/list/check_text_real_output.txt)
+  in 12 lines: l.1 fresh "Placeholders declared: 58", kept "Placeholders declared: 50"; l.2 fresh "Keys with
+  text: 792; rank card keys: 72; total keys: 864", kept "Keys with text: 710; rank card keys: 72; total keys:
+  782" and 10 more (said, no failure by itself)"; no fault.
+- STATED: "12 lines" counts lines by their number, and the fresh report is one line shorter than the plan's
+  kept one from l.3 on, so every later line counts; `git diff` of the two reads 3 lines in, 4 out.
+
+A correction to GATE 19's table of the 8 placeholders, from K1's mail of 2:40 AM MT (STATED, his search on
+agent/packs, not run here: src/packs/ is not on main): `{pack}` is named and filled in src/packs/owned.ts
+(l.15, l.16, l.62) and laid by src/packs/bind.ts, with a test (tests/packs/states.test.ts l.258). My search
+read src/ui and src/app only; the next one reads all of src/. What stays G's: no screen takes the notices yet.
+
+PICKS: no new mark (the PICKS comment of `readTextCheck` is longer).
+
+NOT DONE: a whole gate run (ordered for main once BATCH 1 LANDED is mailed). Marks as a line of the gate (from
+the first pack's landing).
+
 ## GATE 19 (Dec 3, 2026, 2:34 AM MT), on CONFIG LEVEL 1a0cc87d, holds origin/main d3960359
 
 The gate amendments of the lead's mail of Dec 3, 2026, 1:28 AM MT (BUILD-19, B to E) and the seams' owners'
