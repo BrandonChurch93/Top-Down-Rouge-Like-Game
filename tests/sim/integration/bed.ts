@@ -603,7 +603,7 @@ class Answers {
 export const COMPASS: readonly (readonly [number, number])[] = Array.from({ length: 16 }, (_, k) => [cos((k * TAU) / 16), sin((k * TAU) / 16)] as const);
 
 /** The knight's body, as the solids and a ring's wall stop it. */
-const BODY_L = data.number('rider_body_radius_L');
+export const BODY_L = data.number('rider_body_radius_L');
 
 /** The ring that holds the knight now: the locked ring of a fight that is on; null when none does. */
 function wallOf(state: State): { x: number; y: number; r: number } | null {
@@ -622,7 +622,7 @@ function solidsAbout(state: State, look: number): Solid[] {
  * rules slide a body by) and brought back inside the wall of a ring that holds him. A rider's reckoning and
  * no rule: it reads the state and writes nothing.
  */
-function rideOn(state: State, about: readonly Solid[], cx: number, cy: number, look: number): Vec {
+export function rideOn(state: State, about: readonly Solid[], cx: number, cy: number, look: number): Vec {
   const wall = wallOf(state);
   const most = wall === null ? 0 : Math.max(0, wall.r - BODY_L);
   let at: Vec = { x: state.rider.pos.x, y: state.rider.pos.y };
@@ -644,7 +644,7 @@ function rideOn(state: State, about: readonly Solid[], cx: number, cy: number, l
  * loses standing against a solid or a wall. So a free ride across the wanted way beats a ride into a corner,
  * and he goes round a solid by the side that keeps most of his way.
  */
-function clearSteer(state: State, x: number, y: number): readonly [number, number] | null {
+export function clearSteer(state: State, x: number, y: number): readonly [number, number] | null {
   // A look: a quarter of the view's width, as far as the kiter sees the bodies he turns from.
   const look = state.view.w / 4;
   const about = solidsAbout(state, look);
