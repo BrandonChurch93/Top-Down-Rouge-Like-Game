@@ -176,6 +176,31 @@ describe('the land\'s WarningBudget: one count of places across every card', () 
     expect(held.length).toBe(held[held.length - 1]! - held[0]! + 1);
     expect(between).toBeGreaterThan(0);
   });
+
+  it('a Rally counts while it is announced, and no longer: the place is the bearer\'s on the ticks of its tell alone', () => {
+    const bed = makeBed();
+    const heading = 'Rally, War Banner';
+    const reach = num(heading, 'range_L');
+    const bearer = set(bed, 'LA1', 'Warhorn Herald', 'regular', 0, reach + reach);
+    // An ally in the aura, out of its own card's reach of the rider.
+    const ally = bed.put(bodyId(bed.data, 'LA1', 'Boar Raider'), 'regular', { x: bearer.pos.x + reach / 2, y: bearer.pos.y });
+    ally.slowMult = 0;
+    const held: number[] = [];
+    const tells: number[] = [];
+    let struck = 0;
+    let left = levelTicks(bed);
+    while (left-- > 0 && struck === 0) {
+      bed.step();
+      const tick = bed.state.clock.tick;
+      if (placeOf(bearer) !== undefined) held.push(tick);
+      if (bearer.ai['st'] === 'tell') tells.push(tick);
+      if (bearer.ai['st'] === 'strike') struck = tick;
+    }
+    expect(struck, 'the Rally was struck').toBeGreaterThan(0);
+    expect(tells.length).toBe(bed.ctx.ticks(num(heading, 'tell_s')));
+    expect(held).toEqual(tells);
+    expect(placeOf(ally)).toBeUndefined();
+  });
 });
 
 /** Step to the first tick a body of the list holds a place, and say which do on that tick. */

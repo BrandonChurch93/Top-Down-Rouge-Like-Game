@@ -306,7 +306,8 @@ function freePlace(e: Enemy): void {
  * while a hand says the card keeps it (Hand.keeps) or a second cut of the module's own pair may follow the
  * recovery; and while a hazard of the body that can hurt is in its tell or live (a shot in flight; a pool,
  * l.268: "Reserve the original Skirmisher and warning place through the last live damage if there is a
- * pool"; a mark that hurts nothing holds none).
+ * pool"; a mark that hurts nothing holds none). The strike is named beside the hazards so that a tick of a
+ * strike on which no mark of it lies keeps the place as well.
  * PICK (ENEMIES-behaviours.md l.38 says nothing of a place whose body is gone while its shot still flies or
  * its pool still stands): the place is the body's and leaves with it. To undo: count the owners of such
  * hazards that are no longer on the field.
