@@ -419,10 +419,16 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         const isControl = el.role !== undefined && el.role !== 'read';
         // Only among the screen's own elements: inside a card or a row the layout's boxes are the sample's.
         const lines = top ? clearLines(el, file.elements) : el.lines ?? 1;
-        const mark = codeMark(words, rect, sizeAt(el, file) * scale, paint.color, off ? a / 2 : a);
+        // The room a word keeps free left and right (research/round7/compose/SCHEMA.md l.135, `pad`): its words
+        // lie, and are fitted, inside the box less that room, so a strip's word clears the strip's rivets.
+        // PICK (the same line: "default 8 on a control with a plate, else 0"): only a `pad` the file gives is
+        // kept; the default stands in no file of src/data/, and no number is typed here.
+        const [padL, padR] = Array.isArray(el.pad) ? [el.pad[0] ?? 0, el.pad[1] ?? el.pad[0] ?? 0] : [el.pad ?? 0, el.pad ?? 0];
+        const room = padL === 0 && padR === 0 ? rect : { ...rect, x: rect.x + padL * scale, width: Math.max(0, rect.width - (padL + padR) * scale) };
+        const mark = codeMark(words, room, sizeAt(el, file) * scale, paint.color, off ? a / 2 : a);
         if (mark !== null) items.push(...mark);
         else items.push({
-          kind: 'text', rect, text: words, color: paint.color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
+          kind: 'text', rect: room, text: words, color: paint.color, sizePx: sizeAt(el, file) * scale, weight: paint.weight,
           align: el.align === 'left' || el.align === 'right' ? el.align : 'center',
           valign: el.valign === 'top' || el.valign === 'bottom' || el.valign === 'middle' ? el.valign : lines > 1 && !isControl ? 'top' : 'middle',
           lines, lineHeight: el.line_height ?? 1, alpha: off ? a / 2 : a,
