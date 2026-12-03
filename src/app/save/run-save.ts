@@ -23,12 +23,7 @@ export type RunRead =
   | { kind: 'ready'; runId: string; why: string; state: State }
   | { kind: 'newer' | 'corrupt' | 'otherData'; why: string };
 
-// PICK (exact-rules l.119, H1: "A saved run stores its unique ID and seed"; the rules' state holds the seed
-// and no id, src/sim/contract/types.ts l.761): the save gives the id at the Ride's start, from the count of
-// rides this profile has begun and the run's seed. It is unique in a profile, and it is the receipt's key.
-export function runIdOf(ride: number, seed: number): string {
-  return `r${ride}-s${seed}`;
-}
+export { rideOf, runIdOf } from './run-id';
 
 /** The run's record body. The state is written as it stands (the rules' own order of keys). */
 export function runBody(runId: string, why: string, state: State, rules: SaveRules): string {

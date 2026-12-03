@@ -2,6 +2,205 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE LORDS' PHASES NAME THEIR ATTACKS (Dec 3, 2026, 7:48 AM MT)
+
+Rev 360a8300, one commit on 5c12da87. First of the NOT DONE of the d8477104 mail, by the lead's word of 7:39 AM
+MT. MANIFEST.json not moved. Files: src/ui/binders/codex_bestiary.ts, tests/ui/binders/codex_bestiary.test.ts,
+tests/ui/binders/codex_owed.json.
+
+- What was missing: a lord shown on the composed lord's page (Vane's) kept his phases' pictures and count and
+  lost every attack's name (`lacks`: "no phase attacks in src/data"; seven lords held by name as holes).
+- The data now holds it: `lordFightOfLand(land)` of src/data/index (each phase's loop of cards, each phase's
+  entry card, the fallback, the signature, the card that calls the helpers), and the catalogue's
+  'Bestiary / Attacks' names every card of a body by its `Card`.
+- PICK (game-plan/SCREENS-menus.md l.246: "all three ... phases on each lord's entry, with the visible change
+  and a new attack, from its own card"; l.264, Vane written out: Gate Sweep / Pike Wall / Banner Reversal and
+  Last Gate; which card is "a new attack" where a phase brings several is not written): `phaseCards(id)`: a
+  phase names the first card it brings that no earlier phase brought (its entry card, then its loop in order),
+  the fallback and the helpers' call card aside; and the signature, in the phase whose loop holds it. MEASURED:
+  for Vane the rule gives the plan's own line, and the four composed files' own words (a test holds it).
+- MEASURED, the rule's lines (card codes in brackets), printed from the built binder:
+  - Castellan Vane: Gate Sweep (V1) / Pike Wall (V3) / Banner Reversal + Last Gate (V5, V4)
+  - The Horned Warden: Root Snare (W3) / Cut Down the Trail (W5) / Crown in the Oak (W6)
+  - The Drowned Baron: Anchor Fall (B1) / Undertow Mooring (B4) / Empty Basin + The Toll Returns (B6, B5)
+  - Pharaoh of Dust: Twin Pillar Sight (D1) / Beneath the Crown (D3) / Crossed Horizons + Pillars of the Last Door (D5, D7)
+  - The Winter Sovereign: Boreal Sweep (F1) / Glacier Draws In (F3) / Glass Faults + Crown of Rime (F5, F7)
+  - The Ashen Monarch: Furnace Lance (A1) / Hung Chain (A6) / Ember Litany + Last Draught (A5, A7)
+  - The Gloaming Queen: Thorn Courtesy (G1) / Thorn Through Glass (G6) / Silver Footfall + Last Court (G7, G8)
+  - The Dawn Archon: Justiciar Point (R1) / Marble Sentence (R4) / A Terrace Apart + First Light (R8, R6)
+  The Warden's third phase brings nothing new but his signature: one line, where the others have two.
+- The room: the file marks the first of phase III's two lines `own_words` (it takes the lines of its own
+  words). Built so: `settlePhases` gives a line the height of its own words, the line under it begins where
+  it ends, and the last ends where the file ended it; only where the last has no room for its words does the
+  rule of own words grow it and the tile (the lines are in `isOwn`). A phase of one attack on a tile composed
+  for two (the Warden's third) stands on the boxes of a tile of the page composed for one (the lead's ruling
+  of 1:37 AM MT: the composed boxes of its kind). MEASURED: on all twelve lord files and all eight lords no
+  phase line fails `judge` (the binder test's fit loop), and of the 288 phase tiles so laid none changed its
+  width or height (a scratch print, 7:48 AM MT, not kept: 93 moved down or up with the words over them, as
+  the rule of own words moves them).
+- Tests: the holes list is gone (`lacks` removed, no body's page lacks a thing of the data now);
+  `codex_bestiary_phases_picked` holds the seven lords' cards by name (21 lines) until the pick is answered;
+  a new test holds Vane's composed lines to the rule and, for every lord, three phases, each with an attack,
+  none twice, each a name of his own catalogue cards.
+- MEASURED on this tree, 7:45 to 7:47 AM MT: quick list (tests/ui tests/app tests/packs engine-math no-clock)
+  100 files passed; 1,255 tests: 1,254 passed, 0 failed, 1 skipped; tsc --noEmit clean; npm run build exit 0,
+  dist 2,612 files, 68,603,548 bytes; npm run hostcheck -- --no-build exit 0 (PASS). Whole npm test not run.
+- STILLS RERUN with the kit's pack in the tree (the d8477104 mail's NOT DONE): `node tests/ui/stills/grown3.mjs`
+  on the build of 360a8300, 7:49 to 7:52 AM MT, exit 0, 36 stills in out/work/stills/screens-3/grown/ (ignored,
+  not committed): the same 36 names as at 6:24 AM MT. I LOOKED AT TWO of the 36 (codex_bestiary entry, Siege
+  Sapper, wide at 1; codex_armoury later_reveal, Thunder Bell, sideways phone at 1.5): the kit's parts are
+  painted (panel frames, the seal, the count's plate, the pills, the chips); the pictures of items and bodies
+  are still empty wells and the icons stand-ins. Two things seen, both the rule of a list that scrolls in
+  src/ui/compose.ts (G's; "a face is cut to the box, a word ... shows when its middle is inside"), neither
+  mine to cure: (1) the Bestiary page's lore, grown past the pane's foot, is drawn whole below the pane and
+  over the frame's cut foot (the many-line word in a pane, already with G); (2) on the sideways phone at 1.5
+  the Armoury's chip "Evolved Forms" is cut by the chips' row at its right and its word is drawn whole past
+  the cut. The other 34 stills I did not open.
+- NOT DONE: no still of a lord's page (the door reaches none; the lead's ruling of 6:34 AM MT: wait for the
+  save wiring). QUESTION for the lead, with my pick: one new attack a phase (as the plan's Vane line), or
+  every card a phase brings? My pick: one, as built; the composed tile holds one line (two in phase III).
+
+## HOSTCHECK's two faults cured: the kit's register named by no path from the root (Dec 3, 2026, 7:39 AM MT)
+
+By the lead's order of 7:36 AM MT. Rev 2b32fe11, one commit on d8477104 (which holds main 7fcf9876). MANIFEST.json
+not moved; tools/hostcheck.mjs not touched; no check loosened.
+
+- The fault: `src/ui/kit-register.ts` held the string '/public/assets/ui/kit/register.json' twice (REGISTER_FILE
+  and the pattern of import.meta.glob); the build writes the glob's key into the game's script, and the host
+  check reads a quoted path from the root as a file the site loads.
+- The cure: the pattern is relative to the file ('../../public/assets/ui/kit/register.json'), the key is the
+  same words, and REGISTER_FILE is the path from the tree's top with no leading slash. The register is read at
+  build time as before; the page loads nothing from it.
+- `tests/ui/paint-kit.test.ts`: REGISTER_FILE starts at no root; the source of kit-register.ts holds no quoted
+  path from a root that ends as a file's name; where the pack is in the tree, COMMITTED equals the register
+  read from the file on disk (it is in the tree now, so this ran).
+
+MEASURED on 2b32fe11's tree, 7:36 to 7:38 AM MT:
+- `npm run build`: exit 0; dist/ 2,612 files, 68,601,392 bytes. The one place the register's name stands in
+  dist/assets/*.js: `Object.assign({"../../public/assets/ui/kit/register.json":...})` in game-*.js.
+- `npm run hostcheck -- --no-build`: exit 0; "paths the site loads: 2640 checked, 0 not relative or not in the
+  site"; PASS. Before the cure I did not run it: the two faults are the lead's measure.
+- The quick list, `npx vitest run tests/ui tests/app tests/packs tests/engine-math.test.ts
+  tests/no-clock.test.ts`: exit 0; 100 files: 100 passed, 0 failed; 1,254 tests: 1,253 passed, 0 failed, 1
+  skipped. `npx tsc --noEmit`: no error. The whole `npm test` was NOT run.
+STATED: the relative key is still a string of the built script; the check passes because it is no path from a
+root, and nothing asks the host for it.
+
+## RESUME AND ABANDON READ THE ROAD'S VIEW; DV18's classes (Dec 3, 2026, 7:35 AM MT)
+
+On T29 LANDED (the lead, 7:30 AM MT). The branch holds main 7fcf9876 (merge 497c6daa; before it 5e88c7a7 by
+7f27c781) and G's ROAD 5 574f60b7 (merge a97cb5e3, which brings G's ROAD 3 with my banner's fade 154711f6 and
+G's line for it). No merge had a conflict. Rev 523cdbcf. src/data/MANIFEST.json not moved.
+
+MEASURED on 523cdbcf's tree, 7:32 to 7:34 AM MT, the quick list (the lead, 7:30 AM MT): `npx vitest run tests/ui
+tests/app tests/packs tests/engine-math.test.ts tests/no-clock.test.ts`: exit 0; 100 files: 100 passed, 0
+failed; 1,253 tests: 1,252 passed, 0 failed, 1 skipped. `npx tsc --noEmit`: no error. `npm run build`: exit 0;
+dist/ 2,612 files, 68,601,388 bytes; `face-table-*.js` 86,137 bytes; `game-*.js` 1,865,921 bytes. The whole
+`npm test` was NOT run. Before the merge of 7fcf9876, on edf31a9e's tree, 7:29 to 7:30 AM MT: tests/ui
+tests/app tests/packs: 98 files passed; 1,237 tests: 1,236 passed, 1 skipped.
+
+### edf31a9e: Resume and Abandon lay the view the road hands them (G's ask of 7:27 AM MT; the mapper's O350)
+
+- `src/ui/binders/resume_panel.ts`: `bind` is `show(elements, viewIn<ResumeView>(ctx) ?? shownView())`.
+- `src/ui/binders/abandon_confirm.ts`: `bind` is `show(elements, viewIn<AbandonView>(ctx) ?? shownView(roadOf(elements)))`.
+- A test each: on every file of the folder a handed view (another land, level, clock, wallet, build, kept sum)
+  is what stands, equal to `show` of that view and not the fixture's; with no view handed the fixture stands
+  as before. A run that cannot be read: the wallet is the handed one, the reason's line stays.
+- STATED: the file is the caller's to choose (`resumeMoment(view)`, `abandonMoment(view.road)`); a run that
+  cannot be read laid over a file of a run's values leaves those values as the file holds them (no guard of
+  mine). `ResumeView.named` is still shown by no moment the reducer names (the `tile_name` file shows the item
+  on the cell the lists focused).
+
+### 523cdbcf: DV18's classes
+
+- `src/ui/binders/codex_bestiary.ts`: `classesOf(id)` is the data's `bestiaryClasses(id)` for all 176 bodies
+  (my road through the rosters and the lords' words is gone; my PICK of the gait under speed is now the
+  data's). MEASURED before the change: for the 104 bodies my road gave words for, the data's three words are
+  the same, in capitals; the other 72 (giants and bosses) had none of mine.
+- `tests/ui/binders/codex_owed.json` `codex_bestiary_holes`: 79 lines become 7, the lords' phase attacks. The
+  picked (21) and owed (3) lists did not move with the classes' plate standing on every page: MEASURED by the
+  same test.
+
+### NOT DONE
+
+- A lord's phase attacks (7; src/data names a lord's attacks with no phase).
+- QUARRELMASTER on the iPad (with the manager).
+- Stills of the page kinds the door does not reach (the lead, 6:34 AM MT: wait for the save's wiring).
+- `tests/ui/stills/grown3.mjs` was not run again on this tree (the kit pack is in the tree now).
+- All carried from the sections below.
+
+## DV17 IN THE SCREENS, the fades, and stills of the pages the door opens (Dec 3, 2026, 6:27 AM MT)
+
+On T28 LANDED (the lead, 6:11 AM MT). The branch holds main b636686e (merge 09696185) and G's ROAD 2 a5ef701a
+(merge b8bf9367); neither merge had a conflict. Rev 206f1619, one commit on b8bf9367; the stills' tool is the
+commit after it. src/data/MANIFEST.json not moved.
+
+MEASURED on 206f1619's tree, 6:18 to 6:19 AM MT, focused (the lead, 5:40 AM MT: no whole npm test beside a
+trial): `npx vitest run tests/ui tests/app tests/packs`: exit 0; 95 files: 95 passed, 0 failed; 1,182 tests: 1,181
+passed, 0 failed, 1 skipped. `npx tsc --noEmit`: no error. `npm run build`: exit 0; dist/ 2,482 files, 53,755,481
+bytes; `dist/assets/face-table-*.js` 86,137 bytes, its own chunk; `game-*.js` 1,874,406 bytes. The whole
+`npm test` was NOT run.
+
+### What 206f1619 holds
+
+- `src/ui/binders/codex_bestiary.ts`: `loreOf(id)` is the data's `bestiaryLore(id)` for every body (DV17), so a
+  giant's, a boss's and a lord's page say their two sentences; the roster and text-key road of mine is gone. A
+  lord's three class words are `lordClassCaps` by the plate's three keys (`menu.codex.health`, `.damage`,
+  `.speed`). `lacks()` no more names lore.
+- `tests/ui/binders/codex_owed.json` `codex_bestiary_holes`: still 79 lines by the test's print; the seven
+  lords' lines now read "no phase attacks in src/data" (were "no lore, classes, phase attacks"); 72 giants and
+  bosses still lack classes (DV18's `bestiaryClasses`, in t29, not on main). The picked (21) and owed (3,
+  QUARRELMASTER on the iPad) lists did not move with the lords' sentences laid: MEASURED by the same test.
+- `src/ui/binders/land_rules.ts`: the land's own plate fades over `land_rule_caption_fade_s`, the last of
+  `land_rule_caption_s` (SCREENS-run.md l.1026, "it fades over its last 0.4 s"), from the tick the app keeps in
+  `landRuleMetAt`. STATED: the app keeps no `landRuleMetAt` yet (CONTRACT 3), so no page shows this fade yet;
+  the binder test calls `bind` with the field set.
+- `src/ui/run-moments.ts`: `fadeShare(tick, end, fade)` and `fadeTo(el, share)` (the element's `opacity`
+  multiplied; compose.ts carries it down the tree).
+  PICK (SCREENS-run.md l.927 and l.1026: a fade-out is named, no curve): the fade is even, one equal step a
+  tick, whole at its first tick and nothing at its end.
+
+### The found weapon's banner: built, on a branch of its own, waits on one line of G's
+
+`origin/agent/screens-3-banner` 154711f6 (one commit on 206f1619; not on agent/screens-3). The banner stays
+`found_weapon_banner_s` and then fades over `found_weapon_banner_fade_s` (SCREENS-run.md l.927, "followed by a
+0.4 s fade-out"): `momentOf` holds the screen through the fade (`endsAt()`), the binder lowers the banner's
+opacity alone. MEASURED on that tree: `tests/ui/binders/found_banner.test.ts` and `tests/app/run-screens.test.ts` run
+together: 18 tests, 14 passed, 4 failed, all four in run-screens (l.75, one a window: the tick at which the HUD
+comes back reads the stay and the fade, the test expects the stay); found_banner's file passed. tests/app is G's: G was mailed the line at 6:20 AM MT (`expect(...tick).toBe(endsAt())`) to
+take with the commit in a rev of its own. Not for a trial alone.
+
+### Stills of the pages the door opens (owed since the lead's mail of 4:42 AM MT)
+
+`tests/ui/stills/grown3.mjs` (new): each Codex tab is opened live through G's door (`window.game.openLive`), every
+tile the door leaves live is pressed, and one page is kept of each moment a press leads to, in the four windows
+at the three Text sizes; where the door reaches an item the kept list of picks names for that window and size,
+that item's page is the one kept. MEASURED 6:24 AM MT on the build of 206f1619: 36 stills in
+`out/work/stills/screens-3/grown/` (not committed: out/work/ is ignored), 12 a page kind:
+- `codex_armoury/early` (the evolve shape): blight_curse on the computer at 150% is a pick of the list (the
+  material's pill); the others are the last tile that opened the page.
+- `codex_armoury/later_reveal` (the two-box shape): thunder_bell, a pick of the list in 8 of the 12 (the
+  computer and the iPad at every size, both phones at 150%).
+- `codex_bestiary/entry` (a regular's page): siege_sapper, with its own two sentences.
+Looked at by eye (four of the 36: thunder_bell iPad 150%, siege_sapper iPad 100%, computer 150%, upright phone
+100%): the pill stands at its word's width under the name, the page's words are the body's own, nothing is cut.
+They are drawn with the stand-in parts: this clone holds no kit pack (public/assets/ui absent).
+No ride is in these stills: they are the door's menus over the account the door reads, no replay.
+
+NOT REACHED by the door, so no still: the Armoury's fuse shape; the Bestiary's elite, lord and land-rule pages;
+any name that took a third line (21 places, all giants and bosses) and QUARRELMASTER. Why (MEASURED in the
+page): the door's account is the stand-in of the lists' Save A (five regulars of the first land met, nothing
+revealed, made or bought), and `window.game` has no call that gives an account. A still of those pages needs
+either an account given at the door (G's) or a save that has met them.
+
+### NOT DONE
+
+- DV18's classes of giants and bosses (not on main).
+- The banner's fade on agent/screens-3 (waits on G's line).
+- QUARRELMASTER on the iPad (with the manager; three places held by name).
+- Stills of the page kinds the door does not reach (above).
+- All carried from the sections below.
+
 ## POINT 4 and POINT 2 (Dec 3, 2026, 5:24 AM MT): the pills and the head's third line built as picked; the table its own chunk
 
 By the lead's mail of 5:07 AM MT (points 2 and 4) and 5:17 AM MT. Rev e10079eb, one commit on 9a12a082 (which is
