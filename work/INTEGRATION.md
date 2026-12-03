@@ -757,3 +757,20 @@ MEASURED on this tree, Dec 3, 2026, 12:28 to 12:35 PM MT:
 - Red by hand, each put back after, on the two new files (21 tests): every hand taken for the boss's, 7 fail; the bed's hook before a call taken out, 1 fails (the control of a call inside a call); the tick's end look taken out of the bed, 1 fails (the control of the form); the minus zero let through `isCompassFace`, 3 fail.
 
 No PICK. NOT DONE: no whole `npm test` and no build of this rev; no maker and no reader of the key on this tree (the stores' agent, the second boss agent and the enemies' agent, addendum 014's set); the bed does not hold that the body is a guard of a standing square nor that `clear` agrees with the distance to the knight (the state does not say a square).
+
+## The page out of sight and the focus lost: two inputs (`agent/integration`, on R73 `0f1fc065`; Dec 3, 2026, 12:43 PM MT)
+
+The lead's order of 12:10 PM MT: a fault against the plan's words (exact-rules l.195 I6, l.121 H2; GAME-PLAN-settings.md l.56). `src/sim/loop/sim.ts`, case `background`, asked the switch `pause_on_focus_loss` under a PICK and gave back where it was off. Agreed by mail with the screens' agent (its form of 12:13 PM MT; my 12:17 PM MT): two inputs.
+- `background`: Pause and the checkpoint `background` every time, no switch asked. The PICK's lines came out.
+- `focusLost` (new body in `src/sim/contract/inputs.ts`): with the switch on, the input `pause` to the letter; off, nothing. The switch is read from the data (`data.on`), as before and as the accumulator reads it. No key of `PlayerOptions` was added (my 12:17 form named one; it is not cut: it would have turned the screens' `Required<PlayerOptions>` red, and the loop read the data's word before this cut too).
+- `src/sim/loop/accumulator.ts`: words only (a stall is given as `focusLost`); `src/sim/loop/README.md`; `src/sim/contract/README.md`.
+- One PICK (`src/sim/loop/sim.ts`, at `focusLost`; exact-rules l.195): "always clear stale input" names no hand; the loop moves no stick, the page clears it with a `steer` at rest.
+
+MEASURED on this tree, Dec 3, 2026, 12:37 to 12:43 PM MT:
+- `npx tsc --noEmit -p .`: 2 lines, R71's two; none new (the new body broke no reader's switch).
+- `npx vitest run tests/sim/loop tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/app/save/tabs.test.ts tests/app/save/saves.test.ts`: 42 files, 599 passed, 0 failed, 29 skipped, 221 s. New: `tests/sim/loop/background.test.ts` (12); one test of `accumulator.test.ts` now gives `focusLost` for a stall and reads the checkpoint `pause`.
+- Red by hand, each put back (the 29 tests of `background.test.ts` and `accumulator.test.ts`): the old line back in `background`, 4 fail; `focusLost` asking no switch, 2 fail; `focusLost` checkpointing as `background`, 3 fail.
+- The replays: the three files of `replays/` hold inputs of three kinds only, counted in the files: `steer`, `pick`, `prompt`; none holds `background`, so none reaches a changed line. I find three committed replays on this tree and on `origin/main` `d6a3d888`, not seven. With the plan's data (the switch on) `background` does what it did: `tests/sim/loop/replay.test.ts` and `checkpoints.test.ts`, whose rider gives one, are green unchanged, and the save tests of the screens that give it (`tabs.test.ts`, `saves.test.ts`) too.
+- The bed: no ride of `tests/sim/integration/` gives `background` or `focusLost` (counted by a search: none); the eight rides are green in the run above.
+
+NOT DONE: no whole `npm test`, no build; no committed replay was played (`node tools/replay.mjs` is a ride, not ordered); the page's side (`src/app/core.ts` l.926 gives `background` for a stall, `src/app/game.ts` l.437 asks the switch before `background`) is the screens' agent's, and until it lands a stalled frame still pauses with the checkpoint `background`.

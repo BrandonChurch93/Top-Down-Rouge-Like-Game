@@ -672,3 +672,13 @@ The scaffold's and the enemies' ask through the mapper (12:09 PM MT), the lead's
 Not held, because the state does not say it: that the body is a guard of a standing square, that the place is a post of that square, and that `clear` agrees with the distance to the knight. Those are the boss's own tests.
 
 R73 joins addendum 014's set (the stores' agent, the second boss agent, the enemies' agent): all or none. Alone it changes no rule: no module of this tree writes or reads the key.
+
+### The page out of sight and the focus lost: two inputs (Dec 3, 2026; on R73 `0f1fc065`; the lead's order of 12:10 PM MT, a fault against the plan's words)
+
+The plan: `game-plan/GAME-PLAN-exact-rules.md` l.195 (I6: "When visibility goes to background, save and pause live play every time ... For ordinary focus loss while still visible, `Pause on focus loss` controls whether live play pauses; always clear stale input"), l.121 (H2: a checkpoint at Pause and at background), `GAME-PLAN-settings.md` l.56 ("backgrounding always saves and pauses"), `BALANCE-feel.md` l.412 (a stalled frame). The fault: the loop asked the switch `pause_on_focus_loss` of the input `background` too, under a PICK; with the switch off a page gone out of sight would neither pause nor save. Agreed by mail with the screens' agent (its form of 12:13 PM MT): two inputs, not one with a word.
+
+- `{ type: 'background' }`: the page is out of sight (the tab hidden, the app in the background). Pause and the checkpoint `background`, every time, whatever the switch says; under a Pause that stands it checkpoints again. The PICK came out of `src/sim/loop/sim.ts`.
+- `{ type: 'focusLost' }`, new: the page is still seen and lost the focus, or a frame stalled (the accumulator's `stalled`). Where `pause_on_focus_loss` is on it is the input `pause` to the letter (Pause, and Pause's checkpoint if none stood); where it is off it does nothing. The loop reads the switch from the data (`data.on`), as the accumulator does.
+- One PICK (`src/sim/loop/sim.ts`, at `focusLost`; exact-rules l.195, I6 "always clear stale input" names no hand): the loop moves no stick at either input; the page clears the stale input with a `steer` at rest.
+- No new checkpoint word, no new key of the state, no line of the hash: a recorded run holds the input by its name and plays again equal (`tests/sim/loop/background.test.ts`).
+- With the plan's data (the switch on) `background` does to the letter what it did: no replay that holds one moves. A page that gave `background` for a stalled frame gives `focusLost` from now on, and then the checkpoint of that call is `pause`, not `background`.
