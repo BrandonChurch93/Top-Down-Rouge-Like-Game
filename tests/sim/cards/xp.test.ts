@@ -82,4 +82,19 @@ describe('experience and levels (BALANCE.md, section 7)', () => {
     expect(r.state.xp.level).toBeGreaterThan(level);
     expect(r.state.xp.handQueue).toEqual([]);
   });
+
+  it('atClear drops the hands still owed and does nothing else: no experience, no level, no event (CONTRACT 3, C1; exact-rules F4)', () => {
+    const r = rig();
+    const need = r.ctx.modules.cards.xpForNextLevel(r.state, r.ctx);
+    r.ctx.modules.cards.gainXp(r.state, r.ctx, need + need / need, 'gem');
+    expect(r.state.xp.handQueue.length).toBeGreaterThan(0);
+    r.ctx.takeEvents();
+    r.state.run.phase = 'settling';
+    const before = JSON.parse(JSON.stringify(r.state)) as typeof r.state;
+    r.ctx.modules.cards.atClear!(r.state, r.ctx);
+    expect(r.state.xp.handQueue).toEqual([]);
+    expect(r.ctx.takeEvents()).toEqual([]);
+    before.xp.handQueue = [];
+    expect(JSON.parse(JSON.stringify(r.state))).toEqual(before);
+  });
 });

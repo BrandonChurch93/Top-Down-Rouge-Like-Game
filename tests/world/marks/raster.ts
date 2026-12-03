@@ -1,0 +1,82 @@
+// A reader of what a painter laid, for the tests of the marks: the unit shapes of the seam as true shapes
+// (a disc is a disc, not its polygon), so a test asks of any place how many parts of a kind lie on it.
+import type { WorldItem, WorldShape, WorldSink } from '../../../src/contracts/world';
+import type { Card } from '../../../src/world/marks/index';
+
+export interface Part { shape: WorldShape; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number; p0: number; p1: number }
+
+export function recorder(pointL = 0, now = 0): { sink: WorldSink; parts: Part[] } {
+  const parts: Part[] = [];
+  const sink: WorldSink = {
+    add(shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) { parts.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); },
+    picture() { throw new Error('a mark lays no picture'); },
+    now, pointL,
+  };
+  return { sink, parts };
+}
+
+/** Whether a place lies in a part. */
+export function inPart(p: Part, x: number, y: number): boolean {
+  const dx = x - p.x;
+  const dy = y - p.y;
+  const c = Math.cos(-p.rot);
+  const s = Math.sin(-p.rot);
+  const u = (dx * c - dy * s) / p.sx;
+  const v = (dx * s + dy * c) / p.sy;
+  const d = Math.hypot(u, v);
+  switch (p.shape) {
+    case 'box': return Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5;
+    case 'disc': case 'discBig': return d <= 1;
+    case 'half': return u >= 0 && d <= 1;
+    case 'tri': return u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u);
+    case 'annulus': return d <= 1 && d >= p.p0;
+    case 'sector': return d <= 1 && d >= p.p1 && Math.abs(Math.atan2(v, u)) <= p.p0;
+    default: throw new Error(`the test reads no shape "${p.shape}"`);
+  }
+}
+
+export function count(parts: readonly Part[], x: number, y: number): number {
+  let n = 0;
+  for (const p of parts) if (inPart(p, x, y)) n++;
+  return n;
+}
+
+function toSegment(px: number, py: number, ax: number, ay: number, bx: number, by: number): number {
+  const vx = bx - ax;
+  const vy = by - ay;
+  const len2 = vx * vx + vy * vy;
+  const t = len2 > 0 ? Math.min(1, Math.max(0, ((px - ax) * vx + (py - ay) * vy) / len2)) : 0;
+  return Math.hypot(px - ax - vx * t, py - ay - vy * t);
+}
+
+/** How far a place lies outside a card's shape: 0 inside it. The true distance, by the shape's own geometry. */
+export function outside(card: Card, x: number, y: number): number {
+  if (card.kind === 'lane') return Math.max(0, toSegment(x, y, card.x, card.y, card.x2, card.y2) - card.r);
+  const d = Math.hypot(x - card.x, y - card.y);
+  if (card.kind === 'round') return Math.max(0, d - card.r, card.hole - d);
+  let phi = Math.atan2(y - card.y, x - card.x) - card.dir;
+  while (phi > Math.PI) phi -= Math.PI * 2;
+  while (phi < -Math.PI) phi += Math.PI * 2;
+  if (Math.abs(phi) <= card.half) return Math.max(0, d - card.r, card.hole - d);
+  let best = Infinity;
+  for (const side of [-1, 1]) {
+    const e = card.dir + side * card.half;
+    best = Math.min(best, toSegment(x, y, card.x + Math.cos(e) * card.hole, card.y + Math.sin(e) * card.hole, card.x + Math.cos(e) * card.r, card.y + Math.sin(e) * card.r));
+  }
+  // Inside the hole and beside the shape's angle, the inner arc's own ends are the two sides' near ends.
+  return best;
+}
+
+/** The places of a grid about a card, as far out as `reach`. */
+export function* grid(card: Card, reach: number, step: number): Generator<[number, number]> {
+  const r = card.r + reach;
+  const x0 = Math.min(card.x, card.kind === 'lane' ? card.x2 : card.x) - r;
+  const x1 = Math.max(card.x, card.kind === 'lane' ? card.x2 : card.x) + r;
+  const y0 = Math.min(card.y, card.kind === 'lane' ? card.y2 : card.y) - r;
+  const y1 = Math.max(card.y, card.kind === 'lane' ? card.y2 : card.y) + r;
+  for (let y = y0; y <= y1; y += step) for (let x = x0; x <= x1; x += step) yield [x, y];
+}
+
+export function item(kind: WorldItem['kind'], more: Partial<WorldItem>): WorldItem {
+  return { kind, id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, look: '', form: '', t: 0, flags: 0, value: 0, facing: 1, ...more } as WorldItem;
+}
