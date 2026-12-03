@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## ROWOF'S STAND-IN FACE, HOLD(WORD), AND THE GLYPH ROWS (Dec 3, 2026, 1:52 PM MT)
+## ROWOF'S STAND-IN FACE, HOLD(WORD), AND THE GLYPH ROWS (Dec 3, 2026, 1:50 PM MT)
 
 Three things, in the order they were asked. Heads: `agent/screens-3` 34a2dcbae (a merge of origin/agent/screens
 1bce5be3a that changed no file: `git diff 0e6a0eeca 34a2dcbae` is empty), code on 0e6a0eeca; holds origin/main
@@ -15,8 +15,9 @@ Three things, in the order they were asked. Heads: `agent/screens-3` 34a2dcbae (
   runs the painter can draw. No expect of the three tests was loosened.
 - `src/ui/icon-strokes.ts`: `glyphRuns`, `glyphStrokes`, `laidIn`. `src/ui/paint.ts`: `stroked()` reads the
   register's glyph row first and draws it with the row's end and join.
-- `tests/ui/paint-glyph.test.ts`: 6 tests, two of them red controls (a glyph row with a broken stroke faults; a row
-  of an unknown kind still faults).
+- `tests/ui/paint-glyph.test.ts`: 6 tests, two of them red controls (a glyph that cannot be drawn is left out and
+  said by name, and a row of a kind no painter draws still faults; with no such row a made-up icon is not drawn by
+  strokes, and a picture of the same name comes first).
 - MEASURED on 6d75453ac: quick list 130 files, 1,469 tests: 1,467 passed, 0 failed, 2 skipped; tsc 0; build 0
   (3,183 files); hostcheck PASS. MEASURED against WORLD 10's register (85bc7e17): 5 of its 6 by_code rows are held
   whole; the one fault was bar.fill.gold with no gloss_strength, which is the kit's painter's row (STATED by the
@@ -30,7 +31,8 @@ The rule as built, in `rowOf` of `src/ui/kit-register.ts`:
   drawn with that state's look;
 - any other state: null, the stand-in. It was the part's own picture before.
 
-MEASURED over the 3,129 carried layout files: no (part, state) pair falls into "any other state", so no carried
+MEASURED over the 3,129 carried layout files (once, at about 1:43 PM MT, on the tree that became 344399ae1; not
+run again on 0e6a0eeca): no (part, state) pair falls into "any other state", so no carried
 screen changes its drawing; 2,943 elements in 13 states of the styles keep their own picture. The only tests that
 changed are mine and used made-up states: tests/ui/paint-kit.test.ts and tests/ui/paint-states.test.ts.
 
