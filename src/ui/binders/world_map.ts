@@ -13,6 +13,7 @@ import type { Step } from '../road';
 import { clearedOf, lastLand } from './g2/account';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
+import { viewIn } from './g2/view';
 
 export const screens = ['world_map'] as const;
 
@@ -335,7 +336,7 @@ export function show(elements: LayoutElement[], view: MapView, shape: Family): v
   showLands(elements, view, shape);
 }
 
-export const bind: Binder = (elements, ctx) => show(elements, newSaveView(), ctx.file.shape);
+export const bind: Binder = (elements, ctx) => show(elements, viewIn<MapView>(ctx) ?? newSaveView(), ctx.file.shape);
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

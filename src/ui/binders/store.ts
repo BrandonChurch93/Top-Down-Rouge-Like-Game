@@ -11,6 +11,7 @@ import type { LayoutElement } from '../layouts';
 import { nameOf, words } from '../words';
 import { setLive } from './upgrades';
 import type { Step } from '../road';
+import { viewIn } from './g2/view';
 import { clearedOf } from './g2/account';
 import type { Kept } from './g2/account';
 import { OPENS } from './g2/deeds';
@@ -347,7 +348,10 @@ export function tabOn(elements: LayoutElement[]): string | undefined {
 }
 
 // A file shows one tab's stock, so the new save is shown on the tab the file is composed on.
-export const bind: Binder = (elements) => { const tab = tabOn(elements); if (tab !== undefined) show(elements, newSaveView(tab)); };
+export const bind: Binder = (elements, ctx) => {
+  const given = viewIn<StoreView>(ctx), tab = tabOn(elements);
+  if (given !== undefined) show(elements, given); else if (tab !== undefined) show(elements, newSaveView(tab));
+};
 
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 

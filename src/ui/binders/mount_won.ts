@@ -8,6 +8,7 @@ import type { Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { nameOf } from '../words';
 import type { Step } from '../road';
+import { viewIn } from './g2/view';
 import { lastAwarded } from './g2/account';
 import type { Kept } from './g2/account';
 
@@ -64,8 +65,8 @@ export function shownView(elements: LayoutElement[]): MountWonView | null {
   return mount === undefined ? null : { mount };
 }
 
-export const bind: Binder = (elements) => {
-  const view = shownView(elements);
+export const bind: Binder = (elements, ctx) => {
+  const view = viewIn<MountWonView>(ctx) ?? shownView(elements);
   if (view !== null) show(elements, view);
 };
 
