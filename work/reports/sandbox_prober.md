@@ -2,7 +2,42 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
-## Dec 3, 2026, 3:30 PM MT: stand-ins a person sees after a ride, MEASURED (the lead's ruling of 3:07 PM MT, O732)
+## Dec 3, 2026, 3:45 PM MT: main and WORLD 11 rev 2 merged, the ledger made anew, the kept bytes counted
+
+MERGES (the lead's 3:07 and 3:30 PM MT orders): 17c35727 = origin/main f7c9f80a (T33d) into agent/packs;
+f7f071a1 = the sheets' WORLD 11 rev 2 f53d2864 into agent/packs. pipeline/PICTURE-MEMORY.tsv was in conflict
+both times and was made anew by `node src/app/doorways/picture-memory.mjs`, no side picked; `--check` PASS.
+THE LEDGER THERE (MEASURED, before the kept bytes): 174 pictures; `# sum base 118 files 101.3 MB`,
+`# sum menus 54 files 27.1 MB`, LA1 2 files 71.2 MB; peak 172.6 MB of 300 MB. It EQUALS the contract agent's
+reading, line for line.
+THE KEPT BYTES (d947c05c; the lead's ruling of 3:30 PM MT): the ledger has a sixth column `bytes_kept`, for a
+picture of the menus the file's own length as it lies under public/, else 0; a line `# kept` (54 files, 7.1 MB =
+7,060,924 bytes); the peak is the base + the kept bytes + the heaviest of the menus and each land = 179.6 MB of
+300 MB (101.3 + 7.1 + 71.2). The kept bytes stand in the peak at every time, beside a land too, since the kit
+keeps them through the ride. tests/doorways/picture-memory.test.ts: the kept bytes are read from the files, not
+typed; a kept byte on a row that is not of the menus is not counted; RED CONTROL: the same rows stand under the
+danger line with one kept byte fewer and are refused at it. RED CONTROL OF THE CODE: with the kept bytes taken
+out of the peak's sum, 3 of the 8 tests go red (MEASURED, then put back).
+NOT BUILT here: the keeping itself (the third screens agent's, in KitIo) and the waiting first frame (the screens'
+agent's). The ledger counts the bytes ahead of the code. If the kit keeps bytes of other files too (the run's),
+the ledger is short by those: told to the third screens agent (keep only what a hold can release).
+THE CHECK ON THIS TREE (MEASURED 3:37 to 3:42 PM MT, `npm run build` exit 0, then
+node tests/doorways/picture-memory-check.mjs, four cores): 42 PASS, 0 FAIL, last line `picture-memory: PASS`.
+The menus held 45, 40, 30, 35 textures; 0 held in the run in the four windows (at the first count); the page's
+peaks 203.4, 209.0, 184.2, 205.5 MB; loaded again at the second showing, 24.5 to 37.5 s after the run.
+THE PAGE'S COUNT AND THE LEDGER'S: the page counts 203 to 209 MB in the run where the ledger says 179.6 MB. The
+check's own words: the page counts the pictures it makes itself (text, drawn plates) besides the files. Both
+stand under the danger line; the two are not the same sum and are not to be read as one. Whether the page's
+count holds the menus' pictures a moment beside the land (the release answers after the land is loaded) is
+UNKNOWN from these lines: the check counts at its askings, not at every frame.
+SEAM 8's words (src/app/doorways/seams.json) are written anew to this state, with the open fault O732.
+THE SCREENS' WORD FOR THE WAITING FRAME (STATED by the screens' agent, 3:41 PM MT, not pushed yet):
+`window.game.world().holding === true` from the telling of `menus` until the kit answered; meanwhile
+`window.game.laid()` is the screen before and `window.game.controls()` is empty. My stand-in check will hold:
+no painted frame whose laid() is a menu's while fewer of the menus' textures are held than when settled, and
+no file of the menus asked from the server after a ride. NOT BUILT until their revs are pushed.
+
+## Dec 3, 2026, 3:27 PM MT: stand-ins a person sees after a ride, MEASURED (the lead's ruling of 3:07 PM MT, O732)
 
 THE SCRATCH (a worktree in /tmp, never pushed): trial t33d 50d5c2e4 + agent/screens 87234d42 + the sheets' WORLD 11
 rev 2 f53d2864 + PACKS fa1570cc, the ledger made anew by its script: 174 pictures; base 118 files 101.3 MB,
