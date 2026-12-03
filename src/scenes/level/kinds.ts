@@ -238,27 +238,57 @@ export function bodyLook(body: string): BodyLook {
 export const WIND_UP_FORMS: readonly EnemyForm[] = ['regular', 'elite', 'namedElite'];
 
 /**
- * The share of a tell at which the wound-up pose is reached; it is held from there to the tell's end.
- * PICK, game-plan/ENEMIES-animation.md l.47 ("reached at 0.8 T and held to T"): the plan settles the number
- * and src/data does not hold it on this main; a constant here until the data's view carries it.
+ * The share of a tell at which the wound-up pose is reached; it is held from there to the tell's end
+ * (game-plan/ENEMIES-animation.md l.47, "reached at 0.8 T and held to T": the setting `tell_last_key_share`).
  */
-export const WIND_REACHED_SHARE = 0.8;
+export function windReachedShare(): number {
+  return settingNumber('tell_last_key_share');
+}
+
+/** How many times the curve's own measure is halved to find the place of a share of the time: no number of the game. */
+const CURVE_HALVINGS = 40;
+let lastKeyCurve: { x1: number; y1: number; x2: number; y2: number } | null = null;
+
+/**
+ * The travel into the last key of a tell, as the plan's curve gives it (ENEMIES-animation.md l.49, "the
+ * travel into the last key uses `ease-out`, cubic-bezier(0, 0, 0.58, 1)", read from the data: the four
+ * `tell_last_key_curve_*`): the share of the way done at the share `v` of the time, both 0 to 1. The curve
+ * runs from (0, 0) to (1, 1) with its two handles; its time is found by halving, with no clock.
+ */
+export function lastKeyTravel(v: number): number {
+  if (v <= 0) return 0;
+  if (v >= 1) return 1;
+  lastKeyCurve ??= {
+    x1: proseNumber('tell_last_key_curve_x1'), y1: proseNumber('tell_last_key_curve_y1'),
+    x2: proseNumber('tell_last_key_curve_x2'), y2: proseNumber('tell_last_key_curve_y2'),
+  };
+  const c = lastKeyCurve;
+  const along = (s: number, h1: number, h2: number): number => 3 * (1 - s) * (1 - s) * s * h1 + 3 * (1 - s) * s * s * h2 + s * s * s;
+  let lo = 0;
+  let hi = 1;
+  for (let i = 0; i < CURVE_HALVINGS; i++) {
+    const mid = (lo + hi) / 2;
+    if (along(mid, c.x1, c.x2) < v) lo = mid; else hi = mid;
+  }
+  return along((lo + hi) / 2, c.y1, c.y2);
+}
 
 /**
  * How far a wind-up has gone, for a stand-in: 0 outside an attack; through a tell from 0 down to -1 (the
- * wound-up pose, reached at WIND_REACHED_SHARE of the tell and held to its end); at the strike's first
+ * wound-up pose, reached at windReachedShare() of the tell and held to its end); at the strike's first
  * moment 1 (let go: the cut of game-plan/ENEMIES-animation.md l.54, no in-between) and back to 0 by the
  * strike's end. `at` is the picture's moment in ticks (the tick and the share between two ticks).
- * PICK, game-plan/ENEMIES-animation.md l.49: the travel into the wound-up pose slows as it arrives ("ease-out",
- * "the body settles into the loaded pose"); the plan's own curve is a cubic the data does not hold on this
- * main (DV17 names it `tell_last_key_curve_*`), so the plain ease-out 1 - (1 - u)^2 stands until it does.
+ * PICK, game-plan/ENEMIES-animation.md l.46 to l.49: the plan's tell has three keys or more and a curve
+ * between each two; a stand-in has no keys, so its one travel from rest to the wound-up pose is read as the
+ * travel into the last key and takes that curve (lastKeyTravel). The way back through a strike is the
+ * scene's own (the plan gives a strike a cut and no curve): a plain ease-out.
  */
 export function windShare(state: string, since: number, until: number, at: number): number {
   if (until <= since || (state !== 'tell' && state !== 'strike')) return 0;
   const u = Math.min(1, Math.max(0, (at - since) / (until - since)));
   if (state === 'strike') return (1 - u) * (1 - u);
-  const v = Math.min(1, u / WIND_REACHED_SHARE);
-  return v === 0 ? 0 : -(1 - (1 - v) * (1 - v));
+  const v = Math.min(1, u / windReachedShare());
+  return v === 0 ? 0 : -lastKeyTravel(v);
 }
 
 export const ENEMY_FORMS = ['regular', 'elite', 'namedElite', 'giant', 'boss', 'helper', 'event'] as const satisfies readonly EnemyForm[];

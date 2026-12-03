@@ -13,7 +13,7 @@ import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
 import type { LevelView } from '../view';
-import { ELITE_FORMS, FLAG, WIND_REACHED_SHARE, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize } from '../kinds';
+import { ELITE_FORMS, FLAG, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { rowOf } from '../table';
@@ -330,7 +330,7 @@ const WIND_STILL = { edge: 4, apart: 14 } as const;
 
 /**
  * Ride on, from `seconds` of the clock, to the first tick at which a regular stands wound up in a tell (past
- * WIND_REACHED_SHARE of it) with another of its body walking near it, both well inside the window. Returns
+ * windReachedShare() of it) with another of its body walking near it, both well inside the window. Returns
  * where the two stand on the canvas, in pixels, for the still's crop.
  */
 function rideToWindUp(sim: Sim, seconds: number): Record<string, number | string | boolean> {
@@ -355,7 +355,7 @@ function rideToWindUp(sim: Sim, seconds: number): Record<string, number | string
         pair = { tell: e.id, walk: e.id };
         return true;
       }
-      if (state.clock.tick - act.since < (act.until - act.since) * WIND_REACHED_SHARE) continue;
+      if (state.clock.tick - act.since < (act.until - act.since) * windReachedShare()) continue;
       if (windUnhurt && (hurtOf.get(e.id)?.at ?? -1) >= act.since) continue;
       const near = state.enemies.find((o) => o.id !== e.id && o.body === e.body && !o.gone && (!o.act || o.act.state === 'move') && Math.hypot(o.vel.x, o.vel.y) > 0
         && Math.hypot(o.pos.x - e.pos.x, o.pos.y - e.pos.y) < WIND_STILL.apart * e.radius && inside(state, o.pos.x, o.pos.y, o.radius));
