@@ -18,7 +18,7 @@ const WHITE = 0xffffff;
  */
 export const LANDS: readonly string[] = ['LA1', ''];
 
-/** The field: one box in the base's mean colour, the base mirrored and repeated in its two layers, then the land's decals. */
+/** The field: one box in the base's mean colour, the base laid plainly side by side in its one layer, then the land's decals. */
 export const paintGround: WorldPainter = (item: WorldItem, sink: WorldSink): void => {
   const w = item.x2;
   const h = item.y2;

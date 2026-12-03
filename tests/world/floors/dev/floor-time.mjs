@@ -1,7 +1,8 @@
-// The cost of the floor's base in one layer and in two, MEASURED in the headless browser (the lead's order of
-// Dec 3, 2026, 2:37 and 4:06 AM MT): the time of one whole picture of the level (the scene's draw, the
-// renderer's render, and the wait until the drawing is done) at the same tick of the same run, in the window
-// named, with the stand-in ground, with the painted floor as it is, and with the base's first layer alone.
+// The cost of the painted floor, MEASURED in the headless browser (the lead's order of Dec 3, 2026, 2:37,
+// 4:06 and 4:34 AM MT): the time of one whole picture of the level (the scene's draw, the renderer's render,
+// and the wait until the drawing is done) at the same tick of the same run, in the window named, with the
+// stand-in ground, with the painted floor as it is (the base in its one layer, the wear and the decals over
+// it), and with the base alone. The base in two layers was measured at 28023f5d and is on record in the report.
 //   node tests/world/floors/dev/floor-time.mjs [--window phoneUpright] [--at 30] [--n 120] [--rounds 3] [--gpu]
 // A cloud machine draws in software (tools/browser.mjs): the numbers tell one layout from the other on this
 // machine and say nothing of a phone, which is UNKNOWN until one is measured. Written to
@@ -52,7 +53,7 @@ try {
   const got = await page.evaluate(([s]) => window.sceneDev.rideTo('clock', s), [second]);
   if (got.end !== 'reached') { failed = true; console.error(`floor time: second ${second} was not reached (${got.end})`); }
   // The three ways, turn about, `rounds` times over, so that a warm-up or a drift of the machine falls on all alike.
-  const ways = [['the stand-in ground', false, 0], ['the painted floor, the base in two layers', true, 0], ['the painted floor, the base in one layer', true, 1]];
+  const ways = [['the stand-in ground', false, 0], ['the painted floor as it is: the base in one layer, the wear and the decals over it', true, 0], ['the painted floor, the base alone', true, 1]];
   const times = ways.map(() => []);
   const counts = ways.map(() => null);
   for (let r = 0; r < rounds + 1; r++) {

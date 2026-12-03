@@ -10,10 +10,10 @@ import { LANDS, paintFloors, paintGround } from '../../../../src/world/floors/in
 import { PACK, PART } from '../../../../src/world/floors/layout';
 
 const BASE = `${PART}/base`;
-/** The floor with the base's first layer alone: every picture of the base that is not whole (a further layer) is left out. */
-const firstLayerAlone: WorldPainter = (item, sink) => paintGround(item, {
+/** The floor with its base alone: every picture that is not the base (the wear, the paving, the stones, the flowers) is left out. */
+const baseAlone: WorldPainter = (item, sink) => paintGround(item, {
   ...sink,
-  picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (frame !== BASE || alpha >= 1) sink.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add); },
+  picture: (frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (frame === BASE) sink.picture(frame, x, y, sx, sy, rot, tint, alpha, ax, ay, add); },
 });
 
 const floorDev = {
@@ -30,9 +30,9 @@ const floorDev = {
   standing(): boolean {
     return entered(PACK);
   },
-  /** For the measure of the base's cost (floor-time.mjs): 1 lays the base's first layer alone, 0 the floor as it is. Call it after on(). */
+  /** For the measure of the floor's cost (floor-time.mjs): 1 lays the base alone (no wear, no decal), 0 the floor as it is. Call it after on(). */
   layers(only: number): void {
-    for (const land of LANDS) register('ground', land, ANY, only === 1 ? firstLayerAlone : paintGround);
+    for (const land of LANDS) register('ground', land, ANY, only === 1 ? baseAlone : paintGround);
   },
   /** `n` whole pictures of the scene, one after the other: how long each took, in milliseconds of the page's own clock (a measure, never a rule of the game). */
   time(n: number): number[] {

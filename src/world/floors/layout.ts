@@ -2,14 +2,14 @@
 // It reads no state, no clock and no random number: a cell of the ground gives the same pictures in every
 // picture of every run (a hash of the cell), so nothing swims when the camera moves.
 //
-// The base tile is laid mirrored and repeated, never stretched (LR330 point 1): a tile and its neighbour
-// are mirror images across the edge they share, so the two sides of every edge are the same pixels and no
-// seam can show, whatever the painting. It is laid in two layers, the second moved and half clear, so that
-// no mirror line shows either (look.ts, SECOND_LAYER). Over them lie the land's decals, each in a cell of
-// its own kind's grid, so that no group of paving repeats with the tile.
+// The base tile repeats by itself (assets-src/floor-la1/ground.py joins the painting's far edges to its
+// near ones along a line of least difference): it is laid plainly side by side in one layer, never
+// mirrored, never stretched (LR330 point 1), one crisp picture and each pixel of the view filled once by
+// it (floor pass 3; before, two mirrored layers, the second half clear). Over it lie the land's decals,
+// each in a cell of its own kind's grid, so that no group of paving repeats with the tile.
 import { mix32 } from '../../core/rng';
 import meta from './frames.json';
-import { DECALS, KEEP, SECOND_LAYER } from './look';
+import { DECALS, KEEP } from './look';
 
 /** One picture to lay: the words of `WorldSink.picture`. */
 export interface FloorPart {
@@ -41,13 +41,10 @@ function cellHash(ix: number, iy: number, salt: number): number {
 /** A share in [0, 1) from 8 bits of a hash, starting at `bit`. */
 const share8 = (n: number, bit: number): number => ((n >>> bit) & 0xff) / 256;
 
-/** The layers of the base: where each one's grid starts, in L, and its alpha. The first is whole. */
-export const LAYERS: readonly { readonly ox: number; readonly oy: number; readonly alpha: number }[] = [
-  { ox: 0, oy: 0, alpha: 1 },
-  { ox: SECOND_LAYER.shiftX * TILE_L, oy: SECOND_LAYER.shiftY * TILE_L, alpha: SECOND_LAYER.alpha },
-];
+/** The layers of the base: where each one's grid starts, in L, and its alpha. One, whole. */
+export const LAYERS: readonly { readonly ox: number; readonly oy: number; readonly alpha: number }[] = [{ ox: 0, oy: 0, alpha: 1 }];
 
-/** The base tiles that cover the box of centre (cx, cy), width w and height h, in L: the first layer, then the second. */
+/** The base tiles that cover the box of centre (cx, cy), width w and height h, in L: plain, side by side. */
 export function tiles(cx: number, cy: number, w: number, h: number, out: FloorPart[] = []): FloorPart[] {
   const t = TILE_L;
   const frame = frameName('base');
@@ -58,8 +55,7 @@ export function tiles(cx: number, cy: number, w: number, h: number, out: FloorPa
     const y1 = Math.floor((cy + h / 2 - layer.oy) / t);
     for (let iy = y0; iy <= y1; iy++) {
       for (let ix = x0; ix <= x1; ix++) {
-        // Every second tile is mirrored, along each way: neighbours meet on the same edge of the painting.
-        out.push({ frame, x: layer.ox + (ix + 0.5) * t, y: layer.oy + (iy + 0.5) * t, sx: ix & 1 ? -t : t, sy: iy & 1 ? -t : t, rot: 0, alpha: layer.alpha });
+        out.push({ frame, x: layer.ox + (ix + 0.5) * t, y: layer.oy + (iy + 0.5) * t, sx: t, sy: t, rot: 0, alpha: layer.alpha });
       }
     }
   }
@@ -110,7 +106,7 @@ export function decals(cx: number, cy: number, w: number, h: number, keep: numbe
           // What lies under it, at its own place, turned any way: one more picture, dropped with it.
           const u = kind.under[(n >>> 20) % kind.under.length]!;
           const us = SIZES[u]!;
-          out.push({ frame: frameName(u), x, y, sx: (n >>> 17) & 1 ? -us.wL : us.wL, sy: us.hL, rot: share8(n, 24) * 2 * Math.PI, alpha: kind.alpha });
+          out.push({ frame: frameName(u), x, y, sx: (n >>> 17) & 1 ? -us.wL : us.wL, sy: us.hL, rot: share8(n, 24) * 2 * Math.PI, alpha: kind.underAlpha ?? kind.alpha });
         }
         out.push({ frame: frameName(name), x, y, sx: (n >>> 16) & 1 ? -size.wL : size.wL, sy: size.hL, rot, alpha: kind.alpha });
       }
