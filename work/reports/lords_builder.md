@@ -3,6 +3,41 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 6, Dec 3, 2026: the lord's body whole in the way-out check (J's wayOut of main read in)
+
+By the lead's word of Dec 3, 2026, 2:28 AM MT: "Read J's wayOut (on main since t21) into the lords' frame.
+B's shove when B SHOVE is on main (t22), not before."
+
+- What J's wayOut on main d3960359 holds that the lords' did not (MEASURED by `git diff da40c70 origin/main
+  -- src/sim/boss/index.ts`: one hunk): the body stands in the check WHOLE. The lords' frame had the form of
+  agent/boss da40c70, where a knight inside the body was blocked "only by the part of it he is not in".
+  `frame.ts`, wayOut: the lord's body is one round solid of its own radius, whatever the knight's place.
+- What it does now, each held by a test of `way-out.test.ts` (8 tests; 2 new, 1 renamed):
+  - a knight the lord's body holds on the ring's wall has no way out, at eight places of the wall, with no
+    mark at all and with four times the tell; a rider's width farther along the wall he has;
+  - in a fight, held so, he is told no attack for ten of the fallback's tell and recovery (no tell, no
+    strike, no hazard of the lord; the harmless recovery of l.30 two times or more), and is told one again
+    once he is clear;
+  - in the open, a knight whose circle lies over the body still has his way out: the check's ride
+    (the contract's `moveRound`) puts him clear of the body in one step. That is SOONER than the rider's soft
+    shove brings him clear, the one thing addendum 008 rule 3 forbids; it is OWED with the shove's own way.
+    J's ride on main is written the same way (read; not measured by me).
+- A fault put in by hand (the body shrunk again): both new tests fail. Taken out.
+- A guard I wrote and took out again before the commit: "the step aside only for a knight who stands
+  free". MEASURED: the tests pass with and without it, so nothing shows it is needed.
+- MEASURED in the four rides (the ride's own rider, seed 20261203): of 469 locks checked, the knight's
+  circle lay over the lord's body at 2 (both LA2.10, in the open); at 164 he stood at the ring's wall, clear.
+- NOT in this rev, by the lead's word: the read of the rider's `shoveWay` (addendum 008 rules 3 and 4). It
+  is written and tested against a way handed in by the test (J's form on agent/boss 88532da: the check
+  starts where his circle is first clear, the ride less the way's length in whole ticks, null or no ride
+  left fails; five tests, five hand-made faults each caught) and is kept out of the branch until B SHOVE is
+  on main. It exists only in my sandbox (a stash and /tmp/shoveway.patch): if the sandbox is lost it is
+  written again from this paragraph.
+
+### MANAGER (addendum 008, rule 7: the lords' reading, one line; it replaces the line of rev 3)
+
+A lord's body is read as a boss's on main: whole in the way-out check (addendum 007 rule 1), so a knight it holds on the ring's wall is told no attack and the lord takes l.30's harmless recovery until he is clear; MEASURED at eight places of the wall and in a fight; rule 3 of addendum 008 (he is not shut in where he can ride out, the time to come clear taken from his reach) is NOT built for a lord yet and comes with the shove's own way at t22; today a knight over the body in the open is counted clear with no time taken, which is the direction rule 3 forbids, in 2 of 469 locks of the four rides.
+
 ## Rev 5, Dec 3, 2026: on T21 (main d3960359 merged)
 
 - The merge was clean (no conflict). One test of mine went red on the merged tree and is mended:

@@ -577,10 +577,16 @@ const HELD_SHARE = 1 / 16;
  * round him out to his reach; the two built bosses solve their three shapes exactly (src/sim/boss/index.ts,
  * wayOut), and a lord's cards have too many shapes for one closed form.
  * The solids are the solid props of the state's list (solidsOf; BALANCE-feel.md l.326 "boss way-out checks
- * treat pillars as solid") and the lord's own body (the lead's ruling of Dec 3, 2026, 12:13 AM MT, as the
- * boss agent's frame has it on agent/boss da40c70: no place counts within way_out_clear_L / 2 of the body's
- * edge and no path runs through it; a knight who stands inside the body is blocked only by the part of it he
- * is not in).
+ * treat pillars as solid") and the lord's own body, whole (kit/addenda/007-a-ring-and-the-solids.md, rule 1;
+ * the lead's ruling of Dec 3, 2026, 12:13 AM MT; read from the boss agent's wayOut as main d3960359 has it,
+ * src/sim/boss/index.ts, by the lead's word of Dec 3, 2026, 2:28 AM MT): no place counts within
+ * way_out_clear_L / 2 of the body's edge and no path runs through it.
+ * A KNIGHT THE BODY HOLDS ON THE RING'S WALL has no path today, as on main for a boss: the card and its plain
+ * fallback both fail and the lord takes the harmless recovery of l.30, for as long as the knight stays there.
+ * OWED (addendum 008, rules 3 and 7; l.28 "a non-damaging soft shove releases overlaps without blocking an
+ * escape"): the body does not shut him in where he can ride out of it, the time to come clear taken from his
+ * reach. That reads the shove's own way from the rider's module, which lands with trial t22 (B SHOVE); by
+ * the lead's word it is read in when main has it and not before.
  * The path is the straight line from his place, clear of every solid by rider_body_radius_L; where a solid
  * stands in that line, the ride of a knight steered straight at the place for the ticks of his reach, the
  * solid sliding him along its edge and the ring's wall holding him (ridesTo, after the boss agent's). No mark of
@@ -594,10 +600,9 @@ export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: 
   const fromDamage = c.kit.safeGapL / 2;
   const rider = state.rider.pos;
   const riderR = ctx.data.number('rider_body_radius_L');
-  const bodyR = body.gone ? 0 : Math.min(body.radius, dist(rider, body.pos) - riderR);
-  const solids: readonly Solid[] = bodyR > 0
-    ? [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(body.pos.x, body.pos.y, bodyR) }]
-    : solidsOf(state);
+  const solids: readonly Solid[] = body.gone
+    ? solidsOf(state)
+    : [...solidsOf(state), { id: BODY_AS_SOLID, class: 'small', shape: solidCircle(body.pos.x, body.pos.y, body.radius) }];
   const rideS = Math.max(0, tellS - c.kit.reachMarginS);
   const reach = rideS * c.kit.rideLs + fromSolid;
   const stride = c.kit.rideLs / ctx.data.stepHz;
@@ -625,7 +630,12 @@ export function wayOut(c: CardCtx, shapes: Shape[], tellS: number, refuge?: (p: 
  * PICK (the boss agent's ride ends where a solid stops the knight dead; a knight steered at the very middle of
  * a round body is stopped so, and a player there turns aside): on a tick that gets him nowhere he steps
  * square to his line, to the side `turn` names, and steers at the place again from there. The check rides
- * once to each side.
+ * once to each side. A knight the lord's body holds on the ring's wall gets nowhere by either step and has no
+ * ride (tests/sim/boss/lords/way-out.test.ts, the pinned knight), as with the boss agent's on main.
+ * WHAT THIS RIDE DOES NOT COUNT (OWED, addendum 008 rule 3): a knight whose circle lies over the lord's body
+ * in the open is put clear of it by the contract's moveRound in one step, which is sooner than the rider's
+ * soft shove brings him clear. The boss agent's ride on main is written the same (read, not measured by this
+ * folder). The time comes with the shove's own way (B SHOVE, trial t22).
  */
 function ridesTo(solids: readonly Solid[], ring: { x: number; y: number; r: number }, from: Vec, to: Vec, bodyR: number, near: number, stride: number, ticks: number, turn: 1 | -1): boolean {
   let x = from.x;
