@@ -28,7 +28,10 @@ round the props by it; a flier leaves it out.
 Words of a `Beat` beside its marks and times: `helpers { behaviour, count, at?, graceS? }`, `guardsTo`
 (the Warlord's guards), `under { toward }` (the body under through the tell), `ground` (the Skylord lands),
 `elsePlain` (no way out: the role's plain attack, l.144), `again` (its own end asks its joint once more;
-what is laid there stands in the same place). Of a `BeatMark`: `afterS` (the mark locks that long after the
+what is laid there stands in the same place). `skip` (2e6d4144: a beat at a joint's own asking, in the place of
+what was about to begin, lays and plays nothing, and the loop goes on after what was left out on that
+tick). A stand's place (`before`, `staggers`, a BeatEnd's place) is brought to the nearest place inside the
+ring's wall (`standAt`, d5cc10ae). Of a `BeatMark`: `afterS` (the mark locks that long after the
 beat's first tick and fills to the tell's end).
 
 Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
@@ -37,6 +40,136 @@ re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoo
 `caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`;
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+## THE HAND-IN OF THE LEAD'S ORDER: a stand's place, `Beat.skip`, BUILD-33 point 7, the two Fall Backs (Dec 3, 2026, 3:11 PM MT)
+
+The lead's order of 2:26 PM MT: "the Thief's 'skip', point 7, the two Fall Backs". One sha, 6bdbc542 (the
+code; the head over it is this file alone). It holds main 3717e06c.
+
+| Commit | What | Asked by | Files |
+| --- | --- | --- | --- |
+| d5cc10ae | STAND'S PLACE: `standAt`, a stand's place brought inside the ring's wall | found by the roles' M9 with the table's 24 handed | `src/sim/boss/beat.ts`, `tests/sim/boss/beat.test.ts` |
+| 2e6d4144 | `Beat.skip`: a signature leaves out what a joint was about to begin, on that tick | SIGNS A, its LA4 3 (the Thief), BUILD-31 item 5 | the same two |
+| 6bdbc542 | BUILD-33 point 7: `WarlordOwn.standardCaught` | the lead, 1:58 PM MT | `src/sim/boss/warlord.ts`, `tests/sim/boss/warlord-la1.test.ts`, `warlord-ride.ts`, `warlord-ride.test.ts`, `warlord-stored-rides.test.ts` (new) |
+
+### MEASURED
+
+- The whole `nice -n 15 npm test` on 6bdbc542, a clean worktree, nothing else running, 2:48 to 3:07 PM MT: 622 files passed, 0 failed; 9,538 passed, 1 expected fail, 46 skipped, 14 todo; 1,112.63 s
+  (`tsc --noEmit` is in it). `npm run build`: exit 0, 3:07 PM MT.
+- `tests/sim/boss/beat.test.ts` on 2e6d4144: 102 passed, 2 todo. Red controls of `Beat.skip`: the word
+  unread, 12 failed; the word read before an attack, 3 failed. Of `standAt`: without the cure both new tests
+  red.
+- Point 7, 2:34 to 2:45 PM MT: `warlord-la1.test.ts` 21 passed; `warlord-stored-rides.test.ts` 3 passed;
+  `warlord-ride.test.ts` 2 passed, 8 skipped (as `npm test` runs it). Red controls: the count left out, 1
+  failed ("flagged gone: expected +0 to be 1"); the first making counted too, 4 failed.
+
+### STAND'S PLACE (d5cc10ae; the same change is 40fd59f9 on `agent/boss-2-wired`, which the boss agent merged)
+
+`beat.ts` `stand` took the place a signature asks as it came. A role holds its body inside the ring's wall by
+the body's own radius on every tick (ENEMIES-bosses.md l.84, l.421), and the rider's body is the smaller: a
+place where the rider stood at the wall is a place the body is never let. It stepped toward it and was put
+back every tick, and the loop stood in the stand's `come` to the fight's end. Found on the Skylord of land 8
+(Keep the Head: a head fell at 5.64 L of a ring whose wall lets the Seraph to 5.40 L; no Swoop was ever
+told). The cure is the seam's: `standAt` brings the place asked to the nearest place inside the wall, for
+every stand with a place. No file of a land changed. The stores' agent's own cure (eb0fc32f) and this one
+both stay, each held by its own test (its mail of 2:29 PM MT, STATED).
+
+### `Beat.skip` (2e6d4144)
+
+A word of a `Beat`: `skip: true`. A beat that says it at a joint's own asking, in the place of what was
+about to begin (`instead`, or a joint asked again), lays and plays nothing; the role takes its loop up after
+what was left out, on that tick. Its name is not counted among the played and no way-out check is run. Of a
+beat played before an attack it says nothing. For the Thief's `restart`: `skip: true` with `instead: true`
+at the joint `opening`. It is a word of the Beat and not a third answer of the seam, so no caller of a
+signature's `beat` in another owner's test has a new answer to tell apart.
+
+### BUILD-33 point 7 (6bdbc542)
+
+`WarlordOwn.standardCaught`: 0 at `begin`; one more each time `tend` finds the standard's body gone while
+the standard is not toppled and makes it again. The first making is not counted. JSON-safe; nothing of the
+fight reads it.
+
+ONE LINE FOR HIM: in every ride I have of a Warlord's fight (ten today, none stored) the standard's body was
+never killed round the frame and the role never had to make it again: 0 times in each.
+
+- The ten rides, `WARCHIEF_RIDES=1 npx vitest run tests/sim/boss/warlord-ride.test.ts`, 2:36 to 2:45 PM MT,
+  seed 20261202: every line ends "the standard's body killed round the frame 0 times, made again by the
+  role 0 times". 8 passed, 2 failed. The 2 failed are the plain "away, far" and "away, straight" measures:
+  "no fight in 93600 steps at 420.00 s of the level's clock", the old check `fightFrom > 0` ("expected -1 to
+  be greater than 0"). No expect of the count failed. "Away, far" failed so on 269230f8 (the section of
+  10:27 AM MT below: held at the Brigand Quarrelmaster's fight); "away, straight" came to the cap of 180 s
+  there and does not reach the fight on this sha. UNKNOWN which merge moved it; not looked for. The check is
+  left as it is: it says what is so. Unset, as `npm test` runs it, the eight measures are skipped.
+
+| Ride (LA1.6 plain, LA1.9 stronger; fight 3) | 2:36 to 2:45 PM MT, on 6bdbc542's tree |
+| --- | --- |
+| short, plain, at the standard | the knight fell after 10.42 s; the Warchief at 98.4%, 100 hits |
+| short, stronger, at the standard | the knight fell after 18.50 s; 98.6%, 133 hits |
+| plain, the kiter | the cap at 180 s; 64.4%, 391 hits; bars toppled after 80.23, 25.30, 46.62 s |
+| plain, away, far | NO FIGHT in 93,600 steps |
+| plain, away, straight | NO FIGHT in 93,600 steps |
+| plain, the kiter at the standard | the Warchief died after 57.02 s; 910 hits; five topples, 2.57 to 6.35 s |
+| stronger, the kiter | the cap at 180 s; 33.9%, 753 hits; bars toppled after 29.38, 43.90, 59.90 s |
+| stronger, away, far | the knight fell after 75.67 s; 99.3%, 19 hits; the standard never hit |
+| stronger, away, straight | the knight fell after 83.70 s; 97.4%, 44 hits; 20 hits on the standard |
+| stronger, the kiter at the standard | the Warchief died after 79.28 s; 1,180 hits; four topples, 5.48 to 12.57 s |
+
+- The stored rides (`tests/sim/boss/warlord-stored-rides.test.ts`): 7 are stored, 3 under `replays/` and 4
+  under `judged/`; all are of LA1.1 and none is on a level with a Warlord's fight. The test lists them, plays
+  the shortest whole (`replays/la1-1-none-seed-3.json`, 10,244 steps: 0 steps in a Warlord's fight, made
+  again 0 times) and plays every stored ride whose level holds a Warlord's fight, so one that is stored
+  later is read without a new line.
+- PICK (BUILD-33 point 7, "the stored rides"): a stored ride on a level with no Warlord's fight is listed and
+  not played to its end, but for the shortest. Cost: six of the seven are not played by this test.
+
+### THE TWO FALL BACKS (the sound agent's question; a measure, no code)
+
+MEASURED 3:08 to 3:11 PM MT by a scratch test (deleted), on 6bdbc542's tree (the Roc's cure lay uncommitted
+in it; it touches no file of the Marksman's): the Marksman's plain role in the roles' fixture, 48 runs of
+36,000 ticks (8 lands, both forms, three riders: held at half the Fall Back's range of it, circling it at
+that range, standing at the ring's middle). Never two Fall Back sets at once: the most sets standing on one
+tick is 1 in every run. A rider at the ring's middle draws none (16 runs, 0 sets); the 32 others 38 to 48
+sets each. From one set's first tick to the next's: 750 ticks or more in the plain form (land 8; 765 in
+land 1), 933 or more in the stronger (land 8; 963 in land 1). From the last tick a set stands to the first
+tick of the next: 517 or more plain, 700 or more stronger (60 Hz). UNKNOWN for a signature that restarts
+the loop: none was handed to the role in these runs. My mail to the sound agent of about 2:38 PM MT said 516
+and 699 (counted to the set's end tick, one less) and wrote its hour as "2:41 PM"; the first measure's test
+is deleted, so the numbers here are the ones I stand behind.
+
+The two `bossBeat` keys of the sound agent's list of 2:16 PM MT are the roles' (mine); they are sent with
+the other sends, after the lead says `beats.ts` is on main. Nothing of mine calls `sayBeat` or `sayMoment`.
+
+### NOT ON THIS BRANCH (said so that no reader looks for them here)
+
+- ROLES WIRED / the roles' M9 mend: `agent/boss-2-wired` eb1e4f7b (main + the roles-wired test d461ee5b +
+  the stand's cure 40fd59f9 + the M9 mend). Three readings of `tests/sim/boss/m9-roles.test.ts` mended, each
+  with its reason in the commit, no expect loosened, two added. The boss agent merged it (41e7ec17) and
+  handed the table's set as d1bb9a35; its whole run, STATED by it at 2:52 PM MT: 662 files, 10,251 passed, 0
+  failed.
+- THE RING AT A MAP WALL: `agent/boss-2-ring` 5b75b1c5 = the boss agent's 8b35da13 and one commit, the mend
+  of `tests/sim/boss/runner-ring.test.ts` to addendum 007's rule 5. MEASURED on it 2:41 PM MT: 3 passed; 96
+  of 96 locks; 36 on a map with no wall, 52 where a spot inside the walls gives the keep-inside, 8 where the
+  wall leaves none; the sweep 2,797 places, 418 at such a wall. Red on main's law by design (2 failed, "the
+  ring whole inside the map's walls: expected 3.25"). The boss agent merged it (6e92c075); it rides with its
+  rev as a set of two, never alone.
+
+### LA4.9 SEED 8 (closed; nothing of a role)
+
+MEASURED 2:30 to 2:37 PM MT on a scratch (signs-a 9e5969e1 + the riders' 9967ae66 + d5cc10ae): the ride
+does not end with the stand's cure either (the same throw at 288,000 steps). The Warlord (the Sand-Khan, the
+level's last fight) stood 5.40 L from the middle of a ring of 6 L and went through its loop 261 times with
+no beat and no place asked; the rider was 6.49 to 10.09 L away from tick 60,000 on (mean 9.3 L) and landed
+2,068 hits. The role is as the plan has it (ENEMIES-bosses.md l.477, l.481). The riders' agent found the
+cause in `bots/policy.ts` (a horn the rider's steering could not come to; STATED by it and by the lead at
+2:43 PM MT: with one line the seed clears at step 43,601). Nothing of `warlord.ts` changed.
+
+### NOT DONE
+
+- THE ROC BEYOND A MAP'S WALL (the lead's mails of 2:43 and 2:49 PM MT): answered, and the cure (the perch
+  inside the nearer wall along its lane; the downdraft's wall counts a map's wall) is written and not yet
+  measured. It is not on this sha; it comes as a rev of its own.
+- The sends of the beats: nothing of mine calls `sayBeat` or `sayMoment` until the lead says `beats.ts` is on
+  main.
 
 ## THE HAND-IN FOR THE TRIAL AFTER T33: rule 1 of addendum 012, and the role's part of addendum 014 (Dec 3, 2026, 2:05 PM MT)
 
