@@ -11,6 +11,8 @@ export interface SimLike {
   readonly state: State;
   step(inputs?: readonly InputBody[]): { worldTick: boolean; events: SimEvent[] };
   replay(): ReplayFile;
+  /** The hash of the state as it stands; the loop's sim has it. */
+  hash?(): string;
 }
 
 /**

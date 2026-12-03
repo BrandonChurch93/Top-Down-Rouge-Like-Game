@@ -33,7 +33,8 @@
     "hud": [
       "hud_wave",
       "hud_levelups_waiting",
-      "hud_chest_arrow"
+      "hud_chest_arrow",
+      "hud_guide_arrows_off"
     ],
     "teach_captions": [
       "teach_ride",
@@ -68,7 +69,11 @@
       "chest_summary_no_redraw",
       "chest_summary_redraw_1",
       "chest_summary_redraw_0",
-      "chest_summary_one", "chest_war_chest", "chest_peak_five", "chest_overflow"],
+      "chest_summary_one",
+      "chest_war_chest",
+      "chest_peak_five",
+      "chest_overflow"
+    ],
     "evolve_fuse_choice": [
       "choice_one_evolution",
       "choice_two_changes",
