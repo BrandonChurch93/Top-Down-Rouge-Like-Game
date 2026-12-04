@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 95, PUSHED, not handed in: nine reports of the 2:04 PM fetch read; four rows from nothing to the lead (Dec 4, 2026, 2:21 PM MT)
+
+- `agent/phase2-map` ef7a618f95238b4476d70ac92eea65522badd6cd (OWED rev 95, written 2:16 PM MT, one commit over rev 94 64c4966b93960b5e49e54ff23ebce66e7d2b97e2). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 2:21 PM MT).
+- COUNTS (MEASURED by the script that writes the file): 815 open rows of 1,233 ids; 0 new; 0 closed; 11 rows of rev 94 changed; 4 rows under another wait than in rev 94 (O1166, O1170, O1181, O1210: nothing to the lead).
+- BY WAIT (MEASURED, the same script): the lead 337, nothing 218, another owner 144, not owed 51, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- READ (newest sections of nine reports of the fetch of 2:04 PM MT), each a rev on the trial's head 0592589f, each with a whole run of one red file (tests/bots/bar-view.test.ts), STATED by its report; ancestry MEASURED by me: KIT 26 c3d54c58 (O1188, taken by Q8's word of the lead's); the bodies' 3fd18c11 (O1132); E's keeper 2238e903 (O1053); V1's dbc364e5 (O1166); the packer WORLD 24 daeb6210 (O1210); the giants' 757fc030 (O1181, taken by Q3B's word of the lead's); BESIDE 14685c63 (O1113, taken by G3's word of the lead's); D GUARD 1 eb69afb6 (O1035); J 48 10f0619f (O1170).
+- STATED by Q1's report: the lead merges the round after as `trial/t41`. MEASURED: no such ref on origin at the fetch of 2:04 PM MT (O1201).
+- G3's report writes O1113 closed; by my PICK the row stays open under the lead until its rev is on main.
+- NOT DONE: 16 reports of that fetch (B, C, D2, DATA, F, G, H, J2, K1, L1, L2, S1, Q2, Q4, Q6, Q7); no fetch since 2:04 PM MT; no whole run on this rev (over rev 83's union it holds files of record and `work/OWED.md` alone).
+
 ## OWED rev 94, PUSHED, not handed in: a fetch at 2:04 PM, read for the heads alone; the second pass's branch trial/t40 (Dec 4, 2026, 2:13 PM MT)
 
 - `agent/phase2-map` 64c4966b93960b5e49e54ff23ebce66e7d2b97e2 (OWED rev 94, written 2:09 PM MT, one commit over rev 93 6589f4cd502e53510c923cc1f51398d3eb33c5ec). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 2:13 PM MT).
