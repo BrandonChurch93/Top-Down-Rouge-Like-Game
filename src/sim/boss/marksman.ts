@@ -101,6 +101,13 @@ export interface MarksmanSeams extends BeatSeams {
   /** Told when a line's strike is over. The answer is ground laid beside the loop (beat.ts). */
   flown?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, bolt: Flown): Ground | null;
   /**
+   * Asked once on every tick the Marksman is moved, a held tick too, after its clocks (what `flown` told on
+   * this tick is known). Each ground of the answer is laid beside the loop as `flown`'s is (beat.ts,
+   * `ground`: its own check, its own tell, lingering when it stays); one with no way out is not laid. A
+   * signature finds what was laid among state.hazards by the ground's name and the body's id.
+   */
+  lays?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Ground[] | null;
+  /**
    * Asked on every tick but those of the walk in, an opening, a beat and the leap of a Fall Back. An answer
    * breaks off what it does: lines and rings not yet live are cleared, lines that fly finish (l.160), it
    * stands open for the seconds, and what follows the attack follows the stand.
@@ -984,6 +991,8 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       stepBody(ctx, body, () => {
         bt.pre(state, ctx, fight, body);
         clocks(state, ctx, fight, body);
+        // Ground the land's signature lays on a tick of its own.
+        for (const ground of seamsFor(state)?.lays?.(state, ctx, fight, body) ?? []) bt.ground(state, ctx, fight, body, ground);
         // A Freeze holds its rest, its recovery and its opening, and no tell and no strike (LR67).
         const part = own.inter?.part;
         if (own.phase !== 'start' && held(state, fight, body, own, own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike')) return;

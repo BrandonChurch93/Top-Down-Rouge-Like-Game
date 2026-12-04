@@ -116,6 +116,13 @@ export interface BombardierSeams extends BeatSeams {
   /** Told when a ring's strike is over. The answer is ground laid beside the loop (beat.ts). */
   burst?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Burst): Ground | null;
   /**
+   * Asked once on every tick the Bombardier is moved, a held tick too, after its clocks (what `burst` told on
+   * this tick is known). Each ground of the answer is laid beside the loop as `burst`'s is (beat.ts,
+   * `ground`: its own check, its own tell, lingering when it stays); one with no way out is not laid. A
+   * signature finds what was laid among state.hazards by the ground's name and the body's id.
+   */
+  lays?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Ground[] | null;
+  /**
    * Asked on every tick but those of the walk in, an opening and a beat. An answer breaks off what it does:
    * rings not yet burst and a keg not yet rolling are cleared, what strikes finishes (l.160), it stands open
    * for the seconds, and what follows the attack follows the stand. With `blast` it takes the share of a
@@ -1033,6 +1040,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       stepBody(ctx, body, () => {
         bt.pre(state, ctx, fight, body);
         clocks(state, ctx, fight, body);
+        // Ground the land's signature lays on a tick of its own.
+        for (const ground of seamsFor(state)?.lays?.(state, ctx, fight, body) ?? []) bt.ground(state, ctx, fight, body, ground);
         // A Freeze holds its rest, its recovery and its opening, and no wind-up, no tell and no strike (LR67).
         const part = own.inter?.part;
         const attacking = own.phase === 'windup' || own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike';
