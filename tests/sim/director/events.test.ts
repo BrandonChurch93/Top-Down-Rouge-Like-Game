@@ -7,7 +7,7 @@ import { enemyCards, proseNumber, settingNumber, settings } from '../../../src/d
 import { enemyById } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { attacking } from '../../../src/sim/enemies/index';
-import { bossDouble, makeBed, mine, pastEdge, RIDE_LIMIT_MS } from './driver';
+import { bossDouble, makeBed, mine, pastEdge, RIDE_LIMIT_MS, LEVEL_RIDE_LIMIT_MS } from './driver';
 import type { Bed } from './driver';
 
 type Kind = 'stampede' | 'ring' | 'ambush';
@@ -93,7 +93,7 @@ describe('the events on the ground', () => {
       if (state.clock.wave % hz !== 0) return;
       for (const e of mine(state)) if (e.form === 'regular') bed.sim.modules.enemies.remove(state, bed.sim.ctx, e.id, 'silent');
     });
-  }, 600_000);
+  }, LEVEL_RIDE_LIMIT_MS);
 
   const firstOf = (kind: Kind): Seen => seen.find((s) => s.kind === kind)!;
 
@@ -202,7 +202,7 @@ describe('the events on the ground', () => {
     expect(overStrip).toBeLessThanOrEqual(bit);
     expect(overSide).toBeLessThanOrEqual(bit);
     expect(onStrip).toBeGreaterThanOrEqual(-bit);
-  }, 600_000);
+  }, LEVEL_RIDE_LIMIT_MS);
 
   it('the ambush: a landing ring where each body lands, inside the screen, shown for the whole of its warning', () => {
     const s = firstOf('ambush');
