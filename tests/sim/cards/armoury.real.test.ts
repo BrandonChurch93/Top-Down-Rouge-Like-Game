@@ -17,7 +17,7 @@
 // The builds are made by the enemies of the test through cards.grant at ticks of the world, as a hand or a chest
 // gives a rank. No number of the game is typed: sizes, caps and counts are settings of the data read by name;
 // seeds and the bounds of a search are the test's own and are said so where they stand.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { catalogue, fusions, proseNumber, settingNumber, settingNumbers } from '../../../src/data/index';
 import { checkReplay, createSim, firstRideStart } from '../../../src/sim/index';
 import type { ChestOverlay, Ctx, DataId, HandCard, HandOverlay, InputBody, Modules, RunStart, Sim, SimEvent, State } from '../../../src/sim/index';
@@ -28,6 +28,10 @@ import { factsOf } from '../../../src/sim/weapons/recipes';
 import { WEAPONS } from '../../../src/sim/weapons/registry';
 import { scripted } from './helpers';
 import type { Script } from './helpers';
+import { REAL_RIDE_MS } from './helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 /** The first tick of the world, the first level, the first rank, one step: a count of one, not a number of the game. */
 const FIRST = 1;

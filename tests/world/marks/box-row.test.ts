@@ -9,7 +9,7 @@
 // a hazard that hurts by a capsule lying in it (the boss agent's mail of Dec 3, 2026, 5:18 PM MT: "the mark of
 // a boss's lane is the contract's box equal to the card's rectangle; the shape that hurts is a stand-in
 // capsule inside it"). The sizes here are the test's own and reach no picture of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { addHazard, makeFixture } from '../../../src/sim/contract/index';
 import type { AnyShape, BoxShape } from '../../../src/sim/contract/index';
@@ -17,6 +17,10 @@ import type { WorldItem } from '../../../src/contracts/world';
 import { cardOf, fill, paintNumbers } from '../../../src/world/marks/index';
 import { hazard } from '../../../src/world/marks/paint';
 import { count, recorder, type Part } from './raster';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 const o = paintNumbers().outsetL;
 const EPS = 0.004;

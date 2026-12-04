@@ -2,7 +2,7 @@
 // to its strike and its recovery (game-plan/ENEMIES-lords.md l.662 to l.748). What a test expects is the
 // plan's own line (plan-lords.ts) or a setting; the shapes are read the way step 10 reads them (inside, of the
 // boss's tests). Where the plan's line is silent the test holds the PICK that archon.ts names.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn } from '../../../../src/sim/boss/lords/index';
 import { answerable, heldMarks, hold, laid, lay, wayOut } from '../../../../src/sim/boss/lords/frame';
@@ -12,6 +12,17 @@ import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, o
 import type { LordFixture } from './helpers';
 import { lasts, rawOf, toTell } from './lord-suite';
 import { take, takeWords } from './plan-lords';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 4,598 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const R1 = 'R1. Justiciar Point, The Dawn Archon';
 const R2 = 'R2. Divide the Terrace, The Dawn Archon';
@@ -30,9 +41,10 @@ const HALF = Math.PI;
  * machine's milliseconds. MEASURED Dec 3, 2026: 3,933 ms alone (the boss agent's measure, its report of 5:01 PM MT)
  * and 4,267 ms in a run of this folder alone on two cores (5:18 PM MT), against vitest's 5,000 ms for a test that
  * names no limit; it timed out once in a whole run beside other work. A limit of the clock only, as the rides'
- * (ride-suite.ts RIDE_MS): no rule of the game reads it and no expect is moved.
+ * (ride-suite.ts RIDE_MS): no rule of the game reads it and no expect is moved. Dec 4, 2026: the file's own
+ * named limit (the lead's rule of 1:22 AM MT; it was 60,000); 4,598 ms in the whole npm test of 2:15 AM MT.
  */
-const BY_HAND_MS = 60_000;
+const BY_HAND_MS = FILE_LIMIT_MS;
 /** A small turn beside an edge, and a turn off an axis that is nearer to it than to any other: of the test, no number of the game. */
 const BESIDE = radians(1);
 const OFF_AXIS = QUARTER / 9;

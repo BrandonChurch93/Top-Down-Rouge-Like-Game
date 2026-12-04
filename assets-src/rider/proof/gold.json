@@ -1,0 +1,61 @@
+{
+ "sheet": "Dusk Knight - Gold after a rise, the look of BUILD-43 beside no aura on the palest and the darkest floor in the wide window and the upright phone, four stills across the safety and one over a danger mark, the ring by the page's hand - 2708x2291.jpg",
+ "bytes": 2808025,
+ "look": {
+  "flashCap": 0.45,
+  "auraFallL": 0.08,
+  "auraCurve": 2,
+  "auraGlaze": 0.85,
+  "auraHigh": 0.5,
+  "auraLow": 0.3,
+  "auraBreathS": 1,
+  "auraOutS": 0.15,
+  "ringSlots": 8,
+  "ringCover": 0.6,
+  "ringAlpha": 1,
+  "ringGold": 1,
+  "ringThin": 0.6,
+  "ringEdge": 0.5,
+  "ringEdgeAlpha": 0.6,
+  "fleckCount": 40,
+  "fleckOfRing": 0.8,
+  "fleckLifeS": 0.9,
+  "fleckLeast": 0.5,
+  "fleckAcrossL": 0.26,
+  "fleckTall": 1.5,
+  "fleckAlpha": 0.9,
+  "fleckLight": 0.6,
+  "fleckGold": 0.2
+ },
+ "acrossL": 3.0,
+ "measured": [
+  "wide window 1920x1080, palest floor: the look differs from no aura in 17,417 pixels at tick 60; the ring measured on the still 240.0 px across (segment middle to segment middle; the plan's 3 L at 80.00 px a L are 240.0 px), its middle 0.5 px and 1.0 px from where the page laid him; of the still's 1,000 brightest pixels 951 lie inside the ring's square with the look, 262 with none (tick 6)",
+  "wide window, palest floor: the four stills at ticks 6, 30, 60, 116 of the safety each differ from no aura at their own tick and from each other",
+  "wide window 1920x1080, darkest floor: the look differs from no aura in 17,394 pixels at tick 60; the ring measured on the still 241.0 px across (segment middle to segment middle; the plan's 3 L at 80.00 px a L are 240.0 px), its middle 0.5 px and 1.0 px from where the page laid him; of the still's 1,000 brightest pixels 952 lie inside the ring's square with the look, 253 with none (tick 6)",
+  "wide window, darkest floor: the four stills at ticks 6, 30, 60, 116 of the safety each differ from no aura at their own tick and from each other",
+  "upright phone 1179x2556, palest floor: the look differs from no aura in 25,277 pixels at tick 60; the ring measured on the still 290.0 px across (segment middle to segment middle; the plan's 3 L at 96.44 px a L are 289.3 px), its middle 0.6 px and 0.3 px from where the page laid him; of the still's 1,000 brightest pixels 622 lie inside the ring's square with the look, 146 with none (tick 6)",
+  "upright phone 1179x2556, darkest floor: the look differs from no aura in 25,000 pixels at tick 60; the ring measured on the still 289.5 px across (segment middle to segment middle; the plan's 3 L at 96.44 px a L are 289.3 px), its middle 0.6 px and 0.9 px from where the page laid him; of the still's 1,000 brightest pixels 672 lie inside the ring's square with the look, 160 with none (tick 6)",
+  "the still over a danger mark (step 7349 of the ride, tick 60 of a rise the page's hand said to be 58 ticks before the step 7347 the mark was found on): the look differs from no aura in 17,511 pixels; by the rules' state (STATED, not read from the picture) the nearest edge of the mark `Stampede lane` (capsule, tell) lies 0.35 L from his place; hits on him in those ticks: 0",
+  "the sheet is a JPEG of quality 94 with no colour subsampling: its PNG is over 3,000,000 B"
+ ],
+ "mark": {
+  "step": 7347,
+  "shot": {
+   "after": 2,
+   "step": 7349,
+   "tick": 7209,
+   "hits": [],
+   "marks": [
+    {
+     "id": 38,
+     "attack": "Stampede lane",
+     "phase": "tell",
+     "shape": "capsule",
+     "edge": 0.35114545913861694,
+     "endAt": 7290,
+     "r": 1
+    }
+   ]
+  }
+ }
+}

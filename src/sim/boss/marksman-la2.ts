@@ -27,7 +27,8 @@
 // stakes' solids and their end, whether the tether stands, whether the opening is earned.
 // It lays no hazard: a stake blocks and never hurts (the field's barrier), the vine is no mark that hurts.
 //
-// THE STAKES' PLACE. PICK (THE LEAD'S PICK, mails of Dec 3, 2026, 8:42 and 8:54 PM MT; l.59 "Two marked M1
+// THE STAKES' PLACE. RULED BUILD-41B 3 (the manager, by the lead's mail of Dec 4, 2026, 1:12 AM MT: the pick
+// STANDS, no number is moved). It was THE LEAD'S PICK (mails of Dec 3, 2026, 8:42 and 8:54 PM MT; l.59 "Two marked M1
 // end points", with card M1's lines "reaching the ring wall", ENEMIES-bosses.md l.315, puts the end point on
 // the wall and says no more; gone to the manager; one rule with the Mire's pool, marksman-la3.ts): a stake
 // stands inside the ring with its edge at its line's end, its centre `STAKE_CENTRE_IN` radii of its own in

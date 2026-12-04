@@ -12,9 +12,9 @@
 import { sin } from '../../../core/math';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf } from './cards';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, shield, spend } from './frame';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, printLane, shield, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
-import { TURN, along, bearing, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
+import { TURN, along, bearing, boxRound, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, steerOf } from './late';
 import { PLACE, measure } from './numbers';
 import type { LordKit, LordSection } from './numbers';
@@ -281,7 +281,7 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
   const strikeS = measure(heading, 'Strike', 's', PLACE.FIRST);
   const liveS = measure(heading, 'Strike', 's', PLACE.SECOND);
   /** A ridge from the corner: the joint is whole (l.436 "it never becomes a gap"), its far end inside its length. */
-  const arm = (c: CardCtx, corner: Vec, dir: number): Shape => {
+  const arm = (c: CardCtx, corner: Vec, dir: number): Shape & { kind: 'capsule' } => {
     const r = wide / 2;
     const reach = Math.min(long, toWall(c.fight.ring!, corner, dir));
     const end = along(corner, dir, Math.max(0, reach - r));
@@ -299,16 +299,26 @@ function glassFaults(code: string, heading: string, followUp: string): LordCard 
       // PICK (l.430 names one arm's direction and not the other's side): the other arm turns to the side of
       // the first that the ring's middle is on, where it runs its whole length; the other side is tried next.
       const inward = bearing(corner, ring);
-      const placements: Shape[][] = [];
+      const ways: [number, number][] = [];
       // "toward the gate or its nearest legal quarter-turn": the gate's direction, a quarter-turn to either
       // side of it, then straight away from it.
       for (const turn of [0, 1, -1, 2]) {
         const first = gate + turn * QUARTER;
         const toMiddle = sin(wrap(inward - first)) < 0 ? -1 : 1;
-        for (const s of [toMiddle, -toMiddle]) placements.push([arm(c, corner, first), arm(c, corner, first + s * QUARTER)]);
+        for (const s of [toMiddle, -toMiddle]) ways.push([first, first + s * QUARTER]);
       }
+      const placements = ways.map((pair) => pair.map((dir) => arm(c, corner, dir)));
+      const picked = firstLegal(c, strikeAt, placements);
       const of = c.ctx.ticks(strikeS);
-      for (const s of placements[firstLegal(c, strikeAt, placements)]!) lay(c, this, s, strikeAt, of);
+      placements[picked]!.forEach((s, i) => {
+        // "Tell: Two joined Bolt lines forming an elbow" (l.431): each arm's rectangle is its mark, a bolt
+        // line's (frame.ts, printLane).
+        // PICK (l.436, "it never becomes a gap": the arm is whole at the corner, so it is no lane drawn in at
+        // both ends, and no line says whose rectangle the corner's round end rides in): the least box along
+        // the arm that holds it whole (geometry.ts, boxRound), from half a width behind the corner, where
+        // the other arm's box lies too, to the arm's far end. To undo: `laneBox` from the corner.
+        printLane(c, lay(c, this, s, strikeAt, of), 'boltLine', boxRound(corner, ways[picked]![i]!, wide, [s]));
+      });
       return of;
     },
     strike(c, t, of) {

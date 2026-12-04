@@ -1,5 +1,6 @@
 // The seam of the app: a caller makes the game's core, starts a run on the stubs, queues inputs, advances
 // and reads the state's hash; the run records itself as a replay file that plays back to the same hash.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { CUES_OF_TODAY } from '../../src/sound/pairing';

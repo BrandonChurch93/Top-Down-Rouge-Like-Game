@@ -12,7 +12,7 @@ import { ZOOM_NONE, viewOf } from '../../../src/sim/contract/index';
 import { hudTopShareOf } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS, EveryTickRider, data, start } from './bed';
-import { knightRoom, lockZoom, ringNeed } from './ring';
+import { frameZoom, knightRoom, lockZoom, ringNeed } from './ring';
 import { bedSuite } from './suite';
 import { rideLimit } from './limits';
 
@@ -65,6 +65,14 @@ bedSuite({
       expect(lock()).toBeLessThanOrEqual(settingNumber('boss_camera_max_zoom_out'));
       expect(ring.zoomLeast).toBeCloseTo(lock());
       expect(ring.zoomMost).toBeCloseTo(lock());
+    });
+
+    // The bed's word on addendum 019 (the lead's yes of Dec 4, 2026, 4:46 AM MT): under the composed block
+    // this window still holds no ring at the cap, so the lock stands still and the two tests below may ask
+    // the outer ring whole in every tick. A deeper block or a data set that turned it into a held window
+    // would say so here, and not as a ring cut.
+    it('the frame of addendum 018 (the outer ring and the knight\'s room above it) fits this window at or under the cap: no ring is held here (addendum 019, rule 4)', () => {
+      expect(frameZoom(data, VIEW, run().facts.ring.ringR)).toBeLessThanOrEqual(settingNumber('boss_camera_max_zoom_out'));
     });
 
     it('from the ease\'s end to the fight\'s end the whole outer ring lies inside the HUD-clear rectangle', () => {

@@ -1,10 +1,12 @@
 // The top HUD strip of a ring fight (work/CAMERA.md, G): a pure function of src/ui/, callable under Node; what
 // the app sends at the start and in every input view; and the four heights beside the plan's shares
 // (game-plan/BALANCE-feel.md l.55 to l.60, read from the plan's table of the data, no cell typed here).
+import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { planTable } from '../../src/data/index';
-import { firstRideStart, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../../src/sim/contract/index';
+import { buildData, firstRideStart, levelId, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../../src/sim/contract/index';
+import type { LevelId } from '../../src/sim/contract/index';
 import { barKindAhead, barKindOf, bossBarFile, hudRowShare, hudTopShare, hudTopShareOf, stripBottomPx } from '../../src/ui/hud-top';
 import type { LayoutFile } from '../../src/ui/layouts';
 import { layoutWindow, pinnedRect, textScales } from '../../src/ui/window-rule';
@@ -12,6 +14,8 @@ import type { Pin, WindowLayout } from '../../src/ui/window-rule';
 import { makeCore, quietField, SEED, WINDOW_NAMES, windowOf } from '../app/helpers';
 
 const PCT = 100; // per cent: a unit
+/** The time limit of a test here that rides the real loop, in ms (the lead's rule of Dec 4, 2026, 1:22 AM MT). Its own, named. */
+const RIDES_LOOP_MS = 240_000;
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const BASE = textScales()[0]! * PCT;
 /** The plan's row of a family: the first cell begins with the shape's name. */
@@ -20,6 +24,16 @@ const table = planTable('BALANCE-feel').tables.find((t) => t.header.includes('To
 const planShare = (family: string): number => {
   const row = table.rows.find((r) => r[0]!.startsWith(SHAPE[family]!))!;
   return parseFloat(row[table.header.indexOf('Top HUD share')]!) / PCT;
+};
+
+/** The first level of the data whose fights hold a lord's (the made table of the levels, in its own order). */
+const lordLevel = (): LevelId => {
+  const data = buildData();
+  for (const land of data.tables.levels) for (const row of land.levels) {
+    const id = levelId({ land: land.number, level: row.level });
+    if (data.level(id).fights.some((f) => f.row.lord === true)) return id;
+  }
+  throw new Error('No level of the data holds a lord\'s fight.');
 };
 
 describe('the top HUD strip', () => {
@@ -58,7 +72,9 @@ describe('the top HUD strip', () => {
       const laid = layoutWindow(win);
       expect(want.hudTop).toBe((stripBottomPx(bossBarFile(laid, BASE), laid, ['row', 'boss']) / laid.heightPx) * want.h);
       expect(want.hudTop).toBeGreaterThan((hudRowShare(laid, BASE)) * want.h);
-      expect(core.state()!.view.base).toEqual({ w: want.w, h: want.h, hudTop: want.hudTop });
+      // The strip stands in the base as sent; the HUD's parts over the field stand beside it (tests/ui/hud-over.test.ts).
+      const { hudOver: _over, ...base } = core.state()!.view.base;
+      expect(base).toEqual({ w: want.w, h: want.h, hudTop: want.hudTop });
       // Another window: the input view carries its strip, in thousandths of L.
       const other = windowOf(WINDOWS.find((n) => n !== name)!);
       core.setWindow(other);
@@ -97,10 +113,10 @@ describe('the top HUD strip, one number per window per kind of bar', () => {
         const pct = scale * PCT;
         const plain = bossBarFile(lay, pct, 'bar');
         const captioned = bossBarFile(lay, pct, 'captioned');
-        // The plain bar holds neither; the captioned holds both.
-        expect(bottomOf(plain, lay, /^Level clear pill$/)).toBe(0);
+        // The plain bar holds neither; the captioned holds both (a lord's living bar: the phase tag's box, and `Guarded`'s beside it in his break).
+        expect(bottomOf(plain, lay, /^(phase tag|Guarded) pill$/)).toBe(0);
         expect(bottomOf(plain, lay, /^phase notch /)).toBe(0);
-        const caption = bottomOf(captioned, lay, /^Level clear pill$/);
+        const caption = bottomOf(captioned, lay, /^(phase tag|Guarded) pill$/);
         const notches = bottomOf(captioned, lay, /^phase notch /);
         const block = bottomOf(captioned, lay, /^boss /);
         expect(caption).toBeGreaterThan(0);
@@ -119,47 +135,83 @@ describe('the top HUD strip, one number per window per kind of bar', () => {
     });
   }
 
-  it('the kind of a fight\'s bar: captioned for a lord and for the level\'s last fight (the caption stands under it at the clear), plain for the rest', () => {
+  it('the kind of a fight\'s bar is the deepest block the fight shows while its boss lives (BUILD-43, 3): captioned for a lord\'s, plain for the rest, the level\'s last fight too where it is no lord\'s', () => {
     const data = makeCore().data;
     const fights = data.level(firstRideStart(data).level).fights;
+    const lords = data.level(lordLevel()).fights;
     expect(fights.length).toBeGreaterThan(1);
-    for (const fight of fights) expect(barKindOf(fight)).toBe(fight.last || fight.row.lord === true ? 'captioned' : 'bar');
-    expect(barKindOf({ last: false, row: { lord: true } })).toBe('captioned');
-    expect(barKindOf({ last: true, row: {} })).toBe('captioned');
-    expect(barKindOf({ last: false, row: {} })).toBe('bar');
+    // A lord's: captioned; no other fight's is (which of the other kinds each is: tests/ui/bar-kinds.test.ts).
+    for (const fight of [...fights, ...lords]) expect(barKindOf(fight) === 'captioned').toBe(fight.row.lord === true);
+    expect(barKindOf({ row: { lord: true } })).toBe('captioned');
+    expect(barKindOf({ row: {} })).toBe('bar');
+    // The first ride's level ends on a fight that is no lord's: `Level clear` comes under a plain bar, and the number is the plain bar's.
+    const lastPlain = fights[fights.length - 1]!;
+    expect(lastPlain.last).toBe(true);
+    expect(lastPlain.row.lord).not.toBe(true);
+    expect(barKindOf(lastPlain)).toBe('bar');
     // The bar that shows or shows next: the fight on hand; with none, the first not over; with all over, the last.
     const none: number[] = [];
     const all = fights.map((_, i) => i);
-    const lastIndex = fights.length - 1;
-    expect(barKindAhead(fights, null, none)).toBe(barKindOf(fights[0]!));
-    expect(barKindAhead(fights, lastIndex, none)).toBe('captioned');
-    expect(barKindAhead(fights, 0, all.slice(1))).toBe(barKindOf(fights[0]!));
-    expect(barKindAhead(fights, null, all.slice(0, lastIndex))).toBe('captioned');
-    expect(barKindAhead(fights, null, all)).toBe('captioned');
+    for (const onHand of [null, ...all]) for (const done of [none, all.slice(1), all]) expect(barKindAhead(fights, onHand, done)).toBe('bar');
+    const lordAt = lords.findIndex((f) => f.row.lord === true);
+    const lordsAll = lords.map((_, i) => i);
+    expect(lordAt).toBe(lords.length - 1);
+    // The lord's level opens on a fight that is no lord's: its kind, whichever it is, is the bar ahead until it is over.
+    const opens = barKindOf(lords[0]!);
+    expect(opens).not.toBe('captioned');
+    expect(barKindAhead(lords, null, none)).toBe(opens);
+    expect(barKindAhead(lords, lordAt, none)).toBe('captioned');
+    expect(barKindAhead(lords, 0, lordsAll.slice(1))).toBe(opens);
+    expect(barKindAhead(lords, null, lordsAll.slice(0, lordAt))).toBe('captioned');
+    expect(barKindAhead(lords, null, lordsAll)).toBe('captioned');
     expect(barKindAhead([], null, none)).toBe('bar');
   });
 
   for (const name of WINDOWS) {
-    it(`${name}: the app tells the rules the number of the bar ahead: the plain bar's from the start, the captioned once the fight before the last is over and the camera is back, by one input and no move of the view`, () => {
+    it(`${name}: a level whose last fight is no lord's: the plain bar's number from the start to the level's clear, and no view sent (no strip input at the finish)`, () => {
       const core = makeCore(name, SEED, quietField);
       core.act('menu.title.ride');
       core.step();
       const win = windowOf(name);
-      const lay = layoutWindow(win);
       const fights = core.data.level(core.state()!.meta.start.level).fights;
-      // The first ride's level: more than one fight, the first not the last; under the quiet field's boss a
-      // fight is over at its warning (src/sim/contract/stubs.ts, stubBoss).
-      expect(fights.length).toBeGreaterThan(1);
-      expect(barKindOf(fights[0]!)).toBe('bar');
-      const plain = viewOf(win.width / win.height, core.data, hudTopShare(lay, BASE, 'bar'));
+      expect(fights.some((f) => f.row.lord === true)).toBe(false);
+      const plain = viewOf(win.width / win.height, core.data, hudTopShare(layoutWindow(win), BASE, 'bar'));
+      const views = (): number => core.replay()!.inputs.filter((e) => e.type === 'view').length;
+      // Through every fight (under the quiet field's boss a fight is over at its warning) and a second of the clear after the last.
+      let after = 0;
+      while (after < core.data.stepHz && core.state()!.run.end === null) {
+        expect(core.state()!.view.base.hudTop).toBe(plain.hudTop);
+        if (core.state()!.fightsDone.length === fights.length) after += 1;
+        if (!core.step()) break;
+      }
+      expect(core.state()!.fightsDone.length).toBe(fights.length);
+      expect(views()).toBe(0);
+      expect(core.state()!.view.base.hudTop).toBe(plain.hudTop);
+    }, RIDES_LOOP_MS);
+
+    it(`${name}: a lord's level: its first bar's number from the start, the captioned once the fight before the lord's is over and the camera is back, by one input and no move of the view`, () => {
+      const core = makeCore(name, SEED, quietField);
+      const win = windowOf(name);
+      const lay = layoutWindow(win);
+      // The kind of the level's bars before the lord's, by the rule; that they are one kind and no lord's is tried below.
+      const first = barKindOf(core.data.level(lordLevel()).fights[0]!);
+      const plain = viewOf(win.width / win.height, core.data, hudTopShare(lay, BASE, first));
       const captioned = viewOf(win.width / win.height, core.data, hudTopShare(lay, BASE, 'captioned'));
+      // The level is begun as the screens begin one: its start carries the strip of its first bar.
+      core.startRun({ ...firstRideStart(core.data), level: lordLevel(), view: plain }, SEED, core.capRow());
+      core.step();
+      const fights = core.data.level(core.state()!.meta.start.level).fights;
+      const lordAt = fights.findIndex((f) => f.row.lord === true);
+      expect(lordAt).toBeGreaterThan(0);
+      expect(first).not.toBe('captioned');
+      expect(fights.slice(0, lordAt).every((f) => barKindOf(f) === first)).toBe(true);
       const views = (): number => core.replay()!.inputs.filter((e) => e.type === 'view').length;
       expect(core.state()!.view.base.hudTop).toBe(plain.hudTop);
-      // To the end of the fight before the last: no view is sent on the way, the number stands.
-      const before = fights.length - 2;
+      // To the end of the fight before the lord's: no view is sent on the way, the number stands.
+      const before = lordAt - 1;
       while (!core.state()!.fightsDone.includes(before)) {
         expect(core.state()!.view.base.hudTop).toBe(plain.hudTop);
-        if (!core.step()) throw new Error('The ride ended before the fight before the last was over.');
+        if (!core.step()) throw new Error('The ride ended before the fight before the lord\'s was over.');
       }
       expect(views()).toBe(0);
       const doneAt = core.state()!.clock.tick;
@@ -178,14 +230,15 @@ describe('the top HUD strip, one number per window per kind of bar', () => {
       const sent = core.replay()!.inputs.flatMap((e) => (e.type === 'view' ? [e] : [])).at(-1)!;
       expect(sent.hudTop).toBe(Math.round(captioned.hudTop! * VIEW_UNITS_PER_L));
       expect(core.state()!.view.base.hudTop).toBe(sent.hudTop! / VIEW_UNITS_PER_L);
-      expect(core.state()!.view.base.hudTop).toBeGreaterThan(plain.hudTop!);
+      // Another number than the first bar's (deeper or not: each kind has its own, tests/ui/bar-kinds.test.ts).
+      expect(core.state()!.view.base.hudTop).not.toBe(plain.hudTop!);
       // To the grain of the input itself: a `view` carries the window in whole thousandths of L, the start in full.
       const now = shown();
       for (let i = 0; i < was.length; i++) expect(Math.abs(now[i]! - was[i]!)).toBeLessThanOrEqual(1 / VIEW_UNITS_PER_L);
       expect(core.state()!.view.zoom).toBe(was[was.length - 1]);
-      // And no more: the number stands for as long as that bar shows, through the level's clear.
+      // And no more: the number stands for as long as that bar shows.
       for (let i = 0; i < core.data.stepHz; i++) core.step();
       expect(views()).toBe(1);
-    });
+    }, RIDES_LOOP_MS);
   }
 });

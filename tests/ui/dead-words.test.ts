@@ -10,6 +10,7 @@
 // the words dead, so every child of such a control that is words alone (no picture of its own) is drawn as the
 // control's label is, marked `as_label` or not.
 // No number of the game is typed here: the files are the carried ones, the ink is styles.json's.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { DEAD_PLATE, DEAD_STATE, PAINTED_DEAD, compose, deadInk, deadLabel } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';

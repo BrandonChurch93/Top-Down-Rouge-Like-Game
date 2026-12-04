@@ -2,7 +2,7 @@
 // stunned body's stars, a gold carrier's glint. Each is a function of its item and of the sink's `now`,
 // laid from frames the pack already holds; the book here is made by the pack's own script.
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
@@ -13,6 +13,10 @@ import { STATUS, STATUS_KIND, STATUS_LOOKS, STATUS_PIECES, iconSizeL, statusMark
 import type { StatusFacts, StatusLook } from '../../../src/world/effects/status';
 import type { FrameBook, FrameFacts } from '../../../src/world/effects/steel';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+
+// The time limit of this file's tests is a named number of its own (the lead's rule of Dec 4, 2026, 1:22 AM MT: none stands on vitest's own).
+const OWN_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: OWN_LIMIT_MS });
 
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean; ax: number; ay: number };
 function run(painter: WorldPainter, it: WorldItem, now = 0, pointL?: number): Laid[] {

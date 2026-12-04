@@ -2,7 +2,7 @@
 // game-plan/boss-cards/LA2-blackwood-weald.md l.31 to l.37. The seam after the Quake Stomp's recovery, the two
 // crossings, the open hold in place of the next plain rest, and the seam that is not offered.
 // Every expected number is read from the settings.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { CROSSED_GRAFT_KEY, crossedGraft, graftOwn } from '../../../src/sim/boss/breaker-la2';
@@ -10,6 +10,14 @@ import { solidCircle } from '../../../src/sim/contract/index';
 import type { LevelId, Solid, Vec } from '../../../src/sim/contract/index';
 import { NEAR, bossBody, bossFixture, enter, hit, momentOf, moments, own, phaseLog, rideTo, tick, until } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** A hit a test builds: any amount under the boss's health; no number of the game. */
 const HIT = 10;

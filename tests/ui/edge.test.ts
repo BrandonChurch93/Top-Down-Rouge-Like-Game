@@ -1,5 +1,6 @@
 // A fill of gradients that fade from the sides of a box is an edge, not a ground: the layouts' own boss
 // warning carries one, and it must not paint the window over.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { edgeBands, parsePaint } from '../../src/ui/compose';
 import { each } from '../../src/ui/bind';

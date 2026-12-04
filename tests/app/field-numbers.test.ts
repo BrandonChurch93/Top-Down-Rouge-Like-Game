@@ -1,5 +1,6 @@
 // The two sizes of the field's numbers the app hands the scene: the data's, by the window's family, in points
 // of the screen. No size is typed here; each is read from src/data/ (views.fieldNumberSizes).
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { fieldNumberSize, views } from '../../src/data/index';
 import { fieldNumbersPt } from '../../src/app/field-numbers';

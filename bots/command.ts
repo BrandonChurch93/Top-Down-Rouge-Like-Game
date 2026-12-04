@@ -3,9 +3,11 @@
 // each run's replay file and prints the table. All reading and writing of files goes through `io`, which
 // bots/run.mjs gives; nothing here reads the machine.
 import type * as SimModule from '../src/sim/index';
-import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State } from '../src/sim/contract/index';
+import type { CapRowName, InputBody, LevelId, Modules, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
 import { BALANCE_FILE, BUILD_FILE, CORRECTED_OUTPUT_FILE, FEEL_FILE, MODEL_FILE, MODEL_OUTPUT_FILE, RIDER_NAMES, SYSTEMS_FILE, readCardScore, readModelOutput, readModelSeeds, readPickupShare, readRecipes, readTopHudShare } from './plan';
 import { readTargetsMore } from './bands';
+import { barViewOf } from './bar-view';
+import type { BarKind, BarRule } from './bar-view';
 import type { LevelFacts, RiderName } from './plan';
 import { playRun } from './play';
 import type { RunRecord, SimLike } from './play';
@@ -217,10 +219,16 @@ export function replayPath(level: LevelId, rider: RiderName, modelWay: boolean, 
 /**
  * The top HUD strip as the app composes it (work/CAMERA.md, G and H): the share of the window's height, from the
  * pure function of src/ui/ the command's caller hands in, with a word on where it is from. Without it the plan's
- * share of the window's shape stands.
+ * share of the window's shape stands. `viewOf` is the window's whole view as the app hands it to the rules (the
+ * app's windowView, the one call its start and its every input `view` are made by): the ground, the strip of a
+ * kind of the boss's bar (no kind named: the plain bar's) and the HUD's parts over the field; without it a view
+ * is the ground and the share alone. `bar` is the app's rule of which kind a run is told and when
+ * (bots/bar-view.ts): with the two a ride holds the view the app tells, without them the view it began with.
  */
 export interface HudStrip {
   shareOf(windowName: string, size: { width: number; height: number }): number;
+  viewOf?(windowName: string, size: { width: number; height: number }, data: SimData, kind?: BarKind): ViewSize;
+  bar?: BarRule;
   from: string;
 }
 
@@ -232,7 +240,9 @@ export function startWindow(sim: Pick<SimApi, 'viewOf'>, io: Pick<CommandIo, 're
   const wide = (JSON.parse(io.read(SHOWCASE_FILE)) as { windows: Record<string, { width: number; height: number }> }).windows[WINDOW_NAME]!;
   const hud = readTopHudShare(io.read(FEEL_FILE), wide.width / wide.height);
   const share = strip ? strip.shareOf(WINDOW_NAME, wide) : hud.value;
-  return { view: sim.viewOf(wide.width / wide.height, data, share), share, hud };
+  /** The window's view under a kind of bar: the app's whole view where it is handed in, else the ground under the share. */
+  const viewOfKind = (kind?: BarKind): ViewSize => (strip?.viewOf ? strip.viewOf(WINDOW_NAME, wide, data, kind) : sim.viewOf(wide.width / wide.height, data, share));
+  return { view: viewOfKind(), share, hud, viewOfKind };
 }
 
 /** A start with the items of `--unlock` in its pool beside what it held; the start itself when none is asked. */
@@ -267,7 +277,11 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
   // The window's view with its top HUD strip (work/CAMERA.md): the share of the height the app's own function
   // measures on the composed HUD, or without it the plan's share for the window's shape; through the contract's
   // viewOf, which gives hudTop = share x h.
-  const { view, share, hud } = startWindow(sim, io, data, strip);
+  const { share, hud, viewOfKind } = startWindow(sim, io, data, strip);
+  // The view the app tells (bots/bar-view.ts): the start holds the strip of the level's first bar, and each run
+  // is told the next kind's as the app's step() tells it.
+  const barView = barViewOf(strip?.bar, data, args.level, viewOfKind);
+  const view = barView.start;
   const seeds = args.seeds ?? modelSeeds.seeds;
   const aliveAtS = model.opening?.value.alive.map((a) => a.atS) ?? [];
   const ways = args.modelWay ? [false, true] : [false];
@@ -303,7 +317,8 @@ export function runCommand(args: Args, sim: SimApi, io: CommandIo, buildCommit =
         try {
           const run: SimLike = createSim(structuredClone(start), seed, CAP_ROW, sim.buildModules(), { data, buildCommit });
           const mind = makeMind({ data, seed, score, recipes, modelWay, lord: level.lord });
-          record = playRun(run, mind, { data, aliveAtS });
+          const tell = barView.teller();
+          record = playRun(run, mind, { data, aliveAtS, ...(tell ? { tell } : {}) });
           records.push(record);
           played.set(`${startKey}|${seed}`, record);
           const hash = run.hash?.() ?? '';

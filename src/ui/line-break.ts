@@ -594,12 +594,16 @@ const KEPT = 16384;
  * and a Text size: the breaker's, the sentence's end, the even break, the line rule, the names kept whole, the
  * last two words paired, the separator dot not drawn at a line's end. Null where the element's words stand on
  * one line by the file (the composer does not wrap them), where its style, box or room is not known, or while
- * the widths' table has not come (own-words.ts `widthsOwed`), or where an icon stands beside the words (the
- * record's tool does not know that room; the painter does); the page then wraps as it did.
+ * the widths' table has not come (own-words.ts `widthsOwed`), or where an icon stands beside the words and the
+ * room it takes is not told; the page then wraps as it did.
+ * `taken`: the width that an icon beside the words and its gap take of the words' room, in the layout's own
+ * units (nothing for an icon over the words). The record's tool does not know that room (compose.py l.1391) and
+ * hands a browser the words as they are; told here, the words are broken in what the icon leaves by the same
+ * rules as any (the lead's ruling of Dec 4, 2026, 6:22 AM MT: a name was broken over two lines beside an icon).
  * A line holds the string's own letters: a no-break space the string carries stays, a word joiner is left out.
  */
-export function linesTold(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string): string[] | null {
-  return told(el, file, said, false);
+export function linesTold(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, taken?: number): string[] | null {
+  return told(el, file, said, false, taken);
 }
 
 /** The breaker alone, with none of the record's rules on top (dk/measure.py `wrap`): what a browser makes of the words in the same room. For a proof's control. */
@@ -607,7 +611,7 @@ export function linesFallen(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 
   return told(el, file, said, true);
 }
 
-function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, alone: boolean): string[] | null {
+function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>, said: string, alone: boolean, taken?: number): string[] | null {
   const e: Told = el;
   const lines = e.lines ?? 1;
   if (!(lines > 1 || (file.text_scale > 1 && grows(e)))) return null;          // compose.py l.936: these words do not wrap
@@ -626,10 +630,11 @@ function told(el: LayoutElement, file: Pick<LayoutFile, 'shape' | 'text_scale'>,
   const right = typeof pad === 'number' ? pad : pad[1] ?? left;
   // compose.py l.1391: with an icon beside the words (or a padlock, in a state that shows one) the tool does not know the
   // room; it hands a browser the words as they are and they break as they fall in what the icon leaves. So does the page:
-  // the painter knows its icon's picture and wraps the words in the room that leaves (src/ui/beside.ts `wordsRoom`).
+  // the painter knows its icon's picture and wraps the words in the room that leaves (src/ui/beside.ts `wordsRoom`),
+  // unless the composer tells that room here (`taken`): then the words are broken in it by the rules below.
   const state = e.state === undefined ? undefined : S.states?.[e.state];
-  if (e.icon !== undefined || (typeof state === 'object' && state.padlock === true && e.padlock !== false)) return null;
-  const room = width - left - right;
+  if (taken === undefined && (e.icon !== undefined || (typeof state === 'object' && state.padlock === true && e.padlock !== false))) return null;
+  const room = width - left - right - (taken ?? 0);
   const pairs = R.pair_last_word;
   const pair = pairs === 'all' || (pairs === true && (e.align ?? 'center') === 'center');
   const how = !alone && room > 0 ? e.break ?? (R.sentence_first === true ? 'sentence' : null) : null;

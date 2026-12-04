@@ -1,6 +1,6 @@
 // The Outfitter's binder: the tabs of looks, each look in the state the account has it in, the look picked on
 // its plinth and EQUIP or why there is none. Every expectation is read from the data or from the layouts as carried.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { EQUIP, LOOK_TABS, LORD_BUILT, bind, formOf, idOn, isLocked, isPicked, lineOn, lookControl, looksOf, momentOf, momentsOf, newSaveView, pickedOf, screens, show, stateOf, tilesOf, wornOf } from '../../../src/ui/binders/outfitter';
 import type { LookState, OutfitView } from '../../../src/ui/binders/outfitter';
@@ -11,12 +11,15 @@ import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { STANDS, TURNED, turnStepDeg } from '../../../src/ui/binders/g2/turn';
-import { FAMILIES, TEXT_SIZES, carried, laid, plain, said, sayings, uncontrolled } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, laid, plain, said, sayings, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import * as road from '../../../src/ui/binders/outfitter';
 import { TABS, kindOf } from '../../../src/ui/binders/store';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { DEED } from '../../../src/ui/binders/g2/deeds';
 import { pressable, unanswered } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const STAND = STANDS.outfitter;
 const ALL = carried('outfitter');
