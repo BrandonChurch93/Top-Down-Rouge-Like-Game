@@ -21,7 +21,7 @@ import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
 import { shownRing } from '../model';
 import { rowOf } from '../table';
-import { capScene, demoScene } from './demo-state';
+import { capScene, demoScene, devMarkTicks } from './demo-state';
 import { rideUntil } from './ride';
 import { atRing } from './ring-reach';
 
@@ -267,7 +267,7 @@ function loadLane(row: string, share: number): Record<string, number | string> {
   const y0 = state.rider.pos.y + r * LANE.from;
   const y1 = y0 + r * LANE.long;
   const half = r * LANE.half;
-  const span = ticksOf(settingNumber('facing_flip_s')) * 8;
+  const span = devMarkTicks();
   const tick = state.clock.tick;
   const live = share >= 0;
   // The body's middle along the lane, kept inside its two ends; the tick before it stood a step behind.
@@ -341,7 +341,7 @@ function loadPoint(row: string, live: boolean, wide: number): Record<string, num
   const POINT = { below: 8 };
   const x = state.rider.pos.x;
   const y = state.rider.pos.y + r * POINT.below;
-  const span = ticksOf(settingNumber('facing_flip_s')) * 8;
+  const span = devMarkTicks();
   const tick = state.clock.tick;
   const point = addHazard(state, {
     ownerId: -1, owner: 'boss', attack: 'a box with no length of the dev page', class: 'Heavy', phase: live ? 'live' : 'tell',
@@ -369,7 +369,7 @@ function loadNeutral(row: string, inside: boolean): Record<string, number | stri
   const r = riderRadius();
   const PLACE = { down: 5, apart: 7, round: 1.5, long: 4, half: 0.75, cut: 3 };
   const tick = state.clock.tick;
-  const span = ticksOf(settingNumber('facing_flip_s')) * 8;
+  const span = devMarkTicks();
   const x = state.rider.pos.x - r * PLACE.apart * 1.5;
   const y = state.rider.pos.y + r * PLACE.down;
   const lay = (shape: Shape, solid: boolean): void => {
