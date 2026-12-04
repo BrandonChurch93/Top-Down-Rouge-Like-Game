@@ -24,6 +24,21 @@ wall band) and 8:47 AM MT (the manager's BUILD-53, 8 (d): "clipping at walls is 
 - Noted: 12 takes is a tripwire, not a cap; the status line of Dec 3 is withdrawn (no sheet or mail of the
   marks carried it). The lead's 7:23 AM MT mail: the wait on pictures is over; the marks plan no take (code).
 
+RULED by the lead, 8:53 AM MT: yes to all four picks. MARKS 22 comes AFTER the larger trial, in one contract
+round with the one-part door; no edge line where the paint ends at a wall; the marks then do not read the
+item's `cut`; O866 closes with it. The word is ordered of A and the scene as R95 ("what cuts a hazard's and a
+warning's paint: the ring's circle by its middle and inner radius, and each wall's box that reaches the GROWN
+mark"); its shape is agreed with A by mail before A writes it. MARKS 22's sheet: a ring wall, a map wall, and
+one row more on the upright phone where the Cross Swoop's second lane stands. Until it lands the fault's
+name is: every mark is painted whole at every wall, more than hurts, never less.
+MY PROPOSAL TO A (mailed 8:54 AM MT by the clock, its own line says 8:55; low; for the round, nothing written now): `stops?: { ring?: { x, y, r },
+boxes?: readonly { x, y, size, size2, angle }[], wedges?: readonly { from, to, r }[] }` on kind hazard and
+warning, in `hole`'s frame: ring = the paint is seen only inside the circle of the wall's inner face; boxes =
+nothing painted inside one, each read as `hole` (MARKS 21's cut takes it as it stands), only those that reach
+the grown mark; wedges = today's `cut` measured to the grown rim, on a mark whose hazard carries the walls'
+clip, so that floor behind a wall is not painted. Open with A: the wall's face or the knight's reach (my
+pick: the face).
+
 ## MARKS 21 TAKEN FOR T39; the walls' main merged (Dec 4, 2026, 5:54 to 7:21 AM MT)
 
 The lead, 5:54 AM MT: MARKS 21 012b4f47 is taken for t39 (it starts after the gates land, so the rider's
