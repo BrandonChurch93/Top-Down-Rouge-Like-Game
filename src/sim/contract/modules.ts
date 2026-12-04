@@ -14,7 +14,7 @@ import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
+import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, FieldGate, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -279,8 +279,10 @@ export interface RiderModule {
   rewardsClosed(state: State, ctx: Ctx): void;
   /**
    * For the loop, while the run is settling (after Clear): the camera's step alone, once in every tick of the
-   * fly-in, before `field.settle`. It writes the view (state.view.x, y, zoom) and the rider's own camera
-   * state and nothing else: it moves no body, reads no input and draws no random number. The lead's ruling of
+   * fly-in, before `field.settle`. It writes the view (state.view.x, y, zoom), the rider's own camera
+   * state and rider.prev (laid on rider.pos: he is not stepped in the settling, so a picture between two
+   * ticks finds him where he stands; the scene's finding and the lead's order of Dec 4, 2026, 12:23 AM MT)
+   * and nothing else: it moves no body, reads no input and draws no random number. The lead's ruling of
    * Dec 2, 2026, 9:11 PM MT (the manager's point 6): the camera's way back from a ring starts however the
    * fight ends and must move, not stand, so its ease runs in the settling too. Optional: a rider that has
    * none leaves the view where step 5 left it.
@@ -405,6 +407,14 @@ export interface FieldModule {
    * farther out than the window reaches (an elite on its way back), a rider's look ahead.
    */
   solidsNear?(state: State, ctx: Ctx, pos: Vec, reach: number): Solid[];
+  /**
+   * The gate's rev (the lead's order of Dec 4, 2026, 12:18 AM MT; BALANCE-feel.md l.307): the escape gates
+   * of the level whose middle lies within `reach` L of `pos`, in the field's authoring order (FieldGate of
+   * types.ts says what the field owes of each). None on an Open Field. Pure: it reads the level and the
+   * place, writes nothing and draws nothing, and gives the same list for the same ask. Absent = a field
+   * that lays no gate; a reader asks through gatesNear of ground.ts and never by the module's own files.
+   */
+  gatesNear?(state: State, ctx: Ctx, pos: Vec, reach: number): readonly FieldGate[];
   /**
    * Contract 2 (B's frame), for whoever puts a thing on the ground (a chest's drop, an event's place, a
    * spawn, the field's own breakables and pickups): the place nearest to `pos` where a circle of `radius`

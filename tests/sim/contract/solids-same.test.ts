@@ -19,6 +19,9 @@ import {
 import type { Solid, SolidShape } from '../../../src/sim/contract/index';
 import { BED_SEEDS } from '../integration/bed';
 import * as slow from './solids-slow';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 const SMALL = settingNumber('prop_small_radius_L');
 const MEDIUM = settingNumber('prop_medium_radius_L');
