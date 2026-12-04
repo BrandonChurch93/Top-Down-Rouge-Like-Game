@@ -6,9 +6,10 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { planTable, settingNumber } from '../../../src/data/index';
+import settingsProvenance from '../../../src/data/provenance/settings.json';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
-import { BodyMoments, FIGHT_FORMS, deadBodyListedS, deadBodyListedTicks, deadFightBodyListedS, facingDeadShare, facingHoldS } from '../../../src/scenes/level/bodies';
+import { BodyMoments, FIGHT_FORMS, deadBodyListedS, deadBodyListedTicks, deadFightBodyListedS, enemyTurnHoldS, facingDeadShare } from '../../../src/scenes/level/bodies';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { bodyLook } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -46,7 +47,12 @@ describe('the moment of a body on the scene\'s item', () => {
     for (const s of lengths) expect(deadBodyListedS()).toBeGreaterThanOrEqual(s);
     expect(lengths).toContain(deadBodyListedS());
     expect(facingDeadShare()).toBe(settingNumber('facing_flip_deadzone'));
-    expect(facingHoldS()).toBe(settingNumber('facing_flip_s'));
+    // An enemy's hold between two turns is the scene's own, apart from the rider's flip (the lead's ruling of
+    // Dec 3, 2026, 11:20 PM MT, point 1): the plan's `facing_flip_s` (game-plan/BALANCE-feel.md l.520) as the
+    // plan gives it, read from the data's provenance where a row of the overrides moved the setting.
+    const moved = (settingsProvenance as unknown as Record<string, { overridden?: { plan_value: string } } | undefined>).facing_flip_s?.overridden;
+    expect(enemyTurnHoldS()).toBe(moved ? Number(moved.plan_value) : settingNumber('facing_flip_s'));
+    expect(ticksOf(enemyTurnHoldS())).toBeGreaterThan(1);
   });
 
   it('lists a dead body of a fight, a giant or a boss, for the lord\'s death and never shorter than a regular\'s (R20)', () => {
@@ -285,7 +291,7 @@ describe('the moment of a body on the scene\'s item', () => {
     const model = new SceneModel();
     const body: Enemy = state.enemies[0]!;
     const share = facingDeadShare();
-    const hold = ticksOf(facingHoldS());
+    const hold = ticksOf(enemyTurnHoldS());
     const none: SimEvent[] = [];
     const facing = (): number => model.list(state, 0).find((it) => it.kind === 'enemy' && it.id === body.id)!.facing;
     const step = (vx: number, vy: number): number => {
@@ -330,7 +336,7 @@ describe('the moment of a body on the scene\'s item', () => {
     const state: State = dev.state;
     const body: Enemy = state.enemies[0]!;
     const share = facingDeadShare();
-    const hold = ticksOf(facingHoldS());
+    const hold = ticksOf(enemyTurnHoldS());
     const none: SimEvent[] = [];
     // A model never ticked with the state: the told way's side, against the way it moves and against the rider's side.
     for (const side of [1, -1] as const) {

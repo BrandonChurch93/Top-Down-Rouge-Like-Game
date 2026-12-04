@@ -50,21 +50,24 @@ function plays(id: string, rank: number, form: Form): boolean {
   return false;
 }
 
+/** A long count of the fixture takes seconds of the machine, not of the game: these tests' own time limit, in milliseconds. */
+const LIMIT = 60_000;
+
 describe('the count that plays', () => {
   const ids = Object.keys(weaponRows);
   const fused = Object.keys(fusions);
 
   it('every weapon of the data sends damage at its first rank', () => {
     expect(ids.filter((id) => !plays(id, 1, 'base'))).toEqual([]);
-  });
+  }, LIMIT);
 
   it('every weapon of the data sends damage in its evolved form', () => {
     expect(ids.filter((id) => !plays(id, RANK_CAP, 'evolved'))).toEqual([]);
-  });
+  }, LIMIT);
 
   it('every fusion of the data sends damage', () => {
     expect(fused.filter((id) => !plays(id, RANK_CAP, 'fusion'))).toEqual([]);
-  });
+  }, LIMIT);
 
   it('the counts are the data\'s', () => {
     // Told to the log for the report: the counts are read, never typed.

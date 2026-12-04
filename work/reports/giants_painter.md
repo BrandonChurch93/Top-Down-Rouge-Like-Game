@@ -1,5 +1,48 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, GIANTS WINDOWS (the map's rows O392 and O695, the remainders that are my own: the Warcry Rally, the Shield-Wall Rally, a later Ogre loop and each body frozen, in the iPad and the two phones, on rides of my own; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 1:17 AM MT of Dec 4 (1365 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is da15ed2d (it holds main c4b8418a); this report is the commit after it and changes no other file. A candidate for t38: no body, key, painter or test changed, only two dev tools, eight proof pictures and three recipes. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's word of Dec 3, 9:56 PM MT ("Then your rows of OWED 40") and its YES of 11:34 PM MT to my line, with three limits: the rides are my own and every sheet says so; `tools/lib/judged-ride.mjs` and `tools/view.mjs` unedited; each sheet under 3,000,000 B, no film, and a sheet that sets states side by side made by a script that proves the stills differ. All three kept (below).
+
+### What the rev holds
+
+- `src/world/bodies/big/dev/window-moments.mjs` (new): records a ride a window on the tree, begun in that window's own shape (`windowStart`, `recordRide` of the capture agent's library; LA1.1, rider none, seed 0), plays it again from its file and keeps it only if equal; reads the moments headless from the rules' state (the fight's phase, attack and loop; the Captain's hand and card; a body stunned with `frozen` shown); takes each still by `tools/view.mjs`; writes the table in the capture agent's form. Everything it writes is under `out/` and is not committed.
+- `src/world/bodies/big/dev/window-proof.py` (changed): the new moments; whose rides they are, read from the table's first line and said in every sheet's name with the seed and the steps; `proved()`, which ends the run before any sheet if two stills are equal pixel for pixel or a still is not its window's size of the config; a moment a window does not hold is said and the sheet laid of the others. The capture agent's table still lays the 7 older sheets by the same script (MEASURED: exit 0, 21 of 21 differ, the 7 sheets the same bytes as the committed ones by `git status`).
+- 8 sheets (JPEG, quality 92, 2,256,535 to 2,977,859 bytes): the Giant's Warcry Rally tell and ice; the Ogre's Charge, Smash and Quake tells of a later loop and ice; the Captain's Shield-Wall Rally tell and ice. Three RECIPE.md, each a new first bullet under "In the level".
+
+### MEASURED
+
+- The rides (recorded at 6955172e, the same main c4b8418a): iPad 40,653 steps, upright phone 41,531, sideways phone 41,382; each ends clear; each played again equal from its file at each of the tool's three later runs.
+- `window proof: MEASURED on the stills themselves: 22 of 22 differ pixel for pixel; each is its window's size of the config: yes`. Both commands exit 0. Run again, the rides kept and the stills kept, the 8 sheets came out the same bytes.
+- Steps (iPad, upright phone, sideways phone). Giant: Warcry Rally tell 18975, 18849, 18871; frozen 18745, none, 19183. Ogre, loop 1 (the sideways phone's Charge loop 2): Charge tell 39779, 40772, 41254; Smash tell 39990, 40979, 40771; Quake tell 40193, 41195, 40963; frozen 39544, 41008, 39604. Captain: Shield-Wall Rally tell 6294, 5800, 6328; frozen 13181, none, 9789.
+- Whole inside the view under the top strip with the knight not over it: 18 of 22. Not: the upright phone's Ogre Smash, Quake and ice, and the sideways phone's Ogre Quake (the knight stands over him; the ride holds one time of each, two of the ice).
+- The committed pack of la1 on this tree is older than the four run keys of GIANTS RUN (they ride WORLD 16). No still here shows a run key: the rules' phase at each frozen Ogre is recovery of quake, recovery of smash, tell of charge; the rest are tells.
+- `State.view` carries no `hudTop` (so `state.mjs`'s `v.hudTop ?? 0` reads 0 there); in the new tool the strip is the start view's share of the view's height at that step.
+- The whole `npm test`, niced, alone, on a SCRATCH union never pushed (8ae5eedc = da15ed2d with trial/t37 8bfbdb14; my folders there equal da15ed2d's): 12:54 to 1:16 AM MT, exit 0, 807 files passed of 807, 12,105 tests passed, 1 expected fail, 51 skipped, 9 todo. tsc there: exit 0. `tests/world/bodies/big` there: 6 files, 103 passed.
+- A fault of my own, found by that run and cured before this rev: the first whole run (on dd25cd5f with trial/t37) was red in one test, `tests/no-clock.test.ts`: the new tool read `Date.now()` to print how long a ride and a still took (12:25 to 12:48 AM MT, exit 1: 806 of 807 files passed, 12,104 tests passed, 1 failed). The four lines are out (dff5392d); the tool run again writes the same table but for the tree's name, and the same sheets.
+- No file over 3,000,000 bytes in my three parts (`find ... -size +3000000c`: 0). Nothing under `replays/`, `public/assets/`, `tools/`; `packs.json` untouched.
+
+### SEEN (each sheet, and each body at 100 percent)
+
+- Giant: painted, in his colours, inside the Rally's ring in all three windows. In the iPad's ice the block's top stands just under the boss's bar and his health number is half under the bar.
+- Ogre: in the Smash's tell his health mark and number lie over the raised club (iPad and sideways phone). In the upright phone the knight or his mace stands over the Ogre in the Smash, the Quake and the ice (in the Smash he covers most of him). Where the tool reckons a hit flash from the health lost (the iPad's Smash and ice), the still shows him in his colours, not white: the reckoning is longer than the drawn flash, UNKNOWN by how much.
+- Captain: shield before him, falchion up in the Rally's tell. In the iPad's ice a second large block with its own health mark stands half behind his.
+
+### NOT DONE
+
+- A hit under `reduced` in the iPad and the phones: `tools/view.mjs` carries no word of the player's `flashing`. For kit/REQUESTS.md, one line: `tools/view.mjs --flashing <on|reduced|off>` (the capture agent's).
+- The Giant and the Captain frozen in the upright phone: the rules never freeze them in that ride of seed 0.
+- The Ogre whole and clear of the knight in the upright phone's Smash, Quake and ice: one ride holds no such time; another seed would be another ride, not asked.
+- FALLBACK (whole painted keys with squash and tilt by code) stays open until Brandon names the account's plan; nothing is built on it.
+
+### Takes
+
+- None this rev. Giant 24, Ogre 30, Captain 15; the Ogre's piece `Breaker Charge, strike` stands at 11 of 12.
+
 ## Dec 3, 2026, GIANTS RUN (the map's row O393 whole: the Ogre's Charge run painted again as four poses, the Smash's club measured; the proof within 3 MB a file; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 9:45 PM MT (1153 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 8b4757b6 (it holds main 55509eee); this report is the commit after it and changes no other file. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.

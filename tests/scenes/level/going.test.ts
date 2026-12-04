@@ -29,7 +29,7 @@ const HALVINGS = 24;
  * more than vitest's own 5,000 ms once (the lead's mail of Dec 3, 2026, 1:53 AM MT). The time a test takes is
  * the machine's and judges nothing of the scene; this bound is only where a test that hangs is given up.
  */
-const LONG_TEST_MS = 60_000;
+const LONG_TEST_MS = 240_000;
 /** The four judged windows (config/showcase.json, windows, note), by name. */
 const WINDOW_SHAPES: Record<string, true> = { wide: true, ipad: true, phoneUpright: true, phoneSideways: true };
 

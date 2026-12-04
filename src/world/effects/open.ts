@@ -243,10 +243,24 @@ export const CENSER = {
   under: 0.96,
   /** The smoke turns once in this many of the Censer's ticks of damage (index.ts gives the painter the ticks of the rules that is). */
   ticksATurn: 16,
+  // WHAT THE PICTURE HOLDS, each a share, MEASURED on the piece's own pixels by tests/world/effects/censer-curls.test.ts
+  // (kit/03-METHOD.md l.110 to l.111: the picture is sized to the hit shape, the two agree at every level):
+  /** Every curl's far end lies from this share of the hit radius out, and none past the radius (the lead's bound, Dec 3, 2026, 11:13 PM MT). */
+  endsFrom: 0.95,
+  /** The middle is clear to this share of the hit radius: no paint nearer the knight. A PICK under what the cut measures (index.json, curls.innerPx). */
+  clear: 0.55,
+  /** No circle about the knight is painted further round than this share: no ring closes (LEAD-RULINGS l.377). A PICK over what the cut measures (curls.mostOfARoundPainted). */
+  mostOfARound: 0.9,
 } as const;
 
-/** The Censer's frame: the smoke inside the golden rim, parted into puffs (assets-src/fx-censer/cut.py, the wisps). */
-export const CENSER_FRAME = `${CENSER_PART}/wisps`;
+/**
+ * The Censer's frame: separate inked curls of smoke round one circle, every curl ending on the circle the
+ * part is sized by (assets-src/fx-censer/cut.py, the curls; the manager's word BUILD-37 4, the lead, Dec 3,
+ * 2026, 10:48 PM MT: "the smoke itself draws the reach. Curls laid round the knight at the radius the hit
+ * shape has at that level ..., the ring broken into separated curls (LEAD-RULINGS l.377), the middle clear,
+ * inked shapes and no fog"). Until then: the wisps, pale puffs with soft edges that drew no reach.
+ */
+export const CENSER_FRAME = `${CENSER_PART}/curls`;
 
 /**
  * The Censer's circle of holy smoke (game-plan/BALANCE-weapons.md l.803: "A circle of holy smoke"). It reads:
@@ -257,9 +271,12 @@ export const CENSER_FRAME = `${CENSER_PART}/wisps`;
  *
  * SMOKE, AND NOTHING ELSE (the lead's order of Dec 3, 2026, 2:35 PM MT; game-plan/LEAD-RULINGS.md l.377,
  * LR290 (1): a closed loop and glow on the floor are danger's alone): ONE picture, laid ONCE, as paint and
- * never added, so no place of the floor takes more of it than `mostAlpha`; the picture is the smoke inside
- * the painted rim, parted into puffs, so no line closes about the knight. The puffs end a little inside the
- * circle of the rules and never past it; the middle is empty: the knight and what is at his side stay clear.
+ * never added, so no place of the floor takes more of it than `mostAlpha`; the picture is separate inked
+ * curls, so no line closes about the knight. THE SMOKE DRAWS THE REACH (BUILD-37 4): the item's size is the
+ * radius that hits on that tick (src/sim/weapons/censer.ts l.41 to l.43; Area included), the picture is laid
+ * at that size over the radius the part is sized by, and every curl's far end lies on the part's circle: so
+ * the curls end on the hit shape at every rank, at the evolved row and widened, and never past it. The middle
+ * is empty: the knight and what is at his side stay clear.
  * It turns by `sink.now`, the tick of the rules.
  */
 export function censerSmoke(book: FrameBook, settings: SettingsOf, radiusL: number, turnTicks: number, mostAlpha: number): WorldPainter {
