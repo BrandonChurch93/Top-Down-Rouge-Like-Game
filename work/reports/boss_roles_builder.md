@@ -45,6 +45,100 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
 
+## THE SIGNS' ONE MAIL on the Marksman's and the Bombardier's hook: my answers (Dec 3, 2026, 9:02 PM MT)
+
+Asked by SIGNS B for the three hands (the weapons' helper LA1, SIGNS A LA2 to LA5, SIGNS B LA6 to LA8), mail
+of 8:55 PM MT. All of this section is STATED: read by me in `marksman.ts`, `bombardier.ts`, `beat.ts`,
+`role.ts` on the scratch of trial/t36's tip 3e2a662d; nothing of it is built or run. Every door below is
+built red first, in a hook rev, after the box readers. A door is named once; where two hands ask the same
+door both names stand beside it.
+
+### What the code does today (the facts the hands asked for)
+
+- Helper (4a), Q-B4's second half: `rings` answering `{ rings: [] }` (and no danger `also`) is read as a
+  throw with no way out. At a LATER throw: that keg and those after it are cancelled, rings already drawn
+  burst, the recovery begins when the last of them has burst, and `recovers('lob')` is asked there. At the
+  FIRST throw (the wind-up's end) it is the kit's l.145: the rest, no recovery, `recovers` is not asked.
+  `staggers` is asked in the wind-up, before the phase moves, so the wind-up's last tick is asked.
+- Helper (4b): the Marksman's `staggers` is asked before the rest's Fall Back check of the same tick; a
+  stand it answers leaves no rest on that tick, so no Fall Back begins. Not asked in the walk in, an
+  opening, a beat or stand under way, and the leap of a Fall Back. No seam forbids the Fall Back by itself.
+- Q-B1: a neutral `also` (class null) stands in the bag's `neutral` to the attack's recovery (cleared where
+  the recovery begins, at a stagger, at a Rise again). Given at `nth` 0 of a burst it stands until the third
+  line has flown. Give it once: a second giving is a second mark.
+- Q-B2: the Marksman's body is a target through the leap today (the role never writes `targetable`).
+- Q-B3: `staggers` is not asked on the tick the leap ends (it is asked before the phase moves); it is asked
+  from the next tick, the recovery's second, unless `recovers('fallback')` answered a stand.
+- Q-B4: `before` is asked once an attack (and once more after each stand it answered), never a line.
+  `lines` answering `{ lines: [] }`: at a burst's `nth` 0 the burst is not played and the rest is (the burst
+  is the plain attack); at a later `nth` that line and those after it are cancelled and the recovery begins
+  when the locked lines have flown; at a Fan or a Wall the plain attack is played in its place. A bearing a
+  line: change it in `lines('burst', nth)`, which is asked at each line's own lock.
+- Q1: a Fuse Roll's lane ends at the first wall, the ring's or the map's, and at no prop and no raised
+  barrier (the file's own WAITS, LR71). The Marksman's body rides round what `footingOf` reads, which is
+  `solidsOf`: a raised barrier is ridden round.
+- Q2: no word clears one line by its `nth`; `staggers` clears every line not yet live.
+- A4, B10: `bt.ground`'s answer is not handed back. The bag's `ground` holds `{ id, liveAt, endAt }` of all
+  Ground laid, with no name; the hazard carries the Ground's name as `attack` and the body's id. `spend` of
+  role.ts ends one early and the ground's clock leaves a spent one spent. A stagger clears no Ground: Ground
+  lies on its own clock to its end, a Rise again or the fight's end.
+- A3: true, `tellSeconds` adds the first loop's extra to a Ground's `tellS` of nothing, and `bt.ground`
+  runs its own way-out check.
+- A5: a Ground with `once: false` is lingering ground, its marks of one laying on one clock (role.ts
+  `lingering`, l.158): one hit in `lingering_ground_every_s` for all of them. Where the Ground's `lifeS` is
+  no longer than that, it is one hit for the pair with today's code.
+- A6: of a helper `catches` took, the role does nothing more: it is not killed, not held, not counted in
+  the blast's `fell`. `ctx.modules.enemies.kill(state, ctx, id, null)` is the role's own call for a helper
+  a blast kills: the same call is right for the husk and for the cloud's Thralls. Making it stand still and
+  hurt nobody is the enemies' module's (the enemies' agent), not a role's.
+- B7: `liveHelpers` counts `form === 'helper' && !gone`; the cap is `bombardierKit(data, land).helperCap`.
+  There is no other door: count as it does.
+
+### The doors I build, with the names the hands may write against
+
+| Door | Asked by | Shape (PROPOSAL until built) |
+|---|---|---|
+| The frame to a maker | B7, A1 | a signature's maker that needs it takes the frame: `trampleTheBuds(frame)`, handed in `roles.ts`. No seam changes. |
+| `lays` | A2 | both roles: `lays?(state, ctx, fight, body): Ground[] | null`, asked once a tick after the role's clocks (after that tick's `flown`, `burst`, `catches`); each is laid as `flown`'s is. |
+| `laid` | A4, B10 | both roles: `laid?(state, ctx, fight, body, ground, ids: number[], liveAt: Tick): void`, told of every Ground asked for; `ids` empty where it had no way out. Ending one early is `spend`. |
+| `Ground.told`, answer's `ground` | A3 | `lines`/`rings` answer `ground?: AnyShape[]`: places counted in the lock's way-out check, no hazard; `Ground.told: true`: laid live on its tick, no first-loop extra, no second check. |
+| `drops` | Q2 | Marksman: `drops?(state, ctx, fight, body, shot: { attack, nth }): boolean`, asked each tick of a line not yet live; true clears that line alone, no `flown`. |
+| `ended` | A7 | both roles: `ended?(state, ctx, fight, body, why: 'rose' | 'died'): void`. |
+| `Leap.outAt`, `leaps` answering `unseen` | B5, Q-B2 | `Leap` with `outAt: Tick`; `leaps` may answer `{ unseen: true }`: no target and no touch through the leap. |
+| `before` with `waitS` | B8 | `{ at, openS, waitS? }`: it stands `waitS` there, not open, then `openS` open. |
+| `keeps` | B4 | Bombardier: `keeps?(state, ctx, fight, body): { fromL: number; toL: number } | null` in the kit's band's place. |
+| `from` | B2 | Bombardier: `from?(state, ctx, fight, body, attack): Vec | null`, where an attack is made from in the body's place (the Roll's lane's start). With B1. |
+| `twin`, `blasted` with `caught` | B1, B3 | the role's half only, AFTER the boss agent rules the frame's half (a part whose hits fall on the boss's bar, with the opening bonus, that ends the fight). |
+| A Ground that travels | B9 | `Ground.travels?: { from: Vec; to: Vec; wideL: number }`, played with the STAND-IN (`leadingBand`); no box until the lead's mail. Last of the list. |
+
+### Not mine
+
+- A1, the way-out check with a solid that is not yet raised: the check is the frame's (the boss agent's).
+  My half is the line of `Frame` in role.ts once he rules it; my proposal is a last word of `wayOut`,
+  `raised?: AnyShape[]`.
+- A5 beyond the lingering clock, A6's standing husk, B6, the frame's half of B1, the unnamed numbers: as the
+  hands named them (the rider's, the enemies', the contract's, the boss agent's, the data's).
+
+### The hook itself
+
+- By the lead's ruling of 8:39 PM MT no hand's file of the two roles is listed alone and no hand edits
+  `roles.ts`, `roles-table.test.ts`, `roles-wired.test.ts` or `tests/sound/owed.json`: so the test edits do
+  NOT land first alone (ROLE_OF with a role that has no file is red at `roles-table.test.ts` "every such
+  role has some"). Each hand's sha comes to me and to the lead; my hook rev holds it and adds, red first,
+  the hand in `roles.ts`, the two words in both tests, the keepers, and the fall of `tests/sound/owed.json`
+  by the sound's own tool (`SOUND_OWED_WRITE=1`), never by hand.
+
+### THE HOT SLAB, my three points to SIGNS B
+
+1. The seam: a word of `landed`'s answer, `target?: { radiusL: number }`, in the place of a seam asked each
+   tick: `landed` is asked once, when the block lands, of the block itself (where it lies and until when).
+   The role lays the part there, keeps its bar whole (the count is the signature's), and fades it when the
+   block crumbles, breaks or is taken at a Rise again.
+2. `addPart` is a circle. A square target is no reader of mine: a body that is a box is the contract's and
+   the weapons'. Until one is ordered the target is the circle the signature names.
+3. A weapon's hit on the part comes to the role's `hit` with the part as `body`; the role finds the block by
+   the part's id and asks `struck` with that block.
+
 ## B643: the dry snap of the Bramble Cutoff's last beat (Dec 3, 2026, 8:31 PM MT)
 
 The lead's order of 7:56 PM MT. Branch `agent/boss-2`, over main 7a5b39ce (merge 94ef3ecd).
