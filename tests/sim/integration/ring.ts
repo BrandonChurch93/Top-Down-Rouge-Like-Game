@@ -4,8 +4,9 @@
 // after each call and writes nothing into it. No number of the game is typed here.
 import { hypot } from '../../../src/core/math';
 import { proseNumber, settingNumber } from '../../../src/data/index';
-import { firstHit, sharedStatus, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
-import type { State } from '../../../src/sim/contract/index';
+import type { SettingName } from '../../../src/data/index';
+import { ZOOM_NONE, firstHit, sharedStatus, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
+import type { SimData, State } from '../../../src/sim/contract/index';
 
 export interface RingFacts {
   /** The camera: the world ticks watched, from the ease's end while a fight stands with its ring. */
@@ -115,6 +116,45 @@ export function newRingWatch(): RingWatch {
 const EASE = ticksOf(settingNumber('boss_camera_ease_s'));
 /** The band beyond the ring's radius that the outer ring holds (BALANCE-feel.md l.132), the data's view of it. */
 export const RING_BAND_L = proseNumber('boss_arena_band_L');
+
+/**
+ * The knight's room above a ring that fits (kit/addenda/018-the-knights-room-above-a-ring.md, rule 1: "The
+ * room is `rider_picture_reach_up_L` less the ring's band less `rider_body_radius_L`"). The setting is read
+ * by its name from the data handed in; a data set made before the addendum holds no such name and makes no
+ * room, so the bed holds the plan's table there and the addendum's rule where the data makes the setting
+ * (the lead's ruling of Dec 4, 2026, 2:14 AM MT).
+ */
+const REACH_UP = 'rider_picture_reach_up_L';
+export function knightRoom(d: SimData): number {
+  if ((d.tables.settings as Record<string, unknown>)[REACH_UP] === undefined) return 0;
+  return Math.max(0, d.number(REACH_UP as SettingName) - RING_BAND_L - d.number('rider_body_radius_L'));
+}
+
+/** A window as a ring's lock reads it: its width, its height and its top strip, in L at no zoom. */
+export interface LockWindow { w: number; h: number; hudTop?: number }
+
+/**
+ * The zoom a ring of radius `r` needs in a window, the bed's own sum (BALANCE-feel.md l.132, l.176): the
+ * least at which the whole outer ring lies inside the HUD-clear rectangle, never under no zoom.
+ */
+export function ringNeed(win: LockWindow, r: number): number {
+  const outer = (r + RING_BAND_L) + (r + RING_BAND_L);
+  return Math.max(ZOOM_NONE, outer / win.w, outer / (win.h - (win.hudTop ?? 0)));
+}
+
+/**
+ * The zoom of the lock on a ring that fits (addendum 018, rules 1 and 2): "the least that holds the box
+ * inside the HUD-clear rectangle", the box being the outer ring and the knight's room above it; never under
+ * what the ring alone needs (side to side nothing is added) and, "where the cap stops the zoom short of the
+ * box, the lock stands at the cap". With no room it is ringNeed. For a ring that fits alone: the caller
+ * holds ringNeed at or under the cap.
+ */
+export function lockZoom(d: SimData, win: LockWindow, r: number): number {
+  const outer = (r + RING_BAND_L) + (r + RING_BAND_L);
+  const boxed = (outer + knightRoom(d)) / (win.h - (win.hudTop ?? 0));
+  return Math.min(d.number('boss_camera_max_zoom_out'), Math.max(ringNeed(win, r), boxed));
+}
+
 const TERMS = 8;
 /** No gap is kept: the ring is not locked, or this is the lock's own tick. */
 const NO_GAP = -1;
