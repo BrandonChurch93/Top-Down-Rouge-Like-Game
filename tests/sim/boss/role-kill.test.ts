@@ -19,7 +19,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { enemyById } from '../../../src/sim/contract/index';
-import type { LevelId, Vec } from '../../../src/sim/contract/index';
+import type { LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { warlordOwn } from '../../../src/sim/boss/warlord';
 import { boss } from '../../../src/sim/boss/index';
 import { TEST_WEAPON, bossBody, bossFixture, enter, events, hit, own, until } from './helpers';
@@ -178,6 +178,52 @@ describe('a boss\'s death is seen whole and pays once (BUILD-57, 3 (d)): the fra
       expect(f.calls.xp.length).toBe(paid + 1);
       expect(f.calls.placed.length).toBe(piles + 1);
       expect(seenAt.told).toBe(told + 1);
+    });
+
+    // The weapons' builder's finding (the lead's mail of Dec 4, 2026, 2:39 PM MT, point (b)): the killing
+    // hit's own `enemyHit` is read of the body too, and by the lead's word of 12:20 PM "the frame reads the
+    // body's place only after" the role's `died`: the number of the blow that killed is not shown where
+    // nobody sees it (BUILD-57, 3 (d)). A hit that leaves the body alive is said where it stands.
+    it(`${row.role}, ${row.level} fight ${row.fight} (${row.last ? 'the last' : 'a middle'} boss): the killing hit is said once, where \`died\` left the body, before the death is told; a hit that leaves it alive, where it stands`, () => {
+      const f = bossFixture({ level: row.level });
+      enter(f, row.fight);
+      const fight = f.state.boss!;
+      const body = bossBody(f);
+      const ring = fight.ring!;
+      const dx = ring.x - body.pos.x;
+      const dy = ring.y - body.pos.y;
+      const far = Math.hypot(dx, dy);
+      const to: Vec = far > 0 ? { x: ring.x + (dx / far) * (ring.r / 2), y: ring.y + (dy / far) * (ring.r / 2) } : { x: ring.x + ring.r / 2, y: ring.y };
+      const stood = { x: body.pos.x, y: body.pos.y };
+      const saidOf = (): SimEvent[] => events(f, 'enemyHit').filter((e) => e.type === 'enemyHit' && e.id === body.id);
+      // A blow that leaves it alive: half of the health it has.
+      const before = saidOf().length;
+      const first = hit(f, body.hp / 2);
+      expect(first.killed).toBe(false);
+      const alive = saidOf().slice(before);
+      expect(alive.length).toBe(1);
+      expect(alive[0]!.type === 'enemyHit' && alive[0]!.pos).toEqual(stood);
+      // The blow that kills: `died` sets the body on the place.
+      const left = body.hp;
+      seenAt.to = to;
+      let last: { dealt: number; killed: boolean };
+      try {
+        last = hit(f, body.maxHp);
+      } finally {
+        seenAt.to = null;
+      }
+      expect(last.killed).toBe(true);
+      const said = saidOf().slice(before + 1);
+      expect(said.length).toBe(1);
+      const e = said[0]!;
+      expect(e.type === 'enemyHit' && e.pos).toEqual(to);
+      expect(e.type === 'enemyHit' && e.amount).toBe(left);
+      expect(last.dealt).toBe(left);
+      // The hit is said before the death is: the last boss's by the frame, a middle one's by the enemies' kill.
+      const at = f.ctx.events.indexOf(e);
+      const fell = f.ctx.events.findIndex((x) => x.type === 'bossKilled' || (x.type === 'enemyKilled' && x.id === body.id));
+      if (row.last) expect(fell).toBeGreaterThan(at);
+      else expect(f.calls.killed.some((k) => k.id === body.id)).toBe(true);
     });
   }
 });
