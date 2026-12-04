@@ -4,7 +4,7 @@
 // same line of no width against the same walls: floor shown clear is floor the rules count as clear.
 //
 // Pure functions: they read the state and write nothing; no rule reads the machine.
-import { firstHit } from './solids';
+import { SOLID_STOPS, firstHit } from './solids';
 import { solidsOf } from './state';
 import { HAZARD_CLIPS } from './types';
 import type { AnyShape, Hazard, HazardClip, Solid, State, Vec } from './types';
@@ -43,16 +43,18 @@ export function clipStrays(hazard: Hazard): boolean {
 }
 
 /**
- * The solids a clip is cut by: those of class 'wall' that stand (solidsOf), in their order. Never a pillar,
- * a prop, a gate or a barrier (ENEMIES-elites.md l.20, "never at field pillars"). A reader that asks many
- * places in one tick takes the list once and hands it to clipCuts.
+ * The solids a clip is cut by: those that stand (solidsOf) whose class's row of SOLID_STOPS says `shots`,
+ * in their order: a map's wall, and a gate, which reads as the wall (the walls' seam; the lead's pick of
+ * Dec 3, 2026, 10:49 PM MT, named at SOLID_STOPS: no gate is laid yet). Never a pillar, a prop or a barrier,
+ * whatever the barrier's own stopsShots says (ENEMIES-elites.md l.20, "never at field pillars"). A reader
+ * that asks many places in one tick takes the list once and hands it to clipCuts.
  */
 export function clipWalls(state: State): readonly Solid[] {
   const solids = solidsOf(state);
   let walls = 0;
-  for (let i = 0; i < solids.length; i++) if (solids[i]!.class === 'wall') walls++;
+  for (let i = 0; i < solids.length; i++) if (SOLID_STOPS[solids[i]!.class].shots) walls++;
   if (walls === 0) return NO_WALLS;
-  return walls === solids.length ? solids : solids.filter((s) => s.class === 'wall');
+  return walls === solids.length ? solids : solids.filter((s) => SOLID_STOPS[s.class].shots);
 }
 
 /**

@@ -974,3 +974,16 @@ STATED (read, not run):
 - What `siteFree` is held for is a box against ONE point: two long shapes that meet sliver on sliver are the land rules' own pick (`src/sim/enemies/landrule.ts`, the comment of `disksOf`), not read by this table.
 
 NOT DONE: nothing writes `BossFight.stronger` or `WorldItem.picture` yet (the boss's rev, the scene's rev) and no painter reads the picture. Rows 3 and 5 stay measured until the marks' painter's rev and the boss roles' rev are on main. The flip of `Hazard.shape` to `HazardShape` and the rest of CONTRACT 4 wait for the lead's order.
+
+## The walls' seam: the bed's row (Dec 3, 2026, 10:57 PM MT)
+
+The lead's order of 10:42 PM MT and his word (c) of 10:49 PM MT. `tests/sim/integration/walls.ts` reads a level's walls against `state.field.bounds`: at 97 places along each edge that is there, the nearest solid that stops a flier is at no distance from the place on the edge; one body's radius inside, it is as far as the nearest face of the bounds; down the middle of an open way, no wall is nearer than the faces. It knows nothing of how the field shapes a wall.
+
+MEASURED on `agent/integration` before the field lays a wall (`npx vitest run tests/sim/integration/walls.test.ts`: 6 passed, 1 todo):
+
+- open, no bounds, no wall: LA1.1, LA1.2, LA1.4, LA1.7, LA1.10;
+- walled, bounds written: LA1.3, LA1.5, LA1.6, LA1.8, LA1.9; walls laid: NONE (owed, the field's rev);
+- walls made by hand on the real state's own bounds have no fault on each of the five; one wall the less is a fault;
+- controls: a face inside its line, a face behind it, a wall short of its edge, an edge with no wall, a wall across the Bridge's open way and a pillar for a wall are each a fault.
+
+OWED: until the field's rev lands the row holds only that the five are owed all together. Then its `todo` is closed: a walled level with no wall is a fault.

@@ -1057,6 +1057,9 @@ export interface Prop {
  * 'wall', 'pillar' and 'gate'. An enemy's shot ends at the first 'wall' (ENEMIES-behaviours.md l.246); a
  * 'gate' is solid to the knight and to ordinary enemies and is passed only by whom `Solid.passableBy` names.
  * Contract 3 (S1): 'barrier' is a solid another module laid for a time (field.raise).
+ * THE WALLS' SEAM (the lead's order of Dec 3, 2026, 10:42 PM MT): what each class stops is the ONE table
+ * SOLID_STOPS of solids.ts, read by its words (stopsGround, stopsFlier, stopsShot, fliersSolids); no reader
+ * types a class to know it.
  */
 export type SolidClass = 'small' | 'medium' | 'long' | 'wall' | 'pillar' | 'gate' | 'barrier';
 
@@ -1085,6 +1088,25 @@ export type SolidShape =
  * `id` is a whole number that is the solid's own for the whole level: the same solid has the same id every
  * time it comes into the window, and no two solids of a level share one. It is the field's (a function of
  * the level's seed and the place) and is never taken with takeId.
+ * THE WALLS' SEAM (the lead's order of Dec 3, 2026, 10:42 PM MT, his yes of 10:49 and 10:52 PM MT; README.md,
+ * "The walls' seam"): the words above are a PROP's. A map's wall is a solid too, of class 'wall', laid by
+ * the field on a walled map (ENEMIES-behaviours.md l.25, "Walled Courtyard and Bridge have solid boundary
+ * walls"), and it stops more than a prop does: SOLID_STOPS of solids.ts. What the field owes of a wall:
+ *  - one or more for each edge of state.field.bounds that is not null, in state.field.solids and by
+ *    solidsOf, field.solidsNear, freePlace and freePlaceAlong as any solid; none for an open way (the Bridge
+ *    along its length) and none on an Open Field, whose states hash as before;
+ *  - its shape is a capsule whose flat inner face lies exactly ON the bound's line, never inside it (the
+ *    boss's ring search holds on that alone), with its spine to the edge's ends or past them, so that the
+ *    edge is covered whole (the flat face runs as far as the spine; a round end lies behind the line); the
+ *    faces of the walls of one edge meet with no gap (a spine ends where the next begins). Its depth is the
+ *    field's pick: the plan names none;
+ *  - on the Bridge a parapet is laid by stretches of bridge_escape_gate_spacing_L along x, each with an id
+ *    that is its own by its place;
+ *  - in this cut a wall runs WHOLE through a gate's place. The gates of BALANCE-feel.md l.307 come with the
+ *    Plunderer's escape: that rev cuts the wall at each gate and lays a solid of class 'gate' in its line
+ *    with `passableBy`.
+ * state.field.bounds stays the ONE statement of the inner faces. A reader holds a body by the solid or by
+ * the bounds, never by both.
  */
 export interface Solid {
   id: number;
@@ -1157,6 +1179,9 @@ export interface Field {
   /**
    * Contract 3 (S3): the legal ground, written by the field at init on a walled map; absent on an open
    * field. The camera's clamp, the director's spawn points, the ring's slide and freePlace read it.
+   * THE WALLS' SEAM: the one statement of the walls' inner faces; each wall the field lays as a solid has
+   * its face on the edge here (Solid above). insideBounds of ground.ts is the one reading of "strictly
+   * inside" (BALANCE-feel.md l.398).
    */
   bounds?: Bounds;
   /** Ids of touched chests waiting to open, oldest first. */

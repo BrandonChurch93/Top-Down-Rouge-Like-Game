@@ -3,8 +3,10 @@
 // boss's way out, the riders. Pure functions over the list of the state (solidsOf(state)); nothing here
 // writes the state, draws a random number or reads a clock. core/math only.
 //
-// Who is stopped (l.326): ground bodies only: the knight, ground enemies and bosses. Never a shot, a danger
-// mark, a weapon of the player or a flier. A body's owner knows its fliers and asks nothing for them.
+// Who is stopped by a PROP (l.326): ground bodies only: the knight, ground enemies and bosses. Never a shot,
+// a danger mark, a weapon of the player or a flier. A body's owner knows its fliers and asks nothing for them.
+// Who is stopped by each class, a map's wall among them: SOLID_STOPS below, the walls' seam (the lead's order
+// of Dec 3, 2026, 10:42 PM MT), and its words stopsGround, stopsFlier, stopsShot, fliersSolids.
 // PICK (l.326 names fliers; the contract's Enemy holds no word for one): no flag for a flier is added to a
 // body. Only its owner moves it, and a push is applied by its owner, so nobody else has to know.
 //
@@ -13,7 +15,7 @@
 // an angle but solidCapsule, which is called once, when a solid is placed.
 import { cos, hypot, sin } from '../../core/math';
 import type { SimData } from './data';
-import type { Solid, SolidShape, Vec } from './types';
+import type { Barrier, Solid, SolidClass, SolidShape, Vec } from './types';
 
 /**
  * The setting that says how far past the view's edge the window of state.field.solids reaches.
@@ -26,6 +28,84 @@ export const SOLIDS_REACH_SETTING = 'despawn_far_margin_L';
 /** How far past each side of the view's rectangle the window of state.field.solids reaches, in L. */
 export function solidsReach(data: SimData): number {
   return data.number(SOLIDS_REACH_SETTING);
+}
+
+/** The walls' seam: what one class of solid stops. */
+export interface SolidStops {
+  /** A ground body: the knight, a ground enemy, a boss on the ground. */
+  ground: boolean;
+  /** A body that flies: a Crow, a Bat, a boss aloft. */
+  fliers: boolean;
+  /** An enemy's shot (it ends at the solid's near edge) and a mark that carries `Hazard.clip` (clip.ts). */
+  shots: boolean;
+}
+
+/**
+ * THE WALLS' SEAM (the lead's order of Dec 3, 2026, 10:42 PM MT, on a fault of the build: the bodies of a
+ * walled level were not held by its walls; his yes of 10:49 and 10:52 PM MT; README.md, "The walls' seam"):
+ * what each class of solid stops, ONE table, read by the words below, so that steering, spawns, shots, the
+ * clip and the scene read one thing and no reader types a class.
+ *  - small, medium, long, pillar: a ground body alone (game-plan/BALANCE-feel.md l.305 and l.326, the
+ *    collider flags `blocks_ground_bodies = true`, `blocks_flyers = false`, `blocks_shots_and_marks = false`:
+ *    "they stop ground bodies only ... and never block shots, danger marks, player weapons, or flyers").
+ *  - wall: a ground body (ENEMIES-behaviours.md l.25, "Walled Courtyard and Bridge have solid boundary
+ *    walls"), a flier (BALANCE-feel.md l.332, flyers are "blocked only by outer map walls on Walled Courtyard
+ *    and Bridge and by active arena rings") and an enemy's shot (ENEMIES-behaviours.md l.246, "stopped at
+ *    first wall").
+ *  - gate: PICK (the lead's, of Dec 3, 2026, 10:49 PM MT; BALANCE-feel.md l.307 says only "solid to the
+ *    knight and ordinary enemies, passable only by an escaping Plunderer" and nothing of a flier, a shot or
+ *    a mark): the reading is the wall's row, else 2.0 L of the perimeter leaks a shot, a Crow and a mark's
+ *    picture. No gate is laid in this cut (the wall runs whole through a gate's place until the Plunderer's
+ *    escape is built), so nothing reads the row yet. To undo: the row of a prop.
+ *  - barrier: a ground body; a shot by the barrier's OWN word alone (`Barrier.stopsShots`, the Sand Ridge of
+ *    ENEMIES-behaviours.md l.564), which stopsShot reads; never a mark's clip.
+ * A MARK is stopped by no flag: only a hazard that carries `Hazard.clip` is cut, by the cards' own words
+ * (ENEMIES-elites.md l.20), at the classes whose row says `shots`. A weapon of the player is stopped by
+ * none: no card names a wall for one.
+ */
+export const SOLID_STOPS = {
+  small: { ground: true, fliers: false, shots: false },
+  medium: { ground: true, fliers: false, shots: false },
+  long: { ground: true, fliers: false, shots: false },
+  pillar: { ground: true, fliers: false, shots: false },
+  wall: { ground: true, fliers: true, shots: true },
+  gate: { ground: true, fliers: true, shots: true },
+  barrier: { ground: true, fliers: false, shots: false },
+} as const satisfies Record<SolidClass, SolidStops>;
+
+/**
+ * True when the solid stops a ground body. `passer` is the one word `Solid.passableBy` may hold: a body that
+ * is it passes a solid that names it (BALANCE-feel.md l.307, the escaping Plunderer at its gate), and every
+ * other solid stops it as it stops all. A barrier's `passing` (a body that stood in it at the raise) is its
+ * reader's, as before.
+ */
+export function stopsGround(solid: Solid, passer?: Solid['passableBy']): boolean {
+  if (!SOLID_STOPS[solid.class].ground) return false;
+  return solid.passableBy === undefined || solid.passableBy !== passer;
+}
+
+/** True when the solid stops a body that flies (BALANCE-feel.md l.332): a map's wall, and no prop or pillar. */
+export function stopsFlier(solid: Solid): boolean {
+  return SOLID_STOPS[solid.class].fliers;
+}
+
+/**
+ * True when an enemy's shot ends at the solid: its class's row, or a barrier that says so itself. What the
+ * three readers of the enemies asked by hand (`class === 'wall'`, or a barrier whose stopsShots is true).
+ */
+export function stopsShot(solid: Solid): boolean {
+  return SOLID_STOPS[solid.class].shots || (solid.class === 'barrier' && (solid as Barrier).stopsShots === true);
+}
+
+/**
+ * The solids of a list that stop a flier, in their order: what a body that flies is held by (the same
+ * moveRound, pushOut and firstHit as a ground body's, over this list in place of none). The list itself
+ * comes back when every solid of it does, so a walled level with no prop in the window makes nothing.
+ */
+export function fliersSolids(solids: readonly Solid[]): readonly Solid[] {
+  let kept = 0;
+  for (let i = 0; i < solids.length; i++) if (stopsFlier(solids[i]!)) kept++;
+  return kept === solids.length ? solids : solids.filter(stopsFlier);
 }
 
 /** A circle solid's shape. */
