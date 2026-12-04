@@ -90,15 +90,13 @@ const LEVEL_CLEAR = 'bar_level_clear';
  * - a Runner's: the gate clock under the bar; paused while the Runner cannot be hit (l.975, LR63; the
  *   rules count the clock on the ticks its body is targetable, src/sim/boss/runner.ts). A Runner's fight
  *   whose record holds no escape clock shows the plain bar: a gate clock that the rules do not count would
- *   say a thing that is not so. OWED: once the clock has run out (BossFight.escapeLeft at 0) the plan sets
- *   `Escaping` in the clock's place (l.975); its layout is not carried (src/ui/hud-top.ts says why), and
- *   until it is the running clock stands there, empty.
+ *   say a thing that is not so. Once the clock has run out (BossFight.escapeLeft at 0) `Escaping` stands
+ *   between its chevrons in the clock's place (l.975: "the second bar's text switches to `Escaping`"), in
+ *   reach or out of it: nothing is left to pause.
  * - the Twins': their bar with the divider and the line `One health for both`.
- * - a stronger form's: OWED, the bar in its band (l.973; boss_bar/bar_dread, carried, and its number told
- *   from this rev on). The pack holds no picture of the band or of its floor (bar.boss.dread,
- *   bar.boss.dread.floor: public/assets/ui/kit/register.json), and drawn without them the layout is a red
- *   slab twice the bar's height with no frame (SEEN on the built page, Dec 4, 2026). Until the kit's
- *   pictures stand it shows the plain bar, `Dread` before its name, as before this rev.
+ * - a stronger form's: the bar in its band (l.973: "a second outer iron band framing the health bar";
+ *   boss_bar/bar_dread), `Dread` before its name. (Until the kit's rev KIT 23 the pack held no picture of
+ *   the band or of its floor, and the plain bar stood under the Dread name.)
  * - the rest: the plain bar.
  * PICK (game-plan/ENEMIES-lords.md l.42 and l.43 name no bar for the death's keys of a boss that is no lord):
  * its fight's bar stays, empty with its health, until the stage is `dead`.
@@ -108,14 +106,15 @@ function standingBar(state: State): string {
   const fight = fightOf(state);
   if (boss === null || fight === null) return barMomentsOf('bar')[0];
   const kind = barKindOf(fight);
-  const [first, second] = barMomentsOf(kind);
+  const [first, second, third] = barMomentsOf(kind);
   if (kind === 'captioned') return boss.stage === 'dying' ? LEVEL_CLEAR : boss.stage === 'break' ? second! : first;
   if (kind === 'runner') {
     if (boss.escapeLeft === undefined) return barMomentsOf('bar')[0];
-    // Run out: nothing is left to pause, and the clock stands empty.
-    return boss.escapeLeft > 0 && enemyById(state, boss.enemyId)?.targetable === false ? second! : first;
+    // Run out: `Escaping`, and nothing is left to pause.
+    if (boss.escapeLeft <= 0) return third!;
+    return enemyById(state, boss.enemyId)?.targetable === false ? second! : first;
   }
-  return kind === 'dread' ? barMomentsOf('bar')[0] : first;
+  return first;
 }
 
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */

@@ -172,7 +172,8 @@ describe('the kinds of the boss\'s bar', () => {
     for (const part of ['bar.boss.dread', 'bar.boss.dread.floor', 'bar.escape.track', 'bar.fill.steel', 'bar.boss.twin', 'icon.gate', 'icon.chevrons']) {
       expect(asked, part).toContain(part);
     }
-    expect([...asked].filter((part) => COMMITTED.parts[part] === undefined)).toEqual([]);
+    // A part is a picture of the register or a row it draws by code (a fill's ramp).
+    expect([...asked].filter((part) => COMMITTED.parts[part] === undefined && COMMITTED.by_code?.[part] === undefined)).toEqual([]);
   }, READS_FILES_MS);
 
   it('a lord: the notches and his phase of his phases; in his break `Guarded` and the hatch to the end of the held fill; in his death the clear\'s caption', () => {
