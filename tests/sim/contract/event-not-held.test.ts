@@ -4,6 +4,9 @@
 import { describe, expect, it } from 'vitest';
 import { EVENT_TYPES, NOT_HELD_WHYS, hashState, makeFixture } from '../../../src/sim/contract/index';
 import type { NotHeldWhy, SimEvent } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 type Of<T extends SimEvent['type']> = Extract<SimEvent, { type: T }>;
 

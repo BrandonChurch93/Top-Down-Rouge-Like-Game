@@ -16,6 +16,9 @@ import type { Bounds, FieldGate, LevelId, Solid, SolidShape } from '../../../src
 import { BED_SEEDS, data, start } from './bed';
 import { gateFaults } from './gates';
 import { wallFaults } from './walls';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 const BODY = settingNumber('rider_body_radius_L');
 const HALF = settingNumber('courtyard_size_L') / 2;

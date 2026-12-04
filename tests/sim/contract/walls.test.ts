@@ -9,6 +9,9 @@ import {
   solidCapsule, solidCircle, stopsFlier, stopsGround, stopsShot,
 } from '../../../src/sim/contract/index';
 import type { Barrier, Bounds, Solid, SolidClass, SolidStops } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** Every class of the contract, by the table's own keys: tsc holds the table to SolidClass, row for row. */
 const CLASSES = Object.keys(SOLID_STOPS) as SolidClass[];

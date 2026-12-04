@@ -11,6 +11,9 @@ import {
   stopsFlier, stopsGround, stopsShot, stubModules,
 } from '../../../src/sim/contract/index';
 import type { FieldGate, Modules, Solid, SolidClass } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 const CLASSES = Object.keys(SOLID_STOPS) as SolidClass[];
 const HALF = settingNumber('courtyard_size_L') / 2;

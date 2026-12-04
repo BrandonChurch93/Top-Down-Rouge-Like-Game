@@ -12,6 +12,9 @@ import {
 } from '../../../src/sim/contract/index';
 import type { AnyShape, Fixture, Hazard, HazardClip, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** The unit of this file: the rider's body. */
 const U = settingNumber('rider_body_radius_L');
