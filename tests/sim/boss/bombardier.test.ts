@@ -1448,46 +1448,101 @@ describe('the seams of a land\'s signature (BombardierSeams)', () => {
     expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
   });
 
-  it('ground that was `told`: laid live on the tick it is answered, with no tell of its own, no extra of a first loop and no second check, even where a check would find no way out; the same ground not `told` waits the extra of a first loop and is checked', () => {
-    for (const wasTold of [true, false]) {
+  it('ground that was `told`: laid live on the tick it is answered, with no tell of its own and no second check, only where it is the place told: the same shape at the same place, a mark that locked with the attack and stood there for the whole tell the card gives it (BUILD-24: no strike with nothing drawn before it); elsewhere, of another size, untold or before the tell is over, none is laid', () => {
+    for (const mode of ['told', 'elsewhere', 'wider', 'untold', 'early'] as const) {
       const seams: BombardierSeams = {};
       const f = fixture(false, seams);
       const place = () => at(middle(f), 2, 1);
-      let laidOn = -1;
-      seams.burst = () => {
-        if (laidOn >= 0) return null;
-        laidOn = f.state.clock.tick;
-        const ground: Ground = { name: 'a cloud', class: 'Graze', tellS: 0, lifeS: T.life, once: false, marks: [{ kind: 'circle', x: place().x, y: place().y, r: 1 / 2 }] };
-        return wasTold ? { ...ground, told: true } : ground;
+      const disk = (): AnyShape => ({ kind: 'circle', x: place().x, y: place().y, r: 1 / 2 });
+      const mark = (): AnyShape => {
+        if (mode === 'elsewhere') return { kind: 'circle', x: place().x + 1, y: place().y, r: 1 / 2 };
+        if (mode === 'wider') return { kind: 'circle', x: place().x, y: place().y, r: 1 };
+        return disk();
       };
-      const ofCloud = (marks: AnyShape[]) => marks.length === 1 && marks[0]!.kind === 'circle' && marks[0]!.x === place().x && marks[0]!.y === place().y;
+      const cloud = (): Ground => ({ name: 'a cloud', class: 'Graze', tellS: 0, lifeS: T.life, once: false, told: true, marks: [mark()] });
+      let lockedOn = -1;
+      let laidOn = -1;
+      // The signature tells the place with the attack: a neutral mark that locks with its rings.
+      seams.rings = (_s, _c, _f, _b, attack, nth, kit) => {
+        if (attack !== 'lob' || nth !== 0 || lockedOn >= 0) return null;
+        lockedOn = f.state.clock.tick;
+        return mode === 'untold' ? null : { rings: kit, also: [{ shape: disk(), class: null }] };
+      };
+      seams.burst = () => {
+        if (laidOn >= 0 || mode === 'early') return null;
+        laidOn = f.state.clock.tick;
+        return cloud();
+      };
+      // Before the tell is over: handed on the tick after the lock.
+      seams.lays = () => {
+        if (mode !== 'early' || laidOn >= 0 || lockedOn < 0 || f.state.clock.tick <= lockedOn) return null;
+        laidOn = f.state.clock.tick;
+        return [cloud()];
+      };
+      const ofCloud = (marks: AnyShape[]) => marks.length === 1 && JSON.stringify(marks[0]) === JSON.stringify(mark());
       // A check of the cloud alone would find no way out.
-      if (wasTold) f.answer = (marks) => (ofCloud(marks) ? false : undefined);
+      f.answer = (marks) => (ofCloud(marks) ? false : undefined);
+      const shown = () => own(f).neutral.some((m) => JSON.stringify(m) === JSON.stringify(disk()));
+      let stood = 0;
       until(f, () => {
         park(f);
-        return laidOn >= 0;
+        if (laidOn >= 0) return true;
+        // The mark told stands on every tick from its lock on.
+        if (lockedOn >= 0 && shown()) stood += 1;
+        return false;
       }, 'the end of a ring that struck');
-      // Its own condition: a first loop, whose tells are longer by the extra.
+      // Its own conditions: a first loop, whose tells are longer by the extra; the lock was asked.
       expect(own(f).loop).toBe(0);
-      expect(f.ctx.ticks(extra(f))).toBeGreaterThan(0);
+      expect(lockedOn).toBeGreaterThanOrEqual(0);
+      const tell = f.ctx.ticks(n(f, 'bombardier.lob.tell_s') + extra(f));
+      expect(tell).toBeGreaterThan(1);
       const clouds = f.state.hazards.filter((h) => h.attack === 'a cloud');
-      expect(clouds).toHaveLength(1);
-      const cloud = clouds[0]!;
-      const checks = f.calls.wayOut.filter((c) => ofCloud(c.marks)).length;
-      if (wasTold) {
-        expect(cloud.phase).toBe('live');
-        expect(cloud.liveAt).toBe(laidOn);
-        expect(checks).toBe(0);
-      } else {
-        expect(cloud.phase).toBe('tell');
-        expect(cloud.liveAt - laidOn).toBe(f.ctx.ticks(extra(f)));
-        expect(checks).toBe(1);
+      expect(f.calls.wayOut.filter((c) => ofCloud(c.marks)), `${mode}: no second check`).toEqual([]);
+      if (mode !== 'told') {
+        expect(clouds, `${mode}: none is laid`).toEqual([]);
+        if (mode === 'early') expect(laidOn - lockedOn).toBeLessThan(tell);
+        continue;
       }
-      expect(cloud.endAt - cloud.liveAt).toBe(f.ctx.ticks(T.life));
-      expect(own(f).ground.map((g) => g.id)).toContain(cloud.id);
-      ticks(f, cloud.endAt - laidOn);
-      expect(cloud.phase).toBe('spent');
+      // The place told: the mark stood there on every tick from the lock to the tick the ground is laid,
+      // no less than the whole tell the card gives the attack.
+      expect(stood).toBe(laidOn - lockedOn);
+      expect(laidOn - lockedOn).toBeGreaterThanOrEqual(tell);
+      // The ground laid is the place told: the same shape at the same place, live on that tick.
+      expect(clouds).toHaveLength(1);
+      const laid = clouds[0]!;
+      expect(laid.shape).toEqual(disk());
+      expect(laid.phase).toBe('live');
+      expect(laid.liveAt).toBe(laidOn);
+      expect(laid.endAt - laid.liveAt).toBe(f.ctx.ticks(T.life));
+      expect(own(f).ground.map((g) => g.id)).toContain(laid.id);
+      expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+      ticks(f, laid.endAt - laidOn);
+      expect(laid.phase).toBe('spent');
     }
+  });
+
+  it('ground that is not `told` and has no tell of its own: in a first loop it waits the extra of a first loop and is checked', () => {
+    const seams: BombardierSeams = {};
+    const f = fixture(false, seams);
+    const place = () => at(middle(f), 2, 1);
+    let laidOn = -1;
+    seams.burst = () => {
+      if (laidOn >= 0) return null;
+      laidOn = f.state.clock.tick;
+      const ground: Ground = { name: 'a cloud', class: 'Graze', tellS: 0, lifeS: T.life, once: false, marks: [{ kind: 'circle', x: place().x, y: place().y, r: 1 / 2 }] };
+      return ground;
+    };
+    until(f, () => {
+      park(f);
+      return laidOn >= 0;
+    }, 'the end of a ring that struck');
+    expect(own(f).loop).toBe(0);
+    expect(f.ctx.ticks(extra(f))).toBeGreaterThan(0);
+    const clouds = f.state.hazards.filter((h) => h.attack === 'a cloud');
+    expect(clouds).toHaveLength(1);
+    expect(clouds[0]!.phase).toBe('tell');
+    expect(clouds[0]!.liveAt - laidOn).toBe(f.ctx.ticks(extra(f)));
+    expect(f.calls.wayOut.filter((c) => c.marks.length === 1 && c.marks[0]!.kind === 'circle' && c.marks[0]!.x === place().x && c.marks[0]!.y === place().y)).toHaveLength(1);
   });
 
   it('burst: told when each ring\'s strike is over, with whether it hit; ground it answers is laid beside the loop, a tell and then live', () => {
