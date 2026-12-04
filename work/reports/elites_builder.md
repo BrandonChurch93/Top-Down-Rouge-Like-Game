@@ -2,6 +2,154 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 20, the Heavy Cleave begins only with its whole painted fan in sight (the mapper's row O879 b) (Dec 4, 2026, 12:30 AM MT), branch agent/elites, code rev 6d3aadd8 (the rule and its test: a00f30af)
+
+The lead's row of Dec 3, 2026, 10:17 PM MT (his ruling of 10:09 PM MT; ENEMIES-behaviours.md l.37): "MEASURE
+... how many Heavy Cleave tells BEGIN with any part of the fan outside the window or under the interface (the
+top strip, the boss bar, the stick) ... Any other count is a fault of the elites' rules: red first, the mend
+in the rule that starts the tell (never in the picture), then the count again."
+
+Three commits over ELITES 19 (5e397e79): 82c70327 (the rule, the red test, the measure), a00f30af (the rule asks
+the fan as it is painted), 6d3aadd8 (the measure counts the painted fan and the drawn pieces; the sheet's
+proof; no rule and no test moved).
+
+MEASURED
+
+THE WHOLE RUN, by the lead's rule of Dec 3, 11:29 PM MT (the wait used): on a SCRATCH merge, never pushed and
+never handed in, a9e4d3c0 = agent/elites 6d3aadd8 + origin/trial/t37 8bfbdb14 (main bced987f and t37's 26
+revs; the merge was clean). Tree untouched for the run, niced, alone, started 12:05 AM MT:
+- `npm test` exit 1: plan-values --check passed; `tsc --noEmit` clean; vitest 808 files: 807 passed, 1 failed;
+  12207 tests: 12145 passed, 1 failed, 1 expected fail, 51 skipped, 9 todo (1392.98 s).
+- THE ONE RED IS A TIME LIMIT, in no file of mine: tests/world/kit/ui_kit.test.ts, "holds what lies in
+  public/assets/ui/, where it lies there, to the sources as they are now": 5868 ms in the whole run against
+  the test's limit of 5000 ms. Run again alone on the same tree at 12:29 AM MT: 2786 ms, the file 22 of 22
+  passed (a second time alone: 2703 ms). I did not run the whole again and I call the whole run red by that
+  one time limit, not green.
+- tests/sim/enemies/elites/cleave-window.test.ts in that run: 41 of 41 passed.
+- `npm run build` exit 0 (dist/ 3485 files, 99,158,661 B; paths not relative 0; outside addresses 0).
+- The quick list on a00f30af itself, 11:15 PM MT: 101 files, 1636 tests passed, 0 failed; `tsc --noEmit` clean.
+
+THE COUNT, BEFORE (rules of 2d892090, a worktree of that rev) AND AFTER (rules of a00f30af; 6d3aadd8 moves
+the measure alone). Rides and measures niced, Dec 3, 10:31 PM to Dec 4, 12:04 AM MT.
+- THE RIDES. LA1.1: the capture agent's judged set (judged/la1-1-none-seed-20261202-{wide,ipad,phone-upright,
+  phone-sideways}.json; its word: the set serves LA1.1 alone and holds no state a step, "play it again").
+  LA1.2 to LA1.10 (every level that holds a Captain; the set does not serve them): my own rides, the riders'
+  TEST RIDER kept alive (bots.TEST_RIDER_AS, keptAlive), seed 20261202, the four windows, 36 rides, each ends
+  in clear. The rides after the mend are ridden anew on the mended rules (the rider meets other tells); the
+  judged set of LA1.1 plays on the mended rules step for step as before (65 tells, the same steps, places
+  and sizes; each ride ends in clear at the same step).
+- WHAT IS COUNTED. A tell is a new hazard of the card's heading; on its first step the fan is laid on the
+  window's px (px a L = the window's width over State.view.w) and each px of it is asked:
+  `any` = outside the window, or above the bottom of the top row over the whole width (src/ui/hud-top.ts
+  hudRowShare), or above the bottom of the boss's block while the boss's bar stands (it never stood: 0).
+  `painted` = the same for the fan as the player is shown it: the shape grown by `mark_paint_outset_L`
+  (BALANCE-feel.md l.189; the picture below shows it so, measured on the still).
+  `drawn` = `painted`, or under any piece the standing screen's layout pins to the window (the weapons' and
+  the relics' slots hang below the top row).
+- Each cell: tells / any / painted / drawn.
+
+| level | wide before | wide after | iPad before | iPad after | upright before | upright after | sideways before | sideways after |
+|---|---|---|---|---|---|---|---|---|
+| LA1.1 | 15 / 0 / 0 / 0 | 15 / 0 / 0 / 0 | 16 / 0 / 0 / 0 | 16 / 0 / 0 / 0 | 17 / 0 / 0 / 0 | 17 / 0 / 0 / 0 | 17 / 0 / 0 / 0 | 17 / 0 / 0 / 0 |
+| LA1.2 | 2 / 0 / 0 / 0 | 2 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 1 / 0 / 0 / 0 | 1 / 0 / 0 / 0 | 2 / 0 / 0 / 0 | 2 / 0 / 0 / 0 |
+| LA1.3 | 7 / 0 / 0 / 0 | 7 / 0 / 0 / 0 | 6 / 0 / 0 / 0 | 6 / 0 / 0 / 0 | 8 / 0 / 1 / 1 | 5 / 0 / 0 / 0 | 8 / 0 / 0 / 0 | 8 / 0 / 0 / 0 |
+| LA1.4 | 8 / 0 / 0 / 0 | 8 / 0 / 0 / 0 | 9 / 0 / 0 / 0 | 9 / 0 / 0 / 0 | 7 / 0 / 0 / 0 | 7 / 0 / 0 / 0 | 7 / 0 / 0 / 0 | 7 / 0 / 0 / 0 |
+| LA1.5 | 6 / 1 / 1 / 1 | 5 / 0 / 0 / 0 | 7 / 0 / 0 / 0 | 7 / 0 / 0 / 0 | 6 / 0 / 0 / 0 | 6 / 0 / 0 / 0 | 7 / 0 / 0 / 0 | 7 / 0 / 0 / 0 |
+| LA1.6 | 2 / 0 / 0 / 0 | 2 / 0 / 0 / 0 | 4 / 3 / 3 / 3 | 2 / 0 / 0 / 0 | 3 / 2 / 2 / 2 | 1 / 0 / 0 / 0 | 5 / 0 / 0 / 0 | 5 / 0 / 0 / 0 |
+| LA1.7 | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 |
+| LA1.8 | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 4 / 1 / 1 / 1 | 3 / 0 / 0 / 0 | 3 / 1 / 1 / 1 | 0 / 0 / 0 / 0 | 2 / 0 / 0 / 0 | 2 / 0 / 0 / 0 |
+| LA1.9 | 5 / 2 / 2 / 2 | 3 / 0 / 0 / 1 | 2 / 2 / 2 / 2 | 1 / 0 / 0 / 0 | 4 / 2 / 2 / 2 | 1 / 0 / 0 / 0 | 2 / 1 / 1 / 1 | 2 / 0 / 0 / 0 |
+| LA1.10 | 4 / 0 / 0 / 0 | 4 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 3 / 0 / 0 / 0 | 8 / 0 / 0 / 0 | 8 / 0 / 0 / 0 | 5 / 0 / 0 / 0 | 5 / 0 / 0 / 0 |
+| all | 55 / 3 / 3 / 3 | 52 / 0 / 0 / 1 | 57 / 6 / 6 / 6 | 53 / 0 / 0 / 0 | 60 / 5 / 6 / 6 | 49 / 0 / 0 / 0 | 58 / 1 / 1 / 1 | 58 / 0 / 0 / 0 |
+
+- BEFORE: 230 tells; begun with a part outside the window, under the top row or under a boss's bar: 15 by
+  the fan that hurts (wide 3, iPad 6, upright phone 5, sideways phone 1), 16 by the painted fan (3, 6, 6, 1).
+  Of the 15: a part outside the window 1 / 1 / 1 / 0, under the top row 3 / 5 / 5 / 1, under a boss's bar 0.
+  Every one of the 15 lies at the TOP of the window; the 16th (LA1.3, upright phone, step 10343) is 679 px of
+  paint past a side.
+- AFTER: 212 tells; 0 in every window by the fan that hurts and 0 by the painted fan. One tell is left by
+  `drawn` alone, see NOT DONE.
+- THE WORST CASE, before: LA1.6, upright phone, seed 20261202, step 27073 (world tick 26448). The fan that
+  hurts: 55810 px, of them 242 outside the window and 55568 under the top row: 55810 of 55810 hidden (100%).
+  The painted fan: 105104 px, 6699 outside and 97567 under the top row: 104266 hidden (99.2%). Under drawn
+  pieces alone (the row is not paint from side to side): 17499 of 55810 and 28163 of 105104 px. Also 100% of
+  the fan that hurts: LA1.6 upright step 27162 (20515 px; 89 ticks on, the radius 1.90 L: the veteran's
+  Backhand Follow-Through, l.60) and LA1.9 upright step 28216 (55799 px).
+- THE PICTURE (mailed, not committed: 1,448,884 B, 2370 by 603 px): that step drawn by `npm run view` on a
+  worktree of 2d892090 (the rules before the mend), left with the interface, right with `--interface off`,
+  each the top 603 px of the 1179 by 2556 still. Made by tests/sim/enemies/elites/measure/cleave-sheet.py,
+  which proves before it writes: the two stills differ (179,613 of 710,937 px); the painted fan's outer edge
+  on the plain still, on the px row of the fan's apex (y 226), is at x 790, where the measure puts it (790.1:
+  the apex at x 503.6, the radius 241.1 px, the outset 45.3 px).
+- THE CAUSE, by a replay of the worst case on the rules of 2d892090 (LA1.6, upright phone, step 27073): the
+  camera's rectangle stands still at the field's edge (src/sim/rider/index.ts heldAtEdge; its PICK: "it is
+  the rectangle's edge, not the HUD-clear one"): the view's middle at y -6.25, 26.50 L high, hudTop 5.96 L,
+  so the strip's lower edge at y -13.54, while the knight rides along the field's top edge at y -17.64 and
+  the Captain stands at y -17.16: both under the top strip, and the Captain, in range of him, cleaved there.
+  The frame's `mayStart` asks the body's place in the rectangle, not the top strip.
+  The manager's Addendum 016 (main c4b8418a, Dec 3, 11:26 PM MT, read 12:30 AM MT) rules that hold anew
+  (the camera stops with the wall under the strip's lower side); the camera is the rider's agent's. My rule
+  asks the fan against the strip whatever the camera does, and stays.
+- THE STICK is no part of the count: neither a replay nor the rules hold its place (touch_stick_mode floats;
+  LR338: "nothing is drawn until the first touch, and the ring appears where the thumb lands"). Measured
+  beside the count at the two places a FIXED stick is given, tells with a px of the painted fan under the
+  ring, before / after: LR338's place (the centre 103 pt inside the design box's bottom edge; mid-width on
+  the upright phone, as far inside the left edge on the sideways phone and the iPad): iPad 0 / 0, upright
+  10 / 4, sideways 6 / 6. The page's place today (src/app/game.ts l.487: mid-width, the middle of the lower
+  touch_stick_zone_pct): iPad 11 / 11, upright 10 / 4, sideways 40 / 40. The page's fixed place is not
+  LR338's on the sideways phone and the iPad (a finding for the screens agent; not mine to mend).
+
+THE RED, each on the test as it stands at 6d3aadd8 (tests/sim/enemies/elites/cleave-window.test.ts, 41 tests):
+- the rules of 2d892090 (before the mend): 37 failed, 4 passed (the four controls: the whole fan in sight,
+  the card begins);
+- the rules of 82c70327 (the fan that hurts, no paint): 37 failed, 4 passed;
+- the rules of a00f30af: 41 passed.
+The first form of the test (25 tests, the fan that hurts) on 2d892090: 21 failed, 4 passed.
+
+WHAT IT HOLDS
+
+1. THE RULE (src/sim/enemies/elites/play.ts `inFull`, `boxRound`; cards.ts `Card.whole`). A card that bears
+   `whole` begins a tell, its first act's and each later act's, only while every shape of the act that hurts,
+   as it would lie were it laid on that tick (`askedOf`) and grown by `mark_paint_outset_L` (read by name),
+   lies whole inside State.view and below the top strip's lower edge (view.y - view.h / 2 + base.hudTop times
+   the zoom; the director's ring reads the line so). Asked where a card is chosen (after the range, the lane
+   and the sight; before the place of the land's count is taken, so a card held back takes no place and shows
+   no mark or wind-up) and at the pivot before a later act (the veteran's Backhand Follow-Through, l.60: no
+   fresh tell while its narrower fan is cut; the card recovers).
+   `boxRound` is exact for each kind of the contract (circle, ring, capsule, box, sector).
+2. THE CARD: the Heavy Cleave alone bears `whole` (cards.ts, the Captain's block).
+3. THE TEST (cleave-window.test.ts, 41): on the four bearings of the rider, the window is laid as the painted
+   fan's own box a hair wider (the card begins) and with each of its four sides a hair inside (no tell, no
+   mark, no wind-up, no place taken; the window moves on and the same body begins); the window holds the fan
+   that hurts but a side cuts the paint (no tell); the window is wide enough but the top strip lies over a
+   part (no tell; a hair above, it begins); the veteran's backhand with the window moved while he strikes.
+   The fan's box is the test's own measure of the laid hazard (the arc walked), apart from the hand's.
+4. THE MEASURE (tests/sim/enemies/elites/measure/, no vitest file): cleave-rides.mjs (the rides),
+   cleave-window.mjs (the count; `--sum` the table), cleave-sheet.py (the sheet and its proof). They import
+   the capture agent's files (tools/lib/replay-run.mjs, tools/lib/judged-ride.mjs) and write nothing in them.
+
+PICKS, 71 (play.ts 44, cards.ts 26, reads.ts 1); three new:
+- play.ts inFull (the ruling names "the top strip, the boss bar, the stick"; the rules hold one line of the
+  interface, State.view.base.hudTop, which work/CAMERA.md lays as the strip with the boss's block whether a
+  boss stands or not): the fan keeps clear of that whole height. The stick cannot be asked by a rule.
+- play.ts inFull (l.37 and the ruling name no margin past the paint): the painted outline itself.
+- cards.ts (the row binds the Heavy Cleave; l.37 speaks of every tell): this card alone, its backhand with
+  it, until the lead rules on the hand's other cards.
+
+NOT DONE
+- ONE TELL IS LEFT UNDER A DRAWN PIECE: wide, LA1.9, step 28396 (tick 27731): 8726 of 72313 px of the painted
+  fan (1127 of 38405 of the fan that hurts) lie under the relics' slots. The slots hang below the line the
+  rules hold: their lower edge is at 279 px on the wide window against the block's 207.5, 396 against 316 on
+  the iPad, 357 against 283.5 on the sideways phone (upright: 504, inside 574.5); they stand at the left,
+  to x 482, 588 and 711 px. No rule can ask them: State.view.base.hudTop is the one line of the interface the
+  rules hold. The mend is not in my folder: either hudTop covers the slots (the screens agent's hudTopShare,
+  the camera's owner) or the contract gives the rules their rectangle (the mapper, by rule 4).
+- The stick (above): the contract lacks it.
+- The hand's other 31 cards are not bound (the PICK above).
+- A finding, not mine: at the field's top edge the knight himself rides under the top strip (the cause above).
+- As ELITES 19: the boxes for the stand-ins (on the lead's mail); Ashen Finality's skip on an arena clear
+  (l.390); the lead's (c); Fae Glamour's copy and step (l.439 to l.441).
+
 ## ELITES 19, the walls' clip on six marks (the contract's key); an elite's raw holds the land's factor (Dec 3, 2026, 10:21 PM MT), branch agent/elites, code rev 2d892090
 
 Holds main 36e6bd11, T36 landed (merge 1902f1e2); five code commits over it: 2a0f5308, c4eb8aa0, 8b890f7e, 527e4267, 2d892090. Main
