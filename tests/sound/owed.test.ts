@@ -7,6 +7,11 @@
 // sound hears the rides' events as it hears a run's (signalsOf, cuesOf). A line of the pairing is a boss's
 // when its key begins with the boss's body or is the boss's card. A line no ride asked for is silent.
 //
+// A moment that only an act of the knight's brings (a blow from a flank in one beat, a body felled, a ride up
+// a cone) is reached by none of those four. Each such moment has one acted ride of its own (tests/sound/acts.ts;
+// HIS RULING, the lead's mail of Dec 3, 2026, 6:27 PM MT), added to its boss's rides here. So a listed line is
+// one no ride asked for: its sender is not there yet, or no ride reaches its act yet.
+//
 // tests/sound/owed.json lists the silent lines, by boss. A line outside the list that is silent fails: a sender
 // was dropped. A listed line that sounds fails too: the list is lowered in the rev that brings the sender,
 // so the count can not rise again unseen. The list is made with
@@ -28,11 +33,12 @@ import { ANY, KEY_JOIN, cuesOf, newMemory, pairing, signalsOf } from '../../src/
 import { readerOf } from '../../src/sound/match';
 import type { Pair } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
+import { actedRides } from './acts';
 import { bossRide, middleBosses } from './bosses';
 import type { BossRide } from './bosses';
 
 const OWED_FILE = join(import.meta.dirname, 'owed.json');
-const NOTE = 'The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: the boss has no sender for them yet. The list only falls: a line is removed in the rev that brings its sender. Made with SOUND_OWED_WRITE=1.';
+const NOTE = 'The lines of the pairing (cue, trigger, key) of each middle boss that no ride of tests/sound/owed.test.ts asked for when this list was made: no ride asked for it (its sender is not there yet, or no ride reaches its act yet). The list only falls: a line is removed in the rev that brings its sender or its ride. Made with SOUND_OWED_WRITE=1.';
 
 /** A boss by its land and its card: the name of its list. */
 const nameOf = (ride: { land: number; card: string }) => `LA${ride.land} ${ride.card}`;
@@ -79,6 +85,7 @@ const bosses: Boss[] = (() => {
   const byName = new Map<string, Boss>();
   for (const row of middleBosses()) {
     const rides = [bossRide(row, 'standing', 'long'), bossRide(row, 'chasing', 'long'), bossRide(row, 'sweeping', 'long'), bossRide(row, 'chasing', 'kill')];
+    rides.push(...actedRides(row, rides[0]!.body));
     const boss = byName.get(nameOf(row)) ?? { name: nameOf(row), body: rides[0]!.body, card: row.card, lines: [], rides: [] };
     boss.rides.push(...rides);
     byName.set(boss.name, boss);

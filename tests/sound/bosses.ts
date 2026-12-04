@@ -41,7 +41,10 @@ export interface BossRow {
 }
 
 export interface BossRide extends BossRow {
-  rider: Rider;
+  /** `acting`: an acted ride (tests/sound/acts.ts), the knight put where its act asks him. */
+  rider: Rider | 'acting';
+  /** The cue an acted ride is for. */
+  act?: string;
   end: End;
   /** The body's data id; '' if it never stood. */
   body: string;

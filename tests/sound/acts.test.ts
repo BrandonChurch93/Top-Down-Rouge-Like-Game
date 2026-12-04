@@ -1,0 +1,64 @@
+// The acted rides (tests/sound/acts.ts): each act is for one moment of one middle boss, is made in each form
+// the boss is fought in, and is the thing that brings its moment: the same ride with the act left out does not
+// say it. Whether a moment is asked for of the sound at all is the owed list's to hold (tests/sound/owed.test.ts):
+// an act whose sender is not on this tree yet is made all the same and says nothing.
+import { describe, expect, it } from 'vitest';
+import { cuesOf, newMemory, signalsOf } from '../../src/sound/index';
+import { ACTS, actedRides } from './acts';
+import { bossRide, middleBosses } from './bosses';
+import type { BossRide } from './bosses';
+
+/** The ticks on which a ride asked for a cue. */
+function askedAt(ride: BossRide, cue: string): number[] {
+  const memory = newMemory(ride.start);
+  const out: number[] = [];
+  for (const event of ride.events) for (const signal of signalsOf(event, memory)) if (cuesOf(signal).includes(cue)) out.push(event.tick);
+  return out;
+}
+
+/** Each fight of a middle boss, its body (as the rider who stands finds it), its acted rides and the same rides idle. */
+const fights = middleBosses().map((row) => {
+  const body = bossRide(row, 'standing', 'long').body;
+  return { row, body, acted: actedRides(row, body), idle: actedRides(row, body, true) };
+});
+
+describe('the acted rides of the middle bosses', () => {
+  it('names each act by a cue once, and rides each in every form its boss is fought in', () => {
+    expect(new Set(ACTS.map((act) => act.cue)).size).toBe(ACTS.length);
+    const forms = (cue: string) => fights.filter((fight) => fight.acted.some((ride) => ride.act === cue)).map((fight) => fight.row.strong).sort();
+    for (const act of ACTS) {
+      const bodies = new Set(fights.filter((fight) => fight.acted.some((ride) => ride.act === act.cue)).map((fight) => fight.body));
+      expect(bodies.size, `${act.cue}: the bodies it is ridden for`).toBe([act.cue].length);
+      const body = [...bodies][0]!;
+      expect(forms(act.cue), `${act.cue}: the forms of ${body} it is ridden in`).toEqual(fights.filter((fight) => fight.body === body).map((fight) => fight.row.strong).sort());
+    }
+  });
+
+  it('makes each act (held by the owner\'s own state as the ride is ridden), with its boss standing, and says what each asked for', () => {
+    const lines: string[] = [];
+    let heard = 0;
+    for (const fight of fights) {
+      for (const ride of fight.acted) {
+        expect(ride.body, `${ride.act} ${ride.level}`).toBe(fight.body);
+        expect(ride.fought, `${ride.act} ${ride.level}: ticks fought`).toBeGreaterThan(0);
+        const asked = askedAt(ride, ride.act!);
+        if (asked.length > 0) heard++;
+        lines.push(`${ride.act} ${ride.level} ${ride.body}: ${ride.fought} ticks fought; its cue asked for ${asked.length} times${asked.length > 0 ? ` (tick ${asked.join(', ')})` : ''}`);
+      }
+    }
+    console.log(`SOUND, the acted rides: ${lines.length} rides of ${ACTS.length} acts; ${heard} ask for their cue on this tree (a ride that asks for nothing has no sender on it)\n${lines.join('\n')}`);
+    expect(lines.length).toBeGreaterThanOrEqual(ACTS.length);
+  });
+
+  it('the act brings the moment: the same ride with the act left out does not ask for the cue (red control)', () => {
+    const faults: string[] = [];
+    for (const fight of fights) {
+      expect(fight.idle.map((ride) => ride.act)).toEqual(fight.acted.map((ride) => ride.act));
+      for (const ride of fight.idle) {
+        const asked = askedAt(ride, ride.act!);
+        if (asked.length > 0) faults.push(`${ride.act} ${ride.level}: asked for with the act left out, at tick ${asked.join(', ')}`);
+      }
+    }
+    expect(faults, faults.join('\n')).toEqual([]);
+  });
+});
