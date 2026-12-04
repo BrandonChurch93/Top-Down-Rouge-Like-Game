@@ -123,6 +123,16 @@ describe('a part that shares its boss\'s bar (index.ts, damage)', () => {
     expect(f.calls.killed.filter((k) => k.id === second.id)).toEqual([]);
   });
 
+  it('what a tick takes off the bar by no weapon (a role\'s own share of a blast: bombardier.ts, selfBlast) is on the part by the tick\'s end', () => {
+    const { f, first, second } = pair();
+    // As the role's share does: the body's health lowered by the role itself, no hit through the frame.
+    first.hp -= first.maxHp * f.data.number('bombardier.self_blast_share');
+    expect(second.hp).not.toBe(first.hp);
+    tick(f);
+    expect(second.hp).toBe(first.hp);
+    expect(second.maxHp).toBe(first.maxHp);
+  });
+
   it('a part with no such word keeps a bar of its own, as before: the boss\'s bar is not touched', () => {
     const { f, first, second } = pair();
     delete second.ai['shared'];

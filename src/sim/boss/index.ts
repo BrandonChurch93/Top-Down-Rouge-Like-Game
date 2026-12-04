@@ -2772,6 +2772,33 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
  * sends it (the lead's ruling of 6:44 PM): the enemies module sends none for these bodies. The amount is
  * what the body lost, an opening's bonus in it.
  */
+/**
+ * The word a part carries in its `ai` bag when it shares its boss's bar (the lead's ruling of Dec 3, 2026,
+ * 9:06 PM MT, on Crossfire: LA6-ashen-citadel.md l.81 "their shared health bar"): `true`, set by the role
+ * that lays the part. Such a part is the boss's second body: a weapon's hit on it lowers the boss's health.
+ */
+const SHARED_WORD = 'shared';
+/** The word of such a part that stands open, alone of the two bodies: `true` while it does (the role's to write). */
+const OPEN_WORD = 'open';
+
+function sharesBar(part: Enemy): boolean {
+  return part.ai[SHARED_WORD] === true;
+}
+
+/**
+ * The one bar on both bodies: every part that shares the bar carries the boss's own health.
+ * PICK (LA6-ashen-citadel.md l.81 "their shared health bar" names one bar and not what the second body's own
+ * `hp` holds; taken by the lead, Dec 3, 2026, 9:06 PM MT): the part's `hp` and `maxHp` are kept equal to the
+ * boss's, so that a reader of either body reads the one bar. To undo: leave the part's bar full.
+ */
+function shareBar(state: State, fight: BossFight, body: Enemy): void {
+  for (const part of partsOf(state, fight)) {
+    if (!sharesBar(part)) continue;
+    part.hp = body.hp;
+    part.maxHp = body.maxHp;
+  }
+}
+
 function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
   if (dealt <= 0) return;
   ctx.emit({
@@ -3302,6 +3329,10 @@ const unsaid: BossModule = {
 
   move(state, ctx) {
     play(state, ctx);
+    // The one bar on both bodies, after what the tick took off it by no weapon (a role's own share of a
+    // blast is the role's to take: bombardier.ts, selfBlast).
+    const first = state.boss && state.boss.stage === 'fight' ? enemyById(state, state.boss.enemyId) : undefined;
+    if (state.boss && first && !first.gone) shareBar(state, state.boss, first);
     // What the fight shows is written last, from what the tick left (showFight).
     if (state.boss) showFight(state, ctx, state.boss);
   },
@@ -3309,6 +3340,29 @@ const unsaid: BossModule = {
   damage(state, ctx, enemy, hit): EnemyHitResult {
     const fight = state.boss;
     if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0) return { dealt: 0, killed: false };
+    if (fight && fight.stage === 'fight' && isPart(fight, enemy) && sharesBar(enemy)) {
+      // A part that shares its boss's bar (SHARED_WORD; LA6-ashen-citadel.md l.81 "their shared health bar"):
+      // the hit goes down the boss's own path against the boss's bar. The bonus is the struck body's alone
+      // (l.81 "drops the struck warden into a 1.5 s open stagger"): the part's own word, not `fight.open`,
+      // which is the first body's. The event is said with the struck body's id, the role reads the hit off
+      // the struck body, and the death is the boss's, once, through `die`.
+      const body = enemyById(state, fight.enemyId);
+      if (!body || body.gone || body.hp <= 0) return { dealt: 0, killed: false };
+      const role = roleFor(state, ctx, fight);
+      const kit = kitFor(state, ctx);
+      const own = bossOwn(fight);
+      const openBonus = role ? role.kitOf(ctx.data, state.meta.level.land).openBonus : own.kind === 'giant' ? kit.giant.openBonus : kit.breaker.openBonus;
+      const dealt = Math.min(body.hp, hit.amount * (1 + (enemy.ai[OPEN_WORD] === true ? openBonus : 0)));
+      body.hp -= dealt;
+      shareBar(state, fight, body);
+      emitHit(ctx, enemy, hit, dealt);
+      if (role && body.hp > 0) role.hit?.(state, ctx, fight, enemy, dealt);
+      if (body.hp > 0) return { dealt, killed: false };
+      body.hp = 0;
+      shareBar(state, fight, body);
+      die(state, ctx, fight, body, hit);
+      return { dealt, killed: true };
+    }
     if (fight && fight.stage === 'fight' && isPart(fight, enemy)) {
       // A part of the boss (role.ts, "A boss's part"; the mapper's B15): the hit lowers its health and never
       // removes it, with no opening bonus (the bonus is the open boss's, l.142); its role reads what it lost.
@@ -3340,8 +3394,12 @@ const unsaid: BossModule = {
     if (role && enemy.hp > 0) role.hit?.(state, ctx, fight, enemy, dealt);
     // The kill effects of a boss (boss_kill_proc_every_share, BALANCE-weapons.md l.112) are counted by the
     // weapons, from the health they take off it (the contract's revision 1, line 13): no count is kept here.
-    if (enemy.hp > 0) return { dealt, killed: false };
+    if (enemy.hp > 0) {
+      shareBar(state, fight, enemy);
+      return { dealt, killed: false };
+    }
     enemy.hp = 0;
+    shareBar(state, fight, enemy);
     die(state, ctx, fight, enemy, hit);
     return { dealt, killed: true };
   },
