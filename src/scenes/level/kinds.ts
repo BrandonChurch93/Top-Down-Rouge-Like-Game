@@ -897,8 +897,13 @@ export function eliteComingFromL(): number {
  * The holy line's two bars lie on the ground beside the knight and are listed with them (the lead's request
  * of Dec 3, 2026, 11:02 AM MT, the effects' painter's ask: "mutation_holy listed with R60's ground looks,
  * under the bodies and the knight ... its upper wing lies on his body").
+ * The blight line's puff with them (kit/REQUESTS.md R84; the lead's mail of Dec 4, 2026, 3:40 AM MT, the
+ * effects' painter's ask: "mutation_blight is listed with the ground looks ... so that the blight puff lies
+ * in your one capped layer"): outside that layer the puff over a smoke stood over the cap of
+ * game-plan/BALANCE-weapons.md l.1211 ("never draw above this opacity anywhere"). It is then listed under
+ * the bodies and the knight, as every look of this list is.
  */
-export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy'];
+export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy', 'mutation_blight'];
 
 /** The head of a mutation line's id as the rules name its shapes and its damage (src/sim/weapons/frame.ts, mutationId). */
 const MUTATION_HEAD = 'mutation_';
