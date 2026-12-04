@@ -237,6 +237,64 @@ describe('Geometric Formation: the Choir Cantor\'s bolt goes down a floor axis (
     expect(side).toBeLessThanOrEqual(m.boltSide);
   });
 
+  interface Thing { class: 'wall' | 'small' | 'barrier'; at: Vec; stopsShots?: boolean }
+  interface Told { tick: number; from: Vec; axis: Vec; along: number; free: boolean }
+
+  /**
+   * A Cantor set as the first scene sets it, with one round thing standing on the floor (none: the bare
+   * floor), as wide as the card's sideways bound: its first tell. `tick`: the ticks to it; `from`: where the
+   * body stands then; `along`: how far the rider lies down the lock; `free`: by the test's own measure,
+   * whether the shot's width passes the thing between the body and the rider's place along the lock.
+   */
+  function firstTell(thing?: Thing): Told {
+    const bed = bedAt();
+    const m = formationMeasures();
+    const e = put(bed, CANTOR, midBolt(), m.boltSide / 2);
+    const r = m.boltSide;
+    if (thing?.class === 'barrier') bed.state.field.barriers = [{ id: 0, class: 'barrier', shape: solidCircle(thing.at.x, thing.at.y, r), until: Number.MAX_SAFE_INTEGER, owner: 'field', ...(thing.stopsShots ? { stopsShots: true } : {}) }];
+    else if (thing) bed.state.field.solids = [{ id: 0, class: thing.class, shape: solidCircle(thing.at.x, thing.at.y, r) }];
+    const tick = untilTell(bed, e, seek(bed));
+    const axis = locked(e);
+    const { along } = alongSide(bed, e.pos, axis);
+    let free = true;
+    if (thing) {
+      // The nearest the lock's ray comes to the thing's middle, from the body to the rider's place along it.
+      const t = Math.min(Math.max((thing.at.x - e.pos.x) * axis.x + (thing.at.y - e.pos.y) * axis.y, 0), along);
+      free = Math.hypot(e.pos.x + axis.x * t - thing.at.x, e.pos.y + axis.y * t - thing.at.y) > r + num(BOLT, 'shotDiameter_L') / 2;
+    }
+    return { tick, from: { ...e.pos }, axis, along, free };
+  }
+
+  /** A point of the bare floor's first ray: `share` of the way from the body to the rider's place along it (over 1: beyond him). */
+  const onRay = (bare: Told, share: number): Vec => ({ x: bare.from.x + bare.axis.x * bare.along * share, y: bare.from.y + bare.axis.y * bare.along * share });
+
+  it('"clear": a Cantor starts no tell down an axis whose ray a wall cuts before the rider; its first tell is down a ray no wall cuts (l.605; l.242)', () => {
+    const bare = firstTell();
+    expect(bare.tick).toBeGreaterThan(0);
+    const cut = firstTell({ class: 'wall', at: onRay(bare, 1 / 2) });
+    // The bare floor's Cantor tells there and then; this one does not, and seeks on.
+    expect(cut.tick).toBeGreaterThan(bare.tick);
+    expect([isAxis(cut.axis), cut.free]).toEqual([true, true]);
+    // No second axis is legal in the band (formation.ts, the PICK): two axes hold the rider within the bound
+    // only where he is that near the body both ways, and the band begins farther out.
+    expect(num(BOLT, 'rangeFrom_L')).toBeGreaterThan(formationMeasures().boltSide * Math.SQRT2);
+  });
+
+  it('"clear": a ridge that stops shots cuts a ray as a wall does (l.605; l.564)', () => {
+    const bare = firstTell();
+    const ridge = firstTell({ class: 'barrier', at: onRay(bare, 1 / 2), stopsShots: true });
+    expect(ridge.tick).toBeGreaterThan(bare.tick);
+    expect([isAxis(ridge.axis), ridge.free]).toEqual([true, true]);
+  });
+
+  it('"clear": a wall beyond the rider hides nothing, and no prop and no ridge that stops no shot cuts a ray: the Cantor tells as on the bare floor (l.605; l.242; BALANCE-feel.md l.326)', () => {
+    const bare = firstTell();
+    expect(firstTell({ class: 'wall', at: onRay(bare, 3 / 2) })).toEqual(bare);
+    const mid = onRay(bare, 1 / 2);
+    expect(firstTell({ class: 'small', at: mid })).toEqual({ ...bare, free: false });
+    expect(firstTell({ class: 'barrier', at: mid })).toEqual({ ...bare, free: false });
+  });
+
   it('the rule counts a Cantor\'s pattern from its tell to the end of its bolt, and nothing after (l.605)', () => {
     const bed = bedAt();
     const e = put(bed, CANTOR, midBolt(), 0);
@@ -442,6 +500,37 @@ describe('Geometric Formation: the Dawn Lancer\'s ram goes down a floor axis (l.
     const plain = { x: -1, y: 0 - Number.EPSILON };
     expect(gridAim(bed.state, bed.ctx, walled, e, plain)).toBe(plain);
     expect(gridAim(bed.state, bed.ctx, real, e, plain)).toEqual({ x: -1, y: 0 });
+  });
+
+  it('an elite Lancer\'s return, asked from the landed feet in its first recovery, is answered by the first leg\'s law: an axis, the plain aim, or none (l.605, l.609; l.216, "each locked separately")', () => {
+    for (const lesson of [false, true]) {
+      const bed = bedAt(!lesson);
+      if (lesson) lessonOn(bed);
+      const m = formationMeasures();
+      const e = put(bed, LANCER, midRam(), m.ramSide / 2, 'elite');
+      expect(untilTell(bed, e, bed.ctx.data.stepHz * 4)).toBeGreaterThan(0);
+      const out = locked(e);
+      expect(isAxis(out)).toBe(true);
+      for (let i = 0; i < bed.ctx.data.stepHz * 4 && keysOf(e).st !== 'recover'; i++) bed.step(1);
+      expect(keysOf(e).st).toBe('recover');
+      // The first leg is run: its pattern is over, and the rule counts nothing of the body.
+      expect([inPattern(bed.state, e), formationInPlay(bed.state, -1)]).toEqual([false, 0]);
+      const host = hostOf(bed.state, bed.ctx);
+      const feet = { ...e.pos };
+      const set = (dx: number, dy: number): void => {
+        bed.state.rider.pos = { x: feet.x + dx, y: feet.y + dy };
+        bed.state.rider.prev = { ...bed.state.rider.pos };
+      };
+      // The rider back up the lane, to its side within the bound: the return goes down the axis, not at him.
+      set(0 - out.x * midRam() + out.y * (m.ramSide / 2), 0 - out.y * midRam() + out.x * (m.ramSide / 2));
+      const plain = { x: 0 - out.x, y: 0 - out.y - Number.EPSILON };
+      expect(gridAim(bed.state, bed.ctx, host, e, plain)).toEqual({ x: 0 - out.x, y: 0 - out.y });
+      // The rider off every axis, in range, and no walk to bring one in reach: once taught the plain return, in the lesson none.
+      const d = midRam() * Math.SQRT1_2;
+      set(d, d);
+      const lean = { x: Math.SQRT1_2, y: Math.SQRT1_2 };
+      expect(gridAim(bed.state, bed.ctx, host, e, lean)).toBe(lesson ? null : lean);
+    }
   });
 
   it('an axis is legal from the near bound to the far one, both held, and nowhere else (l.605)', () => {
