@@ -35,8 +35,19 @@ over it, not merged here):
 - `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
 - `src/data/MANIFEST.json` not moved. No layout, kit or style file touched: nothing for the sheets' painter.
 
-NOT DONE: the scratch union with `origin/trial/t38` (not on origin at 2:00 AM MT) and its whole run; the merge
-of the landed main at the landing mail. Hand-in by mail waits for those (the lead's wait rule, 1:53 AM MT).
+THE UNION FOUND A FAULT OF MINE, mended (2:41 AM MT). The test of `8ac8f75ba` found its files by what they
+import; on the scratch union with `origin/trial/t38` (aeaaa6a4) it held G3's
+`tests/ui/binders/teach_captions.test.ts`, which takes `laid` of g2-kit.ts and names its limits its own way
+(`CARRIED_FILES_LIMIT_MS`): MEASURED 1 of 2 red there (scratch `3922dd7b`). Mend, `0d9ba3f40908656a9a989e52a5f92f5a32788f11`:
+the test names the G2 files one by one (22, `tests/ui/composed-paths.test.ts` among them) and holds no other
+owner's file. MEASURED: green on my tree; with the line cut from `store.test.ts` it is red by that name (put back).
+
+MEASURED on the scratch union `4d9efc6f` (`origin/trial/t38` aeaaa6a4 with 0d9ba3f4; never pushed, never handed
+in): `npx tsc --noEmit -p .` printed nothing; whole `npm test`, 2:16 to 2:40 AM MT, niced, ALONE: exit 0; 866
+files, 866 passed; 12,935 tests: 12,869 passed, 0 failed, 6 expected fail, 51 skipped, 9 todo; 1,472.74 s.
+
+NOT DONE: the merge of the landed main at the landing mail, with tsc and the quick list on it; the hand-in by
+mail then (the lead's wait rule, 1:53 AM MT).
 
 ### O83 rev 2 (Dec 4, 2026, 1:30 AM MT): the landed main 43ae4af6 merged, a named time limit for O83's three tests; handed in for t38
 
