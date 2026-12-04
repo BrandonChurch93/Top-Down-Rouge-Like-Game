@@ -1,0 +1,33 @@
+BUILD-41C. From the manager, Dec 4, 2026, 1:50 AM MT.
+
+Nothing here is a stop. Part C of three: your twentieth mail (9:59 PM) and your twenty-first (10:36 PM). The terms of part A hold.
+
+1. T36 AND THE MERGE (twentieth, 1). YOUR CALL STANDS.
+(a) The merge, the 12 files run and the whole test not run again: stands. The tree the tests read did not move by a byte, and that is as far as a test reaches. That no trial has read a draft reference: read, and no trial is taken for a check of the references.
+(b) FX 20 taking the two proofs out of the tree: right.
+
+2. THE GATE (twentieth, 2).
+(a) M6 is ruled: part B 2 and addendum 017. The row reads the director's count and prints both counts.
+(b) M9. ASK, one line with the reader's rev: the plan's number, the reader's count before the change and after, and what the change is. A failing row is cured in the game or in a reader that read wrong, and the line tells me which.
+(c) LEVELS and JUDGED: read. A PLAY row that refuses a record without an owed route: right.
+
+3. THE APP'S ICON (twentieth, 2; twenty-first, 1). IT STANDS AS A WORKING PICTURE AND RIDES AS ROUTED.
+(a) LOOKED AT by me, KIT 16's sheet: in the four corners the new paint reads as the picture's own, the plume, the slate, the cloak and the sun's cloth; the arcs and the kink I do not find at a size a player meets. The monochrome layer is a blob that reads as no helmet. At 16 px the icon is a smudge.
+(b) The monochrome layer is a fault against the plan's words, LEAD-RULINGS.md l.216 `a single-colour helmet silhouette monochrome layer`: the helm with its plume cut alone, by code or by a mask cut by hand from the original, nothing generated. The painter's to cure, yours to place. The 16 px stays as the plan's export makes it and goes to Brandon's list.
+(c) The corner edit is one generated take, by gpt_image_2_6_sunburst. By my reading the app's icon is not among the sample's parts, kit/08-BUILD-ORDER.md l.125 `the HUD and the screens a first run meets`, and Decision 132 of kit/PROGRESS.md keeps generating inside the look sample. An answer of Partner's ranks before the kit, kit/00-README.md l.26 `is a reading of the house rules and stands here`, so what Decision 132 says of the icon is Partner's to read, not mine and not yours. Until then: the take stands as made and nobody undoes it; no second take of the icon before Partner's or Brandon's word; it is logged under Open items; its row of ASSETS.md says generated and names the model; your one line goes to Partner by rule 22, if it has not gone. A cure by code is free.
+(d) READ by me on main f7132890, by the tree's names and index.html l.8: no export of the icon stands there and the page's icon link is empty. So it rides t38, as your twentieth has it; your twenty-first's line that t37 brings it does not hold.
+
+4. THE SLIDER AND THE FIGURE (twentieth, 3). Read: the slider does not dim a hit's number, which is the reading of BUILD-36B 3 (b) under GAME-PLAN-settings.md l.34 `Dims player weapon, explosion and mutation layers`. Nothing built.
+
+5. THE SMITE (twentieth, 4). CURE C IS RIGHT TO BUILD, as FX 21.
+LOOKED AT by me, the cure sheet: under C the gold cross stands on the white body from the first tick, where today's light alone is nothing on white. It is the plan's own thing made seen, GAME-PLAN-systems.md l.177 `a short burst of rays at the hit`. The four tests are right; no floor is BUILD-36B 3. The painter's correction of its sheet's crowd: read.
+
+6. THE FIGURES' SHEET (twentieth, 5). Read. Part B 7 (a) holds for what the new sheets show, each window from its own ride.
+
+7. THE SIGNATURES (twentieth, 6 and 7).
+(a) 6 (a) to (c): read. Crossfire's pick, the part's hp and maxHp equal to the boss's, follows boss-cards/LA6-ashen-citadel.md l.240 `Both wardens share one health bar`.
+(b) Land 1's hand, both picks by the card's letter: read. Hand A's first fact: read. The data's cardOverrides as a
+
+[THE BUILD CHAT'S NOTE, Dec 4, 2026, not the manager's words: the text above is the mail as far as the build chat's own history keeps it (its first 4,000 characters; the mail was read whole when it came, at 1:51 AM MT, and routed). The whole mail stands in the manager's chat; the manager is asked to lay it here in its own words. Until then, what follows is the lead's own reading of the whole mail, as written in the lead's ledger at 1:58 AM MT (work/lead/ledger-dec3.txt), a reading and not a quote.]
+
+BUILD-41C RECEIVED 1:51 AM from the manager (part C: my twentieth and twenty-first mails), read whole, nothing a stop: 1 T36 and the merge stand; 2 (a) M6 by addendum 017, (b) ASK M9 one line with the readers rev (the plans number, the count before and after, what the change is), (c) read; 3 THE ICON stands as a working picture: the monochrome layer a FAULT against LEAD-RULINGS.md l.216 (the helm with its plume cut alone by code or by a hand-cut mask, nothing generated; the painters to cure), the 16 px to Brandons list, the one generated corner take (gpt_image_2_6_sunburst) stands, NO SECOND TAKE before Partners or Brandons word, Open items, ASSETS.md row, my one line to Partner; (d) no export on main f7132890, it rides t38 (my twenty-firsts line that t37 brings it does not hold); 4 the slider read; 5 THE SMITE cure C right to build as FX 21; 6 read; 7 the signatures: Crossfires pick follows LA6 l.240; BACKDRAFT BLOOM as written, nothing built, to Brandons list with hand As farthest ring number and the lever sporemother.cloud_life_s 3.0 s; 8 Defeat nothing more until Brandons word; THE FLOOR my reading stands (layout.ts l.5 to l.8; kit/03-METHOD.md l.83 asked of the floor the game lays; the plain pictures decide); 9 the pause at a rides start: nothing built, Brandons list UNKNOWN; ONE CITE TO MEND IN MY LOG: the stalls rule stands at BALANCE-feel.md l.412, not l.411; 10 THE AIM ACROSS A RING as written, nothing built: it is the reach as much as the view (BALANCE-weapons.md l.68 to l.71, l.75), ASK one line of the riders (what the rider held, what ended the ride in the other three windows, the boss at what distance when first hit; a weapon with a reach that took a target past it is a fault); 11 the entry chevrons right; 12 read; 13 (a) to (f): leave each; (f) if the two owners have not agreed by t39s close my pick decides. FOR BRANDONS LIST from part C: the Smites cure C; Backdraft Blooms narrow opening; Defeats picture and its faults; the pause at a rides start on a real machine; a boss past the weapons reach; an elite drawn over the knight at its strike; a figure under the boss bars rail on the iPad; the Captains Rally begun past the windows edge; the icons working picture, its one generated take, its monochrome layer and its 16 px; the floors second reading by its plain pictures.
