@@ -1,11 +1,15 @@
 // The rider and the field in the loop of the rules (src/sim/loop/), every other module a stub: a whole run
 // ended by Clear, a death, the revive prompt and Pause, each equal on replay. No expected number is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, addEnemy, checkReplay, createSim, firstRideStart, stubModules, ticksOf } from '../../../src/sim/index';
 import type { Modules, RunStart, Sim } from '../../../src/sim/index';
 import { field, receiptOf } from '../../../src/sim/field/index';
 import { classDamage, rider } from '../../../src/sim/rider/index';
+import { RIDE_LIMIT_MS } from '../rider/ride-limit';
+
+// A ride's time limit is the test's own and never the code's (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 const SEED = 1;
 /** The registry: the real rider and field; with `crowd`, a body of the enemies that stands on the rider's start. */

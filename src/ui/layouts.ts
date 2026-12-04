@@ -18,6 +18,12 @@ export interface LayoutElement {
   stroke?: string;
   stroke_w?: number;
   picture?: string;
+  /** How a picture lies in its box (research/round7/compose/SCHEMA.md l.95): `cover`, `contain`, `stretch`. */
+  fit?: string;
+  /** The piece of the picture that is used, in its own pixels (SCHEMA.md l.94). */
+  crop?: number[];
+  /** 0 to 1: black laid over the picture (SCHEMA.md l.97). */
+  darken?: number;
   dim?: boolean | string;
   bleed?: boolean;
   /** A box that shows only what lies inside it: "y" a list that scrolls down, true both ways. */

@@ -280,6 +280,31 @@ export interface RunEnd {
 // ---------------------------------------------------------------------------------------------------
 // The rider and the build
 
+/**
+ * Contract 4, THE DOOR THAT MOVES THE KNIGHT (OWED O885; the lead's order of Dec 3, 2026, 9:02 PM MT and his
+ * rulings of 10:33, 10:34 and 10:39 PM MT; the rider's and the signs' agents' yes): what a carry is asked
+ * with, through RiderModule.carryFree and carry (modules.ts). The first card that asks is a PROPOSAL of the
+ * plan (game-plan/boss-cards/LA7-gloaming-glade.md l.80, Follow Her Through; l.82, "he comes out of the far
+ * arch 0.25 s later, 1.0 L behind her ... Nothing can hurt the knight for `courtier.arch_arrival_grace_s` =
+ * 0.4 s after he comes out").
+ *  - `to`: the place he comes out, his ground point, in L. It is fixed at the ask (l.84, "his exact exit
+ *    point"): the asker gives a fresh place with each ask and nothing keeps a place between two asks.
+ *  - `at`: the world tick he comes out (the tick of the ask and the card's wait).
+ *  - `safeUntil`: the world tick his safety ends (`at` and the card's grace).
+ *  - `by`: the id of the asker's body, so that a reader can pair the carry with it.
+ *  - `source`: the data's word of the move; the door types none.
+ * Every time is a world tick (Clock.tick: a tick under a hand, a chest, Pause or a prompt is no tick at all),
+ * so an overlay moves none of them. No number of it is the contract's: the wait, the grace and the place are
+ * the asker's, from the data.
+ */
+export interface RiderCarry {
+  to: Vec;
+  at: Tick;
+  safeUntil: Tick;
+  by: number;
+  source: string;
+}
+
 export interface Rider {
   pos: Vec;
   /** Where the rider stood at the last tick: the swept tests and the drawing between two states read it. */
@@ -312,6 +337,24 @@ export interface Rider {
    * (kit/addenda/013-the-rear-hoof-point.md, Dec 3, 2026, closing rule 8 of addendum 012).
    */
   rearHoof?: Vec;
+  /**
+   * Contract 4 (OWED O885; RiderCarry above): the carry that stands, with `from`, the place he was taken
+   * from. Written by the rider alone, in `carry` of its module; it stands from the ask until the tick `at`,
+   * when the rider puts him at `to` and takes the key off. The rider also drops it at a level's init and at a
+   * death. Absent = no carry: it hashes as before (hash.ts, rule 5); while it stands it is hashed whole and a
+   * save holds it, so a resume inside the wait is equal. No event tells it in this cut (the lead's ruling of
+   * Dec 3, 2026, 10:39 PM MT): every reader is served by the key.
+   * Three readings where the card is silent, each the lead's ruling of 10:33 PM MT on a card that is itself
+   * a PROPOSAL (game-plan/boss-cards/LA7-gloaming-glade.md l.80):
+   *  (a) nothing can hurt him while it stands, as for the card's grace after it (l.82 names only "0.4 s after
+   *      he comes out"): the rider holds `safetyUntil` at `safeUntil` or later from the ask;
+   *  (b) while it stands he is at `from` for every other reader (an aim, a pick-up, the camera): `pos` and
+   *      `prev` stay `from`, and no reader sees him at `to` before the key is gone;
+   *  (c) the camera follows by its own rule: no word of the camera is new.
+   * A reader that draws him draws nothing of him while the key stands (l.82: he rides into the near arch and
+   * comes out of the far one).
+   */
+  carry?: RiderCarry & { from: Vec };
   /** The tick of the next food drop and the like are the field's; this bag is the rider module's own. */
   own: JsonObject;
 }
@@ -719,6 +762,10 @@ export type HazardShape = AnyShape | HoledShape;
 /**
  * Contract 3 (H7): the footprint families of a danger mark, the words `HazardMark.kind` had before R71 but
  * for 'none'. A hazard that can hurt names one of these, or 'none'.
+ * 'stampede' is the lane of a cross-screen event (game-plan/BALANCE-feel.md l.105, "authored cross-screen
+ * events (Stampede, Crow Sweep)"; l.127, the attack-entry chevrons): the Crow Sweep's band carries it
+ * (src/sim/enemies/crow.ts, lockSweep) and the Skylord's swoop (src/sim/boss/skylord.ts, laneMark), and the
+ * screens' reader lays the HUD-safe attack-entry chevron by it (the lead's word of Dec 3, 2026, 9:56 PM MT).
  */
 export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
@@ -1010,6 +1057,9 @@ export interface Prop {
  * 'wall', 'pillar' and 'gate'. An enemy's shot ends at the first 'wall' (ENEMIES-behaviours.md l.246); a
  * 'gate' is solid to the knight and to ordinary enemies and is passed only by whom `Solid.passableBy` names.
  * Contract 3 (S1): 'barrier' is a solid another module laid for a time (field.raise).
+ * THE WALLS' SEAM (the lead's order of Dec 3, 2026, 10:42 PM MT): what each class stops is the ONE table
+ * SOLID_STOPS of solids.ts, read by its words (stopsGround, stopsFlier, stopsShot, fliersSolids); no reader
+ * types a class to know it.
  */
 export type SolidClass = 'small' | 'medium' | 'long' | 'wall' | 'pillar' | 'gate' | 'barrier';
 
@@ -1038,6 +1088,25 @@ export type SolidShape =
  * `id` is a whole number that is the solid's own for the whole level: the same solid has the same id every
  * time it comes into the window, and no two solids of a level share one. It is the field's (a function of
  * the level's seed and the place) and is never taken with takeId.
+ * THE WALLS' SEAM (the lead's order of Dec 3, 2026, 10:42 PM MT, his yes of 10:49 and 10:52 PM MT; README.md,
+ * "The walls' seam"): the words above are a PROP's. A map's wall is a solid too, of class 'wall', laid by
+ * the field on a walled map (ENEMIES-behaviours.md l.25, "Walled Courtyard and Bridge have solid boundary
+ * walls"), and it stops more than a prop does: SOLID_STOPS of solids.ts. What the field owes of a wall:
+ *  - one or more for each edge of state.field.bounds that is not null, in state.field.solids and by
+ *    solidsOf, field.solidsNear, freePlace and freePlaceAlong as any solid; none for an open way (the Bridge
+ *    along its length) and none on an Open Field, whose states hash as before;
+ *  - its shape is a capsule whose flat inner face lies exactly ON the bound's line, never inside it (the
+ *    boss's ring search holds on that alone), with its spine to the edge's ends or past them, so that the
+ *    edge is covered whole (the flat face runs as far as the spine; a round end lies behind the line); the
+ *    faces of the walls of one edge meet with no gap (a spine ends where the next begins). Its depth is the
+ *    field's pick: the plan names none;
+ *  - on the Bridge a parapet is laid by stretches of bridge_escape_gate_spacing_L along x, each with an id
+ *    that is its own by its place;
+ *  - in this cut a wall runs WHOLE through a gate's place. The gates of BALANCE-feel.md l.307 come with the
+ *    Plunderer's escape: that rev cuts the wall at each gate and lays a solid of class 'gate' in its line
+ *    with `passableBy`.
+ * state.field.bounds stays the ONE statement of the inner faces. A reader holds a body by the solid or by
+ * the bounds, never by both.
  */
 export interface Solid {
   id: number;
@@ -1110,6 +1179,9 @@ export interface Field {
   /**
    * Contract 3 (S3): the legal ground, written by the field at init on a walled map; absent on an open
    * field. The camera's clamp, the director's spawn points, the ring's slide and freePlace read it.
+   * THE WALLS' SEAM: the one statement of the walls' inner faces; each wall the field lays as a solid has
+   * its face on the edge here (Solid above). insideBounds of ground.ts is the one reading of "strictly
+   * inside" (BALANCE-feel.md l.398).
    */
   bounds?: Bounds;
   /** Ids of touched chests waiting to open, oldest first. */

@@ -56,14 +56,16 @@ def main():
         raise SystemExit(f"ACT.json holds no still of {P.PART['part']}: run still.mjs --act with --part {P.PART['part']}")
     ref = P.approved(sys.argv[1])
     upright = 'heightPx' in P.SPEC['reference']
-    rows, cuts = [], max(s['cut'] for s in stills)
+    rows, cuts, got = [], max(s['cut'] for s in stills), {}
     for window in P.LABELS:
         own = [s for s in stills if s['window'] == window]
         if not own:
             continue
         tiles = [cut(s, 1) for s in own]
-        k = P.PART['size']['L'] * own[0]['pxPerL'] / (ref.height if upright else ref.width)
-        r = ref.resize((max(1, round(ref.width * k)), max(1, round(ref.height * k))), Image.LANCZOS)
+        # the proof that the pair's stills are not one still again (body-common/differ.py): each differs from the one before
+        for i in range(1, len(tiles)):
+            D.differ.must_differ(tiles[i - 1], tiles[i], f'{D.NAMES[P.SHORT]}, {window}: still {i} and still {i + 1} of the pair')
+        r = P.beside(ref, own[0], DARK, got)
         cell = Image.new('RGB', (r.width + 2 * P.PAD, tiles[0].height), DARK)
         cell.paste(r, (P.PAD, (cell.height - r.height) // 2), r)
         rows.append(D.row_of([cell, *tiles], DARK))
@@ -75,7 +77,12 @@ def main():
     card = first['card'].split(',')[0]
     # the ride is named on the sheet's name (the picture holds no word): what ACT.json says of the page's rider
     ride = {'round': 'the round rider', 'meet': 'the meeting rider', 'cross': 'the crossing rider'}[act['rider']] + (' kept alive' if act['keptAlive'] else '')
-    P.save(D.sheet_of(rows, DARK), f"{D.NAMES[P.SHORT]} plays its {card} in the level, {cuts} cut{'s' if cuts > 1 else ''} as the rules say them, beside EN27 at the game size, 100 percent and wide at 300, seed {act['seed']} from tick {first['since']}, {ride}")
+    P.save(D.sheet_of(rows, DARK), f"{D.NAMES[P.SHORT]} plays its {card} in the level, {cuts} cut{'s' if cuts > 1 else ''} as the rules say them, beside EN27 at the game size, 100 percent and wide at 300, seed {act['seed']} from tick {first['since']}, {ride}", [
+        P.S.act_rows(stills, f"; under them the wide window's cuts again at {P.ZOOM}00 percent, nearest pixel, a row a cut of the pair, painter on"),
+        P.legend_first(got),
+        f"COLUMNS after the first figure, left to right ({ride}): {P.S.act_columns(stills)}. MEASURED before this sheet was written: in every row each still differs from the one before it (body-common/differ.py).",
+        P.S.LEVEL,
+    ])
 
 
 if __name__ == '__main__':
