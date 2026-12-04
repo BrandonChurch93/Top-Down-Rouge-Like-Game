@@ -611,7 +611,7 @@ try {
     const gold = (await three.evaluate(() => window.saveCheck.state())).gold;
     say(typeof before === 'string' && left.length >= 2 && took.status === 'saved' && removed && laid === left.length && deleted.saved === true && names.length === 0
       && next.status === 'saved' && next.local === 'new' && next.run.kind === 'none' && gold === 0,
-      `11, Delete save with ${laid} records of the holder before left under its name (laid by the check after the taking had removed them: ${removed}; wallet ${at.gold} and its ride): after it the storage holds ${names.length} names of an account or a ride (${JSON.stringify(names)}); the launch after it is a first launch (status "${next.status}", local "${next.local}", ride "${next.run.kind}", wallet ${gold})`);
+      `11, Delete save with ${laid} records of the holder before left under its name (laid by the check after the taking had removed them: ${removed}; wallet ${at.gold} and its ride): after it the storage holds ${names.length} names of an account or a ride (${JSON.stringify(names)}); the launch after it says status "${next.status}", local "${next.local}" (a first launch says "new"), ride "${next.run.kind}", wallet ${gold}`);
     await at.profile.close();
   }
 
