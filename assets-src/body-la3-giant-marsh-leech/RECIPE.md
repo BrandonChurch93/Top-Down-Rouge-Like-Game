@@ -2,14 +2,14 @@
 
 Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder through `src/world/bodies/big/dev/prepare.py`; edit those, not this file. Every claim below is MEASURED on the files of this folder and on the plan's lines it cites, unless it says otherwise.
 
-**STATE: PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.** This land is outside the look sample (`kit/08-BUILD-ORDER.md` l.125; `work/SAMPLE-MAP.md` section 1), so no picture model is called for it until Brandon names the account's plan (the manager's BUILD-45 1 (g); the lead, Dec 4, 2026, 6:12 AM MT). The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+**STATE: PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.** Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
 ## What is here
 
 - `passed-in/EN14-2-marsh-leech-cut.png` (490x263, 161,042 bytes, sha256 `e09d2539bd911de83c2990dbf8ee5ae541a77576fa95ce07769e38115a082297`): the regular Marsh Leech (EN14-2, the top middle figure) cut off the approved sheet `references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png` (git blob 667dcbb3fc04e8b348c361cdd72704a166f57b03) by the sheet's own alpha: the one island of paint above alpha 24 that holds the point (822, 278), its box (576, 157, 1066, 420), 57,744 px of paint. No colour is changed.
 - `passed-in/EN14-2-marsh-leech-crop.png` (538x311, 136,841 bytes, sha256 `fa32a05578e731fefa728bbad72e3952fda0ec184b7489abd9ac2bb040b32c13`): the same cut laid on white with a margin of 24 px, the first picture passed in on the take of the look.
 - `make-prompts.py`: what is this giant's own (who it is, what each key shows, the card's line each piece stands on). `original/prompts.json`: every prompt whole, by the file its take will make (17 prompts). `prepared.json`: the plan of the takes, the card's lines quoted, the gait and the opening pose.
-- Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and no picture has been made.
+- Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and the only pictures of the folder are the two cuts, the takes booked below (each the bytes of its sha256) and what lies under `proof/`.
 
 ## The card
 

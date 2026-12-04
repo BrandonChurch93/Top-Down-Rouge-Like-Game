@@ -1,5 +1,5 @@
 {
- "state": "PREPARED UP TO THE TAKE: no picture is generated, no take is made",
+ "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
  "id": "enemy_la2_giant_briar_thrall",
  "name": "Giant Briar Thrall",
  "land": 2,
@@ -481,6 +481,32 @@
    "tool": "generate_image",
    "model": "gpt_image_2_6_flare",
    "background": "transparent"
+  }
+ ],
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 4, 2026, 7:25 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN12-1-briar-thrall-crop.png",
+    "references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1254,
+   "h": 1254,
+   "bytes": 1709318,
+   "sha256": "f9910f8303a4b2c6df92a58425a6266b201b5df4ccc004f6fcfc917f302c0df8",
+   "kept": true,
+   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; no weapon, the eye sockets alone glow, no red. MEASURED: no solid pixel on a canvas edge; its highest twig ends one row under the top."
   }
  ],
  "keys": [

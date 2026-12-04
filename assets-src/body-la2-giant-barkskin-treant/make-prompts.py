@@ -36,6 +36,9 @@ BODY = {
                  "gnarled club of root with thick root fingers, and on its leading arm a tall rectangular slab of oak bark held "
                  "squarely in front of it as a shield, mossy, with orange shelf caps growing on it. It stands square, in the "
                  "pose of image 1."),
+        # the lead, Dec 4, 2026, 7:36 AM MT: the look's edge cut the shield by a hair; on every sheet of keys it stands whole
+        'whole': ("In every pose the tall bark slab shield stands whole inside the picture, every edge and every shelf cap of "
+                  "it, with clear empty space between the shield and the picture's edge and between it and the next pose."),
         'gear': ("In every figure: the shield is the same one tall rectangular slab of oak bark, the same size, on its leading "
                  "arm; it never becomes round, never breaks and there is only one; the other arm is the same heavy root club "
                  "with its thick root fingers; the orange shelf caps stay on its shoulders and on the slab. Its two eyes glow "
@@ -173,4 +176,4 @@ BODY = {
 
 if __name__ == '__main__':
     plan = prepare(BODY, HERE)
-    print(f"{plan['name']}: {len(plan['takes'])} takes prepared, {len(plan['keys'])} keys, none made")
+    print(f"{plan['name']}: {len(plan['takes'])} takes prepared, {len(plan['keys'])} keys, {len(plan.get("made", []))} made")

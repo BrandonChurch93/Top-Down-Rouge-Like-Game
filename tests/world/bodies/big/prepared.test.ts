@@ -1,5 +1,6 @@
-// The giants of lands 2 to 8, PREPARED UP TO THE TAKE (the manager's BUILD-45 1 (g); the lead, Dec 4, 2026, 6:12 AM MT):
-// each folder `assets-src/body-la<N>-giant-<name>/` that holds a `prepared.json` is a body no picture is made of yet.
+// The giants PREPARED UP TO THE TAKE or in their takes (the manager's BUILD-45 1 (g); the lead, Dec 4, 2026, 6:12 AM MT;
+// takes allowed again by the manager's BUILD-52, the lead's mail of Dec 4, 2026, 7:23 AM MT):
+// each folder `assets-src/body-la<N>-giant-<name>/` that holds a `prepared.json` is a body no key is cut of yet: prepared up to the take, or in its takes.
 // What is held here is that the preparation is true to the plan and whole, so that the takes can run in the hour
 // Brandon's answer allows them:
 //   every line of the plan a recipe cites holds the words it quotes;
@@ -8,7 +9,9 @@
 //   each take names its model, one of the four a take may name;
 //   the gait is the card's, and the rest's pace is never faster than it nor than Walk;
 //   the opening pose the plan still owes is named from the body's own card;
-//   and NO PICTURE HAS BEEN MADE: the folder holds no file of the picture tool and no key.
+//   and the only made pictures are the takes the folder's takes.json books: each the tool's file by its sha256, its
+//   model named and found in the file's own block, its piece planned, a row of ASSETS.md if kept, 12 a piece at most;
+//   no key is cut and no part.json stands.
 // The files are written by `src/world/bodies/big/dev/prepare.py` from each folder's `make-prompts.py`; this test reads
 // what is committed and runs no script and no picture model.
 import { createHash } from 'node:crypto';
@@ -28,7 +31,13 @@ interface Take {
   file: string; piece: string; figures: number; keys: string[]; aspect_ratio: string; passedIn: string[]; what: string;
   card?: Quote[]; gait?: string; pick?: string; tool: string; model: string; background: string;
 }
+/** A take made: the tool's file under original/, as the folder's takes.json books it and prepare.py measures it. */
+interface Made {
+  file: string; piece: string; take: number; at: string; tool: string; model: string; asked: { aspect_ratio: string; background: string };
+  passedIn: string[]; prompt: string; w: number; h: number; bytes: number; sha256: string; kept: boolean; why: string;
+}
 interface Plan {
+  made?: Made[];
   state: string; id: string; name: string; land: number; landName: string; giantOf: string;
   card: { file: string; from: number; to: number; head: Quote };
   parent: { key: string; name: string; where: string; sheet: string; blob: string; seed: [number, number]; box: [number, number, number, number]; paintPx: number; margin: number; cut: Cut; crop: Cut };
@@ -95,8 +104,12 @@ describe('the giants prepared up to the take', () => {
       expect(row!.unit, plan.id).toBe(`land-${plan.land}`);
       expect(row!.state, `${plan.id}: a prepared body is still a stand-in`).toBe('stand-in');
       expect(plan.id, plan.id).toMatch(new RegExp(`^enemy_la${plan.land}_giant_`));
-      expect(plan.land, `${plan.id}: lands 2 to 8`).toBeGreaterThan(1);
-      expect(plan.state).toMatch(/^PREPARED UP TO THE TAKE/);
+      expect(plan.land, `${plan.id}: lands 1 to 8`).toBeGreaterThanOrEqual(1);
+      expect(plan.land, `${plan.id}: lands 1 to 8`).toBeLessThanOrEqual(8);
+      // the state says what is made: nothing, or the count of the takes booked and their pieces
+      const made = plan.made ?? [];
+      if (made.length === 0) expect(plan.state).toBe('PREPARED UP TO THE TAKE: no picture is generated, no take is made');
+      else expect(plan.state).toBe(`IN TAKES: ${made.length} made, of ${[...new Set(made.map((m) => m.piece))].sort().join(', ')}; no key is cut and no part.json stands`);
       expect(plan.sentence).toBe(SENTENCE);
     }
   }, READ_MS);
@@ -114,7 +127,7 @@ describe('the giants prepared up to the take', () => {
     }
   }, READ_MS);
 
-  it('carry the cuts passed in as the plan of the takes names them, and no made picture', () => {
+  it('carry the cuts passed in as the plan of the takes names them, and no made picture but the takes booked', () => {
     for (const { folder, plan } of plans) {
       const p = plan.parent;
       for (const cut of [p.cut, p.crop]) {
@@ -132,10 +145,13 @@ describe('the giants prepared up to the take', () => {
       expect(p.seed[1]).toBeLessThan(p.box[3]);
       expect(p.sheet).toMatch(/^references\/approved\/Dusk Knight - Approved - /);
       expect(p.blob).toMatch(/^[0-9a-f]{40}$/);
-      // NO PICTURE HAS BEEN MADE: the only pictures of the folder are the two cuts; no key, no part
-      const pictures = walk(join(SRC, folder)).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).map((f) => f.slice(join(SRC, folder).length + 1).replace(/\\/g, '/')).sort();
-      expect(pictures, folder).toEqual([p.crop.file, p.cut.file].sort());
-      expect(readdirSync(join(SRC, folder, 'original')), folder).toEqual(['prompts.json']);
+      // THE ONLY PICTURES of the folder are the two cuts and the takes its book names, each the tool's file by its
+      // sha256 (proof sheets, made by script of these, lie under proof/); no key, no part
+      const made = plan.made ?? [];
+      const pictures = walk(join(SRC, folder)).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).map((f) => f.slice(join(SRC, folder).length + 1).replace(/\\/g, '/')).filter((f) => !f.startsWith('proof/')).sort();
+      expect(pictures, folder).toEqual([p.crop.file, p.cut.file, ...made.map((m) => `original/${m.file}.png`)].sort());
+      expect(readdirSync(join(SRC, folder, 'original')).sort(), folder).toEqual(['prompts.json', ...made.map((m) => `${m.file}.png`)].sort());
+      expect(existsSync(join(SRC, folder, 'takes.json')), `${folder}/takes.json`).toBe(made.length > 0);
       for (const none of ['keys', 'edge', 'flash', 'part.json', 'keys.json']) expect(existsSync(join(SRC, folder, none)), `${folder}/${none}`).toBe(false);
     }
   }, READ_MS);
@@ -210,7 +226,7 @@ describe('the giants prepared up to the take', () => {
       expect(o.owed).toEqual({ file: 'game-plan/ENEMIES-bosses.md', line: 616, quote: 'to be drawn' });
       expect(o.idea.file).toBe('game-plan/ENEMIES-bosses.md');
       expect(o.from.file).toBe(plan.card.file);
-      expect(o.from.quote).toMatch(/^Opening, /);
+      expect(o.from.quote).toMatch(/^Opening\b/);
       const opening = plan.takes.filter((t) => t.piece === 'opening');
       expect(opening.length, folder).toBe(1);
       expect(opening[0].keys).toEqual(o.keys);
@@ -223,11 +239,59 @@ describe('the giants prepared up to the take', () => {
     }
   }, READ_MS);
 
-  it('have a recipe that says what is prepared and that nothing is made', () => {
+  it('book every take made: the tool\'s file by its sha256, its model named, its piece planned, within the tripwire', () => {
+    for (const { folder, plan } of plans) {
+      const made = plan.made ?? [];
+      const book = existsSync(join(SRC, folder, 'takes.json')) ? JSON.parse(readFileSync(join(SRC, folder, 'takes.json'), 'utf8')) as { file: string; model: string }[] : [];
+      expect(made.map((m) => [m.file, m.model]), folder).toEqual(book.map((m) => [m.file, m.model]));
+      const assets = readFileSync(join(ROOT, 'ASSETS.md'), 'utf8').split('\n');
+      for (const m of made) {
+        const data = readFileSync(join(SRC, folder, 'original', `${m.file}.png`));
+        expect(createHash('sha256').update(data).digest('hex'), `${folder} ${m.file}`).toBe(m.sha256);
+        expect(data.length, `${folder} ${m.file}`).toBe(m.bytes);
+        expect(pngSize(data), `${folder} ${m.file}`).toEqual([m.w, m.h]);
+        expect(MODELS, `${folder} ${m.file}: the model named in the call`).toContain(m.model);
+        expect(m.model).not.toBe('seedream_5');
+        expect(m.tool).toBe('generate_image');
+        expect(m.asked.background).toBe('transparent');
+        // the take of a planned piece: its first take's plan gives what was asked and what was passed in
+        const t = plan.takes.find((x) => x.file === m.prompt);
+        expect(t, `${folder} ${m.file}: a planned take`).toBeDefined();
+        expect(t!.piece).toBe(m.piece);
+        expect(m.file).toBe(`t${m.take}_${t!.file.replace(/^t1_/, '')}`);
+        expect(m.asked.aspect_ratio).toBe(t!.aspect_ratio);
+        expect(m.why.length, `${folder} ${m.file}: why kept or not`).toBeGreaterThan(20);
+        // the model the tool's file itself names (its own block) is the model booked
+        expect(data.includes(Buffer.from(m.model.replace(/_/g, '-').replace(/-(\d)-(\d)-/, '-$1.$2-'))), `${folder} ${m.file}: the file's own block names ${m.model}`).toBe(true);
+        // every kept picture is a row of ASSETS.md that says it was generated and by which model
+        if (m.kept) {
+          const row = assets.find((l) => l.startsWith(`| \`assets-src/${folder}/original/${m.file}.png\``));
+          expect(row, `${folder} ${m.file}: a row of ASSETS.md`).toBeDefined();
+          expect(row).toContain(m.sha256);
+          expect(row).toContain(`GENERATED by \`generate_image\` with \`model: "${m.model}"\``);
+          expect(row).toContain(SENTENCE);
+        }
+      }
+      for (const piece of new Set(made.map((m) => m.piece))) {
+        const n = made.filter((m) => m.piece === piece).map((m) => m.take).sort((a, b) => a - b);
+        expect(n, `${folder} ${piece}`).toEqual(n.map((_, i) => i + 1));
+        expect(n.length, `${folder} ${piece}: the tripwire`).toBeLessThanOrEqual(12);
+      }
+    }
+  }, READ_MS);
+
+  it('have a recipe that says what is prepared and what is made', () => {
     for (const { folder, plan } of plans) {
       const recipe = readFileSync(join(SRC, folder, 'RECIPE.md'), 'utf8');
       const prompts = JSON.parse(readFileSync(join(SRC, folder, 'original/prompts.json'), 'utf8')) as Record<string, string>;
-      expect(recipe).toContain('PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.');
+      const made = plan.made ?? [];
+      if (made.length === 0) expect(recipe).toContain('PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.');
+      else {
+        expect(recipe).toContain(`**STATE: IN TAKES. ${made.length} of the ${plan.takes.length} planned takes made`);
+        expect(recipe).toContain('none approved: what Brandon has not seen is not approved');
+        for (const m of made) expect(recipe, `${folder} ${m.file}`).toContain(`| \`original/${m.file}.png\` | ${m.piece}, take ${m.take} | ${m.at} | \`${m.model}\` | ${m.asked.aspect_ratio}, ${m.w}x${m.h} | ${m.bytes.toLocaleString('en-US')} | \`${m.sha256}\` |`);
+      }
+      expect(recipe.includes('## The takes made'), folder).toBe(made.length > 0);
       expect(recipe).toContain(SENTENCE);
       expect(recipe).toContain(plan.parent.cut.sha256);
       expect(recipe).toContain(plan.parent.crop.sha256);

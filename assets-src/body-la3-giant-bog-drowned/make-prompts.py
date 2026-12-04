@@ -196,4 +196,4 @@ BODY = {
 
 if __name__ == '__main__':
     plan = prepare(BODY, HERE)
-    print(f"{plan['name']}: {len(plan['takes'])} takes prepared, {len(plan['keys'])} keys, none made")
+    print(f"{plan['name']}: {len(plan['takes'])} takes prepared, {len(plan['keys'])} keys, {len(plan.get("made", []))} made")

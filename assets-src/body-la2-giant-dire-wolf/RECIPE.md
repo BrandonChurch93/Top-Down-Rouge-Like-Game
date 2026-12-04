@@ -1,15 +1,23 @@
-# Recipe: the Giant Dire Wolf (`enemy_la2_giant_dire_wolf`, the giant of EN12-2, Blackwood Weald), prepared up to the take
+# Recipe: the Giant Dire Wolf (`enemy_la2_giant_dire_wolf`, the giant of EN12-2, Blackwood Weald), in takes
 
 Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder through `src/world/bodies/big/dev/prepare.py`; edit those, not this file. Every claim below is MEASURED on the files of this folder and on the plan's lines it cites, unless it says otherwise.
 
-**STATE: PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.** This land is outside the look sample (`kit/08-BUILD-ORDER.md` l.125; `work/SAMPLE-MAP.md` section 1), so no picture model is called for it until Brandon names the account's plan (the manager's BUILD-45 1 (g); the lead, Dec 4, 2026, 6:12 AM MT). The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+**STATE: IN TAKES. 1 of the 17 planned takes made (look); 1 kept as working pictures, none approved: what Brandon has not seen is not approved. No key is cut and no `part.json` stands, so the game draws the scene's stand-in for this body.** Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops. The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
 
 ## What is here
 
 - `passed-in/EN12-2-dire-wolf-cut.png` (513x303, 242,208 bytes, sha256 `2aae046f6a476fc3730a33eea0fe3e22d53f92c7e6e9bb370feae4302c8a7d11`): the regular Dire Wolf (EN12-2, the top middle figure) cut off the approved sheet `references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png` (git blob 8a322b0fde5655a6f93283589fc8b47ffbbf6eb4) by the sheet's own alpha: the one island of paint above alpha 24 that holds the point (800, 250), its box (544, 121, 1057, 424), 85,165 px of paint. No colour is changed.
 - `passed-in/EN12-2-dire-wolf-crop.png` (561x351, 204,522 bytes, sha256 `d0eaece96a254962a4a35b26d59d92ffc7397ce5d7aeecab9c80d95bcf04fdb4`): the same cut laid on white with a margin of 24 px, the first picture passed in on the take of the look.
 - `make-prompts.py`: what is this giant's own (who it is, what each key shows, the card's line each piece stands on). `original/prompts.json`: every prompt whole, by the file its take will make (17 prompts). `prepared.json`: the plan of the takes, the card's lines quoted, the gait and the opening pose.
-- Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and no picture has been made.
+- Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and the only pictures of the folder are the two cuts, the takes booked below (each the bytes of its sha256) and what lies under `proof/`.
+
+## The takes made
+
+From `takes.json` of this folder (the painter's book) and the files it names, MEASURED by `prepare.py`. Every call: tool `generate_image`, background transparent, the prompt and the pictures passed in as below.
+
+| File | Piece, take | When | Model | Asked, got | Bytes | sha256 | Passed in | Kept | Why |
+|---|---|---|---|---|---|---|---|---|---|
+| `original/t1_look.png` | look, take 1 | Dec 4, 2026, 7:25 AM MT | `gpt_image_2_6_flare` | 1:1, 1536x1024 | 2,170,636 | `ee2bba72f23f07673bd2628661618f3ba139decc7a1258478f1ced28f38d5d1e` | `passed-in/EN12-2-dire-wolf-crop.png`; `references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png`; `assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png`; the prompt `t1_look` of `original/prompts.json`, whole below | KEPT, a working picture | KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with finer fur; it differs least from its regular of the three, the build no heavier. MEASURED: the tool gave 1536x1024 where 1:1 was asked; no solid pixel on a canvas edge. |
 
 ## The card
 
@@ -80,9 +88,8 @@ Counts the card gives by a number, and the keys that answer them: cutin-tell 4 (
 
 ## NOT DONE
 
-- Every take; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.
+- The 16 sheets not yet taken; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.
 - The layers the card names as painted apart (above).
-- UNKNOWN until the look exists: its size on its sheet, so the scale of the keys.
 
 ## The prompts, whole
 

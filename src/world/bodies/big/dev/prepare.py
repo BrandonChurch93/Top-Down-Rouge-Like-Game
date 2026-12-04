@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""A giant of lands 2 to 8, PREPARED UP TO THE TAKE (the manager's BUILD-45 1 (g); the lead's order of Dec 4, 2026,
-6:12 AM MT): its input cuts, its prompts, the plan of its takes and its recipe, written by script from the giant's own
-card, so that the takes can run in the hour Brandon's answer allows them.
+"""A giant prepared up to the take, and the book of the takes made of it (the manager's BUILD-45 1 (g); the lead's
+order of Dec 4, 2026, 6:12 AM MT; the takes allowed again by the partner's ruling of Dec 4, 2026, 7:16 AM MT, the
+manager's BUILD-52, the lead's mail of 7:23 AM MT): its input cuts, its prompts, the plan of its takes and its recipe,
+written by script from the giant's own card.
 
 NO PICTURE MODEL IS CALLED BY THIS FILE OR BY ANYTHING THAT USES IT. It cuts an approved picture that is in hand
-(by its own alpha, no colour changed) and it writes text. A take is made later, by hand of the painter, with the
-model named in the call, and only when the plan's answer is in.
+(by its own alpha, no colour changed) and it writes text. A take is made by hand of the painter, with the model
+named in the call; the tool's file is laid untouched under original/ and the take is written into the folder's
+takes.json (the painter's own book: the file, the piece, which take of the piece, when, the model, what was asked,
+whether it is kept and why). This file reads that book, checks each file it names and says them in the recipe.
 
 Used by `assets-src/body-la<N>-giant-<name>/make-prompts.py`, which holds what is the giant's own (who it is, what
 each key shows, where its card says so) and calls `prepare(BODY)`. That writes into the giant's folder:
@@ -16,6 +19,10 @@ each key shows, where its card says so) and calls `prepare(BODY)`. That writes i
   prepared.json                     the plan: the card's lines quoted, the gait, the opening pose, each take's
                                     call (model, shape, pictures passed in) and the keys it is asked for
   RECIPE.md                         the recipe, written from the same data
+
+and reads, where it stands:
+
+  takes.json                        the takes made (the painter's book); each names a file of original/
 
 The approved sheet is read as a git blob (`git cat-file blob`), so `references/` is never checked out; the blob's
 name is checked against the path in HEAD before a pixel is read.
@@ -142,7 +149,9 @@ def sheet_prompt(body, piece):
         for key in block['keys']:
             n += 1
             lines.append(f"{n}. {key['shows']}")
-    parts = [who_words(body), sheet_words(n, body) + (' ' + piece['sheetNote'] if piece.get('sheetNote') else ''),
+    # `words.whole`: what of this body must stand whole inside every sheet (the lead, on a look whose edge cut a hair of it)
+    parts = [who_words(body), sheet_words(n, body) + (' ' + body['words']['whole'] if body['words'].get('whole') else '')
+             + (' ' + piece['sheetNote'] if piece.get('sheetNote') else ''),
              'The poses, left to right:\n' + '\n'.join(lines), body['words']['gear']]
     return '\n\n'.join(parts), n
 
@@ -189,8 +198,11 @@ def prepare(body, folder):
         if len(have) != asked:
             raise SystemExit(f"{clip}: the card says {quote!r}, {len(have)} keys are asked")
         counts.append({'clip': clip, 'keys': have, 'from': quoted(card['file'], line, quote)})
+    made = takes_made(folder, takes)
+    pieces_made = sorted({m['piece'] for m in made})
     plan = {
-        'state': 'PREPARED UP TO THE TAKE: no picture is generated, no take is made',
+        'state': 'PREPARED UP TO THE TAKE: no picture is generated, no take is made' if not made else
+                 f"IN TAKES: {len(made)} made, of {', '.join(pieces_made)}; no key is cut and no part.json stands",
         'id': body['id'], 'name': body['name'], 'land': body['land'], 'landName': body['landName'], 'giantOf': body['giantOf'],
         'card': {'file': card['file'], 'from': card['from'], 'to': card['to'],
                  'head': quoted(card['file'], card['from'], '### ' + body['name'])},
@@ -207,6 +219,7 @@ def prepare(body, folder):
         'size': quoted('game-plan/BALANCE-feel.md', 240, '| Giant | 2.5x |'),
         'counts': counts,
         'takes': takes,
+        'made': made,
         'keys': sorted(seen),
         'tripwire': 'a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)',
         'sentence': SENTENCE,
@@ -216,6 +229,41 @@ def prepare(body, folder):
     write(os.path.join(folder, 'prepared.json'), json.dumps(plan, indent=1, ensure_ascii=False) + '\n')
     write(os.path.join(folder, 'RECIPE.md'), recipe(body, plan, prompts, name))
     return plan
+
+
+def takes_made(folder, takes):
+    """The takes made, as the folder's takes.json books them, each checked against the tool's file under original/."""
+    book = os.path.join(folder, 'takes.json')
+    if not os.path.exists(book):
+        return []
+    planned = {t['file']: t for t in takes}
+    made = []
+    for m in json.load(open(book, encoding='utf8')):
+        for word in ('file', 'piece', 'take', 'at', 'model', 'kept', 'why'):
+            if word not in m:
+                raise SystemExit(f"takes.json: a take without `{word}`")
+        if m['model'] not in MODELS:
+            raise SystemExit(f"takes.json: {m['file']}: the model of a take is one of " + ', '.join(MODELS))
+        t = planned.get(re.sub(r'^t\d+_', 't1_', m['file']))
+        if t is None or t['piece'] != m['piece']:
+            raise SystemExit(f"takes.json: {m['file']} is the take of no planned piece")
+        if m['file'] != f"t{m['take']}_{m['file'].split('_', 1)[1]}":
+            raise SystemExit(f"takes.json: {m['file']} is not take {m['take']}")
+        path = os.path.join(folder, 'original', m['file'] + '.png')
+        data = open(path, 'rb').read()
+        im = Image.open(io.BytesIO(data))
+        made.append({'file': m['file'], 'piece': m['piece'], 'take': m['take'], 'at': m['at'], 'tool': 'generate_image',
+                     'model': m['model'], 'asked': {'aspect_ratio': t['aspect_ratio'], 'background': 'transparent'},
+                     'passedIn': m.get('passedIn', t['passedIn']), 'prompt': m.get('prompt', re.sub(r'^t\d+_', 't1_', m['file'])),
+                     'w': im.width, 'h': im.height, 'bytes': len(data), 'sha256': sha256(data),
+                     'kept': bool(m['kept']), 'why': m['why']})
+    for piece in {m['piece'] for m in made}:
+        n = [m['take'] for m in made if m['piece'] == piece]
+        if sorted(n) != list(range(1, len(n) + 1)):
+            raise SystemExit(f'takes.json: the takes of {piece} are not 1 to {len(n)}')
+        if len(n) > 12:
+            raise SystemExit(f'takes.json: {piece} is past the tripwire of 12 takes')
+    return made
 
 
 WORDS = {'One': 1, 'Two': 2, 'Three': 3, 'Four': 4, 'Five': 5, 'Six': 6}
@@ -250,14 +298,28 @@ def recipe(body, plan, prompts, folder):
             by_clip.setdefault(re.sub(r'-\d+$', '', k), []).append(k)
     out = []
     a = out.append
-    a(f"# Recipe: the {body['name']} (`{body['id']}`, the giant of {p['key']}, {body['landName']}), prepared up to the take\n")
+    a(f"# Recipe: the {body['name']} (`{body['id']}`, the giant of {p['key']}, {body['landName']}), {'prepared up to the take' if not plan['made'] else 'in takes'}\n")
     a(f"Kept by giants_painter (Q3B). Written by `make-prompts.py` of this folder through `src/world/bodies/big/dev/prepare.py`; edit those, not this file. Every claim below is MEASURED on the files of this folder and on the plan's lines it cites, unless it says otherwise.\n")
-    a(f"**STATE: PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.** This land is outside the look sample (`kit/08-BUILD-ORDER.md` l.125; `work/SAMPLE-MAP.md` section 1), so no picture model is called for it until Brandon names the account's plan (the manager's BUILD-45 1 (g); the lead, Dec 4, 2026, 6:12 AM MT). The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. {SENTENCE}\n")
+    made = plan['made']
+    allowed = "Its takes are allowed since the partner's ruling of Dec 4, 2026, 7:16 AM MT (the manager's BUILD-52; the lead's mail of 7:23 AM MT), by the kit's own gates: each take names its model, the tool's file is kept untouched under `original/` with its sha256, each kept picture is a row of `ASSETS.md`, and a piece with no kept picture after 12 takes stops."
+    if not made:
+        a(f"**STATE: PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.** {allowed} The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. {SENTENCE}\n")
+    else:
+        a(f"**STATE: IN TAKES. {len(made)} of the {len(takes)} planned takes made ({', '.join(sorted({m['piece'] for m in made}))}); {sum(1 for m in made if m['kept'])} kept as working pictures, none approved: what Brandon has not seen is not approved. No key is cut and no `part.json` stands, so the game draws the scene's stand-in for this body.** {allowed} The two pictures of `passed-in/` are cuts of an approved picture by script, not made ones. {SENTENCE}\n")
     a("## What is here\n")
     a(f"- `passed-in/{os.path.basename(p['cut']['file'])}` ({p['cut']['w']}x{p['cut']['h']}, {p['cut']['bytes']:,} bytes, sha256 `{p['cut']['sha256']}`): the regular {p['name']} ({p['key']}, the {p['where']} figure) cut off the approved sheet `{p['sheet']}` (git blob {p['blob']}) by the sheet's own alpha: the one island of paint above alpha {ALPHA_MIN} that holds the point {tuple(p['seed'])}, its box {tuple(p['box'])}, {p['paintPx']:,} px of paint. No colour is changed.")
     a(f"- `passed-in/{os.path.basename(p['crop']['file'])}` ({p['crop']['w']}x{p['crop']['h']}, {p['crop']['bytes']:,} bytes, sha256 `{p['crop']['sha256']}`): the same cut laid on white with a margin of {MARGIN} px, the first picture passed in on the take of the look.")
     a(f"- `make-prompts.py`: what is this giant's own (who it is, what each key shows, the card's line each piece stands on). `original/prompts.json`: every prompt whole, by the file its take will make ({len(prompts)} prompts). `prepared.json`: the plan of the takes, the card's lines quoted, the gait and the opening pose.")
-    a(f"- Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and no picture has been made.\n")
+    a(f"- Checked by `tests/world/bodies/big/prepared.test.ts`: every quote stands on the line it is cited from, the cuts are the bytes named here, each sheet's prompt asks for exactly the figures its keys need, each take names its model, and the only pictures of the folder are the two cuts, the takes booked below (each the bytes of its sha256) and what lies under `proof/`.\n")
+    if made:
+        a("## The takes made\n")
+        a("From `takes.json` of this folder (the painter's book) and the files it names, MEASURED by `prepare.py`. Every call: tool `generate_image`, background transparent, the prompt and the pictures passed in as below.\n")
+        a("| File | Piece, take | When | Model | Asked, got | Bytes | sha256 | Passed in | Kept | Why |")
+        a("|---|---|---|---|---|---|---|---|---|---|")
+        for m in made:
+            a(f"| `original/{m['file']}.png` | {m['piece']}, take {m['take']} | {m['at']} | `{m['model']}` | {m['asked']['aspect_ratio']}, {m['w']}x{m['h']} | {m['bytes']:,} | `{m['sha256']}` | " + '; '.join(f'`{x}`' for x in m['passedIn']) + f"; the prompt `{m['prompt']}` of `original/prompts.json`, whole below | {'KEPT, a working picture' if m['kept'] else 'NOT KEPT'} | {m['why']} |")
+        a("")
+
     a("## The card\n")
     a(f"`{plan['card']['file']}` l.{plan['card']['from']} to l.{plan['card']['to']}. The giant of the land's {body['giantOf']}. Parent {p['key']}, approved; the card: \"parent art is not a drawn giant\", so the giant's own painting is the first take (the look), and every sheet after it is passed the kept look as its reference pose.\n")
     a("## The gait\n")
@@ -297,9 +359,11 @@ def recipe(body, plan, prompts, folder):
             a(f"- PICK (`{t['file']}`; " + '; '.join(cite(c) for c in t['card']) + f"): {t['pick']}")
     a("")
     a("## NOT DONE\n")
-    a("- Every take; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.")
+    a(("- Every take" if not made else f"- The {len(takes) - len({m['piece'] for m in made})} sheets not yet taken") + "; the keys; `part.json`; the look's approval by Brandon. Nothing of this body is in a pack.")
     a("- The layers the card names as painted apart (above).")
-    a("- UNKNOWN until the look exists: its size on its sheet, so the scale of the keys.\n")
+    if not any(m['piece'] == 'look' for m in made):
+        a("- UNKNOWN until the look exists: its size on its sheet, so the scale of the keys.")
+    a("")
     a("## The prompts, whole\n")
     for t in takes:
         a(f"### `{t['file']}.png`\n")
