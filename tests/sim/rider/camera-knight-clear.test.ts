@@ -315,7 +315,7 @@ describe('the lock\'s zoom (BUILD-41A (i), (ii)): the table of the windows', () 
     expect(() => ringFit(NAMELESS, on(WALLED_COURTYARD, FLAT).state.view.base, RING_R)).toThrow();
   });
 
-  it('STAND-IN: a data set that holds no such setting asks no room, and the zoom is the one built before it: min(need, cap)', () => {
+  it('a data whose setting leaves no room asks none, and the zoom is the one built before the addendum: min(need, cap)', () => {
     for (const w of [...WINDOWS, FLAT]) {
       const fit = fitOf(w, BARE);
       expect(fit.room).toBe(0);
@@ -395,7 +395,7 @@ describe('(1) and (2) in a fight: a ring locked at the top wall', () => {
   }
 
   for (const w of WINDOWS.filter((x) => fitsIn(x))) {
-    it(`STAND-IN: ${OPEN_FIELD}, ${w.name}, a ring on open ground, a data set with no such setting: the lock as it was built, his least depth the band and his body and the zoom's slack`, () => {
+    it(`${OPEN_FIELD}, ${w.name}, a ring on open ground, a data that asks no room: the lock as it was built, his least depth the band and his body and the zoom's slack`, () => {
       expect(fought(OPEN_FIELD, Infinity, w, 0, 0, BARE).least).toBeCloseTo(BAND + BODY + slackOf(w, BARE), 9);
     });
   }

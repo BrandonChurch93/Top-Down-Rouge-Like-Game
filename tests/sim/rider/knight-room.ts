@@ -1,6 +1,6 @@
 // The knight's room above a ring that fits (kit/addenda/018-the-knights-room-above-a-ring.md; the manager's
 // ruling BUILD-41A, in the lead's mail of Dec 4, 2026, 12:44 AM MT), for the tests of the camera: the setting
-// by its name, the data with it and without it, and how far the lock lifts the window over the ring.
+// by its name, the data with the room and with none, and how far the lock lifts the window over the ring.
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { buildData } from '../../../src/sim/contract/index';
@@ -20,10 +20,15 @@ export const MADE = buildData();
 export const UP = settingNumber(UP_NAME);
 /** The data with the setting: the made data. */
 export const ROOMY: SimData = MADE;
-/** The data without the setting, as the made data stood before addendum 018: the rules' stand-in reads it as no room. */
+/**
+ * A data that asks no room, as the lock was built before addendum 018: its number of the name is the
+ * knight's body alone (his picture reaches no higher than his body), so the room, the setting less the
+ * ring's band less his body, is none. Every other number is the made data's. The rules read the setting
+ * plainly since B ROOM 3, so a data that merely lacks the name no longer stands for "no room" (NAMELESS below).
+ */
 export const BARE: SimData = {
   ...MADE,
-  tables: { ...MADE.tables, settings: Object.fromEntries(Object.entries(MADE.tables.settings).filter(([name]) => name !== UP_NAME)) as SimData['tables']['settings'] },
+  number: (name) => MADE.number((name as string) === UP_NAME ? 'rider_body_radius_L' : name),
 };
 /** The made data less the setting's row in the settings' table; its number of the name is the made one. */
 export const ROWLESS: SimData = {
