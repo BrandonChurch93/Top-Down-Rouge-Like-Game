@@ -63,6 +63,8 @@ const faceOf = (f: F, side: number): Vec => {
 /** The barriers that stand for a mirror on this tick. */
 const standingFor = (f: F, m: Mirror) =>
   solidsOf(f.state).filter((s) => s.class === 'barrier' && 'until' in s && (s as { until: number }).until > f.state.clock.tick && s.shape.kind === 'capsule' && s.shape.x === m.x && s.shape.y === m.y);
+/** The barriers that stand, in the field's order. */
+const barriers = (f: F) => f.state.field.barriers ?? [];
 /** The signature's own tells, as it said them. */
 const charges = (f: F) => events(f, 'attackBeat').filter((e) => e.type === 'attackBeat' && e.attack === SUN_MIRROR_FLANK);
 /** The moment the data keys to the Archer whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
@@ -192,30 +194,62 @@ describe('Sun-Mirror Flank, Sees (l.70): the two mirrors', () => {
     }
   });
 
-  it('the mirrors stand through the whole loop: on every tick each has a solid at its place; none is raised to stand longer than the land\'s rest after the role last asked (the stand-in for the fight\'s end, WAITS)', () => {
+  it('the mirrors stand through the whole loop, raised once: on every tick each has the one solid it was given at the fight\'s start, at its place, and no other is raised', () => {
     const a = archer();
     const f = a.f;
-    const span = f.ctx.ticks(f.kit.restS);
+    const first = mine(f).mirrors.map((m) => m.solid);
+    expect(new Set(first).size).toBe(2);
+    expect(first.every((id) => id >= 0)).toBe(true);
     let ticksRun = 0;
-    let longest = 0;
     phaseLog(f, () => {
-      for (const m of mine(f).mirrors) {
-        expect(standingFor(f, m).length, `tick ${f.state.clock.tick}`).toBeGreaterThanOrEqual(1);
-        // One of them stands the next tick through too: no tick is without a mirror, whichever of the
-        // field's cleaning and the role's move comes first in a tick.
-        expect(standingFor(f, m).some((s) => (s as unknown as { until: number }).until > f.state.clock.tick + 1), `tick ${f.state.clock.tick}`).toBe(true);
-        for (const s of standingFor(f, m)) longest = Math.max(longest, (s as unknown as { until: number }).until - f.state.clock.tick);
-      }
+      mine(f).mirrors.forEach((m, k) => {
+        expect(standingFor(f, m).map((s) => (s as unknown as { id: number }).id), `tick ${f.state.clock.tick}`).toEqual([first[k]]);
+      });
+      // Nothing but the two mirrors stands of his making.
+      expect(barriers(f).map((b) => b.id), `tick ${f.state.clock.tick}`).toEqual(first);
       ticksRun += 1;
       rideTo(f, parked(f, f.body.pos));
       return own(f).loop > 0;
     });
-    expect(ticksRun).toBeGreaterThan(span);
-    // The longest a mirror was ever raised to stand yet: the land's rest, from the tick it was raised.
-    expect(longest).toBe(span);
-    // The mirrors were raised again as their spans ran out, at the same places.
-    expect(new Set(mine(f).mirrors.map((m) => m.solid)).size).toBe(2);
-    expect(mine(f).mirrors.every((m) => m.solid > 2)).toBe(true);
+    // Longer than the land's rest: no span of the kit's ends them.
+    expect(ticksRun).toBeGreaterThan(f.ctx.ticks(f.kit.restS));
+  });
+});
+
+describe('Sun-Mirror Flank: the fight\'s end and a Rise again (marksman.ts, `ended`)', () => {
+  it('"When a boss dies, everything it made is cleared at once" (ENEMIES-bosses.md l.161): told of his death the two mirrors are lowered on that tick, no sighting is kept, and nothing of his stands', () => {
+    const { f } = sighted();
+    expect(barriers(f)).toHaveLength(2);
+    expect(mine(f).sight).not.toBeNull();
+    f.role.died!(f.state, f.ctx, f.fight, f.body);
+    expect(barriers(f)).toEqual([]);
+    expect(mine(f).mirrors.map((m) => m.solid)).toEqual([-1, -1]);
+    expect(mine(f).sight).toBeNull();
+    for (const m of mine(f).mirrors) expect(standingFor(f, m)).toEqual([]);
+  });
+
+  it('a Rise again is not his end: the mirrors stand as they stood, the same two solids, and the sighting is forgotten with the marks the role spent; the flank then earns nothing', () => {
+    const { a, f } = sighted();
+    const first = mine(f).mirrors.map((m) => m.solid);
+    f.role.rest(f.state, f.ctx, f.fight, f.body, f.kit.restS);
+    expect(barriers(f).map((b) => b.id)).toEqual(first);
+    expect(mine(f).mirrors.map((m) => m.solid)).toEqual(first);
+    expect(mine(f).sight).toBeNull();
+    rideTo(f, at(f.body.pos, bearing(f.body.pos, middle(f)) + Math.PI, n(f, 'sunarcher.flank_range_L') / 2));
+    expect(a.staggers()).toBeNull();
+    expect(misfires(f)).toEqual([]);
+    // And they stand on through the loop that follows.
+    tick(f);
+    mine(f).mirrors.forEach((m, k) => expect(standingFor(f, m).map((s) => (s as unknown as { id: number }).id)).toEqual([first[k]]));
+  });
+
+  it('no mirror is raised again after his death, whatever is asked of the signature then', () => {
+    const a = archer();
+    const f = a.f;
+    f.role.died!(f.state, f.ctx, f.fight, f.body);
+    a.tick();
+    expect(barriers(f)).toEqual([]);
+    expect(a.lines('burst', third(f), [kitLine(f, middle(f))])).toBeNull();
   });
 });
 
