@@ -8,6 +8,63 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 4, 2026, 5:17 AM MT, THE VETERAN'S RING AT THE RIM'S OWN WIDTHS (addendum 020; BUILD-46, 12 (b)), red first; the two pictures for Brandon; the reduced hit's tint measured on a giant and on a small body
+
+Revs on `agent/world-bodies`, over the fallback 6ebbc6d9: b31e8176 (the tests, RED) -> 9fc3e0a5 (the build) -> 9fb64db8 (proof scripts) -> 340abf2c (merge of origin/main ad9e467e: papers only) -> 3666f1fb (the tint's still and proof scripts) -> the commit of this section (the sheets, made on the clean tree 3666f1fb). No take, no call of a picture model, no pack file, no file of public/assets/.
+`Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.`
+
+### 1. THE RING (kit/addenda/020-the-veterans-ring.md, rules 1, 2, 3, 5)
+
+- RED FIRST, MEASURED on b31e8176: `tests/world/bodies/frozen.test.ts` and `painter.test.ts`, 4 failed, 32 passed (the wide window and the iPad drew 4 + 2). GREEN on 9fc3e0a5: the two files 36 passed, 0 failed.
+- THE BUILD (`src/world/bodies/plan.ts`, `regular.ts`): `veteranRing()` hands 2 px light and 1 px dark, the plan's own numbers of LEAD-RULINGS.md l.259 read by name, and `eliteLines()` hands that ring as it stands in every window: the same sink's `pixelL` that keeps the rim in whole device px keeps the ring so, band for band with the rim (rule 1). The clause that scales by the screen's width is gone from the code (rule 2): `ringPxAt`, `ringScreenWidthPx`, `PHONE_ROW`, `phoneWidthPx` are removed; nothing reads the screen's width for a ring. The rim is untouched (rule 3).
+- THE LETTER'S 4 + 2 (rule 5) is in no painter: it is laid by the proof page alone (`src/world/bodies/dev/dev.ts`, `letterRing(widthPx)`: the page moves the painter's two ring lines out by its own relay), for the one sheet below.
+- O1047 (phase1_mapper's question, who lays the ring's widths): MINE. `src/world/bodies/plan.ts` `veteranRing` and `src/world/bodies/regular.ts` `eliteLines`. MEASURED by grep: nothing under `src/world/bodies/big/` reads either name; whether a body of the giants' as a veteran wears a ring is UNKNOWN to me and is not mine.
+- O173: `LINES_IN_DATA` (plan.ts) now names all 30 lines the bodies read; `painter.test.ts` asserts the list equals the keys of `src/world/bodies/plan-lines.json`. Nothing of the row is left without a name in src/data.
+
+MEASURED on drawn strips (`assets-src/body-common/proof/ring-measures.json`; the figure's outermost pixel as each line is drawn, left, right and upward agreeing), in device px:
+
+| window (px a L, zoom) | rim: gold + dark | ring AS BUILT: light + dark | the letter's ring (page's hand, NOT built) | Boar elite width: bare, rim, built ring, letter's | Hound elite width: the same four |
+|---|---|---|---|---|---|
+| wide 1920x1080 (80.00, 1.00) | 2 (median; least 1) + 1 | 2 + 1 | 4 + 2 | 81, 86, 92, 98 | 100, 106, 112, 118 |
+| iPad 2048x1536 (98.53, 1.00) | 2 + 1 | 2 + 1 | 4 + 2 | 100, 105, 111, 117 | 123, 129, 135, 141 |
+| upright phone 1179x2556 (96.44, 1.00) | 2 + 1 | 2 + 1 | 2 + 1 | 98, 104, 110, 110 | 120, 126, 132, 132 |
+| sideways phone 2556x1179 (96.44, 1.00) | 2 + 1 | 2 + 1 | 5 + 3 | 98, 104, 110, 120 | 120, 126, 132, 142 |
+| wide at a ring's zoom (64.00, 1.25) | 2 + 1 | 2 + 1 | not drawn | 65, 71, 77 | 80, 86, 92 |
+
+### 2. THE TWO PICTURES FOR BRANDON (`assets-src/body-common/ring-proof.py`; its head says the whole)
+
+- (a) `assets-src/body-common/proof/Dusk Knight - Veteran ring as built beside the letter's, wide window and iPad at 100 and 300 percent, land 1's floor - 1810x1814.jpg`, 996,867 bytes, sha256 75c68fccdb41b298446acb0e471dc0693bcca6b96e0a0ecba3f91e4d794622e1. Both elites as veterans, ring AS BUILT beside the ring by the LETTER, wide and iPad, at 100 percent and the same at 300 percent (nearest pixel). The legend says what is built and what is the page's hand.
+- (b) `... - Veteran in a ring's zoom of 1.25 beside zoom 1.00, wide window at 100 and 300 percent, land 1's floor - 1381x968.jpg`, 436,932 bytes, sha256 ef4a2a7f392bfc476e77bbafb3139ccfa5ae1985b55dd58cd1e6cd4875d180a9. Rim and ring both, at 64.00 px a L beside 80.00.
+- THE FLOOR is land 1's own, built: a cut of the game's own window at the run's first tick (seed 20261202), clear of the knight. PICK of the cut: the palest of 726 cuts on the wide window (mean linear luminance 0.0878; the darkest 0.0850: the floor is nearly one green), 719 on the iPad (0.0876).
+- PROVED BEFORE WRITING (the script stops otherwise): each cell AS BUILT differs from the LETTER's cell beside it (wide Boar 2,388 px of 216x197, 1,886 by more than 15 of 255; wide Hound 2,069; iPad Boar 3,152; iPad Hound 2,742); the built ring and rim equal the plan's px read from src/data; the letter's ring equals the letter's sum; the figure on the floor is the figure of the flat strip the widths were measured on; the zoomed cell is smaller than the cell at zoom 1.00 (Boar 173x158 against 216x197).
+- WHAT (b) IS NOT: a still of a fight. MEASURED by the page's ride of level 1 on the wide window (the meeting rider kept alive, seed 20261202), at 20 seconds asked from 299 s to 660 s: the rules' zoom read 1.000 at every one, and from 640 s the field held one body and no elite. No moment was found where an elite stands in a zoomed view, and no level of land 1 makes a veteran (`elite_veteran_from_level` 6): so the veteran at 1.25 is the body alone, drawn by the game's painter on the proof page at the px a L the rules' camera gives at `boss_camera_max_zoom_out`, the page flagging it a veteran. For (b) the floor's cut is scaled to 64 px a L by the script (Lanczos), not the game's own draw of its floor at that zoom: UNKNOWN how the scene draws its floor zoomed out.
+- A FRESH EYE (kit/FAULTS.md's kinds, no number): at 100 percent the built ring reads as one pale line round the gold, a second line and plainly thinner than the letter's; the letter's 4 + 2 reads as a white sticker's border, heavier than the gold it stands round. At zoom 1.25 rim and ring together are 6 px a side round a Boar 65 px wide (12 of its 77 px): the lines weigh more against the body than at zoom 1.00 (12 of 92). That is the rim's own share too, as rule 1 has it.
+
+### 3. THE REDUCED HIT'S TINT (the lead's mail of 5:16 AM, 4)
+
+- THE CAUSE, in one line: the giant's 1.1 to 2.7 of 255 is a mean over a box of a fight's still of which the body fills 9 to 15 percent; on the body itself the same tint darkens the Giant by 12.7 of 255 and the Boar Raider by 15.7. Nothing in another's folder is at fault: both painters lay the body's own flash shape in `reducedHitTint()` (plan.ts l.243, mine), `edge_dark_rgb` at `contact_shadow_alpha_pct`.
+- MEASURED (`assets-src/body-common/tint-proof.py`, `proof/tint-measures.json`; each body alone on the pages' flat ground at the wide window's 80.00 px a L, zoom 1.00; of 255, mean of the three channels, against Flashing off):
+
+| body | figure, px | reduced: over the figure | reduced: over the px the tint touches | reduced: in the box's mean (the figure fills 70 percent) | on: over the figure |
+|---|---|---|---|---|---|
+| Giant Boar Raider (first key of its flinch) | 144x164, 16,474 of paint | darker by 12.7 | darker by 16.1 (12,992 px; 7,547 by more than 15; the most 86) | darker by 8.8 | brighter by 123.4 |
+| Boar Raider (the hit's first tick) | 44x47, 1,440 of paint | darker by 15.7 | darker by 24.0 (943 px; 681 by more than 15; the most 78) | darker by 10.9 | brighter by 94.1 |
+
+- On my four bodies in the four windows (`tint-measure.py`, 16 strips of the frozen ride, seed 20261202): reduced darker than off by 9.1 to 11.8 in the box's mean, 13.4 to 17.8 over the figure alone; on brighter by 41 to 87 in the box's mean.
+- From the giants' own counts (origin/agent/world-giants, work/reports/giants_painter.md l.27 to 31; my sums, not my measure): the Giant's box on the iPad holds 114,665 px of which 16,421 differ between reduced and off (14 percent); Ogre 10,600 of 123,840 (9 percent); Captain 8,004 of 74,448 (11 percent). Their box means over those shares give about 18.6, 20.1 and 12.6 of 255 over the pixels touched: the same order as the table above.
+- THE STILL: `proof/Dusk Knight - Hit under Flashing on, reduced and off, Giant Boar Raider and Boar Raider at 400 percent of the wide window - 2908x1640.jpg`, 747,089 bytes, sha256 645b0e6539541d514532780b646afb914b698902e21b17ac71948148352d11d1. PROVED before writing: in each row the three moments are three pictures, at 100 and at 400 percent (Giant reduced against off 12,992 px of 240x225, 7,547 by more than 15; Boar 943 px of 88x80, 681 by more than 15). The giant is drawn by the giants' own dev page, read and not edited (`src/world/bodies/dev/tint-still.mjs` opens `src/world/bodies/big/dev/index.html` and asks it what its `hit.mjs` asks).
+- WHAT A FRESH EYE WOULD FAULT (seen at 100 percent, the game's size): under reduced the body goes a little dull for three ticks; beside off it is told apart only when the two stand next to each other. As a hit's reading it is weak on every body, the giant no more than the small one. WHY: the bodies are dark already (brown hide, dark iron), so a tint toward the dark edge at 35 percent has little room.
+- THE PICK IS NOT DEFENDED AS ENOUGH. The plan's two lines: GAME-PLAN-settings.md l.36 `reduced` caps luminance pulses and drops bright strike flares; l.97 the enemy's HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse. QUESTION with my pick, NOT BUILT: lay the same shape in the colour of `on` at the same `contact_shadow_alpha_pct` instead of the dark edge: by sum (35 percent of on's measured change, not drawn) about +33 of 255 over the Boar's figure and +43 over the Giant's, a third of on's pulse and about twice the dark tint's change, toward the light. It is a capped pulse by l.36; whether l.97's `no bright pulse` forbids it is the lead's to rule. One line in plan.ts; both painters follow.
+
+### 4. NOT DONE, and what stands changed
+
+- REMOVED from the tree (they showed the ring by the screen's width as built; they stand at 6ebbc6d9): the Boar's `Veteran ring by the screen ... 5214x3484.jpg` and the two elites' `... veteran ring by code ... beside EN27 ...` sheets (3015x3292, 2353x2612).
+- NOT RUN AGAIN: `assets-src/body-la1-boar-raider/ice-proof.py` and the two elites' `death-proof.py`: their words on the ring are mended, their sheets are remade with the next ride of their stills.
+- O421 waits (it needs a take; no take is allowed). O1022 (Chime-Staff): not begun.
+- THE WHOLE RUN, MEASURED alone (nothing else ran on the machine), 5:18 to 5:43 AM MT, on a97b09a29af45a0d5ee030248486f236a4c75a0c (the code 3666f1fb and the sheets; the union with main ad9e467e) in a thrown-away worktree after `npm run art`, nothing of public/assets/ committed, the worktree's node_modules a link to my clone's: `npm test` 865 files passed, 0 failed; 12,933 tests: 12,867 passed, 0 failed, 6 expected fail, 51 skipped, 9 todo; 1,414 s; plan-values --check and tsc --noEmit exit 0 within it; `npm run build` exit 0; the tree clean after.
+- MAIN MOVED during that run to 94be93b7 (Round 6 landing 35: 22 pictures under references/drafts/round-6/, no line of code or text). Merged (12fb9b80); this section's commit lies on that merge and is the hand-in; its own whole run, alone, is in the hand-in's mail and is written here after it.
+- Quick list on 3666f1fb's code (tests/world/bodies, tests/engine-math.test.ts, tests/no-clock.test.ts): 18 files, 266 passed, 0 failed, 9 skipped; tsc exit 0.
+
 ## Dec 4, 2026, 3:56 AM MT, THE ELITE RIM IN DEVICE PX, and one sheet for Brandon: the built rim beside a rim of 1 px gold and 1 px dark (the lead's mail of 3:36 AM, 2 and 3; the manager's BUILD-43, 9)
 
 Revs: 916f7e47 (the code) and the commit of this section (the sheet, made on the clean tree 916f7e47). No take, no pack file, no file of public/assets/, nothing built into the game: the game's painter (`regular.ts`) is not touched.
