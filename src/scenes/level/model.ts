@@ -1417,6 +1417,10 @@ export class SceneModel {
       it.hitAt = d.hitAt;
       it.deadAt = d.at;
       it.flags |= this.veteranBit(state, d.form);
+      // A body that died inside a Freeze (kit/REQUESTS.md R105; bodies.ts, DeadBody.frozen): its dead item
+      // keeps the bit of the hold, so its painter plays the death in ice. On a dead item the bit says the
+      // Freeze alone, never a plain stun: a living item's bit says either (Enemy.stunUntil).
+      if (d.frozen) it.flags |= FLAG.stunned;
       it.picture = this.pictureOf(state, d.form, d.id, fight);
       const flashed = this.flashAt.get(d.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
