@@ -13,8 +13,8 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed`, `struck`, `before`, `laneOf` |
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
-| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before`, `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` |
-| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before`, `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers` |
+| `MarksmanSeams` | `src/sim/boss/marksman.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `lines`, `locked`, `flown`, `staggers`, `recovers`, `retreatL`, `leaps` |
+| `BombardierSeams` | `src/sim/boss/bombardier.ts` | `before` (answers `{ at, openS, waitS? }` since DOOR B8, below), `rings`, `locked`, `catches`, `blasted`, `burst`, `staggers`, `recovers` |
 
 The ground (ROLES SOLIDS, below), all in `src/sim/boss/role.ts`: `footingOf(state)` gives a `Footing` (the
 solids that stand, the map's walls of `state.field.bounds`, the plan's feelers); `fleeStep(ring, r, rider,
@@ -44,6 +44,54 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
+
+## THE HOOK, LA1, with DOOR B8 (Dec 3, 2026, 10:59 PM MT), for t38
+
+Branch `agent/boss-2`; the code this section measures is 6bce425d6456130515539ec1ec494624baad26d3. It holds
+07d9eae9 (B643 and the box readers, in t37), main bced987f (merge 4c4d0822: the lead's records alone over
+36e6bd11) and the weapons' helper's SIGNS LA1 rev 2 41ee78f9 (merge 21c08798, no conflict), by the lead's
+ruling of 8:39 PM MT ("YOUR hook rev holds that sha").
+
+### What it holds
+
+- DOOR B8 (SIGNS B's list, B8; LA8-dawnreach-terrace.md l.83, Fixed Angles' sidestep), red first 01617a78,
+  the mend 3cc195ca. `before` of `MarksmanSeams` and `BombardierSeams` answers `{ at, openS, waitS? }`:
+  having come to the place the role stands there `waitS` seconds SHUT, then open for `openS`; with an
+  `openS` of nothing the attack's tell begins on the tick the wait ends. In `beat.ts`: `stand(..., waitS = 0)`;
+  the bag's `Interlude` has `waitS?` and `shut?` (plain data; a bag laid before these words reads as no
+  wait); `arrived` is told once, when it has come there. Tests: marksman.test.ts and bombardier.test.ts,
+  "before with `waitS`" (every tick of the wait shut, every tick of the opening open, the full tell after,
+  the bag JSON-safe; with and without an opening).
+- THE HOOK, LA1, red first 8f0c938e (6 tests red: roles-table.test.ts 3, roles-wired.test.ts 3), the hand
+  6bce425d: `roles.ts` hands `marksman(frame, [crankWind()])` and `bombardier(frame, [holdStill()])`;
+  roles-table.test.ts keeps what the Marksman's and the Bombardier's makers are called with (ROLE_OF has
+  the two words); roles-wired.test.ts watches `marksman-la1.ts` and `bombardier-la1.ts` (a vi.mock line a
+  file) and reads the folder for the two roles' files.
+- `tests/sound/owed.json` made anew by the sound's own tool (`SOUND_OWED_WRITE=1 npx vitest run
+  tests/sound/owed.test.ts`), never by hand: exactly B024, B033, B034 and B540 fall (MEASURED by the diff).
+
+### MEASURED on 6bce425d
+
+- Whole run (fresh worktree of the sha, `nice -n 15 npm test`, 10:29 PM to 10:55 PM MT, 1538.92 s):
+  plan-values --check and tsc --noEmit clean; vitest 779 files: 776 passed, 1 failed, 2 NOT FINISHED; tests
+  11,685 passed, 1 failed, 1 expected fail, 51 skipped, 9 todo; "Errors 2".
+- The one red: tests/sim/boss/beats.test.ts l.577 (B643 is no bossBeat in main's data until DV30; the same
+  red as 07d9eae9's, in t37 behind DV30).
+- The two not finished: the workers of tests/sim/director/first-minute.test.ts and
+  tests/sim/integration/run-wall.test.ts ended by SIGTERM ("Worker exited unexpectedly with signal
+  SIGTERM"), both begun in the run's first minutes, while I ran tsc and vitest of my next work beside the
+  run in my own clone. UNKNOWN what sent the signal. Run again alone on the same tree (10:55 PM to 10:58 PM
+  MT, 158.26 s, nothing beside it): 2 files passed; 98 tests passed, 4 skipped.
+- `npm run build` on the same tree: exit 0.
+- Quick list on 6bce425d before the run (tests/sim/boss, engine-math, no-clock, tests/sound): 160 files, 159
+  passed, 1 failed (the same l.577); 2,806 passed, 10 skipped, 9 todo.
+
+### NOT DONE
+
+- The doors after B8 and the hook of SIGNS A's and SIGNS B's cards: the next rev (hook 2).
+- SIGNS B's marksman-la8.test.ts was written before B8 stood; on a tree with B8 its "Never: the Fan and the
+  Bearing Shots never fire between bearings" finds no Bearing Shots line in two loops (MEASURED on the hook
+  2 work, not on this sha, where the file is not). It is SIGNS B's to read; told by mail.
 
 ## BOX READERS, with B643 over the landed t36 (Dec 3, 2026, 10:20 PM MT)
 
