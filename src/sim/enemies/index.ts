@@ -329,6 +329,19 @@ let book: Book | null = null;
 /** True for a land rule's follow-up that holds a place of the land's count on a tick (Host.follow, l.519). */
 const holdsPlace = (h: Hazard, tick: number): boolean => h.owner === 'enemies' && h.own['place'] === true && h.phase !== 'spent' && tick < h.endAt;
 
+/** The bodies the director's running warnings have promised: the sizes in its own bag (`pending`); none = 0. */
+function promisedBodies(state: State): number {
+  const warned = state.director.own['pending'];
+  if (!Array.isArray(warned)) return 0;
+  let n = 0;
+  for (const p of warned) {
+    if (typeof p !== 'object' || p === null || Array.isArray(p)) continue;
+    const size = p['size'];
+    if (typeof size === 'number') n += size;
+  }
+  return n;
+}
+
 function openBook(state: State, ctx: Ctx): Book {
   const tick = state.clock.tick;
   // The lesson's beat, as the director keeps it in its own bag (a stand-in, as `lessonUntil` is for the
@@ -1700,6 +1713,12 @@ export function hostOf(state: State, ctx: Ctx): Host {
       const mine = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && !isPart(o));
       const cap = mine.some((o) => o.form === 'event') ? state.meta.capRow.event : state.meta.capRow.ordinary;
       if (mine.length >= cap) return null;
+      // The manager's ruling BUILD-47 (b), Dec 4, 2026: "no warning is shown for a body that is not born". No
+      // child takes the room a running warning has promised its bodies under the event's cap. A stand-in (the
+      // contract holds no word of a promise): the sizes of the director's warnings are read in its own bag,
+      // as the ring's gap is.
+      const promised = promisedBodies(state);
+      if (promised > 0 && mine.length + promised >= state.meta.capRow.event) return null;
       // A child of a fight's helper is a helper (ENEMIES-behaviours.md l.699: "including anything those
       // helpers spawn"); any other is a body of the waves.
       const form = parent !== null && parent.form === 'helper' ? 'helper' : 'regular';

@@ -161,6 +161,96 @@ the quick list 141 of 143 files, 2,191 passed, 2 failed, 3 skipped, 2 todo. The 
   entry.
 - O1099 (the Wisp's step to a copy), the push on a Burrower under the soil, the relic guard, O878, R89.
 
+## Dec 4, 2026, 8:01 AM MT. O1041 (agent/enemies-o1041): an event is told by the bodies the event's cap has room for
+
+MANIFEST NOT MOVED. Over my t39 rev 90263d34 (it holds main 94be93b7). Commits: 5b036f02 (red first, the
+tests alone), b08d7a4e637308ece9854afb169638830cdbf3e8 (the code), f675aa6c (main 878347f4 merged); this report over them. Files:
+`src/sim/director/index.ts`, `src/sim/enemies/index.ts`, `tests/sim/director/room.test.ts`,
+`tests/sim/enemies/promise.test.ts`. The ruling: the manager's BUILD-47 (b), in the lead's mail of 6:12 AM MT:
+"no warning is shown for a body that is not born. An event with room for none waits unsaid in its window, as
+one with no place does (BUILD-40 1 (b)), and is counted not held, under a name of its own, if the window
+closes. An event with room for a part is told by the part that is born, its mark that part's alone."
+
+### What it holds, a thing a line
+
+1. THE ROOM (director, `eventRoom`): the event's cap less the bodies the director counts (addendum 017, rule
+   1) and less the bodies a running warning has promised. It is asked when a kind falls due, BEFORE any draw:
+   an event that waits for room draws nothing and holds no other event back.
+2. ROOM FOR NONE: no warning, no mark, nothing said; the kind stays due and is noted (`Own.noRoom`). When its
+   window closes (the window of BUILD-40: to the second it would next fall due) it is counted not held once
+   under `<kind>.noRoom` in `Own.notHeld`, its clock moves one turn on, and the next window opens.
+   `eventNotHeld { why: 'noRoom' }` is said with it only where the contract's NOT_HELD_WHYS holds the word
+   (the contract's agent/contract-noroom 8f915d61; without it the count stands in the book alone).
+3. ROOM FOR A PART: the event is told with the part as its size: an ambush lays that many landing rings and
+   lands that many bodies; a ring and a stampede land that many under their one mark.
+4. THE PROMISE IS KEPT TO THE LANDING: the waves, an elite's arrival and the gold runner stop under the
+   room a running warning has promised (`arrivalsCap`: the ordinary cap, and never past the event's cap less
+   the promise; with the plan's three rows the ordinary cap is always the lower, so nothing of the waves
+   moves), and no child of the enemies' own is born into it (`spawnChild`, which reads the sizes of the
+   director's warnings in its bag: a stand-in, as the ring's gap is; ENEMIES-behaviours.md l.340, "If
+   capped, reduce the new brood").
+5. A CROW SWEEP with room for none waits in the stampede's window the same way (`formSweep` answers
+   `noRoom`) and is counted `stampede.noRoom` at its close; with room for a part its flock is the part, as
+   it was (it forms at once).
+6. `notHeldKey(kind, why)` takes the why as a string, so the contract's third word compiles in my tests
+   with or without it.
+
+### MEASURED
+
+- RED FIRST, 5b036f02, 6:49 AM MT: 13 failed of 15 (director 12 of 12, enemies 1 of 3). The case, on the
+  director's bed with its standing rider (nothing kills him, he kills nothing), row computer (event cap
+  450), seed 3: "ring at 540.0 s: room 43, told 44, marks 1, born 43" and "ambush at 560.0 s: room 0, told
+  10, marks 10, born 0". The same ride on seeds 0, 1, 2 and 20261202 gave the third ambush room (9, 8, 20,
+  18): the case is seed 3's of the five I rode.
+- WITH b08d7a4e, 6:52 AM MT: 15 of 15 passed. The ride now reads: ring at 540.0 s, room 43, told 43, born
+  43; the third ambush is not told, 121 ticks waiting for room by wave second 562, `noRoom` = ["ambush"],
+  no mark on the ground, 450 bodies.
+- THE WHOLE RUN, alone on the machine and niced (beside it: git, reading, writing files and mails; no
+  test, no tsc, no replay), 6:56:04 to 7:22:36 AM MT, on the never-pushed scratch
+  1aea8f0f354225903ce24740c16f5d3b358d5cee = c64106aa (the gates' union a26f7154 + my t39 rev's code
+  405f600b) + b08d7a4e, merged clean: `npm test` exit 0 (plan values, tsc 0, vitest): 895 of 895 files,
+  13,322 passed, 0 failed, 6 expected fail, 55 skipped, 14 todo. `npm run build` exit 0. No time-limit red.
+  That tree holds trial/tw bc913752 and so the walls as landed, and NOT the capture's commit by path of
+  main 878347f4 (the rides made anew).
+- ON THIS REV ALONE (b08d7a4e), 6:49 to 6:54 AM MT: tsc 0; my quick list: 142 of 143 files, 2,175 passed, 1
+  failed, 3 skipped (the elites' glamour-pair), 2 todo. The one red is my t39 rev's known one, the
+  walls-ride's stored ride (the lane's mark): 24 of 47 checkpoints equal and the end equal, as before this
+  rev. tests/sound/owed.json: the sounds' own tool run (SOUND_OWED_WRITE=1), the file not moved.
+- MERGED WITH MAIN 878347f4 (the walls landed), f675aa6c, clean, 7:35 AM MT: tsc 0; my quick list alone,
+  7:35 to 7:40 AM MT: 142 of 143 files, 2,175 passed, 1 failed, 3 skipped, 2 todo. THE ONE RED FILE, for the
+  stored rides' cause alone: tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride
+  replays/la1-1-none-seed-3.json of LA1.1 plays equal at every checkpoint and at its end" (24 of 47
+  checkpoints equal, the end equal): the lane's mark of my t39 rev 90263d34, which this rev stands on, moves
+  the rides main now holds; the capture makes them anew at the trial's push. Which other files of a whole run
+  red for that cause on a tree that holds main's new rides: UNKNOWN from this rev's own runs (the whole
+  run's tree did not hold them); the entry's whole run names them.
+- THE PAIR with the contract's word (the lead's order of 6:26 AM MT), on a never-pushed scratch
+  7eabae34ae551edab6e8d145f92cd6868deff1fd = f675aa6c + agent/contract-noroom
+  8f915d610e9b749cbf25a6d2f968eaa2ec35065c, merged clean, 7:56 to 8:00 AM MT: tsc 0; tests/sim/director,
+  tests/sim/enemies/promise.test.ts and A's two files (tests/sim/contract/event-not-held.test.ts, 4;
+  tests/sim/integration/events-held.test.ts, the bed's reader, 11 with 2 todo): 30 of 31 files, 441 passed,
+  1 failed, 3 todo; the one red is the walls-ride's stored ride above, nothing of the pair. room.test.ts 12
+  of 12 there, NOT_HELD_WHYS holding 'noRoom': "its window closes ... counted not held once under its own
+  name" reads `eventNotHeld` said once with the why noRoom and the count `<kind>.noRoom` 1, and "no warning
+  is laid and nothing is said" while it waits.
+- PICK marks in my folders at this sha: 149 in 22 files (f675aa6c).
+
+### PICKS of this rev (each marked PICK in the code)
+
+1. director/index.ts `runEvents`: a part of one body or more is told (the ruling leaves "a part too small
+   to read as its event" to me; BALANCE.md l.325 to l.327 give no least part). To undo: ask `room < least`.
+2. director/index.ts `noteNoRoom`: a window that saw both waits (no room, no place inside the walls) is
+   counted once, under the word of the last tick it was asked.
+
+### NOT DONE
+
+- A least size under which an event waits instead of being told small: not built (pick 1).
+- The stored rides on this rev: only the walls-ride's one was played (above); the other 8 are not replayed.
+- The manager's count of the riders (BUILD-47 (d)): not mine; nothing built on BALANCE.md l.309 for an
+  event's bodies, as ordered.
+- O1099 (the land rules' ask, a Will-o'-Wisp that waits for its copy's point goes on at its pursuit, not
+  its strafe; skirmisher.ts): MY WORD: yes, one line of the skirmisher's band, red first, a rev after this one.
+
 ## Dec 4, 2026, 7:56 AM MT. THE BURROWER UNDER A ROOT (agent/enemies-burrower, for the larger trial after the gates): the loop no longer throws
 
 MANIFEST NOT MOVED. Over the gates' final c3ccd9b0 (main 878347f4): RED FIRST 9d0f94a9 (the test alone), the mend
@@ -430,6 +520,7 @@ differs. It lands only behind the walls' rev and with A's and B's gates. Files o
   every body); the gate's pick asks the field for the floor's solids near him (`field.solidsNear`).
 - `walledLevel` of the director (plan.ts) is read by no rule now; it is kept, and held equal to the field's,
   for the tests that name a walled level.
+
 ## Dec 4, 2026, 4:27 AM MT. THE WALLS (agent/enemies-walls, for the walls' trial, not t38): the enemies' and the director's rules at a wall
 
 MANIFEST NOT MOVED. On 7eab6b62 (the handed-in agent/enemies), the rider-field's 32295f08 and the contract's a5513d97, merged. The
