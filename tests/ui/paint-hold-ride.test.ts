@@ -21,6 +21,7 @@ import { emptyKept } from '../../src/ui/binders/g2/account';
 import { screens as wonScreens } from '../../src/ui/binders/mount_won';
 import { screens as noticeScreens } from '../../src/ui/binders/save_notices';
 import { LIVE_SCREENS } from '../../src/ui/flow';
+import { ITEMS_AT } from '../../src/ui/item-art';
 import { addressOf, addressesOf, COMMITTED, heldIn, readRegister, type Hold, type KitRegister } from '../../src/ui/kit-register';
 import type { Item } from '../../src/ui/compose';
 import { layoutMoments } from '../../src/ui/layouts';
@@ -160,7 +161,7 @@ describe('the pictures a ride\'s screens ask', () => {
     for (const address of gone) expect(readersOf(REGISTER).get(address), address).toBeDefined();
   });
 
-  interface Walked { places: Map<string, number>; pictures: Set<string>; misses: string[]; presses: number; left: number; unpressed: number; shown: string[]; banners: string[] }
+  interface Walked { places: Map<string, number>; pictures: Set<string>; items: Set<string>; misses: string[]; presses: number; left: number; unpressed: number; shown: string[]; banners: string[] }
   /**
    * Walk rides in a window on a register: every screen reached with the ride on hand, drawn; the pictures asked
    * that a ride lets go. Then the screens `shows` names that the walk did not come to (the ride's own, where none
@@ -178,7 +179,7 @@ describe('the pictures a ride\'s screens ask', () => {
       faults: () => [],
     };
     const painter = new Painter(kit);
-    const out: Walked = { places: new Map(), pictures: new Set(), misses: [], presses: 0, left: 0, unpressed: 0, shown: [], banners: [] };
+    const out: Walked = { places: new Map(), pictures: new Set(), items: new Set(), misses: [], presses: 0, left: 0, unpressed: 0, shown: [], banners: [] };
     const banners = new Set<string>();
     const misses = new Set<string>();
     /** Draw the screen that stands; a picture asked that the ride let go is a miss, said with the rows that read it. Gives the live controls. */
@@ -191,6 +192,9 @@ describe('the pictures a ride\'s screens ask', () => {
       // A banner of the save's trouble on the screen that stands (src/app/trouble.ts: the view carries it).
       if (carried(core.view()) !== undefined) banners.add(place);
       for (const address of asked) {
+        // An item's own file is no row of the register: the kit keeps one a screen asked for through a ride and
+        // after it (src/ui/paint.ts, `Kit.ask`; tests/ui/item-art.test.ts). Counted apart, never a miss.
+        if (address.startsWith(ITEMS_AT)) { out.items.add(address); continue; }
         out.pictures.add(address);
         if (!inRide.has(address)) misses.add(`${place}: ${address} (${readersOf(register).get(address)?.join(', ') ?? ''})`);
       }
@@ -292,7 +296,9 @@ describe('the pictures a ride\'s screens ask', () => {
   for (const window of WINDOWS) {
     it(`${window}: no screen that stands while a ride is on hand asks a picture the ride has let go`, async () => {
       const w = await walked(window, REGISTER, RIDES);
-      console.log(`hold in a ride, ${window}: ${w.places.size} places of ${screensOf(w).length} screens drawn ${[...w.places.values()].reduce((a, b) => a + b, 0)} times, ${w.presses} presses, ${w.left} of them left the ride, ${w.unpressed} controls of places not reached again left unpressed; ${w.pictures.size} pictures asked, ${w.misses.length} of them let go in a ride`);
+      console.log(`hold in a ride, ${window}: ${w.places.size} places of ${screensOf(w).length} screens drawn ${[...w.places.values()].reduce((a, b) => a + b, 0)} times, ${w.presses} presses, ${w.left} of them left the ride, ${w.unpressed} controls of places not reached again left unpressed; ${w.pictures.size} pictures asked, ${w.misses.length} of them let go in a ride; ${w.items.size} items' own files asked beside them`);
+      // the ride's screens show what the rider carries (the HUD's slots): an item's own file is asked for
+      expect(w.items.size).toBeGreaterThan(0);
       console.log(`hold in a ride, ${window}, the screens: ${screensOf(w).filter((id) => !w.shown.includes(id)).join(' ')}; shown with no ride: ${w.shown.join(' ')}`);
       expect(w.misses).toEqual([]);
     }, patience('holdRideWalk'));
