@@ -7,7 +7,7 @@
 // No number of the game is typed: the unit is the rider's hurt radius of the data; the sizes are counts of it.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { addHazard, clipCuts, clipStrays, clipWalls, firstHit, solidCapsule, solidCircle, solidGap, ticksOf, wholeOf } from '../../../src/sim/contract/index';
+import { SOLID_STOPS, addHazard, clipCuts, clipStrays, clipWalls, clipsMark, firstHit, solidCapsule, solidCircle, solidGap, ticksOf, wholeOf } from '../../../src/sim/contract/index';
 import type { Hazard, Shape, Solid, SolidClass, SolidShape, State } from '../../../src/sim/contract/index';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
@@ -26,6 +26,9 @@ const R = U * 8;
 /** A place nearer than this to an edge is the rounding's: left out, as the box readers' table leaves the rim out. */
 const HAIR = U / 1024;
 const QUARTER = Math.PI / 2;
+
+/** Every class of solid the contract's table has a row for (src/sim/contract/solids.ts, SOLID_STOPS). */
+const SOLID_CLASSES = Object.keys(SOLID_STOPS) as SolidClass[];
 
 let nextId = 0;
 function solid(cls: SolidClass, shape: SolidShape): Solid {
@@ -94,10 +97,27 @@ describe('the walls\' clip of a mark\'s picture', () => {
     expect(wallCut(C.x, C.y, R, [wall(0, 12, 12, 1, 0)])).toBeNull();
   });
 
-  it('only a solid of the class wall cuts: never a pillar, a prop, a gate or a barrier', () => {
+  it('a solid cuts where the contract says its class cuts a mark (clipsMark): a map\'s wall, and a gate as the wall, piece for piece; never a pillar, a prop or a barrier', () => {
     const shape = solidCapsule(C.x, C.y + 4 * U, 12 * U, U, 0);
-    for (const cls of ['small', 'medium', 'long', 'pillar', 'gate', 'barrier'] as const) expect(wallCut(C.x, C.y, R, [solid(cls, shape)])).toBeNull();
-    expect(wallCut(C.x, C.y, R, [solid('wall', shape)])).not.toBeNull();
+    const byWall = wallCut(C.x, C.y, R, [solid('wall', shape)]);
+    expect(byWall).not.toBeNull();
+    let cutting = 0;
+    let passed = 0;
+    for (const cls of SOLID_CLASSES) {
+      const one = solid(cls, shape);
+      const cut = wallCut(C.x, C.y, R, [one]);
+      if (clipsMark(one)) {
+        cutting++;
+        expect(cut, cls).toEqual(byWall);
+      } else {
+        passed++;
+        expect(cut, cls).toBeNull();
+      }
+    }
+    // The contract's own rows, both ways met: a class that cuts beside the wall, and classes that do not.
+    expect(clipsMark(solid('gate', shape))).toBe(true);
+    expect(cutting).toBeGreaterThan(1);
+    expect(passed).toBeGreaterThan(0);
   });
 
   it('a mark whose middle stands in a wall shows nothing, as nothing of it hurts', () => {
@@ -288,11 +308,25 @@ describe('a hazard with the walls\' clip in the picture', () => {
     expect(whole).toEqual(same);
   });
 
-  it('a pillar, a prop, a gate and a barrier cut nothing of a mark with the key', () => {
-    const others = ROOM.map((s, i) => ({ ...s, class: (['pillar', 'medium', 'gate', 'long'] as const)[i % 4]! }));
-    const b = bed(others);
-    const keyed = lay(b, { kind: 'circle', x: b.x, y: b.y, r: R }, { clip: 'walls' });
-    expect(rowOfHazard(b, keyed).cut).toBeUndefined();
+  it('a pillar, a prop and a barrier cut nothing of a mark with the key; a gate cuts it as the wall in its place does (clipsMark)', () => {
+    const walled = bed(ROOM);
+    const byWalls = rowOfHazard(walled, lay(walled, { kind: 'circle', x: walled.x, y: walled.y, r: R }, { clip: 'walls' })).cut;
+    expect(byWalls).toBeDefined();
+    let cutting = 0;
+    let passed = 0;
+    for (const cls of SOLID_CLASSES) {
+      const b = bed(ROOM.map((s) => ({ ...s, class: cls })));
+      const cut = rowOfHazard(b, lay(b, { kind: 'circle', x: b.x, y: b.y, r: R }, { clip: 'walls' })).cut;
+      if (clipsMark({ ...ROOM[0]!, class: cls })) {
+        cutting++;
+        expect(cut, cls).toEqual(byWalls);
+      } else {
+        passed++;
+        expect(cut, cls).toBeUndefined();
+      }
+    }
+    expect(cutting).toBeGreaterThan(1);
+    expect(passed).toBeGreaterThan(0);
   });
 
   it('the key on a shape with no middle to be seen from cuts nothing, as the rules read it (clipStrays)', () => {

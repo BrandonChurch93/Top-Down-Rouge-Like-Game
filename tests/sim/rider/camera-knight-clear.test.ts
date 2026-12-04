@@ -16,7 +16,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { planTable, proseNumber, settingNumber } from '../../../src/data/index';
-import { STEER_GRID, ZOOM_NONE, levelId, makeFixture, ticksOf, viewOf } from '../../../src/sim/contract/index';
+import { STEER_GRID, ZOOM_NONE, hudFoot, levelId, makeFixture, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture, SimData } from '../../../src/sim/contract/index';
 import { MOUNT } from '../../../src/world/rider/index';
 import { field } from '../../../src/sim/field/index';
@@ -84,8 +84,12 @@ function stand(f: Fixture, x: number, y: number): void {
 type View = Fixture['state']['view'];
 /** The strip's lower side: the top of the HUD-clear rectangle. */
 const clearTop = (v: View): number => v.y - v.h / TWO + v.base.hudTop * v.zoom;
-/** How far his pivot stands under the strip's lower side. */
-const under = (f: Fixture): number => f.state.rider.pos.y - clearTop(f.state.view);
+/**
+ * How far his pivot stands under the lower of the strip's foot and the tray's (R96, the contract's hudFoot:
+ * count (1) reads the lower of the two feet; a window with no tray, as the four here, has the strip's alone;
+ * the windows with a tray are ridden in ./camera-tray.test.ts). Count (2) reads the strip's, as the ring's fit does.
+ */
+const under = (f: Fixture): number => f.state.rider.pos.y - (f.state.view.y - f.state.view.h / TWO + hudFoot(f.state) * f.state.view.zoom);
 
 /** What a ride gave: the least his pivot ever stood under the strip's lower side, and the ticks it rode. */
 interface Rode { least: number; ticks: number; atWall: number; floorUnder: number; lockedFit: number }
