@@ -19,22 +19,26 @@
 //                    the upward smoke vent; never drops the slab without a full 1.0 s Landing ring."
 //
 // What it gives the role (skylord.ts, SkylordSeams `landed` and `struck`): the four shard lines of a slab that has landed, as
-// marks for the role to lay with their tell, and the word of a weapon's hit on a slab: whether it breaks,
-// and whether its smoke drops the Wyrm, and for how long it lies open. The role lays the lines as its own
-// hazards, takes the broken slab off the floor, drops the body, stands open and takes the loop up again.
+// marks for the role to lay with their tell, the slab's target, and the word of a weapon's hit on a slab:
+// whether it breaks, and whether its smoke drops the Wyrm, and for how long it lies open. The role lays the
+// lines as its own hazards and the target as a part of its own, takes the broken slab off the floor (and
+// its target with it), drops the body, stands open and takes the loop up again.
+//
+// THE SLAB IS A TARGET (the lead's ruling of Dec 3, 2026, 8:31 PM MT: "the role lays the slab as a part by
+// role.ts addPart on each fallen cracked block and fades it when the block ends; the target is the slab's
+// own 1.00 x 1.00 L solid, game-plan/BALANCE-feel.md l.373; the three hits stay counted in your
+// signature's state"): `landed` answers `target` (skylord.ts, BLOCK_PART), the circle of the fallen
+// block's own solid. A weapon's hit on it comes to `struck` with that block; the count is `slabs[].hits`.
 //
 // Its state is the cracked slabs that lie: the number of each fallen block and the hits it has taken.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS:
-// - The slab as a body a weapon can hit (the frame and the data: a catalogue id and a size for it), as the
-//   standard of land 1 (warlord-la1.ts). The role asks `struck` for a hit on a body of the fight that stands
-//   in a fallen block (skylord.ts, hit); the frame lays no such body yet, so no weapon reaches the slab.
-// - `ember_wyrm.shard_tell_s`, `ember_wyrm.shard_length_L`, `ember_wyrm.shard_width_L` (l.106),
-//   `ember_wyrm.slab_break_hits` and `ember_wyrm.slab_vent_range_L` (l.107): numbers the card writes with no
-//   name. They wait no more: the data names them since its DV16 (main 4d7e88cd). A data set that holds none
-//   of a name: no shard line is laid, the slab does not break, the smoke drops nobody.
+// WAITS: nothing. (The slab as a body a weapon can hit waited for the role's part: it stands, see above.)
+// `ember_wyrm.shard_tell_s`, `ember_wyrm.shard_length_L`, `ember_wyrm.shard_width_L` (l.106),
+// `ember_wyrm.slab_break_hits` and `ember_wyrm.slab_vent_range_L` (l.107) are numbers the card writes with
+// no name: the data names them since its DV16 (main 4d7e88cd). A data set that holds none of a name: no
+// shard line is laid, the slab does not break and is no target, the smoke drops nobody.
 import { kitCardDurationS } from '../../data/index';
 import type { BossFight, Json, Shape } from '../contract/index';
 import { sayMoment } from './beats';
@@ -102,6 +106,15 @@ export function shatterTheHotSlab(): Signature<SkylordSeams> {
        * kit's Bolt lines do, for the strike of the kit's card of Bolt lines, the Fan Volley (card M1, Strike,
        * ENEMIES-bosses.md l.317), and as there a shard is spent by the hit it lands.
        * The role lays them as its own ground, with their tell, if the rider has a way out of them.
+       *
+       * Happens (l.107 "breaks after 3 hits from the rider's weapons"): the slab is a target, the circle
+       * of its own solid.
+       * PICK (BALANCE-feel.md l.373 "1.00 x 1.00 solid slab"; the card l.106 "its 1 L basalt slab"; a part
+       * of a boss is a circle, role.ts addPart; neither names a measure of the target): the fallen block's
+       * own radius, the solid the role raised for it (half the kit card S2's `across_L`), so a weapon
+       * reaches exactly what stops the knight.
+       * PICK (no line says what a slab is where the data names no `ember_wyrm.slab_break_hits`): a slab
+       * that can not break is no target; a weapon is not drawn to what it can not shatter.
        */
       landed(_state, ctx, fight, _body, block) {
         const own = hotSlabOwn(fight);
@@ -112,7 +125,8 @@ export function shatterTheHotSlab(): Signature<SkylordSeams> {
         const longL = namedOrNull(ctx.data, 'ember_wyrm.shard_length_L');
         const wideL = namedOrNull(ctx.data, 'ember_wyrm.shard_width_L');
         const ring = fight.ring;
-        if (tellS === null || longL === null || wideL === null || !ring) return null;
+        const target = namedOrNull(ctx.data, 'ember_wyrm.slab_break_hits') === null ? null : { target: { radiusL: block.r } };
+        if (tellS === null || longL === null || wideL === null || !ring) return target;
         const marks: Shape[] = [];
         for (const aim of SIDES) {
           const u = unitOf(aim);
@@ -121,8 +135,8 @@ export function shatterTheHotSlab(): Signature<SkylordSeams> {
           if (!(length > 0)) continue;
           marks.push({ kind: 'capsule', x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, r: wideL / 2 });
         }
-        if (marks.length === 0) return null;
-        return { lines: { name: SLAB_SHARD, class: 'Graze', tellS, lifeS: kitCardDurationS('M1', 'Strike'), once: true, marks } };
+        if (marks.length === 0) return target;
+        return { ...target, lines: { name: SLAB_SHARD, class: 'Graze', tellS, lifeS: kitCardDurationS('M1', 'Strike'), once: true, marks } };
       },
 
       /**

@@ -9,12 +9,16 @@
 // (Contract 3, R2 and R4: RiderModule.rise, RiseSource, state.run.extraTryUsed, state.stats.rises, the
 // revived event's source); they are read here through NAMES alone.
 // No expected number is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { makeFixture, stubModules, ticksOf } from '../../../src/sim/contract/index';
 import type { EndRoute, Fixture, SimEvent, Hazard, RiseSource, RunStart } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 import { body, hazard } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 /** The sources of a rise: the bought Revive's charge, and the try the plan keeps for version 1.1 (STORES.md l.620). */
 const SOURCES = ['revive', 'extraTry'] as const satisfies readonly RiseSource[];

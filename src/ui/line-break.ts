@@ -10,12 +10,11 @@
 // own-words.ts `lineMeasure`); until the table has come the answer is null and the page wraps as it did.
 // No word and no number of the game is typed here: the rules are src/data/ui/rules.json, the styles
 // src/data/ui/styles.json, the names the catalogue's, and the two lists the record's code holds in itself (the
-// little words, the keys marked "each sentence starts a line") are line-break-rules.json, made from the record
-// by tests/ui/breaks/record-lines.py.
-import { catalogue, relics, strings } from '../data/index';
+// little words, the keys marked "each sentence starts a line") are the data's `views.lineBreakRules`, made from
+// the record by the data's maker (DV27; the lead's ruling of Dec 3, 2026, 1:58 PM MT).
+import { catalogue, relics, strings, views } from '../data/index';
 import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
-import made from './line-break-rules.json';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { LINE_HEIGHT, NBSP, WJ, breaks, clean, lineMeasure, over } from './own-words';
 import { sizeAt } from './text-size';
@@ -44,7 +43,7 @@ const S = styles as unknown as {
 /** compose.py l.26: the controls whose label keeps the plate's inset. */
 const PAD_ROLES: readonly string[] = ['primary', 'secondary', 'tab', 'small', 'chip', 'field'];
 /** dk/measure.py LITTLE: the little words a line does not end on, where a way without it holds. */
-const LITTLE: ReadonlySet<string> = new Set(made.little);
+const LITTLE: ReadonlySet<string> = new Set(views.lineBreakRules.little);
 
 const DOTS = '\u2022\u00b7';
 const SP = ' ' + NBSP;
@@ -137,7 +136,7 @@ let markedWords: Set<string> | null = null;
 function marked(t: string): boolean {
   if (markedWords === null) {
     markedWords = new Set();
-    for (const key of made.sentence_keys) { const text = (strings as Record<string, string>)[key]; if (text !== undefined) markedWords.add(text); }
+    for (const key of views.lineBreakRules.sentenceKeys) { const text = (strings as Record<string, string>)[key]; if (text !== undefined) markedWords.add(text); }
   }
   return markedWords.has(bare(plain(t)));
 }

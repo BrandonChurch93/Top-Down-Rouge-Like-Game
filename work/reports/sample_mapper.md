@@ -6,6 +6,53 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LORD 5-8 rev 15 (on agent/land-rules-78), Dec 4, 2026, 1:34 AM MT: the marks of the lanes of the lords of lands 5 to 8 (O822)
+
+By the mapper's row O822 (OWED 41: "the lanes of the lords of lands 5 to 8 carry no mark"; the first lords'
+agent's `layLane` is on main since t36). On a merge of origin/main 43ae4af6, the landed t37 (92af0cbc; my
+rev 14 is on that main). Four files of src of mine moved, one file of tests new; no file of another owner.
+
+- Ten cards lay their lanes by the frame's `layLane` (the first lords' agent's, called and not changed): what
+  hurts, what is told and what the way out asks is the same capsule as before (geometry.ts `lane`); the
+  card's rectangle now rides in the hazard's mark as the contract's box, under the family the card's Tell
+  names (ENEMIES-lords.md): F4 Low Diamonds 'lane' (l.420); A1 Furnace Lance 'lane' (l.476), A4 Rake the
+  Furnace 'boltLine' (l.509); G2 Mirror Court 'boltLine' (l.576), G6 Thorn Through Glass 'boltLine' (l.620);
+  R1 Justiciar Point (l.665), R2 Divide the Terrace (l.676), R5 The Three Edicts (l.709), R7 Hinge Line
+  (l.731) 'boltLine', R3 Procession of Blades 'stampede' (l.687).
+- tests/sim/boss/lords/lane-marks-late.test.ts (new): the measure of lane-marks.test.ts (the first lords'
+  agent's, lands 1 to 4), repeated for lands 5 to 8: three rides through every phase of each lord; at every
+  tick each lane of the ten cards carries a box of its Tell's family, and the capsule told or hurting lies
+  wholly inside it; each card is seen told, hurting and told whole. Its time limit is its own, named
+  (the lead's rule of 1:22 AM MT): 240,000 ms; the file's four tests ran in under a second.
+- RED FIRST, MEASURED: before the code, 4 red of 4 ("no mark"); after, 4 green.
+
+### MEASURED (on this rev's tree)
+
+- 1:34 AM MT: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0.
+- `npx vitest run tests/sim/boss/lords` (1:24 AM MT): 58 files, 845 tests: 845 passed, 0 failed, 0 skipped, 0 todo.
+- `npx vitest run tests/sim/boss tests/sim/integration tests/scenes tests/ui tests/tools/gate2.test.ts
+  tests/sound/pairing.test.ts` (the folders and files outside mine that name a lord or read a hazard's mark;
+  1:33 AM MT): 330 files, 4,617 tests: 4,567 passed, 0 failed, 42 skipped, 8 todo.
+- The whole `npm test`: not run before the hand-in (the lead's mail of 1:22 AM MT asks tsc and the folder's
+  list for t38; this rev touches no file the landing made anew). It is started after the push, niced and
+  alone; its count is written here in the next rev.
+
+### PICKS
+
+1. lane-marks-late.test.ts, `LIMIT_MS`: the least the lead's rule names for a test that rides the loop.
+
+### NOT DONE
+
+- F1 Boreal Sweep: its Tell is a Cone (l.386) and its beam is a lane in the strike alone; no mark of a lane.
+- F5 Glass Faults: two Bolt lines joined at a corner that "never becomes a gap" (l.436): its arms are not
+  lanes drawn in at both ends, and carry no box yet. Whose rectangle the corner's round end rides in is not
+  ruled; MY PICK for the next rev: the frame's `printLane` with a box round the whole arm.
+- O608: CLOSED IN MY NOTES by the manager's BUILD-41B (the lead's mail of 1:12 AM MT): the row's shares are
+  read on levels 4 to 10 and not steered; nothing is built.
+- O548, my QUESTION 1 (the frame's `keep`): asked of the enemies' agent in one line at 1:21 AM MT, by the
+  lead's ruling of 10:33 PM MT; no answer yet; nothing built.
+- As rev 14 for the rest.
+
 ## LAND RULES 7-8 rev 14, Dec 3, 2026, 9:56 PM MT: the end of a bracket that leaves with no end said (LandRule.spent)
 
 A NOT DONE of mine since rev 7, built on the frame's `LandRule.spent` (the enemies' agent's, O771; on main
