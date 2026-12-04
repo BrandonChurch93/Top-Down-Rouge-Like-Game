@@ -1,6 +1,71 @@
 # Reports of tools (/root/tools_builder), newest on top
 
-## TEST LIMITS (Dec 3, 2026, 4:30 PM MT): every long test of tests/tools names its limit
+## GATE T34 and the gate's rev for t37 (Dec 3, 2026, 9:20 PM MT)
+
+Two section times below were written wrong and are mended here: TEST LIMITS was written at 4:20 PM MT (it said
+4:30) and PARTS TEST LIMIT at 3:59 PM MT (it said 4:05).
+
+### The Phase 2 gate, whole, on T34's main (MEASURED)
+
+`npm run gate -- --phase 2` on agent/gate 0430e6d9 (main fc03d98d, T34, with TEST LIMITS, PLAY FAULTS and PLAY
+TIME on it: tools and tests only), my machine (4 cores), niced, alone: exit 1, 6:05:26 to 9:10:17 PM MT.
+37 lines: 31 PASS, 4 FAIL, 1 NOT BUILT, 0 NOT GREEN, 1 NOT DUE. The whole output was sent to the lead.
+
+| line | state | what it says | owner |
+| --- | --- | --- | --- |
+| M6 | FAIL | the riders' highest count passes the ordinary cap twice: ipad 221 of cap_ipad 220 (LA6.10), phone 151 of cap_phone 150 (LA8.7); the test scene holds its caps in the 4 windows | the riders (H2) for the rows; the cap is the director's |
+| M9 | FAIL | 228 of 228 cards played, 203 with a mark, 25 with none, as the list; the one fault is the bosses' printed line "M9: marks laid in pieces ...", which gives no pair of counts | mended in the reader, M9 LINE below |
+| LEVELS | FAIL | 78 of 80 levels ridden to their own end in every ride; LA1.10 seed 0 "reached no end in 432000 calls of step() (wave clock 300 s", LA5.9 seed 0 "no end in 288000 calls (wave clock 210 s"; 24 committed lines of bots/out/levels.md are not this run's | the riders (H2) |
+| JUDGED | FAIL | Judged list none; 15 of 70 views set, 15 with a committed replay that passes M4; 55 not set | the lead, the builders of the units |
+| M12.14 | NOT BUILT | the icon at 1024 px square | the lead |
+| M12.15 | NOT DUE | Phase 6's | |
+
+New PASS since the gate on T31's main: M5 (60 of 60 rides, 60 of 60 replays exact, the table of data
+850ac3a4f170) and FLOOR (3 of 3 pairs: LA1 3.84:1, LA2 3.39:1, LA8 6.27:1, each at least 98.6% paired).
+M1: build 19.8 s; npm test exit 0, 707 files, 10,834 passed, 1 expected fail, 46 skipped, 13 todo, 1,116.5 s;
+tree clean; the 172 approved hashes equal. PASS beside them: M2, M3, M4 (7 replays), M7, M8, M10, M11, M12.1 to
+M12.13, M12.16, M12.17, M13, M15, WALK (180 of 180), PLAY, LANDS (8 of 8), MARKS.
+
+Before the gate, on the same build (2a04a57a; dist 3,338 files, 93,543,785 bytes, sha256
+79a9f51a1985bd882b48765c093204bc7e36e4f103e6cfcc1bf5b6f8f361a560): `npm run build` exit 0; `node tools/walk.mjs`
+exit 0, 1,039 stills, 47 of 47 screens, 4 windows, 0 failed; `node tools/playproof.mjs --gate 2` exit 0, 5:30
+to 5:54 PM MT, 9 of 9 pairs by the route "first", each ending clear, replay equal, 171 stills, answers.never 0
+on 9 routes, 1,438 s; `node tools/playproof.mjs --lands` exit 0, 5:55 to 6:03 PM MT, 8 of 8.
+
+### The rev: four changes of the gate
+
+- PLAY FAULTS (abf6f2e0; the lead, 4:57 PM MT): `readPlay` says "the pair X did not pass: " and then the
+  record's `pairs[].faults`, each in quotes as the record has it, `PLAY_FAULTS_ROOM` (400) signs a pair, the rest
+  counted (`pairFaults`). The pairs that fell stand first among the faults and are never cut by the count of the
+  list. A pair with no fault in the record says that the cause is not there. Its test is red on the gate as it
+  was (MEASURED: 2 failed) and green with it.
+- PLAY TIME (0430e6d9; the lead's ruling, 5:58 PM MT): the row says the play proof's own time as the record has
+  it (`wallMs`, whole seconds, `playTime`) and fails nothing by it. The limit is the play proof's own.
+- PLAY PAST TIME (1fee0c15; the lead, 7:43 PM MT, PLAYPROOF 4): a record of this build that says
+  `notGreen: true`, or holds a pair that did not pass with `pastTime: true`, reads NOT GREEN with the record's
+  own command (the gate's where it names none), never FAIL. A ride that was stopped is asked for no route and
+  no still; a pair that is not in such a record was never begun and is owed. Read from the capture's code
+  beebf079 (STATED): the record holds `notGreen`, `pastTime` (words), `command`, `limits`, and a pair holds
+  `pastTime: true`. The row did not do this before. Its test is red on the gate as it was (MEASURED: 1 failed).
+- M9 LINE (4cf68c2c): a printed line of M9 that holds neither count phrase counts no card, is named beside the
+  count and fails nothing; a line with one of the phrases and no pair stays a fault. MEASURED: the bosses' line
+  of this gate's log reads beside 1, unread 0.
+
+PICKS, 2, both in comments with their ground: tools/gate.mjs `readPlay` (a pair that fell for a cause of its
+own beside a late one: the line is NOT GREEN still, as the play proof's own word is, and the pair stands with
+its faults); tools/lib/gate2.mjs `readGroundMarks` (a line with neither phrase is beside the count).
+
+The lead's question on the play proof's limit, answered at 5:56 PM MT: the gate holds none (it reads the
+record, tools/gate.mjs `readPlay`; its runner of commands, `runWords`, has no time limit at all); my pick, taken:
+60 min the whole `--gate 2` and 10 min a ride, in the capture's file.
+
+O801 (which test is skipped on some machines), answered at 6:20 PM MT: on my whole run the 46 skipped are
+tests/ui/carry.test.ts 2, ringshown 1, ringspot 1, warlord-ride 8, the six tests/sim/integration/run-*.test.ts
+29, blight_curse.real 1, tests/world/bodies/keys.test.ts 4. A 47th is tests/world/kit/ui_kit.proof.test.ts
+(`it.runIf(pillow)`, no Pillow for python3) or tests/tools/review.test.ts (`it.skipIf(!hasKit)`, the kit's
+measures not in a sparse clone); which of the two, UNKNOWN from here.
+
+## TEST LIMITS (Dec 3, 2026, 4:20 PM MT): every long test of tests/tools names its limit
 
 The lead's mail of 4:18 PM MT: tests/tools/picture-helpers.test.ts "writes files that carry nothing of where
 they came from, and the key apart" ran 7,566 ms against vitest's 5,000 ms in the mapper's whole run on
