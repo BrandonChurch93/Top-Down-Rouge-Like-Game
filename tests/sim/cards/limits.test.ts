@@ -22,6 +22,8 @@ const said = (text: string) => [...text.matchAll(/^vi\.setConfig\(\{ testTimeout
  * carry their own limits there; this list widens when they are on main).
  */
 const SIGNS = readdirSync(join(import.meta.dirname, '..', 'boss')).filter((name) => /^(?:(?:skylord|warlord|runner)-la[2-5]|(?:marksman|bombardier)-la[23])\.test\.ts$/.test(name)).map((name) => `tests/sim/boss/${name}`);
+/** The five roles SIGNS A signs. */
+const ROLES = ['skylord', 'warlord', 'runner', 'marksman', 'bombardier'];
 /** The number a file gives a name at its head, in ms. */
 const numberOf = (text: string, name: string) => [...text.matchAll(new RegExp(`^const ${name} = ([\\d_]+);$`, 'gm'))].map((m) => Number(m[1]!.replace(/_/g, '')));
 /** A file rides the real rules when it makes a sim of them, itself or through the chests' fixtures. */
@@ -43,7 +45,12 @@ describe('the time limits of the tests of the cards and of the chests', () => {
   });
 
   it('there are signatures\' tests of every role of the five', () => {
-    for (const role of ['skylord', 'warlord', 'runner', 'marksman', 'bombardier']) expect(SIGNS.filter((file) => file.includes(`/${role}-la`)).length, role).toBeGreaterThan(0);
+    for (const role of ROLES) expect(SIGNS.filter((file) => file.includes(`/${role}-la`)).length, role).toBeGreaterThan(0);
+  });
+
+  it('every role of the five is kept in the same lands: no role\'s land is left out of the list', () => {
+    const landsOf = (role: string) => SIGNS.filter((file) => file.includes(`/${role}-la`)).map((file) => file.slice(file.indexOf('-la'), file.indexOf('.test.ts'))).sort();
+    for (const role of ROLES) expect(landsOf(role), role).toEqual(landsOf(ROLES[0]!));
   });
 
   it.each(SIGNS)('%s says one named limit of its own at its head, no shorter than a carried file\'s', (file) => {
