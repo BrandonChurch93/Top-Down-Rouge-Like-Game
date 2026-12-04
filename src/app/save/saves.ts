@@ -244,9 +244,10 @@ export interface Saves {
    * on, that page changes no record of the ride and none of the account"; game-plan/
    * GAME-PLAN-exact-rules.md l.121, H2: "An interrupted write keeps the last valid commit"). From this call
    * on, each door of this page that writes the ride or the account answers saved false, writes nothing and
-   * leaves memory as it stood. Asked by another page, this page says the count of its last write of the
-   * account and lets go of its claim with no write (addendum 021, rule 3). At a close nothing is asked of
-   * it: the browser frees the claim.
+   * leaves memory as it stood. Asked by another page, this page lets go of its claim as any page does
+   * (addendum 021, rule 3: it says the count of its last write of the account), and nothing handed after
+   * this call is written on the way: the checkpoint its listener gives is refused as every other. At a
+   * close nothing is asked of it: the browser frees the claim.
    */
   halt(): void;
 }
@@ -680,6 +681,18 @@ export function createSaves(options: SavesOptions): Saves {
   /** This page reads and does not change: another page writes the profile. */
   const readsOnly = (): boolean => status === 'elsewhere';
 
+  /**
+   * The page's loop has thrown (`halt`). From then on no door of this page hands the store anything: each
+   * answers as it answers a page that reads only, before memory is touched.
+   * PICK (the manager's BUILD-55, point 2, names "the throw" and no write that was on its way at it;
+   * exact-rules l.121, H2: "Save a whole consistent update"): a write handed BEFORE the call is finished. It
+   * is a whole state of before the throw, and memory cannot move after the call, so what the queue still
+   * commits is that state and no other.
+   */
+  let halted = false;
+  /** No write is taken from this page: it reads only, or its loop has thrown. */
+  const refuses = (): boolean => readsOnly() || halted;
+
   /** The profile is another page's from here on: nothing more is written, and the store is read again. */
   function lose(): void {
     if (status === 'elsewhere') return;
@@ -1009,7 +1022,7 @@ export function createSaves(options: SavesOptions): Saves {
   }
 
   function changeAccount(change: (draft: Account) => void): Promise<Saved> {
-    if (readsOnly()) return Promise.resolve({ saved: false });
+    if (refuses()) return Promise.resolve({ saved: false });
     const draft = copy(account);
     change(draft);
     // The wallet stops at its bound: gold past it is not added (exact-rules l.137, H10).
@@ -1036,7 +1049,9 @@ export function createSaves(options: SavesOptions): Saves {
     setSetting(name, value) {
       const rule = ruleOf(name);
       if (!rule.allows(value)) throw new Error(`The setting ${name} may not hold ${JSON.stringify(value)}.`);
-      if (readsOnly()) return Promise.resolve({ saved: false });
+      // After a fault of the loop the device's settings are not written either (the lead, 9:56 AM MT, Dec 4:
+      // "NOTHING IS WRITTEN AFTER THE FAULT"): a press that reached a stilled screen changes nothing.
+      if (refuses()) return Promise.resolve({ saved: false });
       if (rule.portable) return changeAccount((draft) => { draft.settings[name] = value; });
       device = { ...device, [name]: value };
       devicePending = true;
@@ -1053,7 +1068,7 @@ export function createSaves(options: SavesOptions): Saves {
       const begun = ridesBegun(account);
       const runId = runIdOf(begun, state.meta.seed);
       // A page that reads only begins no ride of the profile (H6: "starting ... is disabled there").
-      if (readsOnly()) return Promise.resolve({ saved: false, runId });
+      if (refuses()) return Promise.resolve({ saved: false, runId });
       // The land last ridden (account.ts, `last_land`): written with the ride's count, in the same commit.
       account = { ...account, rides: begun + 1, last_land: landCode(state.meta.level.land) ?? account.last_land };
       activeRun = runId;
@@ -1065,14 +1080,14 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     checkpoint(state, why) {
-      if (activeRun === null || readsOnly()) return Promise.resolve({ saved: false });
+      if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
       // The text is made now: the state given may move on before a slow store answers.
       runPending = runBody(activeRun, why, state, rules);
       return queued(commitAll);
     },
 
     leave(state, why) {
-      if (activeRun === null || readsOnly()) return Promise.resolve({ saved: false });
+      if (activeRun === null || refuses()) return Promise.resolve({ saved: false });
       const body = runBody(activeRun, why, state, rules);
       // Told twice (by the document and by the window) with the same state: the store has it, or a hiding
       // of this task is handing it over. (The same text waiting in the queue for the browser's answer is
@@ -1111,7 +1126,7 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     discardRun() {
-      if (readsOnly()) return Promise.resolve({ saved: false });
+      if (refuses()) return Promise.resolve({ saved: false });
       activeRun = null;
       run = { kind: 'none' };
       accountDirty = true;
@@ -1130,7 +1145,7 @@ export function createSaves(options: SavesOptions): Saves {
       const receipt: Receipt = { run_id: runId, level: end.level, route: end.route, gold, mount_used_id: end.mountUsedId, mount_awarded_id: end.mountAwardedId ?? '', end: copy(end.end) };
       // A page that reads only pays nothing (H6: "including a second settlement"): the receipt answered is
       // not kept, the wallet does not move, and `paid` is false.
-      if (readsOnly()) return Promise.resolve({ saved: false, receipt, paid: false });
+      if (refuses()) return Promise.resolve({ saved: false, receipt, paid: false });
       draft.gold += gold;
       draft.receipts[runId] = receipt;
       end.also?.(draft, receipt);
@@ -1159,7 +1174,7 @@ export function createSaves(options: SavesOptions): Saves {
 
     confirmImport(code) {
       const read = readCode(code, rules);
-      if (!read.ok || readsOnly()) return Promise.resolve({ saved: false, ok: false });
+      if (!read.ok || refuses()) return Promise.resolve({ saved: false, ok: false });
       // PICK (exact-rules l.135, H9: local data this build may not read "is not auto-replaced"): the player's
       // Confirm of an import is a replacement on purpose, as the explicit reset is, and takes its place.
       replaceProfile(read.account);
@@ -1169,7 +1184,7 @@ export function createSaves(options: SavesOptions): Saves {
     deleteAll() {
       // PICK (exact-rules l.133, H8: Delete "clears the local profile, active ride and receipts";
       // GAME-PLAN-settings.md l.22: device-local settings belong to the device): the device's settings stay.
-      if (readsOnly()) return Promise.resolve({ saved: false });
+      if (refuses()) return Promise.resolve({ saved: false });
       replaceProfile(newAccount(rules));
       return queued(async () => {
         const done = await commitAll();
@@ -1190,14 +1205,14 @@ export function createSaves(options: SavesOptions): Saves {
     },
 
     reset() {
-      if (readsOnly()) return Promise.resolve({ saved: false });
+      if (refuses()) return Promise.resolve({ saved: false });
       replaceProfile(newAccount(rules));
       return queued(commitAll);
     },
 
     retry() {
       return queued(async () => {
-        if (readsOnly()) return { saved: false };
+        if (refuses()) return { saved: false };
         if (local === 'unreachable') {
           // The store could not be read at launch. If it now answers and holds a profile, that profile is not
           // overwritten by the ride in memory (H7): the caller offers the export or opens the stored profile again.
@@ -1267,7 +1282,8 @@ export function createSaves(options: SavesOptions): Saves {
       listeners.push(listener);
     },
 
-    // The red rev: the door is named and does nothing yet (tests/app/save/halt.test.ts).
-    halt() {},
+    halt() {
+      halted = true;
+    },
   };
 }
