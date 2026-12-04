@@ -1,0 +1,713 @@
+{
+ "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "id": "enemy_la4_giant_jackal_raider",
+ "name": "Giant Jackal Raider",
+ "land": 4,
+ "landName": "Scorched Wastes",
+ "giantOf": "Pack Flanker",
+ "card": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "from": 222,
+  "to": 239,
+  "head": {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 222,
+   "quote": "### Giant Jackal Raider"
+  }
+ },
+ "parent": {
+  "key": "EN16-2",
+  "name": "Jackal Raider",
+  "where": "top middle",
+  "sheet": "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+  "blob": "1cc3b9c4c7d559466542f218fc7104378f2f1ce3",
+  "seed": [
+   801,
+   232
+  ],
+  "box": [
+   543,
+   112,
+   1060,
+   453
+  ],
+  "paintPx": 83965,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN16-2-jackal-raider-cut.png",
+   "w": 517,
+   "h": 341,
+   "bytes": 250038,
+   "sha256": "bb1dcdab83a83f943d9132cd294cc01758808559847de19f2972fa8a71bb6f67"
+  },
+  "crop": {
+   "file": "passed-in/EN16-2-jackal-raider-crop.png",
+   "w": 565,
+   "h": 389,
+   "bytes": 210956,
+   "sha256": "2383d5a1d810ae35c546bedec33c1ccbcd24882510e194c50cef970dc4e2494e"
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-jackal-raider-crop.png",
+  "of": "original/t1_look.png",
+  "ofSha256": "4feab5f328dd599c6edd0a8f6ac52e6f55d3fc577d31bf73319a07cb6b4a006e",
+  "box": [
+   34,
+   25,
+   1530,
+   1013
+  ],
+  "w": 1544,
+  "h": 1036,
+  "bytes": 1476271,
+  "sha256": "33ad562929fe292dafd666f4c2cd27ff34eb31ecee396b8d88e26537c2c7c8d7",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Run",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 225,
+   "quote": "Travels at Run with low, loping forward bounds, tail streaming flat behind and twin curved scimitars held ready"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+   "line": 229,
+   "quote": "Opening pose (held, and what breathes): 2 poses held and breathing"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 619,
+   "quote": "sits back on its haunches, wings drooped, tongue out, chain collar slack"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+  "line": 226,
+  "quote": "Painted apart: Right and left curved bronze scimitar arms"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "entry",
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 227,
+    "quote": "3 poses"
+   }
+  },
+  {
+   "clip": "rest",
+   "keys": [
+    "rest-1",
+    "rest-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 228,
+    "quote": "2 poses"
+   }
+  },
+  {
+   "clip": "opening",
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 229,
+    "quote": "2 poses"
+   }
+  },
+  {
+   "clip": "flinch",
+   "keys": [
+    "flinch-1",
+    "flinch-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 230,
+    "quote": "2 poses"
+   }
+  },
+  {
+   "clip": "death",
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3",
+    "death-4",
+    "death-5",
+    "death-6"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 231,
+    "quote": "6 poses"
+   }
+  },
+  {
+   "clip": "cutin-tell",
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 233,
+    "quote": "Tell (3 poses)"
+   }
+  },
+  {
+   "clip": "cutin-strike",
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 233,
+    "quote": "Strike (2 poses"
+   }
+  },
+  {
+   "clip": "cutin-recovery",
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 233,
+    "quote": "Recovery (3 poses"
+   }
+  },
+  {
+   "clip": "pounce-tell",
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 237,
+    "quote": "Tell (3 poses"
+   }
+  },
+  {
+   "clip": "pounce-recovery",
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 237,
+    "quote": "Recovery (3 poses"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN16-2-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Jackal Raider's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the lope, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 225,
+     "quote": "Travels at Run with low, loping forward bounds, tail streaming flat behind and twin curved scimitars held ready"
+    }
+   ],
+   "gait": "Run",
+   "pick": "three keys of the bound (gathered, the bound, the landing); the giant has no row of its own in the table of clips (`game-plan/ENEMIES-behaviours.md` l.624).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "figures": 4,
+   "keys": [
+    "pace-1",
+    "pace-2",
+    "pace-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the walk it rests at",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 225,
+     "quote": "Travels at Run with low, loping forward bounds, tail streaming flat behind and twin curved scimitars held ready"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "a walk of three keys beside the run, since the card's gait is Run and a giant in a rest stands or walks at Walk (the lead, Dec 4, 2026, 6:12 AM MT); the card names no walk, so these keys stand on the rule and not on a line of the card. The fourth key of the walk's loop is pace-2 again (pace-1, pace-2, pace-3, pace-2).",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 227,
+     "quote": "1: leaps low through the sand wall, twin scimitars swept back. 2: lands on all fours with claws carving the sand, indigo wrap flaring. 3: springs upright into a crouched prowling stance with a fierce snarl"
+    }
+   ],
+   "pick": "three keys, the card's three poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 3,
+   "keys": [
+    "rest-1",
+    "rest-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 228,
+     "quote": "1: hunched stalking stance, left scimitar low forward, right scimitar cocked back. 2: subtle weight shift from heel to toe"
+    }
+   ],
+   "pick": "two keys, the card's two poses; the sway of the tail, the rags and the glint of the eyes between them are small motion by code.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 229,
+     "quote": "Opening pose (held, and what breathes): 2 poses held and breathing"
+    },
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 229,
+     "quote": "1: drops back onto its haunches, both scimitar tips dragging in the sand, jaws wide and tongue lolling. 2: ribs heave visibly, ears pinned flat, tail curled slack on the floor"
+    }
+   ],
+   "pick": "two keys, the card's two poses: the breath in and the breath out.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 3,
+   "keys": [
+    "flinch-1",
+    "flinch-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 230,
+     "quote": "1: head snaps back with a yelp, bone shoulder trophy rattling, front blade jerking wide. 2: clawed feet skid back half a pace to catch balance"
+    }
+   ],
+   "pick": "two keys, the card's two poses.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutintell",
+   "piece": "cutin-tell",
+   "figures": 4,
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Cut-in, here Twin-Blade Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 233,
+     "quote": "Tell (3 poses): front clawed foot plants hard into the sand, head turning down the lane; hips drop low, tail pulling straight behind; both bronze scimitars cross tight beneath the chin, amber eyes locked"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "figures": 3,
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 233,
+     "quote": "Strike (2 poses across 0.30 s): travel pose, drives off hind legs stretched flat mid-lunge; impact pose, tears both scimitars outward in a wide cross-slash at the leading edge as damage starts"
+    }
+   ],
+   "pick": "two keys, the card's own count (`game-plan/ENEMIES-behaviours.md` l.157 gives the regular's move three; this card dresses it on a travel pose and an impact pose): a QUESTION to the lead, my pick the card.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "figures": 4,
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 233,
+     "quote": "Recovery (3 poses across 0.60 s): clawed feet skid apart throwing grit; haunches swing back under; head whips toward the knight"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncetell",
+   "piece": "pounce-tell",
+   "figures": 4,
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of Pounce Chain, here Dune-Pack Zigzag",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 237,
+     "quote": "Tell (3 poses before lunge 1): drops belly almost to the sand; claws dig deep launching pits; twin scimitars sweep back along the ribs"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "figures": 4,
+   "keys": [
+    "pounce-travel-1",
+    "pounce-strike-1",
+    "pounce-crouch-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "a lunge of Pounce Chain: its travel, its impact and the crouch between two",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 237,
+     "quote": "travel pose, airborne horizontal lunge down the 2.25 L lane (0.30 s, 7.5 L/s); impact pose, twin cross-slash at the leading edge (Hit each)"
+    },
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 237,
+     "quote": "plus 0.15 s low pivoting claw-land crouch held between lunges"
+    }
+   ],
+   "pick": "one key of the travel and one of the impact for all three lunges (the card: \"2 poses per lunge, used three times\") and one key of the crouch between two.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "figures": 4,
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 237,
+     "quote": "Recovery (3 poses across 1.0 s, open for `open_bonus_giant`): long sand-spraying skid on both heels; blades drop heavy at its sides; haunches sink low panting hard"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_deatha",
+   "piece": "death-a",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the death, its first three keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 231,
+     "quote": "1: 0.12 s hitstop freeze with a dust shockwave. 2: both curved scimitars fly loose and drop flat. 3: jackal stumbles forward onto both palms. 4: indigo wrap settles over its collapsing shoulders. 5: body rolls onto its side in the sand. 6: silhouette dissolves into fading desert dust over 1.0 s"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_deathb",
+   "piece": "death-b",
+   "figures": 4,
+   "keys": [
+    "death-4",
+    "death-5",
+    "death-6"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the death, its last three keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+     "line": 231,
+     "quote": "1: 0.12 s hitstop freeze with a dust shockwave. 2: both curved scimitars fly loose and drop flat. 3: jackal stumbles forward onto both palms. 4: indigo wrap settles over its collapsing shoulders. 5: body rolls onto its side in the sand. 6: silhouette dissolves into fading desert dust over 1.0 s"
+    }
+   ],
+   "pick": "the card's six poses as six keys on two sheets: the first is the body struck rigid for the hitstop, the last is the low remains the code fades; the shockwave, the dust and the fade are laid by code and by the effects, not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 4, 2026, 2:00 PM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN16-2-jackal-raider-crop.png",
+    "references/approved/Dusk Knight - Approved - EN16 - Scorched Wastes regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1536,
+   "h": 1024,
+   "bytes": 2359022,
+   "sha256": "4feab5f328dd599c6edd0a8f6ac52e6f55d3fc577d31bf73319a07cb6b4a006e",
+   "kept": true,
+   "why": "KEPT as the first look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; the scimitars heavier and notched. FAULT: the card's band of cracked war paint across the snout is not to be seen. The inside of the mouth and of the ear is pink, as the regular's is. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "cutin-recovery-1",
+  "cutin-recovery-2",
+  "cutin-recovery-3",
+  "cutin-strike-1",
+  "cutin-strike-2",
+  "cutin-tell-1",
+  "cutin-tell-2",
+  "cutin-tell-3",
+  "death-1",
+  "death-2",
+  "death-3",
+  "death-4",
+  "death-5",
+  "death-6",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "pace-1",
+  "pace-2",
+  "pace-3",
+  "pounce-crouch-1",
+  "pounce-recovery-1",
+  "pounce-recovery-2",
+  "pounce-recovery-3",
+  "pounce-strike-1",
+  "pounce-tell-1",
+  "pounce-tell-2",
+  "pounce-tell-3",
+  "pounce-travel-1",
+  "rest-1",
+  "rest-2"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}
