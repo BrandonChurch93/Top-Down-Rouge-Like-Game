@@ -8,6 +8,8 @@
 //                                                      and of its elite alone at the window's size
 //   --windows wide,ipad   only the windows named     --seed 2   another seed (1 where none is given)     --at 60   another second
 //   --out out/work/x      another folder under out/ for what it writes
+//   --row computer        the run in that cap row and not in the window's own (dev/rows.mjs: the wide window rides
+//                         computer, the iPad ipad, both phones phone, as the game's own run does): a control
 //   --probe 30,45,60      only says, for each second named, how many of each painted body stand in the view, which way
 //                         they move and how many elites are in the view
 //   --death 200            instead of the stills: ride to that second, then on to the first painted body that lies
@@ -98,7 +100,8 @@ try {
   for (const name of names) {
     const { width, height } = cfg.windows[name];
     // the cap row of the window, as the game's own run rides it (rows.mjs; O535, the lead's yes of Dec 3, 5:49 PM MT)
-    const row = pageRowOf(name);
+    // --row computer: the control, the run in another row than the window's own (which rides moved by the row alone)
+    const row = typeof a.row === 'string' ? a.row : pageRowOf(name);
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const outside = [];
