@@ -4,7 +4,7 @@
 // The tick of an input is the count of calls of step() before the call that takes it (state.run.gateTick):
 // PICK, because under a hand, a chest, Pause or a prompt no world tick runs (exact-rules F1), so the world
 // tick alone cannot order the inputs given under an overlay.
-import type { DataId, Tick } from './types';
+import type { DataId, HudRect, Tick } from './types';
 
 /**
  * The grid of steering: `steer` holds x and y as whole numbers from -STEER_GRID to STEER_GRID. A code
@@ -68,8 +68,10 @@ export type InputBody =
   /**
    * The window's logical camera rectangle changed, in thousandths of L (whole numbers), at 1.00x. See
    * RunStart.view. `hudTop` is the top HUD strip of that window in the same unit (work/CAMERA.md); absent is 0.
+   * R82: `hudOver` is the HUD's parts over the field in that window, in the same unit (types.ts, HudRect);
+   * absent is none. The window is told whole: an input without the list takes the list away.
    */
-  | { type: 'view'; w: number; h: number; hudTop?: number }
+  | { type: 'view'; w: number; h: number; hudTop?: number; hudOver?: HudRect[] }
   /**
    * The player changed an option that reaches the rules (PlayerOptions of types.ts). It holds the keys that
    * changed; a key that is absent stays as it stands. Taken at the gate of the call it comes in, under any

@@ -7,7 +7,7 @@
 // No number of the game is typed: the unit is the rider's hurt radius of the data; the sizes are counts of it.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { addHazard, clipCuts, clipStrays, clipWalls, firstHit, solidCapsule, solidCircle, solidGap, ticksOf } from '../../../src/sim/contract/index';
+import { addHazard, clipCuts, clipStrays, clipWalls, firstHit, solidCapsule, solidCircle, solidGap, ticksOf, wholeOf } from '../../../src/sim/contract/index';
 import type { Hazard, Shape, Solid, SolidClass, SolidShape, State } from '../../../src/sim/contract/index';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
@@ -81,6 +81,12 @@ function lattice(each: (x: number, y: number) => void): void {
   const span = Math.ceil((R + U) / STEP);
   for (let i = 0 - span; i <= span; i++) for (let j = 0 - span; j <= span; j++) each(C.x + i * STEP + STEP / 3, C.y + j * STEP + STEP / 5);
 }
+
+/**
+ * A long made-up run in one test (measured over 200 ms alone): the machine's time for it, under a loaded whole run
+ * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const HEAVY_TEST_MS = 60_000;
 
 describe('the walls\' clip of a mark\'s picture', () => {
   it('a mark no wall reaches is whole: no cut is given', () => {
@@ -196,7 +202,7 @@ function rowOfHazard(b: Bed, h: Hazard): DrawItem {
 /** Whether a place lies in the hazard's own shape, the walls not asked: the rider's own reading of a shape, for a point. */
 function inShape(h: Hazard, x: number, y: number): boolean {
   const p = { x, y };
-  return shapeTouchesRider(h.shape, p, p, 0);
+  return shapeTouchesRider(wholeOf(h.shape), p, p, 0);
 }
 /** Whether a place is within a hair of one of a sector's two straight sides, or of its hole's rim. */
 function onSide(h: Hazard, x: number, y: number): boolean {
@@ -266,7 +272,7 @@ describe('a hazard with the walls\' clip in the picture', () => {
       // The round mark, the ring and the tell are cut in every scene; so is one sector at the least.
       expect(cutOnes, scene.name).toBeGreaterThan(3);
     }
-  });
+  }, HEAVY_TEST_MS);
 
   it('no key, no cut: the same mark beside the same walls is whole; and a key with no wall near is whole', () => {
     const b = bed(ROOM);

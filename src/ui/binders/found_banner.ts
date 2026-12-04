@@ -47,6 +47,9 @@ export const bind: Binder = (elements, { state }) => {
   // No loan, no banner: the sample's weapon is not shown as this level's.
   if (weapon === null) { if (banner !== null) banner.hidden = true; return; }
   setVars(elements, KEY, { weapon: nameOf(weapon) });
+  // The words of another colour, and the words the breaker keeps whole on a line, are the name shown: the
+  // file's own `hl` is its sample's weapon (research/round7/compose/compose.py l.955; src/ui/line-break.ts).
+  for (const el of each(elements)) if (el.text_key === KEY && el.hl !== undefined) el.hl = [nameOf(weapon)];
   if (banner !== null) fadeTo(banner, shareAt(state.clock.tick));
   // The picture of the weapon, by the file's own way of naming it.
   for (const el of each(banner === null ? [] : [banner])) if (el.picture !== undefined) el.picture = el.picture.replace(/[^/]+(?=\.\w+$)/, weapon);

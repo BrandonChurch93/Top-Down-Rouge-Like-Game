@@ -2,13 +2,21 @@
 // against it ...; the rider slides along it"). The rider module holds him, in its step 5 (on main since
 // 07158ab); the boss module's stand-in is gone. These tests keep the wall true beside the boss's fight.
 // Every expected number is read from the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { STEER_GRID, createSim, firstRideStart, stubModules } from '../../../src/sim/index';
 import type { Modules } from '../../../src/sim/index';
 import { boss } from '../../../src/sim/boss/index';
 import { rider } from '../../../src/sim/rider/index';
 import { at, bossFixture, enter, hit, bossBody, rideTo, tickWithWall, warn } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time a test of this file may take: a test's own clock, no number of the game. It rides the real loop of
+ * the rules (createSim), so it has the long limit of the lead's rule of Dec 4, 1:22 AM MT, and none stands on
+ * vitest's own.
+ */
+const REAL_LOOP_MS = 240_000;
+vi.setConfig({ testTimeout: REAL_LOOP_MS });
 
 /** How far from the ring's centre the rider's centre may stand: the wall less his body. */
 function most(f: BossFixture): number {

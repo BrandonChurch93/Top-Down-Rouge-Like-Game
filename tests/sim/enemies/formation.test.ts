@@ -5,7 +5,7 @@
 // file's word in their bags: the test writes the word, as the side that sends a file does at a body's birth.
 // The last scene plays the two sides together: the real director sends a file (src/sim/director/file.ts)
 // and the rule marches it.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { CLOCKWISE, solidCircle } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, Hazard, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { SOUND_KEY_JOIN, enemyCards, levels, soundCueIsLoop, soundEndLines, soundTriggerLines, soundTriggers } from '../../../src/data/index';
@@ -20,6 +20,17 @@ import { onRuleLand } from '../../../src/sim/enemies/ruleland';
 import { makeBed as wavesBed } from '../director/driver';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 160 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const CARD = 'Geometric Formation, LA8 Swarmer, Skirmisher and Charger';
 const LAND = 'LA8';

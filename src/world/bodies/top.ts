@@ -8,7 +8,6 @@
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import type { BodyLine } from './index';
 import { PAINTED } from './index';
-import { ringScreenWidthPx } from './plan';
 import { eliteLines, veteranBit } from './regular';
 
 /** What a body's folder keeps beside its sheet. */
@@ -54,7 +53,7 @@ export function bodyTopOf(item: WorldItem, sink: WorldSink): number | undefined 
   const own = PAINTED.find((b) => b.id === item.look && b.forms.includes(item.form));
   if (!own || own.elite !== true) return top;
   const lines = eliteLines(), bit = veteranBit();
-  const worn = bit !== 0 && (item.flags & bit) !== 0 ? lines.ring(ringScreenWidthPx(sink.widthPx ?? 0, sink.heightPx ?? 0, sink.capRow)) : lines.rim;
+  const worn = bit !== 0 && (item.flags & bit) !== 0 ? lines.ring : lines.rim;
   const pixelL = sink.pixelL ?? 0;
   return top + Math.max(0, ...worn.map((line) => (pixelL > 0 ? line.px * pixelL : line.l)));
 }

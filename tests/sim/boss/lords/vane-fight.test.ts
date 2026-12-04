@@ -1,11 +1,18 @@
 // Castellan Vane's fight as a whole (game-plan/ENEMIES-lords.md l.38 to l.43, l.54): the loop of each phase in
 // its order and its time, the two gates and their breaks, the death, the mount won and the land opened, the
 // Rise again, and one fight from his warning to his death.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { owedSince } from '../../../../src/sim/boss/lords/index';
 import { TEST_WEAPON, enter, events, hazards, hit, kit, lordBody, lordFixture, own, rideRound, rideTo, stepLog, tick, ticks, toGate, toPhase, until, untilStep, view, warn } from './helpers';
 import type { LordFixture, StepLine } from './helpers';
 import { SHARED_PHASES, SHARED_SPACE, loopSeconds, take, takeWords } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const SECTION = 'Borderland Keep: Castellan Vane';
 

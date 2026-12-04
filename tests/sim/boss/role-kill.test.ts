@@ -6,13 +6,21 @@
 // Warlord, fades with it.
 //
 // No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { enemyById } from '../../../src/sim/contract/index';
 import type { LevelId } from '../../../src/sim/contract/index';
 import { warlordOwn } from '../../../src/sim/boss/warlord';
 import { bossBody, bossFixture, enter, hit, own, until } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** The first Warlord of the data, in its ring. */
 function warlord(): BossFixture {

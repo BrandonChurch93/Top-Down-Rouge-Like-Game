@@ -6,6 +6,436 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## The gates' main merged into both branches; rev 20 (keep) is the listed rev of the larger trial; the stride question read (Dec 4, 2026, 10:45 AM MT)
+
+- The lead's mail of 7:58 AM MT (STATED): rev 20, the keep side, e09f9e7f "is TAKEN for the larger trial as
+  the PAIR of the enemies' 90263d34 ..., in 40af1f84's place"; the one red (walls-ride, the stored ride
+  la1-1-none-seed-3) "is the enemies' rev moving the stored rides"; "the trial reads those files as
+  expected until then". The landing mail of 10:30 AM MT (STATED): main c4e49921, the list closes 11:15 AM,
+  "merge this main into it, tsc, your quick list alone, and mail me the FINAL FULL SHA".
+- agent/land-rules-78: main c4e49921 merged as 24b5f9517446836d12d0fb79b181e0eb98d7fee5 (no path of mine in
+  the merge: MEASURED, `git diff --name-only 878347f4 origin/main` names none of glamour.ts, its test,
+  formation.ts, ruleland.ts). MEASURED alone on 24b5f951: tsc exit 0 (10:31 AM MT); tests/sim/enemies,
+  tests/sim/director, tests/sound, 10:31:54 to 10:37:45 AM MT: 140 files, 2,191 passed, 1 todo, 0 failed.
+- agent/land-rules-78-keep: 24b5f951 merged as e0814f5bdb9d7bb56eaa8d67d9dfd87709af07ca. It compiles only
+  with the enemies' LandRule.keep, which is not on main c4e49921 (MEASURED: frame.ts there has no `keep`).
+  MEASURED alone on a scratch never pushed, 234aa827 = e0814f5b merged with the enemies' 90263d34: tsc exit
+  0 (10:38 AM MT); the same three folders, 10:38:44 to 10:44:43 AM MT: 148 files, 2,249 passed, 1 skipped,
+  1 todo, 1 FAILED: tests/sim/director/walls-ride.test.ts, the stored ride la1-1-none-seed-3 (13.1 s, no
+  time limit): the one the lead's mail names as the enemies' rev's.
+  SAID AS IT WAS DONE: that merge met two conflicts, neither in a file of mine, and the scratch alone holds
+  my joining of them: src/sim/enemies/index.ts, one import line of the contract's names (main's gates added
+  GATE_PASSER and stopsGround, 90263d34 added wholeOf: joined by name, all of both), and the enemies'
+  report (theirs). The enemies' own final on this main makes that merge its own way; my branch holds
+  neither file's change.
+- STORED RIDES: my rev moves none (the rule asks nothing off LA7; all nine rides are LA1.1).
+- THE LEAD'S QUESTION OF 7:58 AM MT, by reading, no run: "a way divided by a stride that a root or a full
+  slow can bring to 0" in glamour, ridges, shards and the land rules: NONE. Every division of
+  src/sim/enemies/glamour.ts, ridges.ts, shards.ts, formation.ts and ruleland.ts read (ruleland.ts has
+  none). No stride is a divisor in any of them: formation.ts l.514 is the one line that reads a stride
+  (`host.stride(e, fileGait())`) and it multiplies it (the file's march; a stride of 0 is a step of 0).
+  glamour.ts l.545 and l.546 divide the way to the copy by Note.left, a count of ticks set to at least 1
+  when the step begins and never read at 0 (the step ends on the tick it reaches 0), and a rooted body
+  leaves the function before that line (l.540); l.210, l.211, l.398, l.399 divide by a length tested
+  against 0 on the line before; l.219 by a length tested in the same line; l.276 by a length set to 1 where
+  it was 0; l.406 by the point's distance, greater than the feet's, which is greater than 0. ridges.ts l.73
+  and l.160 and shards.ts l.121 divide by a bearing's length tested above 0; ridges.ts l.106 and l.108 by
+  the ridge's half thickness (the card's number) and a count of at least 1; shards.ts l.116 and l.129 by
+  the flight's ticks and the flight's step (the card's numbers: no body's stride, no slow, no root).
+  The lords of lands 5 to 8 (archon.ts, monarch.ts, sovereign.ts, queen.ts, late.ts): no line reads a
+  stride, a slow or a root (searched by word).
+
+## Rev 22's whole run and hand-in (TAKEN for t39); the walls' main merged; rev 20's union run: one red, the enemies' stored ride (Dec 4, 2026, 7:56 AM MT)
+
+- REV 22 HANDED IN at 7:00 AM MT: agent/land-rules-78 40af1f84163bb986a0d40e5b7f15615a84398b2e. MEASURED,
+  ALONE (nothing beside it on this machine), on 40af1f84, 6:35:16 to 6:59:33 AM MT: `npm test` exit 0: 865
+  files, 12,944 tests: 12,878 passed, 6 expected fail, 0 failed, 51 skipped, 9 todo; tsc exit 0 (in it);
+  `npm run build` exit 0. tests/world/kit/ui_kit.icon.test.ts did not red. TAKEN for t39 in 648a7b5e's place
+  by the lead's mail of 7:17 AM MT (STATED): "Your pick on how the last case is told stands as marked. The
+  Wisp walk-on stays with D after O1041".
+- The elites' agent (6:59 AM MT, STATED): no line of its hand moves; its test of the Huntsman's whole walk
+  comes in its first rev cut from the main that holds rev 22. The enemies' agent (6:40 AM MT, STATED): the
+  Wisp's walk-on on 'wait' is "a rev of mine after O1041, red first".
+- THE WALLS' MAIN 878347f4 merged into agent/land-rules-78 as c7cdc69d2f17f412d88a567371c07a58050405aa
+  (7:18 AM MT; no path of mine in the merge). MEASURED alone on c7cdc69d, 7:18:44 to 7:24:34 AM MT: tsc
+  exit 0; tests/sim/enemies, tests/sim/director, tests/sound: 139 files, 2,173 passed, 1 todo, 0 failed.
+  No second whole run is made on it: the final sha is owed on the gates' landed main (the lead, 7:17 AM).
+- A run thrown away, both times named: 7:01:06 to 7:18:18 AM MT, a whole run of the keep side's union on
+  the main before the walls (scratch d41228de), stopped by me when the walls' landing mail came.
+- REV 20 (the keep side), agent/land-rules-78-keep e09f9e7fa7144e2013d41e422c998a8317dc15b9 (4d3e4430 with
+  rev 22 and main 878347f4 merged). MEASURED, ALONE, on a scratch never pushed, 84bb53ef = e09f9e7f merged
+  with the enemies' handed 90263d348a36d4d987cc50c71d6cf46ed7114ebe and with ELITES 23
+  05bf7aa690d9a15e3e853529857f50e4a0eecb44: tsc exit 0; the whole `npm test` from 7:25:05 to 7:51:54 AM MT,
+  exit 1: 890 files, 13,392 tests: 13,321 passed, 6 expected fail, 1 FAILED, 52 skipped, 12 todo; `npm run
+  build` exit 0.
+  THE ONE RED, in no file of mine: tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride
+  replays/la1-1-none-seed-3.json of LA1.1 plays equal at every checkpoint and at its end" (index 24; 12.1 s,
+  no time limit). RED WITHOUT ANYTHING OF MINE: MEASURED at 7:55 AM MT on main 878347f4 merged with 90263d34
+  alone (scratch 3ce90ce2, never pushed): that file, 1 failed, 4 passed. The lead's mail of 7:17 AM MT names
+  it (STATED): the enemies' t39 rev "moves all 9 stored rides by the lane's mark: the capture makes them
+  anew at t39's push". On 84bb53ef after the run: glamour.test.ts, rule-keep.test.ts and the elites' two
+  pair files: 4 files, 84 passed, 1 skipped, 0 failed.
+  So the keep side is green but for the ride the enemies' rev moves. Laid before the lead with my pick.
+
+## Rev 22: O1029, the other reading: the card's range is asked of the copy's point (Dec 4, 2026, 6:35 AM MT)
+
+The lead's ruling of 6:12 AM MT (STATED, word for word in src/sim/enemies/glamour.ts at `start`): "While a
+fully formed copy stands, the card's range is asked of the copy's point and not of the boots. A carrier
+whose point is still too far goes on approaching with its copy though its boots are in range ..., then
+steps, and gives its whole tell from there. The copy ends and the plain attack is tried from the boots ...
+where the point fails by aim, terrain, view, the way out or the swept path; where it lies nearer than the
+card's least range; and where approaching does not bring it into range: a carrier that can come no nearer
+never holds its card for the copy. How that last case is told is the land rules' agent's marked pick".
+
+- Code: 9daa2af4 (src/sim/enemies/glamour.ts and its test), cd5739e8 (one more test), merged with
+  origin/main 94be93b7 as a4fa879d (main moved in no path of src or tests since 20f1bbd5: MEASURED,
+  `git diff --name-only 20f1bbd5 origin/main -- src tests` prints nothing). Two files of mine, no other.
+- WHAT THE RULE DOES NOW, in `start`, where the card may begin from the feet and not from the point: it
+  takes the tick with no place (LandRule.start's wait, the frame's 'wait': "no card begins on this tick and
+  the body moves as ever") while the point is only too far and the approach brings it in; else the copy
+  ends ('end', no pop, no step) and the card is the feet's on that tick. Neither feet nor point: the copy
+  stays, as before. The point in range: the step, as before.
+- PICK (the ruling's own: "How that last case is told"; ENEMIES-behaviours.md l.595), three askings:
+  1. `reaches`: the point stands farther from the rider than the feet, and the hand says yes to its card on
+     the point's bearing at a distance the point comes to on the body's straight walk to the rider (the
+     feet's own distance, or the nearest the point comes with the body pressed to the knight, whichever is
+     farther). A no is the aim's, or a point no walk brings in.
+  2. Note.came: the body came nearer the rider over the last tick (read in `look`, once a tick, before any
+     body thinks). At a solid, rooted, held, strafing, outrun: the copy ends at the first asking after a
+     tick that brought it no nearer; a carrier that stood there already is held no tick.
+  3. The copy is whole and the body's way to it is free (as for the step).
+  To undo: the branch's old two lines, named in the doc.
+- RED FIRST (MEASURED, glamour.test.ts on rev 21's src 0f81fca5 with the new tests): 4 red of the 7 new:
+  the Gloam Hound in the real loop (waits, comes nearer, steps, tells from the point), the straight walk by
+  the test's hand (three waits, then the step on the first tick the point is in range), the Will-o'-Wisp's
+  first thought in its band, the carrier at a solid. The three green there are the last case's, each red on
+  a control: with `reaches` taken out, "pressed to the knight" (by hand) and the Glamour Changeling's walk
+  (real loop) red, and the old aim test too; with Note.came taken out, the solid test and "stood at a solid
+  already" red. On rev 22: glamour.test.ts 59 passed, 1 todo; tests/sim/enemies, tests/sim/director and
+  tests/sound at 9daa2af4: 133 files, 2,103 passed, 1 todo, 0 failed (6:29 AM MT). tsc exit 0.
+- One test of mine re-named, no expect of it taken out: "ends the copy and tells from the feet where ... the
+  point is out of range" was in truth the aim's no (the point lay nearer than the feet, in range, across the
+  rider's line from the Hound's half: MEASURED feet 1.594 L, point 1.357 L); it says so now and expects it.
+- THE PAIR (MEASURED on scratches never pushed): rev 22 with the elites' 625ab109 (760be07e): tsc 0;
+  tests/sim/enemies/elites and glamour.test.ts: 42 files, 789 passed, 1 skipped, 1 todo, 0 failed. With the
+  elites' newer 82a18a40 (23396a9c): its two pair files and mine, 3 files, 73 passed, 1 skipped, 1 todo.
+  NO LINE OF THE ELITES' MOVES. The Huntsman in the real loop on that union, walking at a standing rider
+  (a probe, not kept): he waits from boots 4.190 L, comes on with his copy, and steps at boots 4.083 L with
+  the point at 4.195 L (his card's range 4.20 L); his tell begins at the point. The ruling's own figures.
+- THE THREE REGULARS in the real loop (MEASURED): the Hound waits and steps where its copy stands on its
+  own half of the rider's line (its flank walk brings the point in); the Changeling's copy ends on the tick
+  its feet are in range (pressed to the knight its point is hypot(body + rider, offset) from him, farther
+  than its Snap reaches); the Wisp waits on its first thought in the band, and its hand then strafes
+  (skirmisher.ts, "in the band with no place to shoot from", the enemies' file): it comes no nearer, and
+  its Bolt begins from the feet 4 ticks after that first thought, the copy ended.
+  NOT DONE, not mine: a Wisp that goes on approaching in its band while the rule waits is one line of the
+  enemies' hand (on 'wait', the pursuit instead of the strafe). Told to the enemies' agent.
+- THE STORED AND JUDGED RIDES THAT MOVE: NONE. All nine are of LA1.1 (MEASURED, each file's `level`:
+  replays/la1-1-all-seed-0.json, la1-1-none-seed-0.json, la1-1-none-seed-3.json; judged/la1-1-none-seed-
+  20261202-ipad, -phone-sideways, -phone-upright, -wide, 20261203-phone-upright, -wide), and the rule asks
+  nothing of a body off LA7 (ruleland.ts; the test "asks the land first"). The capture's agent remakes none.
+- The whole run alone on a4fa879d and the hand-in: the next entry.
+
+## Rev 20's whole run on the union with the enemies' candidate: three reds, none of rev 20 (Dec 4, 2026, 5:48 AM MT); no file of the game moved; not handed in
+
+Rev 21 (648a7b5e) is TAKEN for t39 in b970e87e's place (the lead's mail of 5:19 AM MT, STATED), one pair with
+the elites' 625ab109. Rev 20 by the same mail: "rides t39 on its own sha beside this one, as a pair with D's
+enemies-t39 rev that holds LandRule.keep, when its whole run on the union with D's handed sha is green".
+
+- The keep side now holds rev 21 too: agent/land-rules-78-keep 155e4e11 (4d3e4430 merged with 648a7b5e).
+- MEASURED, ALONE (nothing beside it on this machine), on a scratch never pushed, 05a1d456 = 155e4e11 merged
+  with origin/agent/enemies-t39 0ca0f86d (not handed in by its owner; it holds the walls' revs) and with the
+  elites' 625ab109: tsc exit 0 (5:17 AM MT); glamour.test.ts, the elites' two pair files, rule-keep.test.ts
+  and kept-note.test.ts: 5 files, 79 passed, 0 failed, 1 skipped. The whole `npm test` from 5:17:31 to
+  5:42:57 AM MT, exit 1: 889 files, 13,334 tests: 13,261 passed, 6 expected fail, 3 FAILED, 52 skipped,
+  12 todo. `npm run build` after it: exit 0.
+- THE THREE REDS, none in a file of mine, and each RED ON THE ENEMIES' 0ca0f86d ALONE (MEASURED 5:43 to
+  5:47 AM MT on that sha checked out with nothing of mine, the three files alone: 3 failed, 15 passed):
+  - tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride replays/la1-1-none-seed-3.json of LA1.1
+    plays equal at every checkpoint and at its end" (index 24); red there at 3:27 AM MT too (dac94f8b).
+  - tests/sim/enemies/land-rules-ride.test.ts, "O771: on no tick does a crest stand with no live ridge of
+    its footprint and its end under it" (expected 120 to be 0).
+  - tests/sim/weapons/stormward_snares.real.test.ts, "the ride" (expected 'death' to be null).
+  Told to the enemies' agent in one mail. No time limit among them (12.0 s, 0.01 s, 21.1 s).
+- SO: rev 20 is not handed in. It waits for the enemies' handed sha; its whole run is made again on that union.
+
+## LAND RULES 7-8 rev 21 (on agent/land-rules-78), Dec 4, 2026, 5:17 AM MT: the Huntsman's step and the cue that listens for it (the sound's finding on L078), one test; rev 20 (the kept copy) stands on a branch of its own
+
+On rev 19 (b970e87e, TAKEN for t39 by the lead's mail of 4:46 AM MT, with its three picks; O1029 RULED there:
+"KEEP, your pick, nothing built"). One commit of work, 00e9a2c5: tests/sim/enemies/glamour.test.ts alone.
+
+- THE FINDING (the lead's mail of 4:50 AM MT, from the sound's agent, the map's row O758, STATED): "the
+  Huntsman's L078 line has no sender: copyStep is sent at src/sim/enemies/glamour.ts l.409 alone, for the
+  three regular carriers". That was main as it stood: the rule named the three regulars alone.
+- THE ANSWER, MEASURED: the sender is that same line of the rule's `start`, for every carrier, and since rev
+  18 the Huntsman is one; his hand reaches it through the frame (Host.ruleStart; the elites' side). No line
+  of src moved. One test pins it from the rule's side ("the Huntsman of the Glade's step says the word once,
+  by his own number and his body's id, and one line of the data's cues listens for that body's step"): the
+  rule's start, asked as his hand asks it with his copy whole, says `copyStep` once with his id and his
+  body; exactly one cue of the data's lines listens for `<his body>|copyStep`, and it is the cue of the three
+  regulars' step (l.601, "the same ... cues"). No id of a cue is typed.
+  RED CONTROL, 1 of 1: with his name taken out of the rule by a throwaway edit (main's state) the test is
+  red; with rev 18's line it is green. glamour.test.ts: 52 green, 1 todo. Told to the elites' agent in one
+  mail (4:52 AM MT): the line is mine, nothing for it to build; its own test of the pair measures the same.
+- MEASURED, ALONE (nothing beside it on this machine), on 00e9a2c5 (rev 21 on main 20f1bbd5): the whole
+  `npm test` (tsc first, exit 0) from 4:51:45 to 5:16:02 AM MT, exit 0: 865 files of 865, 12,937 tests:
+  12,871 passed, 6 expected fail, 0 failed, 51 skipped, 9 todo. `npm run build` after it: exit 0.
+- REV 20, NOT HANDED IN YET: branch agent/land-rules-78-keep 4d3e4430 (on rev 19): the rule's `keep: KEY`
+  (l.598, "No second copy ... boss withdrawal"; ENEMIES-bosses.md l.71) and two tests in the todo's place.
+  It is one side of a pair with the enemies' `LandRule.keep` (agent/enemies-t39, not on main) and does not
+  compile alone on main. RED FIRST, 2 of 2, on a scratch never pushed (the tests with the enemies' b2b5c9d3,
+  before the rule's word: [17, 'copy'] for [0, 'over'] in both); with the word and the elites' 625ab109 on
+  that scratch at 4:48 AM MT: tsc exit 0; glamour.test.ts, the elites' two pair files, the enemies'
+  rule-keep.test.ts and the director's kept-note.test.ts: 5 files, 78 passed, 0 failed, 1 skipped.
+  (Without the elites' 625ab109 that union's tsc names one line, src/sim/enemies/elites/play.ts l.1005, a
+  hazard's shape with a hole: not mine, and mended on the elites' branch.)
+  A whole run of it was begun at 4:48:30 AM MT and STOPPED BY ME at 4:49:21 AM MT, unfinished, when the
+  lead's line on L078 came: no count of it stands. Its whole run follows this entry's push.
+
+## LAND RULES 7-8 rev 19 (on agent/land-rules-78), Dec 4, 2026, 4:37 AM MT: on the landed main (t38, 20f1bbd5); my readers of a hazard's shape take a shape with a hole; HANDED IN for t39
+
+On rev 18b (92451843, its whole run in the entry below). Two commits of work and one merge: c25dbeb3 (rev 19's
+code), dfe696b4 (origin/main 20f1bbd5 merged in, t38 landed by the lead's mail of 4:10 AM MT), then this entry.
+
+- WHY (the lords' first builder's mail of 4:03 AM MT, STATED; the contract's probe, never handed in,
+  origin/agent/contract-flip-probe 3923326e): the contract means to flip `Hazard.shape` from AnyShape to
+  HazardShape (AnyShape or a shape with a hole, CONTRACT 3C). MEASURED by me on a scratch never pushed (rev
+  18b merged with the probe; tsc): 114 lines in my files. 96 of them pass a shape to `inside` of
+  tests/sim/boss/helpers.ts (not mine) and 3 pass a list to the lords' frame (not mine; STATED by its owner
+  that its mends clear them). 15 were mine to mend: 13 in six lords' test files, 2 in src/sim/enemies/glamour.ts.
+- BUILT, to compile on both sides of the flip (MEASURED: tsc exit 0 on this tree; on the scratch with the probe
+  none of the 15 is left):
+  - src/sim/enemies/glamour.ts, `meets`: the copy's "existing danger edge" (ENEMIES-behaviours.md l.594) on a
+    warning with a hole is read by the contract's one rule, `touchesHoled`, over the frame's own test of the
+    whole. PICK (l.594 names no shape with a hole; LA7-gloaming-glade.md l.53, l.54: the floor in the hole is
+    clear): a copy whose whole disk lies in the hole stands on no warning; with any part over the hole's edge it
+    is on it. To undo: the frame's test of `wholeOf(shape)`.
+    RED FIRST, 1 of 1 (tests/sim/enemies/glamour.test.ts, "reads a warning with a hole by the contract's
+    rule"): before the mend the copy stood on the body of such a warning (the frame's test read a shape it
+    does not know as no touch); 51 green and 1 todo after it.
+  - tests/sim/boss/lords/monarch-cards.test.ts, queen-cards.test.ts (`turned`, `room`) and archon-fight,
+    monarch-fight, queen-fight, sovereign-fight (the bot's `marks`): the shape is read by `wholeOf`. PICK
+    (CONTRACT 3C, wholeOf: "wrong toward danger only"): a hole is taken for no room and no shelter; no lord of
+    lands 5 to 8 lays a shape with a hole, so no expect moved.
+- MEASURED, ALONE (nothing beside it on this machine; a mail that came at 4:31 AM MT was read after it), on
+  dfe696b4 (rev 19 merged with main 20f1bbd5), the tree handed in but for this entry: tsc exit 0 (4:10 AM MT);
+  the whole `npm test` from 4:11:12 to 4:35:33 AM MT, exit 0: 865 files of 865, 12,936 tests: 12,870 passed,
+  6 expected fail, 0 failed, 51 skipped, 9 todo. `npm run build` after it: exit 0.
+  The landed main by the lead's count: 12,867 passed; mine holds three tests more (rev 18's two, rev 19's one).
+- THE PAIR (the second hand's side, agent/elites; "The two sides ride ONE trial"): MEASURED at 4:11 AM MT on a
+  scratch never pushed (dfe696b4 merged with origin/agent/elites 78f5fac3): tsc exit 0; glamour.test.ts with
+  its glamour-pair.test.ts and glamour-step.test.ts: 3 files, 66 passed, 0 failed, 1 skipped, 1 todo. Its
+  branch stands at 86e1a4c4 since (the landed main merged in, STATED by its subject). The whole run of the
+  pair on the trial's tree is the entry below (868 files; vitest's line: 12,895 passed, 6 expected fail).
+- A QUESTION OF THE GAME, laid under the lead by the mapper as O1029 (the second hand's finding, STATED in its
+  report ELITES 22): a Huntsman who walks straight at a rider who stands never steps, because the copy stands
+  beside his walk and so its point is always farther from the rider than his feet; on the first tick his feet
+  are in range the point is not, and the rule ends the copy and tells from the feet. That is l.595 as written:
+  range is named among the tests of the copy's point, and only "a slot or `StartGap`" keeps the approach.
+  MY PICK: keep it, nothing built. The other reading, if ruled: a point that fails by being too far alone keeps
+  the approach as a missing slot does (one branch of `start`; red first).
+- NOT DONE: O548 (the copy kept over an elite's withdrawal: my side is built on a scratch on the enemies'
+  `LandRule.keep`, which is not on main; the todo stands); F1 Boreal Sweep's mark; the Giant Gloam Hound and
+  the Horse-Thief's named hounds (l.601) not asked of me; O504's second half UNKNOWN.
+
+## Rev 18b's whole run, the pair as it rides (Dec 4, 2026, 4:07 AM MT); no file of the game moved
+
+- MEASURED, ALONE (nothing beside it on this machine from its first second to its last; a mail that came at
+  4:03 AM MT was read after it): a scratch never pushed and never handed in, 2dda70da = this branch's
+  92451843 merged with origin/trial/t38 aeaaa6a4 and with the second hand's side origin/agent/elites
+  83c757ce. tsc exit 0 at 3:40 AM MT; the whole `npm test` from 3:40:54 to 4:05:17 AM MT, exit 0:
+  868 files, 12,962 tests: 12,901 passed, 0 failed, 52 skipped, 9 todo. `npm run build` after it: exit 0.
+- The kit's `tests/world/kit/ui_kit.icon.test.ts` that timed out on vitest's own 5,000 in rev 17's whole run
+  was green in this one; it still names no limit of its own on trial/t38 (not my file; for the landing mail).
+- STATED by the second hand's agent (its report, ELITES 22): its own whole run of 83c757ce on the trial tree,
+  and my mend measured with its side. Its branch moved since to 78f5fac3: MEASURED by `git diff --stat
+  83c757ce origin/agent/elites`, one file, its report; the code I ran is the code it holds.
+- KNOWN, not built (the lords' first builder's mail of 4:03 AM MT, STATED): when the contract's flip of
+  `Hazard.shape` to `HazardShape` lands, 13 lines of my lords' test files read a shape that may be holed
+  (monarch-cards 4, queen-cards 5, archon-fight, monarch-fight, queen-fight, sovereign-fight 1 each), and
+  0 lines of my src. Measured and mended in the next entry if it can be written to compile on both sides.
+
+## LAND RULES 7-8 rev 18b (on agent/land-rules-78), Dec 4, 2026, 3:40 AM MT: the Huntsman's copy test stands him out of his card's range (the second hand's agent's finding)
+
+On rev 18 (4a202bae). One test of mine moved (tests/sim/enemies/glamour.test.ts); no file of src.
+
+- THE FINDING (the second hand's agent's mail of 3:37 AM MT, MEASURED by it tick by tick on its scratch of
+  its agent/elites 83c757ce and my 4a202bae): my new test "shows the Huntsman of the Glade no copy in his
+  arrival grace and one on the first tick after it" stood him where his walk through the grace brought him
+  into his Spear-Vault's range on the copy's own tick. On my sha alone his card began there and the test
+  passed by one tick; with its side in, the hand asks the rule's `start` first, the copy is not whole, the
+  card may begin from the feet, and the copy ends (l.595): [0, 'over', 0] for my [1, 'copy', 1]. The rule was
+  right and the test's place was wrong.
+- THE MEND: he is put farther to the side, and the test now says its own ground: on the copy's tick he
+  stands farther from the rider than his Spear-Vault's `range_L` (read by name, elites/reads.ts), and a tick
+  later he is between cards with his copy standing.
+- MEASURED (3:40 AM MT): on this tree tsc exit 0, glamour.test.ts 50 green and 1 todo; on a scratch never
+  pushed (this rev merged with origin/agent/elites 83c757ce) tsc exit 0 and glamour.test.ts with the second
+  hand's glamour-pair.test.ts and glamour-step.test.ts: 3 files, 65 passed, 0 failed, 1 skipped, 1 todo.
+- Rev 18's whole run was begun at 3:34 AM MT and STOPPED BY ME at 3:38 AM MT, unfinished, when the finding
+  came: no count of it stands. The whole run of this rev is made on a scratch of this rev, origin/trial/t38
+  and the second hand's side, as the pair rides ("The two sides ride ONE trial"), alone; in the next entry.
+
+## LAND RULES 7-8 rev 18 (on agent/land-rules-78), Dec 4, 2026, 3:34 AM MT: the Huntsman of the Glade carries Fae Glamour (one side of a pair with the second hand's agent, for t39); rev 17's whole run
+
+A candidate for t39, on rev 17 (7e977696). Asked by the second hand's agent (elites_builder; its mail of
+3:24 AM MT, which quotes the lead's yes of 3:23 AM MT: "one rule and one cap ... no second copy of the rule in
+your folder. The two sides ride ONE trial"; rows O451, O479, O643). Two files of mine moved:
+src/sim/enemies/glamour.ts, tests/sim/enemies/glamour.test.ts. No file of another owner.
+
+- `GLAMOUR_NAMED` (new, exported): 'Huntsman of the Glade' (ENEMIES-behaviours.md l.601; ENEMIES-elites.md
+  l.439). `carriesGlamour` answers yes for him as a named elite of the enemies, on the rule's land (the
+  rule's calls ask `onRuleLand` first, as before), and for no other form of his body; no other body carries
+  the rule as a named elite. The answer for a named elite is kept apart from the body's as a regular.
+- What follows from it in this file with no further line, MEASURED in the real module: after his arrival
+  grace he is shown one copy, a circle of his radius with no mark, at the rule's offset for his radius, and
+  it holds one place of `LandRule.FaeGlamourCap` beside the regulars' and the elites'.
+- NOT MINE: where his Glamour Spear-Vault asks the rule's `start` (the step) is the second hand's file
+  (elites/play.ts, by its mail). Until that side is in, his copy ends with no step when his first card
+  begins (`look`: a copy whose body is in a card), as l.594 says of a card begun with no step.
+- RED FIRST, MEASURED (3:29 AM MT): 2 red of 2 with the name written and not read; after, the file's 50 green
+  and its 1 todo. No expect moved.
+
+### MEASURED
+
+- REV 17's WHOLE `npm test`, on the scratch 361c0030 (never pushed: 7e977696 merged with origin/trial/t38
+  aeaaa6a4), niced and ALONE (nothing beside it on my machine but the loop that waited for its end),
+  2:43:38 to 3:08:26 AM MT: exit 1; 865 files, 12,933 tests: 12,872 passed, 1 failed, 51 skipped, 9 todo.
+  THE ONE RED is a time limit and no file of mine: tests/world/kit/ui_kit.icon.test.ts (on trial/t38, not on
+  main), "the kit ships the web's files byte for byte under icon/ ...": "Test timed out in 5000ms"
+  (5,114 ms); run again alone at 3:09 AM MT: the file's 7 green, that test 2,058 ms; in the whole run of
+  2:14 AM MT it took 1,705 ms. It names no limit of its own (vitest's 5,000). After it on the same tree:
+  `npm run build` exit 0, `npx tsc --noEmit -p .` exit 0.
+- This rev's tree (3:30 to 3:33 AM MT, alone): tsc exit 0; `npx vitest run tests/sim/enemies
+  tests/sim/director tests/sound`: 124 files, 1,952 tests: 1,951 passed, 0 failed, 0 skipped, 1 todo.
+- This rev's whole `npm test` and build: on the scratch, alone, after this push; in the next entry and the
+  hand-in mail.
+- O548, glamour's side of `LandRule.keep`, built on a second scratch (never pushed: rev 17 merged with the
+  enemies' agent's origin/agent/enemies-t39 dac94f8b) and kept as a patch, not on this branch (the key does
+  not compile before the frame has it): `keep` on glamour's rule, and two played tests in place of the todo
+  (an elite whose copy was popped, and one whose copy stood, withdrawn and returned: no second copy, the
+  chance over, no place of the cap held; a fresh elite beside it is shown one). RED FIRST 2 of 2, then the
+  file's 50 green; tests/sim/enemies and tests/sim/director there: 128 files, 2,049 tests: 2,048 passed,
+  1 failed. THE ONE RED is not mine, MEASURED: tests/sim/director/walls-ride.test.ts, "the stored ride
+  replays/la1-1-none-seed-3.json of LA1.1 plays equal at every checkpoint and at its end" (index 24), red
+  the same on origin/agent/enemies-t39 dac94f8b alone in my clone (3:27 AM MT) and with my two files stashed.
+
+### PICKS
+
+1. glamour.ts, `GLAMOUR_NAMED` (l.601 names three, "The Huntsman, Giant Gloam Hound and Horse-Thief's named
+   hounds"; one was asked): the Huntsman alone; the other two are bodies of a fight and wait for their
+   owners' word. To undo: add the name.
+
+### NOT DONE
+
+- O548 on this branch: waits for `LandRule.keep` on main (the patch above is ready).
+- The Giant Gloam Hound and the Horse-Thief's named hounds (l.601): not asked, not built.
+- As rev 17 for the rest.
+
+## LORD 5-8 and LAND RULES 7-8 rev 17 (on agent/land-rules-78), Dec 4, 2026, 2:44 AM MT: every test file of mine names its time limit (the lead's rule of 1:22 AM MT); rev 16's whole run
+
+A candidate for t39, on rev 16 (410b337b). Nineteen test files of mine moved, no file of src, no expect, no
+file of another owner.
+
+- The lead's rule (1) of 1:22 AM MT: "A test's time limit is a named number of milliseconds of its own: at
+  least 240,000 for a test that rides the real loop ...; none stands on vitest's own 5,000." Rev 15 gave it
+  to its one new file. MEASURED at 2:20 AM MT on this branch: of my other test files, twelve named no limit at
+  all (vitest's own 5,000 stood for their tests), four named 120,000 for the file (ride-la5-10 to ride-la8-10),
+  two named 60,000 for some tests (archon-cards `BY_HAND_MS`, over-ride-late `OVER_RIDE_MS`), and
+  formation.share.test.ts read the level's length in steps as milliseconds.
+- Now each of the nineteen names `FILE_LIMIT_MS` (240,000) and sets it for the file (`vi.setConfig`), with the
+  file's longest test of the whole run in its comment; `BY_HAND_MS`, `OVER_RIDE_MS` and formation.share's
+  `LIMIT` are that number. The files: tests/sim/boss/lords/ monarch-cards, monarch-fight, archon-cards,
+  archon-fight, queen-cards, queen-fight, sovereign-cards, sovereign-fight, over-ride-late, m9-late,
+  march-late, sound-rows-late, ride-la5-10, ride-la6-10, ride-la7-10, ride-la8-10 (.test.ts);
+  tests/sim/enemies/ glamour.test.ts, formation.test.ts, formation.share.test.ts.
+- NOT MINE, said and not touched: the rides of ride-la5-10 to ride-la8-10 are the first lords' agent's suite
+  (ride-suite.ts), which names `RIDE_MS` 60,000 for each of its tests itself; a test's own limit stands before
+  the file's, so those rides keep 60,000 until that file moves. MEASURED in the whole run below: the longest
+  of them took 7,461 ms (ride-la7-10). The same for lord-suite.ts.
+- The nearest to a limit, MEASURED: archon-cards' "where the nearer axis of the phase's kind leaves no room to
+  answer ..." took 4,598 ms in the whole run below (4,267 ms in rev 15's, 4,194 ms in rev 14's); it has named
+  60,000 since Dec 3 and names 240,000 now.
+
+### MEASURED
+
+- REV 16's WHOLE `npm test`, on the scratch 80b776bb (never pushed: 410b337b merged with origin/trial/t38
+  aeaaa6a4), niced, 2:14:46 to 2:39:31 AM MT: exit 0; 865 files, 12,933 tests: 12,873 passed, 0 failed,
+  51 skipped, 9 todo. NOT ALONE, and said so by the lead's rule (2): in its first six minutes I read files
+  beside it (greps of test files and `git show` of the enemies' agent's branch, each under a second; no test,
+  no build, no tsc). The run alone is this rev's, below; this one stands here as it is and is not handed in.
+- This rev's tree (2:41 to 2:43 AM MT, alone): `npx tsc --noEmit -p .` exit 0; `npx vitest run
+  tests/sim/boss/lords tests/sim/enemies/glamour.test.ts tests/sim/enemies/formation.test.ts
+  tests/sim/enemies/formation.share.test.ts`: 61 files, 953 tests: 952 passed, 0 failed, 0 skipped, 1 todo.
+- Rev 16's wider folders (tests/sim/boss, tests/sim/integration, tests/scenes, tests/ui,
+  tests/tools/gate2.test.ts, tests/sound/pairing.test.ts; on 410b337b, 2:02 to 2:10 AM MT, alone): 330 files,
+  4,617 tests: 4,567 passed, 0 failed, 42 skipped, 8 todo.
+- This rev's whole `npm test` and build: on the scratch, alone, after this push; the count is in the next
+  entry and in the hand-in mail.
+
+### PICKS
+
+1. to 19. `FILE_LIMIT_MS` in each of the nineteen files: the least the lead's rule names for a test that rides
+   the real loop; the ride's time stands in each file's comment.
+
+### NOT DONE
+
+- As rev 16. O548: the enemies' agent's `LandRule.keep` stands on agent/enemies-t39 2bc03b77 (its mail of
+  2:13 AM MT; "a candidate for t39, NOT handed in; it stands on the walls' rev"). Glamour's side is built on
+  it when it is on main: the key does not compile before.
+
+## LORD 5-8 rev 16 (on agent/land-rules-78), Dec 4, 2026, 2:01 AM MT: the mark of Glass Faults' two arms (O822, the rest); rev 15's whole count; O762 measured
+
+A candidate for t39 (the lead's mail of 1:53 AM MT), on rev 15 (1ffa7491, in t38 as it is). One file of src
+of mine moved (src/sim/boss/lords/sovereign.ts), one test file of mine; no file of another owner.
+
+- F5 Glass Faults (ENEMIES-lords.md l.428): each of its two arms now carries a box of the family its Tell
+  names ("Two joined Bolt lines forming an elbow", l.431: 'boltLine'), set by the frame's `printLane` (the
+  first lords' agent's, called and not changed). What hurts, what is told and what the way out asks is the
+  same capsule as before. The placements are built from their two directions kept by name, so that the arm
+  picked knows the aim its box lies along; the order tried is the order of before.
+- tests/sim/boss/lords/lane-marks-late.test.ts: F5 joins land 5's line (the same measure: at every tick the
+  arm carries a box of its family, the capsule told or hurting lies wholly inside it, the card is seen told,
+  hurting and told whole). No new test; the file's count stays four.
+- RED FIRST, MEASURED (1:59 AM MT): before the code, 1 red of 4 ("Glass Faults, tell, hazard 52: no mark");
+  after, 4 green; in the three rides the arms were told on 2,144 ticks and hurt on 1,800 (the test's own print).
+
+### MEASURED
+
+- Rev 15's whole `npm test` (on 1ffa7491, niced and alone, nothing beside it, 1:34 to 1:57 AM MT): exit 0;
+  808 files, 12,170 tests: 12,110 passed, 0 failed, 51 skipped, 9 todo.
+- This rev's tree, 2:01 AM MT: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0 (alone).
+- `npx vitest run tests/sim/boss/lords` (2:00 AM MT, alone): 58 files, 845 tests: 845 passed, 0 failed,
+  0 skipped, 0 todo.
+- The whole `npm test` of this rev: NOT YET. By the lead's rule it is made on a scratch that is never pushed
+  (this branch and origin/trial/t38), alone; origin/trial/t38 was not on the remote at 2:00 AM MT. Until its
+  count stands in this file the rev is pushed and not handed in.
+- O762, MEASURED by a probe of the director's `minutePlan` on 1ffa7491's tree (1:58 AM MT; the probe is
+  deleted, nothing of it is committed): the Choir Cantor and the Dawn Lancer come in the waves of LA8.4
+  (Cantor in minutes 4 and 8, Lancer in 6 and 9), LA8.7 (Cantor 3 and 8, Lancer 6 and 9) and LA8.10 (Cantor
+  3, 8 and 13, Lancer 6 and 14). The row's first share can be sampled on those three levels; nothing is built
+  (O608's ruling: read, not steered). Which change of main brought them in: UNKNOWN to me by measure; STATED
+  in the enemies' agent's report (ENEMIES 26: "minutePlan by the plan's rows").
+
+### PICKS
+
+1. sovereign.ts, glassFaults (l.436, "it never becomes a gap": the arm is whole at the corner, so it is no
+   lane drawn in at both ends, and no line says whose rectangle the corner's round end rides in): the least
+   box along the arm that holds it whole (geometry.ts `boxRound`), from half a width behind the corner, where
+   the other arm's box lies too, to the arm's far end. To undo: `laneBox` from the corner.
+
+### NOT DONE
+
+- F1 Boreal Sweep: its Tell is a Cone (l.386) and its beam is a lane in the strike alone; no mark of a lane.
+- O548 (a second copy shown to an elite that returns after a boss's withdrawal): the enemies' agent said yes
+  (1:27 AM MT) and then (1:38 AM MT, the word that stands) that it writes the frame's side itself, red first,
+  for t39: `keep?: string` on LandRule, the note carried beside `left` and given back before any hand thinks.
+  Mine is glamour's side alone (`keep` on its rule, and the played test in place of the todo), after its sha
+  is mailed; nothing of it is built, since the key does not compile before the frame has it.
+- O608: closed in my notes (rev 15).
+- O504's second half (which change of main moved the rides' locks): UNKNOWN.
+- As rev 14 for the rest.
+
 ## LORD 5-8 rev 15 (on agent/land-rules-78), Dec 4, 2026, 1:34 AM MT: the marks of the lanes of the lords of lands 5 to 8 (O822)
 
 By the mapper's row O822 (OWED 41: "the lanes of the lords of lands 5 to 8 carry no mark"; the first lords'

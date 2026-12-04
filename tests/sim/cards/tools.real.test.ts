@@ -8,7 +8,7 @@
 // through the field's and the chests' own calls. No number of the game is typed: charges, sizes, delays and
 // shares are settings of the data read by name; the counts of hands, the seeds and the bounds of a search are
 // the test's own and are said so where they stand.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { checkReplay, createSim, firstRideStart } from '../../../src/sim/index';
 import type { HandCard, HandOverlay, ChestOverlay, InputBody, Modules, RunStart, Sim, SimEvent, State } from '../../../src/sim/index';
@@ -18,6 +18,10 @@ import { kindOf } from '../../../src/sim/cards/pool';
 import { xpNeed } from '../../../src/sim/cards/xp';
 import { scripted } from './helpers';
 import type { Script } from './helpers';
+import { REAL_RIDE_MS } from './helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 /** The first tick of the world, the first level, the first seed, one step: a count of one, not a number of the game. */
 const FIRST = 1;

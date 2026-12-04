@@ -5,9 +5,10 @@
 // The fog's forms in the carried files: several radial gradients over one colour (the world map's sheet), one
 // linear gradient whose every colour says its place (its soft side, its lifting, the land view's band), and an
 // ellipse of one gradient that is clear at its rim (the land view's patches). Held here: the composer tells the
-// painter those layers by the files' own words; the painter lays one picture made of bytes; a rule's and a
-// ribbon's gradient (a colour with no place) stays as it was. The made-up boxes are made up; every share is read
+// painter those layers by the files' own words; the painter lays one picture made of bytes. (A rule's gradient,
+// a colour with no place, was left as it was by this rev and is read since the next: tests/ui/rules.test.ts.) The made-up boxes are made up; every share is read
 // from the words it stands in.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose, radialOf, sweepOf, washOf } from '../../src/ui/compose';
 import type { Composed, Item, Sweep, Wash } from '../../src/ui/compose';
@@ -36,6 +37,8 @@ const FOG = /^fog /;
 /** A piece of a file with a gradient for its fill that is no part of the kit and no picture. */
 const faded = (el: LayoutElement): boolean => el.hidden !== true && el.part === undefined && el.picture === undefined && typeof el.fill === 'string' && el.fill.includes(GRADIENT);
 const layersIn = (css: string): number => css.split(GRADIENT).length - 1;
+/** A wash's colours in their places and its ground, whatever its box. */
+const mark = (wash: Wash): string => JSON.stringify([wash.ground, wash.layers.map((layer) => layer.stops)]);
 /** A fill that ends in a plain colour after its gradients. */
 const OVER_COLOUR = /\),\s*(rgba?\([^)]*\)|#[0-9a-fA-F]+)$/;
 
@@ -47,7 +50,9 @@ describe('the fog of the carried layouts, as the composer tells it', () => {
     for (const screen of screenFolders()) for (const { name, file } of layoutsOf(screen)) {
       const fog = everyElement(file).map((e) => e.el).filter((el) => faded(el) && FOG.test(el.name));
       if (fog.length === 0) continue;
-      const made = washes(composed(file).items);
+      // The file's rules are lines too (tests/ui/rules.test.ts): a piece of the fog is known by its own colours in their places.
+      const own = new Set(fog.map((el) => { const [, , width, height] = el.box as [number, number, number, number]; return mark(washOf(el.fill!, { x: 0, y: 0, width, height }, { width, height }, el.shape === 'ellipse')!); }));
+      const made = washes(composed(file).items).filter((item) => own.has(mark(item.wash)));
       // A piece that a window cuts wholly away at the stance the file gives is not composed: no more than the file holds.
       expect(made.length, `${screen}/${name}`).toBeGreaterThan(0);
       expect(made.length, `${screen}/${name}`).toBeLessThanOrEqual(fog.length);
@@ -91,16 +96,19 @@ describe('the fog of the carried layouts, as the composer tells it', () => {
     expect(all).toBeGreaterThan(0);
   });
 
-  it('RED CONTROL: no rule, no ribbon and no other plain box is read so; an ellipse of the fog patch\'s own form (clear at its rim) is, whatever its name: the counts are printed', () => {
+  it('RED CONTROL: of the other pieces only a line (a rule\'s, a ribbon\'s: tests/ui/rules.test.ts) and an ellipse of the fog patch\'s own form (clear at its rim) are read so; no other plain box is: the counts are printed', () => {
     const left: Record<string, number> = {};
     const round: Record<string, number> = {};
+    let lines = 0;
     for (const screen of screenFolders()) for (const { name, file } of layoutsOf(screen)) for (const { el } of everyElement(file)) {
       if (!faded(el) || FOG.test(el.name) || el.box === undefined) continue;
       const made = read(el);
       if (made === null) { left[screen] = (left[screen] ?? 0) + 1; continue; }
+      if (made.ground === null && made.layers.length === 1 && 'from' in made.layers[0]!) { lines += 1; continue; }
       expect(el.shape, `${screen}/${name} ${el.name}`).toBe('ellipse');
       round[screen] = (round[screen] ?? 0) + 1;
     }
+    console.log(`fog: other pieces read as one line: ${lines}`);
     console.log(`fog: gradients of other pieces left as they were: ${Object.values(left).reduce((a, b) => a + b, 0)} in ${Object.keys(left).length} screens; other ellipses read as the patch's form: ${JSON.stringify(round)}`);
     expect(Object.keys(left).length).toBeGreaterThan(0);
   });
@@ -128,11 +136,12 @@ describe('the words of the fog (sweepOf, washOf)', () => {
     expect(quarter.stops).toEqual([{ at: 0, paint: { color: 0x0a141e, alpha: 0 } }, { at: 1, paint: { color: 0x0a141e, alpha: 0.5 } }]);
   });
 
-  it('RED CONTROL: a linear gradient with a colour that says no place (a rule\'s, a ribbon\'s) is not drawn; nor one toward a side in words', () => {
-    for (const css of [`linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)`, `linear-gradient(90deg, ${ink}, ${none})`, `linear-gradient(${none},${ink},${none})`, `linear-gradient(to right, ${ink} 0%, ${none} 100%)`, ink]) {
+  it('RED CONTROL: a linear gradient toward a side in words is not drawn, nor a plain colour; one with a colour that says no place is a rule\'s form and is read (tests/ui/rules.test.ts)', () => {
+    for (const css of [`linear-gradient(to right, ${ink} 0%, ${none} 100%)`, ink]) {
       expect(sweepOf(css, box), css).toBeNull();
       expect(washOf(css, box, units, false), css).toBeNull();
     }
+    for (const css of [`linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)`, `linear-gradient(90deg, ${ink}, ${none})`, `linear-gradient(${none},${ink},${none})`]) expect(sweepOf(css, box), css).not.toBeNull();
   });
 
   it('several layers over a colour: the first on top, in the file\'s order, the ellipses as shares of the box; one radial gradient on a plain rectangle is not a wash (it is the glow); an ellipse takes only one gradient to its sides that ends clear', () => {
