@@ -58,6 +58,23 @@ export function paintedHealthBarLift(r: number): number {
   return drawnHeightL(r) + tall + (tall * RATIO.hpBackTall) / 2;
 }
 
+/**
+ * The same over a painted body that says its own top (src/world/bodies/top.ts, bodyTopL: ONE number a body,
+ * its highest drawn top over all its poses, in L over its ground point): the lower side of the mark's dark back
+ * one fill-height above that top, in every pose alike, so that the mark neither lies on a raised weapon nor
+ * hops (the manager's BUILD-37, point 5, as the lead mailed it on Dec 3, 2026, 10:48 PM MT: "YES to one
+ * number a body (its highest drawn top over all its poses), the bar above it, the same for every pose").
+ */
+export function paintedHealthBarLiftOver(topL: number, r: number): number {
+  const tall = r * RATIO.hpTall;
+  return topL + tall + (tall * RATIO.hpBackTall) / 2;
+}
+
+/** From the middle of a painted body's health mark to its top, dark back and all (in L). */
+export function paintedHealthBarHalf(r: number): number {
+  return (r * RATIO.hpTall * RATIO.hpBackTall) / 2;
+}
+
 /** How far over the feet of a painted body the top of its health mark is, dark back and all (in L). */
 export function paintedHealthBarTop(r: number): number {
   return paintedHealthBarLift(r) + (r * RATIO.hpTall * RATIO.hpBackTall) / 2;

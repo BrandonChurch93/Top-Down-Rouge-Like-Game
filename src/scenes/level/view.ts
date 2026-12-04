@@ -224,6 +224,14 @@ export class LevelView implements LevelScene {
     this.model.setReduceMotion(on);
   }
 
+  /**
+   * The player's Guide arrows, on or off (model.ts, setGuideArrows): off, the scene lists no gold cue of an
+   * elite going off or coming on. On until it is called.
+   */
+  setGuideArrows(on: boolean): void {
+    this.model.setGuideArrows(on);
+  }
+
   /** The shake of the last picture: its most move in L, and what it moved and rolled the picture by. */
   shake(): { x: number; y: number; roll: number; amplitudeL: number } {
     return { ...this.model.shake };
@@ -306,6 +314,14 @@ export class LevelView implements LevelScene {
   /** The signals for the sound since the last taking (prop-sounds.ts; src/contracts/level-scene.ts, takeSignals). */
   takeSignals(): PropSignal[] {
     return this.model.takeSignals();
+  }
+
+  /**
+   * The ids of the elites whose coming cue the pictures of the last tick() list (model.ts, cuedBodies): the
+   * app lays no edge marker of its own on a body named here (the manager's BUILD-37, point 3).
+   */
+  cuedBodies(): readonly number[] {
+    return this.model.cuedBodies();
   }
 
   draw(state: State, alpha: number): void {

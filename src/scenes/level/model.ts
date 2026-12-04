@@ -8,14 +8,14 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf } from '../../sim/contract/index';
-import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
-  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
+  ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, barAtTopShows, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
-  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE,
+  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { BodyMoments, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
+import { BodyMoments, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
 import { topOver } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
@@ -27,6 +27,7 @@ import type { PropSignal } from './prop-sounds';
 import { wallCut } from './wall-clip';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
+import { bodyTopL } from '../../world/bodies/top';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
 type EffectKind = 'trace' | 'spark' | 'burst' | 'ring' | 'number';
@@ -115,12 +116,15 @@ interface ElitePlace { tick: number; x: number; y: number; radius: number; body:
  * tick the cue's time is counted from, -1 until then; `hid`, whether the scene saw him on screen by the
  * rules and wholly behind the top HUD strip (model.ts, tick: the PICK of the cue's time).
  */
-interface Coming { dx: number; dy: number; shown: number; hid: boolean }
+interface Coming { dx: number; dy: number; shown: number; hid: boolean; /** Whether the pictures of the last tick list his cue (tick(), cuedBodies). */ listed: boolean }
 
 interface Going { id: number; born: number; end: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
 
 /** The rules' view at a tick, as the model keeps it. */
 interface ViewAt { tick: number; x: number; y: number; w: number; h: number; zoom: number }
+
+/** Nobody (cuedBodies with the cues off). */
+const NO_BODIES: readonly number[] = Object.freeze([]);
 
 const lerp = (a: number, b: number, t: number): number => a + (b - a) * t;
 const clamp01 = (t: number): number => (t < 0 ? 0 : t > 1 ? 1 : t);
@@ -218,6 +222,8 @@ export class SceneModel {
   private readonly ringDrawn = { x: 0, y: 0 };
   /** The ground's word of a lord's locked ring, used again at every picture. */
   private readonly lordRing = { x: 0, y: 0, r: 0 };
+  /** The depths of a walled map's four walls for the view that stands (kinds.ts, mapWallDepths): one object, filled anew a picture. */
+  private readonly wallDepths = { x0: 0, x1: 0, y0: 0, y1: 0 };
   private ringDiedAt = -1;
   /** The rules' view at the last tick shown to the model and at the one before it: a picture lies between the two. */
   private viewNow: ViewAt | null = null;
@@ -229,6 +235,8 @@ export class SceneModel {
    * and the rules' rectangle of the tick before it. `zoomStood`: the zoom did not change at the last tick.
    */
   private reduceMotion = false;
+  /** The player's Guide arrows (setGuideArrows). */
+  private guideArrows = true;
   private cutAt = -1;
   private readonly cutFrom: Camera = { x: 0, y: 0, w: 0, h: 0 };
   private zoomStood = true;
@@ -247,6 +255,8 @@ export class SceneModel {
   private readonly comings = new Map<number, Coming>();
   private readonly comingLasts = ticksOf(eliteComingS());
   private readonly comingFrom = eliteComingFromL();
+  /** The elites whose coming cue the pictures of the last tick list (cuedBodies). */
+  private readonly cued: number[] = [];
   private readonly pool: DrawItem[] = [];
   private used = 0;
   private readonly out: DrawItem[] = [];
@@ -265,6 +275,8 @@ export class SceneModel {
   private landCode = '';
   /** Whether the run's level is one from which the land's named elites are veterans (veteranBit). */
   private veterans = false;
+  /** The level is one of the tougher tier of its land's regulars (kinds.ts, tougherFromLevel). */
+  private tougher = false;
 
   private readonly life = {
     flash: ticksOf(hitFlashS()),
@@ -287,8 +299,19 @@ export class SceneModel {
     return this.props.take();
   }
 
+  /**
+   * The ids of the elites whose coming cue the pictures of the last tick() list, in the order they began to
+   * come; none before a first tick and after a reset. The list is the model's own and is used again by the
+   * next tick: copy what you keep. For the app, which lays no edge marker of its own on a body named here
+   * (src/contracts/level-scene.ts, LevelScene.cuedBodies).
+   */
+  cuedBodies(): readonly number[] {
+    return this.guideArrows ? this.cued : NO_BODIES;
+  }
+
   /** Forget everything of a run. */
   reset(): void {
+    this.cued.length = 0;
     this.effects = [];
     this.nextEffectId = 1;
     this.flashAt.clear();
@@ -338,6 +361,17 @@ export class SceneModel {
    */
   setReduceMotion(on: boolean): void {
     this.reduceMotion = on;
+  }
+
+  /**
+   * The player's Guide arrows, on or off (the manager's BUILD-37, point 3 (f), as the lead mailed it on Dec 3,
+   * 2026, 10:48 PM MT: the gold cues of an elite going off and coming on "are the plan's elite edge arrows and
+   * go with Guide arrows off"; game-plan/GAME-PLAN-exact-rules.md l.236, J30, "The chest and elite arrows
+   * disappear"; game-plan/GAME-PLAN-settings.md l.188). On until it is called; off, neither cue is listed and
+   * cuedBodies() names nobody. It is the player's word and stands through reset().
+   */
+  setGuideArrows(on: boolean): void {
+    this.guideArrows = on;
   }
 
   /**
@@ -493,9 +527,22 @@ export class SceneModel {
       }
       if (c.shown >= 0 && now >= c.shown + this.comingLasts) this.comings.delete(e.id);
     }
-    for (const id of this.comings.keys()) {
+    // Whose coming cue the pictures of this tick list (cuedBodies): said here, at the tick, since the app lays
+    // its own edge markers before the scene's picture of the same frame, and one body shows one edge cue (the
+    // manager's BUILD-37, point 3, as the lead mailed it on Dec 3, 2026, 10:48 PM MT). The picture lists the
+    // cue of these and of no other (list()), so the two cannot differ.
+    // Listed from as far outside the view as the rules bring him back (the spawn margin and his radius,
+    // src/sim/director/index.ts), where his body is not listed yet: farther off he is the app's to point at.
+    // PICK (game-plan/ENEMIES-bosses.md l.71 and exact-rules l.236 say from where neither sign shows): by his
+    // place at the tick and the rules' view at the tick, without the shake and without the share between two
+    // ticks, which the picture's own test read before. To undo: the test back into list().
+    this.cued.length = 0;
+    for (const [id, c] of this.comings) {
       const e = enemyById(state, id);
-      if (!e || e.gone) this.comings.delete(id);
+      if (!e || e.gone) { this.comings.delete(id); continue; }
+      const out = this.comingFrom + e.radius * RATIO.cull;
+      c.listed = Math.abs(e.pos.x - v.x) <= v.w / 2 + out && Math.abs(e.pos.y - v.y) <= v.h / 2 + out;
+      if (c.listed) this.cued.push(id);
     }
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
@@ -743,7 +790,7 @@ export class SceneModel {
     if (up < least) { least = up; dx = 0; dy = 1; }
     if (down < least) { dx = 0; dy = -1; }
     const c = this.comings.get(e.id);
-    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false });
+    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false, listed: false });
   }
 
   /**
@@ -886,6 +933,7 @@ export class SceneModel {
       const ref = parseLevelId(id);
       this.landCode = landCodeOf(ref.land);
       this.veterans = ref.level >= veteranFromLevel();
+      this.tougher = ref.level >= tougherFromLevel();
       this.landId = id;
     }
     return this.landCode;
@@ -920,6 +968,72 @@ export class SceneModel {
     return this.veterans && form === 'namedElite' ? FLAG.veteran : 0;
   }
 
+  /**
+   * The walls of a walled map (kinds.ts, MAP_WALL): one item a bound the picture reaches past, a Long
+   * solid's (a middle, a half spine, a radius), its inner side on the bound's line and all of it outside.
+   * `hw` and `hh`: half the picture's width and height about (cx, cy), a shake's reach counted.
+   *  - Each as deep as a window can show past its face and one stretch more (kinds.ts, mapWallDepths).
+   *  - Along a way that is closed at both ends, a wall across x (a bound of y) runs past each corner by the
+   *    deeper of its own depth and the depth of the wall it meets there, so that the corner past both faces
+   *    is its straight part's and its round end lies past all a window shows; a wall across y (a bound of
+   *    x) runs from corner to corner, and its round ends lie in what the other covers.
+   *  - Along a way that is open (the Bridge along x: Bounds, null), the wall runs the picture's stretch and
+   *    its own depth past each edge of it: its ends are never in the picture.
+   */
+  private mapWalls(b: Bounds, view: State['view'], cx: number, cy: number, hw: number, hh: number): void {
+    const d = mapWallDepths(b, view, this.wallDepths);
+    const left = cx - hw;
+    const right = cx + hw;
+    const top = cy - hh;
+    const bottom = cy + hh;
+    // The walls along y (a bound of x), then those along x over their ends.
+    const y0 = b.y0 ?? top - d.x0;
+    const y1 = b.y1 ?? bottom + d.x1;
+    if (b.x0 !== null && left < b.x0) this.mapWall(MAP_WALL_IDS.x0, b.x0 - d.x0 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x0 / 2);
+    if (b.x1 !== null && right > b.x1) this.mapWall(MAP_WALL_IDS.x1, b.x1 + d.x1 / 2, (y0 + y1) / 2, 0, (y1 - y0) / 2, d.x1 / 2);
+    if (b.y0 !== null && top < b.y0) {
+      const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y0);
+      const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y0);
+      this.mapWall(MAP_WALL_IDS.y0, (x0 + x1) / 2, b.y0 - d.y0 / 2, (x1 - x0) / 2, 0, d.y0 / 2);
+    }
+    if (b.y1 !== null && bottom > b.y1) {
+      const x0 = (b.x0 ?? left) - Math.max(d.x0, d.y1);
+      const x1 = (b.x1 ?? right) + Math.max(d.x1, d.y1);
+      this.mapWall(MAP_WALL_IDS.y1, (x0 + x1) / 2, b.y1 + d.y1 / 2, (x1 - x0) / 2, 0, d.y1 / 2);
+    }
+  }
+
+  private mapWall(id: number, x: number, y: number, hx: number, hy: number, r: number): void {
+    const it = this.item('solid', id, x, y, r);
+    it.look = MAP_WALL;
+    it.x2 = hx;
+    it.y2 = hy;
+  }
+
+  /**
+   * The picture of a body inside its Bestiary entry (src/contracts/world.ts, WorldItem.picture; OWED O722):
+   * undefined = the first.
+   *  - A regular on a level of its land from the setting `tier2_from_level` on (game-plan/BALANCE.md l.958;
+   *    the rules give the tier by the level's number alone, src/sim/enemies/reads.ts): the further picture.
+   *    PICK (src/contracts/world.ts says "a regular" and names no other body; the plan's line of the
+   *    tougher forms, game-plan/GAME-PLAN-systems.md l.521, names no form either): the form `regular`
+   *    alone; an elite, a named elite, a giant, a helper, an event's body, a child and a part say nothing.
+   *    To undo: one more form in the test of this line.
+   *  - A lord's body (the fight's own, the fight's role the lord's): the fight's phase from the second on
+   *    (BossFight.phase; absent = the first).
+   * NOT DONE: a boss that is no lord in its stronger form (BossFight.stronger, the contract's key, which
+   * is not on main yet).
+   */
+  private pictureOf(state: State, form: string, id: number, fight: BossFight | null): number | undefined {
+    this.landOf(state);
+    if (form === 'regular') return this.tougher ? FURTHER_PICTURE : undefined;
+    if (fight && fight.enemyId === id && fight.role === LORD_ROLE) {
+      const phase = fight.phase;
+      return phase !== undefined && phase > FIRST_PICTURE ? phase : undefined;
+    }
+    return undefined;
+  }
+
   private item(kind: ItemKind, id: number, x: number, y: number, size: number): DrawItem {
     let it = this.pool[this.used];
     if (!it) {
@@ -929,7 +1043,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.picture = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false;
     this.out.push(it);
     return it;
@@ -1054,8 +1168,16 @@ export class SceneModel {
     // listed here, where every solid is, beneath every danger mark, for the show's length from the tick it
     // was cleared, with `t` the share spent; then no more. The list is read and not solidsOf(state): the
     // reader of what blocks leaves a cleared solid out (the lead's mail of Dec 3, 2026, 3:08 AM MT, line 3).
+    //
+    // The walls of a walled map first, from the legal ground the state holds (kinds.ts, MAP_WALL): under the
+    // props and under a gate, which stands in a wall's line. With the solids, under every mark and every
+    // body; they do not move. On such a map the field's own wall (a solid of the class `wall`) is the same
+    // wall as the rules hold it, not as it is drawn: it is not listed a second time.
+    const bounds = state.field.bounds;
+    if (bounds !== undefined) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach);
     for (const so of state.field.solids ?? NO_SOLIDS) {
       const sh = so.shape;
+      if (bounds !== undefined && so.class === MAP_WALL) continue;
       const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
       const cleared = clearedAtOf(so);
       if (cleared !== undefined && now + a - cleared >= CLEARED_SHOW_TICKS) continue;
@@ -1190,6 +1312,7 @@ export class SceneModel {
       it.facing = g.facing;
       it.angle = Math.atan2(g.dy, g.dx);
       it.flags = FLAG.leaving | this.veteranBit(state, g.form);
+      it.picture = this.pictureOf(state, g.form, g.id, fight);
     }
 
     // The bodies that died: each at the place it died, for a painter alone (bodies.ts).
@@ -1208,6 +1331,7 @@ export class SceneModel {
       it.hitAt = d.hitAt;
       it.deadAt = d.at;
       it.flags |= this.veteranBit(state, d.form);
+      it.picture = this.pictureOf(state, d.form, d.id, fight);
       const flashed = this.flashAt.get(d.id);
       if (flashed !== undefined && flashNow - flashed < this.life.flash && this.flashing !== FLASHING.off) it.flags |= FLAG.flash;
     }
@@ -1249,6 +1373,7 @@ export class SceneModel {
       if (e.carriesGold) it.flags |= FLAG.carriesGold;
       if (fight && fight.open && fight.enemyId === e.id) it.flags |= FLAG.open;
       it.flags |= this.veteranBit(state, e.form);
+      it.picture = this.pictureOf(state, e.form, e.id, fight);
       // What it does now (kit/REQUESTS.md R7, R19): the fight's pose for a body of the fight, else its own act.
       const act = e.act;
       if (act) {
@@ -1308,8 +1433,9 @@ export class SceneModel {
     // painter lays the body (R12), and where the stand-in's own top is where none does.
     // PICK (no line of the plan orders a body's health mark among the bodies; game-plan/BALANCE-feel.md l.19
     // on makes the knight the first thing read): the marks lie under the knight, so that none hides him.
+    // None over a body whose health the large bar at the top shows (kinds.ts, barAtTopShows: BUILD-37, 5).
     for (const e of bodies) {
-      if (!FORMS_WITH_HEALTH.includes(e.form)) continue;
+      if (!FORMS_WITH_HEALTH.includes(e.form) || barAtTopShows(state, e.id)) continue;
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
       if (!seen(x, y, e.radius)) continue;
@@ -1414,6 +1540,8 @@ export class SceneModel {
     // bodies, the knight, the shots and the weapons' shapes, under the marks that began in play and the
     // numbers; in the order the elites were taken off.
     for (const g of this.goingShown) {
+      // None with the player's Guide arrows off (setGuideArrows): his body goes off as before.
+      if (!this.guideArrows) break;
       const it = this.item('ring', g.id, lerp(g.px, g.x, a), lerp(g.py, g.y, a), g.radius);
       it.look = RING_GOING;
       it.form = g.form;
@@ -1440,9 +1568,8 @@ export class SceneModel {
       if (!e || e.gone) continue;
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
-      // Listed from as far outside the view as the rules bring him back (the spawn margin and his radius,
-      // src/sim/director/index.ts), where his body is not listed yet: farther off he is the app's to point at.
-      if (Math.abs(x - cam.x) > halfW + reach + this.comingFrom + e.radius * RATIO.cull || Math.abs(y - cam.y) > halfH + reach + this.comingFrom + e.radius * RATIO.cull) continue;
+      // Listed where the tick said so (tick(), cuedBodies), and nowhere else.
+      if (!c.listed || !this.guideArrows) continue;
       // Counted from the tick the scene took for it (tick(), the PICK of the cue's time); for a state the
       // scene was not ticked with since the rules had him on screen, from the rules' tick.
       const from = c.shown >= 0 ? c.shown : c.hid ? -1 : e.onScreenTick;
@@ -1693,7 +1820,7 @@ export class SceneModel {
   }
 
   /**
-   * The props of a lord's fight as the lords' view gives them (lord-props.ts, lordProps; the lead's order of
+   * The props of a lord's fight as the lords' reader gives them (lord-props.ts, lordProps; the lead's order of
    * Dec 3, 2026, 4:05 PM MT), each a `warning` of the look `neutral` with its geometry said in `shape`: none
    * of them hurts (src/sim/boss/lords/seam.ts, LordProp: a thing "for the picture"), so none wears a danger
    * look, and they lie under every hazard's mark. Its two ticks are the prop's own (`from`, `until`).
@@ -1717,8 +1844,9 @@ export class SceneModel {
    * hazard's id is below zero (src/sim/contract/state.ts, takeId: the state's count, which goes up).
    */
   private lordProps(state: State, fight: BossFight, alpha: number): void {
+    const props = lordProps(fight);
+    if (props.length === 0) return;
     const body = enemyById(state, fight.enemyId);
-    const props = lordProps(fight, body);
     for (let k = 0; k < props.length; k++) {
       const p = props[k]!;
       if (p.solid || p.kind === PROP_COPY) continue;
@@ -1905,7 +2033,13 @@ export function shownRing(fight: BossFight): { x: number; y: number } {
  * the stand-in's own top is over a stand-in.
  */
 function healthLift(look: string, form: EnemyForm, r: number): number {
-  return lookFor('enemy', look, form) !== null ? paintedHealthBarLift(r) : healthBarLift(form === 'namedElite', r);
+  if (lookFor('enemy', look, form) === null) return healthBarLift(form === 'namedElite', r);
+  // Over a painted body that says its own top: above that one number, in every pose alike (BUILD-37, point
+  // 5). The lines by code round an elite (a few device px, another length in L in each window: bodyTopOf)
+  // are not in it; the mark's own gap, one fill-height, stands over them. A painted body with no number of
+  // its own keeps the drawn length of its class.
+  const top = bodyTopL(look, form);
+  return top !== undefined ? paintedHealthBarLiftOver(top, r) : paintedHealthBarLift(r);
 }
 
 const measured = blankItem();
@@ -1927,7 +2061,7 @@ function healthTop(look: string, form: EnemyForm, r: number): number {
     const top = topOver(painter, measured);
     if (top > 0) return healthLift(look, form, r) + top;
   }
-  return lookFor('enemy', look, form) !== null ? paintedHealthBarTop(r) : healthBarTop(form === 'namedElite', r);
+  return lookFor('enemy', look, form) !== null ? healthLift(look, form, r) + paintedHealthBarHalf(r) : healthBarTop(form === 'namedElite', r);
 }
 
 /**
