@@ -151,6 +151,11 @@ function endStrike(state: State, ctx: Ctx, e: Enemy, host: Host, heading: string
 export const charger: Hand = {
   // The lane is locked from the feet for the tell, and no push moves the charge ("Ignore external push
   // during authored strike travel", ENEMIES-behaviours.md l.28).
+  // PICK (ENEMIES-behaviours.md l.36 names the close strikes and the shots as planted for the tell, and the
+  // Ram is neither; its card, l.205: "no turning during the tell"; l.207: "W3 holds a taut line, no creeping";
+  // l.208: "clipping its rear edge at the locked origin"; l.209, the Recovery alone: "class-table push"): the
+  // Ram's tell is planted as well, so the lane the rider is shown starts at the feet it was locked from. To
+  // undo: `keysOf(e).st === 'strike'` here, and the feet's line of tests/sim/enemies/build26.test.ts.
   planted: (): boolean => true,
 
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).

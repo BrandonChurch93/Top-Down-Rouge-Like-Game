@@ -26,6 +26,9 @@ function begin(window: string = PHASE_1_WINDOWS[0]): { model: SceneModel; state:
   const state = demoScene(aspectOf(window)).state;
   const solids = state.field.solids!;
   expect(solids.length).toBeGreaterThan(1);
+  // No body in an act: a strike that ends while the ticks below go by takes its swing and its striking part
+  // off the list (swing.test.ts, wind-up.test.ts), and this test counts the kinds a solid's leaving adds.
+  for (const e of state.enemies) delete e.act;
   return { model: new SceneModel(), state, solids };
 }
 

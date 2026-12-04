@@ -1,6 +1,6 @@
 // The riders' command (kit/07-QUALITY-BAR.md, M5; work/PHASE-1-MAP.md, 5.4):
 //
-//   node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model-way] [--out FILE] [--check]
+//   node bots/run.mjs [--level LA1.1 --seeds N] [--rider none|expected|all] [--model-way] [--unlock ITEM] [--out FILE] [--check]
 //   node bots/run.mjs --check               the gate's ride (LA1.1, 20 seeds, the three riders) against the committed table
 //   node bots/run.mjs --record replays      the committed replays alone, recorded again on this tree
 //
@@ -105,7 +105,7 @@ try {
   // PICK (the mail says `npm run bots` prints it, not which rides of this command do): the gate's ride alone
   // prints it; a ride of one rider, of a few seeds or of another level is a trial and does not ride 80 levels.
   let sound = null;
-  if (record === null && !words.some((word) => ['--level', '--seeds', '--rider', '--model-way'].includes(word))) {
+  if (record === null && !words.some((word) => ['--level', '--seeds', '--rider', '--model-way', '--unlock'].includes(word))) {
     const srcTree = gitWord('rev-parse', 'HEAD:src');
     const readRecord = () => {
       try {
@@ -129,7 +129,9 @@ try {
     // The record the gate reads (machine check M5), and with --check the table against the committed one.
     const table = bots.tablePath(args.level);
     const recordFile = bots.runRecordPath(args.level);
-    io.write(recordFile, bots.runRecordOf(result, { commit: gitWord('rev-parse', 'HEAD'), tree: gitWord('rev-parse', 'HEAD^{tree}'), dataHash: sim.buildData().hash, table }));
+    // A ride of --unlock is no ride of the gate (bots/command.ts, Args.unlock): it writes no record for M5 to read.
+    const gateCanRead = !args.unlock;
+    if (gateCanRead) io.write(recordFile, bots.runRecordOf(result, { commit: gitWord('rev-parse', 'HEAD'), tree: gitWord('rev-parse', 'HEAD^{tree}'), dataHash: sim.buildData().hash, table }));
     const ends = result.rides.filter((r) => r.error === null).length;
     let pass = result.failures.length === 0;
     let said = `${ends} of ${result.rides.length} rides reached an end without error`;
@@ -153,7 +155,7 @@ try {
       said += `; ${sound.last}`;
       if (!sound.pass) pass = false;
     }
-    last = `bots: ${pass ? 'PASS' : 'FAIL'}  ${said}; record: ${recordFile}\n`;
+    last = `bots: ${pass ? 'PASS' : 'FAIL'}  ${said}; ${gateCanRead ? `record: ${recordFile}` : `no record written: a ride of --unlock (${args.unlock.join(', ')}) is no ride of the gate`}\n`;
     if (!pass) code = 1;
   }
   process.stderr.write(`${result.runs} runs in ${seconds.toFixed(1)} s of wall time: ${(seconds / result.runs).toFixed(2)} s a run. Replay files under ${record === null ? `${bots.REPLAY_FOLDER}/${args.level}` : record}/.\n`);
