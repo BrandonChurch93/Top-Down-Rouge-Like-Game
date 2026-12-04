@@ -2,7 +2,56 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## A CANVAS A LINE, THE SHEET THE LEAD ASKED FOR; THE SCRATCH UNION WITH trial/t37 (Dec 3, 2026, 11:44 PM MT)
+## RULED: A CANVAS A LINE IS NOT BUILT NOW (AN OWED ROW); THE WHOLE RUN ON THE UNION WITH trial/t37 (Dec 4, 2026, 12:00 AM MT)
+
+No code of mine moved: the code stays 57fcd618f.
+
+OWED ROW, for the quality phase (the lead's ruling of 11:59 PM MT: not built now; built then if a critic's
+comparison or a page check of the gate fails by a line's drift; first tried the cheap way, one canvas with each
+line laid at its own row from the layout, before a canvas a line):
+- WHAT: the later lines of a word of many lines stand 1 to 3 px under the record's rows on a phone. Cause
+  (MEASURED, the section of 9:41 PM MT below): the browser lays every line's baseline on a whole point, the
+  canvas lays the lines at one pitch from the first.
+- MEASURE (Codex bestiary, entry, the lore, 16 pt; the lines' foot rows of ink against the proof's, px; read
+  from the stills by the sheet's script; the proof is
+  `research/round7/compose/gallery/codex_bestiary/entry_<family>.webp`):
+  upright phone 1179x2556, six lines: today +0 +1 +2 +2 +3 +0; a canvas a line +0 +0 +0 +0 +0 +0.
+    the proof's rows of ink (2044-2075) (2110-2132) (2157-2189) (2214-2246) (2273-2303) (2341-2363);
+    today's (2045-2075) (2111-2133) (2159-2191) (2216-2248) (2276-2306) (2341-2363).
+  sideways phone 2556x1179, five lines: today +0 +1 +2 +2 +3; a canvas a line +0 +0 +0 +0 +0.
+    the proof's (701-731) (766-788) (816-845) (870-902) (930-959);
+    today's (701-731) (767-789) (818-847) (872-904) (933-962).
+  The upright phone's sixth line is a line of its own word, so it stands on the proof's row today.
+- THE PATCH'S PLACE (the patch itself stays out of the repo): `src/ui/paint.ts`, `ScreenPainter.lay`, in the
+  loop over the items, before the branch `if (item.kind === 'text')`: a text item with `unit`, no `icon` and
+  `lines > 1`, whose lines (CanvasTextMetrics.measureText with the item's own laying) fit the room, is laid
+  as one item a line (`lines: 1`, `valign: 'middle'`, a rect one line high at `top + j * linePx`), each through
+  `this.dressed(one, this.word(one))`; `wordPlace` then puts each baseline on its whole point. 28 lines.
+- THE CHEAP WAY, not tried: one canvas, each line drawn at `Math.round` of its own whole-point row; Pixi's
+  Text lays its lines at one `lineHeight`, so it needs the lines drawn by hand on one canvas or a pitch a line.
+- UNKNOWN: the cost on a phone; how many words of the game stand on many lines. NOT LOOKED AT: a word with
+  an icon, a word scaled to fit, the iPad, the computer, the other Text sizes.
+
+THE WHOLE RUN ON THE SCRATCH UNION (the lead's mail of 11:29 PM MT). Tree 9e6bbe6a0cd55bdb793f477561b63574304219db
+= trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90 merged with my tip 614ab9a7f (code 57fcd618f); never
+pushed, never handed in. MEASURED there:
+- the whole `npm test`, 11:30:51 to 11:54:08 PM MT, niced, alone of mine: exit 0; 807 files passed, 0 failed;
+  12,110 passed, 1 expected fail, 51 skipped, 9 todo. tsc is of that run.
+- build 0 (3,485 files, 99,157,470 bytes); hostcheck PASS.
+- tests/ui with the newest kit laid over (origin/agent/world-sheets 534434a49, the kit of KIT 17):
+  with `public/assets/ui` whole laid over, 11:57 to 11:59 PM MT: 106 files, 1,199 passed, 2 skipped, exit 0.
+  With `public/assets/ui/kit` ALONE laid over (the way of the lead's mail of 5:52 PM MT): 2 failed, 1,197
+  passed, both by the overlay and not by a line of mine: KIT 17's register names `icon/icon-any-512.png`
+  (the row `app.icon`), a file under `public/assets/ui/icon/`, outside the kit's folder
+  (`tests/ui/paint-kit.test.ts` l.443, `tests/ui/paint-hold.test.ts` l.273). So from KIT 17 on the overlay
+  that tells the truth is `public/assets/ui` whole.
+- SEEN in that diff (MEASURED by reading both registers): KIT 17's register (188 parts) against the trial's
+  (187): one new row `app.icon`; the row `plate.row` no longer holds `band_pt` [1.44 x 4] and
+  `band_from: record` (9 rows with a `band_pt` in the trial's, 8 in KIT 17's); `lacking` is empty. Whether
+  the row's band was meant to go is the kit's to say (one line mailed to Q8 at 12:01 AM MT); tests/ui is
+  green on both, so no test of the tree holds that row's band.
+
+## A CANVAS A LINE, THE SHEET THE LEAD ASKED FOR; THE SCRATCH UNION WITH trial/t37 (Dec 3, 2026, 11:42 PM MT)
 
 No code of mine moved: tip stays code 57fcd618f. This section is the report only.
 
@@ -29,43 +78,13 @@ phone; a sheet at 100 percent in the upright and the sideways phone windows firs
 - NOT LOOKED AT: a word with an icon beside it and a word scaled to fit (both left as today by the scratch);
   the iPad and the computer; the other Text sizes; a fade or a `told` word (the scratch drops `told` from the
   lines, so the row's telling would have to be kept by the build if it is ever built).
-- The scratch, taken back from my work tree after the stills (`git status` clean), never committed:
-
-```diff
-diff --git a/src/ui/paint.ts b/src/ui/paint.ts
-index 1ac250f80..6c3c55dec 100644
---- a/src/ui/paint.ts
-+++ b/src/ui/paint.ts
-@@ -522,6 +522,23 @@ export class ScreenPainter {
-       const item = items[i]!;
-       turn(item.fade);
-       (row as Faded | null)?.keep(item);
-+      // SCRATCH, NEVER COMMITTED: a canvas a line, each line's baseline on its own whole point.
-+      if (item.kind === 'text' && item.icon === undefined && item.unit !== undefined && item.lines > 1) {
-+        const lay = layingOf(item);
-+        const linePx = Math.max(1, item.sizePx * Math.max(item.lineHeight, 1));
-+        const style = new TextStyle({ fontFamily: this.kit.face(), fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', wordWrap: lay.wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: linePx, letterSpacing: lay.spacing });
-+        const lines = CanvasTextMetrics.measureText(lay.drawn, style).lines;
-+        const high = lines.length * linePx;
-+        if (lines.length > 1 && high <= item.rect.height + 1) {
-+          const top = item.valign === 'top' ? item.rect.y : item.valign === 'bottom' ? item.rect.y + item.rect.height - high : item.rect.y + (item.rect.height - high) / 2;
-+          lines.forEach((line, j) => {
-+            const { told: _told, ...rest } = item;
-+            const one = { ...rest, text: line, lines: 1, valign: 'middle' as const, rect: { x: item.rect.x, y: top + j * linePx, width: item.rect.width, height: linePx } };
-+            add(item, this.dressed(one, this.word(one)));
-+          });
-+          continue;
-+        }
-+      }
-       if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : this.dressed(item, this.word(item))); continue; }
-       const painted = item.kind === 'rect' ? this.painted(item) : null;
-       if (painted !== null) { add(item, painted); continue; }
-```
+- The scratch was taken back from my work tree after the stills (`git status` clean) and never committed as
+  code. Its text stood in this section in f146541e6 and is taken out here by the lead's ruling of 11:59 PM MT
+  (the patch stays out of the repo); its place is told in the section above.
 
 THE SCRATCH UNION WITH trial/t37 (the lead's mail of 11:29 PM MT). A never-pushed worktree `/tmp/t25` at
 9e6bbe6a0 = trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90 merged with my tip 614ab9a7f (no conflict).
-The whole `npm test` there began 11:30:51 PM MT, niced, alone of mine. Its counts: see the next section up
-when it ends (not known at this writing).
+The whole `npm test` there began 11:30:51 PM MT, niced, alone of mine. Its counts: the section above.
 
 O83 (G2's mail of 10:32 PM MT: the ride's caption for keys on the three touch families and for the controller
 on the iPad and the upright phone). G2 laid 15 not-approved files in `pipeline/compose/layouts/teach_captions/`
