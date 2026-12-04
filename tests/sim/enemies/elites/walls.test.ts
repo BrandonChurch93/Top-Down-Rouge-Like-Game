@@ -37,19 +37,23 @@ function riderSpots(heading: string): Vec[] {
   return [{ x: mid, y: 0 }, { x: n('range_L'), y: 0 }, { x: half(n('range_L')), y: 0 }, { x: half(n('range_L')), y: half(n('range_L')) }];
 }
 
-/** Play the card once from the first of its places that begins it; `lay` sets the field before it begins. */
-function ride(card: Card, form: 'shot' | 'strip', lay?: (bed: EliteBed) => void): Ride {
+/**
+ * Play the card once from the first of its places that begins it; `lay` sets the field before it begins, or,
+ * with `late`, on the tick it began: after its lock, its marks laid whole.
+ */
+function ride(card: Card, form: 'shot' | 'strip', lay?: (bed: EliteBed) => void, late = false): Ride {
   for (const at of riderSpots(card.heading)) {
     const bed = makeEliteBed(card.elite);
     bed.state.field.solids = [];
     delete bed.state.field.barriers;
-    lay?.(bed);
+    if (!late) lay?.(bed);
     bed.rider(at.x, at.y);
     const index = bed.cards.findIndex((c) => c.heading === card.heading);
     const bag = bed.bag();
     bag.cds = bag.cds.map((_, i) => (i === index ? 0 : NEVER));
     bed.step();
     if (bag.card !== index) continue;
+    if (late) lay?.(bed);
     bag.cds = bag.cds.map(() => NEVER);
     const seen = new Map<number, Line>();
     const out: Ride = { lines: [], bed };
@@ -98,6 +102,21 @@ const meets = (l: Line, on: Line): boolean => {
   return Math.hypot(c.x - p.x, c.y - p.y) < on.r + (l.shot ? l.r : 0);
 };
 /**
+ * True when the solid set on a line's middle stands on the sight of the card that laid it: on the line from the
+ * body's middle to the rider's. Such a card does not begin behind a wall or, a shot, behind a thing that stops
+ * shots (./sight.test.ts; the manager's BUILD-31, item 7c), so what cuts its mark can only rise after its lock.
+ */
+const onSight = (card: Card, r: Ride, on: Line): boolean => {
+  if (!card.sight) return false;
+  const from = r.bed.e.pos;
+  const to = r.bed.state.rider.pos;
+  const d = Math.hypot(to.x - from.x, to.y - from.y);
+  const u = { x: (to.x - from.x) / d, y: (to.y - from.y) / d };
+  const c = along(on, half(on.len));
+  const t = Math.min(d, Math.max(0, (c.x - from.x) * u.x + (c.y - from.y) * u.y));
+  return Math.hypot(c.x - (from.x + u.x * t), c.y - (from.y + u.y * t)) < on.r;
+};
+/**
  * How far a mark goes before a solid as wide as itself set on its line's middle: a strip as far as its centre
  * line is open (the pick of play.ts `openTo`); a shot as far as its disk's middle goes before the disk first
  * meets it (the manager's BUILD-28, 2e).
@@ -123,10 +142,13 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
       // A shot's printed line is the ground its disk sweeps, and ends where the shot will; a strip's printed
       // footprint is its lane as laid, whose two points lie its radius inside its ends.
       expect(first.mark).toBeCloseTo(form === 'shot' ? first.len : first.len - first.r - first.r);
-      const walled = ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, 'wall')]; });
+      // A wall on the card's own sight keeps it from beginning: there the wall rises once the card has locked.
+      const late = onSight(card, open, first);
+      const walled = ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, 'wall')]; }, late);
       const cut = walled.lines[0]!;
-      // It reaches as far as it is open and no farther, in its tell as in its flight; a shot is over there.
-      expect(cut.laidLen).toBeCloseTo(cutAt(first));
+      // It reaches as far as it is open and no farther, in its tell as in its flight; a shot is over there. A
+      // mark laid before the wall rose was laid whole.
+      expect(cut.laidLen).toBeCloseTo(late ? first.len : cutAt(first));
       expect(cut.flew).toBeCloseTo(cutAt(first));
       if (form === 'shot') expect(cut.last).toBeLessThan(first.last);
       // The printed footprint ends where the mark does.
@@ -157,7 +179,8 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
       };
       for (const cls of ['small', 'medium', 'long', 'pillar', 'gate'] as const) same(ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, cls)]; }));
       same(ride(card, form, (bed) => { bed.state.field.barriers = [barrierOn(first, false)]; }));
-      const ridge = ride(card, form, (bed) => { bed.state.field.barriers = [barrierOn(first, true)]; });
+      // A thing that stops shots on a shot card's own sight keeps it from beginning, as a wall does.
+      const ridge = ride(card, form, (bed) => { bed.state.field.barriers = [barrierOn(first, true)]; }, form === 'shot' && onSight(card, open, first));
       if (form === 'strip') same(ridge);
       else expect(ridge.lines[0]!.flew).toBeCloseTo(cutAt(first));
     });
@@ -168,8 +191,10 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
     const open = ride(card, 'shot');
     expect(open.lines.length).toBeGreaterThan(1);
     const orb = open.lines[0]!;
-    expect(ride(card, 'shot', (bed) => { bed.state.field.solids = [solidOn(orb, 'wall')]; }).lines.length).toBe(1);
-    expect(ride(card, 'shot', (bed) => { bed.state.field.barriers = [barrierOn(orb, true)]; }).lines.length).toBe(1);
+    // The orb flies down the card's own sight, so what stops it rises after the lock (./sight.test.ts).
+    expect(onSight(card, open, orb)).toBe(true);
+    expect(ride(card, 'shot', (bed) => { bed.state.field.solids = [solidOn(orb, 'wall')]; }, true).lines.length).toBe(1);
+    expect(ride(card, 'shot', (bed) => { bed.state.field.barriers = [barrierOn(orb, true)]; }, true).lines.length).toBe(1);
     expect(ride(card, 'shot', (bed) => { bed.state.field.solids = [solidOn(orb, 'pillar')]; }).lines.length).toBe(open.lines.length);
   });
 

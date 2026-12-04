@@ -9,7 +9,7 @@ import type { Item } from '../../src/ui/compose';
 import { parsePaint } from '../../src/ui/compose';
 import { NO_KIT } from '../../src/ui/kit-register';
 import type { Kit } from '../../src/ui/paint';
-import { dressOf, rampDown, rampOf, shadowOf, treatmentDress, TREATMENTS } from '../../src/ui/treatment';
+import { dressOf, layoutShadowOf, rampDown, rampOf, shadowOf, treatmentDress, treatmentShadow, TREATMENTS } from '../../src/ui/treatment';
 import type { Rect } from '../../src/ui/window-rule';
 
 const st = styles as unknown as { styles: Record<string, { treatment: string }>; treatments: Record<string, Record<string, unknown>> };
@@ -289,5 +289,75 @@ describe('a word stands where the page lays its lines', () => {
     expect(paint.wordPlace(rect, 'center', 'middle', 60, box, 0.5)).toEqual({ x: rect.x + (rect.width - 60) / 2, y: rect.y + (rect.height - line / 2) / 2 - box.top / 2 });
     // Lines that begin over the canvas's top: the canvas is put lower.
     expect(paint.wordPlace(rect, 'left', 'top', 120, { top: -4, height: line }, 1).y).toBe(rect.y + 4);
+  });
+});
+
+describe('a word of a treatment in one colour wears its row\'s shadow', () => {
+  let paint: typeof import('../../src/ui/paint');
+  beforeAll(async () => {
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    paint = await import('../../src/ui/paint');
+  });
+
+  it('a shadow in px is its x, y and blur and its colour; one in em, a missing length or no colour is none', () => {
+    expect(layoutShadowOf('0 2px 3px #102030')).toEqual({ dx: 0, dy: 2, blur: 3, color: { color: 0x102030, alpha: 1 } });
+    expect(layoutShadowOf('-1.5px 0 0 rgba(0,0,0,.5)')).toEqual({ dx: -1.5, dy: 0, blur: 0, color: { color: 0, alpha: 0.5 } });
+    for (const css of ['0 .05em .05em #000', '0 2px #000', '0 2px 3px', '0 2px -3px #000', '0 2 3px #000', '']) expect(layoutShadowOf(css), css).toBeNull();
+  });
+
+  it('the styles: a row with no fill that writes a shadow gives it, read whole; a row with a fill, a row that writes none and a name the styles do not hold give none', () => {
+    const names = Object.keys(st.treatments);
+    const shadowed = names.filter((name) => st.treatments[name]!.fill === undefined && typeof st.treatments[name]!.shadow === 'string');
+    expect(shadowed.length).toBeGreaterThan(0);
+    for (const name of names) {
+      const row = st.treatments[name]!;
+      if (shadowed.includes(name)) {
+        // Every shadow the styles write on a one-colour row reads: none is dropped unseen.
+        expect(treatmentShadow(name), name).toEqual(layoutShadowOf(row.shadow as string));
+        expect(treatmentShadow(name), name).not.toBeNull();
+      } else expect(treatmentShadow(name), name).toBeNull();
+    }
+    expect(treatmentShadow(undefined)).toBeNull();
+    expect(treatmentShadow(names.join(''))).toBeNull();
+    // A dressed row's shadow is its base's, in em: never the px one.
+    for (const name of TREATMENTS) if (treatmentDress(name) !== null) expect(treatmentShadow(name), name).toBeNull();
+  });
+
+  it('the canvas casts it at the layout\'s unit: its lengths times the unit, its reach and the way it falls; twice the unit, twice the lengths', () => {
+    const shadow = { dx: 3, dy: 4, blur: 2, color: { color: 0x102030, alpha: 0.5 } };
+    const unit = 1.5;
+    expect(paint.softOf(shadow, unit)).toEqual({ color: 0x102030, alpha: 0.5, blur: 2 * unit, distance: Math.hypot(3, 4) * unit, angle: Math.atan2(4, 3) });
+    const twice = paint.softOf(shadow, unit * 2)!;
+    expect(twice.blur).toBe(2 * unit * 2);
+    expect(twice.distance).toBe(Math.hypot(3, 4) * unit * 2);
+    // Straight down, as the styles' shadows fall: a quarter turn from the right.
+    expect(paint.softOf({ ...shadow, dx: 0 }, unit)!.angle).toBe(Math.PI / 2);
+    expect(paint.softOf(null, unit)).toBeNull();
+  });
+});
+
+describe('a word whose lines are told, and its letter spacing', () => {
+  let paint: typeof import('../../src/ui/paint');
+  beforeAll(async () => {
+    if (typeof navigator === 'undefined') Object.defineProperty(globalThis, 'navigator', { value: { userAgent: '' }, configurable: true });
+    paint = await import('../../src/ui/paint');
+  });
+  const item = { text: 'a b c', lines: 2, sizePx: 20 };
+  const laying = { wrap: true, many: true, spacing: 0, drawn: item.text };
+  it('the page wraps a word of more lines than one by its room, a told one never', () => {
+    expect(paint.layingOf(item)).toEqual(laying);
+    expect(paint.layingOf({ ...item, told: [item.text] })).toEqual({ ...laying, wrap: false });
+    expect(paint.layingOf({ ...item, lines: 1 })).toEqual({ ...laying, wrap: false, many: false });
+  });
+  it('a word told its lines as a list is drawn as those lines, a line end between them; its text stays the words as given', () => {
+    const told = item.text.split(' ');
+    const word = { ...item, told };
+    expect(paint.layingOf(word)).toEqual({ ...laying, wrap: false, drawn: told.join('\n') });
+    expect(word.text).toBe(item.text);
+  });
+  it('the letter spacing is the word\'s tracking, in em of its size', () => {
+    const tracking = 1 / 32;
+    expect(paint.layingOf({ ...item, tracking }).spacing).toBe(tracking * item.sizePx);
+    expect(paint.layingOf({ ...item, sizePx: item.sizePx * 2, tracking }).spacing).toBe(tracking * item.sizePx * 2);
   });
 });

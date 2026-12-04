@@ -699,6 +699,22 @@ describe("the contract's revision 2 on the boss's own events", () => {
     expect(hits[1]).toMatchObject({ type: 'enemyHit', id: b.id, amount: part, smite: true });
   });
 
+  it('a hit that spent a Shock says so on enemyHit, copied from the request (contract 3A2); every other hit carries no such key, and a hit that lowers no health sends none', () => {
+    const f = bossFixture();
+    const b = enter(f, 0);
+    const part = b.maxHp / 4;
+    hit(f, part);
+    boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount: part, weapon: TEST_WEAPON, crit: false, shockSpent: true });
+    boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount: part, weapon: TEST_WEAPON, crit: false, smite: true, shockSpent: true });
+    boss.damage(f.state, f.ctx, b, { enemyId: b.id, amount: 0, weapon: TEST_WEAPON, crit: false, shockSpent: true });
+    const hits = events(f, 'enemyHit');
+    expect(hits.length).toBe(3);
+    expect('shockSpent' in hits[0]!).toBe(false);
+    expect(hits[1]).toMatchObject({ type: 'enemyHit', id: b.id, amount: part, shockSpent: true });
+    expect('smite' in hits[1]!).toBe(false);
+    expect(hits[2]).toMatchObject({ type: 'enemyHit', id: b.id, amount: part, smite: true, shockSpent: true });
+  });
+
   it('the last boss that dies burning says so on enemyKilled, as its record does; one that did not burn carries no such key', () => {
     for (const burning of [false, true]) {
       const f = bossFixture();

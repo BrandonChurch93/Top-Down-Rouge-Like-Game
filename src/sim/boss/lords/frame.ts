@@ -1491,9 +1491,20 @@ function moveLord(state: State, ctx: Ctx): void {
   body.vel.y = (body.pos.y - body.prev.y) * ctx.data.stepHz;
 }
 
+/**
+ * The event of a hit that lowered the lord's health: what he lost, an opening's bonus in it. The request's two
+ * marks go with it (src/sim/contract/modules.ts, EnemyHit: "whoever lands the hit (enemies.damage,
+ * boss.damage) copies it to the event enemyHit"): `smite` where Smite acted on the hit (contract 2) and
+ * `shockSpent` where it spent a Shock that stood on the body (contract 3A2). Each key is absent when it is
+ * not true, as the contract has it ("Absent when no Shock was spent: never false").
+ */
 function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number): void {
   if (dealt <= 0) return;
-  ctx.emit({ type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y } });
+  ctx.emit({
+    type: 'enemyHit', id: enemy.id, weapon: hit.weapon, amount: dealt, crit: hit.crit, pos: { x: enemy.pos.x, y: enemy.pos.y },
+    ...(hit.smite === true ? { smite: true } : {}),
+    ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
+  });
 }
 
 /** A weapon's hit on the lord's body. */
