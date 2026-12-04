@@ -32,6 +32,12 @@ export interface BeatMark {
    * tick. It locks no later than the tick before the tell's end. Left out: it locks on the first tick.
    */
   afterS?: number;
+  /**
+   * True on a neutral mark answered as `also` at the lock of `lines` or `rings` that tells ground to come
+   * there (Ground.told): the lock counts it in its one way-out check as what will hurt (LR29, all that
+   * locks together), though it hurts nothing while it is a mark. Read at those two locks only.
+   */
+  lands?: boolean;
 }
 
 export interface Beat {
@@ -162,7 +168,8 @@ export interface Ground {
   /**
    * True when its place was told with the attack: each of its marks is, shape for shape and place for
    * place, a mark the signature answered as `also` at the lock of `lines` or `rings`, which locked with
-   * the attack, stands yet, and has stood for the whole tell the card gives that piece (ToldMark). Then
+   * the attack, was counted in that lock's way-out check (it hurts, it says `lands`, or it is one of the
+   * attack's own marks), stands yet, and has stood for the whole tell the card gives that piece (ToldMark). Then
    * it is laid live on the tick it is answered, with no tell of its own (`tellS` is not read, no extra of
    * a first loop) and no second check (LA2-blackwood-weald.md l.87, the cloud "from impact";
    * LA3-blighted-mire.md l.59, the disk that "goes live there on arrival"). Where a mark of it was not so
@@ -180,10 +187,12 @@ export interface ToldMark {
   shape: AnyShape;
   from: Tick;
   liveAt: Tick;
+  /** True when the lock's way-out check counted this shape at this place. */
+  counted: boolean;
 }
 
 /** True where two shapes are the same shape at the same place: the same words, each with the same value. */
-function sameShape(a: AnyShape, b: AnyShape): boolean {
+export function sameShape(a: AnyShape, b: AnyShape): boolean {
   const one = a as unknown as Record<string, unknown>;
   const other = b as unknown as Record<string, unknown>;
   const words = Object.keys(one);
@@ -741,10 +750,10 @@ export function beats(host: BeatHost) {
       if (ground.marks.length === 0) return false;
       if (told) {
         // Ground with no tell of its own is laid only on a place told: each mark the same shape at the
-        // same place as one that locked with the attack and has stood its whole tell. It was counted in
+        // same place as one that locked with the attack, was counted there and has stood its whole tell. It was counted in
         // that lock's check: no second check.
         const stands = host.told?.(fight) ?? [];
-        if (!ground.marks.every((shape) => stands.some((m) => tick >= m.liveAt && sameShape(m.shape, shape)))) return false;
+        if (!ground.marks.every((shape) => stands.some((m) => m.counted && tick >= m.liveAt && sameShape(m.shape, shape)))) return false;
       } else if (!host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) {
         return false;
       }

@@ -36,7 +36,7 @@ import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard, leftOf, rightOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
-import { beats, beatsOwn } from './beat';
+import { beats, beatsOwn, sameShape } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
 import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
@@ -395,7 +395,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const rings = changed?.rings ?? kitRings;
     const also = changed?.also ?? [];
     const marks: AnyShape[] = [...with_, ...rings.map(circle)];
-    for (const m of also) if (m.class !== null) marks.push(m.shape);
+    // What hurts is checked, and a neutral mark that tells ground to come there (`lands`).
+    for (const m of also) if (m.class !== null || m.lands === true) marks.push(m.shape);
     if (marks.length === 0) return false;
     for (const b of own.blasts) if (!b.lit) marks.push(circle(b));
     if (!frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks)) return false;
@@ -414,7 +415,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     });
     for (const m of also) {
       // What the signature tells with the attack, kept while it stands (Ground.told).
-      (own.told ??= []).push({ shape: { ...m.shape }, from: state.clock.tick, liveAt: state.clock.tick + ctx.ticks(tellS) });
+      (own.told ??= []).push({ shape: { ...m.shape }, from: state.clock.tick, liveAt: state.clock.tick + ctx.ticks(tellS), counted: marks.some((c) => sameShape(c, m.shape)) });
       if (m.class === null) {
         own.neutral.push(m.shape);
         continue;
