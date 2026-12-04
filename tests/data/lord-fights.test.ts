@@ -7,6 +7,10 @@ import viewsProvenance from '../../src/data/provenance/views.json';
 const view = views.lordFights;
 const prov = (viewsProvenance as unknown as { lordFights: { file: string; counts: Record<string, number>; lords: Record<string, { file: string; line: number; fightOrder: number; helpers: number; deathAndReward: number }> } }).lordFights;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the lords\' fights', () => {
   it('holds one fight for the lord of every land, its cards the lord\'s own', () => {
     expect(view.order).toEqual(levels.map((l) => l.lord!.name));
@@ -37,9 +41,9 @@ describe('the lords\' fights', () => {
     expect(withHelpers).toBe(prov.counts.withHelpers);
     // every land but the first is opened by the lord before it; the last lord opens none
     expect(view.order.map((n) => view.lords[n].firstClear.opensLand)).toEqual([...levels.slice(1).map((l) => l.code), null]);
-  });
+  }, READS_MADE_DATA_MS);
   it('throws by name for a lord or a land the plan does not hold', () => {
     expect(() => lordFight('no such lord')).toThrow(/holds no fight of a lord/);
     expect(() => lordFightOfLand('LA0')).toThrow(/holds no lord for the land/);
-  });
+  }, READS_MADE_DATA_MS);
 });

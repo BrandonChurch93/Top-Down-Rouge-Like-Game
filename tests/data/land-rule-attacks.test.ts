@@ -16,6 +16,10 @@ const prov = viewsProvenance as unknown as {
 const enemyCards = (enemyCardsJson as unknown as { cards: { heading: string; file: string; fields: Record<string, { raw: string }> }[] }).cards;
 const rules = views.landRuleAttacks;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the land rules\' own cards', () => {
   it('names every number of a card by a key, on a line of the behaviours\' file, and the accessors give the same', () => {
     expect(rules.order.length).toBeGreaterThan(0);
@@ -34,7 +38,7 @@ describe('the land rules\' own cards', () => {
         expect(Object.values(own[0]!.fields).some((f) => (f.raw.match(/\d+(?:\.\d+)?/g) ?? []).map(Number).includes(value)), `${card} ${key}`).toBe(true);
       }
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('is a view of its own: none of its cards stands in the behaviours\', the giants\' or the elites\' numbers', () => {
     for (const card of rules.order) {
@@ -42,13 +46,13 @@ describe('the land rules\' own cards', () => {
       expect((views.inheritedAttacks.order as string[]).includes(card)).toBe(false);
       expect((views.eliteAttacks.order as string[]).includes(card)).toBe(false);
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('throws by name on a key the card does not hold', () => {
     const card = rules.order[0]!;
     expect(() => landRuleAttackNumber(card, 'no_such_key' as LandRuleAttackMeasure)).toThrow(/names no no_such_key/);
     expect(() => landRuleAttackNumber('no such card' as LandRuleAttackCard, rules.names[0]!)).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
 
   it('holds the same patch as the named elite\'s card that lays one (a named elite opts in at the carrier card\'s size and times)', () => {
     // The elite's card names the snag's numbers under the prefix "snag"; where the rule's card bears the same key
@@ -64,7 +68,7 @@ describe('the land rules\' own cards', () => {
       same++;
     }
     expect(same).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('what every land rule shares', () => {
@@ -88,7 +92,7 @@ describe('what every land rule shares', () => {
     // the plan's own name stands in its words, in code marks
     expect(prov.prose.values['LandRule.SiteRest']!.words).toContain('`LandRule.SiteRest` ');
     expect(prov.prose.values['LandRule.SiteRest']!.words).toContain(proseNumber('LandRule.SiteRest' as ProseValueName).toFixed(2));
-  });
+  }, READS_MADE_DATA_MS);
 
   it('agrees with the named elite\'s card that says the same in its own words', () => {
     const elite = views.eliteAttacks.order.find((h) => 'snagSiteRest_s' in eliteAttack(h).numbers)!;
@@ -98,5 +102,5 @@ describe('what every land rule shares', () => {
     expect(numbers['snagCapLaterFromLevel']).toBe(proseNumber('land_rule_cap_setting_from_level' as ProseValueName));
     // the levels of the early cap end where the levels of the settings begin
     expect(proseNumber('land_rule_early_to_level' as ProseValueName) + 1).toBe(proseNumber('land_rule_cap_setting_from_level' as ProseValueName));
-  });
+  }, READS_MADE_DATA_MS);
 });

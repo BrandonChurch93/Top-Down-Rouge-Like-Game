@@ -41,3 +41,28 @@ export function eliteSlotBodies(landCode: string, level: number): { name: string
     return { name, named: letter.startsWith('E') };
   });
 }
+
+/** The plan's word for the map with no wall (GAME-PLAN-systems.md, "How the ten levels differ", the Map shape column). */
+const OPEN_FIELD = 'Open Field';
+
+/** The map shape of each level of a land, by the level's number in its land, in the plan's order (GAME-PLAN-systems.md l.437 to l.449). */
+export function mapShapes(): { level: number; shape: string }[] {
+  const table = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'));
+  if (!table) throw new Error('The plan holds no table of the map shapes (GAME-PLAN-systems.md, How the ten levels differ)');
+  const level = table.header.indexOf('Level');
+  const shape = table.header.indexOf('Map shape');
+  return table.rows.map((row) => ({ level: Number(row[level]), shape: row[shape] as string }));
+}
+
+/**
+ * True where a level's map lays walls, by the level's number in its land: every shape but the Open Field.
+ * The director builds no field and imports no folder of it, so it reads the plan's column itself; the
+ * field's own answer is `walledLevel` of src/sim/field/maps.ts and `state.field.bounds`, and
+ * tests/sim/director/walled-levels.test.ts holds the three equal on every level of every land (the lead's
+ * word of Dec 4, 2026, 12:18 and 12:30 AM MT: "one source ... nothing typed").
+ */
+export function walledLevel(level: number): boolean {
+  const row = mapShapes().find((r) => r.level === level);
+  if (!row) throw new Error(`The plan gives level ${level} no map shape`);
+  return row.shape !== OPEN_FIELD;
+}

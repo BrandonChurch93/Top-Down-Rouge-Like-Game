@@ -75,7 +75,14 @@ const KEPT_ALIVE_HP = 1;
  *  - zoom, onX, onY: the zoom and the ring's weight on each axis as the last tick wrote them. A weight is 0
  *    when the rectangle stands on the field camera and 1 when it stands on the ring.
  *  - zoomFrom, zoomTo, onXFrom, onXTo, onYFrom, onYTo, easeAt: the ease that runs, and the tick it counts from.
- *  - ax, ay: the ring's shown spot the rectangle stands on; kept after the fight, for the way back.
+ *  - ax, ay: the ring's shown spot the rectangle stands on; kept after the fight, for the way back. The
+ *    camera's aim: the spot the ring is drawn at, to the bit (kit/addenda/007, rule 6), with the knight's
+ *    room and without it.
+ *  - up: how far the rectangle's middle stands above that spot: for the knight's room (kit/addenda/018:
+ *    half the room shown), and at a standard ring held at the cap for his place across the floor
+ *    (kit/addenda/019, rule 2; under nothing where the spot stands above the rectangle's middle). Set on
+ *    every tick of a ring and kept after the fight with the spot, for the way back. Held only while it is
+ *    some length: where there is no room and no hold the camera's part is as it was before them.
  */
 interface CameraOwn {
   fx: number;
@@ -92,6 +99,7 @@ interface CameraOwn {
   easeAt: number;
   ax: number;
   ay: number;
+  up?: number;
 }
 
 /** A window at 1.00x: its sides and its top HUD strip, in L (state.view.base). */
@@ -110,6 +118,38 @@ export interface RingFit {
   /** Whether the outer ring fits at that zoom, side to side and top to bottom. */
   fitsX: boolean;
   fitsY: boolean;
+  /** The knight's room asked above a ring that fits (knightRoom): 0 where the data makes no such setting. */
+  room: number;
+  /** Whether the ring is held at the cap though its frame does not fit there (kit/addenda/019, rule 1; at ringFit). */
+  held: boolean;
+}
+
+/**
+ * The plan's setting of the knight's room, by its name (the manager's ruling BUILD-41A, in the lead's
+ * mail of Dec 4, 2026, 12:44 AM MT, (iii): the setting rider_picture_reach_up_L is "how far the knight's
+ * standing or riding picture reaches above his place. It is one number for every mount"). No number of it
+ * is typed here.
+ * STAND-IN (the lead's order of 12:44 AM MT: "The setting is read BY ITS NAME from the made data (the
+ * data's agent makes rider_picture_reach_up_L when addendum 018 is on main ...); until then your branch may
+ * ... carry it in the TEST alone, never typed in src/"): the name is not yet one of the data's names, so it
+ * is cast to one here.
+ * PICK (that order says not what the rules do while the data holds no such name): where the data's
+ * settings hold none, the room is 0 and the lock stands as it was built, so that no fight of a ride throws
+ * and no stored view moves before the setting is made. To undo, the day the data makes it: drop the cast
+ * and `made`, and read the number plainly; a data set without the name then throws.
+ */
+const REACH_UP = 'rider_picture_reach_up_L' as SettingName;
+
+/**
+ * The knight's room above a ring that fits (BUILD-41A (i)): "The room is the new setting less the ring's
+ * band less rider_body_radius_L": at the top of the ring's floor his place stands his body under the
+ * floor's edge and the band under the outer edge, so with the room above the outer edge his picture is
+ * whole under the strip's lower side. Never under 0.
+ */
+function knightRoom(data: Ctx['data']): number {
+  const made = (data.tables.settings as Record<string, unknown>)[REACH_UP] !== undefined;
+  if (!made) return 0;
+  return Math.max(0, data.number(REACH_UP) - proseNumber('boss_arena_band_L') - data.number('rider_body_radius_L'));
 }
 
 /**
@@ -117,18 +157,50 @@ export interface RingFit {
  * need = max(1, outer / clear width, outer / clear height), the HUD-clear rectangle being the window less its
  * top strip; the cap is boss_camera_phone_portrait_max_zoom_out in a window taller than wide, else
  * boss_camera_max_zoom_out. For the camera below, and for the table of the windows in its test.
+ *
+ * THE KNIGHT'S ROOM (the manager's ruling BUILD-41A, in the lead's mail of Dec 4, 2026, 12:44 AM MT):
+ *  (i) "Where a ring fits, the lock frames one box: the outer ring and, above it on the strip's side, the
+ *      knight's room. ... The zoom is the least that holds the box in the HUD-clear rectangle": the height
+ *      asked is the outer ring and the room.
+ *  (ii) "whether a ring fits is judged as today, by the outer ring alone, at no more than the window's cap
+ *      ... A window that locks today locks still. Where the cap stops the zoom short of the box, the lock
+ *      stands at the cap with the outer ring whole": the box is asked only where `need` is within the cap,
+ *      and the zoom never passes the cap. A ring that does not fit zooms as before.
+ *
+ * A STANDARD RING HELD AT THE CAP (kit/addenda/019-a-standard-ring-held-at-the-cap.md, rule 1): "On the
+ * computer, the iPad and a phone held sideways, a ring of `boss_arena_radius_L` whose frame of addendum 018
+ * (the outer ring and the knight's room above it) does not fit the HUD-clear rectangle by its height at the
+ * cap is held all the same, whether the outer ring fits or misses. The zoom stands at the cap." `held` says
+ * so; the zoom of such a ring is the cap by the sums above. Rule 4: "A ring of another size (a lord's, the
+ * Runner's), a phone held upright, and a miss by the window's width stay with line 176 as written."
+ * PICK (kit/addenda/019-a-standard-ring-held-at-the-cap.md, rule 1 names three kinds of device and rule 4
+ * "a miss by the window's width"; the rules' state holds a window's sides and no device's name): a ring is
+ * held where the window's width holds the outer ring at the window's cap. A phone held upright is no case
+ * of it: its cap leaves its width short of the ring. To undo: ask the window's shape beside it here.
+ * The lead ruled it a working reading (mail of Dec 4, 3:17 AM MT, point 3, on rule 1's "does not fit the
+ * HUD-clear rectangle by its height at the cap" and rule 4's "a miss by the window's width"): "a standard
+ * ring is held where the outer ring fits the HUD-clear rectangle's WIDTH at the cap and the frame of 018
+ * misses by its height"; a window that is none of the three named and still fits by width is held by the
+ * reading and is named where it parts from the letter (work/reports/rider_field_builder.md, B HOLD 1).
+ * PICK (the addendum speaks of the zoom at the cap; with boss_camera_fit off no window zooms to its cap):
+ * no ring is held with boss_camera_fit off, and the camera is as it was built for that word.
  */
 export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): RingFit {
   // The stake and wall band outside the ring's floor, on each side (BALANCE-feel.md l.132: "a `0.40 L`
   // outer stake/wall band on each side"): the data's view boss_arena_band_L.
   const band = proseNumber('boss_arena_band_L');
   const outer = (ringR + band) + (ringR + band);
+  const clearH = base.h - base.hudTop;
   const needX = outer / base.w;
-  const needY = outer / (base.h - base.hudTop);
+  const needY = outer / clearH;
   const need = Math.max(ZOOM_NONE, needX, needY);
   const cap = data.number(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
-  const zoom = data.word('boss_camera_fit') === 'on' ? Math.min(need, cap) : ZOOM_NONE;
-  return { outer, need, cap, zoom, fitsX: needX <= zoom, fitsY: needY <= zoom };
+  const room = knightRoom(data);
+  const asked = need <= cap ? Math.max(need, (outer + room) / clearH) : need;
+  const fitted = data.word('boss_camera_fit') === 'on';
+  const zoom = fitted ? Math.min(asked, cap) : ZOOM_NONE;
+  const held = fitted && ringR === data.number('boss_arena_radius_L') && needX <= cap && (outer + room) / clearH > cap;
+  return { outer, need, cap, zoom, fitsX: needX <= zoom, fitsY: needY <= zoom, room, held };
 }
 
 /**
@@ -149,7 +221,8 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    Open Field and the rules' state holds no wall of a map.
  *
  * AT A RING:
- *  - The zoom (rule 2): ringFit above. With boss_camera_fit on it goes to min(need, cap).
+ *  - The zoom (rule 2): ringFit above. With boss_camera_fit on it goes to min(need, cap); where the ring
+ *    fits and the data makes the knight's room, to the least that holds the box, never past the cap.
  *  - The ease (rule 3): from the first tick of the warning, over boss_camera_ease_s, by the smooth step
  *    t x t x (3 - 2t): the first step of the warning is the ease's first, and after boss_camera_ease_s
  *    of steps the zoom stands at its end.
@@ -157,6 +230,9 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
  *    the rectangle stands on the ring's centre moved up by half the strip at that zoom. In the warning the
  *    ring rides with the knight (ENEMIES-bosses.md l.78), so its centre is the knight and the move up eases
  *    in with the zoom; at the lock the ring is where he stood and nothing jumps.
+ *    With the knight's room (BUILD-41A, at ringFit above and at the spot below) it is the box, the outer
+ *    ring and the room above it, that stands in the rectangle: the ring's centre lies under the rectangle's
+ *    by half the room shown.
  *  - The ring's shown spot (kit/addenda/007-a-ring-and-the-solids.md, rule 6: the faint ring and the
  *    camera's aim are one spot; the lead's order of Dec 3, 2026, 2:08 AM MT). The boss module writes its
  *    offset (state.boss.ringShownOff by Contract 3, state.boss.own.ringShownOff before it: the shown
@@ -222,12 +298,23 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   let zoomTo = ZOOM_NONE;
   let onXTo = 0;
   let onYTo = 0;
+  /** The ring's fit where the ring fits whole: the lock frames the box (BUILD-41A (i)). */
+  let boxed: RingFit | null = null;
+  /** The ring's fit where a standard ring is held at the cap (kit/addenda/019, rule 1). */
+  let held: RingFit | null = null;
   if (ring !== null) {
     const fit = ringFit(ctx.data, base, ring.r);
     zoomTo = fit.zoom;
-    if (fit.fitsX && fit.fitsY) {
+    if (fit.held) {
+      // Held on the ring on both axes: no blend of l.176, and so no lead (the lead goes to nothing as the
+      // rectangle comes to stand on a ring) and no keeping from the edges.
       onXTo = 1;
       onYTo = 1;
+      held = fit;
+    } else if (fit.fitsX && fit.fitsY) {
+      onXTo = 1;
+      onYTo = 1;
+      boxed = fit;
     } else if (base.h <= base.w) {
       const ringShare = 1 - ctx.data.number('camera_ring_follow_weight');
       onXTo = fit.fitsX ? 1 : ringShare;
@@ -265,6 +352,46 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   const onY = t >= 1 ? cam.onYTo : still ? cam.onY : cam.onYFrom + (cam.onYTo - cam.onYFrom) * share;
   const w = base.w * zoom;
   const h = base.h * zoom;
+  // THE KNIGHT'S ROOM (BUILD-41A (i), (ii)): where the ring fits, the spot the window stands on lies above
+  // the ring's middle by half the room this tick's zoom gives over the outer ring, so the outer ring's
+  // lower edge lies on the lower edge of the HUD-clear rectangle and the room above the ring: all of it at
+  // the box's zoom, "what room there is" at the cap, none while the zoom still holds no more than the ring.
+  // It is kept beside the spot (cam.up), not laid into it: the spot (cam.ax, cam.ay) stays the ring's shown
+  // spot to the bit, which the scene draws the ring at (kit/addenda/007, rule 6). Like the spot it is set
+  // anew on every tick of a ring and stands after it: so it grows with the ease in by no jump and goes out
+  // with the ease back as the spot does.
+  // PICK (the ruling speaks of a fit by the height; where the window holds the box with height to spare,
+  // as at a zoom of 1.00x in a tall window, it says not where the box lies): the room above the ring is
+  // the room asked and no more, and the rest of the spare is shared above the box and below it, as the
+  // ring's spare was shared before the room. To undo: lay the whole spare above (Math.min gone).
+  // A STANDARD RING HELD AT THE CAP (kit/addenda/019, rule 2): "Up and down the view stays inside the frame
+  // and moves with the knight's place across the floor, in a straight line. When he stands at the floor's
+  // lower edge, his place `rider_body_radius_L` inside it, the ring's lower edge lies on the lower edge of
+  // the HUD-clear rectangle. When he stands at the floor's upper edge, the frame's upper edge lies on the
+  // upper edge of the clear rectangle ... Between the two the view stands in proportion to his place
+  // between them, and past either place it stays at that stand. It is where he is: no clock, no catch-up
+  // and no ease of its own." The stand is the fight's view's, at the cap: the HUD-clear rectangle's middle
+  // stands above the spot by half of what the rectangle has over the outer ring (under nothing where the
+  // ring itself misses) and, across the floor, by what the frame lacks. It is kept as cam.up like the room,
+  // so the ease in and the way back go to it and from it as before; in the warning the faint ring rides
+  // with him, he is at its middle, and it is half the room.
+  // PICK (rule 2 says "the floor" and "the ring's lower edge"; a ring is drawn at its shown spot and its
+  // wall stands at the rules' ring, a glide apart at the most, addendum 007 rule 6): his place across the
+  // floor is read from the shown spot, the one the rectangle stands on, so the picture and the drawn ring
+  // are one frame on every tick. To undo: read it from fight.ring once the ring is locked.
+  if (ring !== null) {
+    let up = 0;
+    if (held !== null) {
+      const clear = (base.h - base.hudTop) * held.cap;
+      const reach = ring.r - ctx.data.number('rider_body_radius_L');
+      const across = reach > 0 ? Math.max(0, Math.min(1, (cam.ay + reach - r.pos.y) / (reach + reach))) : 0;
+      up = (clear - held.outer) / 2 + across * (held.outer + held.room - clear);
+    } else if (boxed !== null) {
+      up = Math.max(0, Math.min(boxed.room, (base.h - base.hudTop) * zoom - boxed.outer)) / 2;
+    }
+    if (up !== 0) cam.up = up;
+    else delete cam.up;
+  }
   const left = exp(-ctx.data.number('camera_catchup_rate') * stepSeconds());
 
   // The field camera: his rest place, the lead ahead of him, the catch-up.
@@ -284,7 +411,7 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   cam.fy = toY + (cam.fy - toY) * left;
 
   const strip = base.hudTop * zoom;
-  const standY = cam.ay - strip / 2;
+  const standY = cam.ay - (cam.up ?? 0) - strip / 2;
   let x = cam.fx + onX * (cam.ax - cam.fx);
   let y = cam.fy + onY * (standY - cam.fy);
   // The blended axis of a ring that does not fit: the knight keeps his distance from the edges (l.176).
@@ -294,11 +421,12 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   const keptY = blended(cam.onYTo, cam.onYFrom, onY);
   if (keptX > 0) x += keptX * (Math.max(r.pos.x + keep - w / 2, Math.min(r.pos.x - keep + w / 2, x)) - x);
   if (keptY > 0) y += keptY * (Math.max(r.pos.y + keep - h / 2, Math.min(r.pos.y - keep + h / 2 - strip, y)) - y);
-  // At a map edge the rectangle stops a little way past the wall (l.175), in a ring fight too.
+  // At a map edge the rectangle stops a little way past the wall (l.175), in a ring fight too. Up and down
+  // it is the HUD-clear rectangle that stops: the strip of this tick's zoom, one value always.
   const ground = state.field.bounds;
   if (ground !== undefined) {
     x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
-    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1);
+    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, strip);
   }
   view.x = x;
   view.y = y;
@@ -314,24 +442,30 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * The rectangle's centre on one axis, held at a map's edge (BALANCE-feel.md l.175: "At a map edge (Walled
  * Courtyard and Bridge): the camera clamps so the outer wall stops at camera_wall_overscan_L = 1.5 L inside
  * the screen edge. The player always sees the stone parapet clearly and never sees empty void beyond the
- * wall"). The rectangle's edge goes no farther past the wall's inner face than camera_wall_overscan_L, on
- * either side. `lo` and `hi` are the walls' inner faces on this axis (state.field.bounds, Contract 3 S3);
- * null where the map has no wall that way, and the centre is not held on that side.
+ * wall"). `lo` and `hi` are the walls' inner faces on this axis (state.field.bounds, Contract 3 S3); null
+ * where the map has no wall that way, and the centre is not held on that side.
+ * What stops is the HUD-clear rectangle (the manager's rule BUILD-39 1 (c), ruled in Brandon's place; the
+ * lead's mail of Dec 3, 2026, 11:30 PM MT; its record follows as the kit's addendum 016): `strip` is the depth of the top
+ * HUD strip on this axis's `lo` side, in L at this tick's zoom (base.hudTop times the zoom, the one number
+ * the camera has, in a fight and out of one: (e)); none side to side. On the strip's side the window stops
+ * when the wall's inner face stands camera_wall_overscan_L under the strip's lower side; on the other
+ * three sides the window's own edge goes no farther past the wall's inner face than that, as before.
  * The field camera's own centre (fx, fy) is not held: it follows him as on open ground, and he is never
  * past a wall, so the rectangle leaves the edge by no jump when he rides back.
  * PICK (BALANCE-feel.md l.175 does not say what a window does that is wider than the map and the overscan
  * on both sides, as a wide window is on a Walled Courtyard at a ring's zoom): the rectangle stands on the
- * map's middle line on that axis, the same way past both walls.
- * PICK (l.175 says "the screen edge" and l.176, the ring's camera, names no map edge): the hold is the last
- * word on the rectangle in a ring fight too, and it is the rectangle's edge, not the HUD-clear one. A ring
- * whose outer edge stands nearer the top wall than the HUD's strip less the overscan is then cut by the
- * strip; whoever places a ring on a walled map keeps it that far off the top wall, or this line changes.
+ * map's middle line on that axis, the same way past both walls. Kept by the manager's rule and read on the
+ * HUD-clear rectangle: where that rectangle is larger than the map and the overscan on both sides, it is
+ * the one that stands on the middle line.
+ * The hold is the last word on the rectangle in a ring fight too, over the keeping of l.176 ((f) of the
+ * rule). A ring that lies inside the bounds and fits the HUD-clear rectangle is cut by this hold on no
+ * side ((g); tests/sim/rider/camera-clear-hold.test.ts): no ring is placed with the strip in mind.
  */
-function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null): number {
+function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null, strip = 0): number {
   const over = ctx.data.number('camera_wall_overscan_L');
-  const least = lo === null ? -Infinity : lo - over + span / 2;
+  const least = lo === null ? -Infinity : lo - over + span / 2 - strip;
   const most = hi === null ? Infinity : hi + over - span / 2;
-  if (least >= most) return (lo! + hi!) / 2;
+  if (least >= most) return (lo! + hi!) / 2 - strip / 2;
   return Math.max(least, Math.min(most, at));
 }
 
@@ -1242,7 +1376,32 @@ function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Sol
   const near = ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state);
   // Contract 3 (S1; types.ts, Barrier): a barrier that was raised over him he passes until he is once
   // clear of it. The field notes him in its `passing` and takes him out; he only reads it.
-  return near.some(passed) ? near.filter((s) => !passed(s)) : near;
+  const edge = heldByBounds(state);
+  return near.some((s) => passed(s) || (edge && ofMapEdge(s))) ? near.filter((s) => !passed(s) && !(edge && ofMapEdge(s))) : near;
+}
+
+/**
+ * The walls' seam (the contract's words of Dec 3, 2026, 10:48 PM MT, point 3: "A reader holds a body by the
+ * solid OR by the bounds, never by both"): on a walled map the field lays each wall as a solid of class
+ * 'wall', and later each gate as one of class 'gate', with its inner face on the bound's line.
+ * PICK (B's to choose by those words; taken by the lead, 10:51 PM MT: "THE KNIGHT STAYS HELD BY THE BOUNDS
+ * ALONE (step 5, freeAt and the way out leave the classes wall and gate out of his solids), so nothing of
+ * his hold moves and no stored ride of his"): where the level has bounds, a solid of those two classes is
+ * none of his solids: holdInWalls, freeAt's and the camera's reading of state.field.bounds hold him as
+ * before the walls were laid, and no touch of a wall is counted twice. To undo: `ofMapEdge` answers false,
+ * and holdInWalls and the bounds' part of freeAt go.
+ * On a level with no bounds the map has no wall, so a solid of class 'wall' there is no edge of the map
+ * and holds him as any solid does: only a test lays one today (tests/sim/enemies/sand-ridges.test.ts, the
+ * plug of a doorway between two walls, read by his way out), and the field's own wall where a test takes
+ * the bounds from the state (tests/sim/rider/bounds.test.ts).
+ */
+function heldByBounds(state: State): boolean {
+  return state.field.bounds !== undefined && state.field.bounds !== null;
+}
+
+/** True for a solid that is the map's own edge: a wall or a gate (the contract's classes, types.ts SolidClass). */
+function ofMapEdge(s: Solid): boolean {
+  return s.class === 'wall' || s.class === 'gate';
 }
 
 /**
@@ -1497,7 +1656,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       ?? (ctx.modules.field as { bounds?: (state: State, ctx: Ctx) => Bounds | null }).bounds?.(state, ctx) ?? null;
     if (ground !== null) {
       state.view.x = heldAtEdge(ctx, state.view.x, base.w, ground.x0, ground.x1);
-      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1);
+      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1, base.hudTop);
     }
   },
 

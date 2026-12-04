@@ -13,6 +13,7 @@ import { crosses, slideTo, solidsWithin, wayRound } from '../../bots/solids';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
 import { buildText, data, modelText, systemsText } from './files';
+import { LOOP_MS } from './limits';
 
 const score = readCardScore(modelText).value;
 const recipes = readRecipes(systemsText, buildText, weaponIdsByName(data)).value;
@@ -49,7 +50,7 @@ describe('the shapes', () => {
     expect(solidGap(wall, 0, 3 * small)).toBeCloseTo(2 * small, 12);
     expect(solidGap(wall, small, 3 * small)).toBeCloseTo(2 * small, 12);
     expect(solidGap(wall, 5 * small, 0)).toBeCloseTo(2 * small, 12);
-  });
+  }, LOOP_MS);
 
   it('puts a body straight out of a solid, and leaves a clear one where it is', () => {
     const rock = circle(0, 0, medium);
@@ -64,7 +65,7 @@ describe('the shapes', () => {
     expect(a).toEqual(pushOut(wall, small, 0, body));
     expect(solidGap(wall, a.x, a.y, body)).toBeCloseTo(0, 12);
     expect(a.x).toBeCloseTo(small, 12);
-  });
+  }, LOOP_MS);
 
   it('says whether a straight line crosses a solid', () => {
     const rock = circle(0, 0, medium);
@@ -78,13 +79,13 @@ describe('the shapes', () => {
     const wall = long(0, 0, small);
     expect(crosses(solid(1, wall), { x: 0, y: -4 * small }, { x: 0, y: 4 * small })).toBe(true);
     expect(crosses(solid(1, wall), { x: 4 * small, y: -4 * small }, { x: 4 * small, y: 4 * small })).toBe(false);
-  });
+  }, LOOP_MS);
 
   it('keeps the solids near a place, in the order of the list', () => {
     const list: Solid[] = [solid(1, circle(10 * medium, 0, medium)), solid(2, circle(2 * medium, 0, small)), solid(3, long(0, -2 * medium, small))];
     expect(solidsWithin(list, 0, 0, 3 * medium).map((s) => s.id)).toEqual([2, 3]);
     expect(solidsWithin(list, 0, 0, medium / 2)).toEqual([]);
-  });
+  }, LOOP_MS);
 });
 
 describe('the slide as the rider reckons it', () => {
@@ -98,7 +99,7 @@ describe('the slide as the rider reckons it', () => {
     expect(solidGap(rock[0]!.shape, aslant.x, aslant.y, body)).toBeGreaterThan(-1e-9);
     expect(aslant.y).toBeGreaterThan(medium);
     expect(aslant.x).toBeGreaterThan(start.x);
-  });
+  }, LOOP_MS);
 
   it('is the straight step where no solid is in the way', () => {
     const rock: Solid[] = [solid(1, circle(0, 5 * medium, medium))];
@@ -106,7 +107,7 @@ describe('the slide as the rider reckons it', () => {
     expect(at.x).toBeCloseTo(2 * medium, 12);
     expect(at.y).toBe(0);
     expect(slideTo([], 0, 0, body, 2 * medium, medium)).toEqual({ x: 2 * medium, y: medium });
-  });
+  }, LOOP_MS);
 });
 
 describe('the way round', () => {
@@ -117,7 +118,7 @@ describe('the way round', () => {
     const list: Solid[] = [solid(1, circle(0, 3 * medium, medium))];
     expect(wayRound(list, from, to, body, clear)).toBe(to);
     expect(wayRound([], from, to, body, clear)).toBe(to);
-  });
+  }, LOOP_MS);
 
   it('leads over a place beside a round solid, his body and the clear length off its edge', () => {
     const rock = circle(0, 0, medium);
@@ -132,7 +133,7 @@ describe('the way round', () => {
     expect(below.y).toBeGreaterThan(0);
     const above = wayRound([solid(1, rock)], { x: from.x, y: -medium / 4 }, { x: to.x, y: -medium / 4 }, body, clear);
     expect(above.y).toBeLessThan(0);
-  });
+  }, LOOP_MS);
 
   it('leads past an end of a long solid that lies across the way, the nearer one', () => {
     const wall = long(0, 0, small);
@@ -145,13 +146,13 @@ describe('the way round', () => {
     expect(crosses(solid(1, wall), place, south)).toBe(false);
     const other = wayRound([solid(1, wall)], { x: -small, y: -4 * small }, { x: -small, y: 4 * small }, body, clear);
     expect(other.x).toBeCloseTo(-place.x, 12);
-  });
+  }, LOOP_MS);
 
   it('rides straight for a thing that lies against a solid, where his body cannot stand', () => {
     const rock = circle(0, 0, medium);
     const against = { x: medium + body / 2, y: 0 };
     expect(wayRound([solid(1, rock)], from, against, body, clear)).toBe(against);
-  });
+  }, LOOP_MS);
 });
 
 describe('the rider among the solids', () => {
@@ -209,7 +210,7 @@ describe('the rider among the solids', () => {
       const mind = mindOf();
       const went = ride(state, () => (mind.steer = steerOf(state, mind)), list, { x: d, y: 0 }, ticks);
       expect(went.reached).toBe(true);
-    });
+    }, LOOP_MS);
   }
 
   it('is held for good by no solid, wherever it lies about the line to his goal and however it is turned', () => {
@@ -238,7 +239,7 @@ describe('the rider among the solids', () => {
       }
     }
     expect(held).toEqual([]);
-  });
+  }, LOOP_MS);
 
   it('steers as before where the state holds no list, an empty one, or a solid that is not in his way', () => {
     const d = 12 * medium;
@@ -256,5 +257,5 @@ describe('the rider among the solids', () => {
     const aside = scene();
     lay(aside, circle(0, -6 * medium, medium));
     expect(steerOf(aside, mindOf())).toEqual(want);
-  });
+  }, LOOP_MS);
 });
