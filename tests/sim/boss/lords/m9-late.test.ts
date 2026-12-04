@@ -17,12 +17,23 @@
 // by row (pipeline/GROUND-MARKS.tsv, the cell `mark`). Nothing of the game is typed here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { attackCard, attackCardLaysMark, attackCardsOf } from '../../../../src/data/index';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
 import { enter, hazards, lordFixture, own, tick, toGate, until } from './helpers';
 import { inRange } from './lord-suite';
 import { ROOT } from './plan-lords';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 127 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LANDS = [5, 6, 7, 8];
 /** The whole loops played of each phase: of the test, no number of the game. */

@@ -4,19 +4,26 @@
 // (several are parted by " || "); every one must stand on exactly one line of the named file of the plan, and
 // the build stops by name when a line no longer reads so, so that a pick does not outlive the rule it serves.
 // A name a setting or a value of the prose already bears is refused.
+// A pick may be a number the plan lends: its value cell then is no figure but the read "=plan value of <a
+// setting's name>", and the value is the plan's own number of that setting, as it stood before any row of
+// pipeline/OVERRIDES.tsv (the record's plan_value where a row changed it, the setting's own figures where none
+// did). The row's words must stand on that setting's own line of the plan, so that the row names the line it
+// reads. The pick then holds the plan's figures as its value, the number, its unit and the setting's name.
 import { parseTsv } from './util.mjs';
 
 export class PickError extends Error {}
 
 const HEADER = 'name\tvalue\tplan_file\tplan_words\tsource';
 const MARK = 'PICK: ';
+const READ = '=plan value of ';
 
 /**
  * @param where { path, text } of pipeline/picks.where.tsv
  * @param plan a Map of the plan's files by their path ({ lines })
  * @param taken the names already given (settings, values of the prose)
+ * @param record { settings, provenance } the settings as made (the plan plus the overrides) and their provenance, for a pick that reads the plan's value of one
  */
-export function readPicks(where, plan, taken) {
+export function readPicks(where, plan, taken, record = { settings: {}, provenance: {} }) {
   const { header, rows } = parseTsv(where.text);
   if (header.join('\t') !== HEADER) throw new PickError(`${where.path}: the header must be ${HEADER.split('\t').join(', ')}`);
   if (rows.length === 0) throw new PickError(`${where.path}: the file holds no row`);
@@ -39,8 +46,23 @@ export function readPicks(where, plan, taken) {
       return { file: files[0], line: hits[0], words };
     });
     order.push(name);
-    values[name] = { value, source };
-    prov[name] = { file: where.path, line: r.line, plan: served };
+    if (!value.startsWith('=')) {
+      values[name] = { value, source };
+      prov[name] = { file: where.path, line: r.line, plan: served };
+      continue;
+    }
+    // A number the plan lends: the plan's own value of a setting, before any row of the overrides.
+    if (!value.startsWith(READ) || value.length === READ.length) throw new PickError(`${at}: the value of ${name} opens "=" and is no read known here ("${READ}<a setting's name>")`);
+    const of = value.slice(READ.length);
+    const s = record.settings[of], p = record.provenance[of];
+    if (!s || !p) throw new PickError(`${at}: ${name} reads the plan's value of ${of}, and the settings hold no ${of}`);
+    if (s.kind !== 'number') throw new PickError(`${at}: ${name} reads the plan's value of ${of}, and ${of} is no number (${s.kind})`);
+    if (p.overridden && typeof p.overridden.plan_value !== 'string') throw new PickError(`${at}: ${name} reads the plan's value of ${of}, and the record of its override holds no plan_value`);
+    const raw = p.overridden ? p.overridden.plan_value : s.raw;
+    if (typeof raw !== 'string' || !/^-?\d+(?:\.\d+)?$/.test(raw)) throw new PickError(`${at}: the plan's value of ${of} ("${raw}") is not one plain number`);
+    if (!served.some((x) => x.file === p.file && x.line === p.line)) throw new PickError(`${at}: none of the words ${name} names stands on the line of ${of} (${p.file} line ${p.line})`);
+    values[name] = { value: raw, source, number: Number(raw), unit: s.unit ?? null, planValueOf: of };
+    prov[name] = { file: where.path, line: r.line, plan: served, read: { how: `the plan's own value of the setting ${of}, as its line of the plan gives it before any row of pipeline/OVERRIDES.tsv (${p.overridden ? `a row changes the setting; the record of that row keeps the plan's value` : 'no row changes the setting today'})`, setting: of, file: p.file, line: p.line, overridden: Boolean(p.overridden) } };
   }
   const first = prov[order[0]];
   return {

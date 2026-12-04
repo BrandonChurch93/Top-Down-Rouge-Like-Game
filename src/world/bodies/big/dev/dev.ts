@@ -11,13 +11,17 @@
 //                 whether the first loop's extra tell runs; what the scene's item is asked to carry) or 'off'
 //                 (the line is taken out: the scene's stand-in shows);
 //   fight()       what the rules say of the fight now;
-//   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain);
+//   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain,
+//                 the Houndmaster);
 //   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
 //   painted()     the last item of the shown body the scene handed its painter (its flags, its hit's tick) and the
 //                 word of `flashing` the sink carried;
 //   flashing(w)   the player's `flashing` set as the settings screen sets it;
 //   statuses()    what the rules say of the shown body's statuses now (stunned, the statuses it shows, its health).
+//   beside(list)  further big bodies drawn beside the shown one, each by its own painter through the scene's own
+//                 sink, at the place of the shown body's item moved by `dx`, `dy` (L), in the state named: a
+//                 picture of bodies the rules do not place there (a land's giants seen together). No rule reads it.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Sprite } from 'pixi.js';
 import { createGame } from '../../../../app/game';
@@ -27,7 +31,7 @@ import type { GameCalls } from '../../../../capture/game-interface';
 import type { WorldItem, WorldSink } from '../../../../contracts/world';
 import { FLAG, enter, entered, frame, frameInfo, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
-import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, deathTicks, eliteMomentOf, elitePainter, giantBody, installBig, ogreBody } from '../index';
+import { LINES as BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_HOUND_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, HOUNDMASTER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, houndmasterBody, installBig, ogreBody } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment } from '../index';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';
@@ -37,11 +41,13 @@ const game = createGame({ canvas, drive: 'driven' }) as AppGame;
 const calls: GameCalls = installGameInterface(game, { canvas, base: { ready: game.ready, info: () => ({ page: 'big bodies dev' }) } });
 
 /** The big bodies the page can show; the one shown is picked by its id (`pick`), the giant until then. */
-const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)];
+const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART), flankerGiantBody(GIANT_HOUND_PART), chargerGiantBody(GIANT_RAMMER_PART),
+  giantBody(GIANT_THRALL_PART), flankerGiantBody(GIANT_WOLF_PART), heavyGiantBody(GIANT_TREANT_PART),
+  giantBody(GIANT_DROWNED_PART), flankerGiantBody(GIANT_LEECH_PART), heavyGiantBody(GIANT_TROLL_PART)];
 let GIANT: BigBody = ALL[0]!;
 let LINE = BODIES.find((b) => b.look === GIANT.id)!;
 /** The named elites the page can show; while one is picked, `ELITE` holds it and the page's calls speak of it. */
-const ELITES: readonly EliteBody[] = [captainBody(CAPTAIN_PART)];
+const ELITES: readonly EliteBody[] = [captainBody(CAPTAIN_PART), houndmasterBody(HOUNDMASTER_PART)];
 let ELITE: EliteBody | null = null;
 
 /** What the page says of the body it shows. */
@@ -140,6 +146,34 @@ function elite(): Record<string, unknown> | null {
   };
 }
 
+/**
+ * Bodies drawn beside the shown one: the page's own, for a picture of a land's giants together. Each is drawn by its
+ * own painter through the sink the scene hands the shown body's painter, so at the game's size and on the game's
+ * floor; the rules place none of them, and they face as the shown body faces.
+ */
+// A named elite beside (the Houndmaster, whom the rules place in no level a committed replay rides): `state` is
+// `rest` (he stands), `move` (he runs) or a state of a card (`tell`, `strike`, `recover`) with the card's place
+// among his cards and how far through the clip he is held (a share from 0 to 1): the moment is handed to his
+// own painter in the words the scene's item carries (R19), held at that share while the level plays on.
+interface Beside { readonly look: string; readonly dx: number; readonly dy: number; readonly state: string; readonly card?: number; readonly share?: number }
+let BESIDE: readonly { body?: BigBody; elite?: EliteBody; id: string; dx: number; dy: number; state: string; card: number; share: number }[] = [];
+function beside(list: readonly Beside[]): string[] {
+  BESIDE = list.map((b) => {
+    const body = ALL.find((x) => x.id === b.look), elite = ELITES.find((x) => x.id === b.look);
+    if (!body && !elite) throw new Error(`The page holds no big body "${b.look}"`);
+    return { ...(body ? { body } : {}), ...(elite && !body ? { elite } : {}), id: b.look, dx: b.dx, dy: b.dy, state: b.state, card: b.card ?? 0, share: b.share ?? 0 };
+  });
+  return BESIDE.map((b) => `${b.id} ${b.state}${b.elite ? ` card ${b.card} at ${b.share}` : ''}`);
+}
+
+/** The moment of an elite drawn beside: its state held at a share of its clip, counted from the sink's own tick. */
+function besideMoment(elite: EliteBody, b: { state: string; card: number; share: number }, id: number, now: number): EliteMoment {
+  const a = elite.clips.attacks[b.card];
+  const clip = !a ? undefined : b.state === 'tell' ? a.tell : b.state === 'strike' ? a.strike : b.state === 'recover' ? a.recovery : undefined;
+  if (clip) return { id, state: b.state, until: now + clip.ticks * (1 - b.share), card: b.card };
+  return b.state === 'move' ? { id } : { id, speed: 0 };
+}
+
 let asked = 0;
 function says(mode: 'off' | 'item' | 'rules'): void {
   if (mode === 'off') { unregister('enemy', LINE.look, LINE.form); return; }
@@ -148,6 +182,12 @@ function says(mode: 'off' | 'item' | 'rules'): void {
     asked += 1;
     last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null };
     painter(item, sink);
+    BESIDE.forEach((b, k) => {
+      const form = BODIES.find((l) => l.look === b.id)?.form ?? item.form;
+      const own = { ...item, id: item.id + k + 1, x: item.x + b.dx, y: item.y + b.dy, look: b.id, form, flags: 0, hitAt: undefined, deadAt: undefined };
+      if (b.body) bigPainter(b.body, frameInfo, (it) => ({ id: it.id, state: b.state, open: false }))({ ...own, size: b.body.radiusL }, sink);
+      else if (b.elite) { const el = b.elite; elitePainter(el, frameInfo, (it) => besideMoment(el, b, it.id, sink.now ?? 0))({ ...own, size: el.radiusL }, sink); }
+    });
   });
 }
 
@@ -198,7 +238,13 @@ const row = new Container();
  * One figure of a strip: the moment handed to the painter, the tick it is drawn at, whether the flash is on, and
  * the word of the player's `flashing` its sink carries (none: the sink carries no word, as before).
  */
-export interface StripMoment { at: Partial<BigMoment> & Partial<EliteMoment>; now: number; flash?: boolean; flashing?: string; label: string }
+export interface StripMoment {
+  at: Partial<BigMoment> & Partial<EliteMoment>; now: number; flash?: boolean; flashing?: string; label: string;
+  /** The item carries the bit of a veteran (the contract's FLAG.veteran, R46): a named elite then wears the veteran ring. */
+  veteran?: boolean;
+  /** The sink says a window this many device px wide and the length of one device pixel of the strip (R11, R47), as the scene's sink does; none: the sink says neither, as before. */
+  widthPx?: number;
+}
 
 /** Every key of a named elite at the middle of its time, clip by clip. */
 function eliteMoments(body: EliteBody): StripMoment[] {
@@ -278,6 +324,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
     const sink: WorldSink = {
       now: m.now,
       ...(m.flashing === undefined ? {} : { flashing: m.flashing }),
+      ...(m.widthPx === undefined ? {} : { pixelL: 1 / px, widthPx: m.widthPx }),
       add: () => { /* a painted body lays no shape */ },
       picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
         const t = frame(name);
@@ -293,7 +340,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('/rim-') && !name.includes('shadow')) frames.push(name);
       },
     };
-    const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: m.flash ? FLAG.flash : 0 } as WorldItem;
+    const item = { kind: 'enemy', id: 0, x: ((i % perRow) + 0.5) * CELL_W, y: (Math.floor(i / perRow) + FOOT) * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: shown.id, form: LINE.form, t: 0, value: 1, flags: (m.flash ? FLAG.flash : 0) | (m.veteran ? ((FLAG as { readonly veteran?: number }).veteran ?? 0) : 0) } as WorldItem;
     if (ELITE) elitePainter(ELITE, frameInfo, () => ({ id: 0, ...m.at }))(item, sink);
     else bigPainter(GIANT, frameInfo, () => ({ id: 0, open: false, ...m.at }))(item, sink);
   });
@@ -309,7 +356,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, strip, moments, pick, info, painted, flashing, statuses,
+  load, says, fight, elite, strip, moments, pick, info, painted, flashing, statuses, beside,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

@@ -5,13 +5,14 @@
 // The bed is the enemies' own (../driver.ts); the distances and the time are the cards' numbers, by their keys.
 import { afterEach, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../../src/data/index';
+import { sharedStatus } from '../../../../src/sim/contract/index';
 import type { DataId, Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { siteFree } from '../../../../src/sim/enemies/landrule';
 import { warningBudget } from '../../../../src/sim/enemies/plan';
-import { hazardsOf, makeBed } from '../driver';
+import { bodiesOf, hazardsOf, makeBed } from '../driver';
 import type { Bed } from '../driver';
-import { idByName, walkerOf } from './bed';
+import { idByName, rulesOf, walkerOf } from './bed';
 
 const probe = makeBed();
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
@@ -38,7 +39,7 @@ describe('the named elites in the real module', () => {
     });
     // The rest of a rule's site is the module's mark, laid at the hand's asking (../frame.ts, Host.rest: it
     // shows nothing and hurts nothing): no card's hazard, and it rests for a land's rule one of the cards lays.
-    for (const r of [...seen.values()].filter((h) => h.rest)) expect(cards.filter((c) => c.patch?.rule).map((c) => c.patch!.of), 'a rest is of a rule a card lays').toContain(r.attack);
+    for (const r of [...seen.values()].filter((h) => h.rest)) expect(rulesOf(cards), 'a rest is of a rule a card lays').toContain(r.attack);
     const laid = [...seen.values()].filter((h) => !h.rest);
     expect(laid.length, 'it plays a card').toBeGreaterThan(0);
     for (const h of laid) {
@@ -271,6 +272,44 @@ describe('the named elites in the real module', () => {
       expect(hazardsOf(bed, e).filter((h) => h.phase !== 'spent').length).toBe(0);
       const events = [...bed.events, ...bed.ctx.takeEvents()];
       expect(events.some((x) => x.type === 'enemyBeat' && x.beat === 'staffBroken')).toBe(false);
+    });
+
+    // The manager's BUILD-57, point 4 (d): "THE PLANTED STAFF IS NEVER MOVED BY A PUSH: the plan calls it
+    // `stationary` (ENEMIES-elites.md l.541), and `Push never erases a live floor mark or moves a scripted
+    // object` (BALANCE-build.md l.112)." A keeper of what stood as built: the module's own words for a push
+    // (EnemiesModule.pushShare, EnemiesModule.push) and a push written as a weapon writes it (SharedStatus.push).
+    it('no push moves it: it takes no share of one, a push about it leaves none waiting, one written on it is never taken, and the staff and its arc stand as planted', () => {
+      const { bed, e, staff } = planted();
+      const at = { x: staff.pos.x, y: staff.pos.y };
+      const marks = (): string => JSON.stringify(hazardsOf(bed, e).filter((h) => h.attack === card.name && h.phase !== 'spent').map((h) => h.shape));
+      const laid = marks();
+      const far = bed.data.number('control_push_cap_L');
+      // Beside the staff, so that the push has a way to send it; the rider's side, the open wedge's.
+      const from = { x: staff.pos.x - staff.hurtRadius, y: staff.pos.y };
+      // The same push is one that moves a body: a regular set down by the staff is left it.
+      const other = bodiesOf(bed).find((b) => b.form === 'regular')!;
+      const by = bed.put(other.body, 'regular', { x: staff.pos.x, y: staff.pos.y + staff.hurtRadius });
+      expect(bed.modules.enemies.pushShare!(bed.state, bed.ctx, staff, from)).toBe(0);
+      bed.modules.enemies.push!(bed.state, bed.ctx, from, far, far);
+      expect(sharedStatus(by).push, 'the push is one a body takes').toBeDefined();
+      expect(sharedStatus(staff).push).toBeUndefined();
+      let ticks = 0;
+      while (!staff.gone && ticks <= card.acts[0]!.tell + card.acts[0]!.strike) {
+        if (staff.targetable) {
+          bed.modules.enemies.push!(bed.state, bed.ctx, from, far, far);
+          expect(sharedStatus(staff).push).toBeUndefined();
+          // As a weapon writes it, with no share asked: the staff has no move in which it would be taken.
+          sharedStatus(staff).push = { x: far, y: 0, tick: bed.state.clock.tick };
+        }
+        bed.step();
+        ticks += 1;
+        // The written push is taken by nobody and waits in the staff's bag: the test takes its own away.
+        delete sharedStatus(staff).push;
+        if (staff.gone) break;
+        expect([staff.pos.x, staff.pos.y]).toEqual([at.x, at.y]);
+        if (staff.targetable) expect(marks()).toBe(laid);
+      }
+      expect(ticks).toBeGreaterThan(card.acts[0]!.tell / 2);
     });
 
     it('unbroken, it is recalled when the chime is over: no part of the Caller\'s stands in the recovery', () => {

@@ -20,12 +20,13 @@
 // ... pops it"): the weapons aim at bodies and the copy is none; it is with the contract's owner. The
 // outline's threads, ribbons and wisps (l.595, l.598), the step's body keys (l.596), the sounds: the
 // picture's and the sound's (the rule sends two words for the sound: the pop's, `pop` below, and the
-// step's, in `start`). The named elites' use of the rule (l.601): their own cards'.
-import { CLOCKWISE, addHazard } from '../contract/index';
-import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+// step's, in `start`). The Huntsman of the Glade carries the rule as the named elite he is (l.601,
+// GLAMOUR_NAMED); his cards, and where they ask the rule's `start`, are the second hand's.
+import { CLOCKWISE, addHazard, isHoled, touchesHoled } from '../contract/index';
+import type { Ctx, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
-import { measure } from './bodies';
+import { measure, rosterBody } from './bodies';
 import type { Host, Laid, LandRule } from './frame';
 import { bagOf, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
 import { carries, onFloor, ruleCap, ruleInPlay } from './landrule';
@@ -45,24 +46,43 @@ export const COPY = 'landrule.glamour';
 export const GLAMOUR_CARRIERS: readonly string[] = ['Gloam Hound', "Will-o'-Wisp", 'Glamour Changeling'];
 
 /**
+ * The named elite that carries the rule (l.601: "The Huntsman, Giant Gloam Hound and Horse-Thief's named
+ * hounds use the same formula, cues, timing, caps and cancellation rules"; ENEMIES-elites.md l.439: "Once per
+ * life, after `arrival_grace_s` and before his first authored attack (LR467 (8)), Huntsman claims one shared
+ * `LandRule.FaeGlamourCap` slot (... across regulars, elites and fight carriers) on first clean view to
+ * project one shadowless teal-white outline copy"). One rule and one cap (the lead's word of Dec 4, 2026,
+ * 3:23 AM MT, by the second hand's agent's mail): his copy is this file's, his cards the second hand's
+ * (elites/play.ts), which asks the rule's `start` where his Glamour Spear-Vault is ready.
+ * NOT HERE: the Giant Gloam Hound and the Horse-Thief's named hounds, bodies of a fight (the lords' and the
+ * giants' own); no one asked for them.
+ */
+export const GLAMOUR_NAMED: readonly string[] = ['Huntsman of the Glade'];
+
+/**
  * The name's answer by a body's id, kept by the data it was read from (as bodies.ts keeps its bodies): the
  * rule is asked of every body on every tick on its land, and the name's test walks the catalogue and the
  * rosters (landrule.carries, rosterBody). Nothing of a run stands here: the data's own answer, read once.
  * On a level of another land the rule's calls ask the land first and no body at all (ruleland.ts).
  */
 const kept = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
+/** The same for a body that comes as a named elite: its own answer, kept apart from its body's as a regular. */
+const keptNamed = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
 
 /**
- * True for a body that can show a copy: one of the rule's three, as a regular or an elite (l.601). The
- * answer is landrule.carries' own: its test of the owner and the form first, as it makes it, then the
- * name's, kept by the body's id.
+ * True for a body that can show a copy: one of the rule's three, as a regular or an elite (l.601), or the
+ * named elite that carries it (GLAMOUR_NAMED), as a named elite alone. For the three the answer is
+ * landrule.carries' own: its test of the owner and the form first, as it makes it, then the name's, kept by
+ * the body's id; a named elite's name is read from the roster as that test reads it.
  */
 export function carriesGlamour(ctx: Ctx, e: Enemy): boolean {
-  if (e.owner !== 'enemies' || (e.form !== 'regular' && e.form !== 'elite')) return false;
-  let of = kept.get(ctx.data);
-  if (!of) kept.set(ctx.data, (of = new Map<Enemy['body'], boolean>()));
+  if (e.owner !== 'enemies') return false;
+  const named = e.form === 'namedElite';
+  if (!named && e.form !== 'regular' && e.form !== 'elite') return false;
+  const book = named ? keptNamed : kept;
+  let of = book.get(ctx.data);
+  if (!of) book.set(ctx.data, (of = new Map<Enemy['body'], boolean>()));
   let yes = of.get(e.body);
-  if (yes === undefined) of.set(e.body, (yes = carries(ctx, e, GLAMOUR_CARRIERS)));
+  if (yes === undefined) of.set(e.body, (yes = named ? GLAMOUR_NAMED.includes(rosterBody(ctx.data, e.body).name) : carries(ctx, e, GLAMOUR_CARRIERS)));
   return yes;
 }
 
@@ -111,10 +131,14 @@ const STAGES: readonly GlamourStage[] = ['none', 'copy', 'step', 'over'];
  * `oy`: the copy's fixed offset from the body. `hp`: the body's health when the rule last looked. `left`:
  * the ticks of the step still to go. `seen`: the tick the rule last looked.
  */
-interface Note extends JsonObject { st: number; hz: number; ox: number; oy: number; hp: number; left: number; seen: number }
+/**
+ * `far`: how far the body's feet stood from the rider when it was last looked at; `came`: 1 while that look
+ * found them nearer than the look before, else 0 (`start`, the rule's wait for its point).
+ */
+interface Note extends JsonObject { st: number; hz: number; ox: number; oy: number; hp: number; left: number; seen: number; far: number; came: number }
 
 const KEY = 'glamour';
-const noteOf = (e: Enemy): Note => bagOf<Note>(e, KEY, () => ({ st: 0, hz: -1, ox: 0, oy: 0, hp: e.hp, left: 0, seen: -1 }));
+const noteOf = (e: Enemy): Note => bagOf<Note>(e, KEY, () => ({ st: 0, hz: -1, ox: 0, oy: 0, hp: e.hp, left: 0, seen: -1, far: Number.MAX_SAFE_INTEGER, came: 0 }));
 
 /** The stage of a body's copy. */
 export function glamourStage(e: Enemy): GlamourStage {
@@ -154,10 +178,21 @@ function crowded(state: State, at: Vec, r: number, but: number): boolean {
   for (const h of state.hazards) {
     if (h.id === but || h.phase === 'spent') continue;
     if (h.own['hand'] === COPY) {
-      if (shapeTouches(h.shape, at, r)) return true;
-    } else if (h.effect === undefined && shapeTouches(h.shape, at, r)) return true;
+      if (meets(h.shape, at, r)) return true;
+    } else if (h.effect === undefined && meets(h.shape, at, r)) return true;
   }
   return false;
+}
+
+/**
+ * True when a disk meets a hazard's shape, a shape with a hole among them (CONTRACT 3C, shapes.ts).
+ * PICK (l.594 names "an existing danger edge" and no shape with a hole; LA7-gloaming-glade.md l.53, l.54:
+ * the floor in the hole is clear): the contract's one rule, touchesHoled, over the frame's own test of the
+ * whole. A copy whose whole disk lies in the hole stands on no warning; with any part over the hole's edge
+ * it is on it. To undo: the frame's test of `wholeOf(shape)`, which takes the hole for a warning too.
+ */
+function meets(shape: HazardShape, at: Vec, r: number): boolean {
+  return isHoled(shape) ? touchesHoled(shape, at.x, at.y, r, (whole) => shapeTouches(whole, at, r)) : shapeTouches(shape, at, r);
 }
 
 /** True when a disk may hold a copy: floor, in view, not on the rider, on no other copy and no danger mark. */
@@ -272,6 +307,10 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
   const k = keysOf(e);
   const stage = STAGES[note.st]!;
   if (stage === 'over') return;
+  // Whether the body came nearer the rider since the last look (`start`: the wait for the copy's point).
+  const far = hypot(e.pos.x - state.rider.pos.x, e.pos.y - state.rider.pos.y);
+  note.came = far < note.far ? 1 : 0;
+  note.far = far;
   if (stage === 'none') {
     if (k.st !== 'move') note.st = STAGES.indexOf('over');
     return;
@@ -333,10 +372,46 @@ function tick(state: State, ctx: Ctx, host: Host): void {
   }
 }
 
+/** The hand's answer for its card with the body's feet set on a point (l.595); the feet are put back. */
+function readyAt(e: Enemy, at: Vec, ready: () => readonly Laid[] | null): readonly Laid[] | null {
+  const feet = e.pos;
+  e.pos = { x: at.x, y: at.y };
+  try {
+    return ready();
+  } finally {
+    e.pos = feet;
+  }
+}
+
+/**
+ * The copy's point, where the card may not begin, is only too far, and the body's straight walk to the
+ * rider brings it into the card's range (`start`, the PICK's first asking). The point stands at a fixed
+ * offset of the feet (`look`): with the feet `t` from the rider on their line to him, it stands
+ * hypot(t + along, across) from him, `along` and `across` the offset's shares along that line and across
+ * it; `t` goes from where the feet stand down to body against body.
+ */
+function reaches(state: State, ctx: Ctx, e: Enemy, at: Vec, ready: () => readonly Laid[] | null): boolean {
+  const rider = state.rider.pos;
+  const feet = hypot(e.pos.x - rider.x, e.pos.y - rider.y);
+  const point = hypot(at.x - rider.x, at.y - rider.y);
+  if (feet === 0 || point <= feet) return false;
+  const ux = (e.pos.x - rider.x) / feet;
+  const uy = (e.pos.y - rider.y) / feet;
+  const along = (at.x - e.pos.x) * ux + (at.y - e.pos.y) * uy;
+  const across = (at.y - e.pos.y) * ux - (at.x - e.pos.x) * uy;
+  const pressed = Math.min(feet, e.radius + ctx.data.number('rider_body_radius_L'));
+  const nearest = hypot(Math.min(Math.max(-along, pressed), feet) + along, across);
+  const reach = Math.max(feet, nearest);
+  if (reach >= point) return false;
+  const k = reach / point;
+  return readyAt(e, { x: rider.x + (at.x - rider.x) * k, y: rider.y + (at.y - rider.y) * k }, ready) !== null;
+}
+
 /**
  * A carrier's card is ready to make its attempt but for where its feet are (the hand asks before its own
- * tests of the feet and before the land's place). True: a step began, and the hand starts nothing on this
- * tick. False: the hand goes on to its plain tests and its plain start.
+ * tests of the feet and before the land's place). True: a step began (a place is the body's), or the rule
+ * waits for its point (no place taken); the hand starts nothing on this tick. False: the hand goes on to
+ * its plain tests and its plain start.
  * `ready`: the hand's own tests of the card where the body stands (its range, its aim, its lane), and the
  * shapes it would lay from there; null when the card may not begin there. It changes nothing. The rule asks
  * it with the body's feet on the copy's point (l.595: "test the fully formed copy's position first, rather
@@ -351,6 +426,31 @@ function tick(state: State, ctx: Ctx, host: Host): void {
  * range holds neither the copy's point nor the feet): no attempt is ready there and the copy stays, "then
  * matches the carrier's approach gait" (l.595); the copy ends for a point that fails only where the card
  * may begin from the feet. To undo: drop the copy on every null from the point.
+ * The lead's ruling of Dec 4, 2026, 6:12 AM MT (O1029; l.595, "rather than requiring the original feet to
+ * be in range"; LEAD-RULINGS.md l.81, "Fae Glamour must cost a rider who ignores it"): "While a fully formed
+ * copy stands, the card's range is asked of the copy's point and not of the boots. A carrier whose point is
+ * still too far goes on approaching with its copy though its boots are in range ..., then steps, and gives
+ * its whole tell from there. The copy ends and the plain attack is tried from the boots (l.595 "end the copy
+ * and try the plain parent attack independently") where the point fails by aim, terrain, view, the way out
+ * or the swept path; where it lies nearer than the card's least range; and where approaching does not bring
+ * it into range: a carrier that can come no nearer never holds its card for the copy." So where the card
+ * may begin from the feet and not from the point, the rule waits (true, no place taken: LandRule.start, "the
+ * rule waits ...; no card begins on this tick and the body moves as ever") while all of `reaches` holds,
+ * and ends the copy where any of it fails.
+ * PICK (the ruling: "How that last case is told is the land rules' agent's marked pick"; l.595 gives the
+ * rule the hand's one answer, card or no card, and no reason for a no): three askings tell it, in `reaches`.
+ *  1. The point is too far and nothing else: it stands farther from the rider than the feet, and the card
+ *     may begin from the same bearing of the rider at a distance the point comes to on the body's straight
+ *     walk to him (the feet's own distance, or the nearest the point comes with the body pressed to the
+ *     knight, whichever is farther). A no there is the aim's, or a point no walk brings in (pressed to the
+ *     knight): the copy ends.
+ *  2. The body came nearer the rider over the last tick (`look`, Note.came). A carrier at a solid, a rooted
+ *     or a held one, one whose hand walks another way, one the rider outruns: it comes no nearer, and the
+ *     copy ends at the first asking after the tick that brought it none. A carrier that stood there already
+ *     when its card came due is not held one tick.
+ *  3. The copy is whole and the body's straight way to it is free, as for the step itself (l.595).
+ * To undo: `if (ready() !== null) drop(state, e, 'end'); return false;` alone in the branch, as it was
+ * through rev 21 (the plain attack from the feet on the first tick they are in range).
  * "If a slot or `StartGap` is the only thing missing, keep approaching with the copy and try again
  * normally" (l.595): a place refused for want of a slot or by the gap keeps the copy and the hand goes on
  * to its plain start, which asks the same place and is refused as well; the body walks on with its copy.
@@ -376,17 +476,15 @@ function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readon
   let laid: readonly Laid[] | null = null;
   // The terrain and the view of the point were asked on this tick already, before any body thought (`look`:
   // a copy off the floor, out of view, on another copy or on a warning has ended).
-  if (formed(state, h) && host.way(e, at.x - e.pos.x, at.y - e.pos.y) >= 1) {
-    const feet = e.pos;
-    e.pos = { x: at.x, y: at.y };
-    try {
-      laid = ready();
-    } finally {
-      e.pos = feet;
-    }
-  }
+  const whole = formed(state, h) && host.way(e, at.x - e.pos.x, at.y - e.pos.y) >= 1;
+  if (whole) laid = readyAt(e, at, ready);
   if (laid === null) {
-    if (ready() !== null) drop(state, e, 'end');
+    // Neither the point nor the feet: no attempt is ready, the copy stays.
+    if (ready() === null) return false;
+    // The feet and not the point: the rule waits while the body's approach brings the point in (true with
+    // no place taken); else the copy ends and the card is the feet's.
+    if (whole && note.came === 1 && reaches(state, ctx, e, at, ready)) return true;
+    drop(state, e, 'end');
     return false;
   }
   const shapes = laid;
@@ -461,5 +559,13 @@ function step(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
   return false;
 }
 
-/** The rule as the module's list holds it (rules.ts): its name, and the three calls it answers. */
-export const glamour: LandRule = { rule: GLAMOUR_RULE, tick, step, start };
+/**
+ * The rule as the module's list holds it (rules.ts): its name, and the three calls it answers.
+ * `keep`: "No second copy for the same source, including after a straggler re-entry or boss withdrawal"
+ * (l.598). An elite withdrawn at a boss's warning returns as a new body (ENEMIES-bosses.md l.71), so the
+ * rule's note of its one copy rides with it by the frame's word (frame.ts, LandRule.keep): a body whose
+ * chance is over returns with it over. One whose copy stood when it left returns with a note of a copy that
+ * is spent (the frame spends a withdrawn body's hazards), and the first look at it closes its chance
+ * (`look`: no copy stands). The note names no body: its `hz` is the copy's hazard, the old body's.
+ */
+export const glamour: LandRule = { rule: GLAMOUR_RULE, keep: KEY, tick, step, start };

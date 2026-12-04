@@ -7,7 +7,7 @@
 // No number of the game is typed: the unit is the rider's hurt radius of the data; the sizes are counts of it.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { addHazard, clipCuts, clipStrays, clipWalls, firstHit, solidCapsule, solidCircle, solidGap, ticksOf } from '../../../src/sim/contract/index';
+import { SOLID_STOPS, addHazard, clipCuts, clipStrays, clipWalls, clipsMark, firstHit, solidCapsule, solidCircle, solidGap, ticksOf, wholeOf } from '../../../src/sim/contract/index';
 import type { Hazard, Shape, Solid, SolidClass, SolidShape, State } from '../../../src/sim/contract/index';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
@@ -26,6 +26,9 @@ const R = U * 8;
 /** A place nearer than this to an edge is the rounding's: left out, as the box readers' table leaves the rim out. */
 const HAIR = U / 1024;
 const QUARTER = Math.PI / 2;
+
+/** Every class of solid the contract's table has a row for (src/sim/contract/solids.ts, SOLID_STOPS). */
+const SOLID_CLASSES = Object.keys(SOLID_STOPS) as SolidClass[];
 
 let nextId = 0;
 function solid(cls: SolidClass, shape: SolidShape): Solid {
@@ -82,16 +85,39 @@ function lattice(each: (x: number, y: number) => void): void {
   for (let i = 0 - span; i <= span; i++) for (let j = 0 - span; j <= span; j++) each(C.x + i * STEP + STEP / 3, C.y + j * STEP + STEP / 5);
 }
 
+/**
+ * A long made-up run in one test (measured over 200 ms alone): the machine's time for it, under a loaded whole run
+ * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const HEAVY_TEST_MS = 60_000;
+
 describe('the walls\' clip of a mark\'s picture', () => {
   it('a mark no wall reaches is whole: no cut is given', () => {
     expect(wallCut(C.x, C.y, R, [])).toBeNull();
     expect(wallCut(C.x, C.y, R, [wall(0, 12, 12, 1, 0)])).toBeNull();
   });
 
-  it('only a solid of the class wall cuts: never a pillar, a prop, a gate or a barrier', () => {
+  it('a solid cuts where the contract says its class cuts a mark (clipsMark): a map\'s wall, and a gate as the wall, piece for piece; never a pillar, a prop or a barrier', () => {
     const shape = solidCapsule(C.x, C.y + 4 * U, 12 * U, U, 0);
-    for (const cls of ['small', 'medium', 'long', 'pillar', 'gate', 'barrier'] as const) expect(wallCut(C.x, C.y, R, [solid(cls, shape)])).toBeNull();
-    expect(wallCut(C.x, C.y, R, [solid('wall', shape)])).not.toBeNull();
+    const byWall = wallCut(C.x, C.y, R, [solid('wall', shape)]);
+    expect(byWall).not.toBeNull();
+    let cutting = 0;
+    let passed = 0;
+    for (const cls of SOLID_CLASSES) {
+      const one = solid(cls, shape);
+      const cut = wallCut(C.x, C.y, R, [one]);
+      if (clipsMark(one)) {
+        cutting++;
+        expect(cut, cls).toEqual(byWall);
+      } else {
+        passed++;
+        expect(cut, cls).toBeNull();
+      }
+    }
+    // The contract's own rows, both ways met: a class that cuts beside the wall, and classes that do not.
+    expect(clipsMark(solid('gate', shape))).toBe(true);
+    expect(cutting).toBeGreaterThan(1);
+    expect(passed).toBeGreaterThan(0);
   });
 
   it('a mark whose middle stands in a wall shows nothing, as nothing of it hurts', () => {
@@ -196,7 +222,7 @@ function rowOfHazard(b: Bed, h: Hazard): DrawItem {
 /** Whether a place lies in the hazard's own shape, the walls not asked: the rider's own reading of a shape, for a point. */
 function inShape(h: Hazard, x: number, y: number): boolean {
   const p = { x, y };
-  return shapeTouchesRider(h.shape, p, p, 0);
+  return shapeTouchesRider(wholeOf(h.shape), p, p, 0);
 }
 /** Whether a place is within a hair of one of a sector's two straight sides, or of its hole's rim. */
 function onSide(h: Hazard, x: number, y: number): boolean {
@@ -266,7 +292,7 @@ describe('a hazard with the walls\' clip in the picture', () => {
       // The round mark, the ring and the tell are cut in every scene; so is one sector at the least.
       expect(cutOnes, scene.name).toBeGreaterThan(3);
     }
-  });
+  }, HEAVY_TEST_MS);
 
   it('no key, no cut: the same mark beside the same walls is whole; and a key with no wall near is whole', () => {
     const b = bed(ROOM);
@@ -282,11 +308,25 @@ describe('a hazard with the walls\' clip in the picture', () => {
     expect(whole).toEqual(same);
   });
 
-  it('a pillar, a prop, a gate and a barrier cut nothing of a mark with the key', () => {
-    const others = ROOM.map((s, i) => ({ ...s, class: (['pillar', 'medium', 'gate', 'long'] as const)[i % 4]! }));
-    const b = bed(others);
-    const keyed = lay(b, { kind: 'circle', x: b.x, y: b.y, r: R }, { clip: 'walls' });
-    expect(rowOfHazard(b, keyed).cut).toBeUndefined();
+  it('a pillar, a prop and a barrier cut nothing of a mark with the key; a gate cuts it as the wall in its place does (clipsMark)', () => {
+    const walled = bed(ROOM);
+    const byWalls = rowOfHazard(walled, lay(walled, { kind: 'circle', x: walled.x, y: walled.y, r: R }, { clip: 'walls' })).cut;
+    expect(byWalls).toBeDefined();
+    let cutting = 0;
+    let passed = 0;
+    for (const cls of SOLID_CLASSES) {
+      const b = bed(ROOM.map((s) => ({ ...s, class: cls })));
+      const cut = rowOfHazard(b, lay(b, { kind: 'circle', x: b.x, y: b.y, r: R }, { clip: 'walls' })).cut;
+      if (clipsMark({ ...ROOM[0]!, class: cls })) {
+        cutting++;
+        expect(cut, cls).toEqual(byWalls);
+      } else {
+        passed++;
+        expect(cut, cls).toBeUndefined();
+      }
+    }
+    expect(cutting).toBeGreaterThan(1);
+    expect(passed).toBeGreaterThan(0);
   });
 
   it('the key on a shape with no middle to be seen from cuts nothing, as the rules read it (clipStrays)', () => {
@@ -316,7 +356,7 @@ describe('a hazard with the walls\' clip in the picture', () => {
     expect(rowOfHazard(b, away).cut).toBeUndefined();
   });
 
-  it('a wall in the picture is drawn by the stand-in, round or with a spine, as a solid that stands; a gate as the wall; a class unknown stops the draw', () => {
+  it('a wall in the picture is drawn by the stand-in, round or with a spine, as a solid that stands; a gate as the wall with its opening over it; a class unknown stops the draw', () => {
     const b = bed([wall(0, 4, 12, 1, 0), post(0 - 3, 2, 1.5)]);
     b.model.tick(b.state, []);
     const solids = copy(b.model.list(b.state, 0)).filter((it) => it.kind === 'solid');
@@ -331,14 +371,17 @@ describe('a hazard with the walls\' clip in the picture', () => {
       expect(rec.parts).toEqual(like.parts);
     }
     // A gate is drawn by the wall's row (table.ts, EDGE_SOLIDS; the lead's word of Dec 3, 2026, 10:51 PM MT:
-    // "your row for the class gate goes into the walls rev"): the same parts as the wall it stands in. A
-    // class the contract does not hold stops the draw still.
+    // "your row for the class gate goes into the walls rev"): the parts of the wall it stands in, first and
+    // unchanged, and over them its opening (table.ts, gateOpening; the lead's order of Dec 4, 2026, 6:17 AM
+    // MT: "a GATE's stand-in is told from the wall it stands in"; map-gate.test.ts holds what the opening
+    // is). A class the contract does not hold stops the draw still.
     for (const it of solids) {
       const wallParts = recorder();
       rowOf('solid').parts(it, wallParts.sink);
       const gate = recorder();
       rowOf('solid').parts({ ...it, look: 'gate' }, gate.sink);
-      expect(gate.parts).toEqual(wallParts.parts);
+      expect(gate.parts.slice(0, wallParts.parts.length)).toEqual(wallParts.parts);
+      expect(gate.parts.length).toBeGreaterThan(wallParts.parts.length);
     }
     const none = recorder();
     expect(() => rowOf('solid').parts({ ...solids[0]!, look: `${solids[0]!.look}${solids[0]!.look}` }, none.sink)).toThrow();

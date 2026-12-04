@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { catalogue, settingNumber, settings, weapons as weaponRows } from '../../../src/data/index';
 import { solidCapsule, stepSeconds, stubRider } from '../../../src/sim/contract/index';
 import type { Enemy, Fixture, RiderModule, SolidClass } from '../../../src/sim/contract/index';
-import { LINE_SLOT } from '../../../src/sim/weapons/frame';
+import { LINE_SLOT, bossSteps, stepped } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { mutationId, power } from '../../../src/sim/weapons/mutation';
 import { factsOf } from '../../../src/sim/weapons/recipes';
@@ -542,6 +542,48 @@ describe('Blight', () => {
     const { fx, by } = spreadScene();
     expect(marks(by).map((r) => r.bonus)).toEqual([rot * power(fx.state).f * raised!]);
   });
+
+  /**
+   * The scene of a body counted by health steps (a boss, a giant as a boss) under the line's last stage: it
+   * stands in the path of the line's own weapon and is Rotted by a hit of it; another stands by it, inside
+   * the spread. Its health is then made of ROW of that hit to a step of boss_kill_proc_every_share, and set
+   * a little over a step's edge: over the first step (`dies` false: the weapon's next hit takes it past one
+   * step and it lives) or over nothing (`dies` true: the next hit kills it, inside its last step).
+   */
+  function steppedScene(form: 'boss' | 'giant', dies: boolean): { fx: WeaponFixture; big: Enemy; by: Enemy } {
+    const [range, spread] = tuple('mutation_blight_blightborn');
+    const share = settingNumber('boss_kill_proc_every_share');
+    const fx = line('blight', 3);
+    const pw = power(fx.state);
+    const out = struckWithin('blight', 3, range! * pw.G);
+    const big = still(fx, 0, -out, form);
+    const by = still(fx, 0, -out - (spread! * pw.G) / 2);
+    expect(stepped(big)).toBe(true);
+    const first = () => fx.hits.find((h) => h.enemyId === big.id && h.weapon !== mutationId('blight'));
+    expect(runUntil(fx, () => first() !== undefined)).toBe(true);
+    const step = first()!.amount * ROW;
+    big.maxHp = step / share;
+    big.hp = (dies ? 0 : big.maxHp - step) + step / ROW / ROW;
+    return { fx, big, by };
+  }
+
+  for (const form of ['boss', 'giant'] as const) {
+    // The manager's BUILD-53 point 9: the spread goes off at a true death alone.
+    it(`stage 3: a Rotted ${form} that loses a step of its health and lives spreads no Rot (BALANCE-build.md l.163, "On death of a truly Rotted enemy", "No direct burst or kill-equivalent proc")`, () => {
+      const { fx, big, by } = steppedScene(form, false);
+      const before = bossSteps(big);
+      expect(runUntil(fx, () => bossSteps(big) > before)).toBe(true);
+      expect(big.gone).toBe(false);
+      expect(marks(by)).toEqual([]);
+    });
+
+    it(`stage 3: a Rotted ${form}'s own death spreads once, as any Rotted body's`, () => {
+      const [, , , , raised] = tuple('mutation_blight_blightborn');
+      const { fx, big, by } = steppedScene(form, true);
+      expect(runUntil(fx, () => big.gone)).toBe(true);
+      expect(marks(by).map((r) => r.bonus)).toEqual([rot * power(fx.state).f * raised!]);
+    });
+  }
 });
 
 describe('the ledger of a line', () => {

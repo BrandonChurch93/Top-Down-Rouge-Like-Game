@@ -41,7 +41,7 @@ import { distSum, sameDist } from './lib/dist-sum.mjs';
 import { pictureFacts } from './lib/png.mjs';
 import { GATE_PHASES as PLAY_PHASES, INPUTS, OUT as PLAYPROOF_OUT, WINDOWS, firstLaunchInput, routesOf, windowSpecs } from './playproof.mjs';
 import {
-  CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
+  CAP_KINDS, CAP_ROWS, TEXT_CHECK, capsOfData, capsSeen, groundMarks, keysIn, levelsOfData, packTests, printedBy, readGroundMarks, readJudged, readLands,
   readLevels, readM10, readM12, readM13, readM2, readM6, readMarkFloor, readMarks, readTests, readTextCheck, readWalk, seamsLedger, showcasePackTest, storeSeams, summary2, walkList,
   testsOf, testsOfMeasure, withMore,
 } from './lib/gate2.mjs';
@@ -488,6 +488,14 @@ export function playTime(wallMs) {
 }
 
 /**
+ * The word of a line whose proof was not made on this main: PLAY, whose proof is another's to make (the lead's
+ * ruling of Dec 3, 2026, 10:33 PM MT: "the proof of play is made by ONE maker, the capture agent, by both
+ * routes ...; the gate reads its record by path and by the sha of the main it was made on, and reads NOT RUN,
+ * with the cause quoted, when the record is of another main. The gate does not ride 24 minutes of its own").
+ */
+export const PLAY_NOT_RUN = 'NOT RUN';
+
+/**
  * PLAY. PASS only if the record is of this commit's built site (its dist sum equals the fresh build's) and
  * holds the expected pairs, each passed, each of its routes with its replay equal, and a still kept.
  * NOT GREEN, with the command to run, when the record is missing or of another build; FAIL when the record is
@@ -530,24 +538,29 @@ export function playTime(wallMs) {
  * itself fails a pair for a route not ridden; a fault the gate reads by itself (a pair missing, a replay not
  * equal, a still, an answer never given, a pair that holds its routes and did not pass) reads FAIL all the
  * same, with the owed routes named beside it.
+ * PICKS (the lead's ruling of Dec 3, 2026, 10:33 PM MT, above): a record that is not there, or is of another
+ * build (its dist sum is not the fresh build's), reads NOT RUN: the line opens with the cause in quotes, names
+ * the commit the record was made on as the record has it, and, with `held`, whether this tree holds that
+ * commit; it names the maker and the maker's command and asks no run of this machine. A record that cannot be
+ * read and a gate with no fresh build stay NOT GREEN: they are this gate's own lack, not the maker's.
  * @param {{
  *   record: any, path: string, fresh: { files: number, bytes: number, sha256: string } | null, freshNote?: string,
  *   expected: string[], exists: (path: string) => boolean, command: string, head?: string, neverFails?: boolean,
- *   elsewhere?: boolean, phase?: string, owed?: Record<string, string[]>,
+ *   elsewhere?: boolean, phase?: string, owed?: Record<string, string[]>, held?: boolean | null,
  * }} m
  */
 export function readPlay(m) {
   const run = `Run: ${m.command}`;
-  if (m.record === null || m.record === undefined) return { state: 'NOT GREEN', text: `there is no record ${m.path}: the ${m.expected.length} pairs were not played on this build. ${run}` };
+  // Not run on this main: the cause in quotes, then whose the proof is. The gate rides nothing of it.
+  const notRun = (cause) => ({ state: PLAY_NOT_RUN, text: `not run on this main: "${cause}". The proof of play is made by one maker, the capture agent, by both routes, and handed to the gate as its record (--play-record <file>): the gate does not ride it. The maker's command: ${m.command}` });
+  if (m.record === null || m.record === undefined) return notRun(`there is no record ${m.path}: the ${m.expected.length} pairs were not played on this build`);
   if (m.record.fault) return { state: 'NOT GREEN', text: `${m.path} cannot be read (${m.record.fault}). ${run}` };
   if (!m.fresh) return { state: 'NOT GREEN', text: `there is no fresh build to hold ${m.path} against${m.freshNote ? ` (${m.freshNote})` : ''}, so the record is of no known build. ${run}` };
   const d = m.record.dist;
   const sum = `the sum of dist/ (tools/lib/dist-sum.mjs) of the fresh build: ${m.fresh.files} files, ${m.fresh.bytes} bytes, sha256 ${m.fresh.sha256}`;
   if (!sameDist(d, m.fresh)) {
-    return {
-      state: 'NOT GREEN',
-      text: `${m.path} is of another build: its dist is ${d && typeof d.sha256 === 'string' ? `${d.files} files, ${d.bytes} bytes, sha256 ${d.sha256}` : 'not said'} (commit ${m.record.commit ?? 'not said'}); ${sum}. ${run}`,
-    };
+    const held = m.held === true ? ', which this tree holds' : m.held === false ? ', which this tree does not hold' : '';
+    return notRun(`${m.path} is of another build: its dist is ${d && typeof d.sha256 === 'string' ? `${d.files} files, ${d.bytes} bytes, sha256 ${d.sha256}` : 'not said'} (made on commit ${m.record.commit ?? 'not said'}${held}); ${sum}`);
   }
   const pairs = Array.isArray(m.record.pairs) ? m.record.pairs : [];
   const byName = new Map();
@@ -665,13 +678,15 @@ export function summary(phase, lines) {
   const failed = ids('FAIL');
   const unchecked = ids('NOT CHECKED');
   const notGreen = ids('NOT GREEN');
+  const notRun = ids(PLAY_NOT_RUN);
   const green = ids('PASS');
   const words = PHASE_WORDS[phase];
-  const line = `gate: phase ${phase}, ${words.checks}: ${failed.length ? `FAIL (${failed.join(', ')})` : unchecked.length || notGreen.length ? 'NOT GREEN' : 'PASS'}` +
+  const line = `gate: phase ${phase}, ${words.checks}: ${failed.length ? `FAIL (${failed.join(', ')})` : unchecked.length || notGreen.length || notRun.length ? 'NOT GREEN' : 'PASS'}` +
     `; pass: ${green.join(', ') || 'none'}; fail: ${failed.join(', ') || 'none'}; not checked: ${unchecked.join(', ') || 'none'}` +
     `${phase === '0' ? '' : `; not green: ${notGreen.join(', ') || 'none'}`}` +
+    `${notRun.length ? `; not run: ${notRun.join(', ')}` : ''}` +
     `; ${words.rest}`;
-  return { line, code: failed.length || unchecked.length || notGreen.length ? 1 : 0 };
+  return { line, code: failed.length || unchecked.length || notGreen.length || notRun.length ? 1 : 0 };
 }
 
 // ===================================================================================================
@@ -704,6 +719,12 @@ function runWords(shown, argv) {
   return { code: r.status, seconds, out: ((r.stdout ?? '') + (r.stderr ?? '')).replace(/\u001b\[[0-9;]*m/g, ''), stdout: (r.stdout ?? '').replace(/\u001b\[[0-9;]*m/g, ''), stderr: (r.stderr ?? '').replace(/\u001b\[[0-9;]*m/g, '') };
 }
 const run = (script) => runWords(`npm run ${script}`, ['npm', 'run', script]);
+/** Whether this tree holds a commit (it is HEAD or behind it); null where the clone does not know the commit. */
+function holdsCommit(commit) {
+  if (typeof commit !== 'string' || !/^[0-9a-f]{7,40}$/.test(commit)) return null;
+  const r = git('merge-base', '--is-ancestor', commit, 'HEAD');
+  return r.status === 0 ? true : r.status === 1 ? false : null;
+}
 const readRecord = (path) => {
   if (!existsSync(at(path))) return null;
   try { return JSON.parse(readFileSync(at(path), 'utf8')); } catch (e) { return { fault: `no JSON: ${String(e.message ?? e).split('\n')[0]}` }; }
@@ -980,18 +1001,8 @@ if (two) {
   let skippedBinary = 0;
   const over = [];
   const hits = [];
-  // Each pattern is written so that its own source text does not match it.
-  const patterns = [
-    ['a private key block', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
-    ['a GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b/],
-    ['an API key of the sk- kind', /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{32,}\b/],
-    ['an AWS access key', /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/],
-    ['a Slack token', /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/],
-    ['a Google API key', /\bAIza[0-9A-Za-z_-]{35}\b/],
-    ['a Perplexity API key', /\bpplx-[A-Za-z0-9]{40,}\b/],
-    ['an address with a password in it', /\b[a-z][a-z0-9+.-]*:\/\/[^\s/:@'"]+:[^\s/@'"]{3,}@[A-Za-z0-9.-]+/],
-    ['a password, secret, token or key set to a value', /\b(?:pass(?:word|wd)?|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)["']?\s*[:=]\s*["'][A-Za-z0-9+/_\-.=]{12,}["']/i],
-  ];
+  // The names of the data's settings: a quoted value that is one of them is no secret (tools/lib/gate2.mjs, keysIn).
+  const names = existsSync(at(PHASE2.settings)) ? new Set(Object.keys(JSON.parse(readFileSync(at(PHASE2.settings), 'utf8')))) : null;
   const binary = /\.(png|jpe?g|webp|gif|avif|ico|mp4|mov|webm|mp3|wav|ogg|flac|m4a|pdf|zip|gz|woff2?|ttf|otf|psd|glb|bin|ktx2|basis)$/i;
   for (const path of tracked) {
     const file = at(path);
@@ -1004,10 +1015,7 @@ if (two) {
     if (binary.test(path) || st.size > 8 * 1024 * 1024) { skippedBinary++; continue; }
     const text = readFileSync(file, 'latin1');
     searched++;
-    for (const [what, re] of patterns) {
-      const m = re.exec(text);
-      if (m) hits.push({ path, line: text.slice(0, m.index).split('\n').length, what });
-    }
+    for (const h of keysIn(text, names)) hits.push({ path, line: h.line, what: h.what });
   }
   // The files a sparse clone does not hold: their sizes are asked of the host (GitHub's tree listing,
   // through the gh command), never fetched. With --no-remote, or with no gh, they stay NOT MEASURED.
@@ -1065,7 +1073,7 @@ function remoteSizes() {
 // ---- PLAY: the level plays from Main to its results in the three windows with each of the three inputs.
 if (phase === '1') {
   const rec = readRecord(PLAY_RECORD);
-  const read = readPlay({ record: rec, path: PLAY_RECORD, fresh, freshNote, expected: expectedPairs(), exists: (p) => existsSync(at(p)), command: PLAY_COMMAND, neverFails: neverFailsIn(phase), head: git('rev-parse', 'HEAD').stdout.trim(), owed: owedRoutes() });
+  const read = readPlay({ record: rec, path: PLAY_RECORD, fresh, freshNote, expected: expectedPairs(), exists: (p) => existsSync(at(p)), command: PLAY_COMMAND, neverFails: neverFailsIn(phase), head: git('rev-parse', 'HEAD').stdout.trim(), owed: owedRoutes(), held: holdsCommit(rec?.commit) });
   log.push(`===== PLAY, ${mt()}`, JSON.stringify({ fresh: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256, lines: fresh.lines }, record: rec }, null, 2));
   say('PLAY', read.state, read.text);
 }
@@ -1110,7 +1118,7 @@ if (two) {
       say('PLAY', 'NOT BUILT', `not built: the play proof makes no record of phase ${phase} yet (${command}, which writes ${path}; its phases today: ${PLAY_PHASES.join(', ')}). Owner: the capture (I)`);
     } else {
       const rec = readRecord(path);
-      const read = readPlay({ record: rec, path, fresh, freshNote, expected: expectedPairs(), exists, command, neverFails: neverFailsIn(phase), head, elsewhere: handed !== null, phase, owed: owedRoutes() });
+      const read = readPlay({ record: rec, path, fresh, freshNote, expected: expectedPairs(), exists, command, neverFails: neverFailsIn(phase), head, elsewhere: handed !== null, phase, owed: owedRoutes(), held: holdsCommit(rec?.commit) });
       log.push(`===== PLAY, ${mt()}`, JSON.stringify({ fresh: fresh && { files: fresh.files, bytes: fresh.bytes, sha256: fresh.sha256, lines: fresh.lines }, record: rec }, null, 2));
       say('PLAY', read.state, read.text);
     }

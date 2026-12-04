@@ -9,8 +9,8 @@
 // (l.269); "A regular reveal teaches one pool before mixing it" (l.272). The other two carriers of the
 // Lingering Bile (l.550: the Marsh Leech, the Bloat Corpse) are landrule.ts's; the three share one cap.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addHazard, firstHit, solidsOf } from '../contract/index';
-import type { AnyShape, Barrier, Ctx, DataId, Enemy, Hazard, JsonObject, Solid, State, Vec } from '../contract/index';
+import { addHazard, firstHit, solidsOf, stopsShot } from '../contract/index';
+import type { AnyShape, Ctx, DataId, Enemy, Hazard, JsonObject, Solid, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, faceRider, hasRoom, hazardBy, headingFor, holdHazard, inLesson, inProgress, keysOf, lock, over, spendOwn, takePlace, tierOf } from './hand';
 import { BILE_RULE, noteSnagShot, restSite, ruleCap, ruleInPlay, siteFree } from './landrule';
@@ -110,12 +110,12 @@ export function skirmisherCap(state: State): number {
  * What ends a shot of this hand: "stopped at first wall or rider impact" (l.246); "clipped individually at
  * walls" (l.257); "At wall, rider impact or maximum range stop" (l.268); and a Sand Ridge that stands (l.564:
  * "Straight floor-level projectiles from either side, including the rider's arrows, terminate at the near
- * edge with a small sand puff, no bounce or penetration"). The walls are the solids of the class 'wall'
- * (contract 3, S2); a ridge is a barrier that says it stops shots (S1). No prop and no pillar of the field
- * ends a shot (BALANCE-feel.md l.326: solids "never block shots").
+ * edge with a small sand puff, no bounce or penetration"). Which solid ends one is the contract's word
+ * (the walls' seam, stopsShot: a map's wall, a gate as the wall, and a barrier that says it stops shots);
+ * no prop and no pillar of the field does (BALANCE-feel.md l.326: solids "never block shots").
  */
 export function shotStops(state: State): Solid[] {
-  return solidsOf(state).filter((s) => s.class === 'wall' || (s.class === 'barrier' && (s as Barrier).stopsShots === true));
+  return solidsOf(state).filter(stopsShot);
 }
 
 /**
@@ -486,6 +486,12 @@ export const skirmisher: Hand = {
     }
     // Farther than the band: the module's pursuit at the body's gait brings it in.
     if (d > to) return 'free';
+    // A rule that waits for a place (Host.ruleStart, 'wait'; Fae Glamour, a Will-o'-Wisp whose copy's point is
+    // out of its card's range): "the carrier goes on approaching until the point is in range" (the lead's
+    // ruling of Dec 4, 2026, 6:12 AM MT, the mapper's rows O1029 and O1099). In its band the body goes on at
+    // the module's pursuit toward the rider, not at its strafe, until the rule steps or lets go; nearer than
+    // the band it backs away as ever (l.238).
+    if (took === 'wait' && d >= from) return 'free';
     const away = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
     let stepLen = 0;
     let dir = away;

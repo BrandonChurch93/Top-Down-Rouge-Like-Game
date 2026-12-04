@@ -13,6 +13,17 @@ Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys, 2 re
                                          it where it is the rig's outer shape (the plan's pass number), not
                                          where the horse lies under it (l.212: no outline of the cape's own)
         <part>/flash/<key>.png           the key's own shape in white, for the hit
+        <part>/rim/<key>.png             the gold a key carries after a rise, in white: a light with a side, from
+                                         above and behind him, on what faces up and none on what faces down
+                                         (work/manager/BUILD-48.md; the even band of BUILD-43 5 (a) is gone);
+                                         derived from the key's alpha, no painting and no take
+        assets-src/mount-destrier/original/t1_rings.png   a byte copy of the effects' untouched sheet (the pack
+                                         lets a frame name a `from` inside its own part's folder only,
+                                         pipeline/art/pack.mjs l.109); its sha256 is checked against theirs
+        assets-src/mount-destrier/aura/segment.png, fleck.png   the ring's segment and the rising fleck of that
+                                         safety: the effects' kept pieces assets-src/fx-rings/pieces/dash.png
+                                         and spark.png (read, never written), trimmed and scaled to the mount's
+                                         pixels a L; no colour repainted
         <part>/keys/index.json           each key: the sheet it was cut from, the sheet's sha256, its box
         <part>/part.json                 the pack's manifest (size, anchors, `from`)
         <part>/marks.json                each made file with its original's path and sha256
@@ -22,9 +33,9 @@ The horse is kept at the tool's own pixels; mane, tail and cape are scaled (Lanc
 a L, the lengths being read off the approved figure KN1-1 (rig-marks.json, `approved`).
 No number of the game is typed here.
 """
-import hashlib, json, math, os
+import hashlib, json, math, os, shutil
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -163,6 +174,122 @@ def flash_of(im):
     return fl
 
 
+HORSE_KEYS = 'horse-'
+HAIR_KEYS = ('mane-', 'tail-')
+
+
+def rim_of(im, px_per_l, anchor, key):
+    """The gold a key carries after a rise, A LIGHT WITH A SIDE (work/manager/BUILD-48.md: `The even band goes
+    from his body. His body may keep gold only as a light with a side ... from above and behind him ... Gold on
+    what faces up ... broad and soft where it is strong. None on what faces down: the belly, the legs, the
+    underside of the tail`). White; its alpha is the key's alpha times
+      how far the contour there faces the light (the light stands `look.auraFromDeg` behind straight above; every
+        key faces right; nothing under `look.auraLeast`, so no upright edge and nothing that faces down; the
+        contour's way is the fall of the distance to it, smoothed over `look.auraSmoothL`),
+      the fall inward (nothing `look.auraFallL` inside the contour where it faces the light wholly, at
+        `look.auraNarrow` of that where it faces it least; power `look.auraCurve`),
+      one less his own shade (the way toward the light, a `look.auraShadeStepL` at a time within `look.auraShadeL`, leaves him and enters him again
+        deeper than `look.auraShadeDeepL`: the belly under the cape, the neck under the arm),
+      and, on a key of the horse's body, nothing lower than `look.auraLegsFromL` over the frame's ground point
+        and whole from `look.auraLegsWholeL` (the legs).
+    Every number is a lever of rig-marks.json `look`; the picture is derived from the key's alpha, no painting
+    and no take."""
+    look, full = MARKS['look'], 255
+    alpha = im[..., 3]
+    a = alpha.astype(float) / full
+    inside = np.pad(alpha, 1) >= full // 2 + 1
+    far = ndimage.distance_transform_edt(inside)[1:-1, 1:-1]
+    inside = inside[1:-1, 1:-1]
+    smooth = look['auraSmoothL'] * px_per_l
+    gy, gx = np.gradient(ndimage.gaussian_filter(far, smooth))
+    turn = np.radians(look['auraFromDeg'])
+    to = (-np.sin(turn), -np.cos(turn))
+    facing = -(gx * to[0] + gy * to[1]) / np.maximum(np.hypot(gx, gy), np.finfo(float).eps)
+    facing = np.clip((facing - look['auraLeast']) / (1 - look['auraLeast']), 0, 1)
+    deep = far > look['auraShadeDeepL'] * px_per_l
+    left, shade = np.zeros_like(inside), np.zeros_like(inside)
+    h, w = inside.shape
+    step = max(1, round(look['auraShadeStepL'] * px_per_l))
+    for n in range(step, round(look['auraShadeL'] * px_per_l) + 1, step):
+        dx, dy = round(to[0] * n), round(to[1] * n)
+        if abs(dx) >= w or abs(dy) >= h:
+            break
+        ins, dp = np.zeros_like(inside), np.zeros_like(inside)
+        ys, yd = slice(max(dy, 0), h + min(dy, 0)), slice(max(-dy, 0), h + min(-dy, 0))
+        xs, xd = slice(max(dx, 0), w + min(dx, 0)), slice(max(-dx, 0), w + min(-dx, 0))
+        ins[yd, xd], dp[yd, xd] = inside[ys, xs], deep[ys, xs]
+        left |= ~ins            # beyond the picture is outside him
+        shade |= left & dp
+    lit = 1 - ndimage.gaussian_filter(shade.astype(float), smooth)
+    reach = look['auraFallL'] * px_per_l * (look['auraNarrow'] + (1 - look['auraNarrow']) * facing)
+    if key.startswith(HAIR_KEYS):
+        # the mane and the tail are lit no deeper than `look.auraHairDeep` of how thick they are there (the same eye:
+        # `the mane and tail lit no deeper than a third`); how thick: twice the greatest way inward nearby
+        near = 2 * int(np.ceil(far.max())) + 1
+        reach = np.minimum(reach, look['auraHairDeep'] * 2 * ndimage.maximum_filter(far, size=near))
+    v = a * np.clip(1 - (far - 1) / np.maximum(reach, 1), 0, 1) ** look['auraCurve'] * facing * lit
+    if key.startswith(HORSE_KEYS):
+        high = (anchor[1] - np.arange(h)[:, None]) / px_per_l
+        g = np.clip((high - look['auraLegsFromL']) / (look['auraLegsWholeL'] - look['auraLegsFromL']), 0, 1)
+        v = v * g * g * (3 - 2 * g)
+    # A LIGHT LIGHTENS WHAT IT FALLS ON AND DOES NOT REPAINT IT (the lead's eye at the sheet, Dec 4, 2026, 6:26 AM MT:
+    # `the cape's upper fold reads at 300 percent as a flat yellow patch where the approved picture has red ... hold
+    # the cape and the plume to their own colour, lit (the fold's lines and the red still read under the gold)`).
+    # The frame is laid in the plan's gold (`elite_rim_gold_rgb`), so its colour is what that gold is to become
+    # there, as a share of the gold: white (the gold itself) on paint that has no colour of its own (the steel),
+    # and on coloured paint (the cloth, the hide, the hair) the paint's own colour made lighter by
+    # `look.auraOwnLift`, with `look.auraOwnGold` of the gold left in it. How coloured a place is: the spread of its
+    # channels as a share of its greatest, nothing under `look.auraOwnFrom`, whole from `look.auraOwnWhole`; and a
+    # dark place (his own drawn lines) keeps its own colour too, wholly at black, not at all from `look.auraOwnDark`.
+    own = im[..., :3].astype(float) / full
+    most = own.max(axis=-1)
+    spread = (most - own.min(axis=-1)) / np.maximum(most, 1 / full)
+    w = np.clip((spread - look['auraOwnFrom']) / (look['auraOwnWhole'] - look['auraOwnFrom']), 0, 1)
+    w = np.maximum(w, np.clip(1 - most / look['auraOwnDark'], 0, 1))
+    w = (w * w * (3 - 2 * w) * (1 - look['auraOwnGold']))[..., None]
+    gold = np.array(rgb('elite_rim_gold_rgb'), float) / full
+    lit = np.clip(np.clip(own * look['auraOwnLift'], 0, 1) / gold, 0, 1)
+    out = np.zeros_like(im)
+    out[..., 3] = np.round(np.clip(v, 0, 1) * full)
+    out[..., :3] = np.round((1 - w + w * lit) * full)
+    out[out[..., 3] == 0] = 0
+    return out
+
+
+FX_RINGS = os.path.join(ROOT, 'assets-src', 'fx-rings')
+AURA_SHEET = 'original/t1_rings.png'
+AURA_PIECES = (('aura-segment', 'dash', 'segment'), ('aura-fleck', 'spark', 'fleck'))
+
+
+def aura_pieces(px_per_l):
+    """The ring's segment and the fleck of the safety after a rise, from the effects' kept pieces (read, never
+    written): each trimmed to its paint and scaled from the effects' pixels a L to the mount's. Answers the frames
+    [(name, file, anchor)], each anchored at its middle across and, in that column, on the middle of its own paint."""
+    theirs = json.load(open(os.path.join(FX_RINGS, 'pieces', 'index.json')))
+    part = json.load(open(os.path.join(FX_RINGS, 'part.json')))
+    src, dst = os.path.join(FX_RINGS, AURA_SHEET), os.path.join(MOUNT, AURA_SHEET)
+    if sha(src) != theirs['sha256']:
+        raise SystemExit('the effects\' sheet is not the one their pieces were cut from')
+    if not os.path.exists(dst) or sha(dst) != theirs['sha256']:
+        shutil.copyfile(src, dst)
+    # the effects' pixels a L: part.json's `px` stand for the setting it names
+    unit = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))[part['size']['setting']]['value']
+    factor = px_per_l / (part['size']['px'] / unit)
+    out = []
+    for name, piece, file in AURA_PIECES:
+        im = np.array(Image.open(os.path.join(FX_RINGS, 'pieces', f'{piece}.png')).convert('RGBA'))
+        ys, xs = np.nonzero(im[..., 3])
+        cut_ = scaled(im[ys.min():ys.max() + 1, xs.min():xs.max() + 1], factor)
+        save(cut_, MOUNT, 'aura', f'{file}.png')
+        # Across, the middle of the piece. Along its height, the middle of its own paint in that column: the effects'
+        # dash is a bow, and anchored at the middle of its box its stroke lay outside the ring's line (MEASURED on
+        # the proof sheet's still, Dec 4, 2026: 243 px across where 3 L are 240 px).
+        mid = cut_.shape[1] // 2
+        col = cut_[:, mid, 3].astype(float)
+        out.append((name, f'aura/{file}.png', [round(cut_.shape[1] / 2, 2), round(float((col * (np.arange(len(col)) + 0.5)).sum() / col.sum()), 2)]))
+    return out
+
+
 def save(im, *path):
     p = os.path.join(*path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
@@ -194,6 +321,28 @@ def axis_of(im):
     n = np.array([-d[1], d[0]])
     across = (pts - c) @ n
     return c + d * np.percentile(t, 1), c + d * np.percentile(t, 99), np.percentile(across, 95) - np.percentile(across, 5), d, n
+
+
+def muzzle_of(im, anchor, poll, px_per_l, rearing):
+    """The muzzle's point of a key of the horse, in L from the rider's place (the key's anchor), x toward the
+    muzzle, y down the picture: the foremost column of the head and, in its `muzzle.frontCols` foremost columns,
+    the middle of the paint: the front of the nose. The head: the paint within `muzzle.headL` of the key's poll,
+    and on a rearing key the paint ahead of the poll in the rows `muzzle.rearRowsL` about it (rig-marks.json,
+    `muzzle`, where each is told). Measured on the key as cut; assets-src/mount-destrier/muzzle-measure.py marks
+    every point on a sheet for the eye."""
+    mz = MARKS['muzzle']
+    solid = im[..., 3] > SOLID
+    cx, cy = anchor[0] + poll[0] * px_per_l, anchor[1] + poll[1] * px_per_l
+    yy, xx = np.mgrid[0:solid.shape[0], 0:solid.shape[1]]
+    if rearing:
+        head = solid & (xx >= cx) & (yy >= cy + mz['rearRowsL'][0] * px_per_l) & (yy <= cy + mz['rearRowsL'][1] * px_per_l)
+    else:
+        head = solid & ((xx - cx) ** 2 + (yy - cy) ** 2 <= (mz['headL'] * px_per_l) ** 2)
+    if not head.any():
+        raise SystemExit('no paint of the head where the muzzle is looked for')
+    front = int(np.nonzero(head.any(0))[0].max())
+    rows = np.nonzero(head[:, front - mz['frontCols'] + 1:front + 1].any(1))[0]
+    return [round(float(front - anchor[0]) / px_per_l, 4), round(float((int(rows.min()) + int(rows.max())) / 2 - anchor[1]) / px_per_l, 4)]
 
 
 def sample(mask, at_x, at_y):
@@ -343,6 +492,10 @@ def main():
                                 rise=0, lean=0, hoof=round(float(hooves[1] - pivot[1]) / horse_px, 4), touch=True)
         docks[name] = at('docks') - (x0, y0)
         horse_alpha[name] = (im[..., 3].astype(float) / 255, np.array(loc(pivot)))
+
+    # ---- the muzzle's point of every key of the horse, measured on the key as cut
+    for name, (im, _, _) in horse_cut.items():
+        rig_states[name]['muzzle'] = muzzle_of(im, horse_alpha[name][1], rig_states[name]['poll'], horse_px, name in rear_keys)
 
     # ---- the mane: scaled to the horse's pixels, laid from the poll back along the crest
     mm = MARKS['mane']
@@ -547,7 +700,7 @@ def main():
 
     # ---- what the pack and the code read
     line = 'game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; '
-    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames],
+    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames], more=aura_pieces(horse_px),
                pick=line + f'{horse_px} px is the standing horse (key {hm["markKey"]}) from rump to muzzle on the tool\'s sheet, measured by assets-src/rider/build-rig.py; mane and tail are scaled to it there.')
     write_part(RIDER, 'rider', knight_px, rider_frames, rider_index, with_edge=[f[0] for f in rider_frames],
                pick=line + f'the knight stands {knight_l:.3f} L from helm to foot on the approved KN1-1 (rig-marks.json, approved), which is {km["footY"] - km["helmTop"][1]} px on the tool\'s sheet, so {knight_px:.1f} px are 1 L; measured by assets-src/rider/build-rig.py, which scales the cape to it.')
@@ -566,7 +719,7 @@ def main():
     print(f'{len(mount_frames)} keys of the mount, {len(rider_frames)} of the rider; edge/, flash/, part.json, marks.json, src/world/rider/rig.json written')
 
 
-def write_part(folder, part, px, frames, index, with_edge, pick):
+def write_part(folder, part, px, frames, index, with_edge, pick, more=()):
     rel = os.path.relpath(folder, ROOT).replace(os.sep, '/')
     out, marks = [], {}
     for name, anchor, sheet_rel in frames:
@@ -575,11 +728,15 @@ def write_part(folder, part, px, frames, index, with_edge, pick):
         index[name]['sheetSha256'] = digest
         if name in with_edge:
             index[name]['openGapPx'] = GAPS[f'{name}.png']
-        for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')):
+        save(rim_of(np.array(Image.open(os.path.join(folder, 'keys', f'{name}.png')).convert('RGBA')), px, anchor, name), folder, 'rim', f'{name}.png')
+        for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-'), ('rim', 'rim-')):
             if sub == 'edge' and name not in with_edge:
                 continue
             out.append(dict(name=pre + name, file=f'{sub}/{name}.png', anchor=anchor, **{'from': src}))
             marks[f'{rel}/{sub}/{name}.png'] = dict(original=sheet_rel, sha256=digest)
+    for name, file, anchor in more:
+        out.append(dict(name=name, file=file, anchor=anchor, **{'from': AURA_SHEET}))
+        marks[f'{rel}/{file}'] = dict(original=f'{rel}/{AURA_SHEET}', sha256=sha(os.path.join(folder, AURA_SHEET)))
     manifest = dict(part=part, pack='common', size=dict(px=round(px, 2), L=1, pick=pick), frames=out)
     json.dump(manifest, open(os.path.join(folder, 'part.json'), 'w'), indent=2)
     json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each key: the tool\'s untouched sheet it was cut from, that sheet\'s sha256, its box on the sheet and how much it was scaled.', keys=index), open(os.path.join(folder, 'keys', 'index.json'), 'w'), indent=1)

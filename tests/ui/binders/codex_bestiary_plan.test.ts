@@ -2,6 +2,7 @@
 // `planTiles`; research/round7/compose/list/screens/codex_bestiary.py `page_plan`). A view that has met more
 // bodies than the lists' fixture may bring a name the file's tiles do not hold: the page takes fewer columns.
 // Every expectation is read from the layouts as carried, the data and the fixture.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { kids, named } from '../../../src/ui/bind';
 import { rosters } from '../../../src/data/index';

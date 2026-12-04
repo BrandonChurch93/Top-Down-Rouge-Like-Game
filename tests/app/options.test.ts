@@ -1,6 +1,7 @@
 // The player's options that reach the rules (the manager's ruling of Dec 2, point 13; CONTRACT OPTIONS 3a13836):
 // Reduce motion and Quick Chests are given at the start of a run in RunStart.options and, at a change while a
 // run stands, as the logged input `options` with the key that changed. On `auto` the app says what the device says.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { OPTION_NAMES, optionOn } from '../../src/sim/contract/index';

@@ -1,0 +1,256 @@
+{
+  "part": "walls-la1",
+  "pack": "la1",
+  "working": "WORKING pictures made by script, not approved: the third sheet's look, confirmed by the manager as a working look (BUILD-47, Dec 4, 2026, 6:05 AM MT) and in the game since the switch (the lead's order of 6:15 AM MT). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.",
+  "size": {
+    "px": 3547,
+    "setting": "courtyard_size_L"
+  },
+  "alpha": "asis",
+  "anchor": "centre",
+  "frames": [
+    {
+      "name": "run_top_0",
+      "file": "run_top_0.png",
+      "anchor": [
+        0.0,
+        139.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "run_top_1",
+      "file": "run_top_1.png",
+      "anchor": [
+        0.0,
+        139.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "run_top_2",
+      "file": "run_top_2.png",
+      "anchor": [
+        0.0,
+        139.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "run_top_3",
+      "file": "run_top_3.png",
+      "anchor": [
+        0.0,
+        139.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "run_left_0",
+      "file": "run_left_0.png",
+      "anchor": [
+        104.0,
+        0.0
+      ],
+      "from": "original/wall_run_left_t1.png"
+    },
+    {
+      "name": "run_left_1",
+      "file": "run_left_1.png",
+      "anchor": [
+        104.0,
+        0.0
+      ],
+      "from": "original/wall_run_left_t1.png"
+    },
+    {
+      "name": "run_left_2",
+      "file": "run_left_2.png",
+      "anchor": [
+        104.0,
+        0.0
+      ],
+      "from": "original/wall_run_left_t1.png"
+    },
+    {
+      "name": "run_left_3",
+      "file": "run_left_3.png",
+      "anchor": [
+        104.0,
+        0.0
+      ],
+      "from": "original/wall_run_left_t1.png"
+    },
+    {
+      "name": "run_right_0",
+      "file": "run_right_0.png",
+      "anchor": [
+        7.0,
+        0.0
+      ],
+      "from": "original/wall_run_left_t1.png"
+    },
+    {
+      "name": "run_right_1",
+      "file": "run_right_1.png",
+      "anchor": [
+        7.0,
+        0.0
+      ],
+      "from": "original/wall_run_left_t1.png"
+    },
+    {
+      "name": "run_right_2",
+      "file": "run_right_2.png",
+      "anchor": [
+        7.0,
+        0.0
+      ],
+      "from": "original/wall_run_left_t1.png"
+    },
+    {
+      "name": "run_right_3",
+      "file": "run_right_3.png",
+      "anchor": [
+        7.0,
+        0.0
+      ],
+      "from": "original/wall_run_left_t1.png"
+    },
+    {
+      "name": "corner_ul",
+      "file": "corner_ul.png",
+      "anchor": [
+        140.5,
+        274.0
+      ],
+      "from": "original/wall_corner_t1.png"
+    },
+    {
+      "name": "corner_ur",
+      "file": "corner_ur.png",
+      "anchor": [
+        36.5,
+        273.0
+      ],
+      "from": "original/wall_corner_t1.png"
+    },
+    {
+      "name": "run_low_0",
+      "file": "run_low_0.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "run_low_1",
+      "file": "run_low_1.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "run_low_2",
+      "file": "run_low_2.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "run_low_3",
+      "file": "run_low_3.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "corner_ll",
+      "file": "corner_ll.png",
+      "anchor": [
+        140.5,
+        0.0
+      ],
+      "from": "original/wall_corner_t1.png"
+    },
+    {
+      "name": "corner_lr",
+      "file": "corner_lr.png",
+      "anchor": [
+        36.5,
+        0.0
+      ],
+      "from": "original/wall_corner_t1.png"
+    },
+    {
+      "name": "rail_top_0",
+      "file": "rail_top_0.png",
+      "anchor": [
+        0.0,
+        140.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "rail_top_1",
+      "file": "rail_top_1.png",
+      "anchor": [
+        0.0,
+        140.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "rail_top_2",
+      "file": "rail_top_2.png",
+      "anchor": [
+        0.0,
+        140.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "rail_low_0",
+      "file": "rail_low_0.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "rail_low_1",
+      "file": "rail_low_1.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "rail_low_2",
+      "file": "rail_low_2.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "river",
+      "file": "river.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/bridge_look_t1.png"
+    }
+  ]
+}

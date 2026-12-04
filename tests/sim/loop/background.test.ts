@@ -10,6 +10,9 @@ import type { InputBody, SimData } from '../../../src/sim/contract/index';
 import { checkReplay, createSim, frame, frameRules, playReplay } from '../../../src/sim/loop/index';
 import type { Sim } from '../../../src/sim/loop/index';
 import { data, testStart, TEST_SEED } from './doubles';
+import { rideLimit } from '../integration/limits';
+
+rideLimit();
 
 const SWITCH = 'pause_on_focus_loss';
 /** The data as it is, with the one switch turned the way given; every other word is the data's own. */

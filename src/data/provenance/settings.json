@@ -2552,7 +2552,7 @@
   "courtier.arch_exit_behind_L": {
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 82,
-    "nameIsAPick": "PICK: how far behind the Lantern Courtier the knight's exit point lies (game-plan/boss-cards/LA7-gloaming-glade.md l.82, the first of the three places that say it); the plan gives the value no name (the name agreed with the owner of the card's signs, agent of the scaffold, its mail of Dec 3, 2026, 9:06 PM MT, by the lead's order of 9:02 PM)",
+    "nameIsAPick": "PICK: how far behind the Lantern Courtier the knight's exit point lies (game-plan/boss-cards/LA7-gloaming-glade.md l.82, the first of the four places of the card that say it; the other three are rows of pipeline/views.where.tsv that name this setting and stop the build when one of them differs); the plan gives the value no name (the name agreed with the owner of the card's signs, agent of the scaffold, its mail of Dec 3, 2026, 9:06 PM MT, by the lead's order of 9:02 PM)",
     "ownerBy": "the plan's words; the plan gives the value no name in code marks",
     "source": "prose",
     "where": {
@@ -10573,6 +10573,18 @@
     "source": "table",
     "tableLine": 9
   },
+  "revive_aura_across_L": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 658,
+    "nameIsAPick": "PICK: how wide the aura of the post-revive safety window is, across (game-plan/LEAD-RULINGS.md l.658, LR499 (6)); the plan gives the value no name (the name is the knight's painter's, for the gold ring the look after a rise lays on the ground, the manager's BUILD-43 5; ordered by the lead Dec 4, 2026, 3:45 AM MT). The red ring of the revive prompt, of the same width in the same ruling, is another thing and is not read here",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 148
+    },
+    "words": "The aura is 3 L across"
+  },
   "revive_boss_rest_s": {
     "also": [
       {
@@ -10795,6 +10807,17 @@
     ],
     "source": "table",
     "tableLine": 441
+  },
+  "rider_picture_reach_up_L": {
+    "file": "kit/addenda/018-the-knights-room-above-a-ring.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 4
+    }
   },
   "rider_rear_hoof_back_L": {
     "file": "kit/addenda/013-the-rear-hoof-point.md",

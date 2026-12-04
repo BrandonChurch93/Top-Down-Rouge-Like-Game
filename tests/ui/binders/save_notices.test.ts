@@ -1,5 +1,6 @@
 // The notices' binder: which notice a trouble shows on which view, what it says and offers, and the menu's
 // own values under the one on the Main Menu. Every expectation is read from the data, the fixture or the layout as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { byKey, count, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';

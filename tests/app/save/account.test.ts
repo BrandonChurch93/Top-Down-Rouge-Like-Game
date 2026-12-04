@@ -1,12 +1,19 @@
 // The account's schema against the plan: the settings that travel are those of the plan's own check, the
 // save's settings are the plan's lines, and every id a save may name is the data's.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   SAVE_SETTING_NAMES, accountFault, checkOf, fromBase64url, initialSettings, isCheck, knownIds, newAccount, readSaveRules, settingRules, settingsFault, toBase64url, utf8,
 } from '../../../src/app/save/index';
 import { settings } from '../../../src/data/index';
 import type { Setting } from '../../../src/data/index';
 import { addendumReplyS, planFile, planNumbers, planRules, planSource } from './kit';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests read the save's own parts, well under a second the file on a quiet machine, and a whole run on two cores under load
+// has made quick files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 const rules = planRules();
 

@@ -65,6 +65,18 @@ export function goldRunner(data: SimData, level: LevelData): { name: string; id:
   return { name: body.name, id: idOf(data, level.landCode, body.name) };
 }
 
+/**
+ * The level of a land on which its gold runner holds his lesson's beat, or null for a land with no Plunderer
+ * (ENEMIES-behaviours.md l.648, "Crow Sweep on LA1 level 5 and Plunderer on its first levels use their first
+ * eligible formation or gold-event time"): the level on which the roster first meets him. The gates ride
+ * with him (the lead's order of Dec 4, 2026, 12:18 AM MT, the gate's rev: "beat back on level 6"), so a
+ * level with walls sends him as any other.
+ */
+export function goldLessonLevel(data: SimData, landCode: string): number | null {
+  const land = data.tables.rosters.find((l) => l.code === landCode);
+  return land?.bodies.find((b) => b.fields['Behaviour']?.raw === 'Plunderer')?.fields['First met']?.level ?? null;
+}
+
 /** The roles first met on this very level, in roster order (the level's first-meeting entry). */
 export function newRoles(data: SimData, level: LevelData): string[] {
   const land = data.tables.rosters.find((l) => l.code === level.landCode)!;

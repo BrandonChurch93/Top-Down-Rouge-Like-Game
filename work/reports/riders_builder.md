@@ -3,6 +3,935 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## RIDERS-P: THE BAR-VIEW TEST UNDER 300 S, THE LONG RIDES BEHIND A FLAG; THE LORD'S LEVEL WHOLE ON TRIAL/T41 (Dec 4, 2026, 2:42 PM MT)
+
+The rev: this commit's parent b445b07e8a043bb332eb732a4bb5bc493497706d holds the code (two files over trial/t41
+aff077ff); this commit adds the report alone.
+
+### 1. tests/bots/bar-view.test.ts under 300 s (the lead's order of 1:28 PM MT, its rulings of 1:38 and 2:18 PM; commit b445b07e8)
+
+What moved: that test file and one line of bots/README.md. Nothing of bots/'s code, nothing of src/.
+- THE FLAG `BAR_VIEW_WHOLE`: with `BAR_VIEW_WHOLE=1` in the environment the four windows ride the first
+  lord's level of two kinds whole, as before. Without it they ride the level whose bar changes its kind
+  soonest (`CUT_LEVEL`, read from the data: LA1.3 today), each ride cut by the test `CUT_SPAN` calls of
+  step() (the data's stepHz: one second of the rules) after the call that told its first view; the app's
+  core plays as many steps. The cut is the test's own throw out of the spied step(); bots/ holds no cut.
+- A cut ride must hold: the app's view of the first bar at the start; the first told view alone, the app's
+  whole view of that kind; the span's calls made after it; no end; the app's play the same inputs, the same
+  views at the same ticks, the same hash.
+- Ridden whole in everybody's run, as before: the first level (one kind: told nothing, the finish too) and,
+  in the window of M5's table, the first level of two kinds (every change of its bar, and its finish).
+- A ride is made once and held (a memo by level, window and cut).
+- The 18 stay 18 in both ways; the four tests' titles say which way they ran.
+WHERE THE BITE THINS in everybody's run: the lord's own bar and the finish in the three windows that are
+not M5's are shown only under the flag.
+
+MEASURED first on eebadd5ef (RIDERS-O plus the same change, before the round's head stood), alone on my machine:
+- without the flag, with tests/bots/limits.test.ts beside it, 1:44:57 to 1:48:59 PM MT: 2 files, 37 tests,
+  37 passed; bar-view 18 of 18 in 238.3 s (the first level 75.4 s; the four cut rides 20.4, 18.5, 18.2,
+  18.5 s; the level of two kinds whole 87.2 s). Before: 1,223 s.
+- with `BAR_VIEW_WHOLE=1`, niced to 10, 1:49:46 to 2:10:04 PM MT: 18 of 18 in 1,213.6 s (the lord's level
+  whole: wide 245.7 s, ipad 253.4, phoneUpright 267.8, phoneSideways 273.8).
+- An input's tick in a replay is the count of the calls of step() before its own, not the clock's tick
+  (LA1.3, wide: the first view at input tick 14,790, the clock's tick 14,407 a second later, 14,851 steps).
+
+MEASURED on b445b07e8a043bb332eb732a4bb5bc493497706d (the same change as one commit over the round's head,
+trial/t41 aff077ff5f5a473d03c4adea86be2084a12bbd67), alone on my machine, niced to 10:
+- `npx tsc --noEmit` exit 0 (2:16 PM MT).
+- without the flag, `npx vitest run tests/bots/bar-view.test.ts tests/bots/limits.test.ts`, 2:17:09 to
+  2:21:18 PM MT: 2 files, 37 tests, 37 passed, 0 failed. bar-view 18 of 18 in 242.1 s: the first level
+  whole 77.1 s; the four windows cut 21.0, 19.0, 17.8, 18.9 s; the level of two kinds whole 88.2 s.
+- THE LORD'S LEVEL WHOLE IN THE FOUR WINDOWS on the round's head, `BAR_VIEW_WHOLE=1 npx vitest run
+  tests/bots/bar-view.test.ts`, 2:21:26 to 2:41:57 PM MT: 18 of 18 passed, 0 failed, 1,227.7 s: wide 253.8
+  s, ipad 256.8, phoneUpright 267.6, phoneSideways 274.6; the first level 75.8 s, the level of two kinds
+  99.0 s. By the lead's yes of 2:18 PM these rides are by the new file on b445b07e, not by the old file on
+  aff077ff: src/ is one tree in both (a0c82c52aeceb40a78a0aded65df50fc49cf8ed7); bots/ is b36f7559e12c on
+  aff077ff and 6e239db3b2c3 on b445b07e, and differs by the one line of bots/README.md alone (`git diff
+  --stat aff077ff b445b07e -- bots`: 1 file). The whole rides' checks are the old file's and one more: each
+  ride has an end.
+
+### NOT DONE
+
+- No whole run of mine on this sha: the round's trial rides it (the lead's mail of 2:16 PM). No build.
+- The stand count on RIDERS-O and LA7.7's 24 seeds on the landed main a5415529: next, as ordered.
+- The Runner's gate hunt (after the lock).
+
+PICKS: none new.
+
+## RIDERS-O: THE TWO MENDS (THE PHIAL, THE GOAL AND THE WEDGE), THE SWITCH AND THE SECOND TABLE, THE BAR-VIEW TEST; ON THE TRIAL'S HEAD (Dec 4, 2026, 1:36 PM MT)
+
+The rev: this commit's parent 06320d407e8e75752b029196d5336d424ef91fa3 holds all the code (60df30071, 08fa9483b,
+merged with main c4e49921 and with eeb09f67 = the trial's head 0592589f plus the bar-view test's mend); this
+commit adds the report alone. Every whole run and the table's third run below are of 06320d407.
+
+### 0. The larger trial's one red: tests/bots/bar-view.test.ts (the lead's mails of 11:55 AM and 12:05 PM MT)
+
+Handed in by itself: eeb09f6756e80247e5ddf5913c03e4cce2a62f76 (origin/agent/riders-barview), one commit over
+the trial's head 0592589f, that one file. It is in this rev by the merge.
+- MEASURED on 0592589f (a scratch tree by git archive), the file alone, 11:57:25 AM to 12:04:36 PM MT: 17
+  tests, 12 passed, 5 failed. l.202 "expected false to be true" (the level told is a lord's); l.212, four
+  windows, "expected [ …(2) ] to deeply equal [ { type: 'view', w: 24000, …(3) } ]" (ipad 20785,
+  phoneUpright 12225, phoneSideways 26503).
+- WHY: the test's own. `TOLD_LEVEL` was the first level whose bars are of two kinds. On main c4e49921 that
+  is LA1.10 (bar, bar, captioned), and 8 of 80 levels hold two kinds (the lords'). With the screens' revs M
+  and O (src/ui/hud-top.ts, barKindOf: bar, dread, captioned, runner, twin) 44 of 80 do, and the first is
+  LA1.3 (Siege-Breaker Ogre, Fox Plunder-Rider, Powder-Badger: bar, runner, bar), no lord's, told TWO views.
+- THE MEND (the test alone, nothing of bots/ or src/): the four windows ride the first LORD'S level of two
+  kinds (LA1.10 there: dread, dread, captioned); the views expected are one for each change of the bar's
+  kind in the fights' order, computed (`toldKindsOf`); the first level of two kinds of all is ridden besides
+  in the window of M5's table (where it is the lord's own it is not ridden twice).
+- MEASURED on eeb09f67, the file alone (one tsc of 8 s beside its second minute), 12:04:50 to 12:25:26 PM
+  MT: 18 tests, 18 passed; 1,233 s (on main the file took 1,187 s). tests/bots/limits.test.ts, the one test
+  that reads the file as a file: 17 of 17. tsc 0 on that tree.
+- THE APP AND THE RIDE AGREE behind l.212 (the same views at the same ticks, inputs, end, hash): LA1.10 in
+  all four windows (the test), LA1.3 in the wide window (the test) and, by a scratch copy not committed,
+  LA1.3 in all four windows, 12:26:10 to 12:31:52 PM MT: 4 of 4 passed (87, 88, 85, 79 s). No true fault.
+
+### 1. The mend: what moved (bots/policy.ts, bots/solids.ts; commit 60df30071)
+
+Five parts, each the rider's own reckoning; nothing of src/sim/, nothing of the gates.
+1. `goalOf`: in a locked ring a chest is his goal only where his look ahead can come to it at the touch
+   (`inReach`). Before, a chest past the wall was his goal for the whole fight.
+2. `Mind.round` (1 or -1): round a boss he rides the other way where the point a quarter turn on lies past
+   the wall; where both lie past it, the boss's side toward the ring's middle.
+3. `slideTo` (bots/solids.ts): the push-outs are repeated (`SLIDE_PASSES` 8, `SLIDE_FREE` 1e-9) and a part
+   of a step that no pass frees is not ridden. Before, one pass: pushed out of one solid he could be left
+   inside the next.
+4. `wayRound`: of the places beside a solid, those that lie in no other solid come first.
+5. `steerOf`: for a goal nearer than his look ahead, the way a heading makes toward it is counted as the
+   same share of the look ahead (`/ near`), so a near thing's pull does not shrink beside a pile a look
+   ahead off. To undo: drop `/ near`.
+PICKS: 5 new (bots/policy.ts 3, bots/solids.ts 2), each marked with its plan line and its undo.
+
+### 2. Red first (MEASURED)
+
+On the handed bots (the tree of f21f3b07's bots/ under this rev's tests, /dev/shm/r), `npx vitest run`:
+- tests/bots/solids.test.ts, round.test.ts, policy.test.ts: 3 files, 57 tests, 52 passed, 5 failed: the
+  phial ("2 gems, the phial 0.6 L off, 98 turns about"); the chest past the wall held as his goal; round the
+  boss ("expected 360 to be +0": 360 ticks stood beside it); the slide ("a step of 1.72 L, the left solid:
+  expected -0.29 to be greater than -1e-9"); the way round ("solid 2: expected -0.91 to be >= 0").
+- tests/bots/lane-ride.test.ts: 9 tests, 5 passed, 4 failed: his goal lay at or past the wall on 2,696,
+  1,464, 3,077 and 1,186 ticks of the Moth's fight (LA7.7, rider `all`, seeds 0 to 3).
+On this rev: the same four files pass (see the whole run, point 7).
+
+The made case the lead asked for (9:21 AM MT) is tests/bots/policy.test.ts, "rides onto a phial nearer than
+his look ahead though gems lie where a look ahead the other way would draw them in": a still field, a phial
+at six distances inside the look ahead, 1 to 4 gems a look ahead and a pickup radius the other way; he must
+touch the phial within the time a straight ride takes and turn about at most twice.
+
+### 3. The phial of LA6.5, seed 3 (the lead's question of 9:11 AM MT; MEASURED by my own ride)
+
+On the trial's tree a736b981 (scratch, never merged), rider `all`, the evolved Snares from tick 0 as the
+weapons' builder rides it: from tick 27,750 he goes between (-13.248, -2.329) and (-13.086, -2.166), a
+turned steer at 117 of 117 thoughts to tick 28,099, and so to 60,000. His goal is a phial (id 11) at
+(-12.432, -1.772), 0.76 to 0.99 L off; the place cost is 0 at all 17 choices (0 of 14 solids in reach, no
+mark, no body). At 0.988 L the heading toward it wins by -9.94 (goal -8.04, pile -1.90) over -9.76 away
+(gather -18.00, goal +9.80, pile -1.54); a thought later, at 0.763 L, the heading away wins by -12.04 (gather
+-18, goal +7.52) over -8.41. So no heading wins twice: bots/policy.ts, the goal's pull (l.744 on this rev)
+against the gather's (three gems a look ahead away). Nothing of the gates enters that cost: it is in main
+today. The taking of a phial at the touch is src/sim/field/index.ts l.802 (STATED, read), not touched.
+With part 5 alone on main's bots on that tree: clear at tick 41,765. With all five parts: clear at 41,667,
+that boss killed.
+
+### 4. LA7.7 on 24 seeds, two riders, again (MEASURED)
+
+The same probe, seeds, riders and window as the table of 8:55 AM (below), on this rev's bots (scratch tree
+/dev/shm/w, src of f21f3b07), four rides at once beside other probes of mine, 9:27 to 9:57 AM MT: counts of
+seeded rides, no times.
+
+| rider | bots | CLEAR | death in the waves | death in the Moth's fight | death in the third fight | the Moth killed | the Boggart killed | Revive spent |
+|---|---|---|---|---|---|---|---|---|
+| plan43 | handed f21f3b07 | 19 | 1 | 2 | 2 | 22 | 19 | in 10 rides |
+| plan43 | parts 1 and 2 only | 22 | 2 | 0 | 0 | 24 | 22 | in 7 rides |
+| plan43 | this rev | 22 | 2 | 0 | 0 | 24 | 22 | in 10 rides (the Moth's fight 3, the waves 7) |
+| all | handed f21f3b07 | 22 | 0 | 1 | 1 | 23 | 22 | in 6 rides |
+| all | parts 1 and 2 only | 22 | 2 | 0 | 0 | 24 | 22 | in 4 rides |
+| all | this rev | 24 | 0 | 0 | 0 | 24 | 24 | in 4 rides (the waves 2, the third fight 2) |
+
+- The Moth's strikes that landed: `plan43` 52 (2,319.4 taken) on the handed bots, 37 (1,364.1) on this rev;
+  `all` 54 (2,194.3) and 41 (1,301.1). No Block Drop landed on this rev (4 on the handed bots).
+- The rides that changed their end, handed to this rev: `plan43` seeds 9 and 11 (death by the Moth) and 20
+  and 21 (death by the Boggart) clear; seed 18 (clear) dies in the waves at tick 30,470, the Revive spent in
+  the waves at 29,810; seed 3 dies in the waves on both (27,637; 27,767). `all` seed 3 (death by the Moth)
+  and seed 12 (death by the Boggart) clear.
+- BESIDE THE PLAN (BALANCE.md l.628: waves 1% / boss 30% / clear 69%, the expected rider): `plan43` now
+  clears 22 of 24 (92%; Wilson's 95% interval 74% to 98%); with a true rate of 69 in 100, 22 or more clears
+  of 24 come in 1 of 100 such tables (0.9). So on this rev his clears lie ABOVE the plan's 69 in 100 by more
+  than chance allows at 24 rides; on the handed bots (19 of 24) they lay inside it. His deaths: the waves 2
+  of 24 (8%; the plan 1%), a boss's fight 0 of 24 (the plan 30%). A FINDING, no lever pulled: the rider who
+  no longer stands at the wall is hit less by the Moth than the plan's model reckons. `all`: 24 of 24 (86%
+  to 100%); the plan gives him no row at this level.
+
+### 5. The second fault under it: the wedge (LA7.7, seed 2, rider `all`, the third fight) — THE RIDER'S OWN
+
+At tick 46,600 of the ride with parts 1 and 2 alone: the knight at (-34.357, -0.042), a prop (id 15, a
+circle at (-33.725, 1.189), r 1) and the Boggart's barrier (id -2, a circle at (-35.467, -0.039), r 0.75);
+the gap between them is 0.389 L and his body is 0.72 L wide. Two causes, both in bots/solids.ts, neither in
+src/sim/: `wayRound` gave a place beside the barrier that lay inside the prop, and `slideTo`'s one pass put
+him out of one solid into the other. Ticks of the third fight on which he did not move though his steer was
+not 0 (the probe's rows, one a tick):
+- handed f21f3b07: 210 (the longest run 71);
+- parts 1 and 2 only: 1,393 (the longest 737): the goal's mend alone made it WORSE, which is why it was not
+  handed in alone;
+- with part 3: 1,414 (the longest 1,026); with part 4: 103 (71 and 32);
+- this rev: 71, all of them the last 71 ticks of the level (43,981 to 44,051), after the Boggart was killed:
+  none in a wedge. The ride clears at tick 44,052.
+
+### 6. The named switch of the rider's mind and the second small table (the lead's ruling (10); commit 08fa9483b)
+
+What it is. Nothing of src/sim/ moved.
+- `MindOptions.holds` (bots/policy.ts): a rider who wants one weapon. With it on, of the cards offered he
+  takes the held weapon's card, then its recipe's relic, then his own order as before (PICK: the model's
+  Build.score knows no such rider). Off, no thought of his moves: tests/bots/policy.test.ts.
+- `levelRide(setup, level, window, seed, holds)` (bots/levels-ride.ts): the ride starts with the weapon
+  lent (`RunStart.loan`; PICK, GAME-PLAN-exact-rules.md l.69, E2) and writes what it held: since when, its
+  last rank and form, each status laid (the event statusLaid), and for every body the state it stood in
+  (role, pose, the act of its attack card) and the statuses it showed there (Enemy.shown).
+- bots/held.ts, `node bots/levels.mjs --holds status` (or `--holds ID,ID`, `--levels`): the second table.
+  The weapons are read from the plan's settings: every weapon to which they give one of burn, chill,
+  freeze, rot, root (PICK: the five the enemies' builder named at 9:14 AM MT; bleed and shock are counted
+  where they are laid and choose no weapon). Today 8: blight_curse, cinder_hatchets, fireball, frost_horn,
+  iron_snares, longbow, rime_glaive, spiked_flail. The levels: one a land, the fifth of lands 1 to 3 and the
+  sixth of lands 4 to 8 (PICK: LA2.5, LA3.5, LA4.6, LA5.6 are the four levels the enemies' builder names for
+  the Burrower; the other four are the same place of their lands). The window: wide alone (PICK). Seed 0.
+  8 by 8 by 1 = 64 rides, by the test rider `kept-alive` (never a rider of M5's table).
+- A ride is WELL when it held the weapon and reached the level's own end; the command's exit is 1 where one
+  is not. The record is out/work/bots/held.json (commit, tree, srcTree, dataHash, table, pass, ridesCount,
+  weapons, levels, windows, notWell, states, rides); the table by path is bots/out/held.md, made by the
+  capture's second child and not by me (the lead's by-path ruling).
+
+The first whole run (MEASURED): the clone at 08fa9483b (src of main 5a9039bf),
+`node bots/levels.mjs --holds status --out out/work/bots/held-try.md`, 9:59:25 to 10:25:30 AM MT, 64 rides
+in 1,561.4 s, four side by side, beside two probes of mine (counts of seeded rides, no times). Exit 1:
+"held: FAIL 62 of 64 rides held their weapon and reached the level's own end".
+- All 64 held their weapon; 62 clear; 0 end another way; 2 THROW.
+- Every weapon laid every status the plan gives it (the table's last column is empty for all 8): rot 13,978
+  (blight_curse) and 19,974 (spiked_flail); burn 14,807 (cinder_hatchets) and 19,835 (fireball); chill 1,120
+  and freeze 5,322 (frost_horn); chill 2,031 and freeze 18,247 (longbow); chill 9,601 and freeze 1,563
+  (rime_glaive); root 9,457 and bleed 6,915 (iron_snares).
+- 85 states of bodies were seen; one never showed a status and had none laid (Swarmer (event) air tell).
+  "Burrower under move": 3,680 bodies, of them root shown by 25, frozen by 13, chill 549, burn 563, rot 431.
+- THE TWO THROWS, both iron_snares (root), wide, seed 0: LA4.6 at tick 4,288 (wave clock 1:11), "The state
+  holds a number that is no number at enemies[3].ai.burrower.bx: NaN (src/sim/contract/hash.ts l.64)";
+  LA5.6 at tick 4,639 (1:17), enemies[11], the same field. The table's "whose" column names "the contract
+  (A: A1)" because the throw is the hash's; the field is the enemies' (see NOT DONE).
+- WHOSE IT IS (STATED, read): src/sim/enemies/burrower.ts l.273 on main 5a9039bf, `play.bx = dx / (left *
+  share)`, with the stride of a rooted body 0. It is the fault the weapons' builder found at 7:34 AM MT, and
+  the enemies' builder has mended it on its own branch (origin/agent/enemies-burrower, 86a146ebd, "A Burrower
+  whose travel a root stops waits under the soil and keeps its bearing a number"); that mend is not in main
+  5a9039bf.
+- MEASURED with that one file of 86a146ebd over main's src (scratch tree /dev/shm/h, this rev's bots):
+  `node bots/levels.mjs --holds iron_snares --levels LA4.6,LA5.6 --jobs 2`, 10:26 to 10:28 AM MT: "held:
+  PASS 2 of 2"; LA4.6 clear at tick 46,940 (rank 5, evolved; root laid 1,578, 41 of them on a state), LA5.6
+  clear at 46,542 (root 1,689, 57 on a state).
+So the table closes the hole the lead named: on main it is red by the Burrower's stop, and by nothing else.
+
+The second whole run (MEASURED), on 6671577b4 (this rev's bots on main c4e49921, the gates landed), the
+same command with `--out out/work/bots/held-try2.md`, ALONE, 11:32:08 to 11:56:08 AM MT, 64 rides in
+1,438.1 s, four side by side. Exit 1: "held: FAIL 60 of 64 rides held their weapon and reached the level's
+own end". All 64 held their weapon; every weapon laid every status the plan gives it; 85 states seen. THE
+FOUR THROWS are iron_snares on LA2.5 (tick 6,417, wave clock 1:47, enemies[5]), LA3.5 (4,621, 1:17,
+enemies[3]), LA4.6 (4,288, 1:11, enemies[3]) and LA5.6 (4,639, 1:17, enemies[11]), each "…ai.burrower.bx:
+NaN": exactly the four levels the enemies' builder names for the Burrower, and no other ride. The Burrower's
+mend 86a146ebd is an ancestor of the trial's head 0592589f (MEASURED with git merge-base).
+
+The third whole run (MEASURED), on this rev 06320d407 (the union with the trial's head, which holds the
+Burrower's mend), the same command with `--out out/work/bots/held-try3.md`, ALONE and niced to 10 (my one
+probe stopped), 1:09:54 to 1:35:17 PM MT, 64 rides in 1,520.7 s, four side by side. Exit 0: "held: PASS 64
+of 64 rides held their weapon and reached the level's own end". 64 clear, 0 end another way, 0 throw, 0
+never hold the weapon. iron_snares now clears the four levels of the Burrower: LA2.5 at tick 43,891 (root
+laid 1,055), LA3.5 at 45,132 (1,106), LA4.6 at 45,583 (1,532), LA5.6 at 47,398 (1,678). Every weapon laid
+every status the plan gives it (rot 13,386 and 18,957; burn 15,354 and 20,232; chill 1,190 and freeze 5,184;
+chill 2,035 and freeze 18,562; chill 9,840 and freeze 1,623; root 12,193 and bleed 8,830). 85 states seen;
+one never showed a status and had none laid (Swarmer (event) air tell). "Burrower under move": 3,922 bodies,
+root shown by 99, frozen by 9. The record of that run: out/work/bots/held.json (commit 06320d407, srcTree
+e41b50829a985907be57bf8dbe774a0a49c251b7, pass true, notWell 0); not committed, as ruled.
+So: red on main by the Burrower's stop alone (4 of 64), green on the trial's head.
+
+### 7. The whole runs (MEASURED, each alone)
+
+A. On 06320d407e8e75752b029196d5336d424ef91fa3: the two commits (60df30071, 08fa9483b) merged with main
+c4e49921 (6671577b4) and then with eeb09f67, which is the trial's head 0592589f plus the bar-view test's
+mend. Alone on my machine (my one probe stopped with `kill -STOP` for the whole of it; nothing edited
+meanwhile; niced to 10 from 12:52 PM on, by the lead's mail of 12:48 PM):
+- `npm test -- --reporter=json --outputFile=...`, 12:32:06 to 1:09:26 PM MT, exit 0: 987 test files, 987
+  passed, 0 failed; 14,794 tests: 14,724 passed, 0 failed, 57 skipped, 13 todo (the plan-values check and
+  the script's own tsc before them, both 0). tests/bots/bar-view.test.ts: 18 of 18 (1,223 s).
+- `npx tsc --noEmit` exit 0. `npm run build` exit 0 (1:09:43 PM): dist/ 3,649 files, 0 paths not relative,
+  0 outside addresses that could be loaded.
+- The known red of rule 9 (tests/world/kit/ui_kit.icon.test.ts) did not show. No test that reads replays/
+  or judged/ was red on the head.
+B. Before it, on 6671577b45182bdd84d1b26202de9f0c9eab38bd (the two commits on main c4e49921 alone), alone,
+10:56:01 to 11:31:23 AM MT, exit 0: 904 files of 904; 13,482 tests: 13,417 passed, 0 failed, 52 skipped, 13
+todo; tsc 0; build 0 (3,538 files).
+C. Thrown away: a whole run on the old main 5a9039bf, begun 10:28:43 AM MT, killed at the lead's landing
+mail of 10:30 AM.
+
+MY DISK (rule 3), said plainly: at 11:56 AM a checkout of the trial's head filled it ("No space left on
+device"; the tree was put back with `git reset --hard` and `git clean -fd`, nothing lost). The clone held
+two packs of 7.18 GB of Dec 3; every object of the one (38,730) lay also in the other (47,184; `git
+show-index`, `comm`: 0 only in the first), which `git verify-pack` found whole; I removed the first by its
+four files. No gc. 6.7 GB free after it.
+
+### 8. The locked ring's stand count on the OLD rider (O1042; MEASURED; before the mend)
+
+A scratch probe, not committed (the levels' own 320 rides in four parts on the base 43ae4af6, bots before
+RIDERS-M): in each ride, the longest he stayed within 0.5 L of one place while a ring was locked. Three
+windows are whole (wide, ipad, phoneSideways: 240 rides, all clear); the upright part stands at 55 of 80
+and is stopped, its last 25 rides not ridden.
+- Of 240 rides, 37 held a stay of 600 ticks or more (ipad 15, wide 11, phoneSideways 11); 14 of 1,200 or
+  more; 8 of 1,800 or more; 3 of 3,000 or more. Locked ticks in all: 1,611,910.
+- The longest: 4,241 ticks (LA6.5, ipad, seed 0, the third fight, Marshal of Ruin, at (-34.73, -1.16)); then
+  4,174 (LA8.4, wide, Hierarch of the Host); 3,428 (LA6.5, wide); 2,691 (LA7.7, ipad, Briar Boggart).
+The same count on this rev is NOT DONE.
+
+### 9. The lead's order of 1:28 PM MT: tests/bots/bar-view.test.ts under 300 s (NOT DONE in this rev)
+
+What mine takes today (MEASURED): 1,223 s inside whole run A, 1,233 s alone (12:04:50 to 12:25:26 PM MT);
+the trial's machine 1,207.5 s (STATED, the lead's mail). So the two machines are alike and the aim on mine
+is the same 300 s.
+MY PICK, for the rev after this one: the lord's level whole in its four windows goes behind a named flag,
+run alone on each hand-in of mine and named with its count; in everybody's run the four windows keep their
+four tests, each on a ride cut a named span after the first change of the bar's kind (the Node ride and the
+app's play alike), so that each window still shows one told view at the same tick in both. The 18 stay 18.
+WHERE THE BITE THINS: the lord's own bar and the finish in the four windows are shown only under the flag
+(the first level's whole ride and the level of two kinds in M5's window stay whole in everybody's run).
+
+### PICKS (10 new, each marked in the code with its plan line and its undo)
+
+- bots/policy.ts, 4: a chest in a locked ring is his goal only where his look ahead can come to it; round a
+  boss the other way where the point a quarter turn on lies past the wall; the way toward a near goal is
+  counted as the same share of the look ahead (`/ near`); with `holds` on he takes the held weapon's card,
+  then its recipe's relic.
+- bots/solids.ts, 2: the slide's push-outs are repeated and a part of a step no pass frees is not ridden;
+  of the places beside a solid those in no other solid come first.
+- bots/levels-ride.ts, 1: a ride that holds a weapon starts with it lent (RunStart.loan).
+- bots/held.ts, 3: the statuses that choose a weapon (burn, chill, freeze, rot, root); the levels (the
+  fifth of lands 1 to 3, the sixth of lands 4 to 8); the wide window alone.
+
+### NOT DONE
+
+- M5's table and the levels' 320 rides on this rev: every ride moves by part 5 (STATED from the code, not
+  counted); they are made anew by path by the capture's second child, not by me. bots/out/held.md likewise.
+- The stored rides under replays/ on this rev: not played by me; the rider's mind moves, so each ride made
+  by the rider moves (STATED).
+- The locked ring's stand count on this rev (point 8 is the old rider).
+- 300 seeds of LA7.7; the helper's 16 fights on this code; a rider who skips the Revive; O94; whether any
+  reacted Cross Swoop is a second lane.
+- A boss's barrier is still a solid to the rider (he rides round it).
+- The table's column "whose it is" names the contract for a throw of the hash (a NaN) whose field is the
+  enemies'; it could read the field's path.
+- The hunt with the drawn gap of a Runner's gate (the lead's mail of 12:17 PM, question 1 (d)): after the
+  lock is built, as ordered.
+- FINDING held for the lead, no lever pulled: `plan43` clears 22 of 24 at LA7.7 where the plan says 69 in
+  100 (point 4; measured on the src of main 5a9039bf, not on the trial's head).
+- tests/bots/bar-view.test.ts under 300 s (point 9): the rev after this one.
+
+## BUILD-48, 2 (f): LEVEL 7 OF LAND 7 ON 24 SEEDS, TWO RIDERS; WHY HE STOOD; THE GOAL HE NEVER TAKES; THE GATE'S LA3.6 (Dec 4, 2026, 8:55 AM MT)
+
+By the lead's mails of 6:12 AM, 8:04 AM and 8:47 AM MT. Report only: no code moved in this commit; the tree is the
+handed RIDERS-M f21f3b076ac68f4674e2b74f91bf306ae08e1b00 (main 5a9039bf merged, the Moth's mend in it).
+
+### 1. The table (MEASURED)
+
+How: a scratch probe, not committed (out/work/probe-moth.mjs: the rider's own `playRun` of bots/play.ts with
+his mind, the commands' window `wide`, every riderHit and every boss event written), run from the clone at
+f21f3b07, `node out/work/probe-moth.mjs OUT.json LA7.7 SEED RIDER`, seeds 0 to 23, four at once, 8:02 to
+8:44 AM MT, beside the locked ring's count (nice 19) and other probes of mine: the numbers are counts of a
+seeded ride and no times. Two riders, both with the Revive owned (BALANCE.md l.254, owned from land 4):
+- `plan43`: the plan's ranks on arrival at land 7 (BALANCE.md l.515, 43 ranks; l.516, 49 at land 8), bought
+  one a kind in turn in the model's own order (game-plan/model/balance_model.py, `UPGRADE_BUY_ORDER`,
+  `ranks_from_total`): damage, health, pickup at 5; xp, armour, healing, attack speed, area, gold, mount speed at 4.
+  The order is read from the model's file by the probe; nothing typed.
+- `all`: bots/riders.ts, 50 ranks.
+
+| rider | ranks | rides | CLEAR | death in the waves | death in the Moth's fight | death in the third fight (Briar Boggart) | the Moth killed | Revive spent |
+|---|---|---|---|---|---|---|---|---|
+| plan43 | 43 | 24 | 19 | 1 | 2 | 2 | 22 | in 10 rides: the Moth's fight 6, the waves 3, the third fight 1 |
+| all | 50 | 24 | 22 | 0 | 1 | 1 | 23 | in 6 rides: the Moth's fight 3, the waves 1, the second fight 1, the third fight 1 |
+
+Beside the plan (BALANCE.md l.628, land 7, level 7: waves 1% / boss 30% / clear 69%, the expected rider):
+`plan43` clears 19 of 24 (79%; the 95% interval of that count by Wilson's rule is 60% to 91%); with a true
+rate of 69 in 100, 19 or more clears of 24 come in 20 of 100 such tables, 19 or fewer in 91 of 100. So the
+clears DO NOT stand under the plan's 69 in 100; they lie above it, inside what chance allows at 24 rides.
+His deaths: waves 1 of 24 (4%; the plan 1%), a boss's fight 4 of 24 (17%; the plan 30%). `all` clears 22 of
+24 (92%; 74% to 98%); he holds 7 ranks more than the plan's rider and the plan gives him no row at this level.
+
+The Moth's strikes that landed, by attack, all 24 rides of a rider together:
+- `plan43`: 52 strikes in 19 rides (none in 5): Swoop 22, Cross Swoop 21, Rookery Call 8, Block Drop 1; his
+  health before a strike 8.8 to 160, the middle one 108.55; 2,318.8 taken in all.
+- `all`: 54 strikes in 20 rides (none in 4): Cross Swoop 21, Swoop 17, Rookery Call 13, Block Drop 3; his
+  health before a strike 17.5 to 180, the middle one 113.5; 2,193.8 taken in all.
+- By his draw (the rider's own, 9 in 10 against a boss): of the 106 strikes 77 were strikes he did not react
+  to (Swoop 36, Cross Swoop 16, Rookery Call 21, Block Drop 4) and 29 strikes he had reacted to: Cross Swoop
+  26, Swoop 3. tests/bots/lane-ride.test.ts holds, on seeds 0 to 3 of the rider `all`, that none is a ride back
+  into a lane he left in its tell; on seeds 4 to 23 and on `plan43` that is UNKNOWN, not read. UNKNOWN too
+  which of the 26 are the second lane of a Cross Swoop, which by the boss's agent's word of 6:17 AM MT is a
+  preview until its own tell fills.
+
+What ended the seven rides that did not clear: `plan43` seed 3, the waves at tick 27,637 (touches: a
+Blackthorn Knight, two Redcap Cutthroats, a Gloam Hound; the Revive was spent in the waves at 19,562, after
+the Moth had taken 102.4 of him); seeds 9 and 11, the Moth (Swoop at 18.6 of health; Cross Swoop at 50.8);
+seeds 20 and 21, the Briar Boggart (Overhead Smash both); `all` seed 3, the Moth (Swoop at 30.9, after a
+Block Drop, two Swoops, a Cross Swoop and a Rookery Call); seed 12, the Briar Boggart (Twin Charge).
+The second boss, the Hob Horse-Thief (a Runner): escaped in 47 of the 48 rides, killed in 1 (`all`, seed 8).
+That is no death; it is the same family as point 3 below.
+
+The rides, one line each (his health before a strike and what it took of him in brackets):
+
+Rider `plan43` (43 ranks: damage, health, pickup 5 each, the other seven 4 each; the Revive owned):
+
+| seed | end | the Moth | the Moth's strikes that landed: attack (his health before, taken) | Revive spent |
+|---|---|---|---|---|
+| 0 | CLEAR | killed | Swoop (160, 51.2); Rookery Call (146, 11) | not spent |
+| 1 | CLEAR | killed | Swoop (49.9, 51.2) | fight 1 at tick 14,621 |
+| 2 | CLEAR | killed | Swoop (149.8, 51.2); Rookery Call (110.1, 11); Cross Swoop (102.4, 51.2) | not spent |
+| 3 | DEATH in the waves at tick 27,637 | killed | Swoop (103.6, 51.2); Cross Swoop (54.8, 51.2) | the waves at tick 19,562 |
+| 4 | CLEAR | killed | none | not spent |
+| 5 | CLEAR | killed | none | not spent |
+| 6 | CLEAR | killed | Swoop (135.7, 51.2) | not spent |
+| 7 | CLEAR | killed | none | not spent |
+| 8 | CLEAR | killed | Cross Swoop (150, 50.2) | not spent |
+| 9 | DEATH in the first fight (Death's-Head Moth) at tick 26,066 | not killed | Swoop (143.1, 51.2); Cross Swoop (107.1, 51.2); Cross Swoop (66.8, 51.2); Swoop (8.8, 51.2); Block Drop (81.7, 51.2); Swoop (18.6, 51.2) | fight 1 at tick 21,418 |
+| 10 | CLEAR | killed | Swoop (140.2, 51.2); Swoop (121.5, 51.2); Cross Swoop (82, 51.2); Swoop (55.5, 51.2) | the waves at tick 32,205 |
+| 11 | DEATH in the first fight (Death's-Head Moth) at tick 28,952 | not killed | Cross Swoop (143, 51.2); Rookery Call (110.4, 11); Swoop (121.6, 51.2); Cross Swoop (58.4, 51.2); Rookery Call (108.6, 11); Cross Swoop (101.2, 51.2); Cross Swoop (50.8, 51.2) | fight 1 at tick 21,398 |
+| 12 | CLEAR | killed | Swoop (150, 51.2); Rookery Call (100.4, 11); Cross Swoop (75.1, 51.2); Cross Swoop (43.9, 51.2) | fight 1 at tick 20,278 |
+| 13 | CLEAR | killed | Swoop (150, 48.2); Swoop (115.8, 48.2) | not spent |
+| 14 | CLEAR | killed | none | not spent |
+| 15 | CLEAR | killed | Cross Swoop (150, 51.2) | not spent |
+| 16 | CLEAR | killed | Swoop (149.3, 50.2); Cross Swoop (119, 50.2) | not spent |
+| 17 | CLEAR | killed | Cross Swoop (119, 50.2); Rookery Call (74.2, 10); Cross Swoop (66.7, 50.2) | not spent |
+| 18 | CLEAR | killed | none | not spent |
+| 19 | CLEAR | killed | Cross Swoop (150, 49.2); Swoop (106.1, 49.2); Swoop (59.6, 49.2); Cross Swoop (12.7, 49.2); Rookery Call (78.9, 9) | fight 1 at tick 15,294 |
+| 20 | DEATH in the third fight (Briar Boggart) at tick 44,052 | killed | Swoop (148, 51.2); Swoop (108.5, 51.2) | the waves at tick 22,813 |
+| 21 | DEATH in the third fight (Briar Boggart) at tick 51,925 | killed | Cross Swoop (160, 51.2) | fight 3 at tick 51,195 |
+| 22 | CLEAR | killed | Cross Swoop (150, 51.2) | not spent |
+| 23 | CLEAR | killed | Rookery Call (114.1, 11); Swoop (117.5, 51.2); Cross Swoop (78.4, 51.2); Swoop (35.5, 51.2) | fight 1 at tick 20,080 |
+
+Rider `all` (50 ranks; the Revive owned):
+
+| seed | end | the Moth | the Moth's strikes that landed: attack (his health before, taken) | Revive spent |
+|---|---|---|---|---|
+| 0 | CLEAR | killed | none | not spent |
+| 1 | CLEAR | killed | Block Drop (150, 50.6) | the waves at tick 28,032 |
+| 2 | CLEAR | killed | Swoop (146, 50.6); Cross Swoop (97.2, 50.6) | not spent |
+| 3 | DEATH in the first fight (Death's-Head Moth) at tick 15,135 | not killed | Block Drop (99.4, 50.6); Swoop (50.3, 50.6); Cross Swoop (82.8, 50.6); Rookery Call (39.9, 10.4); Swoop (30.9, 50.6) | fight 1 at tick 13,098 |
+| 4 | CLEAR | killed | Rookery Call (112.1, 10.4); Swoop (103.3, 50.6) | not spent |
+| 5 | CLEAR | killed | Cross Swoop (150, 50.6); Cross Swoop (112.2, 50.6); Cross Swoop (74.5, 50.6) | fight 2 at tick 32,497 |
+| 6 | CLEAR | killed | none | not spent |
+| 7 | CLEAR | killed | Rookery Call (150, 10.4); Rookery Call (150, 10.4); Swoop (150, 50.6) | not spent |
+| 8 | CLEAR | killed | Cross Swoop (150, 49.6); Swoop (107.1, 49.6); Cross Swoop (63.6, 49.6) | not spent |
+| 9 | CLEAR | killed | Swoop (160, 50.6); Cross Swoop (113.4, 50.6); Cross Swoop (74.5, 50.6); Swoop (17.5, 50.6); Block Drop (82, 50.6); Cross Swoop (54, 50.6) | fight 1 at tick 20,110 |
+| 10 | CLEAR | killed | Swoop (150, 50.6); Cross Swoop (102.8, 50.6); Rookery Call (71.8, 10.4) | not spent |
+| 11 | CLEAR | killed | Cross Swoop (180, 50.6); Swoop (137.3, 50.6); Rookery Call (109, 10.4) | not spent |
+| 12 | DEATH in the third fight (Briar Boggart) at tick 48,817 | killed | Cross Swoop (150, 50.6); Swoop (110.1, 50.6); Rookery Call (69.9, 10.4); Swoop (70, 50.6); Swoop (23.3, 50.6); Cross Swoop (96.4, 50.6) | fight 1 at tick 17,462 |
+| 13 | CLEAR | killed | Rookery Call (150, 7.4); Cross Swoop (150, 47.6) | not spent |
+| 14 | CLEAR | killed | Cross Swoop (137.2, 50.6); Swoop (92.1, 50.6) | not spent |
+| 15 | CLEAR | killed | none | not spent |
+| 16 | CLEAR | killed | Cross Swoop (150, 49.6); Swoop (107.6, 49.6) | not spent |
+| 17 | CLEAR | killed | Rookery Call (150, 9.4) | not spent |
+| 18 | CLEAR | killed | Swoop (133.5, 50.6) | not spent |
+| 19 | CLEAR | killed | Rookery Call (150, 8.4); Cross Swoop (150, 48.6) | not spent |
+| 20 | CLEAR | killed | Rookery Call (167.2, 10.4); Cross Swoop (162.4, 50.6) | not spent |
+| 21 | CLEAR | killed | Rookery Call (160, 10.4); Swoop (160, 50.6); Rookery Call (126.3, 10.4) | fight 3 at tick 47,925 |
+| 22 | CLEAR | killed | Cross Swoop (150, 50.6); Cross Swoop (113.6, 50.6) | not spent |
+| 23 | CLEAR | killed | none | not spent |
+
+NOTE on my mail of 8:00 AM MT: its line (b) (seeds 0 to 3, `all`: three clear, seed 2 dies in the third
+fight) was MEASURED on a scratch tree with an older main under it, and said so. On the handed sha itself the
+four read: seeds 0, 1, 2 CLEAR, seed 3 DEATH in the Moth's fight at tick 15,135 (five strikes, none a ride
+back into a lane). The table above is the one that stands.
+
+### 2. Why he stood in the third fight, seed 2 (MEASURED on that scratch ride, and on the handed sha)
+
+THE CAUSE: with nothing loose to gather, his goal in a fight is a point a quarter turn on round the boss, one
+look ahead outside its body (bots/policy.ts, `goalOf`, "Round the boss"). That point is not tested against the
+locked ring's wall. When the boss stands off the ring's middle the point lies past the wall; every heading
+toward it is charged by `placeCost`, and standing wins. He stands where he is, here 0.96 to 1.27 L from the
+Briar Boggart, inside every strike of its, until one lands.
+- The scratch ride of my 8:00 AM mail (older main), third fight: 376 ticks on one place (ticks 45,983 to
+  46,359), his goal "a place" 6.07 to 6.35 L from the middle of a 6 L ring on each of them; five stands of 60
+  ticks or more, 788 ticks in them of the fight's 1,881; of the five strikes that landed in that fight four
+  fell in such a stand or within 60 ticks of its end (Twin Charge 46,057, Overhead Smash 46,419, Twin Charge
+  46,806, Overhead Smash 47,171, the last one his death); the Quake Stomp at 46,595 did not.
+- On the handed sha, seed 2 (he clears): his goal lies past the wall's line on 3,077 of 7,014 ticks of the
+  Moth's fight, 1,526 of 2,164 of the Runner's, 2,104 of 4,247 of the Boggart's; he steers nowhere on 3,033,
+  468 and 1,458 of those ticks; the longest stay on one place 339, 69 and 288 ticks. LA6.7 seed 0: past the
+  wall on 527 of 4,000, 1,219 of 2,182 and 1,510 of 2,527 ticks.
+So it is no fault of one seed: in a ring of 6 L his circle round a boss (its radius, his, and a look ahead)
+leaves the ring as soon as the boss is some 2 L off the middle.
+
+### 3. The goal he never takes (O1073): the helper's report read, and its seven fights ridden again
+
+READ: work/reports/weapons_helper.md at 85ff64c1 (the seven Runners' fights of a seventh level where the
+evolved Snares dealt nothing because the knight was held by a chest or a pickup he never took).
+MEASURED, with the helper's own start (its scratch test, mailed to me at 8:12 AM MT: the rider `all`, the
+evolved Snares at rank_cap from tick 0), on the handed sha, LA4.7, LA5.7, LA6.7, LA7.7, seeds 0 to 3 (16
+rides, `TRACE_LEVEL=... TRACE_SEEDS=0,1,2,3 npx vitest run tests/bots/zz_trace.test.ts`, the file never
+committed):
+- The helper's seven (LA4.7 s0, s1, s3; LA5.7 s0, s1, s3; LA6.7 s0): the Runner is KILLED in 7 of 7; the
+  Snares deal 671 to 1,155 in each; the longest a chest was his goal is 195 ticks (LA4.7 s0) and it was opened.
+- LA6.7 seed 0 by the walls' landing alone (the same tree with the Moth's mend switched off in the test):
+  the Runner escaped, the Snares dealt 559 of 7,483, the knight came to 0.89 L of it; no chest was his goal.
+  So the ride named in the order no longer holds the fault, and the pull-to-gems mend of db725911 is what
+  moved it: STATED, by the helper's own probe of the sums (gems past the wall pulled against the goal).
+- All 16: the Snares deal nothing in 1 (LA6.7 s2); the Runner is killed in 8, escapes in 8 (all four of
+  LA7.7); a chest was his goal 537 ticks in LA6.7 s3 and he opened it (he rode to 1.09 L, away to 10 L, back).
+NOT CURED, two things:
+- (a) STATED from the code, RED in a unit test of mine (scratch): a chest nearer the wall than a look ahead
+  less the touch is still his goal (`reachable`, not `takeable`): the helper's LA6.7 s0 case, a chest 8.41 L
+  from the middle of a 9 L ring. The ride that showed it has moved; the code has not.
+- (b) MEASURED: the point round the boss past the wall, section 2. In the 16 fights, 19 of the goals he held
+  longest (the three longest of a fight are printed) were a place 8.99 to 10.30 L from the middle of the 9 L
+  ring, held 42 to 195 ticks each.
+MY PICK for the mend, one rev over RIDERS-M, red first: (a) a chest is his goal in a locked ring only where
+his look ahead can come to it (`inReach` at the touch, as a pickup since Dec 3); (b) where the point a quarter
+turn on lies past the wall he rides round the other way, and keeps that way till it fails in turn; where both
+fail, the boss's side toward the ring's middle. In a scratch tree (the handed sha and these two): the unit
+tests 3, RED 2 of 3 on the handed policy (the third is the control), GREEN 3 of 3; LA7.7 seed 2 clears, his
+goal past the wall on 0 ticks, steering nowhere on 873, 144 and 99 ticks (from 3,033, 468, 1,458).
+NOT HANDED IN, and why: (b) moves every fight of every ride (his goal lay past the wall on about half the
+ticks of a fight), and that one ride showed a second thing under it: he was wedged for 737 ticks, steering
+into the pocket between a solid of the field and a barrier the Boggart had laid (ticks 46,636 to 47,373, the
+Boggart dead at 47,302; no hit taken there; three shorter ones before it, 160, 404 and 88 ticks). Before it is handed in it is measured on the 24 seeds above and the helper's 16.
+
+### 4. The Burrower's throw: can the table's rides hold each weapon that lays a status (the lead's one line)
+
+STATED. The table's rider takes cards by the model's score (bots/policy.ts, `scoreCard`): which weapons he
+holds is the hand's luck, and the table keeps no list of them. The weapons whose settings lay a status:
+Iron Snares (root), Glaive, War Horn, Longbow (chill; freeze evolved), Fireball, Hatchets (burn), Blight
+Curse, Flail (rot). MY PICK: a named switch of the rider's mind, `holds`, off by default: with it he takes
+that weapon's card whenever a hand offers it (nothing of src/sim/ moves, the start stays the plan's), and a
+second table of its own beside the levels' table, one ride for each of the 8 weapons on each level the
+enemies' builder names for an enemy state. With one level a land that is 8 x 8 = 64 rides in the wide
+window; at the two minutes a ride of this morning's 48 and four at once, about 35 minutes alone on this
+machine (a reckoning, not a measure); the 320 rides of the table by level stay as they are. UNKNOWN to me: which levels hold each state; that list is the
+enemies' builder's. Not built; it waits for your word.
+
+### 5. The tools' gate T38, LEVELS 79 of 80: LA3.6, seed 0, the upright phone (the lead's mail of 8:47 AM MT)
+
+WHOSE: the rider's policy, mine; the same fault as LA1.6 on the upright phone (things lying past a locked
+ring's wall pulled his heading), and it is ALREADY MENDED on main: bots/policy.ts of d546529ec (`inReach`,
+`pulls` in `steerOf`), which is in main 5a9039bf and was not yet in the gate's main 20f1bbd5. Its red-first test
+stands: tests/bots/policy.test.ts l.440 ("in a locked ring is not pulled by things lying past the wall ...").
+MEASURED, a scratch probe (out/work/probe-noend.mjs, not committed: the levels' own plan, `--levels LA3.6
+--windows phoneUpright --seeds 1`, a sample of the locked ring every 60 calls), 8:49 to 8:55 AM MT, beside the
+two parts of the locked ring's count (counts, no times):
+- the tree of main 20f1bbd5 (git archive into a scratch folder): "the run reached no end in 288000 calls of
+  step() (wave clock 420 s, phase live)", the gate's own words. The second fight, the Drowned Bell-Captain (a
+  Warlord, planted at its banner 5.4 L from the middle of the 6 L ring): from call 28,380 to the 288,000th its
+  health stands at 4,985.657 of 5,052.3; the knight, at full health, shakes 3.17 to 4.04 L from the ring's
+  middle and 8.57 to 9.42 L from the boss, his steer turning about; no hazard, no hit.
+- the same tree with those three hunks of d546529ec's bots/policy.ts laid on it and nothing else: CLEAR at call
+  43,318, three fights won.
+- the handed RIDERS-M f21f3b07 (main 5a9039bf under it): CLEAR at call 42,648, three fights won.
+So no new test and no new rev: the gate's next whole run on a main that holds d546529ec judges it.
+
+### 6. M5's table (bots/out/LA1.1.md, line 3 names the data set 882170ab... where the run's is 9c91791b...)
+
+MY PICK: AFTER the larger trial, once, by path, by the capture's second child (the lead's ruling of 8:04 AM MT:
+I make no table by path). Why not for it: the trial's main takes RIDERS-M, whose lane mend moves every ride
+with a fight (LA1.1 has one, the Giant Boar Raider), and J's giants' rev may move the data set again; a table
+made on main 5a9039bf's data today is stale twice before it is read. Until then M5 is red by its line 3 alone,
+not by a ride (60 of 60 reach an end and replay exactly: the lead's words, the tools' gate).
+
+### 7. The manager's BUILD-53: which stored rides move when J's giants take their regulars' speed class
+
+STATED (read from src/data/levels.json and replays/README.md; nothing ridden). The four giants stand in four
+levels: the Giant Snow Stalker in LA5.2, the Giant Hellhound in LA6.1, the Giant Blackthorn Knight in LA7.4,
+the Giant Brazen Eye-Wheel in LA8.1 (each the level's first fight; no other level's list names them).
+- replays/ (3 files, all LA1.1): none moves by its play. They are already refused by their data set (the
+  lead's point 9 of 7:17 AM MT) and are recorded anew by path whatever J does.
+- bots/out/LA1.1.* (M5's table, 60 rides of LA1.1): none moves by its play.
+- bots/out/levels.* (the levels' ride, 80 levels by 4 windows, seed 0): the 16 rides of LA5.2, LA6.1, LA7.4
+  and LA8.1 move, from the giant's fight on (and each one's line and counts).
+- IF J's table is read into the data set (UNKNOWN to me where it lies), the data's hash moves and EVERY stored
+  ride names an old set: all are made anew by path. The tables are made anew after the trial in any case
+  (section 6), so one making covers both.
+
+### 8. The Moth, what went to Brandon in Status 35 ("4 of 4 kills and 3 clears"): A CORRECTION
+
+That line was my 8:00 AM measure on a scratch tree with an older main under it (said so then). On the handed
+sha f21f3b07 itself, the rider `all`, seeds 0 to 3: the Moth KILLED IN 3 OF 4, 3 CLEARS; seed 3 dies in the
+Moth's own fight at tick 15,135 (five strikes: a Block Drop, two Swoops, a Cross Swoop, a Rookery Call), and
+seed 2, the death of the older tree, clears. On 24 seeds: the Moth killed in 23, 22 clears (section 1). The
+fourth seed's death in the third fight is named in section 2: the point round the boss past the wall.
+
+### 9. Not done
+
+The mend of section 3 (measured first, then handed in); the locked ring's count (parts 2 and 3 of 4 ride on:
+part 1 whole, parts 2 and 3 at 30 and 55 of 80 at 8:48 AM MT); which Cross Swoops land on a rider who reacted; the pocket between a solid
+and a boss's barrier.
+
+## T39, THE MOTH'S MEND: THE RIDER KEEPS OUT OF A LANE HE WAS SHOWN UNTIL ITS HAZARD IS SPENT (Dec 4, 2026, 7:59 AM MT)
+
+By the lead's ruling of 5:24 AM MT ("RULED, YES, your pick: the rider keeps out of a lane he was shown until
+its hazard is spent (the mark's shape as it stood in its tell, held in the rider's own memory; nothing of
+src/sim/ moves). Red first on the probe's 18. One rev of its own, over the view rev."). The chain: the view rev
+fff955f67e1df6782cb91a355c5791fcbcdac777 -> the code 3853a93715c9e7fe9e8b4e7fed6ee2ee69c7e09c (5 files of bots/
+and tests/bots/, no other) -> the merge def93c0f7dd73a81908400f975eb34aa6b1a7bb3 of main
+878347f4bb55fb5a94ddf38b8c92cb2437a6e703 (the walls landed; ONE conflict, work/INTEGRATION.md, the contract's
+file, changed on both sides by the contract's own revs: both sides' sections kept whole, mine first, main's
+after, no line added) -> the merge 395cc7ace8025033534a505d1e3a4b0a92e6086f of main
+5a9039bf100bd8ffb7dadcd70078bfbf69cc238c (9 files of work/manager/ and kit/addenda/ alone, no conflict) -> this
+report. Nothing of replays/, judged/, bots/out/, src/ or work/PICKS.md is mine in it. The sha still holds the
+screens' 77f62515 (in the view rev by merge), which main does not hold yet.
+
+CORRECTION of the section below: its heading says 6:03 AM MT; the clock read 6:00 AM MT when it was pushed.
+
+### 1. THE FAULT (MEASURED 5:16 to 5:22 AM MT on main ad9e467e; mailed 5:22 AM MT)
+
+LA7.7, the rider `all` (50 of 50 ranks and the Revive), the wide window, seeds 0 to 3: 4 of 4 died in the
+first fight, the Death's-Head Moth (ticks 16,239 / 14,454 / 15,204 / 14,596). 22 hits in that fight: 18 where
+he had REACTED to the mark, kept out of the lane through its tell, and rode back into it while the strike
+flew; 3 not reacted (the model's share); 1 inside. The four files: /tmp/t36/keep/moth-{0,1,2,3}.json (kept on
+my machine, not in the repo; each holds every hit with the mark's shape in its tell and at the hit, the
+rider's place and his distances; the probe is out/work/probe-moth.mjs, never committed).
+WHY: a Swoop's hazard holds in `shape` only the band that hurts this tick (1.8 L deep, 10 L/s down the lane:
+the bosses' agent's mail of 6:17 AM MT, src/sim/boss/skylord.ts l.1258 to l.1264); the old `see()` steered by
+`shape` alone, so the lane ahead of the band read as free ground the tick the strike went live.
+
+### 2. THE MEND (bots/policy.ts alone)
+
+- `Mind.shown`: by a hazard's id, the shape it held when he last saw it in its tell (`wholeOf`).
+- `laneOf(h, mind)`: in the tell it remembers and gives nothing; while the strike is live it gives the told
+  shape where the strike lies elsewhere than told (`sameShape`); a strike that lies where it was told has no
+  lane apart from itself.
+- `see()`: a mark he reacted to is steered round by its shape AND its lane until the hazard is gone from the
+  state; `shown` forgets a hazard with `marks`. He draws once a hazard as before.
+- Nothing of src/sim/ is read but the hazard's own `shape` and `phase`. The contract's `mark.shape` (the
+  printed lane) is NOT read: the memory is the rider's own, as ruled.
+- STATED, a width the mend does not take: behind the band's back the lane hurts nobody (the bosses' agent,
+  6:17 AM MT); the rider keeps out of the whole told lane till the hazard is spent, which errs toward care.
+
+PICK, 1 new (bots/policy.ts, in `see()`): the ruling does not say when a strike he FIRST comes near while it
+flies is met; its lane counts as the strike does, so he draws for it within his own width of the lane. To
+undo: measure `shape` alone there.
+
+### 3. RED FIRST, THEN GREEN (MEASURED in a scratch copy of the tree, beside four probes of mine)
+
+- `tests/bots/lane.test.ts` (4 unit tests) and `tests/bots/lane-ride.test.ts` (1 test of the pack and LA7.7 on
+  seeds 0 to 3, the rider `all`, by the policy's own `decide` to the end of the first fight: a strike flew its
+  lane, and no hit landed from a mark he had reacted to in its tell). `tests/bots/limits.ts` gains
+  `FIGHT_RIDE_MS` (480,000).
+- RED on the old policy: units, 6:00 AM MT: 4 tests, 1 passed, 3 failed. With the rides, 6:07:48 to 6:09:24 AM
+  MT: 9 tests, 2 passed, 7 failed; the four rides read 5, 4, 5 and 6 hits rode back (20).
+- GREEN on the mend, 6:09:24 to 6:11:08 AM MT: 9 of 9 (the rides 21 to 28 s each). tests/bots without
+  bar-view.test.ts, 6:11 to 6:14 AM MT: 15 files, 213 tests, 212 passed, 1 failed, and that one was
+  limits.test.ts on a probe file of mine that is not in the rev.
+
+### 4. LA7.7 ON THE FOUR SEEDS, WITHOUT AND WITH (MEASURED 6:01 to 6:07 AM MT, the rider `all`, wide)
+
+ON WHICH TREE: a scratch copy, NOT the handed sha: this rev's bots/ with the app's start and the view rule on,
+over the screens' revs and the src/ of an older main (cdde0066 by my notes, STATED; before the walls landed).
+On the handed tree itself the measure is tests/bots/lane-ride.test.ts in the whole run of section 7 (the four
+seeds to the end of the Moth's fight: a strike flew, no hit rode back). The ends below are to be made anew on
+the handed sha with BUILD-48's table.
+
+| Seed | Without: end | Moth's hits (taken) | With: the Moth | Moth's hits, by attack (health before) | Taken | The Revive | With: end |
+|---|---|---|---|---|---|---|---|
+| 0 | death, tick 15,878, the Moth's fight | 6 (303.7) | KILLED, tick 20,269 | Block Drop 1 (160), Cross Swoop 1 (148.5) | 101.2 | third fight, tick 48,811 | clear, tick 50,120 |
+| 1 | death, 14,455, the Moth's fight | 5 (253.1) | KILLED, 16,564 | Rookery Call 1 (125.0), Cross Swoop 1 (128.6) | 61.0 | not spent | clear, 44,692 |
+| 2 | death, 14,643, the Moth's fight | 6 (303.7) | KILLED, 19,327 | Swoop 3 (150, 124.0, 89.4), Cross Swoop 1 (52.7) | 202.5 | after the Moth, in the waves, tick 20,079 | DEATH, tick 47,171, third fight |
+| 3 | death, 15,192, the Moth's fight | 7 (273.9) | KILLED, 16,365 | Swoop 1 (60.0), Cross Swoop 1 (23.4) | 101.2 | the Moth's fight, tick 15,176 | clear, 44,282 |
+
+- Without: 24 hits in the first fight, 20 rode back, 4 not reacted. With: 12 hits in the first fight (10 the
+  Moth's, 2 of other bodies), ALL not reacted, 0 rode back. The Moth's 5,927.9 health is all taken in 4 of 4.
+- A Swoop or a lane of Cross Swoop takes 50.6 of him (raw 53.6); Rookery Call 10.4.
+- The second fight (the Hob Horse-Thief, a Runner) ESCAPED in 4 of 4 (the row O1073, the goal he never takes:
+  not this rev).
+- SEED 2, the death: the third fight (the Briar Boggart, at 5,467 of its 12,449 health): Twin Charge 2,
+  Overhead Smash 2, Quake Stomp 1. Two of the five were marks he HAD reacted to, and between ticks 46,057 and
+  46,419 he did not leave the place (30.84, 11.47). UNKNOWN why he stood; the Twin Charge's own strike was
+  spent by then, so no lane held him. It is the next thing I read, with the goal he never takes.
+
+### 5. THE LEAD'S THREE LINES
+
+(a) WHAT IT MOVES. MEASURED (6:11 to 6:18 AM MT, each of the 9 stored rides of replays/ ridden on the scratch
+tree without and with the memory): 8 of 9 move, all 8 still clear; the ninth (la1-1-none-seed-3) dies at tick
+13,066 before any lane is kept and does not move. First input moved at ticks 18,799 to 19,403 in 7 (the first
+boss's fight) and at 38,283 in 1. Lanes kept in the 8: Warcry Rally 44, Crossing Pair 28, Breaker Charge 24,
+Quake Stomp 18. STATED for the judged rides and the table by level: every level holds a boss's fight, and
+LA1.1 already shows four attacks whose strike leaves its told shape, so every ride that lives to its first
+such strike moves: all 80 levels are to be taken as moved, and made anew by path.
+(b) LA7.7 after the mend: 3 of 4 clear; the Moth kills none. Seed 2 dies in the third fight (above).
+(c) THE REACH. STATED, from `rg "\.shape = " src/sim` (read, not run): a live shape that leaves the told one
+is written in every boss frame: skylord.ts (Swoop and Cross Swoop l.1264, the roll l.1092, the shriek l.1269),
+runner.ts (Wheel and Gore l.1020, the flick l.1031), bombardier.ts (the roll l.567), marksman.ts l.462,
+warlord.ts l.1233, boss/index.ts (the charge l.2751, the lunge l.2763, bulwark, warcry); in every lord (archon,
+baron, cards, monarch, pharaoh, queen, sovereign, warden: the `head` shapes); and in enemies (charger l.131,
+crow l.144, shards l.177, skirmisher l.430, enemies/index.ts l.1355, elites/play.ts). The giants ride the same
+boss frames (boss/role.ts). MEASURED on LA1.1 alone: the four attacks of (a).
+
+### 6. THE MANAGER'S ASKS (BUILD-47, BUILD-48; the lead's mail of 6:12 AM MT)
+
+- BUILD-47, 1 (the four seeds again): section 4.
+- BUILD-47, 2 (LA1.10 on the upright phone, 9.69 to 10.22 L from the boss): YES, the rider's own policy, and
+  ALREADY MENDED (ed42b3dcd, Dec 3, 9:31 PM MT; the section "THE GATE'S TWO RIDES WITH NO END" below). MEASURED
+  then on fc03d98d: he stood about 1 L from a chest he never touched, 9.6 L from the Warchief at its banner;
+  the upright phone's aim ends 7.115 L to a side (the view plus `aim_view_margin_L`), so no weapon took the
+  boss. MEASURED since, the table by level on 43ae4af6: LA1.10, upright phone, clear at tick 63,190, 3 of 3
+  fights killed. The table counts no such fight as lost.
+- BUILD-47, 3 (the event cap). MEASURED from the table by level in hand (43ae4af6, 320 rides, seed 0, 80 a
+  window; /tmp/t36/keep/levels-t37.json), no new ride: 944 events started a window (3,776), and the most bodies
+  alive at ANY step of any ride was 247 of the event cap's 450 (wide, LA8.7), 231 of 300 (ipad, LA7.9), 191 of
+  220 (upright phone, LA8.5), 191 of 220 (sideways phone, LA5.7). So the bodies stood at the event cap when an
+  event fell due 0 times in each window. STATED, its limit: the table keeps a ride's highest count, not the
+  count at each event's own tick; the bound holds for every tick. With no event's body alive the most was 151
+  of the ordinary cap's 150 (phone: the director's own count 150 and one part beside it), 219 of 220 (ipad),
+  202 of 300 (computer).
+- BUILD-48 (LA7.7 on twenty seeds or more, the ranks said, the Revive owned): NOT DONE, next. The rider of
+  section 4 is `all`: 50 of 50 ranks and the Revive, beside the plan's 43 to 49 (BALANCE.md l.515, l.516).
+
+### 7. THE WHOLE RUN (MEASURED, alone)
+
+- THE RUN THAT COUNTS, on def93c0f (the union with main 878347f4), ALONE (my three stand probes stopped by
+  `kill -STOP`, nothing else of mine running; `dist` in the clone is a link to a folder of /dev/shm, as in the
+  run of the view rev, for room on the disk): `npm test; npx tsc --noEmit; npm run build`, 7:22:56 to 7:58:02 AM
+  MT. npm test exit 1: 899 files, 898 passed, 1 failed; 13,411 tests: 13,336 passed, 4 failed, 6 expected
+  fail, 52 skipped, 13 todo; 2,080.37 s. tsc exit 0. build exit 0 (3,538 files, 96.04 MiB).
+- THE ONE RED FILE is the one named in the view rev's hand-in and taken with it (the lead, 6:01 AM MT):
+  tests/sim/rider/walls-clip.test.ts, 4 tests (a solid of class `gate`), the gates' seam inside the screens'
+  77f62515; no file of mine. MEASURED before (the section below): with origin/agent/rider-field-gates c0737387
+  beside it the file reads 19 of 19.
+- On 395cc7ac (the manager's 9 files over it), 7:58:39 to 7:58:53 AM MT, beside the stand probes: tsc exit 0;
+  tests/data/addenda-settings.test.ts, tests/bots/lane.test.ts, limits.test.ts and policy.test.ts: 4 files, 60
+  tests, 60 passed. No whole run on 395cc7ac: it differs from def93c0f by no file a test of code reads.
+- TWO RUNS BEFORE IT, both named. (1) On 3853a937 (the old main 94be93b7), 6:18:53 to 6:47:49 AM MT, alone:
+  THROWN AWAY, the disk filled (ENOSPC at tests/ui/carry.test.ts, 524 K left; the lead's rule 3). I freed
+  node_modules/.vitest-cache (531 MB, a cache of days) and out/work/carry-aside (84 MB, that test's own). (2)
+  The same sha again, 6:48:03 to 7:21:30 AM MT, alone: 888 files, 887 passed, 1 failed (the same 4 tests);
+  13,115 tests: 13,041 passed, 4 failed, 6 expected fail, 52 skipped, 12 todo; 1,974.81 s; tsc 0; build 0.
+  Main moved at 7:16 AM MT while it ran, so the run above was made on the union.
+
+### 8. NOT DONE
+
+BUILD-48's table; the stand of seed 2 in the third fight; the goal he never takes (O1073, LA6.7 seed 0); the
+locked ring's stand count (O1042; part 0 of 4 is whole, three parts ride on); the width behind a Swoop's band;
+the tables by path after the walls' landing; 300 seeds; the rider who skips the Revive; O94.
+
+## T39, THE VIEW REV: A RIDE UNDER NODE HOLDS THE VIEW THE APP TELLS, ON THE NEW READING AND WITH R82'S WHOLE VIEW (Dec 4, 2026, 6:03 AM MT)
+
+By the lead's mails of 3:35 AM and 4:36 AM MT: ONE rev of mine for t39, over RIDERS-W db725911, with the
+screens' sha in it BY MERGE: 77f625158c0ec29f1e459fbbb203622390453766 (R82's fill, `windowView` and
+`viewInputOf`; it holds BAR NUMBER 0d9492a0 and the contract's t39 keys 30e4cfbf). The chain: merge 8879b4f1
+(db725911 + 77f62515, no conflict) -> the code b9d3fb0f (11 files of bots/ and tests/bots/, no other) -> merge
+e691efe1 of main 94be93b7 (no conflict) -> this report. Nothing of replays/, judged/, bots/out/ or
+work/PICKS.md is in it.
+
+### 1. WHAT IT HOLDS
+
+- `bots/bar-view.ts` (new): `barViewOf(bar, data, level, viewOfKind)` joins the app's own `barMemoAtStart`,
+  `barOwedNow` and `viewInputOf` (src/ui/hud-top.ts) to a level and a window: `.start`, the view of the level's
+  first bar, and `.teller()`, asked once a step. NO copy of the rule in bots/ (the lead, 2:08 AM MT).
+- `bots/play.ts`: `PlayOptions.tell`; what it gives goes to the rules after the rider's own inputs of the step.
+- `bots/command.ts`, `bots/levels-ride.ts`: the strip handed in (`HudStrip`, `WindowRule`) gains `viewOf(name,
+  size, data, kind?)`, the app's WHOLE view of a window under a kind of bar (`windowView`: ground, strip and
+  R82's `hudOver`), and `bar`, the app's rule. `startWindow` and `rideWindows` take the app's view where it is
+  handed in. `bots/record.ts`, `bots/run.mjs`, `bots/levels.mjs`, `bots/index.ts` hand them on.
+- `tests/bots/bar-view.test.ts` (17 tests): the doubles of the rule; the start's whole view by kind; the four
+  windows' views are the app's; the first level in the wide window is told no view; THE FIRST LORD'S LEVEL
+  (computed from the data: LA1.10, bars bar, bar, captioned) in the four windows by `levelRide`, and the APP'S
+  OWN CORE (`createCore`) plays each ride's inputs without the views: it tells the same one view at the same
+  tick, adds no input, ends the same with the same last hash.
+- `tests/bots/limits.ts`: `TWO_LORD_RIDES_MS`, a lord's level ridden twice.
+
+### 2. RED FIRST, THEN GREEN (MEASURED in a scratch copy of the tree, beside four probes of mine)
+
+- RED, 4:57 to 5:05 AM MT: the code of the first reading carried over G's new revs: 17 tests, 6 passed, 11
+  failed (every view lacked `hudOver`).
+- GREEN, 5:05 to 5:20 AM MT: `npx vitest run tests/bots/bar-view.test.ts tests/bots/limits.test.ts`: 32
+  passed, 0 failed. LA1.1 135 s; the lord's level 335 / 269 / 254 / 307 s in the four windows.
+
+### 3. THE STORED RIDES IT MOVES (MEASURED 5:07 to 5:15 AM MT, each ridden on this tree without and with the rule)
+
+9 of 9 (replays/ 3, judged/ 6), every one BY ITS START ALONE: `RunStart.view.hudOver` now holds the app's
+parts over the field (weapons, relics, in all four windows), so every checkpoint's hash differs from the first
+on (tick 0). No view input is told in any of the nine (all are LA1.1, whose bars are all of one kind); the
+rider's inputs, the steps and the ends are equal in all nine. Lines kept: /tmp/t36/keep/moves39.log.
+
+### 4. THE WHOLE RUN (MEASURED on e691efe1's tree, 5:25:09 to 5:57:50 AM MT, ALONE)
+
+Alone: the four stand probes were stopped (`kill -STOP`) for its length; beside it I read files and wrote text
+in a scratch folder and ran nothing. `dist` was a link to /dev/shm for the run (95 MB free on /).
+- `npm test`: 886 files, 885 passed, 1 FAILED; 13,104 tests: 13,030 passed, 4 FAILED, 52 skipped, 6 expected
+  fail, 12 todo; 1,932 s. tests/bots: all passed. `npx tsc --noEmit`: exit 0. `npm run build`: exit 0, 3,538
+  files, 96.02 MiB, 0 paths not relative, 0 outside addresses.
+- THE RED IS NOT OF bots/: tests/sim/rider/walls-clip.test.ts, 4 tests (a solid of class `gate` cuts a clipped
+  shape; the test expects none). MEASURED 5:58 to 6:00 AM MT, that file alone: on main 94be93b7: 19 passed; on
+  the screens' 77f62515 alone: 3 failed; on this union: 4 failed; on this union with the rider's gates rev
+  (origin/agent/rider-field-gates c0737387, a scratch tree, on no branch): 19 passed. So it is the gates'
+  seam: 77f62515 carries the contract's gate words (5286aed7), main does not hold the rider's rev for them yet.
+
+### 5. PICKS, NOT DONE
+
+PICKS: none new. NOT DONE: the capture agent's take in tools/lib/judged-ride.mjs (its own rev over this sha,
+settled by mail at 4:48 AM MT); a standing test against STORED page records (my pick: the standing test is
+the live one of 1, the app's core on this tree, since a stored record goes red whenever rules move).
+
+## THE WALLS' TRIAL, REV W: THE GATHERPULL MEND; BOTH COUNTS; THE PLAN'S SAMPLE; NO END; THE FLIP; NAMED LIMITS. THE VIEW WAITS FOR T39 (Dec 4, 2026, 4:32 AM MT)
+
+By the lead's mail of 3:35 AM MT (the manager's BUILD-43, 3 (e)) the view the app tells does NOT ride the
+walls' trial: G amends its functions to the manager's new reading, and my view rule rides t39 in one rev on
+G's new sha. So this rev is everything else, ONE commit over agent/riders eeb62014 (d546529e: 19 files of
+bots/ and tests/bots/ and no other) and this report. It holds no line of the view: no bots/bar-view.ts, no
+`tell`, none of G's files. Nothing of replays/, judged/, bots/out/ or work/PICKS.md is in it.
+
+### 1. THE VIEW: BUILT, MEASURED, AND HELD BACK FOR T39
+
+STATED, for the record of what waits (code on no pushed branch: commit 4446bcbe over G's 7f65326f, in my
+scratch): `bots/bar-view.ts` joins G's three functions (`barMemoAtStart`, `barOwedNow`, `viewInputOf` of
+src/ui/hud-top.ts) to a window, `playRun` takes a teller by `PlayOptions.tell` and sends what it gives after
+the rider's inputs of the step, the three commands hand the app's module in; no copy of the rule in bots/.
+`tests/bots/bar-view.test.ts` rides the first level in the four windows and has THE APP'S OWN CORE play each
+ride: the same view inputs at the same ticks, no input added, the same end and last hash.
+- RED (MEASURED 2:28 to 2:44 AM MT, the teller cut out of playRun): 10 tests, 4 passed, 6 failed (the four
+  windows held no view input; the step-order test; one fault of the test itself, mended).
+- GREEN on 43ae4af6's rules with G's 7f65326f (MEASURED 2:44 to 3:11 AM MT, beside the table's ride and four
+  probes): 9 of 10; ipad ran into its own limit of 480,000 ms at 598.1 s on that loaded machine. GREEN on the
+  union with trial/t38 aeaaa6a4 (MEASURED 3:12 to 3:20 AM MT, beside the table's ride): tests/bots 14 files,
+  211 passed, 0 failed; the four windows 169.8 / 109.1 / 102.3 / 101.1 s.
+- CAPTURE'S FOUR PAGE RECORDS (agent/capture-page-records 31dfa172, on 43ae4af6; MEASURED 2:45 to 3:02 AM MT
+  by a scratch probe that plays each stored file's own inputs under Node with G's functions called as the
+  teller calls them): the four judged files are told ONE view each, the same numbers at the same tick as the
+  pages, and end as the pages end: wide {24000, 13500, 3338} at tick 23,684, clear at 44,380; ipad {20785,
+  15588, 4191} at 23,691, death at 29,814; phoneUpright {12225, 26503, 6315} at 23,897, death at 28,955;
+  phoneSideways {26503, 12225, 3842} at 24,065, no end at the file's last step.
+All of it is of G's FIRST reading; it is measured anew on G's amended rev.
+
+### 2. WHICH STORED RIDES MOVE BY THIS REV, AND WHAT THE VIEW WILL MOVE (MEASURED on 43ae4af6's seven, 2:45 to 3:13 AM MT)
+
+Of this rev's things ONE moves a ride: the gatherPull mend (the rider's inputs change). Both counts, the
+table's sample, the NO END wording and the named limits move no ride; the flip's mend is STATED to move none
+(`wholeOf` gives a whole shape back as it is; the policy tests of the whole shapes stand as they stood). The
+view (t39) will move them again; its column below is of G's first reading.
+BY THE VIEW ALONE (the file's own inputs, the app's rule on): 6 of 7 move, each at the first checkpoint after
+the tick the view is told; none seed 3 does not (death at tick 13,066, before the first fight is over).
+BY THE MEND ALONE (ridden again by this rev's rider, no view told): 6 of 7 move, each in the first fight, a
+little after its warning (in the wide judged file the warning is checkpoint 43 at gate tick 18,180 and the
+first input that parts is at 18,455) and before the view's tick, so in a file made anew the mend parts it
+first; none seed 3 does not move (every input and every checkpoint equal).
+
+| file | the mend: first input that parts (tick), first checkpoint that parts | the view: told at tick, first checkpoint that parts |
+|---|---|---|
+| judged la1-1-none-seed-20261202-wide | 18,455; 46 of 112 (livePlay, 18,907) | 23,684; 59 of 112 (beforeHand, 23,935) |
+| judged ...-ipad | 18,431; 47 of 114 (livePlay, 18,800) | 23,691; 60 of 114 (beforeChest, 23,733) |
+| judged ...-phone-upright | 18,463; 49 of 123 (livePlay, 18,966) | 23,897; 61 of 123 (beforeChest, 23,938) |
+| judged ...-phone-sideways | 18,403; 49 of 119 (livePlay, 18,820) | 24,065; 63 of 119 (beforeChest, 24,079) |
+| replays la1-1-all-seed-0 | 18,693; 65 of 129 (livePlay, 19,062) | 19,609; 71 of 129 (beforeChest, 19,691) |
+| replays la1-1-none-seed-0 | 18,578; 52 of 116 (livePlay, 18,860) | 20,463; 65 of 116 (livePlay, 20,987) |
+| replays la1-1-none-seed-3 | none; every input and checkpoint equal | none told; every checkpoint equal |
+
+The two judged files of seed 20261203 that trial/t38 brings (phone-upright, wide) are NOT MEASURED apart: they
+are rides of the same rider on the same level through the same first fight, so STATED: they move by both.
+With the mend alone all six that move still clear (ticks 44,768 / 44,266 / 42,463 / 44,572 / 38,083 / 40,345
+against the stored 44,380 / 44,465 / 43,670 / 44,072 / 38,110 / 40,362).
+
+### 3. LA1.6 ON THE UPRIGHT PHONE: THE FINDING AND THE GATHERPULL MEND (ruled by the lead, 1:48 AM MT)
+
+FINDING (MEASURED on 43ae4af6, seed 0): the ride reached no end in 288,000 calls of step(). In the second
+fight (the Warchief, who hangs back at his banner) gems lay 0.03 L and more OUTSIDE the locked ring's wall.
+They pulled the heading whose place would draw them in; a step on, that place lay past the wall and was
+charged; the rider rode a thought at them and a thought back for the whole fight, 8.84 L from the boss and out
+of his weapons' aim. It is the rider's fault, not the level's.
+MEND (bots/policy.ts alone): a thing lying outside a locked ring, or nearer its wall than a look ahead less the
+reach it is taken at, pulls no heading till the ring falls (`inReach`, the reading `goalOf` already had since
+LA4.9). Red first in tests/bots/policy.test.ts (run red in the scratch before the mend; its count of that
+hour is not in my notes). MEASURED after: LA1.6, upright phone, seed 0: clear, 41,611
+steps, 3 fights won.
+
+### 4. BUILD-41B 2 (b): BOTH COUNTS, THE DIRECTORS JUDGED
+
+The record `out/work/bots/levels.json` carries `caps[].laid` beside `caps[].highest`, with `laidLevel` and
+`laidWindow` (the names the gate reads, tools' mail of 1:31 AM MT); the table prints both counts and judges
+the directors' (laid); the verdict OVER BY THE LETTER is dropped. M5's table (bots/table.ts) prints both
+counts too (`maxLaid`, the mapper's O891).
+
+### 5. BUILD-41B 8 (b), O608: THE PLAN'S OWN SAMPLE
+
+The table says which of its rides are the sample the plan names (`planSampleOf`, read from
+game-plan/ENEMIES-behaviours.md) and prints the share of files that march over those rides alone, read and not
+steered.
+
+### 6. NO END SAID AS ITSELF
+
+A ride that reaches no end in the guard of bots/play.ts is printed NO END (`noEnd`), not THROW or "not built",
+in the row, the head line and the record.
+
+### 7. THE CONTRACT'S FLIP (Hazard.shape to HazardShape; contract's mail of 1:55 AM MT)
+
+bots/policy.ts reads a hazard's shape by `wholeOf` of the contract alone (a shape with a hole is measured
+whole: the rider only keeps clear). THE PROBE (MEASURED in the scratch, the contract's flipped files laid over
+the tree, `npx tsc --noEmit`, then the files put back and the diff clean): 0 lines of bots/.
+
+### 8. THE THREE RULES: NAMED LIMITS (the lead's mail of 1:22 AM MT, rule 1)
+
+`tests/bots/limits.ts`: LOOP_MS 240,000 (a test that rides the real loop), PACK_MS 60,000 (one that reads a
+pack or a carried file), TWO_RIDES_MS 480,000 (a ride and the app's own play of it). Every test of tests/bots/
+closes with one of the three; `tests/bots/limits.test.ts` reads the test files and fails where a test closes
+without one. RED on the old files: 12 of 14 failed; GREEN: 14 of 14.
+
+### 9. BUILD-41C 10 (d) (mailed 2:17 AM MT), AND A CORRECTION
+
+CORRECTION of my earlier word "it is the aim, not the reach": of the weapons held, only the longbow and the
+blight curse are aimed at the nearest within a reach (7.0 L); MEASURED no fire of either took a target past
+that reach.
+- LA1.10, fc03d98d, seed 0. Held: greatsword r5, longbow r3, censer r3, knight's lance r5 (r4 wide, r3 ipad),
+  all base. Upright phone: one longbow hit of 29.6, aimed at 5.40 L, landed at 7.51 L 29 steps after the lock;
+  the boss then stood 9.69 to 10.22 L off; 67 fires, all at nearer foes (the farthest 5.74 L). The other three
+  windows WON the fight (steps 22,937 / 25,251 / 22,737; nearest 0.96 L); first hits by the longbow at 5.18 /
+  4.14 / 4.83 L. Longbow: 383 fires in the four fights, 0 past reach (farthest nearest 6.99 L).
+- LA1.6, 43ae4af6, fight 2 (the Warchief). First hit, the blight curse: wide 34.2 at 5.20 L, ipad 57.6 at
+  5.37 L, sideways 57.6 at 4.71 L, each 12 steps after the lock; upright 32.68 at 5.55 L, 12 hits, the boss
+  then 9.71 L off. Longbow 164 fires, 0 past reach (6.93 L); blight curse 106 fires, 0 (6.96 L).
+
+### 10. THE TABLE BY LEVEL ON 43ae4af6, AND THE LOCKED RING'S COUNT
+
+MEASURED, 1:23 to 4:01 AM MT, full clone, a tree exactly 43ae4af6 (data 882170ab990b368d), `node bots/levels.mjs
+--jobs 3 --out bots/out/levels.md`, 9,506.6 s, beside other work of mine (rides, no time limit in them): exit 1,
+FAIL: 79 of 80 levels reached their own end in every ride; 319 of 320 rides clear; ONE ride reached NO END:
+LA1.6, the upright phone, seed 0 (288,000 calls of step(); 43ae4af6's code prints it THROWS and `not built`,
+whose: the riders; it is section 3's finding, and this rev's mend). By path: agent/riders-t37-levels =
+1cd4ecc738c4bb54c25b0219b4c6671dd1f08697, one commit, parent exactly 43ae4af6, bots/out/levels.md alone.
+- Caps, every body alive / the director's own / the cap: phone ordinary 151 (LA8.7, upright; 1 part) / 150
+  (LA4.2, sideways) / 150; phone event 191 / 191 / 220 (LA5.7, sideways); ipad ordinary 219 / 219 / 220
+  (LA5.7); ipad event 231 / 231 / 300 (LA7.9); computer ordinary 202 / 202 / 300 (LA8.7); computer event
+  247 / 247 / 450 (LA8.7). Judged by the director's count: none over.
+- M10: 1,067 cues fired, 208 not reached, 0 outside the list. Fights: 896 warned, 896 met, 852 won.
+- Beside t35's table (STATED from my notes of it: 80 of 80, 320 clear; phone 151 / 150, ipad 188, computer 195; 1,018 fired, 257 not
+  reached, 0 outside): one ride less clears, 49 cues more are reached, the ipad's and the computer's highest
+  ordinary counts rose to 219 and 202.
+THE LOCKED RING'S COUNT (the lead's ask of 1:48 AM MT): NOT DONE. Two of four parts of the probe are 40 and
+about 25 of 80 rides in, stopped for this rev's whole run; they go on after the hand-in.
+
+### MEASURED FOR THIS REV
+
+THE WHOLE RUN, ALONE (the two stopped probes of the locked ring's count held memory and no core; nothing else
+on the machine; a first start of 4:02:04 was killed at 4:03:00 for want of disk, 19 MB free, room made, and is
+thrown away): the scratch union, never pushed, of this rev's code d546529e with origin/trial/t38 aeaaa6a4
+(977566931c; it differs from the trial's head by this rev's 19 files alone), full clone, 4:03:09 to 4:27:57 AM
+MT: `npm test` exit 0: 866 files passed of 866; 12,892 tests passed, 0 failed, 6 expected fail, 52 skipped,
+9 todo (12,959); 1,478.0 s.
+ON THE MERGE WITH THE LANDED MAIN (cdde0066 = t38's landing 20f1bbd5 and the manager's BUILD-43 to 45; tree
+83726e4e; it differs from the union's tree by the capture's stored and judged rides made anew, config/
+showcase.json, and files of kit/ and work/), 4:28 to 4:30 AM MT, tsc and the quick list side by side, then the
+build beside the list's end: `npx tsc --noEmit` exit 0, no line; `npx vitest run tests/bots tests/capture`:
+28 files, 466 passed, 0 failed, 0 skipped; `npm run build` exit 0 (paths not relative 0; outside addresses
+that could be loaded 0). The other test files that name replays/ or
+judged/ (33 by `rg -l`, outside tests/bots and tests/capture), 4:30 to 4:32 AM MT: 33 files, 933 passed, 0 failed.
+NOT MEASURED: a whole `npm test` on the merge with the landed main itself (24 minutes; the list closes at
+4:40 AM MT). The lead rules whether the union's run stands for it.
+IN THE SCRATCHES (beside the table's ride): this rev's files on 43ae4af6, 3:39 to 3:41 AM MT: tests/bots 13
+files, 200 passed, 0 failed; tsc 0 lines of bots/, tests/bots/ or src/.
+
+PICKS in this rev: 2 new, both in bots/. `bots/policy.ts` l.597 (a thing outside a locked ring pulls no
+heading; game-plan/ENEMIES-bosses.md l.78; to undo: the filter of `gatherPull`). `bots/levels-ride.ts` l.525
+("portrait" of the plan's sample names no window: a window taller than wide is one; to undo: `isPortrait`).
+
+NOT DONE: the view rule on G's amended rev 0d9492a0 (and its R82 fill 77f62515: `windowView`), t39; the locked
+ring's count; the tables by level and of LA1.1 made anew by path after this rev lands; the walls' tables of
+levels 3, 5, 6, 8, 9; 300 seeds; the rider who skips the Revive; O94.
+
 ## T37: THE STORED RIDES AND LA1.1's TABLE BY PATH, MADE IN THE WAIT; THE SCRATCH UNION'S WHOLE RUN (Dec 4, 2026, 12:26 AM MT)
 
 trial/t37 = 8bfbdb14d115e61cd6af693e800b2eae98264f90 (main bced987f, t37's 26 revs, mine 9fdbdcc6 among them,

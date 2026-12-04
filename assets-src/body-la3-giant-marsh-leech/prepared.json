@@ -1,0 +1,1193 @@
+{
+ "state": "BUILT: 18 takes made, 42 keys cut of 42 by src/world/bodies/big/dev/build.py; part.json stands",
+ "id": "enemy_la3_giant_marsh_leech",
+ "name": "Giant Marsh Leech",
+ "land": 3,
+ "landName": "Blighted Mire",
+ "giantOf": "Pack Flanker",
+ "card": {
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "from": 194,
+  "to": 202,
+  "head": {
+   "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+   "line": 194,
+   "quote": "### Giant Marsh Leech"
+  }
+ },
+ "parent": {
+  "key": "EN14-2",
+  "name": "Marsh Leech",
+  "where": "top middle",
+  "sheet": "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png",
+  "blob": "667dcbb3fc04e8b348c361cdd72704a166f57b03",
+  "seed": [
+   822,
+   278
+  ],
+  "box": [
+   576,
+   157,
+   1066,
+   420
+  ],
+  "paintPx": 57744,
+  "margin": 24,
+  "cut": {
+   "file": "passed-in/EN14-2-marsh-leech-cut.png",
+   "w": 490,
+   "h": 263,
+   "bytes": 161042,
+   "sha256": "e09d2539bd911de83c2990dbf8ee5ae541a77576fa95ce07769e38115a082297"
+  },
+  "crop": {
+   "file": "passed-in/EN14-2-marsh-leech-crop.png",
+   "w": 538,
+   "h": 311,
+   "bytes": 136841,
+   "sha256": "fa32a05578e731fefa728bbad72e3952fda0ec184b7489abd9ac2bb040b32c13"
+  }
+ },
+ "drawn": false,
+ "look": {
+  "file": "passed-in/look-giant-marsh-leech-crop.png",
+  "of": "original/t2_look.png",
+  "ofSha256": "da3ec72aea171c2aeb2d1e5d81769d6a476c093bebdd42095131a73677c08fee",
+  "box": [
+   75,
+   128,
+   1476,
+   893
+  ],
+  "w": 1449,
+  "h": 813,
+  "bytes": 991552,
+  "sha256": "761eb06ae75fe80d80164f2787a6dabffa61cf49922945c164e02a18028986c3",
+  "margin": 24,
+  "paintOnEdge": {
+   "left": 0,
+   "right": 0,
+   "top": 0,
+   "bottom": 0
+  }
+ },
+ "gait": {
+  "card": "Run",
+  "rest": "Walk",
+  "from": {
+   "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+   "line": 196,
+   "quote": "Run by drawing tail to mouth then sliding forward"
+  },
+  "rule": "the card's gait where a card names one; in a rest a giant stands or walks at Walk and never faster than its card's gait (the lead, Dec 4, 2026, 6:12 AM MT)"
+ },
+ "opening": {
+  "keys": [
+   "opening-1",
+   "opening-2"
+  ],
+  "from": {
+   "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+   "line": 198,
+   "quote": "Opening, mouth sideways and coil flattened, tooth ring slowly expands"
+  },
+  "idea": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 619,
+   "quote": "sits back on its haunches, wings drooped, tongue out, chain collar slack"
+  },
+  "owed": {
+   "file": "game-plan/ENEMIES-bosses.md",
+   "line": 616,
+   "quote": "to be drawn"
+  }
+ },
+ "apart": {
+  "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+  "line": 197,
+  "quote": "Painted apart: toothed ring and mouth inside, near and far coils, stripe segments, tail"
+ },
+ "size": {
+  "file": "game-plan/BALANCE-feel.md",
+  "line": 240,
+  "quote": "| Giant | 2.5x |"
+ },
+ "counts": [
+  {
+   "clip": "cutin-tell",
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2",
+    "cutin-tell-3",
+    "cutin-tell-4"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 199,
+    "quote": "Tell 4"
+   }
+  },
+  {
+   "clip": "cutin-recovery",
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 199,
+    "quote": "Recovery 3"
+   }
+  },
+  {
+   "clip": "pounce-tell",
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2",
+    "pounce-tell-3",
+    "pounce-tell-4"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 201,
+    "quote": "Tell 4"
+   }
+  },
+  {
+   "clip": "pounce-strike",
+   "keys": [
+    "pounce-strike-1",
+    "pounce-strike-2",
+    "pounce-strike-3"
+   ],
+   "from": {
+    "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+    "line": 201,
+    "quote": "Three impacts"
+   }
+  }
+ ],
+ "takes": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "figures": 1,
+   "keys": [],
+   "aspect_ratio": "1:1",
+   "passedIn": [
+    "passed-in/EN14-2-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "what": "the Giant Marsh Leech's own painting, alone: the reference pose of every sheet after it",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "figures": 4,
+   "keys": [
+    "move-1",
+    "move-2",
+    "move-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the run, the card's gait",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 196,
+     "quote": "Run by drawing tail to mouth then sliding forward"
+    }
+   ],
+   "gait": "Run",
+   "pick": "three painted keys of the run and the look as its fourth (the look is the leech half risen, between the slide and the drawing up): four keys of the gait, as the Keep's giant has, on a sheet of four figures.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "figures": 4,
+   "keys": [
+    "pace-1",
+    "pace-2",
+    "pace-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the creep it rests at",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 196,
+     "quote": "Run by drawing tail to mouth then sliding forward"
+    }
+   ],
+   "gait": "Walk",
+   "pick": "a creep of three keys beside the run, since the card's gait is Run and a giant in a rest stands or walks at Walk (the lead, Dec 4, 2026, 6:12 AM MT); the card names no walk, so these keys stand on the rule and not on a line of the card: one low hump that travels from tail to head.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "figures": 4,
+   "keys": [
+    "entry-1",
+    "entry-2",
+    "entry-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the entry",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 198,
+     "quote": "entry, narrow wake, tooth rim up, stripe bends into first coil"
+    }
+   ],
+   "pick": "three keys, one for each of the card's three phrases.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "figures": 4,
+   "keys": [
+    "rest-1",
+    "rest-2",
+    "rest-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the rest between attacks",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 198,
+     "quote": "Rest, mouth half open and tail rolls"
+    },
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 197,
+     "quote": "Stripe creeps as body ripples at rest"
+    }
+   ],
+   "pick": "three keys (still; the tail rolls one way; the other way), as the Keep's giant rests on three; the creeping of the stripe is small motion by code.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "figures": 3,
+   "keys": [
+    "opening-1",
+    "opening-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the opening pose, winded",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 198,
+     "quote": "Opening, mouth sideways and coil flattened, tooth ring slowly expands"
+    }
+   ],
+   "pick": "two keys, the tooth ring closed and expanded, so that the hold is alive by paint as well as by code (the card, l.5); the Keep's giant has one key and breathes by code.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "figures": 4,
+   "keys": [
+    "flinch-1",
+    "flinch-2",
+    "flinch-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the flinch",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 198,
+     "quote": "Flinch, mouth pinches and head tucks, stripe kinks then rights"
+    }
+   ],
+   "pick": "three keys, as the Keep's giant flinches on three.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutintella",
+   "piece": "cutin-tell-a",
+   "figures": 3,
+   "keys": [
+    "cutin-tell-1",
+    "cutin-tell-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Cut-in, its first two keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 199,
+     "quote": "Tell 4: mouth dips, tail folds; stripe bunches into S shape; lip opens round, head leans to line; jaw rim holds aligned"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutintellb",
+   "piece": "cutin-tell-b",
+   "figures": 3,
+   "keys": [
+    "cutin-tell-3",
+    "cutin-tell-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of the inherited Giant Cut-in, its last two keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 199,
+     "quote": "Tell 4: mouth dips, tail folds; stripe bunches into S shape; lip opens round, head leans to line; jaw rim holds aligned"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "figures": 4,
+   "keys": [
+    "cutin-strike-1",
+    "cutin-strike-2",
+    "cutin-strike-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the strike of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 199,
+     "quote": "Impact: tooth ring darts onto lane; travel: stripe becomes straight, mouth stays level"
+    },
+    {
+     "file": "game-plan/ENEMIES-behaviours.md",
+     "line": 155,
+     "quote": "S1 drives at launch, S2 extends in travel, S3 lands at the endpoint or earlier blocked stop"
+    },
+    {
+     "file": "game-plan/ENEMIES-behaviours.md",
+     "line": 157,
+     "quote": "3 / 3 / 3, repainted at 2.5x"
+    }
+   ],
+   "pick": "three keys of the strike: the card's impact and its travel as the first two, then the landing of the inherited move's own card.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "figures": 4,
+   "keys": [
+    "cutin-recovery-1",
+    "cutin-recovery-2",
+    "cutin-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of the inherited Giant Cut-in",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 199,
+     "quote": "Recovery 3: coil flops over; lip tucks; jaws point toward next intercept"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncetella",
+   "piece": "pounce-tell-a",
+   "figures": 3,
+   "keys": [
+    "pounce-tell-1",
+    "pounce-tell-2"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of Pounce Chain, its first two keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 201,
+     "quote": "Tell 4: head rises higher than coil; tail hooks under; stripe spirals tight; teeth close to pinhole while mouth aims"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncetellb",
+   "piece": "pounce-tell-b",
+   "figures": 3,
+   "keys": [
+    "pounce-tell-3",
+    "pounce-tell-4"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the wind-up of Pounce Chain, its last two keys",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 201,
+     "quote": "Tell 4: head rises higher than coil; tail hooks under; stripe spirals tight; teeth close to pinhole while mouth aims"
+    }
+   ],
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "figures": 4,
+   "keys": [
+    "pounce-strike-1",
+    "pounce-strike-2",
+    "pounce-strike-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the three impacts of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 201,
+     "quote": "Three impacts: jaw rim opens wide on first; sideways head whips open on second; low jaw rim shoots under stripe on third"
+    }
+   ],
+   "pick": "three keys, the three impacts the card names.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncetravel",
+   "piece": "pounce-travel",
+   "figures": 3,
+   "keys": [
+    "pounce-travel-1",
+    "pounce-crouch-1"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the travel of a lunge of Pounce Chain and the crouch between two",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 201,
+     "quote": "One travel key per lunge: extended wet stripe, jaws facing down-lane"
+    },
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 201,
+     "quote": "the coast, coil and aim keys during each 0.15 s settling crouch"
+    }
+   ],
+   "pick": "one key of the travel for all three lunges (the card gives each lunge one travel key in the same words) and one key of the crouch between two lunges: the card's coast, coil and aim in one painted key, the coast being the travel key held and the aim small motion by code.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "figures": 4,
+   "keys": [
+    "pounce-recovery-1",
+    "pounce-recovery-2",
+    "pounce-recovery-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the recovery of Pounce Chain",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 201,
+     "quote": "keys: ring squashes, body drops across itself, mouth expands with breath"
+    }
+   ],
+   "pick": "three keys, the three the card names after \"keys:\".",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "figures": 4,
+   "keys": [
+    "death-1",
+    "death-2",
+    "death-3"
+   ],
+   "aspect_ratio": "16:9",
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "what": "the death",
+   "card": [
+    {
+     "file": "game-plan/boss-cards/LA3-blighted-mire.md",
+     "line": 198,
+     "quote": "Death, mouth closes, coil loosens, tail curls once, short fading blight spray clears"
+    }
+   ],
+   "pick": "three keys, as the Keep's giant dies on three; the spray is laid by code and by the effects, not painted into a key.",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "background": "transparent"
+  }
+ ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the WHOLE leech is inside the picture and nothing of it is cut off by the picture's edge. Leave a wide empty transparent margin on all four sides, at least a tenth of the picture's width between any part of it and each edge; the round rim of the mouth at the right and the tip of the tail are both whole and well inside the picture. Draw it a little smaller if it would not fit."
+  }
+ ],
+ "built": {
+  "keys": 42,
+  "keyNames": [
+   "cutin-recovery-1",
+   "cutin-recovery-2",
+   "cutin-recovery-3",
+   "cutin-strike-1",
+   "cutin-strike-2",
+   "cutin-strike-3",
+   "cutin-tell-1",
+   "cutin-tell-2",
+   "cutin-tell-3",
+   "cutin-tell-4",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "move-1",
+   "move-2",
+   "move-3",
+   "open-1",
+   "open-2",
+   "pace-1",
+   "pace-2",
+   "pace-3",
+   "pounce-crouch-1",
+   "pounce-recovery-1",
+   "pounce-recovery-2",
+   "pounce-recovery-3",
+   "pounce-strike-1",
+   "pounce-strike-2",
+   "pounce-strike-3",
+   "pounce-tell-1",
+   "pounce-tell-2",
+   "pounce-tell-3",
+   "pounce-tell-4",
+   "pounce-travel-1",
+   "rest-1",
+   "rest-2",
+   "rest-3"
+  ],
+  "sheets": [
+   "original/t1_cutinrecovery.png",
+   "original/t1_cutinstrike.png",
+   "original/t1_cutintella.png",
+   "original/t1_cutintellb.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_pace.png",
+   "original/t1_pouncerecovery.png",
+   "original/t1_pouncestrike.png",
+   "original/t1_pouncetella.png",
+   "original/t1_pouncetellb.png",
+   "original/t1_pouncetravel.png",
+   "original/t1_rest.png"
+  ],
+  "clips": {
+   "move": 3,
+   "pace": 3,
+   "entry": 3,
+   "rest": 3,
+   "open": 2,
+   "flinch": 3,
+   "cutin-tell": 4,
+   "cutin-strike": 3,
+   "cutin-recovery": 3,
+   "pounce-tell": 4,
+   "pounce-strike": 3,
+   "pounce-travel": 1,
+   "pounce-crouch": 1,
+   "pounce-recovery": 3,
+   "death": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-marsh-leech-crop.png",
+   "measure": "width",
+   "px": 492,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "mass"
+ },
+ "made": [
+  {
+   "file": "t1_look",
+   "piece": "look",
+   "take": 1,
+   "at": "Dec 4, 2026, 9:56 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN14-2-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t1_look",
+   "w": 1651,
+   "h": 953,
+   "bytes": 1444604,
+   "sha256": "a2fe6b40347dfb4e08f4b5a5c6060289d19c9565ef9089c57686ee54ae56f384",
+   "kept": false,
+   "why": "SHOWN to the lead as the look (in the sheet of the three looks) and NOT the look the sheets are asked from since take 2 (the lead's word of Dec 4, 2026, 10:30 AM MT: \"the Leech's cut rim: YES, one retake of its look before its sheets\"): the regular's kind, colours and pose with more painted detail; no red. FAULT, MEASURED: 1651x953 where 1:1 was asked, and the outline of the mouth's rim touches the right edge of the canvas (25 px of the column hold paint over alpha 24): the mouth's rim is cut by the canvas. The lead's eye says whether it is taken again before its sheets."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 4, 2026, 10:47 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN14-2-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1536,
+   "h": 1024,
+   "bytes": 1803913,
+   "sha256": "da3ec72aea171c2aeb2d1e5d81769d6a476c093bebdd42095131a73677c08fee",
+   "kept": true,
+   "why": "KEPT as the working look, the one retake the lead ordered (Dec 4, 2026, 10:30 AM MT): the same leech as take 1, the same pose, stripe and mouth, WHOLE inside the canvas: the mouth's rim stands 61 px inside the right edge and the tail's tip 75 px inside the left. A working picture: its sheets wait for the lead's eye on the looks. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 676304,
+   "sha256": "691305e80c94f6f85cd49d5c915d9a47c59617c012538b90757d78364d3dfb8c",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the run, the card's gait; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pace",
+   "piece": "pace",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pace",
+   "w": 2172,
+   "h": 724,
+   "bytes": 592537,
+   "sha256": "bc154e6f63f0dc4cc3583af3b26742a10b9581b47e7945bfafeb05c3ab20dace",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the creep it rests at; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2117,
+   "h": 743,
+   "bytes": 683845,
+   "sha256": "e0523a92957bbf8e38551e522872edc993544b1ebe4fde22c613f8485bdf453e",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the entry; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2117x743 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1467344,
+   "sha256": "74ea23685053c584ffed1a1d7e1de6a625f1f6d3e879e96c4518fa5f64e50833",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the rest between attacks; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 2172,
+   "h": 724,
+   "bytes": 985858,
+   "sha256": "e669f02f385af66b963714a8551af05a5264dca09c86d2f6e2d65d0e354798f2",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the opening pose, winded; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2056,
+   "h": 765,
+   "bytes": 739787,
+   "sha256": "8b2a0052302893040cd4b134913b653a11ea6becd71434a6e1ebcf2a42db382d",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the flinch; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2056x765 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutintella",
+   "piece": "cutin-tell-a",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutintella",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1775720,
+   "sha256": "616ba208e84a322554fdbbd77aada20533143f391c9c63a5ebc6e063cd870111",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of the inherited Giant Cut-in, its first two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutintellb",
+   "piece": "cutin-tell-b",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutintellb",
+   "w": 2079,
+   "h": 756,
+   "bytes": 868478,
+   "sha256": "ea229f064f7e16269a481aed99009f23a5ec4a6cc5baaf57395539b00ee0388c",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of the inherited Giant Cut-in, its last two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2079x756 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinstrike",
+   "piece": "cutin-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutinstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 614290,
+   "sha256": "d1fb9d221b4f8d5b4ebba0c76b775f61596f41bfb0e1c87c05c1397f4074cf63",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the strike of the inherited Giant Cut-in; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cutinrecovery",
+   "piece": "cutin-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cutinrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 735068,
+   "sha256": "c59323d9251e0f224918cd374c98027e476c8016deaf62d1c958aa99d33f9609",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the recovery of the inherited Giant Cut-in; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetella",
+   "piece": "pounce-tell-a",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetella",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1720449,
+   "sha256": "60b2ffa06fca2d01903ce0921f1a31a9f4125af8a2dfd8ae6241c17604c0785d",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of Pounce Chain, its first two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetellb",
+   "piece": "pounce-tell-b",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetellb",
+   "w": 2048,
+   "h": 768,
+   "bytes": 1699154,
+   "sha256": "20afb2f411845968fbc3258b40a27075b1aa2db7ae84f882339f11f08ed691ed",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of Pounce Chain, its last two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). THE EYE: the second figure is the tight spiral of the card, three coils stacked, the head risen over them. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncestrike",
+   "piece": "pounce-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncestrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 742651,
+   "sha256": "37612df8ca0dbc0a9103568971a04f825b6707466327fc68b25b09256e9bf5c2",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the three impacts of Pounce Chain; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncetravel",
+   "piece": "pounce-travel",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncetravel",
+   "w": 2172,
+   "h": 724,
+   "bytes": 758303,
+   "sha256": "266dd3485e9be3f80c735d43c9d9081f66cdd399b7840b37192ea555d071edd7",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the travel of a lunge of Pounce Chain and the crouch between two; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_pouncerecovery",
+   "piece": "pounce-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_pouncerecovery",
+   "w": 2138,
+   "h": 736,
+   "bytes": 799096,
+   "sha256": "50b4bf2fffe83f90bca62ab3c9da2eea830b1486d9ed730800055c4871792438",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the recovery of Pounce Chain; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2138x736 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2172,
+   "h": 724,
+   "bytes": 714206,
+   "sha256": "9c82af49ea55b43eae2261424163b83a3d3eecf87a41815175485149cd303df3",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the death; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  }
+ ],
+ "keys": [
+  "cutin-recovery-1",
+  "cutin-recovery-2",
+  "cutin-recovery-3",
+  "cutin-strike-1",
+  "cutin-strike-2",
+  "cutin-strike-3",
+  "cutin-tell-1",
+  "cutin-tell-2",
+  "cutin-tell-3",
+  "cutin-tell-4",
+  "death-1",
+  "death-2",
+  "death-3",
+  "entry-1",
+  "entry-2",
+  "entry-3",
+  "flinch-1",
+  "flinch-2",
+  "flinch-3",
+  "move-1",
+  "move-2",
+  "move-3",
+  "opening-1",
+  "opening-2",
+  "pace-1",
+  "pace-2",
+  "pace-3",
+  "pounce-crouch-1",
+  "pounce-recovery-1",
+  "pounce-recovery-2",
+  "pounce-recovery-3",
+  "pounce-strike-1",
+  "pounce-strike-2",
+  "pounce-strike-3",
+  "pounce-tell-1",
+  "pounce-tell-2",
+  "pounce-tell-3",
+  "pounce-tell-4",
+  "pounce-travel-1",
+  "rest-1",
+  "rest-2",
+  "rest-3"
+ ],
+ "tripwire": "a piece that has no kept picture after 12 takes stops there (ASSETS.md, The tripwire of takes)",
+ "sentence": "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing."
+}

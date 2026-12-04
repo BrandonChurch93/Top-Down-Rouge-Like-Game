@@ -2,6 +2,7 @@
 // The composer tells the icon's height, gap and side on the word (compose.ts `Beside`, read here as the files
 // carry them); the painter places the two as one group by the words' drawn size. The made-up boxes, sizes and
 // colours of this file are no number of the game.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from '../../src/ui/beside';
 import { compose, type Beside, type Item } from '../../src/ui/compose';

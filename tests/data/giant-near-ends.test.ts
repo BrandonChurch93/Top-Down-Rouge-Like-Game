@@ -32,6 +32,10 @@ const ranges = (() => {
   });
 })();
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the ends of a giant\'s inherited rushes (addendum 010)', () => {
   it('names both ends of each rush on the line of its card, the far end as the plan writes it', () => {
     expect(ranges.length).toBeGreaterThan(1);
@@ -47,7 +51,7 @@ describe('the ends of a giant\'s inherited rushes (addendum 010)', () => {
       expect(proseNumber(r.to), r.to).toBe(far);
       expect(views.prose[r.from].unit).toBe(views.prose[r.to].unit);
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('lays each near end by a named change that keeps the plan\'s value beside it, down to the touch and nearer', () => {
     // where the two bodies touch: the giant's radius and the rider's
@@ -66,5 +70,5 @@ describe('the ends of a giant\'s inherited rushes (addendum 010)', () => {
       expect(o!.reason, r.from).toMatch(/addendum/);
       expect(o!.who_asked.length * o!.date.length, r.from).toBeGreaterThan(0);
     }
-  });
+  }, READS_MADE_DATA_MS);
 });

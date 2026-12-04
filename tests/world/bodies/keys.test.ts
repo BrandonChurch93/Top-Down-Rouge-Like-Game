@@ -4,10 +4,13 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable } from '../../../src/data/plan-tables';
 import { attackAt, frameOf, poseAt } from '../../../src/world/bodies/clip';
 import { regularBody } from '../../../src/world/bodies/regular';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 /** Moments looked at in one tick of the rules: a count of this test's looking, not a number of the game. */
 const STEPS = 4;
@@ -16,6 +19,8 @@ const STEPS = 4;
 const BODIES = [
   { name: 'Boar Raider', part: 'body-la1-boar-raider', look: 'enemy_la1_boar_raider', className: 'Fodder', side: 'heightPx', form: 'regular', of: '' },
   { name: 'Gargoyle Hound', part: 'body-la1-gargoyle-hound', look: 'enemy_la1_gargoyle_hound', className: 'Light', side: 'lengthPx', form: 'regular', of: '' },
+  // a Size: 1.4x regular: the Heavy row of the size table (BALANCE-feel.md l.244), the Heavy column of the clip table
+  { name: 'Ogre-Knight', part: 'body-la1-ogre-knight', look: 'enemy_la1_ogre_knight', className: 'Heavy', side: 'heightPx', form: 'regular', of: '' },
   // the elite of each: the regular's keys at the Elite's length and the elite's own death (assets-src/<part>/make.py, own.json)
   { name: 'elite Boar Raider', part: 'body-la1-boar-raider-elite', look: 'enemy_la1_boar_raider', className: 'Elite', side: 'heightPx', form: 'elite', of: 'body-la1-boar-raider' },
   { name: 'elite Gargoyle Hound', part: 'body-la1-gargoyle-hound-elite', look: 'enemy_la1_gargoyle_hound', className: 'Elite', side: 'lengthPx', form: 'elite', of: 'body-la1-gargoyle-hound' },
@@ -151,8 +156,9 @@ describe(`the ${B.name}'s keys`, () => {
 
   it('has the count of keys the plan gives a regular for each clip, and an elite for a clip of its own', () => {
     const set = part.looks[0]!.sets;
-    // a clip of the part's own sheets is counted by the column Elite, every other by the column Regular
-    const column = (clip: string): string => (ownClips.has(clip) ? 'Elite' : 'Regular');
+    // a clip of the part's own sheets is counted by the column Elite, every other by the column Regular; a
+    // body of the Heavy row by the column Heavy (the Ogre-Knight)
+    const column = (clip: string): string => (B.className === 'Heavy' ? 'Heavy (1.4x moves use planted weight)' : ownClips.has(clip) ? 'Elite' : 'Regular');
     expect(set.move).toHaveLength(leading(clipRow('Move', column('move'))));
     expect(set.idle).toHaveLength(leading(clipRow('Idle or waiting', column('idle'))));
     expect(set.arrival).toHaveLength(leading(clipRow('Arrival', column('arrival'))));
@@ -160,7 +166,7 @@ describe(`the ${B.name}'s keys`, () => {
     expect(set.death).toHaveLength(leading(clipRow('Death', column('death'))));
     // an elite's keys are its own in every clip but the recovery, whose count is the regular's (4 / 4 / 3)
     if (B.of !== '') expect([...ownClips].sort()).toEqual(['arrival', 'death', 'hit', 'idle', 'move', 'strike', 'windup']);
-    const attack = (clip: string): number[] => clipRow('Wind-up / Strike / Recovery', column(clip)).split(',')[0]!.split('/').map((n) => Number(n.trim()));
+    const attack = (clip: string): number[] => clipRow('Wind-up / Strike / Recovery', column(clip)).split(',')[0]!.split('/').map((n) => Number.parseInt(n.trim(), 10));
     expect([set.windup!.length, set.strike!.length, set.recovery!.length]).toEqual([attack('windup')[0], attack('strike')[1], attack('recovery')[2]]);
     for (const names of Object.values(set)) for (const n of names) expect(index.keys[n], n).toBeDefined();
   });

@@ -30,14 +30,19 @@ export interface SoundMemory {
   stages: Record<string, number>;
   /** The fights whose role is a lord's, by fight number. */
   lords: Record<number, true>;
+  /** Each body alive that has said the snap of its links, by its number: the tick it last said it on. */
+  snapped: Record<number, number>;
 }
 
 /** The land's code of a level's id: "LA3" of "LA3.7". */
 export const landOf = (level: RunStart['level']): string => level.split('.')[0]!;
 
 export function newMemory(start: RunStart): SoundMemory {
-  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], alive: {}, earned: false, stages: {}, lords: {} };
+  return { land: landOf(start.level), mount: start.loadout.mount, bodies: {}, cards: {}, carried: [], alive: {}, earned: false, stages: {}, lords: {}, snapped: {} };
 }
+
+/** The word of a body's snap of its links (src/sim/contract/events.ts, ENEMY_BEATS). */
+const SNAP: Extract<SimEvent, { type: 'enemyBeat' }>['beat'] = 'linksSnap';
 
 /** A count's step and its floor: the reader's own, no number of the game. */
 const ONE = 1;
@@ -153,9 +158,17 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       if (was) goes(memory, was.body, was.form, out);
       // PICK (game-plan/SOUND.md l.1073, B490: "no kills are added"): a removal the rider did not earn (the field's clearing,
       // the level's end) is no fall; `credit` says so.
+      // HIS RULING (the lead's mail of Dec 4, 2026, 3:40 AM MT, the map's row O1009; game-plan/sound/cues.tsv, E087:
+      // "Every link from the bearer to its pack breaks, then the bearer falls", one sound): the module says a
+      // falling body's snap and then its fall, two events of one tick (src/sim/enemies/index.ts, `dies` and
+      // `kill`). The fall of a body that said its snap on this tick is the snap's second half: it asks for no
+      // cue the snap asked for. A fall on a later tick than a snap is a happening of its own.
+      const snap = memory.snapped[event.id] === event.tick ? signal('enemyBeat', event.body, SNAP) : null;
+      delete memory.snapped[event.id];
       if (!event.credit) break;
-      out.push(signal('enemyKilled.body', event.body), signal('enemyKilled.form', event.form));
-      if (event.weapon !== null) out.push(signal('enemyKilled.weapon', event.weapon));
+      const fall = [signal('enemyKilled.body', event.body), signal('enemyKilled.form', event.form)];
+      if (event.weapon !== null) fall.push(signal('enemyKilled.weapon', event.weapon));
+      out.push(...(snap === null ? fall : fall.map((half) => ({ ...half, after: snap }))));
       break;
     }
     case 'riderHit':
@@ -278,6 +291,7 @@ export function signalsOf(event: SimEvent, memory: SoundMemory): Signal[] {
       out.push(signal('attackBeat', event.body, event.attack, event.beat));
       break;
     case 'enemyBeat':
+      if (event.beat === SNAP) memory.snapped[event.id] = event.tick;
       out.push(signal('enemyBeat', event.body, event.beat));
       break;
     case 'hazardEnded':

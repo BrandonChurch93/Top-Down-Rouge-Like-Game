@@ -3,6 +3,485 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 32, BUILD-57'S TWO ORDERS FOR THE LORDS: F3'S WAIT HOLDS THE KNIGHT'S MENDING BY TIME (R110) AND A LORD'S GATE ENDS THE BLEED AND THE BURN ON HIM (R111), branch agent/lords-wait (this section is the commit above dea458d37c36327eb2577d306282e5b0c125aa58), Dec 4, 2026, 1:35 PM MT
+
+THE ORDERS (the manager's BUILD-57, read whole on origin/main 204ce03a, points 2 (b) and 5; the lead's mail
+of 12:17 PM MT): "IN F3'S WAIT THE KNIGHT'S HEALTH DOES NOT MEND BY TIME, from the end of F3's strike until
+the tick he stands inside ... Nothing else of his changes. Red first"; "Bleed and Burn end on the lord at each
+gate (ENEMIES-lords.md l.38), red first, as you picked; how the gate and the weapons' status bag meet is yours
+and the weapons' builder's, through the contract."
+
+WHAT IT STANDS ON (PICK, no line of an order: both orders touch frame.ts, which LORD 31 also touches, so the
+rev rides over LORD 31 and not over the bare head of the trial):
+- LORD 31 4f131e844e45f0408fc05278050812421e8db063 (taken by the lead at 12:48 PM MT), itself on the trial's
+  head 0592589fb65cbc9928d859da74709862bbc6639e;
+- 7abf36b5, the merge of A's agent/contract-wait 20c8e6c270de33333dae58db43e4c583c83ff42f (the two words of
+  the contract: `BossFight.regenHeld?: true` with `isRegenHeld(state)`, and `WeaponsModule.endDots?`);
+- 872bef9af8ede3373d37955a08b8f119af97b447, the lords' code and tests (below);
+- dea458d3, the merge of A's hand-in 1b83ee7686dd55544fc379882c0471ba93090a0f, which adds to 20c8e6c2 one
+  file, work/INTEGRATION.md, and nothing under src/ or tests/.
+
+WHAT 872bef9a HOLDS:
+- src/sim/boss/lords/frame.ts: `holdMend(c, on)` writes `c.fight.regenHeld = true` or takes the key away
+  (absent = none, so a ride with no lord, and a lord's fight outside F3's wait, moves no hash: the lead's
+  word of 12:24 PM MT). It is taken away in `cancel()` (every gate and the death) and in `restLord()` (Rise
+  again). In `gate()`, after the body is made no target: `ctx.modules.weapons.endDots?.(state, ctx, body.id)`.
+- src/sim/boss/lords/sovereign.ts: the one switch `F3_WAIT_HOLDS_MEND` (on), and in F3's `tend`:
+  `holdMend(c, F3_WAIT_HOLDS_MEND && past && ring.r > rim)`: from the tick after the strike's end, for as
+  long as the knight is outside the wall drawn in; off on the tick he stands inside, and with the switch off
+  the key is never written.
+- tests/sim/boss/lords/sovereign-cards.test.ts (8 new, in "the knight's health does not mend by time in the
+  wait"), tests/sim/boss/lords/regen-held.test.ts (new, 8: no lord of any land writes the key with the knight
+  at the middle; the key is not in a fight's state before F3), tests/sim/boss/lords/gate-dots.test.ts (new,
+  12: once a gate, for the lord's own body, inside the hit, after he is no target; not at the death, not at a
+  Rise again, not in the entrance; a weapons module without the word is no fault).
+
+RED FIRST, MEASURED before the code: sovereign-cards.test.ts 7 of the 8 new failed (the eighth, a rider inside
+at the strike's end, is a guard and green both ways) and tsc was red (no export F3_WAIT_HOLDS_MEND);
+gate-dots.test.ts 11 failed, 1 passed (the guard: no call in the entrance). With the code: tsc 0, the three
+files 59 passed, 0 failed.
+
+MEASURED:
+- on 872bef9a: tsc --noEmit exit 0; the quick list alone (lords, enemies, contract, engine-math, no-clock):
+  223 files, 3,132 passed, 0 failed, 1 skipped; 152.25 s.
+- THE WHOLE `npm test` on 872bef9a, niced, ALONE (nothing beside it on this machine: I only waited on it),
+  12:54:39 to 1:28:11 PM MT: plan-values --check passed; tsc passed; vitest 997 files: 996 passed, 1 failed;
+  14,802 tests passed, 5 failed, 6 expected fail, 57 skipped, 13 todo; 2,003.99 s. The one red file is
+  tests/bots/bar-view.test.ts, 5 of 17 (the riders'; the lead's word of 12:31 PM MT: "it is not yours; name
+  it in your hand-in and count the rest"; its mend eeb09f67 is not merged here).
+- `npm run build` on 872bef9a, niced, alone: exit 0.
+- on dea458d3 (872bef9a and A's one file of work/): tsc --noEmit exit 0; the quick list again: 223 files,
+  3,132 passed, 0 failed, 1 skipped; 151.65 s. No second whole run (no file under src/ or tests/ moved).
+- THE UNION WITH THE WEAPONS' HALF, on a throwaway local branch (dea458d3 and C's 53cb6523 = 9b1782f0 and its
+  report; never pushed, deleted after): tsc 0; a probe in the real loop (createSim with buildModules, every
+  land's lord at his lock, a Bleed at its most stacks and a Burn laid on him by the weapons' own addBleed and
+  addBurn): 16 passed, 0 failed (per land: a hit crosses the gate, and a status's own tick crosses it; after
+  it no Bleed, no Burn and no `burning` stand on him, none is laid in the break, his health does not fall
+  through the break, phase II begins). THE TEETH: with my one line of gate() taken out the same probe is 16
+  failed. And on that union lords, contract, C's tests/sim/weapons/gate_dots.test.ts, engine-math, no-clock
+  and the probe together: 104 files, 1,266 passed, 0 failed. The probe is kept in no branch.
+
+PICKS (3):
+- endDots is called at a gate alone, not at the death and not at a Rise again (ENEMIES-lords.md l.38 names
+  the gate; BUILD-57 3 (b), state 9: in the entrance, the break, the death and under F3's shield "the tick
+  lost and the status's time running on" stands as built). src/sim/boss/lords/frame.ts, gate().
+- F3_WAIT_HOLDS_MEND follows the wait (BUILD-22 point 3's span), not the shield's flag: the key is written
+  by the same condition that keeps the shield, in sovereign.ts, tend. src/sim/boss/lords/sovereign.ts.
+- the rev rides over LORD 31 (above). The line asked (12:30 PM MT, taken): the Iron Bulwark's charge, the
+  Unbroken Charge's block clock and armed snares go on in the wait.
+
+NOT DONE:
+- the knight's health is held only when the rider's builder (B) reads `isRegenHeld` in rider.regen: no branch
+  of B's holds that read yet (MEASURED by git grep on origin/agent/rider-field and rider-field-hold at
+  1:29 PM MT), so no union with it was run.
+- a test of the union with the weapons' half that stays in the tree: it needs both halves on one main; the
+  probe's source is kept by me and is a rev for the round after both land.
+- stored rides: none moved, STATED (the code is a lord's alone; the nine stored rides start at LA1.1); not
+  played on this rev.
+- "the card falls back to a harmless rim reset" (l.411) is defined nowhere and stays on Brandon's list
+  (BUILD-57 2 (d)); nothing built.
+
+## Rev 31, THE HAND-IN FOR THE ROUND AFTER T39: LORD 30 (O547) AND clearAt (O1043) WITH THE enemyHit SOURCE AND THE ROOTED LORD (O1118), ON THE TRIAL'S HEAD 0592589fb65cbc9928d859da74709862bbc6639e, branch agent/lords (this section is the commit above 7bd8fe39922ef82c60e912d72867937d00afd788), Dec 4, 2026, 12:38 PM MT
+
+THE ORDER (the lead, 11:58 AM MT): "The base of the next round is the trial's head: origin/trial/t39 0592589f
+... Merge it into your branch now (merge, never rebase, never force), run tsc and your whole run alone on that
+union, and hand in ONE sha with the run's numbers by 2:15 PM." And of 12:31 PM: "On a whole run over a union
+with 0592589f that one file reads red (5 of 17): it is not yours; name it in your hand-in and count the rest."
+
+HOW IT WAS LAID (three steps, no rebase, no force; every merge ends with the trailer once):
+- agent/lords c975f4ff (LORD 29's final, itself in the trial's head) went forward to 0592589f with no commit.
+- f1d75fff, the merge of agent/lords-o547 41389e743a2352b8346b0051fb4c57b159260c16 (LORD 30): the one file it adds
+  to the head is tests/sim/enemies/land-rules-ride.test.ts (the elites' bf1d654d is in the head).
+- 7bd8fe39, the merge of agent/lords-clear-at 867137fd7ab41c3bb54cd78ad4c3a21e167de0f3: efb89f4b (clearAt on
+  a lord's hazards, frame.ts, and tests/sim/boss/lords/clear-at.test.ts), 8d2361fa (a hit on a lord copies
+  the request's `source` to enemyHit; hit-flags.test.ts), 1af12245 (tests/sim/boss/lords/rooted.test.ts). A's
+  3e02cd6c and cce2da43 (the contract's key) are in the head.
+- the report's two conflicts were laid by hand, newest on top; nothing else met.
+AGAINST THE HEAD 0592589f the branch differs by: src/sim/boss/lords/frame.ts (8 lines), three test files of
+tests/sim/boss/lords (clear-at, hit-flags, rooted), tests/sim/enemies/land-rules-ride.test.ts, this report.
+
+MEASURED on 7bd8fe39:
+- tsc --noEmit: exit 0 (alone, before the run, and again as the second step of npm test).
+- the quick list alone (lords, enemies, engine-math, no-clock): 185 files, 2,803 passed, 0 failed, 1 skipped;
+  151.94 s.
+- THE WHOLE `npm test`, niced, 12:02:35 to 12:37:38 PM MT: plan-values --check passed; tsc passed; vitest
+  987 files: 986 passed, 1 failed; 14,726 tests passed, 5 failed, 6 expected fail, 56 skipped, 13 todo;
+  2,095.28 s. THE ONE RED FILE is tests/bots/bar-view.test.ts, 5 of 17 failed (the riders'; the lead's mail
+  of 12:31 PM: red on the head itself, mended in eeb09f67, not merged here: this rev touches nothing of
+  tests/bots). Every other file passed, among them tests/bots/replays.test.ts and
+  tests/sim/boss/warlord-stored-rides.test.ts.
+  WHAT STOOD BESIDE THE RUN, said as it was: no test, no tsc, no build and no git work of mine; I read text
+  (git show of two files of the plan, rg and sed over src, the run's own output) and wrote three mails (two to
+  the weapons' builder, one to the lead, on BUILD-57). If that is beside it by the rule, the run is to be thrown
+  away: both times are above.
+- `npm run build` after the run, alone: exit 0 (0 paths not relative, 0 outside addresses that could load).
+
+THE STORED RIDES: this rev moves none. STATED: clearAt is a key on a lord's hazards and the `source` is a
+word on a lord's enemyHit; the nine stored rides are of LA1.1 (start.level read from the nine files this
+morning), where no lord stands. MEASURED only so far as the two test files above passed in the whole run;
+the nine were not played by tools/replay.mjs on this head (the head's rides are of the main before it and
+the capture's builder makes them anew).
+
+NOT DONE: the bar-view mend is not merged (ordered so). The levels with no carrier in their first fifth
+(Rev 30) stand as they stood. BUILD-57's two orders (the key of F3's wait, R110; endDots at a gate, R111)
+wait on the contract's rows and are revs of their own.
+
+## Rev 29, THE FINAL ON THE GATES-LANDED MAIN c4e49921194f085fe13acf34129f40f56903ac34, branch agent/lords (this section is the commit above the merge ca13f0ec662e594a8a9869353c571c9429e616cf), Dec 4, 2026, 10:40 AM MT
+
+THE ORDER (the lead, 10:30 AM MT): "merge this main into it, tsc, your quick list alone, and mail me the FINAL
+FULL SHA by the close, with one line on whether it moves a stored ride"; for the lords alone: "run
+shatter-shards.test.ts and your quick list on it and say in one line whether a shard at a gate moves a stored
+ride". No whole run is asked of this rev (LORD 29's whole run stands as mailed: on the walls' trial's union).
+
+WHAT IT HOLDS: LORD 29 80baa427 (O1087) with main 878347f4, 5a9039bf and c4e49921 merged, each a merge with
+no hand in it: no path of the lords', the ridges' or the shards' is in the gates' landing. Against this main
+the branch differs in src by six files (beats.ts, frame.ts, geometry.ts, vane.ts of src/sim/boss/lords;
+ridges.ts and shards.ts of src/sim/enemies), all of LORD 28 and LORD 29 as handed.
+
+MEASURED on ca13f0ec, nothing beside it on the machine:
+- tsc --noEmit: exit 0.
+- tests/sim/enemies/shatter-shards.test.ts alone: 1 file, 43 passed, 0 failed.
+- the quick list (tests/sim/boss/lords, tests/sim/enemies, tests/engine-math.test.ts, tests/no-clock.test.ts):
+  166 files, 2,575 passed, 0 failed, 0 skipped, 1 todo; 115.50 s.
+- the nine stored rides, plain, by `node tools/replay.mjs replays/*.json judged/*.json`: 9 of 9 PASS, every
+  checkpoint and the end equal (131, 119, 47, 123, 120, 120, 117, 126, 126 checkpoints); exit 0; 6 min 10 s.
+  Plain only: not twice, not at 30, 60 and 120 pictures a second.
+- tests/bots/replays.test.ts, tests/sim/boss/warlord-stored-rides.test.ts, tests/config.test.ts: 3 files,
+  29 passed, 0 failed.
+
+A SHARD AT A GATE AND THE STORED RIDES: none moves. MEASURED: the nine play equal on this head (above), and
+each of the nine starts at LA1.1 (start.level read from the nine files). STATED: Shatter Shards is the rule
+of land 5 (ENEMIES-behaviours.md l.572 to l.577), so no ride of LA1.1 casts one; and a gate ends a shard as
+the wall it stands in did before the gates were laid (shards.ts reads the contract's stopsShot; the row of a
+gate is the wall's), which the test of O1087 holds for every class of SOLID_STOPS.
+
+NOT DONE: no whole run and no build on this head (none asked).
+
+## Notes of Dec 4, 2026, 10:09 AM MT: THE LEAD'S QUESTIONS OF 7:36 AM AND 9:56 AM (BUILD-55), branch agent/lords-clear-at 1af122453754fcedd0a537ca34d045343e80d267 (not handed in; it rides with clearAt after t39)
+
+WHAT THE BRANCH GAINED (two commits above the merge of main 878347f4)
+- 8d2361fa: a hit on a lord copies the request's `source: 'enemy'` to the event enemyHit (contract 3, H13;
+  J's line of 9:30 AM). frame.ts emitHit, one line; tests/sim/boss/lords/hit-flags.test.ts, two requests more.
+  MEASURED red first: 8 failed, 4 passed; with the mend 12 passed.
+- 1af12245: tests/sim/boss/lords/rooted.test.ts (O1118), 16 tests: the lord of each land on the real loop with
+  his slowMult written 0 before every tick, a knight who stands still and one who steers at his middle, three
+  phases (each ended by the test's hand after 2 whole loops). MEASURED: 16 passed; no throw; no place that is
+  no number; 0 ticks walked in an approach, a rest or a recovery; tells in every phase (6 to 9 a phase).
+  Control (slowMult 1 in the test, restored): 8 failed (he walks: up to 74 ticks).
+- MEASURED on 1af12245: tsc 0; quick list 167 files, 2,580 passed, 0 failed, 1 todo, 115.12 s. No whole run.
+
+THE STRIDE (the lead, 7:36 AM): frame.ts l.959 `stride = c.kit.rideLs / ctx.data.stepHz` is the knight's plain
+stride (numbers.ts l.167, `rideLs: n('knight_ride_speed_L_s')`); l.968 divides the way out of the body by it.
+No status enters it. The lord's own stride is l.1280 (walk) and l.595 (paceHelper): `walkLs * slowMult` over
+the step rate, times a unit vector divided by the distance; l.1279 returns where there is no room and l.594
+where the distance is none. So a root or a full Chill moves him by nothing and divides by nothing.
+
+NO CORNER WITHOUT AN ATTACK (BUILD-55 point 3), MEASURED by a probe (tests/zz-probe.test.ts, deleted, never
+committed; a copy of it is not in the tree): LA1.10 to LA8.10 on the real loop from the lord's mark, seed
+20261203, the knight's health made whole by the test's hand; 9 places a lord (the ring's middle, never
+steered; the rim at 8 bearings, steered there for 600 ticks after the lock and then still); each phase ridden
+for 3 whole loops and ended by a hit through boss.damage.
+- 2,204 tells in all; no whole loop without a tell; no tell that laid a mark with no counted way out (own.way).
+- the longest time between two tells, by lord and phase (ticks): Vane 206, 279, 272; Warden 278, 318, 318;
+  Baron 204, 250, 261; Pharaoh 260, 204, 302; Sovereign 199, (F3, below), 286; Monarch 225, 239, 307;
+  Queen 256, 249, 306; Archon 231, 252, 384.
+- harmless recoveries of l.30 (a slot with no card told): 93. The Warden 64 (W1's slot, at the rim, in every
+  loop of phases I and III at all 8 bearings; none at the middle; W3 and W2, W5 and W6 tell and hit in the
+  same loops); the rest are single slots of phase I: Vane 4, Baron 3, Pharaoh 9, Monarch 8, Queen 5.
+- THE ONE PLACE: the Winter Sovereign's F3. At all 8 bearings the knight stands between the old rim (8 L) and
+  the wall drawn in; from the end of F3's strike the lord is shielded and tells nothing: 60,000 ticks ridden,
+  1 tell (F3), 0 hits, 59,833 ticks shielded. The plan's l.411: "If the rider is still outside, keep the
+  closing sector harmless and passable inward, not outward. No following tell until the rider stands inside
+  or the card falls back to a harmless rim reset"; the manager's BUILD-22 point 3 (sovereign.ts,
+  F3_WAIT_SHIELDS). Asked of the lead: whether BUILD-55 point 3 overrules them. My pick: no change.
+
+VANE AT HIS FIRST GATE'S HEALTH (the screens' builder's find, passed on by D at 9:13 AM), MEASURED by a probe:
+LA1.10, a knight never steered, his health made whole, no levels given: gate 1 at tick 65,330 of the ride;
+after the break Vane stands at his stand, 4.00 L from the knight (l.54 "Reset in the gate-side half", l.27
+"gate-side offset up to 4 L"); phase II's V3, V6 and V2 are told from there with no approach (the Loops'
+"Approach at Walk up to 1.2 s if needed"): 200 tells of each in the next 135,000 ticks; 0 hits on the lord,
+the starter weapon does not reach 4 L. The same knight with 30 levels given wins at tick 29,209 (phases 1,
+2, 3; 91 hits taken). No hang.
+
+SLOW PATCH (BUILD-55 point 6 g): no hazard of src/sim/boss/lords has `effect: 'slow'` or a `share` (grep).
+
+UNTARGETABLE STATES (BUILD-55 point 5), sent to the weapons' builder: the entrance (step warning), a phase
+break, dying, a card's shield (F3's wait). In each boss.damage answers dealt 0 and sends no event; nothing is
+kept for later. The frame clears no status of the weapons' at a gate.
+
+## Rev 30, O547'S REST: A CREST STOPS THE KNIGHT'S ARROW, A SHARD HITS A KNIGHT IN ITS LINE, OTHER LEVELS AND SEEDS, branch agent/lords-o547 23889cf0c57cd9400f07254684f7113a24ab5c3c (a test file alone; it rides behind the elites' bf1d654d032ff090fedf563dc66f490f9fe563d2, ELITES 23; this section is the commit above the merge of main 878347f4), Dec 4, 2026, 7:24 AM MT
+
+THE ORDER: the lead's mail of 5:48 AM MT ("for each row ... either build it, red first, or say in one line
+... that it is done"), row O547 (the land rules ridden on the real loop: what was left after LORD 24 to 28
+was the arrow at a crest, a shard that hits, and levels and seeds other than the two first ones).
+MANIFEST as on main. NO FILE THE GAME LOADS MOVED: one test file, tests/sim/enemies/land-rules-ride.test.ts
+(24 tests, 12 of them new).
+
+WHY A BRANCH OF ITS OWN: on agent/lords alone (80baa427 + the file) the file is 3 failed, 21 passed
+(MEASURED): an elite's ridge has no live mark under its crest there (751 ticks "of nobody"), so no arrow
+is stopped at one and the cap is passed across. With the elites' bf1d654d under it the file is green.
+agent/lords-o547 = LORD 29 80baa427 + a merge of bf1d654d + the file + a merge of main 878347f4. LORD 29
+stands for t39 as the lead named it; this rev is for the main that holds ELITES 23.
+
+WHAT THE FILE GAINS
+- two riders: Behind (stands some body radii behind a ridge, the rule's or an elite's, with the Longbow
+  as his starter, read by longbow.id) and Seeker (stands in a shard's line).
+- a watch of the knight's shots: each flight's stretch against each barrier that stops shots, counted as
+  stopped on a face, caught as the crest rose, ended inside, passed through, flew on after a stop.
+- "a crest stops the knight's arrow (l.564; O547)", LA4.1, the first third of the level.
+- "a shard hits a knight who stands in its line (l.575; O547)", LA5.1, the first fifth: hits of the
+  rays' own class, only while a ray flies, at most once a cast.
+- "other levels and other seeds": LA4.1 and LA5.1 on a second seed, LA4.7, LA4.9 (with Behind), LA5.8
+  (with Seeker), LA5.9; each the first fifth, each under the same faults-by-name check.
+
+MEASURED on agent/lords-o547 414d5156 (the code 23889cf0 merged with main 878347f4), 7:24 AM run
+- tsc --noEmit: exit 0.
+- quick list (tests/sim/boss/lords, tests/sim/enemies, engine-math, no-clock): 169 files, 2,635 passed,
+  0 failed, 3 skipped, 1 todo, 139.23 s. The file alone in it: 24 passed, 118.8 s.
+- the arrows, LA4.1 seed 20261203, 200 s: ridges that stood 8; ticks a crest stood 1886 (the rule's 886,
+  an elite's 1000, nobody's 0); arrows' stretches 5224, ended on a crest's face 4 (the first on tick
+  6085), stood in a crest as it rose 0, ended inside one 0, passed through one 0, flew on after a stop 0.
+- the shards, LA5.1 seed 20261203, 120 s, Seeker: rays 57; the knight's hits: contact 55, Shatter
+  Shards 9, Glacial Cleave 1, Cut-in 2.
+- other levels: LA4.7 told 10, 1 live, cap 2, a crest stood 120 ticks; LA4.9 told 26, 4 live, 2 of the
+  cap 2, 480 ticks; LA5.8 told 69, 2 of the cap 2, 10 hits by the shards; LA5.9 told 72, 2 of the cap 2;
+  LA4.1 seed 20261202 told 6, none live in its first fifth; LA5.1 seed 20261202 told 48, 0 hits.
+- RED FIRST, by a control (before the merge of main, on 80baa427 + bf1d654d + the file): with the
+  barriers' shotMeets made to answer nothing in the scratch, 3 failed (stopped 0, ended inside 4, passed
+  through 2); restored, 24 passed. The tree was clean after (git status).
+- no whole run: no file the game loads moved.
+
+NOT DONE: levels with no carrier of the rule in their first fifth (LA4.2 to 4.5, LA5.2, 5.4, 5.5, by a
+probe) are not ridden; a longer ride of each would cost minutes a level.
+
+## Rev 29, O1087: A SHARD ENDS AT WHAT THE CONTRACT SAYS ENDS A SHOT, A GATE TOO, branch agent/lords 9c5424c10702229266a99618d94e81f36c72f448 (this section is the commit above it), Dec 4, 2026, 6:50 AM MT
+
+THE ORDER: the mapper's row O1087 (its mail of Dec 4, 6:09 AM MT, on the lead's word of 5:52 AM: "shards.ts
+l.62 ask class === 'wall' by hand ... the plan's line first"); the lead's "Next O1087, the plan's line
+first" (6:18 AM MT). MANIFEST as on main. ONE FILE THE GAME LOADS MOVED: src/sim/enemies/shards.ts.
+
+THE PLAN'S LINE: ENEMIES-behaviours.md l.575, "clipped individually by solid terrain". What solid terrain
+ends an enemy's shot is the contract's one table (src/sim/contract/solids.ts, SOLID_STOPS and `stopsShot`):
+a wall, a gate of the perimeter (BALANCE-feel.md l.307; the gate's row is the lead's pick of Dec 3, 10:49
+PM MT, written there), and a barrier that says so itself. No pick of mine.
+
+WHAT IT HOLDS:
+- tests/sim/enemies/shatter-shards.test.ts, RED FIRST: a solid of every class of SOLID_STOPS across the
+  centre line, and a barrier with stopsShots true, false and absent: the centre ray ends at it if
+  `stopsShot` says so and flies whole otherwise. No class is typed. Before the mend: 1 failed (the gate:
+  "expected 2.3 to be close to 1.15"), 42 passed. After: 43 passed.
+- src/sim/enemies/shards.ts: `stoppers` is `solidsOf(state).filter(stopsShot)`; the two classes asked by
+  hand are gone.
+WHAT MOVES IN THE GAME: nothing on a tree with no gate laid (a wall runs whole through a gate's place until
+the gates' rev). With the gates laid, a shard of LA5 thrown at a gate ends there and no longer flies out.
+
+MEASURED:
+- my tree: tsc 0; the quick list 164 files, 2,543 passed, 0 failed, 1 todo, 122.28 s.
+- THE WHOLE RUN, alone (nothing beside it), on a scratch never pushed: origin/trial/tw bc913752 merged
+  with 9c5424c1: tsc 0; npm test exit 0, 883 files, 13,239 passed, 0 failed, 6 expected fail, 51 skipped,
+  12 todo, 1,572.96 s (6:22 to 6:49 AM MT); npm run build exit 0. The scratch is removed.
+- UNKNOWN: the same on a tree with gates laid (the gates' trial is not landed).
+
+CLEARAT (agent/lords-clear-at efb89f4b, not in this rev), which stored rides it moves: MEASURED on that
+branch: tests/bots/replays.test.ts, tests/sim/boss/warlord-stored-rides.test.ts and tests/config.test.ts, 3
+files, 29 passed: no stored ride of replays/, judged/ or config/showcase.json moves (all are of LA1.1, which
+no lord enters). Its whole run waits on the main the lead names.
+
+NOT DONE: O547's rest; O823.
+
+## Rev 28, THE CAP IS ONE COUNT ACROSS REGULARS AND ELITES, ASSERTED; THE PAIR WITH THE ELITES' RIDGE, branch agent/lords 2bc4247cbe47b2912effb06110ea280fcda4ea20 (a test file alone; this section is the commit above it), Dec 4, 2026, 6:17 AM MT
+
+THE ORDER: the lead's ruling of Dec 4, 6:01 AM MT on Rev 27's question: the one count is the enemies'
+`ruleInPlay` under `ruleCap`; the elites' ridge names the rule and asks that count (ordered of the elites'
+agent); "YOUR HALF: make the test ASSERT the count it prints today (across), red on the enemies' t39 scratch
+before the elites' mend and green with it". MANIFEST as on main. No file the game loads moves.
+
+WHAT IT HOLDS: tests/sim/enemies/land-rules-ride.test.ts alone, 12 tests (one new). The ride counts the
+ridges in play on every tick by its own eyes, not by the rule's count: a mark of the rule's hand or an
+elite's (own.elite and the form 'ridge'), told or live, and a crest with no live mark of its own. New test:
+never more of them than `ruleCap`, and at least one (ENEMIES-elites.md l.26). Rev 27's `across` (ticks a
+ridge of the rule and another were in play together) is replaced by this count: once the elite's mark
+names the rule the old measure would have counted the elite's ridge against itself.
+
+MEASURED, each a run of the file (tsc 0 on each tree):
+- my tree (main 20f1bbd5): 12 passed; most ridges 1, over the cap 0. The quick list: 164 files, 2,534
+  passed, 0 failed, 1 todo, 115.19 s.
+- the enemies' t39 head 0ca0f86d + this file, before any mend of the elites: 2 failed, 10 passed ("of
+  nobody 120"; "most ridges in play 2, ticks over the cap 42").
+- the same + the elites' first mend (92d60177, the mark live under the crest): 1 failed, 11 passed: O771
+  green ("of the rule 1080, of an elite 120, of nobody 0"); the cap red (2; 42).
+- THE PAIR, the same + the elites' bf1d654d032ff090fedf563dc66f490f9fe563d2 (the mark names own.rule; the
+  cap asks ruleInPlay under ruleCap): this file and the elites' tests/sim/enemies/elites/ridge-crest.test.ts:
+  2 files, 54 passed, 0 failed; "ridges told 34 ... of the rule 1080, of an elite 120, of nobody 0; most
+  ridges in play, the rule's and the elites' together, 1, ticks over the cap 0". The ride moved after the
+  tick the rule's second ridge is no longer laid (told 35 before, 34 now), as it must.
+- THE PAIR on origin/trial/tw bc913752 + bf1d654d + 2bc4247c (a scratch, never pushed): tsc 0; the quick
+  list 169 files, 2,614 passed, 0 failed, 3 skipped, 1 todo, 121.63 s. No elite's crest arises on that ride
+  (elite 0), so the elite's branch is exercised only with the enemies' t39 entry (d214df6a).
+- NO WHOLE RUN of mine: a test file alone. The elites' agent runs its own on bf1d654d (STATED by its mail).
+
+BESIDE IT, NOT IN THIS REV: branch agent/lords-clear-at efb89f4ba2ee29a26cb48eb1c754e8b1546cb1e3 (this rev
+merged with the contract's agent/contract-t39 3e02cd6c98dd7ea18d10cee4bc20f96599aa564c, then O1043): a
+lord's fight tells `BossFight.clearAt` where it is made, beside warningUntil (frame.ts, one key);
+tests/sim/boss/lords/clear-at.test.ts, 16 tests over the eight lands, red first (16 failed, then 16
+passed). MEASURED there: tsc 0; tests/sim/boss, tests/sim/enemies, tests/sim/contract, engine-math,
+no-clock: 306 files, 5,031 passed, 0 failed, 10 skipped, 8 todo, 215.74 s. Its whole run is NOT RUN: the
+contract's sha alone carries 8 reds of other owners' gates (STATED by the contract's agent, 6:04 AM MT), so
+the whole run belongs on a union with the gates' revs. It moves the state's hash on every tick from a
+lord's warning on (one more key of the fight).
+
+NOT DONE: O547's rest; O1087 (shards.ts l.62 asks the class by hand; newly mine by the mapper); O823.
+
+## Rev 27, O771 ASKS EACH CREST OF ITS OWN RIDGE, THE RULE'S OR AN ELITE'S, branch agent/lords cb67dd51c4a53e8ab3dbaf63d16ab4f2146d99dc (a test file alone; this section is the commit above it), Dec 4, 2026, 5:58 AM MT
+
+THE ORDERS: the enemies' agent's mail of Dec 4, 5:49 AM MT (O771 red on its t39 scratch 0ca0f86d, 120 ticks
+of a crest with no ridge under it: the named elite Obsidian Scarab-Guard's own Sand Ridge); the lead's
+ruling of 5:53 AM MT ("the elites' agent makes the elite's ridge keep its mark live for the crest's time;
+YOU make the test read the elite's ridge by its form ... a ridge with no mark at all stays red"); the
+elites' agent's line of 5:54 AM MT (the mark is known by `own.elite === true` and `own.form === 'ridge'`;
+it carries no `own.hand`). MANIFEST as on main. No file the game loads moves.
+
+WHAT IT HOLDS: tests/sim/enemies/land-rules-ride.test.ts alone. The ride splits the ticks a barrier of the
+enemies stood by the live mark of its footprint and its end under it: a ridge of the rule's hand
+(`ruleCrestTicks`), an elite's ridge (`eliteCrestTicks`), or none (`orphans`). O771 asks: the rule's crests
+stood; `orphans` is 0; the two kinds are the whole. The rest of the file (lives, cap, hits) reads
+`own.hand` alone, as before.
+
+MEASURED:
+- on my tree (main 20f1bbd5 under it), the file alone: 11 passed; "ticks a crest stood 1065: under a live
+  ridge of the rule 1065, of an elite 0, of nobody 0"; together 0. The quick list (tests/sim/boss/lords,
+  tests/sim/enemies, engine-math, no-clock): 164 files, 2,533 passed, 0 failed, 1 todo, 106.43 s; tsc 0.
+- on a scratch of the enemies' t39 head 0ca0f86d with this file copied in, BEFORE the elites' mend: 1
+  failed, 10 passed; "ticks a crest stood 1200: under a live ridge of the rule 1080, of an elite 0, of
+  nobody 120". That red is the ruling's ("a ridge with no mark at all stays red"); it goes green with the
+  elites' rev. An earlier draft of mine (read the elite's bracket by its tell's end and its body) was green
+  there, 11 passed; thrown away for the ruling.
+- NOT MEASURED YET: the pair (this file with the elites' rev) on a scratch of origin/trial/tw bc913752.
+
+A FINDING, MEASURED on the same scratch by a probe (not committed) and by this file's own line ("ticks a
+ridge of the rule and one that is not the rule's were in play together 42"): on LA4.1, seed 20261203, the
+elite's ridge (hazard 131 of body 116) was told at tick 17086 and stood 17128 to 17248; the rule's ridge
+(hazard 132 of body 538) was told at 17093 and went live at 17135. Two ridges in play for 42 ticks, the
+cap 1. STATED, ENEMIES-elites.md l.26: caps "`LandRule.<Rule>Cap` counted across regulars and elites
+together". The rule's count (`ruleInPlay` in src/sim/enemies/landrule.ts, the enemies' agent's) reads the
+hazards of the rule's own attack; the elite's mark is not one. The elites' `ridgesInPlay` reads its own
+marks and the enemies' barriers, so it sees the rule's crest but not the rule's ridge in its tell. Neither
+file is mine. The file measures it (`across`) and does not assert it: the cap test of this file (O771's
+neighbour, "most in play") reads `ruleInPlay` as the rule's owner counts it.
+QUESTION for the lead: whose count mends l.26. MY PICK: one count read by both hands, in the enemies'
+landrule.ts (it owns the cap's name), the elites' hand asking it; red first by the owner; then this file
+asserts `across` is 0.
+
+NOT DONE: O547's rest (a hit of the shards on the real loop, a ridge that stops a shot, other levels and
+seeds); `BossFight.clearAt` (O1043); O823 (after the flip lands).
+
+## Rev 26, A HELPER'S CHILD IN THE LORD'S CAP; THE LIMITS BY NAME (O1000); W6 AND B4 AT THE WALL (O824); THE FLIP'S ROWS, branch agent/lords 9e5af253e61345ef10ea57db595b772873ea89b3 (the code and the merge of the landed main; this section is the commit above it), Dec 4, 2026, 4:37 AM MT
+
+THE ORDERS: the lead's mails of Dec 4, 1:30 AM ("ONE THING FOR T39": a helper's child and the lord's
+per-phase cap), 3:19 AM (OWED 48: O824 and O1000, "Take them now ... Red first") and 3:36 AM MT (BUILD-44 3:
+"the order for t39 stands"); the contract's mail of 1:55 AM MT (the flip of Hazard.shape to HazardShape,
+"mend on your own branch on main for t39, mail the LEAD your sha and the probe's count"); the mapper's mail
+of 2:58 AM MT (O1000). MANIFEST as on main.
+
+WHAT MOVES IN THE GAME: one thing, and on no ride of today: a helper's child counts in the lord's cap of
+helpers and lives a helper's life. No helper a lord calls today bears one (Battering Rammer, Dire Wolf, Gloam
+Hound; STATED by the lead and by BUILD-44 3), so no hash of a ride moves (MEASURED only as: every test of a
+ride and of a replay is green on the scratch below). The flip's mends read a shape with a hole that no hazard
+carries yet.
+
+WHAT IT HOLDS, four commits above LORD 25's report 4830202c:
+
+1. e8f51f42, A HELPER'S CHILD (BUILD-41B 2; addendum 017 rule 3; ENEMIES-lords.md l.41 "Per-phase live caps
+   below include any helper subspawn, but never ordinary waves."; ENEMIES-behaviours.md l.699).
+   src/sim/boss/lords/frame.ts: `helpersAlive` counts the state's live bodies of form 'helper' (as the role
+   bosses' liveHelpers does), no longer the lord's own list; `callHelpers` stops at `helpersAlive(c) >=
+   helpers.cap`, read again after every body it brings out (a helper that bears a child as it steps out
+   fills the cap at once); `tendHelpers` takes up a helper it did not call: born at its `spawnTick`, no
+   contact, held as a called helper is, removed at lord_helper_lifetime_s with the helpers' fade and their
+   event, no kill counted; a gate takes it off with the helpers.
+   PICK (l.41 names the rules of "helpers" and none apart for a child): a child lives by the helper's rules,
+   its life counted from its own emergence. To undo: the loop in tendHelpers.
+   tests/sim/boss/lords/helper-child.test.ts, 12 tests (6 clauses on lands 1 and 2, the two lords with
+   helpers): the room that is left; the cap full of children; a helper that bears a child as it steps out;
+   the child's life and end; no contact and the hold; the gate.
+   RED FIRST, MEASURED: the first 10 tests 10 of 10 red on the src of 4830202c; green after the mend; the
+   two "bears a child as it steps out" tests were written after and are held by control C1.
+   CONTROLS (/tmp/faults_child.py, six faults put into frame.ts one at a time and taken out): 6 of 6 red.
+   tests/sim/boss/lords/ride-suite.ts: "never more helpers stand than his cap" now reads the larger of the
+   lord's own list and the state's live helper bodies.
+
+2. fa0abe9c, O1000 and O824.
+   O1000 (the lead's rule of Dec 4, 1:22 AM MT): `RIDE_MS` (ride-suite.ts) and `OVER_RIDE_MS`
+   (over-ride.test.ts) are 240,000 by name; every other test file of mine (the lords of lands 1 to 4, m9-early,
+   march, way-out, no-tick, sound rows, helper-child, and the six of tests/sim/enemies/ that are mine) names
+   `FILE_LIMIT_MS = 240_000` and sets it with vi.setConfig, so none stands on vitest's own 5,000. 50 files of mine name a limit (holed-shape.test.ts of
+   commit 3 among them).
+   L2's files (lands 5 to 8, lord-suite.ts) are L2's.
+   O824, HELD AS BUILT, no line of src moved: tests/sim/boss/lords/no-tick.test.ts, 2 new tests (6 in the
+   file). W6 Crown in the Oak and B4 Undertow Mooring lay their stretches from his front edge (frame.ts,
+   frontFoot); with him against the wall and the rider beyond him that edge is at the wall. Each test rides
+   the slot 49 times, the rider from straight beyond him to a sixteenth of a turn round the wall in even
+   steps, and reads every stretch that stands on any tick. MEASURED: from 0 to 0.0156 of a turn round, the
+   slot is the plain fallback's harmless recovery (W1 for the Warden, B3 for the Baron: the room to answer,
+   l.30, takes the card and its fallback off) and no stretch stands; from 0.0169 on the card plays, its
+   shortest stretch 0.141 L, 2 ticks (W6) and 0.182 L, 2 ticks (B4). No stretch of no tick on any of the 98
+   rides.
+   CONTROL: with the room-to-answer check off in startTell (frame.ts), both tests are red ("a branch of 0 L",
+   "a wake of 0 L"), and W5's test with them.
+   A FAULT OF MY FIRST DRAFT, said because it would have passed: `toPhase(f, 2)` ends inside B4's tell with
+   its aim locked, so a hold from there tests nothing (the wakes read 5.00 L). The test holds him from the
+   gate, through the break.
+   PICK (O824, l.30 "If even the plain fallback cannot be read safely, take a harmless plain recovery"; l.99):
+   what the lord does with a slot whose card has no placement stays as Rev 24 built it: the plain fallback,
+   then the harmless recovery, no tell and no mark for either.
+
+3. fc312a25, THE FLIP'S ROWS (CONTRACT 3C; the contract's patterns A, B, D).
+   src/sim/boss/lords/geometry.ts: `inShape` takes a HazardShape and reads a shape with a hole by THE RULE
+   (touchesHoled over its own reading of the whole), so the way-out check counts a place whose whole round
+   of the gap lies in the hole. frame.ts: the lists of `wayOut`, `ridesOn`, `rideOf`, `wayOutOf` and
+   `LordCard.orElse` take HazardShape. beats.ts: a beat's place is `placeOf(wholeOf(h.shape))`; `placeOf` and
+   what it answers are unchanged (J's beats.ts imports it). vane.ts: the pikes take `ownShape(wholeOf(...))`.
+   src/sim/enemies/ridges.ts: a ridge's tip asks a danger with a hole by THE RULE (D's shapeTouches over the
+   whole; hand.ts not touched). shards.ts: `stretch` gives an AnyShape.
+   Tests: tests/sim/boss/lords/holed-shape.test.ts (4) and one in tests/sim/enemies/sand-ridges.test.ts.
+   RED FIRST, MEASURED on the src of e8f51f42: 4 of the 5 red (the fifth holds the test's own square).
+   CONTROLS (/tmp/faults_holed.py: inShape fills the hole; asks the hole with no round; the tip fills the
+   hole; the tip takes the hole for all): 4 of 4 red.
+   The tests' own readers: `sector` (baron-cards), `circle` (pharaoh-cards) and a kind (m9-early) read the
+   whole (wholeOf).
+   THE PROBE, MEASURED (the two words flipped in types.ts and modules.ts, never committed, `git checkout
+   src/sim/contract` after): before the mends 296 lines of sim/boss/lords and enemies/shards (the contract
+   counted 295 on its tree); after them 244, of which src/ 0 (L2's archon.ts, late.ts and queen.ts fell with
+   the frame's lists), my tests 135, every one a call of `inside` (tests/sim/boss/helpers.ts l.396, J's, to
+   be widened by J), L2's tests 109. With `inside` widened on my disk for one probe and put back: my files 0;
+   13 lines left, all in L2's tests (monarch-cards 4, queen-cards 5, four fights 1 each).
+   src/sim/enemies/ridges.ts l.124 was a row the contract's count did not name (its grep read shards alone);
+   mended with the rest.
+
+THE RUNS, MEASURED, each ALONE (nothing beside it on this machine):
+- On my branch fc312a25 (tree: main 43ae4af6 with my four commits): tsc exit 0; the quick list (tests/sim/boss/lords,
+  tests/sim/enemies, engine-math, no-clock) exit 0, 159 files, 2,446 passed, 1 todo, 107.93 s.
+- THE WHOLE RUN on a scratch that was never pushed and is removed: origin/trial/t38 aeaaa6a4 merged with
+  fc312a25 (no conflict): tsc exit 0; npm test (plan-values --check, tsc --noEmit, vitest) exit 0; Test
+  Files 867 passed (867); Tests 12,886 passed, 0 failed, 6 expected fail, 51 skipped, 9 todo (12,952);
+  1,450.61 s (3:37 to 4:01 AM MT, niced). npm run build exit 0 on the same scratch.
+- THE WHOLE RUN ON THE LANDED MERGE 9e5af253e61345ef10ea57db595b772873ea89b3 (main 20f1bbd537436b05142e0382ac900c2ad0f3337e, t38's landing, merged into agent/lords, no
+  conflict; the lead's mail of 4:10 AM MT asks a whole run on a union with this main), in my own clone on its
+  own node_modules, alone: tsc exit 0; npm test exit 0; Test Files 867 passed (867); Tests 12,886 passed,
+  0 failed, 6 expected fail, 51 skipped, 9 todo (12,952); 1,452.49 s (4:12 to 4:36 AM MT, niced). npm run
+  build exit 0. Outputs /tmp/l26_main_npmtest.out, /tmp/l26_build_main.out.
+
+NOT DONE:
+- BossFight.clearAt (the contract's mail of 1:58 AM MT): filled the rev after the lead says the key landed,
+  red first.
+- The 135 `inside` rows of the probe wait on J's one line; L2's rows are L2's.
+- O397 (the data), O823 (a ruling), O951 (the ridges' measure, with the manager: BUILD-44 4 says leave).
+- O547 (OWED 52, the mapper's mail of 4:31 AM MT): a hit of the shards on the real loop, a ridge that stops
+  a shot, other levels and seeds: the next rev.
+- A helper that bears a child in the real game: none exists; the tests lay the child by hand.
+
+PICKS of this rev: 2 (the child's life, frame.ts tendHelpers; O824's slot, as Rev 24). None in work/PICKS.md.
+
 ## Rev 25, SAND RIDGES 6: R74's WATCH IN EVERY RIDGE TEST, THE LAND RULES RIDDEN ON THE REAL LOOP, branch agent/lords a77f46434a67f657b8e41ebff25fbc6cf01a85f6 (the code; this section is the commit above it), Dec 4, 2026, 1:25 AM MT
 
 NO RULE MOVES. No line of code under src/ is changed: ridges.ts has one comment put back above its

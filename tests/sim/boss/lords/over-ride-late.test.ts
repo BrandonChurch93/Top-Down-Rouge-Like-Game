@@ -18,7 +18,7 @@
 //
 // Every number of the game is read from the data by its name. Places, offsets and the lengths of a test's run
 // are the tests' own.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { STEER_GRID } from '../../../../src/sim/contract/index';
 import type { Enemy, Vec } from '../../../../src/sim/contract/index';
 import * as riderModule from '../../../../src/sim/rider/index';
@@ -26,6 +26,17 @@ import { phasing, rider } from '../../../../src/sim/rider/index';
 import type { LordWay } from '../../../../src/sim/boss/lords/frame';
 import { NEAR, enter, hazards, inside, kit, lordBody, lordFixture, own, tick, until } from './helpers';
 import type { LordFixture } from './helpers';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 1,066 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /**
  * B INSIDE's switch (src/sim/rider/index.ts SOLID_INSIDE; the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT),
@@ -122,8 +133,10 @@ function put(f: LordFixture, lordAt: Vec, knightAt: Vec): void {
  * on this head; on trial/t27's tree (B INSIDE in it) land 2's test of rule 8 (b) took 3.3 s, against vitest's
  * 5 s for a test with no limit named, which a whole run on two cores crosses (J2 saw it fail once in a run of
  * tests/sim/boss and pass alone). It is a limit of the clock only: no rule of the game reads it.
+ * Dec 4, 2026: the file's own named limit (the lead's rule of 1:22 AM MT; it was 60,000, the first agent's
+ * file's, which this one copied).
  */
-const OVER_RIDE_MS = 60_000;
+const OVER_RIDE_MS = FILE_LIMIT_MS;
 
 describe('the knight over a lord\'s body on the real rider (addendum 008, rules 3, 6 and 7)', () => {
   for (const land of [5, 6, 7, 8]) {

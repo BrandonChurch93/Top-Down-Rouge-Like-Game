@@ -5,7 +5,7 @@
 // motion between attacks, the push, the guard, the freeze, the stun, the leaving. A hand imports this file,
 // the folder's shared parts (hand.ts, reads.ts, radians of bodies.ts), the contract, the data and the core's
 // rng and math, and nothing else of this folder: never index.ts.
-import type { AnyShape, Ctx, DamageClass, DataId, Enemy, EnemyHit, Hazard, State, Tick, Vec } from '../contract/index';
+import type { Ctx, DamageClass, DataId, Enemy, EnemyHit, Hazard, HazardShape, State, Tick, Vec } from '../contract/index';
 
 /** The words of the gaits (BALANCE.md, the speed classes), slowest first. */
 export type Gait = 'Slow' | 'Walk' | 'Run' | 'Sprint';
@@ -49,7 +49,7 @@ export interface SmallChild { hpClass: string; of: number }
  * `from` and before `to`). A thing that travels is laid as the whole ground it crosses.
  */
 export interface Laid {
-  shape: AnyShape;
+  shape: HazardShape;
   from: Tick;
   to: Tick;
 }
@@ -98,6 +98,18 @@ export interface Host {
    */
   hold?(e: Enemy, laid: readonly Laid[]): boolean;
   /**
+   * The HUD's guard alone (ENEMIES-behaviours.md l.37: "Attack attempts ... obscured by UI ... do not enter
+   * wind-up"), for a card's START by a body that still holds its place of the land, where `place` is not
+   * asked again (a start while its last card's marks still warn; a landing that kept the place). `laid`: the
+   * shapes the card would lay that hurt. True: the card may begin as far as the HUD goes (no part of the
+   * body's box is under the HUD, or the card lays nothing that hurts: a support cast is no attack attempt).
+   * False: it does not begin on this tick. Nothing is taken, noted or told: the body is not ready, and asks
+   * again on a later tick. `place` asks the same itself of a body that holds no place yet. Not for a later
+   * act or a follow-up of a card under way (`room` is theirs).
+   * Optional in the type alone, as `place` is.
+   */
+  clear?(e: Enemy, laid: readonly Laid[]): boolean;
+  /**
    * A land rule's follow-up of the body's attack that just ended (Shared placement, ENEMIES-behaviours.md
    * l.519: "A delayed follow-up consumes one `WarningBudget` place from its tell to the last possible
    * harmful hit, slow or block, transferring the parent place when one is still held rather than counting
@@ -143,7 +155,9 @@ export interface Host {
    * A hand asks it once its card is ready but for the feet's own "When", the place and the way out.
    * 'none': no rule took the tick, the hand goes on as ever. 'step': a rule took the body's place and began
    * a step; the hand does nothing more and says `busy`. 'wait': a rule took the tick with no place (it
-   * waits for one); the hand begins no card on this tick and moves as ever.
+   * waits for one); the hand begins no card on this tick and moves as ever, but a hand that would hold its
+   * distance goes on toward the rider instead (the Skirmisher in its band: the lead's ruling of Dec 4, 2026,
+   * 6:12 AM MT, "the carrier goes on approaching until the point is in range").
    */
   ruleStart?(e: Enemy, ready: () => readonly Laid[] | null): 'none' | 'wait' | 'step';
   /**
@@ -181,6 +195,29 @@ export interface Host {
    * touch only, no card of its own, no experience and no loot); without it, a body as the roster has it.
    */
   spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild): Enemy | null;
+  /**
+   * The births a cast may tell (the manager's BUILD-53, point 10, as the lead told it on Dec 4, 2026, 8:47 AM
+   * MT; kit/addenda/023, rule 1, "No warning is shown for a body that is not born"; ENEMIES-elites.md l.21,
+   * "marking only the exact count of circles that will actually spawn"; ENEMIES-behaviours.md l.366, "skip if
+   * cap or spawn budget is full, or use fewer valid positions"): of `sites`, in the asker's order, those where
+   * a child of the body `child` may be born as `spawnChild` judges a place, and no more of them than the cap
+   * has room for; with room for k of n legal sites, the first k (never none because all n do not fit). The
+   * room is the cap's over the bodies on the field, the bodies the director's warnings have promised and the
+   * births every OTHER caster has promised; `e`'s own promise is not held against it. It asks, and takes
+   * nothing: a hand asks it in its card's "When" and skips the cast when the answer is empty.
+   * Optional in the type alone, as `place` is: a bed of one hand may have none.
+   */
+  births?(e: Enemy, child: DataId, sites: readonly Vec[]): Vec[];
+  /**
+   * The same answer as `births`, taken: from this call on the cap holds a place for each site of the answer
+   * ("THE PROMISE IS OF THE BIRTH: the count told is the count born (told places count as taken from the tell
+   * on)"), so no arrival, no event and no child of another body is born into them. A caster holds one
+   * promise: a new call takes the old one's place, and `promise(e, child, [])` ends it. `spawnChild(child, p,
+   * e)` of a promising parent spends one place of it and is not refused by the cap. A caster that leaves the
+   * field takes its promise with it ("A caster killed in its tell ends the cast").
+   * Optional in the type alone, as `place` is.
+   */
+  promise?(e: Enemy, child: DataId, sites: readonly Vec[]): Vec[];
   /**
    * True for a Small Child (ENEMIES-behaviours.md l.343): a body `spawnChild` made with `small`, and no
    * other; a child born as its roster has it is none, nor is any body the waves or a fight brought.
@@ -279,6 +316,15 @@ export interface RuleEnd {
 export interface LandRule {
   /** The rule's name, as its hazards carry it in `attack` and `own.rule`. */
   rule: string;
+  /**
+   * The name of an entry of a carrier's own bag (`e.ai`) that the rule keeps there and that an elite
+   * withdrawn at a boss's warning takes with it (ENEMIES-bosses.md l.71: the elites return "each keeping its
+   * own health and attack timers"; the lead's O548). Where the body carries the entry as it is withdrawn,
+   * the module writes it into the bag's `note` (`{ [keep]: entry }`), the director keeps the note beside
+   * the timers and hands it back, and the module puts the entry back under its own name, the note gone,
+   * before any rule or hand thinks of the body that returned. A body without the entry leaves with no note.
+   */
+  keep?: string;
   /**
    * A body's authored attack ended, once for each completed sequence (of a linked pair the last completed
    * movement alone; never a cancelled one, never a shot that went with its shooter, never a Dead Fuse).

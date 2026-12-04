@@ -10,7 +10,7 @@ import { settingNumber } from '../../../src/data/index';
 import { placeFree, pushOut, solidCircle, solidsReach, stubModules } from '../../../src/sim/contract/index';
 import type { Enemy, FieldModule, Hazard, Solid, State, Vec } from '../../../src/sim/contract/index';
 import { freeOutward, spawnPlace } from '../../../src/sim/director/index';
-import { makeBed, mine, pastEdge } from './driver';
+import { makeBed, mine, pastEdge, RIDE_LIMIT_MS } from './driver';
 import type { Bed } from './driver';
 
 /** What the rounding may leave of a body in a solid: a bound of the arithmetic, no number of the game. */
@@ -93,10 +93,10 @@ describe('a place off the screen that no solid blocks', () => {
 describe('a spawn place', () => {
   it('a solid on it sends it out along its own bearing, and takes no draw more', () => {
     const open = makeBed();
-    const was = spawnPlace(open.state, open.sim.ctx, REGULAR);
+    const was = spawnPlace(open.state, open.sim.ctx, REGULAR)!;
     const solids = [medium(was)];
     const bed = bedWith(solids);
-    const got = spawnPlace(bed.state, bed.sim.ctx, REGULAR);
+    const got = spawnPlace(bed.state, bed.sim.ctx, REGULAR)!;
     expect(placeFree(solids, got.x, got.y, REGULAR)).toBe(true);
     const view = bed.state.view;
     const bearing = { x: was.x - view.x, y: was.y - view.y };
@@ -140,7 +140,7 @@ describe('a spawn place', () => {
     expect(born).toBeGreaterThan(0);
     // The ring was blocked: places were asked that the field did not call clear.
     expect(asked.some((a) => !a.free)).toBe(true);
-  }, 120_000);
+  }, RIDE_LIMIT_MS);
 });
 
 interface Own { next: Record<string, number>; pending: { kind: string; angle: number; x: number; y: number; at: number }[] }
@@ -279,9 +279,11 @@ describe('an elite that comes back while a solid stands on its edge', () => {
     if (!back || back.type !== 'eliteReturned') throw new Error('no elite returned');
     const at = bed.events.find((x) => x.type === 'enemySpawned' && x.id === back.id);
     if (!at || at.type !== 'enemySpawned') throw new Error('the returned elite was never spawned');
-    // The top is next after the left, clockwise as the player sees it: the lesser y, level with where it left.
-    expect(at.pos.y).toBeLessThan(view.y - view.h / 2);
-    expect(at.pos.x - view.x).toBeCloseTo(left.x);
+    // The top is next after the left, clockwise as the player sees it, and for an elite's entry the top counts
+    // as blocked (the manager's BUILD-41B, 6 (a), Dec 4, 2026; tests/sim/director/elite-top.test.ts): it takes
+    // the right, the edge after the top, beside where it left. Until that rule this test asked the top.
+    expect(at.pos.x).toBeGreaterThan(view.x + view.w / 2);
+    expect(at.pos.y - view.y).toBeCloseTo(left.y);
     expect(pastEdge(bed.state, { ...e, pos: at.pos })).toBeCloseTo(MARGIN);
-  }, 120_000);
+  }, RIDE_LIMIT_MS);
 });

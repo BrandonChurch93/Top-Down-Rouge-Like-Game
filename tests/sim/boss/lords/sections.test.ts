@@ -4,13 +4,20 @@
 // no land). And the frame's play of an entry card, on a lord of plain cards made here for the test (the
 // lords of lands 5 and 7, who have one, are the second lords' agent's to build).
 // No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { lordRest, registerLord } from '../../../../src/sim/boss/lords/frame';
 import type { Lord, LordCard } from '../../../../src/sim/boss/lords/frame';
 import { lordKit, lordSection } from '../../../../src/sim/boss/lords/index';
 import { enter, lordFixture, own, stepLog, toPhase, untilStep } from './helpers';
 import type { LordFixture } from './helpers';
 import { takeWords } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const data = lordFixture().data;
 const lands = data.tables.levels.filter((l) => l.lord).map((l) => l.number);

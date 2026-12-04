@@ -4,6 +4,7 @@
 // plan sizes takes a press, a toggle by its row and a stepper by its two arrows (game-plan/rulings/LR515.md
 // l.17, (f)); a word is drawn at the size of its Text size (rules.json `_text_grow_max_note`). And the build
 // names a land by its code (src/ui/words.ts).
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import rules from '../../src/data/ui/rules.json';
 import { levels } from '../../src/data/index';

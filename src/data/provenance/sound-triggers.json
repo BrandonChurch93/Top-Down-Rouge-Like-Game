@@ -1067,7 +1067,7 @@
     "B093": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the strike of the attacks named",
+      "how": "a strike that sounds only when a signature named in the words marks it, which no attack's beat carries: keyed by the cue",
       "line": 405
     },
     "B094": {
@@ -1535,7 +1535,7 @@
     "B171": {
       "field": "plays_when",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a beat of a kit card or of a giant's inherited move named inside the words",
+      "how": "the tell of the attacks named",
       "line": 483
     },
     "B172": {

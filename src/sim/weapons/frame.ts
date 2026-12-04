@@ -504,8 +504,13 @@ export function isBig(e: Enemy): boolean {
   return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss' || e.form === 'part';
 }
 
-/** A body killed by a hit or a mark of this module, in this tick's fire: the mount's mutations read them. */
-export interface Kill { [key: string]: Json; id: number; x: number; y: number; rotted: boolean }
+/**
+ * A kill effect of a hit or a mark of this module, in this tick's fire: the mount's mutations read them. One
+ * for a body killed; for a boss or a giant one for each health step (killEffects). `died` is true on the one
+ * record that is the body's own death, the last of its steps, and false on a step it lived through (a
+ * kill-equivalent proc: BALANCE-build.md l.163 keeps the Blightborn spread from those).
+ */
+export interface Kill { [key: string]: Json; id: number; x: number; y: number; rotted: boolean; died: boolean }
 
 // Filled and emptied inside one call of fire (index.ts takes it at the start and the mutations at the end):
 // nothing of it lives from one tick to the next.
@@ -571,7 +576,9 @@ export function killEffects(e: Enemy, before: number, killed: boolean): number {
 }
 
 function noteKills(e: Enemy, rotted: boolean, before: number, killed: boolean): void {
-  for (let n = killEffects(e, before, killed); n > 0; n--) kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted });
+  // The death is the last of the effects this loss of health set off (killEffects): the last one noted.
+  const last = kills.length + killEffects(e, before, killed);
+  while (kills.length < last) kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted, died: killed && kills.length + 1 === last });
 }
 
 export function credit(state: State, weapon: DataId, dealt: number): void {
@@ -781,9 +788,13 @@ let smitten: number[] = [];
 /**
  * Bleed: `stacks` entries, each with its own timer. At the full count the stack earliest to expire is
  * replaced, ties the oldest. A new entry first ticks after status_dot_tick_s and ticks at its expiry.
+ * No Bleed is laid on a body that is not targetable (the lead's ruling of Dec 4, 2026, 12:34 PM MT, with
+ * the manager's BUILD-57 point 5): the hit that crosses a lord's gate, and every hit after it that deals
+ * nothing, lays nothing through the break. A Bleed that stands when the body stops being a target is kept
+ * and pays on (BUILD-55 point 5): only the laying is refused.
  */
 export function addBleed(f: Fire, e: Enemy, basis: number, seconds: number, stacks = 1): void {
-  if (!alive(e)) return;
+  if (!alive(e) || !e.targetable) return;
   const s = bag(e);
   if (!s.bleed?.some((d) => d.until > f.now)) laid(f, e, 'bleed');
   const list = (s.bleed ??= []);
@@ -823,9 +834,10 @@ function burnBefore(a: BurnShot, b: BurnShot): boolean {
  * held: one that an other outlasts (or ends with) and pays before.
  * PICK (BALANCE-build.md l.86, "then older source", and the ruling's "then the older"): the older is the
  * Burn laid first; a source that lays its own strength again renews its Burn's timer and keeps its age.
+ * No Burn is laid on a body that is not targetable, as no Bleed is (addBleed).
  */
 export function addBurn(f: Fire, e: Enemy, basis: number): void {
-  if (!alive(e)) return;
+  if (!alive(e) || !e.targetable) return;
   const s = bag(e);
   const shot: BurnShot = { until: f.now + f.ctx.ticks(num('status_burn_s')), basis, weapon: f.id, born: f.now };
   if (!s.burn?.shots.some((x) => x.until > f.now)) laid(f, e, 'burn');
@@ -1119,8 +1131,11 @@ export function tickStatuses(state: State, ctx: Ctx): void {
           d.next += every;
         }
       }
-      s.bleed = s.bleed.filter((d) => d.until > now);
-      if (s.bleed.length === 0) delete s.bleed;
+      // A tick's own damage may have crossed a lord's gate, which ended them all (endDots): then none is left.
+      if (s.bleed) {
+        s.bleed = s.bleed.filter((d) => d.until > now);
+        if (s.bleed.length === 0) delete s.bleed;
+      }
     }
     if (s.burn && !e.gone && e.hp > 0) {
       const burn = s.burn;
@@ -1158,6 +1173,27 @@ export function tickStatuses(state: State, ctx: Ctx): void {
     const loss = Math.max(chill, s.slow?.loss ?? 0, s.rootUntil !== undefined ? 1 : 0);
     e.slowMult = Math.max(0, 1 - loss);
   }
+}
+
+/**
+ * The contract's row R111 (WeaponsModule.endDots; the manager's BUILD-57 point 5; ENEMIES-lords.md l.38,
+ * "cancel every ... old-phase damage over time on the lord"): the Bleed and the Burn that stand on the body
+ * end now. Nothing else of the bag is touched (no Chill, no Freeze, no Rot, no Shock, no root, no slow), no
+ * event is sent and no tick is paid.
+ * It is called from inside the damage of a hit, which may be a tick of tickStatuses on this very body: the
+ * lists are emptied in place first, so that the loop that stands over them ends there, and then taken off.
+ */
+export function endDots(e: Enemy): void {
+  const s = bag(e);
+  if (s.bleed) {
+    s.bleed.length = 0;
+    delete s.bleed;
+  }
+  if (s.burn) {
+    s.burn.shots.length = 0;
+    delete s.burn;
+  }
+  delete s.burning;
 }
 
 /** Before the weapons tick: no hit has taken the Smite bonus yet. */

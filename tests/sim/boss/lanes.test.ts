@@ -7,15 +7,24 @@
 // l.133 (the hit tests the card's shape).
 // Every expected place is worked here from the body, its aim and the lane's length, and from no arithmetic of
 // the module; no number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { platesOwn, underRing } from '../../../src/sim/boss/breaker-la6';
 import { FRAME } from '../../../src/sim/boss/index';
 import { laneAway, laneBox, laneKept, laneTold } from '../../../src/sim/boss/lane';
 import type { Lane } from '../../../src/sim/boss/lane';
-import type { AnyShape, Hazard, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
+import { wholeOf } from '../../../src/sim/contract/index';
+import type { Hazard, HazardShape, LevelId, Shape, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, hazard, inside, laneOf, own, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** What two workings of one place may differ by: the arithmetic's, no number of the game. */
 const TINY = 1e-9;
@@ -47,7 +56,9 @@ function cardOf(f: BossFixture): Lane {
 }
 
 /** How far a shape reaches beyond a rectangle: past its far end, before its near end, past a side. */
-function reachOf(s: AnyShape, card: Lane): { far: number; near: number; side: number } {
+function reachOf(shape: HazardShape, card: Lane): { far: number; near: number; side: number } {
+  // A reach, not "does this place hurt": the whole shape, by name (a hole takes no reach away).
+  const s = wholeOf(shape);
   const long = Math.hypot(card.x1 - card.x0, card.y1 - card.y0);
   const ux = (card.x1 - card.x0) / long;
   const uy = (card.y1 - card.y0) / long;
@@ -76,7 +87,7 @@ function reachOf(s: AnyShape, card: Lane): { far: number; near: number; side: nu
 }
 
 /** The lane's shape lies in its card's rectangle, and holds its middle line end to end and its whole width. */
-function expectInCard(s: AnyShape, card: Lane, what: string): void {
+function expectInCard(s: HazardShape, card: Lane, what: string): void {
   const reach = reachOf(s, card);
   expect(reach.far, `${what}: beyond the far end`).toBeLessThanOrEqual(TINY);
   expect(reach.near, `${what}: before the near end`).toBeLessThanOrEqual(TINY);
@@ -374,7 +385,7 @@ describe('the frame\'s way-out check reads a box of the contract as its rectangl
 // band lay its whole depth behind the front from the run's first tick, 0.870 L behind the lane's start there.
 describe('the leading edge of a run hurts nowhere behind the lane\'s start (ENEMIES-bosses.md l.153, l.155; BUILD-36, point one)', () => {
   /** How far a place is from a capsule: nothing inside it. */
-  function awayFrom(s: AnyShape, p: Vec): number {
+  function awayFrom(s: HazardShape, p: Vec): number {
     if (s.kind !== 'capsule') throw new Error(`the leading edge is a ${s.kind}`);
     const ax = s.x1 - s.x0;
     const ay = s.y1 - s.y0;

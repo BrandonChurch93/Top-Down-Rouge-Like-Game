@@ -3,9 +3,10 @@
 // its last hit; and the bodies that died, for as long as a painted death may take. A painter keeps no memory:
 // what it needs of a body's past, the scene hands it on the item. Everything here counts in ticks of the
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
-import { planTable, settingNumber } from '../../data/index';
+import { pickNumber, planTable, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
 import type { Enemy, State } from '../../sim/contract/index';
+import { STATUS_FROZEN } from './kinds';
 import { RATIO } from './standin-style';
 
 const CLASS_COLUMN = 'Enemy class';
@@ -94,21 +95,21 @@ export function facingDeadShare(): number {
 }
 
 /**
- * The seconds from one turn of an ENEMY's body to its next, at the least: a name of the scene's own.
+ * The seconds from one turn of an ENEMY's body to its next, at the least: the data's pick
+ * `enemy_turn_hold_s`, read by its name (pipeline/picks.where.tsv; the lead's order of Dec 3, 2026, 11:39 PM
+ * MT: a pick may be a number the plan lends, here the plan's own value of `facing_flip_s`,
+ * game-plan/BALANCE-feel.md l.520, as it stands before the row of the overrides).
  * PICK, RULED by the lead on Dec 3, 2026, 11:20 PM MT, point 1 ("AN ENEMY'S TURN STAYS AS IT IS TODAY. Its
  * hold between two turns keeps today's 0.10 s by a name of the scene's own"): until that day the hold read
- * the mount's `facing_flip_s` (game-plan/BALANCE-feel.md l.520, 0.10 s in the plan), the scene's pick for a
- * thing the plan has no line for. The manager's BUILD-38 took that setting to no time for the RIDER ("A turn
- * narrows the rider by nothing"; the plan narrows no other body: ENEMIES-bosses.md l.220,
- * ENEMIES-behaviours.md l.618), by one row of pipeline/OVERRIDES.tsv; the enemies keep the plan's value, so
- * that no enemy's picture changes. The number stands here because the made data keeps the plan's value in
- * its provenance alone, which no module of the game carries (src/data/index.ts l.4);
- * tests/scenes/level/seam-bodies.test.ts and flip-none.test.ts hold it to that provenance, so it cannot
- * part from the plan's line unseen. To undo: a setting of the data for it, read here by its name.
+ * the mount's `facing_flip_s`, the scene's pick for a thing the plan has no line for. The manager's BUILD-38
+ * took that setting to no time for the RIDER ("A turn narrows the rider by nothing"; the plan narrows no
+ * other body: ENEMIES-bosses.md l.220, ENEMIES-behaviours.md l.618), by one row of pipeline/OVERRIDES.tsv;
+ * the enemies keep the plan's value, so that no enemy's picture changes. The scene types no number for it:
+ * tests/scenes/level/seam-bodies.test.ts and flip-none.test.ts hold the read to the plan's line.
+ * To undo: another name of the data.
  */
-export const ENEMY_TURN_HOLD_S = 0.10;
 export function enemyTurnHoldS(): number {
-  return ENEMY_TURN_HOLD_S;
+  return pickNumber('enemy_turn_hold_s');
 }
 
 /**
@@ -205,6 +206,10 @@ interface Memo {
   radius: number;
   body: string;
   form: Enemy['form'];
+  /** Whether the rules showed it held in ice (Enemy.shown, STATUS_FROZEN of kinds.ts) at the tick it was last seen alive. */
+  frozen: boolean;
+  /** The first tick of the hold in ice that stands, as the scene saw it; undefined while it is not held. */
+  frozenSince: number | undefined;
 }
 
 /** A body that died, as the scene lists it for a painter. */
@@ -221,6 +226,12 @@ export interface DeadBody {
   facing: 1 | -1;
   since: number | undefined;
   hitAt: number | undefined;
+  /**
+   * Whether it died inside a Freeze (kit/REQUESTS.md R105): the rules showed it `frozen` at the last tick
+   * the scene saw it alive. A Freeze laid on the very tick of the death is not seen: the scene looks at a
+   * body once a tick, after the tick's events, and a body that died is no longer looked at.
+   */
+  frozen: boolean;
 }
 
 export class BodyMoments {
@@ -239,7 +250,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular' };
+      m = { seen: tick, facing: 0, turnedAt: tick, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -263,6 +274,7 @@ export class BodyMoments {
       facing,
       since: known ? known.since : body!.onScreenTick >= 0 ? body!.onScreenTick : undefined,
       hitAt: m ? m.hitAt : undefined,
+      frozen: m !== undefined && m.frozen,
     };
     this.dead.push(dead);
     return dead;
@@ -276,7 +288,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form };
+        m = { seen: now, facing: 0, turnedAt: now, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -284,6 +296,11 @@ export class BodyMoments {
       m.body = e.body;
       m.form = e.form;
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
+      m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
+      // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold
+      // laid anew after a thaw has its own first tick.
+      if (!m.frozen) m.frozenSince = undefined;
+      else if (m.frozenSince === undefined) m.frozenSince = now;
       if (m.facing === 0) {
         m.facing = facingAtFirst(e, rider.x);
         // The first look is no turn: the body may turn on its next tick.
@@ -314,6 +331,14 @@ export class BodyMoments {
   facingOf(id: number, now: number): -1 | 0 | 1 {
     const m = this.memo.get(id);
     return m && m.seen === now ? m.facing : 0;
+  }
+
+  /**
+   * The first tick of the hold in ice a living body is in, as the scene saw it (kit/REQUESTS.md R104), or
+   * undefined: it is not held, or the scene has not looked at it yet.
+   */
+  frozenSinceOf(id: number): number | undefined {
+    return this.memo.get(id)?.frozenSince;
   }
 
   /** The tick of the body's last hit, where it was hit. */

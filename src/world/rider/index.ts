@@ -10,7 +10,7 @@
 // It keeps no memory and reads no clock but `sink.now`: the same run gives the same pictures, live or replayed.
 // Where the layers join is rig.json, made from the pictures by assets-src/rider/build-rig.py.
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
-import { proseNumber, settingNumber } from '../../data/index';
+import { proseNumber, settingNumber, settings } from '../../data/index';
 import { stepHz } from '../../sim/contract/ticks';
 import * as world from '../index';
 import { lineColour, lineNumber, regularClipTable } from '../bodies/plan';
@@ -24,9 +24,31 @@ export const MOUNT = 'mount-destrier';
 export const KNIGHT = 'rider';
 /** The contact shadow every body stands on (assets-src/body-common/, made by code). */
 export const SHADOW_FRAME = 'body-common/shadow';
+/**
+ * The form of the scene's second item of the kind `rider` (kit/REQUESTS.md R85, R86; the lead's word of Dec 4,
+ * 2026, 3:45 AM MT): listed among the floor paint while his own item says `risen`, under the gems, the gold,
+ * every body and him, with his item's place, flags, state, `stateSince` and `until`. For it the painter lays the
+ * ring of the safety after a rise and nothing else.
+ */
+export const SAFETY_RING = 'safetyRing';
+/** The ring's segment and the rising fleck of that safety (assets-src/rider/build-rig.py, `aura_pieces`). */
+export const SEGMENT_FRAME = `${MOUNT}/aura-segment`;
+export const FLECK_FRAME = `${MOUNT}/aura-fleck`;
+/**
+ * What this painter lays ABOUT him and not ON him: the shadow under him, the ring's segment on the ground, the
+ * rising fleck (the lead's ruling of Dec 4, 2026, 8:23 AM MT: `The count is of what is laid ON him: his body, his
+ * mount, the outline, the gold light on his body. What the painter lays ABOUT him ... is left out`). Every other
+ * frame it lays is a key of his body or his mount, or that key's flash, dark edge or light. A measure of the
+ * painted knight leaves this list out and types no frame name (tests/sim/rider/knight-reach.ts); a frame the
+ * painter lays about him from now on is named here (held by tests/world/rider/about-him.test.ts).
+ */
+export const ABOUT_HIM_FRAMES: readonly string[] = [SHADOW_FRAME, SEGMENT_FRAME, FLECK_FRAME];
 
-/** Where the layers join on one key of the horse; `rise` (L) and `lean` (radians) are the knight's on that key. */
-interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; maneRot: number; rise: number; lean: number }
+/**
+ * Where the layers join on one key of the horse; `rise` (L) and `lean` (radians) are the knight's on that key.
+ * `muzzle`: the front of the horse's nose on that key, measured on the key's picture (build-rig.py, `muzzle_of`).
+ */
+interface Join { seat: number[]; withers: number[]; poll: number[]; dock: number[]; muzzle: number[]; maneRot: number; rise: number; lean: number }
 const RIG = rigJson as unknown as {
   gallop: string[]; halt: string[]; states: Record<string, Join>;
   mane: string[]; tail: string[]; cape: string[]; capeHang: string[]; collar: number[];
@@ -35,10 +57,20 @@ const RIG = rigJson as unknown as {
   rear: string[]; fall: string[];
   fallPlay: { horse: [number, string][]; fly: number; land: number[]; arc: number; turn: number[] };
   /** The painter's picks of the look, each Brandon's lever (rig-marks.json, `look`). */
-  look: { flashCap: number; auraShare: number; auraSheen: number; auraLeast: number; auraWide: number; auraRounds: number };
+  look: Look;
 };
+/** The painter's picks of the look (rig-marks.json, `look`, where each is told). */
+export interface Look {
+  flashCap: number;
+  auraFallL: number; auraGlaze: number; auraHigh: number; auraLow: number; auraBreathS: number; auraOutS: number;
+  ringSlots: number; ringCover: number; ringAlpha: number; ringGold: number; ringThin: number; ringEdge: number; ringEdgeAlpha: number;
+  fleckCount: number; fleckOfRing: number; fleckLifeS: number; fleckLeast: number; fleckAcrossL: number; fleckTall: number; fleckAlpha: number; fleckLight: number; fleckGold: number;
+  fleckOfGround: number; fleckHoofRise: number; fleckThin: number; fleckSpreadL: number; fleckCrownRise: number; fleckHelm: number; fleckOverMost: number;
+}
 
 const WHITE = 0xffffff;
+/** The most a colour's channel holds. */
+const BYTE = 0xff;
 const PER_CENT = 100;
 /** A whole turn of a swing, in radians: a unit of angle, not a number of the game. */
 const TURN = Math.PI * 2;
@@ -50,6 +82,16 @@ const RING_LAYS = 12;
 const HALF = 0.5;
 /** A thrown thing's rise over its flight is s(1 - s), a quarter at the middle: times this it is 1 there. Not a number of the game. */
 const ARC_PEAK = 4;
+/** A quarter of a turn: a unit of angle. */
+const QUARTER_TURN = TURN / 4;
+/** The share of a turn by which each fleck's place steps from the one before: the golden section, so that no two share a place. */
+const STEP = (Math.sqrt(5) - 1) / 2;
+const frac = (v: number): number => v - Math.floor(v);
+/** A number of the data by its name where the data holds it, and nothing where it does not (a name that a later rev of the data makes). */
+function named(name: string): number | undefined {
+  const s = (settings as unknown as Record<string, { kind?: string; value?: unknown } | undefined>)[name];
+  return s && s.kind === 'number' && typeof s.value === 'number' ? s.value : undefined;
+}
 
 /** What the rider's painter reads of the plan, each by its name. */
 export interface RiderPlan {
@@ -92,17 +134,18 @@ export interface HurtPlan {
   safetyTicks: number;
 }
 
-/** The golden aura of the safety after a rise (game-plan/SCREENS-run.md l.1130, l.1143): reaches in L, a colour, two shares. */
+/**
+ * The gold of the safety after a rise (game-plan/SCREENS-run.md l.1130, l.1143; work/manager/BUILD-43.md, 5).
+ * `gold`: the one gold the plan's lines name, `elite_rim_gold_rgb`. `acrossL`: the ring's width across,
+ * `revive_aura_across_L` (game-plan/LEAD-RULINGS.md l.658, LR499: `The aura is 3 L across`); nothing where the
+ * data holds no such name yet, and then no ring is laid. `riseL`: how high above the ground his picture reaches,
+ * `rider_picture_reach_up_L` (kit/addenda/018, l.11), the height the flecks rise to; nothing where the data
+ * holds no such name yet, and then the painter measures it on the knight's own frame.
+ */
 export interface AuraPlan {
-  /** How far outside his paint the aura reaches at its least and at the tick of the rise. */
-  leastL: number;
-  wideL: number;
   gold: number;
-  /** The share of one lay round him, and the share of gold added over his own layers (rig.json, `look`). */
-  share: number;
-  sheen: number;
-  /** How many rounds of lays lie round him, the outermost at the reach, the others at even shares of it inward. */
-  rounds: number;
+  acrossL: number | undefined;
+  riseL: number | undefined;
 }
 
 let plan: RiderPlan | null = null;
@@ -143,18 +186,7 @@ export function riderPlan(): RiderPlan {
     },
     deathTicks: settingNumber('death_moment_s') * hz,
     flashTicks: proseNumber('flash_hit_pulse_s') * hz,
-    aura: (() => {
-      // PICK (game-plan/SCREENS-run.md l.1130, `glowing with a clear golden safety aura`; l.1143, it `wraps the
-      // mount itself`; the manager's BUILD-31 (e): golden, on the mount's own picture, nothing of it on the
-      // floor as a closed loop or a glow. The plan names no colour and no width of it): the gold is the one gold
-      // the plan's lines name, `elite_rim_gold_rgb`; the aura hugs his contour and reaches `look.auraLeast`
-      // times as far as the hurt's outline at its widest (never under once, so it is never the thinner of the
-      // two pictures of a safety), and `look.auraWide` times at the tick of the rise. To change it for Brandon's eye:
-      // `look` of rig-marks.json.
-      const outline = lineNumber('edge_dark_L') - lineNumber('edge_dark_inside_L')
-        + lineNumber('edge_dark_L') + lineNumber('edge_dark_L') + lineNumber('edge_ivory_L') + lineNumber('edge_ivory_L');
-      return { leastL: outline * RIG.look.auraLeast, wideL: outline * RIG.look.auraWide, gold: lineColour('elite_rim_gold_rgb'), share: RIG.look.auraShare, sheen: RIG.look.auraSheen, rounds: RIG.look.auraRounds };
-    })(),
+    aura: { gold: lineColour('elite_rim_gold_rgb'), acrossL: named('revive_aura_across_L'), riseL: named('rider_picture_reach_up_L') },
   };
   return plan;
 }
@@ -231,7 +263,7 @@ export interface RiderPose {
   dy: number;
   /** The width of the pale line of the hurt's outline, in L; 0 where none is laid. */
   hurt: number;
-  /** How far the golden aura of a rise reaches outside his paint, in L; 0 where none is laid. */
+  /** The gold of the safety after a rise as a share of its most, with Flashing on (`auraLight`); 0 where none is laid. */
   aura: number;
   /**
    * The death moment: the knight out of the saddle. `key` one of the fall's two, laid at `at` (L from the
@@ -262,20 +294,102 @@ export function hurtWidth(m: RiderMoment, now: number, h: HurtPlan): number {
 }
 
 /**
- * The golden aura's reach at a moment: laid while the rider's item says `state` 'risen' (the scene's word while
- * the rules hold the safety of a rise: `until` = the rules' `rider.reviveSafetyUntil`, `stateSince` = the tick
- * of `revived`; src/contracts/world.ts, agreed with the scene's builder Dec 3, 2026). PICK (SCREENS-run.md
- * l.1130 gives its length, `revive_safety_s`, and no motion): it stands widest on the tick of the rise and
- * draws in to its least as the safety runs out, as the hurt's outline does, so its reach tells how much is
- * left; on the tick `until` it is gone. `steady` (Reduce Motion), and wherever the scene gives no `stateSince`:
- * one reach, the middle, from start to end.
+ * How strong the light added to his body in the safety after a rise is on a tick, as a share of its most (the
+ * gold laid as paint, the ring and the flecks do not breathe: they are laid at `auraOut`). It stands while the rider's item says `state`
+ * 'risen' (the scene's word while the rules hold the safety of a rise: `until` = the rules'
+ * `rider.reviveSafetyUntil`, `stateSince` = the tick of `revived`; src/contracts/world.ts) and is gone on the
+ * tick `until`. RULED (work/manager/BUILD-43.md, 5, point 3: `0.5 breathing to 0.3 once a second, and out over
+ * 0.15 s, a straight fall, the ring and the flecks with the light. With Flashing reduced or off nothing
+ * breathes. Under Reduce motion ... nothing breathes; the ring and his light stand steady`): it breathes on a
+ * cosine from its most (`look.auraHigh`) to `look.auraLow` and back once every `look.auraBreathS`, at its most
+ * on the tick of the rise, and falls straight to nothing over the last `look.auraOutS` of the safety. `still`
+ * (Flashing reduced or off, Reduce Motion), and wherever the scene gives no `stateSince`: one strength, the
+ * middle of the breath (PICK: the ruling says steady and names no strength; to change it, the line that says
+ * HALF below).
  */
-export function auraReach(item: WorldItem, steady: boolean, now: number, a: AuraPlan): number {
+export function auraLight(item: WorldItem, still: boolean, now: number, look: Look = RIG.look): number {
   if (item.state !== 'risen') return 0;
   if (item.until !== undefined && !(now < item.until)) return 0;
-  if (steady || item.until === undefined || item.stateSince === undefined || !(item.until > item.stateSince)) return (a.leastL + a.wideL) * HALF;
-  const left = Math.min(Math.max((item.until - now) / (item.until - item.stateSince), 0), 1);
-  return a.leastL + (a.wideL - a.leastL) * left * left;
+  const hz = stepHz();
+  const low = look.auraHigh > 0 ? look.auraLow / look.auraHigh : 1;
+  let share = (1 + low) * HALF;
+  if (!still && item.stateSince !== undefined && look.auraBreathS > 0) {
+    share = low + (1 - low) * (HALF + HALF * Math.cos(((now - item.stateSince) / (look.auraBreathS * hz)) * TURN));
+  }
+  return share * auraOut(item, now, look);
+}
+
+/**
+ * The going out of the gold of the safety after a rise, as a share: whole until `look.auraOutS` before the safety's
+ * end, then a straight fall to nothing on the tick `until`; nothing wherever the item does not say `risen`. The
+ * ring and the flecks are laid at this share: they go out with the light and do not breathe with it (PICK: the
+ * ring is paint on the floor and a fleck has its own life; a ring that dimmed with the breath was faint on the pale
+ * floor half of every second).
+ */
+export function auraOut(item: WorldItem, now: number, look: Look = RIG.look): number {
+  if (item.state !== 'risen') return 0;
+  if (item.until === undefined) return 1;
+  if (!(now < item.until)) return 0;
+  return look.auraOutS > 0 ? Math.min(Math.max((item.until - now) / (look.auraOutS * stepHz()), 0), 1) : 1;
+}
+
+/**
+ * A fleck of the safety after a rise: where it stands on the ground, in L from his place; how high above that it
+ * is; the share of its life that is spent; `under`: laid under his layers, so that it is seen only where it stands
+ * out over his contour; `thin`: its width as a share of a fleck's.
+ */
+export interface Fleck { x: number; y: number; lift: number; age: number; under: boolean; thin: number }
+
+/**
+ * The flecks of the safety after a rise on a tick (work/manager/BUILD-43.md, 5, part (c): `gold flecks or small
+ * flames that rise from the ring's segments and from him to about a rider's height, things in motion`; LR328 (2),
+ * game-plan/LEAD-RULINGS.md l.415). Told by the tick alone: no memory, no clock, no chance. Each of
+ * `look.fleckCount` places lives `look.fleckLifeS` again and again from the tick of the rise (`since`), each at its
+ * own share of that life, and none is laid that would have been born before the rise, so they come one after
+ * another through the first life. `look.fleckOfRing` of them stand on the ring's line (`ringL` from his place),
+ * inside a segment, and rise to between `look.fleckLeast` and the whole of `riseL`, quick at first. With no ring
+ * (`ringL` not given) all of them rise from him.
+ * THE FLECKS BORN OF HIM (the lead's ruling of Dec 4, 2026, 7:17 AM MT: `FEWER over him ... he reads as a rider on
+ * fire, and the capes sun is hidden ... the flecks born of him rise from his upper contour (helm, shoulders, croup)
+ * and from the ground at the hooves, thin over his body; the ring and the flecks round him stay as built`).
+ * `look.fleckOfGround` of them are born on the ground line through his place, within `halfL` either side of it:
+ * `look.fleckThin` of a fleck wide, and they rise no higher than `look.fleckHoofRise` of `riseL`, the height of the
+ * horse's legs. The others are born at his `crown`, the marks of his upper contour, each as [L along from his
+ * place, L above the ground], within `look.fleckSpreadL` either side of a mark; they rise by up to
+ * `look.fleckCrownRise` of `riseL` over it and are `under`: the painter lays them under his layers, so that they
+ * stand out over his contour and hide nothing of him. With no `crown` all of his own rise from the ground.
+ * To have them as built to RIDER 22: `fleckOfGround` 1, `fleckThin` 1, `fleckHoofRise` 1.
+ */
+export function flecksAt(since: number, now: number, ringL: number | undefined, halfL: number, riseL: number, look: Look = RIG.look, crown: readonly (readonly number[])[] = []): Fleck[] {
+  const out: Fleck[] = [];
+  const life = look.fleckLifeS * stepHz();
+  const n = look.fleckCount;
+  if (!(life > 0) || !(n > 0)) return out;
+  const ofRing = ringL === undefined ? 0 : Math.round(n * look.fleckOfRing);
+  for (let i = 0; i < n; i++) {
+    const u = (now - since) / life + frac((i + HALF) * STEP);
+    const lap = Math.floor(u);
+    // lap 0 began before the rise
+    if (lap < 1) continue;
+    const age = u - lap;
+    // its own three shares, anew at every life it lives
+    const m = i + lap * n + HALF;
+    const h1 = frac(m * STEP), h2 = frac(m * STEP * STEP), h3 = frac(m * STEP * STEP * STEP);
+    const top = riseL * (look.fleckLeast + (1 - look.fleckLeast) * h2);
+    const risen = 1 - (1 - age) * (1 - age);
+    if (i < ofRing && ringL !== undefined) {
+      const a = (((i % look.ringSlots) + (h1 - HALF) * look.ringCover) / look.ringSlots) * TURN;
+      out.push({ x: Math.cos(a) * ringL, y: Math.sin(a) * ringL, lift: top * risen, age, under: false, thin: 1 });
+    } else if (crown.length === 0 || h3 < look.fleckOfGround) {
+      out.push({ x: (h1 + h1 - 1) * halfL, y: 0, lift: top * look.fleckHoofRise * risen, age, under: false, thin: look.fleckThin });
+    } else {
+      // which mark, and how far beside it: both of the one share
+      const of = h1 * crown.length, k = Math.min(Math.floor(of), crown.length - 1);
+      const from = crown[k]![1]!;
+      out.push({ x: crown[k]![0]! + (2 * (of - k) - 1) * look.fleckSpreadL, y: 0, lift: from + top * look.fleckCrownRise * risen, age, under: true, thin: 1 });
+    }
+  }
+  return out;
 }
 
 /**
@@ -306,6 +420,52 @@ export function fallAt(item: WorldItem, sinceEnd: number | undefined, deathTicks
     at: [from[0]! + (play.land[0]! - from[0]!) * s, from[1]! + (play.land[1]! - from[1]!) * s - play.arc * ARC_PEAK * s * (1 - s)],
     rot: play.turn[0]! + (play.turn[1]! - play.turn[0]!) * s,
   };
+}
+
+/**
+ * The muzzle's point of the mount on one key of the horse (a name of rig.json's `gallop`, `halt` or `rear`), for
+ * a rider looking right: [L toward the muzzle, L down the screen] from the rider's place on the ground. Null for
+ * a name that is no key of the horse. For a rider looking left the first is times -1.
+ */
+export function muzzleOf(key: string): readonly number[] | null {
+  return RIG.states[key]?.muzzle ?? null;
+}
+
+/** The muzzle's point of the mount as it is drawn on a tick; see `muzzleAt`. */
+export interface Muzzle {
+  /** Where the front of the horse's nose is laid, in the world's L (y down the screen, over his place on the ground). */
+  x: number;
+  y: number;
+  /** The side the muzzle looks to: 1 to the right, -1 to the left. */
+  side: 1 | -1;
+  /** The key of the horse that is laid. */
+  key: string;
+}
+
+/**
+ * Where the mount's muzzle is drawn on a tick (BUILD-56, point 4: the frost breath is the mount's and leaves the
+ * muzzle; the lead's word of Dec 4, 2026, 11:18 AM MT). `item` is the rider's own item, `now` the sink's tick,
+ * `sinceEnd` the sink's own in the death moment: the same three the rider's painter reads, and the point is on
+ * the horse it lays with them. It reads the item and changes nothing, keeps no memory and reads no clock.
+ *  - At a gallop and at a halt: the point of the key laid on that tick. It moves from key to key (the head drops
+ *    as he stretches, nods at a halt), so a thing that leaves the muzzle asks on every tick.
+ *  - ON THE TICK HIS FACING CHANGES he is laid mirrored, whole (the data's `facing_flip_s` is 0, BUILD-38), and
+ *    the point stands on his other side at the same height on that one tick: a jump of twice its reach ahead.
+ *    What has already left the muzzle is the asker's and stays where it is in the world; this answers only where
+ *    the muzzle is now. (For a flip of any ticks the point follows the squashed width, as the horse does.)
+ *  - A hit throws his picture and the point with it (`rider_hit_recoil_L`); his place on the ground stays.
+ *  - IN THE DEATH MOMENT (`state` 'down'): the point of the key the horse is laid on, the rearing keys while he
+ *    rears, high over his place and little ahead of it, then the standing key's. The rules fire nothing then.
+ *  - Null for the item of the safety's ring (`form` SAFETY_RING), which lays no horse.
+ * The rules root the breath's sector at his place on the ground and aim it by his facing alone
+ * (src/sim/weapons/mutation.ts, `frost`); this point is where its paint may begin, and is no part of the hit.
+ */
+export function muzzleAt(item: WorldItem, now: number, sinceEnd?: number, p: RiderPlan = riderPlan()): Muzzle | null {
+  if (item.form === SAFETY_RING) return null;
+  const pose = poseAt(item, now, p, undefined, sinceEnd);
+  const at = muzzleOf(pose.state);
+  if (!at) return null;
+  return { x: item.x + pose.dx + at[0]! * pose.width, y: item.y + pose.dy + at[1]!, side: pose.width < 0 ? -1 : 1, key: pose.state };
 }
 
 export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(), m: RiderMoment = momentOf(item), sinceEnd?: number): RiderPose {
@@ -381,7 +541,7 @@ export function poseAt(item: WorldItem, now: number, p: RiderPlan = riderPlan(),
     }
   }
   // a rider at no health has no safety to show
-  const aura = down || fall ? 0 : auraReach(item, m.steady, now, p.aura);
+  const aura = down || fall ? 0 : auraLight(item, m.steady, now);
   // PICK (rule 7 of kit/addenda/012-sizes-and-lengths.md, l.42: the outline is of `the safety which that hit
   // starts`; the hit that felled him starts none, and through the safety of a rise no hit lands,
   // game-plan/GAME-PLAN-exact-rules.md l.95, G2): while the aura stands it is the safety's picture, and no
@@ -451,6 +611,26 @@ export interface Proof {
    * it was. The game gives none: since BUILD-38 the data's `facing_flip_s` is to be 0 and he is mirrored whole.
    */
   flipTicks?: number;
+  /** The look's levers changed for a sheet (rig.json, `look`): a proof page tries a strength without the rig being built anew. */
+  look?: Partial<Look>;
+  /**
+   * The ring of the safety after a rise laid in his OWN item, under his shadow: a proof page's stand-in for the
+   * scene's item of the form `safetyRing` until the scene lists it (R85). In the game the ring is that item's
+   * alone: in his own item it would lie over every body, the rider's layer being above theirs.
+   */
+  ring?: boolean;
+  /** A plan that is not the data's: the tests' own, and a proof page's where the data holds no width of the aura yet. */
+  plan?: RiderPlan;
+}
+
+/** A colour moved a share of the way from white to `to`, channel by channel: the gold of the ring and of a fleck, whose pieces are painted pale. */
+export function dyeToward(to: number, share: number): number {
+  let out = 0;
+  for (const shift of [16, 8, 0]) {
+    const c = (to >> shift) & BYTE;
+    out |= Math.round(BYTE + (c - BYTE) * share) << shift;
+  }
+  return out;
 }
 
 /**
@@ -461,8 +641,44 @@ export interface Proof {
 export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = true, line: FlashLine = FLASH_LINE, proof: Proof = {}): WorldPainter {
   let own: RiderPlan | undefined;
   return (given: WorldItem, sink: WorldSink): void => {
-    const p = proof.flipTicks === undefined ? riderPlan() : (own ??= { ...riderPlan(), flipTicks: proof.flipTicks });
+    const look: Look = proof.look ? { ...RIG.look, ...proof.look } : RIG.look;
+    const base = proof.plan ?? riderPlan();
+    const p = proof.flipTicks === undefined ? base : (own ??= { ...base, flipTicks: proof.flipTicks });
     const item = proof.alter ? proof.alter(given, sink.now ?? 0) : given;
+    // THE GOLD AFTER A RISE (work/manager/BUILD-43.md, 5). With Flashing reduced or off, and under Reduce Motion,
+    // nothing of it breathes: the player's word comes with the sink (src/contracts/world.ts, `flashing`; absent:
+    // the setting's own start, on), a proof page's own word goes before it.
+    const word = proof.flashing ?? sink.flashing;
+    const calm = (item.flags & world.FLAG.reduceMotion) !== 0;
+    const fallen = (item.flags & world.FLAG.down) !== 0 || item.state === 'down';
+    const light = fallen ? 0 : auraLight(item, calm || word === 'reduced' || word === 'off', sink.now ?? 0, look);
+    const left = fallen ? 0 : auraOut(item, sink.now ?? 0, look);
+    // Part (b), THE RING: `a broken gold ring 3 L across on the ground round the mount's ground point, in separated
+    // segments, moving with him, nothing filled, no glow on the floor` (LR290 (1), LR328 (1), (3),
+    // game-plan/LEAD-RULINGS.md l.377, l.415; l.658: `The aura is 3 L across`). `look.ringSlots` segments, each
+    // `look.ringCover` of its slot long and so never touching the next; paint and never added light. PICK (BUILD-43, 5,
+    // point 4, left to the painter): it stands at its whole width from the first tick and does not grow out of the
+    // rise's dashes (LR328 (2): no line that travels); it has their count and their angles, so each segment lies
+    // outside one dash, in line with it. It keeps its place and its strength on every tick until it goes out with
+    // the light, so neither Flashing nor Reduce Motion changes anything of it. PICK (the kit's gold as paint is close
+    // to the palest floor's own colour): under each segment the same piece lies once more, `look.ringEdge` of its
+    // width wider all round, in the rig's dark edge colour (`edge_dark_rgb`), so that the gold holds on a pale floor.
+    const ringOf = (): void => {
+      const f = frames(SEGMENT_FRAME);
+      const across = p.aura.acrossL;
+      if (!f || !(f.wL > 0) || across === undefined || !(left > 0) || !(look.ringSlots > 0)) return;
+      const r = across * HALF;
+      const k = ((r * TURN) / look.ringSlots) * look.ringCover / f.wL;
+      const tint = dyeToward(p.aura.gold, look.ringGold);
+      for (let i = 0; i < look.ringSlots; i++) {
+        const a = (i / look.ringSlots) * TURN;
+        // the piece is cut at the foot of its ring: a quarter turn back and it lies along the ring at the right hand
+        const x = item.x + Math.cos(a) * r, y = item.y + Math.sin(a) * r, thick = f.hL * k * look.ringThin, more = thick * look.ringEdge;
+        if (more > 0 && look.ringEdgeAlpha > 0) sink.picture(SEGMENT_FRAME, x, y, f.wL * k + more, thick + more, a - QUARTER_TURN, p.hurt.dark, look.ringEdgeAlpha * left, f.ax, f.ay);
+        sink.picture(SEGMENT_FRAME, x, y, f.wL * k, thick, a - QUARTER_TURN, tint, look.ringAlpha * left, f.ax, f.ay);
+      }
+    };
+    if (item.form === SAFETY_RING) { ringOf(); return; }
     // `sinceEnd` is WorldSink's own name since main fc03d98d (src/contracts/world.ts l.302; R79): the gate's
     // ticks since the run's end, absent while the run goes on; without it the fall shows its last picture.
     const sinceEnd = proof.sinceEnd?.(sink.now ?? 0) ?? sink.sinceEnd;
@@ -490,6 +706,7 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const w = pose.width;
     const side = w < 0 ? -1 : 1;
     // the shadow stays on the rider's place on the ground; the throw of a hit moves the picture only (LR69)
+    if (proof.ring) ringOf();
     const shadow = frames(SHADOW_FRAME);
     if (shadow) {
       const k = p.shadowWL / shadow.wL;
@@ -500,9 +717,24 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const f = frames(name);
       if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined);
     };
+    // Part (a), HIS BODY, A LIGHT WITH A SIDE (work/manager/BUILD-48.md, in the lead's mail of Dec 4, 2026, 6:12 AM
+    // MT: `The even band goes from his body. His body may keep gold only as a light with a side ... from above and
+    // behind him ... Gold on what faces up ... None on what faces down ... His own paint stays whole`). Each
+    // layer's `rim-<key>` frame holds that light (assets-src/rider/build-rig.py, `rim_of`: where the key's contour
+    // faces the light, falling inward, none in his own shade nor on the legs; white on the steel, the paint's own
+    // colour made lighter on the cloth, the hide and the hair) and is laid over the layer and its edge, and under
+    // every layer that lies over this one, so that no contour hidden by another layer shines through: first in
+    // the gold as paint at `look.auraGlaze`, then in the gold added as light at `look.auraHigh`. The added light
+    // alone breathes; the paint stands whole until both go out together (PICK: the lit steel is to read gold for
+    // the whole safety, at the breath's least too; light added to a pale place can only whiten it, so the gold is
+    // laid there as paint first, by the same frame; none of his own frames is dyed or changed).
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       one(`${part}/${key}`, at, rot);
       if (edged) one(`${part}/edge-${key}`, at, rot);
+      if (light > 0) {
+        if (look.auraGlaze > 0) one(`${part}/rim-${key}`, at, rot, look.auraGlaze * left, p.aura.gold);
+        if (look.auraHigh > 0) one(`${part}/rim-${key}`, at, rot, look.auraHigh * light, p.aura.gold, true);
+      }
     };
     // the knight rides the stride: lifted out of the saddle by the key's `rise`, leaning by its `lean` about
     // his seat; the cape hangs from his collar, which leans with him
@@ -527,14 +759,6 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       lay(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
       lay(`${KNIGHT}/flash-knight`, seat, join.lean);
     };
-    if (pose.aura > 0) {
-      // the golden aura of a rise, on his own picture and under all of it, nothing of it on the floor as a
-      // shape of its own: his layers' shapes in gold, laid at a share round him at the aura's reach and at
-      // even shares of it inward, each added to what lies under it (a light, so that it shows on a pale floor
-      // and on a dark one). The lays lie over each other, so the gold is brightest at his contour and thins
-      // outward.
-      for (let k = p.aura.rounds; k >= 1; k--) ring(pose.aura * k / p.aura.rounds, p.aura.gold, p.aura.share, true);
-    }
     if (hurt && pose.hurt > 0) {
       // the hurt's outline: first in the dark line's colour as far out as the dark line ends, then in the pale
       // line's as far as the pale line ends. All the dark ones lie under all the pale ones, so the two lines
@@ -544,9 +768,8 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       ring(h.fromL + pose.hurt + h.rimL, h.dark, 1);
       ring(h.fromL + pose.hurt, h.pale, 1);
     }
-    // what is laid over a layer: the gold of the aura added to it, and the hit's white shape at its share
+    // what is laid over a layer: the hit's white shape at its share
     const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
-      if (pose.aura > 0) one(`${part}/flash-${key}`, at, rot, p.aura.sheen, p.aura.gold, true);
       if (lit > 0) {
         one(`${part}/flash-${key}`, at, rot, lit);
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
@@ -566,8 +789,45 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       // l.212). The look `bare` lays the cape without it (CapeLook, above)
       rig.push([KNIGHT, pose.cape, collar, pose.capeRot, cape === 'edged'], [KNIGHT, 'knight', seat, join.lean, true]);
     }
+    // Part (c), THE FLECKS, each as paint and once more as light, so that it is gold on a pale floor and bright on
+    // a dark one. None under Reduce Motion (BUILD-43, 5, point 3: `no fleck flies`). They are small and apart: the
+    // edge of a danger mark under them is read between them. The height they rise to is the data's
+    // `rider_picture_reach_up_L`; where the data holds none yet, the top of the knight's own frame at a halt above
+    // the ground. PICK (no line of the plan gives a fleck a shape): a fleck dims as the root of its age runs out,
+    // whole at a quarter of its life, and draws in to half its width.
+    // THOSE BORN OF HIM (the lead's ruling of Dec 4, 2026, 7:17 AM MT, `flecksAt`): at his helm (`look.fleckHelm`
+    // of the knight's height over his seat), his shoulders (the collar) and his croup (the tail's dock), as the
+    // pose of this tick has them, LAID UNDER ALL HIS LAYERS: each is seen only where it stands out over his
+    // contour, so none of them hides his body or the cape's sun; and from the ground under him, thin and low,
+    // over his layers. The ring's flecks over his layers, as built.
+    const fleck = frames(FLECK_FRAME);
+    const flecks: Fleck[] = [];
+    if (left > 0 && !calm && fleck && fleck.wL > 0 && item.stateSince !== undefined) {
+      const halt = RIG.states[RIG.halt[0]!];
+      const knight = frames(`${KNIGHT}/knight`);
+      const horse = frames(`${MOUNT}/horse-${pose.state}`);
+      const riseL = p.aura.riseL ?? (halt && knight ? knight.ay * knight.hL + halt.rise - halt.seat[1]! : 0);
+      const helm = knight ? knight.ay * knight.hL * look.fleckHelm : 0;
+      const crown = pose.fall || !knight ? [] : [[seat[0]! + helm * sin, seat[1]! - helm * cos], collar, join.dock].map((at) => [(pose.dx + at[0]! * w), -(pose.dy + at[1]!)]);
+      flecks.push(...flecksAt(item.stateSince, sink.now ?? 0, p.aura.acrossL === undefined ? undefined : p.aura.acrossL * HALF, (horse ? horse.wL : 0) * HALF, riseL, look, crown));
+    }
+    const rising = (under: boolean): void => {
+      if (!fleck) return;
+      const tint = dyeToward(p.aura.gold, look.fleckGold);
+      for (const f of flecks) {
+        if (f.under !== under) continue;
+        const root = Math.sqrt(f.age);
+        const share = ARC_PEAK * root * (1 - root) * left;
+        const k = (look.fleckAcrossL * (1 - f.age * HALF)) / fleck.wL;
+        const x = item.x + f.x, y = item.y + f.y - f.lift;
+        sink.picture(FLECK_FRAME, x, y, fleck.wL * k * f.thin, fleck.hL * k * look.fleckTall, 0, tint, look.fleckAlpha * share, fleck.ax, fleck.ay);
+        sink.picture(FLECK_FRAME, x, y, fleck.wL * k * f.thin, fleck.hL * k * look.fleckTall, 0, tint, look.fleckLight * share, fleck.ax, fleck.ay, true);
+      }
+    };
+    rising(true);
     for (const l of rig) layer(...l);
     for (const l of rig) over(...l);
+    rising(false);
   };
 }
 

@@ -10,6 +10,9 @@ import { buildModules, checkReplay, createSim, ticksOf } from '../../../src/sim/
 import type { Modules, Sim } from '../../../src/sim/index';
 import { spied } from '../loop/doubles';
 import { BED_SEEDS, data, start } from './bed';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 /** The world tick at which the ride is said to be cleared: the first after the start. */
 const CLEAR = 1;

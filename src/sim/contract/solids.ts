@@ -7,8 +7,11 @@
 // a danger mark, a weapon of the player or a flier. A body's owner knows its fliers and asks nothing for them.
 // Who is stopped by each class, a map's wall among them: SOLID_STOPS below, the walls' seam (the lead's order
 // of Dec 3, 2026, 10:42 PM MT), and its words stopsGround, stopsFlier, stopsShot, fliersSolids.
-// PICK (l.326 names fliers; the contract's Enemy holds no word for one): no flag for a flier is added to a
-// body. Only its owner moves it, and a push is applied by its owner, so nobody else has to know.
+// A body in the air is said by its owner in Enemy.pose, 'air' (contract 3, E3 of types.ts: "a Flier, a boss
+// aloft: a body in the air passes over solids and over the ring wall"); absent = the ground. That is the
+// word a reader takes that must know a flier (the scene, for BUILD-57 9 (e): a flier is drawn over every
+// solid, GAME-PLAN-systems.md l.451); no second flag stands on a body. Nothing here reads it: only a body's
+// owner moves it, and a push is applied by its owner, so the helpers below ask nothing of a pose.
 //
 // One reading runs through the file: every solid is a spine thickened by a radius. A circle's spine is a
 // point; a capsule's runs from its centre less (hx, hy) to its centre plus (hx, hy). No function here works
@@ -38,6 +41,8 @@ export interface SolidStops {
   fliers: boolean;
   /** An enemy's shot: it ends at the solid's near edge. */
   shots: boolean;
+  /** A mark that carries `Hazard.clip`: it is cut at the solid (clip.ts). A mark with no key is cut by none. */
+  clips: boolean;
 }
 
 /**
@@ -52,28 +57,36 @@ export interface SolidStops {
  *    walls"), a flier (BALANCE-feel.md l.332, flyers are "blocked only by outer map walls on Walled Courtyard
  *    and Bridge and by active arena rings") and an enemy's shot (ENEMIES-behaviours.md l.246, "stopped at
  *    first wall").
- *  - gate: PICK (the lead's, of Dec 3, 2026, 10:49 PM MT; BALANCE-feel.md l.307 says only "solid to the
- *    knight and ordinary enemies, passable only by an escaping Plunderer" and nothing of a flier, a shot or
- *    a mark): the reading is the wall's row, else 2.0 L of the perimeter leaks a shot, a Crow and a mark's
- *    picture. No gate is laid in this cut (the wall runs whole through a gate's place until the Plunderer's
- *    escape is built), so nothing reads the row yet; the clip of a mark (clip.ts) still reads the class
- *    'wall' alone and comes to the gate in the gate's rev, with the rider's own test of it
- *    (tests/sim/rider/walls-clip.test.ts holds a gate as no wall today). To undo: the row of a prop.
+ *  - gate: PICK (the lead's, of Dec 3, 2026, 10:49 PM MT, and the manager's BUILD-39 3 (c);
+ *    BALANCE-feel.md l.307 says only "solid to the knight and ordinary enemies, passable only by an
+ *    escaping Plunderer" and nothing of a flier, a shot or a mark): the reading is the wall's row, the
+ *    clip of a mark with it, else 2.0 L of the perimeter leaks a shot, a Crow and a mark's picture. To
+ *    undo: the row of a prop.
  *  - barrier: a ground body; a shot by the barrier's OWN word alone (`Barrier.stopsShots`, the Sand Ridge of
  *    ENEMIES-behaviours.md l.564), which stopsShot reads; never a mark's clip.
- * A MARK is stopped by no flag: only a hazard that carries `Hazard.clip` is cut, by the cards' own words
- * (ENEMIES-elites.md l.20), at a wall (clip.ts). A weapon of the player is stopped by none: no card names
- * a wall for one.
+ * A MARK with no key is stopped by none: only a hazard that carries `Hazard.clip` is cut, by the cards' own
+ * words (ENEMIES-elites.md l.20), at the solids whose row says `clips` (clip.ts reads clipsMark): a map's
+ * wall, and a gate as the wall; "never at field pillars", a prop or a barrier. A weapon of the player is
+ * stopped by none: no card names a wall for one.
  */
 export const SOLID_STOPS = {
-  small: { ground: true, fliers: false, shots: false },
-  medium: { ground: true, fliers: false, shots: false },
-  long: { ground: true, fliers: false, shots: false },
-  pillar: { ground: true, fliers: false, shots: false },
-  wall: { ground: true, fliers: true, shots: true },
-  gate: { ground: true, fliers: true, shots: true },
-  barrier: { ground: true, fliers: false, shots: false },
+  small: { ground: true, fliers: false, shots: false, clips: false },
+  medium: { ground: true, fliers: false, shots: false, clips: false },
+  long: { ground: true, fliers: false, shots: false, clips: false },
+  pillar: { ground: true, fliers: false, shots: false, clips: false },
+  wall: { ground: true, fliers: true, shots: true, clips: true },
+  gate: { ground: true, fliers: true, shots: true, clips: true },
+  barrier: { ground: true, fliers: false, shots: false, clips: false },
 } as const satisfies Record<SolidClass, SolidStops>;
+
+/**
+ * THE GATE (BALANCE-feel.md l.307, "passable only by an escaping Plunderer once its chase timer ends"): the
+ * one word `Solid.passableBy` holds, by its name, for whoever asks stopsGround on a Plunderer's behalf. Its
+ * asker hands it ONLY for a Plunderer whose escape clock has run out (gold_runner_escape_s,
+ * ENEMIES-behaviours.md l.488, "Do not escape before that clock expires"); until then he is asked as any
+ * ground body and the gate stops him as it stops all. The clock is his owner's; the contract keeps none.
+ */
+export const GATE_PASSER = 'plunderer' as const satisfies NonNullable<Solid['passableBy']>;
 
 /**
  * True when the solid stops a ground body. `passer` is the one word `Solid.passableBy` may hold: a body that
@@ -97,6 +110,11 @@ export function stopsFlier(solid: Solid): boolean {
  */
 export function stopsShot(solid: Solid): boolean {
   return SOLID_STOPS[solid.class].shots || (solid.class === 'barrier' && (solid as Barrier).stopsShots === true);
+}
+
+/** True when a mark that carries `Hazard.clip` is cut at the solid: a map's wall, and a gate as the wall. */
+export function clipsMark(solid: Solid): boolean {
+  return SOLID_STOPS[solid.class].clips;
 }
 
 /**

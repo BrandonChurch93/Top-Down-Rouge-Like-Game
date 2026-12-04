@@ -8,6 +8,9 @@ import { DANGER_MARK_KINDS, HAZARD_EFFECTS, HAZARD_MARK_KINDS, NEUTRAL_MARK_KIND
 import type { Hazard, HazardEffect, HazardMarkKind, Modules, State } from '../../../src/sim/index';
 import { BED_SEEDS, CAP_STEPS, bedRun, factLines, realModules } from './bed';
 import { markFaults, markLine, newMarkFacts, newMarkWatch } from './marks';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 /** His body's radius: the size of a mark that is only a mark here. */
 const BODY = settingNumber('rider_body_radius_L');

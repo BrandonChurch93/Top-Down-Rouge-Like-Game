@@ -1,0 +1,423 @@
+// The map wall's painter (src/world/floors/walls.ts): what it lays for a wall of the scene's list, that it
+// changes nothing, and that it is IN the game (the manager's BUILD-47 of Dec 4, 2026, 6:05 AM MT: the third
+// sheet confirmed as a working look, "a wall that is drawn"; the lead's order of 6:15 AM MT: THE SWITCH). Before
+// that word nothing of it was in the game (the lead's order of 1:06 AM MT), and the last three tests held
+// that; they are turned here to hold the switch. WORKING pictures, not approved. No size of the game is typed
+// here: the ground's bounds and the walls' depths below are the test's own boxes, and the frames' sizes are
+// the test's own pack.
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import type { WorldItem, WorldSink } from '../../../src/contracts/world';
+import { settingNumber, type SettingName } from '../../../src/data/index';
+import { demoScene } from '../../../src/scenes/level/dev/demo-state';
+import { MAP_WALL, MAP_WALL_IDS, blankItem } from '../../../src/scenes/level/kinds';
+import { SceneModel } from '../../../src/scenes/level/model';
+import type { Bounds } from '../../../src/sim/contract/types';
+import { WALL_LOOK } from '../../../src/world/floors/look';
+import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
+import { RAIL_FRAMES, WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { lookFor } from '../../../src/world/index';
+import { drop, hold } from '../../../src/world/sheets/pack';
+import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
+import { READ_MS, SUMS_MS } from './limits';
+
+const ROOT = join(import.meta.dirname, '..', '..', '..');
+const PART = 'walls-test';
+// The test's own ground and walls, in L: a box, a wall's half depth, how far a wall along x runs past a corner.
+const GROUND: Bounds = { x0: -10, x1: 14, y0: -6, y1: 8 };
+const HALF = 1.5;
+const PAST = 3;
+// The test's own pack: a run as long as the ground is wide (or tall), its anchor on the face line.
+const RUN_TOP = { wL: 24, hL: 2, ax: 0, ay: 0.75 };
+const RUN_LEFT = { wL: 1.5, hL: 14, ax: 0.8, ay: 0 };
+const CORNER = { wL: 1.25, hL: 1.75, ax: 0.9, ay: 1 };
+const frame = (f: { wL: number; hL: number; ax: number; ay: number }): object => ({ sheet: 0, x: 0, y: 0, w: 8, h: 8, ...f, from: [] });
+const PACK = { packer: 1, pack: 'walls-test', frames: { [`${PART}/${WALL_FRAMES.run.y0}`]: frame(RUN_TOP), [`${PART}/${WALL_FRAMES.run.x0}`]: frame(RUN_LEFT), [`${PART}/${WALL_FRAMES.corner.y0[0]}`]: frame(CORNER) } };
+
+interface Laid { what: string; x: number; y: number; sx: number; sy: number; colour: number; alpha: number; ax: number | undefined; ay: number | undefined }
+function sinkOf(laid: Laid[]): WorldSink {
+  return {
+    add: (shape: string, x: number, y: number, sx: number, sy: number, _rot: number, colour: number, alpha: number) => { laid.push({ what: shape, x, y, sx, sy, colour, alpha, ax: undefined, ay: undefined }); },
+    picture: (name: string, x: number, y: number, sx: number, sy: number, _rot: number, tint: number, alpha: number, ax?: number, ay?: number) => { laid.push({ what: name, x, y, sx, sy, colour: tint, alpha, ax, ay }); },
+    now: 0,
+  } as unknown as WorldSink;
+}
+/**
+ * A wall as the scene lists it: its middle, half its run in x2 or y2, half its depth in `size`, and the legal
+ * ground it stands on (R80: `bounds`, the state's own; `ground` null: an item that carries none). A wall along
+ * x runs `past` beyond each corner (the scene: by the deeper of the two walls it meets), so its ends are not
+ * the corners.
+ */
+function wall(side: WallSide, ground: Bounds | null = GROUND, past = PAST, on: Bounds = ground ?? GROUND): WorldItem {
+  const along = side === 'y0' || side === 'y1';
+  const lo = along ? on.x0 ?? GROUND.x0! : on.y0 ?? GROUND.y0!;
+  const hi = along ? on.x1 ?? GROUND.x1! : on.y1 ?? GROUND.y1!;
+  const mid = (lo + hi) / 2;
+  const run = along ? (hi - lo) / 2 + past : (hi - lo) / 2;
+  const face = on[side]!;
+  const out = side === 'x0' || side === 'y0' ? -HALF : HALF;
+  const item = { ...blankItem(), kind: 'solid', look: 'wall', id: 0, x: along ? mid : face + out, y: along ? face + out : mid, x2: along ? run : 0, y2: along ? 0 : run, size: HALF };
+  return Object.freeze(ground === null ? item : { ...item, bounds: Object.freeze({ ...ground }) }) as unknown as WorldItem;
+}
+const painter = (side: WallSide | null) => wallPainter(PART, { side: () => side });
+/** How many of the dusk's steps lie over a place, of what a wall laid. */
+const stepsOver = (laid: Laid[], x: number, y: number): number => laid.filter((p) => p.what === 'box' && p.alpha === WALL_LOOK.beyond.stepAlpha && Math.abs(x - p.x) < p.sx / 2 && Math.abs(y - p.y) < p.sy / 2).length;
+
+describe('the map wall\'s working painter', () => {
+  it('fits a tile whole between two edges, and leaves it as it is where the ground is open', { timeout: SUMS_MS }, () => {
+    expect(fitted(5, 0, 24)).toBe(24 / 5);
+    expect(fitted(7, -6, 8)).toBe(7);
+    expect(fitted(30, 0, 24)).toBe(24);
+    expect(fitted(5, null, 24)).toBe(5);
+    expect(fitted(5, 0, null)).toBe(5);
+  });
+
+  it('lays nothing for an item that is no wall it knows, or that carries no legal ground (R80)', { timeout: SUMS_MS }, () => {
+    const laid: Laid[] = [];
+    painter(null)(wall('y0'), sinkOf(laid));
+    painter('y0')(wall('y0', null), sinkOf(laid));
+    expect(laid).toEqual([]);
+    expect(groundOf(wall('y0', null))).toBeNull();
+    expect(groundOf(wall('y0'))).toEqual(GROUND);
+  });
+
+  it('with no picture held, lays the dusk past the wall alone: first one box, the wall\'s own, past the legal ground; then its steps, every one inside that box', { timeout: SUMS_MS }, () => {
+    const laid: Laid[] = [];
+    painter('y0')(wall('y0'), sinkOf(laid));
+    const first = { what: 'box', x: 2, y: GROUND.y0! - HALF, sx: 24 + 2 * PAST, sy: 2 * HALF, colour: WALL_LOOK.beyond.colour, alpha: WALL_LOOK.beyond.alpha, ax: undefined, ay: undefined };
+    expect(laid[0]).toEqual(first);
+    expect(laid.length).toBeGreaterThan(1);
+    for (const p of laid.slice(1)) {
+      expect([p.what, p.colour, p.alpha]).toEqual(['box', WALL_LOOK.beyond.colour, WALL_LOOK.beyond.stepAlpha]);
+      expect(p.sx).toBeGreaterThan(0);
+      expect(p.sy).toBeGreaterThan(0);
+      expect(p.x - p.sx / 2).toBeGreaterThanOrEqual(first.x - first.sx / 2 - 1e-9);
+      expect(p.x + p.sx / 2).toBeLessThanOrEqual(first.x + first.sx / 2 + 1e-9);
+      expect(p.y - p.sy / 2).toBeGreaterThanOrEqual(first.y - first.sy / 2 - 1e-9);
+      expect(p.y + p.sy / 2).toBeLessThanOrEqual(GROUND.y0! + 1e-9);
+    }
+  });
+
+  it('the dusk falls by how far a place lies from the legal ground, the same from both walls of a corner: no line where two walls meet', { timeout: SUMS_MS }, () => {
+    const upper: Laid[] = [], left: Laid[] = [];
+    painter('y0')(wall('y0'), sinkOf(upper));
+    painter('x0')(wall('x0'), sinkOf(left));
+    const d = WALL_LOOK.beyond;
+    /** The steps begun at or under `far` from the ground. */
+    const want = (far: number): number => Math.max(0, Math.min(d.steps, Math.floor((far - d.fromL) / d.stepL + 1e-9) + 1));
+    const eps = d.stepL / 8;
+    // Straight past the upper face, and past the corner (as far from the side's face as from the upper one's).
+    for (let k = 0; k * eps < 2 * HALF - eps; k++) {
+      const far = k * eps + eps / 2;
+      expect(stepsOver(upper, 0, GROUND.y0! - far), `upper, ${far}`).toBe(want(far));
+      expect(stepsOver(left, GROUND.x0! - far, 0), `left, ${far}`).toBe(want(far));
+      // Across the line of the upper face, beside the corner: the upper wall's side of it and the left wall's.
+      expect(stepsOver(upper, GROUND.x0! - far, GROUND.y0! - eps / 4), `corner, upper's side, ${far}`).toBe(want(far));
+      expect(stepsOver(left, GROUND.x0! - far, GROUND.y0! + eps / 4), `corner, left's side, ${far}`).toBe(want(far));
+      // In the corner's own square the farther of the two counts.
+      expect(stepsOver(upper, GROUND.x0! - far, GROUND.y0! - HALF - eps / 2), `corner's square, ${far}`).toBe(want(Math.max(far, HALF + eps / 2)));
+    }
+    expect(want(2 * HALF - eps)).toBeGreaterThan(want(eps));
+  });
+
+  it('a wall across x stands its corners at the ground\'s corners by its item alone, where the wall it meets is the deeper (R80)', { timeout: SUMS_MS }, () => {
+    // Two walls of one ground whose ends lie at two places (the wall they meet is as deep, then deeper), and
+    // one of another ground: the corner and the run stand on the ground's corner every time, read from the item.
+    const other: Bounds = { x0: GROUND.x0! + 2, x1: GROUND.x1! + 2, y0: GROUND.y0! - 1, y1: GROUND.y1! };
+    hold(PACK as never);
+    try {
+      const p = painter('y0');
+      for (const [past, ground] of [[PAST, GROUND], [2 * PAST + HALF, GROUND], [PAST, other]] as const) {
+        const laid: Laid[] = [];
+        p(wall('y0', ground, past), sinkOf(laid));
+        const corner = laid.filter((q) => q.what === `${PART}/${WALL_FRAMES.corner.y0[0]}`);
+        const run = laid.filter((q) => q.what === `${PART}/${WALL_FRAMES.run.y0}`);
+        expect(corner, `${past}`).toHaveLength(1);
+        expect([corner[0]!.x, corner[0]!.y], `${past}`).toEqual([ground.x0, ground.y0]);
+        expect(run, `${past}`).toHaveLength(1);
+        expect([run[0]!.x, run[0]!.y, run[0]!.sx], `${past}`).toEqual([ground.x0, ground.y0, RUN_TOP.wL]);
+      }
+    } finally { drop(PACK as never); }
+  });
+
+  it('where the way is open along the wall (a null edge), the run is laid on its own step from end to end and no corner stands', { timeout: SUMS_MS }, () => {
+    const open: Bounds = { x0: null, x1: null, y0: GROUND.y0, y1: GROUND.y1 };
+    const laid: Laid[] = [];
+    hold(PACK as never);
+    try { painter('y0')(wall('y0', open, PAST, GROUND), sinkOf(laid)); } finally { drop(PACK as never); }
+    expect(laid.filter((q) => q.what.startsWith(`${PART}/corner`))).toEqual([]);
+    const run = laid.filter((q) => q.what === `${PART}/${WALL_FRAMES.run.y0}`);
+    const from = GROUND.x0! - PAST, to = GROUND.x1! + PAST;
+    expect(run.length).toBe(Math.ceil(to / RUN_TOP.wL) - Math.floor(from / RUN_TOP.wL));
+    for (const q of run) {
+      expect([q.y, q.sx]).toEqual([GROUND.y0, RUN_TOP.wL]);
+      expect(Math.abs(q.x / RUN_TOP.wL - Math.round(q.x / RUN_TOP.wL))).toBeLessThan(1e-9);
+    }
+    expect(Math.min(...run.map((q) => q.x))).toBeLessThanOrEqual(from);
+    expect(Math.max(...run.map((q) => q.x + q.sx))).toBeGreaterThanOrEqual(to);
+  });
+
+  it('lays the upper wall: the dusk, the run from corner to corner with its anchor on the face line, the foot\'s small things inside the ground, the corner on the ground\'s corner', { timeout: SUMS_MS }, () => {
+    const laid: Laid[] = [];
+    hold(PACK as never);
+    try { painter('y0')(wall('y0'), sinkOf(laid)); } finally { drop(PACK as never); }
+    expect(laid[0]!.what).toBe('box');
+    const pictures = laid.filter((p) => p.what !== 'box');
+    const run = laid.filter((p) => p.what === `${PART}/${WALL_FRAMES.run.y0}`);
+    expect(run).toHaveLength(1);
+    expect([run[0]!.x, run[0]!.y, run[0]!.sx, run[0]!.sy, run[0]!.ax, run[0]!.ay]).toEqual([GROUND.x0, GROUND.y0, RUN_TOP.wL, RUN_TOP.hL, 0, RUN_TOP.ay]);
+    const corner = laid[laid.length - 1]!;
+    expect([corner.what, corner.x, corner.y, corner.ax, corner.ay]).toEqual([`${PART}/${WALL_FRAMES.corner.y0[0]}`, GROUND.x0, GROUND.y0, CORNER.ax, CORNER.ay]);
+    // what lies between is the foot's: the kept floor's own frames (none is held here, so none is laid)
+    expect(pictures).toHaveLength(2);
+    expect(laid.indexOf(run[0]!)).toBeGreaterThan(laid.map((p) => p.what).lastIndexOf('box'));
+  });
+
+  it('lays a side wall as a top: its dusk ends at the ground\'s corners, its run stands on the ground\'s edge from the upper corner down', { timeout: SUMS_MS }, () => {
+    const laid: Laid[] = [];
+    hold(PACK as never);
+    try { painter('x0')(wall('x0'), sinkOf(laid)); } finally { drop(PACK as never); }
+    const boxes = laid.filter((p) => p.what === 'box');
+    expect(laid).toHaveLength(boxes.length + 1);
+    expect([laid[0]!.what, laid[0]!.x, laid[0]!.y, laid[0]!.sx, laid[0]!.sy]).toEqual(['box', GROUND.x0! - HALF, 1, 2 * HALF, 14]);
+    // every box of the dusk ends at the ground's corners
+    for (const b of boxes) expect([b.y - b.sy / 2, b.y + b.sy / 2]).toEqual([GROUND.y0, GROUND.y1]);
+    const last = laid[laid.length - 1]!;
+    expect([last.what, last.x, last.y, last.sx, last.sy, last.ax, last.ay]).toEqual([`${PART}/${WALL_FRAMES.run.x0}`, GROUND.x0, GROUND.y0, RUN_LEFT.wL, RUN_LEFT.hL, RUN_LEFT.ax, 0]);
+  });
+
+  it('stands the land\'s things past the wall under the dusk: laid before the first box, each past the run\'s own picture and inside the wall\'s box, none on the legal ground', { timeout: SUMS_MS }, () => {
+    // The test's own pack with every thing of WALL_LOOK.past in it, each of the test's own size.
+    const THING = { wL: 0.5, hL: 0.75, ax: 0.5, ay: 0.5 };
+    const things = [...new Set<string>(WALL_LOOK.past.frames)].map((f) => `floor-la1/${f}`);
+    const pack = { ...PACK, pack: 'walls-test-things', frames: { ...PACK.frames, ...Object.fromEntries(things.map((f) => [f, frame(THING)])) } };
+    hold(pack as never);
+    try {
+      for (const side of ['y0', 'x0'] as const) {
+        const laid: Laid[] = [];
+        painter(side)(wall(side), sinkOf(laid));
+        const stood = laid.filter((p) => things.includes(p.what));
+        expect(stood.length, side).toBeGreaterThan(0);
+        // under the dusk: every one of them before the first box
+        expect(laid.map((p) => p.what).indexOf('box'), side).toBe(stood.length);
+        for (const p of stood) {
+          expect(Math.abs(p.sx), side).toBe(THING.wL);
+          if (side === 'y0') {
+            // its foot (its anchor, the lower middle) past the run's own depth outward of the face, inside the wall's box
+            expect([p.ax, p.ay]).toEqual([0.5, 1]);
+            expect(p.y).toBeLessThan(GROUND.y0! - RUN_TOP.hL * RUN_TOP.ay);
+            expect(p.y).toBeGreaterThan(GROUND.y0! - 2 * HALF);
+            expect(p.x).toBeGreaterThanOrEqual(GROUND.x0! - PAST);
+            expect(p.x).toBeLessThanOrEqual(GROUND.x1! + PAST);
+          } else {
+            // its near side past the run's own depth outward of the face; along the wall inside the ground's corners
+            expect([p.ax, p.ay]).toEqual([0.5, 0.5]);
+            expect(p.x + THING.wL / 2).toBeLessThan(GROUND.x0! - RUN_LEFT.wL * RUN_LEFT.ax);
+            expect(p.x + THING.wL / 2).toBeGreaterThan(GROUND.x0! - 2 * HALF);
+            expect(p.y).toBeGreaterThanOrEqual(GROUND.y0!);
+            expect(p.y).toBeLessThanOrEqual(GROUND.y1!);
+          }
+        }
+      }
+    } finally { drop(pack as never); }
+  });
+
+  it('gives the same list for the same wall, whatever was laid before (it keeps nothing between two pictures)', { timeout: SUMS_MS }, () => {
+    const a: Laid[] = [], b: Laid[] = [];
+    hold(PACK as never);
+    try {
+      const p = painter('y0');
+      p(wall('y0'), sinkOf(a)); painter('x0')(wall('x0'), sinkOf([])); p(wall('y0'), sinkOf(b));
+    } finally { drop(PACK as never); }
+    expect(b).toEqual(a);
+  });
+});
+
+// R80 (kit/REQUESTS.md: "red test first (the painter's tests/world/floors/walls.test.ts), the scene's fill and
+// the painter's read in ONE trial"). This test asks the SCENE's own list, not an item built here: it is RED on
+// a tree whose scene does not fill `bounds` on its walls (the painter is handed no legal ground and lays
+// nothing), and green once the scene's fill rides the same tree. The ground is the Walled Courtyard's, read by
+// name; the view is put by its upper left corner, where two walls are in the picture.
+describe('R80: the scene\'s own walls carry the legal ground the painter reads', () => {
+  it('every wall the scene lists on a walled ground carries state.field.bounds on its item, and the painter lays each of them', { timeout: SUMS_MS }, () => {
+    const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+    const state = dev.state;
+    const half = settingNumber('courtyard_size_L') / 2;
+    const ground: Bounds = { x0: -half, y0: -half, x1: half, y1: half };
+    state.field.bounds = ground;
+    state.view.x = ground.x0!;
+    state.view.y = ground.y0!;
+    const model = new SceneModel();
+    model.tick(state, dev.events);
+    const walls = model.list(state, 0).filter((it) => it.kind === 'solid' && it.look === MAP_WALL).map((it) => ({ ...it }) as unknown as WorldItem);
+    const byId = new Map<number, WallSide>((Object.keys(MAP_WALL_IDS) as WallSide[]).map((side) => [MAP_WALL_IDS[side], side]));
+    expect(walls.map((w) => byId.get(w.id)).sort()).toEqual(['x0', 'y0']);
+    for (const w of walls) {
+      expect(groundOf(w), `the wall ${byId.get(w.id)} carries the legal ground`).toEqual(ground);
+      // the side the painter of the game reads from the item's own place is the side the scene's id names
+      expect(sideOf(w), `the wall ${byId.get(w.id)} by its own place`).toBe(byId.get(w.id));
+      const laid: Laid[] = [];
+      wallPainter(PART, { side: (item) => byId.get(item.id) ?? null })(w, sinkOf(laid));
+      expect(laid.length, `the painter lays the wall ${byId.get(w.id)}`).toBeGreaterThan(0);
+    }
+    // Read and not kept: the state's ground is as it was.
+    expect(state.field.bounds).toEqual({ x0: -half, y0: -half, x1: half, y1: half });
+  });
+});
+
+describe('the map wall is IN the game: the switch', () => {
+  const SIDES: readonly WallSide[] = ['x0', 'x1', 'y0', 'y1'];
+  /** The game's own part of the wall's pictures, as a pack of the test: the same frames' names, the test's sizes. */
+  const GAME = { packer: 1, pack: 'walls-game-test', frames: { [`${WALLS_PART}/${WALL_FRAMES.run.y0}`]: frame(RUN_TOP), [`${WALLS_PART}/${WALL_FRAMES.run.x0}`]: frame(RUN_LEFT), [`${WALLS_PART}/${WALL_FRAMES.run.x1}`]: frame(RUN_LEFT), [`${WALLS_PART}/${WALL_FRAMES.corner.y0[0]}`]: frame(CORNER) } };
+
+  it('the side of a wall is read from the item\'s own place against the legal ground it carries: no id is read', { timeout: SUMS_MS }, () => {
+    for (const side of SIDES) {
+      expect(sideOf(wall(side)), side).toBe(side);
+      // whatever id the scene gave it
+      expect(sideOf({ ...wall(side), id: 7 } as WorldItem), side).toBe(side);
+      // an item that carries no legal ground is no map wall
+      expect(sideOf(wall(side, null)), `${side} with no bounds`).toBeNull();
+    }
+    // where the way is open on its side there is no wall to read: a wall along the open edge is none of the ground's
+    expect(sideOf(wall('y0', { ...GROUND, y0: null }, PAST, GROUND))).toBeNull();
+    // a thing with no run (a pillar that happened to carry the ground) is no wall
+    expect(sideOf({ ...wall('y0'), x2: 0, y2: 0 } as WorldItem)).toBeNull();
+  });
+
+  it('the solids\' painter of the game hands a wall that carries the legal ground to the wall\'s painter, from the part walls-la1; a wall of the field that carries none is laid as before', { timeout: SUMS_MS }, () => {
+    const cls = wall('y0').look;
+    hold(GAME as never); registerSolids();
+    try {
+      const painter = lookFor('solid', cls, '');
+      expect(painter, 'the game names a painter for a solid of the look wall').not.toBeNull();
+      for (const side of ['y0', 'x0', 'x1'] as const) {
+        const game: Laid[] = [], own: Laid[] = [];
+        painter!(wall(side), sinkOf(game));
+        wallPainter(WALLS_PART, { side: () => side })(wall(side), sinkOf(own));
+        expect(game.some((p) => p.what === `${WALLS_PART}/${WALL_FRAMES.run[side]}`), `the run of ${side}`).toBe(true);
+        expect(game, `the wall ${side} is laid as the wall's painter lays it`).toEqual(own);
+      }
+      // a wall of the field (no legal ground on it): nothing of the map wall's part, and what the solids' rows lay for the class or nothing
+      const field: Laid[] = [];
+      painter!(wall('y0', null), sinkOf(field));
+      expect(field.filter((p) => p.what.startsWith(`${WALLS_PART}/`))).toEqual([]);
+      // Where the land has no row of the class the wall is never unseen: the plain flat (solids.ts, plainWall), boxes alone, on the item's own place.
+      if (!SOLIDS.some((r) => r.class === cls)) {
+        expect(field.length).toBeGreaterThan(0);
+        expect(field.every((p) => p.what === 'box')).toBe(true);
+      } else expect(field.filter((p) => p.what === 'box')).toEqual([]);
+    } finally { unregisterSolids(); drop(GAME as never); }
+    expect(lookFor('solid', cls, '')).toBeNull();
+  });
+
+  it('its folder holds a part.json for the land\'s pack, every frame the painter names with its "from", and no dev manifest', { timeout: READ_MS }, () => {
+    const dir = join(ROOT, 'assets-src', WALLS_PART);
+    expect(existsSync(join(dir, 'part.dev.json'))).toBe(false);
+    const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { part: string; pack: string; frames: { name: string; file: string; from: string }[] };
+    const floor = JSON.parse(readFileSync(join(ROOT, 'assets-src', 'floor-la1', 'part.json'), 'utf8')) as { pack: string };
+    expect(part.part).toBe(WALLS_PART);
+    expect(part.pack).toBe(floor.pack);
+    // Each run is cut along its length into pieces <run>_0, <run>_1, ... (the sheets' builder's word of Dec 4, 2026,
+    // 6:18 AM MT: a run in one frame left a sheet nearly empty); the painter lays them end to end. The corners whole.
+    const names = part.frames.map((f) => f.name);
+    // The lower wall too (the lead's answer to the fifth sheet, Dec 4, 2026, 7:36 AM MT: "YES, build it as on the sheet"):
+    // its run's pieces and its two towers.
+    const named: string[] = [...WALL_FRAMES.corner.y0, ...WALL_FRAMES.corner.y1];
+    for (const run of [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1, WALL_FRAMES.run.y0, WALL_FRAMES.run.y1]) {
+      const count = names.filter((n) => n.startsWith(`${run}_`)).length;
+      expect(count, `${run}: its pieces`).toBeGreaterThan(0);
+      for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
+    }
+    // The Bridge's rail (the lead's mail of Dec 4, 2026, 10:00 AM MT): its two runs' pieces and the river's tile.
+    for (const run of [RAIL_FRAMES.run.y0, RAIL_FRAMES.run.y1]) {
+      const count = names.filter((n) => n.startsWith(`${run}_`)).length;
+      expect(count, `${run}: its pieces`).toBeGreaterThan(0);
+      for (let k = 0; k < count; k++) named.push(`${run}_${k}`);
+    }
+    named.push(RAIL_FRAMES.river);
+    expect([...names].sort()).toEqual([...named].sort());
+    for (const f of part.frames) {
+      expect(existsSync(join(dir, f.file)), f.file).toBe(true);
+      expect(existsSync(join(dir, f.from)), `${f.name}: its "from" ${f.from}`).toBe(true);
+    }
+  });
+
+  it('each side wall\'s run holds its gate (O1121): as wide as the plan\'s gate, in the run\'s middle, a pier at each end, iron and its shade', { timeout: READ_MS }, () => {
+    // game-plan/BALANCE-feel.md l.307: the Walled Courtyard's gates stand "centred on its four walls", each
+    // escape_gate_width_L wide. The gate is painted into the run by assets-src/walls-la1/make.py, whose facts
+    // (make.json) are read here; `make.py --check` holds the pictures to those facts.
+    type Gate = { setting: SettingName; x_l: number; x_r: number; piers: { side: string }[]; bars: number; shade_lines: number };
+    type Run = { gate?: Gate; scale: number; wall_px: [number, number] };
+    const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { px_per_L: number; run_left: Run; run_right: Run };
+    for (const [name, run] of [['run_left', made.run_left], ['run_right', made.run_right]] as const) {
+      const gate = run.gate;
+      expect(gate, `${name}: its gate`).toBeDefined();
+      if (gate === undefined) continue;
+      const onePx = 1 / made.px_per_L;
+      expect(Math.abs((gate.x_r - gate.x_l) * run.scale / made.px_per_L - settingNumber(gate.setting)), `${name}: as wide as ${gate.setting}`).toBeLessThanOrEqual(onePx);
+      expect(Math.abs((gate.x_l + gate.x_r) / 2 * run.scale - run.wall_px[1] / 2), `${name}: in the run's middle, in px`).toBeLessThanOrEqual(1);
+      expect(gate.piers.map((p) => p.side)).toEqual(['first', 'last']);
+      expect(gate.bars).toBeGreaterThan(0);
+      expect(gate.shade_lines).toBeGreaterThan(gate.bars);
+    }
+  });
+
+  it('the lower wall\'s gate stands in the wall\'s outer face: a sill through the walk\'s depth, and no iron over the lower parapet\'s tops', { timeout: READ_MS }, () => {
+    // The manager's BUILD-53 by the lead's mail of Dec 4, 2026, 8:47 AM MT: "the gate's bars rise over the walk, so the
+    // lower gate reads as the upper gate's picture laid on". Read from make.json (rows of the take, 0 at the
+    // bound's line): the merlons of the lower parapet begin `walk - low_course_top` rows down the walk.
+    type Low = { rows_src_px: { walk: number; low_course_top: number }; gate: { iron_first_row_px?: number; sill_rows_px?: [number, number]; top_rows_px: [number, number] } };
+    const low = (JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: Low }).run_low;
+    const merlonTop = low.rows_src_px.walk - low.rows_src_px.low_course_top;
+    expect(low.gate.iron_first_row_px, 'the first row that holds iron').toBeDefined();
+    expect(low.gate.iron_first_row_px ?? -1).toBeGreaterThanOrEqual(merlonTop);
+    expect(Math.min(...low.gate.top_rows_px), 'the top rail').toBeGreaterThan(merlonTop);
+    expect(low.gate.sill_rows_px).toEqual([0, low.rows_src_px.walk]);
+  });
+
+  it('the lower gate\'s sill is no mossier than the walk beside it, and no dark line stands across the walk at an end of the bay', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 9:13 AM MT: "Two of your own faults I see at 100 percent and want in your next
+    // pass by script ...: the sill mossier than the walk beside it, and the dark upright line across the walk at each
+    // end of the bay." Read back by make.py from the made run (sill_facts), over the walk's clear rows.
+    type Sill = { moss_px_share: number; walk_beside_moss_px_share: [number, number]; line_columns_px: number };
+    const sill = (JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: { gate: { sill?: Sill } } }).run_low.gate.sill;
+    expect(sill, 'make.json reads the sill back').toBeDefined();
+    expect(sill?.moss_px_share ?? Infinity).toBeLessThanOrEqual(Math.max(...(sill?.walk_beside_moss_px_share ?? [0])));
+    expect(sill?.line_columns_px).toBe(0);
+  });
+
+  it('no dark upright joint stands on the lower wall under a pier\'s outer side: the run\'s own stones pass under the piers', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 10:30 AM MT, (b): "the joint under the piers by script in the same hand-in, if
+    // no new piece is made" (my own fault 4 on the tenth sheet). Read back by make.py from the made run (joint_facts).
+    type Joint = { columns_px: number; columns_as_the_run_px: number; of_px: number };
+    const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: { gate: { joint?: Joint }; pieces: { count: number } } };
+    const joint = made.run_low.gate.joint;
+    expect(joint, 'make.json reads the joint back').toBeDefined();
+    expect(joint?.columns_px).toBe(0);
+    expect(joint?.columns_as_the_run_px).toBe(joint?.of_px);
+    // no new piece: the lower run is cut into as many pieces as GATES 1 had
+    expect(made.run_low.pieces.count).toBe(4);
+  });
+
+  it('no code of src/ names the wall\'s painter but its own file and the solids\' painter, which hands it its walls', { timeout: READ_MS }, () => {
+    const files = (dir: string, out: string[] = []): string[] => {
+      for (const n of readdirSync(dir)) {
+        const p = join(dir, n);
+        if (statSync(p).isDirectory()) files(p, out); else if (/\.(ts|tsx|mjs|js)$/.test(n)) out.push(p);
+      }
+      return out;
+    };
+    const own = join(ROOT, 'src', 'world', 'floors', 'walls.ts');
+    const named = files(join(ROOT, 'src')).filter((p) => p !== own && /wallPainter|floors\/walls['"]|\.\/walls['"]|WALL_FRAMES/.test(readFileSync(p, 'utf8')));
+    expect(named.map((p) => p.slice(ROOT.length + 1).split('\\').join('/'))).toEqual(['src/world/floors/solids.ts']);
+  });
+
+  it('the painter, its dev page and its still script read no clock of the machine and no unseeded random number', { timeout: READ_MS }, () => {
+    const forbidden = [/Math\s*\.\s*random/, /Date\s*\.\s*now/, /performance\s*\.\s*now/, /new\s+Date\s*\(/, /\bsetInterval\s*\(/, /\bsetTimeout\s*\(/, /crypto\s*\.\s*getRandomValues/];
+    for (const file of [join('src', 'world', 'floors', 'walls.ts'), join('tests', 'world', 'floors', 'dev', 'walls.ts'), join('tests', 'world', 'floors', 'dev', 'walls-still.mjs')]) {
+      const hits = readFileSync(join(ROOT, file), 'utf8').split('\n').map((line) => line.replace(/\/\/.*$/, '')).filter((code) => forbidden.some((re) => re.test(code)));
+      expect(hits, file).toEqual([]);
+    }
+  });
+});
