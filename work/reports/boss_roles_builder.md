@@ -9,7 +9,7 @@ A seam is asked of me (J2) in one mail with the card's line; SIGNS A and SIGNS B
 
 | Interface | File | Seams |
 | --- | --- | --- |
-| `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit` |
+| `BeatSeams` (every role's seams extend it) | `src/sim/boss/beat.ts` | `begin`, `tick`, `beat`, `beatTick`, `hit`, `beatLaid` (SEAMS A, below: the role's word on the tick a beat is laid) |
 | `SkylordSeams` | `src/sim/boss/skylord.ts` | `lane`, `crashed`, `staggers`, `landed`, `struck`, `before`, `laneOf` |
 | `WarlordSeams` | `src/sim/boss/warlord.ts` | `standard`, `struck`, `raised`, `staggers` (answers `Stagger`), `called`, `clapper`, `rung`, `marksOf`, `riders`, `place` (addendum 014: the one place of its standard, asked once in `begin`) |
 | `RunnerSeams` | `src/sim/boss/runner.ts` | `stride`, `shies`, `halt`, `spill`, `patchLifeS`, `cooled`, `holds`, `pace`, `tips`, `landing`, `laid` |
@@ -36,10 +36,94 @@ beat's first tick and fills to the tell's end).
 
 Types of the answers (`Beat`, `BeatMark`, `Joint`, `BeatNow`, `BeatEnd`, `Ground`) are in `beat.ts` and
 re-exported from `role.ts`. The joint's words (`joint.next`): Skylord `drop|swoop|call|cross`, `perch`,
-`flight`, `rest`, `opening`; Warlord `call|roar|reave|muster`, `rest`, `opening`; Runner
+`flight`, `rest`, `opening`, `recovery` (SEAMS A, below: the Rookery Call's, asked on the tick its strike
+ends); Warlord `call|roar|reave|muster`, `rest`, `opening`; Runner
 `caltrop|flick|cart|gore`, `rest`, `opening`; Marksman `fan|burst|wall`, `fallback`, `rest`, `opening`;
 Bombardier `lob|roll|ring|barrel`, `rest`, `opening`. The test fixture: `roleFixture(make, name, strong, inLand?)`
 and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
+
+Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
+belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
+
+## SEAMS A: a joint at the Rookery Call's strike end, `beatLaid`, `Role.cardOf` (Dec 3, 2026, 6:19 PM MT)
+
+Revs on `agent/boss-2`, on LANES 507abdd3 (main fc03d98d): **3b99e2c5** (the red tests alone: 16 of 20 red
+on the code of c889fb69, MEASURED before the mend; the 4 green say what was already so), **1e751f2a** (the
+mend) and **86e4ebef** (one PICK's comment; no code moved). Asked by the first cards agent (SIGNS A) in its
+mail of 5:59 PM MT, asks (a) and (b); the lead's YES to a seams rev before the box readers, 6:12 PM MT.
+Files: `src/sim/boss/beat.ts`, `role.ts`, `skylord.ts`; `tests/sim/boss/beat-laid-recovery.test.ts` (new).
+
+### (a) The joint `recovery` of the Skylord (LA4-scorched-wastes.md l.124, l.128)
+
+The Skylord asks a joint on the tick the Rookery Call's strike ends (the shriek's hazard is spent on that
+tick), before the kit's recovery: `joint.next === 'recovery'`, `joint.last === 'call'`. `skylord.ts`
+`liftNow`.
+
+| The signature's answer | What the role does |
+| --- | --- |
+| none | The kit's recovery, its own seconds; it takes off; the land's rest. The same phases for the same ticks through a whole loop as with no signature (MEASURED by `phaseLog`, both fixtures). |
+| a beat, `instead: true` | Laid on that tick, the Skylord on the ground through it (`air` 'ground'); the kit's recovery is not played; at the beat's end it takes off and the land's rest follows (the joint `rest` is asked with the beat as the last). |
+| a beat, `instead: false` | The beat, then the kit's recovery whole (its joint asked again, the beat as the last), then the rest. |
+| a beat that skips | The recovery is left out: on that tick it has taken off into the rest. |
+| a beat with no way out | Not laid; the kit's recovery. `elsePlain` plays no plain attack in a recovery's place. |
+
+CHANGED FOR EVERY LAND, a PICK (`skylord.ts` l.589; ENEMIES-bosses.md l.457 "hit the Skylord before it
+lifts"): a hit's answer that waited through the cry's tell and strike (`BeatSeams.hit`, the Skylord's
+`struck`) is taken at the first joint after the strike, as at every joint, and that is now this one. The
+stand is on the ground from the tick the shriek ends, and the kit's recovery follows it; it was after the
+recovery. The seconds are the same, their order is not. MEASURED: every test of `tests/sim/boss` on main
+passes with it (the lands' signatures' own tests among them). UNKNOWN: the tests of branches not on main.
+
+WHAT THE FIRST CARDS AGENT'S TAKEOFF STILL NEEDS, not mine: the boom B183 is keyed to the Rookery Call's
+recovery and is said by the boss agent's look (`index.ts` `stoodFor`, `playingOf`). A beat laid `instead`
+at this joint is no phase 'recovery' of the bag, and `stoodFor` reads `role.kitOf(...)[inter.next].name`,
+which has no `recovery`: B183 would be silent (STATED from reading `index.ts` l.3022 to l.3046 of main
+fc03d98d; not run). With `role.cardOf(inter.next)` in that place, a beat laid `instead` at `recovery` is
+said as the cry's stand-in and its recovery says B183 on the wingbeats' first tick (STATED, by the reading
+of `beats.ts` `sayAct`; not run: `index.ts` is the boss agent's). Mailed to both.
+
+### (b) `BeatSeams.beatLaid(state, ctx, fight, body, now)`
+
+The role's word to the signature on the tick a beat is laid, once a beat: its marks lie, the bag holds it,
+no tick of it has been stepped (`beatTick` is first called on the tick after, as before). `now` is the
+beat's tell, from this tick to the tick its strike begins. Said from the one place a beat is laid
+(`beat.ts` `lay`), so of every way a beat comes: a joint's answer, an answer that waited, a hit's beat, a
+hit's beat that takes the place of one under way. Not said: of a stand, of a beat that skips, of a beat
+the role refused (no way out). Nothing of `beatTick` or of a beat's ticks is changed. Returns nothing.
+The name is not `laid`: the Runner's seams hold a `laid` of their own.
+
+### (c) `Role.cardOf(word)` (the boss agent's ask of 3:19 PM MT)
+
+The code of the kit card a word of the role's loop belongs to: an attack's word gives its card
+(`stamped`'s `cards`), a word that names a part of one card gives that card (`stamped`'s new third word,
+`parts`: the Skylord's `{ recovery: 'call' }`), every other word ''. Optional on `Role`; every role of the
+kit has it. Nothing of mine reads it; it is for the sender's look.
+
+### MEASURED
+
+- Before the mend: `tests/sim/boss/beat-laid-recovery.test.ts` 16 failed, 4 passed (3b99e2c5 on c889fb69's code).
+- 1e751f2a: the quick list and `tests/scenes/level` in one run: 176 files, 175 passed, 1 failed; tests
+  2730 passed, 1 failed, 10 skipped, 9 todo. The one red is the scene's `stampede.test.ts` l.88, the same
+  line as on LANES 507abdd3 (the rounding; the scene's d67ef210 mends it, STATED by the scene's agent).
+  `tsc --noEmit` clean.
+- 86e4ebef (a comment alone on 1e751f2a): `tsc --noEmit` clean; the three files `beat-laid-recovery`,
+  `skylord`, `beat`: 3 files, 147 passed, 2 todo. The whole run in a fresh worktree of 86e4ebef, niced, 6:18 to 6:37 PM MT: `npm test` 711 files, 710
+  passed, 1 failed; tests 10,881 passed, 1 failed, 1 expected fail, 46 skipped, 13 todo; plan-values and
+  `tsc --noEmit` passed inside it (the run reached vitest). The one red is the same scene's line
+  (`tests/scenes/level/stampede.test.ts` l.88, tick 1073, the rounding). `npm run build` exit 0.
+
+### PICKS
+
+1, `src/sim/boss/skylord.ts` l.589 (above).
+
+### NOT DONE
+
+- The older comments of `skylord.ts` name card S3's lines one too high (the plan's Recovery is l.456 and
+  "What the rider does" l.457 today; older comments say l.457 for "it takes off again"). Not swept in this
+  rev: my new comments carry today's lines.
+- The first loop's longer tell is added to every beat, one with no tell of its own too (the takeoff's
+  wingbeats begin that much after the ring in a first loop). Not asked in the mail; as it was.
+- The box readers (the lead's 5:27 PM table, item 5): the next rev.
 
 ## LANES: nothing of a lane hurts beyond its card's rectangle (BUILD-36; Dec 3, 2026, 5:47 PM MT)
 
