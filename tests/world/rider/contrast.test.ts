@@ -16,8 +16,10 @@ const proof = JSON.parse(read('assets-src/rider/proof/contrast.json')) as {
   plan: string; passAtLeast: number; percentile: number; reachPx: number; rigHeightPx: number;
   madeFrom: { sha256: string };
   atThePlansHeight: { patches: { patch: string; before: number; after: number; passes: boolean; keys: Record<string, { after: number }> }[] };
-  atTheWindows: Record<string, { patches: { after: number; passes: boolean }[] }>;
+  atTheWindows: Record<string, { pxPerL: number; patches: { patch: string; after: number; before: number; band: number; bare: number; passes: boolean }[] }>;
+  windowsFloor: { land: string; value: number; by: string };
 };
+const marks = JSON.parse(read('assets-src/rider/contrast-marks.json')) as { windowsFloor: { land: string; value: number; by: string } };
 
 describe('the contrast pass of the rider\'s edge', () => {
   it('is measured by the plan\'s own numbers, read out of the plan\'s line', () => {
@@ -72,5 +74,35 @@ describe('the contrast pass of the rider\'s edge', () => {
         if (strength === 1) expect(p.after, name).toBeGreaterThanOrEqual(proof.passAtLeast);
       }
     }
+  });
+
+  // The lead's ruling of Dec 4, 2026, 3:56 PM MT, point 3: `A marked floor at the windows on land 1: no patch's band
+  // under 2.5 (your least is 2.70, the iPad). A patch under it stops the bake and comes to me. A working pick for
+  // land 1 alone`. The number lies in assets-src/rider/contrast-marks.json and nowhere else; the script reads it,
+  // writes it into the proof and writes no proof at all when a patch lies under it.
+  it('holds the marked floor of the windows on land 1: the proof was measured against the mark that stands, and no patch\'s band lies under it', () => {
+    expect(marks.windowsFloor.land).toBe('la1');
+    expect(marks.windowsFloor.by).toContain('3:56 PM MT');
+    expect(marks.windowsFloor.value).toBeLessThan(proof.passAtLeast);
+    expect(proof.windowsFloor).toEqual(marks.windowsFloor);
+    for (const [name, w] of Object.entries(proof.atTheWindows)) {
+      for (const p of w.patches) expect(p.band, `${name}, ${p.patch}`).toBeGreaterThanOrEqual(marks.windowsFloor.value);
+    }
+  });
+
+  // The same ruling, point 2: `At the windows report TWO numbers a patch: the band as measured today (the dark edge
+  // against the ground) and the figure inside the edge against the same ground`.
+  it('says two numbers a patch at the windows: the band, and the figure inside the edge against the same ground', () => {
+    const said: string[] = [];
+    for (const [name, w] of Object.entries(proof.atTheWindows)) {
+      for (const p of w.patches) {
+        expect(p.band, `${name}, ${p.patch}`).toBe(p.after);
+        expect(p.bare, `${name}, ${p.patch}`).toBe(p.before);
+        for (const n of [p.band, p.bare]) expect(Number.isFinite(n) && n >= 1, `${name}, ${p.patch}`).toBe(true);
+      }
+      said.push(`${name} (${w.pxPerL} px a L), band / the figure inside the edge: ${w.patches.map((p) => `${p.patch} ${p.band.toFixed(2)} / ${p.bare.toFixed(2)}`).join('; ')}`);
+    }
+    expect(said.length).toBe(4);
+    console.info(`the knight at the windows' own pixels, the pass ${proof.passAtLeast}, the marked floor ${proof.windowsFloor.value}\n${said.join('\n')}`);
   });
 });
