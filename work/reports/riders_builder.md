@@ -6,7 +6,7 @@ read from `TZ=America/Boise date`.
 ## BOX LANES; LA4.9 ON MAIN; THE LEVELS' TABLE HELD FOR T35'S TIP (Dec 3, 2026, 5:53 PM MT)
 
 THE REV: agent/riders 48780836 = cf2e8c59 (da741d50 merged with main fc03d98d) + one commit, RIDERS BOX LANES.
-It holds one test and four lines of comment; no rule of the rider moves (bots/policy.ts differs in comment
+It holds one test and three lines of comment; no rule of the rider moves (bots/policy.ts differs in comment
 lines alone, so no ride of the gate moves by it: STATED, by reading the diff).
 
 THE LEAD'S ORDER (5:27 PM, the 22 lines that know a lane by `kind === 'capsule'`; mine is `threatShape`,
