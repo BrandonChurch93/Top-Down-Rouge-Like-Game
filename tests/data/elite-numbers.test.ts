@@ -8,6 +8,10 @@ import provenance from '../../src/data/provenance/views.json';
 type Names = Record<string, { read?: string; file: string; line: number }>;
 const prov = (provenance as unknown as { eliteAttacks: { cards: Record<string, { names: Names }>; counts: { cards: number; numbers: number } } }).eliteAttacks;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the named elites\' numbers in their own view', () => {
   it('gives every key of every card by name, with its plan file and line, and the class of the strike', () => {
     const cards = views.eliteAttacks.order;
@@ -30,5 +34,5 @@ describe('the named elites\' numbers in their own view', () => {
       expect(Object.keys(card.numbers).length, h).toBe(Object.keys(prov.cards[h]!.names).length);
     }
     expect(n).toBe(prov.counts.numbers);
-  });
+  }, READS_MADE_DATA_MS);
 });
