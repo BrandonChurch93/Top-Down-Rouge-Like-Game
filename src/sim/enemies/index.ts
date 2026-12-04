@@ -32,7 +32,7 @@ import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, marked } from './reads';
 import { onPost, outward, postOf } from './post';
 import type { Post } from './post';
-import { inSummonGrace, isSummon } from './summoner';
+import { holdSummon, inSummonGrace, isSummon } from './summoner';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
 export { SWITCHES, hookCap, planNumber, startGapS, warningBudget } from './plan';
@@ -1309,6 +1309,8 @@ function standStill(state: State, ctx: Ctx, e: Enemy): void {
     ai.graceHeld = ai.graceOf === e.onScreenTick ? (ai.graceHeld ?? 0) + 1 : 1;
     ai.graceOf = e.onScreenTick;
   }
+  // A Summoner's child: the grace of its appearance is a clock of the body too, and stands with it.
+  holdSummon(state, e);
   ai.until += 1;
   ai.cds = ai.cds.map((c) => (c > tick ? c + 1 : c));
   // A land rule's step that the hold caught stands with the body (Fae Glamour, l.597, "Freeze pauses a
@@ -1732,6 +1734,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
   const dt = 1 / ctx.data.stepHz;
   const defOf = (e: Enemy): BodyDef => bodyDef(ctx.data, e.body, e.form);
   const host: Host = {
+    graceOver: (e: Enemy): boolean => graceOver(state, ctx, e),
     mayStart(e: Enemy): boolean {
       if (!graceOver(state, ctx, e) || !onScreen(state, e) || heldBack(state, e)) return false;
       // A guard of a square (./post.ts): a hand's card begins on its post alone, while the knight is on the

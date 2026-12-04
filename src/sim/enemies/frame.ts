@@ -62,6 +62,15 @@ export interface Host {
    */
   mayStart(e: Enemy): boolean;
   /**
+   * The one reading of the arrival grace (BALANCE-feel.md l.399; ENEMIES-behaviours.md l.29), for every file
+   * that asks after it alone (a land rule's bracket; the lead, Dec 4, 2026, 1:19 PM MT: "the land rules' file
+   * keeps no reading of its own of the grace"): false until the body has been on screen for the grace, the
+   * ticks it was held inside it (a Freeze, a stun: BALANCE-build.md l.94, LR80) not counted; true from the
+   * tick the grace ends. Nothing of the screen now or of a boss's hold, which `mayStart` adds. The module's
+   * host (hostOf) always gives it; optional as the frame's later words are, for a bed's stand-in host.
+   */
+  graceOver?(e: Enemy): boolean;
+  /**
    * The land's WarningBudget (ENEMIES-behaviours.md l.38; BALANCE.md l.331): one count of places for every
    * card of the module and of every hand. A hand asks it on the tick a card would begin, after `mayStart` and
    * after every condition of its own: true, and one place is the body's from this tick, the tell's first,
