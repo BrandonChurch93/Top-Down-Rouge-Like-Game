@@ -24,7 +24,7 @@ once.
 THE MEND (`src/sim/enemies/index.ts`, goalIn and ofBoundary; the two lines of wayRound): the boundary is one
 wall (ENEMIES-behaviours.md l.25). Where the piece met or kept is a piece of the boundary (class wall or
 gate), the goal that lies in ANY piece of the boundary that stops this body lies in the wall. A prop or a
-pillar is asked alone, as before. No PICK: 153 marks in 22 files, as on BURROWER 2.
+pillar is asked alone, as before. No PICK: 152 marks in 22 files, as on BURROWER 2.
 
 TESTS (`tests/sim/enemies/flank-joint.test.ts`, 3; the real loop: createSim and sim.step with the real field
 and the real enemies, a rider that stands where the case puts him, no director):
