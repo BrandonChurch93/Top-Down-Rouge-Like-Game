@@ -2,6 +2,51 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev K: the hairline rules fade at their ends (BUILD-40 point 4); no test of mine on vitest's own time limit (the lead's rule of 1:22 AM MT). For t39. Dec 4, 2026, 2:08 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is a4aaee08eeddaa6c8e8a47c842737a9b9e566ee6, over rev J (f02b697c5cf06d158e36676d604f6ffcb9146dd6, in t38's list): 2fc9737e (the merge of b2aec761, the rules) and a4aaee08 (the limits). NOT A HAND-IN YET: t39's candidate still wants the carry of G2's 15 files and the app's `holds` (the lead's ruling of 1:48 AM MT), and its whole run on a scratch with `origin/trial/t38` by the lead's wait rule.
+
+THE FOUR PLACES: MEASURED `git diff --name-only f02b697c a4aaee08 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 0.
+
+### 1. The hairline rules fade at their ends (BUILD-40 point 4; the order of rev J's section 6, its third)
+
+- b2aec761354e68b2291159e44b6516009b4c7b3f (merged here by 2fc9737e). `src/ui/compose.ts` `sweepOf` reads a linear gradient whose colours do not all say their place, by the page's own rule (`stopsOf`): a first colour with no place is at the start, a last at the end, the ones between evenly between their placed neighbours; with no angle said the line goes from the top to the foot. The rule is then a `wash` of one line and the painter lays it as it lays the fog's soft side. Nothing of `src/ui/paint.ts` moved.
+- MEASURED (`npx vitest run tests/ui/rules.test.ts`, its own print): 16,319 pieces with no stroke are read as a line, in three forms (three colours 8,718; four colours 5,051; three colours and no angle 2,550), and the 60 with a stroke (the chest's ribbons). At the stance the files give, in the files that hold no fog, 9,697 rules are in sight and told, in 2,208 files of 37 screens.
+- Red first: 5 of 6 of `tests/ui/rules.test.ts` (the sixth is its red control); then 6 passed.
+- Tests of mine that said the old rule and now say the new, each named: three of `tests/ui/fog.test.ts` (a rule's gradient "is not drawn"; the count of the pieces left; the fog's count now knows a piece of the fog by its own colours, and prints the same 459 and 402) and one line of `tests/ui/scroll.test.ts` (l.69: a clip was a kit part's alone; a rule half out of a list keeps its box and carries the list as its clip, as the picture cut of rev J's section 6 has it). The first quick list after the mend was red by those two of scroll.test (pause on the sideways phone, defeat on the upright phone); mended, then green.
+- THE STILLS, before and now (a script; proved to differ): `out/work/rules-stills.mjs` takes four screens by `openLive` at the build before the mend and after; `/tmp/prove-rules.py` MEASURED on the stills: pause (wide) 711 of 2,073,600 px differ (0.03%); settings, Display (wide) 2,443 (0.12%); store (wide) 680 (0.03%); victory (upright phone) 3,099 of 3,013,524 (0.10%). On one rule of each, its row on the still: the step from the ground onto the rule's first column was 88.3, 73.0, 76.7 and 69.3 of 255 and is 2.7, 1.3, 0.7 and 1.3; off its last column was 89.0, 75.7, 76.7 and 68.0 and is 2.0, 0.7, 0.7 and 1.0; at the middle of settings' rule the colour is the same before and now, (139, 106, 37).
+- SEEN on two of the four sheets (settings, pause): the rule under the note and the two rules beside the title's diamond end softly where they stood as hard gold bars. The store's and Victory's sheets were measured and not looked at.
+- PICK (`src/ui/compose.ts`, at the `wash`): a piece with a stroke of its own (the chest's 60 ribbons) stays its first solid colour until its own rev, since the painter lays a wash with no stroke. To undo: drop the `stroke === null` and draw the stroke over the wash.
+- The PICK of rev J's section 6 at `sweepOf` (only where every colour says its place) is undone by this, as it said. OWED after this: the chest's ribbons, 60.
+- NOT DONE: a rule in a dead or dimmed control was not looked at; the four screens were opened by `openLive`.
+
+### 2. No test of mine stands on vitest's own time limit (the lead's rule of Dec 4, 1:22 AM MT, and his mail of 2:03 AM MT)
+
+- a4aaee08. `tests/ui/fit/patience.ts` names two least limits, `READS_FILES_MS` (60,000) and `RIDES_LOOP_MS` (240,000), and `patience(walk)` is the greater of the walk's own (its loaded time eight times over) and `READS_FILES_MS`. Before, 52 of the walks were under 60,000 (G3's count, STATED in its mail of 1:55 AM MT; not counted by me).
+- Two modules, each for a test file's first import: `tests/ui/fit/limit-files.ts` and `tests/ui/fit/limit-loop.ts` set the file's `testTimeout` (`vi.setConfig`). A test that names a limit of its own keeps it.
+- Laid in 81 test files of mine: 48 take the ride's (every file of `tests/app` but `tests/app/save/`, and the files of `tests/ui` that import `src/app`, `src/sim` or `src/core`), 33 the reader's. With the two new tests: MEASURED by `tests/ui/limits.test.ts`, its own print: "158 test files in tests/ui and tests/app; by import: 34 read files, 49 ride the loop; with no import: 75". The 75 are G2's, G3's and V1's or of a hand I could not tell; G3 lays the same import in 41 of its own (its mail of 2:06 AM MT, STATED) once this is on `agent/screens`.
+- THE LEAD'S THREE FILES (2:03 AM MT): `tests/ui/compose-icon.test.ts` and `tests/ui/carry.test.ts` are in the 81 (each test of them has now a limit of 60,000 ms at least: five of each by `patience`, the rest by the file's import); `tests/ui/own-words.test.ts` is G3's (it says so in its mail of 2:06 AM MT and lays the import there itself).
+- Red first: `tests/ui/limits.test.ts` and `tests/app/limits.test.ts`, 3 of 6 red with the floor and the two `vi.setConfig` taken out (a test's `task.timeout` read back in each kind of file; every walk held to the floor); then 6 passed. That `vi.setConfig` at a file's top moves the limit of the tests under it: MEASURED by a scratch test that waits 5,600 ms under a limit of 9,000 and passes (not kept).
+- PICK (`tests/ui/fit/limit-loop.ts`, `limit-files.ts`): one named number a file by its first import, not one a test: the easiest to undo (drop the import) and no test can be forgotten. A file that needs its own number names it test by test, as the walks do.
+- PICK: which file rides the loop is told by its folder and its imports, not by reading each test; a file of `tests/ui` that rides a loop without importing `src/app`, `src/sim` or `src/core` would have the reader's 60,000. None is known to me; not looked for one by one.
+
+### Measures
+
+- THE WHOLE RUN, on a4aaee08 itself (over the landed main 43ae4af6), in `dk-scroll`, niced (`nice -n 15`), 1:42 to 2:07 AM MT, ALONE but for this: two reads of one file with `rg` at 1:44 AM MT and the wait's own loop. `npm test` exit 0: **820 files passed of 820; 12,195 tests passed, 0 failed, 1 expected fail, 50 skipped, 9 todo** (1,334 s); `npm run build` exit 0 (tsc in it); `npm run hostcheck -- --no-build` last line "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."; `node tests/app/page-check.mjs only=<live|fresh|bar|menus|map>` each exit 0.
+- The quick list on the same tree before it (1:37 to 1:41 AM MT): 250 files passed of 250; 3,158 tests passed, 0 failed, 1 expected fail, 8 skipped; `npx tsc --noEmit` 0 lines.
+- NOT RUN: a whole run on a union with `origin/trial/t38` (not pushed yet when this was written); the newest kit's register with the rules was run before the landing (the scratch 4b2597e9 with the rules over it, 1:10 to 1:14 AM MT, where two of `tests/ui/scroll.test.ts` were red and then mended; not run whole again on that scratch).
+
+### PICKS (3)
+
+1. `src/ui/compose.ts`, at the `wash`: a piece with a stroke of its own stays flat (section 1).
+2. `tests/ui/fit/limit-files.ts`, `limit-loop.ts`: one named number a file (section 2).
+3. The same: a file's kind told by folder and imports (section 2).
+
+### NOT DONE
+
+- The carry of G2's 15 files into `src/ui/layouts/teach_captions` and the app's `holds` for `lessonNow` (ruled yes for t39, 1:48 AM MT); the sheets of the two looks for Brandon; the line on what the controller's lesson shows today on the iPad and the upright phone; the line on controller_lost's dim.
+- The chest's ribbons (60); the store's and Victory's rule sheets not looked at.
+
 ## Rev J: the items' own pictures on the screens (M12.14, O798); the radial grounds and the fog drawn as gradients (BUILD-39 5, BUILD-40 4); the Guide arrows told to the scene (BUILD-37 3 (f), 3 (c)); the Crow Sweep's chevron (O877); O876; the Defeat art; G3's 57fcd618 and 504581f9 and G2's ROWS 1 and O83 merged; over the landed t37. Dec 4, 2026, 1:33 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 0a2a61d6afa81c5c0ef8c204cc7af7b1761d8aeb, over rev I (code 5d1e4c9af51f3299ff97c4a3924428a7f5897482): d02b4f9d (the Crow Sweep's chevron), 1ad8ef04 (the merge of `agent/screens-3` 57fcd618f95ca842f1c386720e4d0d714001b585), 25a99568 (the merge of `agent/screens-2` cfd43bb616569a618b17571bcf177cacd379b225, which t37 also listed by itself), d6e0b04c (O876), 77ce0e16 (the merge of `agent/screens-2` 7350672aba777c6403860e2c62dbd34df41e77ab, O83), 01545d12 (the Defeat art), 9f473c17, be21f4da, 916e5d9e (the items' pictures), 411966e3 (the radial drawer), 650a2989 (the Guide arrows and the cued bodies), 2ba9ef26 (the fog and the picture cut), a37f1d2a (the merge of `agent/screens-3` 9c70527a815614fbfeaf14c47a2abfe135df1c6b, whose code is 504581f9), 450cdc61 (the merge of `agent/screens-2` 46c49094932cee8dae81a837b582443311c67e73, reports alone), 3769e2ba (carry's fifth test gets its named limit), ef559da2 (the merge of the landed main 43ae4af65b8599bed82c3db995d1442215cdc460, t37), 0a2a61d6 (the merge of `agent/screens-3` 0704eb4a4e59d98b31c001165adc946e8a78f7d9, G3's hand-in for t38).
