@@ -17,7 +17,8 @@
 // shape's middle line lies on (as tests/sim/boss/lane-ends.test.ts of the roles' agent reads it), as wide as
 // the card's `wideL`. Every length here but the card's is the test's own and reaches no picture of the game.
 import { describe, expect, it, vi } from 'vitest';
-import type { AnyShape, Hazard } from '../../../src/sim/contract/index';
+import { isHoled, shapeBox, shapeHoled, touchesHoled, wholeOf } from '../../../src/sim/contract/index';
+import type { AnyShape, Hazard, HazardShape } from '../../../src/sim/contract/index';
 import { bombardier } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
 import type { Frame, Role, RoleKit } from '../../../src/sim/boss/role';
@@ -45,6 +46,8 @@ const EPS = 0.004;
 const STEP = 0.083;
 const PAST = 0.3;
 const ON = 1 / 1000;
+// A place of the lattice is a point: it has no radius, and a hole holds it where it lies in the hole.
+const PLACE_R = 0;
 // Long enough for a loop of the role and more: a limit of the test, no number of the game.
 const TICKS = 6000;
 // How many lanes of an attack are held to it, and which ticks of a lane's strike (besides its first and its
@@ -67,15 +70,23 @@ function linesOf(bag: unknown, out: Line[] = []): Line[] {
 }
 const lengthOf = (l: Line): number => Math.hypot(l.x1 - l.x0, l.y1 - l.y0);
 
-/** The two ends of a lane's shape on its middle line: a capsule's two, a box's two short sides' middles. */
-function endsOf(s: AnyShape): [number, number][] | null {
+/**
+ * The two ends of a lane's shape on its middle line: a capsule's two, a box's two short sides' middles.
+ * A shape with a hole is read whole (wholeOf): a hole moves no end of the lane it is cut from.
+ */
+function endsOf(shape: HazardShape): [number, number][] | null {
+  const s = wholeOf(shape);
   if (s.kind === 'capsule') return [[s.x0, s.y0], [s.x1, s.y1]];
   if (s.kind === 'box') return [[s.x - s.hx, s.y - s.hy], [s.x + s.hx, s.y + s.hy]];
   return null;
 }
 
-/** The outermost places of a lane's shape: a capsule's two ends with its radius about them, a box's four corners. */
-function rimOf(s: AnyShape): { points: [number, number][]; r: number } {
+/**
+ * The outermost places of a lane's shape: a capsule's two ends with its radius about them, a box's four
+ * corners. A shape with a hole is read whole (wholeOf): its outermost places are those of the shape it is cut from.
+ */
+function rimOf(shape: HazardShape): { points: [number, number][]; r: number } {
+  const s = wholeOf(shape);
   if (s.kind === 'capsule') return { points: [[s.x0, s.y0], [s.x1, s.y1]], r: s.r };
   if (s.kind !== 'box') throw new Error(`the test reads no rim of a "${s.kind}"`);
   const half = Math.hypot(s.hx, s.hy);
@@ -86,8 +97,11 @@ function rimOf(s: AnyShape): { points: [number, number][]; r: number } {
   return { points, r: 0 };
 }
 
-/** The card's line of a lane: the shortest line of the role's bag that the shape's middle line lies on. */
-function cardLine(f: RoleFixture, s: AnyShape): Line | null {
+/**
+ * The card's line of a lane: the shortest line of the role's bag that the shape's middle line lies on.
+ * A shape with a hole is read whole (endsOf fills it): the card's line is that of the lane the hole is cut from.
+ */
+function cardLine(f: RoleFixture, s: HazardShape): Line | null {
   const ends = endsOf(s);
   if (!ends) return null;
   let best: Line | null = null;
@@ -117,8 +131,14 @@ function fromCard(l: Line, half: number, x: number, y: number): number {
   return a > 0 || b > 0 ? Math.hypot(Math.max(a, 0), Math.max(b, 0)) : Math.max(a, b);
 }
 
-/** Whether a place lies in what hurts: a capsule or a box, by its own geometry. */
-function hurts(s: AnyShape, x: number, y: number): boolean {
+/**
+ * Whether a place lies in what hurts: a capsule or a box, by its own geometry; of a shape with a hole, a
+ * place of the shape it is cut from that the hole does not hold (touchesHoled: the hole is tested, not filled).
+ */
+function hurts(s: HazardShape, x: number, y: number): boolean {
+  return isHoled(s) ? touchesHoled(s, x, y, PLACE_R, (whole) => hurtsWhole(whole, x, y)) : hurtsWhole(s, x, y);
+}
+function hurtsWhole(s: AnyShape, x: number, y: number): boolean {
   if (s.kind === 'capsule') {
     const vx = s.x1 - s.x0;
     const vy = s.y1 - s.y0;
@@ -303,5 +323,29 @@ describe('the other lanes of the boss roles, of the kind `lane`, are held to the
 
   it('Bo2 Fuse Roll: the keg\'s lane', () => {
     held(ride<BombardierKit>({ make: bombardier, role: 'Bombardier', strong: false, card: (kit) => kit.roll, footprint: 'lane', near: 0 }));
+  });
+});
+
+// The contract's flip of Hazard.shape to HazardShape (the contract's mail of Dec 4, 2026, 1:55 AM MT; J's
+// hole, LA7-gloaming-glade.md l.53, l.54): a lane with a hole cut in it. No role lays one yet, so the
+// helpers above are asked here with a holed lane of the test's own; every length is the test's own.
+describe('the test\'s readers of a lane read one with a hole', () => {
+  const HALF = 1;
+  const lane = shapeBox(0, 0, 10, 0, HALF);
+  const hole = shapeBox(4, 0, 6, 0, HALF / 2);
+  const holed = shapeHoled(lane, hole);
+  it('its ends and its rim are those of the lane the hole is cut from', () => {
+    expect(endsOf(holed)).toEqual(endsOf(lane));
+    expect(rimOf(holed)).toEqual(rimOf(lane));
+    expect(endsOf(lane)).toEqual([[0, 0], [10, 0]]);
+  });
+  it('a place in the hole does not hurt; a place of the lane outside the hole does; a place outside the lane does not', () => {
+    expect(hurts(lane, 5, 0)).toBe(true);
+    expect(hurts(holed, 5, 0)).toBe(false);
+    expect(hurts(holed, 2, 0)).toBe(true);
+    // Beside the hole, across the lane: in the lane, out of the hole.
+    expect(hurts(holed, 5, HALF * 0.75)).toBe(true);
+    expect(hurts(holed, 5, HALF * 2)).toBe(false);
+    expect(hurts(holed, 12, 0)).toBe(false);
   });
 });
