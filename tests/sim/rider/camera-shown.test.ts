@@ -12,10 +12,10 @@
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, hashState, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
-import type { BossFight, Fixture, Vec } from '../../../src/sim/contract/index';
+import type { BossFight, Fixture, SimData, Vec } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 import { planTables } from './helpers';
-import { liftOf } from './knight-room';
+import { BARE, ROOMY, liftOf } from './knight-room';
 import { TEST_LIMIT_MS } from './ride-limit';
 
 // The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
@@ -56,8 +56,8 @@ function windows(): Window[] {
 }
 const WINDOWS = windows();
 
-function fixture(w: Window): Fixture {
-  return makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share) } });
+function fixture(w: Window, data?: SimData): Fixture {
+  return makeFixture({ modules: { rider }, start: { view: viewOf(w.aspect, undefined, w.share) }, ...(data !== undefined ? { data } : {}) });
 }
 function steer(f: Fixture, x: number, y: number): void {
   rider.steer(f.state, f.ctx, { type: 'steer', x, y, tick: f.state.run.gateTick });
@@ -245,4 +245,33 @@ describe('the camera stands on the ring\'s shown spot', () => {
       });
     });
   }
+});
+
+describe('the camera\'s aim is the ring\'s shown spot, with the knight\'s room and without it (kit/addenda/007, rule 6: "the faint ring and the camera\'s aim are one spot"; kit/addenda/018)', () => {
+  /** The camera's aim of this tick, where the rider's step keeps it (src/sim/rider/index.ts, CameraOwn: ax, ay). */
+  const aimOf = (f: Fixture): Vec => {
+    const cam = (f.state.rider.own as unknown as { cam: { ax: number; ay: number } }).cam;
+    return { x: cam.ax, y: cam.ay };
+  };
+  it('on every tick of a warning and of the fight after it the aim is the spot the ring is drawn at, to the last bit: the room lifts the window over the spot and moves the spot nowhere', () => {
+    let lifted = 0;
+    for (const data of [ROOMY, BARE]) {
+      for (const w of WINDOWS) {
+        const f = fixture(w, data);
+        steer(f, STEER_GRID, 0);
+        warn(f);
+        f.state.boss!.own.ringShownOff = { ...ASIDE };
+        for (let i = 1; i <= WARNING + EASE; i++) {
+          tick(f, ASIDE, i === WARNING);
+          expect(aimOf(f), `${w.name}, tick ${i}`).toEqual({ ...shown(f) });
+          if (i > EASE) expect(offTheSpot(f)).toBeLessThanOrEqual(SMALL);
+        }
+        if (liftOf(data, f.state.view, RING_R) > 0) lifted += 1;
+        // Without the setting the window stands on the spot itself.
+        if (data === BARE) expect(liftOf(data, f.state.view, RING_R)).toBe(0);
+      }
+    }
+    // In one window at the least the room lifts the window: the aim was asked beside a lift.
+    expect(lifted).toBeGreaterThan(0);
+  });
 });
