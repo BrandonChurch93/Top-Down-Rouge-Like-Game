@@ -57,6 +57,7 @@ console.log(`settings read: ${v.read} (${c.settingsFromTables} from setting tabl
 console.log(`settings that differ from the plan plus the overrides: ${v.differ.length === 0 ? '0 (none)' : v.differ.length}`);
 console.log(`rows of ${rel(overridesFile)}: ${v.overrideRows}`);
 for (const o of built.overrides) console.log(`  ${o.setting}: ${o.plan_file}:${o.plan_line} ${o.plan_value} -> ${o.new_value} (${o.reason}; ${o.date}; ${o.who_asked})`);
+console.log(`lines of ${built.lawful.path} held (the values a setting may not take, by a ruling): ${built.lawful.rows}`);
 console.log(`settings parsed: ${c.settingsParsed}; kept as the plan's text, not parsed: ${c.settingsNotParsed}`);
 for (const n of built.notParsed.filter((x) => x.what === 'setting')) console.log(`  not parsed: ${n.name} (${n.file}:${n.line})${built.viewOfSetting[n.name] ? `; read as the view ${built.viewOfSetting[n.name]}` : ''}`);
 console.log(`not parsed, all kinds: ${c.notParsed} (each by name with its file and line in ${rel(path.join(dataDir, 'provenance/not-parsed.json'))})`);
