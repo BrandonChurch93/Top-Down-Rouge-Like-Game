@@ -13,6 +13,7 @@ import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf, whole
 import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
+import { ruleCap, ruleInPlay } from '../landrule';
 import { births, cardsOfElite, flight, lane, rect } from './cards';
 import type { Act, Card, Clear, Lock, Look, Mark, Motion, Patch, Pool, Prop, Ridge, Spill, Whom } from './cards';
 import { eliteBand, eliteGait, eliteHas, eliteNumber, rosterGait } from './reads';
@@ -1117,18 +1118,6 @@ function layPools(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
 interface Packed extends JsonObject { x: number; y: number; hx: number; hy: number; r: number }
 
 /**
- * The ridges of the land in play: the brackets that are warned and the barriers the enemies raised that stand.
- * A crest that stands is one ridge, counted by its barrier: the mark that lies live under it (`own.ridge`
- * null from the tick it packed) is not counted a second time.
- */
-function ridgesInPlay(state: State): number {
-  let n = 0;
-  for (const h of state.hazards) if (h.own['ridge'] !== undefined && h.own['ridge'] !== null && h.phase !== 'spent') n += 1;
-  for (const b of state.field.barriers ?? []) if (b.owner === 'enemies') n += 1;
-  return n;
-}
-
-/**
  * "Drop pending or live land effects on an arena boundary or stage end, not merely because their source gets
  * hit" (ENEMIES-behaviours.md l.517). True on a tick one of the two falls on.
  * PICK (l.517 names no tick; ENEMIES-elites.md l.26: the elite uses its land's rule as the regulars do): the
@@ -1168,12 +1157,19 @@ function landBoundary(state: State): boolean {
  * PICK (l.562 words the open floor and names no test of it): the ridge is tested as the circles of its depth
  * along its spine, a depth's half apart, each by the field's `freePlace`; a tip's way out is the field's
  * answer for a body as wide as the gap, set beyond the tip. To undo: `spine` and `wayOut` below.
- * PICK (`LandRule.SandRidgesCap`, "across regulars and elites": the state names no ridge): a barrier the
- * enemies own is a ridge, and so is a bracket of this hand. To undo: `ridgesInPlay`.
+ * ONE COUNT, ONE CAP (ENEMIES-elites.md l.26: the land's rule "with the exact ... caps ... of the carrier
+ * card", "counted across regulars and elites together"; ENEMIES-behaviours.md l.523: "Levels 1 to 3 use a cap
+ * of one across the land, including pending reservations and visible instances"; the lead's ruling of Dec 4,
+ * 2026, 6:00 AM MT on the owner's reading of its frame): the mark names the land's rule in `own.rule`, as
+ * the regulars' ridge does, and the cap is asked of the frame's own count, ../landrule `ruleInPlay` under
+ * `ruleCap`, so the regulars' hand and this one read one number. The mark is one hazard and carries no
+ * `cast`: the frame counts a hazard with none by its own number (`ruleInPlay`; `layRule` writes `cast` on a
+ * cast of several alone), and the body's count of its cards is no hazard's number, so two ridges could
+ * share it and be counted one.
  */
 function seedRidge(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, ridge: Ridge, lock: Lock): void {
   if (bag.halt !== 0) return;
-  if (ridgesInPlay(state) >= ctx.data.number('LandRule.SandRidgesCap')) return;
+  if (ruleInPlay(state, RIDGES) >= ruleCap(state, ctx, 'LandRule.SandRidgesCap')) return;
   const tick = state.clock.tick;
   const from = ridge.tip === null ? { x: e.pos.x, y: e.pos.y } : { x: lock.ox + lock.ux * ridge.tip, y: lock.oy + lock.uy * ridge.tip };
   const r = ridge.deep / 2;
@@ -1205,7 +1201,7 @@ function seedRidge(state: State, ctx: Ctx, e: Enemy, bag: EliteBag, card: Card, 
     ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: 'Graze', phase: 'tell',
     shape: { kind: 'capsule', x0: tips[0]!.x, y0: tips[0]!.y, x1: tips[1]!.x, y1: tips[1]!.y, r },
     liveAt: at, endAt: at + ridge.solid, once: false, raw: 0, effect: 'solid', tellAt: tick,
-    own: { elite: true, form: 'ridge', harm: false, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, ridge: packed, stays: true, body: e.body },
+    own: { elite: true, form: 'ridge', harm: false, g: 0, flock: 0, m: { k: 'stand' }, ridge: packed, stays: true, body: e.body, rule: RIDGES },
   });
   ctx.emit({ type: 'attackBeat', id: e.id, hazard: h.id, body: e.body, attack: RIDGES, class: 'none', beat: 'tell', pos: { x: mid.x, y: mid.y }, liveAt: at });
   // The site rests from the solid's end, whether or not it packs.

@@ -18,7 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { Barrier, BossFight, BossStage, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteNumber } from '../../../../src/sim/enemies/elites/index';
-import { ruleCap, ruleInPlay } from '../../../../src/sim/enemies/landrule';
+import { restSite, ruleCap, ruleInPlay } from '../../../../src/sim/enemies/landrule';
 import { NEUTRAL_CLASS } from '../../../../src/sim/enemies/reads';
 import { RIDGE, RIDGE_RULE, atBoundary } from '../../../../src/sim/enemies/ridges';
 import { barriersStep, lowerBarrier, raiseBarrier } from '../../../../src/sim/field/barriers';
@@ -311,12 +311,16 @@ describe('Horn-Toss Fissure: the elite\'s ridge and the rule\'s are one count un
    * A ridge of the rule's, as ../ridges.ts lays it (its `ended`), elsewhere: on x past the elite's ridge, a
    * strip's length apart each. In its tell (`live` false) or standing; `rest`: the rest of a site alone.
    */
-  const ruleRidge = (bed: EliteBed, i: number, o: { live?: true; rest?: true } = {}): Hazard => addHazard(bed.state, {
-    ownerId: NEVER, owner: 'enemies', attack: RIDGE_RULE, class: NEUTRAL_CLASS, phase: o.live ? 'live' : 'tell',
-    shape: { kind: 'circle', x: n('reach_L') + n('reach_L') + n('reach_L') + n('reach_L') * i, y: 0, r: half(n('ridgeDeep_L')) },
-    liveAt: o.live ? bed.state.clock.tick : NEVER, endAt: NEVER, once: false, raw: 0, effect: 'solid', tellAt: bed.state.clock.tick,
-    own: o.rest ? { rule: RIDGE_RULE, rest: true } : { hand: RIDGE, rule: RIDGE_RULE, stays: true },
-  });
+  const ruleRidge = (bed: EliteBed, i: number, o: { live?: true; rest?: true } = {}): Hazard => {
+    const shape: Hazard['shape'] = { kind: 'circle', x: n('reach_L') + n('reach_L') + n('reach_L') + n('reach_L') * i, y: 0, r: half(n('ridgeDeep_L')) };
+    // The rest of a site is the module's own mark of it (../landrule restSite), from an end that has been.
+    if (o.rest) return restSite(bed.state, bed.ctx, { id: NEVER }, RIDGE_RULE, undefined, shape, bed.state.clock.tick, NEVER);
+    return addHazard(bed.state, {
+      ownerId: NEVER, owner: 'enemies', attack: RIDGE_RULE, class: NEUTRAL_CLASS, phase: o.live ? 'live' : 'tell', shape,
+      liveAt: o.live ? bed.state.clock.tick : NEVER, endAt: NEVER, once: false, raw: 0, effect: 'solid', tellAt: bed.state.clock.tick,
+      own: { hand: RIDGE, rule: RIDGE_RULE, stays: true },
+    });
+  };
   /** The Fissure tossed once; the count of ridges of the elite's it laid. */
   const tossed = (bed: EliteBed): number => ride(bed, TOSS, { until: () => bed.bag().card < 0 }).seen.length;
 
@@ -353,7 +357,8 @@ describe('Horn-Toss Fissure: the elite\'s ridge and the rule\'s are one count un
     for (let i = 0; i < capOf(standing); i++) ruleRidge(standing, i, { live: true });
     expect(tossed(standing)).toBe(0);
     const rested = bedFor(TOSS);
-    for (let i = 0; i < capOf(rested); i++) ruleRidge(rested, i, { rest: true });
+    for (let i = 0; i < capOf(rested); i++) expect(ruleRidge(rested, i, { rest: true }).own['rest']).toBe(true);
+    expect(count(rested)).toBe(0);
     expect(tossed(rested)).toBe(1);
   }, LIMIT_MS);
 
