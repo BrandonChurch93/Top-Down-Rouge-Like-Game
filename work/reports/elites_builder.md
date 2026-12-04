@@ -69,7 +69,7 @@ NOT DONE
   `Hazard.clip: 'walls'` is on agent/integration e7256452 (STATED by the contract's agent, 5:56 PM MT), not on
   main. The three cards write it in my first rev after it is on main, each with its red control and
   `clipStrays` asked of each hazard. No second form is built.
-- Two more cards wait on a clip at walls by LR71: Mourning Cry's ring (l.448) and the arc of l.538. The
+- Two more cards wait on a clip at walls by LR71: Chain-Snare Orbit's ring (card l.448, its line l.452) and the Resonant Chime-Staff's arc (card l.538, its line l.543). The
   contract's `clipCentre` gives a ring a centre and a sector none (STATED, same mail): the ring can bear the
   key, the arc cannot. QUESTION in the mail.
 - The boxes in place of the stand-ins: on the lead's mail that the table reads right for every reader.
