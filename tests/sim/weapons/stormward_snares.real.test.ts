@@ -4,13 +4,17 @@
 // stats count for it stands within an order of size of its check row; the replay plays again equal. The boss's
 // own body is not asked of this ride (see the test).
 // The ride is tests/sim/weapons/real_ride.ts. No number of the game is typed here.
+// The rider is kept whole (real_ride.ts, WHOLE; the lead's ruling by mail, Dec 4, 2026, 5:53 AM MT): what is
+// asked is the fusion's damage and the replay, not whether the bed's rider, who does not dodge, lives to the
+// fight. Before it this ride ended on 15 of his 100 points of health, and an elite that came in by a side
+// ended it short (the enemies' agent's measure of Dec 4, 2026, 5:52 AM MT).
 // Each ride and its replay are a test apiece (the ride is asked for `SPLIT`), each within the same limit: a
 // ride among a crowd and its replay each take the machine about as long. Every ask stands as it was.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { data, level } from '../integration/bed';
 import { fusionRow } from './helper';
-import { ORDER, RANK_CAP, SPLIT, replayed, ride } from './real_ride';
+import { ORDER, RANK_CAP, SPLIT, WHOLE, replayed, ride } from './real_ride';
 import type { Ride } from './real_ride';
 
 const ID = 'stormward_snares';
@@ -22,7 +26,7 @@ describe('Stormward Snares in the real loop: the first level to the first fight 
     let r: Ride | null = null;
 
     it('the ride', () => {
-      r = ride(ID, RANK_CAP, 'fusion', SPLIT);
+      r = ride(ID, RANK_CAP, 'fusion', SPLIT, WHOLE);
       expect(r.threw).toBeNull();
       // It came to the first fight, at or after the fight's time on the wave clock, and rode a checkpoint's time into it.
       expect(r.route).toBeNull();
