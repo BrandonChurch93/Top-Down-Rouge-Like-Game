@@ -3,9 +3,11 @@
 // says how fast it goes, since when it is on screen and when it was last hit; a body that died stays listed,
 // for a painter alone, for the longest death of the plan's clip table; and a body turns by a dead zone and a
 // hold counted in ticks. Every expected number is read from the data or from the made run itself.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
 import type { WorldPainter } from '../../../src/contracts/world';
-import { planTable, settingNumber } from '../../../src/data/index';
+import { pickNumber, planTable, settingNumber } from '../../../src/data/index';
 import settingsProvenance from '../../../src/data/provenance/settings.json';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
@@ -43,6 +45,8 @@ const dead = (list: readonly DrawItem[]): DrawItem[] => bodiesOf(list).filter((i
  * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
  */
 const HEAVY_TEST_MS = 60_000;
+/** The data's name of an enemy's hold between two turns (pipeline/picks.where.tsv). */
+const TURN_HOLD = 'enemy_turn_hold_s';
 
 describe('the moment of a body on the scene\'s item', () => {
   it('reads the death\'s listed time from the plan\'s clip table: the longest of its row, and the turn from the two settings', () => {
@@ -59,7 +63,14 @@ describe('the moment of a body on the scene\'s item', () => {
     const moved = (settingsProvenance as unknown as Record<string, { overridden?: { plan_value: string } } | undefined>).facing_flip_s?.overridden;
     expect(enemyTurnHoldS()).toBe(moved ? Number(moved.plan_value) : settingNumber('facing_flip_s'));
     expect(ticksOf(enemyTurnHoldS())).toBeGreaterThan(1);
-  });
+    // The hold is the data's own pick, a number the plan lends (the lead's order of Dec 3, 2026, 11:39 PM MT;
+    // pipeline/picks.where.tsv, `enemy_turn_hold_s`: the plan's own value of `facing_flip_s`), read by its
+    // name: the scene types no number for it and keeps no constant of its own.
+    expect(enemyTurnHoldS()).toBe(pickNumber(TURN_HOLD));
+    const source = readFileSync(resolve(__dirname, '../../../src/scenes/level/bodies.ts'), 'utf8');
+    expect(source).toContain(`pickNumber('${TURN_HOLD}')`);
+    expect(source).not.toMatch(/ENEMY_TURN_HOLD_S\s*=/);
+  }, HEAVY_TEST_MS);
 
   it('lists a dead body of a fight, a giant or a boss, for the lord\'s death and never shorter than a regular\'s (R20)', () => {
     expect(deadFightBodyListedS()).toBe(Math.max(settingNumber('lord_death_s'), deadBodyListedS()));
