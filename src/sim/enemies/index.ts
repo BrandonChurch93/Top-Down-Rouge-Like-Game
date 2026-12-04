@@ -138,6 +138,20 @@ export function onScreen(state: State, e: Enemy): boolean {
   return pastEdge(state, e.pos, e.radius) < 0;
 }
 
+/**
+ * Under the HUD (ENEMIES-behaviours.md l.37: "Attack attempts blocked by walls, obscured by UI, or denied
+ * room do not enter wind-up."): some of the body's box lies under the top HUD strip, which lies over the top
+ * of the rectangle shown (work/CAMERA.md: base.hudTop is its height at 1.00x, so times the zoom on the
+ * ground; up is the lesser y). A window with no strip holds nothing over a body.
+ * PICK (ENEMIES-behaviours.md l.37 gives "obscured" no measure): any part of the box under the strip's lower
+ * line, the box that `onScreen` reads; the manager's BUILD-44, 3 orders the guard, the crowd's first.
+ */
+export function underHud(state: State, pos: Vec, radius: number): boolean {
+  const v = state.view;
+  const strip = v.base.hudTop * v.zoom;
+  return strip > 0 && pos.y - radius < v.y - v.h / 2 + strip;
+}
+
 /** True while the body is attacking: a tell, a strike or a recovery is in progress. */
 export function attacking(e: Enemy): boolean {
   return aiOf(e).st !== 'move';
@@ -1472,8 +1486,10 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   // A land rule marches the body (LandRule.march; Geometric Formation, l.606): its touch stands.
   if (rulesMarch(state, ctx, host, e)) return;
 
-  // A new attack: on screen, the grace over, the card's cooldown over, its "When" true, a place under its cap.
-  if (grace && onScreen(state, e) && !heldBack(state, e)) {
+  // A new attack: on screen and clear of the HUD's strip (a body under it goes on in pursuit: "Waiting bodies
+  // continue to reposition", l.38), the grace over, the card's cooldown over, its "When" true, a place under
+  // its cap.
+  if (grace && onScreen(state, e) && !underHud(state, e.pos, e.radius) && !heldBack(state, e)) {
     for (let at = 0; at < def.cards.length; at++) {
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
