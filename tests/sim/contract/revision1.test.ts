@@ -7,6 +7,9 @@ import { addHazard, firstRideStart, killKind, makeFixture, noteDeparture, shared
 import type { CheckpointWhy, ChestSource, EnemyForm, Fixture, InputEvent, Modules, RiderHit, RunStart, SimEvent } from '../../../src/sim/contract/index';
 import { createSim } from '../../../src/sim/loop/index';
 import { rider } from '../../../src/sim/rider/index';
+import { rideLimit } from '../integration/limits';
+
+rideLimit();
 
 /** A hit of a share of his health, of the class Hit, that is no body's touch. */
 function hitOf(f: Fixture, share: number): RiderHit {
