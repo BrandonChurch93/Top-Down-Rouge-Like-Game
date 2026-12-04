@@ -9,6 +9,9 @@ the darkest floor: one sheet for Brandon, and the built rim and the veteran's ri
       the proof page draws the strips (RIM.json)
   python3 assets-src/body-common/rim-proof.py sheet <folder> [<folder of RIM.json>]
       measures every strip, proves what the sheet claims, writes the sheet and rim-measures.json into proof/
+  python3 assets-src/body-common/rim-proof.py measure <folder> [<folder of RIM.json>]
+      the same measures and proofs, said and not written: no sheet, no file (the sheet that went to the manager
+      and to Brandon stays the file it was)
 
 THE FLOORS. The game's level is land 1; the rim is every land's, so the floors are cuts of the eight approved
 land pictures (references/approved/, LA1 to LA8), read one at a time from origin/main. The palest and the
@@ -27,7 +30,10 @@ code is the body's shape laid round the body at the line's reach, so:
   and there): its width is measured all round, at each pixel of the gold's own rim how far the bare body lies,
   as the median, the least and the most; the ends to the left, right and top are said beside.
 The bare body, the gold alone and the ring's light alone are drawn by the page's hand (dev.ts, Relay); the built
-rim and the built ring by the game's own painter, its lines untouched. A measure that parts from the plan's px
+rim and the built ring by the game's own painter, its lines untouched. The veteran's ring is built at the rim's
+own widths in every window since the manager's ruling of Dec 4, 2026 (work/manager/BUILD-46.md, 12 (b)); the
+ring by the letter of game-plan/LEAD-RULINGS.md l.259 is built nowhere and is laid by the page (dev.ts,
+letterRing): ring-proof.py sets the two side by side. A measure that parts from the plan's px
 (read by name) or from the px the page was asked STOPS the script before a sheet is written.
 
 No number of the game is typed here: the rim's px and colours are read by name (src/world/bodies/plan-lines.json).
@@ -176,7 +182,7 @@ def under_of(floor_file, size):
     return f.crop((-x, -y, -x + w, -y + h))
 
 
-def sheet(folder, stills_dir):
+def sheet(folder, stills_dir, write=True):
     facts = json.load(open(os.path.join(stills_dir, 'RIM.json')))
     fl = json.load(open(os.path.join(folder, 'floors.json')))
     lines = json.load(open(os.path.join(ROOT, 'src', 'world', 'bodies', 'plan-lines.json')))['values']
@@ -185,7 +191,7 @@ def sheet(folder, stills_dir):
     px = lambda k: plan[k]['value']
     stills = facts['stills']
     def one(w, part, kind, floor=None):
-        got = [s for s in stills if s['window'] == w and s['part'] == part and s['kind'] == kind and s['floor'] == floor]
+        got = [s for s in stills if s['window'] == w and s['part'] == part and s['kind'] == kind and s['floor'] == floor and not s.get('zoomed')]
         if len(got) != 1:
             sys.exit(f'STOPPED: RIM.json holds {len(got)} strips of {part}, {kind}, {floor}, {w}')
         return got[0], Image.open(os.path.join(ROOT, got[0]['file'])).convert('RGB')
@@ -209,7 +215,7 @@ def sheet(folder, stills_dir):
                 'thin': {'gold': band(e['bare'], e['thin-gold']), 'goldSides': sides(e['bare'], e['thin-gold']), 'dark': one_width(e['thin-gold'], e['thin'], f'{what}: the thin dark'), 'darkBand': band(e['thin-gold'], e['thin'])},
                 'goldBuiltPastThin': one_width(e['thin-gold'], e['gold'], f'{what}: the built gold past the thin gold'),
                 'ring': {'light': one_width(e['built'], e['veteran-light'], f"{what}: the ring's light"), 'dark': one_width(e['veteran-light'], e['veteran'], f"{what}: the ring's dark")},
-                'ringByWidthAlone': {'light': one_width(e['built'], e['veteran-letter-light'], f"{what}: the letter's light"), 'dark': one_width(e['veteran-letter-light'], e['veteran-letter'], f"{what}: the letter's dark")},
+                'ringByTheLetter': {'light': one_width(e['built'], e['veteran-letter-light'], f"{what}: the letter's light"), 'dark': one_width(e['veteran-letter-light'], e['veteran-letter'], f"{what}: the letter's dark")},
                 'figureWidePx': {k: extent(e[k])[1] - extent(e[k])[0] + 1 for k in ('bare', 'built', 'thin', 'veteran')},
             }
             # the letter of game-plan/LEAD-RULINGS.md (the ring scaled by the screen's width over the phone's, rounded up), from the plan's values by name
@@ -220,7 +226,8 @@ def sheet(folder, stills_dir):
                 (m['built']['dark'] != px('elite_rim_dark_px'), f"the built dark measures {m['built']['dark']} px, the plan says {px('elite_rim_dark_px')}"),
                 (m['thin']['gold']['median'] != thin_gold or m['thin']['dark'] != thin_dark, f"the page was asked a rim of {thin_gold} px gold and {thin_dark} px dark, the drawn strip measures {m['thin']['gold']['median']} (median) and {m['thin']['dark']}"),
                 (m['goldBuiltPastThin'] != px('elite_rim_gold_px') - thin_gold, f"the built gold reaches {m['goldBuiltPastThin']} px past the page's gold of {thin_gold} px"),
-                (m['ringByWidthAlone'] != m['ringByTheLettersSum'], f"the ring drawn by the width alone measures {m['ringByWidthAlone']}, the letter's sum gives {m['ringByTheLettersSum']}"),
+                (m['ring'] != {'light': px('veteran_ring_light_px'), 'dark': px('veteran_ring_dark_px')}, f"the built ring measures {m['ring']}, the plan's px are {px('veteran_ring_light_px')} and {px('veteran_ring_dark_px')} in every window (BUILD-46, 12 (b))"),
+                (m['ringByTheLetter'] != m['ringByTheLettersSum'], f"the letter's ring as the page laid it measures {m['ringByTheLetter']}, the letter's sum gives {m['ringByTheLettersSum']}"),
             ]
             for bad, why in stops:
                 if bad:
@@ -229,9 +236,9 @@ def sheet(folder, stills_dir):
             b, t = m['built'], m['thin']
             print(f"MEASURED {what} ({s['pxPerL']:.2f} px a L, zoom {S.number(s['zoom'])}): BUILT RIM gold {b['gold']['median']:g} px all round (median of {b['gold']['pixels']} places; least {b['gold']['least']:g}, most {b['gold']['most']:g}; "
                   f"at the left, right and top ends {b['goldSides']}), dark {b['dark']} px (left, right and top agree). THE PAGE'S RIM gold {t['gold']['median']:g} px (least {t['gold']['least']:g}, most {t['gold']['most']:g}; ends {t['goldSides']}), dark {t['dark']} px. "
-                  f"VETERAN'S RING as built {m['ring']['light']} px light and {m['ring']['dark']} px dark; by the width alone {m['ringByWidthAlone']['light']} and {m['ringByWidthAlone']['dark']}. "
+                  f"VETERAN'S RING as built {m['ring']['light']} px light and {m['ring']['dark']} px dark; by the letter, laid by the page and not built, {m['ringByTheLetter']['light']} and {m['ringByTheLetter']['dark']}. "
                   f"The figure is {m['figureWidePx']['bare']} px wide bare, {m['figureWidePx']['thin']} with the page's rim, {m['figureWidePx']['built']} with the built rim, {m['figureWidePx']['veteran']} with the built ring.")
-            for floor in FLOORS:
+            for floor in FLOORS if write else []:
                 pair = []
                 for kind in ('built', 'thin'):
                     s, im = one(w, part, kind, floor)
@@ -249,6 +256,9 @@ def sheet(folder, stills_dir):
                 cells[floor] += pair
         widths[w] = [c.width for c in cells[FLOORS[0]]]
         rows.append((w, cells))
+    if not write:
+        print('MEASURED and proved; no sheet and no file written')
+        return
     # the sheet: a window a row, the palest floor's four cells then the darkest's
     col_w = [max(widths[w][i] for w in S.WINDOWS) for i in range(4)]
     block = sum(col_w) + 3 * PAD
@@ -313,7 +323,7 @@ def sheet(folder, stills_dir):
 if __name__ == '__main__':
     if len(sys.argv) >= 4 and sys.argv[1] == 'floors':
         floors(sys.argv[2], sys.argv[3])
-    elif len(sys.argv) >= 3 and sys.argv[1] == 'sheet':
-        sheet(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, 'out', 'work', 'bodies'))
+    elif len(sys.argv) >= 3 and sys.argv[1] in ('sheet', 'measure'):
+        sheet(sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else os.path.join(ROOT, 'out', 'work', 'bodies'), write=sys.argv[1] == 'sheet')
     else:
         sys.exit(__doc__)

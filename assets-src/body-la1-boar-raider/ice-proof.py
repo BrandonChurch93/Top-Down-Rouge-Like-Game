@@ -128,23 +128,24 @@ def main():
         "BUILT: all but the cut of FX4-6: the ice block is drawn by code over the game's own frames of this tree; the level's cuts are the game's own window (the knight is the scene's stand-in).",
     ])
 
-    # the ring by the letter of LR202 and as ruled: the two readings give one width in every window but the
-    # sideways phone (the letter 5+3 there, the ruling 2+1), so there the two MUST differ; in the others the
-    # measure is said, and THE SAME PICTURE is the right answer
+    # the ring by the letter of LR202 (laid by the proof page's hand: it is built nowhere since the manager's
+    # ruling, work/manager/BUILD-46.md, 12 (b)) and as built (the rim's own widths in every window): the letter
+    # gives the built widths on the upright phone alone, so in the three other windows the two MUST differ; on
+    # the upright phone the measure is said, and THE SAME PICTURE is the right answer
     for w in WINDOWS:
         for b in BODIES[2:]:
             pair = (strip(w, b, 'ring-letter', 1), strip(w, b, 'ring-ruled', 1))
-            what = f'veteran ring, {w}, {b}: by the letter and as ruled'
-            (must_differ if w == 'phoneSideways' else said)(*pair, what)
+            what = f'veteran ring, {w}, {b}: by the letter and as built'
+            (said if w == 'phoneUpright' else must_differ)(*pair, what)
     rows = []
     for w in WINDOWS:
         ones = [strip(w, b, f'ring-{how}', 1) for b in BODIES[2:] for how in ('letter', 'ruled')]
         rows.append(row_of([*ones, *[zoomed(strip(w, BODIES[2], f'ring-{how}', 1), ZOOM_RING) for how in ('letter', 'ruled')]]))
-    lp.save(sheet_of(rows), f"Veteran ring by the screen in the four windows, each elite by the letter of LR202 then as ruled, the Boar Raider elite again at {ZOOM_RING}00 percent", legend=[
+    lp.save(sheet_of(rows), f"Veteran ring in the four windows, each elite by the letter of LR202 then as built, the Boar Raider elite again at {ZOOM_RING}00 percent", legend=[
         "ROWS, top to bottom: " + ', '.join(lp.S.WINDOWS[w] for w in WINDOWS) + ", each at 100 percent of its window, the body alone on the dev page's flat ground.",
-        f"COLUMNS, left to right: Boar Raider elite as a veteran with its ring by the letter of LR202 (the ring's width by the screen's width); the same as ruled (a phone held sideways is the upright phone's screen); Gargoyle Hound elite by the letter; as ruled; then the Boar Raider elite's two again at {ZOOM_RING}00 percent, nearest pixel.",
-        "MEASURED before this sheet was written (body-common/differ.py): on the sideways phone the letter and the ruling are not one picture; in the other three windows the two readings give one width, and there the same picture twice is the right answer.",
-        "BUILT: every figure: the game's own frames of this tree, the ring drawn by code.",
+        f"COLUMNS, left to right: Boar Raider elite as a veteran with its ring by the letter of LR202 (the ring's width by the screen's width; NOT BUILT, laid by the proof page's hand); the same as built (the rim's own widths in every window: work/manager/BUILD-46.md, 12 (b)); Gargoyle Hound elite by the letter; as built; then the Boar Raider elite's two again at {ZOOM_RING}00 percent, nearest pixel.",
+        "MEASURED before this sheet was written (body-common/differ.py): in the wide window, on the iPad and on the sideways phone the letter's ring and the built ring are not one picture; on the upright phone the letter gives the built widths, and there the same picture twice is the right answer.",
+        "BUILT: every figure as built: the game's own frames of this tree, the ring drawn by code. NOT BUILT: the ring by the letter.",
     ])
 
 

@@ -502,6 +502,8 @@ function letterRing(widthPx: number): { lightPx: number; darkPx: number; relay: 
   const rimPx = rim.goldPx + rim.darkPx, lightPx = up(ring.lightPx), darkPx = up(ring.darkPx);
   return { lightPx, darkPx, relay: [rimPx + lightPx + darkPx, rimPx + lightPx, 'own', 'own'], lightAlone: ['in', rimPx + lightPx, 'own', 'own'] };
 }
+/** The most the rules' camera zooms out in a fight's ring in a window wider than tall (the plan's value by its name; src/sim/rider/index.ts, ringFit: the cap). */
+function mostZoom(): number { return settingNumber('boss_camera_max_zoom_out'); }
 /** The page's own: how near a line's built reach must lie to its stated px to be known for that line, in px. */
 const RELAY_NEAR = 0.01;
 
@@ -632,7 +634,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, paint, laid, strip, letterRing, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, where, show, png,
+  load, paint, laid, strip, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
