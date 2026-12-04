@@ -11,6 +11,7 @@ import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, buckTheDowndraft, downdraftOwn } from '../../../src/sim/boss/skylord-la4';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
+import type { SimEvent } from '../../../src/sim/contract/index';
 import { at, NEAR, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { momentOf, moments, radians } from './helpers';
@@ -516,6 +517,48 @@ describe('Buck the Downdraft, its moment said (src/sim/boss/beats.ts, rule 3 of 
     expect(saidAt(r, stall)).toEqual([broke]);
     until(r.f, () => bag(r).attack === 'swoop', 'the second dive');
     expect(saidAt(r, stall)).toEqual([broke]);
+  });
+
+  type Said = Extract<SimEvent, { type: 'attackBeat' }>;
+  /** The beats said under the downdraft's name. */
+  const takeoffs = (r: Roc) => r.f.ctx.events.filter((e): e is Said => e.type === 'attackBeat' && e.attack === BUCK_THE_DOWNDRAFT);
+
+  it('the takeoff\'s beat is said by the signature, the cone being no hazard (rule 2): once a downdraft, on its first tick, as a tell that hurts nothing, at the Roc, with the tick the wingbeats begin; and again at the next loop\'s', () => {
+    const r = roc();
+    until(r.f, () => {
+      if (inBeat(r)) return true;
+      expect(takeoffs(r)).toEqual([]);
+      return false;
+    }, 'the downdraft');
+    const told = r.f.state.clock.tick;
+    // The role adds the first loop's longer tell to a beat with no tell: the wingbeats begin after it.
+    const begins = told + r.f.ctx.ticks(tellSeconds(r.f.data, bag(r), 0));
+    expect(takeoffs(r)).toHaveLength(1);
+    expect(takeoffs(r)[0]).toMatchObject({ tick: told, id: r.f.body.id, body: r.f.body.body, hazard: -1, class: 'none', beat: 'tell', pos: { ...r.f.body.pos }, liveAt: begins });
+    const loop = bag(r).loop;
+    until(r.f, () => !inBeat(r), 'the downdraft ends');
+    expect(standing(r.f).filter((h) => h.attack === BUCK_THE_DOWNDRAFT)).toHaveLength(0);
+    expect(takeoffs(r)).toHaveLength(1);
+    until(r.f, () => bag(r).loop > loop && inBeat(r), 'the next loop\'s downdraft');
+    const again = r.f.state.clock.tick;
+    expect(takeoffs(r).map((e) => e.tick)).toEqual([told, again]);
+    expect(takeoffs(r)[1]!.liveAt).toBe(again + r.f.ctx.ticks(tellSeconds(r.f.data, bag(r), 0)));
+  });
+
+  it('a takeoff with no cone is said the same (HIS RULING, BUILD-31 item 4 (d): the takeoff stays whole); a joint that is not the cry\'s end says nothing', () => {
+    const r = roc();
+    const ring = r.f.fight.ring!;
+    r.f.body.pos.x = ring.x;
+    r.f.body.pos.y = ring.y;
+    hem(r);
+    rideTo(r.f, at(r.f.body.pos, 0, r.f.kit.call.radiusL * (1 + NEAR)));
+    expect(r.beat({ ...r.afterCry(), next: 'tell' })).toBeNull();
+    expect(takeoffs(r)).toEqual([]);
+    const beat = r.beat(r.afterCry())!;
+    expect(beat.marks).toHaveLength(0);
+    const t = r.f.state.clock.tick;
+    expect(takeoffs(r)).toHaveLength(1);
+    expect(takeoffs(r)[0]).toMatchObject({ tick: t, hazard: -1, class: 'none', beat: 'tell', pos: { ...r.f.body.pos }, liveAt: t + r.f.ctx.ticks(tellSeconds(r.f.data, bag(r), 0)) });
   });
 
   it('a takeoff that stays whole says nothing: the rider away from the chest through the wingbeats', () => {
