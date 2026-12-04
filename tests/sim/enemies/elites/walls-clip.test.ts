@@ -1,0 +1,152 @@
+// The walls' clip of the elites' round marks (game-plan/ENEMIES-elites.md l.20: "danger marks and projectiles
+// clip strictly at solid boundary walls ..., never at field pillars"; the lead's ruling of Dec 3, 2026, 5:27,
+// 5:31 and 5:59 PM MT): the four marks whose own line says the clip carry the contract's key `Hazard.clip`,
+// and no other mark of the 32 cards does:
+// - Belly Belch, l.188: "fixed 2.00 L radius disk clipped at walls";
+// - Chain-Snare Orbit, l.452: "Clipped at solid boundary walls only (never at field pillars per LR71)";
+// - Ashen Finality, the veteran's death ring of X-Cleave Finish, l.390: "1 impact key pulsing Hit once over
+//   0.14 s clipped at walls";
+// - Closing Rim Echo, the veteran's ring of Fairy Ring Snare, l.479: "0.14 s active Graze pulse clipped at
+//   walls".
+// The key is read by the contract's one reading (src/sim/contract/clip.ts): a place is cut off when the line
+// of no width from the shape's centre to it meets a wall, and never by a pillar. Every place below is made
+// of the shape the card itself laid; no size is typed.
+import { describe, expect, it } from 'vitest';
+import { clipCentre, clippedAt, clipStrays, isHazardClip } from '../../../../src/sim/contract/index';
+import type { Hazard, Solid, Vec } from '../../../../src/sim/contract/index';
+import { eliteHas, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
+import { half, makeEliteBed, NEVER, PLAYS, runOut, start } from './bed';
+import type { EliteBed, Play } from './bed';
+
+const eliteOf = (heading: string): string => heading.slice(heading.indexOf(',') + 1).trim();
+const playOf = (heading: string): Play => {
+  const p = PLAYS.find((x) => x.heading === heading);
+  if (!p) throw new Error(`No play of ${heading}`);
+  return p;
+};
+
+interface Ride { bed: EliteBed; laid: Hazard[]; stood: Vec }
+
+/** Play a card once on an open floor; every hazard it laid, in the order laid, as it was when first seen. */
+function ride(p: Play, veteran: boolean): Ride {
+  const bed = makeEliteBed(eliteOf(p.heading), false, veteran);
+  bed.state.field.solids = [];
+  delete bed.state.field.barriers;
+  const n = (k: string): number => (eliteHas(p.heading, k) ? eliteNumber(p.heading, k) : 0);
+  p.setup?.(bed, n);
+  const at = p.rider(n);
+  bed.rider(at.x, at.y);
+  const stood = { ...bed.e.pos };
+  const seen = new Map<number, Hazard>();
+  const note = (): void => {
+    for (const h of bed.hazards()) if (!seen.has(h.id)) seen.set(h.id, { ...h, shape: { ...h.shape } });
+  };
+  const index = start(bed, p.heading);
+  note();
+  runOut(bed, index, note);
+  return { bed, laid: [...seen.values()], stood };
+}
+
+/** A veteran Dread Champion killed where he stands: the ring his death leaves (l.390). */
+function finality(): { bed: EliteBed; ring: Hazard; fell: Vec } {
+  const bed = makeEliteBed('Dread Champion', false, true);
+  bed.state.field.solids = [];
+  delete bed.state.field.barriers;
+  bed.rider(NEVER, NEVER);
+  const fell = { ...bed.e.pos };
+  elites.died!(bed.state, bed.ctx, bed.e, bed.host, null);
+  elites.leave(bed.state, bed.ctx, bed.e);
+  expect(bed.hazards().length, 'the death leaves one ring').toBe(1);
+  return { bed, ring: bed.hazards()[0]!, fell };
+}
+
+/** A place the shape hurts, a way off its centre: half way out of a disk, the middle of a ring's band. */
+function inside(h: Hazard): { centre: Vec; d: number } {
+  const s = h.shape;
+  if (s.kind === 'circle') return { centre: { x: s.x, y: s.y }, d: half(s.r) };
+  if (s.kind === 'ring') return { centre: { x: s.x, y: s.y }, d: half(s.rInner + s.rOuter) };
+  throw new Error(`A ${s.kind} bears no walls' clip`);
+}
+
+/**
+ * The key on one hazard and its one reading: with a wall between the shape's centre and a place it hurts the
+ * place is cut off, the place across the centre is not; a pillar where the wall stood cuts nothing, and so
+ * does an open floor.
+ */
+function clips(bed: EliteBed, h: Hazard, at: Vec): void {
+  expect(isHazardClip(h.clip), `${h.attack}: the key is a word of the contract's list`).toBe(true);
+  expect(clipStrays(h), `${h.attack}: the key lies on a shape with a centre`).toBe(false);
+  expect(clipCentre(h.shape), `${h.attack}: its centre is where the plan lays the mark`).toEqual(at);
+  const { centre, d } = inside(h);
+  const place = { x: centre.x + d, y: centre.y };
+  const across = { x: centre.x - d, y: centre.y };
+  // A round solid half way to the place, small enough to hold neither the centre nor the place.
+  const solid = (cls: 'wall' | 'pillar'): Solid => ({ id: 0, class: cls, shape: { kind: 'circle', x: centre.x + half(d), y: centre.y, r: half(half(d)) } });
+  bed.state.field.solids = [];
+  expect(clippedAt(bed.state, h, place.x, place.y), 'an open floor cuts nothing').toBe(false);
+  bed.state.field.solids = [solid('wall')];
+  expect(clippedAt(bed.state, h, place.x, place.y), 'behind the wall the place is cut off').toBe(true);
+  expect(clippedAt(bed.state, h, across.x, across.y), 'across the centre it is not').toBe(false);
+  bed.state.field.solids = [solid('pillar')];
+  expect(clippedAt(bed.state, h, place.x, place.y), 'a pillar cuts nothing (l.20)').toBe(false);
+  bed.state.field.solids = [];
+}
+
+describe('the walls\' clip: the four round marks whose line says it carry the contract\'s key', () => {
+  for (const veteran of [false, true]) {
+    const who = veteran ? 'a veteran' : 'below the veteran\'s level';
+    it(`Belly Belch (l.188), ${who}: the disk at the Troll's feet`, () => {
+      const r = ride(playOf('Belly Belch, Bile-Belly Troll'), veteran);
+      const disk = r.laid.find((h) => h.attack === 'Belly Belch' && h.own['form'] === 'disk');
+      expect(disk, 'the disk is laid').toBeDefined();
+      clips(r.bed, disk!, r.stood);
+    });
+
+    it(`Chain-Snare Orbit (l.452), ${who}: the ring round his boots`, () => {
+      const r = ride(playOf('Chain-Snare Orbit, Huntsman of the Glade'), veteran);
+      const ring = r.laid.find((h) => h.attack === 'Chain-Snare Orbit' && h.own['form'] === 'donut');
+      expect(ring, 'the ring is laid').toBeDefined();
+      clips(r.bed, ring!, r.stood);
+    });
+  }
+
+  it('Ashen Finality (l.390): the ring where a veteran Dread Champion fell', () => {
+    const { bed, ring, fell } = finality();
+    clips(bed, ring, fell);
+  });
+
+  it('Closing Rim Echo (l.479): the veteran\'s hollow ring round the Fairy Ring Snare\'s disk', () => {
+    const r = ride(playOf('Fairy Ring Snare, Armillary Countess'), true);
+    const disk = r.laid.find((h) => h.attack === 'Fairy Ring Snare' && h.own['form'] === 'disk');
+    const echo = r.laid.find((h) => h.attack === 'Fairy Ring Snare' && h.own['form'] === 'donut');
+    expect(disk, 'the disk is laid').toBeDefined();
+    expect(echo, 'the echo is laid').toBeDefined();
+    if (disk!.shape.kind !== 'circle') throw new Error('The snare\'s disk is a circle');
+    clips(r.bed, echo!, { x: disk!.shape.x, y: disk!.shape.y });
+  });
+});
+
+describe('the walls\' clip: no other mark of the 32 cards carries the key, and no key strays', () => {
+  const CLIPPED = [
+    'Belly Belch, Bile-Belly Troll: disk',
+    'Chain-Snare Orbit, Huntsman of the Glade: donut',
+    'Fairy Ring Snare, Armillary Countess: donut',
+  ];
+  for (const veteran of [false, true]) {
+    it(`every card played once, ${veteran ? 'as a veteran' : 'below the veteran\'s level'}`, () => {
+      const keyed = new Set<string>();
+      let seen = 0;
+      for (const p of PLAYS) {
+        for (const h of ride(p, veteran).laid) {
+          seen++;
+          expect(clipStrays(h), `${p.heading}: a ${String(h.own['form'])} of ${h.shape.kind}`).toBe(false);
+          if (h.clip !== undefined) keyed.add(`${p.heading}: ${String(h.own['form'])}`);
+        }
+      }
+      expect(seen).toBeGreaterThan(half(PLAYS.length));
+      // Below the veteran's level the Countess lays no echo.
+      const want = CLIPPED.filter((k) => veteran || !k.startsWith('Fairy Ring Snare'));
+      expect([...keyed].sort()).toEqual([...want].sort());
+    });
+  }
+});
