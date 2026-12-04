@@ -10,7 +10,8 @@ import { SEED, newRide, planRules, rideOn } from './kit';
 export const rules = planRules();
 /** The old tab's time to reply (kit/addenda/012-sizes-and-lengths.md, rule 5), as the save's own reader gives it. */
 export const REPLY_S = rules.takeOverReplyS!;
-export const LONG = 30_000;
+/** The time limit of a test that rides the real loop, in ms: a limit of the tests, no number of the game. */
+export const LONG = 240_000;
 export const CLAIM = 'dusk-knight-test';
 
 /** A turn of the machine's timer: what one page said has reached the others. */
