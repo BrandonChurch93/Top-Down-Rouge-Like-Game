@@ -413,7 +413,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
     if (read.active) { lastDevice = 'pad'; padSteered = true; }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
-    for (const i of read.intents) intent(i);
+    // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
+    if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) intent(i);
   }
 
   function steerFromKeys(): void {
@@ -438,6 +439,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
 
   const onKeyDown = (e: KeyboardEvent): void => {
     if (e.repeat) { e.preventDefault(); return; }
+    // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
+    if (!core.pressed()) return;
     lastDevice = 'keys';
     // PICK (GAME-PLAN-settings.md l.55, "while a keyboard is attached": a page is told of no keyboard but by its
     // keys): a keyboard is attached from its first key pressed on this page.
@@ -467,6 +470,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     return null;
   }
   const onPointerDown = (e: PointerEvent): void => {
+    if (!core.pressed()) return;
     lastDevice = 'pointer';
     const p = toCanvas(e);
     const list = scrollUnder(p);
@@ -550,7 +554,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (dead) return;
     // The land's first picture is drawn with no step and the clock begins after it (src/app/frame-clock.ts):
     // the land's own first drawing is no stall of the ride (game-plan/BALANCE-feel.md l.412).
-    const frameS = clock.next(t, core.state() !== null && !world.entering());
+    // After a lost context nothing steps until a press (core.holding); the pictures laid again are a first drawing too.
+    const frameS = clock.next(t, core.state() !== null && !world.entering() && !core.holding());
     let alpha = 0;
     if (frameS !== null) {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
@@ -569,6 +574,19 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const ready = (async (): Promise<void> => {
     const win = core.window();
     stage = await createStage(canvas, win.width, win.height);
+    // A lost drawing context (exact-rules l.195, I6: "handled the same way: it is noticed, the game pauses, the
+    // pictures load again and the run goes on from the pause"): the held input goes, the ride is paused and
+    // saved as for a page out of sight, and nothing steps until a press after the context is back
+    // (core.contextLost). PICK (l.195 names no drive): the driven drive is not told. It has no player and no
+    // press; its caller steps it, and a recording must be the same whether or not its card lost the context.
+    if (!driven) {
+      stage.context.onChange((event) => {
+        if (event !== 'lost') { core.contextBack(); return; }
+        letGo();
+        const paused = core.contextLost();
+        if (paused !== null) void keep(paused.state, paused.why);
+      });
+    }
     fit();
     refresh();
     await Promise.all([...pending, kit.ready]);
@@ -652,7 +670,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
-    pressControl(id) { refresh(); return core.act(id) !== 'none'; },
+    pressControl(id) { refresh(); return core.pressed() && core.act(id) !== 'none'; },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
     destroy() {
       dead = true;

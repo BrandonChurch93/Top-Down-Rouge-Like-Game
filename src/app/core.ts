@@ -133,6 +133,25 @@ export interface Core {
    */
   away(): { state: State; why: string } | null;
   /**
+   * The drawing context is lost (game-plan/GAME-PLAN-exact-rules.md l.195, I6: "A lost graphics context is
+   * handled the same way: it is noticed, the game pauses, the pictures load again and the run goes on from the
+   * pause"; the lead's order of Dec 3, 2026, 6:03 PM MT; BUILD-32B 2 (b): no step of the run between the loss
+   * and a fresh press). The ride is paused and its checkpoint given back as for a page out of sight (`away`:
+   * the same answer, for the save's `leave`), an open decision stays as it is, and from here `frame` steps
+   * nothing until a press of the player after the context has come back (`pressed`).
+   */
+  contextLost(): { state: State; why: string } | null;
+  /** The context is back and the pictures load again: nothing steps yet; the next press of the player ends the hold. */
+  contextBack(): void;
+  /**
+   * A press of the player (a key, a pointer, a button of the controller, a control pressed by its id). False
+   * while the drawing context is gone: nothing is seen, so the press is dropped. Else true, and the hold of a
+   * lost context ends with it.
+   */
+  pressed(): boolean;
+  /** True from a context lost until the first press after it has come back: `frame` steps nothing. */
+  holding(): boolean;
+  /**
    * The page is still seen and lost the focus, or a frame stalled (l.195, I6: "For ordinary focus loss while
    * still visible, `Pause on focus loss` controls whether live play pauses"): the rules are given `focusLost`
    * for the next step where the player's own switch is on, and nothing where it is off.
@@ -292,6 +311,9 @@ export function createCore(options: CoreOptions): Core {
   let leaving: { why: string | null } | null = null;
   /** What `away` gave last, until the rules step again by any other road. */
   let wentAway: { state: State; why: string } | null = null;
+  /** The drawing context is gone; and no step by the clock until a press after it is back (l.195, I6; `contextLost`). */
+  let gone = false;
+  let waits = false;
   let deviceCalm = options.deviceReduceMotion ?? false;
   /**
    * The options as they stand. PICK (game-plan/BALANCE-feel.md l.467, `reduce_motion = auto`, "Reads OS Reduce
@@ -1197,6 +1219,18 @@ export function createCore(options: CoreOptions): Core {
     setPlayback(on) { playback = on; },
     press(body) { if (sim !== null) held.push(body); },
     away,
+    contextLost() {
+      gone = true;
+      waits = true;
+      return away();
+    },
+    contextBack() { gone = false; },
+    pressed() {
+      if (gone) return false;
+      waits = false;
+      return true;
+    },
+    holding: () => waits,
     focusLost,
     steer(x, y) { steering = { x, y }; },
     shut: (control) => shut(control),
@@ -1221,6 +1255,8 @@ export function createCore(options: CoreOptions): Core {
     step,
     frame(frameS) {
       if (sim === null) return 0;
+      // A lost drawing context: nothing steps by the clock until a press after it is back, and nothing is carried over.
+      if (waits) { carry = 0; return 0; }
       const f = frame(carry, frameS, rules);
       carry = f.carry;
       // A stalled frame is a focus lost (game-plan/BALANCE-feel.md l.412; the contract's c453fd49): Pause by the
