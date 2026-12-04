@@ -2,7 +2,150 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
-## ELITES 21, the flip of Hazard.shape to HazardShape: the elites' readers fill (Dec 4, 2026, 2:42 AM MT), branch agent/elites, code rev 549b4cf9e78bf9a82aaab01165c4d239b83386ce (on main f7132890; a candidate for t39, handed in at t38's landing)
+## ELITES 22, the Finality's skip held and the hand's side of the Fae Glamour pair (Dec 4, 2026, 4:04 AM MT), branch agent/elites, code rev 83c757ce8ef9cd7c04f72a7d94333c042c153797
+
+The lead's order of 3:19 AM MT (OWED 48, the rows of mine that wait on nothing) and his yes of 3:23 AM to
+my order of work: (1) O45/O50, Ashen Finality "skipped cleanly on arena clear" (ENEMIES-elites.md l.390);
+(2) O451/O479/O643, the Huntsman's Fae Glamour copy and step (l.437 to l.441) as a PAIR with the rule's
+owner: "one rule and one cap ... your hand asks Host.ruleStart; no second copy of the rule in your folder.
+The two sides ride ONE trial."
+
+### WHO OWNS THE RULE (a correction)
+
+src/sim/enemies/glamour.ts is the land rules' agent's (/root/sample_mapper), not D's (STATED by D, its mail
+of 3:23 AM MT: "glamour.ts IS NOT MINE"). Its owner wrote the Huntsman's line at my asking: agent/land-rules-78
+4a202bae9f01d11d4094a20819e3126744951b05 (its rev 18; `GLAMOUR_NAMED`, `carriesGlamour` yes for him as
+'namedElite'; STATED by its owner, 3:35 AM MT; the diff of glamour.ts MEASURED by me on a scratch). THE PAIR
+FOR THE ONE TRIAL: agent/elites (this rev) and agent/land-rules-78 (that line). I told D not to write it.
+
+### MEASURED
+
+- On 83c757ce: `npx tsc --noEmit` exit 0. Quick list (tests/sim/enemies, contract/clip, rider/walls-clip,
+  boss/elites-t0, engine-math, no-clock): 105 files passed, 1675 passed, 0 failed, 3 skipped, 1 todo. The 3
+  skipped are the pair's own (below), which run once the rule names him.
+- RED FIRST, the hand's side: tests/sim/enemies/elites/glamour-step.test.ts written before the code; with
+  cards.ts and play.ts as they were at bc61f2c4: 9 failed, 3 passed of 12. With the code: 12 of 12.
+- THE PAIR IN THE REAL MODULE, on a scratch = 83c757ce + the land rules' 4a202bae (never pushed, deleted):
+  tsc 0; tests/sim/enemies/elites/glamour-pair.test.ts 3 passed, 1 skipped (the "until named" one). With my
+  cards.ts and play.ts taken off on that tree: 2 of the 3 failed (the step never begins; the card begins
+  from the feet). Quick list there: 105 files, 1678 passed, 1 FAILED, 1 skipped, 1 todo. The red is the land
+  rules' own tests/sim/enemies/glamour.test.ts l.300 ("shows the Huntsman of the Glade no copy in his
+  arrival grace and one on the first tick after it"): the body is put 4.50 L from the rider and walks in
+  its grace to 3.22 L by tick 24, in the Spear-Vault's range (1.50 to 4.20 L, read of the data); on tick 25
+  the copy is laid and his card is ready. On its sha alone the card begins on tick 25 and the rule's `look`
+  ends the copy on tick 26, so that test passes by one tick; with my side the hand asks the rule first, the
+  rule finds the copy not whole and ends it ("end the copy and try the plain parent attack independently",
+  ENEMIES-behaviours.md l.595), and the card begins from the feet on tick 25. The mend is its owner's
+  (hold his cards in that test, or put him farther): mailed 3:37 AM MT. NOT MENDED in any rev I have read.
+- Before the land rules' sha existed I measured the same three tests against a stand-in of my own for the
+  line (three lines in glamour.ts in my working tree, never committed, taken off again; the diff kept at
+  /tmp/el/glamour-standin.diff): 3 passed; the rule's own glamour.test.ts and my folder with it: 42 files,
+  779 passed, 1 skipped, 1 todo.
+- WHOLE RUN: alone and niced (nice -n 15), on a scratch ec77b526 = 83c757ce + origin/trial/t38 aeaaa6a4 (never
+  pushed, never handed in, deleted after), 3:37:48 AM to 4:02:47 AM MT: `npm test` exit 0, 868 of 868 files
+  passed, 12,891 passed, 0 failed, 6 expected fail, 54 skipped, 9 todo (1470.21 s); `npm run build` exit 0.
+  Beside it on this machine: the wait's own `sleep` and `rg` of the log, one `tail` and one `date` at 3:51 AM,
+  and this report's draft written to /tmp; no test, no tsc, no git. Against ELITES 21's run on the same
+  trial tree (865 files, 12,867 passed, 51 skipped): three files more (the three new), 24 passed more
+  (11 + 12 + 1), 3 skipped more (the pair's three). origin/main had moved to 1a9f40bc by then (three commits
+  of kit/ and work/ alone, MEASURED by `git diff --stat f7132890 origin/main`); the scratch did not hold them.
+
+### WHAT IT HOLDS
+
+1. tests/sim/enemies/elites/finality-clear.test.ts (bc61f2c4), 11 tests, each with `LIMIT_MS = 240_000`, in
+   the real enemies module (../driver makeBed). A Level 6 Dread Champion removed by each way the contract
+   names for leaving without a kill (`RemoveHow`: 'clearedOnScreen', 'silent', 'withdrawn', 'faded') shows
+   no ring then and none for the length of its tell and Hit; the same body killed on the same bed shows it
+   (the control). Removed in the tell of his own card: no ring, his marks end with him, no place of the land
+   is left held. A plain Champion shows none by any way. A ring already warned is a hazard of the enemies
+   that can hurt (owner 'enemies', no effect, phase 'tell'), which the boss's `clearField` ends by its own
+   line. IT HOLDS THE SKIP; IT WAS NOT RED FIRST: the rule that skips is the frame's (`Hand.died` is "a
+   kill, never a removal", frame.ts; "Arena clears use the Steel dust finish with no ... kill-triggered
+   effects", ENEMIES-behaviours.md l.59), and the ring is laid by the hand's `died` alone. No line of the
+   hand changed for it.
+2. cards.ts: a flag `glamour` on a card (default false), true on 'Glamour Spear-Vault, Huntsman of the
+   Glade' alone (held by a test over all 32 cards, plain and veteran). The card's `waits` now names the one
+   thing left, which is not mine: the rule's list of carriers.
+3. play.ts, the start loop of `playOn`: the card's own tests of the feet are one function (`lockFor`: its
+   "When", its lane, the view, the shape whole in view, its clear ground), used by the plain start as before
+   and by the `ready` the rule is given. For a card with the flag, once it is cool, not in play and shown,
+   and BEFORE its own "When", the place and the way out, the hand asks `host.ruleStart?.(e, ready)`
+   (frame.ts: "A hand asks it once its card is ready but for the feet's own "When", the place and the way
+   out"). `ready` reads the tests where `e.pos` stands when it is called and gives the shapes the card would
+   lay from there, or null; it changes nothing (held: called twice in one asking, once with the feet set on
+   another point, the state compared before and after).
+   - 'none': the card goes on as ever, on the same tick.
+   - 'wait': no card on this tick; the body is the module's to move; asked again on every tick.
+   - 'step': the hand notes the place the rule took (`bag.place = true`), gives nothing back on that tick
+     and says `busy`. On the tick the step lands the hand thinks from the new feet: the card that begins
+     there asks no second place (its way out is asked anew of the lane as it lies from the new origin) and
+     lays its whole tell from that tick; where no card may begin there, the place is given back on that tick
+     (`givePlace`: "otherwise release the reserved place and reposition once free", l.597).
+   WHY THE NOTE OF THE PLACE: D's module gives back no place of a hand that says `places` (mine); a place
+   the rule took and no tell used would stay held for ever unless the hand's own `givePlace` frees it.
+4. tests/sim/enemies/elites/glamour-step.test.ts, 12 tests, `LIMIT_MS = 60_000` each, the hand against a
+   double of the rule's start on the bed's host: asked once on the tick the card is ready, before any place
+   or way out; the shapes `ready` gives are the ones the card then asks its place with; `ready` from another
+   point is the card's from that point, null out of range, and changes nothing; 'wait'; 'step' (busy, no
+   card, no mark, the place kept, nothing given back); the landing (the card from the new feet, whole tell,
+   no second place, the way out asked anew); the landing where no card may begin (the place given back on
+   that tick, none stray); the Chain-Snare Orbit asks nothing; not asked while the module forbids a start
+   nor while the card cools; a host with no `ruleStart`: as ever.
+5. tests/sim/enemies/elites/glamour-pair.test.ts, 4 tests, `LIMIT_MS = 240_000` each, in the real module.
+   The rule says itself whether the Huntsman carries it (`carriesGlamour`): while it says no, ONE test runs
+   (on his own land no copy, no step, the card from his feet) and THREE are skipped and counted so; with the
+   rule's line in the tree the three run and the one is skipped. The three: one copy beside him after his
+   grace at the rule's own offset of his radius, no mark of the hand, no place, no step; the Spear-Vault due
+   with the copy whole: 'copyStep' once with his id on that tick, the one place taken then and the same on
+   every tick of the step, no card and no mark until he lands on the locked point after the rule's
+   `GlamourStep` of ticks, the tell whole from that tick and locked from that point, the place given back by
+   the card's end, no second step; landing out of range: no card and the place given back on that tick.
+   No number is typed: the offsets, the ticks and the ranges are the rule's and the data's own.
+
+### WHAT THE HAND DOES NOT HOLD
+
+No line of the rule: the copy, its cap, its pops, the step, the word 'copyStep' are glamour.ts's. The hand
+asks no `Host.aim` for this card: the Fae Glamour has no aim (MEASURED: the rule's object in glamour.ts is
+`{ rule, tick, step, start }`), so O643's "and `Host.aim`" has nothing to ask.
+
+### A FINDING FOR THE MAPPER (not mine to change; the rule's, for its three regulars as well)
+
+MEASURED in the real module with the rule's line: a Huntsman who walks straight at a rider who stands never
+steps. His copy stands beside him, across his movement, so its point is farther from the rider than his
+feet by the offset; on the first tick his feet are in range the copy's point is not, and the rule ends the
+copy and the card begins from the feet (its PICK at `start`: "the copy ends for a point that fails only
+where the card may begin from the feet"). The step happens when the card comes due with the copy's point in
+range: a rider who has moved to the copy's side, or a card that comes ready inside the range. The pair's
+test makes the second (his cards held back until the point is in range).
+
+### PICKS
+
+71, none new (play.ts 44, cards.ts 26, reads.ts 1; MEASURED by `rg -c PICK` on eda60f92 and on 83c757ce,
+the same counts). The three answers follow the frame's own
+words for them, and the Spear-Vault alone is named by l.437 and l.438.
+
+### OWED 48, my rows
+
+- O45, O50 (the Finality on arena clear): held by item 1.
+- O451 ('copyStep'): sent by the rule's `start` for the Huntsman once the pair is in one tree (held by the
+  pair's test). 'linksSnap' stays as it was.
+- O479, O643 (the Fae Glamour copy and step): the hand's side is this rev; the rule's line is the land
+  rules' 4a202bae.
+- O520 (the Chime-Staff's picture): waits on the bodies' painter by the lead's word of 3:23 AM MT.
+- O47, O305, O741 and O479's other parts: held as done, passed to the mapper by the lead.
+- O681, O683: not mine to build, passed to the mapper by the lead.
+- The Rally under the strip: not bound (the manager's BUILD-44, 1, by the lead's mail of 3:36 AM MT);
+  nothing is built for it.
+
+### NOT DONE
+
+- The pair is not whole on any pushed tree: it needs the land rules' line, and that branch's own test at
+  glamour.test.ts l.300 is red with my side until its owner mends its geometry.
+- A weapon's touch on the copy (the pop by a swept weapon hitbox, l.438) is the rule's and is not built
+  there (STATED in glamour.test.ts's heading: "A weapon's touch on the copy is not built").
+- 'linksSnap'; Q1, Q2 (nothing built before the manager's word).
+
+## ELITES 21, the flip of Hazard.shape to HazardShape: the elites' readers fill (Dec 4, 2026, 2:40 AM MT), branch agent/elites, code rev 549b4cf9e78bf9a82aaab01165c4d239b83386ce (on main f7132890; a candidate for t39, handed in at t38's landing)
 
 The contract's mail of 1:55 AM MT, by the lead's order of 1:41 AM MT: `Hazard.shape` and `LaidShape.shape` become
 `HazardShape` (a shape, or a shape with a hole) in t39; every owner mends its own lines; no owner flips; "WHO
@@ -10,7 +153,7 @@ TESTS THE HOLE: not you, as the plan stands; your readers FILL (wholeOf)."
 
 WHAT IT HOLDS (five lines of code in four files; each compiles before the flip and after it; no rule moves,
 since no card of the elites lays a holed shape and `wholeOf` of a whole shape is that shape):
-- `src/sim/enemies/elites/play.ts` `placeOf` (l.267): the place of a shape is its whole shape's (`wholeOf`).
+- `src/sim/enemies/elites/play.ts` `placeOf` (l.268): the place of a shape is its whole shape's (`wholeOf`).
 - `play.ts` `inFull` (l.1009; the Heavy Cleave's window of ELITES 20): the box is round `wholeOf(asked.shape)`.
   This line is red only once D's `Laid.shape` is `HazardShape` (D's agent/enemies-t39), not on the flip alone.
 - `tests/sim/enemies/elites/machine.test.ts` `farOf`, `trims-marks.test.ts` `first`, `patches.test.ts` `disk`
