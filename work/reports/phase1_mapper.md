@@ -1,5 +1,23 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 29: J2's LANES and KIT 14 with their whole runs, each with one red; the Smite's rays under the settings (Dec 3, 2026, 6:12 PM MT, read from the clock)
+
+OWED rev 29 is `1e07d3f1` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:11 PM MT; MEASURED by `git ls-remote`: 1e07d3f1d40bc1b3bfe35e56a5e595a134fbc274). Main is still fc03d98d (MEASURED by a fetch at 6:11 PM MT); no `trial/t35` on origin at the fetch of 6:07 PM MT. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
+
+- Counts (MEASURED by the script): 543 open rows of 813 ids; 5 new (O809 to O813), 0 closed, 2 moves of a wait, 12 open rows changed. By wait: nothing 221, the lead 154, another owner 109, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 28 held 538 open: nothing 222, the lead 149, another owner 108.
+- Read for it: the added lines of 4 reports beside my own between the fetches of 5:58 and 6:07 PM MT (J2's, Q7's, Q8's, D2's) and the subjects of the heads that moved.
+- New: O809 F (`tests/scenes/level/stampede.test.ts` l.88 is red under J2's LANES: an exact `>=` on a sum that comes out 0 or 1.1e-16; asked of F by J2 at 6:07 PM MT; nothing); O810 Q7 (at brightness 25 a Smite is not told from a plain hit; Q7's PICK: no floor; the lead); O811 Q7 (under Reduce Motion the rays are painted as without it; Q7's pick is one line on a scratch, not pushed, and needs the scene to set the bit on a spark's item; the lead); O812 Q7 (with flashing off the rays stay; Q7's PICK; the lead); O813 Q8 (the bands of the unread frames as drawn: `field.text` is wider than the floor's inset by 1.1 to 1.5 pt; KIT 15 not cut; Q8's QUESTION is in a mail I have not read; the lead).
+- Moves (2): O790 nothing to another owner (J2's LANES c889fb69 is built with a whole run; its one red is in the scene's test, F's); O796 nothing to the lead (the Defeat art: Q8's pick is mailed, a working sheet first and a take only after Brandon has seen it; "Waiting on the lead's word").
+- Whole runs on trees that hold main fc03d98d, each STATED by its owner's report (none run by me): J2's LANES c889fb69, 710 files, 10,861 passed, 1 failed, 46 skipped (the scene's `stampede.test.ts`); KIT 14 c3df74b9, 708 files, 10,841 passed, 1 failed, 46 skipped (`tests/doorways/picture-memory.test.ts` M12.8: main's ledger lacks KIT 12's three pictures, the sheets' painter's file).
+- WORLD 14's head 0dfd52f1 (MEASURED by ancestry): it holds FX 19 3370bb09 and the screens' rev D2 24455e05; it holds neither KIT 14 c3df74b9, BODY CASTS 2a7471a3 nor MARKS 18 b65f59f6 (O776, O800, O756).
+- By subject alone: `agent/enemies` cfd87f7c (three more rectangles in their marks, the stand-in kept: O778); `agent/gate` 0430e6d9 (PLAY TIME: O775); `agent/scene-29` 5c1efe1b (rev 13, `lane-ride.test.ts` alone: O781).
+
+MEASURED for this rev: the store's script and its asserts by `git` (each sha named is a commit and not on main; the ancestries the rows state), the quotes' check (62 pieces, 0 not found), the generator's asserts. No `npm test`, `tsc` or build by me: `agent/phase2-map` differs from main in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone, `agent/parts` in this report alone.
+
+FAULT of rev 28, mended: row O807 named its two cards as D2's report of a9b397f7 did ("Mourning Cry's ring (l.448) and the arc of l.538"), and O643 said three `waits` lines were gone; D2 righted both (86467fe9, ea5bb9ff): Chain-Snare Orbit's ring and the Resonant Chime-Staff's arc; one `waits` line. The rows quote the righted report. My mail OWED 28 carried the first.
+
+NOT DONE: BUILD-22 to BUILD-36 are not on main under `work/manager/` (MEASURED at 6:07 PM MT). Laid on no row: J2's table of the older tests' readings, Q7's pixel counts, Q8's table of the 16 rows. Q7's and Q8's mails to the lead are not read by me.
+
 ## OWED rev 28: ENEMIES 25, ELITES 18 and RIDERS BOX LANES with their whole runs; the scene's rev 12 in t35's list (Dec 3, 2026, 6:06 PM MT, read from the clock)
 
 OWED rev 28 is `1d7f356e` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:06 PM MT; MEASURED by `git ls-remote`: 1d7f356e927364b48675d609dfa1f3768da2b91c). Main is still fc03d98d (MEASURED by a fetch at 6:05 PM MT); no `trial/t35` on origin at the fetch of 5:58 PM MT. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25. The lead, 5:59 PM MT: OWED 27 3e1eb5d3 is listed for the trial after t35 in rev 26's place.
