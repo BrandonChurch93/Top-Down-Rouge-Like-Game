@@ -4,6 +4,66 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 14: a frame that cannot be read names no band; and the red of own-words under the screens' rev B is panel.frame's band as drawn, which KIT 14 does not cure (5:42 PM MT, Dec 3, 2026)
+
+Commits on 00c4ca4e (the branch holds main fc03d98d by the merge 30e9fa8e): f8128c14 (KIT 14), c3df74b9 (the reading by colour; the handed code), then this report. The lead's ruling of 5:36 PM MT: "a number that is not the band as drawn is not written". The lead, 5:46 PM MT: KIT 14 rides as what it is, not as a cure; t35 runs on with WORLD 13 rev 2's register (STATED by the lead: no file of src/ reads band_pt on that main); panel.frame's band stays as drawn; the screens' third agent cures its own test line.
+
+A WRONG WORD OF MINE, SAID FIRST
+- My blocker mail to the lead (before its 5:36 PM answer) named box.block's row as the cause of the red the sheets' painter measured, and picked KIT 14 as its cure. I had that row from the sheets' painter's mail and from reading the screens' reader (`frameIn`), and had NOT looked which part the Bestiary's entry panel is, nor run the test with the candidate register. The lead said yes to KIT 14 on that word.
+- The two mails of correction I then sent (to the lead; to the sheets' painter and the third screens agent) carry "5:52 PM MT" and "5:53 PM MT". Those times were typed, not read from the clock: by `TZ=America/Boise date` they went at about 5:37 PM MT. The time in this heading and below are read from the clock.
+
+THE CAUSE, MEASURED (a never-pushed scratch d693204c, parents main fc03d98d and the screens' rev B 0d2ba88c; `npx vitest run tests/ui/own-words.test.ts`; the kit's `public/assets/ui` laid in; the scratch is removed)
+- KIT 13's register as packed: STATED by the sheets' painter and by the lead, 1 failed, 46 passed ("the Bestiary's entry in ipad ... the pane keeps its box", enemy_la1_brigand_quarrelmaster ipad 1, the second pane [653, 282, 347, 446] where the file has [658, 282, 342, 446]). Not run by me on KIT 13's whole register.
+- KIT 13's register with `band_pt`, `band_px`, `band_from` taken off panel.frame's row alone: 47 passed, 0 failed.
+- KIT 14's register (f8128c14's): 1 failed, 46 passed, the same test, the same boxes.
+- The `entry panel` of all 42 ipad files of `src/ui/layouts/codex_bestiary/` names the part panel.frame (read from the files).
+- So the row is panel.frame's: band as drawn 13.92 13.92 14.21 13.63 pt (read on the picture; the third screens agent's own read is the same), where the screens' reader took the record's floor inset 10.5 pt before. STATED by reading rev B (`frameIn`, kit-register.ts l.583 to l.590; codex_bestiary.ts l.718): the reader takes the widest of `band_pt` where a row names one, else `floor_inset_pt`; the wider band leaves the name less room, the panel grows toward the grid by what lacks and its pane with it, 5 px here. UNKNOWN: whether any other screen's box moves by the same; only own-words was run.
+- The kit cannot cure it but by not naming a band that is as drawn, which the ruling forbids. The cure is the screens' (the binder or its test) or the lead's (which register t35 rides on).
+
+WHAT KIT 14 IS
+- `bands/make.py`: a frame the walk cannot read keeps the record's own `band_pt` where its row says one (`from` "record"), else `band_pt` null, `from` "none". `pipeline/art/ui_kit.mjs`: a row of `from` "none" gets no key of a band; a `from` that is neither "picture" nor "record", or "none" with a number, is a fault. `--list`: "band not read, none named".
+- Kit: 185 parts on 174 pictures, 6 by code, 1 lacking, 178 files, 23,021,707 bytes.
+- Tests: `tests/world/kit/ui_kit.bands.test.ts`, 7. RED FIRST, MEASURED: the two changed tests against KIT 13's maker, index and script, 2 failed 5 passed; with KIT 14's, 7 passed. Red controls, measured and put back: box.block's row given 5 5 5 5 from "slice_pt", and the same from "none": each time the kit's `--check` faults, the maker's `--check` faults, 2 failed 5 passed.
+
+THE 16 ROWS, BEFORE (KIT 13) AND AFTER (KIT 14); `band_pt` left top right bottom, and where from
+| frame | KIT 13 | KIT 14 | the record's floor_inset_pt |
+|---|---|---|---|
+| box.block | 5 5 5 5 (slice_pt) | none named | 2.5 |
+| button.iconbox | 10 10 10 10 (slice_pt) | none named | 5 |
+| button.iconbox.pause | 17.67 x4 (slice_pt) | none named | none |
+| card.frame.dark | 2.52 2.35 2.52 2.18 (picture) | the same | 2.5 |
+| card.frame.default | 6.23 6.23 6.23 6.23 (picture) | the same | 3.3 |
+| card.frame.evolved | 14.28 15.44 14.28 15.64 (picture) | the same | 4.4 |
+| card.frame.gold | 5.21 4.97 4.97 4.97 (picture) | the same | 3.6 |
+| field.text | 7 7 7 7 (slice_pt) | none named | 2.8 |
+| panel.frame | 13.92 13.92 14.21 13.63 (picture) | the same | 10.5 |
+| panel.gold | 38 38 38 38 (slice_pt) | none named | none |
+| panel.parchment.frame | 6.98 6.74 6.74 6.98 (picture) | the same | 3.3 |
+| plaque.land | 4 4 4 4 (record) | the same | none |
+| plate.lesson | 9.67 x4 (slice_pt) | none named | none |
+| plate.notice | 4.67 x4 (slice_pt) | none named | none |
+| plate.row | 1.44 x4 (record) | the same | none |
+| tooltip | 9 9 9 9.2 (picture) | the same | 3.2 |
+The widest of a read frame's four over the record's floor inset: card.frame.dark 0.02 pt, card.frame.gold 1.61, card.frame.default 2.93, panel.parchment.frame 3.68, panel.frame 3.71, tooltip 6.0, card.frame.evolved 11.24. Each is a box the screens' reader (STATED by reading rev B) lays narrower under KIT 13 and 14 than under WORLD 12. Only panel.frame's is measured to move a test.
+
+THE BANDS OF THE UNREAD FRAMES BY COLOUR (for the report only; nothing of it is in the register)
+- The reading: `python3 assets-src/ui-kit/bands/colour_read.py` (its head says the rule; a PICK of mine): on the middle row and column, the face is the median colour from one and a half slices in to the middle; the reach is one past the last px within one and a half slices of the edge that is not opaque or further from the face than T in a channel; pt as a read band, slice_pt over the top slice. Printed at T 24, 32, 48.
+- A check of the reading, MEASURED: plaque.land reads 4.00 4.00 4.00 4.25 pt at T 32, where the record's own band_pt of its row is 4.
+- box.block, MEASURED: 20 21 20 23 px = 2.50 2.62 2.50 2.88 pt at T 32 (2.38 to 3.00 over the three T); on the left the rim and the gold line end at px 20 (the line's last gold px 19, then the face's dark edge). The record's floor inset is 2.5: the same on the left and right, 0.12 and 0.38 pt under on the top and bottom.
+- button.iconbox, MEASURED: 12 12 13 15 px = 3.33 3.33 3.61 4.17 pt at T 24 and 32 (T 48 drops the dim inner rim on two sides: 1.39 1.67). The floor's inset 5 is wider than the band on every side: nothing lacks.
+- button.iconbox.pause, MEASURED: 20 21 20 21 px = 6.67 7.00 6.67 7.00 pt at T 32 (6.67 to 7.33). The record has no floor inset on this row.
+- field.text, MEASURED: 16 18 17 18 px = 3.86 4.34 4.10 4.34 pt at T 32 (3.38 to 4.34). The floor's inset is 2.8: the band as drawn is WIDER by 1.1 to 1.5 pt. This is the one that differs against the screens (import_save).
+- plate.lesson, MEASURED: 8 8 8 8 px = 2.67 pt at T 32 (2.33 to 3.00). No floor inset on the row.
+- plate.notice, MEASURED: 7 7 7 7 px = 2.33 pt at all three T. No floor inset on the row.
+- panel.gold, UNKNOWN: its face is a painted gold with light and shade, and the reach moves with T from 34 px to 210 px (9.16 to 56.60 pt); no reading of mine says where its band ends.
+- plate.row (the record's own 1.44), MEASURED and NOT CHANGED: 24 26 25 26 px = 2.61 2.83 2.72 2.83 pt at T 24 and 32, wider than the record's number. The lead ruled the record's own kept; named here, not acted on.
+- FOR KIT 15 (the lead: "where one differs from the floor's inset, name it as drawn in KIT 15"): field.text differs against the screens; box.block's top and bottom by under 0.4 pt; button.iconbox is narrower than its floor inset. Not cut: after panel.frame, a band wider than the floor's inset moves the screens' boxes, and the colour reading's T is a pick, not the record's walk. QUESTION to the lead with my pick in the mail.
+
+MEASURED
+- On f8128c14, the working tree: quick list (`tests/world/kit`, engine-math, no-clock, rights) 12 files, 94 passed. tsc 0. `--check` of the kit, the bands, the wells, the pieces: whole; dead plates 0 faults.
+- THE WHOLE RUN, on c3df74b9 in a thrown-away worktree, after `npm run art` and `npm run kit`, niced, alone, 5:42 to 6:03 PM MT: `npm test` exit 1: 708 files, 707 passed, 1 failed; 10,841 passed, 1 failed, 1 expected fail, 46 skipped, 13 todo. The one: `tests/doorways/picture-memory.test.ts` M12.8, "pipeline/PICTURE-MEMORY.tsv is current": main's ledger does not hold the three pictures of KIT 12 (the stepper's), which reach main through the sheets' painter's WORLD; the file is the sheets' painter's and I did not remake it before the run. In the same tree afterwards: `node src/app/doorways/picture-memory.mjs` (177 pictures, peak 201.7 of 300 MB, PASS), then that file alone, 6 passed. `npm run build` exit 0. The kit there: 185 parts on 174 pictures, 178 files, 23,021,707 bytes.
+- own-words under the screens' rev B alone with KIT 14's register: RED, 1 failed 46 passed (above). Under the third screens agent's cure: NOT MEASURED; no sha of it had come to me by 6:03 PM MT.
+
 ## KIT 11, KIT 12 and KIT 13: the lead's five of 2:51 PM MT (OWED rev 15), the stepper's three, and `band_pt` on every frame (3:52 PM MT, Dec 3, 2026)
 
 Commits on KIT 10 c40bbb15: ca531dde (the seen check of `painted_as`), 818ec630 (the wells' mend), 7e396b3d (O238's working sheet; KIT 11 ends here), abc0eb50 (KIT 12, the stepper's three), de8ce0d6 (the merge of the landed main f7c9f80a), fbb9a2c8 (KIT 13, `band_pt`), a8450493 (the rights' row KIT 12 lacked), then this report.
