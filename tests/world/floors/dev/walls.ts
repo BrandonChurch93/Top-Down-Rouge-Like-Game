@@ -130,17 +130,18 @@ const wallsDev = {
   },
   /**
    * Ride from where the knight stands toward a place `inX`, `inY` L inside the legal ground's upper corner
-   * (the lesser y; `right`: of the greater x, else of the lesser x), until he is `nearL` from it or `seconds` of the
+   * (the lesser y; `lower`: the lower corner, of the greater y; `right`: of the greater x, else of the lesser x), until he is `nearL` from it or `seconds` of the
    * rules' clock are over; the scene is ticked with every step's events, as the app ticks it. The three
    * lengths and the seconds are the rider's way, no number of the game.
    */
-  rideToCorner(inX: number, inY: number, nearL: number, seconds: number, right = false): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
+  rideToCorner(inX: number, inY: number, nearL: number, seconds: number, right = false, lower = false): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
     const sim = need();
     const b = ground();
     const edge = right ? b.x1 : b.x0;
-    if (edge === null || b.y0 === null) throw new Error('the legal ground has no such upper corner');
+    const bound = lower ? b.y1 : b.y0;
+    if (edge === null || bound === null) throw new Error('the legal ground has no such corner');
     const hz = settingNumber('sim_step_hz');
-    const goal = { x: right ? edge - inX : edge + inX, y: b.y0 + inY };
+    const goal = { x: right ? edge - inX : edge + inX, y: lower ? bound - inY : bound + inY };
     let end = 'stepCap';
     for (let steps = 0; steps < 2 * seconds * hz; steps++) {
       if (sim.state.run.end !== null) { end = 'runOver'; break; }

@@ -321,8 +321,10 @@ describe('the map wall is IN the game: the switch', () => {
     // Each run is cut along its length into pieces <run>_0, <run>_1, ... (the sheets' builder's word of Dec 4, 2026,
     // 6:18 AM MT: a run in one frame left a sheet nearly empty); the painter lays them end to end. The corners whole.
     const names = part.frames.map((f) => f.name);
-    const named: string[] = [...WALL_FRAMES.corner.y0];
-    for (const run of [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1, WALL_FRAMES.run.y0]) {
+    // The lower wall too (the lead's answer to the fifth sheet, Dec 4, 2026, 7:36 AM MT: "YES, build it as on the sheet"):
+    // its run's pieces and its two towers.
+    const named: string[] = [...WALL_FRAMES.corner.y0, ...WALL_FRAMES.corner.y1];
+    for (const run of [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1, WALL_FRAMES.run.y0, WALL_FRAMES.run.y1]) {
       const count = names.filter((n) => n.startsWith(`${run}_`)).length;
       expect(count, `${run}: its pieces`).toBeGreaterThan(0);
       for (let k = 0; k < count; k++) named.push(`${run}_${k}`);

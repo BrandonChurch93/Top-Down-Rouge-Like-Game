@@ -134,6 +134,60 @@
         273.0
       ],
       "from": "original/wall_corner_t1.png"
+    },
+    {
+      "name": "run_low_0",
+      "file": "run_low_0.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "run_low_1",
+      "file": "run_low_1.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "run_low_2",
+      "file": "run_low_2.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "run_low_3",
+      "file": "run_low_3.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/wall_run_top_t1.png"
+    },
+    {
+      "name": "corner_ll",
+      "file": "corner_ll.png",
+      "anchor": [
+        140.5,
+        0.0
+      ],
+      "from": "original/wall_corner_t1.png"
+    },
+    {
+      "name": "corner_lr",
+      "file": "corner_lr.png",
+      "anchor": [
+        36.5,
+        0.0
+      ],
+      "from": "original/wall_corner_t1.png"
     }
   ]
 }
