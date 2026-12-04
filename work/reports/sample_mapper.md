@@ -6,6 +6,52 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 19 (on agent/land-rules-78), Dec 4, 2026, 4:37 AM MT: on the landed main (t38, 20f1bbd5); my readers of a hazard's shape take a shape with a hole; HANDED IN for t39
+
+On rev 18b (92451843, its whole run in the entry below). Two commits of work and one merge: c25dbeb3 (rev 19's
+code), dfe696b4 (origin/main 20f1bbd5 merged in, t38 landed by the lead's mail of 4:10 AM MT), then this entry.
+
+- WHY (the lords' first builder's mail of 4:03 AM MT, STATED; the contract's probe, never handed in,
+  origin/agent/contract-flip-probe 3923326e): the contract means to flip `Hazard.shape` from AnyShape to
+  HazardShape (AnyShape or a shape with a hole, CONTRACT 3C). MEASURED by me on a scratch never pushed (rev
+  18b merged with the probe; tsc): 114 lines in my files. 96 of them pass a shape to `inside` of
+  tests/sim/boss/helpers.ts (not mine) and 3 pass a list to the lords' frame (not mine; STATED by its owner
+  that its mends clear them). 15 were mine to mend: 13 in six lords' test files, 2 in src/sim/enemies/glamour.ts.
+- BUILT, to compile on both sides of the flip (MEASURED: tsc exit 0 on this tree; on the scratch with the probe
+  none of the 15 is left):
+  - src/sim/enemies/glamour.ts, `meets`: the copy's "existing danger edge" (ENEMIES-behaviours.md l.594) on a
+    warning with a hole is read by the contract's one rule, `touchesHoled`, over the frame's own test of the
+    whole. PICK (l.594 names no shape with a hole; LA7-gloaming-glade.md l.53, l.54: the floor in the hole is
+    clear): a copy whose whole disk lies in the hole stands on no warning; with any part over the hole's edge it
+    is on it. To undo: the frame's test of `wholeOf(shape)`.
+    RED FIRST, 1 of 1 (tests/sim/enemies/glamour.test.ts, "reads a warning with a hole by the contract's
+    rule"): before the mend the copy stood on the body of such a warning (the frame's test read a shape it
+    does not know as no touch); 51 green and 1 todo after it.
+  - tests/sim/boss/lords/monarch-cards.test.ts, queen-cards.test.ts (`turned`, `room`) and archon-fight,
+    monarch-fight, queen-fight, sovereign-fight (the bot's `marks`): the shape is read by `wholeOf`. PICK
+    (CONTRACT 3C, wholeOf: "wrong toward danger only"): a hole is taken for no room and no shelter; no lord of
+    lands 5 to 8 lays a shape with a hole, so no expect moved.
+- MEASURED, ALONE (nothing beside it on this machine; a mail that came at 4:31 AM MT was read after it), on
+  dfe696b4 (rev 19 merged with main 20f1bbd5), the tree handed in but for this entry: tsc exit 0 (4:10 AM MT);
+  the whole `npm test` from 4:11:12 to 4:35:33 AM MT, exit 0: 865 files of 865, 12,936 tests: 12,870 passed,
+  6 expected fail, 0 failed, 51 skipped, 9 todo. `npm run build` after it: exit 0.
+  The landed main by the lead's count: 12,867 passed; mine holds three tests more (rev 18's two, rev 19's one).
+- THE PAIR (the second hand's side, agent/elites; "The two sides ride ONE trial"): MEASURED at 4:11 AM MT on a
+  scratch never pushed (dfe696b4 merged with origin/agent/elites 78f5fac3): tsc exit 0; glamour.test.ts with
+  its glamour-pair.test.ts and glamour-step.test.ts: 3 files, 66 passed, 0 failed, 1 skipped, 1 todo. Its
+  branch stands at 86e1a4c4 since (the landed main merged in, STATED by its subject). The whole run of the
+  pair on the trial's tree is the entry below (868 files; vitest's line: 12,895 passed, 6 expected fail).
+- A QUESTION OF THE GAME, laid under the lead by the mapper as O1029 (the second hand's finding, STATED in its
+  report ELITES 22): a Huntsman who walks straight at a rider who stands never steps, because the copy stands
+  beside his walk and so its point is always farther from the rider than his feet; on the first tick his feet
+  are in range the point is not, and the rule ends the copy and tells from the feet. That is l.595 as written:
+  range is named among the tests of the copy's point, and only "a slot or `StartGap`" keeps the approach.
+  MY PICK: keep it, nothing built. The other reading, if ruled: a point that fails by being too far alone keeps
+  the approach as a missing slot does (one branch of `start`; red first).
+- NOT DONE: O548 (the copy kept over an elite's withdrawal: my side is built on a scratch on the enemies'
+  `LandRule.keep`, which is not on main; the todo stands); F1 Boreal Sweep's mark; the Giant Gloam Hound and
+  the Horse-Thief's named hounds (l.601) not asked of me; O504's second half UNKNOWN.
+
 ## Rev 18b's whole run, the pair as it rides (Dec 4, 2026, 4:07 AM MT); no file of the game moved
 
 - MEASURED, ALONE (nothing beside it on this machine from its first second to its last; a mail that came at
