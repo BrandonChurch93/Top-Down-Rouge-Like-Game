@@ -30,9 +30,6 @@
     "LA2 Giant Briar Thrall": [
       "B114 attackBeat enemy_la2_giant_briar_thrall|Briar Snags|tell"
     ],
-    "LA2 Hollow Sentinel": [
-      "B633 bossBeat enemy_la2_hollow_sentinel|B633"
-    ],
     "LA2 Rotcap Sporemother": [
       "B093 bossBeat enemy_la2_rotcap_sporemother|B093"
     ],
@@ -50,9 +47,6 @@
     "LA3 Giant Marsh Leech": [
       "B158 bossBeat enemy_la3_giant_marsh_leech|B158"
     ],
-    "LA3 Fen Hydra-Spawn": [
-      "B130 bossBeat enemy_la3_fen_hydra_spawn|B130"
-    ],
     "LA3 Toadback Smuggler": [
       "B150 bossBeat enemy_la3_toadback_smuggler|B150",
       "B153 bossBeat enemy_la3_toadback_smuggler|B153",
@@ -60,9 +54,6 @@
     ],
     "LA3 Drowned Bell-Captain": [
       "B148 bossBeat enemy_la3_drowned_bell_captain|B148"
-    ],
-    "LA4 Giant Dune Scorpion": [
-      "B650 bossBeat enemy_la4_giant_dune_scorpion|B650"
     ],
     "LA4 Gold-Thief on a Sand Strider": [
       "B196 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B196",
@@ -99,9 +90,6 @@
     "LA5 Mammoth Bull": [
       "B233 bossBeat enemy_la5_mammoth_bull|B233"
     ],
-    "LA5 Avalanche Ettin": [
-      "B566 bossBeat enemy_la5_avalanche_ettin|B566"
-    ],
     "LA5 Draugr Sled-Robber": [
       "B428 bossBeat enemy_la5_draugr_sled_robber|B428"
     ],
@@ -135,8 +123,6 @@
       "B428 bossBeat enemy_la7_hob_horse_thief|B428"
     ],
     "LA7 Lantern Courtier": [
-      "B295 bossBeat enemy_la7_lantern_courtier|B295",
-      "B296 bossBeat enemy_la7_lantern_courtier|B296",
       "B428 bossBeat enemy_la7_lantern_courtier|B428"
     ],
     "LA7 Giant Blackthorn Knight": [
@@ -156,11 +142,6 @@
     ],
     "LA8 Treasury Chariot": [
       "B428 bossBeat enemy_la8_treasury_chariot|B428"
-    ],
-    "LA8 Gold-Seam Titan": [
-      "B358 bossBeat enemy_la8_gold_seam_titan|B358",
-      "B359 bossBeat enemy_la8_gold_seam_titan|B359",
-      "B666 bossBeat enemy_la8_gold_seam_titan|B666"
     ],
     "LA8 Smoke-Chain Bearer": [
       "B668 bossBeat enemy_la8_smoke_chain_bearer|B668",
