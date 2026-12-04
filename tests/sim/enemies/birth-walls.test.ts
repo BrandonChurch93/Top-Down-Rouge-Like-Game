@@ -167,6 +167,54 @@ describe('a child is never born where the knight cannot come to it', () => {
     }
   }, LIMIT_MS);
 
+  it('a child that flies is born past no wall either, a ring\'s or a map\'s (ENEMIES-behaviours.md l.436, "cannot leave the playable world or cross an arena wall")', () => {
+    const flier = (sim: Sim): DataId => {
+      const names = sim.data.tables.rosters.find((x) => x.code === LAND.code)!.bodies.map((x) => x.name);
+      const name = names.find((n) => bodyDef(sim.data, bodyId(sim.data, LAND.code, n), 'regular').flies);
+      if (!name) throw new Error(`${LAND.code} holds no body that flies`);
+      return bodyId(sim.data, LAND.code, name);
+    };
+    const ringed = simOf(false);
+    const ring = ringAt(ringed, ringed.state.rider.pos);
+    const r = bodyDef(ringed.data, flier(ringed), 'regular').radius;
+    const host = hostOf(ringed.state, ringed.ctx);
+    expect(host.spawnChild(flier(ringed), { x: ring.x + ring.r + r + r, y: ring.y }, null)).toBeNull();
+    expect(host.spawnChild(flier(ringed), { x: ring.x + ring.r - r - r, y: ring.y }, null)).not.toBeNull();
+    const walled = simOf(true);
+    const b = walled.state.field.bounds!;
+    const c = walled.state.rider.pos;
+    const out = b.y0 !== null ? { x: c.x, y: b.y0 - r - r } : { x: b.x0! - r - r, y: c.y };
+    const wallHost = hostOf(walled.state, walled.ctx);
+    expect(wallHost.spawnChild(flier(walled), out, null)).toBeNull();
+    expect(wallHost.spawnChild(flier(walled), { x: c.x + r + r + r, y: c.y }, null)).not.toBeNull();
+  }, LIMIT_MS);
+
+  it('a promised child whose place a solid took is born inside the locked ring: where the field\'s nearest free place lies past the wall, on the wall\'s inside toward the ring\'s middle', () => {
+    // The field's answer for one place, as a solid risen on it would make it: the nearest free place lies
+    // past the wall. Every other place is the real field's.
+    const taken = { x: 0, y: 0 };
+    const beyond = { x: 0, y: 0 };
+    const made = { ...field, freePlace: (state: Parameters<NonNullable<typeof field.freePlace>>[0], ctx: Parameters<NonNullable<typeof field.freePlace>>[1], pos: Vec, radius: number): Vec => (pos.x === taken.x && pos.y === taken.y ? { ...beyond } : field.freePlace!(state, ctx, pos, radius)) };
+    const sim = createSim({ ...firstRideStart(), level: levelId({ land: LAND.number, level: 1 }) }, 1, 'computer', { ...stubModules(), enemies, field: made });
+    const ring = ringAt(sim, sim.state.rider.pos);
+    const r = childR(sim);
+    const host = hostOf(sim.state, sim.ctx);
+    const e = enemies.spawn(sim.state, sim.ctx, { body: hexer(sim), form: 'regular', pos: { x: ring.x, y: ring.y + r + r + r }, hpMult: 1, hp: null, slot: -1 });
+    const site = { x: ring.x + ring.r - r - r, y: ring.y };
+    expect(host.promise!(e, childOf(sim), [site])).toEqual([site]);
+    taken.x = site.x;
+    taken.y = site.y;
+    beyond.x = ring.x + ring.r + r + r;
+    beyond.y = ring.y;
+    const kid = host.spawnChild(childOf(sim), site, e);
+    // The count told is the count born (BUILD-53, point 10 (b)), and it is born inside.
+    expect(kid).not.toBeNull();
+    expect(past(ring, kid!.pos, r)).toBeLessThanOrEqual(ROUND);
+    // On the line from the place the field gave to the ring's middle, its circle touching the wall.
+    expect(Math.abs(kid!.pos.y - ring.y)).toBeLessThanOrEqual(ROUND);
+    expect(Math.abs(kid!.pos.x - (ring.x + ring.r - r))).toBeLessThanOrEqual(ROUND);
+  }, LIMIT_MS);
+
   it('past a map\'s wall, in it or across its line no child is born (the field\'s own answer of a free place, pinned here)', () => {
     const sim = simOf(true);
     const b = sim.state.field.bounds!;
