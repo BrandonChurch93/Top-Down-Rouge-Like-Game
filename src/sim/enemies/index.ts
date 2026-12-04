@@ -1877,7 +1877,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
       else e.ai[BIRTHS] = taken.flatMap((p) => [p.x, p.y]);
       return taken;
     },
-    hurt(target: Enemy, cls: DamageClass, _by: Enemy | null): boolean {
+    hurt(target: Enemy, cls: DamageClass, by: Enemy | null, from?: Vec): boolean {
       // A part is broken by the rider alone (ENEMIES-elites.md l.540, "if the rider destroys the planted
       // Chime-Staff"): another body's blast leaves it.
       if (target.owner !== 'enemies' || target.gone || target.hp <= 0 || isPart(target)) return false;
@@ -1888,7 +1888,14 @@ export function hostOf(state: State, ctx: Ctx): Host {
       // `weapon` may be null on such a hit"; the lead's yes of Dec 4, 2026, 10:30 AM MT): the hit is told,
       // of no weapon, with what landed, where the struck body stands. No guard is asked and no kill is
       // told: what such a death pays is `fall`'s.
-      ctx.emit({ type: 'enemyHit', id: target.id, weapon: null, amount: dealt, crit: false, pos: { x: target.pos.x, y: target.pos.y }, source: 'enemy' });
+      // R113 (events.ts, enemyHit.from: "filled by a sender that lands a foe's hit with no request"): the
+      // blast's middle where the strike names one, else the place of the body that hurt; a place of the
+      // event's own. With neither the hit has no place to come from, and none is named.
+      const place = from ?? (by ? by.pos : undefined);
+      ctx.emit({
+        type: 'enemyHit', id: target.id, weapon: null, amount: dealt, crit: false, pos: { x: target.pos.x, y: target.pos.y }, source: 'enemy',
+        ...(place === undefined ? {} : { from: { x: place.x, y: place.y } }),
+      });
       if (target.hp > 0) return false;
       fall(state, ctx, target, true);
       return true;
