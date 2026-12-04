@@ -14,7 +14,6 @@ import meta from '../../../src/world/floors/frames.json';
 import { LANDS, paintFloors, paintGround, registerFloors, unregisterFloors } from '../../../src/world/floors/index';
 import { LAYERS, PACK, PART, TILE_L, UNDER, decals, deckOf, floor, keepShare, tiles, type FloorPart } from '../../../src/world/floors/layout';
 import { DECALS, DECK, KEEP, QUIET_TWIN } from '../../../src/world/floors/look';
-// @ts-expect-error the pack's own reader of a PNG, a module of plain JavaScript
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { READ_MS, SUMS_MS } from './limits';
 
@@ -429,6 +428,24 @@ describe('a Bridge\'s deck: the paving laid denser between the two walls, by scr
     expect(between.every(twin)).toBe(true);
     expect(onDeck.filter((d) => isPaving(d) && (d.y < deck.y0 || d.y > deck.y1)).some(twin)).toBe(false);
     expect(onField.some(twin)).toBe(false);
+  });
+
+  it('leaves the field\'s own six paving pieces as they were at 9afb20b0, byte for byte, so the mend can never reach them unseen', { timeout: READ_MS }, () => {
+    // The lead's mail of Dec 4, 2026, 4:08 PM MT: "The field's six pieces stay px for px ... One thing to hold: a
+    // test that the six field pieces' bytes are the ones of 9afb20b0, so the mend can never reach them unseen."
+    // The sha256 of each file as that rev holds it (git show 9afb20b048f4f1142b63452fef45085e91e57fce:<file>).
+    const AT_9AFB20B0: Record<string, string> = {
+      paving_a: '0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d',
+      paving_b: '92a0fcac4db7eaec1c3d602b384e4e7a0fa66439d008d01e1bb9118b822a92aa',
+      paving_c: 'c9eeb70d443bd6f5c46f3516047e7c9177c1b2d1e8fe3e74d05ed0fcecb80987',
+      paving_d: 'f8a7af12bd6055503fbb811b145e0503dd866a1f04982a62406922dd00369f2d',
+      paving_e: 'f10da6f787de01e759d20706b91f0c7855bec12b3b2e3173dc2fbbced39fc5ba',
+      paving_f: 'cebfffb7fbac8c3841cd7aa63a5609d835a9af1ad00c1f38129855a20f4a2488',
+    };
+    expect([...new Set(paving.frames)].sort()).toEqual(Object.keys(AT_9AFB20B0));
+    for (const [name, hash] of Object.entries(AT_9AFB20B0)) expect(sha(join(SRC, `${name}.png`)), name).toBe(hash);
+    // and the field is laid from them, never from a twin
+    expect(paving.frames.some((f) => f.endsWith(QUIET_TWIN))).toBe(false);
   });
 
   it('a quiet twin is its piece, each px half the way to the piece\'s own middle colour, alpha untouched: read back from the two files', { timeout: READ_MS }, () => {

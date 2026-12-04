@@ -110,7 +110,12 @@ export const DECALS: readonly DecalKind[] = [
  * on the Bridge's levels by script, no take"; the plan's Bridge is a way between two parapets, BALANCE-feel.md
  * l.306). On a ground that is open along x and walled above and below, a kind named here lies by this row in
  * every cell whose middle lies between the two walls, and its field's row lies there no more; a kind not
- * named lies as on the field. The frames are the field's own: no new picture enters the pack.
+ * named lies as on the field. No new take enters the pack: until Dec 4, 2026, 4:00 PM MT the frames were the
+ * field's own; since the lead's ruling of that hour on the sixteenth sheet ("MEND 2 ALONE, at the share shown
+ * (each px of the six paving pieces half the way to its piece's own middle colour, alpha untouched, the same
+ * laying)") the deck's paving is laid from the QUIET TWINS of the field's six pieces, made by script from the
+ * same take (assets-src/floor-la1/make.py, QUIET), piece for piece in the field's order; the field's own six
+ * stay as they are (PICK, mailed 4:06 PM MT).
  * PICK, B (the lead's ruling of Dec 4, 2026, 11:07 AM MT, after the eleventh sheet: "B, AS YOU PICKED, as the
  * working look (A reads as islands of paving in a field; B reads as a worn paved way, nearer a deck)"; Brandon's
  * eye at the play review is the pass): the paving in COURSES along the way, as a paved way is laid: a cell
@@ -125,8 +130,10 @@ export const DECALS: readonly DecalKind[] = [
  * groups recur, each mirrored in about half of its cells by the script (layout.ts, lay: `sx`) and none
  * turned, because the pictures' slabs carry their side faces on their two lower edges.
  */
+/** What a paving piece's quiet twin adds to its name (assets-src/floor-la1/make.py, QUIET_SUFFIX; frames.json, quiet.suffix). */
+export const QUIET_TWIN = '_quiet';
 export const DECK: Readonly<Record<string, DecalKind>> = {
-  paving: { name: PAVING.name, frames: PAVING.frames, cellL: 2.2, cellHL: 0.55, share: 0.94, turns: PAVING.turns, alpha: PAVING.alpha, under: ['wear_e'], underShare: 1, underAlpha: WEAR_ALPHA, bond: true },
+  paving: { name: PAVING.name, frames: PAVING.frames.map((f) => `${f}${QUIET_TWIN}`), cellL: 2.2, cellHL: 0.55, share: 0.94, turns: PAVING.turns, alpha: PAVING.alpha, under: ['wear_e'], underShare: 1, underAlpha: WEAR_ALPHA, bond: true },
 };
 
 /**

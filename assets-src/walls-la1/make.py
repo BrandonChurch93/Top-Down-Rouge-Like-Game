@@ -38,6 +38,7 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 FLOOR = os.path.join(ROOT, 'assets-src', 'floor-la1')
 sys.path.insert(0, FLOOR)
 from ground import _path, cast, FEATHER_PX  # noqa: E402 (the least-cost line and the colour curve of the kept floor)
+from stand import stands, FLAT, STAND  # noqa: E402 (the top of what stands, by column: assets-src/floor-la1/stand.py)
 
 TAKE_TOP = 'original/wall_run_top_t1.png'
 TAKE_LEFT = 'original/wall_run_left_t1.png'
@@ -1100,6 +1101,8 @@ def cut_run(files, facts, name, axis, anchor, take):
 # covered a mark there. Where the ground lies from a piece's anchor, by the piece's name; a piece not named here
 # has all of its picture past the face line (the lower wall's, the lower rail's, the lower towers', the river).
 FOOT = {'foot': '_foot', 'side': '_side'}
+# The river's tile under a Bridge's rail (rail.py, build): ground, neither flat on a wall's foot nor standing.
+RIVER_FRAME = 'river'
 GROUND_LIES = (('run_top_', 'below'), ('rail_top_', 'below'), ('run_left_', 'right'), ('run_right_', 'left'), ('corner_ul', 'below right'), ('corner_ur', 'below left'))
 
 
@@ -1575,6 +1578,15 @@ def build():
         ],
     }
     part['frames'] = cut_at_face(files, part['frames'], facts)
+    # THE TOP OF WHAT STANDS, BY COLUMN, and the word flat or stands (the lead's ruling of Dec 4, 2026, 3:53 PM MT;
+    # the scene's question of 3:55 PM, "the map's edge walls of R116 (the wall over its foot): the same list on
+    # the wall's frames", FLOORS' pick yes): a wall's and a rail's piece STANDS, with its list read on the piece
+    # as it is written (made_whole; this part's alpha goes into the pack as it is); the part of a piece cut off
+    # on the ground's side of its face line (cut_at_face) LIES FLAT; the river's tile is ground and says nothing.
+    part['stand'] = STAND
+    for f in part['frames']:
+        if any(f['name'].endswith(suffix) for suffix in FOOT.values()): f.update(FLAT)
+        elif f['name'] != RIVER_FRAME: f.update(stands(made_whole(files[f['file']])[..., 3], clean=False))
     facts['px_per_L'] = round(ppl, 6)
     facts['sharpest_px_per_L'] = round(ppl_want, 6)
     facts['run_L'] = run_l

@@ -18,7 +18,6 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-// @ts-expect-error the pack's own script, a module of plain JavaScript
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
 import { SOLIDS } from '../../../src/world/floors/solids';
 import { FOOT_FRAMES, RAIL_FRAMES, WALLS_PART, WALL_FRAMES } from '../../../src/world/floors/walls';
@@ -27,8 +26,11 @@ import { READ_MS } from './limits';
 
 /** The scene's mail of Dec 4, 2026, 3:55 PM MT: "a strip no wider than 8 px of the frame is fine enough". */
 const STRIP_PX_MOST = 8;
-/** On a frame the packer scaled, a baked top may lie this many px of the packed frame from the top measured on it (the packer's resize moves an edge by under a px; the rounding up adds under one). */
+/** On a frame the packer scaled, a baked top may lie this many px of the packed frame past what is measured on it (the packer's resize moves an edge by under a px; the rounding up adds under one). */
 const SCALED_SLACK_PX = 2;
+
+/** Two scales nearer than this, as a share, are one: the packer rounds a frame's sides to whole px, so such a frame is its file's box, px for px. */
+const SAME = 1e-6;
 
 interface Stand { hides: number; strip_px: number; gap_px: number; places: number; by: string }
 interface Frame { name: string; file: string; lies?: string; top?: number[] }
@@ -44,7 +46,7 @@ function packed(name: string): { frames: Map<string, Packed['img']>; scaled: boo
   const read = readPart(join(ROOT, 'assets-src', name)) as { part: { px: number; sizeL: number }; faults: string[] };
   if (read.faults.length) throw new Error(read.faults.join('; '));
   const built = buildPart(read.part, sharpest().pxPerL) as { frames: Packed[]; pxPerL: number };
-  return { frames: new Map(built.frames.map((f) => [f.key.slice(name.length + 1), f.img])), scaled: built.pxPerL < read.part.px / read.part.sizeL };
+  return { frames: new Map(built.frames.map((f) => [f.key.slice(name.length + 1), f.img])), scaled: built.pxPerL / (read.part.px / read.part.sizeL) < 1 - SAME };
 }
 
 /** The packer's cleaning of an alpha (pipeline/art/lib/image.mjs, cleanAlpha: its `lo` and `hi`), for the alpha at which a px hides once it is packed. */
@@ -55,26 +57,42 @@ function hidesPacked(part: Part): number {
   return Math.floor(((hides - lo) / (hi - lo)) * 255 + 0.5);
 }
 
-/** The top row of a column's longest run of hiding px (gaps of `gap` or less bridged; of two as long, the lower); the column's length where it holds none. */
-function columnTop(img: Packed['img'], x: number, hides: number, gap: number): number {
-  let best = -1, bestTop = img.height;
-  let top = -1, last = -1;
-  const close = (): void => {
-    if (top >= 0 && last - top >= best) { best = last - top; bestTop = top; }
-  };
+/** Whether a px of a column hides or lies in a gap of `gap` px or less between two px of the column that do. */
+function bridged(img: Packed['img'], x: number, hides: number, gap: number): boolean[] {
+  const out = new Array<boolean>(img.height).fill(false);
+  let last = -1;
   for (let y = 0; y < img.height; y++) {
     if (img.data[(y * img.width + x) * 4 + 3]! < hides) continue;
-    if (top < 0 || y - last - 1 > gap) { close(); top = y; }
+    if (last >= 0 && y - last - 1 <= gap) for (let r = last + 1; r < y; r++) out[r] = true;
+    out[y] = true;
     last = y;
   }
-  close();
-  return bestTop;
+  return out;
 }
 
-/** The tops of `k` equal strips of a packed frame, in px from its top row: the lowest of the tops of every column that touches the strip. */
-function topsOf(img: Packed['img'], k: number, hides: number, gap: number): number[] {
-  const cols = Array.from({ length: img.width }, (_, x) => columnTop(img, x, hides, gap));
-  return Array.from({ length: k }, (_, i) => Math.max(...cols.slice(Math.floor((i * img.width) / k), Math.ceil(((i + 1) * img.width) / k))));
+/**
+ * The tops of `k` equal strips of a packed frame, in px from its top row: for each strip the top of the longest
+ * run of rows (of two as long, the lower) that hide, their small gaps bridged, in EVERY column that touches the
+ * strip; the frame's height where its columns share no such row. `wider`: the strip taken so many px wider at
+ * each side (narrower where it is under 0, never to nothing).
+ */
+function topsOf(img: Packed['img'], k: number, hides: number, gap: number, wider = 0): number[] {
+  const cols = Array.from({ length: img.width }, (_, x) => bridged(img, x, hides, gap));
+  return Array.from({ length: k }, (_, i) => {
+    let lo = Math.floor((i * img.width) / k) - wider, hi = Math.ceil(((i + 1) * img.width) / k) + wider;
+    if (hi <= lo) { lo = Math.floor(((i + 0.5) * img.width) / k); hi = lo + 1; }
+    const mine = cols.slice(Math.max(0, lo), Math.min(img.width, hi));
+    let best = -1, bestTop = img.height, top = -1;
+    for (let y = 0; y <= img.height; y++) {
+      const on = y < img.height && mine.every((c) => c[y]);
+      if (on && top < 0) top = y;
+      if (!on && top >= 0) {
+        if (y - top >= best) { best = y - top; bestTop = top; }
+        top = -1;
+      }
+    }
+    return bestTop;
+  });
 }
 
 /** Who stands and who lies flat, by the painters' own lists. */
@@ -148,7 +166,7 @@ describe('the top of what stands, by column, and the word flat or stands, in eac
     }
   });
 
-  it('is what this file measures on the packer\'s own px: to the px on a frame packed at its own size, within two px of a frame the packer scaled', { timeout: READ_MS }, () => {
+  it('is what this file measures on the packer\'s own px: to the px on a frame packed at its own size; on a frame the packer scaled, between the rule read a px narrower and a px wider, within two px', { timeout: READ_MS }, () => {
     let whole = 0, scaledFrames = 0;
     for (const [name, part] of Object.entries(parts)) {
       const rule = part.stand!;
@@ -168,8 +186,21 @@ describe('the top of what stands, by column, and the word flat or stands, in eac
           // the packer's resize blends the px: the rule on the packed px, its gap scaled with the frame
           const k = img.width / (top.length * rule.strip_px);
           expect(k, at).toBeLessThanOrEqual(1);
-          const mine = topsOf(img, top.length, hides, Math.max(1, Math.round(rule.gap_px * k)));
-          top.forEach((t, i) => expect(Math.abs(t * img.height - mine[i]!), `${at} strip ${i} of ${top.length}: baked ${t}, on the packed px row ${mine[i]} of ${img.height}`).toBeLessThanOrEqual(SCALED_SLACK_PX));
+          // The packer's resize blends a px with its neighbours, and on a steep outline one column is many rows:
+          // so the baked top is held between the rule read on the strip a px narrower at each side, at half the
+          // way to whole, and the rule read on it a px wider, at the alpha that hides.
+          const gap = Math.max(1, Math.round(rule.gap_px * k));
+          const least = topsOf(img, top.length, Math.ceil(255 / 2), gap, -1);
+          const most = topsOf(img, top.length, hides, gap, 1);
+          top.forEach((t, i) => {
+            const say = `${at} strip ${i} of ${top.length}: baked ${t}, on the packed px between row ${least[i]} and row ${most[i]} of ${img.height}`;
+            // never more standing than the packed px hold
+            expect(t * img.height, say).toBeGreaterThanOrEqual(least[i]! - SCALED_SLACK_PX);
+            // and no less, but in the strip at each side of the frame: the file's outermost column is the body's
+            // soft rim, under the alpha that hides, so the baker says "none" there, and the packer blends that
+            // column with its neighbour
+            if (i > 0 && i < top.length - 1) expect(t * img.height, say).toBeLessThanOrEqual(most[i]! + SCALED_SLACK_PX);
+          });
           scaledFrames++;
         }
       }
@@ -178,23 +209,31 @@ describe('the top of what stands, by column, and the word flat or stands, in eac
     expect(scaledFrames).toBeGreaterThan(0);
   });
 
-  it('calls no air standing: on the packed frame every strip\'s top row lies on paint that hides, in every column of the strip', { timeout: READ_MS }, () => {
+  it('calls no air standing: on a frame packed at its own size every strip\'s top row hides, or lies in a bridged crack, in every column that touches the strip', { timeout: READ_MS }, () => {
+    let strips = 0;
     for (const [name, part] of Object.entries(parts)) {
+      const rule = part.stand!;
       const { frames, scaled } = packed(name);
-      // half the way to whole on a scaled frame (an edge px blends with its neighbour), the rule's own alpha else
-      const hides = scaled ? Math.ceil(255 / 2) : hidesPacked(part);
+      if (scaled) continue;
+      const hides = hidesPacked(part);
       for (const f of part.frames.filter(standing[name]!)) {
         const img = frames.get(f.name)!;
         const top = f.top!;
+        const alpha = (x: number, y: number): number => (y < 0 || y >= img.height ? 0 : img.data[(y * img.width + x) * 4 + 3]!);
         top.forEach((t, i) => {
           if (t >= 1) return;
-          const row = Math.min(img.height - 1, Math.ceil(t * img.height) + (scaled ? 1 : 0));
-          // the columns wholly inside the strip on a scaled frame; every column that touches it else
-          const from = scaled ? Math.ceil((i * img.width) / top.length) : Math.floor((i * img.width) / top.length);
-          const to = scaled ? Math.floor(((i + 1) * img.width) / top.length) : Math.ceil(((i + 1) * img.width) / top.length);
-          for (let x = from; x < to; x++) expect(img.data[(row * img.width + x) * 4 + 3]!, `${name}/${f.name} strip ${i}, column ${x}, row ${row}`).toBeGreaterThanOrEqual(hides);
+          // the share was rounded up by less than a px of a frame under a thousand px high
+          expect(img.height, f.name).toBeLessThan(10 ** rule.places);
+          const row = Math.floor(t * img.height + SAME);
+          for (let x = Math.floor((i * img.width) / top.length); x < Math.ceil(((i + 1) * img.width) / top.length); x++) {
+            const over = Array.from({ length: rule.gap_px + 1 }, (_, d) => alpha(x, row - d)).some((a) => a >= hides);
+            const under = Array.from({ length: rule.gap_px + 1 }, (_, d) => alpha(x, row + d)).some((a) => a >= hides);
+            expect(over && under, `${name}/${f.name} strip ${i}, column ${x}, row ${row}`).toBe(true);
+          }
+          strips++;
         });
       }
     }
+    expect(strips).toBeGreaterThan(0);
   });
 });
