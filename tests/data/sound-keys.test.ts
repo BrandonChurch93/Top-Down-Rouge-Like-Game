@@ -18,6 +18,10 @@ const groups = (catalogueJson as unknown as { groups: Record<string, { order: st
 const bodyIds = new Set(Object.entries(groups).filter(([g]) => g.startsWith('Bestiary')).flatMap(([, g]) => g.order));
 const fights = (views as unknown as { lordFights: { order: string[]; lords: Record<string, { phases: string[][] }> } }).lordFights;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the keys of the sound lines', () => {
   it('keys a gate of a lord by the lord and the number of the phase it opens, one line a gate, each phase after the first once', () => {
     const byLord = new Map<string, number[]>();
@@ -36,7 +40,7 @@ describe('the keys of the sound lines', () => {
       // the phases after the first, counted from one as the plan counts them
       expect(byLord.get(lord)!.sort(), lord).toEqual(Array.from({ length: count - 1 }, (_, i) => i + 2));
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('keys the effect of a mutation stage by the id of the stage its row names', () => {
     let seen = 0;
@@ -56,7 +60,7 @@ describe('the keys of the sound lines', () => {
     const fired = new Set(ids.flatMap((id) => linesOf(id).filter((l) => l.trigger === 'weaponFired').map((l) => l.key.split(SOUND_KEY_JOIN)[0])));
     const healed = ids.filter((id) => names[id]!.group === 'X' && linesOf(id).some((l) => l.trigger === 'riderHealed')).length;
     expect(stages.filter((s) => fired.has(s.id)).length).toBe(stages.length - healed);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('keys a shot that stopped by its body: one line for each body, each a body of the Bestiary, none with an empty key', () => {
     const shots = ids.filter((id) => linesOf(id).some((l) => l.trigger === 'hazardEnded'));
@@ -67,13 +71,13 @@ describe('the keys of the sound lines', () => {
       for (const l of lines) expect(bodyIds.has(l.key), `${id} ${l.key}`).toBe(true);
     }
     expect(soundTrigger('hazardEnded').key).toBe('body');
-  });
+  }, READS_MADE_DATA_MS);
 
   it('ends the music of a land at a ring lock of a boss and at the ring lock of the lord', () => {
     const music = ids.filter((id) => linesOf(id).some((l) => l.trigger === 'runBegins.land') && soundEndLines(id).some((l) => l.trigger === 'ringLocked'));
     expect(music.length).toBe(fights.order.length);
     for (const id of music) expect(soundEndLines(id).some((l) => l.trigger === 'ringLocked.lord' && l.key === SOUND_KEY_ANY), id).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('uses no trigger the contract does not carry: every line is of the rules, the screens or the scene', () => {
     const sources = new Map(soundTriggers.triggers.map((t) => [t.name as string, t.source as string]));
@@ -81,7 +85,7 @@ describe('the keys of the sound lines', () => {
     for (const id of ids) for (const l of linesOf(id)) kinds.add(sources.get(l.trigger)!);
     expect([...kinds].sort()).toEqual(['app', 'rules', 'scene']);
     for (const t of soundTriggers.triggers) if (t.source === 'rules' && 'event' in t) expect(String(t.event).length, t.name).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('keys an attack of a named elite by the name its card heading gives it', () => {
     const order = (views as unknown as { eliteAttacks: { order: string[] } }).eliteAttacks.order;
@@ -99,7 +103,7 @@ describe('the keys of the sound lines', () => {
       widened++;
     }
     expect(widened).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the attacks of the bosses in the sound lines (DV22)', () => {
@@ -125,7 +129,7 @@ describe('the attacks of the bosses in the sound lines (DV22)', () => {
   it('finds a body of the Bestiary for every boss of the attack cards', () => {
     expect(own.size).toBe(bossAttackCards().length);
     expect([...own.keys()].every((id) => typeof id === 'string' && bodyIds.has(id))).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('makes no line of a boss with an attack it does not own, but in a row that names no attack of any of its bosses', () => {
     let lines = 0, kept = 0;
@@ -145,7 +149,7 @@ describe('the attacks of the bosses in the sound lines (DV22)', () => {
       expect(linesOf(cue).some((l) => l.trigger === 'attackBeat' && l.key === key), `${cue} ${key}`).toBe(false);
       expect(linesOf(cue).length, cue).toBeGreaterThan(0);
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('keys a move a giant inherits by the name of its card, and only on the giants that inherit it', () => {
     const giants = bossAttackCards().filter((b) => (b.attacks as unknown as { kind: string }[]).some((a) => a.kind === 'inherited'));
@@ -160,7 +164,7 @@ describe('the attacks of the bosses in the sound lines (DV22)', () => {
       heard.add(attack!);
     }
     expect([...heard].sort()).toEqual([...moves].sort());
-  });
+  }, READS_MADE_DATA_MS);
 
   it('keys an attack of a behaviour card by the whole name of its heading where a row says only its first words', () => {
     let widened = 0;
@@ -175,7 +179,7 @@ describe('the attacks of the bosses in the sound lines (DV22)', () => {
       widened++;
     }
     expect(widened).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('StartGap', () => {
@@ -185,5 +189,5 @@ describe('StartGap', () => {
     expect(p.words.startsWith('`StartGap` is ')).toBe(true);
     expect(p.words).toContain(String(proseNumber('StartGap')));
     expect(proseNumber('StartGap')).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 });
