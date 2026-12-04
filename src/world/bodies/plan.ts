@@ -3,7 +3,7 @@
 import {
   attackCardsOf, catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, settingWord, settings, views,
 } from '../../data/index';
-import type { EnemyAttackCard, PlanFileTable, SettingName } from '../../data/index';
+import type { BehaviourAttackCard, EnemyAttackCard, PlanFileTable, SettingName } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
 import planLinesJson from './plan-lines.json';
 
@@ -429,9 +429,11 @@ const BEHAVIOURS = 'behaviours';
 /**
  * The three times of a card in whole ticks, as the rules count them (LR86: ticksOf). A card the view
  * enemyAttacks names is read there by the measure's name; every other card of a behaviour from the data's
- * attack cards (DV15: `tell_s`, `strike_s`, `recovery_s`). A card that does not give all three throws: its
- * body's clips cannot be timed by it (a shot's strike, a rally's tell), and no time is made up.
+ * view behaviourAttacks (DV16, the rules' second view) and, where that names none, from the data's attack
+ * cards (DV15: `tell_s`, `strike_s`, `recovery_s`). A card that gives all three nowhere throws: its body's
+ * clips cannot be timed by it (a brood on a death, a land's rule), and no time is made up.
  */
+const CARD_TIMES = ['tell_s', 'strike_s', 'recovery_s'] as const;
 export interface CardTicks { card: string; tellS: number; strikeS: number; recoveryS: number; tell: number; strike: number; recovery: number }
 export function cardTicks(card: string): CardTicks {
   let tellS: number | undefined, strikeS: number | undefined, recoveryS: number | undefined;
@@ -439,9 +441,12 @@ export function cardTicks(card: string): CardTicks {
     const named = card as EnemyAttackCard;
     tellS = enemyAttackNumber(named, 'tell_s'); strikeS = enemyAttackNumber(named, 'strike_s'); recoveryS = enemyAttackNumber(named, 'recovery_s');
   } else {
+    // the rules' second view (src/sim/enemies/reads.ts asks enemyAttacks, then behaviourAttacks, DV16): it
+    // holds a time the attack cards' table leaves unclear (the Single Bolt's strike, the Rally's tell and strike)
+    const seen: Partial<Record<(typeof CARD_TIMES)[number], number>> | undefined = Object.hasOwn(views.behaviourAttacks.cards, card) ? views.behaviourAttacks.cards[card as BehaviourAttackCard].numbers : undefined;
     const c = attackCardsOf(BEHAVIOURS).find((x) => x.card === card);
-    if (!c) throw new Error(`The data holds no attack card "${card}" of the behaviours`);
-    tellS = c.tell_s; strikeS = c.strike_s; recoveryS = c.recovery_s;
+    if (!seen && !c) throw new Error(`The data holds no attack card "${card}" of the behaviours`);
+    tellS = seen?.tell_s ?? c?.tell_s; strikeS = seen?.strike_s ?? c?.strike_s; recoveryS = seen?.recovery_s ?? c?.recovery_s;
   }
   if (tellS === undefined || strikeS === undefined || recoveryS === undefined) throw new Error(`The card "${card}" does not give a tell, a strike and a recovery in seconds`);
   return { card, tellS, strikeS, recoveryS, tell: ticksOf(tellS), strike: ticksOf(strikeS), recovery: ticksOf(recoveryS) };

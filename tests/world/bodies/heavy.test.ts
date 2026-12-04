@@ -184,7 +184,7 @@ describe('a card\'s times', () => {
   });
 
   it('refuses a card that does not give all three, and a card the data does not hold', () => {
-    expect(() => cardTicks('Single Bolt, Skirmisher')).toThrow(/tell, a strike and a recovery/);
+    expect(() => cardTicks('Split, Splitter on death')).toThrow(/tell, a strike and a recovery/);
     expect(() => cardTicks('No Such Card, Nobody')).toThrow(/no attack card/);
   });
 
