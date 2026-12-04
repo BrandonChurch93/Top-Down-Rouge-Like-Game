@@ -85,6 +85,7 @@ vi.mock('../../../src/sim/boss/bombardier-la3', (load) => watch.file('bombardier
 vi.mock('../../../src/sim/boss/marksman-la6', (load) => watch.file('marksman-la6.ts', load as Load));
 vi.mock('../../../src/sim/boss/marksman-la7', (load) => watch.file('marksman-la7.ts', load as Load));
 vi.mock('../../../src/sim/boss/marksman-la8', (load) => watch.file('marksman-la8.ts', load as Load));
+vi.mock('../../../src/sim/boss/bombardier-la6', (load) => watch.file('bombardier-la6.ts', load as Load));
 vi.mock('../../../src/sim/boss/bombardier-la7', (load) => watch.file('bombardier-la7.ts', load as Load));
 vi.mock('../../../src/sim/boss/bombardier-la8', (load) => watch.file('bombardier-la8.ts', load as Load));
 vi.mock('../../../src/sim/boss/marksman-la4', (load) => watch.file('marksman-la4.ts', load as Load));
@@ -101,6 +102,7 @@ WATCHED.push('marksman-la2.ts', 'marksman-la3.ts', 'bombardier-la2.ts', 'bombard
 WATCHED.push('marksman-la6.ts', 'marksman-la8.ts', 'bombardier-la7.ts', 'bombardier-la8.ts');
 WATCHED.push('marksman-la7.ts');
 WATCHED.push('marksman-la4.ts', 'marksman-la5.ts', 'bombardier-la4.ts', 'bombardier-la5.ts');
+WATCHED.push('bombardier-la6.ts');
 
 /**
  * THE CARDS HELD by the Marksman and the Bombardier, file by file, by the maker rolesOn calls (the lead's
@@ -120,6 +122,7 @@ const MAKER: Record<string, string> = {
   'bombardier-la3.ts': 'falseMoorings',
   'bombardier-la4.ts': 'chainBlast',
   'bombardier-la5.ts': 'iceSpikeBoxIn',
+  'bombardier-la6.ts': 'crossfire',
   'bombardier-la7.ts': 'trampleTheBuds',
   'bombardier-la8.ts': 'snagTheChain',
 };

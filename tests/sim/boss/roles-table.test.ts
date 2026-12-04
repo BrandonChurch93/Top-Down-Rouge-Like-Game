@@ -77,6 +77,7 @@ const HELD: Record<string, string> = {
   'bombardier-la3.ts': 'False Moorings',
   'bombardier-la4.ts': 'Chain Blast',
   'bombardier-la5.ts': 'Ice-Spike Box-In',
+  'bombardier-la6.ts': 'Crossfire',
   'bombardier-la7.ts': 'Trample the Buds',
   'bombardier-la8.ts': 'Snag the Chain',
 };

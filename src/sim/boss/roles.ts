@@ -1,8 +1,8 @@
 // The roles of the kit that the frame of src/sim/boss/index.ts plays through the seam of role.ts: the
 // Skylord, the Warlord and the Runner, each with the signature of every land (a file a land,
 // <role>-la<land>.ts; a role picks by the fight's land, role.ts, seamsOf), and the Marksman and the Bombardier
-// with the signature of each land whose hand is in (the Marksman's lands 1, 2, 3, 6, 8; the Bombardier's
-// lands 1, 2, 3, 7, 8; a land not handed plays the plain kit).
+// with the signature of each land whose hand is in (since hook 5 each of the eight lands of both; a land not
+// handed would play the plain kit).
 // Two tests read the folder and hold the table against it:
 // tests/sim/boss/roles-wired.test.ts (the roles': in a fight of a land its role reads that file's seams and
 // no other's) and tests/sim/boss/roles-table.test.ts (a signature file handed to no role is red).
@@ -17,6 +17,7 @@ import { backdraftBloom } from './bombardier-la2';
 import { falseMoorings } from './bombardier-la3';
 import { chainBlast } from './bombardier-la4';
 import { iceSpikeBoxIn } from './bombardier-la5';
+import { crossfire } from './bombardier-la6';
 import { trampleTheBuds } from './bombardier-la7';
 import { snagTheChain } from './bombardier-la8';
 import type { BreakerSignature } from './breaker';
@@ -73,7 +74,7 @@ export function rolesOn(frame: Frame): Partial<Record<RoleName, Role>> {
     Warlord: warlord(frame, [strikeTheStandard(), brokenHuntCount(), emptyBankClapper(), outriderFork(), platformCrew(), emptyTheBanner(), betweenTheStilts(), breakTheSquare()]),
     Runner: runner(frame, [headOff(), brambleCutoff(), committedLanding(), sandPlungeCollapse(), cutLoose(), moltenTrail(), pinTheShadow(), rails()]),
     Marksman: marksman(frame, [crankWind(), thornStakes(), acidBackwash(), sunMirrorFlank(), wallShatterRicochet(), slagFusedGroove(), followHerThrough(), fixedAngles()]),
-    Bombardier: bombardier(frame, [holdStill(), backdraftBloom(), falseMoorings(), chainBlast(), iceSpikeBoxIn(), trampleTheBuds(frame), snagTheChain()]),
+    Bombardier: bombardier(frame, [holdStill(), backdraftBloom(), falseMoorings(), chainBlast(), iceSpikeBoxIn(), crossfire(), trampleTheBuds(frame), snagTheChain()]),
   };
 }
 
