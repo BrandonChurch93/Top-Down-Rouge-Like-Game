@@ -24,34 +24,20 @@
 // pole's foot on the ground, the banner's place, with the bar as its health. A weapon aims at it and hits it
 // as at any body that is `targetable`. This file names its size, its bar and when a hit counts.
 //
-// WAITS:
-// - The names of the two sizes in the data (`warchief.standard_radius_L`, `warchief.standard_radius_strong_L`):
-//   read by name where the data holds them, else the two PICKs below.
+// ITS SIZE (kit/addenda/012-sizes-and-lengths.md, rule 1): "Its target circle, the one a weapon's hit is
+// tested against, is `warchief.standard_radius_L` about the pole's foot, and
+// `warchief.standard_radius_strong_L` for the three-tier standard of the stronger form." Both are read by
+// their names; a data set that holds neither name throws at the first look.
 // The guards' smaller damage near the banner is the kit's (warlord.ts, `Enemy.takenMult`). The glow is out
 // while the role's bag says `toppled`.
 import type { BossFight, Json } from '../contract/index';
-import { laySignOwn, namedOrNull, signOwn } from './role';
+import { laySignOwn, signOwn } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
 import type { WarlordSeams } from './warlord';
 
 /** The key of fight.own this signature keeps its state under. */
 export const STRIKE_THE_STANDARD_KEY = 'warlord.la1';
-
-/**
- * PICK (the manager's ruling BUILD-21, Dec 3, 2026, 2:27 AM MT; boss-cards/LA1-borderland-keep.md l.148 "the
- * planted standard is a target with its own small bar under the skull" names no size): the planted
- * standard's target circle, the one a weapon's hit is tested against (BALANCE-weapons.md l.86), is 0.50 L
- * about the pole's foot on the ground (BALANCE-feel.md l.186, l.228). Its name: `warchief.standard_radius_L`.
- */
-const STANDARD_RADIUS_L = 0.5;
-
-/**
- * PICK (the manager's ruling BUILD-21, Dec 3, 2026, 2:27 AM MT; boss-cards/LA1-borderland-keep.md l.153 "The
- * taller standard is a larger target" names no size): the three-tier standard of the stronger form is
- * 0.60 L. Its name: `warchief.standard_radius_strong_L`.
- */
-const STANDARD_RADIUS_STRONG_L = 0.6;
 
 export type StandardOwn = {
   /** The loop the standard last fell in; -1 before its first fall. */
@@ -84,11 +70,9 @@ export function strikeTheStandard(): Signature<WarlordSeams> {
        */
       standard(_state, ctx, fight, body) {
         const strong = warlordOwn(fight).strong;
-        const radiusL = strong
-          ? namedOrNull(ctx.data, 'warchief.standard_radius_strong_L') ?? STANDARD_RADIUS_STRONG_L
-          : namedOrNull(ctx.data, 'warchief.standard_radius_L') ?? STANDARD_RADIUS_L;
         return {
-          radiusL,
+          // Addendum 012, rule 1: the taller standard of the stronger form is the larger target (l.153).
+          radiusL: ctx.data.number(strong ? 'warchief.standard_radius_strong_L' : 'warchief.standard_radius_L'),
           full: ctx.data.number('warchief.standard_topple_share') * body.maxHp,
           takes: standardOwn(fight).fell !== warlordOwn(fight).loop,
         };

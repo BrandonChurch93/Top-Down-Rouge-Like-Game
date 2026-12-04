@@ -647,3 +647,160 @@ What each owner turns on this cut, for t33 (STATED from the trees named):
 - J: the gem's place through `field.freePlaceAlong?.()`. D: grounded movement against a standing ridge; a hit no weapon dealt may write a null weapon.
 
 For the cut after (CONTRACT 3C, then 4): the shape with a hole as a new member of the shapes in two steps (the type and its one rule first, the flip when the probe prints 0 owed lines); the list of CONTRACT 4 above; the weapon-touchable copy of a body; C's finding of 10:18 AM MT on the cost of `src/sim/contract/solids.ts` in a crowd (13.6 s of 56.3 s of a profiled ride).
+
+## Contract 3C: a shape with a hole, laid beside AnyShape (`agent/integration`, on CONTRACT 3B `3619d19e`; Dec 3, 2026, 11:18 AM MT)
+
+The lead's order of 11:02 AM MT. `HoledShape { kind: 'holed', of, hole }` and `HazardShape = AnyShape | HoledShape` in `src/sim/contract/types.ts`; the rule and its helpers in the new `src/sim/contract/shapes.ts` (`shapeHoled`, `isHoled`, `bodyInBox`, `touchesHoled`, `wholeOf`). Nothing reads it and no field is flipped: no other folder's line changes. The README section "CONTRACT 3C: a shape with a hole" holds the rule, the two ways a reader answers the hole, four PICKS and the measure of the flip (459 tsc lines in 63 files, 26 of them code).
+
+Tests: `tests/sim/contract/contract3c.test.ts` (10): the type refuses a reader written for an AnyShape; a holed shape is plain data; a body wholly inside a box, turned and laid backwards; the rule with the real rider's own test of a shape (`src/sim/rider/geometry.ts`), with a red control (the hole laid elsewhere); a spared body has no point on the band outside the strip, on a grid of places. Red by hand, MEASURED: with the body's radius left out of `bodyInBox` 3 of the 10 fail; with the hole left out of `touchesHoled` 2 fail.
+
+Asked of the boss (its readers are the Quake's pieces and the LA7 Breaker's tick): a word on the form before the flip.
+
+## The flip of Hazard.shape to HazardShape, by owner (ready for the lead's order; not cut. Dec 3, 2026, 11:38 AM MT)
+
+The lead's order of 11:34 AM MT. MEASURED at 11:17 AM MT on CONTRACT 3C's tree (`a14f166a`'s code; main `2b954df4` with 3B) with the one word of `src/sim/contract/types.ts` flipped (`Hazard.shape: HazardShape`): `npx tsc --noEmit -p .` prints 459 lines in 63 files. Every line number below is of that tree; a later main moves them, and the same probe (the one word, then tsc) prints the list again. What each line does is STATED from reading it; no turn below was built or run by me.
+
+A reader answers the hole in one of two ways (the contract's README, "CONTRACT 3C"): it TESTS it (`isHoled`, `touchesHoled`, `bodyInBox`) or it FILLS it (`wholeOf(h.shape)`, wrong toward danger only). Only three readers must test or draw: the rider's hit (B), the painter (F), the boss that lays it (J). Every other line below is one `wholeOf`.
+
+Two lines cure 340 of the 433 lines of tests: `tests/sim/boss/helpers.ts` l.361 and `tests/sim/boss/role-helpers.ts` l.312, `export function inside(s: AnyShape, p: Vec)`, the boss's. With `s: HazardShape` and one `wholeOf` (or a holed case that asks `bodyInBox(s.hole, p.x, p.y, 0)`), every `inside(h.shape, ...)` of 27 test files of the boss and the lords compiles (`tests/sim/boss/lords/helpers.ts` l.13 hands the same function on). They go first.
+
+**B, the rider and the field** (4 lines of code, 4 of tests)
+- `src/sim/rider/index.ts` l.1538, the hit step: THE reader that tests the hole. Either at the call, `isHoled(h.shape) ? touchesHoled(h.shape, r.pos.x, r.pos.y, radius, (whole) => shapeTouchesRider(whole, r.prev, r.pos, radius)) : shapeTouchesRider(h.shape, r.prev, r.pos, radius)`, or once in `src/sim/rider/geometry.ts` l.84 (`shapeTouchesRider(shape: HazardShape, ...)` with a `case 'holed'` that says the same), which cures `words.ts` l.57 too.
+- `src/sim/rider/way-out.ts` l.213, l.214: `shape: wholeOf(h.shape)`. The strip is no way out (LA7-gloaming-glade.md l.53, "LR29 is checked on the kit's gap as the kit sets it").
+- `src/sim/rider/words.ts` l.57, `slowShare`: `wholeOf(h.shape)`, or cured by the case in geometry.ts.
+- `tests/sim/rider/way-out.test.ts` l.567, l.568, l.577, l.586.
+
+**D, the enemies** (3 lines of code, 7 of tests)
+- `src/sim/enemies/index.ts` l.175 (the place of a hazard's shape; two errors on the one line): take `wholeOf` where `s` is read.
+- `src/sim/enemies/hand.ts` l.227: `shapeTouches(wholeOf(h.shape), p, r)`. A body takes no shelter in a strip.
+- `src/sim/enemies/crow.ts` l.93: `shape: wholeOf(lane.shape)`.
+- `tests/sim/enemies/beats.test.ts` l.35 (four errors on the line), `tests/sim/enemies/handbed.ts` l.115, `tests/sim/enemies/wayout.test.ts` l.397, l.400.
+
+**D2, the elites** (5 lines of code on 4, 9 of tests)
+- `src/sim/enemies/elites/play.ts` l.242 (the place of a shape; two errors): `wholeOf` where `s` is read; l.695, l.802, l.808: `shapeTouches(wholeOf(h.shape), ...)`.
+- `tests/sim/enemies/elites/bed.ts` l.261; `lanes.test.ts` l.61, l.63; `machine.test.ts` l.244, l.250; `trims-marks.test.ts` l.54, l.57, l.799, l.800.
+
+**F, the scene** (3 lines of code, 2 of tests)
+- `src/scenes/level/model.ts` l.1217, the painter: THE reader that draws the hole. `const s: HazardShape`, and a holed shape is drawn as its `of` in its family with the hole's two long edges in a thin ivory line, never the danger colour (LA7 l.53); where the painted outset closes a hole narrower than twice the outset it is painted closed (LEAD-RULINGS.md LR490 (12)). The printed footprint (`HazardMark.shape`) stays an AnyShape: the boss's Quake lays no mark and is drawn from the hazard's shape (the boss's word). Until that is built, `wholeOf` compiles and paints the band closed, which hides the shelter: a stand-in, to be named as one.
+- `src/scenes/level/model.ts` l.1232: `keptLane(lane, wholeOf(h.shape))` (the line 3B's pair already turned once).
+- `src/scenes/level/dev/ride.ts` l.55: `shapeCentre(wholeOf(h.shape))`.
+- `tests/scenes/level/stampede.test.ts` l.112, l.128.
+
+**H, the riders** (1 line of code, 2 of tests)
+- `bots/policy.ts` l.283, `threatShape` (it returns an AnyShape): `const s = wholeOf(h.shape)`. The gate's rider then flees the whole band and never rides the shelter, which is safe; a rider that uses the strip is a later choice.
+- `tests/bots/policy.test.ts` l.323, l.324.
+
+**J, the boss** (3 lines of code; 136 of tests, 114 of them cured by the two `inside` helpers)
+- `src/sim/boss/runner-la2.ts` l.126: `reachOf(wholeOf(hazard.shape))`; `src/sim/boss/skylord.ts` l.1081: `ownShape(wholeOf(second.shape))`; `src/sim/boss/warlord-la8.ts` l.188: `holds(wholeOf(h.shape), p)`.
+- `tests/sim/boss/helpers.ts` l.361 and `tests/sim/boss/role-helpers.ts` l.312 (above).
+- Left after them: `tests/sim/boss/giant-heavy.test.ts` l.198, l.323, l.331, l.344; `skylord-la1.test.ts` l.81, l.210; `skylord-la6.test.ts` l.133; `warlord.test.ts` l.393, l.394, l.395, l.400, l.405, l.418, l.445, l.446, l.447, l.451 to l.454, l.496.
+- Its own rule-moving rev, not a turn of a line (its word of 11:33 AM MT, STATED by it at about 2 hours): the Quake as ONE hazard, `shapeHoled(the band's sector, the strip's box)`, in the tell and in the strike; the pieces, the `group` and the wedge go; the tantrum asks `bodyInBox(hole, x, y, rider_hurt_radius_L)` (its PICK, for the lead and the manager to refuse); its way-out check takes `wholeOf`.
+
+**L1, the lords** (6 lines of code; 272 of tests, 226 of them cured by the boss's helper)
+- `src/sim/boss/lords/archon.ts` l.401, `late.ts` l.44, `queen.ts` l.542: the list `kept` of standing hazards' shapes is handed to `wayOut`; take `wholeOf(h.shape)` where `kept` is gathered. `frame.ts` l.873: the same for `shapes`.
+- `src/sim/boss/lords/beats.ts` l.100: `placeOf(wholeOf(h.shape))`. `vane.ts` l.67: `ownShape(wholeOf(h.shape))`.
+- Left after the helper: `tests/sim/boss/lords/archon-fight.test.ts` l.31; `baron-cards.test.ts` l.167, l.177, l.194, l.209, l.485, l.508, l.526, l.536; `m9-early.test.ts` l.98; `monarch-cards.test.ts` l.831, l.834; `monarch-fight.test.ts` l.31; `pharaoh-cards.test.ts` l.285 to l.287, l.303, l.326, l.327, l.331, l.332, l.344, l.345, l.360, l.381, l.385, l.402, l.502, l.503, l.558, l.559, l.576, l.588, l.761, l.804, l.807; `queen-cards.test.ts` l.1011, l.1014; `queen-fight.test.ts` l.69; `sovereign-fight.test.ts` l.31.
+
+**A, the contract** (the flip itself)
+- `src/sim/contract/types.ts`, `Hazard.shape: HazardShape`, with its words; `tests/sim/contract/contract3c.test.ts` l.36 (the line that holds "not flipped yet" turns to hold the flip); the README's rows.
+
+The order that keeps every tree green: each owner's turns compile on main BEFORE the flip (`wholeOf` takes an AnyShape as it is, and a parameter typed HazardShape takes an AnyShape), once CONTRACT 3C has landed. So the owners turn first, each in its own rev; the flip is then one line of mine, cut when the probe prints 0 lines, and the boss's Quake rides after it.
+
+## The pair of 3B, measured whole (Dec 3, 2026, 11:50 AM MT)
+
+MEASURED on a local scratch merge, never pushed, of CONTRACT 3B `3619d19e` with the scene's SCENE 29 rev 4b `f484d3a5` (which holds main `34a176cf`), in a second working tree of this clone, alone on the machine and niced:
+- `npx tsc --noEmit -p .` (11:12 AM MT): exit 0.
+- `nice -n 15 npm test` (11:23 to 11:40 AM MT, 1,057 s): exit 1. 602 files: 599 passed, 3 failed. 9,248 tests: 9,181 passed, 5 failed, 47 skipped, 15 todo. The five:
+  - `tests/world/marks/marks.test.ts`, three ("the row warning: the scene names its looks", "the row ring riderHit", "a look nobody knows never throws the picture away") and `tests/world/sheets/door.test.ts`, one ("gives every flag a bit of its own"): the four the scene named, the sheets' painter's to cure with WORLD 8 (the set of three: 3B, the scene's rev, WORLD 8).
+  - `tests/ui/carry.test.ts`, one ("the carry writes nothing under pipeline/compose/, research/, references/, game-plan/ or prompts/"): this machine's clone, not the pair's code. The carry asks git for a blob this partial clone does not hold, and the remote answered 503 ("could not fetch ... from promisor remote"). MEASURED again alone on the scratch (11:44) and on `agent/integration` without the scene's rev (11:46): the same failure with the same cause both times. Whether it passes in a full clone is the trial's to say.
+- `nice -n 15 npm run build` (11:44 AM MT): exit 0; dist/ holds 2,782 files, 73,308,481 bytes; paths not relative 0; outside addresses that could be loaded 0.
+A first whole run, begun at 11:12 beside my own focused runs, was stopped at 11:22 and thrown away: it showed five tests over their time limits under that load, and none of them failed in the run above.
+
+## R71: the neutral families of a printed footprint (`agent/integration`, on CONTRACT 3C `ffb7d698`; Dec 3, 2026, 12:12 PM MT)
+
+The lead's order of 12:03 PM MT, the scene's form of 11:38 AM MT. No new field: `HazardMark.kind` gains `spark`, `aura`, `spot`, `bracket` (`NEUTRAL_MARK_KINDS`), beside `DANGER_MARK_KINDS` and `HAZARD_MARK_KINDS`; the rule "a neutral kind stands only on a hazard that has an effect" is `neutralMarkStrays` of `src/sim/contract/marks.ts`, held by the bed at every tick of every ride (`tests/sim/integration/marks.ts`). The words: the contract's README, "R71".
+
+MEASURED on this tree, Dec 3, 2026, 12:05 to 12:13 PM MT:
+- `npx tsc --noEmit -p .`: 2 lines. `src/scenes/level/model.ts(1232,129)`, the scene's line of 3B (cured by its pair). `tests/world/marks/footprints.test.ts(13,126)`, new with this cut and the marks' painter's: its record of every kind is red on purpose until the four words stand in it.
+- `npx vitest run tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts tests/scenes/level/hazard-mark.test.ts`: 30 files, 391 passed, 0 failed, 29 skipped. New: `tests/sim/contract/r71.test.ts` (7), `tests/sim/integration/marks.test.ts` (7).
+- The eight rides of the bed each print "the marks: hazards that carried a mark, by its word: none; a neutral word on 0, on a hazard with no effect 0": on this tree no maker writes `Hazard.mark` in a ride of the first level, so the rule is held and meets nothing yet.
+- Red by hand, each put back after: `hazard.effect === undefined` taken out of `neutralMarkStrays`: 4 tests fail (2 of r71.test.ts, 2 of marks.test.ts). The rule taken out of the bed's watch (`markFaults`): 2 tests of marks.test.ts fail, the red control's ride among them.
+
+One PICK (`types.ts`, at `NEUTRAL_MARK_KINDS`; ENEMIES-behaviours.md l.303, l.378, l.562, l.784): the four words are the scene's, one a look of the plan; the plan names the looks and no list of them.
+
+NOT DONE: no whole `npm test` and no build of this rev; no maker writes a neutral word; the marks' painter's line above.
+
+## R74: the bed holds a solid to be to its barrier (`agent/integration`, on R71 `d324357b`; Dec 3, 2026, 12:24 PM MT)
+
+The lead's order of 12:16 PM MT, on the riders' question of 12:06 PM MT (its rider reads a solid wall from `solidsOf(state)` alone). No line of the contract changes: the word of 3B stands (`src/sim/contract/README.md`, "A hazard that will be a solid"), and a section "R74" there says who holds it. New: `tests/sim/integration/solid-to-be.ts` (`solidFaults`, `isWallOf`, `solidLine`), wired into `bed.ts` beside the marks' watch, and `tests/sim/integration/solid-to-be.test.ts` (9).
+
+The check, at every tick of every ride: a hazard of `effect: 'solid'`, live, with `liveAt <= tick < endAt`, must have a barrier of `state.field.barriers` whose `until` is the hazard's `endAt` and in which (or on whose rim) the middle of the hazard's shape lies. None: a fault that names the hazard, its attack and its ticks. In its tell, spent or past its end a hazard owes nothing.
+
+MEASURED on this tree, Dec 3, 2026, 12:18 to 12:24 PM MT:
+- `npx tsc --noEmit -p .`: 2 lines, the two of R71 (`src/scenes/level/model.ts(1232,129)`, `tests/world/marks/footprints.test.ts(13,126)`); none new.
+- `npx vitest run tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts`: 30 files, 393 passed, 0 failed, 29 skipped (R71's list held one file of the scene's more, of 7 tests; this list holds `solid-to-be.test.ts`, 9, in its place).
+- The eight rides each print "the solids to be: hazards of effect solid 0, stood live 0, live with no barrier under it 0": the rides are of the first level and Sand Ridges is a rule of LA4, so on a ride the check is held and meets nothing yet.
+- Red by hand, each put back after: the barrier's test taken out of the watch, 3 tests fail (the red control's ride among them); the place taken out of `isWallOf`, 1 fails; the end's tick taken out of `isWallOf`, 1 fails.
+
+NOT DONE: no whole `npm test` and no build of this rev. The bed rides no land where a maker writes `effect: 'solid'`; the lords' ridge is asked on a scratch merge, below if measured.
+
+MEASURED after the cut, Dec 3, 2026, 12:24 PM MT, on a local scratch merge never pushed (R74 `cd5e18b9` with the lords' `5c8630ba`), by a scratch test kept out of the repo that plays the lords' own bed (`tests/sim/enemies/driver.ts`) under `solidFaults` at every tick: six Sand Ridges (a Jackal Raider's Cut-in, a Sandstone Golem's Shield Shove, a Dune Scorpion's Ram; regular and elite), each written with `effect: 'solid'`, each live for 120 ticks from `liveAt` to its `endAt`, each with its barrier under it on every one of them: 0 faults, "hazards of effect solid 1, stood live 1, live with no barrier under it 0" six times. Not asked there: the field's own barriers in a whole ride of LA4 (the lords' bed raises through the stubs' `field.raise`).
+
+## R73: a called guard's post (`agent/integration`, on R74 `cd5e18b9`; Dec 3, 2026, 12:35 PM MT)
+
+The lead's order of 12:10 PM MT, the scaffold's and the enemies' ask through the mapper of 12:09 PM MT (addendum 014, rules 8 and 10; `LA8-dawnreach-terrace.md` l.170, l.171). One optional field, `Enemy.post?: EnemyPost` (`{ x, y, face: Vec, clear: boolean }`), no event, no call; `src/sim/contract/post.ts` (`COMPASS_FACES`, `isCompassFace`, `postStrays`); the words in `src/sim/contract/README.md`, section R73. The bed (`tests/sim/integration/posts.ts`, wired in `bed.ts`; the spy gained a hook before each call) holds on every ride that only a function of the module `boss` sets, changes or takes off a post, and that every post that stands at a tick's end is whole.
+
+MEASURED on this tree, Dec 3, 2026, 12:28 to 12:35 PM MT:
+- `npx tsc --noEmit -p .`: 2 lines, the two of R71 and R74; none new.
+- `npx vitest run tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts`: 32 files, 414 passed, 0 failed, 29 skipped, 216 s (R74's run of the same list less the two new files: 30 files, 393 passed). New: `tests/sim/contract/r73.test.ts` (6), `tests/sim/integration/posts.test.ts` (15).
+- The eight rides each print "the posts: bodies that carried one 0; writes none; by another hand than boss 0; not whole 0": no module of this tree writes the key.
+- Red by hand, each put back after, on the two new files (21 tests): every hand taken for the boss's, 7 fail; the bed's hook before a call taken out, 1 fails (the control of a call inside a call); the tick's end look taken out of the bed, 1 fails (the control of the form); the minus zero let through `isCompassFace`, 3 fail.
+
+No PICK. NOT DONE: no whole `npm test` and no build of this rev; no maker and no reader of the key on this tree (the stores' agent, the second boss agent and the enemies' agent, addendum 014's set); the bed does not hold that the body is a guard of a standing square nor that `clear` agrees with the distance to the knight (the state does not say a square).
+
+## The page out of sight and the focus lost: two inputs (`agent/integration`, on R73 `0f1fc065`; Dec 3, 2026, 12:43 PM MT)
+
+The lead's order of 12:10 PM MT: a fault against the plan's words (exact-rules l.195 I6, l.121 H2; GAME-PLAN-settings.md l.56). `src/sim/loop/sim.ts`, case `background`, asked the switch `pause_on_focus_loss` under a PICK and gave back where it was off. Agreed by mail with the screens' agent (its form of 12:13 PM MT; my 12:17 PM MT): two inputs.
+- `background`: Pause and the checkpoint `background` every time, no switch asked. The PICK's lines came out.
+- `focusLost` (new body in `src/sim/contract/inputs.ts`): with the switch on, the input `pause` to the letter; off, nothing. The switch is read from the data (`data.on`), as before and as the accumulator reads it. No key of `PlayerOptions` was added (my 12:17 form named one; it is not cut: it would have turned the screens' `Required<PlayerOptions>` red, and the loop read the data's word before this cut too).
+- `src/sim/loop/accumulator.ts`: words only (a stall is given as `focusLost`); `src/sim/loop/README.md`; `src/sim/contract/README.md`.
+- One PICK (`src/sim/loop/sim.ts`, at `focusLost`; exact-rules l.195): "always clear stale input" names no hand; the loop moves no stick, the page clears it with a `steer` at rest.
+
+MEASURED on this tree, Dec 3, 2026, 12:37 to 12:43 PM MT:
+- `npx tsc --noEmit -p .`: 2 lines, R71's two; none new (the new body broke no reader's switch).
+- `npx vitest run tests/sim/loop tests/sim/contract tests/sim/integration tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts tests/app/save/tabs.test.ts tests/app/save/saves.test.ts`: 42 files, 599 passed, 0 failed, 29 skipped, 221 s. New: `tests/sim/loop/background.test.ts` (12); one test of `accumulator.test.ts` now gives `focusLost` for a stall and reads the checkpoint `pause`.
+- Red by hand, each put back (the 29 tests of `background.test.ts` and `accumulator.test.ts`): the old line back in `background`, 4 fail; `focusLost` asking no switch, 2 fail; `focusLost` checkpointing as `background`, 3 fail.
+- The replays: the three files of `replays/` hold inputs of three kinds only, counted in the files: `steer`, `pick`, `prompt`; none holds `background`, so none reaches a changed line. I find three committed replays on this tree and on `origin/main` `d6a3d888`, not seven. With the plan's data (the switch on) `background` does what it did: `tests/sim/loop/replay.test.ts` and `checkpoints.test.ts`, whose rider gives one, are green unchanged, and the save tests of the screens that give it (`tabs.test.ts`, `saves.test.ts`) too.
+- The bed: no ride of `tests/sim/integration/` gives `background` or `focusLost` (counted by a search: none); the eight rides are green in the run above.
+
+NOT DONE: no whole `npm test`, no build; no committed replay was played (`node tools/replay.mjs` is a ride, not ordered); the page's side (`src/app/core.ts` l.926 gives `background` for a stall, `src/app/game.ts` l.437 asks the switch before `background`) is the screens' agent's, and until it lands a stalled frame still pauses with the checkpoint `background`.
+
+## The set after t33, measured whole on main `470a8a74` (Dec 3, 2026, 1:23 PM MT)
+
+Main `470a8a74` (T32 landed) is merged into `agent/integration` as `442ea9d0` (a merge only: no file of mine changed). On `442ea9d0` alone `npx tsc --noEmit -p .` prints 4 lines: `src/scenes/level/model.ts(1266,31)` (cured by the scene's rev 6), `tests/world/marks/footprints.test.ts(13,126)` (cured by MARKS 15), and two that are new with the landing, below.
+
+MEASURED on a scratch merge never pushed (`48b7e0c3` = `442ea9d0` + the scene's rev 6 `08e5cea9` + WORLD 9 `13f452fb` + ENEMIES 18 `46bfbb64` + MARKS 15 `1413a297` + the one line of J2's `2a21a346`), second worktree, alone and niced, 1:01 to 1:21 PM MT:
+- `nice -n 15 npm test`: plan-values exit 0; `tsc --noEmit` 0 lines; vitest 643 files, 642 passed, 1 failed; 9,888 tests: 9,825 passed, 1 failed, 1 expected fail, 47 skipped, 14 todo; 1,191 s. Exit 1.
+- `nice -n 15 npm run build`: exit 0; `dist/` 3,017 files, 89,039,872 bytes; paths in `dist/index.html` that are not relative: 0; outside addresses that could be loaded: 0.
+
+Two seams found on the way, neither in a file of mine:
+- `tests/sim/boss/warlord-ride.ts` l.182 and l.187 (J2's, on main with T32) read the event enemyHit's `weapon` as a `DataId`; 3B made it `DataId | null` (`src/sim/contract/events.ts` l.74). MEASURED: `470a8a74` alone, tsc 0 lines; `470a8a74` + 3B `3619d19e`, the two lines (and the scene's one). The file was not on the main the owners turned on. Cured by J2's `2a21a346` (the set at l.177 is `Set<DataId | null>`).
+- `tests/ui/compose-dead.test.ts` (DEAD 1, `1b5b0b92`, on main with T32), the one red of the run above: `Error: not a PNG file` (`tools/lib/png.mjs` l.40, from the test's l.59). The test gives every committed plate of `PAINTED_DEAD` (`src/ui/compose.ts` l.221) to `decodePng`; WORLD 9 carries the kit written anew (`4bbe318b`), whose `public/assets/ui/kit/register.json` l.664-665 commits `button.disabled.run970` as a `.webp`. MEASURED: `470a8a74` alone, that file 4 passed; `470a8a74` + `13f452fb` alone, 1 failed and 3 passed. Not cured as of this writing; the owners are the screens' and the kit's.
+
+NOT DONE: the set is not green whole until the second seam is cured; no ride (`npm run bots`, the play proof) was run.
+
+## The solids' helper makes no object where a solid is far (`agent/integration`, on main `470a8a74`; Dec 3, 2026, 1:41 PM MT)
+
+The weapons' agent's finding of 12:18 PM MT (the Iron Bulwark's rank 1 ride spends a fifth of its time in `src/sim/contract/solids.ts`, called from the enemies' step). No rule and no answer moves: the same sums in the same order, written so that a solid a body is clear of costs no object. `fromSpine` (new, not exported) gives outFrom's distance alone; `moveRound` asks pushOut's own test first; `enterBox` and `enterShape` make no list. The contract's README has the section.
+
+Files: `src/sim/contract/solids.ts`, `src/sim/contract/README.md`, `tests/sim/contract/solids-slow.ts` (new: the helper as main `470a8a74` had it, word for word), `tests/sim/contract/solids-same.test.ts` (new, 3 tests). No PICK.
+
+MEASURED on this tree, Dec 3, 2026, 1:25 to 1:41 PM MT:
+- `npx tsc --noEmit -p .`: 4 lines, the four of the section above; none new.
+- `tests/sim/contract/solids-same.test.ts`: for each of the bed's two seeds 1,920 cases on 12 fields of 16 solids, every exported function asked of both files, every number compared by its eight bytes: unlike 0 and 0. (Seed 20261202: paths that hit 717, began inside 514, went clear 689; steps slid 301, kept 1,619.)
+- Red by hand on `solids.ts`, each put back: the on-spine zero dropped, 2 fail; `moveRound` asking without the body's radius, 2 fail; the box's second axis by the first's half, 2 fail; the far round end dropped, 2 fail; the box's second still axis taking its edge, 2 fail. One was NOT caught: the box's first still axis taking its edge (0 fail): there the round end gives the same entry, so I hold it for the same answer and not for a hole, and say so.
+- The eight rides of the bed with the old file and with the new, on this one tree: `npx vitest run tests/sim/integration` with the old file (17 files, 220 passed, 29 skipped, 249 s), then the run below with the new: the eight ends' hashes and the two settlings' hashes are the same ten, line for line.
+- `npx vitest run tests/sim/contract tests/sim/integration tests/sim/loop tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts`: 41 files, 534 passed, 0 failed, 29 skipped, 226 s. After the README's words: the six tests that read the README with `tests/sim/contract`, engine-math and no-clock: 22 files, 532 passed.
+- What it gives, one run each, alone, on the scratch merge of the section above (`48b7e0c3`), the weapons' agent's own command (`npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1"` under `--cpu-prof`): `solids.ts`'s own time 15.50 s before, 11.15 s after; the whole profile 73.2 s before, 66.6 s after. My machine is slower than the one the finding was measured on (28.4 s there).
+
+NOT DONE: no whole `npm test`, no build on this rev; no committed replay played. A further cut (a test of boxes before the sums, so that a far solid costs a few compares) is not made: it would rest on an argument about rounding and not on the same sums, and is the lead's to order.

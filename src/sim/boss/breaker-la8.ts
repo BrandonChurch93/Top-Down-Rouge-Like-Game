@@ -24,7 +24,7 @@
 // ring and the Titan's line; as the Smash ends it has the field lay the drum for its time (the contract's
 // field.raise: a solid that blocks and never hurts); tick by tick it shows the roll line, takes the knight's
 // push, rolls the drum and breaks it; a drum that broke on the Titan stuns it on the first tick the frame
-// asks (a tell: `stunned`, the tell's marks cleared; a rest or a closed recovery: `earned`).
+// asks (`stunned`): the tick it broke, or, where it broke in a strike, the tick after the strike's last.
 //
 // The lying drum is the field's barrier; the rolling drum and the roll line are neutral: nothing of the three
 // is a hazard and nothing of them hurts. The picture reads them from this signature's state
@@ -34,6 +34,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { RIDER_PASSING, firstHit, solidCapsule, solidGap, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, SolidShape, State } from '../contract/index';
+import { sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import { laySignOwn, signOwn } from './role';
 
@@ -98,7 +99,11 @@ function offsets(drum: Drum, x: number, y: number): { roll: number; long: number
 export function looseDrum(): BreakerSignature {
   const none = (): LooseDrumOwn => ({ armed: false, x: 0, y: 0, r: 0, line: 0, drums: [], hit: false, brokeAt: -1, brokeX: 0, brokeY: 0, brokeOn: '' });
 
-  const breaks = (state: State, own: LooseDrumOwn, drum: Drum, on: string): void => {
+  const breaks = (state: State, ctx: Ctx, boss: Enemy, own: LooseDrumOwn, drum: Drum, on: string): void => {
+    // The drum's two ends (game-plan/sound/cues.tsv): B359, "drum_hit_shins", where it breaks on the Titan;
+    // B666, "the rolling drum reaches the ring of light or a helper and breaks", on all else it breaks on.
+    if (on === 'titan') sayMoment(ctx, boss, 'B359');
+    else sayMoment(ctx, boss, 'B666');
     own.drums = own.drums.filter((d) => d !== drum);
     own.brokeAt = state.clock.tick;
     own.brokeX = drum.x;
@@ -115,11 +120,11 @@ export function looseDrum(): BreakerSignature {
     // "until it hits a body or the ring of light" (l.57). The Titan first: its stagger is the card's point.
     if (!boss.gone && solidGap(shape, boss.pos.x, boss.pos.y, boss.radius) <= 0) {
       own.hit = true;
-      return breaks(state, own, drum, 'titan');
+      return breaks(state, ctx, boss, own, drum, 'titan');
     }
     for (const e of state.enemies) {
       if (e.gone || e.id === boss.id) continue;
-      if (solidGap(shape, e.pos.x, e.pos.y, e.radius) <= 0) return breaks(state, own, drum, 'body');
+      if (solidGap(shape, e.pos.x, e.pos.y, e.radius) <= 0) return breaks(state, ctx, boss, own, drum, 'body');
     }
     // PICK (LA8-dawnreach-terrace.md l.57 "until it hits a body or the ring of light" names neither a solid
     // prop nor another drum that lies in the way): a solid breaks the rolling drum as a body does, a lying
@@ -130,16 +135,16 @@ export function looseDrum(): BreakerSignature {
     const ay = shape.y - shape.hy;
     const bx = shape.x + shape.hx;
     const by = shape.y + shape.hy;
-    if (firstHit(solidsOf(state), ax, ay, bx, by, shape.r) !== null) return breaks(state, own, drum, 'solid');
+    if (firstHit(solidsOf(state), ax, ay, bx, by, shape.r) !== null) return breaks(state, ctx, boss, own, drum, 'solid');
     const ring = fight.ring;
     if (ring) {
       const far = Math.max(hypot(ax - ring.x, ay - ring.y), hypot(bx - ring.x, by - ring.y));
-      if (far + shape.r >= ring.r) return breaks(state, own, drum, 'ring');
+      if (far + shape.r >= ring.r) return breaks(state, ctx, boss, own, drum, 'ring');
     }
   };
 
   /** One tick of a lying drum: its time, its roll line and the knight's push. */
-  const lies = (state: State, ctx: Ctx, own: LooseDrumOwn, drum: Drum): void => {
+  const lies = (state: State, ctx: Ctx, boss: Enemy, own: LooseDrumOwn, drum: Drum): void => {
     const tick = state.clock.tick;
     const barrier = (state.field.barriers ?? []).find((b) => b.id === drum.solid);
     // Its time is over, or the field took it off: the drum is gone, unrolled.
@@ -182,6 +187,9 @@ export function looseDrum(): BreakerSignature {
     drum.solid = -1;
     drum.way = way;
     drum.shown = true;
+    // "drum_roll_rumble: release or travel of Loose Drum" (the cue B358, a loop): the tick the push starts
+    // the roll. It ends where the drum breaks (B359, B666).
+    sayMoment(ctx, boss, 'B358');
   };
 
   /** A drum that broke on the Titan staggers it, once, on the first tick the frame asks. */
@@ -256,19 +264,17 @@ export function looseDrum(): BreakerSignature {
         const own = looseDrumOwn(fight);
         for (const drum of [...own.drums]) {
           if (drum.way !== 0) rolls(state, ctx, fight, boss, own, drum);
-          else lies(state, ctx, own, drum);
+          else lies(state, ctx, boss, own, drum);
         }
       },
-      // PICK (l.57 "knocked off balance for `titan.drum_stagger_open_s` = 1.8 s, open ... any of its marks not
-      // yet live are cleared (the shared interrupt rule)"; ENEMIES-bosses.md l.161 "marks already striking
-      // finish"; neither names a drum that strikes a Titan in a strike, in a Wall Stun or already open): the
-      // stagger begins on the first tick of a tell, a rest or a closed recovery at or after the hit. In a
-      // tell the attack is cleared with its marks and its place in the loop is used up; the rest after the
-      // stagger is not taken, as after every opening the rider earned. To undo: breaker.ts, `stunned`.
+      // The stagger (l.57 "knocked off balance for `titan.drum_stagger_open_s` = 1.8 s, open ... any of its
+      // marks not yet live are cleared (the shared interrupt rule)"; ENEMIES-bosses.md l.161 "marks already
+      // striking finish"), as the manager ruled it on Dec 3, 2026 (BUILD-31, item 6 c): "the stagger begins
+      // on the hit's tick, or on the tick after a live strike's last. If the Titan is open then, or an
+      // opening would begin then, it is open until the later of the two ends; the times are not added. It
+      // clears the marks not yet live on that tick (l.57) and no tell that begins later." The frame plays
+      // it so (index.ts, stuns); this signature answers once for each drum that broke on the Titan.
       stunned(_state, ctx, fight) {
-        return stagger(ctx, fight);
-      },
-      earned(_state, ctx, fight) {
         return stagger(ctx, fight);
       },
       low(fight) {
