@@ -310,11 +310,17 @@ describe('Geometric Formation: the Choir Cantor\'s bolt goes down a floor axis (
 });
 
 describe('Geometric Formation: the Dawn Lancer\'s ram goes down a floor axis (l.605, l.608)', () => {
-  /** The lane a Lancer laid in its tell. */
+  /** The lane a Lancer laid in its tell: the hand's own shape, a capsule or the card's rectangle (a box). */
   const laneOf = (bed: Bed, e: Enemy): Hazard => {
     const h = bed.state.hazards.find((o) => o.ownerId === e.id && o.phase === 'tell');
-    if (!h || h.shape.kind !== 'capsule') throw new Error('The Lancer laid no lane');
+    if (!h || (h.shape.kind !== 'capsule' && h.shape.kind !== 'box')) throw new Error('The Lancer laid no lane');
     return h;
+  };
+  /** The heights of a lane's two ends, whichever of the two shapes the hand lays it as. */
+  const endsY = (lane: Hazard['shape']): [number, number] => {
+    if (lane.kind === 'capsule') return [lane.y0, lane.y1];
+    if (lane.kind === 'box') return [lane.y - lane.hy, lane.y + lane.hy];
+    throw new Error('A lane is a capsule or a box');
   };
 
   it('a Lancer whose axis holds the rider in the band and within the sideways bound locks its lane on the axis', () => {
@@ -323,11 +329,10 @@ describe('Geometric Formation: the Dawn Lancer\'s ram goes down a floor axis (l.
     const e = put(bed, LANCER, midRam(), m.ramSide / 2);
     expect(untilTell(bed, e, graceTicks(bed) + 2)).toBeGreaterThan(0);
     expect(locked(e)).toEqual({ x: -1, y: 0 });
-    const lane = laneOf(bed, e).shape;
-    if (lane.kind !== 'capsule') throw new Error('A lane is a capsule');
+    const [ya, yb] = endsY(laneOf(bed, e).shape);
     // The lane lies on the Lancer's own row: it passes the rider to his side, it does not point at him.
-    expect(lane.y1).toBe(lane.y0);
-    expect(lane.y0).not.toBe(bed.state.rider.pos.y);
+    expect(Math.abs(yb - ya)).toBe(0);
+    expect(ya).not.toBe(bed.state.rider.pos.y);
     expect(inPattern(bed.state, e)).toBe(true);
     expect(formationInPlay(bed.state)).toBe(1);
     // The charge keeps the row to its end (l.608, "Neither tracks after lock").

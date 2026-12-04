@@ -6,6 +6,32 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 11, Dec 3, 2026, 5:12 PM MT: the Lancer's lane read as a capsule or a box (one test, no line of src)
+
+On rev 10 (4ceeeeec; origin/main f7c9f80a is in it and had not moved). `src/data/MANIFEST.json` not moved by
+me. One file changed: `tests/sim/enemies/formation.test.ts`. Asked by the enemies' agent at 5:10 PM MT
+(STATED by it: by the manager's BUILD-36 its ENEMIES 25, held and not pushed, lays the Ram's lane as the
+contract's `box`, no longer the capsule inside it, and my test "a Lancer whose axis holds the rider in the
+band and within the sideways bound locks its lane on the axis" goes red there, alone of mine, because its
+reader `laneOf` threw at any shape but a capsule).
+
+- The mend: `laneOf` takes a capsule or a box; a new reader `endsY` gives the heights of the lane's two ends
+  from either shape (a box's are its middle less and plus its half length); the test's two claims are the
+  same as before (the two ends on one row; that row not the rider's). Nothing of formation.ts reads the
+  Ram's shape, so no line of src moves.
+- MEASURED (5:12 PM MT, on this tree): `npx tsc --noEmit -p .` exit 0, no line; `npx vitest run
+  tests/sim/enemies`: 77 files, 1,293 tests: 1,293 passed, 0 failed, 0 skipped; `npm run build` exit 0.
+- MEASURED in my dev copy, formation.test.ts alone: 48 of 48 passed on this tree (the lane a capsule); 48 of
+  48 on a throwaway where charger.ts lays the lane by `shapeBox` (my stand-in for ENEMIES 25, not its code);
+  1 of 48 red, this test, on the same throwaway with the box's far end bent off the row. The throwaway is
+  not on the branch.
+- UNKNOWN: the test on ENEMIES 25 itself (not pushed when I measured); the enemies' agent merges and runs it.
+- The whole `npm test`: not run for this rev (a test's reader alone; rev 10's whole run stands for the src).
+- NOT DONE, carried from rev 10 as it stands there. One line of it has an answer coming, STATED by the
+  enemies' agent: `LandRule.spent?` in ENEMIES 25 tells a rule of each hazard of its own that leaves; the
+  end of a bracket whose body is removed with no death can be said from it once that rev has landed. Not
+  built here.
+
 ## LAND RULES 7-8 rev 10, Dec 3, 2026, 4:18 PM MT: the two rules' words for the sound (the file's tell and end, the copy's pop, the copy's step)
 
 On rev 9 (540acfa4; origin/main f7c9f80a is in it, and main had not moved at 4:14 PM MT). `src/data/
