@@ -1,0 +1,272 @@
+{
+  "made": "node src/world/sheets/dev/axis.mjs",
+  "head": "2313a98f8a611bd03734a12eb4e3cb5f895c76fc",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "times": 6,
+  "ground": 4210752,
+  "fields": {
+    "topLeft": [
+      208,
+      56,
+      40
+    ],
+    "topRight": [
+      216,
+      196,
+      48
+    ],
+    "bottomLeft": [
+      40,
+      72,
+      208
+    ],
+    "bottomRight": [
+      48,
+      200,
+      208
+    ]
+  },
+  "run": {
+    "width": 96,
+    "height": 24
+  },
+  "pack": [
+    {
+      "frame": "axis-run/plain",
+      "sheet": "axis-3.webp",
+      "width": 96,
+      "height": 24,
+      "repeat": null,
+      "sha256": "40f97aa465f0a1479744dde29de1be722721b3a33cf32efdc0e50e977832965b"
+    },
+    {
+      "frame": "axis-run/both",
+      "sheet": "axis-2.webp",
+      "width": 96,
+      "height": 24,
+      "repeat": true,
+      "sha256": "40f97aa465f0a1479744dde29de1be722721b3a33cf32efdc0e50e977832965b"
+    },
+    {
+      "frame": "axis-run/along-x",
+      "sheet": "axis-0.webp",
+      "width": 96,
+      "height": 24,
+      "repeat": "x",
+      "sha256": "40f97aa465f0a1479744dde29de1be722721b3a33cf32efdc0e50e977832965b"
+    },
+    {
+      "frame": "axis-run/along-y",
+      "sheet": "axis-1.webp",
+      "width": 96,
+      "height": 24,
+      "repeat": "y",
+      "sha256": "40f97aa465f0a1479744dde29de1be722721b3a33cf32efdc0e50e977832965b"
+    }
+  ],
+  "laid": [
+    {
+      "frame": "axis-run/plain",
+      "x": 24,
+      "y": 24,
+      "w": 576,
+      "h": 144,
+      "srcW": 96,
+      "srcH": 24,
+      "u": "clamp-to-edge",
+      "v": "clamp-to-edge"
+    },
+    {
+      "frame": "axis-run/both",
+      "x": 24,
+      "y": 192,
+      "w": 576,
+      "h": 144,
+      "srcW": 96,
+      "srcH": 24,
+      "u": "repeat",
+      "v": "repeat"
+    },
+    {
+      "frame": "axis-run/along-x",
+      "x": 24,
+      "y": 360,
+      "w": 576,
+      "h": 144,
+      "srcW": 96,
+      "srcH": 24,
+      "u": "repeat",
+      "v": "clamp-to-edge"
+    },
+    {
+      "frame": "axis-run/along-y",
+      "x": 24,
+      "y": 528,
+      "w": 576,
+      "h": 144,
+      "srcW": 96,
+      "srcH": 24,
+      "u": "clamp-to-edge",
+      "v": "repeat"
+    }
+  ],
+  "still": {
+    "width": 624,
+    "height": 696,
+    "bytes": 13128,
+    "sha256": "255b717b2ecefef96a6174c70280604d7304f39ec227beae977ee4a4588f9851",
+    "kept": false
+  },
+  "outside": 0,
+  "errors": [],
+  "measured": {
+    "runs": [
+      {
+        "frame": "axis-run/plain",
+        "repeat": null,
+        "u": "clamp-to-edge",
+        "v": "clamp-to-edge",
+        "box": [
+          24,
+          24,
+          576,
+          144
+        ],
+        "sides": {
+          "top": [
+            208,
+            56,
+            40
+          ],
+          "bottom": [
+            40,
+            72,
+            208
+          ],
+          "left": [
+            208,
+            56,
+            40
+          ],
+          "right": [
+            216,
+            196,
+            48
+          ]
+        }
+      },
+      {
+        "frame": "axis-run/both",
+        "repeat": true,
+        "u": "repeat",
+        "v": "repeat",
+        "box": [
+          24,
+          192,
+          576,
+          144
+        ],
+        "sides": {
+          "top": [
+            138,
+            63,
+            110
+          ],
+          "bottom": [
+            110,
+            65,
+            138
+          ],
+          "left": [
+            211,
+            114,
+            43
+          ],
+          "right": [
+            213,
+            138,
+            45
+          ]
+        }
+      },
+      {
+        "frame": "axis-run/along-x",
+        "repeat": "x",
+        "u": "repeat",
+        "v": "clamp-to-edge",
+        "box": [
+          24,
+          360,
+          576,
+          144
+        ],
+        "sides": {
+          "top": [
+            208,
+            56,
+            40
+          ],
+          "bottom": [
+            40,
+            72,
+            208
+          ],
+          "left": [
+            211,
+            114,
+            43
+          ],
+          "right": [
+            213,
+            138,
+            45
+          ]
+        }
+      },
+      {
+        "frame": "axis-run/along-y",
+        "repeat": "y",
+        "u": "clamp-to-edge",
+        "v": "repeat",
+        "box": [
+          24,
+          528,
+          576,
+          144
+        ],
+        "sides": {
+          "top": [
+            138,
+            63,
+            110
+          ],
+          "bottom": [
+            110,
+            65,
+            138
+          ],
+          "left": [
+            208,
+            56,
+            40
+          ],
+          "right": [
+            216,
+            196,
+            48
+          ]
+        }
+      }
+    ],
+    "unlikePixels": {
+      "axis-run/plain | axis-run/both": 4284,
+      "axis-run/plain | axis-run/along-x": 864,
+      "axis-run/plain | axis-run/along-y": 3456,
+      "axis-run/both | axis-run/along-x": 3456,
+      "axis-run/both | axis-run/along-y": 864,
+      "axis-run/along-x | axis-run/along-y": 4284
+    },
+    "sheet": "pipeline/art/proof/Dusk Knight - a run that repeats by axis, the four words of repeat at 800 percent - 1816x692.jpg"
+  }
+}

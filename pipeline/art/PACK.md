@@ -71,7 +71,7 @@ The name is `art`, not `pack` (the lead's word of 1:30 AM MT: kit/05-ARCHITECTUR
 | `frames[].alone` | its own file, no neighbours, no border: for a floor tile that repeats or mirrors. |
 | `frames[].opaque` | no trim, no alpha cleaning; every pixel opaque. |
 | `frames[].lossy` | a quality from 1 to 100, for an `alone`, `opaque` file only: lossy WebP (see the measure). Absent: lossless. |
-| `frames[].repeat` | `true`, for an `alone`, `opaque` file only: a tile that joins itself (its right edge meets its left, its bottom its top). Its sheet is named `repeat` in pack.json and is loaded with the address mode `repeat`, so that the floor's drawer lays it as one repeating picture. The word moves no byte of the picture; whether the tile joins is its painter's proof, not the packer's. Any other value, or the word on a packed or a see-through frame, is refused by name. Absent: the sheet is loaded as before. |
+| `frames[].repeat` | `true`, for an `alone`, `opaque` file only: a tile that joins itself (its right edge meets its left, its bottom its top). Its sheet is named `repeat` in pack.json and is loaded with the address mode `repeat`, so that the floor's drawer lays it as one repeating picture. The word moves no byte of the picture; whether the tile joins is its painter's proof, not the packer's. `"x"` or `"y"` beside `true` (the lead's ask of Dec 4, 2026, 1:06 AM MT, for the map walls' runs): a run that repeats along that axis alone; its sheet carries the same word and is loaded with that axis repeating and the other held at its edge (`addressModeU`, `addressModeV`), so that the colour of the run's far long side never mixes into its near one. Any other value, or the word on a packed or a see-through frame, is refused by name. Absent: the sheet is loaded as before. |
 | `looks[]` | optional: the frames of a kind, a look and a form (`*` for every one; the words of `src/contracts/world.ts`), in named sets. With no painter named by code, the plain painter draws the set `walk` (or the first), a frame every `ticksPerFrame` ticks; `"faces": "left"` for pictures painted looking left. |
 
 ## What the pack does
@@ -106,7 +106,7 @@ Same bytes on every run: no clock, no random number, a fixed order (by size, the
 | Field | Meaning |
 | --- | --- |
 | `pack`, `packer`, `format`, `pxPerL` | the name; the shape's version (1); `webp` or `png`; the pixels for 1 L the pack was cut for |
-| `sheets[]` | `file`, `width`, `height`, `bytes`, `sha256`, `lossy` where a file is lossy, and `repeat: true` where the file is a tile that joins itself (`src/world/sheets/load.ts` gives that sheet, and no other, `addressMode: 'repeat'`; `tests/world/sheets/repeat.test.ts`) |
+| `sheets[]` | `file`, `width`, `height`, `bytes`, `sha256`, `lossy` where a file is lossy, and `repeat` where the file is a tile that joins itself: `true` (`src/world/sheets/load.ts` gives that sheet `addressMode: 'repeat'`), or `"x"` or `"y"` for a run that repeats along one axis (that axis `repeat`, the other `clamp-to-edge`); no other sheet is told of an address mode (`tests/world/sheets/repeat.test.ts`) |
 | `parts{}` | a part's `sizeL`, `pxPerL`, and `unitL` with `setting` where the size names one |
 | `frames{}` | by `<part>/<frame>`: `sheet`, `x`, `y`, `w`, `h` in pixels; `wL`, `hL` the size it stands for in L; `ax`, `ay` the anchor in shares of the frame; `from`, the originals it was made from, by path |
 | `looks[]` | the manifests' looks, their frames by full name |

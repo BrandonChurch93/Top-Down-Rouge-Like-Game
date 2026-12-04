@@ -132,12 +132,12 @@ export function readPart(dir, root = ROOT) {
       if (f.alone) say(`the frame ${f.name}: "alone" is for one "file", not for a "sheet"`);
     }
     if (f.lossy !== undefined && !(f.alone && f.opaque && Number.isInteger(f.lossy) && f.lossy >= 1 && f.lossy <= 100)) say(`the frame ${f.name}: "lossy" is a quality from 1 to 100, for an "alone", "opaque" file only`);
-    if (f.repeat !== undefined && !(f.repeat === true && f.alone && f.opaque)) say(`the frame ${f.name}: "repeat" is true, for an "alone", "opaque" file only (a tile that joins itself: its sheet is drawn as one repeating picture)`);
+    if (f.repeat !== undefined && !((f.repeat === true || f.repeat === 'x' || f.repeat === 'y') && f.alone && f.opaque)) say(`the frame ${f.name}: "repeat" is true, for an "alone", "opaque" file only (a tile that joins itself: its sheet is drawn as one repeating picture), or "x" or "y" on such a file (a run that repeats along that axis alone and is held at its other two sides)`);
     const names = f.sheet ? Array.from({ length: cols * rows }, (_, i) => `${f.name}_${i}`) : [f.name];
     for (const n of names) { if (seen.has(n)) say(`the frame name ${n} stands twice`); seen.add(n); }
     const from = f.from !== undefined ? fromOf(f.from, `the frame ${f.name}`) : partFrom;
     if (m.made !== 'code' && !from.length) say(`the frame ${f.name} names no "from": the tool's untouched file it was made from (e.g. "original/take.png"), on the frame or on the part; a part made by code says "made": "code"`);
-    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true });
+    frames.push({ from, name: f.name, src, cols, rows, isSheet: Boolean(f.sheet), names, alone: Boolean(f.alone), opaque: Boolean(f.opaque), anchor: f.anchor ?? m.anchor ?? 'centre', lossy: f.lossy ?? 0, repeat: f.repeat === true || f.repeat === 'x' || f.repeat === 'y' ? f.repeat : false });
   }
   const looks = [];
   for (const l of Array.isArray(m.looks) ? m.looks : []) {
@@ -272,7 +272,7 @@ export function buildAll({ src, format = 'webp', root = ROOT }) {
       const file = `${name}-${json.sheets.length}.${format}`;
       const bytes = lossy && format === 'webp' ? encodeWebpLossy(img, lossy) : encode(img);
       files.set(file, bytes);
-      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(lossy && format === 'webp' ? { lossy } : {}), ...(repeat ? { repeat: true } : {}) });
+      json.sheets.push({ file, width: img.width, height: img.height, bytes: bytes.length, sha256: sha256(bytes), ...(lossy && format === 'webp' ? { lossy } : {}), ...(repeat ? { repeat } : {}) });
       return json.sheets.length - 1;
     };
     try {
