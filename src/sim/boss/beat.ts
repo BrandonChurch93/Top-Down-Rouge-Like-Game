@@ -15,7 +15,7 @@
 //
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
-import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, State, Tick, Vec } from '../contract/index';
 import { dist, footingOf, freeSpot, holdInRing, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
@@ -176,6 +176,18 @@ export interface Ground {
    * told, none is laid: no strike with nothing drawn before it.
    */
   told?: boolean;
+  /**
+   * The family its footprint is printed in (the contract's H7, HazardMark.kind), one word for all of its
+   * marks: each mark is printed as its own shape from the tick it is laid. Left out: as before, no print
+   * of its own.
+   */
+  mark?: DangerMarkKind;
+  /**
+   * True when its marks share one hit (the contract's H2): they are one group, the first mark's, so a hit
+   * that lands spends every live mark of it. Ground that stays (`once` false) is one group already, on
+   * the lingering clock.
+   */
+  shared?: boolean;
 }
 
 /**
@@ -641,6 +653,8 @@ export function beats(host: BeatHost) {
     }));
     // Ground that stays is lingering ground: its patches share one clock (ENEMIES-bosses.md l.158).
     if (!ground.once) lingering(ctx, laid);
+    else if (ground.shared === true) for (const h of laid) h.group = laid[0]!.id;
+    if (ground.mark !== undefined) for (const h of laid) h.mark = { kind: ground.mark, shape: { ...h.shape }, from: tick };
     for (const h of laid) own.ground.push({ id: h.id, liveAt, endAt });
     return { ids: laid.map((h) => h.id), liveAt, endAt };
   }
