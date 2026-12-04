@@ -848,15 +848,21 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
   /**
    * H7 (exact-rules l.131), a page whose store took no write at launch: it read the profile, holds no claim
    * and rides on in memory. `before`: the wallets the profile's writer wrote before it, one write each.
+   * `ride`: 1, that writer began a ride and rode it a stretch; 2, and wrote it once more at its hiding (the
+   * ride's newest record then lies in the other place of its name).
    */
-  async function blockedAtLaunch(before: number[], ride = false): Promise<{ store: ReturnType<typeof lastingStore>; web: Web; door: ReturnType<typeof faultyDoor>; b: Page }> {
+  async function blockedAtLaunch(before: number[], ride: 0 | 1 | 2 = 0): Promise<{ store: ReturnType<typeof lastingStore>; web: Web; door: ReturnType<typeof faultyDoor>; b: Page }> {
     const store = lastingStore();
     const web = browser();
     const first = await openPage(store.door(), web.tab());
     for (const gold of before) expect((await first.saves.changeAccount((draft) => { draft.gold = gold; })).saved).toBe(true);
-    if (ride) {
+    if (ride > 0) {
       await first.begin();
       await first.ride(STRETCH);
+    }
+    if (ride > 1) {
+      first.sim!.step([{ type: 'background' }]);
+      expect((await first.saves.checkpoint(first.sim!.saved(), 'background')).saved).toBe(true);
     }
     first.tab.end();
     const door = faultyDoor(store.door());
@@ -908,7 +914,7 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
   }, LONG);
 
   it('H7, the same where the ride moved and the wallet did not: another page took the ride up meanwhile, rode it to a later checkpoint and is gone. Retry save writes nothing and holds no claim after it; memory stays under the banner; a launch is offered the ride as that page left it', async () => {
-    const { store, web, door, b } = await blockedAtLaunch([1], true);
+    const { store, web, door, b } = await blockedAtLaunch([1], 1);
     const read = b.saves.run();
     if (read.kind !== 'ready') throw new Error('The blocked page was offered no ride.');
     const c = await openPage(store.door(), web.tab());
@@ -933,6 +939,89 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     if (again.run.kind !== 'ready') throw new Error('No ride was offered.');
     expect(hashState(again.run.state)).not.toBe(hashState(read.state));
     expect(left).not.toBe(hashState(read.state));
+  }, LONG);
+
+  it('H7, "the complete current state" holds the ride: a blocked page rides the stored ride on in memory, past a checkpoint the store did not take; with no conflicting save, Retry save commits the wallet and the ride, the ride beside the last successful save and not over it (addendum 015, rule 4), in whichever place that save lay; the next launch is offered the ride as memory held it', async () => {
+    /** The body of a record's text (`<check>.<count>.<body>`). */
+    const bodyOf = (text: string): string => text.split('.').slice(2).join('.');
+    const rides = (kept: Map<string, string>): [string, string][] => [...kept.entries()].filter(([key]) => key.startsWith('run.')).sort();
+    const places = new Set<string>();
+    for (const ride of [1, 2] as const) {
+      const { store, web, door, b } = await blockedAtLaunch([1], ride);
+      const read = b.saves.run();
+      if (read.kind !== 'ready') throw new Error('The blocked page was offered no ride.');
+      const stored = hashState(read.state);
+      // The last successful save of the ride: the newest record of the name it stands under.
+      const [lastKey, lastText] = rides(store.kept).reduce((best, at) => (Number(at[1].split('.')[1]) > Number(best[1].split('.')[1]) ? at : best));
+      places.add(lastKey.slice(lastKey.lastIndexOf('.') + 1));
+      b.sim = resumeSim(read.state, buildModules(), { data });
+      b.sim.step([{ type: 'resume' }]);
+      await b.ride(STRETCH);
+      b.sim.step([{ type: 'background' }]);
+      expect((await b.saves.checkpoint(b.sim.saved(), 'background')).saved).toBe(false);
+      const held = hashState(b.sim.saved());
+      expect(held).not.toBe(stored);
+      door.failWrites = false;
+      expect((await b.saves.retry()).saved).toBe(true);
+      expect(b.saves.status()).toBe('saved');
+      // Under this page's name: the last successful save as it was, and memory's ride beside it.
+      const own = rides(store.kept).filter(([key]) => key.startsWith(`run.${store.kept.get('claim')!}.`));
+      expect(own.length, `ride ${ride}`).toBe(2);
+      expect(own.filter(([, text]) => bodyOf(text) === bodyOf(lastText)).length, `ride ${ride}`).toBe(1);
+      b.tab.end();
+      const next = await openPage(store.door(), web.tab());
+      expect(next.saves.status()).toBe('saved');
+      expect(next.saves.account().gold).toBe(11);
+      const seen = next.saves.run();
+      if (seen.kind !== 'ready') throw new Error('No ride was offered.');
+      expect(hashState(seen.state)).toBe(held);
+    }
+    // The two cases are the two places: the last successful save lay in each of them once.
+    expect(places.size).toBe(2);
+  }, LONG);
+
+  it('H7, a record of another ride beside the ride the account names is no conflict (addendum 015, rule 8): the blocked launch could not remove it; Retry save commits memory all the same, and the next launch shows the wallet of memory and the account\'s ride', async () => {
+    const store = lastingStore();
+    const web = browser();
+    const first = await openPage(store.door(), web.tab());
+    const rides = (): string[] => [...store.kept.keys()].filter((key) => key.startsWith('run.')).sort();
+    // The first ride, saved twice (both places hold it), then settled; its newer record is kept aside.
+    await first.begin();
+    first.sim!.step([{ type: 'background' }]);
+    expect((await first.saves.checkpoint(first.sim!.saved(), 'pick')).saved).toBe(true);
+    const aside = rides().map((key) => [key, store.kept.get(key)!] as const);
+    expect(aside.length).toBe(2);
+    expect((await first.saves.settle(settlement(5))).paid).toBe(true);
+    expect(rides()).toEqual([]);
+    // The second ride, saved once: one place holds it. The first ride's newer record lies in the other place.
+    first.sim = null;
+    await first.begin();
+    const begun = hashState(first.sim!.saved());
+    const second = rides();
+    expect(second.length).toBe(1);
+    const stray = aside.find(([key]) => key !== second[0])!;
+    store.kept.set(stray[0], stray[1]);
+    first.tab.end();
+    // The blocked launch: the account's ride is offered, and the stray stays (no write is taken).
+    const door = faultyDoor(store.door());
+    door.failWrites = true;
+    const b = await openPage(door, web.tab());
+    expect(b.saves.status()).toBe('cannotSave');
+    const read = b.saves.run();
+    if (read.kind !== 'ready') throw new Error('The blocked page was offered no ride.');
+    expect(hashState(read.state)).toBe(begun);
+    expect(rides().length).toBe(2);
+    expect((await b.saves.changeAccount((draft) => { draft.gold = 11; })).saved).toBe(false);
+    door.failWrites = false;
+    expect((await b.saves.retry()).saved).toBe(true);
+    expect(b.saves.status()).toBe('saved');
+    b.tab.end();
+    const next = await openPage(store.door(), web.tab());
+    expect(next.saves.status()).toBe('saved');
+    expect(next.saves.account().gold).toBe(11);
+    const seen = next.saves.run();
+    if (seen.kind !== 'ready') throw new Error('No ride was offered.');
+    expect(hashState(seen.state)).toBe(begun);
   }, LONG);
 
   it('a page that cannot save when asked lets go all the same and keeps in memory what the store lacks, for the export', async () => {

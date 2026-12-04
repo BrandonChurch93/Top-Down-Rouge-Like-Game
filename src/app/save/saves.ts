@@ -522,6 +522,21 @@ export function createSaves(options: SavesOptions): Saves {
   }
 
   /**
+   * Whether the profile the store names now is another than the one this page last knew it to hold (H7,
+   * l.131: "If shared progress changed while blocked"): the account's record, or the record of the ride
+   * that account names, letter for letter in its body. Read as a launch reads them; nothing is written.
+   */
+  async function movedSince(): Promise<boolean> {
+    const holder = await door.read(KEY.claim);
+    const found = await accountShown(holder);
+    if ((found.kept === null ? null : found.kept.body) !== (accountKept === null ? null : accountKept.body)) return true;
+    // The ride that account names, as a taking asks for it (`seize`): a record of another ride that lies
+    // beside it (addendum 015, rule 8) is no change of the profile.
+    const ride = await rideUnder(rideName(holder), rideNamed({ kept: found.kept, torn: [] }) ?? null);
+    return (ride.kept === null ? null : ride.kept.body) !== (runKept === null ? null : runKept.body);
+  }
+
+  /**
    * The taking (addendum 015, rules 3 to 5; addendum 021, rules 1 to 3 and 7; addendum 012, rule 5: "writes
    * the new token"): the browser's claim was just given to this page. First the wait for the holder
    * before's last write of the account. Then the account is brought under this page's own name, whole and
@@ -530,7 +545,7 @@ export function createSaves(options: SavesOptions): Saves {
    * page's, or the store names another holder than the one this taking began with. `brought`, `account`:
    * the ride's and the account's record this page's name then holds.
    */
-  async function seize(): Promise<{ brought: Kept | null } | null> {
+  async function seize(): Promise<{ brought: Kept | null; account: Kept | null } | null> {
     const claim = tabs!.claim;
     if (!(await claim.holds())) return null;
     const before = await door.read(KEY.claim);
@@ -589,7 +604,7 @@ export function createSaves(options: SavesOptions): Saves {
     } catch (e) {
       if (e instanceof ClaimLost) lose();
     }
-    return { brought };
+    return { brought, account };
   }
 
   /**
@@ -1182,14 +1197,24 @@ export function createSaves(options: SavesOptions): Saves {
             // export of temporary progress"): without the claim the banner stays.
             if (!(await tabs.claim.take())) return { saved: false };
             try {
+              // "If shared progress changed while blocked, do not overwrite it automatically" (H7, l.131):
+              // under the browser's claim and before anything is written, the store is compared with what
+              // this page last knew it to hold. Where it moved, nothing is written and the claim is let go:
+              // memory and its export stay under the banner, and a launch returns to the stored profile.
+              if (await movedSince()) {
+                tabs.claim.release();
+                return { saved: false };
+              }
               const taken = await seize();
               if (taken === null) {
                 token = null;
                 tabs.claim.release();
                 return { saved: false };
               }
-              // What the store held of the ride stands under this page's name now: memory's ride is written after it.
+              // What the store held stands under this page's name now, the account and the ride: memory's
+              // are written after them, each on the record the taking brought.
               runKept = taken.brought;
+              accountKept = taken.account;
             } catch {
               token = null;
               tabs.claim.release();
