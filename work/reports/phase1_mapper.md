@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 36: J LANES handed in and listed; SOUND 20's eleven acts and the slab; the twelve stills drawn again on KIT 14 (Dec 3, 2026, 7:01 PM MT, read from the clock)
+
+OWED rev 36 is `f7d323a1` on `agent/phase2-map` (`work/OWED.md` alone, pushed 7:01 PM MT; MEASURED by `git ls-remote`: f7d323a1cd9b7fc2a49702600dbbe905770694b3). Main is still fc03d98d (MEASURED by a fetch at 7:00 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25. The lead's mail of 6:56 PM MT lists OWED 35 33111e1d for t36; t36's list closed at 7:00 PM MT (the lead, STATED), so rev 36 is for the trial after.
+
+- Counts (MEASURED by the script): 572 open rows of 843 ids; 3 new (O841 to O843), 0 closed, 2 moves of a wait (O402, O779), 7 open rows changed. By wait: nothing 223, the lead 180, another owner 110, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 35 held 569 open: nothing 224, the lead 177, another owner 109.
+- Read for it: the lead's mail of 6:56 PM MT; Q8's mail of 6:52 PM MT; the added lines of J's, S1's and Q8's reports between the fetches of 6:49 and 6:54 PM MT (some 20,000 characters); the subject of `agent/scene-clip` e555d9c2, a new branch.
+- J LANES (J's report of 6:53 PM MT; code 0393820e, the tip 3df58771 adds the report alone: MEASURED): O779 to the lead (listed for t36 after the scene's rev 13; the way-out check's rectangle taken by the lead: STATED by the lead). STATED by J, its whole runs: on 0393820e alone exit 1, 710 files, 709 passed, 1 failed, 10,869 passed, 47 skipped; with one line of the scene's test laid over and never committed, exit 0, 710 files passed, 10,870 passed, 47 skipped; on a never-pushed scratch with the scene's d67ef210, exit 1, 719 files, 718 passed, 1 failed, 10,927 passed, 47 skipped. O783 noted.
+- New O841 J (three of the seven stored rides move under J LANES and want remaking: STATED by J; the lead), O842 J (a PICK: a lane shorter than it is wide is told across; the lead), O843 J (no test with the real enemies module that a dead body's hazards are spent at the warning; nothing).
+- SOUND 20 (S1's report at 58dbdeac, not handed in): O821, eleven acts in 22 rides; O223, the cues B590 and B261 are reached by no ride until the slab has a body (the lead: the frame's and J2's).
+- O402 Q8: built at 00a236d6 (proof pictures only), now waits on the sheets' next WORLD rev. O781 F: the scene's clip of a mark's picture at the walls, by its subject alone. O840: stands by the lead's word.
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (33 pieces of the rows and 3 of the generator's words, 0 not found), the generator's asserts. No `npm test`, `tsc` or build by me: `agent/phase2-map` differs from main in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone, `agent/parts` in this report alone.
+
+FAULT, mine, mended before the run: the store's script first split the names of changed files at spaces; the kit's proof pictures carry spaces in their names. It now splits at line ends (24 files: MEASURED).
+
+NOT DONE: BUILD-22 to BUILD-36A are not on main under `work/manager/` (MEASURED at 6:54 PM MT). Who makes the three moved judged rides again is in no mail I read (asked of the lead, my pick: the capture agent). What entered t36's list after 6:56 PM MT is in no mail I read. Laid on no row of its own: J's list of the lines that know a lane by its kind, S1's table of the eleven acts, Q8's pixel counts.
+
 ## OWED rev 35: two changes of t36's list; B WALLS CLIP; the lead's rulings of 6:48 PM MT; t35's one red so far (Dec 3, 2026, 6:54 PM MT, read from the clock)
 
 OWED rev 35 is `33111e1d` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:53 PM MT; MEASURED by `git ls-remote`: 33111e1d9222f2ae3ed9f7a7c3fe6ce442df2481). Main is still fc03d98d (MEASURED by a fetch at 6:53 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25. The lead's mail of 6:50 PM MT lists OWED 34 10c6d72c for t36.
