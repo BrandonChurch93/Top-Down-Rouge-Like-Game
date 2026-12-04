@@ -35,6 +35,21 @@
       "name": "dash",
       "file": "pieces/dash.png",
       "from": "original/t1_rings.png"
+    },
+    {
+      "name": "chip",
+      "file": "pieces/chip.png",
+      "from": "original/t1_rings.png"
+    },
+    {
+      "name": "tick",
+      "file": "pieces/tick.png",
+      "from": "original/t1_rings.png"
+    },
+    {
+      "name": "star",
+      "file": "pieces/star.png",
+      "from": "original/t1_rings.png"
     }
   ]
 }
