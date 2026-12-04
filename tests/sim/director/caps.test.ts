@@ -6,7 +6,7 @@ import type { SettingName } from '../../../src/data/index';
 import { makeFixture } from '../../../src/sim/contract/index';
 import type { CapRowName, LevelData } from '../../../src/sim/contract/index';
 import { minutePlan, spawnPlace } from '../../../src/sim/director/index';
-import { makeBed, mine, pastEdge } from './driver';
+import { makeBed, mine, pastEdge, LEVEL_RIDE_LIMIT_MS } from './driver';
 
 const S_PER_MIN = 60;
 
@@ -80,7 +80,7 @@ describe('the cap rows', () => {
       expect(e.hp).toBe(e.maxHp);
     }
     for (const e of mine(bed.state)) if (e.form !== 'regular') expect(e.maxHp).toBe(born.get(e.id)!);
-  }, 300_000);
+  }, LEVEL_RIDE_LIMIT_MS);
 
   it('at the cap an arrival that is due is not spawned, and its health is shared out in proportion to each body\'s own', () => {
     const bed = makeBed();
@@ -136,7 +136,7 @@ describe('the spawn places', () => {
     let ahead = 0;
     const draws = f.ctx.stream('spawn.place').draws;
     for (let i = 0; i < n; i++) {
-      const p = spawnPlace(f.state, f.ctx, radius);
+      const p = spawnPlace(f.state, f.ctx, radius)!;
       const past = Math.max(Math.abs(p.x - f.state.view.x) - f.state.view.w / 2 - radius, Math.abs(p.y - f.state.view.y) - f.state.view.h / 2 - radius);
       expect(past).toBeCloseTo(settingNumber('spawn_ring_margin_L'));
       const off = Math.atan2(p.y - f.state.view.y, p.x - f.state.view.x) - heading;

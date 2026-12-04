@@ -7,6 +7,9 @@ import { describe, expect, it } from 'vitest';
 import { settings } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { maxStepsPerFrame, stepHz, stepSeconds, ticksAtRate, ticksOf, ticksOfMs } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 const DATA = join(import.meta.dirname, '..', '..', '..', 'src', 'data');
 const read = (rel: string) => JSON.parse(readFileSync(join(DATA, rel), 'utf8'));
