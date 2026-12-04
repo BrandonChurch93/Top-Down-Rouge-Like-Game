@@ -25,7 +25,7 @@
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint } from './compose';
+import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint, type Radial } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
@@ -453,6 +453,46 @@ export class Faded extends Container {
   }
 }
 
+/** The dots a side of a fading ground's picture: the painter's own fineness, not a number of the game. */
+export const GLOW_SIDE = 256;
+const BYTE_TOP = 0xff;
+const CHANNELS = 4;
+
+/**
+ * The picture of a ground that fades round a middle (compose.ts `Radial`), over the item's rect: a square of
+ * dots, each the gradient's colour at the dot's middle, as a page draws it (the colours are mixed with their
+ * strength laid in, so a clear stop pulls no colour of its own into the fade). The bytes carry the strength laid
+ * in; made of bytes, so it asks no canvas.
+ */
+export function glowBytes(rect: Rect, glow: Radial, side: number = GLOW_SIDE): Uint8Array {
+  const bytes = new Uint8Array(side * side * CHANNELS);
+  const laid = glow.stops.map(({ at, paint }) => ({ at, a: paint.alpha, r: ((paint.color >> 16) & BYTE_TOP) * paint.alpha, g: ((paint.color >> 8) & BYTE_TOP) * paint.alpha, b: (paint.color & BYTE_TOP) * paint.alpha }));
+  const first = laid[0]!;
+  const last = laid[laid.length - 1]!;
+  for (let row = 0; row < side; row += 1) {
+    const y = (rect.y + ((row + 1 / 2) / side) * rect.height - glow.centre.y) / glow.radii.y;
+    for (let col = 0; col < side; col += 1) {
+      const x = (rect.x + ((col + 1 / 2) / side) * rect.width - glow.centre.x) / glow.radii.x;
+      const t = Math.hypot(x, y);
+      let from = first;
+      let to = first;
+      if (t >= last.at) { from = last; to = last; }
+      else if (t > first.at) for (let i = 1; i < laid.length; i += 1) if (t <= laid[i]!.at) { from = laid[i - 1]!; to = laid[i]!; break; }
+      const share = to.at > from.at ? (t - from.at) / (to.at - from.at) : 0;
+      const mix = (a: number, b: number): number => a + (b - a) * share;
+      const at = (row * side + col) * CHANNELS;
+      bytes[at] = Math.round(mix(from.r, to.r));
+      bytes[at + 1] = Math.round(mix(from.g, to.g));
+      bytes[at + 2] = Math.round(mix(from.b, to.b));
+      bytes[at + 3] = Math.round(mix(from.a, to.a) * BYTE_TOP);
+    }
+  }
+  return bytes;
+}
+
+/** The name a fading ground's picture goes by among what a painter has laid. */
+export const GLOW = 'glow';
+
 /** What a painter has laid, in its order, with the things a fading row's holder keeps in the holder's place. */
 export function laidOf(root: Container): Container[] {
   return root.children.flatMap((child) => (child instanceof Faded ? child.children.filter((inner) => inner !== child.ramp) : [child]));
@@ -465,6 +505,9 @@ export class ScreenPainter {
   /** The crops of the floors' pictures, by picture and crop; one not used by the screen shown is let go. */
   private crops = new Map<string, Texture>();
   private used = new Set<string>();
+  /** The pictures of the grounds that fade round a middle, by rect and gradient; one not used by the screen shown is let go. */
+  private glows = new Map<string, Texture>();
+  private glowsUsed = new Set<string>();
   /** The lines of each word made here, in its own canvas (`lineBox`). */
   private boxes = new WeakMap<Text, LineBox>();
 
@@ -505,6 +548,7 @@ export class ScreenPainter {
     };
     for (const child of this.root.removeChildren()) free(child);
     this.used.clear();
+    this.glowsUsed.clear();
     if (composed === null) { this.drain(); return; }
     this.lay(composed.items);
     if (focus !== null && ring !== null) {
@@ -549,6 +593,8 @@ export class ScreenPainter {
       // An item's own picture, where the kit has it: it stands for the item's plain plate.
       const art = item.kind === 'rect' && item.art !== undefined ? this.art(item, item.art) : null;
       if (art !== null) { add(item, [art]); continue; }
+      // A ground that fades round a middle: its own picture, made of bytes.
+      if (item.kind === 'rect' && item.glow !== undefined) { add(item, [this.glow(item.rect, item.glow, item.alpha)]); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
       if (painted !== null) { add(item, painted); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
@@ -780,7 +826,30 @@ export class ScreenPainter {
     });
   }
 
+  /** A fading ground laid over its rect at the item's strength: one picture, stretched, smoothed by the page. */
+  private glow(rect: Rect, glow: Radial, alpha: number): Sprite {
+    const key = JSON.stringify([rect, glow]);
+    let picture = this.glows.get(key);
+    if (picture === undefined) {
+      picture = new Texture({ source: new BufferImageSource({ resource: glowBytes(rect, glow), width: GLOW_SIDE, height: GLOW_SIDE, alphaMode: 'premultiplied-alpha', scaleMode: 'linear', addressMode: 'clamp-to-edge' }) });
+      this.glows.set(key, picture);
+    }
+    this.glowsUsed.add(key);
+    const drawn = new Sprite(picture);
+    drawn.label = GLOW;
+    drawn.position.set(rect.x, rect.y);
+    drawn.width = rect.width;
+    drawn.height = rect.height;
+    drawn.alpha = alpha;
+    return drawn;
+  }
+
   private drain(): void {
+    for (const [key, picture] of this.glows) {
+      if (this.glowsUsed.has(key)) continue;
+      picture.destroy(true);
+      this.glows.delete(key);
+    }
     for (const list of this.pool.values()) for (const t of list) t.destroy();
     this.pool.clear();
     for (const [key, crop] of this.crops) {
@@ -923,6 +992,7 @@ export class ScreenPainter {
     this.unwatch?.();
     this.shown = null;
     this.used.clear();
+    this.glowsUsed.clear();
     this.drain();
     this.root.destroy({ children: true });
   }

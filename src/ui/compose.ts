@@ -1,7 +1,8 @@
 // A screen's layout made into what is drawn and what is pressed, in device pixels, by the window rule
 // (LR515): a page is one block, a piece over the field is pinned, a ground fills the window. Pure: no
 // canvas. STAND-IN ART: no painted piece of the kit is drawn. A part is a face drawn by code in a colour of
-// src/data/ui/ (styles.json, rules.json); a picture is a plain plate; a gradient is its first solid colour.
+// src/data/ui/ (styles.json, rules.json); a picture is a plain plate; a gradient is its first solid colour
+// (but an edge's fade, `edgeBands`, and a plain box's one radial gradient, `radialOf`).
 import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import kitParts from '../data/ui/kit_parts.json';
@@ -76,8 +77,15 @@ const FIT_WHOLE = 'contain';
  */
 export interface Art { address: string; fit: 'contain'; darken: number }
 
+/**
+ * A ground that fades round a middle (a layout's one `radial-gradient`), in device px: the ellipse and its
+ * colours from the middle (`at` 0) to its rim (`at` 1), in their order; past the rim the last colour stands,
+ * before the first stop the first.
+ */
+export interface Radial { centre: { x: number; y: number }; radii: { x: number; y: number }; stops: { at: number; paint: Paint }[] }
+
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect }; fade?: Fade }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; glow?: Radial; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect }; fade?: Fade }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade };
 
 /**
@@ -205,6 +213,50 @@ export function edgeBands(css: string, box: Rect, scale: number): { rect: Rect; 
     else bands.push({ rect: { x: box.x, y: box.y + box.height - deep, width: box.width, height: deep }, fill });
   }
   return bands;
+}
+/** A share written as a percent, not a number of the game. */
+const PER_CENT = 100;
+const COLOUR = /^(rgba?\([^)]*\)|#[0-9a-fA-F]{3,8})(?:\s+([\d.]+)%)?$/;
+const OWN_ELLIPSE = /^ellipse\s+([\d.]+)px\s+([\d.]+)px\s+at\s+([\d.]+)px\s+([\d.]+)px$/;
+const TO_SIDES = 'closest-side';
+
+/**
+ * A fill that is one radial gradient of a form the layouts' grounds use, as the ellipse and the stops a painter
+ * draws: "closest-side" (the ellipse that touches the box's sides, round its middle) or "ellipse RXpx RYpx at
+ * Xpx Ypx" (in the element's own units, from its corner). `box` is the element's box as drawn, `units` its
+ * width and height as composed. A stop with no place is the first at the middle or the last at the rim. Null
+ * for every other fill (more gradients than one, another form, a stop with no place between two): it stays its
+ * first solid colour.
+ */
+export function radialOf(css: string, box: Rect, units: { width: number; height: number }): Radial | null {
+  const whole = /^radial-gradient\((.*)\)$/.exec(css.trim());
+  if (whole === null || whole[1]!.includes('gradient(') || units.width <= 0 || units.height <= 0) return null;
+  // The gradient's own commas, not those inside a colour's brackets.
+  const parts = whole[1]!.split(/,(?![^(]*\))/).map((part) => part.trim());
+  const [head, ...colours] = parts;
+  const sx = box.width / units.width;
+  const sy = box.height / units.height;
+  let centre: Radial['centre'];
+  let radii: Radial['radii'];
+  const own = OWN_ELLIPSE.exec(head!);
+  if (head === TO_SIDES) {
+    radii = { x: box.width / 2, y: box.height / 2 };
+    centre = { x: box.x + radii.x, y: box.y + radii.y };
+  } else if (own !== null) {
+    radii = { x: Number(own[1]) * sx, y: Number(own[2]) * sy };
+    centre = { x: box.x + Number(own[3]) * sx, y: box.y + Number(own[4]) * sy };
+  } else return null;
+  if (colours.length < 2 || radii.x <= 0 || radii.y <= 0) return null;
+  const stops: Radial['stops'] = [];
+  for (let i = 0; i < colours.length; i += 1) {
+    const told = COLOUR.exec(colours[i]!);
+    const paint = told === null ? null : parsePaint(told[1]!);
+    if (told === null || paint === null) return null;
+    const at = told[2] !== undefined ? Number(told[2]) / PER_CENT : i === 0 ? 0 : i === colours.length - 1 ? 1 : null;
+    if (at === null || (stops.length > 0 && at < stops[stops.length - 1]!.at)) return null;
+    stops.push({ at, paint });
+  }
+  return { centre, radii, stops };
 }
 const st = styles as unknown as {
   styles: Record<string, { treatment: string; weight?: number; tracking_em?: number }>;
@@ -690,10 +742,15 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         if (id !== null) art = { address: itemAddress(id), fit: FIT_WHOLE, darken: el.darken ?? 0 };
       }
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
+      // A plain box whose fill is one radial gradient is drawn as that gradient (the FALLEN prompt's red edge and
+      // the dim behind a panel over the field). PICK (the lead's ruling, Dec 3, 2026, 11:38 PM MT: "post_revive's
+      // aura and the fog only after a still of each is looked at"): an ellipse of a gradient (the fog's patches)
+      // and a fill of several gradients stay their first solid colour until then.
+      const glow = shape === 'rect' && el.fill !== undefined && el.part === undefined && el.picture === undefined ? radialOf(el.fill, rect, { width: el.box?.[2] ?? 0, height: el.box?.[3] ?? 0 }) : null;
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
+        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(glow !== null ? { glow } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       // A stepper's two arrows, each in its end cell (STEPPER_PLATE's note). The icon's own box is told to the
