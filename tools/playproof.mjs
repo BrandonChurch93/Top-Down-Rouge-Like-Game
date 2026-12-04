@@ -18,12 +18,15 @@
 //                         rides (--routes first | returning | both rides otherwise, and a pair that lacks a route
 //                         the gate is owed does not pass in the record), the level of the first ride
 //                         and the model's seeds unless --level, --seeds say; writes out/work/playproof/phase-1.json
-//                         { commit, tree, dirty, dist: { files, bytes, sha256 }, pairs: [{ pair, pass, routes: [{ route,
+//                         { commit, tree, dirty, dist: { files, bytes, sha256 }, wallMs, limits, notGreen, pastTime, pairs: [{ pair, pass, routes: [{ route,
 //                         seed, end, steps, hash, checkpoints, equal, stills, steers, answers }] }] }; `answers` is
 //                         { given, asGiven, neverGiven: { kind: count }, never, chestSkips, notTaken, notGiven, focus, focusApart }: the
 //                         rider's answers, how many the page took as given, and the page's inputs he never gave
 //                         (`never` is their sum: 0 when the device presses what he says). With --pairs the pairs played are
 //                         laid into the record of the same commit, tree and site (so the windows can run side by side).
+//                         The gate's time (GATE_TIME): 60 min the whole, 10 min a ride. A ride past its time is stopped
+//                         and past the whole's no pair is begun; the record then says notGreen, pastTime and the command,
+//                         and the line reads GATE N NOT GREEN, never FAIL. `wallMs` is the time of the runs that made the record.
 //   --lands [LA1,LA5]     the Phase 2 gate's LANDS: one whole ride in each land of the data (or in those named), on the
 //                         built site; writes out/work/playproof/lands.json { commit, tree, dist, rider, seed, window,
 //                         lands: [{ land, level, end, passed, steps, hash, stateEqual, screen, still, replay }] }. A land
@@ -369,6 +372,80 @@ export function routesOf(input, firstWith, asked) {
   return ['returning', ...(firstWith.includes(input) ? ['first'] : [])];
 }
 
+/**
+ * The play proof's own time under --gate (the lead's ruling of Dec 3, 2026, 5:58 PM MT: "60 min for the whole
+ * --gate 2, 10 min a ride; a run past it reads NOT GREEN with the command, never FAIL; the record keeps wallMs
+ * for the gate's row"). They are times of this tool on a machine, no numbers of the game.
+ * PICK (the same ruling names --gate 2 and not --gate 1): the two limits hold under --gate of either phase,
+ * the two being one ride list (GATE_PHASES, above).
+ */
+export const GATE_TIME = { wholeMin: 60, rideMin: 10 };
+const MS_IN_MIN = 60 * 1000;
+export const gateLimits = (time = GATE_TIME) => ({ wholeMs: time.wholeMin * MS_IN_MIN, rideMs: time.rideMin * MS_IN_MIN });
+
+/** A piece of work that ran past its time (withinTime): the proof is NOT GREEN by it, never FAIL. */
+export class PastTime extends Error {
+  constructor(ms) { super(`stopped past its time (${Math.round(ms / MS_IN_MIN)} min a ride)`); this.name = 'PastTime'; this.limitMs = ms; }
+}
+
+/**
+ * `work` raced against `ms`: what the work gives if it ends in time; a PastTime if it does not, thrown after
+ * `stop` has stopped it (the page of a ride is closed, so its calls end). What the stopped work says after its
+ * time is nobody's.
+ * @template T
+ * @param {Promise<T>} work
+ * @param {number} ms
+ * @param {() => unknown} [stop]
+ * @returns {Promise<T>}
+ */
+export async function withinTime(work, ms, stop = () => {}) {
+  let timer = null;
+  const late = new Promise((_, no) => { timer = setTimeout(() => no(new PastTime(ms)), ms); });
+  work.catch(() => {});
+  try {
+    return await Promise.race([work, late]);
+  } catch (e) {
+    if (e instanceof PastTime) await stop();
+    throw e;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/**
+ * The time a gate's record holds: this run's, and the time the record already held when a pair of it is kept
+ * (`wallMs`, the time of the runs that made the record, added up). PICK (the ruling names "the whole --gate 2"
+ * and not how a record filled by several runs counts): the limit is on that sum, the time the gate's row says;
+ * a run that rides every pair the record held begins its time anew.
+ * @param {{ wallMs?: number, pairs?: { pair: string }[] } | null} old the record of the same commit, tree and site, or null
+ * @param {string[]} riding the pairs this run rides
+ * @param {number} ms this run's time so far
+ */
+export function gateTime(old, riding, ms) {
+  const kept = old !== null && Array.isArray(old.pairs) && old.pairs.some((p) => !riding.includes(p.pair));
+  return (kept ? old.wallMs ?? 0 : 0) + ms;
+}
+
+/**
+ * The gate's word on a record: PASS, FAIL, or NOT GREEN when the proof ran past its time (a ride stopped at its
+ * limit, or the whole past its own): then the pairs left are owed a run again and nothing is said to have failed.
+ * @param {{ names: string[], pairs: { pair: string, pass: boolean, pastTime?: boolean }[], moved: boolean, wallMs: number, stoppedAt?: number | null, limits?: { wholeMs: number, rideMs: number } }} given
+ */
+export function gateVerdict({ names, pairs, moved, wallMs, stoppedAt = null, limits = gateLimits() }) {
+  const missing = names.filter((n) => !pairs.some((p) => p.pair === n));
+  const notPassed = pairs.filter((p) => !p.pass).map((p) => p.pair);
+  const late = pairs.filter((p) => p.pastTime === true).map((p) => p.pair);
+  const pastTime = [];
+  if (late.length) pastTime.push(`a ride stopped at ${Math.round(limits.rideMs / MS_IN_MIN)} min: ${late.join(', ')}`);
+  if (stoppedAt !== null) pastTime.push(`no ride begun after ${Math.round(stoppedAt / 1000)} s of the whole's ${Math.round(limits.wholeMs / MS_IN_MIN)} min`);
+  else if (wallMs > limits.wholeMs) pastTime.push(`the whole took ${Math.round(wallMs / 1000)} s of its ${Math.round(limits.wholeMs / MS_IN_MIN)} min`);
+  const pass = !moved && missing.length === 0 && notPassed.length === 0 && pastTime.length === 0;
+  // The pairs to ride again: the ones stopped, and the ones not begun when the whole's time stopped the run;
+  // none named (the whole gate) when the whole alone was late.
+  const again = [...new Set([...late, ...(stoppedAt !== null ? missing : [])])].sort((x, y) => names.indexOf(x) - names.indexOf(y));
+  return { pass, word: pastTime.length ? 'NOT GREEN' : pass ? 'PASS' : 'FAIL', missing, notPassed, pastTime, again };
+}
+
 // ----------------------------------------------------------------------------------------------------------
 // The page.
 
@@ -409,7 +486,9 @@ async function openPage(browser, baseUrl, window, input) {
     throw new Error(`The page at ${SEAM.url(window.name)} has no frame interface of the game (window.showcase lacks ${missing.join(', ')}): the app is not in this build, or it does not call installGameInterface (src/capture/game-interface.ts).`);
   }
   const cdp = await context.newCDPSession(page);
-  return { page, context, cdp, outside, faults, close: () => context.close() };
+  // Closed once: a ride stopped at its time (withinTime) closes its page before the pair's own closing.
+  let closed = false;
+  return { page, context, cdp, outside, faults, close: async () => { if (!closed) { closed = true; await context.close(); } } };
 }
 
 /** A point of the canvas, given in device pixels of the game's window, as a point of the page. */
@@ -1305,12 +1384,27 @@ export async function main(a = args()) {
 
     const results = [];
     let saidStandIns = null;
+    // The gate's time (GATE_TIME): the record of the same commit, tree and site is read before the rides, so the
+    // whole's limit counts the time it already holds.
+    const limits = gateLimits();
+    const pairNames = windows.flatMap((w) => inputs.map((i) => `${w.name}-${i}`)).filter((n) => typeof a.pairs !== 'string' || a.pairs.split(',').includes(n));
+    const built = gate !== null ? { commit: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), dist: { files: distBefore.files, bytes: distBefore.bytes, sha256: distBefore.sha256 } } : null;
+    // PICK (the lead's ruling of the gate, Dec 2, 9:34 PM MT, names one record of nine pairs and not how it is filled): a run of some pairs (--pairs)
+    // is laid into the record of the same commit, tree and site; any other record is begun anew.
+    let old = null;
+    if (gate !== null) { try { old = existsSync(at(gateRecord(gate))) ? readJson(gateRecord(gate)) : null; } catch { old = null; } }
+    const same = gate !== null && old !== null && old.commit === built.commit && old.tree === built.tree && sameDist(old.dist, built.dist) && Array.isArray(old.pairs);
+    const timeNow = () => gateTime(same ? old : null, pairNames, Date.now() - started);
+    let stoppedAt = null;
     for (const window of windows) {
       const firstWith = a['first-launch'] === 'all' ? inputs : [firstLaunchInput(window, inputs)];
       for (const input of inputs) {
         const name = `${window.name}-${input}`;
         // --pairs wide-keyboard,ipad-touch: only these windows and inputs of the grid.
         if (typeof a.pairs === 'string' && !a.pairs.split(',').includes(name)) continue;
+        // Past the whole's time no pair is begun: it is owed a run again, and the gate's word is NOT GREEN.
+        if (gate !== null && stoppedAt === null && timeNow() > limits.wholeMs) stoppedAt = timeNow();
+        if (stoppedAt !== null) continue;
         const dir = `${OUT}/${name}`;
         rmSync(at(dir), { recursive: true, force: true });
         // The gate rides what the proof rides: O2's routes (routesOf; the lead's ruling of Dec 3, 2026, 4:24 PM MT;
@@ -1349,7 +1443,10 @@ export async function main(a = args()) {
                 device = driver(input, opened, rules.sim.STEER_GRID, rules.data.number('touch_stick_zone_pct'));
                 if (device.connect) await device.connect();
               }
-              played = await playRoute(opened, device, { ...tape, seed }, routeName, dir, live);
+              // Under --gate a ride has its time (GATE_TIME): past it its page is closed and the pair is NOT GREEN.
+              const ride = playRoute(opened, device, { ...tape, seed }, routeName, dir, live);
+              const riding = opened;
+              played = gate === null ? await ride : await withinTime(ride, limits.rideMs, () => riding.close());
               played.seed = seed;
               tried.push({ seed, end: played.end?.route ?? 'none', steps: played.steps });
               if (played.end?.route === 'clear') break;
@@ -1368,6 +1465,7 @@ export async function main(a = args()) {
             if (!again.equal || played.end === null) result.pass = false;
            } catch (e) {
             result.pass = false;
+            if (e instanceof PastTime) result.pastTime = true;
             result.faults.push(`the ${routeName} route: ${String(e.message ?? e).split('\n')[0]}`);
            }
           }
@@ -1381,13 +1479,13 @@ export async function main(a = args()) {
         if (!result.pass) failed++;
         results.push(result);
         const said = result.routes.map((r) => `${r.route}: ${live ? `seed ${r.seed}${r.tried.length > 1 ? ` (tried before: ${r.tried.slice(0, -1).map((t) => `seed ${t.seed} ${t.end} at step ${t.steps}`).join(', ')})` : ''}, ` : ''}end ${r.end ? r.end.route : 'none'}${live ? (r.end?.route === 'clear' ? ' (CLEARED: the whole level)' : ' (NOT cleared)') : ''}, ${r.steps} steps (tick ${r.tick}), state hash ${r.hash}, headless replay of ${r.compared} ${r.headless.equal ? 'EQUAL' : 'DIFFERS'} (${r.headless.words}), ${r.steers ? `${r.steers.asGiven} of the rider's ${r.steers.asked} steers taken as given, ` : ''}${r.answers ? `${r.answers.asGiven} of the rider's ${r.answers.given} answers taken as given, ${r.answers.never ? `${r.answers.never} INPUT(S) THE RIDER NEVER GAVE (${Object.entries(r.answers.neverGiven).map(([k, n]) => `${n} ${k}`).join(', ')})` : '0 inputs the rider never gave'}${r.answers.focus === 'none' ? '' : `, the focus ${r.answers.focus}${r.answers.focus === 'read' ? ` (${r.answers.focusApart} time(s) not where the proof's presses put it)` : ''}`}, ` : ''}${r.view ? `view at start ${r.view.start ? `${r.view.start.w} x ${r.view.start.h}, ${r.view.start.hudTop === undefined ? 'no hudTop' : `hudTop ${r.view.start.hudTop}`}` : 'none'}, ${r.view.inputs} view input(s), ${r.view.withHudTop} with hudTop${r.view.list.length ? ` (${r.view.list.map((v) => `tick ${v.tick}: ${v.w} x ${v.h}, hudTop ${v.hudTop}`).join('; ')})` : ''}, ` : ''}${r.options && (r.options.start || r.options.given.length || r.options.inputs.length) ? `options: at start ${r.options.start ? JSON.stringify(r.options.start) : 'none'}, given by the proof ${r.options.given.map((g) => JSON.stringify(g)).join(' ') || 'none'}, in the page's replay ${r.options.inputs.map((g) => JSON.stringify(g)).join(' ') || 'none'}, ` : ''}${r.screens.length} screens, ${r.stills.length} stills, ${Math.round(r.wallMs / 100) / 10} s`).join(' | ');
-        const line = `playproof: ${result.pass ? 'PASS' : 'FAIL'}  ${name}  ${said}${result.faults.length ? `${said ? ' | ' : ''}${result.faults.join('; ')}` : ''}`;
+        const line = `playproof: ${result.pass ? 'PASS' : result.pastTime ? 'NOT GREEN' : 'FAIL'}  ${name}  ${said}${result.faults.length ? `${said ? ' | ' : ''}${result.faults.join('; ')}` : ''}`;
         lines.push(line);
         console.log(line);
       }
     }
     writeJson(out, record({ made: mt(), fake, site: relative(at('.'), site), browser: launched.version, drawing: launched.drawing, rider: { path: rider.path, byHand, seed: tape.seed, level: tape.level, steps: tape.steps, notTurned: tape.notTurned }, seam: { routes: SEAM.routes, screens: SEAM.screens }, results }));
-    console.log(`playproof: ${failed ? 'FAIL' : 'PASS'}  ${results.length - failed} of ${results.length} windows and inputs played to results with the headless replay equal${fake ? ' (FAKE PAGE)' : ''}; record: ${out}`);
+    console.log(`playproof: ${failed ? (stoppedAt !== null || results.some((r) => r.pastTime) ? 'NOT GREEN' : 'FAIL') : stoppedAt !== null ? 'NOT GREEN' : 'PASS'}  ${results.length - failed} of ${results.length} windows and inputs played to results with the headless replay equal${fake ? ' (FAKE PAGE)' : ''}; record: ${out}`);
     if (gate !== null) {
       // The record the gate reads (npm run gate -- --phase N, the line PLAY). The site's sum is taken before
       // the first pair and again after the last: a site that moved under the proof is no proof of either.
@@ -1398,30 +1496,28 @@ export async function main(a = args()) {
       // a tracked file changed. What is not tracked is counted beside it.
       const dirtyPaths = (git('status', '--porcelain', '--untracked-files=no') ?? '').split('\n').filter(Boolean);
       const untracked = (git('status', '--porcelain') ?? '').split('\n').filter((l) => l.startsWith('??')).length;
-      const head = { commit: git('rev-parse', 'HEAD'), tree: git('rev-parse', 'HEAD^{tree}'), dirty: dirtyPaths.length > 0, dist: { files: distBefore.files, bytes: distBefore.bytes, sha256: distBefore.sha256 } };
+      const head = { commit: built.commit, tree: built.tree, dirty: dirtyPaths.length > 0, dist: built.dist };
       const pairs = results.map((r) => ({
-        pair: `${r.window}-${r.input}`, window: r.window, input: r.input, pass: r.pass && !moved, faults: r.faults,
+        pair: `${r.window}-${r.input}`, window: r.window, input: r.input, pass: r.pass && !moved, ...(r.pastTime ? { pastTime: true } : {}), faults: r.faults,
         routes: r.routes.map((x) => ({
           route: x.route, seed: x.seed, tried: x.tried, end: x.end?.route ?? null, cleared: x.end?.route === 'clear', steps: x.steps, tick: x.tick, hash: x.hash,
           checkpoints: x.checkpoints, equal: x.headless.equal, stills: x.stills, view: x.view, options: x.options, steers: x.steers, answers: x.answers, wallMs: x.wallMs,
         })),
       }));
-      // PICK (the lead's ruling of the gate, Dec 2, 9:34 PM MT, names one record of nine pairs and not how it is filled): a run of some pairs (--pairs)
-      // is laid into the record of the same commit, tree and site; any other record is begun anew.
-      let old = null;
-      try { old = existsSync(at(file)) ? readJson(file) : null; } catch { old = null; }
-      const same = old !== null && old.commit === head.commit && old.tree === head.tree && sameDist(old.dist, head.dist) && Array.isArray(old.pairs);
+      // The record of the same commit, tree and site (read before the rides, above) takes this run's pairs.
       const names = gatePairs();
       const merged = [...(same ? old.pairs.filter((p) => !pairs.some((q) => q.pair === p.pair)) : []), ...pairs].sort((x, y) => names.indexOf(x.pair) - names.indexOf(y.pair));
-      const missing = names.filter((n) => !merged.some((p) => p.pair === n));
-      const notPassed = merged.filter((p) => !p.pass).map((p) => p.pair);
-      const pass = !moved && missing.length === 0 && notPassed.length === 0;
+      const wallMs = timeNow();
+      const { pass, word, missing, notPassed, pastTime, again } = gateVerdict({ names, pairs: merged, moved, wallMs, stoppedAt, limits });
+      // The command that rides what is owed again, said with NOT GREEN (the ruling of 5:58 PM MT: "with the command").
+      const command = `npm run playproof -- --gate ${gate}${again.length ? ` --pairs ${again.join(',')}` : ''}`;
       writeJson(file, record({
         phase: gate, ...head, dirtyPaths: dirtyPaths.length, untrackedPaths: untracked, pass, missing, notPassed, distMovedDuringTheProof: moved,
+        notGreen: word === 'NOT GREEN', pastTime, ...(word === 'NOT GREEN' ? { command } : {}), limits,
         made: mt(), level: tape.level, seeds: String(a.seeds ?? a.seed), browser: launched.version, drawing: launched.drawing,
-        standIns: saidStandIns ?? (same ? old.standIns : []), wallMs: (same ? old.wallMs ?? 0 : 0) + (Date.now() - started), pairs: merged,
+        standIns: saidStandIns ?? (same ? old.standIns : []), wallMs, pairs: merged,
       }));
-      console.log(`playproof: GATE ${gate} ${pass ? 'PASS' : 'FAIL'}  ${merged.length - notPassed.length} of ${names.length} pairs passed${missing.length ? `; not played: ${missing.join(', ')}` : ''}${notPassed.length ? `; not passed: ${notPassed.join(', ')}` : ''}${moved ? '; dist/ MOVED while the proof ran' : ''}; commit ${String(head.commit).slice(0, 8)}${head.dirty ? ` with ${dirtyPaths.length} uncommitted path(s)` : ''}, dist ${head.dist.files} files, sum ${head.dist.sha256.slice(0, 16)}; this run ${Math.round((Date.now() - started) / 1000)} s; record: ${file}`);
+      console.log(`playproof: GATE ${gate} ${word}  ${merged.length - notPassed.length} of ${names.length} pairs passed${pastTime.length ? `; past its time: ${pastTime.join('; ')}; run: ${command}` : ''}${missing.length ? `; not played: ${missing.join(', ')}` : ''}${notPassed.length ? `; not passed: ${notPassed.join(', ')}` : ''}${moved ? '; dist/ MOVED while the proof ran' : ''}; commit ${String(head.commit).slice(0, 8)}${head.dirty ? ` with ${dirtyPaths.length} uncommitted path(s)` : ''}, dist ${head.dist.files} files, sum ${head.dist.sha256.slice(0, 16)}; this run ${Math.round((Date.now() - started) / 1000)} s, the record ${Math.round(wallMs / 1000)} s; record: ${file}`);
       return pass ? 0 : 1;
     }
     return failed ? 1 : 0;
