@@ -1,5 +1,23 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 32: ENEMIES 26 built and ordered for t36; the lead's words on rev 31's new rows; the scene's rev 13 runs and the hair (Dec 3, 2026, 6:35 PM MT, read from the clock)
+
+OWED rev 32 is `7b1136eb` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:34 PM MT; MEASURED by `git ls-remote`: 7b1136ebd31e162f1d4f74dd83a79140b5948da1). Main is still fc03d98d (MEASURED by a fetch at 6:34 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
+
+- Counts (MEASURED by the script): 558 open rows of 829 ids; 4 new (O826 to O829), 1 closed (O635), 6 moves of a wait, 17 open rows changed. By wait: nothing 223, the lead 166, another owner 110, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 31 held 555 open: nothing 220, the lead 165, another owner 111.
+- Read for it: the lead's mail of 6:30 PM MT, Q8's mail of 6:29 PM MT, the added lines of 3 reports beside my own between the fetches of 6:22 and 6:30 PM MT (D's, F's, Q8's), the subjects of the heads that moved.
+- ENEMIES 26 (D's report of 6:26 PM MT): new O826 D (`minutePlan` by the plan's rows on DV28's view, built; whole run STATED by D on the scratch b4610906, never pushed: 721 files, 10,972 passed, 0 failed, 47 skipped; the hand-in ordered for t36 in ENEMIES 25's place, the lead, 6:30 PM MT; `agent/enemies` 64cf2fd8 by its subject; the lead); new O827 D (the clauses of l.645 to l.649 and l.668 it does not build; nothing); new O828 D (by the rule as written the Burrower gets no slot after its lesson's level in LA2 to LA5; D's pick: built as written; to the manager; the lead).
+- The lead's words of 6:30 PM MT on rev 31's rows: O818, O819 the data's own (asked 6:19 PM MT; O819 has its owner now); O823 ruled (the lords' corners are left until a box may hurt); O821 S1's own (the acted rides for the seven of SIGNS A and the six of SIGNS B); new O829 I (a real-frames leg of the play proof, ruled yes, red first; nothing); O813 Q8's own (plate.row: measure first, no rev).
+- SCENE 29 rev 13 (F's report of 6:30 PM MT): O809 built (the hair 45e74f5d; no whole run holds it) and O781, both to the lead. Whole runs STATED by F on scratches never pushed: run 1, 722 files, 10,996 passed, 51 skipped; run 2 (with J2 LANES and the boss's lanes) exit 1, 9 files failed at their import by a fault of the scratch, then `tests/bots` 12 files, 165 passed: \"NOT one unbroken green run\". O817 is the next rev's.
+- The kit: O635 CLOSED (Q8's mend afe09790 is on main fc03d98d: MEASURED by me by ancestry; `assets-src/ui-kit/proof_cuts.py` l.30 reads `MARGIN = 0`: MEASURED by `git show`); O796 the working sheet 7d73579c, no take; O500 Q8's count on KIT 14's register (1,858 elements not drawn by a row; 4 parts with no row).
+- By subject alone: `agent/rider-field` e3bda5e9 (the sector's clip: O807); `agent/capture` beebf079 (PLAY TIME: O775).
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (72 pieces of the rows and 2 of the generator's words, 0 not found), the generator's asserts. No `npm test`, `tsc` or build by me: `agent/phase2-map` differs from main in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone, `agent/parts` in this report alone.
+
+FAULT of rev 31, mended: O819 named no owner and O821 lay on E; by the lead's mail of 6:30 PM MT they are the data's and S1's.
+
+NOT DONE: BUILD-22 to BUILD-36A are not on main under `work/manager/` (MEASURED at 6:30 PM MT). Laid on no row: D's four new PICKS, Q8's table of the colour reading, F's line on BUILD-24's wind-still. D's scratch b4610906 is not on origin. The lead's mails of 6:17 and 6:19 PM MT to others are not read by me.
+
 ## OWED rev 31: the screens' rev B out of t35 and in t36 inside D2; SIGNS A SENDERS and LORD 23 read (Dec 3, 2026, 6:29 PM MT, read from the clock)
 
 OWED rev 31 is `3e80d1e8` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:29 PM MT; MEASURED by `git ls-remote`: 3e80d1e89dd726abd1173e41b58747bf8684ea6f). Main is still fc03d98d (MEASURED by a fetch at 6:29 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
