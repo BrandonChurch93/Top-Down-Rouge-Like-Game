@@ -677,8 +677,6 @@ describe('the painter of the knight on the Destrier', () => {
     expect(paint(fallen(), 300, every, death / 2)).toEqual(paint(fallen(), 300, every, death / 2));
     // the sink's ticks since the end are what moves it: the same item at the same world tick, two pictures
     expect(paint(fallen(), 300, every, 0)).not.toEqual(paint(fallen(), 300, every, death));
-    // under the revive prompt (no health, the run not ended) he is still and faint as before
-    for (const l of paint({ flags: FLAG.down }, 300).slice(1)) expect(l.alpha).toBe(plan.downAlpha);
   });
 
   it('lays the white shape of the hit that felled him for the flash\'s own ticks since the end and not a tick more: the world\'s tick stands in the death moment, so the item\'s flash bit never ends by it (seen on a death by the rules, the scene\'s rev 05e31912)', () => {
@@ -742,11 +740,19 @@ describe('the painter of the knight on the Destrier', () => {
     expect(poseAt(item(risen({ hitAt: 300 + life })), 300 + life).hurt).toBe(plan.hurt.peakL);
   });
 
-  it('draws the rider at no health still and faint', () => {
+  it('draws the rider at no health still', () => {
     const a = paint({ flags: FLAG.down }, 10), b = paint({ flags: FLAG.down }, 400);
     expect(a).toEqual(b);
-    for (const l of a.slice(1)) expect(l.alpha).toBe(plan.downAlpha);
     expect(rig.halt).toContain(poseAt(item({ flags: FLAG.down }), 10).state);
+  });
+
+  // BUILD-37 10 (b), the manager's word through the lead (Dec 3, 10:51 PM MT): `Faint is not the plan's`;
+  // game-plan/SCREENS-run.md l.1129, `nothing is tinted within 4 L of the rider's ground pivot`.
+  it('draws the rider at no health whole under the revive prompt: no share of alpha on his pictures, and his shadow at its own', () => {
+    const a = paint({ flags: FLAG.down }, 300);
+    expect(a.length).toBeGreaterThan(1);
+    expect(a[0]!.alpha).toBe(plan.shadowAlpha);
+    for (const l of a.slice(1)) expect(l.alpha).toBe(1);
   });
 
   it('lays nothing where the pack does not hold the horse, and only what it holds', () => {

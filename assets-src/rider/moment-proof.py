@@ -295,5 +295,26 @@ elif mode in ('windows-rise', 'windows-fall'):
             y += BAR + CH
         bar(d, W, H - BAR, tree_words)
         save(sheet, f"Knight falls in the death moment in the three other windows, a working picture, own rides of {os.path.basename(f0['replay'])[:-5]} with the stick let go at step {at}")
+elif mode == 'prompt':
+    # The knight under the revive prompt, before and now (BUILD-37 10 (b)): the same ride and step on two trees. `before` is the
+    # picture of the tree before the change, kept by hand under out/work/rider/prompt-before/; `now` is out/work/rider/revive/.
+    CW, CH, BW, BH, BIG, LIFT = 480, 400, 200, 180, 3, 40
+    gate = 120
+    W, H = max(2 * CW, 2 * BW * BIG), BAR + CH + BAR + BH * BIG + BAR
+    sheet, d = new(W, H)
+    facts = []
+    for i, folder in enumerate(('prompt-before', 'revive')):
+        fact = json.load(open(os.path.join(ROOT, f'out/work/rider/{folder}/revive.json')))
+        facts.append(fact)
+        im = Image.open(os.path.join(ROOT, f'out/work/rider/{folder}/prompt-{gate:05d}.png')).convert('RGB')
+        r = fact['riders'][f'prompt-{gate:05d}']
+        x, y = round(r['x']), round(r['y']) - LIFT
+        sheet.paste(im.crop((x - CW // 2, y - CH // 2, x + CW // 2, y + CH // 2)), ((W - 2 * CW) // 2 + i * CW, BAR))
+        sheet.paste(im.crop((x - BW // 2, y - BH // 2, x + BW // 2, y + BH // 2)).resize((BW * BIG, BH * BIG), Image.NEAREST), (i * BW * BIG, BAR + CH + BAR))
+    if facts[0]['prompt'] != facts[1]['prompt'] or at != facts[1]['prompt']['step']: sys.exit(f"not one ride and step: {facts[0]['prompt']} {facts[1]['prompt']}")
+    bar(d, W, 0, f"UNDER THE REVIVE PROMPT, step {gate} of the gate, the world standing. Left BEFORE: faint. Right NOW: whole. 100 percent, the wide window.")
+    bar(d, W, BAR + CH, f"{BIG}00 percent. The prompt itself is the screens' and not on this page; the body on his place is the foe that felled him.")
+    bar(d, W, H - BAR, tree_words)
+    print(save(sheet, f"Knight under the revive prompt drawn whole, before and now, own ride of {os.path.basename(facts[1]['replay'])[:-5]} fallen at step {at}"))
 else:
-    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall <step> "<words of the tree>"')
+    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall|prompt <step> "<words of the tree>"')

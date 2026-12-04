@@ -67,8 +67,6 @@ export interface RiderPlan {
   shadowWL: number;
   shadowRgb: number;
   shadowAlpha: number;
-  /** The share a rider at no health is drawn at. */
-  downAlpha: number;
   /** `death_moment_s` in ticks: the length of the fall (kit/addenda/012-sizes-and-lengths.md, rule 4). */
   deathTicks: number;
   /** The hit's flash in the rules' ticks: `flash_hit_pulse_s` (GAME-PLAN-settings.md l.96), for the fall alone. */
@@ -126,9 +124,6 @@ export function riderPlan(): RiderPlan {
     shadowWL: lineNumber('contact_shadow_w_L'),
     shadowRgb: lineColour('contact_shadow_rgb'),
     shadowAlpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT,
-    // PICK (game-plan/BALANCE-feel.md l.214 names one share of alpha, the contour's; the plan gives the fallen
-    // rider none): the rider at no health is drawn at that share, as the bodies draw one that cannot be hit.
-    downAlpha: lineNumber('edge_contour_alpha_pct') / PER_CENT,
     hurt: {
       // Rule 7 gives the least width (`edge_dark_L`) and leaves colour and strength to the painter.
       // PICK (game-plan/BALANCE-feel.md l.214 and l.215, the rig's own two lines; l.217, `not a larger
@@ -461,9 +456,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const pose = poseAt(item, sink.now ?? 0, p, undefined, sinceEnd);
     const join = RIG.states[pose.state];
     if (!join || !frames(`${MOUNT}/horse-${pose.state}`)) return;
-    // PICK (the plan gives the fallen rider no share of alpha; see `downAlpha`): under the revive prompt he is
-    // drawn at that share; in the death moment (`state` 'down') whole, so that the fall is seen.
-    const alpha = (item.flags & world.FLAG.down) !== 0 && !pose.fall ? p.downAlpha : 1;
+    // The rider at no health is drawn whole, under the revive prompt as in the death moment (BUILD-37 10 (b),
+    // the manager's word of Dec 3: `Faint is not the plan's`; game-plan/SCREENS-run.md l.1129, `nothing is
+    // tinted within 4 L of the rider's ground pivot`). The PICK of a share of alpha for him is ended.
     // In the death moment the world's tick stands still, so the scene's bit of the hit that felled him never
     // ends by it (seen on a death by the rules with the scene's rev 05e31912: a flat white figure through the
     // whole fall). There the white shape is timed by the sink's ticks since the end: laid for
@@ -485,12 +480,12 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     const shadow = frames(SHADOW_FRAME);
     if (shadow) {
       const k = p.shadowWL / shadow.wL;
-      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * k, shadow.hL * k, 0, p.shadowRgb, p.shadowAlpha * alpha, shadow.ax, shadow.ay);
+      sink.picture(SHADOW_FRAME, item.x, item.y, shadow.wL * k, shadow.hL * k, 0, p.shadowRgb, p.shadowAlpha, shadow.ax, shadow.ay);
     }
     const x0 = item.x + pose.dx, y0 = item.y + pose.dy;
     const one = (name: string, at: readonly number[], rot: number, share = 1, tint = WHITE, add = false): void => {
       const f = frames(name);
-      if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, tint, alpha * share, f.ax, f.ay, add ? true : undefined);
+      if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined);
     };
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       one(`${part}/${key}`, at, rot);
