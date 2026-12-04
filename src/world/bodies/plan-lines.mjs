@@ -55,7 +55,7 @@ const READS = [
   ['veteran_ring_dark_px', RULINGS, RING, 'px', false, 3],
   ['veteran_ring_dark_rgb', RULINGS, RING, 'rgb', true, 4],
   ['veteran_ring_phone_width_px', RULINGS, RING, 'px', false, 5],
-  ['veteran_from_level', ANIMATION, /\| Elite \| .* and, from Level (\d+), the veteran ring \(LR202\)/, 'level'],
+  // the level a veteran is from is the data's own setting `elite_veteran_from_level` (O173): plan.ts reads it there
   // the one colour the plan itself names for ice on a body (the body test's sentence of the alternate palettes)
   ['ice_rgb', SETTINGS, /their bright motion colours \(`(#[0-9A-Fa-f]{6})`, `#[0-9A-Fa-f]{6}`\) sit on ice and sand bodies by design/, 'rgb', true],
   ['enemy_contact_shadow_w_L', FEEL, /apply the same neutral dark edge .* soft contact shadow \(([\d.]+) L × [\d.]+ L, up to \d+%, [\d.]+ L feather\) in code/, 'L'],

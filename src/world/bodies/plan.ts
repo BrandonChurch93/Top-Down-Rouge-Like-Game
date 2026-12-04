@@ -270,7 +270,8 @@ export function veteranRing(): VeteranRing {
     lightRgb: lineColour('veteran_ring_light_rgb'), lightL: lineNumber('veteran_ring_light_px') / pxPerL, lightPx: lineNumber('veteran_ring_light_px'),
     darkRgb: lineColour('veteran_ring_dark_rgb'), darkL: lineNumber('veteran_ring_dark_px') / pxPerL, darkPx: lineNumber('veteran_ring_dark_px'),
     phoneWidthPx: lineNumber('veteran_ring_phone_width_px'),
-    fromLevel: lineNumber('veteran_from_level'),
+    // the data's own name (settings, `elite_veteran_from_level`; ENEMIES-animation.md l.32 is its line): O173
+    fromLevel: settingNumber('elite_veteran_from_level'),
   };
 }
 
