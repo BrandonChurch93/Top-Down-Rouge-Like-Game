@@ -1,5 +1,75 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 8:05 AM MT, Dec 4: RETRY SAVE AFTER A BLOCKED STORE (H7 l.131), red first; and A FAULT OF MINE IN c61c2a02, mended here
+
+Hand-in: agent/signs-b e135e29e7f173e6969758461baa1ae22a2613703 (the measured tree; this report is the commit after it, no file of src/ or tests/ in it). It takes c61c2a02's place. The red rev: b2e3589ec975492f228301e216825974951d0fbf. The mend: 4e38326e5a38ec2d14ad4307e1b466e63ad06538; its merge with main 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c is b0fdd4d0 (no conflict; no file of mine in main's); e135e29e is the commit after it that marks the three PICKs at their lines (comment lines only: `git diff b0fdd4d0 e135e29e` holds no line of code).
+
+### The fault in c61c2a02 (and in 74ff41c8, 065cc62b, 3306adaa), said plainly
+
+- WHAT. A page whose store took no write at launch (it read the profile, holds no claim, rides in memory under the banner); the store well again; no other page since. Retry save answered saved false, the page became a reader and memory was thrown away, wherever the account had been written more than once before the page read it. H7 l.131: "With no conflicting save, Retry save can commit the complete current state."
+- MEASURED. The test "H7, With no conflicting save ..." on the red rev b2e3589e (saves.ts as c61c2a02 has it): red, `expected false to be true` (tabs.test.ts l.876). The same test over saves.ts and claim.ts of 1cc3c75c (before the mend of 021): GREEN. The mend of 021 broke it.
+- WHY. Since 021 a taking copies the account under the taker's own name, as a record with the taker's own count (0 on a fresh name). Retry save kept, as the page's last write, the record it had read under the old holder's name, with that holder's count. `commitAccount` reads the page's own name before it writes and takes any other count than its last write's for a claim lost (`lose`).
+- HOW IT CAME IN. The line that set it right, `accountKept = taken.account`, was in the mend as first written (4ebb6cae). Its control, M16, stayed green: no test stood on it. I took the line out with the M15 lines instead of writing its test. The old test of this path ("a page whose store took no write at launch takes the claim before it commits again") stayed green by chance of its counts: there the profile was written once.
+- HOW WIDE. This one path: the banner up since launch, no claim held, then Retry save. STATED from the code: a launch, a Take over and every write of a page that holds the claim do not go through it. The whole run of 74ff41c8 was green because no test rode this path with a profile written more than once.
+- WHAT WAS WRONG IN MY REPORT OF 6:51 AM (below, left as written). (1) "that path reads as it did before the mend": false, see WHY. (2) "What stays open", the Retry save line: "memory is written under the page's own name over the brought copy". MEASURED on b2e3589e, it was one of two things by the counts: where the counts met, Retry save answered saved true and memory stood over the moved account (`asked 1: expected true to be false`, l.898); where they did not, memory was thrown away. Neither is H7.
+- THE TWO THINGS TAKEN OUT THEN, and what holds each now (the lead's question of 7:23 AM). M16, `accountKept = taken.account`: BACK, held by control H3 (three tests red). M15, the page made a reader where the taking brought another account than the page had read (`lose()` and a commit): NOT back, since it throws away the temporary progress H7 says to keep; in its place the comparison below, before anything is written, held by controls H1, H2, H4 and H5.
+
+### What was built (src/app/save/saves.ts, 33 lines added, 3 removed; MEASURED `git diff --numstat 3306adaa e135e29e`)
+
+In Retry save, for a page between pages that holds no claim and stands under the banner, once the store answers a write and a read and the browser's claim is this page's (`retry`, l.1178; the comparison at l.1209), before anything is written:
+
+- `movedSince()` (l.531) reads what a launch would read: the account under the name of the holder the store names, then the ride that account names under that holder's name. Each is compared, letter for letter in its body, with the record this page last knew (what it read at launch).
+- MOVED: nothing is written, the browser's claim is let go, Retry save answers saved false. The page stays as it was: the banner, memory, the export code of memory (H7: "offer export of temporary progress"). Asked again it answers the same. `open()` returns the page to the stored profile ("or return to the existing saved profile").
+- NOT MOVED: the taking (`seize`), then both brought records are the page's last writes (`runKept`, `accountKept`, l.1221 and l.1222), then memory is committed after them: the account on the brought account, the ride beside the brought ride and not over it (015 rule 4).
+
+PICKs, each at its line:
+- PICK (H7 l.131, "If shared progress changed while blocked"): changed is told by the body of the account's record and of the ride's record, not by their counts: a taking gives a record a new count and the same body (saves.ts l.528).
+- PICK (H7 l.131 with 015 rule 8): the ride compared is the one the stored account names; a record of another ride that lies beside it is no change of the profile (saves.ts l.535).
+- PICK (H7 l.131, "offer export of temporary progress or return to the existing saved profile", saves.ts l.1206): no field was added to what Retry save answers: where the store moved it answers saved false, as where the store is still shut. The banner's offers today are Retry save and Export (src/ui/binders/save_notices.ts l.45, G's). An offer by name "return to the saved profile" is not on the banner; `open()` is the door for it, and a reload of the page does the same. Whether the banner says so is G's and the lead's to judge; nothing of src/ui or src/app/core.ts was touched.
+
+### The tests (tests/app/save/tabs.test.ts, 181 added, 2 removed), each with its control
+
+MEASURED on the red rev b2e3589e (three tests, saves.ts as c61c2a02): tsc 0; `npx vitest run tests/app/save/tabs.test.ts -t "H7, "`: 3 failed, 38 skipped.
+MEASURED on 4e38326e and again on e135e29e7f173e6969758461baa1ae22a2613703, each alone: tsc 0; the quick list (tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts) 10 of 10 files, 282 passed, 0 failed (was 277: five tests more).
+
+| the test (each begins "H7, ") | on the red rev | on saves.ts of 1cc3c75c |
+|---|---|---|
+| "With no conflicting save, Retry save can commit": the profile written once, and three times, before the page | RED, saved false | green |
+| "If shared progress changed while blocked": another page changed the wallet and is gone; asked twice; then `open()` | RED, saved true over the moved account | RED, the store was written |
+| the same where the ride moved and the wallet did not | RED, the store was written | RED, saved true over the moved ride |
+| "the complete current state" holds the ride: memory rode on past a checkpoint; the ride is written beside the last successful save, in either place | added after the red rev | not run |
+| a record of another ride beside the account's ride is no conflict | added after the red rev | not run |
+
+The last two were added after the red rev, each because a control stayed green without it (H7 and H6): this time the test was written and the line kept.
+
+The controls: one change of saves.ts each, run over hiding, tabs and saves tests (140 tests), taken out again (`git status` clean of it after each); the save tests' limit cut to 10,000 ms by the control's own script for the controls only. All seven on 4e38326e's tree.
+
+| # | the change | red | a test that reds |
+|---|---|---|---|
+| H1 | the account is not compared | 1 | "If shared progress changed while blocked" |
+| H2 | the ride is not compared | 1 | "the same where the ride moved" |
+| H3 | the brought account is not the page's last write (the fault of c61c2a02) | 3 | "With no conflicting save"; "holds the ride"; "a record of another ride" |
+| H4 | the claim is kept where the store moved | 2 | both moved tests (the holder is asked after) |
+| H5 | the store is never compared | 2 | both moved tests |
+| H6 | the ride compared is any ride, not the one the account names | 1 | "a record of another ride" |
+| H7 | the brought ride is not the page's last write | 1 | "holds the ride" (the case where the last save lay in the second place) |
+
+### The whole run, ALONE (nothing beside it on this machine)
+
+MEASURED on e135e29e7f173e6969758461baa1ae22a2613703 (the union with main 5a9039bf), `nice -n 15 timeout 5400 npm test`, 7:37:53 to 8:04:34 AM MT: exit 0; 881 of 881 files passed; 13,234 tests passed, 0 failed, 6 expected fail, 52 skipped, 12 todo (13,304); 1,593.76 s. Nothing ran beside it.
+
+THROWN AWAY: a whole run on b0fdd4d0 begun 7:35:55 AM MT and stopped by me at 7:37:19 AM MT, before it gave a count, to mark the PICKs first; no result is taken from it.
+
+The real browser (tests/app/save/page-check.mjs): NOT RUN on this rev at the hand-in. MEASURED by grep: the check never asks Retry save (0 uses of `retry` in it), and this rev changes Retry save alone (and what `seize` hands back to it). Its last run stands on 74ff41c8 (the section below).
+
+### What stays open
+
+- "and its run receipts" (H7 l.131): a ride settled in memory under the banner, then Retry save. NOT TESTED on this path between pages; with one writer saves.test.ts rides it. STATED from the code: the receipts are in the account's record and go with it.
+- A page that HOLDS the claim and is blocked in the middle of its session, whose claim another page took meanwhile: its next write finds the claim lost, it becomes a reader and memory is not kept for an export (`lose`). H6 says a tab that lost its claim cannot write; whether H7's export is owed to it is not ruled. Not built, not asked.
+- A store that could not be READ at launch (`unreachable`): unchanged; where it now holds a profile Retry save writes nothing (saves.test.ts).
+- A page whose stored account cannot be read (invalid, newer) writes no account in any case; there the ride compared is the one the unreadable record names, where a launch asks for any. STATED from the code; it can only make Retry save answer false and write nothing.
+- NOT STOPPED (021 rule 9) and O1110 stand as in the section below.
+
 ## 6:51 AM MT, Dec 4: THE MEND OF ADDENDUM 021 (the account at a taking), red first
 
 Hand-in: agent/signs-b 74ff41c8a7c37ead9fcbc05069e511b47d7b3b1b (the measured tree; this report is the commit after it, no file of src/ or tests/ in it). The red rev: f56118372ff9943bf186ee2d6b87b6798aa8ba27.
