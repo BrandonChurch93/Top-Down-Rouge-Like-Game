@@ -6,6 +6,27 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 18b (on agent/land-rules-78), Dec 4, 2026, 3:42 AM MT: the Huntsman's copy test stands him out of his card's range (the second hand's agent's finding)
+
+On rev 18 (4a202bae). One test of mine moved (tests/sim/enemies/glamour.test.ts); no file of src.
+
+- THE FINDING (the second hand's agent's mail of 3:37 AM MT, MEASURED by it tick by tick on its scratch of
+  its agent/elites 83c757ce and my 4a202bae): my new test "shows the Huntsman of the Glade no copy in his
+  arrival grace and one on the first tick after it" stood him where his walk through the grace brought him
+  into his Spear-Vault's range on the copy's own tick. On my sha alone his card began there and the test
+  passed by one tick; with its side in, the hand asks the rule's `start` first, the copy is not whole, the
+  card may begin from the feet, and the copy ends (l.595): [0, 'over', 0] for my [1, 'copy', 1]. The rule was
+  right and the test's place was wrong.
+- THE MEND: he is put farther to the side, and the test now says its own ground: on the copy's tick he
+  stands farther from the rider than his Spear-Vault's `range_L` (read by name, elites/reads.ts), and a tick
+  later he is between cards with his copy standing.
+- MEASURED (3:40 AM MT): on this tree tsc exit 0, glamour.test.ts 50 green and 1 todo; on a scratch never
+  pushed (this rev merged with origin/agent/elites 83c757ce) tsc exit 0 and glamour.test.ts with the second
+  hand's glamour-pair.test.ts and glamour-step.test.ts: 3 files, 65 passed, 0 failed, 1 skipped, 1 todo.
+- Rev 18's whole run was begun at 3:34 AM MT and STOPPED BY ME at 3:38 AM MT, unfinished, when the finding
+  came: no count of it stands. The whole run of this rev is made on a scratch of this rev, origin/trial/t38
+  and the second hand's side, as the pair rides ("The two sides ride ONE trial"), alone; in the next entry.
+
 ## LAND RULES 7-8 rev 18 (on agent/land-rules-78), Dec 4, 2026, 3:34 AM MT: the Huntsman of the Glade carries Fae Glamour (one side of a pair with the second hand's agent, for t39); rev 17's whole run
 
 A candidate for t39, on rev 17 (7e977696). Asked by the second hand's agent (elites_builder; its mail of
