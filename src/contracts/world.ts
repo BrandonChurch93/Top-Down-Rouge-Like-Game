@@ -218,6 +218,10 @@ export interface WorldItem {
    * the scene saw it; `state` 'down' from the end of a run by death, with `stateSince` the tick of that
    * end and no `until`; no `state` at any other time, and never a `card`. Whether a tell is the card's
    * first is the painter's to reckon (`until` less `stateSince` beside the card's tell).
+   * On a `burst` (the manager's BUILD-47, 2, the burst at a death; the effects' painter's line of Dec 4,
+   * 2026, 6:22 AM MT, agreed with the scene): `state` is the id of the mutation line whose circle the rules
+   * laid about the fallen body on the tick of its death (today 'mutation_blight', the Blightborn spread,
+   * src/sim/weapons/mutation.ts l.560); absent on every other burst.
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
