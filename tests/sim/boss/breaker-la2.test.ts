@@ -8,7 +8,7 @@ import { boss } from '../../../src/sim/boss/index';
 import { CROSSED_GRAFT_KEY, crossedGraft, graftOwn } from '../../../src/sim/boss/breaker-la2';
 import { solidCircle } from '../../../src/sim/contract/index';
 import type { LevelId, Solid, Vec } from '../../../src/sim/contract/index';
-import { NEAR, bossBody, bossFixture, enter, hit, own, phaseLog, rideTo, tick, until } from './helpers';
+import { NEAR, bossBody, bossFixture, enter, hit, momentOf, moments, own, phaseLog, rideTo, tick, until } from './helpers';
 import type { BossFixture } from './helpers';
 
 /** A hit a test builds: any amount under the boss's health; no number of the game. */
@@ -209,6 +209,33 @@ describe('Crossed Graft: the crossings (l.33, l.34)', () => {
     expect(graftOwn(f.state.boss!).crossings).toBe(1);
     until(f, () => own(f).phase !== 'sign', 'the end of the fill');
     expect(own(f).phase).toBe('opening');
+  });
+
+  it('what it says (beats.ts, sayMoment): the end of the hold, once, on the tick the Sentinel closes, on the plain body and on the stronger; a fill with no return says nothing', () => {
+    for (const strong of [false, true]) {
+      const f = sentinel(strong);
+      const n = f.data.number;
+      const give = momentOf(f, /end of the Crossed Graft opening/);
+      const { rider, mid } = offered(f);
+      ride(f, { x: mid.x + n('rider_body_radius_L'), y: mid.y });
+      ride(f, rider);
+      until(f, () => own(f).phase === 'earned', 'the hold');
+      const from = f.state.clock.tick;
+      until(f, () => {
+        if (own(f).phase === 'earned') expect(moments(f, give)).toEqual([]);
+        return own(f).phase !== 'earned';
+      }, 'the end of the hold');
+      expect(f.state.clock.tick).toBe(from + f.ctx.ticks(n('sentinel.graft.open_s')));
+      expect(moments(f, give)).toEqual([{ moment: give, tick: f.state.clock.tick }]);
+      // The kit's own opening, which follows on the plain body, says none of it as it ends.
+      until(f, () => own(f).loop === 1, 'the second loop');
+      expect(moments(f, give)).toHaveLength(1);
+      const g = sentinel(strong);
+      const out = offered(g);
+      ride(g, { x: out.mid.x + n('rider_body_radius_L'), y: out.mid.y });
+      until(g, () => own(g).loop === 1, 'the second loop');
+      expect(moments(g, give)).toEqual([]);
+    }
   });
 
   it('a ride round the seam\'s end is no crossing: out through the seam and back round its end earns nothing, and so does a ride round it both ways', () => {
