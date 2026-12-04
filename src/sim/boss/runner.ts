@@ -52,8 +52,8 @@ import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, Stat
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
-import type { Flight, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideGoal, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const RUNNER_KEY = 'runner';
@@ -160,6 +160,32 @@ function ofLandCard(data: SimData, land: number, ending: string): number {
  */
 export function runnerGates(open: 'top' | 'bottom' | null = null): { dir: number; open: boolean }[] {
   return [{ dir: -TAU / 4 + 0, open: open === 'top' }, { dir: TAU / 4, open: open === 'bottom' }];
+}
+
+/**
+ * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
+ * the very places the Runner's own state holds as its gate.
+ */
+export function runnerGatePoints(ring: Ring): { top: Vec; bottom: Vec } {
+  return { top: { x: ring.x, y: ring.y - ring.r }, bottom: { x: ring.x, y: ring.y + ring.r } };
+}
+
+/** The place a body of radius `r` stands on when it touches the ring's wall at a gate's point: the point drawn in by `r`. */
+function gateStand(ring: Ring, r: number, gate: Vec): Vec {
+  const out = ring.r - r;
+  return { x: ring.x + ((gate.x - ring.x) / ring.r) * out, y: ring.y + ((gate.y - ring.y) / ring.r) * out };
+}
+
+/**
+ * Where a Runner of radius `r` passes the ring's wall at a gate (l.542, l.543): the place its ride for the
+ * gate heads for and is through on. `gate` is the gate's point on the wall (`runnerGatePoints`); `from`,
+ * where the body stands: with it a place that body cannot come to is passed over for the nearest it can.
+ * On a ground with no prop and no wall of a map it is the gate's point drawn in by `r`; else the nearest
+ * free place to that (role.ts, `rideGoal`, `freeSpot`). The ride itself heads for this place by the same
+ * reckoning (`rideToward` calls `rideGoal`), so a lock that keeps this place free keeps the gate open.
+ */
+export function runnerLeaves(g: Footing, ring: Ring, r: number, gate: Vec, from?: Vec): Vec {
+  return rideGoal(g, ring, r, gateStand(ring, r, gate), from);
 }
 
 /**
@@ -876,8 +902,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const tick = state.clock.tick;
     const rider = state.rider.pos;
     // The top of the screen is where y is least.
-    const top = { x: ring.x, y: ring.y - ring.r };
-    const bottom = { x: ring.x, y: ring.y + ring.r };
+    const { top, bottom } = runnerGatePoints(ring);
     own.gate = dist(bottom, rider) > dist(top, rider) ? bottom : top;
     if (fight.open) setOpen(state, ctx, fight, false, tick);
     own.attack = '';
@@ -1056,8 +1081,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
        * SWEEP of tests/sim/boss/runner-gate-prop.test.ts, a feeler's length off a long prop the ring's wall
        * held it on the prop's open side, it took that side for shut and stood for ever on the other.
        */
-      const out = ring.r - body.radius;
-      const at = { x: ring.x + ((own.gate.x - ring.x) / ring.r) * out, y: ring.y + ((own.gate.y - ring.y) / ring.r) * out };
+      const at = gateStand(ring, body.radius, own.gate);
       const stood = { x: body.pos.x, y: body.pos.y };
       const footing = footingOf(state);
       const straight = angleTo(stood, at, own.head);

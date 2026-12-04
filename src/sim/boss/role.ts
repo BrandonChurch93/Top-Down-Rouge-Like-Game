@@ -1136,6 +1136,16 @@ function linesOf(e: Edges, ask: (x: number, y: number) => void): void {
 }
 
 /**
+ * The place a ride for `to` ends on (`rideToward` heads for this and no other): `to` itself on a ground
+ * with no solid and no wall of a map, else the nearest place to it a body of radius `r` can stand on and,
+ * with `from` (where the body stands), can come to (`freeSpot`). One reckoning for the ride and for
+ * whoever must know beforehand where the ride ends (the ring's lock, the boss agent's).
+ */
+export function rideGoal(g: Footing, ring: Ring | null, r: number, to: Vec, from?: Vec): Vec {
+  return bare(g) ? to : freeSpot(g, ring, r, to, from);
+}
+
+/**
  * One stride of a ground body toward a place, round the solid props in its way; no farther than the place.
  * Gives true when the body stands on it: on the nearest free place to it (freeSpot). On bare ground (no
  * solid, no wall of a map) it is stepToward, bit for bit. `hug`: round a solid it keeps to the solid's own
@@ -1144,7 +1154,7 @@ function linesOf(e: Edges, ask: (x: number, y: number) => void): void {
 export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, stride: number, round: Round, hug = false): boolean {
   if (bare(g)) return stepToward(body, to, stride);
   const from = { x: body.pos.x, y: body.pos.y };
-  const goal = freeSpot(g, ring, body.radius, to, from);
+  const goal = rideGoal(g, ring, body.radius, to, from);
   const away = dist(from, goal);
   if (away <= stride || away <= 0) {
     // The last stride: it stands on the goal, put clear of a solid that touches the goal's own place.
