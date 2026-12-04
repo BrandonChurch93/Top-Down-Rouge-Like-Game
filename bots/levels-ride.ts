@@ -13,13 +13,14 @@
 // thrown at, the level's line reads `not built`, and the next ride is played. No clock of the machine is read
 // here; the command (bots/levels.mjs) reads the wall time outside. The name `probe` is not this file's: it is
 // the measurement page's (kit/05 l.136).
+import { views } from '../src/data/index';
 import { CAP_ROW_NAMES, levelId, parseLevelId } from '../src/sim/contract/index';
 import type { CapRowName, EndRoute, LevelFight, LevelId, RunStart, SimData, SimEvent, State, ViewSize } from '../src/sim/contract/index';
 import { SHOWCASE_FILE, levelFactsOf, weaponIdsByName } from './command';
 import type { CommandIo, SimApi } from './command';
 import { BUILD_FILE, FEEL_FILE, MODEL_FILE, RIDER_NAMES, SYSTEMS_FILE, S_PER_MIN, readCardScore, readModelSeeds, readRecipes, readTopHudShare } from './plan';
 import type { RiderName } from './plan';
-import { playRun } from './play';
+import { BOSS_OWNER, NO_END_WORDS, PART_FORM, playRun } from './play';
 import type { SimLike } from './play';
 import { makeMind } from './policy';
 import { riderStart } from './riders';
@@ -28,13 +29,15 @@ import { show } from './table';
 /** The table the whole ride writes when no file is named, and the record the gate reads. */
 export const LEVELS_TABLE = 'bots/out/levels.md';
 export const LEVELS_RECORD = 'out/work/bots/levels.json';
+/** The word of a ride that reached no end within the guard of the command (bots/play.ts, STEP_GUARD): no throw of the game, and no level that is not built. */
+export const NO_END = 'NO END';
+/** The plan's file that names its own sample of the land rules' shares ("Sample the regular minutes of full portrait runs on levels ..."). */
+export const SAMPLE_FILE = 'game-plan/ENEMIES-behaviours.md';
 /** The form of a body an event of the director lands (EnemyForm of the contract). */
 export const EVENT_FORM = 'event';
-/** The form of a part (EnemyForm of the contract): a thing a body planted, which stands in no cap of the director. */
-export const PART_FORM = 'part';
 /** The owner whose bodies the director counts, and the owner of a boss's own bodies (Enemy.owner of the contract). */
 export const DIRECTOR_OWNER = 'enemies';
-export const BOSS_OWNER = 'boss';
+export { BOSS_OWNER, PART_FORM };
 /** The two caps of a row, as the gate names them. */
 export const CAP_KINDS = ['ordinary', 'event'] as const;
 export type CapKind = (typeof CAP_KINDS)[number];
@@ -336,8 +339,8 @@ export interface LevelRide {
    * PICK (kit/07-QUALITY-BAR.md, M6, "the count of enemies alive never passes the cap ..., ordinary or event";
    * game-plan/BALANCE.md l.297 names "Cap during an event" and no state tells an event is on): every enemy
    * alive is counted, whoever owns it, and an event is on while a body of the form `event` lives. The
-   * director's own count stands beside it in `mostDirector`, and the verdict keeps the kit's letter until
-   * the manager's word (`capHolds`).
+   * director's own count stands beside it in `mostDirector`, and the director's count is the one judged
+   * (`capHolds`, the manager's BUILD-41B, 2 (b)).
    */
   most: Record<CapKind, number | null>;
   /**
@@ -346,6 +349,11 @@ export interface LevelRide {
    * by (src/sim/director/index.ts, `bodies`). Null for a kind the ride never saw.
    */
   mostDirector: Record<CapKind, number | null>;
+  /**
+   * The wave clock, in seconds, at which the land's rule first acted on this ride (the event `landRuleMet`):
+   * the lesson's moment. Null when it never did.
+   */
+  ruleMetS: number | null;
   /** What stood beside the director's count at the step `most` of that kind was first seen at. */
   beside: Record<CapKind, Beside | null>;
   /** The same at the step `mostAlive` was first seen at. */
@@ -426,7 +434,7 @@ export function aliveCount(state: State): AliveCount {
  */
 export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow, seed: number): LevelRide {
   const { sim, data } = setup;
-  const ride: LevelRide = { level, window: window.name, capRow: window.capRow, seed, end: null, thrown: null, events: {}, cues: {}, mostAlive: 0, mostAliveS: 0, mostOnScreen: 0, most: { ordinary: null, event: null }, mostDirector: { ordinary: null, event: null }, beside: { ordinary: null, event: null }, mostAliveBeside: { ofBoss: 0, parts: 0 }, waveS: 0, ticks: 0, fights: { warned: [], met: [], killed: [] }, eliteSlots: [] };
+  const ride: LevelRide = { level, window: window.name, capRow: window.capRow, seed, end: null, thrown: null, events: {}, cues: {}, mostAlive: 0, mostAliveS: 0, mostOnScreen: 0, most: { ordinary: null, event: null }, mostDirector: { ordinary: null, event: null }, beside: { ordinary: null, event: null }, ruleMetS: null, mostAliveBeside: { ofBoss: 0, parts: 0 }, waveS: 0, ticks: 0, fights: { warned: [], met: [], killed: [] }, eliteSlots: [] };
   let run: SimLike | null = null;
   try {
     if (!sim.createSim) throw new Error('src/sim/index.ts gives no createSim: the loop of the rules (src/sim/loop/) is not on this branch');
@@ -456,6 +464,7 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
           else if (event.type === 'ringLocked') once(ride.fights.met, event.fight);
           else if (event.type === 'bossKilled') once(ride.fights.killed, event.fight);
           else if (event.type === 'eliteArrived') once(ride.eliteSlots, event.slot);
+          else if (event.type === 'landRuleMet' && ride.ruleMetS === null) ride.ruleMetS = made.state.clock.wave / data.stepHz;
           if (heard) count(heard.event(event));
         }
         const state = made.state;
@@ -489,6 +498,26 @@ export function levelRide(setup: LevelsSetup, level: LevelId, window: RideWindow
   return ride;
 }
 
+/** True for a ride that reached no end within the guard of the command: the guard's own throw, told by its words. */
+export function reachedNoEnd(ride: Pick<LevelRide, 'thrown'>): boolean {
+  return ride.thrown !== null && ride.thrown.message.includes(NO_END_WORDS);
+}
+
+/**
+ * The rides that are the plan's own sample of the land rules' shares (SAMPLE_FILE, "Sample the regular minutes
+ * of full portrait runs on levels 4, 7 and 10 ... never boss arenas, lesson pauses or minutes without a carrier
+ * scheduled"; the manager's BUILD-41B, 8 (b): the table says which of its rides are that sample). The levels
+ * are read from the plan's words (views.landRuleTargets.review.sampleLevels).
+ * PICK (SAMPLE_FILE, the same sentence: "portrait" names no window): a window taller than wide is a portrait
+ * one, read from the view it rides. To undo: `isPortrait`.
+ */
+export const isPortrait = (window: RideWindow): boolean => window.view.h > window.view.w;
+export function planSampleOf(rides: readonly LevelRide[], windows: readonly RideWindow[]): LevelRide[] {
+  const levels = views.landRuleTargets.review.sampleLevels.levels;
+  const portrait = windows.filter(isPortrait).map((w) => w.name);
+  return rides.filter((r) => portrait.includes(r.window) && levels.includes(parseLevelId(r.level).level));
+}
+
 /** The files and the line of progress of the command. */
 export interface LevelsIo extends Pick<CommandIo, 'read' | 'write'> {
   progress?(done: number, total: number, ride: LevelRide): void;
@@ -496,7 +525,8 @@ export interface LevelsIo extends Pick<CommandIo, 'read' | 'write'> {
 
 /**
  * One cap of a row beside the highest counts the rides saw under it: the gate's reading of M6. `highest` is
- * every body alive (the kit's letter, what the gate reads); `director` is the director's own count.
+ * every body alive (the kit's letter); `laid` is the director's own count, the one judged (the manager's
+ * BUILD-41B, 2 (b); the names are the ones the gate's reader takes, the lead's mail of Dec 4, 2026, 1:32 AM MT).
  */
 export interface CapLine {
   row: CapRowName;
@@ -511,10 +541,10 @@ export interface CapLine {
   ofBoss: number | null;
   parts: number | null;
   /** The director's count, the highest: the bodies of owner `enemies` that are no part. Null as `highest` is. */
-  director: number | null;
+  laid: number | null;
   /** The level the director's highest count was seen on, and its window. */
-  directorLevel: LevelId | null;
-  directorWindow: string | null;
+  laidLevel: LevelId | null;
+  laidWindow: string | null;
 }
 
 /** The six caps beside what the rides saw: each row of the contract, ordinary and event. */
@@ -535,7 +565,7 @@ export function capLines(rides: readonly LevelRide[], data: SimData): CapLine[] 
       out.push({
         row, kind, highest: top ? top.most[kind] : null, cap: caps[kind], level: top?.level ?? null, window: top?.window ?? null,
         ofBoss: top?.beside[kind]?.ofBoss ?? null, parts: top?.beside[kind]?.parts ?? null,
-        director: topDirector ? topDirector.mostDirector[kind] : null, directorLevel: topDirector?.level ?? null, directorWindow: topDirector?.window ?? null,
+        laid: topDirector ? topDirector.mostDirector[kind] : null, laidLevel: topDirector?.level ?? null, laidWindow: topDirector?.window ?? null,
       });
     }
   }
@@ -543,19 +573,14 @@ export function capLines(rides: readonly LevelRide[], data: SimData): CapLine[] 
 }
 
 /**
- * The verdict of one cap's line (the lead's mail of Dec 3, 2026, 8:41 PM MT; kit/07-QUALITY-BAR.md, M6, "the
- * count of enemies alive never passes the cap"): it keeps the kit's letter until the manager's word. Every
- * body alive within the cap holds. Every body alive over the cap while the director's count holds is over by
- * the letter, and the line says by which bodies; the director's count over the cap is a plain fail.
+ * The verdict of one cap's line (the manager's BUILD-41B, 2 (b), in the lead's mail of Dec 4, 2026, 1:12 AM MT:
+ * the table prints both counts and judges the director's; the verdict over by the letter is dropped). The
+ * director's count within the cap holds, over it is a plain fail; every body alive is printed beside it and
+ * judged by no line.
  */
 export function capHolds(c: CapLine): string {
-  if (c.highest === null) return 'not measured';
-  if (c.highest <= c.cap) return 'yes';
-  if (c.director !== null && c.director > c.cap) return 'FAIL';
-  const ofBoss = c.ofBoss ?? 0;
-  const parts = c.parts ?? 0;
-  if (c.highest - ofBoss <= c.cap) return "OVER BY THE LETTER, by a boss's own bodies alone";
-  return `OVER BY THE LETTER, by bodies the director does not count (${ofBoss} of owner boss, ${parts} of the enemies' parts)`;
+  if (c.laid === null) return 'not measured';
+  return c.laid <= c.cap ? 'yes' : 'FAIL';
 }
 
 /** How many of a kind of thing a level has and the ride met. */
@@ -604,8 +629,11 @@ export interface LevelLine {
 export interface LevelsResult {
   text: string;
   rides: LevelRide[];
-  /** The rides that threw. */
+  /** The rides that threw, those that reached no end among them. */
   thrown: number;
+  /** Of them, the rides that reached no end within the guard of the command. */
+  noEnd: number;
+  windows: RideWindow[];
   levels: LevelId[];
   lines: LevelLine[];
   /** The levels every ride of which reached the level's own end. */
@@ -638,7 +666,7 @@ function placeText(t: Thrown): string {
 /** A ride's end in a few words: the route and the wave clock, or the throw. */
 function endCell(ride: LevelRide): string {
   if (ride.end) return `${ride.end.route} at ${clockText(ride.waveS)}`;
-  return `THROWS at ${clockText(ride.waveS)}`;
+  return `${reachedNoEnd(ride) ? NO_END : 'THROWS'} at ${clockText(ride.waveS)}`;
 }
 
 /**
@@ -693,7 +721,7 @@ export function levelLine(level: LevelId, mine: readonly LevelRide[], data: SimD
   const ownEnd = end === OWN_END;
   const error = threw ? `${threw.message} (${placeText(threw)})` : null;
   const whose = threw ? whoseOf(threw.file) : null;
-  const named = ownEnd ? null : lead?.thrown ? `${NOT_BUILT}: ${lead.thrown.message} (${placeText(lead.thrown)}), ${whoseOf(lead.thrown.file)}` : lead?.end ? `another end: ${endCell(lead)}` : 'not ridden';
+  const named = ownEnd ? null : lead?.thrown ? `${reachedNoEnd(lead) ? NO_END : NOT_BUILT}: ${lead.thrown.message} (${placeText(lead.thrown)}), ${whoseOf(lead.thrown.file)}` : lead?.end ? `another end: ${endCell(lead)}` : 'not ridden';
   const others = lead ? mine.slice(1).filter((r) => endCell(r) !== endCell(lead)).map((r) => `${r.window}${mine.some((o) => o !== r && o.window === r.window) ? `, seed ${r.seed}` : ''}: ${endCell(r)}`).join('; ') : '';
   return {
     level, seed: lead?.seed ?? 0, window: lead?.window ?? '', end, ownEnd, named, atS: lead?.waveS ?? 0, ticks: lead?.ticks ?? 0,
@@ -746,6 +774,7 @@ export function printLevels(input: LevelsTableInput): string {
   const lines = levels.map((level) => levelLine(level, ofLevel(level), data));
   const ended = levels.filter((level) => ofLevel(level).length > 0 && ofLevel(level).every((r) => r.end?.route === OWN_END));
   const thrown = rides.filter((r) => r.thrown !== null);
+  const noEnd = thrown.filter(reachedNoEnd);
   const other = rides.filter((r) => r.end !== null && r.end.route !== OWN_END);
   const last = input.seedFrom + input.seeds - 1;
   const first = windows[0];
@@ -753,7 +782,7 @@ export function printLevels(input: LevelsTableInput): string {
   out.push('');
   out.push(`One ride a level, window and seed (${input.seeds === 1 ? `seed ${input.seedFrom}` : `seeds ${input.seedFrom} to ${last}`}), each to its end or to its throw, by ${riderWords(input.rider)}. Data ${data.hash}, build ${input.buildCommit || 'not known'}.${input.rules ? ` ${input.rules}` : ''}`);
   out.push('');
-  out.push(`${ended.length} of ${levels.length} levels reach their own end (${OWN_END}) in every ride; ${levels.length - ended.length} do not. Of ${rides.length} rides, ${rides.length - thrown.length - other.length} reach the level's own end, ${other.length} end another way, ${thrown.length} throw.`);
+  out.push(`${ended.length} of ${levels.length} levels reach their own end (${OWN_END}) in every ride; ${levels.length - ended.length} do not. Of ${rides.length} rides, ${rides.length - thrown.length - other.length} reach the level's own end, ${other.length} end another way, ${thrown.length - noEnd.length} throw${noEnd.length === 0 ? '' : `, ${noEnd.length} reach no end within the guard of the command (${NO_END}: ${noEnd.map((r) => `${r.level} in ${r.window}${input.seeds === 1 ? '' : `, seed ${r.seed}`}`).join('; ')})`}.`);
   out.push('');
   out.push(`The windows are those of ${SHOWCASE_FILE}; each rides the cap row ${input.windowRule ? `of the family the window rule gives it (${input.windowRule.from})` : 'Computer (no window rule was handed in)'}: ${windows.map((w) => `${w.name} ${show(w.view.w)} by ${show(w.view.h)} L, row ${w.capRow}`).join('; ')}.`);
 
@@ -769,7 +798,7 @@ export function printLevels(input: LevelsTableInput): string {
     const all = FIGHT_KINDS.reduce((n, kind) => n + line.fights[kind].of, 0);
     out.push(bar([
       line.level, line.seed,
-      !lead ? 'not ridden' : line.throws > 0 ? `${NOT_BUILT}${lead.thrown ? ` (throws at ${clockText(line.atS)})` : ` (${endCell(lead)} in ${line.window}; another ride throws)`}` : line.ownEnd ? `the level's own: ${endCell(lead)}` : `another end: ${endCell(lead)}`,
+      !lead ? 'not ridden' : lead.thrown && reachedNoEnd(lead) ? `${NO_END} (the wave clock at ${clockText(line.atS)})` : line.throws > 0 ? `${NOT_BUILT}${lead.thrown ? ` (throws at ${clockText(line.atS)})` : ` (${endCell(lead)} in ${line.window}; another ride throws)`}` : line.ownEnd ? `the level's own: ${endCell(lead)}` : `another end: ${endCell(lead)}`,
       line.ticks, `${line.waves.met} of ${line.waves.of}`, line.elites.of === 0 ? NO_ELITE_TIMES : `${line.elites.met} of ${line.elites.of}`,
       metCell(line.fights.giant), metCell(line.fights.boss), metCell(line.fights.lord), `${won} of ${all}`,
       line.throws === 0 ? 0 : `${line.throws} of ${line.rides} rides`,
@@ -802,25 +831,53 @@ export function printLevels(input: LevelsTableInput): string {
     out.push('', `The rides that end another way than the level's own (${other.length}): ${other.map((r) => `${r.level} in ${r.window}${input.seeds === 1 ? '' : `, seed ${r.seed}`}, ${endCell(r)}`).join('; ')}.`);
   }
 
+  // The plan's own sample of the land rules' shares: which of these rides are it.
+  const rules = views.landRuleTargets;
+  const sample = planSampleOf(rides, windows);
+  const portrait = windows.filter(isPortrait).map((w) => w.name);
+  out.push('', "## The plan's own sample of the land rules' shares: which of these rides are it", '');
+  out.push(
+    `The plan samples the shares of its land rules in "${rules.review.sampleLevels.raw}" (${SAMPLE_FILE}, the sentence "Sample the regular minutes of ...", which goes on "never boss arenas, lesson pauses or minutes without a carrier scheduled"). ` +
+    `Of this table's ${rides.length} rides, ${sample.length} are of that sample: the rides of a portrait window (a window taller than wide: ${portrait.length === 0 ? 'none ridden here' : portrait.join(', ')}) on the levels numbered ${rules.review.sampleLevels.levels.join(', ')} of a land. ` +
+    `The rows' shares hold on levels ${rules.levels.from} to ${rules.levels.to} ("${rules.levels.raw}") and are counted there, the lesson's minute apart and judged by no row (the manager's BUILD-41B, 8 (b)). ` +
+    'This table counts no share and its rider steers by none: the share of files that march is read, not steered. ' +
+    "A regular minute is a minute of the wave clock, which holds in a boss's warning and fight, so no minute of it is a boss arena's; the minute the land's rule first acted in (the event `landRuleMet`) is the lesson's and is named apart; the minutes with no carrier scheduled are not read by the riders.",
+    '',
+  );
+  if (sample.length === 0) out.push('No ride of this table is of the sample.');
+  else {
+    const sampleHeads = ['Ride', 'Seed', 'The end', "A full run (the level's own end)", 'Minutes of the wave clock ridden', "The land's rule first acted (the lesson's minute, apart)"];
+    out.push(bar(sampleHeads), bar(sampleHeads.map(() => '---')));
+    for (const r of sample) {
+      const waves = wavesOf(data.level(r.level).lengthS, r.waveS);
+      const m = r.ruleMetS === null ? 0 : Math.floor(r.ruleMetS / S_PER_MIN);
+      out.push(bar([
+        `${r.level} in ${r.window}`, r.seed, endCell(r), r.end?.route === OWN_END ? 'yes' : `NO: ${endCell(r)}`, `${waves.met} of ${waves.of}`,
+        r.ruleMetS === null ? 'never' : `${show(r.ruleMetS)} s, in the minute ${m}:00 to ${m + 1}:00`,
+      ]));
+    }
+  }
+
   // M6: the highest count seen in each window beside its cap.
   out.push('', '## The highest count of enemies alive in each window beside its cap (M6)', '');
-  const capHeads = ['Window', 'Cap row', 'Cap, ordinary', 'Cap, event', 'Most alive in any ride (every body)', 'Of them of owner boss', "The director's count, most in any ride", 'On level, at', 'Most on screen in any ride', 'Rides', 'Beside the caps'];
+  const capHeads = ['Window', 'Cap row', 'Cap, ordinary', 'Cap, event', 'Most alive in any ride (every body)', 'Of them of owner boss', "The director's count, most in any ride", 'On level, at', 'Most on screen in any ride', 'Rides', "The director's count beside the caps"];
   out.push(bar(capHeads), bar(capHeads.map(() => '---')));
   for (const w of windows) {
     const mine = rides.filter((r) => r.window === w.name);
     const top = mine.reduce<LevelRide | null>((a, r) => (a === null || r.mostAlive > a.mostAlive ? r : a), null);
     const cap = data.capRow(w.capRow);
     const most = top?.mostAlive ?? 0;
+    const laid = Math.max(0, ...mine.flatMap((r) => CAP_KINDS.map((kind) => r.mostDirector[kind] ?? 0)));
     out.push(bar([
       w.name, `${w.capRow} (cap_${w.capRow}, cap_event_${w.capRow})`, cap.ordinary, cap.event, most, top ? top.mostAliveBeside.ofBoss : '-',
-      Math.max(0, ...mine.flatMap((r) => CAP_KINDS.map((kind) => r.mostDirector[kind] ?? 0))), top ? `${top.level}, ${clockText(top.mostAliveS)}` : '-',
+      laid, top ? `${top.level}, ${clockText(top.mostAliveS)}` : '-',
       Math.max(0, ...mine.map((r) => r.mostOnScreen)), mine.length,
-      mine.length === 0 ? '-' : most <= cap.ordinary ? 'within the ordinary cap' : most <= cap.event ? 'over the ordinary cap, within the event cap' : 'OVER the event cap',
+      mine.length === 0 ? '-' : laid <= cap.ordinary ? 'within the ordinary cap' : laid <= cap.event ? 'over the ordinary cap, within the event cap' : 'OVER the event cap',
     ]));
   }
   out.push(
     '',
-    "By cap row, each cap beside the two highest counts under it (ordinary: at a step with no body of an event alive; event: at a step with one alive). Every body alive is the kit's letter (kit/07-QUALITY-BAR.md, M6); the director's count is the bodies of owner `enemies` that are no part, the count the director stops its arrivals by. A count of every body over its cap while the director's count holds is printed OVER BY THE LETTER; the director's count over its cap is a FAIL:",
+    "By cap row, each cap beside the two highest counts under it (ordinary: at a step with no body of an event alive; event: at a step with one alive). Every body alive is the kit's letter (kit/07-QUALITY-BAR.md, M6); the director's count is the bodies of owner `enemies` that are no part, the count the director stops its arrivals by. The director's count is the one judged (the manager's BUILD-41B, 2 (b)): within its cap it holds, over it is a FAIL; every body alive is printed beside it and judged by no line:",
     '',
   );
   const lineHeads = ['Cap row', 'Cap', 'Its number', 'Every body alive, highest', 'On level, window', 'Of them of owner boss', "The director's count, highest", 'On level, window', 'Holds'];
@@ -828,7 +885,7 @@ export function printLevels(input: LevelsTableInput): string {
   for (const c of capLines(rides, data)) {
     out.push(bar([
       c.row, c.kind === 'ordinary' ? `cap_${c.row}` : `cap_event_${c.row}`, c.cap, c.highest ?? 'not seen', c.level === null ? '-' : `${c.level}, ${c.window}`,
-      c.ofBoss ?? '-', c.director ?? 'not seen', c.directorLevel === null ? '-' : `${c.directorLevel}, ${c.directorWindow}`, capHolds(c),
+      c.ofBoss ?? '-', c.laid ?? 'not seen', c.laidLevel === null ? '-' : `${c.laidLevel}, ${c.laidWindow}`, capHolds(c),
     ]));
   }
   out.push('', 'A ride that throws counts to its throw: a level that throws before its densest minute has not shown its highest count.');
@@ -866,14 +923,22 @@ export function printLevels(input: LevelsTableInput): string {
  * `cuesRead`, whether a list of the cues was handed to the ride; `cuesNotReached`; `ridesCount`.
  */
 export function levelsRecordOf(result: LevelsResult, facts: { commit: string; tree: string; dataHash: string; table: string | null; srcTree?: string; cuesRead?: boolean }): string {
+  const sample = planSampleOf(result.rides, result.windows);
   const rides = result.rides.map((r) => ({
     level: r.level, window: r.window, capRow: r.capRow, seed: r.seed, end: r.end?.route ?? null, waveS: r.waveS, ticks: r.ticks, steps: r.end?.steps ?? null,
     mostAlive: r.mostAlive, mostAliveS: r.mostAliveS, mostOnScreen: r.mostOnScreen, most: r.most, mostDirector: r.mostDirector, beside: r.beside, mostAliveBeside: r.mostAliveBeside, fights: r.fights, eliteSlots: r.eliteSlots, thrown: r.thrown, cues: r.cues, events: r.events,
+    noEnd: reachedNoEnd(r), ruleMetS: r.ruleMetS, planSample: sample.includes(r),
   }));
+  const review = views.landRuleTargets.review.sampleLevels;
+  const planSample = {
+    from: `${SAMPLE_FILE}: "${review.raw}"`, levels: review.levels, windows: result.windows.filter(isPortrait).map((w) => w.name),
+    rides: sample.map((r) => ({ level: r.level, window: r.window, seed: r.seed, full: r.end?.route === OWN_END, waveS: r.waveS, ruleMetS: r.ruleMetS })),
+  };
   return `${JSON.stringify({
     commit: facts.commit, tree: facts.tree, srcTree: facts.srcTree ?? '', dataHash: facts.dataHash, table: facts.table, pass: result.pass, levels: result.lines, cues: cueSums(result.rides),
     cuesRead: facts.cuesRead ?? result.cuesNotReached !== null, cuesOutside: result.cuesOutside, cuesNotReached: result.cuesNotReached, ridesCount: result.rides.length,
-    caps: result.caps, levelsEnded: result.levelsEnded, thrown: result.thrown, rides,
+    caps: result.caps, levelsEnded: result.levelsEnded, thrown: result.thrown,
+    noEnd: result.rides.filter(reachedNoEnd).map((r) => ({ level: r.level, window: r.window, seed: r.seed })), planSample, rides,
   }, null, 1)}\n`;
 }
 
@@ -1017,7 +1082,7 @@ export function levelsResult(plan: LevelsPlan, rides: LevelRide[], args: LevelsA
   const reach = cueReach(cueSums(rides), options.cues);
   const cuesOutside = reach.outside ?? [];
   return {
-    text, rides, thrown: rides.filter((r) => r.thrown !== null).length, levels, lines: levels.map((level) => levelLine(level, ofLevel(level), data)), levelsEnded,
+    text, rides, thrown: rides.filter((r) => r.thrown !== null).length, noEnd: rides.filter(reachedNoEnd).length, windows: [...windows], levels, lines: levels.map((level) => levelLine(level, ofLevel(level), data)), levelsEnded,
     caps: capLines(rides, data), cuesOutside, cuesNotReached: reach.notReached, pass: levelsEnded === levels.length && cuesOutside.length === 0,
   };
 }

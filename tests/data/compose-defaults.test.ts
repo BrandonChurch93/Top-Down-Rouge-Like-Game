@@ -10,6 +10,10 @@ import manifest from '../../src/data/MANIFEST.json';
 const prov = (viewsProvenance as unknown as { composeDefaults: { file: string; line: number; where: string; sha256: Record<string, string>; keys: Record<string, { file: string; line: number; alsoLine: number; how: string }> } }).composeDefaults;
 const numbersIn = (text: string): number[] => [...text.matchAll(/(?<![\d.])\d+(?:\.\d+)?(?!\.?\d)/g)].map((m) => Number(m[0]));
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the defaults of the keys of a composed element', () => {
   const keys = views.composeDefaults.order;
   it('gives each key the one number of its row of the schema, the same number as the schema\'s other line', () => {
@@ -22,7 +26,7 @@ describe('the defaults of the keys of a composed element', () => {
       expect(d.value, key).toBe(composeDefault(key));
       expect(composeDefault(key), key).toBeGreaterThan(0);
     }
-  });
+  }, READS_MADE_DATA_MS);
   it('names the schema\'s file and the two lines of each key, and the file is a source of the data set', () => {
     const sources = manifest.sources as Record<string, { sha256: string }>;
     expect(Object.keys(prov.keys).sort()).toEqual([...keys].sort());
@@ -37,8 +41,8 @@ describe('the defaults of the keys of a composed element', () => {
     }
     expect(prov.file).toBe(prov.keys[keys[0]!]!.file);
     expect(prov.line).toBe(prov.keys[keys[0]!]!.line);
-  });
+  }, READS_MADE_DATA_MS);
   it('stops by name for a key the schema gives no default for', () => {
     expect(() => composeDefault('of_no_schema' as ComposeDefaultKey)).toThrow(/no default for the key of_no_schema/);
-  });
+  }, READS_MADE_DATA_MS);
 });
