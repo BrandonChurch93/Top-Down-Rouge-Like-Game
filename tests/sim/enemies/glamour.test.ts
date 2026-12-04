@@ -119,6 +119,30 @@ function put(bed: Bed, name: string, row = 0, form: 'regular' | 'elite' = 'regul
   return bed.put(idOf(bed, name), form, { x: rider.x + far, y: rider.y + row * apart });
 }
 
+/**
+ * `ticks` steps of a body that stands where it is: through its arrival grace by a zero speed, and held (a
+ * stun, as the weapons write a Freeze: Enemy.stunUntil) from the first tick after the grace, for `hold` ticks
+ * of the bed or, with none named, for good. A hold inside the grace would keep the grace from ending ("a
+ * tick a body is held inside its arrival grace is no tick of the grace", the manager's BUILD-57, point 10
+ * (c); the enemies' index.ts, `graceOver`), and the rule lays a copy only for a body whose grace is over.
+ */
+function stand(bed: Bed, e: Enemy, ticks: number, hold = Number.MAX_SAFE_INTEGER, each?: () => void): void {
+  for (let i = 0; i < ticks; i++) {
+    brace(bed, e, hold);
+    bed.step(1, each);
+  }
+}
+
+/** Before a tick of a body that stands (`stand`): its zero speed while the coming tick is of its grace, its hold from the first tick after. */
+function brace(bed: Bed, e: Enemy, hold = Number.MAX_SAFE_INTEGER): void {
+  const next = bed.state.clock.tick + 1;
+  if (e.onScreenTick < 0 || next < e.onScreenTick + graceTicks(bed)) e.slowMult = 0;
+  else if (e.slowMult === 0) {
+    e.slowMult = 1;
+    e.stunUntil = hold === Number.MAX_SAFE_INTEGER ? hold : next + hold;
+  }
+}
+
 /** Step until the body's copy stands whole; its hazard. */
 function shown(bed: Bed, e: Enemy): Hazard {
   for (let i = 0; i <= graceTicks(bed) + appearTicks(bed) + 1; i++) {
@@ -379,8 +403,7 @@ describe('Fae Glamour: the copy', () => {
     const bed = bedAt();
     const e = put(bed, HOUND);
     bed.step(1);
-    e.stunUntil = Number.MAX_SAFE_INTEGER;
-    bed.step(graceTicks(bed));
+    stand(bed, e, graceTicks(bed));
     expect(gap(e.pos, e.prev)).toBe(0);
     const c = at(copyOf(bed.state, e)!);
     const k = keysOf(e);
@@ -409,14 +432,16 @@ describe('Fae Glamour: the copy', () => {
     const bed = bedAt();
     const e = put(bed, HOUND);
     bed.step(1);
-    e.stunUntil = Number.MAX_SAFE_INTEGER;
+    // It stands through its grace but for the last tick, and is held from the grace's end.
+    stand(bed, e, graceTicks(bed) - 1);
+    brace(bed, e);
     // Where the copy of a body that stands still would be laid: across its facing, on its side, at the offset.
     const k = keysOf(e);
     const turn = CLOCKWISE * k.side * copyOffset(e);
     const c = { x: e.pos.x - k.fy * turn, y: e.pos.y + k.fx * turn };
     bed.state.rider.pos = { ...c };
     bed.state.rider.prev = { ...c };
-    bed.step(graceTicks(bed));
+    bed.step(1);
     expect(copies(bed, e)).toHaveLength(0);
     away(bed);
     bed.state.field.solids = [{ id: 0, class: 'small', shape: solidCircle((e.pos.x + c.x) / 2, (e.pos.y + c.y) / 2, e.radius / 4) }];
@@ -756,7 +781,7 @@ describe('Fae Glamour: the card\'s attempt', () => {
   function heldAt(name: string, d: (lo: number, hi: number, e: Enemy) => number) {
     const bed = bedAt();
     const e = put(bed, name);
-    e.stunUntil = Number.MAX_SAFE_INTEGER;
+    stand(bed, e, graceTicks(bed) + 1);
     const h = shown(bed, e);
     const rider = bed.state.rider.pos;
     const { lo, hi } = band(bed, e);
@@ -929,9 +954,8 @@ describe('Fae Glamour: the card\'s attempt', () => {
     enemies.remove(bed.state, bed.ctx, probe.id, 'silent');
     const e = bed.put(idOf(bed, HOUND), 'regular', { x: rider.x + (lo + hi) / 2, y: rider.y });
     // Held where it stands through its grace: its card is in range from its feet on its first free tick.
-    e.stunUntil = bed.state.clock.tick + graceTicks(bed) + 1;
     let seen: Hazard | undefined;
-    bed.step(graceTicks(bed) + 1, () => void (seen = seen ?? bed.state.hazards.find((h) => h.own['hand'] === COPY)));
+    stand(bed, e, graceTicks(bed) + 1, 0, () => void (seen = seen ?? bed.state.hazards.find((h) => h.own['hand'] === COPY)));
     // The copy is laid on the grace's first free tick, the body still held; the card asks on the next.
     expect(seen).toBeDefined();
     expect(keysOf(e).st).toBe('move');
@@ -1035,7 +1059,7 @@ describe('Fae Glamour: the card\'s attempt', () => {
     const a = put(bed, HOUND, 1);
     const b = put(bed, HOUND, -1);
     // The first body is held where it stands, so that its copy keeps the one place of this level.
-    a.stunUntil = Number.MAX_SAFE_INTEGER;
+    stand(bed, a, graceTicks(bed) + 1);
     const first = shown(bed, a);
     expect(glamourStage(b)).toBe('none');
     for (let i = 0; i < bed.ctx.data.stepHz * 4 && keysOf(b).st !== 'tell'; i++) bed.step(1);
