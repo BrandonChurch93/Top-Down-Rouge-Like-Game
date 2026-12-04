@@ -135,13 +135,15 @@ export interface DrawItem {
   windY: number;
   windPart: boolean;
   /**
-   * kind hazard, a round mark or a ring whose hazard carries the walls' clip (src/sim/contract/types.ts,
+   * kind hazard, a round mark, a ring or a sector whose hazard carries the walls' clip (src/sim/contract/types.ts,
    * Hazard.clip; the lead's mail of Dec 3, 2026, 5:31 PM MT: "The scene cuts the mark's picture at the same
-   * walls"): what is left of it, as pieces round its middle (wall-clip.ts, CutPiece: each a wedge from the
-   * way `from` to the way `to` that reaches `r` from the item's place). The mark is `x`, `y`, `size` and
-   * `size2` as ever; it is seen only inside the pieces. Undefined: the mark is whole (no key, or no wall
-   * within its reach). The scene's own until the seam has a word for it (no field of src/contracts/world.ts:
-   * a need); a painter that does not read it paints the mark whole, more than hurts and never less.
+   * walls"; a sector by the manager's BUILD-36A, src/sim/contract/clip.ts, clipCentre): what is left of it,
+   * as pieces about its middle (wall-clip.ts, CutPiece: each a wedge from the way `from` to the way `to`
+   * that reaches `r` from the item's place; a sector's lie across its own wedge). The mark is `x`, `y`,
+   * `size`, `size2`, `angle` and `arc` as ever; it is seen only inside its own shape and the pieces.
+   * Undefined: the mark is whole (no key, or no wall cuts it). The scene's own until the seam carries the
+   * field (asked of the contract's builder for src/contracts/world.ts, the lead's YES of Dec 3, 2026, 6:31
+   * PM MT); a painter that does not read it paints the mark whole, more than hurts and never less.
    */
   cut: readonly CutPiece[] | undefined;
 }

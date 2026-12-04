@@ -186,7 +186,7 @@ export class SceneModel {
   private clipWallsNow: readonly Solid[] = [];
   private clipTick = -1;
   private clipSolids: readonly Solid[] | undefined = undefined;
-  private readonly clips = new Map<number, { x: number; y: number; r: number; cut: CutPiece[] | null }>();
+  private readonly clips = new Map<number, { x: number; y: number; r: number; dir: number; half: number; cut: CutPiece[] | null }>();
   /**
    * The weapon's shapes the scene saw (kit/REQUESTS.md R24), by the shape's id: where it lay at the last tick
    * it was in the rules' list, how far it moved in that tick, and the tick it was last in the list.
@@ -1612,7 +1612,11 @@ export class SceneModel {
     } else {
       throw new Error(`The scene has no row for the hazard shape "${(s as { kind: string }).kind}" (hazard ${h.id}, ${h.attack})`);
     }
-    if (!shot && h.clip === 'walls' && (s.kind === 'circle' || s.kind === 'ring')) it.cut = this.clipOf(h, s.x, s.y, it.size);
+    // The walls' clip of a round mark, a ring or a sector (clipOf): what is left of it, where a wall cuts it.
+    if (!shot && h.clip === 'walls') {
+      if (s.kind === 'circle' || s.kind === 'ring') it.cut = this.clipOf(h, s.x, s.y, it.size, 0, Math.PI);
+      else if (s.kind === 'sector') it.cut = this.clipOf(h, s.x, s.y, it.size, s.dir, s.halfAngle);
+    }
     it.form = h.phase;
     if (printed) it.mark = printed.kind;
     // The rules' two ticks of the mark (kit/REQUESTS.md R29): a painter reckons a live mark's age by them.
@@ -1666,20 +1670,21 @@ export class SceneModel {
   }
 
   /**
-   * What the walls leave of a clipped round mark (Hazard.clip, 'walls'; wall-clip.ts): its pieces, or
-   * undefined where it is whole. `x`, `y`, `r`: the printed mark's middle and reach. The cut is seen from
+   * What the walls leave of a clipped round mark, ring or sector (Hazard.clip, 'walls'; wall-clip.ts): its
+   * pieces, or undefined where it is whole. `x`, `y`, `r`: the printed mark's middle (a sector's point) and
+   * reach; `dir`, `half`: a sector's way and half angle (a round mark and a ring: 0 and half a turn). The cut is seen from
    * the middle the rules cut from, the middle of what hurts (src/sim/contract/clip.ts, clipCentre). Where
    * the printed mark's middle is another place (a footprint printed off what hurts) nothing is cut: no
    * wedge of the one middle says the other's ground, and whole is never less than what hurts. A need of the
    * contract where a maker ever prints such a mark with the key.
    */
-  private clipOf(h: Hazard, x: number, y: number, r: number): CutPiece[] | undefined {
+  private clipOf(h: Hazard, x: number, y: number, r: number, dir: number, half: number): CutPiece[] | undefined {
     if (this.clipWallsNow.length === 0) return undefined;
     const centre = clipCentre(h.shape);
     if (centre === null || centre.x !== x || centre.y !== y) return undefined;
     let kept = this.clips.get(h.id);
-    if (!kept || kept.x !== x || kept.y !== y || kept.r !== r) {
-      kept = { x, y, r, cut: wallCut(x, y, r, this.clipWallsNow) };
+    if (!kept || kept.x !== x || kept.y !== y || kept.r !== r || kept.dir !== dir || kept.half !== half) {
+      kept = { x, y, r, dir, half, cut: wallCut(x, y, r, this.clipWallsNow, dir, half) };
       this.clips.set(h.id, kept);
     }
     return kept.cut ?? undefined;

@@ -9,6 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { addHazard, clipCuts, clipStrays, clipWalls, firstHit, solidCapsule, solidCircle, solidGap, ticksOf } from '../../../src/sim/contract/index';
 import type { Hazard, Shape, Solid, SolidClass, SolidShape, State } from '../../../src/sim/contract/index';
+import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { inHazardItem } from '../../../src/scenes/level/in-mark';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -42,7 +43,7 @@ function post(dx: number, dy: number, r: number): Solid {
 /** The scenes: each a name and its solids. */
 const SCENES: { name: string; solids: Solid[] }[] = [
   { name: 'one wall across', solids: [wall(0, 4, 12, 1, 0)] },
-  { name: 'one wall turned', solids: [wall(3, 3, 9, 1, 0.5)] },
+  { name: 'one wall turned', solids: [wall(3, 3, 9, 1, 0 - 0.5)] },
   { name: 'a wall that ends inside the mark', solids: [wall(5, 2, 6, 1, 0)] },
   { name: 'a wall seen end on', solids: [wall(5, 0, 6, 1, 0)] },
   { name: 'a round post', solids: [post(0 - 3, 2, 1.5)] },
@@ -146,7 +147,7 @@ describe('the walls\' clip of a mark\'s picture', () => {
     });
   }
 
-  it('a place is in one piece or none: the pieces go once round and do not lie over each other', () => {
+  it('the pieces go once round, rising, with no gap and none over another', () => {
     for (const scene of SCENES) {
       const cut = wallCut(C.x, C.y, R, scene.solids)!;
       let turn = 0;
@@ -155,10 +156,14 @@ describe('the walls\' clip of a mark\'s picture', () => {
         expect(p.to).toBeGreaterThan(p.from);
         expect(p.r).toBeGreaterThanOrEqual(0);
         expect(p.r).toBeLessThanOrEqual(R);
-        if (i > 0) expect(p.from).toBeGreaterThanOrEqual(cut[i - 1]!.to);
+        // No gap and nothing twice: a piece begins where the one before it ends, the same number.
+        if (i > 0) expect(p.from).toBe(cut[i - 1]!.to);
         turn += p.to - p.from;
       }
-      expect(turn).toBeLessThanOrEqual(2 * Math.PI + HAIR);
+      expect(turn).toBeCloseTo(2 * Math.PI, 9);
+      expect(cut[0]!.from).toBeGreaterThanOrEqual(0);
+      expect(cut[0]!.from).toBeLessThan(2 * Math.PI);
+      expect(cut[cut.length - 1]!.to).toBe(cut[0]!.from + 2 * Math.PI);
     }
   });
 });
@@ -188,19 +193,29 @@ function rowOfHazard(b: Bed, h: Hazard): DrawItem {
   expect(rows.map((it) => it.kind)).toEqual(['hazard']);
   return rows[0]!;
 }
-/** Whether a place lies in the hazard's own shape, a circle or a ring, the walls not asked. */
+/** Whether a place lies in the hazard's own shape, the walls not asked: the rider's own reading of a shape, for a point. */
 function inShape(h: Hazard, x: number, y: number): boolean {
+  const p = { x, y };
+  return shapeTouchesRider(h.shape, p, p, 0);
+}
+/** Whether a place is within a hair of one of a sector's two straight sides, or of its hole's rim. */
+function onSide(h: Hazard, x: number, y: number): boolean {
   const s = h.shape;
-  if (s.kind === 'circle') return Math.hypot(x - s.x, y - s.y) <= s.r;
-  if (s.kind === 'ring') { const d = Math.hypot(x - s.x, y - s.y); return d <= s.rOuter && d >= s.rInner; }
-  throw new Error(`a ${s.kind} was asked`);
+  if (s.kind !== 'sector') return false;
+  const d = Math.hypot(x - s.x, y - s.y);
+  if (Math.abs(d - s.rInner) < HAIR) return true;
+  for (const side of [0 - 1, 1]) {
+    const a = s.dir + side * s.halfAngle;
+    if (Math.abs((x - s.x) * Math.sin(a) - (y - s.y) * Math.cos(a)) < HAIR) return true;
+  }
+  return false;
 }
 
 describe('a hazard with the walls\' clip in the picture', () => {
   const ROOM = SCENES.find((s) => s.name === 'a corner')!.solids;
   const HOLE = R / 2;
 
-  it('a round mark and a ring with the key are read by the scene as the rules read them, place by place', () => {
+  it('a round mark, a ring and a sector with the key are read by the scene as the rules read them, place by place', () => {
     for (const scene of SCENES) {
       const b = bed(scene.solids);
       const walls = clipWalls(b.state);
@@ -209,7 +224,15 @@ describe('a hazard with the walls\' clip in the picture', () => {
         lay(b, { kind: 'circle', x: b.x, y: b.y, r: R }, { clip: 'walls' }),
         lay(b, { kind: 'ring', x: b.x, y: b.y, rInner: HOLE, rOuter: R }, { clip: 'walls' }),
         lay(b, { kind: 'circle', x: b.x, y: b.y, r: R }, { clip: 'walls', phase: 'tell', liveAt: b.state.clock.tick + SPAN, endAt: b.state.clock.tick + SPAN * 2 }),
+        // Sectors from the same point (the manager's BUILD-36A: a sector is cut from its own origin): a
+        // quarter each way round, a narrow one with a hole, a wide one, one whose sides pass a whole turn.
+        ...[0, 1, 2, 3].map((q) => lay(b, { kind: 'sector', x: b.x, y: b.y, dir: q * QUARTER + QUARTER / 3, halfAngle: QUARTER / 2, rInner: 0, rOuter: R }, { clip: 'walls' })),
+        lay(b, { kind: 'sector', x: b.x, y: b.y, dir: QUARTER, halfAngle: QUARTER / 4, rInner: HOLE, rOuter: R }, { clip: 'walls' }),
+        lay(b, { kind: 'sector', x: b.x, y: b.y, dir: 0 - QUARTER * 3, halfAngle: QUARTER * 1.5, rInner: HOLE / 2, rOuter: R }, { clip: 'walls' }),
+        lay(b, { kind: 'sector', x: b.x, y: b.y, dir: QUARTER * 7, halfAngle: QUARTER, rInner: 0, rOuter: R }, { clip: 'walls' }),
+        lay(b, { kind: 'sector', x: b.x, y: b.y, dir: QUARTER, halfAngle: QUARTER * 2, rInner: 0, rOuter: R }, { clip: 'walls' }),
       ];
+      let cutOnes = 0;
       for (const h of laid) {
         expect(clipStrays(h)).toBe(false);
         const row = rowOfHazard(b, h);
@@ -220,7 +243,7 @@ describe('a hazard with the walls\' clip in the picture', () => {
         lattice((lx, ly) => {
           const x = lx - C.x + b.x;
           const y = ly - C.y + b.y;
-          if (onRim(scene.solids, lx, ly) || Math.abs(Math.hypot(lx - C.x, ly - C.y) - HOLE) < HAIR) return;
+          if (onRim(scene.solids, lx, ly) || Math.abs(Math.hypot(lx - C.x, ly - C.y) - HOLE) < HAIR || onSide(h, x, y)) return;
           asked++;
           const hurt = inShape(h, x, y) && !clipCuts(walls, h, x, y);
           const shown = inHazardItem(row, x, y);
@@ -234,10 +257,14 @@ describe('a hazard with the walls\' clip in the picture', () => {
           }
         });
         expect(asked, scene.name).toBeGreaterThan(0);
-        expect(yes, scene.name).toBeGreaterThan(0);
         expect(missed, `${scene.name}, hazard ${h.id}`).toBe(0);
         expect(farthest, `${scene.name}, hazard ${h.id}`).toBeLessThan(U);
+        if (row.cut) cutOnes++;
+        if (h.shape.kind !== 'sector') expect(yes, scene.name).toBeGreaterThan(0);
+        if (process.env['WALL_CLIP_OUT']) console.log(`${scene.name}, ${h.shape.kind} ${h.id}: asked ${asked}, hurt ${yes}, missed ${missed}, farthest from a wall ${(farthest / U).toFixed(3)} U, pieces ${row.cut ? row.cut.length : 'whole'}`);
       }
+      // The round mark, the ring and the tell are cut in every scene; so is one sector at the least.
+      expect(cutOnes, scene.name).toBeGreaterThan(3);
     }
   });
 
@@ -264,9 +291,47 @@ describe('a hazard with the walls\' clip in the picture', () => {
 
   it('the key on a shape with no middle to be seen from cuts nothing, as the rules read it (clipStrays)', () => {
     const b = bed(ROOM);
-    const wedge = lay(b, { kind: 'sector', x: b.x, y: b.y, dir: 0, halfAngle: QUARTER, rInner: 0, rOuter: R }, { clip: 'walls' });
-    expect(clipStrays(wedge)).toBe(true);
-    expect(rowOfHazard(b, wedge).cut).toBeUndefined();
+    const lane = lay(b, { kind: 'capsule', x0: b.x - R, y0: b.y, x1: b.x + R, y1: b.y, r: U }, { clip: 'walls' });
+    expect(clipStrays(lane)).toBe(true);
+    expect(rowOfHazard(b, lane).cut).toBeUndefined();
+  });
+
+  it('a sector\'s pieces lie across its own wedge, from its first side to its second, and a sector no wall stands in is whole', () => {
+    const b = bed(ROOM);
+    // The corner's two walls stand below and to the right (y down): a wedge that looks at the corner is cut.
+    const at = lay(b, { kind: 'sector', x: b.x, y: b.y, dir: QUARTER / 2, halfAngle: QUARTER / 2, rInner: 0, rOuter: R }, { clip: 'walls' });
+    const away = lay(b, { kind: 'sector', x: b.x, y: b.y, dir: QUARTER * 2.5, halfAngle: QUARTER / 4, rInner: 0, rOuter: R }, { clip: 'walls' });
+    expect(clipStrays(at)).toBe(false);
+    const row = rowOfHazard(b, at);
+    const cut = row.cut!;
+    expect(cut.length).toBeGreaterThan(0);
+    expect(cut[0]!.from).toBe(row.angle - row.arc);
+    expect(cut[cut.length - 1]!.to).toBe(row.angle + row.arc);
+    for (let i = 0; i < cut.length; i++) {
+      expect(cut[i]!.to).toBeGreaterThan(cut[i]!.from);
+      expect(cut[i]!.r).toBeLessThanOrEqual(row.size);
+      if (i > 0) expect(cut[i]!.from).toBe(cut[i - 1]!.to);
+    }
+    expect(cut.some((p) => p.r < row.size)).toBe(true);
+    expect(rowOfHazard(b, away).cut).toBeUndefined();
+  });
+
+  it('a wall in the picture is drawn by the stand-in, round or with a spine, as a solid that stands; a gate stops the draw as before', () => {
+    const b = bed([wall(0, 4, 12, 1, 0), post(0 - 3, 2, 1.5)]);
+    b.model.tick(b.state, []);
+    const solids = copy(b.model.list(b.state, 0)).filter((it) => it.kind === 'solid');
+    expect(solids.map((it) => it.look)).toEqual(['wall', 'wall']);
+    for (const it of solids) {
+      const rec = recorder();
+      rowOf(it.kind).parts(it, rec.sink);
+      expect(rec.parts.length).toBeGreaterThan(0);
+      // The same parts as a Long solid (a spine) or a Small one (round) of the same place and size.
+      const like = recorder();
+      rowOf(it.kind).parts({ ...it, look: it.x2 !== 0 || it.y2 !== 0 ? 'long' : 'small' }, like.sink);
+      expect(rec.parts).toEqual(like.parts);
+    }
+    const gate = recorder();
+    expect(() => rowOf('solid').parts({ ...solids[0]!, look: 'gate' }, gate.sink)).toThrow();
   });
 
   it('the cut follows the walls of the tick: a wall that comes into the window cuts the mark from that tick', () => {

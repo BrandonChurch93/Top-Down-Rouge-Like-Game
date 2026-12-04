@@ -5,7 +5,7 @@
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
 import { FLAG, FLASHING, ITEM_KINDS, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
-import type { DamageClass, EnemyForm } from '../../sim/contract/index';
+import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
 import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { lookFor } from '../../world/index';
@@ -559,6 +559,10 @@ function hazard(it: DrawItem, s: PartSink): void {
       if (tell) capsule(s, it.x, it.y, it.x + (it.x2 - it.x) * it.t, it.y + (it.y2 - it.y) * it.t, r, colour, ALPHA.tellGrow);
       break;
     case 'sector': {
+      if (it.cut) {
+        cutMark(it, s, washed, colour, whole, tell);
+        break;
+      }
       const inner = r > 0 ? it.size2 / r : 0;
       lay(s, washed, 'sector', it.x, it.y, r, r, it.angle, colour, whole, it.arc, inner);
       if (tell) {
@@ -586,7 +590,7 @@ function hazard(it: DrawItem, s: PartSink): void {
 }
 
 /**
- * A round mark or a ring cut at the walls (kinds.ts, DrawItem.cut; wall-clip.ts): each piece that is left as
+ * A round mark, a ring or a sector cut at the walls (kinds.ts, DrawItem.cut; wall-clip.ts): each piece that is left as
  * a wedge of the mark, from its hole (a ring's `size2`, else its middle) to the piece's reach, and in the
  * tell the fill that grows inside it. No edge line: the stand-in has no part for an edge in pieces, and a
  * whole one would show the mark behind the wall.
@@ -973,8 +977,21 @@ const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSi
   },
 };
 
+/**
+ * The class of a wall (src/sim/contract/types.ts, SolidClass: "the walled maps add 'wall', 'pillar' and
+ * 'gate'"), which the walls' clip cuts a mark at (Hazard.clip; wall-clip.ts).
+ * PICK (game-plan/GAME-PLAN-systems.md l.437 to l.449 names the walled maps and no picture of a wall; no
+ * rule of today lays a solid of this class, and the list of the classes a painter is asked for, kinds.ts
+ * SOLID_CLASSES, is read by the floors' painter and is not widened here): a wall is drawn by the stand-in
+ * as a Long solid is where it has a spine, as a Small where it is round, so that a picture with a wall in
+ * it is drawn and a mark cut at it is seen beside what cuts it; before this a solid of the class stopped
+ * the draw with an error. It is asked of no painter (casesOf does not list it) and has no stand-in id of
+ * its own. To undo: drop this word and its line in solid(); a gate has no row still and stops the draw.
+ */
+const WALL_SOLID: SolidClass = 'wall';
+
 function solid(it: DrawItem, s: PartSink): void {
-  const row = SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
+  const row = it.look === WALL_SOLID ? (it.x2 !== 0 || it.y2 !== 0 ? SOLID_ROW.long : SOLID_ROW.small) : SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
   if (!row) throw new Error(`The scene has no row for the solid class "${it.look}" (id ${it.id})`);
   const r = it.size;
   if (it.clearedAt !== undefined) {
