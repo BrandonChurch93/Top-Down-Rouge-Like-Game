@@ -3,6 +3,191 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 32 rev 3 (a world that stands is drawn at alpha 1) and rev 2 (the wall from the bounds alone), with the walls' trial proof (written Dec 4, 1:29 AM MT by my clock)
+
+THE ORDERS: the lead's mails of Dec 4: 12:30 AM (rev 1 taken; (e) YES; O918), 12:44 AM (the ruling "A WORLD
+THAT STANDS IS DRAWN AT ALPHA 1"; the manager's BUILD-41A on the walls' depth), 12:57 AM (rev 2 taken in rev
+1's place; sink.now: YES to the pick; the depths: YES to the pick); of Dec 3: 11:30 PM (BUILD-39, points 1
+and 2), 11:34 PM (the rule for sheets). No file outside src/scenes/level/, tests/scenes/level/ and this
+report is touched. src/data/MANIFEST.json is not moved. Every script, table and still named here is under
+out/work/scene/ (git ignores it).
+
+REVS: rev 2 e5d632343360be7080a48057880c5b376aa0ecbb (the wall from the bounds alone); rev 3
+a91f5a3940b8f861ecbabb1eebe535f6ab7662d0 (alpha 1), its parent rev 2.
+
+### Rev 3: a world that stands is drawn at alpha 1
+
+THE FAULT ON MAIN, MEASURED (scratch out/work/scene/stands/zz-stands.test.ts.txt on the app's own loop through
+tests/app/helpers makeCore and core.frame; table ALPHA-main.json; on e5d63234, whose src/app, src/sim and
+src/contracts equal main c4b8418a: `git diff --stat origin/main -- src/app src/sim src/contracts` empty).
+src/app/game.ts l.554 to l.562 hands the scene `alpha = core.frame(frameS)` at every picture, the gate closed
+or open; under a closed gate 0 world ticks run and alpha is the accumulator's carry alone. 12 pictures under
+Pause (the knight's stride 0.0667 L, 7 enemies moving) and 12 under a hand (10 moving), the same in both:
+
+| the display | alpha over 12 pictures | places the knight is drawn at | spread, wide window |
+|---|---|---|---|
+| 60 Hz exact | 0, constant | 1 | 0 px |
+| 59.94 Hz | creeps 0.001 a picture | 12 | 0.06 px in 12 pictures (a slow saw of one stride) |
+| 120 Hz | 0.512 / 0.012 turn about | 2, 0.0333 L apart | 2.67 px |
+| 144 Hz | 12 unlike shares | 12, over 0.0611 L | 4.89 px |
+| 60 Hz with 0.2 ms of jitter | 0.002 to 0.036 | 12, over 0.0023 L | 0.18 px |
+
+Every enemy that moved on the last tick is drawn the same way. So a player on a 120 or 144 Hz display SEES
+the knight and the moving bodies tremble by up to a stride under a hand, a prompt, Pause and after the death.
+
+THE MEND (src/scenes/level/model.ts, `shareOf(state, alpha)` and `STANDS_AT`; view.ts draw()): while the gate
+is closed, read from the state by the contract's own `gateClosed` (src/sim/contract/state.ts: an overlay, a
+pause, a freeze, the phases victory, defeat, ended), the list is made at share 1, every body at its `pos`;
+the cut's cross-fade (cutFade) and the painters' moment (`sink.now` = tick + 1) stand with it. With the gate
+open the share is the loop's, as before. No word from game.ts is needed and no line of the contract.
+`sink.sinceEnd` keeps the loop's own share: the gate's ticks run while the world stands, so the fall still
+moves at every picture (the PICK of rev R79 stands, its comment says why the share there is the frame's).
+The ruling names four states (a hand, the revive prompt, Pause, the death moment); `gateClosed` holds a chest,
+a freeze and a victory as well: the same reading of "while the gate is closed", no PICK of mine.
+How a picture passes into and out of a stand: at the closing the bodies step on from their eased place to
+`pos` (the rest of one stride, forward); at the opening the next tick's `prev` is that `pos`: nothing jumps back.
+
+RED FIRST, MEASURED: tests/scenes/level/stands-at-one.test.ts on rev 2: 2 failed of 2 ("expected [ …(7) ] to
+deeply equal [ …(7) ]" under Pause, "[ …(26) ]" under a hand: two lists at unlike shares were not one). After
+the mend: 2 passed. It holds: a ride of the real rules with the knight ridden to and fro; under Pause (asked
+at 6 steps of the closed gate), under each hand and each revive prompt at the step it opens, and in the death
+moment (6 steps): the gate is closed, the knight and at least one shown enemy moved on the last tick (so the
+proof asks something), the lists at shares 0, 0.25, 0.75, 1 are one list, the knight's and each moving
+enemy's item stands at the rules' `pos`, cutFade is one number; THE CONTROL with the gate open: the knight's
+item lies between `prev` and `pos` by the share and shares 0 and 1 give unlike places. The shares are the
+test's own, no number of the game. tests/scenes/level/since-end.test.ts now asks `now` = tick + STANDS_AT
+after the end and under a hand, and tick + the share while the world runs.
+
+EVERY READER OF sink.now WHOSE VALUE MOVES BY IT (the lead's order of 12:57 AM), STATED from
+`rg "\.now\b" src/world` (dev pages left out): under a closed gate each now reads tick + 1 at every picture
+where it read tick + the loop's share (and tick + 0 in a still, which the page draws at alpha 0):
+ - src/world/rider/index.ts l.457 to l.461 (the pose; the fall reads sinceEnd, which did not move)
+ - src/world/bodies/regular.ts l.192 (the pose) and l.261 (the flash's age)
+ - src/world/bodies/big/painter.ts l.35 and big/elite.ts l.240 (the moment)
+ - src/world/bodies/ice.ts l.106 to l.134 (its one-instant memory: equal at every share now)
+ - src/world/effects/status.ts l.86 (the beat), open.ts l.275 (the turn), weapons.ts l.76, l.145, l.178,
+   l.197 (ages), mutations.ts l.82, l.399 (ages)
+ - src/world/marks/paint.ts l.431 (a live mark's age)
+ - src/world/floors/things.ts l.101 (the hover), src/world/sheets/pack.ts l.131 (a prop's frame)
+NO TEST OF ANOTHER PART READS THE VIEW'S sink.now, STATED: `rg -l LevelView tests` outside tests/scenes/level
+names tests/world/floors/dev/courtyard.ts alone (a dev helper); the painters' tests make their own sink. So no
+line went to the effects' and the marks' painter. The whole run below is the measure of it.
+WHAT MOVES IN A STILL: a still of a closed gate (the page draws it at alpha 0) now shows every moving body a
+stride on (at `pos`, not `prev`) and every painter one tick on. Whether a stored picture of the tree is
+compared pixel for pixel with such a still I did not read: the whole run below is the measure (0 failed).
+NOT MEASURED: the play proof and the stored films, which are made outside npm test.
+
+MEASURED on rev 3: `npx tsc --noEmit -p .` exit 0. THE WHOLE RUN IN THE WAIT, on a scratch union that is
+never pushed: b720633068d6a48e389593cc9b17a135b7464ce7 = the union of rev 2's run (24e60338) + RIDER 18's report tip 5ad62eb0 + rev 3
+a91f5a39. `nice -n 15 npm test`: begun 12:59 AM, ended 1:22 AM MT: plan-values ok, tsc exit 0,
+vitest 821 files, 821 passed; 12,169 passed, 0 failed, 52 skipped, 1 expected fail, 10 todo; 1,341 s; exit 0.
+ALONE: nothing ran beside it on my machine but the reading of its log, the writing of this text and git. `nice -n 15 npm run build`: exit 0 (paths not relative 0,
+outside addresses 0); one tsc of mine ran beside the build.
+
+### Rev 2: the wall is drawn from the bounds alone
+
+WHAT IT HOLDS: model.ts list() lays the four walls of `state.field.bounds` first, wherever the state holds the
+legal ground, and skips a solid of the class `wall` there (the field's own wall, as deep as the rules' pick:
+BUILD-39 point 1, "The solid's depth is camera_wall_overscan_L; the drawing is another matter"); a gate of the
+field's is drawn, over the wall, by the wall's row, and is registered a stand-in (standins.ts, STAND-INS.md).
+With no legal ground in the state a wall among the solids is drawn as it lies. Red first:
+tests/scenes/level/map-walls.test.ts ("expected [-1,-2,-3,-4] to include 4"), two tests in the place of
+"stands down". The walls are now listed before the solids (they were after): MEASURED
+out/work/scene/walls2/ORDER.json: on LA1.3, 1.6, 1.9, 4.3 the least gap of any solid to a wall is 4.95 L, on
+LA1.5, 1.8, 7.5 it is 3.5 L at tick 600, so no solid of today lies on a wall's drawing.
+
+MEASURED on rev 2: the scene's folder 56 files, 371 passed; tsc exit 0. THE WHOLE RUN on the scratch union
+24e60338fca8d22a4858a161cda4d0e2d9198b24 (trial/t37 8bfbdb14 + a8312ce7 + 431b041f + e5d63234 + RIDER 18 as it
+stood on agent/world-rider-17 31f26077; never pushed), `nice -n 15 npm test`, begun 12:30 AM, ended 12:54 AM:
+820 files, 820 passed; 12,167 passed, 0 failed, 52 skipped, 1 expected fail, 10 todo; 1,414 s; exit 0. My
+stills and builds ran beside it at nice 19. `nice -n 15 npm run build` there: exit 0 (paths not relative 0,
+outside addresses 0). Rev 1's five reds (tests/world/rider) are gone with RIDER 18 in.
+
+THE DEPTH OF THE TOP WALL (the manager's BUILD-41A, 12:42 AM; kinds.ts mapWallDepths), wide / ipad / upright
+/ sideways, the strip 2.594 / 3.207 / 5.957 / 2.940 L (State.view.base.hudTop at zoom 1, read from the stills'
+states): DRAWN: the strip + 3.0 L = 5.594 / 6.207 / 8.957 / 5.940 L. SHOWN at the hold of the walls' trial:
+the strip + the overscan = 4.094 / 4.707 / 7.457 / 4.440 L (MEASURED on the stills, below), which is rule 6's
+depth. The manager's bands in clear view, 2.381 / 2.657 / 3.538 / 2.573 L, lie inside what is shown. The
+1.5 L more than rule 6 is the spare for a shake (PICK, kinds.ts mapWallDepthL; the lead's YES of 12:57 AM):
+no still shows it.
+
+### The walls' trial proof (BUILD-39 point 2): the top wall at the hold, per window, LA1.6 and LA1.5
+
+TWO SCRATCH UNIONS, never pushed: AFTER 2f8bfc56ea93fe8e02235092d2cbae7914623a2f = rev 2 e5d63234 + the
+field's walls and hold d9dfc3c51dc67f41654d10fe2937731b1d0cb19d (tsc 0, build exit 0); BEFORE
+e2ffed591e07c35ae0a5cbec259a14c6cd8996a1 = rev 1's tip 3615c576 + d9dfc3c5 (build exit 0). Under
+out/work/scene/hold/: hold.mjs (the built page, `?mode=probe&scene=game&window=NAME`, the judged start of the
+window, the level set, the knight ridden up until the view and he stand 90 steps; the picture with the
+interface off and on; HOLD.json), measure.py (before, after, sheets; sheets/MEASURE.json), zz-shake.test.ts.txt
+(the scene's shake at each still's tick on the same ride, proved the same by equal view and rider; SHAKE.json).
+THE SHEETS (each made by measure.py, which proves each pair before it lays it; 2,984,994 B and 2,964,012 B,
+not committed): "Dusk Knight - Top wall at the hold, before and after the wall drawn from the bounds, four
+windows, LA1.6 - 2095x1234.png" and the same for LA1.5.
+
+MEASURED, 8 pairs (wide, ipad, phoneUpright, phoneSideways on LA1.6 at tick 357 or 358 and on LA1.5 at tick
+252): each pair stands on one state (view, rider, bounds, tick equal) and is not equal pixel for pixel;
+the wall's face by the state stands 1.5 L under the strip's lower side in all 8; the face found on the picture
+(the first row of the wall's four colours #2e2a22 #857e6d #8c8474 #b3ab95 read upward from the floor) is within
+0.4 px of the state's face moved by the scene's shake in all 8.
+
+| window, level | pixels that differ | shown past the face, L | not the wall's colours in the strip's depth, BEFORE | AFTER |
+|---|---|---|---|---|
+| wide LA1.6 | 652,743 | 4.094 | 396,054 | 0 |
+| wide LA1.5 | 658,887 | 4.094 | 399,360 | 0 |
+| ipad LA1.6 | 995,945 | 4.707 | 639,292 | 0 |
+| ipad LA1.5 | 1,008,072 | 4.707 | 647,168 | 0 |
+| phoneUpright LA1.6 | 901,613 | 7.457 | 668,055 | 0 |
+| phoneUpright LA1.5 | 915,537 | 7.457 | 677,925 | 0 |
+| phoneSideways LA1.6 | 1,147,485 | 4.440 | 720,202 | 0 |
+| phoneSideways LA1.5 | 1,157,005 | 4.440 | 725,904 | 0 |
+
+BEFORE, 99 to 100 % of the strip's depth is no wall (2.575 to 5.973 L of floor behind the interface, past the
+wall's thin band). AFTER, nothing in the strip's depth is anything but the wall. Above the face, the pixels
+that are not the wall's (about 1 %) stand within about 1 L of the face: the knight, enemies, the rolled edge.
+
+WHAT I SEE in the two sheets: before, grass behind the interface above a thin grey band of wall; after, the
+grey stand-in wall from its face to the window's top in all four windows, on both levels. FAULTS: the
+stand-in's dark rim at the face grows with the wall's depth (about 0.33 L on the wide window, a thin line
+before); the pale top and the dark middle line are flat stand-in paint, no stone; on LA1.6 the face is
+slightly slanted and off its place at the stills' tick, which is the scene's shake (a roll up to 0.0041 rad,
+a move up to 0.08 L; SHAKE.json); enemies stand at the face partly over the rim; the knight's head and lance
+lie over the wall. A first measure with a palette of one colour was wrong and is not used.
+
+### The merges with the landed main 43ae4af6 (t37 landed as it stood; the lead's mail of 1:22 AM MT)
+
+Three merge commits, each ending with the trailer, each the next one's parent, none rebased:
+ - THE TURN REV: f4ebc8abcd201c27c723d725fc936bcdfececaf5 = scene-flip 95c055dd + main 43ae4af6.
+ - SCENE 32 REV 2: 19a79cb7372f0cf027efc13c29e5a499d605df6e = e5d63234 + f4ebc8ab.
+ - SCENE 32 REV 3: 44fba762694fc3c6b6fddedccea49b17cbe6e9c2 = a91f5a39 + fd23714e (the time limits, below) + 19a79cb7.
+THE QUICK LIST ON EACH MERGE, MEASURED (`npx vitest run tests/scenes/level`): f4ebc8ab 51 files, 343 passed, 0
+failed; 19a79cb7 56 files, 371 passed, 0 failed; 44fba762 57 files, 373 passed, 0 failed. The last two ran
+beside each other.
+TSC ON EACH MERGE, MEASURED (`npx tsc --noEmit -p .`): EXIT 1 on all three, the same 2 errors, both in the
+bodies' file: src/world/bodies/plan.ts(35,40) and (41,75), TS2339 "Property 'value' does not exist on type
+'never'". They come with the data's DV32 952e02c6, which each of the three holds, and are mended by the
+bodies' a8312ce7, the first of t38's head. With a8312ce7 and 431b041f merged on a scratch (never pushed):
+tsc EXIT 0 on all three (f0d89318 over f4ebc8ab, bace3fe5 over 19a79cb7, 5ddd5324 over 44fba762). No error is
+in a file of the scene's.
+THE TIME LIMITS (the lead's rule 1 of 1:22 AM MT), fd23714e4f092dfaeac2ddfca0079e905601cc11: the named limit
+of the tests that ride the real rules is 240,000 ms in going, coming, since-end, rider-rise-fall,
+stands-at-one and sim (sim.test.ts stood on vitest's own 5,000). It is in rev 3's merge and not in the whole
+run of rev 3 (which ran a91f5a39): the quick list on 44fba762 is its measure. NOT DONE: the same read of
+every other test file of the scene's for a limit of its own (a later rev).
+NONE OF MY REVS touches a file the landing made anew by a line of mine; src/data/ is moved in them by the
+data's DV31 and DV32 alone, which are in t38's head by their own shas.
+
+### PICKS, OWED, NOT DONE
+
+PICKS: 101 in src/scenes/level and tests/scenes/level (tools/picks.mjs, read and put back). New in rev 2:
+kinds.ts MAP_WALL (the bounds' drawing alone; to undo: list the field's wall as well). New in rev 3: view.ts
+draw() (`now` stands with the bodies under a closed gate; the lead's YES of 12:57 AM; to undo: `alpha`).
+OWED: O918, the typed hold at src/scenes/level/bodies.ts l.109 (ENEMY_TURN_HOLD_S), for t39 with the data's
+pickNumber('enemy_turn_hold_s').
+NOT DONE: the going's rule mirrored (question (e), YES of 12:30 AM; red first, a later rev); the gate's own
+stand-in drawing (the gate's rev); O722's `stronger` (waits for the contract's word on main); the elite's bar
+over a standing head (logged, no work now); main 8d0a4a31 not merged (the lead's word: at the landing mail).
+UNKNOWN: how the trembling looks on a real 120 Hz display (measured on the loop's numbers, not seen).
+
 ## SCENE 32 rev 1 (with SCENE FLIP rev 2): the walls from the bounds and as deep as a window shows, the turn's rev, cuedBodies, Guide arrows, the bar (rule and lift), the Censer, O773, O722 (written Dec 4, 12:25 AM MT by my clock)
 
 THE ORDERS: the lead's mails of Dec 3: 8:33 PM (O722), 10:42 PM and 10:51 PM (the walls), 10:48 PM (BUILD-37,
