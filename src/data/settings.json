@@ -1559,6 +1559,13 @@
     "raw": "#E7E6E1",
     "value": "#E7E6E1"
   },
+  "edge_ivory_strength": {
+    "kind": "number",
+    "overridden": true,
+    "parsed": true,
+    "raw": "0",
+    "value": 0
+  },
   "effect_in_mark_alpha": {
     "kind": "number",
     "parsed": true,
