@@ -4,7 +4,8 @@
 // same pictures.
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { FLAG } from '../../index';
-import { edgeAndShadow } from '../plan';
+import { noteBody } from '../ice';
+import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
 import type { FrameBook } from '../regular';
 import { SHADOW_FRAME } from '../regular';
 import type { BigClips, BigMoment } from './big';
@@ -29,9 +30,10 @@ const WHITE = 0xffffff;
  * says the body's moment in place of the item's own words (a dev page that reads the rules' state; a test).
  */
 export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: WorldItem) => BigMoment = (item) => bigMomentOf(item, FLAG.open)): WorldPainter {
-  const look = edgeAndShadow();
+  const look = edgeAndShadow(), tint = reducedHitTint();
   return (item: WorldItem, sink: WorldSink): void => {
-    const pose = bigPoseAt(body.clips, moment(item), sink.now ?? 0);
+    const at = moment(item), now = sink.now ?? 0;
+    const pose = bigPoseAt(body.clips, at, now);
     if (pose.alpha <= 0) return;
     const f = frames(`${body.part}/${pose.frame}`);
     if (!f) return;
@@ -47,9 +49,33 @@ export function bigPainter(body: BigBody, frames: FrameBook, moment: (item: Worl
     sink.picture(`${body.part}/${pose.frame}`, item.x, item.y, f.wL * scale * item.facing, f.hL * scale * tall, rot, WHITE, alpha, f.ax, f.ay);
     const edge = frames(`${body.part}/edge-${pose.frame}`);
     if (edge) sink.picture(`${body.part}/edge-${pose.frame}`, item.x, item.y, edge.wL * scale * item.facing, edge.hL * scale * tall, rot, WHITE, alpha, edge.ax, edge.ay);
+    // The hit, as the bodies' painter lays it (src/world/bodies/plan.ts, hitLookOf, reducedHitTint): the white
+    // shape; under the player's `flashing` (sink.flashing) `reduced` the gentle dark tint in its place, for the
+    // tint's own time from the hit where the moment gives the hit's tick, else for the flag's length; under
+    // `off` nothing, whatever the flag says.
     if ((item.flags & FLAG.flash) !== 0) {
-      const flash = frames(`${body.part}/flash-${pose.frame}`);
-      if (flash) sink.picture(`${body.part}/flash-${pose.frame}`, item.x, item.y, flash.wL * scale * item.facing, flash.hL * scale * tall, rot, WHITE, alpha, flash.ax, flash.ay);
+      const hit = hitLookOf(sink.flashing);
+      const flash = hit === 'none' ? undefined : frames(`${body.part}/flash-${pose.frame}`);
+      const shown = hit === 'white' || at.hitAt === undefined || now - at.hitAt < tint.ticks;
+      if (flash && shown) sink.picture(`${body.part}/flash-${pose.frame}`, item.x, item.y, flash.wL * scale * item.facing, flash.hL * scale * tall, rot, hit === 'tint' ? tint.rgb : WHITE, hit === 'tint' ? alpha * tint.alpha : alpha, flash.ax, flash.ay);
+    }
+    // A stunned body tells the box of the key it stands in (src/world/bodies/ice.ts, noteBody), so that the
+    // scene's `frozen` item right after it lays the ice block round the body as drawn, not round its disc. No
+    // ice is laid here: a stunned boss or elite is not always frozen (the Wall Stun), and the scene knows.
+    if ((item.flags & FLAG.stunned) !== 0) {
+      const [cx, cy, w, h] = boxOf(f, item, scale, tall);
+      noteBody(sink, item.id, cx, cy, w, h, alpha);
     }
   };
 }
+
+/**
+ * The box a key covers on the ground as it is drawn: its middle and its sides in L. The key hangs on its anchor
+ * (the feet) at the item's place, mirrored by the facing; the height alone takes the squash. The lean is left
+ * out: the box of an upright key.
+ */
+export function boxOf(f: { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }, item: WorldItem, scale: number, tall: number): readonly [number, number, number, number] {
+  const w = f.wL * scale, h = f.hL * scale * tall;
+  return [item.x + (HALF - f.ax) * w * item.facing, item.y + (HALF - f.ay) * h, w, h];
+}
+const HALF = 1 / 2;

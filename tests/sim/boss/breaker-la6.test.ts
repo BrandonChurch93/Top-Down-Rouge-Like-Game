@@ -9,7 +9,7 @@ import { boss } from '../../../src/sim/boss/index';
 import { CRACKED_STEP_PLATES_KEY, crackedStepPlates, platesOwn } from '../../../src/sim/boss/breaker-la6';
 import type { Crack } from '../../../src/sim/boss/breaker-la6';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { bossBody, bossFixture, enter, hazard, hit, inside, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
+import { bossBody, bossFixture, enter, hazard, hit, inside, momentOf, moments, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = crackedStepPlates();
@@ -294,6 +294,53 @@ describe('Cracked Step Plates: the shatter (l.29)', () => {
     runCharge(f);
     const third = cracks(f)[cracks(f).length - 1]!;
     expect(hazardOf(f, third)!.phase).toBe('live');
+  });
+});
+
+describe('Cracked Step Plates: what it says (beats.ts, sayMoment; the cues by the plan\'s own names)', () => {
+  const HISS = /hissing magma crack/;
+  const BREAK = /loud stone armour crack/;
+
+  it('the hiss on the tick a Charge leaves its crack, once a crack, and none for the Smash or the Quake Stomp', () => {
+    const f = behemoth();
+    const hiss = momentOf(f, HISS);
+    runCharge(f);
+    const first = f.state.clock.tick;
+    expect(cracks(f)).toHaveLength(1);
+    expect(moments(f, hiss)).toEqual([{ moment: hiss, tick: first }]);
+    until(f, () => own(f).loop === 1, 'the second loop');
+    expect(moments(f, hiss)).toEqual([{ moment: hiss, tick: first }]);
+    expect(moments(f, momentOf(f, BREAK))).toEqual([]);
+  });
+
+  it('the armour\'s crack on the tick the plate shatters, once; a Smash over no plate says none', () => {
+    const f = behemoth();
+    const crack = momentOf(f, BREAK);
+    secondSmash(f, (c) => middle(c));
+    untilPhase(f, 'strike', 'smash');
+    expect(moments(f, crack)).toEqual([]);
+    untilPhase(f, 'recovery', 'smash');
+    const at = f.state.clock.tick;
+    expect(platesOwn(f.state.boss!).broke).toBe(true);
+    expect(moments(f, crack)).toEqual([{ moment: crack, tick: at }]);
+    until(f, () => own(f).loop === 2, 'the third loop');
+    expect(moments(f, crack)).toEqual([{ moment: crack, tick: at }]);
+    const g = behemoth();
+    lockSmash(g, clearOfAll(g));
+    until(g, () => own(g).loop === 1, 'the second loop');
+    expect(moments(g, momentOf(g, BREAK))).toEqual([]);
+  });
+
+  it('a crack laid cooling, in the loop of a shatter, hisses nothing (the PICK of breaker-la6.ts)', () => {
+    const f = behemoth();
+    const hiss = momentOf(f, HISS);
+    // The kit's loop runs its Charge before its Smash: no Charge follows a shatter in its own loop. The test
+    // lays the loop's calm itself, as a shatter leaves it.
+    platesOwn(f.state.boss!).calm = true;
+    runCharge(f);
+    expect(cracks(f)).toHaveLength(1);
+    expect(cracks(f)[0]!.hazard).toBe(-1);
+    expect(moments(f, hiss)).toEqual([]);
   });
 });
 
