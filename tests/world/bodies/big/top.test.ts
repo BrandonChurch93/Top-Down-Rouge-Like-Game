@@ -2,12 +2,12 @@
 // a body for the scene to lift a health bar above. It holds every frame of the body's sheet and every pose of
 // its painter, and the kept file stands on the part as it is now. Every check has a red control beside it.
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART, OGRE_PART, TOPS, bigPainter, bigTopL, captainBody, chargerGiantBody, drawnTopL, elitePainter, flankerGiantBody, giantBody, ogreBody, partReach, partTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_WOLF_PART, OGRE_PART, TOPS, bigPainter, bigTopL, captainBody, chargerGiantBody, drawnTopL, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, ogreBody, partReach, partTopL } from '../../../../src/world/bodies/big/index';
 import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
 import { mark, markOf, reach, reachOfFile } from '../../../../src/world/bodies/big/tops.mjs';
@@ -27,12 +27,15 @@ const itemOf = (look: string, form: string, over: Record<string, unknown> = {}):
 
 /** Each body: its part, its painter over a book of frames, its radius, and the moments that show its every key. */
 const giant = giantBody(), ogre = ogreBody(), captain = captainBody(), hound = flankerGiantBody(), rammer = chargerGiantBody();
+const thrall = giantBody(GIANT_THRALL_PART), wolf = flankerGiantBody(GIANT_WOLF_PART), treant = heavyGiantBody(GIANT_TREANT_PART);
 const fight = (body: typeof giant): Record<string, unknown>[] => {
   const out: Record<string, unknown>[] = [{ deadAt: 0 }];
   for (const state of ['entry', 'approach', 'rest', 'opening', 'wallStun', 'wrongFoot', 'crouch', 'slam']) out.push({ state, until: 130 });
   // a body with a walk and a faster gait of its own: both, by the speed the item says
   if (body.clips.pace) out.push({ state: 'approach', until: 130, speed: body.clips.pace.maxLs }, { state: 'approach', until: 130, speed: 2 * body.clips.pace.maxLs });
   for (const a of body.clips.attacks) for (const state of ['tell', 'strike', 'recovery']) out.push({ state, until: 130, card: a.names[0] });
+  // an attack whose runs are painted apart (a Pounce Chain's lanes): every run's strike
+  for (const a of body.clips.attacks) (a.strikeFrames ?? []).forEach((_, run) => out.push({ state: 'strike', until: 130, card: a.names[0], run }));
   return out.flatMap((m) => [m, { ...m, hitAt: 0 }]);
 };
 const duel = (): Record<string, unknown>[] => {
@@ -47,12 +50,16 @@ const BIG: readonly { name: string; part: PartName; radiusL: number; painter: (b
   { name: 'Ironclad Captain', part: CAPTAIN_PART, radiusL: captain.radiusL, painter: (book) => elitePainter(captain, book), moments: duel() },
   { name: 'Giant Gargoyle Hound', part: GIANT_HOUND_PART, radiusL: hound.radiusL, painter: (book) => bigPainter(hound, book), moments: fight(hound), lying: true },
   { name: 'Giant Battering Rammer', part: GIANT_RAMMER_PART, radiusL: rammer.radiusL, painter: (book) => bigPainter(rammer, book), moments: fight(rammer) },
+  { name: 'Giant Briar Thrall', part: GIANT_THRALL_PART, radiusL: thrall.radiusL, painter: (book) => bigPainter(thrall, book), moments: fight(thrall) },
+  { name: 'Giant Dire Wolf', part: GIANT_WOLF_PART, radiusL: wolf.radiusL, painter: (book) => bigPainter(wolf, book), moments: fight(wolf), lying: true },
+  { name: 'Giant Barkskin Treant', part: GIANT_TREANT_PART, radiusL: treant.radiusL, painter: (book) => bigPainter(treant, book), moments: fight(treant) },
 ];
 
 const packs = new Map<string, Pack>();
 function packOf(name: string): Pack {
   let pack = packs.get(name);
-  if (!pack) { pack = JSON.parse(readFileSync(`public/assets/${name}/pack.json`, 'utf8')) as Pack; packs.set(name, pack); }
+  // a land whose pack /root/sheets_builder has not committed yet holds no frame: its bodies' checks of the sheet wait for it
+  if (!pack) { const file = `public/assets/${name}/pack.json`; pack = existsSync(file) ? (JSON.parse(readFileSync(file, 'utf8')) as Pack) : { pxPerL: Number.NaN, frames: {} }; packs.set(name, pack); }
   return pack;
 }
 /** The frames of a part in its committed pack, by the frame's own name. */

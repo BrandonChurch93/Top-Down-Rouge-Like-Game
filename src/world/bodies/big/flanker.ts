@@ -1,10 +1,11 @@
 // A giant of the Pack Flanker (game-plan/ENEMIES-bosses.md, the giants' table and card G2): the Giant Gargoyle
 // Hound of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.198 to l.209; the approved picture is EN3's
-// hound, bottom left). Its clips, timed by the rules' own kit of a giant's fight.
+// hound, bottom left) and the Giant Dire Wolf of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.194 to
+// l.201). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
-import type { BigClips, BigPace } from './big';
+import type { BigAttack, BigClips, BigOwnClip, BigPace } from './big';
 import { even } from './big';
 import { cardAttack, need } from './cards';
 import type { BigBody } from './painter';
@@ -13,6 +14,7 @@ import { bigTimes, codeMotionOfBig, gaitLs, giantGait, giantMovePoseRate, giantS
 
 /** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
 export const GIANT_HOUND_PART: PartName = 'body-la1-giant-gargoyle-hound';
+export const GIANT_WOLF_PART: PartName = 'body-la2-giant-dire-wolf';
 
 /** The names the boss module gives a giant Pack Flanker's two attacks and the state between two lunges (src/sim/boss/index.ts). */
 const CUT_IN = 'cutin';
@@ -39,6 +41,38 @@ function paceOf(keys: number, walkLs: number, gaitSpeedLs: number): BigPace {
   return { prefix: 'pace', clip: even(shown.length, (shown.length * stepHz()) / walkPoseRate(), true), keys: shown, maxLs: (walkLs + Math.max(walkLs, gaitSpeedLs)) / 2 };
 }
 
+/** The clips a part may hold for the travel of a lunge of its Pounce Chain and for the crouch between two. */
+const POUNCE_TRAVEL = 'pounce-travel';
+const POUNCE_CROUCH = 'pounce-crouch';
+
+/**
+ * The Pounce Chain's strike. The rules play it once a lane (card G2).
+ * A part without a travel key of its own (the Giant Gargoyle Hound; its card, LA1-borderland-keep.md l.208:
+ * "Strike 2 per lunge: travel; impact") shows its strike's keys in order in every lunge.
+ * A part with one (the Giant Dire Wolf; its card, LA2-blackwood-weald.md l.200: "Three impacts: first jaw shoots
+ * under the ruff, second jaw flares with shoulders canted, third teeth close under low forehead. One travel key
+ * each: legs stretch, muzzle fixed") paints an impact a lane: a lunge shows its lane's impact as it leaves the
+ * ground, then the travel key or keys, each for the same share of the lunge.
+ */
+function pounceOf(base: BigAttack, impacts: number, travel: number, strikeTicks: number): BigAttack {
+  if (travel < 1) return base;
+  const after = Array.from({ length: travel }, (_, k) => `${POUNCE_TRAVEL}-${k + 1}`);
+  return {
+    ...base,
+    strike: even(1 + travel, strikeTicks),
+    strikeFrames: Array.from({ length: impacts }, (_, lane) => [`${base.prefix}-strike-${lane + 1}`, ...after]),
+  };
+}
+
+/**
+ * The crouch between two lunges. The Hound's card, l.208: "Between lunges, the 0.15 s land crouch is the third
+ * pose of each Cut-in strike, held." The Wolf's card, l.200: "on each landing it plants one paw, compresses and
+ * sets muzzle along next already locked lane", a key of its own (`pounce-crouch-1`).
+ */
+function crouchOf(clips: Readonly<Record<string, number>>, cutinStrike: number, ticks: number): BigOwnClip {
+  return clips[POUNCE_CROUCH] !== undefined ? { prefix: POUNCE_CROUCH, clip: held(ticks), keys: [0] } : { prefix: 'cutin-strike', clip: held(ticks), keys: [cutinStrike - 1] };
+}
+
 /** A giant Pack Flanker's body of a part: the clips of its keys on the times of the kit of its land. */
 export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
   const keys = partKeys(part), id = keys.look;
@@ -51,17 +85,15 @@ export function flankerGiantBody(part: PartName = GIANT_HOUND_PART): BigBody {
     pace: keys.clips['pace'] !== undefined ? paceOf(n('pace'), kit.walkLs, gaitLs(giantGait(id))) : undefined,
     rest: even(n('rest'), times.rest),
     flinch: even(n('flinch'), times.flinch),
+    openKeys: n('open'),
     deathKeys: n('death'),
-    // The Pounce Chain's strike is one lunge: the rules play it once a lane (card G2; the card of the body, l.208:
-    // \"Strike 2 per lunge: travel; impact\").
-    attacks: [cardAttack(CUT_IN, 'cutin', g.cutin, n, times), cardAttack(POUNCE, 'pounce', g.pounce, n, times)],
-    own: {
-      // The card, l.208: \"Between lunges, the 0.15 s land crouch is the third pose of each Cut-in strike, held.\"
-      [CROUCH]: { prefix: 'cutin-strike', clip: held(ticksOf(g.pounce.crouchS)), keys: [n('cutin-strike') - 1] },
-    },
+    attacks: [
+      cardAttack(CUT_IN, 'cutin', g.cutin, n, times),
+      pounceOf(cardAttack(POUNCE, 'pounce', g.pounce, n, times), n('pounce-strike'), keys.clips[POUNCE_TRAVEL] ?? 0, Math.max(1, ticksOf(g.pounce.strikeS ?? 0))),
+    ],
+    own: { [CROUCH]: crouchOf(keys.clips, n('cutin-strike'), ticksOf(g.pounce.crouchS)) },
     times,
     motion: codeMotionOfBig(),
   };
-  n('open');
   return { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id) };
 }
