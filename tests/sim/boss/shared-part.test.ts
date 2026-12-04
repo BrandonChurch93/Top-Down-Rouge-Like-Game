@@ -248,8 +248,9 @@ describe('a part that shares its boss\'s bar (index.ts, damage)', () => {
         });
       }
     }
-    console.log(`READING shared parts: ${fights} fights of middle bosses ridden two loops; ticks a part stood: ${parts}; fights with a part that shares its boss's bar: ${twins}, each the ${card.role} of land ${card.land} with its ${HAMMER}`);
     expect(twins).toBeGreaterThan(0);
     expect(fights).toBeGreaterThan(twins);
+    console.log(`READING shared parts: ${fights} fights of middle bosses ridden two loops; ticks a part stood: ${parts}; fights with a part that shares its boss's bar: ${twins}, each the ${card.role} of land ${card.land} with its ${HAMMER}`);
+    expect(fights).toBeGreaterThan(0);
   }, EVERY_FIGHT_MS);
 });
