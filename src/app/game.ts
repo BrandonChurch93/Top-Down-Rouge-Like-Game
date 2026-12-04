@@ -419,7 +419,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     }
     const riding = ground() === 'ride';
     const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
-    if (read.active) { lastDevice = 'pad'; padSteered = true; }
+    if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
     if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) intent(i);
@@ -450,6 +450,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
     if (!core.pressed()) return;
     lastDevice = 'keys';
+    core.setRideDevice('keys');
     // PICK (GAME-PLAN-settings.md l.55, "while a keyboard is attached": a page is told of no keyboard but by its
     // keys): a keyboard is attached from its first key pressed on this page.
     if (!keysThere) { keysThere = true; core.setAttached({ keyboard: true }); }
@@ -480,6 +481,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const onPointerDown = (e: PointerEvent): void => {
     if (!core.pressed()) return;
     lastDevice = 'pointer';
+    // PICK (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns
+    // it back", said of the mouse that steers; the mouse does not steer here yet): a pointer pressed in a window
+    // of touch is the touch; in a window with none it is a mouse that steers nothing, and the device stays.
+    if (core.window().touch) core.setRideDevice('touch');
     const p = toCanvas(e);
     const list = scrollUnder(p);
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
