@@ -46,8 +46,20 @@ MEASURED on the scratch union `4d9efc6f` (`origin/trial/t38` aeaaa6a4 with 0d9ba
 in): `npx tsc --noEmit -p .` printed nothing; whole `npm test`, 2:16 to 2:40 AM MT, niced, ALONE: exit 0; 866
 files, 866 passed; 12,935 tests: 12,869 passed, 0 failed, 6 expected fail, 51 skipped, 9 todo; 1,472.74 s.
 
-NOT DONE: the merge of the landed main at the landing mail, with tsc and the quick list on it; the hand-in by
-mail then (the lead's wait rule, 1:53 AM MT).
+ON THE LANDED MAIN (4:38 AM MT). T38 landed as main 20f1bbd5 (the lead's mail of 4:10 AM MT; O83 rev 2 e79c5db9
+is in it). Merged into the branch: `9a934efebaaa20da5db64de9e7f95f7d241682e5` (parents e4f5ff3a and 20f1bbd5).
+Over main it holds 23 test files of mine and this report, no other path. MEASURED on `9a934efe`, each alone:
+- `npx tsc --noEmit -p .` printed nothing.
+- The quick list, 4:09 to 4:13 AM MT, niced: 193 files, 193 passed; 2,267 tests: 2,264 passed, 0 failed, 1
+  expected fail, 2 skipped.
+- Whole `npm test`, 4:13 to 4:37 AM MT, niced, ALONE: exit 0; 866 files, 866 passed; 12,935 tests: 12,869
+  passed, 0 failed, 6 expected fail, 51 skipped, 9 todo; 1,433.24 s. `tests/world/kit/ui_kit.icon.test.ts`
+  (the lead's point 9) did not red.
+- `npm run build` exit 0 on a real `node_modules` folder; `node tools/hostcheck.mjs` PASS.
+- `git diff --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md` prints nothing.
+Main moved on to cdde0066 while this ran (three files of `work/manager/`, BUILD-43 to 45): not merged here.
+
+Handed in to the lead for t39 by mail, by the sha of this section's commit.
 
 ### O83 rev 2 (Dec 4, 2026, 1:30 AM MT): the landed main 43ae4af6 merged, a named time limit for O83's three tests; handed in for t38
 
