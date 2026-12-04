@@ -1,13 +1,17 @@
 // S7 of work/PHASE-1-MAP.md, 3.8: the hand, its guarantee, its tools and the worked examples J1, J2, J3, J13
 // and J14 of game-plan/GAME-PLAN-exact-rules.md, section J. Every expected number is read from the data or
 // from the worked example's own text; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { fusions, proseNumber, settingNumber } from '../../../src/data/index';
 import type { DataId, HandCard, State } from '../../../src/sim/contract/index';
 import { SKIP_FLOOR_XP } from '../../../src/sim/cards/index';
 import { legalPicks, poolOf } from '../../../src/sim/cards/hand';
 import { ALWAYS_OPEN, RELIC_IDS, WEAPON_IDS } from '../../../src/sim/cards/pool';
 import { answer, cap, carry, firstRank, fullBuild, handOf, numbersIn, openQueued, planTable, rig, slotOfItem, slots, worked } from './helpers';
+import { CARRIED_FILE_MS } from './helpers';
+
+/** Every test of this file reads the plan's carried tables or kept outputs: its time limit is that kind's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 const HAND = settingNumber('hand_size');
 const EARLY = settingNumber('early_new_weapon_hands');

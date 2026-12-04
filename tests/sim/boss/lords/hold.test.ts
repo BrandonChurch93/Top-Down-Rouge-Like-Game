@@ -5,13 +5,20 @@
 // lord of plain cards made here for the test: the first card of his loop keeps its mark, the second is the
 // follow-up. The lords' own follow-ups (D6 to D4 ...) are tested with their cards.
 // No number of the game is typed here: every time is a share of the kit's own.
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Shape, Vec } from '../../../../src/sim/contract/index';
 import { followedBy, heldMarks, hold, laid, lay, lordOf, lordOwn, lordRest, registerLord } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx, Lord, LordCard } from '../../../../src/sim/boss/lords/frame';
 import { lordKit, lordSection } from '../../../../src/sim/boss/lords/index';
 import { enter, events, hazards, lordBody, lordFixture, own, rideTo, tick, toGate, until, untilStep } from './helpers';
 import type { LordFixture } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LAND = 4;
 const probe = lordFixture({ land: LAND });

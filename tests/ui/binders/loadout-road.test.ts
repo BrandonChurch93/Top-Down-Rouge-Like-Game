@@ -1,7 +1,7 @@
 // The Loadout's reducer and the view it shows: the level, the starter and the mount equipped, the starters
 // owned and the mounts won, the focus line, RIDE OUT. Every expectation is read from the data or from the
 // layouts as carried: a composed moment is itself a view.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { buildData, firstRideStart } from '../../../src/sim/contract/index';
 import { each, kids, named } from '../../../src/ui/bind';
@@ -17,7 +17,10 @@ import { DEED, OPENS } from '../../../src/ui/binders/g2/deeds';
 import { ABANDON, RIDE_SCREEN, firstRide, rideDeed } from '../../../src/ui/binders/g2/ride';
 import { TURN, turnStepDeg } from '../../../src/ui/binders/g2/turn';
 import { nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, boundOf, carried, look, plain, pressable, said, unanswered } from './g2-kit';
+import { FAMILIES, boundOf, carried, look, plain, pressable, said, unanswered, G2_READS_FILES_MS } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const SCREEN = screens[0];
 const FILES = carried(SCREEN);

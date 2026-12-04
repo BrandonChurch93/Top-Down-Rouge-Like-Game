@@ -6,6 +6,7 @@
 //           on a controller".
 // No number here is typed: the forced safe areas are the reference insets of the families (src/data/ui/rules.json),
 // each given to every shape, and all of them added up; the windows are the four of config/showcase.json.
+import '../ui/fit/limit-loop';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';

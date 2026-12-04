@@ -178,12 +178,26 @@ export function readSoundTriggers(made, coverage, where) {
   const bossAttackNames = new Set([...kitNames, ...made.attackCards.bosses.flatMap((b) => b.attacks.map((a) => a.name).filter(Boolean)), ...Object.values(made.bossSignatures?.bosses ?? {}).map((b) => b.name), ...behaviourCards.map((c) => c.name)]);
   // The attacks a boss cue's words name after "tell of", "strike of": kit cards by their codes and the moves a
   // giant inherits, else a signature by its name, else the words themselves.
+  // The names of the bosses' signatures (view bossSignatures), for the two rules below that ask for one by name.
+  const signatureNames = new Set(Object.values(made.bossSignatures?.bosses ?? {}).map((b) => b.name));
+  // "strike of the last Bo1 Spore Lob, only when its ring carries the second striped rim of Backdraft Bloom: ..."
+  // (game-plan/sound/cues.tsv l.405, B093; O881): the words before the colon hold "only when" and a signature's
+  // name after it, so not every strike of the attack carries the row.
+  const onlyWhenSigned = (when) => {
+    const only = /\bonly when\b(.*)$/i.exec(when.split(':')[0]);
+    return only !== null && [...signatureNames].some((name) => only[1].includes(name));
+  };
   const attacksIn = (tail) => {
     const head = tail.split(':')[0];
     // "the signature Empty-Bank Clapper, after W2": words that open with the signature name the signature; a kit
     // card after its name says when it comes and is not the attack (game-plan/sound/cues.tsv l.457, B145; O818).
     const opens = /^(?:the\s+)?signature\s+([^,(]+)/i.exec(head);
     if (opens && bossAttackNames.has(behaviourAttack(opens[1].trim()))) return [behaviourAttack(opens[1].trim())];
+    // "Sun-Mirror Flank (third shot of M2)": a signature named first, before a bracket that holds the rest, is the
+    // attack; the kit card in the bracket says where in the loop it stands and is not the attack
+    // (game-plan/sound/cues.tsv l.483, B171; the sound maker's rule of the same words, O868).
+    const first = /^(?:the\s+)?([^,(]+?)\s*\(/i.exec(head);
+    if (first && signatureNames.has(behaviourAttack(first[1].trim()))) return [behaviourAttack(first[1].trim())];
     const codes = [...head.matchAll(KIT_CODE)].map((m) => kitName(m[1]));
     // An inherited move: by its card's whole name in the row's first words, or by its short name after the word
     // "inherited" anywhere in the row but in a PROPOSAL ("PROPOSAL: also the tell of the inherited Cut-in").
@@ -383,7 +397,8 @@ export function readSoundTriggers(made, coverage, where) {
         const card = m[1];
         const body = bodyOf(card, Number(m[2]));
         if (!body) throw new SoundTriggerError(`${id}: "${card}" is no body of LA${m[2]} in the Bestiary`);
-        const tell = /^(?:warning \(tell\)|(?:the )?tell) of (.+)$/i.exec(when);
+        // "start of the tell of <attack>" is the tell's own beat: an attack's tell beat is the start of its tell.
+        const tell = /^(?:warning \(tell\)|(?:start of )?(?:the )?tell) of (.+)$/i.exec(when);
         const strike = /^(?:the )?(strike|landing|release|bursts?|blast)s? of (.+)$/i.exec(when);
         const recovery = /^(?:the )?recovery of (.+)$/i.exec(when);
         const runner = /^Runner coins, gate or escape \((\w+)\)/.exec(when);
@@ -401,6 +416,12 @@ export function readSoundTriggers(made, coverage, where) {
           say('a later moment of a tell than its start ("last beat of ..."), which no attack\'s beat carries: keyed by the cue', 'plays_when', [pair('bossBeat', key(body.id, id))]);
         }
         else if (tell) say('the tell of the attacks named', 'plays_when', each('attackBeat', attacksIn(tell[1]).map((a) => key(body.id, a)), ['tell']));
+        else if (strike && onlyWhenSigned(when)) {
+          // The row's strike sounds only when a signature marks it, so no attack's beat carries it: a moment of the
+          // card's own, keyed by the cue as the rows that name their moment in words only (the PICK below).
+          isLoose();
+          say('a strike that sounds only when a signature named in the words marks it, which no attack\'s beat carries: keyed by the cue', 'plays_when', [pair('bossBeat', key(body.id, id))]);
+        }
         else if (strike) say('the strike of the attacks named', 'plays_when', each('attackBeat', attacksIn(strike[2]).map((a) => key(body.id, a)), ['strike']));
         else if (recovery) say('the recovery of the attacks named', 'plays_when', each('attackBeat', attacksIn(recovery[1]).map((a) => key(body.id, a)), ['recovery']));
         else if (/^while the (body|\w+) (walks|runs|flies|stands|moves)/i.test(when)) say('a sound of the body while it moves', 'plays_when', [pair('enemySpawned.body', body.id)]);

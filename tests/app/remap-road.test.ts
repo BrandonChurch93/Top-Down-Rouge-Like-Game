@@ -4,6 +4,7 @@
 // holds the row where a keyboard or a controller is attached, in every window; the row opens Remap keys on a
 // list this family holds, the build's own on the two phones (src/app/roads.ts; src/app/core.ts, settingsMoment).
 // The names of the forms are read from what the family holds, not typed. No number of the game is typed here.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { SETTINGS_OPENS } from '../../src/app/roads';

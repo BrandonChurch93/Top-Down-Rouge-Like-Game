@@ -6,6 +6,7 @@
 // Every place below is made of the card's own numbers, read by their keys; no size is typed.
 import { describe, expect, it } from 'vitest';
 import { enemyCards } from '../../../../src/data/index';
+import { GATE_PASSER } from '../../../../src/sim/contract/index';
 import type { Barrier, Solid, SolidClass } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { half, makeEliteBed, NEVER, runOut, start } from './bed';
@@ -48,7 +49,7 @@ function lay(heading: string): Lay {
 /** The radius of the things set between the two: the rider's own hurt radius, a size the data names. */
 const size = (bed: EliteBed): number => bed.data.number('rider_hurt_radius_L');
 /** A solid of a class on the middle of the line from the body to the rider, `off` L to its side. */
-const between = (l: Lay, cls: Exclude<SolidClass, 'barrier'>, off = 0): Solid => ({ id: 0, class: cls, shape: { kind: 'circle', x: half(l.d), y: off, r: size(l.bed) } });
+const between = (l: Lay, cls: Exclude<SolidClass, 'barrier'>, off = 0): Solid => ({ id: 0, class: cls, shape: { kind: 'circle', x: half(l.d), y: off, r: size(l.bed) }, ...(cls === 'gate' ? { passableBy: GATE_PASSER } : {}) });
 const ridge = (l: Lay, stopsShots: boolean): Barrier => ({ id: 0, class: 'barrier', shape: { kind: 'circle', x: half(l.d), y: 0, r: size(l.bed) }, until: NEVER, owner: 'field', ...(stopsShots ? { stopsShots } : {}) });
 
 /** One tick: true when the card began on it. */
@@ -75,16 +76,18 @@ describe('the sight of a card: cut by what would clip its attack, never by a pil
       expect(begins(lay(heading))).toBe(true);
     });
 
-    it('a wall between the two: it does not begin and lays nothing; the wall gone, it begins', () => {
+    // A gate is as the wall (./walls.test.ts, its head: ENEMIES-elites.md l.20, BALANCE-feel.md l.307, the
+    // contract's table): what would end the attack cuts its sight.
+    it.each(['wall', 'gate'] as const)('a %s between the two: it does not begin and lays nothing; it gone, it begins', (cls) => {
       const l = lay(heading);
-      l.bed.state.field.solids = [between(l, 'wall')];
+      l.bed.state.field.solids = [between(l, cls)];
       expect(begins(l)).toBe(false);
       expect(l.bed.hazards().length).toBe(0);
       l.bed.state.field.solids = [];
       expect(begins(l)).toBe(true);
     });
 
-    it.each(['pillar', 'small', 'medium', 'long', 'gate'] as const)('a %s between the two cuts no sight: it begins', (cls) => {
+    it.each(['pillar', 'small', 'medium', 'long'] as const)('a %s between the two cuts no sight: it begins', (cls) => {
       const l = lay(heading);
       l.bed.state.field.solids = [between(l, cls)];
       expect(begins(l)).toBe(true);
@@ -135,8 +138,8 @@ describe('Tri-Orb Barrage, Brimstone Warlock (l.404): the sightline is asked aga
     expect(ride(null, 1).shots).toBe(orbs);
   });
 
-  it.each([1, 2])('a wall that rises between the two after orb %i: no further orb is laid, and the recovery follows', (after) => {
-    const cut = ride('wall', after);
+  it.each([['wall', 1], ['wall', 2], ['gate', 1], ['gate', 2]] as const)('a %s that rises between the two after orb %i: no further orb is laid, and the recovery follows', (cls, after) => {
+    const cut = ride(cls, after);
     expect(cut.shots).toBe(after);
     expect(cut.end).toBeGreaterThan(cut.last);
     expect(cut.end).toBeLessThan(ride(null, 1).end);

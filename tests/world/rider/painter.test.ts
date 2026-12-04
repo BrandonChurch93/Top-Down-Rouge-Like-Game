@@ -1,13 +1,18 @@
 // The painter of the knight on the Destrier: what it lays, in which order, by which clock, and that it keeps no memory.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { proseNumber, settingNumber } from '../../../src/data/index';
 import { stepHz } from '../../../src/sim/contract/ticks';
 import { FLAG } from '../../../src/world/index';
 import { lineColour, lineNumber } from '../../../src/world/bodies/plan';
-import { CAPE, FLASH_LINE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, auraReach, fallAt, flashShare, hurtWidth, installRider, momentOf, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import { CAPE, FLASH_LINE, KNIGHT, MOUNT, PACK, SHADOW_FRAME, fallAt, flashShare, hurtWidth, installRider, momentOf, pingPong, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import rig from '../../../src/world/rider/rig.json';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
+// vitest's. This file's tests read carried files and ride no loop.
+const LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'rider', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 1, flags: 0, speed: 5, ...over });
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean };
@@ -528,86 +533,21 @@ describe('the painter of the knight on the Destrier', () => {
   const life = settingNumber('revive_safety_s') * hz;
   const risen = (over: Partial<WorldItem> = {}): Partial<WorldItem> => ({ state: 'risen', stateSince: 300, until: 300 + life, speed: 0, ...over });
 
-  it('lays the golden aura while the item says risen and only then: widest at the rise, drawing in to its least, gone on the tick `until`; one reach where Reduce Motion is on or the scene gives no tick of the rise', () => {
+  it('reads the gold of the safety after a rise from the plan\'s one gold, and the aura as a share while the item says risen (the look itself: aura.test.ts)', () => {
     expect(a.gold).toBe(lineColour('elite_rim_gold_rgb'));
-    expect(a.wideL).toBeGreaterThan(a.leastL);
-    // never hidden by the hurt's outline, which is laid over it: its reaches are that outline's widest reach
-    // by the two factors of rig.json, neither under 1
-    const outline = h.fromL + h.peakL + h.rimL;
-    expect(a.leastL).toBeCloseTo(outline * rig.look.auraLeast, 12);
-    expect(a.wideL).toBeCloseTo(outline * rig.look.auraWide, 12);
-    expect(rig.look.auraLeast).toBeGreaterThanOrEqual(1);
-    expect(auraReach(item(risen()), false, 300, a)).toBe(a.wideL);
-    let before = Infinity;
-    for (let now = 300; now < 300 + life; now += QUARTER) {
-      const r = auraReach(item(risen()), false, now, a);
-      expect(r).toBeGreaterThanOrEqual(a.leastL);
-      expect(r).toBeLessThanOrEqual(before);
-      before = r;
-    }
-    expect(before).toBeLessThan(a.leastL + (a.wideL - a.leastL) * QUARTER * QUARTER);
-    expect(auraReach(item(risen()), false, 300 + life, a)).toBe(0);
-    // the scene reads `until` anew at every picture: a longer safety is a longer aura
-    expect(auraReach(item(risen({ until: 300 + life + 7 })), false, 300 + life + 6, a)).toBeGreaterThanOrEqual(a.leastL);
-    // no rise, another state, no health: none
-    expect(auraReach(item({ stateSince: 300, until: 300 + life }), false, 300, a)).toBe(0);
-    expect(auraReach(item(risen({ state: 'down' })), false, 300, a)).toBe(0);
     expect(poseAt(item(risen({ flags: FLAG.down })), 300).aura).toBe(0);
-    expect(poseAt(item(risen()), 300).aura).toBe(a.wideL);
-    // steady: one reach, the middle
-    const mid = (a.leastL + a.wideL) / 2;
-    const reaches = new Set<number>();
-    for (let now = 300; now < 300 + life; now += QUARTER) reaches.add(auraReach(item(risen()), true, now, a));
-    expect([...reaches]).toEqual([mid]);
-    expect(auraReach(item(risen({ stateSince: undefined })), false, 300 + life - 1, a)).toBe(mid);
-    expect(auraReach(item(risen({ stateSince: undefined })), false, 300 + life, a)).toBe(0);
+    expect(poseAt(item(risen()), 300).aura).toBe(1);
+    expect(poseAt(item(risen()), 300 + life).aura).toBe(0);
   });
 
-  it('draws the aura on his own picture and never on the floor: his layers\' shapes in gold at a share round their places, under the hurt\'s outline and under him, and the gold added over each of his layers', () => {
+  it('lays no line of a hit over the gold of a rise, and the rig as it is when the safety has ended or with no rise', () => {
     const now = 300 + life / 2;
-    const pose = poseAt(item(risen()), now);
-    expect(pose.aura).toBeGreaterThan(0);
-    const laid = paint(risen(), now);   // the sink throws on any stand-in shape: no ring and no glow on the floor
     const plain = paint({ speed: 0 }, now);
-    const names = [`${MOUNT}/flash-${pose.tail}`, `${MOUNT}/flash-horse-${pose.state}`, `${MOUNT}/flash-${pose.mane}`, `${KNIGHT}/flash-${pose.cape}`, `${KNIGHT}/flash-knight`];
-    const rest = plain.length - 1;
-    const sheen = laid.slice(-names.length);
-    const body = laid.slice(laid.length - names.length - rest, laid.length - names.length);
-    const ring = laid.slice(1, laid.length - names.length - rest);
-    expect(laid[0]).toEqual(plain[0]);
-    expect(body).toEqual(plain.slice(1));
-    // round him: the rounds of rig.json (`look.auraRounds`), the outermost at the reach and the others at even
-    // shares of it inward, every lay in gold at the share, added to what lies under it (a light, not a paint)
-    const rounds = rig.look.auraRounds;
-    expect(Number.isInteger(rounds) && rounds >= 2).toBe(true);
-    expect(ring.length % (names.length * rounds)).toBe(0);
-    const lays = ring.length / (names.length * rounds);
-    expect(lays).toBeGreaterThanOrEqual(8);
-    for (const l of ring) expect([l.tint, l.alpha, l.add]).toEqual([a.gold, a.share, true]);
-    expect(a.share).toBe(rig.look.auraShare);
-    expect(a.share).toBeGreaterThan(0);
-    expect(a.share).toBeLessThan(1);
-    Array.from({ length: rounds }, (_, k) => pose.aura * (rounds - k) / rounds).forEach((far, round) => {
-      names.forEach((name, i) => {
-        const mine = ring.slice((round * names.length + i) * lays, (round * names.length + i + 1) * lays);
-        expect(new Set(mine.map((l) => l.frame))).toEqual(new Set([name]));
-        const own = body.find((l) => l.frame === name.replace('flash-', ''))!;
-        for (const l of mine) expect(Math.hypot(l.x - own.x, l.y - own.y)).toBeCloseTo(far, 9);
-        expect(mine.reduce((sum, l) => sum + l.x - own.x, 0)).toBeCloseTo(0, 9);
-      });
-    });
-    // over him: each layer's own shape in gold, added, at the sheen's share, where the layer lies
-    expect(sheen.map((l) => l.frame)).toEqual(names);
-    for (const l of sheen) {
-      const own = body.find((b) => b.frame === l.frame.replace('flash-', ''))!;
-      expect({ ...l, frame: own.frame, tint: own.tint, alpha: own.alpha, add: own.add }).toEqual(own);
-      expect([l.tint, l.alpha, l.add]).toEqual([a.gold, rig.look.auraSheen, true]);
-    }
-    // with a hit told too (the hit that felled him): the aura alone, no line of a hit over it
+    // with a hit told too (the hit that felled him): the gold alone, no line of a hit over it
     const both = paint(risen({ hitAt: 300, endAt: 300 + life }), now);
-    expect(both.filter((l) => l.tint === a.gold && l.add).length).toBe(ring.length + sheen.length);
+    expect(both.filter((l) => l.tint === a.gold).length).toBeGreaterThan(0);
     expect(both.filter((l) => l.tint === h.dark || l.tint === h.pale)).toEqual([]);
-    // when the safety has ended, and with no rise: the rig as it is
+    expect(both).toEqual(paint(risen(), now));
     expect(paint(risen(), 300 + life)).toEqual(paint({ speed: 0 }, 300 + life));
     expect(paint({ speed: 0, stateSince: 300, until: 300 + life }, now)).toEqual(plain);
   });

@@ -5,10 +5,18 @@
 // (src/sim/contract/events.ts: "`dread` is true for a warning with the Dread look ... Absent = not told").
 // Every fight of this module in every level of the data is warned: the giants' and the six roles', the plain
 // and the stronger. A lord's entrance is the lords' own (src/sim/boss/lords/).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import type { LevelId } from '../../../src/sim/contract/index';
 import { bossFixture, enter, events, warn } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 interface Row { level: LevelId; fight: number; card: string; strong: boolean }
 

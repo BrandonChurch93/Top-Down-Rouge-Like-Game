@@ -1,9 +1,9 @@
 // The painter of a regular painted body: what it lays, in which order, and that it lays nothing it has no frame for.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG, lookFor } from '../../../src/world/index';
 import { bodyLines, installBodies, PAINTED } from '../../../src/world/bodies/index';
-import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineNumber, LINES_IN_DATA, regularClipTable, ringPxAt, veteranRing } from '../../../src/world/bodies/plan';
+import { codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, lineColour, lineNumber, LINES_IN_DATA, regularClipTable, veteranRing } from '../../../src/world/bodies/plan';
 import { enemyAttackNumber, settingNumber, settingWord } from '../../../src/data/index';
 import { attackOf } from '../../../src/world/bodies/clip';
 import { mixRgb, regularBody, regularPainter, SHADOW_FRAME, veteranBit } from '../../../src/world/bodies/regular';
@@ -12,6 +12,9 @@ import type { FrameBook } from '../../../src/world/bodies/regular';
 // the numbers the plan gives on a line of prose are the plan's still (the same reading as `--check`)
 import { read } from '../../../src/world/bodies/plan-lines.mjs';
 import kept from '../../../src/world/bodies/plan-lines.json';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 const BOAR = PAINTED[0]!;
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: BOAR.id, form: 'regular', t: 0, value: 1, flags: 0, ...over });
@@ -248,7 +251,7 @@ describe('the painter of a regular painted body', () => {
     expect(own.length).toBe(PAINTED.reduce((sum, b) => sum + b.forms.length, 0));
   });
 
-  it('wears the veteran ring by the item\'s bit, read by its name, and sizes it by the window\'s width (LR202, R46, R47)', () => {
+  it('wears the veteran ring by the item\'s bit, read by its name, at the plan\'s px in a window of any width (LR202, R46; BUILD-46, 12 (b))', () => {
     const ELITE = PAINTED.find((b) => b.elite && b.id === BOAR.id)!;
     const elite = regularBody(ELITE.id, ELITE.part, true);
     const rim = eliteRim(), ring = veteranRing(), look = edgeAndShadow();
@@ -279,7 +282,7 @@ describe('the painter of a regular painted body', () => {
     const fading = sink(0);
     paint(item({ form: 'elite', flags: bit | FLAG.untargetable }), fading.sink);
     expect(flashes(fading.laid)).toHaveLength(0);
-    // the ring's px in a window: the phone's count times the window's width over the phone's, rounded up, never under it
+    // the ring's px in a window: the plan's own count whatever the window's width (BUILD-46, 12 (b): the rim's own widths in every window)
     const PIXEL_L = 1 / 64;
     const reachPx = (widthPx: number | undefined): number[] => {
       const s = sink(0);
@@ -287,18 +290,10 @@ describe('the painter of a regular painted body', () => {
       const got = flashes(s.laid).map((l) => (Math.hypot(l.x - 3, l.y - 4) - look.darkOutsideL) / PIXEL_L);
       return [0, 1, 2, 3].map((k) => Math.round(got[k * n]! * 1e9) / 1e9);
     };
-    const rimPx = rim.goldPx + rim.darkPx, phone = ring.phoneWidthPx;
-    const want = (widthPx: number): number[] => {
-      const light = ringPxAt(ring.lightPx, widthPx, phone), dark = ringPxAt(ring.darkPx, widthPx, phone);
-      return [rimPx + light + dark, rimPx + light, rimPx, rim.goldPx];
-    };
-    expect(reachPx(undefined)).toEqual([rimPx + ring.lightPx + ring.darkPx, rimPx + ring.lightPx, rimPx, rim.goldPx]);
-    expect(reachPx(phone)).toEqual(reachPx(undefined));
-    for (const w of [phone * 2, phone * 2 + 1, Math.round(phone / 2), Math.round(phone * 1.5)]) expect(reachPx(w)).toEqual(want(w));
-    expect([ringPxAt(ring.lightPx, phone * 2, phone), ringPxAt(ring.darkPx, phone * 2, phone)]).toEqual([ring.lightPx * 2, ring.darkPx * 2]);
-    expect([ringPxAt(ring.lightPx, phone * 2 + 1, phone), ringPxAt(ring.darkPx, phone * 2 + 1, phone)]).toEqual([ring.lightPx * 2 + 1, ring.darkPx * 2 + 1]);
-    expect([ringPxAt(ring.lightPx, Math.round(phone / 2), phone), ringPxAt(ring.darkPx, Math.round(phone / 2), phone)]).toEqual([ring.lightPx, ring.darkPx]);
-    expect(ringPxAt(ring.lightPx, 0, phone)).toBe(ring.lightPx);
+    const rimPx = rim.goldPx + rim.darkPx, phone = lineNumber('veteran_ring_phone_width_px');
+    const want = [rimPx + ring.lightPx + ring.darkPx, rimPx + ring.lightPx, rimPx, rim.goldPx];
+    expect(reachPx(undefined)).toEqual(want);
+    for (const w of [phone, phone * 2, phone * 2 + 1, Math.round(phone / 2), Math.round(phone * 1.5)]) expect(reachPx(w), String(w)).toEqual(want);
   });
 
   it('moves an elite\'s head as a layer of its own between keys: eased by the tick, no farther than the squash limit, the same in a replay', () => {
@@ -390,8 +385,8 @@ describe('the painter of a regular painted body', () => {
     expect((read() as { values: unknown }).values).toEqual(kept.values);
   });
 
-  it('reads from src/data the lines the data names (DV16), and the scripts\' copy of them says the same', () => {
-    expect(LINES_IN_DATA).toHaveLength(18);
+  it('reads from src/data every line the plan gives in prose (DV16, DV31; O173), and the scripts\' copy of them says the same', () => {
+    expect([...LINES_IN_DATA].sort()).toEqual(Object.keys(kept.values).sort());
     for (const name of LINES_IN_DATA) {
       const line = kept.values[name].value;
       if (typeof line === 'string') {

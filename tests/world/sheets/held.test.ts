@@ -21,10 +21,11 @@ import { ROOT, checkAll, heldOf, readPart } from '../../../pipeline/art/pack.mjs
 /**
  * The time limit of every test of this file, a named number of its own (the lead's rule of
  * Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack, a carried file or
- * decodes pictures; none stands on vitest's own 5,000). It is a limit of the machine's
- * time, not an expect of the game.
+ * decodes pictures; none stands on vitest's own 5,000). This file hashes every source under
+ * assets-src/, so it has twice that (see CHECK_MS). It is a limit of the machine's time,
+ * not an expect of the game.
  */
-const FILE_LIMIT_MS = 60_000;
+const FILE_LIMIT_MS = 120_000;
 vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 
@@ -34,9 +35,11 @@ const PACK = 'held-test';
  * the sha256 of each (MEASURED Dec 3, 2026, on 25 parts: 2.1 s here, of them 1.2 s the hashing and 0.7 s the
  * reading; 4.4 to 5.6 s on a trial's machine beside other folders, over vitest's 5 s). It grows with every
  * painted part, so it has a time of its own (the lead's order of Dec 3, 2026, 6:59 AM MT: 30 s, named in the test);
- * what it checks is not changed.
+ * what it checks is not changed. Dec 4, 2026: 60 s by the lead's rule of 1:22 AM MT (in WORLD 18), then 120 s
+ * with room for a loaded machine (the lead's mail of 2:03 AM MT: one test of this file took 35,987 ms in
+ * another agent's whole run and 16,206 ms alone, under the 30 s of before).
  */
-const CHECK_MS = 60_000;
+const CHECK_MS = 120_000;
 const packOf = (held: PackJson['held']): PackJson => ({ pack: PACK, packer: 1, format: 'webp', pxPerL: 1, sheets: [], parts: {}, frames: {}, looks: [], sources: {}, originals: {}, memoryBytes: 0, ...(held ? { held } : {}) });
 const painter: WorldPainter = () => undefined;
 const view = {} as State['view'];

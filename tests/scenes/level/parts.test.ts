@@ -12,6 +12,12 @@ import { DRAW_TABLE } from '../../../src/scenes/level/table';
 
 const REGISTER = 'parts/PARTS.json';
 
+/**
+ * A test that reads a file of the tree: the machine's time for it (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own).
+ * No number of the game.
+ */
+const FILES_TEST_MS = 60_000;
+
 describe('the part ids of the scene', () => {
   it('give every stand-in its own key first, and no two stand-ins the same', () => {
     const ids = everyStandIn();
@@ -59,5 +65,5 @@ describe('the part ids of the scene', () => {
     const lines = new Set(register.parts.map((p) => `${p.kind}:${p.id}`));
     for (const s of STAND_INS) for (const key of partsOf(s.id)) expect(lines.has(key), key).toBe(true);
     for (const land of levels) expect(lines.has(landGroundPart(land.code!)), land.code).toBe(true);
-  });
+  }, FILES_TEST_MS);
 });

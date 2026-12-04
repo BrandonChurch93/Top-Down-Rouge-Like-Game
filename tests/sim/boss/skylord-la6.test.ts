@@ -13,10 +13,10 @@
 // Five numbers of l.106 and l.107 had no name in the data until its DV16 (main 4d7e88cd). On a data set
 // that names one, the test of its own value runs; on one that does not, the fixture stands another number of
 // the data in for it (signs-b-helpers.ts), so the rule is proved and not the value.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { kitCardDurationS, kitNumber } from '../../../src/data/index';
-import { addEnemy, buildData } from '../../../src/sim/contract/index';
-import type { AnyShape, Enemy, Hazard } from '../../../src/sim/contract/index';
+import { addEnemy, buildData, wholeOf } from '../../../src/sim/contract/index';
+import type { Enemy, Hazard, HazardShape } from '../../../src/sim/contract/index';
 import { partName } from '../../../src/sim/boss/role';
 import { BLOCK_PART, skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
@@ -24,6 +24,13 @@ import { HOT_SLAB_KEY, SLAB_SHARD, hotSlabOwn, shatterTheHotSlab } from '../../.
 import { NEAR, at, awayFrom, hazardById, phaseLog, rideTo, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { cueAsks, landFixture, named, saidAt, unnamed, withStandIns } from './signs-b-helpers';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests ride a fixture, a second or two the file on a quiet machine, and a whole run on two cores under load
+// has made such files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<SkylordKit>;
 type Capsule = { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number };
@@ -115,8 +122,9 @@ function fromWyrm(f: F, away: number): P {
   throw new Error('no free place for a slab at that range of the Wyrm');
 }
 
-// A hazard's shape is every shape of the contract once its next cut lands (AnyShape); the lines here are capsules.
-const capsules = (marks: AnyShape[]) => marks.map((m) => structuredClone(m) as Capsule);
+// A hazard's shape is every shape of the contract, the holed one among them (HazardShape); the lines here
+// are capsules. What the shape is, is read whole (wholeOf): a line has no hole.
+const capsules = (marks: HazardShape[]) => marks.map((m) => structuredClone(wholeOf(m)) as Capsule);
 /** The four sides of a slab on the floor's own axes: right, down, left and up of the screen. */
 const SIDES: P[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
 

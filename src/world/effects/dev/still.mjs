@@ -20,6 +20,9 @@
 //                        the game does there (the field of view is a rule: another window, another run), so a tick
 //                        is found for each window. A named window: one run in every window asked, drawn larger or
 //                        smaller than the game draws it there (the scene fills the canvas with the rules' view)
+//   --times 1.2055       the window drawn that many times its size, at the nearest size of exactly its own shape: a ride
+//                        of one window seen at another window's pixels a length unit (the sizes are said in the facts)
+//   --floor 300,43500,150   a search: the light of the floor about the knight and the Censer's smoke listed, every step ticks
 //   --clip 5             also the frames of that many seconds at the wide window from the tick (out/work/effects/clip/)
 //   --out out/work/x     another folder under out/
 // The packs are made of assets-src/ by the sheets' packer into <out>/assets/ (never committed). The page is
@@ -84,7 +87,13 @@ const facts = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
 
 async function open(name) {
-  const { width, height } = cfg.windows[name];
+  // --times r: the window drawn r times its size, at the nearest size of exactly its own shape (so a replay made in
+  // it is still ridden as recorded): a ride of the wide window seen at another window's pixels a length unit
+  const own = cfg.windows[name];
+  const part = (x, y) => (y === 0 ? x : part(y, x % y));
+  const unit = part(own.width, own.height);
+  const steps = typeof a.times === 'string' ? Math.max(1, Math.round(unit * Number(a.times))) : unit;
+  const width = (own.width / unit) * steps, height = (own.height / unit) * steps;
   const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
   const page = await context.newPage();
   const outside = [], errors = [];
@@ -443,6 +452,96 @@ try {
       await w.context.close();
     }
   }
+  // --floor 300,43500,150: a SEARCH, not a picture: at every `step` ticks of the ride, by window: the median light of the
+  // drawn picture in a square of six length units about the knight (the floor there, with what lies on it), whether a
+  // Censer's smoke is listed and at what radius, and the bodies; into <out>/floor-<window>.json. For a sheet that wants
+  // the darkest and the palest floor a ride reaches with its Censer; the still says what it shows.
+  if (typeof a.rotfind === 'string') {
+    // --rotfind 600,24000[,6]: rides the window's run and, every few ticks, reads the floor about each death of those ticks that lies well inside
+    // the window (the median brightness of the still in a square about its place): where a still of the rot at a death is best taken on a pale and on a dark floor
+    const [from, to, step = 6] = a.rotfind.split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      await w.page.evaluate(() => window.effectsDev.deaths());
+      const found = [];
+      let last = null;
+      for (let t = from + step; t <= to; t += step) {
+        const got = await w.page.evaluate(([x]) => {
+          const g = window.effectsDev.rideToTick(x);
+          const d = window.effectsDev.deaths().filter((k) => k.type === 'kill');
+          if (!d.length || g.end !== 'reached') return { g, d: [] };
+          window.effectsDev.show(0);
+          const c = document.querySelector('canvas');
+          const pad = document.createElement('canvas');
+          pad.width = c.width; pad.height = c.height;
+          const ctx = pad.getContext('2d', { willReadFrequently: true });
+          ctx.drawImage(c, 0, 0);
+          const half = Math.round(g.pxPerL * 1.5);
+          const out = [];
+          for (const k of d) {
+            if (k.px < 2 * half || k.px >= c.width - 2 * half || k.py < 2 * half || k.py >= c.height - 2 * half) continue;
+            const px = ctx.getImageData(k.px - half, k.py - half, 2 * half, 2 * half).data;
+            const hist = new Uint32Array(256);
+            for (let i = 0; i < px.length; i += 4) hist[Math.round(0.2126 * px[i] + 0.7152 * px[i + 1] + 0.0722 * px[i + 2])]++;
+            let n = 0, median = 0;
+            for (; median < 256; median++) { n += hist[median]; if (n * 2 >= px.length / 4) break; }
+            out.push({ ...k, floor: median });
+          }
+          return { g, d: out };
+        }, [t]);
+        last = got.g;
+        for (const d of got.d) found.push({ at: t, ...d });
+        if (got.g.end !== 'reached') break;
+      }
+      const file = `${OUT}/rotfind-${name}.json`;
+      writeFileSync(at(file), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, from, to, step, endedAt: last, found }, null, 1));
+      const by = [...found].sort((x, y) => x.floor - y.floor);
+      console.log(`effects still: ${file}: ${found.length} deaths well inside the window; the darkest floors: ${by.slice(0, 6).map((d) => `${d.tick} ${d.body} ${d.form} (${d.floor})`).join(', ')}; the palest: ${by.slice(-6).map((d) => `${d.tick} ${d.body} ${d.form} (${d.floor})`).join(', ')}`);
+      await w.context.close();
+    }
+  }
+  if (typeof a.floor === 'string') {
+    const [from, to, step] = a.floor.split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const samples = [];
+      let ended = null;
+      for (let t = from; t <= to; t += step) {
+        const got = await w.page.evaluate(([at]) => window.effectsDev.rideToTick(at), [t]);
+        if (got.end !== 'reached') { ended = { tick: got.tick, end: got.end }; break; }
+        const seen = await w.page.evaluate(([half]) => {
+          window.effectsDev.show(0);
+          const c = document.querySelector('canvas');
+          const pad = document.createElement('canvas');
+          pad.width = c.width; pad.height = c.height;
+          const g = pad.getContext('2d', { willReadFrequently: true });
+          g.drawImage(c, 0, 0);
+          const k = window.effectsDev.placesOf('rider')[0];
+          const smoke = window.effectsDev.shapesListed().filter((x) => x.look === 'censer');
+          if (!k) return null;
+          const x0 = Math.max(0, Math.round(k.px - half)), y0 = Math.max(0, Math.round(k.py - half));
+          const x1 = Math.min(c.width, Math.round(k.px + half)), y1 = Math.min(c.height, Math.round(k.py + half));
+          const d = g.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+          const hist = new Uint32Array(256);
+          let r = 0, gr = 0, b = 0;
+          const n = d.length / 4;
+          for (let i = 0; i < d.length; i += 4) { hist[Math.round(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2])]++; r += d[i]; gr += d[i + 1]; b += d[i + 2]; }
+          let acc = 0, median = 0;
+          for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc * 2 >= n) { median = v; break; } }
+          return { median, mean: [Math.round(r / n), Math.round(gr / n), Math.round(b / n)], knight: [Math.round(k.px), Math.round(k.py)], censerL: smoke.length ? smoke[0].sizeL : 0 };
+        }, [3 * got.pxPerL]);
+        if (seen) samples.push({ tick: got.tick, bodies: got.enemies, ...seen });
+      }
+      const withSmoke = samples.filter((x) => x.censerL > 0).sort((x, y) => x.median - y.median || x.tick - y.tick);
+      writeFileSync(`${OUT}/floor-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, from, to, step, ended, sampled: samples.length, withCenser: withSmoke.length, samples }));
+      const say = (x) => `tick ${x.tick} (median light ${x.median} of 255, mean colour ${x.mean.join(' ')}, Censer ${x.censerL} L, ${x.bodies} bodies)`;
+      console.log(`effects still: ${name}: floor: ${samples.length} samples${ended ? `, the ride ended at tick ${ended.tick} (${ended.end})` : ''}, ${withSmoke.length} with a Censer's smoke listed${withSmoke.length ? `, the first at tick ${Math.min(...withSmoke.map((x) => x.tick))}; the darkest: ${withSmoke.slice(0, 6).map(say).join('; ')}; the palest: ${withSmoke.slice(-4).reverse().map(say).join('; ')}` : ''}`);
+      await w.context.close();
+    }
+  }
   // --four 6420: the four pictures of the measure at that tick (white and black floor, with the ground shapes and
   // without), the level as it is played, and the measure itself, by window: <out>/four-<window>-t<tick>-<which>.png
   if (typeof a.four === 'string') {
@@ -479,12 +578,18 @@ try {
       const reduce = a.reduce === true || a.reduce === 'true';
       if (reduce) await w.page.evaluate(() => window.effectsDev.reduceRings(true));
       // --scenereduce: the scene's own Reduce Motion on; --flashing reduced|off: the word of the player's flashing handed to the scene (dev.ts, sceneMotion); --stillrays: the Smite's spark painted with the bit of Reduce Motion on its item (dev.ts, stillRays): each said in the still's facts
+      // --mute pickup,gem: the rings of those looks painted by nothing (dev.ts, muteRings): said in the still's facts
+      const mute = typeof a.mute === 'string' ? a.mute.split(',') : [];
+      if (mute.length) await w.page.evaluate(([l]) => window.effectsDev.muteRings(l), [mute]);
       const sceneReduce = a.scenereduce === true || a.scenereduce === 'true';
       const flashing = typeof a.flashing === 'string' ? a.flashing : null;
       const stillRays = a.stillrays === true || a.stillrays === 'true';
       if (sceneReduce || flashing) await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, flashing]);
       if (stillRays) await w.page.evaluate(() => window.effectsDev.stillRays(true));
-      const motion = { ...(sceneReduce ? { sceneReduceMotion: true } : {}), ...(flashing ? { flashing } : {}), ...(stillRays ? { stillRays: 'the dev page: the bit of Reduce Motion on a copy of the item of each spark of the look smite, whatever the scene set; the scene itself lays the bit on every ring, spark and burst while its Reduce Motion is on (src/scenes/level/model.ts, STILLED, since T35): --scenereduce shows that' } : {}) };
+      // --norays: the spark of the look smite painted by nothing (dev.ts, noRays): the control of a measure, said in the still's facts
+      const noRays = a.norays === true || a.norays === 'true';
+      if (noRays) await w.page.evaluate(() => window.effectsDev.noRays(true));
+      const motion = { ...(noRays ? { noRays: 'the dev page: the spark of the look smite painted by nothing, for a still to be laid beside the one with it' } : {}), ...(sceneReduce ? { sceneReduceMotion: true } : {}), ...(flashing ? { flashing } : {}), ...(stillRays ? { stillRays: 'the dev page: the bit of Reduce Motion on a copy of the item of each spark of the look smite, whatever the scene set; the scene itself lays the bit on every ring, spark and burst while its Reduce Motion is on (src/scenes/level/model.ts, STILLED, since T35): --scenereduce shows that' } : {}) };
       const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
       const seen = await w.page.evaluate(() => window.effectsDev.deaths());
@@ -495,7 +600,7 @@ try {
       for (const mode of ['painted', 'standin']) {
         const shot = await w.page.evaluate(([on]) => { window.effectsDev.paint(on); const counts = window.effectsDev.show(0); return { url: window.effectsDev.png(0), counts, swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider'), shapes: window.effectsDev.shapesListed() }; }, [mode === 'painted']);
         const file = `${OUT}/level-${name}-t${tick}-${mode}${blood ? '' : '-blood-off'}${brightness === 100 ? '' : `-b${brightness}`}${quality === 'high' ? '' : `-${quality}`}.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, bodies: got.enemies, pxPerL: got.pxPerL, mode, blood, brightnessPct: brightness, quality, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(stunned ? { stun: stunned } : {}), recent, inView: bodies, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${got.tick}, bodies ${got.enemies}, ${got.pxPerL.toFixed(2)} px a L; in the last half second: deaths ${recent.filter((d) => d.type === 'kill').length}, hits ${recent.filter((d) => d.type === 'hit').length}; stand-ins ${shot.counts.standIns}, pictures ${shot.counts.pictures}`);
       }
       await w.page.evaluate(() => { window.effectsDev.paint(true); window.effectsDev.stunHere(0); });
@@ -505,6 +610,39 @@ try {
         const file = `${OUT}/level-${name}-t${tick}-whole.png`;
         facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: got.tick, pxPerL: got.pxPerL, mode: 'the control: the stamps of the trail whole', want, weave: weaveAt, trail: shot.read, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  the trail read: ${JSON.stringify(shot.read)}`);
+      }
+      // --marks: says the shapes of the danger marks the ride's own enemies have laid up to the tick (dev.ts, marksSeen): what --mark can copy
+      if (a.marks) console.log(`effects still: ${name}: danger marks of the ride up to tick ${got.tick}: ${JSON.stringify(await w.page.evaluate(() => window.effectsDev.marksSeen()))}`);
+      // --mark circle,1.2,0.3,0.5[,live]: THE SHEET OF BUILD-44 (10), nothing of it in the game: a stand-in danger mark (dev.ts, markHere: a copy of the last
+      // danger mark of that shape of the ride's own enemies, its middle so many L from the knight, that share of its tell spent) under the knight's ground looks,
+      // the ground looks' layer shown at the scene's own strength and at each of --caps 0.45,0.55,0.65 (dev.ts, groundShownAs), and at each of them times
+      // `effect_in_mark_alpha` (the strength BALANCE-weapons.md l.1210 names inside a mark; the sheet's script cuts that still in along the mark's rim), each
+      // with the mark and without it, and with no ground look at all. Every still at the END of the tick (share 1), where the picture stands on the state's own places.
+      if (typeof a.mark === 'string') {
+        const [kind, dx, dy, share, live] = a.mark.split(',');
+        const [built, inMark] = await w.page.evaluate(() => [window.effectsDev.number('weapon_ground_alpha_max'), window.effectsDev.number('effect_in_mark_alpha')]);
+        const caps = [built, ...(typeof a.caps === 'string' ? a.caps.split(',').map(Number) : [])];
+        const laid = await w.page.evaluate(([k, x, y, sh, l]) => window.effectsDev.markHere(k, x, y, sh, l), [kind, Number(dx), Number(dy), Number(share ?? 0.5), live === 'live']);
+        const by = 'the dev page: a stand-in mark in a copy of the state and the ground looks\' layer shown at another strength than the scene\'s; not of a ride, nothing of it in the game';
+        const rows = [{ key: 'none', shown: 0, cap: 0, inMark: false }];
+        for (const cap of caps) { rows.push({ key: `cap${Math.round(cap * 100)}`, shown: cap, cap, inMark: false }); rows.push({ key: `cap${Math.round(cap * 100)}x`, shown: cap * inMark, cap, inMark: true }); }
+        for (const row of rows) {
+          for (const on of [true, false]) {
+            const shot = await w.page.evaluate(([shown, mark, sum]) => {
+              window.effectsDev.markShown(mark); window.effectsDev.groundShownAs(shown);
+              const ground = sum ? window.effectsDev.groundSum([], 1) : null;
+              const url = window.effectsDev.png(1);
+              return { url, ground, mask: shown === 0 ? window.effectsDev.inMarkMask() : null, shownAt: window.effectsDev.groundShown(), knight: window.effectsDev.placesOf('rider'), shapes: window.effectsDev.shapesListed() };
+            }, [row.shown, on, !on && row.shown > 0]);
+            const file = `${OUT}/mark-${name}-t${tick}-${row.key}-${on ? 'mark' : 'bare'}.png`;
+            // the scene's own answer for every pixel of this picture (dev.ts, inMarkMask): where a painter is told it lies inside a danger mark
+            const maskFile = shot.mask ? `${OUT}/mark-${name}-t${tick}-inmark-${on ? 'mark' : 'bare'}.png` : null;
+            if (maskFile) facts.push({ file: maskFile, window: name, tick: got.tick, mode: 'the scene\'s own inMark for every pixel of the still (src/scenes/level/in-mark.ts), white where yes', withTheStandInMark: on, sha256: save(maskFile, shot.mask) });
+            facts.push({ file, window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, tick: got.tick, pxPerL: got.pxPerL, share: 1, mode: by, capAsked: row.cap, insideAMark: row.inMark, shownAsked: row.shown, shownAt: shot.shownAt, mark: on ? laid : null, ...(shot.ground ? { ground: shot.ground } : {}), knight: shot.knight, shapes: shot.shapes, builtCap: built, effectInMarkAlpha: inMark, sha256: save(file, shot.url) });
+            console.log(`effects still: ${file}  shown at ${JSON.stringify(shot.shownAt)}${shot.ground ? `, on the bare floor ${shot.ground.mean.toFixed(3)} (${shot.ground.over} px over the built cap)` : ''}`);
+          }
+        }
+        await w.page.evaluate(() => { window.effectsDev.markShown(false); window.effectsDev.groundShownAs(null); });
       }
       // --more 14940,14960: the same run ridden on to each later tick, the painted still alone
       for (const t of more) {
@@ -516,11 +654,16 @@ try {
             ? { tick: pulseAt, laid: await w.page.evaluate(([f]) => window.effectsDev.flashHere(f), [flash]), by: 'the dev page, into a copy of the list of shapes: not of a ride' }
             : { tick: pulseAt, radiusL: await w.page.evaluate(() => window.effectsDev.pulseHere()), by: 'the dev page, into a copy of the list of shapes: no ride reaches the stage' };
         }
+        // --rot ground|whole: the rot at every death of the ride, stood in by the page (dev.ts, RotMode): said in the still's facts (`rot`)
+        if (typeof a.rot === 'string') await w.page.evaluate(([m]) => window.effectsDev.rot(m), [a.rot]);
         const on = await w.page.evaluate(([x]) => window.effectsDev.rideToTick(x), [t]);
         // a still of a stand-in that stands at this tick (dev.ts, standsNow) is drawn at the tick's END, where the knight's picture stands on the place the stand-in was laid at: said in the still's facts (`share`)
-        const shot = await w.page.evaluate(() => { const share = window.effectsDev.standsNow() ? 1 : 0; const counts = window.effectsDev.show(share); return { url: window.effectsDev.png(share), share, counts, inView: window.effectsDev.bodies(), swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider'), shapes: window.effectsDev.shapesListed() }; });
+        // --sum mutation_blight (or --sum true): with each later still the MEASURE of what the ground looks, and the looks named with them, lay together on the bare floor at that tick (dev.ts, groundSum), drawn at the still's own share of the tick: said in the still's facts (`ground`)
+        const sumLooks = typeof a.sum === 'string' && a.sum !== 'true' ? a.sum.split(',') : [];
+        const shot = await w.page.evaluate(([sum, looks]) => { const share = window.effectsDev.standsNow() ? 1 : 0; const counts = window.effectsDev.show(share); const out = { url: window.effectsDev.png(share), share, counts, inView: window.effectsDev.bodies(), swings: window.effectsDev.placesOf('swing'), knight: window.effectsDev.placesOf('rider'), shapes: window.effectsDev.shapesListed(), rot: window.effectsDev.rotSeen() }; return sum ? { ...out, ground: { ...window.effectsDev.groundSum(looks, share), with: looks } } : out; }, [a.sum !== undefined && a.sum !== false && a.sum !== 'false', sumLooks]);
+        if (a.marks) console.log(`effects still: ${name}: danger marks of the ride up to tick ${on.tick}: ${JSON.stringify((await w.page.evaluate(() => window.effectsDev.marksSeen())).map((m) => `${m.kind} ${m.attack} seen ${m.seen}`))}; carried ${JSON.stringify((await w.page.evaluate(() => window.effectsDev.shapes())).build.map((b) => `${b.weapon} ${b.rank}`))}`);
         const file = `${OUT}/level-${name}-t${t}-painted.png`;
-        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), inView: shot.inView, sha256: save(file, shot.url) });
+        facts.push({ file, window: name, width: w.width, height: w.height, seed, tick: on.tick, bodies: on.enemies, pxPerL: on.pxPerL, mode: 'painted', share: shot.share, ...(shot.ground ? { ground: shot.ground } : {}), blood, brightnessPct: brightness, counts: shot.counts, swings: shot.swings, knight: shot.knight, shapes: shot.shapes, want, ...(mute.length ? { mutedRings: { looks: mute, by: 'the dev page: those rings painted by nothing, for a still to be laid beside the one with them' } } : {}), ...motion, ...(smites ? { smites: { mode: smites, by: 'the dev page, not the scene: the scene lists the look smite itself where the event says smite (src/scenes/level/model.ts), so `event` changes no picture; `big` and `all` are not the rules' } } : {}), ...(reviveAs ? { reviveAs: { at: 'levelEarned', by: 'the dev page: a stand-in ride, the scene is handed a revived event in the place of each levelEarned of the report' } } : {}), ...(ringAs ? { ringAs: { look: ringAs[0], paintedAs: ringAs[1], by: 'the dev page: not the look of that event' } } : {}), ...(reduce ? { reduceMotion: { on: 'every ring', by: 'the dev page: the bit laid on a copy of each ring item; the scene sets it on the rider alone' } } : {}), ...(pulsed ? { pulse: pulsed } : {}), ...(typeof a.rot === 'string' ? { rot: { mode: a.rot, deaths: shot.rot, by: 'the dev page, not a ride: the Blightborn spread stood in at every death of the ride, in a copy of the list of shapes; with `whole` the word on the burst that the scene will lay itself' } } : {}), inView: shot.inView, sha256: save(file, shot.url) });
         console.log(`effects still: ${file}  ${w.width}x${w.height}  tick ${on.tick}`);
       }
       if (clipS > 0 && name === 'wide') {

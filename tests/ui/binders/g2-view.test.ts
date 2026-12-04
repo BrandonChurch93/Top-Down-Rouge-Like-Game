@@ -1,6 +1,6 @@
 // The view the road hands a binder (BindContext.view): each binder of G2 shows it when it is there, and the
 // new save's view when it is not. The view is made of an account of the fixtures by the screen's own viewOf.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { newAccount } from '../../../src/app/save/account';
 import { readSaveRules } from '../../../src/app/save/numbers';
 import type { BindContext, Binder } from '../../../src/ui/bind';
@@ -19,8 +19,11 @@ import * as world_map from '../../../src/ui/binders/world_map';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import type { Family } from '../../../src/ui/window-rule';
-import { carried } from './g2-kit';
+import { carried, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const ACCOUNT = keptOf(saveA());
 /** A screen: its binder, the view of the account, and its own showing of a view on a file's elements. */

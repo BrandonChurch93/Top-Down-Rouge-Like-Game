@@ -2,6 +2,7 @@
 // grown past a pane's foot, a chip's word past its row (G3's sight, the lead's mail of Dec 3, 2026, 7:55 AM
 // MT). A word whole in the window carries none. And over every carried file: no word or mark kept in a
 // window that cuts is left to be drawn past it.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { LayoutFile } from '../../src/ui/layouts';
