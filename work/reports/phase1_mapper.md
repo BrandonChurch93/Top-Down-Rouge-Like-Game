@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 42 in work, third note: all 19 reports that moved by 10:28 PM MT read and laid; two mails to me laid (Dec 3, 2026, 10:42 PM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, which is first in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
+
+- MEASURED at 10:42 PM MT by `git ls-remote`: main is bced987f; no `trial/t37` is on origin.
+- Read whole and laid since the second note, every quoted piece checked against the report's text by the script: the enemies' (ENEMIES 27, for t38), the first lords' (LORD 24, listed for t37), the cards' (SIGNS A, listed for t37; four of the eight new cards built on their own branches, four waiting on the data's names), the effects' (FX 21, the Smite's rays as cure C, for t38; the dev page's mend and its list of older sheets), the scene's (SCENE 31 rev 1, listed for t37).
+- Two mails to me after the fetch are laid as STATED by their owners: the kit's of 10:39 PM MT (O883 taken by the lead; KIT 17's whole run ended EXIT 1 by one worker ended by SIGTERM, 0 failed, to be run again; O864 looked at on the landed main) and the marks' of 10:41 PM MT (MARKS 19 0b9ef20b handed in, in t37's list; the proofs made again on a tip pushed after my fetch, not read by me).
+- The store now (MEASURED by the script, on the reports as read, not a pushed rev): 587 open rows of 902 ids; 12 new since rev 41 (O891 to O902); 5 closed (O840, O615, O90, O425, O745); by what a row waits on: nothing 216, the lead 182, another owner 119, not owed 31, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 0.
+- The three new of this note: O900 (the enemies': the stored rides move with ENEMIES 27; its pick 27b keeps the stored hash), O901 (the rider's, by its folder: at a wall the knight stands under the HUD strip while a ring is locked, MEASURED by the scene's agent under node in one ride; the manager's reading of the plan, through the lead), O902 (the boss agent's: the camera swings in a Runner's warning as the would-be ring jumps about a prop, MEASURED by the scene's agent under node, the wide ride alone; the lead's to say whether it is a fault and whose).
+- NOT DONE: section 4.5's table (waits for the gate's block on `agent/gate`); the merge of main (at the landing mail); the landing's pass; the reports pushed after 10:28 PM MT; the owners' mails for rows newly their own (sent once, after rev 42 is pushed). No npm test: nothing but words is in work.
+
 ## OWED rev 42 in work, second note: t37's list of 26 laid; 14 of the 19 reports that moved by 10:28 PM MT read and laid (Dec 3, 2026, 10:35 PM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, which is first in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
