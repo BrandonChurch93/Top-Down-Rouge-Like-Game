@@ -2,6 +2,51 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## O83: THE RIDE'S LESSON STANDS ON THE BUILD'S OWN FILE OF THE DEVICE (Dec 4, 2026, 12:26 AM MT)
+
+Code 504581f90 (red f15418bd2), over a merge of origin/agent/screens 1398d32cb (66aead5f6: G2's 15 laid files
+and its test, O876; no conflict, never rebased; it does not hold trial/t37: MEASURED by ancestry).
+
+WHAT (G2's mail of 10:32 PM MT; the row O83, "A keyboard on an iPad or a touch on the computer has no composed
+plate"): the planning composed the keys' caps on the computer alone and the controller's stick on two families;
+G2 laid the pairs left out in `pipeline/compose/layouts/teach_captions/` (`teach_ride_keys_not_approved` on the
+iPad and both phones, `teach_ride_controller_not_approved` on the iPad and the upright phone, each at the three
+Text sizes). My binder gave `RIDE_MOMENTS[device]` whatever the window.
+BUILT, in `src/ui/binders/teach_captions.ts` (my file):
+- `BUILT` (the end of a build's moment, as the other binders name it), `builtRide(device)`
+  (`${RIDE_MOMENTS.touch}_${device}${BUILT}`, the name G2's files wear and its test builds the same way).
+- `rideMoment(device, holds)`: the build's file of the device where the window holds it, else the device's own
+  moment. PICK (game-plan/SCREENS-run.md l.889, "the icon of the device last used"; "it changes at once when
+  the player changes device"): the binder asks the WINDOW what it holds and types no family: the laid files
+  are the list of the pairs left out. G2's road named the same thing by reading the own file's icon.
+- `LessonFacts.holds?` (the app's: `hasLayout` of the window's family and Text size); left out, no build's
+  file is taken, so every caller of today gets what it got. `lessonNow` reads it. `RIDE` and `RIDE_MOMENTS`
+  stay exported as they were (G2's test reads both).
+TESTS, red first (f15418bd2: both failed, `builtRide`, `rideMoment` not there), in
+`tests/ui/binders/teach_captions.test.ts` (28 tests now):
+- the rule on a made-up window: the build's moment where it is held, the device's own where not; the lesson's
+  key does not turn with the file.
+- over the files as laid (the carried ones and, where not yet carried, the build's in pipeline/compose): for
+  every device the build laid a file for, the lesson wears ONE icon in every window that has a file of it.
+  Tried with the road taken out (`rideMoment` giving the device's own moment always): it fails with
+  "keys: ...key.square x4... in computer computer_t125 computer_t150 | ...ring,ring,ellipse... in ipad ..." as
+  it should; with the road it passes.
+MEASURED on 504581f90: tsc --noEmit no output; the two files (mine and G2's teach-ride-devices) 31 of 31.
+The whole run: on the scratch union with trial/t37 (60d149308 = 8bfbdb14d + 504581f90, never pushed), begun
+12:24:28 AM MT; its counts in the hand-in's section.
+NOT DONE, and whose:
+- THE CARRY of the 15 files into `src/ui/layouts/teach_captions/` is G's (0 of them carried at 12:20 AM MT);
+  until then the game holds none of them and `holds` says no. My second test reads them where they are laid
+  and will read the carried ones once they are there.
+- THE APP'S HAND: nothing of `src/` calls `lessonNow` but my binder's `bind`, which shows the facts of a new
+  account on touch (`shownFacts`); the device last used and `holds` are the app's to give (G's; one line mailed).
+- NO STILL of the two built moments: the page opens carried files only.
+- Seen while here (the row O81, G's, not new): of the planning's 32 moments x families of teach_captions, 16
+  are carried (`teach_ride`, `teach_first_hand`, `teach_first_chest_summary`, `teach_first_boss`); the
+  controller's own moment on the computer and the sideways phone, the two mouse moments, the second hand, the
+  chest's reveal and the boss's other wording are not, so on those the lesson has no file whatever the road.
+- The touch's ring on the computer: no file (the planning's library refuses it, G2's note); not mine.
+
 ## O753: THE FADE'S RAMP MEASURED PIXEL FOR PIXEL; THE MASK'S COST A FRAME IN SOFTWARE (Dec 4, 2026, 12:21 AM MT)
 
 No code of mine moved: the code stays 57fcd618f. A measure only (the two things the row O753 names as left).
