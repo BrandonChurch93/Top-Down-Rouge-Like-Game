@@ -347,6 +347,27 @@ describe('Hold Still (LA1-borderland-keep.md l.92 to l.99), the Powder-Badger\'s
     expect([...live].sort()).toEqual(drawn.map((d) => d.id).sort());
   });
 
+  it('A loss whose Keg Lob another hand breaks off (a Rise again) owes no yelp: the next Keg Lob\'s recovery is the kit\'s', () => {
+    const f = badger();
+    const count = lobCount();
+    const at = standBefore(f, count - [count].length, stillTicks(f));
+    tick(f);
+    expect(sign(f).lost).toBe(at);
+    f.role.rest(f.state, f.ctx, f.fight, f.body, f.data.numbers('boss_rest_by_land_s')[LAND - [LAND].length]!);
+    stir(f);
+    tick(f);
+    expect(sign(f).lost).toBeLessThan([].length);
+    // He rides through the whole of the next Keg Lob: it recovers as the kit does.
+    until(f, () => {
+      if (own(f).phase === 'recovery' && own(f).attack === 'lob') return true;
+      expect(stands(f)).toBe(false);
+      stir(f);
+      return false;
+    }, 'the recovery of the next Keg Lob');
+    expect(sign(f).drops).toBe([].length);
+    expect(f.fight.open).toBe(false);
+  });
+
   // The stronger form (l.99): "Hold Still still works on its Keg Lob."
   it('Stronger form: Hold Still works on its Keg Lob: no ring, no keg, open for badger.singed_paw_open_s', () => {
     const f = badger(true);

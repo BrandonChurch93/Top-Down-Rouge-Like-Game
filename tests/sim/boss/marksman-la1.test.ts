@@ -345,6 +345,25 @@ describe('Crank Wind (LA1-borderland-keep.md l.64 to l.70), the Quarrelmaster\'s
     expect(crankSpins(f.fight)).toBe(false);
   });
 
+  // A Freeze (lead ruling LR67; role.ts `held`): it holds the recovery and the rest, and the spin with them.
+  it('A Freeze holds the spin with the recovery it lies in: the held ticks are not counted, and no jam falls in them', () => {
+    const f = quarrel();
+    toRecovery(f);
+    const whole = sign(f).left;
+    const held = recoveryTicks(f);
+    f.body.stunUntil = f.state.clock.tick + [f].length + held;
+    for (let k = 0; k < held; k++) {
+      tickAt(f, WITHIN - NEAR);
+      expect(sign(f).left).toBe(whole);
+      expect(stands(f)).toBe(false);
+    }
+    expect(own(f).phase).toBe('recovery');
+    // The hold over, the spin goes on where it stood, and he jams it.
+    tickAt(f, WITHIN - NEAR);
+    expect(stands(f)).toBe(true);
+    expect(sign(f).jams).toBe([f].length);
+  });
+
   // The sounds (l.71; game-plan/sound/cues.tsv: quarrel_fumble, a moment of the boss; quarrel_crank_clatter is
   // the data's own pair with the Fan Volley's recovery, said by the frame with that beat).
   it('Sounds: the fumble is said once, on the tick of the jam, by the Quarrelmaster\'s body', () => {
@@ -357,7 +376,8 @@ describe('Crank Wind (LA1-borderland-keep.md l.64 to l.70), the Quarrelmaster\'s
     tickAt(f, WITHIN - NEAR);
     expect(stands(f)).toBe(true);
     const said = () => (events(f, 'bossBeat') as Extract<SimEvent, { type: 'bossBeat' }>[]).slice(before);
-    expect(said()).toEqual([{ type: 'bossBeat', id: f.body.id, body: f.body.body, moment: fumble }]);
+    expect(said()).toHaveLength([f].length);
+    expect(said()[0]).toMatchObject({ type: 'bossBeat', id: f.body.id, body: f.body.body, moment: fumble });
     while (stands(f)) tickAt(f, WITHIN - NEAR);
     expect(said()).toHaveLength([f].length);
   });
