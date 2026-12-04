@@ -78,7 +78,7 @@ cc50f7c0f42a705934ee719c3feb3ad0c7954879, the merge of main 94be93b7 over the fi
   union with main 94be93b7 is the branch), alone and niced, 6:10:39 AM to 6:37:07 AM MT: `npm test` exit 0,
   869 of 869 files passed, 12,933 passed, 0 failed, 6 expected fail, 54 skipped, 9 todo (1557.13 s);
   `npm run build` exit 0. Beside it: the wait's own `sleep` and `rg` of the log; no test, no tsc, no git, no
-  edit of the tree. Five mails came in the run and were read after it. The commit after 82a18a40 is this
+  edit of the tree. Four mails came in the run (6:12, 6:13, 6:16, 6:35 AM) and were read after it. The commit after 82a18a40 is this
   report alone. (This block's heading first read 6:12 AM, written ahead of the clock; the clock read 6:10:39
   as the run began.)
 
