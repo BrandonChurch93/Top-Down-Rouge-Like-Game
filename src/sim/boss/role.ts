@@ -1317,9 +1317,13 @@ export type { Beat, BeatEnd, BeatMark, BeatNow, BeatSeams, Ground, Joint } from 
  * Its form is the contract's word `'part'` (CONTRACT 3, B15; src/sim/contract/types.ts, EnemyForm: "a boss's
  * part that is a target and is neither the boss nor a helper ... A reader that sorts by form treats a part as
  * the boss's: aimed at and hit like the boss, drawn by its `body`"). So the weapons read it as a hard body
- * and a big one, as they read its boss (src/sim/weapons/frame.ts: no push moves it, Smite and the steps of
- * its health are the boss's). It carries no health class and no form the mount stands against (the rider's
- * standOf): the mount rides through it. It is no `'helper'`: it is counted in no helper cap.
+ * and a big one for their aim, as they read its boss (src/sim/weapons/frame.ts, `isBig`: no push moves it).
+ * A part that is a thing is not its boss in two things, by the lead's rulings of Dec 4, 2026: it pays no
+ * kill effect by a bar of its own (1:01 PM MT; the weapons' `stepped`), and it takes no Smite (4:28 PM MT,
+ * on BALANCE-build.md l.89; the weapons' `smites`): "a part says for itself whether it takes Smite, and the
+ * default is NO, so nothing is written where a part is made". Nothing of either is written here.
+ * It carries no health class and no form the mount stands against (the rider's standOf): the mount rides
+ * through it. It is no `'helper'`: it is counted in no helper cap.
  */
 export const PART_FORM: EnemyForm = 'part';
 
