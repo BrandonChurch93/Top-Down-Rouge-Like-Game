@@ -965,14 +965,68 @@ describe('Fae Glamour: the step', () => {
     expect([seen, glamourStage(e)]).toEqual([0, 'over']);
   });
 
-  // NOT BUILT (l.598, "or boss withdrawal"; ENEMIES-bosses.md l.71): an elite that returns after a warning is a
-  // new body (the director spawns it and hands back the frame's word `left` alone, director/index.ts,
-  // "A stand-in"), so the rule's note of its one copy does not ride with it. MEASURED Dec 3, 2026, 8:40 PM MT
-  // in this bed (pop an elite Gloam Hound's copy, enemies.remove 'withdrawn', a second of ticks, enemies.spawn
-  // of the same body with its health and `left` set as the director sets it): the returned body is shown a
-  // second copy. The rule reads no bag word the contract does not carry, so the mend is the frame's to carry
-  // the note (asked of D and the lead, rev 12's mail); the test is written when the word stands.
-  it.todo('shows no second copy to an elite that returns after a warning (l.598, "boss withdrawal")');
+  // l.598, "or boss withdrawal"; ENEMIES-bosses.md l.71: an elite that returns after a warning is a new body
+  // (the director spawns it), and the rule's note of its one copy rides with it by the frame's word
+  // `LandRule.keep` (frame.ts; the enemies' agent's, by the lead's ruling of Dec 3, 2026, 10:33 PM MT): the
+  // module writes the entry into the bag's `note` where the body is withdrawn, the director hands the note
+  // back in the bag of the body it spawns (director/index.ts; tests/sim/director/kept-note.test.ts), and the
+  // module sets the entry back under its own name before any rule thinks. The director's part is written here
+  // by hand, as its own test of the frame writes it (rule-keep.test.ts).
+  /**
+   * An elite withdrawn at a warning, and the body that returns where it stood, with its health and its note:
+   * the note is read on the tick the body is withdrawn, as the director reads it, and held for a second.
+   */
+  function withdrawnAndBack(bed: Bed, e: Enemy): Enemy {
+    enemies.remove(bed.state, bed.ctx, e.id, 'withdrawn');
+    const note = e.ai['note'];
+    bed.step(bed.ctx.data.stepHz);
+    const back = bed.put(e.body, 'elite', { ...e.pos });
+    back.hp = e.hp;
+    if (note !== undefined) back.ai['note'] = note;
+    return back;
+  }
+
+  /** How often in the time a fresh body is shown its copy each of two bodies had one standing. */
+  function shownIn(bed: Bed, a: Enemy, b: Enemy): [number, number] {
+    const seen: [number, number] = [0, 0];
+    for (let i = 0; i <= graceTicks(bed) + appearTicks(bed) + 1; i++) {
+      bed.step(1);
+      seen[0] += standing(bed).filter((h) => h.ownerId === a.id).length;
+      seen[1] += standing(bed).filter((h) => h.ownerId === b.id).length;
+    }
+    return seen;
+  }
+
+  it('shows no second copy to an elite that returns after a warning, where a fresh elite beside it is shown one (l.598, "boss withdrawal")', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND, 0, 'elite');
+    shown(bed, e);
+    away(bed);
+    enemies.damage(bed.state, bed.ctx, { enemyId: e.id, amount: e.hp / 4, weapon: bed.state.meta.start.loadout.starter, crit: false });
+    bed.step(1);
+    expect(glamourStage(e)).toBe('over');
+    const back = withdrawnAndBack(bed, e);
+    expect(back.id).not.toBe(e.id);
+    // A fresh elite set beside it is shown a copy in this time: the ground is clean and a place is free.
+    const fresh = bed.put(e.body, 'elite', { x: back.pos.x, y: back.pos.y + copyOffset(back) * 4 });
+    const [ofBack, ofFresh] = shownIn(bed, back, fresh);
+    expect(ofFresh).toBeGreaterThan(0);
+    expect([ofBack, glamourStage(back)]).toEqual([0, 'over']);
+  });
+
+  it('an elite withdrawn while its copy stands leaves no copy behind, holds no place of the cap, and is shown none when it returns (l.598, "At ... exit, drop the outline and release its cap place"; "boss withdrawal")', () => {
+    const bed = bedAt();
+    const e = put(bed, HOUND, 0, 'elite');
+    shown(bed, e);
+    away(bed);
+    expect([glamourStage(e), ruleInPlay(bed.state, GLAMOUR_RULE)]).toEqual(['copy', 1]);
+    const back = withdrawnAndBack(bed, e);
+    expect([standing(bed).length, ruleInPlay(bed.state, GLAMOUR_RULE)]).toEqual([0, 0]);
+    const fresh = bed.put(e.body, 'elite', { x: back.pos.x, y: back.pos.y + copyOffset(back) * 4 });
+    const [ofBack, ofFresh] = shownIn(bed, back, fresh);
+    expect(ofFresh).toBeGreaterThan(0);
+    expect([ofBack, glamourStage(back)]).toEqual([0, 'over']);
+  });
 
   it('keeps the copy and walks on while the land has no place, and steps when one is free (l.595)', () => {
     const bed = bedAt();
