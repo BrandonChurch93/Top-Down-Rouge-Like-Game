@@ -113,9 +113,10 @@ def legend(sheet, title, lines):
 LIMIT = 3_000_000   # bytes: no proof over 3 MB (the lead's rule of Dec 3, 8:41 PM MT)
 
 
-def write(im, path):
-    """A sheet as JPEG of quality 92 (the lead's rule of Dec 3, 1:03 AM MT); a sheet over the limit is removed and the script stops."""
-    im.convert('RGB').save(path, quality=92)
+def write(im, path, fine=False):
+    """A sheet as JPEG of quality 92 (the lead's rule of Dec 3, 1:03 AM MT); a sheet over the limit is removed and the script stops.
+    `fine` keeps the colour at every pixel (no halving of the colour's grid), for a sheet that is about lines of one pixel."""
+    im.convert('RGB').save(path, quality=92, **({'subsampling': 0} if fine else {}))
     size = os.path.getsize(path)
     if size > LIMIT:
         os.remove(path)

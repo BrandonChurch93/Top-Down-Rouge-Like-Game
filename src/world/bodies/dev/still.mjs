@@ -33,6 +33,10 @@
 //   --cross                as --meet, and with the elite of --part he stands through its tell, rides off along the
 //                          line from it through its strike and stands through its recovery, so that a pair that is
 //                          cut in twice finds him in range for its second cut (ENEMIES-behaviours.md l.141, l.147)
+//   --rim <folder>         instead of the stills: each elite alone at the window's px a L, its rim as built and as the page
+//                          lays it at --thin <gold px>,<dark px> (the lead's mail of Dec 4, 2026, 3:36 AM MT, 3), on the
+//                          page's flat ground and on the floors of <folder>/floors.json (body-common/rim-proof.py
+//                          makes them); the veteran's ring too; RIM.json says each strip
 //   --frozen 100           instead of the stills: the run from its start with the starter that chills (--starter, the
 //                          Longbow where none is given), the page's rider kept alive (--meet: the meeting rider); ride to that second, then on to
 //                          the first painted body the rules hold frozen well inside the view: a still with the painter on
@@ -93,6 +97,7 @@ const facts = [];
 const deaths = [];
 const acts = [];
 const frozen = [];
+const rims = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
 
 try {
@@ -124,6 +129,40 @@ try {
         const p = await page.evaluate(([x]) => window.bodiesDev.rideTo(x), [sec]);
         console.log(`bodies still: ${name}: ${p.clockS.toFixed(0)} s (${p.end}): bodies ${p.enemies}; ${Object.entries(p.painted).map(([id, n]) => `${id} ${n.all}, in the view ${n.inView}`).join('; ')}; of those in the view ${p.heading.right} move to the right and ${p.heading.left} to the left; elites in the view ${p.elitesInView.length}`);
       }
+      await context.close();
+      continue;
+    }
+    if (typeof a.rim === 'string') {
+      // The elite rim as built beside a rim of other widths (--thin gold,dark in device px), each elite alone at
+      // this window's px a L, by the page's hand: the game's painter draws, the page's sink moves its lines
+      // (dev.ts, Relay). On the page's flat ground and without the shadow for the measures (the built rim, the body bare, the gold
+      // alone; the veteran's ring as the window hands itself and by the width alone, each with its dark line
+      // hidden), and on the floors named by --rim <folder>/floors.json for the sheet.
+      const floors = JSON.parse(readFileSync(at(`${a.rim}/floors.json`), 'utf8'));
+      const [thinGold, thinDark] = String(a.thin ?? '').split(',').map(Number);
+      if (!(thinGold >= 0) || !(thinDark >= 0)) throw new Error('--rim needs --thin <gold px>,<dark px>');
+      const win = { widthPx: width, heightPx: height, capRow: row };
+      const cam = await page.evaluate(() => window.bodiesDev.rideTo(0));
+      const all = (await page.evaluate(() => window.bodiesDev.bodies)).filter((b) => b.elite);
+      const KINDS = [
+        ['built', false, win, null], ['bare', false, win, ['off', 'off']], ['gold', false, win, ['in', 'own']],
+        ['thin', false, win, [thinGold + thinDark, thinGold]], ['thin-gold', false, win, [thinGold, thinGold]],
+        ['veteran', true, win, null], ['veteran-light', true, win, ['in', 'own', 'own', 'own']],
+        ['veteran-letter', true, width, null], ['veteran-letter-light', true, width, ['in', 'own', 'own', 'own']],
+      ];
+      for (const { id, part } of all) {
+        const short = part.replace(/^body-[a-z0-9]+-/, '');
+        const one = async (kind, veteran, w, relay, floor) => {
+          const more = { ...(relay ? { relay } : {}), ...(floor ? {} : { noShadow: true }), ...(floor ? { floor: `data:image/png;base64,${readFileSync(at(floors[name][floor].file)).toString('base64')}` } : {}) };
+          const st = await page.evaluate(([px, g, b, v, ww, m]) => window.bodiesDev.strip([{ idle: 0 }], px, 1, g, 1, b, v, ww, m), [cam.pxPerL, GROUND, part, veteran, w, more]);
+          const file = `${OUT}/rim-${name}-${short}-${floor ? `${floor}-` : ''}${kind}.${STILL_KIND}`;
+          rims.push({ file, window: name, width: st.width, height: st.height, windowWidthPx: width, windowHeightPx: height, capRow: row, body: id, part, kind, floor: floor ?? null, ground: floor ? null : GROUND, relay, hands: w, moved: st.moved, frames: st.frames, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, st.url) });
+        };
+        for (const [kind, veteran, w, relay] of KINDS) await one(kind, veteran, w, relay, null);
+        for (const floor of Object.keys(floors[name])) for (const [kind, relay] of [['built', null], ['thin', [thinGold + thinDark, thinGold]]]) await one(kind, false, win, relay, floor);
+      }
+      console.log(`bodies still: ${name}: ${rims.filter((r) => r.window === name).length} strips of the rim at ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
+      if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
       continue;
     }
@@ -333,7 +372,8 @@ try {
     await context.close();
   }
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
-  if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');
+  if (typeof a.rim === 'string') writeFileSync(at(`${OUT}/RIM.json`), JSON.stringify({ browser: version, drawing, thin: String(a.thin), floors: `${a.rim}/floors.json`, packPxPerL: pack.pxPerL, stills: rims }, null, 2) + '\n');
+  else if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');
   else if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: RIDER, keptAlive: MEET, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');
   else if (typeof a.death === 'string') writeFileSync(at(`${OUT}/DEATH.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.death), packPxPerL: pack.pxPerL, stills: deaths }, null, 2) + '\n');
   else if (typeof a.probe !== 'string') writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, seed, second, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');

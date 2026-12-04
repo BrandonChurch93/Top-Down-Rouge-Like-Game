@@ -20,7 +20,7 @@
 //                 one figure a moment asked;
 //   bodies        each painted body: its id, its part, its attack's card and times, its clips' lengths.
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
-import { Application, Container, Graphics, Sprite } from 'pixi.js';
+import { Application, Container, Graphics, Sprite, Texture } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../sim/index';
@@ -35,7 +35,8 @@ import { enter, entered, frame, frameInfo, register, unregister } from '../../in
 import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
-import { frozenOf, regularBody, regularPainter } from '../regular';
+import { eliteLines, frozenOf, regularBody, regularPainter } from '../regular';
+import { edgeAndShadow, ringScreenWidthPx } from '../plan';
 import { FLAG } from '../../index';
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
@@ -475,6 +476,20 @@ type StripMoment = ({ hook: number } | { walk: number } | { idle: number } | { a
 /** What a strip's sink hands beside the width: the window's height and its cap row, as the scene's does (kit/REQUESTS.md R77). */
 interface StripWindow { widthPx: number; heightPx?: number; capRow?: WorldSink['capRow'] }
 
+/**
+ * The lines by code of an elite laid elsewhere by the PAGE, for a proof of a rim of other widths (the lead's
+ * mail of Dec 4, 2026, 3:36 AM MT, 3: `by the proof page's hand, nothing built into the game`): for each
+ * line of the body from the outermost in (regular.ts, eliteLines: the rim's dark and gold; a veteran's ring's
+ * dark and light before them), `own` its built reach, `in` the reach of the line inside it (it hides under
+ * that line), `off` not drawn, or a reach in whole device px past the body's own dark edge. The painter is the game's own and
+ * is not touched: the page's sink moves the pictures it lays.
+ */
+type Relay = readonly ('own' | 'in' | 'off' | number)[];
+/** What a strip may be given beside its window: the lines laid elsewhere, a picture of a floor under the bodies (a PNG's data address, laid pixel for pixel about the strip's middle), and the shadow left out (for a measure of the figure's own reach: the shadow reaches past a body's side). */
+interface StripMore { relay?: Relay; floor?: string; noShadow?: boolean }
+/** The page's own: how near a line's built reach must lie to its stated px to be known for that line, in px. */
+const RELAY_NEAR = 0.01;
+
 function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Moment>; now: number; flash: boolean } {
   const { hook, body } = b;
   const base = 1000 * b.cycle;
@@ -491,10 +506,23 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
  * show), on a ground of one colour. Gives the PNG's data address and its size. `widthPx`: the window's width
  * in device px, by which the veteran ring's lines are sized (LR202).
  */
-async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, win: number | StripWindow = 0): Promise<{ url: string; width: number; height: number; frames: string[]; shapes: number }> {
+async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, win: number | StripWindow = 0, more: StripMore = {}): Promise<{ url: string; width: number; height: number; frames: string[]; shapes: number; moved: number }> {
   const { widthPx, heightPx, capRow } = typeof win === 'number' ? { widthPx: win, heightPx: undefined, capRow: undefined } : win;
   const b = bodyOf(id);
   if (veteran && !b.veteran) throw new Error(`"${id}" is no elite: only an elite is a veteran`);
+  // the lines laid elsewhere: each line's new reach in device px, from the innermost out (`in` reads the line inside)
+  const relay = more.relay;
+  const lines = relay ? (veteran ? eliteLines().ring(ringScreenWidthPx(widthPx, heightPx ?? 0, capRow)) : eliteLines().rim) : [];
+  if (relay && (!b.elite || relay.length !== lines.length)) throw new Error(`"${id}" lays ${b.elite ? lines.length : 0} lines by code, the strip was given ${relay.length} reaches`);
+  const reach: number[] = [];
+  for (let i = lines.length - 1; i >= 0; i--) {
+    const r = relay![i]!;
+    if (r === 'in' && i === lines.length - 1) throw new Error('the innermost line has no line inside it');
+    reach[i] = r === 'own' ? lines[i]!.px : r === 'in' ? reach[i + 1]! : r === 'off' ? -1 : r;
+    if (r === 'in' && reach[i]! < 0) throw new Error('a line cannot hide under a line that is not drawn');
+  }
+  const edgeL = edgeAndShadow().darkOutsideL;
+  let moved = 0;
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
   const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : 1;
   const CELL_W = 1.1 * grow, CELL_H = 1.0 * grow, FOOT = 0.82;
@@ -505,6 +533,15 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   app.renderer.resize(w, h);
   app.renderer.background.color = ground;
   row.removeChildren().forEach((c) => c.destroy());
+  if (more.floor !== undefined) {
+    // the floor under the bodies: its own pixels, one for one, about the strip's middle (whole px, so nothing is blurred)
+    const img = new Image();
+    img.src = more.floor;
+    await img.decode();
+    const under = new Sprite(Texture.from(img));
+    under.position.set(Math.round((w - img.width) / 2), Math.round((h - img.height) / 2));
+    row.addChild(under);
+  }
   const frames: string[] = [];
   moments.forEach((m, i) => {
     const { at, now, flash } = momentOf(b, m);
@@ -535,6 +572,22 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
       picture: (name, x, y, sx, sy, rot, tint, alpha, ax = 0.5, ay = 0.5) => {
         const t = frame(name);
         if (!t) return;
+        if (more.noShadow === true && name.includes('shadow')) return;
+        if (relay && name.includes('/flash-')) {
+          // a line by code is the body's white shape laid round the body's place at the line's reach (regular.ts):
+          // the page moves it along its own direction to the reach asked
+          const dx = x - item.x, dy = y - item.y, len = Math.hypot(dx, dy);
+          if (len > 0) {
+            const built = (len - edgeL) * px;
+            const i = lines.findIndex((l) => l.rgb === tint && Math.abs(l.px - built) < RELAY_NEAR);
+            if (i < 0) throw new Error(`the strip knows no line by code of the colour ${tint.toString(16)} at ${built.toFixed(2)} px`);
+            moved++;
+            if (reach[i]! < 0) return;
+            const r = edgeL + reach[i]! / px;
+            x = item.x + (dx / len) * r;
+            y = item.y + (dy / len) * r;
+          }
+        }
         const s = new Sprite(t);
         s.anchor.set(ax, ay);
         s.position.set(x * px, y * px);
@@ -551,13 +604,13 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
     (veteran ? b.veteran! : b.real)(item, sink);
   });
   app.renderer.render(app.stage);
-  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, shapes };
+  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, shapes, moved };
   const big = document.createElement('canvas');
   big.width = w * zoom; big.height = h * zoom;
   const c = big.getContext('2d')!;
   c.imageSmoothingEnabled = false;
   c.drawImage(alone, 0, 0, w * zoom, h * zoom);
-  return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames, shapes };
+  return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames, shapes, moved };
 }
 
 /** A unit square's half and a shape's own white, which the tint colours: the strip's drawing, no numbers of the game. */
