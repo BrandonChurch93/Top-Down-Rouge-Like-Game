@@ -36,9 +36,6 @@
     "LA2 Rotcap Sporemother": [
       "B093 bossBeat enemy_la2_rotcap_sporemother|B093"
     ],
-    "LA2 Giant Barkskin Treant": [
-      "B120 bossBeat enemy_la2_giant_barkskin_treant|B120"
-    ],
     "LA2 Hollowmoon Owl": [
       "B642 bossBeat enemy_la2_hollowmoon_owl|B642"
     ],
@@ -46,9 +43,6 @@
       "B132 bossBeat enemy_la3_marsh_gas_ferryman|B132",
       "B136 bossBeat enemy_la3_marsh_gas_ferryman|B136",
       "B437 bossBeat enemy_la3_marsh_gas_ferryman|B437"
-    ],
-    "LA3 Giant Marsh Leech": [
-      "B158 bossBeat enemy_la3_giant_marsh_leech|B158"
     ],
     "LA3 Fen Hydra-Spawn": [
       "B130 bossBeat enemy_la3_fen_hydra_spawn|B130"
@@ -70,9 +64,6 @@
       "B428 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B428",
       "B660 bossBeat enemy_la4_gold_thief_on_a_sand_strider|B660"
     ],
-    "LA4 Giant Sand Skitterer": [
-      "B203 bossBeat enemy_la4_giant_sand_skitterer|B203"
-    ],
     "LA4 Jackal Sun-Archer": [
       "B170 attackBeat enemy_la4_jackal_sun_archer|Sun-Mirror Flank|tell",
       "B171 attackBeat enemy_la4_jackal_sun_archer|Sun-Mirror Flank|tell",
@@ -87,9 +78,6 @@
     "LA4 Great Roc": [
       "B179 bossBeat enemy_la4_great_roc|B179",
       "B182 bossBeat enemy_la4_great_roc|B182"
-    ],
-    "LA4 Giant Sandstone Golem": [
-      "B213 bossBeat enemy_la4_giant_sandstone_golem|B213"
     ],
     "LA5 Frostbow Draugr": [
       "B223 attackBeat enemy_la5_frostbow_draugr|Wall-Shatter Ricochet|tell",
