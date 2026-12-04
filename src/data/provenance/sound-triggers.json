@@ -354,7 +354,7 @@
       "how": "a land rule: \"land rule, <attack>: <words>\"",
       "line": 1318,
       "whereLines": [
-        339
+        340
       ]
     },
     "A060": {
@@ -5579,7 +5579,7 @@
       "how": "a lord's moment that no attack's beat carries, named by its owner",
       "line": 1086,
       "whereLines": [
-        336
+        337
       ]
     },
     "D079": {
@@ -5654,7 +5654,7 @@
       "how": "a lord's moment that no attack's beat carries, named by its owner",
       "line": 1098,
       "whereLines": [
-        337
+        338
       ]
     },
     "D091": {
@@ -7265,7 +7265,7 @@
     "E087": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a moment at the fall of the bodies the plan's map names",
+      "how": "a moment at the fall of the bodies the plan's map names; and, by the beat row of the where file, that beat of the bodies the map lays in another group than the cue's own",
       "line": 213,
       "mapLines": [
         1364,
@@ -7278,6 +7278,9 @@
         1532,
         1533,
         1534
+      ],
+      "whereLines": [
+        333
       ]
     },
     "E088": {
@@ -7384,7 +7387,7 @@
         1462
       ],
       "whereLines": [
-        338
+        339
       ]
     },
     "E097": {
@@ -7957,10 +7960,15 @@
     "L078": {
       "field": "name",
       "file": "game-plan/sound/cues.tsv",
-      "how": "a named elite's own moment, a beat of the body named by its owner",
+      "how": "a named elite's own moment, a beat of the body named by its owner; and the same beat of each body the plan's map lays as a member of the cue, in the map's order",
       "line": 309,
+      "mapLines": [
+        1454,
+        1455,
+        1456
+      ],
       "whereLines": [
-        333
+        334
       ]
     },
     "L079": {
@@ -7969,7 +7977,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 310,
       "whereLines": [
-        334
+        335
       ]
     },
     "L080": {
@@ -7978,7 +7986,7 @@
       "how": "a named elite's own moment, a beat of the body named by its owner",
       "line": 311,
       "whereLines": [
-        335
+        336
       ]
     },
     "L081": {
