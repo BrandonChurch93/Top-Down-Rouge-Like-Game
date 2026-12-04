@@ -10920,6 +10920,24 @@
       "unit": "",
       "value": 0.82
     },
+    "courtier_arch_exit_behind_L_at_the_check": {
+      "raw": "on his exact exit point 1.0 L behind her",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 1
+    },
+    "courtier_arch_exit_behind_L_at_the_pass": {
+      "raw": "s later, 1.0 L behind her",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 1
+    },
+    "courtier_arch_exit_behind_L_at_the_picture": {
+      "raw": "hoof-mark on the moss 1.0 L behind her",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 1
+    },
     "cut_in_range_L": {
       "raw": "- **When**: From 0.70 to 1.60 L, after approaching the assigned half",
       "readFromProse": true,
@@ -11407,6 +11425,42 @@
       "readFromProse": true,
       "unit": "L",
       "value": 0.4
+    },
+    "sunarcher_mirror_offset_L_at_the_entry": {
+      "raw": "sun-mirrors rise cleanly from the sand 3.5 L left and right of arena centre",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 3.5
+    },
+    "sunarcher_mirror_offset_at_the_prop_footprints": {
+      "raw": "each, centres 3.50 either side of arena centre",
+      "readFromProse": true,
+      "unit": "",
+      "value": 3.5
+    },
+    "sunarcher_mirror_thick_L_at_the_look": {
+      "raw": "0.3 L thick, polished gold front face and dark matte slate back",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 0.3
+    },
+    "sunarcher_mirror_thick_at_the_prop_footprints": {
+      "raw": "× 0.30 each, centres",
+      "readFromProse": true,
+      "unit": "",
+      "value": 0.3
+    },
+    "sunarcher_mirror_width_L_at_the_look": {
+      "raw": "desert sun-mirrors (1.0 L wide,",
+      "readFromProse": true,
+      "unit": "L",
+      "value": 1
+    },
+    "sunarcher_mirror_width_at_the_prop_footprints": {
+      "raw": "Two bronze sun-mirrors | 1.00 ×",
+      "readFromProse": true,
+      "unit": "",
+      "value": 1
     },
     "swarmer_hooks_in_progress_max": {
       "raw": "At most two Swarmer Hooks in progress",

@@ -2552,7 +2552,7 @@
   "courtier.arch_exit_behind_L": {
     "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
     "line": 82,
-    "nameIsAPick": "PICK: how far behind the Lantern Courtier the knight's exit point lies (game-plan/boss-cards/LA7-gloaming-glade.md l.82, the first of the three places that say it); the plan gives the value no name (the name agreed with the owner of the card's signs, agent of the scaffold, its mail of Dec 3, 2026, 9:06 PM MT, by the lead's order of 9:02 PM)",
+    "nameIsAPick": "PICK: how far behind the Lantern Courtier the knight's exit point lies (game-plan/boss-cards/LA7-gloaming-glade.md l.82, the first of the four places of the card that say it; the other three are rows of pipeline/views.where.tsv that name this setting and stop the build when one of them differs); the plan gives the value no name (the name agreed with the owner of the card's signs, agent of the scaffold, its mail of Dec 3, 2026, 9:06 PM MT, by the lead's order of 9:02 PM)",
     "ownerBy": "the plan's words; the plan gives the value no name in code marks",
     "source": "prose",
     "where": {
