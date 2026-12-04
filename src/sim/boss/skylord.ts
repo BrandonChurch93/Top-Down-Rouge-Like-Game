@@ -581,6 +581,21 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     own.until = state.clock.tick + ctx.ticks(kitFor(state, ctx).restS);
   }
 
+  /**
+   * The Rookery Call's recovery (l.457 "Recovery, 0.6 s: it takes off again"), from the tick its strike ends.
+   * A joint: a land whose card plays its own takeoff there (LA4-scorched-wastes.md l.124 "wingbeat takeoff",
+   * l.128 "the instant the 3 L Shockwave ring finishes") lays its beat on this tick, the Skylord still on the
+   * ground; with no beat the kit's recovery runs.
+   */
+  function liftNow(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = skylordOwn(fight);
+    if (bt.joint(state, ctx, fight, body, 'recovery')) return;
+    own.attack = 'call';
+    own.phase = 'recovery';
+    own.from = state.clock.tick;
+    own.until = state.clock.tick + ctx.ticks(kitFor(state, ctx).call.recoveryS);
+  }
+
   /** The lane of a dive: the land's own (SkylordSeams.laneOf), or the kit's line through the rider. */
   function laneFor(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: 'swoop' | 'cross', dive: 1 | 2, aim: number): Lane {
     return seamsFor(state)?.laneOf?.(state, ctx, fight, body, attack, dive) ?? chord(fight.ring!, state.rider.pos, aim);
@@ -616,7 +631,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
   /**
    * The Skylord's words of its loop, as a joint names them: an attack by its name (`drop`, `swoop`, `call`,
    * `cross`), `perch` (it has landed at the lane's end), `flight` (to the ring wall after a Block Drop),
-   * `rest`, `opening` (before the flight to the ring's middle).
+   * `rest`, `opening` (before the flight to the ring's middle), `recovery` (the Rookery Call's, as its strike
+   * ends: `liftNow`).
    */
   const bt = beats({
     frame,
@@ -635,6 +651,11 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         case 'rest':
           if (!instead) return restNow(state, ctx, fight, body);
           return beginStep(state, ctx, fight, body, own.step + 1);
+        case 'recovery':
+          if (!instead) return liftNow(state, ctx, fight, body);
+          // What stood in the recovery's place is over: "it takes off again" (l.457), and the land's rest follows.
+          own.air = 'air';
+          return restNow(state, ctx, fight, body);
         case 'opening':
           if (!instead) return beginStep(state, ctx, fight, body, orderOf(own).length);
           own.loop += 1;
@@ -683,7 +704,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       skylordOwn(fight).air = 'air';
     },
     plain(state, ctx, fight, body, next) {
-      if (next === 'perch' || next === 'flight' || next === 'rest' || next === 'opening') return false;
+      if (next === 'perch' || next === 'flight' || next === 'rest' || next === 'opening' || next === 'recovery') return false;
       startDrop(state, ctx, fight, body);
       return true;
     },
@@ -1111,12 +1132,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
           }
           return flightNow(state, ctx, fight, body);
         }
-        if (own.attack === 'call') {
-          own.phase = 'recovery';
-          own.from = tick;
-          own.until = tick + ctx.ticks(kit.call.recoveryS);
-          return;
-        }
+        if (own.attack === 'call') return liftNow(state, ctx, fight, body);
         if (own.attack === 'cross' && own.dive === 1 && own.stop >= 0) {
           // PICK (the land card of the Keep l.126 "A block can stop either dive of the cross" names no fate of
           // the second lane when the first dive ends against a block): the second lane is cancelled, as when
@@ -1379,5 +1395,5 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       }
       bt.stand(state, ctx, fight, mine, struck.openS, null, bt.cut(state, ctx, fight, mine), true);
     },
-  }, { swoop: 'S1', drop: 'S2', call: 'S3', cross: 'S4' });
+  }, { swoop: 'S1', drop: 'S2', call: 'S3', cross: 'S4' }, { recovery: 'call' });
 }

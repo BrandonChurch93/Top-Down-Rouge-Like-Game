@@ -73,6 +73,13 @@ export interface Role<K extends RoleKit = RoleKit> {
   rest(state: State, ctx: Ctx, fight: BossFight, body: Enemy, seconds: number): void;
   hit?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): void;
   died?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /**
+   * The kit card a word of the role's loop belongs to (a joint's `next`, Interlude.next): the code of the
+   * card of an attack's word, and of a word that names a part of one card (the Skylord's `recovery`, the
+   * Rookery Call's); '' for a word of no card (`rest`, `opening`, `perch`, `flight`) and for no word of the
+   * loop. `stamped` gives it to every role of the kit.
+   */
+  cardOf?(word: string): KitCardCode | '';
 }
 
 /**
@@ -106,18 +113,21 @@ export function sayCard(fight: BossFight, key: string, cards: Readonly<Record<st
 /**
  * A role whose every call ends with the contract's words on what it laid and plays: the hazards stamped
  * (`stampHazards`) and the bag's card said (`sayCard`). `cards` gives the kit card of each attack word of
- * the role's bag.
+ * the role's bag; `parts`, the attack word of each word of its loop that names a part of one card. Both are
+ * the role's `cardOf`.
  */
-export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record<string, KitCardCode>>): Role<K> {
+export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record<string, KitCardCode>>, parts: Readonly<Record<string, string>> = {}): Role<K> {
   const { begin, move, rest, hit, died } = role;
   const codes = Object.values(cards);
   const key = role.key;
+  const codeOf = (word: string): KitCardCode | '' => (Object.hasOwn(cards, word) ? cards[word] : undefined) ?? '';
   const say = (state: State, fight: BossFight): void => {
     stampHazards(state, codes);
     sayCard(fight, key, cards);
   };
   const out: Role<K> = {
     ...role,
+    cardOf: (word) => codeOf(Object.hasOwn(parts, word) ? parts[word]! : word),
     begin(state, ctx, fight, body) {
       begin.call(role, state, ctx, fight, body);
       say(state, fight);

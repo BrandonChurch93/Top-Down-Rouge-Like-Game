@@ -15,7 +15,7 @@ import { marksman } from '../../../src/sim/boss/marksman';
 import { ownOf } from '../../../src/sim/boss/role';
 import type { Frame, LoopOwn, Role, RoleName, Signature } from '../../../src/sim/boss/role';
 import { runner } from '../../../src/sim/boss/runner';
-import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import { skylord, skylordKit, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordSeams } from '../../../src/sim/boss/skylord';
 import { warlord } from '../../../src/sim/boss/warlord';
 import { fightOf, phaseLog, rideTo, roleFixture, tick, ticks, until } from './role-helpers';
@@ -67,7 +67,7 @@ describe('the joint at the Rookery Call\'s strike end (LA4-scorched-wastes.md l.
     return { shriek, at: f.state.clock.tick };
   }
 
-  const recoveryTicks = (f: F) => f.ctx.ticks(f.role.kitOf(f.data, land).call.recoveryS);
+  const recoveryTicks = (f: F) => f.ctx.ticks(skylordKit(f.data, land).call.recoveryS);
 
   it('is asked on the tick the shriek ends, with the word `recovery` and the call as the last; with no beat the kit\'s recovery runs its seconds, it takes off and the land\'s rest follows, tick for tick as with no signature', () => {
     const joints: (Joint & { tick: number })[] = [];
@@ -121,7 +121,7 @@ describe('the joint at the Rookery Call\'s strike end (LA4-scorched-wastes.md l.
     expect(o.played).toMatchObject({ call: 1, B: 1 });
     expect(joints[joints.length - 1]).toEqual({ next: 'rest', last: 'B', nth: 1, step: o.step, loop: o.loop });
     // The rest is the land's own, whole.
-    expect(o.until - o.from).toBe(f.ctx.ticks(f.role.kitOf(f.data, land).restS));
+    expect(o.until - o.from).toBe(f.ctx.ticks(skylordKit(f.data, land).restS));
   });
 
   it('a beat before the recovery (instead false): the kit\'s recovery is played whole after it, its joint asked again with the beat as the last', () => {
