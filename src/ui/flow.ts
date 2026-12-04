@@ -34,6 +34,12 @@ export interface RunUi {
    * app's alone, beside RunFacts.reveal (src/ui/run-moments.ts); nothing on the card at rest, which stands until CONTINUE.
    */
   revealLeft?: number;
+  /**
+   * The found weapon this ride was the first to reveal (game-plan/GAME-PLAN-exact-rules.md l.71, E3: "The first
+   * revealing run's results list `Weapon revealed: {weapon}`"), by its id. The app's alone: it is written where
+   * the reveal flag is (src/app/core.ts). Absent on a ride that revealed nothing, or a weapon revealed before.
+   */
+  revealedNow?: string;
 }
 
 export const freshRunUi = (): RunUi => ({ handMode: 'pick', pauseTab: 'build', controllerLost: false });
@@ -50,13 +56,19 @@ export const LIVE_SCREENS: readonly string[] = ['hud', 'boss_bar', 'boss_warning
 export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
   if (run.end !== null) {
-    if (run.end.route === 'clear') return at('victory', state.gold.chestGoldAtEnd > 0 ? 'victory_unopened_chests' : 'victory_first_clear');
+    // The results of the first revealing run list the weapon (exact-rules l.71, E3; game-plan/SCREENS-run.md
+    // l.811, l.861). PICK (the plan draws each results moment alone and says nothing of two at once; SCREENS-run.md
+    // l.811, l.861): the chests left unopened keep their moment on Victory, whose gold line the reveal's file does
+    // not hold (LR373: the lines add to the total), and the ring keeps its moment on Defeat (exact-rules G7); the
+    // reveal's lines stand on every other result of that run.
+    const revealed = ui.revealedNow !== undefined;
+    if (run.end.route === 'clear') return at('victory', state.gold.chestGoldAtEnd > 0 ? 'victory_unopened_chests' : revealed ? 'victory_weapon_revealed' : 'victory_first_clear');
     // The death moment: the defeat screen is not open yet. PICK (kit/addenda/012 rule 4: "What is drawn in it is
     // not this addendum's"; game-plan/GAME-PLAN-systems.md l.115 names the knight's fall and no screen): the HUD
     // stands as it stood, with the boss's bar where a boss stands.
     if (run.end.route === 'death' && (ui.deathMomentLeft ?? 0) > 0) return bossStands(state) ? at('boss_bar', 'bar_giant') : at('hud', 'hud_wave');
     const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
-    return at('defeat', ring ? 'defeat_boss_ring' : 'defeat_standard');
+    return at('defeat', ring ? 'defeat_boss_ring' : revealed ? 'defeat_weapon_revealed' : 'defeat_standard');
   }
   if (ui.controllerLost) return at('controller_lost', run.overlay !== null || run.pause !== null ? 'ctrl_lost_over_overlay' : 'ctrl_lost_live');
   if (run.pause !== null) {

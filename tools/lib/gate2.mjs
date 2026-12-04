@@ -192,13 +192,17 @@ export const MARK_PHRASES = { withMark: 'with a ground mark', without: 'without'
 /**
  * The counts the M9 tests print, summed over their lines. A line gives its two counts by the two phrases,
  * each followed by a whole number: "M9: <whose cards>: with a ground mark 17 ..., without 13 ...". A line
- * that holds no such pair is listed in `unread` and counts nothing.
- * @param {string[]} printed @returns {{ withMark: number, without: number, read: number, unread: string[] }}
+ * that holds one of the phrases and no such pair is listed in `unread` and counts nothing. A line that holds
+ * neither phrase counts no card at all (it says something else of M9, as the bosses' line of the marks laid in
+ * pieces does): it is listed in `beside` and counts nothing.
+ * @param {string[]} printed @returns {{ withMark: number, without: number, read: number, unread: string[], beside: string[] }}
  */
 export function countsPrinted(printed, phrases = MARK_PHRASES) {
   const numberAfter = (line, phrase) => { const m = new RegExp(`(^|[^A-Za-z])${phrase} (\\d+)(?![\\d,.]*\\d)`).exec(line); return m ? Number(m[2]) : null; };
-  const out = { withMark: 0, without: 0, read: 0, unread: [] };
+  const holds = (line, phrase) => new RegExp(`(^|[^A-Za-z])${phrase}([^A-Za-z]|$)`).test(line);
+  const out = { withMark: 0, without: 0, read: 0, unread: [], beside: [] };
   for (const line of printed) {
+    if (!holds(line, phrases.withMark) && !holds(line, phrases.without)) { out.beside.push(line); continue; }
     const withMark = numberAfter(line, phrases.withMark);
     const without = numberAfter(line, phrases.without);
     if (withMark === null || without === null) { out.unread.push(line); continue; }
@@ -219,6 +223,11 @@ export function countsPrinted(printed, phrases = MARK_PHRASES) {
  * of `MARK_PHRASES`, and the gate sums the lines. The sums must be the list's two counts, no more and no less;
  * a line with no such pair is a fault by itself. What the gate cannot see from counts is a card counted by
  * two owners: the mapper's rows say whose each card is.
+ * PICK (tools/GATE-2.md, the row M9, says no more than "a line with no such pair is a fault"; the gate of
+ * Dec 3, 2026, on main fc03d98d read FAIL on M9 with 228 of 228 cards played, by the bosses' new line "M9: marks
+ * laid in pieces ...: 2 casts, 220 pieces that hurt ..., 0 untold", which counts no card): a line that holds
+ * neither phrase is beside the count: it is named in the line and fails nothing, since the two sums are held
+ * against the list in any case. A line that holds one of the phrases and gives no pair stays a fault.
  * @param {{ path: string, list: { cards: number, withMark: number, without: number } | null, exists: boolean, printed: string[] }} m
  * @returns {{ faults: string[], text: string }}
  */
@@ -232,6 +241,8 @@ export function readGroundMarks(m) {
   if (m.printed.length) {
     const sum = countsPrinted(m.printed);
     text += `; the tests' printed lines (${sum.read} read) sum to ${sum.withMark} with a mark and ${sum.without} with none: ${sum.withMark + sum.without} of the ${plural(m.list.cards, 'card')} played`;
+    const cut = (line) => (line.length > 80 ? `${line.slice(0, 80)}...` : line);
+    if (sum.beside.length) text += `; ${plural(sum.beside.length, 'printed line')} beside the count, with neither phrase, counting no card: ${sum.beside.map(cut).join('; ')}`;
     for (const line of sum.unread) faults.push(`a printed line gives no pair of counts ("${MARK_PHRASES.withMark} <n>" and "${MARK_PHRASES.without} <n>"): ${line.length > 80 ? `${line.slice(0, 80)}...` : line}`);
     if (sum.withMark !== m.list.withMark || sum.without !== m.list.without) faults.push(`the count the tests print is not the list's (${m.list.withMark} with a mark, ${m.list.without} with none)`);
   }
@@ -505,6 +516,41 @@ export function seamsLedger(tsv) {
   return lines.slice(1).map((l) => Object.fromEntries(l.split('\t').map((c, i) => [head[i] ?? `col${i}`, c.trim()])));
 }
 
+/** The size a line of the plan asks of a square picture ("at 1024 px square"): the number, or null where it names none. */
+export function squareOf(text) {
+  const m = /(\d+) px square/.exec(String(text));
+  return m ? Number(m[1]) : null;
+}
+
+/**
+ * A seam proved by a picture (how `picture` of the ledger: seam 14, the app icon, "The icon exists at 1024 px
+ * square with no transparency", game-plan/STORES.md l.181, "Proved by: the file").
+ * PICKS (the lead's order of Dec 3, 2026, 9:17 PM MT, (5): "your M12.14 row reads the 1024 px file (opaque,
+ * sRGB, no transparent pixel)"): the size is read from the plan's own line (`squareOf`) and is typed nowhere; a
+ * picture that is not in the tree reads NOT BUILT; one that cannot be read, is of another size, holds a pixel
+ * that is not opaque, or does not name sRGB reads FAIL. PICK (the order says "opaque" beside "no transparent
+ * pixel", and names no rule for a file whose alpha channel is full everywhere): such a file reads FAIL too,
+ * since a store reads the file's kind and not its pixels; the line says which of the two it is.
+ * @param {{ path: string, asked: number | null, picture: any, note?: string }} m @returns {{ state: string, words: string }}
+ */
+export function readPicture(m) {
+  const note = m.note ? ` (${m.note})` : '';
+  const p = m.picture;
+  if (p === null || p === undefined || p.missing) return { state: 'NOT BUILT', words: `the picture ${m.path}, which is not in the tree${note}` };
+  if (p.fault) return { state: 'FAIL', words: `the picture ${m.path} cannot be read (${p.fault})${note}` };
+  const faults = [];
+  if (m.asked === null) faults.push('the plan\'s line names no size ("<n> px square") to hold it against');
+  else if (p.width !== m.asked || p.height !== m.asked) faults.push(`it is not ${m.asked} px square`);
+  if (p.alpha) faults.push(`it holds ${p.alpha}`);
+  if (p.notOpaque > 0) faults.push(`${plural(p.notOpaque, 'pixel')} ${p.notOpaque === 1 ? 'is' : 'are'} not opaque`);
+  if (p.space === null) faults.push('it names no colour space, so it is not said to be sRGB');
+  else if (!p.srgb) faults.push('its colour space is not sRGB');
+  const words = `the picture ${m.path}: ${p.width} by ${p.height} px (${m.asked === null ? 'the plan\'s line asks no size' : `the plan's line asks ${m.asked} px square`}), ` +
+    `${p.alpha ? p.alpha : 'no alpha channel and no clear colour'}, ${plural(p.notOpaque, 'pixel')} that ${p.notOpaque === 1 ? 'is' : 'are'} not opaque, colour space ${p.space ?? 'not named'}${note}` +
+    `${faults.length ? `; ${plural(faults.length, 'fault')}: ${faults.join('; ')}` : ''}`;
+  return { state: faults.length ? 'FAIL' : 'PASS', words };
+}
+
 /**
  * M12: one line a seam, with its proof's path or `none`.
  * PICKS (kit/07-QUALITY-BAR.md l.44, row M12: "one line for each line of the list, with its proof's path";
@@ -519,6 +565,7 @@ export function seamsLedger(tsv) {
  * FAIL (the plan's list moved under the ledger). A seam the ledger gives to a later phase reads NOT DUE.
  * @param {{
  *   seams: { n: number, line: number, opens: string, provedBy: string | null }[], ledger: Record<string, string>[], file: string,
+ *   pictures?: Record<string, any>,
  *   tests: { file: string, titles: string[], status: string }[], exists: (path: string) => boolean,
  *   commands: Record<string, { shown: string, code: number | null, missing?: string }>, lines: Record<string, string>, phase: number,
  * }} m
@@ -556,6 +603,8 @@ export function readM12(m) {
         const c = m.commands[proof];
         if (c?.missing) proofs.push({ state: 'NOT BUILT', words: `the command ${proof}, whose file ${c.missing} is not in the tree${note}` });
         else proofs.push({ state: c && c.code === 0 ? 'PASS' : 'FAIL', words: `${c ? `${c.shown} exit code ${c.code ?? 'none'}` : `the command ${proof}, which this gate did not run`}${note}` });
+      } else if (r.how === 'picture') {
+        proofs.push(readPicture({ path: proof, asked: squareOf(s.text), picture: m.pictures?.[proof], note: r.note }));
       } else if (r.how === 'line') {
         const state = m.lines[proof];
         proofs.push({ state: state === 'PASS' ? 'PASS' : state === 'NOT GREEN' || state === 'NOT BUILT' ? state : 'FAIL', words: `the line ${proof} of this gate, which reads ${state ?? 'nothing'}${note}` });

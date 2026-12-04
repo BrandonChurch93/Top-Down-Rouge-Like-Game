@@ -1,0 +1,750 @@
+{
+ "packer": "items",
+ "part": "items",
+ "status": "working pick, not approved",
+ "note": "Single pictures a screen places by name, made by pipeline/art/items.mjs inside npm run art from assets-src/items/recipe.json; never by hand. Each is a plain crop of its original by the planning's own index; nothing is repainted. `sheets[]` is the list of the files, `frames{}` traces each to its original (tools/marks.mjs).",
+ "maxPx": 432,
+ "sources": {
+  "assets-src/items/recipe.json": "0efdc6efe6b93a831d80ecda31795d03b047727a30a0b33a952bc126edc7c5bf"
+ },
+ "originals": {
+  "assets-src/items/original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png": "b5e2ad11e5749887240fd8dfc8b574053d3b8c3bc9796d5392cbca0575ebf168",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-FU4-2 - Clean - 1254x1254.png": "434643a909792064cee9d4e18fdf6100f63b998583f9f7aaa146d30a354da9a1",
+  "assets-src/items/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png": "7272d401f39036be64d6a42933a484dba6c49583f80e6a459b6aefda50226bcc",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV7-1 - Clean - 1254x1254.png": "714d076ad71655c8dc3132b809ab4a79bdd924c70cc449eece19bd064cfee65d",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV6-4 - Clean - 1254x1254.png": "a184e89b1973f5ecd613882fb0904fd962d5ec5489530c1c77c95b8149748951",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV6-1 - Clean - 1254x1254.png": "a9d45e24c7158d53c7084cafe46b58a816c5db511aed184c4398b9badfc68fa7",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV8-3 - Clean - 1254x1254.png": "34cbd4bc99de806d117b8168ebc78f7c1918832b869baad325e23b6f9bb7d0f0",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV10-3 - Clean - 1254x1254.png": "a3e993445205a951e0c2d90c30a8bd4b7eb0aae829a294ce737721468c41cc19",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV10-2 - Clean - 1254x1254.png": "e70d6cfe8c84075db06407196e52ccd1a478075fe6eeb03df405c489cd31f69c",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV8-1 - Clean - 1254x1254.png": "2cc3ccd758fedaac4ff295d58301915a353eab1c3607ef962b0f292409dd99c6",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV7-4 - Clean - 1254x1254.png": "598eafd4acb2dfae1ae906bf0d5ffd9c15b44b971c327c7750f30314cb38cc20",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV9-3 - Clean - 1254x1254.png": "674f4409f2a8f1030b8bd43a7d6211c6dffd171bc596d0de9f034337cbce50ae",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV6-3 - Clean - 1254x1254.png": "2227d156142caa8aa9ca7f21bccd01f9300c2173367151e05047a2606096bd4e",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV7-3 - Clean - 1254x1254.png": "a405f84a02b13ddedb86cf2840171a6c6e9470d10bb938f14914ea6191c3e783",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV8-2 - Clean - 1254x1254.png": "814b09c46abff940d90647b91cc16b8e57f1c0cf27a8a5628e430dbc7725288b",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV10-1 - Clean - 1254x1254.png": "2154869cea80b29758df181175dfbcabcbad190f60759c02c7f5f9c10673ba94",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV6-2 - Clean - 1254x1254.png": "153ff869b6adec434ec46425451020053c5aefd3d52a21b2c01742f612a8981c",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV7-2 - Clean - 1254x1254.png": "96919eed83315027833c1ae4e68d618a652ce40c5aed8ae1205679f5fe90ef12",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV9-1 - Clean - 1254x1254.png": "f9e7b08b0c7af9568ca59a5cc915346ad6ae9c52cdb19659b6ad9d40247046ca",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV9-2 - Clean - 1254x1254.png": "53bfd765ae15526fe664f4129eccc4fc113105d6382ce05e3e41548d964f708b",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-EV8-4 - Clean - 1254x1254.png": "5cf647e9d27108f8bca30aee9384d4b26169aedadde548f1659da4c66b13f7cd",
+  "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png": "801dcb97d5352b816d714e5487f15cccd06991a3a3359845c436eaa3e25ae9fa",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-3 - Clean - 1254x1254.png": "17307b04a2c77bf6462950f4d16ac897dd8efa50c35840935f101a281fa17dd3",
+  "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png": "d3edd91204ef9ffc43ff4d520e6173e82d078717b6c80f535bf2e6c6545f5141",
+  "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png": "872faaa51d83d533905656b752b9327c7c859e60ea23e13f59f505592babe9b0",
+  "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png": "44fb64aecbfb3318a617fbd670aa370de3b9fea1b0a78144121b5a5c3573f7f1",
+  "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png": "6c29db7efee03456f893b1259ef95296fc25e432a6165d630a5f20d9c4013d49",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-2 - Clean - 1254x1254.png": "23971a12266ab804c99295c19d06e10fb8dc1a7cfb87d7fcae2502c2423f2ef9",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-FU4-1 - Clean - 1254x1254.png": "69aa54b89e67cacda054d4c81268c9464a2d6af5361c08beeb0b401d14f70cbf",
+  "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-1 - Clean - 1254x1254.png": "5a94d5340f16faed8f6813ffd5c94ee3329f8ca8e15feaab3a9b64e901a521a5"
+ },
+ "sheets": [
+  {
+   "file": "blight_curse.webp",
+   "width": 354,
+   "height": 432,
+   "bytes": 64140,
+   "sha256": "351452cee04ecd3a8ce40970ad6feff101de21f6d7b7731ad148810dabb4639d"
+  },
+  {
+   "file": "cathedral_of_dawn.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 67142,
+   "sha256": "81d01f4f17db6e6f38c98e3eb37e1af85175720ca3e06981bb0363a8221e5023"
+  },
+  {
+   "file": "censer.webp",
+   "width": 326,
+   "height": 414,
+   "bytes": 53328,
+   "sha256": "03a9895c5594f0aec075360564f70ec41060565c765c3cd0d0a2e4092edee9a2"
+  },
+  {
+   "file": "cinder_hatchets.webp",
+   "width": 432,
+   "height": 418,
+   "bytes": 49876,
+   "sha256": "755f3b6c3e712002ad9d03d24ddcd183e591bdcc11ed35082d3099d7964a1205"
+  },
+  {
+   "file": "comet_flail.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 59196,
+   "sha256": "4b2d25a255a0c222f7978b71dad33c09d3cb642d18cb0e7906f30f8852e2e98d"
+  },
+  {
+   "file": "evolved_aegis_of_the_last_keep.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 73624,
+   "sha256": "57fcf5a7cb0767342116103a68af7ad024a5ea5ba33ec1ed8c5dbacfe4075c10"
+  },
+  {
+   "file": "evolved_bow_of_the_long_winter.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 64966,
+   "sha256": "49dfbe099c8db5e157cdefdd145be19623510eddbeb9f698916aed5237c1be5f"
+  },
+  {
+   "file": "evolved_crimson_oath.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 65076,
+   "sha256": "7de04604d9779cefa6e59ea0dcfc938e038f22d3d4159c7f86dcc74dcafc0d62"
+  },
+  {
+   "file": "evolved_doom_bell.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 83502,
+   "sha256": "4d48ff53723a85bdfe024b2d0c70bba5699bce9cc4cfc38a3716fddc3be46e23"
+  },
+  {
+   "file": "evolved_drowned_fen.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 85776,
+   "sha256": "cd3c9c4cea11f9c43594ef18497f4d941495c38c39b229b184c43709ec56c96a"
+  },
+  {
+   "file": "evolved_eye_of_dawn.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 68838,
+   "sha256": "b2e48dbfa087547adb62e71787117b2556dc84bcd96b37ffce2f21d2bc44c087"
+  },
+  {
+   "file": "evolved_hellfire_barrage.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 84758,
+   "sha256": "a8a87c5e886c0c2040595589cf4c8024eae830fa1588b6bf12348342c7d2b3e9"
+  },
+  {
+   "file": "evolved_horn_of_the_long_winter.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 90118,
+   "sha256": "9ce938a58c1cab53add3193fe5d030dfd6cdafc43a9d7868fe3c1f0d42da0f43"
+  },
+  {
+   "file": "evolved_maw_of_the_pit.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 46022,
+   "sha256": "d5ecda7cc7c3caca711305f0e985a8708d41ded931d7bc7eb30d1169c2d34236"
+  },
+  {
+   "file": "evolved_morning_star_of_ruin.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 63162,
+   "sha256": "60e2c7ff60b7446f1aba16f708f768c18d2c2fffef53d49c72e3dca917e7376d"
+  },
+  {
+   "file": "evolved_pestilence.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 76414,
+   "sha256": "4ee4433a8d1a992f667abef1ea22faabe0a293eff4c2fd8d4752489df667697f"
+  },
+  {
+   "file": "evolved_pyre_of_kings.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 99670,
+   "sha256": "938591ffc87993dc713998f5b8a93e61cdaaceeb62e8848994677905c9e84c25"
+  },
+  {
+   "file": "evolved_storm_eagles.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 93606,
+   "sha256": "e53d37fa28c46025fed02bc63b4f23e089dcd9f6065f86f8fdb0d0ea3fdc4af2"
+  },
+  {
+   "file": "evolved_sunderlance.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 46854,
+   "sha256": "0da65c0ccf3cc266b21bf7149e716d60b3637b7a86f51eac336ce2841a1dba03"
+  },
+  {
+   "file": "evolved_thurible_of_judgement.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 80486,
+   "sha256": "246e125348b1ac7384c55e37e0f836b8d6a6f881160f87f23e826a067940642d"
+  },
+  {
+   "file": "evolved_wildfire_volley.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 84878,
+   "sha256": "a87b68237c1b9a82eb20108bb214cb0d21637a784f69fa7516719a8c00af1569"
+  },
+  {
+   "file": "evolved_winters_crescent.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 49810,
+   "sha256": "205c512dd1e668208e2baf4d5939519d95852b2fe053a3be3f65b4f956bdc4ee"
+  },
+  {
+   "file": "evolved_wyrd_stones.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 62020,
+   "sha256": "e66a197cd0bbe4223868e3bfd3118b1b183ad8b62ceec415b3e93a784308251a"
+  },
+  {
+   "file": "fireball.webp",
+   "width": 338,
+   "height": 356,
+   "bytes": 55908,
+   "sha256": "ed84b2a20b8233917ece68904aee0d7ab0b52217907ed833ee3ea360a2a12adb"
+  },
+  {
+   "file": "frost_horn.webp",
+   "width": 368,
+   "height": 432,
+   "bytes": 58500,
+   "sha256": "af1b882c0e3706d67565292735298691fcda4962ce90210eed36ae0015212af0"
+  },
+  {
+   "file": "frostfire_maelstrom.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 111964,
+   "sha256": "82e9d42d7940b9891aa6bec4452d3892a6ea04ad4974cbe226954483df491a0f"
+  },
+  {
+   "file": "greatsword.webp",
+   "width": 320,
+   "height": 432,
+   "bytes": 28242,
+   "sha256": "c1d01972c450c97f2e3b40abe4f15a36cf49f3283b0dd1c3531411b21937b78d"
+  },
+  {
+   "file": "iron_bulwark.webp",
+   "width": 307,
+   "height": 432,
+   "bytes": 63256,
+   "sha256": "31a2ea276e14f11ed98625f1d26ce14896d748b790e62fef5a5034194766e74d"
+  },
+  {
+   "file": "iron_snares.webp",
+   "width": 423,
+   "height": 393,
+   "bytes": 74426,
+   "sha256": "4e3dced930fbe8ebcf4cca450c8c1474781df2c5ba6481bd1df991418aaf99d7"
+  },
+  {
+   "file": "knight_lance.webp",
+   "width": 320,
+   "height": 432,
+   "bytes": 25666,
+   "sha256": "bf120d52cdbc8c3b09f4ad98955dc159d9433f55c822c651e2f1ed55a6b2ad9f"
+  },
+  {
+   "file": "longbow.webp",
+   "width": 228,
+   "height": 432,
+   "bytes": 24474,
+   "sha256": "af56769d1c0a06a255dd4d27e8e6913cbe14925d0defbf3caf829879ff9ff89d"
+  },
+  {
+   "file": "plague_mire.webp",
+   "width": 432,
+   "height": 361,
+   "bytes": 59410,
+   "sha256": "3d204c60a7b268057f0338a71222bec1de0b8469eac98fdc516d4ec14a62bbea"
+  },
+  {
+   "file": "pyre_nova.webp",
+   "width": 365,
+   "height": 358,
+   "bytes": 69030,
+   "sha256": "8876c60d0bf7e1b2933cfd46eb37a75cb0534b86b8dcaca4c6bdd274267a5e69"
+  },
+  {
+   "file": "relic_barding.webp",
+   "width": 416,
+   "height": 404,
+   "bytes": 71098,
+   "sha256": "7166bb444c3cf78b0f3771d5e93cc290a373cb5acfdac1fb02e56db23dd4d231"
+  },
+  {
+   "file": "relic_fletching.webp",
+   "width": 414,
+   "height": 397,
+   "bytes": 54114,
+   "sha256": "c435cbeeca2067ca8b299aaa1bff74593209482244d81e3e5a6231fa7fa9187c"
+  },
+  {
+   "file": "relic_gamblers_bones.webp",
+   "width": 406,
+   "height": 372,
+   "bytes": 45496,
+   "sha256": "a877354122eb9c1ab7fc8cf1ce261acfd2e090309409070153ce25464bfba87b"
+  },
+  {
+   "file": "relic_gilded_spurs.webp",
+   "width": 432,
+   "height": 317,
+   "bytes": 49064,
+   "sha256": "b182cc16f4fc6411ad2ec2e32327e9c9935711c3988527b245c09be39d004f89"
+  },
+  {
+   "file": "relic_grimoire.webp",
+   "width": 432,
+   "height": 395,
+   "bytes": 78248,
+   "sha256": "9afdf26ebebfd70c37f1455d72af4854ca12b8eadfe6114adfb26c88bf0de549"
+  },
+  {
+   "file": "relic_hourglass.webp",
+   "width": 245,
+   "height": 429,
+   "bytes": 63862,
+   "sha256": "8844b41de9e34ede5ba7e47ce3aea8f7e4097217a5bf1bf2348899dd2b9b5169"
+  },
+  {
+   "file": "relic_lodestone.webp",
+   "width": 418,
+   "height": 381,
+   "bytes": 69512,
+   "sha256": "79ecb6d73c7bbeeb8d4d3f61557e81ad6931d8aba218f152c526863bd3126b27"
+  },
+  {
+   "file": "relic_quiver.webp",
+   "width": 428,
+   "height": 432,
+   "bytes": 50924,
+   "sha256": "818ecaa7dcb387861ba4bc768d58e72c99eaa841eebab53b45f53fb46a46595b"
+  },
+  {
+   "file": "relic_reliquary.webp",
+   "width": 186,
+   "height": 432,
+   "bytes": 44642,
+   "sha256": "134db314bc488a800f89de09d67203d3a8285e8789d1ec7187442fca27075b2b"
+  },
+  {
+   "file": "relic_scholars_crown.webp",
+   "width": 432,
+   "height": 310,
+   "bytes": 67034,
+   "sha256": "c8223c039b1bbf6b14ac492bef21fb04e525e9e26dc65293dd72d2a4c0f47d56"
+  },
+  {
+   "file": "relic_trolls_heart.webp",
+   "width": 402,
+   "height": 417,
+   "bytes": 75958,
+   "sha256": "7b1fd16b7b89753466ad5a6cc5ef7b4058ce2101cac4790004eb5e47dce778e1"
+  },
+  {
+   "file": "relic_whetstone.webp",
+   "width": 432,
+   "height": 365,
+   "bytes": 45364,
+   "sha256": "2ace2e50077f44dcc44cd35c196a29aaac78bb9496171ad6910111ea73c9ba9c"
+  },
+  {
+   "file": "rime_glaive.webp",
+   "width": 432,
+   "height": 394,
+   "bytes": 37160,
+   "sha256": "c48dc91bebc5eddb268251733d46fb731ce3fb573a39292452f49a3516d0fa45"
+  },
+  {
+   "file": "rune_stones.webp",
+   "width": 315,
+   "height": 351,
+   "bytes": 45606,
+   "sha256": "f7649895f3d6ccd37c219dcd12f44840ad229e9a5f2a80b88d8aa183ce049cbc"
+  },
+  {
+   "file": "saints_ray.webp",
+   "width": 386,
+   "height": 394,
+   "bytes": 53824,
+   "sha256": "4e60402ff08a415623e68b77153ef1ecdbe13911cb98c562513606e6c0a0aa6f"
+  },
+  {
+   "file": "spiked_flail.webp",
+   "width": 339,
+   "height": 432,
+   "bytes": 48934,
+   "sha256": "beb1a206ae5221778c1c144bfdad1fce716bb34b041e69cc0fb0acc8c290d608"
+  },
+  {
+   "file": "storm_falcons.webp",
+   "width": 428,
+   "height": 432,
+   "bytes": 68206,
+   "sha256": "8d3f03b27e188df26ece6e9ca44714379fe585ca88363be434e5c9e923b81a34"
+  },
+  {
+   "file": "stormward_snares.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 74874,
+   "sha256": "44397c9ad07f17a163f8a9f1228a0821a5430716ae2fdb045618d16852536865"
+  },
+  {
+   "file": "the_wild_hunt.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 55964,
+   "sha256": "e26456b8611b2bdb1240378cf1b51f8593aa137dae5e2302cc8a1782341c08a5"
+  },
+  {
+   "file": "thunder_bell.webp",
+   "width": 317,
+   "height": 383,
+   "bytes": 50316,
+   "sha256": "07f4a72b681f44551283a5f6dea8df5c38e0d5dcf2f94e7849383f9fc9ab5f61"
+  },
+  {
+   "file": "unbroken_charge.webp",
+   "width": 432,
+   "height": 432,
+   "bytes": 52530,
+   "sha256": "8167429e06e7a5e9f9ce58a18f8f700c4236cb4045bd5c760c5d0592479d92c9"
+  }
+ ],
+ "frames": {
+  "blight_curse/whole": {
+   "sheet": 0,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "cathedral_of_dawn/whole": {
+   "sheet": 1,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-FU4-2 - Clean - 1254x1254.png"
+   ]
+  },
+  "censer/whole": {
+   "sheet": 2,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "cinder_hatchets/whole": {
+   "sheet": 3,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "comet_flail/whole": {
+   "sheet": 4,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_aegis_of_the_last_keep/whole": {
+   "sheet": 5,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV7-1 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_bow_of_the_long_winter/whole": {
+   "sheet": 6,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV6-4 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_crimson_oath/whole": {
+   "sheet": 7,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV6-1 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_doom_bell/whole": {
+   "sheet": 8,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV8-3 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_drowned_fen/whole": {
+   "sheet": 9,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV10-3 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_eye_of_dawn/whole": {
+   "sheet": 10,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV10-2 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_hellfire_barrage/whole": {
+   "sheet": 11,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV8-1 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_horn_of_the_long_winter/whole": {
+   "sheet": 12,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV7-4 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_maw_of_the_pit/whole": {
+   "sheet": 13,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV9-3 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_morning_star_of_ruin/whole": {
+   "sheet": 14,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV6-3 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_pestilence/whole": {
+   "sheet": 15,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV7-3 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_pyre_of_kings/whole": {
+   "sheet": 16,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV8-2 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_storm_eagles/whole": {
+   "sheet": 17,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV10-1 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_sunderlance/whole": {
+   "sheet": 18,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV6-2 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_thurible_of_judgement/whole": {
+   "sheet": 19,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV7-2 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_wildfire_volley/whole": {
+   "sheet": 20,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV9-1 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_winters_crescent/whole": {
+   "sheet": 21,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV9-2 - Clean - 1254x1254.png"
+   ]
+  },
+  "evolved_wyrd_stones/whole": {
+   "sheet": 22,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-EV8-4 - Clean - 1254x1254.png"
+   ]
+  },
+  "fireball/whole": {
+   "sheet": 23,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "frost_horn/whole": {
+   "sheet": 24,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "frostfire_maelstrom/whole": {
+   "sheet": 25,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-3 - Clean - 1254x1254.png"
+   ]
+  },
+  "greatsword/whole": {
+   "sheet": 26,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "iron_bulwark/whole": {
+   "sheet": 27,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "iron_snares/whole": {
+   "sheet": 28,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "knight_lance/whole": {
+   "sheet": 29,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "longbow/whole": {
+   "sheet": 30,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "plague_mire/whole": {
+   "sheet": 31,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "pyre_nova/whole": {
+   "sheet": 32,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "relic_barding/whole": {
+   "sheet": 33,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_fletching/whole": {
+   "sheet": 34,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_gamblers_bones/whole": {
+   "sheet": 35,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_gilded_spurs/whole": {
+   "sheet": 36,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_grimoire/whole": {
+   "sheet": 37,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_hourglass/whole": {
+   "sheet": 38,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_lodestone/whole": {
+   "sheet": 39,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_quiver/whole": {
+   "sheet": 40,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_reliquary/whole": {
+   "sheet": 41,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_scholars_crown/whole": {
+   "sheet": 42,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_trolls_heart/whole": {
+   "sheet": 43,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png"
+   ]
+  },
+  "relic_whetstone/whole": {
+   "sheet": 44,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png"
+   ]
+  },
+  "rime_glaive/whole": {
+   "sheet": 45,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "rune_stones/whole": {
+   "sheet": 46,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "saints_ray/whole": {
+   "sheet": 47,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "spiked_flail/whole": {
+   "sheet": 48,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "storm_falcons/whole": {
+   "sheet": 49,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "stormward_snares/whole": {
+   "sheet": 50,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-2 - Clean - 1254x1254.png"
+   ]
+  },
+  "the_wild_hunt/whole": {
+   "sheet": 51,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-FU4-1 - Clean - 1254x1254.png"
+   ]
+  },
+  "thunder_bell/whole": {
+   "sheet": 52,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png"
+   ]
+  },
+  "unbroken_charge/whole": {
+   "sheet": 53,
+   "from": [
+    "assets-src/items/original/Rouge lite Game - Round 4 WE-FU3-1 - Clean - 1254x1254.png"
+   ]
+  }
+ },
+ "memoryBytes": 35410816
+}
