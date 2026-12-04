@@ -723,6 +723,7 @@ export type SettingName =
   | "relic_scholars_crown"
   | "relic_trolls_heart"
   | "relic_whetstone"
+  | "revive_aura_across_L"
   | "revive_boss_rest_s"
   | "revive_charges"
   | "revive_health"
