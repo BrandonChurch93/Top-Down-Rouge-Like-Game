@@ -2,6 +2,29 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## HELPER ROWS rev 2: rev 1 merged with the landed main 43ae4af6 (T37) (Dec 4, 2026, 1:24 AM MT)
+
+Code 05ced64b0984b5aecb2758e3e872f1c8024922e1 = rev 1 (47b8f49d) merged with origin/main 43ae4af6, no
+conflict; the rev is the commit that adds this section. The merge moved none of my five files (MEASURED
+`git diff --stat 47b8f49d 05ced64b -- <the five>`: empty) and 11 other files of src/sim/enemies and
+tests/sim/enemies (the landing's). Over the landed main the branch differs in my five files alone
+(MEASURED `git diff --name-only origin/main 05ced64b`).
+
+MEASURED on 05ced64b: `npx tsc --noEmit` exit 0; quick list `npx vitest run tests/sim/enemies
+tests/engine-math.test.ts tests/no-clock.test.ts`: 100 files, 100 passed; 1597 tests, 1579 passed, 17
+skipped (the clauses of l.410, the data naming neither measure), 1 todo.
+MEASURED on a scratch tree never pushed (53d3515e = 05ced64b + DV33 4fc5848f), the same quick list: 100
+files, 100 passed; 1597 tests, 1596 passed, 0 skipped, 1 todo: the 17 run there and are green.
+No whole run on the merge: the lead's word of 1:11 AM MT (the whole run of 12:46 to 1:08 AM MT on 095739ef
+stands for the code where the merge moves no file of mine). That run was alone on this machine; so was the
+union's of 12:23 to 12:45 AM MT. The hand-patched scratch run of 11:57 PM to 12:19 AM MT was worked beside
+(my quick runs): by the lead's rule of 1:22 AM MT it is thrown away, and "no stored ride moved" stands on
+the union's run alone (812 files, the 8 reds all of facing_flip_s).
+
+The lead's rulings of 1:11 AM MT: QUESTION 1, the skip stays for t38 behind DV33; OWED FOR T39 on t38's
+landed main: the skip comes out, red control shown. QUESTION 2: my pick stands. The four picks go to the
+manager. `fac931de` in t38's list is an ancestor of this rev, not a rev of its own.
+
 ## HELPER ROWS rev 1: O36, the War Banner's seeking; of O35, the Back Kick's way out (Dec 4, 2026, 1:10 AM MT)
 
 Branch agent/helper-enemies over main c4b8418a. Code 095739eff08dee561e675bcef6184b02dbb445ac; the rev is the
