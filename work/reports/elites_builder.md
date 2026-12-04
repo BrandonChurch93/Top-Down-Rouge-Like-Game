@@ -2,6 +2,84 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## O942, does an elite Boar Raider say its tell on the four judged rides; ELITES 20 handed in (Dec 4, 2026, 1:48 AM MT), branch agent/elites, the hand-in ae1f677a (this commit over it holds the report and one measure script, no rule and no test)
+
+ELITES 20, THE HAND-IN (the section below holds the rev). The lead's landing mail of 1:22 AM MT: T37 landed as it
+stood, origin/main 43ae4af6. agent/elites ae1f677a = 4d911ac1 + main 43ae4af6 (merged, never rebased), mailed
+to the lead at 1:33 AM MT with the picture and to D at 1:35 AM MT. MEASURED on ae1f677a:
+- `tsc --noEmit` exit 0; the quick list 102 files, 1651 tests passed, 1 todo, 0 failed (39.78 s);
+- the 15 test files under tests/ that read replays/ or judged/: 15 passed, 281 tests (97.82 s);
+- `npm run replay` exit 0, ended 1:46 AM MT: 7 of 7 replays equal at every checkpoint and at the end, and at
+  30, 60 and 120 pictures a second (the four judged rides and the three of replays/). The elite Boar measure
+  below ran beside it; it is no timed run.
+- So the rule moves no stored ride of the landed main.
+STATED by the lead, 1:41 AM MT: ae1f677a is in t38's list; the kit's limit that made my whole run red is named
+60,000 ms by KIT 18 in the same trial; Q1 (the relics' slots) and Q2 (all 32 cards, and the crowd's) go to the
+manager with his picks (all cards in the end, staged, red first, with the count by card; the slots' rectangles
+handed to the rules by the contract, never guessed); "Until his word nothing more is built on it."
+STATED by the lead, 1:48 AM MT: the scene's count on the four judged rides agrees: 65 Heavy Cleave tells, 0
+begun with a part under the strip; in 5 a part came under it at a later tick (the camera moved over a
+standing mark). That later tick is not asked by my rule, which asks the tick a tell begins.
+BUILD-41B 6: (a) is D's (the lead's mail of 1:26 AM MT; the entry edge is chosen in src/sim/director/index.ts);
+I build nothing of it. My line to D on the plan's lines beyond l.18's first clause went at 1:35 AM MT. (c) is
+answered in the hand-in mail: built for the Heavy Cleave alone (play.ts l.999 inFull, asked at l.1708 and
+l.1652); not built for the hand's other 31 cards, for a piece that hangs below hudTop, or for the crowd's
+cards (src/sim/enemies/index.ts l.1464 mayStart asks on screen only).
+
+O942, THE MEASURE (the lead's mails of 12:34 AM and 1:22 AM MT; nothing is changed by it). MEASURED by
+tests/sim/enemies/elites/measure/elite-boar.mjs, a replay of each of the four judged rides of LA1.1, seed
+20261202 (judged/ of main 43ae4af6), on the tree ae1f677a, 1:31 AM MT; the committed script run again on the
+sideways phone's ride gives the same record, field for field.
+- NO elite Boar Raider says its tell on any of the four rides.
+- A ride holds 2 elite Boar Raiders, seen as 3 bodies: the first comes at tick 10800, leaves alive at the
+  boss's warning at tick 18000 and comes back with its health; the second comes later and is killed.
+- None is ever inside the card's range: the nearest, centre to centre, is 0.957 to 1.417 L against the range
+  of Raking Pair's When (ENEMIES-behaviours.md l.92, the data's rangeL of the body's card); none touches the
+  knight (the two radii).
+- Every tick in pursuit, on screen and past the grace, waits on the range alone: no tick on a cooldown, none
+  held back, none `ready` (so the cap, the bearing and the land's place never refused it).
+
+| window | body | came (tick) | gone (tick) | lived (s) | health, first to last | on screen (ticks) | nearest (L) | in range (ticks) | touching (ticks) | waits: off screen / grace / held back / cooldown / range / ready | mean speed, body / knight (L/s) | knight the slower (ticks) | tells |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| wide | 1 | 10800 | 18000 | 120.7 | 550.5 to 443.5 | 6706 | 1.347 | 0 | 0 | 534 / 24 / 0 / 0 / 6682 / 0 | 2.33 / 3.95 | 105 | 0 |
+| wide | 2 | 23363 | 26907 | 59.4 | 443.5 to 17.0 | 3411 | 1.115 | 0 | 0 | 153 / 24 / 0 / 0 / 3387 / 0 | 2.37 / 3.84 | 165 | 0 |
+| wide | 3 | 32332 | 34885 | 43.9 | 693.9 to 16.6 | 2596 | 1.132 | 0 | 0 | 39 / 25 / 0 / 0 / 2571 / 0 | 2.23 / 3.89 | 73 | 0 |
+| iPad | 1 | 10800 | 18000 | 120.7 | 550.5 to 374.3 | 6566 | 1.226 | 0 | 0 | 674 / 49 / 0 / 0 / 6517 / 0 | 2.30 / 3.90 | 164 | 0 |
+| iPad | 2 | 23390 | 26068 | 45.3 | 374.3 to 1.5 | 2439 | 1.417 | 0 | 0 | 280 / 25 / 0 / 0 / 2414 / 0 | 2.39 / 3.70 | 217 | 0 |
+| iPad | 3 | 32359 | 36672 | 72.5 | 693.9 to 10.4 | 4290 | 1.147 | 0 | 0 | 63 / 25 / 0 / 0 / 4265 / 0 | 2.39 / 3.87 | 161 | 0 |
+| upright phone | 1 | 10800 | 18000 | 120.7 | 550.5 to 407.4 | 6378 | 1.116 | 0 | 0 | 862 / 24 / 0 / 0 / 6354 / 0 | 2.27 / 3.91 | 176 | 0 |
+| upright phone | 2 | 23597 | 31483 | 133.1 | 407.4 to 16.0 | 6927 | 1.125 | 0 | 0 | 1060 / 50 / 0 / 0 / 6877 / 0 | 2.36 / 3.87 | 286 | 0 |
+| upright phone | 3 | 32566 | 35919 | 58.6 | 693.9 to 7.2 | 2815 | 1.402 | 0 | 0 | 702 / 24 / 0 / 0 / 2791 / 0 | 2.31 / 3.77 | 221 | 0 |
+| sideways phone | 1 | 10800 | 18000 | 121.0 | 550.5 to 346.1 | 6668 | 0.957 | 0 | 0 | 592 / 19 / 0 / 0 / 6649 / 0 | 2.29 / 3.96 | 89 | 0 |
+| sideways phone | 2 | 23744 | 24735 | 17.6 | 346.1 to 0.1 | 1007 | 1.044 | 0 | 0 | 46 / 26 / 0 / 0 / 981 / 0 | 2.40 / 3.72 | 75 | 0 |
+| sideways phone | 3 | 32713 | 34070 | 23.6 | 693.9 to 13.4 | 1392 | 1.229 | 0 | 0 | 26 / 6 / 0 / 0 / 1386 / 0 | 2.33 / 3.93 | 58 | 0 |
+
+| window | regular Boar Raiders | came in range | told (bodies) | tells | elite Boar Raider tells | elite Gargoyle Hound tells | Ironclad Captain tells |
+|---|---|---|---|---|---|---|---|
+| wide | 1509 | 84 | 47 | 47 | 0 | 10 | 69 |
+| iPad | 1492 | 90 | 52 | 53 | 0 | 12 | 77 |
+| upright phone | 1977 | 68 | 40 | 40 | 0 | 5 | 70 |
+| sideways phone | 2015 | 75 | 42 | 42 | 0 | 3 | 51 |
+
+- RULES OR RIDES: the rides, on a narrow rule. The judged rider rides at a mean of 3.70 to 3.96 L/s and the
+  elite walks at 2.23 to 2.40 L/s; a Walk body reaches a rider at that gait only where he rides into it. Of
+  the regular Boar Raiders of the same rides 68 to 90 of 1492 to 2015 came in range. The narrow part: an
+  elite's body and the knight's touch at the sum of enemy_elite_body_radius_L and rider_body_radius_L, and the
+  card's range lies a little past it; a regular's body leaves several times as much (the radii and the range
+  are read by the script from the data: the record's `radius`, `regulars.radius`, `riderRadius`, `rangeL`). STATED by the bodies' painter: with a rider that meets it, it tells.
+  STATED by the lead (D's read on the bed's ride, EveryTickRider, to tick 33,227): there too 0 ticks in
+  range, least distance 3.908 L: "the reason is the chase, not the 0.06 L".
+- UNKNOWN: whether anything but the chase keeps the elite's larger body off the knight (the crowd's soft
+  separation, a push); D owes the lead that line.
+- MY READING: no fault of the rules against a line I can name. l.92 sets the When; l.676 gives a slot of A to
+  D "the elite move from that behaviour's card"; no line says a ride must show it. l.88's "geometry
+  unchanged" on a body of the elite's radius makes the elite's own card a near-touch card: a question of the
+  plan's numbers for the manager. The body is D's (src/sim/enemies/index.ts aim), not the second hand's.
+- This commit is not mailed as a rev: ae1f677a stays in t38's list as it is; the script and these lines ride
+  with my next rev.
+- A correction of my mail of 1:34 AM MT: the first body's life is 120.7 s on three windows and 121.0 s on the
+  sideways phone (I wrote 120.7 s for all four).
+
 ## ELITES 20, the Heavy Cleave begins only with its whole painted fan in sight (the mapper's row O879 b) (Dec 4, 2026, 12:30 AM MT), branch agent/elites, code rev 6d3aadd8 (the rule and its test: a00f30af)
 
 The lead's row of Dec 3, 2026, 10:17 PM MT (his ruling of 10:09 PM MT; ENEMIES-behaviours.md l.37): "MEASURE
