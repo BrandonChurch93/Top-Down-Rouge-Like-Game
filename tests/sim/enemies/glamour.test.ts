@@ -850,6 +850,43 @@ describe('Fae Glamour: the step', () => {
     expect(steps(bed)).toEqual([]);
   });
 
+  // The Huntsman's line of the cue (game-plan/sound/cues.tsv, L078, "Huntsman of the Glade: Glamour copy steps
+  // (thread-snap)"; the sound's finding by the lead's mail of Dec 4, 2026, 4:50 AM MT: his line had no
+  // sender while the rule named the three regulars alone). The sender is the rule's one line in `start`, for
+  // every carrier: his hand asks the rule's start through the frame (Host.ruleStart; the elites' side, its
+  // tests/sim/enemies/elites/glamour-pair.test.ts), and here the test asks it as that hand does.
+  it('the Huntsman of the Glade\'s step says the word once, by his own number and his body\'s id, and one line of the data\'s cues listens for that body\'s step (ENEMIES-behaviours.md l.601, "the same ... cues")', () => {
+    const bed = bedAt();
+    const v = bed.state.view;
+    const e = bed.put(idOf(bed, HUNTSMAN), 'namedElite', { x: v.x + (v.w * 3) / 8, y: v.y });
+    bed.step(graceTicks(bed) + 1 + appearTicks(bed));
+    const h = copyOf(bed.state, e)!;
+    // His copy stands whole and no card of his has begun: he is still past his Spear-Vault's range.
+    expect([glamourStage(e), formed(bed.state, h), keysOf(e).st]).toEqual(['copy', true, 'move']);
+    expect(gap(e.pos, bed.state.rider.pos)).toBeGreaterThan(eliteNumber(SPEAR_VAULT, 'range_L'));
+    expect(steps(bed)).toEqual([]);
+    const host = hostOf(bed.state, bed.ctx);
+    // Asked by the test's hand between two steps, the word is read where the bed's own step reads it
+    // (driver.ts: the context's taken events).
+    const word = (): SimEvent[] => bed.ctx.takeEvents().filter((ev) => ev.type === 'enemyBeat' && ev.beat === 'copyStep');
+    expect(glamour.start!(bed.state, bed.ctx, host, e, () => [])).toBe(true);
+    expect(glamourStage(e)).toBe('step');
+    const said = word();
+    expect(said).toHaveLength(1);
+    expect(said[0]).toMatchObject({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'copyStep' });
+    // Asked again in the step, it says nothing more; nor does the walk to the copy.
+    expect(glamour.start!(bed.state, bed.ctx, host, e, () => [])).toBe(false);
+    expect(word()).toEqual([]);
+    bed.step(1);
+    expect(steps(bed)).toEqual([]);
+    const key = [e.body, 'copyStep'].join(SOUND_KEY_JOIN);
+    const cues = Object.keys(soundTriggers.cues).filter((cue) => soundTriggerLines(cue).some((l) => l.trigger === 'enemyBeat' && l.key === key));
+    expect(cues).toHaveLength(1);
+    // The same cue as the three regulars' step (l.601): one cue, four bodies.
+    const regulars = GLAMOUR_CARRIERS.map((name) => [idOf(bed, name), 'copyStep'].join(SOUND_KEY_JOIN));
+    for (const k of regulars) expect(soundTriggerLines(cues[0]!).some((l) => l.key === k), k).toBe(true);
+  });
+
   it.each(GLAMOUR_CARRIERS.map((n) => [n]))('%s steps to its copy and tells from there', (name) => {
     const { bed, e, h, point } = stepping(name);
     const from = { ...e.pos };
