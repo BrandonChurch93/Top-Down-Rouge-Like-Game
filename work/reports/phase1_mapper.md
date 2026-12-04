@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 90, PUSHED, not handed in: L1's mail and nine reports of the fetch of 12:42 PM laid (Dec 4, 2026, 1:44 PM MT)
+
+- `agent/phase2-map` b203f9ee9bd4bfef02a98bfb9d0387c2878214c5 (OWED rev 90, written 1:40 PM MT, one commit over rev 89 777eb104ee540131b2ecb275dd1ed896b44c642c). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:44 PM MT). No fetch since rev 84's; heads named newer than that fetch are MEASURED by `git ls-remote` alone and their trees are not read.
+- COUNTS (MEASURED by the script that writes the file): 814 open rows of 1,232 ids; 0 new; 0 closed; 18 rows of rev 89 changed; 4 rows under another wait than in rev 89.
+- BY WAIT (MEASURED, the same script): the lead 330, nothing 225, another owner 143, not owed 51, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- L1'S MAIL OF 1:35 PM MT LAID (O1211, O1230): LORD 32 63c7516b handed to the lead; the third lord's wait writes the contract's key of R110; a lord's gate ends the Bleed and the Burn, which L1 names R111 (in no file of main that I read). Nothing closed, by L1's own word.
+- NINE OF THE 16 REPORTS LAID: whole, B's, Q8's, DATA's, C2's, L2's, S1's; in part, Q4's, Q7's, Q3B's. Each is its owner's union with `trial/t39` 0592589f, its whole run alone red in the trial's one file alone where the report gives one (STATED by each owner; none run by me).
+- MOVED, each to the lead, to take for the round after: O1211 (LORD 32), O1188 (KIT 25 d951a479, handed in by Q8's mail of 12:37 PM MT), O1200 (DV39 on the trial's head, e4ee21c1), O192 (C2's union a10abb5e). Whether B's, DATA's and C2's unions were handed in by mail is in no line I hold; the rows say so.
+- NOT DONE: seven reports of that fetch (Q1's, Q2's, C's, Q3's, L1's, K1's, D's; C's and L1's and the head of Q3's read after this rev was begun, not laid) and the rest of the three read in part; the lead's ledger and its mails 32 to 45 to the manager; a fetch after the hand-ins' hour; no whole run on this rev (over rev 83's union it holds files of record and `work/OWED.md` alone). No new clone, no archive, no new worktree.
+
 ## OWED rev 89, PUSHED, not handed in: the rest of update 25 laid from the file of main; S1's mail laid; one row closed (Dec 4, 2026, 1:37 PM MT)
 
 - `agent/phase2-map` 777eb104ee540131b2ecb275dd1ed896b44c642c (OWED rev 89, written 1:33 PM MT, one commit over rev 88 397afdbb83a42016ee2d4d290f63ce9a30ccd0c7). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:37 PM MT). No fetch since rev 84's. One mail came while the file was being written, L1's of 1:35 PM MT, low (LORD 32 63c7516b handed to the lead; R110's and R111's lords' half; nothing closed): not laid in this rev, it is rev 90's.
