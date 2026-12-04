@@ -3,6 +3,31 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS 21 FINAL for the larger trial: the gates' main merged (Dec 4, 2026, 10:30 to 10:34 AM MT)
+
+The lead's mail of 10:30 AM MT: the gates are landed, main c4e49921194f085fe13acf34129f40f56903ac34; the
+larger trial's list closes 11:15 AM MT; "merge this main into it, tsc, your quick list alone, and mail me
+the FINAL FULL SHA by the close, with one line on whether it moves a stored ride". Fetched, merged by
+`git merge --no-ff origin/main` (66297524, no conflict, the trailer at its end).
+MEASURED on 66297524, 10:31 to 10:32 AM MT, alone: `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs
+--check` exit 0; `npx vitest run tests/world/marks tests/sim/rider/walls-clip.test.ts`: 13 files, 739
+passed, 0 failed (the marks' 12 files 720, and the rider's file that was 4 red before the gates: 19 passed);
+50.82 s. No whole run on this main (the lead: "no third whole run"); the whole run of this code is (b) below,
+on the scratch 4a228cd1: 901 files, 13,676 passed, 0 failed.
+A STORED RIDE: none moved by the marks (STATED: the rev's own files are src/world/marks, tests/world/marks,
+the proofs and this report; a painter writes no state). Beside them the branch differs from this main only
+by the contract's 4f8615a4 (11 files of src/contracts, src/sim/contract, tests/sim/contract and
+work/INTEGRATION.md: MEASURED by `git diff --stat origin/main HEAD` with my folders left out), which is A's
+to speak for and rides in contract-t39.
+A's ANSWER ON R95 (9:14 AM MT; for the round after the larger trial): my three parts taken as they stand, and
+four points of A's: (1) the name `paintCut`, not `stops`; (2) the ring by its wall's inner FACE; (3) the
+boxes are the solids the clip is cut by and no others (a map's wall, and a gate as the wall; never a pillar,
+a prop or a barrier), only those that reach the grown mark; (4) wedges only where the hazard carries the
+walls' clip and its shape has a point to be shadowed from (a circle, a ring, a sector; a lane carries boxes
+alone), r up to size and the outset; `cut` stays for the scene's stand-in. "A place is painted if it lies in
+the grown mark, inside `ring` where one is given, in a wedge where wedges are given, in no box, and not in
+`hole`." MY PICK: yes to all four; said to A when the round opens.
+
 ## PAINT AT A WALL, SUMMONS, STAND-INS: the lines the lead asked (Dec 4, 2026, 7:47 to 8:50 AM MT). No rev.
 
 Asked 7:47 AM MT (the scene's measure on LA7.7, the Moth's Swoop: the lane's round end lies over the ring's
