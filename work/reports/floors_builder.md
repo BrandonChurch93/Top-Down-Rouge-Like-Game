@@ -2,7 +2,7 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
-## 2:10 PM MT, Dec 4: THE WALL CUT INTO WALL AND FOOT (the lead's ruling of 1:25 PM MT), and THE FIFTEENTH SHEET: a mark at a wall's foot, before and after. By script, no take, no new picture.
+## 2:06 PM MT, Dec 4: THE WALL CUT INTO WALL AND FOOT (the lead's ruling of 1:25 PM MT), and THE FIFTEENTH SHEET: a mark at a wall's foot, before and after. By script, no take, no new picture.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
 
@@ -18,7 +18,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - A FRESH EYE WOULD FAULT, after: (1) at the upper wall the shade no longer falls on the mark, the wash is as bright at the foot as in the open; (2) stones and flowers under a wash lose their colour; (3) at the lower wall and lower rail a mark that laps the wall ends in a hard straight cut at the face; (4) the stand-in marks are not clipped and show again past the upper wall.
 - TAKES: none made. Walls: 6 made, 6 kept working, 0 approved, model gpt_image_2_6_sunburst; the tripwire of 12 is far off.
 - NOT DONE: R116 (the scene's); the pack (Q1's: 17 new frames, 17 pieces cut smaller); the left and right wall and the corners on a sheet (measured by the tool, on no still); the deck's mend sheet (next); the pillar pass (after R93); the ring's wall.
-- The checks and the whole run: in the block of the hand-in above, when run.
+- The checks and the whole run on this rev: in the mail of the hand-in, and in a block above this one once run.
 
 ## 1:24 PM MT, Dec 4: THE MEASURE ASKED AT 1:09 PM MT: what of a wall's or a gate's picture lies INSIDE the ground's bounds (R99's order: walls and gates after the marks, under every body; R106's bounds). No new picture. NOT 0.
 
