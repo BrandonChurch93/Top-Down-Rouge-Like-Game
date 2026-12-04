@@ -126,6 +126,18 @@ describe('the Defeat', () => {
       expect(core.screen().id, window).toBe('main_menu');
     }
   });
+  // The layout's ground is a plain floor under two placeholders of a painting the build does not hold
+  // (game-plan/SCREENS-run.md l.856, LR75); the ended run stands under the screen, as under the Victory.
+  it('lays no ground of its own over the ended run: nothing drawn covers the whole window, and no placeholder is drawn', () => {
+    for (const window of WINDOWS) {
+      const core = defeated(window);
+      expect(core.screen().id, window).toBe('defeat');
+      const lay = core.layout();
+      const whole = composed(core).items.filter((item) => 'rect' in item && item.rect.width >= lay.widthPx && item.rect.height >= lay.heightPx);
+      expect(whole, window).toEqual([]);
+      expect(composed(core).items.flatMap((item) => ('text' in item && /^(Defeat art|Defeat background)/.test(String(item.text)) ? [item.text] : [])), window).toEqual([]);
+    }
+  });
   it('has no Next (game-plan/GAME-PLAN-exact-rules.md l.110)', () => {
     const core = defeated();
     expect(core.act(NEXT)).toBe('none');

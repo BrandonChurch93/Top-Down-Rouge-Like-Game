@@ -94,6 +94,16 @@ function bindResults(elements: LayoutElement[], state: State): void {
   // What it opens is the app's (src/app/core.ts): the mount's reveal on a first win, then the World Map.
   if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) el.text_key = CONTINUE;
 }
+/** A ground of the layout whose painting is owed: the record's own plain floor and the placeholders laid on it. */
+const OWED_GROUND = /^(backdrop$|PLACEHOLDER )/;
 export const bind: Binder = (elements, { state }) => {
-  if (state !== null) bindResults(elements, state);
+  if (state === null) return;
+  bindResults(elements, state);
+  // The run has ended and still stands under the screen (Victory's layout lays its panel over the field). Defeat's
+  // layout lays a plain floor and two placeholders, "PLACEHOLDER backdrop owed: Defeat background (LR75)" and
+  // "PLACEHOLDER Defeat art", in the place of a painting the build does not hold.
+  // PICK (game-plan/SCREENS-run.md l.856, "Defeat background (LR75): KEEP AS PICKED", names the painting and no
+  // stand-in for it): until the painting is in a pack the stilled field shows under the panel, as under Victory's,
+  // and no placeholder's fill is drawn over it. Named to the lead Dec 3, 2026, 5:39 PM MT.
+  for (const el of elements) if (el.bleed === true && OWED_GROUND.test(el.name)) el.hidden = true;
 };
