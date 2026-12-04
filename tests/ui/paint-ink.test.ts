@@ -2,6 +2,7 @@
 // colour by code, its shape (alpha) kept; a STAND-IN until it is painted"): the row says `ink: true` and gives
 // `ink_colour`; the painter lays the row's picture and gives every pixel of it that colour, its alpha kept.
 // The made-up names, sizes, boxes and colours of this file are no number and no word of the game.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Item } from '../../src/ui/compose';
 import { COMMITTED, inkMatrix, lay, readRegister, wellShape, type KitRegister, type Piece } from '../../src/ui/kit-register';

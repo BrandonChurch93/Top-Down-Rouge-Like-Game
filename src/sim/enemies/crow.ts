@@ -18,9 +18,13 @@ const BAND = 'crow.band';
 /**
  * The hand's bag on a body: the sweep it flies in (the tick its flock formed); how far its crossing takes
  * it from where it stood at the lock and how far of that it has flown (L); the tick its recovery ends (-1
- * until its crossing has ended).
+ * until its crossing has ended). A body a root stopped in its flight carries `short` 1 beside them from that
+ * tick (written by its name, as the Charger's; absent on any other).
  */
 interface Play extends JsonObject { sweep: number; fly: number; flown: number; rest: number }
+
+/** True for a body a root stopped in its flight: it flies no more of its crossing. */
+const stopped = (o: Enemy): boolean => playOf(o)['short'] === 1;
 
 function playOf(e: Enemy): Play {
   return bagOf<Play>(e, 'crow', () => ({ sweep: -1, fly: 0, flown: 0, rest: -1 }));
@@ -54,6 +58,11 @@ function bandOf(state: State, sweep: number): Hazard | undefined {
 
 function flockOf(state: State, sweep: number): Enemy[] {
   return state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && o.role === ROLE && playOf(o).sweep === sweep);
+}
+
+/** The bodies of a flock that still fly their sweep: all but those a root stopped. */
+function flyingOf(state: State, sweep: number): Enemy[] {
+  return flockOf(state, sweep).filter((o) => !stopped(o));
 }
 
 /**
@@ -138,6 +147,13 @@ function lockSweep(state: State, ctx: Ctx, host: Host, lane: Lane, sweep: number
 }
 
 export const crowSweep: Hand = {
+  // "No knockback during crossing, ordinary push if hit before launch" (l.118; O347; l.28, "Ignore external
+  // push during authored strike travel"): from its launch until the band has reached the far edge no push
+  // moves a body; the tell before the launch keeps the class's push. The frame asks a hand of a body in its
+  // tell or its strike alone (./index.ts, planted): in the flight out past the far edge, after the band's
+  // end, the body stands in 'recover' and takes its class's push as in the Recovery.
+  planted: (e: Enemy): boolean => keysOf(e).st === 'strike',
+
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (): string => SWEEP,
 
@@ -154,7 +170,8 @@ export const crowSweep: Hand = {
     for (const h of state.hazards) {
       if (h.own['hand'] !== BAND || h.phase === 'spent') continue;
       const own = h.own as { sweep: number; x: number; y: number; dx: number; dy: number; len: number };
-      if (flockOf(state, own.sweep).length === 0) {
+      // A band none of whose flock flies on is gone: the flock is gone, or a root stopped the last of it.
+      if (flyingOf(state, own.sweep).length === 0) {
         h.phase = 'spent';
         continue;
       }
@@ -216,6 +233,24 @@ export const crowSweep: Hand = {
       play.fly = band.own['fly'] as number;
       play.flown = 0;
     }
+    if (play.rest < 0 && rooted(state, e)) {
+      // A root in the crossing (O347; l.28: "If Root interrupts a travelling strike, stop the body, clear the
+      // unreached mark immediately and enter Recovery at the stop point"; BALANCE-build.md LR80, "A root
+      // stops travel and nothing else: a tell runs on"; a root that still holds at the launch stops the
+      // crossing on its first tick): the body flies no farther and its Recovery begins where it is. The band
+      // is the flock's and no body's: it slides on before the bodies that still fly, and is cleared on the
+      // tick the last of them is stopped.
+      // PICK (l.118 gives the Recovery "after crossing, harmless and outside the screen" and names none for a
+      // body stopped inside it): the card's own Recovery, where the body stands, and at its end the body
+      // leaves as every crow does (Host.escape: no kill, no reward). The flight out past the far edge, after
+      // the band's end, is the same travel and stops the same way. To undo: this block and `stopped`.
+      play['short'] = 1;
+      play.flown = play.fly;
+      k.st = 'recover';
+      play.rest = tick + ctx.ticks(num(SWEEP, 'recovery_s'));
+      k.until = play.rest;
+      if (band && flyingOf(state, play.sweep).length === 0) band.phase = 'spent';
+    }
     // The band has reached the far edge: from here the flock is harmless (l.118).
     if (k.st === 'strike' && tick >= k.until) k.st = 'recover';
     if (play.rest >= 0) {
@@ -230,10 +265,7 @@ export const crowSweep: Hand = {
     }
     // The crossing: each body flies its heading until the flock's hindmost body is out past the far edge
     // (Lane.fly), the last step cut to end on that place.
-    // "If Root interrupts a travelling strike, stop the body ... and enter Recovery at the stop point" (l.28;
-    // BALANCE-build.md l.108, LR80): a bird a root holds has ended its crossing where it is, as one a wall
-    // stops. The band is the flock's and goes on with the birds that fly.
-    const stepLen = rooted(state, e) ? 0 : Math.min(sweepSpeed() / ctx.data.stepHz, play.fly - play.flown);
+    const stepLen = Math.min(sweepSpeed() / ctx.data.stepHz, play.fly - play.flown);
     let went = 0;
     if (stepLen > 0) {
       went = host.step(e, k.dx * stepLen, k.dy * stepLen);

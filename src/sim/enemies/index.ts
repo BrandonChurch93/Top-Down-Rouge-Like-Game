@@ -976,6 +976,28 @@ function solidsFor(state: State, ctx: Ctx, e: Enemy, def: BodyDef): readonly Sol
 }
 
 /**
+ * True when the goal `to` of a body of radius `r` lies in the solid `met`: it "cannot open" (wayRound).
+ * THE BOUNDARY IS ONE WALL (ENEMIES-behaviours.md l.25: "Walled Courtyard and Bridge have solid boundary
+ * walls"; the lead's ruling of Dec 4, 2026, 9:39 AM MT: "a wall's answer never hangs on its joints"): the
+ * field lays it in pieces, a gate one solid between two stretches of wall (BALANCE-feel.md l.307), and a
+ * Pack Flanker's goal lies in it whenever the knight rides within the side offset of it (goal()). Where
+ * `met` is a piece of the boundary, the goal that lies in ANY piece of it that stops this body lies in the
+ * wall: else a body whose feelers met the stretch beside the piece that held its goal took a turn along
+ * the wall to the joint, where one whole stretch would have let it walk on. A prop or a pillar is asked
+ * alone, as before: the goal in another prop does not open the one in the way.
+ */
+function goalIn(solids: readonly Solid[], met: Solid, to: Vec, r: number): boolean {
+  if (solidGap(met.shape, to.x, to.y, r) < 0) return true;
+  if (!ofBoundary(met)) return false;
+  return solids.some((s) => ofBoundary(s) && solidGap(s.shape, to.x, to.y, r) < 0);
+}
+
+/** A piece of the map's boundary: a wall or a gate of it (the contract's classes; a gate reads as the wall). */
+function ofBoundary(s: Solid): boolean {
+  return s.class === 'wall' || s.class === 'gate';
+}
+
+/**
  * The way a ground body in pursuit takes this tick (BALANCE-feel.md l.331: "lightweight local avoidance
  * (tangent slide plus two forward feeler rays at 1.2 L ahead, steering toward the clearer side)";
  * ENEMIES-behaviours.md l.25: it "walks straight if clear, and otherwise keeps the nearer free side of a
@@ -994,14 +1016,14 @@ function solidsFor(state: State, ctx: Ctx, e: Enemy, def: BodyDef): readonly Sol
  * meets that solid.
  * While it is kept the body walks along the solid's edge where it stands, and comes no nearer to it. A
  * goal that lies in the solid cannot open: the body walks straight at it and the slide takes it as near
- * as the solid lets it.
+ * as the solid lets it (goalIn: for a piece of the map's boundary, the goal in any piece of it).
  */
 function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: number, uy: number, d: number): Vec {
   if (solids.length === 0) return { x: ux, y: uy };
   let met: Solid | null = null;
   if (ai.round !== 0) {
     const kept = solids.find((s) => s.id === ai.roundOf);
-    const shut = kept !== undefined && solidGap(kept.shape, to.x, to.y, e.radius) >= 0 && firstHit([kept], e.pos.x, e.pos.y, to.x, to.y, e.radius) !== null;
+    const shut = kept !== undefined && !goalIn(solids, kept, to, e.radius) && firstHit([kept], e.pos.x, e.pos.y, to.x, to.y, e.radius) !== null;
     if (shut) met = kept;
     else {
       ai.round = 0;
@@ -1020,7 +1042,7 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
       const hit = firstHit(solids, x0, y0, x0 + ux * ahead, y0 + uy * ahead);
       if (hit !== null && (near === null || hit.t < near.t)) near = hit;
     }
-    if (near === null || solidGap(near.solid.shape, to.x, to.y, e.radius) < 0) return { x: ux, y: uy };
+    if (near === null || goalIn(solids, near.solid, to, e.radius)) return { x: ux, y: uy };
     met = near.solid;
     // Which side of the straight way the solid's middle lies on: over 0 the side +1.
     const mid = (met.shape.y - e.pos.y) * ux - (met.shape.x - e.pos.x) * uy;
@@ -1396,6 +1418,39 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
       ai.fy = (state.rider.pos.y - e.pos.y) / r;
     }
   } else e.vel = { x: 0, y: 0 };
+}
+
+/**
+ * Where an elite that fell behind comes back in (BALANCE-feel.md l.400; ENEMIES-elites.md l.18: "it re-enters
+ * at the nearest clear camera edge alive"): the place of the ring round the view nearest where it stands,
+ * the whole body spawn_ring_margin_L past the edge.
+ * For an elite's entry the window's top edge counts as blocked (the manager's BUILD-41B, 6 (a), Dec 4, 2026;
+ * the lead's order of 1:26 AM MT: "it passes to the next clear edge clockwise, with no draw more from the
+ * stream; where no other edge is clear the top is taken as today (no elite is held back for this rule)";
+ * the elite's arrival is a shown thing, the gold arrow, the arrival clip, the grace, and under the plates
+ * none of it is seen). The top edge is the side of the ring that lies above the view's top, whole (the
+ * lead's reading, as the director's aboveTop reads it): a nearest place whose middle is above the view's top
+ * line passes to the right edge, then the bottom, then the left, as the player sees a clock's hand go.
+ * PICK (the order names the edge and no place on it): on the edge it takes, the place nearest where the body
+ * stands, an upright edge's held to the view's top line so that it is never above it. An edge is clear when
+ * the field gives that place back unmoved (contract 2, freePlace) and the body's circle there lies inside
+ * the level's walls (the same test the director's edgeBlocked makes). To undo: the three places below.
+ */
+function eliteBack(state: State, ctx: Ctx, e: Enemy): Vec {
+  const v = state.view;
+  const out = ctx.data.number('spawn_ring_margin_L') + e.radius;
+  const hx = v.w / 2 + out;
+  const hy = v.h / 2 + out;
+  const x = Math.min(Math.max(e.pos.x, v.x - hx), v.x + hx);
+  const at = { x, y: Math.min(Math.max(e.pos.y, v.y - hy), v.y + hy) };
+  const top = v.y - v.h / 2;
+  if (at.y >= top) return at;
+  for (const place of [{ x: v.x + hx, y: top }, { x, y: v.y + hy }, { x: v.x - hx, y: top }]) {
+    if (!insideBounds(state.field.bounds, place.x, place.y, e.radius)) continue;
+    const free = ctx.modules.field.freePlace?.(state, ctx, place, e.radius);
+    if (free === undefined || (free.x === place.x && free.y === place.y)) return place;
+  }
+  return at;
 }
 
 /**
@@ -2130,10 +2185,7 @@ export const enemies: EnemiesModule = {
       if (ai.far < 0) ai.far = tick;
       if (tick - ai.far < delay) continue;
       if (e.form === 'elite' || e.form === 'namedElite') {
-        const out = ctx.data.number('spawn_ring_margin_L') + e.radius;
-        const hx = state.view.w / 2 + out;
-        const hy = state.view.h / 2 + out;
-        e.pos = { x: Math.min(Math.max(e.pos.x, state.view.x - hx), state.view.x + hx), y: Math.min(Math.max(e.pos.y, state.view.y - hy), state.view.y + hy) };
+        e.pos = eliteBack(state, ctx, e);
         e.prev = { x: e.pos.x, y: e.pos.y };
         ai.far = -1;
         // "With a fresh edge cue and arrival grace" (ENEMIES-behaviours.md l.29; ENEMIES-elites.md l.18):

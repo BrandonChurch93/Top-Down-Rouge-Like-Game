@@ -2,7 +2,13 @@
 // seam, on each role where the seam is every role's, on its own role where it is one role's. The signature is
 // the test's own (no land's card): its seconds and lengths are stand-ins of the test, no number of the game.
 // Every expected number of the game is read from the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { kitCardNumber } from '../../../src/data/index';
 import type { Enemy, Shape, Vec } from '../../../src/sim/contract/index';
 import type { Beat, BeatEnd, BeatNow, BeatSeams, BeatsOwn, Ground, Joint } from '../../../src/sim/boss/beat';

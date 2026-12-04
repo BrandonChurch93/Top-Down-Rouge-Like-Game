@@ -264,7 +264,12 @@ export const burrower: Hand = {
       const left = dist(e.pos, { x: play.tx, y: play.ty });
       const stride = host.stride(e, 'Run');
       let ended = left <= 0 || (play.seenAt >= 0 && tick >= play.seenAt);
-      if (!ended) {
+      // A body with no stride goes no step and keeps its bearing (O347): a root that holds it under the soil
+      // (the weapons write a root as no speed, Enemy.slowMult 0; BALANCE-build.md LR80, "A root stops travel
+      // and nothing else") stops the travel, the travel's time runs on to its cap (l.462, "at most 1.20 s"),
+      // and the body breaks out where it stands, on "the bearing sampled at dig start" where it went no way
+      // at all (l.466).
+      if (!ended && stride > 0) {
         const share = Math.min(stride / left, 1);
         const dx = (play.tx - e.pos.x) * share;
         const dy = (play.ty - e.pos.y) * share;

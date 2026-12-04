@@ -2,13 +2,13 @@
 // or, for the few that src/data/ does not name yet, in plan-lines.json (made from game-plan/ by
 // plan-lines.mjs). The fight's own times are the rules' own reading (src/sim/boss/kit.ts), so the picture and
 // the rules cannot part. Nothing is typed.
-import { catalogue, planTable, settingNumber, settings } from '../../../data/index';
+import { catalogue, planTable, rosters, settingNumber, settings } from '../../../data/index';
 import { buildData } from '../../../sim/contract/data';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { kitOf } from '../../../sim/boss/kit';
 import type { Kit } from '../../../sim/boss/kit';
-import type { BodyOfPlan, CodeMotion, Gait } from '../plan';
-import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, lineNumber, regularClipTable } from '../plan';
+import type { CodeMotion, Gait } from '../plan';
+import { GAITS, codeMotionOfRegular, drawnLengthL, edgeAndShadow, lineNumber, regularClipTable } from '../plan';
 import planLinesJson from './plan-lines.json';
 import keysJson from './keys.json';
 
@@ -61,7 +61,7 @@ export function landOf(id: string): number {
  * regular (the catalogue's `Giant: Swarmer` beside `Regular: Swarmer`; game-plan/ENEMIES-bosses.md l.612, "a
  * regular made large").
  */
-export function regularOfGiant(id: string): BodyOfPlan {
+export function regularOfGiant(id: string): GiantRegular {
   const own = row(id);
   const m = /^Giant: (.+)$/.exec(own['Kind and role']?.raw ?? '');
   if (!m) throw new Error(`The catalogue does not call "${id}" a giant`);
@@ -73,7 +73,27 @@ export function regularOfGiant(id: string): BodyOfPlan {
     }
   }
   if (found.length !== 1) throw new Error(`The catalogue holds ${found.length} regulars of the role ${m[1]} in the land of "${id}"; one is read`);
-  return bodyOfPlan(found[0]!);
+  return giantRegular(found[0]!);
+}
+
+/** What a giant reads of the regular it grows from: its class in the plan's table of drawn lengths and its gait. */
+export interface GiantRegular { readonly id: string; readonly className: string; readonly gait: Gait }
+
+/**
+ * A regular of the data, as /root/bodies_builder's `bodyOfPlan` reads one (src/world/bodies/plan.ts): its class is
+ * its health's class, its gait its speed's. The roster writes the gait of a body whose attack moves it by its
+ * card's distance and time as a class of its own (the Battering Rammer: "Walk gait (Ram uses card travel distance
+ * and time)", `gait` in place of `speed`), which `bodyOfPlan` does not read: that body's gait is read here.
+ */
+function giantRegular(id: string): GiantRegular {
+  const item = row(id);
+  const name = item['Shown name']?.raw;
+  const body = rosters.find((l) => l.code === item['Land']?.raw)?.bodies.find((b) => b.name === name);
+  const classes = body?.fields['Stats']?.classes as Record<string, { class?: string } | undefined> | undefined;
+  const className = classes?.['health']?.class;
+  const gait = GAITS.find((g) => g === (classes?.['speed']?.class ?? classes?.['gait']?.class));
+  if (!body || !className || !gait) throw new Error(`The data holds no roster body with a class and a gait for the id "${id}"`);
+  return { id, className, gait };
 }
 
 let kits: Map<number, Kit> | null = null;
@@ -138,6 +158,23 @@ export function codeMotionOfBig(): CodeMotion {
 export function giantMovePoseRate(id: string): number {
   return regularClipTable().movePoseRate[regularOfGiant(id).gait];
 }
+
+/** The gait of the regular a giant grows from: the gait of its card's lope or run. */
+export function giantGait(id: string): Gait {
+  return regularOfGiant(id).gait;
+}
+
+/** Poses a second of a walk at the gait Walk, the gait the rules walk a giant at between its attacks (src/sim/boss/kit.ts, walkLs). */
+export function walkPoseRate(): number {
+  return regularClipTable().movePoseRate.Walk;
+}
+
+/** The speed of a gait in L a second, as the rules read a gait's speed (src/sim/boss/kit.ts, walkLs: the gait's share of the rider's riding speed). */
+export function gaitLs(gait: Gait): number {
+  return settingNumber(GAIT_SPEED[gait]) * settingNumber('knight_ride_speed_L_s');
+}
+/** The data's name of each gait's speed (game-plan/BALANCE.md, the speed classes). */
+const GAIT_SPEED = { Slow: 'speed_slow', Walk: 'speed_walk', Run: 'speed_run', Sprint: 'speed_sprint' } as const;
 
 /**
  * The share of the shared shadow's frame a giant wears. PICK (game-plan/ENEMIES-animation.md l.32, the row

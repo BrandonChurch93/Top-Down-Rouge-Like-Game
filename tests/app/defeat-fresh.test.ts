@@ -7,6 +7,7 @@
 // held (its repeats) and the pointer held (its lift) are the page's own listeners, proved in a real browser
 // by `node tests/app/page-check.mjs only=fresh`. The rider is struck by the test's own hand, as
 // tests/app/death-moment.test.ts strikes him. No number of the game is typed here.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { PAD, PadReader } from '../../src/app/inputs/gamepad';

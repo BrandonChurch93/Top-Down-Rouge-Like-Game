@@ -279,8 +279,10 @@ export interface RiderModule {
   rewardsClosed(state: State, ctx: Ctx): void;
   /**
    * For the loop, while the run is settling (after Clear): the camera's step alone, once in every tick of the
-   * fly-in, before `field.settle`. It writes the view (state.view.x, y, zoom) and the rider's own camera
-   * state and nothing else: it moves no body, reads no input and draws no random number. The lead's ruling of
+   * fly-in, before `field.settle`. It writes the view (state.view.x, y, zoom), the rider's own camera
+   * state and rider.prev (laid on rider.pos: he is not stepped in the settling, so a picture between two
+   * ticks finds him where he stands; the scene's finding and the lead's order of Dec 4, 2026, 12:23 AM MT)
+   * and nothing else: it moves no body, reads no input and draws no random number. The lead's ruling of
    * Dec 2, 2026, 9:11 PM MT (the manager's point 6): the camera's way back from a ring starts however the
    * fight ends and must move, not stand, so its ease runs in the settling too. Optional: a rider that has
    * none leaves the view where step 5 left it.

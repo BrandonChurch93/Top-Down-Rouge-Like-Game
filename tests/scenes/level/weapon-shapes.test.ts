@@ -9,7 +9,7 @@ import { CLOCKWISE, leftOf, rightOf, shapeBox, ticksOf } from '../../../src/sim/
 import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import type { WorldItem } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { GROUND_SHAPE_LOOKS, SHAPE_KEPT_S, WEAPON_SHAPES, WEAPON_SHAPE_PHASES, isGroundShape } from '../../../src/scenes/level/kinds';
+import { GROUND_SHAPE_LOOKS, SHAPE_KEPT_S, WEAPON_SHAPES, WEAPON_SHAPE_PHASES, isGroundShape, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { DRAW_TABLE, layItem, rowOf } from '../../../src/scenes/level/table';
@@ -105,7 +105,10 @@ function depthIn(shape: AnyShape, x: number, y: number): number {
 describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
   it('lists a shape that lies on the ground under the bodies, a body on a trail over it; every other shape over them (R60)', () => {
     // The looks are the rules' own ids: the fire line and the holy line of the mutations, and the Censer.
-    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), censer.id].sort());
+    // The blight's puff with them (kit/REQUESTS.md R84; the lead's mail of Dec 4, 2026, 3:40 AM MT, the effects'
+    // painter's ask: "mutation_blight is listed with the ground looks ... so that the blight puff lies in your
+    // one capped layer"; BALANCE-weapons.md l.1211, "never draw above this opacity anywhere").
+    expect([...GROUND_SHAPE_LOOKS].sort()).toEqual([mutationId('fire'), mutationId('holy'), mutationId('blight'), censer.id].sort());
     const UNDER = ['ground', 'solid', 'prop', 'arena', 'warning', 'hazard'];
     const OVER = ['gem', 'coin', 'pickup', 'chest', 'enemy', 'health', 'rider', 'shot'];
     for (const name of PHASE_1_WINDOWS) {
@@ -177,7 +180,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       const check = (kept: readonly number[]): void => {
         for (const alpha of ALPHAS) {
           const list = copy(model.list(state, alpha));
-          const knight = list.find((it) => it.kind === 'rider')!;
+          const knight = list.find(isKnight)!;
           expect([knight.x, knight.y]).toEqual([lerp(rider.prev.x, rider.pos.x, alpha), lerp(rider.prev.y, rider.pos.y, alpha)]);
           const shapes = list.filter((it) => it.kind === 'shape');
           expect(shapes.map((it) => it.id).sort()).toEqual([ball.id, fall.id, ...others.map((o) => o.id)]);
@@ -346,7 +349,7 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
       lastTick = state.clock.tick;
       for (const alpha of ALPHAS) {
         const list = copy(model.list(state, alpha));
-        const knight = list.find((it) => it.kind === 'rider')!;
+        const knight = list.find(isKnight)!;
         const [a, b] = list.filter((it) => it.kind === 'shape') as [DrawItem, DrawItem];
         expect(knight.x).toBeCloseTo(lerp(rider.prev.x, rider.pos.x, alpha), 12);
         // The cut's centre and the lane's near end are the knight's place in this picture; the far end keeps its reach.
@@ -525,7 +528,7 @@ describe('the Censer\'s item is sized to the hit shape', () => {
         // The rules' middle of the circle, and with it the knight's place as this picture draws him (R48):
         // a painter lays the smoke round him between two ticks too.
         expect([it.x, it.y]).toEqual([state.rider.pos.x, state.rider.pos.y]);
-        const rider = copy(model.list(state, alpha)).find((o) => o.kind === 'rider')!;
+        const rider = copy(model.list(state, alpha)).find(isKnight)!;
         expect([it.x2, it.y2]).toEqual([rider.x, rider.y]);
       }
     }

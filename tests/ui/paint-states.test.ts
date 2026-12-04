@@ -1,6 +1,7 @@
 // The states the styles make on a part's own picture (the lead's mail of Dec 3, 2026, 9:21 AM MT, point 2;
 // src/ui/state-look.ts and the painter): a state's filter and glow are read from src/data/ui/styles.json by the
 // state's name. The made-up lists, parts and boxes of this file are no number of the game.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import styles from '../../src/data/ui/styles.json';
 import { PAINTED_DEAD, parsePaint, type Item } from '../../src/ui/compose';

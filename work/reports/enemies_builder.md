@@ -160,6 +160,46 @@ NOT DONE: the weapons' builder's reds on the real loop with its real Bleed and B
 this line (SUMMON 1, SOURCE and GRID 1, WALLS 1, UNDER 1) merged with the main the larger trial leaves, and
 its whole run; Host.hurt as a sender of enemyHit.
 
+## Dec 4, 2026, 10:43 AM MT. THE ENEMIES' FINAL for the larger trial (agent/enemies-final): O1041, D ENTRY and D FLANK 1 joined on the gates' landed main
+
+MANIFEST NOT MOVED. The lead's order of 10:30 AM MT: "one rev that joins O1041 6f6a1498, D ENTRY 6758fd6e and D
+FLANK 1 e7d73251 on this main". Made from D FLANK 1 e7d73251 (which holds the gates' rev c3ccd9b0 and BURROWER 2
+9d41543a) by three merges, each with the trailer, none rebased:
+- a054b5f6: main c4e49921 (the gates landed). No conflict.
+- ebd877a1: D ENTRY 6758fd6e. Two conflicts, mine: the one import line of src/sim/enemies/index.ts (both
+  sides' names kept) and this file (both sides' sections kept, by their times).
+- da0261f2: O1041 6f6a1498. One conflict: this file (both kept).
+No line of code written in the join beyond that import line.
+
+MEASURED, alone on this machine (nothing beside it), on da0261f2:
+- tsc 0.
+- the quick list, 10:32 to 10:38 AM MT: 149 files, 147 passed, 2 failed; 2,235 passed, 2 failed, 3 skipped
+  (the elites'), 2 todo. The two reds are the two D ENTRY had on its own tree (the section of 8:37 AM below):
+  1. tests/sim/director/walls-ride.test.ts, the stored ride replays/la1-1-none-seed-3.json: it MOVES at
+     checkpoint 24 (tick 7224; 23 checkpoints equal before it). MEASURED which part moves it: D FLANK 1 with
+     this main alone (a054b5f6) plays it equal, 47 of 47 checkpoints and the end (that file alone, 10:38 to
+     10:42 AM MT, 5 of 5 tests). So the move is of the t39 part that D ENTRY and O1041 stand on (the
+     director's stampede lane carries the stampede's mark), not of the flanker's mend. The other eight
+     stored rides: NOT PLAYED by me, UNKNOWN; STATED: a ride that holds a stampede moves.
+  2. tests/sim/enemies/land-rules-ride.test.ts (the lords' file), O771: 120 crest ticks "of nobody". RED ONLY
+     WITHOUT ITS PAIR, as before. MEASURED on a never-pushed scratch union of this final with ELITES 24
+     5ac13a93, LORD 29 80baa427 and contract-t39 028c227a (three merges, no conflict, tsc 0): that test
+     passes (10:43 AM MT).
+So this final rides only with ELITES 24 and LORD 29, as the list has it.
+
+THE WHOLE RUN (written 11:14 AM MT), MEASURED alone on this machine, nothing beside it, on the never-pushed scratch
+union f3744c8f = this final d3ae8497 + ELITES 24 5ac13a93 + LORD 29 80baa427 + contract-t39 028c227a:
+`nice -n 15 npm test`, 10:44:15 to 11:12 AM MT (1,689 s): 915 test files, 913 passed, 2 failed; 13,518 tests
+passed, 2 failed, 6 expected fail, 59 skipped, 14 todo. `npm run build` after it: exit 0. The two reds:
+1. tests/sim/director/walls-ride.test.ts, the stored ride replays/la1-1-none-seed-3.json: it moves, as said
+   above (the capture makes the stored rides anew at the trial's push).
+2. tests/sim/weapons/stormward_snares.real.test.ts, "the ride": the rider dies in it ("expected 'death' to be
+   null"). RED ONLY WITHOUT ITS PAIR, as the section of 6:39 AM below said of the entry: the weapons'
+   helper's 42729570 ("the Stormward's real ride keeps the rider whole") is on the trial's list. MEASURED
+   11:13 AM MT: the scratch with 42729570 merged (no conflict), that file alone: 2 of 2 passed.
+O771 (the lords' file) passed in the whole run. NOT in that union: ELITES 25, the contract's 1216cd6e (the
+trial rides those in ELITES 24's and 028c227a's place), and every other rev of the list. PICKS: 159 in 22 files (counted on da0261f2).
+
 ## Dec 4, 2026, 10:28 AM MT. D WALLS 1 (agent/enemies-summon, on top of D SOURCE AND D GRID 1 1d201d02)
 
 MANIFEST NOT MOVED. Three commits over 1d201d02; the tree holds main 878347f4 as SUMMON 1 does.
@@ -285,6 +325,56 @@ The grid alone: 146 of 146 (145 cells and the count). PICKs: 160 in 23 files.
 NOT DONE: no whole run, no build, no replay on this tree. Lands 2 to 12 of the grid. The weapons' own grid
 (who may lay a control, immunity, an elite's share of its time).
 
+## Dec 4, 2026, 9:51 AM MT. THE FLANKER AT A GATE'S JOINT (agent/enemies-flank, over BURROWER 2 9d41543a; the lead's ruling of 9:39 AM MT)
+
+MANIFEST NOT MOVED. The branch is BURROWER 2 9d41543a (which holds the gates' rev c3ccd9b0 and main
+878347f4) and three commits: RED 1cb85e6f and 8cf5413f (the test, then its reading up to the first touch),
+the code 5a8aab0f.
+
+THE FAULT (the rider's agent MEASURED it at 9:32 AM MT on LA6.5 seed 3: a Hellhound 0.5 L off the Bridge's
+parapet near a gate "keeps on toward the wall on main and rides along it on the gate rev"). A Hellhound is a
+Pack Flanker: its goal is its side of the lead point, flanker_side_offset_L from the knight's line (goal()),
+so the goal lies in the parapet whenever the knight rides within that offset less the body's radius of it.
+`wayRound` walks straight at a goal that lies in the solid in its way ("cannot open") and asked that of the
+ONE piece its feelers met (or the one whose turn it kept). The gates' rev laid each gate as a solid of its
+own between two stretches of wall: with the goal in the gate's piece and the stretch beside it in the way
+(or the other way about), the goal lay in "another" solid, and the body took a turn along the wall.
+
+WHAT A PLAYER WOULD HAVE SEEN (MEASURED in the made case, the gate N-1 of LA6's Bridge, the knight against
+the parapet, the hound a feeler's length past the joint and two radii off the face): the hound ran on ALONG
+the wall at the half L it stood off for about 1 L (18 steps, 0.3 s), then turned in at the joint and pressed
+to the wall as it does anywhere else. No stand, no going round, no throw. In a whole stretch it turns in at
+once.
+
+THE MEND (`src/sim/enemies/index.ts`, goalIn and ofBoundary; the two lines of wayRound): the boundary is one
+wall (ENEMIES-behaviours.md l.25). Where the piece met or kept is a piece of the boundary (class wall or
+gate), the goal that lies in ANY piece of the boundary that stops this body lies in the wall. A prop or a
+pillar is asked alone, as before. No PICK: 152 marks in 22 files, as on BURROWER 2.
+
+TESTS (`tests/sim/enemies/flank-joint.test.ts`, 3; the real loop: createSim and sim.step with the real field
+and the real enemies, a rider that stands where the case puts him, no director):
+- the made cases are what they say (the goal in the gate alone at N-1, in one stretch alone half a spacing
+  on; a stretch of wall within a feeler of the hound; no prop near);
+- the fresh meeting: the hound's way to the wall at the gate is the way half a spacing on, step by step;
+- the kept turn: a turn kept round the stretch ends when the goal lies in the gate beside it.
+RED FIRST, each clause by its own line: on the tree before the code 2 of 3 failed; with the fresh line alone
+mended the kept turn's test still failed; with both, 3 of 3.
+
+NOT THIS RULE'S, one line for the field's and the contract's builders: from the touch on the slide alone
+rules (the contract's moveRound, a push out of each solid in id order), and at a joint the round ends of the
+two pieces make it differ from the slide along one flat face: MEASURED 1.4e-3 to 4.4e-3 L along the wall in
+the 4 steps before the rest, equal across the wall to the last digit. The test reads the way up to the
+touch for that reason. Cause STATED by reading, not measured apart.
+
+MEASURED on 5a8aab0f, alone, 9:45 to 9:51 AM MT: tsc 0; the quick list 137 of 137 files, 2,135 passed, 0
+failed, 1 todo (BURROWER 2: 136 files, 2,132). NOT RUN: a whole run, the build, the replay tool (the whole
+run is owed on the gates' landed main).
+
+WHICH RIDES MOVE: of the stored, none by reading (LA1.1 is an Open Field: no boundary). A ride moves where
+a ground body's goal lies in the boundary within a feeler of a joint: a Pack Flanker with the knight within
+the side offset of a gated wall; and a body wider than the knight (an elite's 1.8x) chasing a knight who
+hugs the wall there. UNKNOWN how many played rides.
+
 ## Dec 4, 2026, 9:36 AM MT. A CAST AT THE DEVICE'S CAP (agent/enemies-summon, BUILD-53 point 10, for the trial after the larger one)
 
 MANIFEST NOT MOVED. The branch stands on the join of my two held revs: ae457245 = agent/enemies-o1041
@@ -369,6 +459,7 @@ events is told by the room left beside the promised births, every body told is b
   elites' builder's, when its cards stand.
 - A flier's child is legal anywhere, as before; a promise's child that flies is not moved.
 
+
 ## Dec 4, 2026, 9:09 AM MT. THE BURROWER UNDER THE SOIL IS PLANTED (agent/enemies-burrower, over bcbf43ea, for the larger trial)
 
 MANIFEST NOT MOVED. The lead's ruling of 8:21 AM MT on the weapons' helper's question: "a push on a Burrower
@@ -415,6 +506,70 @@ MEASURED by a scratch probe on 095352be (never committed): the Runner stands tar
 at the ring's north gate from tick 29,400; the knight stands 11.6 L from it from tick 27,840, his steer
 flipping every 3 ticks, no solid within 3 L. None of my guards holds the boss. The boss's builder's and the
 riders' mind's, as the weapons' builder's probe has it.
+
+## Dec 4, 2026, 8:37 AM MT. THE ENTRY (agent/enemies-entry): an elite kept off the top edge, over t39 without the entry, with main 878347f4 and its whole run on the union
+
+MANIFEST NOT MOVED. HAND-IN = this commit. It is 3557a466 (the revert of d5997702: the elite's entry kept
+off the top edge is back in, over 90263d34, t39 without the entry), main 878347f4 merged (40bbe0c5), and one
+mend of my own test (345f0e4d, below).
+
+### The whole run (MEASURED, alone, niced, 8:01 to 8:27 AM MT)
+
+On the never-pushed union 89f5732fb4f375c3c8128e58360124461439cb43 = the entry 3557a466 + main 878347f4 +
+my Burrower mend bcbf43ea (over the gates' final c3ccd9b0) + ELITES 24 5ac13a93 + LORD 29 80baa427 + the
+helper 42729570 + the land rules' rev 20 e09f9e7f. Two conflicts, both mine, settled by hand: the import line
+of `src/sim/enemies/index.ts` (the union of the names) and this report.
+
+- tsc 0 before the run.
+- `npm test`: 898 of 899 files, 13,434 passed, 2 failed, 6 expected fail, 53 skipped, 13 todo, 1534.71 s.
+- `npm run build`: exit 0.
+
+Both reds are in `tests/sim/director/walls-ride.test.ts`:
+
+1. EXPECTED, the stored rides moved by the lane's mark: "WALLS: the stored ride
+   replays/la1-1-none-seed-3.json of LA1.1 plays equal at every checkpoint and at its end" (24 of 47
+   checkpoints equal, the end equal). No other file of the whole run is red for that cause.
+2. NEW, AND MY OWN TEST'S: "WALLS: LA1.6, seed 20261202, every real module: no body born past a wall or in
+   one..." with one line: "tick 12780, boss boss enemy_la1_fox_plunder_rider at (-17.40, -10.41) r 0.6",
+   the wall at x -18. The fight's boss is born with its circle ON the wall's line, not over it; the test
+   asked the contract's `insideBounds`, which is strict. "born in a wall 0", "bodies past a wall 0".
+   WHERE IT SHOWS (MEASURED, that one test alone): the entry with main alone (40bbe0c5) passes, the ride ends
+   at tick 17693 with no gold runner; with the gates on it (ed95ccd3, 2dac5b04, 89f5732f) the ride is another
+   one and the boss is born at the wall; t39 without the entry with main and the gates (c1fb5706, never
+   pushed) passes, its ride ends by death at tick 12130 before a boss is born. So no rev of mine alone shows
+   it and the union does.
+
+### The mend (345f0e4d), in my own test only
+
+`tests/sim/director/walls-ride.test.ts`: the birth's check takes the rounding its next line takes
+(`insideBounds(b, x, y, radius - ROUND)`, ROUND the file's named 1e-9): a body born touching a wall's line is
+not born past it, as the test's name says. No number is new. Red without it: the union's red above.
+MEASURED on the union with it (f178de93, never pushed, = 89f5732f + this rev), the file alone, 8:32 to
+8:37 AM MT: 4 passed, 1 failed (the stored ride, the expected one). That is a run of the one file, NOT a
+second whole run.
+STATED for the boss's builder: a fight's boss born pressed to a wall (x = x0 + r exactly) is its placing, not
+the director's or the crowd's; whether it should stand a hair inside is its call and the manager's.
+
+### MEASURED on this commit's tree (alone)
+
+On 0ef4d8a8 (the entry, main 878347f4, the test's mend; no other agent's rev), 8:37 to 8:43 AM MT: tsc 0;
+the quick list 141 of 143 files, 2,191 passed, 2 failed, 3 skipped, 2 todo. The two reds:
+
+1. `tests/sim/director/walls-ride.test.ts`, the stored ride of LA1.1: EXPECTED (the lane's mark).
+2. `tests/sim/enemies/land-rules-ride.test.ts` (the lords' file), "O771: on no tick does a crest stand with no
+   live ridge of its footprint and its end under it": 120 of 1200 crest ticks. RED ONLY WITHOUT ITS PAIR: with
+   the entry the ride of LA4.1 is another one and an ELITE lays a ridge in it, which main's test counts as
+   nobody's. MEASURED, that describe alone: t39 without the entry with main (04ac525a) passes (no elite's
+   ridge in that ride); the entry with LORD 29 alone (1cf68f52) is red ("of an elite 0, of nobody 120", and
+   the cap's test); the whole run's union, which holds LORD 29 AND ELITES 24, passes: "under a live ridge of
+   the rule 1080, of an elite 120, of nobody 0". So the entry rides only with ELITES 24 and LORD 29, as the
+   list has it.
+
+### NOT DONE
+
+- The count again of the elites kept off the top edge (it was 42 of 265) on a landed main that holds the
+  entry.
+- O1099 (the Wisp's step to a copy), the push on a Burrower under the soil, the relic guard, O878, R89.
 
 ## Dec 4, 2026, 8:01 AM MT. O1041 (agent/enemies-o1041): an event is told by the bodies the event's cap has room for
 
@@ -684,6 +839,7 @@ trial). Files of mine: `src/sim/director/index.ts`, `src/sim/enemies/index.ts`, 
 2. THE EVENT-ONLY FLOCK'S ROLE PLACE (10 minutes one over, above): MY PICK: the flock waits for a minute
    whose block has room; nothing built.
 3. THE BANNER'S CALL under the strip: MY PICK: not bound (it says no shape that hurts).
+
 ## Dec 4, 2026, 5:46 AM MT. THE GATE (agent/enemies-gate, for the gates' trial, right behind the walls' trial): the Plunderer leaves a walled field by a gate
 
 MANIFEST NOT MOVED. CODE TIP (the hand-in is this report's commit over it): the merge 8e7ba4187b82a1946b0ffea9e7173d1af0d785a8 = the gate's code 868d2bcf

@@ -2,6 +2,7 @@
 // Back, pause and resume, ..."): the phone's Back takes the game's route and on the Title hands to the system;
 // its pause is the hidden page's; the pack pages are told of the launch, of every return, and of a ride's start
 // and end. With `packs` off (the showcase) the pages are null and nothing is asked of them.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import { wireDoorways } from '../../src/app/doors';

@@ -1,9 +1,16 @@
 // The Horned Warden's fight as a whole (game-plan/ENEMIES-lords.md l.127 to l.137): the tests every lord is
 // put to (lord-suite.ts), and what is his alone: his wolves.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enter, kit, lordFixture, own, toPhase, until, untilStep } from './helpers';
 import { inRange, lordSuite } from './lord-suite';
 import { take, takeWords } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const SECTION = 'Blackwood Weald: The Horned Warden';
 

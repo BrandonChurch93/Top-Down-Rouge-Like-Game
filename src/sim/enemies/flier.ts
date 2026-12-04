@@ -132,11 +132,13 @@ function orbit(state: State, ctx: Ctx, e: Enemy, host: Host): 'busy' {
 }
 
 export const flier: Hand = {
-  // "Ignore external push during authored strike travel" (ENEMIES-behaviours.md l.28): no push moves the
-  // dive. Its tell is not planted: the shadow drifts in it (l.441).
-  // PICK (l.28 names the strike's travel; l.443 has the feet touch 0.18 s into the strike and the disk hurt
-  // for what is left of it): the landed rest of the strike takes no push either, so the body stays on the
-  // disk that hurts. To undo: `&& state.clock.tick < playOf(e).downAt` with the state handed in.
+  // No push moves the dive (O347; "Ignore external push during authored strike travel", ENEMIES-behaviours.md
+  // l.28). The tell keeps the class's push (the shadow drifts in it, l.441) and so does the Recovery (l.444,
+  // "Full push").
+  // PICK (ENEMIES-behaviours.md l.28 names the travel; l.443 gives the strike its harmless descent and then
+  // the landing, "feet spread and touch exactly"; l.444 names a push for the Recovery alone): the whole strike,
+  // the landed window with the descent, so the body stays on the disk it lands. To undo: a key of the bag
+  // that the descent's last step writes, read here beside the stage.
   planted: (e: Enemy): boolean => keysOf(e).st === 'strike',
 
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
@@ -171,12 +173,16 @@ export const flier: Hand = {
       // The harmless descent (l.443): what is left of the way, evenly over what is left of its time; the
       // feet touch on the tick the disk goes live.
       const ticksLeft = play.downAt - tick;
-      // "If Root interrupts a travelling strike, stop the body, clear the unreached mark immediately and
-      // enter Recovery at the stop point" (l.28; BALANCE-build.md l.108, LR80): a body a root holds in its
-      // descent comes down where its shadow is, its ring is cleared and its recovery begins there.
-      if (ticksLeft >= 0 && rooted(state, e)) {
-        const h = hazardBy(state, k.hz);
-        if (h) h.phase = 'spent';
+      // A root in the descent (O347; l.28: "If Root interrupts a travelling strike, stop the body, clear the
+      // unreached mark immediately and enter Recovery at the stop point"; BALANCE-build.md LR80): the body
+      // goes no step, its ring is cleared and the Recovery begins where it is. A root after the feet touched
+      // stops nothing: no travel is left (LR80, "A root stops travel and nothing else").
+      // PICK (l.28 names "a travelling strike" and l.443 a "harmless downward movement"): the descent is the
+      // Dive's travel, on every tick before the feet touch, however near the locked point the shadow is. To
+      // undo: this block.
+      if (ticksLeft > 0 && rooted(state, e)) {
+        const ring = hazardBy(state, k.hz);
+        if (ring) ring.phase = 'spent';
         k.hz = -1;
         enter(state, ctx, e, 'recover', num(heading, 'recovery_s'));
         return 'busy';
