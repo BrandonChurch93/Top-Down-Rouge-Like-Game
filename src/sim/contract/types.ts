@@ -67,6 +67,17 @@ export interface ViewSize {
    * A window with no such part leaves the key off (the start is hashed as it is handed, state.meta.start).
    */
   hudOver?: HudRect[];
+  /**
+   * R96 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 8:58 AM MT; the name is the screens' pick): the
+   * foot of the HUD's tray (the rows of slots that hang under the top strip), in L at 1.00x, measured from
+   * the window's top as `hudTop` is. It is given only where the tray hangs lower than the strip's foot, so
+   * only where it is greater than `hudTop`; a window with no tray, or one whose tray ends at or above the
+   * strip's foot, leaves the key off (absent is the one way to say none: never 0), and the start is hashed as
+   * it is handed (state.meta.start). A reader asks hudFoot of state.ts. It is a second saying of what
+   * `hudOver` holds for the parts of the tray (the lowest foot of them, the screens' measure of Dec 4, 9:52
+   * AM MT): the screens reckon both from one layout, and a reader of the foot reads this one alone.
+   */
+  hudTray?: number;
 }
 
 /**
@@ -344,6 +355,18 @@ export interface Rider {
   vel: Vec;
   /** 1 facing right, -1 facing left. A run starts facing right. */
   facing: 1 | -1;
+  /**
+   * R101 (kit/REQUESTS.md; game-plan/GAME-PLAN-systems.md l.93, D4: "on a computer or controller, the mouse
+   * or right stick sets the facing for forward weapons only ... When the right stick is let go, facing
+   * follows the riding direction again"; GAME-PLAN-settings.md l.49 `mouse_control_mode` = `face`, l.51
+   * `right_stick_facing`): the facing side the player's last input `face` told, 1 right and -1 left as
+   * `facing`; the key is absent where none is told (a run that never tells holds none, and is hashed as
+   * before the word). Written by the loop alone, at once, under a closed gate too (setFaceTold of state.ts).
+   * R102, the rider's: its step 5 sets `facing` to this side where it stands, and to the riding direction
+   * as before where it is absent. `facing` stays the one facing every reader reads: no reader but the
+   * rider's step reads this key.
+   */
+  faceTold?: 1 | -1;
   /** The steering of the last `steer` input, on the grid of STEER_GRID. */
   steer: Vec;
   hp: number;
@@ -1577,8 +1600,10 @@ export interface State {
    * are never stale. A reader that wants the window and not the zoom (a weapon's radial cap) reads `base`.
    * R82: `base.hudOver` is the HUD's parts over the field at 1.00x (HudRect), the key absent where there is
    * none; a reader asks hudOverGround of state.ts.
+   * R96: `base.hudTray` is the foot of the HUD's tray at 1.00x (ViewSize.hudTray), the key absent where no
+   * tray hangs lower than the strip's foot; a reader asks hudFoot of state.ts.
    */
-  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[] } };
+  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[]; hudTray?: number } };
   /**
    * The player's options as the player gave them: from RunStart.options, then from each input `options`.
    * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of
