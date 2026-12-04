@@ -2,6 +2,55 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## BESIDE WHOLE: NO NAME IS BROKEN BESIDE AN ICON, IN THE FOUR WINDOWS; HAND-IN (Dec 4, 2026, 8:04 AM MT)
+
+CODE 4fca641bba615643b571b61dc684e2e275c9bcb2 = my 095ba894d (`linesTold(..., taken?)`, the section below) +
+main 878347f4b (the walls landed; f71ce6410) + G's agent/screens b424f3faf (ICON LINES: `iconWidth?(piece, h)`
+on ComposeOptions, answered in src/app/game.ts, and the call in compose.ts; e7f4032b1) + my test over the
+composed screens (red 9e6db9fe9, green 4fca641bb) + the count's tools (c0d8d1cb9). HEAD 960b83c93 = that +
+main 5a9039bf1 (nine files of work/manager and kit/addenda, no code). MANIFEST.json not moved.
+
+MEASURED:
+- THE WHOLE `npm test` on 4fca641bb, niced, ALONE (nothing beside it on this machine), 7:28:20 to 7:54:37 AM
+  MT: exit 0; 893 files passed of 893; 13,308 passed, 6 expected fail, 51 skipped, 12 todo, 0 failed.
+- quick list on 4fca641bb, niced, 7:20:15 to 7:25:00 AM MT: tsc 0; 181 files, 1,953 passed, 2 skipped; build 0
+  (3,610 files, 101,285,623 B); hostcheck PASS.
+- quick list on 960b83c93, niced, 7:55:07 to 8:03:26 AM MT: tsc 0; 181 files, 1,953 passed, 2 skipped; build 0
+  (3,610 files, 101,285,623 B); hostcheck PASS. NOT MEASURED on 960b83c93: the whole run (no code over 4fca641bb).
+
+RED FIRST, one clause a test (`tests/ui/line-break-beside-composed.test.ts`, each with READS_FILES_MS):
+- red 9e6db9fe9 (first made as 4d078e3b9 on 095ba894d, before G's line): 3 of 3 failed; no word beside an icon
+  was told. Green 4fca641bb, 3 of 3: in every carried file (the four windows, the three Text sizes) 6,815
+  words stand beside an icon, 3,414 are told their lines, 114 on two lines or more;
+  (1) each is told the lines the breaker gives it in the room the icon leaves (the painter's own sum);
+  (2) no told line is wider than that room (the breaker's own measure);
+  (3) no name of the catalogue stands over a line's end, but one wider than the room alone (none is).
+
+THE COUNT AGAIN, in a browser (MEASURED on 4fca641bb, 7:19 AM MT; `node tests/ui/breaks/page-lines.mjs`, 3,333
+files, 59,591 words drawn; `DK_COMPOSE=/tmp/rec DK_REPO=$PWD python3 tests/ui/breaks/record-lines.py`):
+- BREAK OTHERWISE: 0 (before G's line: 93, six strings on 9 screens).
+- a name the record's rules keep whole and the page breaks: 0 (before: 36, War Barding 28, Frost Breath 8).
+- words drawn with their lines told: 30,445 (before: 27,031).
+- STILL OVER A LINE'S END, NAMED as asked: 477 words where a name of two words is the whole of a label in a
+  cell too narrow for it, and the record sets it on two lines too ("Crimson / Sunbursts" stable 45,
+  "Borderland / Keep" resume_panel 32, "Knight's / Lance" level_up 29, and so on; none beside an icon breaks
+  otherwise than the record). Not a fault by the record; named for the manager's eye.
+- told and wider than the room on the canvas: 19 (16 by the canvas alone), the same 19 as before, none new.
+
+THE DRAWN PICTURE (stills of this build by tests/ui/stills/screens3.mjs, set against stills of 5:37 AM MT):
+level_up hand_standard, 12 stills: 8 are the same to the pixel; 4 differ, and only inside the one line's box
+(iPad 125%: 10,854 px; sideways phone 125%: 5,662 px and 150%: 7,880 px; computer 150%: 9,990 px): "Your mount
+gains War / Barding." is now "Your mount gains / War Barding.". LOOKED AT by me: that crop, and teach_captions
+teach_first_hand on the sideways phone at 150% ("Your mount gains / Frost Breath."). No sheet is mailed.
+
+PICK (1) as in the section below. KNOWN (O1113): a padlock a STATE lays (styles' `padlock`) is no `Beside` in
+compose and its words stay untold; a padlock named as an `icon` with words is one and is told (G's reading:
+store item_achievement_locked, one line in the four shapes he read). The proof page (src/packs/proof/main.ts,
+K1's) composes without the hook: untold beside an icon there, as before.
+
+NOT DONE: nothing of this order. The fixture tests/ui/breaks/record-lines.json is not made anew (words beside
+an icon have no row in it; the record's tool does not know their room).
+
 ## BESIDE: THE BREAKER IS TOLD THE ROOM AN ICON TAKES; MY HALF STANDS, G'S ONE LINE IS ASKED (Dec 4, 2026, 7:03 AM MT)
 
 THE RULINGS. The lead, 6:22 AM MT: t39b 499bb7735 is TAKEN behind G's rev M 28dd82c2; on the name broken
@@ -54,7 +103,7 @@ beside an icon. These 36 are the fault the ruling names.
 
 NOT DONE: G's commit (the hook and the call); then the hook turned on in tests/ui/breaks/page-lines.entry.ts,
 the count again, stills in the four windows, a test over the composed screens, the whole run, the hand-in.
-KNOWN, no ask: a padlock is not a `Beside` in compose, so words beside a padlock stay untold.
+KNOWN, no ask: a padlock a state lays is not a `Beside` in compose, so its words stay untold (corrected in the section above).
 
 ## THE hl PAIR WHOLE: THE BANNER'S NAME IS DRAWN GOLD AS THE RECORD'S; HAND-IN FOR t39 (Dec 4, 2026, 6:22 AM MT)
 
