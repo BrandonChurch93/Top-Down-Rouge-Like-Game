@@ -367,6 +367,25 @@ describe('Happens (l.55): after the tell the two shards streak back along their 
     }
   });
 
+  it('a line in its tell reaches nobody: he stands on the wall impact itself through the whole tell and is not staggered; on the first tick of the flight he is', () => {
+    const d = draugr();
+    const f = d.f;
+    const line = square(d);
+    stage(f, { x: line.x1, y: line.y1 }, middle(f));
+    const laid = shatter(d, line);
+    const { liveAt } = laid[0]!;
+    for (let t = f.state.clock.tick; t < liveAt; t++) {
+      f.state.clock.tick = t;
+      d.tick();
+      expect(mine(f).snapBy).toBe(0);
+      expect(d.staggers()).toBeNull();
+    }
+    f.state.clock.tick = liveAt;
+    d.tick();
+    expect(d.staggers()).toEqual({ openS: n(f, 'frostbow.rebound_stun_s') });
+    expect(said(f, SNAP)).toEqual([liveAt]);
+  });
+
   it('the stagger is the role\'s to ask for while that shard flies: not asked by its flight\'s end, it is lost', () => {
     const d = draugr();
     const f = d.f;
