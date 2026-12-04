@@ -10,7 +10,7 @@
 // weapon's hit its own row, the odds and the crit chance of Gambler's Bones the plan's printed table
 // (BALANCE-build.md l.64 to l.71). What is the test's own is said where it stands (a spacing, a count of
 // cycles, a guard of a loop).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bossChestOddsFromLevel, catalogue, fusions, settingColumns, settingNumber, settingNumbers } from '../../../src/data/index';
 import type { RelicId, SettingName } from '../../../src/data/index';
 import { STEER_GRID, makeFixture, stepSeconds, stubEnemies, ticksOf } from '../../../src/sim/contract/index';
@@ -21,6 +21,10 @@ import { SKIP_SOURCE } from '../../../src/sim/cards/index';
 import { xpNeed } from '../../../src/sim/cards/xp';
 import { PERCENT } from '../../../src/sim/weapons/frame';
 import { cap, chestOf, firstRank, numbersIn, planTable } from './helpers';
+import { CARRIED_FILE_MS } from './helpers';
+
+/** Every test of this file reads the plan's carried tables or kept outputs: its time limit is that kind's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 // ---------------------------------------------------------------------------------------------------
 // The ride of a relic: the registry of the game, with an enemies module that only notes the hits it is sent.

@@ -3,7 +3,7 @@
 // field for the nearest place clear of every solid before they lay a chest down, so no chest lies in a solid
 // where the knight cannot touch it. A field that gives no such call changes nothing. No number of the game is
 // typed: the radius is the module's own named value, the clear is the field's, the places are the solids' own.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { solidGap, stubModules } from '../../../src/sim/contract/index';
 import type { Ctx, Fixture, Solid, State, Vec } from '../../../src/sim/contract/index';
@@ -14,6 +14,10 @@ import { field } from '../../../src/sim/field/index';
 import { cellSide, freePlace, solidsNear, wayClear } from '../../../src/sim/field/solids';
 import { rig, scripted } from '../cards/helpers';
 import { fieldFixture } from '../field/helpers';
+import { REAL_RIDE_MS } from '../cards/helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 const FIRST = 1;
 const BODY = settingNumber('rider_body_radius_L');
