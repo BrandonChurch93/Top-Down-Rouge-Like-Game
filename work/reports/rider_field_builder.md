@@ -2,6 +2,19 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 10:32 AM MT: the gates landed (main c4e49921): merged into agent/rider-field-flip, tsc and the quick list alone; the final sha for the larger trial
+
+The lead's landing mail of 10:30 AM: main = c4e49921194f085fe13acf34129f40f56903ac34. Merged into agent/rider-field-flip with no conflict (merge commit 48dd0e1f, with the trailer); the merge moves no file of src/sim/rider, src/sim/field, tests/sim/rider or tests/sim/field, and not src/data/MANIFEST.json (the gates' rev of the field was in this branch already).
+
+MEASURED on 48dd0e1f, alone on this machine (a finished probe's process of 9:24 AM still stood beside a first tsc at 10:30:54; killed, and tsc run again alone; the first is thrown away):
+
+- `npx tsc --noEmit -p .`: exit 0 (10:31:10 to 10:31:18 AM).
+- `npx vitest run tests/sim/rider tests/sim/field`: exit 0; 58 of 58 files; 1,139 passed, 4 expected fail, 1 todo, 0 failed; 38.05 s (10:31:18 to 10:31:59 AM).
+
+STATED: it moves no stored ride (the flip's code is geometry.ts and way-out.ts for a holed mark; the reach rev is tests alone; every stored ride is of LA1.1, an Open Field).
+
+NOT DONE: no whole run on this main (none asked of me by the landing mail). R96, R102 and the slow share's throw: after the larger trial, on the lead's order.
+
 ## Dec 4, 2026, 9:58 AM MT: the lead's five points of 9:56 AM (BUILD-55 and the mouse), answered by mail at 9:57 AM; nothing built
 
 STATED (read, not run), unless marked:
