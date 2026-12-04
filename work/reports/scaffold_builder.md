@@ -1,5 +1,33 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 11:28 PM MT, Dec 3: card 5 Follow Her Through (LA7 Marksman) and the mend of Fixed Angles on the hook's tree (door B8)
+
+Two shas, both for t38 through the roles' agent's hooks (the lead's rule of 8:39 PM MT); neither is on agent/signs-b.
+
+### A. The mend for hook 2: origin/agent/signs-b-cards-b8 ef0b98c09baec3fc188e3924b67c847e45cc5429
+
+- STATED by J2 (11:00 PM MT): on agent/boss-2 030d306a4e5cafd82c7adec9482f475a313a7dbb (main bced987f + hook 1 with door B8 + SIGNS A's cards + my 6379f9bc) tests/sim/boss/marksman-la8.test.ts l.499 was red: no Bearing Shots line in two loops.
+- MEASURED cause: the test's own ride. Its rider went round the Arbiter (`at(f.body.pos, ...)`), so he was carried with every sidestep and came onto a bearing by none; with the sidestep taking its whole `arbiter.realign_s` (B8) no Bearing Shot was owed on a bearing in two loops (probe: fan 20, burst 0, skipped 2). The door and the card are as the land card's l.85 says.
+- The mend (one commit over 030d306a, two files of mine): the rider goes round the ring's middle at `marksman.keep_L`, half of `arbiter.bearing_tolerance_L` of arc in a sidestep's time. MEASURED in a probe: fan 20, burst 6, sidesteps 6, jams 0, 7 bearings. No expect moved or dropped; one added (`sidesteps > 0`). The card's code is unchanged (two comments say the door is open).
+- The `it.todo` of door B8 is a test: two riders (a short walk, a long one), each sidestep within one tick of `ticks(arbiter.realign_s)`, shut, still, no hazard, then the Fan told. MEASURED biting: with the wait forced to 0 in beat.ts it is the one red of the file; with `waitS := realignS` in the card it and two more are red.
+- MEASURED on ef0b98c0: tsc 0; marksman-la8.test.ts 24 passed, 0 todo; focused (tests/sim/boss, engine-math, no-clock, tests/sound): 168 files, 166 passed, 2 failed; 3,001 passed, 2 failed, 10 skipped, 10 todo; 211.78 s.
+- The 2 reds are not mine and are red on 030d306a alone (MEASURED, those two files there: 66 passed, 2 failed): beats.test.ts l.577 (runner-la2.ts names B643, which the data's triggers do not hold) and m9-roles.test.ts l.222 (the Marksman of land 3, Fen Hydra-Spawn). Named to J2.
+- The tree dk-trial holds the local branch `cards-b8`; a probe file was made and deleted there (never committed).
+
+### B. Card 5: origin/agent/signs-b-cards 9ecf74b51d44b70aec5f0949786e10138f1a203a
+
+- = 6379f9bc + one commit: src/sim/boss/marksman-la7.ts (421 lines), tests/sim/boss/marksman-la7.test.ts (914 lines). `followHerThrough()` (no frame), key 'marksman.la7'; seams begin, tick, leaps, staggers.
+- RED FIRST, said as it was: the source was drafted before the test was first run; it was then held aside and the test run red with no module (MEASURED), then restored.
+- The knight is moved by the rider's door alone (the contract's O885, agent/integration 18918e44, not landed): `carryFree` at the forming, `carry` at the entry, both read guarded. STAND-IN: where the rider has no door the arch wilts shut in front of him and nobody is moved (tested). The role checks the marks itself, at the forming and at the entry, over the larger of his two circles (the lead's ruling of 10:34 PM MT).
+- WAITS, each read `namedOrNull`, the whole card off while one lacks (4 tests): `courtier.arch_mouth_L`, `courtier.arch_pass_s`, `courtier.arch_exit_behind_L`, `courtier.arch_wilt_s` (DV31, origin/agent/data-views db132edf, STATED by the data's agent; not landed). One `named(...)` todo turns into a test when the data names the pass.
+- WAITS on J2's door B5: `leaps` answers `{ unseen: true }`; the role drops the answer today.
+- PICKs, each written in the file with its plan line: the mouth is open from the tick she is out; the mouth is a point test; "behind her" is beyond her on the line near to far; the hoof-mark lies behind the far arch until she is out, then behind her, and is fixed while he is carried; her own body is not asked at the forming; no arches where `carryFree` says no; B298 one tick after the Bolt Wall's strike began.
+- MEASURED on 9ecf74b5: tsc 0; marksman-la7.test.ts 36 passed, 1 todo; focused: 161 files, 159 passed, 2 failed; 2,874 passed, 13 failed, 10 skipped, 12 todo; 183.28 s. The 13 reds are roles-table.test.ts (7) and roles-wired.test.ts (6): the hook's own, red until roles.ts hands the five.
+- MUTANTS, MEASURED: 105 of the card's file. First run 97 red, 8 not: 2 were red by a slow never-reached only (shown red alone); 3 were one guard line doing another's work (the line is removed, the 3 bite); 3 had no test (2 tests added: the hoof-mark fixed while he is carried; her own body not asked at the forming). After that every one of the 8 is red.
+- M9: the card lays no ground mark (tested through two loops).
+- Sounds, named to the sound's agent: B292 by sayBeat (`Follow Her Through|tell`, class 'none', at the near arch); B294, B295, B296, B298 by sayMoment. B293 has no event in the contract's cut (paired by `rider.carry.by`); B428 is the role's. tests/sound/owed.json is not touched (the hook's rev, by the sound's tool).
+- NOT BUILT: card 6 (LA6 Bombardier, Crossfire) waits on the boss agent's `ai.shared` door (J 38) and J2's `twin`/`blasted`; THE HOT SLAB waits on J2's `landed` target. UNKNOWN: how the card plays with the real rider's carry (no test of mine runs agent/integration 18918e44).
+
 ## SIGNS B: the hand-in for t37, the cards alone on a new branch, card 4 Snag the Chain (2026-12-03 10:37 PM MT)
 
 ### 1. The hand-in for t37 (listed by the lead at 10:28 PM MT as SIGNS B a9c93e07)
