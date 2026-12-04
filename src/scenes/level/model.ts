@@ -1351,6 +1351,15 @@ export class SceneModel {
       this.clipWallsNow = clipWalls(state);
       this.clips.clear();
     }
+    // A line's splash at a death (kit/REQUESTS.md R108; the lead's mail of Dec 4, 2026, 11:16 AM MT: the
+    // Rot's splash at a rotted body's death "is listed UNDER the living bodies and OVER the floor"): the
+    // death's burst that says a mutation line (isSplash), here on the floor.
+    // PICK (the row names no place among the floor's own things; game-plan/BALANCE-weapons.md l.1211 wants
+    // "a ground danger mark" under the knight's ground effects to read): under every danger mark, so that
+    // no mark is ever veiled by a splash, which is a painter's own paint and outside the capped ground
+    // layer (the manager's BUILD-47, point 4 (b)). The stain that stays is not this item: it is the line's
+    // own shape, kept by `keptUntil` among the ground shapes. To undo: move this one line.
+    for (const fx of this.effects) if (isSplash(fx)) this.effect(fx, flashNow, a, rx, ry);
     for (const h of marks) this.hazard(h, now, a, false, state.enemies);
     if (fight) this.wallMarks(state, fight, now, a);
 
@@ -1750,7 +1759,7 @@ export class SceneModel {
     }
 
     // The scene's own marks, in the order they began; the numbers last, on top of all.
-    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isTakeRing(fx) && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, flashNow, a, rx, ry);
+    for (const fx of this.effects) if (fx.kind !== 'number' && !isFloorPaint(fx) && !isTakeRing(fx) && !isSplash(fx) && (fx.kind !== 'burst' || burstShown(fx.look, fx.form))) this.effect(fx, flashNow, a, rx, ry);
     for (const fx of this.effects) if (fx.kind === 'number') this.effect(fx, flashNow, a, rx, ry);
 
     return this.out;
@@ -2311,6 +2320,14 @@ function isTakeRing(fx: { kind: string; look: string }): boolean {
  */
 function burstShown(look: string, form: string): boolean {
   return lookFor('enemy', look, form) === null || lookFor('burst', look, form) !== null;
+}
+
+/**
+ * True for a line's splash at a death (list; kit/REQUESTS.md R108): a death's burst that is laid in this
+ * picture (burstShown) and says a mutation line (onEvent, enemyKilled; lineAbout). Listed on the floor.
+ */
+function isSplash(fx: { kind: string; look: string; form: string; line?: string | undefined }): boolean {
+  return fx.kind === 'burst' && fx.line !== undefined && burstShown(fx.look, fx.form);
 }
 
 /** The living body that owns a hazard (Hazard.ownerId: "the enemy that made it (its id), or -1"), or null. */
