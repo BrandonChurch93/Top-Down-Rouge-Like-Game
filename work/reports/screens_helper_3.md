@@ -2,6 +2,488 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## MAIN fc03d98d (T34 LANDED) AND THE SCREENS' REV B 0d2ba88c MERGED; O769 ANSWERED (Dec 3, 2026, 5:24 PM MT)
+
+No file of mine changed, so no rev is mailed (the lead, 7:30 AM MT). Merges 216486871 (origin/main fc03d98d, no
+conflict) and 2b93beae4 (origin/agent/screens 0d2ba88c, no conflict; it held my 72a60d68e already).
+
+- MEASURED quick list on 2b93beae4, 5:20:15 to 5:23:14 PM MT, niced: tsc --noEmit no output; 147 files passed, 0
+  failed; 1,659 tests: 1,657 passed, 0 failed, 2 skipped; build 0 (3,338 files, 93,666,185 bytes); hostcheck PASS.
+  NOT RUN on this sha: a whole `npm test` (the last whole run is on t34 5e001e6fa + 72a60d68e, the section below).
+- O769 (the mapper, 4:39 PM MT: tests/ui/paint-clip.test.ts names no time limit). MEASURED by `git show`: the file
+  on main fc03d98d names none; on agent/screens 0d2ba88c its long test ends `patience('paintClipMask')` (my
+  2d517482a, 2:33 PM MT; the row 3,862 ms, the limit 8 times it). It reaches main with the screens' rev B in t35.
+- LAID NOTHING for the manager's reading of E (the lead, 4:24 PM MT: nothing until the manager answers).
+- WAITING: DV27 34cbaffb on main (in t35) for the swap of src/ui/line-break.ts and tests/ui/line-break.test.ts to
+  `views.lineBreakRules`; the kit's `band_pt` on main; the screens agent's MOUNT WON rev.
+
+## THE KEPT BYTES OF THE KIT'S LOADER (O732); THE PANEL GROWS; THE BAND AS DRAWN; G'S fe2f4d80 MERGED (Dec 3, 2026, 4:20 PM MT)
+
+Heads: `agent/screens-3` code on 72a60d68e (the look tool) <- 74d5133fe (merge of origin/agent/screens fe2f4d80,
+no conflict) <- 92ae85d98 (the panel grows) <- b55964870 (the kept bytes) <- d4901926e. It holds origin/main
+f7c9f80aa. trial/t34 is not merged into the branch (the lead, 3:40 PM); the whole run stands on a scratch.
+
+### 1. The kept bytes (the lead's ruling of 3:40 PM MT on the prober's O732; `src/ui/paint.ts`, b55964870)
+
+O732, MEASURED by the prober: after a ride `Kit.hold('menus')` fetched the menus' 54 files (7,060,924 bytes)
+again, 34.6 s at 1.6 Mbit/s. The canvas's own `Assets.unload` drops a file's bytes with its picture.
+
+- BUILT: `keptIo(keep, bytes)`, a `KitIo` (`KeptIo`: with `fetched()` and `kept()`). A file is fetched once. The
+  packed bytes (the Blob) of a file `keep` names stay when its picture is let go; the picture is destroyed and
+  its ImageBitmap closed (the unpacked picture leaves memory); it is made again of the bytes by
+  `createImageBitmap`, as pixi's own loader makes one (`loadTextures.mjs`: the bitmap as it is, alpha multiplied
+  when it is sent to the card). A file `keep` does not name is fetched and its bytes dropped.
+- `kitOf`'s own loader in a browser is now `browserIo(register)`: the kept loader, keeping the files a hold can
+  release (every address not in `heldIn(register, 'run')`), where the register lets anything go and the browser
+  has `createImageBitmap`; else `Assets` as before. `Kit.hold`'s promise is unchanged (the screens' agent's
+  `holds()` waits for it).
+- TESTS (`tests/ui/paint-hold.test.ts`, 3 more, 12 in the file; a fake `KitBytes`, made-up register): a second
+  hold of the menus fetches 0 times through two rides (each file fetched once in all; the pictures let go are
+  made again of the very Blob the first was made of; the first pictures destroyed, their bitmaps closed; the
+  run's pictures the same objects throughout); a file that did not come keeps nothing and is fetched again when
+  the menus come back; a file no ride lets go is fetched once and not kept; the committed register's count is
+  printed.
+- MEASURED, the committed register (the test's print): 54 of 171 pictures are let go in a ride; kept bytes
+  7,060,924. The prober's ledger (agent/packs d947c05c, its mail of 3:46 PM) counts the same number; told to it
+  at 3:56 PM (the lead: "say the number to the packs' agent").
+- MEASURED in a browser, this machine (`node tests/ui/stills/kept3.mjs`: the committed kit, the browser's cache
+  off, boot and three rides): the menus' 54 pictures came back in 44 to 58 ms (nine readings over three runs: 50,
+  46, 44; 48, 46, 46; 49, 49, 58); letting go 2 to 4 ms; files asked of the server in a ride: 0,
+  counted by the page's own resource list and by the tool's request count (183 asked in the boot and three
+  rides, 0 of them twice); faults 0. Beside the canvas's own loader, pixel for pixel on a WebGL canvas
+  (`extract.pixels` of a sprite of each): 54 of 54 the same, 6,782,838 px compared.
+- NOT MEASURED: the upload to the card at the first frame that draws the pictures (the prober measures to
+  `world().holding === false` in the four windows); memory held by the 54 Blobs beyond their byte count
+  (UNKNOWN); a browser without `createImageBitmap` (falls back to `Assets`: its menus are fetched again, not
+  run here).
+- `tests/ui/stills/hold-check.mjs` run again after the change: rows 114, let go 49, deleted in the ride 49,
+  sprites back 114, faults 0, as before.
+
+### 2. The band as drawn (my correction of 3:42 PM; the lead's ruling of 3:44 PM MT, point (a))
+
+- WRONG, mine, until b12a0a11d: the note in `frameIn` said panel.frame's band was 11.46 pt. It divided the reach
+  by the corner's width. Corrected in the note and in my mails (lead, kit's painter, screens' agent).
+- RULED (the lead, 3:44 PM): AS DRAWN. A row's `band_pt` is a list of four, left, top, right, bottom, each the
+  reach in px times `slice_pt` over the top slice; the bound takes the widest. `frameIn` already reads a number
+  or a list and takes the widest.
+- MEASURED in a browser (`BAND=drawn node tests/ui/stills/reach3.mjs`: the record's walk, widgets.py l.2594 to
+  l.2599, alpha 40, 6 px clear, middle row and column), px left top right bottom (pt): card.frame.dark 15 14 15
+  13 (2.52 2.35 2.52 2.18); card.frame.default 17 x4 (6.23); card.frame.evolved 74 80 74 81 (14.28 15.44 14.28
+  15.64); card.frame.gold 22 21 21 21 (5.21 4.97 4.97 4.97); panel.frame 48 48 49 47 (13.92 13.92 14.21 13.63);
+  panel.parchment.frame 30 29 29 30 (6.98 6.74 6.74 6.98); tooltip 45 45 45 46 (9 9 9 9.2). The kit's painter's
+  row (its mail of 3:53 PM, agent/world-kit a8450493) names the same seven, number for number.
+- PICK STILL STANDING, WRONG BY 3.71 pt on panel.frame: while the register on main names no `band_pt`,
+  `frameIn` reads the floor's inset (10.5 pt) for the band. Told to the keeper of work/OWED.md at 3:59 PM, to be
+  closed by the sha that brings the row to main.
+
+### 3. The panel grows (BUILD-32 1 (g): "Where either fails, the panel grows"; the lead, 3:44 PM, point (b); 92ae85d98)
+
+- `src/ui/own-words.ts` `reachHead(..., grow?)`: where the padding left would pass LR321's bound and the word is
+  clear of the corners, the word's panel, standing in a pane of its own, grows by twice what a side lacks (up to
+  the next half unit), toward the side `grow` names and no further than the room it gives; the pane grows with
+  it, the far edge stays, and every thing the panel and the pane hold moves by what one side lacks (about the
+  panel's middle). Returned as `grown` (`Widened`). Held as composed where it cannot: no way, no room, a panel in
+  no pane of its own, a word in a corner (the rivets do not move), a panel that is no frame. NOT BUILT: growth
+  for the second condition (a rivet under the word), and a panel that is not its pane's child; no place asks.
+- `src/ui/binders/codex_bestiary.ts` `towardGrid`: toward the grid's panel where it stands beside the pane.
+  PICK (LEAD-RULINGS.md l.408, LR321, "never under 8 pt", read for the gap left between the two panels):
+  `S.pad_s` stays between them. `show(..., frame = frameOf)` takes the frame's reader, for the test.
+- TESTS. `tests/ui/own-words.test.ts` (47): made panes, five lacks from a quarter unit to over a quarter of the
+  pad, both ways: panel and pane wider by twice the side, far edge stays, things moved by the side, the word in
+  the panel's middle, the padding left the least or more and under a half unit more; RED CONTROL half a unit
+  less of room holds the word and moves nothing; no way, no room, a holder that is no pane, a corner: held.
+  `tests/ui/binders/codex_bestiary.test.ts` "THE PANEL GROWS" (33 in the file): on a register whose panel.frame
+  names the band as measured (`tests/ui/binders/codex_band.json`: the four px reaches, held until the register
+  names them; the test then holds the register's row against it), of 2,112 places 3 have a head whose widest
+  word is wider than its composed box, and the 3 grow: BRIGAND QUARRELMASTER, iPad, Text 1, 1.25, 1.5. PRINTED,
+  each: band 13.92, 13.92, 14.21, 13.63 (widest 14.21), least padding 16.21; padding left on the composed panel
+  14; panel 326 wide as composed, 331 now; padding left 16.5; the word's ink 2.35 clear of the band; gap to the
+  grid's panel 14 as composed, 9 now. Undone by its shift the page equals the committed lay, box for box.
+- ON THE COMMITTED REGISTER NOTHING MOVES (band read 10.5, least 12.5, padding 14: reached, as handed before).
+  The tests hold in both states: the day `band_pt` is on main the three places grow in the app and the same
+  tests stand (the kept list `codex_bestiary_reached` names the same three). NOT RUN on the kit's painter's
+  register itself (it is not on main; its file is not mine to lay over mine).
+- SEEN: `out/work/stills/screens-3/reach/quarrelmaster_ipad_as_composed_over_grown.png` (the iPad's judged
+  window, Text 1; above as composed, below on the band as drawn): the panel's left edge stands 10 px further
+  left, the name clear of the band on both sides, the scroll bar where it was. The three `_band` stills beside it.
+- Patience: `bestiaryPanelGrows` 4,135 ms (run alone with two busy loops, 3:54 PM; 218 ms inside its file).
+
+### 4. Mails
+
+K1 3:56 PM (kept bytes: which files, the number, the browser's measure, the badge: my painter asks a state's own
+row only); the keeper of OWED.md 3:59 PM (the 10.5 pick); G 3:59 PM (my tip, the whole run is mine). From G,
+3:47 PM: mount_won's opener is its next rev (Victory's CONTINUE on a first lord win).
+
+### 5. MEASURED
+
+- Quick list on 74d5133fe, 3:55 to 3:58 PM MT, niced: 145 files, 1,631 tests: 1,628 passed, 0 failed, 2 skipped,
+  1 todo; build 0 (3,338 files, 93,751,169 bytes); hostcheck PASS. (72a60d68e changes two files of the look tool
+  over it, read by tsc and by no test.)
+- WHOLE `npm test` (the lead, 3:40 PM MT: on trial/t34 + my rev, a scratch never pushed, niced, alone): scratch
+  3430e3aeb, parents trial/t34 5e001e6fa40f7b25ac30f0025ec0ab9b6559fdb1 and my 72a60d68e3e025fd93cb389c82e9c9ebc0fda5f0
+  (merged with no conflict). 3:58:51 to 4:17:57 PM MT, `nice -n 15`, no other test or build running: exit 0. plan-values
+  --check: equal. tsc --noEmit: no output. vitest: 713 files passed, 0 failed; 10,963 tests: 10,902 passed, 0 failed,
+  1 expected fail, 46 skipped, 14 todo; 1,140.69 s.
+- Build and hostcheck on 72a60d68e itself, 4:18 PM MT, niced: build 0 (3,338 files, 93,751,169 bytes); hostcheck
+  PASS.
+- Every commit after 72a60d68e on this branch is this report and a merge of the screens agent's report (no code:
+  `git diff --stat 72a60d68e..HEAD` names files of work/reports/ only).
+- NOT RUN: a preview over the kit's real `band_pt` row. MEASURED: public/assets/ui/kit/register.json on
+  origin/agent/world-kit a057d358e holds no `band_pt` row yet (the cut is in assets-src/ui-kit/bands/bands.json
+  and pipeline/art/ui_kit.mjs, fbb9a2c87; the register is cut again by the sheets' painter). The tests hold both
+  states by the fixture tests/ui/binders/codex_band.json, whose four numbers equal the kit's row.
+
+### 6. NOT DONE, carried
+
+As the section below, less the three it closes (kept bytes, the panel grows, the 11.46). Still open: the fade's
+ramp not measured pixel for pixel; a mask's cost a frame UNKNOWN; mount_won's opener (G's next rev); the row
+`band_pt` on main (the kit's painter's); the card's upload time at a ride's end (the prober's).
+
+### 7. BUILD-32B's LINES (the lead, 4:05 PM MT; mailed in one mail). Nothing built for them.
+
+D.7, THE FIVE PAIRS (MEASURED, tests/ui/binders/codex_bestiary_pairs.test.ts on 74d5133fe; `pairs()` of
+src/ui/binders/codex_bestiary.ts). A land's page is `land_filter_selected` (the land with a lesson, LA1) or
+`land_page` (a land with a rule, LA2 to LA8); a body's page is `entry`, `elite_entry`, `lord_entry` or
+`land_rule_entry`. Of the eight pairs the lists composed two (`land_filter_selected` + `entry`, `land_page` +
+`land_rule_entry`); the build's own, not approved, are five:
+  - `land_filter_selected` + `elite_entry` (2 bodies), `land_filter_selected` + `lord_entry` (1 body),
+  - `land_page` + `entry` (112 bodies), `land_page` + `elite_entry` (14), `land_page` + `lord_entry` (7).
+The one with no body in the data: `land_filter_selected` + `land_rule_entry` (no body of the lesson's land has a
+rule's page); no file is made for it. Files: `<land page>_<body page>_not_approved_<computer|ipad>[_t125|_t150]`,
+30 files, in pipeline/compose/layouts/codex_bestiary/ and carried to src/ui/layouts/codex_bestiary/.
+
+E, THE NINE NAMES.
+- WHICH FILES (STATED from the list at cfc597a8e, 8:19 AM MT, measured then): the PLANNING'S OWN composed land
+  files, shown by the binder with every body of a land met (the lists' fixture has met fewer): 35 names of nine
+  bodies. `land_page`: computer 1.25 (3 names), computer 1.5 (8), iPad 1.25 (4), sideways phone 1.25 (5), sideways
+  phone 1.5 (4), upright phone 1.25 (2), upright phone 1.5 (8); `land_filter_selected`: sideways phone at 1 (1,
+  Brigand Quarrelmaster). The nine: Brigand Quarrelmaster, Briar Huntmistress, Leech Broodmother, Rotcap
+  Sporemother, Hollowmoon Owl, Wolfmother Thane, Icebound Mortarman, Runecarver, Glamour Changeling. None on a
+  file of the build's own.
+- TODAY (MEASURED, 74d5133fe, codex_bestiary_lands.test.ts and codex_bestiary_plan.test.ts): after the page plan
+  10 names of 8 bodies are left that no count of columns holds, all on `land_page` of the upright phone: at 1.25
+  Briar Huntmistress, Leech Broodmother; at 1.5 those two and Rotcap Sporemother, Hollowmoon Owl, Wolfmother Thane,
+  Runecarver, Icebound Mortarman, Glamour Changeling. Those pages stand in the wide tile.
+- WHICH TILE THE FEWER COLUMNS USE (MEASURED): the file's own TALL tile, the name under the picture, made wider
+  (`planTiles`, `tileAt(grid, cols)`; the lists' `page_plan` and dk/box.py `across`), down to the lists' two
+  columns. Of 96 pages (a land file, a land of its kind, every body met) 45 take fewer columns: computer 4, iPad 4,
+  sideways phone 5 at Text 1; computer 5, iPad 6, sideways phone 8 at 1.25; computer 7, sideways phone 6 at 1.5.
+  A name may take the lists' lines there (two at 1, three at 1.25 and 1.5: dk/tiles.py `name_cap`), not two at
+  every size. Of the pairs, 1 file of 30 lies in fewer columns than its land's file
+  (`land_page_lord_entry_not_approved_computer_t150`).
+- THE WIDE TILE (MEASURED): laid only where no count of columns holds, in ONE column, on 11 pages with every body
+  met (upright phone 1.25: LA2, LA3, LA4, LA7; 1.5: LA2 to LA8). The wide tile in TWO columns is NOT BUILT.
+- AGAINST THE MANAGER'S READING: THE BUILD DIFFERS. The reading: never fewer tall tiles; the wide tile in two
+  columns, then in one. Built: fewer tall tiles first (45 pages), the wide tile in one column last (11 pages).
+- A FACT FOR THE READING (MEASURED on the carried files, a look run at 4:18 PM MT): the planning's own composed
+  land files lie in fewer TALL columns at a larger Text size, and no composed file holds a wide tile in two
+  columns. Columns at Text 1, 1.25, 1.5: `land_filter_selected` computer 3, 2, 2; iPad 3, 2, 2; sideways phone 5,
+  4, 3; upright phone 2, then the wide tile in one column at 1.25 and 1.5. `land_page`: computer 3, 3, 3; iPad 3,
+  3, 2; sideways phone 5, 5, 4; upright phone 2, 2, 2. So the reading, built, would move composed files too:
+  UNKNOWN how many until it is laid.
+
+## THE THREE NOT REACHED OF THE RIDE WALK; THE FADE; MAIN f7c9f80aa (KIT 7) AND G'S 6a2f7ebe4 MERGED (Dec 3, 2026, 3:39 PM MT)
+
+Heads: `agent/screens-3` code on 62eb7eb2e (merge of origin/agent/screens 6a2f7ebe4; this file's commit after it
+changes nothing else) <- 51a3dda9e (merge of origin/main f7c9f80aa, t33d landed) <- 3cd20ce61 <- 1d3e92be2 <-
+b12a0a11d (the fade) <- 679f15f3f (merge of origin/agent/screens 9cde7f222) <- 561fb6eca (the ride walk) <-
+8ae1cadc9. Both merges went with no conflict. Not on trial/t34 (the lead, 3:35 PM: through the screens agent's
+sha, for the trial after).
+
+### 1. The lead's three NOT REACHED (`tests/ui/paint-hold-ride.test.ts`, 561fb6eca; 18 tests)
+
+The walk of 5c4adec35 came to none of `controller_lost`, `mount_won`, `save_notices`. What each is now, a window:
+
+- THE CONTROLLER LOST: REACHED IN A RIDE, STRICT. Three rides open on the notice (the controller lost over the
+  field, over a pause, over a hand; `core.setControllerLost(true)`), and the walk goes on from it through every
+  press. MEASURED (the file alone, the committed register): wide 24 places of 13 screens, 486 presses, 6 of them
+  left the ride, 49 pictures asked, 0 let go in a ride; ipad 23 places of 12 screens, 477 presses, 48 pictures, 0.
+  With KIT 7's register (`DK_KIT_REGISTER=/tmp/register-t33d.json`, the one that names `hold`): wide 79 pictures
+  asked, 0 let go; ipad 65, 0; upright phone 60, 0; sideways phone 61, 0. The two places are
+  `controller_lost/ctrl_lost_live` and `controller_lost/ctrl_lost_over_overlay`. The test fails on one miss.
+- THE SAVE'S NOTICES: NONE LIES WITH A RIDE ON HAND (printed, not asserted as a rule of the game). Two rides of
+  a page whose storage refuses (H7: it rides in memory) are walked: wide 17 places of 10 screens, 187 presses,
+  37 pictures asked (65 with KIT 7's register), 0 let go, "a banner of the save on 0 places". STATED from the
+  code read, not mine: `src/app/trouble.ts` `GROUND_OF` lays a banner on the title and the main menu only. Drawn
+  with no ride in its 7 carried moments, the screen asks 6 pictures of KIT 7's `hold: menus` in the wide, iPad
+  and sideways windows and 4 upright (`button.dock`, `icon.book`, `icon.castle`, `icon.crossed_swords`,
+  `icon.horse.gold`, `panel.gold`): right while it lies on a menu, a fault the day a banner is laid over a ride.
+- THE MOUNT WON: NO OPENER IN THE APP (STATED from the read: only a row of `src/app/roads.ts`, no press steps
+  to it). Drawn with no ride in its 8 carried moments: 0 pictures a ride has let go, on both registers.
+  NOT DONE and not mine: the press that opens it; when it has one the walk reaches it with no change.
+
+Patience rows (ms, two busy loops beside the run, 3:14 PM MT): `holdRideLost` 3,224; `holdRideUnsaved` 638. The
+walk of the two screens no ride comes to took 19 ms at most and holds no row (vitest's own limit).
+
+### 2. THE FADE (G's ask of 3:08 PM MT; BUILD-33 11 (d); `src/ui/paint.ts`, b12a0a11d)
+
+- `Faded`: the holder of the things that follow one another with one window's `Item.fade`; ONE MASK A WINDOW,
+  laid by its light (`AlphaMask` asked by name, as `Shaped`), nothing laid over the ground. `fadeBands(fade, top,
+  height)`: the ramp at the left, the whole middle, the ramp at the right; no band at a side with no fade; two
+  fades wider than the window meet. `laidOf(root)`: what a painter laid, read in the holders' place.
+- The ramp is a picture of three dots made of bytes (clear, whole, clear), each ramp one dot wide from a dot's
+  middle to the next's, stretched over its band: the canvas's own smoothing is the straight ramp. FOUND on the
+  way: `FillGradient` asks a canvas when it is made (red in node: "document is not defined"), and Pixi's mask
+  reads the red times the alpha, so a white ramp by alpha would fade by the square; the dots are opaque.
+- PICK (research/round7/compose/SCHEMA.md l.627 names no reach for "what hangs out over and under the window"):
+  the mask is as high as its things and the window and the window's own height more over and under. Pixi draws
+  the mask into a picture of its own size each frame, so it is not made as high as the page.
+- MEASURED (`tests/ui/paint-fade.test.ts`, 4 tests): 138 carried files tell a fade (codex_armoury 22,
+  codex_bestiary 116); 138 masks laid, one a window, over 1,264 things, 248 of them cut by the window too.
+  Patience `paintFadeEveryFile` 2,579 (loaded, 3:28 PM MT); `paintClipMask` raised to 3,862 (the same run).
+- SEEN (the build of b12a0a11d, `STILL_MOMENT=grid_scrolled node tests/ui/stills/screens3.mjs codex_bestiary`,
+  12 stills; the crop `out/work/stills/screens-3/fade/land_row_right_end_four_windows.png`): in the four windows
+  the land row's last chip and its word go over into the painted ground across the fade's width (wide 38 px,
+  iPad 56, phones 72), the ground's grain showing through; no hard edge. Read on one line of pixels under the
+  word: the plate's (35, 21, 10) rises step by step to the ground's about (36, 31, 27). NOT MEASURED: the ramp
+  pixel for pixel against the same row with the fade off; the mask's cost a frame (UNKNOWN: Pixi draws the
+  holder and the mask into pictures each frame).
+- `tests/ui/paint-clip.test.ts` (mine): reads a fading row's cut things through `laidOf`, and knows a stepper's
+  filled arrows beside the stroked ones (red after the merge without it: G's rev lays the two arrows' rings).
+
+### 3. The stepper's arrows SEEN
+
+`STILL_MOMENT=slider_forced_zero node tests/ui/stills/screens3.mjs settings` on the same build, the crop
+`out/work/stills/screens-3/stepper/stepper_three_windows.png`: the plate with its two filled arrows in the
+label's cream, no ring, in the wide, iPad and upright windows (the sideways file of that moment holds no stepper).
+
+### 4. To K1 and G, 3:29 PM MT (STATED, not built)
+
+K1's (b) for O732 (the menus' 54 files fetched again at a ride's end) is possible in my seam `KitIo`
+(`src/ui/paint.ts`), not through `Assets.unload`: an io that fetches each file once as a Blob, keeps it, makes the
+picture by `createImageBitmap` and on unload destroys the picture only. The decode stays (UNKNOWN ms). I build it
+on the lead's word. My two mails gave the time as 3:33 PM; the clock said 3:29.
+
+### 5. KIT 7 on the branch (main f7c9f80aa): the shaped well and the hold, on the committed register
+
+- The committed `public/assets/ui/kit/register.json` is now the one I measured as `/tmp/register-t33d.json`
+  (`cmp`: the same bytes; 5 rows name `well_mask`, 182 name `hold`). So the ride walk's strict test now judges
+  the real hold with no switch: MEASURED on 62eb7eb2e, wide: 53 places of 25 screens, 815 presses, 96 pictures
+  asked, 0 let go in a ride; the controller lost 79 asked, 0; a page that cannot save 65 asked, 0.
+- THE SHAPED WELL SEEN on the branch's own build (62eb7eb2e, `STILL_MOMENT=wave node tests/ui/stills/screens3.mjs
+  hud`, 12 stills; the crop `out/work/stills/screens-3/kit7/xp_left_end_and_fill_end_four_windows.png`, the left
+  end and the fill's end at 600 percent): in the four windows the experience fill ends in the well's own pointed
+  shape inside the gold frame at the left and square at its amount at the right. Known and the kit's: a nick of
+  two dark pixels at the well's top left in the iPad and the phones (told to the kit, 1:40 PM).
+- The fade's 12 stills were taken again on this build: the same.
+
+### 6. Quick lists (niced, one at a time; tsc --noEmit no output before each)
+
+- 3cd20ce61 (before the merges), 3:30 to 3:33 PM MT: MEASURED 144 files passed, 1,587 tests: 1,585 passed, 0
+  failed, 2 skipped; build 0 (3,234 files, 82,594,651 bytes); hostcheck PASS.
+- 62eb7eb2e (main f7c9f80aa and G's 6a2f7ebe4 in it), 3:34 to 3:39 PM MT: MEASURED 144 files passed, 1,611
+  tests: 1,609 passed, 0 failed, 2 skipped; build 0 (3,338 files, 93,636,101 bytes); hostcheck PASS.
+- No whole `npm test` on either: STATED none. The trial judges.
+
+### NOT DONE
+
+- A whole `npm test` on main f7c9f80aa or trial/t34's tip (the lead's word of 3:30 PM: each rev needs one).
+- The fade's ramp measured pixel for pixel; the mask's cost a frame, and the shaped well's (both UNKNOWN).
+- "The panel grows" (no place asks it). The kit's `band_pt` on frames: RULED my pick at 3:35 PM (asked of the
+  kit's painter; until its register is on main my 10.5 pt stands as PICK 1 of 3:10 PM, held against the
+  record's 11.46 pt for `panel.frame`); `frameIn` already reads `band_pt` first.
+- O732 (b), on the lead's word.
+
+## QUARRELMASTER REACHES INTO ITS PANEL'S PADDING; A STEPPER'S TWO ARROWS (Dec 3, 2026, 3:10 PM MT)
+
+Heads: `agent/screens-3` code on fd7c63da8 (this file's commit after it changes nothing else) <- 7488cea94 <-
+367b93120 <- e019d04b8. Holds origin/agent/screens 87234d420 and origin/main 3717e06c0. NOT merged: G's
+9cde7f22 (pushed 3:08 PM MT, not handed: its whole test was running), trial/t33d (not on main).
+
+### 1. QUARRELMASTER (HIS RULING, the manager, BUILD-32 point 1 (g), 2:35 PM MT; not a pick)
+
+- THE RULING: yes to the word box reaching into the panel's padding, where the padding left stays inside LR321's
+  bound (LEAD-RULINGS.md l.408, "spare padding down to the frame's band plus 2 pt, never under 8 pt") and no rivet
+  or stud lies under the word (rulings/LR511.md l.161); where either fails, the panel grows.
+- BUILT (367b93120): `reachHead` in `src/ui/own-words.ts`, called by `src/ui/binders/codex_bestiary.ts` just before
+  `growHead`. A head whose widest word is wider than its box takes that word's width, half the lack a side, each
+  up to the next half unit. It is reached only where the padding left is not under the least (the frame's band
+  plus a quarter of the padding, never under the padding: LR481 (1), l.640) and the word's box stands clear of the
+  frame's corners above and below (where its rivets are). Else the head stays exactly as composed.
+- NOT BUILT: "the panel grows". No place of the composed lists asks it (the three places below all reach), so it
+  would be code no page runs. If a later name fails the bound, the place comes back in `codex_bestiary_owed` and
+  the fit test goes red: it is not hidden.
+- MEASURED (the fit test's own measure, `tests/ui/binders/codex_bestiary.test.ts`, printed line):
+  `enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1 (and 1.25, 1.5): 286 wide as composed, 298
+  now; padding left 14, the least 12.5; the frame's band 10.5, its corner 29`. `codex_bestiary_owed` in
+  `tests/ui/binders/codex_owed.json` is empty now; the three places stand in the new `codex_bestiary_reached`.
+  No head the lists composed that fits is changed (own-words test, every file of the Bestiary).
+- SEEN in a browser (fd7c63da8, `node tests/ui/stills/reach3.mjs`; three stills of the iPad at 2,048 by 1,536, Text
+  size 100%, 125%, 150%, and `out/work/stills/screens-3/reach/quarrelmaster_reached_ipad.png`, sent with the
+  mail): the word stands whole on its own line, drawn at size, inside the frame. MEASURED on the three stills:
+  the panel is laid from x 1,316 to 1,968, the word's box from 1,344 to 1,940 (28 px a side, 14 pt); the word's
+  ink runs from x 1,346 to 1,937 (592 px, 296 pt); the frame's inner gold line stands at x 1,340 and 1,942, so
+  the ink is 6 px (3 pt) inside it on the left and 5 px (2.5 pt) on the right. The rivets are at the frame's four
+  corners, above the word's line; none is under it. The word's size does not change with the Text size (the
+  head's style does not scale), so the three stills hold the same word at the same place.
+- HOW IT WAS SEEN: the app's door reads an account that has met five bodies and this is not one, so no press
+  reaches its page in the built site. `tests/ui/stills/reach3.entry.ts` lays the page by the app's own calls
+  (`bound`, `compose`, `ScreenPainter`; nothing of src/app is imported) with the body met and opened. STATED: it
+  is the binder's and the painter's page, not a ride through the app; the tiles' pictures are bare in it.
+- PICK 1 (LEAD-RULINGS.md l.640, LR481 "the frame's band"; `src/ui/kit-register.ts` `frameIn`): the committed
+  register names no band of a frame, so the floor's inset is read for it (panel.frame: 10.5 pt). MEASURED the
+  record's own way (research/round7/compose/dk/widgets.py l.2579 `band_pt`: from the middle of each edge inward to
+  where the piece is clear, the widest of the four) on kit/panel.frame.webp: 48, 49, 48 and 47 px of a slice of
+  124 px, 11.46 pt at the 29 pt corner. So my least is 0.96 pt under the record's: 12.5 against 13.46. The
+  padding left of 14 holds by both (by 0.54 pt on the record's). `frameIn` reads a row's own `band_pt` (the
+  record's key) before the floor's inset from fd7c63da8, so the pick ends the day the kit's register names it;
+  none of the six frames of the register does (printed by `tests/ui/paint-kit.test.ts`).
+- PICK 2 (the same line, "`S.pad_s`"; `src/ui/binders/codex_bestiary.ts` `padOf`): no file of src/data names
+  `pad_s`; it is read as rules.json `label_inset_pt` times the shape's `scale` (8 pt on the iPad).
+
+### 2. A STEPPER'S TWO ARROWS (G's mail of 2:42 PM MT; 7488cea94)
+
+- `FILLED_ICONS` in `src/ui/icon-strokes.ts` (`icon.step_left`, `icon.step_right`): each is read by name from
+  src/data/ui/icons.json (a closed triangle, `stroke='none'`), laid as large as the icon's box holds and centred,
+  and filled by the painter in the ink the composer tells on the box, else in the stand-in ring's; no line (the
+  record's compose.py l.1320 to l.1329 and its `icon_html` l.924). A picture of the same name in the register
+  comes first. `tests/ui/paint-filled.test.ts`, 7 tests.
+- NOT SEEN on a page: the composer of 87234d420 lays no such box (G's 9cde7f22 does; not merged here). MEASURED
+  by the test: 747 steppers in 209 files of 3 screens.
+
+### 3. PATIENCE (rows added to `tests/ui/fit/patience.ts`)
+
+- `ownWordsReachComposed` 331 ms (MEASURED in the quick list of 367b93120, 140 files running; 323 and 309 ms in
+  the next two). `paintFilledNamed` 985 ms (MEASURED beside one other file; 846 and 853 ms in the quick lists).
+
+### 4. MEASURED (my machine, niced, one at a time; each count on the sha named)
+
+| sha | when (MT) | files | tests | passed | failed | skipped | build | hostcheck |
+|---|---|---|---|---|---|---|---|---|
+| 367b93120 | 2:52 to 2:55 PM | 140 | 1,546 | 1,544 | 0 | 2 | 0 (3,234 files, 82,590,487 bytes) | PASS |
+| 7488cea94 | 2:57 to 3:00 PM | 141 | 1,553 | 1,551 | 0 | 2 | 0 (3,234 files, 82,591,334 bytes) | PASS |
+| fd7c63da8 | 3:06 to 3:08 PM | 141 | 1,557 | 1,555 | 0 | 2 | 0 (3,234 files, 82,591,429 bytes) | PASS |
+
+The list: `npx vitest run tests/ui tests/app tests/packs tests/engine-math.test.ts tests/no-clock.test.ts
+tests/scenes/level/seam-18.test.ts`, then `npm run build`, then `npm run hostcheck -- --no-build`. `npx tsc
+--noEmit` gave no output before each of the three commits. NO whole `npm test` on any of the three.
+
+### 5. NOT DONE
+
+- controller_lost, mount_won and the save notices opened inside a ride (the lead's 2:35 PM list): not begun.
+- G's 9cde7f22: the fade of a row cut on x (`Item.fade`, the painter's mask) and the ring left out for
+  `FILLED_ICONS`: not begun; G's tip is not merged here.
+- KIT 7's merge and the shaped fill on this branch's own build: trial/t33d is not on main.
+- The mask's cost a frame: UNKNOWN.
+
+## R68'S STILL, THE SHAPED WELL, THE RIDE WALK, PATIENCE BY NAME (Dec 3, 2026, 2:46 PM MT)
+
+Heads: `agent/screens-3` code on ff9a0da25 (this file's commit after it changes nothing else). Holds origin/agent/screens 87234d420 and origin/main
+3717e06c0 (main has not moved since; trial/t33d 50d5c2e4 is not on main, so it is NOT merged here). Everything
+said of KIT 7's register below was measured on a scratch that is never pushed: `/tmp/t25`, trial/t33d 50d5c2e4 +
+my 5c4fa4adc, with this rev's `src/ui/paint.ts` copied over it (the two files compared equal before the edit).
+
+### 1. R68: THE EXPERIENCE BAR'S FILL INSIDE ITS WELL (the lead, 11:02 AM and 2:35 PM MT)
+
+- THE FAULT SEEN FIRST (scratch, the code of 5c4fa4adc, `STILL_MOMENT=wave node tests/ui/stills/screens3.mjs hud`):
+  with KIT 7's register (`bar.xp.track` well [28, 9, 29, 11], `well_mask` kit/bar.xp.track.well.png) the fill no
+  longer lies over the gold stud (MEASURED on the wide still: cyan from x 35 to 996 on every row 17 to 32), but its
+  left end was a square edge across the well's pointed end. The shape was asked and loaded and did nothing.
+- CAUSE, MEASURED by reading node_modules/pixi.js 8.23.0: `Container.mask` gives an alpha mask only where the mask
+  is a Sprite (`AlphaMask.test`: `mask instanceof Sprite`); anything else gets a stencil of its drawn boxes. The
+  well's shape is laid as its track is, in slices (a NineSliceSprite), so the fill was shown in the shape's whole box.
+- THE CURE (ff9a0da25, `src/ui/paint.ts` `Shaped`): the holder adds `new AlphaMask({ mask: shape })` by name
+  (`addEffect`) in place of `mask = shape`; Pixi then draws the shape to a picture and shows the fill by its alpha.
+  `tests/ui/paint-well.test.ts` says it: `by` is an AlphaMask on the shape, `renderMaskToTexture` true, the one
+  effect of the holder, `mask` empty.
+- SEEN AND MEASURED after it (scratch, the same command; 12 stills of hud wave): the fill is cyan-blue in its two
+  colours (#06A5EF and #AAFFFF on the wide still), inside the well, its left end following the point. The fill's
+  first cyan pixel by row, in still pixels: wide 40 at its top row, 35 at the middle, 41 at its foot (16 rows; the
+  fill ends at x 996 of 1,920); iPad 47 / 39 / 54 (21 rows; ends 987 of 2,048); upright phone 72 / 65 / 78 (19 rows;
+  ends 528 of 1,179); sideways phone 201 / 194 / 207 (19 rows; ends 1,233 of 2,556).
+- THE STILL: `out/work/stills/screens-3/r68/xp_fill_in_well_four_windows.png` (not committed; sent with the mail):
+  the bar's left end, the fill's end and the right end in each of the four windows, enlarged.
+- THE OTHER THREE TRACKS that hold a fill (MEASURED by walking every layout for a child with `well: true`:
+  bar.xp.track 650 files, bar.health.track 710, bar.boss.track 60, bar.groove.track 390; no layout puts a fill in
+  scroll.track, so the turned shape is asked by no page): SEEN shaped on wide stills, health and boss on
+  `hud_chest_arrow`, groove on codex_achievements `one_done` (a full bar: both pointed ends followed).
+- SEEN, the kit's and not cured here (told to the kit's painter): a nick of one or two pixels at the fill's top
+  left on the experience bar. MEASURED in kit/bar.xp.track.well.png: row 9 is open at x 41 to 45 and 52 to 2,014
+  (a gap at 46 to 51); row 40 runs only 51 to 1,997 where row 39 runs 40 to 2,016.
+- UNKNOWN: what the mask costs a frame. Each fill on a page is one more small off-screen pass a frame (the shape
+  drawn to a picture of the track's size); no frame time was measured.
+- NOT MEASURED on this branch's own tree in a browser: the committed register here has no `well_mask`, so a build of
+  ff9a0da25 never takes this road until main holds KIT 7. The unit test takes it with a made register.
+
+### 2. A SCREEN OPENED INSIDE A RIDE, MEASURED FOR STAND-INS (5c4adec35; the lead, 1:58 PM MT)
+
+`tests/ui/paint-hold-ride.test.ts` (6 tests: the register's line; a test a window; a RED CONTROL). It drives the
+app's own Core through six rides (begun and paused; the first hand; fallen with Revive bought; a chest with a fusion
+ready; at its fall; at its Clear with a full purse), presses every live control while a ride stands, and draws each
+screen with a painter on a kit that notes every address asked. A `LIVE_SCREENS` name no ride reached is shown from
+each carried moment. `DK_KIT_REGISTER=<file>` measures another register.
+
+- MEASURED with trial/t33d's register (182 rows: 125 run, 57 menus; 54 pictures let go in a ride): 0 pictures asked
+  that a ride lets go, in all four windows. Wide: 53 places of 25 screens (20 walked, 5 shown with no ride:
+  boss_bar, boss_warning, found_banner, land_rules, teach_captions), 824 draws, 815 presses, 13 left the ride, 0
+  unpressed. Pictures asked: 96 wide, 82 iPad, 79 upright phone, 81 sideways phone (19 walked screens in the three:
+  no remap_keys).
+- MEASURED with the committed register (74 rows, no word): 59 pictures asked in wide, 0 misses (nothing is let go).
+- NOT REACHED, owed (the lead, 2:35 PM MT): controller_lost, mount_won, the save notices.
+- STATED by the first screens agent (bbef0f35): `WorldBoot.holds(kit, word)` in src/app/world.ts, called in game.ts
+  at core.onRun and where the ride's world.end is; not measured in a browser by it.
+- STATED by the kit's painter (1:56 PM MT): by its walk of every layout, no run screen asks a part held for menus
+  only; its limit is a part a binder sets that no layout of a run screen shows.
+
+### 3. THE WHOLE npm test ON trial/t33d's TIP (the lead, 1:58 and 2:01 PM MT)
+
+MEASURED on the scratch 9a2a0fd9c (trial/t33d 50d5c2e4 + 5c4fa4adc), niced, 2:03 to 2:24 PM MT: plan-values passed;
+tsc 0; vitest 664 files: 663 passed, 1 failed; 10,252 tests: 10,190 passed, 1 failed, 1 expected fail, 46 skipped,
+14 todo; exit 1. THE ONE RED: `tests/world/kit/ui_kit.test.ts` > "holds what lies in public/assets/ui/, where it
+lies there, to the sources as they are now". CAUSE MEASURED (build() of pipeline/art/ui_kit.mjs against the
+committed files): `parts["icon.skip"].asked_by` gains "evolution" (the new screen src/ui/layouts/evolution/);
+pack.json differs only by that file's bytes and sha; no `hold` changes. The cure is the kit's repack on the
+screens' tip (the lead's and the kit's painter's word; the latter adds `seal` gains main_menu on 87234d420).
+
+### 4. PATIENCE BY NAME (2d517482a; the lead's ruling of 1:58 PM MT, the first screens agent's table of 87234d42)
+
+Every walk of mine has a row in `tests/ui/fit/patience.ts` `WALK_TOOK_MS` (rows only added; the file is lent for
+them) and `patience(name)`, 8 times the row, as its limit. `WALK_MS` (60,000 on six walks, 240,000 on the ride
+walk) and the three older named patiences are gone (`EVERY_ENTRY_MS` and `EVERY_BODY_MS` 30,000, `SHOW_MS` 120,000
+in two files): every limit is LOWER than it was. Each row is the greatest vitest printed for the walk in my quick
+lists of 1:46 and 2:27 PM MT on a sandbox of two cores, the whole quick list running beside it (paint-beside's is
+the first screens agent's of 1:26 PM MT):
+
+| walk | row, ms | limit, ms |
+| --- | --- | --- |
+| paintClipMask | 3,232 | 25,856 |
+| paintBesideGroup | 2,406 | 19,248 |
+| paintFillRows | 1,733 | 13,864 |
+| paintStatesOwed | 794 | 6,352 |
+| paintIconsNamed | 757 | 6,056 |
+| paintInkAsked | 782 | 6,256 |
+| holdRideWalk (a window) | 10,736 | 85,888 |
+| holdRideRedControl | 762 | 6,096 |
+| ownWordsBestiary (a page kind and window) | 1,885 | 15,080 |
+| ownWordsArmoury (a window) | 738 | 5,904 |
+| ownWordsArmouryView (a window) | 1,109 | 8,872 |
+| bestiaryEveryBody (a page kind and window) | 2,254 | 18,032 |
+| bestiaryUnmetEveryFile | 15,475 | 123,800 |
+| bestiaryPairsEveryLand | 3,938 | 31,504 |
+
+"The Bestiary's binder lays the road's view" (408 ms) keeps vitest's own limit: it is no walk of every file.
+CORRECTION of my line to the first screens agent ("about 15 s on a quiet machine" for the ride walk's file): that
+was not measured. MEASURED: 38.8 s for the file inside the loaded quick list of 2:27 PM MT and 36.0 s run with nine
+other files of mine; its time on a quiet machine is NOT MEASURED.
+
+### MEASURED
+
+- 2d517482a (patience), quick list 2:33 to 2:35 PM MT: 140 files, 1,542 tests: 1,540 passed, 0 failed, 2 skipped;
+  tsc no output on the same tree before the commit; build 0 (3,234 files, 82,589,333 bytes); hostcheck PASS.
+- ff9a0da25 (the shaped well): quick list 2:41 to 2:44 PM MT: 140 files, 1,542 tests: 1,540 passed, 0 failed, 2 skipped;
+  tsc no output on the same tree before the commit; build 0 (3,234 files, 82,589,387 bytes); hostcheck PASS.
+- No whole npm test on either; the last whole one is section 3's, on the scratch.
+
+### NOT DONE
+
+controller_lost, mount_won and the save notices inside a ride; the mask's cost a frame; the shaped fill seen on
+this branch's own build (waits for KIT 7 on main); and what the section below carries. New at 2:42 PM MT from the
+first screens agent, not begun: HIS RULING (the manager, BUILD-32 point 1 (g)) on QUARRELMASTER in the iPad's entry
+head (297.9 wide in 286): the word box may reach into the panel's padding where the padding left stays inside
+LR321's bound and no rivet or stud lies under the word, else the panel grows, and the three places drawn smaller
+are drawn at size; and a stepper's two arrows (`icon.step_left`, `icon.step_right`: filled triangles in
+src/data/ui/icons.json that `runsOf` refuses) to be drawn from the data.
+
 ## ROWOF'S STAND-IN FACE, HOLD(WORD), AND THE GLYPH ROWS (Dec 3, 2026, 1:50 PM MT)
 
 Three things, in the order they were asked. Heads: `agent/screens-3` 34a2dcbae (a merge of origin/agent/screens

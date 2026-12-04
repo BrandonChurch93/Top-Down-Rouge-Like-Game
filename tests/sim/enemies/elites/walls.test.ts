@@ -81,7 +81,9 @@ function ride(card: Card, form: 'shot' | 'strip', lay?: (bed: EliteBed) => void,
         if (h.phase === 'live') for (const p of [{ x: c.x0, y: c.y0 }, { x: c.x1, y: c.y1 }]) line.flew = Math.max(line.flew, (p.x - line.o.x) * line.u.x + (p.y - line.o.y) * line.u.y + (line.shot ? 0 : c.r));
         line.last = bed.state.clock.tick;
         const printed = h.mark?.shape;
-        line.mark = printed && printed.kind === 'capsule' ? Math.hypot(printed.x1 - printed.x0, printed.y1 - printed.y0) : null;
+        // A shot's printed line is a capsule, its length between its two points; a strip's is the card's
+        // rectangle as the contract's box, whose length is twice its half vector.
+        line.mark = !printed ? null : printed.kind === 'capsule' ? Math.hypot(printed.x1 - printed.x0, printed.y1 - printed.y0) : printed.kind === 'box' ? Math.hypot(printed.hx, printed.hy) + Math.hypot(printed.hx, printed.hy) : null;
       }
     };
     note();
@@ -140,8 +142,9 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
       expect(first.laidLen).toBeCloseTo(first.len);
       expect(first.flew).toBeCloseTo(first.len);
       // A shot's printed line is the ground its disk sweeps, and ends where the shot will; a strip's printed
-      // footprint is its lane as laid, whose two points lie its radius inside its ends.
-      expect(first.mark).toBeCloseTo(form === 'shot' ? first.len : first.len - first.r - first.r);
+      // footprint is its card's rectangle, square at both ends, as long as the lane (the lead's order of Dec 3,
+      // 2026, 5:27 PM MT, point 1).
+      expect(first.mark).toBeCloseTo(first.len);
       // A wall on the card's own sight keeps it from beginning: there the wall rises once the card has locked.
       const late = onSight(card, open, first);
       const walled = ride(card, form, (bed) => { bed.state.field.solids = [solidOn(first, 'wall')]; }, late);
@@ -152,7 +155,7 @@ describe('the elites\' shots and strips at a wall (ENEMIES-elites.md l.20)', () 
       expect(cut.flew).toBeCloseTo(cutAt(first));
       if (form === 'shot') expect(cut.last).toBeLessThan(first.last);
       // The printed footprint ends where the mark does.
-      expect(cut.mark).toBeCloseTo(form === 'shot' ? cutAt(first) : cutAt(first) - first.r - first.r);
+      expect(cut.mark).toBeCloseTo(cutAt(first));
       // The others of the cast go as they went ("clipped individually", l.143, l.341), but for one whose own
       // line meets that wall, and for what waits on the first's clean travel (the Split-Orb's pair, l.286).
       expect(walled.lines.length).toBeLessThanOrEqual(open.lines.length);

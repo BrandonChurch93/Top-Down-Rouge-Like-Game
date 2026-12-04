@@ -8,10 +8,12 @@ import type { LayoutFile } from '../../src/ui/layouts';
 import type { Kit } from '../../src/ui/paint';
 import { layoutWindow, referenceInsets, referenceSize } from '../../src/ui/window-rule';
 import type { Family, Rect } from '../../src/ui/window-rule';
-import { iconStrokes } from '../../src/ui/icon-strokes';
+import { iconShapes, iconStrokes } from '../../src/ui/icon-strokes';
 import { NO_KIT } from '../../src/ui/kit-register';
 import { nameOf, words } from '../../src/ui/words';
+import { patience } from './fit/patience';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+
 
 const BOX: Rect = { x: 100, y: 60, width: 900, height: 500 };
 const PART: Rect = { x: 100, y: 60, width: 900, height: 200 };
@@ -111,12 +113,12 @@ describe('the painter and a part in sight (Item.clip)', () => {
       const ref = referenceSize(family);
       const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
       const made = compose(file as LayoutFile, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale });
-      // An icon drawn by strokes (src/ui/icon-strokes.ts) stands for its stand-in ring, the item after its box: one mark, one mask.
+      // An icon drawn by strokes or by filled shapes (src/ui/icon-strokes.ts) stands for its stand-in ring, the item after its box: one mark, one mask.
       const stood = (at: number): boolean => {
         const [box, ring] = [made.items[at - 1], made.items[at]!];
         if (box === undefined || box.kind !== 'rect' || ring.kind !== 'ring' || ring.stroke === null) return false;
         const part = (box as { piece?: { part: string } }).piece?.part;
-        return part !== undefined && iconStrokes(part, box.rect) !== null && (['x', 'y', 'width', 'height'] as const).every((side) => box.rect[side] === ring.rect[side]);
+        return part !== undefined && (iconStrokes(part, box.rect) !== null || iconShapes(part, box.rect) !== null) && (['x', 'y', 'width', 'height'] as const).every((side) => box.rect[side] === ring.rect[side]);
       };
       const carried = made.items.filter((item, at) => item.clip !== undefined && !stood(at));
       stoodFor += made.items.filter((item, at) => item.clip !== undefined && stood(at)).length;
@@ -124,7 +126,8 @@ describe('the painter and a part in sight (Item.clip)', () => {
       files += 1;
       const painter = new Painter(kit);
       painter.show(made, null, null);
-      const cuts = painter.root.children.filter((kid): kid is InstanceType<Paint['Cut']> => kid instanceof paint.Cut);
+      // A row that fades at its window's sides keeps its things in one holder (`Faded`): read in the holder's place.
+      const cuts = paint.laidOf(painter.root).filter((kid): kid is InstanceType<Paint['Cut']> => kid instanceof paint.Cut);
       expect(cuts.map((cut) => cut.clip), `${folder}/${name}`).toEqual(carried.map((item) => item.clip));
       expect(cuts.map(windowOf), `${folder}/${name}`).toEqual(carried.map((item) => item.clip));
       for (const item of carried) kinds[item.kind] = (kinds[item.kind] ?? 0) + 1;
@@ -133,5 +136,5 @@ describe('the painter and a part in sight (Item.clip)', () => {
     }
     expect(files).toBeGreaterThan(0);
     console.log(`paint-clip: ${files} carried files hold an item with a clip; ${masked} drawn under a mask (${Object.entries(kinds).map(([k, n]) => `${k} ${n}`).join(', ')}); ${stoodFor} stand-in rings left out for an icon drawn by strokes`);
-  });
+  }, patience('paintClipMask'));
 });
