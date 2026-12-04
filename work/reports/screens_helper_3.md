@@ -2,6 +2,57 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE t39 CANDIDATE b3012cf1d: THE LIMITS BY G'S WAY, AND THE LESSONS SHOWN BY THE APP'S FACTS (Dec 4, 2026, 2:45 AM MT)
+
+Candidate: b3012cf1d42bc8e54e420cc5ba7dbdfcaf91efbc on agent/screens-3 (pushed 2:43 AM MT). Over 0704eb4a4 it
+holds: 92bb64569 (a merge of origin/agent/screens 5c8a812e4: G's rev K, the hairline rules and G's limits
+a4aaee08e), then four commits of mine. Not yet over the landed t38 (no landing mail yet). Row O981 (the mapper's
+name of my sweep) is what the first two close, if the mapper finds so.
+
+1. THE LIMITS (the lead's rule 1 of 1:22 AM MT), red 561f6459d, green a692c6da4.
+- `tests/ui/limits3.test.ts` (new, 2 tests): (1) every test file of G3 takes the least time limit of a test
+  that reads files by its FIRST import, `tests/ui/fit/limit-files` (G's, `vi.setConfig` of the file's limit to
+  `READS_FILES_MS`); (2) no limit behind a test is a typed number. G3's files are found by what they stand on
+  (`screens3_helpers`) and by name (`paint-*`, `line-break`, `kit_lacking`, `own-words`, `limits3`): 43.
+- MEASURED red on 561f6459d: clause 1 fails with 41 files (the other two have it: paint-treatment by G's
+  a4aaee08e, limits3 itself). Clause 2 green from the start; MEASURED red by a mutation on the scratch (a typed
+  `5_000` behind a test of paint-turned, taken back).
+- Green a692c6da4: the import laid first in the 41 files, a line a file; `CARRIED_FILES_LIMIT_MS` and
+  `PICTURES_LIMIT_MS` of 0704eb4a4 now read G's `READS_FILES_MS`. No expect moved. The 25 walks that name
+  their own stay on `patience`, which G's a4aaee08e floors at the least.
+- None of my tests rides the real loop (none imports src/app).
+
+2. THE LESSONS BY THE APP'S FACTS (G's ask by mail, 2:31 AM MT, for the TEACH FLOW the lead ruled at 2:14 AM
+MT: the flow will answer `teach_captions/<moment>` by `lessonNow` with facts it lays on the run's ui as
+`RunFacts.lesson` and `RunFacts.lessonsSeen`; my `bind` showed by `shownFacts` alone, so on the other palette
+it hid the plate the flow stood on). Red 1aec31d4f, green b3012cf1d.
+- `src/ui/binders/teach_captions.ts`: `GivenFacts` (`lesson?`, each of its fields optional; `lessonsSeen?`),
+  `factsOf(elements, ui)` = the shown facts, the given `lesson` over them field by field, `seen` the given
+  `lessonsSeen`; `bind` shows by `factsOf`. With nothing given a file shows as before.
+- The field `RunFacts.lesson` in src/ui/run-moments.ts is G's to lay (said by mail both ways); the binder reads
+  it off the ui by its own type, so this rev stands with or without it.
+- Tests (tests/ui/binders/teach_captions.test.ts, 31): the other palette shows the alt wording where the file
+  holds its plate and nothing where not; `mouse_point` shows the point's lesson where held; a lesson of
+  `lessonsSeen` is hidden. MEASURED red on 1aec31d4f: each of the three (the touch's plate or the red wording
+  still shown). On today's carried files the first two end with nothing shown (no carried file holds the alt
+  or the point's plate): the plates themselves come with G's carry of the folder (111 files in place of 48,
+  STATED by G), and are UNKNOWN to me until that sha.
+- KNOWN, mine to mend on G's sha: 'every carried moment has a state' will meet the new moments.
+
+MEASURED:
+- a692c6da4, quick list 2:09:13 to 2:12:56 AM MT, alone: tsc 0; 172 files, 1,860 passed, 2 skipped; build 0
+  (3,485 files, 99,166,545 bytes); hostcheck PASS.
+- the scratch union 8636cb100ef31ab57e90ce2d11ca33208da2bece = origin/trial/t38
+  aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d merged with a692c6da4 (no conflict; never pushed, never handed in):
+  the whole `npm test`, 2:14:19 to 2:37:28 AM MT, niced, ALONE: exit 0; 869 files passed, 0 failed; 12,881
+  passed, 6 expected fail, 51 skipped, 9 todo; build 0 (3,493 files, 100,185,486 bytes); hostcheck PASS.
+- b3012cf1d, quick list 2:39:57 to 2:43:31 AM MT, alone: tsc 0; 172 files, 1,863 passed, 2 skipped; build 0
+  (3,485 files, 99,166,662 bytes); hostcheck PASS.
+NOT DONE: the whole run of b3012cf1d on the union (the one above is of a692c6da4, before the binder's change);
+it starts after this report is pushed.
+ALSO READ (Q8, 2:11 AM MT): the band of `plate.row` was meant to go (the lead's ruling of Dec 3, 6:48 PM MT)
+and `app.icon` lies under assets/ui/icon/ by intent: my finding of 12:00 AM MT is no fault of the kit.
+
 ## FOR t39: NO TEST OF MINE ON VITEST'S OWN LIMIT, BY G'S WAY; AND HOW 0704eb4a4 RIDES t38 (Dec 4, 2026, 2:05 AM MT)
 
 A slip of mine: the section below was stamped 1:52 AM MT; it was written at 1:50 AM MT by the clock. Mended.
