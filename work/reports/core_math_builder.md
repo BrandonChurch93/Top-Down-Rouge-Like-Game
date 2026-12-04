@@ -1,5 +1,37 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 24, for the round after the larger trial: pairing-ahead.json made anew (Dec 4, 2026; written 12:36 PM MT)
+
+The map's rows O868 and O881. Built on the larger trial's head by the lead's mail of 11:58 AM MT ("The base
+of the next round is the trial's head: origin/trial/t39 0592589f ... Merge it into your branch now"): that
+mail is why a trial's branch lies in agent/sound this once.
+
+- d8d5620f: the merge of origin/trial/t39 0592589f (36 revs on main c4e49921) into agent/sound dbccc8b3. It
+  holds the data's DV35 37eecbdb and the first signs' B093 sender 3b34da89 (MEASURED by ancestry). It brought
+  one change into my folders: tests/sound/owed.json as the trial lowered it by my tool, 74 lines to 59
+  (the trial's commit 0592589f, "the sound's owed lines made anew").
+- 7205a7e2: src/sound/pairing-ahead.json made by `SOUND_PAIRING_WRITE=1 npx vitest run
+  tests/sound/pairing.test.ts`, never by hand: B093 and B171 leave, the file is `{}`; the pairing reads
+  1,356 cues by the data's view, 0 ahead of it. NO RED CAME FIRST AND NONE COULD: the two lines said what the
+  view says by now, so the pairing test was green before the tool (it printed "2 more of the file the view
+  holds by now") and is green after it; no cue is paired otherwise than before.
+- The owed tool (SOUND_OWED_WRITE=1) run after it moved nothing: 59 lines stand.
+- MEASURED on 7205a7e2, alone, niced, 12:01 to 12:02 PM MT: tsc exit 0; the quick list 15 files, 126 passed,
+  0 failed; the acted rides 38 of 19 acts, 38 ask for their cue.
+- MEASURED, whole run on 7205a7e2, main clone (node_modules a real folder), niced, alone (nothing beside it
+  on my machine), 12:02:31 to 12:35:49 PM MT: `npm test` exit 1: 985 files, 984 passed, 1 FAILED; 14,681
+  tests passed, 5 failed, 6 expected fail, 57 skipped, 13 todo (1,972.00 s); `npm run build` exit 0 (dist
+  3,649 files, 112,759,116 bytes); `npx tsc --noEmit` exit 0. Log /tmp/s24-t39head.log.
+- THE ONE RED FILE is tests/bots/bar-view.test.ts, 5 of 17 failed: the red of the trial's head itself, which
+  the lead's mail of 11:58 AM MT names ("5 of 17 failed ... nobody else touches it"). Not mended and not
+  touched by me. The file names no path of the sound (MEASURED: `rg -n sound tests/bots/bar-view.test.ts`
+  finds nothing); its first failure is at its l.202, `levelFactsOf(TOLD_LEVEL, data).lord` false. UNKNOWN by
+  my own run: that it is red on 0592589f without my commit (I ran no whole run on the bare head; the lead's
+  count is the same 5 of 17).
+- PICKS: none new (33 stand).
+- NOT DONE: when the lead names the mended head, one more merge, tsc and the quick list alone; a second whole
+  run only if the mend touches a file under src/.
+
 ## SOUND 23 on the gates' main, the final for the larger trial (Dec 4, 2026; written 10:33 AM MT)
 
 No code of the sound moved since 86f60329 (taken by the lead's mail of 7:49 AM MT). One merge lies over it:
