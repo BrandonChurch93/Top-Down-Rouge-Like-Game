@@ -2,6 +2,30 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 3:14 AM MT: the three played checks on the screens' rev of the ride's lesson (ca3228f6)
+
+The screens' agent mailed its sha at 3:08 AM MT: origin/agent/screens ca3228f609b61a6d8fff4dc5419cfb8ee0eafb49
+(STATED by it: pushed, not handed in; 4 tests of the binder's file wait on another agent's mend, none of mine).
+SCRATCH, never pushed: b263ada4 = 610123e0 (origin/trial/t38 aeaaa6a4 + PACKS 81f8a677) + ca3228f6, no
+conflict; built there, exit 0. MEASURED, one at a time, nothing beside, 3:08 to 3:12 AM MT:
+- lost-context check: 21 PASS, 0 FAIL. The first ride stood on `teach_captions` at step 276; at the loss (step
+  283) the screen is `pause`, the rules' last input `background`; after one fresh press the steps go 283 to 627
+  and 3 of 3 checkpoints equal the headless twin's. The tightened line (none of the live screens at the loss) is
+  so measured on the lesson's screen.
+- stand-in check (with `trace`): 45 PASS, 0 FAIL. Pause was pressed on `teach_captions/teach_ride` in the first
+  ride of each of the four windows, on `hud/hud_wave` in the second.
+- self-pause probe (2 rides a window, 10 s): every ride begins on `teach_captions`; 3 of 8 rides laid Pause with
+  no press (wide ride 2 at 4.23 s, ipad ride 2 at 2.55 s, phoneUpright ride 1 at 3.55 s; longest frame gaps 500
+  to 967 ms: the stall rule on the software card, the lead's question as before).
+SIGHTS told to the screens' agent (3:13 AM MT), no fault claimed: (1) a first ride left by Pause about 2.5 s in
+(the lesson not shown out) is followed by a second ride, begun through the menus, that opens on `hud` with no
+lesson; (2) with no steer the lesson still stood after 10 s by the clock (157 to 231 steps on the software
+card).
+NOT MEASURED on b263ada4: no whole run, no tsc (the rev is the screens' to hand in; its own 4 reds are STATED
+by it). UNKNOWN: a real card, a phone.
+ANSWERS the 3:02 AM entry's UNKNOWN: 81f8a677 and ca3228f6 are green together on the three; 81f8a677 is green
+alone.
+
 ## Dec 4, 2026, 3:02 AM MT: the played checks take any live screen (asked by the screens' agent); a candidate for t39
 
 ASKED, 2:24 AM MT, by the screens' agent (G): its rev of the ride's lesson (TEACH FLOW, not pushed then) makes a
