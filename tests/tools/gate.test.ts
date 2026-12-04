@@ -9,6 +9,13 @@ import { distSum, sameDist, sumLines, sumOfLines } from '../../tools/lib/dist-su
 
 // Every record below is made up in the test: made-up hashes, made-up names of levels, riders and ends.
 // No value of the game is typed; the nine pairs are the gate's own (the capture's WINDOWS and INPUTS).
+/**
+ * The limit of the one test that runs tools/gate.mjs as a process of its own, in ms: a loaded machine's, no number of
+ * the game. The start of node and the gate's imports cost 647 ms in a whole npm test that ran alone (Dec 3, 2026, on
+ * trial/t34's tip), and the tests of tests/tools that start a process ran about ten times their time alone under load
+ * (parts.test.ts, 675 ms alone, 7,119 ms). The limit is a minute: it only keeps a gate that hangs from holding the run.
+ */
+const SCRIPT_LIMIT_MS = 60 * 1000;
 const sha = (text: string) => createHash('sha256').update(text).digest('hex');
 const H1 = sha('one');
 const H2 = sha('two');
@@ -66,7 +73,7 @@ describe('npm run gate, which command it runs', () => {
     expect(r.status).toBe(1);
     expect(r.stderr).toContain(`asked: phase ${beyond}`);
     expect(r.stdout).toBe('');
-  });
+  }, SCRIPT_LIMIT_MS);
 });
 
 describe('npm run gate, M4 read from the records', () => {

@@ -14,7 +14,9 @@
 //       --level ID --seeds a,b,c   with --live and no --rider: the level and the seeds, tried in turn until one clears
 //                         (each run tried is named in the line; a route is a whole level only when it ends at Clear)
 //   --gate 1 | 2          the gate's record of that phase (2 as 1, in out/work/playproof/phase-2.json). Phase 1's: the nine pairs by the state-reading rider on the built site, the
-//                         first-launch route of each (--routes both | returning for more), the level of the first ride
+//                         returning route of each and the first launch once a window by the window's own input, 12
+//                         rides (--routes first | returning | both rides otherwise, and a pair that lacks a route
+//                         the gate is owed does not pass in the record), the level of the first ride
 //                         and the model's seeds unless --level, --seeds say; writes out/work/playproof/phase-1.json
 //                         { commit, tree, dirty, dist: { files, bytes, sha256 }, pairs: [{ pair, pass, routes: [{ route,
 //                         seed, end, steps, hash, checkpoints, equal, stills, steers, answers }] }] }; `answers` is
@@ -234,14 +236,22 @@ export function padScript(buttons = SEAM.pad.buttons) {
  * for its focus at every picture it draws and at every press of a key or a button, so the proof calls `on`
  * at those same moments with the controls of that moment. Where the page gives its focus
  * (window.showcase.focus()) the proof reads it and `set` brings the follower to it.
+ *
+ * `throughMoments` is the app's rule for a new moment of the same screen: false, the first control anew (the
+ * app as it stands on main f7c9f80a); true, the control kept where it still takes a press (the screens' agent's
+ * change, the lead's yes of Dec 3, 4:12 PM MT; its rule in its own words: "a new screen id takes the first
+ * control that takes a press; a new moment of the same screen keeps the control if it still takes a press,
+ * else the first"). The follower holds both so the app's change can land in any trial: the test asks the app's
+ * Focus which it keeps, and the device under test follows one of each (driver, below).
  */
-export function focusFollower(noFocus = SEAM.noFocus) {
+export function focusFollower(noFocus = SEAM.noFocus, { throughMoments = false } = {}) {
   let key = '';
   let id = null;
   const live = (controls) => controls.filter((c) => c.enabled && !noFocus.includes(c.id));
+  const place = (screen) => (throughMoments ? `${screen.id}` : `${screen.id}/${screen.moment}`);
   const follower = {
     on(screen, controls) {
-      const here = `${screen.id}/${screen.moment}`;
+      const here = place(screen);
       const list = live(controls);
       if (here !== key || id === null || !list.some((c) => c.id === id)) { key = here; id = list[0]?.id ?? null; }
       return id;
@@ -256,7 +266,7 @@ export function focusFollower(noFocus = SEAM.noFocus) {
     /** The focus as the page gave it: taken where it is a control that takes a press on this screen. */
     set(screen, controls, read) {
       if (!live(controls).some((c) => c.id === read)) return false;
-      key = `${screen.id}/${screen.moment}`;
+      key = place(screen);
       id = read;
       return true;
     },
@@ -338,6 +348,27 @@ export function firstLaunchInput(window, inputs) {
   return inputs.includes(own) ? own : inputs[0];
 }
 
+/** The names `--routes` takes, each with the routes it rides. */
+export const ROUTES_ASKED = { first: ['first'], returning: ['returning'], both: ['returning', 'first'] };
+
+/**
+ * The routes a pair rides, the returning route first. With nothing asked: the manager's ruling O2
+ * (kit/PROGRESS.md l.828: "prove both routes. The gate's words (from Main, kit/08-BUILD-ORDER.md l.91) name the
+ * return route, and its proofs in the three windows with the three inputs are owed there. The first launch is
+ * what a new save opens at Play review 1: prove it too, in each window at least"), so the returning route in
+ * every pair and the first launch where the input is one of `firstWith` (firstLaunchInput, above). The gate
+ * rides the same: the lead's ruling of Dec 3, 2026, 4:24 PM MT, which withdraws his ruling of Dec 2, 9:34 PM MT
+ * ("one route for each pair is enough (the first-time route); both routes if the time allows") that the gate
+ * rode the first launch alone by. `asked` (--routes, under --gate) rides otherwise, for a run of some pairs.
+ */
+export function routesOf(input, firstWith, asked) {
+  if (asked !== undefined && asked !== null) {
+    if (!Object.hasOwn(ROUTES_ASKED, asked)) throw new Error(`--routes takes ${Object.keys(ROUTES_ASKED).join(', ')}, not ${asked}.`);
+    return [...ROUTES_ASKED[asked]];
+  }
+  return ['returning', ...(firstWith.includes(input) ? ['first'] : [])];
+}
+
 // ----------------------------------------------------------------------------------------------------------
 // The page.
 
@@ -411,7 +442,14 @@ function driver(input, { page, cdp }, grid, zonePct) {
   // reading, as the app keeps it: it stands in where the page says null (no key and no button used yet: a
   // Confirm then lands on the first control) and it says how often the page moved its focus by itself. The
   // app asks for its focus at a picture only once a key or a button was the last device: `used` says when.
-  const focus = focusFollower();
+  // The app's rule for a new moment of a screen is one of two until the screens' change has landed (focusFollower,
+  // throughMoments): a follower of each, and the page moved its focus by itself only where neither has it there.
+  const followers = [focusFollower(), focusFollower(SEAM.noFocus, { throughMoments: true })];
+  const focus = {
+    on: (screen, controls) => followers.map((f) => f.on(screen, controls)),
+    move: (screen, controls, step) => { for (const f of followers) f.move(screen, controls, step); },
+    set: (screen, controls, read) => { for (const f of followers) f.set(screen, controls, read); },
+  };
   let used = false;
   const saw = (screen, controls) => { if (used) focus.on(screen, controls); };
   const readFocus = () => call(page, 'focus');
@@ -429,9 +467,13 @@ function driver(input, { page, cdp }, grid, zonePct) {
       else sent.focus ??= 'reckoned';
       // Where the page's focus is not where the proof's presses alone would have put it, the page moved it
       // by itself (a stick held into a hand that was not at rest first, for one): counted, and followed.
-      if (read !== null && read !== reckoned) { sent.focusApart = (sent.focusApart ?? 0) + 1; focus.set(now.screen, now.controls, read); }
-      if ((read ?? reckoned) === control.id) { await confirm(); return true; }
-      if (moved > now.controls.length) throw new Error(`The ${what} has no way to the control ${control.id}.`);
+      if (read !== null && !reckoned.includes(read)) sent.focusApart = (sent.focusApart ?? 0) + 1;
+      // Each follower is brought to the page's word; where the page gives none, the rule of main stands in.
+      if (read !== null) focus.set(now.screen, now.controls, read);
+      if ((read ?? reckoned[0]) === control.id) { await confirm(); return true; }
+      // The page's own focus did not come to the control in a round of moves and one more: said with the screen
+      // and where the page's focus stands, so the line names the page's part (a focus that a move does not leave).
+      if (moved > now.controls.length) throw new Error(`The ${what} has no way to the control ${control.id}: on the screen ${now.screen.id}/${now.screen.moment} the focus stands on ${read ?? reckoned[0]} after ${moved} moves${read !== null ? ' (the page\'s own focus, read)' : ''}.`);
       await next();
       focus.move(now.screen, now.controls, 1);
     }
@@ -556,7 +598,7 @@ const STEER_NEAR = 10;
 /** PICK: how many times running the rider may give one answer on one screen before the proof says the page does not take it. */
 const LIVE_STALL = 600;
 
-async function playRoute(opened, device, tape, routeName, dir, live = null) {
+export async function playRoute(opened, device, tape, routeName, dir, live = null) {
   const { page } = opened;
   const route = SEAM.routes[routeName];
   const stills = [];
@@ -1271,15 +1313,17 @@ export async function main(a = args()) {
         if (typeof a.pairs === 'string' && !a.pairs.split(',').includes(name)) continue;
         const dir = `${OUT}/${name}`;
         rmSync(at(dir), { recursive: true, force: true });
-        // PICK (the lead's ruling of the gate, 9:34 PM MT: "one route for each pair is enough (the first-time
-        // route); both routes if the time allows"): the gate plays the first-launch route alone; --routes both, or returning.
-        const routes = gate !== null
-          ? (a.routes === 'both' ? ['returning', 'first'] : a.routes === 'returning' ? ['returning'] : ['first'])
-          : ['returning', ...(firstWith.includes(input) ? ['first'] : [])];
+        // The gate rides what the proof rides: O2's routes (routesOf; the lead's ruling of Dec 3, 2026, 4:24 PM MT;
+        // his ruling of Dec 2, 9:34 PM MT, the first launch alone, is withdrawn). --routes rides otherwise under
+        // --gate, and what the gate is owed and was not ridden is a fault of the pair, below.
+        const owed = routesOf(input, [firstLaunchInput(window, inputs)]);
+        const routes = routesOf(input, firstWith, gate !== null ? a.routes : undefined);
         const result = { window: window.name, input, pass: true, routes: [], faults: [] };
         let opened = null;
         try {
           for (const routeName of routes) {
+           // Each route by itself: a route that fails leaves the pair's other route ridden and said.
+           try {
             // A fresh page for each route: a run on hand does not end when a screen is opened from outside.
             if (opened) await closePage(opened, result);
             opened = await openPage(browser, server.url, window, input);
@@ -1322,12 +1366,17 @@ export async function main(a = args()) {
             // when the run reached its results and the headless replay is equal, by a death as by a Clear; the
             // record's `end` and `cleared` say which.
             if (!again.equal || played.end === null) result.pass = false;
+           } catch (e) {
+            result.pass = false;
+            result.faults.push(`the ${routeName} route: ${String(e.message ?? e).split('\n')[0]}`);
+           }
           }
-        } catch (e) {
-          result.pass = false;
-          result.faults.push(String(e.message ?? e).split('\n')[0]);
         } finally {
           if (opened) await closePage(opened, result);
+        }
+        if (gate !== null) {
+          const notRidden = owed.filter((r) => !routes.includes(r));
+          if (notRidden.length) { result.pass = false; result.faults.push(`not ridden, and owed to the gate: the ${notRidden.join(' and the ')} route (--routes ${a.routes})`); }
         }
         if (!result.pass) failed++;
         results.push(result);

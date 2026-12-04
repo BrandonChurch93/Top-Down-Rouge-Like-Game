@@ -234,36 +234,47 @@ export const CENSER = {
    * that share the smoke was nearly not seen on the painted grass.
    */
   rest: 1,
-  /** The smoke turns once in this many of the Censer's ticks of damage (index.ts gives the painter the ticks of the rules that is); its light turns the other way, mirrored, in `lightTurns` of that. */
+  /**
+   * The smoke is laid at this share of the cap, not at the cap itself. MEASURED (the dev page's measure, bare
+   * floor, wide): a pixel of whole alpha laid at the cap read 0.349 to 0.353, one step of an 8-bit channel
+   * over it at some places, since the cap times the channel's whole is no whole number and the screen rounds
+   * more than once. A PICK: two steps of room.
+   */
+  under: 0.96,
+  /** The smoke turns once in this many of the Censer's ticks of damage (index.ts gives the painter the ticks of the rules that is). */
   ticksATurn: 16,
-  lightTurns: 1.6,
-  /** The shares of the paint and of the light laid over it: together one. */
-  body: 0.65,
-  glow: 0.35,
 } as const;
 
+/** The Censer's frame: the smoke inside the golden rim, parted into puffs (assets-src/fx-censer/cut.py, the wisps). */
+export const CENSER_FRAME = `${CENSER_PART}/wisps`;
+
 /**
- * The Censer's circle of smoke. It reads: x, y = the circle's middle (the knight); size = its radius; t = the
- * share of the gap between two ticks of its damage that is spent (0 on the tick). `radiusL`: the radius the
- * circle was laid for (the setting part.json names); `turnTicks`: the ticks of the rules in which the smoke
- * turns once; `mostAlpha`: the plan's most opacity of a ground effect, which the paint and the light together
- * never pass. It turns by `sink.now`, the tick of the rules. The thin golden rim lies on the circle of the
- * rules; the middle is empty: the knight and what is at his side stay clear.
+ * The Censer's circle of holy smoke (game-plan/BALANCE-weapons.md l.803: "A circle of holy smoke"). It reads:
+ * x, y = the circle's middle (the knight); size = its radius; t = the share of the gap between two ticks of
+ * its damage that is spent (0 on the tick). `radiusL`: the radius the circle was laid for (the setting
+ * part.json names); `turnTicks`: the ticks of the rules in which the smoke turns once; `mostAlpha`: the
+ * plan's most opacity of a ground effect.
+ *
+ * SMOKE, AND NOTHING ELSE (the lead's order of Dec 3, 2026, 2:35 PM MT; game-plan/LEAD-RULINGS.md l.377,
+ * LR290 (1): a closed loop and glow on the floor are danger's alone): ONE picture, laid ONCE, as paint and
+ * never added, so no place of the floor takes more of it than `mostAlpha`; the picture is the smoke inside
+ * the painted rim, parted into puffs, so no line closes about the knight. The puffs end a little inside the
+ * circle of the rules and never past it; the middle is empty: the knight and what is at his side stay clear.
+ * It turns by `sink.now`, the tick of the rules.
  */
 export function censerSmoke(book: FrameBook, settings: SettingsOf, radiusL: number, turnTicks: number, mostAlpha: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (!(item.size > 0) || !(radiusL > 0)) return;
-    const smoke = book(`${CENSER_PART}/smoke`);
+    const smoke = book(CENSER_FRAME);
     if (!smoke) return;
     const { brightness } = settings(sink);
     const k = item.size / radiusL;
     const fresh = 1 - clamp01(item.t);
     const most = mostAlpha < 0 ? 0 : mostAlpha > 1 ? 1 : mostAlpha;
-    const alpha = most * (CENSER.rest + (1 - CENSER.rest) * fresh * fresh) * (brightness > 1 ? 1 : brightness) / (CENSER.body + CENSER.glow);
+    const alpha = most * CENSER.under * (CENSER.rest + (1 - CENSER.rest) * fresh * fresh) * (brightness > 1 ? 1 : brightness);
     const turn = turnTicks > 0 ? ((sink.now ?? 0) / turnTicks) * TURN : 0;
     if (alpha <= 0) return;
-    sink.picture(`${CENSER_PART}/smoke`, item.x, item.y, smoke.wL * k, smoke.hL * k, turn, WHITE, alpha * CENSER.body, smoke.ax, smoke.ay, false);
-    sink.picture(`${CENSER_PART}/smoke`, item.x, item.y, -smoke.wL * k, smoke.hL * k, -turn / CENSER.lightTurns, WHITE, alpha * CENSER.glow, smoke.ax, smoke.ay, true);
+    sink.picture(CENSER_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, turn, WHITE, alpha, smoke.ax, smoke.ay, false);
   };
 }
 
