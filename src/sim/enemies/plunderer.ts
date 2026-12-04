@@ -1,12 +1,11 @@
 // The Plunderer (game-plan/ENEMIES-behaviours.md l.486 to l.500): a body that flees the rider with its gold,
-// bursts into a Sprint when he is close, wards a straight chase off once with a Back Kick, and escapes off
-// the camera when its clock is over. It never hunts: the hand moves the body on every tick.
-// NOT BUILT: the escape gates of the Walled Courtyard and the Bridge (l.488, BALANCE-feel.md l.307: the
-// contract holds no gate; on every field the body flees as on the Open Field); "If the safe escape for the
-// rider is not clear, continue running" (l.492: the way out rule, ENEMIES-behaviours.md l.39, is not built).
+// bursts into a Sprint when he is close, wards a straight chase off once with a Back Kick, and escapes when
+// its clock is over: off the camera on an Open Field, by an escape gate on a field with walls (l.488;
+// BALANCE-feel.md l.307, the gates; the contract's FieldGate, gatesNear and GATE_PASSER). It never hunts: the
+// hand moves the body on every tick.
 import { atan2, cos } from '../../core/math';
-import { addHazard } from '../contract/index';
-import type { Ctx, Enemy, JsonObject, State, Vec } from '../contract/index';
+import { GATE_PASSER, addHazard, firstHit, gatesNear, moveRound, solidsOf, stopsFlier, stopsGround } from '../contract/index';
+import type { Bounds, Ctx, Enemy, FieldGate, JsonObject, Solid, State, Vec } from '../contract/index';
 import { radians } from './bodies';
 import type { Gait, Hand, Host, Laid } from './frame';
 import { bagOf, bearing, dist, enter, hazardBy, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
@@ -94,6 +93,231 @@ export function fleeWay(view: State['view'], pos: Vec, rider: Vec, held: boolean
   return best ?? away;
 }
 
+// THE GATES (the lead's order of Dec 4, 2026, 12:18 AM MT; ENEMIES-behaviours.md l.488, "In Walled Courtyard
+// and Bridge flee toward a legal authored NPC-only escape gate ... never through a wall or merely out of
+// view"; BALANCE-feel.md l.307, "solid to the knight and ordinary enemies, passable only by an escaping
+// Plunderer once its chase timer ends").
+
+type Side = 'x0' | 'x1' | 'y0' | 'y1';
+
+/** The walls of the field, or null on an Open Field. */
+function wallsOf(state: State): Bounds | null {
+  const b = state.field.bounds;
+  return b === undefined || b === null ? null : b;
+}
+
+/** The side of the walls a gate stands in: its middle lies exactly on that bound's line (the contract's FieldGate). */
+function sideOf(b: Bounds, g: FieldGate): Side {
+  if (g.along === 'x') return g.y === b.y0 ? 'y0' : 'y1';
+  return g.x === b.x0 ? 'x0' : 'x1';
+}
+
+/** The unit way out of the field through a gate: across its wall. */
+function outOf(b: Bounds, g: FieldGate): Vec {
+  const side = sideOf(b, g);
+  return { x: side === 'x0' ? -1 : side === 'x1' ? 1 : 0, y: side === 'y0' ? -1 : side === 'y1' ? 1 : 0 };
+}
+
+/** The gate's mouth for a body of this radius: the place before its middle where the body's edge is on the bound's line. */
+function mouthOf(b: Bounds, g: FieldGate, r: number): Vec {
+  const out = outOf(b, g);
+  return { x: g.x - out.x * r, y: g.y - out.y * r };
+}
+
+/** How far a place lies from the gate's middle along its wall, and how far past the bound's line (over 0: past it). */
+function inGate(b: Bounds, g: FieldGate, p: Vec): { off: number; past: number } {
+  const out = outOf(b, g);
+  return { off: Math.abs(g.along === 'x' ? p.x - g.x : p.y - g.y), past: (p.x - g.x) * out.x + (p.y - g.y) * out.y };
+}
+
+/** True when the straight way from a place to another passes within `r` L of a third. */
+function passesBy(from: Vec, to: Vec, at: Vec, r: number): boolean {
+  const dx = to.x - from.x;
+  const dy = to.y - from.y;
+  const len2 = dx * dx + dy * dy;
+  const t = len2 > 0 ? Math.min(1, Math.max(0, ((at.x - from.x) * dx + (at.y - from.y) * dy) / len2)) : 0;
+  return dist({ x: from.x + dx * t, y: from.y + dy * t }, at) < r;
+}
+
+/**
+ * How far round a body the gates are asked of the field.
+ * PICK (ENEMIES-behaviours.md l.488 names "reachable gates" and no reach; BALANCE-feel.md l.307, the Bridge's
+ * gates stand "so a reachable gate away from the knight always lies nearby"): the walls' own measure, each
+ * walled way's width, and one spacing of the Bridge's gates more where a way is open, so that every gate of
+ * a Courtyard and the nearest of each parapet both ways along a Bridge are asked. To undo: the sum below.
+ */
+export function gateReach(state: State, ctx: Ctx): number {
+  const b = wallsOf(state);
+  if (b === null) return 0;
+  const span = (lo: number | null, hi: number | null): number | null => (lo === null || hi === null ? null : hi - lo);
+  const w = span(b.x0, b.x1);
+  const h = span(b.y0, b.y1);
+  return (w ?? 0) + (h ?? 0) + (w === null || h === null ? ctx.data.number('bridge_escape_gate_spacing_L') : 0);
+}
+
+/**
+ * The gate a fleeing body makes for (l.488): "Prefer reachable gates on the half away from the rider, then
+ * the shortest legal path, then gate authoring order. If all gates on that half are blocked, select the
+ * nearest reachable gate on the other half without crossing the rider's body"; null when none is reachable
+ * ("If none is reachable yet, keep running along clear floor away from the rider and recheck on the next
+ * steering update"). `gates` is the field's list in its authoring order; `solids` what stands on the floor
+ * between the walls.
+ * PICK (l.488 names a "legal path" and no way to find one; BALANCE-feel.md l.305 keeps "clear axial lanes
+ * to all four gates"): a gate is reachable when the body's circle goes straight from where it stands to the
+ * gate's mouth and meets no solid; its path is that line. To undo: the test of `firstHit` below.
+ * PICK (l.488, "the half away from the rider", names no line that halves the field): the half is cut at the
+ * body's own place, across the line from the rider to it: a gate is on it when the way to it leads no
+ * nearer the rider. To undo: the sign below.
+ */
+export function pickGate(gates: readonly FieldGate[], b: Bounds, pos: Vec, r: number, rider: Vec, riderR: number, solids: readonly Solid[]): FieldGate | null {
+  let best: FieldGate | null = null;
+  let bestD = 0;
+  let bestAway = false;
+  for (const g of gates) {
+    const m = mouthOf(b, g, r);
+    if (firstHit(solids, pos.x, pos.y, m.x, m.y, r) !== null) continue;
+    const away = (g.x - pos.x) * (pos.x - rider.x) + (g.y - pos.y) * (pos.y - rider.y) >= 0;
+    if (!away && passesBy(pos, m, rider, r + riderR)) continue;
+    const d = dist(pos, m);
+    if (best === null || (away && !bestAway) || (away === bestAway && d < bestD)) {
+      best = g;
+      bestD = d;
+      bestAway = away;
+    }
+  }
+  return best;
+}
+
+/** True for a Plunderer on a field with walls: his escape is by a gate alone. */
+export function gateRunner(state: State, e: Enemy): boolean {
+  return e.role === ROLE && tierOf(e) !== null && wallsOf(state) !== null;
+}
+
+function clockOver(state: State, ctx: Ctx, play: Play): boolean {
+  return play.seenAt >= 0 && state.clock.tick >= play.seenAt + ctx.ticks(ctx.data.number('gold_runner_escape_s'));
+}
+
+/**
+ * True for the one body a gate lets through (BALANCE-feel.md l.307; the contract's GATE_PASSER: "Its asker
+ * hands it ONLY for a Plunderer whose escape clock has run out"): a Plunderer on a field with walls whose
+ * `gold_runner_escape_s` is over (l.488, "Do not escape before that clock expires").
+ */
+export function passesGates(state: State, ctx: Ctx, e: Enemy): boolean {
+  return gateRunner(state, e) && clockOver(state, ctx, playOf(e));
+}
+
+/**
+ * Where the escaping Plunderer stands in a gate, for the hold at the walls: the side of the walls whose line
+ * he may pass (his middle lies in the gate's opening, his whole circle clear of its two jambs), and whether
+ * he has crossed (l.488, "only crossing an authored gate on a walled field ... finishes the escape": his
+ * middle past the bound's line within the gate's width, the contract's FieldGate). Null for every other
+ * body, and for him anywhere else.
+ */
+export function gatePass(state: State, ctx: Ctx, e: Enemy): { side: Side; crossed: boolean } | null {
+  if (!passesGates(state, ctx, e)) return null;
+  const b = wallsOf(state)!;
+  let best: { side: Side; crossed: boolean } | null = null;
+  let bestPast = 0;
+  // The gates whose middle lies within one gate's width of him: the opening's half and his own depth in it.
+  for (const g of gatesNear(state, ctx, e.pos, ctx.data.number('escape_gate_width_L'))) {
+    const at = inGate(b, g, e.pos);
+    if (at.off > g.width / 2 - e.radius) continue;
+    if (best === null || at.past > bestPast) {
+      best = { side: sideOf(b, g), crossed: at.past > 0 };
+      bestPast = at.past;
+    }
+  }
+  return best;
+}
+
+/** The escape's end (l.488, "Escape pays nothing"): the beat of it (contract 3, V2; SOUND.md, E034), and the body leaves. */
+export function escapes(ctx: Ctx, e: Enemy, host: Host): void {
+  ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'escape' });
+  host.escape(e);
+}
+
+/** The solids that stop him on this tick: every one that stops a ground body, but a gate once his clock is over. */
+function floorOf(state: State, eligible: boolean): readonly Solid[] {
+  return solidsOf(state).filter((s) => (eligible ? stopsGround(s, GATE_PASSER) : stopsGround(s)));
+}
+
+/** A place held inside the walls, the body's edge on a bound's line at the most. */
+function heldIn(b: Bounds, p: Vec, r: number): Vec {
+  let x = p.x;
+  let y = p.y;
+  if (b.x0 !== null && x < b.x0 + r) x = b.x0 + r;
+  if (b.x1 !== null && x > b.x1 - r) x = b.x1 - r;
+  if (b.y0 !== null && y < b.y0 + r) y = b.y0 + r;
+  if (b.y1 !== null && y > b.y1 - r) y = b.y1 - r;
+  return { x, y };
+}
+
+/**
+ * The step of a body that keeps "running along clear floor away from the rider" (l.488), and of one that
+ * came to a gate before its clock was over ("If at a gate early, take the open tangent that increases
+ * distance from the rider"): of the straight way from him and the four ways along the walls, each taken
+ * round the solids and held inside the walls, the one that ends farthest from the rider; the place it ends.
+ * PICK (l.488 says what the body does where a way from the rider is open and nothing of a body with none, in
+ * a corner with the rider before it): a step that would not leave it farther from the rider is not taken;
+ * it stands until one opens or its clock is over. To undo: the test of `gain` below.
+ */
+function clearStep(b: Bounds, solids: readonly Solid[], e: Enemy, rider: Vec, away: Vec, len: number): Vec {
+  const from = dist(e.pos, rider);
+  let best: Vec = e.pos;
+  let gain = 0;
+  for (const d of [away, ...AXES]) {
+    const to = heldIn(b, moveRound(solids, e.pos.x, e.pos.y, e.radius, d.x * len, d.y * len), e.radius);
+    const g = dist(to, rider) - from;
+    if (g > gain) {
+      best = to;
+      gain = g;
+    }
+  }
+  return best;
+}
+
+/** The solids of the floor between the walls round a place: what a path to a gate may meet (props, pillars, barriers; never a wall). */
+function floorNear(state: State, ctx: Ctx, pos: Vec, reach: number): Solid[] {
+  const near = ctx.modules.field.solidsNear?.(state, ctx, pos, reach) ?? state.field.solids ?? [];
+  return [...near, ...(state.field.barriers ?? [])].filter((s) => stopsGround(s) && !stopsFlier(s));
+}
+
+/**
+ * The flight on a field with walls (l.488): the place the body stands after this tick's step of `len` L.
+ * Toward the gate it picks; through it once its clock is over (to the mouth, then straight out along the
+ * gate's own middle line, clear of both jambs); from a gate reached early, and with no gate reachable,
+ * along clear floor away from the rider.
+ * PICK (l.488, "If at a gate early ... turn back when eligible", names no moment a body that left a gate
+ * early makes for one again before its clock is over): from the tick it stood at a gate's mouth early it
+ * only keeps away from the rider, and makes for a gate again when its clock is over. To undo: the bag's
+ * `early`.
+ * PICK (l.488 names no measure of "at a gate"): the body is at a gate when one step would carry it to the
+ * mouth. To undo: the test of `len` below.
+ */
+function gateStep(state: State, ctx: Ctx, e: Enemy, play: Play, eligible: boolean, len: number, away: Vec): Vec {
+  const b = wallsOf(state)!;
+  const rider = state.rider.pos;
+  const solids = floorOf(state, eligible);
+  if (eligible || play['early'] !== true) {
+    const reach = gateReach(state, ctx);
+    const g = pickGate(gatesNear(state, ctx, e.pos, reach), b, e.pos, e.radius, rider, ctx.data.number('rider_body_radius_L'), floorNear(state, ctx, e.pos, reach));
+    if (g !== null) {
+      const m = mouthOf(b, g, e.radius);
+      const out = outOf(b, g);
+      // Through: on the gate's own middle line (within a step of it) straight out; else to the mouth.
+      if (eligible && inGate(b, g, e.pos).off <= len) return moveRound(solids, e.pos.x, e.pos.y, e.radius, out.x * len, out.y * len);
+      const d = dist(e.pos, m);
+      if (d > len) {
+        const way = bearing(e.pos, m, out);
+        return moveRound(solids, e.pos.x, e.pos.y, e.radius, way.x * len, way.y * len);
+      }
+      if (eligible) return m;
+      play['early'] = true;
+    }
+  }
+  return clearStep(b, solids, e, rider, away, len);
+}
+
 export const plunderer: Hand = {
   // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36), and
   // for the strike (l.496, "feet anchor stays until Recovery"; the manager's BUILD-31, item 7 (f): no push in a pose
@@ -142,12 +366,13 @@ export const plunderer: Hand = {
 
     // The clock of its escape starts when it is first seen (l.488, "on first visible entry").
     if (play.seenAt < 0 && past(state.view, e.pos) < e.radius) play.seenAt = tick;
-    const eligible = play.seenAt >= 0 && tick >= play.seenAt + ctx.ticks(ctx.data.number('gold_runner_escape_s'));
-    if (eligible && past(state.view, e.pos) >= e.radius) {
+    const eligible = clockOver(state, ctx, play);
+    // A field with walls: the escape is by a gate alone, "never ... merely out of view" (l.488).
+    const walled = wallsOf(state) !== null;
+    if (!walled && eligible && past(state.view, e.pos) >= e.radius) {
       // Off the camera with its clock over: the escape is done, and pays nothing (l.488). Contract 3, V2
       // (SOUND.md, E034, "A plunderer gets away").
-      ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'escape' });
-      host.escape(e);
+      escapes(ctx, e, host);
       return 'busy';
     }
     const d = dist(e.pos, rider);
@@ -156,7 +381,12 @@ export const plunderer: Hand = {
     const len = host.stride(e, gait);
     // PICK (ENEMIES-behaviours.md l.488, "Start `gold_runner_escape_s` on first visible entry", says nothing
     // of the way it comes into view): until it is seen it runs at the rider, as an arrival of the waves does.
-    const way = play.seenAt < 0 ? bearing(e.pos, rider, { x: k.fx, y: k.fy }) : fleeWay(state.view, e.pos, rider, !eligible, len, { x: k.fx, y: k.fy });
+    // Between walls, once seen, the step is the gates' (gateStep); the flee bearing of the kick is then the
+    // straight way from the rider.
+    const gated = walled && play.seenAt >= 0;
+    const way = play.seenAt < 0 ? bearing(e.pos, rider, { x: k.fx, y: k.fy })
+      : gated ? bearing(rider, e.pos, { x: k.fx, y: k.fy })
+      : fleeWay(state.view, e.pos, rider, !eligible, len, { x: k.fx, y: k.fy });
 
     // Back Kick (l.492): the rider trails within its range and behind the flee bearing, the body is in no
     // burst, and it has not kicked in this life.
@@ -188,6 +418,17 @@ export const plunderer: Hand = {
       return 'busy';
     }
 
+    if (gated) {
+      const to = gateStep(state, ctx, e, play, eligible, len, way);
+      const went = dist(e.pos, to);
+      e.vel = { x: (to.x - e.pos.x) * ctx.data.stepHz, y: (to.y - e.pos.y) * ctx.data.stepHz };
+      if (went > 0) {
+        k.fx = (to.x - e.pos.x) / went;
+        k.fy = (to.y - e.pos.y) / went;
+      }
+      e.pos = to;
+      return 'busy';
+    }
     const went = host.step(e, way.x * len, way.y * len);
     const speed = len * ctx.data.stepHz * went;
     e.vel = { x: way.x * speed, y: way.y * speed };
