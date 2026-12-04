@@ -2,6 +2,163 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## SIGNS LA1: Crank Wind and Hold Still, the two land-1 signatures no file held (Dec 3, 2026, 9:20 PM MT)
+
+Branch agent/signs-la1 over main 7a5b39ce. The order: the lead's mail of 8:30 PM MT; the hook: the lead's
+ruling of 8:39 PM MT (my sha rides the roles' agent's hook rev; I touch neither roles.ts nor its two table
+tests nor tests/sound/owed.json). The rev is the commit that adds this section; its code is 2be1d7ef plus
+four lines of one comment (bombardier-la1.ts, a plan line's number set right: ENEMIES-bosses.md l.159).
+
+What it holds, a line a thing:
+- src/sim/boss/marksman-la1.ts: Crank Wind (LA1-borderland-keep.md l.64 to l.70). `crankWind()` for
+  `marksman(frame, [crankWind()])`. The Fan Volley's recovery starts the spin (`quarrel.crank_wind_s`); a rider
+  within the Fall Back's range on a tick of the spin jams it: the role stands open for `quarrel.jam_open_s`
+  and B024 is said. Already within as the strike ends: the jam takes the recovery's place. The spin is over
+  when a Tracking Burst's tell or the Reload begins. State: fight.own['marksman.la1'] { left, jams, jammed };
+  `crankSpins(fight)` for the picture.
+- src/sim/boss/bombardier-la1.ts: Hold Still (l.92 to l.99). `holdStill()` for `bombardier(frame,
+  [holdStill()])`. The ticks the horse has stood are counted every tick. A throw of a Keg Lob that comes after
+  `badger.still_s` stood is lost (B033): the first throw by `staggers` on the wind-up's last tick (nothing is
+  drawn; the keg is dropped at once); a later throw by `rings` answering none (the kit cancels it and those
+  after, the rings drawn burst), then `recovers` drops the keg. The drop: B034, B540, open for
+  `badger.singed_paw_open_s`, no blast. State: fight.own['bombardier.la1'] { x, y, still, lost, drops, dropped }.
+- tests/sim/boss/marksman-la1.test.ts, 17 tests; tests/sim/boss/bombardier-la1.test.ts, 15 tests: one test a
+  clause (Sees, Happens, Can do, Never, Stronger form), the sounds, and an M9 line each. Each makes its role
+  itself with the signature handed in. Expected numbers are read from the data (settings, kit cards).
+- Neither signature lays a hazard, a ground mark or a box. M9 lines: in a loop with a jam (a dropped keg)
+  every mark of the body is a kit card's of its land card, and none is first seen in the jam (the sniff, the
+  stand).
+
+RED FIRST. MEASURED 8:47 PM MT on 6098f6ed (tests and bare state): `npx vitest run
+tests/sim/boss/marksman-la1.test.ts tests/sim/boss/bombardier-la1.test.ts`: 2 files, 30 tests, 23 failed, 7
+passed. Green on 2be1d7ef: 2 files, 32 passed (two tests added with the code: a Freeze holds the spin; a
+loss whose Keg Lob a Rise again breaks off owes no yelp). One test of mine was changed for its own fault: the
+fumble's event carries a field more than the test listed (toEqual became length and toMatchObject).
+
+MEASURED on 2be1d7ef:
+- `npx tsc --noEmit`: exit 0.
+- Quick list, `npx vitest run tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts
+  tests/sound/owed.test.ts`: 144 files, 142 passed, 2 failed; 2573 tests, 2547 passed, 7 failed, 10 skipped,
+  9 todo.
+- Whole, `nice -n 15 npm test` (8:53 to 9:13 PM MT, 1224.55 s): 748 files, 746 passed, 2 failed; 11359 tests,
+  11291 passed, 7 failed, 1 expected fail, 51 skipped, 9 todo. The comment's four lines were edited while it
+  ran (about 8:58 PM): the whole run's tree is 2be1d7ef with or without them; the two files, tsc, engine-math
+  and no-clock were run again on the rev itself (below).
+
+THE RED I EXPECT, two files and not the one I named at 8:41 PM: all seven are of the two files not being
+handed in roles.ts, in the roles' agent's two tests:
+- tests/sim/boss/roles-table.test.ts, 4 tests: l.78 (a file of an unknown word), l.86 (handed to no role),
+  l.98 twice (one test a file).
+- tests/sim/boss/roles-wired.test.ts, 3 tests: l.87 (watches every signature file), l.92 twice (one test a
+  file).
+The roles' agent's word (J2, 8:59 PM MT): its hook rev holds my sha and adds, red first, the hand in
+roles.ts, the two words and the keepers in both tests, and the fall of owed.json.
+
+SOUND (named to the sound agent, 8:54 PM MT). Said here by `sayMoment`: B024 quarrel_fumble on the jam's tick;
+B033 badger_sniff on the tick of the loss; B034 badger_yelp and B540 fuse_sputter on the tick of the drop.
+Not said here: B023 quarrel_crank_clatter, the data's pair with the Fan Volley's recovery beat. STATED
+(index.ts playingOf, stoodFor): in a jam that takes the recovery's place no recovery beat is said, so B023
+is silent there; UNKNOWN by measure until the hook. The four lines of tests/sound/owed.json that fall with
+the hook: "B024 bossBeat enemy_la1_brigand_quarrelmaster|B024", "B033 bossBeat enemy_la1_powder_badger|B033",
+"B034 bossBeat enemy_la1_powder_badger|B034", "B540 bossBeat enemy_la1_powder_badger|B540".
+
+PICKS, seven, each in its file with the plan's file and line:
+- marksman-la1.ts l.62: the spin is the Fan's recovery's and the rest's; an attack's tell or the Reload ends
+  it (card l.65 names the time alone; l.68, l.59, l.53).
+- marksman-la1.ts l.80: "within 2.5 L" (card l.66) is read as the Fall Back's own When (kit card M3,
+  ENEMIES-bosses.md l.335): the settings name no length for the jam.
+- marksman-la1.ts l.122: the spin's first tick is the recovery's first tick (card l.59; cues.tsv B023).
+- marksman-la1.ts l.136: the spin is counted on the ticks the role is not held by a Freeze (LR67, role.ts).
+- bombardier-la1.ts l.85: the sputter is said on the yelp's tick (cues.tsv B540 names no time between).
+- bombardier-la1.ts l.112: "stood still" is a place unchanged from one tick to the next (card l.94, l.95).
+- bombardier-la1.ts l.134: the keg is dropped when the rings drawn have burst, at once where none is drawn
+  (card l.94 names no time of the sniffing).
+
+NOT DONE:
+- The hook (roles.ts, the two table tests, owed.json): the roles' agent's.
+- Nothing is measured in a whole fight of the frame (the game, the bots): the files play only where a test
+  hands them in.
+- The picture: the spinning crank, the hoof-dust, the hunting ears, the sniff and the paw have no painter's
+  line; the state they are read from is named above.
+- B023's end ("the sound ends when the window ends", cues.tsv): no word is said for it; sound-ends.json
+  pairs none.
+- The merge of the landed t36: when the lead mails it.
+
+QUESTIONS, each with my pick:
+1. The first throw lost: how long does it sniff before the yelp? My pick: no time (sniff, yelp, sputter on one
+   tick), the easiest to undo. The other reading (it holds the keg for the throw's tell) needs a door of the
+   role's: a stand that opens after a time.
+2. The jam's range: the card writes 2.5 L and no setting names it. My pick: the Fall Back's When (M3). The
+   other: a setting of its own in the data (the plan's, not mine).
+
+## OWED O26: the hand-in, the whole runs on the landed main and on the trial's tip (Dec 3, 2026, 4:12 PM MT)
+
+It lands through the first weapons agent's sha: WEAPONS 13, code 504a0670 (C's word, 4:05 PM MT: my file
+tests/sim/weapons/fire_beat.test.ts taken unchanged in its f71c3732). The section below says what the file is.
+MEASURED: `git diff --stat origin/agent/weapons HEAD -- src tests` on my 5d5b670a against C's b015c8b6: empty.
+
+Whole runs, MEASURED by me, niced (nice -n 15), one at a time:
+- On 5d5b670a (my branch: main f7c9f80a, T33D landed, + C's f71c3732 + my file), 3:31 to 3:50 PM MT:
+  `npm test` exit 0, 657 files passed, 0 failed; 10,163 passed, 1 expected fail, 47 skipped, 14 todo.
+  `npx tsc --noEmit` exit 0. `npm run build` exit 0 (dist/ holds 3302 files).
+- On a scratch never pushed, 309aa87f, parents trial/t34 5e001e6f and my 5d5b670a (the lead's mail of 3:40 PM
+  MT), 3:51 to 4:10 PM MT: `npm test` exit 0, 708 files passed, 0 failed; 10,864 passed, 1 expected fail,
+  47 skipped, 13 todo. `npx tsc --noEmit` exit 0. `npm run build` exit 0 (dist/ holds 3338 files).
+  C's own whole run on trial/t34 5e001e6f + 504a0670 gave the same files and passed counts (STATED, its mail).
+
+The tsc errors named below (C's head on main 3717e06c) are gone on the landed main: tsc exits 0 on both trees.
+
+PICKS: none new. NOT DONE: nothing of this order. QUESTIONS: none.
+
+## OWED O26 and O27: `weaponFired` and my six files; one test file (Dec 3, 2026, 3:11 PM MT)
+
+The lead's order of 2:51 PM MT (work/OWED.md rev 15, origin/agent/phase2-map 71372bdb, my section).
+
+O26, in one line: it does NOT stand on main 3717e06c. Each of my six weapon files says `weaponFired` through
+the first weapons agent's frame, and has since CONTRACT 3 came to main (4d7e88cd) and WEAPONS 5/6 (T30).
+- MEASURED (`git show origin/main:src/sim/weapons/<file> | rg -c "beat\(f,"`): saints_ray 1, rime_glaive 2,
+  rune_stones 5, storm_falcons 3, stormward_snares 2, the_wild_hunt 0 (it says its beats through `cycle` and
+  the Falcons' `flock`).
+- MEASURED (`rg -n "cycle\(|dropOnCooldown\(|flock\("`): saints_ray l.37, rime_glaive l.68, rune_stones
+  l.204 and the_wild_hunt l.166 call `cycle` with its default beat `fire`; stormward_snares l.139 calls
+  iron_snares' `dropOnCooldown` (which calls `cycle`); storm_falcons says `fire` in `flock` (l.231).
+- STATED (read): frame.ts `beat` emits the event with no switch; events.ts names `weaponFired` in EVENT_TYPES.
+- The gap that did stand: contract3.test.ts counts `fire` against the slot's count of attacks for the first
+  agent's weapons, for the Falcons and for the Hunt, and not for my other four. The new file closes it.
+
+What the rev holds: one new file, tests/sim/weapons/fire_beat.test.ts, 17 tests. No file of src/ is changed.
+- Each of the six (first and last rank; the two fusions): it says `fire`, and every beat names the slot's item,
+  its index in the build and its form.
+- saints_ray, rime_glaive, rune_stones (first and last rank) and stormward_snares: the count of `fire` equals
+  `slot.own['attackNo']` (asserted past nothing), and each `fire` is where the knight stands. The count is the
+  slot's own (C's word of 2:57 PM MT: it is the count its pattern means, where the weapon calls `cycle` with
+  the default name; all four do, lines above). No number is typed; the span and the foe's place are settings.
+- Its helpers (`watch`, `span`, `carried`) are its own; nothing of contract3.test.ts is exported or copied.
+
+Red before, MEASURED. The test is green on main as it stands (O26 does not stand), so red was shown by two
+controls, each restored after (`git status --short` clean but for the new file):
+- frame.ts `beat` made to emit nothing: `npx vitest run tests/sim/weapons/fire_beat.test.ts` 17 failed of 17
+  (run on a6bf9aaf, main 3717e06c merged, and again on that with C's 27f3970b merged).
+- rune_stones.ts l.204 made to say a second `fire` in the same call: 2 failed (rune_stones, Rank 1 and
+  Evolved, the count test), 15 passed.
+
+MEASURED on the commit's tree (a6bf9aaf + merge of origin/agent/weapons 27f3970b + the file), 3:02 to 3:10 PM:
+- `npx vitest run tests/sim/weapons/fire_beat.test.ts`: 1 file, 17 passed, 0 failed.
+- `nice -n 15 npx vitest run tests/sim/weapons tests/engine-math.test.ts tests/no-clock.test.ts`: 62 files,
+  1406 passed, 0 failed, 1 skipped. (On a6bf9aaf + the file, before C's merge: 62 files, 1361 passed, 1 skipped.)
+- `npx tsc --noEmit`: exit 1, three errors, none in a file of the weapons: src/scenes/level/model.ts l.1266
+  (AnyShape) and tests/sim/boss/warlord-ride.ts l.182, l.187. They come of CONTRACT 3B (in C's head) meeting
+  main's files before T33 lands; STATED: origin/trial/t33d changes both files (`git diff --stat`). On a6bf9aaf
+  alone tsc exits 0 (MEASURED 2:53 PM). So this sha is for C only, and no hand-in to the lead rides on it.
+- NOT RUN: a whole `npm test`, `npm run build`. They are owed on the landed main (the lead's order) and wait
+  for the lead's mail of the T33 tip.
+
+O27: answered by the lead (2:51 PM MT): my pick stands, the Stormward's snared spot as the code has it.
+
+How it lands: through the first weapons agent's sha (C's word, 2:57 PM MT), as before.
+
+PICKS: none new. QUESTIONS: none.
+
 ## CONTRACT 3 on T26: stopsShots for the Glaive, the Stones and the Hunt's arrows; two shapes (Dec 3, 2026, 5:06 AM MT)
 
 The rev is the commit that adds this section. It holds main 4d7e88cd (T26) and origin/agent/weapons 406bb517

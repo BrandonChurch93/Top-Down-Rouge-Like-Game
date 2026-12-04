@@ -21,9 +21,10 @@
 // - The first throw, with no ring drawn yet: the word that it staggers (`staggers`), on the tick the keg
 //   would be thrown. The role breaks the Keg Lob off and stands open.
 // - A later throw, with rings drawn: no ring for that throw (`rings` answers none), by which the role cancels
-//   it and those after it and lets the rings drawn burst (its own rule of a throw that can not be thrown,
-//   ENEMIES-bosses.md l.158); then the word that the Keg Lob's recovery is a stand (`recovers`). `staggers`
-//   is not used there: it would clear the rings drawn, and "a ring already drawn always lands".
+//   it and those after it and lets the rings drawn burst (the kit's own way with a later mark that fails,
+//   ENEMIES-bosses.md l.159 "it and the ones after it are cancelled and the recovery starts"); then the word
+//   that the Keg Lob's recovery is a stand (`recovers`). `staggers` is not used there: it would clear the
+//   rings drawn, and "a ring already drawn always lands".
 //
 // It lays no hazard and no ground mark: a dropped keg is no blast. The picture reads the hoof-dust, the
 // hunting ears and the sniffing from this signature's state (fight.own['bombardier.la1']).
