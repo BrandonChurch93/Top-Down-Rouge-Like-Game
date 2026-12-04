@@ -1,7 +1,7 @@
 // KIT 24 (the lead's order of Dec 4, 2026, 7:57 AM MT): the pieces offered ahead of the layouts that will name
 // them, where a carried layout still holds a stand-in: the chest seen from the front, closed and open (the alpha
 // lifted by script at the cut, one width, the body at one scale), the pointed divider's arm and star, and the
-// picture's field as nine slices. Every number here is read on the pictures or on the layouts; the takes are
+// picture's field as nine slices, with its states chosen and locked. Every number here is read on the pictures or on the layouts; the takes are
 // working looks, NOT APPROVED.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -18,7 +18,9 @@ type Element = { name?: string; part?: string; note?: string; stroke_w?: number;
 const READS_MS = 60_000;
 
 /** The offered names, each with the kind the lead ruled for it (7:47 and 7:57 AM MT). */
-const KINDS: Record<string, string> = { 'chest.front.closed': 'piece', 'chest.front.open': 'piece', 'divider.arm': 'plate', 'divider.star': 'piece', 'well.art.field': 'frame' };
+const KINDS: Record<string, string> = { 'chest.front.closed': 'piece', 'chest.front.open': 'piece', 'divider.arm': 'plate', 'divider.star': 'piece', 'well.art.field': 'frame', 'well.art.field.chosen': 'frame', 'well.art.field.locked': 'frame' };
+/** The field and its two states (the lead's word of Dec 4, 2026, 7:47 AM MT: "The states of the field (chosen, locked) after it"), each with the kit's own tile it is the nine slices of. */
+const FIELDS: Record<string, string> = { 'well.art.field': 'well.art', 'well.art.field.chosen': 'well.art.chosen', 'well.art.field.locked': 'well.art.locked' };
 /** The word every one of them is registered by. */
 const STATUS = 'not approved';
 /** An alpha this high is whole (the makers' WHOLE); a pixel fainter than DRAWN is not drawn; one above HALF is of the shape. No number of the game. */
@@ -231,13 +233,15 @@ describe('the pieces offered ahead of the layouts that will name them (KIT 24)',
     expect(thick[arm.width - end - 1]).toBeGreaterThan(thick[tip]!);
   });
 
-  it('the picture\'s field is the kit\'s well.art as nine slices with its own centre: one file, each slice holding its cut corner, the rim as thick as the layout\'s line', () => {
-    const row = parts['well.art.field']!;
+  it.each(Object.entries(FIELDS))('%s is the kit\'s %s as nine slices with its own centre: one file, each slice holding its cut corner, the rim as thick as the layout\'s line', (name, tile_of) => {
+    const row = parts[name];
+    expect(row, name).toBeDefined();
+    if (row === undefined) return;
     expect(row.middle).toBe('own');
-    expect(row.copy_of).toBe('well.art');
-    expect(row.file).toBe(parts['well.art']!.file);
-    expect(row.size).toEqual(parts['well.art']!.size);
-    const p = pictureOf('well.art.field');
+    expect(row.copy_of).toBe(tile_of);
+    expect(row.file).toBe(parts[tile_of]!.file);
+    expect(row.size).toEqual(parts[tile_of]!.size);
+    const p = pictureOf(name);
     /** How light a pixel is (its three colours summed); null where it is clear. */
     const lum = (x: number, y: number): number | null => { const i = (y * p.width + x) * CHANNELS; return alpha(p, x, y) > DRAWN ? p.data[i]! + p.data[i + 1]! + p.data[i + 2]! : null; };
     // The inner line of the rim: from a side inward over the first eighth, the darkest pixel behind the lightest
@@ -280,5 +284,45 @@ describe('the pieces offered ahead of the layouts that will name them (KIT 24)',
     })();
     expect(typeof tile?.stroke_w).toBe('number');
     for (const rim of rims) expect(Math.abs((rim * row.slice_pt!) / slice.top - tile!.stroke_w!), `a rim of ${rim} px`).toBeLessThanOrEqual(NEAR);
+  });
+
+  it('a tile that changes its state does not move: the two states are cut and drawn as the field is, and each is told from it on its picture', () => {
+    const field = parts['well.art.field']!;
+    const states = Object.keys(FIELDS).filter((n) => n !== 'well.art.field');
+    expect(states.length).toBeGreaterThan(0);
+    for (const name of states) {
+      const row = parts[name];
+      expect(row, name).toBeDefined();
+      if (row === undefined) continue;
+      expect(row.size, name).toEqual(field.size);
+      expect(row.slice, name).toEqual(field.slice);
+      expect(row.slice_pt, name).toBe(field.slice_pt);
+      // Another picture than the field's, shipped once under the kit's own tile of that state.
+      expect(row.file, name).not.toBe(field.file);
+    }
+    const colour = (p: Picture, x: number, y: number): [number, number, number] => { const i = (y * p.width + x) * CHANNELS; return [p.data[i]!, p.data[i + 1]!, p.data[i + 2]!]; };
+    const gold = (c: [number, number, number]): boolean => Math.max(...c) >= BRIGHT && Math.min(...c) * FAR < Math.max(...c);
+    /** The share of a picture's rim that is gold: its drawn pixels in the slices' outer half, all round. */
+    const goldRim = (name: string): number => {
+      const p = pictureOf(name), s = parts[name]!.slice!;
+      let of = 0, all = 0;
+      for (let y = 0; y < p.height; y += 1) for (let x = 0; x < p.width; x += 1) {
+        const rim = x < s.left / FAR || y < s.top / FAR || x >= p.width - s.right / FAR || y >= p.height - s.bottom / FAR;
+        if (!rim || alpha(p, x, y) <= HALF) continue;
+        all += 1;
+        if (gold(colour(p, x, y))) of += 1;
+      }
+      return of / all;
+    };
+    /** How light a picture's ground is: its middle pixel's three colours summed. */
+    const ground = (name: string): number => { const p = pictureOf(name); return colour(p, Math.floor(p.width / 2), Math.floor(p.height / 2)).reduce((a, b) => a + b, 0); };
+    if (parts['well.art.field.chosen'] === undefined || parts['well.art.field.locked'] === undefined) return;
+    // Chosen: the rim is gold where the field's is iron; the ground is the field's (to the rounding of a channel).
+    expect(goldRim('well.art.field.chosen')).toBeGreaterThan(1 / FAR);
+    expect(goldRim('well.art.field')).toBeLessThan(GOLD_LEFT);
+    expect(Math.abs(ground('well.art.field.chosen') - ground('well.art.field'))).toBeLessThanOrEqual(DRAWN);
+    // Locked: the rim is iron still; the ground is darker than the field's.
+    expect(goldRim('well.art.field.locked')).toBeLessThan(GOLD_LEFT);
+    expect(ground('well.art.field.locked')).toBeLessThan(ground('well.art.field'));
   });
 });
