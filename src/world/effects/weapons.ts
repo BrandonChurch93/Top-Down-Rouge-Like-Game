@@ -95,6 +95,23 @@ function only(shape: string, painter: WorldPainter): WorldPainter {
   return (item, sink): void => { if (item.shape === shape) painter(item, sink); };
 }
 
+/** The phase of a shape that cannot hit yet (src/sim/contract/types.ts, WeaponShape.phase; the item's `state`). */
+export const TELL = 'tell';
+
+/**
+ * The shape of a wind-up is not drawn at all. The rules lay the Lance's thrust and the Bulwark's wave as a
+ * shape of their own while they wind up (WEAPONS 12, src/sim/weapons/knight_lance.ts and iron_bulwark.ts: the
+ * lane the thrust will be, the whole circle the wave will reach, phase `tell`), and a painter of the blow
+ * that took every shape of the weapon would draw the thrust and the wave before they hit.
+ * PICK (the lead's order of Dec 3, 2026, 2:35 PM MT: "the shapes of a tell are drawn as a tell or not at all,
+ * your pick which"): not at all. The plan gives the wind-up a time and no picture (game-plan/BALANCE-weapons.md
+ * l.125, l.133), a shape on the floor before a blow lands is the language of danger (game-plan/LEAD-RULINGS.md
+ * l.377, LR290 (1)), and the knight's own body winds up. To undo: take this wrapper off the line.
+ */
+function notTell(painter: WorldPainter): WorldPainter {
+  return (item, sink): void => { if (item.state !== TELL) painter(item, sink); };
+}
+
 /** A thing of iron or wood that is where the rules say and nowhere after: not drawn once the list let it go. */
 function whileListed(painter: WorldPainter): WorldPainter {
   return (item, sink): void => { if (item.endAt === undefined) painter(item, sink); };
@@ -188,7 +205,8 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // one sector a cut, at the knight, for the cut's hit window; the evolved third cut is a whole round
     { look: 'greatsword', painter: only('sector', fading(settings, of.greatsword)) },
     // a capsule a thrust; a circle the burst the evolved line ends in
-    { look: 'knight_lance', painter: lanceOf(fading(settings, of.lance), of.sunder(settings), facts) },
+    // (the shape of its wind-up is not drawn: notTell)
+    { look: 'knight_lance', painter: notTell(lanceOf(fading(settings, of.lance), of.sunder(settings), facts)) },
     // a circle a ball, where the ball is, for as long as the weapon is carried; no shape for the chain
     { look: 'spiked_flail', painter: only('circle', whileListed(of.flail(settings))) },
     // the arrow in flight, a capsule from where it was to where it is
@@ -197,7 +215,8 @@ export function shapeLines(of: ShapePainters, settings: SettingsOf, facts: Shape
     // a sector at the knight, r the gust's length, for the hit window
     { look: 'frost_horn', painter: only('sector', fading(settings, of.horn)) },
     // the wave after a block only: a circle at the knight whose r is the wave's front on this tick
-    { look: 'iron_bulwark', painter: only('circle', fading(settings, of.bulwark)) },
+    // (the shape of its wind-up, the whole circle the wave will reach, is not drawn: notTell)
+    { look: 'iron_bulwark', painter: notTell(only('circle', fading(settings, of.bulwark))) },
     // a circle at each strike, from the bolt's birth to its last live tick
     { look: 'thunder_bell', painter: only('circle', fading(settings, of.bell)) },
     // one circle at the knight for as long as the weapon is carried: its `t` stands at 1, so the smoke rests and does not pulse
