@@ -477,6 +477,9 @@ function sight(r: Rect, box: Rect, y: boolean, x: boolean): Rect | null {
   return bottom <= top || right <= left ? null : { x: left, y: top, width: right - left, height: bottom - top };
 }
 
+/** A hair of a layout point: what a sum of floats may lose, not a number of the game. */
+const HAIR = 1e-3;
+
 function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): void {
   const kept: Item[] = [];
   for (const item of items.splice(from)) {
@@ -486,7 +489,14 @@ function cut(items: Item[], from: number, box: Rect, y: boolean, x: boolean): vo
     const left = x ? Math.max(r.x, box.x) : r.x;
     const right = x ? Math.min(r.x + r.width, box.x + box.width) : r.x + r.width;
     if (bottom <= top || right <= left) continue;
-    if (item.kind === 'rect' && item.piece === undefined) { item.rect = { x: left, y: top, width: right - left, height: bottom - top }; kept.push(item); continue; }
+    // A plain plate with no edge of its own is the same picture cut or shrunk: it is cut to the window. One with a
+    // border or rounded corners is not (shrunk, its border is drawn along the cut and half across it, and the
+    // plate looks closed where it is only cut: work/OWED.md O876): it keeps its box and carries the part in sight
+    // below, as a part of the kit does.
+    const edged = item.kind === 'rect' && ((item.stroke !== null && item.strokeW > 0) || item.radius > 0);
+    if (item.kind === 'rect' && item.piece === undefined && !edged) { item.rect = { x: left, y: top, width: right - left, height: bottom - top }; kept.push(item); continue; }
+    // An edged plate that loses no more than a hair of the sum (a list's own bar, as tall as its list) is whole.
+    if (item.kind === 'rect' && item.piece === undefined && r.height - (bottom - top) <= HAIR && r.width - (right - left) <= HAIR) { kept.push(item); continue; }
     if (item.kind === 'rect') {
       // A part of the kit is laid by its whole box (a plate by its slices, a piece at its own shape): shrunk, it
       // would be drawn small and whole. It keeps its box and carries the part in sight, as a word does.
