@@ -1,5 +1,125 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 43: the giants' gait (O1071), a giant comes at the gait its card names; the stride question answered (Dec 4, 2026, 8:11 AM MT)
+
+agent/boss-39. THE MEASURED CODE IS e1192e7dc9494b084282e737427e5fdb82e743ff; this report alone lies above
+it. It holds J 42 (b4a187a8) and origin/main 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c (fetched 8:11 AM MT:
+not moved). A RULE MOVES (how fast a giant walks at the rider), so it goes to A with the lead in copy. Three
+files: src/sim/boss/kit.ts, src/sim/boss/index.ts, tests/sim/boss/giant-gait.test.ts (new).
+src/data/MANIFEST.json not moved. No PICK is left in it (the one of the first mend fell by the ruling).
+
+What it holds, a commit a thing:
+
+- c60b390c RED FIRST (tests/sim/boss/giant-gait.test.ts; the lead's ruling of 5:42 AM MT and BUILD-48).
+  MEASURED then: 2 failed, 1 passed.
+- ddc0c95e MEND 1. kit.ts: `Gait`, `Kit.gaitLs` (speed_slow, speed_walk, speed_run, speed_sprint of the
+  data, each times knight_ride_speed_L_s; no number typed), `GIANT_GAITS`, `giantGait`. index.ts: `paceOf`,
+  which `walk` uses in the place of the Walk speed. Lands 2, 3, 4.
+- c99c948d RED 2 after the lead's ruling of 7:17 AM MT ("a card names a gait where its body-and-gait line
+  carries one of the four gait words, in small letters as in capitals"). MEASURED then: 1 failed, 2 passed
+  (the Giant Gargoyle Hound came at Walk).
+- fb9725ca MEND 2: the rows of lands 1, 7 and 8; the PICK falls.
+- c8658099, f4ce568d, e1192e7d: merges of agent/boss-t39 (J 42 with main 878347f4, 71c4f5cf, 5a9039bf).
+
+THE TABLE (kit.ts `GIANT_GAITS`; a giant not in it walks at Walk):
+
+| Land | Swarmer | Pack Flanker | Heavy | Charger |
+| --- | --- | --- | --- | --- |
+| 1 | walk (LA1 l.188) | run (l.201) | | walk (l.214) |
+| 2 | walk (LA2 l.186) | run (l.196) | slow (l.205) | |
+| 3 | walk (LA3 l.187) | run (l.196) | slow (l.206) | |
+| 4 | walk (LA4 l.204) | run (l.225) | slow (l.246) | |
+| 5, 6 | none named: Walk | none named: Walk | none named: Walk | none named: Walk |
+| 7 | walk (LA7 l.207) | run (l.220) | walk (l.234) | |
+| 8 | walk (LA8 l.212) | none named (l.226, the Eye-Wheel "rolls"): Walk | | walk (l.239) |
+
+`paceOf`: a Breaker walks at Walk as before; a giant comes at the rider at its gait; in a rest it walks at
+min(Walk, its gait), so the giants of Slow rest at Slow (BUILD-48).
+
+THE TEST'S READING RULE (mine, made to fit the ruling; the lead's to overturn): on a card's body-and-gait
+line (a) the gait's name with its capital, a whole word (Slow, Walk, Run, Sprint); else (b) what the body
+does (walks, runs, sprints, in any case). Two lines hold a second gait word, and the ruling's own words
+settle them: LA4 l.246 "Slow ... while walking" is Slow; LA8 l.212 "a slow processional walker ... Walks at
+the rider" is Walk. The test's READING: 24 cards, 17 name a gait, 7 name none (LA5 l.173, 187, 201; LA6
+l.172, 186, 200; LA8 l.226). The test never reads the table: it rides every giant's fight of the levels
+(`STEPS` = 8 steps of its coming, 8 of a rest, the rider far enough that no step is cut short) and holds
+each step's length to the gait its card names, Walk where it names none; in a rest to min(Walk, that gait).
+
+MEASURED
+
+- npx vitest run tests/sim/boss/giant-gait.test.ts: 3 passed.
+- 16 of 16 scratch mutants red under it (/tmp/mut43.py, not in the repo).
+- nice -n 15 npx vitest run tests/sim/boss at e1192e7d, alone, 8:07:26 to 8:09:54 AM MT (/tmp/q43.log):
+  172 files passed; 3,093 passed, 0 failed, 10 skipped, 7 todo.
+- THE WHOLE RUN, ALONE (only reads beside it), at f4ce568d on the union with main 71c4f5cf, 7:30:21 to
+  7:56:24 AM MT (/tmp/g57.log): npm test 0: 884 files passed; 13,245 passed, 0 failed, 6 expected fail, 52
+  skipped, 12 todo; tsc 0; build 0. e1192e7d differs from f4ce568d by main 5a9039bf alone, two files of
+  kit/addenda/ (023-..., README.md): tsc 0 and the quick list above MEASURED at e1192e7d; NO second whole run.
+- THROWN AWAY: a whole run begun 7:03:47 AM at ddc0c95e was stopped by hand at 7:21 AM (main moved and the
+  ruling moved the table). Nothing of it is read here.
+
+WHICH RIDES MOVE
+
+- No stored ride (STATED: the lead's word, all of level 1 of land 1, where the giant walks; the stored-ride
+  tests were green in the whole run, MEASURED).
+- Two judged rides of tests/sim/boss move, MEASURED by their READING lines before (a626c22f, /tmp/q42.log)
+  and after (e1192e7d, /tmp/q43.log), both tests green before and after:
+  "G2 kiter 300 s" (giant-flanker.test.ts): loops 28 to 26, openings 28 to 27, open 57 to 54, cuts 2 to 27,
+  chains 29 to 27, lanes 87 to 81.
+  "G4 kiter 300 s" (giant-heavy.test.ts): loops 29 to 28, shoves 30 to 15, slams 29 to 14, passed 0 to 15,
+  byAdded 29 to 14, byPassed 0 to 14: at Slow the Giant Heavy does not reach the rider who only rides away in
+  half its loops, and the far slot closes with nothing started (addendum 011, rule 4).
+- THE ROWS OF bots/out/levels.md, MEASURED: `node bots/levels.mjs --levels
+  LA1.2,LA2.1,LA2.4,LA3.2,LA3.4,LA4.1,LA4.4,LA7.2 --windows wide --jobs 2`, seed 0, before at 721f4eba (J 42
+  with main 71c4f5cf) and after at f4ce568d. These eight are every level whose giant's gait is not Walk
+  (read from src/data/levels.json's giantOf rows against the table: 24 rows, 8 of them not at Walk). ALL
+  EIGHT ROWS MOVE; each is still the level's own end (clear at 10:00), giants met, all fights won, 0 throws.
+
+  | Level | Ticks before | Ticks after | Cues before | Cues after | Most alive before | after |
+  | --- | --- | --- | --- | --- | --- | --- |
+  | LA1.2 | 38038 | 38185 | 126 cues, 64203 times | 127 cues, 61362 times | 145 | 132 |
+  | LA2.1 | 38611 | 38517 | 113 cues, 51805 times | 110 cues, 50708 times | 113 | 120 |
+  | LA2.4 | 40252 | 39948 | 157 cues, 81845 times | 158 cues, 84828 times | 121 | 128 |
+  | LA3.2 | 38517 | 38496 | 134 cues, 76926 times | 135 cues, 81233 times | 141 | 150 |
+  | LA3.4 | 40558 | 42709 | 149 cues, 74364 times | 148 cues, 73067 times | 153 | 158 |
+  | LA4.1 | 38547 | 38485 | 123 cues, 70029 times | 125 cues, 67986 times | 126 | 126 |
+  | LA4.4 | 40755 | 40606 | 165 cues, 107598 times | 165 cues, 106977 times | 140 | 140 |
+  | LA7.2 | 39027 | 39063 | 135 cues, 117340 times | 132 cues, 105221 times | 173 | 180 |
+
+  The other three windows of these levels: NOT RIDDEN. The other 24 levels: NOT RIDDEN (STATED not to move:
+  their giants walk at Walk as before, or they hold none). bots/out/ itself is not mine and is not written;
+  the committed rows differ from both my readings (an older tree's: STATED, read beside them).
+
+THE STRIDE QUESTION (the lead, 7:36 AM MT; the mapper's O1117): can a stride be 0 and divide?
+
+- src/sim/boss/role.ts l.750, l.751 (J2's file, `roundSolids`): `stride` is hypot(dx, dy) of l.748, and
+  l.749 `if (!(stride > 0)) return to;` forbids 0 (and NaN) before the two divisions. STATED.
+- src/sim/boss/index.ts l.1013, l.1014 (mine): `stride = kit.rideLs / ctx.data.stepHz` is the RIDER's plain
+  riding speed (knight_ride_speed_L_s of src/data/settings.json), not the boss's: no slowMult stands in it,
+  so no root and no Chill of the boss makes it 0. It is 0 only if that setting is 0; no line guards a zero
+  setting. STATED.
+- The frame's one use of slowMult is `walk`'s stride (index.ts l.2310), a product; nothing is divided by it.
+  MEASURED by a scratch test (not in the repo, removed): a giant and a Breaker each ridden 1,800 ticks from
+  the fight's start with slowMult 0: nothing threw, every place finite; the giant moved 0 L through entry,
+  approach, rest, tell, strike, recovery and opening; the Breaker's place moved 0.2 L over its phases
+  (entry, tell, strike, recovery, rest, opening, wallStun). No committed test holds slowMult 0: NOT DONE.
+- The roles' own strides (bombardier.ts, marksman.ts, runner.ts, skylord.ts, warlord.ts: `... * body.slowMult
+  / stepHz`) are J2's and were not read for a division by them: UNKNOWN here.
+
+J 42 FOR T39: agent/boss-t39 = 1f381122c0e9100564d141039de4431da9bd0d08 is J 42 (b4a187a8) with main
+5a9039bf, WITHOUT the gait. MEASURED: tsc 0 at 1f381122; the quick list at a626c22f (J 42 with main
+878347f4): 171 files, 3,090 passed, 10 skipped, 7 todo (a tsc of another tree ran beside a part of it). The
+final sha comes when the lead names the gates-landed main. J 42 moves no stored ride (tests alone).
+
+NOT DONE
+
+- O106 (the walled fields' tests on the field's own walls): mine, free now the walls are on main, not begun;
+  whether main's solids are the shape those tests need is UNKNOWN.
+- A committed test of the frame's walk at slowMult 0.
+- O376's seam; `BossFight.openIds` and `clearAt` (wait on the lead's word that contract-t39 landed); the
+  rest of O1061; 12 (c) with "the cut at one made angle"; B613 UNKNOWN; O1072 for J2's and the signs' files.
+- node tools/picks.mjs --check: NOT RUN (it fails on the lead's file, not on mine).
+
 ## J 42: O1063, every fight judged by the marks it lays; O1062, the Quake's gap against the real rider at the gap's edge (Dec 4, 2026, 6:54 AM MT)
 
 agent/boss-39, over the handed J 41 (1530f206). THE MEASURED CODE IS
