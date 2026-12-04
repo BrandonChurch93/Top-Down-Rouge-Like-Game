@@ -253,6 +253,19 @@ R80 (the legal ground rides the wall's own item): `src/world/floors/walls.ts` re
 - The upright phone: 7.46 L of ground past the face are in the window (5.96 L of them under the strip and the top row in the game); the wall itself is 1.12 L of that, the rest is dusk meadow with nothing in it.
 - Take 1 (the look) is softer and more painterly than the game's pictures: a reference only.
 
+## THE ELEVENTH SHEET: the Bridge's deck, the kept floor's paving laid denser by script (the lead's mail of Dec 4, 2026, 10:00 AM MT, (b); no take, no new picture)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+The deck is the floor's (src/world/floors/look.ts, `DECK`; assets-src/floor-la1/ holds its pictures, none new); its sheet is made here because it reads the wall's stills.
+
+    node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --bridge --along 15 --own-view --in 0,2 --out out/work/floors/deck-before
+    node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --bridge --deck --along 15 --own-view --in 0,2 --out out/work/floors/deck-after
+    (the probe: the same with the one line of look.ts changed; its `git diff` saved as out/work/floors/deck-probe/probe.diff)
+    python3 assets-src/walls-la1/proof10.py out/work/floors/deck-before out/work/floors/deck-after out/work/floors/deck-probe "<trees, in words>"
+
+`proof10.py` proves before it writes (the three stills of a window differ pixel for pixel; the deck's first row found on the stand-ins still and held against the state's line within 1 px; the share of slab tops rises from still to still) and writes `proof/Dusk Knight - land 1 eleventh sheet, the Bridge's deck - 2352x2668.jpg` (2008853 B, JPEG of quality 92), `proof/eleventh-sheet.json` and the six whole stills as JPEG. What a fresh eye would fault is on the sheet and in the report.
+
 ## NOT DONE
 
 After the third sheet: the lower run and the two lower towers (no take shows a wall from its back; no take may be made); the gates of the other three walls; a gate laid by a rule (the gate of the third sheet is painted into the upper run); the Bridge's own look (asked after this look is confirmed: the lead, 2:31 AM MT); the pack, the register, the ledger (the sheets painter's alone). No file of the game loads a wall picture.
