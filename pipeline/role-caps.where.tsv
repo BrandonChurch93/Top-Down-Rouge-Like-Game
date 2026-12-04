@@ -1,0 +1,5 @@
+what	names	words	why
+caps	lessonRegularRoles, ordinaryBlockRoles, capstoneBlockRoles, capstoneLevels.from, capstoneLevels.to	Keep at most <w> regular roles in an isolated lesson, and under ordinary role mix <w> roles in an ordinary block, <w> only in late capstone blocks on levels <n> to <n>.	PICK of the name: the plan gives these numbers no name in code marks; the names are the ones agreed with the enemies agent (its mail of Dec 3, 2026). The numbers are the plan's.
+event	eventRolePlaces	An event-only flock or fleeing loot target takes <w> role place while active.	PICK of the name: the plan gives this number no name in code marks; the name is the one agreed with the enemies agent. The number is the plan's.
+event kind		event-only flock	the first kind of the sentence, as the plan words it
+event kind		fleeing loot target	the second kind of the sentence, as the plan words it

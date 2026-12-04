@@ -8,11 +8,15 @@
 // never killed by a keg"); the boss's part in the real loop is tests/sim/field/keg-standard.test.ts.
 // The part is planted as tests/sim/enemies/part.test.ts plants one: by enemies.spawn with its holder in
 // `parent`. The holder stands out of the view, so that the keg asks nothing of it. No number typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { SimEvent } from '../../../src/sim/contract/index';
 import { bodyId, enemies } from '../../../src/sim/enemies/index';
 import { PICKUP, field } from '../../../src/sim/field/index';
 import { fieldFixture, tick } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 /** The large bodies in the order of keg_large_hit_by_class's pairs (BALANCE-build.md l.124). */

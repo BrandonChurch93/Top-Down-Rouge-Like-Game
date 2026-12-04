@@ -273,6 +273,53 @@ describe('a word stands where the page lays its lines', () => {
     expect(paint.lineBox(line, 3, laid, face)).toEqual({ top: box.top, height: line * 3 });
   });
 
+  it('a face told in the layout\'s points: the baseline lies where the browser lays it in points, shown larger: half of what the line is taller than the rise and fall, floored to a whole point, and the rise, times the pixels of a point', () => {
+    // Made up: 2 px a point; at the word's size in points the face rises 15 and falls 8, both whole (the browser rounds them).
+    const inPoints = { rise: 15, fall: 8, unit: 2 };
+    const under = (lineHigh: number): number => (Math.floor((lineHigh / inPoints.unit - (inPoints.rise + inPoints.fall)) / 2) + inPoints.rise) * inPoints.unit;
+    const box = paint.lineBox(line, 1, laid, inPoints);
+    expect(box.top + under(line)).toBe(laid.ascent);
+    expect(box.height).toBe(line);
+    // Not the face centred to the fraction of a pixel: that baseline lies lower.
+    expect(under(line)).toBeLessThan(line / 2 + ((inPoints.rise - inPoints.fall) * inPoints.unit) / 2);
+    // A line taller than the letters: the canvas centres its letters on the line, the baseline lower by half the rest.
+    const tall = 60;
+    expect(paint.lineBox(tall, 1, laid, inPoints).top + under(tall)).toBe(laid.ascent + (tall - laid.content) / 2);
+    // More lines: the same first line, each line one more height.
+    expect(paint.lineBox(line, 3, laid, inPoints)).toEqual({ top: box.top, height: line * 3, base: under(line), unit: inPoints.unit });
+    // The baseline is told with the box, for the place; a face not told in points tells none.
+    expect(box.base).toBe(under(line));
+    expect(paint.lineBox(line, 1, laid, face).base).toBeUndefined();
+  });
+
+  it('a box that tells its baseline: the baseline is put on a whole POINT as the browser puts it, then the canvas as near as a whole pixel lets it', () => {
+    const rect = { x: 100, y: 200, width: 300, height: 100 };
+    // Made up: three pixels a point; the baseline 27 px under the lines' top, which the room's middle puts between two points; the canvas's own baseline 12.8 + 27 under its top.
+    const unit = 3;
+    const box = { top: 12.8, height: line + 1.2, base: 27, unit };
+    const lineTop = rect.y + (rect.height - box.height) / 2;
+    const baseline = Math.round((lineTop + box.base) / unit) * unit;
+    expect(baseline % unit).toBe(0);
+    expect(paint.wordPlace(rect, 'left', 'middle', 120, box, 1).y).toBe(Math.round(baseline - (box.top + box.base)));
+    // Not the baseline on a whole pixel only, nor the canvas rounded alone: either puts these letters a pixel off.
+    expect(paint.wordPlace(rect, 'left', 'middle', 120, box, 1).y).not.toBe(Math.round(Math.round(lineTop + box.base) - (box.top + box.base)));
+    expect(paint.wordPlace(rect, 'left', 'middle', 120, box, 1).y).not.toBe(Math.round(lineTop - box.top));
+    // With no baseline told: as before.
+    expect(paint.wordPlace(rect, 'left', 'middle', 120, { top: box.top, height: box.height }, 1).y).toBe(Math.round(lineTop - box.top));
+  });
+
+  it('the canvas draws its letters on a whole row of its own, a half going down: the canvas is put by the row its baseline is drawn on', () => {
+    // MEASURED Dec 3, 2026 in the build's browser: a word filled at 60.5 down a canvas has its last row of ink on row 60, at 60.375 on row 59.
+    const rect = { x: 100, y: 200, width: 300, height: line };
+    // Made up: one pixel a point; the canvas's own baseline 27.5 under its top (0.5 + 27), which it draws on row 28.
+    const box = { top: 0.5, height: line, base: 27, unit: 1 };
+    const drawn = Math.round(box.top + box.base);
+    expect(drawn).toBe(box.top + box.base + 0.5);
+    expect(paint.wordPlace(rect, 'left', 'top', 120, box, 1).y).toBe(rect.y + box.base - drawn);
+    // Not the canvas put by its baseline as counted: that leaves the letters a row low.
+    expect(paint.wordPlace(rect, 'left', 'top', 120, box, 1).y).not.toBe(Math.round(rect.y + box.base - (box.top + box.base)));
+  });
+
   it('with no face to measure the lines are the canvas\'s own box, from its top', () => {
     expect(paint.lineBox(line, 1, laid, null)).toEqual({ top: 0, height: laid.content });
     expect(paint.lineBox(line, 2, laid, null)).toEqual({ top: 0, height: laid.content + line });
