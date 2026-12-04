@@ -462,7 +462,7 @@ try {
       await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
       // --ringas level:revive: the scene's ring of the first look is painted by the painter of the second (dev.ts, ringAs): said in the still's facts
       const ringAs = typeof a.ringas === 'string' ? a.ringas.split(':') : null;
-      // --smites event|all: the Smite's rays where main's scene lists a plain spark (dev.ts, smites): said in the still's facts
+      // --smites event|big|all: the Smite's rays where the scene lists a plain spark (dev.ts, smites): said in the still's facts
       const smites = typeof a.smites === 'string' ? a.smites : null;
       if (smites) await w.page.evaluate(([m]) => window.effectsDev.smites(m), [smites]);
       if (ringAs) await w.page.evaluate(([l, o]) => window.effectsDev.ringAs(l, o), ringAs);

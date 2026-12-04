@@ -157,7 +157,7 @@ function need(): Sim {
 
 /** The deaths and the hits of the steps ridden since the last call of `deaths()`: tick, place, guarded. */
 let seen: { type: string; tick: number; x: number; y: number; guarded: boolean }[] = [];
-/** The places of the hits whose event said smite, by the tick of the hit: what `smites` reads (the scene of main lists no look `smite` yet). */
+/** The places of the hits whose event said smite, by the tick of the hit: what `smites` reads (a sheet's tool: the scene lists the look `smite` itself, src/scenes/level/model.ts). */
 const smiteAt = new Map<string, number>();
 const placeKey = (x: number, y: number): string => `${x.toFixed(4)},${y.toFixed(4)}`;
 /** `smites`: 'off', 'event' (the sparks of the hits whose event said smite) or 'all' (every plain spark: not the rules). */
@@ -435,11 +435,11 @@ const effectsDev = {
    */
   reduceRings(on: boolean): boolean { ringsReduced = on; if (on) reRing(); else { installEffects(); reRing(); } return ringsReduced; },
   /**
-   * For a sheet alone: the Smite's rays where the scene of main lists a plain spark. 'event': the sparks of
-   * the hits whose event said smite and that no guard halved (what the scene's rev 8, not on main, lists with
-   * the look `smite`); 'big': the sparks of the hits no guard halved on an elite, a giant, a boss or a part,
+   * For a sheet alone: the Smite's rays where the scene lists a plain spark. 'event': the sparks of
+   * the hits whose event said smite and that no guard halved (what the scene lists itself with the look
+   * `smite`, so this mode changes no picture of a scene that does; kept for a tree whose scene does not); 'big': the sparks of the hits no guard halved on an elite, a giant, a boss or a part,
    * the bodies a Smite acts on (not the rules: for a ride whose knight holds no weapon of the Smite's rank);
-   * 'all': every plain spark (not the rules: to see many at once); 'off': main as it is.
+   * 'all': every plain spark (not the rules: to see many at once); 'off': the scene as it is.
    */
   smites(mode: 'off' | 'event' | 'big' | 'all'): string { smiteMode = mode; if (mode === 'off') installEffects(); reRing(); return smiteMode; },
   /**
