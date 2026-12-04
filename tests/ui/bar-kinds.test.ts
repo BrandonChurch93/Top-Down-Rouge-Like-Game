@@ -220,13 +220,47 @@ describe('the kinds of the boss\'s bar', () => {
     });
   }, RIDES_LOOP_MS);
 
-  it('a Runner: the gate clock holds what is left of its escape time; paused while it cannot be hit; `Escaping` between its chevrons once it has run out; with no clock in its record the plain bar', () => {
+  // FOUND by riding a lord's fight on the built page (tests/app/page-check.mjs, only=fights): the lords' frame
+  // writes the stages `break` and `dying` behind a switch that is off (src/sim/boss/lords/seam.ts,
+  // LORD_WRITES_BREAK_AND_DYING_STAGES: "Off, the stage stays 'fight' through both and a reader tells the break
+  // and the dying by `BossFight.pose` ('break', 'dying'), which is written either way"), so a bar that read the
+  // stage alone never showed `Guarded` and never the clear's caption over his death.
+  it('a lord: his break and his death are told by his pose where the stage stays `fight`, as the lords\' frame writes them today', () => {
+    const lord = firstOf('captioned');
+    const [living, guarded] = barMomentsOf('captioned');
+    const state = runState(lord.id);
+    const whole = state.rider.maxHp;
+    stand(state, lord.at, whole / FAMILIES.length, whole);
+    expect(state.boss!.stage).toBe('fight');
+    bound(state, living, () => undefined);
+    state.boss!.pose = 'break';
+    bound(state, guarded!, (elements) => expect(shown(named(elements, 'Guarded'))).toBe(true));
+    state.boss!.pose = 'dying';
+    bound(state, CLEAR, (elements) => expect(words(named(elements, 'Level clear')!.text_key!)).toBe(words('run.boss.stage_clear')));
+    // Any other word of his poses is the living bar's.
+    state.boss!.pose = 'rest';
+    bound(state, living, () => undefined);
+    // A pose of these words on a fight that is no lord's is not read: the kind's own bar stands.
+    const plain = firstOf('bar');
+    const other = runState(plain.id);
+    stand(other, plain.at, whole / FAMILIES.length, whole);
+    for (const pose of ['break', 'dying']) {
+      other.boss!.pose = pose;
+      bound(other, barMomentsOf('bar')[0], () => undefined);
+    }
+  }, RIDES_LOOP_MS);
+
+  it('a Runner: the gate clock holds what is left of its escape time; paused while it cannot be hit; `Escaping` between its chevrons once it has run out; before its record says a clock (its entry) the whole clock', () => {
     const runner = firstOf('runner', (f) => !stronger(f));
     const [running, paused, escaping] = barMomentsOf('runner');
     const state = runState(runner.id);
     const whole = state.rider.maxHp;
     const body = stand(state, runner.at, whole / FAMILIES.length, whole);
-    bound(state, barMomentsOf('bar')[0], () => undefined);
+    // FOUND by riding a Runner's fight on the built page (only=fights): the Runner's role says `escapeLeft`
+    // from its first step after its entry (src/sim/boss/runner.ts, sayFight), so through the entry the record
+    // holds no clock, and a bar that showed the plain bar there grew its second bar a moment into the fight.
+    expect(state.boss!.escapeLeft).toBeUndefined();
+    bound(state, running, (elements) => expect(named(elements, 'gate clock fill')!.amount).toBe(1));
     const time = ticksOf(data.number('runner.escape_s'));
     state.boss!.escapeLeft = time;
     bound(state, running, (elements) => expect(named(elements, 'gate clock fill')!.amount).toBe(1));
