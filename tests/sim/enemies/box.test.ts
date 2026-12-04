@@ -1,12 +1,19 @@
 // CONTRACT 3B's line of the enemies (the lead's mail of Dec 3, 2026, 7:25 AM MT; contract 3, H1): a hazard's
 // shape becomes an AnyShape, so the one reader of the enemies' folder, shapeTouches of ./hand.ts, reads a box:
 // an oriented rectangle with square ends. Every length here is one of the game's own, read and not typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { shapeBox } from '../../../src/sim/contract/index';
 import type { Vec } from '../../../src/sim/contract/index';
 import { shapeTouches } from '../../../src/sim/enemies/hand';
 import { boxTouchesRider } from '../../../src/sim/rider/geometry';
+
+/**
+ * The time limit of one test of this file, in milliseconds: a limit of the test's own and no number of the
+ * game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "none stands on vitest's own 5,000"). It rides no loop.
+ */
+const LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 const R = settingNumber('rider_hurt_radius_L');
 const HALF_W = settingNumber('rider_body_radius_L');

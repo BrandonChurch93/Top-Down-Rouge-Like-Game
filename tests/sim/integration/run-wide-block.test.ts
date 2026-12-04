@@ -12,8 +12,11 @@ import { ZOOM_NONE, viewOf } from '../../../src/sim/contract/index';
 import { hudTopShareOf } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS, EveryTickRider, data, start } from './bed';
-import { RING_BAND_L } from './ring';
+import { knightRoom, lockZoom, ringNeed } from './ring';
 import { bedSuite } from './suite';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 const PER_CENT = 100;
 /** The name of the wide window in config/showcase.json. */
@@ -35,10 +38,9 @@ bedSuite({
   start: { ...start, view: VIEW },
   also: (run) => {
     /** The zoom the ring seen needs in this window: the bed's own sum (BALANCE-feel.md l.132, l.176). */
-    const need = (): number => {
-      const outer = (run().facts.ring.ringR + RING_BAND_L) + (run().facts.ring.ringR + RING_BAND_L);
-      return Math.max(ZOOM_NONE, outer / VIEW.w, outer / (VIEW.h - (VIEW.hudTop ?? 0)));
-    };
+    const need = (): number => ringNeed(VIEW, run().facts.ring.ringR);
+    /** The zoom of its lock: what it needs, and the knight's room above it where the data makes one (addendum 018). */
+    const lock = (): number => lockZoom(data, VIEW, run().facts.ring.ringR);
 
     it('the window is wider than tall and its strip is the composed block, deeper than the plan\'s share', () => {
       console.log(`  the window: ${win.width}x${win.height}, the composed block ${(SHARE * PER_CENT).toFixed(1)}% of its height = ${VIEW.hudTop} L of ${VIEW.h} L (the plan's share ${(PLAN_SHARE * PER_CENT).toFixed(1)}%)`);
@@ -52,13 +54,17 @@ bedSuite({
       expect(run().facts.ring.watched).toBeGreaterThan(0);
     });
 
-    it('from the ease\'s end to the fight\'s end the zoom is what the ring needs over the composed block, over none and under the cap', () => {
+    it('from the ease\'s end to the fight\'s end the zoom is the lock\'s over the composed block: what the ring needs, over none and under the cap, and the knight\'s room above it where the data makes one', () => {
       const ring = run().facts.ring;
-      console.log(`  the zoom the ring of ${ring.ringR} L needs here: ${need()} (the cap ${settingNumber('boss_camera_max_zoom_out')})`);
+      console.log(`  the zoom the ring of ${ring.ringR} L needs here: ${need()}; with the knight's room of ${knightRoom(data)} L the lock's: ${lock()} (the cap ${settingNumber('boss_camera_max_zoom_out')})`);
       expect(need()).toBeGreaterThan(ZOOM_NONE);
       expect(need()).toBeLessThanOrEqual(settingNumber('boss_camera_max_zoom_out'));
-      expect(ring.zoomLeast).toBeCloseTo(need());
-      expect(ring.zoomMost).toBeCloseTo(need());
+      // No room, no change: the lock is what the ring needs. A room never brings the zoom under it or over the cap.
+      if (knightRoom(data) === 0) expect(lock()).toBe(need());
+      expect(lock()).toBeGreaterThanOrEqual(need());
+      expect(lock()).toBeLessThanOrEqual(settingNumber('boss_camera_max_zoom_out'));
+      expect(ring.zoomLeast).toBeCloseTo(lock());
+      expect(ring.zoomMost).toBeCloseTo(lock());
     });
 
     it('from the ease\'s end to the fight\'s end the whole outer ring lies inside the HUD-clear rectangle', () => {

@@ -9,7 +9,7 @@ import { enemyById } from '../../../src/sim/contract/index';
 import type { DataId, EnemyForm, SimEvent } from '../../../src/sim/contract/index';
 import { budgetAt, eliteSlots, goldRunner, inClearWindow, minutePlan, taughtBodies } from '../../../src/sim/director/index';
 import { bodyId } from '../../../src/sim/enemies/index';
-import { ROOT, bossDouble, makeBed, mine, pastEdge, text } from './driver';
+import { ROOT, bossDouble, makeBed, mine, pastEdge, text, LEVEL_RIDE_LIMIT_MS, RIDE_LIMIT_MS } from './driver';
 import type { Bed, Each } from './driver';
 
 const S_PER_MIN = 60;
@@ -84,7 +84,7 @@ describe('a whole Ride of land 1, level 1 with no weapon (the computer row)', ()
   beforeAll(() => {
     const bed = makeBed({ capRow: 'computer', modules: { boss: bossDouble() } });
     r = record(bed, level.lengthS);
-  }, 600_000);
+  }, LEVEL_RIDE_LIMIT_MS);
 
   it('runs to the last warning', () => {
     expect(r.bed.state.clock.wave).toBe(r.bed.sim.ctx.ticks(level.lengthS));
@@ -275,7 +275,7 @@ describe('a whole Ride of land 1, level 1 with no weapon (the computer row)', ()
     const here = r.stamped.slice(0, again.stamped.length);
     expect(again.stamped.length).toBeGreaterThan(0);
     expect(again.stamped).toEqual(here);
-  }, 120_000);
+  }, RIDE_LIMIT_MS);
 });
 
 describe('a Ride in which every body of the waves is taken off the field each second', () => {
@@ -291,7 +291,7 @@ describe('a Ride in which every body of the waves is taken off the field each se
       for (const e of mine(state)) if (e.form !== 'elite' && e.form !== 'namedElite') bed.sim.modules.enemies.remove(state, bed.sim.ctx, e.id, 'silent');
     });
     r = { bed, stamped, mostBodies: 0, mostOrdinary: 0, mostOnScreen: 0, regularAt: new Map(), spawned: new Map(), pastOrdinaryWithoutEvent: false, hurt: new Map() };
-  }, 600_000);
+  }, LEVEL_RIDE_LIMIT_MS);
 
   it('every minute of the level brings the bodies of its plan, each slot within one body of its share', () => {
     const data = r.bed.sim.data;

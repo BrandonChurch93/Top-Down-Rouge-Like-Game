@@ -12,7 +12,8 @@
 // rider reacts in time. An attack he did not react to is not in his steering while it lasts.
 import { Stream } from '../src/core/rng';
 import { STEER_GRID, solidsOf } from '../src/sim/contract/index';
-import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, InputBody, SimData, State, Vec } from '../src/sim/contract/index';
+import { wholeOf } from '../src/sim/contract/index';
+import type { AnyShape, BoxShape, ChestOverlay, Enemy, HandCard, HandOverlay, Hazard, HazardShape, InputBody, SimData, State, Vec } from '../src/sim/contract/index';
 import type { SettingName } from '../src/data/index';
 import type { CardScore } from './plan';
 import { atan2, cos, hypot, sin } from '../src/core/math';
@@ -262,8 +263,13 @@ export function boxDistance(box: Pick<BoxShape, 'x' | 'y' | 'hx' | 'hy' | 'w'>, 
   return hypot(Math.max(along, 0), Math.max(across, 0)) + Math.min(Math.max(along, across), 0);
 }
 
-/** How far a point is from a shape, the box among them (CONTRACT 3, AnyShape), in L: under zero inside it. */
-export function shapeDistance(shape: AnyShape, px: number, py: number): number {
+/**
+ * How far a point is from a shape, the box among them (CONTRACT 3, AnyShape), in L: under zero inside it.
+ * A shape with a hole (CONTRACT 3C, HazardShape) is measured whole, the hole filled (`wholeOf`): the rider
+ * keeps clear of the strip the hole leaves safe, which errs toward danger only and never walks him into harm.
+ */
+export function shapeDistance(holed: HazardShape, px: number, py: number): number {
+  const shape = wholeOf(holed);
   if (shape.kind === 'box') return boxDistance(shape, px, py);
   if (shape.kind === 'circle') return dist(px, py, shape.x, shape.y) - shape.r;
   if (shape.kind === 'capsule') return toSegment(px, py, shape.x0, shape.y0, shape.x1, shape.y1) - shape.r;
@@ -283,9 +289,10 @@ export function shapeDistance(shape: AnyShape, px: number, py: number): number {
  * A lane laid as a box (the lead's mail of Dec 3, 2026, 5:27 PM MT, the readers that know a lane by
  * `kind === 'capsule'`): a box is no shot by those words of the contract, so it is given back as it lies, told or
  * live, and shapeDistance measures it (tests/bots/policy.test.ts, "takes a lane laid as a box").
+ * A shape with a hole threatens whole (`wholeOf`): the rider only keeps clear, he does not stand in the strip.
  */
 export function threatShape(h: Hazard, senses: Senses): AnyShape {
-  const s = h.shape;
+  const s = wholeOf(h.shape);
   if (s.kind !== 'capsule' || !h.once || h.phase !== 'live') return s;
   const reach = senses.hz * senses.lookS;
   return { kind: 'capsule', x0: s.x0, y0: s.y0, x1: s.x1 + (s.x1 - s.x0) * reach, y1: s.y1 + (s.y1 - s.y0) * reach, r: s.r };
@@ -405,6 +412,19 @@ export function see(state: State, mind: Mind): Seen {
 // ---------------------------------------------------------------------------------------------------
 // Steering
 
+/**
+ * Whether his look ahead can come to a thing lying at `v` that is taken at `at` L: always with no ring locked;
+ * inside a locked ring, when the thing lies no nearer the line the wall holds him at than one look ahead less
+ * that reach. He judges a heading by the place one look ahead on, and a place past the wall is charged
+ * (placeCost): a thing nearer the wall than that, or past it, is taken from no place a heading is judged by.
+ */
+export function inReach(state: State, senses: Senses, v: Vec, at: number): boolean {
+  const ring = state.boss?.ring;
+  if (!ring || !ring.locked) return true;
+  const ahead = state.build.derived.mountSpeed * senses.lookS;
+  return dist(v.x, v.y, ring.x, ring.y) < ring.r - senses.bodyR - Math.max(0, ahead - at);
+}
+
 /** Where the rider wants to go when nothing threatens: a chest, then what lies in sight, then round the boss, then the nearest body. Null: nowhere. */
 export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   const p = state.rider.pos;
@@ -449,8 +469,7 @@ export function goalOf(state: State, mind: Mind, strike = 0): Vec | null {
   // as his goal he stood beside it for the whole fight (LA4.9, seed 8: a horn 0.21 L inside the wall held him
   // 9 L off a Warlord that hangs back, to the guard of bots/play.ts). Such a thing waits till the ring opens;
   // with nothing else loose he rides round the boss. To undo: `takeable` back to `reachable(v)`.
-  const ahead = state.build.derived.mountSpeed * mind.senses.lookS;
-  const takeable = (v: Vec, at: number) => !ring || !ring.locked || dist(v.x, v.y, ring.x, ring.y) < ring.r - mind.senses.bodyR - Math.max(0, ahead - at);
+  const takeable = (v: Vec, at: number) => inReach(state, mind.senses, v, at);
   const lying = [
     ...state.field.pickups.map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: touch })),
     ...[...state.field.gems, ...state.field.coins].map((t) => ({ pos: t.pos, d: dist(p.x, p.y, t.pos.x, t.pos.y), at: reach })),
@@ -575,18 +594,27 @@ export function steerOf(state: State, mind: Mind): Vec {
   const draw = state.build.derived.pickupRadius;
   // Each with the reach the rules take it at: a gem and gold at his pickup radius, a pickup at the touch
   // (game-plan/BALANCE-build.md l.118).
+  // PICK (no order of goals in the plan; the ring's wall is game-plan/ENEMIES-bosses.md l.78): inside a locked ring a thing pulls a heading only where his look ahead can come to it
+  // (inReach, the reading of goalOf): a thing past the wall, or nearer it than a look ahead less its reach,
+  // pulls none till the ring falls. Such things pulled the heading whose place would draw them in, a step
+  // on that place lay past the wall and was charged, and he rode a thought at them and a thought back for a
+  // whole fight, out of his weapons' aim of a boss that hangs back (LA1.6, upright phone, seed 0: a pile of
+  // gems 0.03 L and more outside the wall, a Warchief at its banner 8.84 L off, to the guard of bots/play.ts).
+  // To undo: `pulls` always true.
+  const pulls = (v: Vec, at: number) => inReach(state, senses, v, at);
   const loose: { x: number; y: number; at: number }[] = [];
   for (const list of [state.field.gems, state.field.coins] as { pos: Vec }[][]) {
-    for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + draw) loose.push({ x: t.pos.x, y: t.pos.y, at: draw });
+    for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + draw && pulls(t.pos, draw)) loose.push({ x: t.pos.x, y: t.pos.y, at: draw });
   }
-  for (const t of state.field.pickups) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + senses.touchR) loose.push({ x: t.pos.x, y: t.pos.y, at: senses.touchR });
+  for (const t of state.field.pickups) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + senses.touchR && pulls(t.pos, senses.touchR)) loose.push({ x: t.pos.x, y: t.pos.y, at: senses.touchR });
   // What lies farther off, as far as a pile pulls.
   const pile = draw * OWN.pileReach;
   const far: Vec[] = [];
   if (OWN.pilePull > 0) {
-    for (const list of [state.field.gems, state.field.coins, state.field.pickups] as { pos: Vec }[][]) {
-      for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + pile) far.push(t.pos);
+    for (const list of [state.field.gems, state.field.coins] as { pos: Vec }[][]) {
+      for (const t of list) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + pile && pulls(t.pos, draw)) far.push(t.pos);
     }
+    for (const t of state.field.pickups) if (dist(p.x, p.y, t.pos.x, t.pos.y) < reach + pile && pulls(t.pos, senses.touchR)) far.push(t.pos);
   }
   let best: Vec = { x: 0, y: 0 };
   let bestCost = Infinity;

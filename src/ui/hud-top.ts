@@ -4,6 +4,8 @@
 // Pure: no Pixi, no page; the riders and the capture call it under Node with a window of config/showcase.json.
 // The contract carries it as RunStart.view.hudTop (L at 1.00x) and on the input `view` (thousandths of L).
 import type { WindowSpec } from '../core/window';
+import { ticksOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
+import type { InputBody, SimData, State, ViewSize } from '../sim/contract/index';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { layoutPath } from './layouts';
 import { layoutWindow, pinnedRect } from './window-rule';
@@ -67,6 +69,38 @@ export function barKindAhead(fights: readonly BarFight[], onHand: number | null,
   const index = onHand ?? fights.findIndex((_, i) => !done.includes(i));
   const fight = fights[index] ?? fights[fights.length - 1];
   return fight === undefined ? 'bar' : barKindOf(fight);
+}
+
+/**
+ * What the bar's view rule remembers through a run: the kind of bar whose number the rules were last told, and
+ * the tick since which another kind is owed (null: none is).
+ */
+export interface BarMemo { told: BarKind; owedSince: number | null }
+
+/** The memo at a run's start: the kind of the level's first bar is told (RunStart.view carries its number), nothing is owed. */
+export const barMemoAtStart = (fights: readonly BarFight[]): BarMemo => ({ told: barKindAhead(fights, null, []), owedSince: null });
+
+/**
+ * The bar's view rule, one step of it, for the app's step and for a ride under Node alike (the lead's order of
+ * Dec 4, 2026, 2:08 AM MT: one rule in one place). Called once a step, before the step's inputs are sent, with
+ * the state as it stands: when the bar ahead is of another kind than the one told, its number is owed; it is
+ * told when no fight is on hand and the camera's way back from the last one is over (boss_camera_ease_s), so
+ * the view moves in no fight. Gives the kind newly told at this step and writes the memo; else null. The caller
+ * then sends one input `view` with that kind's strip (viewInputOf).
+ */
+export function barOwedNow(memo: BarMemo, state: State, data: SimData): BarKind | null {
+  const ahead = barKindAhead(data.level(state.meta.start.level).fights, state.boss === null ? null : state.boss.fight, state.fightsDone);
+  if (ahead === memo.told || state.boss !== null) { memo.owedSince = null; return null; }
+  memo.owedSince ??= state.clock.tick;
+  if (state.clock.tick - memo.owedSince <= ticksOf(data.number('boss_camera_ease_s'))) return null;
+  memo.told = ahead;
+  memo.owedSince = null;
+  return ahead;
+}
+
+/** The input from a view: whole thousandths of L (VIEW_UNITS_PER_L), a view with no strip as 0. */
+export function viewInputOf(view: ViewSize): InputBody & { type: 'view' } {
+  return { type: 'view', w: Math.round(view.w * VIEW_UNITS_PER_L), h: Math.round(view.h * VIEW_UNITS_PER_L), hudTop: Math.round((view.hudTop ?? 0) * VIEW_UNITS_PER_L) };
 }
 
 /**
