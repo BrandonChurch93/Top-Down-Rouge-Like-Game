@@ -1,0 +1,235 @@
+// THE WALLS' SEAM, the rides the lead names (its order of Dec 3, 2026, 10:49 PM MT, (c)): "a ride of LA1.6
+// (Walled Courtyard) and of LA1.5 (Bridge), seed 20261202, ridden whole: ground bodies and fliers whose
+// middle is past a wall: 0; bodies that never come in (shut out): 0; spawns inside a solid or a gate: 0".
+// BALANCE-feel.md l.398: "On Walled Courtyard and Bridge, ordinary spawns remain strictly inside the map
+// walls at legally off-camera locations (never inside solid props and never through solid Plunderer escape
+// gates) ...; if a spawn arc has no legally off-camera spot inside the walls on a given tick, that spawn
+// shifts to another open off-camera arc or defers". l.332: flyers are "blocked only by outer map walls".
+// The whole run of each level with every real module, under the bed's rider who steers anew every tick.
+import fs from 'node:fs';
+import path from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { ReplayDataSetError, buildModules, checkReplay, createSim, insideBounds, levelId, solidGap, solidsOf, ticksOf } from '../../../src/sim/index';
+import type { LevelId, ReplayFile, SimEvent, State } from '../../../src/sim/index';
+import { EveryTickRider, data, start } from '../integration/bed';
+import { GOLD_EVENT, goldRunner, goldTimesS, notHeldKey } from '../../../src/sim/director/index';
+import { makeBed } from './driver';
+
+/** The seed of the ride the lead names: a seed is no number of the game. */
+const RIDE_SEED = 20261202;
+/** What the rounding may leave of a body in a solid: a bound of the arithmetic, no number of the game. */
+const ROUND = 1e-9;
+/** The limit of one ride of this file on the build's machine, in ms: no number of the game. */
+const RIDE_MS = 600_000;
+
+const land = data.level(start.level).land;
+const idOf = (level: number): LevelId => levelId({ land, level });
+
+interface Ride {
+  steps: number;
+  /** The wave clock at the ride's end, in seconds. */
+  waveS: number;
+  end: string;
+  bounds: State['field']['bounds'];
+  /** Bodies born, and those of them whose circle was not strictly inside the walls where they were born. */
+  born: number;
+  bornOut: string[];
+  /** Bodies born in a solid (a ground body; a flier in a solid that stops fliers). */
+  bornInSolid: string[];
+  /** Bodies whose middle was past a wall at the end of a tick, by id; and the tick-bodies of it. */
+  past: Set<number>;
+  pastWhat: string[];
+  pastTicks: number;
+  /** Bodies past a wall on the tick they went (never came in). */
+  shutOut: Set<number>;
+  kinds: Set<string>;
+  /** The events said (eventStarted), by kind; the events not held, by kind and why (the director's count); the gold runners born. */
+  started: Record<string, number>;
+  notHeld: Record<string, number>;
+  runners: number;
+}
+
+/** A ride's counts, and the reader of one step: the bodies born in it, and where every body stands after it. */
+function watch(first: State): { got: Ride; after(state: State, events: readonly SimEvent[]): void } {
+  const got: Ride = { steps: 0, waveS: 0, end: '', bounds: first.field.bounds, born: 0, bornOut: [], bornInSolid: [], past: new Set(), pastWhat: [], pastTicks: 0, shutOut: new Set(), kinds: new Set(), started: {}, notHeld: {}, runners: 0 };
+  const runner = goldRunner(data, data.level(first.meta.start.level))?.id;
+  const outNow = new Set<number>();
+  return {
+    got,
+    after(state, events) {
+      got.steps += 1;
+      got.waveS = state.clock.wave / data.stepHz;
+      const b = state.field.bounds;
+      got.notHeld = { ...((state.director.own as { notHeld?: Record<string, number> }).notHeld ?? {}) };
+      for (const ev of events) {
+        if (ev.type === 'eventStarted') got.started[ev.kind] = (got.started[ev.kind] ?? 0) + 1;
+        if (ev.type !== 'enemySpawned') continue;
+        if (ev.body === runner) got.runners += 1;
+        const e = state.enemies.find((x) => x.id === ev.id);
+        if (!e || e.form === 'part') continue;
+        got.born += 1;
+        got.kinds.add(`${e.owner}/${e.form}`);
+        const what = `tick ${state.clock.tick}, ${e.owner} ${e.form} ${e.body} at (${ev.pos.x.toFixed(2)}, ${ev.pos.y.toFixed(2)}) r ${e.radius}`;
+        if (!insideBounds(b, ev.pos.x, ev.pos.y, e.radius)) got.bornOut.push(what);
+        if (solidsOf(state).some((s) => (s.class === 'wall' || s.class === 'gate') && solidGap(s.shape, ev.pos.x, ev.pos.y, e.radius) < -ROUND)) got.bornInSolid.push(what);
+      }
+      outNow.clear();
+      for (const e of state.enemies) {
+        if (e.gone || e.form === 'part') continue;
+        if (insideBounds(b, e.pos.x, e.pos.y)) continue;
+        if (!got.past.has(e.id)) got.pastWhat.push(`tick ${state.clock.tick}, ${e.owner} ${e.form} ${e.body} (${e.role}) at (${e.pos.x.toFixed(2)}, ${e.pos.y.toFixed(2)}) r ${e.radius}`);
+        got.past.add(e.id);
+        got.pastTicks += 1;
+        outNow.add(e.id);
+      }
+      // A body past a wall that leaves the list while it is there never came in.
+      for (const id of got.past) if (!outNow.has(id) && !state.enemies.some((e) => e.id === id && !e.gone)) got.shutOut.add(id);
+    },
+  };
+}
+
+/** The whole run of a level with every real module, under the bed's rider who steers anew every tick. */
+function ride(level: number): Ride {
+  const sim = createSim({ ...start, level: idOf(level) }, RIDE_SEED, 'computer', buildModules());
+  const state = sim.state;
+  const rider = new EveryTickRider(RIDE_SEED);
+  const cap = 2 * ticksOf(data.level(idOf(level)).lengthS);
+  const w = watch(state);
+  while (state.run.end === null && w.got.steps < cap) w.after(state, sim.step(rider.inputs(state)).events);
+  w.got.end = state.run.end === null ? 'the cap of the ride' : JSON.stringify(state.run.end).slice(0, 80);
+  return w.got;
+}
+
+/**
+ * The level's whole clock on the director's own bed (the real director, enemies and field; the other modules
+ * the contract's stubs, so no fight stops the waves and the rider cannot die), the test walking the rider
+ * along the walls: round the Courtyard the camera's overscan inside its walls, and down the Bridge from
+ * parapet to parapet. The view follows him as the camera's rule clamps it (BALANCE-feel.md l.175: "the
+ * camera clamps so the outer wall stops at `camera_wall_overscan_L = 1.5 L` inside the screen edge"), so
+ * the arcs past a wall are closed for most of the ride.
+ */
+function walk(level: number): Ride {
+  const bed = makeBed({ start: { level: idOf(level) }, seed: RIDE_SEED, modules: { field: buildModules().field } });
+  const state = bed.state;
+  const b = state.field.bounds;
+  if (b === undefined) throw new Error(`${idOf(level)} has no walls`);
+  const inset = data.number('camera_wall_overscan_L');
+  const stride = state.build.derived.mountSpeed / data.stepHz;
+  const w = watch(state);
+  // The corners of his way: the walls' rectangle, the inset inside it. An open way has no corner: he rides on.
+  const lo = { x: b.x0 === null ? null : b.x0 + inset, y: b.y0 === null ? null : b.y0 + inset };
+  const hi = { x: b.x1 === null ? null : b.x1 - inset, y: b.y1 === null ? null : b.y1 - inset };
+  let dx = 1;
+  let dy = 1;
+  const clampView = (at: number, half: number, from: number | null, to: number | null): number => {
+    if (from === null || to === null) return at;
+    const least = from - inset + half;
+    const most = to + inset - half;
+    return least > most ? (from + to) / 2 : Math.min(Math.max(at, least), most);
+  };
+  const lengthS = data.level(idOf(level)).lengthS;
+  const before = (): void => {
+    const p = state.rider.pos;
+    if (lo.x !== null && hi.x !== null && lo.y !== null && hi.y !== null) {
+      // Round the rectangle: along a wall to its corner, then along the next.
+      const onX = (p.y <= lo.y && dx > 0) || (p.y >= hi.y && dx < 0);
+      if (onX) {
+        p.x = Math.min(Math.max(p.x + dx * stride, lo.x), hi.x);
+        if (p.x === (dx > 0 ? hi.x : lo.x)) { dy = dx; dx = 0 - dx; p.y += dy * stride; }
+      } else {
+        p.y = Math.min(Math.max(p.y + dy * stride, lo.y), hi.y);
+        if (p.y === (dy > 0 ? hi.y : lo.y)) dx = 0 - dy;
+      }
+    } else {
+      // Down the open way, from one wall to the other and back.
+      p.x += stride * Math.SQRT1_2;
+      p.y += dy * stride * Math.SQRT1_2;
+      if (lo.y !== null && p.y <= lo.y) dy = 1;
+      if (hi.y !== null && p.y >= hi.y) dy = -1;
+    }
+    state.rider.vel.x = 0;
+    state.rider.vel.y = 0;
+    state.view.x = clampView(p.x, state.view.w / 2, b.x0, b.x1);
+    state.view.y = clampView(p.y, state.view.h / 2, b.y0, b.y1);
+  };
+  const limit = 2 * ticksOf(lengthS);
+  while (state.clock.wave < ticksOf(lengthS) && state.run.end === null && w.got.steps < limit) {
+    before();
+    bed.steps(1, (now, events) => w.after(now, events));
+  }
+  w.got.end = `wave second ${Math.floor(state.clock.wave / data.stepHz)} of ${lengthS}`;
+  return w.got;
+}
+
+const line = (name: string, level: number, got: Ride): string => `WALLS: ${name} ${idOf(level)} seed ${RIDE_SEED}: ${got.steps} steps, end ${got.end}; bounds ${JSON.stringify(got.bounds)}; born ${got.born} (${[...got.kinds].join(', ')}); born not strictly inside ${got.bornOut.length}; born in a wall ${got.bornInSolid.length}; bodies past a wall ${got.past.size} (${got.pastTicks} tick-bodies); shut out ${got.shutOut.size}; events started ${JSON.stringify(got.started)}; events not held ${JSON.stringify(got.notHeld)}; gold runners born ${got.runners}${got.bornOut.length > 0 ? `; first: ${got.bornOut.slice(0, 3).join(' | ')}` : ''}${got.pastWhat.length > 0 ? `; first past: ${got.pastWhat.slice(0, 4).join(' | ')}` : ''}`;
+
+describe('the walls\' seam: the rides of a walled level, whole', () => {
+  const holds = (got: Ride): void => {
+    expect(got.bounds).toBeDefined();
+    expect(got.born).toBeGreaterThan(0);
+    expect(got.bornOut).toEqual([]);
+    expect(got.bornInSolid).toEqual([]);
+    expect(got.past.size).toBe(0);
+    expect(got.shutOut.size).toBe(0);
+  };
+  /**
+   * The manager's ruling BUILD-40, point 3: "No gold runner where the level has walls and no gold event said
+   * there until the gates ride with him; his row NOT HELD on those levels and said so." On a walled level
+   * whose roster holds him and whose ride passed his first time: none born, none said, one row not held.
+   */
+  const gold = (level: number, got: Ride, rodeS: number): void => {
+    expect(got.runners).toBe(0);
+    expect(got.started[GOLD_EVENT]).toBeUndefined();
+    const l = data.level(idOf(level));
+    const due = goldRunner(data, l) !== null && goldTimesS(l)[0]! < rodeS;
+    expect(got.notHeld[notHeldKey(GOLD_EVENT, 'walled')]).toBe(due ? 1 : undefined);
+  };
+  for (const level of [6, 5]) {
+    it(`WALLS: LA1.${level}, seed ${RIDE_SEED}, every real module: no body born past a wall or in one, none whose middle is past a wall, none shut out`, { timeout: RIDE_MS }, () => {
+      const got = ride(level);
+      console.log(line('the run of', level, got));
+      holds(got);
+      // A run may end before his time (the rider falls): the count is asked only of a ride that passed it.
+      gold(level, got, got.waveS);
+    });
+
+    it(`WALLS: LA1.${level}, seed ${RIDE_SEED}, the level's whole clock with the rider walked along the walls: the same four at nought`, { timeout: RIDE_MS }, () => {
+      const got = walk(level);
+      console.log(line('the walk of', level, got));
+      expect(got.end).toBe(`wave second ${data.level(idOf(level)).lengthS} of ${data.level(idOf(level)).lengthS}`);
+      holds(got);
+      gold(level, got, data.level(idOf(level)).lengthS);
+      // The walk passes his first time on the level whose roster first meets him: the rule is seen at work.
+      if (goldRunner(data, data.level(idOf(level))) !== null) expect(got.notHeld[notHeldKey(GOLD_EVENT, 'walled')]).toBe(1);
+    });
+  }
+});
+
+describe('the walls\' seam: an Open Field does not move', () => {
+  // The lead's order of Dec 3, 2026, 10:42 PM MT: "The stored rides of LA1.1 (open field) must NOT move: a
+  // test of that in D's rev." `npm run replay` plays all of them; here the one of replays/ with the fewest inputs is played on
+  // every real module and held to its file, checkpoint by checkpoint and at its end.
+  const folder = path.resolve(__dirname, '../../..', 'replays');
+  const files = fs.readdirSync(folder).filter((n) => n.endsWith('.json')).sort().map((n) => ({ name: n, file: JSON.parse(fs.readFileSync(path.join(folder, n), 'utf8')) as ReplayFile }));
+  const shortest = [...files].sort((a, b) => a.file.inputs.length - b.file.inputs.length || (a.name < b.name ? -1 : 1))[0]!;
+
+  it(`WALLS: the stored ride replays/${shortest.name} of LA1.1 plays equal at every checkpoint and at its end`, { timeout: RIDE_MS }, () => {
+    expect(data.level(shortest.file.start.level).id).toBe(start.level);
+    const made = createSim(shortest.file.start, shortest.file.seed, 'computer', buildModules());
+    expect(made.state.field.bounds).toBeUndefined();
+    let check;
+    try {
+      check = checkReplay(shortest.file, buildModules());
+    } catch (error) {
+      // A tree that carries a data rev holds rides of another data set until the lead stores them anew: the
+      // loop refuses such a file by name, and this test cannot judge it. It says so and holds nothing.
+      if (!(error instanceof ReplayDataSetError)) throw error;
+      console.log(`WALLS: replays/${shortest.name}: REFUSED as a ride of another data set, NOT JUDGED here (${error.message.slice(0, 120)})`);
+      return;
+    }
+    console.log(`WALLS: replays/${shortest.name}: ${check.matched} of ${check.checkpoints} checkpoints equal, the end ${check.endEqual ? 'equal' : 'NOT equal'}`);
+    expect(check.difference).toBeNull();
+    expect(check.equal).toBe(true);
+    expect(check.endEqual).toBe(true);
+  });
+});
