@@ -41,6 +41,8 @@ const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 const share = (f: F) => n(f, 'bombardier.self_blast_share');
 /** Walk, in L a tick. */
 const stride = (f: F) => (n(f, 'speed_walk') * n(f, 'knight_ride_speed_L_s')) / f.data.stepHz;
+/** Run, in L a tick. */
+const runStride = (f: F) => (n(f, 'speed_run') * n(f, 'knight_ride_speed_L_s')) / f.data.stepHz;
 const parts = (f: F): Enemy[] => f.state.enemies.filter((e) => e.form === PART_FORM && !e.gone);
 const twinOf = (f: F): Enemy => {
   const found = parts(f).filter((e) => partName(e) === NAME);
@@ -65,12 +67,12 @@ function pair(place: (f: F) => { twin: Vec; ring: Vec }, more: BombardierSeams =
   const bursts: Burst[] = [];
   const asked: number[] = [];
   let spot: { twin: Vec; ring: Vec } | null = null;
-  const hand = { goal: null as Vec | null, none: false };
+  const hand = { goal: null as Vec | null, none: false, open: false, run: false };
   const seams: BombardierSeams = {
     twin: (state, _c, _f, body) => {
       asked.push(state.clock.tick);
       if (hand.none) return null;
-      return { name: NAME, at: hand.goal ?? spot!.twin, radiusL: body.radius };
+      return { name: NAME, at: hand.goal ?? spot!.twin, radiusL: body.radius, ...(hand.open ? { open: true as const } : {}), ...(hand.run ? { run: true as const } : {}) };
     },
     rings: (_s, _c, _f, _b, attack, _nth, rings: Keg[]) => (attack === 'lob' ? { rings: rings.map((k) => ({ x: spot!.ring.x, y: spot!.ring.y, r: k.r })) } : null),
     blasted: (_s, _c, _f, _b, blast) => {
@@ -168,6 +170,71 @@ describe('the Bombardier\'s second body (bombardier.ts, `twin`; LA6-ashen-citade
     twin.slowMult = 1 / [f.body, f.body].length;
     tick(f);
     expect(far(twin.pos, start)).toBeCloseTo(stride(f) * twin.slowMult);
+  });
+});
+
+describe('two words more of `twin`\'s answer (SIGNS B, Dec 4, 2026, 4:44 AM MT; LA6-ashen-citadel.md l.76, l.77)', () => {
+  it('`run`: on that tick it goes at Run in the place of Walk (l.77 "both wardens break into a heavy clanking jog outward at Run speed"), its slow on it, and at Walk again on a tick without the word', () => {
+    const { f, hand } = pair((x) => ({ twin: across(x), ring: across(x) }));
+    tick(f);
+    const twin = twinOf(f);
+    hand.goal = middle(f);
+    expect(runStride(f)).toBeGreaterThan(stride(f));
+    hand.run = true;
+    let from = { ...twin.pos };
+    tick(f);
+    expect(far(twin.pos, from)).toBeCloseTo(runStride(f));
+    twin.slowMult = 1 / [f.body, f.body].length;
+    from = { ...twin.pos };
+    tick(f);
+    expect(far(twin.pos, from)).toBeCloseTo(runStride(f) * twin.slowMult);
+    twin.slowMult = 1;
+    hand.run = false;
+    from = { ...twin.pos };
+    tick(f);
+    expect(far(twin.pos, from)).toBeCloseTo(stride(f));
+    // No farther than the place, at Run too.
+    hand.run = true;
+    hand.goal = at(twin.pos, 0, runStride(f) / [f.body, f.body].length);
+    tick(f);
+    expect(far(twin.pos, hand.goal)).toBeCloseTo(0);
+  });
+
+  it('`open`: on that tick the second body stands open (the frame\'s word `ai.open`) and stands still, with no seconds of its own (l.76, l.77 "2.0 s open for both wardens"); shut and walking on the first tick without the word', () => {
+    const { f, hand } = pair((x) => ({ twin: across(x), ring: across(x) }));
+    tick(f);
+    const twin = twinOf(f);
+    hand.goal = middle(f);
+    const before = own(f).twin!.openUntil;
+    hand.open = true;
+    const stood = { ...twin.pos };
+    const count = [f.body, f.body, f.body].length;
+    for (let k = 0; k < count; k++) {
+      tick(f);
+      expect(twin.ai['open']).toBe(true);
+      expect(twin.pos).toEqual(stood);
+    }
+    expect(own(f).twin!.openUntil).toBe(before);
+    // The fight's own word is the first body's: the second's word opens nothing of it.
+    expect(f.fight.open).toBe(false);
+    hand.open = false;
+    tick(f);
+    expect(twin.ai['open']).not.toBe(true);
+    expect(far(twin.pos, stood)).toBeCloseTo(stride(f));
+  });
+
+  it('a blast that catches it while it stands open by the signature\'s word takes its share and stuns no more, as the first body\'s in an opening', () => {
+    const { f, told, hand } = pair((x) => ({ twin: across(x), ring: across(x) }));
+    hand.open = true;
+    toFirstBurst(f);
+    const twin = twinOf(f);
+    expect(own(f).blasted).toBe(1);
+    expect(f.body.hp).toBeCloseTo(HEALTH * (1 - share(f)));
+    expect(told).toEqual([]);
+    expect(own(f).twin!.openUntil).toBeLessThanOrEqual(f.state.clock.tick);
+    hand.open = false;
+    tick(f);
+    expect(twin.ai['open']).not.toBe(true);
   });
 });
 
