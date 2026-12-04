@@ -2,6 +2,38 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE FINAL ON THE GATES' MAIN (the lead's 10:30 AM; Dec 4, 2026, 10:40 AM MT)
+
+- f807ce91: `git merge --no-ff origin/main` of c4e49921194f085fe13acf34129f40f56903ac34 into rev c d5446d3a,
+  no conflict, the trailer on the merge. The merge moves none of my four hands (sapper.ts, flier.ts,
+  crow.ts, burrower.ts), nor src/sim/boss/index.ts, nor tests/sim/enemies/driver.ts (`git diff --stat
+  HEAD^1 HEAD` over those paths: nothing).
+- MEASURED on f807ce91: tsc 0; the quick list alone, 10:31 to 10:32 AM: 111 of 112 files, 1,736 passed,
+  1 FAILED, 1 todo. The red: tests/sim/enemies/sapper-boss-wave.test.ts, "no ride of the seeds 4, 11, 1
+  brought a Sapper's blast onto the boss's body: the rides moved" (55,146 ms): the KNOWN line of the
+  section below, come true at once: the gates moved LA7.3's rides.
+- MEASURED by a scratch copy of the test (never committed), seeds 0 to 15 on f807ce91: a case on seeds 3
+  (tick 13,191), 8 (13,135), 10 (15,348), 12 (15,366), each a Dead Fuse of a `helper`, hit 36.1248; none on
+  the other 12 (on the earlier main: 6 of 13).
+- 597809d91d879040218de23d1f6e89afe3c75256: the test's list is 16 seeds, those four first. A test file only.
+  MEASURED on it: red first with main's own sapper.ts (`git show c4e49921:...`, restored, byte for byte):
+  1 failed of 1 ("seed 8, tick 13135: ... expected +0 to be 1"); with my mend the quick list alone, 10:37
+  to 10:38 AM: 112 of 112 files, 1,737 passed, 0 failed, 1 todo (the wave test 15.9 s in the run before
+  it); tsc 0. No whole run on this union (not asked by the 10:30 AM mail); the last whole run is rev c's
+  code 7d89f907 on main 5a9039bf (887 of 887 files).
+- THE FALL-BACK, agent/helper-rows2-nowave 5476535b44a8c7bcfcf5a2be912af0cd80903589: 597809d9 with that one
+  test file taken out and nothing else. MEASURED: tsc 0; the quick list alone, 10:38 to 10:39 AM: 111 of
+  111 files, 1,736 passed, 1 todo.
+- A STORED RIDE: `npm run replay` 9 of 9 PASS was MEASURED on 24d918f0 (the walls' main, my four hands'
+  mends as they are now). On this main: NOT RUN at the time of the mail. By reading: the mends move a ride
+  only where a rooted Flier or Crow is in its strike, a Burrower is rooted in its dig, or a Sapper's blast
+  holds a boss's body.
+
+WHY THE FALL-BACK: the wave test stands on LA7.3's rides with the riders' own mind. The larger trial's list
+holds revs that move rides (RIDERS-N moves 8 of 9 stored rides by the lead's mail). With 16 seeds and 4 of
+16 bringing a case here, the list may still bring none on the union; that red would be the seeds', not a
+fault of a hand.
+
 ## O192: THE ELITE'S DEEP FUSE ON A REAL BOSS, AND A SAPPER THE FIGHT ITSELF BRINGS (the lead's 9:25 AM; Dec 4, 2026, 10:06 AM MT)
 
 CODE 7d89f907d55baf1561cc709afb7ff72c43acdde4 on agent/helper-rows2: test files only (one grown, one new).
