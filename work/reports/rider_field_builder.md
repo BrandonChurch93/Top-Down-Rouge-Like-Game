@@ -2,7 +2,7 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 4, 2026, 8:58 AM MT: B REACH 1's whole run (one red, the sheets', known); the plume at the tray (BUILD-53 point 3): the way picked
+## Dec 4, 2026, 8:57 AM MT: B REACH 1's whole run (one red, the sheets', known); the plume at the tray (BUILD-53 point 3): the way picked
 
 **THE WHOLE RUN of B REACH 1, ALONE** (beside it on my machine: files read with rg and sed, three mails; no
 test, tsc or build), `nice -n 15 npm test`, 8:29:40 to 8:55:54 AM MT, on the union 70f84544 (dk-run, never
