@@ -16,7 +16,7 @@
 // No number of the game is typed here.
 import { hypot } from '../../core/math';
 import { shapeBox } from '../contract/index';
-import type { BoxShape, Shape, Vec } from '../contract/index';
+import type { BoxShape, Hazard, Shape, Vec } from '../contract/index';
 
 /**
  * A lane's rectangle: the two ends of its middle line, from where it starts (x0, y0) to where it ends
@@ -37,6 +37,14 @@ export interface LaneKept {
 /** The lane's rectangle as the contract's box: what its hazard's mark carries, for the paint. */
 export function laneBox(lane: Lane): BoxShape {
   return shapeBox(lane.x0, lane.y0, lane.x1, lane.y1, lane.r);
+}
+
+/** The lane a hazard's mark carries (laneBox), as its two ends and its half width; null where it carries none. */
+export function laneOfMark(hazard: Hazard): Lane | null {
+  const m = hazard.mark;
+  if (m === undefined || m.kind !== 'lane' || m.shape.kind !== 'box') return null;
+  const s = m.shape;
+  return { x0: s.x - s.hx, y0: s.y - s.hy, x1: s.x + s.hx, y1: s.y + s.hy, r: s.w };
 }
 
 /** How long the lane is, and the unit vector along it (none for a lane of no length). */

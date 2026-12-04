@@ -13,7 +13,7 @@ import { platesOwn, underRing } from '../../../src/sim/boss/breaker-la6';
 import { laneAway, laneBox, laneKept, laneTold } from '../../../src/sim/boss/lane';
 import type { Lane } from '../../../src/sim/boss/lane';
 import type { AnyShape, Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, hazard, inside, own, rideTo, tick, until, untilPhase } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, hazard, inside, laneOf, own, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 /** What two workings of one place may differ by: the arithmetic's, no number of the game. */
@@ -197,6 +197,64 @@ describe('Cracked Step Plates: the crack hurts nowhere beyond the Charge\'s rect
     expect(underRing(lane, { x: lane.x1 + k * (r - NEAR), y: lane.r + k * (r - NEAR), r })).toBe(true);
     expect(underRing(lane, { x: lane.x1 + k * (r + NEAR), y: lane.r + k * (r + NEAR), r })).toBe(false);
   });
+});
+
+describe('a giant\'s lunge a pillar cuts shorter than it is wide hurts nowhere beyond its lane (ENEMIES-bosses.md l.155; GAME-PLAN-settings.md l.133)', () => {
+  for (const kind of ['Charger', 'Pack Flanker']) {
+    it(`the giant ${kind}: the told shape and the body that hurts lie in the lane's rectangle on every tick`, () => {
+      let made: BossFixture | null = null;
+      for (const land of levels) {
+        for (const lv of land.levels) {
+          const fight = lv.fights.findIndex((x) => x.giantOf?.[0] === kind);
+          if (fight < 0 || made !== null) continue;
+          made = bossFixture({ level: `LA${land.number}.${lv.level}` as LevelId });
+          enter(made, fight);
+        }
+      }
+      const f = made!;
+      const ring = f.state.boss!.ring!;
+      const watched = new Map<number, Lane>();
+      let short = 0;
+      let live = 0;
+      for (let i = 0; i < RIDE_S * f.data.stepHz; i++) {
+        // The rider keeps a place; between a tell and the next a pillar stands in the giant's way to him, half its hurt radius from its body.
+        const b = bossBody(f);
+        rideTo(f, { x: ring.x + ring.r / 2, y: ring.y });
+        const aim = Math.atan2(f.state.rider.pos.y - b.pos.y, f.state.rider.pos.x - b.pos.x);
+        const p = at(b.pos, aim, b.radius + b.hurtRadius / 2 + b.hurtRadius);
+        if (own(f).phase !== 'tell' && own(f).phase !== 'strike') f.state.field.solids = [{ id: 1, class: 'pillar', shape: { kind: 'circle', x: p.x, y: p.y, r: b.hurtRadius } }];
+        const was = own(f).phase;
+        const feet = { ...b.pos };
+        tick(f);
+        if (own(f).phase === 'tell' && was !== 'tell') {
+          const h = f.state.hazards.find((x) => x.id === own(f).hazard);
+          if (h?.mark?.kind === 'lane') {
+            // The lane's rectangle: from the feet, the lunge's length long, as wide as its mark says.
+            const half = laneOf(h).r;
+            const to = at(feet, own(f).aim, own(f).lane);
+            const card: Lane = { x0: feet.x, y0: feet.y, x1: to.x, y1: to.y, r: half };
+            expectBox(h, card, `${own(f).attack} at tick ${f.state.clock.tick}`);
+            if (own(f).lane < half * 2) {
+              watched.set(h.id, card);
+              short += 1;
+            }
+          }
+        }
+        for (const h of f.state.hazards) {
+          const card = watched.get(h.id);
+          if (card === undefined) continue;
+          const reach = reachOf(h.shape, card);
+          const what = `${h.attack}, ${h.phase}, tick ${f.state.clock.tick}`;
+          expect(reach.far, `${what}: beyond the far end`).toBeLessThanOrEqual(TINY);
+          expect(reach.near, `${what}: before the near end`).toBeLessThanOrEqual(TINY);
+          expect(reach.side, `${what}: past a side`).toBeLessThanOrEqual(TINY);
+          if (h.phase === 'live') live += 1;
+        }
+      }
+      expect(short).toBeGreaterThan(1);
+      expect(live).toBeGreaterThan(0);
+    });
+  }
 });
 
 describe('the lane as the way-out check reads it: the rectangle grown as a true offset (BUILD-36, point two)', () => {

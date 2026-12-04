@@ -425,6 +425,16 @@ export function inside(s: AnyShape, p: Vec): boolean {
 }
 
 /** A small length for a test that stands just inside or just outside an edge: no number of the game. */
+/**
+ * The lane a run's hazard carries as its mark: the card's rectangle (the contract's box; the ruling BUILD-36),
+ * given as the two ends of its middle line, from where it starts to where it ends, and its half width.
+ */
+export function laneOf(h: Hazard): { x0: number; y0: number; x1: number; y1: number; r: number } {
+  const s = h.mark?.kind === 'lane' ? h.mark.shape : undefined;
+  if (s === undefined || s.kind !== 'box') throw new Error('the hazard carries no lane as a box');
+  return { x0: s.x - s.hx, y0: s.y - s.hy, x1: s.x + s.hx, y1: s.y + s.hy, r: s.w };
+}
+
 export const NEAR = 1 / 1000;
 
 /** True where a place lies in one of the things' shapes: the marks of a tell, the pieces of a strike. */
