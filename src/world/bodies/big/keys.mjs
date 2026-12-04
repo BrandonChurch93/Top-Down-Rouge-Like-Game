@@ -14,6 +14,7 @@ const OUT = 'src/world/bodies/big/keys.json';
 export const PARTS = [
   'body-la1-giant-boar-raider', 'body-la1-siege-breaker-ogre', 'body-la1-ironclad-captain', 'body-la1-giant-gargoyle-hound', 'body-la1-giant-battering-rammer',
   'body-la2-giant-briar-thrall', 'body-la2-giant-dire-wolf', 'body-la2-giant-barkskin-treant',
+  'body-la1-houndmaster',
 ];
 
 export function read(root = ROOT) {

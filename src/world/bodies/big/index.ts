@@ -1,6 +1,7 @@
 // The big painted bodies of LA1.1 (work/SAMPLE-MAP.md, P9): the Giant Boar Raider, the Siege-Breaker Ogre, the
 // Ironclad Captain, and the land's two further giants, the Giant Gargoyle Hound and the Giant Battering Rammer;
-// and land 2's three giants: the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant.
+// land 2's three giants: the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant; and land 1's
+// second named elite, the Houndmaster.
 // Two doors, one list:
 //   BODIES        the lines /root/bodies_builder's `installBodies()` names after its own (src/world/bodies/index.ts);
 //   installBig()  the pack's install line (/root/sheets_builder's): names the same lines, safe to call twice,
@@ -16,6 +17,7 @@ import { elitePainter } from './elite';
 import { GIANT_HOUND_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
 import { GIANT_BOAR_PART, GIANT_THRALL_PART, giantBody } from './giant';
 import { GIANT_TREANT_PART, heavyGiantBody } from './heavy';
+import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
 import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
 import { bigPainter } from './painter';
@@ -63,6 +65,12 @@ const thrallOnce = once(() => giantBody(GIANT_THRALL_PART));
 const wolfOnce = once(() => flankerGiantBody(GIANT_WOLF_PART));
 const treantOnce = once(() => heavyGiantBody(GIANT_TREANT_PART));
 
+let houndmaster: EliteBody | null = null;
+function houndmasterOnce(): EliteBody {
+  houndmaster ??= houndmasterBody(HOUNDMASTER_PART);
+  return houndmaster;
+}
+
 const GIANT = partKeys(GIANT_BOAR_PART);
 const OGRE = partKeys(OGRE_PART);
 const CAPTAIN = partKeys(CAPTAIN_PART);
@@ -71,6 +79,7 @@ const RAMMER = partKeys(GIANT_RAMMER_PART);
 const THRALL = partKeys(GIANT_THRALL_PART);
 const WOLF = partKeys(GIANT_WOLF_PART);
 const TREANT = partKeys(GIANT_TREANT_PART);
+const HOUNDMASTER = partKeys(HOUNDMASTER_PART);
 
 export const BODIES: readonly BodyLine[] = [
   { pack: GIANT.pack, look: GIANT.look, form: GIANT.form, painter: (frames: FrameBook) => bigPainter(giantOnce(), frames) },
@@ -81,6 +90,7 @@ export const BODIES: readonly BodyLine[] = [
   { pack: THRALL.pack, look: THRALL.look, form: THRALL.form, painter: (frames: FrameBook) => bigPainter(thrallOnce(), frames) },
   { pack: WOLF.pack, look: WOLF.look, form: WOLF.form, painter: (frames: FrameBook) => bigPainter(wolfOnce(), frames) },
   { pack: TREANT.pack, look: TREANT.look, form: TREANT.form, painter: (frames: FrameBook) => bigPainter(treantOnce(), frames) },
+  { pack: HOUNDMASTER.pack, look: HOUNDMASTER.look, form: HOUNDMASTER.form, painter: (frames: FrameBook) => elitePainter(houndmasterOnce(), frames) },
 ];
 
 /** A body's highest drawn top: its look, its form and the number, in L above the item's place (its ground point). */
@@ -95,6 +105,7 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   { part: GIANT_THRALL_PART, keys: THRALL, radiusL: () => thrallOnce().radiusL },
   { part: GIANT_WOLF_PART, keys: WOLF, radiusL: () => wolfOnce().radiusL },
   { part: GIANT_TREANT_PART, keys: TREANT, radiusL: () => treantOnce().radiusL },
+  { part: HOUNDMASTER_PART, keys: HOUNDMASTER, radiusL: () => houndmasterOnce().radiusL },
 ];
 
 /**
@@ -129,6 +140,9 @@ export function installBig(): number {
 export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART } from './giant';
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
+export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
+export { namedEliteBody } from './named';
+export type { CardPrefix } from './named';
 export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART } from './flanker';
 export { heavyGiantBody, GIANT_TREANT_PART } from './heavy';
 export { chargerGiantBody, GIANT_RAMMER_PART } from './charger';

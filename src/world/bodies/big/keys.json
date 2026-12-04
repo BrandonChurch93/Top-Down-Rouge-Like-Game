@@ -90,15 +90,15 @@
     "move": 4,
     "entry": 3,
     "rest": 3,
-    "open": 1,
     "flinch": 3,
+    "open": 1,
     "ram-tell": 3,
-    "ram-recovery": 3,
-    "breaker-recovery": 3,
-    "ram-strike": 3,
     "breaker-tell": 4,
     "breaker-strike": 2,
-    "death": 3
+    "breaker-recovery": 3,
+    "death": 3,
+    "ram-strike": 3,
+    "ram-recovery": 3
    }
   },
   "body-la2-giant-briar-thrall": {
@@ -159,6 +159,24 @@
     "slam-recovery": 3,
     "death": 3,
     "slam-strike": 2
+   }
+  },
+  "body-la1-houndmaster": {
+   "pack": "la1",
+   "look": "enemy_la1_houndmaster",
+   "form": "namedElite",
+   "clips": {
+    "move": 6,
+    "idle": 3,
+    "arrival": 4,
+    "kennel-tell": 4,
+    "kennel-strike": 4,
+    "kennel-recovery": 3,
+    "lash-tell": 4,
+    "lash-strike": 4,
+    "lash-recovery": 3,
+    "hit": 3,
+    "death": 4
    }
   }
  }

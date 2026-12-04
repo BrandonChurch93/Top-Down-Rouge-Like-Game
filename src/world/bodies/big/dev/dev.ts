@@ -11,7 +11,8 @@
 //                 whether the first loop's extra tell runs; what the scene's item is asked to carry) or 'off'
 //                 (the line is taken out: the scene's stand-in shows);
 //   fight()       what the rules say of the fight now;
-//   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain);
+//   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain,
+//                 the Houndmaster);
 //   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
 //   painted()     the last item of the shown body the scene handed its painter (its flags, its hit's tick) and the
@@ -30,7 +31,7 @@ import type { GameCalls } from '../../../../capture/game-interface';
 import type { WorldItem, WorldSink } from '../../../../contracts/world';
 import { FLAG, enter, entered, frame, frameInfo, paint, unregister } from '../../../index';
 import { installBodies } from '../../index';
-import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, installBig, ogreBody } from '../index';
+import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART, HOUNDMASTER_PART, OGRE_PART, attackOf, bigMomentOf, bigPainter, captainBody, chargerGiantBody, deathTicks, eliteMomentOf, elitePainter, flankerGiantBody, giantBody, houndmasterBody, installBig, ogreBody } from '../index';
 import type { BigBody, BigMoment, EliteBody, EliteMoment } from '../index';
 import { partKeys } from '../plan';
 import type { PartName } from '../plan';
@@ -44,7 +45,7 @@ const ALL: readonly BigBody[] = [giantBody(GIANT_BOAR_PART), ogreBody(OGRE_PART)
 let GIANT: BigBody = ALL[0]!;
 let LINE = BODIES.find((b) => b.look === GIANT.id)!;
 /** The named elites the page can show; while one is picked, `ELITE` holds it and the page's calls speak of it. */
-const ELITES: readonly EliteBody[] = [captainBody(CAPTAIN_PART)];
+const ELITES: readonly EliteBody[] = [captainBody(CAPTAIN_PART), houndmasterBody(HOUNDMASTER_PART)];
 let ELITE: EliteBody | null = null;
 
 /** What the page says of the body it shows. */

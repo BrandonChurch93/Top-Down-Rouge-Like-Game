@@ -96,6 +96,18 @@
    "topL": 2.815844,
    "sideL": 1.383896,
    "framesSha256": "7afeed73a0848f20ebffa8d45baed510ab6b061daea9ff3c8da045e0ce5c1a63"
+  },
+  "body-la1-houndmaster": {
+   "look": "enemy_la1_houndmaster",
+   "form": "namedElite",
+   "frames": 168,
+   "topPx": 578,
+   "topFrame": "rim-lash-tell-3",
+   "sidePx": 362,
+   "sideFrame": "rim-lash-strike-2",
+   "topL": 1.965491,
+   "sideL": 1.230982,
+   "framesSha256": "52c526f0cd1d59cc37297ccdff2cc61dc59adb70514c98a5a06d18b4cb20cc9f"
   }
  }
 }
