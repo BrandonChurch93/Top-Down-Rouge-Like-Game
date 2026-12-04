@@ -16,7 +16,7 @@ Start: 2:32 AM MT of Dec 3. Written at 10:56 AM MT of Dec 4 (1,944 working minut
 - `tests/world/bodies/big/houndmaster.test.ts`: 6 tests on the part's files and the plan's column Elite.
 - NO CODE draws him yet: no `houndmaster.ts`, no line of `TOPS`, not in `keys.mjs`. The keys ride nothing.
 - `assets-src/body-la3-giant-marsh-leech/`: `original/t2_look.png`, the one retake; `look-proof.py` and its sheet of take 1 and take 2 beside the regular. `src/world/bodies/big/dev/prepare.py` takes a later take of a look with more words (`lookAgain`).
-- `ASSETS.md`: 36 rows at the end of table Pictures (21 sheets of the Houndmaster, the Leech's take 2, and 14 earlier takes of mine that had no row: the 5 the sheets' builder named and 9 more found by the same tool). The rows of the takes no longer in use say so.
+- `ASSETS.md`: 36 rows at the end of table Pictures (21 sheets of the Houndmaster, the Leech's take 2, and 14 earlier takes of mine that had no row: the 5 the sheets' builder named and 9 more in commits of mine that it had not joined). The rows of the takes no longer in use say so.
 - Merged: main c4e49921194f085fe13acf34129f40f56903ac34 (cad0b51fe8bb1b2d74afc5e8e33b2c579b3c0f89).
 
 ### MEASURED
