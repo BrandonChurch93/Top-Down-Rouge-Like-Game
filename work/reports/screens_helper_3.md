@@ -2,6 +2,83 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## A CANVAS A LINE, THE SHEET THE LEAD ASKED FOR; THE SCRATCH UNION WITH trial/t37 (Dec 3, 2026, 11:44 PM MT)
+
+No code of mine moved: tip stays code 57fcd618f. This section is the report only.
+
+THE SHEET (the lead's mail of 10:33 PM MT: my pick stands and is NOT built into the game until it is seen on a
+phone; a sheet at 100 percent in the upright and the sideways phone windows first). Mailed to the lead at
+11:37 PM MT, two PNGs (1,167,295 B and 1,184,900 B), neither committed.
+- What it shows: Codex bestiary, entry, the lore (16 pt; 6 lines on the upright phone, 5 sideways), three
+  columns at 100 percent: the record's proof (`research/round7/compose/gallery/codex_bestiary/entry_<family>.webp`),
+  today (one canvas, one pitch; the build of 57fcd618f), a canvas a line (the scratch below). Under each, the
+  start of the two lines where today is furthest off, 4 times, a red hairline on the PROOF'S foot row of ink.
+- MEASURED by the sheet's script on the three stills themselves, before it made the sheet (the rule of the
+  lead's mail of 11:34 PM MT). The lines' foot rows of ink against the proof's, px:
+  upright phone 1179x2556: today +0 +1 +2 +2 +3 +0; a canvas a line +0 +0 +0 +0 +0 +0.
+  sideways phone 2556x1179: today +0 +1 +2 +2 +3; a canvas a line +0 +0 +0 +0 +0.
+  The script holds (assert) that the three crops differ pixel for pixel, each pair; today against a canvas a
+  line: 68,621 px differ (upright crop), 85,377 px (sideways crop).
+  The sixth line of the upright phone (+0 today) is a line of its own word (the proof breaks the lore there).
+- How the scratch is made: in `ScreenPainter.lay`, a word of many lines that has a unit and no icon and is not
+  scaled to fit is laid as one word a line, each in a room one line high, `valign: 'middle'`; so the painter's
+  own rule of PAINT 61e9cb27c (`wordPlace`: the baseline on a whole point) holds for every line. The lines are
+  those Pixi breaks today; none moved.
+- STATED, not measured: 6 canvases for 1 on the upright phone and 5 for 1 sideways, about the same area of
+  canvas in all. UNKNOWN: how many words of the game stand on many lines; the cost on a phone.
+- NOT LOOKED AT: a word with an icon beside it and a word scaled to fit (both left as today by the scratch);
+  the iPad and the computer; the other Text sizes; a fade or a `told` word (the scratch drops `told` from the
+  lines, so the row's telling would have to be kept by the build if it is ever built).
+- The scratch, taken back from my work tree after the stills (`git status` clean), never committed:
+
+```diff
+diff --git a/src/ui/paint.ts b/src/ui/paint.ts
+index 1ac250f80..6c3c55dec 100644
+--- a/src/ui/paint.ts
++++ b/src/ui/paint.ts
+@@ -522,6 +522,23 @@ export class ScreenPainter {
+       const item = items[i]!;
+       turn(item.fade);
+       (row as Faded | null)?.keep(item);
++      // SCRATCH, NEVER COMMITTED: a canvas a line, each line's baseline on its own whole point.
++      if (item.kind === 'text' && item.icon === undefined && item.unit !== undefined && item.lines > 1) {
++        const lay = layingOf(item);
++        const linePx = Math.max(1, item.sizePx * Math.max(item.lineHeight, 1));
++        const style = new TextStyle({ fontFamily: this.kit.face(), fontSize: Math.max(1, item.sizePx), fontWeight: String(item.weight) as '700', wordWrap: lay.wrap, wordWrapWidth: Math.max(1, item.rect.width), lineHeight: linePx, letterSpacing: lay.spacing });
++        const lines = CanvasTextMetrics.measureText(lay.drawn, style).lines;
++        const high = lines.length * linePx;
++        if (lines.length > 1 && high <= item.rect.height + 1) {
++          const top = item.valign === 'top' ? item.rect.y : item.valign === 'bottom' ? item.rect.y + item.rect.height - high : item.rect.y + (item.rect.height - high) / 2;
++          lines.forEach((line, j) => {
++            const { told: _told, ...rest } = item;
++            const one = { ...rest, text: line, lines: 1, valign: 'middle' as const, rect: { x: item.rect.x, y: top + j * linePx, width: item.rect.width, height: linePx } };
++            add(item, this.dressed(one, this.word(one)));
++          });
++          continue;
++        }
++      }
+       if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : this.dressed(item, this.word(item))); continue; }
+       const painted = item.kind === 'rect' ? this.painted(item) : null;
+       if (painted !== null) { add(item, painted); continue; }
+```
+
+THE SCRATCH UNION WITH trial/t37 (the lead's mail of 11:29 PM MT). A never-pushed worktree `/tmp/t25` at
+9e6bbe6a0 = trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90 merged with my tip 614ab9a7f (no conflict).
+The whole `npm test` there began 11:30:51 PM MT, niced, alone of mine. Its counts: see the next section up
+when it ends (not known at this writing).
+
+O83 (G2's mail of 10:32 PM MT: the ride's caption for keys on the three touch families and for the controller
+on the iPad and the upright phone). G2 laid 15 not-approved files in `pipeline/compose/layouts/teach_captions/`
+(agent/screens-2 7350672a, held by origin/agent/screens 77ce0e164). MEASURED at 11:42 PM MT:
+`git ls-tree -r origin/agent/screens src/ui/layouts/teach_captions` names 0 files with `not_approved`, so the
+carry (G's) is not made yet. My part is `src/ui/binders/teach_captions.ts`: `lessonOf` gives
+`RIDE_MOMENTS[facts.device]` whatever the family; the road G2 names (`${RIDE_MOMENTS.touch}_${device}_not_approved`
+where the family's own file of the device's moment does not show that device) needs the carried moments to be
+built red first. NOT DONE; it waits on the carry. `RIDE` and `RIDE_MOMENTS` stay exported (G2's test reads them).
+
+THE PLAIN PLATE CUT BY A PANE (my line 1 to G, 9:09 PM MT): G built it as O876 (d6e0b04ce on agent/screens);
+nothing of it is mine.
+
 ## HAND-IN OVER THE LANDED t36: 57fcd618f (Dec 3, 2026, 10:19 PM MT). RIDES t38 THROUGH G
 
 Head 57fcd618f95ca842f1c386720e4d0d714001b585: the landed main 36e6bd111 and origin/agent/screens 1c9addbdd
