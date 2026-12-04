@@ -45,6 +45,12 @@ function walk(state: State, e: Enemy, dx: number, dy: number): void {
 /** The ids of the coming cues in the picture at `alpha`. */
 const drawn = (model: SceneModel, state: State, alpha: number): number[] => model.list(state, alpha).filter((o) => o.kind === 'ring' && o.look === RING_COMING).map((o) => o.id);
 
+/**
+ * A long made-up run in one test (measured over 200 ms alone): the machine's time for it, under a loaded whole run
+ * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const HEAVY_TEST_MS = 60_000;
+
 describe('whose coming cue the scene lists, said at the tick (cuedBodies)', () => {
   const grace = ticksOf(eliteComingS());
   // His step: a Run-class body's of one tick (any step would do; this one is read).
@@ -95,7 +101,7 @@ describe('whose coming cue the scene lists, said at the tick (cuedBodies)', () =
       expect(e.onScreenTick).toBeGreaterThan(0);
       expect(state.clock.tick).toBeGreaterThanOrEqual(e.onScreenTick + grace);
     }
-  });
+  }, HEAVY_TEST_MS);
 
   it('says nothing of an elite the rules hold no more', () => {
     const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;

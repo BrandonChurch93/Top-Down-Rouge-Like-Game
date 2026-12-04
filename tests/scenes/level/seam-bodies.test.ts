@@ -38,6 +38,12 @@ const bodiesOf = (list: readonly DrawItem[]): DrawItem[] => list.filter((it) => 
 const living = (list: readonly DrawItem[]): DrawItem[] => bodiesOf(list).filter((it) => it.deadAt === undefined);
 const dead = (list: readonly DrawItem[]): DrawItem[] => bodiesOf(list).filter((it) => it.deadAt !== undefined);
 
+/**
+ * A long made-up run in one test (measured over 200 ms alone): the machine's time for it, under a loaded whole run
+ * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const HEAVY_TEST_MS = 60_000;
+
 describe('the moment of a body on the scene\'s item', () => {
   it('reads the death\'s listed time from the plan\'s clip table: the longest of its row, and the turn from the two settings', () => {
     const table = planTable('ENEMIES-behaviours').tables.find((t) => t.header[0] === 'Clip')!;
@@ -196,7 +202,7 @@ describe('the moment of a body on the scene\'s item', () => {
     expect(seen.burstsPainted).toBe(0);
     expect(seen.deadBare).toBe(0);
     expect(seen.burstsBare).toBeGreaterThan(0);
-  });
+  }, HEAVY_TEST_MS);
 
   it('lists a dead body for a painter, where it died, for the death\'s time and no longer, with no mark and no burst of the scene\'s over it', () => {
     const asked: DrawItem[] = [];

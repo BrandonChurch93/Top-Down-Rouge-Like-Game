@@ -47,6 +47,12 @@ function hit(state: State, from: number): SimEvent {
   return { type: 'riderHit', tick: state.clock.tick, class: 'Hit', raw: state.rider.maxHp, taken: state.rider.hp, attack: 'a test', from };
 }
 
+/**
+ * A ride of the real rules in one test: the machine's time for it, under a loaded whole run too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own).
+ * No number of the game.
+ */
+const LONG_TEST_MS = 240_000;
+
 describe('the rider\'s moments on his item', () => {
   it('says his speed from the rules\' vel, 0 at a halt', () => {
     const { model, state } = begin();
@@ -155,7 +161,7 @@ describe('the rider\'s moments on his item', () => {
       else expect(rider.endAt).toBe(rider.hitAt! + safety);
     }
     expect(hits).toBeGreaterThan(1);
-  });
+  }, LONG_TEST_MS);
 
   it('says Reduce Motion to his painter by a bit of his flags, in every picture while it is on, hit or not; his hit, its way and its end are given under both', () => {
     const { model, state } = begin();

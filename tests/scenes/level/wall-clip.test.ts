@@ -82,6 +82,12 @@ function lattice(each: (x: number, y: number) => void): void {
   for (let i = 0 - span; i <= span; i++) for (let j = 0 - span; j <= span; j++) each(C.x + i * STEP + STEP / 3, C.y + j * STEP + STEP / 5);
 }
 
+/**
+ * A long made-up run in one test (measured over 200 ms alone): the machine's time for it, under a loaded whole run
+ * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const HEAVY_TEST_MS = 60_000;
+
 describe('the walls\' clip of a mark\'s picture', () => {
   it('a mark no wall reaches is whole: no cut is given', () => {
     expect(wallCut(C.x, C.y, R, [])).toBeNull();
@@ -266,7 +272,7 @@ describe('a hazard with the walls\' clip in the picture', () => {
       // The round mark, the ring and the tell are cut in every scene; so is one sector at the least.
       expect(cutOnes, scene.name).toBeGreaterThan(3);
     }
-  });
+  }, HEAVY_TEST_MS);
 
   it('no key, no cut: the same mark beside the same walls is whole; and a key with no wall near is whole', () => {
     const b = bed(ROOM);

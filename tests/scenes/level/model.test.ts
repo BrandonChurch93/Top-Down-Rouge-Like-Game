@@ -23,6 +23,12 @@ function shown(model: SceneModel, dev: { state: Parameters<SceneModel['tick']>[0
   model.tick(dev.state, [...dev.events, ...dev.late]);
 }
 
+/**
+ * A long made-up run in one test (measured over 200 ms alone): the machine's time for it, under a loaded whole run
+ * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const HEAVY_TEST_MS = 60_000;
+
 describe('the model of a level\'s scene', () => {
   it('gives the same list for the same state and the same events', () => {
     for (const name of PHASE_1_WINDOWS) {
@@ -114,7 +120,7 @@ describe('the model of a level\'s scene', () => {
     // A picture changes nothing a later picture depends on: the same picture asked twice is the same.
     const first = copy(mq.list(quiet.dev.state, 0.3));
     expect(copy(mq.list(quiet.dev.state, 0.3))).toEqual(first);
-  });
+  }, HEAVY_TEST_MS);
 
   it('forgets everything of a run at reset()', () => {
     const run = madeRun();

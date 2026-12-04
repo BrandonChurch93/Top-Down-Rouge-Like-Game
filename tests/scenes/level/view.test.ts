@@ -37,6 +37,12 @@ function expectedParts(dev: ReturnType<typeof demoScene>, alpha: number, ticked:
   return rec.parts.filter((p) => p.sx !== 0 && p.sy !== 0 && p.alpha > 0);
 }
 
+/**
+ * A long made-up run in one test (measured over 200 ms alone): the machine's time for it, under a loaded whole run
+ * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const HEAVY_TEST_MS = 60_000;
+
 describe('the view of a level\'s scene', () => {
   it('is what createLevelScene makes, with the contract\'s whole surface', () => {
     const scene = indexModule.createLevelScene();
@@ -156,7 +162,7 @@ describe('the view of a level\'s scene', () => {
     expect(world(scene).children.length).toBe(objects.length);
     world(scene).children.forEach((c, i) => expect(c).toBe(objects[i]));
     scene.destroy();
-  });
+  }, HEAVY_TEST_MS);
 
   it('gives the same picture for the same run whatever draws came between, and nothing after reset()', () => {
     const px = windowPx('ipad');
