@@ -12,13 +12,42 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, wri
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodePng, encodePng } from './lib/png.mjs';
-import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, shelves } from './lib/image.mjs';
+import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, together } from './lib/image.mjs';
 import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
 import { ITEMS, buildItems, checkItems, writeItems } from './items.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
-/** The largest side of a sheet (game-plan/STORES.md l.175: sprite sheets are 4096 px a side at most). */
-export const MAX_SIDE = 4096;
+/** The plan's ceiling for a sheet's side (game-plan/STORES.md l.175: sprite sheets are 4096 px a side at most). */
+export const PLAN_SIDE = 4096;
+/**
+ * The largest side of a sheet the packer lays. PICK, the lead's ruling of Dec 4, 2026, 2:32 PM MT: 2048 px for
+ * every pack, the shared one and the lands' alike. It is the largest picture WebGL 2 promises every device (the
+ * least MAX_TEXTURE_SIZE of OpenGL ES 3.0; the plan names WebGL 2 as the base, STORES.md l.174), so that no
+ * device that keeps the promise is turned away at the door (src/world/sheets/load.ts refuses a pack with a sheet
+ * over the device's own side). It stands under the plan's ceiling.
+ */
+export const MAX_SIDE = 2048;
+/**
+ * The layers of a key: a frame `<part>/<layer><key>` is drawn with, over or under `<part>/<key>` in one body
+ * (the dark edge and the white shape of the baking scripts, a painted rim, the travelling head's pair of
+ * src/world/bodies/regular.ts). The lay keeps a key and its layers on one sheet (setOf, together).
+ */
+export const LAYERS = ['edge-', 'flash-', 'rim-', 'head-', 'nohead-'];
+/**
+ * The set a frame is laid with: the name of the key it is a layer of, itself where it is no layer. A name is
+ * taken for a layer only where what is left of it is a frame of the same part (`names`: every frame of the
+ * pack), so that a key that merely begins with a layer's word stays a key.
+ */
+export function setOf(key, names) {
+  const cut = key.indexOf('/');
+  const part = key.slice(0, cut + 1);
+  let name = key.slice(cut + 1);
+  for (let again = true; again;) {
+    again = false;
+    for (const layer of LAYERS) if (name.startsWith(layer) && names.has(part + name.slice(layer.length))) { name = name.slice(layer.length); again = true; break; }
+  }
+  return part + name;
+}
 /** Clear pixels around every frame, filled with the frame's own border, so no neighbour shows under a filter (pack_atlas.py: PAD). */
 export const PAD = 4;
 /** The shape of the JSON. Raised when a reader of an older JSON would read it wrong. */
@@ -298,7 +327,8 @@ export function buildAll({ src, format = 'webp', root = ROOT, passed = null }) {
       return json.sheets.length - 1;
     };
     try {
-      const laid = packed.length ? shelves(packed.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height })), PAD, MAX_SIDE) : [];
+      const names = new Set(packed.map((f) => f.key));
+      const laid = packed.length ? together(packed.map((f) => ({ key: f.key, w: f.img.width, h: f.img.height, kind: f.key.slice(0, f.key.indexOf('/')), set: setOf(f.key, names) })), PAD, MAX_SIDE) : [];
       const byKey = new Map(packed.map((f) => [f.key, f]));
       for (const s of laid) {
         const sheet = blank(s.width, s.height);
@@ -373,7 +403,7 @@ function dimensions(bytes, file) {
 }
 
 /**
- * --check. Every frame a manifest names exists; no sheet over 4096 a side; no file of the file limit of
+ * --check. Every frame a manifest names exists; no sheet over the packer's side (MAX_SIDE); no file of the file limit of
  * config/showcase.json (repo.maxFileMb) or more; every packed file is the one its JSON names (by sha256) and
  * every source's hash in the JSON is the source's hash now; nothing else lies in the folder.
  * With `list` (the game's own check): the list of the packs the game reads names the packs on disk.

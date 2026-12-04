@@ -3,7 +3,7 @@
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded	bytes_kept
-base	assets/common/common-0.webp	4096	1240	20316160	0
+base	assets/common/common-0.webp	2048	1792	14680064	0
 base	assets/items/blight_curse.webp	354	432	611712	0
 base	assets/items/cathedral_of_dawn.webp	432	432	746496	0
 base	assets/items/censer.webp	326	414	539856	0
@@ -58,9 +58,14 @@ base	assets/items/stormward_snares.webp	432	432	746496	0
 base	assets/items/the_wild_hunt.webp	432	432	746496	0
 base	assets/items/thunder_bell.webp	317	383	485644	0
 base	assets/items/unbroken_charge.webp	432	432	746496	0
-LA1	assets/la1/la1-0.webp	4096	3984	65273856	0
-LA1	assets/la1/la1-1.webp	4096	2924	47906816	0
-LA1	assets/la1/la1-2.webp	1094	1094	4787344	0
+LA1	assets/la1/la1-0.webp	2048	2024	16580608	0
+LA1	assets/la1/la1-1.webp	2048	2048	16777216	0
+LA1	assets/la1/la1-2.webp	2048	2040	16711680	0
+LA1	assets/la1/la1-3.webp	2048	2028	16613376	0
+LA1	assets/la1/la1-4.webp	2048	2024	16580608	0
+LA1	assets/la1/la1-5.webp	2048	2016	16515072	0
+LA1	assets/la1/la1-6.webp	2048	1832	15007744	0
+LA1	assets/la1/la1-7.webp	1094	1094	4787344	0
 base	assets/ui/icon/apple-touch-icon.png	180	180	129600	0
 base	assets/ui/icon/favicon-16.png	16	16	1024	0
 base	assets/ui/icon/favicon-32.png	32	32	4096	0
@@ -258,11 +263,11 @@ over	assets/ui/kit/tooltip.webp	759	314	953304	111940
 menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
 menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
-# sum	base	162 files	129.7 MB
+# sum	base	162 files	124.1 MB
 # sum	over	35 files	27.7 MB
 # sum	asked	0 files	0.0 MB
 # sum	menus	55 files	28.2 MB
-# sum	LA1	3 files	118.0 MB
+# sum	LA1	8 files	119.6 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
 # sum	LA4	0 files	0.0 MB
@@ -272,4 +277,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA8	0 files	0.0 MB
 # kept	the files of the menus, as fetched	55 files	7.5 MB
 # kept	the files marked over, as fetched	35 files	4.6 MB
-# peak	the base, the pictures marked over, the kept bytes of the let-go files and LA1	287.5 MB	of 300 MB
+# peak	the base, the pictures marked over, the kept bytes of the let-go files and LA1	283.5 MB	of 300 MB
