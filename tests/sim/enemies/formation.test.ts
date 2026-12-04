@@ -7,8 +7,8 @@
 // and the rule marches it.
 import { describe, expect, it } from 'vitest';
 import { CLOCKWISE, solidCircle } from '../../../src/sim/contract/index';
-import type { Enemy, EnemyForm, Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { enemyCards, levels } from '../../../src/data/index';
+import type { Enemy, EnemyForm, Hazard, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { SOUND_KEY_JOIN, enemyCards, levels, soundCueIsLoop, soundEndLines, soundTriggerLines, soundTriggers } from '../../../src/data/index';
 import { FILE_KEY as SENT_KEY, fileBody, fileGapL } from '../../../src/sim/director/index';
 import { bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
 import { BRACKET, FILE_KEY, FORMATION_CARRIERS, FORMATION_RULE, GRID_AXES, bracketOf, fileGait, fileMost, fileRelease, formationInPlay, formationMeasures, formation, gridAim, gridPart, inPattern, marchingIn, parallelLancers } from '../../../src/sim/enemies/formation';
@@ -30,6 +30,7 @@ const { bolt: CANTOR, ram: LANCER, file: ACOLYTE } = FORMATION_CARRIERS;
 
 const raw = (field: string): string => enemyCards.find((c) => c.heading === CARD)!.fields[field]!.raw;
 const idOf = (bed: Bed, name: string, land = LAND) => bodyId(bed.data, land, name);
+type BeatEvent = Extract<SimEvent, { type: 'attackBeat' }>;
 const graceTicks = (bed: Bed): number => bed.ctx.ticks(bed.data.number('arrival_grace_s'));
 const isAxis = (v: Vec): boolean => GRID_AXES.some((a) => a.x === v.x && a.y === v.y);
 const locked = (e: Enemy): Vec => ({ x: keysOf(e).dx, y: keysOf(e).dy });
@@ -309,11 +310,17 @@ describe('Geometric Formation: the Choir Cantor\'s bolt goes down a floor axis (
 });
 
 describe('Geometric Formation: the Dawn Lancer\'s ram goes down a floor axis (l.605, l.608)', () => {
-  /** The lane a Lancer laid in its tell. */
+  /** The lane a Lancer laid in its tell: the hand's own shape, a capsule or the card's rectangle (a box). */
   const laneOf = (bed: Bed, e: Enemy): Hazard => {
     const h = bed.state.hazards.find((o) => o.ownerId === e.id && o.phase === 'tell');
-    if (!h || h.shape.kind !== 'capsule') throw new Error('The Lancer laid no lane');
+    if (!h || (h.shape.kind !== 'capsule' && h.shape.kind !== 'box')) throw new Error('The Lancer laid no lane');
     return h;
+  };
+  /** The heights of a lane's two ends, whichever of the two shapes the hand lays it as. */
+  const endsY = (lane: Hazard['shape']): [number, number] => {
+    if (lane.kind === 'capsule') return [lane.y0, lane.y1];
+    if (lane.kind === 'box') return [lane.y - lane.hy, lane.y + lane.hy];
+    throw new Error('A lane is a capsule or a box');
   };
 
   it('a Lancer whose axis holds the rider in the band and within the sideways bound locks its lane on the axis', () => {
@@ -322,11 +329,10 @@ describe('Geometric Formation: the Dawn Lancer\'s ram goes down a floor axis (l.
     const e = put(bed, LANCER, midRam(), m.ramSide / 2);
     expect(untilTell(bed, e, graceTicks(bed) + 2)).toBeGreaterThan(0);
     expect(locked(e)).toEqual({ x: -1, y: 0 });
-    const lane = laneOf(bed, e).shape;
-    if (lane.kind !== 'capsule') throw new Error('A lane is a capsule');
+    const [ya, yb] = endsY(laneOf(bed, e).shape);
     // The lane lies on the Lancer's own row: it passes the rider to his side, it does not point at him.
-    expect(lane.y1).toBe(lane.y0);
-    expect(lane.y0).not.toBe(bed.state.rider.pos.y);
+    expect(Math.abs(yb - ya)).toBe(0);
+    expect(ya).not.toBe(bed.state.rider.pos.y);
     expect(inPattern(bed.state, e)).toBe(true);
     expect(formationInPlay(bed.state)).toBe(1);
     // The charge keeps the row to its end (l.608, "Neither tracks after lock").
@@ -818,6 +824,197 @@ describe('Geometric Formation: the Acolytes\' file', () => {
     bed.step(2);
     expect(marchingIn(fourth)).toBe(-1);
     expect(formationInPlay(bed.state)).toBe(0);
+  });
+
+  /** The rule's words for the sound that the bed has heard, and each one's key as the sound joins it. */
+  const words = (bed: Bed): BeatEvent[] => bed.events.filter((ev): ev is BeatEvent => ev.type === 'attackBeat' && ev.attack === FORMATION_RULE);
+  const spent = (h: Hazard): boolean => h.phase === 'spent';
+  /** A bracket's middle. */
+  const mid = (h: Hazard): Vec => (h.shape.kind === 'capsule' ? { x: (h.shape.x0 + h.shape.x1) / 2, y: (h.shape.y0 + h.shape.y1) / 2 } : { x: Number.NaN, y: Number.NaN });
+  const keyOf = (ev: BeatEvent): string => [ev.body, ev.attack, ev.beat].join(SOUND_KEY_JOIN);
+  /** The march's cue: the one cue of the data whose line is an attack beat of this rule. */
+  const marchCue = (): string => {
+    const cues = Object.keys(soundTriggers.cues).filter((cue) => soundTriggerLines(cue).some((l) => l.trigger === 'attackBeat' && l.key.split(SOUND_KEY_JOIN)[1] === FORMATION_RULE));
+    expect(cues).toHaveLength(1);
+    return cues[0]!;
+  };
+
+  it('says the bracket\'s tell once, on the tick it is laid, by the key the data starts the march\'s loop on (contract 3, V1; SOUND.md l.483)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    bed.step(1);
+    expect(words(bed)).toEqual([]);
+    bed.step(1);
+    const h = bracketOf(bed.state, 1)!;
+    const first = all[0]!;
+    const last = all[all.length - 1]!;
+    // The bracket's middle, where the rule saw its first and its last body on this tick: it looks before the bodies move.
+    const middle = { x: (first.prev.x + last.prev.x) / 2, y: (first.prev.y + last.prev.y) / 2 };
+    expect(words(bed)).toEqual([{ type: 'attackBeat', id: first.id, hazard: h.id, body: first.body, attack: FORMATION_RULE, class: 'none', beat: 'tell', pos: middle, tick: bed.state.clock.tick }]);
+    expect(middle).toEqual(mid(h));
+    expect(dist(middle, first.prev)).toBeGreaterThan(fileGap() / 2);
+    expect(first.body).toBe(idOf(bed, ACOLYTE));
+    expect(h.ownerId).toBe(first.id);
+    expect(soundCueIsLoop(marchCue())).toBe(true);
+    expect(soundTriggerLines(marchCue()).filter((l) => l.trigger === 'attackBeat').map((l) => l.key)).toEqual([keyOf(words(bed)[0]!)]);
+    // Through the bracket's life no second word.
+    bed.step(graceTicks(bed) - 2);
+    expect(brackets(bed)).toHaveLength(1);
+    expect(words(bed)).toHaveLength(1);
+  });
+
+  it('says the end once when the bracket fades, by the key the data ends the loop on, and nothing more when the file is let go later (PICK at l.606, l.608)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), 0);
+    bed.step(2);
+    const h = bracketOf(bed.state, 1)!;
+    const told = words(bed)[0]!;
+    let i = 0;
+    for (; !spent(h) && i < graceTicks(bed) * 2; i++) {
+      bed.step(1);
+      expect(words(bed).length).toBe(spent(h) ? 2 : 1);
+    }
+    expect(h.own['out']).toBe('faded');
+    const ended = words(bed)[1]!;
+    const first = all[0]!;
+    // Where the bracket last stood: the tick before, round the bodies as that tick began.
+    expect(ended).toEqual({ ...told, beat: 'end', pos: mid(h), tick: bed.state.clock.tick });
+    expect(dist(ended.pos, told.pos)).toBeGreaterThan(fileGap());
+    expect(soundEndLines(marchCue()).filter((l) => l.trigger === 'attackBeat').map((l) => l.key)).toEqual([keyOf(ended)]);
+    // The file marches on to the rider and is let go there: no bracket stands, no word is said.
+    const limit = bed.ctx.data.stepHz * bed.ctx.data.stepHz;
+    for (i = 0; marchingIn(first) === 1 && i < limit; i++) bed.step(1);
+    expect(marchingIn(first)).toBe(-1);
+    bed.step(graceTicks(bed));
+    expect(words(bed)).toHaveLength(2);
+  });
+
+  it('says the end once when a file under its bracket is let go: by a hit, by a death, by the rider coming near (l.608)', () => {
+    for (const how of ['hit', 'kill', 'near'] as const) {
+      const bed = bedAt();
+      const all = file(bed, 1, fileMost(), how === 'near' ? fileRelease() + fileGap() / 2 : east(bed), 0);
+      bed.step(2);
+      const h = bracketOf(bed.state, 1)!;
+      const told = words(bed)[0]!;
+      expect(told.beat, how).toBe('tell');
+      const last = all[all.length - 1]!;
+      if (how === 'kill') enemies.kill(bed.state, bed.ctx, last.id, null);
+      if (how === 'hit') enemies.damage(bed.state, bed.ctx, { enemyId: last.id, amount: last.hp / 2, weapon: bed.state.meta.start.loadout.starter, crit: false });
+      let i = 0;
+      // A death is heard as it falls; the bed takes the word with its next tick.
+      do bed.step(1); while (!spent(h) && ++i < graceTicks(bed));
+      expect(h.own['out'], how).toBe(how === 'near' ? 'near' : 'hit');
+      expect(words(bed), how).toHaveLength(2);
+      const ended = words(bed)[1]!;
+      expect({ ...ended, pos: null }, how).toEqual({ ...told, beat: 'end', pos: null, tick: bed.state.clock.tick - (how === 'kill' ? 1 : 0) });
+      expect(ended.pos, how).toEqual(mid(h));
+      bed.step(graceTicks(bed) * 2);
+      expect(words(bed), how).toHaveLength(2);
+    }
+  });
+
+  it('says the end by a body that marched when the one the bracket was laid for is killed (l.608)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    bed.step(2);
+    const h = bracketOf(bed.state, 1)!;
+    const head = all[0]!;
+    enemies.kill(bed.state, bed.ctx, head.id, null);
+    // The frame spent the bracket with its body, before the rule heard of the death: no `out` is written.
+    expect(h.phase).toBe('spent');
+    expect(h.own['out']).toBeUndefined();
+    for (const e of all) expect(marchingIn(e)).toBe(-1);
+    bed.step(1);
+    const said = words(bed);
+    expect(said.map((ev) => ev.beat)).toEqual(['tell', 'end']);
+    expect(said[1]!.id).toBe(head.id);
+    expect(said[1]!.hazard).toBe(h.id);
+    expect(said[1]!.body).toBe(head.body);
+    expect(said[1]!.pos).toEqual(mid(h));
+  });
+
+  it('says one end for a file, however many of its bodies die on a tick (l.608)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    bed.step(2);
+    // The first body's death takes the bracket; the second finds it in the list still, spent.
+    enemies.kill(bed.state, bed.ctx, all[0]!.id, null);
+    enemies.kill(bed.state, bed.ctx, all[1]!.id, null);
+    bed.step(graceTicks(bed));
+    expect(words(bed).map((ev) => ev.beat)).toEqual(['tell', 'end']);
+  });
+
+  it('says no end for a file that had no bracket, though another file\'s spent bracket is in the list (l.606, l.608)', () => {
+    const bed = bedAt();
+    // One file out of view to the east, with no bracket; one in view under its bracket.
+    const unseen = file(bed, 1, fileMost(), bed.state.view.w, clearRow());
+    const seen = file(bed, 2, fileMost(), east(bed), clearRow() + fileGap() * 2);
+    bed.step(2);
+    expect(brackets(bed)).toHaveLength(1);
+    const h = bracketOf(bed.state, 2)!;
+    for (const e of unseen) expect(marchingIn(e)).toBe(1);
+    enemies.kill(bed.state, bed.ctx, seen[0]!.id, null);
+    enemies.kill(bed.state, bed.ctx, unseen[0]!.id, null);
+    for (const e of unseen) expect(marchingIn(e)).toBe(-1);
+    bed.step(graceTicks(bed));
+    expect(words(bed).map((ev) => [ev.beat, ev.hazard])).toEqual([['tell', h.id], ['end', h.id]]);
+  });
+
+  it('names in both words the body the bracket was laid for, whichever body the list holds first (events.ts, attackBeat)', () => {
+    const bed = bedAt();
+    // The file's last body first in the list, its first body after it.
+    const [tail] = file(bed, 1, 1, east(bed) + fileGap(), clearRow());
+    const [head] = file(bed, 1, 1, east(bed), clearRow());
+    expect(tail!.id).toBeLessThan(head!.id);
+    bed.step(2);
+    const h = bracketOf(bed.state, 1)!;
+    expect(h.ownerId).toBe(head!.id);
+    enemies.kill(bed.state, bed.ctx, tail!.id, null);
+    bed.step(1);
+    expect(h.own['out']).toBe('hit');
+    const said = words(bed);
+    expect(said.map((ev) => [ev.beat, ev.id, ev.hazard])).toEqual([['tell', head!.id, h.id], ['end', head!.id, h.id]]);
+    expect(said[1]!.pos).toEqual(mid(h));
+  });
+
+  it('says no second end when a body dies on the tick its file\'s bracket faded (l.606, l.608)', () => {
+    const bed = bedAt();
+    const all = file(bed, 1, fileMost(), east(bed), clearRow());
+    bed.step(2);
+    const h = bracketOf(bed.state, 1)!;
+    const fades = Math.max(...all.map((e) => e.onScreenTick)) + graceTicks(bed);
+    bed.step(fades - 1 - bed.state.clock.tick);
+    expect(h.phase).toBe('tell');
+    // The tick of the fade, by hand: the bodies move, a body dies before the spent leave the list.
+    bed.state.clock.tick += 1;
+    enemies.move(bed.state, bed.ctx);
+    expect(h.own['out']).toBe('faded');
+    expect(bed.state.hazards).toContain(h);
+    for (const e of all) expect(marchingIn(e)).toBe(1);
+    enemies.kill(bed.state, bed.ctx, all[1]!.id, null);
+    for (const e of all) expect(marchingIn(e)).toBe(-1);
+    enemies.cleanUp(bed.state, bed.ctx);
+    bed.step(graceTicks(bed));
+    expect(words(bed).map((ev) => ev.beat)).toEqual(['tell', 'end']);
+    expect(words(bed)[1]!.tick).toBe(fades);
+  });
+
+  it('says nothing for a file that is denied, for one never in view, and on a level of another land (l.605, l.606, l.517)', () => {
+    const bed = bedAt();
+    const cap = ruleCap(bed.state, bed.ctx, CAP);
+    // Out of view to the east: the files march, no body is seen, no bracket is laid.
+    const off = bed.state.view.w;
+    for (let i = 0; i < cap; i++) file(bed, i + 1, 1, off, clearRow() + i * fileGap() * 2);
+    const over = file(bed, cap + 1, fileMost(), east(bed), clearRow() + cap * fileGap() * 2);
+    bed.step(graceTicks(bed));
+    expect(formationInPlay(bed.state)).toBe(cap);
+    for (const e of over) expect(marchingIn(e)).toBe(-1);
+    expect(brackets(bed)).toHaveLength(0);
+    expect(words(bed)).toEqual([]);
+    const far = makeBed();
+    file(far, 1, fileMost(), east(far), clearRow());
+    far.step(graceTicks(far));
+    expect(words(far)).toEqual([]);
   });
 });
 

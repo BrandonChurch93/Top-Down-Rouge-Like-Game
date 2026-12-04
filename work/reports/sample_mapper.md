@@ -6,6 +6,134 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 11, Dec 3, 2026, 5:12 PM MT: the Lancer's lane read as a capsule or a box (one test, no line of src)
+
+On rev 10 (4ceeeeec; origin/main f7c9f80a is in it and had not moved). `src/data/MANIFEST.json` not moved by
+me. One file changed: `tests/sim/enemies/formation.test.ts`. Asked by the enemies' agent at 5:10 PM MT
+(STATED by it: by the manager's BUILD-36 its ENEMIES 25, held for this mend, lays the Ram's lane as the
+contract's `box`, no longer the capsule inside it, and my test "a Lancer whose axis holds the rider in the
+band and within the sideways bound locks its lane on the axis" goes red there, alone of mine, because its
+reader `laneOf` threw at any shape but a capsule).
+
+- The mend: `laneOf` takes a capsule or a box; a new reader `endsY` gives the heights of the lane's two ends
+  from either shape (a box's are its middle less and plus its half length); the test's two claims are the
+  same as before (the two ends on one row; that row not the rider's). Nothing of formation.ts reads the
+  Ram's shape, so no line of src moves.
+- MEASURED (5:12 PM MT, on this tree): `npx tsc --noEmit -p .` exit 0, no line; `npx vitest run
+  tests/sim/enemies`: 77 files, 1,293 tests: 1,293 passed, 0 failed, 0 skipped; `npm run build` exit 0.
+- MEASURED in my dev copy, formation.test.ts alone: 48 of 48 passed on this tree (the lane a capsule); 48 of
+  48 on a throwaway where charger.ts lays the lane by `shapeBox` (my stand-in for ENEMIES 25, not its code);
+  1 of 48 red, this test, on the same throwaway with the box's far end bent off the row. The throwaway is
+  not on the branch.
+- MEASURED after the commit of the test (9303c950), 5:13 PM MT, on ENEMIES 25 itself, pushed by then
+  (origin/agent/enemies b18ab5e6): a scratch never pushed, 7bb2f290 (parents 9303c950 and b18ab5e6), merged
+  with no conflict; `npx tsc --noEmit -p .` no line; formation.test.ts, formation.share.test.ts,
+  glamour.test.ts and the enemies' agent's m9.test.ts: 4 files, 135 tests: 135 passed, 0 failed, 0 skipped
+  (formation.test.ts 48 of 48, the lane a box there). Nothing else of that tree was run by me.
+- The whole `npm test`: not run for this rev (a test's reader alone; rev 10's whole run stands for the src).
+- NOT DONE, carried from rev 10 as it stands there. One line of it has an answer coming, STATED by the
+  enemies' agent: `LandRule.spent?` in ENEMIES 25 tells a rule of each hazard of its own that leaves; the
+  end of a bracket whose body is removed with no death can be said from it once that rev has landed. Not
+  built here.
+
+## LAND RULES 7-8 rev 10, Dec 3, 2026, 4:18 PM MT: the two rules' words for the sound (the file's tell and end, the copy's pop, the copy's step)
+
+On rev 9 (540acfa4; origin/main f7c9f80a is in it, and main had not moved at 4:14 PM MT). `src/data/
+MANIFEST.json` not moved by me. Two files of `src` changed, both mine: `src/sim/enemies/formation.ts` and
+`src/sim/enemies/glamour.ts`. No line in the enemies' agent's files (index.ts, landrule.ts, rules.ts and the
+hands), none in the contract, none in src/sound or the data. My QUESTION 2 of rev 9's mail (the enemies'
+agent's finding 5 of 3:03 PM MT: "src/sim/enemies/formation.ts sends no attackBeat today"), ruled by the lead
+at 4:05 PM MT, points (1) to (4).
+
+### What it holds
+
+- Geometric Formation, the file (formation.ts, `sendBeat`, `letGo`, `tick`). The ruling (1): "one attackBeat
+  'tell' at the bracket's birth and one 'end' when the file is let go or the bracket fades: one pair a file,
+  not one a body. attack 'Geometric Formation', body the Acolyte's data id, id the file's first body, class
+  'none', hazard the bracket's number ..., pos the bracket's middle." So built: the tell on the tick the
+  bracket is laid; the end on the tick it goes, by the fade (the last member's grace, l.606) or by the
+  release (near, hit, a death, past, blocked; l.608), whichever is first; nothing for a file that had no
+  bracket (denied, never in view, off its land). The two words carry the same id (the body the bracket was
+  laid for) and the same hazard. These are the keys the data starts and ends the march's loop on
+  (src/data/sound-triggers.json and sound-ends.json, E096).
+- The bracket the frame spends with the body it was laid for: a body's hazards go with it before the rule
+  hears of the death (index.ts: `leave`, then `rulesDied`). `letGo` finds that bracket in the list (no `out`
+  written on it yet) and says its end; the word goes with the bodies that marched until that call, so a
+  second death in the same file on the same tick says nothing. Nothing new is written into the state: no
+  key in a body's bag, no word on a hazard (the frame-spent bracket is read, not marked).
+- Fae Glamour, the pop (glamour.ts, `pop`). The ruling (2): "attackBeat 'strike', attack 'Fae Glamour',
+  class 'none', hazard -1, body the carrier's data id, pos the copy's place, on the tick a false copy is
+  popped and at no other end of a copy (used, timed out: nothing)". So built, at the rule's two pops: the
+  rider's touch and a landed hit on the carrier (l.597). The key the data plays A062 on
+  (`*|Fae Glamour|strike`).
+- Fae Glamour, the step (glamour.ts, `start`). The ruling (3): "If that step of a regular carrier is in
+  glamour.ts, send enemyBeat 'copyStep' there on that tick in the same rev (id the carrier's number, body
+  its data id)". The step is in glamour.ts (`start` begins it, `step` walks it), for a regular carrier and
+  an elite alike (l.601). Sent once, on the tick the step begins.
+- Tests: `tests/sim/enemies/formation.test.ts`, 9 new (the tell once with the data's key; the end at the
+  fade and none at the later release; the end at a hit, a death, the rider near; the end when the bracket's
+  own body is killed; one end however many die on a tick; no end for a file with no bracket beside
+  another's spent one; the same id in both words whichever body the list holds first; no second end for a
+  death on the tick of the fade; nothing for a denied file, an unseen one, another land).
+  `tests/sim/enemies/glamour.test.ts`, 3 new and 3 lines in the step's test of each carrier (the pop once
+  where the copy stood, by touch and by hit, with the data's key; nothing at a harmless end or a death;
+  the step's word once at its first tick, none before, none at a used copy).
+
+### PICKS (2 new; both in src)
+
+1. src/sim/enemies/formation.ts, `sendBeat` (l.606, l.608; the ruling says "let go or the bracket fades"):
+   the end is said at the first of the two, and a file that marches on unbracketed says no second word.
+   To undo: send it from `letGo` alone and keep the id in the rule's note.
+2. src/sim/enemies/glamour.ts, `start` (SOUND.md l.575, L078, "the Fae Glamour copy takes its step and has
+   not been popped", names no key of the step; l.596 gives the step three, P1 to P3): 'copyStep' on the
+   tick the step begins, P1. To undo: send it from `step` where the copy is used.
+
+### MEASURED (4:14 to 4:18 PM MT, on the tree of this rev: 540acfa4 and the four files)
+
+- `npx tsc --noEmit -p .`: exit 0, no line.
+- `npx vitest run tests/sim/enemies tests/sim/director tests/sound`: 97 files, 1,597 tests: 1,597 passed, 0 failed, 0 skipped (182 s).
+- `npm run build`: exit 0 (its own checks: 0 paths not relative, 0 outside addresses that could be loaded).
+- Rule-offs, in my dev copy (the same tree, file for file): 26 of 26 red, each a line of this rev put off
+  or bent and the two test files run: 14 of the file (no tell; the tell as an end; a tell on every tick; no
+  end at the fade; none at the release; none for a frame-spent bracket; a faded bracket ended again; any
+  body of the number speaks; the speaker's id; the word from a body's feet; from the bracket's first end;
+  a class on it; no hazard on it; another file's bracket ended) and 12 of the copy (no pop; a silent pop
+  by hit; by touch; the pop as an end; at the body's feet; with the copy's hazard; a harmless end as a
+  pop; a used copy as a pop; no step word; one at the arrival too; one on every tick; one where the copy
+  is shown).
+- A ride for the pairs, a throwaway not on the branch (the enemies and the director real, the other
+  modules the contract's stubs, 240 s of LA8.2, LA8.4 and LA8.10 on the bed's first seed, on the tree before
+  the ruling moved `pos`): tells and ends 33 and 33, 56 and 56, 60 and 60; after every tick the hazards
+  told and not ended were the brackets standing; no end without its tell, no tell twice.
+- The whole `npm test`: not run on this tree before the commit. It is run after the push on a scratch never pushed
+  (this rev merged with the trial's tip, as the lead asks), and its counts go in the mail of the rev.
+
+### NOT DONE
+
+1. The end of a bracket whose first body is taken off the field with no death (the frame's far removal):
+   the rule hears of a death and of no removal. Where a grace still runs the rule lays a new bracket on
+   the next tick (a second tell, then its end); where none runs no end is said and the data's other lines
+   end the loop (sound-ends.json, E096: the last body of the name gone, the run's end). Not met in the
+   three rides above (UNKNOWN beyond them). A word of the frame at a removal would close it: the enemies'
+   agent's to give, not asked for now.
+2. L078's key in the data is the Huntsman's alone today; the regular carriers' 'copyStep' sounds when the
+   sound's agent widens it (the lead, 4:05 PM MT). Until then the word is sent and no cue plays.
+3. Carried from rev 9: the grid's share of the Cantor's and the Lancer's attacks is not counted; the law of
+   the brackets is asserted only where the director keeps its book.
+
+### For the lead, beside the rev (mailed 4:13 PM MT; MEASURED by throwaways on rev 9's tree)
+
+- QUESTION 1's line: of LA8.4 to LA8.10 a regular Choir Cantor is named by the director's minutePlan in one
+  minute, LA8.10's last (minute 14, Cap4, share 15%); a regular Dawn Lancer in none. The lessons of LA8.2
+  (minute 3, Cantor) and LA8.3 (minute 3, Lancer) are the only other minutes of the land that name either.
+  An elite Cantor is one of the five elite slots of LA8.4 to LA8.9. The cause is the director's own PICK
+  at minutePlan (a minute's slots are the taught roles in roster order, as many as the profile has shares).
+- BUILD-32B 3 (a) point 1: on the fixture of rule 8 (b) the 97 ticks stand (land 6: 96, land 8: 1); on each
+  the knight took one hit, the card's own mark's (Furnace Lance 96; Justiciar Point 1); no hit of either
+  ride is a body's touch ('contact' 0 of 287 and 0 of 216).
+- Rev 9's whole run: scratch b43d26d1 (540acfa4 + trial/t34 5e001e6f), 707 files passed, 0 failed; 10,835
+  tests passed, 1 expected fail, 0 failed, 46 skipped, 13 todo; ended 4:13 PM MT.
+
 ## LAND RULES 7-8 rev 9, Dec 3, 2026, 3:50 PM MT: the measure of (g), on the build as it stood and on the director's budget
 
 On rev 8 (e68685c7), with origin/main f7c9f80a merged in (b78a4777). `src/data/MANIFEST.json` not moved by
