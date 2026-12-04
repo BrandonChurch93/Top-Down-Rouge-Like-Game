@@ -1,5 +1,91 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 41: O1061, a Runner's gem is asked of the field's freePlaceAlong; lane-ends.test.ts back to main's bytes; a named limit in 33 test files of the frame (Dec 4, 2026, 6:15 AM MT)
+
+agent/boss-39, over the handed J 40 (bd9b3820). THE MEASURED CODE IS
+6d65ed266a0881a43fc9797ed442b939839992dd; this report alone lies above it. origin/main 94be93b7 is merged in
+(22 files of references/ alone). No file outside my folders moved. src/data/MANIFEST.json not moved.
+ONE RULE MOVED, a small one: where a Runner's gem lies when a solid stands on its place of the circle.
+
+What it holds, a commit a thing:
+
+- aff673db, 1f7e95a0 O1061 (the lead's ruling of 5:33 AM MT: my own mend, no CONTRACT 4 row). `gemPlace` of
+  src/sim/boss/index.ts asks the contract's `FieldModule.freePlaceAlong?` (Contract 3B, src/sim/contract/
+  modules.ts) where the field has it: from the gem's place on the circle, as a thing of no radius, along the
+  unit way to the ring's middle; the gem lies where the call says. The walk by `freePlace` stays behind it:
+  alone where a field has no such call, and after the call for the walls (the call "reads ... NO wall, a
+  map's or a ring's: its caller holds the place to those"). The old comment and its PICK ("the contract's
+  field has no call for the first free place along a way") fall.
+  ONE PICK stands in their place, worded for what the plan leaves open (kit/addenda/012, rule 10): a gem
+  whose whole way to the middle holds no free place lies at the ring's middle (or where the field would put
+  a thing laid there); a place the call gives past the middle is not taken. It was so before, unmarked
+  under the old PICK.
+  Red first, aff673db, tests/sim/boss/escape-gems.test.ts: MEASURED 4 failed, 6 passed ("expected +0 to be
+  24": the call was never asked). After the mend, with one test more: 11 passed. The tests: each gem asked
+  once, from its place on the circle, radius 0, a unit way toward the middle, and it lies where the call
+  said, to the bit (a field of the test's own that sends every second gem half of the way in); the real
+  field's call with solids on the circle and TWO SOLIDS AT ONE PLACE (a second ball over the first: the gem
+  lies past both, and no place before it on its way lets a gem lie, walked at 1/64 L); a place the call
+  gives past the middle is the middle; the walls are the caller's (a field whose call finds nothing and
+  whose freePlace holds a line: the gem walks in to the line); the kept tests of the walk by freePlace run
+  as before on a field with no such call.
+  Eleven scratch mutants (/tmp/mut41.py, not in the repo), each red: never asked; asked with a radius; the
+  way reversed; the way not unit; what it said ignored; through the middle; always the middle; asked from
+  the middle; no walk after the call; no walk without the call; the walk begun anew from the circle.
+  DOES IT MOVE A STORED RIDE: NO, STATED and MEASURED. The three stored rides are la1-1 (replays/), and
+  la1-1 holds no Runner (src/data/levels.json read: the land's first level has a giant's fight and a
+  Breaker's; the first Runner of land 1 is in level 3); the tests that read the stored rides ran green in
+  the whole run below. `npm run replay` NOT RUN. A played escape of a Runner whose circle meets a solid may
+  lay that gem a hair elsewhere than before (the walk came within a rounding of the solid's rim and took the
+  field's nearest place; the call gives the rim's place on the way itself): NOT MEASURED on a real ride.
+- 725f7bbd tests/sim/boss/lane-ends.test.ts BACK TO MAIN'S BYTES WHOLE (the lead's order of 5:42 AM MT,
+  point 4; the file is J2's). MEASURED: `git diff origin/main HEAD -- tests/sim/boss/lane-ends.test.ts`
+  empty; the file alone on my tree 10 passed; a scratch merge of 6d65ed26 with agent/boss-2 a8811c1b,
+  aborted: one conflict left, tests/sound/owed.json (the trial's script settles it and the tool runs again).
+- 709b9be0 A NAMED LIMIT OF ITS OWN in 33 test files of the frame (the lead's rule 1 of 1:22 AM MT; O1072):
+  `const FIXTURE_TEST_MS = 60_000; vi.setConfig({ testTimeout: FIXTURE_TEST_MS })` in breaker and
+  breaker-la2 to la6 and la8, giant, giant-charger, giant-flanker, giant-heavy, ringspot,
+  ringspot-wall-solids, ringspot-walls, lanes, twin, over, over-ride, death, dread, freeze, health,
+  holed-helpers, kit-from-plan, pace, pose, raised, ringshown, stand-in, stand-in-part, steer, warning,
+  role-kill; escape-gems has its own (ESCAPE_TEST_MS). None rides the real loop. No test's body moved.
+  MEASURED after: `rg --files-without-match "testTimeout|_MS\b" tests/sim/boss/*.test.ts`: 65 files left,
+  none of them touched by me here: J2's and the signs' files (I did not touch another's file; a scratch
+  read of agent/boss-2 shows he moves many of them).
+- 6d65ed26 the merge of origin/main 94be93b7.
+
+MEASURED, THE WHOLE RUN, ALONE on the machine (beside it only reads: one `git fetch` and `git show` of the
+mapper's OWED.md, the clock), on 6d65ed26, Dec 4, 5:49:40 to 6:14:34 AM MT: `nice -n 15 npm test` 0: 867
+files, 867 passed; 12,896 passed, 0 failed, 6 expected fail, 52 skipped, 9 todo; `npx tsc --noEmit -p .` 0;
+`npm run build` 0 (dist 3,493 files, 3 replays). Before it, `npx vitest run tests/sim/boss`: 171 files
+passed, 3,087 passed, 10 skipped, 7 todo.
+
+PICKS: 1 fell, 1 new in its place (src/sim/boss/index.ts, gemPlace). `node tools/picks.mjs --check`: the
+lead's file is behind a fresh writing, as before; not written.
+
+FOR THE MANAGER'S QUESTION ON THE MOTH'S DIVE (the lead's mail of 6:12 AM MT), by the sim, STATED (read) and
+MEASURED in the Moth's measure of 5:38 AM MT: on a tick of the dive the hazard's `shape` is the LEADING BAND
+alone: src/sim/boss/skylord.ts l.1258 to l.1264, `hazard.shape = leadingBand(own.lane, wide,
+kit.swoop.leadingL, front)` with `front = own.lane.length * share`; src/sim/boss/role.ts l.909 to l.911,
+`leadingBand` = the band as wide as the lane from `front - deep` to `front`, cut at the lane's start; deep =
+1.8 L (skylord.ts l.160, the card's "The body hurts (the lane's leading 1.8 L)", ENEMIES-bosses.md l.434).
+So: the lane AHEAD of him hurts nobody on this tick and will as his front comes to it (10 L/s, to the far
+wall or the dive's end): it is danger until he has passed it. What lies BEHIND the band hurts nobody: spent
+in the rules. The printed footprint (`hazard.mark`, skylord.ts l.415 to l.424, `laneMark`) is the WHOLE lane
+from the tell's first tick and stands whole through the strike: fading the lane behind him is the scene's
+to draw from the shape (ENEMIES-animation.md l.113, as that comment says). A rider who reads `mark` for
+"where it hurts" sees the whole lane; one who reads `shape` sees the band. The file skylord.ts is J2's.
+
+ROWS, a line each:
+- O1061: the call DONE at 1f7e95a0 (tests/sim/boss/escape-gems.test.ts), two solids at one place DONE there
+  too. STANDS of it: the gems on a level's real field in a played escape (the real loop); the scene's
+  drawing of the gems and the real rider's pickup (the scene's and the field's).
+- O1072 (no named limit): my 33 files DONE at 709b9be0; the other 65 are not mine.
+- O1062, O1063: STAND, next.
+
+NOT DONE: as J 40's list, less O1061's call and my files' limits: O1062, O1063; the giants' gait (ruled, a
+rev of its own after the next larger trial, with the manager's reading: in a rest a giant stands or walks
+at Walk and never faster than its card's gait); O376; openIds and clearAt; 12 (c); O106; B613 UNKNOWN.
+
 ## J 40: four moments get their sender (B120, B203, B158, B213) and the Giant Heavy gets its guard, A RULE MOVER with three PICKs (Dec 4, 2026, 5:38 AM MT)
 
 agent/boss-39, over the handed J 39 (779dc34c). THE HANDED SHA IS f94b16d051bec125b9f993455403117cd6bedcfb, the
