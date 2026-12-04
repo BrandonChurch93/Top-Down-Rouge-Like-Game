@@ -356,6 +356,19 @@ describe('the map wall is IN the game: the switch', () => {
     }
   });
 
+  it('the lower wall\'s gate stands in the wall\'s outer face: a sill through the walk\'s depth, and no iron over the lower parapet\'s tops', { timeout: READ_MS }, () => {
+    // The manager's BUILD-53 by the lead's mail of Dec 4, 2026, 8:47 AM MT: "the gate's bars rise over the walk, so the
+    // lower gate reads as the upper gate's picture laid on". Read from make.json (rows of the take, 0 at the
+    // bound's line): the merlons of the lower parapet begin `walk - low_course_top` rows down the walk.
+    type Low = { rows_src_px: { walk: number; low_course_top: number }; gate: { iron_first_row_px?: number; sill_rows_px?: [number, number]; top_rows_px: [number, number] } };
+    const low = (JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: Low }).run_low;
+    const merlonTop = low.rows_src_px.walk - low.rows_src_px.low_course_top;
+    expect(low.gate.iron_first_row_px, 'the first row that holds iron').toBeDefined();
+    expect(low.gate.iron_first_row_px ?? -1).toBeGreaterThanOrEqual(merlonTop);
+    expect(Math.min(...low.gate.top_rows_px), 'the top rail').toBeGreaterThan(merlonTop);
+    expect(low.gate.sill_rows_px).toEqual([0, low.rows_src_px.walk]);
+  });
+
   it('no code of src/ names the wall\'s painter but its own file and the solids\' painter, which hands it its walls', { timeout: READ_MS }, () => {
     const files = (dir: string, out: string[] = []): string[] => {
       for (const n of readdirSync(dir)) {
