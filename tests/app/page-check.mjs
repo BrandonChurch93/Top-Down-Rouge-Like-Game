@@ -1000,9 +1000,9 @@ try {
           g.state().due.bossWarning = pick.fight;
           // The end of a ride by its kind: a lord's is his first break over (the knight's own hits bring him to
           // his first gate; no later one was reached by a knight no one steers); a Runner's is the HUD back
-          // after it got away; the Twins' has none such a knight reaches, so their bar is ridden for the steps
-          // of the page's own limit of a hand; the rest end when their fight is over.
-          const stand = kind === 'twin' ? g.handLimitSteps() : patience;
+          // after it got away; the rest end when their fight is over (the Twins' too, from the trial's head
+          // origin/trial/t39 0592589f on: before it their one health stood whole under a knight no one steers).
+          const stand = patience;
           const seen = [];
           const stills = [];
           const wrong = [];
@@ -1065,7 +1065,8 @@ try {
           say(order.every((i) => i >= 0) && order[0] < order[1] && order[1] < order[2] && rode.ended === 'the HUD back' && rode.done,
             `${tag}: the clock runs out, \`Escaping\` stands, the Runner gets away, the notice stands, the HUD comes back: ${JSON.stringify({ ended: rode.ended, steps: rode.steps })}`);
         } else if (kind === 'twin') {
-          say(rode.ended === null && rode.laid === `boss_bar/${rode.pick.moments[0]}`, `${tag}: the Twins' bar stands through ${rode.steps} steps of their fight (no end is reached by a knight no one steers): ${rode.laid}`);
+          say(rode.done && rode.ended !== null && bars[0] === rode.pick.moments[0] && bars.at(-1) === CLEAR && bars.length === 2,
+            `${tag}: the Twins' one bar stands to their fight's end, then the clear's caption and nothing between: ${JSON.stringify({ ended: rode.ended, steps: rode.steps, bars, laid: rode.laid, handsPressed: rode.pressed })}`);
         } else {
           say(rode.done && rode.ended !== null, `${tag}: the knight's own hits end the fight: ${JSON.stringify({ ended: rode.ended, steps: rode.steps, laid: rode.laid, handsPressed: rode.pressed })}`);
         }
