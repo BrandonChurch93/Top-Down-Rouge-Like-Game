@@ -200,14 +200,60 @@ describe('Empty the Banner, Sees (LA6 l.132): the banner aura', () => {
     };
     expect(edge(reach(f))).toBe('warm');
     expect(edge(reach(f) + NEAR)).toBe('ash');
-    // The Marshal stands away from where his banner is planted (the test moves him: he walks only by
-    // warlord.keep_L, which the data does not name yet): the aura has gone with him.
+    // The Marshal stands away from where his banner is planted (the test moves him here; his own walk by
+    // warlord.keep_L is the next test's): the aura has gone with him.
     const banner = { ...own(f).banner };
     f.body.pos = at(banner, Math.PI, reach(f));
     f.body.prev = { ...f.body.pos };
     expect(far(f.body.pos, banner)).toBeCloseTo(reach(f), 9);
     expect(edge(reach(f))).toBe('warm');
     expect(edge(reach(f) + NEAR)).toBe('ash');
+  });
+
+  named('warlord.keep_L', 'by the plan\'s own number, the slow-walking Marshal (l.134): in a rest, with the knight nearer than warlord.keep_L, he backs away by himself, no faster than Slow and no farther than warlord.keep_L from the knight; the aura goes with him, and a guard that stands still where it stood inside is left outside it', () => {
+    const f = marshal();
+    called(f);
+    run(f, guards(f).length, inPhase(f, 'rest'), 'a rest of the Marshal');
+    const keep = n(f, 'warlord.keep_L');
+    // The plan's number leaves him room to walk a guard out of his aura: the aura is the smaller.
+    expect(keep).toBeGreaterThan(reach(f));
+    // The knight rides up beside him, on the side of the ring's middle: the Marshal has the ring behind him to give.
+    const toMiddle = Math.atan2(f.fight.ring!.y - f.body.pos.y, f.fight.ring!.x - f.body.pos.x);
+    f.body.pos = at(f.fight.ring!, toMiddle + Math.PI, NEAR);
+    f.body.prev = { ...f.body.pos };
+    const knight = at(f.body.pos, toMiddle, f.body.radius + n(f, 'rider_body_radius_L') + NEAR);
+    rideTo(f, knight);
+    // One guard stands still, inside the aura, on the knight's side of him; the others stay beyond it.
+    herd(f, 0);
+    const still = guards(f)[0]!;
+    // It stands half a rest's walk at Slow short of the aura's edge: his walk of one rest carries the aura off it.
+    const slow = (n(f, 'speed_slow') * n(f, 'knight_ride_speed_L_s')) / f.data.stepHz;
+    const post = at(f.body.pos, toMiddle, reach(f) - (slow * f.ctx.ticks(f.kit.restS)) / 2);
+    let walked = 0;
+    let left = -1;
+    for (const go = turns(f); go() && own(f).phase === 'rest'; ) {
+      const stood = { ...f.body.pos };
+      herd(f, 0);
+      still.pos = { ...post };
+      still.prev = { ...post };
+      rideTo(f, knight);
+      tick(f);
+      const strode = far(stood, f.body.pos);
+      // No faster than Slow, straight away from the knight, and never past the distance he keeps.
+      expect(strode).toBeLessThanOrEqual(slow + 1e-9);
+      expect(far(f.body.pos, knight)).toBeGreaterThanOrEqual(far(stood, knight) - 1e-9);
+      expect(far(f.body.pos, knight)).toBeLessThanOrEqual(keep + 1e-9);
+      walked += strode;
+      if (left < 0 && far(f.body.pos, post) > reach(f)) left = walked;
+      // The signature looks before the role's step: it saw him where he stood at this tick's start.
+      expect(aura(f).aura).toBe(far(stood, post) <= reach(f) ? 'warm' : 'ash');
+      if (left >= 0 && aura(f).aura === 'ash') break;
+    }
+    // He walked, the guard did not: his own walk, and no hand of the test, took the aura off the guard.
+    expect(walked).toBeGreaterThan(0);
+    expect(left).toBeGreaterThan(0);
+    expect(aura(f).aura).toBe('ash');
+    expect(far(still.pos, post)).toBe(0);
   });
 
   it('a guard that has fallen, or has left the field, is no living guard', () => {
