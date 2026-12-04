@@ -2,6 +2,43 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 4:37 PM MT: B PART 1, a part is no body to the mount (the lead's order of 4:08 PM)
+
+Branch agent/rider-field-part, over f322eb73 (not over the trays' rev: the order names f322eb73).
+
+- 289f806c, RED FIRST: tests/sim/rider/stand-part.test.ts, 7 tests. MEASURED before the mend: 5 red of 7
+  (`expected 'small' to be 'none'`; a Light part slowed him to speed times rider_small_crowd_mult; an Elite part
+  slid him at rider_heavy_block_mult, no part of his speed toward it). The two green before the mend are the
+  bodies with those words (unchanged) and the control.
+- dba69c81, THE MEND: src/sim/rider/stand.ts, standOf: `if (form === 'part') return 'none'` before every other
+  reading; the ruling is quoted in the comment as the lead's, not a pick. One line of code.
+- The cases: a part with the word Light and one with Elite, both none; every class word standOf reads, for a part
+  of the enemies and of the boss, none; a body with those words unchanged (Light small, Elite heavy, by word or by
+  form, a child Light small); riding: no slowing (Light), no slide (Elite), and for every word his step whole on
+  every tick until he is through the part; the control: the same circle at the same place with the form of a
+  body slows him (Light) and is slid round (Elite).
+- standOf's readers, all mended by the one line: src/sim/rider/index.ts l.622 (the bodies about his step), l.712
+  and l.818 (the solid inside and the shove, 'solid' only), l.1165 (the mount's bump); way-out.ts l.225, l.275,
+  l.317.
+
+OTHER LINES OF MINE THAT READ A PART'S CLASS WORD (STATED, read):
+1. src/sim/field/index.ts l.553, the keg: a part takes its owner's pair (the enemies' the elite's, the boss's the
+   boss's), but one whose word is Lord takes the lord's. Light and Elite read the same there: the staff's own
+   word moves nothing.
+2. src/sim/field/index.ts l.936, field.drop: the gem's name is `xp_<word>` for a body that is no elite by form.
+   Handed a part with the word Light it would lay an xp_light gem (with Elite an xp_elite gem: that setting
+   stands). STATED: the enemies never hand it a part (src/sim/enemies/index.ts paysNothing, and `!isPart(e)` at the
+   clearing). Not changed. My pick if asked: a part returns at the top of drop, red first.
+3. src/sim/rider/index.ts l.596, kindOf: a hit whose maker's word is Lord is a lord's. A part with Light or Elite
+   reads as before (a tell of the enemies).
+Not reading it: the camera and the trays (no body read), the shove (standOf alone), land() l.1320 (form 'boss').
+
+MEASURED: tsc 0; quick list (tests/sim/rider, field, contract, loop) on dba69c81: 108 of 108 files, 1,646 passed,
+0 failed, 4 expected fail (ended 4:36 PM). On a local union of dba69c81 with origin/agent/elites 66ce5b5b (second
+clone, never pushed; merge clean): tsc 0; the elites' case "to the rider's mount it is no body: it never blocks
+riding ..." green; in that file 1 other red, "a hit marked with Smite lands on it plain ..." (not the mount's;
+the elites' and the weapons' matter). No whole run (the order: it rides the elites' hand-in with its whole run).
+src/data/MANIFEST.json not moved. PICKS: none new.
 ## Dec 4, 2026, 4:33 PM MT: B TRAY 2, the showcase windows' own trays in the rider's tests (over the screens' rev)
 
 Branch agent/rider-field-trays. Holds f322eb73 (B ROOM 2 and 3; holds trial/t41 19c2c122, so main a5415529), the merge
