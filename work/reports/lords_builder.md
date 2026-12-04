@@ -3,6 +3,84 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 32, BUILD-57'S TWO ORDERS FOR THE LORDS: F3'S WAIT HOLDS THE KNIGHT'S MENDING BY TIME (R110) AND A LORD'S GATE ENDS THE BLEED AND THE BURN ON HIM (R111), branch agent/lords-wait (this section is the commit above dea458d37c36327eb2577d306282e5b0c125aa58), Dec 4, 2026, 1:35 PM MT
+
+THE ORDERS (the manager's BUILD-57, read whole on origin/main 204ce03a, points 2 (b) and 5; the lead's mail
+of 12:17 PM MT): "IN F3'S WAIT THE KNIGHT'S HEALTH DOES NOT MEND BY TIME, from the end of F3's strike until
+the tick he stands inside ... Nothing else of his changes. Red first"; "Bleed and Burn end on the lord at each
+gate (ENEMIES-lords.md l.38), red first, as you picked; how the gate and the weapons' status bag meet is yours
+and the weapons' builder's, through the contract."
+
+WHAT IT STANDS ON (PICK, no line of an order: both orders touch frame.ts, which LORD 31 also touches, so the
+rev rides over LORD 31 and not over the bare head of the trial):
+- LORD 31 4f131e844e45f0408fc05278050812421e8db063 (taken by the lead at 12:48 PM MT), itself on the trial's
+  head 0592589fb65cbc9928d859da74709862bbc6639e;
+- 7abf36b5, the merge of A's agent/contract-wait 20c8e6c270de33333dae58db43e4c583c83ff42f (the two words of
+  the contract: `BossFight.regenHeld?: true` with `isRegenHeld(state)`, and `WeaponsModule.endDots?`);
+- 872bef9af8ede3373d37955a08b8f119af97b447, the lords' code and tests (below);
+- dea458d3, the merge of A's hand-in 1b83ee7686dd55544fc379882c0471ba93090a0f, which adds to 20c8e6c2 one
+  file, work/INTEGRATION.md, and nothing under src/ or tests/.
+
+WHAT 872bef9a HOLDS:
+- src/sim/boss/lords/frame.ts: `holdMend(c, on)` writes `c.fight.regenHeld = true` or takes the key away
+  (absent = none, so a ride with no lord, and a lord's fight outside F3's wait, moves no hash: the lead's
+  word of 12:24 PM MT). It is taken away in `cancel()` (every gate and the death) and in `restLord()` (Rise
+  again). In `gate()`, after the body is made no target: `ctx.modules.weapons.endDots?.(state, ctx, body.id)`.
+- src/sim/boss/lords/sovereign.ts: the one switch `F3_WAIT_HOLDS_MEND` (on), and in F3's `tend`:
+  `holdMend(c, F3_WAIT_HOLDS_MEND && past && ring.r > rim)`: from the tick after the strike's end, for as
+  long as the knight is outside the wall drawn in; off on the tick he stands inside, and with the switch off
+  the key is never written.
+- tests/sim/boss/lords/sovereign-cards.test.ts (8 new, in "the knight's health does not mend by time in the
+  wait"), tests/sim/boss/lords/regen-held.test.ts (new, 8: no lord of any land writes the key with the knight
+  at the middle; the key is not in a fight's state before F3), tests/sim/boss/lords/gate-dots.test.ts (new,
+  12: once a gate, for the lord's own body, inside the hit, after he is no target; not at the death, not at a
+  Rise again, not in the entrance; a weapons module without the word is no fault).
+
+RED FIRST, MEASURED before the code: sovereign-cards.test.ts 7 of the 8 new failed (the eighth, a rider inside
+at the strike's end, is a guard and green both ways) and tsc was red (no export F3_WAIT_HOLDS_MEND);
+gate-dots.test.ts 11 failed, 1 passed (the guard: no call in the entrance). With the code: tsc 0, the three
+files 59 passed, 0 failed.
+
+MEASURED:
+- on 872bef9a: tsc --noEmit exit 0; the quick list alone (lords, enemies, contract, engine-math, no-clock):
+  223 files, 3,132 passed, 0 failed, 1 skipped; 152.25 s.
+- THE WHOLE `npm test` on 872bef9a, niced, ALONE (nothing beside it on this machine: I only waited on it),
+  12:54:39 to 1:28:11 PM MT: plan-values --check passed; tsc passed; vitest 997 files: 996 passed, 1 failed;
+  14,802 tests passed, 5 failed, 6 expected fail, 57 skipped, 13 todo; 2,003.99 s. The one red file is
+  tests/bots/bar-view.test.ts, 5 of 17 (the riders'; the lead's word of 12:31 PM MT: "it is not yours; name
+  it in your hand-in and count the rest"; its mend eeb09f67 is not merged here).
+- `npm run build` on 872bef9a, niced, alone: exit 0.
+- on dea458d3 (872bef9a and A's one file of work/): tsc --noEmit exit 0; the quick list again: 223 files,
+  3,132 passed, 0 failed, 1 skipped; 151.65 s. No second whole run (no file under src/ or tests/ moved).
+- THE UNION WITH THE WEAPONS' HALF, on a throwaway local branch (dea458d3 and C's 53cb6523 = 9b1782f0 and its
+  report; never pushed, deleted after): tsc 0; a probe in the real loop (createSim with buildModules, every
+  land's lord at his lock, a Bleed at its most stacks and a Burn laid on him by the weapons' own addBleed and
+  addBurn): 16 passed, 0 failed (per land: a hit crosses the gate, and a status's own tick crosses it; after
+  it no Bleed, no Burn and no `burning` stand on him, none is laid in the break, his health does not fall
+  through the break, phase II begins). THE TEETH: with my one line of gate() taken out the same probe is 16
+  failed. And on that union lords, contract, C's tests/sim/weapons/gate_dots.test.ts, engine-math, no-clock
+  and the probe together: 104 files, 1,266 passed, 0 failed. The probe is kept in no branch.
+
+PICKS (3):
+- endDots is called at a gate alone, not at the death and not at a Rise again (ENEMIES-lords.md l.38 names
+  the gate; BUILD-57 3 (b), state 9: in the entrance, the break, the death and under F3's shield "the tick
+  lost and the status's time running on" stands as built). src/sim/boss/lords/frame.ts, gate().
+- F3_WAIT_HOLDS_MEND follows the wait (BUILD-22 point 3's span), not the shield's flag: the key is written
+  by the same condition that keeps the shield, in sovereign.ts, tend. src/sim/boss/lords/sovereign.ts.
+- the rev rides over LORD 31 (above). The line asked (12:30 PM MT, taken): the Iron Bulwark's charge, the
+  Unbroken Charge's block clock and armed snares go on in the wait.
+
+NOT DONE:
+- the knight's health is held only when the rider's builder (B) reads `isRegenHeld` in rider.regen: no branch
+  of B's holds that read yet (MEASURED by git grep on origin/agent/rider-field and rider-field-hold at
+  1:29 PM MT), so no union with it was run.
+- a test of the union with the weapons' half that stays in the tree: it needs both halves on one main; the
+  probe's source is kept by me and is a rev for the round after both land.
+- stored rides: none moved, STATED (the code is a lord's alone; the nine stored rides start at LA1.1); not
+  played on this rev.
+- "the card falls back to a harmless rim reset" (l.411) is defined nowhere and stays on Brandon's list
+  (BUILD-57 2 (d)); nothing built.
+
 ## Rev 31, THE HAND-IN FOR THE ROUND AFTER T39: LORD 30 (O547) AND clearAt (O1043) WITH THE enemyHit SOURCE AND THE ROOTED LORD (O1118), ON THE TRIAL'S HEAD 0592589fb65cbc9928d859da74709862bbc6639e, branch agent/lords (this section is the commit above 7bd8fe39922ef82c60e912d72867937d00afd788), Dec 4, 2026, 12:38 PM MT
 
 THE ORDER (the lead, 11:58 AM MT): "The base of the next round is the trial's head: origin/trial/t39 0592589f
