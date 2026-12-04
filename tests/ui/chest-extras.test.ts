@@ -2,6 +2,7 @@
 // chest of five, the overflow's note under the rows shown, the note alone where no position ranks, and the
 // lone COLLECT where Redraw is not owned. On the rides of the chests' own fixtures, on every shape at every
 // Text size. No number of the game is typed: every box is a composed file's.
+import './fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../src/data/index';

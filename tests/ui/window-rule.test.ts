@@ -1,6 +1,7 @@
 // The window rule (LR515) against a table of windows. Every expectation is read from the data
 // (src/data/ui/rules.json, config/showcase.json) or from the ruling's own words (game-plan/rulings/LR515.md),
 // or is computed from them; none is typed.
+import './fit/limit-loop';
 import { windowRestS, windowSideChangeShare } from '../../src/app/open';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';

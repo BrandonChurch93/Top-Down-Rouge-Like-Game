@@ -1,5 +1,6 @@
 // A list longer than its box scrolls (game-plan/LEAD-RULINGS.md LR363, LR377): its rows move up by as far as
 // it was scrolled, never past the last row, and nothing of it shows outside its box. Read from the carried layouts.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { compose } from '../../src/ui/compose';

@@ -1,5 +1,6 @@
 // The three inputs: the keyboard, a controller and touch give the SAME input events of the rules for the
 // same move. Each test plays one move three times, once by each device, and compares what the run recorded.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';

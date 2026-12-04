@@ -157,5 +157,19 @@ export type Walk = keyof typeof WALK_TOOK_MS;
  */
 export const TIMES_OVER = 2 * 2 * 2;
 
-/** The time limit of a walk, in ms, for the last argument of its `it`. */
-export const patience = (walk: Walk): number => WALK_TOOK_MS[walk] * TIMES_OVER;
+/**
+ * The least limit of a test that reads a pack, a carried file or decodes pictures, in ms, and of every other
+ * test of these folders that rides no loop (the lead's rule of Dec 4, 2026, 1:22 AM MT: "A TEST'S TIME LIMIT IS
+ * A NAMED NUMBER OF MILLISECONDS OF ITS OWN: at least 240,000 for a test that rides the real loop, at least
+ * 60,000 for one that reads a pack, a carried file or decodes pictures; none stands on vitest's own 5,000").
+ */
+export const READS_FILES_MS = 60_000;
+
+/** The least limit of a test that rides the real loop, in ms (the same rule). */
+export const RIDES_LOOP_MS = 240_000;
+
+/**
+ * The time limit of a walk, in ms, for the last argument of its `it`: its loaded time so many times over, and
+ * never under the least of a test that reads the carried files.
+ */
+export const patience = (walk: Walk): number => Math.max(READS_FILES_MS, WALK_TOOK_MS[walk] * TIMES_OVER);

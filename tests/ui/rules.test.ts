@@ -7,6 +7,7 @@
 // foot); every rule of the carried files is read; the composer tells them to the painter; a piece with a stroke
 // of its own (the chest's ribbons) is left as it was until its own rev. The made-up boxes are made up; every
 // share is read from the words it stands in.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose, sweepOf, washOf } from '../../src/ui/compose';
 import type { Composed, Item, Wash } from '../../src/ui/compose';

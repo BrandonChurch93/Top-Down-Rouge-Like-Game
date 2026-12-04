@@ -1,6 +1,7 @@
 // The edge cue of an elite that withdraws at a boss's warning (src/ui/edge-marker.ts, withdrawCues): the elite's
 // own marker on the HUD-safe border, on the side with the least ground left to it, while the warning stands.
 // Every expectation is read from the view, the composed marker and the elite's standing arrow.
+import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import type { Enemy, State } from '../../src/sim/contract/index';

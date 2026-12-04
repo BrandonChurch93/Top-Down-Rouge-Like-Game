@@ -1,4 +1,5 @@
 // The buttons of the results: Next, Retry and Upgrades open what the plan names, and Back returns as its table says.
+import '../ui/fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { firstRideStart } from '../../src/sim/index';

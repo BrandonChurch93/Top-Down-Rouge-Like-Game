@@ -8,6 +8,7 @@
 // painter those layers by the files' own words; the painter lays one picture made of bytes. (A rule's gradient,
 // a colour with no place, was left as it was by this rev and is read since the next: tests/ui/rules.test.ts.) The made-up boxes are made up; every share is read
 // from the words it stands in.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose, radialOf, sweepOf, washOf } from '../../src/ui/compose';
 import type { Composed, Item, Sweep, Wash } from '../../src/ui/compose';

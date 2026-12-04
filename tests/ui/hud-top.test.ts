@@ -1,6 +1,7 @@
 // The top HUD strip of a ring fight (work/CAMERA.md, G): a pure function of src/ui/, callable under Node; what
 // the app sends at the start and in every input view; and the four heights beside the plan's shares
 // (game-plan/BALANCE-feel.md l.55 to l.60, read from the plan's table of the data, no cell typed here).
+import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { planTable } from '../../src/data/index';

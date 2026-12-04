@@ -9,6 +9,7 @@
 // lends it. BUY ... unlocks the item in every new run's pool, ending its entry banner and guaranteed trial".
 // The loan is the cards' one function (`loanAt`, src/sim/cards/pool.ts); these tests hold that the app calls it.
 // No number of the game is typed here: the schedule, the ids and the charges are the data's.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { knownIds } from '../../src/app/save/account';
