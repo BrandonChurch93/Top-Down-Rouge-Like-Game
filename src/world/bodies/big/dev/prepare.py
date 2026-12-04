@@ -90,11 +90,12 @@ def cut_parent(folder, parent):
 
 
 def sheet_words(n, body):
+    """What every sheet asks, whatever the clip. A body with no feet names what it stands on (`words.stands`)."""
     it = body['words']
     return (f"Draw one wide landscape sprite sheet holding exactly {n} full-body key poses of this one same character in a single "
             "horizontal row, evenly spaced, with wide clear empty space between them so that no pose touches or overlaps another and "
             f"nothing is cut off by the picture's edge. Every pose is the same character at the same scale, with {it['same']} as image 1, "
-            "facing right in the same three-quarter side view as image 1, with the feet of every pose resting on the same invisible "
+            f"facing right in the same three-quarter side view as image 1, with {it.get('stands', 'the feet')} of every pose resting on the same invisible "
             "horizontal ground line. Fully transparent background. No ground, no floor, no cast shadow, no dust, no motion lines, no "
             "swing trails, no sound lines, no breath cloud, no glow around the figure, no falling leaves, no drops, no text, no "
             "letters, no numbers, no labels, no frames, no borders.")
@@ -119,7 +120,7 @@ def look_prompt(body):
         f"image 1. {it['look']} It is painted as its own large painting, not image 1 enlarged: the same kind, the same colours "
         "and the same materials, with more and finer painted detail everywhere, as a figure two and a half times as tall as "
         "image 1 would show.",
-        "The whole figure is in the picture from the top of it to its feet, as large as the picture allows with a clear empty "
+        f"The whole figure is in the picture from the top of it to {it.get('foot', 'its feet')}, as large as the picture allows with a clear empty "
         "margin all round; it faces right, in exactly the three-quarter view of image 1, seen from the game's camera, above and "
         "looking steeply down. Match image 2's drawing exactly: bold crisp dark ink outline, strong colour blocks, fine "
         "high-definition painted detail, soft shading lit from above.",
