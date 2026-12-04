@@ -3,6 +3,41 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 29, O1087: A SHARD ENDS AT WHAT THE CONTRACT SAYS ENDS A SHOT, A GATE TOO, branch agent/lords 9c5424c10702229266a99618d94e81f36c72f448 (this section is the commit above it), Dec 4, 2026, 6:50 AM MT
+
+THE ORDER: the mapper's row O1087 (its mail of Dec 4, 6:09 AM MT, on the lead's word of 5:52 AM: "shards.ts
+l.62 ask class === 'wall' by hand ... the plan's line first"); the lead's "Next O1087, the plan's line
+first" (6:18 AM MT). MANIFEST as on main. ONE FILE THE GAME LOADS MOVED: src/sim/enemies/shards.ts.
+
+THE PLAN'S LINE: ENEMIES-behaviours.md l.575, "clipped individually by solid terrain". What solid terrain
+ends an enemy's shot is the contract's one table (src/sim/contract/solids.ts, SOLID_STOPS and `stopsShot`):
+a wall, a gate of the perimeter (BALANCE-feel.md l.307; the gate's row is the lead's pick of Dec 3, 10:49
+PM MT, written there), and a barrier that says so itself. No pick of mine.
+
+WHAT IT HOLDS:
+- tests/sim/enemies/shatter-shards.test.ts, RED FIRST: a solid of every class of SOLID_STOPS across the
+  centre line, and a barrier with stopsShots true, false and absent: the centre ray ends at it if
+  `stopsShot` says so and flies whole otherwise. No class is typed. Before the mend: 1 failed (the gate:
+  "expected 2.3 to be close to 1.15"), 42 passed. After: 43 passed.
+- src/sim/enemies/shards.ts: `stoppers` is `solidsOf(state).filter(stopsShot)`; the two classes asked by
+  hand are gone.
+WHAT MOVES IN THE GAME: nothing on a tree with no gate laid (a wall runs whole through a gate's place until
+the gates' rev). With the gates laid, a shard of LA5 thrown at a gate ends there and no longer flies out.
+
+MEASURED:
+- my tree: tsc 0; the quick list 164 files, 2,543 passed, 0 failed, 1 todo, 122.28 s.
+- THE WHOLE RUN, alone (nothing beside it), on a scratch never pushed: origin/trial/tw bc913752 merged
+  with 9c5424c1: tsc 0; npm test exit 0, 883 files, 13,239 passed, 0 failed, 6 expected fail, 51 skipped,
+  12 todo, 1,572.96 s (6:22 to 6:49 AM MT); npm run build exit 0. The scratch is removed.
+- UNKNOWN: the same on a tree with gates laid (the gates' trial is not landed).
+
+CLEARAT (agent/lords-clear-at efb89f4b, not in this rev), which stored rides it moves: MEASURED on that
+branch: tests/bots/replays.test.ts, tests/sim/boss/warlord-stored-rides.test.ts and tests/config.test.ts, 3
+files, 29 passed: no stored ride of replays/, judged/ or config/showcase.json moves (all are of LA1.1, which
+no lord enters). Its whole run waits on the main the lead names.
+
+NOT DONE: O547's rest; O823.
+
 ## Rev 28, THE CAP IS ONE COUNT ACROSS REGULARS AND ELITES, ASSERTED; THE PAIR WITH THE ELITES' RIDGE, branch agent/lords 2bc4247cbe47b2912effb06110ea280fcda4ea20 (a test file alone; this section is the commit above it), Dec 4, 2026, 6:17 AM MT
 
 THE ORDER: the lead's ruling of Dec 4, 6:01 AM MT on Rev 27's question: the one count is the enemies'
