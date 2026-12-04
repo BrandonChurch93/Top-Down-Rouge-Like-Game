@@ -1,5 +1,24 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 34: t36's list as it stands; SEAMS A, SOUND 20's acted rides, plate.row measured, WORLD 14's run (Dec 3, 2026, 6:49 PM MT, read from the clock)
+
+OWED rev 34 is `10c6d72c` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:48 PM MT; MEASURED by `git ls-remote`: 10c6d72c8d5ba3c69572234748a52aa118a817d8). The commit under it, 88a30575 (pushed 6:47 PM MT, never mailed), holds the same rows and counts with one paragraph of section 2.2 one place lower. Main is still fc03d98d (MEASURED by a fetch at 6:48 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
+
+- Counts (MEASURED by the script): 566 open rows of 837 ids; 4 new (O834 to O837), 0 closed, 4 moves of a wait (O500, O813, O820, O821), 20 open rows changed. By wait: nothing 221, the lead 177, another owner 109, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 33 held 562 open: nothing 221, the lead 172, another owner 110.
+- Read for it: the lead's mail of 6:42 PM MT; the added lines of 4 reports beside my own between the fetches of 6:36 and 6:43 PM MT (J2's, S1's, Q8's, Q1's); two new branches by their subjects (`agent/scene-30`, `agent/riders-t35-table`).
+- The lead's mail of 6:42 PM MT: OWED 33 8f3710e2 LISTED for t36; t36's list as it stands, 17 revs, laid whole in section 2.2 (each of the 17 an object fetched from origin, none an ancestor of main: MEASURED); ENEMIES 26 as 566e8cc0 and the screens' rev E as 45b4e7a3 are listed (O826, O830, O794, O786, O797, O806, O795, O657); O831 ruled (the plan's rule working, no grace) and named to the manager at 6:38 PM MT with O828, O814, O813, O797, O821.
+- J2's SEAMS A (report of 6:19 PM MT, `agent/boss-2` 3b797260, listed in LANES 507abdd3's place): O820 to the lead; new O834 J (with a beat laid in the recovery's place the boom B183 would be silent until the look reads `Role.cardOf`; STATED by J2, not run; nothing); new O835 J2 (a PICK that changes every land: the stand before the recovery; the lead); new O836 J2 (its NOT DONE; nothing); O783 the next rev. STATED by J2 on 86e4ebef: `npm test` 711 files, 710 passed, 1 failed; 10,881 passed, 1 failed, 46 skipped (the red is the scene's rounding line).
+- SOUND 20 (S1's report, `agent/sound` 4d5f6279, not handed in): O821 built, to the lead (the hand-in waits on SIGNS A's senders on main); STATED by S1: on its tree 14 rides of 7 acts, 0 ask for their cue; on a scratch with the senders (1b342fb7, not on origin) 14 of 14 ask once; no whole `npm test` and no build on it. O705: SIGNS B's six are not made.
+- The kit (Q8's report of 6:42 PM MT, nothing built): O813 measured, the record's 1.44 is not the band as drawn and the cure moves nothing today (to the lead); O500 the 25 are no lack, a proposal to build nothing (to the lead).
+- WORLD 14 (Q1's report of 6:38 PM MT): O798; new O837 Q7 (FX 19 rev 2's three proofs as PNG over the rule's size; nothing). STATED by Q1 on a scratch of t35's tip with 97f43fcb (13ba5895, not on origin): `npm test` exit 0, 753 files passed, 0 failed; 11,367 passed, 50 skipped.
+- By subject alone: the scene's rev 14 8929a809 (O817); the riders' table of LA1.1 on t35's tip 08b6141e (O808).
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (42 pieces of the rows and 5 of the generator's words, 0 not found), the generator's asserts. No `npm test`, `tsc` or build by me: `agent/phase2-map` differs from main in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone, `agent/parts` in this report alone.
+
+FAULTS of rev 33: none found by me. Its words that no mail lists ENEMIES 26 or rev E are overtaken by the lead's mail of 6:42 PM MT.
+
+NOT DONE: BUILD-22 to BUILD-36A are not on main under `work/manager/` (MEASURED at 6:43 PM MT; the lead: they come with the PROGRESS update at t35's landing). Laid on no row of its own: S1's table of the seven acts, Q8's two tables of the 25, Q1's counts of the pack. The lead's mails of 6:27, 6:32, 6:35 and 6:38 PM MT to others are not read by me.
+
 ## OWED rev 33: ENEMIES 26 handed in by its owner's report; the screens' rev E with its whole run (Dec 3, 2026, 6:42 PM MT, read from the clock)
 
 OWED rev 33 is `8f3710e2` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:41 PM MT; MEASURED by `git ls-remote`: 8f3710e2aa2e74b34409dfb373b7629a0c22d3e5). Main is still fc03d98d (MEASURED by a fetch at 6:41 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
