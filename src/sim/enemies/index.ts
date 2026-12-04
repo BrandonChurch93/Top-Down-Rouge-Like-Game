@@ -152,6 +152,15 @@ export function underHud(state: State, pos: Vec, radius: number): boolean {
   return strip > 0 && pos.y - radius < v.y - v.h / 2 + strip;
 }
 
+/**
+ * The HUD's guard for a hand's card (`Host.place` of a body that holds no place yet; `Host.clear` of one that
+ * holds its own): no part of the body's box under the HUD, or nothing that hurts to lay (the shapes are
+ * asked for under the HUD alone).
+ */
+function hudLets(state: State, e: Enemy, laid: () => readonly Laid[]): boolean {
+  return !underHud(state, e.pos, e.radius) || laid().length === 0;
+}
+
 /** True while the body is attacking: a tell, a strike or a recovery is in progress. */
 export function attacking(e: Enemy): boolean {
   return aiOf(e).st !== 'move';
@@ -1602,12 +1611,13 @@ export function hostOf(state: State, ctx: Ctx): Host {
       // PICK (BUILD-44, 3 orders "the hands' cards without the Rally" and names no measure of a card that is
       // no attack attempt): a card is bound when it says a shape that hurts to this asking; one that says
       // none (the Shield-Wall Rally, the Banner's call) is not.
-      if (laid !== undefined && aiOf(e).place === undefined && underHud(state, e.pos, e.radius) && laid().length > 0) return false;
+      if (laid !== undefined && aiOf(e).place === undefined && !hudLets(state, e, laid)) return false;
       const card = handOf(e)?.card;
       return takePlace(state, ctx, e, card !== undefined && !isElite(e) && !marked(card(ctx, e), true), laid);
     },
     room: (_e: Enemy | null, laid: readonly Laid[]): boolean => roomFor(state, ctx, laid),
     hold: (e: Enemy, laid: readonly Laid[]): boolean => wayFree(state, ctx, e, laid),
+    clear: (e: Enemy, laid: readonly Laid[]): boolean => hudLets(state, e, () => laid),
     follow: (e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null => followUp(state, ctx, e, [init])?.[0] ?? null,
     rest: (e: Enemy, hazard: Hazard): void => {
       const rule = hazard.own['rule'];
