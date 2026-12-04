@@ -489,6 +489,55 @@ describe('card M2, Tracking Burst (l.323 to l.330)', () => {
     expect(f.state.hazards.filter((h) => h.attack === kitCard('M2').name)).toHaveLength(1);
   });
 
+  it('drops (DOOR Q2): asked on every tick of a line not yet live, never of one in flight; the line it drops is cleared alone, no `flown` is told of it, the others fly, and the recovery starts when the lines that are left have flown', () => {
+    const seams: MarksmanSeams = {};
+    const f = fixture(false, seams);
+    const asked: { attack: string; nth: number; on: number; liveAt: number }[] = [];
+    const flown: number[] = [];
+    let drop = -1;
+    seams.drops = (state, _c, _f, _b, shot) => {
+      asked.push({ attack: shot.attack, nth: shot.nth, on: state.clock.tick, liveAt: shot.liveAt });
+      return shot.nth === drop;
+    };
+    seams.flown = (_s, _c, _f, _b, bolt) => {
+      flown.push(bolt.nth);
+      return null;
+    };
+    toBurst(f);
+    const count = countOf('M2', /^(\w+) single Bolt lines/);
+    const gap = f.ctx.ticks(n(f, 'marksman.burst.gap_s'));
+    const tell = f.ctx.ticks(n(f, 'marksman.burst.tell_s') + extra(f));
+    const strike = f.ctx.ticks(kitCardNumber('M2', 'Strike', 'time_s'));
+    tick(f);
+    const began = f.state.clock.tick;
+    until(f, () => own(f).burst.shown === count, 'the burst\'s last line');
+    const lines = linesOf(f, 'burst');
+    expect(lines).toHaveLength(count);
+    expect(lines.every((l) => l.hazard.phase === 'tell')).toBe(true);
+    // The last line is dropped on the next tick: it alone is cleared.
+    drop = count - 1;
+    tick(f);
+    const on = f.state.clock.tick;
+    expect(lines.map((l) => l.hazard.phase)).toEqual(lines.map((_, k) => (k === drop ? 'spent' : 'tell')));
+    expect(own(f).shots.map((s) => s.nth)).toEqual(lines.slice(0, drop).map((_, k) => k));
+    expect(own(f).burst).toMatchObject({ shown: count, cancelled: false });
+    untilPhase(f, 'recovery', 'burst');
+    // The recovery starts when the line before the dropped one has flown.
+    expect(f.state.clock.tick).toBe(began + (drop - 1) * gap + tell + strike);
+    expect(flown).toEqual(lines.slice(0, drop).map((_, k) => k));
+    // Asked of each line by its own name and clock, on every tick before it is live and on none after;
+    // of the dropped line never again.
+    expect(asked.every((a) => a.attack === 'burst')).toBe(true);
+    lines.forEach((l, k) => {
+      const mine = asked.filter((a) => a.nth === k);
+      expect(mine.every((a) => a.liveAt === l.shot.liveAt && a.on < l.shot.liveAt)).toBe(true);
+      const last = k === drop ? on : l.shot.liveAt - 1;
+      expect(mine.at(-1)!.on).toBe(last);
+      expect(mine.map((a) => a.on)).toEqual(Array.from({ length: mine.length }, (_, i) => last - mine.length + 1 + i));
+      expect(mine.length).toBeGreaterThanOrEqual(k === drop ? 1 : tell - 1);
+    });
+  });
+
   it('is the plain attack (l.145): with no way out of its first line the Marksman rests, and the loop goes on', () => {
     const f = fixture();
     toBurst(f);
