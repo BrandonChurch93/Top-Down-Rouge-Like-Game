@@ -1,9 +1,9 @@
 // The binder of the Store: six tabs of stock, the thing picked on its plinth, and BUY with the wallet's gold.
 // A menu: no run is on hand (state is null); the screen shows a plain view of the account, and until the save
-// holds one, the view of a new save. Every thing, its price and what opens it are the catalogue's rows; every
+// holds one, the view of a new save. Every thing, its price and what opens it are the rows of the data's Store table; every
 // state a tile takes is the look of a tile of that state in the same file. See src/ui/bind.ts for a binder's shape.
-import { catalogue, levels, settingNumber, settings } from '../../data/index';
-import type { SettingName } from '../../data/index';
+import { dataTable, dataTableHas, dataTableIds, dataTableRow, levels, settingNumber } from '../../data/index';
+import type { DataTableRow } from '../../data/index';
 import type { LandLevels } from '../../data/levels';
 import { NO_VALUE, count, each, find, kids, named, setText } from '../bind';
 import type { Binder } from '../bind';
@@ -41,7 +41,11 @@ export interface StoreView {
   fresh: readonly string[];
 }
 
-const GROUP = 'Store and Outfitter / ';
+/** The Store's table of the data, and the two cells of a row read here, by the plan's own headers. */
+const STORE = dataTable('store');
+const OPENED_BY = 'Opened by';
+const PRICE_CELL = 'Price (gold)';
+const TARGET = 'Target and unit';
 const KEY = 'menu.store.';
 const PRICE = `${KEY}price`;
 const OWNED = `${KEY}owned`;
@@ -61,28 +65,27 @@ export type Lock =
 export interface Item { id: string; tab: string; price: number | null; lock: Lock }
 
 /**
- * A row's "Opened by" cell, read. PICK and stand-in (game-plan/GAME-PLAN-exact-rules.md l.145, I3 "locked
- * entries show what opens them"; the cell's forms are the catalogue's own, game-plan/GAME-PLAN-catalogue.md,
- * Store and Outfitter): the data agent's DATA1 gives the lock parsed (its DV15); until that is on main the
- * cell is read here by its form: an achievement's id, "Owned from start", "First clear <land code> level n",
- * "Reveal in ...", and any other is for sale from the start.
+ * What opens a row: the Store's table of the data (`dataTable('store')`, game-plan/GAME-PLAN-catalogue.md,
+ * Store and Outfitter) gives the row's "Opened by" cell and the lands the row names; an achievement is an id
+ * of the achievements' table. PICK (game-plan/GAME-PLAN-exact-rules.md l.145, I3 "locked entries show what
+ * opens them"; no table of the data names the kind of a lock): of the rows that name a land the cell's first
+ * words tell a found weapon's reveal from a lord's set, and of the rows that name none a thing owned from the
+ * start from a thing for sale from the start; the cell's forms are the catalogue's own.
  */
-function lockOf(raw: string): Lock {
-  if (catalogue['Achievements']?.items[raw] !== undefined) return { kind: 'deed', deed: raw };
-  if (/^Owned from start/.test(raw)) return { kind: 'start' };
-  if (/^Reveal in /.test(raw)) return { kind: 'reveal' };
-  const land = levels.find((l) => l.code !== undefined && new RegExp(`^First clear ${l.code} `).test(raw));
-  return land === undefined ? { kind: 'none' } : { kind: 'lord', land };
+function lockOf(row: DataTableRow): Lock {
+  const raw = row.cells[OPENED_BY]?.raw ?? '';
+  if (dataTableHas('achievements', raw)) return { kind: 'deed', deed: raw };
+  const land = levels.find((l) => l.code !== undefined && row.lands.includes(l.code));
+  if (land === undefined) return /^Owned from start/.test(raw) ? { kind: 'start' } : { kind: 'none' };
+  return /^Reveal in /.test(raw) ? { kind: 'reveal' } : { kind: 'lord', land };
 }
-const tabId = (group: string): string => group.slice(GROUP.length).toLowerCase().replace(/[^a-z0-9]+/g, '_');
-/** Every thing of the Store, in the catalogue's order within its tab. */
-export const ITEMS: readonly Item[] = Object.entries(catalogue)
-  .filter(([group]) => group.startsWith(GROUP))
-  .flatMap(([group, table]) => table.order.map((id) => {
-    const cell = table.items[id]?.['Price (gold)'];
-    return { id, tab: tabId(group), price: cell !== undefined && typeof cell.value === 'number' ? cell.value : null, lock: lockOf(table.items[id]?.['Opened by']?.raw ?? '') };
-  }));
-/** The tabs, in no order of the plan (the order shown is the files'; the data agent's table gives the plan's). */
+const tabId = (group: string): string => group.toLowerCase().replace(/[^a-z0-9]+/g, '_');
+/** Every thing of the Store, in the plan's order: tab after tab, and within a tab row after row. */
+export const ITEMS: readonly Item[] = dataTableIds('store').map((id) => {
+  const row = STORE.rows[id], cell = row.cells[PRICE_CELL];
+  return { id, tab: tabId(row.group ?? ''), price: cell?.kind === 'number' && typeof cell.value === 'number' ? cell.value : null, lock: lockOf(row) };
+});
+/** The tabs, in the plan's order (the table's groups); the order a file shows is the file's. */
 export const TABS: readonly string[] = [...new Set(ITEMS.map((i) => i.tab))];
 export const itemOf = (id: string): Item | undefined => ITEMS.find((i) => i.id === id);
 /** The tab of the found weapons, and the tab of the lands' sets: the two the composed moments tell apart. */
@@ -91,16 +94,18 @@ export const FOUND_TAB = tabWith('reveal');
 export const LORD_TAB = tabWith('lord');
 
 /**
- * The count an achievement asks for: the catalogue's "Target and unit". Stand-in until the data agent gives
- * the count typed (DATA1): a cell the data did not read as a number names its setting, or begins with its count.
+ * The count an achievement asks for: its row's "Target and unit" in the achievements' table of the data: the
+ * cell's number, or the number of the setting the row names in that cell. Stand-in for a cell the data reads
+ * as neither (the Bestiary's count, whose cell ends in a ruling's name): the count the cell begins with.
  */
 export function deedTarget(deed: string): number | null {
-  const cell = catalogue['Achievements']?.items[deed]?.['Target and unit'];
+  if (!dataTableHas('achievements', deed)) return null;
+  const row = dataTableRow('achievements', deed), cell = row.cells[TARGET];
   if (cell === undefined) return null;
   if (typeof cell.value === 'number') return cell.value;
-  const setting = /`(\w+)`/.exec(cell.raw ?? '')?.[1];
-  if (setting !== undefined && setting in settings) return settingNumber(setting as SettingName);
-  const lead = /^[\d,]+/.exec(cell.raw ?? '')?.[0];
+  const setting = row.settings.find((name) => cell.raw.includes(`\`${name}\``));
+  if (setting !== undefined) return settingNumber(setting);
+  const lead = /^[\d,]+/.exec(cell.raw)?.[0];
   return lead === undefined ? null : Number(lead.replace(/,/g, ''));
 }
 const deedDone = (view: StoreView, deed: string): number => Math.max(0, Math.min(view.deeds[deed] ?? 0, deedTarget(deed) ?? 0));
@@ -403,7 +408,7 @@ export const bind: Binder = (elements, ctx) => {
 // ---- the road: the view of an account, and what a press asks (src/ui/road.ts) --------------------------------
 
 /** The kind of a tab as the account names it: the catalogue heading's last words (src/app/save/account.ts, `look`). */
-export const kindOf = (tab: string): string | undefined => Object.keys(catalogue).find((group) => group.startsWith(GROUP) && tabId(group) === tab)?.slice(GROUP.length);
+export const kindOf = (tab: string): string | undefined => (STORE.groups ?? []).find((group) => tabId(group) === tab);
 
 /**
  * The view of an account: its wallet, what it bought, its clears and its achievements. The tab and the thing

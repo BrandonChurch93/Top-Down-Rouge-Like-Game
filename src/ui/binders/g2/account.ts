@@ -121,7 +121,7 @@ export function rideOf(account: Kept): SavedRun | undefined {
 
 /**
  * The fixed account of src/ui/binders/fixtures/ in the save's shape: its wallet, every level before its open
- * level cleared, its saved run. The stand-in read until the save's account is on main.
+ * level cleared, its saved run. A test's and a still's account: the app hands the save's own (`kept`).
  */
 export function keptOf(fixture: Fixture): Kept {
   const clears: Record<string, number[]> = {};
