@@ -5,18 +5,12 @@
 //   --toward 0,1     the pillars the rider rides toward the middle of (their ids; default: the first two)
 //   --share 0.5      how much of that way he rides before he holds still
 //   --seconds 20     the most seconds of the rules' clock the ride may take      --seed 20261202
-//   --crowd          the still of a pillar against a crowd: the way of courtyard-crowd.json, whole (toward the
-//                    pillar, then a ring by it until the crowd stands about it; the test ../courtyard.test.ts
-//                    rides the same way with no browser). Its stills are named ...-crowd-...; with them the
-//                    same state drawn in parts (...-crowd-part-bare, -pillars, -higher, -lower: the bare
-//                    field, the pillars with no body, the bodies higher on the screen than the pillar's
-//                    foot, those lower), from which proof_crowd.py measures what lies over the pillar.
 // It packs assets-src/ into out/work/floors/assets/ first (never public/assets/). The stills go to
 // out/work/floors/courtyard/ (git ignores it), with FACTS.json: each file's sha256 and what it holds. For each
 // window: the level on its stand-ins (no pack), then through the door.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
@@ -30,13 +24,9 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
 const toward = typeof a.toward === 'string' ? a.toward.split(',').map(Number) : [0, 1];
 const share = typeof a.share === 'string' ? Number(a.share) : 0.5;
 const seconds = typeof a.seconds === 'string' ? Number(a.seconds) : 20;
-/** The way of the crowd's still, where --crowd asks for it (courtyard-crowd.json). */
-const way = a.crowd ? JSON.parse(readFileSync(at('tests/world/floors/dev/courtyard-crowd.json'), 'utf8')) : null;
 const PACK_OUT = 'out/work/floors/assets';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/courtyard';
 const PAGE = '/tests/world/floors/dev/courtyard.html';
-/** The parts the crowd's still is drawn in besides the whole (courtyard-ride.ts, PARTS). */
-const PARTS = ['bare', 'pillars', 'higher', 'lower'];
 
 const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--out', PACK_OUT], { cwd: ROOT, encoding: 'utf8' });
 process.stdout.write(packed.stdout.split('\n').slice(-2).join('\n'));
@@ -72,17 +62,8 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.courtyardDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the courtyard page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const started = await page.evaluate(([s]) => window.courtyardDev.startRun('computer', s), [seed]);
-    let got, crowd = null;
-    if (way) {
-      const rode = await page.evaluate(([w]) => window.courtyardDev.rideToCrowd(w), [way]);
-      got = rode.round;
-      crowd = rode.crowd;
-      if (rode.to.end !== 'reached') { failed = true; console.error(`courtyard still: ${name}: the rider did not reach his place (${rode.to.end})`); }
-      if (got.end !== 'stopped') { failed = true; console.error(`courtyard still: ${name}: no crowd stood about pillar ${way.pillar} within ${way.capS} s (${got.end} at tick ${got.tick})`); }
-    } else {
-      got = await page.evaluate(([ids, sh, sec]) => window.courtyardDev.rideToward(ids, sh, sec), [toward, share, seconds]);
-      if (got.end !== 'reached') { failed = true; console.error(`courtyard still: ${name}: the rider did not reach his place (${got.end})`); }
-    }
+    const got = await page.evaluate(([ids, sh, sec]) => window.courtyardDev.rideToward(ids, sh, sec), [toward, share, seconds]);
+    if (got.end !== 'reached') { failed = true; console.error(`courtyard still: ${name}: the rider did not reach his place (${got.end})`); }
     const before = await page.evaluate(() => ({ counts: window.courtyardDev.show(0.5), url: window.courtyardDev.png(0.5) }));
     errors.length = 0;
     const door = await page.evaluate(([b]) => window.courtyardDev.world(b), [`/${PACK_OUT}/`]);
@@ -91,27 +72,10 @@ try {
     if (before.counts.pictures || !after.counts.pictures) { failed = true; console.error(`courtyard still: ${name}: pictures before ${before.counts.pictures}, after ${after.counts.pictures}`); }
     for (const [kind, shot] of [['stand-ins', before], ['through the door', after]]) {
       const bytes = pngBytes(shot.url);
-      const file = `${OUT}/courtyard-${name}${way ? '-crowd' : ''}-${kind.replace(/ /g, '-')}.png`;
+      const file = `${OUT}/courtyard-${name}-${kind.replace(/ /g, '-')}.png`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, crowd, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standInIds, door: kind === 'stand-ins' ? null : door, pillars: kind === 'stand-ins' ? null : after.pillars, sha256: createHash('sha256').update(bytes).digest('hex') });
-      console.log(`courtyard still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, of them pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standInIds.join(' ')}${crowd ? `; about pillar ${crowd.pillar} within ${way.reachL} L: ${crowd.within} bodies (${crowd.left} left, ${crowd.right} right, ${crowd.over} lower on the screen, ${crowd.under} higher; the nearest ${crowd.nearestL.toFixed(2)} L), in view ${crowd.inView}` : ''}`);
-    }
-    // The crowd's still in parts (courtyard-ride.ts, partOf), for the sheet's measure on the drawn pictures:
-    // the same state, the same alpha, through the same door; then the whole once more, which must be the
-    // still to the byte (a part's drawing left nothing behind in the scene).
-    if (way) {
-      for (const part of PARTS) {
-        const url = await page.evaluate(([p, id]) => window.courtyardDev.pngOf(0.5, p, id), [part, way.pillar]);
-        const bytes = pngBytes(url);
-        const file = `${OUT}/courtyard-${name}-crowd-part-${part}.png`;
-        writeFileSync(at(file), bytes);
-        facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, view: got.view, kind: `part: ${part}`, pillar: way.pillar, sha256: createHash('sha256').update(bytes).digest('hex') });
-        console.log(`courtyard still: ${file}  ${width}x${height}  the part "${part}" of tick ${got.tick}`);
-      }
-      const again = createHash('sha256').update(pngBytes(await page.evaluate(() => window.courtyardDev.png(0.5)))).digest('hex');
-      const whole = createHash('sha256').update(pngBytes(after.url)).digest('hex');
-      if (again !== whole) { failed = true; console.error(`courtyard still: ${name}: the whole drawn again after its parts is not the still (${again} against ${whole})`); }
-      else console.log(`courtyard still: ${name}: the whole drawn again after its parts is the still to the byte`);
+      facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standInIds, door: kind === 'stand-ins' ? null : door, pillars: kind === 'stand-ins' ? null : after.pillars, sha256: createHash('sha256').update(bytes).digest('hex') });
+      console.log(`courtyard still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, of them pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standInIds.join(' ')}`);
     }
     console.log(`courtyard still: ${name}: pillars of the plan ${after.pillars.length}, of them in the field's window ${after.pillars.filter((p) => p.inField).length}; the door ${JSON.stringify(door)}`);
     if (errors.length) { failed = true; console.error(`courtyard still: errors of the page at ${name}: ${errors.join(' | ')}`); }
@@ -119,7 +83,7 @@ try {
     if (outside.length) failed = true;
     await context.close();
   }
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} ${way ? '--crowd' : `--toward ${toward.join(',')} --share ${share} --seconds ${seconds}`}`, way, browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} --toward ${toward.join(',')} --share ${share} --seconds ${seconds}`, browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
   console.log(`courtyard still: ${version}, ${drawing}`);
 } catch (e) {
   failed = true;
