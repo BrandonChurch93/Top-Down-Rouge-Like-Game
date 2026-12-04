@@ -13,6 +13,10 @@
    "original": "assets-src/mount-destrier/original/t2_horse.png",
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
   },
+  "assets-src/mount-destrier/rim/horse-gallop-1.png": {
+   "original": "assets-src/mount-destrier/original/t2_horse.png",
+   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+  },
   "assets-src/mount-destrier/keys/horse-gallop-2.png": {
    "original": "assets-src/mount-destrier/original/t2_horse.png",
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
@@ -22,6 +26,10 @@
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
   },
   "assets-src/mount-destrier/flash/horse-gallop-2.png": {
+   "original": "assets-src/mount-destrier/original/t2_horse.png",
+   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+  },
+  "assets-src/mount-destrier/rim/horse-gallop-2.png": {
    "original": "assets-src/mount-destrier/original/t2_horse.png",
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
   },
@@ -37,6 +45,10 @@
    "original": "assets-src/mount-destrier/original/t2_horse.png",
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
   },
+  "assets-src/mount-destrier/rim/horse-gallop-3.png": {
+   "original": "assets-src/mount-destrier/original/t2_horse.png",
+   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+  },
   "assets-src/mount-destrier/keys/horse-gallop-4.png": {
    "original": "assets-src/mount-destrier/original/t2_horse.png",
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
@@ -46,6 +58,10 @@
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
   },
   "assets-src/mount-destrier/flash/horse-gallop-4.png": {
+   "original": "assets-src/mount-destrier/original/t2_horse.png",
+   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+  },
+  "assets-src/mount-destrier/rim/horse-gallop-4.png": {
    "original": "assets-src/mount-destrier/original/t2_horse.png",
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
   },
@@ -61,6 +77,10 @@
    "original": "assets-src/mount-destrier/original/t2_horse.png",
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
   },
+  "assets-src/mount-destrier/rim/horse-gallop-5.png": {
+   "original": "assets-src/mount-destrier/original/t2_horse.png",
+   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+  },
   "assets-src/mount-destrier/keys/horse-gallop-6.png": {
    "original": "assets-src/mount-destrier/original/t2_horse.png",
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
@@ -70,6 +90,10 @@
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
   },
   "assets-src/mount-destrier/flash/horse-gallop-6.png": {
+   "original": "assets-src/mount-destrier/original/t2_horse.png",
+   "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
+  },
+  "assets-src/mount-destrier/rim/horse-gallop-6.png": {
    "original": "assets-src/mount-destrier/original/t2_horse.png",
    "sha256": "1a125634b4bdaebc90e4f1c39e57cf33671977f83bf32e615ac07b98393d4827"
   },
@@ -85,6 +109,10 @@
    "original": "assets-src/mount-destrier/original/t3_halt.png",
    "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
   },
+  "assets-src/mount-destrier/rim/horse-halt-1.png": {
+   "original": "assets-src/mount-destrier/original/t3_halt.png",
+   "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
+  },
   "assets-src/mount-destrier/keys/horse-halt-2.png": {
    "original": "assets-src/mount-destrier/original/t3_halt.png",
    "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
@@ -94,6 +122,10 @@
    "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
   },
   "assets-src/mount-destrier/flash/horse-halt-2.png": {
+   "original": "assets-src/mount-destrier/original/t3_halt.png",
+   "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
+  },
+  "assets-src/mount-destrier/rim/horse-halt-2.png": {
    "original": "assets-src/mount-destrier/original/t3_halt.png",
    "sha256": "d239fa3bd952690b37519a44d0df268f4ad523d23779d8786b818cce14f352e3"
   },
@@ -109,6 +141,10 @@
    "original": "assets-src/mount-destrier/original/t4_rear.png",
    "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
   },
+  "assets-src/mount-destrier/rim/horse-rear-1.png": {
+   "original": "assets-src/mount-destrier/original/t4_rear.png",
+   "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
+  },
   "assets-src/mount-destrier/keys/horse-rear-2.png": {
    "original": "assets-src/mount-destrier/original/t4_rear.png",
    "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
@@ -118,6 +154,10 @@
    "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
   },
   "assets-src/mount-destrier/flash/horse-rear-2.png": {
+   "original": "assets-src/mount-destrier/original/t4_rear.png",
+   "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
+  },
+  "assets-src/mount-destrier/rim/horse-rear-2.png": {
    "original": "assets-src/mount-destrier/original/t4_rear.png",
    "sha256": "c0bf3d197d5c486b53a141c5d506aa8d2e6b9078076ff2e171b0055ed9f55f48"
   },
@@ -133,6 +173,10 @@
    "original": "assets-src/mount-destrier/original/t2_mane.png",
    "sha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611"
   },
+  "assets-src/mount-destrier/rim/mane-1.png": {
+   "original": "assets-src/mount-destrier/original/t2_mane.png",
+   "sha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611"
+  },
   "assets-src/mount-destrier/keys/mane-2.png": {
    "original": "assets-src/mount-destrier/original/t2_mane.png",
    "sha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611"
@@ -142,6 +186,10 @@
    "sha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611"
   },
   "assets-src/mount-destrier/flash/mane-2.png": {
+   "original": "assets-src/mount-destrier/original/t2_mane.png",
+   "sha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611"
+  },
+  "assets-src/mount-destrier/rim/mane-2.png": {
    "original": "assets-src/mount-destrier/original/t2_mane.png",
    "sha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611"
   },
@@ -157,6 +205,10 @@
    "original": "assets-src/mount-destrier/original/t2_mane.png",
    "sha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611"
   },
+  "assets-src/mount-destrier/rim/mane-3.png": {
+   "original": "assets-src/mount-destrier/original/t2_mane.png",
+   "sha256": "03657e1bc130b0fe9ce11fb99f8d06206be644c1767abe5eec6e475de6191611"
+  },
   "assets-src/mount-destrier/keys/tail-1.png": {
    "original": "assets-src/mount-destrier/original/t1_manetail.png",
    "sha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30"
@@ -166,6 +218,10 @@
    "sha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30"
   },
   "assets-src/mount-destrier/flash/tail-1.png": {
+   "original": "assets-src/mount-destrier/original/t1_manetail.png",
+   "sha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30"
+  },
+  "assets-src/mount-destrier/rim/tail-1.png": {
    "original": "assets-src/mount-destrier/original/t1_manetail.png",
    "sha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30"
   },
@@ -181,6 +237,10 @@
    "original": "assets-src/mount-destrier/original/t1_manetail.png",
    "sha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30"
   },
+  "assets-src/mount-destrier/rim/tail-2.png": {
+   "original": "assets-src/mount-destrier/original/t1_manetail.png",
+   "sha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30"
+  },
   "assets-src/mount-destrier/keys/tail-3.png": {
    "original": "assets-src/mount-destrier/original/t1_manetail.png",
    "sha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30"
@@ -192,6 +252,18 @@
   "assets-src/mount-destrier/flash/tail-3.png": {
    "original": "assets-src/mount-destrier/original/t1_manetail.png",
    "sha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30"
+  },
+  "assets-src/mount-destrier/rim/tail-3.png": {
+   "original": "assets-src/mount-destrier/original/t1_manetail.png",
+   "sha256": "34b82316254191ad9338a05c1b3647c80659955f9c8b1ad5cff8f70f9e68ca30"
+  },
+  "assets-src/mount-destrier/aura/segment.png": {
+   "original": "assets-src/mount-destrier/original/t1_rings.png",
+   "sha256": "ccc63d92286e5a51a092d1785d5a29d597fee60b2bbfa6b080359dfbad950e50"
+  },
+  "assets-src/mount-destrier/aura/fleck.png": {
+   "original": "assets-src/mount-destrier/original/t1_rings.png",
+   "sha256": "ccc63d92286e5a51a092d1785d5a29d597fee60b2bbfa6b080359dfbad950e50"
   }
  }
 }

@@ -200,6 +200,21 @@ describe('the gate (step 0)', () => {
     expect(sim.state.view.w).toBeCloseTo(w * 2, 2);
   });
 
+  // R82 (the lead's ruling of Dec 4, 2026, 3:35 AM MT): the HUD's parts over the field ride the input `view`
+  // as hudTop does, in thousandths of L.
+  it('the HUD\'s parts over the field: a changed window carries them in thousandths of L, and a window without them takes them away', () => {
+    const sim = testSim(stubModules());
+    const { w, h } = sim.state.view;
+    expect('hudOver' in sim.state.view.base).toBe(false);
+    const size = { w: Math.round(w * VIEW_UNITS_PER_L), h: Math.round(h * VIEW_UNITS_PER_L) };
+    const u = Math.round(settingNumber('rider_body_radius_L') * VIEW_UNITS_PER_L);
+    const over = [{ part: 'relics', x: u, y: u * 4, w: u * 7, h: u }];
+    sim.step([{ type: 'view', ...size, hudOver: over }]);
+    expect(sim.state.view.base.hudOver).toEqual(over.map((p) => ({ part: p.part, x: p.x / VIEW_UNITS_PER_L, y: p.y / VIEW_UNITS_PER_L, w: p.w / VIEW_UNITS_PER_L, h: p.h / VIEW_UNITS_PER_L })));
+    sim.step([{ type: 'view', ...size }]);
+    expect('hudOver' in sim.state.view.base).toBe(false);
+  });
+
   it('the camera at a ring: a changed window goes to the base with its top HUD strip, and w and h are the base\'s times the zoom that stands', () => {
     const sim = testSim(stubModules());
     const { w, h } = sim.state.view;

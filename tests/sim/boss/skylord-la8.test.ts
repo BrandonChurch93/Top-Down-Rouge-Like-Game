@@ -8,13 +8,20 @@
 // role's own Head Drop and its dives.
 //
 // Every number of this signature has its name in the data: no stand-in is used.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, Lane, SkylordKit } from '../../../src/sim/boss/skylord';
 import { KEEP_THE_HEAD_KEY, diameter, headOwn, keepTheHead } from '../../../src/sim/boss/skylord-la8';
 import { inside, rideTo, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { cueAsks, landFixture, saidAt, turns } from './signs-b-helpers';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests ride a fixture, a second or two the file on a quiet machine, and a whole run on two cores under load
+// has made such files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<SkylordKit>;
 type P = { x: number; y: number };

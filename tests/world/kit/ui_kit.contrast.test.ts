@@ -9,6 +9,12 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, SCREENS, build } from '../../../pipeline/art/ui_kit.mjs';
 import { coloursOf, facesOf, kitOff, offOf, offShare, pairsOf, ratio, wordsOf } from '../../../pipeline/art/ui_kit.contrast.mjs';
 
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
 type Word = { screen: string; file: string; family: string; name: string; style: string; treatment: string; seen: boolean; ink: string | null; ground: string | null; kit: boolean; face: string | null; ratio: number | null; least: number | null; floor: number; rule: string; why: string };
 
 type Made = { register: { parts: Record<string, { file: string; states?: Record<string, string> }>; by_code: Record<string, unknown> }; files: Map<string, Uint8Array> };
@@ -19,7 +25,7 @@ const rules = JSON.parse(readFileSync(join(ROOT, 'src/data/ui/rules.json'), 'utf
 const seen = words.filter((w) => w.seen);
 const say = (w: Word) => `${w.screen}/${w.file}: ${w.name}: ${w.treatment} ${w.ink} on ${w.ground} ${w.face}, ${w.ratio?.toFixed(2)} to 1 under ${w.rule} ${w.floor}`;
 
-describe('the kit\'s words against the kit\'s faces', () => {
+describe('the kit\'s words against the kit\'s faces', { timeout: READS_MS }, () => {
   it('measures by the mathematics of WCAG and reads the floors by name', () => {
     const [black] = coloursOf('#000000');
     const [white] = coloursOf('#fff');

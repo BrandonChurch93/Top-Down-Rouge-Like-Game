@@ -3,6 +3,7 @@
 // placeholder with no `part`; the kit reads the placeholder's name as the asking (pipeline/art/ui_kit.mjs,
 // STOOD_FOR). The binder lays the part on that element: the box as it is, the placeholder's fill, border and
 // words gone, the name's first word gone.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { STOOD_FOR } from '../../pipeline/art/ui_kit.mjs';

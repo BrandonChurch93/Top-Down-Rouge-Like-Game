@@ -1,6 +1,7 @@
 // The measure of the fit test, tested on itself: its sums are HarfBuzz's own whole lines, it breaks a text
 // where a browser does, and a word whose room is made narrower than the word is told as a miss (so a pass of
 // tests/ui/fit.test.ts is a finding, not a silence).
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import text from '../../src/data/text.json';
 import styles from '../../src/data/ui/styles.json';

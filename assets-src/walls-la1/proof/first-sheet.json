@@ -1,0 +1,173 @@
+{
+  "tree": "fcae8fe617b423bba23530eb87eb2d6b0ee55fbc",
+  "made": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "windows": {
+    "wide": {
+      "px_per_L": 80,
+      "face_row_px": 328,
+      "face_row_laid_px": 327.5,
+      "face_col_px": 117,
+      "face_col_laid_px": 120,
+      "merlon_top_row_px": 238,
+      "wall_depth_L": 1.125,
+      "left_wall_from_col_px": 34,
+      "left_wall_wide_L": 1.038,
+      "tower_top_row_px": 194,
+      "tower_tall_L": 1.675,
+      "strip_lower_row_px": 207.5,
+      "top_row_lower_px": 137,
+      "clear_band_L": 1.506,
+      "tower_over_strip_lower_side_L": 0.169,
+      "wall_share_of_clear_band": 0.747,
+      "rule6_depth_L": 5.59375,
+      "rule6_shown_L": 4.09375,
+      "stand_in_face_row_px": 328,
+      "stand_in_face_col_px": 118,
+      "shake_L": {
+        "x": 0,
+        "y": 0,
+        "roll": 0,
+        "amplitudeL": 0
+      },
+      "face_row_summed_less_shake_px": 327.5,
+      "face_col_summed_less_shake_px": 120,
+      "size": [
+        1920,
+        1080
+      ],
+      "stand_in_sha256": "d066475435716a46d13e87ae94d1f6a3d5f2f2b3de5e625bd094a5fe352ab7d7",
+      "working_sha256": "f6539daffd84edd0957aeba0b2ddd255ed8c05478449e882242d86651cd8fd8e",
+      "equal_pixel_for_pixel": false,
+      "pixels_that_differ_share": 0.9999,
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 335,
+      "rider": {
+        "x": -14.599214594157564,
+        "y": -15.432858356856674
+      },
+      "pictures": 317,
+      "stand_ins_left": 6
+    },
+    "phoneUpright": {
+      "px_per_L": 96.44169222903548,
+      "face_row_px": 719,
+      "face_row_laid_px": 719.1625383435533,
+      "face_col_px": 145,
+      "face_col_laid_px": 144.66253834355322,
+      "merlon_top_row_px": 611,
+      "wall_depth_L": 1.12,
+      "left_wall_from_col_px": 43,
+      "left_wall_wide_L": 1.058,
+      "tower_top_row_px": 558,
+      "tower_tall_L": 1.669,
+      "strip_lower_row_px": 574.5,
+      "top_row_lower_px": 378,
+      "clear_band_L": 1.498,
+      "tower_over_strip_lower_side_L": 0.171,
+      "wall_share_of_clear_band": 0.747,
+      "rule6_depth_L": 8.956967227779902,
+      "rule6_shown_L": 7.456967227779902,
+      "stand_in_face_row_px": 719,
+      "stand_in_face_col_px": 145,
+      "shake_L": {
+        "x": 0,
+        "y": 0,
+        "roll": 0,
+        "amplitudeL": 0
+      },
+      "face_row_summed_less_shake_px": 719.16,
+      "face_col_summed_less_shake_px": 144.66,
+      "size": [
+        1179,
+        2556
+      ],
+      "stand_in_sha256": "f78eaea6d246337858889737fd465ba00281a3d74857c51c7405e4d44ffb93b7",
+      "working_sha256": "949894bab8b837e9564ec561f2e9a8e4eb90ae4f99ab272c03bf20d4c34a41d7",
+      "equal_pixel_for_pixel": false,
+      "pixels_that_differ_share": 0.9999,
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 335,
+      "rider": {
+        "x": -14.578644212980576,
+        "y": -15.415698544094814
+      },
+      "pictures": 199,
+      "stand_ins_left": 6
+    }
+  },
+  "joins": {
+    "run_top": [
+      {
+        "join_after_piece": 0,
+        "from_px": 1184,
+        "to_px": 1218,
+        "rows_read": 90,
+        "step": 1.037,
+        "rank": 1634,
+        "of": 3545
+      },
+      {
+        "join_after_piece": 1,
+        "from_px": 2367,
+        "to_px": 2380,
+        "rows_read": 89,
+        "step": 1.051,
+        "rank": 1575,
+        "of": 3545
+      },
+      {
+        "join_after_piece": 2,
+        "from_px": 2,
+        "to_px": 11,
+        "rows_read": 91,
+        "step": 0.869,
+        "rank": 2414,
+        "of": 3545
+      }
+    ],
+    "run_top_greatest_step_of_the_run": 2.818,
+    "run_left": [
+      {
+        "join_after_piece": 0,
+        "from_px": 1207,
+        "to_px": 1236,
+        "rows_read": 97,
+        "step": 0.89,
+        "rank": 2177,
+        "of": 3545
+      },
+      {
+        "join_after_piece": 1,
+        "from_px": 2437,
+        "to_px": 2452,
+        "rows_read": 90,
+        "step": 0.953,
+        "rank": 1958,
+        "of": 3545
+      },
+      {
+        "join_after_piece": 2,
+        "from_px": 13,
+        "to_px": 45,
+        "rows_read": 100,
+        "step": 0.564,
+        "rank": 3384,
+        "of": 3545
+      }
+    ],
+    "run_left_greatest_step_of_the_run": 5.877
+  },
+  "sheet": {
+    "file": "Dusk Knight - map wall first sheet - 3000x3385.jpg",
+    "bytes": 2579064,
+    "quality": 92,
+    "size": [
+      3000,
+      3385
+    ]
+  }
+}

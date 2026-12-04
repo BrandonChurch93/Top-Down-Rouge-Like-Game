@@ -7,6 +7,7 @@
 // reads only, each over the real save: a control that takes a press on the page that saves, and is drawn live
 // on another, takes the press there too. The one rule is src/app/core.ts `shut`, which the composer draws
 // dead (ComposeOptions.shut). What the walks reached is printed, not typed. No number of the game is typed here.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { createCore, SETTINGS_TAB } from '../../src/app/core';
 import type { Core } from '../../src/app/core';

@@ -25,8 +25,11 @@ const REAL_RIDE_MS = 240_000;
 vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 const LAND = 7;
-/** The longest a ride of this file may take on a loaded machine, in ms: a limit of the test. */
-const LONG = 120_000;
+/**
+ * The longest a ride of this file may take on a loaded machine, in ms: a limit of the test, a number of its
+ * own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: at least 240,000 for a test that rides the real loop).
+ */
+const LONG = 240_000;
 const far = (a: { x: number; y: number }, b: { x: number; y: number }) => Math.sqrt((a.x - b.x) * (a.x - b.x) + (a.y - b.y) * (a.y - b.y));
 
 /** A length under which two places are one to this file's reading: a slack of the test, no number of the game. */

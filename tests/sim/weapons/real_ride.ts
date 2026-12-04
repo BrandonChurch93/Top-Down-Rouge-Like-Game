@@ -46,8 +46,23 @@ export function enemiesNoteDepartures(): boolean {
  */
 export const SPLIT = true;
 
-/** The real weapons, with one more weapon in the build from the start. */
-function carrying(item: string, rank: number, form: Form): WeaponsModule {
+/**
+ * A ride asked for with the rider kept whole (the lead's ruling by mail, Dec 4, 2026, 5:53 AM MT: "your ride
+ * keeps the rider whole (as land-rules-ride does), since the test asks the weapon's damage and not the bed
+ * rider's life"). The bed's rider does not dodge: whether he lives to the fight hangs on how the enemies
+ * come at him, which is no weapon's rule (the enemies' agent's mail of Dec 4, 2026, 5:52 AM MT: an elite
+ * that enters by a side landed its Heavy Cleave thrice and the boss's second Giant Hook ended the Stormward's
+ * ride). Every hit still lands as it would: its event, its timers and its count stand; the health alone is
+ * made whole again on every tick.
+ */
+export const WHOLE = true;
+
+/**
+ * The real weapons, with one more weapon in the build from the start. With `whole`, the rider's health is
+ * made whole again on every tick, here in the module's own step (the loop's step 7) and not from outside the
+ * loop, so that the replay, which plays the inputs again through these same modules, does the same.
+ */
+function carrying(item: string, rank: number, form: Form, whole: boolean): WeaponsModule {
   return {
     ...weapons,
     init(state, ctx) {
@@ -55,6 +70,10 @@ function carrying(item: string, rank: number, form: Form): WeaponsModule {
       const slot: Slot = { item, rank, form, since: state.clock.tick, own: {} };
       state.build.weapons.push(slot);
       weapons.rebuild(state, ctx);
+    },
+    fire(state, ctx) {
+      if (whole) state.rider.hp = state.rider.maxHp;
+      weapons.fire(state, ctx);
     },
   };
 }
@@ -99,8 +118,8 @@ export interface Ride {
   rank: number;
   /** The damage the stats count for the weapon: in all, and in the fight; the damage the events tell it dealt to the boss. */
   dealt: number; dealtInFight: number; toBoss: number;
-  /** The rider's health at the end. */
-  hp: number;
+  /** The rider's health at the end, and the hits that landed on him (riderHit) over the ride. */
+  hp: number; hits: number;
   /** The damage the events tell for the weapon (enemyHit), and the whole seconds in which it dealt any. */
   told: number; activeSeconds: number;
   /** Damage a second: over the whole ride, and over the seconds in which it dealt any. */
@@ -128,9 +147,10 @@ export interface Ride {
  * Ride the first level with `item` owned from the start, to the first fight and a checkpoint's time into it.
  * The replay is checked at once, or, in a `split` ride, when the test calls the ride's `again` (a ride among a
  * crowd and its replay each take the machine about as long: apart, each stands within a test's own limit).
+ * With `whole` the rider's health is made whole again on every tick (WHOLE).
  */
-export function ride(item: string, rank: number, form: Form, split = false): Ride {
-  const modules: Modules = { ...buildModules(), weapons: carrying(item, rank, form) };
+export function ride(item: string, rank: number, form: Form, split = false, whole = false): Ride {
+  const modules: Modules = { ...buildModules(), weapons: carrying(item, rank, form, whole) };
   const sim = createSim(start, SEED, 'computer', modules);
   const rider = new ToTheBoss(SEED);
   const state = sim.state;
@@ -143,7 +163,7 @@ export function ride(item: string, rank: number, form: Form, split = false): Rid
   const slot = () => state.build.weapons.find((w) => w.item === item);
 
   const out: Ride = {
-    threw: null, fightAt: -1, endTick: 0, route: null, slots: 0, rank, dealt: 0, dealtInFight: 0, toBoss: 0, hp: 0, told: 0, activeSeconds: 0,
+    threw: null, fightAt: -1, endTick: 0, route: null, slots: 0, rank, dealt: 0, dealtInFight: 0, toBoss: 0, hp: 0, hits: 0, told: 0, activeSeconds: 0,
     perSecond: 0, perActiveSecond: 0, startRow: rowOf(rank, form), endRow: rowOf(rank, form), replay: null, again: null,
     curse: { bursts: 0, ofKilled: 0, ofBoss: 0, ofNeither: 0, clearedCursed: 0, removedCursed: 0, clearings: 0, cleared: 0 },
   };
@@ -161,6 +181,7 @@ export function ride(item: string, rank: number, form: Form, split = false): Rid
       let clearing = false;
       for (const e of report.events) {
         if (e.type === 'enemyKilled') killed.add(e.id);
+        if (e.type === 'riderHit') out.hits += 1;
         if (e.type === 'enemyHit' && e.weapon === item) {
           out.told += e.amount;
           if (bosses.has(e.id)) out.toBoss += e.amount;
@@ -255,7 +276,7 @@ export function replayed(r: Ride | null): void {
 export function line(item: string, form: Form, r: Ride): string {
   return [
     `${item} ${form}: fight at tick ${r.fightAt}, stopped at ${r.endTick}${r.route ? ` (${r.route})` : ''}; rank ${r.rank}, ${r.slots} weapons`,
-    `dealt ${r.dealt.toFixed(1)} (in the fight ${r.dealtInFight.toFixed(1)}, to the boss ${r.toBoss.toFixed(1)}); rider's health ${r.hp.toFixed(1)}; a second ${r.perSecond.toFixed(2)}, an active second ${r.perActiveSecond.toFixed(2)} of ${r.activeSeconds}`,
+    `dealt ${r.dealt.toFixed(1)} (in the fight ${r.dealtInFight.toFixed(1)}, to the boss ${r.toBoss.toFixed(1)}); rider's health ${r.hp.toFixed(1)}, hits on him ${r.hits}; a second ${r.perSecond.toFixed(2)}, an active second ${r.perActiveSecond.toFixed(2)} of ${r.activeSeconds}`,
     `rows ${r.startRow.label} ${r.startRow.one}/${r.startRow.crowd} to ${r.endRow.label} ${r.endRow.one}/${r.endRow.crowd}`,
     `replay ${r.replay ? `${r.replay.equal} at ${r.replay.checkpoints} checkpoints` : 'not run'}`,
     `curse ${JSON.stringify(r.curse)}`,

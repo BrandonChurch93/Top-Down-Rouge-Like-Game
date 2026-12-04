@@ -10,7 +10,7 @@ import type { Enemy, Hazard, SimEvent, State } from '../../../src/sim/contract/i
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, FLASHING_WORDS, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, MARK_OVERLAP_PAINT, veteranFromLevel } from '../../../src/scenes/level/kinds';
+import { FLAG, FLASHING_WORDS, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, MARK_OVERLAP_PAINT, veteranFromLevel, isKnight } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, windowPx } from './run';
@@ -105,7 +105,7 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
     // And they lie under every body: no body of the list comes before the last mark.
     const list = model.list(state, 0);
     const lastMark = Math.max(...drawn.map((it) => list.indexOf(it)));
-    const firstBody = list.findIndex((it) => it.kind === 'enemy' || it.kind === 'rider');
+    const firstBody = list.findIndex((it) => it.kind === 'enemy' || isKnight(it));
     expect(firstBody).toBeGreaterThan(lastMark);
   });
 

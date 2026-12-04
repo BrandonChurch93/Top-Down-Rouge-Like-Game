@@ -1,0 +1,71 @@
+{
+ "sheet": "Dusk Knight - Gold after a rise, the edge that reads as a line, the look as built beside two offers on the palest and the darkest floor, wide window and upright phone, beside an elite and in the game's own cut, nothing built - 2797x3840.jpg",
+ "bytes": 2944757,
+ "pick": "side",
+ "side": {
+  "fallL": 0.26,
+  "curve": 1.3,
+  "smoothL": 0.02,
+  "fromDeg": 20,
+  "least": 0.4,
+  "shadeL": 0.1,
+  "shadeDeepL": 0.03,
+  "narrow": 0.4,
+  "legsL": [
+   0.34,
+   0.46
+  ]
+ },
+ "broken": {
+  "fallL": 0.1,
+  "curve": 1.4,
+  "low": 0.0,
+  "high": 0.3,
+  "deep": 1.5,
+  "waves": [
+   [
+    4.3,
+    0.4,
+    0.3
+   ],
+   [
+    5.9,
+    1.9,
+    1.7
+   ],
+   [
+    7.1,
+    2.8,
+    4.1
+   ],
+   [
+    8.6,
+    5.0,
+    5.2
+   ]
+  ]
+ },
+ "levers": {
+  "built": {},
+  "side": {},
+  "broken": {}
+ },
+ "tree": "Floor rows: agent/world-rider-21 at ab48ee51 (RIDER 21 as handed in), own ride of la1-1-none-seed-0, the rise and the ring by the page's hand, tick 60 (the breath's most).",
+ "elite": "a never-pushed union of trial/tw bc913752, this rev ab48ee51, the contract's e35df71d, the data's f4c4c575, the scene's 6ea7523e; own ride of la1-1-all-seed-0; the ring is the scene's item",
+ "eliteTick": 59,
+ "gameTick": 29,
+ "eye": "MY EYE AT THE SHEET (the test is the lead's eye): beside the elite at 100 percent offer 1 is not taken for a rim: the elite has a thin gold line round the whole of it, he stands in his own dark edge with gold on plume, shoulder, cape's upper fold, lance, crest and croup alone. At 300 percent there is no band of even width: the gold lies in separate pieces, none on the legs (counted below). In the game's own cut the ring is read at once; over him the gold is thin, a few flecks among the weapons' lights: the rev makes the rising light richer close behind him and over him (BUILD-48).",
+ "faults": "WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md). As built: one thing reads as another (a gold outline, the elite's sign). Offer 1: the plume and the cape's upper fold turn from red toward gold while it lasts (does not match the approved picture); at 100 percent his own gold is quiet and hard to find under the weapons' lights; the mane and the tail are gold over half their depth (flat). Offer 2: one thing reads as another (yellow blots, a dashed outline); beside an elite it still shares the gold on the contour.",
+ "measured": [
+  "wide window 1920x1080, palest floor, offer `side` against the look as built: the stills differ in 5,793 pixels with ring and flecks, in 5,805 with the body alone; the body's light on the still (against none): 1,747 pixels in 10 separate pieces, 0 of them on the legs (the lowest 0.3 L); as built 4,552 pixels in 1 piece, 943 on the legs",
+  "wide window 1920x1080, palest floor, offer `broken` against the look as built: the stills differ in 5,486 pixels with ring and flecks, in 5,535 with the body alone; the body's light on the still (against none): 2,145 pixels in 48 separate pieces, 465 of them on the legs (the lowest 0.3 L); as built 4,552 pixels in 1 piece, 943 on the legs",
+  "wide window 1920x1080, darkest floor, offer `side` against the look as built: the stills differ in 5,805 pixels with ring and flecks, in 5,808 with the body alone; the body's light on the still (against none): 1,747 pixels in 10 separate pieces, 0 of them on the legs (the lowest 0.3 L); as built 4,559 pixels in 1 piece, 945 on the legs",
+  "wide window 1920x1080, darkest floor, offer `broken` against the look as built: the stills differ in 5,496 pixels with ring and flecks, in 5,536 with the body alone; the body's light on the still (against none): 2,147 pixels in 48 separate pieces, 465 of them on the legs (the lowest 0.3 L); as built 4,559 pixels in 1 piece, 945 on the legs",
+  "upright phone 1179x2556, palest floor, offer `side` against the look as built: the stills differ in 8,485 pixels with ring and flecks, in 8,472 with the body alone; the body's light on the still (against none): 2,526 pixels in 10 separate pieces, 0 of them on the legs (the lowest 0.3 L); as built 6,652 pixels in 1 piece, 1,406 on the legs",
+  "upright phone 1179x2556, palest floor, offer `broken` against the look as built: the stills differ in 8,031 pixels with ring and flecks, in 8,071 with the body alone; the body's light on the still (against none): 3,139 pixels in 50 separate pieces, 708 of them on the legs (the lowest 0.3 L); as built 6,652 pixels in 1 piece, 1,406 on the legs",
+  "upright phone 1179x2556, darkest floor, offer `side` against the look as built: the stills differ in 8,507 pixels with ring and flecks, in 8,490 with the body alone; the body's light on the still (against none): 2,536 pixels in 10 separate pieces, 0 of them on the legs (the lowest 0.3 L); as built 6,615 pixels in 1 piece, 1,464 on the legs",
+  "upright phone 1179x2556, darkest floor, offer `broken` against the look as built: the stills differ in 8,019 pixels with ring and flecks, in 8,064 with the body alone; the body's light on the still (against none): 3,124 pixels in 49 separate pieces, 737 of them on the legs (the lowest 0.3 L); as built 6,615 pixels in 1 piece, 1,464 on the legs",
+  "beside an elite, wide window, tick 59 of a rise by the rules: the offers differ from the look as built in 5,845 pixels (`side`) and 5,457 pixels (`broken`); by more than 8 of 255 only within 130 by 115 px round (950, 531), his own picture; outside it 116 pixels differ, by 1 of 255 at the most (the offer's pack is another lossy sheet)",
+  "the sheet is a JPEG of quality 82 with no colour subsampling: its PNG is over 3,000,000 B"
+ ]
+}

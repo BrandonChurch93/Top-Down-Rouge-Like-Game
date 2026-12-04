@@ -5,6 +5,7 @@
 // The two pages of a test share one store and one stand-in of the browser's locks and channel, the parts
 // src/app/save/claim.ts names WebLocks and WebChannel (as tests/app/save/tabs.test.ts makes them).
 // No number of the game is typed here.
+import '../ui/fit/limit-loop';
 import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';

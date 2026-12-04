@@ -552,7 +552,10 @@ function blight(m: M, stage: number, own: JsonObject): void {
   if (stage >= 3) {
     const [range, spread, most, rearm] = tuple('blight', 3);
     for (const k of m.kills) {
-      if (!k.rotted || dist(k, at) > range! * m.pw.G || m.now < ownNumber(own, 'spreadAt', m.now)) continue;
+      // A true death alone (BALANCE-build.md l.163, "On death of a truly Rotted enemy", "No direct burst or
+      // kill-equivalent proc"; the manager's BUILD-53 point 9): a health step a boss or a giant lives through
+      // is a kill effect and no death, and spreads nothing; its own death spreads as any body's.
+      if (!k.died || !k.rotted || dist(k, at) > range! * m.pw.G || m.now < ownNumber(own, 'spreadAt', m.now)) continue;
       own['spreadAt'] = m.now + m.ctx.ticks(rearm!);
       beat(f, 'fire', k);
       for (const e of open(m, nearestFirst(foes(m.state), k, spread! * m.pw.G), k).slice(0, most)) mark(e);

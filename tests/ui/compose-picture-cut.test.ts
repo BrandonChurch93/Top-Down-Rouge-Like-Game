@@ -4,6 +4,7 @@
 // tile of the Codex's Armoury at the list's foot), and a fade would be squeezed. So such a plate keeps its box
 // and carries the part in sight, as a bordered plate does (work/OWED.md O876). The boxes are made up from the
 // window's own touch cell; the item is the data's first; no number of the game is typed.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';

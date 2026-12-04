@@ -2,10 +2,18 @@
 // who does what the cards ask of him and against a rider who only kites (the lead's question of 7:06 PM, Dec 2).
 // The rider here is the stub, moved by the test at knight_ride_speed_L_s; the module's wall holds him.
 // Every expected number is computed from the data: the settings, the kit cards, the card Giant Hook.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bossBody, bossFixture, enter, events, hookMeasure, own, planNumber, rideTo, tick, tickWithWall } from './helpers';
 import type { BossFixture } from './helpers';
 import type { Vec } from '../../../src/sim/contract/index';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 type Steer = (f: BossFixture) => Vec;
 

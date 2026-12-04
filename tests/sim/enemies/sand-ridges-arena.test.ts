@@ -4,7 +4,7 @@
 // hand, then in the game's own boss module (the lords' index: a middle fight of the rule's land and the land's lord) with
 // the enemies' module and the field's own barriers, tick by tick in the loop's order.
 // Every number is read from the data: the card's measures, the level's rows, the fight's own ticks.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { makeFixture, stubModules } from '../../../src/sim/contract/index';
 import type { Barrier, BossFight, BossStage, Enemy, Fixture, Hazard, LevelId, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { lords } from '../../../src/sim/boss/lords/index';
@@ -14,6 +14,13 @@ import { ruleInPlay, siteFree } from '../../../src/sim/enemies/landrule';
 import { RIDGE, RIDGE_CARRIERS, RIDGE_RULE, atBoundary, ridgeMeasures, ridges } from '../../../src/sim/enemies/ridges';
 import { makeBed } from './ridges-bed';
 import type { Bed } from './driver';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const CARD = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
 /** The rule's land, read from its card's heading. */
