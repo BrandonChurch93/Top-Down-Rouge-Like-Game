@@ -131,6 +131,12 @@ export interface BombardierSeams extends BeatSeams {
   staggers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { openS: number; blast?: boolean } | null;
   /** Asked when an attack's recovery would begin: it stands open for the seconds in the recovery's place. */
   recovers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): { openS: number } | null;
+  /**
+   * Told of a Rise again ('rose': the role has spent its marks and begun its rest) and of the fight's end
+   * ('died'), each once and apart: what a signature raised or keeps waiting for the whole fight is its own
+   * to lower then (LA4-scorched-wastes.md l.70; LA3-blighted-mire.md l.85 "vent once per fight").
+   */
+  ended?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, why: 'rose' | 'died'): void;
 }
 
 interface Card {
@@ -1097,6 +1103,12 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.rose = true;
       body.vel.x = 0;
       body.vel.y = 0;
+      seamsFor(state)?.ended?.(state, ctx, fight, body, 'rose');
+    },
+
+    /** The Bombardier dies: its land's signature is told (ended). The role keeps nothing that outlives it. */
+    died(state, ctx, fight, body) {
+      seamsFor(state)?.ended?.(state, ctx, fight, body, 'died');
     },
 
     /** A hit on the Bombardier's own body goes to its signature's `hit` (beat.ts). */
