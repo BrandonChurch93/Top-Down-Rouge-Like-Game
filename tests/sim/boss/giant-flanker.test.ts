@@ -3,7 +3,7 @@
 // the Cut-in, the three lanes of the Pounce Chain and their timeline, the lane cancelled where it leaves no
 // way out, the slot of a place whose When does not hold, and the giants of every land that are made of it.
 // Every expected number is read from the data: the settings, the two cards' named measures, the card's words.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { enemyCardNumber, kitCard, kitCardDurationS, kitCardNumber, kitNumber, levels, proseNumber } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import { kitOf } from '../../../src/sim/boss/kit';
@@ -11,6 +11,14 @@ import type { LungeTold } from '../../../src/sim/boss/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
 import { NEAR, at, bossBody, bossFixture, enter, events, inside, own, rideTo, tick, tickWithHits, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const CUT_IN = 'Giant Cut-in, inherited giant Pack Flanker move';
 const cut = (field: string, name: string): number => enemyCardNumber(CUT_IN, field, name);

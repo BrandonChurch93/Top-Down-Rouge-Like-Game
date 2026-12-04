@@ -12,13 +12,20 @@
 // moment that waits on another's work.
 //
 // Nothing of the game is typed here: the rows, the keys, the bodies and the names are read from the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundTrigger, soundTriggers } from '../../../../src/data/index';
 import type { SoundTriggerLine } from '../../../../src/data/index';
 import { ATTACK_BEATS } from '../../../../src/sim/contract/index';
 import type { SimEvent } from '../../../../src/sim/contract/index';
 import { hasLord } from '../../../../src/sim/boss/lords/frame';
 import { hit, lordBody, lordFixture, own, warn } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** The lords of this file: lands 1 to 4. The lords of lands 5 to 8 are their owner's to add. */
 const LANDS = [1, 2, 3, 4].filter((land) => hasLord(land));

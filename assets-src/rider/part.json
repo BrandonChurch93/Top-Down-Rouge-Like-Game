@@ -35,6 +35,15 @@
       "from": "original/t2_rider.png"
     },
     {
+      "name": "rim-knight",
+      "file": "rim/knight.png",
+      "anchor": [
+        276.0,
+        579.0
+      ],
+      "from": "original/t2_rider.png"
+    },
+    {
       "name": "fall-1",
       "file": "keys/fall-1.png",
       "anchor": [
@@ -55,6 +64,15 @@
     {
       "name": "flash-fall-1",
       "file": "flash/fall-1.png",
+      "anchor": [
+        703.5,
+        806.37
+      ],
+      "from": "original/t4_fall.png"
+    },
+    {
+      "name": "rim-fall-1",
+      "file": "rim/fall-1.png",
       "anchor": [
         703.5,
         806.37
@@ -89,6 +107,15 @@
       "from": "original/t4_fall.png"
     },
     {
+      "name": "rim-fall-2",
+      "file": "rim/fall-2.png",
+      "anchor": [
+        716.63,
+        285.42
+      ],
+      "from": "original/t4_fall.png"
+    },
+    {
       "name": "cape-1",
       "file": "keys/cape-1.png",
       "anchor": [
@@ -109,6 +136,15 @@
     {
       "name": "flash-cape-1",
       "file": "flash/cape-1.png",
+      "anchor": [
+        732.98,
+        126.35
+      ],
+      "from": "original/t1_rider.png"
+    },
+    {
+      "name": "rim-cape-1",
+      "file": "rim/cape-1.png",
       "anchor": [
         732.98,
         126.35
@@ -143,6 +179,15 @@
       "from": "original/t1_rider.png"
     },
     {
+      "name": "rim-cape-2",
+      "file": "rim/cape-2.png",
+      "anchor": [
+        767.1,
+        95.57
+      ],
+      "from": "original/t1_rider.png"
+    },
+    {
       "name": "cape-3",
       "file": "keys/cape-3.png",
       "anchor": [
@@ -163,6 +208,15 @@
     {
       "name": "flash-cape-3",
       "file": "flash/cape-3.png",
+      "anchor": [
+        700.77,
+        73.12
+      ],
+      "from": "original/t1_rider.png"
+    },
+    {
+      "name": "rim-cape-3",
+      "file": "rim/cape-3.png",
       "anchor": [
         700.77,
         73.12
@@ -197,6 +251,15 @@
       "from": "original/t3_cape.png"
     },
     {
+      "name": "rim-cape-hang-1",
+      "file": "rim/cape-hang-1.png",
+      "anchor": [
+        561.43,
+        54.61
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
       "name": "cape-hang-2",
       "file": "keys/cape-hang-2.png",
       "anchor": [
@@ -224,6 +287,15 @@
       "from": "original/t3_cape.png"
     },
     {
+      "name": "rim-cape-hang-2",
+      "file": "rim/cape-hang-2.png",
+      "anchor": [
+        550.82,
+        54.16
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
       "name": "cape-hang-3",
       "file": "keys/cape-hang-3.png",
       "anchor": [
@@ -244,6 +316,15 @@
     {
       "name": "flash-cape-hang-3",
       "file": "flash/cape-hang-3.png",
+      "anchor": [
+        403.16,
+        52.22
+      ],
+      "from": "original/t3_cape.png"
+    },
+    {
+      "name": "rim-cape-hang-3",
+      "file": "rim/cape-hang-3.png",
       "anchor": [
         403.16,
         52.22

@@ -76,8 +76,8 @@
 //   data names them since its DV16 (main 4d7e88cd). On a data set with no `align_s` or no `reform_s` the rings
 //   never swing and the square never turns; with no `post_clear_L` no post waits for the knight to clear it.
 import { cos, hypot } from '../../core/math';
-import type { AnyShape, BossFight, BossRing, Bounds, Ctx, Enemy, Json, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
-import { leftOf, rightOf, solidGap, solidsOf } from '../contract/index';
+import type { AnyShape, BossFight, BossRing, Bounds, Ctx, Enemy, HazardShape, Json, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import { isHoled, leftOf, rightOf, solidGap, solidsOf, touchesHoled } from '../contract/index';
 import { sayMoment } from './beats';
 import { dist, laySignOwn, namedOrNull, signOwn, unitOf } from './role';
 import type { Signature } from './role';
@@ -205,6 +205,15 @@ function holds(shape: AnyShape, p: Vec): boolean {
   }
 }
 
+/**
+ * True when a hazard's shape holds a place: "does this place hurt". A shape with a hole (contract 3C,
+ * src/sim/contract/types.ts, HoledShape) holds it where its whole does and the place does not lie in the
+ * hole: the hole is tested, not filled (shapes.ts, touchesHoled). A place is a point: it has no radius.
+ */
+function hurts(shape: HazardShape, p: Vec): boolean {
+  return isHoled(shape) ? touchesHoled(shape, p.x, p.y, 0, (whole) => holds(whole, p)) : holds(shape, p);
+}
+
 /** The two ends and the middle of a side of the square about `c`. */
 function sidePlaces(c: Vec, half: number, side: number): Vec[] {
   const n = outOf(side);
@@ -216,7 +225,7 @@ function sidePlaces(c: Vec, half: number, side: number): Vec[] {
 /** True when a side lies in a live mark: at its middle or at either end (l.173). */
 function inLiveMark(state: State, c: Vec, half: number, side: number): boolean {
   const places = sidePlaces(c, half, side);
-  return state.hazards.some((h) => h.phase === 'live' && places.some((p) => holds(h.shape, p)));
+  return state.hazards.some((h) => h.phase === 'live' && places.some((p) => hurts(h.shape, p)));
 }
 
 /**

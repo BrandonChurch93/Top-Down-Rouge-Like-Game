@@ -39,7 +39,7 @@ NAME, KEY, REF, LONG = P.NAME, P.KEY, P.en1_2, lambda im: im.width
 
 def cut(still, length, zoom):
     h = still['handed']
-    size = length * still['pxPerL']
+    size = length * lp.S.camera(still)['pxPerL']
     w = round(FRAME * size)
     x, y = round(h['px'] - w / 2), round(h['py'] - LIFT * size - w / 2)
     im = Image.open(os.path.join(P.ROOT, still['file'])).convert('RGB').crop((x, y, x + w, y + w))
@@ -71,8 +71,8 @@ def main():
         # the proof that the attack's stills are not one still again (body-common/differ.py): each differs from the one before
         for i in range(1, len(tiles)):
             lp.must_differ(tiles[i - 1], tiles[i], f'{NAME}, {window}: still {i} and still {i + 1} of the attack')
-        fig, px = lp.S.at_length(ref, length * own[0]['pxPerL'], UPRIGHT, DARK, f'{NAME}, {window}, {KEY}')
-        got[window] = (px, length * own[0]['pxPerL'])
+        fig, px = lp.S.at_length(ref, length * lp.S.camera(own[0])['pxPerL'], UPRIGHT, DARK, f'{NAME}, {window}, {KEY}')
+        got[window] = (px, length * lp.S.camera(own[0])['pxPerL'])
         rows.append(row_of([fig, *tiles]))
     big = [cut(s, length, ZOOM) for s in stills if s['window'] == 'wide' and s['painter'] == 'on']
     if big:

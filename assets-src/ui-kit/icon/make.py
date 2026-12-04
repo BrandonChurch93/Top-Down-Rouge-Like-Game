@@ -21,7 +21,7 @@ THE EXPORTS (the ruling's list), each cut from the master by Lanczos:
     play-icon-512.png             Google Play: 512 x 512, 32 bits a pixel (RGBA, every alpha whole), sRGB
     adaptive-foreground-432.png   Android adaptive: the master at 83.3 percent in the middle of 432 x 432, nothing round it
     adaptive-background-432.png   Android adaptive: 432 x 432 of #05080D
-    adaptive-monochrome-432.png   Android adaptive: the helmet's silhouette in one colour, laid as the foreground is
+    adaptive-monochrome-432.png   Android adaptive: the helm with its plume in one colour, the eye slit a hole, laid as the foreground is
   web/    (shipped by the kit under assets/ui/icon/)
     icon-maskable-512.png, icon-maskable-192.png, icon-any-512.png, icon-any-192.png
     apple-touch-icon.png (180), favicon-32.png, favicon-16.png, favicon.ico (16, 32, 48)
@@ -29,12 +29,18 @@ The maskable and the any pictures are the same full square (the ruling's measure
 slit and plume clasp lie whole inside the 40 percent circle of the square as it is), kept as two files so
 that a manifest never names one entry for both purposes.
 
-THE MONOCHROME LAYER: the helmet is found on the master by colour, nothing drawn (see `helmet`): what is
-neither the crimson nor the dark field, the piece of it that holds the picture's middle, its holes filled and
-its edge smoothed. A fresh eye's faults of it stand in RECIPE.md.
+THE MONOCHROME LAYER ("a single-colour helmet silhouette monochrome layer"): the helm with its plume, cut alone
+(see `helmet`). NOTHING OF IT IS GENERATED. Its outline against the dark field is found on the master by colour:
+what is not the field. Where colour cannot tell the helm from what it touches, a mask cut BY HAND from the
+original says it, four shapes typed here in px of the original: CUT, the line under the helm (the plume's foot,
+the helm's back edge, the bevor, the chin) below which the cloak, the pauldron and the shoulder plate are left
+out; BACK and BEVOR, the helm's two parts that lie in shadow and read as the field; SLIT, the eye slit, cut out
+as a hole. The layer before this (KIT 16) took the metal by colour alone, closed its bays and filled its holes:
+the manager read it as a blob and no helmet (the lead's mail of Dec 4, 2026, 1:58 AM MT). The script stops if
+the slit is not one hole inside the ink.
 
 Needs Pillow, numpy, scipy. Reads no clock and no random number. NEAR, RIM, GROW, SEAM, INK and the helmet's
-finding are this script's own; the other numbers are the ruling's and say so.
+finding and hand-cut shapes are this script's own; the other numbers are the ruling's and say so.
 """
 import hashlib, io, json, os, sys
 import numpy as np
@@ -56,13 +62,30 @@ LAYER, SHARE, GROUND = 432, 0.833, '#05080D'   # "432x432 ... foreground scaled 
 ICO = (16, 32, 48)          # "favicon.ico (16x16, 32x32, 48x48)" (SCREENS-menus.md l.441)
 # this script's own
 NEAR, RIM, GROW, SEAM = 10, 3, 4, 8
-# the helmet's finding: a pixel is crimson where its red is RED times its green and its blue (and over DARK), the
-# field where nothing of it is over DARK or where it is bluish and under HAZE; the metal is joined over JOIN px,
-# cleaned of pieces under CLEAN px, the piece with the most metal in the MIDDLE share of the square is taken,
-# its bays under ROUND px closed, its holes filled, its edge smoothed over SOFT px
-RED, DARK, HAZE, JOIN, CLEAN, MIDDLE, ROUND, SOFT = 1.6, 70, 150, 6, 4, 0.32, 16, 6
+# the helm's finding: a pixel is the field where nothing of it is over DARK or where it is bluish and under HAZE;
+# what is not the field, with BACK and BEVOR, above CUT, is joined over JOIN px and cleaned of threads under
+# CLEAN px; pieces under PIECE px are dropped, the holes filled, SLIT cut out, the edge smoothed over SOFT px
+DARK, HAZE, JOIN, CLEAN, PIECE, SOFT = 70, 150, 8, 3, 400, 2
+# THE MASK CUT BY HAND FROM THE ORIGINAL, in px of the original (x, y from its upper left corner; the helm's
+# pixels of the master are the original's own, they lie inside the ruling's radius or far from the grey).
+# CUT: left to right, the line under the plume's foot, down the helm's back edge, along the bevor's lower edge
+# to the notch between bevor and visor, and under the chin's tip; all above it is looked at, nothing below it.
+CUT = [(0, 700), (270, 674), (300, 667), (381, 668), (432, 676), (457, 683), (483, 694), (508, 708), (534, 728), (556, 753), (577, 784), (586, 812), (592, 829),
+       (646, 845), (696, 864), (734, 884), (752, 905), (764, 926), (768, 893), (800, 893), (830, 905), (862, 930), (1254, 930)]
+# SLIT: the eye slit of the visor, a hole in the silhouette.
+SLIT = [(701, 568), (755, 574), (805, 581), (855, 593), (905, 605), (955, 620), (990, 634), (1002, 646), (996, 656), (975, 672), (960, 678), (930, 670), (900, 662),
+        (880, 658), (855, 650), (800, 640), (755, 625), (730, 615), (712, 607), (701, 598)]
+# BACK: the back of the helm's skull and its tail, in shadow under the plume.
+BACK = [(487, 407), (457, 430), (430, 453), (412, 477), (400, 500), (387, 533), (373, 567), (371, 582), (390, 584), (387, 620), (380, 653), (378, 664), (381, 668),
+        (432, 676), (457, 683), (483, 694), (508, 708), (534, 728), (556, 753), (577, 784), (600, 700), (640, 420), (640, 362), (540, 385)]
+# BEVOR: the plate under the visor, in the visor's shadow.
+BEVOR = [(589, 790), (589, 821), (646, 838), (696, 857), (734, 876), (757, 897), (762, 919), (759, 884), (750, 830), (700, 795), (650, 763), (600, 731), (585, 760)]
 INK = (255, 255, 255)
 PART = {'name': 'app.icon', 'file': 'icon/icon-any-512.png'}
+
+MONO = {}
+USE = ('A WORKING PICTURE, NOT APPROVED, shown to Brandon as that. The icon goes into nothing sold and no store listing before Brandon has named the account\'s plan; '
+       'nothing more is generated for it before then; it is outside the look sample of Decision 132 (Partner\'s ruling, by the lead\'s mail of Dec 4, 2026, 2:03 AM MT).')
 
 rgb = lambda h: tuple(int(h[i:i + 2], 16) for i in (1, 3, 5))
 sha = lambda b: hashlib.sha256(b).hexdigest()
@@ -105,21 +128,39 @@ def master():
     return Image.fromarray(made, 'RGB'), counts
 
 
+def shape(points):
+    """A hand-cut shape of the original as a mask of the square."""
+    from PIL import ImageDraw
+    m = Image.new('L', (SIDE, SIDE), 0)
+    ImageDraw.Draw(m).polygon(points, fill=255)
+    return np.asarray(m) > 0
+
+
 def helmet(img):
-    """The helmet's silhouette on the master: True where it stands."""
+    """The silhouette of the helm with its plume on the master: True where it stands; the eye slit is a hole."""
     c = np.asarray(img).astype(np.float64)
     r, b, top = c[..., 0], c[..., 2], c.max(axis=2)
-    crimson = (r > c[..., 1] * RED) & (r > b * RED) & (r > DARK)
     field = (top < DARK) | ((b >= r) & (top < HAZE))
-    metal = ndimage.binary_opening(ndimage.binary_closing(~crimson & ~field, iterations=JOIN), iterations=CLEAN)
-    lab, _ = ndimage.label(metal)
-    lo, hi = round(SIDE * (0.5 - MIDDLE / 2)), round(SIDE * (0.5 + MIDDLE / 2))
-    middle = lab[lo:hi, lo:hi]
-    if not (middle > 0).any():
-        raise SystemExit('no metal in the picture\'s middle: the helmet is not found')
-    piece = np.pad(lab == np.bincount(middle[middle > 0]).argmax(), ROUND + 2)
-    piece = ndimage.binary_fill_holes(ndimage.binary_closing(piece, iterations=ROUND))[ROUND + 2:-ROUND - 2, ROUND + 2:-ROUND - 2]
-    return ndimage.gaussian_filter(piece.astype(np.float64), SOFT) >= 0.5
+    above = shape(CUT + [(SIDE, 0), (0, 0)])
+    figure = (~field | shape(BACK) | shape(BEVOR)) & above
+    figure = ndimage.binary_closing(np.pad(figure, 2 * JOIN), iterations=JOIN)[2 * JOIN:-2 * JOIN, 2 * JOIN:-2 * JOIN]
+    figure = ndimage.binary_opening(figure, iterations=CLEAN)
+    lab, n = ndimage.label(figure)
+    sizes = np.bincount(lab.ravel())
+    whole = ndimage.binary_fill_holes(np.isin(lab, [i for i in range(1, n + 1) if sizes[i] >= PIECE]))
+    slit = shape(SLIT)
+    if not whole[ndimage.binary_dilation(slit, iterations=SOFT * 2)].all():
+        raise SystemExit('the eye slit does not lie inside the helm: the helm is not found')
+    soft = lambda m: ndimage.gaussian_filter(m.astype(np.float64), SOFT) >= 0.5
+    return soft(whole) & ~soft(slit)
+
+
+def holes(ink):
+    """The pixels with no ink that the border does not reach, and how many pieces they are."""
+    lab, n = ndimage.label(~ink)
+    edge = np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))
+    inner = [i for i in range(1, n + 1) if i not in edge]
+    return int(np.isin(lab, inner).sum()), len(inner)
 
 
 def exports(img):
@@ -132,6 +173,11 @@ def exports(img):
     shape = Image.fromarray((helmet(img) * 255).astype(np.uint8), 'L').resize((box, box), Image.LANCZOS).point(lambda a: 255 if a >= 128 else 0)
     mono = Image.new('RGBA', (LAYER, LAYER), INK + (0,))
     mono.paste(Image.merge('RGBA', [Image.new('L', (box, box), c) for c in INK] + [shape]), (lead, lead))
+    inked = np.asarray(mono)[..., 3] > 0
+    slit_px, slits = holes(inked)
+    if slits != 1:
+        raise SystemExit(f'the monochrome layer holds {slits} holes, not the eye slit alone')
+    MONO.update({'ink_px': int(inked.sum()), 'slit_px': slit_px})
     ico = io.BytesIO()
     cut(max(ICO)).save(ico, 'ICO', sizes=[(s, s) for s in ICO])
     web = lambda name: f'icon/{name}'
@@ -140,7 +186,7 @@ def exports(img):
         ('store/play-icon-512.png', png(cut(512).convert('RGBA')), 512, 'Google Play Store listing: 32 bits a pixel, every alpha whole, at or under 1024 KB', None),
         ('store/adaptive-foreground-432.png', png(fore), LAYER, f'Android adaptive icon, foreground: the master at {SHARE * 100:.1f} percent ({box} px) in the middle', None),
         ('store/adaptive-background-432.png', png(Image.new('RGB', (LAYER, LAYER), rgb(GROUND))), LAYER, f'Android adaptive icon, background: {GROUND}', None),
-        ('store/adaptive-monochrome-432.png', png(mono), LAYER, 'Android adaptive icon, monochrome: the helmet\'s silhouette in one colour, laid as the foreground is', None),
+        ('store/adaptive-monochrome-432.png', png(mono), LAYER, 'Android adaptive icon, monochrome: the silhouette of the helm with its plume in one colour, the eye slit a hole, laid as the foreground is', None),
         ('web/icon-maskable-512.png', png(cut(512)), 512, 'web app manifest, purpose maskable', web('icon-maskable-512.png')),
         ('web/icon-maskable-192.png', png(cut(192)), 192, 'web app manifest, purpose maskable', web('icon-maskable-192.png')),
         ('web/icon-any-512.png', png(cut(512)), 512, 'web app manifest, purpose any', web('icon-any-512.png')),
@@ -163,12 +209,16 @@ def main():
         'note': 'Written by `python3 assets-src/ui-kit/icon/make.py`; never by hand. The app\'s icon: the master (the original everywhere but its grey mask, the take there) and the exports of the ruling\'s list, each by its bytes and sha256. `ships` is the file\'s place under assets/ui/ in the built site; a file without it stays beside the sources (the stores\' files).',
         'ruling': RULING,
         'status': 'not approved',
+        'use': USE,
         'keep_radius_px': KEEP, 'grey': GREY, 'corner_px': CORNER,
         'original': {'file': ORIGINAL, 'sha256': sha(open(os.path.join(SRC, ORIGINAL), 'rb').read()), 'size': [SIDE, SIDE]},
         'take': {'file': TAKE, 'sha256': sha(open(os.path.join(SRC, TAKE), 'rb').read()), 'model': MODEL},
         'master': {'file': 'icon/master.png', 'size': [SIDE, SIDE], 'bytes': len(files['master.png']), 'sha256': sha(files['master.png']), **counts,
                    'seam': {'near': NEAR, 'rim_px': RIM, 'grow_px': GROW, 'seam_px': SEAM}},
         'adaptive': {'layer_px': LAYER, 'foreground_share': SHARE, 'foreground_px': round(LAYER * SHARE), 'background': GROUND},
+        'monochrome': {**MONO, 'generated': False,
+                       'made': 'by code and a mask cut by hand from the original (CUT, SLIT, BACK, BEVOR of make.py, in px of the original): the helm with its plume, the eye slit a hole; nothing of it is generated',
+                       'finding': {'dark': DARK, 'haze': HAZE, 'join_px': JOIN, 'clean_px': CLEAN, 'piece_px': PIECE, 'soft_px': SOFT}},
         'part': PART,
         'exports': rows,
     }

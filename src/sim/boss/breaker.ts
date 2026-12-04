@@ -7,7 +7,7 @@
 //
 // A signature keeps its state under its own key of fight.own, plain data, and reads its numbers by name.
 // No number of the game is typed here.
-import type { BossFight, Ctx, DamageClass, Enemy, Hazard, State, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Hazard, State, Vec } from '../contract/index';
 import type { Signature } from './role';
 
 /** What the frame tells a signature of the moment it asks at. */
@@ -23,6 +23,12 @@ export interface BreakerNow {
   extraTellS: number;
   /** The damage of a class at this level before armour, as a hazard carries it (the contract's Hazard.raw). */
   raw(cls: DamageClass): number;
+  /**
+   * The frame's way-out check (ENEMIES-bosses.md l.144; LR29) of marks a signature would lock on this tick,
+   * checked as one mark: true where a knight at `rider` reaches a place that counts in `tellS` less
+   * boss_reach_margin_s. It is the check of every card (index.ts, wayOutOf) and writes nothing.
+   */
+  wayOut(rider: Vec, tellS: number, marks: AnyShape[]): boolean;
 }
 
 /**

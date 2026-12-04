@@ -6,8 +6,9 @@
 // build lays as a lane, at every tick of rides through every phase: its mark is the contract's box of the
 // family its Tell names, and the capsule that is told or hurts lies wholly inside that box. What a test
 // expects is the plan's own line (plan-lords.ts); the rides' counts and places are the test's.
-// NOT HERE: F1 Boreal Sweep (its Tell is a Cone; its beam is a lane in the strike alone) and F5 Glass Faults
-// (two Bolt lines joined at a corner that "never becomes a gap", l.436: no lane drawn in at both ends).
+// F5 Glass Faults' two Bolt lines join at a corner that "never becomes a gap" (l.436): an arm is no lane drawn
+// in at its corner, and its mark is the least box along the arm that holds it whole (geometry.ts, boxRound).
+// NOT HERE: F1 Boreal Sweep (its Tell is a Cone; its beam is a lane in the strike alone).
 import { describe, expect, it } from 'vitest';
 import type { BoxShape, DangerMarkKind, Hazard, Shape } from '../../../../src/sim/contract/index';
 import { enter, kit, lordFixture, rideRound, tick, toPhase } from './helpers';
@@ -16,6 +17,7 @@ import { takeWords } from './plan-lords';
 /** The cards of lands 5 to 8 whose Tell is a lane or a line with a length and a width (ENEMIES-lords.md), by land. */
 const LANES: readonly (readonly [number, string])[] = [
   [5, 'F4. Low Diamonds, The Winter Sovereign'],
+  [5, 'F5. Glass Faults, The Winter Sovereign'],
   [6, 'A1. Furnace Lance, The Ashen Monarch'],
   [6, 'A4. Rake the Furnace, The Ashen Monarch'],
   [7, 'G2. Mirror Court, The Gloaming Queen'],

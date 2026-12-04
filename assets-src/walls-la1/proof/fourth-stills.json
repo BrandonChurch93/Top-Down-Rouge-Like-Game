@@ -1,0 +1,45 @@
+{
+ "made": "python3 assets-src/walls-la1/proof4.py",
+ "quality": 92,
+ "files": [
+  {
+   "file": "Dusk Knight - the map wall drawn in the real level, the upper wall and its gate, wide - 1920x1080.jpg",
+   "from": "walls-wide-gate-in-the-game.png",
+   "px": [
+    1920,
+    1080
+   ],
+   "bytes": 729031
+  },
+  {
+   "file": "Dusk Knight - the map wall drawn in the real level, the upper wall and its gate, upright phone - 1179x2556.jpg",
+   "from": "walls-phoneUpright-gate-in-the-game.png",
+   "px": [
+    1179,
+    2556
+   ],
+   "bytes": 919259
+  },
+  {
+   "file": "Dusk Knight - the map wall drawn in the real level, the upper right corner after the two mends, wide - 1920x1080.jpg",
+   "from": "walls-wide-right-in-the-game.png",
+   "px": [
+    1920,
+    1080
+   ],
+   "bytes": 751532
+  }
+ ],
+ "mends": {
+  "px_that_differ": 25890,
+  "of": 2073600,
+  "box_px": [
+   27,
+   0,
+   1920,
+   1080
+  ],
+  "most_step": 204,
+  "px_that_differ_by_over_24": 9127
+ }
+}

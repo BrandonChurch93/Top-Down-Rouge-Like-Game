@@ -5,6 +5,7 @@
 // was seen is the save's; showing it is this file's. See src/ui/bind.ts for a binder's shape.
 import { bindHud, each, kids } from '../bind';
 import type { Binder } from '../bind';
+import type { RunUi } from '../flow';
 import type { LayoutElement } from '../layouts';
 import { settingNumber } from '../../data/index';
 import type { State } from '../../sim/contract/types';
@@ -177,8 +178,21 @@ export const shownFacts = (elements: LayoutElement[]): LessonFacts => ({
 });
 
 /**
+ * What the run's ui gives of the lessons (the app's, laid as `RunFacts` of src/ui/run-moments.ts; G's mail of
+ * Dec 4, 2026, 2:31 AM MT, TEACH FLOW): `lesson`, the facts but the seen ones (the device that last steered,
+ * the marks' palette, what the window holds), and `lessonsSeen`, the save's. Each field is taken by itself.
+ */
+export interface GivenFacts { lesson?: Partial<Omit<LessonFacts, 'seen'>>; lessonsSeen?: readonly string[] }
+/** The facts a file is shown by: the app's where the run's ui gives them, the shown facts where it gives none. */
+export function factsOf(elements: LayoutElement[], ui: RunUi): LessonFacts {
+  const given = ui as RunUi & GivenFacts;
+  const shown = shownFacts(elements);
+  return { ...shown, ...given.lesson, seen: given.lessonsSeen ?? shown.seen };
+}
+
+/**
  * Over a run: the run's own readings, the warning's own words while a boss's warning stands (the ground's
- * binder, src/ui/binders/boss_warning.ts), and the lessons due. With no run (a moment opened by itself) the
+ * binder, src/ui/binders/boss_warning.ts), and the lessons due by the facts of the run's ui (factsOf). With no run (a moment opened by itself) the
  * file stands as composed. The hand and the chest a moment is composed over stay as the file has them: on a
  * run they are the screens level_up and chest, and the plate is laid over them by the app (lessonNow, show).
  */
@@ -187,5 +201,5 @@ export const bind: Binder = (elements, ctx) => {
   if (state === null) return;
   if (state.boss !== null && state.boss.stage === 'warning') bindWarning(elements, ctx);
   else { hudKeys(elements); bindHud(elements, state); }
-  show(elements, lessonNow(state, shownFacts(elements)));
+  show(elements, lessonNow(state, factsOf(elements, ctx.ui)));
 };

@@ -153,3 +153,34 @@ export const BREAK = { burstShare: 0.2, fadeShare: 0.5 } as const;
  * than the stone, so that it darkens the grass at its foot and is not seen as a shape of its own.
  */
 export const SOLID_SHADOW = { wide: 1.15 } as const;
+
+/**
+ * The map walls of land 1 (kit/addenda/016-the-hold-under-the-strip.md, rule 6; game-plan/BALANCE-feel.md
+ * l.175; kit/02-SUBJECT.md l.21). WORKING picks of the floors' builder for the first sheet (the lead's order
+ * of Dec 4, 2026, 1:06 AM MT): nothing here is in the game until the lead's word on the sheet and the
+ * manager's on the look. No depth of a wall is typed: the scene gives each wall's depth with its item, the
+ * pictures' sizes are the pack's.
+ *  - `tuft`: the small things at a wall's foot (the kept floor's own stones and flowers, pack la1): one cell
+ *    of `cellL` along the wall holds one at most, `share` of the cells do, and it lies at most `outL` into
+ *    the field from the foot line, past `inShare` of its own depth. By eye beside the approved LA1, where loose blocks and flowers lie at the
+ *    feet of its ruins.
+ *  - `seamSalt`: the salt of the tufts' hash, so that they are not the floor's own cells.
+ *  - `beyond`: the dusk laid over the floor past a wall: one box of `colour` at `alpha` (darker and cooler
+ *    than the field: the ground out there is not the field), and over it `steps` more of `stepAlpha`, the
+ *    first begun `fromL` past the face and each next `stepL` farther, so that the ground is lost in the dusk
+ *    the farther out it lies (the mend by script of the lead's eye of Dec 4, 2026, 2:31 AM MT). By eye on
+ *    the dev page's stills beside the approved LA1, whose ground falls darker and bluer toward its upper edge.
+ *  - `past`: the things of the land that stand in the ground past a wall, under that dusk (the manager's word
+ *    of work/manager/BUILD-43.md, 7, point 5; game-plan/BALANCE-feel.md l.175: no empty void beyond the wall):
+ *    the kept floor's own solids (pack la1; a frame named twice is laid twice as often). One cell of `cellL`
+ *    along the wall holds one at most, `share` of the cells do; its foot lies `gapL` to `gapL + reachL` past
+ *    the wall's own picture. By eye beside the approved LA1, whose ruins stand in loose groups.
+ */
+export const WALL_LOOK = {
+  tuft: { cellL: 1.6, share: 0.55, outL: 0.22, inShare: 0.3, frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'flowers_violet', 'flowers_yellow'] },
+  seamSalt: 0x77a11,
+  /** A wall of the field that is no edge of a walled map and has no picture of the land: a flat of the stone's own grey, so that what stops a body is never unseen. */
+  plain: { colour: 0x6e6c70, edge: 0x3c3a40, edgeShare: 0.18 },
+  beyond: { colour: 0x081426, alpha: 0.4, fromL: 0.9, stepL: 0.3, steps: 6, stepAlpha: 0.13 },
+  past: { cellL: 2.3, share: 0.5, gapL: 0.1, reachL: 2.0, frames: ['solid_pillar_a', 'solid_small_stone', 'solid_pillar_c', 'solid_medium_rubble', 'solid_small_stump', 'solid_pillar_b', 'solid_small_stone', 'solid_small_pillar', 'solid_medium_rubble', 'solid_pillar_c'] },
+} as const;

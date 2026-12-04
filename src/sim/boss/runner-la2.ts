@@ -47,6 +47,7 @@
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 import { firstHit, placeFree, solidsOf, wholeOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
+import { kitCardNumber } from '../../data/index';
 import { sayMoment } from './beats';
 import { dist, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
@@ -153,6 +154,11 @@ export function brambleCutoff(): Signature<RunnerSeams> {
        * last key ... is reached at 0.8 T and held to T" (the setting `tell_last_key_share`): on a legal link
        * alone, the Hart says it on the tick the last key is reached, that share of the tell's ticks, rounded
        * up; an R1 without a legal link says nothing of it.
+       * The tell whose share it is is the CARD'S OWN (R1, Tell), in a first loop too: "A boss's first-loop
+       * extra 0.2 s is added to the hold on the last key, with no extra key" (ENEMIES-animation.md l.51; the
+       * card, boss-cards/LA2-blackwood-weald.md l.6: "add no painted key"; the manager's BUILD-41B 1 (b),
+       * Dec 4, 2026, 1:08 AM MT). The picture reaches its last key there and holds it through the extra
+       * (src/world/bodies/big/big.ts, attackPose), so the cue sounds on the picture's last key.
        * The linked tell is known by the role's own bag: R1's tell under way that ends on the tick the wall
        * goes live (`from`, written by `spill` on the tick the tell is laid). A tell that is cut (a Rise
        * again) is no tell under way and says nothing; a tell holds for no Freeze (LR67), so its ticks are
@@ -167,8 +173,9 @@ export function brambleCutoff(): Signature<RunnerSeams> {
         const total = bag.until - bag.from;
         if (total <= 0 || bag.until !== cutoffOwn(fight).from) return;
         const share = ctx.data.number('tell_last_key_share');
+        const card = Math.min(total, ctx.ticks(kitCardNumber('R1', 'Tell', 'time_s')));
         const gone = state.clock.tick - bag.from;
-        if (gone / total >= share && (gone - 1) / total < share) sayMoment(ctx, body, 'B643');
+        if (gone / card >= share && (gone - 1) / card < share) sayMoment(ctx, body, 'B643');
       },
 
       /**

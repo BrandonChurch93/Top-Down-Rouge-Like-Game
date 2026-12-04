@@ -1,5 +1,6 @@
 // The pattern of a binder's test: the layout file as carried, a state of the rules, the binder, and what
 // the elements then hold. No number of the game is typed: every expectation is read from the state.
+import '../fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../../src/app/core';

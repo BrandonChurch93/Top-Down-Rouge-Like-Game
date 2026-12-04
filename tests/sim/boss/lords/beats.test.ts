@@ -3,7 +3,7 @@
 // The proof is a second reading: on every tick of a whole fight of each of the eight lords the test looks at
 // the state's own list of hazards (never at the frame's lists), works out what began, went live and ended in
 // that tick, and holds the events sent against it. Nothing of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { cos, sin } from '../../../../src/core/math';
 import { shapeBox } from '../../../../src/sim/contract/index';
 import type { DamageClass, Hazard, Shape, SimEvent, Vec } from '../../../../src/sim/contract/index';
@@ -12,6 +12,13 @@ import { marksOf, placeOf, sayMarks } from '../../../../src/sim/boss/lords/beats
 import type { LordStep } from '../../../../src/sim/boss/lords/frame';
 import { hit, lordBody, lordFixture, own, tick, toGate, untilStep, warn } from './helpers';
 import type { LordFixture } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LANDS = [1, 2, 3, 4, 5, 6, 7, 8].filter((land) => hasLord(land));
 

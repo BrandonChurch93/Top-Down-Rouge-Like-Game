@@ -1,13 +1,20 @@
 // Room to answer (game-plan/ENEMIES-lords.md l.30) as the lords' frame checks it: the clear disk, the reach,
 // the ring's wall, and the lord's own body as a block (the lead's ruling of Dec 3, 2026, 12:13 AM MT, as the
 // boss agent's frame has it). No number of the game is typed: every length is a setting or a share of one.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { RiderModule, Shape, ShoveWay, Vec } from '../../../../src/sim/contract/index';
 import { lordOf, lordOwn, wayOut } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
 import { lordKit } from '../../../../src/sim/boss/lords/index';
 import { enter, hazards, lordFixture, own, rideTo, tick, untilStep } from './helpers';
 import type { LordFixture } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 function bed(): { f: LordFixture; c: CardCtx; mid: Vec } {
   const f = lordFixture();

@@ -1,6 +1,6 @@
 // The Greatsword's cut: the piece is chosen by the sector's arc, sized to its radius, turned to its middle,
 // mirrored for the other sense, and keyed by the share of the cut's life alone.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { PACK, arcsOfTheData, swingPaintedForL } from '../../../src/world/effects/index';
@@ -8,6 +8,11 @@ import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel
 import { PART, SWING, greatswordCut, keyAt, lightAt, pieceArc } from '../../../src/world/effects/greatsword';
 import part from '../../../assets-src/fx-greatsword/part.json';
 import pieces from '../../../assets-src/fx-greatsword/pieces/index.json';
+
+// Every test of this file reads a carried file, the pack's register or the data: its time limit is a named number of its own (the lead's
+// rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
+const CARRIED_FILE_MS = 60_000;
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; add: boolean };
 function sink(): { laid: Laid[]; sink: WorldSink } {

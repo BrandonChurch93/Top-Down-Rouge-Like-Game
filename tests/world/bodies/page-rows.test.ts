@@ -1,10 +1,13 @@
 // O535, the lead's yes of Dec 3, 5:49 PM MT: the dev page's run of the level rides the cap row of its window,
 // as the game's own run does (src/app/core.ts `capRowOfWindow`: no touch, computer; else the family the window
 // got, LR515 (d)), and no longer the row `computer` in every window.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { CAP_ROW_NAMES } from '../../../src/sim/contract/types';
 import { pageRowOf } from '../../../src/world/bodies/dev/rows.mjs';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 const WINDOWS = Object.entries((JSON.parse(readFileSync('config/showcase.json', 'utf8')) as { windows: Record<string, { width: number; height: number } | string> }).windows)
   .filter(([, w]) => typeof w === 'object').map(([name]) => name);
