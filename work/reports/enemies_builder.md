@@ -14,7 +14,7 @@ holds main 878347f4 as the line does.
    (above the soil in the first key of its tell, ENEMIES-behaviours.md l.468). So each state of the ruling's
    list is in the grid; the test now asks that. NOT REACHED by a made ride beside a standing rider: a
    travelling strike of a Burrower (it has none), and the states of an elite (D2's cards, not in this grid).
-   THE FIRST RUN of lands 2 to 8 (11:38 AM): 30 red of 1,210. TRUE REDS OF THE RULE: NONE. All 30 were the
+   THE FIRST RUN of lands 2 to 8 (11:36 AM, by the file of its output): 30 red of 1,210. TRUE REDS OF THE RULE: NONE. All 30 were the
    test's own:
    - 16: a push and a pull on a Burrower under the soil (4 lands by 2 controls by 2 cells): the oracle asked
      the class's share; the lead's ruling of 8:21 AM is none. The oracle now asks none there.
