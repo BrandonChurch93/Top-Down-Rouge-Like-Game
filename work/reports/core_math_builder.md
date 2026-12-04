@@ -1,6 +1,23 @@
 # Report of core_math_builder (newest on top)
 
-## SOUND 20, the acted rides (on agent/sound, NOT handed in: no sender of its acts is on main yet), Dec 3, 2026, Mountain Time
+## SOUND 20, the acted rides and the maker's three rows, HANDED IN for t37 on 1280240228e1a6a1803b3b125eae67e9dc493b6a (the code; this report's commit on top changes this file alone), Dec 3, 2026, Mountain Time
+
+### MEASURED on 12802402 (holds main 36e6bd11 by the merge 0fd9f903), 9:57 PM to 10:20 PM MT, each stamp read
+
+- `nice -n 15 npm test`, alone, 9:57:39 PM to 10:20:12 PM MT: exit 0; 776 files passed of 776; 11,684 tests
+  passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (11,746; 1,344.74 s).
+- `nice -n 15 npm run build`: exit 0 (3,428 files, 95,429,033 bytes in dist/). `nice -n 15 npx tsc --noEmit`: exit 0.
+- Before the commit, on the merge: `SOUND_PAIRING_WRITE=1` pairing.test 9 passed, the file unchanged ("1356 cues by
+  the data's view; 5 ahead of it"); `SOUND_OWED_WRITE=1` owed.test 4 passed, owed.json 117 lines to 105: the eleven
+  acts' lines and B145's fall; B632 and B643 stay.
+- `git diff --name-only 8202f7df 12802402` (the scratch of the section below): 44 files, none under src/, tests/,
+  tools/ or pipeline/.
+- PICKS: 31 marked (STATED: SOUND 18's count); none new (MEASURED: `git diff faa923c6 HEAD -- src/sound tests/sound`
+  adds no PICK mark, one mention of the PICK that stands).
+- NOT DONE: no sender of B632 (the boss agent's, O851) nor of B643 (J2's, for t37); B590 and B261 (no body in a
+  slab); the rides and ends of the senders told below (SOUND 21); B171 (the mapper's O868), B093 (O881), B302's stop
+  (O880): not read yet.
+
 
 HIS RULING (the lead's mail of 6:27 PM MT): "you make the rides that reach an act, in tests/sound (one acted ride a
 moment, through tests/sim/boss/helpers and the owners' exported own-state, added to that boss's rides in
