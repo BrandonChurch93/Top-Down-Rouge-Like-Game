@@ -40,7 +40,7 @@
    "kennel-tell-3",
    "kennel-tell-4"
   ],
-  "t2_kennelstrike.png": [
+  "t4_kennelstrike.png": [
    "cal",
    "kennel-strike-1",
    "kennel-strike-2",
@@ -97,12 +97,12 @@
    1942
   ],
   "kennel-strike-1": [
-   521,
-   807
+   468,
+   758
   ],
   "kennel-strike-2": [
-   976,
-   1259
+   911,
+   1175
   ],
   "kennel-recovery-2": [
    961,
@@ -127,6 +127,14 @@
   "death-4": [
    1690,
    1880
+  ],
+  "kennel-strike-3": [
+   1331,
+   1633
+  ],
+  "kennel-strike-4": [
+   1817,
+   2084
   ]
  },
  "ground": {
@@ -146,7 +154,9 @@
    "t1_kennelrecovery.png",
    "t1_lashstrike.png",
    "t1_lashrecovery.png",
-   "t1_hit.png"
+   "t1_hit.png",
+   "t2_kennelstrike.png",
+   "t3_kennelstrike.png"
   ]
  }
 }

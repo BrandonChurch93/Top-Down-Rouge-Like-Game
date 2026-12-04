@@ -313,76 +313,76 @@
    "stance": 155.7
   },
   "kennel-strike-1": {
-   "sheet": "original/t2_kennelstrike.png",
-   "sheetSha256": "28fb69b67bd935de247d1d3a76f9d050754275714f87c870c2c1d1c5d653b38f",
+   "sheet": "original/t4_kennelstrike.png",
+   "sheetSha256": "9c2be2f7efc00b5ff9be0590e16da16cc04f66ae424f4b16c9649c95379072ad",
    "sheetBox": [
-    487,
-    178,
-    928,
-    609
+    450,
+    201,
+    871,
+    608
    ],
-   "factor": 0.82025,
+   "factor": 0.87445,
    "box": [
-    355,
-    326,
-    362,
-    354
+    357,
+    324,
+    368,
+    356
    ],
-   "stance": 145.2
+   "stance": 142.5
   },
   "kennel-strike-2": {
-   "sheet": "original/t2_kennelstrike.png",
-   "sheetSha256": "28fb69b67bd935de247d1d3a76f9d050754275714f87c870c2c1d1c5d653b38f",
+   "sheet": "original/t4_kennelstrike.png",
+   "sheetSha256": "9c2be2f7efc00b5ff9be0590e16da16cc04f66ae424f4b16c9649c95379072ad",
    "sheetBox": [
-    928,
-    190,
-    1384,
-    609
-   ],
-   "factor": 0.82025,
-   "box": [
-    345,
-    336,
-    374,
-    344
-   ],
-   "stance": 155.4
-  },
-  "kennel-strike-3": {
-   "sheet": "original/t2_kennelstrike.png",
-   "sheetSha256": "28fb69b67bd935de247d1d3a76f9d050754275714f87c870c2c1d1c5d653b38f",
-   "sheetBox": [
-    1384,
-    145,
-    1745,
-    609
-   ],
-   "factor": 0.82025,
-   "box": [
-    376,
-    299,
-    296,
-    381
-   ],
-   "stance": 124.5
-  },
-  "kennel-strike-4": {
-   "sheet": "original/t2_kennelstrike.png",
-   "sheetSha256": "28fb69b67bd935de247d1d3a76f9d050754275714f87c870c2c1d1c5d653b38f",
-   "sheetBox": [
-    1776,
-    136,
-    2131,
+    872,
+    223,
+    1262,
     610
    ],
-   "factor": 0.82025,
+   "factor": 0.87445,
    "box": [
-    366,
-    291,
-    291,
-    389
+    350,
+    342,
+    341,
+    338
    ],
-   "stance": 134.5
+   "stance": 149.5
+  },
+  "kennel-strike-3": {
+   "sheet": "original/t4_kennelstrike.png",
+   "sheetSha256": "9c2be2f7efc00b5ff9be0590e16da16cc04f66ae424f4b16c9649c95379072ad",
+   "sheetBox": [
+    1262,
+    171,
+    1790,
+    612
+   ],
+   "factor": 0.87445,
+   "box": [
+    308,
+    294,
+    462,
+    386
+   ],
+   "stance": 192.4
+  },
+  "kennel-strike-4": {
+   "sheet": "original/t4_kennelstrike.png",
+   "sheetSha256": "9c2be2f7efc00b5ff9be0590e16da16cc04f66ae424f4b16c9649c95379072ad",
+   "sheetBox": [
+    1768,
+    162,
+    2171,
+    614
+   ],
+   "factor": 0.87445,
+   "box": [
+    340,
+    285,
+    352,
+    395
+   ],
+   "stance": 159.6
   },
   "kennel-recovery-1": {
    "sheet": "original/t2_kennelrecovery.png",

@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "IN TAKES: 2 made, of look; no key is cut and no part.json stands",
  "id": "enemy_la3_giant_marsh_leech",
  "name": "Giant Marsh Leech",
  "land": 3,
@@ -51,22 +51,22 @@
  "drawn": false,
  "look": {
   "file": "passed-in/look-giant-marsh-leech-crop.png",
-  "of": "original/t1_look.png",
-  "ofSha256": "a2fe6b40347dfb4e08f4b5a5c6060289d19c9565ef9089c57686ee54ae56f384",
+  "of": "original/t2_look.png",
+  "ofSha256": "da3ec72aea171c2aeb2d1e5d81769d6a476c093bebdd42095131a73677c08fee",
   "box": [
-   21,
-   23,
-   1651,
-   918
+   75,
+   128,
+   1476,
+   893
   ],
-  "w": 1678,
-  "h": 943,
-  "bytes": 1234870,
-  "sha256": "b9696a51ceb54278d2e22de397cb528a07b29155a467afed6b74a54c13a8ef26",
+  "w": 1449,
+  "h": 813,
+  "bytes": 991552,
+  "sha256": "761eb06ae75fe80d80164f2787a6dabffa61cf49922945c164e02a18028986c3",
   "margin": 24,
   "paintOnEdge": {
    "left": 0,
-   "right": 25,
+   "right": 0,
    "top": 0,
    "bottom": 0
   }
@@ -629,6 +629,14 @@
    "background": "transparent"
   }
  ],
+ "again": [
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "adds": "Mind this above all, since the last try got it wrong: the WHOLE leech is inside the picture and nothing of it is cut off by the picture's edge. Leave a wide empty transparent margin on all four sides, at least a tenth of the picture's width between any part of it and each edge; the round rim of the mouth at the right and the tip of the tail are both whole and well inside the picture. Draw it a little smaller if it would not fit."
+  }
+ ],
  "made": [
   {
    "file": "t1_look",
@@ -651,8 +659,32 @@
    "h": 953,
    "bytes": 1444604,
    "sha256": "a2fe6b40347dfb4e08f4b5a5c6060289d19c9565ef9089c57686ee54ae56f384",
+   "kept": false,
+   "why": "SHOWN to the lead as the look (in the sheet of the three looks) and NOT the look the sheets are asked from since take 2 (the lead's word of Dec 4, 2026, 10:30 AM MT: \"the Leech's cut rim: YES, one retake of its look before its sheets\"): the regular's kind, colours and pose with more painted detail; no red. FAULT, MEASURED: 1651x953 where 1:1 was asked, and the outline of the mouth's rim touches the right edge of the canvas (25 px of the column hold paint over alpha 24): the mouth's rim is cut by the canvas. The lead's eye says whether it is taken again before its sheets."
+  },
+  {
+   "file": "t2_look",
+   "piece": "look",
+   "take": 2,
+   "at": "Dec 4, 2026, 10:47 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "1:1",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/EN14-2-marsh-leech-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png",
+    "assets-src/body-la1-giant-boar-raider/passed-in/EN3-giant-boar-raider-crop.png"
+   ],
+   "prompt": "t2_look",
+   "w": 1536,
+   "h": 1024,
+   "bytes": 1803913,
+   "sha256": "da3ec72aea171c2aeb2d1e5d81769d6a476c093bebdd42095131a73677c08fee",
    "kept": true,
-   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; no red. FAULT, MEASURED: 1651x953 where 1:1 was asked, and the outline of the mouth's rim touches the right edge of the canvas (25 px of the column hold paint over alpha 24): the mouth's rim is cut by the canvas. The lead's eye says whether it is taken again before its sheets."
+   "why": "KEPT as the working look, the one retake the lead ordered (Dec 4, 2026, 10:30 AM MT): the same leech as take 1, the same pose, stripe and mouth, WHOLE inside the canvas: the mouth's rim stands 61 px inside the right edge and the tail's tip 75 px inside the left. A working picture: its sheets wait for the lead's eye on the looks. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

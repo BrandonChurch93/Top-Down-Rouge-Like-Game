@@ -372,6 +372,36 @@ def again(name):
 for _n in ('idle', 'arrival', 'kenneltell', 'kennelstrike', 'kennelrecovery', 'lashstrike', 'lashrecovery', 'hit'):
     K['t2_' + _n] = again(_n)
 
+# Take 3 of the Kennel Call's strike: take 2's last key (he "pulls chains back to waist") hung the collars as one bunch
+# against his front shin, two rings plain of three. Take 2's prompt, whole, and one last paragraph.
+FAN = ("Mind this above all, since the last try got it wrong: in figures 4 and 5, where the fist is drawn back to belt "
+       "height, the fist still stands farther to the right than the toe of his front boot, the arm held out in front of "
+       "him. The three collars hang FANNED APART on chains of three different lengths, one below the other and side by "
+       "side like three rings on a key ring spread open: each of the three rings is seen whole, flat toward the viewer, "
+       "with its round hole empty and showing the transparent background through it; no ring hides behind another and "
+       "no ring touches his shin, his boot or his apron. Between the nearest ring and his front leg there is a strip of "
+       "empty background as wide as one ring.")
+K['t3_kennelstrike'] = K['t2_kennelstrike'] + '\n\n' + FAN
+
+# Take 4 of the Kennel Call's strike: take 3 drew the collars over his apron in its last two figures (the fist "at
+# belt height" pulls them onto his body whatever else is asked). Take 2's prompt with its last two figures asked anew:
+# the jerk swings the collars out, and he settles with the arm held out.
+_S3 = ("4. He pulls the chains back to his waist: straightening, the left fist drawn back to belt height, the chains "
+       "gathered short, the three collars hanging close below the fist out ahead of his front leg, in empty space.")
+_S4 = ("5. The wolf-pelt hem settles: he stands upright in the wide stance, the cloak fallen straight and still down his "
+       "back, the fist at the belt, the three collars hanging still, the rod low behind him.")
+assert _S3 in K['t2_kennelstrike'] and _S4 in K['t2_kennelstrike']
+K['t4_kennelstrike'] = K['t2_kennelstrike'].replace(_S3, (
+    "4. He jerks the chains back: straightening, the left arm still stretched out level in front of him toward the "
+    "right, the fist at the height of his belt but at arm's length from his body, and the jerk has swung the three "
+    "collars UP and OUT: they fly at the ends of their taut chains to the right of the fist and level with it, fanned "
+    "apart like three spread fingers, each ring whole with its empty round hole, in empty space far from his body.")).replace(_S4, (
+    "5. The wolf-pelt hem settles: he stands upright in the wide stance, the cloak fallen straight and still down his "
+    "back, the left arm held out in front of him, half bent, the fist at the height of his chest and farther to the "
+    "right than the toe of his front boot, the three collars hanging straight down from it side by side in a row, each "
+    "ring whole with its empty round hole, in empty space ahead of his front boot and well clear of his legs and of "
+    "his apron; the rod low behind him."))
+
 PROMPTS = {
     't1_look.png': '\n\n'.join([WHO, sheet(3), LOOK, ALWAYS]),
     't2_look.png': '\n\n'.join([WHO, sheet(3), LOOK_2, ALWAYS_2]),

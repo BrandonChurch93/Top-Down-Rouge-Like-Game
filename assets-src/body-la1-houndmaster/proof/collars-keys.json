@@ -181,36 +181,43 @@
    ]
   },
   "kennel-strike-1": {
-   "heightPx": 78.1,
+   "heightPx": 78.6,
    "holesPx": [
-    157,
-    21,
-    16,
-    12,
-    11,
-    11
+    62,
+    35,
+    30,
+    20,
+    19,
+    17
    ]
   },
   "kennel-strike-2": {
-   "heightPx": 75.9,
+   "heightPx": 74.6,
    "holesPx": [
-    196,
-    22,
-    21
+    44,
+    18,
+    15,
+    14,
+    11
    ]
   },
   "kennel-strike-3": {
-   "heightPx": 84.1,
+   "heightPx": 85.2,
    "holesPx": [
-    71,
-    20,
-    18
+    42,
+    17,
+    17,
+    15
    ]
   },
   "kennel-strike-4": {
-   "heightPx": 85.9,
+   "heightPx": 87.2,
    "holesPx": [
-    19
+    21,
+    18,
+    18,
+    16,
+    15
    ]
   },
   "kennel-recovery-1": {

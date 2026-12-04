@@ -99,22 +99,22 @@
     {
       "name": "kennel-strike-1",
       "file": "keys/kennel-strike-1.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "kennel-strike-2",
       "file": "keys/kennel-strike-2.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "kennel-strike-3",
       "file": "keys/kennel-strike-3.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "kennel-strike-4",
       "file": "keys/kennel-strike-4.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "kennel-recovery-1",
@@ -309,22 +309,22 @@
     {
       "name": "edge-kennel-strike-1",
       "file": "edge/kennel-strike-1.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "edge-kennel-strike-2",
       "file": "edge/kennel-strike-2.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "edge-kennel-strike-3",
       "file": "edge/kennel-strike-3.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "edge-kennel-strike-4",
       "file": "edge/kennel-strike-4.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "edge-kennel-recovery-1",
@@ -519,22 +519,22 @@
     {
       "name": "flash-kennel-strike-1",
       "file": "flash/kennel-strike-1.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "flash-kennel-strike-2",
       "file": "flash/kennel-strike-2.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "flash-kennel-strike-3",
       "file": "flash/kennel-strike-3.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "flash-kennel-strike-4",
       "file": "flash/kennel-strike-4.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "flash-kennel-recovery-1",
@@ -729,22 +729,22 @@
     {
       "name": "rim-kennel-strike-1",
       "file": "rim/kennel-strike-1.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "rim-kennel-strike-2",
       "file": "rim/kennel-strike-2.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "rim-kennel-strike-3",
       "file": "rim/kennel-strike-3.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "rim-kennel-strike-4",
       "file": "rim/kennel-strike-4.png",
-      "from": "original/t2_kennelstrike.png"
+      "from": "original/t4_kennelstrike.png"
     },
     {
       "name": "rim-kennel-recovery-1",

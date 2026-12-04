@@ -229,6 +229,10 @@ def prepare(body, folder):
     if not drawn:
         prompts['t1_look'] = look_prompt(body)
         takes.append(look)
+        # `lookAgain`: a later take of the look asked with more words, as a piece's `again`
+        for number, words in sorted(body.get('lookAgain', {}).items()):
+            prompts[f't{number}_look'] = look_prompt(body) + '\n\n' + words
+            again.append({'file': f't{number}_look', 'piece': 'look', 'take': number, 'adds': words})
     for piece in body['pieces']:
         text, n = sheet_prompt(body, piece)
         file = 't1_' + piece['piece'].replace('-', '')

@@ -1,5 +1,5 @@
 {
- "tree": "TREE: e709760407bf31e28f2975b611e9bcf1a6fee376, with 17 uncommitted file(s) of src/ or assets-src/",
+ "tree": "TREE: cad0b51fe8bb1b2d74afc5e8e33b2c579b3c0f89, with 13 uncommitted file(s) of src/ or assets-src/",
  "drawnL": 1.35,
  "planPx": 87.63950892857143,
  "approvedPx": 88,
@@ -36,20 +36,20 @@
    84
   ],
   "kennel-strike-1": [
-   81,
+   83,
    80
   ],
   "kennel-strike-2": [
-   84,
-   78
+   77,
+   76
   ],
   "kennel-strike-3": [
-   67,
-   86
+   103,
+   87
   ],
   "kennel-strike-4": [
-   66,
-   87
+   79,
+   89
   ],
   "kennel-recovery-1": [
    84,
@@ -109,5 +109,5 @@
   ]
  },
  "sheet": "Dusk Knight - Work In Progress - Houndmaster cut keys of the Kennel Call and the Chain-Collar Lash at the game size on land 1's painted floor beside EN3-2, 100 percent and 300 - 2739x3966.jpg",
- "bytes": 2943534
+ "bytes": 2947653
 }

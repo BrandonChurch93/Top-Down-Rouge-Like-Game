@@ -5,7 +5,16 @@
   "take": 1,
   "at": "Dec 4, 2026, 9:56 AM MT",
   "model": "gpt_image_2_6_flare",
+  "kept": false,
+  "why": "SHOWN to the lead as the look (in the sheet of the three looks) and NOT the look the sheets are asked from since take 2 (the lead's word of Dec 4, 2026, 10:30 AM MT: \"the Leech's cut rim: YES, one retake of its look before its sheets\"): the regular's kind, colours and pose with more painted detail; no red. FAULT, MEASURED: 1651x953 where 1:1 was asked, and the outline of the mouth's rim touches the right edge of the canvas (25 px of the column hold paint over alpha 24): the mouth's rim is cut by the canvas. The lead's eye says whether it is taken again before its sheets."
+ },
+ {
+  "file": "t2_look",
+  "piece": "look",
+  "take": 2,
+  "at": "Dec 4, 2026, 10:47 AM MT",
+  "model": "gpt_image_2_6_flare",
   "kept": true,
-  "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; no red. FAULT, MEASURED: 1651x953 where 1:1 was asked, and the outline of the mouth's rim touches the right edge of the canvas (25 px of the column hold paint over alpha 24): the mouth's rim is cut by the canvas. The lead's eye says whether it is taken again before its sheets."
+  "why": "KEPT as the working look, the one retake the lead ordered (Dec 4, 2026, 10:30 AM MT): the same leech as take 1, the same pose, stripe and mouth, WHOLE inside the canvas: the mouth's rim stands 61 px inside the right edge and the tail's tip 75 px inside the left. A working picture: its sheets wait for the lead's eye on the looks. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
  }
 ]
