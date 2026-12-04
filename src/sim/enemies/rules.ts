@@ -1,7 +1,7 @@
 // The land rules that live in files of their own (ENEMIES-behaviours.md l.502 to l.535), in the plan's own
 // order of lands (the table of l.508 to l.515), and the calls the module makes of them: an authored attack
 // ended, a body was killed, once a tick; a card's aim, a step that carries a body, a start before the body's
-// own, a march. Briar Snags (LA2) and Cinder Fall (LA6) stand in landrule.ts
+// own, a march, a hazard of its own that leaves. Briar Snags (LA2) and Cinder Fall (LA6) stand in landrule.ts
 // beside what every rule shares, and Lingering Bile (LA3) with the Venom Toad's pool.
 import type { Ctx, Enemy, State, Vec } from '../contract/index';
 import type { Host, Laid, LandRule, RuleEnd } from './frame';
@@ -31,6 +31,20 @@ export function rulesDied(state: State, ctx: Ctx, host: Host, e: Enemy): void {
 /** Once a tick (LandRule.tick). */
 export function rulesTick(state: State, ctx: Ctx, host: Host): void {
   for (const r of RULES) r.tick?.(state, ctx, host);
+}
+
+/**
+ * The hazards of the list's rules that leave at this tick's end (LandRule.spent): each spent hazard that
+ * carries a rule's name is named to that rule, once, in the hazards' own order. Called by the module's
+ * clean-up before the spent leave.
+ */
+export function rulesSpent(state: State, ctx: Ctx, host: () => Host): void {
+  if (!RULES.some((r) => r.spent !== undefined)) return;
+  // The spent ones as the list stands now: a rule that lays or spends another in its answer is not asked again.
+  const gone = state.hazards.filter((h) => h.phase === 'spent' && typeof h.own['rule'] === 'string');
+  if (gone.length === 0) return;
+  const lent = host();
+  for (const h of gone) for (const r of RULES) if (r.rule === h.own['rule']) r.spent?.(state, ctx, lent, h);
 }
 
 /** True when a rule of the list has a say of a card's aim. */

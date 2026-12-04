@@ -825,6 +825,13 @@ export interface Departure {
 export const HAZARD_EFFECTS = ['none', 'slow', 'solid'] as const;
 export type HazardEffect = (typeof HAZARD_EFFECTS)[number];
 
+/**
+ * The walls' clip (the elites' line and the lead's ruling of Dec 3, 2026, 5:27 and 5:31 PM MT): the words
+ * of `Hazard.clip`. One word today, 'walls'.
+ */
+export const HAZARD_CLIPS = ['walls'] as const;
+export type HazardClip = (typeof HAZARD_CLIPS)[number];
+
 /** A pending hit shape or a shot of an enemy or a boss. Kept in state.hazards in id order. */
 export interface Hazard {
   id: number;
@@ -919,6 +926,17 @@ export interface Hazard {
    */
   gapDir?: number;
   gapL?: number;
+  /**
+   * The walls' clip (game-plan/ENEMIES-elites.md l.20 "danger marks and projectiles clip strictly at solid
+   * boundary walls ... never at field pillars"; l.188 "fixed 2.00 L radius disk clipped at walls"; l.390,
+   * l.479). Absent = as before: the whole shape hurts. 'walls': the hazard does not hurt, and is no danger to
+   * the way out, at a place whose line of no width from the shape's centre (a circle's or a ring's x, y; a
+   * sector's own origin, l.541 to l.543, the planted staff's place) is cut by a solid of class 'wall'; the
+   * scene cuts the mark's picture at the same walls. Its maker writes the key and nothing else: no second
+   * shape. On a capsule or a box the key cuts nothing. The one reading is clippedAt and clipCuts of clip.ts;
+   * the guard of the key is clipStrays there.
+   */
+  clip?: HazardClip;
 }
 
 // ---------------------------------------------------------------------------------------------------
