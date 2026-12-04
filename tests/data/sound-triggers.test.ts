@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, soundCues, soundCueIsLoose, soundTrigger, soundTriggerLines, soundTriggers } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-triggers.json';
 
-const prov = provenance as unknown as { where: string; map: string; triggers: Record<string, { file: string; line: number }>; cues: Record<string, { file: string; line: number; field: string; how: string }> };
+const prov = provenance as unknown as { where: string; map: string; triggers: Record<string, { file: string; line: number }>; cues: Record<string, { file: string; line: number; field: string; how: string; whereLines?: number[]; mapLines?: number[] }> };
 
 describe('the sound triggers', () => {
   it('gives every cue of the sound list at least one line of a listed trigger, with its plan file and line', () => {
@@ -34,5 +34,41 @@ describe('the sound triggers', () => {
     expect(SOUND_KEY_ANY).toBe(soundTriggers.any);
     expect(SOUND_KEY_JOIN).toBe(soundTriggers.join);
     expect(SOUND_KEY_ANY).not.toBe(SOUND_KEY_JOIN);
+  });
+  it('fires a named elite\'s own moment at the same beat of each body the map lays as a member of the cue', () => {
+    // L078 (the copy's step): the Huntsman first, then the three regulars of his land that carry Fae Glamour, by the
+    // rows of the plan's map; the names are read here from the made lines and the rosters, none is typed.
+    const many = Object.keys(soundCues).filter((id) => soundTriggerLines(id).length > 1 && soundTriggerLines(id).every((l) => l.trigger === 'enemyBeat') && prov.cues[id]!.how.startsWith('a named elite\'s own moment'));
+    expect(many.length).toBeGreaterThan(0);
+    for (const id of many) {
+      const lines = soundTriggerLines(id);
+      const keys = lines.map((l) => l.key.split(SOUND_KEY_JOIN));
+      expect(new Set(keys.map((k) => k[1])).size, id).toBe(1);
+      expect(new Set(keys.map((k) => k[0])).size, id).toBe(lines.length);
+      const land = /^enemy_(la\d)_/.exec(keys[0]![0]!)![1]!;
+      for (const k of keys) expect(k[0]!.startsWith(`enemy_${land}_`), `${id} ${k[0]}`).toBe(true);
+      expect(prov.cues[id]!.whereLines!.length, id).toBe(1);
+      expect(prov.cues[id]!.mapLines!.length, id).toBe(lines.length - 1);
+    }
+  });
+
+  it('fires a cue of a fall whose links may be cut while the caster lives at the fall and, after it, at the beat of the same bodies', () => {
+    // A cue with a line of a fall and a line of a beat of a body (E087, mapper's row O738): the beats stand after
+    // the falls, each of a body that also falls, all of one beat, from one row of the where file and rows of the map.
+    const both = Object.keys(soundCues).filter((id) => soundTriggerLines(id).some((l) => l.trigger === 'enemyKilled.body') && soundTriggerLines(id).some((l) => l.trigger === 'enemyBeat'));
+    expect(both.length).toBeGreaterThan(0);
+    for (const id of both) {
+      const lines = soundTriggerLines(id);
+      const falls = lines.filter((l) => l.trigger === 'enemyKilled.body');
+      const beats = lines.filter((l) => l.trigger === 'enemyBeat');
+      expect(lines, id).toEqual([...falls, ...beats]);
+      const bodies = falls.map((l) => l.key);
+      const said = new Set(beats.map((l) => l.key.split(SOUND_KEY_JOIN)[1]));
+      expect(said.size, id).toBe(1);
+      for (const l of beats) expect(bodies, id).toContain(l.key.split(SOUND_KEY_JOIN)[0]);
+      expect(beats.length, id).toBeLessThan(falls.length);
+      expect(prov.cues[id]!.whereLines!.length, id).toBe(1);
+      expect(prov.cues[id]!.mapLines!.length, id).toBe(falls.length);
+    }
   });
 });

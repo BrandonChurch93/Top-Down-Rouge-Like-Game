@@ -243,9 +243,9 @@ export function readSoundTriggers(made, coverage, where) {
     const land = LAND_PREFIX.exec(name);
     const used = new Set();
     const mine = () => { const list = members.get(id) ?? []; for (const m of list) used.add(m.line); return list; };
-    const memberBodies = () => {
+    const memberBodies = (rows = mine()) => {
       const got = [];
-      for (const m of mine()) {
+      for (const m of rows) {
         const inLand = /\(LA(\d+)/.exec(m.thing);
         const inBrackets = /\(([^()]+)\)$/.exec(m.thing);
         const shown = m.thing.replace(/\s*\(LA\d+.*$/, '').replace(/\s+with .*$/, '');
@@ -330,7 +330,15 @@ export function readSoundTriggers(made, coverage, where) {
       } else if (/^A shot stops /.test(name)) say('a shot that missed ends: one line for each body the plan\'s map names', 'name', each('hazardEnded', memberBodies()));
       else if (/^A blow is turned/.test(name)) say('a blow turned by a guard: the bodies the plan\'s map names', 'name', each('enemyHit.guarded', memberBodies()));
       else if (/travels under the ground/.test(name)) say('a burrower under the ground', 'name', each('enemyBeat', orAny(memberBodies()), ['under']));
-      else if (/^(Split on a fall|A banner bearer falls)/.test(name)) say('a moment at the fall of the bodies the plan\'s map names', 'name', each('enemyKilled.body', memberBodies()));
+      else if (/^(Split on a fall|A banner bearer falls)/.test(name)) {
+        // A beat row of the where file for such a cue: the members the map lays in another group than the cue's own
+        // (E087: the four moves written with their elite in brackets, group L, whose ground in the map is a link cut
+        // while its caster lives and no death) fire at that beat of their body as well, after the lines of the fall.
+        const beat = beatRow('enemyBeat');
+        const others = beat === undefined ? [] : memberBodies(mine().filter((m) => m.group !== group));
+        if (beat !== undefined && others.length === 0) throw new SoundTriggerError(`${id}: the where file's beat row names "${beat}" and the plan's map lays no member of the cue in another group than ${group}`);
+        say(beat === undefined ? 'a moment at the fall of the bodies the plan\'s map names' : 'a moment at the fall of the bodies the plan\'s map names; and, by the beat row of the where file, that beat of the bodies the map lays in another group than the cue\'s own', 'name', [...each('enemyKilled.body', memberBodies()), ...each('enemyBeat', others, [beat])]);
+      }
       else if (when.startsWith('From its first visible entry') || /^(Wings of|Step of)/.test(name)) say('a sound of the body from its entry on', 'plays_when', each('enemySpawned.body', memberBodies()));
       else {
         // An attack of a behaviour card: "Hook, wind-up: a body with an iron blade".
@@ -355,7 +363,10 @@ export function readSoundTriggers(made, coverage, where) {
         // A named elite's own moment that is no tell and no strike.
         const beat = beatRow('enemyBeat');
         if (beat === undefined) throw new SoundTriggerError(`${id}: "${name}" is a moment of a named elite that no beat row of the where file names`);
-        say('a named elite\'s own moment, a beat of the body named by its owner', 'name', [pair('enemyBeat', key(body.id, beat))]);
+        // The bodies the plan's map lays as members of the cue (L078: the three regulars of the Gloaming Glade that
+        // carry Fae Glamour, game-plan/SOUND.md's table of members and coverage.tsv) take the same beat, after the elite.
+        const others = memberBodies().filter((b) => b !== body.id);
+        say(others.length === 0 ? 'a named elite\'s own moment, a beat of the body named by its owner' : 'a named elite\'s own moment, a beat of the body named by its owner; and the same beat of each body the plan\'s map lays as a member of the cue, in the map\'s order', 'name', [pair('enemyBeat', key(body.id, beat)), ...each('enemyBeat', others, [beat])]);
       } else {
         // "Turnback Ram, elite Telegraphed Charger": the elite form's move, shown by its mark.
         say('the move of an elite form, shown by its mark', 'name', [pair('attackBeat', key(ANY, name.split(',')[0].trim(), 'tell'))]);
