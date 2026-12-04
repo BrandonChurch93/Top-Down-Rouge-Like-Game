@@ -288,13 +288,19 @@ const effectsDev = {
    * narrower side taken for both), the disc of the body's radius where it answers null (`by`).
    */
   rotSeen(): { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number] }[] {
-    const st = shownState(), v = st.view;
-    const k = Math.max(width / v.w, height / v.h);
+    // BY THE CAMERA OF THAT PICTURE (the model's own `camera` and the scene's shake, as in shapesListed below): the
+    // state's view of this tick alone would place the box a tick of the camera's ride off the body as drawn
+    const st = shownState();
+    const cam = (scene as unknown as { model: { camera: { x: number; y: number; w: number; h: number } } }).model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    const shake = (scene as LevelView).shake();
+    const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
     const out: { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number] }[] = [];
     const ticks = ticksOf(LIFE_S.burst);
     for (const d of rotAt.values()) {
       if (st.clock.tick - d.tick >= ticks || st.clock.tick < d.tick) continue;
-      const px = width / 2 + (d.x - v.x) * k, py = height / 2 + (d.y - v.y) * k;
+      const dx = (d.x - cam.x - shake.x) * k, dy = (d.y - cam.y - shake.y) * k;
+      const px = width / 2 + dx * cos - dy * sin, py = height / 2 + dx * sin + dy * cos;
       const b = bodyBoxOf(d.body, d.form);
       const half = b ? Math.min(b.left, b.right) : d.r, up = b ? b.up : d.r, down = b ? b.down : d.r;
       out.push({ tick: d.tick, body: d.body, form: d.form, px, py, rPx: d.r * k, by: b ? 'deathBoxL' : 'the disc of the radius', box: [px - half * k, py - up * k, px + half * k, py + down * k] });

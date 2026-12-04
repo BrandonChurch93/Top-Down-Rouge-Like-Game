@@ -1,5 +1,51 @@
 # effects_painter: report (newest on top)
 
+## FX 28: THE ROT'S BURST AT A DEATH IS THE DYING BODY'S OWN LOOK (BUILD-47 2, the manager's ruling (b); O1056); THE SMITE'S SHEET, LINE (1) SET RIGHT; THREE LINES CLOSED (written 7:07 AM MT, Dec 4, 2026)
+
+Start 2:32 AM MT, Dec 3; 1,715 working minutes at this writing. Takes: 20 made, 19 kept, all `gpt_image_2_6_flare`; none new (the burst is two pieces already in hand, laid by code: the Blight Curse's strike, `fx-curse/strike`, and the Censer's curls). Files the game loads that moved: `src/world/effects/mutations.ts`, `src/world/effects/index.ts`.
+
+### (a) What is built
+
+- THE RULING (the lead's mail of Dec 4, 6:12 AM MT, the manager's words): "the strike at a death is the dying body's own look, drawn with the body and outside the capped ground layer; the flash and the splash at its feet keep within the body's own picture and last no longer than the death. What lies on the floor beyond, the stain and the spread's curls, stays in the capped layer, and R84 stands. It obeys the player's slider and Flashing ..., and it is never the danger colour ... It hurts nothing".
+- ON THE FLOOR (`mutations.ts`, `sporePuff`, the scene's shape of the spread, which R84 lists in the capped ground layer): the curls as before and, at a death (not in the knight's own puff), A STAIN: the strike's piece laid flat and unturned in a dark moss (`PUFF.stainTint`), rising and thinning with the puff; curls and stain together never over `weapon_ground_alpha_max`. No strike and no light is laid there any more.
+- ON THE BODY (`mutations.ts`, `rotBurst`; `index.ts`, `deathPainter` = the steel's death, then the rot's burst, registered on the kind `burst`): only where the scene says on the death's burst that the rules laid the blight's spread there (`item.state === 'mutation_blight'`). Two pieces, both inside THE BOX OF THE DYING BODY'S PICTURE: a splash laid flat at the box's foot (paint, thinning as 1 - t squared) and a flash on the box's middle, the largest that fits (paint, then light), gone at `ROT_BURST.flashGone` of the burst's life. Never larger than the pack's frame, never turned, tint white (the strike's own green).
+- THE SETTINGS: every opacity times the effect brightness (game-plan/BALANCE-weapons.md l.1209); Flashing `reduced`: no light, the flash's paint held under `ROT_BURST.reducedCap`; Flashing `off`: no flash, the splash alone (game-plan/GAME-PLAN-settings.md l.36 "caps luminance pulses and drops bright strike flares"). It asks nothing of the rules and changes nothing in the state (game-plan/BALANCE-build.md l.163).
+- PICKS (5, all in `mutations.ts`, each marked there with its line): `PUFF.stain`, `PUFF.stainBy`, `PUFF.stainFlat`, `PUFF.stainTint` (the stain); `ROT_BURST` (the shares of the flash and the splash). Shares of a picture and a colour: no number of the game.
+
+### (b) The seam, agreed by mail on the morning of Dec 4 (one owner a file)
+
+- THE BOX is the bodies' painter's: `deathBoxL(look, form)` of `src/world/bodies/index.ts` (code sha 7f62cd6f92b17f5c1c33a195d5c50cfccd1d98d8 on `agent/world-bodies`; STATED by its builder: the pack's frame `<part>/death-1` about its anchor at scale 1; null for the three big bodies and a pack not entered; an elite's rim and a veteran's ring reach 3 to 6 device pixels past it). `index.ts` reads it WHERE IT STANDS (`import * as bodies`), so this rev builds on a main without it: there, and wherever it answers null, the burst keeps to the disc of the body's radius. The narrower of the box's two sides is taken for both, since the burst carries no facing.
+- THE WORD is the scene's: `burst.state` = the blight line's id, laid where a circle of that line's shapes begins at the death's tick and place (STATED by the scene's builder, 6:22 AM MT; its rev is not on main at this writing). The contract's doc line: `origin/agent/contract-t39` cce2da436e46fae793da529ad2fd582a78131f82 (STATED by its builder).
+- BETWEEN THIS REV AND THE SCENE'S: no strike shows at a blight death (the floor look no longer lays it, and the burst's painter answers the word alone). The curls and the stain show.
+- A HOLE, left out until ruled: the spread about a LIVING boss or giant at a health step has no `burst`, so no strike is drawn there (the scene's pick and mine).
+
+### (c) Red first, MEASURED
+
+- `tests/world/effects/flashes.test.ts` without the code: 7 failed, 13 passed. With it: 20 passed; tsc 0.
+- THE MEASURE NAMED (the lead: "Red first, with the measure you name, that the flash lies within the body's own picture"): every picture the burst lays, with its whole frame at its scale about its anchor, lies within the box handed to it: under Flashing as it is, `reduced` and `off`, at 41 shares of the burst's life, for four boxes (a tall one, a wide one, a lopsided one and none: the disc). Beside it: nothing without the word; no picture once the life is over; the light never under `reduced`; the splash alone under `off`; the slider multiplies; the burst's life (`LIFE_S.burst`) is no longer than the shortest death of the bodies' tables.
+
+### (d) The stills (the dev page on the real rules; no ride carries the blight line's third stage)
+
+- THE STAND-IN, said: `effectsDev.rot('ground' | 'whole')` shows the scene, in a copy of the list, the circle the rules would lay about the fallen body at every death of the ride (the data's radius, `mutation_blight_blightborn`), and in `whole` lays the word on the death's burst by its place. The painters, the layers, the bodies and the floor are the built game's. `still.mjs --rot`, `--rotfind` (the floor about each death of a ride).
+- FIRST STILLS, THROWN AWAY AS A SHEET (30 stills on a scratch of this branch with the bodies' 7f62cd6f, never pushed): that tree has no R84 (it is on `origin/agent/scene-32`, not on main), so the curls and the stain were listed OVER the bodies, which is not what the ruling describes. What they did measure of the burst itself (`assets-src/fx-curse/rot_burst_proof.py`, the burst read back as the pixels in which the still with the word differs from the same still without it): in 16 stills (wide and upright phone, the palest and the darkest floor, 1, 4, 8 and 15 ticks after the death) and 3 more under the settings, PIXELS OF THE BURST OUTSIDE THE BODIES' BOXES: 0 (the box laid by the camera of that picture, widened by 1 px for the filter); its middle within 0.5 px of the box's middle across (0 wanted); pixels in the danger's family of hue: 0. THE SETTINGS, the burst's weight one tick after the death (summed change, in whole pixels of full change): as it is 286, Flashing reduced 209, Flashing off 100, brightness 50: 159.
+- MY FAULT, said: the page's first facts laid the box by the state's view of the tick; the camera of the picture lies between two ticks, and the box stood up to 5.5 px beside the body as drawn at a riding camera. Set right (`dev.ts`, `rotSeen`: the model's own camera and the scene's shake, as `shapesListed`).
+- FOUND: the scene lists a shape of one tick on for `SHAPE_KEPT_S` (0.1 s, 6 ticks) and the burst for `LIFE_S.burst` (0.3 s, 18 ticks): the curls and the stain are gone 6 ticks after the death, while the splash on the body thins until tick 18. FX5-6's third moment leaves a stain; as built the floor is clean by then. See QUESTIONS.
+- THE SHEET FOR BRANDON is made anew on a scratch that holds R84 (this branch, the bodies' box and `origin/agent/scene-32`), after this rev's whole run: it is added below when it is mailed.
+
+### (e) The Smite's sheet, line (1) set right (BUILD-49, the lead's own (1))
+
+- The sheet's first line of numbers was wrong; it is set right by my own count on my own stills (`smite_settings_built_proof.py`, check 7: the pixels brighter than 230 of 255 in the 236 px cut, ticks 17951 to 17953: as it is 3,894, 4,801, 4,941; Reduce Motion 1,112, 1,829, 1,869; Flashing off 317, 1,295, 1,596), reprinted as `Dusk Knight - The Smite cross as built under Reduce Motion flashing off and effect brightness 50 and 25 measured against the same still without it wide 100 and 300 percent - 2400x3032.jpg` (2,650,352 B, sha256 785ff203a887b338aa8a397ea3df6a444a71b24d682a8fd4b6f86f7b54104f79); the 2400x2930 print is removed. Mailed at 6:29 AM MT; received. RULED (BUILD-49): the cross under Reduce Motion is KEPT as built.
+
+### (f) Lines closed
+
+- THE DARKEST FLOOR IN THE PHONE'S OWN FIELD (NOT DONE of FX 23 and FX 25): CLOSED. It is answered by FX 27's sheet of the two phones: the darkest eight samples of each ride with the Censer carried are grass under a danger mark of the ride, and the sheet shows them (the lead's word of 5:52 AM MT).
+- THE CENSER'S TWO FAULTS OF FX 27 (a curl across a mark's border is cut in two; inside a large mark the smoke is nearly unseen): NO FAULT OF THE BUILD, RULED (BUILD-49, FX 27 (a) (b)): they are the price of the 40 percent rule and are named so on the sheets from now on; not mine to cure.
+- THE CENSER AT 0.55 OUTSIDE A MARK: RULED (BUILD-47 1), base and evolved; built only in the one trial with R87 and R88; until then the cap of 0.35 stands and nothing of mine moved. The Cathedral of Dawn's smoke keeps the cap.
+
+### (g) NOT DONE
+
+- The sheet of the burst with R84 beside FX5-6 (in work); the film's ride and ticks for the capture agent (BUILD-49 (2)); the stills of the built trial (BUILD-47 1); `dimInMark` on my eight looks (R88, after the contract's and the scene's revs); O811's other windows; the crowd on the smoke and a missile on the judged rides.
+
 ## FX 27: TWO SHEETS, NOTHING BUILT: THE CENSER'S SMOKE OVER DANGER MARKS ON THE TWO PHONES; THE SMITE'S CROSS UNDER THE SETTINGS (O811) (written 5:49 AM MT, Dec 4, 2026)
 
 Start 2:32 AM MT, Dec 3; 1,637 working minutes at this writing. Takes: 20 made, 19 kept, all `gpt_image_2_6_flare`; none new (both sheets are stills of the dev page and a script). No file the game loads moved: the dev page alone (`src/world/effects/dev/dev.ts`, `still.mjs`), two scripts, their words, three pictures, this report. WHOLE RUN: NOT RUN (the lead's point 6 of 5:23 AM MT).

@@ -218,7 +218,7 @@ export function deathFacts(): DeathFacts {
 
 /**
  * The box of a dying body's picture, asked of the bodies' painter where its answer stands (src/world/bodies/index.ts,
- * `deathBoxL`: the seam of BUILD-47 2, agreed by mail on Dec 4, 2026, 6:17 to 6:30 AM MT; one owner a file, the
+ * `deathBoxL`: the seam of BUILD-47 2, agreed by mail on the morning of Dec 4, 2026; one owner a file, the
  * function is the bodies'). Read where it stands, so that this file builds on a tree that has it and on one that has
  * not: null there, and for a body that folder does not paint, and the burst keeps to the disc of the body's radius.
  */
