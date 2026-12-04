@@ -1,5 +1,27 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 3:27 AM MT, Dec 4: a named limit in every test file of mine (the lead's word of 3:17 AM MT); the whole run on the scratch union with trial/t38, green
+
+For t39, handed in at t38's landing mail (the lead's wait rule of 1:53 AM MT), not before.
+
+| branch | sha | what |
+|---|---|---|
+| agent/signs-b-cards | be763d236207ec5f27f5f8f19b8cb4fcf5b5eae2 | `const FILE_MS = 60_000; vi.setConfig({ testTimeout: FILE_MS });` with its ground in a comment, in the fifteen fixture files of my cards in tests/sim/boss (skylord, warlord, runner, marksman, bombardier, la6 to la8, and warlord-la8-fields). warlord-la7-ride.test.ts keeps its 240,000 of ca2d7557. On ca2d7557 on 175ed94c (the flip's four lines, the code of this rev). |
+| agent/signs-b | 35f12e3c75e643ca4ee72f6861cf6fd0512b9b6a | the same line in the three files of the stores that stood on vitest's own: tests/app/save/account.test.ts, export-code.test.ts, tests/core/context.test.ts. hiding, saves and tabs hold a limit since aea56260. |
+
+- MY PICK OF 2:58 AM MT IS NOT TAKEN (row O1004; the section below says the fixture tests keep vitest's limit: that line is void). The lead's word, 3:17 AM MT: no test file stands on vitest's own 5,000 ms, whatever it rides; the ground is over-ride.test.ts at 14,221 ms in t37's focused set against 2,728 ms for its whole file in t36. I took it for the stores' three files as well: the rule is of every test file, and they are mine. No expect moved; no file of src/ touched by either rev.
+- Not handed alone: the six files of the Marksman and the Bombardier in be763d23 go to J2 with the sha, for its hook rev (the lead's word of 8:39 PM MT).
+- MEASURED, that the line does what it says (a throwaway pair of files, not committed): a test that waits 6,500 ms passes under the line (6,509 ms) and falls without it ("Test timed out in 5000ms").
+- MEASURED on be763d23 (cards-only, on main f7132890's tree with d8d38ab8): tsc 0; tests/sim/boss, tests/engine-math.test.ts, tests/no-clock.test.ts, tests/sound: 176 of 176 files, 3,129 passed, 10 skipped, 8 todo, 185.00 s. The same counts as on 175ed94c.
+- MEASURED on 35f12e3c: tsc 0; tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts: 10 of 10 files, 259 passed, 10.06 s.
+
+### The whole run on the scratch union (never pushed, never handed in)
+
+- THE TREE: local scratch/union-t38 4e275650c19d89c40cd41de91dbf4e6d4405de97 = origin/trial/t38 aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d + agent/signs-b fc431dec54c37f5fdbd67bffc830bf4383d06923 + agent/signs-b-cards ca2d7557d63523eb3e154ee2a51892408eb33f99. It does NOT hold be763d23 nor 35f12e3c (eighteen test files with the limit's line, made after the run began); those two are measured by their quick lists above.
+- MEASURED: `nice -n 15 npm test`, 2:58:41 AM to 3:22:01 AM MT: exit 0; 865 of 865 files passed; 12,873 tests passed, 6 expected fail, 52 skipped, 9 todo (12,940); 1,390.77 s. No time-limit red.
+- ALONE, with this said: no vitest, tsc, build or browser of mine ran beside it. What I did do beside it, in my two other trees: file listings and greps, and one script of text edits (the limit's line into the eighteen files), each well under a second. The quick lists and tsc above ran after it ended.
+- Main moved to 1a9f40bc meanwhile (the manager's BUILD-41C, one file of work/): read whole; nothing in it is a build of mine (7 (a) Crossfire's pick read; 13 (e) the door's three readings stand).
+
 ## 2:58 AM MT, Dec 4: the time limits of my tests that ride the real loop; G's ask answered; three more revs for t39
 
 All for t39, none handed in before t38's landing mail.
