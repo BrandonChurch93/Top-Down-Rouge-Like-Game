@@ -13,6 +13,8 @@ level's own pixels, made by src/world/rider/dev/proof.mjs; the words on a sheet 
   end <step> "<words of the tree>"
       node src/world/rider/dev/proof.mjs --revive <step> --replay replays/la1-1-all-seed-0.json --last 8,3   (the ticks round the end of the rise's safety)
       node src/world/rider/dev/proof.mjs --revive <step> --replay replays/la1-1-all-seed-0.json [--reduce on]   (a ride whose start bought the Revive)
+  lord <step> "<words of the tree>"
+      node src/world/rider/dev/proof.mjs --lord LA1.10 --replay replays/la1-1-all-seed-0.json   (and again with --reduce on --flashing reduced)
   fall <step> "<words of the tree>"
       node src/world/rider/dev/proof.mjs --death <step> --ages 0,8,16,24,32,40,70,108     (a death by the rules; the scene says `down` and `sinceEnd`)
       or, on a tree whose scene says neither: --fall <step> --ages ...                    (the world stood still by the page's hand)
@@ -166,5 +168,43 @@ elif mode == 'end':
         sheet.paste(cut(f'rise-{t:05d}.png', BW, BH, 15).resize((BW * BIG, BH * BIG), Image.NEAREST), (i * BW * BIG, BAR + CH + BAR))
     bar(d, W, H - BAR, tree_words)
     save(sheet, f"Golden aura ends with the safety of a rise by the rules{' with Reduce Motion on' if reduce else ''}, own ride of {os.path.basename(fact['replay'])[:-5]} fallen at step {fact['prompt']['step']}")
+elif mode == 'lord':
+    # the hurt's outline after a lord's hit: out/work/rider/lord/ and lord-reduce/ of `proof.mjs --lord <level>` and the same with
+    # `--reduce on --flashing reduced` (the pair the app gives by itself: game-plan/GAME-PLAN-settings.md l.36 and l.96)
+    rows = []
+    for folder, words in (('lord', 'FULL MOTION, Flashing on'), ('lord-reduce', 'REDUCE MOTION ON, Flashing reduced')):
+        path = os.path.join(ROOT, 'out/work/rider', folder)
+        if os.path.exists(os.path.join(path, 'lord.json')): rows.append((path, words, json.load(open(os.path.join(path, 'lord.json')))))
+    fact = rows[0][2]
+    hit = fact['hits'][0]
+    if hit['step'] != at: sys.exit(f"the lord's hit is at step {hit['step']}, not {at}")
+    life = hit['life']
+    safe = round(settings['safety_after_hit_s']['value'] * hz)
+    grace = round(settings['lord_hit_grace_s']['value'] * hz)
+    flash = round(prose['flash_hit_pulse_s']['value'] * hz)
+    if life != grace: sys.exit(f"the safety of that hit is {life} ticks, lord_hit_grace_s is {grace}")
+    ticks = sorted({0, flash - 1, flash, flash * 2, life // 3, safe - 1, safe, safe + 1, life - 2, life - 1, life, life + 1})
+    large = [flash, safe, life - 1, life]
+    CW, CH, BIG, BW, BH, LIFT = 180, 180, 3, 180, 140, 30
+    W = max(CW * len(ticks), BW * BIG * len(large))
+    H = BAR + len(rows) * (BAR + CH) + len(rows) * (BAR + BH * BIG) + BAR
+    sheet, d = new(W, H)
+    def cut(path, f, t, w, h, lift):
+        r = f['hits'][0]['rider']
+        cx, cy = round(r['x']), round(r['y'])
+        im = Image.open(os.path.join(path, f'lord-{t:03d}.png')).convert('RGB')
+        return im.crop((cx - w // 2, cy - lift - h // 2, cx + w // 2, cy - lift + h // 2))
+    bar(d, W, 0, f"THE HURT'S OUTLINE AFTER A LORD'S HIT ({hit['attack']}): it lasts the safety that hit began, lord_hit_grace_s, {life} ticks, where another body's hit gives safety_after_hit_s, {safe} ticks. It stands on ticks {safe} and {life - 1} and is gone on tick {life}.")
+    y = BAR
+    for path, words, f in rows:
+        bar(d, W, y, f"{words}, 100 percent: ticks {', '.join(str(t) for t in ticks)} after the hit" + (" (one width from the hit to the safety's end)" if 'REDUCE' in words else " (widest at the hit, drawn in as the safety runs out)"))
+        for i, t in enumerate(ticks): sheet.paste(cut(path, f, t, CW, CH, LIFT), (i * CW, y + BAR))
+        y += BAR + CH
+    for path, words, f in rows:
+        bar(d, W, y, f"{words}, {BIG}00 percent: ticks {', '.join(str(t) for t in large)}")
+        for i, t in enumerate(large): sheet.paste(cut(path, f, t, BW, BH, 20).resize((BW * BIG, BH * BIG), Image.NEAREST), (i * BW * BIG, y + BAR))
+        y += BAR + BH * BIG
+    bar(d, W, H - BAR, tree_words)
+    save(sheet, f"Hurt outline after a lord's hit lasts the lord's own safety, own ride of {fact['start']['level']} begun at its lord, hit at step {at}")
 else:
-    sys.exit('moment-proof.py flashing|aura|fall|revive|end <step> "<words of the tree>"')
+    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord <step> "<words of the tree>"')

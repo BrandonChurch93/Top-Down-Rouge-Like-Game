@@ -38,6 +38,10 @@
 //                                               Revive: the stick let go for good at <step>; pictures under the revive prompt at those steps of
 //                                               the gate, the prompt answered Rise again, pictures over the rise's safety, and with --ages the
 //                                               death that follows and its fall; into out/work/rider/revive/
+//     --lord <level> --replay replays/la1-1-all-seed-0.json [--after 3] [--reduce on] [--flashing reduced]
+//                                               no still: THE OUTLINE AFTER A LORD'S HIT, the wide window, MY OWN RIDE begun at that level's lord
+//                                               (riderLevel.lordStart), the stick never touched: a picture a tick of the safety that hit began,
+//                                               then the same after another body's hit; into out/work/rider/lord/ (lord-reduce/ with --reduce on)
 //     --only                                    with --strip: the strip alone, no still of the four windows
 //     --movie <step> --ticks 240 --words "<what>"   no still: a clip of the wide window at the game's own speed, a picture a step from that step
 //                                               on, into --out as `Dusk Knight - <what> - <W>x<H>.mp4` (BUILD-31 (d): the hit judged in motion)
@@ -65,7 +69,7 @@ const OUT = typeof a.out === 'string' ? a.out : 'assets-src/rider/proof';
 const stillStep = Number(a.still);
 const clipStep = a.clip === undefined ? null : Number(a.clip);
 const clipSeconds = typeof a.seconds === 'string' ? Number(a.seconds) : 5;
-if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.death === undefined && a.revive === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
+if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !(a.strip !== undefined && a.only) && (!Number.isInteger(stillStep) || (clipStep !== null && (!Number.isInteger(clipStep) || clipStep > stillStep)))) { console.error('proof: name --still <step>, and --clip <step> at or before it'); process.exit(1); }
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
@@ -102,6 +106,8 @@ try {
     await page.goto(base + LEVEL);
     await page.waitForFunction(() => Boolean(window.riderLevel), null, { timeout: 120000 }).catch(() => { throw new Error(`the level page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const loaded = await page.evaluate((f) => window.riderLevel.load(f), file);
+    // --lord <level>: MY OWN RIDE begun at that level's lord (riderLevel.lordStart), in place of the replay's ride
+    const lordRide = a.lord === undefined ? null : await page.evaluate(([f, l]) => window.riderLevel.lordStart(f, l), [file, String(a.lord)]);
     const before = await page.evaluate(() => window.riderLevel.show(0).standIns.map((s) => s.id ?? s));
     const world = await page.evaluate((b) => window.riderLevel.world(b), packBase);
     if (!world.ready || !world.stood || !world.rider) throw new Error(`the world did not stand with a painter for the rider: ${JSON.stringify(world)}`);
@@ -187,6 +193,34 @@ try {
       const inside = last.hits.filter((s) => s >= from && s < from + count);
       console.log(`proof: movie ${mp4}: ${statSync(at(mp4)).size} bytes, ${count} pictures at ${loaded.hz} a second, steps ${from} to ${from + count - 1}; hits at ${inside.join(', ') || 'none'}; data set the replay's: ${loaded.sameData}; flashing by ${await page.evaluate(() => window.riderLevel.flashingBy())}`);
       if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT in the movie: ${errors.join(' | ')}`); }
+      await context.close();
+      break;
+    }
+    if (a.lord !== undefined) {
+      // no still: the hurt's outline after a lord's hit, each tick of the safety that hit began and --after ticks more; then the
+      // same after the next hit of another body, if one lands within the limit (the pictures never committed)
+      if (key !== 'wide') { await context.close(); continue; }
+      const dir = a.reduce === 'on' ? 'out/work/rider/lord-reduce' : 'out/work/rider/lord';
+      rmSync(at(dir), { recursive: true, force: true });
+      mkdirSync(at(dir), { recursive: true });
+      const limit = Number(a.limit ?? 8000), more = Number(a.after ?? 3);
+      const fact = { made: `node src/world/rider/dev/proof.mjs --lord ${a.lord} --replay ${replay}`, replay, ownRide: "the replay's start with the level changed and keptAlive on, none of its inputs; the fights before the lord's said done and the wave clock put one tick before the lord's time by hand, as tests/sim/boss/lords/ride-suite.ts begins its fight; the stick never touched", width, height, hz: loaded.hz, treeData: loaded.treeData, start: lordRide, reduce: a.reduce ?? null, flashing: a.flashing ?? null, hits: [] };
+      for (const lord of [true, false]) {
+        const hit = await page.evaluate(([l, n]) => window.riderLevel.toHitBy(l, n), [lord, limit]);
+        if (!hit.found) { if (lord) throw new Error(`no hit of a lord's within the limit: ${JSON.stringify(hit)}`); fact.other = hit; break; }
+        const life = hit.safetyUntil - hit.tick;
+        const row = { lord, ...hit, life, ticks: [], rider: null, hitsInside: null };
+        for (let t = 0; t <= life + more; t++) {
+          if (t > 0) { const went = await page.evaluate(() => window.riderLevel.on(1)); if (went.tick !== hit.tick + t) throw new Error(`the world did not reach tick ${hit.tick + t} (an overlay stands: ${went.overlay})`); row.hitsInside = went.hits.filter((s) => s > hit.step); }
+          const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, standIns: counts.standIns, url: window.riderLevel.png(0) }; });
+          writeFileSync(at(`${dir}/${lord ? 'lord' : 'other'}-${String(t).padStart(3, '0')}.png`), pngBytes(got.url));
+          row.ticks.push(t); row.rider = got.rider; row.standIns = got.standIns;
+        }
+        fact.hits.push(row);
+        console.log(`proof: ${lord ? "a lord's hit" : "another body's hit"} at step ${hit.step}, tick ${hit.tick}: ${hit.attack} of ${hit.by}; safety until ${hit.safetyUntil} (${life} ticks); later hits inside the pictures at steps ${(row.hitsInside ?? []).join(', ') || 'none'}`);
+      }
+      writeFileSync(at(`${dir}/lord.json`), JSON.stringify(fact, null, 2) + '\n');
+      if (errors.length || outside.length) { failed = true; console.error(`proof: FAULT in the lord's ride: ${errors.join(' | ')}`); }
       await context.close();
       break;
     }
@@ -368,7 +402,7 @@ try {
     if (got.step !== stillStep || after.includes('level.rider') || !before.includes('level.rider') || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in ${key}: ${errors.join(' | ')} ${got.end ?? ''}`); }
     await context.close();
   }
-  if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.death === undefined && a.revive === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
 } catch (e) {
   failed = true;
   console.error(`proof: ${e.message}`);
