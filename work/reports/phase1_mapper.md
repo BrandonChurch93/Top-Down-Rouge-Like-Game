@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 42 in work, second note: t37's list of 26 laid; 14 of the 19 reports that moved by 10:28 PM MT read and laid (Dec 3, 2026, 10:35 PM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, which is first in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
+
+- MEASURED at 10:35 PM MT by `git ls-remote`: main is bced987f; no `trial/t37` is on origin.
+- The lead's mail of 10:28 PM MT (t37 runs on main bced987f since 10:26:04 PM MT, 26 revs in order) is laid: every sha of the list is checked against the mail's text and by ancestry (none is on main; five of them do not hold main 36e6bd11: b0df573b, 691186a1, 6b52e6a0, 266cb382, 3bb5d366, each MEASURED). A row whose built part is in a listed rev now waits on the lead (t37 and its landing) and says which listed rev holds its commit, MEASURED by `git merge-base --is-ancestor` at the fetch of 10:28 PM MT.
+- The mails to me of the roles' agent (10:22 PM MT) and the first lords' agent (10:21 PM MT) are saved; the roles' agent's is laid (O783, O836, O886 in two halves), the lords' agent's is laid for O771 alone so far.
+- A full fetch at 10:28 PM MT: 19 reports beside mine moved since 10:13 PM MT. Read whole and laid, every quoted piece checked against the report's text by the script: the second lords' agent's (rev 14's whole run), the screens' second and third helpers', the sound's (SOUND 20), the kit's (O864 looked at: the fault is not on the landed main, by its sheet), the weapons' (WEAPONS 14), the weapons' helper's (SIGNS LA1 rev 2), the data's (DV30 over the landed main; DV31 for t38), the elites' (ELITES 19), the roles' (BOX READERS), the bodies' (BODY ROWS), the screens' (rev I), the sheets' (WORLD 16), the boss agent's (J 37).
+- NOT READ YET, five: the enemies', the cards', the first lords', the effects', the scene's.
+- The store now (MEASURED by the script, on the reports as read, not a pushed rev): 584 open rows of 899 ids; 9 new since rev 41 (O891 to O899); 5 closed (O840, O615, O90, O425, O745); by what a row waits on: nothing 228, the lead 168, another owner 118, not owed 31, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 0.
+- The five new of this note: O895 (the roles': two lines of `warlord.ts` left typed Shape until the SIGNS A agent opens its test), O896 (the roles': Crossfire's door, the role's half, after the boss agent's ruling), O897 (the sheets': 36 px left under the height a sheet of LA1 may have, said to the lead), O898 (the boss agent's: records of the enemies that hurt later are not taken by the field clearing; the enemies' agent's to say), O899 (the boss agent's: solids to come in the way-out check, not ruled).
+- NOT DONE: the five reports above; section 4.5's table (waits for the gate's block on `agent/gate`); the merge of main (at the landing mail); the landing's pass; the owners' mails for rows newly their own (sent once, after rev 42 is pushed). No npm test: nothing but words is in work.
+
 ## OWED rev 42 in work, first note: rev 41 listed for t37; the four reports read; the lead's five rulings laid (Dec 3, 2026, 10:15 PM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`. Rev 42 is handed in after the tools agent's gate ends (near 1:05 AM MT by the lead's mail of 10:09 PM MT, STATED), with section 4.5's table from that gate, not before.
