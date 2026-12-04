@@ -49,6 +49,36 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
 
+## HOOK 3 (Dec 4, 2026, 12:52 AM MT): Follow Her Through handed; the doors after hook 2 with their whole run
+
+Handed: `agent/boss-2` 06dc9c08f0994e6ffbb1c02fe9cd64b61d3ce6f8 (this report's commit is over it and holds no code). It
+holds hook 2 (cbdd467b) whole, the doors of the section below (all of them: `target` of the hot slab,
+`unseen`, `groundLaid`, `ended`, `drops`, `Ground.mark`, `Ground.shared`, `keeps`, `from`, `Ground.travels`,
+`staggersInStand`), and two merges of the cards' owners:
+
+- SIGNS B's b2451e1960ee0bfa6021aa253f094c497a8a4165: card 5, Follow Her Through (marksman-la7.ts, land 7,
+  key `marksman.la7`), with the rider's own probe for the place he comes out at and on door B5 (`unseen`);
+  skylord-la6.ts answers `target` (the hot slab's part).
+- SIGNS A's 0b2422acf18c6f98381a683fb26a0c7a193f4958: Thorn Stakes answers `ended` (marksman-la2.ts).
+
+The hook: the merge of b2451e19 was the red (MEASURED: roles-table.test.ts 3 red, roles-wired.test.ts 3 red:
+marksman-la7.ts handed to no role); 150ff8cb, the mend, hands `followHerThrough()` to the Marksman in roles.ts and
+names it in the two table tests (HELD 'Follow Her Through', MAKER 'followHerThrough', its line of vi.mock).
+The Marksman holds six cards now (lands 1, 2, 3, 6, 7, 8), the Bombardier five (1, 2, 3, 7, 8). No card
+that is off was turned on. owed.json by the sound's own tool: it falls by exactly one line, B298 (the cue
+Follow Her Through plays, `DOUBLE` of marksman-la7.ts), MEASURED by the diff on the branch and again on the
+scratch union.
+
+MEASURED, the whole run on the scratch union 712ce7d5 (= scratch 9ec33c34 [cbdd467b + trial/t37 8bfbdb14]
++ 06dc9c08, owed.json by the tool; never pushed), alone, 12:28 to 12:51 AM MT: plan-values ok, tsc clean,
+vitest 818 files all passed; 12,411 passed, 1 expected fail, 51 skipped, 10 todo; 1,383.26 s; build exit 0.
+NOT MEASURED: 06dc9c08 on the landed main (owed at the landing mail: the merge, a whole run, the full sha).
+NOT IN IT: SIGNS B's c5449a86 (the haul's leading edge as a test; mailed 12:48 AM MT, after this run began)
+and `Ground.travels` as a list (SIGNS A, 12:30 AM MT): the next hook's.
+
+STATED by SIGNS B, 12:48 AM MT: the haul-back's leading edge alone hurting is what LA8 l.113 asks; the door
+stays in the haul.
+
 ## THE DOORS AFTER HOOK 2 (Dec 4, 2026, 12:25 AM MT): for hook 3, not for t38 unless handed with a whole run
 
 Branch `agent/boss-2`, commits after cbdd467b (hook 2's frozen lineage, below). Each door red first (the
