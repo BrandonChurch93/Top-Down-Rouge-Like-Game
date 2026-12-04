@@ -530,7 +530,7 @@ export function createSaves(options: SavesOptions): Saves {
    * page's, or the store names another holder than the one this taking began with. `brought`, `account`:
    * the ride's and the account's record this page's name then holds.
    */
-  async function seize(): Promise<{ brought: Kept | null; account: Kept | null } | null> {
+  async function seize(): Promise<{ brought: Kept | null } | null> {
     const claim = tabs!.claim;
     if (!(await claim.holds())) return null;
     const before = await door.read(KEY.claim);
@@ -589,7 +589,7 @@ export function createSaves(options: SavesOptions): Saves {
     } catch (e) {
       if (e instanceof ClaimLost) lose();
     }
-    return { brought, account };
+    return { brought };
   }
 
   /**
@@ -1190,14 +1190,6 @@ export function createSaves(options: SavesOptions): Saves {
               }
               // What the store held of the ride stands under this page's name now: memory's ride is written after it.
               runKept = taken.brought;
-              // The account too, where it is the one this page read; where the store moved since, another
-              // writer had the profile, and memory is not written over it (H7).
-              const same = (taken.account === null ? null : taken.account.body) === (accountKept === null ? null : accountKept.body);
-              accountKept = taken.account;
-              if (!same) {
-                lose();
-                return commitAll();
-              }
             } catch {
               token = null;
               tabs.claim.release();

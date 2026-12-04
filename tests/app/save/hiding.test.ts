@@ -1157,6 +1157,67 @@ describe('addendum 021, rule 7: the old name of the account', () => {
     expect(tokenAccounts(store.kept).length).toBe(1);
   }, LONG);
 
+  it('(e) the same, with a taking cut short beside it: of two names of holders before with one count, the account that was written more often is brought, not the cut taking\'s copy, whichever the store names first', async () => {
+    const { store } = await olderStore('3-gone');
+    const web = browser();
+    const page = await openPage(store.page().door, web.tab());
+    const mine = store.kept.get(CLAIM_KEY)!;
+    // The copy a taking makes, as this page's own taking made it: the wallet of 2.
+    const copy = accountsOf(store.kept, mine).map((key) => [key, store.kept.get(key)!] as const);
+    expect(copy.length).toBe(1);
+    expect((await page.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(true);
+    page.tab.end();
+    const count = mine.slice(0, mine.indexOf('-'));
+    const cut = `${count}-cut`;
+    // The store names the cut taking's copy first.
+    const real = accountsOf(store.kept, mine).map((key) => [key, store.kept.get(key)!] as const);
+    for (const [key] of real) store.kept.delete(key);
+    for (const [key, text] of copy) store.kept.set(`${ACCOUNT}${cut}.${key.slice(`${ACCOUNT}${mine}.`.length)}`, text);
+    for (const [key, text] of real) store.kept.set(key, text);
+    expect([...store.kept.keys()].filter((key) => key.startsWith(ACCOUNT) && !PLAIN.includes(key))[0]!.startsWith(`${ACCOUNT}${cut}.`)).toBe(true);
+    const older = `${Number(count) + 1}-older`;
+    for (const key of namesOf(store.kept, mine)) {
+      store.kept.set(`${RIDE}${older}.${key.slice(`${RIDE}${mine}.`.length)}`, store.kept.get(key)!);
+      store.kept.delete(key);
+    }
+    store.kept.set(CLAIM_KEY, older);
+    const next = await launch(store, web);
+    expect(next.seen).toMatchObject({ status: 'saved', local: 'loaded' });
+    expect(next.page.saves.account().gold).toBe(9);
+    expect(accountsOf(store.kept, mine)).toEqual([]);
+    expect(accountsOf(store.kept, cut)).toEqual([]);
+    expect(tokenAccounts(store.kept).length).toBe(1);
+  }, LONG);
+
+  it('a store that never held an account: this page\'s first write of one, under its token\'s name, is followed once by the record that is no account under the plain name; a page that reads the plain name may not read it (H9), and no later write touches that name', async () => {
+    const store = ownCopies();
+    const web = browser();
+    const door = haltingDoor(store.page().door);
+    const page = await openPage(door, web.tab());
+    expect(page.saves.status()).toBe('saved');
+    expect((await page.saves.changeAccount((draft) => { draft.gold = 2; })).saved).toBe(true);
+    const token = store.kept.get(CLAIM_KEY)!;
+    expect(accountsOf(store.kept, token).length).toBeGreaterThan(0);
+    const wrote = (): string[] => door.keys().filter((key) => key.startsWith(ACCOUNT));
+    expect(wrote()[0]!.startsWith(`${ACCOUNT}${token}.`)).toBe(true);
+    expect(wrote().filter((key) => PLAIN.includes(key)).length).toBe(1);
+    expect(PLAIN.filter((key) => store.kept.has(key)).length).toBe(1);
+    expect((await plainRead(store.kept)).local).toBe('invalid');
+    expect((await page.saves.changeAccount((draft) => { draft.gold = 9; })).saved).toBe(true);
+    expect(wrote().filter((key) => PLAIN.includes(key)).length).toBe(1);
+  }, LONG);
+
+  it('Delete save by the holder: no name of the account is left, the plain name\'s record with them; a page that reads the plain name finds a first launch', async () => {
+    const { store } = await olderStore('3-gone');
+    const web = browser();
+    const page = await openPage(store.page().door, web.tab());
+    expect(page.saves.status()).toBe('saved');
+    expect((await plainRead(store.kept)).local).toBe('invalid');
+    expect((await page.saves.deleteAll()).saved).toBe(true);
+    expect([...store.kept.keys()].filter((key) => key.startsWith(ACCOUNT))).toEqual([]);
+    expect((await plainRead(store.kept)).local).toBe('new');
+  }, LONG);
+
   it('(e) a page that reads only, beside a holder of an older build: it shows the wallet under the plain name, where that holder writes, and writes nothing', async () => {
     const { store } = await olderStore('3-gone');
     const web = browser();
