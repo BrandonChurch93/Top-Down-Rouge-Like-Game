@@ -252,7 +252,7 @@
       "asked_by": [
         "defeat"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "art.defeat.knight.sword": {
       "file": "kit/art.defeat.knight.sword.png",
@@ -274,7 +274,7 @@
       "asked_by": [
         "defeat"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "badge": {
       "file": "kit/badge.iron.png",
@@ -1330,7 +1330,7 @@
       "asked_by": [
         "remap_keys"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "cap.trigger.wide": {
       "file": "kit/cap.trigger.wide.png",
@@ -1360,7 +1360,7 @@
         "stable",
         "store"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "card.frame.dark": {
       "file": "kit/card.frame.dark.png",
@@ -1814,7 +1814,7 @@
       "asked_by": [
         "defeat"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "floor.parchment": {
       "file": "kit/floor.parchment.webp",
@@ -1860,7 +1860,7 @@
       "asked_by": [
         "credits"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "frame.page.corners.t2": {
       "file": "kit/frame.page.corners.t2.png",
@@ -1881,7 +1881,7 @@
         "campaign_ending",
         "mount_won"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "frame.page.rails.t1": {
       "file": "kit/frame.page.rails.t1.png",
@@ -1902,7 +1902,7 @@
         "campaign_ending",
         "mount_won"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "frame.ready": {
       "file": "kit/frame.ready.webp",
@@ -1963,7 +1963,7 @@
         "upgrades",
         "world_map"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "header.plate": {
       "file": "kit/header.plate.png",
@@ -2896,8 +2896,7 @@
       "kind": "piece",
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/icon.lesson.mouse.unlit.png",
-      "asked_by": [],
-      "awaited_by": [
+      "asked_by": [
         "teach_captions"
       ],
       "hold": "run"
@@ -2917,8 +2916,7 @@
       "kind": "piece",
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/icon.lesson.mouse.lit.png",
-      "asked_by": [],
-      "awaited_by": [
+      "asked_by": [
         "teach_captions"
       ],
       "hold": "run"
@@ -3138,7 +3136,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.single.chest": {
       "file": "kit/icon.single.chest.png",
@@ -3160,7 +3158,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.single.winged_heart": {
       "file": "kit/icon.single.winged_heart.png",
@@ -3182,7 +3180,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.skip": {
       "file": "kit/icon.skip.png",
@@ -3251,7 +3249,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.armour": {
       "file": "kit/icon.stat.armour.png",
@@ -3273,7 +3271,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.attack_speed": {
       "file": "kit/icon.stat.attack_speed.png",
@@ -3295,7 +3293,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.damage": {
       "file": "kit/icon.stat.damage.png",
@@ -3317,7 +3315,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.gold": {
       "file": "kit/icon.stat.gold.png",
@@ -3339,7 +3337,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.healing": {
       "file": "kit/icon.stat.healing.png",
@@ -3361,7 +3359,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.health": {
       "file": "kit/icon.stat.health.png",
@@ -3383,7 +3381,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.hourglass": {
       "file": "kit/icon.stat.hourglass.png",
@@ -3404,7 +3402,7 @@
         "victory",
         "defeat"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.level": {
       "file": "kit/icon.stat.level.png",
@@ -3425,7 +3423,7 @@
         "victory",
         "defeat"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.mount_speed": {
       "file": "kit/icon.stat.mount_speed.png",
@@ -3447,7 +3445,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.pickup": {
       "file": "kit/icon.stat.pickup.png",
@@ -3469,7 +3467,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.stat.xp": {
       "file": "kit/icon.stat.xp.png",
@@ -3491,7 +3489,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "icon.step_left": {
       "file": "kit/icon.step_left.png",
@@ -4039,7 +4037,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "panel.parchment.ornament": {
       "file": "kit/panel.parchment.ornament.png",
@@ -4061,7 +4059,7 @@
         "refund_confirm",
         "upgrades"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "path.dash": {
       "file": "kit/path.dash.travelled.png",
@@ -4122,7 +4120,7 @@
       "asked_by": [
         "victory"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "pill.dark": {
       "file": "kit/pill.dark.png",
@@ -4395,7 +4393,7 @@
       "kind": "piece",
       "status": "passed",
       "from": "assets-src/ui-kit/original/pips.square_empty.webp",
-      "hold": "run"
+      "hold": "over"
     },
     "pips.square.filled": {
       "file": "kit/pips.square.filled.webp",
@@ -4412,7 +4410,7 @@
       "kind": "piece",
       "status": "passed",
       "from": "assets-src/ui-kit/original/pips.square_filled.webp",
-      "hold": "run"
+      "hold": "over"
     },
     "pips.star.filled": {
       "file": "kit/pips.star.filled.png",
@@ -4614,7 +4612,7 @@
         "mount_won",
         "stable"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "plate.note": {
       "file": "kit/plate.note.png",
@@ -4814,7 +4812,7 @@
         "upgrades",
         "world_map"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "plinth": {
       "file": "kit/plinth.webp",
@@ -4859,7 +4857,7 @@
         "buy_confirm",
         "store"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "scroll.thumb": {
       "file": "kit/scroll.thumb.png",
@@ -5116,7 +5114,7 @@
       ],
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/section.strip.gold.strip.png",
-      "hold": "run"
+      "hold": "over"
     },
     "section.strip.iron": {
       "file": "kit/section.strip.iron.webp",
@@ -5472,7 +5470,7 @@
         "resume_panel",
         "settings"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "tooltip.pointer": {
       "file": "kit/tooltip.pointer.webp",
@@ -5494,7 +5492,7 @@
         "resume_panel",
         "settings"
       ],
-      "hold": "run"
+      "hold": "over"
     },
     "well.art": {
       "file": "kit/well.art.png",
@@ -5588,6 +5586,7 @@
         "chest",
         "codex_bestiary",
         "loadout",
+        "outfitter",
         "store",
         "teach_captions"
       ],
@@ -5810,5 +5809,16 @@
       "record_sha256": "d19eef5895de81ebebac8fcf8cc705047a3ba2d108adae40cc95acee3fbd8c13"
     }
   },
-  "lacking": []
+  "lacking": [],
+  "over_screens": [
+    "buy_confirm",
+    "credits",
+    "defeat",
+    "mount_won",
+    "refund_confirm",
+    "remap_keys",
+    "settings",
+    "upgrades",
+    "victory"
+  ]
 }
