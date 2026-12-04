@@ -1136,6 +1136,31 @@ export const FLASHING_WORDS: readonly string[] = [FLASHING.on, FLASHING.reduced,
 export const RIDER_STATE = { risen: 'risen', down: 'down' } as const;
 
 /**
+ * The two words of the `form` of an item of kind `rider` (kit/REQUESTS.md R85 and R86; the lead's ruling of
+ * Dec 4, 2026, 3:45 AM MT: "YES to the item"; the contract's word is `RiderItemForm` of src/contracts/world.ts,
+ * which says the same two): `own`, the empty word, on the knight's own item, the one item of every picture;
+ * `safetyRing` on ONE ITEM MORE, the ring of his safety on the floor, listed for as long as his own item says
+ * the state RIDER_STATE.risen and at no other time.
+ *
+ * What the ring's item carries, each the knight's own item's of the same picture: `x`, `y`, `size`, `size2`,
+ * `facing`, `flags`, `state`, `stateSince` and `until`; its `id` is his. Every other field is as an item
+ * begins (blankItem). It is listed among the floor paint, where the look RING_REVIVE_FLOOR is listed: over the
+ * ground's things and the weapons' ground shapes, under the gems, the gold, every body and the knight
+ * (model.ts). The picture is his painter's; the scene's stand-in lays nothing for it (table.ts).
+ * STAND-IN OF A TYPE: the words are typed here until the contract's `RiderItemForm` is on main
+ * (agent/contract-knight); then this list is held to that type.
+ */
+export const RIDER_FORM = { own: '', safetyRing: 'safetyRing' } as const;
+
+/**
+ * Whether an item is the knight's own: of kind `rider` and not the ring of his safety. A reader that wants
+ * the knight asks this, never the kind alone (the contract's word on R86).
+ */
+export function isKnight(it: { readonly kind: string; readonly form: string }): boolean {
+  return it.kind === 'rider' && it.form !== RIDER_FORM.safetyRing;
+}
+
+/**
  * The seconds a hit body's flash lasts: "enemies play 0.05 s `HitFlash`" (game-plan/GAME-PLAN-settings.md
  * l.97; the same in game-plan/ENEMIES-animation.md l.112, which the data build holds equal to it).
  */

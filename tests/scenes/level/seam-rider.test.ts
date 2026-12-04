@@ -9,7 +9,7 @@ import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { riderFlipS } from '../../../src/scenes/level/bodies';
-import { FLAG, RING_LOOKS, riderFlashS } from '../../../src/scenes/level/kinds';
+import { FLAG, RING_LOOKS, riderFlashS, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -40,7 +40,7 @@ function step(model: SceneModel, state: State, events: SimEvent[] = [], alpha = 
   state.clock.tick++;
   for (const e of events) e.tick = state.clock.tick;
   model.tick(state, events);
-  return copy(model.list(state, alpha)).find((it) => it.kind === 'rider')!;
+  return copy(model.list(state, alpha)).find(isKnight)!;
 }
 
 function hit(state: State, from: number): SimEvent {
@@ -151,7 +151,7 @@ describe('the rider\'s moments on his item', () => {
       const report = sim.step([]);
       model.tick(sim.state, report.events);
       const landed = report.events.filter((e) => e.type === 'riderHit');
-      const rider = model.list(sim.state, 0).find((o) => o.kind === 'rider')!;
+      const rider = model.list(sim.state, 0).find(isKnight)!;
       if (landed.length > 0) {
         hits++;
         const tick = landed[landed.length - 1]!.tick;

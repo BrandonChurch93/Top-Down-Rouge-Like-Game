@@ -12,7 +12,7 @@ import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, barAtTopShows, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
-  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
+  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, RINGS_OF_A_TAKE, RIDER_FORM, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
@@ -1322,6 +1322,15 @@ export class SceneModel {
     // shapes and outside their one capped layer (view.ts, isGroundLook: a `shape` alone is of it).
     for (const fx of this.effects) if (isFloorPaint(fx)) this.effect(fx, flashNow, a, rx, ry);
 
+    // The ring of the knight's safety, one item more of his kind (kinds.ts, RIDER_FORM; kit/REQUESTS.md R85;
+    // the lead's ruling of Dec 4, 2026, 3:45 AM MT: "listed among the floor paint where RING_REVIVE_FLOOR
+    // is"): for as long as his own item says `risen` (riderWord, the one judge of both) and at no other time.
+    // Listed here; what it carries of his is written where his own item is made, below.
+    // PICK (the ruling names the place among the floor paint and no order inside it; game-plan/SCREENS-run.md
+    // l.1130 names the aura and no layer): right over a revive's floor paint, the ring that stays over the
+    // burst that goes. To undo: move this one line above the floor paint's.
+    const safetyRing = riderWord(state) === RIDER_STATE.risen ? this.item('rider', 0, rx, ry, this.riderR) : null;
+
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
       this.item('gem', g.id, g.pos.x, g.pos.y, this.loose).look = gemLook(g.tier);
@@ -1524,12 +1533,12 @@ export class SceneModel {
     //    opened close, taken back at its end): the word RIDER_STATE.risen, `until` that tick, and
     //    `stateSince` the tick of the rise where the scene saw the event. The picture is his painter's; the
     //    scene lays nothing of it on the floor (game-plan/LEAD-RULINGS.md l.377, LR290 (1)).
-    const end = state.run.end;
-    if (end !== null && end.route === 'death') {
-      r.state = RIDER_STATE.down;
-      r.stateSince = end.tick;
-    } else if (rider.reviveSafetyUntil !== 0) {
-      r.state = RIDER_STATE.risen;
+    const word = riderWord(state);
+    if (word === RIDER_STATE.down) {
+      r.state = word;
+      r.stateSince = state.run.end!.tick;
+    } else if (word === RIDER_STATE.risen) {
+      r.state = word;
       if (this.riderRoseAt >= 0) r.stateSince = this.riderRoseAt;
       r.until = rider.reviveSafetyUntil;
     }
@@ -1552,6 +1561,14 @@ export class SceneModel {
       else if (this.flashing === FLASHING.reduced) r.flags |= FLAG.hitTint;
     }
     if (rider.hp <= 0) r.flags |= FLAG.down;
+    // The ring of his safety, listed among the floor paint above: his place, his two sizes, his facing, his
+    // flags and the three words of his state, as his own item has them in this picture (kinds.ts, RIDER_FORM).
+    if (safetyRing) {
+      safetyRing.form = RIDER_FORM.safetyRing;
+      safetyRing.x = r.x; safetyRing.y = r.y; safetyRing.size = r.size; safetyRing.size2 = r.size2;
+      safetyRing.facing = r.facing; safetyRing.flags = r.flags;
+      safetyRing.state = r.state; safetyRing.stateSince = r.stateSince; safetyRing.until = r.until;
+    }
 
     // The striking parts of the bodies that wind up or strike (kinds.ts, windShare), over the rider: a second
     // item of the body, which lays that part alone (table.ts, enemy). Only where the stand-in lays the body:
@@ -2142,6 +2159,17 @@ function numberLift(look: string, form: EnemyForm | '', r: number): number {
   if (form === '') return 0;
   if (FORMS_WITH_HEALTH.includes(form)) return healthTop(look, form, r);
   return lookFor('enemy', look, form) !== null ? drawnHeightL(r) : 0;
+}
+
+/**
+ * The word of the knight's state at a picture, read from the rules' state alone: `down` where the run ended
+ * by death, else `risen` while the rules hold the safety of a rise, else none. One judge for his own item
+ * and for the ring of his safety, so that the two never part.
+ */
+function riderWord(state: State): (typeof RIDER_STATE)[keyof typeof RIDER_STATE] | undefined {
+  const end = state.run.end;
+  if (end !== null && end.route === 'death') return RIDER_STATE.down;
+  return state.rider.reviveSafetyUntil !== 0 ? RIDER_STATE.risen : undefined;
 }
 
 /** True for a mark of the scene's own that is paint on the floor: listed under every body (list). */

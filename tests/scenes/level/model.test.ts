@@ -3,7 +3,7 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, HAZARD_SHAPES, ITEM_KINDS, RINGS_OF_A_TAKE, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { COLOUR, LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
@@ -53,7 +53,7 @@ describe('the model of a level\'s scene', () => {
       const parts = all.filter((it) => it.windPart);
       expect(parts.length).toBe(dev.state.enemies.filter((e) => e.act !== undefined).length);
       expect(parts.length).toBeGreaterThan(0);
-      for (const part of parts) expect(all.indexOf(part)).toBeGreaterThan(all.findIndex((it) => it.kind === 'rider'));
+      for (const part of parts) expect(all.indexOf(part)).toBeGreaterThan(all.findIndex(isKnight));
       // The ring of a take (a gem's, a thing's) is laid apart too, under the knight and over the enemies and
       // their marks (the lead's ruling of Dec 4, 2026, 2:15 AM MT; kinds.ts, RINGS_OF_A_TAKE): the demo state
       // holds one; its own place is measured in take-rings.test.ts, here it lies before the rider and after
@@ -61,7 +61,7 @@ describe('the model of a level\'s scene', () => {
       const takes = all.filter((it) => it.kind === 'ring' && (RINGS_OF_A_TAKE as readonly string[]).includes(it.look));
       expect(takes.length).toBeGreaterThan(0);
       for (const take of takes) {
-        expect(all.indexOf(take)).toBeLessThan(all.findIndex((it) => it.kind === 'rider'));
+        expect(all.indexOf(take)).toBeLessThan(all.findIndex(isKnight));
         expect(all.indexOf(take)).toBeGreaterThan(all.reduce((last, it, i) => (it.kind === 'enemy' && !it.windPart ? i : last), -1));
       }
       const list = all.filter((it) => !it.windPart && !takes.includes(it));
@@ -77,7 +77,7 @@ describe('the model of a level\'s scene', () => {
       }
       // Every kind the scene knows is in the demo state: none is left undrawn by the stills.
       expect(new Set(list.map((it) => it.kind))).toEqual(new Set(ITEM_KINDS));
-      expect(list.filter((it) => it.kind === 'rider').length).toBe(1);
+      expect(list.filter(isKnight).length).toBe(1);
       expect(bodies.length).toBe(dev.state.enemies.length);
     }
   });

@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, RINGS_OF_A_TAKE, RING_LOOKS, RING_REVIVE, RING_REVIVE_FLOOR } from '../../../src/scenes/level/kinds';
+import { CHEST_SOURCES, RINGS_OF_A_TAKE, RING_LOOKS, RING_REVIVE, RING_REVIVE_FLOOR, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { LIFE_S } from '../../../src/scenes/level/standin-style';
@@ -61,7 +61,7 @@ describe('the rings of a take, and the chest\'s ring', () => {
       for (const alpha of ALPHAS) {
         const list = copy(model.list(state, alpha));
         const where = `${name}, alpha ${alpha}`;
-        const knight = list.findIndex((it) => it.kind === 'rider');
+        const knight = list.findIndex(isKnight);
         expect(knight, where).toBeGreaterThanOrEqual(0);
         // The picture is a full one: bodies, a health mark, loose things.
         for (const kind of ['enemy', 'health', 'gem'] as const) expect(list.some((it) => it.kind === kind), `${where}: ${kind}`).toBe(true);

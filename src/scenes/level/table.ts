@@ -3,7 +3,7 @@
 // (view.ts) only puts each part on the canvas. A painted sprite swaps in at one place: the kind's row.
 //
 // STAND-IN: every row draws stand-in art, and names its line of standins.ts.
-import { FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
+import { FLAG, FLASHING, ITEM_KINDS, MAP_GATE, MAP_WALL, COIN_LOOKS, ELITE_FORMS, RING_GOING, RING_COMING, WARNING_SOLID, WARNING_NEUTRAL, asWorldItem, isGroundShape, gemLook, hazardLook, landBodies, shapeCases, traceLooks, SOLID_CLASSES, SPARK_GUARD, SPARK_SMITE, SPARK_LOOKS, arenaBandL, arenaWarningShare, lineFloorPt, numberColours, numberFloorPt, bodyLook, gemEdgeColour, gemTiers, DAMAGE_CLASSES, HAZARD_SHAPES, PICKUP_LOOKS, PROP_LOOKS, RING_LOOKS, ENEMY_FORMS, CHEST_SOURCES, FORMS_WITH_HEALTH, STATUS_LOOKS, RING_REVIVE, RIDER_FORM, SWING_FORMS, PLAIN_FORMS, WARNING_ENTRY, WARNING_LOOKS } from './kinds';
 import type { BodyLook, DrawItem, ItemKind, Silhouette, PickupLook, PropLook, RingLook, HazardShape, StatusLook } from './kinds';
 import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/index';
 import { mix32 } from '../../core/rng';
@@ -397,6 +397,9 @@ function health(it: DrawItem, s: PartSink): void {
 }
 
 function rider(it: DrawItem, s: PartSink): void {
+  // The ring of his safety (kinds.ts, RIDER_FORM; R85): the picture is his painter's, and the scene lays
+  // nothing of it on the floor (game-plan/LEAD-RULINGS.md l.377, LR290 (1)).
+  if (it.form === RIDER_FORM.safetyRing) return;
   const r = it.size;
   const half = it.size2;
   const f = it.facing;
@@ -1246,13 +1249,17 @@ const everyForm = (): boolean => true;
  * PICK (src/sim/field/solids.ts l.168, "the pillar's class is 'small'"; src/sim/contract/types.ts l.874): the
  * class `pillar` is drawn by this table and listed by no rule of today, so no land in hand can show it and
  * it is asked for only with no land. To undo: drop the filter of the row `solid` below.
+ * PICK (kinds.ts, RIDER_FORM; kit/REQUESTS.md R85: the ring of the knight's safety is an item of kind `rider`
+ * with a form of its own, and the row's stand-in lays nothing for it): that form is no case here. A case
+ * holds a row's stand-in ids until it has a painter (standInsWhy), and no stand-in is drawn for the ring, so
+ * the knight's id leaves with the knight's own painter. To undo: name both forms in the row `rider` below.
  * PICK (src/scenes/level/model.ts, hazard: a shot's form is its hazard's phase): a shot is asked for in both
  * phases, though one in flight is `live`; a painter named for every form of a look answers both.
  */
 export function casesOf(kind: ItemKind, land?: string): [string, string][] {
   switch (kind) {
     case 'ground': return pairs(land === undefined ? GROUND_LOOKS : GROUND_LOOKS.filter((look) => look === land), ['']);
-    case 'rider': return [['', '']];
+    case 'rider': return [['', RIDER_FORM.own]];
     case 'solid': return pairs(land === undefined ? SOLID_CLASSES : SOLID_CLASSES.filter((cls) => cls !== UNLISTED_SOLID), ['']);
     case 'prop': return pairs(PROP_LOOKS, ['']);
     case 'arena': return pairs([''], ARENA_STAGES);
