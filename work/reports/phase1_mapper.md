@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 33: ENEMIES 26 handed in by its owner's report; the screens' rev E with its whole run (Dec 3, 2026, 6:42 PM MT, read from the clock)
+
+OWED rev 33 is `8f3710e2` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:41 PM MT; MEASURED by `git ls-remote`: 8f3710e2aa2e74b34409dfb373b7629a0c22d3e5). Main is still fc03d98d (MEASURED by a fetch at 6:41 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
+
+- Counts (MEASURED by the script): 562 open rows of 833 ids; 4 new (O830 to O833), 0 closed, 4 moves of a wait (O786, O794, O797, O806), 15 open rows changed. By wait: nothing 221, the lead 172, another owner 110, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 32 held 558 open: nothing 223, the lead 166, another owner 110.
+- Read for it: the added lines of 2 reports beside my own between the fetches of 6:30 and 6:36 PM MT (D's, G's). No mail came between the two fetches.
+- ENEMIES 26 (D's report of 6:31 PM MT): handed in by D's word, code 64cf2fd87bab60850e706cb6bf3e0daf4e4fa744; `agent/enemies` 566e8cc0 adds the report alone (MEASURED by `git diff --name-only`). The `src` and `tests` trees of 64cf2fd8 are the hashes D names (MEASURED by me by `git rev-parse`); that the scratch b4610906 holds the same two trees is D's word (it is not on origin). STATED by D: the whole run is on the scratch (721 files, 10,972 passed, 0 failed, 47 skipped; build exit 0); on 64cf2fd8 tsc 0 and the quick list, 112 files, 1,813 passed. O826 waits on the lead. New O830 D (whether a stored ride moves is UNKNOWN: no stored ride was run by D; the lead: the trial's rides). O827: ENEMIES 27 builds the clauses in the rule's order. O778: the three marks through the scene's door are read and not run.
+- The screens' rev E (G's report of 6:31 PM MT; code 457240b0, tip 45b4e7a3 adds the report alone: MEASURED): O794 the ride that paused itself, built (a6e0ab2b, 457240b0; the probe 12 of 12 before, 4 of 12 after, none at the ride's beginning: MEASURED by G); new O831 G (the mid-ride pause on the software card, 4 of 12: the manager's, the lead); new O832 G (the wait for the card has no test under Node; nothing); O786 the edge marker's box, built (293abc84); O797 Defeat's ground, built as a stand-in (02ee908b, 624088d7; the art is O796); O806 the walk's own time limit, built; O657, O354, O495 MOUNT WON's opener built (42b0deb3); new O833 G (what its road does not hold: `ending`, `fresh`, the saved Victory from its receipt, a read-only page, a real lord's level; nothing); O795 the run; O815 and O799 are the rev after.
+- STATED by G, on 457240b0, niced, 6:07 to 6:31 PM MT: `npm test` exit 0, 717 files passed, 0 failed; 10,960 passed, 1 expected fail, 45 skipped, 13 todo; build exit 0; hostcheck PASS. With the sheets' 06ba4ccb on a scratch (bb3850f6, not on origin): the quick list 220 files passed, 1 failed (a time limit; alone again 15 of 15).
+- Neither rev is listed for a trial in a mail I read: section 2.2 says so of each.
+
+MEASURED for this rev: the store's script and its asserts by `git` (ancestry, the two diffs, the three trees of 64cf2fd8), the quotes' check (58 pieces of the rows, 0 not found), the generator's asserts. No `npm test`, `tsc` or build by me: `agent/phase2-map` differs from main in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone, `agent/parts` in this report alone.
+
+FAULTS of rev 32: none found by me. One word of it is overtaken: D's report of 6:31 PM MT numbers the Burrower's question 2, as the lead does.
+
+NOT DONE: BUILD-22 to BUILD-36A are not on main under `work/manager/` (MEASURED at 6:36 PM MT). Laid on no row of its own: four of G's five new PICKS, the sheet of thinning pieces (ruling D), G's line on the damage rows' weapon pictures. The lead's point 4 on the mid-ride pause and its rulings C and D are in mails I have not read.
+
 ## OWED rev 32: ENEMIES 26 built and ordered for t36; the lead's words on rev 31's new rows; the scene's rev 13 runs and the hair (Dec 3, 2026, 6:35 PM MT, read from the clock)
 
 OWED rev 32 is `7b1136eb` on `agent/phase2-map` (`work/OWED.md` alone, pushed 6:34 PM MT; MEASURED by `git ls-remote`: 7b1136ebd31e162f1d4f74dd83a79140b5948da1). Main is still fc03d98d (MEASURED by a fetch at 6:34 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
