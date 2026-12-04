@@ -84,12 +84,16 @@ describe('the helper of the painted knight\'s reach leaves out what his painter 
   });
 
   it('over every moment the shadow of each is left out, and the reaches stand in their order', () => {
-    const reach = knightReach();
-    expect(reach.about).toBeGreaterThanOrEqual(reach.moments);
-    expect(reach.live).toBeGreaterThanOrEqual(reach.plain);
-    expect(reach.most).toBeGreaterThanOrEqual(reach.live);
+    expect(WITH_LIST.about).toBeGreaterThanOrEqual(WITH_LIST.moments);
+    expect(WITH_LIST.live).toBeGreaterThanOrEqual(WITH_LIST.plain);
+    expect(WITH_LIST.most).toBeGreaterThanOrEqual(WITH_LIST.live);
   });
 });
+
+// Read once, as the file is read (tests/sim/rider/camera-knight-clear.test.ts reads its REACH so): the reach
+// with the painter's list left out, and the reach as the helper read it before the list, the shadow alone.
+const WITH_LIST = knightReach();
+const SHADOW_ALONE = knightReach(new Set([SHADOW_FRAME]));
 
 describe('THE GUARD: the painter\'s list never swallows the painted knight', () => {
   const plan = riderPlan();
@@ -124,20 +128,17 @@ describe('THE GUARD: the painter\'s list never swallows the painted knight', () 
   }
 
   it('the plain reach, the hit\'s, the fall\'s and the count of moments stand as with the shadow alone left out', () => {
-    const before = knightReach(new Set([SHADOW_FRAME]));
-    const now = knightReach();
-    expect(now.plain).toBe(before.plain);
-    expect(now.hit).toBe(before.hit);
-    expect(now.fall).toBe(before.fall);
-    expect(now.moments).toBe(before.moments);
-    expect(now.empty).toBe(0);
-    expect(before.empty).toBe(0);
+    expect(WITH_LIST.plain).toBe(SHADOW_ALONE.plain);
+    expect(WITH_LIST.hit).toBe(SHADOW_ALONE.hit);
+    expect(WITH_LIST.fall).toBe(SHADOW_ALONE.fall);
+    expect(WITH_LIST.moments).toBe(SHADOW_ALONE.moments);
+    expect(WITH_LIST.moments).toBeGreaterThan(0);
+    expect(WITH_LIST.empty).toBe(0);
+    expect(SHADOW_ALONE.empty).toBe(0);
   });
 
   it('risen, he is still counted: the aura\'s reach is his plain reach or more, and no more than with the shadow alone left out', () => {
-    const before = knightReach(new Set([SHADOW_FRAME]));
-    const now = knightReach();
-    expect(now.aura).toBeGreaterThanOrEqual(now.plain);
-    expect(now.aura).toBeLessThanOrEqual(before.aura);
+    expect(WITH_LIST.aura).toBeGreaterThanOrEqual(WITH_LIST.plain);
+    expect(WITH_LIST.aura).toBeLessThanOrEqual(SHADOW_ALONE.aura);
   });
 });
