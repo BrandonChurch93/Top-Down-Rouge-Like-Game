@@ -23,6 +23,10 @@ land and each of the two packs:
     it changes nothing; and how much of the mark's own change is left over them all (the sum of what the mark
     changes with the held pack over the sum of what it changes on the bare floor);
   - the same two sums over the whole mark in the pack's box, free and held.
+  - the three tests of the manager's BUILD-57, point 7 (ice_tests.py): (b) gap by gap between two neighbours
+    of the free pack, whether a gap that shows the mark free still shows some of it held; (c) along the
+    mark's edge and the edge of a hole inside it, where the edge is still told under each pack. `--judge`
+    ends with a fault where a gap that shows the mark free shows none of it held (the sheet is written).
 A pixel "differs" where a channel is NEAR or more levels of 255 apart: the measure's own, no number of the
 game. It ends with a fault, and writes no sheet, where two stills are one, where a pack is not twelve
 bodies, where a mark is not found in its pack, or where the sheet is 3,000,000 B or more.
@@ -37,6 +41,7 @@ import numpy as np
 from PIL import Image
 
 from differ import refuse_equal
+from ice_tests import bodies_of, edge_lines, edge_test, gaps_line, gaps_test
 
 GROUND = (38, 38, 42)
 GUTTER = 12
@@ -79,6 +84,7 @@ def main():
     facts = json.load(open(os.path.join(folder, "FACTS.json")))["stills"]
     lines = []
     tiles = []
+    fails = 0
     for land in lands:
         def still(m, p):
             return np.array(Image.open(os.path.join(folder, f"{land}-{window}-{m}-{p}.png")).convert("RGB"))
@@ -140,6 +146,12 @@ def main():
                 f"{int(veiled.sum())} under ice with the mark still changing the picture ({veiled.sum() / nb:.1%}), {int(hidden.sum())} with the mark changing nothing ({hidden.sum() / nb:.1%}); "
                 f"under the ice the mark keeps {keptUnder:.1%} of its change, over all {nb} it keeps {kept:.1%}; "
                 f"over the whole mark in the box: {allFree:.1%} of its change with the free pack, {allHeld:.1%} with the held one")
+            # The three tests of BUILD-57, 7: (b) gap by gap, (c) along the mark's edge and its hole's (ice_tests.py).
+            said, holds = gaps_line(gaps_test(bodies_of(free), between, inHeld))
+            lines.append(f"pack sheet: {land} {window} {marks} {which}: {said}")
+            fails += 0 if holds else 1
+            for said in edge_lines(edge_test(whole >= NEAR, free, held, inFree, inHeld)):
+                lines.append(f"pack sheet: {land} {window} {marks} {which}: {said}")
             row100 += [a, c]
             qx, qy = cw // (2 * BIG), ch // (2 * BIG)
             mid = (slice(ch // 2 - qy, ch // 2 + qy), slice(cw // 2 - qx, cw // 2 + qx))
@@ -160,6 +172,9 @@ def main():
     for line in lines:
         print(line)
     print(f"pack sheet: {out}: {sheet.size[0]} x {sheet.size[1]} px, {size} B")
+    print(f"pack sheet: TEST (b) fails in {fails} of {2 * len(lands)} packs" if fails else f"pack sheet: TEST (b) holds in all {2 * len(lands)} packs")
+    if fails and "--judge" in sys.argv:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

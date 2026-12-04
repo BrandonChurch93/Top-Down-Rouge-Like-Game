@@ -109,13 +109,21 @@ describe('the lesson tell\'s reserved place', () => {
     const hound = set(bed, 'Gargoyle Hound', 'regular', 1, near(CUT, true));
     // The hound is held past the others' grace: they are refused and wait before it asks.
     const late = bed.state.clock.tick + graceOf(bed) + beatOf(bed) / 2;
-    hound.stunUntil = late;
     beginBeat(bed, hound.role);
     let waited = 0;
-    while (bed.state.clock.tick < late - 1) {
-      bed.step();
+    const watch = (): void => {
       expect(holders(bed.state).length).toBeLessThanOrEqual(budgetOf(bed) - 1);
       waited = Math.max(waited, crowd.filter((e) => e.ai['ask'] === bed.state.clock.tick).length);
+    };
+    // The hold begins as the hound's own grace ends: a hold inside the grace would stop the grace with the
+    // body (BUILD-57 10 (c); BALANCE-build.md l.94, LR80), and the hound would not be ready at the thaw.
+    bed.step(graceOf(bed), watch);
+    expect(bed.state.clock.tick + 1).toBe(hound.onScreenTick + graceOf(bed));
+    expect(late).toBeGreaterThan(bed.state.clock.tick + 1);
+    hound.stunUntil = late;
+    while (bed.state.clock.tick < late - 1) {
+      bed.step();
+      watch();
     }
     expect(waited).toBeGreaterThan(0);
     bed.step();
@@ -128,11 +136,10 @@ describe('the lesson tell\'s reserved place', () => {
     const bed = makeBed();
     const hound = set(bed, 'Gargoyle Hound', 'regular', 1, near(CUT, true));
     const boar = set(bed, 'Boar Raider', 'regular', 4, near(HOOK, true));
-    // The hound thinks first; both are ready on one tick.
+    // The hound thinks first; both are ready on one tick, the tick their grace ends: they were set down on
+    // one tick and stand (no hold is laid: a hold inside the grace would stop it, BUILD-57 10 (c)).
     expect(hound.id).toBeLessThan(boar.id);
     const at = bed.state.clock.tick + graceOf(bed) + 1;
-    hound.stunUntil = at;
-    boar.stunUntil = at;
     beginBeat(bed, hound.role);
     while (bed.state.clock.tick < at) bed.step();
     expect(budgetOf(bed)).toBeGreaterThan(1);

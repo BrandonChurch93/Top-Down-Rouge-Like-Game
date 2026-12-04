@@ -2,6 +2,128 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 4:10 PM MT: the land judged by its own files in the played check; the forecast of a land whole in the ledger
+
+TWO THINGS, both ruled YES by the lead at 1:52 PM MT as my next rev, and THE BASE moved under them by the
+lead's mails of 2:39 PM and 2:56 PM MT (3 below).
+
+1. THE PLAYED CHECK'S TWO LINES OF THE LAND (`tests/doorways/picture-memory-check.mjs`, with
+   `tests/doorways/land-held.mjs`, `.d.mts` and `land-held.test.ts`). FOUND BY the third screens' agent (its mail
+   of 1:31 PM MT): its loader lets the words' textures go at a ride's beginning (pixi's TexturePool, which never
+   frees one by itself: its finding), so the screen shown after the ride makes its lettering anew, and the two
+   lines "the land's sheets are released when the run is left" and "the next ride loads the land again and holds
+   no second copy", which compared the page's WHOLE held bytes, read short by that lettering.
+   - RED FIRST, MEASURED on the scratch on its tip d1212704 (which holds its loader fe75e4cc and my 236a9d36),
+     the check as it was, 1:50:47 to 1:55:12 PM MT: both lines FAIL in the four windows, eight lines, exit 1
+     (wide 109.9 MB freed of 110.8; iPad 104.7; upright phone 107.6; sideways phone 107.8).
+   - THE MEND: `heldOfFiles(snap, files, rows)`: the textures the page holds in the sizes that are the files' and
+     no other picture's, each at its file's bytes; a second copy is counted, not capped. The two lines now ask:
+     every file of the land told by a size of its own; as many textures of those sizes in the run as the land
+     has files, NONE when the run is left, the bytes given back the group's to the byte, and the count of
+     textures given back as before; in the next ride as many as the files, the group's bytes, and the page's
+     whole no more than in the first ride and under the danger line, as before.
+   - WHAT I DID NOT TAKE of my own pick as mailed ("and the live bytes less what the page made itself"): the
+     bytes of all the files held would judge the kit's own letting go and loading of the menus' pictures as if
+     they were the land's (a Title shown after a ride loads the menus again). The land's own bytes, to the byte,
+     are the stricter line on the land and the only one that is about it. Nothing is loosened: `>=` became `===`.
+   - GREEN, MEASURED on the same union with the mend laid in, 1:55:18 to 1:59:41 PM MT: exit 0; in the four
+     windows 3 textures of the land's own 3 sizes held in the run and 0 after, 110.8 MB, "the group to the
+     byte"; the next ride 3 textures, 110.8 MB.
+   - On agent/packs' own head: `npm run seams` on a946b37c (over trial/t39), 2:03:29 to 2:10:22 PM MT: 7 of 7
+     PASS, 412.8 s; and again on the round's packs (3 below).
+
+2. THE FORECAST IN THE LEDGER (`src/app/doorways/picture-forecast.mjs`, `.d.mts`,
+   `tests/doorways/picture-forecast.test.ts`; `picture-memory.mjs` lays its lines under the peak;
+   `pipeline/PICTURE-MEMORY.tsv` made again; `seams.json` names both).
+   - The lead, 1:21 PM MT: "hold that sum in the ledger as the forecast of land 1 whole from now on, with every
+     part named MEASURED or FORECAST"; 1:28 PM MT: "lines of its own under the sums ... that judge nothing
+     today".
+   - Lines `# forecast`, for every land that has a pack: the ground, every body the plan lists (the roster, an
+     elite form of every regular, the giants and bosses the levels' fights name, the lord), each MEASURED (in the
+     pack: its frames' pixels), FORECAST (from the pack's bodies of its kind: the mean of their frames, the share
+     of its square a frame fills from the least to the most, at its own drawn length) or UNKNOWN (no body of its
+     kind in the pack: in no sum); the land whole; the land's own pack; every level with its bosses, giants and
+     lord; each level again with the flash made at the draw; the heaviest level beside what the ledger counts
+     beside a land. No number of the game is typed: the pack, `rosters.json`, `levels.json`, the plan's table of
+     drawn lengths.
+   - It judges nothing: a test holds that the ledger without the lines has the same peak, faults and text.
+   - A test holds the plan's list against the pack: every body the pack holds is found by its look and form,
+     and its drawn length by the plan's table is its part's in the pack.
+   - RED FIRST: the test was written before the module; MEASURED red as the build's `tsc` fault on the missing
+     module (2:00 PM MT), not as a vitest line: said as it was.
+   - THE LINES ON a946b37c (la1 of trial/t39, 110.8 MB), MEASURED and FORECAST as labelled in the file: whole as
+     sheets 288.2 to 319.1 MB (90.1 MB of frames MEASURED); the land's own pack 134.7 to 165.6; a level of
+     three bosses 181.2 to 212.1, with the flash made at the draw 127.8 to 147.0; level 10, the heaviest, 187.7
+     to 218.6, with the flash made at the draw 132.1 to 151.3; beside the 159.0 MB the ledger counted beside a
+     land: 346.7 to 377.6 MB of 300, with the flash made at the draw 291.1 to 310.3.
+   - THE LINES ON THE ROUND'S PACKS (the head handed in; la1 118.0 MB with the regular Ogre-Knight, the walls
+     anew; the kit's 35 pictures marked `over`): whole as sheets 292.7 to 325.5 MB (96.5 MB of frames
+     MEASURED); the land's own pack 140.6 to 173.4; a level of three bosses 186.9 to 219.7, with the flash made
+     at the draw 132.9 to 153.3; level 10 193.3 to 226.1, with the flash made at the draw 137.2 to 157.6;
+     beside the 169.5 MB the ledger counts beside a land there (the base 129.7, the pictures marked `over`
+     27.7, the kept bytes 12.1): 362.9 to 395.6 MB of 300, with the flash made at the draw 306.7 to 327.2.
+     The Houndmaster is FORECAST there (as the Ironclad Captain): the pack does not hold it this round.
+   - CORRECTIONS of my paper of 1:20 PM and 1:25 PM MT, which the ledger now holds instead (numbers of a946b37c): (a) "a flash made
+     on the card would take near a third off every body: a level 124 to 141 MB" was too kind: the ground has no
+     flash and is 26 MB of a level as sheets; the ledger reads 127.8 to 147.0 (three bosses) and 132.1 to 151.3
+     (level 10). (b) the lord: one number, the Ogre's frames at the lord's drawn length, 17.9 MB; my "half
+     again" was a guess and is not in the ledger; his frames stay UNKNOWN to every painter. (c) the regulars
+     are a span now, from the hound's share of its square to the boar's. (d) beside a land the ledger counts
+     159.0 MB today and 167.0 MB when the packs carry the words (my probe): the heaviest level with the three
+     levers then reads 299 to 318 MB of 300.
+   - PICKS (each in the module's head): a named elite stays in the land's own pack; an elite form for every
+     regular (the bodies' builder's word); a regular's class is its health class, or its size tier's where that
+     names one class alone and a longer body; the lord from the bosses; a frame is of the flash by its name.
+
+3. THE BASE. The lead, 2:39 PM MT: main is a5415529; "Build it over trial/t41's head where it needs a hand-in
+   of this round". The lead, 2:56 PM MT: "A hand-in for it is ONE sha that holds 19c2c122 by a merge (so it
+   holds main), with a whole run alone on that union and every red file named and explained."
+   - 789d736d: main a5415529 merged (no path of mine; the riders' bar-view mend, rides, paper). MEASURED: the
+     ledger PASS and unmoved, tsc 0, the quick list 21 files, 121 passed.
+   - f201d224: the sheets' 7f227947 merged (the round's packs over trial/t41 aff077ff). ONE CONFLICT, as it
+     must be: `pipeline/PICTURE-MEMORY.tsv`, made by my tool from the pictures, moved by the packs on their
+     side and by the forecast's lines on mine. Made again by the tool on the union; MEASURED: against
+     7f227947's file only `# forecast` lines are added, no other line moved. The ledger there: 255 pictures,
+     peak 287.5 MB of 300 (the base 129.7, the pictures marked over 27.7, the kept bytes 12.1, LA1 118.0),
+     PASS. MEASURED: tsc 0; the quick list 21 files, 121 passed; build exit 0; `npm run seams` 2:48:24 to
+     2:56:12 PM MT (with the build): 7 of 7 PASS, 443.8 s; the played check 43 PASS lines, no FAIL.
+   - THE PLAYED PEAK ON THE ROUND'S PACKS, MEASURED in that run (the menus shown, the land then loaded; the
+     loader of today, which does not yet let the pictures marked `over` go): wide 284.7, iPad 288.2, upright
+     phone 256.4, sideways phone 278.5 MB, of 300. The iPad's line stands 1.8 MB under the lead's tripwire of
+     290 MB and 0.7 MB OVER the ledger's own peak (287.5): the page's own textures, which the ledger does not
+     count yet (my line L3, the page's row: on the scratch, red until the words' pool lands). The third
+     screens' agent's loader lets the `over` pictures and the words go for a ride: STATED by it on its own
+     union with la1 of 110.8 MB (its mail of 2:18 PM MT): iPad 223.0 MB.
+   - 4b10869b: trial/t41 19c2c122 merged, clean. MEASURED: the ledger PASS and the file unmoved; against
+     19c2c122 the tree differs in my eleven paths alone; against f201d224 no path of `src/`, `public/`,
+     `tests/doorways`, `tests/packs`, `tools/`, `pipeline/` or `package.json` moved, so the build and the
+     seams of f201d224 are this head's.
+
+THE RUNS, all MEASURED on this machine, each alone.
+- On a946b37c (over trial/t39; before the landing mail, so no hand-in's run): `npm test` niced, 2:10:45 to
+  2:43:35 PM MT: 987 files, 986 passed, 1 failed (`tests/bots/bar-view.test.ts`, 5 of 17, the known one);
+  tests 14,697 passed, 5 failed, 56 skipped, 13 todo, 6 expected fail. Beside it: text reads only.
+- On 4b10869b (the head handed in, which holds trial/t41 19c2c122): TWO whole runs, niced, each alone
+  (beside each: text reads and the clock only).
+  THE FIRST, 2:57:02 to 3:33:02 PM MT: 1,049 files, 1,048 passed, NONE failed, one not ended; tests 16,578
+  passed, 6 expected fail, 77 skipped, 15 todo; exit 1 by one unhandled error: "Worker exited unexpectedly
+  with signal SIGTERM during started state while running test file
+  tests/sim/weapons/cinder_hatchets.real.test.ts" (the weapons' file, no path of this rev). The signal came
+  from outside vitest (its own watchdog sends SIGKILL, and only when the main process is gone); who sent it
+  is UNKNOWN: the machine had 7.1 GB of memory available after the run and the kernel's log names no kill
+  for want of memory. The file alone,
+  niced, 3:33:32 to 3:34:58 PM MT: 4 of 4 passed, 81.8 s.
+  THE SECOND, the one that counts, 3:35:48 to 4:10:14 PM MT: 1,049 files, 1,049 passed; tests 16,582 passed,
+  6 expected fail, 77 skipped, 15 todo; exit 0 (that file in it: 4 passed, 83.5 s). The known red of the
+  round before (`tests/bots/bar-view.test.ts`) is green in both: 18 tests.
+- G3 (the third screens' agent) merged a946b37c under its rev (agent/screens-3-packs c3f22e46) and STATED:
+  the played check exit 0, 43 PASS, 2:11:50 to 2:16:27 PM MT.
+- A FAULT OF MINE, named: my mail of 1:33 PM MT to the third screens' agent carried no clock read.
+
+NOT DONE: L2 and L5 (they need the third screens' agent's loader under them: its rev is not in this round);
+the page's row with L3 and L4 (on the scratch, red until the words' pool lands); the level rows that judge
+(they come with the sheets' builder's packs of a boss, a giant and the lord each).
+
 ## Dec 4, 2026, 1:49 PM MT: the word `hold` gains `over` and `asked` (the ledger's rev), the lines L3 and L4 measured on a scratch, la1 and land 1 whole on paper
 
 THE ORDERS. The lead, 12:37 PM MT: (1) the textures the page makes itself belong under the 300 MB line, as a

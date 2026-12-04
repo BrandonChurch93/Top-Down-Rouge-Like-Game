@@ -2,6 +2,27 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 4:33 PM MT: B TRAY 2, the showcase windows' own trays in the rider's tests (over the screens' rev)
+
+Branch agent/rider-field-trays. Holds f322eb73 (B ROOM 2 and 3; holds trial/t41 19c2c122, so main a5415529), the merge
+a9b03e4e of agent/screens-face 22728558 (as the lead's 3:53 PM mail orders), and 127fea87.
+
+- NEW tests/sim/rider/camera-tray-windows.test.ts, 78 tests: each showcase window's own view, made by the app's own
+  `windowView` (src/ui/hud-top.ts) over `layoutWindow` (src/ui/window-rule.ts), sent as the start's view; the camera
+  holds at the top wall by the tray's foot where a tray is sent and by the strip's foot where none is (the upright
+  phone); the hang read from the view, never typed; the manager's count of the windows that carry a tray.
+- They passed at once: the rule (R96, hudFoot) stood before the screens sent a tray. STATED: so no red-first here.
+  TEETH, MEASURED 3:56 PM: with `hudFoot(state)` replaced by the strip's foot in src/sim/rider/index.ts, locally and
+  restored, 50 of the 78 red.
+- src/data/MANIFEST.json not moved. No source of the rider or the field moved in this rev.
+
+MEASURED, a whole run ALONE in a second clone on 127fea87 (beside it only clock reads and mail read), 3:56:29 PM to
+4:32:44 PM MT: `npm test` exit 0: 1,050 of 1,050 files; 16,670 passed, 0 failed, 6 expected fail, 78 skipped, 14 todo;
+tsc inside it 0; `npm run build` exit 0 (ended 4:33:01 PM).
+
+PICKS: none new. NOT DONE: the stills of the iPad and the sideways phone at the top wall (they follow on the side
+branch agent/rider-field-still, never to land); the stand order of 4:08 PM (next, its own sha over f322eb73).
+
 ## Dec 4, 2026, 3:33 PM MT: B ROOM 2 + B ROOM 3 for the round after: the setting read plainly; the whole run alone on the union with trial/t41 19c2c122
 
 Branch `agent/rider-field-next` = ecf9228b (in this round's trial) + 6c6d6fd9 (B ROOM 2, the test) + a merge of main a5415529 + B ROOM 3 (two commits) + a merge of the trial's head trial/t41 19c2c122 (the lead's mail of 2:56 PM MT: "ONE sha that holds 19c2c122 by a merge") + this report. MEASURED: `git diff --stat origin/trial/t41 4f39e025` names six files, all mine (src/sim/rider/index.ts, four files of tests/sim/rider/, this report).

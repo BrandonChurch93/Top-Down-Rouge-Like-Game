@@ -8,7 +8,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { decodePng } from '../../../pipeline/art/lib/png.mjs';
-import { BUILT, BUILT_AS, BUILT_LIST, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '../../../pipeline/art/ui_kit.mjs';
+import { BUILT, BUILT_AS, BUILT_LIST, NARROW, ROOT, SRC, WELLS, WELL_FILE, asksOf, build } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -28,6 +28,9 @@ const byCode = register.by_code;
 const files = made.files as Map<string, Uint8Array>;
 const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
 const index = JSON.parse(readFileSync(join(ROOT, SRC, WELLS), 'utf8')) as { measure: { file: string; blob: string; lines: [number, number]; sha256: string; method: string; lift: number }; rows: Record<string, Well> };
+/** The mask of a track baked narrower (KIT 27), cut with it: the row of the narrowed pictures' index; none where the track is not narrowed. */
+const narrowRows = JSON.parse(readFileSync(join(ROOT, SRC, NARROW), 'utf8')).rows as Record<string, { masks?: Record<string, { file: string; sha256: string; of: string; of_sha256: string }> }>;
+const cutMask = (name: string) => narrowRows[(kit[name] as { original?: string }).original ?? '']?.masks?.[name];
 const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8')) as { sheets: { file: string; sha256: string }[]; frames: Record<string, { sheet: number; w?: number; h?: number; from?: string[] }>; originals: Record<string, string> };
 
 /** The tracks: the rows of the record that have two ends, a run and a well, and a picture. Read from kit.json, not from the index. */
@@ -120,8 +123,12 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
       expect(row.well_mask, name).toBe(`kit/${name}.well.png`);
       const bytes = files.get(row.well_mask!)!;
       expect(bytes, name).toBeDefined();
-      expect(sha(bytes), name).toBe(w.sha256);
-      expect(Buffer.from(bytes).equals(readFileSync(join(ROOT, SRC, w.file))), name).toBe(true);
+      // A track baked narrower (KIT 27) lays its mask cut by the same px: the file of the narrowed pictures' index,
+      // made of this one (tests/world/kit/ui_kit.side.test.ts holds the cut).
+      const cut = cutMask(name);
+      expect(sha(bytes), name).toBe(cut ? cut.sha256 : w.sha256);
+      expect(Buffer.from(bytes).equals(readFileSync(join(ROOT, SRC, cut ? cut.file : w.file))), name).toBe(true);
+      if (cut) { expect(cut.of, name).toBe(w.file); expect(cut.of_sha256, name).toBe(w.sha256); }
       // Read on the picture the row ships: the same file, by its sha256.
       expect(`${SRC}/${w.of}`, name).toBe(row.from);
       expect(w.of_sha256, name).toBe(kit[name]!.sha256);
@@ -302,7 +309,7 @@ describe('the wells of the bar tracks as pictures (KIT 6 rev 4)', { timeout: REA
       const frame = pack.frames[`${name}.well/whole`]!;
       expect(frame, name).toBeDefined();
       expect(pack.sheets[frame.sheet]!.file, name).toBe(WELL_FILE(name));
-      expect(pack.sheets[frame.sheet]!.sha256, name).toBe(index.rows[name]!.sha256);
+      expect(pack.sheets[frame.sheet]!.sha256, name).toBe(cutMask(name)?.sha256 ?? index.rows[name]!.sha256);
       expect([frame.w, frame.h], name).toEqual(parts[name]!.size);
       expect(frame.from, name).toEqual([parts[name]!.from]);
       expect(pack.originals[parts[name]!.from], name).toBe(kit[name]!.sha256);
@@ -345,7 +352,8 @@ describe('the knob, taken for the painter (KIT 6 rev 4)', { timeout: READS_MS },
       expect(row.asked_by, name).toEqual(asks.get(name)!.screens);
       expect(register.lacking.filter((l) => l.name === name), name).toEqual([]);
       // A byte copy of the kit's own file; a piece made from it (the mirrored arrow, `take`) is held by its own test.
-      if ((row as { take?: string }).take === undefined) expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
+      // (Nor a picture baked narrower, KIT 27: tests/world/kit/ui_kit.side.test.ts holds it to its original.)
+      if ((row as { take?: string }).take === undefined && (row as { narrowed?: unknown }).narrowed === undefined) expect(Buffer.from(files.get(row.file)!).equals(readFileSync(join(ROOT, row.from))), name).toBe(true);
       expect(row.from.startsWith(`${SRC}/original/`), name).toBe(true);
     }
     // No other row says it is built into a thing.

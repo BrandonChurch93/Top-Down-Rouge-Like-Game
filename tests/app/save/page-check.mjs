@@ -583,6 +583,38 @@ try {
     await at.profile.close();
   }
 
+  // 11. DELETE SAVE WITH A NAME OF A HOLDER BEFORE LEFT IN THE STORE (GAME-PLAN-settings.md l.70: Delete
+  // "clears local profile, active run and receipts"; src/app/save/saves.ts, `deleteAll` and `sweep`). A
+  // taking removes the names of the holder before it; a removal that failed leaves them. The browser's
+  // storage does not fail a removal on asking, so the check lays the case itself: it reads the records
+  // the first tab kept under its own name, lets a second tab take over (the names go), and writes those
+  // very records back under the first tab's name. Then Delete save in the second tab, and a launch.
+  {
+    const at = await thrown();
+    const STORE = 'dusk-knight.save-check.';
+    const before = await at.one.evaluate((key) => localStorage.getItem(key), STORE + 'claim');
+    const under = ([key]) => key.startsWith(`${STORE}account.${before}.`) || key.startsWith(`${STORE}run.${before}.`);
+    const profile = ([key]) => key.startsWith(`${STORE}account.`) || key.startsWith(`${STORE}run.`);
+    const left = JSON.parse(await letters(at.one)).filter(under);
+    const two = await at.tab();
+    await two.evaluate((l) => window.saveCheck.open(l), lacking);
+    const took = await two.evaluate(() => window.saveCheck.takeOver());
+    const removed = JSON.parse(await letters(two)).filter(under).length === 0;
+    await at.one.close();
+    await two.evaluate((pairs) => { for (const [key, text] of pairs) localStorage.setItem(key, text); }, left);
+    const laid = JSON.parse(await letters(two)).filter(under).length;
+    const deleted = await two.evaluate(() => window.saveCheck.deleteAll());
+    const names = JSON.parse(await letters(two)).filter(profile).map(([key]) => key);
+    await two.close();
+    const three = await at.tab();
+    const next = await three.evaluate((l) => window.saveCheck.open(l), lacking);
+    const gold = (await three.evaluate(() => window.saveCheck.state())).gold;
+    say(typeof before === 'string' && left.length >= 2 && took.status === 'saved' && removed && laid === left.length && deleted.saved === true && names.length === 0
+      && next.status === 'saved' && next.local === 'new' && next.run.kind === 'none' && gold === 0,
+      `11, Delete save with ${laid} records of the holder before left under its name (laid by the check after the taking had removed them: ${removed}; wallet ${at.gold} and its ride): after it the storage holds ${names.length} names of an account or a ride (${JSON.stringify(names)}); the launch after it says status "${next.status}", local "${next.local}" (a first launch says "new"), ride "${next.run.kind}", wallet ${gold}`);
+    await at.profile.close();
+  }
+
   say(faults.length === 0, `no fault of the page${faults.length ? ': ' + faults.join(' | ').slice(0, 400) : ''}`);
   say(outside.length === 0, `nothing asked of another site${outside.length ? ': ' + outside.join(', ') : ''}`);
 } finally {
