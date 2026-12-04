@@ -4,6 +4,41 @@
     "original/wall_run_left_t1.png": "882dcd3af84d1c3b37bd248610cd948cb21c7b46a1c84e20d1c5840106efdd75",
     "original/wall_corner_t1.png": "2af6a445a25749a9407dd805ff6f4bfba091de8270a6cb3d8cedbf1c45d7047c"
   },
+  "la1": {
+    "file": "references/approved/Dusk Knight - Approved - LA1 - Land 1 Borderland Keep - 1672x941.png",
+    "sha256": "cf5179cb4859f71e782269ed8f6b6c1e0a7bbea61c0ea6743a26c254bc3f98a0",
+    "boxes": [
+      [
+        0,
+        0,
+        330,
+        100
+      ],
+      [
+        0,
+        100,
+        130,
+        200
+      ],
+      [
+        560,
+        0,
+        700,
+        60
+      ]
+    ],
+    "share": 1.0,
+    "stone": {
+      "hue": 28.0,
+      "sat": 0.331,
+      "share": 0.413
+    },
+    "moss": {
+      "hue": 54.34,
+      "sat": 0.712,
+      "share": 0.278
+    }
+  },
   "run_top": {
     "rows": [
       [
@@ -707,6 +742,38 @@
         ]
       }
     ],
+    "dropped": {
+      "merlons": 30,
+      "taken": [
+        5,
+        12,
+        18,
+        20,
+        29
+      ],
+      "low_course_rows": [
+        32,
+        65
+      ]
+    },
+    "toward_la1": {
+      "stone": {
+        "hue_was": 31.43,
+        "sat_was": 0.417,
+        "hue_turned": -3.43,
+        "sat_scaled": 0.792,
+        "hue_is": 28.64,
+        "sat_is": 0.338
+      },
+      "moss": {
+        "hue_was": 44.8,
+        "sat_was": 0.806,
+        "hue_turned": 9.54,
+        "sat_scaled": 0.883,
+        "hue_is": 54.81,
+        "sat_is": 0.747
+      }
+    },
     "scale": 0.576186,
     "px": [
       3547,
@@ -1243,6 +1310,24 @@
         ]
       }
     ],
+    "toward_la1": {
+      "stone": {
+        "hue_was": 30.0,
+        "sat_was": 0.382,
+        "hue_turned": -2.0,
+        "sat_scaled": 0.867,
+        "hue_is": 28.8,
+        "sat_is": 0.345
+      },
+      "moss": {
+        "hue_was": 43.5,
+        "sat_was": 0.76,
+        "hue_turned": 10.84,
+        "sat_scaled": 0.936,
+        "hue_is": 54.34,
+        "sat_is": 0.733
+      }
+    },
     "scale": 0.672162,
     "px": [
       104,
@@ -1274,12 +1359,100 @@
       123,
       165
     ],
+    "toward_la1": {
+      "stone": {
+        "hue_was": 31.34,
+        "sat_was": 0.435,
+        "hue_turned": -3.34,
+        "sat_scaled": 0.76,
+        "hue_is": 28.62,
+        "sat_is": 0.337
+      },
+      "moss": {
+        "hue_was": 44.57,
+        "sat_was": 0.831,
+        "hue_turned": 9.77,
+        "sat_scaled": 0.857,
+        "hue_is": 54.94,
+        "sat_is": 0.744
+      }
+    },
+    "face_rows_px": [
+      123,
+      136,
+      165
+    ],
+    "wide_L": 1.2484,
+    "tall_L": 1.6747,
     "anchor_px": [
       113.5,
       165.0
     ],
+    "walk_rows_px": [
+      136,
+      165
+    ],
+    "walk_cols_px": [
+      10,
+      114
+    ],
+    "walk_from_run_left_rows": [
+      3518,
+      3547
+    ]
+  },
+  "corner_ur": {
+    "piece_box": [
+      84,
+      292,
+      542,
+      999
+    ],
+    "course_lines_px": [
+      101,
+      390,
+      455,
+      505,
+      558,
+      608,
+      660,
+      703
+    ],
+    "cut_at_px": 608,
+    "scale": 0.268908,
+    "px": [
+      123,
+      164
+    ],
+    "toward_la1": {
+      "stone": {
+        "hue_was": 30.94,
+        "sat_was": 0.425,
+        "hue_turned": -2.94,
+        "sat_scaled": 0.778,
+        "hue_is": 28.5,
+        "sat_is": 0.338
+      },
+      "moss": {
+        "hue_was": 45.18,
+        "sat_was": 0.845,
+        "hue_turned": 9.16,
+        "sat_scaled": 0.842,
+        "hue_is": 54.97,
+        "sat_is": 0.745
+      }
+    },
+    "face_rows_px": [
+      122,
+      136,
+      164
+    ],
     "wide_L": 1.2484,
-    "tall_L": 1.6747
+    "tall_L": 1.6645,
+    "anchor_px": [
+      9.5,
+      164.0
+    ]
   },
   "foot": {
     "top_px": 49,
@@ -1297,9 +1470,10 @@
   "sharpest_px_per_L": 98.534446,
   "run_L": 36,
   "made": {
-    "corner_ul.png": "0f8be0819ce43022299d7b2618528ed7d8e88b0d1e0b2e3f0cb573090ee548f2",
-    "part.dev.json": "dcae739b11e0b35d8eb19c9cbdb0416866e35f6fcf8d8ad3d44de96e057cacd1",
-    "run_left.png": "906178b34496cca49306d011e9b755229f3a059e0ffdb3b6e3a60b7d918c9376",
-    "run_top.png": "672a65f55bf9a1d51255f9bb4b4e923dc3dc20a75a7360029e1edd6308440ade"
+    "corner_ul.png": "f706e91e7139464cd313cdb1a33e4cbda65cb22eb2d6f7ce3314351c68ee098a",
+    "corner_ur.png": "1a15f250285f4f5bd93739d5655d34f9afe1829639a140e6fe46bbd37e8c11ca",
+    "part.dev.json": "d0ebc150b178db8f06548429fa0df77be60a55f0b04a1a24b0345517aafab78e",
+    "run_left.png": "8e281abfffceaa20438b6b9078d3d85765cf0474c068aaee33d29a7b9368f34d",
+    "run_top.png": "d47c6c1e46dd29d9c90c47c60bd95034bd0abb259ecd483ec8ac794872824127"
   }
 }

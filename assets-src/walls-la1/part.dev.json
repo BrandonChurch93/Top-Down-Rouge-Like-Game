@@ -35,6 +35,15 @@
         165.0
       ],
       "from": "original/wall_corner_t1.png"
+    },
+    {
+      "name": "corner_ur",
+      "file": "corner_ur.png",
+      "anchor": [
+        9.5,
+        164.0
+      ],
+      "from": "original/wall_corner_t1.png"
     }
   ]
 }

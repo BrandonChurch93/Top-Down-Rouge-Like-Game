@@ -10,7 +10,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { blankItem } from '../../../src/scenes/level/kinds';
 import type { Bounds } from '../../../src/sim/contract/types';
 import { WALL_LOOK } from '../../../src/world/floors/look';
-import { WALL_FRAMES, fitted, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { WALL_FRAMES, fitted, groundOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { READ_MS, SUMS_MS } from './limits';
 
@@ -35,16 +35,26 @@ function sinkOf(laid: Laid[]): WorldSink {
     now: 0,
   } as unknown as WorldSink;
 }
-/** A wall as the scene lists it: its middle, half its run in x2 or y2, half its depth in `size`. */
-function wall(side: WallSide): WorldItem {
+/**
+ * A wall as the scene lists it: its middle, half its run in x2 or y2, half its depth in `size`, and the legal
+ * ground it stands on (R80: `bounds`, the state's own; `ground` null: an item that carries none). A wall along
+ * x runs `past` beyond each corner (the scene: by the deeper of the two walls it meets), so its ends are not
+ * the corners.
+ */
+function wall(side: WallSide, ground: Bounds | null = GROUND, past = PAST, on: Bounds = ground ?? GROUND): WorldItem {
   const along = side === 'y0' || side === 'y1';
-  const mid = along ? (GROUND.x0! + GROUND.x1!) / 2 : (GROUND.y0! + GROUND.y1!) / 2;
-  const run = along ? (GROUND.x1! - GROUND.x0!) / 2 + PAST : (GROUND.y1! - GROUND.y0!) / 2;
-  const face = GROUND[side]!;
+  const lo = along ? on.x0 ?? GROUND.x0! : on.y0 ?? GROUND.y0!;
+  const hi = along ? on.x1 ?? GROUND.x1! : on.y1 ?? GROUND.y1!;
+  const mid = (lo + hi) / 2;
+  const run = along ? (hi - lo) / 2 + past : (hi - lo) / 2;
+  const face = on[side]!;
   const out = side === 'x0' || side === 'y0' ? -HALF : HALF;
-  return Object.freeze({ ...blankItem(), kind: 'solid', look: 'wall', id: 0, x: along ? mid : face + out, y: along ? face + out : mid, x2: along ? run : 0, y2: along ? 0 : run, size: HALF }) as unknown as WorldItem;
+  const item = { ...blankItem(), kind: 'solid', look: 'wall', id: 0, x: along ? mid : face + out, y: along ? face + out : mid, x2: along ? run : 0, y2: along ? 0 : run, size: HALF };
+  return Object.freeze(ground === null ? item : { ...item, bounds: Object.freeze({ ...ground }) }) as unknown as WorldItem;
 }
-const painter = (side: WallSide | null, ground: Bounds | null = GROUND) => wallPainter(PART, { side: () => side, ground: () => ground });
+const painter = (side: WallSide | null) => wallPainter(PART, { side: () => side });
+/** How many of the dusk's steps lie over a place, of what a wall laid. */
+const stepsOver = (laid: Laid[], x: number, y: number): number => laid.filter((p) => p.what === 'box' && p.alpha === WALL_LOOK.beyond.stepAlpha && Math.abs(x - p.x) < p.sx / 2 && Math.abs(y - p.y) < p.sy / 2).length;
 
 describe('the map wall\'s working painter', () => {
   it('fits a tile whole between two edges, and leaves it as it is where the ground is open', { timeout: SUMS_MS }, () => {
@@ -55,17 +65,89 @@ describe('the map wall\'s working painter', () => {
     expect(fitted(5, 0, null)).toBe(5);
   });
 
-  it('lays nothing for an item that is no wall it knows, or where the ground is not told', { timeout: SUMS_MS }, () => {
+  it('lays nothing for an item that is no wall it knows, or that carries no legal ground (R80)', { timeout: SUMS_MS }, () => {
     const laid: Laid[] = [];
     painter(null)(wall('y0'), sinkOf(laid));
-    painter('y0', null)(wall('y0'), sinkOf(laid));
+    painter('y0')(wall('y0', null), sinkOf(laid));
     expect(laid).toEqual([]);
+    expect(groundOf(wall('y0', null))).toBeNull();
+    expect(groundOf(wall('y0'))).toEqual(GROUND);
   });
 
-  it('with no picture held, lays the dusk past the wall alone: one box, the wall\'s own, past the legal ground', { timeout: SUMS_MS }, () => {
+  it('with no picture held, lays the dusk past the wall alone: first one box, the wall\'s own, past the legal ground; then its steps, every one inside that box', { timeout: SUMS_MS }, () => {
     const laid: Laid[] = [];
     painter('y0')(wall('y0'), sinkOf(laid));
-    expect(laid).toEqual([{ what: 'box', x: 2, y: GROUND.y0! - HALF, sx: 24 + 2 * PAST, sy: 2 * HALF, colour: WALL_LOOK.beyond.colour, alpha: WALL_LOOK.beyond.alpha, ax: undefined, ay: undefined }]);
+    const first = { what: 'box', x: 2, y: GROUND.y0! - HALF, sx: 24 + 2 * PAST, sy: 2 * HALF, colour: WALL_LOOK.beyond.colour, alpha: WALL_LOOK.beyond.alpha, ax: undefined, ay: undefined };
+    expect(laid[0]).toEqual(first);
+    expect(laid.length).toBeGreaterThan(1);
+    for (const p of laid.slice(1)) {
+      expect([p.what, p.colour, p.alpha]).toEqual(['box', WALL_LOOK.beyond.colour, WALL_LOOK.beyond.stepAlpha]);
+      expect(p.sx).toBeGreaterThan(0);
+      expect(p.sy).toBeGreaterThan(0);
+      expect(p.x - p.sx / 2).toBeGreaterThanOrEqual(first.x - first.sx / 2 - 1e-9);
+      expect(p.x + p.sx / 2).toBeLessThanOrEqual(first.x + first.sx / 2 + 1e-9);
+      expect(p.y - p.sy / 2).toBeGreaterThanOrEqual(first.y - first.sy / 2 - 1e-9);
+      expect(p.y + p.sy / 2).toBeLessThanOrEqual(GROUND.y0! + 1e-9);
+    }
+  });
+
+  it('the dusk falls by how far a place lies from the legal ground, the same from both walls of a corner: no line where two walls meet', { timeout: SUMS_MS }, () => {
+    const upper: Laid[] = [], left: Laid[] = [];
+    painter('y0')(wall('y0'), sinkOf(upper));
+    painter('x0')(wall('x0'), sinkOf(left));
+    const d = WALL_LOOK.beyond;
+    /** The steps begun at or under `far` from the ground. */
+    const want = (far: number): number => Math.max(0, Math.min(d.steps, Math.floor((far - d.fromL) / d.stepL + 1e-9) + 1));
+    const eps = d.stepL / 8;
+    // Straight past the upper face, and past the corner (as far from the side's face as from the upper one's).
+    for (let k = 0; k * eps < 2 * HALF - eps; k++) {
+      const far = k * eps + eps / 2;
+      expect(stepsOver(upper, 0, GROUND.y0! - far), `upper, ${far}`).toBe(want(far));
+      expect(stepsOver(left, GROUND.x0! - far, 0), `left, ${far}`).toBe(want(far));
+      // Across the line of the upper face, beside the corner: the upper wall's side of it and the left wall's.
+      expect(stepsOver(upper, GROUND.x0! - far, GROUND.y0! - eps / 4), `corner, upper's side, ${far}`).toBe(want(far));
+      expect(stepsOver(left, GROUND.x0! - far, GROUND.y0! + eps / 4), `corner, left's side, ${far}`).toBe(want(far));
+      // In the corner's own square the farther of the two counts.
+      expect(stepsOver(upper, GROUND.x0! - far, GROUND.y0! - HALF - eps / 2), `corner's square, ${far}`).toBe(want(Math.max(far, HALF + eps / 2)));
+    }
+    expect(want(2 * HALF - eps)).toBeGreaterThan(want(eps));
+  });
+
+  it('a wall across x stands its corners at the ground\'s corners by its item alone, where the wall it meets is the deeper (R80)', { timeout: SUMS_MS }, () => {
+    // Two walls of one ground whose ends lie at two places (the wall they meet is as deep, then deeper), and
+    // one of another ground: the corner and the run stand on the ground's corner every time, read from the item.
+    const other: Bounds = { x0: GROUND.x0! + 2, x1: GROUND.x1! + 2, y0: GROUND.y0! - 1, y1: GROUND.y1! };
+    hold(PACK as never);
+    try {
+      const p = painter('y0');
+      for (const [past, ground] of [[PAST, GROUND], [2 * PAST + HALF, GROUND], [PAST, other]] as const) {
+        const laid: Laid[] = [];
+        p(wall('y0', ground, past), sinkOf(laid));
+        const corner = laid.filter((q) => q.what === `${PART}/${WALL_FRAMES.corner.y0[0]}`);
+        const run = laid.filter((q) => q.what === `${PART}/${WALL_FRAMES.run.y0}`);
+        expect(corner, `${past}`).toHaveLength(1);
+        expect([corner[0]!.x, corner[0]!.y], `${past}`).toEqual([ground.x0, ground.y0]);
+        expect(run, `${past}`).toHaveLength(1);
+        expect([run[0]!.x, run[0]!.y, run[0]!.sx], `${past}`).toEqual([ground.x0, ground.y0, RUN_TOP.wL]);
+      }
+    } finally { drop(PACK as never); }
+  });
+
+  it('where the way is open along the wall (a null edge), the run is laid on its own step from end to end and no corner stands', { timeout: SUMS_MS }, () => {
+    const open: Bounds = { x0: null, x1: null, y0: GROUND.y0, y1: GROUND.y1 };
+    const laid: Laid[] = [];
+    hold(PACK as never);
+    try { painter('y0')(wall('y0', open, PAST, GROUND), sinkOf(laid)); } finally { drop(PACK as never); }
+    expect(laid.filter((q) => q.what.startsWith(`${PART}/corner`))).toEqual([]);
+    const run = laid.filter((q) => q.what === `${PART}/${WALL_FRAMES.run.y0}`);
+    const from = GROUND.x0! - PAST, to = GROUND.x1! + PAST;
+    expect(run.length).toBe(Math.ceil(to / RUN_TOP.wL) - Math.floor(from / RUN_TOP.wL));
+    for (const q of run) {
+      expect([q.y, q.sx]).toEqual([GROUND.y0, RUN_TOP.wL]);
+      expect(Math.abs(q.x / RUN_TOP.wL - Math.round(q.x / RUN_TOP.wL))).toBeLessThan(1e-9);
+    }
+    expect(Math.min(...run.map((q) => q.x))).toBeLessThanOrEqual(from);
+    expect(Math.max(...run.map((q) => q.x + q.sx))).toBeGreaterThanOrEqual(to);
   });
 
   it('lays the upper wall: the dusk, the run from corner to corner with its anchor on the face line, the foot\'s small things inside the ground, the corner on the ground\'s corner', { timeout: SUMS_MS }, () => {
@@ -73,22 +155,28 @@ describe('the map wall\'s working painter', () => {
     hold(PACK as never);
     try { painter('y0')(wall('y0'), sinkOf(laid)); } finally { drop(PACK as never); }
     expect(laid[0]!.what).toBe('box');
+    const pictures = laid.filter((p) => p.what !== 'box');
     const run = laid.filter((p) => p.what === `${PART}/${WALL_FRAMES.run.y0}`);
     expect(run).toHaveLength(1);
     expect([run[0]!.x, run[0]!.y, run[0]!.sx, run[0]!.sy, run[0]!.ax, run[0]!.ay]).toEqual([GROUND.x0, GROUND.y0, RUN_TOP.wL, RUN_TOP.hL, 0, RUN_TOP.ay]);
     const corner = laid[laid.length - 1]!;
     expect([corner.what, corner.x, corner.y, corner.ax, corner.ay]).toEqual([`${PART}/${WALL_FRAMES.corner.y0[0]}`, GROUND.x0, GROUND.y0, CORNER.ax, CORNER.ay]);
     // what lies between is the foot's: the kept floor's own frames (none is held here, so none is laid)
-    expect(laid).toHaveLength(3);
+    expect(pictures).toHaveLength(2);
+    expect(laid.indexOf(run[0]!)).toBeGreaterThan(laid.map((p) => p.what).lastIndexOf('box'));
   });
 
   it('lays a side wall as a top: its dusk ends at the ground\'s corners, its run stands on the ground\'s edge from the upper corner down', { timeout: SUMS_MS }, () => {
     const laid: Laid[] = [];
     hold(PACK as never);
     try { painter('x0')(wall('x0'), sinkOf(laid)); } finally { drop(PACK as never); }
-    expect(laid).toHaveLength(2);
+    const boxes = laid.filter((p) => p.what === 'box');
+    expect(laid).toHaveLength(boxes.length + 1);
     expect([laid[0]!.what, laid[0]!.x, laid[0]!.y, laid[0]!.sx, laid[0]!.sy]).toEqual(['box', GROUND.x0! - HALF, 1, 2 * HALF, 14]);
-    expect([laid[1]!.what, laid[1]!.x, laid[1]!.y, laid[1]!.sx, laid[1]!.sy, laid[1]!.ax, laid[1]!.ay]).toEqual([`${PART}/${WALL_FRAMES.run.x0}`, GROUND.x0, GROUND.y0, RUN_LEFT.wL, RUN_LEFT.hL, RUN_LEFT.ax, 0]);
+    // every box of the dusk ends at the ground's corners
+    for (const b of boxes) expect([b.y - b.sy / 2, b.y + b.sy / 2]).toEqual([GROUND.y0, GROUND.y1]);
+    const last = laid[laid.length - 1]!;
+    expect([last.what, last.x, last.y, last.sx, last.sy, last.ax, last.ay]).toEqual([`${PART}/${WALL_FRAMES.run.x0}`, GROUND.x0, GROUND.y0, RUN_LEFT.wL, RUN_LEFT.hL, RUN_LEFT.ax, 0]);
   });
 
   it('gives the same list for the same wall, whatever was laid before (it keeps nothing between two pictures)', { timeout: SUMS_MS }, () => {

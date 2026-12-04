@@ -10,9 +10,13 @@
 // One wall of the scene's list (a solid of the look the scene names for a map wall: its middle, half its
 // run in x2 or y2, half its depth in `size`) is laid here from its inner face outward:
 //   1. the ground beyond the wall: the floor that already lies there (the ground's row covers the window,
-//      and is listed before the walls), under one box of dusk (WALL_LOOK.beyond): darker and cooler than the
-//      field, with no tile stretched and no line where two walls meet (a side wall's box ends at the legal
-//      ground's corners, where the upper and the lower wall's boxes begin);
+//      and is listed before the walls), under dusk (WALL_LOOK.beyond): one box darker and cooler than the
+//      field, and over it a few more, each begun a step farther out from the face, so that the ground falls
+//      into the dusk the farther it lies from the field and its paving and paths are lost there (the lead's
+//      eye of Dec 4, 2026, 2:31 AM MT: "the paving and the worn paths run on under the wall into the dusk,
+//      so the wall reads as laid over a picture"). No tile is stretched, and no line stands where two walls
+//      meet: a side wall's boxes end at the legal ground's corners, and the wall along x lays the corners'
+//      ground, each step as far from the side's face as from its own;
 //   2. the wall's run, one long picture along the face (the upper wall: its face, its walk and its
 //      merlons, standing on the face line; a side wall and the lower wall: their tops alone, which hide no
 //      floor and no body: the lead's ruling 2a of the same mail), fitted whole between the two corners.
@@ -22,6 +26,11 @@
 //      picture (a hash of the place along the wall; no clock, no random number);
 //   4. the corner's own picture over the ends of the two runs, laid with the wall along x (the scene lays
 //      the walls along y first and those along x over their ends).
+// THE LEGAL GROUND IS READ FROM THE ITEM (kit/REQUESTS.md, R80, the lead's working ruling of Dec 4, 2026,
+// 2:56 AM MT: "on the MAP_WALL item a field bounds = the state's own field.bounds ... null where the way is
+// open ... read and not kept"). A wall across x runs past the ground's corners by the deeper of the two
+// walls it meets (src/scenes/level/model.ts, mapWalls), so its ends are not the corners: the corners are
+// read from `bounds`, never from the wall's ends. An item that carries no bounds is not painted here.
 // It reads the item and what it is handed and changes nothing; it keeps nothing between two pictures.
 // A picture the pack does not hold is not laid: a wall with no run of its own yet shows the ground beyond.
 import { mix32 } from '../../core/rng';
@@ -35,14 +44,23 @@ import { WALL_LOOK } from './look';
 export type WallSide = 'x0' | 'x1' | 'y0' | 'y1';
 
 /**
- * What the painter is handed beside the item. PICK until the scene says what it hands a wall's painter (the
- * lead's mail of Dec 4, 2026, 1:06 AM MT, point 4): which wall the item is, and the legal ground (the
- * state's own bounds), so that the corners' places are read and not guessed from a wall's ends.
+ * What the painter is handed beside the item: which wall the item is, by the scene's own ids of its walls
+ * (the lead's ruling of Dec 4, 2026, 2:31 AM MT, point 3: "the side from the item's id, the face from the
+ * item").
  */
 export interface WallHand {
   side(item: WorldItem): WallSide | null;
-  ground(): Bounds | null;
 }
+
+/**
+ * A wall's item as the scene fills it under R80: the legal ground on the item. The word is the contract's
+ * (src/contracts/world.ts, WorldItem.bounds, the contract agent's rev); it is named here as well so that
+ * this file reads the same on a tree whose contract does not hold the word yet.
+ */
+export type WallItem = WorldItem & { readonly bounds?: Bounds | null | undefined };
+
+/** The legal ground a wall's item carries, or null. */
+export const groundOf = (item: WorldItem): Bounds | null => (item as WallItem).bounds ?? null;
 
 /** The names of a part's frames a wall is laid from (assets-src/walls-la1/). */
 export const WALL_FRAMES = {
@@ -69,7 +87,7 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
   const name = (frame: string): string => `${part}/${frame}`;
   return (item: WorldItem, sink: WorldSink): void => {
     const side = hand.side(item);
-    const b = hand.ground();
+    const b = groundOf(item);
     if (side === null || b === null) return;
     const along = side === 'y0' || side === 'y1';
     // The wall's box, in L.
@@ -81,12 +99,32 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     // legal ground's corners (the walls along x run past them and lay the corners' ground).
     const y0 = along ? top : Math.max(top, b.y0 ?? top);
     const y1 = along ? bottom : Math.min(bottom, b.y1 ?? bottom);
-    if (y1 > y0) sink.add('box', item.x, (y0 + y1) / 2, right - left, y1 - y0, 0, WALL_LOOK.beyond.colour, WALL_LOOK.beyond.alpha);
+    const dusk = WALL_LOOK.beyond;
+    if (y1 > y0) sink.add('box', item.x, (y0 + y1) / 2, right - left, y1 - y0, 0, dusk.colour, dusk.alpha);
+    const face = side === 'x0' ? b.x0 : side === 'x1' ? b.x1 : side === 'y0' ? b.y0 : b.y1;
+    if (face === null) return;
+    // The steps into the dusk: each a box from `d` past the face to the wall's far side. The wall along x
+    // lays, at each closed end, the corner's part of the same step (as far past the side's face as `d`).
+    const outward = side === 'x0' || side === 'y0' ? -1 : 1;
+    for (let i = 0; i < dusk.steps; i++) {
+      const d = dusk.fromL + i * dusk.stepL;
+      if (along) {
+        const far = outward < 0 ? top : bottom;
+        const near = face + outward * d;
+        if ((near - far) * outward >= 0) continue;
+        sink.add('box', item.x, (near + far) / 2, right - left, Math.abs(far - near), 0, dusk.colour, dusk.stepAlpha);
+        if (b.x0 !== null && b.x0 - d > left) sink.add('box', (left + b.x0 - d) / 2, (near + face) / 2, b.x0 - d - left, d, 0, dusk.colour, dusk.stepAlpha);
+        if (b.x1 !== null && b.x1 + d < right) sink.add('box', (right + b.x1 + d) / 2, (near + face) / 2, right - b.x1 - d, d, 0, dusk.colour, dusk.stepAlpha);
+      } else {
+        const far = outward < 0 ? left : right;
+        const near = face + outward * d;
+        if ((near - far) * outward >= 0 || !(y1 > y0)) continue;
+        sink.add('box', (near + far) / 2, (y0 + y1) / 2, Math.abs(far - near), y1 - y0, 0, dusk.colour, dusk.stepAlpha);
+      }
+    }
 
     // 2. The run, between the two corners where the ground is closed at both, else on the ground's own grid.
     const run = frameInfo(name(WALL_FRAMES.run[side]));
-    const face = side === 'x0' ? b.x0 : side === 'x1' ? b.x1 : side === 'y0' ? b.y0 : b.y1;
-    if (face === null) return;
     const lo = along ? b.x0 : b.y0;
     const hi = along ? b.x1 : b.y1;
     const from = along ? left : top;

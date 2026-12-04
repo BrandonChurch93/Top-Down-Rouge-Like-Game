@@ -31,7 +31,7 @@ import { ANY, enter, install, lookFor, packOf, paint } from '../../../../src/wor
 import type { WorldDoor } from '../../../../src/world/index';
 import { hudRowShare, hudTopShareOf } from '../../../../src/ui/hud-top';
 import { layoutWindow, referenceWindow, textScales } from '../../../../src/ui/window-rule';
-import { wallPainter } from '../../../../src/world/floors/walls';
+import { groundOf, wallPainter } from '../../../../src/world/floors/walls';
 import type { WallSide } from '../../../../src/world/floors/walls';
 
 /** The plan's word for the walled square (GAME-PLAN-systems.md l.441, l.450; BALANCE-feel.md l.305). */
@@ -76,6 +76,8 @@ let run: Sim | null = null;
 let door: WorldDoor | null = null;
 /** The state the scene is shown: the run's own, or the copy `hold()` made. */
 let shown: State | null = null;
+/** The walls the working painter was handed at the last picture, and how many of them carried the legal ground (R80). */
+const seen = { walls: 0, carried: 0 };
 
 function need(): Sim {
   if (!run) throw new Error('No run is started: call wallsDev.startRun first');
@@ -127,17 +129,18 @@ const wallsDev = {
     return { level, view: { w: run.state.view.w, h: run.state.view.h }, bounds: { ...ground() } };
   },
   /**
-   * Ride from where the knight stands toward a place `inX`, `inY` L inside the legal ground's corner of the
-   * lesser x and the lesser y (the upper left of the screen), until he is `nearL` from it or `seconds` of the
+   * Ride from where the knight stands toward a place `inX`, `inY` L inside the legal ground's upper corner
+   * (the lesser y; `right`: of the greater x, else of the lesser x), until he is `nearL` from it or `seconds` of the
    * rules' clock are over; the scene is ticked with every step's events, as the app ticks it. The three
    * lengths and the seconds are the rider's way, no number of the game.
    */
-  rideToCorner(inX: number, inY: number, nearL: number, seconds: number): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
+  rideToCorner(inX: number, inY: number, nearL: number, seconds: number, right = false): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
     const sim = need();
     const b = ground();
-    if (b.x0 === null || b.y0 === null) throw new Error('the legal ground has no corner of the lesser x and the lesser y');
+    const edge = right ? b.x1 : b.x0;
+    if (edge === null || b.y0 === null) throw new Error('the legal ground has no such upper corner');
     const hz = settingNumber('sim_step_hz');
-    const goal = { x: b.x0 + inX, y: b.y0 + inY };
+    const goal = { x: right ? edge - inX : edge + inX, y: b.y0 + inY };
     let end = 'stepCap';
     for (let steps = 0; steps < 2 * seconds * hz; steps++) {
       if (sim.state.run.end !== null) { end = 'runOver'; break; }
@@ -156,20 +159,21 @@ const wallsDev = {
   },
   /**
    * The page's camera (see the head of the file): the scene is shown a copy of the state whose view stands
-   * where addendum 016, rule 1 holds it at the corner of the lesser x and the lesser y. `strip`: true, the
+   * where addendum 016, rule 1 holds it at an upper corner (`right`: of the greater x, else of the lesser x). `strip`: true, the
    * hold of rule 1 (the face `camera_wall_overscan_L` under the strip's lower side); false, the hold as the
    * rules of this tree have it (the face that far inside the window's edge on every side).
    * Gives the places in L and in the picture's pixels as the page laid them: STATED until read from the still.
    */
-  hold(strip: boolean): { view: { x: number; y: number; w: number; h: number; zoom: number }; pxPerL: number; stripL: number; rowL: number; overscanL: number; depths: Depths; shake: { x: number; y: number; roll: number; amplitudeL: number }; laid: { stripLowerPx: number; rowLowerPx: number; faceTopPx: number; faceLeftPx: number; wallTopShownL: number; wallLeftShownL: number } } {
+  hold(strip: boolean, right = false): { view: { x: number; y: number; w: number; h: number; zoom: number }; pxPerL: number; stripL: number; rowL: number; overscanL: number; depths: Depths; shake: { x: number; y: number; roll: number; amplitudeL: number }; laid: { stripLowerPx: number; rowLowerPx: number; faceTopPx: number; faceLeftPx: number; wallTopShownL: number; wallLeftShownL: number } } {
     const sim = need();
     const b = ground();
-    if (b.x0 === null || b.y0 === null) throw new Error('the legal ground has no corner of the lesser x and the lesser y');
+    const edge = right ? b.x1 : b.x0;
+    if (edge === null || b.y0 === null) throw new Error('the legal ground has no such upper corner');
     const v = sim.state.view;
     const overscanL = settingNumber('camera_wall_overscan_L');
     const stripL = v.base.hudTop * v.zoom;
     const rowL = composedShares().row * v.h;
-    const view = { ...v, base: { ...v.base }, x: b.x0 - overscanL + v.w / 2, y: b.y0 - overscanL - (strip ? stripL : 0) + v.h / 2 };
+    const view = { ...v, base: { ...v.base }, x: right ? edge + overscanL - v.w / 2 : edge - overscanL + v.w / 2, y: b.y0 - overscanL - (strip ? stripL : 0) + v.h / 2 };
     shown = { ...sim.state, view };
     // The scene takes a view at a tick; shown the same tick again it has no view of the tick before and draws this one whole.
     scene.tick(shown, []);
@@ -180,7 +184,7 @@ const wallsDev = {
       view: { x: view.x, y: view.y, w: view.w, h: view.h, zoom: view.zoom }, pxPerL, stripL, rowL, overscanL, depths: { ...depths },
       // The scene's own shake of this tick (the drawing's: it moves and rolls the whole picture about its centre), so that a still can be read against it.
       shake: (scene as LevelView).shake(),
-      laid: { stripLowerPx: stripL * pxPerL, rowLowerPx: rowL * pxPerL, faceTopPx: (b.y0 - topL) * pxPerL, faceLeftPx: (b.x0 - leftL) * pxPerL, wallTopShownL: b.y0 - topL, wallLeftShownL: b.x0 - leftL },
+      laid: { stripLowerPx: stripL * pxPerL, rowLowerPx: rowL * pxPerL, faceTopPx: (b.y0 - topL) * pxPerL, faceLeftPx: (edge - leftL) * pxPerL, wallTopShownL: b.y0 - topL, wallLeftShownL: right ? leftL + view.w - edge : edge - leftL },
     };
   },
   /** The app's way in, whole: `install(base)` once, then the door's `enter` of the run's own level. */
@@ -193,28 +197,33 @@ const wallsDev = {
   },
   /**
    * The WORKING walls: the painter of src/world/floors/walls.ts named for the page's own pack and that pack
-   * entered from `base`. The painter is handed which wall an item is (by the scene's ids) and the state's
-   * legal ground.
+   * entered from `base`. The painter is handed which wall an item is (by the scene's ids); the legal ground
+   * it reads from the item itself (R80: the scene's fill, a12e5224 on the scene's branch). `carried` counts
+   * the walls of the scene's list that carried it at the last picture: read from the drawn list, never laid
+   * on by this page.
    */
   async walls(base: string, pack: string): Promise<{ stood: boolean; wall: boolean }> {
     const names = sceneWalls();
     const sideOf = new Map<number, WallSide>((Object.keys(names.MAP_WALL_IDS) as WallSide[]).map((s) => [names.MAP_WALL_IDS[s], s]));
-    paint(pack, 'solid', names.MAP_WALL, ANY, wallPainter(WALLS_PART, {
-      side: (item: WorldItem): WallSide | null => sideOf.get(item.id) ?? null,
-      ground: (): Bounds | null => (shown ?? need().state).field.bounds ?? null,
-    }));
+    const painter = wallPainter(WALLS_PART, { side: (item: WorldItem): WallSide | null => sideOf.get(item.id) ?? null });
+    paint(pack, 'solid', names.MAP_WALL, ANY, (item, sink) => {
+      seen.walls++;
+      if (groundOf(item) !== null) seen.carried++;
+      painter(item, sink);
+    });
     const stood = await enter(pack, base);
     return { stood, wall: lookFor('solid', names.MAP_WALL, '') !== null };
   },
   /** One picture on the canvas; what the scene's view counted for it. */
-  show(alpha: number): { parts: number; pictures: number; standIns: number; standInIds: string[] } {
+  show(alpha: number): { parts: number; pictures: number; standIns: number; standInIds: string[]; walls: number; carried: number } {
+    seen.walls = 0; seen.carried = 0;
     scene.setDiagnostic('none');
     scene.draw(shown ?? need().state, alpha);
     stage.renderer.render(top);
     finish(stage);
     const ids = scene.standIns().map((s) => s.id);
     const counts = (scene as LevelView).counts();
-    return { parts: counts.parts, pictures: counts.pictures, standIns: ids.length, standInIds: ids };
+    return { parts: counts.parts, pictures: counts.pictures, standIns: ids.length, standInIds: ids, walls: seen.walls, carried: seen.carried };
   },
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
   png(alpha: number): string {

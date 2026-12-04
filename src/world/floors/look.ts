@@ -165,12 +165,14 @@ export const SOLID_SHADOW = { wide: 1.15 } as const;
  *    the field from the foot line, past `inShare` of its own depth. By eye beside the approved LA1, where loose blocks and flowers lie at the
  *    feet of its ruins.
  *  - `seamSalt`: the salt of the tufts' hash, so that they are not the floor's own cells.
- *  - `beyond`: the box of dusk laid over the floor past a wall, its colour and its alpha (darker and cooler
- *    than the field: the ground out there is not the field). By eye on the dev page's stills beside the
- *    approved LA1, whose ground falls darker and bluer toward its upper edge.
+ *  - `beyond`: the dusk laid over the floor past a wall: one box of `colour` at `alpha` (darker and cooler
+ *    than the field: the ground out there is not the field), and over it `steps` more of `stepAlpha`, the
+ *    first begun `fromL` past the face and each next `stepL` farther, so that the ground is lost in the dusk
+ *    the farther out it lies (the mend by script of the lead's eye of Dec 4, 2026, 2:31 AM MT). By eye on
+ *    the dev page's stills beside the approved LA1, whose ground falls darker and bluer toward its upper edge.
  */
 export const WALL_LOOK = {
   tuft: { cellL: 1.6, share: 0.55, outL: 0.22, inShare: 0.3, frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'flowers_violet', 'flowers_yellow'] },
   seamSalt: 0x77a11,
-  beyond: { colour: 0x081426, alpha: 0.4 },
+  beyond: { colour: 0x081426, alpha: 0.4, fromL: 0.9, stepL: 0.3, steps: 6, stepAlpha: 0.13 },
 } as const;

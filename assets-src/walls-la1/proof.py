@@ -78,15 +78,16 @@ def stand_in(still, held):
     return row, col
 
 
-def measure(still, held):
+def measure(still, held, mask=None):
     """The wall as it is drawn on a working still: rows and columns in pixels, depths in L. The wall's sides
     are where the share of stone-coloured pixels steps most (the floor's worn earth is stone-coloured too, so
-    a share alone is no wall; its step is)."""
+    a share alone is no wall; its step is). `mask`: another reading of which pixels are the wall's (the
+    second sheet's, whose stone is of another cast); the first sheet's is `stone`."""
     px = np.asarray(still.convert('RGB'))
     h, w = px.shape[:2]
     ppl = held['pxPerL']
     laid = held['laid']
-    m = stone(px)
+    m = (mask or stone)(px)
     # The upper wall: rows, over the stretch right of the corner, clear of the left wall and the tower.
     x0 = int(laid['faceLeftPx'] + 1.5 * ppl)
     share = m[:, x0:w - 8].mean(axis=1)
