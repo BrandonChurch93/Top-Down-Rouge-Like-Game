@@ -1732,6 +1732,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
   const dt = 1 / ctx.data.stepHz;
   const defOf = (e: Enemy): BodyDef => bodyDef(ctx.data, e.body, e.form);
   const host: Host = {
+    graceOver: (e: Enemy): boolean => graceOver(state, ctx, e),
     mayStart(e: Enemy): boolean {
       if (!graceOver(state, ctx, e) || !onScreen(state, e) || heldBack(state, e)) return false;
       // A guard of a square (./post.ts): a hand's card begins on its post alone, while the knight is on the
