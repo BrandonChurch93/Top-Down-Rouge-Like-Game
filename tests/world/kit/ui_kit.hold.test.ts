@@ -15,7 +15,11 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
+import * as KIT from '../../../pipeline/art/ui_kit.mjs';
 import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, RIDE_OVER, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
+
+/** RED FIRST: the function the script does not hold yet, read by name so that the red is the test's and not the compiler's. */
+const asksOver = (KIT as unknown as { asksOver?: (screen: string) => boolean }).asksOver ?? (() => { throw new Error('pipeline/art/ui_kit.mjs exports no asksOver'); });
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -205,6 +209,48 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
       expect((row!.awaited_by ?? []).length > 0 || (row!.asked_by ?? []).length > 0, name).toBe(true);
     }
     expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length + Object.keys(OFFERED).length);
+  });
+});
+
+describe('the screens that ask the state `over`', { timeout: READS_MS }, () => {
+  // The packs' builder's line to the four owners (Dec 4, 2026, 1:16 PM MT, its (2)): "the list of the screens that ask
+  // the state `over` (Victory, Defeat and the rows of OVER_A_RUN that are not `run`) is the kit's builder's, as ONE
+  // exported function beside OVER_A_RUN (a screen's id in, true or false out); the screens' builder reads it and types no list."
+  const ids = (half: string) => (JSON.parse(readFileSync(join(ROOT, half), 'utf8')) as { screens: { id: string }[] }).screens.map((s) => s.id);
+  const all = [...ids(HALVES.run), ...ids(HALVES.menus)];
+
+  it('one function, a screen\'s id in, true or false out: Victory, Defeat and the rows of OVER_A_RUN that are not of a ride', () => {
+    expect(all.length).toBeGreaterThan(THE_LEADS.length);
+    for (const id of all) {
+      const want = ENDED.has(id) || OVER_ROWS.some((o) => o.screen === id && o.in_a_ride === undefined);
+      expect(asksOver(id), id).toBe(want);
+    }
+    // The lead's own words (12:57 PM MT): "Defeat, Victory, Mount won, Settings" ask it; what a ride shows does not.
+    for (const id of [...THE_LEADS_OVER, 'mount_won', 'settings']) expect(asksOver(id), id).toBe(true);
+    for (const id of THE_LEADS) expect(asksOver(id), id).toBe(false);
+    // The save notices stand over a ride that stands still: of a run. A screen of the menus alone, and a name that is no screen, ask nothing.
+    for (const { screen } of OVER_ROWS.filter((o) => o.in_a_ride !== undefined)) expect(asksOver(screen), screen).toBe(false);
+    expect(asksOver('main_menu'), 'main_menu').toBe(false);
+    expect(all).toContain('main_menu');
+    expect(asksOver('no_such_screen')).toBe(false);
+  });
+
+  it('the register carries the same list for the game, which cannot read the script: `over_screens`, sorted', () => {
+    const list = (made.register as { over_screens?: string[] }).over_screens;
+    expect(list).toEqual(all.filter((id) => asksOver(id)).sort());
+    expect(list!.length).toBeGreaterThan(THE_LEADS_OVER.length);
+  });
+
+  it('every picture of the word `over` is named or awaited by a screen of that list', () => {
+    const held = holdsOf(ROOT, parts) as { holds: Map<string, string>; askedBy: Map<string, string[]> };
+    let n = 0;
+    for (const [file, word] of held.holds) {
+      if (word !== OVER) continue;
+      n += 1;
+      const waited = Object.values(parts).some((r) => (r.file === file || r.well_mask === file) && (r.awaited_by ?? []).some((s) => asksOver(s)));
+      expect((held.askedBy.get(file) ?? []).some((s) => asksOver(s)) || waited, file).toBe(true);
+    }
+    expect(n).toBeGreaterThan(0);
   });
 });
 
