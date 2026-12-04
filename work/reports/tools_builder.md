@@ -1,9 +1,9 @@
 # Reports of tools (/root/tools_builder), newest on top
 
-## GATE T34 and the gate's rev for t37 (Dec 3, 2026, 9:20 PM MT)
+## GATE T34 and the gate's rev for t37 (Dec 3, 2026, 9:14 PM MT)
 
-Two section times below were written wrong and are mended here: TEST LIMITS was written at 4:20 PM MT (it said
-4:30) and PARTS TEST LIMIT at 3:59 PM MT (it said 4:05).
+A section time below was written wrong and is mended here: TEST LIMITS was written at 4:20 PM MT (it said 4:30).
+PARTS TEST LIMIT said 4:05 PM MT in 494b6e08 and was mended to 3:59 PM MT in e93f0bd5.
 
 ### The Phase 2 gate, whole, on T34's main (MEASURED)
 
