@@ -96,13 +96,13 @@ function methodTable(): { name: string; units: string[] }[] {
  */
 const SCRIPT_LIMIT_MS = 60 * 1000;
 
-/**
- * The time limit of every other test of this file, in milliseconds, named here and not left to vitest's own 5,000 ms
- * (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file has a named limit of its own, at
- * least 60,000 ms). Each of them reads the committed register, the data or a carried file; none rides the loop.
+/*
+ * The limit each test below names is `FILE_LIMIT_MS`, declared once at this file's top: the tools' builder's line,
+ * which came to main with the walls' landing and holds the same value this file had named for itself (the lead's
+ * rule 1 of Dec 4, 2026, 1:22 AM MT: a test that reads a carried file has a named limit of its own). Each of them
+ * reads the committed register, the data or a carried file; none rides the loop.
  * PICK: the least the rule names, the same minute as the scripts' (no line of the plan: a rule of the build).
  */
-const FILE_LIMIT_MS = 60 * 1000;
 
 describe('parts/PARTS.json beside the data', () => {
   const counts = dataCounts();
