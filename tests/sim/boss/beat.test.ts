@@ -817,7 +817,7 @@ describe('the Skylord\'s own seams', () => {
     expect(own(f).attack).toBe('swoop');
   });
 
-  it('landed with a `target`: the role lays a part named BLOCK_PART on the block, a circle of the answer\'s radius a weapon can reach, its bar whole; a hit on it is that block\'s (struck), wherever the part\'s middle is, and the bar is whole again; it goes with no kill when the block breaks, when it crumbles, and when the Skylord dies; with no `target` no part is laid (the lead\'s ruling of Dec 3, 2026, 8:31 PM MT; LA6-ashen-citadel.md l.107)', () => {
+  it('landed with a `target`: the role lays a part named BLOCK_PART on the block, a circle of the answer\'s radius a weapon can reach, its bar whole; a hit on it is that block\'s (struck), wherever the part\'s middle is, and the bar is whole again; it goes with no kill when the block breaks, when it crumbles, when it is taken, and when the Skylord dies; with no `target` no part is laid (the lead\'s ruling of Dec 3, 2026, 8:31 PM MT; LA6-ashen-citadel.md l.107)', () => {
     const slabs = (f: RoleFixture) => f.state.enemies.filter((e) => !e.gone && partName(e) === BLOCK_PART);
     const heard: number[] = [];
     let answer: { breaks: boolean; openS: number | null } | null = { breaks: false, openS: null };
@@ -881,6 +881,21 @@ describe('the Skylord\'s own seams', () => {
     expect(g.calls.removed).toContain(gPart.id);
     expect(slabs(g).some((e) => e.id === gPart.id)).toBe(false);
     expect(events(g, 'enemyKilled')).toEqual([]);
+
+    // It is taken (a signature's `before` answers the block's number): the part goes with it.
+    const taken: SkylordSeams = { ...seams(true) };
+    const k = make(taken);
+    taken.before = (_s, _c, fight) => {
+      const lies = skylordOwn(fight).blocks[0];
+      return lies ? { take: lies.id } : null;
+    };
+    untilPhase(k, 'flight');
+    const kPart = slabs(k)[0]!;
+    expect(own(k).blocks).toHaveLength(1);
+    untilPhase(k, 'tell', 'swoop');
+    expect(own(k).blocks).toEqual([]);
+    expect(k.calls.removed).toEqual([kPart.id]);
+    expect(slabs(k)).toEqual([]);
 
     // The Skylord dies: its parts go with it.
     const h = make(seams(true));
