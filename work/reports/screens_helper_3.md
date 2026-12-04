@@ -2,7 +2,7 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
-## O500: THE KIT'S COUNT BY THE NEW RULE, 26 NAMES BEFORE, 5 LEFT (Dec 3, 2026, 7:11 PM MT)
+## O500: THE KIT'S COUNT BY THE NEW RULE, 26 NAMES BEFORE, 5 LEFT (Dec 3, 2026, 7:10 PM MT)
 
 The lead's order of 6:48 PM MT and its yes of 6:50 PM MT. Test and reader only: no layout, no register, no
 picture, no line of src/ touched. Commits on agent/screens-3: 45a1470a6 (the red), 15643a0b9 (the reader),
