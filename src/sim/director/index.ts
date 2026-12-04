@@ -740,7 +740,11 @@ function arriveElite(state: State, ctx: Ctx, slot: number): boolean {
   return true;
 }
 
-/** Why an event was not held: no place inside the walls in its whole window; or a level with walls, for the gold runner. */
+/**
+ * Why an event was not held: no place inside the walls in its whole window. `walled` is the contract's second
+ * word (eventNotHeld), which the walls' rev sent for the gold runner on a level with walls: since THE GATE'S
+ * REV he is sent there (ENEMIES-behaviours.md l.488, the gates ride with him) and no rule sends it.
+ */
 export const NOT_HELD = { noPlace: 'noPlace', walled: 'walled' } as const;
 
 /** The key of a count of `own.notHeld`. */
@@ -748,8 +752,7 @@ export const notHeldKey = (kind: string, why: keyof typeof NOT_HELD): string => 
 
 /**
  * One event more that was not held: said once by the contract's event eventNotHeld (`kind` the word
- * eventStarted would have said), and counted in the director's own book (Own.notHeld), by which the gold
- * runner's row is said once for a level.
+ * eventStarted would have said), and counted in the director's own book (Own.notHeld).
  */
 function notHeld(state: State, ctx: Ctx, kind: string, why: keyof typeof NOT_HELD): void {
   const book = (ownOf(state).notHeld ??= {});
@@ -796,20 +799,6 @@ function closeWindows(state: State, ctx: Ctx, now: number): void {
   }
 }
 
-/**
- * The gold runner's row on a level with walls (the manager's ruling BUILD-40, point 3: "No gold runner where
- * the level has walls and no gold event said there until the gates ride with him; his row NOT HELD on those
- * levels and said so"): counted not held once, on the tick his first time of the level falls due.
- */
-function goldNotHeld(state: State, ctx: Ctx, level: LevelData): void {
-  if (!hasWalls(state) || goldRunner(ctx.data, level) === null) return;
-  const own = ownOf(state);
-  if (own.notHeld?.[notHeldKey(GOLD_EVENT, 'walled')] !== undefined) return;
-  const first = goldTimesS(level)[0];
-  if (first === undefined || waveS(state, ctx) < first) return;
-  notHeld(state, ctx, GOLD_EVENT, 'walled');
-}
-
 /** The events: a kind that is due starts its warning; a warning that is over lands its bodies. */
 function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   const own = ownOf(state);
@@ -818,7 +807,6 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   const now = waveS(state, ctx);
   const taught = taughtBodies(data, level);
   closeWindows(state, ctx, now);
-  goldNotHeld(state, ctx, level);
 
   // PICK (BALANCE.md l.330): "no two within ev_min_gap_s" and "none in ev_boss_clear_s before a boss warning"
   // are read as: a due event waits, and starts on the first tick both hold.
@@ -947,12 +935,6 @@ function sendGold(state: State, ctx: Ctx, level: LevelData): boolean {
   const runner = goldRunner(data, level);
   const body = runner === null ? undefined : taughtBodies(data, level).find((b) => b.id === runner.id);
   if (!body) return false;
-  // PICK (the lead's, Dec 3, 2026, 11:29 PM MT, on the manager's word BUILD-39 3 (d), "no copy for Brandon's
-  // play goes up with a Plunderer pressed to a wall"; ENEMIES-behaviours.md l.488 has him leave a walled
-  // field by "a legal authored NPC-only escape gate", BALANCE-feel.md l.307, and no gate is laid yet): "in
-  // the walls' rev the Plunderer is not sent on a walled level until the gates' rev lands". No gold event is
-  // said there, and its row of the level is not held. To undo: drop this line.
-  if (state.field.bounds !== undefined && state.field.bounds !== null) return false;
   const own = ownOf(state);
   const book = (own.gold ??= { sent: 0, id: -1 });
   if (book.id >= 0 && !alive(state, book.id)) book.id = -1;
