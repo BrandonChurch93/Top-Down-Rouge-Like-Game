@@ -21,7 +21,12 @@
 //    diskAt (the widths), strideAt (the slow); a patch stops no travel.
 //  - a solid to be (a hazard of effect 'solid' in its tell, the Sand Ridges, l.561, l.562; not of the line):
 //    gather (solidToBe), diskAt (the widths), rides and stays (the swept travel, from the tick it stands).
-import { firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds } from '../contract/index';
+//  - the walls' clip (`Hazard.clip`, the elites' line and the lead's order of Dec 3, 2026, 5:31 PM MT; not of
+//    the line): a hazard that carries it "is no danger to the way out, at a place whose line of no width
+//    from the shape's centre ... is cut by a solid of class 'wall'", read "from the shape's centre to the
+//    rider's ground pivot" by the contract's clipCuts: cutAt, asked wherever a place of his pivot is asked
+//    of a shape that hurts (stays, rides, diskAt).
+import { clipCuts, clipWalls, firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds } from '../contract/index';
 import { WAY_OUT_OUTCOMES } from '../contract/index';
 import type { AnyShape, Bounds, Ctx, Hazard, LaidShape as Laid, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
 import { settingNumber } from '../../data/index';
@@ -119,9 +124,16 @@ interface Body {
   small: boolean;
 }
 
+/** A shape that hurts; `cut` is the hazard it is of where that hazard carries the walls' clip (Hazard.clip). */
+interface Hurt extends Laid {
+  cut?: Hazard;
+}
+
 /** The ground of one asking: every thing the probe reads, gathered once. */
 interface Ground {
-  damage: Laid[];
+  damage: Hurt[];
+  /** The walls a clip is cut by (the contract's clipWalls); none where no hazard that hurts carries the key. */
+  walls: readonly Solid[];
   patches: Patch[];
   /** The solids to be: each shape with the tick it stands from and the tick it stands until. */
   ridges: Ridge[];
@@ -259,14 +271,21 @@ function startOf(state: State, body: number): { at: Vec; moved: boolean } {
 
 function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
   const now = state.clock.tick;
-  const damage: Laid[] = [];
+  const damage: Hurt[] = [];
+  let clipped = false;
   const patches: Patch[] = [];
   const ridges: Ridge[] = [];
   for (const l of laid) if (l.to > now && l.to > l.from) damage.push(l);
   for (const h of state.hazards) {
     if (h.phase === 'spent' || !(h.endAt > now)) continue;
     const from = h.phase === 'live' ? now : h.liveAt;
-    if (hurts(h)) damage.push({ shape: h.shape, from, to: h.endAt });
+    if (hurts(h)) {
+      if (h.clip === undefined) damage.push({ shape: h.shape, from, to: h.endAt });
+      else {
+        damage.push({ shape: h.shape, from, to: h.endAt, cut: h });
+        clipped = true;
+      }
+    }
     else if (h.effect === 'slow') patches.push({ shape: h.shape, from, to: h.endAt, share: h.share !== undefined && h.share > 0 && h.share < 1 ? h.share : 1 });
     // A solid to be (the Sand Ridges, ENEMIES-behaviours.md l.561, l.562: "No solid collision in the tell",
     // then "its exact footprint is solid"): in its tell it is read from the tick it will stand to the tick
@@ -292,6 +311,7 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
   const known = field ? pace * ctx.ticks(probeStepS()) + body + pad + fromSolid + fromSolid : Infinity;
   return {
     damage, patches, ridges, bodies, body, pad, fromDamage, fromSolid, pace, at, moved, known,
+    walls: clipped ? clipWalls(state) : [],
     nearDamage: [], nearPatches: [], nearSolids: [],
     lead: damage.map((s) => (hurt + pad + shapeDeepest(s.shape)) / pace),
     solids: solidsAbout(state, ctx, at, known),
@@ -299,6 +319,16 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
     ring: ringOf(state),
     hurt,
   };
+}
+
+/**
+ * True where a shape that hurts is no danger to a place of his pivot: its hazard carries the walls' clip and
+ * the line of no width from the shape's centre to the place is cut by a wall (the contract's clipCuts: the
+ * one reading his step 10 and the scene's picture take). A shape a hand would lay carries no key (the
+ * contract's LaidShape has none): it counts whole, which errs toward danger alone.
+ */
+function cutAt(g: Ground, s: Hurt, x: number, y: number): boolean {
+  return s.cut !== undefined && clipCuts(g.walls, s.cut, x, y);
 }
 
 /** True where a shape hurts on some tick after `a` and up to `b`. */
@@ -352,7 +382,7 @@ function stays(g: Ground, x: number, y: number, a: Tick, b: Tick, spot: Vec): bo
   spot.x = x;
   spot.y = y;
   for (const s of g.damage) {
-    if (hurtsIn(s, a, b) && shapeTouchesRider(s.shape, spot, spot, g.hurt + g.pad - HAIR)) return false;
+    if (hurtsIn(s, a, b) && shapeTouchesRider(s.shape, spot, spot, g.hurt + g.pad - HAIR) && !cutAt(g, s, x, y)) return false;
   }
   // A solid to be that comes to stand within the step, nearer than his body with its pad: he stands in it.
   for (const s of g.ridges) {
@@ -404,7 +434,7 @@ function rides(g: Ground, px: number, py: number, qx: number, qy: number, a: Tic
     for (let j = first ? 1 : 0; j <= parts; j++) {
       spot.x = px + ((qx - px) * j) / parts;
       spot.y = py + ((qy - py) * j) / parts;
-      if (shapeTouchesRider(s.shape, spot, spot, reach - HAIR)) return false;
+      if (shapeTouchesRider(s.shape, spot, spot, reach - HAIR) && !cutAt(g, s, spot.x, spot.y)) return false;
     }
   }
   // The solids to be that stand within the step: his body with its pad is read at points of the way so near
@@ -436,7 +466,7 @@ function rides(g: Ground, px: number, py: number, qx: number, qy: number, a: Tic
  * The least he rides from a place to have a circle of his, `keep` in radius, clear of a shape, in L: 0 where
  * it is clear already. A floor: his way may be longer (a solid in it, a body on him), never shorter.
  */
-function rideClear(s: Laid, x: number, y: number, keep: number): number {
+function rideClear(s: Hurt, x: number, y: number, keep: number): number {
   const away = shapeGap(s.shape, x, y);
   return away > HAIR ? Math.max(0, keep - away) : keep + shapeDepth(s.shape, x, y);
 }
@@ -455,6 +485,9 @@ function lost(g: Ground, x: number, y: number, tick: Tick): boolean {
   const damage = g.damage;
   for (let i = 0; i < damage.length; i++) {
     const s = damage[i]!;
+    // A shape with the walls' clip fells no point here: his ride out of it may end behind a wall, sooner
+    // than the floor rideClear gives for the whole shape. Its points are followed, and rides and stays ask it.
+    if (s.cut !== undefined) continue;
     // Not begun, and so near its start that a rider at its deepest could not be out of it in time.
     if (!(s.from > tick) || !(tick + g.lead[i]! > s.from) || !(s.to > s.from + 1)) continue;
     const ride = rideClear(s, x, y, keep);
@@ -484,6 +517,8 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
   let solidsNear = 0;
   for (const s of g.damage) {
     if (!(s.to > tick)) continue;
+    // Cut off from his pivot by a wall: no danger to this place, and it bears on no disk about it.
+    if (cutAt(g, s, px, py)) continue;
     const gap = shapeGap(s.shape, px, py);
     if (!(gap > g.fromDamage - g.fromSolid - HAIR)) return null;
     if (gap < g.fromDamage + span) nearDamage[damageNear++] = s;
@@ -603,6 +638,8 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
   if (!(g.pace > 0)) return null;
   let soon = now;
   for (const s of g.damage) {
+    // A shape with the walls' clip sets no floor: a place behind a wall may count at once.
+    if (s.cut !== undefined) continue;
     const clear = now + rideClear(s, g.at.x, g.at.y, g.fromDamage - g.fromSolid - HAIR) / g.pace;
     soon = Math.max(soon, Math.min(s.to, clear));
   }
