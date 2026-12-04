@@ -7,6 +7,10 @@ import viewsProvenance from '../../src/data/provenance/views.json';
 
 const prov = (viewsProvenance as unknown as { bossSignatures: { file: string; line: number; how: string; where: string; bosses: Record<string, { file: string; line: number }> } }).bossSignatures;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the names of the bosses\' signatures', () => {
   const view = views.bossSignatures;
 
@@ -29,7 +33,7 @@ describe('the names of the bosses\' signatures', () => {
       expect(land.bosses.some((b) => Object.values(b).some((c) => c.raw === `${e.name}: ${e.words}`)), id).toBe(true);
     }
     expect(() => bossSignature(view.order[0] + '_')).toThrow(/no land names a boss/);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives a signature to its own body: a key of the sound that names a body of the view and a signature names that body\'s own', () => {
     const names = new Set(view.order.map((id) => view.bosses[id]!.name));
@@ -44,5 +48,5 @@ describe('the names of the bosses\' signatures', () => {
     }
     // the sound's keys name signatures today; were none to, the view would still stand
     expect(held).toBeGreaterThanOrEqual(0);
-  });
+  }, READS_MADE_DATA_MS);
 });

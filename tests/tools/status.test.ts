@@ -1,8 +1,16 @@
 // The pure parts of npm run status: the house rule of a name, the numbers that go on, the draft.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { addressesNotAllowed, clockLines, draftStatus, fitEdge, longestWindowEdge, nextScreenshotNumber, phasesTable, picturesAsked, plainWords, scoreLines, screenshotName, whatOf } from '../../tools/status-lib.mjs';
+
+/**
+ * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
+ * (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 for a test that reads a pack, a carried file or
+ * decodes pictures; no test of this file rides the real loop). A test that names a limit of its own keeps it.
+ */
+const FILE_LIMIT_MS = 60 * 1000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const read = (rel: string) => readFileSync(join(ROOT, rel), 'utf8');
