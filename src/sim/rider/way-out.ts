@@ -26,7 +26,7 @@
 //    from the shape's centre ... is cut by a solid of class 'wall'", read "from the shape's centre to the
 //    rider's ground pivot" by the contract's clipCuts: cutAt, asked wherever a place of his pivot is asked
 //    of a shape that hurts (stays, rides, diskAt).
-import { clipCuts, clipWalls, firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds } from '../contract/index';
+import { clipCentre, clipCuts, clipWalls, firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds } from '../contract/index';
 import { WAY_OUT_OUTCOMES } from '../contract/index';
 import type { AnyShape, Bounds, Ctx, Hazard, LaidShape as Laid, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
 import { settingNumber } from '../../data/index';
@@ -203,7 +203,10 @@ function ringOf(state: State): Ground['ring'] {
  */
 function solidsAbout(state: State, ctx: Ctx, at: Vec, reach: number): readonly Solid[] {
   const near = ctx.modules.field.solidsNear?.(state, ctx, at, reach) ?? solidsOf(state);
-  const solids: Solid[] = near.filter((s) => !passed(s));
+  // On a walled map the map's own walls and gates are held off him by the bounds (inWalls, and the disk's
+  // own reading of them), as in his step 5 (index.ts, heldByBounds): none is read twice here.
+  const edge = state.field.bounds !== undefined && state.field.bounds !== null;
+  const solids: Solid[] = near.filter((s) => !passed(s) && !(edge && (s.class === 'wall' || s.class === 'gate')));
   let id = 0;
   for (const e of state.enemies) {
     if (e.gone || standOf(state, e) !== 'solid') continue;
@@ -620,6 +623,13 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
  * end has no way out by standing. To undo: ask the disk again for every point that stands, at each step.
  */
 export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | null {
+  // While a carry stands (the contract's Rider.carry, OWED O885; game-plan/boss-cards/LA7-gloaming-glade.md
+  // l.82) he can ride nowhere, and where he will stand is not where he stands: no way out is answered until
+  // he is out. The lead's ruling of Dec 3, 2026, 10:48 PM MT (a pick of the lead: the plan's line of the way
+  // out, ENEMIES-behaviours.md l.39, has no word of a carried knight): "wayOut while a carry stands: NULL
+  // ... no strike is formed on a carried knight; asked again after". To undo: this line, or the asking made
+  // from `carry.to` with his travel begun at `carry.at`.
+  if (state.rider.carry !== undefined) return null;
   const g = gather(state, ctx, laid);
   const now = state.clock.tick;
   const spot: Vec = { x: 0, y: 0 };
@@ -633,6 +643,21 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
 
   let last = now;
   for (const s of g.damage) if (s.to > last) last = s.to;
+  // A clipped shape no wall can cut at any place he can come to counts whole from here on: it is read as
+  // the same shape with no key is, to the bit, and the probe's two prunings hold for it again (the cost:
+  // such a shape that floods his ground had the whole probe ridden; the report of Dec 3, 2026, has the
+  // measures, and how seldom the probe's squares give another ride than the unpruned reading). Every place the probe asks of lies nearer to his start than he rides at his mount's
+  // whole speed before the latest end, so the line from the shape's centre to such a place stays within
+  // that width of the line from the centre to his start: where a circle that wide, swept from the centre
+  // to his start, meets no wall (and on a field with no wall), no such line is cut. His body and its pad
+  // are added for the rounding's sake. A centre in a wall is met at once: it stays cut. A shape the
+  // contract names no centre for is cut nowhere (clipCuts): whole.
+  const width = g.pace * (last - now) + g.body + g.pad;
+  for (const s of g.damage) {
+    if (s.cut === undefined) continue;
+    const centre = clipCentre(s.cut.shape);
+    if (centre === null || firstHit(g.walls, centre.x, centre.y, g.at.x, g.at.y, width) === null) delete s.cut;
+  }
   // The soonest a disk can count: for each shape, when it ends or when his pivot can first be as far from it
   // as a disk's pivot lies, whichever is sooner; and of those the latest. At or past the latest end, none.
   if (!(g.pace > 0)) return null;

@@ -9,7 +9,7 @@
 // speed; a time is so many steps of the probe.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { clipStrays, clippedAt, hashState, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
+import { clipStrays, clippedAt, hashState, makeFixture, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, Fixture, Hazard, HazardClip, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 import { probeBearings, probeStepS, wayOut } from '../../../src/sim/rider/way-out';
@@ -108,6 +108,25 @@ describe('step 10 reads the walls\' clip', () => {
   });
 });
 
+/**
+ * He stands in the disk beside the wall's shadow, a short ride above its edge: the line from the centre to
+ * him passes over the wall's end. The disk reaches farther than he rides in the whole tell.
+ */
+function beside(cls: SolidClass, clip: HazardClip | undefined): { f: Fixture; h: Hazard } {
+  const f = bed();
+  const o = { x: f.state.rider.pos.x, y: f.state.rider.pos.y };
+  // The wall is no taller than the line is long, so the line to him passes its end by a good share of `over`.
+  const half = CLEAR * TWO;
+  const over = BODY + strideOf(f);
+  // The wall stands at the middle of the line's x, so its shadow at his x is twice as tall as it is.
+  const c = { x: o.x - FAR, y: o.y - (half + half + over) };
+  bar(f, cls, c.x + FAR / TWO, c.y, half);
+  const reach = Math.hypot(o.x - c.x, o.y - c.y) + longOf(f) * TWO;
+  const h = hazard(f, { kind: 'circle', x: c.x, y: c.y, r: reach }, 'Hit', { phase: 'tell', liveAt: now(f) + STEP * N, endAt: now(f) + STEP * (N + 1) });
+  if (clip !== undefined) h.clip = clip;
+  return { f, h };
+}
+
 // The manager's BUILD-36A of Dec 3, 2026, 6:07 PM MT, by the lead's mail of 6:12 PM MT: "the Chime Caller's
 // Bell-Arc (ENEMIES-elites.md l.538 to l.543) is cut at a wall FROM THE PLANTED STAFF's place (l.541), one
 // point for the whole tell and the pulse (l.542); the veteran's second pulse, the 120-degree wedge (l.536),
@@ -195,24 +214,6 @@ describe('the way out reads the walls\' clip', () => {
     expect(pinned('aside', 'walls').out).toBeNull();
   });
 
-  /**
-   * He stands in the disk beside the wall's shadow, a short ride above its edge: the line from the centre to
-   * him passes over the wall's end. The disk reaches farther than he rides in the whole tell.
-   */
-  function beside(cls: SolidClass, clip: HazardClip | undefined): { f: Fixture; h: Hazard } {
-    const f = bed();
-    const o = { x: f.state.rider.pos.x, y: f.state.rider.pos.y };
-    // The wall is no taller than the line is long, so the line to him passes its end by a good share of `over`.
-    const half = CLEAR * TWO;
-    const over = BODY + strideOf(f);
-    // The wall stands at the middle of the line's x, so its shadow at his x is twice as tall as it is.
-    const c = { x: o.x - FAR, y: o.y - (half + half + over) };
-    bar(f, cls, c.x + FAR / TWO, c.y, half);
-    const reach = Math.hypot(o.x - c.x, o.y - c.y) + longOf(f) * TWO;
-    const h = hazard(f, { kind: 'circle', x: c.x, y: c.y, r: reach }, 'Hit', { phase: 'tell', liveAt: now(f) + STEP * N, endAt: now(f) + STEP * (N + 1) });
-    if (clip !== undefined) h.clip = clip;
-    return { f, h };
-  }
   it('beside the wall\'s shadow, in the clipped disk: his way out is a ride into the shadow, to a place the wall cuts off', () => {
     const { f, h } = beside('wall', 'walls');
     expect(clippedAt(f.state, h, f.state.rider.pos.x, f.state.rider.pos.y)).toBe(false);
@@ -229,5 +230,50 @@ describe('the way out reads the walls\' clip', () => {
     expect(wayOut(bare.f.state, bare.f.ctx, [])).toBeNull();
     const pillar = beside('pillar', 'walls');
     expect(wayOut(pillar.f.state, pillar.f.ctx, [])).toBeNull();
+  });
+});
+
+// The cost (OWED O447, "the cost of a call measured again"; Dec 3, 2026, 8:35 PM MT, MEASURED on 129feddc:
+// a clipped disk that floods all ground cost 0.3 to 1.8 ms a call where the same disk with no key cost
+// 0.002 ms, since a shape a wall may shorten is spared the two prunings of the probe). A clipped shape no
+// wall can cut at any place he can come to before the latest end counts whole: it is read as the same
+// shape with no key. What a test can see of it: the probe that is not ridden asks the field for its
+// solids once, and one that rides out asks again (before the cut each of the three below read 2 for 1).
+// That a wall within his reach still cuts is asked above: the ride into the shadow, and the pinned rides.
+describe('a clipped shape no wall can cut within his reach counts whole: it is read as with no key, and the probe is spared', () => {
+  /** The asking, and how often it asked the field for its solids. */
+  function asked(f: Fixture): { out: ReturnType<typeof wayOut>; calls: number } {
+    let calls = 0;
+    f.ctx.modules.field.solidsNear = (state) => {
+      calls += 1;
+      return [...solidsOf(state)];
+    };
+    return { out: wayOut(f.state, f.ctx, []), calls };
+  }
+  /** The disk of `behind` floods all ground: with no key the probe is not ridden. That is the measure. */
+  const bare = (shadow: Shadow): number => {
+    const got = asked(behind(shadow, undefined, 'tell').f);
+    expect(got.out).toBeNull();
+    return got.calls;
+  };
+  it('on a field with no wall, or with solids that are no walls: no way out, and the field is asked as often as with no key', () => {
+    for (const shadow of ['none', ...OTHERS] as Shadow[]) {
+      const got = asked(behind(shadow, 'walls', 'tell').f);
+      expect(got.out, shadow).toBeNull();
+      expect(got.calls, shadow).toBe(bare(shadow));
+    }
+  });
+  it('with a wall farther from him and from the line to the centre than he can ride before the latest end: the same', () => {
+    const got = asked(behind('aside', 'walls', 'tell').f);
+    expect(got.out).toBeNull();
+    expect(got.calls).toBe(bare('aside'));
+  });
+  it('the key on a shape the contract names no centre for, behind a wall: the same', () => {
+    const made = behind('wall', 'walls', 'tell', (c, f) => ({ kind: 'capsule', x0: c.x, y0: c.y, x1: c.x + FAR, y1: c.y, r: FAR + longOf(f) }));
+    expect(clipStrays(made.h)).toBe(true);
+    const got = asked(made.f);
+    expect(got.out).toBeNull();
+    const plain = behind('wall', undefined, 'tell', (c, f) => ({ kind: 'capsule', x0: c.x, y0: c.y, x1: c.x + FAR, y1: c.y, r: FAR + longOf(f) }));
+    expect(got.calls).toBe(asked(plain.f).calls);
   });
 });

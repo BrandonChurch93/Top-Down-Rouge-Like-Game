@@ -3,6 +3,10 @@
 // player always sees the stone parapet clearly and never sees empty void beyond the wall"), on the plan's
 // four windows. The windows and their top HUD shares are read from the plan's own table (l.55); every
 // expected number is read from the data or computed from it; none is typed.
+// On the strip's side (the top) the hold is read from the strip's lower side, and a window too tall is one
+// whose HUD-clear rectangle is taller than the map and its overscan (the manager's rule BUILD-39 1 (c), the
+// lead's mail of Dec 3, 2026, 11:30 PM MT; ./camera-clear-hold.test.ts holds the rule clause by clause).
+// Side to side nothing of these tests moved with it.
 import { describe, expect, it } from 'vitest';
 import { planTable, proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, stepSeconds, ticksOf, viewOf } from '../../../src/sim/contract/index';
@@ -76,6 +80,21 @@ const past = (at: number, span: number, half: number): number => Math.abs(at) + 
 /** Where the centre stands when he is against the wall on a side: the edge's place, or the middle line of a rectangle too wide. */
 const atEdge = (side: number, half: number, span: number): number => (most(half, span) === 0 ? 0 : side * most(half, span));
 
+/** A window of the state: the top HUD strip in L at its zoom. */
+type View = Fixture['state']['view'];
+const stripOf = (v: View): number => v.base.hudTop * v.zoom;
+/** The least and the most of the centre up and down: the strip's lower side the overscan past the top wall, the window's lower edge the overscan past the bottom one. */
+const leastY = (half: number, v: View): number => -half - OVER + v.h / TWO - stripOf(v);
+const mostY = (half: number, v: View): number => half + OVER - v.h / TWO;
+/** True where the HUD-clear rectangle is taller than the map and its overscan: it stands on the map's middle line. */
+const tall = (half: number, v: View): boolean => leastY(half, v) >= mostY(half, v);
+/** A centre held up and down as the rule holds it, in the window `v`. */
+const heldY = (at: number, half: number, v: View): number => (tall(half, v) ? -stripOf(v) / TWO : Math.max(leastY(half, v), Math.min(mostY(half, v), at)));
+/** How far past a wall the HUD-clear rectangle reaches up or down, at the most of its two sides. */
+const pastY = (half: number, v: View): number => Math.max(v.y + v.h / TWO - half, -half - (v.y - v.h / TWO + stripOf(v)));
+/** Where the centre stands up and down when he is against the top (-1) or the bottom (1) wall. */
+const atEdgeY = (side: number, half: number, v: View): number => (tall(half, v) ? -stripOf(v) / TWO : side < 0 ? leastY(half, v) : mostY(half, v));
+
 describe('the camera at the edge of a Walled Courtyard', () => {
   for (const w of WINDOWS) {
     describe(w.name, () => {
@@ -84,7 +103,7 @@ describe('the camera at the edge of a Walled Courtyard', () => {
           const walled = on(WALLED_COURTYARD, w);
           const open = on(OPEN_FIELD, w);
           expect(walled.state.view.x).toBe(held(open.state.view.x, COURT_HALF, open.state.view.w));
-          expect(walled.state.view.y).toBe(held(open.state.view.y, COURT_HALF, open.state.view.h));
+          expect(walled.state.view.y).toBe(heldY(open.state.view.y, COURT_HALF, open.state.view));
           steer(walled, sx, sy);
           steer(open, sx, sy);
           // As far as the open ground is promised clear about the start.
@@ -93,7 +112,7 @@ describe('the camera at the edge of a Walled Courtyard', () => {
             tick(open);
             expect(walled.state.rider.pos).toEqual(open.state.rider.pos);
             expect(walled.state.view.x).toBe(held(open.state.view.x, COURT_HALF, open.state.view.w));
-            expect(walled.state.view.y).toBe(held(open.state.view.y, COURT_HALF, open.state.view.h));
+            expect(walled.state.view.y).toBe(heldY(open.state.view.y, COURT_HALF, open.state.view));
             expect(walled.state.view.w).toBe(open.state.view.w);
             expect(walled.state.view.h).toBe(open.state.view.h);
           }
@@ -109,14 +128,14 @@ describe('the camera at the edge of a Walled Courtyard', () => {
             tick(f);
             const v = f.state.view;
             expect(past(v.x, v.w, COURT_HALF)).toBeLessThanOrEqual(Math.max(OVER, v.w / TWO - COURT_HALF) + SMALL);
-            expect(past(v.y, v.h, COURT_HALF)).toBeLessThanOrEqual(Math.max(OVER, v.h / TWO - COURT_HALF) + SMALL);
+            expect(pastY(COURT_HALF, v)).toBeLessThanOrEqual(Math.max(OVER, (v.h - stripOf(v)) / TWO - COURT_HALF) + SMALL);
           }
           const v = f.state.view;
           // The rectangle's edge that way stands the overscan past the wall: to the bit.
           if (sx !== 0) expect(v.x).toBe(atEdge(sx, COURT_HALF, v.w));
-          if (sy !== 0) expect(v.y).toBe(atEdge(sy, COURT_HALF, v.h));
+          if (sy !== 0) expect(v.y).toBe(atEdgeY(sy, COURT_HALF, v));
           if (sx !== 0 && most(COURT_HALF, v.w) > 0) expect(sx * v.x + v.w / TWO - COURT_HALF).toBeCloseTo(OVER, 9);
-          if (sy !== 0 && most(COURT_HALF, v.h) > 0) expect(sy * v.y + v.h / TWO - COURT_HALF).toBeCloseTo(OVER, 9);
+          if (sy !== 0 && !tall(COURT_HALF, v)) expect(pastY(COURT_HALF, v)).toBeCloseTo(OVER, 9);
           // He is in the rectangle.
           expect(Math.abs(f.state.rider.pos.x - v.x)).toBeLessThan(v.w / TWO);
           expect(Math.abs(f.state.rider.pos.y - v.y)).toBeLessThan(v.h / TWO);
@@ -184,7 +203,8 @@ describe('the camera at the edge of a Walled Courtyard', () => {
       expect(f.state.view.x).toBe(0);
     }
     // Up and down it is held as any window is.
-    expect(Math.abs(f.state.view.y)).toBeLessThanOrEqual(most(COURT_HALF, f.state.view.h));
+    expect(f.state.view.y).toBeGreaterThanOrEqual(Math.min(leastY(COURT_HALF, f.state.view), -stripOf(f.state.view) / TWO));
+    expect(f.state.view.y).toBeLessThanOrEqual(Math.max(mostY(COURT_HALF, f.state.view), -stripOf(f.state.view) / TWO));
   });
 
   it('a field without the call (a stub) has no edge: the rectangle follows him past where a wall stands', () => {
@@ -204,7 +224,7 @@ describe('the camera at the edges of a Bridge', () => {
         const walled = on(BRIDGE, w);
         const open = on(OPEN_FIELD, w);
         expect(walled.state.view.x).toBe(open.state.view.x);
-        expect(walled.state.view.y).toBe(held(open.state.view.y, BRIDGE_HALF, open.state.view.h));
+        expect(walled.state.view.y).toBe(heldY(open.state.view.y, BRIDGE_HALF, open.state.view));
         steer(walled, side, side);
         steer(open, side, side);
         for (let i = 0; i < Math.floor((START_CLEAR - BODY) / (FULL * DT)); i++) {
@@ -212,7 +232,7 @@ describe('the camera at the edges of a Bridge', () => {
           tick(open);
           // Along it: the field camera's own centre, as on open ground. Across it: held.
           expect(walled.state.view.x).toBe(open.state.view.x);
-          expect(walled.state.view.y).toBe(held(open.state.view.y, BRIDGE_HALF, open.state.view.h));
+          expect(walled.state.view.y).toBe(heldY(open.state.view.y, BRIDGE_HALF, open.state.view));
         }
         // Against the wall, far along it.
         const f = on(BRIDGE, w);
@@ -222,8 +242,8 @@ describe('the camera at the edges of a Bridge', () => {
         const before = f.state.view.x;
         tick(f, REST);
         const v = f.state.view;
-        expect(v.y).toBe(atEdge(side, BRIDGE_HALF, v.h));
-        if (most(BRIDGE_HALF, v.h) > 0) expect(side * v.y + v.h / TWO - BRIDGE_HALF).toBeCloseTo(OVER, 9);
+        expect(v.y).toBe(atEdgeY(side, BRIDGE_HALF, v));
+        if (!tall(BRIDGE_HALF, v)) expect(pastY(BRIDGE_HALF, v)).toBeCloseTo(OVER, 9);
         expect((v.x - before) * side).toBeGreaterThan(far / TWO);
       }
     });

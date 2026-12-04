@@ -63,14 +63,24 @@ describe('the rider reads state.field.bounds (Contract 3, S3)', () => {
     expect(f.state.rider.pos.x).toBe(-BRIDGE_HALF + BODY);
   });
 
-  it('with no bounds in the state no wall holds him, on a Walled Courtyard too: the state is the one thing read', () => {
+  it('with no bounds in the state the bounds hold him no more, on a Walled Courtyard too: what holds him then is the yard\'s wall as a solid of the field, and with that taken from his solids nothing does', () => {
     const held = onCourt();
     ride(held, 1, 0, LONG);
     expect(held.state.rider.pos.x).toBe(COURT - BODY);
 
-    const free = onCourt();
+    // The field lays the yard's walls as solids of class 'wall' (tests/sim/field/map-walls.test.ts). Where the
+    // state has bounds they are none of his solids (./map-walls.test.ts); with none, a wall is a solid as any.
+    const solid = onCourt();
+    delete solid.state.field.bounds;
+    ride(solid, 1, 0, LONG);
+    expect(solid.state.rider.pos.x).toBeLessThanOrEqual(COURT - BODY + Number.EPSILON * COURT);
+    expect(solid.state.rider.pos.x).toBeGreaterThan(COURT - BODY - BODY);
+
+    // The field's own doors (walls(), gates()) are not asked: no bounds and no wall among the solids, and he
+    // rides out. Out through the gap between two pillars is not asked: he rides where the held one rode.
+    const bare: typeof field = { ...field, solidsNear: (s, c, at, r) => field.solidsNear!(s, c, at, r).filter((x) => x.class !== 'wall') };
+    const free = makeFixture({ seed: BED_SEEDS[0], start: { level: levelId({ land: 1, level: COURT_LEVEL }) }, modules: { rider, field: bare } });
     delete free.state.field.bounds;
-    // Out through the gap between two pillars is not asked: the wall alone. He rides where the held one rode.
     ride(free, 1, 0, LONG);
     expect(free.state.rider.pos.x).toBeGreaterThan(COURT);
   });
