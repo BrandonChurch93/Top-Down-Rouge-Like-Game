@@ -1,5 +1,58 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, LAND 4'S THREE GIANTS AS FIRST LOOKS, AND THE QUAKE'S TELL CLEAR OF THE KNIGHT (branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 2:15 PM MT of Dec 4 (2,143 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing. The three looks are WORKING PICTURES: what Brandon has not seen is not approved.
+
+### Why
+
+- The lead's mail of 1:52 PM MT: a5bbfdf61ddaf514562211ad363d707886054157 TAKEN for the round after; "(1) O392 CLOSES for the entry ... The Quake's tell clear of the knight on this tree stays owed in the row, by a ride of another seed." "YOUR NEXT, in this order: (a) the Quake's tell on a ride of another seed, when your disk allows. (b) Land 4's three giants as FIRST LOOKS on the terms of lands 2 and 3: one take each, drawn by the game at the game's size beside the Giant Boar Raider on land 1's floor, on one sheet, with your own list of faults; NO KEYS are cut before my word on that sheet."
+
+### What was made
+
+- (a) Three rides of my own on the tree a5bbfdf6, LA1.1, rider none, SEED 20261202, each begun in its window's own shape: `nice -n 15 node src/world/bodies/big/dev/window-moments.mjs --seed 20261202 --moments "Quake"`, 1:52 to 2:03 PM MT, exit 0. One sheet under the Ogre's `proof/` (sideways phone, steps 43622) and one bullet on top of "In the level" of his RECIPE.md. The older sideways sheet stays.
+- (b) Three folders `assets-src/body-la4-giant-sand-skitterer/`, `-jackal-raider/`, `-sandstone-golem/`: `make-prompts.py`, `prepared.json` (the plan of every sheet from the card `game-plan/boss-cards/LA4-scorched-wastes.md`), `passed-in/`, `original/t1_look.png` with `original/prompts.json`, `takes.json`, `RECIPE.md`. NO part.json (Q1's pack takes every folder with one), no key, no code of the bodies. Three rows at the END of table Pictures of ASSETS.md.
+- ONE TAKE EACH at 2:00 PM MT: `generate_image`, `model: gpt_image_2_6_flare`, passed in: the parent's crop of the approved sheet EN16, the whole approved EN16, the Giant Boar Raider's crop of EN3. All three KEPT as first looks.
+- The sheet `assets-src/body-la4-giant-sand-skitterer/proof/Dusk Knight - Work In Progress - Land 4 giants as first looks drawn by the game beside the Giant Boar Raider on land 1's floor, 100 percent and 200 - 1418x1222.jpg` by `first-looks.py` beside it, with `first-looks-measures.json`.
+- THE DEV PAGE, two files of `src/world/bodies/big/dev/` (my folder; nothing of the game's own path): `still.mjs` takes `--src <dir>` (the packer's source, default assets-src) and `--packs <names>` (further packs entered; it fails if one is not entered); `dev.ts` `load(base, more)` and `beside` draws a packed look that no code names by the door's own plain painter (`lookFor('enemy', look, 'giant')`), state word `look`. tools/ and pipeline/ unedited.
+
+### MEASURED
+
+- THE QUAKE: each ride "recorded and played again equal": iPad 44,852 steps, upright phone 44,684, sideways phone 44,026. The Quake Stomp's tell of a later loop in the SIDEWAYS PHONE at step 43622 (tick 42974, 85 percent through): whole inside, under the top strip, THE KNIGHT NOT OVER HIM. In the iPad (step 44128) and the upright phone (step 43774) the ride holds no step of that tell with him whole inside and the knight not over him: NOT SHOWN CLEAR THERE. 3 of 3 stills of the sheet differ. SEEN: the ram raised, the knight to his right; a blue-white ring of a weapon over his feet and a damage number above him (the game's effects).
+- THE LOOKS as the tool gave them: Skitterer 1536x1024, 1,936,505 B, sha256 e49d71000dbfa9b3c43ad4c9616ad658e52d37dc034cfe909cd53771ac421d69; Jackal 1536x1024, 2,359,022 B, sha256 4feab5f328dd599c6edd0a8f6ac52e6f55d3fc577d31bf73319a07cb6b4a006e; Golem 1254x1254, 2,621,076 B, sha256 9f99cef400bb966766dbd6baa136b9cd9d725bdbc34724c7e9815cd4786640a0. Each: 1 figure, 0 solid px on a canvas edge. 1:1 was asked of all three.
+- THE STILL: `nice -n 10 node src/world/bodies/big/dev/still.mjs --replay out/work/bots/LA1.1/none/seed-0.json --fight 0 --moment tell:hook:0.5 --nth seen --src out/work/giants/la4-looks/src --packs la4 --beside "<the three>:look" --out out/work/giants/land4`, exit 0: step 18700, tick 18440, 64.92 px a L; packs entered common, la1, la2, la3, la4; the pack la4 (under out/, not committed, not in the tree's packs) holds 3 frames on 1 sheet, each the tool's file as it came, made by pipeline/art/pack.mjs unedited.
+- THE SHEET: the still without them is land 2's (the same ride, step, tick and view); in the 3 cells the two stills differ by 3,352, 4,721 and 9,799 px; 0 px differ outside the cells. DRAWN SIZE read from the stills: Skitterer 1.85 L across and 1.02 L high; Jackal 1.86 across, 1.22 high; Golem 1.85 across, 1.79 high.
+- The plans (`prepared.json`, not made): Skitterer 14 sheets for 32 keys, Jackal 15 for 38, Golem 14 for 33.
+- `npx tsc --noEmit -p .`: exit 0. `npm run -s marks`: PASS, 585 pictures read, 0 with no row. `npx vitest run tests/world/bodies tests/packs/rules.test.ts`: 30 files, 29 passed, 1 failed (481 tests: 453 passed, 1 failed, 27 skipped): `tests/world/bodies/big/top.test.ts`, the Giant Battering Rammer against the head's pack, the red named with 15e2448636d699803af780151ec609294c93d104.
+- THE WHOLE RUN of this tree: begins alone after this commit; its numbers go in the mail.
+
+### FAULTS I NAME (the sheet carries them)
+
+1. ALL THREE stand with no rim and no shadow (one frame laid plain, not played by the bodies' code), so they lie flatter on the floor than the Boar: a fault of how a first look is drawn, not of the paint.
+2. GIANT JACKAL RAIDER: by his longer side (tail to blade tip) he stands about two thirds as tall as the Boar and reads as a raider, not as a giant; the two scimitars are thin and nearly lost on the grass; the card's cracked war paint on the snout is not painted on the take.
+3. GIANT SAND SKITTERER: low and flat; its shell is under half of its drawn length (SEEN, not measured) and the rest is legs and antennae, dark and thin, which the grass's dark patches swallow; the gold bands read; the card's notched plates and scarred mandibles cannot be told at this size.
+4. GIANT SANDSTONE GOLEM: reads best and largest; its teal eyes are hardly seen, the grooves on the shield's straps are not seen at 100 percent, the head is small.
+5. THE FLOOR IS GRASS, as ordered. Their read on their own land's ground is NOT SHOWN.
+6. The tool gave 1536x1024 for the Skitterer and the Jackal where 1:1 was asked.
+
+### PICKS
+
+- THE SIZE OF A LOOK: the LONGER SIDE of each look's own outline is the class Giant's drawn length, read by the script from `src/data/plan-tables/BALANCE-feel.json` (game-plan/BALANCE-feel.md l.240), as lands 1 to 3 measure an upright giant by its height and a long one by its length. The card (`game-plan/boss-cards/LA4-scorched-wastes.md` l.203) says "about ... across" of a smaller length; the table is the one the game reads.
+- THEIR PLACE on the floor and that they face as the Boar faces: the page's, not the rules'.
+- The looks are packed as they came, with no cut and no rim, so that the lead judges the paint and not my keys.
+
+### QUESTIONS, each with my pick
+
+1. The size of the Jackal: by his longer side (now) or by his height, which would make him about half again larger and far longer than the class's length? MY PICK: the longer side stays, and his keys are asked more upright with the tail carried high and close, so that the same length holds more of him. I build on it unless the lead says no.
+2. The strike keys: the card dresses the inherited Giant Hook and Giant Shield Shove on ONE impact pose and the Giant Cut-in on TWO, where the Giant Boar Raider's hook holds three. MY PICK: the card, as `prepared.json` plans them.
+3. Land 4's keys wait for the lead's word on the sheet, as ordered.
+
+### NOT DONE
+
+- No key of land 4, no part.json, no code of its bodies, no test of them.
+- The Quake's tell clear of the knight in the iPad and the upright phone: not in this ride.
+- (c) of the mail stays where it is: the Houndmaster's WAITING row, the regular Battering Rammer, the Captain's ring; the faults owed with land 3.
+
 ## Dec 4, 2026, THE OGRE'S ENTRY AND THE THREE HITS IN THE IPAD AND THE TWO PHONES, MADE AGAIN (the map's row O392; branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 1:46 PM MT of Dec 4 (2,114 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. No picture was taken for this block. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
