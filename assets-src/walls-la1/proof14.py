@@ -44,7 +44,7 @@ ROOT = p5.ROOT
 WINDOWS = {'wide': 'THE WIDE WINDOW, 1920x1080', 'phoneUpright': 'THE UPRIGHT PHONE, 1179x2556'}
 PLACES = ('courtyard-upper', 'courtyard-lower', 'bridge-lower')
 NEAR_PX = 1.5        # a row read on a still against the row the page's view gives
-WALL_L, GROUND_L, SIDE_L = 1.2, 2.5, 0.25   # a panel: so much of the wall's side, of the ground's side, and beside the marks, in L (the sheet's own)
+WALL_L, GROUND_L, SIDE_L = 1.1, 2.0, 0.2   # a panel: so much of the wall's side, of the ground's side, and beside the marks, in L (the sheet's own)
 PAD, GAP, MARGIN = 28, 14, 190
 MAP_DIM = 0.45       # the sheet's map: the after still dimmed to this share
 MAP_OVER, MAP_WHOLLY = (255, 60, 200), (255, 255, 0)
@@ -180,7 +180,7 @@ def main():
          + '; '.join(f"{says[p]}: {numbers['places'][p]['wide']['level']}, tick {numbers['places'][p]['wide']['tick']} wide and {numbers['places'][p]['phoneUpright']['tick']} upright" for p in PLACES) +
          f". The seven stills of a place are drawn at that one tick, whole (alpha 1). {facts['browser']}, {facts['drawing']}."),
         ('THE MARGINS AND THE SIZES', f"every panel is a cut of a whole still at 100 percent of its window (wide {numbers['places'][PLACES[0]]['wide']['px_per_L']:.3f} px to 1 L, upright phone {numbers['places'][PLACES[0]]['phoneUpright']['px_per_L']:.3f}), nothing scaled: "
-         f"{WALL_L} L of the wall's side and {GROUND_L} L of the ground's side of the face line, {SIDE_L} L beside the marks (the lane runs on past the panel; its px there are counted too). The tick in the left margin: THE FACE LINE, the ground's bound, read on the still. "
+         f"{WALL_L} L of the wall's side and {GROUND_L} L of the ground's side of the face line, {SIDE_L} L beside the marks (the lane and the ring's far rim run on past the panel; their px there are counted too). The tick in the left margin: THE FACE LINE, the ground's bound, read on the still. "
          f"The third panel of each row is THE SHEET'S MAP, not the game's picture: the after still dimmed; in pink the mark's px on the ground that had a thing over them before; in yellow those that were covered wholly before."),
         ('A FRESH EYE WOULD FAULT', FAULT),
     ]
