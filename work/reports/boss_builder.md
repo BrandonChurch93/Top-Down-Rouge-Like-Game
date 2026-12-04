@@ -1,5 +1,154 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 38: Crossfire's door, `raised`, the stronger form told, the walls' kept test, three cases of the Loose Drum (Dec 4, 2026, 1:22 AM MT)
+
+agent/boss-38: the handed sha is 47cb1edb97d12ea3525bc273e5a0ca2845ab3ad9, the measured code; this report
+alone lies above it. Below it:
+agent/boss-37 d42f88b4 (J 37 89a39c5d and its report) and origin/main 43ae4af6, the landed t37 (merged at
+bb61d3a8, never rebased). Its own commits, each red test before its mend: 5ce4fb7a and cb5df716 (the shared
+part), 6a027b5a and f23ee957 (the fight's bodies), 7219d25c and 3f455d14 (`raised`), 09c23b6a (the kept test
+of the walls), 6205998d and 615096fc (`dread`), 4caad849 (the Loose Drum's kept tests), 2f1007f8 and
+47cb1edb (`stronger`).
+
+### 1. Crossfire's door: a part that shares its boss's bar (O886; the lead, 9:06 PM MT; LA6-ashen-citadel.md l.81)
+
+- THE WORD: a part whose `ai.shared === true` (the role that lays it sets it) is the boss's second body.
+  src/sim/boss/index.ts, `damage`: a weapon's hit on it goes down the boss's own path against the boss's
+  bar. The bonus is the struck body's alone: `fight.open` for the first body, the part's own
+  `ai.open === true` for the part. The event `enemyHit` is said with the struck body's id; the role's `hit`
+  reads the struck body; the death is the boss's, once, through `die`; the part goes with no kill.
+- PICK (index.ts, `shareBar`; the card names one bar and not what the second body's own `hp` holds; taken by
+  the lead at 9:06 PM MT): the part's `hp` and `maxHp` are kept equal to the boss's, after every hit and at
+  the end of every tick of the fight. To undo: leave the part's bar full.
+- THE FIGHT'S BODIES (the contract's B10, `BossFight.enemyIds`, "every body that shares the fight's one bar,
+  in id order, `enemyId` among them ... Absent = the one body of `enemyId`"; work/INTEGRATION.md names J as
+  its filler, and nothing wrote it): `shareBar` writes it while a part shares the bar and takes it off on
+  the tick none does. A lord's fight is not touched.
+- THE TESTS (tests/sim/boss/shared-part.test.ts, 9; the second body is the test's own, no role lays one
+  yet): (a) the damage is counted once whichever body is struck, with one event of the struck body's id;
+  (a) the bonus is the struck body's alone; (b) and (c) an overkill on the part takes the bar to 0 and no
+  lower, one kill, the fight ended once, a second hit on the same tick does nothing; (b) the killing hit on
+  the first body takes the part with it; a tick's own loss (bombardier.ts, selfBlast) is on the part by the
+  tick's end; a part with no such word keeps its own bar; the fight names both bodies in id order, by a
+  tick and by a hit; the key is gone when the word or the part is; (d) no fight of the data takes the door
+  today. MEASURED red first: 5ce4fb7a, and 6a027b5a (2 of 9: "expected undefined to deeply equal [ 1, 2 ]").
+  MEASURED (d): 120 fights of middle bosses ridden two loops, 6,984 ticks a part stood, none shares a bar
+  and no fight carries `enemyIds`.
+- WHAT THE WORLD'S ITEM OF THE SHARED PART CARRIES, so that the scene draws ONE bar (STATED, read on this
+  tree, src/scenes/level/): the health bar of the top strip reads the body of `state.boss.enemyId` alone
+  (src/ui/binders/boss_bar.ts l.35), and that body's health is the one bar. The second warden is an enemy of
+  form 'part': kinds.ts l.459 `FORMS_WITH_HEALTH = ['elite', 'namedElite', 'giant', 'boss']`; model.ts l.1241
+  gives an enemy's item its `value` for those forms alone and l.1310 lays a health mark for those forms
+  alone. So the shared part's item carries NO `value` and gets NO small bar of its own: one bar for the
+  pair, with no word of src/contracts/ needed. The fight names the pair in `enemyIds`; model.ts l.1265
+  already gives every body of `enemyIds` the fight's `pose` as its item's `state`. The part's name
+  (`ai.part`, the role's) tells the scene which picture the second warden is.
+  (Lines read on this tree, the landed merge.)
+- NO RULE MOVES TODAY: no role lays such a part (test (d)); J2's Crossfire sets the word when it is built.
+
+### 2. `raised`: the way-out check counts a solid to be raised as one that stands (J2's ask of 9:00 PM MT)
+
+- src/sim/boss/index.ts: `FRAME.wayOut` takes a seventh, optional word, `raised?: readonly SolidShape[]`;
+  each is counted by `wayOutOf` as a solid that stands. Absent or empty: the check as it was.
+- PICK (index.ts, `wayOutOf`; ENEMIES-bosses.md l.144 names what blocks a way out and not a solid that is
+  to rise): a solid to be raised blocks as one that stands. To undo: drop the word.
+- tests/sim/boss/raised.test.ts, 3: a shape handed as raised is answered as the same shape standing in the
+  state's list, case for case (MEASURED: 1,728 cases, 1,114 yes and 614 no, 38 where the solid changes the
+  answer); a raised shape beside a standing one is the two standing; with no word or an empty one the check
+  is as it was. MEASURED red first at 7219d25c (2 of 3).
+- J2 writes the `Frame` line in role.ts (its file); no signature calls it before this rev is on main.
+
+### 3. The stronger form is told (the contract's `BossFight.stronger`, A's e58ffb5d; O722)
+
+- `stronger: true` on `state.boss` where the fight is made, for a row of the level with `strongerForm`;
+  no such key for a plain form (never false). tests/sim/boss/dread.test.ts: every fight of this module in
+  every level of the data, at the warning, and through the lock. MEASURED red first at 2f1007f8
+  (on the scratch as e3691196, the same commit: 2 of 4 red, "96" fights, "stronger absent"; green at
+  47cb1edb).
+- NOT ORDERED, FOUND AND BUILT, the lead's to strike: the event `bossWarning` carried no `dread` (events.ts:
+  "`dread` is true for a warning with the Dread look ... Absent = not told"; src/sound/signals.ts turns it
+  into the signal `bossWarning.dread`, the cue B006 of game-plan/sound/cues.tsv, "the warning of a Dread
+  boss"). Now sent with `dread: true` for a stronger form, no key for a plain one. MEASURED red first at
+  6205998d (96 stronger fights of the data without it), green at 615096fc; tests/sound green with it
+  (10 files, 82 passed) and tests/sound/owed.json not moved (it holds no line of B006).
+- A lord's fight is made in src/sim/boss/lords/frame.ts (L1's): not touched.
+
+### 4. The kept test of the walls (the lead, 10:52 PM MT; my correction of 10:51 PM MT)
+
+- tests/sim/boss/ringspot-wall-solids.test.ts, 5, green as written, with the test's own wall solids
+  (capsules whose flat inner face lies on the bound's line): the ring locks where it locks by the bounds
+  alone. MEASURED: 13,272 places on 2 walled maps at 2 radii, 9,280 where the bounds slide the ring, 0 where
+  the walls in the list move it, as class 'wall' and as class 'gate'; a prop beside the walls reads as
+  before; through the fight's own lock the same place. MEASURED to bite: a wall whose face lies inside its
+  bound by its band and a grain: 4 of 5 red.
+- So `ringSpot` needs no rule for a wall. The one thing that holds it is the contract's own word: the inner
+  face ON the bound's line, never inside.
+- NOT DONE, waits on B's laying: the tests on the field's own walls (a way out not counted past a map's
+  wall, the entry inside the walls, a Charge that ends at a map's wall with its Wall Stun), rule 9's locks
+  by case (O106). STATED: `wayOutOf`'s floor is the ring's circle and its solids are the state's and the
+  body; it reads no map wall until the walls stand in the state's list.
+
+### 5. Three built cases of the Loose Drum, tested (O679's NOT TESTED lines; BUILD-31 item 6 c)
+
+- tests/sim/boss/breaker-la8.test.ts, 3 new, green as written (kept tests; no source moved): a second drum
+  on a Titan already staggered (the second drum is the test's own): one stagger, open to the later end,
+  the times not added, the Quake Stomp told as it ends; a drum that strikes the Titan in the Smash's own
+  strike (the drum is the test's own): the Smash is played out and leaves its drum, the stagger begins on
+  the tick after its last, over the open recovery, then the rest and the Quake Stomp; the Wall Stun of the
+  plain Titan's Charge with the drum of the loop before still lying: open to the later end, the times not
+  added, the Overhead Smash told as it ends with no rest.
+- MEASURED, the third case's premise: with the knight leaning on the ring's wall and the Titan's front
+  against him the Charge runs 4 ticks, and the Wall Stun begins 5 ticks before that drum is gone. So the
+  case can arise on today's numbers, in a window of a few ticks.
+- MEASURED to bite, three mutants of index.ts `stuns`, 3 of 3 red: a second stun that does not move the
+  end (the first test red); a stun taken in a strike (the second red); the times added (all three red).
+- NOT TESTED, said plainly: a stun in a signature's own beat. STATED: `stuns` holds it off in the phase
+  'sign', but only land 8's signature stuns (breaker-la8.ts, `stunned`) and it has no beat, so no fight of
+  the data reaches the line.
+
+### 6. MEASURED
+
+- THE WHOLE RUN, on the scratch union with trial/t37 (never pushed, niced, alone; the lead's rule of 11:29
+  PM MT), in two runs:
+  - scratch 4fbe58dd = f23ee957 (this branch before the Loose Drum's tests) merged with trial/t37 8bfbdb14
+    (the merge aa282aae), with the two commits of `stronger` on it. `npm test` exit 0: 811 files, 811
+    passed; 12,125 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo. `npx tsc --noEmit -p .` 0.
+    `npm run build` 0. Dec 3, 11:32 to 11:55 PM MT.
+  - scratch 34c0da1c = 4fbe58dd merged with 4caad849 (the three tests of the Loose Drum). `npm test` exit 1:
+    811 files, 810 passed, 1 failed; 12,127 passed, 1 failed, 1 expected fail, 52 skipped, 9 todo. The one
+    red is a time limit in a file of the field's, tests/sim/field/keg-staff.test.ts, seed 20261202: 6,614
+    ms of 5,000 in the whole run; alone on the same scratch 3 of 3 green, 1,363, 1,396 and 1,458 ms. tsc 0.
+    build 0. Dec 3, 11:59 PM to Dec 4, 12:22 AM MT.
+- THE REPLAY on the union: NOT MEASURABLE there. `npm run replay` on 4fbe58dd: 0 of 7, every file REFUSED
+  (ReplayDataSetError: the stored rides were made on the data set 6bdb4e7a..., the union's is 882170ab...;
+  the landing makes them anew). On the landed merge it is run, alone, from Dec 4, 1:21 AM MT:
+  its line is added here when it ends.
+- STATED why no stored ride should move: `enemyIds` and the shared part's door are taken by no fight of the
+  data (test (d)); `raised` absent is the check as it was; `stronger` and `dread` are told only for a
+  stronger form, and the stored rides are of LA1.1.
+- THE QUICK LIST on the landed merge bb61d3a8 (this branch over main 43ae4af6):
+  `nice -n 15 npx vitest run tests/sim/boss`, alone: 157 files, 157 passed; 2,742 passed, 0 failed, 10
+  skipped, 8 todo. `npx tsc --noEmit -p .` 0. Dec 4, 1:19 to 1:21 AM MT. STATED: `git diff --name-only` of
+  the scratch 34c0da1c against 47cb1edb over src, tests, tools, pipeline and package.json is empty: the
+  landed merge and the measured union hold the same code. This rev touches no file the landing made anew
+  (not tests/sound/owed.json: it holds no line of B006).
+
+### 7. PICKS, NOT DONE, QUESTIONS
+
+- PICKS new in J 38: 2 (src/sim/boss/index.ts `shareBar`; src/sim/boss/index.ts `wayOutOf`, raised).
+- NOT DONE: the walls' tests of point 4; BUILD-37 12 (c), LA7's Quake as the band less the box, waits on
+  A's flip of `Hazard.shape` to `HazardShape`; `cloudGone` (B314) with SIGNS B; BUILD-32 3B; the Warlord's
+  and the Runner's kits in stand-in.test.ts; O764.
+- QUESTION 1 (the scene's and A's): model.ts l.1248 sets FLAG.open only for the body of `fight.enemyId`, so
+  the second warden's own open stagger (LA6-ashen-citadel.md l.81, "drops the struck warden into a 1.5 s
+  open stagger") has no word a scene can read: the part's `ai.open` is the module's own bag. It needs one
+  word of the contract. MY PICK, written nowhere: `BossFight.openIds?: number[]`, the bodies of `enemyIds`
+  that stand open besides what `open` says of `enemyId`, absent = none; I fill it in `shareBar` the rev
+  after A lays it. Until then the scene shows no opening on the second warden.
+- QUESTION 2 (J2's and the scene's): with `enemyIds` written, the second warden's item shows the fight's
+  one `pose` (model.ts l.1265), the first body's. If the two wardens are to show different poses on one
+  tick, that too needs a word. MY PICK: leave it until J2's Crossfire is built and seen.
+
 ## J 37: the field clearing takes the enemies' harmful marks, B632, cardOf in stoodFor (Dec 3, 2026, 10:22 PM MT)
 
 agent/boss-37: the handed sha is 89a39c5d98d55deeb4b89f1f1617aa88f6e90ebd, the measured code; this report
