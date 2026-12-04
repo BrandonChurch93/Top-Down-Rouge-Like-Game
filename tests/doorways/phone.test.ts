@@ -11,6 +11,10 @@ import { PURCHASE_CALLS } from '../../src/app/doorways/purchases';
 import { firstRideStart, stepHz } from '../../src/sim/index';
 import { SEED, makeCore } from '../app/helpers';
 
+// The test's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// rides the real loop names its own limit, of four minutes at least, and stands on no default).
+const RIDE_MS = 240_000;
+
 /** Every call of the doorway, made once in the browser's adapter; what each answered. */
 async function callAll(phone: PhoneDoorway): Promise<{ answers: Record<string, unknown>; heard: number }> {
   let heard = 0;
@@ -65,5 +69,5 @@ describe('the phone\'s doorway in the browser (game-plan/STORES.md section 4)', 
     })();
     // The game goes on: the run with every call made stands where the run with none stands.
     expect(await ride(true)).toBe(await ride(false));
-  });
+  }, RIDE_MS);
 });

@@ -17,6 +17,19 @@ const baseViews = JSON.parse(base.files['views.json']);
 const baseViewsProv = JSON.parse(base.files['provenance/views.json']);
 const realNames = new Set(base.overrides.map((o) => o.setting.split('#')[0]));
 
+// A setting as the plan alone gives it: where a line of the real file changes it, the line's record undoes the
+// change (the plan's own text, read as the number it is). The tests below build with a file of their own, in
+// which no line of the real file stands.
+function planOf(n) {
+  const s = base.settings[n];
+  if (!s.overridden) return s;
+  const { overridden: _o, ...plain } = s;
+  const raw = base.settingsProv[n].overridden.plan_value;
+  assert.equal(s.kind, 'number', `${n}: the test undoes a line of the real file for a number only`);
+  assert.ok(Number.isFinite(Number(raw)), `${n}: the plan's value of the line's record reads as no number`);
+  return { ...plain, raw, value: Number(raw) };
+}
+
 function withOverrides(lines) {
   const dir = tmpDir('overrides');
   const file = path.join(dir, 'OVERRIDES.tsv');
@@ -138,7 +151,7 @@ test('overrides: a line is laid over the plan\'s value, and data equals plan plu
   assert.equal(built.settings[tryName].overridden, true);
   assert.equal(built.settingsProv[tryName].overridden.plan_value, tryRaw);
   // every other setting is the plan's
-  for (const n of Object.keys(base.settings)) if (n !== tryName) assert.deepEqual(built.settings[n], base.settings[n], n);
+  for (const n of Object.keys(base.settings)) if (n !== tryName) assert.deepEqual(built.settings[n], planOf(n), n);
   assert.notEqual(built.manifest.dataSetHash, base.manifest.dataSetHash);
   const out = path.join(dir, 'data');
   writeFiles(out, built.files);
@@ -210,7 +223,7 @@ test('overrides: a number that stands only in the prose takes a line; the data h
   assert.deepEqual(v[proseName], { ...plan, value: Number(proseNew), overridden: true });
   assert.deepEqual([p[proseName].overridden.plan_value, p[proseName].overridden.new_value, p[proseName].file, p[proseName].line, p[proseName].words], [proseRaw, proseNew, proseAt.file, proseAt.line, proseAt.words]);
   // every setting is the plan's, and so is every other number of the prose this file has no line for
-  assert.deepEqual(built.settings, Object.fromEntries(Object.entries(base.settings).map(([n, s]) => [n, s])));
+  assert.deepEqual(built.settings, Object.fromEntries(Object.keys(base.settings).map((n) => [n, planOf(n)])));
   for (const n of Object.keys(v)) if (n !== proseName && !realNames.has(n)) assert.deepEqual(v[n], baseViews.prose[n], n);
   assert.notEqual(built.manifest.dataSetHash, base.manifest.dataSetHash);
   const out = path.join(dir, 'data');

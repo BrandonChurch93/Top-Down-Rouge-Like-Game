@@ -375,6 +375,18 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "arbiter.bearing_step_deg": {
+    "file": "game-plan/boss-cards/LA8-dawnreach-terrace.md",
+    "line": 78,
+    "nameIsAPick": "PICK: the angle, in degrees, between two neighbouring bearings of the Arbiter of Rays (game-plan/boss-cards/LA8-dawnreach-terrace.md l.70); the plan gives the value no name (the name agreed with the owner of the card's signs, agent of the scaffold, its mail of Dec 3, 2026, 9:06 PM MT, by the lead's order of 9:02 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 146
+    },
+    "words": "on five compass bearings 45 degrees apart, centred"
+  },
   "arbiter.bearing_tolerance_L": {
     "also": [
       {
@@ -2537,6 +2549,30 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "courtier.arch_exit_behind_L": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 82,
+    "nameIsAPick": "PICK: how far behind the Lantern Courtier the knight's exit point lies (game-plan/boss-cards/LA7-gloaming-glade.md l.82, the first of the three places that say it); the plan gives the value no name (the name agreed with the owner of the card's signs, agent of the scaffold, its mail of Dec 3, 2026, 9:06 PM MT, by the lead's order of 9:02 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 144
+    },
+    "words": "his exit point, 1.0 L behind her, is drawn"
+  },
+  "courtier.arch_mouth_L": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 82,
+    "nameIsAPick": "PICK: how near the centre of the near arch's mouth the knight rides to go through the Lantern Courtier's arches (game-plan/boss-cards/LA7-gloaming-glade.md l.82); the plan gives the value no name (the name agreed with the owner of the card's signs, agent of the scaffold, its mail of Dec 3, 2026, 9:06 PM MT, by the lead's order of 9:02 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 142
+    },
+    "words": "near arch's mouth (within 0.5 L of its centre)"
+  },
   "courtier.arch_open_s": {
     "also": [
       {
@@ -2550,6 +2586,30 @@
     "line": 81,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "courtier.arch_pass_s": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 82,
+    "nameIsAPick": "PICK: how long after he rides into the near arch the knight comes out of the far one (game-plan/boss-cards/LA7-gloaming-glade.md l.82); the plan gives the value no name (the name agreed with the owner of the card's signs, agent of the scaffold, its mail of Dec 3, 2026, 9:06 PM MT, by the lead's order of 9:02 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 143
+    },
+    "words": "he comes out of the far arch 0.25 s later"
+  },
+  "courtier.arch_wilt_s": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 84,
+    "nameIsAPick": "PICK: how long the near arch takes to wilt shut in front of the knight (game-plan/boss-cards/LA7-gloaming-glade.md l.84); the plan gives the value no name (the name agreed with the owner of the card's signs, agent of the scaffold, its mail of Dec 3, 2026, 9:06 PM MT, by the lead's order of 9:02 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 145
+    },
+    "words": "wilts shut in front of him (0.25 s, with `vine_arch_wilt`)"
   },
   "courtier.caught_open_s": {
     "also": [
@@ -3035,6 +3095,19 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "duchess.wilt_buds_min": {
+    "file": "game-plan/boss-cards/LA7-gloaming-glade.md",
+    "line": 110,
+    "nameIsAPick": "PICK: the least count of buds one Cap Lob must have left, all crushed, for the Spore Duchess to wilt (game-plan/boss-cards/LA7-gloaming-glade.md l.110; the name is the scaffold agent's); the plan gives the value no name (the name agreed with the owner of the card's signs, agent of the scaffold, its mail of Dec 3, 2026, 9:06 PM MT, by the lead's order of 9:02 PM)",
+    "numberInAWord": true,
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 147
+    },
+    "words": "If every bud one Cap Lob left is crushed (at least two)"
+  },
   "duchess.wilt_open_s": {
     "also": [
       {
@@ -3048,6 +3121,30 @@
     "line": 110,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "dungroller.chain_beat_s": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 100,
+    "nameIsAPick": "PICK: how long the burst of the ignited Skitterer of Chain Blast lasts (game-plan/boss-cards/LA4-scorched-wastes.md l.100); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 136
+    },
+    "words": "the ignited Skitterer bursts (0.15 s, Hit)"
+  },
+  "dungroller.chain_radius_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 99,
+    "nameIsAPick": "PICK: the radius of the Landing ring round a Cinder Husk of Chain Blast (game-plan/boss-cards/LA4-scorched-wastes.md l.99); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 135
+    },
+    "words": ", radius 1.0 L) fills inward around it"
   },
   "dungroller.chain_tell_s": {
     "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
@@ -3266,6 +3363,78 @@
     "line": 71,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "elite_rim_dark_px": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 232,
+    "nameIsAPick": "PICK: the width of the dark line outside the gold of the elite rim (game-plan/LEAD-RULINGS.md l.232, LR175); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 120
+    },
+    "words": "line round the body with a 1 px dark `"
+  },
+  "elite_rim_dark_rgb": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 232,
+    "nameIsAPick": "PICK: the colour of the dark line outside the gold of the elite rim (game-plan/LEAD-RULINGS.md l.232, LR175); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 121
+    },
+    "words": "px dark `#1A1410` line outside it"
+  },
+  "elite_rim_gold_px": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 232,
+    "nameIsAPick": "PICK: the width of the gold line of the elite rim (game-plan/LEAD-RULINGS.md l.232, LR175); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 118
+    },
+    "words": "a 2 px gold `"
+  },
+  "elite_rim_gold_rgb": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 232,
+    "nameIsAPick": "PICK: the colour of the gold line of the elite rim (game-plan/LEAD-RULINGS.md l.232, LR175); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 119
+    },
+    "words": "px gold `#D9A441` line round the body"
+  },
+  "elite_rim_proof_desktop_px": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 232,
+    "nameIsAPick": "PICK: the px of an elite body on the desktop proof the rim was drawn on, before the rim (game-plan/LEAD-RULINGS.md l.232, LR175); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 122
+    },
+    "words": "The two proofs measure 108 desktop and"
+  },
+  "elite_rim_proof_phone_px": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 232,
+    "nameIsAPick": "PICK: the px of an elite body on the upright phone proof the rim was drawn on, before the rim (game-plan/LEAD-RULINGS.md l.232, LR175); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 123
+    },
+    "words": "The two proofs measure 108 desktop and 130 upright phone px before the rim"
   },
   "elite_times_s": {
     "columns": {
@@ -5413,6 +5582,14 @@
     },
     "file": "game-plan/BALANCE-feel.md",
     "line": 520,
+    "overridden": {
+      "date": "2026-12-03",
+      "new_value": "0",
+      "overridesLine": 6,
+      "plan_value": "0.10",
+      "reason": "Brandon's words of Dec 3, 2026, 10:45 PM MT on the knight as built, through the manager: \"I didn't realize he was going to look like paper when he turned.\" and \"Let's continue with the painted look for our main protagonist.\"; the ruling: \"A turn narrows the rider by nothing. On the tick his facing changes he is laid mirrored, whole, whatever he rides.\" (the form game-plan/GAME-PLAN-settings.md l.102 gives under Reduce Motion, now for every player)",
+      "who_asked": "the Rougelite manager, mail BUILD-38 of Dec 3, 2026, 10:55 PM MT"
+    },
     "ownerBy": "a setting row that is not a mirror",
     "section": [
       "Dusk Knight: Camera, Feel, Bodies and World Numbers",
@@ -5813,6 +5990,30 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "frostbow.shard_angle_deg": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 54,
+    "nameIsAPick": "PICK: the angle, in degrees off the incoming line, of a reflected Bolt line of Wall-Shatter Ricochet (game-plan/boss-cards/LA5-frostpeak-pass.md l.54); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 139
+    },
+    "words": "angled 35 degrees off the incoming line"
+  },
+  "frostbow.shard_length_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 54,
+    "nameIsAPick": "PICK: the length of a reflected Bolt line of Wall-Shatter Ricochet (game-plan/boss-cards/LA5-frostpeak-pass.md l.54); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 137
+    },
+    "words": "s tell, 2.30 L length,"
+  },
   "frostbow.shard_tell_s": {
     "also": [
       {
@@ -5826,6 +6027,30 @@
     "line": 54,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "frostbow.shard_travel_s": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 55,
+    "nameIsAPick": "PICK: how long an ice shard of Wall-Shatter Ricochet travels its Bolt line (game-plan/boss-cards/LA5-frostpeak-pass.md l.55); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 140
+    },
+    "words": "streak back along those Bolt lines (0.50 s travel,"
+  },
+  "frostbow.shard_width_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 54,
+    "nameIsAPick": "PICK: the width of a reflected Bolt line of Wall-Shatter Ricochet (game-plan/boss-cards/LA5-frostpeak-pass.md l.54); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 138
+    },
+    "words": "L length, 0.18 L width, angled"
   },
   "full_build_gold": {
     "also": [
@@ -7141,6 +7366,18 @@
     "line": 55,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "ice_rgb": {
+    "file": "game-plan/GAME-PLAN-settings.md",
+    "line": 121,
+    "nameIsAPick": "PICK: the bright motion colour that sits on ice bodies by design, the first of the two the body test names (game-plan/GAME-PLAN-settings.md l.121); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 129
+    },
+    "words": "their bright motion colours (`#A6E9FF`"
   },
   "keg_field_cap": {
     "file": "game-plan/BALANCE-build.md",
@@ -8636,6 +8873,18 @@
     "line": 81,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "mortarman.spike_across_L": {
+    "file": "game-plan/boss-cards/LA5-frostpeak-pass.md",
+    "line": 80,
+    "nameIsAPick": "PICK: how far across a cluster of ice spikes of Ice-Spike Box-In is (game-plan/boss-cards/LA5-frostpeak-pass.md l.80); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 141
+    },
+    "words": "leaves a solid cluster 1.0 L across"
   },
   "mortarman.spike_life_s": {
     "also": [
@@ -10547,6 +10796,17 @@
     "source": "table",
     "tableLine": 441
   },
+  "rider_picture_reach_up_L": {
+    "file": "kit/addenda/018-the-knights-room-above-a-ring.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 4
+    }
+  },
   "rider_rear_hoof_back_L": {
     "file": "kit/addenda/013-the-rear-hoof-point.md",
     "heading": "## The setting",
@@ -12335,6 +12595,30 @@
     "ownerBy": "sentences that agree",
     "source": "sentence"
   },
+  "sunarcher.mirror_angle_deg": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 70,
+    "nameIsAPick": "PICK: the angle, in degrees inward, a sun-mirror of Sun-Mirror Flank stands at (game-plan/boss-cards/LA4-scorched-wastes.md l.70); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 133
+    },
+    "words": "angled 45 degrees inward"
+  },
+  "sunarcher.mirror_offset_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 70,
+    "nameIsAPick": "PICK: how far left and right of the arena's centre a sun-mirror of Sun-Mirror Flank stands (game-plan/boss-cards/LA4-scorched-wastes.md l.70); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 130
+    },
+    "words": "stand 3.5 L left and right of arena centre"
+  },
   "sunarcher.mirror_open_s": {
     "also": [
       {
@@ -12354,6 +12638,42 @@
     "line": 65,
     "ownerBy": "sentences that agree",
     "source": "sentence"
+  },
+  "sunarcher.mirror_thick_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 70,
+    "nameIsAPick": "PICK: the thickness of a sun-mirror of Sun-Mirror Flank (game-plan/boss-cards/LA4-scorched-wastes.md l.70); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 132
+    },
+    "words": "L wide, 0.3 L thick, polished gold front face, dark matte slate back) stand"
+  },
+  "sunarcher.mirror_wall_clear_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 70,
+    "nameIsAPick": "PICK: the least room a sun-mirror of Sun-Mirror Flank keeps to the ring wall (game-plan/boss-cards/LA4-scorched-wastes.md l.70); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 134
+    },
+    "words": "so each keeps at least 2.0 L clear of the ring wall"
+  },
+  "sunarcher.mirror_width_L": {
+    "file": "game-plan/boss-cards/LA4-scorched-wastes.md",
+    "line": 70,
+    "nameIsAPick": "PICK: the width of a sun-mirror of Sun-Mirror Flank (game-plan/boss-cards/LA4-scorched-wastes.md l.70); the plan gives the value no name (asked by the owner of the boss cards' signs, agent/signs-a, whose name it is, its mail of Dec 3, 2026, by the lead's order of 8:42 PM)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 131
+    },
+    "words": "Two large bronze-framed sun-mirrors (1.0 L wide,"
   },
   "tactical_carrier_share": {
     "file": "game-plan/BALANCE-build.md",
@@ -13051,6 +13371,66 @@
     ],
     "source": "table",
     "tableLine": 922
+  },
+  "veteran_ring_dark_px": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 259,
+    "nameIsAPick": "PICK: the width of the dark line of the veteran ring, in device px on the upright phone (game-plan/LEAD-RULINGS.md l.259, LR202); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 126
+    },
+    "words": "px bone-white #F2EBDD plus 1 px dark"
+  },
+  "veteran_ring_dark_rgb": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 259,
+    "nameIsAPick": "PICK: the colour of the dark line of the veteran ring (game-plan/LEAD-RULINGS.md l.259, LR202); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 127
+    },
+    "words": "px dark #1A1410, in device px on the upright phone"
+  },
+  "veteran_ring_light_px": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 259,
+    "nameIsAPick": "PICK: the width of the bone-white line of the veteran ring, in device px on the upright phone (game-plan/LEAD-RULINGS.md l.259, LR202); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 124
+    },
+    "words": "a second ring drawn by code: 2 px bone-white"
+  },
+  "veteran_ring_light_rgb": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 259,
+    "nameIsAPick": "PICK: the colour of the bone-white line of the veteran ring (game-plan/LEAD-RULINGS.md l.259, LR202); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 125
+    },
+    "words": "px bone-white #F2EBDD plus"
+  },
+  "veteran_ring_phone_width_px": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 259,
+    "nameIsAPick": "PICK: the width in px of the upright phone the veteran ring is given on; other screens multiply by their width over it (game-plan/LEAD-RULINGS.md l.259, LR202); the plan gives the value no name (asked by the owner of the painted bodies, agent/world-bodies, whose working name it is, its mail Q3 of Dec 3, 2026, O173)",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 128
+    },
+    "words": "multiply by screen width over 1179 and round up"
   },
   "vfx_brightness_pct": {
     "columns": {

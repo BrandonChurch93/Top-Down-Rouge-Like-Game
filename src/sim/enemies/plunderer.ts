@@ -3,6 +3,9 @@
 // its clock is over: off the camera on an Open Field, by an escape gate on a field with walls (l.488;
 // BALANCE-feel.md l.307, the gates; the contract's FieldGate, gatesNear and GATE_PASSER). It never hunts: the
 // hand moves the body on every tick.
+// "If the safe escape for the rider is not clear, continue running" (l.492): the kick asks the rider's way
+// out of the host's door for a place, last of its questions, with the cone it would lay (Keep a way out,
+// l.39); refused, it runs on and its one kick is still its own (tests/sim/enemies/plunderer-wayout.test.ts).
 import { atan2, cos } from '../../core/math';
 import { GATE_PASSER, addHazard, firstHit, gatesNear, moveRound, solidsOf, stopsFlier, stopsGround } from '../contract/index';
 import type { Bounds, Ctx, Enemy, FieldGate, JsonObject, Solid, State, Vec } from '../contract/index';

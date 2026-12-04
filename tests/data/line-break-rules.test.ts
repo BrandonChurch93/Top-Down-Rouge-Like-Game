@@ -17,6 +17,10 @@ const rows = textProvenance as unknown as Record<string, { file: string; line: n
 const rules = views.lineBreakRules;
 const plain = (words: string): string => words.replace(/\u2060/g, '').replace(/[ \u00a0]+/g, ' ').trim();
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the two lists of the line rule', () => {
   it('gives the little words of the record\'s own line, each once, lower case, in the order of the letters', () => {
     expect(rules.little.length).toBeGreaterThan(0);
@@ -25,7 +29,7 @@ describe('the two lists of the line rule', () => {
     for (const w of rules.little) expect(w).toMatch(/^[a-z]+$/);
     expect(prov.little.line).toBeGreaterThan(0);
     expect(Object.keys(prov.sha256).sort()).toEqual([prov.little.file, prov.sentenceKeys.file].sort());
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives the sentence keys: keys of the text file with words and no blank, each named by the record or marked in its row, or of the same words as one that is', () => {
     expect(rules.sentenceKeys.length).toBeGreaterThan(0);
@@ -43,5 +47,5 @@ describe('the two lists of the line rule', () => {
     for (const [key, row] of Object.entries(rows)) {
       if ((row.fills ?? '').includes(prov.sentenceKeys.mark)) expect(rules.sentenceKeys.includes(key as never) || prov.sentenceKeys.withBlank.includes(key), key).toBe(true);
     }
-  });
+  }, READS_MADE_DATA_MS);
 });

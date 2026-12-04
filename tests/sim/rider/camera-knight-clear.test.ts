@@ -26,7 +26,7 @@ import { hudTopShareOf } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS } from '../integration/bed';
 import { knightReach } from './knight-reach';
-import { BARE, ROOM, ROOMY, UP, UP_NAME } from './knight-room';
+import { BARE, ROOM, ROOMY, UP, UP_NAME, heldAtCap } from './knight-room';
 import { TEST_LIMIT_MS } from './ride-limit';
 
 // The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
@@ -321,7 +321,14 @@ describe('(1) and (2) in a fight: a ring locked at the top wall', () => {
 
         if (!fitsIn(w)) {
           it(`${shape}, ${w.name}, ${place}: (1) the ring does not fit: through the warning, the fight at the top of the ring's floor and the way back, 0 ticks`, () => {
-            expect(fought(shape, half, w, 0, -(half - off)).least).toBeGreaterThanOrEqual(REACH.most - SMALL);
+            // Where l.176 keeps him from the edges, the keeping is more than his greatest reach. A standard
+            // ring held at the cap (kit/addenda/019, rules 1 to 3) is no ring of that keeping: at the top
+            // of its floor the point rider_picture_reach_up_L above his place just meets the strip's lower
+            // side, so his plain picture is never under the strip; rule 6 (c): "after a hit, under the
+            // aura and in the death fall his picture reaches higher than the setting".
+            const view = viewOf(w.aspect, undefined, w.share);
+            const held = heldAtCap(ROOMY, { w: view.w, h: view.h, hudTop: view.hudTop ?? 0 }, RING_R);
+            expect(fought(shape, half, w, 0, -(half - off)).least).toBeGreaterThanOrEqual((held ? UP : REACH.most) - SMALL);
           });
         }
       }
@@ -374,10 +381,16 @@ describe('the lock at the cap (BUILD-41A (ii)): the flatter window', () => {
   };
   const clearBottom = (v: View): number => v.y + v.h / TWO;
 
-  it('the lock stands at the cap with the outer ring whole, its lower edge on the lower edge of the HUD-clear rectangle, and what room there is above the ring', () => {
+  // ADDENDUM 019 (kit/addenda/019-a-standard-ring-held-at-the-cap.md, rule 5 (a)): "For a standard boss's
+  // ring in the three windows the height no longer decides: rule 1 here holds it either way, the place 018
+  // gave is now the view's lowest stand, and rule 2 here moves it from there." So the place of BUILD-41A (ii)
+  // is asked with him at the floor's lower edge, and at the top of the floor he has the setting whole.
+  it('the ring is held at the cap; he at the floor\'s lower edge, the view stands where BUILD-41A (ii) put the lock: the outer ring whole, its lower edge on the lower edge of the HUD-clear rectangle, and what room there is above the ring', () => {
     const { f, fight } = locked(FLAT);
-    const v = f.state.view;
     const ring = fight.ring!;
+    stand(f, ring.x, ring.y + RING_R - BODY);
+    ride(f, Infinity, 1);
+    const v = f.state.view;
     expect(v.zoom).toBe(fitOf(FLAT).cap);
     expect(clearBottom(v)).toBeCloseTo(ring.y + OUTER, 9);
     expect((ring.y - OUTER) - clearTop(v)).toBeCloseTo(shownRoom(FLAT), 9);
@@ -386,13 +399,14 @@ describe('the lock at the cap (BUILD-41A (ii)): the flatter window', () => {
     expect(v.x + v.w / TWO).toBeGreaterThanOrEqual(ring.x + OUTER);
   });
 
-  it('at the top of that ring\'s floor his pivot stands the band, his body and what room there is under the strip\'s lower side: said as the limit of the cap, less than the setting', () => {
+  it('at the top of that ring\'s floor his pivot stands the setting under the strip\'s lower side, no less: the view has moved up with him by the room the cap left out (addendum 019, rules 2 and 3), and no floor is under the strip', () => {
     const { f, r } = locked(FLAT);
     ringRide(f, Infinity, r);
     expect(r.floorUnder).toBe(0);
     expect(r.lockedFit).toBeGreaterThan(0);
-    expect(r.least).toBeCloseTo(BAND + BODY + shownRoom(FLAT), 9);
-    expect(r.least).toBeLessThan(UP);
+    expect(r.least).toBeCloseTo(UP, 9);
+    // Before the addendum he stood there the band, his body and what room the cap left: less than the setting.
+    expect(BAND + BODY + shownRoom(FLAT)).toBeLessThan(UP);
   });
 
   for (const w of WINDOWS.filter((x) => fitsIn(x))) {

@@ -31,6 +31,21 @@ export interface TakesQuality { setQuality?(word: string | null): void }
  * optional member as you call setQuality, once at boot before the first drawing and at each change; after setQuality").
  */
 export interface TakesFlashing { setFlashing?(word: string | null): void }
+/**
+ * The part of a scene that takes the player's Guide arrows (the level's view, `setGuideArrows`; the scene agent's
+ * mail of Dec 3, 2026, 11:11 PM MT: on until it is called, standing through reset(); the lead's order of 11:33 PM
+ * MT, BUILD-37 point 3 (f)). Off, the scene lists no gold cue of an elite going off or coming on: the plan's
+ * edge arrows for off-screen elites (game-plan/GAME-PLAN-settings.md l.39); its danger marks stay.
+ */
+export interface TakesGuideArrows { setGuideArrows?(on: boolean): void }
+/**
+ * The part of a scene that names the elites whose coming cue its last tick lists (the level's view, `cuedBodies`;
+ * the scene agent's mail of Dec 3, 2026, 11:11 PM MT: none before a first tick, after reset() and while Guide
+ * arrows are off; "copy what you keep"). Absent on a scene that draws no such cue.
+ */
+export interface NamesCued { cuedBodies?(): readonly number[] }
+/** The elites the scene cues now, copied: the scene's list is its own and is used again by its next tick. */
+export const cuedOf = (scene: NamesCued): number[] => [...(scene.cuedBodies?.() ?? [])];
 
 /**
  * The part of the screens' kit that holds its pictures by the time (src/ui/paint.ts `Kit.hold`, the painter's
@@ -40,7 +55,7 @@ export interface TakesFlashing { setFlashing?(word: string | null): void }
 export interface TakesHold { hold?(word: 'run' | 'menus'): Promise<void> }
 
 /** What the door did, for the page's check and a log. */
-export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; flashing: string | null; held: 'run' | 'menus'; holding: boolean; faults: readonly string[] }
+export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; flashing: string | null; guideArrows: boolean | null; held: 'run' | 'menus'; holding: boolean; faults: readonly string[] }
 
 /**
  * The lines of the page's stand-ins list for packs that did not load: one a fault, none where all stands. A
@@ -58,6 +73,7 @@ export class WorldBoot {
   private stands = false;
   private told: string | null = null;
   private flash: string | null = null;
+  private arrows: boolean | null = null;
   /** The time the kit was last told: outside a ride at boot, where it holds every picture. */
   private held: 'run' | 'menus' = 'menus';
   private coming: Promise<void> | null = null;
@@ -124,6 +140,16 @@ export class WorldBoot {
   }
 
   /**
+   * The player's Guide arrows, told to the scene at boot and at each change of the setting, and not between.
+   * The report keeps what the scene took: null while the scene has no such part (it draws its cues as if on).
+   */
+  guideArrows(scene: TakesGuideArrows, on: boolean): void {
+    if (on === this.arrows || scene.setGuideArrows === undefined) return;
+    scene.setGuideArrows(on);
+    this.arrows = on;
+  }
+
+  /**
    * The screens' kit is told the time of its pictures: `run` at a ride's beginning, `menus` when the ride is
    * left, each once at the change and not between (a Retry inside a ride tells nothing). The kit's own queue
    * keeps the order; a call that fails is the kit's stand-ins and no fault of the ride.
@@ -150,5 +176,5 @@ export class WorldBoot {
    */
   holding(): boolean { return this.coming !== null; }
 
-  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, flashing: this.flash, held: this.held, holding: this.holding(), faults: this.door.faults() }; }
+  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, flashing: this.flash, guideArrows: this.arrows, held: this.held, holding: this.holding(), faults: this.door.faults() }; }
 }

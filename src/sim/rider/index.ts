@@ -75,7 +75,14 @@ const KEPT_ALIVE_HP = 1;
  *  - zoom, onX, onY: the zoom and the ring's weight on each axis as the last tick wrote them. A weight is 0
  *    when the rectangle stands on the field camera and 1 when it stands on the ring.
  *  - zoomFrom, zoomTo, onXFrom, onXTo, onYFrom, onYTo, easeAt: the ease that runs, and the tick it counts from.
- *  - ax, ay: the ring's shown spot the rectangle stands on; kept after the fight, for the way back.
+ *  - ax, ay: the ring's shown spot the rectangle stands on; kept after the fight, for the way back. The
+ *    camera's aim: the spot the ring is drawn at, to the bit (kit/addenda/007, rule 6), with the knight's
+ *    room and without it.
+ *  - up: how far the rectangle's middle stands above that spot: for the knight's room (kit/addenda/018:
+ *    half the room shown), and at a standard ring held at the cap for his place across the floor
+ *    (kit/addenda/019, rule 2; under nothing where the spot stands above the rectangle's middle). Set on
+ *    every tick of a ring and kept after the fight with the spot, for the way back. Held only while it is
+ *    some length: where there is no room and no hold the camera's part is as it was before them.
  */
 interface CameraOwn {
   fx: number;
@@ -92,6 +99,7 @@ interface CameraOwn {
   easeAt: number;
   ax: number;
   ay: number;
+  up?: number;
 }
 
 /** A window at 1.00x: its sides and its top HUD strip, in L (state.view.base). */
@@ -112,6 +120,8 @@ export interface RingFit {
   fitsY: boolean;
   /** The knight's room asked above a ring that fits (knightRoom): 0 where the data makes no such setting. */
   room: number;
+  /** Whether the ring is held at the cap though its frame does not fit there (kit/addenda/019, rule 1; at ringFit). */
+  held: boolean;
 }
 
 /**
@@ -156,6 +166,24 @@ function knightRoom(data: Ctx['data']): number {
  *      ... A window that locks today locks still. Where the cap stops the zoom short of the box, the lock
  *      stands at the cap with the outer ring whole": the box is asked only where `need` is within the cap,
  *      and the zoom never passes the cap. A ring that does not fit zooms as before.
+ *
+ * A STANDARD RING HELD AT THE CAP (kit/addenda/019-a-standard-ring-held-at-the-cap.md, rule 1): "On the
+ * computer, the iPad and a phone held sideways, a ring of `boss_arena_radius_L` whose frame of addendum 018
+ * (the outer ring and the knight's room above it) does not fit the HUD-clear rectangle by its height at the
+ * cap is held all the same, whether the outer ring fits or misses. The zoom stands at the cap." `held` says
+ * so; the zoom of such a ring is the cap by the sums above. Rule 4: "A ring of another size (a lord's, the
+ * Runner's), a phone held upright, and a miss by the window's width stay with line 176 as written."
+ * PICK (kit/addenda/019-a-standard-ring-held-at-the-cap.md, rule 1 names three kinds of device and rule 4
+ * "a miss by the window's width"; the rules' state holds a window's sides and no device's name): a ring is
+ * held where the window's width holds the outer ring at the window's cap. A phone held upright is no case
+ * of it: its cap leaves its width short of the ring. To undo: ask the window's shape beside it here.
+ * The lead ruled it a working reading (mail of Dec 4, 3:17 AM MT, point 3, on rule 1's "does not fit the
+ * HUD-clear rectangle by its height at the cap" and rule 4's "a miss by the window's width"): "a standard
+ * ring is held where the outer ring fits the HUD-clear rectangle's WIDTH at the cap and the frame of 018
+ * misses by its height"; a window that is none of the three named and still fits by width is held by the
+ * reading and is named where it parts from the letter (work/reports/rider_field_builder.md, B HOLD 1).
+ * PICK (the addendum speaks of the zoom at the cap; with boss_camera_fit off no window zooms to its cap):
+ * no ring is held with boss_camera_fit off, and the camera is as it was built for that word.
  */
 export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): RingFit {
   // The stake and wall band outside the ring's floor, on each side (BALANCE-feel.md l.132: "a `0.40 L`
@@ -169,8 +197,10 @@ export function ringFit(data: Ctx['data'], base: CameraWindow, ringR: number): R
   const cap = data.number(base.h > base.w ? 'boss_camera_phone_portrait_max_zoom_out' : 'boss_camera_max_zoom_out');
   const room = knightRoom(data);
   const asked = need <= cap ? Math.max(need, (outer + room) / clearH) : need;
-  const zoom = data.word('boss_camera_fit') === 'on' ? Math.min(asked, cap) : ZOOM_NONE;
-  return { outer, need, cap, zoom, fitsX: needX <= zoom, fitsY: needY <= zoom, room };
+  const fitted = data.word('boss_camera_fit') === 'on';
+  const zoom = fitted ? Math.min(asked, cap) : ZOOM_NONE;
+  const held = fitted && ringR === data.number('boss_arena_radius_L') && needX <= cap && (outer + room) / clearH > cap;
+  return { outer, need, cap, zoom, fitsX: needX <= zoom, fitsY: needY <= zoom, room, held };
 }
 
 /**
@@ -270,10 +300,18 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   let onYTo = 0;
   /** The ring's fit where the ring fits whole: the lock frames the box (BUILD-41A (i)). */
   let boxed: RingFit | null = null;
+  /** The ring's fit where a standard ring is held at the cap (kit/addenda/019, rule 1). */
+  let held: RingFit | null = null;
   if (ring !== null) {
     const fit = ringFit(ctx.data, base, ring.r);
     zoomTo = fit.zoom;
-    if (fit.fitsX && fit.fitsY) {
+    if (fit.held) {
+      // Held on the ring on both axes: no blend of l.176, and so no lead (the lead goes to nothing as the
+      // rectangle comes to stand on a ring) and no keeping from the edges.
+      onXTo = 1;
+      onYTo = 1;
+      held = fit;
+    } else if (fit.fitsX && fit.fitsY) {
       onXTo = 1;
       onYTo = 1;
       boxed = fit;
@@ -318,15 +356,41 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   // the ring's middle by half the room this tick's zoom gives over the outer ring, so the outer ring's
   // lower edge lies on the lower edge of the HUD-clear rectangle and the room above the ring: all of it at
   // the box's zoom, "what room there is" at the cap, none while the zoom still holds no more than the ring.
-  // It is laid into the spot (cam.ay), which is set anew on every tick of a ring and stands after it: so it
-  // grows with the ease in by no jump and goes out with the ease back as the spot does.
+  // It is kept beside the spot (cam.up), not laid into it: the spot (cam.ax, cam.ay) stays the ring's shown
+  // spot to the bit, which the scene draws the ring at (kit/addenda/007, rule 6). Like the spot it is set
+  // anew on every tick of a ring and stands after it: so it grows with the ease in by no jump and goes out
+  // with the ease back as the spot does.
   // PICK (the ruling speaks of a fit by the height; where the window holds the box with height to spare,
   // as at a zoom of 1.00x in a tall window, it says not where the box lies): the room above the ring is
   // the room asked and no more, and the rest of the spare is shared above the box and below it, as the
   // ring's spare was shared before the room. To undo: lay the whole spare above (Math.min gone).
-  if (ring !== null && boxed !== null) {
-    const spare = (base.h - base.hudTop) * zoom - boxed.outer;
-    cam.ay -= Math.max(0, Math.min(boxed.room, spare)) / 2;
+  // A STANDARD RING HELD AT THE CAP (kit/addenda/019, rule 2): "Up and down the view stays inside the frame
+  // and moves with the knight's place across the floor, in a straight line. When he stands at the floor's
+  // lower edge, his place `rider_body_radius_L` inside it, the ring's lower edge lies on the lower edge of
+  // the HUD-clear rectangle. When he stands at the floor's upper edge, the frame's upper edge lies on the
+  // upper edge of the clear rectangle ... Between the two the view stands in proportion to his place
+  // between them, and past either place it stays at that stand. It is where he is: no clock, no catch-up
+  // and no ease of its own." The stand is the fight's view's, at the cap: the HUD-clear rectangle's middle
+  // stands above the spot by half of what the rectangle has over the outer ring (under nothing where the
+  // ring itself misses) and, across the floor, by what the frame lacks. It is kept as cam.up like the room,
+  // so the ease in and the way back go to it and from it as before; in the warning the faint ring rides
+  // with him, he is at its middle, and it is half the room.
+  // PICK (rule 2 says "the floor" and "the ring's lower edge"; a ring is drawn at its shown spot and its
+  // wall stands at the rules' ring, a glide apart at the most, addendum 007 rule 6): his place across the
+  // floor is read from the shown spot, the one the rectangle stands on, so the picture and the drawn ring
+  // are one frame on every tick. To undo: read it from fight.ring once the ring is locked.
+  if (ring !== null) {
+    let up = 0;
+    if (held !== null) {
+      const clear = (base.h - base.hudTop) * held.cap;
+      const reach = ring.r - ctx.data.number('rider_body_radius_L');
+      const across = reach > 0 ? Math.max(0, Math.min(1, (cam.ay + reach - r.pos.y) / (reach + reach))) : 0;
+      up = (clear - held.outer) / 2 + across * (held.outer + held.room - clear);
+    } else if (boxed !== null) {
+      up = Math.max(0, Math.min(boxed.room, (base.h - base.hudTop) * zoom - boxed.outer)) / 2;
+    }
+    if (up !== 0) cam.up = up;
+    else delete cam.up;
   }
   const left = exp(-ctx.data.number('camera_catchup_rate') * stepSeconds());
 
@@ -347,7 +411,7 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   cam.fy = toY + (cam.fy - toY) * left;
 
   const strip = base.hudTop * zoom;
-  const standY = cam.ay - strip / 2;
+  const standY = cam.ay - (cam.up ?? 0) - strip / 2;
   let x = cam.fx + onX * (cam.ax - cam.fx);
   let y = cam.fy + onY * (standY - cam.fy);
   // The blended axis of a ring that does not fit: the knight keeps his distance from the edges (l.176).
@@ -1678,10 +1742,25 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
 
   /**
    * The camera's step of a tick of the settling, where no step 5 runs (the loop's settleTick calls it before
-   * field.settle): the way back from the last ring goes on. It writes the view and the rider's own camera
-   * state alone: it moves no body, reads no input and draws no random number.
+   * field.settle): the way back from the last ring goes on. It writes the view, the rider's own camera
+   * state and his prev: it moves no body, reads no input and draws no random number.
+   *
+   * HE STANDS IN THE SETTLING, AND HIS prev IS HIS pos (the lead's word of Dec 4, 2026, 12:23 AM MT, on the
+   * scene's finding: over the 72 ticks after the Clear of replays/la1-1-none-seed-0.json rider.pos stood
+   * and rider.prev stayed a stride off, so a drawing between the two states slid him a stride and back on
+   * every tick). No step 5 runs here, so nothing else would lay it. The tick of the Clear itself is a tick
+   * of his, with its stride; from the first tick after it prev equals pos.
+   * STATED: rider.prev is in the state's hash, so the checkpoint `end` of a ride that ends by a Clear moves
+   * by this, and no checkpoint before it: no step before the first tick of the settling reads or writes
+   * anything here, and the settling makes no checkpoint of its own but the end's.
+   * PICK (the word is "a body that does not move has prev equal to pos" and names no speed; the camera's
+   * words above: "his last velocity stands in the state"): rider.vel is left as it stood. To undo: lay it
+   * at 0 here; the camera's lead in the settling is 0 already and reads no velocity.
    */
   settleCamera(state, ctx) {
+    const r = state.rider;
+    r.prev.x = r.pos.x;
+    r.prev.y = r.pos.y;
     camera(state, ctx, false);
   },
 
