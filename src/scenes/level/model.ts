@@ -7,7 +7,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { CLOCKWISE, clipCentre, clipWalls, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
@@ -24,6 +24,8 @@ import { landCodeOf } from './lands';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
+import { wallCut } from './wall-clip';
+import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
 import { CLEARED_SHOW_TICKS, CUT, EFFECT_CAP, GOING, LIFE_S, RATIO, SHAKE, healthBarLift, healthBarTop } from './standin-style';
 
@@ -177,6 +179,15 @@ export class SceneModel {
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
   /**
+   * The walls' clip (src/sim/contract/clip.ts; wall-clip.ts): the walls a clipped mark is cut by, as the
+   * contract's clipWalls gives them, and each clipped hazard's cut by its id. Both are worked once for a
+   * tick of a state's list of solids and kept for its pictures: walls do not move between two ticks.
+   */
+  private clipWallsNow: readonly Solid[] = [];
+  private clipTick = -1;
+  private clipSolids: readonly Solid[] | undefined = undefined;
+  private readonly clips = new Map<number, { x: number; y: number; r: number; dir: number; half: number; cut: CutPiece[] | null }>();
+  /**
    * The weapon's shapes the scene saw (kit/REQUESTS.md R24), by the shape's id: where it lay at the last tick
    * it was in the rules' list, how far it moved in that tick, and the tick it was last in the list.
    */
@@ -301,6 +312,9 @@ export class SceneModel {
     this.cutAt = -1;
     this.zoomStood = true;
     this.hazardSeen.clear();
+    this.clips.clear();
+    this.clipTick = -1;
+    this.clipSolids = undefined;
     this.shapesSeen.clear();
     this.hazardLive.clear();
     this.traumaNow = 0;
@@ -913,7 +927,7 @@ export class SceneModel {
     this.used++;
     it.kind = kind; it.id = id; it.x = x; it.y = y; it.size = size;
     it.x2 = 0; it.y2 = 0; it.size2 = 0; it.angle = 0; it.arc = 0; it.facing = 1; it.look = ''; it.form = ''; it.t = 0; it.value = 0; it.flags = 0;
-    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.mark = undefined; it.turnFrom = undefined;
+    it.speed = undefined; it.since = undefined; it.sinceBefore = undefined; it.hitAt = undefined; it.deadAt = undefined; it.clearedAt = undefined; it.brokenAt = undefined; it.liveAt = undefined; it.lordRing = undefined; it.state = undefined; it.stateSince = undefined; it.until = undefined; it.card = undefined; it.shape = undefined; it.endAt = undefined; it.mark = undefined; it.turnFrom = undefined; it.cut = undefined;
     it.wind = 0; it.windX = 0; it.windY = 0; it.windPart = false;
     this.out.push(it);
     return it;
@@ -1112,6 +1126,13 @@ export class SceneModel {
     // and H5) and a danger mark must read over it; among themselves, and the others among themselves, the
     // order above stands. To undo, or to narrow it to the aura when a hazard names it: underMarks below.
     marks.sort((p, q) => underMarks(q) - underMarks(p) || q.liveAt - p.liveAt);
+    // The walls a clipped mark is cut by, once for this tick's solids (clipOf).
+    if (now !== this.clipTick || state.field.solids !== this.clipSolids) {
+      this.clipTick = now;
+      this.clipSolids = state.field.solids;
+      this.clipWallsNow = clipWalls(state);
+      this.clips.clear();
+    }
     for (const h of marks) this.hazard(h, now, a, false, state.enemies);
     if (fight) this.wallMarks(state, fight, now, a);
 
@@ -1591,6 +1612,11 @@ export class SceneModel {
     } else {
       throw new Error(`The scene has no row for the hazard shape "${(s as { kind: string }).kind}" (hazard ${h.id}, ${h.attack})`);
     }
+    // The walls' clip of a round mark, a ring or a sector (clipOf): what is left of it, where a wall cuts it.
+    if (!shot && h.clip === 'walls') {
+      if (s.kind === 'circle' || s.kind === 'ring') it.cut = this.clipOf(h, s.x, s.y, it.size, 0, Math.PI);
+      else if (s.kind === 'sector') it.cut = this.clipOf(h, s.x, s.y, it.size, s.dir, s.halfAngle);
+    }
     it.form = h.phase;
     if (printed) it.mark = printed.kind;
     // The rules' two ticks of the mark (kit/REQUESTS.md R29): a painter reckons a live mark's age by them.
@@ -1641,6 +1667,27 @@ export class SceneModel {
       const span = h.liveAt - from;
       it.t = span > 0 ? clamp01((now + alpha - from) / span) : 1;
     }
+  }
+
+  /**
+   * What the walls leave of a clipped round mark, ring or sector (Hazard.clip, 'walls'; wall-clip.ts): its
+   * pieces, or undefined where it is whole. `x`, `y`, `r`: the printed mark's middle (a sector's point) and
+   * reach; `dir`, `half`: a sector's way and half angle (a round mark and a ring: 0 and half a turn). The cut is seen from
+   * the middle the rules cut from, the middle of what hurts (src/sim/contract/clip.ts, clipCentre). Where
+   * the printed mark's middle is another place (a footprint printed off what hurts) nothing is cut: no
+   * wedge of the one middle says the other's ground, and whole is never less than what hurts. A need of the
+   * contract where a maker ever prints such a mark with the key.
+   */
+  private clipOf(h: Hazard, x: number, y: number, r: number, dir: number, half: number): CutPiece[] | undefined {
+    if (this.clipWallsNow.length === 0) return undefined;
+    const centre = clipCentre(h.shape);
+    if (centre === null || centre.x !== x || centre.y !== y) return undefined;
+    let kept = this.clips.get(h.id);
+    if (!kept || kept.x !== x || kept.y !== y || kept.r !== r || kept.dir !== dir || kept.half !== half) {
+      kept = { x, y, r, dir, half, cut: wallCut(x, y, r, this.clipWallsNow, dir, half) };
+      this.clips.set(h.id, kept);
+    }
+    return kept.cut ?? undefined;
   }
 
   /**

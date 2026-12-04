@@ -3,6 +3,94 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE clip rev 1: the walls' clip of a mark's picture, A STAND-IN in front of a wall (written Dec 3, 8:26 PM MT by my clock)
+
+THE ORDER (the lead, 5:31 PM and 6:31 PM MT): "The scene cuts the mark's picture at the same walls ... say
+whether the cut is exact or a stand-in"; "a stand-in never less than what hurts, named so in its report".
+THE ANSWER: A STAND-IN. On a way no wall stands in, the cut is exact (the mark's own rim). In front of a wall
+the picture is cut in slices of a turn's 240th part, each slice reaching as far as the farther of the wall's
+face at its two sides: so the shown mark is never less than what hurts and is more than it only inside a
+wall's body. MEASURED below: places that hurt and are not shown 0; places shown that do not hurt, on the
+floor 0.
+
+THE SHAS, on agent/scene-clip: e555d9c2 is the clip's code and test. Under it: rev 14 (agent/scene-30) and
+the contract's key agent/integration 90b093df (merge 9bc2b9f5: `clipCuts`, `clipWalls`, `clipCentre` with a
+sector's centre), which trial t36 holds. 409c96ad990822d1b3c5fb1ad913986c1802612e is the merge of main
+5c18b0b9 (T35), no conflict: THE TREE THAT WAS RUN WHOLE. Over it only rev 14's report (merge fbf6b4cf) and
+this section, no code: the sha handed in is named in the mail. The clip cannot stand without the key: it
+lands with 90b093df or after it, never before (the lead: "none lands a reader before the key"). Rev 14 does
+not need the clip. J LANES 0393820e (the lead, 7:43 PM MT: "the clip needs J LANES, which is in t36") is NOT
+in this branch: it is not on main, and my branch merges main only. Nothing of the clip reads a box's lane.
+
+WHAT IT HOLDS
+- src/scenes/level/wall-clip.ts (new): `wallCut(cx, cy, r, solids, dir, half)`: null = whole, [] = the
+  middle stands in a wall, else pieces {from, to, r} rising with no gap between them. A round mark, a ring
+  and a sector of half a turn or more: once round. A narrower sector: across its own wedge. Each wall's
+  side is asked once of the contract's `firstHit` with radius 0, the question the rules ask; at a wall's
+  silhouette the tangent's length. `inCut(pieces, cx, cy, x, y)`: a place is in the mark where any piece
+  holds it. `SLICES_A_TURN` 240 and `SIDE_HAIR` are the picture's own (no number of the game).
+- kinds.ts: DrawItem `cut`, the scene's own until WorldItem.cut is in src/contracts/world.ts (the lead's
+  YES of 6:31 PM MT; the contract's agent holds my words for his rev for t37).
+- model.ts: `clipWalls(state)` once a tick; a hazard's item carries `cut` only where the rules cut:
+  `clip === 'walls'`, not a shot, shape circle, ring or sector, and the printed middle equal to
+  `clipCentre(shape)`. Anything else is laid whole.
+- in-mark.ts: `inHazardItem` reads `cut` (the contract's agent, 6:53 PM MT, STATED by him: his box-readers
+  through my model, 0 differ of 165,832 and 0 of 140,572 places).
+- table.ts: the stand-in's draw lays a wedge a piece; and the PICK below.
+- dev/dev.ts `loadClip`, dev/clip-still.mjs: the stills.
+- tests/scenes/level/wall-clip.test.ts (24 tests).
+
+PICK (1 new; the scene's count 91): table.ts `WALL_SOLID`, l.983. A solid of class `wall` is drawn by the
+scene's own stand-in as a Long solid (a spine) or a Small one (round). Before, the scene's draw THREW on it
+("The scene has no row for the solid class "wall""): no map with a wall could be drawn at all. No painter
+is asked for it and SOLID_CLASSES is unchanged (the floors' painter's test reads that list). Easiest to
+undo: one row.
+
+MEASURED (on e555d9c2 where no other sha is named)
+- `WALL_CLIP_OUT=1 npx vitest run tests/scenes/level/wall-clip.test.ts`: 24 passed. Its lattice (a step of
+  U/4, 5,325 places a mark, 12 lays of walls, a circle, a ring, a tell and 8 sectors each) against the
+  contract's `clipCuts`: missed 0 in every row; farthest shown place from a wall 0.000 U.
+- By hand at a step of U/16 (about 83,490 places, 12 lays): missed 0 in every lay; shown and not hurting 7
+  to 284 places, every one inside a wall's body; on the floor 0. At 720 slices: over 3 to 105, floor 0.
+  240 was taken: pieces 16 to 241 a mark.
+- The subset (the scene's, the marks', the effects', the rider's, the floors', capture, app; 124 files,
+  with `--testTimeout 120000` because the page ride held the machine): 123 passed, 1 failed, 1508 tests
+  passed. The one: tests/world/effects/rings.test.ts, red on my tree without the effects' pair 06ba4ccb
+  (known since rev 12; main holds the pair now, and the file is green in the whole run below).
+- `npm run build` on 409c96ad: MEASURED 8:06 PM MT, exit 0 (outside addresses that could be loaded 0).
+- WHOLE RUN, MEASURED: `nice -n 15 npm test` on 409c96ad itself, alone, 8:06 to 8:25 PM MT, exit 0.
+      Test Files  752 passed (752)
+      Tests  11330 passed | 1 expected fail | 52 skipped | 9 todo (11392); vitest's own 1157.09s
+  plan-values check and tsc --noEmit: its first two steps, passed. tests/ui/paint-clip.test.ts, the one
+  time-limit red of rev 14's run under load, is green in it.
+- PICKS of the scene: MEASURED 91 by tools/picks.mjs on 409c96ad.
+- src/data/MANIFEST.json: not moved by me; whatever of it moved came with main's merge and the key's.
+
+THE STILLS (out/work/scene/clip/, FACTS.json beside them with each sha256; made by dev/clip-still.mjs on a
+laid scene, not a ride: no rule of today lays a wall, see NEEDS). Each a pair, keyed and whole, at 100 and
+200 percent. Looked at by me at 200 percent:
+- round, keyed: the disc ends along the wall's face and a wedge of shadow lies behind the post; nothing of
+  the mark behind the wall. FAULTS: no rim line on a cut mark; a saw-tooth stair along the wall's face,
+  lying on the wall's rim; sparse dark specks along the slices' seams.
+- ring (a tell), keyed: the band and the growing fill are cut the same way; the same faults.
+- sector, keyed: the wedge pointing down ends at the wall; the teeth are plainest at its right side.
+- the whole pair of each: the mark painted over wall and post, with its rim line.
+- pixels of the cut that differ within a pair: 194,452, 190,856 and 123,152 of 1,018,080.
+
+NEEDS, none read by guessing
+1. WorldItem.cut in src/contracts/world.ts (the contract's agent, for t37). Until a painter reads it he
+   paints the mark whole: on the page the marks' painter paints a hazard, so THE PAGE SHOWS NO CUT YET
+   (STATED; whole is more than what hurts, never less). The marks' painter is told in a low mail.
+2. No rule of src/sim lays a solid of class `wall` or a hazard with `clip: 'walls'` today (STATED by grep
+   on e555d9c2): the clip is proved on laid scenes only. A ride's still waits for the first maker.
+3. A solid of class `gate` still throws in the scene's draw: no row, no word of the plan for its picture.
+4. A mark printed off what hurts (a footprint whose middle is not `clipCentre`) with the key is laid whole:
+   the contract gives no middle to cut the print from.
+5. A capsule and a box with the key: the contract cuts nothing there (clip.ts), and so does the scene.
+
+NOT DONE: an exact cut (a polygon along the wall's face in place of slices); the rim line of a cut mark;
+a wall's own picture (the stand-in draws it as a Long or a Small solid).
+
 ## SCENE 29 rev 14: Reduce Motion's bit on every spark and ring (O817) (written Dec 3, 8:07 PM MT by my clock)
 
 THE SHAS, on agent/scene-30 (agent/scene-29 stays at rev 13 922d02aa, which trial t36 holds):
