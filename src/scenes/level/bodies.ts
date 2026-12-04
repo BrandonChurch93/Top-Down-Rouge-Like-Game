@@ -4,7 +4,7 @@
 // what it needs of a body's past, the scene hands it on the item. Everything here counts in ticks of the
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
 import { planTable, settingNumber } from '../../data/index';
-import { stepHz, ticksOf } from '../../sim/contract/index';
+import { ticksOf } from '../../sim/contract/index';
 import type { Enemy, State } from '../../sim/contract/index';
 import { RATIO } from './standin-style';
 
@@ -95,14 +95,14 @@ export function enemyTurnHoldS(): number {
 }
 
 /**
- * The RIDER's flip in ticks: the data's `facing_flip_s` (game-plan/BALANCE-feel.md l.520), read by a name of
- * its own, apart from an enemy's hold (the lead's ruling of Dec 3, 2026, 11:20 PM MT, point 2). It need not
- * be whole. At no ticks (the manager's BUILD-38: "On the tick his facing changes he is laid mirrored, whole,
- * whatever he rides") the beginning of a turn is the turn itself (src/contracts/world.ts, WorldItem.turnFrom,
- * with T at 0), and the rule of a turn begun inside an unfinished flip runs only above it.
+ * The RIDER's flip in seconds: the data's `facing_flip_s` (game-plan/BALANCE-feel.md l.520), read by a name of
+ * its own, apart from an enemy's hold (the lead's ruling of Dec 3, 2026, 11:20 PM MT, point 2). At no time
+ * (the manager's BUILD-38: "On the tick his facing changes he is laid mirrored, whole, whatever he rides")
+ * the beginning of a turn is the turn itself (src/contracts/world.ts, WorldItem.turnFrom, with T at 0), and
+ * the rule of a turn begun inside an unfinished flip runs only above it.
  */
-export function riderFlipTicks(): number {
-  return settingNumber('facing_flip_s') * stepHz();
+export function riderFlipS(): number {
+  return settingNumber('facing_flip_s');
 }
 
 const CLIP_TABLE = 'Clip';

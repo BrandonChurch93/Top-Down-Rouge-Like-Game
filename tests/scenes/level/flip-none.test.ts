@@ -3,7 +3,7 @@
 // mirrored, whole, whatever he rides." `facing_flip_s` goes to no time by one row of the pipeline's overrides.
 // Here the setting is handed as no time whatever the data holds, so that the scene is held at 0 ticks before
 // and after the data moves:
-//  - the RIDER's turn reads the data's setting by a name of its own (riderFlipTicks): the beginning of a turn
+//  - the RIDER's turn reads the data's setting by a name of its own (riderFlipS): the beginning of a turn
 //    (turnFrom) is the turn itself, on every turn, and every number of his item is a number;
 //  - an ENEMY's turn stays as it was: its hold between two turns is the scene's own (enemyTurnHoldS), the
 //    plan's 0.10 s of the day of the ruling, and no reader of `facing_flip_s`;
@@ -14,7 +14,7 @@ import { settingNumber } from '../../../src/data/index';
 import settingsProvenance from '../../../src/data/provenance/settings.json';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
-import { enemyTurnHoldS, facingDeadShare, riderFlipTicks } from '../../../src/scenes/level/bodies';
+import { enemyTurnHoldS, facingDeadShare, riderFlipS } from '../../../src/scenes/level/bodies';
 import { demoScene, devMarkTicks } from '../../../src/scenes/level/dev/demo-state';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -56,7 +56,8 @@ function whole(item: DrawItem): void {
 describe('a turn with no time (facing_flip_s at 0 ticks)', () => {
   it('reads the setting as no time here: the rider\'s flip is no ticks, and an enemy\'s hold is not', () => {
     expect(settingNumber(FLIP as 'facing_flip_s')).toBe(NO_TIME);
-    expect(riderFlipTicks()).toBe(NO_TIME);
+    expect(riderFlipS()).toBe(NO_TIME);
+    expect(ticksOf(riderFlipS())).toBe(NO_TIME);
     expect(ticksOf(enemyTurnHoldS())).toBeGreaterThan(NO_TIME);
   });
 
