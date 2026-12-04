@@ -79,7 +79,7 @@ export const COLOUR = {
   sparkSmite: 0xffe9a0,
   burst: 0xffe9c2,
   numberEdge: 0x1a1208,
-  ring: { pickup: 0x9dffb0, gem: 0x4fd1ff, heal: 0x6bff8a, level: 0xffe27a, chest: 0xffc93a, revive: 0xffffff },
+  ring: { pickup: 0x9dffb0, gem: 0x4fd1ff, heal: 0x6bff8a, level: 0xffe27a, chest: 0xffc93a, revive: 0xffffff, reviveFloor: 0xffffff },
 } as const;
 
 export const ALPHA = {

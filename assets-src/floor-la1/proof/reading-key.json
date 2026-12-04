@@ -1,0 +1,369 @@
+{
+ "made_by": "assets-src/floor-la1/reading_packet.py",
+ "layouts_sha256": "5d400047bb720074f9f7144403984a8c067b656532d0d471cbd520bbf2813805",
+ "seed": 20261202,
+ "shuffle": "Fisher and Yates on a linear congruential generator (1664525, 1013904223, 32 bits), the seed its first state",
+ "frames_sha256": {
+  "base.png": "29938ae177d8d49d9117d5089546d3c2ec8356ab33e489132386e0f6616cc036",
+  "flowers_violet.png": "db35a4a9599e36d3213d825f14cf183bb067cb6e60bdc00cebf0cd5199ef5e1e",
+  "flowers_yellow.png": "2ae41d5fbbd9e4ad328a5f289db1b82b204a562128f97fc930650d47ee6a2ee5",
+  "paving_a.png": "0225391f77398e9d1f39bae7a52a68ad8abc308ced519eb30bc0493df397861d",
+  "paving_b.png": "92a0fcac4db7eaec1c3d602b384e4e7a0fa66439d008d01e1bb9118b822a92aa",
+  "paving_c.png": "c9eeb70d443bd6f5c46f3516047e7c9177c1b2d1e8fe3e74d05ed0fcecb80987",
+  "paving_d.png": "f8a7af12bd6055503fbb811b145e0503dd866a1f04982a62406922dd00369f2d",
+  "paving_e.png": "f10da6f787de01e759d20706b91f0c7855bec12b3b2e3173dc2fbbced39fc5ba",
+  "paving_f.png": "cebfffb7fbac8c3841cd7aa63a5609d835a9af1ad00c1f38129855a20f4a2488",
+  "solid_long_a.png": "c2d00e8b13396147123f8ff22c0595dfa9e6b839b435ed315f21a31f8eae18d1",
+  "solid_long_b.png": "8f411d50e0b060c9be64649c38e3b93541588580e99ea1964e1348e836bdc244",
+  "solid_long_c.png": "bb0bc8db9207bbf3e8377ef43d5e3abc5568fe7ca1ee37e40cb6c800af1bd98e",
+  "solid_long_d.png": "837499eca0eb1d646764c422e061a425149376e168784de684dd7f6581cf063c",
+  "solid_long_e.png": "b6385be85c67cbd3c0c98d73fe7ae1973706f711d5adf5a1ac597442c21e2d39",
+  "solid_medium_rubble.png": "a8e14a63744e6e5878919fdc0f6ffe747ca6a6c061fe7c7d058813866028610a",
+  "solid_medium_tower.png": "10d7e233c52cf9ebd81e7c11ce2bfa82c31e385bdeb47e69db7a12a44a39f99a",
+  "solid_pillar_a.png": "28af6d19218a4057d2cdffd147faa13260e63619a19d1c81940991b9f2c67151",
+  "solid_pillar_b.png": "104a9fc9b583920c7290427e23eeb4b81ee87e2130200883a9f4dd36708ad47a",
+  "solid_pillar_c.png": "09ceb9b15b1ad376c34f0b9eca800e15db2efebfe8f43e50f9a7cdd3ffc8d90a",
+  "solid_small_pillar.png": "afee2ee382ed38f7614a55a585e563a6073f127b928a6bcdcdaee6b3ea1bbc1f",
+  "solid_small_stone.png": "93fe6d9993476d171640cefd49d4acdf864319d79d06dabb1880480719c726c5",
+  "solid_small_stump.png": "e6093b79c391cfa82c8bfc5a2235b7eb347cd2ea48b323c6c096564e6d823bd4",
+  "stones_a.png": "11756ee5347439265632c1b128482f7eefe4ea947a39404e1211ce9c2a5fe2f7",
+  "stones_b.png": "22bee1839af59b287850343c149caa0f5d2dd23347ccd61af50fd72b6c9e99ef",
+  "stones_c.png": "b9f5d5aa07033f409136975fcbbc26df37e08458ebf41ddee18be40b8cc35819",
+  "stones_d.png": "bf10ed9f7f7e086e4b2865507102dfadc8ee770dbe7f0c84e134aabd64c2924f",
+  "wear_a.png": "26538ee5a2e55b9797dedcac0756a96c6d3a796dc4afc4ece213959021230d2d",
+  "wear_b.png": "09e5bc37fe714975a810be8e42032878a130c983e07fbda1ac98be11d2b213ea",
+  "wear_c.png": "cfb5c0c783828441e2e92a702454dc08b4cd3d8f3a25535efffc2f93e10b6127",
+  "wear_d.png": "9047b3ea473e11af54855abda84089167a3d487f2a3aa64723e72dbd28bd0759",
+  "wear_e.png": "aff5c898de2a2aad7c8c5a979969bfaa2acbb41842eacddbe3bf3c6d4a4aa854"
+ },
+ "dummy_original": "assets-src/floor-la1/original/floor_base_t9.png",
+ "dummy_original_sha256": "5df3984a747d6e390023ae071da40cfcc741a0a9beb0e80f28029b1a6f231c2b",
+ "a_step": "for each line, the mean step of colour across it as a multiple of the median step of the picture that way",
+ "a_rank": "that step's rank among all the steps of the picture that way (1 = the greatest); ranks_of = how many there are (x, y)",
+ "a_line_px": "the first pixel after the line, counted from the picture's left (x) or top (y); the first pixel is 0",
+ "pictures": [
+  {
+   "name": "reading-01.png",
+   "lay": "plain",
+   "what": "laid plainly: the floor as the game lays it",
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "cx": 21.4,
+   "cy": 17.3,
+   "px_per_L": 96.441692,
+   "tile_px": 1071,
+   "lines_are": "tile lines (the tile joins itself there: no seam is painted)",
+   "lines_x_px": [
+    667
+   ],
+   "lines_y_px": [
+    680,
+    1751
+   ],
+   "steps_x": [
+    1.159
+   ],
+   "steps_y": [
+    1.025,
+    0.974
+   ],
+   "ranks_x": [
+    12
+   ],
+   "ranks_y": [
+    1109,
+    1446
+   ],
+   "ranks_of": [
+    1178,
+    2555
+   ],
+   "bytes": 5099116,
+   "sha256": "de1b04ff195a63c6c1a7208587024d3914f8b2376a22b048a7f6f2c0d4eaab19"
+  },
+  {
+   "name": "reading-02.png",
+   "lay": "mirrored",
+   "what": "laid mirrored: every other tile is its mirror image, each way",
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "cx": -23.6,
+   "cy": 4.4,
+   "px_per_L": 96.441692,
+   "tile_px": 1071,
+   "lines_are": "folds (the mirror lines: the ground is its own mirror image about each)",
+   "lines_x_px": [
+    724
+   ],
+   "lines_y_px": [
+    854,
+    1924
+   ],
+   "steps_x": [
+    0.458
+   ],
+   "steps_y": [
+    0.49,
+    0.511
+   ],
+   "ranks_x": [
+    1178
+   ],
+   "ranks_y": [
+    2555,
+    2554
+   ],
+   "ranks_of": [
+    1178,
+    2555
+   ],
+   "bytes": 5068871,
+   "sha256": "42248760ff258cefe9151c03f63c9d22ba677c693b582d02e1e2f58dd61a74ec"
+  },
+  {
+   "name": "reading-03.png",
+   "lay": "dummy",
+   "what": "THE DUMMY with a hard seam: the tool's take 9 laid plainly without its join. Not the floor",
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "cx": 8.3,
+   "cy": 24.1,
+   "px_per_L": 80,
+   "tile_px": 1018,
+   "lines_are": "seams (the take's two edges meet unjoined)",
+   "lines_x_px": [
+    296,
+    1314
+   ],
+   "lines_y_px": [
+    648
+   ],
+   "steps_x": [
+    1.534,
+    1.715
+   ],
+   "steps_y": [
+    1.457
+   ],
+   "ranks_x": [
+    2,
+    1
+   ],
+   "ranks_y": [
+    1
+   ],
+   "ranks_of": [
+    1919,
+    1079
+   ],
+   "bytes": 3835239,
+   "sha256": "7da0e485be1669cd677942780457fcf843db23bb69cd7622e9d5fd582bce0531"
+  },
+  {
+   "name": "reading-04.png",
+   "lay": "plain",
+   "what": "laid plainly: the floor as the game lays it",
+   "window": "phoneSideways",
+   "width": 2556,
+   "height": 1179,
+   "cx": -9.5,
+   "cy": -19.8,
+   "px_per_L": 96.441692,
+   "tile_px": 1071,
+   "lines_are": "tile lines (the tile joins itself there: no seam is painted)",
+   "lines_x_px": [
+    53,
+    1123,
+    2194
+   ],
+   "lines_y_px": [
+    358
+   ],
+   "steps_x": [
+    1.203,
+    1.267,
+    1.222
+   ],
+   "steps_y": [
+    1.126
+   ],
+   "ranks_x": [
+    19,
+    4,
+    13
+   ],
+   "ranks_y": [
+    173
+   ],
+   "ranks_of": [
+    2555,
+    1178
+   ],
+   "bytes": 5118624,
+   "sha256": "f8045d6c12cea7a736c90c68852f6f1f2291db1b7bf6bc2ffec880b738f67b7d"
+  },
+  {
+   "name": "reading-05.png",
+   "lay": "mirrored",
+   "what": "laid mirrored: every other tile is its mirror image, each way",
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "cx": 16.9,
+   "cy": -11.2,
+   "px_per_L": 80,
+   "tile_px": 888,
+   "lines_are": "folds (the mirror lines: the ground is its own mirror image about each)",
+   "lines_x_px": [
+    496,
+    1384
+   ],
+   "lines_y_px": [
+    548
+   ],
+   "steps_x": [
+    0.565,
+    0.599
+   ],
+   "steps_y": [
+    0.651
+   ],
+   "ranks_x": [
+    1919,
+    1918
+   ],
+   "ranks_y": [
+    1079
+   ],
+   "ranks_of": [
+    1919,
+    1079
+   ],
+   "bytes": 3752764,
+   "sha256": "0725ab7605b71012662dae38d98bf7153597058c289dd0ab27644316e8ed187a"
+  },
+  {
+   "name": "reading-06.png",
+   "lay": "plain",
+   "what": "laid plainly: the floor as the game lays it",
+   "window": "ipad",
+   "width": 2048,
+   "height": 1536,
+   "cx": -14.2,
+   "cy": 8.6,
+   "px_per_L": 98.534446,
+   "tile_px": 1094,
+   "lines_are": "tile lines (the tile joins itself there: no seam is painted)",
+   "lines_x_px": [
+    235,
+    1329
+   ],
+   "lines_y_px": [
+    1015
+   ],
+   "steps_x": [
+    1.14,
+    1.088
+   ],
+   "steps_y": [
+    1.213
+   ],
+   "ranks_x": [
+    122,
+    300
+   ],
+   "ranks_y": [
+    50
+   ],
+   "ranks_of": [
+    2047,
+    1535
+   ],
+   "bytes": 5011949,
+   "sha256": "c93c477c9c8cca57d9fdaa9a46d13a1368c9a729490f55a7ce8143ad3ce8463c"
+  },
+  {
+   "name": "reading-07.png",
+   "lay": "dummy",
+   "what": "THE DUMMY with a hard seam: the tool's take 9 laid plainly without its join. Not the floor",
+   "window": "phoneUpright",
+   "width": 1179,
+   "height": 2556,
+   "cx": -4.8,
+   "cy": -27.5,
+   "px_per_L": 96.441692,
+   "tile_px": 1227,
+   "lines_are": "seams (the take's two edges meet unjoined)",
+   "lines_x_px": [
+    1052
+   ],
+   "lines_y_px": [
+    248,
+    1475
+   ],
+   "steps_x": [
+    1.951
+   ],
+   "steps_y": [
+    1.561,
+    1.641
+   ],
+   "ranks_x": [
+    1
+   ],
+   "ranks_y": [
+    2,
+    1
+   ],
+   "ranks_of": [
+    1178,
+    2555
+   ],
+   "bytes": 5221705,
+   "sha256": "ded5a3640d5c0b2fef6ab0d4d3a55b806eac4011eae6b3ff085d18a6a06694d7"
+  },
+  {
+   "name": "reading-08.png",
+   "lay": "plain",
+   "what": "laid plainly: the floor as the game lays it",
+   "window": "wide",
+   "width": 1920,
+   "height": 1080,
+   "cx": 3.7,
+   "cy": -2.9,
+   "px_per_L": 80,
+   "tile_px": 888,
+   "lines_are": "tile lines (the tile joins itself there: no seam is painted)",
+   "lines_x_px": [
+    664,
+    1552
+   ],
+   "lines_y_px": [
+    772
+   ],
+   "steps_x": [
+    0.924,
+    1.069
+   ],
+   "steps_y": [
+    1.064
+   ],
+   "ranks_x": [
+    1602,
+    453
+   ],
+   "ranks_y": [
+    274
+   ],
+   "ranks_of": [
+    1919,
+    1079
+   ],
+   "bytes": 3756894,
+   "sha256": "22cddcca725908e0117e8904636086510e4f27a9b7c44a86a5c1b8338f90eb79"
+  }
+ ]
+}
