@@ -6,7 +6,7 @@ import { boughtOf } from './bought';
 import { loanAt } from '../sim/cards/index';
 import { mix32 } from '../core/rng';
 import type { WindowSpec } from '../core/window';
-import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf, viewOf } from '../sim/contract/index';
+import { buildData, firstRideStart, newSaveStart, OPTION_NAMES, optionOn, ticksOf } from '../sim/contract/index';
 import type { CapRowName, InputBody, InputEvent, PlayerOptions, ReplayFile, RunStart, SimData, SimEvent, State, ViewSize } from '../sim/contract/index';
 import { redrawDim } from '../ui/binders/chest';
 import { madeChange, momentOf as evolutionMoment } from '../ui/binders/evolution';
@@ -17,7 +17,7 @@ import { freshRunUi, lessonStands, runScreen } from '../ui/flow';
 import { hasLayout, layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import type { RunUiFacts } from '../ui/run-moments';
-import { barMemoAtStart, barOwedNow, hudTopShare, viewInputOf } from '../ui/hud-top';
+import { barMemoAtStart, barOwedNow, viewInputOf, windowView } from '../ui/hud-top';
 import type { BarKind, BarMemo } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow } from '../ui/window-rule';
 import type { WindowLayout } from '../ui/window-rule';
@@ -423,9 +423,13 @@ export function createCore(options: CoreOptions): Core {
    * camera's way back is over and never with a fight on hand. The rule itself is src/ui/hud-top.ts's (barOwedNow).
    */
   let bar: BarMemo = barMemoAtStart([]);
-  /** The window's view at 1.00x with the top HUD strip of a ring fight (work/CAMERA.md: hudTop, at the start and in every input view). */
+  /**
+   * The window's view at 1.00x with the top HUD strip of a ring fight (work/CAMERA.md: hudTop, at the start and
+   * in every input view) and the HUD's parts over the field (R82, ViewSize.hudOver: the rows of the slots).
+   * The rule itself is src/ui/hud-top.ts's (windowView).
+   */
   function viewNow(kind: BarKind = bar.told): ViewSize {
-    return viewOf(win.width / win.height, data, hudTopShare(lay, store.textSizePct(), kind));
+    return windowView(win, lay, data, store.textSizePct(), kind);
   }
   /** The input view: thousandths of L, whole numbers. */
   function viewInput(): InputBody {

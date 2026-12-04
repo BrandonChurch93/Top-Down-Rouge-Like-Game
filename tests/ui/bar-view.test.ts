@@ -8,7 +8,7 @@ import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { buildData, firstRideStart, levelId, ticksOf, viewOf, VIEW_UNITS_PER_L } from '../../src/sim/contract/index';
 import type { LevelId, State } from '../../src/sim/contract/index';
-import { barKindAhead, barKindOf, barMemoAtStart, barOwedNow, hudTopShare, viewInputOf } from '../../src/ui/hud-top';
+import { barKindAhead, barKindOf, barMemoAtStart, barOwedNow, hudTopShare, viewInputOf, windowView } from '../../src/ui/hud-top';
 import type { BarMemo } from '../../src/ui/hud-top';
 import { layoutWindow, textScales } from '../../src/ui/window-rule';
 import { makeCore, quietField, SEED, WINDOW_NAMES, windowOf } from '../app/helpers';
@@ -128,7 +128,8 @@ describe('the bar\'s view rule, handed out', () => {
           told++;
           expect(views().length).toBe(before + 1);
           const { tick: _tick, ...body } = views().at(-1)!;
-          expect(body).toEqual(viewInputOf(viewOf(win.width / win.height, core.data, hudTopShare(lay, BASE, kind))));
+          expect(body).toEqual(viewInputOf(windowView(win, lay, core.data, BASE, kind)));
+          expect(body.hudTop).toBe(viewInputOf(viewOf(win.width / win.height, core.data, hudTopShare(lay, BASE, kind))).hudTop);
         }
         expect(core.state()!.fightsDone.length).toBe(own.length);
         expect(told).toBe(tells);
