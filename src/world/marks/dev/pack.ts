@@ -11,11 +11,10 @@
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { levels, settingNumber } from '../../../data/index';
-import { addHazard, makeFixture, parseLevelId, viewOf } from '../../../sim/contract/index';
-import type { DamageClass, Shape, State } from '../../../sim/contract/index';
+import { addEnemy, addHazard, makeFixture, parseLevelId, viewOf } from '../../../sim/contract/index';
+import type { DamageClass, Enemy, Shape, State } from '../../../sim/contract/index';
 import { createLevelScene } from '../../../scenes/level/index';
 import { landCodeOf } from '../../../scenes/level/lands';
-import { PHASE_1_BODIES, placeBody } from '../../../scenes/level/dev/demo-state';
 import { install } from '../../index';
 import { PACK, packLane, packPlaces, packRing } from './pack-places';
 
@@ -34,8 +33,21 @@ const door = install('/assets/');
 const shared = await door.ready;
 const land = await door.enter('LA1');
 
-/** The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3). */
-const HOUND = PHASE_1_BODIES.find((b) => b.role === 'Pack Flanker' && b.form === 'regular')!;
+/**
+ * The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3: a Pack Flanker of the Light
+ * class), laid as the scene's own dev state lays a body. Its sizes and its health are the data's, by name.
+ * (The scene's dev folder is reached by no file outside it: tests/scenes/level/standins.test.ts.)
+ */
+function placeHound(state: State, x: number, y: number): Enemy {
+  const hp = settingNumber('hp_light');
+  return addEnemy(state, {
+    body: 'enemy_la1_gargoyle_hound', role: 'Pack Flanker', hpClass: 'Light', form: 'regular', owner: 'enemies',
+    pos: { x, y }, prev: { x, y }, vel: { x: 0, y: 0 },
+    radius: settingNumber('enemy_light_body_radius_L'), hurtRadius: settingNumber('enemy_light_hurt_radius_L'),
+    hp, maxHp: hp, spawnTick: 0, onScreenTick: 0, targetable: true, contact: true, contactClass: 'Graze',
+    slowMult: 1, stunUntil: 0, carriesGold: false, gone: false, status: {}, ai: {},
+  });
+}
 
 export interface Asked {
   /** The land whose floor is shown, by its code. */
@@ -66,7 +78,7 @@ function load(asked: Asked): { land: string; enemies: number; hazards: number; p
   if (asked.pack !== 'none') {
     for (const c of at) {
       for (const p of packPlaces(c.x, c.y)) {
-        const e = placeBody(state, HOUND, p.x, p.y);
+        const e = placeHound(state, p.x, p.y);
         // A frozen body, as the weapons' Freeze leaves one: stunned to the same tick, and shown as frozen.
         if (asked.pack === 'held') { e.stunUntil = tick * 2; e.shown = ['frozen']; }
       }
