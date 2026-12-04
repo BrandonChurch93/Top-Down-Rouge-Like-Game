@@ -4,7 +4,7 @@
 // still saves and loads") and the page hidden ("a test that hides the page in a run, ends it and opens it
 // again"). The export code's own tests are in export-code.test.ts.
 import { describe, expect, it } from 'vitest';
-import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, rideOf, ridesBegun, runIdOf, watchPageHidden, webDoor } from '../../../src/app/save/index';
+import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, rideOf, ridesBegun, runIdOf, settingRules, watchPageHidden, webDoor } from '../../../src/app/save/index';
 import type { Account, Json, PageLike, SaveDoor, SaveRules, Saves, Settlement, WebStore } from '../../../src/app/save/index';
 import { catalogue, levels, strings } from '../../../src/data/index';
 import { buildModules, hashState, resumeSim } from '../../../src/sim/index';
@@ -583,6 +583,72 @@ describe('a store that fails (exact-rules H2 and H7)', () => {
     expect(saves.account().gold).toBe(2);
     // The account in memory can still go out as a code (H7).
     expect(saves.exportCode()).toBe(exportCode(saves.account() as Account, rules));
+  });
+
+  // J12 (exact-rules l.218, "First launch without storage ... storage access throws or writes fail ... Set
+  // flashing Off then Ride ... settings take effect in memory and LA1.1 plays normally. No fake saved
+  // indicator") and H7 (l.131, "keep playing in memory"): the stores' half of BUILD-31, item 1 (b).
+  for (const [how, spoil] of [
+    ['its writes fail', (door: ReturnType<typeof faultyDoor>) => { door.failWrites = true; }],
+    ['its storage throws at every access', (door: ReturnType<typeof faultyDoor>) => { door.failReads = true; door.failWrites = true; }],
+  ] as const) {
+    it(`J12, a first launch whose store cannot save (${how}): a setting set takes effect in memory, of the account and of the device, and the ride begins and rides on in memory; nothing says saved`, async () => {
+      const store = lastingStore();
+      const door = faultyDoor(store.door());
+      spoil(door);
+      const saves = createSaves({ door, rules });
+      expect((await saves.open()).status).toBe('cannotSave');
+      // One setting of each place the plan's table saves to, and the scenario's own: flashing, set to its last choice.
+      const flashing = settingRules().find((rule) => rule.name === 'flashing')!;
+      const other = settingRules().find((rule) => rule.portable !== flashing.portable && rule.unit === 'flag')!;
+      expect(saves.setting(flashing.name)).toBe(flashing.initial);
+      expect(flashing.allows('off') && flashing.initial !== 'off').toBe(true);
+      expect((await saves.setSetting(flashing.name, 'off')).saved).toBe(false);
+      expect((await saves.setSetting(other.name, other.initial !== true)).saved).toBe(false);
+      expect(saves.setting(flashing.name)).toBe('off');
+      expect(saves.setting(other.name)).toBe(other.initial !== true);
+
+      // Ride: the ride is begun, not refused, and it is the same ride a page that saves would ride.
+      const sim = newRide(SEED + saves.rides());
+      const begun = await saves.beginRun(sim.saved());
+      expect(begun.saved).toBe(false);
+      expect(saves.hasRun()).toBe(true);
+      rideOn(sim, 0, 2);
+      expect((await saves.checkpoint(sim.saved(), 'pause')).saved).toBe(false);
+      const whole = newRide(SEED);
+      rideOn(whole, 0, 2);
+      expect(sim.hash()).toBe(whole.hash());
+      // No fake saved indicator, the settings stand through the ride, and the store holds nothing whole of it.
+      expect(saves.status()).toBe('cannotSave');
+      expect(saves.setting(flashing.name)).toBe('off');
+      expect(saves.setting(other.name)).toBe(other.initial !== true);
+      expect(store.kept.size).toBe(0);
+    });
+  }
+
+  it('J12 and H7: with no save in the way, Retry save puts the settings set in memory and the ride into the store', async () => {
+    const store = lastingStore();
+    const door = faultyDoor(store.door());
+    door.failWrites = true;
+    const saves = createSaves({ door, rules });
+    await saves.open();
+    const flashing = settingRules().find((rule) => rule.name === 'flashing')!;
+    const other = settingRules().find((rule) => rule.portable !== flashing.portable && rule.unit === 'flag')!;
+    await saves.setSetting(flashing.name, 'off');
+    await saves.setSetting(other.name, other.initial !== true);
+    const sim = newRide(SEED + saves.rides());
+    await saves.beginRun(sim.saved());
+    rideOn(sim, 0, 2);
+    const kept = sim.saved();
+    await saves.checkpoint(kept, 'pause');
+    door.failWrites = false;
+    expect((await saves.retry()).saved).toBe(true);
+    expect(saves.status()).toBe('saved');
+    const again = await openAgain(store.door());
+    expect(again.opened).toMatchObject({ status: 'saved', local: 'loaded', run: { kind: 'ready', why: 'pause' } });
+    expect(again.saves.setting(flashing.name)).toBe('off');
+    expect(again.saves.setting(other.name)).toBe(other.initial !== true);
+    expect(again.sim!.hash()).toBe(hashState(kept));
   });
 
   it('a store that cannot be read at launch is not overwritten by the ride in memory', async () => {
