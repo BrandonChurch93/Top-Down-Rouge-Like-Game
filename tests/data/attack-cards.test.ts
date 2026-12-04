@@ -7,6 +7,10 @@ import provenance from '../../src/data/provenance/attack-cards.json';
 
 const prov = provenance as unknown as { cards: { set: string; card: string; file: string; line: number; groundMark: { line: number } }[] };
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the attack cards', () => {
   it('gives every card once under its set, with a form of its set, its plan file and line, and the line its mark was read from', () => {
     expect(attackCards.cards.length).toBeGreaterThan(0);
@@ -39,7 +43,7 @@ describe('the attack cards', () => {
       expect(p.line, c.card).toBeGreaterThan(0);
       expect(p.groundMark.line, c.card).toBeGreaterThan(0);
     });
-  });
+  }, READS_MADE_DATA_MS);
 
   it('counts the cards with a mark and without as the cards themselves say (quality bar M9)', () => {
     const counts = groundMarkCounts();
@@ -60,7 +64,7 @@ describe('the attack cards', () => {
     expect(counts.enemy.withMark).toBe(enemy.withMark);
     expect(counts.kit.cards).toBe(kit.cards);
     expect(counts.kit.withMark).toBe(kit.withMark);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives every boss and giant card its attacks, each a card of the data', () => {
     const bosses = bossAttackCards();
@@ -79,5 +83,5 @@ describe('the attack cards', () => {
       }
     }
     expect(bossAttackCards('no such land')).toEqual([]);
-  });
+  }, READS_MADE_DATA_MS);
 });

@@ -7,6 +7,10 @@ import provenance from '../../src/data/provenance/sound-ends.json';
 const prov = provenance as unknown as { where: string; plan: string; cues: Record<string, { file: string; line: number; how: string; plan?: { file: string; line: number; row: string }[] }> };
 const facts = soundCues as unknown as Record<string, Record<string, string | number | null>>;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the sound ends', () => {
   it('gives every loop of the sound list, and no other cue, at least one line of a listed trigger, with its plan file and line', () => {
     const ids = Object.keys(soundCues);
@@ -30,7 +34,7 @@ describe('the sound ends', () => {
       expect(prov.cues[id]!.how.length, id).toBeGreaterThan(0);
     }
     expect(soundEnds.counts.lines).toBe(lines);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('ends a boss\'s lasting thing under words a sender says: a hazard\'s end bears a kit card\'s name and never a cue\'s id, a moment\'s end a cue of the same body or a short name', () => {
     const names = new Set(Object.values(kitCards).map((card) => card.name));
@@ -72,12 +76,12 @@ describe('the sound ends', () => {
     expect(hazards).toBeGreaterThan(0);
     expect(cueMoments).toBeGreaterThan(0);
     expect(shortNames).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('throws on a cue that is no loop', () => {
     expect(() => soundEndLines('no such cue of the plan')).toThrow(/hold no loop/);
     const plain = Object.keys(soundCues).find((id) => !soundCueIsLoop(id));
     expect(plain).toBeDefined();
     expect(() => soundEndLines(plain!)).toThrow(/hold no loop/);
-  });
+  }, READS_MADE_DATA_MS);
 });

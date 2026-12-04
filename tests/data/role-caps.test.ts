@@ -8,6 +8,10 @@ import viewsProvenance from '../../src/data/provenance/views.json';
 interface Named { file: string; line: number; how: string; raw?: string; words: string }
 const prov = (viewsProvenance as unknown as { roleCaps: { file: string; line: number; how: string; where: string; names: Record<string, Named> } }).roleCaps;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('how many roles a block of a level may hold', () => {
   const caps = roleCaps();
 
@@ -30,7 +34,7 @@ describe('how many roles a block of a level may hold', () => {
       expect([caps.words.caps, caps.words.event], name).toContain(p.words);
     }
     expect(caps.capstoneLevels.from).toBeLessThanOrEqual(caps.capstoneLevels.to);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('carries the plan\'s two sentences and the kinds that take a place, as the minute pattern\'s clause of the same line words them', () => {
     const clauses = (viewsProvenance as unknown as { minutePattern: { clauses: Record<string, number> } }).minutePattern.clauses;
@@ -40,5 +44,5 @@ describe('how many roles a block of a level may hold', () => {
     expect(raw).toContain(caps.words.event);
     expect(caps.eventKinds.length).toBeGreaterThan(0);
     for (const kind of caps.eventKinds) expect(caps.words.event, kind).toContain(kind);
-  });
+  }, READS_MADE_DATA_MS);
 });
