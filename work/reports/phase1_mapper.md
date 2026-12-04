@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 46 pushed: the reports to my fetch of 2:39 AM MT; main moved by addendum 019, not by a landing (Dec 4, 2026, 2:49 AM MT, read from the clock)
+
+OWED 46 is `agent/phase2-map` ba9c8608e4dab3ddfdbd903b87a00a58f7312e66, over rev 45's 91945097; it changes `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` is not moved. It was made on main f7132890.
+
+- COUNTS (MEASURED by the script that writes the file): 649 open rows of 995 ids; none new, none closed; 1 row under another wait than in rev 45 (O928, the lead to Brandon).
+- BY WAIT (MEASURED, the same script): nothing 224, the lead 207, another owner 133, Brandon 39, not owed 35, CONTRACT 4 8, the data 3, CONTRACT 3 0, UNKNOWN 0.
+- ROWS WITH NEW WORDS (MEASURED in the file): O944, O938, O945, O732, O936, O918, O928, O907, O937, O97.
+- MAILS SENT AFTER THE PUSH: the lead (OWED 46, the full sha). No owner's mail: no row came newly under nothing.
+- MAIN SINCE (MEASURED at my fetch of 2:48 AM MT): main is 6ca6efbcd4da471ed7565dbac5f83a64c6e626da, one commit over f7132890, "Addendum 019: a standard ring held at the cap": two files of `kit/addenda/` (MEASURED by `git show --stat`). It is not T38's landing: `trial/t38` aeaaa6a4 is not an ancestor of it (MEASURED). Neither branch of mine holds it yet; it is merged with the landed main at the landing mail.
+- THE LANDING PASS IS WRITTEN AND TRIED DRY, NOT LAID: read against `origin/trial/t38` as if it were the landed main (a reading only; the trial is merged into nothing of mine), all 33 revs of the closed list are ancestors of it, the 54 rows headed by t38's wait turn or close, and 28 more rows turn with them (each MEASURED by the dry script). None of it is in a pushed file until the landing mail names the landed main.
+- NOT DONE: rev 47 with the fetch of 2:48 AM MT (twelve heads moved) and addendum 019; the owners' mails to the lead and the lead's rulings to the owners are not held by me.
+- NEXT: rev 47; at t38's landing mail the landed main merged into both branches, tsc and the parts' tests on the merge alone, and both full shas in one mail.
+
 ## OWED rev 45 pushed: the reports to my fetch of 2:25 AM MT; a wrong row number in one mail of mine (Dec 4, 2026, 2:35 AM MT, read from the clock)
 
 OWED 45 is `agent/phase2-map` 919450974eaf5c9cdbaa1244eb4ec39d7879858d, over rev 44's 07b86299; it changes `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` is not moved. No landing since rev 43: main is f7132890; `trial/t38` aeaaa6a4 is on origin since my fetch of 2:25 AM MT and is merged into no branch of mine (MEASURED).
