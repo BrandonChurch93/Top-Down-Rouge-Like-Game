@@ -4,13 +4,18 @@
 // of Dec 3, 3:27 AM MT, MEASURED on agent/saves 00daab4). So every thing a pack of the list gives must be an
 // id the save's reader knows. A pack whose thing stands in another group turns this red with the group's
 // name: that name goes to the save's agent, who adds the group to `knownIds`.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { knownIds } from '../../src/app/save/account';
 import catalogue from '../../src/data/catalogue.json';
 import type { PackList } from '../../src/packs/list';
 import { inOrder } from '../../src/packs/list';
 import realList from '../../src/packs/pack-list.json';
 import samples from '../../src/packs/sample-list.json';
+
+// The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// reads a pack or a carried file names its own limit, of a minute at least, and stands on no default).
+const READ_MS = 60_000;
+vi.setConfig({ testTimeout: READ_MS });
 
 const groups = (catalogue as unknown as { groups: Record<string, { order: string[] }> }).groups;
 const groupsOf = (id: string): string[] => Object.keys(groups).filter((name) => groups[name]!.order.includes(id));

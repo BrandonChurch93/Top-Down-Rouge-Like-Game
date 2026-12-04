@@ -142,8 +142,20 @@ const EVENTS: readonly unknown[] = ['stampede', 'ring'];
  * lord's with the same word). A lane is a capsule or a box; a disc, a ring or a cone enters by no one line.
  */
 const bossLane = (h: Hazard): h is Hazard & { shape: Extract<Hazard['shape'], { kind: 'capsule' | 'box' }> } => h.owner === 'boss' && (h.shape.kind === 'capsule' || h.shape.kind === 'box');
-/** True when a mark that may carry chevrons stands in the state: an event's, or a boss's or a lord's lane. */
-export const eventMarks = (state: State): boolean => state.hazards.some((h) => h.phase === 'tell' && (EVENTS.includes(h.own['event']) || bossLane(h)));
+/**
+ * A cross-screen lane by the contract's own word, whatever its owner (the lead's ruling of Dec 3, 2026, 9:56 PM
+ * MT: `HazardMark.kind` 'stampede', src/sim/contract/types.ts, DANGER_MARK_KINDS; the Crow Sweep's band lays it,
+ * src/sim/enemies/crow.ts, lockSweep). The lane is the mark's own shape, the card's rectangle; null where the
+ * hazard has no such mark or the mark is no lane.
+ */
+const STAMPEDE_MARK = 'stampede';
+function markedLane(h: Hazard): Extract<Hazard['shape'], { kind: 'capsule' | 'box' }> | null {
+  const mark = h.mark;
+  if (mark === undefined || mark.kind !== STAMPEDE_MARK) return null;
+  return mark.shape.kind === 'capsule' || mark.shape.kind === 'box' ? mark.shape : null;
+}
+/** True when a mark that may carry chevrons stands in the state: an event's, a boss's or a lord's lane, or a lane marked as a stampede's. */
+export const eventMarks = (state: State): boolean => state.hazards.some((h) => h.phase === 'tell' && (EVENTS.includes(h.own['event']) || bossLane(h) || markedLane(h) !== null));
 const CHEVRON_PARTS = /backing|arrow/;
 const isChevronPart = (child: LayoutElement): boolean => CHEVRON_PARTS.test(child.name);
 
@@ -256,6 +268,19 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
       if (Math.abs(from.x - view.x) <= view.w / HALF && Math.abs(from.y - view.y) <= view.h / HALF) continue;
       const pin = entryOf(safe, from, to);
       if (pin !== null) add(pin);
+    } else {
+      // A lane marked as a stampede's that is neither the director's nor a boss's (one chevron a hazard, never
+      // two): the Crow Sweep's band. PICK (the lead's ruling of Dec 3, 2026, 9:56 PM MT, "by the same geometry as
+      // the boss's (first end off the screen ...)"; READ src/sim/enemies/crow.ts, laneOf: the hand cuts the lane
+      // at the view's own edge, so no band begins beyond the screen, and the capsule that hurts is drawn in by
+      // half the lane's width): the lane is run along the mark's rectangle from its first end, and it is "from
+      // off the screen" as the director's stampede is, where that end lies outside the HUD-safe rectangle; a band
+      // locked by a flock already inside it has none. To undo: ask the boss's test of the view here.
+      const lane = markedLane(h);
+      if (lane === null) continue;
+      const [from, to] = laneEnds(lane, num(h, 'dir'));
+      const pin = entryOf(safe, from, to);
+      if (pin !== null) add(pin);
     }
   }
   return out;
@@ -284,7 +309,7 @@ export const chestMarkerForm = (file: LayoutFile): LayoutElement | null => file.
 const ELITE_FORMS: readonly string[] = ['elite', 'namedElite'];
 /** The chests on the ground that are not opened, and the elites that stand. */
 export const chestsToFind = (state: State): { pos: { x: number; y: number } }[] => state.field.chests.filter((c) => !c.opened);
-export const elitesToFind = (state: State): { pos: { x: number; y: number } }[] => state.enemies.filter((e) => !e.gone && ELITE_FORMS.includes(e.form));
+export const elitesToFind = (state: State): { id: number; pos: { x: number; y: number } }[] => state.enemies.filter((e) => !e.gone && ELITE_FORMS.includes(e.form));
 
 /**
  * The ground the screen shows clear of the top strip, in L: the view's rectangle with the strip taken off its
@@ -299,9 +324,11 @@ export function inSight(view: State['view'], stripL: number = view.base.hudTop):
  * The arrows to the chests and the elites out of view, as elements to lay over the HUD: one for each whose
  * centre is off the screen (the PICK above), pinned on the HUD-safe rectangle's border and pointing off the
  * side it is pinned on. `stripShare` is the top strip as it stands on the screen (the row alone in the field);
- * with none given, the view's own.
+ * with none given, the view's own. `cued` names the elites whose coming cue the scene draws itself (the level's
+ * view, cuedBodies; the manager's BUILD-37, point 3 (c)): none of those has an arrow here, so that one cue stands
+ * where both would say it. A chest's arrow is no cue of the scene's.
  */
-export function guideMarkers(forms: { chest: LayoutElement | null; elite: LayoutElement | null }, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
+export function guideMarkers(forms: { chest: LayoutElement | null; elite: LayoutElement | null }, state: State, lay: WindowLayout, stripShare?: number, cued: readonly number[] = []): LayoutElement[] {
   const view = state.view;
   const stripL = stripShare === undefined ? view.base.hudTop : stripShare * view.base.h;
   const safe = hudSafe(view, stripL);
@@ -319,7 +346,7 @@ export function guideMarkers(forms: { chest: LayoutElement | null; elite: Layout
       out.push(marker);
     }
   };
-  add(forms.elite, ELITE_MARKER, elitesToFind(state), isChevronPart);
+  add(forms.elite, ELITE_MARKER, elitesToFind(state).filter((e) => !cued.includes(e.id)), isChevronPart);
   add(forms.chest, CHEST_MARKER, chestsToFind(state), () => true);
   return out;
 }

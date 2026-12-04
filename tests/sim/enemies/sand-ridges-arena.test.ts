@@ -12,7 +12,7 @@ import { barriersStep, lowerBarrier, raiseBarrier } from '../../../src/sim/field
 import { bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
 import { ruleInPlay, siteFree } from '../../../src/sim/enemies/landrule';
 import { RIDGE, RIDGE_CARRIERS, RIDGE_RULE, atBoundary, ridgeMeasures, ridges } from '../../../src/sim/enemies/ridges';
-import { makeBed } from './driver';
+import { makeBed } from './ridges-bed';
 import type { Bed } from './driver';
 
 const CARD = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';

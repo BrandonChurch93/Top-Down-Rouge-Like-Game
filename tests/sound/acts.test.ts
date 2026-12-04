@@ -2,11 +2,14 @@
 // the boss is fought in, and is the thing that brings its moment: the same ride with the act left out does not
 // say it. Whether a moment is asked for of the sound at all is the owed list's to hold (tests/sound/owed.test.ts):
 // an act whose sender is not on this tree yet is made all the same and says nothing.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { cuesOf, newMemory, signalsOf } from '../../src/sound/index';
 import { ACTS, actedRides } from './acts';
 import { bossRide, middleBosses } from './bosses';
 import type { BossRide } from './bosses';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 /** The ticks on which a ride asked for a cue. */
 function askedAt(ride: BossRide, cue: string): number[] {

@@ -56,6 +56,8 @@ const scene = createLevelScene();
 top.addChild(scene.root);
 scene.resize(width, height);
 let run: Sim | null = null;
+/** A committed replay ridden in the place of the page's own rider: its inputs by the step they were given at, its steps, and the steps played. Null: the page's rider. */
+let stored: { inputs: Map<number, InputBody[]>; steps: number; played: number; checkpoints: { tick: number; hash: string }[] } | null = null;
 
 /** The inputs of one step: a slow round on the field; every overlay answered with its first choice. */
 function inputs(state: State, hz: number): InputBody[] {
@@ -138,8 +140,56 @@ const sheetsLevel = {
   startRun(row: string, seed: number): { w: number; h: number } {
     if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
     run = createSim({ ...firstRideStart(), view: viewOf(width / height) }, seed, row as CapRowName, buildModules());
+    stored = null;
     scene.reset();
     return { w: run.state.view.w, h: run.state.view.h };
+  },
+  /**
+   * Start a committed replay (the whole file `sim.replay()` gave) in the place of the page's rider: its own
+   * start, seed and cap row, its inputs given at the steps they were recorded at (tools/lib/replay-run.mjs,
+   * playFile, does the same headless). The file's view must be this window's.
+   */
+  startReplay(file: { start: Parameters<typeof createSim>[0]; seed: number; capRow: string; buildCommit?: string; steps: number; inputs: (InputBody & { tick: number })[]; checkpoints: { tick: number; hash: string }[] }): { w: number; h: number; steps: number } {
+    if (!(CAP_ROW_NAMES as readonly string[]).includes(file.capRow)) throw new Error(`There is no cap row "${file.capRow}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
+    const view = viewOf(width / height);
+    if (file.start.view.w !== view.w || file.start.view.h !== view.h) throw new Error(`The replay's view is ${file.start.view.w} x ${file.start.view.h} L, this window's ${view.w} x ${view.h} L`);
+    run = createSim(file.start, file.seed, file.capRow as CapRowName, buildModules(), { buildCommit: file.buildCommit ?? '' });
+    const inputs = new Map<number, InputBody[]>();
+    for (const { tick, ...body } of file.inputs) inputs.set(tick, [...(inputs.get(tick) ?? []), body as InputBody]);
+    stored = { inputs, steps: file.steps, played: 0, checkpoints: file.checkpoints.map((c) => ({ tick: c.tick, hash: c.hash })) };
+    scene.reset();
+    return { w: run.state.view.w, h: run.state.view.h, steps: file.steps };
+  },
+  /**
+   * Where in a replay a body of `form` is in the act `state`: the file played once more with no scene and no
+   * picture, each such act once (its body, its card, the ticks of the rules' clock it lasts). A tool rides to
+   * these and looks only there.
+   */
+  actsIn(file: { start: Parameters<typeof createSim>[0]; seed: number; capRow: string; steps: number; inputs: (InputBody & { tick: number })[] }, form: string, state: string): { id: number; body: string; card: string; since: number; until: number }[] {
+    const sim = createSim(file.start, file.seed, file.capRow as CapRowName, buildModules());
+    const inputs = new Map<number, InputBody[]>();
+    for (const { tick, ...body } of file.inputs) inputs.set(tick, [...(inputs.get(tick) ?? []), body as InputBody]);
+    const out: { id: number; body: string; card: string; since: number; until: number }[] = [];
+    const told = new Set<string>();
+    for (let played = 0; played < file.steps && sim.state.run.end === null; played++) {
+      sim.step(inputs.get(played) ?? []);
+      for (const e of sim.state.enemies) {
+        if (e.form !== form || !e.act || e.act.state !== state) continue;
+        const key = `${e.id}:${e.act.since}`;
+        if (told.has(key)) continue;
+        told.add(key);
+        out.push({ id: e.id, body: e.body, card: e.act.card, since: e.act.since, until: e.act.until });
+      }
+    }
+    return out;
+  },
+  /** The replay's checkpoints against the run's own so far: how many the run has passed, and how many of them are the file's (same tick, same hash). */
+  held(): { passed: number; equal: number; of: number } | null {
+    if (stored === null) return null;
+    const mine = need().state.log.checkpoints;
+    let equal = 0;
+    for (let i = 0; i < mine.length; i++) if (stored.checkpoints[i] && stored.checkpoints[i].tick === mine[i].tick && stored.checkpoints[i].hash === mine[i].hash) equal++;
+    return { passed: mine.length, equal, of: stored.checkpoints.length };
   },
   /** Ride the run to `seconds` of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
   rideTo(seconds: number): { end: string; clockS: number; enemies: number; tick: number } {
@@ -150,7 +200,8 @@ const sheetsLevel = {
     for (let steps = 0; steps < 2 * seconds * hz; steps++) {
       if (sim.state.clock.tick >= seconds * hz) { end = 'reached'; break; }
       if (sim.state.run.end !== null) { end = 'runOver'; break; }
-      const report = sim.step(inputs(sim.state, hz));
+      if (stored !== null && stored.played >= stored.steps) { end = 'replayEnd'; break; }
+      const report = sim.step(stored !== null ? stored.inputs.get(stored.played++) ?? [] : inputs(sim.state, hz));
       scene.tick(sim.state, report.events);
     }
     return { end, clockS: sim.state.clock.tick / hz, enemies: sim.state.enemies.length, tick: sim.state.clock.tick };

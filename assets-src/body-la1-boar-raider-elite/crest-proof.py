@@ -37,22 +37,29 @@ def main():
     facts = json.load(open(os.path.join(P.OUT, 'FACTS.json')))
     ref = P.approved(sys.argv[1])
     upright = 'heightPx' in P.SPEC['reference']
-    rows, g = [], None
+    rows, g, got = [], None, {}
     for window in P.LABELS:
         f = next((s for s in facts['stills'] if s.get('window') == window and s.get('painter') == 'on'), None)
         if f is None:
             continue
         c = D.strip(window, 'crest', 1)
+        # the proof that the head travels: the strip's moments are not one picture again and again (body-common/differ.py)
+        D.differ.distinct(c, len(next(e for e in facts['stills'] if e.get('window') == window and e.get('part') == P.PART['part'] and e.get('strip') == 'crest' and e.get('zoom') == 1)['moments']), f'{D.NAMES[P.SHORT]}, {window}: the strip of the head on its own layer')
         g = c.getpixel((0, 0))
-        k = P.PART['size']['L'] * f['pxPerL'] / (ref.height if upright else ref.width)
-        r = ref.resize((max(1, round(ref.width * k)), max(1, round(ref.height * k))), Image.LANCZOS)
+        r = P.beside(ref, f, g, got)
         cell = Image.new('RGB', (r.width + 2 * P.PAD, c.height), g)
         cell.paste(r, (P.PAD, (c.height - r.height) // 2), r)
         rows.append(D.row_of([cell, c], g))
     big = D.strip('wide', 'crest', P.ZOOM)
     for i in range(CLIPS):
         rows.append(D.row_of([big.crop((big.width * i // CLIPS, 0, big.width * (i + 1) // CLIPS, big.height))], g))
-    P.save(D.sheet_of(rows, g), f'{D.NAMES[P.SHORT]} head on its own layer travelling between keys of the walk, the tell and the strike in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed {facts["seed"]}')
+    P.save(D.sheet_of(rows, g), f'{D.NAMES[P.SHORT]} head on its own layer travelling between keys of the walk, the tell and the strike in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed {facts["seed"]}', [
+        P.legend_rows(facts, f'; under them the wide window again at {P.ZOOM}00 percent, nearest pixel, a row a clip'),
+        P.legend_first(got),
+        P.same_rows(got, rows),
+        f"COLUMNS after the first figure, left to right, six moments a clip, in ticks of the clip (out/work/bodies/FACTS.json): {P.S.moments(next(e['moments'] for e in facts['stills'] if e.get('window') == 'wide' and e.get('part') == P.PART['part'] and e.get('strip') == 'crest' and e.get('zoom') == 1))}. Each six run from a key's first tick to its last and end on the next key's first tick: the head, on its own layer, travels between the two keys while the body under it holds its key.",
+        P.BUILT,
+    ])
 
 
 if __name__ == '__main__':
