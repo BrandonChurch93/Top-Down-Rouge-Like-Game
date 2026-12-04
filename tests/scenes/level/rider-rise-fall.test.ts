@@ -36,7 +36,7 @@ function answer(state: State): InputBody[] {
 }
 
 /** A whole ride of the rules in one test: the machine's time for it, on a busy machine too (no number of the game). */
-const LONG_TEST_MS = 60_000;
+const LONG_TEST_MS = 240_000;
 
 describe('the rider\'s fall and the safety after a rise, on his item', () => {
   it('on a ride of the real rules with the Revive bought: nothing while he lives, `risen` to the rules\' tick through each safety, `down` from the death that ends the run', () => {

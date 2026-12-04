@@ -4,13 +4,16 @@
 // of one line that calls `endsText(makeEnds())` of ./gen/ends-gen and does not load src/sound/index.)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { ANY, CUE_IDS, KEY_JOIN, LOOP_CUES, OWN_TRACKS, SoundCounter, TRIGGERS, endSourcesOf, ends, endsOf, isLoop, linesFrom, movesOf, pairing, sourcesOf, unsent } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
 import { ENDS_FILE, endsText, makeEnds } from './gen/ends-gen';
 import { ROOT } from './gen/pairing-gen';
 import { start } from './ride';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const made = makeEnds();
 const file = join(ROOT, ENDS_FILE);

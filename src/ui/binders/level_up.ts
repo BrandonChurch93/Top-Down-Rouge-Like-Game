@@ -7,7 +7,8 @@ import type { BindContext, Binder } from '../bind';
 import type { LayoutElement } from '../layouts';
 import { sizeAt } from '../text-size';
 import { nameOf, words } from '../words';
-import { bodyLines, partnerLine } from '../card-lines';
+import { bodyLines, partnerItems, partnerLine } from '../card-lines';
+import { showItem, shownItem } from '../item-art';
 import type { Line } from '../card-lines';
 
 export const screens = ['level_up', 'banish_confirm'] as const;
@@ -23,6 +24,7 @@ function cardParts(card: LayoutElement): Record<string, LayoutElement | undefine
   for (const el of kids(card)) {
     if (/ name$/.test(el.name)) out['name'] = el;
     else if (/ kind$/.test(el.name)) out['kind'] = el;
+    else if (/ art$/.test(el.name) && el.picture !== undefined) out['art'] = el;
     else if (/ rank words$/.test(el.name)) out['rankWords'] = el;
     else if (/ rank$/.test(el.name)) pips = kids(el);
     else if (/^badge /.test(el.name)) badges.push(el);
@@ -231,10 +233,16 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
     foot.align = 'left';
     if (lower.foot.size !== undefined) foot.size = lower.foot.size;
     const pattern = p.pictures.find((el) => el.name.startsWith(`${foot.name} `)) ?? p.pictures[0];
-    if (pattern !== undefined) card.children.push(...lower.pictures.map((box, i) => ({ ...structuredClone(pattern), box, name: `${foot.name} picture ${i + 1}` })));
+    // Each picture of the foot is a partner's own, in the line's order (the pattern's is its sample's).
+    const partners = partnerItems(c.kind, c.item);
+    if (pattern !== undefined) card.children.push(...lower.pictures.map((box, i) => { const made = { ...structuredClone(pattern), box, name: `${foot.name} picture ${i + 1}` }; if (partners[i] !== undefined) showItem(made, partners[i]); return made; }));
   }
   if (p['footRule']) { if (foot === undefined) p['footRule'].hidden = true; else if (lower.rule !== undefined && p['footRule'].box !== undefined) p['footRule'].box = p['footRule'].box.map((v, i) => (i === Y ? lower.rule! : v)); }
   const fallback = c.kind === 'heal' || c.kind === 'gold';
+  // The card's own picture: its item's. PICK (the composed files name a fallback's picture `art/cache/pickup_heal`
+  // and `pickup_gold`, SEEN in src/ui/layouts/level_up; no file of the plan names them): a fallback's picture
+  // is named by that pattern, so a place whose sample is an item never shows that item on a Heal or a Gold card.
+  if (p['art']) showItem(p['art'], fallback ? `${FALLBACK_ART}${c.kind}` : c.item ?? '');
   if (p['name']) setText(p['name'], fallback ? words(`run.card.fallback_${c.kind}_name`) : nameOf(c.item ?? ''));
   const element = c.kind === 'weapon' && c.item !== null ? (weapons[c.item] as unknown as { element?: string } | undefined)?.element : undefined;
   if (p['kind']) { if (element !== undefined) p['kind'].text_key = `card.element.${element.toLowerCase()}`; else p['kind'].hidden = true; }
@@ -250,6 +258,9 @@ function bindCard(card: LayoutElement, c: HandCard, land: number, form: CardForm
   // plate of `New`, and no `New` in the row).
   bindTags(card, p.badges, [fallback ? 'run.card.fallback_badge' : `run.card.badge_${c.kind}`, ...(c.isNew && !fallback ? [found ? FOUND : 'run.card.badge_new'] : []), ...(c.held ? ['run.card.badge_held'] : [])], form);
 }
+
+/** The head of the name of a fallback card's picture in the composed files (`pickup_heal`, `pickup_gold`). */
+const FALLBACK_ART = 'pickup_';
 
 /** The tag of a found weapon's loan (game-plan/GAME-PLAN-text.md l.142). */
 export const FOUND = 'run.card.badge_found';
@@ -279,6 +290,8 @@ function bindBuildStrip(elements: LayoutElement[], state: NonNullable<BindContex
     const copy = structuredClone(slot === undefined ? empty : filled);
     if (place.box !== undefined) copy.box = [...place.box];
     copy.name = slot === undefined ? place.name.replace(/,.*$/, ', empty') : place.name.replace(/,.*$/, `, ${slot.item}`);
+    // The slot's picture is the held thing's own (the pattern slot's is its sample's).
+    if (slot !== undefined) for (const k of each([copy])) showItem(k, shownItem(slot));
     if (slot !== undefined) setPips(kids(copy).filter((k) => / rank pip /.test(k.name)), slot.rank);
     return copy;
   });
