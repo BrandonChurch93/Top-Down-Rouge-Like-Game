@@ -1,5 +1,21 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 38: WORLD 15 in work with the 54 item icons; GIANTS STATE not taken; the register's count ruled (Dec 3, 2026, 7:29 PM MT, read from the clock)
+
+OWED rev 38 is `5d452aff` on `agent/phase2-map` (`work/OWED.md` alone, pushed 7:28 PM MT; MEASURED by `git ls-remote`: 5d452aff6e4140cb97819052007150129a64e5ff). Main is still fc03d98d (MEASURED by a fetch at 7:28 PM MT); `trial/t35` is at 5cf870e5 still, read only; `trial/t36` is not on origin at the fetch of 7:25 PM MT. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
+
+- Counts (MEASURED by the script): 575 open rows of 847 ids; 2 new (O846, O847), 0 closed, 1 move of a wait (O798), 6 open rows changed. By wait: nothing 223, the lead 183, another owner 110, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 37 held 573 open: nothing 223, the lead 181, another owner 110.
+- Read for it: the added lines of G3's, Q8's and Q1's reports between the fetches of 7:10 and 7:25 PM MT (some 10,000 characters).
+- WORLD 15 in work (Q1's report of 7:22 PM MT, `agent/world-sheets` 4d1a77c7, code 64143bc4: MEASURED the tip adds the report alone): O798 to the lead (the whole run is owed on `trial/t36`'s tip when the lead mails that sha: STATED by Q1); new O846 Q1 (which tool made the 31 source pictures is UNKNOWN; the lead); O402, O237, O796 (the kit's 0161133a taken; MEASURED by ancestry).
+- New O847 Q3B (GIANTS STATE not taken into WORLD 15, its proof files over the proof rule: MEASURED by Q1; nothing); O695 names it.
+- O500: the lead's ruling of 7:12 PM MT, STATED by G3's report of 7:13 PM MT; the lead's mail is not read by me.
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (14 pieces of the rows, 0 not found), the generator's asserts. No `npm test`, `tsc` or build by me: `agent/phase2-map` differs from main in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone, `agent/parts` in this report alone.
+
+FAULT, mine, mended before the run: the quotes' check found one piece that was no quotation (two quoted words stood either side of my own words); the row's words were laid again so that no quotation mark stands open over mine.
+
+NOT DONE: BUILD-22 to BUILD-36A are not on main under `work/manager/` (MEASURED at 7:25 PM MT). t35 has not landed. Laid on no row of its own: Q1's conditions (a) to (e) and its two picks of PACK.md.
+
 ## OWED rev 37: the register's count by the new rule; GIANTS STATE; the plate.row rev prepared (Dec 3, 2026, 7:14 PM MT, read from the clock)
 
 OWED rev 37 is `1dd66557` on `agent/phase2-map` (`work/OWED.md` alone, pushed 7:14 PM MT; MEASURED by `git ls-remote`: 1dd665574e8ce2d4234b6f98ae7745f4b01ae8bb). Main is still fc03d98d (MEASURED by a fetch at 7:14 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
