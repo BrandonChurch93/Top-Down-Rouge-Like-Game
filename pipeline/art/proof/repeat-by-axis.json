@@ -1,6 +1,6 @@
 {
   "made": "node src/world/sheets/dev/axis.mjs",
-  "head": "2313a98f8a611bd03734a12eb4e3cb5f895c76fc",
+  "head": "9a859fc72ff4eda1d035cebe9b990d52e4d4b876",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "times": 6,
@@ -27,6 +27,35 @@
       208
     ]
   },
+  "paint": {
+    "topLeft": [
+      208,
+      56,
+      40
+    ],
+    "topRight": [
+      216,
+      196,
+      48
+    ],
+    "bottomLeft": [
+      40,
+      72,
+      208
+    ],
+    "bottomRight": [
+      48,
+      200,
+      208
+    ]
+  },
+  "alpha": {
+    "topLeft": 255,
+    "topRight": 255,
+    "bottomLeft": 255,
+    "bottomRight": 255
+  },
+  "glass": false,
   "run": {
     "width": 96,
     "height": 24
