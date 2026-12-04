@@ -1,5 +1,140 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 4:27 AM MT. THE WALLS (agent/enemies-walls, for the walls' trial, not t38): the enemies' and the director's rules at a wall
+
+MANIFEST NOT MOVED. On 7eab6b62 (the handed-in agent/enemies), the rider-field's 32295f08 and the contract's a5513d97, merged. The
+branch holds B's laying (its own files) and my rules; it lands only in one trial with B's (B then D).
+Files of mine: `src/sim/director/index.ts`, `plan.ts`, `plan-of-level.ts`, `ring.ts` (new), `sweep.ts`;
+`src/sim/enemies/index.ts`, `crow.ts`, `skirmisher.ts`; tests `tests/sim/director/walls.test.ts` (new),
+`walls-ride.test.ts` (new), `ring.test.ts` (new), `crossing.test.ts` (new), `walled-levels.test.ts` (new),
+`minute-live.test.ts`, `caps.test.ts`, `solids.test.ts`; `tests/sim/enemies/walls.test.ts` (new), `crow.test.ts`.
+
+### What it holds, a thing a line
+
+1. STEERING (ENEMIES-behaviours.md l.25; BALANCE-feel.md l.332): every ordinary body is held at a wall; a
+   flier at the outer walls only. A body is held by the bounds (the contract's `insideBounds`, strict).
+2. SPAWNS (BALANCE-feel.md l.398): a place is legal where the body's whole circle is strictly inside the
+   walls and the field gives it back unmoved; else the next arc clockwise, else the arrival defers.
+3. THE RING (BUILD-40, 1): the whole count on the arcs inside the walls, in ranks at the bodies' own spacing,
+   none born on another, none nearer the knight than the ring stands; the mark is the born arcs, as deep as the
+   ranks, nothing past a wall; the gap on the born arc, on free floor, never facing a wall, never behind a pillar.
+4. THE AMBUSH (BUILD-40, 1; BALANCE.md l.340): a place past a wall or in a solid moves to free floor inside
+   before its ring is laid; each ring gets its body.
+5. THE WINDOW (BUILD-40, 1): an event with no place inside waits unsaid and is counted not held when its
+   window closes (`<kind>.noPlace`).
+6. THE CROSSING (the lead's (e); BUILD-41A 4 (a)): a Crow Sweep or a ground stampede is told only where both
+   ends lie inside the walls: at its end EVERY body stands its radius and `spawn_ring_margin_L` past the far
+   view edge as locked, strictly inside the walls, and leaves there; else the next edge clockwise (no draw
+   more); else it waits unsaid. No body of a crossing is in view pressed to a wall; none stands at a wall.
+   My head-row-alone pick for the far end is REPLACED by this.
+7. THE LANE AT A PARAPET (found on the way; the manager's sentence "On a Bridge a lane along its length has
+   both ends inside at every place" was NOT true of the build: a lane through a rider at a parapet had a part
+   of its width past the wall and was never told there): a lane with a part past a wall is slid across itself
+   to lie inside, the flock's and the ground group's alike (`slideInside`, sweep.ts).
+8. THE PLUNDERER (BUILD-40, 3): no gold runner and no gold event said where the level has walls; his row
+   counted not held once a level (`goldRunner.walled`); his lesson's beat on the first level that sends him
+   (LA1.7), held with the Swarmer alone beside him.
+9. WHICH LEVELS ARE WALLED: one source. My read of the made data's Map shape column is held equal, for every
+   level of the 80, to B's `walledLevel` and to a real field's `bounds !== null` (walled-levels.test.ts).
+
+### MEASURED
+
+- THE HANDED-IN TREE (a18e522c, and over it the commit that holds this file alone): bcbf298c (my rules, pushed
+  2:20 AM MT), then the merges of B's walls and addendum 019 32295f08, of the contract's a5513d97, and main
+  cdde0066 (the landed t38 20f1bbd5 and the manager's BUILD-43 to 45) which those two bring. MEASURED 4:22 to
+  4:27 AM MT, alone: tsc 0; the quick list (tests/sim/enemies, tests/sim/director, engine-math, no-clock,
+  land-rule-targets, sound/pairing, sound/owed and B's three camera tests) 136 files passed, 2255 passed,
+  0 failed, 1 todo, exit 0.
+- THE WHOLE RUN, ALONE, on a scratch that is never pushed (965e68a5: bcbf298c, B ROOM 2 b07b3c1d, the
+  contract's f92913df and origin/trial/t38 aeaaa6a4), ended 3:18 AM MT: npm test exit 0, 878 files passed,
+  13094 passed, 0 failed, 6 expected fail, 52 skipped, 12 todo, 1448.65 s; npm run build exit 0.
+  `npm run replay` on that scratch REFUSED 0 of 9 (the trial had not remade the rides: made on data set
+  882170ab..., the tree's 9c91791b...); on bcbf298c alone 7 of 7 equal (3:39 AM MT).
+- NOT MEASURED: a whole run on the handed-in tree itself (the lead's rule of 1:53 AM MT: the quick list and
+  tsc there, both counts named by tree). B's 32295f08 (addendum 019 is new in it) and the contract's a5513d97
+  are successors of the two shas the scratch's whole run held. `npm run replay` on the handed-in tree: NOT
+  MEASURED at this stamp (a run of it was stopped when the list's shas changed; run anew, its line by mail).
+- MERGE: tests/sim/rider/camera.test.ts conflicted; taken whole as B's 32295f08 has it. Every file under
+  tests/sim/rider, src/sim/rider and src/sim/field is equal to 32295f08's, and src/sim/contract to a5513d97's
+  (git diff, empty). The history holds an earlier merge of mine of B's 5ecc1377 and the contract's 155b71f2
+  (05446c38), both ancestors of the two listed shas.
+- THE HAND-IN'S FOUR MEASURES (walls-ride.test.ts, seed 20261202, on the handed-in tree): bodies past a wall
+  0; shut out 0; born in a solid or a gate 0; the stored ride of LA1.1 47 of 47 checkpoints equal, the end equal.
+
+### The table by level (walls-ride.test.ts prints it; seed 20261202)
+
+- the run of LA1.6: 17936 steps, death at tick 17755; born 591; born not strictly inside 0; born in a wall 0;
+  bodies past a wall 0; shut out 0; events started stampede 2, ring 1; not held goldRunner.walled 1; gold
+  runners born 0.
+- the walk of LA1.6: 36000 steps, wave second 600 of 600; born 657; 0; 0; 0; 0; events started stampede 2,
+  ring 3, ambush 3; not held goldRunner.walled 1; gold runners born 0.
+- the run of LA1.5: 10364 steps, death at tick 10344; born 253; 0; 0; 0; 0; events started stampede 1; not
+  held none; gold runners born 0.
+- the walk of LA1.5: 36000 steps, wave second 600 of 600; born 1794; 0; 0; 0; 0; events started stampede 4,
+  ring 3, ambush 3; not held none; gold runners born 0.
+- replays/la1-1-none-seed-3.json: 47 of 47 checkpoints equal, the end equal.
+- open LA1.1 LA1.2 LA1.4 LA1.7 LA1.10; walled LA1.3 LA1.5 LA1.6 LA1.8 LA1.9; no wall laid yet: none (STATED
+  from the scratch's whole run, the M9 line).
+
+### The whole clock on the five rides (a scratch measure, not kept)
+
+MEASURED on bcbf298c (the director's own bed: the real director, enemies and field, the contract's stubs for
+the rest, so nothing dies; seed 20261202; each ride the level's whole clock, 600 s of waves), 2:35 AM MT:
+
+- walked LA1.6: wave s 600; sweep: laid 3, bore none 0, bore fewer 0; ring: laid 3, bore none 0, bore fewer 0, bodies per L of arc 1.64 1.47 1.19 (densest 1.64); ambush: laid 3, bore none 0, bore fewer 0; not held {"goldRunner.walled":1,"stampede.noPlace":1}
+- walked LA1.5: wave s 600; sweep: laid 4, bore none 0, bore fewer 0; ring: laid 3, bore none 0, bore fewer 0, bodies per L of arc 0.75 0.66 0.60 (densest 0.75); ambush: laid 3, bore none 0, bore fewer 0; not held {}
+- the corner of LA1.6: wave s 600; ring: laid 3, bore none 0, bore fewer 0, bodies per L of arc 1.73 1.70 2.36 (densest 2.36); ambush: laid 3, bore none 0, bore fewer 0; not held {"goldRunner.walled":1,"stampede.noPlace":2}
+- the middle of LA1.5: wave s 600; sweep: laid 2, bore none 0, bore fewer 0; ring: laid 3, bore none 0, bore fewer 1, bodies per L of arc 0.85 1.00 0.97 (densest 1.00); ambush: laid 3, bore none 1, bore fewer 0; not held {}
+- the middle of LA1.6: wave s 600; sweep: laid 2, bore none 0, bore fewer 0; ring: laid 3, bore none 0, bore fewer 0, bodies per L of arc 0.46 0.51 0.55 (densest 0.55); ambush: laid 3, bore none 0, bore fewer 0; not held {"goldRunner.walled":1}
+- the open field of LA1.4: wave s 600; stampede: laid 5, bore none 0, bore fewer 0; ring: laid 3, bore none 0, bore fewer 0, bodies per L of arc 0.51 0.37 0.44 (densest 0.51); ambush: laid 3, bore none 0, bore fewer 0; not held {}
+
+- Bodies per L of arc: a ring's bodies over the length of the arcs it was born on, a line each ring. The
+  densest of a walled ride is the Courtyard's corner, 2.36 a L, beside the Open Field's 0.51: the whole count
+  stands in ranks on the arc the walls leave (BUILD-40, 1).
+- "bore fewer 1" (ring) and "bore none 1" (ambush) in the middle of LA1.5 are THE EVENT CAP, not the walls
+  (MEASURED by a probe, 2:51 AM MT): with a standing rider and nothing dying the bodies alive reach the cap's
+  450 at wave second 542; the third ring had room for 45, and the third ambush (told at 560 s, size 6) had
+  room for none. An event is told though the cap leaves it no room: on an Open Field too. QUESTION, my
+  pick: it stands (no line of the plan; in play the knight fights and the bed's 450 alive is not met); the
+  other reading (an event with no room waits unsaid, as one with no place) is built on a word.
+- STATED: `sweep` in a line is the scratch's own word for the crossing told on that level; walls-ride.test.ts
+  prints the same walked rides' count under the event's kind `stampede` (3 on LA1.6, 4 on LA1.5: equal).
+
+### What differs from the manager's reading, and what is not built
+
+- eventNotHeld: said by the contract's event `eventNotHeld { kind, why }` on the tick it is counted (`noPlace`,
+  `walled`), and kept in the director's own book by which the gold runner's row is said once a level. As ruled.
+- A ground stampede's bearing is drawn freely (no line of the plan names it). Beside a parapet only a lane
+  within a few degrees of the Bridge's length has both ends inside; the turn waits, drawing anew each tick,
+  until such a bearing comes (MEASURED on 6 seeds: told 0.5 s to 2 s after it fell due). QUESTION, my pick:
+  it stands; the other reading (a lane laid along the walls' own axis when the drawn one has no place) is
+  built on a word.
+- The gate's rev (the flight to a gate, the beat back on level 6, `sendGold`'s walled line dropped): NOT in
+  this rev; it rides the trial behind the walls'.
+
+### PICKS
+
+14 marked in this rev (146 in 22 files of mine in all on the handed-in tree):
+- src/sim/director/index.ts l.223: the arcs of a spawn and their order (BALANCE-feel.md l.398 names neither).
+- l.433: where an ambush's place moves ("to free floor inside"): into the walls first, then off a solid.
+- l.778: an event with no place waits unsaid, asked each tick of its window (ENEMIES-behaviours.md l.648).
+- l.950: the lead's, on BUILD-39 3 (d) (no gold event's copy on a walled level).
+- l.1117: how a stampede enters a level with walls (the edges in order, clockwise, no draw more).
+- l.1139: the slide's limit (BUILD-41A 4 (a) gives none): no further than the lane's own width.
+- l.1204: an event's body at the walls' seam (l.398 speaks of ordinary spawns only).
+- src/sim/director/ring.ts l.63: the ranks' spacing; l.129: how far "never faces a wall" is asked; l.147: where
+  the gap goes when the drawn bearing is refused.
+- src/sim/director/sweep.ts l.141: `slideInside`, the least slide that brings every body inside.
+- src/sim/enemies/crow.ts l.223: the flock's way out at its recovery (ENEMIES-behaviours.md l.118).
+- src/sim/enemies/index.ts l.1193: what a body does at the crossing's end; l.2048: the lead's of Dec 2.
+
+### NOT DONE
+
+- The gate's rev (agent/enemies-gate 868d2bcf): for the trial behind this one, handed in on the walls' landing.
+- No whole run on the handed-in tree itself (above).
+- The two QUESTIONS above (a ground stampede's bearing beside a parapet; an event told with no room at the
+  cap): my pick in each is that the build stands.
+
 ## Dec 4, 2026, 1:33 AM MT. ENEMIES 27b and ENEMIES 28 (for t38): the stored rides keep their hash; O875; the warning's clearing drops what outlives its body; O481's swap
 
 MANIFEST NOT MOVED. On ENEMIES 27 (3a2a585d). The revs, in order: 1bb5c62b7d372484cdcd8009aba9f63f7ebd7f4e
