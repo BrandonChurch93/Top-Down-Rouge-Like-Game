@@ -174,6 +174,11 @@ export interface Core {
   focusLost(): void;
   /** The steering of the devices, on the grid of the contract; sent when it changes. */
   steer(x: number, y: number): void;
+  /**
+   * The facing side the devices tell (R101, the input `face`: 1 right, -1 left; none takes it away); sent when
+   * it changes. Which side is the page's (src/app/inputs/face.ts).
+   */
+  face(side?: 1 | -1): void;
   /** Press a control of the screen showing, by its id (src/ui/controls.ts names them). */
   /**
    * `along`: where along a slider the press landed, from its left end to its right, none to all (a pointer's
@@ -348,6 +353,9 @@ export function createCore(options: CoreOptions): Core {
   let lessonBefore: LessonNow | null = null;
   let steering = { x: 0, y: 0 };
   let steerSent = { x: 0, y: 0 };
+  /** The facing side told by the devices and the one the ride was last sent (R101); none: no side. */
+  let facing: 1 | -1 | undefined;
+  let faceSent: 1 | -1 | undefined;
   let carry = 0;
   let oneSeed: number | null = null;
   let relay: { spec: WindowSpec; stepsLeft: number } | null = null;
@@ -532,6 +540,7 @@ export function createCore(options: CoreOptions): Core {
     held = [];
     queued = [];
     steerSent = { x: 0, y: 0 };
+    faceSent = undefined;
     carry = 0;
     relay = null;
     skipOwed = false;
@@ -1194,10 +1203,15 @@ export function createCore(options: CoreOptions): Core {
     }
     queued = later;
     // A replay plays its own inputs and no other: what the page gathered is dropped.
-    if (playback) { held = []; steering = { ...steerSent }; }
+    if (playback) { held = []; steering = { ...steerSent }; facing = faceSent; }
     if ((steering.x !== steerSent.x || steering.y !== steerSent.y) && state.run.end === null) {
       bodies.push({ type: 'steer', x: steering.x, y: steering.y });
       steerSent = { ...steering };
+    }
+    // R101: the told facing side, logged when it changes as the steer is; with no side it is taken away.
+    if (facing !== faceSent && state.run.end === null) {
+      bodies.push(facing === undefined ? { type: 'face' } : { type: 'face', side: facing });
+      faceSent = facing;
     }
     // The bar ahead is of another kind than the one told: its number is sent when no fight is on hand and the
     // camera's way back from the last one is over, so the view moves in no fight: the rule is src/ui/hud-top.ts's
@@ -1287,6 +1301,7 @@ export function createCore(options: CoreOptions): Core {
     if (wentAway !== null) return wentAway;
     // "always clear stale input" (l.195, I6): the loop moves no stick at this input (the contract's pick); the page does.
     steering = { x: 0, y: 0 };
+    facing = undefined;
     held.push({ type: BACKGROUND });
     const kept: { why: string | null } = { why: null };
     leaving = kept;
@@ -1429,6 +1444,7 @@ export function createCore(options: CoreOptions): Core {
     holding: () => waits,
     focusLost,
     steer(x, y) { steering = { x, y }; },
+    face(side) { facing = side; },
     shut: (control) => shut(control),
     saveStands: () => (saves === null ? null : saves.status()),
     act(control, along) {
