@@ -25,7 +25,7 @@ import type { Flight, Role, RoleKit, Frame } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import { strikeTheStandard } from '../../../src/sim/boss/warlord-la1';
-import { at, fightOf, loopOf, rideTo, roleFixture, tick, until, untilPhase } from './role-helpers';
+import { at, cardLane, fightOf, loopOf, rideTo, roleFixture, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 /** No measure of the game: the rounding two bodies that touch may differ by. */
@@ -685,7 +685,9 @@ describe('a shot and the walls of a map (ENEMIES-bosses.md l.154, l.156; ENEMIES
     const f = roleFixture(marksman, 'Marksman');
     const b = told(f, 'M1', 1);
     const lines = f.state.hazards.filter((h) => h.attack === kitCard('M1').name && h.phase === 'tell' && h.shape.kind === 'capsule');
-    const ends = lines.map((h) => (h.shape.kind === 'capsule' ? { x: h.shape.x1, y: h.shape.y1 } : { x: 0, y: 0 }));
+    // Each card's line, end to end: what is told is the STAND-IN, drawn in at its far end by half the
+    // line's width so that nothing of it reaches past the wall (cardLane; the lead's ruling of BUILD-36, 2).
+    const ends = lines.map((h) => cardLane(h)).map((l) => ({ x: l.x1, y: l.y1 }));
     const cut = endsOf(f, b, ends);
     // The line on the rider runs straight at the wall: it ends there, and is shorter than to the ring's wall.
     expect(cut).toBeGreaterThan(0);

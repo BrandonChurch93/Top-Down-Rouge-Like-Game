@@ -6,7 +6,8 @@ import { kitCardNumber } from '../../../src/data/index';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
 import { stoneOnStone } from '../../../src/sim/boss/skylord-la1';
-import { NEAR, awayFrom, events, hazardById, inside, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
+import { NEAR, awayFrom, cardLane, events, hazardById, inside, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
+import type { Hazard } from '../../../src/sim/contract/index';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -21,13 +22,11 @@ const plain = (strong = false): F => roleFixture(skylord, 'Skylord', strong);
 const own = (f: F) => skylordOwn(f.fight);
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
 const far = (a: P, b: P) => Math.hypot(a.x - b.x, a.y - b.y);
-const capsule = (h: { shape: unknown }) => structuredClone(h.shape) as Capsule;
-/** Where a lane's mark ends: the far rim of its round end, on its middle line. */
+/** The card's lane, end to end (role-helpers.ts, cardLane: the box in the mark; the told shape is the STAND-IN drawn in at both ends). */
+const capsule = (h: Hazard): Capsule => cardLane(h);
+/** Where a lane's mark ends: the card's lane's far end, on its middle line. */
 function endOf(s: Capsule): P {
-  const length = Math.hypot(s.x1 - s.x0, s.y1 - s.y0);
-  const ux = length > 0 ? (s.x1 - s.x0) / length : 1;
-  const uy = length > 0 ? (s.y1 - s.y0) / length : 0;
-  return { x: s.x1 + ux * s.r, y: s.y1 + uy * s.r };
+  return { x: s.x1, y: s.y1 };
 }
 /** How far along a lane's middle line a place is, from the lane's start, and how far beside it. */
 function onLine(s: Capsule, p: P): { along: number; aside: number } {
@@ -58,7 +57,8 @@ function bait(f: F) {
   expect(own(f).phase).toBe('tell');
   expect(own(f).attack).toBe('swoop');
   const h = hazardById(f, own(f).hazard);
-  return { block, h, lane: capsule(h), rider: { ...f.state.rider.pos }, from: { ...f.body.prev } };
+  // `lane` is the card's lane, end to end; `told` is the shape as it locked (the STAND-IN, inside those ends).
+  return { block, h, lane: capsule(h), told: structuredClone(h.shape), rider: { ...f.state.rider.pos }, from: { ...f.body.prev } };
 }
 
 describe('Stone on Stone, Sees (LA1 l.121)', () => {
@@ -85,10 +85,10 @@ describe('Stone on Stone, Sees (LA1 l.121)', () => {
 
   it('takes no tell away: the cut lane tells for skylord.swoop.tell_s, and its way-out check is asked on the mark as it is drawn', () => {
     const f = gargoyle();
-    const { h, lane } = bait(f);
+    const { h, told } = bait(f);
     expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(n(f, 'skylord.swoop.tell_s') + n(f, 'boss_first_loop_extra_tell_s')));
     const asked = f.calls.wayOut[f.calls.wayOut.length - 1]!;
-    expect(asked.marks).toEqual([lane]);
+    expect(asked.marks).toEqual([told]);
   });
 
   it('a lane that is drawn through no block runs from wall to wall, as the kit\'s', () => {
@@ -230,11 +230,14 @@ describe('Stone on Stone, Never (LA1 l.124)', () => {
 
   it('the shortened lane always shows where the dive stops: the mark stands as it locked through the wind-up, and what hurts in the dive never passes its end', () => {
     const f = gargoyle();
-    const { h, lane } = bait(f);
+    const { h, lane, told } = bait(f);
     const length = onLine(lane, endOf(lane)).along;
+    // The told shape lies inside the card's lane: its far rim is the lane's end, where the dive stops.
+    const shown = told as Capsule;
+    expect(onLine(lane, { x: shown.x1, y: shown.y1 }).along + shown.r).toBeCloseTo(length, 9);
     until(f, () => {
       if (h.phase !== 'tell') return true;
-      expect(h.shape).toEqual(lane);
+      expect(h.shape).toEqual(told);
       return false;
     }, 'the tell ends');
     let live = 0;
@@ -321,6 +324,7 @@ describe('Stone on Stone, the stronger form (LA1 l.126): a block can stop either
     const ring = f.fight.ring!;
     const a = capsule(first);
     const b = capsule(second);
+    const toldSecond = structuredClone(second.shape);
     expect(own(f).stop).toBe(-1);
     expect(own(f).secondStop).toBe(block.id);
     expect(far({ x: a.x1, y: a.y1 }, ring)).toBeCloseTo(ring.r, 9);
@@ -329,7 +333,7 @@ describe('Stone on Stone, the stronger form (LA1 l.126): a block can stop either
     expect(f.state.clock.tick).toBe(first.endAt);
     expect(own(f).crashed).toBe(false);
     expect(own(f).stop).toBe(block.id);
-    expect(second.shape).toEqual(b);
+    expect(second.shape).toEqual(toldSecond);
     until(f, () => own(f).phase === 'perch', 'the second dive ends');
     expect(f.state.clock.tick).toBe(second.endAt);
     expect(own(f).crashed).toBe(true);

@@ -24,8 +24,8 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCard, proseNumber } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
-import { addEnemy, firstHit, moveRound, placeFree, solidNormal, solidsOf } from '../contract/index';
-import type { AnyShape, BossFight, Bounds, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, State, Tick, Vec } from '../contract/index';
+import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidNormal, solidsOf } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -73,6 +73,13 @@ export interface Role<K extends RoleKit = RoleKit> {
   rest(state: State, ctx: Ctx, fight: BossFight, body: Enemy, seconds: number): void;
   hit?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): void;
   died?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
+  /**
+   * The kit card a word of the role's loop belongs to (a joint's `next`, Interlude.next): the code of the
+   * card of an attack's word, and of a word that names a part of one card (the Skylord's `recovery`, the
+   * Rookery Call's); '' for a word of no card (`rest`, `opening`, `perch`, `flight`) and for no word of the
+   * loop. `stamped` gives it to every role of the kit.
+   */
+  cardOf?(word: string): KitCardCode | '';
 }
 
 /**
@@ -106,18 +113,21 @@ export function sayCard(fight: BossFight, key: string, cards: Readonly<Record<st
 /**
  * A role whose every call ends with the contract's words on what it laid and plays: the hazards stamped
  * (`stampHazards`) and the bag's card said (`sayCard`). `cards` gives the kit card of each attack word of
- * the role's bag.
+ * the role's bag; `parts`, the attack word of each word of its loop that names a part of one card. Both are
+ * the role's `cardOf`.
  */
-export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record<string, KitCardCode>>): Role<K> {
+export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record<string, KitCardCode>>, parts: Readonly<Record<string, string>> = {}): Role<K> {
   const { begin, move, rest, hit, died } = role;
   const codes = Object.values(cards);
   const key = role.key;
+  const codeOf = (word: string): KitCardCode | '' => (Object.hasOwn(cards, word) ? cards[word] : undefined) ?? '';
   const say = (state: State, fight: BossFight): void => {
     stampHazards(state, codes);
     sayCard(fight, key, cards);
   };
   const out: Role<K> = {
     ...role,
+    cardOf: (word) => codeOf(Object.hasOwn(parts, word) ? parts[word]! : word),
     begin(state, ctx, fight, body) {
       begin.call(role, state, ctx, fight, body);
       say(state, fight);
@@ -852,28 +862,74 @@ export function stepBody(ctx: Ctx, body: Enemy, move: () => void): void {
   body.vel.y = (body.pos.y - body.prev.y) * ctx.data.stepHz + 0;
 }
 
+/** A lane's middle line as a role keeps it: its two ends and its length. */
+export interface LaneLine { x0: number; y0: number; x1: number; y1: number; length: number }
+
 /**
- * The leading part of a travelling body on its lane: a band as wide as the lane and `deep` long whose front
- * stands `front` along the lane from its start (l.155; the card S1 gives its own depth).
- * PICK (l.155 "a band as wide as the lane" names no shape): a capsule. Where the band is deeper than half the
- * lane's width it lies along the lane with the lane's half width as its radius; a shallower band lies across
- * the lane with half its depth as its radius (the frame's own leading edge).
+ * STAND-IN (BUILD-36 1 (e), second form; the lead's words of Dec 3, 2026, 5:25 and 5:27 PM MT: "what hurts,
+ * what is told and what the way-out asks is a capsule as wide as the lane, drawn in at both ends so it
+ * reaches past neither end of the card (the four corners short)"): the part of a lane from `back` to `front`
+ * along it, as wide as the lane, cut at the lane's own two ends. The plan's shape is the rectangle ("nothing
+ * of a lane hurts beyond its card's rectangle"; GAME-PLAN-settings.md l.133); the contract's box replaces
+ * this capsule when the lead mails that every reader takes a box. Until then the card's rectangle rides in
+ * the hazard's mark as a box for the paint (`laneBox`).
+ * PICK (ENEMIES-bosses.md l.155 "a band as wide as the lane" names no shape, and no reader of a hazard's
+ * shape takes a box yet): a capsule that lies inside the rectangle. Where the part is at least as long as
+ * the lane is wide it lies along the lane with the lane's half width as its radius, its two rims on the
+ * part's two ends; a shorter part lies across the lane with half its length as its radius.
  */
-export function leadingBand(lane: { x0: number; y0: number; x1: number; y1: number; length: number }, wide: number, deep: number, front: number): Shape {
+export function bandOn(lane: LaneLine, wide: number, back: number, front: number): Shape {
   const ux = lane.length > 0 ? (lane.x1 - lane.x0) / lane.length : 1;
   const uy = lane.length > 0 ? (lane.y1 - lane.y0) / lane.length : 0;
-  const fx = lane.x0 + ux * front;
-  const fy = lane.y0 + uy * front;
+  // Nothing of it behind the lane's start or beyond its end.
+  const to = Math.min(Math.max(front, 0), lane.length);
+  const from = Math.min(Math.max(back, 0), to);
+  const deep = to - from;
+  const fx = lane.x0 + ux * to;
+  const fy = lane.y0 + uy * to;
   const half = wide / 2;
   if (deep >= wide) {
-    // Along the lane: the caps' rims are the band's front and back.
-    return { kind: 'capsule', x0: fx - ux * (deep - half), y0: fy - uy * (deep - half), x1: fx - ux * half, y1: fy - uy * half, r: half };
+    // Along the lane: the caps' rims are the part's front and back.
+    return { kind: 'capsule', x0: fx - ux * (deep - half) + 0, y0: fy - uy * (deep - half) + 0, x1: fx - ux * half + 0, y1: fy - uy * half + 0, r: half };
   }
   const r = deep / 2;
   const cx = fx - ux * r;
   const cy = fy - uy * r;
   const side = Math.max(0, half - r);
-  return { kind: 'capsule', x0: cx + uy * side, y0: cy - ux * side, x1: cx - uy * side, y1: cy + ux * side, r };
+  return { kind: 'capsule', x0: cx + uy * side + 0, y0: cy - ux * side + 0, x1: cx - uy * side + 0, y1: cy + ux * side + 0, r };
+}
+
+/**
+ * The leading part of a travelling body on its lane: a band as wide as the lane and `deep` long whose front
+ * stands `front` along the lane from its start (l.155; the card S1 gives its own depth). On the travel's
+ * first ticks, while the front has gone less than `deep`, the band is cut at the lane's start: nothing of it
+ * hurts behind the card's near end (BUILD-36; the lead's word of Dec 3, 2026, 5:25 PM MT: "the band is cut
+ * at the lane's start ... its depth, its width and its place at the front are otherwise untouched").
+ */
+export function leadingBand(lane: LaneLine, wide: number, deep: number, front: number): Shape {
+  return bandOn(lane, wide, front - deep, front);
+}
+
+/** A whole lane as it is told and as the way-out check asks it: the STAND-IN of `bandOn`, end to end. */
+export function laneTold(lane: LaneLine, wide: number): Shape {
+  return bandOn(lane, wide, 0, lane.length);
+}
+
+/**
+ * What a thing that flies or rolls a line hurts on a tick: the part it went through since the last tick,
+ * from `was` to `is` along the line, with half its width before and behind it as its body, and nothing of it
+ * behind the line's start or beyond its end (the STAND-IN of `bandOn`).
+ */
+export function flownPart(lane: LaneLine, wide: number, was: number, is: number): Shape {
+  return bandOn(lane, wide, was - wide / 2, is + wide / 2);
+}
+
+/**
+ * The card's rectangle of a lane, for the paint: a box from the lane's start to its end, as wide as the
+ * card (contract 3, H1; shapeBox). It rides in the hazard's mark while what hurts is the STAND-IN.
+ */
+export function laneBox(lane: LaneLine, wide: number): BoxShape {
+  return shapeBox(lane.x0, lane.y0, lane.x1, lane.y1, wide / 2);
 }
 
 // A signature's beats, stands and ground are beat.ts's; their types are given on from here.

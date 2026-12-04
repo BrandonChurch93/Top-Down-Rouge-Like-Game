@@ -172,6 +172,15 @@ export interface BeatSeams {
   /** Every tick of a beat under way, after its clock moved. */
   beatTick?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, now: BeatNow): BeatEnd | null;
   /**
+   * The role's word on the tick a beat is laid, once a beat: its marks lie, the bag holds it, and no tick of
+   * it has been stepped (`beatTick` is first called on the tick after). An answer of `beat` or of `hit` is
+   * no beat yet: the role may refuse it (no way out, LR29), or keep it waiting to the next joint; this word
+   * is said of the beat that is laid, on the tick it is, wherever it came from (a joint, a waiting answer, a
+   * hit). `now` is the beat's tell, from this tick to the tick its strike begins. A stand is no beat; a beat
+   * that skips (Beat.skip) is not laid. The signature writes its own key only.
+   */
+  beatLaid?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, now: BeatNow): void;
+  /**
    * Every hit on the role's own body that leaves it alive; `now` is the beat under way, or null. A BeatEnd
    * ends the beat under way; with none under way the role stands open as it says. A Beat is played at once.
    * Either waits for the end of an attack of the kit that is under way (its tell and its strike).
@@ -352,7 +361,7 @@ export function beats(host: BeatHost) {
   }
 
   /** A beat begins: its marks lock. */
-  function lay(state: State, ctx: Ctx, fight: BossFight, beat: Beat, next: string, instead: boolean): void {
+  function lay(state: State, ctx: Ctx, fight: BossFight, self: Enemy, beat: Beat, next: string, instead: boolean): void {
     const own = host.bag(fight);
     // A beat that takes the place of one under way, in its tell under the ground: the body is up first.
     if (own.inter) surface(state, fight, own.inter);
@@ -403,6 +412,9 @@ export function beats(host: BeatHost) {
     own.until = liveAt;
     if (beat.face !== null) own.aim = beat.face;
     if (beat.openS > 0) setOpen(state, ctx, fight, true, tick + ctx.ticks(beat.openS));
+    // The beat is laid: the signature is told on this very tick (BeatSeams.beatLaid).
+    const now = nowOf(own);
+    if (now) host.seams(state)?.beatLaid?.(state, ctx, fight, self, now);
   }
 
   /** The body has come to where it stands: the stand's opening starts. */
@@ -509,7 +521,7 @@ export function beats(host: BeatHost) {
         return true;
       }
       if (fits(state, ctx, fight, queued)) {
-        lay(state, ctx, fight, queued, next, must || queued.instead);
+        lay(state, ctx, fight, body, queued, next, must || queued.instead);
         return true;
       }
     }
@@ -527,7 +539,7 @@ export function beats(host: BeatHost) {
       // No way out of the beat (LR29): the plain attack where the beat asks it (l.144), else the kit's own.
       return (must || beat.instead) && beat.elsePlain === true && (host.plain?.(state, ctx, fight, body, next) ?? false);
     }
-    lay(state, ctx, fight, beat, next, must || beat.instead);
+    lay(state, ctx, fight, body, beat, next, must || beat.instead);
     return true;
   }
 
@@ -640,7 +652,7 @@ export function beats(host: BeatHost) {
         if (!fits(state, ctx, fight, answer)) return;
         spendMarks(state, it);
         if (fight.open) setOpen(state, ctx, fight, false, state.clock.tick);
-        lay(state, ctx, fight, answer, it.next, it.instead || answer.instead);
+        lay(state, ctx, fight, body, answer, it.next, it.instead || answer.instead);
         return;
       }
       if (it || host.busy(state, fight)) {
@@ -650,7 +662,7 @@ export function beats(host: BeatHost) {
       if (isBeat(answer)) {
         if (!fits(state, ctx, fight, answer)) return;
         const word = host.cut(state, ctx, fight, body);
-        lay(state, ctx, fight, answer, word, answer.instead);
+        lay(state, ctx, fight, body, answer, word, answer.instead);
         return;
       }
       // PICK (the land cards' "open ... from that hit" name no place the loop is taken up at; as the pick of
