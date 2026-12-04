@@ -13,7 +13,8 @@ together (NEAR px of the still), with ROOM px of the still round them. The still
 a step of a committed replay (field_stills.mjs); the only thing held back for the stand-in still is the kit's
 13 frames of the shared pack. Nothing was generated; only letters and lines are added. Writes
 assets-src/ui-kit/proof/Dusk Knight - kit field in a run, <what>, painted beside the stand-in in the four
-windows - WxH.png, or .webp where the PNG is over HEAVY bytes. Needs Pillow, numpy, scipy. Reads no clock and
+windows - WxH.png (where the folder holds the pair of fewer windows, as a ride of one window gives it, those
+windows are named instead), or .webp where the PNG is over HEAVY bytes. Needs Pillow, numpy, scipy. Reads no clock and
 no random number.
 """
 import glob, json, os, sys
@@ -71,10 +72,15 @@ def main():
         raise SystemExit(__doc__)
     stills, tree = sys.argv[1], sys.argv[2]
     show = json.load(open(os.path.join(ROOT, 'config', 'showcase.json')))
-    windows = [w for w in WINDOWS if isinstance(show['windows'].get(w), dict)]
+    judged = [w for w in WINDOWS if isinstance(show['windows'].get(w), dict)]
     made = []
     for asked in sys.argv[3:]:
         step, what = asked.split('=', 1)
+        # the windows whose pair of stills lies in the folder: all four, or those a ride of one window gives
+        windows = [w for w in judged if all(os.path.exists(os.path.join(stills, f'field-s{step}-{w}-{word}.png')) for word in ('painted', 'standin'))]
+        if not windows:
+            raise SystemExit(f'step {step}: no pair of stills in {stills}')
+        where = 'the four windows' if len(windows) == len(judged) else ' and '.join(WINDOWS[w] for w in windows)
         rows = [row_of(stills, step, w) for w in windows]
         wide = max(max(t.width + sum(GAP + c.width for _, c in cuts), 0) for _, t, cuts in rows)
         head = [f'Dusk Knight: the field\'s numbers and an enemy\'s health mark in a run, {what}. Nothing here was generated.', tree]
@@ -95,7 +101,7 @@ def main():
                 sheet.paste(c, (x, y + LEAD))
                 x += c.width + GAP
             y += max([thumb.height] + [c.height + LEAD for _, c in cuts]) + GAP
-        stem_of = lambda size: os.path.join(HERE, 'proof', f'Dusk Knight - kit field in a run, {what}, painted beside the stand-in in the four windows - {size}')
+        stem_of = lambda size: os.path.join(HERE, 'proof', f'Dusk Knight - kit field in a run, {what}, painted beside the stand-in in {where} - {size}')
         for old in glob.glob(stem_of('*') + '.*'):
             os.remove(old)
         stem = stem_of(f'{W}x{H}')

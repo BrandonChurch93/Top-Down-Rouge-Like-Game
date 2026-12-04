@@ -4,6 +4,18 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## O238, one pair from a judged ride of Seed 20261202 (8:06 to 8:10 PM MT, Dec 3, 2026)
+
+The lead, 8:06 PM MT: O238 is closed for the kit when the rev has ridden a whole run; the stand-in list's two rows are the scene agent's, PACK.md l.255 the sheets' painter's; the three faults go to the marks' painter's pick and the camera's measure (O845); "If your tool can play one of the four judged rides under judged/ ..., add one pair from it".
+
+- IT CAN: `node tests/world/kit/field_stills.mjs --replay judged/la1-1-none-seed-20261202-wide.json --steps 34882 --window wide --out out/work/stills/kit-field-judged`: 2 stills, exit 0, 86 checkpoints met each (painted sha256 b445dc744bfd, stand-in 7401e856d3f0). The step: six on from step 34876 of that ride, where an elite Boar Raider and the Ironclad Captain are hit at one step (found by the same probe).
+- `assets-src/ui-kit/proof_field_run.py`: where the folder holds the pair of fewer windows than the four, the sheet's rows and its name are those windows (a judged ride is one window's). The sheet of step 12116 made again by it is byte for byte the committed one.
+- THE SHEET: `proof/Dusk Knight - kit field in a run, an elite Boar Raider and the Ironclad Captain at step 34882 of the judged ride of the wide window, painted beside the stand-in in the wide window - 3352x750.png` (1,366,026 bytes, a PNG). MEASURED: 8,099 px of the two stills differ, in 4 places.
+- SEEN: two health marks painted (the Captain's at the left under the HUD's slots, the elite's) and five figures in the kit's digits (120, and 7, 7 3, 11 and 7 over the crowd); no stand-in bar or stroked digit left in the painted still.
+- A FRESH EYE WOULD FAULT (in both stills, so the place's and not the pictures'): the figures over the crowd lie on one another (7, 73, 11: overlap). No figure is seen over the Captain though he is hit at step 34876; UNKNOWN why (the HUD's slots lie right over his mark).
+- MEASURED: tests/world/kit, engine-math, no-clock 11 files, 89 passed; `npm run marks` PASS, 349 pictures. No whole run: it rides the plate.row rev's.
+
+
 ## O238 in a run: the numbers and an enemy's health mark, painted beside the stand-in, on main 5c18b0b9 (7:44 to 8:01 PM MT, Dec 3, 2026)
 
 The lead, 7:43 PM MT: t35 is on main at 5c18b0b9, O238 can go on; merge origin/main before the next rev.
