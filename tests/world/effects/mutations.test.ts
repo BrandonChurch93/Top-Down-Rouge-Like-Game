@@ -2,7 +2,7 @@
 // sector, the steel line's pulse on its circle. Each is a function of its item and of the sink's `now`; the
 // trail also of what it laid before in the same picture, so that its stamps hold the ground's cap as one.
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../src/contracts/world';
 import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
@@ -13,6 +13,11 @@ import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel
 import trailPart from '../../../assets-src/fx-trail/part.json';
 import trailPieces from '../../../assets-src/fx-trail/pieces/index.json';
 import { ROOT, buildPart, readPart, sharpest } from '../../../pipeline/art/pack.mjs';
+
+// Every test of this file reads a carried file, the pack's register or the data: its time limit is a named number of its own (the lead's
+// rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
+const CARRIED_FILE_MS = 60_000;
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number; add: boolean; ax: number; ay: number };
 /** A sink that keeps what is laid in it, for as many pictures as it is given. */

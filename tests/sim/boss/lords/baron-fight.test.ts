@@ -1,10 +1,17 @@
 // The Drowned Baron's fight as a whole (game-plan/ENEMIES-lords.md l.205 to l.215): the tests every lord is
 // put to (lord-suite.ts), and what is his alone: no helpers, and no reset at a gate.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { baronAnswer } from './baron-answers';
 import { at, enter, lordFixture, own, toGate, until } from './helpers';
 import { inRange, lordSuite } from './lord-suite';
 import { planCard } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const SECTION = 'Blighted Mire: The Drowned Baron';
 const LAND = 3;

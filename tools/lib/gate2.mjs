@@ -1168,6 +1168,62 @@ export function readJudged(m) {
 }
 
 // ===================================================================================================
+// M15: the search for a key or a password in one tracked text.
+// ===================================================================================================
+
+/** The kind of the last pattern: a name that reads as a secret's, set to a quoted value. */
+export const KEY_SET_TO_VALUE = 'a password, secret, token or key set to a value';
+
+/**
+ * The kinds of secret the gate searches a tracked text for, each with its pattern. Each pattern is written so
+ * that its own source text does not match it. The last one keeps the quoted value as its group 1.
+ */
+export const KEY_PATTERNS = [
+  ['a private key block', /-----BEGIN [A-Z ]*PRIVATE KEY-----/],
+  ['a GitHub token', /\b(?:gh[pousr]_[A-Za-z0-9]{36,}|github_pat_[A-Za-z0-9_]{60,})\b/],
+  ['an API key of the sk- kind', /\bsk-(?:proj-|ant-)?[A-Za-z0-9_-]{32,}\b/],
+  ['an AWS access key', /\b(?:AKIA|ASIA)[0-9A-Z]{16}\b/],
+  ['a Slack token', /\bxox[abprs]-[A-Za-z0-9-]{10,}\b/],
+  ['a Google API key', /\bAIza[0-9A-Za-z_-]{35}\b/],
+  ['a Perplexity API key', /\bpplx-[A-Za-z0-9]{40,}\b/],
+  ['an address with a password in it', /\b[a-z][a-z0-9+.-]*:\/\/[^\s/:@'"]+:[^\s/@'"]{3,}@[A-Za-z0-9.-]+/],
+  [KEY_SET_TO_VALUE, /\b(?:pass(?:word|wd)?|secret|token|api[_-]?key|access[_-]?key|private[_-]?key)["']?\s*[:=]\s*["']([A-Za-z0-9+/_\-.=]{12,})["']/i],
+];
+
+/**
+ * The first secret of each kind in one text: its kind and its line.
+ *
+ * PICK (kit/07-QUALITY-BAR.md l.47, M15: "No key or password is tracked"; the line does not say what reads as
+ * one). The search stays as wide as it was: a name that reads as a secret's (pass, secret, token, a key) set
+ * to a quoted value of twelve letters or more. A hit of that last kind is dropped only where the quoted value
+ * is a name of the data (a key of src/data/settings.json, given here as `names`): the name of a setting is
+ * public and is no secret, and the search goes on past it to the next. MEASURED on main 20f1bbd5, Dec 4, 2026:
+ * the constant PASS of the boss's file src/sim/boss/marksman-la7.ts, set to the data's name
+ * courtier.arch_pass_s, read as a password and M15 was red by it. The other way, a bare `pass` no longer read
+ * as a secret's name, narrows the search and is not taken.
+ * @param {string} text
+ * @param {Set<string> | null} [names] the names of the data's settings
+ * @returns {{ what: string, line: number }[]}
+ */
+export function keysIn(text, names = null) {
+  const hits = [];
+  const lineOf = (index) => text.slice(0, index).split('\n').length;
+  for (const [what, re] of KEY_PATTERNS) {
+    if (what !== KEY_SET_TO_VALUE) {
+      const m = re.exec(text);
+      if (m) hits.push({ what, line: lineOf(m.index) });
+      continue;
+    }
+    for (const m of text.matchAll(new RegExp(re.source, `${re.flags.replace('g', '')}g`))) {
+      if (names && names.has(m[1])) continue;
+      hits.push({ what, line: lineOf(m.index) });
+      break;
+    }
+  }
+  return hits;
+}
+
+// ===================================================================================================
 // The last line.
 // ===================================================================================================
 

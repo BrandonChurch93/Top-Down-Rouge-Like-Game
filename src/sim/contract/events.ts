@@ -56,9 +56,12 @@ export type LaidStatus = (typeof LAID_STATUSES)[number];
 /**
  * Why a field event that fell due was not held (eventNotHeld below). 'noPlace': its window closed with no
  * place inside the walls for it; 'walled': the level is walled (Field.bounds is no null) and the event is
- * the gold runner's, who is not sent there until the gates ride with him.
+ * the gold runner's, who is not sent there until the gates ride with him; 'noRoom': its window closed with
+ * no room under the event's cap for one body of it (the manager's BUILD-47 (b): "An event with room for
+ * none waits unsaid in its window, as one with no place does (BUILD-40 1 (b)), and is counted not held,
+ * under a name of its own, if the window closes"), on an open level as on a walled one.
  */
-export const NOT_HELD_WHYS = ['noPlace', 'walled'] as const;
+export const NOT_HELD_WHYS = ['noPlace', 'walled', 'noRoom'] as const;
 export type NotHeldWhy = (typeof NOT_HELD_WHYS)[number];
 
 /** What a module hands to ctx.emit: an event without its tick (the context stamps it). */
@@ -126,11 +129,14 @@ export type SimEventBody =
    * through the window because no place inside the walls would take its whole count (an event at a wall
    * keeps its whole count on the arc inside; it is never thinned to fit); with 'walled' once for the gold
    * runner's event, on the tick his row falls due on a walled level, where he is not sent and no gold event
-   * is said until the escape gates ride with him (BALANCE-feel.md l.307). An event told by eventNotHeld is
-   * never also told by eventStarted. On an open level none is sent, so no stored ride of an open level moves.
+   * is said until the escape gates ride with him (BALANCE-feel.md l.307); with 'noRoom' on the tick the
+   * event's window closes, where it waited unsaid through the window because the event's cap had room for
+   * no body of it (the enemies' ask of Dec 4, 2026, 6:16 AM MT, on the manager's BUILD-47 (b)). An event
+   * told by eventNotHeld is never also told by eventStarted. On an open level neither 'noPlace' nor
+   * 'walled' is sent; 'noRoom' can be, wherever a cap is full through a whole window.
    * (PICK, the lead's, ENEMIES-behaviours.md l.648: the plan gives an event its time and no word for one that
    * cannot be held; the reading is one event more and no state. To undo: this row, its name in EVENT_TYPES,
-   * NOT_HELD_WHYS, and the director's two senders.)
+   * NOT_HELD_WHYS, and the director's senders.)
    * None is sent until the director sends it (its walls' rev).
    */
   | { type: 'eventNotHeld'; kind: string; why: NotHeldWhy }

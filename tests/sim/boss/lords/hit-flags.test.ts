@@ -3,11 +3,18 @@
 // src/sim/contract/modules.ts, EnemyHit: "whoever lands the hit (enemies.damage, boss.damage) copies it to
 // the event enemyHit"), each absent when it is not true. Asked through the module's own door (boss.damage) for
 // the lord of each of the eight lands: the eight ride one frame.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { EnemyHit, EnemyHitResult, SimEvent } from '../../../../src/sim/contract/index';
 import { hasLord } from '../../../../src/sim/boss/lords/index';
 import { TEST_WEAPON, enter, events, kit, lordBody, lordFixture, own, rideRound, toPhase, until } from './helpers';
 import type { LordFixture } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 type Marks = Pick<EnemyHit, 'smite' | 'shockSpent'>;
 type HitEvent = Extract<SimEvent, { type: 'enemyHit' }>;

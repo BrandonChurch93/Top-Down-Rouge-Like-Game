@@ -1,0 +1,844 @@
+{
+ "screen": "Boss bar, bar_twin",
+ "screen_id": "UI57",
+ "shape": "ipad",
+ "ref": "references/drafts/round-6/clean/Rouge lite Game - Round 6 UI57-3_m7 - Clean - 852x1846.webp",
+ "proposals": [
+  "Health and gate-clock shares on the bars without a checked sample are picked for the picture (Giant 0.64, Dread 0.71, Twins 0.66, Runner 0.58 with 0.62 of the gate clock left; 0.31 as it leaves). Why: the plan models no value (LR102); the tile says so."
+ ],
+ "text_scale": 1.25,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -392.5,
+      -229.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      210.5,
+      -229.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      812.5,
+      -229.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -392.5,
+      179.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      210.5,
+      179.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      812.5,
+      179.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -392.5,
+      587.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      210.5,
+      587.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      812.5,
+      587.5,
+      603.5,
+      409.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "boss ring (stand-in line; art owed: the field)",
+     "box": [
+      216.5,
+      206.5,
+      591.0,
+      354.5
+     ],
+     "shape": "ring",
+     "stroke": "rgba(60,40,20,.55)",
+     "stroke_w": 6
+    },
+    {
+     "name": "boss ring line",
+     "box": [
+      218.5,
+      208.5,
+      587.0,
+      350.5
+     ],
+     "shape": "ring",
+     "stroke": "rgba(214,180,110,.75)",
+     "stroke_w": 2
+    },
+    {
+     "name": "the boss shadow",
+     "box": [
+      578.0,
+      398.0,
+      153.5,
+      57.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "the boss",
+     "box": [
+      559.0,
+      280.5,
+      192.0,
+      148.0
+     ],
+     "picture": "art/cache/enemy_la6_twin_forge_wardens.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      479.5,
+      397.5,
+      65.5,
+      20.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      469.0,
+      342.5,
+      86.0,
+      67.0
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      486.0,
+      412.5,
+      51.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      487.0,
+      413.5,
+      0.0,
+      3.0
+     ],
+     "fill": "#c8262a"
+    },
+    {
+     "name": "damage number 164 shade",
+     "box": [
+      740.0,
+      325.0,
+      47.0,
+      28.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 14.0
+    },
+    {
+     "name": "damage number 164",
+     "box": [
+      743.0,
+      325.0,
+      41.0,
+      28.0
+     ],
+     "style": "number_gold",
+     "size": 22,
+     "scales": false,
+     "text": "164",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    10.0,
+    32.0,
+    932.0,
+    17.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.0
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    124.0,
+    53.0,
+    200.0,
+    36.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      200.0,
+      36.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.0
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    168.5,
+    53.0,
+    141.0,
+    36.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 22,
+   "scales": false,
+   "role": "read",
+   "text": "–",
+   "free": true,
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    35.0,
+    53.0,
+    119.0,
+    36.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    10.0,
+    46.0,
+    50.0,
+    50.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    63.5,
+    53.0,
+    76.0,
+    36.0
+   ],
+   "style": "small",
+   "size": 20,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text": "–",
+   "free": true,
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    23.0,
+    58.5,
+    24.0,
+    25.0
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    459.0,
+    46.0,
+    106.5,
+    50.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 40,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "10:00"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish left",
+   "box": [
+    410.5,
+    61.0,
+    40.5,
+    20.0
+   ],
+   "part": "timer.flourish",
+   "pin": "top"
+  },
+  {
+   "name": "clock flourish right",
+   "box": [
+    573.5,
+    61.0,
+    40.5,
+    20.0
+   ],
+   "part": "timer.flourish",
+   "flip": "h",
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    670.0,
+    53.0,
+    132.0,
+    36.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    684.5,
+    57.5,
+    27.0,
+    27.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    720.5,
+    53.0,
+    67.0,
+    36.0
+   ],
+   "style": "number",
+   "size": 22,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text": "–",
+   "free": true,
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    810.0,
+    53.0,
+    132.0,
+    36.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    824.5,
+    57.5,
+    27.0,
+    27.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    860.5,
+    53.0,
+    67.0,
+    36.0
+   ],
+   "style": "number",
+   "size": 22,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text": "–",
+   "free": true,
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    10.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      4.0,
+      4.0,
+      36.0,
+      36.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      2.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      9.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      16.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      23.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      30.0,
+      32.0,
+      11.0,
+      11.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    58.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    106.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    154.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    202.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    250.0,
+    104.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    10.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    58.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    106.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    154.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    202.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    250.0,
+    154.0,
+    44.0,
+    44.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "boss health bar",
+   "box": [
+    312.0,
+    134.0,
+    400.0,
+    24.0
+   ],
+   "role": "read",
+   "part": "bar.boss.track",
+   "children": [
+    {
+     "name": "boss health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      400.0,
+      24.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.66
+    }
+   ],
+   "pin": "top"
+  },
+  {
+   "name": "Twin pin (two diamonds on the bar's rims)",
+   "box": [
+    509.0,
+    130.0,
+    6.5,
+    32.0
+   ],
+   "part": "bar.boss.twin",
+   "pin": "top"
+  },
+  {
+   "name": "boss name plate",
+   "box": [
+    379.0,
+    98.0,
+    265.5,
+    36.0
+   ],
+   "part": "plate.boss_name",
+   "pin": "top"
+  },
+  {
+   "name": "boss name",
+   "box": [
+    329.0,
+    89.5,
+    366.0,
+    53.0
+   ],
+   "style": "item_name",
+   "size": 22,
+   "scales": false,
+   "role": "read",
+   "lines": 2,
+   "text_key": "run.boss.bar_name",
+   "vars": {
+    "boss": "Twin Forge-Wardens"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "One health for both pill",
+   "box": [
+    366.0,
+    166.0,
+    292.5,
+    40.0
+   ],
+   "part": "section.pill",
+   "pin": "top"
+  },
+  {
+   "name": "One health for both",
+   "box": [
+    390.0,
+    166.0,
+    244.5,
+    40.0
+   ],
+   "style": "heading",
+   "size": 26,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.boss.twin_label",
+   "pin": "top"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    950.0,
+    37.0,
+    64.0,
+    64.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 32.0,
+   "pin": "top_right"
+  }
+ ],
+ "notes": [
+  "Layout fixture: values not modelled"
+ ],
+ "over_field": true
+}

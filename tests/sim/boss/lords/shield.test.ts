@@ -2,11 +2,18 @@
 // manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT, C.3: the wait of the Winter Sovereign's F3): "as in a phase
 // break, unhittable and harmless (l.38), shown as one (shield hatch and text cue, l.42)". The frame's part:
 // no hit deals while it is on, the view shows it as a break's shield, and it does not outlive its card.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { lordOf, lordOwn, lordRest, shield } from '../../../../src/sim/boss/lords/frame';
 import type { CardCtx } from '../../../../src/sim/boss/lords/frame';
 import { enter, events, hit, kit, lordBody, lordFixture, own, toGate, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 function cardCtx(f: LordFixture): CardCtx {
   const fight = f.state.boss!;

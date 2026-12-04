@@ -1,5 +1,248 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, GIANTS LAND 1 WHOLE (the Giant Gargoyle Hound and the Giant Battering Rammer painted and built; the Captain's veteran ring by code; land 2's three looks; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 8:29 AM MT of Dec 4 (1,797 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. The code of this rev is 8d94dc280df9e352552a23bd69847b182a24e349; this report is the commit after it and changes no other file. Every take named its model in the call: `gpt_image_2_6_flare`. Every picture here is a working picture: what Brandon has not seen is not approved. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's order of 7:23 AM MT (BUILD-52) and its word of 7:36 AM MT: the Captain's ring by code; land 2's three looks (all three KEPT as working looks, the Wolf as it is, the Treant's shield whole inside the canvas in every sheet of its keys); then the two giants of land 1 whole, shown at the game's size on land 1's painted floor beside the Giant Boar Raider as the game draws it; then land 2's keys.
+- /root/bodies_builder's ask of 8:19 AM MT: my two ice tests hold where the ice lies and not the shapes of its look.
+- /root/phase1_mapper's word of 8:02 AM MT on row O392 of `work/OWED.md` (answered under NOT DONE).
+
+### What this rev holds
+
+- `assets-src/body-la1-giant-gargoyle-hound/` and `assets-src/body-la1-giant-battering-rammer/`: each its takes as the tool gave them under `original/` with their sha256 in `takes.json`, its cut keys, `part.json`, `RECIPE.md`, `make-prompts.py`, a proof sheet of every cut key beside the approved painting. NO LOOK TAKE of either: both giants are painted on the approved sheet EN3 (git blob read by `prepare.py`), so the look is Brandon's own approved painting and every sheet of keys was passed its crop (BUILD-52: `nothing is made again for its own sake`). 25 rows at the end of table Pictures of `ASSETS.md`, one a kept sheet, each saying generated and by which model.
+- `src/world/bodies/big/flanker.ts` (`flankerGiantBody`, the Hound: Cut-in and Pounce Chain, the crouch between pounces, a walk of its own `pace-` under the lope), `charger.ts` (`chargerGiantBody`, the Rammer: Ram and Wall Breaker, the slam), `big.ts` (`BigPace`: a slower gait's keys shown while the body moves no faster than a named speed; an own clip's keys named), `plan.ts` (`giantGait`, `gaitLs`, `walkPoseRate`, `regularOfGiant` reading the gait from the rosters), `keys.json`, `tops.json`, `index.ts` (both in `BODIES` and `TOP_LINES`).
+- `src/world/bodies/big/elite.ts`: the Ironclad Captain's veteran ring by code (O1102), two lines outside his painted rim, under the body; it comes in with the rim on arrival, draws in and goes dark through the key before his death's last, and a body that is not whole wears none. MENDED IN THIS REV: as first built (79e78b6c) the ring grew with the window's width (LR202's letter, 4 and 2 device px in the wide window); `work/manager/BUILD-46.md` l.42, 12 (b) rules `2 px light and 1 px dark in device px in all four windows at zoom 1.00`, so the ring now reads no width of the window. My fault: I built on main's `eliteLines().ring` without reading that ruling; found when the union with the bodies' rev did not compile.
+- `tests/world/bodies/big/`: `giants.test.ts` (new), `keys.test.ts`, `top.test.ts`, `painter.test.ts`, `prepared.test.ts`, `captain.test.ts` (the ring; the ice), all with named limits.
+- The dev page: `dev/book.py` (books a take), `dev/build.py` (cuts the keys), `dev/keys-sheet.py`, `dev/family-sheet.py`, and `still.mjs --beside id:dx:dy,...` with `bigDev.beside()`: further big bodies drawn beside the fight's own, each by its own `bigPainter` through the scene's own sink.
+- Land 2: the three looks under `assets-src/body-la2-giant-{briar-thrall,dire-wolf,barkskin-treant}/original/t1_look.png`, booked kept, one take each.
+
+### The picture of the three giants (how it was drawn, so no one reads more into it)
+
+- `assets-src/body-la1-giant-gargoyle-hound/proof/Dusk Knight - Work In Progress - The three giants of land 1 on its painted floor at the game's size, the Hound and the Rammer drawn beside the Giant Boar Raider's fight, the wide window above 300 percent - 1920x2160.jpg` (1,539,215 B).
+- MEASURED: `node src/world/bodies/big/dev/still.mjs --fight 0 --moment rest::0.5 --nth seen --beside enemy_la1_giant_gargoyle_hound:2.5:0,enemy_la1_giant_battering_rammer:1.2:2.3` on 51f1cef6 in Chromium 159.0.8154.6 (software drawing): the committed replay `la1-1-none-seed-0` played to the Giant Boar Raider's fight, step 18599, tick 18339, the Boar in its rest, the wide window 1920x1080 at 64.92 px a L (the view the game holds there). The floor, the knight, the ring of the fight, the bars and the Boar are the game's own picture.
+- The Hound and the Rammer are NOT placed by the rules: the page draws them in their rest, 2.5 L to the right of the Boar and 1.2 L right, 2.3 L below it, by the same painter and the same sink, from a pack made of `assets-src/` under `out/` (Q1's committed pack does not hold the two parts yet). So size, floor, outline, shadow and scale are the game's; where they stand and that three giants stand in one fight is the page's.
+- The lower half is the part 640x360 at (800, 400) of the same pixels, three times, nearest pixel.
+
+### MEASURED
+
+- On 8d94dc28 (in my worktree, a real node_modules): tsc exit 0; `npx vitest run tests/world/bodies/big`: 9 files passed, 153 passed, 6 skipped (the three committed-sheet checks of `top.test.ts` for each new giant, skipped until Q1's pack holds the parts).
+- RED CONTROL of the ring's mend: the ring made to read the window's width again, `captain.test.ts` 1 failed of 27; restored, 27 passed.
+- The ring's proof made again by `dev/ring.mjs` and `dev/ring-proof.py`: in the wide window at 100 percent the ring lays 404 px of paint on what is ground without it (1,174 before the mend), on the upright phone 416 px (as before); the script's proof that the three cells stand apart passed.
+- The union with the bodies' rev, in a scratch worktree, NOT committed and NOT pushed (8d94dc28 merged with origin agent/world-bodies e532e1f400aff4b785c89661debac15df6509457, which is not on main): tsc exit 0; `tests/world/bodies/big` with `tests/world/bodies/frozen.test.ts`: 10 files passed, 175 passed, 6 skipped. Before the mend the same union did not compile (`ringScreenWidthPx`, `ringPxAt`, `phoneWidthPx` are gone from the bodies' plan.ts at 9fc3e0a5) and 8 ring tests were red.
+- The two ice tests (`painter.test.ts`, `captain.test.ts`) read the bodies' `icedBox()` where the ice's module says it and the block's middle and width without the ice's margin where it does not: green on main's ice (this branch) and on e532e1f4's (the union). On the crystals: UNKNOWN, they are not built.
+- `node tools/marks.mjs`: PASS, 424 pictures read, 419 named by a row, 5 with none (takes not kept).
+- Keys: the Hound 37 of 37 cut (14 takes made, 13 kept: the flinch twice, take 1's snout cut by the right edge); the Rammer 35 of 35 (16 made, 12 kept: the Ram strike, the Wall Breaker tell, the Wall Breaker strike and the death twice each). Two calls of the tool gave no picture and are no takes. `make-prompts.py` of both run again: the same bytes.
+- The whole `npm test` on 11883482772959b569442dfb7f53be0f3f339794 (the merge of main 5a9039bf, before land 1's code), main clone, 7:40 to 8:07 AM MT, 1,596.84 s: exit 1; 882 of 883 files passed; 13,230 passed, 1 failed, 6 expected fail, 51 skipped, 12 todo. The one red: `tests/sim/boss/clear-marks.test.ts`, "land 3, a Lingering Bile on the field when the warning starts", timed out at the runner's 5,000 ms (not my file; it names no limit). Run again alone at 8:08 AM MT: green, 3 tests, that test 3,231 ms. NOT ALONE: beside it ran 30 calls of the picture tool, short python scripts (prompts, book, build, sheets), `node keys.mjs`, `node tops.mjs` (31 s) and file edits; no Chromium, vitest or tsc.
+- There is NO whole run of c3c50e00: I stopped it at about 7:27 AM MT as not alone. The whole run of this rev's own sha is in the block above this one when it is written, or in my mail.
+
+### PICKS
+
+- Size: each giant's part is sized on `game-plan/BALANCE-feel.md` l.240 (the Giant's drawn length), the Hound on its length nose to tail tip (as the bodies' regular hound part is sized), the Rammer on its height.
+- No plan line dresses a giant's second tell apart from its first: the Hound's raised wings dress the Pounce tell, the Rammer's log in both hands the Wall Breaker's.
+- The death on three painted keys; the card's fourth (`fading`) is code's.
+- The Hound's `pace-` keys (a walk of its own) stand on the lead's gait rule of 6:12 AM MT (in a rest a giant stands or walks at Walk); they give way to the lope's keys midway between Walk and the card's gait (`game-plan/boss-cards/LA1-borderland-keep.md` l.201). The rules walk every giant at Walk in its approach today, so the lope shows only where the rules move it faster.
+- The crouch between pounces is the Cut-in strike's last key held (`LA1-borderland-keep.md` l.208); the Wall Breaker's run is one travel key and its slam the strike's last (l.221's count).
+- The ring: comes in with the rim, draws in and goes dark through the key before the death's last, none on a body not whole (`game-plan/ENEMIES-elites.md` l.24; `game-plan/LEAD-RULINGS.md` l.259; `work/manager/BUILD-46.md` l.42 for its widths).
+- The ring's lines are read as main gives them (a function, asked at no width) and as the bodies' next rev gives them (the list), by one cast in `elite.ts`: so this branch stands on main today and on the union. It goes when the bodies' rev is on main.
+
+### NOT DONE
+
+- The whole `npm test` on this rev's sha: starts after this commit; its line goes to the lead.
+- Q1's pack of the two new parts into `la1` (6 checks of `top.test.ts` skipped until then). Until it lands main draws the scene's stand-in for both.
+- Row O392 of `work/OWED.md` (the Ogre's entry on the upright phone, withdrawn by me until a ride of each window's own shape is measured): THE ROW STANDS AND IS MINE. What is owed: the stills made again on main 5a9039bf (which holds f00e5946) with a ride of each window's own shape. Not begun: the lead's line puts land 1, then land 2's keys, before it.
+- The parts the cards name `Painted apart` are not prepared as layers. The opening of each is one key.
+- No tightening of the giants' tops until the bar's place is ruled. The bar's place over a veteran Captain. Land 3 and on (O1103).
+- The bodies' `bodyTopOf` adds no line for a veteran big elite's ring; the bodies' `bodyOfPlan` throws for `enemy_la1_battering_rammer` (the roster writes its gait under `gait`, not `speed`): both the bodies' files, said to their owner.
+
+### QUESTIONS (each with my pick)
+
+- The Hound sized by its length stands lower beside the Boar than EN3 paints it. My pick: the length, as the regular's.
+- The Wall Breaker's run on one travel pose the whole lane. My pick: the card's count until Brandon sees it move.
+- A hand-in of this branch before the bodies' rev lands: my pick is this sha as it is (it stands on main and on the union).
+
+## Dec 4, 2026, GIANTS LAND 2 (BUILD-48: the three giants of Blackwood Weald prepared up to the take; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 7:15 AM MT of Dec 4 (1,723 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 1fb8e6738d48850e30cefc91837827d099248794; this report is the commit after it and changes no other file. NO PICTURE MODEL IS CALLED and no take is made: land 2 is outside the look sample. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's order of 6:12 AM MT (the manager's BUILD-48, STATED: I hold the lead's quote of it, not its file): the giants of lands 2 to 8, each prepared up to the take, its recipe, its prompts and its input cuts written and checked; with each the gait its card names and the opening pose the plan still owes (`game-plan/ENEMIES-bosses.md` l.616, "to be drawn"); land 2 first, one land whole before the next, a short table after each land.
+
+### What this rev holds
+
+- `src/world/bodies/big/dev/prepare.py`: the one script of all the prepared giants. It cuts the parent regular off its approved sheet (read as a git blob, checked against HEAD; the one island of paint at a seed point, by the sheet's own alpha, no colour changed), lays the cut on white as the picture a take is passed, and writes the prompts, the plan of the takes and the recipe. It refuses a quote that does not stand on the plan's line it is cited from, a count that is not the card's, a key named twice, a model that is not one of the four. It calls no picture model.
+- Three folders, each with `make-prompts.py` (what is the giant's own), `passed-in/` (the cut and the crop), `original/prompts.json` (every prompt whole), `prepared.json` (the plan), `RECIPE.md`: `assets-src/body-la2-giant-briar-thrall/`, `-dire-wolf/`, `-barkskin-treant/`.
+- `tests/world/bodies/big/prepared.test.ts` (6 tests, limit a named 60,000 ms each): every folder with a `prepared.json` is a giant of `parts/PARTS.json` still a stand-in, in the folder of its id; every quote stands on its cited line; the cuts are the bytes, the sha256 and the size the plan names and no made picture stands in the folder; each sheet's prompt asks for exactly its keys and the reference pose, numbered once each, with the bans of every sheet, and each take names one of the four models; the gait is the card's, the rest's pace is Walk or the card's gait if that is slower, with a sheet of keys for each pace; the opening pose is named by the card's own line; the recipe holds every prompt whole.
+
+### The table (the lead's order)
+
+| Giant (id) | Parent, cut | Card | The card's gait | In a rest | The opening pose | Takes prepared | Keys |
+|---|---|---|---|---|---|---|---|
+| Giant Briar Thrall (`enemy_la2_giant_briar_thrall`) | EN12-1, 438x408 | `LA2-blackwood-weald.md` l.184 to l.192 | Walk (l.186 "jerky Walk, narrow hips and elbows bigger than knees") | Walk | l.188 "Opening, both wrists hang below belt, sockets down; ribs pull inward and leaf apron stirs": opening-1, opening-2 | 13 (the look and 12 sheets) | 37 |
+| Giant Dire Wolf (`enemy_la2_giant_dire_wolf`) | EN12-2, 513x303 | l.194 to l.201 | Run (l.196 "wide Run arcs with head held low") | Walk: three keys of a walk of its own, `pace-` | l.198 "Opening, hindquarters sit and forepaws spread, ears splay and eyes lower; pale ribs pump": opening-1, opening-2 | 17 (the look and 16 sheets, four figures a sheet at most) | 42 |
+| Giant Barkskin Treant (`enemy_la2_giant_barkskin_treant`) | EN12-3, 536x459 | l.203 to l.210 | Slow (l.205 "Slow shuffling square steps") | Slow (never faster than its card's gait) | l.207 "Opening, leans over planted slab, eyes low; warm sap breathes in the seams": opening-1, opening-2 | 13 (the look and 12 sheets) | 37 |
+
+- The approved sheet of all three: `references/approved/Dusk Knight - Approved - EN12 - Blackwood Weald regular enemies 1 to 5 - 1672x941.png`, git blob 8a322b0fde5655a6f93283589fc8b47ffbbf6eb4. The Keep's idea each opening dresses: `game-plan/ENEMIES-bosses.md` l.618 (the Thrall), l.619 (the Wolf), l.621 (the Treant).
+- The order of the takes of each: the look first (one figure, 1:1, passed the parent's crop, the approved sheet and the approved giant of EN3's crop), which goes to Brandon before a sheet is asked for; then one 16:9 sheet a clip, passed the kept look and the approved sheet, the look asked again as figure 1 so that a script brings every sheet to one scale. Model named in every call: `gpt_image_2_6_flare`.
+
+### MEASURED
+
+- The three scripts run twice: 18 files, the same bytes both times.
+- The three cuts looked at on grey: each is its one figure whole, no neighbour's paint in it.
+- `tests/world/bodies/big` with `tests/no-clock.test.ts` on the tree of 1fb8e673: 9 files, 115 passed; tsc exit 0. `tools/marks.mjs`: PASS, 391 pictures read, all named by a row (the cuts are no made pictures and stand under `passed-in/`, which it does not read; no row of ASSETS.md is added: the table Pictures is of generated pictures kept).
+- RED CONTROLS of `prepared.test.ts`, each by a hand's edit then restored (the folders the same bytes after): a quote cited one line off; the Wolf resting at Run; a cut one byte longer; a sheet asking for a figure more; a pose dropped from a sheet's list; a take naming `seedream_5`; a picture standing made under `original/`: red each, 7 of 7 (my first try of the fourth changed no byte and stayed green; made again, red). Whole again: 6 of 6 green.
+- The whole `npm test` on 1fb8e673, ALONE in the main clone (beside it on my machine: reading and writing of text files, two mails, and at 6:52 AM MT one run of the three land-2 scripts, a second in all, which cut one approved picture): 6:50 to 7:14 AM MT, exit 0, 867 files passed of 867, 12,877 tests passed, 6 expected fail, 51 skipped, 9 todo; `tests/world/kit/ui_kit.icon.test.ts` green in it (4,083 ms); `prepared.test.ts` 6 tests, 47 ms. 1fb8e673 stands on aac5fa62 (main 94be93b7 merged in; main has not moved since).
+
+### PICKS (each in the recipes with its line)
+
+- Whole painted keys, moved by squash and tilt by code, as the Keep's three stand today; the parts each card names as "Painted apart" (l.187, l.197, l.206) are NOT prepared as layers: that is the fallback's question and waits on the same answer.
+- The opening as two keys (the breath in, the breath out) where the Keep's giant has one and breathes by code: the card's l.5 asks that no hold stand frozen.
+- The strike of each inherited move on three keys, by `game-plan/ENEMIES-behaviours.md` l.106 and l.108, l.155 and l.157, l.193 and l.195.
+- The Wolf: a walk of three keys beside its run (the lead's rule gives it Walk in a rest; its card names no walk); four figures a sheet at most, since it is long.
+
+### Takes
+
+- None in this rev and none for land 2. Giant 24, Ogre 30 (his Charge strike 11 of 12), Captain 15; none outside the sample. Prepared, not made: 43 takes for land 2 if each holds at the first try.
+- FALLBACK: open, nothing built on it.
+
+### NOT DONE
+
+- Every take of land 2; the keys; `part.json`; the looks' approval by Brandon. Nothing of these three is in a pack or in the game.
+- The layers the cards name as painted apart. UNKNOWN until a look exists: its size on its sheet, so the scale of its keys.
+- Lands 3 to 8: land 3 is written (three scripts), not run and in no rev.
+- The Captain's veteran ring; the stills on a landed main (the block below).
+
+## Dec 4, 2026, GIANTS MARK (the kept test of the health mark over the three bodies; the seam of the bodies' tint rev; the table of each tell and strike key against the one top; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 6:46 AM MT of Dec 4 (1694 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 9cb6bb06 (the merge of main 94be93b7 into 8c6d2dac, which stands on the seam 24f5b708 over 59e1a66d); this report is the commit after it and changes no other file. No take: nothing here calls a picture model. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's order of 6:00 AM MT (a top for each pose, a mark seen over the Ogre's raised club) and its word of 6:12 AM MT after my measure: the order is WITHDRAWN, the one top knows the raised arm; kept of it are the table (1) and the test (3); a pair for Brandon only if the Giant or the Captain shows a mark on a weapon.
+- The bodies' painter's mail of 6:22 AM MT and the lead's of 6:17 AM MT: my two hit tests pinned the old colour of the tint under Flashing reduced (BUILD-47 changes it).
+
+### What this rev holds
+
+- THE SEAM (24f5b708, pushed 6:17 AM MT, taken by the lead 6:18 AM MT): `tests/world/bodies/big/painter.test.ts` and `captain.test.ts` hold each painter to whatever `reducedHitTint()` gives; the two lines that pinned the dark edge colour at the contact shadow's opacity are gone from both; the titles say `tint`. Two comments in `painter.ts` and `elite.ts` reworded. No code changed.
+- THE KEPT TEST, `tests/world/bodies/big/mark.test.ts` (4 tests; its limit a named 120,000 ms): on the game's real packs (`public/assets/la1/pack.json`, `common/pack.json`), with the real painter of the health mark and the scene's own lift (`paintedHealthBarLiftOver(bodyTopL(look, form), radius)`), the painted mark's lower edge stands above the body AS DRAWN by more than one device pixel on every key of the three bodies in the four windows of `config/showcase.json`; and no key of a body stands above its one top. Its red control: lifted over the class's length alone (`paintedHealthBarLift`, the way before the scene's 8c5ed66a) the mark lies on keys of all three, and the test says which.
+- `src/world/bodies/big/dev/window-moments.mjs`: two moments more, the highest drawn pose of the Giant (`Boar Hook tell`) and of the Captain (`Captain Shield-Wall Rally strike`), each found by the key `tops.json` names as the body's highest and that key's place in its clip.
+- No body, key or painter changed; no proof picture changed (none is made again: no rev here changes a body).
+
+### MEASURED
+
+- The whole `npm test` on 9cb6bb06, ALONE (beside it on my machine: reading and writing of text files, and two cuts of one approved picture by script, under a second each): 6:21 to 6:45 AM MT, exit 0, 866 files passed of 866, 12,871 tests passed, 6 expected fail, 51 skipped, 9 todo. `tests/world/kit/ui_kit.icon.test.ts` (the lead's rule 9) green in it (4,319 ms). 9cb6bb06 differs from main 94be93b7 in 20 files, all mine but row R77 of `kit/REQUESTS.md`.
+- On 24f5b708 (the seam): tsc exit 0; `tests/world/bodies/big` with `tests/no-clock.test.ts` green under the old tint (8 files, 109 passed, counted with the mark test then uncommitted beside it) and, on my never-pushed scratch 6410ba62 (trial/tw bc913752 over 59e1a66d) with `reducedHitTint`'s colour set by hand to 0xffffff, green too (7 files, 107 passed); the hand's edit restored, nothing of it committed.
+- THE TABLE (the lead's point 1). Heights in L above the feet; the px are the gap between the mark's lower edge and the highest key, at the wide screen, the iPad and the two phones (80.00, 98.53 and 96.44 px a L). `GIANTS_SAY=1 npx vitest run tests/world/bodies/big/mark.test.ts` prints every row.
+
+| Body | The one top | The mark's lower edge | Tell and strike keys, highest first (L) | Gap over the highest | The class's lift alone |
+|---|---|---|---|---|---|
+| Giant Boar Raider | 2.765 | 2.906 | hook-tell-3 2.377; cry-tell-2 2.191; hook-tell-2 2.039; hook-strike-1 2.019; cry-strike-1 1.969; hook-strike-2 1.898; cry-tell-3 1.898; cry-tell-1 1.831; hook-tell-1 1.796; hook-strike-3 1.757 | 0.529 L: 42.3, 52.2, 51.0 px | edge at 1.991: on 8 of 33 keys (hook-tell-2, hook-tell-3, hook-strike-1, cry-tell-2 among these) |
+| Siege-Breaker Ogre | 3.461 | 3.602 | smash-tell-3 2.949; smash-tell-2 2.341; quake-tell-3 1.913; quake-tell-1 1.836; charge-strike-2 1.814; quake-tell-2 1.794; charge-strike-4 1.748; quake-strike-1 1.716; charge-strike-1 1.691; charge-strike-3 1.649; smash-strike-1 1.542; smash-tell-1 1.525; charge-tell-1 1.508; charge-strike-5 1.386; charge-tell-2 1.355; charge-tell-3 1.213; charge-tell-4 1.156 | 0.653 L: 52.2, 64.3, 63.0 px | edge at 1.991: on 5 of 53 keys (smash-tell-2, smash-tell-3 among these) |
+| Ironclad Captain | 2.121 | 2.222 | rally-strike-3 1.963; rally-strike-2 1.725; cleave-tell-3 1.603; cleave-tell-4 1.569; rally-tell-4 1.483; rally-strike-1 1.482; rally-strike-4 1.455; cleave-strike-1 1.430; cleave-tell-2 1.408; cleave-strike-2 1.379; cleave-tell-1 1.346; rally-tell-3 1.293; rally-tell-1 1.245; rally-tell-2 1.239; cleave-strike-3 1.193; cleave-strike-4 1.104 | 0.259 L: 20.7, 25.5, 25.0 px | edge at 1.451: on 8 of 42 keys (rally-tell-4, rally-strike-1 to -4, cleave-tell-3, cleave-tell-4 among these) |
+
+- The one top stands 0.388 L over the Giant's highest key, 0.512 L over the Ogre's and 0.158 L over the Captain's. It is not tightened (the lead: none until the bar's place is ruled).
+- WHAT THE LEAD SAW at 6:00 AM MT was the sheet of my scratch dc9e145b, on the main of T37: the scene's 8c5ed66a (the mark above `bodyTopL`) and 396f2833 (no small bar over a body whose health the top bar shows) are not in it; they are in main and in trial/tw. On scratch 6410ba62, upright phone, the Ogre's Smash tell at step 42,784 of my own ride (seed 20261202, 43,192 steps): no small mark over him, the number well above the club.
+- THE GIANT AND THE CAPTAIN AT THEIR HIGHEST POSE, own rides of seed 20261202 on scratch 6410ba62, looked at enlarged: upright phone (43,192 steps), the Giant's Hook tell at step 18,639 and the Captain's Rally strike at step 5,796; wide screen (45,436 steps), steps 18,544 and 6,748. The Giant carries no small mark (the top bar shows his health) and the numbers stand clear above the cleaver; the Captain's small bar stands clear above the raised blade in both. NO MARK ON A WEAPON, so no pair is mailed. The stills are under `out/`, not committed.
+
+### The veteran's ring (the bodies' painter's question of 6:14 AM MT)
+
+- MEASURED by reading: `game-plan/ENEMIES-elites.md` l.24 gives the veteran trim to NAMED ELITES from Level 6, "a second ring drawn by code outside the elite rim"; `game-plan/ENEMIES-bosses.md` holds no word `veteran`; the scene's flag `veteran` (`src/scenes/level/kinds.ts` l.37) is of a named elite.
+- So: the Giant Boar Raider (a giant) and the Siege-Breaker Ogre (a boss) never wear it. The Ironclad Captain (a named elite) does by the plan from Level 6, and my `elitePainter` lays none today: nothing under `src/world/bodies/big/` reads the bodies' `veteranRing` or `eliteLines`; his rim is the painted `rim-` frames. NOT DONE, by script, outside LA1.1's own level. PICK: I build it by code on the bodies' `veteranRing` (addendum 020) after land 2 of BUILD-48, unless the lead orders it sooner; the added physical part of the trim is a take and waits.
+
+### Takes
+
+- None in this rev. Giant 24, Ogre 30 (his Charge strike 11 of 12), Captain 15; none outside the sample.
+- FALLBACK: open, nothing built on it.
+
+### NOT DONE
+
+- The stills again on a landed main (the capture agent's `--flashing` 29b29b20 is not on main; the bodies' new tint under reduced changes the three hit sheets): owed, by script, with the first rev that changes a body or when the lead orders it.
+- The Captain's veteran ring (above). BUILD-48, the giants of lands 2 to 8 prepared up to the take: land 2 is in work, not in this rev.
+- Still open from before: the Giant and the Captain frozen (none on seeds 0, 20261202, 3); the Ogre's later-loop Smash tell in the sideways phone; his ice on the iPad; the Giant's iPad hit with the knight over him; `bodyTopL` passes no size (not measured whether the rules ever enlarge a giant); the headless rides hold no `view` input.
+
+## Dec 4, 2026, GIANTS FLASHING (the hit of the three bodies under Flashing on, reduced and off in the iPad and the two phones; the Ogre's Smash, Quake and ice whole in the upright phone, his Quake and ice in the sideways phone; the hand-in anew for t39 on the landed main; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 4:38 AM MT of Dec 4 (1566 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 5ed7ea7c (the merge of main cdde0066, which holds T38's landing 20f1bbd5, into 68c96a84); this report is the commit after it and changes no other file. It carries GIANTS LIMITS whole (the block below: c4487691, the named limits and row R77). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's mail of 3:19 AM MT (no agent stands idle with work in hand) and my answer of 3:20 AM MT: the upright phone's missing moments on rides of my own of the judged list's seed 20261202. The lead's word of 1:29 AM MT: the hit under reduced in the three windows once `tools/view.mjs --flashing` stands. The lead's sample rule of 3:45 AM MT: no take; all of this is by script.
+- The lead's mail of 4:10 AM MT: merge the landed main, hand in anew with a whole run on a union with this main.
+
+### What this rev holds
+
+- `src/world/bodies/big/dev/window-moments.mjs`: `--seed` (the rides go to `out/work/giants/window-seed-<seed>/`), `--moments` (a list of the moments wanted), `--hits` (for each body the first step at which the rules sent an unguarded `enemyHit` of it with no hit in the flash and the rest before it, then that one step shown three times: Flashing on, reduced, off). The table is rewritten only for the windows of the run.
+- `src/world/bodies/big/dev/window-proof.py`: `--only`, `--window <name>` (one window's moments, the body at the game size and enlarged), `--hits` (the body's box cut from the three stills of one step, set side by side, and the proof that they differ).
+- 5 sheets under the three bodies' `proof/`: the Giant's, the Ogre's and the Captain's hit under on, reduced and off in the three windows (3 sheets); the Ogre's later-loop Smash tell, Quake tell and ice in the upright phone; his later-loop Quake tell and ice in the sideways phone. Each names itself a ride of the painter's own, begun in the window's shape, with seed and steps. Each under 3,000,000 B (the largest 2,728,697 B). No film, no ride, no still committed; nothing under `replays/` or the judged list's folders; `tools/` unedited.
+- The three recipes: a bullet each under "In the level" (the Ogre two), with the tree the pictures are of and the commands.
+- No body, key, painter or test changed.
+
+### MEASURED
+
+- The whole `npm test` on 5ed7ea7c, ALONE (nothing beside it on my machine but the shell that waited for it): 4:14 to 4:37 AM MT, exit 0, 865 files passed of 865, 12,867 tests passed, 6 expected fail, 51 skipped, 9 todo. `tests/world/kit/ui_kit.icon.test.ts` (the lead's rule 9) was green in it.
+- On 5ed7ea7c: tsc exit 0; `tests/world/bodies/big` with `tests/no-clock.test.ts`: 7 files, 105 passed. Against main cdde0066 it differs in 17 files, all mine but row R77 of `kit/REQUESTS.md` (kept beside main's R78 in the merge).
+- THE STILLS ARE OF A SCRATCH, dc9e145b, never pushed: my 83c73acc with the capture agent's agent/capture-t39 29b29b20 (its `--flashing`, and its mend f00e5946 of the page's playback). The scratch differs from 83c73acc in 26 files, none under `src/world`, `src/scenes`, `src/sim`, `src/app`, `src/ui` or `public`. They are owed again on a landed main once those two revs of the capture agent's land.
+- Why the scratch: on 83c73acc, and on the committed judged ride, `tools/view.mjs` fails for every step after the first boss's death ("the page does not meet the replay's checkpoints": iPad 59 of 73, upright phone 60 of 72), so no still of the Ogre's fight could be made. The capture agent had mended it already (f00e5946).
+- The rides (LA1.1, rider none, seed 20261202, each begun in its window's shape, each played again equal from its file): iPad 44,970 steps, upright phone 44,399, sideways phone 44,741. The same step counts on my own tree 83c73acc as on the scratch.
+- 36 of 36 stills differ pixel for pixel from one another, each its window's size. Inside each body's box, on, reduced and off differ in every window (the script stops if any two are equal). Differing pixels of the box, on to reduced / on to off / reduced to off, then the box's mean light under on, reduced, off (of 255):
+  - Giant: iPad 17,671 / 17,671 / 16,421 of 114,665; 140.70, 113.47, 116.13. Upright 18,127 / 18,127 / 16,825 of 117,034; 142.13, 114.64, 117.31. Sideways 11,594 / 11,593 / 10,714 of 74,907; 138.66, 111.19, 113.86.
+  - Ogre: iPad 11,602 / 11,599 / 10,600 of 123,840; 135.56, 119.88, 121.60. Upright 11,892 / 11,887 / 10,800 of 109,480; 134.88, 116.72, 118.72. Sideways 7,618 / 7,616 / 6,894 of 81,067; 132.78, 116.94, 118.69.
+  - Captain: iPad 8,530 / 8,525 / 8,004 of 74,448; 124.88, 105.29, 106.65. Upright 6,603 / 6,595 / 6,139 of 71,484; 126.39, 110.77, 111.99. Sideways 6,386 / 6,382 / 5,948 of 71,225; 136.79, 123.44, 124.51.
+- The Ogre in the upright phone (view 12.225 x 26.503 L): the later-loop Smash tell at step 43562, the Quake tell at 43754, the ice at 42902, each whole inside the view under the top strip and the knight not over him. This is the mapper's row O392. In the sideways phone: the Quake tell at 43925 and the ice at 42620, whole and clear.
+- I looked at each of the 5 sheets at 100 percent.
+
+### Findings
+
+- For Brandon's eye: under `reduced` the body is hard to tell from `off` at a glance (its box is darker than off by 1.1 to 2.7 of 255 in the mean). The tint is the bodies' builder's PICK (`reducedHitTint` in `src/world/bodies/plan.ts`), not mine.
+- A ride made headless (`recordRide`; the judged rides too) holds no `view` input, while the app in play tells the rules the next bar's top strip after a fight ends (`src/app/core.ts` l.1077 to 1090). MEASURED in the upright phone: the page's `view.base.hudTop` 6.315 L against the ride's 5.957 L, first differing at step 23898. So a still of the Ogre's fight shows the ride's camera, not to the pixel a player's. The Ogre's three upright moments stand clear even under the 6.315 strip (his top 2.88, 1.02 and 3.44 L under it). My pick: the capture agent's `recordRide` tells the bar's `view` as the app does (its file, its rev); until then the recipes say the limit.
+- The tool's reading "in its flash of a hit" (by health) is cruder than the scene's (by the rules' events, with a rest between flashes): the sideways Quake still is named so in the table and is drawn painted. The hit steps of `--hits` are by the events.
+
+### NOT DONE
+
+- The Giant and the Captain frozen: the rules never freeze them in any of the three windows on seed 20261202 (nor in the upright phone on seeds 0 and 3).
+- The Ogre's later-loop Smash tell in the sideways phone: never whole with the knight not over him on this ride. The Ogre's ice in the iPad: the same.
+- The Giant's hit in the iPad: at its one first hit the knight stands over him (the sheet shows it so).
+- The stills again on a landed main (above).
+- FALLBACK (whole painted keys with squash and tilt by code) stays open until Brandon names the account's plan; nothing is built on it.
+
+### Takes
+
+- None this rev. Giant 24, Ogre 30, Captain 15; the Ogre's piece `Breaker Charge, strike` stands at 11 of 12. No take was ever made for a part outside the look sample (my answer of 3:48 AM MT).
+
+## Dec 4, 2026, GIANTS LIMITS (a named time limit on every test of the big bodies that reads a carried file; R77 into kit/REQUESTS.md; the hand-in of GIANTS WINDOWS on the landed main; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 1:52 AM MT of Dec 4 (1400 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is c4487691 (it holds main 43ae4af6, T37 landed); this report is the commit after it and changes no other file. A candidate for t39. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### The hand-in of GIANTS WINDOWS (the block below), as it went
+
+- T37 landed as it stood (the lead's mail of 1:22 AM MT; main 43ae4af6). I merged it (0ee0bb2e, never rebased) and mailed the full sha at 1:21 AM MT by my clock. MEASURED on that merge: tsc exit 0; `tests/world/bodies/big` 6 files, 103 passed. The whole run stands on the scratch union 8ae5eedc with trial/t37 (the block below); the merge differs from that union in no file of `src/`, `tests/`, `tools/`, `public/` or `package.json` (`git diff --name-only 8ae5eedc 0ee0bb2e`), and from main in 14 files, all mine. The lead's word of 1:29 AM MT: 0ee0bb2e is in t38's list.
+- Beside that whole run on my machine: one `git push` in its first minute and a text file written; no node, no test. Said in the mail.
+- Seen once, the sheets' painter's test: `tests/world/sheets/held.test.ts` was red once in a set of 8 files run cold right after the merge (I did not keep the message; its limit is 30,000 ms, named in the test); green alone in 25.4 s; green in the same set again, 22.6 s. STATED by the lead (1:29 AM MT): its limit is raised in WORLD 18.
+
+### What this rev holds
+
+- The lead's rule of 1:22 AM MT (a test's time limit is a named number of milliseconds of its own; at least 60,000 for one that reads a pack, a carried file or decodes pictures). MEASURED before: of the tests of `tests/world/bodies/big/` whose body reads a file, 3 named a limit and 9 stood on the runner's own. Now all 12 name one: `captain.test.ts` 1, `ogre.test.ts` 1, `painter.test.ts` 1 and `keys.test.ts` 3 by a new `FILE_MS` (60,000), `top.test.ts` 3 more by its `FILES_MS` (120,000). What each test checks is unchanged; no other line of a test changed. The tests that read no file at their run (the modules' own imports apart) keep the runner's limit.
+- `kit/REQUESTS.md`, row R77, written by me on the lead's word of 1:29 AM MT: `tools/view.mjs --flashing` (`on`, `reduced` or `off`), the capture agent's to build for t39. No branch of origin held an R77 at my fetch (MEASURED: the last row of the file on each).
+
+### MEASURED
+
+- The whole `npm test` on c4487691 (main 43ae4af6 merged), niced, ALONE (nothing beside it on my machine but the shell that waited for it): 1:29 to 1:52 AM MT, exit 0, 807 files passed of 807, 12,105 tests passed, 1 expected fail, 51 skipped, 9 todo.
+- tsc on c4487691: exit 0. `tests/world/bodies/big`: 6 files, 103 passed; with the 4 test files that name `REQUESTS.md`: 10 files, 337 passed.
+- `git config gc.auto 0` in my clone (the lead's rule 3).
+
+### NOT DONE
+
+- The hit under `reduced` in the iPad and the two phones: waits on R77.
+- The Giant and the Captain frozen in the upright phone; the Ogre whole and clear of the knight in the upright phone's Smash, Quake and ice (the block below).
+- FALLBACK (whole painted keys with squash and tilt by code) stays open until Brandon names the account's plan; nothing is built on it.
+
+### Takes
+
+- None this rev. Giant 24, Ogre 30, Captain 15; the Ogre's piece `Breaker Charge, strike` stands at 11 of 12.
+
 ## Dec 4, 2026, GIANTS WINDOWS (the map's rows O392 and O695, the remainders that are my own: the Warcry Rally, the Shield-Wall Rally, a later Ogre loop and each body frozen, in the iPad and the two phones, on rides of my own; branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 1:17 AM MT of Dec 4 (1365 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is da15ed2d (it holds main c4b8418a); this report is the commit after it and changes no other file. A candidate for t38: no body, key, painter or test changed, only two dev tools, eight proof pictures and three recipes. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.

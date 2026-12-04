@@ -1,0 +1,959 @@
+{
+  "tree": "06f7e792c59e6430e16b42df123b84df61a2512d",
+  "made": {
+    "before": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202",
+    "after": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202",
+    "gate": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --gate",
+    "right": "node tests/world/floors/dev/walls-still.mjs --windows wide --in 3.2,2.4 --near 0.3 --seconds 40 --seed 20261202 --corner right"
+  },
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "la1": {
+    "stone": {
+      "hue": 28.0,
+      "sat": 0.331,
+      "share": 0.413,
+      "light": 0.631
+    },
+    "moss": {
+      "hue": 54.34,
+      "sat": 0.712,
+      "share": 0.278
+    }
+  },
+  "windows": {
+    "wide": {
+      "size": [
+        1920,
+        1080
+      ],
+      "before_sha256": "aafb7ae8edcd1189e6877a2d419592d7dc98048d973bcda178e9e2eea8e72450",
+      "after_sha256": "fb54397539d3f213d7a3ec79c1753383fdbfdffa4d032c8e02643ac6f1ac16ec",
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 335,
+      "rider": {
+        "x": -14.599214594157564,
+        "y": -15.432858356856674
+      },
+      "drawn_at_alpha": 1,
+      "px_per_L": 80,
+      "walls_handed_to_the_painter": 2,
+      "walls_that_carried_the_legal_ground": 2,
+      "equal_pixel_for_pixel": false,
+      "pixels_that_differ_share": 0.2159,
+      "foot_row_px": 328,
+      "foot_col_px": 119,
+      "stand_in_row_px": 328,
+      "stand_in_col_px": 118,
+      "strip_lower_row_px": 207.5,
+      "top_row_lower_px": 137,
+      "top": {
+        "columns_read": [
+          1602,
+          1440
+        ],
+        "of_columns": 1602,
+        "levels_before": [
+          {
+            "L": 0.95,
+            "share": 0.537
+          },
+          {
+            "L": 1.1,
+            "share": 0.244
+          }
+        ],
+        "levels_after": [
+          {
+            "L": 0.85,
+            "share": 0.054
+          },
+          {
+            "L": 1.05,
+            "share": 0.158
+          },
+          {
+            "L": 1.2,
+            "share": 0.353
+          },
+          {
+            "L": 1.4,
+            "share": 0.201
+          }
+        ],
+        "spread_before_L": 0.387,
+        "spread_after_L": 0.55,
+        "run_highest_before_L": 1.137,
+        "run_highest_after_L": 1.413,
+        "tower_before_L": 1.663,
+        "tower_after_L": 2.763
+      },
+      "colours": {
+        "box_px": [
+          310,
+          268,
+          1912,
+          326
+        ],
+        "before": {
+          "stone": {
+            "hue": 29.333,
+            "sat": 0.35,
+            "share": 0.757,
+            "light": 0.584
+          },
+          "moss": {
+            "hue": 55.059,
+            "sat": 0.746,
+            "share": 0.149
+          }
+        },
+        "after": {
+          "stone": {
+            "hue": 33.333,
+            "sat": 0.335,
+            "share": 0.602,
+            "light": 0.471
+          },
+          "moss": {
+            "hue": 69.6,
+            "sat": 0.661,
+            "share": 0.068
+          }
+        }
+      },
+      "shade": {
+        "upper_before": 0.905,
+        "upper_after": 0.655,
+        "left_before": 0.928,
+        "left_after": 0.615
+      },
+      "left": {
+        "inner_columns_px": [
+          88,
+          116
+        ],
+        "outer_columns_px": [
+          36,
+          60
+        ],
+        "wide_L": 1.056,
+        "inner_before": {
+          "begin_px": [
+            448
+          ],
+          "steps_L": [],
+          "longest_L": 7.8
+        },
+        "inner_after": {
+          "begin_px": [
+            461,
+            548,
+            634,
+            721,
+            798,
+            895,
+            983
+          ],
+          "steps_L": [
+            1.09,
+            1.07,
+            1.09,
+            0.96,
+            1.21,
+            1.1
+          ],
+          "longest_L": 0.4
+        },
+        "outer_before": {
+          "begin_px": [
+            479,
+            502,
+            566,
+            589,
+            652,
+            676,
+            739,
+            763,
+            825,
+            850,
+            914,
+            938,
+            1003,
+            1024
+          ],
+          "steps_L": [
+            0.29,
+            0.8,
+            0.29,
+            0.79,
+            0.3,
+            0.79,
+            0.3,
+            0.78,
+            0.31,
+            0.8,
+            0.3,
+            0.81,
+            0.26
+          ],
+          "longest_L": 0.29
+        },
+        "outer_after": {
+          "begin_px": [
+            502,
+            589,
+            676,
+            850,
+            938,
+            1024
+          ],
+          "steps_L": [
+            1.09,
+            1.09,
+            2.17,
+            1.1,
+            1.07
+          ],
+          "longest_L": 0.29
+        }
+      },
+      "past": {
+        "box_px": [
+          310,
+          22,
+          1912,
+          205
+        ],
+        "differs_share": 0.1532,
+        "things_columns_px": [
+          [
+            326,
+            422
+          ],
+          [
+            595,
+            693
+          ],
+          [
+            1277,
+            1372
+          ],
+          [
+            1412,
+            1510
+          ],
+          [
+            1516,
+            1614
+          ],
+          [
+            1788,
+            1912
+          ]
+        ],
+        "their_light": 48.6,
+        "field_light": 122.2
+      }
+    },
+    "phoneUpright": {
+      "size": [
+        1179,
+        2556
+      ],
+      "before_sha256": "7b39c8d61c68d8b735c6e13cc22e5a666161e0aec817a1880a149ac0d1955f97",
+      "after_sha256": "14756e579bd04705f58e989486448b11f1475a29e9238497c998e8d1a8ccacd4",
+      "level": "LA1.3",
+      "seed": 20261202,
+      "tick": 335,
+      "rider": {
+        "x": -14.578644212980576,
+        "y": -15.415698544094814
+      },
+      "drawn_at_alpha": 1,
+      "px_per_L": 96.44169222903548,
+      "walls_handed_to_the_painter": 2,
+      "walls_that_carried_the_legal_ground": 2,
+      "equal_pixel_for_pixel": false,
+      "pixels_that_differ_share": 0.1834,
+      "foot_row_px": 719,
+      "foot_col_px": 145,
+      "stand_in_row_px": 719,
+      "stand_in_col_px": 145,
+      "strip_lower_row_px": 574.5,
+      "top_row_lower_px": 378,
+      "top": {
+        "columns_read": [
+          795,
+          795
+        ],
+        "of_columns": 795,
+        "levels_before": [
+          {
+            "L": 0.95,
+            "share": 0.547
+          },
+          {
+            "L": 1.15,
+            "share": 0.296
+          }
+        ],
+        "levels_after": [
+          {
+            "L": 0.85,
+            "share": 0.137
+          },
+          {
+            "L": 1.05,
+            "share": 0.268
+          },
+          {
+            "L": 1.2,
+            "share": 0.304
+          },
+          {
+            "L": 1.4,
+            "share": 0.189
+          }
+        ],
+        "spread_before_L": 0.384,
+        "spread_after_L": 0.55,
+        "run_highest_before_L": 1.141,
+        "run_highest_after_L": 1.41,
+        "tower_before_L": 1.659,
+        "tower_after_L": 2.758
+      },
+      "colours": {
+        "box_px": [
+          376,
+          646,
+          1171,
+          717
+        ],
+        "before": {
+          "stone": {
+            "hue": 29.362,
+            "sat": 0.352,
+            "share": 0.739,
+            "light": 0.584
+          },
+          "moss": {
+            "hue": 55.556,
+            "sat": 0.758,
+            "share": 0.164
+          }
+        },
+        "after": {
+          "stone": {
+            "hue": 33.0,
+            "sat": 0.333,
+            "share": 0.634,
+            "light": 0.475
+          },
+          "moss": {
+            "hue": 70.0,
+            "sat": 0.667,
+            "share": 0.078
+          }
+        }
+      },
+      "shade": {
+        "upper_before": 0.94,
+        "upper_after": 0.694,
+        "left_before": 0.925,
+        "left_after": 0.604
+      },
+      "left": {
+        "inner_columns_px": [
+          108,
+          142
+        ],
+        "outer_columns_px": [
+          45,
+          74
+        ],
+        "wide_L": 1.056,
+        "inner_before": {
+          "begin_px": [
+            863,
+            1706,
+            1827,
+            1939,
+            2062,
+            2131,
+            2302,
+            2342,
+            2413,
+            2519
+          ],
+          "steps_L": [
+            8.74,
+            1.25,
+            1.16,
+            1.28,
+            0.72,
+            1.77,
+            0.41,
+            0.74,
+            1.1
+          ],
+          "longest_L": 8.69
+        },
+        "inner_after": {
+          "begin_px": [
+            880,
+            986,
+            1089,
+            1193,
+            1298,
+            1403,
+            1509,
+            1585,
+            1673,
+            1718,
+            1778,
+            1808,
+            1930,
+            2037,
+            2140,
+            2246,
+            2351,
+            2425,
+            2455
+          ],
+          "steps_L": [
+            1.1,
+            1.07,
+            1.08,
+            1.09,
+            1.09,
+            1.1,
+            0.79,
+            0.91,
+            0.47,
+            0.62,
+            0.31,
+            1.27,
+            1.11,
+            1.07,
+            1.1,
+            1.09,
+            0.77,
+            0.31
+          ],
+          "longest_L": 0.58
+        },
+        "outer_before": {
+          "begin_px": [
+            902,
+            929,
+            1035,
+            1111,
+            1139,
+            1215,
+            1244,
+            1319,
+            1349,
+            1426,
+            1455,
+            1532,
+            1559,
+            1664,
+            1770,
+            1847,
+            1876,
+            1983,
+            2086,
+            2192,
+            2267,
+            2296,
+            2401,
+            2507
+          ],
+          "steps_L": [
+            0.28,
+            1.1,
+            0.79,
+            0.29,
+            0.79,
+            0.3,
+            0.78,
+            0.31,
+            0.8,
+            0.3,
+            0.8,
+            0.28,
+            1.09,
+            1.1,
+            0.8,
+            0.3,
+            1.11,
+            1.07,
+            1.1,
+            0.78,
+            0.3,
+            1.09,
+            1.1
+          ],
+          "longest_L": 0.29
+        },
+        "outer_after": {
+          "begin_px": [
+            929,
+            1035,
+            1139,
+            1349,
+            1455,
+            1559,
+            1664,
+            1770,
+            1876,
+            1983,
+            2192,
+            2296,
+            2401,
+            2507
+          ],
+          "steps_L": [
+            1.1,
+            1.08,
+            2.18,
+            1.1,
+            1.08,
+            1.09,
+            1.1,
+            1.1,
+            1.11,
+            2.17,
+            1.08,
+            1.09,
+            1.1
+          ],
+          "longest_L": 0.29
+        }
+      },
+      "past": {
+        "box_px": [
+          376,
+          351,
+          1171,
+          571
+        ],
+        "differs_share": 0.1322,
+        "things_columns_px": [
+          [
+            394,
+            510
+          ],
+          [
+            719,
+            837
+          ]
+        ],
+        "their_light": 47.0,
+        "field_light": 116.6
+      }
+    }
+  },
+  "gate": {
+    "wide": {
+      "x0_column_px": 960.0,
+      "from_px": 880,
+      "to_px": 1039,
+      "wide_px": 160,
+      "wide_L": 2.0,
+      "wanted_L": 2,
+      "wanted_px": 160,
+      "middle_px": 960.0,
+      "posts_and_bars": 13,
+      "shows_through_share": 0.801,
+      "rows_read_px": [
+        255,
+        315
+      ],
+      "sha256": "cd1cca3a02431e64bb569290bfff41389d3557c013f532624f9bfc933f059485",
+      "tick": 233,
+      "rider": {
+        "x": 0,
+        "y": -15.362666666666636
+      },
+      "stand_in_row_px": 327,
+      "foot_row_px": 327,
+      "strip_lower_row_px": 207.5,
+      "top_row_lower_px": 137
+    },
+    "phoneUpright": {
+      "x0_column_px": 589.5,
+      "from_px": 495,
+      "to_px": 687,
+      "wide_px": 193,
+      "wide_L": 2.001,
+      "wanted_L": 2,
+      "wanted_px": 192.9,
+      "middle_px": 591.5,
+      "posts_and_bars": 13,
+      "shows_through_share": 0.799,
+      "rows_read_px": [
+        631,
+        703
+      ],
+      "sha256": "f0bdbccb796bbce34d4d55a40f8e00e42dc0c99845aa1959d58df2fc99cc9d44",
+      "tick": 232,
+      "rider": {
+        "x": 0,
+        "y": -15.333333333333298
+      },
+      "stand_in_row_px": 717,
+      "foot_row_px": 717,
+      "strip_lower_row_px": 574.5,
+      "top_row_lower_px": 378
+    }
+  },
+  "right": {
+    "sha256": "7cc1f699322d5442f5af60732d141dfd3481ce6f2aef6efe995cba2f11bee078",
+    "tick": 335,
+    "rider": {
+      "x": 14.586727183558626,
+      "y": -15.42245608733683
+    },
+    "stand_in_row_px": 328,
+    "stand_in_first_col_px": 1800,
+    "wall_first_col_px": 1800,
+    "foot_row_px": 328,
+    "wide_L": 1.056,
+    "inner": {
+      "begin_px": [
+        518,
+        605,
+        695,
+        780,
+        868,
+        954,
+        1041
+      ],
+      "steps_L": [
+        1.09,
+        1.12,
+        1.06,
+        1.1,
+        1.07,
+        1.09
+      ],
+      "longest_L": 0.29
+    },
+    "outer": {
+      "begin_px": [
+        461,
+        510,
+        546,
+        634,
+        721,
+        771,
+        808,
+        896,
+        983
+      ],
+      "steps_L": [
+        0.61,
+        0.45,
+        1.1,
+        1.09,
+        0.62,
+        0.46,
+        1.1,
+        1.09
+      ],
+      "longest_L": 0.29
+    },
+    "strip_lower_row_px": 207.5,
+    "top_row_lower_px": 137
+  },
+  "made_by_script": {
+    "run_top": {
+      "px": [
+        3547,
+        211
+      ],
+      "wall_px": [
+        3547,
+        139
+      ],
+      "depth_L": 1.4108,
+      "foot_L": 0.7308,
+      "dropped": {
+        "merlons": 30,
+        "taken": [
+          5,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          20,
+          29
+        ],
+        "halved": [
+          [
+            2,
+            "left"
+          ],
+          [
+            6,
+            "left"
+          ],
+          [
+            7,
+            "right"
+          ],
+          [
+            8,
+            "left"
+          ],
+          [
+            24,
+            "left"
+          ],
+          [
+            25,
+            "right"
+          ],
+          [
+            26,
+            "right"
+          ]
+        ],
+        "low_course_rows": [
+          32,
+          65
+        ]
+      },
+      "weeds": 57
+    },
+    "breaches": 5,
+    "fallen_blocks": 13,
+    "gate": {
+      "x_l": 2907,
+      "x_r": 3249,
+      "sill_top": 218,
+      "low_top": 32,
+      "piers": [
+        {
+          "side": "left",
+          "merlon": 3,
+          "from_px": [
+            679,
+            795
+          ],
+          "at_px": [
+            2791,
+            2907
+          ]
+        },
+        {
+          "side": "right",
+          "merlon": 6,
+          "from_px": [
+            1294,
+            1410
+          ],
+          "at_px": [
+            3249,
+            3365
+          ]
+        }
+      ],
+      "wide_L": 2.0,
+      "bars": 11,
+      "top_rows_px": [
+        24,
+        58
+      ],
+      "setting": "escape_gate_width_L"
+    },
+    "run_left": {
+      "px": [
+        176,
+        3547
+      ],
+      "wall_px": [
+        104,
+        3547
+      ],
+      "depth_L": 1.0555
+    },
+    "bites": 4,
+    "run_right": {
+      "from": "original/wall_run_left_t1.png",
+      "made": {
+        "moved_px": 82,
+        "stubs_gone": [
+          0,
+          4,
+          6,
+          10,
+          16,
+          18,
+          23,
+          27
+        ],
+        "rows_px": [
+          103,
+          155
+        ],
+        "ring_moved_px": 2269
+      },
+      "toward_la1": {
+        "stone": {
+          "hue_was": 30.0,
+          "sat_was": 0.382,
+          "hue_turned": -2.0,
+          "sat_scaled": 0.867
+        },
+        "moss": {
+          "hue_was": 43.5,
+          "sat_was": 0.76,
+          "hue_turned": 10.84,
+          "sat_scaled": 0.936
+        },
+        "by": "curves"
+      },
+      "is": {
+        "stone": {
+          "hue": 30.97,
+          "sat": 0.297,
+          "light": 0.537
+        },
+        "moss": {
+          "hue": 67.32,
+          "sat": 0.663,
+          "share": 0.124
+        }
+      },
+      "scale": 0.672162,
+      "wall_px": [
+        104,
+        3547
+      ],
+      "px": [
+        111,
+        3547
+      ],
+      "depth_L": 1.0555,
+      "edge_px": 7
+    },
+    "corner_ul": {
+      "px": [
+        214,
+        356
+      ],
+      "wide_L": 1.7964,
+      "tall_L": 2.7809,
+      "courses": 5
+    },
+    "settled": {
+      "top": {
+        "stone_sat_scaled": 0.795,
+        "moss_hue_turned": 13.74,
+        "moss_hue_to": 67.31,
+        "moss_sat_scaled": 0.867
+      },
+      "left": {
+        "stone_sat_scaled": 0.796,
+        "moss_hue_turned": 14.07,
+        "moss_hue_to": 67.31,
+        "moss_sat_scaled": 0.866
+      },
+      "right": {
+        "stone_sat_scaled": 0.811,
+        "moss_hue_turned": 15.53,
+        "moss_hue_to": 67.31,
+        "moss_sat_scaled": 0.889
+      },
+      "tower ul": {
+        "stone_sat_scaled": 0.844,
+        "moss_hue_turned": 13.09,
+        "moss_hue_to": 67.31,
+        "moss_sat_scaled": 0.86
+      },
+      "tower ur": {
+        "stone_sat_scaled": 0.842,
+        "moss_hue_turned": 13.12,
+        "moss_hue_to": 67.31,
+        "moss_sat_scaled": 0.862
+      }
+    },
+    "is": {
+      "run_top": {
+        "stone": {
+          "hue": 30.67,
+          "sat": 0.295,
+          "light": 0.545
+        },
+        "moss": {
+          "hue": 70.0,
+          "sat": 0.686,
+          "share": 0.1
+        }
+      },
+      "run_left": {
+        "stone": {
+          "hue": 30.73,
+          "sat": 0.294,
+          "light": 0.537
+        },
+        "moss": {
+          "hue": 68.05,
+          "sat": 0.677,
+          "share": 0.118
+        }
+      },
+      "run_right": {
+        "stone": {
+          "hue": 30.97,
+          "sat": 0.297,
+          "light": 0.537
+        },
+        "moss": {
+          "hue": 67.32,
+          "sat": 0.663,
+          "share": 0.124
+        }
+      },
+      "corner_ul": {
+        "stone": {
+          "hue": 28.33,
+          "sat": 0.292,
+          "light": 0.561
+        },
+        "moss": {
+          "hue": 70.43,
+          "sat": 0.688,
+          "share": 0.093
+        }
+      },
+      "corner_ur": {
+        "stone": {
+          "hue": 28.5,
+          "sat": 0.293,
+          "light": 0.561
+        },
+        "moss": {
+          "hue": 70.5,
+          "sat": 0.685,
+          "share": 0.1
+        }
+      }
+    }
+  },
+  "sheet": {
+    "file": "Dusk Knight - map wall third sheet - 3000x3140.jpg",
+    "bytes": 2805479,
+    "quality": 92,
+    "size": [
+      3000,
+      3140
+    ]
+  }
+}

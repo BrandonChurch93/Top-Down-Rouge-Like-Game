@@ -8,8 +8,9 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
-import { layIce, noteBody } from './ice';
-import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, ringPxAt, ringScreenWidthPx, veteranRing } from './plan';
+import { mixRgb } from './colour';
+import { iceVeil, layIce, noteBody } from './ice';
+import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
@@ -65,13 +66,8 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.className), elite, veteran: elite && veteran };
 }
 
-/** A colour between two, channel by channel: `share` 0 the first, 1 the second. */
-export function mixRgb(a: number, b: number, share: number): number {
-  const ch = (shift: number): number => Math.round(((a >> shift) & BYTE) + (((b >> shift) & BYTE) - ((a >> shift) & BYTE)) * share) << shift;
-  return ch(RED_SHIFT) | ch(GREEN_SHIFT) | ch(0);
-}
-/** A channel of a colour 0xRRGGBB: its mask and where red and green stand. The layout of a colour, not numbers of the game. */
-const BYTE = 0xff, RED_SHIFT = 16, GREEN_SHIFT = 8;
+/** A colour between two (colour.ts): named here too, where its first readers found it. */
+export { mixRgb };
 
 /** Where the middle of a frame lies from its anchor, in L of the picture's own space (x toward its facing, y down). */
 function middleOf(f: FrameFacts): readonly [number, number] {
@@ -138,24 +134,22 @@ export interface Line { readonly rgb: number; readonly dark: number; readonly l:
 
 /**
  * The lines by code of an elite, each list from the outermost in: `rim`, the elite rim's two (LR175); `ring`,
- * a veteran's four in a window `widthPx` device px wide (0: none given): the ring's px grow with the window's
- * width (LR202, ringPxAt); the rim's do not (LR175 gives the same two counts on both its proofs).
+ * a veteran's four: the ring's two outside the rim's. Both are the plan's own px in every window (the rim:
+ * LR175 gives the same two counts on both its proofs; the ring: work/manager/BUILD-46.md, 12 (b), `the rim's
+ * own widths, band for band ... in all four windows`).
  * Read by the painter below and by top.ts (how far the lines stand over the body's own top).
  */
-export function eliteLines(): { readonly rim: readonly Line[]; readonly ring: (widthPx: number) => readonly Line[] } {
+export function eliteLines(): { readonly rim: readonly Line[]; readonly ring: readonly Line[] } {
   const rim = eliteRim(), ring = veteranRing();
   const rimL = rim.goldL + rim.darkL, rimPx = rim.goldPx + rim.darkPx;
   const rimLines: readonly Line[] = [{ rgb: rim.darkRgb, dark: rim.darkRgb, l: rimL, px: rimPx }, { rgb: rim.goldRgb, dark: rim.darkRgb, l: rim.goldL, px: rim.goldPx }];
   return {
     rim: rimLines,
-    ring: (widthPx) => {
-      const lightPx = ringPxAt(ring.lightPx, widthPx, ring.phoneWidthPx), darkPx = ringPxAt(ring.darkPx, widthPx, ring.phoneWidthPx);
-      return [
-        { rgb: ring.darkRgb, dark: ring.darkRgb, l: rimL + ring.lightL + ring.darkL, px: rimPx + lightPx + darkPx },
-        { rgb: ring.lightRgb, dark: ring.darkRgb, l: rimL + ring.lightL, px: rimPx + lightPx },
-        ...rimLines,
-      ];
-    },
+    ring: [
+      { rgb: ring.darkRgb, dark: ring.darkRgb, l: rimL + ring.lightL + ring.darkL, px: rimPx + ring.lightPx + ring.darkPx },
+      { rgb: ring.lightRgb, dark: ring.darkRgb, l: rimL + ring.lightL, px: rimPx + ring.lightPx },
+      ...rimLines,
+    ],
   };
 }
 
@@ -217,16 +211,20 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       one(`${kind}nohead-${key}`, x, y, rgb, a);
       one(`${kind}head-${key}`, x, y, rgb, a, shift[0], shift[1]);
     };
+    // A frozen body that wears a rim stands IN its crystal (ice.ts, the lead's second hold): the crystal's
+    // see-through half under the rim and the body, the veil and its other half over them, below.
+    const [mx, my] = middleOf(f);
+    const bx = item.x + mx * scale * item.facing, by = item.y + my * scale, bw = f.wL * scale, bh = f.hL * scale;
+    const within = frozen && lines !== null;
+    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under');
     // PICK (game-plan/ENEMIES-elites.md l.20, `a thin steady gold line round the body`): the rim stands while
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.
     if (alpha >= 1) {
       const worn = lines !== null && (body.veteran || (veteran !== 0 && (item.flags & veteran) !== 0));
-      // `widthPx` (R47) is read where the sink gives it; a sink that gives none draws the upright phone's count.
-      // The window's height and its cap row are read where the sink gives them (kit/REQUESTS.md R77, the
-      // contract's `heightPx` and `capRow` since T34's main): a phone held sideways is the upright phone's screen
-      // (plan.ts, ringScreenWidthPx); a sink that gives neither scales by the width, as before.
-      const rings = worn ? lines.ring(ringScreenWidthPx(sink.widthPx ?? 0, sink.heightPx ?? 0, sink.capRow)) : rimLines;
+      // The ring's lines are the plan's own px in every window (BUILD-46, 12 (b)): nothing of the window's
+      // width, height or cap row is read for them.
+      const rings = worn ? lines.ring : rimLines;
       const shape = rings.length ? frames(`${body.part}/flash-${key}`) : null;
       if (shape) {
         const dark = pose.rimDark ?? 0;
@@ -251,7 +249,8 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       one(`head-${key}`, item.x, item.y, WHITE, alpha, shift[0], shift[1]);
     }
     // The hit: the white shape; under the player's `flashing` (sink.flashing, the scene's) `reduced` the
-    // gentle dark tint in its place, and `off` nothing (plan.ts, hitLookOf, reducedHitTint).
+    // same shape as a capped pulse in its place (on's colour at a capped opacity, laid over, not added), and
+    // `off` nothing (plan.ts, hitLookOf, reducedHitTint).
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
       if (hit === 'white') lay('flash-', item.x, item.y, WHITE, alpha);
@@ -264,10 +263,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in. A
     // stunned body tells its box, so that the scene's `frozen` item after it finds the body it is of.
     if ((item.flags & FLAG.stunned) !== 0) {
-      const [mx, my] = middleOf(f);
-      const cx = item.x + mx * scale * item.facing, cy = item.y + my * scale;
-      noteBody(sink, item.id, cx, cy, f.wL * scale, f.hL * scale, alpha);
-      if (frozen) layIce(sink, cx, cy, f.wL * scale, f.hL * scale, item.id, alpha);
+      noteBody(sink, item.id, bx, by, bw, bh, alpha);
+      if (within) {
+        const veil = iceVeil();
+        lay('flash-', item.x, item.y, veil.rgb, veil.alpha * alpha);
+        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over');
+      } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }
   };
 }

@@ -4,9 +4,9 @@
 // of the boss's tests). Where the plan's line is silent the test holds the PICK that queen.ts names.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { addHazard } from '../../../../src/sim/contract/index';
-import type { AnyShape, Hazard, Shape, Vec } from '../../../../src/sim/contract/index';
+import { describe, expect, it, vi } from 'vitest';
+import { addHazard, wholeOf } from '../../../../src/sim/contract/index';
+import type { Hazard, HazardShape, Shape, Vec } from '../../../../src/sim/contract/index';
 import { inShape } from '../../../../src/sim/boss/lords/geometry';
 import { lordOf } from '../../../../src/sim/boss/lords/index';
 import { curveOf } from '../../../../src/sim/boss/lords/late';
@@ -14,6 +14,17 @@ import { NEAR, at, enter, events, hazards, hit, inside, kit, lordBody, lordFixtu
 import type { LordFixture } from './helpers';
 import { lasts, rawOf, toTell } from './lord-suite';
 import { NUM, ROOT, take, takeWords } from './plan-lords';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 706 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const SECTION = 'Gloaming Glade: The Gloaming Queen';
 const G1 = 'G1. Thorn Courtesy, The Gloaming Queen';
@@ -65,20 +76,23 @@ const near = (list: Vec[], p: Vec): boolean => list.some((q) => away(q, p) < NEA
 const GRID = 96;
 const TURN_STEPS = 32;
 /** A mark turned about the ring's middle. */
-function turned(f: LordFixture, shape: AnyShape, by: number): Shape {
+function turned(f: LordFixture, shape: HazardShape, by: number): Shape {
   const ring = ringOf(f);
-  const s = shape as Shape & { kind: 'sector' };
+  // Its hole filled (CONTRACT 3C, wholeOf): this lord lays no shape with a hole, and the mark turned is a sector.
+  const s = wholeOf(shape) as Shape & { kind: 'sector' };
   const p = at(ring, Math.atan2(s.y - ring.y, s.x - ring.x) + by, away(s, ring));
   return { ...s, x: p.x, y: p.y, dir: s.dir + by };
 }
 /** True when some place inside the wall is boss_safe_gap_L / 2 clear of every one of the shapes (l.30), by a fine grid. */
-function room(f: LordFixture, shapes: AnyShape[]): boolean {
+function room(f: LordFixture, shapes: HazardShape[]): boolean {
+  // PICK (CONTRACT 3C, wholeOf): a hole is read as no room, which is wrong toward danger only; no lord lays one.
+  const wholes = shapes.map(wholeOf);
   const ring = ringOf(f);
   const k = kit(f);
   for (let i = 0; i <= GRID; i++) {
     for (let j = 0; j < GRID; j++) {
       const p = at(ring, (2 * Math.PI * j) / GRID, ((ring.r - k.wayOutClearL / 2) * i) / GRID);
-      if (shapes.every((s) => !inShape(s, p, k.safeGapL / 2))) return true;
+      if (wholes.every((s) => !inShape(s, p, k.safeGapL / 2))) return true;
     }
   }
   return false;
