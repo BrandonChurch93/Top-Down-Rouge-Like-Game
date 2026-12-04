@@ -1,5 +1,22 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 37: the register's count by the new rule; GIANTS STATE; the plate.row rev prepared (Dec 3, 2026, 7:14 PM MT, read from the clock)
+
+OWED rev 37 is `1dd66557` on `agent/phase2-map` (`work/OWED.md` alone, pushed 7:14 PM MT; MEASURED by `git ls-remote`: 1dd665574e8ce2d4234b6f98ae7745f4b01ae8bb). Main is still fc03d98d (MEASURED by a fetch at 7:14 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25.
+
+- Counts (MEASURED by the script): 573 open rows of 845 ids; 2 new (O844, O845), 1 closed (O791), 2 moves of a wait (O394, O500), 7 open rows changed. By wait: nothing 223, the lead 181, another owner 110, not owed 28, Brandon 20, CONTRACT 4 8, the data 3, UNKNOWN 0, CONTRACT 3 0. Rev 36 held 572 open: nothing 223, the lead 180, another owner 110.
+- Read for it: Q8's mail of 7:06 PM MT; the added lines of G3's, Q3B's and Q8's reports between the fetches of 6:54 and 7:10 PM MT (some 22,000 characters).
+- O500 G3 (its report of 7:10 PM MT, `agent/screens-3` 2e96139e): the count by the new rule built, 26 names before and 5 left; 4ee529dd handed to the screens' agent, not in `agent/screens` (MEASURED by ancestry); to another owner (G). Two QUESTIONS of G3's for the lead, each with its pick. New O844 G (`cap.trigger`: 16 elements, no row, no drawer; nothing).
+- GIANTS STATE (Q3B's report of 7:06 PM MT, code cc3c84ad; the tip e67a93fb adds the report alone: MEASURED): O695 built; O392 noted; O394 to nothing (one clip and two pictures still of older rides); O791 I closed on Q3B's word and measure. STATED by Q3B, the whole test on cc3c84ad twice: first exit 1, 8 tests of 5 files timed out; second exit 0, 708 files passed, 10,849 passed, 46 skipped. New O845 F (two things to see on the capture agent's rides; the lead: whose it is is not said).
+- O840 H: a note beside it (Q3B measured its own timeouts to the machine; whether t35's red is of the same cause is UNKNOWN).
+- O237 Q8 (the three screens painted at the four windows are the twelve sheets of 00a236d6: STATED by Q8's mail); O813 (the plate.row rev prepared outside the tree, not committed).
+
+MEASURED for this rev: the store's script and its asserts by `git`, the quotes' check (31 pieces of the rows, 0 not found), the generator's asserts. No `npm test`, `tsc` or build by me: `agent/phase2-map` differs from main in `work/OWED.md` and `work/CONTRACT-3-ASKS.md` alone, `agent/parts` in this report alone.
+
+FAULT, mine, in the block below and in my mail of rev 36: main's fetch is named 7:00 PM MT; the clock read 7:01 PM MT at the end of that call and was not read before it. The sha is right.
+
+NOT DONE: BUILD-22 to BUILD-36A are not on main under `work/manager/` (MEASURED at 7:10 PM MT). Laid on no row of its own: G3's list of the 22 names that count as drawn now, Q3B's table of the capture agent's stills, Q8's lines on which KIT revs are in main (they agree with the rows: MEASURED by ancestry).
+
 ## OWED rev 36: J LANES handed in and listed; SOUND 20's eleven acts and the slab; the twelve stills drawn again on KIT 14 (Dec 3, 2026, 7:01 PM MT, read from the clock)
 
 OWED rev 36 is `f7d323a1` on `agent/phase2-map` (`work/OWED.md` alone, pushed 7:01 PM MT; MEASURED by `git ls-remote`: f7d323a1cd9b7fc2a49702600dbbe905770694b3). Main is still fc03d98d (MEASURED by a fetch at 7:00 PM MT); `trial/t35` is at 5cf870e5 still, read only. `src/data/MANIFEST.json` is not moved since the merge of main in rev 25. The lead's mail of 6:56 PM MT lists OWED 35 33111e1d for t36; t36's list closed at 7:00 PM MT (the lead, STATED), so rev 36 is for the trial after.
