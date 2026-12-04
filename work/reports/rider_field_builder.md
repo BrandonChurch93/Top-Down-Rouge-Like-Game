@@ -2,7 +2,42 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 3, 2026, 5:42 PM MT: B WAVE LAND b48b1082 (code f6f29c52; holds main fc03d98d): OWED O737, the wave's two land factors
+## Dec 3, 2026, 6:08 PM MT: B BOX SWEPT 69356bb3 (holds main fc03d98d and B WAVE LAND): a box's hit is swept; shapeAway reads 0 in a turned box
+
+The order (the lead's mail of 5:27 PM MT, on the contract's table of box readers): "RIDER: a box's hit is read where the rider stands now, not swept as a capsule's is: mend it to swept; and shapeAway.d inside a turned box reads up to 1.99e-15 L, not 0: make inside read 0 or less." The ruling on my question (5:46 PM MT): "YES, your pick. Swept = his whole way of the tick against the standing box, exact, so one who stood in it and rode out within the tick is hit, as a capsule lane reads today: one rule for every shape ... Red first, with a control for the box that is turned."
+
+WHAT IT HOLDS (src/sim/rider/geometry.ts, nothing else of src):
+- `boxSweptByRider(x, y, hx, hy, w, prev, pos, radius)`: touched where either end of his way touches (boxTouchesRider), where his way crosses the box (read in the box's own two axes), or where one of its four corners lies within his radius of his way. Exact for a straight way against a standing box (the two are convex, so their nearest points are an end of the way or a corner of the box). A box with no length is its middle point: his way against the point.
+- `shapeTouchesRider`'s box branch calls it. A rider who stands (prev = pos) is asked `boxTouchesRider` and nothing else: every reader that asks of one place (the way out, the slow patches, the other agents' tests, the contract's table) reads what it read. `boxTouchesRider` itself is not touched: it stays the table's reference.
+- `shapeAway`: in a box it returns `{ d: 0, nx: 0, ny: 1 }`, asked by boxTouchesRider's own arithmetic, so `d` is 0 at exactly the places the standing test of no radius holds. Outside the box no line of its arithmetic moves, so no distance out of a box changes by a bit. `shapeGap` reads a box through it.
+- 1 new PICK (the order says "swept as a capsule's is" and not which reading of a sweep: both ends of his way are in it), ruled YES at 5:46 PM MT. geometry.ts now 3.
+
+WHAT MOVES IN THE GAME, STATED: step 10 alone (src/sim/rider/index.ts l.1567 passes `r.prev` and `r.pos`), and only for a live hazard whose shape is a box: a rider who crosses it between two ticks, or who touched it at his last place and is clear of it now, is hit on this tick. By the lead's mail of 5:27 PM MT no hazard that hurts is laid as a box on main today (STATED by rg on 69356bb3: `shapeBox(` and `kind: 'box'` stand in 4 lines of src/sim and bots outside the rider and the contract, each a mark's or a weapon's shown shape: boss/index.ts l.1422, weapons/cathedral_of_dawn.ts l.62, mutation.ts l.432, saints_ray.ts l.74), so no ride should move; MEASURED only as far as the whole run's replays and stored rides are green (below).
+One line the way out does not ask, STATED by reading way-out.ts l.401 (`for (let j = first ? 1 : 0; ...`): the first travel of the probe does not ask the place he stands on at the asking ("where he stands as he is asked is the hit rule's for this tick"). With the sweep, a box that begins to hurt on the very next tick and touches that place hits him as he rides off it, where the probe counted the ride free. It needs a tell of one tick; no card has one that I know of (UNKNOWN: not searched). Not changed: it is the probe's rule for every shape, and a capsule lane reads the same today.
+
+THE TURNED TEST (tests/sim/rider/geometry.test.ts), named as ordered:
+- old: `it('a box stands: where he was does not count, only where he is', ...)`: `shapeTouchesRider(lane, inside, outside, R)` false; `shapeTouchesRider(lane, under, outside, R)` (across it in one tick) false.
+- new: `it('a box stands and his way of the tick is swept against it: where he was counts, and a way across it', ...)`: both true, the same two ways asked of a capsule lane of the same width true beside them, and a rider who stands outside it still false. The third line of the old test (`outside` to `inside`: true) stands as it was.
+
+THE TESTS (tests/sim/rider/box-swept.test.ts, 8; sizes made of `rider_hurt_radius_L` and whole steps, 8 turns with whole parts and 2 middles). Red first, MEASURED before the code: 8 of 8 red (7 by the rule, 1 by the missing name). They ask: a crossing with neither end touching; stood in it and rode out, stood beside it within his radius and rode off, a way along it a hair inside and a hair outside his radius; a way past a corner a hair inside and outside; a lattice of 625 ways a turn against the standing test read step by step along the way; a rider who stands as before; the box of no length; step 10 itself with a turned box, across and beside; shapeAway and shapeGap in three sizes of box.
+The red controls, MEASURED (one change each in geometry.ts, the two test files run, the source put back and compared equal; 24 tests in the two files):
+| Control | Red |
+|---|---|
+| 1. the box's branch asks where he stands now, as before | 7 |
+| 2. his first place is not asked | 2 |
+| 3. the crossing is not asked | 4 |
+| 4. the corners are not asked | 3 |
+| 5. THE BOX THAT IS TURNED: his way read in the world's axes, not the box's | 4 |
+| 6. a box with no length is not its middle point for the way | 1 |
+| 7. shapeAway does not ask whether the place is in the box | 1 |
+
+THE TABLE'S TEST AS THE PROOF, MEASURED at 5:48 PM MT on a never-pushed scratch (agent/integration e16c82c2 merged with 69356bb3; the test is not on main): `BOX_READERS_OUT=<file> npx vitest run tests/sim/integration/box-readers.test.ts tests/sim/contract tests/sim/rider/box-swept.test.ts`: 17 files, 204 passed, 0 failed. Read from the file written: "rider shapeAway.d inside the box, 0 to the bit": asked 19,046, differ 0, "the most it reads inside: 0.00e+0 L" (the table of 5:21 PM MT: 6,435 of 19,046 over zero, up to 1.99e-15 L). The rider's `shapeTouchesRider`, `shapeAway.d <= r + a hair` and `shapeGap`: 918,628 asked each, 0 differ. The table asks of one place, so it does not see the sweep; my own lattice does.
+
+MEASURED on 69356bb3, 5:48 to 6:07 PM MT: `nice -n 15 npm test` exit 0: 714 test files passed; 10,882 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo; 1,125 s; the plan-values check and tsc inside it (the replays and the stored rides among the files, green). `nice -n 15 npm run build` exit 0. Before the commit: tsc 0; the rider's, the field's, the contract's and the integration's tests with engine-math, no-clock and addenda-settings: 81 files, 1,239 passed, 29 skipped.
+
+NOT DONE: the walls' clip (the lead's mail of 5:31 PM MT) waits on the contract's sha for `Hazard.clip`. The way out's first place (above) is named, not changed. `helpers.ts`'s `hazard` takes an AnyShape now (a type alone).
+
+## Dec 3, 2026, 5:41 PM MT: B WAVE LAND b48b1082 (code f6f29c52; holds main fc03d98d): OWED O737, the wave's two land factors
 
 The row (the mapper's mail of 4:18 PM MT, OWED rev 20): `wave_dmg_land_mult` and `lord_wave_dmg_land_mult` (game-plan/BALANCE.md l.258 and l.261) were read by no line of src/sim outside the lords. The lead's rulings: 3:30 PM MT, "O737's owners B the wave's two, D the director's two"; 5:05 PM MT, "YES, one function in one place, the two factors by land and level read from the data, never two copies ... You put it in classDamage with a test red without it".
 
