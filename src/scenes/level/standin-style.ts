@@ -70,6 +70,9 @@ export const COLOUR = {
   solid: 0x8c8474,
   solidTop: 0xb3ab95,
   solidRim: 0x2e2a22,
+  /** A gate in a wall: the opening, darker than the wall's own dark line, and the bars across it, paler than its top. */
+  gateOpening: 0x16130e,
+  gateBar: 0xd8d2c0,
   // Marks of the scene's own.
   weapon: [0xffffff, 0xffe08a, 0xff9d5c, 0x9ad7ff, 0xc9a7ff, 0x9dffb0],
   spark: 0xffffff,
@@ -80,6 +83,15 @@ export const COLOUR = {
   burst: 0xffe9c2,
   numberEdge: 0x1a1208,
   ring: { pickup: 0x9dffb0, gem: 0x4fd1ff, heal: 0x6bff8a, level: 0xffe27a, chest: 0xffc93a, revive: 0xffffff, reviveFloor: 0xffffff },
+} as const;
+
+/**
+ * A gate's stand-in (table.ts, solid): how many bars stand across its opening, and the share of the step from
+ * one bar to the next that a bar takes; the rest is the dark between two bars.
+ */
+export const GATE = {
+  bars: 5,
+  barShare: 0.4,
 } as const;
 
 export const ALPHA = {
