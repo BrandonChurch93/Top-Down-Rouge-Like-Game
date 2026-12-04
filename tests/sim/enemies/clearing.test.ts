@@ -12,6 +12,9 @@ import { bodyId, hostOf } from '../../../src/sim/enemies/index';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { BILE_CARRIERS, BILE_CLAIM, BILE_POOL, PULSE, bileMeasures, cinderMeasures, claimBile, leaveBile, CINDER_CARRIERS } from '../../../src/sim/enemies/landrule';
 import { num } from '../../../src/sim/enemies/reads';
+import { makeFixture } from '../../../src/sim/contract/index';
+import { boss } from '../../../src/sim/boss/index';
+import { enemies } from '../../../src/sim/enemies/index';
 import { makeBed } from './driver';
 import type { Bed } from './driver';
 
@@ -200,5 +203,35 @@ describe('the warning\'s clearing drops what outlives its body (ENEMIES-bosses.m
     const marks = [bile(bed), cinder(bed)];
     while (bed.state.clock.tick < clearAt + 1) tick(bed);
     expect(marks.map((h) => h.phase)).toEqual(['tell', 'tell']);
+  });
+
+  it('the tick is the boss\'s own: with the real boss, the marks stand on the tick before its `fieldCleared` and are spent in the move of that tick', () => {
+    const f = makeFixture({ modules: { enemies, boss } });
+    const bed = { ...f, calls: { drops: [], chests: [], bossHits: [] }, events: [], step: () => undefined, put: (body, form, pos) => enemies.spawn(f.state, f.ctx, { body, form, pos, hpMult: 1, hp: null, slot: -1 }) } as Bed;
+    // Step 14 with the level's first warning due, as the loop asks it.
+    f.state.due.bossWarning = 0;
+    boss.warning(f.state, f.ctx);
+    expect(f.state.boss?.stage).toBe('warning');
+    expect(f.state.boss?.enemyId).toBe(-1);
+    let marks: Hazard[] = [];
+    let cleared = -1;
+    const lay = f.state.clock.tick + f.ctx.ticks(proseNumber('boss_warning_field_clears_at_s')) / 2;
+    // A limit of the test, no number of the game: the warning's whole length.
+    const most = f.state.boss!.warningUntil;
+    while (cleared < 0 && f.state.clock.tick < most) {
+      if (f.state.clock.tick === Math.floor(lay)) marks = [bile(bed), cinder(bed)];
+      const before = marks.map((h) => h.phase);
+      f.state.clock.tick += 1;
+      enemies.move(f.state, f.ctx);
+      const inMove = marks.map((h) => h.phase);
+      boss.move(f.state, f.ctx);
+      enemies.cleanUp(f.state, f.ctx);
+      if (f.ctx.takeEvents().some((ev) => ev.type === 'fieldCleared')) {
+        cleared = f.state.clock.tick;
+        expect(before).toEqual(['tell', 'tell']);
+        expect(inMove).toEqual(['spent', 'spent']);
+      } else if (marks.length > 0) expect(inMove).toEqual(['tell', 'tell']);
+    }
+    expect(cleared).toBeGreaterThan(Math.floor(lay));
   });
 });
