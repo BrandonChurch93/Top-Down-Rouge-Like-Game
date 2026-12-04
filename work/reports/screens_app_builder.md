@@ -2,6 +2,134 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev L: TEACH FLOW (the lessons of the ride show on a real ride; the two looks not approved carried; a lesson shown out kept in the save), BAR VIEW (the bar's view rule handed out as pure functions) and BAR NUMBER (a fight's number is the deepest block it shows while its boss lives; the last fight's pick struck). HUD OVER (R82) stands on a branch of its own and is not handed in here. For t39. Dec 4, 2026, 4:45 AM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is ebca5facb9ae4c6b85e413c580c5603cb17d2508, over rev K (5c8a812e, code a4aaee08): 7f65326fe8fc04855db9b98895744488a4fab2ae (BAR VIEW, handed in at 2:45 AM MT and taken at 2:49 AM MT), e0643d4d, ca3228f6 and 09e11184 (TEACH FLOW), and G3's b8b2da259b43a51c2852efffff531b3661216bc1 (its bind by the app's facts and its tests; merged by 7463b135), then the landed main 20f1bbd537436b05142e0382ac900c2ad0f3337e (merged by ed1be3a6) and BAR NUMBER 0d9492a00b98e159d777826f1326fd3ef4b9dfd8 (merged by ebca5fac). NOT APPROVED by Brandon: the two looks of the ride's lesson (the keys' and the controller's on the iPad and the phones), drawn by G2.
+
+THE FOUR PLACES (the lead's rule: a rev that changes them is named to the sheets' painter): MEASURED `git diff --name-only 20f1bbd5 ebca5facb9ae4c6b85e413c580c5603cb17d2508 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 47 (all under `src/ui/layouts/`: the 45 files of `teach_captions/` newly carried, `CARRY.json`, `MANIFEST.json`). Named to the sheets' painter and the kit by mail at 3:22 AM MT.
+
+### 1. The lessons of the ride show on a real ride (the lead's ruling of 2:14 AM MT; the map's O982)
+
+- THE FAULT, on main: `runScreen` (`src/ui/flow.ts`) never answered `teach_captions`, so no lesson of Screen 15 stood on a ridden ride in any window; the screen was only opened by name on the dev page.
+- `src/ui/flow.ts` `lessonStands(state, ui)`: the lesson due by G3's binder (`lessonNow`), or none where the app laid no lesson's facts (`ui.lesson`), where an overlay is open, or where the window holds no file of the moment. In `runScreen`: where the boss's warning stands and a lesson is due, the screen is `teach_captions/teach_first_boss` (or `_alt`) in place of `boss_warning`; where nothing else stands over the plain HUD and the ride is live, `teach_captions/<the ride's moment>`. `LIVE_SCREENS` is unchanged (one line of plain ids; K1's and the capture's tools read it).
+- `src/app/core.ts`: `lessonFacts()` (the device now, whether the mark's palette is the data's default, `holds` = a file of the moment for this window's family and Text size), laid as `ui.lesson` on a ridden ride; `lessonStep` after each step marks a lesson shown out (G3's `lessonsOver`); `Core.setRideDevice(device)`. `src/app/game.ts` tells the device: a controller on its first input, the keys on a key, the touch on a pointer pressed in a window of touch.
+- `src/ui/run-moments.ts`: `RunFacts.lesson`, the field G3's bind reads (`(ctx.ui as RunUiFacts).lesson`, `.lessonsSeen`; G3's b3012cf1).
+- Red first: `tests/app/teach-flow.test.ts`, 21 of 23 red with `src/` as it was (the two green are its controls), then 23 of 23. With section 3's two and the cut-short lesson's one: 26 of 26.
+- A LESSON CUT SHORT (K1's sight of 3:13 AM MT, played on ca3228f6: a first ride left by Pause 2.5 s in, the second ride opened on the HUD): a fault of mine, `lessonStep` marked a lesson when the ride ended under it. Now a lesson under Pause, under an overlay of the rules or cut short by the ride's end is not marked, and the next ride begins under it. Red first: 1 of 26, then 26 of 26.
+- ON THE BUILT PAGE (`node tests/app/page-check.mjs only=teach`, new): a first ride from the Title in the four windows for the three devices, read by step: the screen that stands (`g.screen()`) and the picture that is laid (`g.laid()`). MEASURED: all passed; the lesson stood 300 steps unsteered in every window for every device (the data's `teach_ride_caption_s`), then the HUD; a controller's button pressed in the lesson turns it to the controller's at once; a steering key held ends it in its steps. Which file stood: touch `teach_ride` (iPad, both phones); keys `teach_ride_keys_not_approved` (iPad, both phones), `teach_ride` (computer); controller `teach_ride_controller_not_approved` (iPad, upright phone), `teach_ride_controller` (computer, sideways phone).
+- Tests of mine that said a ride opens on `hud` and now say "the HUD or the ride's lesson", each named: `tests/app/flow.test.ts` (6 places), `tests/app/inputs.test.ts` (1), `tests/app/loan.test.ts` (2), `tests/app/run-screens.test.ts` (2), `tests/app/results.test.ts` (1).
+
+### 2. The carry of the lessons' screen, and three moments held back by name
+
+- `teach_captions` left the shared list (`src/ui/layouts/CARRY.json` `screens`) and is carried by its folder (`src/ui/carry/teach_captions.json`, by `node src/ui/carry-screen.mjs teach_captions`): 9 moments, 93 files, 1,912,023 B; 15 of them the build's own, not approved (G2's `teach_ride_keys_not_approved` for the iPad and the two phones, `teach_ride_controller_not_approved` for the iPad and the upright phone, from `pipeline/compose/layouts/teach_captions/`). The planning's `teach_ride_controller` (computer, sideways phone), `teach_second_hand` and `teach_first_boss_alt` come with the folder.
+- HELD BACK, new: `CARRY.json` `heldBack` names the moments of a screen carried by its folder that are not carried yet, each with why; `carry-screen.mjs` `heldBack(screen)` leaves them in the source. Three: `teach_ride_mouse_hold`, `teach_ride_mouse_point` (their icons `icon.lesson.mouse_hold`, `icon.lesson.mouse` are in no kit: `tests/world/kit/ui_kit.test.ts` went red on them; and the mouse does not steer yet), `teach_first_chest_reveal` (on the upright phone it draws two items 447.0 px long from files of 432 px: `tests/world/sheets/items.test.ts` went red on it; and the flow answers no lesson over the chest yet). MEASURED before the list: the whole folder carried made those two files of the world's tests red (3 tests); with it, both green.
+- Test: `tests/ui/carry-screen.test.ts`, one new ("a moment held back is named with its reason, is a moment of no list, and has no copy").
+- `tests/ui/binders/teach_captions.test.ts` is G3's: 4 of its tests met the new moments (MEASURED on ca3228f6: quick list 1 file red, 4 tests) and were mended by G3 on that sha (b8b2da25, tests alone: 32 tests, each of the nine moments stands as the lesson due on a file of its own).
+
+### 3. A lesson shown out is kept in the save (V1's mail of 2:58 AM MT: the account's `first_ride`, exact-rules l.143, I2)
+
+- `src/app/core.ts` `lessonsSeen()`: the save's `first_ride` and the page's own set; `keepLessons(keys)` writes a key once (`changeAccount`, with the `includes` V1 asks for), never on a page that reads only (H6); Delete Save empties the page's set. A page with no save keeps them with the page alone.
+- Red first: 1 of 25 of `tests/app/teach-flow.test.ts` (`first_ride` was `[]` where `run.teach.ride` was due), then 25 of 25: the lesson steered away is written once; a page opened later on the same store begins its ride on the HUD; a page on a new store begins under the lesson.
+
+### 4. BAR VIEW (7f65326f; handed in at 2:45 AM MT, taken at 2:49 AM MT)
+
+- The bar's view rule and the input from a view handed out of the app's step as pure functions of `src/ui/hud-top.ts` (`barMemoAtStart`, `barOwedNow`, `viewInputOf`), the app calling them: the riders' ask. It moves no ride. Its measures are in the hand-in mail of 2:45 AM MT (whole run 4, on a scratch with trial/t38: 869 files of 869, 12,889 passed, 0 failed).
+
+### 5. The sheets for Brandon (files to the lead by mail; none committed)
+
+- Made by `out/work/teach-sheets.mjs` (scratch, not committed) on the built page of ca3228f6: every still is a first ride from the Title, 60 steps in, unsteered; each pair is proved to differ before its sheet is written, both stills measured at their window's size, shown at 100 percent, laid on whole pixels with their tops level.
+- MEASURED (the script's own lines): keys on the iPad, 2048 x 1536 px each, 80,098 px differ, all inside left 590, top 1133, right 1458, bottom 1228 (the lesson's plate); controller on the iPad, 61,087 px, inside 678, 1133, 1370, 1228; keys on the upright phone, 1179 x 2556 px each, 110,029 px, inside 84, 783, 1092, 895; controller on the upright phone, 71,809 px, inside 208, 783, 969, 895. Left of each: `teach_captions/teach_ride` (the touch's lesson, the one the plan drew for the window); right: the look not approved.
+- CONTROLLER LOST over a ridden field beside the revive prompt (the computer window, 1920 x 1080 px each): the ride is steered by a controller for 120 steps, then the controller is taken away (`controller_lost/ctrl_lost_live` at tick 121); back by its own button, then the rider's life is set to nothing by hand (a stand-in state, read back as drawn: `revive_prompt/revive_prompt` at tick 123). 1,917,468 px differ. SEEN: Controller Lost lays a dark shade round its panel and leaves the rest of the field as it was; the revive prompt reddens the whole field toward its edges; the Pause button is dimmed under both.
+
+### 6. BAR NUMBER (the lead's order of 3:35 AM MT, point 1; the manager's BUILD-43, 3)
+
+- 0d9492a00b98e159d777826f1326fd3ef4b9dfd8 on `agent/screens-barnumber`, ONE commit over 7f65326f, sent to the riders at 3:59 AM MT; merged here by ebca5fac.
+- STRUCK: the pick of `src/ui/hud-top.ts` that every level's last fight carries the captioned number. `barKindOf(fight)` reads the lord alone; `BarFight` no longer holds `last`. The comment says the reading and that `game-plan/SCREENS-run.md` l.993 is not kept to its letter at the finish (on Brandon's list).
+- WHAT MOVES IN A RIDE: a level whose last fight is no lord's starts on the plain bar's number and is sent no `view` for the bar at any step, the finish too. MEASURED on `src/data/levels.json`: 80 levels, 8 with a lord's fight (level 10 of each land, its last fight), so 72 levels no longer get that input; the first ride's LA1.1 is one of them. A lord's level is as before: plain from the start, one `view` to the captioned number once the fight before the lord's is over and `boss_camera_ease_s` has run, never with a fight on hand. The numbers themselves (`hudTopShare` per window per kind) did not move.
+- `Level clear` comes as built, in its composed place (`src/ui/flow.ts` lays `boss_bar/bar_level_clear` at the settling): no strip input and no move of the camera for it.
+- Red first: 10 failed of 32 in `tests/ui/hud-top.test.ts` and `tests/ui/bar-view.test.ts` with `src/` as it was, then 32 of 32. The tests ride both a level with no lord (0 views, the plain number to a second past the clear) and a lord's level (1 view), in the four windows; the lord's level is the first of the data that holds one, found in the data.
+
+### 7. HUD OVER: the rows of the slots handed to the rules. NOT IN THIS HAND-IN (the lead's point 5; the manager's BUILD-44, 2; the contract's R82)
+
+- 77f625158c0ec29f1e459fbbb203622390453766 on `agent/screens-hudover`, over TEACH FLOW 7463b135, BAR NUMBER and the contract's 30e4cfbf (`agent/contract-t39`, R82 written as cb9c5926). It is not merged with the landed main and not handed in: it follows contract-t39, which is handed in after the gates' landing. Its sha went to A, D and the riders at 4:16 AM MT.
+- `src/ui/hud-top.ts`: `HUD_OVER_PARTS` (`weapons`, `relics`, by the word their pieces begin with), `hudOverPx(lay, textPct)` (one rectangle a part, device px from the window's upper left: the union of the pieces' boxes in the HUD's own layout `hud/hud_wave` as the window rule pins them, an empty slot counted), `hudOverOf(view, lay, textPct)` (the same in L at 1.00x), `windowView(win, lay, data, textPct, kind)` (the whole view handed to the rules: ground, strip, parts; one function for the app and for a ride under Node), and `viewInputOf` now carries the list in whole thousandths of L with every `view` (the contract's word: a `view` without it takes the list away). A view with no part has no key.
+- `src/app/core.ts`: `viewNow` is `windowView`; the app holds no copy. hudTop is as it was, the strip's one source.
+- THE RECTANGLES HANDED, MEASURED by `tests/ui/hud-over.test.ts` (px from the window's upper left, x y w h; the same at the three Text sizes):
+
+| Window | weapons | relics | hudTop (plain bar) |
+| --- | --- | --- | --- |
+| wide 1920 by 1080 | 20, 115, 462, 85 | 20, 207, 462, 72 | 207.5 |
+| ipad 2048 by 1536 | 20, 194, 568, 104 | 20, 308, 568, 88 | 316 |
+| phoneUpright 1179 by 2556 | 48, 339, 462, 87 | 48, 432, 462, 72 | 574.5 |
+| phoneSideways 2556 by 1179 | 177, 165, 534, 96 | 177, 273, 534, 84 | 283.5 |
+
+- READ off the table: on the upright phone both rows end above the strip's foot (504 px against 574.5); on the other three the relics' row ends below it (279, 396, 357 px against 207.5, 316, 283.5); the weapons' row ends above the strip's foot in all four (200, 298, 426, 261 px).
+- Red first: `tests/ui/hud-over.test.ts` failed whole with `src/` as it was (the names did not stand), then 10 of 10: every slot's piece of the three files that draw the slots over a live field lies in its part's rectangle, at every Text size; the rectangle is no wider than the HUD's own file lays them; the start of a ride from the Title carries the list and the rules hold it; a change of the window sends the new window's list; `hudOverGround` answers with it; a ride started with a start of its own is as handed. Two older tests said the base and the sent body hold the strip alone and now say the strip beside the parts (`tests/ui/hud-top.test.ts`, 1 place; `tests/ui/bar-view.test.ts`, 1 place).
+- A RIDE'S START MOVES: every ride begun by a screen now carries `hudOver` in `RunStart.view`, which is hashed as handed. So a stored ride begun by the app moves, once, in the trial that takes BAR NUMBER and the riders' O856.
+
+### 8. ASKED (the lead's point 3): the variants of `game-plan/SCREENS-run.md` l.972 to l.976 the game draws today
+
+READ in `src/ui/flow.ts` (l.154: every standing boss is `boss_bar/bar_giant`), `src/ui/binders/boss_bar.ts`, `src/ui/layouts/CARRY.json` (2 of the 14 composed moments of `boss_bar` are carried: `bar_giant`, `bar_level_clear`). The feet MEASURED with `stripBottomPx` on the carried layouts, px from the window's top, wide / ipad / phoneUpright / phoneSideways. NOT SEEN on a ridden boss fight (none ridden by me).
+
+| Variant | Drawn today while the boss lives | Foot of the block drawn | Number told to the rules |
+| --- | --- | --- | --- |
+| l.972 Standard and Giant | yes: the name plate and the red bar (`bar_giant`) | 207.5 / 316 / 574.5 / 283.5 | the same (plain) |
+| l.973 Dread | the name `Dread {boss}` yes; the second outer band NO (`bar_dread` is composed and not carried) | 207.5 / 316 / 574.5 / 283.5 | plain; the Dread frame's own foot (RULES.md l.21) is told nowhere |
+| l.974 Land Lord | NO: a living lord shows the plain bar, without the two notches, the phase badge or `Guarded` (`bar_lord_phase`, `bar_lord_guarded` composed, not carried); the notches show only at `Level clear` | 207.5 / 316 / 574.5 / 283.5 | captioned: 267 / 413 / 609 / 370.5, from the fight's beginning |
+| l.975 Runner | NO second bar, no gate icon, no `Escaping`, no got-away plate (5 moments composed, not carried) | 207.5 / 316 / 574.5 / 283.5 | plain |
+| l.976 Twin Forge-Wardens | NO divider and no `One health for both` (`bar_twin` composed, not carried) | 207.5 / 316 / 574.5 / 283.5 | plain (owed: the deeper number with the line) |
+
+`Level clear` (after the boss is dead): `bar_level_clear`, its row ends at 267 / 413 / 609 / 370.5; under a plain boss that is 59.5 / 97 / 34.5 / 87 px below the strip the camera was fitted to.
+
+### 9. ASKED (the lead's point 4): frame_cap
+
+APPLIED NOWHERE. MEASURED with rg on this tree: `frame_cap` is named in no file of `src/app`, `src/core`, `src/ui` (code), `src/packs` or `src/world`; the page's loop is `requestAnimationFrame(loop)` alone (`src/app/game.ts`), and `src/app/frame-clock.ts` only measures the frame's length for the accumulator. Its value on a fresh save is 60 (READ: `src/data/settings.json` `frame_cap` 60, the row's default that the Settings row shows; the row is live on the Settings screen and the value is kept). STATED from the code, not measured on such a display: a 120 Hz display draws 120 pictures a second and a 144 Hz display 144, whatever the row says; the steps stay 60 a second by the accumulator. Nothing built for it.
+
+### Measures
+
+- WHOLE RUN 6, on the handed code itself, ebca5fac (TEACH FLOW, BAR VIEW, BAR NUMBER and the landed main 20f1bbd5), 4:16 to 4:44 AM MT, ALONE (beside it: reading files and mails, a report draft written in a scratch folder, no test, no build), on the clone's own node_modules (a real folder): MEASURED `npm test` exit 0, 871 files of 871, 12,931 passed, 0 failed, 6 expected fail, 50 skipped, 9 todo, 1,440.36 s; `npm run build` 0; `npm run hostcheck -- --no-build` last line `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`; `node tests/app/page-check.mjs only=` live, fresh, bar, menus, map, teach: each exit 0.
+- Before it, by tree: quick list on ed1be3a6 (TEACH FLOW and the landed main, no BAR NUMBER), 4:10 to 4:15 AM MT: 260 files, 3,292 passed, 0 failed, 2 expected fail, 9 skipped; tsc 0. Whole run 5 on a scratch never pushed, 93ae3613 (7463b135 and trial/t38 aeaaa6a4), 3:22 to 3:49 AM MT, alone: 871 files of 871, 12,922 passed, 0 failed, 6 expected fail, 50 skipped, 9 todo, 1,386.73 s; build 0; hostcheck PASS; the six page checks 0. Quick list on 7463b135, 3:17 to 3:21 AM MT: 253 files, 3,200 passed, 0 failed, 1 expected fail, 8 skipped.
+- BAR NUMBER alone, 0d9492a0 (over 7f65326f, an older main), 3:52 to 3:59 AM MT: red first 10 failed of 32, then 32 passed; quick list 238 files, 3,087 passed, 0 failed, 1 expected fail, 8 skipped; tsc 0; build 0; hostcheck PASS.
+- HUD OVER, 77f62515 (not handed in), 4:02 to 4:15 AM MT: red first (the file failed whole), then 10 of 10; quick list 254 files, 3,219 passed, 0 failed, 1 expected fail, 8 skipped; tsc 0; build 0; hostcheck PASS. NO whole run.
+- By others, on my shas, STATED by their mails: the sheets' painter (3:27 AM MT): `npm run kit` on a scratch of its 2d08091f with 7463b135 moved no byte, so the layouts need no repack; K1 (3:30 AM MT) played on 7463b135: stand-in 45 PASS, lost-context 21 PASS (its rev 81f8a677); the capture (3:43 AM MT): agent/capture-t39 ae251abe holds the seven live screens, playproof live PASS on a scratch of 7463b135.
+
+### PICKS (7 in this hand-in, each marked `PICK` at its place but the last; 1 more on `agent/screens-hudover`)
+
+1. `src/ui/flow.ts` (runScreen; SCREENS-run.md l.889 and l.927 name no order where the ride's lesson and the found weapon's banner are both due at a level's start): the lesson stands where nothing else stands over the plain HUD, so the banner, the revive's safety and the land's rule come first; a lesson covered for its whole time was not shown and is not marked. To undo: move the one line above them.
+2. `src/app/core.ts` `deviceNow` (l.889, "the device last used", before any device has steered on the page): the touch in a window of touch, the keys in a window with none.
+3. `src/app/game.ts` `onPointerDown` (l.889 says the mouse press of a mouse that steers; the mouse does not steer yet): a pointer in a window of touch is the touch; in a window with none the device stays.
+4. `src/app/core.ts` `lessonStep` (l.907 names no Pause, no overlay and no ride that ends under a lesson): a lesson under Pause, under an overlay or cut short by the ride's end is covered, not shown out; it stands again after, or on the next ride.
+5. `src/app/core.ts` `setPlayback`: a ride played back shows no lesson (its moments were reached when it was ridden), so a replay's screens are as before.
+6. `src/ui/flow.ts` `lessonStands`: a lesson whose moment has no file for the window is not answered (the screen would have no picture); it is not marked seen either.
+7. `src/ui/layouts/CARRY.json` `heldBack` (no PICK mark in a JSON; said in its `_held_back_note`): three moments left in the source until their reason is gone. To undo: take the line out and carry again.
+8. (on `agent/screens-hudover`, not in this hand-in) `src/ui/hud-top.ts` `hudOverPx`: a ready weapon's frame and star, which the composed HUD lays over its slot and which reach a few px past the slots' row, are counted in the weapons' rectangle (R82 says "the union of the slots' boxes"). To undo: end the word of `weapons` at the slot's number.
+
+STRUCK by BUILD-43, 3 (section 6): the pick that every level's last fight carries the captioned number. Standing: a Runner's bar is the plain one until its layout is carried.
+
+### QUESTIONS
+
+- none that holds work. For Brandon with the sheets: keep the two looks, change them, or keep the touch's lesson for every hand.
+
+### NOT DONE
+
+- The hand's and the chest's lessons (Screen 15 (2), (3)) are not answered by the flow: they are plates over `level_up` and `chest`, which have their own screens; OWED, said at `lessonStands`.
+- The mouse's two moments and the chest reveal's are held back (section 2). The mouse does not steer.
+- On the built page the touch's steer (a finger held) was not ridden to end the lesson; the keys' was. K1's three played checks were played by K1 on ca3228f6 (its mail of 3:13 AM MT: lost-context 21 PASS, stand-in 45 PASS), not on the last mend and not by me; the capture's ride is the capture's.
+- A lesson's key is not checked against the data's text in the save (V1 offers it; not asked).
+- Take over proven with two real tabs (owed before Play review 2). The chest's 60 ribbons. The store's and Victory's rule sheets not looked at. No boss fight ridden to see a chevron. O921 (the app's square for an elite going off): the scene names him now (SCENE 35 ae70074c, not landed); nothing built by me until it lands.
+- The Twins' line (the lead's point 2 of 3:35 AM MT): `bar_twin` is not carried, no row of the flow answers it, and the Twins' fight is told the plain number. Owed, t39 or after.
+- A living lord's bar (notches, phase badge, `Guarded`), the Dread band, the Runner's second bar and got-away plate: composed, not carried, not drawn (section 8). Not ordered; said because the table shows it.
+- frame_cap: nothing built (section 9).
+- HUD OVER has no whole run yet (section 7).
+
+### The map's rows
+
+- O982 (no lesson of the ride shows on a real ride): mended here, section 1.
+- O1005 (`tests/app/save-wiring.test.ts` names no limit): MEASURED on this tree, l.7 is `import '../ui/fit/limit-loop'` (240,000 ms a test, rev K's a4aaee08, not on main yet); it turns at t39.
+- O799 (`hudTop` and the lord's caption): built in revs F and G (the top strip by the kind of bar, ruling C), on main since t37; STATED from my report of 8:20 PM MT, not measured again here.
+- O844 (`cap.trigger`): my finding and pick stand in the report of 8:20 PM MT (Rev F and G, section 5, the carry of G2's cap wide); nothing new here.
+- O926: I find no row O926 in work/PHASE-2-MAP.md on main 1a9f40bc (MEASURED: `git show origin/main:work/PHASE-2-MAP.md | rg -c "^\| O926"`: 0); UNKNOWN what it asks.
+
 ## Rev K: the hairline rules fade at their ends (BUILD-40 point 4); no test of mine on vitest's own time limit (the lead's rule of 1:22 AM MT). For t39. Dec 4, 2026, 2:08 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is a4aaee08eeddaa6c8e8a47c842737a9b9e566ee6, over rev J (f02b697c5cf06d158e36676d604f6ffcb9146dd6, in t38's list): 2fc9737e (the merge of b2aec761, the rules) and a4aaee08 (the limits). NOT A HAND-IN YET: t39's candidate still wants the carry of G2's 15 files and the app's `holds` (the lead's ruling of 1:48 AM MT), and its whole run on a scratch with `origin/trial/t38` by the lead's wait rule.
