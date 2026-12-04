@@ -3,6 +3,126 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 45b: the solid gives way (BUILD-57, point 9), the sheet first (written Dec 4, 1:40 PM MT by my clock)
+
+ORDERED: the lead, 12:17 PM (BUILD-57, point 9 (a) to (e), (g)) and 12:20 PM: SCENE 45 and R93 come back "ON ONE
+SHEET FIRST with its cost a picture", with the three stills of R93 committed on a branch. The lead, 1:09 PM: R99
+stands; "A keeper of yours on the items' bounds, red first, with your next rev." The lead, 1:25 PM: R99 rides as
+built this round, the walls' feet are R116 for the round after.
+
+THE BRANCH: agent/scene-45b, a1ef8d8dfcf4f68ea2c106bd6506954ce24b5b8f (`git rev-parse HEAD`, read back with
+`git ls-remote`). It is SCENE 45 (agent/scene-solid-anchor d17aa2c5) merged over the handed e450684b (merge
+13bb6fd3), then three commits: 92c6ed0b (the solid gives way), 88914b96 (the keeper on the edge's items),
+a1ef8d8d (a flier aloft). Base 0592589f. Files: src/scenes/level/ and tests/scenes/level/ alone. MANIFEST not
+moved. NOT A HAND-IN YET: the whole run on it began at 1:38:38 PM, alone but for this report's writing and one
+git commit of pictures in the scratch tree (light work, said plainly); its numbers come in the hand-in's mail.
+
+### The means, one for all three (kit/03-METHOD.md l.33: the solid gives way, never the mark or the body)
+A standing solid is SEEN THROUGH: its item says `seenThrough`, a share, and the scene lays its picture at that
+share through its own sink (table.ts, `thinned`). No word of the contract was needed, and no painter changes.
+- What a solid's picture covers is MEASURED from its painter: the model hands the painter a sink that lays
+  nothing and keeps the box of every `picture` part (measure.ts, `boxOf`); shapes (the shadow) are not counted.
+  With no painter, or a pack not entered, the box is the foot's own.
+- (a) a danger mark (kind hazard, as painted: the outset counted) that reaches under the box: seen through.
+- (b) a living body laid under the solid (higher up than its anchor) with the middle of its picture in the
+  box: seen through. A body that winds up or is aloft is laid over every solid and asks nothing.
+- (c) the knight higher up than the anchor with his picture reaching the box: the solid is seen through AND
+  laid right after him in the list, so he is never under a whole solid and never reads as riding on it.
+- (e) a body that died before a solid (as low as its anchor or lower, its picture reaching the solid's) is
+  laid right after that solid, as it was alive; one that died behind it stays under it. An elite going off the
+  same. A flier (Enemy.pose 'air', the contract's own word; the contract's builder's mail of 1:24 PM) is laid
+  over every standing solid, under the bodies that wind up; dead, it stays over the solid it died over.
+- The share is the plan's own for a thing drawn over a danger mark, `effect_in_mark_alpha` (0.40): PICK.
+- At once, no fade: PICK (the easiest to undo; a fade needs a moment kept a solid).
+
+### MEASURED
+- Red first, `npx vitest run tests/scenes/level/solid-gives-way.test.ts`: with model.ts and table.ts as they
+  were, 6 failed, 2 passed; with them, 8 passed. The flier's test: 1 failed, 8 passed, then 9 passed.
+- The keeper, tests/scenes/level/mark-under-edge.test.ts (3 tests; a Walled Courtyard with a gate in each wall
+  and a mark on each wall's line, each gate's line and each corner, and a Bridge with its two rails, in the
+  four judged windows: no place of a mark as painted that lies on the legal ground is inside the body of a
+  wall's or a gate's item). The model already held it, so the red is by a turned line, said plainly: the lower
+  wall's middle put on the bound, 2 failed, 1 passed; a solid's item twice its radius, 2 failed, 1 passed; as
+  it stands, 3 passed. It keeps the ITEMS. What a wall's PICTURE lays inside the ground is the floors'
+  builder's measure (NOT 0: its mail of 1:24 PM) and R116's cure.
+- The quick list, `nice -n 15 npx vitest run tests/scenes/level`: 76 files, 454 passed, 0 failed. tsc 0 lines.
+- Four tests of mine that pinned the old laying were mended on my side: seam.test.ts (2) and view.test.ts (1)
+  read a thing's stand-in through `layRow` of run.ts (the row's parts at the item's own share), and
+  cleared-solids.test.ts counts a painter's calls from the laying on (the model asks a standing solid's
+  painter once more a picture, to measure it).
+- PICKS 121 under src/scenes/level and tests/scenes/level (`node tools/picks.mjs`, counted, work/PICKS.md put
+  back). New: kinds.ts (the share), table.ts (the picture thinned and not the shadow), model.ts (a body's
+  picture as wide as it is high; the three conditions' edges; a flier under a wind-up; no fade).
+
+### THE SHEETS (work/reports/scene_builder/s45b/ on this branch; each a copy from out/work/scene/s45b/, each hash taken from the file in its place)
+Made by sheet.py from stills of ONE dev page that lays the same state twice: as R93 laid it (a switch of the
+page's own, never committed: apply-door.py) and as SCENE 45b lays it. MEASURED, the stills are PROVED to
+differ before a sheet is made: the script counts the pixels that differ in each pair of cells at the still's
+own size and stops at 0 (PAIRS.json): wide (a) 7,572 of 97,920, (b) 10,159, (c) 10,278, (e) 274; iPad 11,383,
+15,390, 15,594, 409 of 148,405; upright phone 12,204, 14,737, 14,914, 380 of 142,352; sideways phone 11,039,
+14,760, 14,944, 377 of 142,352. The long wall's pair is THE SAME in three windows (0 pixels) and is drawn so,
+with the words on the sheet; in the upright phone it differs (23,775 of 175,770: see below).
+Land LA1.1's own packs, every thing by its painter; software drawing (SwiftShader, Chromium 159.0.8154.6).
+- "Dusk Knight - SCENE 45b the solid gives way, R93 over the solid seen through, wide - 2896x1688.jpg",
+  1,394,884 B, sha256 89bf8b75f19b540ddd1e679a8032b6946eff6298f8a9b2ec81e353f8ceeeee8c
+- "... ipad - 3556x2020.jpg", 1,928,165 B, 8f00124393414dd5046e36ba2660085d82b22918b370bdab5797f0cb4431dd52
+- "... phoneUpright - 3482x1984.jpg", 1,816,398 B, ddd87223e649ba559cfea32e7e47117fc69cdeffd5bbc836a30caea65c938a2a
+- "... phoneSideways - 3482x1984.jpg", 1,758,423 B, b9619f2cb7e75c5353b2d4712732c6827e0f006754ecbb9b641854fefe4b6859
+- (g) the three stills of R93, as mailed before: "Dusk Knight - R93 a standing solid among the bodies, before
+  over after, wide - 1920x984.jpg" (718,780 B, 91e2a28dbf238c4135aa520ebebe7274b7440eb6e13b1a66963fb3c21a75344b),
+  "... phoneUpright - 1179x1168.jpg" (527,391 B, 99834291768fe7510ec6c4c971e569c8c8b13b97fcf280af881b76d56e0bb392),
+  "Dusk Knight - R93 the knight right north of a pillar stays over it, wide at 200 percent - 1040x840.jpg"
+  (231,156 B, c1c00c6585584fb8d546942a7557680489859c0f2043d683a784679ad9e400e3).
+
+WHAT I SEE in each sheet (five columns, R93 over, the solid seen through under; each cell at twice its size):
+- (a) R93: the upper strip of the round mark is gone behind the pillar. Seen through: the whole strip reads
+  through a pale pillar. FAULT: the pillar at 0.40 over the pink of the mark is faint; its outline is still
+  there, its stones are hard to tell.
+- (b) R93: nothing of the Raider behind the stone is seen. Seen through: he is seen whole, pale, through the
+  stone. FAULT: the stone and the flowers at its foot nearly go into the grass; as a thing that stops a body
+  it reads much weaker than whole.
+- (c) R93: the knight reads as riding on the stone, his mount's legs cut by it. Seen through: his mount is
+  whole, the stone a pale shape over its legs. FAULT: the stone is still drawn over him, at 0.40: his legs are
+  veiled, not clear.
+- (e) R93: the dying Raider's head lies under the stones at the foot. Seen through: he is over them, as he
+  was alive, and the stone is whole. A small change (274 pixels at wide).
+- The long wall: its picture is low, so the Raider north of it was never hidden and it does not give way; the
+  two cells are the same but in the upright phone, where the window is narrow, the pillar's mark reaches under
+  the wall and the WHOLE wall goes pale for one corner of a mark under it. FAULT, the plainest of the sheet.
+- The same in all four windows; nothing clipped, no word cut.
+
+### THE COST OF A PICTURE (MEASURED by measure.mjs, each window's cap row of bodies, solids at hashed places; FACTS.json)
+| window | bodies | solids | draw calls R93 / gives | draw() ms R93 / gives | seen through |
+| wide | 450 | 0 / 3 / 8 | 49 / 49 each | 2.26 / 2.03, 1.86 / 1.88, 2.04 / 2.00 | 0, 3, 8 |
+| iPad | 300 | 0 / 3 / 8 | 49 / 49 each | 1.41 / 1.37, 1.45 / 1.52, 1.34 / 1.44 | 0, 3, 8 |
+| upright phone | 220 | 0 / 3 / 8 | 49 / 49 each | 1.17 / 1.13, 1.12 / 1.24, 1.14 / 1.19 | 0, 2, 7 |
+| sideways phone | 220 | 0 / 3 / 8 | 49 / 49 each | 1.20 / 1.11, 1.15 / 1.15, 1.14 / 1.25 | 0, 3, 8 |
+No draw call more, no part more (the same parts, some at a lesser strength). draw() moves by at most 0.12 ms
+and not one way: inside the spread of the five runs of each (FACTS.json, allDrawMs). A picture drawn and put
+on the canvas, 380 to 545 ms in software, moves inside its spread too. UNKNOWN: a real GPU.
+THE COST THAT IS NOT IN MILLISECONDS, and the one to judge: AT THE CAP NEARLY EVERY SOLID IS SEEN THROUGH (3
+of 3 and 8 of 8, 7 of 8 in the upright phone), because in a crowd there is nearly always a body behind each.
+So in the thick of a level the props stand pale most of the time, and they change at once as bodies pass.
+
+### PICKS a judge may want turned (each one line to undo)
+1. The share 0.40. A higher share keeps the solid readable and veils more of what is behind.
+2. The whole picture goes pale for any part of a mark under it (the long wall above). The other reading, the
+   solid thinned only where the mark lies, needs a cut picture (a mask), which the sink does not have: a NEED.
+3. (b) counts a body by the middle of its picture. A crowd makes this nearly always true; the other reading
+   (only where NO part of the body shows beside the solid) gives way far less often and is one line.
+4. No fade.
+
+### NOT DONE
+- The whole run and the build on a1ef8d8d (running; the hand-in's mail carries them).
+- R116 (the walls' feet under the marks): the round after, by the floors' builder's `form` 'foot'.
+- No still of a flier: land 1's pack was not asked for one; the order is kept by the test alone.
+- A boss aloft says no pose today (the contract's builder's mail: src/sim/boss writes none): it is laid by
+  its feet until it does. Not mine.
+- The cap's stills were not looked at one by one (24 pictures, hashed in FACTS.json, not kept as files).
+- The thawed item (the bodies' builder's row, the lead's mail of 1:35 PM): answered YES as written, at
+  1:37 PM; built in a rev after this one.
+- The flash made at the draw (the lead's order of 1:21 PM): after the landing mail, a proof first.
+
 ## The round after the larger trial: SCENE 46 to 54 on the trial's head, without SCENE 45 (written Dec 4, 1:02 PM MT by my clock)
 
 ORDERED: the lead, 11:58 AM: merge the trial's head origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e,

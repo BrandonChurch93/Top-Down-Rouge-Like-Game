@@ -1,0 +1,302 @@
+{
+  "wide": {
+    "cells": {
+      "(a) a danger mark behind the pillar": {
+        "state": "alive",
+        "solid": 4,
+        "box": [
+          1515,
+          437,
+          1787,
+          797
+        ],
+        "pixelsThatDiffer": 7572,
+        "ofPixels": 97920
+      },
+      "(b) a living body behind the stone": {
+        "state": "alive",
+        "solid": 1,
+        "box": [
+          132,
+          437,
+          404,
+          797
+        ],
+        "pixelsThatDiffer": 10159,
+        "ofPixels": 97920
+      },
+      "(c) the knight behind the stone": {
+        "state": "knight",
+        "solid": 1,
+        "box": [
+          132,
+          437,
+          404,
+          797
+        ],
+        "pixelsThatDiffer": 10278,
+        "ofPixels": 97920
+      },
+      "(e) a body that died before the stone": {
+        "state": "dead",
+        "solid": 1,
+        "box": [
+          132,
+          437,
+          404,
+          797
+        ],
+        "pixelsThatDiffer": 274,
+        "ofPixels": 97920
+      },
+      "the long wall, sorted by its middle": {
+        "state": "alive",
+        "solid": 3,
+        "box": [
+          1022,
+          437,
+          1358,
+          797
+        ],
+        "pixelsThatDiffer": 0,
+        "ofPixels": 120960
+      }
+    },
+    "sha256": {
+      "alive-r93": "bbd65f6ffb454345b90f03f10ce65d723a5dde91f393f42f34e05fe7da080211",
+      "alive-gives": "66df984c51e9ad8a3b09119e5be8c32ac9bce0eab4ea5822a5315ba3ebcd425a",
+      "knight-r93": "29c5eb6e13e962dae232c55b5e1f4d4d423942a21b40a12b638e70ea2b2b3c46",
+      "knight-gives": "a39ec16cbd351169be879fbd593ec060930389fc1a51be5ddbf9eff419018100",
+      "dead-r93": "a4fc25aa951ca5479aefc154f2539c4322ce7e17af8f8b84d294c556e0637980",
+      "dead-gives": "0dc310134d2495e3da8510630ec4428b1f85d951d073de7c9f9eaa342c994861"
+    },
+    "sheet": "Dusk Knight - SCENE 45b the solid gives way, R93 over the solid seen through, wide - 2896x1688.jpg",
+    "sheetSha256": "89bf8b75f19b540ddd1e679a8032b6946eff6298f8a9b2ec81e353f8ceeeee8c",
+    "sheetBytes": 1394884
+  },
+  "ipad": {
+    "cells": {
+      "(a) a danger mark behind the pillar": {
+        "state": "alive",
+        "solid": 4,
+        "box": [
+          1593,
+          666,
+          1928,
+          1109
+        ],
+        "pixelsThatDiffer": 11383,
+        "ofPixels": 148405
+      },
+      "(b) a living body behind the stone": {
+        "state": "alive",
+        "solid": 1,
+        "box": [
+          119,
+          666,
+          454,
+          1109
+        ],
+        "pixelsThatDiffer": 15390,
+        "ofPixels": 148405
+      },
+      "(c) the knight behind the stone": {
+        "state": "knight",
+        "solid": 1,
+        "box": [
+          119,
+          666,
+          454,
+          1109
+        ],
+        "pixelsThatDiffer": 15594,
+        "ofPixels": 148405
+      },
+      "(e) a body that died before the stone": {
+        "state": "dead",
+        "solid": 1,
+        "box": [
+          119,
+          666,
+          454,
+          1109
+        ],
+        "pixelsThatDiffer": 409,
+        "ofPixels": 148405
+      },
+      "the long wall, sorted by its middle": {
+        "state": "alive",
+        "solid": 3,
+        "box": [
+          1062,
+          666,
+          1476,
+          1109
+        ],
+        "pixelsThatDiffer": 0,
+        "ofPixels": 183402
+      }
+    },
+    "sha256": {
+      "alive-r93": "41cb6661fba03549b198dfd8fdb783d4654b2735b3e112701821e5061fb576c9",
+      "alive-gives": "cfbe157cda344adae4221f74d02a20f37b731ebb0547d9f67f776c03f09fb040",
+      "knight-r93": "3d51cbfe6d1ac5f5995bd1ddd8ed73312380f38a567b259113dda1f8fc1f40c1",
+      "knight-gives": "e195f72258e232e722bbf23e4a00e7703a3293d8a2e7824d2d5c713cc34e814e",
+      "dead-r93": "79c5efe130c921d7f93a986e9e8242d8176d3588d637b1284bf293dcc95ffa54",
+      "dead-gives": "78aab625e768f28a6383d42d157b49af9b870f65ff871a14687ee579249edbf7"
+    },
+    "sheet": "Dusk Knight - SCENE 45b the solid gives way, R93 over the solid seen through, ipad - 3556x2020.jpg",
+    "sheetSha256": "8f00124393414dd5046e36ba2660085d82b22918b370bdab5797f0cb4431dd52",
+    "sheetBytes": 1928165
+  },
+  "phoneUpright": {
+    "cells": {
+      "(a) a danger mark behind the pillar": {
+        "state": "alive",
+        "solid": 4,
+        "box": [
+          849,
+          1305,
+          1177,
+          1739
+        ],
+        "pixelsThatDiffer": 12204,
+        "ofPixels": 142352
+      },
+      "(b) a living body behind the stone": {
+        "state": "alive",
+        "solid": 1,
+        "box": [
+          1,
+          1305,
+          329,
+          1739
+        ],
+        "pixelsThatDiffer": 14737,
+        "ofPixels": 142352
+      },
+      "(c) the knight behind the stone": {
+        "state": "knight",
+        "solid": 1,
+        "box": [
+          1,
+          1305,
+          329,
+          1739
+        ],
+        "pixelsThatDiffer": 14914,
+        "ofPixels": 142352
+      },
+      "(e) a body that died before the stone": {
+        "state": "dead",
+        "solid": 1,
+        "box": [
+          1,
+          1305,
+          329,
+          1739
+        ],
+        "pixelsThatDiffer": 380,
+        "ofPixels": 142352
+      },
+      "the long wall, sorted by its middle": {
+        "state": "alive",
+        "solid": 3,
+        "box": [
+          528,
+          1305,
+          933,
+          1739
+        ],
+        "pixelsThatDiffer": 23775,
+        "ofPixels": 175770
+      }
+    },
+    "sha256": {
+      "alive-r93": "c6745d60b94656057dd0b827e570e9bec6f59116def78e2fe4066b8f106bc652",
+      "alive-gives": "cad39af20da75050a955dff58fafb054e8de01799c7f5e8033ba413fd3cda2cc",
+      "knight-r93": "e9ad3bfe1fd6d1154ba1b856ea3506bbfb2f29a992748d475d6d826b810c984e",
+      "knight-gives": "1440b6fe20850ccba0720aebbc068140c0edf7c95f86a213c8f7a0026dba48a2",
+      "dead-r93": "19e9823889902dbfc3f127733094e4f061eb55eae3fa88f89ef43c93937acc34",
+      "dead-gives": "66073866b94a375d090a0b5587a95030efb3aed1ba67bffccec599170a684552"
+    },
+    "sheet": "Dusk Knight - SCENE 45b the solid gives way, R93 over the solid seen through, phoneUpright - 3482x1984.jpg",
+    "sheetSha256": "ddd87223e649ba559cfea32e7e47117fc69cdeffd5bbc836a30caea65c938a2a",
+    "sheetBytes": 1816398
+  },
+  "phoneSideways": {
+    "cells": {
+      "(a) a danger mark behind the pillar": {
+        "state": "alive",
+        "solid": 4,
+        "box": [
+          2034,
+          451,
+          2362,
+          885
+        ],
+        "pixelsThatDiffer": 11039,
+        "ofPixels": 142352
+      },
+      "(b) a living body behind the stone": {
+        "state": "alive",
+        "solid": 1,
+        "box": [
+          193,
+          451,
+          521,
+          885
+        ],
+        "pixelsThatDiffer": 14760,
+        "ofPixels": 142352
+      },
+      "(c) the knight behind the stone": {
+        "state": "knight",
+        "solid": 1,
+        "box": [
+          193,
+          451,
+          521,
+          885
+        ],
+        "pixelsThatDiffer": 14944,
+        "ofPixels": 142352
+      },
+      "(e) a body that died before the stone": {
+        "state": "dead",
+        "solid": 1,
+        "box": [
+          193,
+          451,
+          521,
+          885
+        ],
+        "pixelsThatDiffer": 377,
+        "ofPixels": 142352
+      },
+      "the long wall, sorted by its middle": {
+        "state": "alive",
+        "solid": 3,
+        "box": [
+          1382,
+          451,
+          1787,
+          885
+        ],
+        "pixelsThatDiffer": 0,
+        "ofPixels": 175770
+      }
+    },
+    "sha256": {
+      "alive-r93": "96e4615497bcbf035f62fa805a23f2ade1b058724e034ce3f294612f19c069b4",
+      "alive-gives": "07b3030669a3e1c5aea7a7a5f1f402f8f56a0a5159213c78566e81c32b08733d",
+      "knight-r93": "71ec527ee59ff4bd8f2b16e2270d3d319373321dc3400a2f62ddd2f0a280ccee",
+      "knight-gives": "180c5f501f72babd1eb74e7c170b8966ecae57a8ceed17ef3537f0f67e9db0db",
+      "dead-r93": "eb12a041b1ad30ff2db4615534a565d706a1992c69f64b3b611a6a395d423b68",
+      "dead-gives": "1436abd01d94ec819328a65a5eeeaf6f56ee4fcf9855d49a5e16c8b8fea9408c"
+    },
+    "sheet": "Dusk Knight - SCENE 45b the solid gives way, R93 over the solid seen through, phoneSideways - 3482x1984.jpg",
+    "sheetSha256": "b9619f2cb7e75c5353b2d4712732c6827e0f006754ecbb9b641854fefe4b6859",
+    "sheetBytes": 1758423
+  }
+}

@@ -1,0 +1,2628 @@
+{
+  "level": "LA1.1",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "deadTicks": 6,
+  "windows": {
+    "wide": {
+      "width": 1920,
+      "height": 1080,
+      "row": "computer",
+      "world": {
+        "shared": true,
+        "land": true,
+        "faults": []
+      },
+      "show": {
+        "alive-r93": {
+          "file": "out/work/scene/s45b/show-wide-alive-r93.png",
+          "sha256": "bbd65f6ffb454345b90f03f10ce65d723a5dde91f393f42f34e05fe7da080211",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": 36,
+              "northY": 0.8699999999999999,
+              "south": 37,
+              "southY": 2.37,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.88,
+              "y": 1.6199999999999999,
+              "r": 1,
+              "north": 38,
+              "northY": 0.3799999999999999,
+              "south": 39,
+              "southY": 2.8600000000000003,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.88,
+              "y": 1.6199999999999999,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.9199999999999999,
+              "south": 41,
+              "southY": 2.3200000000000003,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.8299999999999998,
+              "south": 43,
+              "southY": 2.41,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 24,
+            "h": 13.5,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 36",
+            "enemy 40",
+            "solid 1",
+            "solid 2",
+            "solid 3",
+            "solid 4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [],
+          "afterRider": []
+        },
+        "alive-gives": {
+          "file": "out/work/scene/s45b/show-wide-alive-gives.png",
+          "sha256": "66df984c51e9ad8a3b09119e5be8c32ac9bce0eab4ea5822a5315ba3ebcd425a",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": 36,
+              "northY": 0.8699999999999999,
+              "south": 37,
+              "southY": 2.37,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.88,
+              "y": 1.6199999999999999,
+              "r": 1,
+              "north": 38,
+              "northY": 0.3799999999999999,
+              "south": 39,
+              "southY": 2.8600000000000003,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.88,
+              "y": 1.6199999999999999,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.9199999999999999,
+              "south": 41,
+              "southY": 2.3200000000000003,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.8299999999999998,
+              "south": 43,
+              "southY": 2.41,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 24,
+            "h": 13.5,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 36",
+            "enemy 40",
+            "solid 1 seenThrough 0.4",
+            "solid 2",
+            "solid 3",
+            "solid 4 seenThrough 0.4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [
+            1,
+            4
+          ],
+          "afterRider": []
+        },
+        "knight-r93": {
+          "file": "out/work/scene/s45b/show-wide-knight-r93.png",
+          "sha256": "29c5eb6e13e962dae232c55b5e1f4d4d423942a21b40a12b638e70ea2b2b3c46",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.8699999999999999,
+              "south": 37,
+              "southY": 2.37,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.88,
+              "y": 1.6199999999999999,
+              "r": 1,
+              "north": 38,
+              "northY": 0.3799999999999999,
+              "south": 39,
+              "southY": 2.8600000000000003,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.88,
+              "y": 1.6199999999999999,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.9199999999999999,
+              "south": 41,
+              "southY": 2.3200000000000003,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.8299999999999998,
+              "south": 43,
+              "southY": 2.41,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 24,
+            "h": 13.5,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": -8.64,
+            "y": 0.7099999999999999
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 40",
+            "solid 1",
+            "solid 2",
+            "solid 3",
+            "solid 4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [],
+          "afterRider": []
+        },
+        "knight-gives": {
+          "file": "out/work/scene/s45b/show-wide-knight-gives.png",
+          "sha256": "a39ec16cbd351169be879fbd593ec060930389fc1a51be5ddbf9eff419018100",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.8699999999999999,
+              "south": 37,
+              "southY": 2.37,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.88,
+              "y": 1.6199999999999999,
+              "r": 1,
+              "north": 38,
+              "northY": 0.3799999999999999,
+              "south": 39,
+              "southY": 2.8600000000000003,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.88,
+              "y": 1.6199999999999999,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.9199999999999999,
+              "south": 41,
+              "southY": 2.3200000000000003,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.8299999999999998,
+              "south": 43,
+              "southY": 2.41,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 24,
+            "h": 13.5,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": -8.64,
+            "y": 0.7099999999999999
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 40",
+            "solid 2",
+            "solid 3",
+            "solid 4 seenThrough 0.4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0",
+            "solid 1 seenThrough 0.4"
+          ],
+          "thin": [
+            4,
+            1
+          ],
+          "afterRider": [
+            1
+          ]
+        },
+        "dead-r93": {
+          "file": "out/work/scene/s45b/show-wide-dead-r93.png",
+          "sha256": "a4fc25aa951ca5479aefc154f2539c4322ce7e17af8f8b84d294c556e0637980",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.8699999999999999,
+              "south": 37,
+              "southY": 2.37,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.88,
+              "y": 1.6199999999999999,
+              "r": 1,
+              "north": 38,
+              "northY": 0.3799999999999999,
+              "south": 39,
+              "southY": 2.8600000000000003,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.88,
+              "y": 1.6199999999999999,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.9199999999999999,
+              "south": 41,
+              "southY": 2.3200000000000003,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.8299999999999998,
+              "south": 43,
+              "southY": 2.41,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 24,
+            "h": 13.5,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "dead-gives": {
+          "file": "out/work/scene/s45b/show-wide-dead-gives.png",
+          "sha256": "0dc310134d2495e3da8510630ec4428b1f85d951d073de7c9f9eaa342c994861",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.8699999999999999,
+              "south": 37,
+              "southY": 2.37,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.88,
+              "y": 1.6199999999999999,
+              "r": 1,
+              "north": 38,
+              "northY": 0.3799999999999999,
+              "south": 39,
+              "southY": 2.8600000000000003,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.88,
+              "y": 1.6199999999999999,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.9199999999999999,
+              "south": 41,
+              "southY": 2.3200000000000003,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 8.64,
+              "y": 1.6199999999999999,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.8299999999999998,
+              "south": 43,
+              "southY": 2.41,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 24,
+            "h": 13.5,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "cap": [
+        {
+          "solids": 0,
+          "gives": false,
+          "enemies": 450,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 3548,
+          "pictures": 2815,
+          "calls": 49,
+          "indices": 75468,
+          "sha256": "279c3ca8f5b4ac57341f6e102a9593aab85f007c1029023ba7f24c6fc467e8e2",
+          "drawMs": 2.2566,
+          "drawAndRenderMs": 423.674,
+          "allDrawMs": [
+            2.6736,
+            2.1831,
+            1.9962,
+            2.2566,
+            2.4211
+          ],
+          "allBothMs": [
+            441.383,
+            409.67,
+            423.674
+          ]
+        },
+        {
+          "solids": 0,
+          "gives": true,
+          "enemies": 450,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 3548,
+          "pictures": 2815,
+          "calls": 49,
+          "indices": 75468,
+          "sha256": "279c3ca8f5b4ac57341f6e102a9593aab85f007c1029023ba7f24c6fc467e8e2",
+          "drawMs": 2.0305,
+          "drawAndRenderMs": 402.416,
+          "allDrawMs": [
+            2.0305,
+            1.9835,
+            1.9369,
+            2.0335,
+            2.1003
+          ],
+          "allBothMs": [
+            380.779,
+            409.385,
+            402.416
+          ]
+        },
+        {
+          "solids": 3,
+          "gives": false,
+          "enemies": 450,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 3554,
+          "pictures": 2821,
+          "calls": 49,
+          "indices": 75504,
+          "sha256": "6865f9e9ba4d5dede65d9ad051e1776263d0b91bef5a1f96f0fbc9e02fbdc61e",
+          "drawMs": 1.8593,
+          "drawAndRenderMs": 386.191,
+          "allDrawMs": [
+            1.9512,
+            1.8528,
+            1.8112,
+            2.0115,
+            1.8593
+          ],
+          "allBothMs": [
+            386.191,
+            398.886,
+            379.172
+          ]
+        },
+        {
+          "solids": 3,
+          "gives": true,
+          "enemies": 450,
+          "seenThrough": 3,
+          "afterRider": 0,
+          "parts": 3554,
+          "pictures": 2821,
+          "calls": 49,
+          "indices": 75504,
+          "sha256": "a7e72115a7005c0fd9418f8319baa166a2caafb93ba43034638436a7f45ab2fc",
+          "drawMs": 1.8826,
+          "drawAndRenderMs": 381.562,
+          "allDrawMs": [
+            2.1971,
+            2.0326,
+            1.8826,
+            1.8761,
+            1.8596
+          ],
+          "allBothMs": [
+            432.486,
+            381.562,
+            381.27
+          ]
+        },
+        {
+          "solids": 8,
+          "gives": false,
+          "enemies": 450,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 3564,
+          "pictures": 2831,
+          "calls": 49,
+          "indices": 75564,
+          "sha256": "747cf5bba16b844a9f2fecdf66dd9a97d7a3649272ad76a02a8af686a27ef875",
+          "drawMs": 2.0439,
+          "drawAndRenderMs": 394.435,
+          "allDrawMs": [
+            1.9281,
+            2.0829,
+            1.8405,
+            2.0439,
+            2.1136
+          ],
+          "allBothMs": [
+            394.435,
+            386.867,
+            413.425
+          ]
+        },
+        {
+          "solids": 8,
+          "gives": true,
+          "enemies": 450,
+          "seenThrough": 8,
+          "afterRider": 0,
+          "parts": 3564,
+          "pictures": 2831,
+          "calls": 49,
+          "indices": 75564,
+          "sha256": "edaa507cf45f6052d1ab127ffef1a9473edef69198d425811ac7e2f36cf324b3",
+          "drawMs": 1.9981,
+          "drawAndRenderMs": 392.117,
+          "allDrawMs": [
+            2.0923,
+            1.9647,
+            1.9981,
+            2.3536,
+            1.9668
+          ],
+          "allBothMs": [
+            378.201,
+            392.117,
+            395.407
+          ]
+        }
+      ],
+      "openFieldInView": 2.2679999999999993,
+      "errors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "ipad": {
+      "width": 2048,
+      "height": 1536,
+      "row": "ipad",
+      "world": {
+        "shared": true,
+        "land": true,
+        "faults": []
+      },
+      "show": {
+        "alive-r93": {
+          "file": "out/work/scene/s45b/show-ipad-alive-r93.png",
+          "sha256": "41cb6661fba03549b198dfd8fdb783d4654b2735b3e112701821e5061fb576c9",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": 36,
+              "northY": 1.1206148721743874,
+              "south": 37,
+              "southY": 2.6206148721743876,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 1,
+              "north": 38,
+              "northY": 0.6306148721743874,
+              "south": 39,
+              "southY": 3.110614872174388,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 0.5,
+              "north": 40,
+              "northY": 1.1706148721743874,
+              "south": 41,
+              "southY": 2.5706148721743878,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": null,
+              "northY": 1.0806148721743873,
+              "south": 43,
+              "southY": 2.6606148721743876,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 20.784609690826528,
+            "h": 15.588457268119896,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 36",
+            "enemy 40",
+            "solid 1",
+            "solid 2",
+            "solid 3",
+            "solid 4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [],
+          "afterRider": []
+        },
+        "alive-gives": {
+          "file": "out/work/scene/s45b/show-ipad-alive-gives.png",
+          "sha256": "cfbe157cda344adae4221f74d02a20f37b731ebb0547d9f67f776c03f09fb040",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": 36,
+              "northY": 1.1206148721743874,
+              "south": 37,
+              "southY": 2.6206148721743876,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 1,
+              "north": 38,
+              "northY": 0.6306148721743874,
+              "south": 39,
+              "southY": 3.110614872174388,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 0.5,
+              "north": 40,
+              "northY": 1.1706148721743874,
+              "south": 41,
+              "southY": 2.5706148721743878,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": null,
+              "northY": 1.0806148721743873,
+              "south": 43,
+              "southY": 2.6606148721743876,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 20.784609690826528,
+            "h": 15.588457268119896,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 36",
+            "enemy 40",
+            "solid 1 seenThrough 0.4",
+            "solid 2",
+            "solid 3",
+            "solid 4 seenThrough 0.4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [
+            1,
+            4
+          ],
+          "afterRider": []
+        },
+        "knight-r93": {
+          "file": "out/work/scene/s45b/show-ipad-knight-r93.png",
+          "sha256": "3d51cbfe6d1ac5f5995bd1ddd8ed73312380f38a567b259113dda1f8fc1f40c1",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": null,
+              "northY": 1.1206148721743874,
+              "south": 37,
+              "southY": 2.6206148721743876,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 1,
+              "north": 38,
+              "northY": 0.6306148721743874,
+              "south": 39,
+              "southY": 3.110614872174388,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 0.5,
+              "north": 40,
+              "northY": 1.1706148721743874,
+              "south": 41,
+              "southY": 2.5706148721743878,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": null,
+              "northY": 1.0806148721743873,
+              "south": 43,
+              "southY": 2.6606148721743876,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 20.784609690826528,
+            "h": 15.588457268119896,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": -7.4824594886975495,
+            "y": 0.9606148721743873
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 40",
+            "solid 1",
+            "solid 2",
+            "solid 3",
+            "solid 4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [],
+          "afterRider": []
+        },
+        "knight-gives": {
+          "file": "out/work/scene/s45b/show-ipad-knight-gives.png",
+          "sha256": "e195f72258e232e722bbf23e4a00e7703a3293d8a2e7824d2d5c713cc34e814e",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": null,
+              "northY": 1.1206148721743874,
+              "south": 37,
+              "southY": 2.6206148721743876,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 1,
+              "north": 38,
+              "northY": 0.6306148721743874,
+              "south": 39,
+              "southY": 3.110614872174388,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 0.5,
+              "north": 40,
+              "northY": 1.1706148721743874,
+              "south": 41,
+              "southY": 2.5706148721743878,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": null,
+              "northY": 1.0806148721743873,
+              "south": 43,
+              "southY": 2.6606148721743876,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 20.784609690826528,
+            "h": 15.588457268119896,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": -7.4824594886975495,
+            "y": 0.9606148721743873
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 40",
+            "solid 2",
+            "solid 3",
+            "solid 4 seenThrough 0.4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0",
+            "solid 1 seenThrough 0.4"
+          ],
+          "thin": [
+            4,
+            1
+          ],
+          "afterRider": [
+            1
+          ]
+        },
+        "dead-r93": {
+          "file": "out/work/scene/s45b/show-ipad-dead-r93.png",
+          "sha256": "79c5efe130c921d7f93a986e9e8242d8176d3588d637b1284bf293dcc95ffa54",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": null,
+              "northY": 1.1206148721743874,
+              "south": 37,
+              "southY": 2.6206148721743876,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 1,
+              "north": 38,
+              "northY": 0.6306148721743874,
+              "south": 39,
+              "southY": 3.110614872174388,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 0.5,
+              "north": 40,
+              "northY": 1.1706148721743874,
+              "south": 41,
+              "southY": 2.5706148721743878,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": null,
+              "northY": 1.0806148721743873,
+              "south": 43,
+              "southY": 2.6606148721743876,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 20.784609690826528,
+            "h": 15.588457268119896,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "dead-gives": {
+          "file": "out/work/scene/s45b/show-ipad-dead-gives.png",
+          "sha256": "78aab625e768f28a6383d42d157b49af9b870f65ff871a14687ee579249edbf7",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": null,
+              "northY": 1.1206148721743874,
+              "south": 37,
+              "southY": 2.6206148721743876,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 1,
+              "north": 38,
+              "northY": 0.6306148721743874,
+              "south": 39,
+              "southY": 3.110614872174388,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 2.4941531628991833,
+              "y": 1.8706148721743874,
+              "r": 0.5,
+              "north": 40,
+              "northY": 1.1706148721743874,
+              "south": 41,
+              "southY": 2.5706148721743878,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 7.4824594886975495,
+              "y": 1.8706148721743874,
+              "r": 0.55,
+              "north": null,
+              "northY": 1.0806148721743873,
+              "south": 43,
+              "southY": 2.6606148721743876,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 20.784609690826528,
+            "h": 15.588457268119896,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "cap": [
+        {
+          "solids": 0,
+          "gives": false,
+          "enemies": 300,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2638,
+          "pictures": 1905,
+          "calls": 49,
+          "indices": 70008,
+          "sha256": "1d4e7f533e2e726878e35328cd77cd61a253477dc8b092709a968654f54c2adb",
+          "drawMs": 1.412,
+          "drawAndRenderMs": 532.889,
+          "allDrawMs": [
+            1.412,
+            1.4664,
+            1.4983,
+            1.3775,
+            1.281
+          ],
+          "allBothMs": [
+            522.131,
+            532.889,
+            536.615
+          ]
+        },
+        {
+          "solids": 0,
+          "gives": true,
+          "enemies": 300,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2638,
+          "pictures": 1905,
+          "calls": 49,
+          "indices": 70008,
+          "sha256": "1d4e7f533e2e726878e35328cd77cd61a253477dc8b092709a968654f54c2adb",
+          "drawMs": 1.3724,
+          "drawAndRenderMs": 534.875,
+          "allDrawMs": [
+            1.2697,
+            1.5274,
+            1.3724,
+            1.3646,
+            1.5775
+          ],
+          "allBothMs": [
+            521.54,
+            536.418,
+            534.875
+          ]
+        },
+        {
+          "solids": 3,
+          "gives": false,
+          "enemies": 300,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2644,
+          "pictures": 1911,
+          "calls": 49,
+          "indices": 70044,
+          "sha256": "d43cfbdb05f530fc176aa0b960390790f1208c1da4268270d93ce8aacfdb35c4",
+          "drawMs": 1.4468,
+          "drawAndRenderMs": 535.311,
+          "allDrawMs": [
+            1.6877,
+            1.4468,
+            1.3815,
+            1.3431,
+            1.4596
+          ],
+          "allBothMs": [
+            543.544,
+            534.393,
+            535.311
+          ]
+        },
+        {
+          "solids": 3,
+          "gives": true,
+          "enemies": 300,
+          "seenThrough": 3,
+          "afterRider": 0,
+          "parts": 2644,
+          "pictures": 1911,
+          "calls": 49,
+          "indices": 70044,
+          "sha256": "b29adf92568a9f2a02ca98796a725dba5f9a6978e92d9729ea47254ce4a69263",
+          "drawMs": 1.5152,
+          "drawAndRenderMs": 524.753,
+          "allDrawMs": [
+            1.3414,
+            1.5709,
+            1.5152,
+            1.6334,
+            1.3145
+          ],
+          "allBothMs": [
+            522.936,
+            524.753,
+            533.738
+          ]
+        },
+        {
+          "solids": 8,
+          "gives": false,
+          "enemies": 300,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2654,
+          "pictures": 1921,
+          "calls": 49,
+          "indices": 70104,
+          "sha256": "fb7f6888fdfe6c11edf740ec29ff530708d65ddb801b56bac8ac747d56c7b321",
+          "drawMs": 1.3375,
+          "drawAndRenderMs": 528.38,
+          "allDrawMs": [
+            1.3375,
+            1.5076,
+            1.3296,
+            1.459,
+            1.3134
+          ],
+          "allBothMs": [
+            528.38,
+            537.265,
+            518.561
+          ]
+        },
+        {
+          "solids": 8,
+          "gives": true,
+          "enemies": 300,
+          "seenThrough": 8,
+          "afterRider": 0,
+          "parts": 2654,
+          "pictures": 1921,
+          "calls": 49,
+          "indices": 70104,
+          "sha256": "8f3dacb994ce31c0960e7118425e33a3652971d959e39796087a884f153cbdf5",
+          "drawMs": 1.4433,
+          "drawAndRenderMs": 541.829,
+          "allDrawMs": [
+            1.3917,
+            1.513,
+            1.4433,
+            1.4595,
+            1.3256
+          ],
+          "allBothMs": [
+            533.132,
+            541.829,
+            544.887
+          ]
+        }
+      ],
+      "openFieldInView": 2.268,
+      "errors": []
+    },
+    "phoneUpright": {
+      "width": 1179,
+      "height": 2556,
+      "row": "phone",
+      "world": {
+        "shared": true,
+        "land": true,
+        "faults": []
+      },
+      "show": {
+        "alive-r93": {
+          "file": "out/work/scene/s45b/show-phoneUpright-alive-r93.png",
+          "sha256": "c6745d60b94656057dd0b827e570e9bec6f59116def78e2fe4066b8f106bc652",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": 36,
+              "northY": 2.4303672551865123,
+              "south": 37,
+              "southY": 3.930367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 1,
+              "north": 38,
+              "northY": 1.9403672551865128,
+              "south": 39,
+              "southY": 4.4203672551865125,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 0.5,
+              "north": 40,
+              "northY": 2.4803672551865126,
+              "south": 41,
+              "southY": 3.880367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": null,
+              "northY": 2.3903672551865123,
+              "south": 43,
+              "southY": 3.9703672551865132,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 12.22500324030027,
+            "h": 26.503060459887607,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 36",
+            "enemy 40",
+            "solid 1",
+            "solid 2",
+            "solid 3",
+            "solid 4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [],
+          "afterRider": []
+        },
+        "alive-gives": {
+          "file": "out/work/scene/s45b/show-phoneUpright-alive-gives.png",
+          "sha256": "cad39af20da75050a955dff58fafb054e8de01799c7f5e8033ba413fd3cda2cc",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": 36,
+              "northY": 2.4303672551865123,
+              "south": 37,
+              "southY": 3.930367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 1,
+              "north": 38,
+              "northY": 1.9403672551865128,
+              "south": 39,
+              "southY": 4.4203672551865125,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 0.5,
+              "north": 40,
+              "northY": 2.4803672551865126,
+              "south": 41,
+              "southY": 3.880367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": null,
+              "northY": 2.3903672551865123,
+              "south": 43,
+              "southY": 3.9703672551865132,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 12.22500324030027,
+            "h": 26.503060459887607,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 36",
+            "enemy 40",
+            "solid 1 seenThrough 0.4",
+            "solid 2",
+            "solid 3 seenThrough 0.4",
+            "solid 4 seenThrough 0.4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [
+            1,
+            3,
+            4
+          ],
+          "afterRider": []
+        },
+        "knight-r93": {
+          "file": "out/work/scene/s45b/show-phoneUpright-knight-r93.png",
+          "sha256": "e9ad3bfe1fd6d1154ba1b856ea3506bbfb2f29a992748d475d6d826b810c984e",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": null,
+              "northY": 2.4303672551865123,
+              "south": 37,
+              "southY": 3.930367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 1,
+              "north": 38,
+              "northY": 1.9403672551865128,
+              "south": 39,
+              "southY": 4.4203672551865125,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 0.5,
+              "north": 40,
+              "northY": 2.4803672551865126,
+              "south": 41,
+              "southY": 3.880367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": null,
+              "northY": 2.3903672551865123,
+              "south": 43,
+              "southY": 3.9703672551865132,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 12.22500324030027,
+            "h": 26.503060459887607,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": -4.401001166508097,
+            "y": 2.2703672551865126
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 40",
+            "solid 1",
+            "solid 2",
+            "solid 3",
+            "solid 4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [],
+          "afterRider": []
+        },
+        "knight-gives": {
+          "file": "out/work/scene/s45b/show-phoneUpright-knight-gives.png",
+          "sha256": "1440b6fe20850ccba0720aebbc068140c0edf7c95f86a213c8f7a0026dba48a2",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": null,
+              "northY": 2.4303672551865123,
+              "south": 37,
+              "southY": 3.930367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 1,
+              "north": 38,
+              "northY": 1.9403672551865128,
+              "south": 39,
+              "southY": 4.4203672551865125,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 0.5,
+              "north": 40,
+              "northY": 2.4803672551865126,
+              "south": 41,
+              "southY": 3.880367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": null,
+              "northY": 2.3903672551865123,
+              "south": 43,
+              "southY": 3.9703672551865132,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 12.22500324030027,
+            "h": 26.503060459887607,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": -4.401001166508097,
+            "y": 2.2703672551865126
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 40",
+            "solid 2",
+            "solid 3 seenThrough 0.4",
+            "solid 4 seenThrough 0.4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0",
+            "solid 1 seenThrough 0.4"
+          ],
+          "thin": [
+            3,
+            4,
+            1
+          ],
+          "afterRider": [
+            1
+          ]
+        },
+        "dead-r93": {
+          "file": "out/work/scene/s45b/show-phoneUpright-dead-r93.png",
+          "sha256": "19e9823889902dbfc3f127733094e4f061eb55eae3fa88f89ef43c93937acc34",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": null,
+              "northY": 2.4303672551865123,
+              "south": 37,
+              "southY": 3.930367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 1,
+              "north": 38,
+              "northY": 1.9403672551865128,
+              "south": 39,
+              "southY": 4.4203672551865125,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 0.5,
+              "north": 40,
+              "northY": 2.4803672551865126,
+              "south": 41,
+              "southY": 3.880367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": null,
+              "northY": 2.3903672551865123,
+              "south": 43,
+              "southY": 3.9703672551865132,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 12.22500324030027,
+            "h": 26.503060459887607,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "dead-gives": {
+          "file": "out/work/scene/s45b/show-phoneUpright-dead-gives.png",
+          "sha256": "66073866b94a375d090a0b5587a95030efb3aed1ba67bffccec599170a684552",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": null,
+              "northY": 2.4303672551865123,
+              "south": 37,
+              "southY": 3.930367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 1,
+              "north": 38,
+              "northY": 1.9403672551865128,
+              "south": 39,
+              "southY": 4.4203672551865125,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 1.4670003888360323,
+              "y": 3.1803672551865128,
+              "r": 0.5,
+              "north": 40,
+              "northY": 2.4803672551865126,
+              "south": 41,
+              "southY": 3.880367255186513,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 4.401001166508097,
+              "y": 3.1803672551865128,
+              "r": 0.55,
+              "north": null,
+              "northY": 2.3903672551865123,
+              "south": 43,
+              "southY": 3.9703672551865132,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 12.22500324030027,
+            "h": 26.503060459887607,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "cap": [
+        {
+          "solids": 0,
+          "gives": false,
+          "enemies": 220,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2187,
+          "pictures": 1454,
+          "calls": 49,
+          "indices": 67302,
+          "sha256": "5ca3b14e543a1872fb98b1399a089d0f36e9c910985ac94c2f43b978ae1deca0",
+          "drawMs": 1.1728,
+          "drawAndRenderMs": 484.963,
+          "allDrawMs": [
+            1.1907,
+            1.1728,
+            1.6636,
+            1.092,
+            0.9985
+          ],
+          "allBothMs": [
+            484.963,
+            483.65,
+            489.632
+          ]
+        },
+        {
+          "solids": 0,
+          "gives": true,
+          "enemies": 220,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2187,
+          "pictures": 1454,
+          "calls": 49,
+          "indices": 67302,
+          "sha256": "5ca3b14e543a1872fb98b1399a089d0f36e9c910985ac94c2f43b978ae1deca0",
+          "drawMs": 1.1331,
+          "drawAndRenderMs": 459.957,
+          "allDrawMs": [
+            1.0791,
+            1.3294,
+            1.1756,
+            1.1331,
+            1.0609
+          ],
+          "allBothMs": [
+            459.957,
+            479.86,
+            446.131
+          ]
+        },
+        {
+          "solids": 3,
+          "gives": false,
+          "enemies": 220,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2193,
+          "pictures": 1460,
+          "calls": 49,
+          "indices": 67338,
+          "sha256": "efff0d7123616cdc78ef90ee3a801c97078dcf55f063c90aa044d11624ad859f",
+          "drawMs": 1.1182,
+          "drawAndRenderMs": 472.805,
+          "allDrawMs": [
+            1.0777,
+            1.1182,
+            1.0742,
+            1.1295,
+            1.1578
+          ],
+          "allBothMs": [
+            470.889,
+            472.805,
+            491.149
+          ]
+        },
+        {
+          "solids": 3,
+          "gives": true,
+          "enemies": 220,
+          "seenThrough": 2,
+          "afterRider": 0,
+          "parts": 2193,
+          "pictures": 1460,
+          "calls": 49,
+          "indices": 67338,
+          "sha256": "f682fea0c977e24487374baa38239168cb362e61da90dc0ad7200cca205e26de",
+          "drawMs": 1.2427,
+          "drawAndRenderMs": 468.036,
+          "allDrawMs": [
+            1.4529,
+            1.1775,
+            1.2427,
+            1.3803,
+            1.2121
+          ],
+          "allBothMs": [
+            486.368,
+            468.036,
+            463.192
+          ]
+        },
+        {
+          "solids": 8,
+          "gives": false,
+          "enemies": 220,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2203,
+          "pictures": 1470,
+          "calls": 49,
+          "indices": 67398,
+          "sha256": "f4b74c5866ca4258a7417b1e894f17a436454ecb8e2e12a838329ba0ac7dadab",
+          "drawMs": 1.1387,
+          "drawAndRenderMs": 473.205,
+          "allDrawMs": [
+            1.2777,
+            1.0762,
+            1.1091,
+            1.1387,
+            1.1924
+          ],
+          "allBothMs": [
+            486.463,
+            466.672,
+            473.205
+          ]
+        },
+        {
+          "solids": 8,
+          "gives": true,
+          "enemies": 220,
+          "seenThrough": 7,
+          "afterRider": 0,
+          "parts": 2203,
+          "pictures": 1470,
+          "calls": 49,
+          "indices": 67398,
+          "sha256": "ed10d8ce655a572b5a6d3681b213b8b649b24c9e50836fb2c11f5bc8e752e236",
+          "drawMs": 1.1863,
+          "drawAndRenderMs": 491.666,
+          "allDrawMs": [
+            1.2004,
+            1.1654,
+            1.2353,
+            1.1695,
+            1.1863
+          ],
+          "allBothMs": [
+            492.789,
+            470.701,
+            491.666
+          ]
+        }
+      ],
+      "openFieldInView": 2.2679999999999993,
+      "errors": []
+    },
+    "phoneSideways": {
+      "width": 2556,
+      "height": 1179,
+      "row": "phone",
+      "world": {
+        "shared": true,
+        "land": true,
+        "faults": []
+      },
+      "show": {
+        "alive-r93": {
+          "file": "out/work/scene/s45b/show-phoneSideways-alive-r93.png",
+          "sha256": "96e4615497bcbf035f62fa805a23f2ade1b058724e034ce3f294612f19c069b4",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": 36,
+              "northY": 0.7170003888360326,
+              "south": 37,
+              "southY": 2.217000388836033,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 1,
+              "north": 38,
+              "northY": 0.22700038883603257,
+              "south": 39,
+              "southY": 2.7070003888360326,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.7670003888360326,
+              "south": 41,
+              "southY": 2.1670003888360325,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.6770003888360325,
+              "south": 43,
+              "southY": 2.2570003888360324,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 26.50306045988761,
+            "h": 12.225003240300271,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 36",
+            "enemy 40",
+            "solid 1",
+            "solid 2",
+            "solid 3",
+            "solid 4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [],
+          "afterRider": []
+        },
+        "alive-gives": {
+          "file": "out/work/scene/s45b/show-phoneSideways-alive-gives.png",
+          "sha256": "07b3030669a3e1c5aea7a7a5f1f402f8f56a0a5159213c78566e81c32b08733d",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": 36,
+              "northY": 0.7170003888360326,
+              "south": 37,
+              "southY": 2.217000388836033,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 1,
+              "north": 38,
+              "northY": 0.22700038883603257,
+              "south": 39,
+              "southY": 2.7070003888360326,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.7670003888360326,
+              "south": 41,
+              "southY": 2.1670003888360325,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.6770003888360325,
+              "south": 43,
+              "southY": 2.2570003888360324,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 26.50306045988761,
+            "h": 12.225003240300271,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 36",
+            "enemy 40",
+            "solid 1 seenThrough 0.4",
+            "solid 2",
+            "solid 3",
+            "solid 4 seenThrough 0.4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [
+            1,
+            4
+          ],
+          "afterRider": []
+        },
+        "knight-r93": {
+          "file": "out/work/scene/s45b/show-phoneSideways-knight-r93.png",
+          "sha256": "71ec527ee59ff4bd8f2b16e2270d3d319373321dc3400a2f62ddd2f0a280ccee",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.7170003888360326,
+              "south": 37,
+              "southY": 2.217000388836033,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 1,
+              "north": 38,
+              "northY": 0.22700038883603257,
+              "south": 39,
+              "southY": 2.7070003888360326,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.7670003888360326,
+              "south": 41,
+              "southY": 2.1670003888360325,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.6770003888360325,
+              "south": 43,
+              "southY": 2.2570003888360324,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 26.50306045988761,
+            "h": 12.225003240300271,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": -9.541101765559539,
+            "y": 0.5570003888360325
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 40",
+            "solid 1",
+            "solid 2",
+            "solid 3",
+            "solid 4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0"
+          ],
+          "thin": [],
+          "afterRider": []
+        },
+        "knight-gives": {
+          "file": "out/work/scene/s45b/show-phoneSideways-knight-gives.png",
+          "sha256": "180c5f501f72babd1eb74e7c170b8966ecae57a8ceed17ef3537f0f67e9db0db",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.7170003888360326,
+              "south": 37,
+              "southY": 2.217000388836033,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 1,
+              "north": 38,
+              "northY": 0.22700038883603257,
+              "south": 39,
+              "southY": 2.7070003888360326,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.7670003888360326,
+              "south": 41,
+              "southY": 2.1670003888360325,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.6770003888360325,
+              "south": 43,
+              "southY": 2.2570003888360324,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 26.50306045988761,
+            "h": 12.225003240300271,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": -9.541101765559539,
+            "y": 0.5570003888360325
+          },
+          "list": [
+            "hazard 13",
+            "enemy 38",
+            "enemy 40",
+            "solid 2",
+            "solid 3",
+            "solid 4 seenThrough 0.4",
+            "enemy 41",
+            "enemy 37",
+            "enemy 43",
+            "enemy 39",
+            "rider 0",
+            "solid 1 seenThrough 0.4"
+          ],
+          "thin": [
+            4,
+            1
+          ],
+          "afterRider": [
+            1
+          ]
+        },
+        "dead-r93": {
+          "file": "out/work/scene/s45b/show-phoneSideways-dead-r93.png",
+          "sha256": "eb12a041b1ad30ff2db4615534a565d706a1992c69f64b3b611a6a395d423b68",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.7170003888360326,
+              "south": 37,
+              "southY": 2.217000388836033,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 1,
+              "north": 38,
+              "northY": 0.22700038883603257,
+              "south": 39,
+              "southY": 2.7070003888360326,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.7670003888360326,
+              "south": 41,
+              "southY": 2.1670003888360325,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.6770003888360325,
+              "south": 43,
+              "southY": 2.2570003888360324,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 26.50306045988761,
+            "h": 12.225003240300271,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "dead-gives": {
+          "file": "out/work/scene/s45b/show-phoneSideways-dead-gives.png",
+          "sha256": "1436abd01d94ec819328a65a5eeeaf6f56ee4fcf9855d49a5e16c8b8fea9408c",
+          "placed": [
+            {
+              "solid": 1,
+              "class": "small",
+              "x": -9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.7170003888360326,
+              "south": 37,
+              "southY": 2.217000388836033,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 2,
+              "class": "medium",
+              "x": -3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 1,
+              "north": 38,
+              "northY": 0.22700038883603257,
+              "south": 39,
+              "southY": 2.7070003888360326,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            },
+            {
+              "solid": 3,
+              "class": "long",
+              "x": 3.180367255186513,
+              "y": 1.4670003888360326,
+              "r": 0.5,
+              "north": 40,
+              "northY": 0.7670003888360326,
+              "south": 41,
+              "southY": 2.1670003888360325,
+              "body": "enemy_la1_boar_raider",
+              "bodyR": 0.2
+            },
+            {
+              "solid": 4,
+              "class": "pillar",
+              "x": 9.541101765559539,
+              "y": 1.4670003888360326,
+              "r": 0.55,
+              "north": null,
+              "northY": 0.6770003888360325,
+              "south": 43,
+              "southY": 2.2570003888360324,
+              "body": "enemy_la1_gargoyle_hound",
+              "bodyR": 0.24
+            }
+          ],
+          "view": {
+            "w": 26.50306045988761,
+            "h": 12.225003240300271,
+            "x": 0,
+            "y": 0
+          },
+          "knight": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "cap": [
+        {
+          "solids": 0,
+          "gives": false,
+          "enemies": 220,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2194,
+          "pictures": 1461,
+          "calls": 49,
+          "indices": 67344,
+          "sha256": "7e483408466c646b9f8fb14d22a3d9a732062e4f57f79fa8b1bcbba15d22b2d9",
+          "drawMs": 1.1982,
+          "drawAndRenderMs": 455.815,
+          "allDrawMs": [
+            1.2918,
+            1.1982,
+            1.2209,
+            1.0603,
+            1.0009
+          ],
+          "allBothMs": [
+            459.491,
+            455.815,
+            446.74
+          ]
+        },
+        {
+          "solids": 0,
+          "gives": true,
+          "enemies": 220,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2194,
+          "pictures": 1461,
+          "calls": 49,
+          "indices": 67344,
+          "sha256": "7e483408466c646b9f8fb14d22a3d9a732062e4f57f79fa8b1bcbba15d22b2d9",
+          "drawMs": 1.1067,
+          "drawAndRenderMs": 454.275,
+          "allDrawMs": [
+            1.0976,
+            1.1067,
+            1.2184,
+            1.0801,
+            1.1467
+          ],
+          "allBothMs": [
+            452.497,
+            477.288,
+            454.275
+          ]
+        },
+        {
+          "solids": 3,
+          "gives": false,
+          "enemies": 220,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2200,
+          "pictures": 1467,
+          "calls": 49,
+          "indices": 67380,
+          "sha256": "cff835532e7028ce09956c8b2d1928a27d04e9125fdf9377791a52263543e2f7",
+          "drawMs": 1.1497,
+          "drawAndRenderMs": 454.656,
+          "allDrawMs": [
+            1.123,
+            1.1497,
+            1.1545,
+            1.1593,
+            1.0391
+          ],
+          "allBothMs": [
+            472.74,
+            454.656,
+            450.421
+          ]
+        },
+        {
+          "solids": 3,
+          "gives": true,
+          "enemies": 220,
+          "seenThrough": 3,
+          "afterRider": 0,
+          "parts": 2200,
+          "pictures": 1467,
+          "calls": 49,
+          "indices": 67380,
+          "sha256": "fb4df494fedcf831eed6842e3bc22cfeab8165e963695bc8de2c1cce88ea968c",
+          "drawMs": 1.1486,
+          "drawAndRenderMs": 466.248,
+          "allDrawMs": [
+            1.2767,
+            1.1486,
+            1.1525,
+            1.1073,
+            1.0664
+          ],
+          "allBothMs": [
+            466.248,
+            440.553,
+            481.023
+          ]
+        },
+        {
+          "solids": 8,
+          "gives": false,
+          "enemies": 220,
+          "seenThrough": 0,
+          "afterRider": 0,
+          "parts": 2210,
+          "pictures": 1477,
+          "calls": 49,
+          "indices": 67440,
+          "sha256": "a5279e5093c26660617587ed53111909903e219bde06d4e01f8bc867f2bc1db7",
+          "drawMs": 1.1431,
+          "drawAndRenderMs": 465.945,
+          "allDrawMs": [
+            1.1431,
+            1.1171,
+            1.1676,
+            1.1292,
+            1.3354
+          ],
+          "allBothMs": [
+            464.863,
+            465.945,
+            472.025
+          ]
+        },
+        {
+          "solids": 8,
+          "gives": true,
+          "enemies": 220,
+          "seenThrough": 8,
+          "afterRider": 0,
+          "parts": 2210,
+          "pictures": 1477,
+          "calls": 49,
+          "indices": 67440,
+          "sha256": "5f886a0035dd0201db4ada1f53bc176f90ccd3a80b3325c7016a129c745b4a74",
+          "drawMs": 1.2486,
+          "drawAndRenderMs": 475.911,
+          "allDrawMs": [
+            1.2248,
+            1.404,
+            1.2486,
+            1.2942,
+            1.0998
+          ],
+          "allBothMs": [
+            514.066,
+            475.911,
+            454.082
+          ]
+        }
+      ],
+      "openFieldInView": 2.2680000000000002,
+      "errors": []
+    }
+  }
+}
