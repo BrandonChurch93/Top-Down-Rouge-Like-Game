@@ -1,0 +1,359 @@
+{
+ "note": "MADE BY assets-src/mount-destrier/muzzle-measure.py. The muzzle's point of each horse key, in px of the key at the cut's own size from the key's anchor (x toward the muzzle, y down the picture; the anchor is laid on the rider's place on the ground) and in L of the game (px over px_per_L). Facing left: x times -1.",
+ "px_per_L": 337,
+ "head_L": 0.4,
+ "front_cols": 4,
+ "keys": [
+  {
+   "key": "horse-gallop-1",
+   "pictureXY": [
+    349,
+    96.5
+   ],
+   "anchor": [
+    178.54,
+    266.39
+   ],
+   "fromAnchorPx": [
+    170.5,
+    -169.9
+   ],
+   "fromRiderL": [
+    0.506,
+    -0.504
+   ],
+   "pollToNosePx": 98.7,
+   "frontRows": [
+    87,
+    106
+   ]
+  },
+  {
+   "key": "horse-gallop-2",
+   "pictureXY": [
+    344,
+    93.5
+   ],
+   "anchor": [
+    176.4,
+    269.0
+   ],
+   "fromAnchorPx": [
+    167.6,
+    -175.5
+   ],
+   "fromRiderL": [
+    0.497,
+    -0.521
+   ],
+   "pollToNosePx": 99.4,
+   "frontRows": [
+    85,
+    102
+   ]
+  },
+  {
+   "key": "horse-gallop-3",
+   "pictureXY": [
+    435,
+    90.0
+   ],
+   "anchor": [
+    258.99,
+    233.0
+   ],
+   "fromAnchorPx": [
+    176.0,
+    -143.0
+   ],
+   "fromRiderL": [
+    0.522,
+    -0.424
+   ],
+   "pollToNosePx": 97.6,
+   "frontRows": [
+    82,
+    98
+   ]
+  },
+  {
+   "key": "horse-gallop-4",
+   "pictureXY": [
+    407,
+    97.0
+   ],
+   "anchor": [
+    235.56,
+    261.0
+   ],
+   "fromAnchorPx": [
+    171.4,
+    -164.0
+   ],
+   "fromRiderL": [
+    0.509,
+    -0.487
+   ],
+   "pollToNosePx": 100.5,
+   "frontRows": [
+    89,
+    105
+   ]
+  },
+  {
+   "key": "horse-gallop-5",
+   "pictureXY": [
+    378,
+    90.0
+   ],
+   "anchor": [
+    201.52,
+    278.0
+   ],
+   "fromAnchorPx": [
+    176.5,
+    -188.0
+   ],
+   "fromRiderL": [
+    0.524,
+    -0.558
+   ],
+   "pollToNosePx": 104.1,
+   "frontRows": [
+    82,
+    98
+   ]
+  },
+  {
+   "key": "horse-gallop-6",
+   "pictureXY": [
+    349,
+    91.5
+   ],
+   "anchor": [
+    178.66,
+    283.25
+   ],
+   "fromAnchorPx": [
+    170.3,
+    -191.8
+   ],
+   "fromRiderL": [
+    0.505,
+    -0.569
+   ],
+   "pollToNosePx": 100.8,
+   "frontRows": [
+    83,
+    100
+   ]
+  },
+  {
+   "key": "horse-halt-1",
+   "pictureXY": [
+    344,
+    102.0
+   ],
+   "anchor": [
+    184.31,
+    325.0
+   ],
+   "fromAnchorPx": [
+    159.7,
+    -223.0
+   ],
+   "fromRiderL": [
+    0.474,
+    -0.662
+   ],
+   "pollToNosePx": 97.5,
+   "frontRows": [
+    94,
+    110
+   ]
+  },
+  {
+   "key": "horse-halt-2",
+   "pictureXY": [
+    345,
+    96.5
+   ],
+   "anchor": [
+    184.01,
+    290.0
+   ],
+   "fromAnchorPx": [
+    161.0,
+    -193.5
+   ],
+   "fromRiderL": [
+    0.478,
+    -0.574
+   ],
+   "pollToNosePx": 87.2,
+   "frontRows": [
+    85,
+    108
+   ]
+  },
+  {
+   "key": "horse-rear-1",
+   "pictureXY": [
+    299,
+    58.0
+   ],
+   "anchor": [
+    226.44,
+    416.0
+   ],
+   "fromAnchorPx": [
+    72.6,
+    -358.0
+   ],
+   "fromRiderL": [
+    0.215,
+    -1.062
+   ],
+   "pollToNosePx": 113.2,
+   "frontRows": [
+    46,
+    70
+   ]
+  },
+  {
+   "key": "horse-rear-2",
+   "pictureXY": [
+    208,
+    29.0
+   ],
+   "anchor": [
+    183.14,
+    501.0
+   ],
+   "fromAnchorPx": [
+    24.9,
+    -472.0
+   ],
+   "fromRiderL": [
+    0.074,
+    -1.401
+   ],
+   "pollToNosePx": 104.2,
+   "frontRows": [
+    20,
+    38
+   ]
+  }
+ ],
+ "clips": {
+  "gallop": {
+   "xPx": [
+    167.6,
+    176.5
+   ],
+   "yPx": [
+    -191.8,
+    -143.0
+   ],
+   "mostFromKeyToNextPx": 33.6,
+   "mostFromKeyToNextL": 0.1
+  },
+  "halt": {
+   "xPx": [
+    159.7,
+    161.0
+   ],
+   "yPx": [
+    -223.0,
+    -193.5
+   ],
+   "mostFromKeyToNextPx": 29.5,
+   "mostFromKeyToNextL": 0.088
+  },
+  "rear": {
+   "xPx": [
+    24.9,
+    72.6
+   ],
+   "yPx": [
+    -472.0,
+    -358.0
+   ],
+   "mostFromKeyToNextPx": 123.6,
+   "mostFromKeyToNextL": 0.367
+  }
+ },
+ "mu6": {
+  "note": "STATED, told by eye on a grid at 200 percent (Dec 4, 2026, 11:15 AM MT), within about 5 px: rumpX, the rearmost hide of the hindquarter under the tail's root; noseX, the foremost point of the frosted nose; nostril, the middle of the nostril's dark hole. Pixels of the approved picture. showAheadL: how much of the picture ahead of the nostril the sheet shows.",
+  "pictures": [
+   {
+    "file": "references/approved/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png",
+    "pxPerL": 558,
+    "stated": {
+     "rumpX": 478,
+     "noseX": 1036,
+     "nostril": [
+      1008,
+      597
+     ]
+    },
+    "lowestHoofRow": 924,
+    "nostrilOverLowestHoofL": 0.586,
+    "nostrilBehindNoseL": 0.05,
+    "breathReachAheadOfNostrilL": 0.22,
+    "breathRowsFromNostrilL": [
+     -0.106,
+     0.122
+    ],
+    "breathMiddleRowFromNostrilL": 0.027
+   },
+   {
+    "file": "references/approved/Dusk Knight - Approved - MU6-2 - Mutation on the horse Frost step 2 - 1450x1085.png",
+    "pxPerL": 611,
+    "stated": {
+     "rumpX": 455,
+     "noseX": 1066,
+     "nostril": [
+      1047,
+      581
+     ]
+    },
+    "lowestHoofRow": 937,
+    "nostrilOverLowestHoofL": 0.583,
+    "nostrilBehindNoseL": 0.031,
+    "breathReachAheadOfNostrilL": 0.232,
+    "breathRowsFromNostrilL": [
+     -0.249,
+     0.178
+    ],
+    "breathMiddleRowFromNostrilL": 0.024
+   },
+   {
+    "file": "references/approved/Dusk Knight - Approved - MU6-3 - Mutation on the horse Frost step 3 - 1450x1085.png",
+    "pxPerL": 608,
+    "stated": {
+     "rumpX": 445,
+     "noseX": 1053,
+     "nostril": [
+      1030,
+      566
+     ]
+    },
+    "lowestHoofRow": 925,
+    "nostrilOverLowestHoofL": 0.59,
+    "nostrilBehindNoseL": 0.038,
+    "breathReachAheadOfNostrilL": 0.633,
+    "breathRowsFromNostrilL": [
+     -0.25,
+     0.229
+    ],
+    "breathMiddleRowFromNostrilL": 0.078
+   }
+  ]
+ },
+ "sheet": {
+  "file": "Dusk Knight - The Destrier, the muzzle's point on each key of the horse beside the heads of MU6-1 to MU6-3 - 2438x2066.jpg",
+  "bytes": 961333,
+  "quality": 92
+ }
+}
