@@ -253,6 +253,16 @@ describe('Crossfire (LA6-ashen-citadel.md l.79 to l.85), the Twin Forge-Wardens\
     expect(far(hammer(f).pos, f.state.rider.pos)).toBeGreaterThanOrEqual(touch(f) - NEAR);
   });
 
+  it('Body: a knight who rides into him is not backed off from: he stands where he is while the knight is nearer than their bodies touching', () => {
+    const f = open(wardens());
+    still(f, () => own(f).phase === 'rest' && !hammerOpen(f) && far(hammer(f).pos, f.state.rider.pos) <= touch(f) + NEAR, 'a rest in which he stands by the knight');
+    const where = { ...hammer(f).pos };
+    rideTo(f, at(where, way(where, f.state.rider.pos), touch(f) * HALF));
+    tick(f);
+    expect(own(f).phase).toBe('rest');
+    expect(hammer(f).pos).toEqual(where);
+  });
+
   // (l.75) "Held taut backswing ... knees bent deep"; (l.76) "Plants both iron boots wide at the centre of
   // the four rings"; "Hammer stays wedged flat on the smoking floor as Hammer Warden drops into the open
   // Opening pose".
@@ -686,7 +696,7 @@ describe('Crossfire (LA6-ashen-citadel.md l.79 to l.85), the Twin Forge-Wardens\
     expect(JSON.parse(JSON.stringify(g.fight.own[CROSSFIRE_KEY]))).toEqual(g.fight.own[CROSSFIRE_KEY]);
   });
 
-  // WAITS on the roles' agent (asked Dec 4, 2026, 4:47 AM MT: two words more in `twin`'s answer).
+  // WAITS on the roles' agent (asked Dec 4, 2026: two words more in `twin`'s answer).
   it.todo('(l.76, l.77) "straight to 2.0 s open for both wardens": the Hammer Warden is open through the loop\'s opening, with the Cannon Warden (waits on the roles\' door: `twin`\'s answer says open)');
   it.todo('(l.77) "at Run speed": the Hammer Warden leaves the Molten Crucible\'s ring at Run (waits on the roles\' door: `twin`\'s answer says Run)');
 });
