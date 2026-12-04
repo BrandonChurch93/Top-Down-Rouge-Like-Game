@@ -7,7 +7,7 @@
 // number, a flash, a ring), and the tick a hazard was first seen. Their age is arithmetic on the rules'
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
-import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepSeconds, ticksOf } from '../../sim/contract/index';
+import { CLOCKWISE, enemyById, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf } from '../../sim/contract/index';
 import type { AnyShape, BossFight, Enemy, EnemyForm, Hazard, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
@@ -15,7 +15,7 @@ import {
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { BodyMoments, drawnHeightL, facingAtFirst, riderFlipTicks, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
+import { BodyMoments, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
 import { topOver } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
@@ -425,10 +425,10 @@ export class SceneModel {
     const faces = state.rider.facing;
     if (this.riderFaced !== 0 && faces !== this.riderFaced) {
       // The flip in ticks (facing_flip_s, game-plan/BALANCE-feel.md l.520; the rider's own reader of it,
-      // bodies.ts riderFlipTicks), and how much of the flip before this one had run: all of it where he never
+      // bodies.ts riderFlipS), and how much of the flip before this one had run: all of it where he never
       // turned. This turn takes up where that one stood. At no ticks (the manager's BUILD-38 of Dec 3, 2026)
       // nothing had to run: the turn begins at its own tick, every time.
-      const flip = riderFlipTicks();
+      const flip = riderFlipS() * stepHz();
       const ran = this.riderTurnedAt < 0 ? flip : Math.min(flip, now - this.riderTurnFrom);
       this.riderTurnFrom = now - (flip - ran);
       this.riderTurnedBefore = this.riderTurnedAt;

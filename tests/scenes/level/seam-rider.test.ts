@@ -8,7 +8,7 @@ import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { riderFlipTicks } from '../../../src/scenes/level/bodies';
+import { riderFlipS } from '../../../src/scenes/level/bodies';
 import { FLAG, RING_LOOKS, riderFlashS } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -282,7 +282,7 @@ describe('the rider\'s moments on his item', () => {
   it('says where a whole flip to his facing would have begun (turnFrom): the turn itself for a lone turn, earlier for a turn inside a flip, through any row of turns', () => {
     // The flip in ticks, by this file's own hand (above), as the model reads it by its own name.
     const flip = settingNumber('facing_flip_s') * settingNumber('sim_step_hz');
-    expect(riderFlipTicks()).toBe(flip);
+    expect(riderFlipS() * settingNumber('sim_step_hz')).toBe(flip);
     expect(flip).toBeGreaterThan(1);
     /** The turnFrom of each turn of a row whose turns come `gaps` ticks after the one before. */
     const row = (gaps: number[]): { at: number; from: number }[] => {
