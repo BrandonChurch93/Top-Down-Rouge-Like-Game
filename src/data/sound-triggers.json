@@ -52,7 +52,7 @@
       "eliteArrived.veteran": 1,
       "eliteReturned": 1,
       "eliteWithdrawn": 1,
-      "enemyBeat": 13,
+      "enemyBeat": 14,
       "enemyHit.body": 39,
       "enemyHit.crit": 1,
       "enemyHit.form": 1,
@@ -104,7 +104,7 @@
       "weaponFired": 81
     },
     "cues": 1356,
-    "lines": 2179,
+    "lines": 2186,
     "loose": 124,
     "mapMemberRows": 2650,
     "mapRows": 4248,
@@ -9039,6 +9039,22 @@
       {
         "key": "enemy_la8_chime_caller",
         "trigger": "enemyKilled.body"
+      },
+      {
+        "key": "enemy_la1_ironclad_captain|linksSnap",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la3_coven_mire_witch|linksSnap",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la4_sun_priestess|linksSnap",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la8_chime_caller|linksSnap",
+        "trigger": "enemyBeat"
       }
     ],
     "E088": [
@@ -9718,6 +9734,18 @@
     "L078": [
       {
         "key": "enemy_la7_huntsman_of_the_glade|copyStep",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la7_gloam_hound|copyStep",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la7_will_o_wisp|copyStep",
+        "trigger": "enemyBeat"
+      },
+      {
+        "key": "enemy_la7_glamour_changeling|copyStep",
         "trigger": "enemyBeat"
       }
     ],
