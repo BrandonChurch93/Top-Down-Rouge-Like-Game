@@ -32,13 +32,12 @@
  * Every number of the game is read by name; the grain, the count of loops and the tolerance are the test's.
  */
 import { describe, expect, it, vi } from 'vitest';
-import { levels } from '../../../src/data/index';
 import { solidCircle, solidGap, solidsOf } from '../../../src/sim/contract/index';
-import type { Bounds, LevelId, Vec } from '../../../src/sim/contract/index';
-import { boundsOf, mapShape } from '../../../src/sim/field/maps';
-import { freePlace, solidsNear, solidsWindow } from '../../../src/sim/field/solids';
+import type { Vec } from '../../../src/sim/contract/index';
+import { gatesNear } from '../../../src/sim/field/solids';
 import { at, bossBody, bossFixture, enter, own, rideTo, tick, tickWithHits, untilPhase, warn } from './helpers';
 import type { BossFixture } from './helpers';
+import { BODY, DIGITS, EPS_L, HALF, LAND, LOOPS, NEAR_L, RING, STRIDES, WALK_STRIDE, away, fieldFixture, fields, insideWalls, lattice, measure, say, sight, still } from './still-knight-measure';
 
 /**
  * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
@@ -47,190 +46,6 @@ import type { BossFixture } from './helpers';
  */
 const LATTICE_TEST_MS = 240_000;
 vi.setConfig({ testTimeout: LATTICE_TEST_MS });
-
-const DATA = bossFixture().data;
-const BODY = DATA.number('rider_body_radius_L');
-const CLEAR = DATA.number('way_out_clear_L');
-const RING = DATA.number('boss_arena_radius_L');
-/** The width of the arithmetic: the test's own, no number of the game. */
-const EPS_L = 1 / 1_000_000;
-/** A distance that is nothing to the game: the test's own. */
-const NEAR_L = 1 / 1_000;
-/** A share of a body's speed a test slows it to: the test's own, no number of the game. */
-const HALF = 1 / 2;
-/** The digits two lengths are compared to: the test's own. */
-const DIGITS = 9;
-/** How many strides from the knight's body a boss is set that walks up to it: the test's own count. */
-const STRIDES = 4;
-/** The stride of a tick at Walk, in L. */
-const WALK_STRIDE = (DATA.number('speed_walk') * DATA.number('knight_ride_speed_L_s')) / DATA.stepHz;
-/** The grain the lattice of the knight's places is laid by (the manager's "a lattice of 1 L"). */
-const GRAIN_L = 1;
-/** How many whole loops a fight is ridden from each place: the test's own count, no number of the game. */
-const LOOPS = 3;
-/** The land of the measure (the manager's "for each role of land 1 and its giants"). */
-const LAND = 1;
-
-const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
-
-interface Field { level: LevelId; shape: string; bounds: Bounds | null; fight: number; what: string }
-
-/** The fights of this frame in the land of the measure: a Breaker's (plain or stronger) or a giant's. */
-function fields(kind: 'Breaker' | 'giant'): Field[] {
-  const out: Field[] = [];
-  for (const land of levels) {
-    if (land.number !== LAND) continue;
-    for (const lv of land.levels) lv.fights.forEach((x, fight) => {
-      if (x.lord === true) return;
-      const is = x.giantOf !== undefined ? 'giant' : x.role === 'Breaker' ? 'Breaker' : '';
-      if (is !== kind) return;
-      const level: LevelId = `LA${land.number}.${lv.level}`;
-      const f = bossFixture({ level });
-      const what = kind === 'giant' ? `the giant of ${String(x.giantOf)}` : x.strongerForm === true ? 'the stronger Breaker' : 'the Breaker';
-      out.push({ level, shape: mapShape(f.state), bounds: boundsOf(f.state, f.ctx), fight, what });
-    });
-  }
-  return out;
-}
-
-/** How far a place is inside the nearest wall of the map (less than 0: past it); no wall, no end. */
-function insideWalls(b: Bounds | null, p: Vec): number {
-  if (b === null) return Infinity;
-  let least = Infinity;
-  if (b.x0 !== null) least = Math.min(least, p.x - b.x0);
-  if (b.x1 !== null) least = Math.min(least, b.x1 - p.x);
-  if (b.y0 !== null) least = Math.min(least, p.y - b.y0);
-  if (b.y1 !== null) least = Math.min(least, b.y1 - p.y);
-  return least;
-}
-
-/** A fixture of a level whose field answers as the real field does for the solids, with the game's own rider. */
-function fieldFixture(w: Field): BossFixture {
-  const f = bossFixture({ level: w.level, rider: true });
-  if (w.bounds !== null) f.state.field.bounds = w.bounds;
-  f.ctx.modules.field.freePlace = freePlace;
-  f.ctx.modules.field.solidsNear = solidsNear;
-  return f;
-}
-
-/** The field's window of the solids for a view set on the knight, as the field writes it each tick. */
-function sight(f: BossFixture): void {
-  f.state.view.x = f.state.rider.pos.x;
-  f.state.view.y = f.state.rider.pos.y;
-  solidsWindow(f.state, f.ctx);
-}
-
-interface Ride {
-  /** The tells begun in each whole loop ridden. */
-  tells: number[];
-  /** The longest time between two attacks, in seconds: no tell, strike or recovery of the boss in it. */
-  idleS: number;
-  /** What a tell began without, in words; none where every tell had its counted way out. */
-  faults: string[];
-  /** How far from his place the game's shove and its hits had him at the most. */
-  moved: number;
-}
-
-/** The phases of the frame in which no attack of the boss is under way: it rests, stands open or walks up. */
-const BETWEEN: ReadonlySet<string> = new Set(['rest', 'opening', 'approach', 'earned']);
-
-/** One fight ridden from a place by a knight who stands still, LOOPS whole loops long. Null where the place is in a solid: no place of a ride. */
-function still(w: Field, knight: Vec): Ride | null {
-  const f = fieldFixture(w);
-  f.state.rider.pos = { ...knight };
-  f.state.rider.prev = { ...knight };
-  sight(f);
-  if (solidsOf(f.state).some((s) => solidGap(s.shape, knight.x, knight.y, BODY) < -EPS_L)) return null;
-  warn(f, w.fight);
-  const limit = f.ctx.ticks(f.data.number('level_length_s'));
-  for (let i = 0; i < limit && f.state.boss!.stage !== 'fight'; i++) {
-    sight(f);
-    tickWithHits(f);
-  }
-  if (f.state.boss!.stage !== 'fight') throw new Error(`${w.level}: the fight never started`);
-  const ride: Ride = { tells: [], idleS: 0, faults: [], moved: 0 };
-  const first = own(f).loop;
-  let idle = 0;
-  let before = own(f).phase;
-  for (let i = 0; i < limit && own(f).loop < first + LOOPS; i++) {
-    sight(f);
-    tickWithHits(f);
-    ride.moved = Math.max(ride.moved, away(f.state.rider.pos, knight));
-    const o = own(f);
-    const loop = o.loop - first;
-    if (loop >= LOOPS) break;
-    if (BETWEEN.has(o.phase)) idle += 1;
-    else if (o.phase !== 'entry') idle = 0;
-    ride.idleS = Math.max(ride.idleS, idle / f.data.stepHz);
-    if (o.phase === 'tell' && before !== 'tell') {
-      ride.tells[loop] = (ride.tells[loop] ?? 0) + 1;
-      // The way out its check counted, and where it lies.
-      const way = o.way;
-      const ring = f.state.boss!.ring!;
-      const body = bossBody(f);
-      if (way === null) ride.faults.push(`the ${o.attack} was told with no way out counted`);
-      else {
-        const p = way.place;
-        if (solidsOf(f.state).some((s) => solidGap(s.shape, p.x, p.y) < CLEAR / 2 - EPS_L)) ride.faults.push(`the ${o.attack}'s way out lies on a solid`);
-        if (away(p, body.pos) < body.radius + CLEAR / 2 - EPS_L) ride.faults.push(`the ${o.attack}'s way out lies on the boss's body`);
-        if (insideWalls(w.bounds, p) < CLEAR / 2 - EPS_L) ride.faults.push(`the ${o.attack}'s way out lies on a map's wall`);
-        if (away(p, ring) > ring.r - CLEAR / 2 + EPS_L) ride.faults.push(`the ${o.attack}'s way out lies on the ring's wall`);
-      }
-    }
-    before = o.phase;
-  }
-  if (own(f).loop < first + LOOPS) throw new Error(`${w.level}: ${LOOPS} loops never ended`);
-  for (let l = 0; l < LOOPS; l++) ride.tells[l] = ride.tells[l] ?? 0;
-  return ride;
-}
-
-/** The lattice of the knight's places on a field: every GRAIN_L from his edge on a wall; an open way is cut at a ring's width each side of the start. */
-function lattice(b: Bounds | null): Vec[] {
-  const span = (lo: number | null, hi: number | null): number[] => {
-    const from = lo === null ? -RING : lo + BODY;
-    const to = hi === null ? RING : hi - BODY;
-    const out: number[] = [];
-    for (let v = from; v < to; v += GRAIN_L) out.push(v);
-    out.push(to);
-    return out;
-  };
-  const out: Vec[] = [];
-  for (const x of span(b?.x0 ?? null, b?.x1 ?? null)) for (const y of span(b?.y0 ?? null, b?.y1 ?? null)) out.push({ x, y });
-  return out;
-}
-
-interface Tally { places: number; bare: number; faults: number; moved: number; farthest: number; idleS: number; at: Vec | null; worst: string }
-
-/** The measure over a field's lattice: the places with a loop in which nothing was told, the tells without their way out, the longest time between two attacks. */
-function measure(w: Field, places: readonly Vec[]): Tally {
-  const tally: Tally = { places: 0, bare: 0, faults: 0, moved: 0, farthest: 0, idleS: 0, at: null, worst: '' };
-  for (const knight of places) {
-    const ride = still(w, knight);
-    if (ride === null) continue;
-    tally.places += 1;
-    if (ride.tells.some((n) => n === 0)) {
-      tally.bare += 1;
-      if (tally.worst === '') tally.worst = `the knight at (${knight.x}, ${knight.y}): tells by loop ${ride.tells.join(', ')}`;
-    }
-    if (ride.faults.length > 0) {
-      tally.faults += ride.faults.length;
-      if (tally.worst === '') tally.worst = `the knight at (${knight.x}, ${knight.y}): ${ride.faults[0]}`;
-    }
-    if (ride.moved > EPS_L) tally.moved += 1;
-    tally.farthest = Math.max(tally.farthest, ride.moved);
-    if (ride.idleS > tally.idleS) {
-      tally.idleS = ride.idleS;
-      tally.at = knight;
-    }
-  }
-  return tally;
-}
-
-const say = (w: Field, t: Tally): string =>
-  `READING the knight who stands still, ${w.shape} (${w.level}, ${w.what}, a lattice of ${GRAIN_L} L, ${LOOPS} loops a place): ${t.places} places; `
-  + `with a loop in which nothing was told ${t.bare}; tells without their counted way out ${t.faults}; `
-  + `the longest time between two attacks ${t.idleS.toFixed(2)} s${t.at ? ` (the knight at (${t.at.x.toFixed(2)}, ${t.at.y.toFixed(2)}))` : ''}; `
-  + `places where the game's shove or a hit moved him ${t.moved}, ${t.farthest.toFixed(2)} L at the most`;
 
 describe('BUILD-55, point 3: on no field is there a place where a knight who stands still is never attacked', () => {
   const walled = fields('Breaker').filter((w) => w.bounds !== null);
@@ -442,9 +257,9 @@ describe('how it is kept: a boss that rests in an attack\'s place gives ground (
     }
   });
 
-  it('the Twin Charge with no run (card B4): at a solid of the wall\'s class it rests and gives ground, at a prop it rests and walks on', () => {
+  it('the Twin Charge with no run (card B4): at a solid of the wall\'s class, and at a gate in the wall\'s line, it rests and gives ground; at a prop it rests and walks on', () => {
     const where = fields('Breaker').find((w) => w.what === 'the stronger Breaker')!;
-    for (const cls of ['wall', 'medium'] as const) {
+    for (const cls of ['wall', 'gate', 'medium'] as const) {
       const f = bossFixture({ level: where.level });
       const b = enter(f, where.fight);
       // The last tick of the rest before the Twin Charge is told (the loop's last place).
@@ -460,8 +275,39 @@ describe('how it is kept: a boss that rests in an attack\'s place gives ground (
       for (let i = 0; i < limit && own(f).attack === 'quake'; i++) tick(f);
       expect(own(f).phase, cls).toBe('rest');
       expect(own(f).attack, cls).toBe('');
-      expect(own(f).gives === true, `${cls}: it gives ground`).toBe(cls === 'wall');
+      expect(own(f).gives === true, `${cls}: it gives ground`).toBe(cls !== 'medium');
     }
+  });
+
+  it('a gate reads as the wall it stands in: the knight at a gate of the Bridge\'s rail is ridden at, tick for tick, as where the gate\'s solid is of the wall\'s class', () => {
+    // The gates of main's gate rev (src/sim/field/solids.ts: a wall is cut at each gate, the gate one solid of
+    // class 'gate' in the wall's line). MEASURED before this hold (J 47's reading on the main with the gates):
+    // the longest time between two attacks on the Bridge rose where the knight stood at a gate, the Ogre
+    // that leaned on the gate giving no ground.
+    const w = fields('Breaker').find((x) => x.bounds !== null && (x.bounds.x0 === null) !== (x.bounds.y0 === null))!;
+    const f = fieldFixture(w);
+    // The gates within a ring's width of the rail nearest the start.
+    const gates = gatesNear(f.state, f.ctx, f.state.rider.pos, insideWalls(w.bounds, f.state.rider.pos) + RING);
+    expect(gates.length).toBeGreaterThan(0);
+    const asWall = (g: BossFixture): void => {
+      g.state.field.solids = solidsOf(g.state).map((s) => (s.class === 'gate' ? { id: s.id, class: 'wall' as const, shape: s.shape } : s));
+    };
+    let rides = 0;
+    for (const gate of gates) {
+      for (const along of [-gate.width / 2, 0, gate.width / 2]) {
+        for (const side of [-1, 1]) {
+          // The knight's edge on the rail, at the gate: of the two sides of the line, the one inside the walls.
+          const knight: Vec = gate.along === 'x' ? { x: gate.x + along, y: gate.y + side * BODY } : { x: gate.x + side * BODY, y: gate.y + along };
+          if (insideWalls(w.bounds, knight) < BODY - EPS_L) continue;
+          const ride = still(w, knight);
+          const what = `${w.level}, the knight at (${knight.x}, ${knight.y}), at the gate ${gate.id}`;
+          expect(ride, what).not.toBeNull();
+          expect(ride, what).toEqual(still(w, knight, asWall));
+          rides += 1;
+        }
+      }
+    }
+    expect(rides).toBeGreaterThan(0);
   });
 
   it('a prop that leaves the Charge no run: the Ogre rests in the Charge\'s place and gives no ground (it walks on round the prop, as built)', () => {
