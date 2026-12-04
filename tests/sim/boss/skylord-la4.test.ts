@@ -13,7 +13,8 @@ import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { at, NEAR, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { radians } from './helpers';
+import { momentOf, moments, radians } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<SkylordKit>;
 type Sector = { kind: 'sector'; x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number };
@@ -490,5 +491,40 @@ describe('Buck the Downdraft, through the role', () => {
     const from = r.f.state.clock.tick;
     until(r.f, () => !r.f.fight.open, 'the opening ends');
     expect(r.f.state.clock.tick - from).toBe(r.f.ctx.ticks(n('greatroc.stall_open_s')));
+  });
+});
+
+describe('Buck the Downdraft, its moment said (src/sim/boss/beats.ts, rule 3 of the seam)', () => {
+  const bag = (r: Roc) => skylordOwn(r.f.fight);
+  const inBeat = (r: Roc) => bag(r).phase === 'beat' && bag(r).attack === BUCK_THE_DOWNDRAFT;
+  /** The moment the data keys to the Roc whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (r: Roc, words: RegExp) => momentOf(r.f as unknown as BossFixture, words);
+  const saidAt = (r: Roc, moment: string) => moments(r.f as unknown as BossFixture, moment).map((m) => m.tick);
+  const STALL = /the takeoff breaks/;
+
+  it('the wing stall: said on the tick the takeoff breaks and the Stall opening starts, once', () => {
+    const r = roc();
+    const stall = cue(r, STALL);
+    until(r.f, () => inBeat(r), 'the downdraft');
+    rideTo(r.f, at(r.f.body.pos, downdraftOwn(r.f.fight).dir, r.f.kit.call.radiusL * (1 + NEAR)));
+    tick(r.f);
+    expect(downdraftOwn(r.f.fight).outside).toBe(true);
+    expect(saidAt(r, stall)).toEqual([]);
+    ridesUp(r, 0);
+    until(r.f, () => r.f.fight.open, 'it opens');
+    const broke = r.f.state.clock.tick;
+    expect(saidAt(r, stall)).toEqual([broke]);
+    until(r.f, () => bag(r).attack === 'swoop', 'the second dive');
+    expect(saidAt(r, stall)).toEqual([broke]);
+  });
+
+  it('a takeoff that stays whole says nothing: the rider away from the chest through the wingbeats', () => {
+    const r = roc();
+    const stall = cue(r, STALL);
+    until(r.f, () => inBeat(r), 'the downdraft');
+    rideTo(r.f, at(chest(r), downdraftOwn(r.f.fight).dir + Math.PI, r.f.kit.call.radiusL));
+    until(r.f, () => !inBeat(r), 'the downdraft ends');
+    expect(downdraftOwn(r.f.fight).bucked).toBe(false);
+    expect(saidAt(r, stall)).toEqual([]);
   });
 });

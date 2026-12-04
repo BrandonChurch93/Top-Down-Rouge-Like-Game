@@ -46,6 +46,7 @@
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 import { PI, atan2, cos, sin } from '../../core/math';
 import type { BossFight, Json, Shape, Vec } from '../contract/index';
+import { sayMoment } from './beats';
 import { rad } from './kit';
 import { angleTo, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
@@ -166,6 +167,12 @@ export function platformCrew(): Signature<WarlordSeams> {
         };
       },
 
+      /** "release or travel of Platform Crew" (game-plan/sound/cues.tsv, B236): the tick the javelins are thrown. */
+      beatTick(state, ctx, _fight, body, now) {
+        if (now.name === PLATFORM_CREW && now.phase === 'strike' && state.clock.tick === now.from) sayMoment(ctx, body, 'B236');
+        return null;
+      },
+
       /**
        * Happens (l.133), Can do (l.134): a hit on its flank or its rump while the crew recovers rattles the
        * platform: the beat ends, the Mammoth stands open `mammoth.platform_stagger_s`, at most once a loop,
@@ -188,6 +195,9 @@ export function platformCrew(): Signature<WarlordSeams> {
         if (ahead > aside) return null;
         own.rattled = bag.loop;
         own.silenced = true;
+        // "signature or counter moment: Platform Crew" (cues.tsv, B237, the rattled wood): the tick of the
+        // blow that rattles the platform; the role ends a beat under way on the tick of the answer.
+        sayMoment(ctx, body, 'B237');
         return { openS: ctx.data.number('mammoth.platform_stagger_s'), coins: 0, skip: 0, slowTo: null };
       },
     },

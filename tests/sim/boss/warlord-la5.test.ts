@@ -13,7 +13,8 @@ import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { PLATFORM_CREW, PLATFORM_CREW_KEY, crewOwn, platformCrew } from '../../../src/sim/boss/warlord-la5';
 import { NEAR, at, inside, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { radians } from './helpers';
+import { momentOf, moments, radians } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<WarlordKit>;
 type Capsule = { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number };
@@ -384,5 +385,72 @@ describe('Platform Crew, through the role (LA5 l.137)', () => {
     const log = phaseLog(m.f, () => m.bag.loop > 0);
     expect(log.some((l) => l.phase === 'beat')).toBe(false);
     expect(log.some((l) => l.attack === 'call')).toBe(true);
+  });
+});
+
+describe('Platform Crew, its moments said (src/sim/boss/beats.ts, rule 3 of the seam)', () => {
+  const crewing = (m: Mammoth) => m.bag.phase === 'beat' && m.bag.attack === PLATFORM_CREW;
+  const bolts = (m: Mammoth) => standing(m.f).filter((h) => h.attack === PLATFORM_CREW);
+  /** The moment the data keys to the Mammoth whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (m: Mammoth, words: RegExp) => momentOf(m.f as unknown as BossFixture, words);
+  const saidAt = (m: Mammoth, moment: string) => moments(m.f as unknown as BossFixture, moment).map((e) => e.tick);
+  const WHISTLE = /release or travel of Platform Crew/;
+  const RATTLE = /signature or counter moment: Platform Crew/;
+
+  it('the javelin whistle: said once a crew beat, on the tick the two lines go live, not in the Bolt line\'s time', () => {
+    const m = mammoth();
+    const whistle = cue(m, WHISTLE);
+    until(m.f, () => crewing(m), 'the first crew beat');
+    until(m.f, () => {
+      if (bolts(m)[0]?.phase === 'live') return true;
+      expect(saidAt(m, whistle)).toEqual([]);
+      return false;
+    }, 'the throw');
+    const thrown = m.f.state.clock.tick;
+    expect(saidAt(m, whistle)).toEqual([thrown]);
+    until(m.f, () => !crewing(m), 'the beat\'s end');
+    expect(saidAt(m, whistle)).toEqual([thrown]);
+    expect(saidAt(m, cue(m, RATTLE))).toEqual([]);
+    until(m.f, () => crewing(m), 'the next crew beat');
+    until(m.f, () => bolts(m)[0]?.phase === 'live', 'the next throw');
+    expect(saidAt(m, whistle)).toEqual([thrown, m.f.state.clock.tick]);
+  });
+
+  it('at the seam: only the crew\'s own beat whistles, only in its strike, only on the strike\'s first tick', () => {
+    const m = mammoth();
+    const whistle = cue(m, WHISTLE);
+    const asked = (at: BeatNow) => m.sign.seams.beatTick!(m.f.state, m.f.ctx, m.f.fight, m.f.body, at);
+    const t = m.f.state.clock.tick;
+    expect(asked(now(m, 'strike', m.f.kit.call.name))).toBeNull();
+    expect(asked(now(m, 'tell'))).toBeNull();
+    expect(asked(now(m, 'recovery'))).toBeNull();
+    expect(asked({ ...now(m, 'strike'), from: t - 1, began: t - 1 })).toBeNull();
+    expect(saidAt(m, whistle)).toEqual([]);
+    expect(asked(now(m, 'strike'))).toBeNull();
+    expect(saidAt(m, whistle)).toEqual([t]);
+  });
+
+  it('the rattled wood: said on the tick of the blow on its rump that rattles the platform, once; a blow that rattles nothing says nothing', () => {
+    const m = mammoth();
+    const rattle = cue(m, RATTLE);
+    until(m.f, () => crewing(m), 'the first crew beat');
+    // On its rump in the Bolt line's time: the beat goes on, nothing rattles.
+    ridesRound(m, Math.PI);
+    m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+    until(m.f, () => bolts(m).length === 0, 'the throw is over');
+    // From before its tusks while the crew recovers: nothing rattles.
+    ridesRound(m, 0);
+    m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+    expect(saidAt(m, rattle)).toEqual([]);
+    ridesRound(m, Math.PI);
+    m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+    const rattled = m.f.state.clock.tick;
+    expect(m.f.fight.open).toBe(true);
+    expect(saidAt(m, rattle)).toEqual([rattled]);
+    // A second blow in the stagger rattles nothing more.
+    tick(m.f);
+    m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+    until(m.f, () => !m.f.fight.open, 'the stagger ends');
+    expect(saidAt(m, rattle)).toEqual([rattled]);
   });
 });

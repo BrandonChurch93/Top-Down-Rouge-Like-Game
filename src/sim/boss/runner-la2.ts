@@ -46,6 +46,7 @@
 // - The place of a hit (the role's `hit` is told the damage, not where the blow fell): see the PICK at `hit`.
 import { firstHit, placeFree, solidsOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, Json, State, Tick, Vec } from '../contract/index';
+import { sayMoment } from './beats';
 import { dist, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { runnerOwn } from './runner';
@@ -209,6 +210,12 @@ export function brambleCutoff(): Signature<RunnerSeams> {
         const inside = sideOf(body.pos, ahead, ring);
         if (inside === 0 || sideOf(body.pos, ahead, rider) !== inside) return null;
         own.hinge = true;
+        // "the rider hits the exposed hinge and the lid swings open" (game-plan/sound/cues.tsv l.946, B644).
+        // PICK (cues.tsv l.946, the cue's "start of the 1.5 s opening"; the role may hold an earned opening
+        // to the end of
+        // the beat under way, beat.ts): said on the tick of the hit, the one tick this file knows. To undo:
+        // a seam of the role told on the tick the earned opening begins.
+        sayMoment(ctx, body, 'B644');
         // "No coin spill beyond the normal Runner rule" (l.169): the hinge spills nothing of its own.
         return { openS: ctx.data.number('hart.cutoff.open_s'), coins: 0, skip: 0, slowTo: null };
       },

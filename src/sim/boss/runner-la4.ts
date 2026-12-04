@@ -41,6 +41,7 @@
 //   dig to the ring's place stands in the role's bag (`inter.neutral`); how it moves is the scene's.
 import { cos, hypot, sin } from '../../core/math';
 import type { BossFight, Ctx, Enemy, Json } from '../contract/index';
+import { sayBeat, sayMoment } from './beats';
 import { laySignOwn, signOwn, tellSeconds } from './role';
 import type { Beat, Signature } from './role';
 import { runnerOwn } from './runner';
@@ -183,7 +184,7 @@ export function sandPlungeCollapse(): Signature<RunnerSeams> {
        * stronger form has two rests between them): the rest right before R3, after R4 in the stronger form,
        * so that a collapse passes R3 in both forms (l.187 "skips R3").
        */
-      beat(_state, ctx, fight, body, joint) {
+      beat(state, ctx, fight, body, joint) {
         const bag = runnerOwn(fight);
         if (joint.next === 'opening') return restart(ctx, fight, body, joint.loop);
         if (joint.next !== 'rest') return null;
@@ -193,11 +194,16 @@ export function sandPlungeCollapse(): Signature<RunnerSeams> {
         if (own.loop === joint.loop || bag.leaving) return null;
         own.loop = joint.loop;
         own.collapsed = false;
+        const digS = ctx.data.number('goldthief.plunge_tell_s');
+        // The dig's tell (l.186): the swirl hurts nothing, so the beat lays no hazard, the looking of
+        // beats.ts sees none, and this file says it (the seam of beats.ts, rule 2). A beat of no danger mark
+        // always fits (beat.ts, fits), so it is laid on this tick, and its tell ends as beat.ts lays it.
+        sayBeat(ctx, body, SAND_PLUNGE_COLLAPSE, 'none', 'tell', body.pos, state.clock.tick + ctx.ticks(tellSeconds(ctx.data, bag, digS)));
         return {
           name: SAND_PLUNGE_COLLAPSE,
           marks: [{ class: null, shape: { kind: 'circle', x: body.pos.x + 0, y: body.pos.y + 0, r: ctx.data.number('goldthief.burrow_ring_L') } }],
           clearOf: null,
-          tellS: ctx.data.number('goldthief.plunge_tell_s'),
+          tellS: digS,
           strikeS: 0,
           recoveryS: 0,
           openS: 0,
@@ -218,12 +224,27 @@ export function sandPlungeCollapse(): Signature<RunnerSeams> {
        * brakes").
        */
       beatTick(state, ctx, fight, body, now) {
+        if (now.name === SAND_PLUNGE_BREACH) {
+          // "the Strider gets under: the 1.5 s dive with its moving sand ridge, up to the breach"
+          // (game-plan/sound/cues.tsv l.958, B656).
+          // PICK (cues.tsv l.958 names the going under; the role may refuse a dive that has no way out,
+          // beat.ts `fits`, and tells no signature that a beat was laid; it steps a beat from the tick
+          // after): said on the dive's first stepped
+          // tick, one sim tick after it went under. To undo: a word of the role's on the tick a beat is
+          // laid (asked of the roles' owner), and this line said there.
+          if (state.clock.tick === now.began + 1) sayMoment(ctx, body, 'B656');
+          // "the breach strike ... at the end of the ... fill" (cues.tsv, B199): the strike's first tick.
+          if (now.phase === 'strike' && state.clock.tick === now.from) sayMoment(ctx, body, 'B199');
+          return null;
+        }
         if (now.name !== SAND_PLUNGE_COLLAPSE || now.phase !== 'tell') return null;
         const own = plungeOwn(fight);
         if (own.collapsed) return null;
         const away = hypot(state.rider.pos.x - body.pos.x, state.rider.pos.y - body.pos.y);
         if (away > ctx.data.number('goldthief.burrow_ring_L')) return null;
         own.collapsed = true;
+        // "signature or counter moment: Sand-Plunge Collapse" (cues.tsv, B198): the tick it collapses.
+        sayMoment(ctx, body, 'B198');
         return {
           openS: ctx.data.number('goldthief.collapse_open_s'),
           coins: ctx.data.number('goldthief.collapse.coins'),

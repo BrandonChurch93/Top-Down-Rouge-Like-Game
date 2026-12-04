@@ -13,7 +13,8 @@ import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { at, inside, NEAR, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { radians } from './helpers';
+import { momentOf, moments, radians } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<SkylordKit>;
 type Sector = { kind: 'sector'; x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number };
@@ -323,5 +324,85 @@ describe('Interruptible Frost Breath, through the role', () => {
     const other = matriarch(false, LAND - 1);
     until(other.f, () => skylordOwn(other.f.fight).attack === 'call', 'the kit\'s S3');
     expect(standing(other.f).filter((h) => h.attack === FROST_BREATH)).toHaveLength(0);
+  });
+});
+
+describe('Interruptible Frost Breath, its moments said (src/sim/boss/beats.ts, rule 3 of the seam)', () => {
+  const bag = (m: Matriarch) => skylordOwn(m.f.fight);
+  const inBeat = (m: Matriarch) => bag(m).phase === 'beat' && bag(m).attack === FROST_BREATH;
+  const breath = (m: Matriarch) => standing(m.f).filter((h) => h.attack === FROST_BREATH);
+  /** The moment the data keys to the Matriarch whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (m: Matriarch, words: RegExp) => momentOf(m.f as unknown as BossFixture, words);
+  const saidAt = (m: Matriarch, moment: string) => moments(m.f as unknown as BossFixture, moment).map((e) => e.tick);
+  const ROAR = /release or travel of Interruptible Frost Breath/;
+  const CHOKE = /the choked hiss only/;
+  function atBreath(): Matriarch {
+    const m = matriarch();
+    until(m.f, () => inBeat(m), 'the breath');
+    return m;
+  }
+
+  it('the roaring cone: said once on the tick the breath goes live, not in the inhale; undisturbed no choke is said', () => {
+    const m = atBreath();
+    const roar = cue(m, ROAR);
+    until(m.f, () => {
+      if (breath(m)[0]?.phase === 'live') return true;
+      expect(saidAt(m, roar)).toEqual([]);
+      return false;
+    }, 'the breath is live');
+    const live = m.f.state.clock.tick;
+    expect(saidAt(m, roar)).toEqual([live]);
+    until(m.f, () => !inBeat(m), 'the breath ends');
+    expect(saidAt(m, roar)).toEqual([live]);
+    expect(saidAt(m, cue(m, CHOKE))).toEqual([]);
+  });
+
+  it('the choked hiss: said on the tick of the blow from her back that cuts the inhale, once; the cone never roars in that loop', () => {
+    const m = atBreath();
+    const choke = cue(m, CHOKE);
+    ridesRound(m, Math.PI);
+    tick(m.f);
+    expect(saidAt(m, choke)).toEqual([]);
+    m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+    const cut = m.f.state.clock.tick;
+    expect(breathOwn(m.f.fight).cut).toBe(true);
+    expect(saidAt(m, choke)).toEqual([cut]);
+    // A second blow in the stagger chokes nothing more.
+    tick(m.f);
+    m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+    until(m.f, () => bag(m).attack === 'swoop' || bag(m).loop > 0, 'the loop goes on');
+    expect(saidAt(m, choke)).toEqual([cut]);
+    expect(saidAt(m, cue(m, ROAR))).toEqual([]);
+  });
+
+  it('at the seam: only the breath\'s own beat roars, only in its strike, only on the strike\'s first tick', () => {
+    const m = matriarch();
+    const roar = cue(m, ROAR);
+    const asked = (at: BeatNow) => m.sign.seams.beatTick!(m.f.state, m.f.ctx, m.f.fight, m.f.body, at);
+    const t = m.f.state.clock.tick;
+    expect(asked(now(m, 'strike', m.f.kit.call.name))).toBeNull();
+    expect(asked(now(m, 'tell'))).toBeNull();
+    expect(asked(now(m, 'recovery'))).toBeNull();
+    expect(asked({ ...now(m, 'strike'), from: t - 1, began: t - 1 })).toBeNull();
+    expect(saidAt(m, roar)).toEqual([]);
+    expect(asked(now(m, 'strike'))).toBeNull();
+    expect(saidAt(m, roar)).toEqual([t]);
+  });
+
+  it('a blow in the breath itself chokes it after the roar; a blow from inside the cone chokes nothing', () => {
+    const m = atBreath();
+    until(m.f, () => breath(m)[0]?.phase === 'live', 'the breath is live');
+    const live = m.f.state.clock.tick;
+    tick(m.f);
+    ridesRound(m, Math.PI);
+    m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+    expect(saidAt(m, cue(m, ROAR))).toEqual([live]);
+    expect(saidAt(m, cue(m, CHOKE))).toEqual([m.f.state.clock.tick]);
+    const front = atBreath();
+    ridesRound(front, 0);
+    front.f.role.hit!(front.f.state, front.f.ctx, front.f.fight, front.f.body, 1);
+    expect(breathOwn(front.f.fight).cut).toBe(false);
+    until(front.f, () => !inBeat(front), 'the breath ends');
+    expect(saidAt(front, cue(front, CHOKE))).toEqual([]);
   });
 });

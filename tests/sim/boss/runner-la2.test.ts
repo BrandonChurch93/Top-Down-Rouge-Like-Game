@@ -14,6 +14,8 @@ import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { BRAMBLE_CUTOFF_KEY, brambleCutoff, cutoffOwn } from '../../../src/sim/boss/runner-la2';
 import { NEAR, at, rideTo, roleFixture, standing, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
+import { momentOf, moments } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<RunnerKit>;
 type SeedRing = { x: number; y: number; r: number };
@@ -571,5 +573,41 @@ describe('the role with no signature handed in is unchanged', () => {
     }, 'R1');
     expect(runnerOwn(f.fight).solids).toHaveLength(0);
     expect(standing(f).length).toBeGreaterThan(0);
+  });
+});
+
+describe('Bramble Cutoff, its moment said (src/sim/boss/beats.ts, rule 3 of the seam)', () => {
+  /** The moment the data keys to the Hart whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (h: Hart, words: RegExp) => momentOf(h.f as unknown as BossFixture, words);
+  const saidAt = (h: Hart, moment: string) => moments(h.f as unknown as BossFixture, moment).map((m) => m.tick);
+
+  it('the hinge earned: said on the tick of the hit that earns it, once a link, and again at the next link\'s hinge', () => {
+    const h = linked();
+    const earned = cue(h, /hits the exposed hinge/);
+    expect(saidAt(h, earned)).toEqual([]);
+    expect(h.hit()).not.toBeNull();
+    const first = h.f.state.clock.tick;
+    expect(saidAt(h, earned)).toEqual([first]);
+    expect(h.hit()).toBeNull();
+    expect(saidAt(h, earned)).toEqual([first]);
+    const flank = { ...h.f.state.rider.pos };
+    rideTo(h.f, { x: h.ring.x, y: h.ring.y });
+    expect(h.spill()).not.toBeNull();
+    h.live();
+    rideTo(h.f, flank);
+    expect(h.hit()).not.toBeNull();
+    expect(saidAt(h, earned)).toEqual([first, h.f.state.clock.tick]);
+  });
+
+  it('a hit that earns nothing says nothing: from its outside flank, and with no link', () => {
+    const h = linked();
+    const earned = cue(h, /hits the exposed hinge/);
+    rideTo(h.f, h.beside(-h.inward(), n(h.f, 'hart.cutoff.range_L') / 2));
+    expect(h.hit()).toBeNull();
+    expect(saidAt(h, earned)).toEqual([]);
+    const bare = hart();
+    rideTo(bare.f, bare.beside(bare.inward(), n(bare.f, 'hart.cutoff.range_L') / 2));
+    expect(bare.hit()).toBeNull();
+    expect(saidAt(bare, earned)).toEqual([]);
   });
 });

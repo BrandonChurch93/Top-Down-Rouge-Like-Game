@@ -41,6 +41,7 @@
 import { hypot } from '../../core/math';
 import type { SettingName } from '../../data/index';
 import type { BossFight, Json } from '../contract/index';
+import { sayMoment } from './beats';
 import { rad } from './kit';
 import { angleTo, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
@@ -137,6 +138,8 @@ export function feedingReach(): Signature<SkylordSeams> {
         if (now.name !== FEEDING_REACH) return null;
         const own = mealOwn(fight);
         if (now.phase === 'strike') {
+          // "release or travel of Feeding Reach" (game-plan/sound/cues.tsv, B140): the strike's first tick.
+          if (state.clock.tick === now.from) sayMoment(ctx, body, 'B140');
           const away = hypot(state.rider.pos.x - body.pos.x, state.rider.pos.y - body.pos.y);
           if (away <= ctx.data.number('queen.meal.scent_L')) own.smelt = true;
           return null;
@@ -144,6 +147,8 @@ export function feedingReach(): Signature<SkylordSeams> {
         if (now.phase !== 'recovery' || own.settled) return null;
         own.settled = true;
         if (own.smelt) return null;
+        // "the earned opening of Feeding Reach only ...: start of the 2.0 s open hold" (cues.tsv, B141).
+        sayMoment(ctx, body, 'B141');
         return { openS: ctx.data.number('queen.meal.open_s'), coins: 0, skip: 0, slowTo: null };
       },
     },
