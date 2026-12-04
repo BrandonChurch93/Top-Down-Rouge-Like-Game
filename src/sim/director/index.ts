@@ -3,21 +3,23 @@
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addHazard, enemyById, solidsReach } from '../contract/index';
+import { addHazard, enemyById, firstHit, insideBounds, solidsOf, solidsReach, stopsFlier, stopsGround } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, State, Vec } from '../contract/index';
-import { baseHp, bodyRadius, budgetAt, eliteSlots, goldRunner, goldTimesS, hpGrowth, inClearWindow, liveShares, minutePlan, mixOf, newRoles, owedCounts, owedSlot, quietAt, taughtBodies } from './plan-of-level';
+import { baseHp, bodyRadius, budgetAt, eliteSlots, goldLessonLevel, goldRunner, goldTimesS, hpGrowth, inClearWindow, liveShares, minutePlan, mixOf, owedCounts, owedSlot, quietAt, taughtBodies } from './plan-of-level';
 import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
 import { FILE_KEY, fileBearing, fileBody, fileGapL, fileHead, fileMost, filePlace } from './file';
 import { FILE_CAP, askFile, fileBudgeted, filePlaceEveryS, newFileBook, openFilePlaces, readFileAnswers } from './file-budget';
 import type { FileBook } from './file-budget';
 import { lessonBeatS, stampedeLaneWidthL } from './plan';
+import { planRing } from './ring';
+import type { RingAsk, RingPlan } from './ring';
 import { ruleActing } from './rule-met';
-import { SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
+import { SWEEP_EDGES, SWEEP_ROLE, maySweep, noteSweep, pickSweep, slideInside, sweepBody, sweepLaneWidthL, sweepLimitPerBlock } from './sweep';
 import type { SweepBook } from './sweep';
 
 export * from './plan-of-level';
 export * from './file';
-export { eliteSlotBodies, lessonBeatS, stampedeLaneWidthL } from './plan';
+export { eliteSlotBodies, lessonBeatS, mapShapes, stampedeLaneWidthL, walledLevel } from './plan';
 
 /** The events that run (ruling O4): the stampede, the ring and the ambush; no gold runner before level 6. */
 export const EVENT_KINDS = ['stampede', 'ring', 'ambush'] as const;
@@ -136,6 +138,19 @@ interface Own {
   sweeps?: SweepBook;
   /** A sweep that is due and waits for a safe start: its size and the edge its flock tries first, drawn once. */
   sweepDue?: { size: number; edge: number };
+  /**
+   * On a level with walls: the last ground stampede that landed, its tick and the length of its crossing in
+   * L (stampedeGroup). The enemies read it (a stand-in, as `gap` is: SpawnRequest holds no such word).
+   */
+  crossing?: { tick: number; len: number };
+  /** On a level with walls: the kinds that were due and had no place inside them, since their window opened. */
+  noPlace?: string[];
+  /**
+   * The events of the level that were not held, counted by `<kind>.<why>` (NOT_HELD): absent until the first.
+   * Each is said by the contract's event `eventNotHeld { kind, why }` on the tick it is counted (the lead's
+   * word of Dec 4, 2026, 12:18 AM MT); the book is the director's memory of what it has said.
+   */
+  notHeld?: Record<string, number>;
   /** The files sent on this level so far (./file.ts): the next file's number is one more. */
   files?: number;
   /** The budget of the files on the levels the rule's row holds for (./file-budget.ts); absent on every other. */
@@ -183,19 +198,50 @@ function heading(state: State): number {
 }
 
 /**
+ * True when a body's circle at the place lies strictly inside the level's walls (the walls' seam, the
+ * contract's insideBounds; BALANCE-feel.md l.398, "ordinary spawns remain strictly inside the map walls").
+ * An Open Field has no bounds and every place is inside; a way with no wall holds nobody.
+ */
+function insideWalls(state: State, place: Vec, radius: number): boolean {
+  return insideBounds(state.field.bounds, place.x, place.y, radius);
+}
+
+/**
  * A spawn place (BALANCE.md l.336 to l.339; BALANCE-feel.md l.398): on a ring just outside the screen edge, the
  * whole body spawn_ring_margin_L past it; spawn_ahead_share of the places fall in the arc of spawn_ahead_arc_deg
  * ahead of the rider's heading, the others anywhere round the ring. Two numbers of the stream `spawn.place` each.
+ *
+ * On a level with walls (l.398: "On Walled Courtyard and Bridge, ordinary spawns remain strictly inside the
+ * map walls at legally off-camera locations (never inside solid props and never through solid Plunderer
+ * escape gates) ...; if a spawn arc has no legally off-camera spot inside the walls on a given tick, that
+ * spawn shifts to another open off-camera arc or defers"): the place drawn is legal when the body's circle
+ * is strictly inside the walls there AND the field gives the place back unmoved (the contract's word of the
+ * seam, ground.ts insideBounds); never a place moved inward, which might lie on the screen. A place that is
+ * not legal shifts to the next arc, and with none legal the answer is null: the arrival defers, and its
+ * caller asks again on a later tick. On an Open Field (no bounds) nothing of this is asked and the place is
+ * the one it was before the seam, draw for draw.
+ * PICK (l.398 says "another open off-camera arc" and names neither the arcs nor their order): the arcs are
+ * the screen's four edges, as an elite's return counts them (ENEMIES-bosses.md l.71, "the next clear edge
+ * going clockwise"): the bearing drawn is turned a quarter turn clockwise, as the player sees it, edge by
+ * edge, and the first legal place is taken. No draw more. To undo: another order in the loop below.
  */
-export function spawnPlace(state: State, ctx: Ctx, radius: number): Vec {
+export function spawnPlace(state: State, ctx: Ctx, radius: number): Vec | null {
   const stream = ctx.stream('spawn.place');
   const ahead = stream.next() < ctx.data.number('spawn_ahead_share');
   const u = stream.next();
   const arc = (ctx.data.number('spawn_ahead_arc_deg') * Math.PI) / HALF_TURN_DEG;
   const angle = ahead ? heading(state) + (u - 1 / 2) * arc : u * 2 * Math.PI;
-  // A point a solid blocks is skipped (ENEMIES-behaviours.md l.29): the place goes out along its own bearing
-  // to the first free one, so it is never nearer the screen than the ring. No draw more.
-  return freeOutward(state, ctx, edgePoint(state, angle, ctx.data.number('spawn_ring_margin_L') + radius), radius, cos(angle), sin(angle));
+  const out = ctx.data.number('spawn_ring_margin_L') + radius;
+  if (state.field.bounds === undefined || state.field.bounds === null) {
+    // A point a solid blocks is skipped (ENEMIES-behaviours.md l.29): the place goes out along its own bearing
+    // to the first free one, so it is never nearer the screen than the ring. No draw more.
+    return freeOutward(state, ctx, edgePoint(state, angle, out), radius, cos(angle), sin(angle));
+  }
+  for (let turn = 0; turn < EDGES_CLOCKWISE.length; turn++) {
+    const at = edgePoint(state, angle + (turn * 2 * Math.PI) / EDGES_CLOCKWISE.length, out);
+    if (insideWalls(state, at, radius) && freeAt(state, ctx, at, radius)) return at;
+  }
+  return null;
 }
 
 /**
@@ -208,7 +254,7 @@ export function spawnPlace(state: State, ctx: Ctx, radius: number): Vec {
  */
 function legalPlace(state: State, ctx: Ctx, radius: number): Vec | null {
   const at = spawnPlace(state, ctx, radius);
-  return freeAt(state, ctx, at, radius) ? at : null;
+  return at !== null && freeAt(state, ctx, at, radius) ? at : null;
 }
 
 /** True when the field says a body of this radius is free of every solid at this place (no field's word: free). */
@@ -295,10 +341,11 @@ export function returnPlace(state: State, rx: number, ry: number, out: number, b
 
 /**
  * Whether a place on the spawn edge is blocked for a body of this radius (ENEMIES-bosses.md l.71, "If that
- * edge is blocked"): a solid of the field stands there, by the field's own word (contract 2, freePlace).
+ * edge is blocked"): a solid of the field stands there, by the field's own word (contract 2, freePlace), or
+ * the place is not strictly inside the level's walls (the walls' seam; BALANCE-feel.md l.398).
  */
 function edgeBlocked(state: State, ctx: Ctx, place: Vec, radius: number): boolean {
-  return !freeAt(state, ctx, place, radius);
+  return !insideWalls(state, place, radius) || !freeAt(state, ctx, place, radius);
 }
 
 /** Drop the events that wait for their landing, and their marks with them. */
@@ -378,6 +425,52 @@ function ambushPlace(state: State, ctx: Ctx, p: Pending, i: number, radius: numb
 }
 
 /**
+ * Where the bodies of an ambush land on a level with walls (BUILD-40, point 1: "An ambush's place that lies
+ * past a wall or in a solid moves to free floor inside before its ring is laid, so each ring gets its body",
+ * BALANCE.md l.340). A place is legal where the body's whole circle is strictly inside the walls, clear of
+ * every solid, and on no place taken before it. A drawn place that is legal stays; another is moved.
+ * Null when a place of the group finds no floor: such an ambush is not told (eventFits).
+ * PICK (the ruling says the place moves "to free floor inside" and not where): first into the walls by the
+ * shortest way, a body's radius clear of the wall's face, and off a solid as the field moves it (freePlace);
+ * then, where that is no legal place either, to the first legal one of the places round it, a body's width
+ * farther out at a time on the group's own bearings, the first toward the group's middle. No draw. To undo:
+ * the body of `moved` below.
+ */
+function ambushAtWalls(state: State, ctx: Ctx, p: Pending, r: number): Vec[] | null {
+  const b = state.field.bounds;
+  const taken: Vec[] = [];
+  const legal = (at: Vec): boolean => insideWalls(state, at, r) && freeAt(state, ctx, at, r) && taken.every((o) => hypot(o.x - at.x, o.y - at.y) >= 2 * r);
+  // Into the walls: the middle no nearer a wall's face than a body's width.
+  const within = (v: number, lo: number | null | undefined, hi: number | null | undefined): number => {
+    const least = lo === null || lo === undefined ? v : Math.max(v, lo + 2 * r);
+    return hi === null || hi === undefined ? least : Math.min(least, hi - 2 * r);
+  };
+  const held = (at: Vec): Vec => ({ x: within(at.x, b?.x0, b?.x1), y: within(at.y, b?.y0, b?.y1) });
+  const moved = (drawn: Vec): Vec | null => {
+    const inside = held(drawn);
+    const first = ctx.modules.field.freePlace?.(state, ctx, inside, r) ?? inside;
+    if (legal(first)) return first;
+    const toMiddle = atan2(p.y - first.y, p.x - first.x);
+    for (let k = 1; k <= p.size; k++) {
+      for (let j = 0; j < p.size; j++) {
+        const a = toMiddle + (2 * Math.PI * j) / p.size;
+        const at = { x: first.x + cos(a) * k * 2 * r, y: first.y + sin(a) * k * 2 * r };
+        if (legal(at)) return at;
+      }
+    }
+    return null;
+  };
+  for (let i = 0; i < p.size; i++) {
+    const a = p.angle + (2 * Math.PI * i) / p.size;
+    const drawn = { x: p.x + cos(a) * p.d, y: p.y + sin(a) * p.d };
+    const at = legal(drawn) ? drawn : moved(drawn);
+    if (at === null) return null;
+    taken.push(at);
+  }
+  return taken;
+}
+
+/**
  * The body of an event (BALANCE.md l.325 to l.327; ruling O4: the taught bodies): the ring is Fodder; the
  * stampede Fodder or Light, by a draw; the ambush Light or Medium. A class the level has not taught falls to
  * its first body.
@@ -445,13 +538,24 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
     p.marks.push(h.id);
     return h;
   };
+  // On a level with walls no mark of an event shows past a wall (the lead's ruling of Dec 3, 2026, 11:57 PM
+  // MT, 2 (a): "every mark laid ... is strictly inside the walls, and each mark gets its body on the tick it
+  // promises"). An Open Field has no walls, and every mark is laid as it was.
+  const walled = hasWalls(state);
   if (p.kind === 'stampede') {
     const cx = cos(p.angle);
     const cy = sin(p.angle);
     const dx = p.x - state.view.x;
     const dy = p.y - state.view.y;
     const half = reach + Math.sqrt(dx * dx + dy * dy);
-    mark('Stampede lane', { kind: 'capsule', x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 }, { dir: p.angle });
+    const lane = { kind: 'capsule' as const, x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 };
+    // The lane ends at a wall: its middle line is cut to the walls' rectangle drawn in by the lane's half
+    // width, so that the whole capsule, round ends and all, lies inside (a capsule has no centre the
+    // contract's clip could cut it from: clip.ts, clipCentre).
+    mark('Stampede lane', walled ? laneInside(state, lane) ?? lane : lane, { dir: p.angle });
+  } else if (p.kind === 'ring' && walled) {
+    // The born arcs, as deep as the ring's ranks (ringAtWalls).
+    ringAtWalls(state, ctx, p);
   } else if (p.kind === 'ring') {
     const landR = ringReach(state, ctx, r);
     const ring = mark('Ring', ringMark(state, r, landR), { gapDir: p.angle, gapL: data.number('ev_ring_gap_L'), landR });
@@ -459,11 +563,148 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
     ring.gapDir = p.angle;
     ring.gapL = data.number('ev_ring_gap_L');
   } else {
-    for (let i = 0; i < p.size; i++) {
-      const at = ambushPlace(state, ctx, p, i, r);
+    // On a level with walls each place is moved to free floor inside before its ring is laid, and kept for
+    // the landing (ambushAtWalls): each ring gets its body.
+    const inside = walled ? ambushAtWalls(state, ctx, p, r) ?? [] : null;
+    // Kept in the event's own bag as `places`, x then y in the bodies' order; an Open Field's event has none.
+    if (inside) p['places'] = inside.flatMap((at) => [at.x, at.y]);
+    for (let i = 0; i < (inside ? inside.length : p.size); i++) {
+      const at = inside ? inside[i]! : ambushPlace(state, ctx, p, i, r);
       mark('Landing ring', { kind: 'circle', x: at.x, y: at.y, r }, {});
     }
   }
+}
+
+/** True on a level with walls: the state has bounds (the walls' seam). An Open Field has none. */
+function hasWalls(state: State): boolean {
+  return state.field.bounds !== undefined && state.field.bounds !== null;
+}
+
+/** How many bodies a ring lands with on this tick: the count it was given, never past the event's cap. */
+function ringCount(state: State, p: Pending): number {
+  return Math.min(p.size, Math.max(0, state.meta.capRow.event - bodies(state).length));
+}
+
+/**
+ * What a ring on a level with walls is asked with (./ring.ts), by the rider's place and the view of this tick:
+ * a body may be born where its whole circle is strictly inside the walls and clear of every solid; the gap's
+ * lane lies on the floor where the whole of it is strictly inside the walls; and it is clear where nothing
+ * that stands on the floor is met on it. What stands on the floor is every solid of the state's window and
+ * every live barrier (solidsOf) that stops a ground body and is no edge of the map (the contract's rows,
+ * SOLID_STOPS: a wall and a gate stop a flier too, and they are asked by the bounds).
+ */
+function ringAsk(state: State, ctx: Ctx, p: Pending, r: number, size: number): RingAsk {
+  const centre = { x: state.rider.pos.x, y: state.rider.pos.y };
+  const reach = ringReach(state, ctx, r);
+  const gapL = ctx.data.number('ev_ring_gap_L');
+  return {
+    centre, reach, size, r, gapL, drawn: p.angle,
+    free: (place) => insideWalls(state, place, r) && freeAt(state, ctx, place, r),
+    floor: (from, to, half) => insideWalls(state, from, half) && insideWalls(state, to, half),
+    clear: (from, to, half) => firstHit(solidsOf(state).filter((solid) => stopsGround(solid) && !stopsFlier(solid)), from.x, from.y, to.x, to.y, half) === null,
+  };
+}
+
+/** Where a ring lands on a level with walls, by the rider's place and the view of this tick (./ring.ts). */
+function ringPlan(state: State, ctx: Ctx, p: Pending): RingPlan {
+  const r = bodyRadius(ctx.data, p.hpClass, 'event');
+  return planRing(ringAsk(state, ctx, p, r, ringCount(state, p)));
+}
+
+/**
+ * The marks of a ring on a level with walls, laid at the warning and laid again on every tick until it lands,
+ * for the ring lands round the rider where he then is (BUILD-40, point 1: "its mark is the arc that is born,
+ * as deep as its ranks, and nothing past a wall"). A ring that no wall cuts is marked as on an Open Field, one
+ * ring with its gap, as deep as its ranks. A ring that is cut is marked by one sector for each born arc, round
+ * the rider and in view as the ring's mark is (ringMark); the gap is the bare place between two of them. Each
+ * carries the walls' clip, so the half slot a sector reaches past its last body never shows past a wall.
+ * The hazards stay the same from tick to tick (the first for the first arc, and on): one more is laid when an
+ * arc more is born, and one too many is spent.
+ * The first of them carries the gap's bearing and width and the landing radius in `own` (`gapDir`, `gapL`,
+ * `landR`), with the born arcs as `arcs` (the bearing of each one's middle and half its angle, in turn).
+ */
+function ringAtWalls(state: State, ctx: Ctx, p: Pending): RingPlan {
+  const data = ctx.data;
+  const r = bodyRadius(data, p.hpClass, 'event');
+  const landR = ringReach(state, ctx, r);
+  const plan = ringPlan(state, ctx, p);
+  // As deep as its ranks: ringMark lays a band two of its radii deep.
+  const band = ringMark(state, Math.max(1, plan.ranks) * r, landR);
+  const gapL = data.number('ev_ring_gap_L');
+  // The bare place between the two sectors beside the gap is the gap's width at the mark's middle, as the
+  // whole ring's mark shows its gap (the scene's reading of H10: the gap's width over the radius).
+  const mid = (band.rInner + band.rOuter) / 2;
+  const bare = mid > 0 ? Math.min(Math.PI, gapL / 2 / mid) : Math.PI;
+  const shapes: Hazard['shape'][] = [];
+  if (plan.uncut || plan.arcs.length === 0) shapes.push(band);
+  else {
+    for (const arc of plan.arcs) {
+      const from = Math.max(arc.from, bare);
+      const to = Math.min(arc.to, 2 * Math.PI - bare);
+      if (from < to) shapes.push({ kind: 'sector', x: band.x, y: band.y, rInner: band.rInner, rOuter: band.rOuter, dir: plan.gap + (from + to) / 2, halfAngle: (to - from) / 2 });
+    }
+    if (shapes.length === 0) shapes.push(band);
+  }
+  const laid = state.hazards.filter((h) => p.marks.includes(h.id) && h.phase !== 'spent');
+  const arcs = shapes.flatMap((shape) => (shape.kind === 'sector' ? [shape.dir, shape.halfAngle] : []));
+  for (let i = 0; i < Math.max(shapes.length, laid.length); i++) {
+    const shape = shapes[i];
+    let h = laid[i];
+    if (shape === undefined) {
+      h!.phase = 'spent';
+      p.marks = p.marks.filter((id) => id !== h!.id);
+      continue;
+    }
+    if (h === undefined) {
+      h = addHazard(state, {
+        ownerId: -1, owner: 'enemies', attack: 'Ring', class: 'Graze', phase: 'tell', shape, liveAt: p.at, endAt: p.at, once: false,
+        raw: 0, own: { event: p.kind }, clip: 'walls',
+      });
+      p.marks.push(h.id);
+    }
+    h.shape = shape;
+    h.own = i === 0 ? { event: p.kind, gapDir: plan.gap, gapL, landR, arcs } : { event: p.kind };
+    // Contract 3 (H10): the gap on the hazard itself where the mark is the whole ring; a sector ends at the gap.
+    if (shape.kind === 'ring') {
+      h.gapDir = plan.gap;
+      h.gapL = gapL;
+    } else {
+      delete h.gapDir;
+      delete h.gapL;
+    }
+  }
+  return plan;
+}
+
+/**
+ * A lane's capsule cut to the level's walls: its middle line kept where it lies inside the walls' rectangle
+ * drawn in by the capsule's radius on every side that has a wall, so that the whole capsule is inside. Null
+ * when no part of the line is (a lane that runs along a wall nearer than its half width).
+ */
+function laneInside<T extends { x0: number; y0: number; x1: number; y1: number; r: number }>(state: State, lane: T): T | null {
+  const b = state.field.bounds;
+  if (b === undefined || b === null) return lane;
+  const dx = lane.x1 - lane.x0;
+  const dy = lane.y1 - lane.y0;
+  // The share of the line, from 0 at its first end to 1 at its second, that lies inside every wall.
+  let from = 0;
+  let to = 1;
+  const cut = (start: number, d: number, least: number | null, most: number | null): void => {
+    for (const [limit, sign] of [[least, 1], [most, -1]] as const) {
+      if (limit === null) continue;
+      // Inside when sign * (start + t * d - limit) >= r.
+      const need = lane.r - sign * (start - limit);
+      const rate = sign * d;
+      if (rate === 0) {
+        if (need > 0) to = -1;
+      } else if (rate > 0) from = Math.max(from, need / rate);
+      else to = Math.min(to, need / rate);
+    }
+  };
+  cut(lane.x0, dx, b.x0, b.x1);
+  cut(lane.y0, dy, b.y0, b.y1);
+  if (!(from < to)) return null;
+  return { ...lane, x0: lane.x0 + dx * from, y0: lane.y0 + dy * from, x1: lane.x0 + dx * to, y1: lane.y0 + dy * to };
 }
 
 function request(state: State, ctx: Ctx, body: DataId, form: EnemyForm, pos: Vec, slot: number, hp: number | null = null, hpMult: number | null = null, heading: Vec | null = null): Enemy {
@@ -482,14 +723,91 @@ function makeRoom(state: State, ctx: Ctx): void {
   if (out) ctx.modules.enemies.remove(state, ctx, out.id, 'silent');
 }
 
-function arriveElite(state: State, ctx: Ctx, slot: number): void {
+/**
+ * An elite of the level's slot arrives. False when it has no legal place on this tick (a level with walls,
+ * spawnPlace; BALANCE-feel.md l.398, "or defers"): it stays due and is asked again on the next tick.
+ */
+function arriveElite(state: State, ctx: Ctx, slot: number): boolean {
   const level = levelOf(state, ctx);
   const def = eliteSlots(ctx.data, level)[slot];
-  if (!def) return;
+  if (!def) return true;
+  const place = spawnPlace(state, ctx, bodyRadius(ctx.data, def.hpClass, def.form));
+  if (place === null) return false;
   makeRoom(state, ctx);
-  const e = request(state, ctx, def.body, def.form, spawnPlace(state, ctx, bodyRadius(ctx.data, def.hpClass, def.form)), slot);
+  const e = request(state, ctx, def.body, def.form, place, slot);
   ownOf(state).elites.push({ id: e.id, slot });
   ctx.emit({ type: 'eliteArrived', id: e.id, body: e.body, slot });
+  return true;
+}
+
+/** Why an event was not held: no place inside the walls in its whole window; or a level with walls, for the gold runner. */
+export const NOT_HELD = { noPlace: 'noPlace', walled: 'walled' } as const;
+
+/** The key of a count of `own.notHeld`. */
+export const notHeldKey = (kind: string, why: keyof typeof NOT_HELD): string => `${kind}.${NOT_HELD[why]}`;
+
+/**
+ * One event more that was not held: said once by the contract's event eventNotHeld (`kind` the word
+ * eventStarted would have said), and counted in the director's own book (Own.notHeld), by which the gold
+ * runner's row is said once for a level.
+ */
+function notHeld(state: State, ctx: Ctx, kind: string, why: keyof typeof NOT_HELD): void {
+  const book = (ownOf(state).notHeld ??= {});
+  book[notHeldKey(kind, why)] = (book[notHeldKey(kind, why)] ?? 0) + 1;
+  ctx.emit({ type: 'eventNotHeld', kind, why: NOT_HELD[why] });
+}
+
+/** A kind that is due had no place inside the walls on this tick: noted until it is told or its window closes. */
+function noteNoPlace(state: State, kind: string): void {
+  const own = ownOf(state);
+  if (!(own.noPlace ??= []).includes(kind)) own.noPlace.push(kind);
+}
+
+/** A kind was told, or its window closed: its note of no place goes. */
+function dropNoPlace(state: State, kind: string): void {
+  const own = ownOf(state);
+  if (!own.noPlace) return;
+  own.noPlace = own.noPlace.filter((k) => k !== kind);
+  if (own.noPlace.length === 0) delete own.noPlace;
+}
+
+/**
+ * The window of an event with no place inside the walls (the manager's ruling BUILD-40, point 1, Dec 4, 2026:
+ * "An event with no place inside waits unsaid in its window, as the sweep does, and is counted not held if
+ * the window closes").
+ * PICK (the ruling and ENEMIES-behaviours.md l.648, "wait for the next safe tick in that event window", name
+ * no length of a window): a kind's window runs from the second it fell due to the second it would next fall
+ * due (`ev_<kind>_every_s`). At its close the kind is counted not held once, its clock moves on by that one
+ * turn, and the next window opens with it; a sweep's draws are made anew. To undo: the length below.
+ * Only a kind that had no place inside the walls is closed so: on an Open Field every event has a place, and
+ * a time that waits for a boss or for another event waits as before.
+ */
+function closeWindows(state: State, ctx: Ctx, now: number): void {
+  const own = ownOf(state);
+  if (!own.noPlace) return;
+  const noted = own.noPlace;
+  for (const kind of EVENT_KINDS.filter((k) => noted.includes(k))) {
+    const every = ctx.data.number(`ev_${kind}_every_s`);
+    if (now < own.next[kind]! + every) continue;
+    own.next[kind] = own.next[kind]! + every;
+    dropNoPlace(state, kind);
+    if (kind === 'stampede') delete own.sweepDue;
+    notHeld(state, ctx, kind, 'noPlace');
+  }
+}
+
+/**
+ * The gold runner's row on a level with walls (the manager's ruling BUILD-40, point 3: "No gold runner where
+ * the level has walls and no gold event said there until the gates ride with him; his row NOT HELD on those
+ * levels and said so"): counted not held once, on the tick his first time of the level falls due.
+ */
+function goldNotHeld(state: State, ctx: Ctx, level: LevelData): void {
+  if (!hasWalls(state) || goldRunner(ctx.data, level) === null) return;
+  const own = ownOf(state);
+  if (own.notHeld?.[notHeldKey(GOLD_EVENT, 'walled')] !== undefined) return;
+  const first = goldTimesS(level)[0];
+  if (first === undefined || waveS(state, ctx) < first) return;
+  notHeld(state, ctx, GOLD_EVENT, 'walled');
 }
 
 /** The events: a kind that is due starts its warning; a warning that is over lands its bodies. */
@@ -499,6 +817,8 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   const tick = state.clock.tick;
   const now = waveS(state, ctx);
   const taught = taughtBodies(data, level);
+  closeWindows(state, ctx, now);
+  goldNotHeld(state, ctx, level);
 
   // PICK (BALANCE.md l.330): "no two within ev_min_gap_s" and "none in ev_boss_clear_s before a boss warning"
   // are read as: a due event waits, and starts on the first tick both hold.
@@ -510,12 +830,19 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // safe tick (ENEMIES-behaviours.md l.648) and holds no other event back.
   const sweep = sweepBody(data, level);
   const due = gapOver && !bossNear ? EVENT_KINDS.filter((k) => now >= own.next[k]!) : [];
-  const kind = due.find((k) => k !== 'stampede' || sweep === null || formSweep(state, ctx, sweep));
-  if (kind === 'stampede' && sweep !== null) {
-    own.next[kind] = own.next[kind]! + data.number(`ev_${kind}_every_s`);
-    own.lastEvent = state.clock.wave;
-    ctx.emit({ type: 'eventStarted', kind });
-  } else if (kind) {
+  let told = false;
+  for (const kind of due) {
+    if (kind === 'stampede' && sweep !== null) {
+      const formed = formSweep(state, ctx, sweep);
+      if (formed === 'noPlace' && hasWalls(state)) noteNoPlace(state, kind);
+      if (formed !== 'formed') continue;
+      dropNoPlace(state, kind);
+      own.next[kind] = own.next[kind]! + data.number(`ev_${kind}_every_s`);
+      own.lastEvent = state.clock.wave;
+      ctx.emit({ type: 'eventStarted', kind });
+      told = true;
+      break;
+    }
     const stream = ctx.stream('spawn.event');
     const range = data.tables.settings[`ev_${kind}_size`].value as { from: number; to: number };
     const size = range.from + stream.int(range.to - range.from + 1);
@@ -528,13 +855,24 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
       d: data.number('ev_ambush_warn_s') * state.build.derived.mountSpeed, marks: [],
       vx: state.view.x, vy: state.view.y, vw: state.view.w, vh: state.view.h,
     };
+    // On a level with walls an event with no place inside them lays no warning and is not said: it stays
+    // due and is asked again on the next tick (eventFits), and holds no other event back, as a sweep that
+    // may not form holds none. On an Open Field every event fits, and the first that is due is told.
+    if (!eventFits(state, ctx, pending)) {
+      noteNoPlace(state, kind);
+      continue;
+    }
+    dropNoPlace(state, kind);
     markEvent(state, ctx, pending);
     own.pending.push(pending);
     // PICK (BALANCE.md l.325): the stampede comes "about" every ev_stampede_every_s; it is taken as written.
     own.next[kind] = own.next[kind]! + data.number(`ev_${kind}_every_s`);
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind });
-  } else if (gapOver && !bossNear && sendGold(state, ctx, level)) {
+    told = true;
+    break;
+  }
+  if (!told && gapOver && !bossNear && sendGold(state, ctx, level)) {
     own.lastEvent = state.clock.wave;
     ctx.emit({ type: 'eventStarted', kind: GOLD_EVENT });
   }
@@ -542,6 +880,10 @@ function runEvents(state: State, ctx: Ctx, level: LevelData): void {
   // The ring lands round the rider where he then is: its mark goes with him until it lands.
   for (const p of own.pending) {
     if (p.kind !== 'ring') continue;
+    if (hasWalls(state)) {
+      ringAtWalls(state, ctx, p);
+      continue;
+    }
     for (const h of state.hazards) {
       if (!p.marks.includes(h.id) || h.shape.kind !== 'ring') continue;
       // Where the ring lands goes with him too: the reach from the view's centre and his offset from it.
@@ -605,14 +947,24 @@ function sendGold(state: State, ctx: Ctx, level: LevelData): boolean {
   const runner = goldRunner(data, level);
   const body = runner === null ? undefined : taughtBodies(data, level).find((b) => b.id === runner.id);
   if (!body) return false;
+  // PICK (the lead's, Dec 3, 2026, 11:29 PM MT, on the manager's word BUILD-39 3 (d), "no copy for Brandon's
+  // play goes up with a Plunderer pressed to a wall"; ENEMIES-behaviours.md l.488 has him leave a walled
+  // field by "a legal authored NPC-only escape gate", BALANCE-feel.md l.307, and no gate is laid yet): "in
+  // the walls' rev the Plunderer is not sent on a walled level until the gates' rev lands". No gold event is
+  // said there, and its row of the level is not held. To undo: drop this line.
+  if (state.field.bounds !== undefined && state.field.bounds !== null) return false;
   const own = ownOf(state);
   const book = (own.gold ??= { sent: 0, id: -1 });
   if (book.id >= 0 && !alive(state, book.id)) book.id = -1;
   const at = goldTimesS(level)[book.sent];
   if (at === undefined || waveS(state, ctx) < at || book.id >= 0) return false;
+  // No legal place on this tick (a level with walls, spawnPlace): the time waits, as an obstructed start does.
+  const place = spawnPlace(state, ctx, bodyRadius(data, body.hpClass, 'regular'));
+  if (place === null) return false;
   makeRoom(state, ctx);
-  const e = request(state, ctx, body.id, 'regular', spawnPlace(state, ctx, bodyRadius(data, body.hpClass, 'regular')), -1);
-  if (book.sent === 0 && newRoles(data, level).includes(body.role)) beginLesson(state, ctx, body.role, true);
+  const e = request(state, ctx, body.id, 'regular', place, -1);
+  // The lesson's beat is held at his first time on the first level that sends him (goldLessonLevel).
+  if (book.sent === 0 && level.level === goldLessonLevel(data, level.landCode)) beginLesson(state, ctx, body.role, true);
   book.sent += 1;
   book.id = e.id;
   return true;
@@ -621,19 +973,19 @@ function sendGold(state: State, ctx: Ctx, level: LevelData): boolean {
 /**
  * Form the flock of a Crow Sweep now, if it may start (ENEMIES-behaviours.md l.114: "One sweep per wave block
  * (`crow_sweep_limit_per_block`); one event in play. The group forms outside one screen edge, not in the
- * middle of a crowd"); true when it formed. The size is the stampede's (BALANCE.md l.325, one clock), never
+ * middle of a crowd"); `formed` when it did, `noPlace` when no edge had a place for it, `wait` when it may not start yet. The size is the stampede's (BALANCE.md l.325, one clock), never
  * past the event's cap. Each body is given its heading in its spawn request (contract 3, E1), as a
  * stampede's bodies are.
  * PICK (l.114, "one event in play", names no end of an event): an event is in play while its warning runs or
  * a body it landed lives.
  */
-function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; first: boolean }): boolean {
+function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; first: boolean }): 'formed' | 'noPlace' | 'wait' {
   const own = ownOf(state);
   const data = ctx.data;
   const all = bodies(state);
   const book = own.sweeps ?? { block: -1, count: 0 };
   const inPlay = own.pending.length + (all.some((e) => e.form === 'event') ? 1 : 0);
-  if (!maySweep(book, state.clock.minute, sweepLimitPerBlock(data), inPlay)) return false;
+  if (!maySweep(book, state.clock.minute, sweepLimitPerBlock(data), inPlay)) return 'wait';
   if (!own.sweepDue) {
     // The draws of a sweep, made once, on the first tick it could start: its size and the edge it tries first.
     const stream = ctx.stream('spawn.event');
@@ -641,17 +993,167 @@ function formSweep(state: State, ctx: Ctx, body: { id: DataId; hpClass: string; 
     own.sweepDue = { size: range.from + stream.int(range.to - range.from + 1), edge: stream.int(SWEEP_EDGES.length) };
   }
   const size = Math.min(own.sweepDue.size, Math.max(0, state.meta.capRow.event - all.length));
-  if (size === 0) return false;
+  if (size === 0) return 'wait';
   const r = bodyRadius(data, body.hpClass, 'event');
-  const plan = pickSweep(state.view, state.rider.pos, own.sweepDue.edge, size, r, data.number('spawn_ring_margin_L'), sweepLaneWidthL(data), all);
-  if (plan === null) return false;
+  const plan = pickSweep(state.view, state.rider.pos, own.sweepDue.edge, size, r, data.number('spawn_ring_margin_L'), sweepLaneWidthL(data), all, (p) => insideWalls(state, p, r), state.field.bounds);
+  if (plan === null) return 'noPlace';
   for (const pos of plan.places) request(state, ctx, body.id, 'event', pos, -1, null, null, plan.dir);
   // The event-only lesson (l.648): the first sweep of the level that first meets the flock reserves the
   // lesson's beat.
   if (body.first && book.block < 0) beginLesson(state, ctx, SWEEP_ROLE, true);
   own.sweeps = noteSweep(book, state.clock.minute);
   delete own.sweepDue;
-  return true;
+  return 'formed';
+}
+
+/**
+ * Where the head row of a stampede may start, along its lane from the lane's point, first the best
+ * (BALANCE-feel.md l.114, l.398): at the tell's end it stands just off the screen where the lane enters it,
+ * the whole of every body spawn_ring_margin_L past the edge.
+ * PICK (the lead's, Dec 2, 2026, 10:47 PM MT, on the manager's ruling 4 of 10:43 PM MT: "A lane that no
+ * longer crosses the view at the tell's end is your pick"): the lane stays where it was marked, and the
+ * head row starts where the lane entered the view as it stood at the warning's start (the mark is the
+ * promise; a rider who has left the lane has dodged it). The lane crosses a view when a body of its head
+ * row would cross that view grown by the spawn margin and the body's radius.
+ */
+function stampedeHeads(state: State, ctx: Ctx, p: Pending, r: number, sides: number[]): number[] {
+  const out = ctx.data.number('spawn_ring_margin_L') + r;
+  const lane = { x: cos(p.angle), y: sin(p.angle) };
+  const now = laneEntry(state.view, p, lane, sides, out);
+  const then = laneEntry({ x: p.vx, y: p.vy, w: p.vw, h: p.vh }, p, lane, sides, out);
+  const heads: number[] = [];
+  if (now !== null) heads.push(now);
+  if (then !== null) heads.push(then);
+  if (heads.length === 0) heads.push(0 - reachOf(state, ctx, r) - hypot(p.x - state.view.x, p.y - state.view.y));
+  return heads;
+}
+
+/**
+ * The place of the i-th body of a stampede whose head row starts at `head`: rows of bodies off screen
+ * behind the lane's entry, side by side over the lane's width, heading down the lane through the place the
+ * rider stood at the warning. No draw: the rows are laid in order.
+ */
+function stampedePlace(state: State, ctx: Ctx, p: Pending, i: number, r: number, sides: number[], head: number): Vec {
+  const cx = cos(p.angle);
+  const cy = sin(p.angle);
+  const side = sides[i % sides.length]!;
+  const along = head - Math.floor(i / sides.length) * 2 * r;
+  // A place a solid blocks goes back along the lane, away from the screen.
+  return freeOutward(state, ctx, { x: p.x + cx * along - cy * side, y: p.y + cy * along + cx * side }, r, 0 - cx, 0 - cy);
+}
+
+/**
+ * A ground stampede's group from a head row's place, on a level with walls: the place of each body and the
+ * length of its crossing, or null where an end of it is not inside the walls (the lead's word (e) of Dec 4,
+ * 2026, 12:18 AM MT, and the manager's BUILD-41A 4 (a): "a crossing is told only where both ends lie inside
+ * the walls"; "the whole group past the far view edge as locked and inside the walls at the crossing's
+ * end"; BUILD-40 point 2: "the group forms whole at an edge inside the walls or not at that edge").
+ * The crossing's length is the same for every body, so the group keeps its ranks: the least that leaves
+ * each of them past the view as it stood at the warning's start (the lock; `p.vx` ...), its whole circle
+ * `spawn_ring_margin_L` past the edge it leaves by, the near end's mirror. Both ends: every body strictly
+ * inside the walls where it is born and where its crossing ends.
+ */
+function stampedeGroup(state: State, ctx: Ctx, p: Pending, size: number, r: number, sides: number[], head: number): { places: Vec[]; len: number } | null {
+  const group = stampedeLay(state, ctx, p, size, r, sides, head);
+  return group.inside ? { places: group.places, len: group.len } : null;
+}
+
+/** The group as it would be laid (stampedeGroup), both its ends, and whether every body of both is inside the walls. */
+function stampedeLay(state: State, ctx: Ctx, p: Pending, size: number, r: number, sides: number[], head: number): { places: Vec[]; ends: Vec[]; len: number; inside: boolean } {
+  const dx = cos(p.angle);
+  const dy = sin(p.angle);
+  const out = ctx.data.number('spawn_ring_margin_L') + r;
+  const hx = p.vw / 2 + out;
+  const hy = p.vh / 2 + out;
+  const places: Vec[] = [];
+  let len = 0;
+  for (let i = 0; i < size; i++) {
+    const at = stampedePlace(state, ctx, p, i, r, sides, head);
+    places.push(at);
+    // How far along the heading the body's line leaves the locked view grown by `out`; nought for a line
+    // that misses it or has left it.
+    let enter = -Infinity;
+    let leave = Infinity;
+    let misses = false;
+    const axes: [number, number, number][] = [[at.x - p.vx, dx, hx], [at.y - p.vy, dy, hy]];
+    for (const [o, d, h] of axes) {
+      if (d === 0) {
+        if (Math.abs(o) >= h) misses = true;
+        continue;
+      }
+      const a = (0 - h - o) / d;
+      const b = (h - o) / d;
+      enter = Math.max(enter, Math.min(a, b));
+      leave = Math.min(leave, Math.max(a, b));
+    }
+    if (!misses && enter < leave) len = Math.max(len, leave);
+  }
+  const ends = places.map((at) => ({ x: at.x + dx * len, y: at.y + dy * len }));
+  return { places, ends, len, inside: places.every((at) => insideWalls(state, at, r)) && ends.every((at) => insideWalls(state, at, r)) };
+}
+
+/**
+ * The place of the i-th of `size` bodies of a ring that lands at the radius `reach` round `centre`: a
+ * circle round the rider, off screen, with the gap of ev_ring_gap_L left open at the drawn bearing.
+ */
+function ringPlace(state: State, ctx: Ctx, p: Pending, i: number, size: number, r: number, reach: number, centre: Vec): Vec {
+  const gap = ctx.data.number('ev_ring_gap_L') / reach;
+  const a = p.angle + gap / 2 + ((2 * Math.PI - gap) * (i + 1 / 2)) / size;
+  // A place a solid blocks goes out along its bearing from the rider, away from the screen.
+  return freeOutward(state, ctx, { x: centre.x + cos(a) * reach, y: centre.y + sin(a) * reach }, r, cos(a), sin(a));
+}
+
+/**
+ * Whether an event that is due may be told on this tick. On an Open Field always. On a level with walls
+ * (the lead's ruling of Dec 3, 2026, 11:57 PM MT, 2 (a): "an event with no place inside lays no warning";
+ * BALANCE-feel.md l.398, "shifts to another open off-camera arc or defers"; GAME-PLAN-systems.md l.452,
+ * "every event kind can still run on any level"):
+ *  - a ring, when the whole count it was given has its places on the arcs inside the walls and its gap a
+ *    legal bearing, where it would land now (./ring.ts; BUILD-40, point 1);
+ *  - an ambush, when every place of the group has floor inside, as drawn or moved there (ambushAtWalls;
+ *    BUILD-40, point 1);
+ *  - a stampede, when the whole of it is: every body's place strictly inside the walls, and its lane with a
+ *    part inside them. Its mark is one lane and promises the whole group.
+ * PICK (l.398 names neither the arcs nor their order; no line of the plan says how a stampede enters a level
+ * with walls): a stampede whose drawn lane does not fit takes the next arc, the drawn bearing turned a
+ * quarter turn clockwise as the player sees it, edge by edge, as an arrival's place is (spawnPlace), and the
+ * first that fits is told; `p.angle` is written to it. No draw more. To undo: one turn in the loop below.
+ */
+function eventFits(state: State, ctx: Ctx, p: Pending): boolean {
+  if (!hasWalls(state)) return true;
+  const r = bodyRadius(ctx.data, p.hpClass, 'event');
+  // A ring, when its whole count has its places and its gap may lie somewhere (./ring.ts).
+  if (p.kind === 'ring') return ringPlan(state, ctx, p).whole;
+  // An ambush, when every place of the group has floor inside (ambushAtWalls).
+  if (p.kind === 'ambush') return ambushAtWalls(state, ctx, p, r) !== null;
+  const sides = stampedeColumns(r);
+  const drawn = p.angle;
+  const half = reachOf(state, ctx, r) + hypot(p.x - state.view.x, p.y - state.view.y);
+  for (let turn = 0; turn < EDGES_CLOCKWISE.length; turn++) {
+    p.angle = drawn + (turn * 2 * Math.PI) / EDGES_CLOCKWISE.length;
+    const cx = cos(p.angle);
+    const cy = sin(p.angle);
+    // A lane with a part of its group past a wall is slid across itself to lie inside (./sweep.ts,
+    // slideInside), as a flock's is: the lane's point `p` moves with it, and the mark, the head row and the
+    // places follow from the point.
+    // PICK (the manager's reading BUILD-41A 4 (a) gives the slide no limit): no further than the lane's
+    // half width, so that the place the rider stood at the warning stays in the lane; a lane that needs
+    // more is not this rider's, and the next arc is tried. To undo: the test of `reach` below.
+    const lay = stampedeLay(state, ctx, p, p.size, r, sides, stampedeHeads(state, ctx, p, r, sides)[0]!);
+    const slide = lay.inside ? 0 : slideInside([...lay.places, ...lay.ends], { x: 0 - cy, y: cx }, r, state.field.bounds);
+    const reach = stampedeLaneWidthL() / 2;
+    if (slide === null || Math.abs(slide) > reach) continue;
+    const at = { x: p.x, y: p.y };
+    p.x = at.x - cy * slide;
+    p.y = at.y + cx * slide;
+    const head = stampedeHeads(state, ctx, p, r, sides)[0]!;
+    if (laneInside(state, { x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 }) !== null
+      && stampedeGroup(state, ctx, p, p.size, r, sides, head) !== null) return true;
+    p.x = at.x;
+    p.y = at.y;
+  }
+  p.angle = drawn;
+  return false;
 }
 
 /** Land an event's bodies, never past the event's cap. */
@@ -662,44 +1164,48 @@ function land(state: State, ctx: Ctx, p: Pending): void {
   const r = bodyRadius(data, p.hpClass, 'event');
   const cx = cos(p.angle);
   const cy = sin(p.angle);
-  // The stampede's head row (BALANCE-feel.md l.114, l.398): at the tell's end it stands just off the screen
-  // where the lane enters it, the whole of every body spawn_ring_margin_L past the edge.
-  // PICK (the lead's, Dec 2, 2026, 10:47 PM MT, on the manager's ruling 4 of 10:43 PM MT: "A lane that no
-  // longer crosses the view at the tell's end is your pick"): the lane stays where it was marked, and the
-  // head row starts where the lane entered the view as it stood at the warning's start (the mark is the
-  // promise; a rider who has left the lane has dodged it). The lane crosses a view when a body of its head
-  // row would cross that view grown by the spawn margin and the body's radius.
+  // The stampede's head row (stampedeHeads): where the lane enters the view of this tick, else the view of
+  // the warning's start. On a level with walls it is the first of those from which every body of the event
+  // has both ends of its crossing inside the walls (stampedeGroup; the warning's was found to fit, slid
+  // across itself where a wall asked it: eventFits); with none the group is not born. On an Open Field
+  // every place is inside and the first stands, as before the seam.
   const sides = p.kind === 'stampede' ? stampedeColumns(r) : [];
-  const out = data.number('spawn_ring_margin_L') + r;
-  const lane = { x: cx, y: cy };
-  const head = p.kind !== 'stampede' ? 0
-    : laneEntry(state.view, p, lane, sides, out)
-      ?? laneEntry({ x: p.vx, y: p.vy, w: p.vw, h: p.vh }, p, lane, sides, out)
-      ?? 0 - reachOf(state, ctx, r) - hypot(p.x - state.view.x, p.y - state.view.y);
+  const heads = p.kind === 'stampede' ? stampedeHeads(state, ctx, p, r, sides) : [0];
+  let head = heads[0]!;
+  if (p.kind === 'stampede' && hasWalls(state)) {
+    // The group forms whole, both ends of its crossing inside the walls, or not at all (stampedeGroup); the
+    // enemies are given the crossing's length (Own.crossing).
+    const groups = heads.map((h) => ({ h, group: stampedeGroup(state, ctx, p, size, r, sides, h) }));
+    const found = groups.find((g) => g.group !== null);
+    if (!found) return;
+    head = found.h;
+    ownOf(state).crossing = { tick: state.clock.tick, len: found.group!.len };
+  }
   // A ring lands round the rider and off the screen wherever he stands in the view.
   const reach = ringReach(state, ctx, r);
   // The ring's gap stays open as it closes (BALANCE.md l.326): the enemies keep its bodies out of the gap's
   // lane. A stand-in (SpawnRequest holds no such word): they read the landing tick and the bearing here.
-  if (p.kind === 'ring') ownOf(state).gap = { tick: state.clock.tick, x: cx, y: cy };
+  // On a level with walls the ring lands on its born arcs, in ranks, its gap where it may lie (./ring.ts).
+  const atWalls = p.kind === 'ring' && hasWalls(state) ? ringPlan(state, ctx, p) : null;
+  // An ambush on a level with walls lands where its rings were laid (markEvent).
+  const kept = p.kind === 'ambush' ? (p['places'] as number[] | undefined) : undefined;
+  if (p.kind === 'ring') ownOf(state).gap = atWalls ? { tick: state.clock.tick, x: cos(atWalls.gap), y: sin(atWalls.gap) } : { tick: state.clock.tick, x: cx, y: cy };
+  if (atWalls) {
+    for (const pos of atWalls.places) request(state, ctx, p.body, 'event', pos, -1, null, null, null);
+    return;
+  }
   for (let i = 0; i < size; i++) {
-    let pos: Vec;
-    if (p.kind === 'stampede') {
-      // Rows of bodies off screen behind the lane's entry, side by side over the lane's width, heading down
-      // the lane through the place the rider stood at the warning. No draw: the rows are laid in order.
-      const side = sides[i % sides.length]!;
-      const along = head - Math.floor(i / sides.length) * 2 * r;
-      // A place a solid blocks goes back along the lane, away from the screen.
-      pos = freeOutward(state, ctx, { x: p.x + cx * along - cy * side, y: p.y + cy * along + cx * side }, r, 0 - cx, 0 - cy);
-    } else if (p.kind === 'ring') {
-      // A circle round the rider, off screen, with the gap of ev_ring_gap_L left open at the drawn bearing.
-      const gap = data.number('ev_ring_gap_L') / reach;
-      const a = p.angle + gap / 2 + ((2 * Math.PI - gap) * (i + 1 / 2)) / size;
-      // A place a solid blocks goes out along its bearing from the rider, away from the screen.
-      pos = freeOutward(state, ctx, { x: state.rider.pos.x + cos(a) * reach, y: state.rider.pos.y + sin(a) * reach }, r, cos(a), sin(a));
-    } else {
-      // Where its landing rings showed: the places of the whole group, though the cap may land fewer.
-      pos = ambushPlace(state, ctx, p, i, r);
-    }
+    // The stampede: rows of bodies off screen behind the lane's entry (stampedePlace). The ring: a circle
+    // round the rider, off screen, with its gap left open (ringPlace). The ambush: where its landing rings
+    // showed: the places of the whole group, though the cap may land fewer.
+    const pos = p.kind === 'stampede' ? stampedePlace(state, ctx, p, i, r, sides, head)
+      : p.kind === 'ring' ? ringPlace(state, ctx, p, i, size, r, reach, state.rider.pos)
+        : kept ? { x: kept[2 * i]!, y: kept[2 * i + 1]! } : ambushPlace(state, ctx, p, i, r);
+    // PICK (the walls' seam; BALANCE-feel.md l.398 speaks of "ordinary spawns" and no line of an event's
+    // bodies on a level with walls; the lead's measure of Dec 3, 2026, 10:49 PM MT: bodies past a wall 0,
+    // shut out 0): a body of an event whose place is not strictly inside the walls is not born; the others
+    // of the event land as they would. To undo: drop this line.
+    if (!insideWalls(state, pos, r)) continue;
     // A stampede body is given its heading (contract 3, E1); the enemies keep it.
     request(state, ctx, p.body, 'event', pos, -1, null, null, p.kind === 'stampede' ? { x: cx, y: cy } : null);
   }
@@ -714,21 +1220,26 @@ function land(state: State, ctx: Ctx, p: Pending): void {
  * set on a line that crosses the screen (fileHead) and sent out past a solid along that line; a body
  * whose place behind it a solid blocks is not born, nor any after it ("up to three bodies"): a file is
  * never bent.
+ * On a level with walls (the walls' seam; BALANCE-feel.md l.398): a place that is not strictly inside the
+ * walls is as one a solid blocks; a file whose first place is no legal one is not born on this tick (the
+ * answer is nought, and the arrival defers).
  */
 function sendFile(state: State, ctx: Ctx, slot: MinutePlan['slots'][number], at: number, most: number): number {
   const data = ctx.data;
   const own = ownOf(state);
   const r = bodyRadius(data, slot.hpClass, 'regular');
   const from = spawnPlace(state, ctx, r);
+  if (from === null) return 0;
   const bearing = fileBearing(state.view, from);
   const head = freeOutward(state, ctx, fileHead(state.view, from, bearing, r), r, -bearing.x, -bearing.y);
+  if (!insideWalls(state, head, r)) return 0;
   const gap = fileGapL(data);
   const id = (own.files ?? 0) + 1;
   own.files = id;
   let born = 0;
   while (born < most) {
     const place = filePlace(head, bearing, gap, born);
-    if (born > 0 && !freeAt(state, ctx, place, r)) break;
+    if (born > 0 && (!insideWalls(state, place, r) || !freeAt(state, ctx, place, r))) break;
     const e = request(state, ctx, slot.body, 'regular', place, at);
     e.ai[FILE_KEY] = { id, x: bearing.x, y: bearing.y };
     born += 1;
@@ -787,6 +1298,12 @@ function runWaves(state: State, ctx: Ctx, level: LevelData, plan: MinutePlan, sh
       // enemies' (the rule's cap and its lesson, l.605, "first a single open file"). To undo: drop this
       // branch.
       const born = sendFile(state, ctx, slot, at, Math.min(fileMost(data), ordinaryCap(state) - count));
+      if (born === 0) {
+        // No legal place inside the walls on this tick (BALANCE-feel.md l.398, "or defers"): the arrival is
+        // kept and asked again on the next tick, as below.
+        own.acc += 1;
+        break;
+      }
       // The place is held from the request until the rule answers (./file-budget.ts, readFileAnswers).
       if (book) askFile(book, own.files ?? 0, state.clock.tick);
       own.acc -= born - 1;
@@ -897,27 +1414,33 @@ export const director: DirectorModule = {
     // The elites: a held one returns, one every elite_return_gap_s; a due one arrives outside the clear windows.
     const now = waveS(state, ctx);
     if (state.director.heldElites.length > 0 && tick >= own.returnAt) {
-      const held = state.director.heldElites.shift()!;
-      const kept = own.kept.shift();
+      const held = state.director.heldElites[0]!;
+      const kept = own.kept[0];
       const def = eliteSlots(data, level)[held.slot]!;
-      makeRoom(state, ctx);
       const base = baseHp(data, def.hpClass, def.form);
       const radius = bodyRadius(data, def.hpClass, def.form);
       // Through the screen edge nearest where it left, or the next clear one clockwise (ENEMIES-bosses.md l.71).
       const place = kept
         ? returnPlace(state, kept.rx, kept.ry, data.number('spawn_ring_margin_L') + radius, (at) => edgeBlocked(state, ctx, at, radius)).place
         : spawnPlace(state, ctx, radius);
-      const e = request(state, ctx, held.body, def.form, place, held.slot, held.hp, held.maxHp / base);
-      // A stand-in (SpawnRequest holds no timers): the timers the body left with are handed back in its own
-      // bag, as the enemies wrote them; the director does not read them.
-      if (kept && kept.left !== undefined) e.ai['left'] = kept.left;
-      own.elites.push({ id: e.id, slot: held.slot });
-      own.returnAt = tick + ctx.ticks(data.number('elite_return_gap_s'));
-      ctx.emit({ type: 'eliteReturned', id: e.id, body: e.body, hp: e.hp });
+      // On a level with walls a return with no legal place inside them defers (BALANCE-feel.md l.398): the
+      // elite stays held, first of its line, and is asked again on the next tick. An Open Field holds nobody.
+      if (place !== null && insideWalls(state, place, radius)) {
+        state.director.heldElites.shift();
+        own.kept.shift();
+        makeRoom(state, ctx);
+        const e = request(state, ctx, held.body, def.form, place, held.slot, held.hp, held.maxHp / base);
+        // A stand-in (SpawnRequest holds no timers): the timers the body left with are handed back in its own
+        // bag, as the enemies wrote them; the director does not read them.
+        if (kept && kept.left !== undefined) e.ai['left'] = kept.left;
+        own.elites.push({ id: e.id, slot: held.slot });
+        own.returnAt = tick + ctx.ticks(data.number('elite_return_gap_s'));
+        ctx.emit({ type: 'eliteReturned', id: e.id, body: e.body, hp: e.hp });
+      }
     }
     if (own.queue.length > 0 && tick >= own.resumeAt && !inClearWindow(data, level, now)) {
-      for (const slot of own.queue) arriveElite(state, ctx, slot);
-      own.queue = [];
+      // One with no legal place on this tick stays due (a level with walls, spawnPlace).
+      own.queue = own.queue.filter((slot) => !arriveElite(state, ctx, slot));
     }
 
     runEvents(state, ctx, level);

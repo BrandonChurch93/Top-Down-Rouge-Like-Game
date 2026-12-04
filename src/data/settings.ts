@@ -736,6 +736,7 @@ export type SettingName =
   | "rider_hit_recoil_L"
   | "rider_hit_recoil_s"
   | "rider_hurt_radius_L"
+  | "rider_picture_reach_up_L"
   | "rider_rear_hoof_back_L"
   | "rider_small_crowd_floor"
   | "rider_small_crowd_mult"

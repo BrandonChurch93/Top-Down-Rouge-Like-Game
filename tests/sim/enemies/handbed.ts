@@ -2,6 +2,7 @@
 // module's, and one tick as the module and the rider play it: the hazards flip by the clock, the hands'
 // own tick, each body thinks, the rider takes what touches it, the spent hazards leave. The bodies are made
 // with addEnemy from the roster's row, because the module's spawn does not read these cards before T21.
+import { vi } from 'vitest';
 import { addEnemy, makeFixture } from '../../../src/sim/contract/index';
 import type { SettingName } from '../../../src/data/index';
 import type { DamageClass, DataId, Enemy, EnemyForm, Fixture, Hazard, Vec } from '../../../src/sim/contract/index';
@@ -9,6 +10,15 @@ import { GAITS, bodyId, gaitSpeed, rosterBody } from '../../../src/sim/enemies/b
 import type { Gait, Hand, Host, SmallChild } from '../../../src/sim/enemies/frame';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
+
+/**
+ * The time limit of one test that rides this bed, in milliseconds: a limit of the test's own and no number
+ * of the game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real
+ * loop ...; none stands on vitest's own 5,000"). Every test file that imports this bed takes it; a test
+ * that names a longer one of its own keeps that.
+ */
+export const RIDE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 /** The classes, weakest first: the bed's `raw` is a class's place in this list, a tag and no damage of the game. */
 export const CLASSES: readonly DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];

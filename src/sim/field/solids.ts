@@ -10,7 +10,7 @@ import { hypot, PI } from '../../core/math';
 import { hashString, hashUnit } from '../../core/rng';
 import { courtyardPillars, proseNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
-import { BRIDGE, heldIn, mapShape, OPEN_FIELD, WALLED_COURTYARD, wallsOf } from './maps';
+import { boundsOf, BRIDGE, bridgeGateX, heldIn, mapShape, OPEN_FIELD, WALLED_COURTYARD, wallsOf } from './maps';
 
 export { mapShape, OPEN_FIELD };
 
@@ -182,14 +182,106 @@ function courtyardSolids(ctx: Ctx): Solid[] {
   });
 }
 
+// ---------------------------------------------------------------------------------------------------
+// The map's walls as solids (the walls' seam: the contract's words of Dec 3, 2026, 10:48 and 10:49 PM MT;
+// the lead's rulings of 10:49 and 10:51 PM MT)
+
+/**
+ * How deep a wall of the map is, in L.
+ * PICK (game-plan/BALANCE-feel.md l.304 and l.306 give the walls' inner faces and no depth; l.175, "the
+ * outer wall stops at camera_wall_overscan_L = 1.5 L inside the screen edge so the player sees the wall"):
+ * the wall is as deep as the most of it the camera ever shows, so no ground past it is ever on the screen.
+ * Taken by the lead (Dec 3, 2026, 10:51 PM MT). To undo: name another setting here.
+ */
+const WALL_DEPTH: SettingName = 'camera_wall_overscan_L';
+
+/** True where the box of a shape touches the rectangle: a long shape by its nearest part, not by its middle. */
+function touches(shape: SolidShape, x0: number, y0: number, x1: number, y1: number): boolean {
+  const hx = shape.kind === 'capsule' ? Math.abs(shape.hx) : 0;
+  const hy = shape.kind === 'capsule' ? Math.abs(shape.hy) : 0;
+  return shape.x + hx + shape.r >= x0 && shape.x - hx - shape.r <= x1 && shape.y + hy + shape.r >= y0 && shape.y - hy - shape.r <= y1;
+}
+
+/**
+ * One wall of the map: a solid of class 'wall', a capsule that lies past the bound's line with its flat
+ * face on it (the contract's words: "a capsule whose flat inner face lies exactly on the bound's line").
+ * `face` is the bound; `out` is the way from the ground to the wall along the bound's own axis (-1 or 1);
+ * the spine runs from `a` to `b` along the other axis. `alongX`: the wall runs along x (a bound along y).
+ */
+function wallOf(id: number, alongX: boolean, face: number, out: number, a: number, b: number, r: number): Solid {
+  const mid = (a + b) / 2;
+  const half = (b - a) / 2;
+  const off = face + out * r;
+  return {
+    id, class: 'wall',
+    shape: alongX ? { kind: 'capsule', x: mid, y: off, hx: half, hy: 0, r } : { kind: 'capsule', x: off, y: mid, hx: 0, hy: half, r },
+  };
+}
+
+/**
+ * The walls of the run's level that the rectangle touches, in id order (BALANCE-feel.md l.304, l.306; l.326
+ * and l.332: what a wall stops is the reader's, by the contract's table of the classes). None on an Open
+ * Field. One for each bound of state.field.bounds, which stays as it is: who holds a body by the bounds
+ * reads no wall, and who holds it by the wall reads no bounds.
+ *  - Walled Courtyard: four, each the whole side, its spine past both corners by the wall's depth, so the
+ *    square of each corner is wall too (the contract: "runs past a corner by its r or more"). Whole
+ *    through each gate's place: the gates are a later cut (the contract's part 2 (iii)). An id is the count
+ *    of the pillars and the wall's number in the order of the bounds (x0, x1, y0, y1): the pillars have 0 to
+ *    that count less one.
+ *  - Bridge: none across it (ENEMIES-behaviours.md l.25, "endless along X"). Each parapet is laid by
+ *    stretches of bridge_escape_gate_spacing_L, end to end, from one gate's middle to the next of that
+ *    parapet (the contract's part 2 (iv): "so the later gates fall on the joints"), so the list near the
+ *    view is short on an endless wall. A stretch's flat face is its whole length; its round ends lie in
+ *    its two neighbours. Its id is the cell number of its place: the stretch `k` of the north parapet has
+ *    cellId(k, -1), of the south cellId(k, 1); a solid of a cell of the Bridge has cellId(i, 0), and no two
+ *    pairs share a number.
+ */
+function wallsOfMap(state: State, ctx: Ctx, x0: number, y0: number, x1: number, y1: number): Solid[] {
+  const bounds = boundsOf(state, ctx);
+  if (bounds === null) return [];
+  const r = ctx.data.number(WALL_DEPTH) / 2;
+  const out: Solid[] = [];
+  const take = (s: Solid): void => {
+    if (touches(s.shape, x0, y0, x1, y1)) out.push(s);
+  };
+  if (mapShape(state) === WALLED_COURTYARD) {
+    const first = ctx.data.number(PILLAR_COUNT);
+    const { x0: bx0, x1: bx1, y0: by0, y1: by1 } = bounds as { x0: number; x1: number; y0: number; y1: number };
+    const past = r + r;
+    take(wallOf(first, false, bx0, -1, by0 - past, by1 + past, r));
+    take(wallOf(first + 1, false, bx1, 1, by0 - past, by1 + past, r));
+    take(wallOf(first + 2, true, by0, -1, bx0 - past, bx1 + past, r));
+    take(wallOf(first + 3, true, by1, 1, bx0 - past, bx1 + past, r));
+    return out;
+  }
+  const spacing = ctx.data.number('bridge_escape_gate_spacing_L');
+  for (const south of [false, true]) {
+    const face = south ? bounds.y1 : bounds.y0;
+    if (face === null) continue;
+    // The stretch k runs from the gate k's middle to the gate k + 1's.
+    const k0 = Math.floor((x0 - r - bridgeGateX(spacing, 0, south)) / spacing) - 1;
+    const k1 = Math.floor((x1 + r - bridgeGateX(spacing, 0, south)) / spacing) + 1;
+    for (let k = k0; k <= k1; k++) {
+      take(wallOf(cellId(k, south ? 1 : -1), true, face, south ? 1 : -1, bridgeGateX(spacing, k, south), bridgeGateX(spacing, k + 1, south), r));
+    }
+  }
+  return out.sort((a, b) => a.id - b.id);
+}
+
+/** True for a solid that is the map's own edge: a wall or a gate (the contract's classes, types.ts SolidClass). */
+function ofMapEdge(s: Solid): boolean {
+  return s.class === 'wall' || s.class === 'gate';
+}
+
 /**
  * Every solid of the cells that the rectangle touches, in id order. A solid never leaves its own cell.
  * On a Walled Courtyard: those of its eight pinned pillars that the rectangle touches (courtyardSolids).
+ * On a walled map, the walls the rectangle touches with them (wallsOfMap).
  */
 function solidsOfCells(state: State, ctx: Ctx, x0: number, y0: number, x1: number, y1: number): Solid[] {
   const map = mapShape(state);
   if (map === WALLED_COURTYARD) {
-    return courtyardSolids(ctx).filter((s) => s.shape.x + s.shape.r >= x0 && s.shape.x - s.shape.r <= x1 && s.shape.y + s.shape.r >= y0 && s.shape.y - s.shape.r <= y1);
+    return [...courtyardSolids(ctx).filter((s) => touches(s.shape, x0, y0, x1, y1)), ...wallsOfMap(state, ctx, x0, y0, x1, y1)];
   }
   if (map === BRIDGE) {
     const len = bridgeCell(ctx);
@@ -200,6 +292,7 @@ function solidsOfCells(state: State, ctx: Ctx, x0: number, y0: number, x1: numbe
       const s = solidOfBridgeCell(ctx, seed, len, i);
       if (s) row.push(s);
     }
+    row.push(...wallsOfMap(state, ctx, x0, y0, x1, y1));
     return row.sort((a, b) => a.id - b.id);
   }
   if (map !== OPEN_FIELD) return [];
@@ -337,7 +430,8 @@ export function freePlace(state: State, ctx: Ctx, pos: Vec, radius: number): Vec
   const walls = wallsOf(state, ctx);
   const held = heldIn(walls, pos.x, pos.y, radius);
   const out = { x: held.x, y: held.y };
-  const near = solidsNear(state, ctx, out, radius + clear);
+  // The map's walls are left to heldIn, above and below: a thing lies against a wall's face with no clear.
+  const near = solidsNear(state, ctx, out, radius + clear).filter((s) => !ofMapEdge(s));
   for (let pass = 0; pass <= near.length; pass++) {
     let moved = false;
     for (const s of near) {
