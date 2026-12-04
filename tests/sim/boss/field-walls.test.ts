@@ -56,14 +56,18 @@ const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 
 interface Walled { shape: string; level: LevelId; bounds: Bounds; fights: { fight: number; kind: string }[] }
 /** The first level of each walled map shape that holds a Breaker, with its fights that are no lord's. */
-const WALLED: Walled[] = (() => {
+const WALLED: Walled[] = walledWith('Breaker');
+/** The same for a Runner, whose ring is its own (`boss_arena_radius_runner_L`). */
+const RUNNER_FIELDS: Walled[] = walledWith('Runner');
+
+function walledWith(kind: string): Walled[] {
   const out: Walled[] = [];
   for (const land of levels) for (const lv of land.levels) {
     const level: LevelId = `LA${land.number}.${lv.level}`;
     const fights = lv.fights
       .map((x, fight) => ({ fight, kind: x.lord === true ? 'lord' : x.role ?? (x.giantOf !== undefined ? 'giant' : '') }))
       .filter((x) => x.kind !== 'lord' && x.kind !== '');
-    if (!fights.some((x) => x.kind === 'Breaker')) continue;
+    if (!fights.some((x) => x.kind === kind)) continue;
     const f = bossFixture({ level });
     const bounds = boundsOf(f.state, f.ctx);
     const shape = mapShape(f.state);
@@ -71,7 +75,7 @@ const WALLED: Walled[] = (() => {
     out.push({ shape, level, bounds, fights });
   }
   return out;
-})();
+}
 const COURTYARD = WALLED.find((w) => w.bounds.x0 !== null && w.bounds.x1 !== null && w.bounds.y0 !== null && w.bounds.y1 !== null);
 
 /** The bounds of a map as the four lines a body is held by: [the bound, the way out of the ground along its axis, true for a bound along x]. */
@@ -267,9 +271,13 @@ function pockets(solids: readonly Solid[], c: Vec, r: number): number {
 
 describe('addendum 007, rule 9: the locks on the walled fields, counted by the cases of rule 5', () => {
   it('through the fight\'s own lock on the field\'s own walls, from a lattice of the knight\'s places', () => {
-    for (const w of WALLED) {
-      const fight = w.fights.find((x) => x.kind === 'Breaker')!.fight;
-      const r = DATA.number('boss_arena_radius_L');
+    const fields: { w: Walled; kind: string; r: number }[] = [
+      ...WALLED.map((w) => ({ w, kind: 'Breaker', r: DATA.number('boss_arena_radius_L') })),
+      ...RUNNER_FIELDS.map((w) => ({ w, kind: 'Runner', r: DATA.number('boss_arena_radius_runner_L') })),
+    ];
+    expect(fields.map((x) => x.kind).sort()).toEqual(['Breaker', 'Breaker', 'Runner', 'Runner']);
+    for (const { w, kind, r } of fields) {
+      const fight = w.fights.find((x) => x.kind === kind)!.fight;
       const span = (lo: number | null, hi: number | null): number[] => {
         // An open way is cut at a ring's width with its band each side of the start.
         const from = lo === null ? -(r + BAND) : lo + BODY;
@@ -291,7 +299,8 @@ describe('addendum 007, rule 9: the locks on the walled fields, counted by the c
         warn(f, fight);
         until(f, () => f.state.boss!.ring !== undefined && f.state.boss!.ring !== null, 'the ring locks');
         const ring = f.state.boss!.ring!;
-        const what = `${w.shape} ${w.level}, knight (${x}, ${y}), ring (${ring.x}, ${ring.y})`;
+        const what = `${w.shape} ${w.level} ${kind}, knight (${x}, ${y}), ring (${ring.x}, ${ring.y})`;
+        expect(ring.r, `${what}: the ring's radius is the fight's own`).toBe(r);
         count.places += 1;
         // Kept always: the knight's whole body inside the ring's wall.
         expect(away(ring, knight) + BODY, `${what}: his whole body inside the ring`).toBeLessThanOrEqual(ring.r + EPS_L);
@@ -314,7 +323,7 @@ describe('addendum 007, rule 9: the locks on the walled fields, counted by the c
       expect(count.both).toBeGreaterThan(0);
       expect(count.keepYields).toBeGreaterThan(0);
       expect(count.wallsYield).toBeGreaterThan(0);
-      console.log(`READING locks by rule 5's cases, ${w.shape} (${w.level}, a lattice of ${GRAIN_L} L, the fight's own lock, radius ${r}): ${count.places} places; the walls and the 2 L both kept ${count.both}; the 2 L yields ${count.keepYields}; the walls yield ${count.wallsYield}; the ring slid ${count.slid}; a prop makes a pocket at the lock ${count.pocket}`);
+      console.log(`READING locks by rule 5's cases, ${w.shape} (${w.level}, ${kind}, a lattice of ${GRAIN_L} L, the fight's own lock, radius ${r}): ${count.places} places; the walls and the 2 L both kept ${count.both}; the 2 L yields ${count.keepYields}; the walls yield ${count.wallsYield}; the ring slid ${count.slid}; a prop makes a pocket at the lock ${count.pocket}`);
     }
   });
 });
