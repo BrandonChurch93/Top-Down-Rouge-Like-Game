@@ -4,7 +4,7 @@
 // left the list on for the scene's short time. Every number is read from the data, from the state or from
 // the contract's own words of the ground (leftOf, rightOf, CLOCKWISE); a place is the test's own.
 import { afterEach, describe, expect, it } from 'vitest';
-import { settingNumber } from '../../../src/data/index';
+import { settingNumber, settingNumbers } from '../../../src/data/index';
 import { CLOCKWISE, leftOf, rightOf, shapeBox, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import type { WorldItem } from '../../../src/contracts/world';
@@ -495,5 +495,39 @@ describe('the knight\'s weapons\' shapes in the scene (R24)', () => {
     expect(layItem(items[2]!, rec.sink)).toBe(true);
     expect(rec.parts).toEqual([]);
     expect(got).toEqual([items[2]]);
+  });
+});
+
+// The Censer's item is sized to the hit shape (the manager's BUILD-37, point 4, as the lead mailed it on Dec 3,
+// 2026, 10:48 PM MT: "you size it to the hit shape"; the weapons' builder, 10:57 PM MT: the rules say the very
+// radius that hits on a tick as the circle of state.shapes, src/sim/weapons/censer.ts l.41 to l.51).
+describe('the Censer\'s item is sized to the hit shape', () => {
+  it('carries the circle\'s own radius and middle, at the radius of every rank, the evolved one and one past it, at every share of the tick', () => {
+    const ranks = settingNumbers('w_censer_radius_L');
+    const evolved = settingNumber('w_censer_radius_L_evolved');
+    expect(ranks.length).toBeGreaterThan(1);
+    for (const r of ranks) expect(evolved).toBeGreaterThan(r);
+    // The plan's radius of every rank, the evolved one, and one past it as Area widens it.
+    const radii = [...ranks, evolved, evolved + (evolved - ranks[0]!)];
+    for (const [k, r] of radii.entries()) {
+      const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
+      const state = dev.state;
+      const model = new SceneModel();
+      state.shapes = [];
+      const smoke = laid(state, k + 1, { kind: 'circle', x: state.rider.pos.x, y: state.rider.pos.y, r }, { weapon: censer.id });
+      model.tick(state, dev.events);
+      for (const alpha of ALPHAS) {
+        const items = shapesOf(model, state, alpha).filter((it) => it.id === smoke.id);
+        expect(items.length).toBe(1);
+        const it = items[0]!;
+        expect(it.look).toBe(censer.id);
+        expect(it.size).toBe(r);
+        // The rules' middle of the circle, and with it the knight's place as this picture draws him (R48):
+        // a painter lays the smoke round him between two ticks too.
+        expect([it.x, it.y]).toEqual([state.rider.pos.x, state.rider.pos.y]);
+        const rider = copy(model.list(state, alpha)).find((o) => o.kind === 'rider')!;
+        expect([it.x2, it.y2]).toEqual([rider.x, rider.y]);
+      }
+    }
   });
 });

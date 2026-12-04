@@ -14,7 +14,21 @@ const read = (rel: string) => JSON.parse(readFileSync(join(DATA, rel), 'utf8'));
 interface Table { header: string[]; id: string; rows: string[][]; section: string[] }
 const feel = read('plan-tables/BALANCE-feel.json') as { file: string; tables: Table[] };
 const provenance = read('provenance/plan-tables.json') as Record<string, { tables: Record<string, { headerLine: number; rowLines: number[] }> }>;
-const settingRows = read('provenance/settings.json') as Record<string, { columns?: Record<string, string>; file: string; line: number }>;
+const settingRows = read('provenance/settings.json') as Record<string, { columns?: Record<string, string>; file: string; line: number; overridden?: { plan_value: string } }>;
+
+/**
+ * The PLAN's own number of a setting. The tick table is the plan's (the lead's ruling of Dec 3, 2026,
+ * 11:41 PM MT), so a row of it that names a setting is held to what the plan writes of that setting, not to
+ * what a row of pipeline/OVERRIDES.tsv has since made of it: where the name has such a row, its record
+ * (src/data/provenance/settings.json, `overridden.plan_value`) keeps the plan's number; where it has none
+ * the setting's value IS the plan's.
+ */
+function planNumber(name: SettingName): number | null {
+  const setting = settings[name];
+  if (!setting || typeof setting.value !== 'number') return null;
+  const over = settingRows[name]?.overridden;
+  return over ? Number(over.plan_value) : setting.value;
+}
 
 const tickTables = feel.tables.filter((t) => t.header.some((h) => h.includes('T_ms')) && t.header.some((h) => h.includes('Exact ticks')));
 const table = tickTables[0]!;
@@ -56,18 +70,29 @@ describe('the tick table of BALANCE-feel.md, section 7, by the rule of LR86', ()
       expect(Math.round(Number(written![1]) * 1000)).toBe(ms);
       // The length the row gives is the ticks at the step's length.
       expect((ticks * stepSeconds()).toFixed(row[LENGTH]!.split('.')[1]!.length)).toBe(row[LENGTH]);
-      // Where the row names settings, each setting's own value gives the same count.
+      // Where the row names settings, the plan's own number of each gives the same count.
       for (const m of label.matchAll(/`([a-z][a-z0-9_.]*)`/g)) {
-        const name = m[1] as SettingName;
-        const setting = settings[name];
-        if (setting && typeof setting.value === 'number') expect(ticksOf(setting.value)).toBe(ticks);
+        const inPlan = planNumber(m[1] as SettingName);
+        if (inPlan !== null) expect(ticksOf(inPlan), m[1]).toBe(ticks);
       }
     });
   }
 
+  const named = table.rows.flatMap((row) => [...row[LABEL]!.matchAll(/`([a-z][a-z0-9_.]*)`/g)].map((m) => m[1] as SettingName));
+
   it('at least one row is checked against a setting of the data', () => {
-    const named = table.rows.flatMap((row) => [...row[LABEL]!.matchAll(/`([a-z][a-z0-9_.]*)`/g)].map((m) => m[1] as SettingName));
-    expect(named.filter((n) => typeof settings[n]?.value === 'number').length).toBeGreaterThan(0);
+    expect(named.filter((n) => planNumber(n) !== null).length).toBeGreaterThan(0);
+  });
+
+  it("where a named setting has a row of the overrides, the plan's number its record keeps is the seconds the table's row writes", () => {
+    // No such row on a tree is no fault: the loop is then empty and every row above was held to the setting itself.
+    for (const name of named) {
+      const over = settingRows[name]?.overridden;
+      if (!over || planNumber(name) === null) continue;
+      const row = table.rows.find((r) => r[LABEL]!.includes('`' + name + '`'))!;
+      const written = /`(\d+(?:\.\d+)?) s`/.exec(row[LABEL]!);
+      expect(Number(over.plan_value), name).toBe(Number(written![1]));
+    }
   });
 
   it('a timer is never shorter than written, and a whole step is never a tick longer', () => {

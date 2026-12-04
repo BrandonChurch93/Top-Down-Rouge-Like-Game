@@ -2,13 +2,17 @@
 // stands now, not swept as a capsule's is: mend it to swept"), and shapeAway reads 0 inside a turned box
 // (the same mail: "shapeAway.d inside a turned box reads up to 1.99e-15 L, not 0: make inside read 0 or less").
 // The sizes are the test's, made of rider_hurt_radius_L and of whole steps; none is a number of the game.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { makeFixture, shapeBox } from '../../../src/sim/contract/index';
 import type { AnyShape, BoxShape, Vec } from '../../../src/sim/contract/index';
 import { boxSweptByRider, boxTouchesRider, shapeAway, shapeGap, shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { rider } from '../../../src/sim/rider/index';
 import { hazard } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const R = settingNumber('rider_hurt_radius_L');
 const TWO = 1 + 1;

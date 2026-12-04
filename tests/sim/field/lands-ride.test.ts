@@ -17,18 +17,22 @@
 // (MEASURED, Dec 3, 2026: with the bed's rider and the first weapon alone no body dies within the minute on
 // lands 4 to 8, so the ride of itself lays no drop there).
 // The minute and the seed are the test's own, no numbers of the game; no number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
 import { PROP_CLASSES, buildModules, createSim, levelId, makeFixture, solidGap, solidsOf, ticksOf } from '../../../src/sim/index';
 import type { InputBody, RunStart, Solid, SolidClass, Vec } from '../../../src/sim/index';
 import { OPEN_FIELD, mapShape } from '../../../src/sim/field/maps';
 import { cellSide } from '../../../src/sim/field/solids';
 import { BED_SEEDS, EveryTickRider, realModules, start } from '../integration/bed';
+import { RIDE_LIMIT_MS } from '../rider/ride-limit';
+
+// A ride's time limit is the test's own and never the code's (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 /** The ride's length, in seconds: the test's own. */
 const RIDE_S = 60;
 /** The most of the machine's time one ride may take: as long as it rides (the test's own, no rule reads it). */
-const WALL_MS = ticksOf(RIDE_S) * ticksOf(1);
+const WALL_MS = Math.max(ticksOf(RIDE_S) * ticksOf(1), RIDE_LIMIT_MS);
 const BODY = settingNumber('rider_body_radius_L');
 const CLASSES: readonly SolidClass[] = [...PROP_CLASSES, 'barrier'];
 /** The rounding of a few sums of places of the size of a cell of the field. */
