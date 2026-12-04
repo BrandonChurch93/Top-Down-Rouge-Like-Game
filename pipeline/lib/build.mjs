@@ -30,12 +30,14 @@ import { readRunnerLands, RunnerLandError } from './runnerlands.mjs';
 import { readUnlocks, UnlockError } from './unlocks.mjs';
 import { readPicks, PickError } from './picks.mjs';
 import { readBossSignatures, BossSignatureError } from './bosssignatures.mjs';
+import { readCardOverrides, CardOverrideError } from './cardoverrides.mjs';
 import { readRelics } from './relics.mjs';
 import { readRelicCardLines, readFieldNumberSizes } from './extras.mjs';
 import { readComposeDefaults, ComposeDefaultError } from './composedefaults.mjs';
 import { readRosterChildren, RosterChildError } from './rosterchildren.mjs';
 import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs';
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
+import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
 import { readProseSettings } from './prosesettings.mjs';
@@ -381,6 +383,22 @@ export function buildData(root, opt = {}) {
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
   } catch (e) { if (e instanceof MinutePatternError) throw new BuildError(e.message); throw e; }
+  // How many roles a block of a level may hold: the numbers of two sentences of the rule of escalation
+  // (views.roleCaps), by the rows of pipeline/role-caps.where.tsv.
+  const roleCaps = (() => {
+    const behavioursFile = `${planDir}/ENEMIES-behaviours.md`, md = firstRun.byPath.get(behavioursFile);
+    if (!md) throw new BuildError(`view roleCaps: the plan holds no file ${behavioursFile}`);
+    const capsWhere = 'pipeline/role-caps.where.tsv';
+    let r;
+    try {
+      r = readRoleCaps({ path: capsWhere, text: fs.readFileSync(path.join(root, capsWhere), 'utf8') }, { file: behavioursFile, lines: md.lines });
+    } catch (e) { if (e instanceof RoleCapsError) throw new BuildError(`view roleCaps: ${e.message}`); throw e; }
+    views.values.roleCaps = r.value;
+    views.provenance.roleCaps = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
   // The two sentences of every Bestiary entry, from the three places the plan keeps them in, under one name
   // (views.bestiaryWords), and the lords' three class words in capitals.
   const bestiaryWords = (() => {
@@ -458,6 +476,25 @@ export function buildData(root, opt = {}) {
     } catch (e) { if (e instanceof BossSignatureError) throw new BuildError(e.message); throw e; }
     views.values.bossSignatures = r.value;
     views.provenance.bossSignatures = r.provenance;
+    views.counts.views++;
+    views.names = Object.keys(views.values).sort(cmp);
+    return r;
+  })();
+  // What a boss card sets in place of its kit card, pair by pair of its cell "Overrides" (views.cardOverrides).
+  const cardOverrides = (() => {
+    const overridesWhere = 'pipeline/card-overrides.where.tsv';
+    const shown = new Map();
+    for (const [group, g] of Object.entries(catalogue.values.groups)) {
+      const m = /^Bestiary \/ LA(\d+): /.exec(group);
+      if (!m) continue;
+      for (const id of g.order) { const key = `${m[1]}|${g.items[id]['Shown name'].raw}`; shown.set(key, shown.has(key) ? null : id); }
+    }
+    let r;
+    try {
+      r = readCardOverrides({ path: overridesWhere, text: fs.readFileSync(path.join(root, overridesWhere), 'utf8') }, levels.cards.values, levels.cards.provenance, firstRun.byPath, settings, (name, land) => shown.get(`${land}|${name}`) ?? undefined);
+    } catch (e) { if (e instanceof CardOverrideError) throw new BuildError(e.message); throw e; }
+    views.values.cardOverrides = r.value;
+    views.provenance.cardOverrides = r.provenance;
     views.counts.views++;
     views.names = Object.keys(views.values).sort(cmp);
     return r;
@@ -787,5 +824,7 @@ export function buildData(root, opt = {}) {
   counts.unlocks = unlocks.counts;
   counts.picks = picks.counts;
   counts.bossSignatures = bossSignatures.counts;
+  counts.cardOverrides = cardOverrides.counts;
+  counts.roleCaps = roleCaps.counts;
   return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }
