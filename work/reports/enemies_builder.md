@@ -1,5 +1,64 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 10:28 AM MT. D WALLS 1 (agent/enemies-summon, on top of D SOURCE AND D GRID 1 1d201d02)
+
+MANIFEST NOT MOVED. Three commits over 1d201d02; the tree holds main 878347f4 as SUMMON 1 does.
+
+THE OUTCOME (the manager's BUILD-55, point 6 (f); the lead's 9:56 AM, point 2): "a child is never born where
+the knight cannot come to it, past a ring's wall or a map's wall."
+
+WHAT WAS FOUND (MEASURED before any mend, on the real loop with the real field):
+- A MAP'S WALL: held already for a ground child. The field's own answer of a free place brings every place
+  past a map's wall, in it or across its line back inside (pinned in the test). NOT held for a child that
+  flies: legalBirth said yes to any place for it.
+- A RING'S WALL: NOT held. The field's free place knows no ring (contract 3B says so of freePlaceAlong: "NO
+  wall, a map's or a ring's: its caller holds the place to those"). An untold child was born past and across
+  the wall of a locked ring; Host.births and Host.promise gave places past it; a Raise cast along the wall
+  told a circle 0.66 L past it.
+
+RED: 1ee555e9 (5 tests, 3 red) and ad817ec5 (7 tests, 5 red). CODE: 6077b428 (10 tests; the 3 added with it are
+red without it, shown below).
+
+THE MEND, four clauses, each red without its own line (MEASURED, each taken out alone):
+1. src/sim/enemies/index.ts, legalBirth: no place whose circle is not inside a locked ring (Host.births,
+   Host.promise, an untold Host.spawnChild). Out: 3 red.
+2. legalBirth, a child that flies: inside the map's bounds by the contract's insideBounds
+   (ENEMIES-behaviours.md l.436). Out: 1 red.
+3. src/sim/enemies/hand.ts, clearAt: a place past the ring's wall is no clear ground, so a Splitter's brood
+   goes a quarter turn along its circle to one inside, or is skipped (l.340), and a cast's spot is not valid.
+   Out: 1 red.
+4. index.ts, the told branch of spawnChild (a promised child, "the count told is the count born"): where the
+   place it is born on lies past the wall (the field's nearest free place of a told place a solid took; or a
+   ring that locked between the promise and the birth), it is brought straight toward the ring's middle until
+   its circle touches the wall from inside, and from there on the same way to the first free ground
+   (field.freePlaceAlong). PICK, marked in the code; to undo: give null back. Out: 3 red.
+New helpers in hand.ts: ringWall (the wall of a locked ring while the fight is not dead, as clip.ts reads it
+for a push) and insideRing (touching the wall's line is inside: BUILD-55 point 6 (e)).
+
+THE LINE ASKED, the farthest such birth from its circle, in L (MEASURED in
+tests/sim/enemies/birth-walls.test.ts, 16 made casts of the Coven Hexer's Raise along the wall of a locked
+ring on the real loop, 24 births, 8 of them brought back from past the wall):
+- no solid on a told place: 0 L. Every child is born on its circle, and no circle is told past the wall.
+- a real round solid (field.raise, 0.35 L in radius, the told circle's own) risen in the tell on the told
+  place nearest the wall, on the side of the ring's middle: 1.33 L = the solid's radius 0.35 + the child's
+  diameter 0.4 + the field's clear 0.58 (the half of way_out_clear_L).
+- such a solid on each told place of the cast: 3.11 L (the child goes on across the solids that touch).
+STATED, the bound in general: across every solid on its way toward the ring's middle, each grown by the
+child's radius and the field's clear. With no wall near, the field's nearest free place alone: one such grown
+radius.
+
+NOT IN THIS REV: a brood's circle laid before a ring locks bears no child past the wall (an untold birth; the
+warning's clearing spends such circles before the fight anyway). D2's circle summons ride Host.spawnChild
+and Host.promise, so they hold the outcome by this rev; D2's own cards on it are D2's to say.
+
+MEASURED, alone on this machine (nothing beside it), 10:22 to 10:28 AM MT, on 6077b428: tsc 0; the quick list
+(tests/sim/enemies, tests/sim/director, engine-math, no-clock, land-rule-targets, sound pairing and owed):
+151 files, 150 passed, 1 failed; 2,373 passed, 1 failed, 3 skipped (D2's), 2 todo. The one red is
+tests/sim/director/walls-ride.test.ts, the stored ride replays/la1-1-none-seed-3.json: the known one on this
+tree (the stored rides of the main before are refused by their data set). birth-walls alone: 10 of 10.
+NO WHOLE RUN and no build on this rev: UNKNOWN there. PICKS: 161 in 23 files (one new, index.ts, the told
+child brought inside).
+
 ## Dec 4, 2026, 10:12 AM MT. D SOURCE AND D GRID 1 (agent/enemies-summon, on top of D SUMMON 1 8d4c4d57)
 
 MANIFEST NOT MOVED. Four commits over 8d4c4d57; the tree holds main 878347f4 as SUMMON 1 does.
