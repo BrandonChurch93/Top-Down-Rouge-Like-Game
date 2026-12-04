@@ -9,8 +9,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ReplayDataSetError, buildModules, checkReplay, createSim, insideBounds, levelId, solidGap, solidsOf, ticksOf } from '../../../src/sim/index';
-import type { LevelId, ReplayFile, SimEvent, State } from '../../../src/sim/index';
+import { ReplayDataSetError, buildModules, checkReplay, createSim, gatesNear, insideBounds, levelId, solidGap, solidsOf, ticksOf } from '../../../src/sim/index';
+import type { Ctx, LevelId, ReplayFile, SimEvent, State, Vec } from '../../../src/sim/index';
 import { EveryTickRider, data, start } from '../integration/bed';
 import { GOLD_EVENT, goldRunner, goldTimesS, notHeldKey } from '../../../src/sim/director/index';
 import { makeBed } from './driver';
@@ -47,13 +47,34 @@ interface Ride {
   started: Record<string, number>;
   notHeld: Record<string, number>;
   runners: number;
+  /** The gold runners that escaped; those of them that did not leave from a gate's opening; those killed; those that left the list with no word. */
+  escaped: number;
+  notByGate: string[];
+  killed: number;
+  lost: string[];
 }
 
 /** A ride's counts, and the reader of one step: the bodies born in it, and where every body stands after it. */
-function watch(first: State): { got: Ride; after(state: State, events: readonly SimEvent[]): void } {
-  const got: Ride = { steps: 0, waveS: 0, end: '', bounds: first.field.bounds, born: 0, bornOut: [], bornInSolid: [], past: new Set(), pastWhat: [], pastTicks: 0, shutOut: new Set(), kinds: new Set(), started: {}, notHeld: {}, runners: 0 };
+function watch(first: State, ctx: Ctx): { got: Ride; after(state: State, events: readonly SimEvent[]): void } {
+  const got: Ride = { steps: 0, waveS: 0, end: '', bounds: first.field.bounds, born: 0, bornOut: [], bornInSolid: [], past: new Set(), pastWhat: [], pastTicks: 0, shutOut: new Set(), kinds: new Set(), started: {}, notHeld: {}, runners: 0, escaped: 0, notByGate: [], killed: 0, lost: [] };
   const runner = goldRunner(data, data.level(first.meta.start.level))?.id;
   const outNow = new Set<number>();
+  /** Where each living gold runner stood after the step before, and its radius. */
+  const stood = new Map<number, { at: Vec; r: number }>();
+  /**
+   * True where a place lies in a gate's opening, inside the walls (ENEMIES-behaviours.md l.488, "only
+   * crossing an authored gate on a walled field ... finishes the escape"): the place he stood on the tick
+   * before he left, his whole circle between the gate's two jambs and no farther from its line than the
+   * gate is wide.
+   */
+  const inOpening = (at: Vec, r: number): boolean => {
+    const width = data.number('escape_gate_width_L');
+    return insideBounds(first.field.bounds, at.x, at.y) && gatesNear(first, ctx, at, width + width).some((g) => {
+      const off = g.along === 'x' ? Math.abs(at.x - g.x) : Math.abs(at.y - g.y);
+      const from = g.along === 'x' ? Math.abs(at.y - g.y) : Math.abs(at.x - g.x);
+      return off <= g.width / 2 - r + ROUND && from <= g.width;
+    });
+  };
   return {
     got,
     after(state, events) {
@@ -61,6 +82,16 @@ function watch(first: State): { got: Ride; after(state: State, events: readonly 
       got.waveS = state.clock.wave / data.stepHz;
       const b = state.field.bounds;
       for (const ev of events) {
+        if (ev.type === 'enemyBeat' && ev.beat === 'escape' && ev.body === runner) {
+          got.escaped += 1;
+          const was = stood.get(ev.id);
+          if (was === undefined || !inOpening(was.at, was.r)) got.notByGate.push(`tick ${state.clock.tick}, ${ev.body} from ${was === undefined ? 'nowhere' : `(${was.at.x.toFixed(2)}, ${was.at.y.toFixed(2)})`}`);
+          stood.delete(ev.id);
+        }
+        if (ev.type === 'enemyKilled' && stood.has(ev.id)) {
+          got.killed += 1;
+          stood.delete(ev.id);
+        }
         if (ev.type === 'eventStarted') got.started[ev.kind] = (got.started[ev.kind] ?? 0) + 1;
         if (ev.type === 'eventNotHeld') got.notHeld[notHeldKey(ev.kind, ev.why)] = (got.notHeld[notHeldKey(ev.kind, ev.why)] ?? 0) + 1;
         if (ev.type !== 'enemySpawned') continue;
@@ -84,6 +115,13 @@ function watch(first: State): { got: Ride; after(state: State, events: readonly 
       }
       // A body past a wall that leaves the list while it is there never came in.
       for (const id of got.past) if (!outNow.has(id) && !state.enemies.some((e) => e.id === id && !e.gone)) got.shutOut.add(id);
+      // A gold runner that left the list with neither an escape nor a kill said was taken off with no word.
+      for (const [id, was] of stood) {
+        if (state.enemies.some((e) => e.id === id && !e.gone)) continue;
+        got.lost.push(`tick ${state.clock.tick}, from (${was.at.x.toFixed(2)}, ${was.at.y.toFixed(2)})`);
+        stood.delete(id);
+      }
+      for (const e of state.enemies) if (!e.gone && e.body === runner) stood.set(e.id, { at: { x: e.pos.x, y: e.pos.y }, r: e.radius });
     },
   };
 }
@@ -94,7 +132,7 @@ function ride(level: number): Ride {
   const state = sim.state;
   const rider = new EveryTickRider(RIDE_SEED);
   const cap = 2 * ticksOf(data.level(idOf(level)).lengthS);
-  const w = watch(state);
+  const w = watch(state, sim.ctx);
   while (state.run.end === null && w.got.steps < cap) w.after(state, sim.step(rider.inputs(state)).events);
   w.got.end = state.run.end === null ? 'the cap of the ride' : JSON.stringify(state.run.end).slice(0, 80);
   return w.got;
@@ -115,7 +153,7 @@ function walk(level: number): Ride {
   if (b === undefined) throw new Error(`${idOf(level)} has no walls`);
   const inset = data.number('camera_wall_overscan_L');
   const stride = state.build.derived.mountSpeed / data.stepHz;
-  const w = watch(state);
+  const w = watch(state, bed.sim.ctx);
   // The corners of his way: the walls' rectangle, the inset inside it. An open way has no corner: he rides on.
   const lo = { x: b.x0 === null ? null : b.x0 + inset, y: b.y0 === null ? null : b.y0 + inset };
   const hi = { x: b.x1 === null ? null : b.x1 - inset, y: b.y1 === null ? null : b.y1 - inset };
@@ -161,7 +199,7 @@ function walk(level: number): Ride {
   return w.got;
 }
 
-const line = (name: string, level: number, got: Ride): string => `WALLS: ${name} ${idOf(level)} seed ${RIDE_SEED}: ${got.steps} steps, end ${got.end}; bounds ${JSON.stringify(got.bounds)}; born ${got.born} (${[...got.kinds].join(', ')}); born not strictly inside ${got.bornOut.length}; born in a wall ${got.bornInSolid.length}; bodies past a wall ${got.past.size} (${got.pastTicks} tick-bodies); shut out ${got.shutOut.size}; events started ${JSON.stringify(got.started)}; events not held ${JSON.stringify(got.notHeld)}; gold runners born ${got.runners}${got.bornOut.length > 0 ? `; first: ${got.bornOut.slice(0, 3).join(' | ')}` : ''}${got.pastWhat.length > 0 ? `; first past: ${got.pastWhat.slice(0, 4).join(' | ')}` : ''}`;
+const line = (name: string, level: number, got: Ride): string => `WALLS: ${name} ${idOf(level)} seed ${RIDE_SEED}: ${got.steps} steps, end ${got.end}; bounds ${JSON.stringify(got.bounds)}; born ${got.born} (${[...got.kinds].join(', ')}); born not strictly inside ${got.bornOut.length}; born in a wall ${got.bornInSolid.length}; bodies past a wall ${got.past.size} (${got.pastTicks} tick-bodies); shut out ${got.shutOut.size}; events started ${JSON.stringify(got.started)}; events not held ${JSON.stringify(got.notHeld)}; gold runners born ${got.runners}, out by a gate ${got.escaped - got.notByGate.length}, out elsewhere ${got.notByGate.length + got.lost.length}, killed ${got.killed}${got.bornOut.length > 0 ? `; first: ${got.bornOut.slice(0, 3).join(' | ')}` : ''}${got.pastWhat.length > 0 ? `; first past: ${got.pastWhat.slice(0, 4).join(' | ')}` : ''}`;
 
 describe('the walls\' seam: the rides of a walled level, whole', () => {
   const holds = (got: Ride): void => {
@@ -173,16 +211,21 @@ describe('the walls\' seam: the rides of a walled level, whole', () => {
     expect(got.shutOut.size).toBe(0);
   };
   /**
-   * The manager's ruling BUILD-40, point 3: "No gold runner where the level has walls and no gold event said
-   * there until the gates ride with him; his row NOT HELD on those levels and said so." On a walled level
-   * whose roster holds him and whose ride passed his first time: none born, none said, one row not held.
+   * THE GATE'S REV (the lead's order of Dec 4, 2026, 12:18 AM MT: "sendGold's line and test dropped, beat
+   * back on level 6, hold by bounds lets him through a gate, ride of LA1.6 with him out by a gate"): on a
+   * walled level whose roster holds him and whose ride passed his first time he is sent and his event said,
+   * no row of his is counted not held, and no runner leaves but by a gate or a kill (ENEMIES-behaviours.md
+   * l.488: "never ... merely out of view ... no disappearance short of it").
    */
   const gold = (level: number, got: Ride, rodeS: number): void => {
-    expect(got.runners).toBe(0);
-    expect(got.started[GOLD_EVENT]).toBeUndefined();
     const l = data.level(idOf(level));
     const due = goldRunner(data, l) !== null && goldTimesS(l)[0]! < rodeS;
-    expect(got.notHeld[notHeldKey(GOLD_EVENT, 'walled')]).toBe(due ? 1 : undefined);
+    if (due) expect(got.runners).toBeGreaterThan(0);
+    else expect(got.runners).toBe(0);
+    expect(got.started[GOLD_EVENT]).toBe(due ? got.runners : undefined);
+    expect(got.notHeld[notHeldKey(GOLD_EVENT, 'walled')]).toBeUndefined();
+    expect(got.notByGate).toEqual([]);
+    expect(got.lost).toEqual([]);
   };
   for (const level of [6, 5]) {
     it(`WALLS: LA1.${level}, seed ${RIDE_SEED}, every real module: no body born past a wall or in one, none whose middle is past a wall, none shut out`, { timeout: RIDE_MS }, () => {
@@ -199,8 +242,14 @@ describe('the walls\' seam: the rides of a walled level, whole', () => {
       expect(got.end).toBe(`wave second ${data.level(idOf(level)).lengthS} of ${data.level(idOf(level)).lengthS}`);
       holds(got);
       gold(level, got, data.level(idOf(level)).lengthS);
-      // The walk passes his first time on the level whose roster first meets him: the rule is seen at work.
-      if (goldRunner(data, data.level(idOf(level))) !== null) expect(got.notHeld[notHeldKey(GOLD_EVENT, 'walled')]).toBe(1);
+      // The walk passes his every time on the level whose roster first meets him, and nothing fights him (the
+      // contract's stubs): every runner but the last sent is out by a gate, and the last is out or still flees.
+      if (goldRunner(data, data.level(idOf(level))) !== null) {
+        expect(got.runners).toBe(goldTimesS(data.level(idOf(level))).length);
+        expect(got.killed).toBe(0);
+        expect(got.escaped).toBeGreaterThanOrEqual(got.runners - 1);
+        expect(got.escaped).toBeGreaterThan(0);
+      }
     });
   }
 });
