@@ -336,6 +336,26 @@ describe('the map wall is IN the game: the switch', () => {
     }
   });
 
+  it('each side wall\'s run holds its gate (O1121): as wide as the plan\'s gate, in the run\'s middle, a pier at each end, iron and its shade', { timeout: READ_MS }, () => {
+    // game-plan/BALANCE-feel.md l.307: the Walled Courtyard's gates stand "centred on its four walls", each
+    // escape_gate_width_L wide. The gate is painted into the run by assets-src/walls-la1/make.py, whose facts
+    // (make.json) are read here; `make.py --check` holds the pictures to those facts.
+    type Gate = { setting: string; x_l: number; x_r: number; piers: { side: string }[]; bars: number; shade_lines: number };
+    type Run = { gate?: Gate; scale: number; wall_px: [number, number] };
+    const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { px_per_L: number; run_left: Run; run_right: Run };
+    for (const [name, run] of [['run_left', made.run_left], ['run_right', made.run_right]] as const) {
+      const gate = run.gate;
+      expect(gate, `${name}: its gate`).toBeDefined();
+      if (gate === undefined) continue;
+      const onePx = 1 / made.px_per_L;
+      expect(Math.abs((gate.x_r - gate.x_l) * run.scale / made.px_per_L - settingNumber(gate.setting)), `${name}: as wide as ${gate.setting}`).toBeLessThanOrEqual(onePx);
+      expect(Math.abs((gate.x_l + gate.x_r) / 2 * run.scale - run.wall_px[1] / 2), `${name}: in the run's middle, in px`).toBeLessThanOrEqual(1);
+      expect(gate.piers.map((p) => p.side)).toEqual(['first', 'last']);
+      expect(gate.bars).toBeGreaterThan(0);
+      expect(gate.shade_lines).toBeGreaterThan(gate.bars);
+    }
+  });
+
   it('no code of src/ names the wall\'s painter but its own file and the solids\' painter, which hands it its walls', { timeout: READ_MS }, () => {
     const files = (dir: string, out: string[] = []): string[] => {
       for (const n of readdirSync(dir)) {
