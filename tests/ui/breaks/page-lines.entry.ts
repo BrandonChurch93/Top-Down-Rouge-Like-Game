@@ -17,7 +17,7 @@ import { nameOf, words } from '../../../src/ui/words';
 
 type Word = Extract<Item, { kind: 'text' }>;
 interface ElRow { who: string; text: string; size: number; lines: number; hidden: boolean; top: boolean; el: Omit<LayoutElement, 'children'> }
-interface ItemRow { text: string; w: number; s: number; lines: number; icon: boolean; widthPx: number; sizePx: number; page: string[]; wide: number; /** The lines are told (src/ui/line-break.ts), not the canvas's own. */ told: boolean; /** The letter spacing, px. */ spacing: number }
+interface ItemRow { text: string; w: number; s: number; lines: number; icon: boolean; widthPx: number; sizePx: number; page: string[]; wide: number; /** The lines are told (src/ui/line-break.ts), not the canvas's own. */ told: boolean; /** The letter spacing, px. */ spacing: number; /** Beside an icon: the width the icon and its gap take of the room, in the layout's units (nothing for an icon over the words). */ taken?: number }
 
 const kit = committedKit();
 const broken = new Map<string, { lines: string[]; width: number }>();
@@ -42,13 +42,15 @@ function rowsOf(file: LayoutFile): { face: string; els: ElRow[]; items: ItemRow[
   const family = file.shape as Family;
   const ref = referenceSize(family);
   const win = { name: null, width: ref.width * ref.pxPerPt, height: ref.height * ref.pxPerPt, deviceScale: ref.pxPerPt, touch: family !== 'computer', insets: referenceInsets(family) };
-  const composed = compose(file, layoutWindow(win), { overScene: false, words, nameOf, deviceScale: win.deviceScale });
+  // The composer is told the icons' widths as the app tells it (the painter's own sum): a word beside an icon is then broken by the breaker.
+  const options = { overScene: false, words, nameOf, deviceScale: win.deviceScale, iconWidth: (piece: Parameters<typeof iconWidth>[1], h: number): number => iconWidth(kit.register, piece, h) };
+  const composed = compose(file, layoutWindow(win), options as Parameters<typeof compose>[2]);
   const items: ItemRow[] = [];
   for (const item of composed.items) {
     if (item.kind !== 'text') continue;
     const unit = item.unit ?? 1;
     const got = pageLines(item);
-    items.push({ text: item.text, w: item.rect.width / unit, s: item.sizePx / unit, lines: item.lines, icon: item.icon !== undefined, widthPx: item.rect.width, sizePx: item.sizePx, page: got.lines, wide: got.width, told: (item as { told?: unknown }).told !== undefined, spacing: layingOf(item).spacing });
+    items.push({ text: item.text, w: item.rect.width / unit, s: item.sizePx / unit, lines: item.lines, icon: item.icon !== undefined, widthPx: item.rect.width, sizePx: item.sizePx, page: got.lines, wide: got.width, told: (item as { told?: unknown }).told !== undefined, spacing: layingOf(item).spacing, ...(item.icon !== undefined ? { taken: item.icon.side === 'top' ? 0 : (iconWidth(kit.register, item.icon.piece, item.icon.h) + item.icon.gap) / unit } : {}) });
   }
   const els: ElRow[] = [];
   const walk = (el: LayoutElement, trail: string[], hidden: boolean): void => {
