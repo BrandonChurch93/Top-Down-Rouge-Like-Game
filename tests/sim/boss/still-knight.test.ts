@@ -33,7 +33,7 @@
  *
  * TWO BUILDERS' CASES IN ONE FILE (the lead's order of Dec 4, 2026, 1:09 PM MT: both sets, none dropped). The
  * frame's cases (the bosses' builder's) stand first, to the line that names the roles' part. Below it, in a
- * block of its own, the roles' builder's file as it handed it in (agent/boss-2 3f90e40d): its head, its
+ * block of its own, the roles' builder's file as it handed it in (agent/boss-2 8bc59882): its head, its
  * measure and its cases word for word (set in by its block), its imports alone lifted to this head. Each
  * part's names are its own.
  */
@@ -348,7 +348,7 @@ describe('how it is kept: a boss that rests in an attack\'s place gives ground (
 });
 
 // ---------------------------------------------------------------------------------------------------------
-// THE ROLES' PART (the roles' builder's lines, from agent/boss-2 3f90e40d, in a block of their own so that
+// THE ROLES' PART (the roles' builder's lines, from agent/boss-2 8bc59882, in a block of their own so that
 // its names and the frame's above do not meet; its own head follows).
 //
 // THE KNIGHT WHO STANDS STILL at a map's wall, for each role of land 1 (the manager's BUILD-55, point 4: "ON
@@ -576,16 +576,18 @@ describe('how it is kept: a boss that rests in an attack\'s place gives ground (
 
     // The Runner flees, and plays the card of its loop's place when that card's When holds (ENEMIES-bosses.md
     // l.550; runner.ts): a knight who stands still far from it is told nothing in the whole fight, on the open
-    // ground as at a wall, and the Runner leaves with its time (l.542). Whether BUILD-55's point 4 asks an
-    // attack of the Runner is the lead's to say: no bound is set on it here, and its time is written above.
-    it.todo('the Runner and a knight who stands still: a bound on its time with no tell, when the lead names whether point 4 asks one of a role that flees');
+    // ground as at a wall, and the Runner leaves with its time (l.542).
+    // RULED by the lead, Dec 4, 2026, 12:57 PM MT: no bound. "BUILD-55 point 3 forbids a place to win from
+    // without playing; a knight who stands still against a Runner wins nothing: the Runner flees by its
+    // cards' When and its fight ends by its leaving." The todo stays, by the same mail, with this reason.
+    it.todo('the Runner and a knight who stands still: no bound on its time with no tell (ruled: he wins nothing by standing, the Runner leaves)');
 
     // The plain Warlord tells a knight who stands still its Call to Arms and its Rallying Roar, which lay no
     // danger (warlord.ts: W1's entry marks and W2's gust are no hazard), and never its Scimitar Reave: the
     // card's When wants him within its reach (ENEMIES-bosses.md l.507 to l.515) and the Warlord keeps its own
     // length from him in its rests. The dangers he is told are its guards'. So on the open ground as at a
-    // wall. The stronger form lays its Muster Line on him. Whether point 4 asks a danger of the Warlord's own
-    // body is the lead's to say.
-    it.todo('the plain Warlord and a knight who stands still: a danger of its own body, when the lead names whether point 4 asks one beside its guards\'');
+    // wall. The stronger form lays its Muster Line on him.
+    // RULED by the lead, Dec 4, 2026, 12:57 PM MT: "the kit as the plan writes it, while its guards lay the
+    // danger". So no danger of its own body is asked of it above, and its guards' are (every place).
   });
 }

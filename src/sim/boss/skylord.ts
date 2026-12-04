@@ -37,7 +37,7 @@ import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
 import { atan2 } from '../../core/math';
 import { angleTo, chord, dist, flownPart, held, holdInRing, inBounds, laneBox, laneTold, layOwn, leadingBand, ownOf, ownShape, setOpen, spend, stepBody, stepToward, strongerForm, tellSeconds, unitOf, stamped } from './role';
-import { addPart, fadePart, seamsOf } from './role';
+import { addPart, fadePart, isTick, seamsOf } from './role';
 import type { Frame, LaneLine, LoopOwn, Role, RoleKit, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -320,7 +320,8 @@ export interface SkylordSeams extends BeatSeams {
    */
   landed?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, block: Block): { lifeS?: number; lines?: Ground; target?: { radiusL: number } } | null;
   /**
-   * A weapon's hit on a fallen block (`body` is the Skylord's). `breaks`: the role takes the block off the
+   * A weapon's hit on a fallen block (`body` is the Skylord's); a tick of a status the weapon laid is none
+   * and is not told (BUILD-57 point 4). `breaks`: the role takes the block off the
    * floor. `openS` not null: the Skylord drops where it hovers and stands open that long, its marks that are
    * not yet live cleared; a dive under way is flown out first.
    * WAITS for the frame: a block has no body of its own yet, so no weapon reaches it.
@@ -1467,16 +1468,21 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
      * A hit on the Skylord's own body goes to its signature's `hit` (beat.ts). A hit on another body of the
      * fight is a hit on a fallen block: the block whose target that body is, or else the block that body
      * stands in (SkylordSeams.struck). A block has a body a weapon reaches where its signature asked a
-     * `target` of `landed`; that body's bar is made whole again on every hit.
+     * `target` of `landed`; that body's bar is made whole again on every hit. A tick of a status is no hit
+     * (role.ts, isTick): it is told to no signature.
      */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const own = skylordOwn(fight);
       if (own.phase === 'start') return;
-      if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
+      if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt, hit);
       const mine = state.enemies.find((e) => e.id === fight.enemyId);
       const block = own.blocks.find((b) => b.part === body.id) ?? own.blocks.find((b) => blockDist(b, body.pos) <= b.r);
       if (!mine || !block) return;
       if (block.part === body.id) body.hp = body.maxHp;
+      // BUILD-57 point 4, "A TICK IS DAMAGE AND NEVER A HIT. Where a card counts hits ... a status tick is
+      // none" (F1: the Ember Wyrm's slab "breaks after 3 hits from the rider's weapons", LA6 l.107): a tick
+      // of a status on a block is told to no signature; the bar is whole again all the same.
+      if (isTick(hit)) return;
       const struck = seamsFor(state)?.struck?.(state, ctx, fight, mine, block, dealt) ?? null;
       if (!struck) return;
       if (struck.breaks) keepBlocks(state, ctx, own, (b) => b.id !== block.id);
@@ -1490,8 +1496,20 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       bt.stand(state, ctx, fight, mine, struck.openS, null, bt.cut(state, ctx, fight, mine), true);
     },
 
-    /** The Skylord dies: the targets of its fallen blocks go with it, with no kill and no reward. */
-    died(state, ctx, fight) {
+    /**
+     * The Skylord dies: the targets of its fallen blocks go with it, with no kill and no reward.
+     * Killed out of the view (a tick of a status pays on it there: BUILD-57 point 3 (a), state 6), it is
+     * set where it is next seen: in the air over its shadow's place, a target again, so that its death is
+     * played and the frame lays what it pays where it is seen (BUILD-57 point 3 (d) "A BOSS'S DEATH IS
+     * SEEN WHOLE AND PAYS ONCE"; the frame's die() reads the body's place after this). Its shadow's place
+     * is the body's own, held inside the ring's wall and the map's on every tick (act): nothing steps.
+     */
+    died(state, ctx, fight, body) {
+      const mine = skylordOwn(fight);
+      if (mine.air === 'out') {
+        mine.air = 'air';
+        body.targetable = true;
+      }
       for (const block of skylordOwn(fight).blocks) {
         const part = block.part === undefined ? undefined : enemyById(state, block.part);
         if (part) fadePart(state, ctx, part);

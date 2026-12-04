@@ -28,7 +28,7 @@ import type { Bounds, Solid, SolidShape, Vec } from '../../../src/sim/contract/i
 import { longSize } from '../../../src/sim/field/solids';
 import { proseNumber } from '../../../src/data/index';
 import { footingOf, freeSpot, noRound } from '../../../src/sim/boss/role';
-import { runner, runnerOwn } from '../../../src/sim/boss/runner';
+import { runner, runnerGatePoints, runnerLeaves, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { fightOf, rideTo, roleFixture, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
@@ -255,6 +255,61 @@ describe('the made case: a medium prop stands a lawful way_out_clear_L from the 
     expect(own(f).gate).toEqual(gatePoint(f, 'bottom'));
     through(f, [prop], 'the whole fight');
   });
+});
+
+describe('runnerLeaves: where it passes the wall at a gate, told beforehand (asked by the boss agent for the ring\'s lock, Dec 4, 2026, 12:56 PM MT)', () => {
+  it('the two gates\' points are the very places its own state holds as its gate', () => {
+    for (const gate of ['bottom', 'top'] as Gate[]) {
+      const f = leaving(gate);
+      expect(runnerGatePoints(f.fight.ring!)[gate]).toEqual(own(f).gate);
+      expect(runnerGatePoints(f.fight.ring!)[gate]).toEqual(gatePoint(f, gate));
+    }
+  });
+
+  it('on a ground with no prop it is the gate\'s point drawn in by the body, and the ride ends on it', () => {
+    for (const gate of ['bottom', 'top'] as Gate[]) {
+      const f = leaving(gate);
+      const told = runnerLeaves(footingOf(f.state), f.fight.ring!, f.body.radius, own(f).gate!, { ...f.body.pos });
+      expect(told).toEqual(gatePlace(f, gate));
+      through(f, [], `${gate} gate, no prop`);
+      expect(far(f.body.pos, told)).toBeLessThanOrEqual(TOUCH);
+    }
+  });
+
+  for (const gate of ['bottom', 'top'] as Gate[]) {
+    it(`with the made case's prop before the ${gate} gate: told from where it stands on every tick of its ride it is one place, free, and the ride ends on it`, () => {
+      const probe = leaving(gate);
+      const ring = probe.fight.ring!;
+      const prop = madeProp(probe, gate);
+      const starts: [string, Vec][] = [
+        ['the ring\'s middle', { x: ring.x, y: ring.y }],
+        ['the far gate', gatePlace(probe, gate === 'top' ? 'bottom' : 'top')],
+        ['a side of the ring', { x: ring.x + (ring.r - probe.body.radius) * (1 - TOUCH), y: ring.y }],
+        ['the other side of the ring', { x: ring.x - (ring.r - probe.body.radius) * (1 - TOUCH), y: ring.y }],
+      ];
+      for (const [name, at] of starts) {
+        const f = leaving(gate);
+        f.state.field.solids = [prop];
+        start(f, at);
+        const first = runnerLeaves(footingOf(f.state), ring, f.body.radius, own(f).gate!, { ...f.body.pos });
+        expect(free(f, [prop], first), name).toBe(true);
+        const most = bound(f);
+        let ticks = 0;
+        while (!own(f).escaped) {
+          ticks += 1;
+          if (ticks > most) expect.fail(`${name}: not through its ${gate} gate in ${most} ticks`);
+          // Told from where it stands now: the same place as at the ride's start.
+          const told = runnerLeaves(footingOf(f.state), ring, f.body.radius, own(f).gate!, { ...f.body.pos });
+          expect(far(told, first), `${name}, tick ${ticks}`).toBeLessThanOrEqual(TOUCH);
+          tick(f);
+        }
+        expect(far(f.body.pos, first), name).toBeLessThanOrEqual(TOUCH);
+        // Told with no place to stand on (the lock knows none yet): the same place here, where every free
+        // place of the ring can be come to.
+        expect(far(runnerLeaves(footingOf(f.state), ring, f.body.radius, own(f).gate!), first), name).toBeLessThanOrEqual(TOUCH);
+      }
+    });
+  }
 });
 
 describe('room that is shut on both sides: a long prop along the ring\'s wall, each end nearer the wall than the body is wide, its middle not', () => {
