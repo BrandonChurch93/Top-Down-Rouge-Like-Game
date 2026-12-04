@@ -116,9 +116,11 @@ describe('the gate: the real field, every level of the first land', () => {
       // No gate is laid unsaid. A solid is found by its nearest part and a gate by its middle (B's finding of
       // Dec 4, 2026, 2:05 AM MT, on the Bridge: 7 solids of class gate within the span, 5 gates' middles), so
       // the field is asked again as far as a found solid's gate may lie: the span, and a gate's own length
-      // with a body's radius past each end. Every solid of class gate found is the solid of a gate named so.
-      const wide = gatesNear(state, ctx, state.rider.pos, span + WIDTH + BODY + BODY).map((g) => g.solid);
-      expect(laid.map((s) => s.id).filter((solid) => !wide.includes(solid)), `${id}: a solid of class gate that no gate names`).toEqual([]);
+      // with the solid's own radius past each end (B's measure of 2:09 AM MT: its spine ends half the gate's
+      // width and its radius from the middle, its round end a radius further). Every solid of class gate
+      // found is the solid of a gate named so.
+      const named = (s: Solid): boolean => gatesNear(state, ctx, state.rider.pos, span + WIDTH + s.shape.r + s.shape.r).some((g) => g.solid === s.id);
+      expect(laid.filter((s) => !named(s)).map((s) => s.id), `${id}: a solid of class gate that no gate names`).toEqual([]);
     }
     console.log(`GATES: handed on by the field on ${handed.length === 0 ? 'no level yet (OWED, the field\'s rev)' : handed.join(' ')}`);
   });
