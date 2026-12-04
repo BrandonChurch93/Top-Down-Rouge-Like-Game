@@ -2,6 +2,30 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 5:48 PM MT: main fc03d98d merged; the whole run; the check on what trial t35 holds
+
+THE REV: cf13fb19d4b0b9a66f2ac55ad8fed07a505b064c = a7ac1341 (the stand-in check, seam 8's words, the report)
+merged with main fc03d98d01b52e31504c22ee233e30c3a0caebb0. The merge had no conflict. The made file
+pipeline/PICTURE-MEMORY.tsv was made anew after it (`node src/app/doorways/picture-memory.mjs`) and came out the
+same to the byte: 174 pictures, peak 179.6 MB of 300 MB (the base 101.3 MB, the kept bytes 7.1 MB, LA1 71.2 MB).
+MEASURED on cf13fb19, 5:25 to 5:44 PM MT, niced, alone: `npm test` exit 0: 708 test files passed, 0 failed;
+10,838 tests passed, 46 skipped, 13 todo, 1 expected fail; tsc 0 (the same command); `npm run build` exit 0;
+`npm run packs` 56 of 56 in 9 files.
+BEFORE IT, MEASURED 5:06 to 5:24 PM MT on a scratch (fd2e2bf0, parents 4b4e26d0 [trial/t34 5e001e6f + PACKS
+b0e53427] and a7ac1341, never pushed): the same counts, exit 0. It is on the base before main moved, so it is
+told here and not handed in.
+THE CHECK ON WHAT T35 HOLDS, MEASURED 5:45 to 5:47 PM MT on a scratch (808906ee, parents cf13fb19 and the
+screens' rev B 0d2ba88c, merged with no conflict, never pushed; `npm run build` exit 0):
+`node tests/doorways/stand-in-check.mjs` 45 PASS, 0 FAIL. In each window and each ride: 0 files asked again
+(54 at the page's first load); 0 frames of the Main menu with a stand-in; the waiting seen for 1 frame, laid
+defeat/defeat_standard, 0 controls. The menu's first frame after the press (ms), ride 1 / ride 2: wide 2305 /
+1462, iPad 3136 / 2473, phone upright 2774 / 1352, phone sideways 2618 / 1631. These are longer than at 5:04 PM
+(989 to 2033 ms on screens-3 74d5133f); the cause is UNKNOWN (one run each, the software card); a real card is
+UNKNOWN.
+NOT DONE: the check is in no list of the gate. On main fc03d98d alone it would be red, for main holds the
+release and not the cure. One row for it in tools/store-seams.tsv (seam 8) is a rev of its own after the cure is
+on main.
+
 ## Dec 3, 2026, 5:07 PM MT: the stand-in check of O732, green with the cure, red without it
 
 THE FILE: tests/doorways/stand-in-check.mjs (`node tests/doorways/stand-in-check.mjs`; `trace` tells each step's
