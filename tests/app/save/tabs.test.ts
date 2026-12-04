@@ -12,9 +12,9 @@ import type { SaveDoor, SaveRules, Saves, Settlement, WebLocks, WriterClaim } fr
 import { bannerOf } from '../../../src/app/trouble';
 import { OFFERS, SAYS } from '../../../src/ui/binders/save_notices';
 import { catalogue, levels } from '../../../src/data/index';
-import { hashState } from '../../../src/sim/index';
+import { buildModules, hashState, resumeSim } from '../../../src/sim/index';
 import type { Sim } from '../../../src/sim/index';
-import { SEED, STRETCH, addendumNotice, addendumReplyS, faultyDoor, lastingStore, newRide } from './kit';
+import { SEED, STRETCH, addendumNotice, addendumReplyS, data, faultyDoor, lastingStore, newRide } from './kit';
 import { CLAIM, LONG, REPLY_S, browser, openPage, rules, turn, unanswered, until, within } from './web';
 import type { Page, Tab, Web } from './web';
 
@@ -844,6 +844,96 @@ describe('M11: one tab writes the profile and the others read it (exact-rules H6
     expect(whole(store.kept)).toEqual(after);
     expect((await b.saves.changeAccount((draft) => { draft.gold = 12; })).saved).toBe(true);
   });
+
+  /**
+   * H7 (exact-rules l.131), a page whose store took no write at launch: it read the profile, holds no claim
+   * and rides on in memory. `before`: the wallets the profile's writer wrote before it, one write each.
+   */
+  async function blockedAtLaunch(before: number[], ride = false): Promise<{ store: ReturnType<typeof lastingStore>; web: Web; door: ReturnType<typeof faultyDoor>; b: Page }> {
+    const store = lastingStore();
+    const web = browser();
+    const first = await openPage(store.door(), web.tab());
+    for (const gold of before) expect((await first.saves.changeAccount((draft) => { draft.gold = gold; })).saved).toBe(true);
+    if (ride) {
+      await first.begin();
+      await first.ride(STRETCH);
+    }
+    first.tab.end();
+    const door = faultyDoor(store.door());
+    door.failWrites = true;
+    const b = await openPage(door, web.tab());
+    expect(b.saves.status()).toBe('cannotSave');
+    expect(web.holder()).toBeNull();
+    expect(b.saves.account().gold).toBe(before[before.length - 1]);
+    expect((await b.saves.changeAccount((draft) => { draft.gold = 11; })).saved).toBe(false);
+    return { store, web, door, b };
+  }
+
+  it('H7, "With no conflicting save, Retry save can commit the complete current state": a page whose store took no write at launch, the profile written once or more often before it and by no page since: Retry save takes the claim and commits memory, and the next launch shows it', async () => {
+    for (const before of [[1], [1, 2, 3]]) {
+      const { store, web, door, b } = await blockedAtLaunch(before);
+      door.failWrites = false;
+      expect((await b.saves.retry()).saved).toBe(true);
+      expect(b.saves.status()).toBe('saved');
+      expect(b.saves.account().gold).toBe(11);
+      expect((await b.saves.changeAccount((draft) => { draft.gold = 12; })).saved).toBe(true);
+      b.tab.end();
+      const next = await openPage(store.door(), web.tab());
+      expect(next.saves.status()).toBe('saved');
+      expect(next.saves.account().gold).toBe(12);
+    }
+  }, LONG);
+
+  it('H7, "If shared progress changed while blocked, do not overwrite it automatically": another page had the profile meanwhile, changed the wallet and is gone. Retry save writes nothing, letter for letter, and holds no claim after it; memory and its export stay, under the banner; asked again it answers the same; a launch returns to the stored profile', async () => {
+    for (const before of [[1], [1, 2, 3]]) {
+      const { store, web, door, b } = await blockedAtLaunch(before);
+      const c = await openPage(store.door(), web.tab());
+      expect(c.saves.status()).toBe('saved');
+      expect((await c.saves.changeAccount((draft) => { draft.gold = 22; })).saved).toBe(true);
+      c.tab.end();
+      door.failWrites = false;
+      const stored = whole(store.kept);
+      const code = b.saves.exportCode();
+      for (const asked of [1, 2]) {
+        expect((await b.saves.retry()).saved, `asked ${asked}`).toBe(false);
+        expect(whole(store.kept)).toEqual(stored);
+        expect(b.saves.status()).toBe('cannotSave');
+        expect(b.saves.account().gold).toBe(11);
+        expect(b.saves.exportCode()).toBe(code);
+        expect(web.holder()).toBeNull();
+      }
+      expect(await b.saves.open()).toMatchObject({ status: 'saved', local: 'loaded' });
+      expect(b.saves.account().gold).toBe(22);
+    }
+  }, LONG);
+
+  it('H7, the same where the ride moved and the wallet did not: another page took the ride up meanwhile, rode it to a later checkpoint and is gone. Retry save writes nothing and holds no claim after it; memory stays under the banner; a launch is offered the ride as that page left it', async () => {
+    const { store, web, door, b } = await blockedAtLaunch([1], true);
+    const read = b.saves.run();
+    if (read.kind !== 'ready') throw new Error('The blocked page was offered no ride.');
+    const c = await openPage(store.door(), web.tab());
+    const offered = c.saves.run();
+    if (offered.kind !== 'ready') throw new Error('No ride was offered.');
+    expect(hashState(offered.state)).toBe(hashState(read.state));
+    c.sim = resumeSim(offered.state, buildModules(), { data });
+    c.sim.step([{ type: 'resume' }]);
+    await c.ride(STRETCH);
+    const left = hashState(c.sim.saved());
+    expect(c.saves.account().gold).toBe(1);
+    c.tab.end();
+    door.failWrites = false;
+    const stored = whole(store.kept);
+    expect((await b.saves.retry()).saved).toBe(false);
+    expect(whole(store.kept)).toEqual(stored);
+    expect(b.saves.status()).toBe('cannotSave');
+    expect(b.saves.account().gold).toBe(11);
+    expect(web.holder()).toBeNull();
+    const again = await b.saves.open();
+    expect(again).toMatchObject({ status: 'saved', run: { kind: 'ready' } });
+    if (again.run.kind !== 'ready') throw new Error('No ride was offered.');
+    expect(hashState(again.run.state)).not.toBe(hashState(read.state));
+    expect(left).not.toBe(hashState(read.state));
+  }, LONG);
 
   it('a page that cannot save when asked lets go all the same and keeps in memory what the store lacks, for the export', async () => {
     const store = lastingStore();
