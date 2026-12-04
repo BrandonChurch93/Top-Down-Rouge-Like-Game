@@ -224,7 +224,8 @@ describe('the two doors of the big bodies', () => {
     expect(LINES.map((l) => [l.pack, l.look, l.form])).toEqual([['la1', 'enemy_la1_giant_boar_raider', 'giant'], ['la1', 'enemy_la1_siege_breaker_ogre', 'boss'], ['la1', 'enemy_la1_ironclad_captain', 'namedElite'], ['la1', 'enemy_la1_giant_gargoyle_hound', 'giant'], ['la1', 'enemy_la1_giant_battering_rammer', 'giant'],
       ['la2', 'enemy_la2_giant_briar_thrall', 'giant'], ['la2', 'enemy_la2_giant_dire_wolf', 'giant'], ['la2', 'enemy_la2_giant_barkskin_treant', 'giant'],
       ['la1', 'enemy_la1_houndmaster', 'namedElite'],
-      ['la3', 'enemy_la3_giant_bog_drowned', 'giant'], ['la3', 'enemy_la3_giant_marsh_leech', 'giant'], ['la3', 'enemy_la3_giant_mire_troll', 'giant']]);
+      ['la3', 'enemy_la3_giant_bog_drowned', 'giant'], ['la3', 'enemy_la3_giant_marsh_leech', 'giant'], ['la3', 'enemy_la3_giant_mire_troll', 'giant'],
+      ['la4', 'enemy_la4_giant_sand_skitterer', 'giant'], ['la4', 'enemy_la4_giant_jackal_raider', 'giant'], ['la4', 'enemy_la4_giant_sandstone_golem', 'giant']]);
     for (const line of LINES) expect(typeof line.painter(every)).toBe('function');
   });
   it('names to the game every line but those that wait for their pack, each with its reason', () => {

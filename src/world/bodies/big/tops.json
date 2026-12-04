@@ -144,6 +144,42 @@
    "topL": 2.38208,
    "sideL": 1.330199,
    "framesSha256": "0e93ebae2be221dd3b4684918a39640e4498e932b5d85c02f5b7e47639d32186"
+  },
+  "body-la4-giant-sand-skitterer": {
+   "look": "enemy_la4_giant_sand_skitterer",
+   "form": "giant",
+   "frames": 96,
+   "topPx": 502,
+   "topFrame": "edge-cry-tell-3",
+   "sidePx": 283,
+   "sideFrame": "edge-entry-1",
+   "topL": 1.768952,
+   "sideL": 0.997238,
+   "framesSha256": "42ae19ab6bdadeead08866535ba455ab659f7f52f56df5618908a6e665eafc7f"
+  },
+  "body-la4-giant-jackal-raider": {
+   "look": "enemy_la4_giant_jackal_raider",
+   "form": "giant",
+   "frames": 114,
+   "topPx": 577,
+   "topFrame": "edge-cutin-recovery-3",
+   "sidePx": 433,
+   "sideFrame": "edge-pounce-recovery-1",
+   "topL": 1.889292,
+   "sideL": 1.417788,
+   "framesSha256": "6ccf2f114698a7e5fc3680942c3aec0b5bf6c2a15c13f10a7600f337455065e5"
+  },
+  "body-la4-giant-sandstone-golem": {
+   "look": "enemy_la4_giant_sandstone_golem",
+   "form": "giant",
+   "frames": 99,
+   "topPx": 557,
+   "topFrame": "edge-slam-tell-3",
+   "sidePx": 328,
+   "sideFrame": "edge-death-3",
+   "topL": 2.501092,
+   "sideL": 1.472816,
+   "framesSha256": "ce0223634cb6828bf9e44186f35dd033122faa44273b4b5cc61d21eae777d539"
   }
  }
 }
