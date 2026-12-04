@@ -66,8 +66,16 @@ MEASURED, niced, one at a time:
   carried. tsc inside it printed nothing.
 - `31f2debbd2ea093462514328dec79b93fd441de6` (the merge of G's 69ef419d, which carries the 8): `npx tsc --noEmit
   -p .` printed nothing; `tests/ui tests/app tests/tools tests/packs tests/world/kit tests/engine-math.test.ts
-  tests/no-clock.test.ts`: 180 files, 180 passed; 2,151 tests: 2,149 passed, 0 failed, 2 skipped. A whole
-  `npm test` on this head: NOT RUN yet (it is run over the landed t36, as the lead's mail asks).
+  tests/no-clock.test.ts`: 180 files, 180 passed; 2,151 tests: 2,149 passed, 0 failed, 2 skipped.
+- Whole `npm test` on `a18a7ae8434aa06bf6283f05220b41215ac62b40` (31f2debb and this report; 9:37 to 9:57 PM MT):
+  exit 0; 760 files, 760 passed; 11,488 tests: 11,428 passed, 0 failed, 1 expected fail, 50 skipped, 9 todo.
+- THE HAND-IN (added 10:21 PM MT): `cfd43bb616569a618b17571bcf177cacd379b225`, the merge of the landed main 36e6bd11
+  (the lead's mail of 9:56 PM MT, T36) into a18a7ae8, nothing else. Whole `npm test` on it (9:58 to 10:20 PM MT):
+  exit 0; 780 files, 780 passed; 11,789 tests: 11,728 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo; tsc
+  inside it printed nothing; `npm run build` exit 0; `node tools/hostcheck.mjs` PASS. `node --test
+  pipeline/tests/`: NOT RUN on it (no composer code moved since CAP WIDE 1, where it ran: 157 pass). `git diff
+  --name-only origin/main -- research/ references/ game-plan/ prompts/ PLAN.md`: nothing. Mailed to the lead
+  10:21 PM MT and to G 9:59 and 10:22 PM MT. G's 3e380a56 and 1c9addbd (after his rev H) are not in it.
 - `npm run build` on 7887032cb: exit 0.
 
 ---
