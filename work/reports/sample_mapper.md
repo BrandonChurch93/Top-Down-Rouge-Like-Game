@@ -6,6 +6,218 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 9, Dec 3, 2026, 3:50 PM MT: the measure of (g), on the build as it stood and on the director's budget
+
+On rev 8 (e68685c7), with origin/main f7c9f80a merged in (b78a4777). `src/data/MANIFEST.json` not moved by
+me. No file of `src` changed; the enemies' agent's files untouched. The manager's BUILD-34 point 1 (iv), her
+BUILD-35 and the lead's word of 3:07 PM MT: "the measure of (g) with BUILD-35's lowest and highest minute,
+on the build as it stands and again on the enemies' agent's budget once you have read its diff."
+
+### What it holds
+
+- `tests/sim/enemies/formation.share.ts`: beside the share, for each ride: the requests, the brackets, the
+  grid's Bolts and the grid's Rams, each apart, by minute of the wave clock and as a rate; the lowest and
+  the highest single minute of each (`spanOf`, over the whole minutes with a carrier on the field); the
+  Acolytes' arrivals; the longest stretch without a bracket while Acolytes arrived and the same without a
+  request (`stretch`, `arrive`, `close`); the completed Hooks and the first Hooks of bodies that came in a
+  visible file; the director's own book of its budget where it keeps one (`state.director.own.fileBook`,
+  the enemies' agent's; null on a build without it).
+- `tests/sim/enemies/formation.share.test.ts`: 5 tests as it runs with the whole of the tests (the row read;
+  three rides of a minute: LA8.4 late, the level below the table's late and new; `spanOf`; the stretch; a
+  start of the grid). The hand's run (`FORMATION_SHARE=whole`) rides LA8.4, 7, 10 and the level below the
+  table's (LA8.3), the bed's two seeds, a new build and a late one, each level whole, and writes a line a
+  ride and a line a level and build. Numbers are written, none asserted, but one: where the director keeps
+  its book, no more brackets than places opened, and in no minute more than the row's upper number and the
+  rule's cap together (BUILD-34, "the brackets shown cannot pass the row's upper number in a minute";
+  BUILD-35, "no more brackets than the places open at its start plus those opened in it").
+
+### MEASURED: the two samples (16 rides each, 3:14 to 3:40 PM MT, side by side, niced)
+
+"Whole minutes" are the minutes of the wave clock that ran whole with a carrier of the rule on the field;
+the lowest and the highest single minute are read over them. The rate is over the ride's whole wave clock.
+
+A. THE BUILD AS IT STOOD (rev 8's tree, e68685c7 = main 3717e06c + my revs; no budget):
+
+| Level, build | whole minutes | requests a minute (lowest to highest minute) | brackets a minute (lowest to highest) | grid Bolts a minute (lowest to highest) | grid Rams a minute (lowest to highest) | entered of requests | longest stretch without a bracket / without a request, Acolytes arriving | first Hooks by a body that came in a file, of completed Hooks |
+|---|---|---|---|---|---|---|---|---|
+| LA8.4 new | 20 | 19.5 (12 to 32) | 14.2 (7 to 23) | 0.1 (0 to 1) | 0.0 (0 to 0) | 283 of 390 (72.6%) | 36.5 s / 5.2 s | 16 of 19 (84.2%) |
+| LA8.7 new | 19 | 24.8 (11 to 46) | 16.6 (8 to 25) | 0.0 (0 to 0) | 0.0 (0 to 0) | 323 of 481 (67.2%) | 33.2 s / 1.0 s | 13 of 18 (72.2%) |
+| LA8.10 new | 21 | 20.2 (11 to 28) | 15.4 (9 to 23) | 0.0 (0 to 0) | 0.0 (0 to 0) | 347 of 457 (75.9%) | 26.2 s / 5.7 s | 11 of 15 (73.3%) |
+| LA8.3 new | 0 | 44.0 (none whole) | 12.2 (none whole) | 0.0 (none whole) | 0.0 (none whole) | 20 of 72 (27.8%) | 16.2 s / 1.6 s | 9 of 35 (25.7%) |
+| LA8.4 late | 20 | 121.0 (31 to 204) | 42.4 (23 to 59) | 0.0 (0 to 0) | 0.0 (0 to 0) | 848 of 2420 (35.0%) | 9.5 s / 2.0 s | 0 of 0 (none) |
+| LA8.7 late | 20 | 124.3 (46 to 230) | 45.6 (29 to 58) | 0.1 (0 to 1) | 0.0 (0 to 0) | 913 of 2485 (36.7%) | 7.3 s / 1.8 s | 0 of 0 (none) |
+| LA8.10 late | 30 | 122.6 (45 to 226) | 41.9 (34 to 58) | 0.9 (0 to 15) | 0.0 (0 to 0) | 1257 of 3679 (34.2%) | 8.8 s / 2.0 s | 0 of 2 (0.0%) |
+| LA8.3 late | 16 | 169.4 (67 to 339) | 16.5 (11 to 27) | 0.0 (0 to 0) | 1.6 (0 to 16) | 277 of 2848 (9.7%) | 11.7 s / 2.0 s | 0 of 0 (none) |
+
+Brackets by whole minute, a ride (seed 20261202; 20261203): LA8.4 new 17 7 23 10 12 20 12 9 14 13; 22 8 16
+12 13 20 13 13 17 12. LA8.7 new 21 13 20 13 9 10 21 21 20; 21 12 18 8 20 22 25 15 14 12. LA8.10 new 21 11 18
+11 9 23 16 20 13 10 16; 23 10 14 14 10 19 10 10 17 18. Late: 23 to 59 in every minute of the three levels.
+
+B. THE ENEMIES' AGENT'S BUDGET (origin/agent/enemies-budget 20e5f2f9, its tree with this helper and test
+laid over; b49fe855 read in rev 8's entry):
+
+| Level, build | whole minutes | requests a minute (lowest to highest minute) | brackets a minute (lowest to highest) | grid Bolts a minute (lowest to highest) | grid Rams a minute (lowest to highest) | entered of requests | longest stretch without a bracket / without a request, Acolytes arriving | first Hooks by a body that came in a file, of completed Hooks |
+|---|---|---|---|---|---|---|---|---|
+| LA8.4 new | 20 | 9.3 (7 to 12) | 7.8 (6 to 10) | 0.1 (0 to 1) | 0.0 (0 to 0) | 157 of 187 (84.0%) | 30.6 s / 28.0 s | 4 of 23 (17.4%) |
+| LA8.7 new | 16 | 8.7 (5 to 11) | 7.3 (3 to 8) | 0.1 (0 to 1) | 0.0 (0 to 0) | 124 of 148 (83.8%) | 47.0 s / 18.1 s | 3 of 22 (13.6%) |
+| LA8.10 new | 21 | 8.8 (7 to 11) | 7.7 (5 to 9) | 0.0 (0 to 0) | 0.0 (0 to 0) | 167 of 190 (87.9%) | 43.4 s / 43.3 s | 3 of 23 (13.0%) |
+| LA8.3 new | 0 | 44.0 (none whole) | 12.2 (none whole) | 0.0 (none whole) | 0.0 (none whole) | 20 of 72 (27.8%) | 16.2 s / 1.6 s | 9 of 35 (25.7%) |
+| LA8.4 late | 20 | 8.9 (8 to 11) | 8.0 (8 to 8) | 0.4 (0 to 3) | 0.0 (0 to 0) | 160 of 178 (89.9%) | 16.1 s / 8.3 s | 0 of 1 (0.0%) |
+| LA8.7 late | 20 | 8.9 (8 to 11) | 8.0 (7 to 9) | 0.4 (0 to 3) | 0.0 (0 to 0) | 160 of 179 (89.4%) | 15.0 s / 8.0 s | 0 of 2 (0.0%) |
+| LA8.10 late | 30 | 8.7 (8 to 11) | 8.0 (7 to 9) | 2.9 (0 to 49) | 0.0 (0 to 0) | 240 of 262 (91.6%) | 17.5 s / 9.9 s | 0 of 7 (0.0%) |
+| LA8.3 late | 16 | 161.6 (67 to 287) | 17.4 (11 to 27) | 0.0 (0 to 0) | 1.6 (0 to 16) | 292 of 2717 (10.7%) | 11.7 s / 2.0 s | 0 of 0 (none) |
+
+Brackets by whole minute, a ride (seed 20261202; 20261203): LA8.4 new 8 8 8 8 7 9 8 8 8 6; 8 8 8 6 10 7 9 8
+8 7. LA8.7 new 8 7 8 8 6 8 8 8 7 5; 8 8 8 8 3 8 (death at 415 s). LA8.10 new 7 8 9 8 8 8 7 9 8 7 8 7; 8 8 8
+8 8 7 8 5 9. LA8.4 late 8 in each of the 20 minutes. LA8.7 late 8 in 16 of 20, 7 twice, 9 twice. LA8.10
+late 8 in 28 of 30, 7 once, 9 once. Of the 127 whole minutes of the table's levels: 9 above eight (the
+highest 10, once), 1 below four (3, once).
+
+The director's book beside my count, a ride (the table's levels; on LA8.3 the director keeps none):
+
+| Ride | end, wave | requests | brackets | places opened | dropped | asked | entered | fallen back | held | open at end |
+|---|---|---|---|---|---|---|---|---|---|---|
+| LA8.4 new 20261202 | clear, 600 s | 96 | 78 | 79 | 1 | 96 | 78 | 17 | 1 | 0 |
+| LA8.7 new 20261202 | clear, 600 s | 92 | 73 | 74 | 6 | 92 | 73 | 19 | 0 | 1 |
+| LA8.10 new 20261202 | death, 723 s | 108 | 94 | 97 | 0 | 108 | 94 | 14 | 0 | 3 |
+| LA8.4 new 20261203 | clear, 600 s | 91 | 79 | 79 | 1 | 91 | 79 | 12 | 0 | 0 |
+| LA8.7 new 20261203 | death, 415 s | 56 | 51 | 51 | 5 | 56 | 51 | 5 | 0 | 0 |
+| LA8.10 new 20261203 | death, 572 s | 82 | 73 | 74 | 3 | 82 | 73 | 9 | 0 | 1 |
+| LA8.4 late 20261202 | clear, 600 s | 87 | 80 | 80 | 0 | 87 | 80 | 7 | 0 | 0 |
+| LA8.7 late 20261202 | clear, 600 s | 89 | 80 | 80 | 0 | 89 | 80 | 9 | 0 | 0 |
+| LA8.10 late 20261202 | clear, 900 s | 129 | 120 | 120 | 0 | 129 | 120 | 9 | 0 | 0 |
+| LA8.4 late 20261203 | clear, 600 s | 91 | 80 | 80 | 0 | 91 | 80 | 11 | 0 | 0 |
+| LA8.7 late 20261203 | clear, 600 s | 90 | 80 | 80 | 0 | 90 | 80 | 10 | 0 | 0 |
+| LA8.10 late 20261203 | clear, 900 s | 133 | 120 | 120 | 0 | 133 | 120 | 13 | 0 | 0 |
+
+### What the numbers say (MEASURED; the reading of the row is the manager's)
+
+1. BRACKETS A MINUTE (the row: 4 to 8). No budget: 14.2 to 16.6 on the new build, 41.9 to 45.6 on the late
+   one; every whole minute but three above eight. Budget: 7.3 to 7.8 new, 8.0 late; single minutes 3 to 10.
+   The law (in no minute more than the row's upper number and the cap together; no more brackets than
+   places opened) held in all 12 rides of the table's levels.
+2. MY COUNT AND THE DIRECTOR'S BOOK AGREE: in all 12 rides `asked` is my requests and the book's `entered`
+   is my entered, to the file (the last column pair above); entered + fallen back + held = asked.
+3. THE SHARE ENTERED (the row: 65 to 85% of requests). No budget: 67.2 to 75.9% new, 34.2 to 36.7% late.
+   Budget: 83.8 to 87.9% new, 89.4 to 91.6% late: ABOVE the row's 85% on four of the six, since the director
+   now asks little more than it has places for (on the late build 7 to 13 fall back of 87 to 133 asked).
+4. THE LONGEST STRETCH WITHOUT A BRACKET while Acolytes arrived (l.535: "repeated droughts over 30 s while
+   carriers are present"). No budget: 26.2 to 36.5 s new, 7.3 to 9.5 s late. Budget: 30.6, 47.0 and 43.4 s
+   new (2 to 6 Acolytes arrived in the stretch: the new build kills nothing, the field stands at its cap of
+   bodies and few arrive); 15.0 to 17.5 s late.
+5. THE FIRST HOOKS by a body that came in a file (l.535: starting target 25 to 45% of completed Hooks). No
+   budget, new: 72.2 to 84.2% (40 of 52). Budget, new: 13.0 to 17.4% (10 of 68): BELOW the target; the bodies
+   that came in a file are 133 to 240 of 323 to 647 arrived, where they were 323 to 457 of 445 to 635. Late
+   build, either tree: 10 Hooks or fewer completed over all six rides (the late build kills an Acolyte
+   before its Hook ends), none a filed body's first: NOT MEASURABLE on that build. The counts are thin.
+6. THE GRID'S BOLTS AND RAMS: next to none on the sampled levels (0 to 3 Bolts in a minute, no Ram), and the
+   reason is the waves' plan, not the count. MEASURED from the director's minute plan: on LA8.4 and LA8.7 the
+   waves' minutes name no Choir Cantor and no Dawn Lancer; on LA8.10 the Cantor comes in the last minute
+   alone (13 and 15 grid Bolts there without the budget, 49 and 37 with it) and no Lancer. The count itself counts: LA8.3 late shows 10 to 16 grid Rams in
+   its minute 4 (the Lancer's lesson). So the row's first share (65 to 85% of completed Cantor and Lancer
+   attacks on the grid) has nothing to be sampled from on levels 4 and 7 and one minute on level 10.
+7. THE LEVEL BELOW THE TABLE'S (LA8.3, cap one): 12.2 brackets a minute new (two rides of 46 and 52 s, no
+   whole minute), 16.5 to 17.4 late (single minutes 11 to 27), 9.7 to 27.8% entered: untouched by the budget.
+   MEASURED on 20e5f2f9 with the director's index.ts of 9e872630 (the budget off, the rest of its tree):
+   the LA8.3 late ride of seed 20261203 is the budget tree's line to every number, and the LA8.4 new ride of
+   seed 20261202 is tree A's line to every number. So what parts A from B on the table's levels is the
+   budget; what parts them on LA8.3 late (seed 20261203, from its minute 7) is the rest of that tree
+   (ENEMIES 21 and 22, not yet on main).
+
+### MEASURED: the tests
+
+- The measure's helper as handed in against the one the samples ran on: the ride LA8.4 new 20261202 on
+  20e5f2f9, whole: the same line but for " (of 1012 bodies)", a word added since.
+- Rule-offs on this rev's helper: the 14 of the measure (a minute without a carrier in the span, the cut
+  minute in it, the ending file's bodies in the stretch, a stretch from the last arrival, the shorter
+  stretch over the longer, no arrival seen, an arrival every tick, no Hook read, a Hook every tick of a
+  recovery, no body filed, every Hook credited, every body filed, a minute's ticks not counted, a grid start
+  every tick): 14 of 14 red. Rev 6's 9 of the count: 9 of 9 red. None by a time limit (13 s a run of 36 s).
+- The file alone: 5 tests, 5 passed; the three rides 7.6 to 8.0 s (the raised limit's comment says so).
+- On this rev's tree: `tests/sim/enemies` + `tests/sim/director`: 90 files, 1,515 tests, 1,515 passed, 0
+  failed, 0 skipped (3:47 to 3:49 PM MT, alone). `npx tsc --noEmit -p .` 0 lines. `npm run build` exit 0.
+- The whole `npm test`: NOT RUN on this rev before the mail (two files of tests moved). OWED: a whole run on
+  a never-pushed scratch of trial/t34 5e001e6f + this rev (the lead's word of 3:40 PM MT); its counts go to
+  the lead when it ends.
+
+### PICKS (5, all in `tests/sim/enemies/formation.share.ts`; each marked there with its line)
+
+1. A stretch runs from one bracket's first tick to the next one's (before any: from the first Acolyte's
+   arrival; after the last: to the last arrival) and counts only when an Acolyte arrived in it that is not
+   of the file that ends it (BUILD-34 (g) names the stretch and not its ends).
+2. The lowest and the highest single minute are read over the whole minutes with a carrier on the field
+   (l.535: "never ... minutes without a carrier scheduled"; BUILD-35).
+3. The one level of 1 to 3: the last on which the director sends files, LA8.3 (rev 8's pick).
+4. The share of first Hooks is read over the completed Hooks of the file's carriers (l.535, "For Acolytes").
+5. A body "entered in a visible file" when it marched in a file on a tick that file's bracket stood.
+
+### NOT DONE
+
+- The grid's share of the Cantor's and the Lancer's attacks (the row's first share) is not counted: see 6.
+- The law of the brackets is asserted only where the director keeps its book (my branch holds no budget;
+  an unconditional law would be red on main today). When the budget is on main, the condition goes.
+- The attack beats of the two rules (see the questions): not in this rev.
+
+### QUESTIONS, each with my pick
+
+1. THE CANTOR AND THE LANCER ARE NOT IN THE WAVES of LA8.4 and LA8.7 and come in one minute of LA8.10 (6):
+   the row's first share cannot be sampled on "levels 4, 7 and 10". Mine is the count, the waves are the
+   enemies' agent's and the plan's. MY PICK: I change nothing and count the grid's share on the levels where
+   they come (their lesson minutes on LA8.2 and LA8.3 and LA8.10's last minute) if the manager wants it.
+2. THE SOUND'S BEATS OF THE TWO RULES (the enemies' agent's finding of 3:03 PM MT, and one more I found
+   beside it): `src/data/sound-triggers.json` keys E096 (the file's march, a loop) by the attack beat
+   `enemy_la8_marble_acolyte|Geometric Formation|tell` and ends it by `...|end` (`sound-ends.json`), and
+   A062 (a false copy pops) by `*|Fae Glamour|strike`. Neither `formation.ts` nor `glamour.ts` sends an
+   attack beat today, so neither cue plays. MY PICK, built next as rev 10 in my two files alone (the
+   contract's `attackBeat`, no bag word): the file's bracket sends `tell` when it is laid and `end` when the
+   file is let go or its bracket fades, with the id of the body that sent the tell; the Glamour sends
+   `strike` where a false copy pops.
+
+## LAND RULES 7-8 rev 8, Dec 3, 2026, 3:10 PM MT: the share's test holds on the director's budget of the files
+
+On rev 7 (2bb3e75b). `src/data/MANIFEST.json` not moved by me. No file of `src` changed; D's files untouched.
+
+WHY: the enemies' agent's mail of 3:03 PM MT: on its budget (b49fe855, origin/agent/enemies-budget
+20e5f2f9; the manager's BUILD-34 point 1 and BUILD-35) my test `formation.share.test.ts` went red in the
+minute of LA8.4: "expected 8 to be less than 8". The director there asks 8 files and all 8 enter, so
+`entered < requests`, `why.cap > 0` and `why.atBirth < why.cap` no longer hold on the table's levels. That
+is the budget working, not a fault of the count. The enemies' agent hands in when this mend is on my branch.
+
+### What it holds
+
+- `tests/sim/enemies/formation.share.ts`: `lowLevel()` (new): one level below the table's levels, the last
+  on which the director sends files (the director's own `fileBody`). PICK (BUILD-34 (g): "one level of 1 to
+  3, where the cap is one"; which one is not said): the last, the most bodies taught.
+- `tests/sim/enemies/formation.share.test.ts`: the minute of the sample's first level asks only that the
+  director sent files, that some entered and that a file of the card's most bodies was among them (how many
+  it asks there is the director's budget). The refusals (entered fewer than requested, the cap read full,
+  fewer free places at birth than full caps) are asked of a minute of `lowLevel()`, where the director asks
+  a file of every arrival on any build of it. The raised limit's comment holds the new seconds (6.0 s, two
+  rides).
+
+### MEASURED
+
+- On this rev's tree (no budget): the file 2 tests, 2 passed. On the enemies' agent's 20e5f2f9 (the
+  budget; its tree with these two files laid over): 2 tests, 2 passed.
+- The 9 rule-offs of the count (rev 6's), on this rev's tree: 9 of 9 red.
+- `tests/sim/enemies` + `tests/sim/director`: 86 files, 1,343 tests, 1,343 passed, 0 failed, 0 skipped
+  (3:08 to 3:10 PM, alone). `npx tsc --noEmit -p .` 0. The whole `npm test` not run on this rev (two files
+  of tests moved; the trial judges).
+
+### READ: the enemies' agent's budget, b49fe855 (its diff, before it is handed in)
+
+- It reads my rule's answer by the bracket's `own.rule` and `own.file`, not spent: those are the keys the
+  bracket carries (`formation.ts`, tested), and no other hazard of the rule carries `own.file`.
+- Its timing ("no bracket a whole move after a body of the file came into view: fallen back") fits the rule:
+  the bracket rises in the rule's first tick after a marching body's first tick in view, and every body of
+  a director's file marches or none does. STATED from the code of both; the count will hold it (my count's
+  entered beside the book's, in the measure of (g)).
+
+### NOT DONE
+
+- The measure of (g) with BUILD-35's lowest and highest minute (written in my working copy; the grid's
+  Bolts and Rams read nought in the first minutes of LA8.4 and LA8.10 and are not yet proven to count).
+
 ## LAND RULES 7-8 rev 7, Dec 3, 2026, 3:02 PM MT: the land asked first (on a land a rule is not of, nothing is asked of a body)
 
 On rev 6 (68de3c38). `src/data/MANIFEST.json` not moved by me. D's files untouched (`landrule.ts`,

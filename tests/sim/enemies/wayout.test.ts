@@ -115,6 +115,52 @@ describe('Keep a way out: a card of the module\'s own', () => {
     expect(e.ai['way']).toBeUndefined();
   });
 
+  it('a body whose start is delayed goes on in pursuit, and each asks again on its own clock (l.38: "Waiting bodies continue to reposition, never all queue on the same reset")', () => {
+    // The manager's BUILD-32B 4 (b), the first line owed. Two Boar Raiders where their card's "When" holds,
+    // the second set down on the tick after the first was refused, a body's width beside it.
+    const bed = makeBed();
+    const way = double(bed, () => undefined);
+    way.open = () => false;
+    const near = boar(bed, 'regular');
+    until(bed, () => way.asks.length > 0);
+    const first = bed.state.clock.tick;
+    bed.step();
+    const far = boar(bed, 'regular', near.radius + near.radius);
+    const asked = new Map<number, number[]>([[near.id, [first]], [far.id, []]]);
+    const walked = new Map<number, number>([[near.id, 0], [far.id, 0]]);
+    const rounds = 4;
+    const watch = (): void => {
+      for (const e of [near, far]) {
+        // A refusal writes its next asking into the body's own bag, one step of the probe on: the ticks on
+        // which this body asked.
+        if (e.ai['wayNext'] === bed.state.clock.tick + probeTicks(bed)) asked.get(e.id)!.push(bed.state.clock.tick);
+        expect([e.ai['st'], hazardsOf(bed, e).length, e.ai['place']]).toEqual(['move', 0, undefined]);
+        if (e.ai['way'] !== undefined && (e.pos.x !== e.prev.x || e.pos.y !== e.prev.y)) walked.set(e.id, walked.get(e.id)! + 1);
+      }
+    };
+    for (let i = graceTicks(bed) + bed.ctx.ticks(proseNumber('lesson_beat_s')); i > 0 && asked.get(far.id)!.length <= rounds; i--) {
+      bed.step();
+      watch();
+    }
+    const a = asked.get(near.id)!;
+    const b = asked.get(far.id)!;
+    expect(b.length).toBe(rounds + 1);
+    expect(a.length).toBeGreaterThan(rounds);
+    // Each on its own clock: every later asking one step of the probe after that body's last.
+    for (const ticks of [a, b]) for (let i = 1; i < ticks.length; i++) expect(ticks[i]! - ticks[i - 1]!).toBe(probeTicks(bed));
+    // Not on one reset: the second body's askings follow its own first, a tick and its arrival's grace after
+    // the first body's, and the two never fall on one tick unless the probe's step divides that.
+    expect(b[0]!).toBeGreaterThan(a[0]!);
+    const together = a.filter((t) => b.includes(t)).length;
+    expect(together > 0).toBe((b[0]! - a[0]!) % probeTicks(bed) === 0);
+    // Told as delayed once each, and nothing else.
+    expect(way.told).toEqual(['delayed', 'delayed']);
+    expect(wayHeld(bed.state)).toBe(asked.size);
+    // They reposition meanwhile: a body walked on while its start was held.
+    expect(walked.get(near.id)! + walked.get(far.id)!).toBeGreaterThan(0);
+    console.log(`Keep a way out, the delayed bodies: the first asked at ticks ${a.join(', ')}; the second at ${b.join(', ')}; ticks walked while held: the first ${walked.get(near.id)}, the second ${walked.get(far.id)}`);
+  });
+
   it('gives a held start up on the tick its body asks no more, and when its body is gone: cancelled, once', () => {
     for (const how of ['out of range', 'killed'] as const) {
       const bed = makeBed();
@@ -399,6 +445,30 @@ describe('Keep a way out: the hands', () => {
     if (scene.shape === 'within') for (const h of seen) expect(laid.some((l) => within(l.shape, h.shape)), `${h.attack} lies in a shape asked`).toBe(true);
     // And every hazard that can hurt was asked for.
     for (const h of seen) expect(laid.some((l) => l.from === h.liveAt && l.to === h.endAt), `${h.attack} live from ${h.liveAt} was asked`).toBe(true);
+  });
+
+  it('a Fan Shot asks for its whole fan in one asking, and with none the whole fan waits: never a ray alone (l.254: "postpone the whole fan if the combined path lacks a safe route")', () => {
+    // The manager's BUILD-32B 4 (b), the second line owed: the card's own answer is the one played. The first
+    // askings are refused, as many as the fan has rays; then a way out is given.
+    const heading = 'Fan Shot, elite Skirmisher';
+    const rays = num(heading, 'rays');
+    const { bed, asks } = asking((nth) => nth >= rays);
+    const e = shooter('elite')(bed, heading);
+    const harmful = (): number => bed.hazardsOf(e).filter((h) => h.phase !== 'spent' && h.own['effect'] !== 'none').length;
+    const laidAt: number[] = [];
+    for (let i = bed.ctx.ticks(bed.data.number('gold_runner_escape_s')); i > 0 && laidAt.length === 0; i--) {
+      bed.step();
+      if (harmful() > 0) laidAt.push(bed.state.clock.tick);
+      // While refused: no ray, no wind-up.
+      else expect(e.ai['st'] === 'tell' || e.ai['st'] === 'strike').toBe(false);
+    }
+    expect(asks.length).toBe(rays + 1);
+    // Every asking is for the whole fan: as many shapes as the card has rays, before any mark.
+    for (const a of asks) expect([a.by, a.laid.length, a.hazards]).toEqual(['place', rays, 0]);
+    // On the tick a way out is given, the whole fan rises together.
+    expect(laidAt).toEqual([asks[asks.length - 1]!.tick]);
+    expect(harmful()).toBe(rays);
+    console.log(`Keep a way out, the Fan Shot: ${asks.length} askings of ${rays} shapes each at ticks ${asks.map((a) => a.tick).join(', ')}; rays laid while refused 0; all ${harmful()} laid at tick ${laidAt[0]}`);
   });
 
   it('a Toad asks for its glob\'s lane, and for its pool where the glob stops, before the ring: with none there is no pool', () => {
