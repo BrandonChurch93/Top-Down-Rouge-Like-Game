@@ -10,6 +10,14 @@ import { levelsOfData } from '../../tools/lib/gate2.mjs';
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const real = () => JSON.parse(readFileSync(join(ROOT, 'config/showcase.json'), 'utf8'));
+/**
+ * The limit of the test that makes the tools' whole env (tools/config-env.mjs reads the repo: the approved
+ * references by their sums, the data, git), in ms: a loaded machine's, no number of the game. It took 1,760 ms in a
+ * whole npm test that ran alone (Dec 3, 2026, on trial/t34's tip), against vitest's own 5,000 ms; tests of
+ * tests/tools ran about ten times their time alone in a whole run under load. The limit is a minute: it only keeps
+ * a read that hangs from holding the run.
+ */
+const ENV_LIMIT_MS = 60 * 1000;
 
 function env(over: Record<string, unknown> = {}) {
   return {
@@ -66,5 +74,5 @@ describe('the config validator: a view\'s level', () => {
     const cfg = real();
     cfg.units.sample.views.still1.level = made.levelIds?.[0];
     expect(validateConfig(cfg, made as never).errors.filter((x: string) => x.includes('.level'))).toEqual([]);
-  });
+  }, ENV_LIMIT_MS);
 });
