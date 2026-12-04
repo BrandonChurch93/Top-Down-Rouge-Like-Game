@@ -155,7 +155,9 @@ export interface Host {
    * A hand asks it once its card is ready but for the feet's own "When", the place and the way out.
    * 'none': no rule took the tick, the hand goes on as ever. 'step': a rule took the body's place and began
    * a step; the hand does nothing more and says `busy`. 'wait': a rule took the tick with no place (it
-   * waits for one); the hand begins no card on this tick and moves as ever.
+   * waits for one); the hand begins no card on this tick and moves as ever, but a hand that would hold its
+   * distance goes on toward the rider instead (the Skirmisher in its band: the lead's ruling of Dec 4, 2026,
+   * 6:12 AM MT, "the carrier goes on approaching until the point is in range").
    */
   ruleStart?(e: Enemy, ready: () => readonly Laid[] | null): 'none' | 'wait' | 'step';
   /**
