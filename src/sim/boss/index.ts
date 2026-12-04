@@ -13,7 +13,7 @@ import type { SettingName } from '../../data/index';
 import type { AnyShape, Barrier, BossFight, BossModule, Bounds, Ctx, DamageClass, DataId, Departure, Enemy, EnemyHit, EnemyHitResult, Hazard, Shape, Solid, SolidHit, SolidShape, State, Tick, Vec } from '../contract/index';
 import { beatsBegin, kitCodeOf, kitNameOf, sayAct, sayMarks, sayMoment } from './beats';
 import type { BeatsOwn, Playing } from './beats';
-import { bodyIdOf, bossHealth, giantOf, kindOf, kitOf } from './kit';
+import { bodyIdOf, bossHealth, giantGait, giantOf, kindOf, kitOf } from './kit';
 import type { AttackTimes, BossKind, GiantOf, Kit, LungeLane } from './kit';
 import type { Interlude } from './beat';
 import { laneBox, laneKept, laneTold } from './lane';
@@ -2283,7 +2283,20 @@ function frozen(state: State, fight: BossFight, boss: Enemy): boolean {
 }
 
 /**
- * Walk at the rider (Walk), held inside the ring; round a solid that stands in the way (wayRound).
+ * The speed a body of the frame walks at, in L a second. A Breaker walks at Walk. A giant comes at the rider
+ * at the gait its card names, Walk where its card names none (giantGait of kit.ts; the lead's ruling of Dec 4,
+ * 2026, 5:42 AM MT). In a rest "The boss stands or walks at Walk and does not attack" (ENEMIES-bosses.md
+ * l.135), and a giant "run[s] every boss rule of section 1" (l.601): there a giant walks at Walk "and never
+ * faster than its card's gait: the Golem rests at Slow" (the manager's BUILD-48, Dec 4, 2026).
+ */
+function paceOf(state: State, kit: Kit, own: BossOwn): number {
+  if (own.kind !== 'giant' || own.giant === '') return kit.walkLs;
+  const gait = kit.gaitLs[giantGait(state.meta.level.land, own.giant)];
+  return own.phase === 'rest' ? Math.min(kit.walkLs, gait) : gait;
+}
+
+/**
+ * Walk at the rider (at paceOf), held inside the ring; round a solid that stands in the way (wayRound).
  */
 function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const kit = kitFor(state, ctx);
@@ -2294,7 +2307,7 @@ function walk(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
   const reach = boss.radius + ctx.data.number('rider_body_radius_L');
   const room = away - reach;
   if (room <= 0) return;
-  const stride = Math.min(room, (kit.walkLs * boss.slowMult) / ctx.data.stepHz);
+  const stride = Math.min(room, (paceOf(state, kit, own) * boss.slowMult) / ctx.data.stepHz);
   const from = { x: boss.pos.x, y: boss.pos.y };
   // A solid prop stops its body as it stops every ground body's (BALANCE-feel.md l.326; LR71): the step is
   // slid past the solid it would enter, by the contract's one helper.

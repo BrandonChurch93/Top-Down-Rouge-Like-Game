@@ -67,6 +67,8 @@ export interface Kit {
   reviveRestS: number;
   /** Walk, in L a second, and the leading edge of a travelling body. */
   walkLs: number;
+  /** The gaits a giant's card can name (giantGait), each in L a second: `speed_slow`, `speed_walk`, `speed_run` of the riding speed. */
+  gaitLs: Record<Gait, number>;
   /** A ground body's feelers (BALANCE-feel.md l.331): how far ahead they run, in L, and how many they are. */
   feelerAheadL: number;
   feelerRays: number;
@@ -321,6 +323,11 @@ export function kitOf(data: SimData, land: number): Kit {
     firstLoopExtraTellS: n('boss_first_loop_extra_tell_s'),
     reviveRestS: n('revive_boss_rest_s'),
     walkLs: n('speed_walk') * n('knight_ride_speed_L_s'),
+    gaitLs: {
+      slow: n('speed_slow') * n('knight_ride_speed_L_s'),
+      walk: n('speed_walk') * n('knight_ride_speed_L_s'),
+      run: n('speed_run') * n('knight_ride_speed_L_s'),
+    },
     feelerAheadL: proseNumber('ground_enemy_feeler_ahead_L'),
     feelerRays: proseNumber('ground_enemy_feeler_rays'),
     leadingEdgeL: n('boss_leading_edge_L'),
@@ -475,6 +482,36 @@ export function bodyIdOf(data: SimData, land: number, name: string): DataId {
  */
 export const GIANTS = ['Swarmer', 'Pack Flanker', 'Charger', 'Heavy'] as const;
 export type GiantOf = (typeof GIANTS)[number];
+
+/** A gait a giant's card names: the plan's Slow, Walk and Run (`speed_slow`, `speed_walk`, `speed_run`). */
+export type Gait = 'slow' | 'walk' | 'run';
+
+/**
+ * The gait each giant's card names, by land and by the regular the giant is made of (the lead's ruling of
+ * Dec 4, 2026, 5:42 AM MT, point 5: "The card's gait where a card names one (LA4 l.246 the Golem at Slow,
+ * l.225 the Jackal at Run, l.204 the Skitterer at Walk); where a card names none, Walk as today"; the
+ * manager's BUILD-48). A word of the card, no number: its line of body and gait in game-plan/boss-cards/.
+ * tests/sim/boss/giant-gait.test.ts reads every giant's card and holds this table to the cards.
+ * PICK (game-plan/boss-cards/LA1-borderland-keep.md l.201 "runs at the rider in a crouched lope";
+ * LA7-gloaming-glade.md l.220 "runs in a low springing lope"; LA1 l.188, LA7 l.207 and l.234, LA8 l.212
+ * "Walks at the rider"): a card names a gait where its line of body and gait holds the gait's own name as the
+ * plan writes the gaits, Slow, Walk or Run, a whole word with its capital. The cards of lands 2, 3 and 4 do.
+ * The cards of lands 1, 5, 6, 7 and 8 hold no such word, so their giants walk at Walk as before, the two
+ * hounds that "run" in small letters among them. To undo: a row here for the land.
+ */
+const GIANT_GAITS: Partial<Record<number, Partial<Record<GiantOf, Gait>>>> = {
+  // LA2-blackwood-weald.md l.186 "jerky Walk", l.196 "wide Run arcs", l.205 "Slow shuffling square steps".
+  2: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'slow' },
+  // LA3-blighted-mire.md l.187 "shuffling Walk", l.196 "Run by drawing tail to mouth", l.206 "Slow wade".
+  3: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'slow' },
+  // LA4-scorched-wastes.md l.204 "Travels at Walk", l.225 "Travels at Run", l.246 "Travels at Slow".
+  4: { Swarmer: 'walk', 'Pack Flanker': 'run', Heavy: 'slow' },
+};
+
+/** The gait a giant's card names; Walk where its card names none. */
+export function giantGait(land: number, giant: GiantOf): Gait {
+  return GIANT_GAITS[land]?.[giant] ?? 'walk';
+}
 
 /** Which giant a row of a level names: the first of its roles that is built; null where none is. */
 export function giantOf(row: { giantOf?: string[] }): GiantOf | null {
