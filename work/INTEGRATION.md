@@ -1007,3 +1007,12 @@ MEASURED on THE LANDED MERGE (this commit's tree):
 - This rev touches no file the landing made anew (`replays/`, `judged/`, `config/showcase.json`, `bots/out/`, `tests/sound/owed.json`, `tests/engine-math-owed.json`, `pipeline/PICTURE-MEMORY.tsv`, `src/data/`), so by the wait rule no whole run was made on this tree.
 
 NOT DONE: the flip of `Hazard.shape` (a branch of its own, never handed in, with its table); `eventNotHeld`, the gate's words and the scene's two optional words (each a rev of its own after this hand-in).
+
+## For the knight's trial: the form of the safety's ring (`agent/contract-knight`, on `155b71f2`; Dec 4, 2026, 03:52 AM MT)
+
+`RiderItemForm = '' | 'safetyRing'` (`src/contracts/world.ts`, lent by the lead by name for this one word; R86, the knight's painter's ask and its pick of the word; the lead's order of 3:48 AM MT): the forms of an item of kind rider. '' is the knight's own item; `safetyRing` is the one item more that R85 orders of the scene, among the floor paint, while the knight's own item says the state `risen`. A reader that wants the knight's own item asks kind rider and not this form. `WorldItem.form` stays a string, as every kind's form is.
+
+- Red first by tsc: `tests/sim/contract/world-rider-form.test.ts` (2 tests) gave 1 line (TS2305) before the word, 0 after.
+- A branch of its own on the walls' hand-in, so that the knight's trial takes it without the rest of `agent/contract-t39`; it is merged into `agent/contract-t39` as well.
+
+NOT DONE: the scene's item and its readers' mend (the scene's rev); the knight's painter's read.
