@@ -62,6 +62,7 @@ const HELD: Record<string, string> = {
   'marksman-la2.ts': 'Thorn Stakes',
   'marksman-la3.ts': 'Acid Backwash',
   'marksman-la6.ts': 'Slag-Fused Groove',
+  'marksman-la7.ts': 'Follow Her Through',
   'marksman-la8.ts': 'Fixed Angles',
   'bombardier-la1.ts': 'Hold Still',
   'bombardier-la2.ts': 'Backdraft Bloom',
