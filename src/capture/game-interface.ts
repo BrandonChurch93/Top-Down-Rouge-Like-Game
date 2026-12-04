@@ -25,6 +25,9 @@
 //   window.showcase.soundCounts()                how often each sound event fired
 //   window.showcase.setDiagnostic(name)          the level scene's diagnostic view (Game.setDiagnostic), there only
 //                                                where the app's Game has the call
+//   window.showcase.setFlashing(word)            the setting Flashing set (the app tells the scene at the next drawing)
+//   window.showcase.flashing()                   its choices, and the word the scene was last told; both there only
+//                                                where the app's Game has the calls
 //   window.showcase.renderGame(options?)         draws one picture of the game, the interface on or off
 //   window.showcase.gamePng(options?)            the same, and resolves to the picture as a PNG data address
 //   window.showcase.info()                       Phase 0's, with `game`: the screen, the layout, the run, the
@@ -140,6 +143,15 @@ export interface GameCalls {
    * The call is on the interface only where the app's Game has it, so that a tool can ask before it calls.
    */
   setDiagnostic?(name: string): void;
+  /**
+   * The setting Flashing (game-plan/GAME-PLAN-settings.md l.36), set as a player sets it: the app tells the scene
+   * its word at the next drawing (kit/REQUESTS.md, the giants' painter's request; the lead's word of Dec 4, 2026,
+   * 1:29 AM MT). A word that is none of the Game's choices is refused by name. `flashing()` gives the choices
+   * and the word the scene was last told, null before the first telling or where the Game does not report it.
+   * Both calls are on the interface only where the app's Game has them, so that a tool can ask before it calls.
+   */
+  setFlashing?(word: string): void;
+  flashing?(): { choices: string[]; told: string | null };
   queueInputs(inputs: readonly InputEvent[]): void;
   seedNextRun(seed: number): void;
   advance(steps: number): RunNow | null;
@@ -289,6 +301,18 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
   }
 
   /**
+   * The Game's calls for the setting Flashing, or null where it has none.
+   * PICK (src/contracts/game.ts names no call for a setting of the picture; the app's own Game has them,
+   * src/app/game.ts l.73 to l.74, `flashings` and `setFlashing`, and its door to the world reports the word
+   * told, `world().flashing`): they are asked where the Game has them, as setDiagnostic is.
+   */
+  type FlashingGame = { flashings(): string[]; setFlashing(word: string): void; world?(): { flashing?: string | null } };
+  const flashingGame = ((): FlashingGame | null => {
+    const g = game as Game & Partial<FlashingGame>;
+    return typeof g.flashings === 'function' && typeof g.setFlashing === 'function' ? (g as Game & FlashingGame) : null;
+  })();
+
+  /**
    * The replay's run at its start: the same start, seed and cap row, with every input waiting for its tick, under
    * the file's own build name (Game.startRun, Contract 3: the name is a part of the state hash, so the page meets
    * the file's checkpoints only under it).
@@ -425,6 +449,17 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
 
     // The scene refuses a name it has no view for (LevelScene.setDiagnostic); the name goes on as it was given.
     ...(typeof game.setDiagnostic === 'function' ? { setDiagnostic(name: string) { game.setDiagnostic!(name as SceneDiagnostic); } } : {}),
+
+    ...(flashingGame === null ? {} : {
+      setFlashing(word: string) {
+        const choices = flashingGame.flashings();
+        if (!choices.includes(word)) throw new Error(`Flashing has no choice "${word}". The choices are: ${choices.join(', ')}.`);
+        flashingGame.setFlashing(word);
+      },
+      flashing() {
+        return { choices: [...flashingGame.flashings()], told: flashingGame.world?.().flashing ?? null };
+      },
+    }),
 
     queueInputs(inputs) {
       game.queueInputs(inputs);

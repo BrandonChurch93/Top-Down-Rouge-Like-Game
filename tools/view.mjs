@@ -14,6 +14,9 @@
 //   --no-still                 the clip alone
 //   --fps N                    the clip's pictures a second (default: one a step of the rules)
 //   --diagnostic none|standins the scene's diagnostic view
+//   --flashing on|reduced|off  the setting Flashing as the app would tell the scene, handed to the page before
+//                              the still or the clip is made; on (the setting's first choice) unless named; the
+//                              record says the word asked and the word the scene was told
 //   --interface off            the level without the interface over it
 //   --out <dir>                the folder (default out/work/view/)
 //   --keep-frames              keep the clip's pictures beside it
@@ -49,6 +52,8 @@ import { encoderFound, headlessHashes, main as unitViews, writeWindow } from './
 export const OUT = 'out/work/view';
 export const CLOCKS = ['step', 'world', 'wave'];
 export const DIAGNOSTICS = ['none', 'standins'];
+/** The choices of the setting Flashing, in the plan's order (game-plan/GAME-PLAN-settings.md l.36); the first is the setting's start. tests/capture/view.test.ts holds them against the settings table. */
+export const FLASHINGS = ['on', 'reduced', 'off'];
 const ALL = 'all';
 
 /** A number of zero or more given to an option, or a fault by the option's name. */
@@ -65,7 +70,7 @@ function amount(value, option, whole) {
  * @param {string[]} windows
  */
 export function askOf(a, windows) {
-  if (typeof a.replay !== 'string') throw new Error('Usage: npm run view -- --replay <file> (--tick <n> | --second <s>) [--window wide|ipad|phoneUpright|phoneSideways|all] [--clip <seconds>] [--diagnostic none|standins] [--out <dir>]   or   npm run view -- --unit <id>');
+  if (typeof a.replay !== 'string') throw new Error('Usage: npm run view -- --replay <file> (--tick <n> | --second <s>) [--window wide|ipad|phoneUpright|phoneSideways|all] [--clip <seconds>] [--diagnostic none|standins] [--flashing on|reduced|off] [--out <dir>]   or   npm run view -- --unit <id>');
   if ((a.tick === undefined) === (a.second === undefined)) throw new Error('Name the place in the replay once: --tick <n> or --second <s>.');
   const clock = a.clock === undefined ? CLOCKS[0] : a.clock;
   if (!CLOCKS.includes(clock)) throw new Error(`There is no clock "${a.clock}". The clocks are: ${CLOCKS.join(', ')}.`);
@@ -77,22 +82,24 @@ export function askOf(a, windows) {
   if (unknown.length || asked.length === 0) throw new Error(`There is no window "${unknown.join('", "')}". The windows are: ${windows.join(', ')}, or ${ALL}.`);
   const diagnostic = a.diagnostic === undefined ? DIAGNOSTICS[0] : a.diagnostic;
   if (!DIAGNOSTICS.includes(diagnostic)) throw new Error(`There is no diagnostic view "${a.diagnostic}". The views are: ${DIAGNOSTICS.join(', ')}.`);
+  const flashing = a.flashing === undefined ? FLASHINGS[0] : a.flashing;
+  if (!FLASHINGS.includes(flashing)) throw new Error(`There is no Flashing "${a.flashing === true ? '' : a.flashing}". The choices are: ${FLASHINGS.join(', ')}.`);
   const clip = a.clip === undefined ? null : amount(a.clip, '--clip', false);
   if (clip === 0) throw new Error('--clip takes a length in seconds above 0.');
   const still = a['no-still'] === undefined;
   if (!still && clip === null) throw new Error('--no-still leaves nothing to write without --clip <seconds>.');
   if (a.interface !== undefined && a.interface !== 'off' && a.interface !== 'on') throw new Error('--interface takes on or off.');
   return {
-    replay: a.replay, place, windows: asked, diagnostic, clip, still, interface: a.interface !== 'off',
+    replay: a.replay, place, windows: asked, diagnostic, flashing, clip, still, interface: a.interface !== 'off',
     fps: a.fps === undefined ? null : amount(a.fps, '--fps', false), out: typeof a.out === 'string' ? a.out : OUT, keepFrames: a['keep-frames'] !== undefined,
   };
 }
 
-/** The names of the files of one window: `<replay>-<place>-<window>[-standins][-plain]` and the clip's with its length. */
+/** The names of the files of one window: `<replay>-<place>-<window>[-standins][-flashing-<word>][-plain]` and the clip's with its length. */
 export function fileNames(replayPath, place, window, ask) {
   const stem = basename(replayPath).replace(/\.json$/, '');
   const at_ = place.tick !== undefined ? `${place.clock === CLOCKS[0] ? 's' : place.clock === 'world' ? 't' : 'w'}${place.tick}` : `sec${String(place.second).replace('.', '_')}`;
-  const more = `${ask.diagnostic === DIAGNOSTICS[0] ? '' : `-${ask.diagnostic}`}${ask.interface ? '' : '-plain'}`;
+  const more = `${ask.diagnostic === DIAGNOSTICS[0] ? '' : `-${ask.diagnostic}`}${ask.flashing === FLASHINGS[0] ? '' : `-flashing-${ask.flashing}`}${ask.interface ? '' : '-plain'}`;
   const base = `${stem}-${at_}-${window}${more}`;
   return { still: `${base}.png`, clip: ask.clip === null ? null : `${base}-${String(ask.clip).replace('.', '_')}s.mp4` };
 }
@@ -195,7 +202,7 @@ async function write(a, cfg, ask, rules, hz, found, since) {
   try {
     for (const window of windowsAsked(ask.windows, cfg)) {
       const names = fileNames(found.path, ask.place, window.name, ask);
-      const common = { replay: found, anyWindow: true, diagnostic: ask.diagnostic, interface: ask.interface };
+      const common = { replay: found, anyWindow: true, diagnostic: ask.diagnostic, flashing: ask.flashing, flashingMust: ask.flashing !== FLASHINGS[0], interface: ask.interface };
       const jobs = [];
       if (ask.still) jobs.push({ ...common, file: names.still, entry: { name: names.still, kind: 'still', view: { ...ask.place, window: window.name } } });
       if (ask.clip !== null) jobs.push({ ...common, file: names.clip, entry: { name: names.clip, kind: 'clip', view: { ...ask.place, window: window.name, lengthSeconds: ask.clip } } });
@@ -211,13 +218,13 @@ async function write(a, cfg, ask, rules, hz, found, since) {
   console.log(`view: ${found.path}${committed === true ? '' : ' (NOT committed)'}: seed ${found.replay.seed} of ${found.replay.start.level}, ${found.replay.steps} steps, recorded on the cap row ${found.replay.capRow}${found.replay.start.view ? ` in a field of ${found.replay.start.view.w} by ${found.replay.start.view.h}` : ''}; the build ${built ? 'made now from the working tree' : 'of dist/, newer than its sources'}; drawn in ${launched.drawing}`);
   for (const r of results) {
     if (r.fault) { console.log(`view:   FAIL  ${r.name} (${r.window}): ${r.fault}`); continue; }
-    const own = r.ownWindow ? '' : `; NOT this window's own replay: the field's edges are the recording window's`;
+    const own = `; Flashing ${r.flashing}${r.flashingTold === null ? ' (asked; the page does not say what the scene was told)' : ' (the scene was told so)'}${r.ownWindow ? '' : `; NOT this window's own replay: the field's edges are the recording window's`}`;
     if (r.kind === 'still') console.log(`view:   still ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; step ${r.step} (world tick ${r.run.tick}, second ${r.second.toFixed(2)}), the screen ${r.screen.id}/${r.screen.moment}, ${proofWords(r)}; cost ${seconds(r.seconds)}${own}`);
     else console.log(`view:   clip  ${r.file}: ${r.width} x ${r.height}, ${r.bytes} bytes, sha256 ${r.sha256.slice(0, 12)}; ${r.pictures} pictures at ${r.fps} a second (${r.lengthSeconds} s), steps ${r.firstStep} to ${r.lastStep} (world ticks ${r.firstTick} to ${r.lastTick}), ${proofWords(r)}; cost ${seconds(r.seconds)} (${seconds(r.picturesSeconds / r.pictures)} a picture)${own}`);
   }
   writeJson(`${ask.out}/view.json`, record({
     made: mt(), replay: found.path, replayCommitted: committed, seed: found.replay.seed, level: found.replay.start.level, capRow: found.replay.capRow,
-    place: ask.place, stepHz: hz, clipSeconds: ask.clip, clipFps: ask.clip === null ? null : fps, diagnostic: ask.diagnostic, interface: ask.interface,
+    place: ask.place, stepHz: hz, clipSeconds: ask.clip, clipFps: ask.clip === null ? null : fps, diagnostic: ask.diagnostic, flashing: ask.flashing, interface: ask.interface,
     encoder, browser: launched.version, drawing: launched.drawing, builtNow: built, buildSeconds, wholeSeconds: since(), pass, files: results,
   }));
   console.log(`view: ${pass ? 'PASS' : 'FAIL'}  ${written.length} of ${results.length} files written in ${seconds(since())}${built ? ` (${seconds(buildSeconds)} of it the build)` : ''}; record: ${ask.out}/view.json`);
