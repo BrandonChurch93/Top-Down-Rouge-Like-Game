@@ -1,5 +1,52 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 9:09 AM MT. THE BURROWER UNDER THE SOIL IS PLANTED (agent/enemies-burrower, over bcbf43ea, for the larger trial)
+
+MANIFEST NOT MOVED. The lead's ruling of 8:21 AM MT on the weapons' helper's question: "a push on a Burrower
+under the soil is planted". RED FIRST 5d5c952f (`tests/sim/enemies/burrower-push.test.ts` alone: 3 failed of
+3: a regular took 1 under the soil, an elite 0.5, and a push written with no share asked moved the body),
+the mend 095352be, then this report.
+
+THE MEND, one line in the frame's `planted` (`src/sim/enemies/index.ts`), which `shareOf` and the guard of
+`takePush` both read: a body of the Burrower's hand that is under the soil is planted. So a regular takes
+none of a push, an elite the table's planted share (BALANCE-build.md l.103, l.112), and a push a writer laid
+without asking moves it nowhere. The dig is no such pose (ENEMIES-behaviours.md l.462, "targetable and
+interruptible by death throughout the dig"): the class's share stands there, and the test holds it.
+
+MEASURED on 095352be, alone: tsc 0; the quick list 136 of 136 files, 2,132 passed, 1 todo (8:50 to 8:56 AM
+MT); `node tools/replay.mjs` PASS 9 of 9 (8:57 to 9:03 AM MT): no stored ride moves.
+PICKS: 0 new; 152 marks in 22 files.
+
+### BUILD-53, point 7 (the lead's mail of 8:47 AM MT), a line a letter
+
+- (a) A root that ends in mid-travel: HELD already by `tests/sim/enemies/burrower-root.test.ts`, "stopped by a
+  root under the soil for the base root's time: it stands while it lasts, goes on after, and is up by the
+  travel's end" (root and slow).
+- (b) Does a snare spring on a body under ground: NO, by READING (not run by me): `spring` of
+  src/sim/weapons/iron_snares.ts asks the weapons' `foes` (frame.ts l.300, alive and targetable), and a body
+  under the soil is not targetable (burrower.ts). A root laid in the dig rides on under the soil; that is the
+  case the mend bcbf43ea was for.
+- (c) A Freeze: HELD already by the same file, "frozen in its dig and under the soil: it does not travel, and
+  comes up later by every tick it was held".
+- (d) A share of 0: the Burrower's travel is the one place of my files where a share of a way divides
+  (burrower.ts); it is tested at 0 by the root and by the slow of the whole speed. READ: flier.ts `toward`
+  divides by the way left behind `left <= 0`; plunderer.ts by `went` behind `went > 0`; index.ts by lengths
+  behind `> 0`; no other divides by a share or a stride.
+- (e) THE GATE'S HOLE, the grid of controls by behaviours by states on the real loop: NOT BUILT. By my sum
+  about 150 cells for land 1's ten behaviours (5 controls by the states each one has), about 205 for all
+  thirteen; reds UNKNOWN until it runs.
+
+### Point 1 (a giant's speed class)
+
+READ by grep of tests/sim/enemies and tests/sim/director: no test of mine asserts a giant's speed.
+
+### LA6.5 seed 3, the ride with no end (the lead's mail of 9:01 AM MT)
+
+MEASURED by a scratch probe on 095352be (never committed): the Runner stands targetable inside the fight's ring
+at the ring's north gate from tick 29,400; the knight stands 11.6 L from it from tick 27,840, his steer
+flipping every 3 ticks, no solid within 3 L. None of my guards holds the boss. The boss's builder's and the
+riders' mind's, as the weapons' builder's probe has it.
+
 ## Dec 4, 2026, 8:01 AM MT. O1041 (agent/enemies-o1041): an event is told by the bodies the event's cap has room for
 
 MANIFEST NOT MOVED. Over my t39 rev 90263d34 (it holds main 94be93b7). Commits: 5b036f02 (red first, the
@@ -89,6 +136,88 @@ closes. An event with room for a part is told by the part that is born, its mark
   event's bodies, as ordered.
 - O1099 (the land rules' ask, a Will-o'-Wisp that waits for its copy's point goes on at its pursuit, not
   its strafe; skirmisher.ts): MY WORD: yes, one line of the skirmisher's band, red first, a rev after this one.
+
+## Dec 4, 2026, 7:56 AM MT. THE BURROWER UNDER A ROOT (agent/enemies-burrower, for the larger trial after the gates): the loop no longer throws
+
+MANIFEST NOT MOVED. Over the gates' final c3ccd9b0 (main 878347f4): RED FIRST 9d0f94a9 (the test alone), the mend
+86a146eb (`src/sim/enemies/burrower.ts`, one guard), then this report. Found by the weapons' builder (7:34 AM MT)
+and ordered by the lead (7:36 AM MT): with the evolved Iron Snares the real loop threw, "The state holds a
+number that is no number at enemies[N].ai.burrower.bx".
+
+WHY IT THREW. A root is written as slowMult 0 (src/sim/weapons/frame.ts, root, tickStatuses). Under the soil
+the Burrower's stride was then 0, its share of the way left 0, the way of the tick (dx, dy) 0; the host's step
+of a way of no length answers 1 (clip.ts: no push, the whole share), so `went > 0` held and the travel's
+bearing was written as 0 / (left x 0).
+
+THE MEND. The bearing is written only by a way of some length (`const length = left * share; if (went > 0 &&
+length > 0)`); the arithmetic of a travelled tick is the same as before to the bit.
+
+WHAT A ROOTED BURROWER UNDER GROUND DOES, BY THE PLAN (no pick): it WAITS WHERE IT IS, and its travel's time
+runs on; when that time ends it breaks out (or pops up harmlessly) where it stands, whether the root is over or
+not. Read from: BALANCE-build.md l.108, "A root stops travel and nothing else: a tell runs on";
+ENEMIES-behaviours.md l.462, "`burrower_soil_travel_s` is at most 1.20 s"; l.466, "pop up harmlessly with
+arrival grace rather than wait invulnerable" and "If travel length was zero, use the bearing sampled at dig
+start". THIS DIFFERS from the sketch in the lead's order ("comes up again when the root ends, not before"): a
+root longer than the travel's time left (the base root is 0.80 s, the travel at most 1.20 s; a weapon's rank
+may give more) does not keep the body under, since the plan caps the time under the soil and a root stops
+travel alone. To undo, should the manager rule the other way: in the UNDER branch, shift `play.seenAt` by one
+on each rooted tick (as `hold` does for a Freeze).
+
+A FREEZE (the lead's 7:41 AM MT, the second case; a full Chill is no zero, it turns into a Freeze): read, then
+held by a test that is green without the mend: a frozen body does not think (index.ts l.1508), the hand's
+`hold` shifts the dig's end and the travel's end by a tick a tick, so it does not travel, does not throw, and
+comes up later by every tick it was held.
+
+TESTS (tests/sim/enemies/burrower-root.test.ts, new, 5, on the real module; each tick the bearing is asked
+finite and the state is hashed as the loop's guard hashes it):
+- stopped by a root, and by a slow of the whole speed with no mark, from its dig past its travel's time: it
+  stays targetable in the dig, waits under the soil where it dug on every tick of the travel's time, breaks
+  out there on the tick that time ends, its strip toward where the rider stood at the dig's start; the tell,
+  the strike and the recovery run on under the root. (2)
+- stopped the same two ways under the soil for the base root's time (`snare_root_s`): it stands while it
+  lasts, goes on on the first tick after, is up by the travel's end and nearer the rider than it stood. (2)
+- frozen in its dig and under the soil for `status_freeze_s` each. (1)
+
+THE SEARCH, the same shape in my files (a division by a stride, a share or a length that a root or a slow of
+the whole speed can bring to 0). Read, every `/` of src/sim/enemies (mine) and src/sim/director; none other
+found. What holds each place a stride or a length is under a line:
+- burrower.ts l.268 `stride / left`: `left <= 0` ends the travel before it. l.273, l.274: this mend.
+- flier.ts l.108 `most / left`: `if (left <= 0) return` above it; a stride of 0 gives a share of 0 and a step
+  of no way, and nothing is divided by the share. l.54 `cap / len`: only where len > cap. l.167: ticks + 1.
+- index.ts l.1217 `left / (speed * dt)` (a stampede's last step): taken only where speed * dt > left, and
+  left > 0 there (left <= 0 has left above). l.1261 `/ d` (a guard to its post): only where d > reach >= 0.
+  l.1298, l.1305, l.1095, l.1110, l.964, l.2008, l.2182: each under `> 0`. l.830 `cap / len`: len > cap.
+  l.1759: d made 1 where it is 0. l.1782: `len === 0` goes on above. l.1402: a rooted body's lunge takes the
+  share 0 by `rooted`, nothing divided.
+- plunderer.ts l.429, l.430 `/ went`: a length, under `went > 0`. l.141: `len2 > 0`.
+- skirmisher.ts l.333 `/ step`: `if (step <= 0) continue`. l.508, summoner.ts l.263, banner.ts l.126,
+  flier.ts l.129: times the share, over dt (a constant).
+- charger.ts l.117 `play.len / play.n`, index.ts l.1395 `reachL / ticks(strikeS)`, crow.ts l.101, l.136
+  `/ perTick`: the data's numbers alone (a strike's ticks, the sweep's speed), no slowMult in them; a root in
+  a charge is asked by `rooted` (charger.ts l.199).
+- hand.ts l.58, l.80, l.94, l.245, l.255, landrule.ts l.101, l.111, clip.ts l.61, crow.ts l.43, banner.ts
+  l.180: each under a `=== 0` or `> 0` of its divisor, or a count that is not empty.
+- director: ring.ts l.69 (`ask.size <= 0` is turned away at l.156), l.74, l.75 (a body's width, a radius);
+  index.ts l.279, l.290, l.407, l.700, l.1066, l.1328, sweep.ts l.160: each under its `=== 0` or `> 0`.
+NOT SEARCHED: the folders that are not mine (elites/, formation.ts, glamour.ts, shards.ts, ridges.ts,
+ruleland.ts, the bosses').
+
+MEASURED:
+- RED FIRST, 9d0f94a9, the new file alone: 4 failed, 1 passed of 5 (the four: "expected [ false, false ] to
+  deeply equal [ true, true ]", the bearing no number; the fifth is the Freeze, green as the code stood).
+- The mend 86a146eb: burrower-root.test.ts and burrower.test.ts, 2 files, 22 passed; `npx tsc --noEmit` exit 0.
+- THE WEAPONS' BUILDER'S OWN RIDE on 86a146eb (its scratch test, never committed): LA2.5, rider `all`, seed 0,
+  the evolved Iron Snares carried: "end clear at tick 39870 (665 s)", 1 passed, 50.6 s; on main 878347f4 it
+  measured the throw at tick 4112. The other five seeds it named (LA2.5 2, 3; LA4.6 0, 1, 2): NOT RUN by me.
+- The quick list on 86a146eb, niced, nothing beside it, 7:44 to 7:49 AM MT: 135 of 135 files, 2,129 passed,
+  0 failed, 1 todo; 5 min 07 s.
+- `node tools/replay.mjs` on 86a146eb, niced, alone, 7:50 to 7:55 AM MT: PASS, 9 of 9 replays equal at every
+  checkpoint and at the end.
+- NO WHOLE RUN and no build for this rev (the lead's order: the larger trial runs whole).
+
+STORED RIDES: not moved (replay above). PICKS: none new; 152 in 22 files marks at this sha in my files.
+NOT DONE: the Burrower's "If terrain blocks the strip, clip it before the tell" and the second site's way out,
+as the file's head says; nothing else of this order.
 
 ## Dec 4, 2026, 6:39 AM MT. T39 WITHOUT THE ENTRY (agent/enemies-t39): the flip's rows, LandRule.keep, the stampede lane's mark, the clearing's tick, the guards under the top HUD strip, Host.clear, the roles of a block
 
@@ -186,6 +315,96 @@ trial). Files of mine: `src/sim/director/index.ts`, `src/sim/enemies/index.ts`, 
 2. THE EVENT-ONLY FLOCK'S ROLE PLACE (10 minutes one over, above): MY PICK: the flock waits for a minute
    whose block has room; nothing built.
 3. THE BANNER'S CALL under the strip: MY PICK: not bound (it says no shape that hurts).
+## Dec 4, 2026, 5:46 AM MT. THE GATE (agent/enemies-gate, for the gates' trial, right behind the walls' trial): the Plunderer leaves a walled field by a gate
+
+MANIFEST NOT MOVED. CODE TIP (the hand-in is this report's commit over it): the merge 8e7ba4187b82a1946b0ffea9e7173d1af0d785a8 = the gate's code 868d2bcf
+(over the rider-field's gates fbb7aaa5, which holds the contract's gate words 357edf87) with the walls' trial
+origin/trial/tw bc913752 (main cdde0066 and the eight revs of the walls' trial, my 02746303 among them) merged
+by the lead's order of 5:19 AM MT. One conflict, src/sim/enemies/plunderer.ts's head comment, settled by
+hand: the gate's lines, then the l.492 way-out paragraph; "NOT BUILT: the escape gates" dropped; no code
+differs. It lands only behind the walls' rev and with A's and B's gates. Files of mine: `src/sim/enemies/plunderer.ts`,
+`src/sim/enemies/index.ts`, `src/sim/director/index.ts`, `src/sim/director/plan-of-level.ts`; tests
+`tests/sim/enemies/gate.test.ts` (new, 18), `tests/sim/director/walls.test.ts`, `walls-ride.test.ts`,
+`walled-levels.test.ts`, `minute-live.test.ts`. No expect of `tests/sim/enemies/plunderer-wayout.test.ts`
+(the helper's) is moved.
+
+### What it holds, a thing a line (ENEMIES-behaviours.md l.488; BALANCE-feel.md l.307)
+
+1. THE GATE PICKED (`pickGate`): "Prefer reachable gates on the half away from the rider, then the shortest
+   legal path, then gate authoring order. If all gates on that half are blocked, select the nearest reachable
+   gate on the other half without crossing the rider's body"; none where no gate is reachable.
+2. THE FLIGHT (`gateStep`): toward the picked gate's mouth; with none reachable "along clear floor away from
+   the rider", asked anew every tick.
+3. THE CLOCK: "Do not escape before that clock expires": until `gold_runner_escape_s` is over a gate stops
+   him as it stops every ground body. "If at a gate early, take the open tangent that increases distance from
+   the rider and turn back when eligible": he runs on along the wall from the rider, and makes for a gate
+   again when his clock is over.
+4. THE CROSSING: once eligible a gate is not among his solids (the contract's `stopsGround(solid, GATE_PASSER)`,
+   handed for him alone), the hold by bounds leaves open the side of the gate he stands in, and the escape
+   ends on the tick his middle is past the bound's line within the opening (`gatePass`, `heldByBounds`): the
+   escape beat is sent and he is taken off in that same tick, so no tick ends with a body past a wall.
+5. NO OTHER WAY OUT: between walls he is not taken by the far removal (l.29) and not by "off the camera"
+   (the Open Field's end); the Open Field's flight and its end are as they were (plunderer.test.ts and the
+   helper's plunderer-wayout.test.ts unmoved, green).
+6. THE DIRECTOR: sendGold's walled line and `goldNotHeld` are dropped: he is sent on a level with walls as on
+   any other, strictly inside them (spawnPlace), his event said; `goldRunner.walled` is sent no more (the
+   word `walled` of eventNotHeld has no sender now); the lesson's beat is back on the level that first meets
+   him (LA1.6).
+
+### MEASURED
+
+- WHOLE RUN, ALONE (nothing beside it on my machine but git and reading), 5:20 to 5:45 AM MT, on the
+  never-pushed union a26f7154 = 8e7ba418 + A's agent/contract-gate 8a2a5d2e + B's agent/rider-field-gates
+  3c39527c (the tips the lead's mail of 5:19 AM names; B's newer d6cfe3d3 was NOT in it): `npm test` 885
+  files passed of 885, 13,252 passed, 0 failed, 6 expected fail, 52 skipped, 13 todo (1,501 s); `tsc` 0
+  (in npm test, and alone before it); `npm run build` exit 0.
+- In that run: tests/sim/enemies/gate.test.ts 18 of 18; tests/sim/director/walls-ride.test.ts 5 of 5: LA1.6
+  ridden, gold runners born 1, out by a gate 1, out elsewhere 0; LA1.6 walked 600 s, born 2, out by a gate
+  2, out elsewhere 0; in both: born in a wall 0, bodies past a wall 0, shut out 0, events not held {};
+  LA1.5 (a Bridge, no Plunderer in its roster): gold runners born 0. tests/sound/owed.test.ts 6 of 6.
+- THE STORED RIDES ON trial/tw: all 9 are REFUSED there as rides of another data set (the data set moved in
+  the walls' trial; `node tools/replay.mjs` on a26f7154, 5:45 AM: 0 of 9, each ReplayDataSetError), and
+  walls-ride's stored-ride test says "REFUSED ..., NOT JUDGED here" and passes. So no stored ride can be
+  judged on this union until the capture's rides stand.
+- DOES THE GATE'S REV MOVE A STORED RIDE: MEASURED on 868d2bcf alone (3:40 to 4:03 AM MT, `npm run replay`):
+  7 of 7 PASS, the 7 that stood then. STATED by reading for the 9 of now: every stored ride is LA1.1, an
+  Open Field with no wall and no gate, and the director's change touches a walled level alone.
+- PICK marks of mine on 8e7ba418: 152 in 22 files; 8 are this rev's.
+
+### RED FIRST
+
+- c7d6d6e4 (red), then 868d2bcf: tests/sim/enemies/gate.test.ts on the tree without the rules: 15 of 18 red (the 3 green: the
+  Courtyard hands its gates on; with a ridge before every gate he runs from the rider; an ordinary ground
+  body is held at a gate). With the rules: 18 of 18.
+- 2c5f9438 (red): the director's tests on the tree without the rules: 4 of 69 red in walls.test.ts, walled-levels.test.ts,
+  minute-live.test.ts, and the walked LA1.6 of walls-ride.test.ts red ("gold runners born 0", `goldRunner.walled` 1).
+
+### PICKS of this rev (each marked PICK in the code, with its line of the plan and how to undo it)
+
+1. plunderer.ts `gateReach`: l.488 names "reachable gates" and no reach: every gate of a Courtyard, and on a
+   Bridge those within the walls' width and one gate spacing.
+2. plunderer.ts `pickGate`: "legal path" is the straight way to the gate's mouth clear of the floor's solids
+   (props, pillars, barriers).
+3. plunderer.ts `pickGate`: "the half away from the rider" is cut at the body's own place, across the line
+   from the rider to it.
+4. plunderer.ts `gateStep`: "at a gate" is one step from its mouth.
+5. plunderer.ts `gateStep`: a body that came to a gate early only keeps away from the rider until its clock
+   is over (bag `early`). On a Bridge this is a run along the parapet for the rest of the clock (MEASURED in
+   the bed: a standing rider, x -36 to -108 in 20 s), and he leaves by the gate nearest then.
+6. plunderer.ts `clearStep`: where no step leaves him farther from the rider (a corner, the rider before him)
+   he stands.
+7. plunderer.ts: until he is first seen he runs at the rider (as before); between walls the kick's flee
+   bearing is the straight way from the rider.
+8. enemies/index.ts: the far removal (l.29) does not take a Plunderer between walls.
+
+### NOT DONE, and what is said plainly
+
+- "Show the departure through the threshold if the gate is visible" (l.488) is the scene's: the rules send
+  the escape beat (`enemyBeat` beat `escape`) on the tick he crosses, with no word more for a picture.
+- A pillar or prop that the window does not hold (off the view) stops no body, him neither (as built for
+  every body); the gate's pick asks the field for the floor's solids near him (`field.solidsNear`).
+- `walledLevel` of the director (plan.ts) is read by no rule now; it is kept, and held equal to the field's,
+  for the tests that name a walled level.
 
 ## Dec 4, 2026, 4:27 AM MT. THE WALLS (agent/enemies-walls, for the walls' trial, not t38): the enemies' and the director's rules at a wall
 

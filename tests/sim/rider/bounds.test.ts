@@ -82,7 +82,7 @@ describe('the rider reads state.field.bounds (Contract 3, S3)', () => {
 
     // The field's own doors (walls(), gates()) are not asked: no bounds and no wall among the solids, and he
     // rides out. Out through the gap between two pillars is not asked: he rides where the held one rode.
-    const bare: typeof field = { ...field, solidsNear: (s, c, at, r) => field.solidsNear!(s, c, at, r).filter((x) => x.class !== 'wall') };
+    const bare: typeof field = { ...field, solidsNear: (s, c, at, r) => field.solidsNear!(s, c, at, r).filter((x) => x.class !== 'wall' && x.class !== 'gate') };
     const free = makeFixture({ seed: BED_SEEDS[0], start: { level: levelId({ land: 1, level: COURT_LEVEL }) }, modules: { rider, field: bare } });
     delete free.state.field.bounds;
     ride(free, 1, 0, LONG);
