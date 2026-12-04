@@ -369,8 +369,8 @@ function promisedBodies(state: State): number {
 
 /**
  * The key of a body's bag under which the births it has promised lie (Host.promise): their places, x then y,
- * a pair a birth. The director reads the count there (its promisedBirths): a stand-in, since the contract
- * holds no word of a promise (asked as R97).
+ * a pair a birth. The bag is this module's alone: the director asks the contract's word for the count
+ * (R97, EnemiesModule.promisedBirths, below) and reads no bag.
  */
 const BIRTHS = 'births';
 
@@ -2254,6 +2254,10 @@ export const enemies: EnemiesModule = {
     if (state.enemies.some((e) => e.gone)) state.enemies = state.enemies.filter((e) => !e.gone);
     if (state.hazards.some((h) => h.phase === 'spent')) state.hazards = state.hazards.filter((h) => h.phase !== 'spent');
   },
+
+  // R97 (src/sim/contract/modules.ts, EnemiesModule.promisedBirths; BUILD-53, point 10 (b)): the births the
+  // casts that stand have promised and not yet borne, one for each place told. It reads and moves nothing.
+  promisedBirths: (state: State): number => promisedBirths(state, null),
 
   spawn(state: State, ctx: Ctx, request: SpawnRequest): Enemy {
     const def = bodyDef(ctx.data, request.body, request.form);
