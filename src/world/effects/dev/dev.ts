@@ -161,6 +161,8 @@ let seen: { type: string; tick: number; x: number; y: number; guarded: boolean }
 const smiteAt = new Map<string, number>();
 const placeKey = (x: number, y: number): string => `${x.toFixed(4)},${y.toFixed(4)}`;
 /** `smites`: 'off', 'event' (the sparks of the hits whose event said smite) or 'all' (every plain spark: not the rules). */
+/** How near a replay's own view must be to this window's aspect to be the window it was made in (a slack of the comparison, no number of the game). */
+const ASPECT_SLACK = 1e-6;
 let smiteMode: 'off' | 'event' | 'big' | 'all' = 'off';
 /** A stand-in ride (`reviveAtLevel`): the scene is handed a `revived` event in the place of each `levelEarned` of the rules' report. */
 let reviveAtLevel = false;
@@ -261,10 +263,17 @@ const effectsDev = {
   },
   /**
    * A committed replay's run from its start: its seed, its cap row, its inputs at their gate ticks. The rules
-   * refuse by name a file of another data set or format (refuseReplay) before a step is made. The field of
-   * view is this window's own, as the capture's `npm run view` has it for a window the replay was not made in.
+   * refuse by name a file of another data set or format (refuseReplay) before a step is made.
+   * THE FIELD OF VIEW IS A RULE (the camera at a ring reads the view's HUD strip, `hudTop`): in the window the
+   * replay was made in (the file's own view has this window's aspect) the run starts from the file's own start,
+   * whole, and is the ride as it was recorded (`asRecorded`: true; `rideEnd` then says the file's own end). In
+   * another window, or with `fieldAspect`, the view is that window's own without a HUD strip, as the capture's
+   * `npm run view` has it for a window the replay was not made in: the file's inputs in another field, a run of
+   * the real rules that is NOT the ride as recorded.
+   * (Until FX 21 this page always took the second way: its stills of a stored ride made after the camera's lines
+   * of T32 to T35 are of the file's inputs in a field without the HUD strip.)
    */
-  startReplay(file: ReplayFile, fieldAspect?: number): { w: number; h: number; steps: number; seed: number } {
+  startReplay(file: ReplayFile, fieldAspect?: number): { w: number; h: number; steps: number; seed: number; asRecorded: boolean } {
     const data = buildData();
     refuseReplay(file, data);
     const byTick = new Map<number, InputBody[]>();
@@ -274,12 +283,18 @@ const effectsDev = {
       else byTick.set(input.tick, [input]);
     }
     // `fieldAspect`: the field the replay was ridden in, where the window is another (still.mjs, --field): its inputs are of that field
-    run = createSim({ ...file.start, view: viewOf(fieldAspect ?? width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
+    const own = file.start.view;
+    const asRecorded = fieldAspect === undefined && Math.abs(own.w / own.h - width / height) < ASPECT_SLACK;
+    run = createSim(asRecorded ? file.start : { ...file.start, view: viewOf(fieldAspect ?? width / height) }, file.seed, file.capRow, buildModules(), { data, buildCommit: file.buildCommit });
     replayInputs = byTick;
     played = 0;
     scene.reset();
     seen = [];
-    return { w: run.state.view.w, h: run.state.view.h, steps: file.steps, seed: file.seed };
+    return { w: run.state.view.w, h: run.state.view.h, steps: file.steps, seed: file.seed, asRecorded };
+  },
+  /** The run's end as the rules hold it (null while it rides): a replay ridden as recorded ends as its file says. */
+  rideEnd(): unknown {
+    return need().state.run.end;
   },
   /** Ride the run to a tick of the rules' clock; the scene is ticked with every step's events, as the app ticks it. */
   rideToTick(tick: number): { end: string; tick: number; hz: number; enemies: number; pxPerL: number } {

@@ -40,6 +40,8 @@ for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object'
 const replay = typeof a.replay === 'string' ? JSON.parse(readFileSync(at(a.replay), 'utf8')) : null;
 const seed = replay ? replay.seed : typeof a.seed === 'string' ? Number(a.seed) : 20261202;
 const tick = typeof a.tick === 'string' ? Number(a.tick) : 0;
+/** By window: whether a replay is ridden as it was recorded (dev.ts, startReplay). */
+const rideAs = {};
 /** The weapons the page's own rider takes where a hand offers one, the first named first (another ride than without: the still says so). */
 const want = typeof a.want === 'string' ? a.want.split(',') : [];
 const pulseAt = typeof a.pulse === 'string' ? Number(a.pulse) : 0;
@@ -97,8 +99,10 @@ async function open(name) {
   await page.goto(base + PAGE);
   await page.waitForFunction(() => Boolean(window.effectsDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the effects page did not start: ${errors.join(' | ') || 'no error was given'}`); });
   if (replay) {
-    const refused = await page.evaluate(([f, asp]) => { try { window.effectsDev.startReplay(f, asp ?? undefined); return null; } catch (e) { return `${e.name}: ${e.message}`; } }, [replay, field ? field.width / field.height : null]);
-    if (refused) throw new Error(`the replay ${a.replay} is not played: ${refused}`);
+    const started = await page.evaluate(([f, asp]) => { try { return { asRecorded: window.effectsDev.startReplay(f, asp ?? undefined).asRecorded }; } catch (e) { return { refused: `${e.name}: ${e.message}` }; } }, [replay, field ? field.width / field.height : null]);
+    if (started.refused) throw new Error(`the replay ${a.replay} is not played: ${started.refused}`);
+    // the ride as it was recorded (the file's own start and view), or the file's inputs in another field: said in the facts
+    rideAs[name] = started.asRecorded ? 'as recorded: the file\'s own start and view (this window is the one it was made in)' : 'NOT as recorded: the file\'s inputs in this window\'s own field without a HUD strip (dev.ts, startReplay)';
   } else {
     await page.evaluate(([w]) => window.effectsDev.want(w), [want]);
     await page.evaluate(([t]) => window.effectsDev.weave(t), [weaveAt]);
@@ -399,6 +403,8 @@ try {
       best.sort((x, y) => y.n - x.n || x.tick - y.tick);
       const said = [];
       for (const b of best) { if (said.every((o) => Math.abs(o.tick - b.tick) > lifeTicks)) said.push(b); if (said.length === 6) break; }
+      const rideEnd = await w.page.evaluate(() => window.effectsDev.rideEnd());
+      if (replay) console.log(`effects still: ${name}: the ride ${rideAs[name]}; the run's end here: ${JSON.stringify(rideEnd)}; the file's own end: ${JSON.stringify(replay.end ?? null)}`);
       console.log(`effects still: ${name}: ridden to tick ${last.tick} (${last.end}), ${kills.length} deaths about the view; the ticks with the most young deaths: ${said.map((b) => `${b.tick} (${b.n})`).join(', ')}`);
       for (const [look, ticks] of Object.entries(lights)) console.log(`effects still: ${name}: ${look}: ${ticks.length} in the view; the first: ${ticks.slice(0, 12).join(', ')}${look === 'gem' ? `; the last: ${ticks.slice(-6).join(', ')}` : ''}`);
       // the Smite's hits: every tick with its count, into a file (the rays' sheet picks its ticks there)
@@ -406,7 +412,7 @@ try {
         if (!lights[kind]) continue;
         const by = {};
         for (const t of lights[kind]) by[t] = (by[t] ?? 0) + 1;
-        writeFileSync(`${OUT}/${kind}-${name}.json`, JSON.stringify({ from, to: last.tick, seed, hits: lights[kind].length, byTick: by }));
+        writeFileSync(`${OUT}/${kind}-${name}.json`, JSON.stringify({ from, to: last.tick, seed, ...(replay ? { replay: a.replay, rideAs: rideAs[name], rideEnd, fileEnd: replay.end ?? null } : {}), hits: lights[kind].length, byTick: by }));
         const most = Object.entries(by).sort((x, y) => y[1] - x[1] || Number(x[0]) - Number(y[0])).slice(0, 8);
         console.log(`effects still: ${name}: ${kind}: the ticks with the most: ${most.map(([t, n]) => `${t} (${n})`).join(', ')}`);
       }
@@ -539,7 +545,7 @@ try {
     const old = JSON.parse(readFileSync(factsFile, 'utf8'));
     if (old.seed === seed && (old.replay ?? null) === (typeof a.replay === 'string' ? a.replay : null)) before = old.stills.filter((o) => !facts.some((n) => (n.file ?? n.clip) === (o.file ?? o.clip)));
   }
-  writeFileSync(factsFile, JSON.stringify({ browser: version, drawing, seed, field: typeof a.field === 'string' ? a.field : 'own', replay: typeof a.replay === 'string' ? a.replay : null, stills: [...before, ...facts] }, null, 2) + '\n');
+  writeFileSync(factsFile, JSON.stringify({ browser: version, drawing, seed, field: typeof a.field === 'string' ? a.field : 'own', replay: typeof a.replay === 'string' ? a.replay : null, ...(replay ? { rideAs } : {}), stills: [...before, ...facts] }, null, 2) + '\n');
   console.log(`effects still: ${version}, ${drawing}`);
 } finally {
   await browser.close();
