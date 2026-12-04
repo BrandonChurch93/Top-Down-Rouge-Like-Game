@@ -3,7 +3,7 @@
 // withdrawal and the return of the elites. It never imports the enemies' folder: it calls
 // ctx.modules.enemies.spawn and reads bodies by their data ids.
 import { atan2, cos, hypot, sin } from '../../core/math';
-import { addHazard, enemyById, shapeBox, solidsReach } from '../contract/index';
+import { addHazard, enemyById, solidsReach } from '../contract/index';
 import type { Ctx, DataId, DirectorModule, Enemy, EnemyForm, Hazard, JsonObject, LevelData, State, Vec } from '../contract/index';
 import { baseHp, bodyRadius, budgetAt, eliteSlots, goldRunner, goldTimesS, hpGrowth, inClearWindow, liveShares, minutePlan, mixOf, newRoles, owedCounts, owedSlot, quietAt, taughtBodies } from './plan-of-level';
 import type { LiveNow, MinutePlan, WaveBody } from './plan-of-level';
@@ -451,10 +451,7 @@ function markEvent(state: State, ctx: Ctx, p: Pending): void {
     const dx = p.x - state.view.x;
     const dy = p.y - state.view.y;
     const half = reach + Math.sqrt(dx * dx + dy * dy);
-    const lane = { kind: 'capsule' as const, x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 };
-    // The stampede's mark, as the Crow Sweep's band carries it (the lead's ruling of 9:37 PM MT, Dec 3: "the
-    // edge chevron reads mark.kind stampede"): the lane's own rectangle, end to end and as wide.
-    mark('Stampede lane', lane, { dir: p.angle }).mark = { kind: 'stampede', shape: shapeBox(lane.x0, lane.y0, lane.x1, lane.y1, lane.r), from: state.clock.tick };
+    mark('Stampede lane', { kind: 'capsule', x0: p.x - cx * half, y0: p.y - cy * half, x1: p.x + cx * half, y1: p.y + cy * half, r: stampedeLaneWidthL() / 2 }, { dir: p.angle });
   } else if (p.kind === 'ring') {
     const landR = ringReach(state, ctx, r);
     const ring = mark('Ring', ringMark(state, r, landR), { gapDir: p.angle, gapL: data.number('ev_ring_gap_L'), landR });
