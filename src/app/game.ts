@@ -32,6 +32,7 @@ import { createCore, SETTINGS } from './core';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
+import { frameClock } from './frame-clock';
 import { fieldNumbersPt } from './field-numbers';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
@@ -80,7 +81,6 @@ export interface AppGame extends Game {
   pressControl(id: string): boolean;
 }
 
-const MS_PER_S = 1000;
 const S_PER_MIN = 60;
 const LIVE = LIVE_SCREENS;
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
@@ -181,7 +181,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   let padThere = false;
   let keysThere = false;
   let dead = false;
-  let lastT: number | null = null;
+  const clock = frameClock();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
 
@@ -548,10 +548,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
 
   function loop(t: number): void {
     if (dead) return;
-    const frameS = lastT === null ? 0 : (t - lastT) / MS_PER_S;
-    lastT = t;
+    // The land's first picture is drawn with no step and the clock begins after it (src/app/frame-clock.ts):
+    // the land's own first drawing is no stall of the ride (game-plan/BALANCE-feel.md l.412).
+    const frameS = clock.next(t, core.state() !== null && !world.entering());
     let alpha = 0;
-    if (core.state() !== null && !world.entering()) {
+    if (frameS !== null) {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
       pollPad();
       steerFromKeys();
