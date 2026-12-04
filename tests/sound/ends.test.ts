@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ANY, CUE_IDS, KEY_JOIN, LOOP_CUES, OWN_TRACKS, SoundCounter, TRIGGERS, endSourcesOf, ends, endsOf, isLoop, linesFrom, movesOf, pairing, sourcesOf, unsent } from '../../src/sound/index';
 import type { Signal } from '../../src/sound/index';
 import type { SimEvent } from '../../src/sim/index';
+import { soundEnds } from '../../src/data/index';
 import { ENDS_FILE, endsText, makeEnds } from './gen/ends-gen';
 import { ROOT } from './gen/pairing-gen';
 import { start } from './ride';
@@ -20,11 +21,40 @@ const file = join(ROOT, ENDS_FILE);
 const AT = { x: 0, y: 0 };
 const TICK = 0;
 
+/** The loops whose lines are not the same in both, trigger and key, line for line in order; a loop only one holds is one of them. */
+function notAsTheView(mine: Readonly<Record<string, readonly { trigger: string; key: string }[]>>, view: Readonly<Record<string, readonly { trigger: string; key: string }[]>>): string[] {
+  const said = (lines: readonly { trigger: string; key: string }[] | undefined): string => (lines === undefined ? '' : lines.map((line) => `${line.trigger} ${line.key}`).join('\n'));
+  return [...new Set([...Object.keys(mine), ...Object.keys(view)])].filter((cue) => !Object.hasOwn(mine, cue) || !Object.hasOwn(view, cue) || said(mine[cue]) !== said(view[cue]));
+}
+
 describe('what ends each loop of the sound list', () => {
   it('is the file the maker makes', () => {
     const text = endsText(made);
     if (process.env['SOUND_ENDS_WRITE']) writeFileSync(file, text);
     expect(readFileSync(file, 'utf8')).toBe(text);
+  });
+
+  it('is the data\'s view of the ends, loop for loop and line for line, and the comparer sees a moved line, a line more and a loop gone', () => {
+    // The map's row O217: "the ends are held to the view by no test of the sound's". The sound makes its ends from
+    // the pairing (./gen/ends-gen); the data makes its view from the plan (src/data/sound-ends.json, MADE BY
+    // pipeline/data.mjs). Two makers, one answer: where they part, this says which loops.
+    const view = soundEnds.ends as Readonly<Record<string, readonly { trigger: string; key: string }[]>>;
+    expect(notAsTheView(ends, view)).toEqual([]);
+    expect(Object.keys(ends)).toEqual(Object.keys(view));
+    expect([...Object.keys(ends)].sort()).toEqual([...soundEnds.loops].sort());
+    // The controls, on copies of the sound's own ends: each fault is seen, and seen at its own loop alone.
+    const [first, second] = LOOP_CUES as [string, string];
+    const copy = (): Record<string, { trigger: string; key: string }[]> => Object.fromEntries(Object.entries(ends).map(([cue, lines]) => [cue, lines.map((line) => ({ ...line }))]));
+    const moved = copy();
+    moved[first]![0]!.key = moved[first]![0]!.key + KEY_JOIN;
+    expect(notAsTheView(moved, view)).toEqual([first]);
+    const more = copy();
+    more[second]!.push({ ...more[second]![0]! });
+    expect(notAsTheView(more, view)).toEqual([second]);
+    const gone = copy();
+    delete gone[first];
+    expect(notAsTheView(gone, view)).toEqual([first]);
+    expect(notAsTheView(view, gone)).toEqual([first]);
   });
 
   it('gives every loop of the data an end, and an end to no cue played once', () => {

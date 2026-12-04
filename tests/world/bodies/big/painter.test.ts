@@ -8,7 +8,7 @@ import * as iceModule from '../../../../src/world/bodies/ice';
 import { edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { BODIES, GIANT_BOAR_PART, bigPainter, giantBody, installBig } from '../../../../src/world/bodies/big/index';
+import { BODIES, GIANT_BOAR_PART, LINES, WAITING, bigPainter, giantBody, installBig } from '../../../../src/world/bodies/big/index';
 import { bigPoseAt } from '../../../../src/world/bodies/big/big';
 import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
 
@@ -221,8 +221,19 @@ describe('the painter of a big painted body', () => {
 
 describe('the two doors of the big bodies', () => {
   it('hangs each line on its pack, look and form', () => {
-    expect(BODIES.map((l) => [l.pack, l.look, l.form])).toEqual([['la1', 'enemy_la1_giant_boar_raider', 'giant'], ['la1', 'enemy_la1_siege_breaker_ogre', 'boss'], ['la1', 'enemy_la1_ironclad_captain', 'namedElite'], ['la1', 'enemy_la1_giant_gargoyle_hound', 'giant'], ['la1', 'enemy_la1_giant_battering_rammer', 'giant']]);
-    for (const line of BODIES) expect(typeof line.painter(every)).toBe('function');
+    expect(LINES.map((l) => [l.pack, l.look, l.form])).toEqual([['la1', 'enemy_la1_giant_boar_raider', 'giant'], ['la1', 'enemy_la1_siege_breaker_ogre', 'boss'], ['la1', 'enemy_la1_ironclad_captain', 'namedElite'], ['la1', 'enemy_la1_giant_gargoyle_hound', 'giant'], ['la1', 'enemy_la1_giant_battering_rammer', 'giant'],
+      ['la2', 'enemy_la2_giant_briar_thrall', 'giant'], ['la2', 'enemy_la2_giant_dire_wolf', 'giant'], ['la2', 'enemy_la2_giant_barkskin_treant', 'giant'],
+      ['la1', 'enemy_la1_houndmaster', 'namedElite'],
+      ['la3', 'enemy_la3_giant_bog_drowned', 'giant'], ['la3', 'enemy_la3_giant_marsh_leech', 'giant'], ['la3', 'enemy_la3_giant_mire_troll', 'giant']]);
+    for (const line of LINES) expect(typeof line.painter(every)).toBe('function');
+  });
+  it('names to the game every line but those that wait for their pack, each with its reason', () => {
+    for (const w of WAITING) {
+      expect(LINES.filter((l) => l.look === w.look && l.form === w.form), w.look).toHaveLength(1);
+      expect(w.why.trim().length, w.look).toBeGreaterThan(0);
+    }
+    expect(BODIES).toEqual(LINES.filter((l) => !WAITING.some((w) => w.look === l.look && w.form === l.form)));
+    expect(BODIES.length).toBe(LINES.length - WAITING.length);
   });
   it('installBig names its lines and is safe to call twice', () => {
     expect(installBig()).toBe(BODIES.length);

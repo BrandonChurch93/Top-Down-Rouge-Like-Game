@@ -1,0 +1,69 @@
+{
+  "takes": {
+    "original/t3_rot.png": "fa00001f38a39e15f857a43b1a482eeeb53b4dbc39c03a18d53dad7c54ab18d6",
+    "original/t1_rot.png": "3f2230492da7efbc11b1c2127664fb521bb5b9af164ace63d30c8b2133355780"
+  },
+  "shares": {
+    "wide": 2.13,
+    "widest": 0.97,
+    "outline": 0.5
+  },
+  "widestPx": 740,
+  "sizeSetting": "enemy_lord_body_radius_L",
+  "sizeTimes": 4.26,
+  "stainSetting": "rider_body_radius_L",
+  "stainPx": 174,
+  "pieces": {
+    "splash-burst": {
+      "file": "pieces/splash-burst.png",
+      "px": [
+        654,
+        259
+      ],
+      "anchor": [
+        327.0,
+        153.5
+      ],
+      "painted": 95137,
+      "widestRowPx": 652
+    },
+    "splash-whole": {
+      "file": "pieces/splash-whole.png",
+      "px": [
+        740,
+        297
+      ],
+      "anchor": [
+        370.0,
+        210.0
+      ],
+      "painted": 130751,
+      "widestRowPx": 738
+    },
+    "splash-sink": {
+      "file": "pieces/splash-sink.png",
+      "px": [
+        661,
+        178
+      ],
+      "anchor": [
+        330.5,
+        79.5
+      ],
+      "painted": 81718,
+      "widestRowPx": 661
+    },
+    "stain": {
+      "file": "pieces/stain.png",
+      "px": [
+        174,
+        149
+      ],
+      "anchor": [
+        87.0,
+        74.5
+      ],
+      "painted": 15863
+    }
+  }
+}

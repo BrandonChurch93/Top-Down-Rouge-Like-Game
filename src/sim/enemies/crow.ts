@@ -281,8 +281,14 @@ export const crowSweep: Hand = {
     return 'busy';
   },
 
-  hold(): void {
-    // A body that is held falls behind its flock; the band is the flock's and goes on.
+  hold(_state: State, _ctx: Ctx, e: Enemy): void {
+    // PICK (ENEMIES-behaviours.md l.112 to l.121: the lane and the band are one mark of the whole flock, and
+    // no line says what they do when a bird is frozen; BALANCE-build.md l.96, LR80, stops the frozen body's
+    // own clocks and marks): the band is the flock's and goes on; a bird that is held falls behind it. To
+    // undo: shift the band (liveAt, endAt, own.launch) by a tick here while every bird of the flock is held.
+    // A bird's own clock, its recovery, stands with it (LR80).
+    const play = playOf(e);
+    if (play.rest >= 0) play.rest += 1;
   },
 
   leave(): void {

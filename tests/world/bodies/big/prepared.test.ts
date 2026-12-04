@@ -44,6 +44,10 @@ interface Again { file: string; piece: string; take: number; adds: string }
 interface Built { keys: number; keyNames: string[]; sheets: string[]; clips: Record<string, number>; reference: { file: string; measure: string; px: number }; anchor: string }
 interface Plan {
   made?: Made[]; drawn?: boolean; drawnBy?: Quote; again?: Again[]; built?: Built;
+  /** A close view of one thing on the approved painting, a box of the crop enlarged by script: a cut, no made picture. */
+  detail?: Cut & { of: string; box: [number, number, number, number]; times: number; what: string };
+  /** The kept look cut by its alpha and laid on white: what every sheet of keys is passed. */
+  look?: { file: string; of: string; ofSha256: string; box: [number, number, number, number]; w: number; h: number; bytes: number; sha256: string; margin: number; paintOnEdge: Record<string, number> };
   state: string; id: string; name: string; land: number; landName: string; giantOf: string;
   card: { file: string; from: number; to: number; head: Quote };
   parent: { key: string; name: string; where: string; sheet: string; blob: string; seed: [number, number]; box: [number, number, number, number]; paintPx: number; margin: number; cut: Cut; crop: Cut };
@@ -58,7 +62,11 @@ interface Plan {
 const MODELS = ['gpt_image_2_6_flare', 'gpt_image_2_6_sunburst', 'nano_banana_2_1', 'nano_banana_pro'];
 const GAITS = ['Slow', 'Walk', 'Run', 'Sprint'];
 const WORDS: Record<string, number> = { One: 1, Two: 2, Three: 3, Four: 4, Five: 5, Six: 6 };
-const SENTENCE = 'Whether generated pictures may ship in the game that is sold is open until Brandon names the account\'s plan.';
+// The line every status carries: Partner's ruling of Dec 4, 2026 (the lead's mail of 8:47 AM MT). The line of Dec 3 is
+// WITHDRAWN; a folder prepared before the ruling keeps it until it is prepared again ("No sheet already made is made
+// again for the line").
+const SENTENCE = "Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.";
+const WITHDRAWN = 'Whether generated pictures may ship in the game that is sold is open until Brandon names the account\'s plan.';
 /** What every sheet's prompt carries, whatever the body. */
 const BANS = ['Fully transparent background', 'No ground', 'no cast shadow', 'no text', 'no letters', 'no numbers', 'no labels', 'no magenta', 'no crimson'];
 
@@ -117,7 +125,7 @@ describe('the giants prepared up to the take', () => {
       if (plan.built) expect(plan.state).toBe(`BUILT: ${made.length} takes made, ${plan.built.keys} keys cut of ${plan.keys.length} by src/world/bodies/big/dev/build.py; part.json stands`);
       else if (made.length === 0) expect(plan.state).toBe('PREPARED UP TO THE TAKE: no picture is generated, no take is made');
       else expect(plan.state).toBe(`IN TAKES: ${made.length} made, of ${[...new Set(made.map((m) => m.piece))].sort().join(', ')}; no key is cut and no part.json stands`);
-      expect(plan.sentence).toBe(SENTENCE);
+      expect([SENTENCE, WITHDRAWN], folder).toContain(plan.sentence);
     }
   }, READ_MS);
 
@@ -137,7 +145,7 @@ describe('the giants prepared up to the take', () => {
   it('carry the cuts passed in as the plan of the takes names them, and no made picture but the takes booked', () => {
     for (const { folder, plan } of plans) {
       const p = plan.parent;
-      for (const cut of [p.cut, p.crop]) {
+      for (const cut of [p.cut, p.crop, ...(plan.detail ? [plan.detail] : [])]) {
         const data = readFileSync(join(SRC, folder, cut.file));
         expect(data.length, `${folder}/${cut.file}`).toBe(cut.bytes);
         expect(createHash('sha256').update(data).digest('hex'), `${folder}/${cut.file}`).toBe(cut.sha256);
@@ -159,7 +167,12 @@ describe('the giants prepared up to the take', () => {
       // a built folder holds, besides, each key with its outline pair and its flash shape, and nothing else
       const built = plan.built;
       const cutKeys = built ? built.keyNames.flatMap((k) => [`keys/${k}.png`, `edge/${k}.png`, `flash/${k}.png`]) : [];
-      expect(pictures, folder).toEqual([p.crop.file, p.cut.file, ...made.map((m) => `original/${m.file}.png`), ...cutKeys].sort());
+      if (plan.detail) {
+        // a detail is a box of the crop, enlarged whole: its size is the box's, times its factor
+        expect(plan.detail.of, folder).toBe(p.crop.file);
+        expect([plan.detail.w, plan.detail.h], folder).toEqual([(plan.detail.box[2] - plan.detail.box[0]) * plan.detail.times, (plan.detail.box[3] - plan.detail.box[1]) * plan.detail.times]);
+      }
+      expect(pictures, folder).toEqual([p.crop.file, p.cut.file, ...(plan.detail ? [plan.detail.file] : []), ...(plan.look ? [plan.look.file] : []), ...made.map((m) => `original/${m.file}.png`), ...cutKeys].sort());
       expect(readdirSync(join(SRC, folder, 'original')).sort(), folder).toEqual(['prompts.json', ...made.map((m) => `${m.file}.png`)].sort());
       expect(existsSync(join(SRC, folder, 'takes.json')), `${folder}/takes.json`).toBe(made.length > 0);
       for (const none of ['keys', 'edge', 'flash', 'part.json']) expect(existsSync(join(SRC, folder, none)), `${folder}/${none}`).toBe(built !== undefined);
@@ -168,7 +181,8 @@ describe('the giants prepared up to the take', () => {
         // every key planned is cut (the opening's key is the part's `open-1`), each from a take that is KEPT
         expect(built.keyNames, folder).toEqual(plan.keys.map((k) => k.replace(/^opening-/, 'open-')).sort());
         expect(built.keys, folder).toBe(built.keyNames.length);
-        const kept = made.filter((m) => m.kept).map((m) => `original/${m.file}.png`).sort();
+        // the sheets a part is built of are the kept takes of its keys: a kept look is no sheet, no key is cut from it
+        const kept = made.filter((m) => m.kept && m.piece !== 'look').map((m) => `original/${m.file}.png`).sort();
         expect(built.sheets, folder).toEqual(kept);
         const index = JSON.parse(readFileSync(join(SRC, folder, 'keys/index.json'), 'utf8')) as { keys: Record<string, { sheet: string }> };
         expect(Object.keys(index.keys).sort(), folder).toEqual(built.keyNames);
@@ -215,7 +229,20 @@ describe('the giants prepared up to the take', () => {
         expect(look.passedIn.slice(0, 2)).toEqual([plan.parent.crop.file, plan.parent.sheet]);
         expect(existsSync(join(ROOT, look.passedIn[2]!)), look.passedIn[2]).toBe(true);
         expect(prompts[look.file]).toContain('Draw one single figure');
-        for (const t of sheets) expect(t.passedIn[0], `${folder} ${t.file}`).toBe('<the crop of the kept look>');
+        // every sheet is passed the kept look, cut by its alpha and laid on white, once a look is kept; until then its place is named
+        const keptLook = (plan.made ?? []).find((m) => m.piece === 'look' && m.kept);
+        expect(plan.look !== undefined, `${folder}: the kept look's crop`).toBe(keptLook !== undefined);
+        for (const t of sheets) expect(t.passedIn[0], `${folder} ${t.file}`).toBe(plan.look ? plan.look.file : '<the crop of the kept look>');
+        if (plan.look && keptLook) {
+          const data = readFileSync(join(SRC, folder, plan.look.file));
+          expect(plan.look.of).toBe(`original/${keptLook.file}.png`);
+          expect(plan.look.ofSha256).toBe(keptLook.sha256);
+          expect(data.length, `${folder}/${plan.look.file}`).toBe(plan.look.bytes);
+          expect(createHash('sha256').update(data).digest('hex'), `${folder}/${plan.look.file}`).toBe(plan.look.sha256);
+          expect(pngSize(data), `${folder}/${plan.look.file}`).toEqual([plan.look.w, plan.look.h]);
+          // the crop is the box of the look's paint on the tool's canvas with its margin all round
+          expect([plan.look.w, plan.look.h]).toEqual([plan.look.box[2] - plan.look.box[0] + 2 * plan.look.margin, plan.look.box[3] - plan.look.box[1] + 2 * plan.look.margin]);
+        }
       }
       const all: string[] = [];
       for (const t of plan.takes) {
@@ -325,7 +352,8 @@ describe('the giants prepared up to the take', () => {
           expect(row, `${folder} ${m.file}: a row of ASSETS.md`).toBeDefined();
           expect(row).toContain(m.sha256);
           expect(row).toContain(`GENERATED by \`generate_image\` with \`model: "${m.model}"\``);
-          expect(row).toContain(SENTENCE);
+          // a row written before the ruling keeps the withdrawn line: nothing already sent is rewritten
+          expect([SENTENCE, WITHDRAWN].some((line) => row!.includes(line)), `${folder} ${m.file}: the status line`).toBe(true);
         }
       }
       for (const piece of new Set(made.map((m) => m.piece))) {
@@ -349,7 +377,7 @@ describe('the giants prepared up to the take', () => {
         for (const m of made) expect(recipe, `${folder} ${m.file}`).toContain(`| \`original/${m.file}.png\` | ${m.piece}, take ${m.take} | ${m.at} | \`${m.model}\` | ${m.asked.aspect_ratio}, ${m.w}x${m.h} | ${m.bytes.toLocaleString('en-US')} | \`${m.sha256}\` |`);
       }
       expect(recipe.includes('## The takes made'), folder).toBe(made.length > 0);
-      expect(recipe).toContain(SENTENCE);
+      expect(recipe).toContain(plan.sentence);
       expect(recipe).toContain(plan.parent.cut.sha256);
       expect(recipe).toContain(plan.parent.crop.sha256);
       expect(recipe).toContain(plan.parent.blob);

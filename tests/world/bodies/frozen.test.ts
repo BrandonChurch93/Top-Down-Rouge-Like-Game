@@ -35,8 +35,12 @@ function sink(now: number, more: Record<string, unknown> = {}): { pics: Pic[]; s
     } as WorldSink,
   };
 }
-/** Every frame stands for 1 L by 2 L on the ground, its anchor at the middle of its foot line. */
-const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 1 });
+/**
+ * Every frame of a body stands for 1 L by 2 L on the ground, its anchor at the middle of its foot line. The
+ * book holds no piece of the painted ice (ice.ts, GLASS: a pack made before the cut): these tests hold the
+ * ice of code, which stands wherever the pieces do not; tests/world/bodies/glass.test.ts holds the painted lay.
+ */
+const every: FrameBook = (name) => (name.startsWith('body-ice/') ? null : { wL: 1, hL: 2, ax: 0.5, ay: 1 });
 const WHITE = 0xffffff;
 
 describe('the veteran ring at the rim\'s own widths in every window (BUILD-46, 12 (b); before it BUILD-31, 8 (a))', () => {
@@ -273,7 +277,7 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
 
   it('HOLD 1 (the lead, Dec 4, 2026, 7:39 AM MT): no solid ice over the body\'s middle, down to the smallest body at one device px a line: every shard stands and points outside the middle third of the body\'s box', () => {
     // the bodies' boxes in L as the pack's frames give them: a wide low one, a square one, a tall one; and the regular's own drawn length
-    const boxes: FrameBook[] = [every, () => ({ wL: 1, hL: 1, ax: 0.5, ay: 1 }), () => ({ wL: 2, hL: 1, ax: 0.5, ay: 1 })];
+    const boxes: FrameBook[] = [every, (name) => (every(name) === null ? null : { wL: 1, hL: 1, ax: 0.5, ay: 1 }), (name) => (every(name) === null ? null : { wL: 2, hL: 1, ax: 0.5, ay: 1 })];
     let seen = 0;
     for (const book of boxes) {
       for (const pixelL of [undefined, 1 / 80]) {
@@ -401,7 +405,7 @@ describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/G
 
   it('is named with the bodies\' painters, once a pack that holds painted bodies', () => {
     const named: string[] = [];
-    const count = installBodies({ paint: (pack, kind, look, form, painter) => { if (painter === frozenMark) named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every });
+    const count = installBodies({ paint: (pack, kind, look, form, painter) => { if (kind === FROZEN_ITEM.kind && look === FROZEN_ITEM.look && typeof painter === 'function') named.push(`${pack} ${kind} ${look} ${form}`); }, frameInfo: every });
     const packs = [...new Set(bodyLines().map((l) => l.pack))];
     expect(named).toEqual(packs.map((pack) => `${pack} ${FROZEN_ITEM.kind} ${FROZEN_ITEM.look} ${FROZEN_ITEM.form}`));
     expect(count).toBe(bodyLines().length + packs.length);
