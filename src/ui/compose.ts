@@ -6,6 +6,7 @@ import rules from '../data/ui/rules.json';
 import styles from '../data/ui/styles.json';
 import kitParts from '../data/ui/kit_parts.json';
 import { FILLED_ICONS, STROKED_ICONS } from './icon-strokes';
+import { itemAddress, itemOf } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { linesTold } from './line-break';
 import { LINE_HEIGHT } from './own-words';
@@ -65,8 +66,18 @@ export interface Beside { piece: Piece; h: number; gap: number; side: 'left' | '
  * read of the page ... is made with the fade off", "The fade takes no press").
  */
 export interface Fade { rect: Rect; left: number; right: number }
+/** The fit of a picture drawn whole in its box with its shape kept (SCHEMA.md l.95). */
+const FIT_WHOLE = 'contain';
+
+/**
+ * An item's picture (src/ui/item-art.ts): the file's address in the site, how it lies in the item's rect
+ * (research/round7/compose/SCHEMA.md l.95, `contain`: "whole, keeps its shape") and the share of black laid over
+ * it (l.97, `darken`). The painter draws the file once the kit has it; the item's own plate stands until then.
+ */
+export interface Art { address: string; fit: 'contain'; darken: number }
+
 export type Item =
-  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect }; fade?: Fade }
+  | { kind: 'rect' | 'ellipse' | 'ring'; rect: Rect; fill: Paint | null; stroke: Paint | null; strokeW: number; radius: number; alpha: number; piece?: Piece; art?: Art; clip?: Rect; flip?: 'h' | 'v'; ink?: Paint; well?: { piece: Piece; rect: Rect }; fade?: Fade }
   | { kind: 'text'; rect: Rect; text: string; color: Paint; sizePx: number; weight: number; align: 'left' | 'center' | 'right'; valign: 'top' | 'middle' | 'bottom'; lines: number; lineHeight: number; alpha: number; clip?: Rect; icon?: Beside; treatment?: string; unit?: number; tracking?: number; told?: readonly string[]; fade?: Fade };
 
 /**
@@ -660,6 +671,7 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       let plain = false;
       const pt = scale * unitsPerPt(lay.family);
       const flip = el.flip === 'h' || el.flip === 'v' ? el.flip : null;
+      let art: Art | null = null;
       const piece: Piece | null = part === undefined ? null : { part, ...(state !== undefined ? { state } : {}), pt, unit: scale, ...(el.slice_pt !== undefined ? { slice_pt: el.slice_pt } : {}), ...(el.floor !== undefined ? { floor: el.floor } : {}) };
       own = piece;
       if (part !== undefined) {
@@ -668,15 +680,20 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
         stroke ??= FACE.rim;
         radius = Math.min(rect.width, rect.height) / (el.role !== undefined ? 6 : 8);
       } else if (el.picture !== undefined && !top) {
-        // STAND-IN: a picture is a plain plate; the painted piece is owed.
+        // STAND-IN: a picture is a plain plate; the painted piece is owed. An item's picture is its own file
+        // (src/ui/item-art.ts): the painter draws it over this plate's place once the kit has it.
         fill = { ...FACE.dark, alpha: 0.5 };
         radius = Math.min(rect.width, rect.height) / 8;
+        // NOT BUILT: a `crop` of an item's picture (two places of the committed layouts) is counted in the
+        // pixels of the planning's own file, which the site does not hold: such a place stays the plate.
+        const id = el.fit === FIT_WHOLE && el.crop === undefined ? itemOf(el.picture) : null;
+        if (id !== null) art = { address: itemAddress(id), fit: FIT_WHOLE, darken: el.darken ?? 0 };
       }
       const edges = el.fill !== undefined && el.part === undefined ? edgeBands(el.fill, rect, scale) : null;
       if (edges !== null) {
         for (const band of edges) items.push({ kind: 'rect', rect: band.rect, fill: band.fill, stroke: null, strokeW: 0, radius: 0, alpha: a });
       } else if ((fill !== null || stroke !== null) && !(el.amount !== undefined && rect.width <= 0)) {
-        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
+        items.push({ kind: shape, rect, fill: shape === 'ring' ? null : fill, stroke: shape === 'ring' ? stroke ?? fill : stroke, strokeW: (el.stroke_w ?? 1) * scale, radius, alpha: dimmed ? a / 2 : a, ...(piece !== null ? { piece } : {}), ...(art !== null && shape === 'rect' ? { art } : {}), ...(piece !== null && flip !== null ? { flip } : {}), ...(piece !== null && el.well === true && above.piece !== null && within !== null ? { well: { piece: above.piece, rect: { ...within } } } : {}) });
         if (plain && shape === 'rect') plainFaces.add(items[items.length - 1]!);
       }
       // A stepper's two arrows, each in its end cell (STEPPER_PLATE's note). The icon's own box is told to the

@@ -25,7 +25,7 @@
 import { AlphaMask, Assets, BlurFilter, BufferImageSource, ImageSource, CanvasTextMetrics, ColorMatrixFilter, Container, FillGradient, Graphics, NineSliceSprite, Rectangle, Sprite, Text, TextStyle, Texture, type ColorMatrix } from 'pixi.js';
 import styles from '../data/ui/styles.json';
 import { groupOf, iconWidth, wordsRoom, type IconRoom } from './beside';
-import { PAINTED_DEAD, parsePaint, type Beside, type Composed, type Fade, type Item, type Paint } from './compose';
+import { PAINTED_DEAD, parsePaint, type Art, type Beside, type Composed, type Fade, type Item, type Paint } from './compose';
 import { glyphStrokes, iconShapes, iconStrokes, STROKED_ICONS } from './icon-strokes';
 import { addressOf, addressesOf, codeOf, heldIn, COMMITTED, dashesOf, floorOf, inkMatrix, lay, rampBands, rowOf, shadowSteps, wellShape, type FloorTile, type Hold, type KitRegister, type Laid, type Piece } from './kit-register';
 import { glowMatrix, stateLook, type Look } from './state-look';
@@ -61,7 +61,23 @@ export interface Kit {
    * gone. Gives the call that ends the watching.
    */
   watch?(redraw: () => void): () => void;
+  /**
+   * A picture that is no part of the register (an item's own file, src/ui/item-art.ts) is wanted by a screen:
+   * it is loaded once, and `texture` gives it and the count moves when it has come. A file that failed is named
+   * in `faults`; it is not fetched again at every drawing of a screen that asks for it (the HUD is drawn many
+   * times a second), but when the holding turns (`hold`: a ride begun or left), as a part's picture that failed
+   * is. Absent on a kit that loads nothing of its own.
+   * PICK (pipeline/art/PACK.md, The single pictures: "picture memory if all 54 are held at once ... this is the
+   * worst case and the ledger's row (`pipeline/PICTURE-MEMORY.tsv`, group `base`) until the screens' hold is
+   * measured"): a picture asked for is kept from then on, through a ride and after it, as the ledger counts it.
+   */
+  ask?(address: string): void;
+  /** Settles when every picture asked for so far has come or failed (a still taken after it shows them). */
+  asked?(): Promise<void>;
 }
+
+/** A colour's channel at its whole (the white a tint leaves a picture as it is). */
+const WHITE_LEVEL = 0xff;
 
 /** How a kit's pictures are loaded and let go: the canvas's own loader in a browser; a test gives its own. */
 export interface KitIo { load(address: string): Promise<Texture>; unload(address: string): Promise<void> }
@@ -165,19 +181,26 @@ export function kitOf(register: KitRegister, io: KitIo | null = typeof document 
     last = last.catch(() => undefined).then(async () => {
       if (io === null) return;
       const held = new Set(heldIn(register, word));
-      const gone = [...textures.keys()].filter((address) => !held.has(address));
+      const gone = [...textures.keys()].filter((address) => !held.has(address) && !wanted.has(address));
       if (gone.length > 0) {
         for (const address of gone) textures.delete(address);
         stamp += 1;
         for (const redraw of [...watchers]) redraw();
         await Promise.all(gone.map((address) => io.unload(address).catch(() => undefined)));
       }
-      await Promise.all([...held].filter((address) => !textures.has(address)).map((address) => load(io, address)));
+      await Promise.all([...held, ...wanted.keys()].filter((address) => !textures.has(address)).map((address) => load(io, address)));
     });
     return last;
   };
   const watch = (redraw: () => void): (() => void) => { watchers.add(redraw); return () => { watchers.delete(redraw); }; };
-  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, watch };
+  // The pictures asked for (`Kit.ask`): each is on its way, has come, or failed and waits for the next `hold`.
+  const wanted = new Map<string, Promise<void>>();
+  const ask = (address: string): void => {
+    if (io === null || wanted.has(address)) return;
+    wanted.set(address, load(io, address));
+  };
+  const asked = (): Promise<void> => Promise.all([...wanted.values()]).then(() => undefined);
+  return { register, texture: (address) => textures.get(address), face: () => face, stamp: () => stamp, ready, faults: () => faults, hold, watch, ask, asked };
 }
 
 /**
@@ -523,6 +546,9 @@ export class ScreenPainter {
       turn(item.fade);
       (row as Faded | null)?.keep(item);
       if (item.kind === 'text') { add(item, item.icon !== undefined ? this.beside(item, item.icon) : this.dressed(item, this.word(item))); continue; }
+      // An item's own picture, where the kit has it: it stands for the item's plain plate.
+      const art = item.kind === 'rect' && item.art !== undefined ? this.art(item, item.art) : null;
+      if (art !== null) { add(item, [art]); continue; }
       const painted = item.kind === 'rect' ? this.painted(item) : null;
       if (painted !== null) { add(item, painted); continue; }
       // An icon by strokes stands for its stand-in ring, the item after its box: the ring is left out.
@@ -538,6 +564,26 @@ export class ScreenPainter {
       shape(g, item);
     }
     turn(undefined);
+  }
+
+  /**
+   * An item's own picture (compose.ts `Art`): whole in the item's rect with its shape kept, in the middle
+   * (research/round7/compose/SCHEMA.md l.95, `contain`), at the item's strength, the layout's share of black
+   * laid over it as a tint, which leaves the clear of the picture clear (l.97). Null while the kit does not have
+   * the file: the kit is asked for it and the item's plate is drawn.
+   */
+  private art(item: Item, art: Art): Container | null {
+    const texture = this.kit.texture(art.address);
+    if (texture === undefined) { this.kit.ask?.(art.address); return null; }
+    const drawn = new Sprite(texture);
+    const scale = Math.min(item.rect.width / texture.width, item.rect.height / texture.height);
+    drawn.label = art.address;
+    drawn.setSize(texture.width * scale, texture.height * scale);
+    drawn.position.set(item.rect.x + (item.rect.width - drawn.width) / 2, item.rect.y + (item.rect.height - drawn.height) / 2);
+    drawn.alpha = item.alpha;
+    const level = Math.round((1 - art.darken) * WHITE_LEVEL);
+    drawn.tint = (level << 16) | (level << 8) | level;
+    return drawn;
   }
 
   /**

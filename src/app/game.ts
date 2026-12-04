@@ -635,6 +635,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       for (let i = 0; i <= pending.size + 1; i++) { refresh(); if (pending.size === 0) break; await Promise.all([...pending]); }
       painter.root.visible = drawOptions.interface !== false;
       paint(drawOptions.alpha ?? 0);
+      // A picture the screen asked the kit for as it was drawn (an item's own file, src/ui/item-art.ts) is waited
+      // for and the screen drawn with it, so the picture drawn is the screen as it will stay.
+      const stamped = kit.stamp();
+      await kit.asked?.();
+      if (kit.stamp() !== stamped) paint(drawOptions.alpha ?? 0);
       painter.root.visible = true;
       if (stage) finish(stage);
     },
