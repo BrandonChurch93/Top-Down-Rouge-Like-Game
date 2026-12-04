@@ -42,6 +42,9 @@
   pairing-ahead.json remade): the remake leaves 2 ahead (B093, B171: DV29 and DV30 hold the other five); the merged
   owed list is 104 and owed.test is green as merged (6 passed): against SOUND 20's 105, B632, B643 and B314 are gone
   (their senders are in t37) and the two new lines are in.
+- On that scratch a6f7a014 (it holds the maker's rows, not yet the glamour's ride), niced, alone, 11:33 PM to
+  11:56 PM MT: `npm test` exit 0, 807 files passed of 807; 12,104 tests passed, 0 failed, 1 expected fail, 52
+  skipped, 9 todo (1,349.12 s); `npm run build` exit 0 (3,485 files, 99,156,285 bytes in dist/); tsc exit 0.
 
 ## SOUND 20, the acted rides and the maker's three rows, HANDED IN for t37 on 1280240228e1a6a1803b3b125eae67e9dc493b6a (the code; this report's commit on top changes this file alone), Dec 3, 2026, Mountain Time
 
