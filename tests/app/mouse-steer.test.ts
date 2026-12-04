@@ -69,6 +69,7 @@ describe('the mouse that steers: the ramp from the pointer to the steer (BALANCE
     const tiltAt = (d: number, way: readonly [number, number]) => {
       const s = mouseSteer({ x: mount.x + way[0] * d, y: mount.y + way[1] * d }, mount, ramp);
       expect(Number.isInteger(s.x) && Number.isInteger(s.y), `${d} L: on the grid`).toBe(true);
+      expect(Object.is(s.x, -0) || Object.is(s.y, -0), `${d} L: no zero with a sign`).toBe(false);
       const tilt = Math.hypot(s.x, s.y) / STEER_GRID;
       // The way of the steer is the way to the pointer, to the grid's own step.
       if (tilt > 0) {

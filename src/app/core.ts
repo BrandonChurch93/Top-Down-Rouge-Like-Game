@@ -370,8 +370,8 @@ export function createCore(options: CoreOptions): Core {
   /**
    * The device the ride's lesson draws. PICK (game-plan/SCREENS-run.md l.889, "the icon of the device last
    * used", before any device has steered on this page): the touch in a window of touch, the keys in a window
-   * with none (LR515 (d): no touch means the primary pointer is fine). The mouse's two icons wait for the
-   * mouse's steering (`mouse_control_mode`, off by the data and not built: src/app/game.ts).
+   * with none (LR515 (d): no touch means the primary pointer is fine). The mouse's two icons are told by the
+   * page while the mouse steers (`mouse_control_mode`, off by the data: src/app/game.ts, steerFromMouse).
    */
   const deviceNow = (): RideDevice => deviceTold ?? (win.touch ? 'touch' : 'keys');
   /**

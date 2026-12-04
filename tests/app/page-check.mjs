@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>]]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=mouse]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -1072,6 +1072,134 @@ try {
         say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
         await context.close();
       }
+    }
+  }
+
+  // THE MOUSE ALONE (game-plan/GAME-PLAN-settings.md l.274, LR90; BALANCE-feel.md l.282): on the built live page
+  // in the computer's window, by real presses and moves of a mouse and nothing else: the Settings' gear on the
+  // Title, Controls, Mouse control to Steer (and, the second time, Hold click to steer), Back, Ride. Then the
+  // knight rides toward the pointer beyond the dead zone and stands with the pointer on him; with Hold click to
+  // steer he rides only while the left button is held on the field, and a press on a control of the interface
+  // (Pause) does not steer. The distances are the data's; the pointer is laid by the view's rectangle.
+  if (only === null || only === 'mouse') {
+    const name = windows[0][0];
+    for (const hold of [false, true]) {
+      const tag = `${name}: mouse${hold ? ', Hold click to steer' : ''}`;
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+      /** The middle of a control of the screen showing, in the page's own points; null where it is not laid or takes no press. */
+      const middle = (id) => run((id) => {
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const k = window.game.controls().find((b) => b.id === id && b.enabled && !b.unseen);
+        return k ? { x: r.left + ((k.x + k.width / 2) / c.width) * r.width, y: r.top + ((k.y + k.height / 2) / c.height) * r.height } : null;
+      }, id);
+      const click = async (id) => { const at = await middle(id); if (at === null || at.fault) return false; await page.mouse.click(at.x, at.y); return true; };
+      /** The ride as the rules hold it, and where a point `ahead` L to the knight's right lies on the page. */
+      const ride = (ahead = 0) => run((ahead) => {
+        const g = window.game;
+        const s = g.state();
+        if (s === null) return null;
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const data = g.core.data;
+        const px = (x, y) => ({ x: r.left + ((x - (s.view.x - s.view.w / 2)) / s.view.w) * r.width, y: r.top + ((y - (s.view.y - s.view.h / 2)) / s.view.h) * r.height });
+        return {
+          tick: s.clock.tick, screen: g.screen(), steer: { ...s.rider.steer }, pos: { ...s.rider.pos }, speed: Math.hypot(s.rider.vel.x, s.rider.vel.y), full: s.build.derived.mountSpeed,
+          overlay: s.run.overlay !== null, at: px(s.rider.pos.x + ahead, s.rider.pos.y),
+          deadzone: data.number('mouse_steer_deadzone_L'), fullL: data.number('mouse_steer_full_L'), fullTilt: data.number('steer_full_tilt'),
+          settle: Math.ceil((data.number('rider_accel_s') + data.number('rider_stop_s')) * data.stepHz),
+        };
+      }, ahead);
+      /** Wait until the rules have stepped `steps` ticks more. */
+      const stepped = async (steps) => { const from = (await ride())?.tick ?? 0; return until((to) => (window.game.state()?.clock.tick ?? 0) >= to, 20000, from + steps); };
+      const tilt = (r) => Math.hypot(r.steer.x, r.steer.y);
+      /** The float's own slack under the full speed (a rounding of arithmetic, not a number of the game). */
+      const SLACK = 1e-9;
+
+      await page.goto(`${site.url}?mode=live&window=${name}`);
+      await run(async () => { await window.showcase.ready; });
+      // The route, by clicks alone.
+      const route = [];
+      route.push(['settings', await click('settings')]);
+      await until(() => window.game.screen().id === 'settings' && window.game.controls().some((c) => c.id === 'menu.settings.group_controls' && c.enabled), 20000);
+      route.push(['menu.settings.group_controls', await click('menu.settings.group_controls')]);
+      await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_control_mode:more' && c.enabled), 20000);
+      const dimmed = (await middle('setting:mouse_steer_hold_required')) === null;
+      route.push(['setting:mouse_control_mode:more', await click('setting:mouse_control_mode:more')]);
+      await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_steer_hold_required' && c.enabled), 20000);
+      if (hold) route.push(['setting:mouse_steer_hold_required', await click('setting:mouse_steer_hold_required')]);
+      const set = await run(() => ({ mode: String(window.game.core.store.setting('mouse_control_mode')), hold: String(window.game.core.store.setting('mouse_steer_hold_required')) }));
+      route.push(['back', await click('back')]);
+      await until(() => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), 20000);
+      route.push(['menu.title.ride', await click('menu.title.ride')]);
+      const riding = await until(() => window.game.state() !== null && window.game.state().clock.tick > 0, 60000);
+      say(route.every(([, went]) => went) && riding && dimmed && set.mode === 'steer' && (set.hold === 'on') === hold,
+        `${tag}: the route by clicks alone: ${route.map(([id, went]) => `${id}${went ? '' : ' (NOT LAID)'}`).join(', ')}; Hold click to steer took no press before Steer: ${dimmed}; the settings then: ${JSON.stringify(set)}; the ride begun: ${riding}`);
+
+      // The ride's lesson draws the mouse's own icon, by the way it steers (the device told at the press of Ride).
+      const first = await ride();
+      const lesson = `teach_ride_mouse_${hold ? 'hold' : 'point'}`;
+      const device = await run(() => window.game.core.ui().lesson?.device ?? null);
+      // With Hold click to steer nothing rides until the button is held, and the lesson stands. Without it the
+      // pointer, still where Ride was pressed, steers from the first step, and the lesson "fades as soon as the
+      // player steers" (game-plan/SCREENS-run.md l.907): the device told is read, and that he rode at once.
+      if (hold) say(first !== null && !first.fault && device === 'mouse_hold' && first.screen.id === 'teach_captions' && String(first.screen.moment).startsWith(lesson), `${tag}: the device told is ${device} and the ride's lesson is the mouse's (${lesson}): ${JSON.stringify(first?.screen)}`);
+      else say(first !== null && !first.fault && device === 'mouse_point' && (first.screen.id === 'hud' ? tilt(first) > 0 : String(first.screen.moment).startsWith(lesson)), `${tag}: the device told is ${device}; the pointer, where Ride was pressed, steers from the first step, so the lesson (${lesson}) is over at once: ${JSON.stringify({ screen: first?.screen, steer: first?.steer })}`);
+      if (stills) await page.screenshot({ path: `${out}/mouse--${name}--${hold ? 'hold' : 'point'}--lesson.png` });
+
+      // The pointer on the knight: inside the dead zone he stands.
+      let r = await ride(0);
+      await page.mouse.move(r.at.x, r.at.y);
+      await stepped(r.settle * 2);
+      const onHim = await ride(0);
+      say(tilt(onHim) === 0 && onHim.speed === 0, `${tag}: the pointer on the knight (inside ${onHim.deadzone} L): no steer and no speed: ${JSON.stringify({ steer: onHim.steer, speed: onHim.speed })}`);
+
+      // The pointer beyond the full distance, to his right.
+      const beyond = r.fullL + (r.fullL - r.deadzone);
+      r = await ride(beyond);
+      await page.mouse.move(r.at.x, r.at.y, { steps: 3 });
+      await stepped(r.settle * 2);
+      const far = await ride(0);
+      if (!hold) {
+        say(far.steer.x > 0 && far.speed >= far.full - SLACK && far.pos.x > onHim.pos.x,
+          `${tag}: the pointer ${beyond} L to his right (the full distance is ${far.fullL} L): he rides to it at the full speed: ${JSON.stringify({ steer: far.steer, speed: far.speed, full: far.full, from: onHim.pos.x, to: far.pos.x })}`);
+      } else {
+        say(tilt(far) === 0 && far.speed === 0 && far.pos.x === onHim.pos.x, `${tag}: the pointer ${beyond} L to his right, no button held: no steer, he stands: ${JSON.stringify({ steer: far.steer, speed: far.speed })}`);
+        await page.mouse.down();
+        await stepped(r.settle * 2);
+        const held = await ride(0);
+        say(held.steer.x > 0 && held.speed >= held.full - SLACK && held.pos.x > far.pos.x,
+          `${tag}: the left button held on the field: he rides to the pointer at the full speed: ${JSON.stringify({ steer: held.steer, speed: held.speed, full: held.full, from: far.pos.x, to: held.pos.x })}`);
+        await page.mouse.up();
+        await stepped(r.settle * 2);
+        const let_go = await ride(0);
+        say(tilt(let_go) === 0 && let_go.speed === 0, `${tag}: the button let go: no steer, he stands: ${JSON.stringify({ steer: let_go.steer, speed: let_go.speed })}`);
+      }
+
+      // A press on a control of the interface (Pause) does not steer: the press is the control's.
+      const pauseId = await run(() => window.game.controls().find((c) => c.enabled && !c.unseen && /pause/.test(c.id))?.id ?? null);
+      const pauseAt = pauseId === null ? null : await middle(pauseId);
+      if (pauseAt === null) say(false, `${tag}: the HUD lays no Pause to press: ${JSON.stringify(pauseId)}`);
+      else {
+        // Brought back onto the knight first, so nothing rides while the pointer goes to the control.
+        r = await ride(0);
+        if (hold) { await page.mouse.move(pauseAt.x, pauseAt.y, { steps: 3 }); }
+        else { await page.mouse.move(r.at.x, r.at.y); await stepped(r.settle * 2); await page.mouse.move(pauseAt.x, pauseAt.y); }
+        const before = await ride(0);
+        await page.mouse.down();
+        const paused = await until(() => window.game.screen().id === 'pause', 20000);
+        const under = await ride(0);
+        await page.mouse.up();
+        say(paused && (hold ? tilt(under) === 0 && under.pos.x === before.pos.x && under.pos.y === before.pos.y : under.tick - before.tick <= r.settle),
+          `${tag}: a press on ${pauseId}: the Pause opens${hold ? ' and the press steered nothing (he stands where he stood)' : ''}: ${JSON.stringify({ screen: under.screen, steer: under.steer, ticks: under.tick - before.tick })}`);
+      }
+      say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
     }
   }
 } finally {
