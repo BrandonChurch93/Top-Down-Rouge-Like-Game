@@ -15,12 +15,12 @@ import { freshRunUi, runScreen } from '../ui/flow';
 import { layoutMoments } from '../ui/layouts';
 import type { ScreenNow } from '../ui/flow';
 import type { RunUiFacts } from '../ui/run-moments';
-import { barKindAhead, hudTopShare } from '../ui/hud-top';
-import type { BarKind } from '../ui/hud-top';
+import { barMemoAtStart, barOwedNow, hudTopShare, viewInputOf } from '../ui/hud-top';
+import type { BarKind, BarMemo } from '../ui/hud-top';
 import { changeAsksPause, layoutWindow } from '../ui/window-rule';
 import type { WindowLayout } from '../ui/window-rule';
 import { windowRestS, windowSideChangeShare } from './open';
-import { buildModules, createSim, frame, frameRules, VIEW_UNITS_PER_L } from './rules';
+import { buildModules, createSim, frame, frameRules } from './rules';
 import type { FrameRules, Sim } from './rules';
 import { SoundSession } from '../sound/session';
 import { createEliteCues } from './elite-cue';
@@ -339,20 +339,16 @@ export function createCore(options: CoreOptions): Core {
    * PICK (the ruling names the number, not how the rules come to it; game-plan/SCREENS-run.md l.997): the
    * app tells it as it tells a window, by the input `view`: at the start the number of the level's first
    * fight's bar; when a fight is over and the next has another kind of bar, the next one's number, once the
-   * camera's way back is over (boss_camera_ease_s) and never with a fight on hand.
+   * camera's way back is over and never with a fight on hand. The rule itself is src/ui/hud-top.ts's (barOwedNow).
    */
-  let barTold: BarKind = 'bar';
-  let barOwedSince: number | null = null;
-  /** The kind of the bar that shows or shows next in a level's run. */
-  const barAhead = (level: RunStart['level'], onHand: number | null, done: readonly number[]): BarKind => barKindAhead(data.level(level).fights, onHand, done);
+  let bar: BarMemo = barMemoAtStart([]);
   /** The window's view at 1.00x with the top HUD strip of a ring fight (work/CAMERA.md: hudTop, at the start and in every input view). */
-  function viewNow(kind: BarKind = barTold): ViewSize {
+  function viewNow(kind: BarKind = bar.told): ViewSize {
     return viewOf(win.width / win.height, data, hudTopShare(lay, store.textSizePct(), kind));
   }
   /** The input view: thousandths of L, whole numbers. */
   function viewInput(): InputBody {
-    const view = viewNow();
-    return { type: 'view', w: Math.round(view.w * VIEW_UNITS_PER_L), h: Math.round(view.h * VIEW_UNITS_PER_L), hudTop: Math.round((view.hudTop ?? 0) * VIEW_UNITS_PER_L) };
+    return viewInputOf(viewNow());
   }
   /**
    * PICK (game-plan/GAME-PLAN-exact-rules.md l.141, I1: "A fresh profile opens at Title with ... primary Ride",
@@ -413,8 +409,7 @@ export function createCore(options: CoreOptions): Core {
     carry = 0;
     relay = null;
     skipOwed = false;
-    barTold = barAhead(start.level, null, []);
-    barOwedSince = null;
+    bar = barMemoAtStart(data.level(start.level).fights);
     cues.reset();
     store.countRun();
     sounds.runBegins(start);
@@ -430,7 +425,7 @@ export function createCore(options: CoreOptions): Core {
     const base = firstRideStart(data);
     const level = asked === undefined ? base.level : String(asked.level) as RunStart['level'];
     // The strip of the level's first bar (begin holds the same kind as told).
-    const view = viewNow(barAhead(level, null, []));
+    const view = viewNow(barMemoAtStart(data.level(level).fights).told);
     const start = asked === undefined ? newSaveStart(level, base.loadout, view)
       : newSaveStart(level, { starter: String(asked.starter), mount: String(asked.mount) }, view);
     // What the account bought is the ride's (exact-rules l.13, A3: "Admission is fixed at Ride"): the permanent
@@ -1075,19 +1070,9 @@ export function createCore(options: CoreOptions): Core {
       steerSent = { ...steering };
     }
     // The bar ahead is of another kind than the one told: its number is sent when no fight is on hand and the
-    // camera's way back from the last one is over, so the view moves in no fight (see barTold).
-    if (!playback) {
-      const ahead = barAhead(state.meta.start.level, state.boss === null ? null : state.boss.fight, state.fightsDone);
-      if (ahead === barTold || state.boss !== null) barOwedSince = null;
-      else {
-        barOwedSince ??= state.clock.tick;
-        if (state.clock.tick - barOwedSince > ticksOf(data.number('boss_camera_ease_s'))) {
-          barTold = ahead;
-          barOwedSince = null;
-          held.push(viewInput());
-        }
-      }
-    }
+    // camera's way back from the last one is over, so the view moves in no fight: the rule is src/ui/hud-top.ts's
+    // (barOwedNow), the one a ride under Node calls too.
+    if (!playback && barOwedNow(bar, state, data) !== null) held.push(viewInput());
     bodies.push(...held);
     held = [];
     // The player's options (the manager's ruling of Dec 2, point 13): a change while the run stands goes to the

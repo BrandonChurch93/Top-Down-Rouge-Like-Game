@@ -21,6 +21,8 @@ export interface SimLike {
  * fights and settling stand outside the wave clock, and every hand and chest takes calls of its own.
  */
 export const STEP_GUARD = 8;
+/** The words the guard throws with: a reader tells a ride that reached no end from a throw of the game by them. */
+export const NO_END_WORDS = 'the run reached no end in';
 
 export interface AttackCount {
   /** Attacks that would have landed, as the rider met them; those he reacted to; hits of the kind that landed. */
@@ -70,6 +72,12 @@ export interface RunRecord {
   aliveAt: (number | null)[];
   /** The most bodies alive and the most on screen at any tick. */
   maxAlive: number;
+  /**
+   * The director's count, the most at any tick: the bodies alive that are not a boss's own and no part, the
+   * count the director stops its arrivals by (src/sim/director/index.ts, `bodies`). It is the count judged
+   * beside the cap (the manager's BUILD-41B, 2 (b)); `maxAlive` is printed beside it.
+   */
+  maxLaid: number;
   maxOnScreen: number;
   events: Record<string, number>;
   attacks: Record<AttackKind, AttackCount>;
@@ -99,6 +107,9 @@ export function eliteKilled(event: SimEvent): boolean {
 
 /** The source word the field gives the cards when a gem is gathered (src/sim/field/index.ts, the calls of cards.gainXp). */
 export const GEM_SOURCE = 'gem';
+/** The owner of a boss's own bodies (Enemy.owner of the contract), and the form of a part (EnemyForm of the contract): a thing a body planted. Neither stands in a cap of the director. */
+export const BOSS_OWNER = 'boss';
+export const PART_FORM = 'part';
 
 export interface PlayOptions {
   data: SimData;
@@ -129,6 +140,7 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   const eliteCameS: number[] = [];
   const eliteKilledS: number[] = [];
   let maxAlive = 0;
+  let maxLaid = 0;
   let maxOnScreen = 0;
   let steps = 0;
   // PICK (the plan's rows do not say at which clock; research/round8/model/balance_model.py l.609 to 611 does):
@@ -152,7 +164,7 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
   const firstWave = { card: -1, chest: -1, evolution: -1 };
 
   while (state.run.end === null) {
-    if (steps >= guard) throw new Error(`Seed ${state.meta.seed}: the run reached no end in ${guard} calls of step() (wave clock ${state.clock.wave / hz} s, phase ${state.run.phase})`);
+    if (steps >= guard) throw new Error(`Seed ${state.meta.seed}: ${NO_END_WORDS} ${guard} calls of step() (wave clock ${state.clock.wave / hz} s, phase ${state.run.phase})`);
     const report = sim.step(decide(state, mind));
     steps++;
     for (const event of report.events) {
@@ -188,18 +200,21 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
       lyingAt.push(lyingXp());
     }
     let alive = 0;
+    let laid = 0;
     let onScreen = 0;
     const halfW = state.view.w / 2;
     const halfH = state.view.h / 2;
     for (const e of state.enemies) {
       if (e.gone) continue;
       alive++;
+      if (e.owner !== BOSS_OWNER && e.form !== PART_FORM) laid++;
       if (Math.abs(e.pos.x - state.view.x) <= halfW + e.radius && Math.abs(e.pos.y - state.view.y) <= halfH + e.radius) onScreen++;
-      if (e.owner === 'boss') bossIds.add(e.id);
+      if (e.owner === BOSS_OWNER) bossIds.add(e.id);
       if (!bodyOf.has(e.id)) bodyOf.set(e.id, e.body);
     }
     for (const h of state.hazards) if (h.owner === 'boss') bossAttacks.add(h.attack);
     if (alive > maxAlive) maxAlive = alive;
+    if (laid > maxLaid) maxLaid = laid;
     if (onScreen > maxOnScreen) maxOnScreen = onScreen;
     aliveTicks.forEach((t, i) => {
       if (aliveAt[i] === null && state.clock.held === 'none' && state.clock.wave === t) aliveAt[i] = alive;
@@ -251,6 +266,7 @@ export function playRun(sim: SimLike, mind: Mind, options: PlayOptions): RunReco
     xpGatheredShareByMinute: Array.from({ length: wholeMinutes + 1 }, (_, m) => shareAt[m] ?? null),
     aliveAt,
     maxAlive,
+    maxLaid,
     maxOnScreen,
     events,
     attacks,
