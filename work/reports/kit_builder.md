@@ -4,6 +4,27 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## O402: the twelve painted stills drawn again on KIT 14 (6:52 PM MT, Dec 3, 2026). Proof pictures only, no kit rev.
+
+The row of work/OWED.md: "The twelve painted stills were not drawn again on KIT 3 or KIT 4 (they stand as of KIT 2, on PAINT 2)". The lead, 6:48 PM MT: "O402 as you say (proof pictures only; JPEG or WebP for any proof over 2 MB)".
+
+- MEASURED, the tree: main fc03d98d with the kit of KIT 14 f4f49551 built in `public/assets/ui` (its register the same bytes as KIT 14's). `rm -rf dist; node tests/world/kit/stills.mjs hud level_up chest`: exit 0, 80 stills, "the kit's 170 files answered" in each window; drawn 6:44 to 6:45 PM MT.
+- MEASURED, the sheets: `python3 assets-src/ui-kit/proof_screens.py out/work/stills/kit <the approved pictures> "main fc03d98d with KIT 14 f4f49551's kit built"`, twelve sheets in `assets-src/ui-kit/proof/`, each named `Dusk Knight - kit painted, <screen> at <window> - WxH`: hud (hud_wave), level_up (hand_standard), chest (chest_lands, chest_peak_five, chest_summary_no_redraw), at wide, ipad, phoneUpright, phoneSideways. The twelve of 5:14 AM MT (KIT 2 on PAINT 2) are replaced. Approved pictures held beside: UI2-1, UI18-1, UI18-2 (HUD); UI3-1 (hand, wide); UI13-1 m1, m4, m5 (chest, wide). The sideways phone has none.
+- The script, two changes: (1) a caption wider than its picture is broken into lines (the upright phone's and the iPad's were cut at the right edge on the old sheets: SEEN on the first redraw, cured, seen again whole); both pictures of a pair still start on one line. (2) a sheet over 2 MB as a PNG is written as a WebP of quality 90 (the lead's word above): ten of the twelve are WebP, two stay PNG (hud at phoneSideways 244,247 bytes; level_up at phoneSideways 1,975,292 bytes). The twelve weigh 10,041,189 bytes; the twelve PNGs they replace weighed 47,269,846 bytes. A WebP is not to the pixel: a colour is read off the still, not off the sheet.
+- LOOKED AT by me, all twelve (the wide and the iPad sheets whole, the phones' whole and their captions at 100%), and each against its sheet of 5:14 AM. What differs, SEEN:
+  - the experience bar's fill is cyan (it was gold);
+  - the Level up buttons carry their icons (Reroll, Hold, Banish, Skip's arrows), the Mutation tag and its line carry the horseshoe, the chest's Skip carries its arrows;
+  - the chest's tally carries the coin icon (it was a ring);
+  - letters on dark carry their shadow; the hand's lines break otherwise in places ("Evolves Greatsword / or Spiked Flail");
+  - the frames, the plates, the seal, the cards and their parchment: no change seen.
+- MEASURED, pixels that differ from the 5:14 AM sheet in the painted half (before the captions were broken into lines; over 24 of 255 in a channel): hud wide 58,985; ipad 76,854; phoneUpright 45,478; phoneSideways 79,054; level_up wide 231,216; ipad 368,650; phoneUpright 291,536; phoneSideways 309,718; chest wide 307,940; ipad 474,392; phoneUpright 419,059; phoneSideways 469,681.
+- What a fresh eye still faults, none of it the kit's to draw: the item pictures are dark stand-in squares (slots, hand, chest); no chest and no burst (the effects' and the scene's); the field behind the HUD is the stills' dark stand-in with black four-pointed marks; on the sideways phone the chest's five cards carry a flat grey name band where the other windows carry the riveted one (so on the 5:14 AM sheet too: the layout's part there, not a kit change).
+- Quick tests on this tree (6:50 PM MT): `npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/doorways/rights.test.ts`: 12 files, 94 passed, 0 failed; `npx tsc --noEmit` exit 0; `node pipeline/art/ui_kit.mjs --check`: whole. No whole `npm test` and no build: no test reads these pictures (`rg "proof_screens|kit painted" tests pipeline ASSETS.md`: one comment line in tests/world/kit/stills.mjs).
+- NOT DONE: the 13 other proofs of `assets-src/ui-kit/proof/` over 2 MB stay PNG (not asked; my pick: leave them, each is named in a report by its file name).
+- It touches `assets-src/ui-kit/` (proof/ and the script), so it lands as 7d73579c does: through the sheets' painter's next WORLD rev after WORLD 14.
+
+
+
 ## plate.row with no band, measured on a scratch; and O500, the list of the 25 (6:42 PM MT, Dec 3, 2026). Nothing built, no kit rev.
 
 The lead's mail of 6:30 PM MT: "MEASURE FIRST, on a scratch never pushed"; "O500: YES, send the list of the 25 ... as a proposal with what the record holds for each; nothing built before my yes."
