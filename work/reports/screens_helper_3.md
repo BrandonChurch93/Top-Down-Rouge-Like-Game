@@ -2,6 +2,39 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE NAMES OVER A LINE'S END, THE PAGE BESIDE THE RECORD'S PICTURE; G'S MOUSE LESSONS MERGED WITH TWO ROWS (Dec 4, 2026, 8:46 AM MT)
+
+THE LEAD, 8:05 AM MT: BESIDE 613b46bfe is TAKEN for the trial after the larger one; of the 477 names over a
+line's end: "the three worst as stills side by side at 100 percent, and whether the record's own picture shows
+them over the end"; next O1113 (the words beside a padlock), red first, after the larger trial lands.
+
+THE 477, by Text size (MEASURED from the count on 4fca641bb): 163 at 100%, 314 at 125% and 150%. The worst by
+count, stable "Crimson / Sunbursts" (45), stands at 125% and 150% alone, where the record has no picture
+(its gallery is at 100% only). The three worst that have a record's picture:
+- resume_panel "Borderland / Keep" (32 files, 3 at 100%, the iPad): panel, iPad.
+- level_up "Knight's / Lance" (29 files, 6 at 100%, the iPad): hand_standard, iPad.
+- codex_achievements "Rider of / Every Beast" (16 files, 8 at 100%): list_save_a, upright phone.
+`tests/ui/stills/name-sheet.py` (new; `python3 tests/ui/stills/name-sheet.py <screen> <moment> <family> <x> <y>
+<w> <h> ...`, the word's composed rect in the still's px) cuts the rect out of the still and out of the record's
+proof of the same size, a pixel a pixel, READS FROM BOTH PICTURES how many lines of letters stand in it (runs
+of rows that hold ink) and draws the record over the page. MEASURED between 8:38 and 8:41 AM MT on stills of the build of
+4d1d05b0e: lines of letters, the record 2 and the page 2, in all three (and in a fourth, codex_achievements
+list_save_a on the computer, "Crowned / Marshal"). LOOKED AT by me, the three sheets: the record's own picture
+shows each name over the line's end, at the same break as the page. Sheets in
+out/work/stills/screens-3/name-sheet/ (174,902 B, 205,025 B, 97,775 B; not committed).
+
+G'S ASK OF 8:31 AM MT: his agent/screens-mouse 71a536523 (the ride's lesson of the mouse's two devices carried,
+over his rev N) is merged (5a0d63f53) and `givenOf` of tests/ui/binders/teach_captions.test.ts names the two
+devices (4d1d05b0e8904e620ce54aa969d2655a721ec869). MEASURED: the file alone on the merge 1 failed, 31 passed;
+with the rows 32 of 32. Quick list on 4d1d05b0e, niced, 8:32:13 to 8:36:52 AM MT: tsc 0; 184 files, 182 passed,
+2 failed; 1,965 passed, 2 failed, 2 skipped; build 0 (3,640 files, 101,524,206 B); hostcheck PASS. THE 2 RED
+are G's rev N's, named in his report as red on his sha alone until the sheets' pack stands (the committed
+register is KIT 17's): tests/ui/bar-kinds.test.ts "the pack holds a picture of every part ..." (7 names lacking)
+and tests/ui/lay-units.test.ts "the committed register ..." (no row bar.boss.dread). On the head with the tool and this section (no code over 4d1d05b0e), 8:41:22 to 8:45:56 AM MT: tsc 0; the same
+184 files, 182 passed, 2 failed, the same two; build not run again. NOT MEASURED by me: those two with the
+pack laid over (c75ec071 is on no branch I can fetch); the whole run on this head. G hands the
+union in. The branch's head therefore holds G's rev N and KIT 23 by his merge; 613b46bfe does not.
+
 ## BESIDE WHOLE: NO NAME IS BROKEN BESIDE AN ICON, IN THE FOUR WINDOWS; HAND-IN (Dec 4, 2026, 8:04 AM MT)
 
 CODE 4fca641bba615643b571b61dc684e2e275c9bcb2 = my 095ba894d (`linesTold(..., taken?)`, the section below) +
