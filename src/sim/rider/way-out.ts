@@ -26,7 +26,7 @@
 //    from the shape's centre ... is cut by a solid of class 'wall'", read "from the shape's centre to the
 //    rider's ground pivot" by the contract's clipCuts: cutAt, asked wherever a place of his pivot is asked
 //    of a shape that hurts (stays, rides, diskAt).
-import { clipCuts, clipWalls, firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds } from '../contract/index';
+import { clipCentre, clipCuts, clipWalls, firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds } from '../contract/index';
 import { WAY_OUT_OUTCOMES } from '../contract/index';
 import type { AnyShape, Bounds, Ctx, Hazard, LaidShape as Laid, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
 import { settingNumber } from '../../data/index';
@@ -633,6 +633,21 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
 
   let last = now;
   for (const s of g.damage) if (s.to > last) last = s.to;
+  // A clipped shape no wall can cut at any place he can come to counts whole from here on: it is read as
+  // the same shape with no key is, to the bit, and the probe's two prunings hold for it again (the cost:
+  // such a shape that floods his ground had the whole probe ridden; the report of Dec 3, 2026, has the
+  // measures, and how seldom the probe's squares give another ride than the unpruned reading). Every place the probe asks of lies nearer to his start than he rides at his mount's
+  // whole speed before the latest end, so the line from the shape's centre to such a place stays within
+  // that width of the line from the centre to his start: where a circle that wide, swept from the centre
+  // to his start, meets no wall (and on a field with no wall), no such line is cut. His body and its pad
+  // are added for the rounding's sake. A centre in a wall is met at once: it stays cut. A shape the
+  // contract names no centre for is cut nowhere (clipCuts): whole.
+  const width = g.pace * (last - now) + g.body + g.pad;
+  for (const s of g.damage) {
+    if (s.cut === undefined) continue;
+    const centre = clipCentre(s.cut.shape);
+    if (centre === null || firstHit(g.walls, centre.x, centre.y, g.at.x, g.at.y, width) === null) delete s.cut;
+  }
   // The soonest a disk can count: for each shape, when it ends or when his pivot can first be as far from it
   // as a disk's pivot lies, whichever is sooner; and of those the latest. At or past the latest end, none.
   if (!(g.pace > 0)) return null;
