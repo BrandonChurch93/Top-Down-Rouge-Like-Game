@@ -2894,6 +2894,10 @@ function emitHit(ctx: Ctx, enemy: Enemy, hit: EnemyHit, dealt: number, guarded =
     // Contract 3A2 (EnemyHit.shockSpent): a hit that spent a Shock that stood on the body says so, copied
     // from the request as `smite` is; the key is absent on every other.
     ...(hit.shockSpent === true ? { shockSpent: true as const } : {}),
+    // Contract 3 (H13; modules.ts EnemyHit.weapon: "the event enemyHit then carries `source: 'enemy'` too"): a
+    // hit no weapon of the rider dealt says so, copied from the request whatever `weapon` holds; the key is
+    // absent on every other.
+    ...(hit.source === 'enemy' ? { source: 'enemy' as const } : {}),
   });
 }
 
