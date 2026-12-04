@@ -1,5 +1,74 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 42: O1063, every fight judged by the marks it lays; O1062, the Quake's gap against the real rider at the gap's edge (Dec 4, 2026, 6:54 AM MT)
+
+agent/boss-39, over the handed J 41 (1530f206). THE MEASURED CODE IS
+e1b5a289ee928ba65f3764b6810f06f0525917ce; this report alone lies above it. origin/main is 94be93b7, already
+in it (fetched 6:53 AM MT: not moved). TWO TEST FILES ALONE: tests/sim/boss/raw.test.ts and
+tests/sim/boss/breaker-la7.test.ts. NO RULE MOVED, no file of src/ moved, src/data/MANIFEST.json not moved,
+no new PICK.
+
+What it holds, a commit a thing:
+
+- 5d585b2c O1063 (tests/sim/boss/raw.test.ts). The test of the raw damage rode each fight of the data with
+  a rider who stands at the ring's middle and judged the marks that ride laid; a fight that laid none on
+  such a rider was judged by nothing. Now a fight that lays no mark on a rider who stands is ridden anew
+  with the rider set at the boss's side (`BESIDE_RADII` = 2 of the boss's body radii from its middle, the
+  test's own, no number of the game), each ride goes on `RIDE_ON_S` = 20 s past its first mark (the test's
+  own), and the test is red for a fight that lays no mark either way. Every mark is judged as before:
+  class x steps x the land's factor.
+  MEASURED (npx vitest run tests/sim/boss/raw.test.ts tests/sim/boss/breaker-la7.test.ts: 2 files, 50
+  passed), the READING line of raw.test.ts: each land 27 fights; lands 1, 3, 4, 7: 22 judged on a rider who
+  stands and 5 on one at the boss's side; lands 2, 5, 6, 8: 24 and 3; marks judged 299, 355, 329, 387, 397,
+  387, 330, 326 of 24, 28, 29, 27, 26, 27, 26, 27 attacks. 216 fights, 32 of them judged at the side.
+  Seven scratch mutants (/tmp/mut63.py, not in the repo: each `frame.raw(state, ctx, X)` of runner.ts
+  l.548, 595, 738, 747, 797 and warlord.ts l.724, 836 made one more), MEASURED: each red under this test.
+  Under the test as it stood at 6d65ed26 (run from a scratch copy, removed after): the five of runner.ts
+  ALIVE, the two of warlord.ts red. So the finding was true for the Runner's five lines.
+  Which attacks lay no mark on a standing rider was not read again for this report: UNKNOWN here by name
+  (the test names none; it counts them).
+
+- e1b5a289 O1062, its first half: "a real rider's hit at the gap's edge" (tests/sim/boss/breaker-la7.test.ts,
+  a describe of its own at the file's end, two tests, the gap's two sides). The Boggart of land 7 tells its
+  Quake; the knight of the real rider (src/sim/rider's takeHits, by the helpers' tickWithHits) is set on the
+  floor at the last angle the tell shows him clear (found by halving, 80 halvings, with the rider's own
+  shapeTouchesRider against the tell's shapes) and the whole Quake is ridden: he is hit by nothing. Half his
+  hurt circle over the edge, he is hit. The first angle at which a strike hurts him is found the same way,
+  by real rides.
+  MEASURED, the two READING lines: the knight 3.5 L out, hurt radius 0.32 L; the last angle shown clear
+  and the first marked 1.11e-16 rad apart on side 1 and 2.22e-16 rad on side -1; on both sides the first
+  hit lies 9.31e-10 rad beyond the first marked place, 3.26e-9 L of floor the tell marks and no strike
+  hurts (the frame's rounding short of the gap, `EDGE` of src/sim/boss/index.ts). No floor shown clear
+  is hurt.
+  Seven scratch mutants in `quakePieces` of src/sim/boss/index.ts (/tmp/mut62.py, not in the repo; the
+  source restored, git status clean), MEASURED against the two new tests alone: RED no rounding short of
+  the gap; RED a rounding beyond the gap (both sides); RED short on the second side alone; RED the
+  strike's gap turned a rounding from the tell's; RED the strike's gap narrower than the tell's by two
+  roundings a side (both sides); RED no gap in the strike (both sides); GREEN "short on the first side
+  alone" (`b1 = b`). That one is red under the file whole (MEASURED: 1 failed, 38 passed: the strip's test
+  "no floor the tell showed clear is hurt"), so it does not live; but on the open floor, with no stone, the
+  real rider at that edge is hit the same with and without that rounding, and my two tests do not see it.
+  STATED, not mended: I did not find why the one side needs no rounding against the knight's circle.
+
+O1062's second half, "the cut at one made angle": NOT BUILT. It stands as I said it before: the tell's and
+the strike's pieces are cut from one pair of numbers and the strike is held a rounding short; the mapper's
+note is that Decision 212 (a) accepted the rounding. My pick: the row closes on the first half, and "one
+made angle" comes with 12 (c), the Quake as a HoledShape, where the cut is made once. The lead's to say.
+
+THE WHOLE RUN, MEASURED, ALONE (only reads beside it: rg, sed and one python read of a json), at e1b5a289,
+Dec 4, 2026, 6:26:33 to 6:50:38 AM MT (log /tmp/g55.log): npm test 0: 867 files passed (867); 12,899
+passed, 0 failed, 6 expected fail, 52 skipped, 9 todo (12,966); npx tsc --noEmit 0; npm run build 0.
+tests/world/kit/ui_kit.icon.test.ts did not red.
+
+PICKS: none new (the two numbers named above are the tests' own). `node tools/picks.mjs --check`: NOT RUN in
+this rev.
+
+NOT DONE, as laid: the giants' gait (next, a rev of its own, red first); O376 by a contract seam (A names
+the word); `BossFight.openIds` / `clearAt` (after the lead says contract-t39 landed); O1061's rest (gems on
+a real field in a played escape; the scene's drawing and the rider's pickup are not mine); 12 (c) the LA7
+Quake as a HoledShape with O532's lens; O106 the walls' tests; B613 UNKNOWN; O1072 for the files of my
+folder that are J2's and the signs' (65 files without a named limit, MEASURED after J 41, none of my 33).
+
 ## J 41: O1061, a Runner's gem is asked of the field's freePlaceAlong; lane-ends.test.ts back to main's bytes; a named limit in 33 test files of the frame (Dec 4, 2026, 6:15 AM MT)
 
 agent/boss-39, over the handed J 40 (bd9b3820). THE MEASURED CODE IS
