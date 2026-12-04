@@ -1170,3 +1170,20 @@ FAULTS found, not the contract's to mend:
 NOT MEASURED: the nine stored rides on this tree (another data set on the head). No ride can move by this rev: one optional key no module writes, and comments.
 
 NOT DONE: H13's sentence over `enemyHit` and BUILD-55 point 5's two comments, the plan lines of BUILD-53 to 58 in the docs of R97, R110 and R111 (the letters are not on this base).
+
+## For the round after t41: the land's rule at a giant's inherited attack, R89 (`agent/contract-land-seam`; Dec 4, 2026, 3:23 PM MT)
+
+The lead's order in the landing mail of 2:39 PM MT. The branch is R89's two commits of the morning (`12f0d823` the test alone, red first; `8215a26d` the four calls), then a merge of the contract's hand-in `94440daa` (`b3e10970`: two both-sides joins, EnemiesModule after `pushShare` and the README, no line of either side dropped), then a merge of main `a5415529` (`f09b43a4`, no conflict). Over main it moves 21 paths, all the contract's; over the trial's `aff077ff` it moves three: `src/sim/contract/modules.ts`, the README, `tests/sim/contract/land-rule-seam.test.ts`. `src/data/MANIFEST.json` does not move.
+
+The word: four optional calls of `EnemiesModule` (`landRuleAim`, `landRuleStart`, `landRuleCarry`, `landRuleEnded`; `LAND_RULE_STARTS`, `LandRuleStart`, `LandRuleEnd`), by which a boss's body asks its land's rule at an inherited attack (`game-plan/ENEMIES-behaviours.md` l.159). The stub holds none; the enemies' side fills them, the boss calls them. The README's section of 6:00 AM MT says each.
+
+MEASURED:
+- On `b3e10970`: tsc 0; `tests/sim/contract`, `loop`, `integration`, `engine-math`, `no-clock`: 75 files, 746 passed, 34 skipped, 4 todo, 0 failed (291.77 s).
+- On `f09b43a4`: `npx tsc --noEmit -p .` exit 0.
+- The whole run on the union of `f09b43a4` with the trial's head as it stood at the landing mail, `aff077ff` (a scratch, `db49fce4`, never pushed; `MANIFEST.json` the trial's own), ALONE, niced, 2:41:08 to 3:22:47 PM MT: `npm test` exit 1; the plan-values check and tsc 0; 1,048 files: 1,045 passed, 3 failed; 16,671 tests: 16,568 passed, 3 failed, 6 expected fail, 79 skipped, 15 todo (2,487.09 s). Beside it: two clock reads.
+- The three red files, one test each, none the contract's: `tests/world/kit/ui_kit.test.ts` ("public/assets/ui/kit/register.json" and "public/assets/ui/pack.json" "is not what the sources give now"), `tests/world/sheets/held.test.ts` and `tests/world/sheets/passed.test.ts` (59 lines each of "the source assets-src/... is not in pack.json; run npm run art", body-ice and fx-frost first). STATED, not measured: they are the packs of `aff077ff` not yet made anew, which the sheets' `7f227947` ("the round's packs") brings in the trial's later head `19c2c122`; this branch touches no path of a pack or of a source.
+- `npm run build` on the union, 3:23:06 to 3:23:24 PM MT: exit 0; 3,655 files, 114,625,978 bytes; paths not relative in `index.html` 0; outside addresses 0, the font's licence text aside (2 addresses, counted as the licence's).
+
+PICK, one, marked in `modules.ts` over `landRuleAim` (ENEMIES-behaviours.md l.159 names no moment; the ruling names "start and strike"): the four moments are those a regular's own card has with a land rule.
+
+NOT MEASURED: a whole run on the union with the trial's later head `19c2c122` (named at 2:56 PM MT, after this run began); the stored rides on this tree. No module fills or calls the four yet: no ride can move by this rev.
