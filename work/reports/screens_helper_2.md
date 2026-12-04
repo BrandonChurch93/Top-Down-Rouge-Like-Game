@@ -6,6 +6,16 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### MAIN 878347f4 merged, the walls' landing (Dec 4, 2026, 7:22 AM MT): no file of mine changed, no new rev
+
+`451ca425c4cd3975c9f56726d27ecfcc6a270117` = 72b109c4 with the landed main 878347f4 (the lead's mail of 7:17 AM
+MT). Over main it holds my 23 test files of LIMITS 1 and this report, no other path. MEASURED on `451ca425`,
+alone, niced: `npx tsc --noEmit -p .` printed nothing; the quick list, 7:18 to 7:22 AM MT: 194 files, 194
+passed; 2,279 tests: 2,276 passed, 0 failed, 1 expected fail, 2 skipped. No whole run on this union (not asked:
+t39's hand-in is the merge of the gates-landed main with tsc and the quick list, the lead's point 4).
+Point 10 of that mail answered 7:18 AM MT: none (no picture made, cut, packed or carried by me; 78b3b5b8 is
+not an ancestor of my head).
+
 ### O549 done, O79's look with the packs (Dec 4, 2026, 5:51 AM MT): no new rev
 
 Asked by the lead's mail of 5:48 AM MT on the map's rev 56 (c2684786). Nothing built; the report alone moves.
