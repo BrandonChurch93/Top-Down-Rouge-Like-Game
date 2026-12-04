@@ -1,5 +1,89 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, 12:39 PM MT: MUZZLE 2, THE MUZZLE'S POINT NAMED IN THE RIG WITH A READER (the lead's mail of 11:18 AM, answer (2): `a named muzzle per key in src/world/rider/rig.json with a reader, red first ... hand it in for the round after the trial: full sha, whole run alone, and the line that no stored ride moves`; his mail of 11:58 AM: `Merge it [origin/trial/t39 0592589f] into your branch now ... run tsc and your whole run alone on that union, and hand in ONE sha`)
+
+Start: 11:18 AM MT (the lead's mail). Written at 12:39 PM MT; about 22 working minutes and two whole runs I waited on (26 and 36 minutes). Takes: none.
+
+### What it holds (branch `agent/world-rider-24`)
+- RED FIRST: 6068b2cbbe6643cd7df34f9edb76d24a885289aa, `tests/world/rider/muzzle.test.ts` alone, 10 tests, 10 failed (MEASURED: no `muzzle` in the rig, `muzzleAt is not a function`). GREEN: 9e025ddde026c9b651bd21e9067aaa6371d9dc92. The trial's head merged in (no conflict, no rebase, no force): 390020d6787f7e8b882c3dbaea39f37a361f06cf. This block is one commit over it and changes this file alone.
+- `assets-src/rider/rig-marks.json`, `muzzle`: where the head is looked for (the three bounds of MUZZLE 1, now the painter's marks in one place). `assets-src/rider/build-rig.py`, `muzzle_of`: the point measured on each key of the horse as cut, written to `src/world/rider/rig.json` as `states[key].muzzle`, [L toward the muzzle, L down the screen] from the rider's place. MEASURED: the script run again changes rig.json alone (40 lines added); no key, edge, flash, rim, part.json nor marks.json changed by a byte.
+- `src/world/rider/index.ts`: `muzzleOf(key)`, the rig's point for a rider looking right, null for a name that is no key of the horse; `muzzleAt(item, now, sinceEnd?, plan?)`, { x, y, side, key }: where the nose's front is drawn on that tick in the world's L. It reads the rider's own item and the tick, changes nothing, keeps no memory and reads no clock. The painter's drawing is not changed by a line.
+- `assets-src/mount-destrier/muzzle-measure.py` reads the same marks and stops with NOT PROVEN where the rig's point is not the one it measures on the picture; run: the ten agree, the sheet of MUZZLE 1 came out byte for byte the same.
+- `assets-src/rider/proof/contrast.json`: the contrast pass run again on the rig that stands (its record holds rig.json's sha256; that one line alone changed, no number of the pass).
+
+### What the reader gives
+- AT A GALLOP AND A HALT: the point of the key laid on that tick, on the side he faces: from the horse's place x = the key's reach ahead times his width, y = the key's height.
+- ON THE TURN'S TICK: he is laid mirrored, whole (`facing_flip_s` 0), and the point stands on his other side at the same height on that one tick, a jump of twice its reach ahead (about 1 L). The reader answers only where the muzzle is NOW; what has left the muzzle is the asker's and stays where it is in the world. For a flip of any ticks (the tests' own length; the game has none) the point follows the squashed width as the horse does.
+- A HIT throws his picture and the point with it and it is back when the throw is over; his place on the ground stays.
+- AT THE REAR (the death moment, `state` down): the point of the key the horse is laid on by `sinceEnd`: rear-1 (0.215 L ahead, 1.062 L up), rear-2 (0.074 L ahead, 1.401 L up), then the standing key's. The rules fire nothing then.
+- Null for the item of the safety's ring.
+
+### The tests (`tests/world/rider/muzzle.test.ts`, 10, one clause each)
+Named in the rig for every key; ON THE KEY'S OWN PICTURE (paint within 3 px behind the point, none of the head ahead of it; MEASURED by a trial of my own: two points moved by 0.03 and 0.08 L turn this test red); `muzzleOf`; `muzzleAt` against where the painter lays the horse, at a gallop and a halt, both facings, 8 ticks; the jump with the mirror; the throw of a hit; the death moment, every tick of it, both rearing keys seen; the squash flip of the tests' own length; the ring's item; no memory and the item untouched.
+
+### MEASURED on 390020d6 (the union with the larger trial's head 0592589fb65cbc9928d859da74709862bbc6639e)
+- In my clone, alone (no other vitest nor tsc running), 12:00 PM MT: `npx tsc --noEmit` exit 0; `node tools/plan-values.mjs --check` exit 0; `npx vitest run tests/engine-math.test.ts tests/no-clock.test.ts tests/world/rider tests/tools/marks.test.ts`: 14 files, 189 tests passed, 0 failed.
+- THE WHOLE RUN, in a thrown-away worktree (`/tmp/wr`, detached at 390020d6, clean, a real `node_modules`), ALONE on my machine (I ran nothing beside it), 12:01 to 12:37 PM MT: `npm run art` exit 0; `npx tsc --noEmit` exit 0; `npm test`: 986 files, 985 passed, 1 failed; 14,772 tests: 14,692 passed, 5 failed, 56 skipped, 6 expected fail, 13 todo (2,032 s); `npm run build` exit 0.
+- THE ONE RED FILE: `tests/bots/bar-view.test.ts`, 5 of 17 failed: the red the lead named at 11:58 AM and 12:31 PM (the riders'; mended in eeb09f67, which I did not merge, as ordered). Not mine; no other red.
+- BEFORE THE MERGE, on 9e025ddd (main c4e49921 with RIDER 23), the same whole run alone, 11:30 to 11:57 AM MT: 889 files, 887 passed, 2 failed (12 tests): `tests/sim/rider/camera-knight-clear.test.ts` (11) and `tests/doorways/picture-memory.test.ts` (1). MEASURED: the same 12 fail on RIDER 23's final 9b0d0653 alone (the two files run there after `npm run art`): they are RIDER 23 without the data's and the reach's revs it rides with, and both are green on the trial's head.
+- A STORED RIDE: MEASURED by the paths, 390020d6 differs from the trial's head 0592589f in 11 files: under `assets-src/mount-destrier/` (5), `assets-src/rider/` (3), `src/world/rider/` (2: index.ts, rig.json), `tests/world/rider/` (1) and this file. No path of `src/sim/`, `src/core/`, `src/data/`, `replays/` nor `judged/`. STATED: it moves no stored ride; the new code is a reader nobody calls yet.
+
+### SETTLED WITH THE EFFECTS' PAINTER (my offer of 11:31 AM, their yes of 11:32 AM MT)
+- The paint begins at the muzzle; the hit shape stays the rules' sector, rooted at his place on the ground and aimed by his facing.
+- The paint's far end lies on the sector's far end, coming down from the muzzle's height to the ground line as it goes out.
+- The breath's sheet marks both roots and says: from his place to the muzzle (the first half length) the rules hit and no breath is painted.
+- Theirs with it: what has left the muzzle is laid where the muzzle was on the tick the rule laid it and does not jump when he turns. The breath's painter gets the breath's item, not the rider's: until the scene hands the rider's item or the muzzle's point with the breath (one line for kit/REQUESTS.md, the lead's to rule) they lay it from `muzzleOf` of a gallop key mirrored by the sector's side, and say so.
+
+### NOT DONE
+- `agent/bodies-q4` does not hold this yet (it holds main c4e49921; it comes after the trial, as ordered).
+- MU6's ice on the horse's head: the look sheet of rank 1 is next (the lead's answer (3)); nothing cut.
+
+## Dec 4, 2026, 11:17 AM MT: THE MUZZLE'S POINT OF THE MOUNT (the lead's mail of 11:07 AM, BUILD-56 point 4: `the muzzle's point of the mount in each facing and each key of the gallop, the halt and the turn (px from the anchor, at the cut's own size), as a small table in your report ... and say whether MU6-1 to MU6-3 show the breath leaving the muzzle in a way your keys can carry`)
+
+Start: 11:07 AM MT (the lead's mail). Written at 11:17 AM MT, 10 working minutes. Takes: none. Branch `agent/world-rider-24`, off RIDER 23's final 9b0d0653d143ed58f04894ca01985137756120af; no code of the game, no key and no test changed: one script, two files of words and marks, one file of measures and one sheet, all under `assets-src/mount-destrier/`. BUILD-53 to 56 and addenda 024 and 025 were NOT on main at 11:16 AM MT (main still c4e49921): this block stands on the lead's words alone.
+
+### The table (MEASURED by `assets-src/mount-destrier/muzzle-measure.py` on the ten keys of `part.json`; every figure is in `proof/muzzle.json`)
+The point is the foremost paint of the head (alpha over half), on the middle row of its four foremost columns. From the key's anchor, which the painter lays on the rider's place on the ground; x toward the muzzle, y down the picture; 337 px = 1 L (`part.json`, size). FACING RIGHT; facing LEFT is the same picture mirrored about the anchor's column: x times -1, y the same.
+
+| key | x px | y px | L ahead | L up |
+| --- | --- | --- | --- | --- |
+| gallop-1 | +170.5 | -169.9 | 0.506 | 0.504 |
+| gallop-2 | +167.6 | -175.5 | 0.497 | 0.521 |
+| gallop-3 | +176.0 | -143.0 | 0.522 | 0.424 |
+| gallop-4 | +171.4 | -164.0 | 0.509 | 0.487 |
+| gallop-5 | +176.5 | -188.0 | 0.524 | 0.558 |
+| gallop-6 | +170.3 | -191.8 | 0.505 | 0.569 |
+| halt-1 | +159.7 | -223.0 | 0.474 | 0.662 |
+| halt-2 | +161.0 | -193.5 | 0.478 | 0.574 |
+| rear-1 (the death moment) | +72.6 | -358.0 | 0.215 | 1.062 |
+| rear-2 (the death moment) | +24.9 | -472.0 | 0.074 | 1.401 |
+
+- THE GALLOP: 167.6 to 176.5 px ahead, 143.0 to 191.8 px up; from one key to the next the point moves at most 33.6 px (0.10 L: gallop-2 to gallop-3). THE HALT: the head nods 29.5 px (0.088 L) between its two keys.
+- THE TURN, read in `src/world/rider/index.ts` (l.456 to 479) and `src/data/settings.json` (`facing_flip_s`, raw 0): there is no key of a turn. On the tick his facing changes the horse is laid mirrored, whole; the point goes to the other side of the anchor on that one tick, about 1 L across, at the same height.
+- UP AND DOWN: the mount has two facings and no key that looks up or down; riding up or down the screen he keeps the facing he had.
+- HOW THE HEAD IS FOUND: on the gallop and the halt, the paint within 0.40 L of the key's poll (`rig.json`, `states[key].poll`), which leaves out a fore hoof thrown forward under the head (gallop-3). On the two rearing keys the chest lies within that circle, so there the head is the paint ahead of the poll in the rows from 0.12 L over it to 0.15 L under it. Both bounds are mine, told by eye; I looked at each cross on the sheet at 200 percent: all ten sit on the nose's front.
+
+### What the rules do (MEASURED by reading main c4e49921)
+- `src/sim/weapons/mutation.ts` l.431 to 441: the frost's sector is rooted at `state.rider.pos`, the rider's place on the ground, NOT at the muzzle (which stands about 0.5 L ahead of that place and 0.42 to 0.66 L over it on the screen), and aimed by `facingAngle` (`src/sim/weapons/frame.ts` l.380 to 382): 0 or pi, to the right or to the left, never up and never down.
+- Period, length, angle, stacks by `mutation_frost_frost_breath` (4.0, 1.6, 45, 1), `mutation_frost_rime_horns` (4.0, 2.5, 55, 2), `mutation_frost_winter_crown` (4.0, 3.6, 60, 2); the length is times G (the build's growth of lengths).
+- So the lead's `facing right, up and down` for the look sheet: by the rules and by the keys as they stand there is a right and a left only. Told to the lead in one line.
+
+### MU6-1 to MU6-3 (the approved pictures, read by `git show`; marks in `muzzle-marks.json`)
+- STATED (three marks a picture told by eye on a grid at 200 percent, within about 5 px: the rump's rearmost hide, the nose's foremost point, the nostril's hole): the breath leaves the nostril's hole, 0.03 to 0.05 L behind the nose's foremost point.
+- MEASURED on the pictures with those marks: the nostril stands 0.586, 0.583 and 0.590 L over the lowest hoof; the pale blue paint ahead of the nostril ends 0.22, 0.23 and 0.63 L ahead of it, its middle row 0.02 to 0.08 L under the nostril (level, a little down). That is far shorter than the rules' 1.6, 2.5 and 3.6 L.
+- CAN MY KEYS CARRY IT: YES to the right and, mirrored, to the left, at the gallop and at the halt: the muzzle is bare and looks ahead on every one of those eight keys, at the height MU6 shows. The effect must take the point key by key (it moves up to 0.10 L from one key to the next), and what has already left the muzzle must stay where it is in the world on a turn, not be mirrored with him. NO for up and down: no key and no rule holds them.
+- NOT IN THE KEYS: the frost on the nose, the ice horns, the icicle beard and the crown of MU6 are paint on the horse's head; no layer of the rig holds them. Whose they are: asked of the lead.
+
+### The sheet (`assets-src/mount-destrier/proof/`)
+- `Dusk Knight - The Destrier, the muzzle's point on each key of the horse beside the heads of MU6-1 to MU6-3 - 2438x2066.jpg` (961,333 B, JPEG of quality 92): the ten keys on a flat green with the cross and the anchor's tick, the three MU6 heads brought to the keys' size, the words, the status line. It sets no two states side by side; it marks measures on the keys.
+
+### What a fresh eye would fault (kit/FAULTS.md)
+- Does not match the approved picture: the keys' horse has a bare muzzle; MU6's wears frost, horns and a crown. Not built.
+- Motion that stutters or floats, to come if it is not minded: a breath laid at one fixed point would float off the nose by up to 0.10 L as the head drops at gallop-3, and a breath mirrored whole on a turn would jump about 1 L.
+
+### NOT RUN / NOT DONE
+- NOT RUN: `npm test`, `tsc`, the build (no code changed). No named point in the rig yet: MY OFFER, after the larger trial and on the lead's word, red first, in my folders: `muzzle` for each key written into `src/world/rider/rig.json` by `build-rig.py`, and a reader for it beside the lance's point.
+
 ## Dec 4, 2026, 10:33 AM MT: RIDER 23's FINAL ON THE GATES-LANDED MAIN (the lead's mail of 10:30 AM, point 4: `merge this main into it, tsc, your quick list alone, and mail me the FINAL FULL SHA by the close`)
 
 - WHAT IT IS: `agent/world-rider-22` (RIDER 23 b1e358217272b5ea557d4ab0fa36b19c11731a and the wall stills cb061f32b31fd5694dfb70448c2f051f3328657e over it) with main c4e49921194f085fe13acf34129f40f56903ac34 merged in by `git merge --no-ff` (10:32 AM MT): no conflict, no rebase, no force. The merge is 60a5f58cc27c9285d3dcb3f003af26c3eb73b5b6; this block is one commit over it and changes this file alone.

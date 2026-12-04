@@ -188,6 +188,69 @@
         0.0
       ],
       "from": "original/wall_corner_t1.png"
+    },
+    {
+      "name": "rail_top_0",
+      "file": "rail_top_0.png",
+      "anchor": [
+        0.0,
+        140.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "rail_top_1",
+      "file": "rail_top_1.png",
+      "anchor": [
+        0.0,
+        140.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "rail_top_2",
+      "file": "rail_top_2.png",
+      "anchor": [
+        0.0,
+        140.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "rail_low_0",
+      "file": "rail_low_0.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "rail_low_1",
+      "file": "rail_low_1.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "rail_low_2",
+      "file": "rail_low_2.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/rail_run_t1.png"
+    },
+    {
+      "name": "river",
+      "file": "river.png",
+      "anchor": [
+        0.0,
+        0.0
+      ],
+      "from": "original/bridge_look_t1.png"
     }
   ]
 }

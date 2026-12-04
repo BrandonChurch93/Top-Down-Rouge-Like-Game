@@ -115,9 +115,23 @@ def split(im, a, n, sheet):
 
 def cut(folder, plan, spec):
     cv = spec.get('canvas', CANVAS)
-    ref = Image.open(os.path.join(folder, plan['parent']['cut']['file']))
-    measure = spec.get('measure', 'width' if ref.width > ref.height else 'height')
-    ref_px = ref.width if measure == 'width' else ref.height
+    # The reference: where the land's approved sheet draws the giant itself, that painting cut off its sheet, and
+    # every key is scaled to its size there. Where it does not, the kept look (the tool's own canvas, far larger
+    # than a key): the side measured is the look's, and its size in px is the reference pose's own on the first
+    # kept sheet of the plan's order, so that no sheet's figures are made larger than painted for the first's
+    # sake (`px` of cut.json names another).
+    if plan['drawn']:
+        ref_file = plan['parent']['cut']['file']
+        ref = Image.open(os.path.join(folder, ref_file))
+        rw, rh = ref.width, ref.height
+    else:
+        if not plan.get('look'):
+            raise SystemExit('no kept look: nothing to scale the keys by')
+        ref_file = plan['look']['file']
+        rw, rh = plan['look']['box'][2] - plan['look']['box'][0], plan['look']['box'][3] - plan['look']['box'][1]
+    measure = spec.get('measure', 'width' if rw > rh else 'height')
+    ref_px = (rw if measure == 'width' else rh) if plan['drawn'] else spec.get('px')
+    px_from = None
     anchor = spec.get('anchor', 'feet')
     os.makedirs(os.path.join(folder, 'keys'), exist_ok=True)
     index, order, bad = {}, [], 0
@@ -136,6 +150,8 @@ def cut(folder, plan, spec):
         cal = parts[0][0]
         if not names[0].startswith('cal'):
             raise SystemExit(f'{sheet}: its first figure is not the reference pose')
+        if ref_px is None:
+            ref_px, px_from = (cal[2] - cal[0]) if measure == 'width' else (cal[3] - cal[1]), f'original/{sheet}.png'
         factor = ref_px / ((cal[2] - cal[0]) if measure == 'width' else (cal[3] - cal[1]))
         for name, ((x0, y0, x1, y1), part) in zip(names, parts):
             if name.startswith('cal'):
@@ -178,7 +194,7 @@ def cut(folder, plan, spec):
         if stale.endswith('.png') and stale[:-4] not in index:
             os.remove(os.path.join(folder, 'keys', stale))
     with open(os.path.join(folder, 'keys', 'index.json'), 'w') as f:
-        json.dump({'canvas': cv, 'reference': {'file': plan['parent']['cut']['file'], 'measure': measure, 'px': ref_px},
+        json.dump({'canvas': cv, 'reference': {'file': ref_file, 'measure': measure, 'px': ref_px, **({'pxFrom': px_from} if px_from else {})},
                    'anchor': anchor, 'keys': index}, f, indent=1)
         f.write('\n')
     if bad:
@@ -215,12 +231,16 @@ def write_part(folder, plan, cv, ref_px, measure, index, order):
     frames = [{'name': pre + n, 'file': f'{sub}/{n}.png', 'from': index[n]['sheet']}
               for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')) for n in names]
     side = 'length, nose to tail tip,' if measure == 'width' else 'height'
+    index_from = json.load(open(os.path.join(folder, 'keys', 'index.json'), encoding='utf8'))['reference'].get('pxFrom')
     part = {
         'part': os.path.basename(os.path.abspath(folder)), 'pack': f"la{plan['land']}",
         'size': {'px': ref_px, 'L': L,
                  'pick': f"game-plan/BALANCE-feel.md l.{line}: {CLASS}, drawn length {L} L, and no setting holds it; "
-                         f"{ref_px} px is the {plan['name']}'s {side} on its approved painting "
-                         f"({plan['parent']['cut']['file']}), to which build.py scales every key. "
+                         + (f"{ref_px} px is the {plan['name']}'s {side} on its approved painting "
+                            f"({plan['parent']['cut']['file']}), to which build.py scales every key. " if plan['drawn'] else
+                            f"{ref_px} px is the {plan['name']}'s {side} in the reference pose (the kept look, "
+                            f"{plan['look']['file']}, asked again as the first figure of every sheet) as "
+                            f"{index_from or 'cut.json'} paints it, to which build.py scales every key. ") +
                          "tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and fails if this "
                          "number parts from it."},
         'anchor': [cv['footX'], cv['footY']],

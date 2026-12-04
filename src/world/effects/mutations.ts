@@ -29,6 +29,15 @@ import type { FrameBook, SettingsOf } from './steel';
 
 /** The part of assets-src/ and of the pack (assets-src/fx-trail/part.json). */
 export const TRAIL_PART = 'fx-trail';
+/**
+ * The parts of the keys of three looks (assets-src/fx-rot, fx-pulse, fx-frost; each with its cut.py and its
+ * part.json), written as files by the lead's ruling of Dec 4, 2026, 9:21 AM MT. The pack carries them from the
+ * sheets' builder's next packing on; where the book does not hold a part's frames, its painter lays what it
+ * laid before (the pieces of the look sample named in the head of this file).
+ */
+export const ROT_PART = 'fx-rot';
+export const PULSE_PART = 'fx-pulse';
+export const FROST_PART = 'fx-frost';
 /** The mutations' ids of the data, as the rules name their shapes (mutation.ts: `weapon`). */
 export const MUTATION_FIRE = 'mutation_fire';
 export const MUTATION_FROST = 'mutation_frost';
@@ -353,6 +362,13 @@ export const PUFF = {
   stainTint: 0x22331a,
   stainFlat: 0.55,
   stainBy: 0.35,
+  /**
+   * The stain of the part fx-rot (take 1's piece, in its own colours, `STAIN_FRAME`), where the pack holds it:
+   * this share of the plan's most for a ground effect at its strongest (the keys' sheet laid it up to that most;
+   * the lead's ruling of Dec 4, 2026, 9:21 AM MT: "the Rot's three with take 1's stain"). With the curls it is
+   * held at or under the most, as the shape of before.
+   */
+  stainOwn: 1,
   most: 1,
   /**
    * A circle whose middle is within this share of its radius of the knight's shown place is his own puff: no
@@ -395,11 +411,20 @@ export function sporePuff(book: FrameBook, settings: SettingsOf, radiusL: number
     const curls = alpha * most * PUFF.body;
     sink.picture(PUFF_FRAME, item.x, item.y, smoke.wL * k, smoke.hL * k, rot, PUFF.tint, curls, smoke.ax, smoke.ay, false);
     if (Math.hypot(item.x2 - item.x, item.y2 - item.y) <= item.size * PUFF.own) return;
-    const strike = book(STRIKE_FRAME);
-    if (!strike || !(strike.wL > 0)) return;
     // the stain: in as the bright moment on the body goes, out with the shown life; under the cap with the curls
     const shown = clamp01(t / PUFF.stainBy) * (1 - t) * Math.min(1, settings(sink).brightness);
     const room = curls < most ? (most - curls) / (1 - curls) : 0;
+    const own = book(STAIN_FRAME);
+    if (own && own.wL > 0) {
+      // take 1's stain, in its own colours: up to the plan's most for a ground effect with the curls, no more
+      const a = Math.min(shown * most * PUFF.stainOwn, room);
+      if (!(a > 0)) return;
+      const k = Math.min(PUFF.most, (2 * item.size) / own.wL);
+      sink.picture(STAIN_FRAME, item.x, item.y, own.wL * k, own.hL * k * PUFF.stainFlat, 0, WHITE, a, own.ax, own.ay, false);
+      return;
+    }
+    const strike = book(STRIKE_FRAME);
+    if (!strike || !(strike.wL > 0)) return;
     const stain = Math.min(shown * most * PUFF.body * PUFF.stain, room);
     if (!(stain > 0)) return;
     const s = Math.min(PUFF.most, (2 * item.size) / strike.wL);
@@ -415,8 +440,34 @@ export type BodyBoxOf = (look: string, form: string) => BodyBox | null | undefin
 /** The words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36), as `WorldSink.flashing` hands them. Words of a setting, not numbers. */
 const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
 
-/** The frame of the rot's burst and of its stain: the Blight Curse's strike (open.ts, curseVine). */
+/** The frame of the rot's burst and of its stain until the pack carries the part fx-rot: the Blight Curse's strike (open.ts, curseVine). */
 const STRIKE_FRAME = `${CURSE_PART}/strike`;
+/** The frames of the part fx-rot (assets-src/fx-rot/cut.py): take 3's splash in its three keys (bursting, whole, sinking), and the stain. */
+const ROT_BURSTING = `${ROT_PART}/splash-burst`, ROT_WHOLE = `${ROT_PART}/splash-whole`, ROT_SINKING = `${ROT_PART}/splash-sink`;
+const STAIN_FRAME = `${ROT_PART}/stain`;
+
+// PICKS of the rot's splash from its keys (take 3; the lead's word of Dec 4, 2026, 11:16 AM MT: "take 3 is the working look").
+export const ROT_KEYS = {
+  /**
+   * The splash is this many widths of the dying body's box wide (the manager's BUILD-55, point 4: "low and as wide
+   * against its body as FX5-6 shows it"). READ BY EYE on the approved FX5-6, moment 2: 2.04 and 2.22 of its two
+   * bodies, the mean laid (assets-src/fx-rot/take3_proof.py draws both readings); no program has measured it.
+   */
+  wide: 2.13,
+  /**
+   * Nothing is laid before this share of the burst's shown life: the bursting key comes when the death's white
+   * flash on the body has thinned (the lead, 11:16 AM: "start the burst when the flash has thinned (the next tick
+   * or two), do not thin the flash"). MEASURED on drawn stills of four deaths (assets-src/fx-rot/take3_keys_proof.py:
+   * the pixels of the dying body's box brighter than 230 of 255): 720 to 1,053 on the tick after the death, 894 to
+   * 1,080 on the second, 209 to 888 on the third, 192 to 515 on the fourth, 18 to 294 on the seventh. So the flash stands whole for two
+   * ticks and has thinned by the fourth of the eighteen: the splash begins there.
+   */
+  from: 0.2,
+  /** The bursting key is laid until this share of the life; then the whole key. */
+  lowUntil: 0.38,
+  /** From this share on the sinking key is laid, thinning to nothing at the end of the life. */
+  sagFrom: 0.55,
+} as const;
 
 // PICKS of the rot's burst at a death: shares (of the body's box, of the burst's shown life, of an opacity).
 export const ROT_BURST = {
@@ -457,14 +508,26 @@ export const ROT_BURST = {
  * The player's settings: every opacity is multiplied by `vfx_brightness_pct` (game-plan/BALANCE-weapons.md
  * l.1209); `flashing` reduced drops the light and caps the flash's paint, off drops the flash whole and leaves
  * the splash, which is paint that only thins. The strike's green is the blight's, never the danger colour (l.1212).
+ * FROM ITS KEYS (the part fx-rot, take 3; the lead's word of Dec 4, 2026, 11:16 AM MT), where the pack holds
+ * them, in place of the two pieces above. O1056's measure from that word on: "no wider than 2.13 of the dying
+ * body's box, its widest row on the box's foot, no longer than the death". ONE picture a moment, in its own
+ * colours, paint and no light: nothing until `ROT_KEYS.from` of the burst's shown life (the death's white flash
+ * thins first), the bursting key until `ROT_KEYS.lowUntil`, the whole key until `ROT_KEYS.sagFrom`, then the
+ * sinking key, thinning to nothing at the end. All at ONE scale: the widest key `ROT_KEYS.wide` widths of the
+ * body's box (its left and its right side together; null: twice the item's radius), and never larger than the
+ * pack holds it. Each key's anchor is the middle of its widest row (the cut script measures it): it is set on
+ * the body's place across and on the foot of the box. The burst item carries no facing, so the splash's middle
+ * is the body's place, not the middle of its picture. `flashing` reduced holds the key at or under
+ * `ROT_BURST.reducedCap` (GAME-PLAN-settings.md l.36, "caps luminance pulses"); off lays the sinking key alone
+ * from the first tick, which only thins.
+ * UNDER THE LIVING BODIES is the scene's (R108 of kit/REQUESTS.md): this painter lays the splash where the scene
+ * lists the death's burst.
  */
 export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     if (item.state !== MUTATION_BLIGHT) return;
     const t = clamp01(item.t);
     if (t >= 1) return;
-    const f = book(STRIKE_FRAME);
-    if (!f || !(f.wL > 0) || !(f.hL > 0)) return;
     const bright = clamp01(settings(sink).brightness);
     if (bright <= 0) return;
     const box = boxOf(item.look, item.form);
@@ -472,6 +535,35 @@ export function rotBurst(book: FrameBook, settings: SettingsOf, boxOf: BodyBoxOf
     const half = box ? Math.min(box.left, box.right) : r, up = box ? box.up : r, down = box ? box.down : r;
     const high = up + down;
     if (!(half > 0) || !(high > 0)) return;
+    // THE KEYS (the part fx-rot, take 3), where the pack holds them: ONE picture a moment, at one scale for all of them
+    const bursting = book(ROT_BURSTING), whole = book(ROT_WHOLE), sinking = book(ROT_SINKING);
+    if (bursting && whole && sinking) {
+      let widest = 0;
+      for (const k of [bursting, whole, sinking]) {
+        if (!(k.wL > 0) || !(k.hL > 0)) return;
+        if (k.wL > widest) widest = k.wL;
+      }
+      // the widest key ROT_KEYS.wide widths of the body's box, and never larger than the pack holds it
+      const across = box ? box.left + box.right : 2 * r;
+      if (!(across > 0)) return;
+      const fit = Math.min(1, (ROT_KEYS.wide * across) / widest);
+      const word = sink.flashing;
+      let name = ROT_SINKING, key = sinking, alpha = ROT_BURST.splash * (1 - t * t);
+      if (word !== FLASHING_OFF) {
+        if (t < ROT_KEYS.from) return;
+        if (t < ROT_KEYS.lowUntil) { name = ROT_BURSTING; key = bursting; alpha = 1; }
+        else if (t < ROT_KEYS.sagFrom) { name = ROT_WHOLE; key = whole; alpha = 1; }
+        else { const u = (t - ROT_KEYS.sagFrom) / (1 - ROT_KEYS.sagFrom); alpha = 1 - u * u; }
+        if (word === FLASHING_REDUCED) alpha = Math.min(alpha, ROT_BURST.reducedCap);
+      }
+      alpha *= bright;
+      if (!(alpha > 0)) return;
+      // the key's anchor (the middle of its widest row) on the body's place across and on the foot of its box
+      sink.picture(name, item.x, item.y + down, key.wL * fit, key.hL * fit, 0, WHITE, alpha > 1 ? 1 : alpha, key.ax, key.ay, false);
+      return;
+    }
+    const f = book(STRIKE_FRAME);
+    if (!f || !(f.wL > 0) || !(f.hL > 0)) return;
     // a picture's place for its box to stand with its left at x0 and its top at y0, whatever the frame's anchor
     const lay = (x0: number, y0: number, w: number, h: number, alpha: number, add: boolean): void => {
       if (alpha > 0) sink.picture(STRIKE_FRAME, x0 + f.ax * w, y0 + f.ay * h, w, h, 0, WHITE, alpha > 1 ? 1 : alpha, f.ax, f.ay, add);
@@ -539,6 +631,110 @@ export function pulseOf(wave: WorldPainter, facts: MutationFacts): WorldPainter 
     if (t < 0) return;
     const u = 1 - t;
     wave({ ...item, size: item.size * (FLASH.pulseFrom + (1 - FLASH.pulseFrom) * (1 - u * u * u)), t }, sink);
+  };
+}
+
+// PICKS of the steel line's pulse from its crescents (the keys' sheet, RULED by the lead on Dec 4, 2026, 9:21 AM MT): shares and a count.
+export const PULSE = {
+  /** The crescents of the part (assets-src/fx-pulse/cut.py cuts as many; tests/world/effects/keys.test.ts holds the two together). */
+  crescents: 4,
+  /** The crescents turn this share of a whole turn, clockwise on the screen, over the wave's shown life. */
+  turn: 0.25,
+  /** Nothing is laid while the wave's share of its life is under this (the lead, Dec 4, 2026: the first tenth of the wave left out). */
+  leftOut: 0.1,
+  /** The wave's opacity is 1 less this share of the cube of its share of life: it ends seen, at its whole reach. */
+  fade: 0.6,
+} as const;
+
+/**
+ * The steel line's pulse from its crescents (the part fx-pulse). It reads: x, y = the wave's middle (the
+ * knight); size = the radius of its front NOW (`pulseOf` runs it out); t = the share of the wave's shown life.
+ * `radiusL`: the radius the crescents' brightest round was laid for (part.json's size: the pulse's radius of the
+ * plan). Every crescent is laid about the knight's place with its brightest round on the front, all turned
+ * together by `PULSE.turn` of a turn over the life: a broken ring that turns, never a closed loop (a closed
+ * loop on the floor is danger's alone, game-plan/LEAD-RULINGS.md l.377). Paint, once; no light is added, and
+ * no spark: the pulse deals no damage (game-plan/BALANCE-build.md l.148). In the pieces' own colour, which is
+ * the take's brought half way to steel white (RULED, the same mail). `wave`: what is laid where the book does
+ * not hold the part (the Iron Bulwark's wave, as before).
+ */
+export function steelPulse(book: FrameBook, settings: SettingsOf, radiusL: number, wave: WorldPainter): WorldPainter {
+  const names = Array.from({ length: PULSE.crescents }, (_, i) => `${PULSE_PART}/crescent-${i + 1}`);
+  return (item: WorldItem, sink: WorldSink): void => {
+    const frames = names.map((n) => book(n));
+    if (frames.some((f) => !f)) { wave(item, sink); return; }
+    if (!(item.size > 0) || !(radiusL > 0)) return;
+    const t = clamp01(item.t);
+    if (t < PULSE.leftOut) return;
+    const alpha = (1 - PULSE.fade * t * t * t) * clamp01(settings(sink).brightness);
+    if (!(alpha > 0)) return;
+    const k = item.size / radiusL;
+    const rot = PULSE.turn * TURN * t;
+    frames.forEach((f, i) => { if (f) sink.picture(names[i] as string, item.x, item.y, f.wL * k, f.hL * k, rot, WHITE, alpha, f.ax, f.ay, false); });
+  };
+}
+
+// PICKS of the frost line's breath from its keys (the keys' sheet, RULED by the lead on Dec 4, 2026, 9:21 AM MT): shares.
+export const FROST = {
+  /**
+   * The breath's most opacity, all its pictures as one. RULED (the lead, Dec 4, 2026, 9:21 AM MT: "FROST AT THE
+   * MOST 0.45: YES. At 0.7 the third stage hides the hounds' outline, which no weapon's light may; at 0.45 every
+   * outline reads on your sheet").
+   */
+  most: 0.45,
+  /** The breath is its front alone on the tick it is laid and its whole key from this share of its shown life. */
+  outBy: 0.35,
+  /** From this share of its life the near part goes, from the knight outward. */
+  tailFrom: 0.5,
+  /** At the end of its life the breath has lost this share of its opacity. */
+  fade: 0.5,
+} as const;
+
+/** A stage of the frost line as the data names it: the breath's whole angle in degrees and its length in L (index.ts, frostStagesOfTheData). */
+export interface FrostStage { readonly deg: number; readonly lengthL: number }
+
+/**
+ * The frost line's breath from its keys (the part fx-frost). It reads: x, y = the cone's point (the knight);
+ * size = its length; angle = its direction; arc = its HALF angle, in radians; t = the share of its shown life.
+ * `stages`: the stages of the data, for each of which cut.py made three keys named by the stage's angle: the
+ * whole key, its front (the near part) and its tail (the far part). The keys of the stage whose angle is
+ * nearest are laid from the knight's place along the cone, at the size of the rules' length and made wider or
+ * narrower by what is left of the angle, so the frost fills the cone of the rules and no more; nothing of a key
+ * lies inside the rider's body's round (the paint begins at his body until the lance's point is given).
+ * THE SINK LAYS WHOLE PICTURES AND CUTS NONE, so the breath runs out and goes by two pictures crossed: until
+ * `FROST.outBy` the whole key comes in under the front; from `FROST.tailFrom` the whole key thins under the
+ * tail. The second picture's opacity is what is wanting for the two AS ONE to be the opacity meant, so at no
+ * moment and in no place is the breath over `FROST.most`. Paint, once; no light is added: a body in the breath
+ * is read through it. `gust`: what is laid where the book does not hold the part (the Frost Horn's gust, as before).
+ */
+export function frostBreath(book: FrameBook, settings: SettingsOf, stages: readonly FrostStage[], gust: WorldPainter): WorldPainter {
+  return (item: WorldItem, sink: WorldSink): void => {
+    if (stages.length === 0) return;
+    const asked = (item.arc * 2) / DEG;
+    let stage = stages[0] as FrostStage;
+    for (const s of stages) if (Math.abs(s.deg - asked) < Math.abs(stage.deg - asked)) stage = s;
+    const names = { whole: `${FROST_PART}/breath-${stage.deg}`, front: `${FROST_PART}/front-${stage.deg}`, tail: `${FROST_PART}/tail-${stage.deg}` };
+    const whole = book(names.whole), front = book(names.front), tail = book(names.tail);
+    if (!whole || !front || !tail) { gust(item, sink); return; }
+    if (!(item.size > 0) || !(item.arc > 0) || !(stage.lengthL > 0)) return;
+    const t = item.t < 0 ? 0 : item.t;
+    if (t >= 1) return;
+    const bright = clamp01(settings(sink).brightness);
+    if (bright <= 0) return;
+    const k = item.size / stage.lengthL;
+    const wide = Math.tan(item.arc) / Math.tan((stage.deg * DEG) / 2);
+    const late = clamp01((t - FROST.tailFrom) / (1 - FROST.tailFrom));
+    // the opacity meant where the breath is whole, and the whole key's share of it
+    const most = FROST.most * bright * (1 - FROST.fade * late);
+    const u = 1 - clamp01(t / FROST.outBy);
+    const under = t < FROST.outBy ? most * (1 - u * u * u) : most * (1 - late);
+    // the picture over it: what is wanting for the two as one to be `most`
+    const second = under < most ? (most - under) / (1 - under) : 0;
+    const lay = (name: string, f: { wL: number; hL: number; ax: number; ay: number }, alpha: number): void => {
+      if (alpha > 0) sink.picture(name, item.x, item.y, f.wL * k, f.hL * k * wide, item.angle, WHITE, alpha, f.ax, f.ay, false);
+    };
+    lay(names.whole, whole, under);
+    if (t < FROST.outBy) lay(names.front, front, second);
+    else lay(names.tail, tail, second);
   };
 }
 

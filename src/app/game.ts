@@ -15,6 +15,7 @@ import { CODE_MARKS, barDrag, barTo, compose, onBar } from '../ui/compose';
 import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
+import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import { barKindOf, barMomentsOf, hudRowShare } from '../ui/hud-top';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
@@ -42,6 +43,8 @@ import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
+import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
+import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
 import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
@@ -89,6 +92,11 @@ export interface AppGame extends Game {
    * level's list and the carried moments of the kind. A kind no level holds is absent.
    */
   barKindFights(): Partial<Record<BarKind, { level: string; fight: number; moments: readonly string[] }>>;
+  /**
+   * For a check that rides to a land's rule (src/ui/binders/land_rules.ts): each land that has a rule to tell,
+   * with its first level, the notice's moment, the key it is kept by once shown out, and the ticks of its stay.
+   */
+  ruleLands(): { land: number; level: string; moment: string; key: string; stay: number }[];
   /** Press a control of the screen showing by its id, as a tap inside its box does. */
   pressControl(id: string): boolean;
 }
@@ -193,6 +201,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   /** A list being moved by a pointer: by the list itself (a finger, a mouse on its rows) or, `bar`, by its scroll bar under a mouse. */
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
+  /**
+   * The mouse, as last heard of on this page: where its pointer is (the canvas's own pixels; null until a mouse
+   * has moved or pressed here) and whether its left button is held on the field (pressed on no control and no
+   * list of the interface: such a press never steers, the lead's ruling of Dec 4, 2026, 9:56 AM MT, A 2).
+   */
+  const mouse: { at: { x: number; y: number } | null; held: boolean } = { at: null, held: false };
   let padSteered = false;
   /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
   let padThere = false;
@@ -451,10 +465,38 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     core.steer(s.x, s.y);
   }
 
-  function stepOnce(): void {
+  /** Whether the mouse steers by the player's setting, and whether its left button must be held for it (GAME-PLAN-settings.md l.49, l.50). */
+  const mouseSteers = (): boolean => String(core.store.setting(MOUSE_MODE)) === MOUSE_STEER;
+  const mouseHolds = (): boolean => String(core.store.setting(MOUSE_HOLD)) === flagWords()[0];
+  /**
+   * The mouse that steers (game-plan/BALANCE-feel.md l.282): with Mouse control set to Steer the knight rides
+   * toward the pointer, by the pointer's place on the ground at this step and his own (rider.pos); with Hold
+   * click to steer, only while the left button is held on the field. It goes in as the input `steer`, as a
+   * stick's (src/app/inputs/mouse.ts). The mouse is the device from a press of it until a key or a controller
+   * steers (game-plan/SCREENS-run.md l.889: "pressing a movement key turns it to the caps and a mouse press
+   * turns it back"); a finger on the stick is the touch's.
+   */
+  function steerFromMouse(): void {
+    if (lastDevice !== 'pointer' || stick.pointer !== null || mouse.at === null || !mouseSteers()) return;
+    const hold = mouseHolds();
+    // The ride's lesson draws the mouse's own icon, by the way it steers (the device told: src/app/core.ts, deviceNow).
+    core.setRideDevice(hold ? 'mouse_hold' : 'mouse_point');
+    const state = core.state();
+    const riding = state !== null && ground() === 'ride' && (!hold || mouse.held);
+    const s = riding ? mouseSteer(groundOf(mouse.at, canvas, state.view), state.rider.pos, mouseRamp(core.data)) : { x: 0, y: 0 };
+    core.steer(s.x, s.y);
+  }
+
+  /** The devices' steering of one step, in one order for both drives. */
+  function steerAll(): void {
     pollPad();
     steerFromKeys();
     steerFromTouch();
+    steerFromMouse();
+  }
+
+  function stepOnce(): void {
+    steerAll();
     core.step();
   }
 
@@ -495,10 +537,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (!core.pressed()) return;
     lastDevice = 'pointer';
     // PICK (game-plan/SCREENS-run.md l.889, "pressing a movement key turns it to the caps and a mouse press turns
-    // it back", said of the mouse that steers; the mouse does not steer here yet): a pointer pressed in a window
-    // of touch is the touch; in a window with none it is a mouse that steers nothing, and the device stays.
+    // it back", said of the mouse that steers): a pointer pressed in a window of touch is the touch; in a window
+    // with none it is a mouse, which is the ride's device only while Mouse control is Steer (steerFromMouse tells
+    // it at the next step); with Mouse control off it steers nothing, and the device stays.
     if (core.window().touch) core.setRideDevice('touch');
     const p = toCanvas(e);
+    const byMouse = e.pointerType === 'mouse';
+    if (byMouse) mouse.at = p;
+    // A press of the mouse that steers is the ride's device from the press on (the press of Ride itself, on the route by the mouse alone).
+    if (byMouse && mouseSteers()) core.setRideDevice(mouseHolds() ? 'mouse_hold' : 'mouse_point');
     const list = scrollUnder(p);
     // With a mouse the bar itself is dragged, whatever control reaches under it; on touch it shows the place only
     // and the list is dragged (LEAD-RULINGS.md l.391, LR304).
@@ -513,12 +560,15 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       return;
     }
     const win = core.window();
+    // A press of the mouse's left button on the field (no control and no list was under it, above) is held to steer.
+    if (byMouse && e.button === MOUSE_LEFT) mouse.held = true;
     if (e.pointerType !== 'mouse' && ground() === 'ride' && stick.pointer === null && p.y >= stickZoneTop(win.height)) {
       stick.begin(e.pointerId, p.x, p.y, { x: win.width / 2, y: (stickZoneTop(win.height) + win.height) / 2 });
       core.steer(0, 0);
     }
   };
   const onPointerMove = (e: PointerEvent): void => {
+    if (e.pointerType === 'mouse') mouse.at = toCanvas(e);
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
@@ -541,6 +591,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     e.preventDefault();
   };
   const onPointerUp = (e: PointerEvent): void => {
+    if (e.pointerType === 'mouse' && (e.type === 'pointercancel' || e.button === MOUSE_LEFT)) mouse.held = false;
     if (drag !== null && drag.pointer === e.pointerId) { drag = null; return; }
     if (stick.pointer !== e.pointerId) return;
     stick.end();
@@ -551,6 +602,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     keys.clear();
     if (stick.pointer !== null) stick.end();
     drag = null;
+    mouse.held = false;
     core.steer(0, 0);
   };
   /**
@@ -588,7 +640,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // does nothing at all, and the clock never hears of it; the fixed step is handed the longer frame after it.
     if (pace.draws(t, capOf(core.store.setting('frame_cap')))) onePicture(clock, t, core.state() !== null && !world.entering() && !core.holding(), {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
-      step: (frameS) => { pollPad(); steerFromKeys(); steerFromTouch(); return core.frame(frameS); },
+      step: (frameS) => { steerAll(); return core.frame(frameS); },
       idle: pollPad,
       paint,
       wait: () => { if (stage) finish(stage); },
@@ -702,6 +754,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
+    ruleLands() {
+      return core.data.tables.levels.filter((land) => hasRule(land.number)).map((land) => ({
+        land: land.number, level: levelId({ land: land.number, level: land.levels[0]!.level }), moment: ruleMoment(land.number), key: ruleKey(land.number), stay: ruleStayTicks(),
+      }));
+    },
     barKindFights() {
       const out: Partial<Record<BarKind, { level: string; fight: number; moments: readonly string[] }>> = {};
       for (const land of core.data.tables.levels) for (const row of land.levels) {

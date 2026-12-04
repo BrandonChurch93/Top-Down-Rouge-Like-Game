@@ -1,0 +1,332 @@
+{
+ "made_by": [
+  "cut-keys.py",
+  "derive.py"
+ ],
+ "files": {
+  "assets-src/body-la1-battering-rammer/keys/arrival-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_arrival.png",
+   "sha256": "c28ff202c3833854fab008e3c6c883b55f0ef9527854c914776e27dddcf1fae4"
+  },
+  "assets-src/body-la1-battering-rammer/edge/arrival-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_arrival.png",
+   "sha256": "c28ff202c3833854fab008e3c6c883b55f0ef9527854c914776e27dddcf1fae4"
+  },
+  "assets-src/body-la1-battering-rammer/flash/arrival-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_arrival.png",
+   "sha256": "c28ff202c3833854fab008e3c6c883b55f0ef9527854c914776e27dddcf1fae4"
+  },
+  "assets-src/body-la1-battering-rammer/keys/arrival-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_arrival.png",
+   "sha256": "c28ff202c3833854fab008e3c6c883b55f0ef9527854c914776e27dddcf1fae4"
+  },
+  "assets-src/body-la1-battering-rammer/edge/arrival-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_arrival.png",
+   "sha256": "c28ff202c3833854fab008e3c6c883b55f0ef9527854c914776e27dddcf1fae4"
+  },
+  "assets-src/body-la1-battering-rammer/flash/arrival-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_arrival.png",
+   "sha256": "c28ff202c3833854fab008e3c6c883b55f0ef9527854c914776e27dddcf1fae4"
+  },
+  "assets-src/body-la1-battering-rammer/keys/arrival-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_arrival.png",
+   "sha256": "c28ff202c3833854fab008e3c6c883b55f0ef9527854c914776e27dddcf1fae4"
+  },
+  "assets-src/body-la1-battering-rammer/edge/arrival-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_arrival.png",
+   "sha256": "c28ff202c3833854fab008e3c6c883b55f0ef9527854c914776e27dddcf1fae4"
+  },
+  "assets-src/body-la1-battering-rammer/flash/arrival-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_arrival.png",
+   "sha256": "c28ff202c3833854fab008e3c6c883b55f0ef9527854c914776e27dddcf1fae4"
+  },
+  "assets-src/body-la1-battering-rammer/keys/death-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/edge/death-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/flash/death-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/keys/death-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/edge/death-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/flash/death-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/keys/death-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/edge/death-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/flash/death-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/keys/death-4.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/edge/death-4.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/flash/death-4.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_death.png",
+   "sha256": "365fb4eeffa2d39d99390e5cb776459449e683209cce9297ceddc70db6bf68e2"
+  },
+  "assets-src/body-la1-battering-rammer/keys/hit-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/edge/hit-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/flash/hit-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/keys/hit-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/edge/hit-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/flash/hit-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/keys/hit-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/edge/hit-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/flash/hit-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/keys/idle-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/edge/idle-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/flash/idle-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/keys/idle-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/edge/idle-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/flash/idle-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t3_idlehit.png",
+   "sha256": "ff61e675969b9f7ebc285b3727bbd2228613f80976089213da4682f2a49eb5fc"
+  },
+  "assets-src/body-la1-battering-rammer/keys/move-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/edge/move-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/flash/move-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/keys/move-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/edge/move-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/flash/move-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/keys/move-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/edge/move-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/flash/move-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/keys/move-4.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/edge/move-4.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/flash/move-4.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/keys/move-5.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/edge/move-5.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/flash/move-5.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/keys/move-6.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/edge/move-6.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/flash/move-6.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_move.png",
+   "sha256": "6fac3710f6e5c4b4e350e16ca0142a81366774f9ef2be3b57462034967f2793f"
+  },
+  "assets-src/body-la1-battering-rammer/keys/recovery-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_recovery.png",
+   "sha256": "c44144c7ae827e2fb91de6b327f82b738c18e9fabdada290cd84d3a922ad4ec3"
+  },
+  "assets-src/body-la1-battering-rammer/edge/recovery-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_recovery.png",
+   "sha256": "c44144c7ae827e2fb91de6b327f82b738c18e9fabdada290cd84d3a922ad4ec3"
+  },
+  "assets-src/body-la1-battering-rammer/flash/recovery-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_recovery.png",
+   "sha256": "c44144c7ae827e2fb91de6b327f82b738c18e9fabdada290cd84d3a922ad4ec3"
+  },
+  "assets-src/body-la1-battering-rammer/keys/recovery-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_recovery.png",
+   "sha256": "c44144c7ae827e2fb91de6b327f82b738c18e9fabdada290cd84d3a922ad4ec3"
+  },
+  "assets-src/body-la1-battering-rammer/edge/recovery-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_recovery.png",
+   "sha256": "c44144c7ae827e2fb91de6b327f82b738c18e9fabdada290cd84d3a922ad4ec3"
+  },
+  "assets-src/body-la1-battering-rammer/flash/recovery-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_recovery.png",
+   "sha256": "c44144c7ae827e2fb91de6b327f82b738c18e9fabdada290cd84d3a922ad4ec3"
+  },
+  "assets-src/body-la1-battering-rammer/keys/recovery-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_recovery.png",
+   "sha256": "c44144c7ae827e2fb91de6b327f82b738c18e9fabdada290cd84d3a922ad4ec3"
+  },
+  "assets-src/body-la1-battering-rammer/edge/recovery-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_recovery.png",
+   "sha256": "c44144c7ae827e2fb91de6b327f82b738c18e9fabdada290cd84d3a922ad4ec3"
+  },
+  "assets-src/body-la1-battering-rammer/flash/recovery-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t2_recovery.png",
+   "sha256": "c44144c7ae827e2fb91de6b327f82b738c18e9fabdada290cd84d3a922ad4ec3"
+  },
+  "assets-src/body-la1-battering-rammer/keys/strike-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_strike.png",
+   "sha256": "5caf05dc3555920cbb1e7dc66fe4b26b8f9cfb91865adcb753ccef2e770f6b85"
+  },
+  "assets-src/body-la1-battering-rammer/edge/strike-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_strike.png",
+   "sha256": "5caf05dc3555920cbb1e7dc66fe4b26b8f9cfb91865adcb753ccef2e770f6b85"
+  },
+  "assets-src/body-la1-battering-rammer/flash/strike-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_strike.png",
+   "sha256": "5caf05dc3555920cbb1e7dc66fe4b26b8f9cfb91865adcb753ccef2e770f6b85"
+  },
+  "assets-src/body-la1-battering-rammer/keys/strike-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_strike.png",
+   "sha256": "5caf05dc3555920cbb1e7dc66fe4b26b8f9cfb91865adcb753ccef2e770f6b85"
+  },
+  "assets-src/body-la1-battering-rammer/edge/strike-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_strike.png",
+   "sha256": "5caf05dc3555920cbb1e7dc66fe4b26b8f9cfb91865adcb753ccef2e770f6b85"
+  },
+  "assets-src/body-la1-battering-rammer/flash/strike-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_strike.png",
+   "sha256": "5caf05dc3555920cbb1e7dc66fe4b26b8f9cfb91865adcb753ccef2e770f6b85"
+  },
+  "assets-src/body-la1-battering-rammer/keys/strike-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_strike.png",
+   "sha256": "5caf05dc3555920cbb1e7dc66fe4b26b8f9cfb91865adcb753ccef2e770f6b85"
+  },
+  "assets-src/body-la1-battering-rammer/edge/strike-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_strike.png",
+   "sha256": "5caf05dc3555920cbb1e7dc66fe4b26b8f9cfb91865adcb753ccef2e770f6b85"
+  },
+  "assets-src/body-la1-battering-rammer/flash/strike-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_strike.png",
+   "sha256": "5caf05dc3555920cbb1e7dc66fe4b26b8f9cfb91865adcb753ccef2e770f6b85"
+  },
+  "assets-src/body-la1-battering-rammer/keys/windup-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_windup.png",
+   "sha256": "3d9c92a300722631c51e54179ad8eddca9d94322e78d355b52a260670ace62f5"
+  },
+  "assets-src/body-la1-battering-rammer/edge/windup-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_windup.png",
+   "sha256": "3d9c92a300722631c51e54179ad8eddca9d94322e78d355b52a260670ace62f5"
+  },
+  "assets-src/body-la1-battering-rammer/flash/windup-1.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_windup.png",
+   "sha256": "3d9c92a300722631c51e54179ad8eddca9d94322e78d355b52a260670ace62f5"
+  },
+  "assets-src/body-la1-battering-rammer/keys/windup-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_windup.png",
+   "sha256": "3d9c92a300722631c51e54179ad8eddca9d94322e78d355b52a260670ace62f5"
+  },
+  "assets-src/body-la1-battering-rammer/edge/windup-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_windup.png",
+   "sha256": "3d9c92a300722631c51e54179ad8eddca9d94322e78d355b52a260670ace62f5"
+  },
+  "assets-src/body-la1-battering-rammer/flash/windup-2.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_windup.png",
+   "sha256": "3d9c92a300722631c51e54179ad8eddca9d94322e78d355b52a260670ace62f5"
+  },
+  "assets-src/body-la1-battering-rammer/keys/windup-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_windup.png",
+   "sha256": "3d9c92a300722631c51e54179ad8eddca9d94322e78d355b52a260670ace62f5"
+  },
+  "assets-src/body-la1-battering-rammer/edge/windup-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_windup.png",
+   "sha256": "3d9c92a300722631c51e54179ad8eddca9d94322e78d355b52a260670ace62f5"
+  },
+  "assets-src/body-la1-battering-rammer/flash/windup-3.png": {
+   "original": "assets-src/body-la1-battering-rammer/original/t1_windup.png",
+   "sha256": "3d9c92a300722631c51e54179ad8eddca9d94322e78d355b52a260670ace62f5"
+  }
+ }
+}

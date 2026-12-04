@@ -21,11 +21,11 @@
 // arithmetic with no number of the game in it.
 //
 // No number of the game is typed here.
-import { atan2, cos, hypot, sin } from '../../core/math';
+import { TAU, atan2, cos, hypot, sin } from '../../core/math';
 import { kitCard, proseNumber } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
-import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidNormal, solidsOf } from '../contract/index';
-import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
+import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidGap, solidNormal, solidsOf } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, EnemyHit, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -74,7 +74,13 @@ export interface Role<K extends RoleKit = RoleKit> {
   begin(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   move(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   rest(state: State, ctx: Ctx, fight: BossFight, body: Enemy, seconds: number): void;
-  hit?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number): void;
+  /**
+   * A hit that lowered the health of a body of the fight (the boss's own, or a part's) and left the boss
+   * alive. `hit`: the hit as boss.damage was handed it, where the frame hands it (BUILD-57 point 4): a role
+   * reads there whether it is a weapon's own hit or a tick of a status (`isTick`). Left out: read as a
+   * weapon's own hit, as every hit was before.
+   */
+  hit?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, dealt: number, hit?: EnemyHit): void;
   died?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void;
   /**
    * The kit card a word of the role's loop belongs to (a joint's `next`, Interlude.next): the code of the
@@ -145,8 +151,8 @@ export function stamped<K extends RoleKit>(role: Role<K>, cards: Readonly<Record
     },
   };
   if (hit) {
-    out.hit = (state, ctx, fight, body, dealt) => {
-      hit.call(role, state, ctx, fight, body, dealt);
+    out.hit = (state, ctx, fight, body, dealt, blow) => {
+      hit.call(role, state, ctx, fight, body, dealt, blow);
       say(state, fight);
     };
   }
@@ -761,8 +767,15 @@ function steer(g: Footing, r: number, from: Vec, ux: number, uy: number, feelL: 
  * In the corner of a solid and a wall (the ring's or the map's) the wall may put it back into the solid: it
  * then stands where it stood. Where a wall holds it on a stride round a solid that side is shut: it turns to the
  * solid's other side, once for that solid (the frame's own rule for a boss that walks, index.ts, walk).
+ * `hug` (left out: as it was, bit for bit): while it keeps a turn round a solid, the stride's end is drawn
+ * in to that solid's own edge and the stride keeps its length, so it goes along the edge itself and not a
+ * feeler's length off it. MEASURED (tests/sim/boss/runner-gate-prop.test.ts, THE FINE SWEEP): a body a
+ * feeler's length off a long prop was held by the ring's wall on the prop's OPEN side, where the room is
+ * wider than the body and narrower than the body and the feeler, took the side for shut, turned about,
+ * and stood for ever in the dead end on the far side. A body on the edge itself is held by the wall only
+ * where the room is less than its own width. The Runner's ride for its gate asks it (runner.ts).
  */
-export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec, to: Vec, openL: number, round: Round): Vec {
+export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec, to: Vec, openL: number, round: Round, hug = false): Vec {
   const solids = g.solids;
   if (bare(g)) return to;
   const dx = to.x - from.x;
@@ -779,7 +792,24 @@ export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec,
     const held = inBounds(g.bounds, r, to);
     if (held === to || placeFree(solids, held.x, held.y, r, -EDGE)) return held;
   }
-  const slid = straight ? moveRound(solids, from.x, from.y, r, dx, dy) : moveRound(solids, from.x, from.y, r, way.x * stride, way.y * stride);
+  let wx = way.x * stride;
+  let wy = way.y * stride;
+  if (hug && !straight && round.turn !== 0) {
+    // Along the solid's own edge: the stride's end is drawn in to the solid, and the stride keeps its length.
+    const kept = solids.find((s) => s.id === round.of);
+    const gap = kept === undefined ? 0 : solidGap(kept.shape, from.x + wx, from.y + wy, r);
+    if (kept !== undefined && gap > 0) {
+      const n = solidNormal(kept.shape, from.x + wx, from.y + wy);
+      const px = wx - n.x * gap;
+      const py = wy - n.y * gap;
+      const length = hypot(px, py);
+      if (length > 0) {
+        wx = (px / length) * stride;
+        wy = (py / length) * stride;
+      }
+    }
+  }
+  const slid = straight ? moveRound(solids, from.x, from.y, r, dx, dy) : moveRound(solids, from.x, from.y, r, wx, wy);
   let at = heldIn(g, ring, r, slid);
   const walled = at !== slid;
   if (!placeFree(solids, at.x, at.y, r, -EDGE)) at = { x: from.x, y: from.y };
@@ -796,25 +826,335 @@ export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec,
  * PICK (the plan names no rule for a goal that lies in a solid; l.449 lets no body stand there): the goal is
  * the nearest free place to it, found by the contract's push-out, so a body is at its goal when it stands
  * as near to it as a prop lets it. A goal beyond a map's wall is taken the same way: the nearest place inside.
+ * Where the push-out runs out (a prop and a wall that leave the body no room between them) the place is
+ * reckoned (`nearestFree`); and with `from`, the place a body stands on, a place that body cannot come to
+ * is passed over for the nearest it can (`reachOf`). rideToward hands `from`.
  */
-export function freeSpot(g: Footing, ring: Ring | null, r: number, at: Vec): Vec {
+export function freeSpot(g: Footing, ring: Ring | null, r: number, at: Vec, from?: Vec): Vec {
+  // `from`: where the body stands. With it, a place it cannot come to is no goal (`reachOf`).
+  const reach = from === undefined ? null : reachOf(g, ring, r, from);
   let p = inBounds(g.bounds, r, at);
   for (let i = 0; i < FREE_TRIES; i++) {
-    if (placeFree(g.solids, p.x, p.y, r, i === 0 ? 0 : -EDGE)) return p;
+    if (placeFree(g.solids, p.x, p.y, r, i === 0 ? 0 : -EDGE)) {
+      if (reach === null || reach(p)) return p;
+      break;
+    }
     p = heldIn(g, ring, r, moveRound(g.solids, p.x, p.y, r, 0, 0));
   }
-  return p;
+  // The push-out ran out between a solid and a wall that leave the body no room where it was put, or it
+  // gave a place the body cannot come to: the place is found.
+  return nearestFree(g, ring, r, at, reach) ?? p;
+}
+
+/** A circle of the ground's edges, as a body's middle meets it: a solid's round edge grown by the body, or the ring's wall drawn in by it. */
+interface EdgeCircle {
+  x: number;
+  y: number;
+  r: number;
+}
+
+/** A straight edge of the ground, as a body's middle meets it: a point on it and its unit way. */
+interface EdgeLine {
+  x: number;
+  y: number;
+  ux: number;
+  uy: number;
+}
+
+/** The edges of one thing: its circles and its lines. */
+interface Edges {
+  circles: EdgeCircle[];
+  lines: EdgeLine[];
+}
+
+/** No measure of the game: how near an edge a reckoned meeting of two edges is taken to lie on it (nearestFree, reachOf). */
+const ON_EDGE = 1 / (1 << 20);
+
+/** The edge of a solid grown by a body's radius: a circle, or a capsule's two round ends (whole circles) and its two straight sides (whole lines). */
+function grown(shape: SolidShape, r: number): Edges {
+  const reach = shape.r + r;
+  const half = shape.kind === 'capsule' ? hypot(shape.hx, shape.hy) : 0;
+  if (shape.kind !== 'capsule' || !(half > 0)) return { circles: [{ x: shape.x, y: shape.y, r: reach }], lines: [] };
+  const ux = shape.hx / half;
+  const uy = shape.hy / half;
+  return {
+    circles: [
+      { x: shape.x - shape.hx, y: shape.y - shape.hy, r: reach },
+      { x: shape.x + shape.hx, y: shape.y + shape.hy, r: reach },
+    ],
+    lines: [
+      { x: shape.x - uy * reach, y: shape.y + ux * reach, ux, uy },
+      { x: shape.x + uy * reach, y: shape.y - ux * reach, ux, uy },
+    ],
+  };
+}
+
+/** The edge of the ground a ring and a map's walls leave a body's middle: the ring's wall drawn in by `r`, each wall's line drawn in by `r`. */
+function ground(g: Footing, ring: Ring | null, r: number): Edges {
+  const b = g.bounds;
+  const out: Edges = { circles: [], lines: [] };
+  if (ring !== null) out.circles.push({ x: ring.x, y: ring.y, r: ring.r - r });
+  if (b !== null) {
+    const x = ring === null ? 0 : ring.x;
+    const y = ring === null ? 0 : ring.y;
+    if (b.x0 !== null) out.lines.push({ x: b.x0 + r, y, ux: 0, uy: 1 });
+    if (b.x1 !== null) out.lines.push({ x: b.x1 - r, y, ux: 0, uy: 1 });
+    if (b.y0 !== null) out.lines.push({ x, y: b.y0 + r, ux: 1, uy: 0 });
+    if (b.y1 !== null) out.lines.push({ x, y: b.y1 - r, ux: 1, uy: 0 });
+  }
+  return out;
+}
+
+/** Where two circles meet: told to `ask`, a place a time. */
+function circlesMeet(a: EdgeCircle, c: EdgeCircle, ask: (x: number, y: number) => void): void {
+  const dx = c.x - a.x;
+  const dy = c.y - a.y;
+  const d = hypot(dx, dy);
+  if (!(d > 0) || d > a.r + c.r + EDGE) return;
+  const along = (d * d + a.r * a.r - c.r * c.r) / (d + d);
+  const up2 = a.r * a.r - along * along;
+  if (up2 < 0 - EDGE) return;
+  const up = Math.sqrt(Math.max(0, up2));
+  const mx = a.x + (dx / d) * along;
+  const my = a.y + (dy / d) * along;
+  ask(mx - (dy / d) * up, my + (dx / d) * up);
+  ask(mx + (dy / d) * up, my - (dx / d) * up);
+}
+
+/** Where a circle meets a line. */
+function circleMeetsLine(c: EdgeCircle, l: EdgeLine, ask: (x: number, y: number) => void): void {
+  const t = (c.x - l.x) * l.ux + (c.y - l.y) * l.uy;
+  const fx = l.x + l.ux * t;
+  const fy = l.y + l.uy * t;
+  const off = hypot(c.x - fx, c.y - fy);
+  const up2 = c.r * c.r - off * off;
+  if (up2 < 0 - EDGE) return;
+  const up = Math.sqrt(Math.max(0, up2));
+  ask(fx - l.ux * up, fy - l.uy * up);
+  ask(fx + l.ux * up, fy + l.uy * up);
+}
+
+/** Where two lines meet. */
+function linesMeet(a: EdgeLine, c: EdgeLine, ask: (x: number, y: number) => void): void {
+  const cross = a.ux * c.uy - a.uy * c.ux;
+  if (cross === 0) return;
+  const t = ((c.x - a.x) * c.uy - (c.y - a.y) * c.ux) / cross;
+  ask(a.x + a.ux * t, a.y + a.uy * t);
+}
+
+/** Every meeting of the edges of one thing with the edges of another. */
+function edgesMeet(a: Edges, c: Edges, ask: (x: number, y: number) => void): void {
+  for (const p of a.circles) for (const q of c.circles) circlesMeet(p, q, ask);
+  for (const p of a.circles) for (const l of c.lines) circleMeetsLine(p, l, ask);
+  for (const p of c.circles) for (const l of a.lines) circleMeetsLine(p, l, ask);
+  for (const l of a.lines) for (const m of c.lines) linesMeet(l, m, ask);
+}
+
+/** Is a body's middle inside the ring's wall and the map's walls here, by `slack` or less beyond. */
+function onGround(g: Footing, ring: Ring | null, r: number, p: Vec, slack: number): boolean {
+  const b = g.bounds;
+  if (ring !== null && hypot(p.x - ring.x, p.y - ring.y) > ring.r - r + slack) return false;
+  if (b !== null) {
+    if (b.x0 !== null && p.x < b.x0 + r - slack) return false;
+    if (b.x1 !== null && p.x > b.x1 - r + slack) return false;
+    if (b.y0 !== null && p.y < b.y0 + r - slack) return false;
+    if (b.y1 !== null && p.y > b.y1 - r + slack) return false;
+  }
+  return true;
+}
+
+/** The solids that shape a ring's ground: those that reach into the ring (all of them where there is no ring). */
+function inRing(g: Footing, ring: Ring | null): readonly Solid[] {
+  return ring === null ? g.solids : g.solids.filter((s) => solidGap(s.shape, ring.x, ring.y, ring.r) < 0);
+}
+
+/**
+ * Which places of a ring's ground a body that stands on `from` can come to: a word that says of a free
+ * place whether it lies on the same piece of ground as `from`; null where the ground is of one piece (and
+ * where there is no ring: the ground is then not shut in).
+ * A ring's ground is a rounded piece (the ring drawn in, inside the map's walls drawn in) less the solids
+ * grown by the body, and no two solids of a field stand nearer than prop_min_gap_L, wider than any body
+ * (BALANCE-feel.md l.324): so a piece of ground is cut off by ONE solid and the ground's own edge, never
+ * by two solids together. A solid cuts a piece off where it covers the ground's edge on two stretches or
+ * more (a long prop along the ring's wall, each end nearer the wall than the body is wide, its middle
+ * not: the room over its middle is shut on both sides). Seen from a place within the solid, every way out
+ * to the ground's edge either ends on ground or under the solid; the ways that end under it part the
+ * others into runs, and two places lie on one piece where their ways lie in one run.
+ * PICK (ENEMIES-bosses.md l.542 "it steers round it along the wall" gives a blocked way a way round, and
+ * BALANCE-feel.md l.324 "guaranteeing no dead-end pockets" is said of two props and of a prop and a
+ * map's wall, not of a prop and a ring's wall, kit/addenda/007, rule 2): a place the body cannot come to
+ * is no place for it to ride for. MEASURED in the sweep of tests/sim/boss/runner-gate-prop.test.ts: a
+ * long prop along the wall before the gate leaves room over its middle that is nearer the gate than any
+ * place beside it, and a Runner that rode for it stood beside the prop for ever. To undo: answer null.
+ */
+function reachOf(g: Footing, ring: Ring | null, r: number, from: Vec): ((p: Vec) => boolean) | null {
+  if (ring === null || !(ring.r - r > 0)) return null;
+  const edge = ground(g, ring, r);
+  const cuts: { x: number; y: number; ends: number[]; run: number[]; shape: SolidShape }[] = [];
+  for (const s of inRing(g, ring)) {
+    const shape = s.shape;
+    // Where the solid's grown edge crosses the ground's edge.
+    const met: Vec[] = [];
+    edgesMeet(edge, grown(shape, r), (x, y) => {
+      const p = { x, y };
+      const gap = solidGap(shape, x, y, r);
+      if (gap > ON_EDGE || gap < 0 - ON_EDGE || !onGround(g, ring, r, p, ON_EDGE)) return;
+      if (!met.some((q) => hypot(q.x - x, q.y - y) <= ON_EDGE)) met.push(p);
+    });
+    // Two stretches covered or more have four crossings or more.
+    if (met.length < 4) continue;
+    // A place within the solid and within the ground: the middle of the crossings (both are rounded).
+    let cx = 0;
+    let cy = 0;
+    for (const p of met) {
+      cx += p.x / met.length;
+      cy += p.y / met.length;
+    }
+    const ends = met.map((p) => atan2(p.y - cy, p.x - cx)).sort((a, b) => a - b);
+    // Each stretch between two crossings, by its middle way: covered (-1) or ground; the runs of ground
+    // are numbered, and the last stretch and the first are one run where both are ground.
+    const run: number[] = [];
+    let count = 0;
+    for (let i = 0; i < ends.length; i++) {
+      const next = i + 1 < ends.length ? ends[i + 1]! : ends[0]! + TAU;
+      const mid = (ends[i]! + next) / 2;
+      const out = outTo(g, ring, r, cx, cy, cos(mid), sin(mid));
+      const covered = solidGap(shape, out.x, out.y, r) < 0;
+      if (covered) run.push(-1);
+      else {
+        if (i === 0 || run[i - 1] === -1) count += 1;
+        run.push(count);
+      }
+    }
+    const last = run.length - 1;
+    if (run[0] !== -1 && run[last] !== -1 && run[0] !== run[last]) {
+      const was = run[last]!;
+      for (let i = 0; i < run.length; i++) if (run[i] === was) run[i] = run[0]!;
+    }
+    if (new Set(run.filter((k) => k !== -1)).size < 2) continue;
+    cuts.push({ x: cx, y: cy, ends, run, shape });
+  }
+  if (cuts.length === 0) return null;
+  // The run a place lies in, seen from a cut's middle: a place on a crossing itself is of the ground beside it.
+  const runOf = (cut: (typeof cuts)[number], p: Vec): number => {
+    const a = atan2(p.y - cut.y, p.x - cut.x);
+    const n = cut.ends.length;
+    let found = -1;
+    for (let i = 0; i < n; i++) {
+      const lo = cut.ends[i]!;
+      const hi = i + 1 < n ? cut.ends[i + 1]! : cut.ends[0]! + TAU;
+      for (const turn of [a, a + TAU]) {
+        if (turn >= lo - ON_EDGE && turn <= hi + ON_EDGE && cut.run[i] !== -1) found = cut.run[i]!;
+      }
+    }
+    return found;
+  };
+  const stood = cuts.map((cut) => runOf(cut, from));
+  return (p) => cuts.every((cut, i) => stood[i] === -1 || runOf(cut, p) === stood[i]);
+}
+
+/** Where the way (ux, uy) from a place of the ground leaves it: at the ring's wall drawn in by `r`, or at a map's wall before it. */
+function outTo(g: Footing, ring: Ring, r: number, x: number, y: number, ux: number, uy: number): Vec {
+  const b = g.bounds;
+  const most = ring.r - r;
+  const ox = x - ring.x;
+  const oy = y - ring.y;
+  const half = ox * ux + oy * uy;
+  let t = Math.sqrt(Math.max(0, half * half - (ox * ox + oy * oy - most * most))) - half;
+  if (b !== null) {
+    if (b.x0 !== null && ux < 0) t = Math.min(t, (b.x0 + r - x) / ux);
+    if (b.x1 !== null && ux > 0) t = Math.min(t, (b.x1 - r - x) / ux);
+    if (b.y0 !== null && uy < 0) t = Math.min(t, (b.y0 + r - y) / uy);
+    if (b.y1 !== null && uy > 0) t = Math.min(t, (b.y1 - r - y) / uy);
+  }
+  return { x: x + ux * t, y: y + uy * t };
+}
+
+/**
+ * The nearest free place to a place, FOUND: the nearest place to `at` at which a body of radius `r` stands
+ * inside the ring's wall and the map's walls and clear of every solid (and, with `reach`, that the body
+ * can come to); null where the ground holds none.
+ * The ground a body's middle may stand on is the ring drawn in by `r`, inside the map's walls drawn in by
+ * `r`, less every solid grown by `r`: its edge is made of arcs and straight lines. The nearest place of
+ * such a ground to a place outside it is on that edge: at the foot of the place on one arc or line, or
+ * where two of them meet. So every foot and every meeting is reckoned, each is asked whether a body stands
+ * free on it, and the nearest that is free is the answer: a place is missed by no count of tries. A line
+ * is reckoned whole and a capsule's round ends as whole circles: what that adds is a place of the ground
+ * or it is not, and the nearest free place is among them either way.
+ * PICK (ENEMIES-bosses.md l.542 "If its way to the gate is blocked by a solid block, it steers round it
+ * along the wall", l.543 "it rides through the gate and is gone"; kit/addenda/007, rule 2, lets a prop
+ * stand way_out_clear_L from a ring's wall, less than a Runner is wide, and rule 8 leaves "whether one of
+ * its two gates may face a prop" unruled): a body that rides for a place no body can stand on is at it
+ * when it stands on the nearest free place to it, as the PICK of freeSpot says, and that place is found
+ * and not tried: MEASURED on LA6.5, seed 3 (the weapons' builder, Dec 4, 2026, 9:09 AM MT), eight
+ * push-outs ran out between a prop and the ring's wall, the place given was free of neither, and the
+ * Runner stood beside the prop for ever. Where the push-out finds a free place the body can come to, it
+ * stands as it stood, so no ride that came through changes by a bit. To undo: answer null.
+ */
+function nearestFree(g: Footing, ring: Ring | null, r: number, at: Vec, reach: ((p: Vec) => boolean) | null): Vec | null {
+  if (ring !== null && !(ring.r - r >= 0)) return null;
+  const solids = inRing(g, ring);
+  let best: Vec | null = null;
+  let least = Infinity;
+  const ask = (x: number, y: number): void => {
+    // A meeting reckoned a hair beyond a wall is drawn back inside it.
+    const p = heldIn(g, ring, r, { x, y });
+    const d = hypot(p.x - at.x, p.y - at.y);
+    if (d < least && onGround(g, ring, r, p, EDGE) && placeFree(solids, p.x, p.y, r, -EDGE) && (reach === null || reach(p))) {
+      best = p;
+      least = d;
+    }
+  };
+  // The place itself, and its foot on each edge.
+  ask(at.x, at.y);
+  const edge = ground(g, ring, r);
+  for (const c of edge.circles) {
+    const out = hypot(at.x - c.x, at.y - c.y);
+    if (out > 0) ask(c.x + ((at.x - c.x) / out) * c.r, c.y + ((at.y - c.y) / out) * c.r);
+  }
+  for (const l of edge.lines) {
+    const t = (at.x - l.x) * l.ux + (at.y - l.y) * l.uy;
+    ask(l.x + l.ux * t, l.y + l.uy * t);
+  }
+  const all: Edges[] = [edge];
+  for (const s of solids) {
+    const gap = solidGap(s.shape, at.x, at.y, r);
+    const n = solidNormal(s.shape, at.x, at.y);
+    ask(at.x - n.x * gap, at.y - n.y * gap);
+    all.push(grown(s.shape, r));
+  }
+  // Every meeting of two edges: of the ground's own, of the ground's and a solid's, of two solids'.
+  linesOf(edge, ask);
+  for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) edgesMeet(all[i]!, all[j]!, ask);
+  return best;
+}
+
+/** Every meeting of the edges of one thing among themselves (a map's corner, a wall and the ring's wall). */
+function linesOf(e: Edges, ask: (x: number, y: number) => void): void {
+  for (const c of e.circles) for (const l of e.lines) circleMeetsLine(c, l, ask);
+  for (let i = 0; i < e.lines.length; i++) for (let j = i + 1; j < e.lines.length; j++) linesMeet(e.lines[i]!, e.lines[j]!, ask);
+}
+
+/**
+ * The place a ride for `to` ends on (`rideToward` heads for this and no other): `to` itself on a ground
+ * with no solid and no wall of a map, else the nearest place to it a body of radius `r` can stand on and,
+ * with `from` (where the body stands), can come to (`freeSpot`). One reckoning for the ride and for
+ * whoever must know beforehand where the ride ends (the ring's lock, the boss agent's).
+ */
+export function rideGoal(g: Footing, ring: Ring | null, r: number, to: Vec, from?: Vec): Vec {
+  return bare(g) ? to : freeSpot(g, ring, r, to, from);
 }
 
 /**
  * One stride of a ground body toward a place, round the solid props in its way; no farther than the place.
  * Gives true when the body stands on it: on the nearest free place to it (freeSpot). On bare ground (no
- * solid, no wall of a map) it is stepToward, bit for bit.
+ * solid, no wall of a map) it is stepToward, bit for bit. `hug`: round a solid it keeps to the solid's own
+ * edge (roundSolids); left out, it rides as it rode.
  */
-export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, stride: number, round: Round): boolean {
+export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, stride: number, round: Round, hug = false): boolean {
   if (bare(g)) return stepToward(body, to, stride);
-  const goal = freeSpot(g, ring, body.radius, to);
   const from = { x: body.pos.x, y: body.pos.y };
+  const goal = rideGoal(g, ring, body.radius, to, from);
   const away = dist(from, goal);
   if (away <= stride || away <= 0) {
     // The last stride: it stands on the goal, put clear of a solid that touches the goal's own place.
@@ -825,7 +1165,7 @@ export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, 
     return true;
   }
   const wished = { x: from.x + ((goal.x - from.x) / away) * stride, y: from.y + ((goal.y - from.y) / away) * stride };
-  const at = roundSolids(g, ring, body.radius, from, wished, away, round);
+  const at = roundSolids(g, ring, body.radius, from, wished, away, round, hug);
   body.pos.x = at.x;
   body.pos.y = at.y;
   return false;
@@ -979,6 +1319,15 @@ export const PART_FORM: EnemyForm = 'part';
 export function partName(e: Enemy): string | null {
   const name = e.ai['part'];
   return e.owner === 'boss' && typeof name === 'string' ? name : null;
+}
+
+/**
+ * True for a tick of a status (a Bleed, a Burn and the like): damage, and never a hit (BUILD-57 point 4,
+ * "Where a card counts hits, or asks for a hit made from a place, a status tick is none"). A hit that names
+ * no kind, or none handed, is a weapon's own.
+ */
+export function isTick(hit: EnemyHit | undefined): boolean {
+  return hit?.kind === 'status';
 }
 
 /** True for a part of this fight's boss. */
