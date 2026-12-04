@@ -366,6 +366,14 @@ WORKING pictures, not approved.
 - NOT WHOLE FROM TOP TO FOOT, as the form asks to be said: the gate's pieces (`run_top_1`, `run_left_1`, `run_right_1`, `rail_top_1`) hold the gate's iron and its opening in the same picture, and the side walls' notches are open; in such a strip only the longest painted-through run counts, so the list is never more than what is painted, but what stands there may be less than the strip's whole height below its top. The lower runs say 0 where their cut face is the frame's top row: `run_low_0`, `run_low_3` and the three `rail_low_*` in every strip; `run_low_1` and `run_low_2` reach 0.309 in some strips.
 - THE TEST: `tests/world/floors/stand.test.ts` (the list equal, number for number, to a second reading of the packer's own px; no air called standing).
 
+## ONE STILL: THE WALLED COURTYARD'S GATE G1 NORTH IN THE GAME ON trial/t41 (Dec 4, 2026, 4:38 PM MT; the lead's mail of 4:29 PM). No take, no picture of the game changed
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+WORKING picture, not approved.
+
+- `proof/Dusk Knight - Working - Walled Courtyard gate G1 north on trial t41 - 1920x1984.jpg`: the game's own page of the build of origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51 (a worktree, `npm run build`), the interface on, the wide window, LA1.3, seed 20261202, a new save's first rider steered straight up, step 265, the knight at (0, -17.49); the window px for px and the box 480,150 to 1440,450 of it at 200 percent, nearest px; my own ride, no committed replay; the scratch script and the PNG are not kept. What a fresh eye would fault is in `work/reports/floors_builder.md`, the block of 4:40 PM.
+
 ## NOT DONE
 
 After the third sheet: the lower run and the two lower towers (no take shows a wall from its back; no take may be made); the gates of the other three walls; a gate laid by a rule (the gate of the third sheet is painted into the upper run); the Bridge's own look (asked after this look is confirmed: the lead, 2:31 AM MT); the pack, the register, the ledger (the sheets painter's alone). No file of the game loads a wall picture.

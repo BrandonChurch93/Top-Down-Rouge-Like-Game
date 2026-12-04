@@ -2,6 +2,16 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 4:40 PM MT, Dec 4: ONE STILL FOR THE LEAD (its mail of 4:29 PM): the Walled Courtyard's gate G1 north in the game on origin/trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51. No take, no file of the game changed.
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+- THE STILL: `assets-src/walls-la1/proof/Dusk Knight - Working - Walled Courtyard gate G1 north on trial t41 - 1920x1984.jpg` (1,271,826 B, JPEG quality 92): the wide window 1920x1080 px for px (held by the script before it wrote), under it the box 480,150 to 1440,450 at 200 percent, nearest px. Mailed 4:38 PM. WORKING, not approved.
+- HOW MADE, MEASURED: a worktree of that sha (removed after: the disk is short), `npm run build` exit 0, the game's own page of the built site (window.showcase: startRun, queueInputs, advance, gamePng with the interface on), LA1.3, seed 20261202, the riders' start of a new save's first rider (`bots/riders.ts`, `none`), steered straight up from (0, 0) by a scratch script (not committed); step 265; the knight at (0, -17.49). A ride to (0, -18) ended at (0, -17.64): the wall stops him. Drawn in software (SwiftShader); requests to another site 0; page faults none. My own ride, no committed replay.
+- THE LOZENGE: NO, by eye on the still at full size and on the cut: the painted iron gate shows, no dark lozenge with pale bars over it. Not measured by a count of the scene's stand-ins.
+- A FRESH EYE WOULD FAULT (no number): the gate has no posts, the wall's courses end square at the iron, and the gate is drawn head-on while the wall shows its top, so it reads as a grille set flat against the wall; nothing says it is a way (shut, no path, no light through); thin dark upright hairlines where the wall's pieces join, either side of the gate, plain at 200 percent and faint at 100; the wall's cast shade is a broad dark band on the ground, heavier than anything else of the field; the knight stands before the gate, not in it; the interface's tray of weapons covers the wall's left reach.
+- THE WHOLE RUN on 6e221ffe206a155f9004c837171ce03f31dda3a5 that started 4:23:54 PM was STOPPED by me at 4:33 PM for this still (the lead's "before anything else"): thrown away; a whole run alone is started again on the commit that holds this block.
+
 ## 4:24 PM MT, Dec 4: ONE REV AFTER 9afb20b0: THE TOPS BY COLUMN of what stands, baked into three part.json, and THE DECK'S SIX QUIET TWINS (mend 2). No take; six new pieces made by script from a kept take. NOT YET A HAND-IN: the whole run and the build are not run on it as this block is written.
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
