@@ -383,7 +383,7 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
    * fight's start; null for the kit's Warlord.
    */
   place: { x: number; y: number } | null;
-  /** The walk to the place before the loop: the strides it has taken toward it, in L, whether or not the ground gave way. */
+  /** The walk to the place before the loop, and the step back after a Reave: the strides it has taken toward its end, in L, whether or not the ground gave way. */
   walked: number;
   /** Where it walks in this phase. */
   goal: { x: number; y: number };
@@ -951,6 +951,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
             ? { x: body.pos.x + ((own.banner.x - body.pos.x) / away) * back, y: body.pos.y + ((own.banner.y - body.pos.y) / away) * back }
             : { x: body.pos.x, y: body.pos.y };
           own.phase = 'back';
+          own.walked = 0;
           own.from = tick;
           own.until = tick;
           return;
@@ -1237,9 +1238,19 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       }
       // The solid props stop its body (GAME-PLAN-systems.md l.449): it walks round them to its place, and
       // stands at the nearest free place to it where a prop holds the place itself (role.ts, footing).
-      case 'back':
-        if (rideToward(footingOf(state), fight.ring!, body, own.goal, stride, own.round)) after(state, ctx, fight, body);
+      // PICK (ENEMIES-bosses.md l.513 "It then steps back 1.5 L toward the banner" names a step and no walk
+      // round a prop that stands on it): what follows comes where it stands once the strides it took toward
+      // the step's end, whether or not the ground gave way to them, add up to the card's step and one stride
+      // more (so a step no prop holds ends by its own arrival, on the tick it always did). A prop by
+      // the ring's wall whose pocket the step's end lies in, or beyond, held the step, and the fight with
+      // it, for ever (tests/sim/boss/walk-wall-prop.test.ts). A Freeze holds the step (LR67) and counts no
+      // stride. To undo: the two lines of `walked`.
+      case 'back': {
+        const on = rideToward(footingOf(state), fight.ring!, body, own.goal, stride, own.round);
+        own.walked += stride;
+        if (on || own.walked >= kit.reave.backL + stride) after(state, ctx, fight, body);
         break;
+      }
       // Addendum 014, rule 5: the walk to the standard's place, "the way the role already walks to a place:
       // round a solid that stands in its way (`warlord.ts`, the phase `back`)", at Slow; "Its loop starts on
       // the tick it stands on the place".
@@ -1256,7 +1267,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         break;
       }
       case 'toBanner':
-        if (rideToward(footingOf(state), fight.ring!, body, own.goal, (kit.runLs * body.slowMult) / ctx.data.stepHz, own.round)) {
+        if (rideToward(footingOf(state), fight.ring!, body, own.goal, (kit.runLs * body.slowMult) / ctx.data.stepHz, own.round, true)) {
           // At the standard: it heaves the pole upright with its back to the rider, open.
           own.aim = angleTo(state.rider.pos, body.pos, own.aim);
           phase(state, ctx, own, 'raise', own.raiseS);

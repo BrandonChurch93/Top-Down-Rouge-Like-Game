@@ -7,6 +7,11 @@
 // wall's side comes into the pocket and, with no hug of the prop's edge, stands in it for ever, and the
 // fight with it. The Runner's ride for its gate was mended of this (runner-gate-prop.test.ts, THE FINE
 // SWEEP); these three ride by the same function (role.ts, rideToward).
+// THE MENDS: the run to the standard and the coming body hug the prop's edge, as the Runner does (their
+// place is one a body stands on: the standard's, a stand's). The step back does not: its end is a length
+// along a line and may lie in the prop or in the pocket, where a hug rides round the prop for ever (MEASURED
+// with the hug: 29 of 4,377 never end, 17 without); it ends with the card's step instead (warlord.ts, the
+// phase `back`, the PICK of `walked`).
 //
 // Each case is made by the role's own hand: the standard is toppled by a part's hit as the frame deals it,
 // the step back follows a Reave's recovery, the stand is a seam's answer. A STAGE of the test, said where it
@@ -244,6 +249,8 @@ describe('the Warlord\'s step back toward the banner after a Reave past a prop b
       const t = walk(f, c, () => (own.phase as string) === 'back', most, stood);
       if ((own.phase as string) !== 'back') longest = Math.max(longest, t);
     }
+    // The step ends with the card's step: the ticks of its length at Slow, and the one of its arrival.
+    expect(longest).toBeLessThanOrEqual(Math.ceil(f.kit.reave.backL / (pace(f, 'speed_slow') / f.data.stepHz)) + 1);
     report('the step back', cases.length, longest, most, stood);
   }, FILE_MS);
 });
