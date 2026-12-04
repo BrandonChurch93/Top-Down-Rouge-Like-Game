@@ -159,6 +159,14 @@ export interface Ground {
   once: boolean;
   /** Checked as one mark; with no way out none is laid. */
   marks: AnyShape[];
+  /**
+   * True when its place was told with the kit's own mark through the attack's whole tell and counted in
+   * that lock's way-out check (an `also` mark of the answer of `lines` or `rings`): it is laid live on the
+   * tick it is answered, with no tell of its own (`tellS` is not read, no extra of a first loop) and no
+   * second check (LA2-blackwood-weald.md l.87, the cloud "from impact"; LA3-blighted-mire.md l.59, the
+   * disk that "goes live there on arrival").
+   */
+  told?: boolean;
 }
 
 /** The seams every role asks at. Each role's own seams extend these. */
@@ -705,12 +713,15 @@ export function beats(host: BeatHost) {
     ground(state: State, ctx: Ctx, fight: BossFight, body: Enemy, ground: Ground): boolean {
       const own = host.bag(fight);
       const tick = state.clock.tick;
-      const tellS = tellSeconds(ctx.data, own, ground.tellS);
-      if (ground.marks.length === 0 || !host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) return false;
+      const told = ground.told === true;
+      const tellS = told ? 0 : tellSeconds(ctx.data, own, ground.tellS);
+      if (ground.marks.length === 0) return false;
+      // Ground whose place was told with the kit's mark was checked at that lock: no second check.
+      if (!told && !host.frame.wayOut(state, ctx, fight, state.rider.pos, tellS, ground.marks)) return false;
       const liveAt = tick + ctx.ticks(tellS);
       const endAt = liveAt + Math.max(1, ctx.ticks(ground.lifeS));
       const laid = ground.marks.map((shape) => addHazard(state, {
-        ownerId: body.id, owner: 'boss', attack: ground.name, class: ground.class, phase: 'tell', shape,
+        ownerId: body.id, owner: 'boss', attack: ground.name, class: ground.class, phase: told ? 'live' : 'tell', shape,
         liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
       }));
       // Ground that stays is lingering ground: its patches share one clock (ENEMIES-bosses.md l.158).
