@@ -5,18 +5,20 @@
 // The slab is the role's own block, fallen in the role's own Block Drop, and its lines are the hazards the
 // role laid at the signature's word. Where a test needs a slab at a place of its own it lays a block as the
 // role's Block Drop leaves one and asks the signature's `landed` as the role does. A weapon's hit on the slab
-// comes through the role's own door (`hit`) on a body that stands in the slab: the frame lays no such body
-// yet (WAITS, src/sim/boss/skylord-la6.ts), so the test stands one there. The seam `struck` is also asked
-// by itself, for its answer.
+// comes through the role's own door (`hit`) on the slab's own target: a part of the Skylord the role lays on
+// the block at the signature's word (`landed` answering `target`; skylord.ts, BLOCK_PART). A slab the test
+// lays by itself has no such part: there the test stands a body in the slab. The seam `struck` is also
+// asked by itself, for its answer.
 //
 // Five numbers of l.106 and l.107 had no name in the data until its DV16 (main 4d7e88cd). On a data set
 // that names one, the test of its own value runs; on one that does not, the fixture stands another number of
 // the data in for it (signs-b-helpers.ts), so the rule is proved and not the value.
 import { describe, expect, it } from 'vitest';
-import { kitCardDurationS } from '../../../src/data/index';
+import { kitCardDurationS, kitNumber } from '../../../src/data/index';
 import { addEnemy, buildData } from '../../../src/sim/contract/index';
 import type { AnyShape, Enemy, Hazard } from '../../../src/sim/contract/index';
-import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import { partName } from '../../../src/sim/boss/role';
+import { BLOCK_PART, skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
 import { HOT_SLAB_KEY, SLAB_SHARD, hotSlabOwn, shatterTheHotSlab } from '../../../src/sim/boss/skylord-la6';
 import { NEAR, at, awayFrom, hazardById, phaseLog, rideTo, standing, tick, until, untilPhase } from './role-helpers';
@@ -61,7 +63,10 @@ function drop(f: F) {
   return { block, lines: shards(f) };
 }
 
-/** A body of the fight that stands in a slab: what a weapon hits when it hits the slab (WAITS: the frame's). */
+/** The slabs' targets that stand: the parts of the Skylord the role laid on its fallen blocks (skylord.ts, BLOCK_PART). */
+const targets = (f: F): Enemy[] => f.state.enemies.filter((e) => !e.gone && partName(e) === BLOCK_PART);
+
+/** A body of the fight that stands in a slab the test laid by itself: what a weapon hits when it hits that slab. */
 function bodyIn(f: F, block: Block): Enemy {
   return addEnemy(f.state, {
     ...structuredClone(f.body), form: 'helper', owner: 'boss', pos: { x: block.x, y: block.y }, prev: { x: block.x, y: block.y },
@@ -209,7 +214,9 @@ describe('Shatter the Hot Slab, Sees (LA6 l.106)', () => {
       const f = wyrm(false, data);
       const { block, lines } = drop(f);
       expect(lines).toHaveLength(0);
-      expect(S.landed!(f.state, f.ctx, f.fight, f.body, block)).toBeNull();
+      // No line, and the slab is a target all the same: it breaks by its hits, whatever the shards' names.
+      expect(S.landed!(f.state, f.ctx, f.fight, f.body, block)).toEqual({ target: { radiusL: block.r } });
+      expect(targets(f)).toHaveLength([block].length);
       expect(slabs(f)).toContainEqual({ block: block.id, hits: 0 });
     }
   });
@@ -337,7 +344,71 @@ describe('Shatter the Hot Slab, Happens (LA6 l.107)', () => {
     expect(f.fight.open).toBe(false);
   });
 
-  it.todo('a weapon reaches the slab: the frame lays the slab as a body a weapon can hit (WAITS for the frame and the data: its catalogue id and size)');
+  // "The cracked slab breaks after 3 hits from the rider's weapons" (l.107): a weapon must reach it. THE HOT
+  // SLAB's target (the lead's ruling of Dec 3, 2026, 8:31 PM MT; game-plan/BALANCE-feel.md l.373 "1.00 x
+  // 1.00 solid slab"): the role lays a part on the block at the signature's word, the slab's own solid.
+  it('a weapon reaches the slab: the slab the Block Drop lands is a target, one part of the Skylord on the slab\'s middle, the circle of the slab\'s own solid (half the kit card S2\'s across_L), with the four lines beside it', () => {
+    const f = wyrm();
+    const { block, lines } = drop(f);
+    expect(lines).toHaveLength(SIDES.length);
+    expect(targets(f)).toHaveLength([block].length);
+    const part = targets(f)[0]!;
+    expect(block.part).toBe(part.id);
+    expect(part.pos).toEqual({ x: block.x, y: block.y });
+    expect(part.radius).toBe(kitNumber('S2', 'Strike', 'across_L') / [block, block].length);
+    expect(part.radius).toBe(block.r);
+    expect(part.hurtRadius).toBe(part.radius);
+    expect(part.targetable).toBe(true);
+    expect(part.contact).toBe(false);
+    // The seam's own answer: the target beside the lines.
+    const got = S.landed!(f.state, f.ctx, f.fight, f.body, block)!;
+    expect(got.target).toEqual({ radiusL: block.r });
+    expect(got.lines!.marks).toHaveLength(SIDES.length);
+  });
+
+  it('through the role\'s own door, on the slab\'s own target: each hit of a weapon on it is counted in the signature\'s state and leaves the target standing with its bar whole; the last of the count breaks the slab, and its target goes with it', () => {
+    const f = wyrm();
+    const { block } = drop(f);
+    const part = targets(f)[0]!;
+    const dealt = n(f, 'rider_body_radius_L');
+    for (let k = 1; k < need(f); k++) {
+      part.hp -= dealt;
+      f.role.hit!(f.state, f.ctx, f.fight, part, dealt);
+      expect(slabs(f)).toContainEqual({ block: block.id, hits: k });
+      expect(own(f).blocks.some((b) => b.id === block.id)).toBe(true);
+      expect(targets(f).map((e) => e.id)).toEqual([part.id]);
+      expect(part.hp).toBe(part.maxHp);
+    }
+    part.hp -= dealt;
+    f.role.hit!(f.state, f.ctx, f.fight, part, dealt);
+    expect(own(f).blocks.some((b) => b.id === block.id)).toBe(false);
+    expect(slabs(f)).toEqual([]);
+    expect(targets(f)).toEqual([]);
+    expect(saidAt(f, 'B590')).toEqual([f.state.clock.tick]);
+  });
+
+  it('a slab that can not break is no target: while the data names no ember_wyrm.slab_break_hits the role lays no part on it, and its lines are thrown all the same', () => {
+    const data: typeof DATA = {
+      ...DATA,
+      number: (name) => {
+        if (name === 'ember_wyrm.slab_break_hits') throw new Error('the data holds no ember_wyrm.slab_break_hits');
+        return DATA.number(name);
+      },
+    };
+    const f = wyrm(false, data);
+    const { block, lines } = drop(f);
+    expect(lines).toHaveLength(SIDES.length);
+    expect(targets(f)).toEqual([]);
+    expect(block.part).toBeUndefined();
+    expect(S.landed!(f.state, f.ctx, f.fight, f.body, block)!.target).toBeUndefined();
+  });
+
+  it('the role with no signature lays no target on its block', () => {
+    const f = plain();
+    untilPhase(f, 'flight');
+    expect(own(f).blocks).toHaveLength([f].length);
+    expect(targets(f)).toEqual([]);
+  });
 });
 
 describe('Shatter the Hot Slab, Can do (LA6 l.108)', () => {

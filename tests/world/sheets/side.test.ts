@@ -10,6 +10,16 @@ import { PACKS, deviceSide, holdSide, loadPack } from '../../../src/world/sheets
 import { overSide, type PackJson } from '../../../src/world/sheets/pack';
 import { MAX_SIDE, ROOT } from '../../../pipeline/art/pack.mjs';
 
+/**
+ * The time limit of every test of this file, a named number of its own (the lead's rule of
+ * Dec 4, 1:22 AM MT: at least 60,000 ms for a test that reads a pack, a carried file or
+ * decodes pictures; none stands on vitest's own 5,000). It is a limit of the machine's
+ * time, not an expect of the game.
+ */
+const FILE_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
+
+
 const packs = PACKS.filter((p) => existsSync(join(ROOT, 'public/assets', p, 'pack.json')))
   .map((p) => JSON.parse(readFileSync(join(ROOT, 'public/assets', p, 'pack.json'), 'utf8')) as PackJson);
 const longest = (json: PackJson): number => Math.max(...json.sheets.flatMap((s) => [s.width, s.height]));

@@ -4,7 +4,7 @@
 // are rows of the plan's sound list (game-plan/SOUND.md section 6); no number of the game is typed here.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { dataTable, musicList, settingNumbers } from '../../src/data/index';
 import { firstRideStart } from '../../src/sim/index';
 import type { SimEvent } from '../../src/sim/index';
@@ -14,6 +14,9 @@ import type { Signal } from '../../src/sound/index';
 import { madeFor } from './events';
 import { ROOT } from './gen/pairing-gen';
 import { STAGES_FILE, makeStages, stagesText } from './gen/stages-gen';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const start = firstRideStart();
 const TICK = 0;

@@ -14,7 +14,7 @@ import { each } from '../../../src/ui/bind';
 import { RIDE, RIDE_MOMENTS } from '../../../src/ui/binders/teach_captions';
 import type { RideDevice } from '../../../src/ui/binders/teach_captions';
 import type { LayoutElement } from '../../../src/ui/layouts';
-import { FAMILIES, TEXT_SIZES, carried, laid } from './g2-kit';
+import { FAMILIES, G2_READS_FILES_MS, TEXT_SIZES, carried, laid } from './g2-kit';
 import type { Carried } from './g2-kit';
 
 const SCREEN = 'teach_captions';
@@ -72,7 +72,7 @@ describe('the ride\'s lesson on a family whose own file shows another device\'s 
     }
     expect(asked).toBeGreaterThan([].length);
     expect(faults).toEqual([]);
-  });
+  }, G2_READS_FILES_MS);
 
   it('the controller\'s stick: every family at every Text size has one file of it, the planning\'s or the build\'s and never both, and the build\'s shows the stick', () => {
     const plan = planned();
@@ -87,7 +87,7 @@ describe('the ride\'s lesson on a family whose own file shows another device\'s 
     }
     expect(BUILT.filter((f) => f.moment === built('controller')).length).toBeGreaterThan([].length);
     expect(faults).toEqual([]);
-  });
+  }, G2_READS_FILES_MS);
 
   it('a build\'s file of the lesson is the family\'s own Hold to ride but for the lesson\'s plate: the same things around it, by name and in order', () => {
     const faults: string[] = [];
@@ -100,5 +100,5 @@ describe('the ride\'s lesson on a family whose own file shows another device\'s 
     }
     expect(files.length).toBeGreaterThan([].length);
     expect(faults).toEqual([]);
-  });
+  }, G2_READS_FILES_MS);
 });
