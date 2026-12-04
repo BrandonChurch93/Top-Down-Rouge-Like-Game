@@ -1,0 +1,2839 @@
+{
+  "made": "python3 assets-src/walls-la1/proof12.py",
+  "tree": "ed3d25fb9628b5e250964b8701337ae4298d40a0",
+  "tree_words": "agent/world-floors ed3d25fb9628b5e250964b8701337ae4298d40a0, which holds the trial's head 0592589f; the pack made again from it by pipeline/art/pack.mjs",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills_made": {
+    "field": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 0,11 --near 0.3 --seconds 40 --seed 20261202 --bridge --along 6 --own-view",
+    "deck": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 0,11 --near 0.3 --seconds 40 --seed 20261202 --bridge --along 6 --deck --own-view"
+  },
+  "pick": {
+    "BOX_L": 0.6,
+    "DIFFER": 6,
+    "MIN_PX": 40,
+    "GROUND_PCT": 95
+  },
+  "windows": {
+    "wide": {
+      "window_px": [
+        1920,
+        1080
+      ],
+      "px_per_L": 80.0,
+      "tick": 568,
+      "rider": {
+        "x": 5.7333333333333325,
+        "y": 0
+      },
+      "view": {
+        "x": 5.833333333333337,
+        "y": -0.5400000000000009,
+        "w": 24,
+        "h": 13.5
+      },
+      "least_radius_L": 0.2,
+      "table": {
+        "gem, tier 0": {
+          "count": 8,
+          "field": {
+            "out_mean": 0.923,
+            "out_least": 0.877,
+            "ground_spread": 9.14,
+            "apart_mean": 59.36
+          },
+          "deck": {
+            "out_mean": 0.914,
+            "out_least": 0.852,
+            "ground_spread": 12.3,
+            "apart_mean": 55.74
+          }
+        },
+        "gem, tier 1": {
+          "count": 8,
+          "field": {
+            "out_mean": 0.906,
+            "out_least": 0.801,
+            "ground_spread": 10.18,
+            "apart_mean": 83.13
+          },
+          "deck": {
+            "out_mean": 0.89,
+            "out_least": 0.802,
+            "ground_spread": 11.34,
+            "apart_mean": 77.17
+          }
+        },
+        "gem, tier 2": {
+          "count": 8,
+          "field": {
+            "out_mean": 0.901,
+            "out_least": 0.844,
+            "ground_spread": 8.81,
+            "apart_mean": 49.19
+          },
+          "deck": {
+            "out_mean": 0.872,
+            "out_least": 0.807,
+            "ground_spread": 12.36,
+            "apart_mean": 52.05
+          }
+        },
+        "pickup": {
+          "count": 4,
+          "field": {
+            "out_mean": 0.796,
+            "out_least": 0.717,
+            "ground_spread": 8.85,
+            "apart_mean": 33.81
+          },
+          "deck": {
+            "out_mean": 0.683,
+            "out_least": 0.5,
+            "ground_spread": 12.37,
+            "apart_mean": 31.71
+          }
+        },
+        "body": {
+          "count": 8,
+          "field": {
+            "out_mean": 0.929,
+            "out_least": 0.649,
+            "ground_spread": 10.77
+          },
+          "deck": {
+            "out_mean": 0.802,
+            "out_least": 0.556,
+            "ground_spread": 13.31
+          }
+        }
+      },
+      "things": [
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            4.633,
+            -4.14
+          ],
+          "at_px": [
+            864,
+            252
+          ],
+          "field": {
+            "px": 278,
+            "box_px": [
+              856,
+              223,
+              871,
+              247
+            ],
+            "out": 0.932,
+            "apart": 59.57,
+            "ground_spread": 9.31,
+            "from_ground_mean": 59.36
+          },
+          "deck": {
+            "px": 278,
+            "box_px": [
+              856,
+              223,
+              871,
+              247
+            ],
+            "out": 0.917,
+            "apart": 58.38,
+            "ground_spread": 11.1,
+            "from_ground_mean": 57.04
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            7.033,
+            -4.14
+          ],
+          "at_px": [
+            1056,
+            252
+          ],
+          "field": {
+            "px": 276,
+            "box_px": [
+              1048,
+              225,
+              1063,
+              249
+            ],
+            "out": 0.92,
+            "apart": 58.25,
+            "ground_spread": 10.22,
+            "from_ground_mean": 58.14
+          },
+          "deck": {
+            "px": 279,
+            "box_px": [
+              1048,
+              225,
+              1063,
+              249
+            ],
+            "out": 0.918,
+            "apart": 58.52,
+            "ground_spread": 13.23,
+            "from_ground_mean": 56.95
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            3.133,
+            -4.14
+          ],
+          "at_px": [
+            744,
+            252
+          ],
+          "field": {
+            "px": 562,
+            "box_px": [
+              729,
+              215,
+              758,
+              246
+            ],
+            "out": 0.956,
+            "apart": 88.48,
+            "ground_spread": 8.89,
+            "from_ground_mean": 88.24
+          },
+          "deck": {
+            "px": 564,
+            "box_px": [
+              729,
+              215,
+              758,
+              246
+            ],
+            "out": 0.934,
+            "apart": 85.87,
+            "ground_spread": 10.13,
+            "from_ground_mean": 82.66
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            8.533,
+            -4.14
+          ],
+          "at_px": [
+            1176,
+            252
+          ],
+          "field": {
+            "px": 657,
+            "box_px": [
+              1161,
+              218,
+              1190,
+              255
+            ],
+            "out": 0.801,
+            "apart": 76.06,
+            "ground_spread": 12.01,
+            "from_ground_mean": 74.77
+          },
+          "deck": {
+            "px": 658,
+            "box_px": [
+              1161,
+              218,
+              1190,
+              255
+            ],
+            "out": 0.807,
+            "apart": 72.27,
+            "ground_spread": 12.16,
+            "from_ground_mean": 70.63
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            1.633,
+            -4.14
+          ],
+          "at_px": [
+            624,
+            252
+          ],
+          "field": {
+            "px": 1052,
+            "box_px": [
+              605,
+              212,
+              642,
+              256
+            ],
+            "out": 0.844,
+            "apart": 47.9,
+            "ground_spread": 9.79,
+            "from_ground_mean": 45.9
+          },
+          "deck": {
+            "px": 1052,
+            "box_px": [
+              605,
+              212,
+              642,
+              256
+            ],
+            "out": 0.839,
+            "apart": 51.61,
+            "ground_spread": 13.55,
+            "from_ground_mean": 48.72
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            10.033,
+            -4.14
+          ],
+          "at_px": [
+            1296,
+            252
+          ],
+          "field": {
+            "px": 897,
+            "box_px": [
+              1277,
+              211,
+              1314,
+              246
+            ],
+            "out": 0.963,
+            "apart": 52.04,
+            "ground_spread": 10.88,
+            "from_ground_mean": 52.8
+          },
+          "deck": {
+            "px": 900,
+            "box_px": [
+              1277,
+              211,
+              1314,
+              246
+            ],
+            "out": 0.957,
+            "apart": 53.99,
+            "ground_spread": 12.84,
+            "from_ground_mean": 55.56
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            3.883,
+            -2.74
+          ],
+          "at_px": [
+            804,
+            364
+          ],
+          "field": {
+            "px": 301,
+            "box_px": [
+              796,
+              337,
+              811,
+              365
+            ],
+            "out": 0.877,
+            "apart": 54.23,
+            "ground_spread": 10.49,
+            "from_ground_mean": 56.97
+          },
+          "deck": {
+            "px": 303,
+            "box_px": [
+              796,
+              337,
+              811,
+              365
+            ],
+            "out": 0.908,
+            "apart": 50.98,
+            "ground_spread": 11.34,
+            "from_ground_mean": 55.59
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            7.783,
+            -2.74
+          ],
+          "at_px": [
+            1116,
+            364
+          ],
+          "field": {
+            "px": 276,
+            "box_px": [
+              1108,
+              334,
+              1123,
+              358
+            ],
+            "out": 0.931,
+            "apart": 60.5,
+            "ground_spread": 10.4,
+            "from_ground_mean": 59.86
+          },
+          "deck": {
+            "px": 278,
+            "box_px": [
+              1108,
+              334,
+              1123,
+              358
+            ],
+            "out": 0.942,
+            "apart": 54.06,
+            "ground_spread": 12.55,
+            "from_ground_mean": 58.59
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            2.383,
+            -2.74
+          ],
+          "at_px": [
+            684,
+            364
+          ],
+          "field": {
+            "px": 565,
+            "box_px": [
+              669,
+              329,
+              698,
+              360
+            ],
+            "out": 0.952,
+            "apart": 86.32,
+            "ground_spread": 8.83,
+            "from_ground_mean": 87.44
+          },
+          "deck": {
+            "px": 566,
+            "box_px": [
+              669,
+              329,
+              698,
+              360
+            ],
+            "out": 0.94,
+            "apart": 86.53,
+            "ground_spread": 10.0,
+            "from_ground_mean": 82.9
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            9.283,
+            -2.74
+          ],
+          "at_px": [
+            1236,
+            364
+          ],
+          "field": {
+            "px": 650,
+            "box_px": [
+              1221,
+              330,
+              1250,
+              367
+            ],
+            "out": 0.84,
+            "apart": 72.6,
+            "ground_spread": 11.37,
+            "from_ground_mean": 75.77
+          },
+          "deck": {
+            "px": 650,
+            "box_px": [
+              1221,
+              330,
+              1250,
+              367
+            ],
+            "out": 0.898,
+            "apart": 72.43,
+            "ground_spread": 11.69,
+            "from_ground_mean": 74.22
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            0.883,
+            -2.74
+          ],
+          "at_px": [
+            564,
+            364
+          ],
+          "field": {
+            "px": 908,
+            "box_px": [
+              545,
+              322,
+              582,
+              358
+            ],
+            "out": 0.95,
+            "apart": 54.0,
+            "ground_spread": 7.18,
+            "from_ground_mean": 50.4
+          },
+          "deck": {
+            "px": 911,
+            "box_px": [
+              545,
+              322,
+              582,
+              358
+            ],
+            "out": 0.947,
+            "apart": 56.8,
+            "ground_spread": 11.89,
+            "from_ground_mean": 54.2
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            10.783,
+            -2.74
+          ],
+          "at_px": [
+            1356,
+            364
+          ],
+          "field": {
+            "px": 1030,
+            "box_px": [
+              1337,
+              326,
+              1374,
+              367
+            ],
+            "out": 0.905,
+            "apart": 44.55,
+            "ground_spread": 8.24,
+            "from_ground_mean": 47.6
+          },
+          "deck": {
+            "px": 1040,
+            "box_px": [
+              1337,
+              326,
+              1374,
+              368
+            ],
+            "out": 0.827,
+            "apart": 46.94,
+            "ground_spread": 12.31,
+            "from_ground_mean": 49.19
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            4.633,
+            1.86
+          ],
+          "at_px": [
+            864,
+            732
+          ],
+          "field": {
+            "px": 273,
+            "box_px": [
+              856,
+              703,
+              871,
+              727
+            ],
+            "out": 0.956,
+            "apart": 61.11,
+            "ground_spread": 6.46,
+            "from_ground_mean": 60.43
+          },
+          "deck": {
+            "px": 275,
+            "box_px": [
+              856,
+              703,
+              871,
+              727
+            ],
+            "out": 0.949,
+            "apart": 53.26,
+            "ground_spread": 12.38,
+            "from_ground_mean": 56.32
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            7.033,
+            1.86
+          ],
+          "at_px": [
+            1056,
+            732
+          ],
+          "field": {
+            "px": 276,
+            "box_px": [
+              1048,
+              702,
+              1063,
+              727
+            ],
+            "out": 0.953,
+            "apart": 58.35,
+            "ground_spread": 7.93,
+            "from_ground_mean": 58.86
+          },
+          "deck": {
+            "px": 279,
+            "box_px": [
+              1048,
+              702,
+              1063,
+              727
+            ],
+            "out": 0.925,
+            "apart": 52.61,
+            "ground_spread": 12.39,
+            "from_ground_mean": 56.37
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            3.133,
+            1.86
+          ],
+          "at_px": [
+            744,
+            732
+          ],
+          "field": {
+            "px": 660,
+            "box_px": [
+              729,
+              699,
+              759,
+              735
+            ],
+            "out": 0.879,
+            "apart": 80.53,
+            "ground_spread": 8.89,
+            "from_ground_mean": 76.23
+          },
+          "deck": {
+            "px": 663,
+            "box_px": [
+              729,
+              699,
+              759,
+              735
+            ],
+            "out": 0.802,
+            "apart": 73.83,
+            "ground_spread": 10.82,
+            "from_ground_mean": 71.7
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            8.533,
+            1.86
+          ],
+          "at_px": [
+            1176,
+            732
+          ],
+          "field": {
+            "px": 568,
+            "box_px": [
+              1161,
+              695,
+              1191,
+              726
+            ],
+            "out": 0.961,
+            "apart": 83.18,
+            "ground_spread": 9.2,
+            "from_ground_mean": 86.9
+          },
+          "deck": {
+            "px": 568,
+            "box_px": [
+              1161,
+              695,
+              1191,
+              726
+            ],
+            "out": 0.945,
+            "apart": 77.91,
+            "ground_spread": 12.12,
+            "from_ground_mean": 79.92
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            1.633,
+            1.86
+          ],
+          "at_px": [
+            624,
+            732
+          ],
+          "field": {
+            "px": 1047,
+            "box_px": [
+              605,
+              693,
+              642,
+              736
+            ],
+            "out": 0.893,
+            "apart": 46.93,
+            "ground_spread": 8.36,
+            "from_ground_mean": 46.38
+          },
+          "deck": {
+            "px": 1050,
+            "box_px": [
+              605,
+              693,
+              642,
+              736
+            ],
+            "out": 0.832,
+            "apart": 51.16,
+            "ground_spread": 11.75,
+            "from_ground_mean": 49.3
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            10.033,
+            1.86
+          ],
+          "at_px": [
+            1296,
+            732
+          ],
+          "field": {
+            "px": 1047,
+            "box_px": [
+              1277,
+              692,
+              1314,
+              735
+            ],
+            "out": 0.85,
+            "apart": 46.32,
+            "ground_spread": 8.71,
+            "from_ground_mean": 46.22
+          },
+          "deck": {
+            "px": 1060,
+            "box_px": [
+              1277,
+              692,
+              1314,
+              736
+            ],
+            "out": 0.807,
+            "apart": 46.82,
+            "ground_spread": 13.29,
+            "from_ground_mean": 46.55
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            3.883,
+            3.26
+          ],
+          "at_px": [
+            804,
+            844
+          ],
+          "field": {
+            "px": 277,
+            "box_px": [
+              796,
+              814,
+              811,
+              838
+            ],
+            "out": 0.924,
+            "apart": 63.44,
+            "ground_spread": 9.44,
+            "from_ground_mean": 60.47
+          },
+          "deck": {
+            "px": 280,
+            "box_px": [
+              796,
+              814,
+              811,
+              838
+            ],
+            "out": 0.904,
+            "apart": 57.52,
+            "ground_spread": 11.92,
+            "from_ground_mean": 56.61
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            7.783,
+            3.26
+          ],
+          "at_px": [
+            1116,
+            844
+          ],
+          "field": {
+            "px": 305,
+            "box_px": [
+              1108,
+              817,
+              1123,
+              845
+            ],
+            "out": 0.889,
+            "apart": 59.44,
+            "ground_spread": 8.89,
+            "from_ground_mean": 56.15
+          },
+          "deck": {
+            "px": 305,
+            "box_px": [
+              1108,
+              817,
+              1123,
+              845
+            ],
+            "out": 0.852,
+            "apart": 60.58,
+            "ground_spread": 13.51,
+            "from_ground_mean": 53.17
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            2.383,
+            3.26
+          ],
+          "at_px": [
+            684,
+            844
+          ],
+          "field": {
+            "px": 566,
+            "box_px": [
+              669,
+              808,
+              699,
+              838
+            ],
+            "out": 0.913,
+            "apart": 91.89,
+            "ground_spread": 13.44,
+            "from_ground_mean": 83.35
+          },
+          "deck": {
+            "px": 568,
+            "box_px": [
+              669,
+              808,
+              699,
+              838
+            ],
+            "out": 0.919,
+            "apart": 80.68,
+            "ground_spread": 11.32,
+            "from_ground_mean": 79.77
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            9.283,
+            3.26
+          ],
+          "at_px": [
+            1236,
+            844
+          ],
+          "field": {
+            "px": 571,
+            "box_px": [
+              1221,
+              809,
+              1251,
+              840
+            ],
+            "out": 0.949,
+            "apart": 86.01,
+            "ground_spread": 8.81,
+            "from_ground_mean": 87.35
+          },
+          "deck": {
+            "px": 663,
+            "box_px": [
+              1221,
+              809,
+              1251,
+              847
+            ],
+            "out": 0.875,
+            "apart": 67.87,
+            "ground_spread": 12.49,
+            "from_ground_mean": 73.22
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            0.883,
+            3.26
+          ],
+          "at_px": [
+            564,
+            844
+          ],
+          "field": {
+            "px": 1032,
+            "box_px": [
+              545,
+              806,
+              582,
+              848
+            ],
+            "out": 0.846,
+            "apart": 45.07,
+            "ground_spread": 7.4,
+            "from_ground_mean": 44.17
+          },
+          "deck": {
+            "px": 1040,
+            "box_px": [
+              545,
+              806,
+              582,
+              848
+            ],
+            "out": 0.823,
+            "apart": 50.92,
+            "ground_spread": 11.47,
+            "from_ground_mean": 48.94
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            10.783,
+            3.26
+          ],
+          "at_px": [
+            1356,
+            844
+          ],
+          "field": {
+            "px": 897,
+            "box_px": [
+              1337,
+              802,
+              1374,
+              837
+            ],
+            "out": 0.958,
+            "apart": 56.71,
+            "ground_spread": 9.89,
+            "from_ground_mean": 55.16
+          },
+          "deck": {
+            "px": 895,
+            "box_px": [
+              1337,
+              802,
+              1374,
+              837
+            ],
+            "out": 0.945,
+            "apart": 58.15,
+            "ground_spread": 11.74,
+            "from_ground_mean": 55.49
+          }
+        },
+        {
+          "kind": "pickup",
+          "what": "food",
+          "at_L": [
+            1.333,
+            4.66
+          ],
+          "at_px": [
+            600,
+            956
+          ],
+          "field": {
+            "px": 1046,
+            "box_px": [
+              576,
+              929,
+              624,
+              965
+            ],
+            "out": 0.847,
+            "apart": 35.33,
+            "ground_spread": 7.9,
+            "from_ground_mean": 35.65
+          },
+          "deck": {
+            "px": 1054,
+            "box_px": [
+              576,
+              929,
+              624,
+              965
+            ],
+            "out": 0.816,
+            "apart": 29.39,
+            "ground_spread": 11.7,
+            "from_ground_mean": 30.13
+          }
+        },
+        {
+          "kind": "pickup",
+          "what": "horn",
+          "at_L": [
+            4.333,
+            4.66
+          ],
+          "at_px": [
+            840,
+            956
+          ],
+          "field": {
+            "px": 1234,
+            "box_px": [
+              815,
+              930,
+              866,
+              964
+            ],
+            "out": 0.81,
+            "apart": 29.94,
+            "ground_spread": 7.32,
+            "from_ground_mean": 29.92
+          },
+          "deck": {
+            "px": 1245,
+            "box_px": [
+              814,
+              930,
+              866,
+              964
+            ],
+            "out": 0.602,
+            "apart": 26.66,
+            "ground_spread": 13.23,
+            "from_ground_mean": 25.64
+          }
+        },
+        {
+          "kind": "pickup",
+          "what": "keg",
+          "at_L": [
+            7.333,
+            4.66
+          ],
+          "at_px": [
+            1080,
+            956
+          ],
+          "field": {
+            "px": 1844,
+            "box_px": [
+              1047,
+              917,
+              1114,
+              966
+            ],
+            "out": 0.717,
+            "apart": 30.0,
+            "ground_spread": 6.9,
+            "from_ground_mean": 27.44
+          },
+          "deck": {
+            "px": 1864,
+            "box_px": [
+              1046,
+              917,
+              1114,
+              967
+            ],
+            "out": 0.5,
+            "apart": 28.63,
+            "ground_spread": 11.91,
+            "from_ground_mean": 26.02
+          }
+        },
+        {
+          "kind": "pickup",
+          "what": "phial",
+          "at_L": [
+            10.333,
+            4.66
+          ],
+          "at_px": [
+            1320,
+            956
+          ],
+          "field": {
+            "px": 940,
+            "box_px": [
+              1304,
+              919,
+              1336,
+              961
+            ],
+            "out": 0.81,
+            "apart": 39.97,
+            "ground_spread": 13.28,
+            "from_ground_mean": 41.81
+          },
+          "deck": {
+            "px": 941,
+            "box_px": [
+              1304,
+              919,
+              1336,
+              961
+            ],
+            "out": 0.814,
+            "apart": 42.17,
+            "ground_spread": 12.64,
+            "from_ground_mean": 40.83
+          }
+        }
+      ],
+      "bodies": [
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            8.091,
+            -0.255
+          ],
+          "at_px": [
+            1141,
+            563
+          ],
+          "px": 970,
+          "field": {
+            "out": 0.997,
+            "ground_spread": 11.24,
+            "from_ground_mean": 42.75
+          },
+          "deck": {
+            "out": 0.729,
+            "ground_spread": 14.65,
+            "from_ground_mean": 35.63
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            8.842,
+            -1.246
+          ],
+          "at_px": [
+            1201,
+            484
+          ],
+          "px": 926,
+          "field": {
+            "out": 0.999,
+            "ground_spread": 9.96,
+            "from_ground_mean": 44.11
+          },
+          "deck": {
+            "out": 0.843,
+            "ground_spread": 12.3,
+            "from_ground_mean": 37.81
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            0.686,
+            1.979
+          ],
+          "at_px": [
+            548,
+            742
+          ],
+          "px": 1677,
+          "field": {
+            "out": 0.649,
+            "ground_spread": 10.31,
+            "from_ground_mean": 29.68
+          },
+          "deck": {
+            "out": 0.556,
+            "ground_spread": 14.01,
+            "from_ground_mean": 29.99
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            10.979,
+            1.902
+          ],
+          "at_px": [
+            1372,
+            735
+          ],
+          "px": 842,
+          "field": {
+            "out": 0.999,
+            "ground_spread": 10.02,
+            "from_ground_mean": 42.82
+          },
+          "deck": {
+            "out": 0.88,
+            "ground_spread": 12.24,
+            "from_ground_mean": 38.79
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            12.844,
+            0.591
+          ],
+          "at_px": [
+            1521,
+            631
+          ],
+          "px": 961,
+          "field": {
+            "out": 0.796,
+            "ground_spread": 14.55,
+            "from_ground_mean": 36.69
+          },
+          "deck": {
+            "out": 0.817,
+            "ground_spread": 14.44,
+            "from_ground_mean": 36.89
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            6.451,
+            -3.287
+          ],
+          "at_px": [
+            1009,
+            320
+          ],
+          "px": 969,
+          "field": {
+            "out": 0.995,
+            "ground_spread": 11.7,
+            "from_ground_mean": 43.63
+          },
+          "deck": {
+            "out": 0.828,
+            "ground_spread": 12.81,
+            "from_ground_mean": 38.92
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            6.719,
+            3.698
+          ],
+          "at_px": [
+            1031,
+            879
+          ],
+          "px": 833,
+          "field": {
+            "out": 0.996,
+            "ground_spread": 8.73,
+            "from_ground_mean": 45.91
+          },
+          "deck": {
+            "out": 0.928,
+            "ground_spread": 12.23,
+            "from_ground_mean": 39.98
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            11.112,
+            -5.641
+          ],
+          "at_px": [
+            1382,
+            132
+          ],
+          "px": 790,
+          "field": {
+            "out": 0.999,
+            "ground_spread": 9.62,
+            "from_ground_mean": 43.71
+          },
+          "deck": {
+            "out": 0.835,
+            "ground_spread": 13.79,
+            "from_ground_mean": 36.71
+          }
+        }
+      ],
+      "sha256": {
+        "field": {
+          "with things": "3eb2376cc8d7b2412992c303584aa845b1ea555f19844268ea3757fa352c38c2"
+        },
+        "deck": {
+          "with things": "29a37b9ac2b59a0220d1cfa422e45982727095aa0d9e86ee991498a961df135c"
+        }
+      }
+    },
+    "phoneUpright": {
+      "window_px": [
+        1179,
+        2556
+      ],
+      "px_per_L": 96.442,
+      "tick": 568,
+      "rider": {
+        "x": 5.7333333333333325,
+        "y": 0
+      },
+      "view": {
+        "x": 5.833333333333337,
+        "y": -0.7515302299438034,
+        "w": 12.22500324030027,
+        "h": 26.503060459887607
+      },
+      "least_radius_L": 0.2,
+      "table": {
+        "gem, tier 0": {
+          "count": 8,
+          "field": {
+            "out_mean": 0.929,
+            "out_least": 0.901,
+            "ground_spread": 9.15,
+            "apart_mean": 59.15
+          },
+          "deck": {
+            "out_mean": 0.876,
+            "out_least": 0.722,
+            "ground_spread": 12.16,
+            "apart_mean": 52.63
+          }
+        },
+        "gem, tier 1": {
+          "count": 8,
+          "field": {
+            "out_mean": 0.898,
+            "out_least": 0.768,
+            "ground_spread": 9.91,
+            "apart_mean": 82.05
+          },
+          "deck": {
+            "out_mean": 0.855,
+            "out_least": 0.788,
+            "ground_spread": 11.42,
+            "apart_mean": 74.17
+          }
+        },
+        "gem, tier 2": {
+          "count": 8,
+          "field": {
+            "out_mean": 0.891,
+            "out_least": 0.804,
+            "ground_spread": 9.11,
+            "apart_mean": 45.87
+          },
+          "deck": {
+            "out_mean": 0.84,
+            "out_least": 0.773,
+            "ground_spread": 12.55,
+            "apart_mean": 47.17
+          }
+        },
+        "pickup": {
+          "count": 4,
+          "field": {
+            "out_mean": 0.824,
+            "out_least": 0.759,
+            "ground_spread": 8.76,
+            "apart_mean": 33.68
+          },
+          "deck": {
+            "out_mean": 0.679,
+            "out_least": 0.527,
+            "ground_spread": 12.3,
+            "apart_mean": 29.85
+          }
+        },
+        "body": {
+          "count": 9,
+          "field": {
+            "out_mean": 0.754,
+            "out_least": 0.539,
+            "ground_spread": 11.84
+          },
+          "deck": {
+            "out_mean": 0.62,
+            "out_least": 0.405,
+            "ground_spread": 14.54
+          }
+        }
+      },
+      "things": [
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            4.633,
+            -4.352
+          ],
+          "at_px": [
+            474,
+            931
+          ],
+          "field": {
+            "px": 414,
+            "box_px": [
+              462,
+              893,
+              481,
+              924
+            ],
+            "out": 0.901,
+            "apart": 59.66,
+            "ground_spread": 9.91,
+            "from_ground_mean": 57.77
+          },
+          "deck": {
+            "px": 424,
+            "box_px": [
+              461,
+              893,
+              485,
+              923
+            ],
+            "out": 0.877,
+            "apart": 55.12,
+            "ground_spread": 11.18,
+            "from_ground_mean": 55.54
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            7.033,
+            -4.352
+          ],
+          "at_px": [
+            705,
+            931
+          ],
+          "field": {
+            "px": 406,
+            "box_px": [
+              693,
+              896,
+              712,
+              925
+            ],
+            "out": 0.956,
+            "apart": 55.64,
+            "ground_spread": 8.27,
+            "from_ground_mean": 60.61
+          },
+          "deck": {
+            "px": 432,
+            "box_px": [
+              693,
+              896,
+              713,
+              928
+            ],
+            "out": 0.91,
+            "apart": 51.06,
+            "ground_spread": 12.35,
+            "from_ground_mean": 56.23
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            3.133,
+            -4.352
+          ],
+          "at_px": [
+            329,
+            931
+          ],
+          "field": {
+            "px": 833,
+            "box_px": [
+              308,
+              888,
+              344,
+              925
+            ],
+            "out": 0.934,
+            "apart": 89.45,
+            "ground_spread": 8.9,
+            "from_ground_mean": 86.77
+          },
+          "deck": {
+            "px": 841,
+            "box_px": [
+              308,
+              888,
+              344,
+              925
+            ],
+            "out": 0.923,
+            "apart": 87.06,
+            "ground_spread": 10.39,
+            "from_ground_mean": 80.55
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            8.533,
+            -4.352
+          ],
+          "at_px": [
+            850,
+            931
+          ],
+          "field": {
+            "px": 824,
+            "box_px": [
+              829,
+              882,
+              865,
+              922
+            ],
+            "out": 0.942,
+            "apart": 85.3,
+            "ground_spread": 10.1,
+            "from_ground_mean": 86.45
+          },
+          "deck": {
+            "px": 881,
+            "box_px": [
+              827,
+              881,
+              866,
+              923
+            ],
+            "out": 0.877,
+            "apart": 73.68,
+            "ground_spread": 11.55,
+            "from_ground_mean": 76.27
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            1.633,
+            -4.352
+          ],
+          "at_px": [
+            184,
+            931
+          ],
+          "field": {
+            "px": 1513,
+            "box_px": [
+              159,
+              884,
+              204,
+              935
+            ],
+            "out": 0.868,
+            "apart": 48.33,
+            "ground_spread": 10.01,
+            "from_ground_mean": 46.55
+          },
+          "deck": {
+            "px": 1530,
+            "box_px": [
+              159,
+              885,
+              204,
+              936
+            ],
+            "out": 0.818,
+            "apart": 50.69,
+            "ground_spread": 13.04,
+            "from_ground_mean": 48.21
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            10.033,
+            -4.352
+          ],
+          "at_px": [
+            995,
+            931
+          ],
+          "field": {
+            "px": 2352,
+            "box_px": [
+              957,
+              873,
+              1015,
+              951
+            ],
+            "out": 0.849,
+            "apart": 22.52,
+            "ground_spread": 11.48,
+            "from_ground_mean": 42.24
+          },
+          "deck": {
+            "px": 2473,
+            "box_px": [
+              949,
+              873,
+              1017,
+              957
+            ],
+            "out": 0.773,
+            "apart": 23.08,
+            "ground_spread": 13.44,
+            "from_ground_mean": 40.5
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            3.883,
+            -2.952
+          ],
+          "at_px": [
+            401,
+            1066
+          ],
+          "field": {
+            "px": 413,
+            "box_px": [
+              390,
+              1031,
+              409,
+              1060
+            ],
+            "out": 0.901,
+            "apart": 57.17,
+            "ground_spread": 11.01,
+            "from_ground_mean": 57.96
+          },
+          "deck": {
+            "px": 419,
+            "box_px": [
+              390,
+              1031,
+              409,
+              1061
+            ],
+            "out": 0.895,
+            "apart": 53.51,
+            "ground_spread": 12.09,
+            "from_ground_mean": 54.72
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            7.783,
+            -2.952
+          ],
+          "at_px": [
+            778,
+            1066
+          ],
+          "field": {
+            "px": 405,
+            "box_px": [
+              766,
+              1030,
+              784,
+              1060
+            ],
+            "out": 0.916,
+            "apart": 59.98,
+            "ground_spread": 11.35,
+            "from_ground_mean": 58.96
+          },
+          "deck": {
+            "px": 583,
+            "box_px": [
+              753,
+              1030,
+              797,
+              1072
+            ],
+            "out": 0.722,
+            "apart": 39.98,
+            "ground_spread": 11.98,
+            "from_ground_mean": 46.05
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            2.383,
+            -2.952
+          ],
+          "at_px": [
+            257,
+            1066
+          ],
+          "field": {
+            "px": 830,
+            "box_px": [
+              237,
+              1021,
+              273,
+              1058
+            ],
+            "out": 0.941,
+            "apart": 87.39,
+            "ground_spread": 8.72,
+            "from_ground_mean": 86.17
+          },
+          "deck": {
+            "px": 834,
+            "box_px": [
+              236,
+              1020,
+              272,
+              1058
+            ],
+            "out": 0.951,
+            "apart": 85.23,
+            "ground_spread": 10.11,
+            "from_ground_mean": 82.42
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            9.283,
+            -2.952
+          ],
+          "at_px": [
+            922,
+            1066
+          ],
+          "field": {
+            "px": 1086,
+            "box_px": [
+              899,
+              1016,
+              953,
+              1071
+            ],
+            "out": 0.768,
+            "apart": 61.92,
+            "ground_spread": 12.15,
+            "from_ground_mean": 67.23
+          },
+          "deck": {
+            "px": 1046,
+            "box_px": [
+              900,
+              1023,
+              944,
+              1072
+            ],
+            "out": 0.788,
+            "apart": 67.73,
+            "ground_spread": 11.83,
+            "from_ground_mean": 67.28
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            0.883,
+            -2.952
+          ],
+          "at_px": [
+            112,
+            1066
+          ],
+          "field": {
+            "px": 1318,
+            "box_px": [
+              87,
+              1017,
+              132,
+              1060
+            ],
+            "out": 0.948,
+            "apart": 53.56,
+            "ground_spread": 7.72,
+            "from_ground_mean": 49.87
+          },
+          "deck": {
+            "px": 1339,
+            "box_px": [
+              84,
+              1017,
+              134,
+              1060
+            ],
+            "out": 0.937,
+            "apart": 52.04,
+            "ground_spread": 11.49,
+            "from_ground_mean": 54.03
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            10.783,
+            -2.952
+          ],
+          "at_px": [
+            1067,
+            1066
+          ],
+          "field": {
+            "px": 1515,
+            "box_px": [
+              1041,
+              1014,
+              1087,
+              1067
+            ],
+            "out": 0.925,
+            "apart": 45.79,
+            "ground_spread": 7.84,
+            "from_ground_mean": 47.78
+          },
+          "deck": {
+            "px": 1436,
+            "box_px": [
+              1036,
+              1010,
+              1099,
+              1057
+            ],
+            "out": 0.866,
+            "apart": 46.8,
+            "ground_spread": 12.52,
+            "from_ground_mean": 50.77
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            4.633,
+            1.648
+          ],
+          "at_px": [
+            474,
+            1509
+          ],
+          "field": {
+            "px": 403,
+            "box_px": [
+              464,
+              1476,
+              482,
+              1505
+            ],
+            "out": 0.938,
+            "apart": 61.49,
+            "ground_spread": 6.67,
+            "from_ground_mean": 59.12
+          },
+          "deck": {
+            "px": 417,
+            "box_px": [
+              463,
+              1476,
+              483,
+              1506
+            ],
+            "out": 0.918,
+            "apart": 50.55,
+            "ground_spread": 12.69,
+            "from_ground_mean": 53.86
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            7.033,
+            1.648
+          ],
+          "at_px": [
+            705,
+            1509
+          ],
+          "field": {
+            "px": 403,
+            "box_px": [
+              695,
+              1471,
+              713,
+              1500
+            ],
+            "out": 0.95,
+            "apart": 55.68,
+            "ground_spread": 7.35,
+            "from_ground_mean": 59.24
+          },
+          "deck": {
+            "px": 423,
+            "box_px": [
+              691,
+              1471,
+              714,
+              1500
+            ],
+            "out": 0.884,
+            "apart": 55.32,
+            "ground_spread": 11.87,
+            "from_ground_mean": 55.09
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            3.133,
+            1.648
+          ],
+          "at_px": [
+            329,
+            1509
+          ],
+          "field": {
+            "px": 936,
+            "box_px": [
+              310,
+              1468,
+              346,
+              1512
+            ],
+            "out": 0.858,
+            "apart": 78.55,
+            "ground_spread": 8.99,
+            "from_ground_mean": 78.29
+          },
+          "deck": {
+            "px": 941,
+            "box_px": [
+              310,
+              1468,
+              346,
+              1512
+            ],
+            "out": 0.842,
+            "apart": 72.95,
+            "ground_spread": 11.03,
+            "from_ground_mean": 73.71
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            8.533,
+            1.648
+          ],
+          "at_px": [
+            850,
+            1509
+          ],
+          "field": {
+            "px": 810,
+            "box_px": [
+              831,
+              1465,
+              868,
+              1502
+            ],
+            "out": 0.967,
+            "apart": 87.2,
+            "ground_spread": 9.47,
+            "from_ground_mean": 88.45
+          },
+          "deck": {
+            "px": 1004,
+            "box_px": [
+              823,
+              1465,
+              867,
+              1513
+            ],
+            "out": 0.829,
+            "apart": 69.03,
+            "ground_spread": 12.7,
+            "from_ground_mean": 68.42
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            1.633,
+            1.648
+          ],
+          "at_px": [
+            184,
+            1509
+          ],
+          "field": {
+            "px": 1308,
+            "box_px": [
+              161,
+              1459,
+              206,
+              1502
+            ],
+            "out": 0.954,
+            "apart": 54.75,
+            "ground_spread": 8.23,
+            "from_ground_mean": 51.13
+          },
+          "deck": {
+            "px": 1315,
+            "box_px": [
+              161,
+              1459,
+              206,
+              1502
+            ],
+            "out": 0.935,
+            "apart": 57.87,
+            "ground_spread": 11.61,
+            "from_ground_mean": 55.07
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            10.033,
+            1.648
+          ],
+          "at_px": [
+            995,
+            1509
+          ],
+          "field": {
+            "px": 1499,
+            "box_px": [
+              971,
+              1461,
+              1016,
+              1511
+            ],
+            "out": 0.909,
+            "apart": 45.95,
+            "ground_spread": 9.04,
+            "from_ground_mean": 48.42
+          },
+          "deck": {
+            "px": 1632,
+            "box_px": [
+              955,
+              1461,
+              1016,
+              1512
+            ],
+            "out": 0.775,
+            "apart": 45.25,
+            "ground_spread": 14.1,
+            "from_ground_mean": 46.08
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            3.883,
+            3.048
+          ],
+          "at_px": [
+            401,
+            1644
+          ],
+          "field": {
+            "px": 408,
+            "box_px": [
+              392,
+              1607,
+              410,
+              1637
+            ],
+            "out": 0.939,
+            "apart": 64.47,
+            "ground_spread": 9.36,
+            "from_ground_mean": 59.97
+          },
+          "deck": {
+            "px": 412,
+            "box_px": [
+              392,
+              1607,
+              410,
+              1637
+            ],
+            "out": 0.905,
+            "apart": 58.43,
+            "ground_spread": 11.79,
+            "from_ground_mean": 56.27
+          }
+        },
+        {
+          "kind": "gem, tier 0",
+          "what": null,
+          "at_L": [
+            7.783,
+            3.048
+          ],
+          "at_px": [
+            778,
+            1644
+          ],
+          "field": {
+            "px": 407,
+            "box_px": [
+              768,
+              1608,
+              786,
+              1637
+            ],
+            "out": 0.931,
+            "apart": 59.14,
+            "ground_spread": 9.25,
+            "from_ground_mean": 59.23
+          },
+          "deck": {
+            "px": 410,
+            "box_px": [
+              768,
+              1608,
+              786,
+              1637
+            ],
+            "out": 0.9,
+            "apart": 57.1,
+            "ground_spread": 13.32,
+            "from_ground_mean": 56.74
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            2.383,
+            3.048
+          ],
+          "at_px": [
+            257,
+            1644
+          ],
+          "field": {
+            "px": 935,
+            "box_px": [
+              238,
+              1603,
+              274,
+              1648
+            ],
+            "out": 0.821,
+            "apart": 80.98,
+            "ground_spread": 12.16,
+            "from_ground_mean": 77.11
+          },
+          "deck": {
+            "px": 951,
+            "box_px": [
+              238,
+              1603,
+              274,
+              1648
+            ],
+            "out": 0.813,
+            "apart": 71.0,
+            "ground_spread": 11.13,
+            "from_ground_mean": 71.8
+          }
+        },
+        {
+          "kind": "gem, tier 1",
+          "what": null,
+          "at_L": [
+            9.283,
+            3.048
+          ],
+          "at_px": [
+            922,
+            1644
+          ],
+          "field": {
+            "px": 823,
+            "box_px": [
+              904,
+              1597,
+              939,
+              1635
+            ],
+            "out": 0.957,
+            "apart": 85.58,
+            "ground_spread": 8.76,
+            "from_ground_mean": 87.66
+          },
+          "deck": {
+            "px": 979,
+            "box_px": [
+              885,
+              1595,
+              940,
+              1639
+            ],
+            "out": 0.817,
+            "apart": 66.68,
+            "ground_spread": 12.64,
+            "from_ground_mean": 69.95
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            0.883,
+            3.048
+          ],
+          "at_px": [
+            112,
+            1644
+          ],
+          "field": {
+            "px": 1505,
+            "box_px": [
+              89,
+              1598,
+              134,
+              1649
+            ],
+            "out": 0.868,
+            "apart": 45.75,
+            "ground_spread": 6.84,
+            "from_ground_mean": 44.7
+          },
+          "deck": {
+            "px": 1522,
+            "box_px": [
+              89,
+              1598,
+              134,
+              1649
+            ],
+            "out": 0.823,
+            "apart": 48.91,
+            "ground_spread": 11.46,
+            "from_ground_mean": 48.82
+          }
+        },
+        {
+          "kind": "gem, tier 2",
+          "what": null,
+          "at_L": [
+            10.783,
+            3.048
+          ],
+          "at_px": [
+            1067,
+            1644
+          ],
+          "field": {
+            "px": 1527,
+            "box_px": [
+              1044,
+              1593,
+              1089,
+              1646
+            ],
+            "out": 0.804,
+            "apart": 50.27,
+            "ground_spread": 11.74,
+            "from_ground_mean": 47.78
+          },
+          "deck": {
+            "px": 1555,
+            "box_px": [
+              1040,
+              1592,
+              1090,
+              1646
+            ],
+            "out": 0.796,
+            "apart": 52.71,
+            "ground_spread": 12.71,
+            "from_ground_mean": 48.9
+          }
+        },
+        {
+          "kind": "pickup",
+          "what": "food",
+          "at_L": [
+            1.333,
+            4.448
+          ],
+          "at_px": [
+            156,
+            1779
+          ],
+          "field": {
+            "px": 1498,
+            "box_px": [
+              127,
+              1746,
+              183,
+              1790
+            ],
+            "out": 0.901,
+            "apart": 36.37,
+            "ground_spread": 7.79,
+            "from_ground_mean": 37.08
+          },
+          "deck": {
+            "px": 1547,
+            "box_px": [
+              126,
+              1746,
+              185,
+              1790
+            ],
+            "out": 0.82,
+            "apart": 31.19,
+            "ground_spread": 11.35,
+            "from_ground_mean": 30.08
+          }
+        },
+        {
+          "kind": "pickup",
+          "what": "horn",
+          "at_L": [
+            4.333,
+            4.448
+          ],
+          "at_px": [
+            445,
+            1779
+          ],
+          "field": {
+            "px": 1802,
+            "box_px": [
+              414,
+              1747,
+              477,
+              1788
+            ],
+            "out": 0.836,
+            "apart": 28.38,
+            "ground_spread": 7.86,
+            "from_ground_mean": 30.55
+          },
+          "deck": {
+            "px": 1843,
+            "box_px": [
+              412,
+              1747,
+              477,
+              1789
+            ],
+            "out": 0.625,
+            "apart": 23.67,
+            "ground_spread": 12.88,
+            "from_ground_mean": 26.38
+          }
+        },
+        {
+          "kind": "pickup",
+          "what": "keg",
+          "at_L": [
+            7.333,
+            4.448
+          ],
+          "at_px": [
+            734,
+            1779
+          ],
+          "field": {
+            "px": 2656,
+            "box_px": [
+              694,
+              1731,
+              775,
+              1790
+            ],
+            "out": 0.798,
+            "apart": 28.4,
+            "ground_spread": 6.47,
+            "from_ground_mean": 29.19
+          },
+          "deck": {
+            "px": 2693,
+            "box_px": [
+              693,
+              1731,
+              775,
+              1791
+            ],
+            "out": 0.527,
+            "apart": 27.68,
+            "ground_spread": 12.38,
+            "from_ground_mean": 26.95
+          }
+        },
+        {
+          "kind": "pickup",
+          "what": "phial",
+          "at_L": [
+            10.333,
+            4.448
+          ],
+          "at_px": [
+            1023,
+            1779
+          ],
+          "field": {
+            "px": 1437,
+            "box_px": [
+              1004,
+              1732,
+              1054,
+              1783
+            ],
+            "out": 0.759,
+            "apart": 41.56,
+            "ground_spread": 12.93,
+            "from_ground_mean": 39.88
+          },
+          "deck": {
+            "px": 1516,
+            "box_px": [
+              1002,
+              1730,
+              1054,
+              1783
+            ],
+            "out": 0.745,
+            "apart": 36.86,
+            "ground_spread": 12.59,
+            "from_ground_mean": 37.91
+          }
+        }
+      ],
+      "bodies": [
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            6.331,
+            -0.688
+          ],
+          "at_px": [
+            638,
+            1284
+          ],
+          "px": 3555,
+          "field": {
+            "out": 0.783,
+            "ground_spread": 10.66,
+            "from_ground_mean": 48.95
+          },
+          "deck": {
+            "out": 0.576,
+            "ground_spread": 15.52,
+            "from_ground_mean": 39.6
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            5.514,
+            0.102
+          ],
+          "at_px": [
+            559,
+            1360
+          ],
+          "px": 4587,
+          "field": {
+            "out": 0.989,
+            "ground_spread": 9.24,
+            "from_ground_mean": 48.58
+          },
+          "deck": {
+            "out": 0.862,
+            "ground_spread": 15.36,
+            "from_ground_mean": 39.84
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            6.537,
+            0.014
+          ],
+          "at_px": [
+            657,
+            1352
+          ],
+          "px": 2158,
+          "field": {
+            "out": 0.547,
+            "ground_spread": 15.03,
+            "from_ground_mean": 42.31
+          },
+          "deck": {
+            "out": 0.405,
+            "ground_spread": 16.38,
+            "from_ground_mean": 35.93
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            6.962,
+            0.107
+          ],
+          "at_px": [
+            698,
+            1361
+          ],
+          "px": 2199,
+          "field": {
+            "out": 0.539,
+            "ground_spread": 16.54,
+            "from_ground_mean": 38.99
+          },
+          "deck": {
+            "out": 0.497,
+            "ground_spread": 14.3,
+            "from_ground_mean": 39.15
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            4.691,
+            0.133
+          ],
+          "at_px": [
+            479,
+            1363
+          ],
+          "px": 1906,
+          "field": {
+            "out": 0.632,
+            "ground_spread": 9.86,
+            "from_ground_mean": 30.08
+          },
+          "deck": {
+            "out": 0.515,
+            "ground_spread": 14.61,
+            "from_ground_mean": 28.75
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            9.943,
+            -4.541
+          ],
+          "at_px": [
+            986,
+            913
+          ],
+          "px": 1667,
+          "field": {
+            "out": 0.741,
+            "ground_spread": 9.85,
+            "from_ground_mean": 34.54
+          },
+          "deck": {
+            "out": 0.645,
+            "ground_spread": 14.21,
+            "from_ground_mean": 33.38
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            2.319,
+            -0.315
+          ],
+          "at_px": [
+            251,
+            1320
+          ],
+          "px": 2944,
+          "field": {
+            "out": 0.711,
+            "ground_spread": 12.7,
+            "from_ground_mean": 40.18
+          },
+          "deck": {
+            "out": 0.505,
+            "ground_spread": 13.5,
+            "from_ground_mean": 37.64
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            2.333,
+            0.045
+          ],
+          "at_px": [
+            252,
+            1355
+          ],
+          "px": 2432,
+          "field": {
+            "out": 0.897,
+            "ground_spread": 11.81,
+            "from_ground_mean": 39.97
+          },
+          "deck": {
+            "out": 0.761,
+            "ground_spread": 13.97,
+            "from_ground_mean": 37.32
+          }
+        },
+        {
+          "kind": "body",
+          "what": "enemy_la1_boar_raider",
+          "radius_L": 0.2,
+          "at_L": [
+            11.476,
+            3.565
+          ],
+          "at_px": [
+            1134,
+            1694
+          ],
+          "px": 1533,
+          "field": {
+            "out": 0.944,
+            "ground_spread": 10.87,
+            "from_ground_mean": 41.14
+          },
+          "deck": {
+            "out": 0.812,
+            "ground_spread": 13.02,
+            "from_ground_mean": 37.37
+          }
+        }
+      ],
+      "sha256": {
+        "field": {
+          "with things": "4e337681bdc78168c88e8067f74bac01f7d911453e81e7c07b3638f315222d20"
+        },
+        "deck": {
+          "with things": "379b359cde822b0de356e11eb4dbdbeeaa5763af868053557fd82b0b6ba3dc33"
+        }
+      }
+    }
+  },
+  "level": "LA1.5",
+  "seed": 20261202,
+  "past_the_rail": {
+    "upper": {
+      "outer_edge_row_px": 190,
+      "rows_past_it": 191,
+      "px": 225189,
+      "of_earth_or_paving": 0,
+      "river_share": 0.9987
+    },
+    "lower": {
+      "outer_edge_row_px": 2510,
+      "rows_past_it": 46,
+      "px": 54234,
+      "of_earth_or_paving": 0,
+      "river_share": 0.9742
+    },
+    "on_the_deck_between_for_scale": {
+      "of_earth_or_paving_share": 0.975
+    }
+  },
+  "least_out": {
+    "deck": {
+      "gem, tier 0": 0.722,
+      "gem, tier 1": 0.788,
+      "gem, tier 2": 0.773,
+      "pickup": 0.5,
+      "body": 0.405
+    },
+    "field": {
+      "gem, tier 0": 0.877,
+      "gem, tier 1": 0.768,
+      "gem, tier 2": 0.804,
+      "pickup": 0.717,
+      "body": 0.539
+    }
+  },
+  "reading": {
+    "gems_out_field_less_deck_mean": {
+      "gem, tier 0": 0.031,
+      "gem, tier 1": 0.029,
+      "gem, tier 2": 0.04
+    },
+    "gems_out_mean_on_the_deck": {
+      "gem, tier 0": 0.895,
+      "gem, tier 1": 0.873,
+      "gem, tier 2": 0.856
+    },
+    "body_out_field_less_deck_mean": 0.13,
+    "pickup_out_field_less_deck_mean": 0.129,
+    "drown_under": 0.7,
+    "a_tier_of_gems_drowns": false
+  },
+  "whole_stills": [
+    {
+      "file": "Dusk Knight - the Bridge's deck B with gems, pickups and bodies, wide window - 1920x1080.jpg",
+      "bytes": 958807
+    },
+    {
+      "file": "Dusk Knight - the Bridge's deck B with gems, pickups and bodies, upright phone - 1179x2556.jpg",
+      "bytes": 1180308
+    }
+  ],
+  "sheet": {
+    "file": "Dusk Knight - land 1 thirteenth sheet, gems and bodies on the Bridge's deck - 2126x4253.jpg",
+    "bytes": 2900346,
+    "quality": 92,
+    "size": [
+      2126,
+      4253
+    ]
+  }
+}

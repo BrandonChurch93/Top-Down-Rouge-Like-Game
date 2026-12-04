@@ -1,0 +1,38 @@
+{
+ "note": "STATED, told by eye on a grid at 200 percent (Dec 4, 2026, 11:15 AM MT), within about 5 px: rumpX, the rearmost hide of the hindquarter under the tail's root; noseX, the foremost point of the frosted nose; nostril, the middle of the nostril's dark hole. Pixels of the approved picture. showAheadL: how much of the picture ahead of the nostril the sheet shows.",
+ "pictures": [
+  {
+   "name": "MU6-1",
+   "file": "references/approved/Dusk Knight - Approved - MU6-1 - Mutation on the horse Frost step 1 - 1449x1085.png",
+   "rumpX": 478,
+   "noseX": 1036,
+   "nostril": [
+    1008,
+    597
+   ],
+   "showAheadL": 0.45
+  },
+  {
+   "name": "MU6-2",
+   "file": "references/approved/Dusk Knight - Approved - MU6-2 - Mutation on the horse Frost step 2 - 1450x1085.png",
+   "rumpX": 455,
+   "noseX": 1066,
+   "nostril": [
+    1047,
+    581
+   ],
+   "showAheadL": 0.45
+  },
+  {
+   "name": "MU6-3",
+   "file": "references/approved/Dusk Knight - Approved - MU6-3 - Mutation on the horse Frost step 3 - 1450x1085.png",
+   "rumpX": 445,
+   "noseX": 1053,
+   "nostril": [
+    1030,
+    566
+   ],
+   "showAheadL": 0.75
+  }
+ ]
+}

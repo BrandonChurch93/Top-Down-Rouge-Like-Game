@@ -315,23 +315,42 @@ describe('enemyBeat: a body\'s own moments that are no attack', () => {
     expect(sentOn).toBe(born);
   });
 
-  it('a Summoner whose cast bears no body, the cap being full: no summon', () => {
+  // BUILD-53, point 10 (the lead's mail of Dec 4, 2026, 8:47 AM MT): "where there is no room the cast is
+  // skipped"; "the count told is the count born". So a cast that bears no body is no more: with the cap full
+  // none begins, and one that began bears what it told though the cap falls in its tell.
+  it('a Summoner with no room at the cap casts none: no summon', () => {
     const bed = makeBed();
     const heading = 'Raise, Summoner';
     const rider = bed.state.rider.pos;
     const e = bed.put(bodyId(bed.data, 'LA2', 'Coven Hexer'), 'regular', { x: rider.x + (num(heading, 'rangeFrom_L') + num(heading, 'range_L')) / 2, y: rider.y });
     e.slowMult = 0;
+    const full = bed.state.enemies.filter((o) => o.owner === 'enemies' && !o.gone).length;
+    bed.state.meta.capRow = { ...bed.state.meta.capRow, ordinary: full, event: full };
     let told = false;
     bed.step(graceOf(bed) + bed.ctx.ticks(num(heading, 'tell_s') + num(heading, 'strike_s')) + 1, () => {
-      if (told || e.act?.state !== 'tell') return;
-      told = true;
-      // The cast is begun: the cap is now the bodies that stand, so no child is let through.
+      told ||= e.act?.state === 'tell';
+    });
+    expect(told).toBe(false);
+    expect(bed.state.enemies.some((o) => o.parent === e.id)).toBe(false);
+    expect(moments(bed)).toEqual([]);
+  });
+
+  it('a Summoner whose cast began: the cap falls to the bodies that stand in its tell, and it bears what it told and says summon once', () => {
+    const bed = makeBed();
+    const heading = 'Raise, Summoner';
+    const rider = bed.state.rider.pos;
+    const e = bed.put(bodyId(bed.data, 'LA2', 'Coven Hexer'), 'regular', { x: rider.x + (num(heading, 'rangeFrom_L') + num(heading, 'range_L')) / 2, y: rider.y });
+    e.slowMult = 0;
+    let told = 0;
+    bed.step(graceOf(bed) + bed.ctx.ticks(num(heading, 'tell_s') + num(heading, 'strike_s')) + 1, () => {
+      if (told > 0 || e.act?.state !== 'tell') return;
+      told = bed.state.hazards.filter((h) => h.ownerId === e.id && h.phase === 'tell').length;
       const full = bed.state.enemies.filter((o) => o.owner === 'enemies' && !o.gone).length;
       bed.state.meta.capRow = { ...bed.state.meta.capRow, ordinary: full, event: full };
     });
-    expect(told).toBe(true);
-    expect(bed.state.enemies.some((o) => o.parent === e.id)).toBe(false);
-    expect(moments(bed)).toEqual([]);
+    expect(told).toBeGreaterThan(0);
+    expect(bed.state.enemies.filter((o) => o.parent === e.id).length).toBe(told);
+    expect(moments(bed).map((m) => [m.id, m.body, m.beat])).toEqual([[e.id, e.body, 'summon']]);
   });
 
   it('a Plunderer: escape once, on the tick it leaves the field off the camera with its clock over, and none while it runs', () => {

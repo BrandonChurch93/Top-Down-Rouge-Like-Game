@@ -22,8 +22,8 @@ import type { RingLook } from './rings';
 import { SMITE, smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
-import { WINGS, mutationShapeLines, rotBurst, sporePuff, stormSparks, trailFire } from './mutations';
-import type { BodyBox, BodyBoxOf } from './mutations';
+import { WINGS, frostBreath, mutationShapeLines, rotBurst, sporePuff, steelPulse, stormSparks, trailFire } from './mutations';
+import type { BodyBox, BodyBoxOf, FrostStage } from './mutations';
 import { STATUS_KIND, STATUS_LOOKS, statusMark } from './status';
 import type { StatusFacts, StatusLook } from './status';
 import { SWING_KIND, hookSwing } from './swing';
@@ -279,6 +279,25 @@ export function trailBandL(): number {
 export function wingArcDeg(): number {
   return arcsOfTheData()[0] ?? 0;
 }
+/**
+ * The stages of the frost line's breath as the data names them, each by its setting: the second number its
+ * length in L, the third its whole angle in degrees (game-plan/BALANCE-build.md l.155 to l.157). The keys of
+ * the part fx-frost are cut for these (assets-src/fx-frost/cut.py reads the same three settings).
+ */
+export function frostStagesOfTheData(): FrostStage[] {
+  return (['mutation_frost_frost_breath', 'mutation_frost_rime_horns', 'mutation_frost_winter_crown'] as const).map((name) => {
+    const row = settingNumbers(name);
+    return { lengthL: row[1] ?? 0, deg: row[2] ?? 0 };
+  });
+}
+/**
+ * The radius of the steel line's pulse: the second number of `mutation_steel_ironclad`
+ * (game-plan/BALANCE-build.md l.148), which the crescents' brightest round stands for
+ * (assets-src/fx-pulse/part.json, `size.L`, held to this by tests/world/effects/keys.test.ts).
+ */
+export function pulseRadiusL(): number {
+  return settingNumbers('mutation_steel_ironclad')[1] ?? 0;
+}
 /** The painter of the fire line's trail over a frame book. */
 export function trailPainter(book: FrameBook): WorldPainter {
   return trailFire(book, effects, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL());
@@ -293,8 +312,8 @@ export function trailPainter(book: FrameBook): WorldPainter {
 export function mutationLines(book: FrameBook): ShapeLine[] {
   return mutationShapeLines({
     trail: (s) => trailFire(book, s, settingNumber('weapon_ground_alpha_max'), trailStampTicks(), trailBandL()),
-    gust: (s) => hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING)),
-    wave: (s) => bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING)),
+    gust: (s) => frostBreath(book, s, frostStagesOfTheData(), hornGust(book, s, hornAnglesOfTheData(), settingNumber(HORN_PART_SETTING))),
+    wave: (s) => steelPulse(book, s, pulseRadiusL(), bulwarkWave(book, s, settingNumber(BULWARK_PART_SETTING))),
     sparks: (s) => stormSparks(book, s),
     wing: (s) => greatswordCut(book, s, [wingArcDeg()], swingPaintedForL(), WINGS.tint, WINGS),
     puff: (s) => sporePuff(book, s, settingNumber(CENSER_PART_SETTING), settingNumber('weapon_ground_alpha_max')),

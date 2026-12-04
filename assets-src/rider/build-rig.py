@@ -323,6 +323,28 @@ def axis_of(im):
     return c + d * np.percentile(t, 1), c + d * np.percentile(t, 99), np.percentile(across, 95) - np.percentile(across, 5), d, n
 
 
+def muzzle_of(im, anchor, poll, px_per_l, rearing):
+    """The muzzle's point of a key of the horse, in L from the rider's place (the key's anchor), x toward the
+    muzzle, y down the picture: the foremost column of the head and, in its `muzzle.frontCols` foremost columns,
+    the middle of the paint: the front of the nose. The head: the paint within `muzzle.headL` of the key's poll,
+    and on a rearing key the paint ahead of the poll in the rows `muzzle.rearRowsL` about it (rig-marks.json,
+    `muzzle`, where each is told). Measured on the key as cut; assets-src/mount-destrier/muzzle-measure.py marks
+    every point on a sheet for the eye."""
+    mz = MARKS['muzzle']
+    solid = im[..., 3] > SOLID
+    cx, cy = anchor[0] + poll[0] * px_per_l, anchor[1] + poll[1] * px_per_l
+    yy, xx = np.mgrid[0:solid.shape[0], 0:solid.shape[1]]
+    if rearing:
+        head = solid & (xx >= cx) & (yy >= cy + mz['rearRowsL'][0] * px_per_l) & (yy <= cy + mz['rearRowsL'][1] * px_per_l)
+    else:
+        head = solid & ((xx - cx) ** 2 + (yy - cy) ** 2 <= (mz['headL'] * px_per_l) ** 2)
+    if not head.any():
+        raise SystemExit('no paint of the head where the muzzle is looked for')
+    front = int(np.nonzero(head.any(0))[0].max())
+    rows = np.nonzero(head[:, front - mz['frontCols'] + 1:front + 1].any(1))[0]
+    return [round(float(front - anchor[0]) / px_per_l, 4), round(float((int(rows.min()) + int(rows.max())) / 2 - anchor[1]) / px_per_l, 4)]
+
+
 def sample(mask, at_x, at_y):
     """A mask's value at float places, clear outside it."""
     return ndimage.map_coordinates(mask.astype(float), [at_y, at_x], order=1, mode='constant', cval=0)
@@ -470,6 +492,10 @@ def main():
                                 rise=0, lean=0, hoof=round(float(hooves[1] - pivot[1]) / horse_px, 4), touch=True)
         docks[name] = at('docks') - (x0, y0)
         horse_alpha[name] = (im[..., 3].astype(float) / 255, np.array(loc(pivot)))
+
+    # ---- the muzzle's point of every key of the horse, measured on the key as cut
+    for name, (im, _, _) in horse_cut.items():
+        rig_states[name]['muzzle'] = muzzle_of(im, horse_alpha[name][1], rig_states[name]['poll'], horse_px, name in rear_keys)
 
     # ---- the mane: scaled to the horse's pixels, laid from the poll back along the crest
     mm = MARKS['mane']

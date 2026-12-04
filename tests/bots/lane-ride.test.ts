@@ -5,6 +5,11 @@
 // while the boss flew down it. Here the same four rides go to the end of that first fight, by the rider's own
 // `decide` in the order `playRun` keeps (bots/play.ts), and every hit of the fight is laid beside the lane its
 // strike was told by. The level's name and the seeds are the finding's own; no number of the game is typed.
+//
+// The same four rides, read a second way (the lead's order of Dec 4, 2026, 8:04 AM MT, "why he stood 360
+// ticks", and his ruling of 8:56 AM MT): on every tick of that fight his goal (goalOf, with the strike steerOf
+// hands it) is laid beside the line the locked ring's wall holds him at. Each seed is ridden once and both
+// readings are taken from that one ride.
 import { describe, expect, it } from 'vitest';
 import * as simIndex from '../../src/sim/index';
 import { wholeOf } from '../../src/sim/contract/index';
@@ -16,7 +21,7 @@ import { CAP_ROW, levelFactsOf, startWindow, weaponIdsByName } from '../../bots/
 import type { HudStrip } from '../../bots/command';
 import { readCardScore, readRecipes } from '../../bots/plan';
 import { NO_END_WORDS, STEP_GUARD } from '../../bots/play';
-import { decide, makeMind, shapeDistance } from '../../bots/policy';
+import { decide, goalOf, makeMind, shapeDistance } from '../../bots/policy';
 import { riderStart } from '../../bots/riders';
 import { buildText, data, modelText, read, systemsText } from './files';
 import { FIGHT_RIDE_MS, PACK_MS } from './limits';
@@ -62,12 +67,34 @@ interface Shown {
 
 const same = (a: AnyShape, b: AnyShape): boolean => JSON.stringify(a) === JSON.stringify(b);
 
+interface Fight {
+  rodeBack: { tick: number; attack: string; clear: number }[];
+  flown: number;
+  hits: number;
+  ended: string | null;
+  /** The ticks of the fight with its ring locked, and those of them on which his goal lay at or past the wall's line. */
+  locked: number;
+  past: number;
+}
+
+/** Each seed's ride, ridden once: both readings below are taken from it. */
+const rides = new Map<number, Fight>();
+const firstFight = (seed: number): Fight => {
+  let fight = rides.get(seed);
+  if (!fight) {
+    fight = rideFirstFight(seed);
+    rides.set(seed, fight);
+  }
+  return fight;
+};
+
 /**
  * The rider `all` with his own start on the level, in the commands' window, to the end of the level's first
  * fight (or his own end). Gives the hits of that fight by a strike he had reacted to and stood clear of when
- * its tell ended, and how many strikes of the fight flew elsewhere than they were told.
+ * its tell ended, how many strikes of the fight flew elsewhere than they were told, and on how many ticks of
+ * the locked ring his goal lay at or past the line its wall holds him at.
  */
-function firstFight(seed: number) {
+function rideFirstFight(seed: number): Fight {
   const { viewOfKind } = startWindow(simIndex, { read }, data, strip);
   const barView = barViewOf(hudTop, data, LEVEL, viewOfKind);
   const start = riderStart('all', { level: LEVEL, view: barView.start, modelWay: false, data });
@@ -80,12 +107,28 @@ function firstFight(seed: number) {
   const rodeBack: { tick: number; attack: string; clear: number }[] = [];
   let flown = 0;
   let hits = 0;
+  let locked = 0;
+  let past = 0;
   let warned = false;
   let ended: string | null = null;
   for (let steps = 0; state.run.end === null && ended === null; steps++) {
     if (steps >= guard) throw new Error(`Seed ${seed}: ${NO_END_WORDS} ${guard} calls of step()`);
     const told = tell?.(state) ?? null;
     const inputs = decide(state, mind);
+    // His goal on this tick beside the wall's line. goalOf turns the way he rides round a boss (mind.round)
+    // where it must; the reading puts it back, so the ride is the one he rides unread.
+    const ring = state.boss?.ring;
+    if (ring && ring.locked && state.boss!.fight === FIGHT) {
+      locked++;
+      const first = state.build.weapons[0];
+      const strike = first ? (mind.strikeOf(first.item)[first.rank - 1] ?? 0) * state.build.derived.areaMult : 0;
+      const round = mind.round;
+      const goal = goalOf(state, mind, strike);
+      mind.round = round;
+      const dx = goal ? goal.x - ring.x : 0;
+      const dy = goal ? goal.y - ring.y : 0;
+      if (goal && Math.sqrt(dx * dx + dy * dy) >= ring.r - mind.senses.bodyR) past++;
+    }
     // What he is shown before the step: each strike of a boss, its lane while it is told, and his own draw.
     const here = new Set(state.hazards.map((h) => h.id));
     for (const id of shown.keys()) if (!here.has(id)) shown.delete(id);
@@ -123,7 +166,7 @@ function firstFight(seed: number) {
       }
     }
   }
-  return { rodeBack, flown, hits, ended, end: state.run.end };
+  return { rodeBack, flown, hits, ended, locked, past };
 }
 
 describe('the lane he was shown, in the real loop (the lead, Dec 4, 2026, 5:24 AM MT)', () => {
@@ -137,5 +180,11 @@ describe('the lane he was shown, in the real loop (the lead, Dec 4, 2026, 5:24 A
     // The fight is the finding's: strikes of it fly elsewhere than they were told (the body that swoops down its lane).
     expect(fight.flown).toBeGreaterThan(0);
     expect(fight.rodeBack).toEqual([]);
+  }, FIGHT_RIDE_MS);
+
+  it.each(SEEDS.map((seed) => [seed] as const))('seed %i: while the ring is locked his goal never lies at or past the line its wall holds him at', (seed) => {
+    const fight = firstFight(seed);
+    expect(fight.locked).toBeGreaterThan(0);
+    expect(fight.past).toBe(0);
   }, FIGHT_RIDE_MS);
 });
