@@ -3,7 +3,7 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
-## The Moth's lane on a real ride of LA7.7: a measure and a still, no rev (written Dec 4, 7:47 AM MT by my clock)
+## The Moth's lane on a real ride of LA7.7: a measure and a still, no rev (written Dec 4, 7:44 AM MT by my clock)
 
 ASKED: BUILD-47 point 3 and BUILD-49 point 2: "what is drawn of the marked lane while he flies it, tick by tick
 from the warning to the strike's end, on level 7 of land 7"; "on the tick the strike goes live and at the middle
@@ -68,7 +68,7 @@ and clear of the lane.
 NOT DONE: the Cross Swoop's second lane (a preview, filled after the first dive) was not ridden; one seed and
 one window only.
 
-## SCENE 42, a gate's stand-in told from the wall it stands in (written Dec 4, 7:47 AM MT by my clock)
+## SCENE 42, a gate's stand-in told from the wall it stands in (written Dec 4, 7:44 AM MT by my clock)
 
 THE REV: agent/scene-gate 7d7206074208e04d3ee73c037eaecd23831205b8: the code at
 332504dbd0890b3b83a545ab2f1919e2a0852c48 over origin/trial/tw bc913752c035a9fe2df326e28c20f86b9ac1672b, and
