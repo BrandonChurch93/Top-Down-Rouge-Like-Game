@@ -1,7 +1,4 @@
 {
-  "B145": [{"trigger":"attackBeat","key":"enemy_la3_drowned_bell_captain|Empty-Bank Clapper|tell"}],
-  "B632": [{"trigger":"attackBeat","key":"enemy_la2_hollow_sentinel|Crossed Graft|tell"}],
-  "B643": [{"trigger":"bossBeat","key":"enemy_la2_reliquary_hart|B643"}],
-  "E087": [{"trigger":"enemyKilled.body","key":"enemy_la1_warhorn_herald"},{"trigger":"enemyKilled.body","key":"enemy_la3_swamp_hag"},{"trigger":"enemyKilled.body","key":"enemy_la5_runecarver"},{"trigger":"enemyKilled.body","key":"enemy_la6_banner_of_ruin"},{"trigger":"enemyKilled.body","key":"enemy_la7_gloom_piper"},{"trigger":"enemyKilled.body","key":"enemy_la8_standard_of_dawn"},{"trigger":"enemyKilled.body","key":"enemy_la1_ironclad_captain"},{"trigger":"enemyKilled.body","key":"enemy_la3_coven_mire_witch"},{"trigger":"enemyKilled.body","key":"enemy_la4_sun_priestess"},{"trigger":"enemyKilled.body","key":"enemy_la8_chime_caller"},{"trigger":"enemyBeat","key":"enemy_la1_ironclad_captain|linksSnap"},{"trigger":"enemyBeat","key":"enemy_la3_coven_mire_witch|linksSnap"},{"trigger":"enemyBeat","key":"enemy_la4_sun_priestess|linksSnap"},{"trigger":"enemyBeat","key":"enemy_la8_chime_caller|linksSnap"}],
-  "L078": [{"trigger":"enemyBeat","key":"enemy_la7_huntsman_of_the_glade|copyStep"},{"trigger":"enemyBeat","key":"enemy_la7_gloam_hound|copyStep"},{"trigger":"enemyBeat","key":"enemy_la7_will_o_wisp|copyStep"},{"trigger":"enemyBeat","key":"enemy_la7_glamour_changeling|copyStep"}]
+  "B093": [{"trigger":"bossBeat","key":"enemy_la2_rotcap_sporemother|B093"}],
+  "B171": [{"trigger":"attackBeat","key":"enemy_la4_jackal_sun_archer|Sun-Mirror Flank|tell"}]
 }

@@ -7,11 +7,14 @@
 // To write the file: SOUND_PAIRING_WRITE=1 npx vitest run tests/sound/pairing.test.ts
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, bossAttackCards, kitCards, levels, soundCues, soundTriggers } from '../../src/data/index';
 import { WEAPON_BEATS } from '../../src/sim/index';
 import { ANY, KEY_JOIN, TRIGGERS } from '../../src/sound/triggers';
 import { AHEAD_FILE, ROOT, aheadOf, bossAttacks, makePairing, textOf } from './gen/pairing-gen';
+import { SOUND_TEST_LIMIT_MS } from './limits';
+
+vi.setConfig({ testTimeout: SOUND_TEST_LIMIT_MS });
 
 const made = makePairing();
 const ahead = aheadOf(made, soundTriggers.cues);

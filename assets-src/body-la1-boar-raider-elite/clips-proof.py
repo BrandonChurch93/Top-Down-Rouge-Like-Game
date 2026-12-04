@@ -41,24 +41,33 @@ def cells(strip, n, a, b):
     return strip.crop((strip.width * a // n, 0, strip.width * b // n, strip.height))
 
 
-def sheet(facts, ref, labels, rows_big, what):
+def sheet(facts, ref, labels, rows_big, what, big_words):
     """`labels`: the strips of one 100 percent row, in order. `rows_big`: for the 300 percent rows, (strip, cells of it, from, to)."""
     upright = 'heightPx' in P.SPEC['reference']
-    rows, g = [], None
+    rows, g, got = [], None, {}
     for window in P.LABELS:
         f = next((s for s in facts['stills'] if s.get('window') == window and s.get('painter') == 'on'), None)
         if f is None:
             continue
         strips = [D.strip(window, label, 1) for label in labels]
+        # the proof that a strip's moments are not one picture again and again (body-common/differ.py)
+        for label, st in zip(labels, strips):
+            D.differ.distinct(st, len(next(e for e in facts['stills'] if e.get('window') == window and e.get('part') == P.PART['part'] and e.get('strip') == label and e.get('zoom') == 1)['moments']), f'{D.NAMES[P.SHORT]}, {window}: the strip {label}')
         g = strips[0].getpixel((0, 0))
-        k = P.PART['size']['L'] * f['pxPerL'] / (ref.height if upright else ref.width)
-        r = ref.resize((max(1, round(ref.width * k)), max(1, round(ref.height * k))), Image.LANCZOS)
+        r = P.beside(ref, f, g, got)
         cell = Image.new('RGB', (r.width + 2 * P.PAD, strips[0].height), g)
         cell.paste(r, (P.PAD, (cell.height - r.height) // 2), r)
         rows.append(D.row_of([cell, *strips], g))
     for label, n, a, b in rows_big:
         rows.append(D.row_of([cells(D.strip('wide', label, P.ZOOM), n, a, b)], g))
-    P.save(D.sheet_of(rows, g), f'{D.NAMES[P.SHORT]} {what} in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed {facts["seed"]}')
+    shown = '; then '.join(P.S.moments(next(e['moments'] for e in facts['stills'] if e.get('window') == 'wide' and e.get('part') == P.PART['part'] and e.get('strip') == label and e.get('zoom') == 1)) for label in labels)
+    P.save(D.sheet_of(rows, g), f'{D.NAMES[P.SHORT]} {what} in the four windows beside EN27 at the game size, 100 percent and wide at 300, seed {facts["seed"]}', [
+        P.legend_rows(facts, f'; under them the wide window again at {P.ZOOM}00 percent, nearest pixel: {big_words}'),
+        P.legend_first(got),
+        P.same_rows(got, rows),
+        f'COLUMNS after the first figure, left to right, a key a column, each at the middle of its own time, in ticks since its clip began (out/work/bodies/FACTS.json): {shown}.',
+        P.BUILT,
+    ])
 
 
 def main():
@@ -66,11 +75,13 @@ def main():
     ref = P.approved(sys.argv[1])
     w, s, r = (len(SETS[c]) for c in ('windup', 'strike', 'recovery'))
     sheet(facts, ref, ['hook'], [('hook', w + s + r, 0, w), ('hook', w + s + r, w, w + s + r)],
-          f'own attack of {w} keys of the wind-up, {s} of the strike and {r} of the recovery')
+          f'own attack of {w} keys of the wind-up, {s} of the strike and {r} of the recovery',
+          f"the wind-up's {w} keys in one row, the strike's {s} and the recovery's {r} in the next. Of the attack's ticks the first {w} shown are the wind-up, the next {s} the strike, the last {r} the recovery")
     m, i, a, h = (len(SETS[c]) for c in ('move', 'idle', 'arrival', 'hit'))
     rest = i + a + h + 3
     sheet(facts, ref, ['walk', 'rest'], [('walk', m, 0, m), ('rest', rest, 0, i + a), ('rest', rest, i + a, rest)],
-          f'own walk of {m} keys, idle of {i}, arrival of {a} and hit of {h}, then three moments of the death')
+          f'own walk of {m} keys, idle of {i}, arrival of {a} and hit of {h}, then three moments of the death',
+          f"the walk's {m} keys in one row, the idle's {i} and the arrival's {a} in the next, the hit's {h} (its first on its first tick, where the white flash lies) and three moments of the death in the last")
 
 
 if __name__ == '__main__':

@@ -9,8 +9,8 @@ import { settings } from '../../data/index';
 import type { Setting, SettingName } from '../../data/index';
 import { firstHit, LAID_STATUSES, leftOf, SHOWN_STATUSES } from '../contract/index';
 import type {
-  AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, State, Tick, Vec, WeaponBeat,
-  WeaponShape,
+  AnyShape, Ctx, DataId, Derived, Enemy, EnemyHit, Json, JsonObject, LaidStatus, ShownStatus, Slot, SolidHit, State, Tick, Vec,
+  WeaponBeat, WeaponShape,
 } from '../contract/index';
 
 // ---------------------------------------------------------------------------------------------------
@@ -181,10 +181,18 @@ export function cycle(f: Fire, rowSeconds: number, ready = true, named: WeaponBe
  * PICK (l.564, "at the near edge"): the shot ends where its own circle first touches the barrier's shape.
  */
 export function shotStop(f: Fire, x0: number, y0: number, x1: number, y1: number, r: number): Vec | null {
-  const stops = (f.state.field.barriers ?? []).filter((b) => b.stopsShots === true);
-  if (stops.length === 0) return null;
-  const met = firstHit(stops, x0, y0, x1, y1, r);
+  const met = shotMeets(f, x0, y0, x1, y1, r);
   return met ? { x: met.x, y: met.y } : null;
+}
+
+/**
+ * shotStop's own question with the whole answer of the contract's firstHit: the share of the stretch gone at
+ * the barrier (0: the shot stood at it or in it when the stretch began) and the unit vector out of the
+ * barrier there. For a weapon whose shot can begin a stretch at the edge (a stone that turned there).
+ */
+export function shotMeets(f: Fire, x0: number, y0: number, x1: number, y1: number, r: number): SolidHit | null {
+  const stops = (f.state.field.barriers ?? []).filter((b) => b.stopsShots === true);
+  return stops.length === 0 ? null : firstHit(stops, x0, y0, x1, y1, r);
 }
 
 // ---------------------------------------------------------------------------------------------------

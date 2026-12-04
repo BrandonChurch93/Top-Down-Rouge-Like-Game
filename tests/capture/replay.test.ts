@@ -3,13 +3,21 @@
 // Every expected number is read from the data, from the plan or from the run itself.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import {
   checkFile, comparePlay, differenceWords, isRefusal, openRules, pictureRates, playFile, replayFaults, sameEnd,
 } from '../../tools/lib/replay-run.mjs';
 import { proveFile } from '../../tools/replay.mjs';
 import { REPLAY_FORMAT, buildData, firstRideStart, optionOn, stubModules } from '../../src/sim/contract/index';
 import type { InputBody, ReplayFile, RunStart } from '../../src/sim/contract/index';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests ride the real loop (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 240,000 for such a test, none on the
+ * runner's own limit).
+ */
+const RIDE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS, hookTimeout: RIDE_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
 type Rules = Awaited<ReturnType<typeof openRules>>;
@@ -42,7 +50,7 @@ beforeAll(async () => {
   rules = await openRules();
   whole = handMade(7, null);
   short = handMade(7, 10 * rules.data.stepHz);
-}, 60_000);
+}, RIDE_LIMIT_MS);
 afterAll(async () => {
   await rules.close();
 });
