@@ -1,5 +1,132 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## 6:51 AM MT, Dec 4: THE MEND OF ADDENDUM 021 (the account at a taking), red first
+
+Hand-in: agent/signs-b 74ff41c8a7c37ead9fcbc05069e511b47d7b3b1b (the measured tree; this report is the commit after it, no file of src/ or tests/ in it). The red rev: f56118372ff9943bf186ee2d6b87b6798aa8ba27.
+
+### What was built (src/app/save/saves.ts, src/app/save/claim.ts)
+
+- Rule 1: the account's record stands under `account.<token>` (`accountName`), as the ride's under `run.<token>`. Every write of this page's account goes through `ownAccount()`, the guarded slot under its own token's name; a page reads the account under the name the store's `claim` key names and no other (`accountShown`). With no claim between pages (one writer) the name is the plain `account`, as it was.
+- Rule 2, the order of a taking (`seize`): the wait (`shown`), the account copied whole as one record under the taker's name, the ride, the browser asked again and the store's holder read again, the token, the removals of the names of holders before (ride names and account names of a lesser count), last the plain name's record (`move`).
+- Rule 3: a page that lets the claim go (`handOver`) or finds it lost (`lose`) says on the line `wrote <token> <count of its last account write>` (`sayWrote`). The taker waits until its own store shows that count under that name, looking again on every turn of the page (a timer of no length), on its own count of `take_over_reply_s` (`tabs.timer`, the browser's when left out). No setting was made. A launch with no holder alive waits for nothing: `WriterClaim.lives(page)` asks the browser whether the page the token names still holds its own page lock.
+- Rule 7: an account under the plain name is brought over by the first taking of this build; the plain name is then given one record that is no account (`MOVED`). Delete save clears it with the rest.
+- Rule 9, NOT STOPPED: the token's own write by a page that fell silent in the middle of its taking. No cure was built for it. An option, not built and not asked for: the newer page writes its token again when it learns its copy was behind.
+
+PICKs (each written at its line; none is a number of the game):
+- PICK (021 rule 3, "How the old tab tells its number is the Builder's"): the line, since the store is what lags (saves.ts l.71).
+- PICK (021 rule 3, "The taker waits only where a number was said or a page can still say one"): a page can still say one while the browser says the page the token names is alive, `lives` (saves.ts l.73; claim.ts l.269). A taker that heard no number asks once (`tell <token>`), and a page that said its number says it again: a count said while no page listened is not lost.
+- PICK (021 rules 1 and 7 together): a page that reads only, beside a holder whose own name holds no account while the store holds none under any token name, shows the plain name's: that holder is an older build's page and the plain name is where it writes (saves.ts l.86).
+- PICK (021 rule 7 with rule 2): where an older build's page held the claim in between (its name holds a ride and no account), the account of the last holder that kept one is brought: the highest count below the taker's; of two names with one count, the one written more often, since a taking cut short leaves the copy alone (`accountBefore`, saves.ts l.506).
+- PICK (021 rule 2, "whole and as one record", with H9): where no place of the old holder's account reads whole, the texts are brought as they are, the launch says the local data cannot be read and writes nothing over it; a reset by the player takes its place.
+
+### What it costs (MEASURED, `git diff --numstat 1cc3c75c 74ff41c8a7c37ead9fcbc05069e511b47d7b3b1b`)
+
+| file | lines added | lines removed |
+|---|---|---|
+| src/app/save/saves.ts | 284 | 34 |
+| src/app/save/claim.ts | 17 | 1 |
+| tests/app/save/hiding.test.ts | 597 | 68 |
+| tests/app/save/tabs.test.ts | 45 | 24 |
+| tests/app/save/web.ts | 45 | 3 |
+| tests/app/save/page-check.mjs | 108 | 63 |
+
+Code: 301 added, 35 removed (115 of the 284 added lines of saves.ts are comment lines). Tests and the browser check: 795 added, 158 removed. The mend is 065cc62b; 74ff41c8 is its merge with main 94be93b7 (no conflict; no file of mine in main's 34).
+
+- A Take over from a holder that never replies and is still alive lasts `take_over_reply_s` twice at worst: once for the claim, once for its count. MEASURED in the real browser: 4.01 s at `take_over_reply_s` 2 s. From a holder that answers, or with no holder alive, nothing is added but the turns until the store shows the count.
+- A tab that lost the claim says its count when it learns of it: yes (test "rule 3, a tab that lost the claim says its count when it learns of it").
+
+### The tests of rule 8, (a) to (e), each with its red control (tests/app/save/hiding.test.ts, on the store of 015 rule 9)
+
+MEASURED on the red rev f5611837 (the tests, claim.ts, and saves.ts as before the mend but for the timer in its options): tsc 0; the quick list 2 of 10 files failed, 16 failed, 258 passed of 274.
+MEASURED on 74ff41c8a7c37ead9fcbc05069e511b47d7b3b1b: tsc 0; the quick list (tests/app/save, tests/core, tests/engine-math.test.ts, tests/no-clock.test.ts) 10 of 10 files, 277 passed, 0 failed.
+
+The controls: one change of saves.ts each, run over hiding, tabs and saves tests, then taken out again (`git status` clean of it after each). M1 to M14 and M19 ran on 4ebb6cae's tree, M17, M18 and M20 on 065cc62b's; between the two lie the three tests and the lines taken out of Retry save, named below. The controls ran with the save tests' limit cut to 10,000 ms by the control's own script and stopped at the third red, so that a test that hangs reads red quickly: the counts below are "at least", the names are exact. MEASURED:
+
+| # | the change | red (at least) | a test that reds |
+|---|---|---|---|
+| M1 | rule 1: the page's own account written under the plain name | 4 | 015 (a), (b), (c), (d) |
+| M2 | rule 3: no wait at all | 2 | 021 (a) twin of 015 (a)(b)(c); 012 rule 6 |
+| M3 | rule 3: the count never ends the wait | 2 | 015 (a); 012 rule 6 |
+| M4 | rule 3: the old tab says no count | 3 | "a tab that lost the claim says its count"; "an old tab that answers in its time" |
+| M5 | rule 2: the account copied after the token | 2 | 015 (e) cut after each write; "never a removal" |
+| M6 | rule 7: brought from the plain name first | 1 | (e) never from the plain name |
+| M7 | rule 7: the plain name left as it was | 2 | (e) brought once; (e) never from the plain name |
+| M8 | rule 7: no account of an earlier holder looked for | 1 | (e) an older build held the claim in between |
+| M9 | a reader never reads the plain name beside another holder | 1 | (e) a page that reads only, beside an older build's holder |
+| M10 | rule 3: the taker does not ask for a count said before | 1 | "a count said when no page listened is said again" |
+| M11 | rule 3: every holder counts as alive | 1 | "a launch with no holder alive waits for nothing" (run alone by name) |
+| M12 | rule 1: account names of holders before not removed | 2 | 015 (e); SAVES 10, the red control |
+| M13 | rule 3: a page that finds its claim lost says no count | 2 | "a tab that lost the claim says its count" |
+| M14 | rule 2: texts that do not read whole are not brought | 1 | rule 2, an account that cannot be read |
+| M17 | rule 7: no record at the plain name at the first account write | 1 | "a store that never held an account" |
+| M18 | Delete save leaves the plain name's record | 1 | "Delete save by the holder" |
+| M19 | rule 3: the count said is not waited for | 2 | (b) three tabs; (d) the count shown and never shown |
+| M20 | of two names with one count, the first found | 1 | (e) the same, with a taking cut short beside it |
+
+M15 and M16 stayed GREEN on the first pass: two things I had added to Retry save after a blocked store (the brought account taken as the page's last write, and the page made a reader where the store moved while it was blocked). No test stood on either, and the second throws away the temporary progress H7 says to keep. Both were TAKEN OUT: that path reads as it did before the mend. M17, M18 and M20 were green on the first pass too; each got its test (three tests, 274 to 277) and is red now.
+
+- (a) the twins of 015 (a), (b), (c), (d), (g) with the wallet in them: three tests.
+- (b) three tabs.
+- (c) NOT STOPPED, the measure: a page that falls silent between the browser's answer and its token's one write wakes and writes its token over the newer holder's. A launch then shows the silent page's copy of the wallet with that copy's ride, one holder's and whole; every change of the newer page since (0, 1 or 2 run) is lost whole. The newer page's next write is refused once its copy is up to date.
+- (d) the count shown before the taker's count is up, and never shown; and the count running out on a settlement: receipt, wallet and tallies lost together, the ride offered again from its checkpoint, paid once.
+- (e) the old name: brought once; never from the plain name where a token name holds one; an older build held the claim in between; the same with a cut taking beside it; a reader beside an older build's holder.
+- Rule 4 of 015, (e) there, proved again with the account's copy in the order.
+
+### Tests restated, none loosened (each still stands on the same clause; the words that changed are the mend's)
+
+- tabs.test.ts "addendum 012, rule 6": the taking from a holder that never replies asks the page's timer for two counts of `take_over_reply_s`, and no token is written before the second is up (was one).
+- tabs.test.ts "SAVES 10, the red control": the unguarded old tab's wallet write lands on its own name; the new writer's lines all stand (was: lands on the one name and is seen).
+- tabs.test.ts, three takings from a frozen holder: both counts run out (`unanswered`).
+- hiding.test.ts, 015 "NOT STOPPED, rule 10" became "rule 10 as addendum 021 mends it": after 0, 1 or 2 writes of the newer page the newer wallet stands.
+- page-check.mjs section 4: a launch is a taking, so of each name the body of its newest record is compared letter for letter (was every text of every place: the taking brings the account as one record under the taker's name with the taker's own count).
+- page-check.mjs sections 6 to 8: the silence is three times `take_over_reply_s` (was twice), since the taking lasts twice.
+- page-check.mjs section 9b: written anew, as its own comment said it would be when the account's one name was cured.
+
+### The real browser, run again on the mend (tests/app/save/page-check.mjs, `node tests/app/save/page-check.mjs`, alone)
+
+Chromium 159.0.8154.6, headless, one machine. A taking is LATE when a third page opened after it is offered a wallet other than the one the taker holds. Both counts are judged lines now (red on one late taking).
+
+| run | on | 9a, a live old tab | 9b, a silent old tab | lines |
+|---|---|---|---|---|
+| 6:07:50 to 6:14:39 AM MT, alone | 065cc62b's tree | 0 LATE of 500 | 0 LATE of 52 | 36 of 36 PASS |
+| 6:40:11 to 6:51:14 AM MT, alone | 74ff41c8 | 0 LATE of 1,500 | 0 LATE of 52 | 36 of 36 PASS |
+
+Before the mend (this file, the section of 2:45 AM): 9a 6 LATE of 4,500 over five runs; 9b 16 LATE of 26 in every run (16 of 16 once the old tab's question was sent).
+
+- 9a, said plainly: 0 of 2,000 against 6 of 4,500 is a count, not a proof; a rate of 6 in 4,500 gives 0 in 2,000 about 7 times in 100 by chance (my arithmetic, not a measurement). Whether the wait did work in any of these takings is NOT counted by the check: the taker's store is read after the wait, so "the store read behind" is 0 by the mend's own doing. UNKNOWN from the browser; the proof that the wait brings the write is test (d), where the lag is made by hand.
+- 9b is run with two silences now (26 takings each). Silent THROUGH the whole taking (5 s): where the old tab's question was already sent (16 takings), its change is written under its own name when it wakes, answered true to its page, and is LOST whole (rule 4): the taker's wallet stands, a launch is offered it, the taker's next change is written. Where the question was not yet sent (10), the guard refuses it. Silent WITHIN the taker's count (3 s): the old tab wakes while the taker waits; where its change was written (16) the taker holds it; where it was refused (10) the taker holds the wallet before it.
+- A Take over from a tab that never replies waited 4.01 s in both runs (`take_over_reply_s` 2 s, twice).
+
+### Rule 7, the one line: how a page of an older build in another tab cannot cost the wallet
+
+The plain name is given a whole record that is no account: an older build reads it as local data it may not read and writes nothing over it (H9); it names no ride, so that page's own taking brings the ride over instead of dropping it; this build never brings from the plain name where a token name of a holder before holds an account; and where an older page held the claim in between, the account of the last holder that kept one is brought.
+
+STATED, not run: the older build's code was read (1cc3c75c's saves.ts), not run as a page; the tests make its writes by hand, as that code makes them.
+
+### What stays open
+
+- NOT STOPPED (rule 9): the token's own write, measure above with test (c).
+- A page with one writer (no claim between pages) on a store whose plain name holds the record that is no account reads "invalid". A build is one or the other (015 rule 11), so no shipped page meets it. UNKNOWN whether a tool does.
+- Retry save after a blocked store, with the claim free and the store's account moved since the page read it: memory is written under the page's own name over the brought copy, as the path did before the mend in its own way. H7 l.131 ("do not overwrite it automatically") is not held there. Not in 021's order; it waits for a word.
+- tests/app/trouble.test.ts l.143 and tests/app/no-dead-control.test.ts l.63 (G's) hand in `tabs` with no timer: the browser's timer is used. Both green in the whole run (MEASURED).
+- O511 (other browsers) NOT COVERED, as before; the hidden-page check NOT RUN on this rev.
+
+### The whole run
+
+MEASURED 6:15:38 to 6:40:03 AM MT on 74ff41c8a7c37ead9fcbc05069e511b47d7b3b1b (agent/signs-b with main 94be93b7), `nice -n 15 npm test`, ALONE (nothing beside it on my machine but reads of its own log and one `git ls-remote`): exit 0; 865 of 865 files passed; 12,886 passed, 0 failed, 6 expected fail, 52 skipped, 9 todo (12,953); 1,457.44 s. tsc 0 on the same sha before it. This union does not hold the cards' branch (Crossfire rides in J2's rev), so its file count is below the trial's.
+
+tests/world/kit/ui_kit.icon.test.ts (the lead's point 9): green in this run, 4,271 ms.
+
+## 5:40 AM MT, Dec 4: CROSSFIRE (Bombardier, land 6), handed in inside the boss roles agent's hook rev
+
+agent/signs-b-cards 7c2b3e5aa79cde4588800d21211c200ebe6f39d2 (revs f17a090e, 7fca3d7c, 129d264c, 95345908, a76928a7, 4d05f5f7). The lead recorded at 5:42 AM that it is not listed alone: it rides inside J2's hook rev, which is the hand-in. J2's mail of 6:05 AM: agent/boss-2 a8811c1b holds 7c2b3e5a whole.
+
+- What it is: the Hammer Warden is a second body on the Cannon's left, touching; it stops at `rider_body_radius_L` from the rider; the barrel is no Crossfire; it stands open through the loop's opening. The part's word is `HAMMER`. PICKs are written at their lines in src/sim/boss/bombardier-la6.ts with the plan line each stands on.
+- Follow Her Through reads its four numbers of DV31 as every other number (95345908, red first 129d264c). The LA7 cleanup rides with it (the lead, 5:42 AM: taken).
+- MEASURED 5:16:06 to 5:40:09 AM MT, whole run ALONE on the never-pushed union d8d39fee (7c2b3e5a with main ad9e467e and J2's 1e5c257a): exit 1; 871 of 873 files; 13,017 passed, 6 failed, 6 expected fail, 52 skipped, 9 todo; 1,434.74 s. The 6 failed were J2's own (roles' table 3, roles wired 3), waiting for the hook; no other.
+- The finding I gave J2 (the stun's cut cleared rings whose tell was over): J2 mended it red first (a5b7cd4b, c08ad385; J2's mail, 6:05 AM, STATED by J2). J2's whole run on e62db7a7: 873 of 873 files, 13,023 passed, 0 failed (STATED by J2).
+- For whoever touches it next: J's tests/sim/boss/shared-part.test.ts (d) now holds that land 6's Bombardier lays exactly one part named HAMMER, sharing, from its first tick to the death (J2's mail). A rename of `HAMMER` reds it.
+
 ## 4:40 AM MT, Dec 4: the hand-in for t39 on the landed main 20f1bbd5
 
 | branch | full sha | what it holds over main 20f1bbd5 |
