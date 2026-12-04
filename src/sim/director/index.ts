@@ -111,7 +111,7 @@ interface Own {
   lessonTold?: number;
   /** The tick the beat of the last event-only lesson ends (l.648); absent before the first. */
   eventBeatUntil?: number;
-  /** The eligible mix the counts belong to (l.647; ./plan-of-level.ts, mixOf); absent before the first. */
+  /** The eligible mix the counts belong to (l.647; ./plan-of-level.ts, mixOf); absent while every slot sends. */
   mix?: string;
   /** The gold runners of the level (BALANCE.md l.328): how many came, and the one on the field (-1: none). */
   gold?: { sent: number; id: number };
@@ -924,9 +924,12 @@ export const director: DirectorModule = {
     // The shares of this tick (./plan-of-level.ts, liveShares), and the counts anew when the mix changes
     // (l.647, "Reset counts at a minute change or when the eligible mix changes").
     const shares = liveShares(plan, liveNow(state, ctx, level));
-    const mix = mixOf(shares);
+    // The bag holds the word only while a slot is at nought: where every slot sends it holds none, so a
+    // ride no clause of the rows touches keeps the state it had before these clauses were built.
+    const mix = shares.every((w) => w > 0) ? undefined : mixOf(shares);
     if (own.mix !== mix) {
-      own.mix = mix;
+      if (mix === undefined) delete own.mix;
+      else own.mix = mix;
       own.arrivals = plan.slots.map(() => 0);
     }
     runWaves(state, ctx, level, plan, shares);

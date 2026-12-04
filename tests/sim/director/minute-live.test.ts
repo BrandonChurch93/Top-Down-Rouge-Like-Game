@@ -265,12 +265,12 @@ describe('the gold runner\'s event (BALANCE.md l.328; l.648), in the director\'s
   })!;
   const later = all.find((l) => l.landCode === first.landCode && l.level === first.level + 1)!;
 
-  interface Ride { counts: { before: number; at: number; cameNow: number } | null; beatTicks: number; spawned: { tick: number; wave: number; body: string; form: string }[]; started: { wave: number; kind: string }[]; bag: Record<string, unknown> | null; beat: string[] }
+  interface Ride { end: Record<string, unknown>; counts: { before: number; at: number; cameNow: number } | null; beatTicks: number; spawned: { tick: number; wave: number; body: string; form: string }[]; started: { wave: number; kind: string }[]; bag: Record<string, unknown> | null; beat: string[] }
   /** A level ridden from its start to the end of the beat after its first gold time; the ordinary bodies are taken off as they come, so the field stays thin. */
   function ride(level: LevelData): Ride {
     const bed = makeBed({ start: { level: level.id } });
     const runner = goldRunner(data, level)!;
-    const out: Ride = { counts: null, beatTicks: bed.sim.ctx.ticks(lessonBeatS()), spawned: [], started: [], bag: null, beat: [] };
+    const out: Ride = { end: {}, counts: null, beatTicks: bed.sim.ctx.ticks(lessonBeatS()), spawned: [], started: [], bag: null, beat: [] };
     let until = -1;
     let counted = 0;
     const countsOf = (own: unknown): number => sum((own as { arrivals: number[] }).arrivals);
@@ -291,6 +291,7 @@ describe('the gold runner\'s event (BALANCE.md l.328; l.648), in the director\'s
       counted = countsOf(state.director.own);
       for (const e of mine(state)) if (e.form === 'regular' && e.body !== runner.id) bed.sim.modules.enemies.remove(state, bed.sim.ctx, e.id, 'silent');
     });
+    out.end = { ...(bed.state.director.own as Record<string, unknown>) };
     return out;
   }
 
@@ -331,6 +332,12 @@ describe('the gold runner\'s event (BALANCE.md l.328; l.648), in the director\'s
       expect(r.counts).not.toBeNull();
       expect(r.counts!.before).toBeGreaterThan(r.counts!.cameNow);
       expect(r.counts!.at).toBe(r.counts!.cameNow);
+    });
+
+    it('the bag holds the word of the mix while a slot is at nought, and none once every slot sends again', () => {
+      expect(typeof r.bag!['mix']).toBe('string');
+      expect(r.bag!['mix']).not.toBe(mixOf(minutePlan(data, first, Math.floor(goldTimesS(first)[0]! / S_PER_MIN)).slots.map((s) => s.share)));
+      expect('mix' in r.end).toBe(false);
     });
 
     it('in that beat every ordinary arrival is the Swarmer\'s body (l.648, "only familiar Swarmer pressure")', () => {
@@ -408,6 +415,18 @@ describe('the gold runner\'s event (BALANCE.md l.328; l.648), in the director\'s
       });
       expect(t.came()).toBeGreaterThan(0);
       expect(most).toBe(cap);
+    }, RIDE_LIMIT_MS);
+  });
+
+  describe('a level no clause of the rows touches', () => {
+    it('keeps the director\'s bag as it was: no word of the mix on the first level\'s first minute and a half (the stored rides\' hash holds the bag)', () => {
+      const bed = makeBed();
+      const keys = new Set<string>();
+      bed.toWave(S_PER_MIN + S_PER_MIN / 2, (state) => {
+        for (const key of Object.keys(state.director.own as Record<string, unknown>)) keys.add(key);
+      });
+      expect(keys.size).toBeGreaterThan(0);
+      for (const key of ['mix', 'gold', 'eventBeatUntil']) expect(keys.has(key), key).toBe(false);
     }, RIDE_LIMIT_MS);
   });
 
