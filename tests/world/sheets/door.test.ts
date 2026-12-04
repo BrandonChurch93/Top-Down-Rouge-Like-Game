@@ -32,9 +32,11 @@ describe('the door of the painted world', () => {
     expect(new Set(bits).size).toBe(bits.length);
     // a plain key, as in the scene's own list (src/scenes/level/kinds.ts) since SCENE 21 is on main
     expect(Object.keys(FLAG)).toContain('veteran');
+    // plain keys since main fc03d98d (T34 LANDED: the scene's own list holds both), no more read ahead of it
+    for (const k of ['reduceMotion', 'hitTint']) expect(Object.keys(FLAG), k).toContain(k);
     // The bits asked by the scene whose rev is not on main yet (words.ts, AHEAD and the PICK): each is read by
-    // its name with its bit and is not among the keys, on a main with and without that rev.
-    expect(Object.keys(ahead).sort()).toEqual(['hitTint', 'reduceMotion']);
+    // its name with its bit and is not among the keys, on a main with and without that rev. None today.
+    expect(Object.keys(ahead)).toEqual([]);
     for (const [k, b] of Object.entries(ahead)) {
       expect(k in FLAG, k).toBe(true);
       expect(here[k], k).toBe(b);
@@ -48,6 +50,8 @@ describe('the door of the painted world', () => {
     for (const k of Object.keys(FLAG)) expect(scene[k], k).toBe(here[k]);
     for (const k of Object.keys(scene)) expect(here[k], k).toBe(scene[k]);
     expect(Object.keys(scene).filter((k) => !Object.keys(FLAG).includes(k)).filter((k) => !(k in ahead))).toEqual([]);
+    // AHEAD is empty: the line is whole, the two lists hold the same keys.
+    expect(Object.keys(FLAG).sort()).toEqual(Object.keys(scene).sort());
   });
 
   it('names the pack of a level by its land', () => {
