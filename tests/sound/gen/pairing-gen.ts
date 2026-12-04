@@ -233,6 +233,17 @@ export function bossAttacks(): Record<string, string[]> {
   return out;
 }
 
+/** The signatures of the bosses by their names (src/data/levels.json, the words before the colon of the cell). */
+const SIGNATURE_NAMES: ReadonlySet<string> = new Set(
+  levels.flatMap((land) => land.bosses.map((boss) => boss['Signature']?.raw.split(':')[0]!.trim()).filter((name): name is string => !!name)),
+);
+
+/** The signature a row names first, before a bracket that holds the rest ("Sun-Mirror Flank (third shot of M2)"). */
+function signatureFirst(tail: string): string | undefined {
+  const named = /^([^,(]+)\(/.exec(tail.split(':')[0]!);
+  return named && SIGNATURE_NAMES.has(named[1]!.trim()) ? named[1]!.trim() : undefined;
+}
+
 /**
  * The attacks a boss cue's words name after "tell of", "strike of": kit cards by their codes and the moves a giant
  * inherits, else a signature by its name, else the words themselves.
@@ -243,6 +254,10 @@ function attacksIn(tail: string): string[] {
   // after it says when in the loop, not whose tell. The signature by its name, where a boss owns that name.
   const first = /^(?:the\s+)?signature\s+([^,(]+)/i.exec(head);
   if (first && BOSS_ATTACK_NAMES.has(first[1]!.trim())) return [first[1]!.trim()];
+  // "start of the tell of Sun-Mirror Flank (third shot of M2)" (B171): the same, without the word. A signature
+  // named first is the attack; the kit card in the brackets after it says where in the loop it stands.
+  const named = signatureFirst(tail);
+  if (named !== undefined) return [named];
   const codes = [...head.matchAll(KIT_CODE)].map((m) => kitCards[m[1] as keyof typeof kitCards].name);
   // An inherited move: by its card's whole name in the row's first words, or by its short name after the word
   // "inherited" anywhere in the row but in a PROPOSAL (B344: "PROPOSAL: also the tell of the inherited Cut-in").
@@ -543,6 +558,12 @@ export function makePairing(): Made {
           // is the body's own beat, keyed by the cue's id as the other moments of a card are (the PICK below).
           loose.push(id);
           out = [pair('bossBeat', key(body.id, id))];
+        } else if (strike && [...SIGNATURE_NAMES].some((sign) => new RegExp(`\\bonly when\\b.*\\b${sign}\\b`).test(when.split(':')[0]!))) {
+          // "strike of the last Bo1 Spore Lob, only when its ring carries the second striped rim of Backdraft
+          // Bloom" (B093): a strike of some lobs only, told apart by the signature's own state. The strike's beat
+          // is said at every one, so this too is the body's own beat, keyed by the cue's id (the PICK below).
+          loose.push(id);
+          out = [pair('bossBeat', key(body.id, id))];
         } else if (tell) out = each('attackBeat', attacksIn(tell[1]!).map((a) => key(body.id, a)), ['tell']);
         else if (strike) out = each('attackBeat', attacksIn(strike[2]!).map((a) => key(body.id, a)), ['strike']);
         else if (recovery) out = each('attackBeat', attacksIn(recovery[1]!).map((a) => key(body.id, a)), ['recovery']);
@@ -551,7 +572,7 @@ export function makePairing(): Made {
           // "Dread form, strike of M4 Bolt Wall", "landing or hit of G1", "release or travel of R3": the beat of a named attack.
           // A PROPOSAL of the row is not built (B241: "the rest ...; PROPOSAL also the 0.90 s tell of the inherited Giant Hook").
           const of = BEAT_OF.exec(when.split('PROPOSAL')[0]!);
-          const attacks = of ? attacksIn(of[2]!).filter((a) => KIT_NAMES.has(a) || GIANT_MOVES.some((move) => move.card === a)) : [];
+          const attacks = of ? attacksIn(of[2]!).filter((a) => KIT_NAMES.has(a) || GIANT_MOVES.some((move) => move.card === a) || a === signatureFirst(of[2]!)) : [];
           if (of && attacks.length > 0) {
             const beat = /tell|warning/i.test(of[1]!) ? 'tell' : /recovery/i.test(of[1]!) ? 'recovery' : 'strike';
             out = each('attackBeat', attacks.map((a) => key(body.id, a)), [beat]);

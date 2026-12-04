@@ -3,7 +3,7 @@
 // it does not block again in that level"; rule 4: "A prop that stands whole outside the outer edge stays as
 // it is"; the lead's second mail of Dec 3, 2026: the field keeps the clearing, the list carries clearedAt,
 // solidsNear leaves the cleared out). Every expected number is read from the data or computed from it.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, solidGap, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture, Solid, State } from '../../../src/sim/contract/index';
@@ -12,6 +12,10 @@ import { cellSide, freePlace, solidsNear } from '../../../src/sim/field/solids';
 import { rider } from '../../../src/sim/rider/index';
 import { BED_SEEDS } from '../integration/bed';
 import { fieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const BODY = settingNumber('rider_body_radius_L');
 const FULL = settingNumber('knight_ride_speed_L_s');

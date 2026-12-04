@@ -10,7 +10,7 @@
 // The walls cut the lines' areas (BLD l.142; `cut` below). The rear hoof point is the rider's (contract 3,
 // W5: Rider.rearHoof), and the rider's place while he has not written it.
 import { fusions, weapons as weaponRows } from '../../data/index';
-import { clipWalls, firstHit, shapeBox, stepSeconds } from '../contract/index';
+import { clipWalls, cutFrom, shapeBox, stepSeconds } from '../contract/index';
 import type { Ctx, DataId, Enemy, EnemyHit, Json, JsonObject, Slot, Solid, State, Vec } from '../contract/index';
 import {
   addBleed, addBurn, addChill, addRot, addShock, aimable, beat, byNearThenOld, deal, DEG, dist, facingAngle, foes,
@@ -117,14 +117,12 @@ function wallsOf(m: M): readonly Solid[] {
  * area's own: a circle's middle and a sector's origin, as the contract's clipCentre names them; where the
  * shape is a box or a capsule the point is a PICK at its line. The shape said to the scene stays whole: the
  * contract has no cut form of a weapon's shape.
- * STAND-IN, named: the line below is the contract's door `cutFrom(walls, x0, y0, x, y)` of
- * src/sim/contract/clip.ts place for place (the contract agent's mails of Dec 3, 2026, 8:33 and 8:56 PM MT;
- * its commit 2990d68b on agent/integration, not on main yet). That door takes this line's place in the first
- * rev after it is on main.
+ * The question is the contract's one door `cutFrom(walls, x0, y0, x, y)` of src/sim/contract/clip.ts (the
+ * lead's order of Dec 3, 2026, 8:30 PM MT: no second meaning of a clip; landed with t37). It took the place
+ * of the named stand-in that stood here until it was on main, and reads place for place as that did.
  */
 function cut(m: M, x: number, y: number, e: Enemy): boolean {
-  const walls = wallsOf(m);
-  return walls.length > 0 && firstHit(walls, x, y, e.pos.x, e.pos.y) !== null;
+  return cutFrom(wallsOf(m), x, y, e.pos.x, e.pos.y);
 }
 
 /** The bodies of a list no wall cuts from a point, in the list's order. */

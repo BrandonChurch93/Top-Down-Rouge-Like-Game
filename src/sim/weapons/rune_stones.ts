@@ -13,7 +13,7 @@ import { stepSeconds } from '../contract/index';
 import type { Enemy, Json, JsonObject, Tick, Vec } from '../contract/index';
 import {
   addShock, animScale, beat, byNearThenOld, cycle, DEG, facingAngle, foes, hit, inCapsule, LEFT, nameOf, nearest,
-  num, nums, ownList, ownNumber, periodS, row, rowFlag, send, shotStop, show, strikeProps,
+  num, nums, ownList, ownNumber, periodS, row, rowFlag, send, shotMeets, show, strikeProps,
 } from './frame';
 import type { Fire, WeaponDef } from './frame';
 import { sized } from './shapes';
@@ -105,6 +105,9 @@ function edge(place: number, way: number, centre: number, halfSide: number): { p
   return { place, way };
 }
 
+/** The share of a stretch gone when it begins at or in a solid (src/sim/contract/solids.ts, SolidHit.t: "0: it starts inside"). */
+const AT_ONCE = 0;
+
 /** A stone's tick. False when the stone is over. */
 function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   if (!flies(s)) {
@@ -128,10 +131,23 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
   // and no stone; game-plan/SOUND.md l.312, the stones are "flung from the hand"): a stone in flight is such
   // a shot, each stretch of it straight. A barrier that stops shots (src/sim/contract/types.ts,
   // Barrier.stopsShots; frame.ts, shotStop) ends it at the barrier's near edge: the foe that stood in the
-  // stretch before the edge is hit, nothing past it, and the stone neither turns at the barrier as at the
-  // box's edge nor turns from that hit to a next foe. A hit there with nowhere to go still pays its returns
-  // (l.102): a return is no flight. To undo: turn the stone at the edge by the barrier's normal instead.
-  const stop = shotStop(f, from.x, from.y, s.x, s.y, s.radius);
+  // stretch before the edge is hit, nothing past it, and the stone does not turn at the barrier as at the
+  // box's edge. To undo: turn the stone at the edge by the barrier's normal instead.
+  // The manager's BUILD-37, 7 (c), of Dec 3, 2026, 10:45 PM MT, over the first form of this pick: "the hit
+  // lies before the edge, and after it the stone does what it does after any hit (BALANCE-weapons.md l.718),
+  // using one bounce; its next leg is judged by the ridge as every leg is. A stone that hit nothing still
+  // ends at the near edge". So a hit in the stretch that reaches the edge turns the stone to its next foe
+  // from the place it stands at the edge, or pays its returns (l.102), as any hit; only a stretch that hits
+  // nothing ends the stone there.
+  // PICK (the manager's word above, "its next leg is judged by the ridge as every leg is", does not say what
+  // a leg is that begins at the edge the stone turned at): a stone that has hit, stands at the barrier when
+  // its stretch begins (the share gone is none) and flies away from it by the barrier's own outward
+  // direction there is not stopped by it: that leg does not reach the ridge. A leg into the barrier or along
+  // it ends at once, having hit nothing. A stone that has hit nothing is judged as before. To undo: drop
+  // `leaves`.
+  const met = shotMeets(f, from.x, from.y, s.x, s.y, s.radius);
+  const leaves = met !== null && met.t === AT_ONCE && s.taken.length > 0 && s.dx * met.nx + s.dy * met.ny > 0;
+  const stop = met !== null && !leaves ? met : null;
   if (stop) {
     s.x = stop.x;
     s.y = stop.y;
@@ -160,8 +176,6 @@ function fly(f: Fire, s: Stone, quiver: [number, number][]): boolean {
     // centre (l.101, l.718); it uses one bounce. The stone flies straight at the place the foe stands now.
     const next = nearest(foes(f.state), e.pos, num('w_runestones_bounce_reach_L'), s.taken);
     if (next) {
-      // At a barrier that stops shots the stone is over: it turns to no next foe (the barrier's rule above).
-      if (stop) return false;
       // The beat `bounce` (game-plan/SOUND.md l.313, "A stone hits a foe and turns to the next").
       beat(f, 'bounce', { x: s.x, y: s.y });
       s.bounces -= 1;

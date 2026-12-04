@@ -22,6 +22,15 @@ The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own win
 - THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
 - NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word. ANSWERED by the lead, 10:10 PM MT: not my pick; the three go out of proof/ (KIT 17, above), no remake now.
 
+## The hand-in for t38: KIT 17 and KIT 18 over the landed main 43ae4af6 (1:20 to 1:22 AM MT, Dec 4, 2026)
+
+The lead's landing mail (t37 landed as it stood, main 43ae4af65b8599bed82c3db995d1442215cdc460; the list of t38 closes at 1:52 AM MT). The routes: KIT 17 98dc70b1 rides in the sheets' painter's WORLD 17 (or 18); KIT 18 by itself after it (the lead, 12:48 AM MT; the sheets' painter, 12:50 AM MT: "directly").
+
+- THE MERGE: 3331f5351745b0f2ad9515edab13aef4cf3dd03f (origin/main 43ae4af6 into agent/world-kit, no conflict, ASSETS.md merged by git; a merge with the trailer). The branch moves no file the landing made anew (replays/, judged/, config/showcase.json, bots/out/, tests/sound/owed.json, tests/engine-math-owed.json, pipeline/PICTURE-MEMORY.tsv, src/data/: MEASURED by the paths of `git diff --name-only origin/main...HEAD`, none).
+- MEASURED on the merge, nothing beside it on this machine: the kit built anew 188 parts on 183 pictures, 6 by code, 0 lacking, 188 files, 24,425,902 bytes; tsc 0; the quick list 14 files passed, 161 passed, 1 expected fail (the control), 0 failed; `npm run marks` PASS (390 pictures, 390 named by a row).
+- THE WHOLE RUN is the one of 11:30 PM MT on the scratch union of trial/t37 8bfbdb14 with KIT 17's tip 7d30beaa (808 files, 12,115 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo; build 0), before KIT 18; KIT 18 moved one test file and was run alone and in the quick list. No whole run on the landed merge: no file of the landing's is touched.
+- gc is off in this clone (`git config gc.auto 0`), by the lead's rule (3).
+
 ## KIT 18: every test of tests/world/kit/ui_kit.test.ts stands under a named limit; a control at one ms goes red (12:45 to 12:47 AM MT, Dec 4, 2026)
 
 The lead's order of 12:44 AM MT (two tests of the file fell on the runner's own 5,000 ms in three agents' loaded whole runs; "a NAMED limit of its own, at least 60,000 ms ... a control that shows the limit is read (a limit of 1 ms goes red); nothing else moves").
