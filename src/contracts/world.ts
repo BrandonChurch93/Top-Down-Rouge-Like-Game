@@ -642,9 +642,11 @@ export interface FrameStand {
    * The top of what stands, by column: K numbers for K equal strips across the frame's width, left to
    * right; K is the list's length, and a reader reads it there. Each number is where the paint that HIDES
    * begins in that strip, counted down from the frame's top row as a share of the frame's height: 0 = it
-   * begins at the top row; 1 = the strip holds none. Where the columns of one strip differ it is the
-   * LOWEST of their tops (the greatest share), so that what is called standing is never more than what is
-   * painted. A standing picture is taken as whole from that top down to its foot in every strip; its foot
+   * begins at the top row; 1 = the strip holds none. Where the columns of one strip differ the strip's
+   * number is never above the LOWEST of their tops (never less than the greatest of their shares), so that
+   * what is called standing is never more than what is painted: by the floors' builder's rule of 4:24 PM
+   * MT it is the top of the longest run of rows that hide in EVERY column of the strip, 1 where no row
+   * does. A standing picture is taken as whole from that top down to its foot in every strip; its foot
    * is the solid's own ground shape, and nothing of the foot is here.
    * What hides (the alpha it begins at), what a column's top is where its paint is broken (the top of its
    * longest run of hiding px, by the floors' builder's rule of 4:04 PM MT), K and the rounding are the
