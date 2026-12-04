@@ -2,6 +2,19 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 17 (Dec 4, 2026): the real rides' time limit, by the lead's order of 12:34 AM MT; and the contract's cutFrom, ready for the landing
+
+Written at 00:58 MT (24-hour clock, read at the writing).
+
+Code 9fa7c17fef37beaa6cc2999775e3d876fc564a45 (on top of WEAPONS 16): in each of the seventeen real rides, l.16 to l.20 of the file, the one line `const LIMIT = (level.lengthS + level.lengthS) * data.stepHz;` is `const LIMIT = 240_000;`. The old line was a count of steps handed to vitest as milliseconds (72,000 by the accident of the units; the lead's reading, STATED, and two reds under another agent's loaded run named by it: censer.real 87.1 s and plague_mire.real 81.1 s of 72 s). The number is the test's own time limit in milliseconds, the least the order names; it is no number of the game. No expect, no ride and no step limit moves: LIMIT is used nowhere but as the time limit of the `it`s (`rg -n LIMIT tests/sim/weapons/*.real.test.ts`, MEASURED: the one line and the `}, LIMIT);` lines alone).
+The files, all under tests/sim/weapons/: blight_curse.real.test.ts, cathedral_of_dawn.real.test.ts, censer.real.test.ts, cinder_hatchets.real.test.ts, frost_horn.real.test.ts, frostfire_maelstrom.real.test.ts, iron_bulwark.real.test.ts, iron_snares.real.test.ts, plague_mire.real.test.ts, pyre_nova.real.test.ts, rime_glaive.real.test.ts, rune_stones.real.test.ts, saints_ray.real.test.ts, storm_falcons.real.test.ts, stormward_snares.real.test.ts, the_wild_hunt.real.test.ts, thunder_bell.real.test.ts.
+
+The contract's cutFrom (the lead's word of 8:47 PM MT, Dec 3): it is in trial/t37 (src/sim/contract/clip.ts l.79) and not on main as this is written, so it is NOT on the branch yet: `cut` of mutation.ts becomes `return cutFrom(wallsOf(m), x, y, e.pos.x, e.pos.y);` (the import of firstHit goes) in the commit after the merge of the landed main.
+
+MEASURED, THE WHOLE RUN, on a scratch merge (never pushed) of 9fa7c17f with trial/t37 8bfbdb14 AND that one change of mutation.ts laid on it, niced, alone, begun 12:35 AM MT, read done 12:57 AM MT: `npm test` exit 0: 807 files passed of 807; 12,108 tests passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (12,170 in all); vitest's duration 1,305.02 s; tsc 0 errors. `npm run build` exit 0: dist/ holds 3,485 files, 99,157,887 bytes. The 30 facts lines of the 17 real rides: identical to WEAPONS 14's (`sort | cmp`: same). Before it, on that tree: tests/sim/weapons/mutation.test.ts 46 passed.
+
+PICKS: 103 marks in 28 files, none new. NOT DONE: the merge of the landed main, the commit of cutFrom on it and the quick list (at the landing mail); 7 (f); O693.
+
 ## WEAPONS 15 and WEAPONS 16 (Dec 3, 2026): the manager's BUILD-37, 7 (c) and 9 (a), each a rev of its own
 
 Written at 00:33 MT (24-hour clock, read at the writing). Both by the lead's order of 10:48 PM MT; both for t38 or after, nothing of them is in t37. Dec 3 turned to Dec 4 while the runs went; every time below is read from the clock.
