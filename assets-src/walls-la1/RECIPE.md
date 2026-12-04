@@ -1,5 +1,14 @@
 # Recipe: the map wall of Borderland Keep (land 1), WORKING pictures (the first sheet; the second: the mends by script; the third: toward LA1 by script, the gate, the ground past the wall)
 
+## SINCE BUILD-47 (Dec 4, 2026, 6:05 AM MT): IN THE GAME AS A WORKING LOOK. Read this first; what stands below of `part.dev.json` and of "nothing in the game" is the history before it.
+
+- The manifest is `part.json`, in the pack `la1` (the name read from `../floor-la1/part.json`). The pack and its ledger are made by the sheets' builder (`npm run art`); nothing under public/ is placed by hand.
+- `make.py` cuts each run along its length into pieces of at most 1024 px (`cut_run`, `PIECE_MOST_PX`; the sheets' builder's word of 6:18 AM MT): `run_top_0..3.png`, `run_left_0..3.png`, `run_right_0..3.png`, no pixel changed. The whole runs stay beside them for `proof*.py`; no manifest names them. The painter lays the pieces end to end (`src/world/floors/walls.ts`).
+- The two mends of BUILD-47: the fallen blocks are laid no more (`BLOCKS.laid` false; the litter at the foot is the floor's own, laid by the painter); a tower's shade is kept on the field's side of its side wall's face line and thins toward its far end (`TOWER3.shade_fall`).
+- The stills of the wall in the real level: on a scratch union that holds the scene's fill (R80), `node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --gate --own-view --in 3.2,3.0 --out out/work/floors/walls-switch` and `--windows wide --corner right --own-view --in 3.6,3.0`; then `python3 assets-src/walls-la1/proof4.py out/work/floors/walls-switch <the right corner's still before the mends>` writes the three JPEG of quality 92 and `proof/fourth-stills.json`.
+- Made again: `python3 assets-src/walls-la1/make.py`; `--check` says "all as made".
+
+
 WORKING pictures, not approved. Nothing of this folder is in the game or in the pack: no `part.json` (the manifest is named `part.dev.json`, so that the packer, which takes a folder by its `part.json`, does not take this one), no code of the game names the painter. By the lead's order of Dec 4, 2026, 1:06 AM MT: "nothing goes into the game, the pack or the register before my word on the sheet and the manager's word on the look". THE REGISTER, since the lead's word of Dec 4, 2026, 3:41 AM MT (the manager's BUILD-43, 7: each take that is kept has its row in ASSETS.md, generated and by which model, before it lands): the four takes have each a row at the end of the table Pictures of ASSETS.md, as working pictures, not approved; still no file of the game loads a wall picture until the manager's word.
 
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
