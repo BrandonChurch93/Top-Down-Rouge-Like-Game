@@ -1,5 +1,96 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 5:46 AM MT. THE GATE (agent/enemies-gate, for the gates' trial, right behind the walls' trial): the Plunderer leaves a walled field by a gate
+
+MANIFEST NOT MOVED. CODE TIP (the hand-in is this report's commit over it): the merge 8e7ba4187b82a1946b0ffea9e7173d1af0d785a8 = the gate's code 868d2bcf
+(over the rider-field's gates fbb7aaa5, which holds the contract's gate words 357edf87) with the walls' trial
+origin/trial/tw bc913752 (main cdde0066 and the eight revs of the walls' trial, my 02746303 among them) merged
+by the lead's order of 5:19 AM MT. One conflict, src/sim/enemies/plunderer.ts's head comment, settled by
+hand: the gate's lines, then the l.492 way-out paragraph; "NOT BUILT: the escape gates" dropped; no code
+differs. It lands only behind the walls' rev and with A's and B's gates. Files of mine: `src/sim/enemies/plunderer.ts`,
+`src/sim/enemies/index.ts`, `src/sim/director/index.ts`, `src/sim/director/plan-of-level.ts`; tests
+`tests/sim/enemies/gate.test.ts` (new, 18), `tests/sim/director/walls.test.ts`, `walls-ride.test.ts`,
+`walled-levels.test.ts`, `minute-live.test.ts`. No expect of `tests/sim/enemies/plunderer-wayout.test.ts`
+(the helper's) is moved.
+
+### What it holds, a thing a line (ENEMIES-behaviours.md l.488; BALANCE-feel.md l.307)
+
+1. THE GATE PICKED (`pickGate`): "Prefer reachable gates on the half away from the rider, then the shortest
+   legal path, then gate authoring order. If all gates on that half are blocked, select the nearest reachable
+   gate on the other half without crossing the rider's body"; none where no gate is reachable.
+2. THE FLIGHT (`gateStep`): toward the picked gate's mouth; with none reachable "along clear floor away from
+   the rider", asked anew every tick.
+3. THE CLOCK: "Do not escape before that clock expires": until `gold_runner_escape_s` is over a gate stops
+   him as it stops every ground body. "If at a gate early, take the open tangent that increases distance from
+   the rider and turn back when eligible": he runs on along the wall from the rider, and makes for a gate
+   again when his clock is over.
+4. THE CROSSING: once eligible a gate is not among his solids (the contract's `stopsGround(solid, GATE_PASSER)`,
+   handed for him alone), the hold by bounds leaves open the side of the gate he stands in, and the escape
+   ends on the tick his middle is past the bound's line within the opening (`gatePass`, `heldByBounds`): the
+   escape beat is sent and he is taken off in that same tick, so no tick ends with a body past a wall.
+5. NO OTHER WAY OUT: between walls he is not taken by the far removal (l.29) and not by "off the camera"
+   (the Open Field's end); the Open Field's flight and its end are as they were (plunderer.test.ts and the
+   helper's plunderer-wayout.test.ts unmoved, green).
+6. THE DIRECTOR: sendGold's walled line and `goldNotHeld` are dropped: he is sent on a level with walls as on
+   any other, strictly inside them (spawnPlace), his event said; `goldRunner.walled` is sent no more (the
+   word `walled` of eventNotHeld has no sender now); the lesson's beat is back on the level that first meets
+   him (LA1.6).
+
+### MEASURED
+
+- WHOLE RUN, ALONE (nothing beside it on my machine but git and reading), 5:20 to 5:45 AM MT, on the
+  never-pushed union a26f7154 = 8e7ba418 + A's agent/contract-gate 8a2a5d2e + B's agent/rider-field-gates
+  3c39527c (the tips the lead's mail of 5:19 AM names; B's newer d6cfe3d3 was NOT in it): `npm test` 885
+  files passed of 885, 13,252 passed, 0 failed, 6 expected fail, 52 skipped, 13 todo (1,501 s); `tsc` 0
+  (in npm test, and alone before it); `npm run build` exit 0.
+- In that run: tests/sim/enemies/gate.test.ts 18 of 18; tests/sim/director/walls-ride.test.ts 5 of 5: LA1.6
+  ridden, gold runners born 1, out by a gate 1, out elsewhere 0; LA1.6 walked 600 s, born 2, out by a gate
+  2, out elsewhere 0; in both: born in a wall 0, bodies past a wall 0, shut out 0, events not held {};
+  LA1.5 (a Bridge, no Plunderer in its roster): gold runners born 0. tests/sound/owed.test.ts 6 of 6.
+- THE STORED RIDES ON trial/tw: all 9 are REFUSED there as rides of another data set (the data set moved in
+  the walls' trial; `node tools/replay.mjs` on a26f7154, 5:45 AM: 0 of 9, each ReplayDataSetError), and
+  walls-ride's stored-ride test says "REFUSED ..., NOT JUDGED here" and passes. So no stored ride can be
+  judged on this union until the capture's rides stand.
+- DOES THE GATE'S REV MOVE A STORED RIDE: MEASURED on 868d2bcf alone (3:40 to 4:03 AM MT, `npm run replay`):
+  7 of 7 PASS, the 7 that stood then. STATED by reading for the 9 of now: every stored ride is LA1.1, an
+  Open Field with no wall and no gate, and the director's change touches a walled level alone.
+- PICK marks of mine on 8e7ba418: 152 in 22 files; 8 are this rev's.
+
+### RED FIRST
+
+- c7d6d6e4 (red), then 868d2bcf: tests/sim/enemies/gate.test.ts on the tree without the rules: 15 of 18 red (the 3 green: the
+  Courtyard hands its gates on; with a ridge before every gate he runs from the rider; an ordinary ground
+  body is held at a gate). With the rules: 18 of 18.
+- 2c5f9438 (red): the director's tests on the tree without the rules: 4 of 69 red in walls.test.ts, walled-levels.test.ts,
+  minute-live.test.ts, and the walked LA1.6 of walls-ride.test.ts red ("gold runners born 0", `goldRunner.walled` 1).
+
+### PICKS of this rev (each marked PICK in the code, with its line of the plan and how to undo it)
+
+1. plunderer.ts `gateReach`: l.488 names "reachable gates" and no reach: every gate of a Courtyard, and on a
+   Bridge those within the walls' width and one gate spacing.
+2. plunderer.ts `pickGate`: "legal path" is the straight way to the gate's mouth clear of the floor's solids
+   (props, pillars, barriers).
+3. plunderer.ts `pickGate`: "the half away from the rider" is cut at the body's own place, across the line
+   from the rider to it.
+4. plunderer.ts `gateStep`: "at a gate" is one step from its mouth.
+5. plunderer.ts `gateStep`: a body that came to a gate early only keeps away from the rider until its clock
+   is over (bag `early`). On a Bridge this is a run along the parapet for the rest of the clock (MEASURED in
+   the bed: a standing rider, x -36 to -108 in 20 s), and he leaves by the gate nearest then.
+6. plunderer.ts `clearStep`: where no step leaves him farther from the rider (a corner, the rider before him)
+   he stands.
+7. plunderer.ts: until he is first seen he runs at the rider (as before); between walls the kick's flee
+   bearing is the straight way from the rider.
+8. enemies/index.ts: the far removal (l.29) does not take a Plunderer between walls.
+
+### NOT DONE, and what is said plainly
+
+- "Show the departure through the threshold if the gate is visible" (l.488) is the scene's: the rules send
+  the escape beat (`enemyBeat` beat `escape`) on the tick he crosses, with no word more for a picture.
+- A pillar or prop that the window does not hold (off the view) stops no body, him neither (as built for
+  every body); the gate's pick asks the field for the floor's solids near him (`field.solidsNear`).
+- `walledLevel` of the director (plan.ts) is read by no rule now; it is kept, and held equal to the field's,
+  for the tests that name a walled level.
+
 ## Dec 4, 2026, 4:27 AM MT. THE WALLS (agent/enemies-walls, for the walls' trial, not t38): the enemies' and the director's rules at a wall
 
 MANIFEST NOT MOVED. On 7eab6b62 (the handed-in agent/enemies), the rider-field's 32295f08 and the contract's a5513d97, merged. The

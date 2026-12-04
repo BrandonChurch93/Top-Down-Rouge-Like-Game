@@ -193,53 +193,38 @@ describe('the walls\' seam: an arrival with no legal place defers', () => {
     expect(bed.state.director.heldElites).toEqual([]);
   });
 
-  // The lead's pick of Dec 3, 2026, 11:29 PM MT, on the manager's word (BUILD-39 3 (d): "no copy for Brandon's
-  // play goes up with a Plunderer pressed to a wall"): "in the walls' rev the Plunderer is not sent on a
-  // walled level until the gates' rev lands".
-  // The manager's ruling BUILD-40, point 3 (Dec 4, 2026): "No gold runner where the level has walls and no
-  // gold event said there until the gates ride with him; his row NOT HELD on those levels and said so."
-  it('a gold runner is not sent on a level with walls, though every arc is open: no runner, no beat, no event said, and his row is counted not held once, on the tick his first time falls due', () => {
+  // THE GATE'S REV (the lead's order of Dec 4, 2026, 12:18 AM MT: "sendGold's line and test dropped, beat
+  // back on level 6"): the gates ride with him (ENEMIES-behaviours.md l.488), so a level with walls sends
+  // him as any other, strictly inside its walls, and no row of his is counted not held.
+  it('a gold runner is sent on a level with walls, strictly inside them, at his first time: the event is said, his lesson\'s beat begins, and nothing is counted not held', () => {
     const id = IDS.find((x) => goldRunner(data, data.level(x)) !== null)!;
     const level = data.level(id);
     const runner = goldRunner(data, level)!;
+    expect(goldLessonLevel(data, level.landCode)).toBe(level.level);
     const bed = makeBed({ start: { level: id } });
     bed.steps(1);
     noEvents(bed);
-    // A Courtyard's walls round the start: the screen lies inside them, and places off it too (without the
-    // rule he is sent here on the first tick of his time).
+    // A Courtyard's walls round the start: the screen lies inside them, and places off it too.
     bed.state.field.bounds = { x0: 0 - COURT, y0: 0 - COURT, x1: COURT, y1: COURT };
     const own = ownOf(bed.state);
-    const key = notHeldKey(GOLD_EVENT, 'walled');
     const times = goldTimesS(level);
-    expect(times.length).toBeGreaterThan(1);
     const from = bed.events.length;
     const runners = (): Enemy[] => mine(bed.state).filter((e) => e.body === runner.id);
     const said = (): number => bed.events.slice(from).filter((e) => e.type === 'eventStarted' && e.kind === GOLD_EVENT).length;
-    // Before his first time: nothing is counted.
+    // Before his first time: none.
     bed.state.clock.wave = bed.sim.ctx.ticks(times[0]!) - second(bed);
     bed.steps(second(bed) - 1);
-    expect(own.notHeld?.[key]).toBeUndefined();
-    expect(saidNotHeld(bed)?.[key]).toBeUndefined();
-    bed.steps(1 + 1);
-    expect(own.notHeld?.[key]).toBe(1);
-    expect(saidNotHeld(bed)?.[key]).toBe(1);
-    bed.steps(second(bed));
-    // And once for the level: his second time counts nothing more.
-    bed.state.clock.wave = bed.sim.ctx.ticks(times[1]!);
-    bed.steps(second(bed));
-    expect(own.notHeld).toEqual({ [key]: 1 });
-    expect(saidNotHeld(bed)).toEqual({ [key]: 1 });
     expect(runners()).toEqual([]);
-    expect(own.gold?.sent ?? 0).toBe(0);
     expect(said()).toBe(0);
-    expect(own.eventBeatUntil).toBeUndefined();
-    expect(own.lessonRole).toBeUndefined();
-    // The control: with no walls he comes on the next tick.
-    open(bed);
-    bed.steps(1);
+    bed.steps(1 + 1);
     expect(runners().length).toBe(1);
+    const e = runners()[0]!;
+    expect(insideBounds(bed.state.field.bounds, e.pos.x, e.pos.y, e.radius)).toBe(true);
     expect(own.gold?.sent).toBe(1);
     expect(said()).toBe(1);
+    expect(own.lessonRole).toBe(e.role);
+    expect(own.notHeld).toBeUndefined();
+    expect(saidNotHeld(bed)).toBeUndefined();
   });
 
   it('on an Open Field a gold runner\'s row is held: nothing is counted not held', () => {
@@ -255,8 +240,9 @@ describe('the walls\' seam: an arrival with no legal place defers', () => {
     expect(saidNotHeld(bed)).toBeUndefined();
   });
 
-  it('the level of his lesson is the first, from his first meeting, whose map lays no wall, in each of his lands', () => {
+  it('the level of his lesson is the level whose roster first meets him, walls or none, in each of his lands', () => {
     let lands = 0;
+    let walled = 0;
     for (const land of levels) {
       const first = land.levels.map((l) => data.level(levelId({ land: land.number, level: l.level }))).find((l) => goldRunner(data, l) !== null);
       if (!first) {
@@ -264,12 +250,12 @@ describe('the walls\' seam: an arrival with no legal place defers', () => {
         continue;
       }
       lands += 1;
-      const lesson = goldLessonLevel(data, first.landCode)!;
-      expect(lesson).toBeGreaterThanOrEqual(first.level);
-      expect(walledLevel(lesson)).toBe(false);
-      for (let n = first.level; n < lesson; n++) expect(walledLevel(n), `${first.landCode} level ${n}`).toBe(true);
+      expect(goldLessonLevel(data, first.landCode)).toBe(first.level);
+      if (walledLevel(first.level)) walled += 1;
     }
     expect(lands).toBeGreaterThan(0);
+    // The rule is seen at work: a land's first level with him has walls.
+    expect(walled).toBeGreaterThan(0);
   });
 
   it('a file whose first place is no legal one is not born, and no number of a file is spent', () => {
