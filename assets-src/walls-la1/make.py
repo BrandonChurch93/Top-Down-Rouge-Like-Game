@@ -31,7 +31,7 @@ Needs Python 3 with Pillow and numpy.
 import hashlib, io, json, math, os, subprocess, sys
 sys.dont_write_bytecode = True
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
@@ -157,6 +157,26 @@ TOWER3 = {'wide_l': 1.8, 'courses': 5, 'shade_fall': 0.8}
 # beside two rows of paving read as a path (the manager's word). Of the second parapet's stubs `in_drop` are
 # gone (their upper half taken, never two neighbours). The right run is the left's ring moved along by
 # `right_move` of its length with its own stubs gone: its side of the take's painted stub shadows faces the field.
+# (l) THE SIDE WALLS' GATES (game-plan/BALANCE-feel.md l.307: the Walled Courtyard's gates stand "centred on its
+# four walls"; the lead's word of Dec 4, 2026, 7:36 AM MT: "the side walls' gates by script from the upper gate,
+# one take only if a side-on gate cannot be made of it"). BY SCRIPT, NO TAKE. A side wall is seen from above,
+# so its gate is seen from above too, by side_gate_bay() and side_gate_iron():
+#  - the bay in the run's middle, as wide along the run as the upper gate's (GATE_SETTING): the wall's top taken
+#    away and a sill laid through the wall's depth: the take's own course of flags at its own size, laid as
+#    often as the depth takes, each moved along the run ('sill_move' of the bay), a little paler than the walk ('sill_light':
+#    a threshold in the light, and the ground the gate's shade is read on);
+#  - a pier at each end: the take's own stub with the stones beside it ('pier_margin_px' of GATE), laid across
+#    the wall's whole depth as often as it takes, each over the one before;
+#  - the iron, the upper gate's own (GATE's tones, its bars' count and step): the leaves' top rail seen from
+#    above, a line along the sill's middle from pier to pier, a point where each bar's spear stands
+#    ('point_px'), a stile at each pier and two in the middle. Seen from above a gate that stands is its own
+#    edge and no more; what tells the line as BARS STANDING is the shade they throw:
+#  - the gate's shade, thrown as this wall's own shade on the field is (SHADE: across the wall by 'per_height'
+#    of what stands, down the run by 'lean' of that), by side_gate_shade() on the scaled run: a line for each
+#    bar and stile, a line for each rail ('rails': shares of the leaves' height; 'high': the leaves' height as
+#    a share of a stub's), 'shade_px' wide, as deep as the wall's own shade; it lies on the lit sill and, on the
+#    left wall, runs on into the field where the bay lets the light through the wall's shade.
+SIDE_GATE = {'sill_light': 1.1, 'sill_move': 0.5, 'point_px': 7, 'high': 1.0, 'rails': (0.1, 0.55, 1.0), 'shade_px': 4}
 SIDE = {'bite_share': 0.3, 'salt': 'walls-la1 side', 'lip_px': 3, 'edge_alpha': 0.75, 'edge_l': 0.07, 'in_move': 0.5, 'in_drop': 0.36, 'right_move': 0.43}
 
 
@@ -647,7 +667,7 @@ def gate_bars(strip, g):
     rail_at(lambda x: sill - rail - 7)
     for xc in (x_l + rail / 2.0, x_r - rail / 2.0, mid - GATE['bar_px'] / 2.0 - 0.5, mid + GATE['bar_px'] / 2.0 + 0.5):
         bar(xc, rail if xc < x_l + rail or xc > x_r - rail else GATE['bar_px'] + 1, spear=False)
-    return out, {'bars': n - 1, 'top_rows_px': [top_at(mid), top_at(x_l)]}
+    return out, {'bars': n - 1, 'top_rows_px': [top_at(mid), top_at(x_l)], 'iron_first_row_px': int(top_at(mid) - GATE['spear_px'])}
 
 
 def weathered(rgba, top_of, salt):
@@ -845,7 +865,8 @@ def second_parapet(strip, src, line_rgb, salt):
 #  - The parapet stands on the walk's outer edge: the merlons (some taken away by 'drop_salt') and the low
 #    course between them; a merlon's upper part lies over the walk's last rows.
 #  - Under it the face: the upper run's ledge and the courses under it, then the weeds and the thrown shade.
-#  - The gate's bay in the middle as the upper run's: piers and bars over the wall's whole depth, no walk.
+#  - The gate's bay in the middle: see 'gate' below (until WALLS 5 it was the upper run's bay as it is: piers
+#    and bars over the wall's whole depth, no walk).
 #  - 'face_more' False: the face is the take's own (the upper run's is made higher); with two bands of walk
 #    the whole wall and 'ground_least_L' of the ground past it lie inside what the camera shows past a wall
 #    (OVERSCAN_SETTING; asserted in build()).
@@ -858,10 +879,19 @@ def second_parapet(strip, src, line_rgb, salt):
 #    joints quieter than the courses', no block's lit top and dark face), 'moss_kept' (the share of the take's
 #    own moss left on it: none hangs down a top), 'shade_px' and 'shade_depth' (a thin shade on the walk
 #    along the parapet that rises from it, in the take's px).
+#  - 'gate' (the manager's BUILD-53 by the lead's mail of Dec 4, 2026, 8:47 AM MT: "the gate's bars rise over the
+#    walk, so the lower gate reads as the upper gate's picture laid on"): the lower wall is seen from above and
+#    from its back, so its gate stands in its OUTER face, past the walk: in the bay the walk's place is a sill
+#    through the wall's depth (the take's own flags, not made a top, 'sill_light' of their light, a dark line
+#    and 'step_px' of shade where the walk's cut ends stand over it); a pier is a merlon of the parapet with
+#    the walk before it, as every merlon of this run is; the iron is the upper gate's own by gate_bars(), its
+#    top rail as far under the lower parapet's low course as the upper gate's is under the upper's, so no iron
+#    rises over the parapet's tops and none over the walk but where a merlon does.
 #  - 'in_part': False until the sheet is answered: the pictures are made and kept in the folder, and no
 #    manifest names them (`--lower` on the command line names them in part.json, for the sheet's stills alone).
 LOWER = {'in_part': True, 'order': (1, 2, 0), 'walk_bands': 2, 'walk_moves': (0.43, 0.17), 'face_more': False, 'ground_least_L': 0.25, 'lip_px': 3,
-         'top': {'paler': 1.14, 'sat': 0.82, 'dark_kept': 0.4, 'light_kept': 0.6, 'moss_kept': 0.0, 'shade_px': 9, 'shade_depth': 0.5}, 'drop_salt': 'walls-la1 run_low', 'wear_salt': 'low'}
+         'top': {'paler': 1.14, 'sat': 0.82, 'dark_kept': 0.4, 'light_kept': 0.6, 'moss_kept': 0.0, 'shade_px': 9, 'shade_depth': 0.5}, 'drop_salt': 'walls-la1 run_low', 'wear_salt': 'low',
+         'gate': {'sill_light': 1.0, 'step_px': 9, 'step_depth': 0.5}}
 
 def as_top(rows, pick):
     """The pick LOWER['top'] on the walk's rows (the take's px): the flags of a face made the flags of a top."""
@@ -887,6 +917,102 @@ def shade_by(canvas, piece, y, pick):
     on[y:y + piece.shape[0]] = (piece[..., 3] >= SOLID) * 255
     soft = np.asarray(Image.fromarray(on).filter(ImageFilter.GaussianBlur(pick['shade_px'] / 2.0)), np.float32) / 255.0
     canvas[..., :3] = np.clip(canvas[..., :3] * (1.0 - pick['shade_depth'] * np.clip(soft * 2.0, 0.0, 1.0))[..., None] + 0.5, 0, 255).astype(np.uint8)
+
+
+def side_gate_bay(strip, src, ppl_t, line_rgb):
+    """The pick SIDE_GATE's bay on a side run (the wall along x, its outer side at row 0; `src`: the take's ring,
+    whose paving and stubs are laid): the sill through the wall's depth and a pier at each end."""
+    hgt, w = strip.shape[:2]
+    half = setting(GATE_SETTING) / 2 * ppl_t
+    x_l, x_r = int(round(w / 2 - half)), int(round(w / 2 + half))
+    r_stub, _, r_inner = side_rows(src)
+    ms, full = spans(src)
+    out = strip.copy()
+    # The sill: the take's own course of flags at its own size, laid across the wall's depth as often as it
+    # takes, each course moved along the run by the pick's share of the bay so that no joint runs through.
+    rows = hgt - full
+    band = r_inner - (r_stub + 2)
+    sill = np.concatenate([np.roll(src, -int(round(j * SIDE_GATE['sill_move'] * (x_r - x_l))), axis=1)[r_stub + 2:r_inner, x_l:x_r] for j in range(int(math.ceil(rows / band)))], axis=0)[:rows].copy()
+    sill[..., :3] = np.clip(sill[..., :3].astype(np.float32) * SIDE_GATE['sill_light'] + 0.5, 0, 255).astype(np.uint8)
+    sill[..., 3] = 255
+    out[:, x_l:x_r] = 0
+    out[full:, x_l:x_r] = sill
+    for r in (full, full + 1, hgt - 2, hgt - 1):
+        out[r, x_l:x_r, :3] = line_rgb
+    sh = r_stub + 2
+    n = max(2, int(math.ceil(hgt / sh)))
+    piers = []
+    for side, at in (('first', x_l), ('last', x_r)):
+        i = 1 + int(share_of('walls-la1 side gate', side) * (len(ms) - 2))
+        while piers and piers[0]['stub'] == i: i = (i + 1) % len(ms)
+        m0, m1 = ms[i][0] - GATE['pier_margin_px'], ms[i][1] + GATE['pier_margin_px']
+        pw = m1 - m0
+        to = at - pw if side == 'first' else at
+        out[:, to:to + pw] = 0
+        for j in range(n):
+            over(out, src[:sh, m0:m1], to, int(round(j * (hgt - sh) / (n - 1))))
+        for cx in (to, to + 1, to + pw - 2, to + pw - 1):
+            col = out[:, cx, 3] >= SOLID
+            out[col, cx, :3] = line_rgb
+        piers.append({'side': side, 'stub': int(i), 'from_px': [int(m0), int(m1)], 'at_px': [int(to), int(to + pw)], 'laid': n})
+    return out, {'x_l': x_l, 'x_r': x_r, 'rows_px': [int(full), int(hgt)], 'piers': piers, 'wide_L': round((x_r - x_l) / ppl_t, 4)}
+
+
+def side_gate_iron(strip, g):
+    """The pick SIDE_GATE's iron on a made, cast side run: the leaves' top rail seen from above with a point
+    for each bar's spear. Opaque iron; the sill stays the take's paving. Its shade: side_gate_shade()."""
+    out = strip.copy()
+    iron = {k: np.array(v, np.uint8) for k, v in GATE['iron'].items()}
+    x_l, x_r = g['x_l'], g['x_r']
+    r0, r1 = g['rows_px']
+    rc = (r0 + r1) // 2
+    n = 2 * max(2, int(round((x_r - x_l) / (2.0 * GATE['bar_step_px']))))
+    bars = [x_l + k * (x_r - x_l) / n for k in range(1, n) if k != n // 2]
+    def tone(i, m):
+        return 'line' if i in (0, m - 1) else 'light' if i <= max(1, m // 4) else 'dark' if i >= m - 1 - max(1, m // 4) else 'mid'
+
+    def block(xc, along, across):
+        """A piece of iron seen from above, `along` px along the run and `across` px across it, about xc on the rail."""
+        x0, y0 = int(round(xc - along / 2.0)), int(round(rc - across / 2.0))
+        for i in range(across):
+            for j in range(along):
+                x = x0 + j
+                if x_l <= x < x_r: out[y0 + i, x] = [*iron['line' if j in (0, along - 1) else tone(i, across)], 255]
+
+    rail = GATE['rail_px']
+    block((x_l + x_r) / 2.0, x_r - x_l, rail)
+    for xc in bars: block(xc, SIDE_GATE['point_px'], rail + 4)
+    for xc in (x_l + rail / 2.0, x_r - rail / 2.0, (x_l + x_r) / 2.0 - rail / 2.0 - 1, (x_l + x_r) / 2.0 + rail / 2.0 + 1):
+        block(xc, rail, rail + 8)
+    return out, {'bars': len(bars), 'rail_row_px': int(rc), 'bars_px': [round(float(b), 1) for b in bars], 'rail_px': int(rail)}
+
+
+def side_gate_shade(wall, g, k, stub_high, field_px, shade_rgb):
+    """The shade of a side wall's gate on the scaled run `wall` (the run along y, x across the wall, the take's
+    px times `k`): thrown toward +x by SHADE['per_height'] of the leaves' height (SIDE_GATE['high'] of
+    `stub_high`, a stub's height in the run's px) and down the run by SHADE['lean'] of that. Returns the wall
+    with the shade on its sill and the shade's alpha on the `field_px` columns past the wall's last column."""
+    hgt, wide = wall.shape[:2]
+    kx = wide / g['rows_px'][1]
+    y0, y1 = g['x_l'] * k, g['x_r'] * k
+    xc = g['rail_row_px'] * kx + g['rail_px'] * kx / 2.0
+    deep = SHADE['per_height'] * SIDE_GATE['high'] * stub_high
+    mask = Image.new('L', (wide + field_px, hgt), 0)
+    d = ImageDraw.Draw(mask)
+    for yb in [y0, *[b * k for b in g['bars_px']], (y0 + y1) / 2.0, y1]:
+        d.line([(xc, yb), (xc + deep, yb + SHADE['lean'] * deep)], fill=255, width=SIDE_GATE['shade_px'])
+    for share in SIDE_GATE['rails']:
+        d.line([(xc + deep * share, y0 + SHADE['lean'] * deep * share), (xc + deep * share, y1 + SHADE['lean'] * deep * share)], fill=255, width=SIDE_GATE['shade_px'])
+    m = np.asarray(mask.filter(ImageFilter.GaussianBlur(0.6)), np.float32) / 255.0
+    m[:, :int(math.ceil(xc))] = 0
+    m[:int(math.ceil(y0)) + 2, :wide] = 0                                # on the wall it lies on the sill alone: a pier stands higher
+    m[int(y1) - 2:, :wide] = 0
+    a = SHADE['alpha'] * m
+    out = wall.copy()
+    on = (out[..., 3] >= SOLID)[..., None]
+    aw = a[:, :wide, None]
+    out[..., :3] = np.where(on, np.clip(out[..., :3] * (1.0 - aw) + np.array(shade_rgb, np.float32) * aw + 0.5, 0, 255), out[..., :3]).astype(np.uint8)
+    return out, a[:, wide:], {'shade_deep_px': round(deep, 1), 'shade_lean_px': round(SHADE['lean'] * deep, 1), 'shade_from_px': round(xc, 1), 'shade_lines': len(g['bars_px']) + 3 + len(SIDE_GATE['rails'])}
 
 
 # The longest a piece of a run may be along the run, in px: the sheets' builder's word of Dec 4, 2026, 6:18 AM MT
@@ -1056,8 +1182,14 @@ def build():
     bit, bites = bitten(joined_l, line_l)
     bit, bites['second_parapet'] = second_parapet(bit, joined_l, line_l, SIDE['salt'] + ' left')
     k_l = run_px / joined_l.shape[1]
+    # The gate's bay goes through the same making on its own and is laid into the run from pier to pier: the
+    # shares the making reads are the whole wall's, so no stone outside the bay is changed by the gate.
+    bay, gate_l = side_gate_bay(bit, joined_l, joined_l.shape[1] / run_l, line_l)
+    bay = worn(cast_both(bay, bit)[0], None, 'left')
     cast_left, la1_left = cast_both(bit)
     cast_left = worn(cast_left, None, 'left')
+    cast_left[:, gate_l['piers'][0]['at_px'][0]:gate_l['piers'][1]['at_px'][1]] = bay[:, gate_l['piers'][0]['at_px'][0]:gate_l['piers'][1]['at_px'][1]]
+    cast_left, iron_l = side_gate_iron(cast_left, gate_l)
     left = scaled(np.ascontiguousarray(np.transpose(cast_left, (1, 0, 2))), int(round(cast_left.shape[0] * k_l)), run_px)
     # Its inner edge: a lit lip inside its own outline.
     lip = left[:, -2 - SIDE['lip_px']:-2, :3].astype(np.float32)
@@ -1067,14 +1199,18 @@ def build():
     wall_high = hw - int(round(breaches['rows_px']['low_course_top'] * k))
     high_l = np.full(run_px, wall_high, np.float32)
     for a, b in ms_l: high_l[int(a * k_l):int(b * k_l)] = hw
+    high_l[int(gate_l['x_l'] * k_l):int(gate_l['x_r'] * k_l)] = 0                       # the gate's bay throws none; its piers a stub's
+    for pier in gate_l['piers']: high_l[int(pier['at_px'][0] * k_l):int(pier['at_px'][1] * k_l)] = hw
     n_l = int(math.ceil(SHADE['per_height'] * hw)) + 2
     sh_l = thrown_shade(high_l, n_l).T                                   # along y, thrown along x
+    left, gate_field, shade_gl = side_gate_shade(left, {**gate_l, **iron_l}, k_l, hw, n_l, shade_rgb)
+    sh_l = np.maximum(sh_l, gate_field)
     edge_px = max(2, int(round(SIDE['edge_l'] * ppl)))
     sh_l[:, :edge_px] = np.maximum(sh_l[:, :edge_px], SIDE['edge_alpha'])
     fl = np.zeros((run_px, n_l, 4), np.uint8); fl[..., :3] = shade_rgb; fl[..., 3] = np.clip(sh_l * 255 + 0.5, 0, 255).astype(np.uint8)
     files['run_left.png'] = np.concatenate([left, fl], axis=1)
     anchor_left = [float(left.shape[1]), 0.0]
-    facts['run_left'] = {'cols': cols, 'merlons_px': starts, 'period_px': int(period_l), 'steps_a_period': steps_l, 'first_painted_px': lowest, 'joins': joins, 'bitten': bites, 'toward_la1': la1_left, 'is': read_back(left),
+    facts['run_left'] = {'cols': cols, 'merlons_px': starts, 'period_px': int(period_l), 'steps_a_period': steps_l, 'first_painted_px': lowest, 'joins': joins, 'bitten': bites, 'gate': {**gate_l, **iron_l, **shade_gl, 'setting': GATE_SETTING, 'pick': {k_: (list(v) if isinstance(v, tuple) else v) for k_, v in SIDE_GATE.items()}}, 'toward_la1': la1_left, 'is': read_back(left),
                          'scale': round(k_l, 6), 'wall_px': [int(left.shape[1]), int(left.shape[0])], 'px': [int(left.shape[1] + n_l), int(left.shape[0])], 'step_L': round(run_l / (3 * steps_l), 4), 'depth_L': round(left.shape[1] / ppl, 4),
                          'foot_px': int(n_l), 'foot_L': round(n_l / ppl, 4), 'edge_px': edge_px}
 
@@ -1082,15 +1218,20 @@ def build():
     moved_r = int(round(SIDE['right_move'] * joined_l.shape[1]))
     right_t, bands_r = second_parapet(np.roll(joined_l, moved_r, axis=1), joined_l, line_l, SIDE['salt'] + ' right')
     bands_r['ring_moved_px'] = moved_r
+    bay, gate_r = side_gate_bay(right_t, joined_l, joined_l.shape[1] / run_l, line_l)
+    bay = worn(cast_both(bay, joined_l)[0], None, 'right')
     cast_right, la1_right = cast_both(right_t, joined_l)
     cast_right = worn(cast_right, None, 'right')
+    cast_right[:, gate_r['piers'][0]['at_px'][0]:gate_r['piers'][1]['at_px'][1]] = bay[:, gate_r['piers'][0]['at_px'][0]:gate_r['piers'][1]['at_px'][1]]
+    cast_right, iron_r = side_gate_iron(cast_right, gate_r)
     right = scaled(np.ascontiguousarray(np.transpose(cast_right, (1, 0, 2))), int(round(cast_right.shape[0] * k_l)), run_px)
+    right, _, shade_gr = side_gate_shade(right, {**gate_r, **iron_r}, k_l, hw, 0, shade_rgb)
     lip = right[:, 2:2 + SIDE['lip_px'], :3].astype(np.float32)
     right[:, 2:2 + SIDE['lip_px'], :3] = np.clip(lip * 1.22 + 6, 0, 255).astype(np.uint8)
     fr_ = np.zeros((run_px, edge_px, 4), np.uint8); fr_[..., :3] = shade_rgb; fr_[..., 3] = int(SIDE['edge_alpha'] * 0.6 * 255)
     files['run_right.png'] = np.concatenate([fr_, right], axis=1)
     anchor_right = [float(edge_px), 0.0]
-    facts['run_right'] = {'from': TAKE_LEFT, 'made': bands_r, 'toward_la1': la1_right, 'is': read_back(right), 'scale': round(k_l, 6), 'wall_px': [int(right.shape[1]), int(right.shape[0])],
+    facts['run_right'] = {'from': TAKE_LEFT, 'made': bands_r, 'gate': {**gate_r, **iron_r, **shade_gr, 'setting': GATE_SETTING}, 'toward_la1': la1_right, 'is': read_back(right), 'scale': round(k_l, 6), 'wall_px': [int(right.shape[1]), int(right.shape[0])],
                           'px': [int(right.shape[1] + edge_px), int(right.shape[0])], 'depth_L': round(right.shape[1] / ppl, 4), 'edge_px': edge_px}
 
     # ------------------------------------------------------------------------------------------------
@@ -1179,31 +1320,52 @@ def build():
     # bound's line): where the bands fall short of that, they are stretched to it.
     deep = max(LOWER['walk_bands'] * cap_h, l0 + cap_h)
     assert deep >= l0, (deep, l0)
-    low = np.zeros((deep + (parapet.shape[0] - l0) + face.shape[0], cast_w.shape[1], 4), np.uint8)
     walk_rows = np.concatenate([np.roll(cap, int(round(LOWER['walk_moves'][i] * cap.shape[1])), axis=1) for i in range(LOWER['walk_bands'])], axis=0)
     if walk_rows.shape[0] != deep:                     # in the take's own px, before the run is brought down to the game's
         pre_w = premul(walk_rows)
         walk_rows = unpremul(np.clip(np.stack([np.asarray(Image.fromarray(pre_w[..., c]).resize((walk_rows.shape[1], deep), Image.LANCZOS)) for c in range(4)], axis=2), 0, 255))
+    flags_rows = walk_rows.copy()                      # the flags as the take has them: the gate's sill
     walk_rows, topped = as_top(walk_rows, LOWER['top'])
-    low[:deep] = walk_rows
-    shade_by(low, parapet, deep - l0, LOWER['top'])
-    low[:2, :, :3] = line_b; low[:2, :, 3] = 255
-    lip = low[2:2 + LOWER['lip_px'], :, :3].astype(np.float32)
-    low[2:2 + LOWER['lip_px'], :, :3] = np.clip(lip * 1.22 + 6, 0, 255).astype(np.uint8)
-    over(low, parapet, 0, deep - l0)
-    low[deep - l0 + parapet.shape[0]:] = face
-    # The gate's bay: the upper run's own way (piers, sill, bars) over the wall's whole depth, its foot on the face's foot.
+
+    def as_lower(cast):
+        """A made, cast piece of the upper run's layout laid as the lower wall is seen: the walk, the parapet over
+        the walk's last rows, the face under it."""
+        par, fac = cast[:l1 + 1], cast[l2 + 1:]
+        out = np.zeros((deep + (par.shape[0] - l0) + fac.shape[0], cast.shape[1], 4), np.uint8)
+        out[:deep] = walk_rows
+        shade_by(out, par, deep - l0, LOWER['top'])
+        out[:2, :, :3] = line_b; out[:2, :, 3] = 255
+        lip = out[2:2 + LOWER['lip_px'], :, :3].astype(np.float32)
+        out[2:2 + LOWER['lip_px'], :, :3] = np.clip(lip * 1.22 + 6, 0, 255).astype(np.uint8)
+        over(out, par, 0, deep - l0)
+        out[deep - l0 + par.shape[0]:] = fac
+        return out
+
+    low = as_lower(cast_w)
+    # The gate's bay (the pick LOWER['gate']): the piers and the sill course are the upper run's own way
+    # (gate_bay), laid as the lower wall is seen; between the piers the sill through the walk's depth, then
+    # the iron in the outer face, its foot on the face's foot.
     bayed_b, gate_b = gate_bay(tall_b, whole_b, ppl_t, line_b, hi_b, added_b[-1])
     top_of_b = np.full(whole_b.shape[1], -1, int)
     top_of_b[gate_b['x_l']:gate_b['x_r']] = gate_b['sill_top']
     cast_g, _ = cast_both(bayed_b)
     cast_g = worn(cast_g, top_of_b, LOWER['wear_salt'])
-    cast_g, bars_b = gate_bars(cast_g, gate_b)
     g0, g1 = gate_b['piers'][0]['at_px'][0], gate_b['piers'][1]['at_px'][1]
-    up = low.shape[0] - cast_g.shape[0]
-    assert up >= 0, up
-    low[:, g0:g1] = 0
-    low[up:, g0:g1] = cast_g[:, g0:g1]
+    x_lb, x_rb = gate_b['x_l'], gate_b['x_r']
+    low[:, g0:g1] = as_lower(cast_g)[:, g0:g1]
+    pg = LOWER['gate']
+    sill_b = flags_rows[:, x_lb:x_rb].copy()
+    sill_b[..., :3] = np.clip(sill_b[..., :3].astype(np.float32) * pg['sill_light'] + 0.5, 0, 255).astype(np.uint8)
+    step = np.clip(1.0 - np.arange(x_rb - x_lb) / float(pg['step_px']), 0.0, 1.0)      # the left cut end's shade: the light comes from the upper left
+    sill_b[..., :3] = np.clip(sill_b[..., :3] * (1.0 - pg['step_depth'] * step)[None, :, None] + 0.5, 0, 255).astype(np.uint8)
+    low[:, x_lb:x_rb] = 0
+    low[:deep, x_lb:x_rb] = sill_b
+    low[gate_b['sill_top'] - 1:, x_lb:x_rb] = cast_g[gate_b['sill_top'] - 1:, x_lb:x_rb]
+    for rows_, cols_ in ((slice(0, 2), slice(x_lb, x_rb)), (slice(deep - 2, deep), slice(x_lb, x_rb)), (slice(0, deep), slice(x_lb, x_lb + 2)), (slice(0, deep), slice(x_rb - 2, x_rb))):
+        low[rows_, cols_, :3] = line_b; low[rows_, cols_, 3] = 255
+    assert low.shape[0] == cast_g.shape[0], (low.shape, cast_g.shape)       # the sill course's rows are the same rows in both layouts
+    low, bars_b = gate_bars(low, {**gate_b, 'low_top': deep})
+    bars_b['sill_rows_px'] = [0, int(deep)]
     lw = scaled(low, run_px, int(round(low.shape[0] * k)))
     hl = lw.shape[0]
     solid_b = lw[..., 3] >= SOLID

@@ -9,7 +9,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { settingNumber } from '../../../src/data/index';
+import { settingNumber, type SettingName } from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { MAP_WALL, MAP_WALL_IDS, blankItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -334,6 +334,39 @@ describe('the map wall is IN the game: the switch', () => {
       expect(existsSync(join(dir, f.file)), f.file).toBe(true);
       expect(existsSync(join(dir, f.from)), `${f.name}: its "from" ${f.from}`).toBe(true);
     }
+  });
+
+  it('each side wall\'s run holds its gate (O1121): as wide as the plan\'s gate, in the run\'s middle, a pier at each end, iron and its shade', { timeout: READ_MS }, () => {
+    // game-plan/BALANCE-feel.md l.307: the Walled Courtyard's gates stand "centred on its four walls", each
+    // escape_gate_width_L wide. The gate is painted into the run by assets-src/walls-la1/make.py, whose facts
+    // (make.json) are read here; `make.py --check` holds the pictures to those facts.
+    type Gate = { setting: SettingName; x_l: number; x_r: number; piers: { side: string }[]; bars: number; shade_lines: number };
+    type Run = { gate?: Gate; scale: number; wall_px: [number, number] };
+    const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { px_per_L: number; run_left: Run; run_right: Run };
+    for (const [name, run] of [['run_left', made.run_left], ['run_right', made.run_right]] as const) {
+      const gate = run.gate;
+      expect(gate, `${name}: its gate`).toBeDefined();
+      if (gate === undefined) continue;
+      const onePx = 1 / made.px_per_L;
+      expect(Math.abs((gate.x_r - gate.x_l) * run.scale / made.px_per_L - settingNumber(gate.setting)), `${name}: as wide as ${gate.setting}`).toBeLessThanOrEqual(onePx);
+      expect(Math.abs((gate.x_l + gate.x_r) / 2 * run.scale - run.wall_px[1] / 2), `${name}: in the run's middle, in px`).toBeLessThanOrEqual(1);
+      expect(gate.piers.map((p) => p.side)).toEqual(['first', 'last']);
+      expect(gate.bars).toBeGreaterThan(0);
+      expect(gate.shade_lines).toBeGreaterThan(gate.bars);
+    }
+  });
+
+  it('the lower wall\'s gate stands in the wall\'s outer face: a sill through the walk\'s depth, and no iron over the lower parapet\'s tops', { timeout: READ_MS }, () => {
+    // The manager's BUILD-53 by the lead's mail of Dec 4, 2026, 8:47 AM MT: "the gate's bars rise over the walk, so the
+    // lower gate reads as the upper gate's picture laid on". Read from make.json (rows of the take, 0 at the
+    // bound's line): the merlons of the lower parapet begin `walk - low_course_top` rows down the walk.
+    type Low = { rows_src_px: { walk: number; low_course_top: number }; gate: { iron_first_row_px?: number; sill_rows_px?: [number, number]; top_rows_px: [number, number] } };
+    const low = (JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { run_low: Low }).run_low;
+    const merlonTop = low.rows_src_px.walk - low.rows_src_px.low_course_top;
+    expect(low.gate.iron_first_row_px, 'the first row that holds iron').toBeDefined();
+    expect(low.gate.iron_first_row_px ?? -1).toBeGreaterThanOrEqual(merlonTop);
+    expect(Math.min(...low.gate.top_rows_px), 'the top rail').toBeGreaterThan(merlonTop);
+    expect(low.gate.sill_rows_px).toEqual([0, low.rows_src_px.walk]);
   });
 
   it('no code of src/ names the wall\'s painter but its own file and the solids\' painter, which hands it its walls', { timeout: READ_MS }, () => {
