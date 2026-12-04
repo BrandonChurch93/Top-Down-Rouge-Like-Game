@@ -13,12 +13,19 @@ import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { laneOf } from '../../../src/scenes/level/footprint';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { NEAR, hazardById, roleFixture, until } from '../../sim/boss/role-helpers';
+import { hazardById, roleFixture, until } from '../../sim/boss/role-helpers';
 import type { RoleFixture } from '../../sim/boss/role-helpers';
 import { backOf, expectKept } from './lane-read';
 import { copy } from './run';
 
 type F = RoleFixture<SkylordKit>;
+
+/**
+ * A rounding of the sum, in L (the lead's ruling of Dec 3, 2026, 6:12 PM MT: "a hair at that one line ... a
+ * rounding of the sum, no greater than 1e-9 L; the herd's back still never goes back by more than that"). A
+ * bound of the arithmetic, far under any size of the game; no setting.
+ */
+const ROUNDING_L = 1e-9;
 
 /** The hazard's ground mark in the picture of this tick, or undefined; and that it is no shot. */
 function markOf(f: F, model: SceneModel, h: Hazard): DrawItem | undefined {
@@ -71,13 +78,15 @@ describe('the Skylord\'s Stampede lanes in the picture, on the role\'s fixture',
         // Its dive: the ground from the herd's back to the far end; the far end, the width and the kind stand.
         expect(got, where).toMatchObject({ kind: 'hazard', mark: 'stampede', form: 'live' });
         // The kept part lies on the lane's own line, round or square as the lane is (lane-read.ts), and never
-        // grows back. The herd's back may stand at the lane's start for some ticks (the lead's ruling of Dec
-        // 3, 2026, 5:25 PM MT: the leading band is cut at the lane's start), where its place is a sum's
-        // rounding: nearer than the fixture's own hair is no growing back.
+        // grows back. The herd's leading band is cut at the lane's start (the lead's ruling of Dec 3, 2026,
+        // 5:25 PM MT), so on the dive's first ticks its back STANDS at the lane's start, and its place there
+        // is a sum through a turned lane: 0 on one tick, 1.1e-16 on another (the boss roles' builder,
+        // MEASURED on agent/boss-2 c889fb69, tick 1073). That rounding is no growing back; by more than it
+        // the herd's back never goes back.
         const start = expectKept(got, lane, backOf(lane, second), where);
-        expect(start, where).toBeGreaterThanOrEqual(startBefore - NEAR);
+        expect(start, where).toBeGreaterThanOrEqual(startBefore - ROUNDING_L);
         startBefore = start;
-        if (start > NEAR) seen.cut++;
+        if (start > ROUNDING_L) seen.cut++;
         seen.live++;
       }
       return false;
