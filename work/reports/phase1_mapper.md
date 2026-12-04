@@ -1,5 +1,16 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 96, PUSHED, not handed in: a fetch at 2:21 PM; trial/t41 is on origin, 26 hand-ins merged over trial/t40 (Dec 4, 2026, 2:31 PM MT)
+
+- `agent/phase2-map` e746411928fb15770f4ac41b77212768fc2ca617 (OWED rev 96, written 2:26 PM MT, one commit over rev 95 ef7a618f95238b4476d70ac92eea65522badd6cd). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 2:31 PM MT).
+- COUNTS (MEASURED by the script that writes the file): 816 open rows of 1,234 ids; 1 new (O1234); 0 closed; 45 rows of rev 95 changed; 0 rows under another wait than in rev 95.
+- BY WAIT (MEASURED, the same script): the lead 338, nothing 218, another owner 144, not owed 51, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- `trial/t41` aff077ff (MEASURED by its first line and by ancestry at the fetch of 2:21 PM MT): `trial/t40` fe8a4e1b and 26 merges, each of one full sha: DATA 1a92a080, A 94440daa, D 3771747e, C 53cb6523, C2 cdebef39, J2 8bc59882, L1 63c7516b, B ecf9228b, F e450684b, Q8 c3d54c58, G 2b990489, S1 301144ea, mine 37050b17 (OWED rev 83), Q3 3fd18c11, Q3B a5bbfdf6, Q2 0f158128, Q7 5d061978, Q4 9884938c, G3 14685c63, Q6 a8e0bf9a, E 2238e903, D2 3bcc9d43, V1 6f4ac914, H 2f686f0c, K1 d15820f2, Q1 daeb6210. Each lies on a branch of the owner named (MEASURED). Row O1234, the lead's.
+- NOT in it (MEASURED): J 48 10f0619f of `agent/boss-39` (O1170); the heads of `agent/land-rules-grace`, `agent/enemies-grace`, `agent/scene-45b`, `agent/weapons-unseen`.
+- 36 open rows name in their wait a rev that is in `trial/t41` and not in `trial/t40`; each says so; none is moved or closed on it (in the trial is not on main).
+- Main 204ce03a still: the larger trial is not landed at 2:21 PM MT. THE DISK (MEASURED by `df`): 4.6G free before and after the fetch.
+- NOT DONE: five reports of this fetch and 16 of the fetch of 2:04 PM MT are not read; what `trial/t41` changes file by file; no whole run on this rev.
+
 ## OWED rev 95, PUSHED, not handed in: nine reports of the 2:04 PM fetch read; four rows from nothing to the lead (Dec 4, 2026, 2:21 PM MT)
 
 - `agent/phase2-map` ef7a618f95238b4476d70ac92eea65522badd6cd (OWED rev 95, written 2:16 PM MT, one commit over rev 94 64c4966b93960b5e49e54ff23ebce66e7d2b97e2). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 2:21 PM MT).
