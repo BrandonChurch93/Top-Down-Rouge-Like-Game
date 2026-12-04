@@ -37,6 +37,17 @@ tests/sound/gen/pairing-gen.ts is mended and src/sound/pairing-ahead.json remade
 - The data agent's DV30 holds the same three keys and is handed in over this rev's line (its mail of 8:02 PM MT;
   my answer of 8:02 PM MT names eb6a0dce). When DV30 is on main the three leave pairing-ahead.json by a remake.
 
+### Measured ahead of the landing, on never-pushed scratches (8:06 PM to 8:57 PM MT, each stamp read)
+
+- Scratch 5eec943d (422e78b9 + SIGNS A 8148904e + SIGNS B c9ed4e23), 8:06 PM MT: the merged owed list 117;
+  owed.test 1 failed, 5 passed, with twelve lines "is asked for now" (the eleven acts and B145 under its new key);
+  the tool lowers it 117 to 105; then the focused list 12 files, 99 passed, 0 failed; tsc exit 0.
+- Scratch 8202f7df (e3586061 = 422e78b9 merged with trial/t36 3e2a662d, read only; then owed.json lowered by the
+  tool 117 to 105): pairing remade, unchanged ("5 ahead of it"); `nice -n 15 npm test`, alone, 8:34 to 8:56 PM MT:
+  776 files passed, 11,684 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (1,324.54 s);
+  `nice -n 15 npm run build` exit 0 (3,428 files, 95,430,656 bytes in dist/); `nice -n 15 npx tsc --noEmit` exit 0.
+- These are the scratches' numbers, not the hand-in's: the hand-in sha is made over the landed main.
+
 ### What it holds
 
 - tests/sound/acts.ts (new): eleven acts, each named by its cue, its boss found by the body the pairing keys that
