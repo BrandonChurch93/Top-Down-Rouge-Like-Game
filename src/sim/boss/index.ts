@@ -3150,7 +3150,7 @@ function gemPlace(state: State, ctx: Ctx, middle: Vec, at: Vec): Vec {
 /** What stands in the list of the bosses' deaths for a fight whose boss got away: no tick (as the stats' other ticks that did not happen). */
 const GOT_AWAY: Tick = -1;
 
-function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHit): void {
+function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHit, dealt = 0): void {
   const tick = state.clock.tick;
   const n = ctx.data.number;
   if (fight.open) setOpen(state, ctx, fight, false, tick);
@@ -3166,6 +3166,11 @@ function die(state: State, ctx: Ctx, fight: BossFight, boss: Enemy, hit: EnemyHi
   const role = roleFor(state, ctx, fight);
   const parts = partsOf(state, fight);
   role?.died?.(state, ctx, fight, boss);
+  // The killing hit on the boss's own body is said here, after the role's `died` and before anything of the
+  // death: its place is the body's, and the frame reads the body's place only after `died` (BUILD-57, 3 (d),
+  // "its death is not played where nobody sees it"; the lead's word of Dec 4, 2026, 12:20 PM MT). `dealt`
+  // is nothing where the hit was said already (a part that shares the bar is struck where it stands).
+  emitHit(ctx, boss, hit, dealt);
   clearMade(state, ctx, fight, parts);
 
   // The fight pays once (BALANCE.md l.363 to l.373): so many of the rider's level-ups, as they stand now.
@@ -3652,7 +3657,11 @@ const unsaid: BossModule = {
     const guarded = guards(state, kit, own, enemy, hit);
     const dealt = Math.min(enemy.hp, hit.amount * (1 + bonus) * (guarded ? kit.giant.guard.mult : 1));
     enemy.hp -= dealt;
-    emitHit(ctx, enemy, hit, dealt, guarded);
+    // A hit that kills a body a role runs is said by `die`, after the role's `died` has set the body where
+    // it is next seen. Every other hit is said here, where the body stands; so is the killing hit on a body
+    // no role runs (nothing moves it, and the order of what is said stays as it was).
+    const late = enemy.hp <= 0 && role?.died !== undefined;
+    if (!late) emitHit(ctx, enemy, hit, dealt, guarded);
     // "landing or hit of shield block" (game-plan/sound/cues.tsv l.525, B213: "A blow lands on a great stone
     // slab shield"), by the lead's ruling of Dec 4, 2026, 4:50 AM MT: the tick a direct frontal hit is halved
     // by the guard, the tick the card shows stone sparks instead of a flinch (LA4-scorched-wastes.md l.246).
@@ -3671,7 +3680,7 @@ const unsaid: BossModule = {
     }
     enemy.hp = 0;
     shareBar(state, fight, enemy);
-    die(state, ctx, fight, enemy, hit);
+    die(state, ctx, fight, enemy, hit, late ? dealt : 0);
     return { dealt, killed: true };
   },
 
