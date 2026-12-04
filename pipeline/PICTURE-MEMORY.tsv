@@ -1,5 +1,5 @@
 # The ledger of picture memory (game-plan/STORES.md l.175). Made by `node src/app/doorways/picture-memory.mjs` from the pictures under public/; never edited by hand.
-# A picture costs its width times its height times 4 bytes (red, green, blue, alpha) while it is loaded. The base stays loaded (a pack's hold "run", or none); the menus (a pack's hold "menus") are released when a land is loaded and loaded again when the menus stand, and their files are kept as they were fetched meanwhile (bytes_kept), so the peak counts them; a land's pictures are loaded for that land and released after it.
+# A picture costs its width times its height times 4 bytes (red, green, blue, alpha) while it is loaded. The base stays loaded (a pack's hold "run", or none); the menus (a pack's hold "menus") are released when a land is loaded and loaded again when the menus stand, and their files are kept as they were fetched meanwhile (bytes_kept), so the peak counts them; a land's pictures are loaded for that land and released after it. A picture marked "over" (drawn only by screens that stand over a land whose ride neither goes nor stands still) or "asked" (held only while something that can show it stands) is let go while a ride goes and can stand beside the menus and beside a land: the peak counts both groups whole with either, and their files as kept.
 # sheet side at most	4096 px
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded	bytes_kept
@@ -58,8 +58,8 @@ base	assets/items/stormward_snares.webp	432	432	746496	0
 base	assets/items/the_wild_hunt.webp	432	432	746496	0
 base	assets/items/thunder_bell.webp	317	383	485644	0
 base	assets/items/unbroken_charge.webp	432	432	746496	0
-LA1	assets/la1/la1-0.webp	4096	3976	65142784	0
-LA1	assets/la1/la1-1.webp	4096	2496	40894464	0
+LA1	assets/la1/la1-0.webp	4096	3984	65273856	0
+LA1	assets/la1/la1-1.webp	4096	2924	47906816	0
 LA1	assets/la1/la1-2.webp	1094	1094	4787344	0
 base	assets/ui/icon/apple-touch-icon.png	180	180	129600	0
 base	assets/ui/icon/favicon-16.png	16	16	1024	0
@@ -259,8 +259,10 @@ menus	assets/ui/kit/well.art.chosen.png	564	540	1218240	231712
 menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	base	197 files	151.5 MB
+# sum	over	0 files	0.0 MB
+# sum	asked	0 files	0.0 MB
 # sum	menus	55 files	28.2 MB
-# sum	LA1	3 files	110.8 MB
+# sum	LA1	3 files	118.0 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
 # sum	LA4	0 files	0.0 MB
@@ -269,4 +271,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
 # kept	the files of the menus, as fetched	55 files	7.5 MB
-# peak	the base, the kept bytes of the menus' files and LA1	269.8 MB	of 300 MB
+# peak	the base, the kept bytes of the menus' files and LA1	277.0 MB	of 300 MB

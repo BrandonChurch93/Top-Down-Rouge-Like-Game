@@ -3,6 +3,144 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS ICE 2: the hand-in on the larger trial's head (Dec 4, 2026, 11:58 AM to 1:12 PM MT)
+
+The lead's mails of 11:58 AM and 12:31 PM MT: merge origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e,
+tsc and one whole run alone on the union, ONE sha by 2:15 PM MT. Branch `agent/world-marks-ice`.
+
+- 41c17f4a: the merge of 0592589f into 9fb27d73 (no conflict; the trailer). 36 stills and the three sheets
+  remade on it at 12:00 PM MT: the measure's ranges the same as on the scratch union to the tenth of a
+  percent (60.1 to 66.5% as built, 16.3 to 16.9% thinned, 17.2 to 23.4% no mark; 34 pairs a sheet proved to
+  differ; floors LA5 #9CAAC1 0.397 and LA2 #484A49 0.068).
+- THE FIRST WHOLE RUN, 12:00:58 to 12:34:52 PM MT on 41c17f4a's tree, alone, niced: 986 files, 2 failed;
+  14,699 passed, 6 failed. One red was MINE: `tests/scenes/level/standins.test.ts`, "keeps its dev page out
+  of the built site: nothing outside the folder names it": my dev page `src/world/marks/dev/pack.ts` took
+  the hound and its laying from `src/scenes/level/dev/demo-state`. That run is not the hand-in's.
+- f74990a3: THE MEND. The page lays its Gargoyle Hound itself by the contract's `addEnemy`, sizes and health
+  by name from the data; it names the scene's dev folder no more. Stills and sheets made again at 12:37 PM
+  MT: the three sheets byte for byte the same files (MEASURED by cmp).
+- THE WHOLE RUN OF THE HAND-IN, 12:37:53 to 1:10:02 PM MT on f74990a3, niced, alone (no test, no build, no
+  browser and no picture beside it; I read text and wrote drafts under /tmp): MEASURED `npm test`: 986 files,
+  985 passed, 1 failed; 14,700 tests passed, 5 failed, 6 expected fail, 56 skipped, 13 todo (14,780).
+  The one red file is `tests/bots/bar-view.test.ts`, 5 of 17: the lead's named red of the trial's head
+  (mended in eeb09f67 on agent/riders-barview, which I was told not to merge); NOT mine. plan-values --check
+  and `tsc --noEmit` passed inside it (and tsc alone after the mend: no line). `npm run build`: exit 0,
+  1:10:14 PM MT. tests/world/marks with the scene's stand-ins test: 14 files, 744 passed (12:36 PM MT).
+- The commit after f74990a3 holds this report alone: no code and no picture.
+
+Read on main 204ce03a (the manager's push): addenda 024 and 025, BUILD-53 to 57. Addendum 025, "A mark
+under held bodies", rules 1 to 5, and "A mutation's effects inside a mark", rules 1 to 4, say what the
+lead's mail of 11:07 AM MT said to me: by my reading nothing differs for the marks. Two things it adds
+that the mail did not carry: the measure is owed "on the sheet that point 6 (d) of BUILD-53 owes: the pack
+half frozen, with a mark laid under it" (the bodies' sheet; mine holds the pack whole free and whole held),
+and "The ice of code is a working look and is not mended for it now".
+
+The talk of the round (Dec 4, 11:26 AM to 12:58 PM MT):
+- /root/contract_builder (R95, `WorldItem.paintCut`, the draft on origin/agent/contract-round 1973a66f): I
+  said yes to its four points and that its clause fits my hand; a wall's box I cut by the TRUE capsule of
+  its spine and `size` (round ends), not by `hole`'s flat rectangle; `size2` and `angle` unread for a box of
+  `paintCut`. MARKS 22 (paint stops at walls) comes on the contract's round.
+- /root/bodies_builder: used my stills and measure as they stand (9fb27d73). STATED by him, 12:58 PM MT,
+  not measured by me: as built / thinned / no mark in 100, the ice of code 60.1-66.5 / 16.3-17.0 /
+  17.1-23.4, his painted ice as cut (GLASS, agent/world-bodies 3fd18c11) 84.0-89.4 / 9.6-13.5 / 0.9-2.7;
+  BUILD-57's test (b): 168 of 168 gaps that show the mark free show it held; test (c): of 8,804 edge px 144
+  lost (the ice of code 1,348). `frozenMark` is unchanged in what it lays; the game's painter becomes
+  `frozenMarkOf(frameInfo)`; my ice.test.ts passes on his tree as it stands (STATED by him).
+
+NOT DONE, for the round after: BUILD-57 point 7 (a), which is mine: the land's smallest mark (the Cone of
+the elite Boar Raider's Raking Pair, ENEMIES-behaviours.md l.95) under the densest pack the cap allows
+(Boar Raiders `enemy_sep_factor` times the two radii apart, BALANCE-feel.md l.248, as many as the window's
+cap), red first, a rev of its own on the trial's head; my own measure of (b) and (c) gap by gap and along
+the edge beside the bodies' builder's. MARKS 22. The holed fill as one part.
+
+## MARKS UNDER ICE and UNDER A FIELD EFFECT: BUILD-56 points 2 and 4 (Dec 4, 2026, 11:07 to 11:24 AM MT)
+
+The lead's mail of 11:07 AM MT. Branch `agent/world-marks-ice`, from MARKS 21's final 0280d270; NOT handed
+in: the larger trial runs, the rev comes on the main it leaves (one whole run there). Addenda 024 and 025
+and BUILD-53 to 56 were not on main at 11:20 AM MT (fetched: main c4e49921): not read yet.
+
+### (4) Does any line of mine dim a mark under a field effect today? NO (MEASURED)
+
+- `src/world/marks/*.ts` name neither `inMark` nor `effect_in_mark_alpha` (MEASURED: the test reads every
+  file of the folder). A mark's strength comes of its own item alone: the share of its tell, its phase, its
+  look, the two settings a player turns, `flashing`.
+- `tests/world/marks/ice.test.ts`, "a mark is never dimmed under a field effect": a ring and a lane in tell
+  and strike, a disk, a cone and a warning are laid part for part the same with `sink.inMark` absent,
+  answering true and answering false, and the painter never calls it (8 tests).
+- The thinning is the effects' painter's and the scene's (`src/scenes/level/in-mark.ts`, `sink.inMark`):
+  nothing of mine to build.
+
+### (2) Is a mark between the bodies of a pack as visible when the pack is held as when it is free? NO: still seen, not as visible (MEASURED on drawn stills)
+
+- "A mark under a held body's ice stands as built": YES. The marks' painter reads no body: the same parts,
+  and the ice is laid after them (ice.test.ts, 4 tests). On the stills, of the mark's pixels between the
+  free bodies that lie under nothing of the held pack, 96.7 to 98.7% are the mark with no body, pixel for
+  pixel (the rest: UNKNOWN; they differ from the bare floor by less than the measure's threshold).
+- "Still seen when the pack is held": YES in the whole, NO place by place. The ice as built (the crystals,
+  the bodies' 067b3dac) stands wider and taller than its body: the held pack covers 1.81 to 2.03 times the
+  pixels of the free pack. Of the mark's pixels seen between the free bodies (wide and upright phone, tell
+  and strike, LA5 and LA2, ring and lane: 12 measures):
+  - 60.1 to 66.5% lie under nothing when held: the mark as built;
+  - 16.3 to 16.9% lie under ice the mark still shows through (it keeps 16.6 to 20.3% of its change under ice);
+  - 17.2 to 23.4% show no mark at all (under the solid shards at the crystals' feet and their dark lines).
+  Over all of them the mark keeps 66.7 to 71.4% of what it changes on the bare floor. Over the whole mark
+  in the pack's box: 76.3 to 78.4% with the free pack, 51.0 to 53.7% with the held one.
+- The palest and the darkest floor as DRAWN (the bare floor of all eight lands, wide, median colour):
+  LA5 #9CAAC1 luminance 0.397 the palest, LA2 #484A49 0.068 the darkest; the same two the plan's table
+  names (game-plan/GAME-PLAN-settings.md l.213 to l.221). Both floors are the scene's stand-ins by code.
+  The floor moves the answer little: LA2 hides a little more (the ice shows more against the dark floor).
+- What a fresh eye would fault (kit/FAULTS.md's kinds, no number): held, a row of four reads as one wall of
+  ice and the ring reads as pieces between the rows ("one thing reads as another"); the mark's dark and pale
+  rim lines stop at every solid shard ("visible seam or edge"); under the see-through shaft the mark's red is
+  nearly gone on both floors.
+- The test that holds it: `tests/world/marks/ice.test.ts`, "a mark under the ice of a held pack": on the
+  sheet's own pack (dev/pack-places.ts) with the bodies' painter's own `frozenMark`, place by place (bodies as
+  their discs, no pack read): of the mark's places between the free bodies, some lie under no ice, more are
+  seen (no ice, or ice a body shows through) than hidden under solid ice, and some lie under ice (so: not as
+  visible). It names no share; the shares are the stills'. It is green on the block of main c4e49921 and on
+  the crystals (MEASURED on both: 17 tests passed each).
+- The cure is not the marks' (a mark lies on the floor, under bodies and their ice, and "stands as built").
+  Whose it would be: the bodies' painter's ice (how far the shards stand beside the body's box:
+  `ICE.shards`, `ICE.pad` of src/world/bodies/ice.ts), if the manager wants "as visible".
+
+PICKS (the sheet's own, none a number of the game; no line of the plan lays a pack out, and the rules part
+no two bodies): twelve in three rows of four, every other row half a place aside, middles 4.5 body radii
+apart along a row and 3.5 from row to row; the ring's radii 0.9 and 1.45 places, the lane 0.3 places half
+wide (src/world/marks/dev/pack-places.ts, `PACK`). A tighter pack hides more: two neighbours' ice meets
+where their middles stand about one and a half body boxes apart (STATED from `ICE.shards` and `ICE.pad`).
+A pixel "differs" at 8 levels of 255 or more (the measure's own).
+
+Made on a scratch union never pushed (cdac0860: 0280d270 with origin/agent/world-bodies-ice 1d81da7f);
+36 stills (dev/pack-still.mjs), three sheets (dev/pack-sheet.py; it refuses a sheet where two stills are one
+picture: 34 pairs a sheet proved to differ, and each pack counted as twelve joined bodies on the still).
+MEASURED on agent/world-marks-ice's tree (0280d270's code and these files), 11:18 to 11:19 AM MT:
+`npx tsc --noEmit` no line; `npx vitest run tests/world/marks`: 13 files, 738 passed, 0 failed. No whole run
+yet (one, on the rev that is mailed). Takes: 0 made, 0 kept.
+
+The measure's lines (pack-sheet.py, word for word):
+
+- pack sheet: LA5 wide: the bare floor's median colour #9CAAC1, luminance 0.397
+- pack sheet: LA5 wide tell ring: 12 bodies in the free pack (each 54 to 57 px wide with its shadow), the pack's box 359 x 177 px; the pack covers 19775 px free and 36311 px held (1.84 times); the mark holds 49381 px of the box, 33486 of them between the free bodies (67.8%); HELD, of those 33486: 20810 under nothing (62.1%; 20491 of them the mark as built, pixel for pixel), 5442 under ice with the mark still changing the picture (16.3%), 7234 with the mark changing nothing (21.6%); under the ice the mark keeps 18.6% of its change, over all 33486 it keeps 69.8%; over the whole mark in the box: 77.5% of its change with the free pack, 52.4% with the held one
+- pack sheet: LA5 wide tell lane: 12 bodies in the free pack (each 54 to 56 px wide with its shadow), the pack's box 356 x 177 px; the pack covers 19808 px free and 36292 px held (1.83 times); the mark holds 38124 px of the box, 26369 of them between the free bodies (69.2%); HELD, of those 26369: 17092 under nothing (64.8%; 16834 of them the mark as built, pixel for pixel), 4344 under ice with the mark still changing the picture (16.5%), 4933 with the mark changing nothing (18.7%); under the ice the mark keeps 19.4% of its change, over all 26369 it keeps 70.2%; over the whole mark in the box: 76.3% of its change with the free pack, 51.0% with the held one
+- pack sheet: LA2 wide: the bare floor's median colour #484A49, luminance 0.068
+- pack sheet: LA2 wide tell ring: 12 bodies in the free pack (each 51 to 55 px wide with its shadow), the pack's box 358 x 176 px; the pack covers 17650 px free and 35817 px held (2.03 times); the mark holds 49092 px of the box, 34948 of them between the free bodies (71.2%); HELD, of those 34948: 20989 under nothing (60.1%; 20317 of them the mark as built, pixel for pixel), 5793 under ice with the mark still changing the picture (16.6%), 8166 with the mark changing nothing (23.4%); under the ice the mark keeps 17.0% of its change, over all 34948 it keeps 66.8%; over the whole mark in the box: 77.7% of its change with the free pack, 51.6% with the held one
+- pack sheet: LA2 wide tell lane: 12 bodies in the free pack (each 51 to 55 px wide with its shadow), the pack's box 355 x 176 px; the pack covers 17646 px free and 35806 px held (2.03 times); the mark holds 37906 px of the box, 27419 of them between the free bodies (72.3%); HELD, of those 27419: 17250 under nothing (62.9%; 16737 of them the mark as built, pixel for pixel), 4582 under ice with the mark still changing the picture (16.7%), 5587 with the mark changing nothing (20.4%); under the ice the mark keeps 18.1% of its change, over all 27419 it keeps 68.9%; over the whole mark in the box: 76.9% of its change with the free pack, 52.1% with the held one
+- pack sheet: assets-src/marks/proof/Dusk Knight - Marks under ice ring and lane through a pack of 12 free left held right palest floor LA5 above darkest LA2 below tell wide at 100 and 200 percent - 2044x1612.png: 2044 x 1612 px, 862271 B
+- pack sheet: LA5 wide: the bare floor's median colour #9CAAC1, luminance 0.397
+- pack sheet: LA5 wide live ring: 12 bodies in the free pack (each 54 to 57 px wide with its shadow), the pack's box 359 x 177 px; the pack covers 19775 px free and 36311 px held (1.84 times); the mark holds 49381 px of the box, 33486 of them between the free bodies (67.8%); HELD, of those 33486: 20810 under nothing (62.1%; 20482 of them the mark as built, pixel for pixel), 5518 under ice with the mark still changing the picture (16.5%), 7158 with the mark changing nothing (21.4%); under the ice the mark keeps 18.0% of its change, over all 33486 it keeps 69.4%; over the whole mark in the box: 77.4% of its change with the free pack, 51.8% with the held one
+- pack sheet: LA5 wide live lane: 12 bodies in the free pack (each 54 to 56 px wide with its shadow), the pack's box 356 x 177 px; the pack covers 19808 px free and 36292 px held (1.83 times); the mark holds 38124 px of the box, 26369 of them between the free bodies (69.2%); HELD, of those 26369: 17092 under nothing (64.8%; 16831 of them the mark as built, pixel for pixel), 4373 under ice with the mark still changing the picture (16.6%), 4904 with the mark changing nothing (18.6%); under the ice the mark keeps 18.9% of its change, over all 26369 it keeps 71.3%; over the whole mark in the box: 78.1% of its change with the free pack, 53.2% with the held one
+- pack sheet: LA2 wide: the bare floor's median colour #484A49, luminance 0.068
+- pack sheet: LA2 wide live ring: 12 bodies in the free pack (each 51 to 55 px wide with its shadow), the pack's box 358 x 176 px; the pack covers 17650 px free and 35817 px held (2.03 times); the mark holds 49092 px of the box, 34948 of them between the free bodies (71.2%); HELD, of those 34948: 20989 under nothing (60.1%; 20304 of them the mark as built, pixel for pixel), 5857 under ice with the mark still changing the picture (16.8%), 8102 with the mark changing nothing (23.2%); under the ice the mark keeps 16.6% of its change, over all 34948 it keeps 66.7%; over the whole mark in the box: 77.7% of its change with the free pack, 51.4% with the held one
+- pack sheet: LA2 wide live lane: 12 bodies in the free pack (each 51 to 55 px wide with its shadow), the pack's box 355 x 176 px; the pack covers 17646 px free and 35806 px held (2.03 times); the mark holds 37906 px of the box, 27419 of them between the free bodies (72.3%); HELD, of those 27419: 17250 under nothing (62.9%; 16730 of them the mark as built, pixel for pixel), 4596 under ice with the mark still changing the picture (16.8%), 5573 with the mark changing nothing (20.3%); under the ice the mark keeps 18.4% of its change, over all 27419 it keeps 69.6%; over the whole mark in the box: 78.4% of its change with the free pack, 53.7% with the held one
+- pack sheet: assets-src/marks/proof/Dusk Knight - Marks under ice ring and lane through a pack of 12 free left held right palest floor LA5 above darkest LA2 below live wide at 100 and 200 percent - 2044x1612.png: 2044 x 1612 px, 816238 B
+- pack sheet: LA5 phoneUpright: the bare floor's median colour #9CAAC1, luminance 0.397
+- pack sheet: LA5 phoneUpright tell ring: 12 bodies in the free pack (each 65 to 68 px wide with its shadow), the pack's box 437 x 213 px; the pack covers 28733 px free and 52106 px held (1.81 times); the mark holds 71666 px of the box, 48550 of them between the free bodies (67.7%); HELD, of those 48550: 30852 under nothing (63.5%; 30420 of them the mark as built, pixel for pixel), 8067 under ice with the mark still changing the picture (16.6%), 9631 with the mark changing nothing (19.8%); under the ice the mark keeps 19.4% of its change, over all 48550 it keeps 70.6%; over the whole mark in the box: 77.5% of its change with the free pack, 53.1% with the held one
+- pack sheet: LA5 phoneUpright tell lane: 12 bodies in the free pack (each 65 to 68 px wide with its shadow), the pack's box 434 x 213 px; the pack covers 28723 px free and 51998 px held (1.81 times); the mark holds 55558 px of the box, 38567 of them between the free bodies (69.4%); HELD, of those 38567: 25653 under nothing (66.5%; 25317 of them the mark as built, pixel for pixel), 6273 under ice with the mark still changing the picture (16.3%), 6641 with the mark changing nothing (17.2%); under the ice the mark keeps 20.3% of its change, over all 38567 it keeps 71.4%; over the whole mark in the box: 76.7% of its change with the free pack, 52.3% with the held one
+- pack sheet: LA2 phoneUpright: the bare floor's median colour #484A49, luminance 0.068
+- pack sheet: LA2 phoneUpright tell ring: 12 bodies in the free pack (each 62 to 67 px wide with its shadow), the pack's box 437 x 212 px; the pack covers 25627 px free and 51393 px held (2.01 times); the mark holds 71317 px of the box, 50738 of them between the free bodies (71.1%); HELD, of those 50738: 31183 under nothing (61.5%; 30225 of them the mark as built, pixel for pixel), 8569 under ice with the mark still changing the picture (16.9%), 10986 with the mark changing nothing (21.7%); under the ice the mark keeps 18.0% of its change, over all 50738 it keeps 68.4%; over the whole mark in the box: 77.6% of its change with the free pack, 52.7% with the held one
+- pack sheet: LA2 phoneUpright tell lane: 12 bodies in the free pack (each 61 to 67 px wide with its shadow), the pack's box 434 x 212 px; the pack covers 25599 px free and 51321 px held (2.00 times); the mark holds 55341 px of the box, 40226 of them between the free bodies (72.7%); HELD, of those 40226: 25942 under nothing (64.5%; 25221 of them the mark as built, pixel for pixel), 6693 under ice with the mark still changing the picture (16.6%), 7591 with the mark changing nothing (18.9%); under the ice the mark keeps 19.3% of its change, over all 40226 it keeps 70.0%; over the whole mark in the box: 77.2% of its change with the free pack, 53.3% with the held one
+- pack sheet: assets-src/marks/proof/Dusk Knight - Marks under ice ring and lane through a pack of 12 free left held right palest floor LA5 above darkest LA2 below tell upright phone at 100 and 200 percent - 2228x1756.png: 2228 x 1756 px, 1071936 B
+
 ## MARKS 21 FINAL for the larger trial: the gates' main merged (Dec 4, 2026, 10:30 to 10:33 AM MT)
 
 The lead's mail of 10:30 AM MT: the gates are landed, main c4e49921194f085fe13acf34129f40f56903ac34; the
