@@ -14,6 +14,10 @@ import settingsProvenance from '../../src/data/provenance/settings.json';
 const prov = tablesProvenance as unknown as Record<string, { file: string; lines: Record<string, number>; where: { file: string; line: number } }>;
 const settingsProv = settingsProvenance as unknown as Record<string, { file: string; line: number; source: string; words?: string }>;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the tables of their own', () => {
   it('names every table, gives its ids in the plan\'s order, and every row has a plan file and line', () => {
     expect(dataTableNames.length).toBeGreaterThan(0);
@@ -39,7 +43,7 @@ describe('the tables of their own', () => {
     const name = dataTableNames[0] as DataTableName;
     expect(dataTableIds(name)).not.toBe(dataTableIds(name));
     expect(tablesModule.dataTables).toBe(dataTables);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives a price to every row of the store that is sold, by the id the catalogue has, under the plan\'s tabs', () => {
     const store = dataTable('store'), priceColumn = store.header[store.header.length - 1] as string;
@@ -56,7 +60,7 @@ describe('the tables of their own', () => {
     const rewards = dataTableIds('achievements').map((a) => dataTableRow('achievements', a).cells['Reward ID']!.raw);
     expect(dataTableIds('store').length - priced).toBe(rewards.length);
     for (const r of rewards) expect(dataTableHas('store', r), r).toBe(true);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives each upgrade its setting, its two strings and the prices of its ranks, whose sum is the plan\'s own total of the row', () => {
     const t = dataTable('upgrades');
@@ -82,7 +86,7 @@ describe('the tables of their own', () => {
       expect(dataTableRow('upgradeSingles', id).settings).toContain(id);
       expect(settingNumber(id as SettingName)).toBeGreaterThan(0);
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives each mutation line its stages in order, each with the id and the name its card\'s strings hold, and each status its settings', () => {
     for (const id of dataTableIds('mutations')) {
@@ -103,7 +107,7 @@ describe('the tables of their own', () => {
       expect(row.settings.filter((s) => s.startsWith(`status_${id}`)).length, id).toBeGreaterThan(0);
       expect(row.parts!.systems!.name.toLowerCase().startsWith(id)).toBe(true);
     }
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives the mounts, the achievements and the lessons by the ids the catalogue and the text file hold', () => {
     expect(dataTableIds('mounts')).toEqual(catalogue.Stable!.order);
@@ -112,7 +116,7 @@ describe('the tables of their own', () => {
     for (const id of dataTableIds('lessons')) expect(dataTableRow('lessons', id).cells.Text!.raw).toBe('`' + strings[id as TextKey] + '`');
     expect(dataTableIds('landLessons').length).toBe(dataTableIds('landPages').length);
     for (const id of dataTableIds('landLessons')) expect(dataTableRow('landLessons', id).lands).toContain(id);
-  });
+  }, READS_MADE_DATA_MS);
 });
 
 describe('the settings the saves and the host check read by name', () => {
@@ -127,7 +131,7 @@ describe('the settings the saves and the host check read by name', () => {
     expect(settings.export_code_format.parsed).toBe(false);
     expect(typeof settings.export_code_format.raw).toBe('string');
     expect(() => settingNumbers('account_schema_version')).toThrow();
-  });
+  }, READS_MADE_DATA_MS);
   it('holds the values the plan gives only in its words, each with the words it was read from', () => {
     const fromWords = (Object.keys(settings) as SettingName[]).filter((n) => settingsProv[n]!.source === 'prose');
     expect(fromWords.length).toBeGreaterThan(0);
@@ -146,5 +150,5 @@ describe('the settings the saves and the host check read by name', () => {
     expect(fromWords).toContain('wallet_gold_max');
     // the wallet's bound is as long as the plan says in words: the count of its digits stands beside it
     expect(settingsProv.wallet_gold_max!.words).toContain((settings.wallet_gold_max.raw as string));
-  });
+  }, READS_MADE_DATA_MS);
 });

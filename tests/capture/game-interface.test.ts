@@ -250,6 +250,59 @@ describe('the run by hand', () => {
     expect(() => refusing.setDiagnostic!('windows')).toThrow(/no view "windows"/);
   });
 
+  it('turns the app\'s autopilot on for a file and off for a live run, where the Game has the call', async () => {
+    const said: string[] = [];
+    const base = fake();
+    const startRun = base.startRun.bind(base);
+    const game = Object.assign(base, {
+      playback: (on: boolean) => { said.push(`playback ${on}`); },
+      startRun: (...given: Parameters<Game['startRun']>) => { said.push('startRun'); return startRun(...given); },
+    });
+    const calls = gameCalls(game);
+    await calls.loadReplay(short);
+    expect(said).toEqual(['playback true', 'startRun']);
+    // Backwards is from the start again, and the file plays again under the autopilot.
+    calls.toTick(2 * hz);
+    calls.toTick(hz);
+    expect(said).toEqual(['playback true', 'startRun', 'playback true', 'startRun']);
+    calls.startRun(structuredClone(short.start), short.seed, short.capRow);
+    expect(said.slice(-2)).toEqual(['playback false', 'startRun']);
+  });
+
+  it('meets a file\'s checkpoints on a Game that speaks to the rules of its own accord unless a file plays', async () => {
+    // The app tells the rules what a player's page tells them (the top strip's number at a change of bar,
+    // src/app/core.ts, step()) unless its autopilot is on; here a Pause stands in for that input.
+    const ownAccord = (): Game => {
+      const base = fake();
+      const advance = base.advance.bind(base);
+      let auto = false;
+      let spoke = false;
+      return Object.assign(base, {
+        playback: (on: boolean) => { auto = on; spoke = false; },
+        advance: (steps: number) => {
+          const state = base.state();
+          if (!auto && !spoke && state !== null && state.run.gateTick >= hz) {
+            spoke = true;
+            base.queueInputs([{ tick: state.run.gateTick, type: 'pause' }]);
+          }
+          return advance(steps);
+        },
+      });
+    };
+    const calls = gameCalls(ownAccord());
+    await calls.loadReplay(short);
+    calls.toTick(hz);
+    calls.toTick(short.steps);
+    expect(calls.checkReplay()).toMatchObject({ equal: true, whole: true, matched: short.checkpoints.length });
+    // A live run is the Game's own again: the same steps part from the file's.
+    const live = ownAccord();
+    live.startRun(structuredClone(short.start), short.seed, short.capRow, short.buildCommit);
+    live.queueInputs(short.inputs);
+    live.advance(hz);
+    live.advance(short.steps - hz);
+    expect(live.replay()!.checkpoints.map((c) => c.hash)).not.toEqual(short.checkpoints.map((c) => c.hash));
+  });
+
   it('counts the sound events of the run', async () => {
     const calls = gameCalls(fake());
     expect(calls.soundCounts()).toEqual({});

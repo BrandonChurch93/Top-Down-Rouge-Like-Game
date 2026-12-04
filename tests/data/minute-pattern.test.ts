@@ -12,6 +12,10 @@ const prov = (viewsProvenance as unknown as { minutePattern: {
 const pattern = views.minutePattern;
 const runs = [minuteRows('run'), minuteRows('lord')] as const;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the minute pattern inside a level', () => {
   it('names its file, its line, its hand rows and how it was read, a line of the plan for every row', () => {
     expect(prov.file).toMatch(/\.md$/);
@@ -24,7 +28,7 @@ describe('the minute pattern inside a level', () => {
       expect(r.whereLines.length).toBe(pattern.columns.length);
     });
     expect(new Set(prov.rows.flatMap((r) => r.whereLines.flat())).size).toBe(prov.handRows);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives the two runs by the settings of their lengths: the levels below the last and the last, a run of the first as long as level_length_s and of the second as long as lord_level_length_s', () => {
     expect(pattern.columns.length).toBe(runs.length);
@@ -37,7 +41,7 @@ describe('the minute pattern inside a level', () => {
     expect(lord!.levels.to).toBe(lord!.levels.from);
     expect(minuteRows('run')).toBe(pattern.runs[0]);
     expect(minuteRows('lord')).toBe(pattern.runs[1]);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives each run its rows in written order from nought to the run\'s end, every level of the run at every start, a row of no arrivals last and no other', () => {
     runs.forEach((rows, c) => {
@@ -60,7 +64,7 @@ describe('the minute pattern inside a level', () => {
       }
       expect(rows.length).toBe(pattern.rows.reduce((n, row) => n + (row.cells[c]!.notInRun ? 0 : Math.max(1, row.cells[c]!.branches.length)), 0));
     });
-  });
+  }, READS_MADE_DATA_MS);
 
   it('names in every slot a role that a body of the rosters bears or a lesson of the clause, no alternative twice in a slot', () => {
     const borne = new Set(rosters.flatMap((l) => l.bodies.map((b) => b.fields.Behaviour?.raw)));
@@ -78,7 +82,7 @@ describe('the minute pattern inside a level', () => {
     for (const l of pattern.lessons) expect(named.has(l), l).toBe(true);
     for (const r of [...pattern.supports, ...pattern.emptyRequiredSlot]) expect(pattern.roles.includes(r), r).toBe(true);
     expect(new Set(pattern.roles).size).toBe(pattern.roles.length);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('marks a row only by words its cell holds: an event takes a slot the row has, a row of no optional third slot has none, a quiet end has its name and its seconds', () => {
     for (const rows of runs) for (const r of rows) {
@@ -100,5 +104,5 @@ describe('the minute pattern inside a level', () => {
     const marks = runs.flatMap((rows) => rows.map((r) => [r.bossFirst, r.eliteInWave, r.oneSupport, r.safeGap, r.noNewRole, r.event !== null]));
     // every mark the rows carry stands at one row at least
     marks[0]!.forEach((_, i) => expect(marks.some((m) => m[i])).toBe(true));
-  });
+  }, READS_MADE_DATA_MS);
 });

@@ -4,10 +4,17 @@
 // (kept as a lever)"). The minimum alive and the flow of every level of every land are the settings' own
 // numbers times the count factor (l.242) times the land's factor: the first on levels 1 to 9, the second in
 // the lord level. Every expected number is read from the data or computed from settings.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { landMult, levels, settingNumber } from '../../../src/data/index';
 import { levelId, makeFixture } from '../../../src/sim/contract/index';
 import { budgetAt } from '../../../src/sim/director/index';
+
+/**
+ * The time limit of one test of this file, in milliseconds: a limit of the test's own and no number of the
+ * game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "none stands on vitest's own 5,000"). It rides no loop.
+ */
+const LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 const { data } = makeFixture();
 const S_PER_MIN = 60;
