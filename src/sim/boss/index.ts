@@ -3617,7 +3617,7 @@ const unsaid: BossModule = {
       body.hp -= dealt;
       shareBar(state, fight, body);
       emitHit(ctx, enemy, hit, dealt);
-      if (role && body.hp > 0) role.hit?.(state, ctx, fight, enemy, dealt);
+      if (role && body.hp > 0) role.hit?.(state, ctx, fight, enemy, dealt, hit);
       if (body.hp > 0) return { dealt, killed: false };
       body.hp = 0;
       shareBar(state, fight, body);
@@ -3630,7 +3630,7 @@ const unsaid: BossModule = {
       const dealt = Math.min(enemy.hp, hit.amount);
       enemy.hp -= dealt;
       emitHit(ctx, enemy, hit, dealt);
-      roleFor(state, ctx, fight)?.hit?.(state, ctx, fight, enemy, dealt);
+      roleFor(state, ctx, fight)?.hit?.(state, ctx, fight, enemy, dealt, hit);
       return { dealt, killed: false };
     }
     if (!fight || fight.stage !== 'fight' || enemy.id !== fight.enemyId) {
@@ -3660,7 +3660,9 @@ const unsaid: BossModule = {
     // may sound is the sound's own table (the same ruling).
     if (guarded && dealt > 0) sayMoment(ctx, enemy, 'B213');
     // A role reads a hit that lowered its body's health and left it alive (role.ts, `hit`).
-    if (role && enemy.hp > 0) role.hit?.(state, ctx, fight, enemy, dealt);
+    // It is handed the hit itself as its sixth word, here and at a part's two calls above (BUILD-57, point 4:
+    // "A TICK IS DAMAGE AND NEVER A HIT"; role.ts, `isTick`): the role tells a status's tick from a weapon's own.
+    if (role && enemy.hp > 0) role.hit?.(state, ctx, fight, enemy, dealt, hit);
     // The kill effects of a boss (boss_kill_proc_every_share, BALANCE-weapons.md l.112) are counted by the
     // weapons, from the health they take off it (the contract's revision 1, line 13): no count is kept here.
     if (enemy.hp > 0) {
