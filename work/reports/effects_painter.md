@@ -1,5 +1,12 @@
 # effects_painter: report (newest on top)
 
+## RULED ON THE TWO SHEETS (the lead, 4:47 PM MT, Dec 4, 2026; written 4:47 PM MT)
+
+- STATED by the lead: he looked at part 1 of each sheet at half size and at the Censer's first moment at 100 and 200 percent.
+- THE CENSER: 0.45 outside a mark, base and evolved. "It is built only in the one trial with R87 and R88; until then the cap as built stands." For the look sample of Phase 3 the lead names the curl's inked rim ("a thing on the floor before smoke, at any strength"); "no take for it now".
+- THE BREATH AND THE PULSE over a crowd: "0.45 stands as the working number." The breath is looked at again on the first stills of the round that holds the dark edge alone (the outline's union); fault (1), the bodies under the mist as one blue-grey mass, is the one looked for there, "and its cure, if it is one, is yours to offer as a sheet first". Faults (2) the scene's order, (3) R114, (4) and (5) stand named; nothing of them is built now.
+- OWED BY ME: the stills of the built trial once R87 and R88 are in one; the breath over a crowd again on the first round with the dark edge alone. Nothing else asked. NOTHING BUILT since 1d432ef6.
+
 ## TWO SHEETS: THE BREATH AND THE PULSE IN A CROWD; THE CENSER'S SMOKE AT 0.55 ON CALM FLOOR (written 4:45 PM MT, Dec 4, 2026)
 
 Start 2:32 AM MT, Dec 3; 2293 working minutes at this writing. Takes: 27 made, all `gpt_image_2_6_flare`; none new. Tripwire counts (a tripwire, no cap): fx-rot 3 of 12, fx-frost 2, fx-pulse 2. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
