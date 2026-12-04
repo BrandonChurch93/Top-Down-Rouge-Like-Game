@@ -1046,7 +1046,7 @@
           46.5,
           29.0
          ],
-         "part": "cap.trigger",
+         "part": "cap.trigger.wide",
          "style": "small_bold",
          "text": "LT",
          "free": true,
@@ -1103,7 +1103,7 @@
           46.5,
           29.0
          ],
-         "part": "cap.trigger",
+         "part": "cap.trigger.wide",
          "style": "small_bold",
          "text": "RT",
          "free": true,
@@ -1176,6 +1176,7 @@
  ],
  "notes": [
   "the two tabs stand 2 in at each side of the list (319 wide, the list 323): in 323 the widest label (124.5) holds an equal width by the test's room beside it (16) and not by the tab widget's (the rivets' reach), so the widget lays each tab as wide as its word and the test asks equal ones; this build changes neither (FINDING for the composer's owner).",
-  "P2C-186 (b): on the upright_phone at Text size 100% the window's top at the list's end stop would hide 19 of a row's 64, more than the 8 of padding over its name: the content ends with a tail of 53."
+  "P2C-186 (b): on the upright_phone at Text size 100% the window's top at the list's end stop would hide 19 of a row's 64, more than the 8 of padding over its name: the content ends with a tail of 53.",
+  "NOT APPROVED, the build's own: the 2 caps LT, RT wear the kit's wide plate `cap.trigger.wide`, as on the computer and the iPad, and not the piece `cap.trigger` the library's cap() names where the word holds in the piece (this shape at Text size 100%): the game holds no painting of the piece, so nothing would draw them. No box moves."
  ]
 }
