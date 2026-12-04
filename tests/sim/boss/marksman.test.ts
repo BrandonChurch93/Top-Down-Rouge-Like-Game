@@ -1618,6 +1618,53 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     expect(f.body.pos.y).toBeCloseTo(spot.y, 9);
   });
 
+  it('leaps answering `unseen` (DOOR B5; LA7-gloaming-glade.md l.77 "through the arches (unseen, same 3 L in 0.4 s)"): it is no target on every tick of that leap and a target again on the tick it is out (its recovery); through the tell it is a target; a Rise again in the leap makes it a target again; with no answer the leap is as the kit\'s and the bag holds no word of it', () => {
+    for (const mode of ['unseen', 'plain', 'risen'] as const) {
+      const seams: MarksmanSeams = {};
+      const f = fixture(false, seams);
+      let told = 0;
+      seams.leaps = () => {
+        told += 1;
+        return mode === 'plain' ? null : { unseen: true };
+      };
+      lastTickOf(f, 'recovery', 'fan');
+      const body = middle(f);
+      stage(f, body, at(body, 2 / 3, kitCardNumber('M3', 'When', 'within_L') / 2));
+      tick(f);
+      expect(own(f)).toMatchObject({ phase: 'tell', attack: 'fallback' });
+      expect(told).toBe(1);
+      // Through the tell it is a target as ever.
+      until(f, () => {
+        if (own(f).phase === 'tell') expect(f.body.targetable, `${mode}: the tell`).toBe(true);
+        return own(f).phase === 'strike';
+      }, 'the leap');
+      expect(own(f).attack).toBe('fallback');
+      expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+      expect('unseen' in own(f)).toBe(mode !== 'plain');
+      if (mode === 'risen') {
+        expect(f.body.targetable).toBe(false);
+        f.role.rest(f.state, f.ctx, f.fight, f.body, T.life);
+        expect(f.body.targetable).toBe(true);
+        expect('unseen' in own(f)).toBe(false);
+        continue;
+      }
+      // Every tick of the leap.
+      let leapt = 0;
+      until(f, () => {
+        if (own(f).phase !== 'strike') return true;
+        leapt += 1;
+        expect(f.body.targetable, `${mode}: tick ${leapt} of the leap`).toBe(mode === 'plain');
+        return false;
+      }, 'she is out');
+      expect(leapt).toBeGreaterThan(0);
+      // Out: the recovery's first tick, at the leap's end, a target.
+      expect(own(f)).toMatchObject({ phase: 'recovery', attack: 'fallback' });
+      expect(f.body.pos).toEqual({ x: own(f).leap.x1, y: own(f).leap.y1 });
+      expect(f.body.targetable).toBe(true);
+      expect('unseen' in own(f)).toBe(false);
+    }
+  });
+
   it('a beat that calls helpers gets none past its cap: the Marksman\'s cap is the data\'s', () => {
     const seams: MarksmanSeams = {};
     const f = fixture(false, seams);
