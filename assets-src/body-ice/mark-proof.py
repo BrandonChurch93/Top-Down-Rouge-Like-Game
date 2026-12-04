@@ -45,13 +45,13 @@ LP = module('lays_proof', 'lays-proof.py')
 S, P = LP.S, LP.P
 OUT = os.path.join(ROOT, 'out', 'work', 'bodies', 'icemark')
 PROOF = os.path.join(HERE, 'proof')
-STEM = "Dusk Knight - Ice of a Freeze over a danger mark, the cluster gives way (as built, the row kept whole, the fallback, every cluster), twelve held Boar Raiders half over a lane in its tell"
+STEM = "Dusk Knight - Ice of a Freeze over a danger mark, the cluster gives way and the wash stands whole (as built, the wash at half, the row kept whole, the fallback, every cluster), twelve held Boar Raiders half over a lane in its tell"
 # what the measure stands on: a change of any of these after the measure makes its test red
 SOURCES = ['src/world/bodies/ice.ts', 'src/world/bodies/regular.ts', 'assets-src/body-ice/pieces/index.json', 'assets-src/body-ice/part.json']
 NAMES = {
-    'box': "THE GAME'S PICTURE (over a mark no cluster, the row thinned), the sink answering by a box (markOver: asked of the scene, NOT BUILT there)",
+    'box': "THE GAME'S PICTURE (over a mark no cluster, the row thinned, the wash whole), the sink answering by a box (markOver: asked of the scene, NOT BUILT there)",
     'places': "THE GAME'S PICTURE (the same), the sink answering by places (the contract's inMark at 12 places a body: what the game has today)",
-    'washwhole': "THE GAME'S PICTURE by a box AND THE WASH WHOLE on a body whose cluster gave way (the page's lever, NOT BUILT)",
+    'washhalf': "THE GAME'S PICTURE by a box WITH THE WASH AT HALF on a body whose cluster gave way (the page's lever: the picture of Dec 4, 4:10 PM MT)",
     'shown': 'EVERY CLUSTER (no answer of the marks: the lay BOTH as shown on Dec 4, 2:18 PM MT)',
     'nocluster': 'NO CLUSTER on any body, every row whole (the page\'s lever)',
     'norow': 'NO CLUSTER AND NO ROW before the feet (the page\'s lever)',
@@ -61,8 +61,8 @@ NAMES = {
     'wash': 'THE WASH ALONE, no piece of the ice',
 }
 COLUMNS = {
-    'ruled': 'AS BUILT: no cluster, row at {row} in 100',
-    'washwhole': 'WASH WHOLE over the mark (lever, NOT BUILT)',
+    'ruled': 'AS BUILT: no cluster, row at {row} in 100, wash whole',
+    'washhalf': 'WASH AT HALF over the mark (lever: as at 4:10 PM)',
     'rowkept': 'ROW KEPT WHOLE: hides {kept} of {patches} (lever)',
     'fallback': 'FALLBACK: cluster at {share} in 100 (lever, NOT BUILT)',
     'shown': 'EVERY CLUSTER, as shown 2:18 PM (not allowed)',
@@ -144,6 +144,7 @@ def main():
     row_on_mark = float(__import__('re').search(r'rowOnMark: ([0-9.]+),', open(os.path.join(ROOT, 'src/world/bodies/ice.ts')).read())[1])
     fmt = {'share': share, 'row': round(100 * row_on_mark), 'kept': none['hidden'], 'patches': none['patches']}
     M['rowOnMark'] = row_on_mark
+    M['washOnMark'] = float(__import__('re').search(r'washOnMark: ([0-9.]+),', open(os.path.join(ROOT, 'src/world/bodies/ice.ts')).read())[1])
     rows, pairs, least = [], 0, None
     twelve = said['twelve']
     floors = {lands[0]: 'the palest', lands[-1]: 'the darkest'}
@@ -169,10 +170,10 @@ def main():
     M['twelve'] = {'pairs': pairs, 'pairsLeastPx': least, 'overMark': [len(t['gaveWay']) for t in twelve if t['column'] == 'ruled'], 'upL': sorted({t['upL'] for t in twelve}), 'pressed': [t['pressed'] for t in twelve if t['column'] == 'shown'], 'clusters': [t['clusters'] for t in twelve if t['column'] == 'shown']}
     gave = lambda lay: sorted({c['gaveWay'] for c in L[lay]['cases'].values()})
     lines = [
-        f"THE ICE'S ALLOWANCE (the lead's ruling of Dec 4, 2026, 3:14 PM MT): THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE. A held body any part of whose ice lies over a live danger mark as painted wears no cluster while that is so, and (point 2 of the ruling: the probe found the row before the feet to be what hides a mark with no cluster) its row at {round(100 * row_on_mark)} in 100 of its opacity; its wash and its panes stay. At once both ways, with motion and under Reduce Motion.",
+        f"THE ICE'S ALLOWANCE (the lead's ruling of Dec 4, 2026, 3:14 PM MT): THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE. A held body any part of whose ice lies over a live danger mark as painted wears no cluster while that is so, and (point 2 of the ruling: the probe found the row before the feet to be what hides a mark with no cluster) its row at {round(100 * row_on_mark)} in 100 of its opacity, and (the lead's ruling of 4:12 PM MT, on the stills of 4:10 PM MT, where the bodies over the mark read as set free) ITS WASH AT THE WHOLE STRENGTH; its panes stay. The cost, taken by the lead as a named fault of the look: the body's own colours pale there, and one state has two looks in one pack. At once both ways, with motion and under Reduce Motion.",
         f"ROWS: {floors[lands[0]]} and {floors[lands[-1]]} floor of the marks' painter's stills ({lands[0]}, {lands[-1]}: floors as the code draws them; the Boar Raider is land 1's, and land 1's painted floor with a mark on it is NOT DONE). In each row, left the wide window, right the upright phone, each at 100 percent of the game's window. A held pack of twelve Boar Raiders (the marks' own rows of twelve), set half over the lane in its tell.",
-        f"COLUMNS of each window: {'; '.join(COLUMNS[c].format(**fmt) for c in COLUMNS)}. AS BUILT is the game's picture. WASH WHOLE is the page's lever, my offer if the open half reads as set free: as built, and the pale wash over the body's own shape at its whole strength (as it was before the lay BOTH halved it) on a body whose cluster gave way; it lies on the body's own pixels alone ({L['washwhole']['hidden']} of {none['patches']} hidden in the eight). ROW KEPT WHOLE is the page's lever: over the mark no cluster, the row before the feet as elsewhere; what the thinning of the row costs the look is the difference of the first two columns. FALLBACK is the page's lever: over the mark the cluster at {share} in 100 of its opacity, the row as elsewhere.",
-        "BUILT: the lay BOTH (the tall cluster, the wash at half) and the switch (no cluster, the row thinned), in src/world/bodies/ice.ts (iceOverMark, GLASS.rowOnMark), on the tree named below. NOT BUILT: the scene's answer by a box (markOver, asked for in kit/REQUESTS.md); in these stills the mark's answer is THE PAGE'S STAND-IN, the pixels of the marks' own still. In the game today the bodies' painter asks the contract's inMark at 12 places a body.",
+        f"COLUMNS of each window: {'; '.join(COLUMNS[c].format(**fmt) for c in COLUMNS)}. AS BUILT is the game's picture. WASH AT HALF is the page's lever, the game's picture of 4:10 PM MT: as built but the wash over a body whose cluster gave way at half, as on a body clear of every mark ({L['washhalf']['hidden']} of {none['patches']} hidden in the eight). ROW KEPT WHOLE is the page's lever: over the mark no cluster, the row before the feet as elsewhere; the wash at half; what the thinning of the row costs the look is the difference of the second and the third column. FALLBACK is the page's lever: over the mark the cluster at {share} in 100 of its opacity, the row as elsewhere, the wash at half.",
+        "BUILT: the lay BOTH (the tall cluster, the wash at half) and the switch (no cluster, the row thinned, the wash whole), in src/world/bodies/ice.ts (iceOverMark, GLASS.rowOnMark, GLASS.washOnMark), on the tree named below. NOT BUILT: the scene's answer by a box (markOver, asked for in kit/REQUESTS.md); in these stills the mark's answer is THE PAGE'S STAND-IN, the pixels of the marks' own still. In the game today the bodies' painter asks the contract's inMark at 12 places a body.",
         f"MEASURED by the marks' painter's own judge (tree {marks_sha[:8]}) against the same held pack bare of ice, in the eight cases (two floors, two windows, tell and strike; the land's smallest mark under the cap's pack, 300 Boar Raiders wide, 150 on the phone): patches hidden whole of {none['patches']}: the game's picture by a box {L['box']['hidden']} ({'/'.join(map(str, gave('box')))} bodies give way a case), by places {L['places']['hidden']} ({'/'.join(map(str, gave('places')))} give way); NO CLUSTER on any body and every row whole {none['hidden']}; EVERY CLUSTER {L['shown']['hidden']}. TEST (a), no case hides more than with no cluster: by a box {'HOLDS' if all(v <= 0 for v in M['a']['box'].values()) else 'FAILS'}, by places {'HOLDS' if all(v <= 0 for v in M['a']['places'].values()) else 'FAILS'}.",
         f"THE PROBE OF THE TEN (what hides a patch with no cluster; 10 of 290 on the stills of 2:42 PM MT, {none['hidden']} of {none['patches']} on these, the marks' stills made anew): no cluster {none['hidden']}; no cluster and no row before the feet {L['norow']['hidden']}; no cluster and no pane {L['nopane']['hidden']}; no cluster and the row at a half {L['row50']['hidden']}, at a quarter {L['row25']['hidden']}; the wash alone, no piece {L['wash']['hidden']}. SO THE ROW BEFORE THE FEET HIDES THEM, and thinned to a half it hides none.",
         f"MEASURED: {pairs} pairs of stills set side by side (every two columns of a window in a row) each differ, the least by {least} px.",

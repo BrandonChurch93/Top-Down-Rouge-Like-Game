@@ -15,14 +15,14 @@
 //          box        the game's picture (over a mark no cluster, the row thinned), the sink answering by a box (`markOver`)
 //          places     the game's picture, the sink answering by places alone (the contract's `inMark`: the fallback)
 //          shown      the game's picture with no answer: the lay BOTH on every body, as shown on Dec 4, 2026, 2:18 PM MT
-//          washwhole  the page's lever over the game's picture by a box: the wash at its whole strength on a body whose cluster gave way (NOT BUILT)
+//          washhalf   the page's lever over the game's picture by a box: the wash at half on a body whose cluster gave way (the picture of 4:10 PM MT)
 //          nocluster  the page's lever: no cluster on any body, every row at its full opacity (what the ruling measures the game against)
 //          norow, nopane   THE PROBE OF THE TEN: no cluster and no row before the feet; no cluster and no pane
 //          row50, row25    no cluster and the row at a half, at a quarter of its opacity
 //          wash       the held bodies under their wash alone; bare: held, no ice and no wash (the judge's line)
 //   twelve/<land>-<window>-<column>.cut.png   THE LEAD'S STILLS: a held pack of twelve Boar Raiders half over the lane in its tell:
-//          ruled (the game's picture, by a box: over the mark no cluster and the row thinned), washwhole (the same and the
-//          wash whole on the bodies that give way: the page's lever, NOT BUILT), rowkept (the page's lever: no
+//          ruled (the game's picture, by a box: over the mark no cluster, the row thinned and the wash whole), washhalf (the same with the
+//          wash at half on the bodies that give way: the page's lever, the picture of 4:10 PM MT), rowkept (the page's lever: no
 //          cluster on the bodies that give way, their row at its full opacity), fallback (the page's lever: the cluster at
 //          FALLBACK of its opacity on those bodies, their row at its full opacity: NOT BUILT), shown (no answer: every cluster), bare
 //   MARK.json   what was laid, where, which bodies gave way
@@ -48,7 +48,7 @@ const KINDS = ['tell', 'live'];
 const LAYS = {
   box: { mode: 'built', by: 'box' },
   places: { mode: 'built', by: 'places' },
-  washwhole: { mode: 'built', by: 'box', lay: { washOnMark: 'whole' } },
+  washhalf: { mode: 'built', by: 'box', lay: { washOnMark: 'half' } },
   shown: { mode: 'built', by: 'none' },
   nocluster: { mode: 'built', by: 'none', lay: { drop: ['cluster-'] } },
   norow: { mode: 'built', by: 'none', lay: { drop: ['cluster-', 'row'] } },
@@ -196,7 +196,7 @@ try {
         if (off2 === 0) break;
       }
       const { spots, gaveWay, step } = best;
-      const columns = { ruled: ['built', { marks: marks('box') }], washwhole: ['built', { lay: { washOnMark: 'whole' }, marks: marks('box') }], rowkept: ['built', { lay: { thin: [{ pieces: ['cluster-'], see: 0, ids: gaveWay }] }, marks: marks('none') }], fallback: ['built', { lay: { thin: [{ pieces: ['cluster-'], see: FALLBACK, ids: gaveWay }] }, marks: marks('none') }], shown: ['built', { marks: marks('none') }], bare: ['bare', {}] };
+      const columns = { ruled: ['built', { marks: marks('box') }], washhalf: ['built', { lay: { washOnMark: 'half' }, marks: marks('box') }], rowkept: ['built', { lay: { thin: [{ pieces: ['cluster-'], see: 0, ids: gaveWay }] }, marks: marks('none') }], fallback: ['built', { lay: { thin: [{ pieces: ['cluster-'], see: FALLBACK, ids: gaveWay }] }, marks: marks('none') }], shown: ['built', { marks: marks('none') }], bare: ['bare', {}] };
       for (const [column, [mode, more]] of Object.entries(columns)) {
         const s = await still(mode, px, url(on), { ...spots, origin, ...more });
         const cut = `${OUT}/twelve/${bare.land}-${name}-${column}.cut.png`;

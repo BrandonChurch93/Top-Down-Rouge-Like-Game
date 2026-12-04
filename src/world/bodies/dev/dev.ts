@@ -761,7 +761,7 @@ type IceMode = keyof typeof ICE_LAYS;
  *   alone (THE FALLBACK the lead named on Dec 4, 2026, 3:14 PM MT: "the cluster at 25 in 100 over a mark"; the probe of the row
  *   before the feet): columns of a sheet and a measure's own, NOT BUILT.
  */
-type IceLever = { tall?: boolean; wash?: number; washOnMark?: 'whole'; drop?: string[]; see?: number; thin?: { pieces: string[]; see: number; ids?: number[] }[] };
+type IceLever = { tall?: boolean; wash?: number; washOnMark?: 'half'; drop?: string[]; see?: number; thin?: { pieces: string[]; see: number; ids?: number[] }[] };
 /** The cluster the game laid behind one body: the piece, its height and breadth in L, the ice's box's breadth and height, whether its breadth was pressed (its shape not kept). */
 type TallSaid = { id: number; piece: string; highL: number; wideL: number; boxWL: number; boxHL: number; pressed: boolean };
 /**
@@ -908,9 +908,9 @@ async function iceStill(look: string, formAsked: string, mode: IceMode, px: numb
           if (lever.drop !== undefined && lever.drop.some((d) => name.startsWith(`${GLASS.part}/${d}`))) return;
           // the wash at a share of its strength
           if (lever.wash !== undefined && isVeil(name, tint)) alpha *= lever.wash;
-          // NOT BUILT, a column for the lead's eye: the wash at its whole strength (as before the lay BOTH halved it) on a body
-          // whose cluster gave way to a mark; the cluster is laid before the body, so none counted here is one that gave way
-          if (lever.washOnMark === 'whole' && isVeil(name, tint) && clusters === 0) alpha /= GLASS.wash;
+          // a column for the eye, what the game laid before the lead's ruling of 4:12 PM MT: the wash at half, as on a body clear of
+          // every mark, on a body whose cluster gave way; the cluster is laid before the body, so none counted here is one that gave way
+          if (lever.washOnMark === 'half' && isVeil(name, tint) && clusters === 0) alpha *= GLASS.wash / GLASS.washOnMark;
           // the cluster at a share of its opacity
           if (lever.see !== undefined && name.startsWith(`${GLASS.part}/cluster-`)) {
             if (!(lever.see > 0) || lever.see > 1) throw new Error('the cluster is seen through at a share above 0 and at most 1 (no cluster is `drop`)');

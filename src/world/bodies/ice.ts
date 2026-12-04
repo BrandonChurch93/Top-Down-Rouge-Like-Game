@@ -136,6 +136,15 @@ export const GLASS = {
    */
   rowOnMark: 0.5,
   /**
+   * THE WASH OVER A DANGER MARK (the lead's ruling of Dec 4, 2026, 4:12 PM MT, on the stills of 4:10 PM MT:
+   * "over a live mark a held body wears NO cluster, the row before the feet at a half, AND ITS WASH AT THE WHOLE
+   * STRENGTH"): with no cluster and the wash at half the bodies over a mark read as set free; at this share of
+   * the code ice's veil (ICE.fill) they read as bodies of frost. It lies on the body's own pixels and hides no
+   * patch of a mark (0 of 285: assets-src/body-ice/proof/mark-measures.json). The cost, taken by the lead as a
+   * named fault of the look: the body's own colours pale there, and one state has two looks in one pack.
+   */
+  washOnMark: 1,
+  /**
    * The cluster: as tall as this share of the ice's box (the code crystal's shaft and point together stood as
    * high), its foot this share of the box's height above the box's foot (behind the feet). THE TALL CLUSTER
    * (BOTH; the lead, Dec 4, 2026, 1:35 PM MT: "UPWARD the box is not the bound: the tall cluster may rise over
@@ -371,9 +380,10 @@ export function iceGround(sink: WorldSink, cx: number, cy: number, w: number, h:
 export type IceHalf = 'whole' | 'under' | 'over';
 
 /** The ice's veil over a rimmed body's own shape: the plan's ice, as see-through as the shaft. */
-export function iceVeil(book: IceBook | null = null): { readonly rgb: number; readonly alpha: number } {
-  // in the painted ice the wash is at half (GLASS.wash, the lay BOTH); the code ice's veil is as it was
-  return { rgb: iceBlock().rgb, alpha: glassStands(book) ? ICE.fill * GLASS.wash : ICE.fill };
+export function iceVeil(book: IceBook | null = null, overMark = false): { readonly rgb: number; readonly alpha: number } {
+  // in the painted ice the wash is at half (GLASS.wash, the lay BOTH), at the whole strength on a body whose ice lies over
+  // a danger mark (GLASS.washOnMark: iceOverMark's answer, its painter's to ask); the code ice's veil is as it was
+  return { rgb: iceBlock().rgb, alpha: glassStands(book) ? ICE.fill * (overMark ? GLASS.washOnMark : GLASS.wash) : ICE.fill };
 }
 
 /** One solid shard of the ice's look, as `ICE.shards` lists them. */

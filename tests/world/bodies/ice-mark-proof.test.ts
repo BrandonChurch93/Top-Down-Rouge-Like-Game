@@ -18,7 +18,7 @@ vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 type Case = { patches: number; hidden: number; holds: boolean; gaveWay: number; bodies: number };
 type Lay = { cases: Record<string, Case>; hidden: number; patches: number; holds: number };
 const M = JSON.parse(readFileSync(resolve('assets-src/body-ice/proof/mark-measures.json'), 'utf8')) as {
-  tree: string; sources: Record<string, string>; rowOnMark: number; lays: Record<string, Lay>; a: Record<string, Record<string, number>>;
+  tree: string; sources: Record<string, string>; rowOnMark: number; washOnMark: number; lays: Record<string, Lay>; a: Record<string, Record<string, number>>;
 };
 /** THE LEAD'S PINNED NUMBER (Dec 4, 2026, 3:14 PM MT, point 5 (b)): "no more than 10 of 290 over the bare held pack's in the eight". A ruling's number, none of the game. */
 const PINNED = 10;
@@ -35,6 +35,7 @@ describe('THE ICE\'S ALLOWANCE, MEASURED (the lead, Dec 4, 2026, 3:14 PM MT; ass
     }
     expect(M.tree).toMatch(/no uncommitted file/);
     expect(M.rowOnMark).toBe(GLASS.rowOnMark);
+    expect(M.washOnMark).toBe(GLASS.washOnMark);
   });
 
   it('the eight cases, each with a pack that gives way in part: some bodies of the cap\'s pack stand over the mark, most beside it', () => {
@@ -57,7 +58,7 @@ describe('THE ICE\'S ALLOWANCE, MEASURED (the lead, Dec 4, 2026, 3:14 PM MT; ass
     }
   });
 
-  it('(b) THE PINNED NUMBER: the lay with no cluster hides no more than the ten of the ruling; THE ALLOWANCE IS NONE: with the row thinned over a mark the game\'s picture hides no patch the bare held pack leaves seen, in any of the eight', () => {
+  it('(b) THE PINNED NUMBER: the lay with no cluster hides no more than the ten of the ruling; THE ALLOWANCE IS NONE: with the row thinned and the wash whole over a mark the game\'s picture hides no patch the bare held pack leaves seen, in any of the eight', () => {
     expect(M.lays['nocluster']!.hidden).toBeLessThanOrEqual(PINNED);
     for (const lay of GAME) {
       expect(M.lays[lay]!.hidden).toBe(0);
