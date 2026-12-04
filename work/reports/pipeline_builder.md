@@ -2,6 +2,28 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 3, 2026, 10:21 PM MT: DV30 over the landed main (T36, 36e6bd11), for t37
+
+**Does not move the data set:** `882170ab990b368ddef6024c52d59d50d1e9060a2946dd3a7a1ff21c9e31b181`, as DV30 cfeba6d6 (MEASURED by `npm run data` on the merge). The rev is this report over two merges of origin/main into DV30 cfeba6d6a1cc59f5ba351391643d954898ef8115: 473e735a45ee50652701984bca38312951f50e8d (main 36e6bd111462ccba22b83b48fbf73dcf288da059, T36 landed) and aea5208a8337d817e9805e30273396430c550732 (main bced987f00cf72a2933b56e8ecf0bf4cfaaf3038, progress update 22: kit/CLOCK.json, kit/PROGRESS.md and two files of work/lead/, nothing else, MEASURED by the names of the diff). Nothing of the work changed; what it holds is in the block below.
+
+**ORDER, unchanged:** SOUND 20, then this rev, then the roles' B643. Without SOUND 20 this rev is red in `tests/sound/pairing.test.ts` (2) and `tests/sound/owed.test.ts` (1), by design (MEASURED on the tree before the landing, the block below; not run again on this one).
+
+### MEASURED
+
+- On 473e735a: `npm run data`: 0 settings differ from the plan plus the overrides, 0 between two places of the plan; 165 pipeline tests pass, 0 fail; working tree clean after it.
+- On the never-pushed tree 3a101f8a889b8456f560396f2709c615ec91a62e = 473e735a merged with agent/sound 1280240228e1a6a1803b3b125eae67e9dc493b6a ("SOUND 20: the owed list lowered by the tool over the landed main", which holds main 36e6bd11), whole run niced, started 9:58 PM MT: data:check 0, plan-values 0, touch-wordings 0, tsc 0; whole `npm test` exit 0: 776 files passed of 776; 11,687 tests passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (11,749); 1,282.78 s; `npm run build` exit 0; `npm run hostcheck` PASS, largest committed file 11.55 MiB.
+- On aea5208a (after main moved to bced987f at the end of that run): `npm run data:check` OK; `npx vitest run tests/tools tests/data tests/engine-math.test.ts tests/no-clock.test.ts`: 57 files passed, 524 tests passed, 1 skipped, 0 failed. The whole run was not made again on it.
+- PICKS: 0 new.
+
+### STATED
+
+- T36 landed, main 36e6bd11 (the lead's mail of 9:56 PM MT; MEASURED here only that origin/main reads so by fetch). That 12802402 is the sha the sound agent hands in for SOUND 20 is not told to me by its mail yet; it was the tip of agent/sound at 9:57 PM MT (MEASURED by fetch).
+
+### NOT DONE
+
+- DV31 (thirty settings of the plan's words and the view `cardOverrides`) is made and green on a tree before the landing (never-pushed edfbd5cc: whole `npm test` exit 0, 749 files, 11,275 passed, 0 failed, 1 expected fail, 51 skipped, 9 todo; build 0; hostcheck PASS); it is for t38 and is not in this rev.
+- CORRECTIONS of the block below, both MEASURED since: the Arbiter's row is l.78 of LA8-dawnreach-terrace.md, not l.70; nine pairs of the cells "Overrides" are words for names the settings do not hold, not ten (24 are numbers equal to their setting, 2 stand in place of a setting).
+
 ## Dec 3, 2026, 9:19 PM MT: DV30, B145, B632 and B643 keyed at the plan's moment (O818, O819), to be merged after SOUND 20
 
 **MOVES src/data/MANIFEST.json.** Data set `882170ab990b368ddef6024c52d59d50d1e9060a2946dd3a7a1ff21c9e31b181` (DV29: `0c23e682...70cf73`). Rev: this report's commit (the sha is in the mail), over the merge 1a18bee29bdb1d79feebdc1adfee45316b15cb65 of origin/main 55509eeefacaa0ca86f3ff6dae4f57fe4351e706 into the work c9573473a930a310beeb56147a943adb1a3c0495, which sits on DV29 6b52e6a0).

@@ -1,0 +1,6 @@
+{
+  "note": "MEASURED, Dec 3, 2026, on the cut picture public/assets/ui/kit/kit/panel.frame.webp (1439 by 917 px), the record's own way of reading (research/round7/compose/dk/widgets.py l.2579, `band_pt`: on the middle row and the middle column, from each edge inward to where the piece is clear): how far the frame's band reaches in, in px of the picture, in the order left, top, right, bottom (the lead's ruling of Dec 3, 2026, 3:44 PM MT, point (a): the row's order). Read twice: by this agent, and by the kit's painter (its mail of 3:40 PM MT), the same four. Held here only until the register on main names `band_pt` on the row; the test that reads this file then holds the register's row against it.",
+  "reach_px": {
+    "panel.frame": [48, 48, 49, 47]
+  }
+}

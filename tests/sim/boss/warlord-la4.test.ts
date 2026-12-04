@@ -12,6 +12,8 @@ import { OUTRIDER_FORK, OUTRIDER_FORK_KEY, forkOwn, outriderFork } from '../../.
 import { tellSeconds } from '../../../src/sim/boss/role';
 import { NEAR, at, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
+import { momentOf, moments } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<WarlordKit>;
 const n = (f: F, name: Parameters<F['data']['number']>[0]) => f.data.number(name);
@@ -436,5 +438,58 @@ describe('Outrider Fork, through the role', () => {
     until(k.f, () => forkOwn(k.f.fight).shut, 'the window shuts');
     for (const id of riders(k)) k.fells(id);
     expect(openBeforeTheOpening(k)).toBe(0);
+  });
+});
+
+describe('Outrider Fork, its moment said (src/sim/boss/beats.ts, rule 3 of the seam)', () => {
+  /** The moment the data keys to the Khan whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (k: Khan, words: RegExp) => momentOf(k.f as unknown as BossFixture, words);
+  const saidAt = (k: Khan, moment: string) => moments(k.f as unknown as BossFixture, moment).map((m) => m.tick);
+  const SNAP = /Outrider falls and its ribbon parts/;
+
+  it('the tether snap (l.157 "a resonant snapped bronze chime when an Outrider falls"): said once an Outrider, on the first tick the Khan is moved with it fallen; the other\'s fall chimes too', () => {
+    const k = called();
+    const snap = cue(k, SNAP);
+    // The signature sees the guards on the first tick the role is moved with them in its bag.
+    tick(k.f);
+    expect(riders(k)).toHaveLength(['left', 'right'].length);
+    expect(saidAt(k, snap)).toEqual([]);
+    k.fells(riders(k)[0]!);
+    tick(k.f);
+    const first = k.f.state.clock.tick;
+    expect(saidAt(k, snap)).toEqual([first]);
+    tick(k.f);
+    expect(saidAt(k, snap)).toEqual([first]);
+    k.fells(riders(k)[1]!);
+    tick(k.f);
+    expect(saidAt(k, snap)).toEqual([first, k.f.state.clock.tick]);
+    for (let i = 0; i < windowTicks(k); i++) tick(k.f);
+    expect(saidAt(k, snap)).toHaveLength(riders(k).length);
+  });
+
+  it('a guard that is no Outrider falls: nothing is said', () => {
+    const k = called();
+    const snap = cue(k, SNAP);
+    tick(k.f);
+    expect(riders(k)).toHaveLength(['left', 'right'].length);
+    const other = k.bag.guards.map((g) => g.id).find((id) => !riders(k).includes(id))!;
+    k.fells(other);
+    tick(k.f);
+    tick(k.f);
+    expect(saidAt(k, snap)).toEqual([]);
+  });
+
+  it('the ribbon is the Outrider\'s, the window the opening\'s (l.158): one that falls after the window chimes, and opens nothing', () => {
+    const k = arrived();
+    const snap = cue(k, SNAP);
+    k.f.state.clock.tick = forkOwn(k.f.fight).from + windowTicks(k) + 1;
+    k.tick();
+    expect(forkOwn(k.f.fight).shut).toBe(true);
+    k.fells(riders(k)[0]!);
+    k.f.state.clock.tick += 1;
+    k.tick();
+    expect(saidAt(k, snap)).toEqual([k.f.state.clock.tick]);
+    expect(forkOwn(k.f.fight).snapped).toBe(false);
+    expect(k.staggers()).toBeNull();
   });
 });

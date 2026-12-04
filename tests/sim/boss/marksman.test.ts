@@ -11,7 +11,7 @@ import type { Shape, Vec } from '../../../src/sim/contract/index';
 import type { Ground } from '../../../src/sim/boss/beat';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, Flown, Leap, MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
-import { at, events, fightOf, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, sharedClock, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { at, events, fightOf, hazardById, inside, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -64,7 +64,15 @@ const sameWay = (a: number, b: number) => {
   expect(Math.sin(a)).toBeCloseTo(Math.sin(b), 9);
 };
 /** The lines of an attack that have locked, in their order, as their hazards stand. */
-const linesOf = (f: F, attack: string) => own(f).shots.filter((s) => s.attack === attack).map((s) => ({ shot: s, hazard: hazardById(f, s.id), shape: hazardById(f, s.id).shape as Capsule }));
+const linesOf = (f: F, attack: string) => own(f).shots.filter((s) => s.attack === attack).map((s) => {
+  const hazard = hazardById(f, s.id);
+  // `shape` is the card's line, end to end, as wide as its card (a Bolt's track carries no box:
+  // rulings/LR490.md l.45). What the hazard tells of it is the STAND-IN, drawn in at both ends by half the
+  // line's width so nothing of it reaches past the bow's point or the wall (the lead's ruling of BUILD-36, 2).
+  const shape: Capsule = { kind: 'capsule', x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, r: s.wideL / 2 };
+  if (hazard.phase === 'tell') expect(sameCapsule(hazard.shape, toldOfLane(shape))).toBe(true);
+  return { shot: s, hazard, shape };
+});
 
 /**
  * The rider keeps the Marksman's own length from it (marksman.keep_L, "keeps 4 to 5 L from the rider"), on
@@ -276,11 +284,11 @@ describe('card M1, Fan Volley (l.312 to l.321)', () => {
     expect(f.calls.wayOut[0]!.marks).toHaveLength(count);
     expect(f.calls.wayOut[0]!.tellS).toBeCloseTo(n(f, 'marksman.fan.tell_s') + extra(f), 12);
     // The lines are locked (l.152): the rider rides off, the Marksman stands, nothing moves.
-    const locked = lines.map((l) => structuredClone(l.shape));
+    const locked = lines.map((l) => structuredClone({ line: l.shape, told: l.hazard.shape }));
     rideTo(f, at(scene.rider, 1, 1));
     ticks(f, tell - 1);
     expect(own(f).phase).toBe('tell');
-    expect(linesOf(f, 'fan').map((l) => l.shape)).toEqual(locked);
+    expect(linesOf(f, 'fan').map((l) => ({ line: l.shape, told: l.hazard.shape }))).toEqual(locked);
     expect(linesOf(f, 'fan').every((l) => l.hazard.phase === 'tell')).toBe(true);
     expect(f.body.pos).toEqual(scene.body);
   });
@@ -301,11 +309,13 @@ describe('card M1, Fan Volley (l.312 to l.321)', () => {
         expect(h.phase).toBe('live');
         const piece = h.shape as Capsule;
         const length = Math.hypot(line.x1 - line.x0, line.y1 - line.y0);
-        const along = (p: Vec) => ((p.x - line.x0) * (line.x1 - line.x0) + (p.y - line.y0) * (line.y1 - line.y0)) / length;
-        // The piece of the line the bolt flew through on this tick (l.156 "a shot covers its whole line in the card's strike time").
-        expect(along({ x: piece.x0, y: piece.y0 })).toBeCloseTo((length * (t - 1)) / strike, 6);
-        expect(along({ x: piece.x1, y: piece.y1 })).toBeCloseTo((length * t) / strike, 6);
-        expect(piece.r).toBe(line.r);
+        // The piece of the line the bolt flew through on this tick (l.156 "a shot covers its whole line in the
+        // card's strike time"), with half its width before and behind it as its body, and nothing of it
+        // behind the line's start or beyond its end (the lead's ruling of BUILD-36, 2: the round ends drawn in).
+        const reach = reachAlong(line, piece);
+        expect(reach.back).toBeCloseTo(Math.max(0, (length * (t - 1)) / strike - line.r), 6);
+        expect(reach.front).toBeCloseTo(Math.min(length, (length * t) / strike + line.r), 6);
+        expect(reach.aside).toBeCloseTo(line.r, 9);
         // Where the bolt has been, and where it is not yet, nothing hurts.
         if (t === strike) expect(inside(piece, { x: line.x0, y: line.y0 })).toBe(false);
         if (t === 1) expect(inside(piece, { x: line.x1, y: line.y1 })).toBe(false);

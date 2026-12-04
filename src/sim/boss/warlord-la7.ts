@@ -35,6 +35,7 @@
 //   standOf and shoveOff), which reads no state of a role yet. Until it reads `wide` of this state the
 //   knight cannot ride through the Herald's body, and so not between its stilts. Nothing here moves him.
 import type { BossFight, Json, Vec } from '../contract/index';
+import { sayMoment } from './beats';
 import { angleTo, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -58,6 +59,8 @@ export type StiltsOwn = {
   crossed: boolean;
   /** The loop of its last topple; -1 before the first. */
   fell: number;
+  /** True from the topple until it is seen risen (the role's `staggered` gone). */
+  down: boolean;
 };
 
 export function stiltsOwn(fight: BossFight): StiltsOwn {
@@ -102,7 +105,7 @@ export function betweenTheStilts(): Signature<WarlordSeams> {
     key: BETWEEN_THE_STILTS_KEY,
     seams: {
       begin(_state, _ctx, fight, body) {
-        const own: StiltsOwn & Record<string, Json> = { wide: false, x0: body.pos.x + 0, y0: body.pos.y + 0, x1: body.pos.x + 0, y1: body.pos.y + 0, crossed: false, fell: -1 };
+        const own: StiltsOwn & Record<string, Json> = { wide: false, x0: body.pos.x + 0, y0: body.pos.y + 0, x1: body.pos.x + 0, y1: body.pos.y + 0, crossed: false, fell: -1, down: false };
         laySignOwn(fight, BETWEEN_THE_STILTS_KEY, own);
       },
 
@@ -120,6 +123,16 @@ export function betweenTheStilts(): Signature<WarlordSeams> {
       tick(state, ctx, fight, body) {
         const own = stiltsOwn(fight);
         const role = warlordOwn(fight);
+        // "herald_rise_creak ... the end of the topple window (Between the Stilts key 4)" (the cue B326);
+        // the card, l.169: "4, it pushes up on the pole and rises (the topple ends)".
+        // PICK (the role's stand ends inside the role's own tick, after this seam was asked): the creak is
+        // said on the first tick the standard is seen to lie no more by the topple (WarlordOwn.staggered):
+        // the tick after the stand's last. A topple broken off (a Rise again) ends the same way.
+        // To undo: the call.
+        if (own.down && !role.staggered) {
+          own.down = false;
+          sayMoment(ctx, body, 'B326');
+        }
         const wide = (role.phase === 'tell' && (role.attack === 'call' || role.attack === 'roar')) || (role.phase === 'recovery' && role.attack === 'call');
         if (wide && !own.wide) {
           const u = unitOf(angleTo(body.pos, state.rider.prev, 0) + QUARTER);
@@ -148,7 +161,11 @@ export function betweenTheStilts(): Signature<WarlordSeams> {
         if (!own.crossed || own.fell === role.loop) return null;
         own.crossed = false;
         own.fell = role.loop;
+        own.down = true;
         drawIn(own, body.pos);
+        // "herald_topple_clatter; signature or counter moment: Between the Stilts" (the cue B325): the tick
+        // the stilts tangle.
+        sayMoment(ctx, body, 'B325');
         return { openS: ctx.data.number('herald.topple_open_s'), toppled: true };
       },
     },

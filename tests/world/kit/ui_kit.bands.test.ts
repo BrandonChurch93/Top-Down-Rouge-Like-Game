@@ -1,7 +1,9 @@
-// KIT 13: how far a frame's painted band reaches in from its edge, AS DRAWN (`band_pt` on every frame's row of
-// the register; the lead's order of Dec 3, 2026, 3:35 PM MT, and its ruling of 3:44 PM MT: "THE BAND IS AS
-// DRAWN, not the record's function's figure ... band_pt is a list of four numbers in pt in the order left, top,
-// right, bottom ... those [that cannot be read] keep slice_pt, as the record's function has it").
+// KIT 13 and KIT 14: how far a frame's painted band reaches in from its edge, AS DRAWN (`band_pt` on a frame's
+// row of the register; the lead's order of Dec 3, 2026, 3:35 PM MT, and its ruling of 3:44 PM MT: "THE BAND IS
+// AS DRAWN, not the record's function's figure ... band_pt is a list of four numbers in pt in the order left,
+// top, right, bottom"). KIT 14 (the lead's ruling of 5:36 PM MT): "a number that is not the band as drawn is not
+// written": a frame that cannot be read names no band_pt, band_px or band_from, but where the record's own row
+// says its band.
 //
 // The reaches are read by assets-src/ui-kit/bands/make.py with the record's own walk; this file holds what the
 // register and the index say of them, and reads the PNG frames again itself. No number of a band is typed here.
@@ -13,8 +15,8 @@ import { BANDS, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 
 type Sides = { left: number; top: number; right: number; bottom: number };
 type KitRow = { kind?: string; original?: string; sha256?: string; slice?: Sides; slice_pt?: number; band_pt?: number };
-type Part = { file: string; size: [number, number]; kind: string; slice?: Sides; slice_pt?: number; band_pt?: number[]; band_px?: number[]; band_from?: string; copy_of?: string; states?: Record<string, string> };
-type Band = { of: string; of_sha256: string; size: [number, number]; slice_pt: number; top: number; px: number[] | null; unread?: string[]; band_pt: number[]; from: string };
+type Part = { file: string; size: [number, number]; kind: string; slice?: Sides; slice_pt?: number; floor_inset_pt?: number; band_pt?: number[]; band_px?: number[]; band_from?: string; copy_of?: string; states?: Record<string, string> };
+type Band = { of: string; of_sha256: string; size: [number, number]; slice_pt: number; top: number; px: number[] | null; unread?: string[]; band_pt: number[] | null; from: string };
 
 const made = build(ROOT);
 const parts = (made.register as { parts: Record<string, Part> }).parts;
@@ -40,7 +42,7 @@ function middleLines(name: string): number[][] {
   return [row, col, [...row].reverse(), [...col].reverse()];
 }
 
-describe('the bands of the frames as drawn (KIT 13)', () => {
+describe('the bands of the frames as drawn (KIT 13, KIT 14)', () => {
   it('holds a row of the index for every frame of the record that has a picture, read on that picture, and for nothing else', () => {
     expect(frames.length).toBeGreaterThan(0);
     expect(Object.keys(index.rows).sort()).toEqual(frames);
@@ -52,14 +54,17 @@ describe('the bands of the frames as drawn (KIT 13)', () => {
     }
   });
 
-  it('names band_pt on every frame the register lays: four numbers over 0, and where it was read', () => {
+  it('names band_pt on every frame the register lays whose band is known: four numbers over 0, and where it is from; a frame with none names nothing of a band', () => {
     expect(laid.length).toBeGreaterThanOrEqual(frames.filter((n) => parts[n]).length);
-    for (const [name, p] of laid) {
+    const named = laid.filter(([, p]) => p.band_pt !== undefined);
+    expect(named.length).toBeGreaterThan(0);
+    for (const [name, p] of named) {
       expect(p.band_pt, name).toHaveLength(4);
       for (const v of p.band_pt!) { expect(typeof v, name).toBe('number'); expect(v, name).toBeGreaterThan(0); }
-      expect(['picture', 'record', 'slice_pt'], name).toContain(p.band_from);
+      expect(['picture', 'record'], name).toContain(p.band_from);
       expect(p.band_px !== undefined, name).toBe(p.band_from === 'picture');
     }
+    for (const [name, p] of laid.filter(([, q]) => q.band_pt === undefined)) { expect(p.band_px, name).toBeUndefined(); expect(p.band_from, name).toBeUndefined(); }
     // A row that is no frame names none.
     for (const [name, p] of Object.entries(parts)) if (p.kind !== 'frame') { expect(p.band_pt, name).toBeUndefined(); expect(p.band_px, name).toBeUndefined(); expect(p.band_from, name).toBeUndefined(); }
   });
@@ -87,19 +92,22 @@ describe('the bands of the frames as drawn (KIT 13)', () => {
       const of = [name, p.copy_of, ...(p.states ? Object.values(p.states) : [])].find((n) => n !== undefined && index.rows[n] && parts[n]?.file === p.file) ?? Object.keys(index.rows).find((n) => parts[n]?.file === p.file);
       expect(of, name).toBeDefined();
       const b = index.rows[of!]!;
-      expect([name, p.band_pt, p.band_px ?? null, p.band_from]).toEqual([name, b.band_pt, b.px, b.from]);
+      expect([name, p.band_pt ?? null, p.band_px ?? null, p.band_from ?? 'none']).toEqual([name, b.band_pt, b.px, b.from]);
     }
   });
 
-  it('keeps for a frame that cannot be read what the record\'s function has: the row\'s own band_pt in the record, else its slice_pt, four times', () => {
+  it('writes no number that is not the band as drawn: a frame that cannot be read keeps the record\'s own band_pt of its row, four times, and names none where the record says none (never its slice_pt)', () => {
     const unread = frames.filter((n) => index.rows[n]!.from !== 'picture');
+    expect(unread.some((n) => kit[n]!.band_pt === undefined)).toBe(true);
     for (const name of unread) {
       const b = index.rows[name]!, r = kit[name]!;
       expect(b.px, name).toBeNull();
       expect(b.unread!.length, name).toBeGreaterThan(0);
       for (const side of b.unread!) expect(SIDES as readonly string[], name).toContain(side);
-      const one = r.band_pt !== undefined ? r.band_pt : r.slice_pt!;
-      expect([name, b.from, b.band_pt]).toEqual([name, r.band_pt !== undefined ? 'record' : 'slice_pt', [one, one, one, one]]);
+      const one = r.band_pt;
+      expect([name, b.from, b.band_pt]).toEqual([name, one !== undefined ? 'record' : 'none', one !== undefined ? [one, one, one, one] : null]);
+      const row = parts[name];
+      if (row && one === undefined) expect([name, row.band_pt, row.band_px, row.band_from]).toEqual([name, undefined, undefined, undefined]);
     }
     for (const name of frames.filter((n) => index.rows[n]!.from === 'picture')) expect(index.rows[name]!.unread, name).toBeUndefined();
   });
