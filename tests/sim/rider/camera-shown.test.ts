@@ -15,6 +15,7 @@ import { STEER_GRID, hashState, makeFixture, stepSeconds, ticksOf, viewOf } from
 import type { BossFight, Fixture, Vec } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 import { planTables } from './helpers';
+import { liftOf } from './knight-room';
 import { TEST_LIMIT_MS } from './ride-limit';
 
 // The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
@@ -120,7 +121,9 @@ function offTheSpot(f: Fixture): number {
   const v = f.state.view;
   const spot = shown(f);
   const dx = v.x - spot.x;
-  const dy = v.y + (v.base.hudTop * v.zoom) / (1 + 1) - spot.y;
+  // Top to bottom the spot lies under the middle of the HUD-clear rectangle by half the knight's room shown
+  // (kit/addenda/018, rules 1 to 3; ./knight-room.ts): on it where the data makes no room.
+  const dy = v.y + (v.base.hudTop * v.zoom) / (1 + 1) + liftOf(f.ctx.data, v, RING_R) - spot.y;
   return Math.sqrt(dx * dx + dy * dy);
 }
 const NONE: Vec = { x: 0, y: 0 };
