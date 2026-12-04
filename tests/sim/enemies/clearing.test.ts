@@ -246,6 +246,25 @@ describe('the warning\'s clearing drops what outlives its body (ENEMIES-bosses.m
     expect(of(bed, [BILE_POOL, PULSE])).toEqual([]);
   });
 
+  // The contract's key of Dec 4, 2026 (BossFight.clearAt, agent/contract-t39; ENEMIES-bosses.md l.67): "Written by
+  // the boss module where the fight is made, beside `warningUntil`, and never moved after ... Absent = not
+  // told: the reader counts back as before." The cast stands until the key is in this tree's contract.
+  it.each(['later', 'sooner'] as const)('where the fight tells the tick its field clears, the clearing is on that tick and not on the tick counted back from the warning\'s end (%s)', (when) => {
+    const bed = makeBed();
+    const part = Math.floor(bed.ctx.ticks(proseNumber('boss_warning_field_clears_at_s')) / 4);
+    expect(part).toBeGreaterThan(1);
+    const counted = warned(bed);
+    const told = when === 'later' ? counted + part : counted - part;
+    (bed.state.boss as BossFight & { clearAt?: number }).clearAt = told;
+    const ring = bile(bed);
+    expect(ring.endAt).toBeGreaterThan(Math.max(told, counted));
+    while (bed.state.clock.tick < told - 1) tick(bed);
+    expect(ring.phase, 'it stands on the tick before the tick told').not.toBe('spent');
+    tick(bed, () => takeBodies(bed));
+    expect(bed.state.clock.tick).toBe(told);
+    expect(bed.state.hazards.filter((h) => h.own['hand'] === BILE_POOL)).toEqual([]);
+  });
+
   it('nothing goes in a fight, or with no boss at all', () => {
     for (const stage of ['fight', null] as const) {
       const bed = makeBed();

@@ -269,9 +269,16 @@ export const burrower: Hand = {
         const dx = (play.tx - e.pos.x) * share;
         const dy = (play.ty - e.pos.y) * share;
         const went = host.step(e, dx, dy);
-        if (went > 0) {
-          play.bx = dx / (left * share);
-          play.by = dy / (left * share);
+        // A way of no length is no travel: "A root stops travel and nothing else" (BALANCE-build.md l.108),
+        // and a root is a speed of none while it lasts, so the stride and the share are 0 and the step of
+        // no way answers a whole one. The bearing then stays the last travelled, or the dig's ("If travel
+        // length was zero, use the bearing sampled at dig start", l.466), and is never 0 divided by 0. The
+        // body waits where it is and the travel's time runs on ("at most 1.20 s", l.462): it breaks out or
+        // pops up there when that time ends, the root over or not ("rather than wait invulnerable", l.466).
+        const length = left * share;
+        if (went > 0 && length > 0) {
+          play.bx = dx / length;
+          play.by = dy / length;
         }
         ended = went < 1 || share >= 1;
       }

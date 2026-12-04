@@ -9,7 +9,7 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
-import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf } from '../../contract/index';
+import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf, wholeOf } from '../../contract/index';
 import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
@@ -265,7 +265,10 @@ function inPlay(state: State, e: Enemy, bag: EliteBag, at: number, card: Card): 
  * attackBeat; no card names a point of its mark): the middle of the mark as it lies on that tick, for a lane
  * its half way, for a cone the point of its axis half way between its two reaches. To undo: this function.
  */
-function placeOf(s: Hazard['shape']): Vec {
+function placeOf(of: Hazard['shape']): Vec {
+  // A holed shape's place is its whole shape's: the hole moves no middle (the contract's wholeOf; the flip of
+  // Hazard.shape to HazardShape, its mail of Dec 4, 2026, 1:55 AM MT: this reader fills).
+  const s = wholeOf(of);
   // A box's middle is its own (x, y), as a circle's: the last line (BUILD-36).
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
   if (s.kind === 'sector') {
@@ -1002,7 +1005,8 @@ function inFull(state: State, ctx: Ctx, card: Card, act: Act, lock: Lock): boole
   const top = v.y - v.h / 2 + v.base.hudTop * v.zoom;
   const paint = ctx.data.number('mark_paint_outset_L');
   for (const asked of askedOf(state, act, lock, state.clock.tick)) {
-    const b = boxRound(asked.shape);
+    // The box round the whole shape, a hole filled (wholeOf: its reach is what the window must show).
+    const b = boxRound(wholeOf(asked.shape));
     if (b.x0 - paint < v.x - v.w / 2 || b.x1 + paint > v.x + v.w / 2 || b.y0 - paint < top || b.y1 + paint > v.y + v.h / 2) return false;
   }
   return true;
@@ -1700,20 +1704,60 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
       e.contact = false;
     }
   }
+  // A land rule's step began on this tick (below): the hand does nothing more and says `busy`.
+  let stepped = false;
   if (bag.card < 0 && host.mayStart(e)) {
-    const look = lookAt(state, host, e, bag, fresh);
-    for (let at = 0; at < cards.length; at++) {
-      if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
-      const lock = cards[at]!.when(look);
-      if (!lock || !clearLane(e, host, cards[at]!.acts[0]!, lock) || !inSight(state, e, cards[at]!) || !inFull(state, ctx, cards[at]!, cards[at]!.acts[0]!, lock)) continue;
+    /**
+     * The card's own tests where the body stands when this is asked (its "When", its lane, the view, the
+     * shape whole in view, its clear ground), and the lock it would begin with; null when it may not begin
+     * there. It changes nothing.
+     */
+    const lockFor = (at: number): Lock | null => {
+      const card = cards[at]!;
+      const lock = card.when(lookAt(state, host, e, bag, fresh));
+      if (!lock || !clearLane(e, host, card.acts[0]!, lock) || !inSight(state, e, card) || !inFull(state, ctx, card, card.acts[0]!, lock)) return null;
       // "With valid open ground ahead of rider's heading" (l.217): the rings are clamped on the tick of the
       // lock, and a card none of whose places is clear ground with a way out sideways does not begin.
-      const clear = cards[at]!.clear;
-      if (clear) {
-        const rings = clamped(state, ctx, clear, lock);
-        if (rings === null) continue;
+      if (card.clear) {
+        const rings = clamped(state, ctx, card.clear, lock);
+        if (rings === null) return null;
         lock.at = rings;
       }
+      return lock;
+    };
+    for (let at = 0; at < cards.length; at++) {
+      if (tick < (bag.cds[at] ?? 0) || inPlay(state, e, bag, at, cards[at]!) || unshown(state, bag, at)) continue;
+      // The land's Fae Glamour before the card's own start (ENEMIES-elites.md l.438: "when Glamour Spear-Vault
+      // comes due while his copy is fully formed, Huntsman reserves the attack place, validates a clear swept
+      // body path, visible origin and legal Spear-Vault plus `EscapeGap` ... from the copy's spot ..., and
+      // performs the separate `GlamourStep` ... body shift"; ENEMIES-behaviours.md l.595: "test the fully
+      // formed copy's position first, rather than requiring the original feet to be in range"). The rule is
+      // the land's (../glamour.ts) and is asked through the frame (../frame.ts, Host.ruleStart: "once its card
+      // is ready but for the feet's own "When", the place and the way out"); the hand gives it the card's own
+      // tests and the shapes it would lay, from wherever the rule has set the feet for the asking. The host
+      // lends the call only while a rule of the list has a start.
+      if (cards[at]!.glamour && host.ruleStart) {
+        const said = host.ruleStart(e, () => {
+          const lock = lockFor(at);
+          return lock ? askedOf(state, cards[at]!.acts[0]!, lock, tick) : null;
+        });
+        // 'step': "a rule took the body's place and began a step; the hand does nothing more and says
+        // `busy`". The place is the body's from this tick (the rule asked the frame's count for it): the hand
+        // notes it, so that the card which begins where the step lands asks no second one ("reserve the
+        // ordinary attack place", l.595; "immediately run the full parent Wind-up from that actual origin",
+        // l.596) and a landing where no card may begin gives it back on that tick ("otherwise release the
+        // reserved place and reposition once free", l.597: `givePlace` below).
+        if (said === 'step') {
+          bag.place = true;
+          stepped = true;
+          break;
+        }
+        // 'wait': "a rule took the tick with no place (it waits for one); the hand begins no card on this
+        // tick and moves as ever."
+        if (said === 'wait') break;
+      }
+      const lock = lockFor(at);
+      if (!lock) continue;
       // The land's shared count (ENEMIES-behaviours.md l.38): no place free, no card begins; the body waits
       // and asks again, whichever of its cards is ready then.
       if (!takePlace(e, host, bag, () => askedOf(state, cards[at]!.acts[0]!, lock, tick))) break;
@@ -1727,6 +1771,8 @@ function playOn(state: State, ctx: Ctx, e: Enemy, host: Host): HandSays {
   aimable(state, bag);
   tend(state, ctx, e, host, bag, cards);
   if (bag.halt === 2) bag.halt = 1;
+  // The place a land rule's step took on this tick is kept through the step: nothing of a card holds it yet.
+  if (stepped) return 'busy';
   givePlace(state, e, host, bag, cards);
   return bag.card >= 0 ? 'busy' : keepBand(state, ctx, e, host, bag, cards);
 }
