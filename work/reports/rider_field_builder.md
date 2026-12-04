@@ -2,6 +2,100 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 7:19 AM MT: the gates' rev on the landed main 878347f4 (the walls landed), for the gates' trial
+
+`agent/rider-field-gates` 9378fe22b30a1d18fb07d0d92e7ccbd9af975868 = c0737387 + a merge of origin/main
+878347f4bb55fb5a94ddf38b8c92cb2437a6e703 (clean). This entry's commit lies on top of it and holds this file
+alone. MEASURED on 9378fe22, alone (nothing beside it on my machine), 7:17:57 to 7:18:44 AM MT: `npx tsc
+--noEmit -p .` 0; `npx vitest run tests/sim/rider tests/sim/field`: 56 files passed of 56; 1,112 passed,
+4 expected fail, 1 todo; EXIT 0. No second whole run was asked and none was ridden: the whole run stands as
+of the entry below (10e0357e, on trial/tw bc913752).
+
+A stored ride: my rev moves none. STATED: the three stored rides and the six judged rides of this main
+(replays/la1-1-*.json, judged/la1-1-*.json; the capture's d6142293, read by `git show --stat`) are all of
+LA1.1, an Open Field, where no wall and no gate stands; the gates' rev changes the solids of walled fields
+alone. Not measured by a replay on this tree (no ride was asked of me).
+
+Planning pictures (the lead's point 10): none. No picture is made, cut, packed or carried by me in any tree.
+
+## Dec 4, 2026, 5:51 AM MT: the gates' rev on the walls' trial (origin/trial/tw bc913752), its whole run alone on the union of the three gates' revs (the lead's order of 5:19 AM)
+
+**What stands.** `agent/rider-field-gates` d6cfe3d35a18def89c83f439ab22a441e3802b75 = 3c39527c + a merge of
+origin/trial/tw bc913752c035a9fe2df326e28c20f86b9ac1672b (clean; no file of mine in conflict). This entry's
+commit lies on top of it and holds this file alone.
+
+**The union the whole run rode** (dk-run, never pushed): 10e0357ee5e9f27e35b7a8c19e62f7eb19626bab =
+d6cfe3d3 + A's agent/contract-gate 8a2a5d2ed91327c51fd86bd811a0e8a0408058f4 (clean) + D's agent/enemies-gate
+868d2bcf4219db0c9cb15787f8f5234d786ea3fe. D's tip did not merge clean over trial/tw: one conflict,
+src/sim/enemies/plunderer.ts, the head comment alone (l.2 to l.15). In the scratch alone I kept both comment
+blocks; no line of code was touched. D was told in one line (5:25 AM) and has settled it on its own branch.
+
+**Tips that moved while it ran.** A's tip is now ec907f99 (8a2a5d2e + trial/tw); D's is e5b47251 (868d2bcf +
+trial/tw, the comment by hand, and D's report). MEASURED 5:49 AM: the union of d6cfe3d3 with those two tips,
+fe9f5ce333bbc946cf0d8ae6aeefee252c9fc56a (dk-run, never pushed), differs from 10e0357e under src/ and tests/
+in the head comment of src/sim/enemies/plunderer.ts alone (`git diff --stat scratch/gates-tw HEAD`: that file
+and work/reports/enemies_builder.md). The whole run was not ridden again on fe9f5ce3: tsc and the quick list
+were (below).
+
+**MEASURED.**
+- On d6cfe3d3 (5:20 to 5:21 AM): `npx tsc --noEmit -p .` 0; `npx vitest run tests/sim/rider tests/sim/field`:
+  56 files passed; 1,112 passed, 4 expected fail, 1 todo.
+- THE WHOLE RUN, ALONE, on 10e0357e: `nice -n 15 npm test`, 5:22:32 to 5:48:34 AM MT, EXIT 0: 885 files passed
+  of 885; 13,252 passed, 6 expected fail, 52 skipped, 13 todo (13,323); 1,556.24 s. `npm run build` after it,
+  EXIT 0 (5:48:48 AM). Beside it on my machine: reading with git and rg, one mail, no test, no tsc, no build.
+- No test that reads the stored rides went red on this union (the lead named them as allowed reds until the
+  capture's commit stands: none came).
+- On fe9f5ce3 (5:49:17 to 5:49:58 AM, alone): tsc 0; `npx vitest run tests/sim/rider tests/sim/field
+  tests/sim/integration/gates.test.ts tests/sim/contract/gate.test.ts tests/sim/enemies/plunderer`: 60 files
+  passed; 1,139 passed, 4 expected fail, 2 todo. The same counts as on 10e0357e (5:21 to 5:22 AM).
+
+**O1023 (the four red tests of tests/sim/rider/walls-clip.test.ts against the contract's gates).** Mended by
+fbb7aaa5 and held by every tip after it. MEASURED: A's run of 4:00 AM on 39417e77 (22 passed, 1 todo: A's
+measure, STATED by me); my whole run of 4:44 to 5:08 AM on 60ad7105 (876 of 876); this whole run (885 of 885).
+The row closes when the gates land.
+
+**The lead's two lines.**
+1. Is a rev of another owner needed in the gates' trial beside the three? `clipsMark(solid)` is the
+   contract's: src/sim/contract/solids.ts l.113 (A's, in agent/contract-gate), true for a map's wall and for a
+   gate (SOLID_STOPS, l.74 and l.75). src/scenes/level/wall-clip.ts is the scene's (F's); on trial/tw and on
+   this union its l.95 still reads `solid.class !== 'wall'` by hand, so the picture of a clipped mark is not
+   cut at a gate while the game's reading (clipCuts of the contract's clip.ts) is. MEASURED 5:50 AM: `rg -n
+   "clipsMark|stopsShot\(" src` finds no reader outside src/sim/contract/, and `git grep clipsMark` finds none
+   under src/scenes on any origin/agent/scene* or capture branch. So the one line at l.95 is owed by the scene
+   and stands on no branch. No test is red for it (the whole run is green): the difference is a picture's, on
+   a walled level, where a clipped mark reaches over a gate (the picture shows the mark beyond the gate, the
+   game does not hurt there). STATED, the enemies' too: src/sim/enemies/elites/play.ts l.332 and
+   src/sim/enemies/shards.ts l.62 ask `class === 'wall'` by hand, so an elite's shot is not ended at a gate
+   (it leaves the field through the gap); D's to rule.
+2. Does my gates' rev move a stored ride? STATED: no. The nine stored rides are LA1.1, an Open Field: no wall
+   and no gate stands on it, and the gates' rev changes the solids of walled fields alone (Courtyard and
+   Bridge levels). MEASURED in so far as the whole run above, which reads the stored rides, is green with it.
+
+**PICKS.** None new.
+
+**NOT DONE.** The merge of the landed main (at the landing mail: tsc and the quick list alone, the final sha
+in one line). The flip (agent/rider-field-flip d39165de): its merge of this tip and of t39's main, its whole
+run, its hand-in. BUILD-42 (a): nothing built.
+
+## Dec 4, 2026, 5:09 AM MT: 019 rides the walls' trial; its whole run on the union with the landed main; B GATES 1 on top of it, the gates' whole run
+
+Orders: the lead's mails of 4:10 AM (t38 landed, main 20f1bbd5; the walls' close 4:40 AM; then the gates' trial with "B's gates fbb7aaa5 or its successor", then t39) and 4:21 AM (RULED: addendum 019 rides the walls' trial as agent/rider-field-hold 32295f08 in 5ecc1377's place; 09656e93 is not needed, "run nothing on it"); the contract's mails of 2:54 AM (agent/contract-gate cfc6ca20: the bed's gates; "NOT measured on a field that hands gates on: yours to say on your merge"), 4:04 AM and 4:41 AM (its word on the two bed tests went to the lead).
+
+- THE THIRD WHOLE RUN OF 019, ALONE, on the union with the landed main. MEASURED 4:17:01 to 4:40:29 AM MT in the clone on 470236797f9523e5225f321c965387cb9c9914d1 (never pushed: origin/main 20f1bbd5, DV34 a18fda51, the contract's 155b71f2, agent/rider-field-hold at 15f70d61, the code of 32295f08), `nice -n 15 npm test`: 873 files, 873 passed, 0 failed; tests 13,100 passed, 6 expected fail, 52 skipped, 12 todo; 1,400.52 s; exit 0. `npm run build` after it: exit 0 (4:40:44 AM MT). Beside it, in the other clone: git alone (the merge of main into the walls' branch, the merge of 32295f08 into the gates' branch, two pushes); no test, tsc or build.
+- agent/rider-field-walls 09656e93211d71090ebc475983b88148c54894ff (5ecc1377 with main 20f1bbd5 merged) was pushed at 4:19 AM MT as the walls' successor in case 019 did not ride. By the lead's ruling it is NOT needed and nothing was run on it: UNMEASURED, handed in nowhere.
+- A CORRECTION to the entry below: it says the landed main's nine rides were read "at 4:18 AM MT"; the clock read 4:17 AM MT.
+- B GATES 1, what it is (7945cd6f, on the contract's words FieldGate of agent/contract-gate; the lead's order of 12:18 AM, BALANCE-feel.md l.307): src/sim/field/solids.ts, wallsOfMap: a wall's spine ends its own radius short of a gate's opening; the gate is ONE solid of class 'gate', passableBy GATE_PASSER, as deep as the wall, its flat face on the bound's line, its spine that radius past the opening on each side. Courtyard: each side is wall, gate, wall; ids after the pillars: the 8 pieces by side (x0, x1, y0, y1), then G1 to G4. Bridge: the stretch k runs from the gate k to the gate k + 1, the gate k has its own cell id. `gatesNear(state, ctx, pos, reach)` (src/sim/field/index.ts carries it): the gates whose middle lies within the reach, in gatesOf's order, each with its solid's id and its middle exactly on its bound's line; pure.
+- RED FIRST (MEASURED before the build, as 7945cd6f's message holds it): tests/sim/field/gates.test.ts 15 failed of 16, and 4 of tests/sim/rider/walls-clip.test.ts on the merge of the contract's words. The contract's own measure of 4:00 AM MT (its mail of 4:04 AM): fbb7aaa5 mends all four.
+- RED CONTROLS, 7 (`python3 /tmp/o-box/controls-gates.py`, MEASURED 2:06 AM MT on 7945cd6f, each one line of src/sim/field/solids.ts turned and tests/sim/field/gates.test.ts with map-walls.test.ts run, 37 tests): the wall runs whole through the gate: 3 failed; the wall's spine ends at the opening's edge, not its radius short: 4; the gate names no passer: 2; the gate is laid as a wall: 9; gatesNear takes the box, not the reach: 3; a gate's solid id is another's: 2; the gate's middle off the line: 12. None stayed green.
+- WHAT MOVES WITH IT: on the walled levels (the Walled Courtyard, levels 3, 6, 9; the Bridge, 5, 8) the solids' list and so the state's hash from the first tick: every ride of those levels, none of which is stored today (the nine stored rides are LA1.1's, an Open Field: STATED).
+- THE SUCCESSOR OF fbb7aaa5: agent/rider-field-gates 3345060976e847a4001515011df73ff63eb434f2 = fbb7aaa5 with agent/rider-field-hold 32295f08 merged (the walls' mend B ROOM 2, addendum 019, the landed main 20f1bbd5), no conflict; pushed after the measure below, NOT handed in. MEASURED 4:41 AM MT on its tree (no DV34; the contract's words as 357edf87): `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/sim/rider tests/sim/field`: 56 files, 56 passed; 1,112 passed, 4 expected fail, 1 todo.
+- THE GATES' UNION (never pushed): 60ad7105fbc1251ca9b9b84278b28163b8d9eba0 = origin/main cdde0066, DV34 6cdf8a28, the contract's a5513d97 and its agent/contract-gate cfc6ca20, my 33450609 (the walls' trial's list as the lead's mail of 4:21 AM names A's and the data's, with the gate's two), no conflict. MEASURED 4:42 to 4:44 AM MT: tsc exit 0; my quick list with tests/sim/integration/gates.test.ts, run-wide.test.ts, run-wide-block.test.ts and tests/scenes/level/ring-spot.test.ts: 60 files, 60 passed; 1,152 passed, 4 expected fail, 8 skipped, 2 todo.
+- THE CONTRACT'S BED GATES ON A FIELD THAT HANDS GATES ON (its question of 2:54 AM): tests/sim/integration/gates.test.ts of cfc6ca20 passes on that union, 4 tests, 3 passed and its own 1 todo. MEASURED 4:44 AM MT.
+- THE GATES' WHOLE RUN, ALONE. MEASURED 4:44:47 to 5:08:17 AM MT in the clone on 60ad7105, nothing beside it but reading, this entry's draft and one throwaway test's text (unrun), `nice -n 15 npm test`: 876 files, 876 passed, 0 failed; tests 13,125 passed, 6 expected fail, 52 skipped, 13 todo; 1,402.98 s; exit 0. `npm run build` after it: exit 0 (5:08:41 AM MT). It is the run BEFORE the walls' landing: the hand-in's own run follows on the main the walls land on.
+- O1046 (BUILD-46 10, the row asked: larger text on a nearly square window). MEASURED 5:08 AM MT by a throwaway test (not committed; ringFit, viewOf, hudTopShareOf) on the union 60ad7105, at each of the game's text sizes (textScales: 100, 125, 150 percent) and under both kinds of bar: the strip's px are THE SAME at 125 and 150 percent as at 100 in every window run (hudTopShareOf gives the same number: the composed block's foot does not move with the text size), so no state moves with the text. An upright iPad 1536x2048, a square 1080x1080, a hair upright 1070x1080, a hair wide 1090x1080 and a nearly square 1200x1080 FIT whole at all three sizes (the least to spare: 2.152 L, the hair upright one under the bar with a row of words, its cap 1.00). Every width from 600 to 1920 px at 1080 high: under the plain bar all FIT; under the bar with a row of words 600 to 1791 FIT and 1792 to 1920 are HELD. So the reading and the letter part in NO window run: every held window is wider than tall, a computer's or the sideways phone's.
+- PICKS: none new in the gates' rev (the contract's part 2 settles its readings; they are said in comments).
+- NOT DONE: the hand-in of the gates (it waits for the walls' landing: main merged, tsc, the quick list, a whole run on a union with that main, the full sha by mail); the flip's mend (t39).
+
 ## Dec 4, 2026, 4:17 AM MT: B HOLD 1, addendum 019 (a standard ring held at the cap): red first, built, its whole run alone, the table, which rides move
 
 Orders: the lead's mails of 2:57 AM (addendum 019 on main 6ca6efbc: "ORDERED: yours, red first"; owed with it: the table of windows, the clear rectangles, stills and a clip, which rides move), 3:17 AM (the question ruled as a working reading; the rule and the tests it moves ride one trial; the clip) and 3:35 AM (BUILD-43 point 2; stills (i) to (iv) and the table (v); which strip the stored rides hold).
