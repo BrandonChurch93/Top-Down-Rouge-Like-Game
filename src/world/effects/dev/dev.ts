@@ -24,6 +24,7 @@ import { settingNumber, settingNumbers } from '../../../data/index';
 import { CAP_ROW_NAMES, STEER_GRID, buildData, buildModules, createSim, firstRideStart, refuseReplay, viewOf } from '../../../sim/index';
 import type { CapRowName, InputBody, ReplayFile, Sim, State } from '../../../sim/index';
 import { createLevelScene } from '../../../scenes/level/index';
+import { LIFE_S } from '../../../scenes/level/standin-style';
 import { CHANNEL_WHOLE, GROUND_SHAPE_LOOKS, ITEM_KINDS, groundShownAt, isNeutralHazard, shapeCases } from '../../../scenes/level/kinds';
 import { isGround, isShot } from '../../../scenes/level/footprint';
 import { inMark } from '../../../scenes/level/in-mark';
@@ -37,9 +38,10 @@ import { ANY, enter, entered, frame, frameInfo, install, lookFor, register, unre
 import type { WorldDoor } from '../../index';
 import { PAINTED } from '../../bodies/index';
 import { regularBody, regularPainter } from '../../bodies/regular';
+import { bodyBoxOf, deathPainter } from '../index';
 import { HOOK_CARD, hookSwingPainter, smiteSparkPainter, GUARD, PACK, mutationLines, trailBandL, trailStampTicks, weaponLines, deathFacts, arrowPainter, bellPainter, bigDeathSpray, bulwarkPainter, censerPainter, cursePainter, effects, fireballBlastPainter, fireballFlightPainter, flailPainter, greatswordPainter, hornPainter, installEffects, ringPainter, lancePainter, sunderLifeTicks, sunderPainter, paintedForL, setEffects } from '../index';
 import { guardSpark, hitSpark, steelDeath } from '../steel';
-import { MUTATION_FIRE, trailFire } from '../mutations';
+import { MUTATION_BLIGHT, MUTATION_FIRE, trailFire } from '../mutations';
 import { REDUCE_MOTION, RING_LOOKS } from '../rings';
 import { STATUS_KIND, STATUS_LOOKS } from '../status';
 import { STRIKE, SWING_KIND } from '../swing';
@@ -254,8 +256,51 @@ function reRing(): void {
   register('spark', '', ANY, (item, sink) => { (smiteMode === 'all' || (smiteMode === 'big' ? bigHitAt : smiteAt).has(placeKey(item.x, item.y)) ? rays : plain)(item, sink); });
 }
 
+/**
+ * THE ROT AT A DEATH, STOOD IN BY THE PAGE (BUILD-47 2; no ride of the page carries the blight line's third stage):
+ * 'ground': at every death of the ride the scene is shown, for that tick, a copy of the list of shapes that holds
+ * the circle the rules would lay about the fallen body (the Blightborn spread, the data's radius), so that the
+ * ground look is painted where the scene paints it. 'whole': the death's burst at that place carries the word the
+ * scene will lay itself (`state`, the blight line's id) too; a scene that already lays it is left as it is. 'ground'
+ * takes the word off, so that a still of it differs from 'whole' by the burst's two pieces alone. The rules' state
+ * is not written.
+ */
+type RotMode = 'off' | 'ground' | 'whole';
+let rotMode: RotMode = 'off';
+const rotAt = new Map<string, { tick: number; x: number; y: number; body: string; form: string; r: number }>();
+function reRot(): void {
+  if (rotMode === 'off') { register('burst', ANY, ANY, deathPainter(frameInfo)); return; }
+  const death = deathPainter(frameInfo);
+  register('burst', ANY, ANY, (item, sink) => {
+    const here = rotAt.has(placeKey(item.x, item.y));
+    death(here ? ({ ...item, state: rotMode === 'whole' ? MUTATION_BLIGHT : undefined } as WorldItem) : item, sink);
+  });
+}
+
 const effectsDev = {
   width, height,
+  /** See `RotMode`. Answers the mode that stands. */
+  rot(mode: RotMode): RotMode { rotMode = mode; reRot(); return rotMode; },
+  /**
+   * The deaths the page stood the rot in for whose burst the scene still shows at this tick (standin-style.ts, LIFE_S.burst), each with its place
+   * as a point of this window, the body's radius in pixels and THE BOX the burst is held in, in pixels of this
+   * window: STATED by the bodies' painter's function where it answers (src/world/bodies/index.ts, deathBoxL, the
+   * narrower side taken for both), the disc of the body's radius where it answers null (`by`).
+   */
+  rotSeen(): { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number] }[] {
+    const st = shownState(), v = st.view;
+    const k = Math.max(width / v.w, height / v.h);
+    const out: { tick: number; body: string; form: string; px: number; py: number; rPx: number; by: string; box: [number, number, number, number] }[] = [];
+    const ticks = ticksOf(LIFE_S.burst);
+    for (const d of rotAt.values()) {
+      if (st.clock.tick - d.tick >= ticks || st.clock.tick < d.tick) continue;
+      const px = width / 2 + (d.x - v.x) * k, py = height / 2 + (d.y - v.y) * k;
+      const b = bodyBoxOf(d.body, d.form);
+      const half = b ? Math.min(b.left, b.right) : d.r, up = b ? b.up : d.r, down = b ? b.down : d.r;
+      out.push({ tick: d.tick, body: d.body, form: d.form, px, py, rPx: d.r * k, by: b ? 'deathBoxL' : 'the disc of the radius', box: [px - half * k, py - up * k, px + half * k, py + down * k] });
+    }
+    return out;
+  },
   /** The app's way in (R8) and the effects beside it; the run's land entered. */
   async load(base: string): Promise<{ named: number; level: string; ready: boolean; stood: boolean; faults: string[]; effects: boolean }> {
     const level = levelId(need().state.meta.level);
@@ -343,11 +388,16 @@ const effectsDev = {
       if (sim.state.run.end !== null) { end = 'runOver'; break; }
       // the forms of the bodies before the step: a body a hit kills is gone after it
       const formOf = new Map<number, string>();
-      for (const e of sim.state.enemies) formOf.set(e.id, e.form);
+      const wasOf = new Map<number, { body: string; r: number }>();
+      for (const e of sim.state.enemies) { formOf.set(e.id, e.form); wasOf.set(e.id, { body: String(e.body), r: e.radius }); }
       const report = sim.step(replayInputs ? replayInputs.get(played) ?? [] : inputs(sim.state, hz));
       played += 1;
+      const spreads: { x: number; y: number }[] = [];
       for (const e of report.events) {
-        if (e.type === 'enemyKilled') seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
+        if (e.type === 'enemyKilled') {
+          seen.push({ type: 'kill', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: false });
+          if (rotMode !== 'off') { const was = wasOf.get(e.id); rotAt.set(placeKey(e.pos.x, e.pos.y), { tick: e.tick, x: e.pos.x, y: e.pos.y, body: was?.body ?? '', form: e.form, r: was?.r ?? 0 }); spreads.push({ x: e.pos.x, y: e.pos.y }); }
+        }
         else if (e.type === 'enemyHit') {
           seen.push({ type: 'hit', tick: e.tick, x: e.pos.x, y: e.pos.y, guarded: e.guarded === true });
           // a Smite's hit, as the scene's rev 8 reads it (kinds.ts, SPARK_SMITE: the guard's look where a guard halved it)
@@ -380,7 +430,13 @@ const effectsDev = {
           lastStamp = { ...c, way };
         }
       }
-      scene.tick(sim.state, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
+      // the rot at these deaths (`rot`): the circles the rules would lay about the fallen bodies, in a copy of the list
+      const now = sim.state.clock.tick;
+      const rotR = settingNumbers('mutation_blight_blightborn')[1] ?? 0;
+      const shown = spreads.length
+        ? ({ ...sim.state, shapes: [...(sim.state.shapes ?? []), ...spreads.map((p, i) => ({ id: Number.MAX_SAFE_INTEGER - 1000 - (rotAt.size * 8 + i), slot: -1, weapon: MUTATION_BLIGHT, form: 'base', from: now, until: now, phase: 'live', shape: { kind: 'circle', x: p.x, y: p.y, r: rotR } }))] } as unknown as State)
+        : sim.state;
+      scene.tick(shown, reviveAtLevel ? report.events.map((e) => (e.type === 'levelEarned' ? { type: 'revived' as const, tick: e.tick } : e)) : report.events);
     }
     const v = sim.state.view;
     return { end, tick: sim.state.clock.tick, hz, enemies: sim.state.enemies.length, pxPerL: Math.max(width / v.w, height / v.h) };
