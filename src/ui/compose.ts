@@ -104,7 +104,18 @@ export interface Control {
  * A list that scrolls: its window, how far its rows reach below it and how far it has been moved. `bar` is its
  * scroll bar's track and `thumb` the thumb on it, where the list carries the bar (LEAD-RULINGS.md l.391, LR304).
  */
-export interface Scroll { name: string; rect: Rect; over: number; at: number; bar?: Rect; thumb?: Rect }
+export interface Scroll {
+  name: string; rect: Rect; over: number; at: number; bar?: Rect; thumb?: Rect;
+  /** `x`: the window pans sideways (a file's `content_w`); not there on a list that scrolls up and down. */
+  axis?: 'x';
+  /** The window moves by its file's own word (`content_h`, `content_w`): a place, as a map is, not a list of rows. */
+  place?: true;
+  /**
+   * The window stands where another of its file stands (the windows of one map move as one): that window's name.
+   * The place is kept under that name, in that window's pixels; `over` and `at` here are this window's own.
+   */
+  lead?: string;
+}
 
 export interface Composed { items: Item[]; controls: Control[]; scrolls: Scroll[] }
 
@@ -430,6 +441,10 @@ function scrollBar(box: Rect, over: number, at: number, scale: number, family: F
   return { items: [pill(track, trackPaint), pill(thumb, thumbPaint)], track, thumb };
 }
 
+/** The parts a layout file names for a bar it draws itself (the pan bar of the sideways phone's World Map). */
+const BAR_TRACK = 'scroll.track';
+const BAR_THUMB = 'scroll.thumb';
+
 /** True where a point lies on a list's scroll bar (its track). */
 export const onBar = (sc: Scroll, p: { x: number; y: number }): boolean =>
   sc.bar !== undefined && p.x >= sc.bar.x && p.y >= sc.bar.y && p.x < sc.bar.x + sc.bar.width && p.y < sc.bar.y + sc.bar.height;
@@ -536,6 +551,10 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
   /** `stop`: the edges of the windows that cut the control, on the sides they cut it: its hit rectangle ends there (LR515 (f)). */
   const found: { el: LayoutElement; id: string; drawn: Rect; covered: boolean; cut: boolean; over: Item[]; list?: string; reach?: number; stop?: { top?: number; bottom?: number; left?: number; right?: number } }[] = [];
   const scrolls: Scroll[] = [];
+  /** The windows that move by their file's own word (`content_h`, `content_w`), the first of each length: its name, its way, its length in the file's units and in pixels, its scale. */
+  const moved: { name: string; axis: 'x' | 'y'; units: number; scale: number; over: number }[] = [];
+  /** The track of a bar the file draws itself, where one was laid (the pan bar of a window that pans). */
+  let panTrack: Rect | null = null;
   const ref = referenceSize(lay.family);
   const whole: Rect = { x: 0, y: 0, width: lay.widthPx, height: lay.heightPx };
   const cover = Math.max(lay.widthPx / ref.width, lay.heightPx / ref.height);
@@ -574,6 +593,14 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
       // track's whole box.
       rect = { ...(wellIn(above.piece, within) ?? within) };
     } else rect = { x: origin.x + bx * k, y: origin.y + by * k, width: bw * k, height: bh * k };
+    // The bar a file draws itself under a window that pans (the sideways phone's World Map: "pan bar track", "pan
+    // bar thumb"; SCHEMA.md l.156, "no bar is drawn sideways" by rule): its thumb stands where the window stands,
+    // as the bar drawn by rule does (scrollBar): along the track's way by the part of the way the window has moved.
+    if (top && el.part === BAR_TRACK) panTrack = rect;
+    if (top && el.part === BAR_THUMB && panTrack !== null) {
+      const pan = scrolls.find((sc) => sc.axis === 'x' && sc.place === true);
+      if (pan !== undefined && pan.over > 0) rect = { ...rect, x: rect.x + (panTrack.width - rect.width) * (pan.at / pan.over) };
+    }
     // A bar's fill shows its share of the width from the left, uncut in height (SCHEMA.md l.108).
     if (el.amount !== undefined) rect = { ...rect, width: rect.width * Math.max(0, Math.min(1, el.amount)) };
     // A control a binder turned off asks the kit's dead state: its dead plate and the dead label's ink, whole.
@@ -767,6 +794,52 @@ export function compose(file: LayoutFile, lay: WindowLayout, options: ComposeOpt
           const to = above > 0 || f.drawn.height > rect.height ? at - above : below > 0 ? at + below : at;
           const reach = Math.min(over, Math.max(0, to));
           if (reach !== at) f.reach = reach;
+        }
+      }
+    }
+    // A window the file gives more than it shows, by its own word (research/round7/compose/SCHEMA.md l.154,
+    // `content_h`; l.156, `content_w`: "the same sideways (no bar is drawn sideways"): the World Map of the phones,
+    // which scrolls top to bottom on the upright phone and pans left to right on the sideways one
+    // (game-plan/SCREENS-menus.md l.517). A list cut at its top and foot alone (`clip: "y"`) is measured by its
+    // rows, above.
+    const told: 'x' | 'y' | null = el.clip === true && el.content_h !== undefined ? 'y' : (el.clip === true || el.clip === 'x') && el.content_w !== undefined ? 'x' : null;
+    if (told !== null) {
+      const units = told === 'y' ? el.content_h! - box.height : el.content_w! - box.width;
+      const over = Math.max(0, units * scale);
+      if (over >= 1) {
+        // PICK (SCREENS-menus.md l.517 moves "the map", and the files cut it at two or three windows: the painting,
+        // the lands, the halo under them; no line of the record ties them): windows of one file that move the same
+        // way by the same length, in the file's units, are one thing that moves: they stand at one place, kept
+        // under the first one's name and in its pixels (`Scroll.lead` on the others).
+        const lead = moved.find((m) => m.axis === told && m.units === units);
+        const name = lead?.name ?? el.name;
+        const leadScale = lead?.scale ?? scale;
+        const leadOver = lead?.over ?? over;
+        const at = Math.min(over, Math.max(0, Math.min(leadOver, Math.max(0, options.scroll?.[name] ?? 0)) / leadScale * scale));
+        if (lead === undefined) moved.push({ name, axis: told, units, scale, over });
+        const by = told === 'y' ? { x: 0, y: -at } : { x: -at, y: 0 };
+        const shift = (r: Rect): Rect => ({ ...r, x: r.x + by.x, y: r.y + by.y });
+        for (let i = from; i < items.length; i++) {
+          const item = items[i]!;
+          item.rect = shift(item.rect);
+          if (item.clip !== undefined) item.clip = shift(item.clip);
+          if (item.kind !== 'text' && item.well !== undefined) item.well = { ...item.well, rect: shift(item.well.rect) };
+        }
+        for (let i = foundFrom; i < found.length; i++) found[i]!.drawn = shift(found[i]!.drawn);
+        const bar = told === 'x' || el.scrollbar === false ? null : scrollBar(rect, over, at, scale, lay.family, a);
+        if (bar !== null) items.push(...bar.items);
+        scrolls.push({ name: el.name, rect, over, at, ...(bar === null ? {} : { bar: bar.track, thumb: bar.thumb }), ...(told === 'x' ? { axis: told } : {}), place: true, ...(lead === undefined ? {} : { lead: lead.name }) });
+        // A control of the window: where the thing must stand for it to be whole in the window (as a list's, above), in the first window's pixels.
+        for (let i = foundFrom; i < found.length; i++) {
+          const f = found[i]!;
+          if (f.list !== undefined) continue;
+          f.list = name;
+          const [start, size, edge, room] = told === 'y' ? [f.drawn.y, f.drawn.height, rect.y, rect.height] : [f.drawn.x, f.drawn.width, rect.x, rect.width];
+          const before = edge - start;
+          const after = start + size - (edge + room);
+          const to = before > 0 || size > room ? at - before : after > 0 ? at + after : at;
+          const reach = Math.min(over, Math.max(0, to));
+          if (reach !== at) f.reach = Math.min(leadOver, reach / scale * leadScale);
         }
       }
     }

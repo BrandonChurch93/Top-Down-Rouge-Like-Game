@@ -6,13 +6,13 @@
 // lock line in the land tip, in place of the land's action, and opens nothing"). Where the focus stands after
 // a locked land is picked is printed and not judged: today it is thrown back to the first land (NOT DONE,
 // src/app/inputs/intents.ts, Focus.peek).
-// On the two phones the file cuts the map at a window that is to scroll (upright) or pan (sideways)
-// (game-plan/SCREENS-menus.md l.517); the composer moves neither yet, so a land out of that window is reached
-// by no device there: NOT DONE, a todo under, and the lands out of sight are printed. The walk there is over
-// the lands in sight. What the walks reached is printed, not typed. No number of the game is typed here.
+// On the two phones the file cuts the map at windows that scroll (upright) or pan (sideways)
+// (game-plan/SCREENS-menus.md l.517; src/ui/compose.ts, `told`): a land out of the window takes the focus, and
+// the map is moved to show it whole, its windows as one. What the walks reached is printed, not typed. No
+// number of the game is typed here.
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
-import { Focus, oneEach, takeIntent } from '../../src/app/inputs/intents';
+import { Focus, listsFor, oneEach, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
 import { keyIntent } from '../../src/app/inputs/keyboard';
 import { emptyKept } from '../../src/ui/binders/g2/account';
@@ -71,22 +71,32 @@ describe('the World Map by the keys and the controller', () => {
     it(`${window}, ${lands} lands cleared: the focus walks every land, Back and ENTER by each arrow, and every open land is entered`, () => {
       const account = cleared(lands);
       const first = atMap(window, account);
-      // The lands the window shows: a land the file's window cuts away (`unseen`, in no list that moves) waits on the map's scroll.
-      const inSight = LANDS.filter((land) => composed(first).controls.some((c) => c.id === landControl(land.code) && !c.unseen));
-      const away = LANDS.filter((land) => !inSight.includes(land));
-      for (const land of away) expect(composed(first).controls.filter((c) => c.id === landControl(land.code)).every((c) => c.unseen && c.list === undefined), land.code).toBe(true);
-      expect(inSight.length).toBeGreaterThan(0);
-      const can = LANDS.filter((land) => isOpen(viewOf(account), land.number));
-      expect(can.length).toBe(Math.min(lands + 1, LANDS.length));
-      const open = can.filter((land) => inSight.includes(land));
-      const shut = inSight.filter((land) => !open.includes(land));
+      const open = LANDS.filter((land) => isOpen(viewOf(account), land.number));
+      const shut = LANDS.filter((land) => !open.includes(land));
+      expect(open.length).toBe(Math.min(lands + 1, LANDS.length));
 
-      // The fault's ground: the file gives a land two places under one id; the page's list and the focus hold one.
+      // Every land is a control the focus can stand on. One the window cuts away is in the map that moves, and
+      // with the map moved as the page moves it for the focus (listsFor) the land stands whole in sight; the
+      // windows of the map are one thing that moves, at one place.
+      const out: string[] = [];
+      for (const land of LANDS) {
+        const id = landControl(land.code);
+        const on = oneEach(composed(first).controls.filter((c) => c.enabled)).find((c) => c.id === id);
+        expect(on, land.code).toBeDefined();
+        const lists = listsFor(on, {});
+        if (on!.unseen) { out.push(land.code); expect(lists, `${land.code} is out of sight and in a thing that moves`).not.toBeNull(); }
+        const shown = composed(first, lists ?? {});
+        expect(shown.controls.some((c) => c.id === id && c.enabled && !c.unseen), `${land.code} in sight`).toBe(true);
+        const places = shown.scrolls.filter((sc) => sc.place === true);
+        expect(new Set(places.map((sc) => sc.lead ?? sc.name)).size, `${land.code}: the map's windows`).toBeLessThanOrEqual(1);
+        if (lists !== null) expect(places.every((sc) => sc.at > 0), `${land.code}: every window of the map moved`).toBe(true);
+      }
+      const windowsOfMap = composed(first).scrolls.filter((sc) => sc.place === true);
       const listed = ids(first);
       const stops = [...new Set(listed)];
       const twice = stops.filter((id) => listed.filter((other) => other === id).length > 1);
       expect(oneEach(composed(first).controls).map((c) => c.id).filter((id, i, all) => all.indexOf(id) !== i)).toEqual([]);
-      for (const land of inSight) expect(stops, land.code).toContain(landControl(land.code));
+      for (const land of LANDS) expect(stops, land.code).toContain(landControl(land.code));
       if (open.some((land) => land.number === viewOf(account).picked)) expect(stops).toContain(ENTER);
 
       // Each arrow, pressed once for each control, stands on every control once and comes back to where it began.
@@ -131,8 +141,42 @@ describe('the World Map by the keys and the controller', () => {
         expect(ids(core)).not.toContain(ENTER);
         expect(walkTo(core, focus, KEYS[0], ENTER)).toBe(false);
       }
-      console.log(`map-focus: ${window}, ${lands} lands cleared: ${listed.length} places, ${stops.length} controls (${twice.length} at two places), ${open.length} lands entered by each of ${KEYS.length} arrows, ${shut.length} locked picked${after.size === 0 ? '' : ` (the focus after: ${[...after].join(', ')})`}; out of the map's window, reached by no device: ${away.length === 0 ? 'none' : away.map((land) => land.code).join(' ')}`);
+      console.log(`map-focus: ${window}, ${lands} lands cleared: ${listed.length} places, ${stops.length} controls (${twice.length} at two places), ${open.length} lands entered by each of ${KEYS.length} arrows, ${shut.length} locked picked${after.size === 0 ? '' : ` (the focus after: ${[...after].join(', ')})`}; the map: ${windowsOfMap.length === 0 ? 'whole in the window' : `${windowsOfMap.length} windows that ${windowsOfMap[0]!.axis === 'x' ? 'pan sideways' : 'scroll'} as one, moved by the focus to ${out.join(' ')}`}`);
     });
   }
-  it.todo('the phones: the map scrolls (upright) and pans (sideways) to a land out of its window, by the focus and by a drag (game-plan/SCREENS-menus.md l.517)');
+
+  // The bar the file draws under a map that pans (the sideways phone's "pan bar"): its thumb begins at its
+  // track's left end, ends at its right end when the map is panned whole, and stands between by the part panned.
+  it('the pan bar a file draws under a map that pans follows the pan, end to end', () => {
+    const HALF = 2;
+    let bars = 0;
+    for (const window of WINDOWS) {
+      const core = atMap(window, cleared(0));
+      const rest = composed(core);
+      const pan = rest.scrolls.find((sc) => sc.place === true && sc.axis === 'x');
+      if (pan === undefined) continue;
+      const whole = composed(core, { [pan.name]: pan.over });
+      const half = composed(core, { [pan.name]: pan.over / HALF });
+      // The track: a thing the pan does not move, under the foot of one of the map's windows, as wide as that window and
+      // beginning where it begins. The thumb at rest: a thing of the track's height, less wide, beginning where it begins.
+      const same = (a: { x: number; y: number; width: number; height: number }, b: { x: number; y: number; width: number; height: number }): boolean => a.x === b.x && a.y === b.y && a.width === b.width && a.height === b.height;
+      const feet = rest.scrolls.filter((sc) => sc.place === true && sc.axis === 'x').map((sc) => sc.rect);
+      const still = rest.items.filter((item) => whole.items.some((other) => same(other.rect, item.rect)) && feet.some((w) => w.x === item.rect.x && w.width === item.rect.width && item.rect.y >= w.y + w.height));
+      const thumbs = rest.items.flatMap((item) => {
+        const track = still.find((t) => t.rect.x === item.rect.x && t.rect.y === item.rect.y && t.rect.height === item.rect.height && t.rect.width > item.rect.width);
+        return track === undefined ? [] : [{ thumb: item.rect, track: track.rect }];
+      });
+      expect(thumbs.length, window).toBeGreaterThan(0);
+      for (const { thumb, track } of thumbs) {
+        const way = track.width - thumb.width;
+        const at = (all: typeof rest.items, x: number): boolean => all.some((item) => item.rect.y === thumb.y && item.rect.width === thumb.width && item.rect.height === thumb.height && Math.abs(item.rect.x - x) < 1);
+        expect(at(whole.items, thumb.x), `${window}: panned whole, the thumb has left its track's left end`).toBe(false);
+        expect(at(whole.items, thumb.x + way), `${window}: panned whole, the thumb ends at its track's right end`).toBe(true);
+        expect(at(half.items, thumb.x + way / HALF), `${window}: panned half, the thumb stands at the middle of its way`).toBe(true);
+        bars += 1;
+      }
+    }
+    expect(bars).toBeGreaterThan(0);
+    console.log(`map-focus: ${bars} thumb of a pan bar follows its map`);
+  });
 });
