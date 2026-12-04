@@ -2314,10 +2314,14 @@ export const enemies: EnemiesModule = {
     // tell), and "a body that dies under ground dies a true death": the kill below is the one kill there
     // is, at the place the body is, the ripple's head, with its drop; its hand lets go of what it told
     // (Hand.leave) and it does not come up. A blow of any other kind, or of none, misses as before.
-    // PICK (BUILD-55, point 5, speaks of a body under ground; no line of a part outside its holder's tell
-    // or of a body of the boss's): a part and a boss's body that are not to be hit turn a tick away as
-    // before. To undo: the two clauses after `kind`.
-    if (!e.targetable && !(hit.kind === 'status' && e.owner === 'enemies' && !isPart(e))) return { dealt: 0, killed: false };
+    // The manager's BUILD-57, point 3 (work/manager/BUILD-57.md l.20): "A TICK OF A BLEED OR A BURN PAYS ON A
+    // BODY WHEREVER THE PLAN DOES NOT CALL THAT BODY INVULNERABLE, UNHITTABLE OR GONE. A body the player
+    // cannot aim at is not by that a body that cannot be hurt." So a tick on a body of the boss's that is not
+    // to be hit is handed on to the boss as a blow on one that is (3 (a): the unseen leap, the Skylord out
+    // of the view), and the boss's answer is the answer: which of its states are invulnerable, leaving or
+    // shielded (3 (b)) is the boss's and the lords' to say; this module knows none of them. A part outside
+    // the time its card makes it a target "answers nothing, as built" (3 (c)), whoever's it is.
+    if (!e.targetable && !(hit.kind === 'status' && !isPart(e))) return { dealt: 0, killed: false };
     if (e.owner === 'boss') return ctx.modules.boss.damage(state, ctx, e, hit);
     // Contract 3A3: what lands on a part of the enemies' is handed to its holder's hand, which keeps the
     // part's own health in its card's state; the part's `hp` is never read or spent here, and the holder's
