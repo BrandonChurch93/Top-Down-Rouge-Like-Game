@@ -60,10 +60,10 @@ NAMES = {
     'wash': 'THE WASH ALONE, no piece of the ice',
 }
 COLUMNS = {
-    'ruled': 'AS BUILT: over the mark no cluster, the row before the feet at {row} in 100 (the game\'s picture)',
-    'rowkept': 'THE ROW KEPT WHOLE: over the mark no cluster, the row as elsewhere (the page\'s lever; hides {kept} of {patches})',
-    'fallback': 'THE FALLBACK: over the mark the cluster at {share} in 100, the row as elsewhere (the page\'s lever, NOT BUILT)',
-    'shown': 'EVERY CLUSTER, as shown at 2:18 PM MT (not allowed over a mark; for the eye alone)',
+    'ruled': 'AS BUILT: over the mark no cluster, its row at {row} in 100',
+    'rowkept': 'ROW KEPT WHOLE: hides {kept} of {patches} (lever)',
+    'fallback': 'FALLBACK: cluster at {share} in 100 (lever, NOT BUILT)',
+    'shown': 'EVERY CLUSTER, as shown at 2:18 PM MT (not allowed)',
 }
 
 
@@ -169,7 +169,7 @@ def main():
     lines = [
         f"THE ICE'S ALLOWANCE (the lead's ruling of Dec 4, 2026, 3:14 PM MT): THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE. A held body any part of whose ice lies over a live danger mark as painted wears no cluster while that is so, and (point 2 of the ruling: the probe found the row before the feet to be what hides a mark with no cluster) its row at {round(100 * row_on_mark)} in 100 of its opacity; its wash and its panes stay. At once both ways, with motion and under Reduce Motion.",
         f"ROWS: {floors[lands[0]]} and {floors[lands[-1]]} floor of the marks' painter's stills ({lands[0]}, {lands[-1]}: floors as the code draws them; the Boar Raider is land 1's, and land 1's painted floor with a mark on it is NOT DONE). In each row, left the wide window, right the upright phone, each at 100 percent of the game's window. A held pack of twelve Boar Raiders (the marks' own rows of twelve), set half over the lane in its tell.",
-        f"COLUMNS of each window: {'; '.join(COLUMNS[c].format(**fmt) for c in COLUMNS)}.",
+        f"COLUMNS of each window: {'; '.join(COLUMNS[c].format(**fmt) for c in COLUMNS)}. AS BUILT is the game's picture. ROW KEPT WHOLE is the page's lever: over the mark no cluster, the row before the feet as elsewhere; what the thinning of the row costs the look is the difference of the first two columns. FALLBACK is the page's lever: over the mark the cluster at {share} in 100 of its opacity, the row as elsewhere.",
         "BUILT: the lay BOTH (the tall cluster, the wash at half) and the switch (no cluster, the row thinned), in src/world/bodies/ice.ts (iceOverMark, GLASS.rowOnMark), on the tree named below. NOT BUILT: the scene's answer by a box (markOver, asked for in kit/REQUESTS.md); in these stills the mark's answer is THE PAGE'S STAND-IN, the pixels of the marks' own still. In the game today the bodies' painter asks the contract's inMark at 12 places a body.",
         f"MEASURED by the marks' painter's own judge (tree {marks_sha[:8]}) against the same held pack bare of ice, in the eight cases (two floors, two windows, tell and strike; the land's smallest mark under the cap's pack, 300 Boar Raiders wide, 150 on the phone): patches hidden whole of {none['patches']}: the game's picture by a box {L['box']['hidden']} ({'/'.join(map(str, gave('box')))} bodies give way a case), by places {L['places']['hidden']} ({'/'.join(map(str, gave('places')))} give way); NO CLUSTER on any body and every row whole {none['hidden']}; EVERY CLUSTER {L['shown']['hidden']}. TEST (a), no case hides more than with no cluster: by a box {'HOLDS' if all(v <= 0 for v in M['a']['box'].values()) else 'FAILS'}, by places {'HOLDS' if all(v <= 0 for v in M['a']['places'].values()) else 'FAILS'}.",
         f"THE PROBE OF THE TEN (what hides a patch with no cluster; 10 of 290 on the stills of 2:42 PM MT, {none['hidden']} of {none['patches']} on these, the marks' stills made anew): no cluster {none['hidden']}; no cluster and no row before the feet {L['norow']['hidden']}; no cluster and no pane {L['nopane']['hidden']}; no cluster and the row at a half {L['row50']['hidden']}, at a quarter {L['row25']['hidden']}; the wash alone, no piece {L['wash']['hidden']}. SO THE ROW BEFORE THE FEET HIDES THEM, and thinned to a half it hides none.",
