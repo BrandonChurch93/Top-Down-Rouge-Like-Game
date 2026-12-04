@@ -13,7 +13,7 @@ import type { Ride } from './real_ride';
 
 const ID = 'iron_snares';
 /** A ride and its replay take seconds of the machine, not of the game: the test's own time limit, in milliseconds. */
-const LIMIT = (level.lengthS + level.lengthS) * data.stepHz;
+const LIMIT = 240_000;
 
 function rode(r: Ride, strikesBoss = true): void {
   expect(r.threw).toBeNull();

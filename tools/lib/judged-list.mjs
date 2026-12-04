@@ -58,7 +58,7 @@ export function judgedRows(cfg, env) {
       const row = {
         unit, view: entry.name, viewWord: viewWord(entry.name), kind: entry.kind, shows: typeof view.shows === 'string' ? view.shows : NONE,
         window: windowName, windowWord: windowName === null ? NONE : (cfg.windows?.[windowName]?.name ?? windowName),
-        seed: null, level: null, second: null, lengthSeconds: null, screen: null, moment: null, replay: null, end: null,
+        seed: null, level: null, second: null, lengthSeconds: null, screen: null, moment: null, replay: null, end: null, limit: null,
         set: false, state: NONE,
       };
       const lacks = viewLacks(entry, names);
@@ -81,6 +81,8 @@ export function judgedRows(cfg, env) {
       row.second = view.second;
       // A view of a ride's end names the screen that stands there (tools/judged.mjs writes it: Victory or Defeat).
       if (typeof view.end === 'string' && view.end.trim() !== '') row.end = view.end.trim();
+      // A view whose ride shows less than the table's words says so (tools/judged.mjs writes it: `limit`).
+      if (typeof view.limit === 'string' && view.limit.trim() !== '') row.limit = view.limit.trim();
       if (entry.kind === 'clip') row.lengthSeconds = view.lengthSeconds;
       try {
         const found = find(entry, clip, { name: windowName, ...env.windows[windowName] }, env.files);
@@ -119,7 +121,10 @@ export function rowCells(row) {
   const replay = row.set && row.replay !== null ? code(row.replay) : row.state;
   // The lead's ruling of Dec 3, 2026, 2:37 AM MT: a row of a ride's end says which end its window shows, by the
   // screen's name, "so that a reader of the judged list sees it without opening the picture".
-  const shows = row.end === null ? row.shows : `${row.shows}${row.shows === NONE ? '' : '. '}${endWords(row.end)}`;
+  // The lead's rulings of Dec 3, 2026, 10:42 and 11:13 PM MT: a view whose ride shows less than the kit's words
+  // says the limit in its row.
+  const after = [row.end === null ? null : endWords(row.end), row.limit ?? null].filter((words) => words !== null);
+  const shows = after.length === 0 ? row.shows : `${row.shows}${row.shows === NONE ? '' : '. '}${after.join(' ')}`;
   return [code(row.unit), row.viewWord, shows, row.seed === null ? NONE : String(row.seed), row.level ?? NONE, second, window, replay].map(cell);
 }
 

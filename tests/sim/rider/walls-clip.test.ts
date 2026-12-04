@@ -7,13 +7,17 @@
 // (`Hazard.clip`, clippedAt, clipCuts: src/sim/contract/clip.ts).
 // No number of the game is typed: every length is a setting or reckoned from settings and his mount's
 // speed; a time is so many steps of the probe.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { clipStrays, clippedAt, hashState, makeFixture, solidsOf, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, Fixture, Hazard, HazardClip, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
 import { probeBearings, probeStepS, wayOut } from '../../../src/sim/rider/way-out';
 import { hazard } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const BODY = settingNumber('rider_body_radius_L');

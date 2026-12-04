@@ -4,7 +4,7 @@
 // the way out leave the classes wall and gate out of his solids), so nothing of his hold moves and no stored
 // ride of his"). Every expected number is a setting, a number computed from settings, or what the same ride
 // gives with no wall laid; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, solidCapsule, solidCircle, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture, LaidShape, Solid, SolidClass } from '../../../src/sim/contract/index';
@@ -13,6 +13,10 @@ import { BRIDGE, WALLED_COURTYARD, boundsOf } from '../../../src/sim/field/maps'
 import { rider } from '../../../src/sim/rider/index';
 import { wayOut } from '../../../src/sim/rider/way-out';
 import { fieldFixture } from '../field/helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const BODY = settingNumber('rider_body_radius_L');

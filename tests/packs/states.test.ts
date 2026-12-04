@@ -1,7 +1,7 @@
 // The tests of game-plan/PACKS.md section 12 that prove the door, the list, a pack's page and the twelve
 // states of section 6. Each carries the plan's name. Every test of a page runs on the four shapes; where a
 // composed file shows the state, the page laid by the binder is that file, at the three Text sizes too.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { PackDoor } from '../../src/app/doorways/pack-pages';
 import { bindDoor } from '../../src/packs/bind';
 import { memoryKeep } from '../../src/packs/keep';
@@ -14,6 +14,11 @@ import type { LayoutElement } from '../../src/ui/layouts';
 import { words } from '../../src/ui/words';
 import { A, B, HERE, LONG, SHAPES, TEXT_PCTS, allWords, carried, composedFor, controls, each, laid, launched, named, pack, phone, plain, toList, toPack } from './helpers';
 import type { Phone } from './helpers';
+
+// The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// reads a pack or a carried file names its own limit, of a minute at least, and stands on no default).
+const READ_MS = 60_000;
+vi.setConfig({ testTimeout: READ_MS });
 
 const page = (p: Phone): PageView => p.pages.view() as PageView;
 const list = (p: Phone): ListView => p.pages.view() as ListView;

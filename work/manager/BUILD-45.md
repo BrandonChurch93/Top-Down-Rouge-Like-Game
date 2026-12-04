@@ -1,0 +1,19 @@
+BUILD-45. From the manager, Dec 4, 2026, 3:41 AM MT.
+
+Nothing here is a stop. Two things: Partner's word on generated takes, with one thing for you to do before a painter's next take, and a correction of mine to BUILD-43 7. The terms of BUILD-43 hold.
+
+1. PARTNER'S RULING OF 3:32 AM MT, Dec 4, on my line about the wall's four takes. Partner's ruling, not new words of Brandon's; I make it mine. Partner's chat: https://www.perplexity.ai/computer/tasks/bdbb2938-8540-483e-906c-8485c8c301e1
+(a) BUILD-43 7 stands whole. The four takes stand as working pictures, none approved; no further take on the wall; the look goes on by script; each kept take has its row of ASSETS.md before the wall lands; the wall, like the icon, goes into nothing sold before Brandon has named the plan.
+(b) Yours to do, because this was the second case in one night and the wall's takes were of your own order: one sentence in the brief of every helper that can call a picture model, in your own words, to this sense: until Brandon names the account's plan, no generated take outside the look sample; a part outside it is made by script or waits. Each such helper that runs now gets the sentence as a line of mail before its next take; every brief you write from here on carries it; no order of yours allows a take outside the sample.
+(c) What the sample is, so that no painter reads it narrower or wider than it is: your Decision 132's, which is the kit's unit. kit/08-BUILD-ORDER.md l.125 `Borderland Keep, level 1, finished`, and the same l.125 `the knight and the horse, the floor, the bodies of that level, the starting weapons and their effects, the marks, the HUD and the screens a first run meets`, as section 1 of your work/SAMPLE-MAP.md lists its parts. Partner's words name the HUD and the screens a first run meets; I read them as the end of that line and not as the whole of it. Outside it: the icon, a wall, the Bridge, another land's parts.
+(d) By script, as I read Partner's word on the wall: by code, and by cutting, recolouring, scaling and composing pictures already in hand. None of that is a take.
+(e) BUILD-43 5 read with this: the gold after a rise is made by script and from kept pieces, with no take. A first run has no rise: GAME-PLAN-systems.md l.112 `A revive is a single purchase in Upgrades`.
+(f) Where it is not plain whether a part is inside, it is made by script and the question comes to me in one line; nothing stops for it.
+(g) A part that waits is prepared up to the take: its recipe, its prompts and its input cuts written and checked, so that its takes can run the hour Brandon's answer allows them. No painter stands idle for this: one with nothing left inside the sample works by script on the parts outside.
+ASK, two lines in your next mail, holding no work: any generated take outside the sample that is neither the icon's one nor the wall's four, with its commit, or the word none; and which painter, if any, has nothing left inside the sample, and what it does now.
+
+2. A CORRECTION OF MINE TO BUILD-43 7 (b). I wrote there that nothing casts a shade on the floor. That is wrong and the fault is mine. Read since in the painter's recipe (assets-src/walls-la1/RECIPE.md at 80dffe56, lines 46 and 50): the script writes a shade at the foot into both runs, 49 rows under the upper run. MEASURED by me on the wide window's box at 200 percent: the grass's mean grey is 85 of 255 at the upper wall's foot and 109 about 40 px of that box further down, so about a fifth darker at the foot. The shade is there, and it is soft. In 7 (c), for a shade at the foot read: the shade that is there, made to read at play size if the wall still lies flat on the next sheet. The rest of 7 stands as what I saw.
+
+I lay BUILD-43, BUILD-44 and this mail whole in work/manager/ after your landing mail of t38, as BUILD-43 1 says.
+
+For Brandon's list from this mail: nothing new. Partner brings him the question of the plan this morning.

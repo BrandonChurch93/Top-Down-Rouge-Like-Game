@@ -9,7 +9,7 @@
 //  (e) the strip is base.hudTop times the zoom, in a fight and out of one: no jump when a fight begins or ends;
 //  (g) a ring that lies inside the bounds and fits the clear rectangle is cut by this hold on no side.
 // The windows and their top HUD shares are read from the plan's own table (l.55); no number is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, proseNumber, settingNumber } from '../../../src/data/index';
 import { STEER_GRID, levelId, makeFixture, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture } from '../../../src/sim/contract/index';
@@ -17,7 +17,12 @@ import { field } from '../../../src/sim/field/index';
 import { BRIDGE, WALLED_COURTYARD } from '../../../src/sim/field/maps';
 import { ringFit, rider } from '../../../src/sim/rider/index';
 import { planTables } from './helpers';
+import { frameLack, heldAtCap } from './knight-room';
 import { BED_SEEDS } from '../integration/bed';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const OVER = settingNumber('camera_wall_overscan_L');
 const TWO = 1 + 1;
@@ -203,8 +208,11 @@ describe('(g) a ring that lies inside the bounds and fits the clear rectangle is
           tick(f);
           const v = f.state.view;
           const ring = fight.ring!;
-          expect(ring.y - OUTER).toBeGreaterThanOrEqual(clearTop(v) - SMALL);
-          expect(ring.y + OUTER).toBeLessThanOrEqual(bottom(v) + SMALL);
+          // A ring held at the cap (kit/addenda/019, rules 1 to 3) is no ring that fits the clear rectangle
+          // with its frame: the view leaves out what the frame lacks there, by the addendum and not by this hold.
+          const lost = heldAtCap(f.ctx.data, v.base, RING_R) ? frameLack(f.ctx.data, v.base, RING_R) : 0;
+          expect(ring.y - OUTER).toBeGreaterThanOrEqual(clearTop(v) - lost - SMALL);
+          expect(ring.y + OUTER).toBeLessThanOrEqual(bottom(v) + lost + SMALL);
           expect(ring.x - OUTER).toBeGreaterThanOrEqual(v.x - v.w / TWO - SMALL);
           expect(ring.x + OUTER).toBeLessThanOrEqual(v.x + v.w / TWO + SMALL);
         }

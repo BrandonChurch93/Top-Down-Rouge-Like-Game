@@ -1,0 +1,248 @@
+// The big bodies' further moments in the iPad and the two phones (the mapper's O392 and O695, my own remainders):
+// the Giant Boar Raider's Warcry Rally, the Captain's Shield-Wall Rally, the Ogre's second loop, and each body frozen.
+//   node src/world/bodies/big/dev/window-moments.mjs
+//   --windows ipad,phoneUpright,phoneSideways   the windows (these three where none is named)
+//   --out out/work/giants/window                another folder under out/ for what it writes
+//   --no-stills                                 the rides and the table's moments alone, no picture
+// One tool rules what a window shows (the lead's ruling of Dec 3, 2026, 5:21 PM MT), so nothing of the page of
+// this folder is used here: (1) a ride a window is RECORDED on this tree, begun in that window's own shape, by the
+// capture agent's own library, unedited (tools/lib/judged-ride.mjs: windowStart, recordRide; the level and the seed
+// are the committed replay's, the rider its name's), and played again from its file (tools/lib/replay-run.mjs,
+// checkFile); (2) the ride is played in the rules alone and the moments are read from the rules' state: a fight's
+// own phase, attack and loop (state.boss.own), an elite's hand (ai.elite) with its card's name, and the steps the
+// rules hold a body stunned with `frozen` among the statuses it shows; (3) each still is drawn by tools/view.mjs
+// in the ride's own window; (4) the table GIANTS-STILLS.md is written as the capture agent wrote its own (its
+// mail of Dec 3, 2026, 5:51 PM MT), so that dev/window-proof.py lays the sheets from it and refuses a still that
+// is not the table's.
+// Of the times a moment stands in a ride, the one taken is the first with the body as painted whole inside the
+// view under the top strip and the knight not over it; where there is none, the first with its feet inside the
+// view; where there is none, the first. The row says which. A tell's still is taken at its share of the tell, or
+// at the first step after it at which the body's flash of a hit has ended (a body that lost health shows white for
+// the plan's HitFlash_s, src/scenes/level/kinds.ts, hitFlashS; reckoned here from the health the rules hold, so the
+// painted body is seen and not a white shape); the ice likewise at a step outside a flash where the span has one.
+// A still made before for the same ride and step is kept (stills/made.json holds each still's ride).
+// The hit under `reduced` is NOT made here: tools/view.mjs carries no word of the player's `flashing`.
+// Everything goes under out/ (git ignores it). No number of the game is typed: the page's own choices are named.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { args, at, config } from '../../../../../tools/lib.mjs';
+import { checkFile, differenceWords, openRules } from '../../../../../tools/lib/replay-run.mjs';
+import { recordRide, replayName, windowStart } from '../../../../../tools/lib/judged-ride.mjs';
+
+const a = args();
+const cfg = config();
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/giants/window';
+const WINDOWS = typeof a.windows === 'string' ? a.windows.split(',') : ['ipad', 'phoneUpright', 'phoneSideways'];
+for (const n of WINDOWS) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`window moments: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+/** The committed replay whose level and seed the rides take, and the rider its name carries. */
+const COMMITTED = 'replays/la1-1-none-seed-0.json';
+const RIDER = 'none';
+/** The status the rules show on a frozen body (src/sim/contract/types.ts, SHOWN_STATUSES). */
+const FROZEN = 'frozen';
+/** The page's own, as still.mjs and state.mjs have it: where the knight stands over a body, in the body's drawn lengths (here also up to the body's drawn top). */
+const SEEN_RIDER = { side: 0.75, below: 1 };
+/** The page's own: the ice is looked at from this many steps into a frozen span. */
+const FROZEN_IN = 3;
+/** The page's own: how far through a tell the still is taken (the capture agent's table has the same two). */
+const SHARE_FIGHT = 0.85;
+const SHARE_ELITE = 0.9;
+const KEYS = JSON.parse(readFileSync(at('src/world/bodies/big/keys.json'), 'utf8')).parts;
+const TOPS = JSON.parse(readFileSync(at('src/world/bodies/big/tops.json'), 'utf8')).parts;
+const BODIES = {
+  giant: { part: 'body-la1-giant-boar-raider', elite: false, said: 'Giant Boar Raider' },
+  ogre: { part: 'body-la1-siege-breaker-ogre', elite: false, said: 'Siege-Breaker Ogre' },
+  captain: { part: 'body-la1-ironclad-captain', elite: true, said: 'Ironclad Captain' },
+};
+for (const b of Object.values(BODIES)) { b.look = KEYS[b.part].look; b.top = TOPS[b.part]; b.L = JSON.parse(readFileSync(at(`assets-src/${b.part}/part.json`), 'utf8')).size.L; }
+/**
+ * The moments: the words a row begins with (window-proof.py finds a row by them), the body, and what the rules
+ * must say: a tell of the attack the boss module names (src/sim/boss/index.ts, AttackName) in a loop, a tell of
+ * the elite's card of that place among his cards, or the ice.
+ */
+const MOMENTS = [
+  { words: 'Boar Warcry Rally tell', body: 'giant', attack: 'warcry', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Boar frozen', body: 'giant', frozen: true },
+  { words: 'Ogre second loop Breaker Charge tell', body: 'ogre', attack: 'charge', loop: (n) => n > 0, loopWords: 'after the first loop' },
+  { words: 'Ogre second loop Overhead Smash tell', body: 'ogre', attack: 'smash', loop: (n) => n > 0, loopWords: 'after the first loop' },
+  { words: 'Ogre second loop Quake Stomp tell', body: 'ogre', attack: 'quake', loop: (n) => n > 0, loopWords: 'after the first loop' },
+  { words: 'Ogre frozen', body: 'ogre', frozen: true },
+  { words: 'Captain Shield-Wall Rally tell', body: 'captain', card: 'Shield-Wall Rally' },
+  { words: 'Captain frozen', body: 'captain', frozen: true },
+];
+
+const sha = (bytes) => createHash('sha256').update(bytes).digest('hex');
+const r3 = (n) => Math.round(n * 1000) / 1000;
+const head = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: at('.'), encoding: 'utf8' }).stdout.trim();
+const committed = JSON.parse(readFileSync(at(COMMITTED), 'utf8'));
+mkdirSync(at(OUT, 'stills'), { recursive: true });
+
+/** What stands of a body at a step, for a row: the view shown, the places, and whether it is whole inside and the knight over it. */
+function seenOf(st, e, body, step, strip) {
+  // the top strip at this step: its share of the ride's start view (the camera's one number, the window's strip times the zoom)
+  const v = st.view, r = st.rider.pos, top = strip * v.h;
+  const dx = e.pos.x - v.x, dy = e.pos.y - v.y;
+  const feet = Math.abs(dx) <= v.w / 2 && dy >= -v.h / 2 + top && dy <= v.h / 2;
+  const whole = Math.abs(dx) + body.top.sideL <= v.w / 2 && dy - body.top.topL >= -v.h / 2 + top && dy <= v.h / 2;
+  // the knight over the body: to a side as the page has it, and from the body's drawn top down to below its feet
+  // (SEEN in the upright phone's still of the Smash's tell: the scene draws the knight over a body he stands behind too)
+  const covered = Math.abs(r.x - e.pos.x) <= SEEN_RIDER.side * body.L && r.y - e.pos.y >= -body.top.topL && r.y - e.pos.y <= SEEN_RIDER.below * body.L;
+  return { step, tick: st.clock.tick, id: e.id, view: { w: r3(v.w), h: r3(v.h), x: r3(v.x), y: r3(v.y), hudTop: r3(top) }, body: { x: r3(e.pos.x), y: r3(e.pos.y) }, rider: { x: r3(r.x), y: r3(r.y) }, feet, whole, covered };
+}
+/** The time taken of a moment's times: whole and the knight not over it; else its feet inside; else the first. */
+function taken(times) {
+  const clear = times.find((t) => t.whole && !t.covered), feet = times.find((t) => t.feet);
+  const t = clear ?? feet ?? times[0] ?? null;
+  if (!t) return null;
+  const nth = times.indexOf(t);
+  return { ...t, nth, of: times.length, why: clear ? 'the first time it is whole inside the view under the top strip and the knight not over it' : feet ? 'never whole inside with the knight not over it; the first time its feet stand inside the view' : 'its feet never stand inside the view at that tick; the first time' };
+}
+
+const rules = await openRules();
+const rides = [];
+try {
+  const { sim, data } = rules;
+  const io = { read: (file) => readFileSync(at(file), 'utf8'), has: (file) => existsSync(at(file)) };
+  const captain = (await rules.load('src/world/bodies/big/captain.ts')).captainBody();
+  const cardName = (i) => captain.clips.attacks[i]?.names[0] ?? '';
+  const flashTicks = sim.ticksOf((await rules.load('src/scenes/level/kinds.ts')).hitFlashS());
+  const LOOKS = new Set(Object.values(BODIES).map((b) => b.look));
+  for (const window of WINDOWS) {
+    // (1) the ride of this tree, begun in the window's own shape
+    const start = await windowStart(rules, cfg, window);
+    const name = replayName(committed.start.level, RIDER, committed.seed, window);
+    const path = `${OUT}/${name}`;
+    let replay;
+    // a ride kept under out/ is taken again where this tree's rules play it equal from its file; else one is recorded
+    const kept = existsSync(at(path)) ? JSON.parse(readFileSync(at(path), 'utf8')) : null;
+    if (kept && kept.dataHash === data.hash && checkFile(rules, kept).equal) { replay = kept; console.log(`window moments: ${window}: the ride kept under out/ (recorded at ${String(kept.buildCommit).slice(0, 8)}) plays again equal on this tree`); }
+    else {
+      replay = await recordRide(rules, io, { level: committed.start.level, rider: RIDER, seed: committed.seed, start, buildCommit: head });
+      const again = checkFile(rules, replay);
+      if (!again.equal) throw new Error(`The ride of ${window} does not play again from its file: ${differenceWords(again)}`);
+      writeFileSync(at(path), JSON.stringify(replay));
+      console.log(`window moments: ${window}: the ride recorded and played again equal`);
+    }
+    if (replay.dataHash !== data.hash) throw new Error(`The ride ${path} is of data ${String(replay.dataHash).slice(0, 8)}, this tree's is ${data.hash.slice(0, 8)}`);
+    console.log(`window moments: ${window}: ${path}, cap row ${replay.capRow}, family ${start.family}, start view ${r3(replay.start.view.w)} x ${r3(replay.start.view.h)} (hudTop ${r3(replay.start.view.hudTop)}), ${replay.steps} steps, end ${JSON.stringify(replay.end).slice(0, 120)}`);
+
+    // (2) the rules alone: the times of each moment
+    const by = new Map();
+    for (const i of replay.inputs) { if (!by.has(i.tick)) by.set(i.tick, []); by.get(i.tick).push(i); }
+    const run = sim.createSim(structuredClone(replay.start), replay.seed, replay.capRow, sim.buildModules(), { data, buildCommit: replay.buildCommit });
+    const times = Object.fromEntries(MOMENTS.map((m) => [m.words, []]));
+    const tells = new Map(); // a tell in hand: the key of the moment and the body's id, to its start, end and whether its still is noted
+    const spans = Object.fromEntries(MOMENTS.filter((m) => m.frozen).map((m) => [m.words, []]));
+    const loops = {};
+    const hit = new Map();
+    const strip = replay.start.view.hudTop / replay.start.view.h;
+    for (let s = 1; s <= replay.steps; s++) {
+      run.step(by.get(s - 1) ?? []);
+      const st = run.state, now = st.clock.tick;
+      // the tick each of the bodies last lost health: its flash of a hit stands flashTicks from it
+      for (const e of st.enemies) {
+        if (!LOOKS.has(e.body)) continue;
+        const was = hit.get(e.id);
+        hit.set(e.id, { hp: e.hp, at: was && e.hp < was.hp ? now : was ? was.at : -Infinity });
+      }
+      for (const m of MOMENTS) {
+        const body = BODIES[m.body];
+        const own = st.boss?.own ?? null;
+        const these = body.elite
+          ? st.enemies.filter((x) => x.body === body.look && x.hp > 0)
+          : st.enemies.filter((x) => st.boss && x.id === st.boss.enemyId && x.body === body.look && x.hp > 0);
+        for (const e of these) {
+          const flash = now - (hit.get(e.id)?.at ?? -Infinity) <= flashTicks;
+          if (m.frozen) {
+            if (!(e.stunUntil > now && (e.shown ?? []).includes(FROZEN))) continue;
+            const list = spans[m.words], last = list[list.length - 1];
+            const span = last && last.id === e.id && last.to === s - 1 ? last : (list.push({ id: e.id, from: s, to: s, seen: [] }), list[list.length - 1]);
+            span.to = s;
+            if (s >= span.from + FROZEN_IN) span.seen.push({ ...seenOf(st, e, body, s, strip), flash, phase: body.elite ? `the hand ${e.ai?.elite?.st ?? 'none'}` : own ? `the fight's phase ${own.phase}${own.attack ? ` of ${own.attack}` : ''}` : `the stage ${st.boss?.stage ?? 'none'}` });
+            continue;
+          }
+          let tell = null;
+          if (body.elite) {
+            const bag = e.ai?.elite;
+            if (bag && bag.st === 'tell' && cardName(bag.card) === m.card) tell = { until: bag.until, said: `tell of ${m.card} (card ${bag.card})` };
+          } else if (own && st.boss.stage === 'fight') {
+            loops[m.body] = Math.max(loops[m.body] ?? 0, own.loop ?? 0);
+            if (own.phase === 'tell' && own.attack === m.attack && m.loop(own.loop ?? 0)) tell = { until: own.until, said: `tell of ${m.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
+          }
+          const key = `${m.words}\n${e.id}`;
+          if (tell === null) { tells.delete(key); continue; }
+          let hand = tells.get(key);
+          if (!hand || hand.until !== tell.until) { hand = { from: now, until: tell.until, noted: false }; tells.set(key, hand); }
+          const share = body.elite ? SHARE_ELITE : SHARE_FIGHT;
+          const due = hand.from + Math.floor((hand.until - hand.from) * share);
+          if (!hand.noted && now >= due && (!flash || now >= hand.until - 1)) {
+            hand.noted = true;
+            times[m.words].push({ ...seenOf(st, e, body, s, strip), flash, said: `${body.said}${body.elite ? ` (enemy ${e.id})` : ''}: ${tell.said}, ${Math.round(share * 100)} percent through${now > due ? ` and ${now - due} ticks on` : ''}${flash ? ', IN ITS FLASH OF A HIT to the tell\'s end' : now > due ? ', its flash of a hit ended' : ''} (tell from tick ${hand.from} to ${hand.until})` });
+          }
+        }
+      }
+    }
+    // the ice: of each span the first step whole and clear, else the first with its feet inside, else its middle
+    for (const m of MOMENTS.filter((x) => x.frozen)) {
+      for (const sp of spans[m.words]) {
+        const t = sp.seen.find((x) => x.whole && !x.covered && !x.flash) ?? sp.seen.find((x) => x.whole && !x.covered) ?? sp.seen.find((x) => x.feet && !x.flash) ?? sp.seen.find((x) => x.feet) ?? sp.seen[Math.floor(sp.seen.length / 2)];
+        if (t) times[m.words].push({ ...t, said: `${BODIES[m.body].said}${BODIES[m.body].elite ? ` (enemy ${sp.id})` : ''}: stunned with \`${FROZEN}\` shown, steps ${sp.from} to ${sp.to}, ${t.phase}${t.flash ? ', IN ITS FLASH OF A HIT' : ''}` });
+      }
+    }
+    const rows = [];
+    for (const m of MOMENTS) {
+      const t = taken(times[m.words]);
+      if (!t) { console.log(`window moments: ${window}: ${m.words}: NONE in this ride${m.frozen ? ' (the rules never hold it frozen)' : m.attack ? ` (the fight's highest loop: ${loops[m.body] ?? 'no fight'})` : ''}`); continue; }
+      console.log(`window moments: ${window}: ${m.words}: step ${t.step}, tick ${t.tick}, time ${t.nth} of ${t.of}: ${t.why}`);
+      rows.push({ moment: m.words, ...t });
+    }
+    rides.push({ window, name, path, replay: { buildCommit: replay.buildCommit, capRow: replay.capRow, view: replay.start.view, steps: replay.steps, end: replay.end, sha256: sha(readFileSync(at(path))) }, rows });
+  }
+} finally { await rules.close(); }
+
+// (3) the stills, by the capture agent's tool, each ride in its own window
+let failed = false;
+const MADE = `${OUT}/stills/made.json`;
+const made_ = existsSync(at(MADE)) ? JSON.parse(readFileSync(at(MADE), 'utf8')) : {};
+if (a['no-stills'] === undefined) {
+  for (const ride of rides) {
+    for (const row of ride.rows) {
+      const file = `${ride.name.replace(/\.json$/, '')}-s${row.step}-${ride.window}.png`;
+      if (made_[file] === ride.replay.sha256 && existsSync(at(OUT, 'stills', file))) {
+        row.file = file;
+        row.sha256 = sha(readFileSync(at(OUT, 'stills', file)));
+        console.log(`window moments: ${ride.window}: ${row.moment}: ${file}  ${row.sha256.slice(0, 12)}  kept, made before of this ride`);
+        continue;
+      }
+      const made = spawnSync(process.execPath, [at('tools/view.mjs'), '--replay', ride.path, '--tick', String(row.step), '--window', ride.window, '--out', `${OUT}/stills`], { cwd: at('.'), encoding: 'utf8', maxBuffer: 1 << 26 });
+      if (made.status !== 0 || !existsSync(at(OUT, 'stills', file))) { failed = true; console.error(`window moments: ${ride.window}: ${row.moment}: tools/view.mjs wrote no still (exit ${made.status}): ${(made.stderr || made.stdout).trim().split('\n').slice(-3).join(' | ')}`); continue; }
+      row.file = file;
+      row.sha256 = sha(readFileSync(at(OUT, 'stills', file)));
+      made_[file] = ride.replay.sha256;
+      writeFileSync(at(MADE), JSON.stringify(made_, null, 1));
+      console.log(`window moments: ${ride.window}: ${row.moment}: ${file}  ${row.sha256.slice(0, 12)}`);
+    }
+  }
+}
+
+// (4) the table, in the capture agent's own form
+const lines = [
+  `# Stills for the giants' painter, made by the giants' painter: ${committed.start.level}, rider ${RIDER}, seed ${committed.seed}, each ride BEGUN in its window's own shape`,
+  '',
+  `Tree: ${head}. All MEASURED by src/world/bodies/big/dev/window-moments.mjs: the rides by recordRide and windowStart of tools/lib/judged-ride.mjs, each played again equal from its file; the moments read from the rules' state of each ride played again headless; the stills by tools/view.mjs in the ride's own window (the build of this tree, the packs of public/assets/ as the tree holds them).`,
+  '',
+  'View: size w x h and middle (x, y) of State.view (the rectangle really shown, world units). Body and rider: pos of the rules\' state.',
+  '',
+];
+for (const ride of rides) {
+  lines.push(`## ${ride.window}: ${ride.name}, cap row ${ride.replay.capRow}, start view ${r3(ride.replay.view.w)} x ${r3(ride.replay.view.h)} (hudTop ${r3(ride.replay.view.hudTop)}), ${ride.replay.steps} steps, recorded at ${String(ride.replay.buildCommit).slice(0, 8)}, ride sha256 ${ride.replay.sha256.slice(0, 12)}`, '');
+  lines.push('| moment | still (stills/) | sha256 | step | world tick | view w x h | view middle | body | rider | read from the state |', '|---|---|---|---|---|---|---|---|---|---|');
+  for (const row of ride.rows.filter((x) => x.file)) {
+    lines.push(`| ${row.moment} | ${row.file} | ${row.sha256.slice(0, 12)} | ${row.step} | ${row.tick} | ${row.view.w} x ${row.view.h} | (${row.view.x}, ${row.view.y}) | (${row.body.x}, ${row.body.y}) | (${row.rider.x}, ${row.rider.y}) | ${row.said}; time ${row.nth} of ${row.of}: ${row.why}; the strip ${row.view.hudTop} L of the view at that step${row.covered ? '; the knight stands over it' : ''} |`);
+  }
+  lines.push('');
+}
+writeFileSync(at(OUT, 'stills', 'GIANTS-STILLS.md'), lines.join('\n'));
+writeFileSync(at(OUT, 'FACTS-window.json'), JSON.stringify({ tree: head, rides }, null, 1));
+console.log(`window moments: ${OUT}/stills/GIANTS-STILLS.md and ${OUT}/FACTS-window.json written${failed ? '; SOME STILLS FAILED' : ''}`);
+process.exit(failed ? 1 : 0);

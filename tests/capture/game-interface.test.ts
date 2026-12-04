@@ -3,7 +3,7 @@
 // data, from the config or from the run itself.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { DEATH_MOMENT, deathMomentCalls, gameCalls, installGameInterface, refuseReplayFile } from '../../src/capture/game-interface';
 import type { Game } from '../../src/contracts/game';
 import { DATA_SET_HASH, settings } from '../../src/data/index';
@@ -12,6 +12,14 @@ import type { InputBody, ReplayFile } from '../../src/sim/index';
 import { createFakeGame } from './fake/game';
 import type { FakeWindow } from './fake/game';
 import { buildModules } from './fake/modules';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests ride the real loop (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 240,000 for such a test, none on the
+ * runner's own limit).
+ */
+const RIDE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS, hookTimeout: RIDE_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const data = buildData();
