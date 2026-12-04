@@ -4,6 +4,20 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## MEND of 7d73579c: the Defeat working sheets' row says why its two files hold no block (7:17 PM MT, Dec 3, 2026)
+
+The sheets' painter, 7:14 PM MT: on its WORLD 15 with 7d73579c merged, `npm run marks` FAIL, 2 faults, both the two working pictures of the Defeat art under `references/working/`: "a kept original with no block and no line that says why" (the row at ASSETS.md l.307).
+
+- MY FAULT: I did not run `npm run marks` on 7d73579c before I handed it in. From now it is in my quick list on every rev that touches ASSETS.md or a kept picture.
+- MEASURED on my tree before the mend (386fdf08): `node tools/marks.mjs` FAIL, the same 2 faults; 349 pictures read.
+- MEASURED on the two files: a PNG of the chunks IHDR, IDAT and IEND alone, no `caBX`.
+- THE MEND: the row's cell Tool and model now says "MEASURED: no content credentials in either file ..., since each is written by Pillow in that script and by no picture tool". Nothing else moves: no picture, no script, no register.
+- MEASURED after: `npm run marks` exit 0, PASS, 349 pictures read (349 named by a row, 0 with no row), 184 with a block, 165 with none, 0 faults; both files "none (no chunk caBX); row at ASSETS.md l.307; the row says so".
+- Quick tests: tests/world/kit + engine-math + no-clock + doorways/rights + tools/marks + tools/gate2: 14 files, 213 passed, 0 failed; tsc 0; plan-values --check 0. NOT RUN: a whole `npm test`, a build (one cell of ASSETS.md; its readers are marks, rights and gate2, all run).
+- The rev holds, over 7d73579c: 22174cd8 (report), 00a236d6 (O402, the twelve sheets and their script), eb94a815 and 386fdf08 (report), and this mend.
+
+
+
 ## The plate.row rev, PREPARED and measured on a scratch; nothing of it committed (7:06 PM MT, Dec 3, 2026)
 
 The lead, 6:48 PM MT: "PLATE.ROW: YES, your pick: plate.row names no band, as a KIT rev of its own after KIT 14 is on main ... Red test first: the register's row of plate.row carries no band_pt, and frameIn on a plate.row gives null (a head word on it is held as composed). In the same rev: the kit's own list reads the path of the seal's file as the row seal". "O500, THE 25: build nothing in the kit."
