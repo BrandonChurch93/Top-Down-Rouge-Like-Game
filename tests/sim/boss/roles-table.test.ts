@@ -14,6 +14,12 @@
 import { readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { FRAME } from '../../../src/sim/boss/index';
 import type { RoleName, Signature } from '../../../src/sim/boss/role';
 import { breakerSigns, rolesOn } from '../../../src/sim/boss/roles';
@@ -61,12 +67,16 @@ const HELD: Record<string, string> = {
   'marksman-la1.ts': 'Crank Wind',
   'marksman-la2.ts': 'Thorn Stakes',
   'marksman-la3.ts': 'Acid Backwash',
+  'marksman-la4.ts': 'Sun-Mirror Flank',
+  'marksman-la5.ts': 'Wall-Shatter Ricochet',
   'marksman-la6.ts': 'Slag-Fused Groove',
   'marksman-la7.ts': 'Follow Her Through',
   'marksman-la8.ts': 'Fixed Angles',
   'bombardier-la1.ts': 'Hold Still',
   'bombardier-la2.ts': 'Backdraft Bloom',
   'bombardier-la3.ts': 'False Moorings',
+  'bombardier-la4.ts': 'Chain Blast',
+  'bombardier-la5.ts': 'Ice-Spike Box-In',
   'bombardier-la7.ts': 'Trample the Buds',
   'bombardier-la8.ts': 'Snag the Chain',
 };

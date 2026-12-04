@@ -34,11 +34,11 @@
 //   art's: the bag holds what the picture needs (the kegs thrown, the roll, the rings that wait).
 import { TAU } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
-import { addHazard, leftOf, rightOf } from '../contract/index';
+import { addHazard, enemyById, leftOf, rightOf } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn, sameShape } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground, ToldMark } from './beat';
-import { angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import { addPart, angleTo, dist, fleeStep, footingOf, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, namedOrNull, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
 import type { Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
@@ -69,12 +69,20 @@ export interface Blast extends Keg {
   nth: number;
 }
 
+/** A ring that caught a body of the Bombardier's, as `blasted` is asked of it. */
+export interface Caught extends Blast {
+  /** The id of the body it caught: the fight's first body (fight.enemyId), or the second (`twin`). */
+  caught: number;
+}
+
 /** A ring whose strike is over, as a signature is told of it. */
 export interface Burst extends Blast {
   /** True when it hit the knight. */
   hit: boolean;
   /** True when it caught the Bombardier itself. */
   self: boolean;
+  /** True when it caught the Bombardier's second body (`twin`); left out when it did not. */
+  twin?: true;
   /** The ids of the helpers that died in it. */
   fell: number[];
 }
@@ -110,9 +118,10 @@ export interface BombardierSeams extends BeatSeams {
   catches?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, helper: Enemy, blast: Blast): boolean;
   /**
    * Asked when a blast of its own has caught the Bombardier and taken its share: the seconds it is stunned,
-   * open, in the place of the kit's.
+   * open, in the place of the kit's. `blast.caught` is the id of the body caught: the fight's first body, or
+   * the second (`twin`), of which it is asked apart, with the same ring; `body` is the first on both.
    */
-  blasted?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Blast): { openS: number } | null;
+  blasted?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Caught): { openS: number } | null;
   /** Told when a ring's strike is over. The answer is ground laid beside the loop (beat.ts). */
   burst?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, blast: Burst): Ground | null;
   /**
@@ -136,6 +145,21 @@ export interface BombardierSeams extends BeatSeams {
    * the roll is the Hammer Warden's). A second body's front edge is the signature's to add.
    */
   from?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): Vec | null;
+  /**
+   * Asked on every tick the Bombardier is moved, a held tick too, after its clocks: the boss's second body
+   * (LA6-ashen-citadel.md l.79 to l.85, Crossfire: two wardens, "their shared health bar"). With the first
+   * answer the role lays it at `at`, once: a part of the boss's by the name, a circle of the radius, that
+   * shares the boss's bar (the frame's word `ai.shared`: index.ts, `damage`) and that a weapon may aim at.
+   * From then on it walks toward the `at` of each tick's answer at Walk, round the solid props, and stands on
+   * a tick with no answer. It is laid by for good by the frame alone, at the fight's end. The loop stays the
+   * first body's: which of the two throws is the signature's to say (`from`, `rings`). A blast that catches
+   * it: `blasted`, with its id.
+   * `run`: on that tick it goes at Run in the place of Walk (l.77 "both wardens break into a heavy clanking
+   * jog outward at Run speed"). `open`: on that tick it stands open (the frame's word `ai.open`) and stands
+   * still, as in a blast's stand, with no seconds of its own (l.76, l.77 "2.0 s open for both wardens": the
+   * kit's opening is the first body's, and the signature says it of the second tick for tick).
+   */
+  twin?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { name: string; at: Vec; radiusL: number; run?: true; open?: true } | null;
   /**
    * Asked on every tick but those of the walk in, an opening and a beat. An answer breaks off what it does:
    * rings not yet burst and a keg not yet rolling are cleared, what strikes finishes (l.160), it stands open
@@ -290,6 +314,8 @@ export type Fuse = Blast & {
   /** True once it has burst. */
   lit: boolean;
   self: boolean;
+  /** True once it caught the second body (`twin`); left out until then. */
+  twin?: true;
   fell: number[];
 };
 
@@ -318,6 +344,13 @@ export type BombardierOwn = LoopOwn & BeatsOwn & {
   way: number | null;
   /** How many blasts of its own it has taken in this fight. */
   blasted: number;
+  /**
+   * The second body (`twin`): its enemy's id, how many times it was laid (once; more only where something
+   * took it off the field round the frame's hand, and it was laid anew), the tick its stand under a blast
+   * ends (it stands open before it), and the turn it keeps round a solid prop. Left out until a signature
+   * answers `twin`: the plain kit's bag is as it was.
+   */
+  twin?: { id: number; laid: number; openUntil: Tick; round: Round };
   /** Its ride when it flees: where it heads, the side it keeps along the wall, whether its last stride was along the wall. */
   head: number;
   turn: number;
@@ -340,6 +373,14 @@ export function bombardierOwn(fight: BossFight): BombardierOwn {
 function orderOf(own: BombardierOwn): BombardierAttack[] {
   return own.strong ? ['lob', 'roll', 'ring', 'barrel'] : ['lob', 'roll', 'ring'];
 }
+
+/**
+ * The frame's two words of a part that shares its boss's bar, in the part's `ai` bag (index.ts, SHARED_WORD
+ * and OPEN_WORD; the boss agent's mail on Crossfire's door): `shared`, true from the tick it is laid, and
+ * `open`, true while that body alone stands open. Words, no number of the game.
+ */
+const SHARED_WORD = 'shared';
+const OPEN_WORD = 'open';
 
 const circle = (k: Keg): Shape => ({ kind: 'circle', x: k.x, y: k.y, r: k.r });
 const blastOf = (f: Fuse): Blast => ({ attack: f.attack, nth: f.nth, x: f.x, y: f.y, r: f.r });
@@ -497,10 +538,88 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const own = bombardierOwn(fight);
     share(fight, body, kit);
     if (own.phase === 'start' || own.phase === 'opening' || own.phase === 'beat') return;
-    const openS = seamsFor(state)?.blasted?.(state, ctx, fight, body, blast)?.openS ?? kit.stunS;
+    const openS = seamsFor(state)?.blasted?.(state, ctx, fight, body, { ...blast, caught: body.id })?.openS ?? kit.stunS;
     if (openS === null) return;
     bt.cut(state, ctx, fight, body);
     bt.stand(state, ctx, fight, body, openS, null, 'blasted', true);
+  }
+
+  // -------------------------------------------------------------------------------------------------
+  // The second body (`twin`)
+
+  /** The second body where it stands on the field; null where none was laid or it is gone. */
+  function twinOf(state: State, fight: BossFight): Enemy | null {
+    const kept = bombardierOwn(fight).twin;
+    const part = kept ? enemyById(state, kept.id) : undefined;
+    return part && !part.gone ? part : null;
+  }
+
+  /**
+   * A blast has caught the second body (LA6-ashen-citadel.md l.81 "If any blast from one warden hits the
+   * other warden, it deals `bombardier.self_blast_share` damage to their shared health bar and drops the
+   * struck warden into a 1.5 s open stagger"): the share off the one bar, and the struck body alone stands
+   * open (the frame's word `ai.open`: the bonus is the struck body's; fight.open stays the first body's).
+   * PICK (l.81 "it deals `bombardier.self_blast_share` damage to their shared health bar" names one blast and
+   * one bar, and not a blast that reaches both bodies): one blast takes one share, however many of the two
+   * it catches (`shared`: the first body's catch took it). To undo: a share a body caught.
+   * PICK (l.81 names the struck warden's stagger and not what becomes of the attack under way; l.160 "its
+   * marks not yet live are cleared" is said of the boss's stagger, and the loop is the first body's): the
+   * second body's stand cuts nothing of the loop; it stands where it is and walks no more until the stand
+   * ends. An attack thrown from it while it stands is the signature's to hold back (`before`).
+   * As the first body's (selfBlast): while it stands open already the blast takes its share and stuns no
+   * more, and with no seconds named (no answer, no stun of the kit's) it takes the share alone.
+   */
+  function twinBlast(state: State, ctx: Ctx, fight: BossFight, body: Enemy, part: Enemy, blast: Blast, shared: boolean): void {
+    const kit = kitFor(state, ctx);
+    const kept = bombardierOwn(fight).twin!;
+    const tick = state.clock.tick;
+    if (!shared) share(fight, body, kit);
+    // Open already: by a blast's stand, or by the signature's word as the last tick wrote it.
+    if (tick < kept.openUntil || part.ai[OPEN_WORD] === true) return;
+    const openS = seamsFor(state)?.blasted?.(state, ctx, fight, body, { ...blast, caught: part.id })?.openS ?? kit.stunS;
+    if (openS === null) return;
+    kept.openUntil = tick + ctx.ticks(openS);
+    part.ai[OPEN_WORD] = tick < kept.openUntil;
+  }
+
+  /**
+   * One tick of the second body: laid with the first answer of `twin`, then walked to the place of each
+   * answer at Walk, or at Run where the answer says so (its own slow on its stride, as the first body's),
+   * standing while it stands open: by a blast's stand, or on a tick the answer says `open`.
+   * A Freeze on it holds its walk, and its opening is longer by the hold (LR67; ENEMIES-bosses.md l.161: the
+   * rule of role.ts `held`, on the second body, which neither tells nor strikes by the role's hand).
+   */
+  function tendTwin(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
+    const own = bombardierOwn(fight);
+    const tick = state.clock.tick;
+    const spec = seamsFor(state)?.twin?.(state, ctx, fight, body) ?? null;
+    let part = twinOf(state, fight);
+    if (!part) {
+      if (!spec) return;
+      part = addPart(state, ctx, body, spec.name, spec.at, spec.radiusL, body.maxHp);
+      part.hp = body.hp;
+      part.ai[SHARED_WORD] = true;
+      part.targetable = true;
+      own.twin = { id: part.id, laid: (own.twin?.laid ?? 0) + 1, openUntil: own.twin?.openUntil ?? tick, round: noRound() };
+    }
+    const kept = own.twin!;
+    const frozen = tick < part.stunUntil;
+    if (frozen && tick < kept.openUntil) kept.openUntil += 1;
+    const open = tick < kept.openUntil || spec?.open === true;
+    part.ai[OPEN_WORD] = open;
+    const second = part;
+    stepBody(ctx, second, () => {
+      if (!spec) return;
+      second.radius = spec.radiusL;
+      second.hurtRadius = spec.radiusL;
+      if (open || frozen) return;
+      const ring = fight.ring!;
+      const footing = footingOf(state);
+      const kit = kitFor(state, ctx);
+      const stride = ((own.pace ?? (spec.run === true ? kit.runLs : kit.walkLs)) * second.slowMult) / ctx.data.stepHz;
+      rideToward(footing, ring, second, spec.at, Math.min(stride, dist(second.pos, spec.at)), kept.round);
+      holdOnGround(footing, ring, second);
+    });
   }
 
   /**
@@ -541,9 +660,16 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       ctx.modules.enemies.kill(state, ctx, e.id, null);
       b.fell.push(e.id);
     }
-    if (!body.gone && dist(body.pos, b) <= b.r + body.hurtRadius) {
+    const caught = !body.gone && dist(body.pos, b) <= b.r + body.hurtRadius;
+    if (caught) {
       b.self = true;
       selfBlast(state, ctx, fight, body, blastOf(b));
+    }
+    // The second body is judged as the first is, on the same tick (the PICKs above: its hurt circle).
+    const second = twinOf(state, fight);
+    if (second && dist(second.pos, b) <= b.r + second.hurtRadius) {
+      b.twin = true;
+      twinBlast(state, ctx, fight, body, second, blastOf(b), caught);
     }
   }
 
@@ -580,7 +706,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         // A blast that landed is spent by the rider's hand before its strike ends.
         const hit = !hazard || hazard.phase === 'spent';
         if (hazard) hazard.phase = 'spent';
-        const ground = seams?.burst?.(state, ctx, fight, body, { ...blastOf(b), hit, self: b.self, fell: [...b.fell] }) ?? null;
+        const ground = seams?.burst?.(state, ctx, fight, body, { ...blastOf(b), hit, self: b.self, ...(b.twin === true ? { twin: true as const } : {}), fell: [...b.fell] }) ?? null;
         if (ground) bt.ground(state, ctx, fight, body, ground);
       }
     }
@@ -1090,6 +1216,8 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
         clocks(state, ctx, fight, body);
         // Ground the land's signature lays on a tick of its own.
         for (const ground of seamsFor(state)?.lays?.(state, ctx, fight, body) ?? []) bt.ground(state, ctx, fight, body, ground);
+        // The second body, where the land's signature has one (`twin`): a held tick of the first is a tick of its own.
+        tendTwin(state, ctx, fight, body);
         // A Freeze holds its rest, its recovery and its opening, and no wind-up, no tell and no strike (LR67).
         const part = own.inter?.part;
         const attacking = own.phase === 'windup' || own.phase === 'tell' || own.phase === 'strike' || part === 'tell' || part === 'strike';
@@ -1137,6 +1265,12 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       own.lob.cancelled = true;
       own.roll.id = -1;
       if (fight.open) setOpen(state, ctx, fight, false, tick);
+      // The second body's opening closes with the first's; it stays on the field.
+      const second = twinOf(state, fight);
+      if (own.twin && second) {
+        own.twin.openUntil = tick;
+        second.ai[OPEN_WORD] = false;
+      }
       bt.clear(state, fight);
       own.attack = '';
       phase(state, ctx, own, 'rest', seconds);

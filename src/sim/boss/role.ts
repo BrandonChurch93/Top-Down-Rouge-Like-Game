@@ -25,7 +25,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCard, proseNumber } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidNormal, solidsOf } from '../contract/index';
-import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -38,8 +38,11 @@ export interface Frame {
    * fits off the mark and off every solid the frame counts. The mark is the list of the shapes that lock
    * together and are checked as one: a circle, a capsule or a box (a lane), a sector (a cone), or several of them
    * (the two sides of the Muster Line's aisle, the knives of one flick).
+   * `raised`: the shapes of the solids this mark will raise (BALANCE-feel.md l.326 "boss way-out checks
+   * treat pillars as solid so an attack's only safe gap never hides behind one"). The check counts each as
+   * a solid that already stands, from the lock on; the state's list is not written. Left out: none.
    */
-  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, marks: AnyShape[]): boolean;
+  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, marks: AnyShape[], raised?: readonly SolidShape[]): boolean;
   /** The damage of a class on this level before armour (Hazard.raw). */
   raw(state: State, ctx: Ctx, cls: DamageClass): number;
   /**
