@@ -2,6 +2,7 @@
 // fixtures (tests/sim/chests/fixtures.ts: real rides, nothing of the overlay written by hand), bound on every
 // file of the moment the flow names: four families by three text sizes. What the gold block shows is held
 // against what the rules credit at Collect.
+import '../fit/limit-files';
 import { readdirSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';

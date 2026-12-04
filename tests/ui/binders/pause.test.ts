@@ -1,5 +1,6 @@
 // Pause: the stats tab shows the run's own numbers in the form the layout writes its sample in, and the
 // build tab one row for each slot of the build. No number of the game is typed: all are read from the state.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { bind, screens, writtenLike } from '../../../src/ui/binders/pause';
 import { count, each, named } from '../../../src/ui/bind';

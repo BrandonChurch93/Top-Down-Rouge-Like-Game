@@ -2,6 +2,7 @@
 // post_revive): whether the plain HUD is what stands, and the few facts the rules' state does not hold and
 // the app must keep. Pure: no page, no clock of the machine.
 import type { SimEvent, State, Tick } from '../sim/contract/index';
+import type { LessonFacts } from './binders/teach_captions';
 import type { RunUi } from './flow';
 
 /**
@@ -25,6 +26,13 @@ export interface RunFacts {
    * visual only"); null or absent when no reveal stands.
    */
   reveal?: { chestId: number; step: number } | null;
+  /**
+   * What the lessons need beside the state (LessonFacts of src/ui/binders/teach_captions.ts; `seen` is
+   * lessonsSeen above): the device that last steered, the palette of the marks, the files the window holds.
+   * The app's alone (src/app/core.ts). Absent, no lesson's screen stands: a ride played back, a state bound by hand.
+   * Whether the first hand holds the tools' plate is the file's own (the binder reads it) and may be left out.
+   */
+  lesson?: Omit<LessonFacts, 'seen' | 'firstHandHoldsTools'> & { firstHandHoldsTools?: boolean };
 }
 export type RunUiFacts = RunUi & RunFacts;
 

@@ -2,6 +2,7 @@
 // by a path from the root of the machine that laid them: such a path rides the carry into the build, where
 // hostcheck faults it. Every string of every file is read here; no name of a folder of any machine is typed.
 // And an icon is the id of a row of the kit (the painter draws the row), never the file of the row's picture.
+import './fit/limit-files';
 import { readFileSync, readdirSync } from 'node:fs';
 import { posix, win32 } from 'node:path';
 import { fileURLToPath } from 'node:url';

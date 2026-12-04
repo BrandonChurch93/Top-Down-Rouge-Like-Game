@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -32,7 +32,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -866,6 +866,107 @@ try {
       say(faults.length === 0, `${name}: map: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
       await context.close();
     }
+  }
+  // The lessons on a real ride (game-plan/SCREENS-run.md, Screen 15, l.889 (1), l.907; the lead's ruling of Dec 4,
+  // 2026, 2:14 AM MT: "The red test rides a FIRST ride from the Title on the built page in the four windows and for
+  // the three devices and reads the lesson's screen by step"). The device is told by the device itself: a key
+  // pressed on the Title, a stick of a controller moved on it, and the window's own touch where neither is.
+  if (only === null || only === 'teach') {
+    const SCREEN = 'teach_captions';
+    // The moments of the ride's lesson by device, as src/ui/binders/teach_captions.ts names them (RIDE_MOMENTS, builtRide): names of files, no number.
+    const OWN = { touch: 'teach_ride', keys: 'teach_ride', controller: 'teach_ride_controller' };
+    const built = (device) => `teach_ride_${device}_not_approved`;
+    /** The right trigger in the standard mapping of a controller (the W3C Gamepad's `buttons[7]`): the place of a button, no number of the game. */
+    const TRIGGER = 7;
+    const carried = (moment, family) => existsSync(at('src', 'ui', 'layouts', SCREEN, `${moment}_${family}.json`));
+    const stood = [];
+    for (const [name] of windows) {
+      for (const device of ['touch', 'keys', 'controller']) {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+        const page = await context.newPage();
+        const faults = [];
+        page.on('pageerror', (e) => faults.push(String(e.message)));
+        await page.addInitScript(() => { window.__pad = null; navigator.getGamepads = () => (window.__pad ? [window.__pad] : []); });
+        await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+        const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+        const opened = await run(async () => {
+          await window.showcase.ready;
+          const g = window.game;
+          g.openScreen('title', 'first_ride');
+          await g.draw();
+          return { family: g.layout().family, screen: g.screen() };
+        });
+        // The device, by itself, on the Title.
+        if (device === 'keys') await page.keyboard.press('KeyD');
+        if (device === 'controller') {
+          // A trigger: a button of the controller that is no press of a menu (src/app/inputs/gamepad.ts) and steers nothing.
+          await run((trigger) => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === trigger })) }; window.game.advance(1); }, TRIGGER);
+          await run(() => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false })) }; window.game.advance(1); });
+        }
+        // The first ride, read by step: the screen that stands, the picture that is laid.
+        const ride = await run(async (SCREEN) => {
+          const g = window.game;
+          g.pressControl('menu.title.ride');
+          if (g.state() === null) return { fault: 'Ride started no run.' };
+          const limit = g.handLimitSteps();
+          const steps = [];
+          let laidAs = null;
+          for (let n = 0; n < limit; n++) {
+            const screen = g.screen();
+            if (screen.id !== SCREEN) break;
+            steps.push(`${screen.id}/${screen.moment}`);
+            if (n === 0 || n % 60 === 0) {
+              await g.draw();
+              laidAs = laidAs === null || laidAs === g.laid() ? g.laid() : `${laidAs} then ${g.laid()}`;
+            }
+            g.advance(1);
+          }
+          await g.draw();
+          return { moments: [...new Set(steps)], count: steps.length, laidAs, tick: g.state().clock.tick, after: g.screen(), laidAfter: g.laid(), steers: g.replay().inputs.filter((i) => i.type === 'steer').length };
+        }, SCREEN);
+        // A window with no touch tells no touch: the lesson there is the keys' (the window's own device).
+        const told = device === 'touch' && opened.family === 'computer' ? 'keys' : device;
+        const want = carried(built(told), opened.family) ? built(told) : OWN[told];
+        const ok = !opened.fault && !ride.fault && ride.count > 0 && ride.moments.length === 1 && ride.moments[0] === `${SCREEN}/${want}` && carried(want, opened.family)
+          && ride.laidAs === `${SCREEN}/${want}` && ride.after.id === 'hud' && ride.laidAfter.startsWith('hud/') && ride.steers === 0 && ride.tick === ride.count;
+        say(ok, `${name}: teach: ${device}${told === device ? '' : ' (a window with no touch: the keys)'}: a first ride from the Title stands on ${SCREEN}/${want} for ${ride.count} steps unsteered, laid as it, then the HUD: ${JSON.stringify(ride).slice(0, 360)}`);
+        if (ok) stood.push(ride.count);
+        say(faults.length === 0, `${name}: teach: ${device}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+      }
+      // The device changed in the lesson changes it at once; the first steer ends it in its step.
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      await page.addInitScript(() => { window.__pad = null; navigator.getGamepads = () => (window.__pad ? [window.__pad] : []); });
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const first = await run(async () => {
+        await window.showcase.ready;
+        const g = window.game;
+        g.openScreen('title', 'first_ride');
+        await g.draw();
+        g.pressControl('menu.title.ride');
+        g.advance(1);
+        await g.draw();
+        return { family: g.layout().family, screen: g.screen(), laid: g.laid() };
+      });
+      await run((trigger) => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: i === trigger })) }; window.game.advance(1); }, TRIGGER);
+      const withPad = await run(async () => { const g = window.game; await g.draw(); return { screen: g.screen(), laid: g.laid(), steers: g.replay().inputs.filter((i) => i.type === 'steer').length }; });
+      if (stills) await still(page, `${name}--${SCREEN}--ride-controller`);
+      // The controller at rest, still attached (one that goes away is the Controller Lost's, not this check's).
+      await run(() => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, () => ({ pressed: false })) }; });
+      await page.keyboard.down('KeyD');
+      await run(() => window.game.advance(2));
+      const steered = await run(async () => { const g = window.game; await g.draw(); return { screen: g.screen(), laid: g.laid(), steers: g.replay().inputs.filter((i) => i.type === 'steer').length, tick: g.state().clock.tick }; });
+      await page.keyboard.up('KeyD');
+      const wantPad = carried(built('controller'), first.family) ? built('controller') : OWN.controller;
+      say(!first.fault && first.screen.id === SCREEN && withPad.screen?.id === SCREEN && withPad.screen.moment === wantPad && withPad.laid === `${SCREEN}/${wantPad}` && withPad.steers === 0,
+        `${name}: teach: a button of a controller pressed in the lesson turns it to the controller's at once, nothing steered: ${JSON.stringify({ first, withPad }).slice(0, 300)}`);
+      say(steered.screen?.id === 'hud' && String(steered.laid).startsWith('hud/') && steered.steers > 0,
+        `${name}: teach: a steering key held ends the lesson in its steps: ${JSON.stringify(steered).slice(0, 200)}`);
+      await context.close();
+    }
+    say(stood.length > 0 && stood.every((n) => n === stood[0]), `teach: the lesson stood the same steps in every window for every device: ${JSON.stringify([...new Set(stood)])} steps`);
   }
 } finally {
   await browser.close();

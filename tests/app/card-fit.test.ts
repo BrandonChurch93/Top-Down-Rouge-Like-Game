@@ -3,6 +3,7 @@
 // card's own, each once (game-plan/SCREENS-run.md l.405-406, l.1321-1325; the review's stills of the hand:
 // "Evolves Longbow or Rune Stones" ran over the card's lower edge). Every item, rank and place is read from
 // the data and the carried files; nothing here is typed.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { rankCards, relics, settingNumber, weapons } from '../../src/data/index';

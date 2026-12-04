@@ -1,5 +1,6 @@
 // Which screen stands, by its id and moment in the composed lists (work/PHASE-1-MAP.md, 6.1), as a pure
 // function of the state of the rules and of the few things only the app knows.
+import { enemyById } from '../sim/contract/index';
 import type { State } from '../sim/contract/index';
 import { fusions } from '../data/weapons';
 import { bossStands } from './bind';
@@ -10,6 +11,11 @@ import { momentOf as fusionReveal } from './binders/fusion';
 import { momentOf as landRule } from './binders/land_rules';
 import { momentOf as postRevive } from './binders/post_revive';
 import { momentOf as revivePrompt } from './binders/revive_prompt';
+import { lessonNow } from './binders/teach_captions';
+import type { LessonNow } from './binders/teach_captions';
+import { fightOf } from './binders/boss_warning';
+import { barKindOf, barMomentsOf } from './hud-top';
+import type { RunUiFacts } from './run-moments';
 
 export interface ScreenNow { id: string; moment: string | null }
 
@@ -52,6 +58,65 @@ const at = (id: string, moment: string | null = id): ScreenNow => ({ id, moment 
  */
 export const LIVE_SCREENS: readonly string[] = ['hud', 'boss_bar', 'boss_warning', 'teach_captions', 'post_revive', 'found_banner', 'land_rules'];
 
+/**
+ * The lesson whose own screen stands now, or null (game-plan/SCREENS-run.md, Screen 15, l.889: (1) the ride's,
+ * "at run start on the live battlefield"; (4) the first boss's, "on the first boss warning"). The rule of when a
+ * lesson is due is the binder's (lessonNow); what it needs beside the state is the app's (RunFacts.lesson,
+ * RunFacts.lessonsSeen), and with none given no lesson stands. A lesson due in a window that holds no file of
+ * its moment is not shown (l.907, LR497: "drawn without it, the lesson is not marked as shown").
+ * OWED: the first hand's and the first chest's lessons ((2), (3)) are plates over the screens level_up and chest
+ * and are not a screen of their own; they are not answered here.
+ */
+export function lessonStands(state: State, ui: RunUiFacts): LessonNow | null {
+  const facts = ui.lesson;
+  if (facts === undefined || state.run.overlay !== null) return null;
+  const due = lessonNow(state, { ...facts, seen: ui.lessonsSeen ?? [], firstHandHoldsTools: facts.firstHandHoldsTools ?? false });
+  if (due === null || facts.holds === undefined || !facts.holds(due.moment)) return null;
+  return due;
+}
+
+/** The moment of the level's clear: the empty bar with the caption `Level clear`. */
+const LEVEL_CLEAR = 'bar_level_clear';
+
+/**
+ * The moment of the boss's bar while its boss stands, by the kind of the fight's bar (src/ui/hud-top.ts,
+ * barKindOf; game-plan/SCREENS-run.md l.972 to l.976, l.989, l.990; the lead's order of Dec 4, 2026, 3:35 AM
+ * MT, point 2, and yes of 4:50 AM MT):
+ * - a lord's: the notches and the phase tag; in his phase break (the stage `break`) `Guarded` and the hatch
+ *   on the held fill beside it; in his death (the stage `dying`) the clear's caption, l.990: "Only on the
+ *   final lord hit ... replace the phase badge and any `Guarded` caption with `Level clear` ... Hold through
+ *   the 6-pose death". (That line settles what this file picked before for a lord's death: the fight's bar.)
+ * - a Runner's: the gate clock under the bar; paused while the Runner cannot be hit (l.975, LR63; the
+ *   rules count the clock on the ticks its body is targetable, src/sim/boss/runner.ts). A Runner's fight
+ *   whose record holds no escape clock shows the plain bar: a gate clock that the rules do not count would
+ *   say a thing that is not so. OWED: once the clock has run out (BossFight.escapeLeft at 0) the plan sets
+ *   `Escaping` in the clock's place (l.975); its layout is not carried (src/ui/hud-top.ts says why), and
+ *   until it is the running clock stands there, empty.
+ * - the Twins': their bar with the divider and the line `One health for both`.
+ * - a stronger form's: OWED, the bar in its band (l.973; boss_bar/bar_dread, carried, and its number told
+ *   from this rev on). The pack holds no picture of the band or of its floor (bar.boss.dread,
+ *   bar.boss.dread.floor: public/assets/ui/kit/register.json), and drawn without them the layout is a red
+ *   slab twice the bar's height with no frame (SEEN on the built page, Dec 4, 2026). Until the kit's
+ *   pictures stand it shows the plain bar, `Dread` before its name, as before this rev.
+ * - the rest: the plain bar.
+ * PICK (game-plan/ENEMIES-lords.md l.42 and l.43 name no bar for the death's keys of a boss that is no lord):
+ * its fight's bar stays, empty with its health, until the stage is `dead`.
+ */
+function standingBar(state: State): string {
+  const boss = state.boss;
+  const fight = fightOf(state);
+  if (boss === null || fight === null) return barMomentsOf('bar')[0];
+  const kind = barKindOf(fight);
+  const [first, second] = barMomentsOf(kind);
+  if (kind === 'captioned') return boss.stage === 'dying' ? LEVEL_CLEAR : boss.stage === 'break' ? second! : first;
+  if (kind === 'runner') {
+    if (boss.escapeLeft === undefined) return barMomentsOf('bar')[0];
+    // Run out: nothing is left to pause, and the clock stands empty.
+    return boss.escapeLeft > 0 && enemyById(state, boss.enemyId)?.targetable === false ? second! : first;
+  }
+  return kind === 'dread' ? barMomentsOf('bar')[0] : first;
+}
+
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */
 export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
@@ -66,7 +131,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     // The death moment: the defeat screen is not open yet. PICK (kit/addenda/012 rule 4: "What is drawn in it is
     // not this addendum's"; game-plan/GAME-PLAN-systems.md l.115 names the knight's fall and no screen): the HUD
     // stands as it stood, with the boss's bar where a boss stands.
-    if (run.end.route === 'death' && (ui.deathMomentLeft ?? 0) > 0) return bossStands(state) ? at('boss_bar', 'bar_giant') : at('hud', 'hud_wave');
+    if (run.end.route === 'death' && (ui.deathMomentLeft ?? 0) > 0) return bossStands(state) ? at('boss_bar', standingBar(state)) : at('hud', 'hud_wave');
     const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
     return at('defeat', ring ? 'defeat_boss_ring' : revealed ? 'defeat_weapon_revealed' : 'defeat_standard');
   }
@@ -122,12 +187,16 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     if (redrawDim(state, overlay) !== null) return at('chest', 'chest_summary_redraw_0');
     return at('chest', one ? 'chest_summary_one' : 'chest_summary_redraw_1');
   }
-  if (state.boss !== null && state.boss.stage === 'warning') return at('boss_warning', state.boss.last ? 'warning_boss' : 'warning_giant');
-  // The bar stands through a lord's break and his death as through the fight (src/ui/bind.ts, bossStands).
-  // PICK (game-plan/ENEMIES-lords.md l.42 and l.43 name no bar for the death's keys): the fight's bar stays,
-  // empty with his health, until the stage is `dead`; then the clear's bar below.
-  if (bossStands(state)) return at('boss_bar', 'bar_giant');
-  if (run.phase === 'settling' || run.phase === 'victory') return at('boss_bar', 'bar_level_clear');
+  // A lesson's own screen: the first boss's in the warning's place (the file is the warning's with the lesson's
+  // plate, and its binder lays the warning's own words: src/ui/binders/teach_captions.ts), the ride's below.
+  const lesson = lessonStands(state, ui);
+  if (state.boss !== null && state.boss.stage === 'warning') {
+    return lesson !== null ? at('teach_captions', lesson.moment) : at('boss_warning', state.boss.last ? 'warning_boss' : 'warning_giant');
+  }
+  // The bar stands through a break and a death as through the fight (src/ui/bind.ts, bossStands); which of
+  // its moments, standingBar says. After the stage `dead` the clear's bar below.
+  if (bossStands(state)) return at('boss_bar', standingBar(state));
+  if (run.phase === 'settling' || run.phase === 'victory') return at('boss_bar', LEVEL_CLEAR);
   // Over the plain HUD, in the order of package G3 (work/reports/screens_helper_3.md): the safety after a revive,
   // the banner of the weapon found, the notice of the land's rule. Each answers null where its fact is not held.
   const safety = postRevive(state, ui);
@@ -136,6 +205,11 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
   if (found !== null) return at('found_banner', found);
   const rule = landRule(state, ui);
   if (rule !== null) return at('land_rules', rule);
+  // PICK (game-plan/SCREENS-run.md l.889, "(1) At run start on the live battlefield", and l.927, the found
+  // weapon's banner "Shows at level start": the plan draws each alone and names no order where both are due): the
+  // ride's lesson stands where nothing else stands over the plain HUD, so the banner keeps its time at the start
+  // of a level that lends a weapon; a lesson so covered was not shown and is not marked (src/app/core.ts).
+  if (lesson !== null && run.phase === 'live') return at('teach_captions', lesson.moment);
   if (state.xp.handQueue.length > 0) return at('hud', 'hud_levelups_waiting');
   return at('hud', 'hud_wave');
 }
