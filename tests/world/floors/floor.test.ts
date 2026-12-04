@@ -14,6 +14,7 @@ import meta from '../../../src/world/floors/frames.json';
 import { LANDS, paintFloors, paintGround, registerFloors, unregisterFloors } from '../../../src/world/floors/index';
 import { LAYERS, PACK, PART, TILE_L, UNDER, decals, floor, keepShare, tiles, type FloorPart } from '../../../src/world/floors/layout';
 import { DECALS, KEEP } from '../../../src/world/floors/look';
+import { READ_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const HERE = import.meta.dirname;
@@ -54,7 +55,7 @@ function sinkOf(quality?: string): { sink: WorldSink; adds: unknown[][]; picture
 const ground = (x: number, y: number, w: number, h: number): WorldItem => ({ kind: 'ground', id: 0, x, y, x2: w, y2: h, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0 });
 
 describe('the floor of LA1: the pictures and what the code knows of them', () => {
-  it('frames.json and part.json are as make.py makes them from the files as they are now', () => {
+  it('frames.json and part.json are as make.py makes them from the files as they are now', { timeout: READ_MS }, () => {
     const part = JSON.parse(readFileSync(join(SRC, 'part.json'), 'utf8')) as { part: string; size: { px: number; L: number }; frames: { name: string; file: string; alone?: boolean; opaque?: boolean }[] };
     expect(part.part).toBe(PART);
     expect((part as unknown as { pack: string }).pack).toBe(PACK);
@@ -74,7 +75,7 @@ describe('the floor of LA1: the pictures and what the code knows of them', () =>
     for (const [name, hash] of Object.entries(meta.originals)) expect(sha(join(SRC, name)), name).toBe(hash);
   });
 
-  it('is never drawn larger than it was painted, in any of the four windows', () => {
+  it('is never drawn larger than it was painted, in any of the four windows', { timeout: SUMS_MS }, () => {
     for (const v of views) expect(meta.pxPerL, v.name).toBeGreaterThanOrEqual(v.pxPerL - 1e-6);
     expect(Math.max(...views.map((v) => v.pxPerL))).toBeCloseTo(meta.pxPerL, 4);
     expect(TILE_L).toBeCloseTo(meta.frames.base.px[0] / meta.pxPerL, 5);
@@ -82,7 +83,7 @@ describe('the floor of LA1: the pictures and what the code knows of them', () =>
 });
 
 describe('the base: one tile that repeats by itself, laid plainly in one layer, never stretched', () => {
-  it('covers the view in every window, each tile at its own size, none mirrored, none turned', () => {
+  it('covers the view in every window, each tile at its own size, none mirrored, none turned', { timeout: SUMS_MS }, () => {
     for (const v of views) {
       for (const p of PLACES) {
         const all = tiles(p.cx, p.cy, v.widthL, v.heightL);
@@ -109,11 +110,11 @@ describe('the base: one tile that repeats by itself, laid plainly in one layer, 
     }
   });
 
-  it('lies in one whole layer on the ground\'s own grid', () => {
+  it('lies in one whole layer on the ground\'s own grid', { timeout: SUMS_MS }, () => {
     expect(LAYERS).toEqual([{ ox: 0, oy: 0, alpha: 1 }]);
   });
 
-  it('is the tool\'s take joined to itself, smaller by the overlap, with both joins on record', () => {
+  it('is the tool\'s take joined to itself, smaller by the overlap, with both joins on record', { timeout: READ_MS }, () => {
     const join = (meta as unknown as { base_join: { overlap_px: number; cols: number[]; rows: number[] } }).base_join;
     const [w, h] = (meta.frames as Record<string, { px: number[] }>).base!.px as [number, number];
     expect(w).toBe(h);
@@ -137,7 +138,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
   const BIG = 40 * TILE_L;
   const all = decals(0, 0, BIG, BIG, 1);
 
-  it('lays each at the size it was made, turned as its kind allows: any angle, quarter turns or not at all', () => {
+  it('lays each at the size it was made, turned as its kind allows: any angle, quarter turns or not at all', { timeout: SUMS_MS }, () => {
     expect(all.length).toBeGreaterThan(1000);
     const sizes = meta.frames as Record<string, { wL: number; hL: number }>;
     for (const d of all) {
@@ -161,7 +162,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     for (const d of upright) expect(d.rot).toBe(0);
   });
 
-  it('gives the same decals for the same ground, whatever the view over it', () => {
+  it('gives the same decals for the same ground, whatever the view over it', { timeout: SUMS_MS }, () => {
     expect(decals(0, 0, BIG, BIG, 1).map(key)).toEqual(all.map(key));
     const v = views[0]!;
     const here = new Set(decals(3, 2, v.widthL, v.heightL, 1).map(key));
@@ -172,7 +173,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     for (const k of [...here, ...moved]) expect(whole.has(k), k).toBe(true);
   });
 
-  it('holds no decal that every view over it would miss', () => {
+  it('holds no decal that every view over it would miss', { timeout: SUMS_MS }, () => {
     // Every decal of the field whose picture reaches into a view is in that view's list.
     const v = views[2]!;
     const sizes = meta.frames as Record<string, { wL: number; hL: number }>;
@@ -187,7 +188,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     }
   });
 
-  it('repeats no decal with the tile: the decals of one frame do not stand one period apart', () => {
+  it('repeats no decal with the tile: the decals of one frame do not stand one period apart', { timeout: SUMS_MS }, () => {
     const period = TILE_L;
     const seen = new Set(all.map((d) => `${d.frame}@${(d.x / period).toFixed(3)},${(d.y / period).toFixed(3)}`));
     let twins = 0;
@@ -201,7 +202,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     for (const kind of DECALS) for (const n of [TILE_L, period]) expect(Math.abs(n / kind.cellL - Math.round(n / kind.cellL))).toBeGreaterThan(0.02);
   });
 
-  it('is thinned by graphics_quality, and only ever by taking decals away', () => {
+  it('is thinned by graphics_quality, and only ever by taking decals away', { timeout: SUMS_MS }, () => {
     expect(Object.keys(KEEP).sort()).toEqual(['high', 'low', 'medium']);
     expect(keepShare(settingWord('graphics_quality'))).toBe(KEEP[settingWord('graphics_quality')]);
     const high = new Set(all.map(key));
@@ -218,7 +219,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     expect(floor(0, 0, 30, 30, 'low').filter((p) => p.frame === `${PART}/base`).length).toBe(tiles(0, 0, 30, 30).length);
   });
 
-  it('holds each kind near the share picked for it', () => {
+  it('holds each kind near the share picked for it', { timeout: SUMS_MS }, () => {
     for (const [k, kind] of DECALS.entries()) {
       const cells = (BIG / kind.cellL) ** 2;
       // What lies under another kind's decals is counted with that kind, not with its own frames' kind: it lies at
@@ -266,7 +267,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     }
   });
 
-  it('lays no two of a kind with `apartL` nearer than that, box to box (floor pass 5: the paving lies loosely, never one group on another)', () => {
+  it('lays no two of a kind with `apartL` nearer than that, box to box (floor pass 5: the paving lies loosely, never one group on another)', { timeout: SUMS_MS }, () => {
     const sizes = meta.frames as Record<string, { wL: number; hL: number }>;
     const apart = DECALS.filter((k) => k.apartL !== undefined);
     expect(apart.map((k) => k.name)).toContain('paving');
@@ -308,7 +309,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
     }
   });
 
-  it('stands a kind that roams on no grid: its middles lie all over their cells (floor pass 5; before, each worn path lay mid cell)', () => {
+  it('stands a kind that roams on no grid: its middles lie all over their cells (floor pass 5; before, each worn path lay mid cell)', { timeout: SUMS_MS }, () => {
     const roam = DECALS.filter((k) => k.roam);
     expect(roam.map((k) => k.name).sort()).toEqual(['paving', 'wear']);
     for (const kind of roam) {
@@ -339,7 +340,7 @@ describe('the decals: fixed to the ground, never on the tile\'s grid, thinned fi
 describe('the painter of the ground', () => {
   afterEach(() => unregisterFloors());
 
-  it('lays one box of the base\'s colour, then the base, then the decals, and changes nothing', () => {
+  it('lays one box of the base\'s colour, then the base, then the decals, and changes nothing', { timeout: SUMS_MS }, () => {
     const v = views[0]!;
     const item = ground(4, -2, v.widthL + 1, v.heightL + 1);
     const frozen = JSON.stringify(item);
@@ -359,7 +360,7 @@ describe('the painter of the ground', () => {
     expect(again.pictures).toEqual(pictures);
   });
 
-  it('reads the word of quality from the sink, and the data\'s own word where the sink has none', () => {
+  it('reads the word of quality from the sink, and the data\'s own word where the sink has none', { timeout: SUMS_MS }, () => {
     const v = views[3]!;
     const item = ground(0, 0, v.widthL, v.heightL);
     const count = (q?: string): number => { const s = sinkOf(q); paintGround(item, s.sink); return s.pictures.length; };
@@ -368,7 +369,7 @@ describe('the painter of the ground', () => {
     expect(count('medium')).toBeLessThan(count('high'));
   });
 
-  it('is found by the scene for the ground of land 1 and for a ground with no land once registered, for no other land, and not before', () => {
+  it('is found by the scene for the ground of land 1 and for a ground with no land once registered, for no other land, and not before', { timeout: SUMS_MS }, () => {
     // the ground's look is the code of the land the level lies in (the scene's SCENE 17); '' where no level stands behind it
     expect(LANDS).toEqual(['LA1', '']);
     const others = ['LA2', 'LA3', 'LA4', 'LA5', 'LA6', 'LA7', 'LA8'];
@@ -381,7 +382,7 @@ describe('the painter of the ground', () => {
     for (const land of [...LANDS, ...others]) expect(lookFor('ground', land, ''), land).toBeNull();
   });
 
-  it('named for its pack, stays out of the register until the pack stands (under Node none is loaded)', () => {
+  it('named for its pack, stays out of the register until the pack stands (under Node none is loaded)', { timeout: READ_MS }, () => {
     paintFloors();
     for (const land of LANDS) expect(lookFor('ground', land, '')).toBeNull();
   });
@@ -392,12 +393,12 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
   const text = `${JSON.stringify(layouts(), null, 1)}\n`;
   if (process.env.FLOORS_WRITE) writeFileSync(file, text);
 
-  it('layouts.json is what the layout gives today', () => {
+  it('layouts.json is what the layout gives today', { timeout: READ_MS }, () => {
     expect(existsSync(file)).toBe(true);
     expect(readFileSync(file, 'utf8')).toBe(text);
   });
 
-  it('the readings were made from these layouts and these pictures, and they pass', () => {
+  it('the readings were made from these layouts and these pictures, and they pass', { timeout: READ_MS }, () => {
     const r = JSON.parse(readFileSync(join(HERE, 'readings.json'), 'utf8')) as {
       pass: boolean; layouts_sha256: string; frames_sha256: Record<string, string>; base_repeat?: boolean;
       floor: Record<string, { seam_base_alone: { pass: boolean; lines: number }; seam_with_decals: { pass: boolean; lines: number } }>;
@@ -442,7 +443,7 @@ describe('the floor as pixels at game size (LR330 point 1; floor_pixels.py)', ()
   // PAID at FLOOR 8 (Dec 3, 2026): floor_pixels.py holds a second seam meter that reads only the base well clear
   // of the decals (`seam_local`), and the dummy is back, in each of the four windows. The line above that reads
   // `seam_with_decals.pass` stays as it is; this holds the new meter and its dummy.
-  it('a meter that tells the tool\'s take 9 laid without its join with the decals on: the sixth dummy, a seam must be found', () => {
+  it('a meter that tells the tool\'s take 9 laid without its join with the decals on: the sixth dummy, a seam must be found', { timeout: READ_MS }, () => {
     interface Line { axis: string; at: number; read: boolean; step: number; bound: number; pass: boolean }
     interface Size { one_tile_apart: number; any_other_two_most: number; found: boolean }
     interface Strips { period_px: number; x?: Record<string, Size> & { strip_px: [number, number] }; y?: Record<string, Size> & { strip_px: [number, number] } }

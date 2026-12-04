@@ -19,6 +19,7 @@ import { SHADOW_STEPS } from '../../../src/world/floors/look';
 import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
 import solids from '../../../src/world/floors/solids.json';
 import { drop, hold } from '../../../src/world/sheets/pack';
+import { READ_MS, RIDE_MS } from './limits';
 
 const DEV = join(import.meta.dirname, 'dev');
 /** The plan's word for the walled square with the pillars (GAME-PLAN-systems.md l.441, l.450). */
@@ -38,7 +39,7 @@ describe('the Walled Courtyard\'s pillars from the rules to the painter', () => 
   const sim = createSim({ ...firstRideStart(), level }, SEED, 'computer', buildModules());
   const held = (sim.state.field.solids ?? []).filter((s) => s.class === PILLAR);
 
-  it('a run of the real rules at the first Courtyard holds the plan\'s pillars, of the class pillar, where the plan pins them', () => {
+  it('a run of the real rules at the first Courtyard holds the plan\'s pillars, of the class pillar, where the plan pins them', { timeout: RIDE_MS }, () => {
     const plan = courtyardPillars();
     expect(plan).toHaveLength(settingNumber('courtyard_pillar_count'));
     expect(held).toHaveLength(plan.length);
@@ -52,7 +53,7 @@ describe('the Walled Courtyard\'s pillars from the rules to the painter', () => 
     expect((sim.state.field.solids ?? []).filter((s) => s.class === 'small' || s.class === 'medium' || s.class === 'long')).toEqual([]);
   });
 
-  it('each of them is painted by the solids\' painter with a frame of its class, by its id; every frame of the class is worn', () => {
+  it('each of them is painted by the solids\' painter with a frame of its class, by its id; every frame of the class is worn', { timeout: RIDE_MS }, () => {
     const rows = SOLIDS.filter((s) => s.class === PILLAR);
     expect(rows.length).toBeGreaterThan(1);
     const json = { packer: 1, pack: PACK, frames: Object.fromEntries(solids.solids.map((s) => [s.frame, { sheet: 0, x: 0, y: 0, w: s.px[0], h: s.px[1], wL: s.px[0]! / meta.pxPerL, hL: s.px[1]! / meta.pxPerL, ax: 0.5, ay: 0.7, from: [] }])) };
@@ -83,7 +84,7 @@ describe('the Walled Courtyard\'s pillars from the rules to the painter', () => 
     expect(lookFor('solid', PILLAR, '')).toBeNull();
   });
 
-  it('the dev page and its still script read no clock of the machine and no unseeded random number', () => {
+  it('the dev page and its still script read no clock of the machine and no unseeded random number', { timeout: READ_MS }, () => {
     const forbidden = [/Math\s*\.\s*random/, /Date\s*\.\s*now/, /performance\s*\.\s*now/, /new\s+Date\s*\(/, /\bsetInterval\s*\(/, /\bsetTimeout\s*\(/, /crypto\s*\.\s*getRandomValues/];
     for (const file of ['courtyard.ts', 'courtyard-still.mjs']) {
       const hits = readFileSync(join(DEV, file), 'utf8').split('\n').map((line) => line.replace(/\/\/.*$/, '')).filter((code) => forbidden.some((re) => re.test(code)));

@@ -1,0 +1,245 @@
+// The dev page of the map walls (kit/addenda/016-the-hold-under-the-strip.md, rule 6; the lead's order of
+// Dec 4, 2026, 1:06 AM MT: "draw the sheet on a dev page of your own over that commit"). The scene of the
+// build (createLevelScene) on the one render path of the build, shown a run of the real rules started at the
+// first land's first Walled Courtyard and ridden by inputs alone toward a place the caller names.
+//
+// The walls come from the scene's own list: the scene lays each wall as a solid of the look it names for a
+// map wall (SCENE 32 rev 2, e5d63234 on the scene's branch: MAP_WALL, MAP_WALL_IDS, mapWallDepths of
+// src/scenes/level/kinds.ts). Those names are read from the scene here and nothing of them is typed; on a
+// tree that has no SCENE 32 the page says so and stops. The page names the WORKING painter of
+// src/world/floors/walls.ts for a pack of its own (packed by walls-still.mjs into out/, never into
+// public/assets/): nothing of it is in the game, the pack or the register.
+//
+// THE CAMERA OF THE STILL IS THE PAGE'S: the hold of addendum 016, rule 1 (the wall's inner face
+// `camera_wall_overscan_L` under the strip's lower side on the strip's side, inside the window's edge on the
+// other three) is not in the rules of this tree, so `hold()` shows the scene a copy of the state whose view
+// alone is moved to that place. The state of the run is not changed. What the still then shows is read back
+// from the drawn picture by assets-src/walls-la1/proof.py, never from this copy.
+// The page reads no clock. No part of the built site.
+import { Container } from 'pixi.js';
+import { createStage, finish } from '../../../../src/core/renderer';
+import { levels, planTable, settingNumber } from '../../../../src/data/index';
+import { CAP_ROW_NAMES, STEER_GRID, buildModules, createSim, firstRideStart, viewOf } from '../../../../src/sim/index';
+import type { CapRowName, InputBody, Sim, State } from '../../../../src/sim/index';
+import type { Bounds } from '../../../../src/sim/contract/types';
+import { createLevelScene } from '../../../../src/scenes/level/index';
+import * as sceneKinds from '../../../../src/scenes/level/kinds';
+import type { LevelView } from '../../../../src/scenes/level/view';
+import { levelId } from '../../../../src/sim/contract/data';
+import type { WorldItem } from '../../../../src/contracts/world';
+import { ANY, enter, install, lookFor, packOf, paint } from '../../../../src/world/index';
+import type { WorldDoor } from '../../../../src/world/index';
+import { hudRowShare, hudTopShareOf } from '../../../../src/ui/hud-top';
+import { layoutWindow, referenceWindow, textScales } from '../../../../src/ui/window-rule';
+import { groundOf, wallPainter } from '../../../../src/world/floors/walls';
+import type { WallSide } from '../../../../src/world/floors/walls';
+
+/** The plan's word for the walled square (GAME-PLAN-systems.md l.441, l.450; BALANCE-feel.md l.305). */
+const COURTYARD = 'Walled Courtyard';
+/** The part of the working pictures (assets-src/walls-la1/part.json, in the land's pack since BUILD-47). */
+const WALLS_PART = 'walls-la1';
+
+/** A share as the per cent the Text size is asked in (a unit, no number of the game). */
+const PER_CENT = 100;
+
+type Depths = Record<WallSide, number>;
+/** The scene's names for a map wall, read from src/scenes/level/kinds.ts as SCENE 32 rev 2 wrote them. */
+interface SceneWalls {
+  MAP_WALL: string;
+  MAP_WALL_IDS: Record<WallSide, number>;
+  mapWallDepths(b: Bounds, view: State['view'], out: Depths): Depths;
+}
+function sceneWalls(): SceneWalls {
+  const k = sceneKinds as unknown as Partial<SceneWalls>;
+  if (typeof k.MAP_WALL !== 'string' || !k.MAP_WALL_IDS || typeof k.mapWallDepths !== 'function') throw new Error('SCENE 32 is not on this tree: src/scenes/level/kinds.ts has no MAP_WALL, MAP_WALL_IDS and mapWallDepths (the scene\'s branch, e5d63234)');
+  return k as SceneWalls;
+}
+
+/** The number of the first level whose map shape is the Courtyard, from the plan's table. */
+function firstCourtyard(): number {
+  const table = planTable('GAME-PLAN-systems').tables.find((t) => t.header.includes('Map shape'));
+  if (!table) throw new Error('the plan has no table of the map shapes (GAME-PLAN-systems.md, How the ten levels differ)');
+  const row = table.rows.find((r) => r[table.header.indexOf('Map shape')] === COURTYARD);
+  if (!row) throw new Error(`the plan's table of the map shapes has no ${COURTYARD}`);
+  return Number(row[table.header.indexOf('Level')]);
+}
+
+const canvas = document.getElementById('stage') as HTMLCanvasElement;
+const width = window.innerWidth;
+const height = window.innerHeight;
+const stage = await createStage(canvas, width, height);
+const top = new Container();
+const scene = createLevelScene();
+top.addChild(scene.root);
+scene.resize(width, height);
+let run: Sim | null = null;
+let door: WorldDoor | null = null;
+/** The state the scene is shown: the run's own, or the copy `hold()` made. */
+let shown: State | null = null;
+/** The walls the working painter was handed at the last picture, and how many of them carried the legal ground (R80). */
+const seen = { walls: 0, carried: 0 };
+
+function need(): Sim {
+  if (!run) throw new Error('No run is started: call wallsDev.startRun first');
+  return run;
+}
+function ground(): Bounds {
+  const b = need().state.field.bounds;
+  if (!b) throw new Error('the field of this level holds no bounds (State.field.bounds): it is no walled map');
+  return b;
+}
+
+/** Every overlay answered with its first choice, as the sheets' level page answers it (src/world/sheets/dev/level.ts). */
+function overlayInputs(state: State): InputBody[] | null {
+  const overlay = state.run.overlay;
+  if (overlay === null) return null;
+  if (state.run.gateTick < overlay.inputFrom) return [];
+  if (overlay.kind === 'revive') return [{ type: 'prompt', prompt: 'revive', rise: true }];
+  if (overlay.kind === 'chest') {
+    if (overlay.stage === 'reveal') return [{ type: 'skip' }];
+    if (overlay.stage === 'choice') return [{ type: 'prompt', prompt: 'chestChoice', choice: overlay.choices[0] ?? null }];
+    return [{ type: 'prompt', prompt: 'chestCollect' }];
+  }
+  if (overlay.banishAsk !== null) return [{ type: 'cancel' }];
+  if (overlay.cards.length === 0) return [{ type: 'skip' }];
+  return [{ type: 'pick', position: 0 }];
+}
+
+/**
+ * The top HUD strip as the app sends it to the rules (src/app/core.ts, viewNow; src/ui/hud-top.ts: the row
+ * with the boss's block as composed), a share of this window's height at the first Text size; and the top
+ * row alone, which is what stands on the screen outside a fight (the rules never read it).
+ */
+function composedShares(): { strip: number; row: number } {
+  const win = referenceWindow('the dev page', { width, height });
+  const pct = textScales()[0]! * PER_CENT;
+  return { strip: hudTopShareOf(win, pct), row: hudRowShare(layoutWindow(win), pct) };
+}
+
+const wallsDev = {
+  width, height,
+  /** Start a run of the real rules at the first land's first Walled Courtyard, in this window's view. */
+  startRun(row: string, seed: number): { level: string; view: { w: number; h: number }; bounds: Bounds } {
+    if (!(CAP_ROW_NAMES as readonly string[]).includes(row)) throw new Error(`There is no cap row "${row}": the rows are ${CAP_ROW_NAMES.join(', ')}`);
+    sceneWalls();
+    const level = levelId({ land: levels[0]!.number, level: firstCourtyard() });
+    run = createSim({ ...firstRideStart(), level, view: viewOf(width / height, undefined, composedShares().strip) }, seed, row as CapRowName, buildModules());
+    shown = null;
+    scene.reset();
+    return { level, view: { w: run.state.view.w, h: run.state.view.h }, bounds: { ...ground() } };
+  },
+  /**
+   * Ride from where the knight stands toward a place `inX`, `inY` L inside the legal ground's upper corner
+   * (the lesser y; `right`: of the greater x, else of the lesser x), until he is `nearL` from it or `seconds` of the
+   * rules' clock are over; the scene is ticked with every step's events, as the app ticks it. The three
+   * lengths and the seconds are the rider's way, no number of the game.
+   */
+  rideToCorner(inX: number, inY: number, nearL: number, seconds: number, right = false): { end: string; clockS: number; enemies: number; tick: number; x: number; y: number } {
+    const sim = need();
+    const b = ground();
+    const edge = right ? b.x1 : b.x0;
+    if (edge === null || b.y0 === null) throw new Error('the legal ground has no such upper corner');
+    const hz = settingNumber('sim_step_hz');
+    const goal = { x: right ? edge - inX : edge + inX, y: b.y0 + inY };
+    let end = 'stepCap';
+    for (let steps = 0; steps < 2 * seconds * hz; steps++) {
+      if (sim.state.run.end !== null) { end = 'runOver'; break; }
+      const p = sim.state.rider.pos;
+      const left = Math.hypot(goal.x - p.x, goal.y - p.y);
+      if (left <= nearL) { end = 'reached'; break; }
+      if (sim.state.clock.tick >= seconds * hz) { end = 'clock'; break; }
+      const answer = overlayInputs(sim.state);
+      // `+ 0` so that no minus zero goes into an input.
+      const steer: InputBody[] = [{ type: 'steer', x: Math.round(((goal.x - p.x) / left) * STEER_GRID) + 0, y: Math.round(((goal.y - p.y) / left) * STEER_GRID) + 0 }];
+      const report = sim.step(answer ?? steer);
+      scene.tick(sim.state, report.events);
+    }
+    shown = null;
+    return { end, clockS: sim.state.clock.tick / hz, enemies: sim.state.enemies.length, tick: sim.state.clock.tick, x: sim.state.rider.pos.x, y: sim.state.rider.pos.y };
+  },
+  /**
+   * The page's camera (see the head of the file): the scene is shown a copy of the state whose view stands
+   * where addendum 016, rule 1 holds it at an upper corner (`right`: of the greater x, else of the lesser x). `strip`: true, the
+   * hold of rule 1 (the face `camera_wall_overscan_L` under the strip's lower side); false, the hold as the
+   * rules of this tree have it (the face that far inside the window's edge on every side). `middle`: the
+   * view's middle on the upper wall's middle, where the Courtyard's gate stands (game-plan/BALANCE-feel.md
+   * l.307: "centred on its four walls"), the hold of rule 1 kept across.
+   * Gives the places in L and in the picture's pixels as the page laid them: STATED until read from the still.
+   */
+  hold(strip: boolean, right = false, middle = false): { view: { x: number; y: number; w: number; h: number; zoom: number }; pxPerL: number; stripL: number; rowL: number; overscanL: number; depths: Depths; shake: { x: number; y: number; roll: number; amplitudeL: number }; laid: { stripLowerPx: number; rowLowerPx: number; faceTopPx: number; faceLeftPx: number; wallTopShownL: number; wallLeftShownL: number } } {
+    const sim = need();
+    const b = ground();
+    const edge = right ? b.x1 : b.x0;
+    if (edge === null || b.y0 === null) throw new Error('the legal ground has no such upper corner');
+    const v = sim.state.view;
+    const overscanL = settingNumber('camera_wall_overscan_L');
+    const stripL = v.base.hudTop * v.zoom;
+    const rowL = composedShares().row * v.h;
+    const view = { ...v, base: { ...v.base }, x: middle && b.x0 !== null && b.x1 !== null ? (b.x0 + b.x1) / 2 : right ? edge + overscanL - v.w / 2 : edge - overscanL + v.w / 2, y: b.y0 - overscanL - (strip ? stripL : 0) + v.h / 2 };
+    shown = { ...sim.state, view };
+    // The scene takes a view at a tick; shown the same tick again it has no view of the tick before and draws this one whole.
+    scene.tick(shown, []);
+    const pxPerL = Math.max(width / view.w, height / view.h);
+    const depths = sceneWalls().mapWallDepths(b, view, { x0: 0, x1: 0, y0: 0, y1: 0 });
+    const topL = view.y - view.h / 2, leftL = view.x - view.w / 2;
+    return {
+      view: { x: view.x, y: view.y, w: view.w, h: view.h, zoom: view.zoom }, pxPerL, stripL, rowL, overscanL, depths: { ...depths },
+      // The scene's own shake of this tick (the drawing's: it moves and rolls the whole picture about its centre), so that a still can be read against it.
+      shake: (scene as LevelView).shake(),
+      laid: { stripLowerPx: stripL * pxPerL, rowLowerPx: rowL * pxPerL, faceTopPx: (b.y0 - topL) * pxPerL, faceLeftPx: (edge - leftL) * pxPerL, wallTopShownL: b.y0 - topL, wallLeftShownL: right ? leftL + view.w - edge : edge - leftL },
+    };
+  },
+  /** The app's way in, whole: `install(base)` once, then the door's `enter` of the run's own level. */
+  async world(base: string): Promise<{ level: string; pack: string; ready: boolean; stood: boolean; faults: string[]; ground: boolean; wall: boolean }> {
+    const level = levelId(need().state.meta.level);
+    door = install(base);
+    const ready = await door.ready;
+    const stood = await door.enter(level);
+    // The game's own painter of a map wall (since BUILD-47 the door names it: src/world/floors/solids.ts),
+    // counted as it is handed its walls: the count rides on it and lays nothing of its own.
+    const game = lookFor('solid', sceneWalls().MAP_WALL, '');
+    if (game !== null) paint(packOf(level), 'solid', sceneWalls().MAP_WALL, ANY, (item, sink) => {
+      seen.walls++;
+      if (groundOf(item) !== null) seen.carried++;
+      game(item, sink);
+    });
+    return { level, pack: packOf(level), ready, stood, faults: [...door.faults()], ground: lookFor('ground', '', '') !== null, wall: lookFor('solid', sceneWalls().MAP_WALL, '') !== null };
+  },
+  /**
+   * The WORKING walls: the painter of src/world/floors/walls.ts named for the page's own pack and that pack
+   * entered from `base`. The painter is handed which wall an item is (by the scene's ids); the legal ground
+   * it reads from the item itself (R80: the scene's fill, a12e5224 on the scene's branch). `carried` counts
+   * the walls of the scene's list that carried it at the last picture: read from the drawn list, never laid
+   * on by this page.
+   */
+  async walls(base: string, pack: string): Promise<{ stood: boolean; wall: boolean }> {
+    const names = sceneWalls();
+    const sideOf = new Map<number, WallSide>((Object.keys(names.MAP_WALL_IDS) as WallSide[]).map((s) => [names.MAP_WALL_IDS[s], s]));
+    const painter = wallPainter(WALLS_PART, { side: (item: WorldItem): WallSide | null => sideOf.get(item.id) ?? null });
+    paint(pack, 'solid', names.MAP_WALL, ANY, (item, sink) => {
+      seen.walls++;
+      if (groundOf(item) !== null) seen.carried++;
+      painter(item, sink);
+    });
+    const stood = await enter(pack, base);
+    return { stood, wall: lookFor('solid', names.MAP_WALL, '') !== null };
+  },
+  /** One picture on the canvas; what the scene's view counted for it. */
+  show(alpha: number): { parts: number; pictures: number; standIns: number; standInIds: string[]; walls: number; carried: number } {
+    seen.walls = 0; seen.carried = 0;
+    scene.setDiagnostic('none');
+    scene.draw(shown ?? need().state, alpha);
+    stage.renderer.render(top);
+    finish(stage);
+    const ids = scene.standIns().map((s) => s.id);
+    const counts = (scene as LevelView).counts();
+    return { parts: counts.parts, pictures: counts.pictures, standIns: ids.length, standInIds: ids, walls: seen.walls, carried: seen.carried };
+  },
+  /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
+  png(alpha: number): string {
+    wallsDev.show(alpha);
+    return canvas.toDataURL('image/png');
+  },
+};
+declare global { interface Window { wallsDev: typeof wallsDev } }
+window.wallsDev = wallsDev;
