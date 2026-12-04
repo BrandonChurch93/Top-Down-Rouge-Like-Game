@@ -9,7 +9,7 @@ import { boss } from '../../../src/sim/boss/index';
 import { CRACKED_STEP_PLATES_KEY, crackedStepPlates, platesOwn } from '../../../src/sim/boss/breaker-la6';
 import type { Crack } from '../../../src/sim/boss/breaker-la6';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { bossBody, bossFixture, enter, hazard, hit, inside, momentOf, moments, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
+import { bossBody, bossFixture, enter, hazard, hit, inside, laneOf, momentOf, moments, own, phaseLog, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 
 const SIGN = crackedStepPlates();
@@ -54,9 +54,8 @@ function reach(f: BossFixture): number {
 /** To the tick a Charge's run is over: its recovery, or the Wall Stun in its place. Gives the lane as it was told. */
 function runCharge(f: BossFixture): { x0: number; y0: number; x1: number; y1: number; r: number } {
   untilPhase(f, 'tell', 'charge');
-  const s = hazard(f).shape;
-  if (s.kind !== 'capsule') throw new Error('the Charge told no lane');
-  const lane = { x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, r: s.r };
+  // The lane is the card's rectangle, which the Charge's hazard carries as its mark (the ruling BUILD-36).
+  const lane = laneOf(hazard(f));
   until(f, () => own(f).attack === 'charge' && (own(f).phase === 'recovery' || own(f).phase === 'wallStun'), 'the end of the Charge\'s run');
   return lane;
 }
@@ -141,7 +140,12 @@ describe('Cracked Step Plates: the crack (LA6-ashen-citadel.md l.28)', () => {
     expect(h.class).toBe('Graze');
     expect(h.phase).toBe('live');
     expect(h.once).toBe(false);
-    expect(h.shape).toEqual({ kind: 'capsule', ...lane });
+    // The crack carries the Charge's rectangle as its own mark, and hurts nowhere beyond it (lanes.test.ts).
+    expect(h.mark?.kind).toBe('lane');
+    expect(laneOf(h)).toEqual(lane);
+    expect(h.mark?.from).toBe(f.state.clock.tick);
+    expect(h.shape.kind).toBe('capsule');
+    expect(inside(h.shape, { x: (lane.x0 + lane.x1) / 2, y: (lane.y0 + lane.y1) / 2 })).toBe(true);
     expect(h.liveAt).toBe(f.state.clock.tick);
     expect(h.endAt).toBe(c.hotUntil);
     // The Graze of this level before armour, as the Charge's own mark carried its class's: the class times

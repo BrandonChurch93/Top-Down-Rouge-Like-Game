@@ -1,5 +1,356 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 6:31 PM MT. ENEMIES 26 HANDED IN on the lead's word of 6:29 PM MT (QUESTION 1: YES)
+
+MANIFEST NOT MOVED by me (DV28's merge brings its own). Laid on agent/enemies: 68c48c23, then the merge
+4c3fd21dc60d957cbfcc5106bea52b2de111f9ea of origin/agent/data-views 325c588017e0969474c9f721226ddd188846b408
+(DV28; it holds main fc03d98d), then 64cf2fd87bab60850e706cb6bf3e0daf4e4fa744, the scratch's minutePlan
+commit 4372962c picked onto it (the marks cfd87f7c are already below). Code rev: 64cf2fd8; the commit over it
+holds this file only.
+
+- MEASURED: `git diff --stat b4610906 64cf2fd8` names one file, `work/reports/enemies_builder.md` (the
+  report of 6:26 PM, which the scratch does not hold); nothing else differs. Trees: the scratch b4610906
+  9268dd59ccea3f7afcb354ff2ab662513cf7e21f; 64cf2fd8 095aa3bb9938bcbd2cb017b65c4f14f90719639b; `src` of both
+  eaf2db7ce95dc70dbce3b3c198c3acbc85301c16; `tests` of both b39d93dbf6594fc3ef54ff7a4598fcbb089ecaec.
+- MEASURED on the scratch b4610906 (not on 64cf2fd8), niced, alone, 6:06 to 6:26 PM MT: whole `npm test`
+  exit 0, 721 files passed, 0 failed; 10,972 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo; build
+  exit 0. MEASURED on 64cf2fd8: tsc exit 0; the quick list exit 0, 112 files passed, 0 failed; 1,813 passed, 0 failed.
+- (a) The rides of LA1.1. MEASURED (a scratch test, removed; cfd87f7c beside 64cf2fd8): `minutePlan` of LA1.1
+  gives the same profile, slots, bodies, shares and lessonBeat in each of its 10 minutes; LA1.2's differs in
+  minutes 4, 5, 6, 8 and 9. No stored ride was run by me on either tree, and two things were not measured
+  against a ride: the role now handed to `beginLesson` (`plan.lessonRole`, before it `plan.slots[0].role`) and
+  the marks of cfd87f7c on the hazards (a ride whose stored state holds hazards moves by a mark). So: UNKNOWN.
+- (b) The three marks on a tree with the scene's rev 12: NOT MEASURED through the scene's door. STATED, read
+  at trial/t35 5cf870e5 and not run: each mark is a box with `from` = the tick its tell hazard is laid
+  (index.ts l.1011, splitter.ts l.247, burrower.ts l.219); footprint.ts `isGround` is `now >= mark.from` for
+  every kind but `none`; model.ts `hazard()` draws a box through `laneOf` whatever the kind; the scene's own
+  tests/scenes/level/hazard-mark.test.ts names `lane`, `fissure`, `clamp` among its kinds. Only `lane` is in
+  CUT_BEHIND (cut behind the body while live); `clamp` and `fissure` are drawn whole. The painter
+  (src/world/marks) was not read. MEASURED on my side (tests/sim/enemies/card-marks.test.ts): each of the
+  three hazards carries its mark from the first tick of its tell.
+- QUESTION 2 (the Burrower): built as written, the lead names it to the manager.
+- ENEMIES 27: the NOT DONE of l.645 to l.649 in the rule's own order (the optional slot's safe test and
+  `safeGap` first), each clause red first; the boxes wait for the table.
+
+## Dec 3, 2026, 6:26 PM MT. ENEMIES 26: minutePlan by the plan's rows (ENEMIES-behaviours.md l.643 to l.668) on DV28's view; the card's rectangle as the mark of a marked lane, the elite Splitter's box and the Burrower's strip
+
+On ENEMIES 25 (6244f996). MANIFEST NOT MOVED. Where it stands: the marks (point 2) are on
+origin/agent/enemies, cfd87f7c24bcdc79ed9d2fb462063a968c04330f; minutePlan (point 1) reads DV28's
+`minuteRows`, which main fc03d98d does not hold, so it is on a scratch that is never pushed and comes onto
+agent/enemies when DV28 is on main (or on the lead's word, by merging origin/agent/data-views 325c5880).
+The scratch: b4610906a43f01c496483e380083654d34665835, a merge of 4372962c (the minutePlan commit; its
+parent 15ce3c59 is the merge of ENEMIES 25 6244f996 and DV28 325c588017e0969474c9f721226ddd188846b408) and
+cfd87f7c. NOT in it: ELITES 18, trial/t34, trial/t35. Files of mine that changed:
+`src/sim/director/plan-of-level.ts`, `src/sim/director/index.ts` (one line), `src/sim/enemies/index.ts`,
+`splitter.ts`, `burrower.ts`; tests `tests/sim/director/minute-rows.test.ts` (new),
+`tests/sim/enemies/card-marks.test.ts` (new), `tests/sim/enemies/mark-none.test.ts`.
+
+### What it holds
+
+1. `minutePlan` by the rows (the lead's order of 4:57 PM MT, point 2; the pick O3 falls). The rows are the
+   data's (`minuteRows('run' | 'lord')`, `views.minutePattern` of DV28); plan-of-level.ts resolves them:
+   - `rowsOfLevel(level)`: the rows of the level's own column whose levels hold it (l.643), a row a minute and
+     the closing row.
+   - `resolveRows(rows, bodies, fresh, rule)`: l.645's rule, slot by slot in written order: the alternatives
+     left to right, a role not in the previous active block first, else the first written; no role without a
+     local body, none not yet taught, none already in the row; the support of the block before in no slot; an
+     empty required slot tries Pack Flanker and then Swarmer (the data's `emptyRequiredSlot`), then stays
+     empty; an optional slot stays empty. l.646: a lesson name shows its own role (the first or the second
+     role new on the level), once, never another untaught one; a row that says "No new role" shows none.
+   - `lessonRoles(data, level)`: the roles new on the level in roster order, less the one minute zero teaches
+     and less a role no row names (`slotRoles`): "An event-only lesson does not fill a regular slot" (l.646).
+   - `minutePlan`: the row of the minute, then the profile ("Resolve the ordered role slots before choosing
+     the matching balance profile", l.647; BALANCE.md l.220: of two, the one with as many shares as roles are
+     left), then the shares (`slotShares`; BALANCE.md l.221: an empty slot at nought, the rest scaled back, in
+     the same order). `MinutePlan.lessonRole` is new; the director begins the lesson beat with it.
+   MEASURED, the red the lead named ("the level-3 carrier's 0 on every level"), by a scratch test on
+   ENEMIES 25's minutePlan beside the new one: a role that stands past the widest profile's last share in
+   its land's roster was sent on 0 of its later levels, all 43 such roles of the 8 lands (LA1 Sapper 0 of 7,
+   War Banner 0 of 6, Telegraphed Charger 0 of 7, Flier 0 of 6, and so on); by the rows 39 of the 43 are
+   sent on a later level (the test's line `M26:` prints each). And a fault of the old plan found by the way:
+   the gold runner was a wave body, "Plunderer 0.6 + Swarmer 0.4" in minute 1 of the level it is first met,
+   on 4 levels (LA1.6, LA2.6, LA3.6, LA7.6); by the rows it is in no slot of any minute.
+   Red first, each clause MEASURED by taking the clause out of the code and running minute-rows.test.ts
+   (24 tests): prefer a role not in the block before, 3 red; retry in written order, 3; the previous ACTIVE
+   block, 1; not yet taught, 1; a lesson shows its role once, 1; no new role on a row that says so, 1; a
+   role already in the row, 3; the same support in consecutive blocks, 3; the required slot's two tries, 1;
+   the optional slot stays empty, 4; an event-only lesson fills no slot, 1; minute zero teaches its role, 2;
+   the profile by the roles left, 1; an empty slot at nought in the same order, 1; a matching profile is
+   the roles left's in order, 1; the rows of the level's own column, 2. "Exclude roles without a local
+   roster body" has its test and no clause to take out: a slot holds a body, and a role without one has none.
+2. The card's rectangle as the mark where a capsule already lay inside it (cfd87f7c; what hurts is not
+   moved, no box hurts): a card of kind lane that lays its mark (Crossing Pair of an elite Pack Flanker;
+   index.ts `laneMark`), kind 'lane', the whole lane in the tell and the moving front in the strike; the
+   elite Splitter's box (splitter.ts), kind 'clamp'; the Burrower's strip, both breaks (burrower.ts
+   `stripBox`), kind 'fissure'. Red first: card-marks.test.ts, 4 of 4 red without the code. A regular's card
+   that lays no mark keeps kind none. By the scene's own rule (src/scenes/level/footprint.ts, read, not
+   run) a live `once` capsule with no mark is listed as a missile; with these marks the three are ground.
+
+### MEASURED
+
+- On the scratch b4610906 (parents above), in a clean worktree checked out at that sha, niced, alone, 6:06 PM
+  to 6:26 PM MT: whole `npm test` exit 0: the plan-values check and tsc --noEmit passed; vitest 721 files
+  passed, 0 failed; 10,972 tests passed, 0 failed, 1 expected fail, 47 skipped, 13 todo (11,033); 1,161 s.
+  `npm run build` exit 0.
+- On cfd87f7c's tree before its commit (the marks alone on ENEMIES 25): the quick list 111 files, 1,789
+  passed, 0 failed; tsc 0. No whole run on cfd87f7c alone.
+- The `M26:` line of that whole run: 43 roles past the widest profile's last share; 39 sent on a later level
+  of their land (Sapper 5 of 7 in each land; Telegraphed Charger 7 of 7 in 5 lands; Splitter 7 of 7 or 5 of
+  5 in 7 lands; Flier 6 of 6 in 3 lands and 1 of 6 in 5; War Banner 6 of 6 in LA1 and 1 of 6 in 5 lands;
+  Summoner 1 of its later levels in 5 lands); 4 never: the Burrower of LA2, LA3, LA4, LA5 (0 of 5, 5, 4, 4).
+  The `SHARES:` line: 1 minute of the 80 levels has a share zeroed for an empty slot; 0 have an empty slot
+  between two filled ones.
+- The old plan's numbers (0 of every later level for all 43; the gold runner in a wave slot on 4 levels): by
+  a scratch test beside the new code, deleted after; not in the tree.
+- NOT MEASURED: any stored ride made anew; the scene's paint of the marks; the table's own test.
+
+### PICKS
+
+118 lines that hold the word in 20 files of src/sim/enemies and src/sim/director (the elites' and the land rules' agents' files not counted), by `git grep -c` on the scratch b4610906 (114 on cfd87f7c). New in this rev (all in plan-of-level.ts):
+
+- "the previous active block" (l.645): the block before among the rows with a body in a slot; a row of no
+  arrivals is none.
+- "Do not choose the same support ... in consecutive blocks" (l.645): the support of the block before is shut
+  out of every slot of the row, of the required slot's two tries as well.
+- BALANCE.md l.220, where neither of two profiles has the number of roles left: the first written.
+- BALANCE.md l.203 beside l.221: a profile of as many shares as roles are left is theirs in order, though an
+  empty slot lies between them; a profile of another length is laid on the slots as written. MEASURED: on
+  the plan's 80 levels no minute has an empty slot between two filled ones, so the pick moves no level today.
+- Gone: the PICK that resolved the slots by rule and not from the rows (ruling O3).
+- The marks' kinds 'clamp' and 'fissure' are my reading of the contract's list of mark families.
+
+### NOT DONE (of l.645 to l.649, each named; nothing built for it)
+
+- l.645, "An optional slot with no SAFE eligible body": no test of safety is made when the slot is resolved
+  (the row's `afterLessonBeat` and `safeGap` words of the view are not read); "Previously living bodies
+  retain their scripts but do not count as new arrivals" is as before (the shares count arrivals only).
+- l.646: "The 18 s lesson_beat_s reserves ... with a familiar Swarmer as its only companion" and "A timed
+  elite ... cannot steal that first tell place" are as ENEMIES 24 left them (the beat is begun with the
+  lesson's role; not changed here); "Recolours wait until the plain variant's introductory beat ends": not
+  built.
+- l.647: "zero any slot a scripted event replaces" (the gold event's Plunderer for the last occupied
+  non-Swarmer slot at 480 s; the scripted event for slot two at 480 s and slot three at 780 s of the lord's
+  run) and "If no slot remains, pause ordinary arrivals": not built, no slot is replaced. "When a role's
+  next placement has no legal spawn point, try the next owed legal slot and carry the deficit": as before
+  (owedSlot), not changed here.
+- l.648, event-only lessons (Crow Sweep on LA1.5, Plunderer on its first levels: "reserve the same isolated
+  lesson_beat_s and only familiar Swarmer pressure"): the Crow Sweep's beat is as before; the Plunderer's is
+  not built (it no longer has a wave lesson at all).
+- l.649, escalation ("the densest safe known pairing", "four only in late capstone blocks on levels 8 to
+  10", "An event-only flock or fleeing loot target takes one role place while active"): not built; the rows
+  and the profiles alone decide.
+- l.668, "No new behaviour, surge or mark in last final_wave_quiet_s 3 s before the lord cue": the view's
+  `quietLastS` is not read (the name is no setting of the data).
+- The boxes that hurt (the lead's word); the move of `waveLandFactor` to the contract's `waveDamageMult`
+  (not on main when this was cut); the rest of ENEMIES 25's NOT DONE stands.
+- It moves every ride on a level past the first of each land (other roles in the minutes): the stored rides
+  and the riders' tables are the trial's to make anew.
+
+### QUESTIONS, each with my pick
+
+1. By the rule as written a third alternative is all but never reached: "Telegraphed Charger or Flier or
+   Burrower" gives the Burrower no slot on any level after its lesson's in LA2, LA3, LA4 and LA5 (0 of 5,
+   0 of 5, 0 of 4, 0 of 4 later levels, MEASURED, the `M26:` line), since the Flier before it is never in
+   the block before; a land's later support (Summoner, or War Banner past LA1) and the Flier behind a
+   Charger come on 1 of their later levels. My pick: built as written, said here; a rotation across levels
+   would be a rule the plan does not hold.
+
+## Dec 3, 2026, 5:53 PM MT. ENEMIES 25: the crowd's and the wave damage's land factors (O750, O737); Ram, Turnback Ram and Crow Sweep inside their cards' rectangles, the rectangle in the mark (BUILD-36, the stand-in); a site asked with a box read whole; the stagger of l.38; `LandRule.spent` (O771)
+
+On ENEMIES 24 (76611bb8). MANIFEST NOT MOVED. Merged in, each with its own merge commit that carries the
+trailer: LAND RULES 7-8 rev 11 67d9078601a5c59c29befb72e4f42e06ffa8e4ca (rev 10 4ceeeeec in it; its
+formation.test.ts reads a lane as a capsule or a box, the two-line mend the lead's ruling 5 of 5:12 PM MT ties
+to this rev) and origin/main fc03d98d01b52e31504c22ee233e30c3a0caebb0 (t34's main). NOT in it: ELITES 17,
+DV28 86074bf9, trial/t34. Code rev 1acc660118ba42564b1efe01fd234e16bdef654b. Files of mine that changed: `src/sim/director/plan-of-level.ts`,
+`src/sim/enemies/charger.ts`, `crow.ts`, `hand.ts`, `landrule.ts`, `frame.ts`, `rules.ts`, `index.ts`; tests
+`tests/sim/director/crowd-land.test.ts` (new), `tests/sim/enemies/wave-land.test.ts` (new),
+`tests/sim/enemies/site-box.test.ts` (new), and new tests in `charger.test.ts`, `crow.test.ts`,
+`wayout.test.ts`, `land-calls.test.ts`.
+
+### What it holds
+
+1. O750, the crowd's land factor (4c8a80e1). `crowdLandFactor(level)` in plan-of-level.ts multiplies the
+   crowd budget in `budgetAt`: `crowd_land_mult` on levels 1 to 9, `lord_crowd_land_mult` on a lord's level,
+   read by `landMult` from the data. MEASURED by the test's own line: it moves 45 of 80 levels (LA4 x1.08,
+   LA5 and LA6 x1.09, LA7 x1.1, LA8 x1.09; the lord levels x1.00 by the data). Red first: 3 tests of
+   crowd-land.test.ts.
+2. O737, the land factor on the wave's damage (the commit before the two merges). `waveLandFactor(state,
+   ctx)` in index.ts, called in `rawOf`, so the raw of every hazard the module lays carries
+   `wave_dmg_land_mult` (levels 1 to 9) or `lord_wave_dmg_land_mult` (a lord's level). MEASURED by the test's
+   own line: it moves 50 of 80 levels (LA4 x1.15, LA5 and LA6 x1.18, LA7 x1.2, LA8 x1.18 on levels 1 to 9;
+   the five lord levels x1.05 to x1.08). Red first: "LA4.1 ... expected 6.05 to be close to 6.9575".
+   STAND-IN (the lead's ruling 4 of 5:12 PM MT; neither the rider's agent nor the contract's had mailed the
+   shared function when this was committed): the function is the enemies' own copy, read from the same two
+   rows as the rider's `waveDamageMult` (origin/agent/rider-field f6f29c52, read by me, not run). To undo:
+   call the contract's `waveDamageMult` (agent/integration e16c82c2; the ONE place by the lead's mail of
+   5:27 PM MT, point 3) in rawOf once it is on main; `waveLandFactor` ends there.
+3. BUILD-36, three lanes held inside their cards' rectangles, as the STAND-IN the lead ordered at 5:27 PM MT
+   ("no hazard that hurts is laid as a box on main"; b18ab5e6 laid boxes, 27d9ec5d takes them back). Ram and
+   Turnback Ram (charger.ts) and Crow Sweep (crow.ts): what hurts, what is told and what the way-out asks is
+   `laneStandIn` (hand.ts), the largest capsule that lies in the card's rectangle: as wide as the lane, drawn
+   in at both ends; where the stretch is shorter than it is wide (the Ram's first ticks, the Crow Sweep's
+   band) the capsule lies across it. The card's rectangle is the hazard's `mark` as a box (`cardBox`,
+   hand.ts; kind 'lane' for the Ram, 'stampede' for the Crow Sweep), the whole lane in the tell and the
+   moving front in the strike; the box's half length lies along the rectangle's longer side (the painter
+   reads a box longer than wide rightly, by the box readers' table). The Ram's hurt rectangle runs from
+   max(min(was, front) - depth, 0) to the front; the band's from max(front - depth, 0) to the front.
+   MEASURED on main's code before the mend: Ram's hurt shape reached 0.375 L behind the feet on the first 8
+   of 33 ticks; Crow Sweep's 0.225 L behind the lane's start on the first 3 of 156 ticks; 0 beyond the far
+   ends and the sides. Red first, MEASURED with charger.ts and crow.ts of 4c8a80e1 under the new tests: 9
+   failed of 24 (the two "not hurt behind the feet / the lane's start" among them); 24 passed with the mend.
+   The stand-in is short of the card at each of the four corners: Ram 0.75 L wide, 0.1553 L along the
+   corner's diagonal; Turnback Ram 0.95 L, 0.1968 L; Crow Sweep's lane 1.4 L, 0.2899 L, and its band (0.45 L
+   deep, across the lane) 0.0932 L (computed from the data's widths: half the short side times (sqrt 2 - 1)).
+   A test named STAND-IN holds a rider just off the Ram's far corner as not hurt; it turns when boxes come.
+3b. The box readers' table, the enemies' reader (the lead's mail of 5:27 PM MT, point 2 (1)): `siteFree`
+   (landrule.ts) asks both ways, the footprint's chain of disks against the other shape and the other
+   shape's chain against the footprint, so a box asked against a disk or a point is read whole. Red first:
+   tests/sim/enemies/site-box.test.ts, 6 failed of 12 without the mend (a mark a quarter of the half width
+   inside each corner did not bar the site), 12 passed with it. Still unread: two long shapes that meet
+   sliver on sliver (the PICK at `disksOf` says so). The table's own test (agent/integration e16c82c2) was
+   not run on this tree.
+   The lines that know a shape by `kind === 'capsule'` (the table's list), read by me: skirmisher.ts l.249,
+   l.275, l.305, l.393 and landrule.ts l.292 read only the Skirmisher's own shots and globs (`own.hand`
+   SHOT, `own.glob`, `own.snag`, each laid by skirmisher.ts as the capsule a shot sweeps in a tick; a shot
+   has no card rectangle), so no box reaches them; burrower.ts l.95 reads only the Burrower's own strips
+   (`own.hand` STRIP, laid by `stripOf`), and is mended in the rev that lays the strip as a box. ridges.ts
+   l.93 and l.157 are the sand ridges' agent's.
+4. The stagger of ENEMIES-behaviours.md l.38 ("Waiting bodies continue to reposition, never all queue on the
+   same reset."): in `wayKept` (index.ts) a refused body's next asking is moved on by one tick while another
+   held start asks on that tick. Red first: wayout.test.ts "two bodies refused on one tick..." (before: both
+   asked again at tick 31; now 31 and 32, then 37 and 38).
+5. O771, `LandRule.spent?(state, ctx, host, h)` (frame.ts), `rulesSpent` (rules.ts), called in the enemies'
+   cleanUp after `shotsOver` and before the spent hazards leave (4c8a80e1). Red first: 2 tests of
+   land-calls.test.ts. No rule takes it yet (see NOT DONE).
+
+### MEASURED
+
+- On 1acc660118ba42564b1efe01fd234e16bdef654b, in a clean worktree checked out at that sha, niced, alone,
+  5:35 PM to 5:53 PM MT: whole `npm test` exit 0: the plan-values check and tsc --noEmit passed; vitest 717
+  files passed, 0 failed; 10,937 tests passed, 0 failed, 1 expected fail, 47 skipped, 13 todo (10,998);
+  1,096 s. `npm run build` exit 0.
+- The quick list (tests/sim/enemies, tests/sim/director, engine-math, no-clock, land-rule-targets, sound
+  pairing) on 27d9ec5d: 110 files, 1,784 passed, 1 failed (mark-none.test.ts held the Ram's lane as a hazard
+  with no mark; 1acc6601 mends that test, 15 of 15 passed alone); the whole run above holds the list.
+- Red first, each MEASURED: see the points above (crowd-land 3; wave-land "expected 6.05 to be close to
+  6.9575"; charger and crow 9 of 24 on 4c8a80e1's code; site-box 6 of 12; wayout 1; land-calls 2).
+- NOT MEASURED: the table's own test (tests/sim/integration/box-readers.test.ts of agent/integration
+  e16c82c2) on this tree; any stored ride made anew; the scene's paint of the two marks.
+
+### The way-out's counts on the other 64 levels (the lead's order of 4:57 PM MT, point 4; mailed 5:21 PM MT)
+
+MEASURED on 7355d12f (ENEMIES 24's tree with O750; before the stagger, the stand-in and the wave's land
+factor), the EveryTickRider on BED_SEEDS[0], levels 2, 3, 4, 6, 7, 8, 9, 10 of lands 1 to 8, each ridden to
+its end (all 64 end in death): asked 4,518 = begun 4,209 + cancelled 282 + held 27; delayed 355; begun with
+no way out 0. The scratch test that rode them is not in the tree. A line a level:
+
+```
+LA1.2: steps 35511, ticks 35391 (wave tick 31713 of 36000), end {"route":"death","tick":35391,"bankedGold":88,"runLevel":7,"kills":917}; asked 218 = begun 201 + cancelled 17 + held 0; delayed 19; begun with none 0
+LA1.3: steps 8247, ticks 8067 (wave tick 8067 of 36000), end {"route":"death","tick":8067,"bankedGold":26,"runLevel":10,"kills":396}; asked 105 = begun 99 + cancelled 6 + held 0; delayed 7; begun with none 0
+LA1.4: steps 16214, ticks 16214 (wave tick 12600 of 36000), end {"route":"death","tick":16214,"bankedGold":35,"runLevel":1,"kills":8}; asked 26 = begun 26 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA1.6: steps 9188, ticks 9007 (wave tick 9007 of 36000), end {"route":"death","tick":9007,"bankedGold":91,"runLevel":8,"kills":301}; asked 91 = begun 79 + cancelled 12 + held 0; delayed 14; begun with none 0
+LA1.7: steps 16922, ticks 16902 (wave tick 12600 of 36000), end {"route":"death","tick":16902,"bankedGold":50,"runLevel":2,"kills":88}; asked 42 = begun 42 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA1.8: steps 7971, ticks 7911 (wave tick 7911 of 36000), end {"route":"death","tick":7911,"bankedGold":10,"runLevel":4,"kills":90}; asked 63 = begun 60 + cancelled 3 + held 0; delayed 4; begun with none 0
+LA1.9: steps 3734, ticks 3654 (wave tick 3654 of 36000), end {"route":"death","tick":3654,"bankedGold":11,"runLevel":5,"kills":142}; asked 54 = begun 51 + cancelled 3 + held 0; delayed 3; begun with none 0
+LA1.10: steps 21678, ticks 21618 (wave tick 18000 of 54000), end {"route":"death","tick":21618,"bankedGold":38,"runLevel":4,"kills":34}; asked 47 = begun 47 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA2.2: steps 18960, ticks 18940 (wave tick 18000 of 36000), end {"route":"death","tick":18940,"bankedGold":74,"runLevel":2,"kills":24}; asked 86 = begun 86 + cancelled 0 + held 0; delayed 2; begun with none 0
+LA2.3: steps 5971, ticks 5851 (wave tick 5851 of 36000), end {"route":"death","tick":5851,"bankedGold":16,"runLevel":7,"kills":225}; asked 69 = begun 65 + cancelled 3 + held 1; delayed 4; begun with none 0
+LA2.4: steps 69163, ticks 69163 (wave tick 12600 of 36000), end {"route":"death","tick":69163,"bankedGold":43,"runLevel":1,"kills":4}; asked 15 = begun 15 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA2.6: steps 8324, ticks 8244 (wave tick 8244 of 36000), end {"route":"death","tick":8244,"bankedGold":24,"runLevel":5,"kills":185}; asked 57 = begun 57 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA2.7: steps 21453, ticks 21413 (wave tick 12600 of 36000), end {"route":"death","tick":21413,"bankedGold":43,"runLevel":3,"kills":2}; asked 35 = begun 35 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA2.8: steps 10574, ticks 10534 (wave tick 10534 of 36000), end {"route":"death","tick":10534,"bankedGold":43,"runLevel":3,"kills":122}; asked 69 = begun 69 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA2.9: steps 5004, ticks 4944 (wave tick 4944 of 36000), end {"route":"death","tick":4944,"bankedGold":12,"runLevel":4,"kills":98}; asked 49 = begun 49 + cancelled 0 + held 0; delayed 1; begun with none 0
+LA2.10: steps 20770, ticks 20690 (wave tick 18000 of 54000), end {"route":"death","tick":20690,"bankedGold":43,"runLevel":5,"kills":27}; asked 64 = begun 63 + cancelled 1 + held 0; delayed 1; begun with none 0
+LA3.2: steps 48883, ticks 48803 (wave tick 32606 of 36000), end {"route":"death","tick":48803,"bankedGold":191,"runLevel":5,"kills":568}; asked 207 = begun 207 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA3.3: steps 3925, ticks 3825 (wave tick 3825 of 36000), end {"route":"death","tick":3825,"bankedGold":19,"runLevel":6,"kills":166}; asked 55 = begun 47 + cancelled 8 + held 0; delayed 10; begun with none 0
+LA3.4: steps 24263, ticks 24123 (wave tick 19691 of 36000), end {"route":"death","tick":24123,"bankedGold":117,"runLevel":8,"kills":346}; asked 125 = begun 125 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA3.6: steps 7022, ticks 6942 (wave tick 6942 of 36000), end {"route":"death","tick":6942,"bankedGold":20,"runLevel":5,"kills":175}; asked 41 = begun 40 + cancelled 1 + held 0; delayed 1; begun with none 0
+LA3.7: steps 16039, ticks 15939 (wave tick 12600 of 36000), end {"route":"death","tick":15939,"bankedGold":54,"runLevel":6,"kills":10}; asked 67 = begun 67 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA3.8: steps 5843, ticks 5803 (wave tick 5803 of 36000), end {"route":"death","tick":5803,"bankedGold":15,"runLevel":3,"kills":50}; asked 91 = begun 33 + cancelled 58 + held 0; delayed 59; begun with none 0
+LA3.9: steps 3785, ticks 3725 (wave tick 3725 of 36000), end {"route":"death","tick":3725,"bankedGold":18,"runLevel":4,"kills":118}; asked 42 = begun 38 + cancelled 4 + held 0; delayed 6; begun with none 0
+LA3.10: steps 20856, ticks 20836 (wave tick 18000 of 54000), end {"route":"death","tick":20836,"bankedGold":55,"runLevel":2,"kills":3}; asked 76 = begun 76 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA4.2: steps 29085, ticks 28965 (wave tick 26709 of 36000), end {"route":"death","tick":28965,"bankedGold":107,"runLevel":7,"kills":491}; asked 264 = begun 264 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA4.3: steps 4271, ticks 4191 (wave tick 4191 of 36000), end {"route":"death","tick":4191,"bankedGold":20,"runLevel":5,"kills":146}; asked 48 = begun 47 + cancelled 1 + held 0; delayed 2; begun with none 0
+LA4.4: steps 25478, ticks 25378 (wave tick 19315 of 36000), end {"route":"death","tick":25378,"bankedGold":109,"runLevel":6,"kills":315}; asked 152 = begun 144 + cancelled 8 + held 0; delayed 9; begun with none 0
+LA4.6: steps 3887, ticks 3867 (wave tick 3867 of 36000), end {"route":"death","tick":3867,"bankedGold":19,"runLevel":2,"kills":39}; asked 28 = begun 27 + cancelled 1 + held 0; delayed 1; begun with none 0
+LA4.7: steps 16205, ticks 16185 (wave tick 12600 of 36000), end {"route":"death","tick":16185,"bankedGold":61,"runLevel":2,"kills":7}; asked 76 = begun 76 + cancelled 0 + held 0; delayed 1; begun with none 0
+LA4.8: steps 5087, ticks 5067 (wave tick 5067 of 36000), end {"route":"death","tick":5067,"bankedGold":18,"runLevel":2,"kills":62}; asked 29 = begun 29 + cancelled 0 + held 0; delayed 1; begun with none 0
+LA4.9: steps 3865, ticks 3805 (wave tick 3805 of 36000), end {"route":"death","tick":3805,"bankedGold":17,"runLevel":4,"kills":95}; asked 54 = begun 31 + cancelled 23 + held 0; delayed 25; begun with none 0
+LA4.10: steps 18392, ticks 18372 (wave tick 18000 of 54000), end {"route":"death","tick":18372,"bankedGold":60,"runLevel":2,"kills":9}; asked 105 = begun 105 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA5.2: steps 56891, ticks 56811 (wave tick 36000 of 36000), end {"route":"death","tick":56811,"bankedGold":185,"runLevel":5,"kills":476}; asked 367 = begun 367 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA5.3: steps 2980, ticks 2920 (wave tick 2920 of 36000), end {"route":"death","tick":2920,"bankedGold":21,"runLevel":4,"kills":74}; asked 33 = begun 28 + cancelled 4 + held 1; delayed 6; begun with none 0
+LA5.4: steps 55912, ticks 55912 (wave tick 12600 of 36000), end {"route":"death","tick":55912,"bankedGold":70,"runLevel":1,"kills":1}; asked 44 = begun 44 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA5.6: steps 3555, ticks 3515 (wave tick 3515 of 36000), end {"route":"death","tick":3515,"bankedGold":21,"runLevel":3,"kills":82}; asked 35 = begun 23 + cancelled 12 + held 0; delayed 13; begun with none 0
+LA5.7: steps 15494, ticks 15434 (wave tick 12600 of 36000), end {"route":"death","tick":15434,"bankedGold":71,"runLevel":4,"kills":0}; asked 56 = begun 56 + cancelled 0 + held 0; delayed 1; begun with none 0
+LA5.8: steps 3733, ticks 3733 (wave tick 3733 of 36000), end {"route":"death","tick":3733,"bankedGold":20,"runLevel":1,"kills":8}; asked 22 = begun 22 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA5.9: steps 1935, ticks 1915 (wave tick 1915 of 36000), end {"route":"death","tick":1915,"bankedGold":20,"runLevel":2,"kills":20}; asked 27 = begun 12 + cancelled 15 + held 0; delayed 17; begun with none 0
+LA5.10: steps 20612, ticks 20532 (wave tick 18000 of 54000), end {"route":"death","tick":20532,"bankedGold":71,"runLevel":5,"kills":6}; asked 84 = begun 84 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA6.2: steps 31215, ticks 31115 (wave tick 23233 of 36000), end {"route":"death","tick":31115,"bankedGold":230,"runLevel":6,"kills":305}; asked 146 = begun 146 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA6.3: steps 4034, ticks 3974 (wave tick 3974 of 36000), end {"route":"death","tick":3974,"bankedGold":25,"runLevel":4,"kills":94}; asked 50 = begun 37 + cancelled 13 + held 0; delayed 16; begun with none 0
+LA6.4: steps 52377, ticks 52377 (wave tick 12600 of 36000), end {"route":"death","tick":52377,"bankedGold":78,"runLevel":1,"kills":2}; asked 35 = begun 35 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA6.6: steps 3908, ticks 3848 (wave tick 3848 of 36000), end {"route":"death","tick":3848,"bankedGold":22,"runLevel":4,"kills":66}; asked 85 = begun 31 + cancelled 54 + held 0; delayed 58; begun with none 0
+LA6.7: steps 13951, ticks 13951 (wave tick 12600 of 36000), end {"route":"death","tick":13951,"bankedGold":78,"runLevel":1,"kills":5}; asked 31 = begun 31 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA6.8: steps 3023, ticks 3023 (wave tick 3023 of 36000), end {"route":"death","tick":3023,"bankedGold":22,"runLevel":1,"kills":7}; asked 22 = begun 22 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA6.9: steps 1621, ticks 1601 (wave tick 1601 of 36000), end {"route":"death","tick":1601,"bankedGold":22,"runLevel":2,"kills":33}; asked 27 = begun 25 + cancelled 2 + held 0; delayed 3; begun with none 0
+LA6.10: steps 21708, ticks 21628 (wave tick 18000 of 54000), end {"route":"death","tick":21628,"bankedGold":79,"runLevel":5,"kills":6}; asked 59 = begun 58 + cancelled 1 + held 0; delayed 1; begun with none 0
+LA7.2: steps 30029, ticks 29909 (wave tick 24899 of 36000), end {"route":"death","tick":29909,"bankedGold":176,"runLevel":7,"kills":323}; asked 169 = begun 169 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA7.3: steps 3002, ticks 2962 (wave tick 2962 of 36000), end {"route":"death","tick":2962,"bankedGold":25,"runLevel":3,"kills":62}; asked 34 = begun 29 + cancelled 5 + held 0; delayed 8; begun with none 0
+LA7.4: steps 54586, ticks 54586 (wave tick 12600 of 36000), end {"route":"death","tick":54586,"bankedGold":88,"runLevel":1,"kills":1}; asked 43 = begun 43 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA7.6: steps 2741, ticks 2701 (wave tick 2701 of 36000), end {"route":"death","tick":2701,"bankedGold":25,"runLevel":3,"kills":54}; asked 25 = begun 25 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA7.7: steps 20110, ticks 20110 (wave tick 12600 of 36000), end {"route":"death","tick":20110,"bankedGold":87,"runLevel":1,"kills":2}; asked 124 = begun 124 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA7.8: steps 2774, ticks 2774 (wave tick 2774 of 36000), end {"route":"death","tick":2774,"bankedGold":25,"runLevel":1,"kills":3}; asked 24 = begun 21 + cancelled 3 + held 0; delayed 4; begun with none 0
+LA7.9: steps 1488, ticks 1468 (wave tick 1468 of 36000), end {"route":"death","tick":1468,"bankedGold":25,"runLevel":2,"kills":20}; asked 29 = begun 19 + cancelled 1 + held 9; delayed 11; begun with none 0
+LA7.10: steps 18567, ticks 18567 (wave tick 18000 of 54000), end {"route":"death","tick":18567,"bankedGold":105,"runLevel":1,"kills":0}; asked 58 = begun 58 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA8.2: steps 58216, ticks 58216 (wave tick 18000 of 36000), end {"route":"death","tick":58216,"bankedGold":166,"runLevel":1,"kills":2}; asked 62 = begun 61 + cancelled 1 + held 0; delayed 2; begun with none 0
+LA8.3: steps 2662, ticks 2642 (wave tick 2642 of 36000), end {"route":"death","tick":2642,"bankedGold":27,"runLevel":2,"kills":23}; asked 43 = begun 23 + cancelled 20 + held 0; delayed 22; begun with none 0
+LA8.4: steps 34546, ticks 34546 (wave tick 12600 of 36000), end {"route":"death","tick":34546,"bankedGold":97,"runLevel":1,"kills":35}; asked 57 = begun 57 + cancelled 0 + held 0; delayed 2; begun with none 0
+LA8.6: steps 2598, ticks 2578 (wave tick 2578 of 36000), end {"route":"death","tick":2578,"bankedGold":27,"runLevel":2,"kills":18}; asked 38 = begun 20 + cancelled 2 + held 16; delayed 19; begun with none 0
+LA8.7: steps 14343, ticks 14303 (wave tick 12600 of 36000), end {"route":"death","tick":14303,"bankedGold":97,"runLevel":3,"kills":9}; asked 41 = begun 41 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA8.8: steps 3677, ticks 3677 (wave tick 3677 of 36000), end {"route":"death","tick":3677,"bankedGold":27,"runLevel":1,"kills":8}; asked 22 = begun 22 + cancelled 0 + held 0; delayed 0; begun with none 0
+LA8.9: steps 2337, ticks 2337 (wave tick 2337 of 36000), end {"route":"death","tick":2337,"bankedGold":29,"runLevel":1,"kills":7}; asked 21 = begun 21 + cancelled 0 + held 0; delayed 1; begun with none 0
+LA8.10: steps 18378, ticks 18378 (wave tick 18000 of 54000), end {"route":"death","tick":18378,"bankedGold":95,"runLevel":1,"kills":3}; asked 55 = begun 55 + cancelled 0 + held 0; delayed 1; begun with none 0
+```
+
+### PICKS
+
+114 lines that hold the word in 20 files of src/sim/enemies and src/sim/director (the elites' and the land rules' agents' files not counted), by `git grep -c` on 1acc6601; STAND-INs of this rev: `laneStandIn` (hand.ts; charger.ts, crow.ts) and `waveLandFactor` (index.ts). New or changed in this rev:
+
+- index.ts, `wayKept`: one tick between two waiting bodies' askings (l.38 names no gap). Named to the manager
+  as a pick by the lead's ruling 3 of 5:12 PM MT.
+- index.ts, `waveLandFactor`: "wave enemies" (BALANCE.md l.258) is read as every hazard the module lays by
+  `rawOf`, the elites' among them (they take `Host.raw`); the lord level is the level a lord fights on.
+- The two PICKs that held the Ram's and the Crow Sweep's lanes as capsules are STAND-INs now, by the lead's
+  order (hand.ts `laneStandIn`; charger.ts; crow.ts); the mark's kinds ('lane', 'stampede') are my reading
+  of the contract's list of mark families.
+
+### NOT DONE
+
+- No lane of mine is a box (the lead's order of 5:27 PM MT; boxes come on his mail). Beside the three of
+  point 3, three more shapes are the capsule that lies inside the card's rectangle, so they hurt (and tell)
+  short of it at each of the four corners; nothing of them reaches beyond the card, and they carry no box in
+  their mark yet. The measure is computed from the data's widths (half the width times (sqrt 2 - 1) along
+  the corner's diagonal; half the width along the side at each end), not from a ride:
+  - the lane of a card of kind lane, `laneShape` (index.ts): Cut-in and Crossing Pair, 0.52 L wide: 0.1077 L
+    short at a corner, 0.26 L along the side;
+  - the Splitter's box, `boxOf` (splitter.ts): Shell Snap, 0.62 L wide: 0.1284 L at a corner, 0.31 L along
+    the side; Elite Shell Snap, 0.80 L wide: 0.1657 L, 0.40 L;
+  - the Burrower's strip, `stripOf` (burrower.ts), not named in the ruling and found on reading: Erupt,
+    0.65 L wide: 0.1346 L, 0.325 L; Double Break, 0.80 L then 0.65 L wide: 0.1657 L then 0.1346 L.
+  Their rectangles go into their marks in ENEMIES 26; the boxes that hurt wait for the lead's mail.
+- The director's mark 'Stampede lane' (director/index.ts l.429) is a capsule along the whole lane; not
+  measured against its card in this rev.
+- `minutePlan` by the plan's rows (ENEMIES-behaviours.md l.645 to l.668): ENEMIES 26, on DV28's
+  `minuteRows`; handed in only on a main that holds DV28.
+- No land rule takes `LandRule.spent` yet: the sand ridges' (L1) and the formation's (L2) agents say when.
+- The move of `waveLandFactor` to the one shared place (see 2).
+- It moves the rides of lands 4 to 8 (the crowd and the raw) and may move any ride with a Ram, a Crow Sweep
+  or two refused bodies on one tick: the stored rides and the riders' tables are the trial's to make anew.
+- Standing from before: `postOf` to `e.post` when R73 is on main; `Hand.settle?` for the elites; form
+  'child'; helperRemoved; eliteArrived.veteran; root and push in the travel of Dive, Crow Sweep, Erupt; a
+  ride with two lesson beats; Briar Snags by `landRuleAttackNumber`; "no contact double-count with the
+  leech" (l.553); the Toad's ring "clipped against solid terrain" (l.266); "when the safe gap remains"
+  (l.242); a ridge rising on a body or a shot inside it; no tally of swaps apart from `cancelled`.
+
 ## Dec 3, 2026, 4:51 PM MT. ENEMIES 24: landRuleMet; a solid bars a rule's site; a box of no length is its middle; the Cut-in's gates and depth and the delayed body, tested; the lines of BUILD-32B
 
 On ENEMIES 23 (e209752d). MANIFEST NOT MOVED. Merged in, with its own merge commit: LAND RULES 7-8 rev 9

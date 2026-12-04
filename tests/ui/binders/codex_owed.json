@@ -124,7 +124,9 @@
     "enemy_la7_giant_blackthorn_knight | entry panel head word | upright_phone | 1.25",
     "enemy_la7_giant_blackthorn_knight | entry panel head word | upright_phone | 1.5"
   ],
-  "codex_bestiary_owed": [
+  "codex_bestiary_owed": [],
+  "codex_bestiary_reached_note": "HIS RULING (the manager, BUILD-32 point 1 (g), Dec 3, 2026, 2:35 PM MT), built: a head word with a word wider than its head takes that word's width into its panel's padding where the padding left stays inside LR321's bound (LEAD-RULINGS.md l.408) and no rivet or stud lies under the word (rulings/LR511.md l.161); else the panel grows. These are the places where the word reached; none is held. On a register whose row names the band as drawn (the lead's ruling of Dec 3, 2026, 3:44 PM MT; codex_band.json) the panel of each of these grows toward the grid by what its padding lacks, and the word reaches in the panel as grown: the same places, held by the same list.",
+  "codex_bestiary_reached": [
     "enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1",
     "enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1.25",
     "enemy_la1_brigand_quarrelmaster | entry panel head word | ipad | 1.5"
