@@ -15,7 +15,8 @@ cut from the main that holds the screens' cure; it is on main with T36, by the m
 words and proofs in src/app/doorways/seams.json name it.
 MEASURED on bd8b16a9's tree, 10:20 to 10:26 PM MT: `npm run seams` PASS, 7 of 7 commands, 0 failed, 0 not
 built, 379.0 s (the stand-in check exit code 0 in 76.0 s; the lost-context check 53.8 s; the picture check
-236.1 s). WHAT THE ROW ADDS TO THE GATE: 76 s here (73 to 81 s over six runs today).
+236.1 s). WHAT THE ROW ADDS TO THE GATE: 76 s here (73 and 74 s in the runs timed at 5:00 to 5:06 PM MT). My mail of
+10:20 PM MT said "73 to 81 s": the 81 was no timed run, and is taken back here.
 MEASURED on bd8b16a9, niced, alone, 10:27 to 10:48 PM MT: `npm test` exit 0: 778 test files passed, 0 failed;
 11,719 tests passed, 51 skipped, 9 todo, 1 expected fail; tsc 0.
 NOT HANDED IN YET: by the lead's rule of 10:28 PM MT the hand-in for t38 is on the landed main of t37: merge
