@@ -1,5 +1,129 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 40: four moments get their sender (B120, B203, B158, B213) and the Giant Heavy gets its guard, A RULE MOVER with three PICKs (Dec 4, 2026, 5:38 AM MT)
+
+agent/boss-39, over the handed J 39 (779dc34c). THE HANDED SHA IS f94b16d051bec125b9f993455403117cd6bedcfb, the
+measured code; this report alone lies above it. origin/main ad9e467e is merged in (f94b16d0, no conflict:
+kit/, work/ papers). Main moved on to 94be93b7 while the whole run ran: MEASURED `git diff --name-only
+HEAD...origin/main`: 22 files, all under references/ (not in a build clone); it is not merged.
+ONE RULE MOVED: the guard below. A FILE OUTSIDE MY FOLDER MOVED, by its own tool and by no hand:
+tests/sound/owed.json (two commits of its own, b32bc75d and 6320ee8b; 12 lines fell, four lists).
+
+What it holds, a commit a thing:
+
+- 55678c9f, a5f59e2c THREE MOMENTS (the lead's order of 3:19 AM MT, rows that wait on nothing; game-plan/sound/
+  cues.tsv): B120, the Treant's root backhand ("landing or hit of Shield Shove"); B203, the Skitterer's
+  mandible snap ("landing or hit of Hook"); B158, the Leech's jaw pop ("each lunge leaves: the three impacts
+  of G2 and the strike of the Cut-in"). Red first: 55678c9f, moments.test.ts, MEASURED 1 red (the frame said
+  none of the three; the count is in the commit's own message). a5f59e2c the mend, three
+  lines of src/sim/boss/index.ts where a tell or a crouch ends and the strike goes live. PICK: the moment is
+  said on the tick the strike goes live, once a strike (the cues' "landing or hit" names two ticks; the data
+  keys the cues worded "landing or hit of G2" to an attack's strike beat). The Leech's test keeps a knight
+  between the Cut-in's and the chain's range: a knight who stands never meets a Pounce Chain. Five scratch
+  mutants, each red (run in the tree by hand, their script not kept: the count is from my notes, STATED).
+- be6a3128, 4f70f6e7 THE GUARD OF THE GIANT HEAVY, A RULE MOVER, and B213 on it (the lead's ruling of 4:50 AM
+  MT: the cue is the guard's block). THE FINDING: the guard was not built: MEASURED before the mend, `rg
+  hitGuarded src/sim/boss`: a comment alone. The plan has it: ENEMIES-behaviours.md l.163 (the Heavy
+  Shieldbearer: "`GuardArc` 100 degrees full centred on its facing ... A guard in motion or wind-up reduces
+  eligible direct frontal damage to half (`GuardMultiplier`) ... Hits resolving from behind, area hits, and
+  weapons flagged as piercing bypass guard"; "stops turning during a tell"), l.194 (the Giant Shield Shove's
+  Recovery: "Guard off"); ENEMIES-bosses.md l.612, LR74 ("a regular made large"), l.662 (the Slam's recovery:
+  front hits "land on the planted shield at normal damage"); boss-cards/LA4-scorched-wastes.md l.246 (the
+  Golem: "halves direct frontal damage while walking or winding up, showing stone sparks instead of a
+  flinch"), l.250 ("guard completely down"); LA2 l.208, LA3 l.209 ("0.70 s unguarded recovery"). No ruling
+  against it in work/manager, kit/addenda or LEAD-RULINGS.md (STATED: searched, none found).
+  Red first: be6a3128, tests/sim/boss/giant-guard.test.ts, MEASURED 7 failed, 1 passed (every hit landed
+  whole). 4f70f6e7 the mend: kit.ts `giant.guard { half, mult }` from the data's
+  `heavy_shieldbearer_GuardArc_deg` and `GuardMultiplier`; index.ts `guards` (the contract's hitGuarded
+  decides which hit is eligible and where it comes from, as for the regular) and three lines of `damage`: the
+  hit is cut to the share, its `enemyHit` says `guarded: true`, and B213 is said for the body the data keys
+  it to (the Golem alone), once for each hit the guard cut (how often it may sound is the sound's table).
+  WHO: the giants made of the Heavy, MEASURED in src/data/levels.json: level 4 of lands 2, 3, 4 and 7; none
+  in land 1. No Breaker, no other giant, no role (the test rides every fight of a Breaker or a giant once a
+  land, card and form).
+  WHEN: up in the entry, the walk, the rests, the tells and the strikes; down in the Shove's recovery, in the
+  Slam's recovery (the planted shield: front at normal damage, back with the bonus, as before) and in the
+  opening. THE FRONT: the locked aim from a tell's first tick to its strike's end; the way to the rider at
+  every other time.
+  THREE PICKs: (1) kit.ts: the plain arc of 100 degrees on every level (the regular's tougher tier has 120;
+  LR74 names no tier of a giant; the Golem's card writes 100). (2) index.ts: the guard stands through the
+  strike and the entry (l.163 names motion and wind-up, l.194 the recovery, neither the strike nor the
+  entry): as the enemies' module keeps the regular's up in every state but its recovery. (3) index.ts: the
+  front of a giant that walks is the way to the rider (the frame keeps no facing of a walking giant but its
+  last tell's aim).
+  A KEPT TEST MOVED WITH THE RULE, not alone: giant-heavy.test.ts "a hit from the front ... in the Slam's
+  tell lands at normal damage" said the old rule; it now says: from behind normal damage, from the front the
+  guard's share.
+  Eighteen scratch mutants (/tmp/mut40g.py, not in the repo), each red: up in the recovery; up in the
+  opening; a front that never follows; a front that always follows; a front that follows in the strike;
+  the flag with no cut; the cut with no flag; every giant; every boss; the block said on every hit; no block
+  said; the whole arc as the half; the tougher tier's arc; down in the strike; down in the entry; down in
+  the rest; area hits cut; piercing hits cut. (The mutant "follows in the strike" lived at first: a test of
+  the strike was added, then it was red.)
+  WHAT IT CHANGES IN PLAY: a knight in front of a Giant Heavy that walks, rests, tells or strikes deals half
+  with direct hits that do not pierce; from behind, with area hits and with piercing weapons, and in its
+  recoveries and its opening, as before. Its fight is longer for a knight who stays in front. NOT MEASURED:
+  how much longer on a real ride (no ride of a level 4 of lands 2, 3, 4, 7 is stored).
+- b32bc75d, 6320ee8b tests/sound/owed.json BY THE SOUND'S OWN TOOL (`SOUND_OWED_WRITE=1 npx vitest run
+  tests/sound/owed.test.ts`), as its test's title orders ("the list is lowered in the rev that brings the
+  sender"). MEASURED before each lowering: tests/sound/owed.test.ts 1 failed ("the owed list is behind");
+  after: 4 passed. Fell: "LA2 Giant Barkskin Treant" B120, "LA3 Giant Marsh Leech" B158, "LA4 Giant Sand
+  Skitterer" B203, "LA4 Giant Sandstone Golem" B213. A UNION with another branch that lowered it too
+  conflicts in this file (MEASURED by a scratch merge with agent/boss-2 e62db7a7, aborted: 1 place): run the tool again on the union, nothing by hand.
+- f94b16d0 the merge of origin/main ad9e467e.
+
+MEASURED, THE WHOLE RUN, ALONE on the machine (beside it only reads of the plan and of J2's branch, no write
+in the tree), on f94b16d0, Dec 4, 5:06:01 to 5:30:39 AM MT: `nice -n 15 npm test` 0: 867 files, 867 passed;
+12,890 passed, 0 failed, 6 expected fail, 52 skipped, 9 todo (vitest 1,450 s); `npx tsc --noEmit -p .` 0;
+`npm run build` 0 (dist 3,493 files, 3 replays). Before it, `npx vitest run tests/sim/boss tests/sound`,
+5:00 to 5:03 AM MT, on the mend before the kept test and the list moved: 2 failed (giant-heavy's kept test,
+owed.test); both mended, the whole run above is after.
+`npm run replay` NOT RUN. STATED: the three stored rides are la1-1 (replays/), a Breaker's level; no Giant
+Heavy stands in land 1 and the Ogre's body says none of the four moments, so they should not move.
+
+PICKS: 4 new, src/sim/boss/index.ts (3), src/sim/boss/kit.ts (1). `node tools/picks.mjs --check` on my tree:
+"work/PICKS.md is not what a fresh writing gives (1674 picks in 351 files)": the lead's file, not written.
+
+ROWS, a line each:
+- O1044 (`inside` of tests/sim/boss/helpers.ts takes a whole shape alone): DONE in J 39, 8825aec7 (it takes
+  HazardShape and asks `touchesHoled`), test tests/sim/boss/holed-helpers.test.ts.
+- O1061 (rest of O513, the Runner's gems by a walk of freePlace): STANDS; the lead's ruling of 5:33 AM MT
+  makes it my own mend (gemPlace calls field.freePlaceAlong where the field has it): the next rev, red first.
+- O1062 (rest of O531: the cut at one made angle; a real rider's hit at the gap's edge): STANDS.
+- O1063 (rest of O764: a fight that lays no mark on a rider who stands is judged by FRAME.raw alone): STANDS.
+- O376 (a giant's land rule at its inherited attack; B114, B347, B611 hang on it): NOT DONE, by the lead's
+  ruling R89 it goes through a seam of the contract, the trial after t39.
+
+FOR J2's HOOK 5 (his ask of 5:24 AM MT; not a part of this rev): branch agent/boss-crossfire-d =
+agent/boss-2 d61c72c6 + two commits on tests/sim/boss/shared-part.test.ts, 44122fff: (d) said anew (the
+Bombardier of Crossfire's land alone lays one part that shares the bar). MEASURED there: 9 passed, tsc 0. His to merge and to run whole.
+A MISTAKE OF MINE IN J 39, found by a scratch merge with agent/boss-2: tests/sim/boss/lane-ends.test.ts is
+J2's file and I mended it for the flip (8825aec7), as he did (862e84d4); the two conflict in three places (MEASURED by the same scratch merge).
+In the union his side stands whole.
+
+FINDINGS, not mended here:
+- A GIANT'S GAIT. The frame walks every giant and every Breaker at Walk (kit.ts `walkLs`, `speed_walk`),
+  marked by no PICK. The cards name a gait a giant: the Golem "Travels at Slow" (LA4 l.246), the Sand
+  Skitterer "at Walk" (l.204), the Jackal Raider "at Run" (l.225); the regular Heavy is "Heavy, Slow"
+  (ENEMIES-behaviours.md l.163) and LR74 makes the giant "a regular made large". Not read: the other lands'
+  cards. A rule mover for many giants; see the question.
+- NO LIMIT OF ITS OWN in most test files of tests/sim/boss/ (J LIMITS of J 39 named the long ones; J2 quotes
+  the lead's word of 3:17 AM MT, "no test file stands on vitest's own 5,000"). MEASURED on this tree, `rg
+  --files-without-match "testTimeout|_MS\b" tests/sim/boss/*.test.ts`: 99 of 113 files, J2's among them (a
+  search by those two names alone; of mine: breaker and breaker-la2 to la6 and la8, giant, giant-charger,
+  giant-flanker, giant-heavy, health, death, dread, freeze, lanes, twin, over, over-ride, ringspot and
+  others). The next rev names one a file of mine.
+
+NOT DONE: O1061 (next rev); O376 and its three moments; `BossFight.openIds` and `clearAt` (after the lead says
+contract-t39 landed); 12 (c) LA7's Quake as a band less a box, with O532's lens; the walls' tests (O106);
+O1062, O1063; B613 (the Blackthorn Knight) UNKNOWN; B429 and B247 are the scene's steps; B633, B650, B566,
+B358, B359, B666 have senders and no ride of the sound reaches them (the sound's list, not lowered by hand).
+
+QUESTIONS, each with my pick:
+- Q1 A giant's gait: is it its regular's gait class, as its card says (Slow for the Heavies, Run for the
+  Pack Flankers where the card says so)? My pick: yes, by the card's own word where a card names one, Walk
+  where none does; red first, a rev of its own after t39, since it moves every such giant's fight.
+
 ## J 39: named limits, my lines mended before the flip, O532, O245, O110's rest (the Venom Spray's way-out check, A RULE MOVER with a PICK), O747 (Dec 4, 2026, 4:44 AM MT)
 
 agent/boss-39, made from agent/boss-38 (the handed J 38 47cb1edb and its report); origin/main 20f1bbd5, the
