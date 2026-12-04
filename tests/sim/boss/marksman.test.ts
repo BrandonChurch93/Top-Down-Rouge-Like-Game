@@ -12,7 +12,7 @@ import type { Ground } from '../../../src/sim/boss/beat';
 import { spend, tellSeconds } from '../../../src/sim/boss/role';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
 import type { Bolt, Flown, Leap, MarksmanKit, MarksmanSeams } from '../../../src/sim/boss/marksman';
-import { at, events, fightOf, hazardById, inside, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
+import { at, boxOfLane, events, fightOf, hazardById, inside, NEAR, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -1589,6 +1589,82 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
         expect('again' in h).toBe(false);
       });
     }
+  });
+
+  it.each([['roll'], ['shot']] as const)('Ground.travels (DOOR B9; SIGNS A\'s mark that flies its line), as a %s: told and checked as its whole lane, the stand-in capsule that reaches past neither end; in its life it hurts only where it is on the tick, cut at the lane\'s two ends, and is spent at its end', (as) => {
+    const seams: MarksmanSeams = {};
+    const f = fixture(false, seams);
+    const wide = 1;
+    const from = at(middle(f), 2, 1);
+    const to = at(middle(f), 2 + Math.PI, 2);
+    const long = far(from, to);
+    const aim = bearing(from, to);
+    const lane: Capsule = { kind: 'capsule', x0: from.x, y0: from.y, x1: to.x, y1: to.y, r: wide / 2 };
+    const lead = n(f, 'boss_leading_edge_L');
+    let askedOn = -1;
+    let laid: { ids: number[]; liveAt: number; endAt: number } | null = null;
+    const checks = () => f.calls.wayOut.length;
+    let before = 0;
+    seams.flown = () => {
+      if (askedOn >= 0) return null;
+      askedOn = f.state.clock.tick;
+      before = checks();
+      return { name: 'a haul', class: 'Hit', tellS: T.tell, lifeS: T.life, once: false, marks: [], travels: { x0: from.x, y0: from.y, x1: to.x, y1: to.y, wideL: wide, as } };
+    };
+    seams.groundLaid = (_s, _c, _f, _b, _g, got) => {
+      laid = got === null ? null : structuredClone(got);
+    };
+    until(f, () => {
+      park(f);
+      return askedOn >= 0;
+    }, 'the end of a line that struck');
+    const hauls = f.state.hazards.filter((h) => h.attack === 'a haul');
+    expect(hauls).toHaveLength(1);
+    const h = hauls[0]!;
+    expect(laid).toEqual({ ids: [h.id], liveAt: h.liveAt, endAt: h.endAt });
+    const span = f.ctx.ticks(T.life);
+    expect(span).toBeGreaterThan(4);
+    expect(h.endAt - h.liveAt).toBe(span);
+    expect(h.liveAt - askedOn).toBe(f.ctx.ticks(tellSeconds(f.data, own(f), T.tell)));
+    expect(h).toMatchObject({ class: 'Hit', phase: 'tell', once: false, raw: rawOfClass(f, 'Hit') });
+    // No lingering clock: it is no ground that stays.
+    expect('again' in h).toBe(false);
+    // Told and checked as the whole lane, past neither end.
+    expect(sameCapsule(h.shape, toldOfLane(lane))).toBe(true);
+    expect(f.calls.wayOut).toHaveLength(before + 1);
+    expect(f.calls.wayOut[before]!.marks).toHaveLength(1);
+    expect(sameCapsule(f.calls.wayOut[before]!.marks[0]!, toldOfLane(lane))).toBe(true);
+    // The paint: a roll carries its card's rectangle; a shot's track carries no box.
+    if (as === 'roll') expect(h.mark).toEqual({ kind: 'lane', shape: boxOfLane(lane), from: askedOn });
+    else expect('mark' in h).toBe(false);
+    until(f, () => f.state.clock.tick >= h.liveAt - 1, 'the last tick of the haul\'s tell');
+    expect(h.phase).toBe('tell');
+    expect(sameCapsule(h.shape, toldOfLane(lane))).toBe(true);
+    const on = (along: number) => at(from, aim, along);
+    let lives = 0;
+    for (;;) {
+      tick(f);
+      if (h.phase !== 'live') break;
+      const k = f.state.clock.tick - h.liveAt;
+      expect(k).toBe(lives);
+      lives += 1;
+      const is = (long * (k + 1)) / span;
+      const was = (long * k) / span;
+      // A roll: its leading band, the data's depth. A shot: what it flew since the last tick, half its width before and behind.
+      const front = as === 'roll' ? is : Math.min(long, is + wide / 2);
+      const back = Math.max(0, as === 'roll' ? is - lead : was - wide / 2);
+      expect(inside(h.shape, on(front - NEAR))).toBe(true);
+      expect(inside(h.shape, on(front + NEAR))).toBe(false);
+      expect(inside(h.shape, on(back + NEAR))).toBe(true);
+      expect(inside(h.shape, on(back - NEAR))).toBe(false);
+      // Nothing of it behind the lane's start or beyond its end, nor wider than the lane.
+      expect(inside(h.shape, on(-NEAR))).toBe(false);
+      expect(inside(h.shape, on(long + NEAR))).toBe(false);
+      expect(inside(h.shape, at(on((front + back) / 2), aim + Math.PI / 2, wide / 2 + NEAR))).toBe(false);
+    }
+    expect(lives).toBe(span);
+    expect(h.phase).toBe('spent');
+    expect(f.state.clock.tick).toBe(h.endAt);
   });
 
   it('flown: told when each line\'s strike is over, with whether it hit; ground it answers is laid beside the loop, a tell and then live', () => {
