@@ -10573,6 +10573,18 @@
     "source": "table",
     "tableLine": 9
   },
+  "revive_aura_across_L": {
+    "file": "game-plan/LEAD-RULINGS.md",
+    "line": 658,
+    "nameIsAPick": "PICK: how wide the aura of the post-revive safety window is, across (game-plan/LEAD-RULINGS.md l.658, LR499 (6)); the plan gives the value no name (the name is the knight's painter's, for the gold ring the look after a rise lays on the ground, the manager's BUILD-43 5; ordered by the lead Dec 4, 2026, 3:45 AM MT). The red ring of the revive prompt, of the same width in the same ruling, is another thing and is not read here",
+    "ownerBy": "the plan's words; the plan gives the value no name in code marks",
+    "source": "prose",
+    "where": {
+      "file": "pipeline/settings.prose.tsv",
+      "line": 148
+    },
+    "words": "The aura is 3 L across"
+  },
   "revive_boss_rest_s": {
     "also": [
       {

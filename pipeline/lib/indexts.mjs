@@ -207,8 +207,8 @@ export interface BestiaryEntryClasses { health: string; damage: string; speed: s
 /** What the Runner of a land spills and how long it can be out of reach: the settings of the plan's pattern of a role's card (role, then name), and its other spills by the event's own name. */
 /** What opens an entry of the store or a mount: the words of the plan's cell and their parts. A part the words do not give is null. */
 export interface Unlock { table: string; words: string; kind: string; land: string | null; level: number | null; achievement: string | null; lord: string | null; starter: boolean }
-/** A value no line of the plan gives: a word laid by an order, with its source (it opens with the mark of a pick). */
-export interface PickValue { value: string; source: string }
+/** A value no line of the plan gives: a word laid by an order, with its source (it opens with the mark of a pick). A pick that is a number the plan lends (the plan's own value of a setting, before any row of the overrides) holds the plan's figures as its value, and beside them the number, its unit and the setting's name. */
+export interface PickValue { value: string; source: string; number?: number; unit?: string | null; planValueOf?: string }
 /** A boss's signature as its land's table of bosses names it: the land's code, the boss's role and shown name (a mark in capitals the plan sets after the name, or null), the signature's name and the words after it. */
 export interface BossSignature { land: string; role: string; shown: string; mark: string | null; name: string; words: string }
 /** How many roles a block of a level may hold, as the plan's rule of escalation says it: the numbers of its two sentences, the levels of the capstone blocks, the kinds that take a place while active, and the sentences themselves. */
@@ -476,6 +476,13 @@ export function pickWord(name: string): string {
   const e = (views.picks.values as Record<string, PickValue | undefined>)[name];
   if (e === undefined) throw new Error('the picks hold no value named ' + name);
   return e.value;
+}
+/** The number of a pick that is a number the plan lends, by its name (enemy_turn_hold_s: the plan's own value of facing_flip_s, before the row of the overrides). Throws for a name the picks do not hold and for a pick that is a word. */
+export function pickNumber(name: string): number {
+  const e = (views.picks.values as Record<string, PickValue | undefined>)[name];
+  if (e === undefined) throw new Error('the picks hold no value named ' + name);
+  if (typeof e.number !== 'number') throw new Error('the pick ' + name + ' is a word and no number');
+  return e.number;
 }
 /** What opens an entry of the store or a mount, by its id (greatsword, armour_default, mount_aurochs). Throws for an id neither table holds. */
 export function unlockOf(id: string): Unlock {

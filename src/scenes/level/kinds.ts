@@ -123,6 +123,14 @@ export interface DrawItem {
   /** kind ground: a lord's locked ring as it is drawn (src/contracts/world.ts, WorldItem.lordRing). */
   lordRing: { x: number; y: number; r: number } | undefined;
   /**
+   * kind solid, a walled map's wall laid from the legal ground (MAP_WALL; model.ts, mapWalls): the state's own
+   * legal ground, its four edges in L, null where the way is open (kit/REQUESTS.md R80; the lead's ruling of
+   * Dec 4, 2026, 2:56 AM MT: "the state's own field.bounds ... read and not kept, as lordRing is on the
+   * ground's item"). The rules' own object: a painter reads it at the picture and keeps none of it.
+   * Undefined on every other item, and on a wall drawn as it lies among the solids of a state with no bounds.
+   */
+  bounds: Bounds | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as (src/contracts/world.ts,
    * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A regular on a level of the tougher
    * tier: the further one (FURTHER_PICTURE). A lord: the fight's phase from the second on. The stand-ins
@@ -154,6 +162,17 @@ export interface DrawItem {
    * PM MT); a painter that does not read it paints the mark whole, more than hurts and never less.
    */
   cut: readonly CutPiece[] | undefined;
+  /**
+   * kinds hazard and warning, a mark made of a hazard whose shape has a hole (the contract's HoledShape;
+   * src/contracts/world.ts, WorldItem.hole; kit/REQUESTS.md R81): the hole's rectangle in the item's words,
+   * as a box is said (footprint.ts, laneOf): `x`, `y` and `x2`, `y2` the two ends of the capsule that lies in
+   * it, `size` its half width, `size2` its half length, `angle` its way. The rules' box as it stands, not
+   * cut to the shape. A hole with no length: its middle, and 0 for the three. The mark's own places and
+   * sizes stay the whole's or the printed footprint's. A place is in the mark if it is in the shape as the
+   * item says it, in a piece of `cut` where that is given, and not in this rectangle.
+   * Undefined: the mark is whole. Read at the picture and not kept.
+   */
+  hole: { x: number; y: number; x2: number; y2: number; size: number; size2: number; angle: number } | undefined;
 }
 
 /**
@@ -176,8 +195,8 @@ export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
-    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, picture: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, bounds: undefined, picture: undefined,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined, hole: undefined,
   };
 }
 
@@ -824,6 +843,12 @@ export const RING_REVIVE = 'revive';
 export const RING_REVIVE_FLOOR = 'reviveFloor';
 export type RingLook = (typeof RING_LOOK_WORDS)[number];
 /**
+ * The rings of a take: a gem's and a pickup's (the event `pickupCollected`). They are listed under the knight
+ * and over every enemy and its marks; every other ring stays among the scene's marks, over him (the lead's
+ * ruling of Dec 4, 2026, 2:15 AM MT, model.ts, list).
+ */
+export const RINGS_OF_A_TAKE: readonly RingLook[] = ['gem', 'pickup'];
+/**
  * The list as other parts read it, typed as words. STOPGAP: the effects' painter's test
  * (tests/world/effects/rings.test.ts l.55) compares each word of this list with `riderHit`, the ring this
  * scene laid at the knight's hit until addendum 012's rule 7 took it off the floor; strict tsc refuses that
@@ -883,8 +908,13 @@ export function eliteComingFromL(): number {
  * The holy line's two bars lie on the ground beside the knight and are listed with them (the lead's request
  * of Dec 3, 2026, 11:02 AM MT, the effects' painter's ask: "mutation_holy listed with R60's ground looks,
  * under the bodies and the knight ... its upper wing lies on his body").
+ * The blight line's puff with them (kit/REQUESTS.md R84; the lead's mail of Dec 4, 2026, 3:40 AM MT, the
+ * effects' painter's ask: "mutation_blight is listed with the ground looks ... so that the blight puff lies
+ * in your one capped layer"): outside that layer the puff over a smoke stood over the cap of
+ * game-plan/BALANCE-weapons.md l.1211 ("never draw above this opacity anywhere"). It is then listed under
+ * the bodies and the knight, as every look of this list is.
  */
-export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy'];
+export const GROUND_SHAPE_LOOKS: readonly string[] = ['mutation_fire', 'censer', 'mutation_holy', 'mutation_blight'];
 
 /** The head of a mutation line's id as the rules name its shapes and its damage (src/sim/weapons/frame.ts, mutationId). */
 const MUTATION_HEAD = 'mutation_';
@@ -1104,6 +1134,31 @@ export const FLASHING_WORDS: readonly string[] = [FLASHING.on, FLASHING.reduced,
  * (game-plan/SCREENS-run.md l.1130) and the fall, and no word of a list.
  */
 export const RIDER_STATE = { risen: 'risen', down: 'down' } as const;
+
+/**
+ * The two words of the `form` of an item of kind `rider` (kit/REQUESTS.md R85 and R86; the lead's ruling of
+ * Dec 4, 2026, 3:45 AM MT: "YES to the item"; the contract's word is `RiderItemForm` of src/contracts/world.ts,
+ * which says the same two): `own`, the empty word, on the knight's own item, the one item of every picture;
+ * `safetyRing` on ONE ITEM MORE, the ring of his safety on the floor, listed for as long as his own item says
+ * the state RIDER_STATE.risen and at no other time.
+ *
+ * What the ring's item carries, each the knight's own item's of the same picture: `x`, `y`, `size`, `size2`,
+ * `facing`, `flags`, `state`, `stateSince` and `until`; its `id` is his. Every other field is as an item
+ * begins (blankItem). It is listed among the floor paint, where the look RING_REVIVE_FLOOR is listed: over the
+ * ground's things and the weapons' ground shapes, under the gems, the gold, every body and the knight
+ * (model.ts). The picture is his painter's; the scene's stand-in lays nothing for it (table.ts).
+ * STAND-IN OF A TYPE: the words are typed here until the contract's `RiderItemForm` is on main
+ * (agent/contract-knight); then this list is held to that type.
+ */
+export const RIDER_FORM = { own: '', safetyRing: 'safetyRing' } as const;
+
+/**
+ * Whether an item is the knight's own: of kind `rider` and not the ring of his safety. A reader that wants
+ * the knight asks this, never the kind alone (the contract's word on R86).
+ */
+export function isKnight(it: { readonly kind: string; readonly form: string }): boolean {
+  return it.kind === 'rider' && it.form !== RIDER_FORM.safetyRing;
+}
 
 /**
  * The seconds a hit body's flash lasts: "enemies play 0.05 s `HitFlash`" (game-plan/GAME-PLAN-settings.md

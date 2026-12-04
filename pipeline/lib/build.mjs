@@ -505,7 +505,7 @@ export function buildData(root, opt = {}) {
     const picksWhere = 'pipeline/picks.where.tsv';
     let r;
     try {
-      r = readPicks({ path: picksWhere, text: fs.readFileSync(path.join(root, picksWhere), 'utf8') }, firstRun.byPath, new Set([...Object.keys(settings), ...Object.keys(views.values.prose ?? {})]));
+      r = readPicks({ path: picksWhere, text: fs.readFileSync(path.join(root, picksWhere), 'utf8') }, firstRun.byPath, new Set([...Object.keys(settings), ...Object.keys(views.values.prose ?? {})]), { settings, provenance: settingsProv });
     } catch (e) { if (e instanceof PickError) throw new BuildError(e.message); throw e; }
     views.values.picks = r.value;
     views.provenance.picks = r.provenance;
