@@ -6,7 +6,7 @@ import { settingNumber, settingNumbers } from '../../../src/data/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import {
   BELL, BELL_PART, BELL_PART_SETTING, BULWARK, BULWARK_PART, BULWARK_PART_SETTING, CENSER, CENSER_PART, CENSER_PART_SETTING, CURSE, CURSE_PART, CURSE_PART_SETTING,
-  FIREBALL, FIREBALL_PART, FIREBALL_PART_SETTING, HORN, HORN_PART, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust,
+  CENSER_FRAME, FIREBALL, FIREBALL_PART, FIREBALL_PART_SETTING, HORN, HORN_PART, HORN_PART_SETTING, bellBolt, bulwarkWave, censerSmoke, curseVine, fireballBlast, fireballFlight, hornGust,
 } from '../../../src/world/effects/open';
 import { censerTurnTicks, hornAnglesOfTheData, installEffects } from '../../../src/world/effects/index';
 import fireballPart from '../../../assets-src/fx-fireball/part.json';
@@ -48,7 +48,7 @@ const book: FrameBook = (name) => {
   if (name === `${BULWARK_PART}/wave`) return { wL: R_WAVE * 2.1, hL: R_WAVE * 2.2, ax: 0.5, ay: 0.5 };
   if (name === `${BELL_PART}/bolt`) return { wL: R_BELL * 2.4, hL: R_BELL * 5.8, ax: 0.5, ay: 1 };
   if (name === `${BELL_PART}/strike`) return { wL: R_BELL * 3.2, hL: R_BELL * 2.8, ax: 0.5, ay: 0.5 };
-  if (name === `${CENSER_PART}/smoke`) return { wL: R_SMOKE * 2.25, hL: R_SMOKE * 2.28, ax: 0.5, ay: 0.5 };
+  if (name === CENSER_FRAME) return { wL: R_SMOKE * 1.85, hL: R_SMOKE * 1.84, ax: 0.5, ay: 0.5 };
   if (name === `${CURSE_PART}/vine`) return { wL: RANGE, hL: RANGE * 0.2, ax: 0.5, ay: 0.5 };
   if (name === `${CURSE_PART}/strike`) return { wL: RANGE * 0.5, hL: RANGE * 0.45, ax: 0.5, ay: 0.5 };
   return null;
@@ -227,34 +227,50 @@ describe("the Censer's circle of smoke", () => {
   const MOST = settingNumber('weapon_ground_alpha_max');
   const paint = censerSmoke(book, bright, R_SMOKE, turn, MOST);
   const smoke = (t: number, now: number): Laid[] => run(paint, item({ x: 3, y: 3, size: settingNumbers('w_censer_radius_L')[0]!, t }), now);
-  it('lies round the knight, the rim on the circle of the item, as paint and as light mirrored', () => {
-    const l = smoke(0, 0);
-    expect(l.map((p) => p.add)).toEqual([false, true]);
-    expect(l[0]!.sx).toBeCloseTo((R_SMOKE * 2.25 * settingNumbers('w_censer_radius_L')[0]!) / R_SMOKE, 12);
-    expect(l[1]!.sx).toBeCloseTo(-l[0]!.sx, 12);
-    for (const p of l) expect([p.x, p.y]).toEqual([3, 3]);
+  it('is smoke and nothing else: one picture laid once round the knight, as paint, never added (the lead\'s order of Dec 3, 2026, 2:35 PM MT)', () => {
+    for (const [t, now] of [[0, 0], [0.5, 9], [1, 40]] as const) {
+      const l = smoke(t, now);
+      expect(l.map((p) => p.frame)).toEqual([CENSER_FRAME]);
+      expect(l.map((p) => p.add)).toEqual([false]);
+      expect([l[0]!.x, l[0]!.y]).toEqual([3, 3]);
+    }
+    expect(smoke(0, 0)[0]!.sx).toBeCloseTo((R_SMOKE * 1.85 * settingNumbers('w_censer_radius_L')[0]!) / R_SMOKE, 12);
   });
-  it('stands at the plan\'s most for a ground effect on the tick of its damage and at its rest share before the next, never fainter between', () => {
+  it('its picture is the smoke inside the rim, parted: no circle about the knight is painted the whole way round, and it ends inside the circle of the rules (cut.py)', () => {
+    const w = censerPieces.wisps;
+    expect(censerPart.frames.map((f) => f.name)).toContain(CENSER_FRAME.split('/')[1]);
+    expect(w.endPx).toBeLessThan(censerPieces.rimPx);
+    expect(w.puffs).toBeGreaterThan(1);
+    expect(w.gapsDeg.length).toBe(w.puffs);
+    expect(w.gapDeg).toBeGreaterThan(0);
+    expect(w.mostOfARoundPainted).toBeLessThan(1);
+    // the paint's box lies inside the cut's end about the canvas's middle
+    const [x0, y0, x1, y1] = censerPieces.pieces.wisps.paintBox as [number, number, number, number];
+    const mid = censerPieces.canvas / 2;
+    for (const v of [mid - x0, mid - y0, x1 - mid, y1 - mid]) expect(v).toBeLessThanOrEqual(w.endPx);
+  });
+  it('stands at its share under the plan\'s most for a ground effect on the tick of its damage and at its rest share before the next, never fainter between', () => {
     const sum = (l: Laid[]): number => l.reduce((a, p) => a + p.alpha, 0);
-    expect(sum(smoke(0, 0))).toBeCloseTo(MOST, 12);
-    expect(sum(smoke(1, 0))).toBeCloseTo(MOST * CENSER.rest, 12);
+    expect(sum(smoke(0, 0))).toBeCloseTo(MOST * CENSER.under, 12);
+    expect(CENSER.under).toBeLessThan(1);
+    expect(sum(smoke(1, 0))).toBeCloseTo(MOST * CENSER.under * CENSER.rest, 12);
     expect(sum(smoke(0.5, 0))).toBeGreaterThanOrEqual(sum(smoke(1, 0)) - 1e-12);
     expect(sum(smoke(0.5, 0))).toBeLessThanOrEqual(sum(smoke(0, 0)) + 1e-12);
   });
-  it('never passes the plan\'s most opacity of a ground effect, paint and light together (BALANCE-weapons.md l.1211)', () => {
+  it('never passes the plan\'s most opacity of a ground effect on any place: its one lay is at the most or under (BALANCE-weapons.md l.1211)', () => {
     for (const t of [0, 0.1, 0.25, 0.5, 0.75, 1]) {
       const l = smoke(t, 7);
-      expect(l.reduce((a, p) => a + p.alpha, 0), String(t)).toBeLessThanOrEqual(MOST + 1e-12);
+      expect(l.length).toBe(1);
+      expect(l[0]!.alpha, String(t)).toBeLessThanOrEqual(MOST + 1e-12);
     }
     // a brighter slider than whole does not lift it, a cap of nothing lays nothing
     const loud = censerSmoke(book, () => ({ blood: true, brightness: 4 }), R_SMOKE, turn, MOST);
     expect(run(loud, item({ x: 3, y: 3, size: R_SMOKE, t: 0 }), 0).reduce((a, p) => a + p.alpha, 0)).toBeLessThanOrEqual(MOST + 1e-12);
     expect(run(censerSmoke(book, bright, R_SMOKE, turn, 0), item({ x: 3, y: 3, size: R_SMOKE, t: 0 }), 0)).toEqual([]);
   });
-  it('turns by the tick of the rules and by nothing else: once in the ticks it is given, its light the other way', () => {
+  it('turns by the tick of the rules and by nothing else: once in the ticks it is given', () => {
     expect(smoke(0, 0)[0]!.rot).toBe(0);
     expect(smoke(0, turn / 4)[0]!.rot).toBeCloseTo(Math.PI / 2, 12);
-    expect(smoke(0, turn / 4)[1]!.rot).toBeLessThan(0);
     expect(smoke(0.3, 17)).toEqual(smoke(0.3, 17));
     expect(turn).toBeGreaterThan(0);
     expect(Number.isInteger(turn)).toBe(true);

@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import { addHazard } from '../../../../src/sim/contract/index';
 import type { BarrierAsk, Hazard, Vec } from '../../../../src/sim/contract/index';
 import { eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
+import { restSite } from '../../../../src/sim/enemies/landrule';
 import { half, makeEliteBed, NEVER, prove, runOut, start } from './bed';
 import type { EliteBed } from './bed';
 
@@ -299,6 +300,34 @@ describe('Obsidian Scarab-Guard: the Sand Ridge (ENEMIES-elites.md l.243, l.254)
     expect(out.seen.length).toBe(0);
     expect(out.asks.length).toBe(0);
   });
+
+  // l.243, l.254: the ridge is laid "obeying `LandRule.SiteRest` 1.50 s"; ENEMIES-behaviours.md l.523: "any
+  // intersection of shapes counts as the same site". The rest here is the module's own mark of a land rule's
+  // site (../landrule.ts, restSite), past one tip of the ridge: its centre outside the ridge, the two
+  // footprints meeting.
+  for (const heading of [lance, toss]) {
+    const name = heading.slice(0, heading.indexOf(','));
+    it(`${name}: a rule's site at rest that meets the ridge's footprint past a tip holds no ridge; the rest over, the same place takes it`, () => {
+      const n = num(heading);
+      const w = want(heading);
+      const rule = makeEliteBed('Alpha Dire Wolf').cards.find((c) => c.patch?.rule)!.patch!.of;
+      const tip = w.tips[1]!;
+      const site: Hazard['shape'] = { kind: 'circle', x: tip.x, y: tip.y + w.r + half(w.r), r: w.r };
+      expect(site.y - tip.y).toBeGreaterThan(w.r);
+      expect(site.y - tip.y).toBeLessThan(w.r + w.r);
+      const tried = (over: boolean): number => {
+        const bed = bedFor(heading);
+        const tick = bed.state.clock.tick;
+        const span = bed.ctx.ticks(n('tell_s')) + bed.ctx.ticks(n('strike_s')) + bed.ctx.ticks(n('recovery_s')) + bed.ctx.ticks(n('ridgeTell_s'));
+        const mark = restSite(bed.state, bed.ctx, { id: NEVER }, rule, undefined, site, tick + span, NEVER);
+        expect(mark.own['rest']).toBe(true);
+        if (over) { mark.liveAt = tick; mark.endAt = tick; }
+        return ride(bed, heading).seen.length;
+      };
+      expect(tried(false)).toBe(0);
+      expect(tried(true)).toBe(1);
+    });
+  }
 
   it('a site rests ridgeSiteRest_s after its ridge ended before it holds another (LandRule.SiteRest)', () => {
     const n = num(toss);

@@ -243,6 +243,81 @@ describe.each(CASES)('a beat at a joint of the $name\'s loop', (c) => {
   });
 });
 
+describe.each(CASES)('a beat that leaves out what was about to begin (Beat.skip), on the $name', (c) => {
+  /** How many changes of the loop's place a play is read for: a length of the test, more than a loop of every role. */
+  const CHANGES = 24;
+
+  /**
+   * One play: the seam answers its beat once, at the first asking of the joint `at`. Read: every change of
+   * the role's phase, attack, step and loop with its tick; the tick the seam answered on; the bag at the end.
+   */
+  function play(at: string, over: Partial<Beat> | null) {
+    let answered = -1;
+    const seams: BeatSeams = {
+      beat(state, _ctx, _fight, body, joint) {
+        if (over === null || joint.next !== at || answered >= 0) return null;
+        answered = state.clock.tick;
+        return beatOf(body, { marks: [], tellS: 0, strikeS: 0, recoveryS: 0, ...over });
+      },
+    };
+    const f = fixture(c, seams);
+    const drive = driver(c, f);
+    const log: { tick: number; at: string }[] = [];
+    let beats = 0;
+    let was = '';
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    for (let i = 0; i < limit && log.length < CHANGES; i += 1) {
+      drive();
+      tick(f);
+      const o = bag(f);
+      if (o.phase === 'beat') beats += 1;
+      const now = `${o.phase}/${o.attack}/${o.step}/${o.loop}`;
+      if (now !== was) log.push({ tick: f.state.clock.tick, at: now });
+      was = now;
+    }
+    expect(log).toHaveLength(CHANGES);
+    return { f, log, beats, answered };
+  }
+
+  it.each([c.first, 'rest', 'opening'])('at the joint of %s: nothing is laid or played, and the loop goes on, on the very tick it was asked, as it does after a beat of no seconds played in that place', (at) => {
+    const skipped = play(at, { skip: true });
+    const played = play(at, {});
+    expect(skipped.answered).toBeGreaterThan(0);
+    expect(played.answered).toBe(skipped.answered);
+    // No tick of a beat, no mark, and its name is not among the played.
+    expect(skipped.beats).toBe(0);
+    expect(played.beats).toBeGreaterThan(0);
+    expect(marksOf(skipped.f)).toHaveLength(0);
+    expect(bag(skipped.f).played['B']).toBeUndefined();
+    expect(bag(skipped.f).inter).toBeNull();
+    // Up to the joint the two plays are one; from it the skipped one runs ahead by the beat's own ticks.
+    const before = (l: { tick: number }[]) => l.filter((x) => x.tick < skipped.answered);
+    expect(before(skipped.log)).toEqual(before(played.log));
+    const beatAt = played.log.findIndex((x) => x.at.startsWith('beat/'));
+    expect(played.log[beatAt]!.tick).toBe(played.answered);
+    const after = played.log.slice(beatAt + 1);
+    const took = after[0]!.tick - played.answered;
+    expect(took).toBe(played.beats);
+    const ahead = skipped.log.filter((x) => x.tick >= skipped.answered);
+    expect(ahead[0]!.tick).toBe(skipped.answered);
+    const both = Math.min(ahead.length, after.length);
+    expect(both).toBeGreaterThan(1);
+    expect(ahead.slice(0, both).map((x) => x.at)).toEqual(after.slice(0, both).map((x) => x.at));
+    expect(ahead.slice(0, both).map((x) => x.tick)).toEqual(after.slice(0, both).map((x) => x.tick - took));
+    // The bag stays a plain record.
+    expect(JSON.parse(JSON.stringify(bag(skipped.f)))).toEqual(bag(skipped.f));
+  });
+
+  it('of a beat played before an attack (instead false) it says nothing: no beat is played and the attack begins as with no signature', () => {
+    const plain = play(c.first, null);
+    const said = play(c.first, { skip: true, instead: false });
+    expect(said.answered).toBeGreaterThan(0);
+    expect(said.beats).toBe(0);
+    expect(said.log).toEqual(plain.log);
+    expect(bag(said.f).played).toEqual(bag(plain.f).played);
+  });
+});
+
 describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
   /** A beat at the first attack's joint, once, that takes the body under and brings it up at a place. */
   function gone(toward: (f: F) => Vec) {

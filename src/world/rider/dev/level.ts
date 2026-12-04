@@ -195,6 +195,54 @@ const riderLevel = {
     for (let i = 0; i < n; i++) scene.tick(sim.state, sim.step([]).events);
     return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, end: String(sim.state.run.end.route ?? 'ended'), flashingBy };
   },
+  /**
+   * MY OWN RIDE to the revive prompt (a ride whose start bought the Revive): step on until the rules open it,
+   * `limit` steps at most. Answers where the rules stand then.
+   */
+  toPrompt(limit: number): { step: number; found: boolean; end: string | null; tick: number; gateTick: number; hp: number; reviveLeft: number } {
+    const sim = need();
+    const stopAt = Math.min(played + limit, steps);
+    const open = (): boolean => sim.state.run.overlay !== null && sim.state.run.overlay.kind === 'revive';
+    while (!open() && played < stopAt && sim.state.run.end === null) riderLevel.stepTo(played + 1);
+    return { step: played, found: open(), end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, hp: sim.state.rider.hp, reviveLeft: sim.state.rider.reviveLeft };
+  },
+  /** `n` steps of the rules with no input (a prompt standing, or a run ended), the scene ticked with each. */
+  idle(n: number): { tick: number; gateTick: number; overlay: string | null } {
+    const sim = need();
+    for (let i = 0; i < n; i++) scene.tick(sim.state, sim.step([]).events);
+    return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, overlay: sim.state.run.overlay === null ? null : sim.state.run.overlay.kind };
+  },
+  /**
+   * The revive prompt answered, as the app answers it: no input until the prompt takes one (its guard), then
+   * Rise again (true) or Fall (false) on one step. Answers the rules' ticks, whether `revived` was sent, and
+   * the tick the rise's safety ends.
+   */
+  answer(rise: boolean): { tick: number; gateTick: number; waited: number; revived: boolean; ended: string | null; safetyUntil: number; hp: number } {
+    const sim = need();
+    const overlay = sim.state.run.overlay;
+    if (overlay === null || overlay.kind !== 'revive') throw new Error('no revive prompt stands');
+    let waited = 0;
+    while (sim.state.run.gateTick < overlay.inputFrom) { scene.tick(sim.state, sim.step([]).events); waited += 1; }
+    const report = sim.step([{ type: 'prompt', prompt: 'revive', rise } as InputEvent]);
+    scene.tick(sim.state, report.events);
+    return { tick: sim.state.clock.tick, gateTick: sim.state.run.gateTick, waited, revived: report.events.some((e) => e.type === 'revived'), ended: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), safetyUntil: sim.state.rider.reviveSafetyUntil, hp: sim.state.rider.hp };
+  },
+  /** My own ride goes on: the last steering before the stick was let go is given anew on the next step (see `stop`). Call after `letGo`. */
+  rideOn(): { again: number; steer: { x: number; y: number } | null } {
+    if (stop === null) throw new Error('the stick was not let go');
+    stop = { ...stop, again: played };
+    return { again: played, steer: stop.last && stop.last.type === 'steer' ? { x: stop.last.x, y: stop.last.y } : null };
+  },
+  /**
+   * My own ride on (the replay's inputs as they stand, the stick as it was let go) until the world's tick is
+   * `tick`, `limit` steps at most: a step under an overlay (a hand of cards) is no tick of the world.
+   */
+  toTick(tick: number, limit: number): { step: number; tick: number; end: string | null; overlay: string | null } {
+    const sim = need();
+    const stopAt = Math.min(played + limit, steps);
+    while (sim.state.clock.tick < tick && played < stopAt && sim.state.run.end === null) riderLevel.stepTo(played + 1);
+    return { step: played, tick: sim.state.clock.tick, end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended'), overlay: sim.state.run.overlay === null ? null : sim.state.run.overlay.kind };
+  },
   /** Who gave the value of ?flashing= to the picture: the scene's own setFlashing, or the page's hand. */
   flashingBy(): string { return flashingBy; },
   /** From the world's tick as it stands, the rider's item says a rise (see `moment`). Answers that tick and the safety's ticks. */

@@ -6,6 +6,7 @@ import { settingNumber } from '../../../src/data/index';
 import { shapeBox } from '../../../src/sim/contract/index';
 import type { Vec } from '../../../src/sim/contract/index';
 import { shapeTouches } from '../../../src/sim/enemies/hand';
+import { boxTouchesRider } from '../../../src/sim/rider/geometry';
 
 const R = settingNumber('rider_hurt_radius_L');
 const HALF_W = settingNumber('rider_body_radius_L');
@@ -46,6 +47,35 @@ describe('shapeTouches of a box', () => {
     expect(dy).toBeLessThan(R);
     expect(Math.sqrt(dx * dx + dy * dy)).toBeGreaterThan(R);
     expect(shapeTouches(lane, corner, R)).toBe(false);
+  });
+
+  it('a box of no length is its own middle only, as the rider\'s reader has it (the lead, Dec 3, 2026, 4:12 PM MT)', () => {
+    // The contract gives the width "plus and minus the unit normal of (hx, hy) times w": with no length there is
+    // no normal, and the width has no way to lie. The rider's reader (src/sim/rider/geometry.ts) takes the middle.
+    const dot = shapeBox(0, 0, 0, 0, HALF_W);
+    expect([dot.hx, dot.hy, dot.w]).toEqual([0, 0, HALF_W]);
+    // A body of no radius, half the width above the middle and beside it: not touched.
+    for (const p of [at(0, HALF_W / 2), at(0, -HALF_W / 2), at(HALF_W / 2, 0), at(-HALF_W / 2, 0)]) expect(shapeTouches(dot, p, 0)).toBe(false);
+    expect(shapeTouches(dot, at(0, 0), 0)).toBe(true);
+    // A circle touches it where the middle lies within its radius, the same on every side.
+    for (const [ux, uy] of [[1, 0], [0, 1], [-1, 0], [0, -1]] as const) {
+      expect(shapeTouches(dot, at(ux * (R - PAST), uy * (R - PAST)), R)).toBe(true);
+      expect(shapeTouches(dot, at(ux * (R + PAST), uy * (R + PAST)), R)).toBe(false);
+    }
+    // And the two readers agree at every point of a grid over it, for the box of no length and for the lane.
+    let differ = 0;
+    let seen = 0;
+    for (const shape of [dot, lane]) {
+      for (let i = -8; i <= 16; i++) {
+        for (let j = -8; j <= 8; j++) {
+          const p = at(i * PAST, j * PAST);
+          seen += 1;
+          if (shapeTouches(shape, p, R) !== boxTouchesRider(shape.x, shape.y, shape.hx, shape.hy, shape.w, p, R)) differ += 1;
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+    expect(differ).toBe(0);
   });
 
   it('a turned lane is read in its own axes', () => {

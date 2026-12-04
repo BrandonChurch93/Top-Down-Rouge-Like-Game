@@ -9,7 +9,7 @@ import { atan2, cos, hypot, sin } from '../../../core/math';
 import { firstHit, solidGap, solidNormal, solidsOf } from '../../contract/index';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf, nameOf, timesOf } from './cards';
-import { answerable, blocks, followedBy, hold, laid, lay, moment, ridesOn, spend, wayOut } from './frame';
+import { answerable, blocks, followedBy, hold, laid, lay, moment, ridesOn, sinkProps, spend, wayOut } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, dist, gateAngle, head, lane, rad, unitOf } from './geometry';
 import { PLACE, measure, named, words } from './numbers';
@@ -151,9 +151,13 @@ function sandstormWall(code: string, heading: string): LordCard {
   };
 }
 
+/** The kind of the prop D3 stands for its travel seam (the fight's view, lordView's props). */
+export const SEAM = 'seam';
+
 /**
  * D3 Beneath the Crown (l.317 to l.326): he goes down into the sand, travels a straight seam to a point by the
- * rider through the whole tell, hittable all the way, and the sand erupts in the ring he comes up in.
+ * rider through the whole tell, hittable all the way, and the sand erupts in the ring he comes up in. The
+ * seam stands in the fight's view as a thin neutral trail from his old position (l.320), which never hurts.
  */
 function beneathTheCrown(code: string, heading: string): LordCard {
   const r = named(heading, 'Tell', 'radius_L');
@@ -197,6 +201,7 @@ function beneathTheCrown(code: string, heading: string): LordCard {
       c.own.mem['fromY'] = c.body.pos.y;
       c.own.mem['toX'] = to.x;
       c.own.mem['toY'] = to.y;
+      c.own.mem['seamUntil'] = strikeAt + of;
       // "1.25 L radius Landing ring ... Spiral sand grains run inward in the fixed ring".
       lay(c, this, { kind: 'circle', x: to.x, y: to.y, r }, strikeAt, of);
       return of;
@@ -206,6 +211,25 @@ function beneathTheCrown(code: string, heading: string): LordCard {
     // second at the eruption's instant.
     told(c) {
       moment(c.ctx, c.body, 'bodySinks');
+      // "a thin neutral trail runs from the old position" (Tell, l.320); "pillars trail the neutral sand seam"
+      // (Wind-up); "The travel seam never hurts" (Strike).
+      // PICK (l.320 "a thin neutral trail runs from the old position"; the plan names no rule for it): the
+      // seam is a thing for the picture and no mark of danger: a prop of the fight's view (seam.ts LordProp,
+      // lordView's props), not solid, laid with no hazard, so it hurts nobody, blocks nobody and is asked no
+      // way out. It stands from the tick the tell stands to the strike's end (the Strike still names it).
+      // PICK ("runs from the old position" gives one end): its shape is the whole straight seam he travels,
+      // from where he stood at the lock to the Landing ring's middle, fixed at the lock; the part behind his
+      // body is the trail, and a reader has his body's place.
+      // PICK ("thin" names no width): a capsule of no width, the line itself; its stroke is the picture's.
+      const { mem } = c.own;
+      c.own.props.push({
+        card: code, kind: SEAM, solid: false, from: c.state.clock.tick, until: mem['seamUntil'] as number,
+        shape: { kind: 'capsule', x0: mem['fromX'] as number, y0: mem['fromY'] as number, x1: mem['toX'] as number, y1: mem['toY'] as number, r: 0 },
+      });
+    },
+    // The strike ended: the seam goes with it. A gate, the death and a Rise again take every prop (frame.ts).
+    after(c) {
+      sinkProps(c, (p) => p.card === code && p.kind === SEAM);
     },
     strike(c, t) {
       // "At 0.22 s the sand column erupts inside the final ring only ... The travel seam never hurts."
