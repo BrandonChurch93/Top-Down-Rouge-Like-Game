@@ -3,6 +3,11 @@
 Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `agent/world-kit`. Start: Dec 3, 2026, 2:32 AM MT.
 
 
+## KIT 26 TAKEN (the lead, 2:01 PM MT, Dec 4, 2026; written 2:02 PM MT)
+
+- THE LEAD: c3d54c58 TAKEN for the round after, one sha, in d951a479's place. STATED by it: d951a479, 0592589f and the packs' 236a9d36 are its ancestors; it lies clean on the round's tree after 29 others (the sheets' builder's held.json with its new word beside HOLDS, no clash). THE TWO PICKS: YES both (RIDE_OVER; the save notices stay `run`).
+- NEXT, the lead's: nothing new before the landing mail. When the sheets' builder hands its commit of the pack on the round's sha, I read its register against my HOLDS and mail one line: equal, or what differs.
+
 ## KIT 26 HANDED IN: c3d54c58f309dad99fab7396e467beef9e363f0f (the whole run 1:21:55 to 1:56:55 PM MT, Dec 4, 2026; written 1:58 PM MT)
 
 - WHAT IT HOLDS: the hold's third word `over` (HOLDS run, over, menus; RIDE_OVER victory, defeat; the save notices `in_a_ride`, of a run); `asksOver(screen)` and the register's `over_screens` (nine screens); the packs' ledger 236a9d36 merged by its builder's word (handed in by it at 1:50 PM MT, its own whole run 985 files, 984 passed); over trial/t39 0592589f with KIT 25. No take, no picture, no bind, no size changed.
