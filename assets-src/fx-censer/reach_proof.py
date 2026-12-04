@@ -36,8 +36,10 @@ the draw):
 Then: python3 assets-src/fx-censer/reach_proof.py <out/work/censer4 of the tree before> <out/work/censer4 of the curls> "<the trees, in words>"
 
 THE HIT SHAPE is drawn by this script, not by the game: a circle of the row's radius times the still's pixels a
-L about the circle's own middle of the still's facts (not the knight's picture, which the scene lays up to a
-tick's ride behind). Nothing else is repainted. JPEG of quality 92 into
+L about the circle's own middle of the still's facts. The knight's picture must stand on that middle (LAG_MOST):
+a still of a stand-in is drawn at its tick's END (dev.ts, standsNow; the first stills of this sheet were drawn
+at the tick's start, where the scene lays the knight a tick's ride behind a shape it sees for the first time:
+5.5 to 6.6 px off, in a still alone; the scene's builder, Dec 4, 2026, 12:26 AM MT). Nothing else is repainted. JPEG of quality 92 into
 assets-src/fx-censer/proof/, at most 3 MB a file (sheet_file.py).
 """
 import json, os, sys
@@ -59,6 +61,7 @@ CAP = SETTINGS['weapon_ground_alpha_max']['value']
 SIDE_L = 4.4       # the side of the square cut about the knight, in L: the widest row's circle and a margin
 LINE = (255, 255, 255)      # the hit shape's line: white on a black edge, a reader's line and no colour of the game
 EDGE_FROM = 0.95   # the smoke's outer edge must lie from this share of the row's radius (the lead, 11:13 PM MT: "within 95 to 100 percent of the hit radius and none past it")
+LAG_MOST = 0.5     # the most, in pixels, the knight's picture may stand from the circle's middle in a still (0 wanted; half a pixel is the reading's own grain)
 TOLD = 24          # a pixel is the smoke's where the still with it and the still without differ by more than this (the three channels summed, of 765)
 WINDOW_WORDS = {'wide': 'WIDE 1920x1080', 'ipad': 'IPAD 2048x1536', 'phoneUpright': 'UPRIGHT PHONE 1179x2556', 'phoneSideways': 'SIDEWAYS PHONE 2556x1179'}
 
@@ -125,6 +128,9 @@ def measured(root, place, window='wide'):
         assert off <= 1.5, (place, window, key, 'the smoke is not centred on the listed circle', off)
         got[key] = {'im': im, 'shot': shot, 'r': r_l, 'px': px, 'k': k, 'far': far, 'near': near, 'smoke': len(xs), 'inView': shot.get('inView', []), 'off': off,
                     'lag': float(np.hypot(knight['px'] - k['px'], knight['py'] - k['py']))}
+        # THE KNIGHT'S PICTURE STANDS ON THE CIRCLE'S MIDDLE (0 wanted; the lead, Dec 4, 2026, 12:23 AM MT): a still of
+        # a stand-in is drawn at its tick's end (dev.ts, standsNow), where the scene lays him on his place of the tick
+        assert shot.get('share') == 1 and got[key]['lag'] <= LAG_MOST, (place, window, key, 'the knight stands off the circle', shot.get('share'), got[key]['lag'])
     unlike = int(differ(got['1']['im'], got['E']['im']).sum())
     assert unlike > 0, (place, window, 'the still of the first rank equals the still of the evolved row')
     got['unlike'] = unlike
@@ -137,7 +143,7 @@ def said(got):
     edge = lambda g: f'{g["far"]:.3f} L, {100 * g["far"] / g["r"]:.1f} percent of {g["r"]} L; the middle clear to {g["near"]:.2f} L, {100 * g["near"] / g["r"]:.0f} percent; {g["smoke"]} pixels of smoke'
     return (f'MEASURED ON THE STILLS (reach_proof.py; a still of the same tick without the smoke taken off each): the two rows\' stills differ in {got["unlike"]} pixels; '
             f'the smoke\'s outer edge at the first rank lies {edge(one)}; at the evolved row {edge(ev)}; about the circle\'s own middle of the scene\'s list of each picture (at {one["r"]} L and at {ev["r"]} L), '
-            f'from which the middle of the smallest circle round the smoke\'s pixels lies {max(one["off"], ev["off"]):.1f} px at most. The knight\'s picture stands {one["lag"]:.1f} px from that middle (the scene lays him up to a tick\'s ride behind the rules\' place: not the painter\'s).')
+            f'from which the middle of the smallest circle round the smoke\'s pixels lies {max(one["off"], ev["off"]):.1f} px at most. The knight\'s picture stands {max(one["lag"], ev["lag"]):.2f} px from that middle (0 wanted: a still of a stand-in is drawn at its tick\'s end, share {one["shot"].get("share")}; the scene\'s builder, Dec 4, 12:26 AM MT).')
 
 
 def carried(sizes):

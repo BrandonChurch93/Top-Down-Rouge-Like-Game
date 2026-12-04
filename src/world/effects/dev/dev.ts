@@ -808,6 +808,15 @@ const effectsDev = {
     }
     return out;
   },
+  /**
+   * Whether a stand-in of `flashHere` stands at this tick. A still of it is drawn at the END of its tick (the
+   * share 1), not at its start: the stand-in is laid at the knight's place of this tick under a fresh id, and
+   * at the share 0 the scene lays the knight at his LAST place (he is eased from it) while a shape it sees for
+   * the first time has no last place: one tick's ride apart, in a still alone (the scene's builder, Dec 4, 2026,
+   * 12:26 AM MT: "after flashHere, draw the still with show(1) in place of show(0)"; in the game's own draw the
+   * two are at one place).
+   */
+  standsNow(): boolean { return stood !== null && stood.tick === need().state.clock.tick; },
   show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number; left: string[]; unpainted: Record<string, number>; painted: Record<string, number> } {
     scene.setDiagnostic('none');
     scene.draw(shownState(), alpha);
