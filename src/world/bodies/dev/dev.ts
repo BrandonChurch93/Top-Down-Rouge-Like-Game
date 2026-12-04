@@ -44,10 +44,10 @@ import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter } from '../regular';
-import { cardCooldownS, edgeAndShadow, eliteRim, iceBlock, lineNumber, veteranRing } from '../plan';
+import { bodyOfPlan, cardCooldownS, edgeAndShadow, eliteRim, iceBlock, lineNumber, thawTimes, veteranRing, THAW_OF_DEATH } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
-import { FROZEN_ITEM, GLASS, ICE, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce } from '../ice';
+import { FROZEN_ITEM, GLASS, ICE, THAW, THAWED_ITEM, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce, thawMarkOf } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture } from './ice-painted';
 import { BODIES as BIG_LINES } from '../big/index';
@@ -763,7 +763,7 @@ const ICE_ROOM_L = 0.12;
  * BODIES). The three modes of one body give stills of one size with the body at one place: the room is the
  * widest of them (`bare`, the frozen body with no ice, is the fourth: the proof measures the ice against it). Gives the PNG, the shapes the ice cost, and the block's box in px of the still (before its lean).
  */
-async function iceStill(look: string, form: string, mode: IceMode, px: number, floor: string, win: StripWindow, facing: 1 | -1 = 1, more: { count?: number; gapL?: number; painted?: boolean; norim?: boolean; places?: { x: number; y: number }[]; origin?: { x: number; y: number } } = {}): Promise<{ url: string; width: number; height: number; shapes: number; frames: string[]; box: { x: number; y: number; w: number; h: number }; place: { x: number; y: number }; floorAt: { x: number; y: number }; lean: number; darkPx: number }> {
+async function iceStill(look: string, form: string, mode: IceMode, px: number, floor: string, win: StripWindow, facing: 1 | -1 = 1, more: { count?: number; gapL?: number; painted?: boolean; norim?: boolean; places?: { x: number; y: number }[]; origin?: { x: number; y: number }; thaw?: { tick: number; reduce?: boolean; bare?: boolean } } = {}): Promise<{ url: string; width: number; height: number; shapes: number; frames: string[]; box: { x: number; y: number; w: number; h: number }; place: { x: number; y: number }; floorAt: { x: number; y: number }; lean: number; darkPx: number }> {
   const big = BIG_LINES.find((l) => l.look === look && l.form === form);
   const small = big ? null : BODIES.find((x) => (x.part === look || x.id === look) && x.forms.includes(form));
   if (!big && !small) throw new Error(`"${look}", "${form}" is no painted body of the bodies' nor of the giants' painter`);
@@ -797,8 +797,40 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
   const isRim = (name: string, tint: number): boolean => name.includes('/flash-') && !isVeil(name, tint);
   type Call = { shape: 'box' | 'tri'; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
   /** Paint the body at (x, y) into `out`: its pictures as the painter lays them, its ice in the mode asked. */
-  const paintInto = (x: number, y: number, as: IceMode, to: { add: (c: Call) => void; picture: WorldSink['picture'] }, id = 0): { box: { cx: number; cy: number; w: number; h: number }; shapes: number } => {
+  const paintInto = (x: number, y: number, as: IceMode, to: { add: (c: Call) => void; picture: WorldSink['picture'] }, id = 0, thawTick: number | null = null): { box: { cx: number; cy: number; w: number; h: number }; shapes: number } => {
     const facing = faceOf(id);
+    /**
+     * THE THAW (`more.thaw`; ../ice.ts, thawMarkOf; BUILD-56 point 1), `thawTick` ticks after the hold's end (0: the thaw's own tick): the
+     * body FREE, as its own painter lays a free body that walks (no `stunned`, no `deadAt`), and right after it the scene's item
+     * `thawed` as ../ice.ts THAWED_ITEM words it: the place the body stood at, the place it is at, the share of the thaw's life spent.
+     * THE PAGE'S OWN: the body walks on the way it looks at its own pace of the plan (its roster's gait, the setting speed_<gait>), a
+     * straight line (the game moves it by its rules); the pieces stay where it stood.
+     * `built`: with the page's packs as they are; `code`: with a book without the pieces of the ice. Any other mode is no thaw.
+     */
+    if (thawTick !== null) {
+      if (as !== 'built' && as !== 'code') throw new Error(`a thaw is shown as the game lays it (built, code), not as "${as}"`);
+      const stood = paintInto(x, y, as, { add: () => {}, picture: () => {} }, id);
+      if (!small) throw new Error('the page shows the thaw of a body of the bodies\' painter alone');
+      const nowX = x + facing * thawStepL(small.id, form === 'elite') * thawTick;
+      let ice = 0;
+      const free = {
+        now: thawTick, widthPx: win.widthPx, pixelL: 1 / px,
+        ...(win.heightPx === undefined ? {} : { heightPx: win.heightPx }),
+        ...(win.capRow === undefined ? {} : { capRow: win.capRow }),
+        add: (shape: string, sx0: number, sy0: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { ice++; to.add({ shape: shape as Call['shape'], x: sx0, y: sy0, sx, sy, rot, colour, alpha }); },
+        picture: (name: string, x0: number, y0: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean) => {
+          if (isVeil(name, tint)) throw new Error('a thawed body is drawn free: the page found the wash of the ice on it');
+          if (isGlass(name)) ice++;
+          to.picture(name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
+        },
+      } as unknown as WorldSink;
+      const body = { kind: 'enemy', id, x: nowX, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: 0 } as WorldItem;
+      (as === 'built' ? painter : codePainter)(body, free);
+      if (ice !== 0) throw new Error('a free body laid ice');
+      // `more.thaw.bare`: the body alone on that tick, no item of the thaw after it: what a proof measures the thaw against
+      if (more.thaw?.bare !== true) thawMarkOf(as === 'built' ? frameInfo : codeFrames)({ ...body, kind: THAWED_ITEM.kind, look: THAWED_ITEM.look, form: THAWED_ITEM.form, x, y, x2: nowX, y2: y, t: thawTick / thawTimes().ticks, flags: more.thaw?.reduce === true ? FLAG.reduceMotion : 0 } as WorldItem, free);
+      return { box: stood.box, shapes: ice };
+    }
     // the painted piece: what the body's own painter lays is held back until the cluster behind it is laid
     const held: (() => void)[] = [];
     const laterLaid = as === 'painted' || as === 'held' || as === 'glass';
@@ -879,6 +911,18 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
       },
     }, n);
   }
+  // a thaw: the room of the held still and of every tick of the thaw, so that the stills of a strip are of one size with the body's first place at one place
+  if (more.thaw !== undefined) {
+    // (a mode that is no thaw's, `bare` for the hold's last picture without its ice: the room of the thaw as built)
+    const of: IceMode = mode === 'code' ? 'code' : 'built';
+    for (let tick = 0; tick <= thawTimes().ticks; tick++) for (let n = 0; n < count; n++) paintInto(spots[n]!.x, spots[n]!.y, of, {
+      add: (c) => reach(c.x, c.y, Math.hypot(c.sx, c.sy) * HALF_UNIT),
+      picture: (_name, x, y, sx, sy, _rot, _tint, _alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
+        const w0 = Math.abs(sx), h0 = Math.abs(sy), side = Math.max(ax, 1 - ax) * w0;
+        x0 = Math.min(x0, x - side); x1 = Math.max(x1, x + side); y0 = Math.min(y0, y - ay * h0); y1 = Math.max(y1, y + (1 - ay) * h0);
+      },
+    }, n, tick);
+  }
   const w = Math.ceil((x1 - x0 + 2 * ICE_ROOM_L) * px), h = Math.ceil((y1 - y0 + 2 * ICE_ROOM_L) * px);
   // the body's place on a whole pixel of the still
   const at = { x: Math.round((ICE_ROOM_L - x0) * px) / px, y: Math.round((ICE_ROOM_L - y0) * px) / px };
@@ -928,9 +972,17 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
       if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
     }) as WorldSink['picture'],
   };
-  const { box, shapes } = paintInto(at.x + spots[0]!.x, at.y + spots[0]!.y, mode, lays, 0);
+  // `more.thaw.tick` below 0: the hold's last picture, the body held (the strip's first still)
+  const thawTick = more.thaw !== undefined && more.thaw.tick >= 0 ? more.thaw.tick : null;
+  const first = paintInto(at.x + spots[0]!.x, at.y + spots[0]!.y, mode, lays, 0, thawTick);
+  const box = first.box;
+  let shapes = first.shapes;
   // the others of a row, each a whole pixel's gap on: the same body with the next id; of a pack, each at its own place
-  for (let i = 1; i < count; i++) paintInto(at.x + (packed ? spots[i]!.x : Math.round(i * gapL * px) / px), at.y + spots[i]!.y, mode, lays, i);
+  for (let i = 1; i < count; i++) {
+    const next = paintInto(at.x + (packed ? spots[i]!.x : Math.round(i * gapL * px) / px), at.y + spots[i]!.y, mode, lays, i, thawTick);
+    // of a thaw the page says what the whole row or pack laid of ice, not one body's
+    if (thawTick !== null) shapes += next.shapes;
+  }
   app.renderer.render(app.stage);
   const pad = 1 + 2 * ICE.pad;
   return {
@@ -942,8 +994,12 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
     lean: iceLeanOf(0), darkPx: Math.max(1, Math.round(iceBlock().darkL * px)),
   };
 }
+/** How far a body walks in one tick at its own pace of the plan, in L: its roster's gait (../plan.ts, bodyOfPlan) by the setting speed_<gait>. */
+function thawStepL(id: string, elite: boolean): number {
+  return settingNumber(`speed_${bodyOfPlan(id, elite).gait.toLowerCase()}` as Parameters<typeof settingNumber>[0]) / ticksOf(1);
+}
 /** What the ice costs in shapes on one body: the game's and the sheets' two other looks (the sheet says it beside the cap rows). */
-function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, number>; look: { clear: number; pad: number; wide: number; lit: number; away: number; rimGoldRgb: number; rimDarkRgb: number; lightRgb: number; darkRgb: number; solidRgb: number[] } } {
+function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, number>; thaw: { breakTicks: number; fadeTicks: number; ticks: number; ofDeath: number; down: number; pictures: number; shapes: number; fadeFrom: number }; look: { clear: number; pad: number; wide: number; lit: number; away: number; rimGoldRgb: number; rimDarkRgb: number; lightRgb: number; darkRgb: number; solidRgb: number[] } } {
   return {
     // what a proof must know to measure the look on a still: the middle the shards keep clear (a share of the body's box), the ice's margin, the rim's two colours and the ice's, by their names in the plan
     look: { clear: ICE.clear, pad: ICE.pad, wide: ICE.wide, lit: ICE.lit[0], away: ICE.away[0], rimGoldRgb: eliteRim().goldRgb, rimDarkRgb: eliteRim().darkRgb, lightRgb: iceBlock().lightRgb, darkRgb: iceBlock().darkRgb,
@@ -951,6 +1007,8 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
     shapes: { built: glassStands(frameInfo) ? GLASS.pictures : ICE.parts, code: ICE.parts, wash: 0, over: ICE.parts, offered: shapesOf(layOffered), cut: shapesOf(layCutBlock), block: shapesOf(layBlock), bare: 0, painted: PAINTED_ICE.pictures, held: HELD_ICE.pictures, glass: HELD_ICE.pictures },
     // the most ordinary bodies on the field at once in each cap row (the plan's values by their names): a frozen pack is at most so many blocks
     caps: { phone: settingNumber('cap_phone'), ipad: settingNumber('cap_ipad'), computer: settingNumber('cap_computer') },
+    // the thaw's times in ticks (../plan.ts, thawTimes): a strip's script reads them here and types none
+    thaw: { ...thawTimes(), ofDeath: THAW_OF_DEATH, down: THAW.down, pictures: THAW.pictures, shapes: THAW.shapes, fadeFrom: THAW.fadeFrom },
   };
 }
 
