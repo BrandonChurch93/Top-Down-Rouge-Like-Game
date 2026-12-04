@@ -26,6 +26,25 @@ Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minute
   `npx tsc --noEmit` no line.
 - Merged main c6df503f (files of record alone) at 4:36 PM MT: 9aaa9d922e0be34c7af27e4b59aa441c601d04c1,
   which holds trial/t41 19c2c122 too. src/data/MANIFEST.json does not move by my commits.
+- THE LEAD'S ANSWER of 4:45 PM MT to my question of 4:43 PM (a painter is handed one thing at its place in
+  the scene's list, so the line in the game needs the scene to list it): YES, "and it is R123 whole: after
+  the last body's things and before the first health mark the scene lists each mark of the row hazard once
+  more, the same item with the contract's word that says the line and with the maker's id; not listed
+  again: the row warning, a holed mark, a circle that is a shot. You paint that item as the pale edge alone
+  and lay nothing where the mark lies whole inside its maker's box. Until it stands, the dev page's stand-in
+  alone and nothing of the line in the game."
+- THE STILL WHERE THE LINE CROSSES A BAR (owed by the ruling of 4:34 PM). RED FIRST, MEASURED 4:45 PM MT:
+  `tests/world/marks/rim.test.ts` 1 failed, 10 passed ("expected [...] to have a length of 1 but got 2");
+  with the code 11 passed (4:47 PM). `dev/pack-places.ts` (`BAR`, `barPlaces`), `dev/pack-state.ts`
+  (`lay: 'bar'`: the ring, one elite Gargoyle Hound under its painted line, six plain ones along it;
+  PICKS, the still's own), `dev/pack-still.mjs --lay bar`, `dev/cure-sheet.py bar`. Two sheets under
+  `assets-src/marks/proof/` (MADE.txt). MEASURED on the stills: wide, the line stands 32 px from the left
+  side of the health mark's box and 16 px from its right, it changed 0 px of the box, 30 px in the 12 rows
+  above it and 30 px in the 12 rows below; upright phone 39 px and 20 px, 0 px, 35 and 35. So the line
+  passes UNDER a health mark on a drawn picture, no longer STATED by the order alone.
+  A fresh eye's fault on these two (kit/FAULTS.md): VISIBLE SEAM OR EDGE, the line stops dead at the bar's
+  gold frame and starts again under it, with no gap about the bar. MEASURED 4:51 PM MT on this tree: tsc no
+  line; `npx vitest run tests/world/marks tests/scenes/level/standins.test.ts` 20 files passed, 805 passed.
 - A WHOLE RUN THROWN AWAY: begun alone on 9aaa9d92 at 4:37:04 PM MT, stopped by me at 4:42:16 PM MT with no
   result, when the lead's mail of 4:39 PM MT came ("THE NEXT ROUND'S LIST CLOSES AT 4:55 PM MT ... Hand-ins
   after 4:55 PM: build on the cut's head once it is pushed (origin/trial/t42), not on main"): a whole run

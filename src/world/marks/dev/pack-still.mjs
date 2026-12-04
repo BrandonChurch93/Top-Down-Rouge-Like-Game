@@ -21,13 +21,15 @@ const names = typeof a.windows === 'string' ? a.windows.split(',') : ['wide'];
 for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`pack still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
 // `--lay dense`: the densest pack the cap allows over the land's smallest mark (BUILD-57, 7 (a)); the cap is
 // the window's, by the name of its setting (a phone's, an iPad's or a computer's window, by the window's name).
-const LAY = a.lay === 'dense' ? 'dense' : a.lay === 'thin' ? 'thin' : 'pair';
+// `--lay bar`: the ring alone with an elite body under its line and plain bodies along it (pack-places.ts, BAR):
+// the still where the line crosses a health mark.
+const LAY = a.lay === 'dense' ? 'dense' : a.lay === 'thin' ? 'thin' : a.lay === 'bar' ? 'bar' : 'pair';
 // `--lines pale,whole` (the cure's sheet: dev/rim-over.ts): after the stills as built, the same moments with
 // each danger mark's rim laid again over the bodies, as <land>-<window>-<marks>-<pack>-rim-<line>.png. Only
 // the stills with both marks and bodies are made so: the line is the mark's, and it lies over bodies.
 const LINES = typeof a.lines === 'string' ? a.lines.split(',') : [];
 const capOf = (name) => (/phone/i.test(name) ? 'cap_phone' : /ipad|tablet/i.test(name) ? 'cap_ipad' : 'cap_computer');
-const OUT = typeof a.out === 'string' ? a.out : LAY === 'dense' ? 'out/work/marks/pack-dense' : LAY === 'thin' ? 'out/work/marks/pack-thin' : 'out/work/marks/pack';
+const OUT = typeof a.out === 'string' ? a.out : LAY === 'dense' ? 'out/work/marks/pack-dense' : LAY === 'thin' ? 'out/work/marks/pack-thin' : LAY === 'bar' ? 'out/work/marks/pack-bar' : 'out/work/marks/pack';
 const PAGE = '/src/world/marks/dev/pack.html';
 
 const server = await createServer({

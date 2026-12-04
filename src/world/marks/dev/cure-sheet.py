@@ -6,6 +6,8 @@
         --land <LA1> --thin <...> --out <out.png>
     python3 src/world/marks/dev/cure-sheet.py thin --window <w> --dir <stills of pack-still.mjs --lay thin>
         --land <LA1> --marks <live|tell|live,tell> --out <out.png>
+    python3 src/world/marks/dev/cure-sheet.py bar --window <w> --dir <stills of pack-still.mjs --lay bar --lines pale>
+        --land <LA1> --out <out.png>
 
 The lead's order of Dec 4, 2026, 3:55 PM MT: "THE CURE (the rim stroked again above the bodies as a thin
 line, the fill staying under): NOT built yet. A SHEET first, nothing built ...: (1) the worst strike tick of
@@ -26,6 +28,13 @@ number is drawn on a picture. Every cut is at the page's own size (100%), but th
   thin   for each kind of mark asked (`--marks live,tell`) two pairs of rows: the ring with its four bodies,
          the lane with its four; under each its four bodies alone, left to right as they stand, each pixel
          two across.
+
+  bar    (the lead's ruling of Dec 4, 2026, 4:34 PM MT: "a still where the line crosses a bar") two columns,
+         as built and the pale line: the cut about an elite body's health mark at 100%, under it the mark's
+         box, each pixel four across. Read from the stills: the mark's box (its red fill and the gold frame
+         about it, on the still of the bodies with no mark); that the line runs through that box (the mark's pale edge on the bare
+         floor at the box's rows); and that the line changed no pixel of the box and some right above and
+         right below it. No sheet where that does not hold.
 
 The measure, every line read from the drawn stills (the lead's rule of Dec 3, 2026, 11:33 PM MT) but where
 it says STATED:
@@ -71,6 +80,15 @@ MAKER_BIG = 2
 # A thin pack's body: this many px about it, and each pixel this many across.
 BODY_ABOUT = 8
 BODY_BIG = 2
+# The still of the bar, the sheet's own reading of a picture: a health mark's fill is this red or redder and
+# no greener or bluer than this; its frame's gold is redder than blue by this much or more and no greener
+# than red (the mark's box is the fill grown by the rows of that gold); the rows read above and below the
+# box; the cut about it; and how many across each pixel of the close cut is.
+BAR_RED = (150, 60)
+BAR_GOLD = 55
+BAR_BESIDE = 12
+BAR_ABOUT = 110
+BAR_BIG = 4
 COLUMNS = ("as built", "pale", "whole")
 
 
@@ -229,6 +247,68 @@ def ride_row(asked, phase, directory, window):
     return who, three, box, own
 
 
+def bar_rows(directory, land, window):
+    """The still where the line crosses a health mark: as built beside the pale line, and the measure."""
+    still = lambda marks, pack, line=None: load(os.path.join(directory, f"{land}-{window}-{marks}-{pack}{'-rim-' + line if line else ''}.png"))
+    two = [still("live", "free"), still("live", "free", "pale")]
+    # The health mark, read from the still of the bodies with no mark: the box of its fill, grown by its frame.
+    pack = still("none", "free").astype(int)
+    fill = (pack[..., 0] >= BAR_RED[0]) & (pack[..., 1] <= BAR_RED[1]) & (pack[..., 2] <= BAR_RED[1])
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(fill.astype(np.uint8), connectivity=8)
+    if count < 2:
+        raise SystemExit("cure sheet: no health mark's fill is found on the still of the bodies with no mark")
+    i = max(range(1, count), key=lambda j: stats[j, cv2.CC_STAT_AREA])
+    fx, fy, fw, fh = (int(stats[i, v]) for v in (cv2.CC_STAT_LEFT, cv2.CC_STAT_TOP, cv2.CC_STAT_WIDTH, cv2.CC_STAT_HEIGHT))
+    # Its frame, read up and down from the fill along the fill's middle column: the rows of the frame's gold.
+    gold = lambda px: px[0] >= px[1] and px[0] - px[2] >= BAR_GOLD
+    col = fx + fw // 2
+    up = 0
+    while gold(pack[fy - 1 - up, col]):
+        up += 1
+    down = 0
+    while gold(pack[fy + fh + down, col]):
+        down += 1
+    x0, y0, x1, y1 = fx - max(up, down), fy - up, fx + fw + max(up, down), fy + fh + down
+    who = f"bar {land} {window}"
+    print(f"cure sheet: {who}: the health mark, read from the still of the bodies with no mark: its fill {int(stats[i, cv2.CC_STAT_AREA])} px in {fh} rows, its frame {up} rows above the fill and {down} below, the mark's box ({x0}, {y0}) to ({x1}, {y1})")
+    # Where the line runs at the mark's rows: the pale edge of the mark on the bare floor, the same stroke.
+    bare = still("live", "none")
+    pale = most(two[1][changed(two[0], two[1])])
+    rows_pale = near(bare[y0:y1], pale)
+    # The ring's outer line alone: the pale pixels nearest the mark's box, row by row.
+    mid = (x0 + x1) / 2
+    xs = []
+    for r in rows_pale:
+        at = np.nonzero(r)[0]
+        if len(at):
+            xs.append(int(at[np.argmin(np.abs(at - mid))]))
+    if not xs:
+        raise SystemExit(f"cure sheet: {who}: the mark's pale edge is not found on the bare floor at the health mark's rows")
+    if min(xs) < x0 or max(xs) >= x1:
+        raise SystemExit(f"cure sheet: {who}: the line runs at x {min(xs)} to {max(xs)} at the health mark's rows, not through its box x {x0} to {x1}: no still of a line crossing a bar")
+    over = changed(two[0], two[1])
+    inside = int(np.count_nonzero(over[y0:y1, x0:x1]))
+    above = int(np.count_nonzero(over[y0 - BAR_BESIDE:y0, x0:x1]))
+    below = int(np.count_nonzero(over[y1:y1 + BAR_BESIDE, x0:x1]))
+    print(f"cure sheet: {who}: the line runs through the mark's box: at its rows {y0} to {y1 - 1} the pale edge on the bare floor stands at x {min(xs)} to {max(xs)}, the box x {x0} to {x1 - 1} "
+          f"({min(xs) - x0} px from its left side, {x1 - 1 - max(xs)} px from its right)")
+    print(f"cure sheet: {who}: pixels the line changed against the picture as built: in the mark's box {inside}; in the {BAR_BESIDE} rows above it, between its sides, {above}; in the {BAR_BESIDE} rows below it {below}")
+    if inside or not above or not below:
+        raise SystemExit(f"cure sheet: {who}: the still does not show the line passing under the health mark (it must change no pixel of the mark's box and some above and below it)")
+    about = fit((x0 - BAR_ABOUT, y0 - BAR_ABOUT, x1 + BAR_ABOUT, y1 + BAR_ABOUT), bare.shape, "the health mark")
+    cuts = [cut(a, about) for a in two]
+    for line in refuse_equal(list(zip([f"{who}, {c}" for c in COLUMNS], cuts)), "cure sheet"):
+        print(line)
+    print(f"cure sheet: {who}: the cut ({about[0]}, {about[1]}) to ({about[2]}, {about[3]}), {about[2] - about[0]} x {about[3] - about[1]} px; the line's colour as drawn {pale}")
+    out = [cuts]
+    close = fit((x0 - BAR_BESIDE, y0 - BAR_BESIDE, x1 + BAR_BESIDE, y1 + BAR_BESIDE), bare.shape, "the health mark")
+    big = [cv2.resize(cut(a, close), None, fx=BAR_BIG, fy=BAR_BIG, interpolation=cv2.INTER_NEAREST) for a in two]
+    for line in refuse_equal(list(zip([f"{who}, the mark's box, {c}" for c in COLUMNS], big)), "cure sheet"):
+        print(line)
+    out.append(big)
+    return out
+
+
 def main(argv):
     kind = argv[0]
     window = arg("--window", argv)
@@ -262,6 +342,8 @@ def main(argv):
                 cell[:, :b.shape[1]] = b
                 padded.append(cell)
             rows.append(padded)
+    elif kind == "bar":
+        rows = bar_rows(directory, arg("--land", argv, "LA1"), window)
     else:
         land = arg("--land", argv, "LA1")
         facts = json.load(open(os.path.join(directory, "FACTS.json")))["stills"]

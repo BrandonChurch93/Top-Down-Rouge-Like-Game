@@ -165,3 +165,37 @@ export function thinPlaces(mark: 'ring' | 'lane', cx: number, cy: number, r: num
   }
   return out;
 }
+
+// A HEALTH MARK ON THE LINE, for the still the lead's ruling of Dec 4, 2026, 4:34 PM MT owes with the cure
+// ("a still where the line crosses a bar").
+//
+// PICKS, all the still's own and none a number of the game: one elite Gargoyle Hound straight under the
+// ring's leftmost place on its outer line AS PAINTED, where the line runs up and down, so many of its own
+// radius under it that its health mark stands on that stretch of the line (how far over a body its mark
+// stands is the scene's own to say and is read nowhere here: the test holds that the line runs through the
+// mark); and plain Gargoyle Hounds on the line along that stretch, each so many of the body's radius
+// farther round the ring, so that the line is seen on bodies up to the mark from both sides.
+// To undo: any other layout; what the still shows is measured on the still.
+export const BAR = {
+  /** Plain bodies along the line. */
+  behind: 6,
+  /** Two neighbours' middles: this many of the body's radius apart along the line. */
+  apart: 1.2,
+  /** The first plain body: this many such steps before the leftmost place (the others each a step farther up). */
+  first: -2,
+  /** The elite body: this many of its radius straight under the leftmost place. */
+  under: 4,
+} as const;
+
+/** The places about the ring at (cx, cy): the elite body's, and the plain bodies' on the painted line. */
+export function barPlaces(cx: number, cy: number, r: number = packRadius()): { elite: { x: number; y: number }; behind: { x: number; y: number }[] } {
+  const ring = packRing(cx, cy, r);
+  const line = ring.rOuter + settingNumber('mark_paint_outset_L');
+  const behind: { x: number; y: number }[] = [];
+  for (let k = 0; k < BAR.behind; k++) {
+    // On the picture up is the lesser y: from the leftmost place the line climbs as the bearing grows.
+    const a = Math.PI + (BAR.first + k) * BAR.apart * r / line;
+    behind.push({ x: ring.x + Math.cos(a) * line, y: ring.y + Math.sin(a) * line });
+  }
+  return { elite: { x: ring.x - line, y: ring.y + BAR.under * r }, behind };
+}

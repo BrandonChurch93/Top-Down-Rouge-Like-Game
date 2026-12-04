@@ -12,7 +12,8 @@ import { hazard } from '../../../src/world/marks/paint';
 import { paintNumbers } from '../../../src/world/marks/numbers';
 import { RIM_LINES, rim } from '../../../src/world/marks/dev/rim';
 import { packState } from '../../../src/world/marks/dev/pack-state';
-import { THIN, thinPlaces } from '../../../src/world/marks/dev/pack-places';
+import { BAR, THIN, packRing, thinPlaces } from '../../../src/world/marks/dev/pack-places';
+import { settingNumber } from '../../../src/data/index';
 import { standBodies, tickCover } from '../../../src/world/marks/dev/tick-cover';
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -93,5 +94,42 @@ describe('the sheet\'s thin pack', () => {
       expect(m.seen.boxed, m.look).toBeGreaterThan(0);
       expect(m.seen.boxed / m.seen.places, m.look).toBeLessThan(HALF);
     }
+  });
+});
+
+// The lead's ruling of Dec 4, 2026, 4:34 PM MT, owed with the cure: "a still where the line crosses a bar".
+// The page of that still: one elite body under the ring's painted line, so that its health mark stands on
+// the line, and plain bodies along the line behind the mark, so that the line is seen on bodies up to it.
+describe('the page of the bar on the line', () => {
+  it('one elite body bears the one health mark, the ring\'s painted line runs through that mark, and bodies stand behind it', () => {
+    const { state, tick, at } = packState({ land: 'LA1', pack: 'free', marks: 'live', lay: 'bar' }, WIDE);
+    expect(state.hazards).toHaveLength(1);
+    expect(state.enemies).toHaveLength(1 + BAR.behind);
+    const elite = state.enemies.filter((e) => e.form === 'elite');
+    expect(elite).toHaveLength(1);
+    const model = new SceneModel();
+    model.reset();
+    state.clock.tick = 0;
+    model.tick(state, []);
+    state.clock.tick = tick;
+    state.clock.wave = tick;
+    state.run.gateTick = tick;
+    model.tick(state, []);
+    const rows = model.list(state, 1);
+    const bars: WorldItem[] = [];
+    for (const row of rows) if (row.kind === 'health') bars.push({ ...(row as unknown as WorldItem) });
+    expect(bars).toHaveLength(1);
+    const bar = bars[0]!;
+    expect(bar.id).toBe(elite[0]!.id);
+    // The painted line: the ring's outer radius grown by the paint's outset, by its name.
+    const ring = packRing(at[0]!.x, at[0]!.y);
+    const line = ring.rOuter + settingNumber('mark_paint_outset_L');
+    // The line passes the mark's middle nearer than the body's own radius: it runs through the mark.
+    expect(Math.abs(Math.hypot(bar.x - ring.x, bar.y - ring.y) - line)).toBeLessThan(elite[0]!.radius);
+    // A plain body stands where the mark is, and one farther along the line than the mark.
+    const plain = state.enemies.filter((e) => e.form === 'regular');
+    expect(plain.some((e) => Math.abs(e.pos.y - bar.y) <= BAR.apart * e.radius)).toBe(true);
+    expect(plain.some((e) => e.pos.y < bar.y)).toBe(true);
+    for (const e of plain) expect(Math.abs(Math.hypot(e.pos.x - ring.x, e.pos.y - ring.y) - line)).toBeLessThan(e.radius);
   });
 });
