@@ -1,0 +1,125 @@
+// The stills of the map walls on their dev page (walls.ts): a run of the real rules started at the first
+// land's first Walled Courtyard, ridden by the page's own rider (no committed replay) toward the legal
+// ground's upper left corner, the camera laid by the page where addendum 016, rule 1 holds it.
+//   node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright
+//   --in 3.2,2.4     how far inside the corner the rider's goal lies, in L (x, y)     --near 0.3
+//   --seconds 40     the most seconds of the rules' clock the ride may take           --seed 20261202
+//   --no-walls       the stand-ins and the door alone (before a working picture exists)
+// THIS RUNS ONLY ON A TREE THAT HOLDS SCENE 32 (the scene's names of a map wall): a scratch merge that is
+// never pushed. It packs assets-src/ into out/work/floors/assets/ (never public/assets/), and the WORKING
+// walls (assets-src/walls-la1/part.dev.json, which no pack of the game reads) from a copy under
+// out/work/floors/walls-src/ into out/work/floors/assets-walls/. The stills go to out/work/floors/walls/
+// (git ignores it), with FACTS.json. For each window three stills at one tick: the level on its stand-ins;
+// through the door (the floor and the pillars painted, the walls the scene's stand-in); with the working walls.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { launch, pngBytes } from '../../../../tools/browser.mjs';
+
+const a = args();
+const cfg = config();
+const ALL = Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
+const names = typeof a.windows === 'string' ? a.windows.split(',') : ALL;
+for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`walls still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
+const inside = typeof a.in === 'string' ? a.in.split(',').map(Number) : [3.2, 2.4];
+const near = typeof a.near === 'string' ? Number(a.near) : 0.3;
+const seconds = typeof a.seconds === 'string' ? Number(a.seconds) : 40;
+const PACK_OUT = 'out/work/floors/assets';
+const WALLS_SRC = 'out/work/floors/walls-src';
+const WALLS_OUT = 'out/work/floors/assets-walls';
+const WALLS_PART = 'assets-src/walls-la1';
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/walls';
+const PAGE = '/tests/world/floors/dev/walls.html';
+const withWalls = !a['no-walls'] && existsSync(at(`${WALLS_PART}/part.dev.json`));
+
+function pack(extra) {
+  const r = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), ...extra], { cwd: ROOT, encoding: 'utf8' });
+  process.stdout.write(r.stdout.split('\n').slice(-2).join('\n'));
+  if (r.status !== 0) { process.stderr.write(r.stdout + r.stderr); process.exit(1); }
+}
+pack(['--out', PACK_OUT]);
+let wallsPack = null;
+if (withWalls) {
+  // The working manifest is a part.json in everything but its name: copied under out/ with the files it names.
+  const manifest = JSON.parse(readFileSync(at(`${WALLS_PART}/part.dev.json`), 'utf8'));
+  wallsPack = manifest.pack;
+  rmSync(at(WALLS_SRC), { recursive: true, force: true });
+  mkdirSync(at(`${WALLS_SRC}/${manifest.part}`), { recursive: true });
+  cpSync(at(WALLS_PART), at(`${WALLS_SRC}/${manifest.part}`), { recursive: true, filter: (src) => !/\/(proof|prompts|__pycache__)(\/|$)/.test(src) });
+  writeFileSync(at(`${WALLS_SRC}/${manifest.part}/part.json`), JSON.stringify(manifest, null, 2));
+  rmSync(at(WALLS_OUT), { recursive: true, force: true });
+  pack(['--src', WALLS_SRC, '--out', WALLS_OUT]);
+}
+
+const server = await createServer({
+  configFile: false, root: ROOT, logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+  optimizeDeps: { entries: ['tests/world/floors/dev/walls.html'] },
+  cacheDir: at('out/work/floors/.vite-walls'),
+});
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+let failed = false;
+const facts = [];
+try {
+  mkdirSync(at(OUT), { recursive: true });
+  for (const name of names) {
+    const { width, height } = cfg.windows[name];
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const outside = [], errors = [];
+    // Nothing is asked of another site: a request that is not to this server is refused and counted.
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+      outside.push(url);
+      return route.abort();
+    });
+    page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + PAGE);
+    await page.waitForFunction(() => Boolean(window.wallsDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the walls page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    const started = await page.evaluate(([s]) => window.wallsDev.startRun('computer', s), [seed]);
+    const got = await page.evaluate(([x, y, n, sec]) => window.wallsDev.rideToCorner(x, y, n, sec), [inside[0], inside[1], near, seconds]);
+    if (got.end !== 'reached') { failed = true; console.error(`walls still: ${name}: the rider did not reach his place (${got.end})`); }
+    const held = await page.evaluate(() => window.wallsDev.hold(true));
+    const shots = [];
+    shots.push(['stand-ins', await page.evaluate(() => ({ counts: window.wallsDev.show(0.5), url: window.wallsDev.png(0.5) }))]);
+    errors.length = 0;
+    const door = await page.evaluate(([b]) => window.wallsDev.world(b), [`/${PACK_OUT}/`]);
+    if (!door.ready || !door.stood || !door.ground || door.wall || door.faults.length) { failed = true; console.error(`walls still: ${name}: the door: ${JSON.stringify(door)}`); }
+    shots.push(['through the door', await page.evaluate(() => ({ counts: window.wallsDev.show(0.5), url: window.wallsDev.png(0.5) }))]);
+    let walls = null;
+    if (withWalls) {
+      walls = await page.evaluate(([b, p]) => window.wallsDev.walls(b, p), [`/${WALLS_OUT}/`, wallsPack]);
+      if (!walls.stood || !walls.wall) { failed = true; console.error(`walls still: ${name}: the working walls: ${JSON.stringify(walls)}`); }
+      shots.push(['working walls', await page.evaluate(() => ({ counts: window.wallsDev.show(0.5), url: window.wallsDev.png(0.5) }))]);
+    }
+    for (const [kind, shot] of shots) {
+      const bytes = pngBytes(shot.url);
+      const file = `${OUT}/walls-${name}-${kind.replace(/ /g, '-')}.png`;
+      writeFileSync(at(file), bytes);
+      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, held, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, sha256: createHash('sha256').update(bytes).digest('hex') });
+      console.log(`walls still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standIns}`);
+    }
+    console.log(`walls still: ${name}: laid by the page (STATED until read from the still): ${JSON.stringify(held)}`);
+    if (errors.length) { failed = true; console.error(`walls still: errors of the page at ${name}: ${errors.join(' | ')}`); }
+    console.log(`walls still: ${name}: requests to another site: ${outside.length}`);
+    if (outside.length) failed = true;
+    await context.close();
+  }
+  const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}`, tree, browser: version, drawing, stills: facts }, null, 2));
+  console.log(`walls still: ${version}, ${drawing}; the tree ${tree}`);
+} catch (e) {
+  failed = true;
+  console.error(`walls still: ${e.message}`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+process.exit(failed ? 1 : 0);

@@ -153,3 +153,20 @@ export const BREAK = { burstShare: 0.2, fadeShare: 0.5 } as const;
  * than the stone, so that it darkens the grass at its foot and is not seen as a shape of its own.
  */
 export const SOLID_SHADOW = { wide: 1.15 } as const;
+
+/**
+ * The map walls of land 1 (kit/addenda/016-the-hold-under-the-strip.md, rule 6; game-plan/BALANCE-feel.md
+ * l.175; kit/02-SUBJECT.md l.21). WORKING picks of the floors' builder for the first sheet (the lead's order
+ * of Dec 4, 2026, 1:06 AM MT): nothing here is in the game until the lead's word on the sheet and the
+ * manager's on the look. No depth of a wall is typed: the scene gives each wall's depth with its item, the
+ * pictures' sizes are the pack's.
+ *  - `tuft`: the small things at a wall's foot (the kept floor's own stones and flowers, pack la1): one cell
+ *    of `cellL` along the wall holds one at most, `share` of the cells do, and it lies at most `outL` into
+ *    the field from the foot line, past `inShare` of its own depth. By eye beside the approved LA1, where loose blocks and flowers lie at the
+ *    feet of its ruins.
+ *  - `seamSalt`: the salt of the tufts' hash, so that they are not the floor's own cells.
+ */
+export const WALL_LOOK = {
+  tuft: { cellL: 1.6, share: 0.55, outL: 0.22, inShare: 0.3, frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'flowers_violet', 'flowers_yellow'] },
+  seamSalt: 0x77a11,
+} as const;
