@@ -190,7 +190,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 4, 2026, 1:20 AM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set sample`, recorded again: the data set is the one of the replays before (6bdb4e7aedb4), the build moved from 181b2a8c to aaf5167c; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 1:37 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set sample`, recorded again: the data set moved from 6bdb4e7aedb4 to 882170ab990b, the build moved from aaf5167c to 3957cd33; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "land-1": {
       "name": "Borderland Keep",
@@ -641,7 +641,7 @@
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 4, 2026, 1:20 AM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set rider`, recorded again: the data set is the one of the replays before (6bdb4e7aedb4), the build moved from 181b2a8c to aaf5167c; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 1:37 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set rider`, recorded again: the data set moved from 6bdb4e7aedb4 to 882170ab990b, the build moved from aaf5167c to 3957cd33; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "arsenal": {
       "name": "The arsenal",
@@ -691,7 +691,7 @@
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 4, 2026, 1:20 AM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set arsenal`, recorded again: the data set is the one of the replays before (6bdb4e7aedb4), the build moved from 181b2a8c to aaf5167c; views moved: still1: seed 20261202 to 20261203, second 698.383 to 443.367, limit A LIMIT: the kit's word is several (kit/02-SUBJECT.md l.151) and this ride shows 2 evolved weapons at once, never 3. to none, replay judged/la1-1-none-seed-20261202-wide.json to judged/la1-1-none-seed-20261203-wide.json. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261203, rider none) and still2 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 1:37 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set arsenal`, recorded again: the data set moved from 6bdb4e7aedb4 to 882170ab990b, the build moved from aaf5167c to 3957cd33; every view was found again by its rule where it stood. By the manager's ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT), still1 (seed 20261203, rider none) and still2 (seed 20261203, rider none) ride apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "screens-run": {
       "name": "The screens of a run",
@@ -742,7 +742,7 @@
           "replay": "judged/la1-1-none-seed-20261202-wide.json"
         }
       },
-      "viewsNote": "Set Dec 4, 2026, 1:20 AM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set screens-run`, recorded again: the data set is the one of the replays before (6bdb4e7aedb4), the build moved from 181b2a8c to aaf5167c; views moved: clip: second 550.417 to 675.8. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 1:37 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set screens-run`, recorded again: the data set moved from 6bdb4e7aedb4 to 882170ab990b, the build moved from aaf5167c to 3957cd33; every view was found again by its rule where it stood. By the manager's ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT), clip moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling's reason: a clip that shares its twenty seconds with the rider's shows the judge one thing twice; the move is logged as that ruling's. First values: they may move until the unit's first round, not after."
     },
     "screens-menus": {
       "name": "The menu screens",
@@ -797,7 +797,7 @@
           "waitsOn": "the capture agent: the view tool draws a clip from a replay alone, and a clip of the menus (from Main through the World map and the Land view into a level) is not built"
         }
       },
-      "viewsNote": "Set Dec 4, 2026, 1:20 AM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set screens-menus`. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 1:37 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set screens-menus`. First values: they may move until the unit's first round, not after."
     },
     "game": {
       "name": "The whole game",
@@ -849,7 +849,7 @@
           "replay": "judged/la1-1-none-seed-20261202-phone-upright.json"
         }
       },
-      "viewsNote": "Set Dec 4, 2026, 1:20 AM MT on the data set 6bdb4e7aedb4 by `node tools/judged.mjs --set game`, recorded again: the data set is the one of the replays before (6bdb4e7aedb4), the build moved from 181b2a8c to aaf5167c; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
+      "viewsNote": "Set Dec 4, 2026, 1:37 AM MT on the data set 882170ab990b by `node tools/judged.mjs --set game`, recorded again: the data set moved from 6bdb4e7aedb4 to 882170ab990b, the build moved from aaf5167c to 3957cd33; every view was found again by its rule where it stood. First values: they may move until the unit's first round, not after."
     },
     "film": {
       "name": "The showcase film",

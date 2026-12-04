@@ -5,10 +5,18 @@
 // test is made from them.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { FIRST_SECOND, GATE_TIME, INPUTS, REAL_FRAMES, SEAM, WINDOWS, framePauses, framesGreen, framesLine, framesOfGate, framesScript, framesVerdict, gatePairs } from '../../tools/playproof.mjs';
 import { frameStallPauseS } from '../../src/data/index';
 import { buildData } from '../../src/sim/index';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests read carried files (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 for such a test, none on the
+ * runner's own limit).
+ */
+const READ_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '..', '..');
 const hz = buildData().stepHz;

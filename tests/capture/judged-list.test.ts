@@ -3,9 +3,17 @@
 // the count of the views set. No browser, no ride: a view's replay is a made-up one here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { COLUMNS, NOT_SET, SETTER, WAY_OUT_COLUMNS, countLine, endWords, judgedRows, judgedText, rowCells, viewWord, wayOutLines } from '../../tools/lib/judged-list.mjs';
 import { configWindows, viewLacks, kindOf } from '../../tools/lib/views-read.mjs';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests read carried files (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 for such a test, none on the
+ * runner's own limit).
+ */
+const READ_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '../..');
 type View = Record<string, unknown> | null;
