@@ -2,6 +2,25 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE GATES LANDED: THE FINAL FOR THE LARGER TRIAL ON A SIDE BRANCH; MAIN MERGED HERE (Dec 4, 2026, 10:43 AM MT)
+
+THE LEAD, 10:30 AM MT: main = c4e49921 (the gates); every owner of a listed rev merges it, tsc, the quick list
+alone, and mails the final full sha by 11:15 AM with a line on the stored rides. My listed rev is 499bb7735.
+
+FINAL, mailed 10:37 AM MT: 537870862531e378b6a814da1f792942486b66ea on `agent/screens-3-t39` = 499bb7735 + a
+merge of main c4e499211, nothing else. PICK: a side branch, because the head of agent/screens-3 holds BESIDE
+613b46bfe (taken for the trial AFTER the larger one) and G's agent/screens-mouse 71a53652; neither is in the
+larger trial's list. MEASURED on 53787086, niced, alone, 10:31:30 to 10:36:11 AM MT: tsc 0; quick list 177
+files passed of 177; 1,936 passed, 2 skipped; build 0 (3,610 files, 101,289,560 B); hostcheck PASS. No whole
+run on it. Stored rides: none moved, by `git diff --name-only origin/main 53787086`: 274 paths, 0 under
+src/sim, src/data, src/engine, src/scenes, replays, bots, tests/sim. NOT RUN: npm run replay. 499bb7735 and
+095ba894d are ancestors of G's rev O 2b5696b2 (MEASURED by git merge-base --is-ancestor).
+
+THIS BRANCH: main c4e499211 merged (d01d5e743). MEASURED on d01d5e743, niced, alone, 10:37:13 to 10:41:59 AM
+MT: tsc 0; quick list 184 files, 182 passed, 2 failed; 1,965 passed, 2 failed, 2 skipped; build 0 (3,640
+files, 101,528,684 B); hostcheck PASS. The 2 red are the same two of G's rev N that wait for the sheets' pack
+(bar-kinds "the pack holds ...", lay-units "the committed register ..."); this main does not hold that pack.
+
 ## THE NAMES OVER A LINE'S END, THE PAGE BESIDE THE RECORD'S PICTURE; G'S MOUSE LESSONS MERGED WITH TWO ROWS (Dec 4, 2026, 8:46 AM MT)
 
 THE LEAD, 8:05 AM MT: BESIDE 613b46bfe is TAKEN for the trial after the larger one; of the 477 names over a
