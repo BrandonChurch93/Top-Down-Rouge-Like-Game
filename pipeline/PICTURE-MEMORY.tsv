@@ -58,8 +58,8 @@ base	assets/items/stormward_snares.webp	432	432	746496	0
 base	assets/items/the_wild_hunt.webp	432	432	746496	0
 base	assets/items/thunder_bell.webp	317	383	485644	0
 base	assets/items/unbroken_charge.webp	432	432	746496	0
-LA1	assets/la1/la1-0.webp	4096	4004	65601536	0
-LA1	assets/la1/la1-1.webp	4096	3760	61603840	0
+LA1	assets/la1/la1-0.webp	4096	3984	65273856	0
+LA1	assets/la1/la1-1.webp	4096	2924	47906816	0
 LA1	assets/la1/la1-2.webp	1094	1094	4787344	0
 base	assets/ui/icon/apple-touch-icon.png	180	180	129600	0
 base	assets/ui/icon/favicon-16.png	16	16	1024	0
@@ -260,7 +260,7 @@ menus	assets/ui/kit/well.art.locked.png	564	540	1218240	231982
 base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	base	197 files	151.5 MB
 # sum	menus	55 files	28.2 MB
-# sum	LA1	3 files	132.0 MB
+# sum	LA1	3 files	118.0 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
 # sum	LA4	0 files	0.0 MB
@@ -269,4 +269,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240	0
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
 # kept	the files of the menus, as fetched	55 files	7.5 MB
-# peak	the base, the kept bytes of the menus' files and LA1	291.0 MB	of 300 MB
+# peak	the base, the kept bytes of the menus' files and LA1	277.0 MB	of 300 MB
