@@ -10,6 +10,9 @@
 //                 'cross' (as 'meet', and across the lane of the part named, so that its second cut is in range);
 //   load()        the game's own way in: `installBodies()` names the painters and the sheets' `enter` loads the
 //                 packs that the sheets' packer made of assets-src/ (here from out/work/bodies/pack/);
+//   floorOn()     the game's own painted floor too (`paintFloors` of src/world/floors, read and not written here):
+//                 the page leaves the ground to the scene's stand-in until this is called, so that a body's
+//                 strips stand on the page's flat ground; the proofs on the level's floor call it;
 //   paint(mode)   the painted bodies' lines in the register: 'off', 'on' (what the rules say today: a body
 //                 moves, and flashes when hit), 'hook' (the page itself says when each body plays its
 //                 card's attack, on the card's times, until R7 of kit/REQUESTS.md brings the state from the rules)
@@ -28,6 +31,7 @@ import type { CapRowName, EnemyForm, InputBody, Sim, State } from '../../../sim/
 import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
+import { paintFloors } from '../../floors/index';
 import type { FrameBook } from '../regular';
 import { catalogue, enemyAttackNumber } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
@@ -109,6 +113,9 @@ const handing = (p: WorldPainter): WorldPainter => (it, s) => {
   const { veteran, ...more } = hands;
   p(veteran === true && it.form === 'elite' ? { ...it, flags: it.flags | FLAG.veteran } : it, Object.keys(more).length ? { ...s, ...more } : s);
 };
+
+/** The game's own painted floor, as the app's `install` names it (src/world/index.ts): for the stills of a proof that stands on the level's floor. */
+function floorOn(): void { paintFloors(); }
 
 /** 'off' takes the bodies' lines out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's; 'bare' the game's with no outline pair. */
 function paint(mode: 'off' | 'on' | 'hook' | 'bare', page: PageHands = {}): void {
@@ -764,7 +771,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, paint, laid, strip, iceStill, iceCost, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, where, show, png,
+  load, floorOn, paint, laid, strip, iceStill, iceCost, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

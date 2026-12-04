@@ -40,6 +40,8 @@
 //   --ring                 with --rim: on the floors the veteran's ring as built beside the letter's (laid by the page), and
 //                          where <folder>/floors.json names `<window>@zoom`, the veteran at the px a L of a ring's zoom
 //   --floor                instead of the stills: the game's own window at the run's first tick, a window a file (FLOOR.json)
+//   --floor painted        the same with the game's own painted floor named too (bodiesDev.floorOn: `paintFloors` of
+//                          src/world/floors, as the app's install names it): floor-painted-<window>.png, FLOOR-PAINTED.json
 //   --frozen 100           instead of the stills: the run from its start with the starter that chills (--starter, the
 //                          Longbow where none is given), the page's rider kept alive (--meet: the meeting rider); ride to that second, then on to
 //                          the first painted body the rules hold frozen well inside the view: a still with the painter on
@@ -141,9 +143,10 @@ try {
     if (a.floor !== undefined) {
       // The level's own floor: the game's own window at the run's first tick, painter on (land 1's ground as
       // the scene draws it), for the proofs that set a body on the floor of the built level (FLOOR.json).
-      const cam = await page.evaluate(() => { const got = window.bodiesDev.rideTo(0); window.bodiesDev.paint('on'); return got; });
+      const painted = a.floor === 'painted';
+      const cam = await page.evaluate((on) => { if (on) window.bodiesDev.floorOn(); const got = window.bodiesDev.rideTo(0); window.bodiesDev.paint('on'); return got; }, painted);
       const url = await page.evaluate(() => window.bodiesDev.png(0));
-      const file = `${OUT}/floor-${name}.${STILL_KIND}`;
+      const file = `${OUT}/floor-${painted ? 'painted-' : ''}${name}.${STILL_KIND}`;
       floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, url) });
       console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
@@ -407,7 +410,7 @@ try {
   }
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
   if (typeof a.probe === 'string') writeFileSync(at(`${OUT}/PROBE.json`), JSON.stringify({ browser: version, drawing, seed, rider: RIDER, keptAlive: MEET, seconds: probes }, null, 2) + '\n');
-  else if (a.floor !== undefined) writeFileSync(at(`${OUT}/FLOOR.json`), JSON.stringify({ browser: version, drawing, seed, stills: floorStills }, null, 2) + '\n');
+  else if (a.floor !== undefined) writeFileSync(at(`${OUT}/FLOOR${a.floor === 'painted' ? '-PAINTED' : ''}.json`), JSON.stringify({ browser: version, drawing, seed, painted: a.floor === 'painted', stills: floorStills }, null, 2) + '\n');
   else if (typeof a.rim === 'string') writeFileSync(at(`${OUT}/RIM.json`), JSON.stringify({ browser: version, drawing, thin: String(a.thin), floors: `${a.rim}/floors.json`, packPxPerL: pack.pxPerL, stills: rims }, null, 2) + '\n');
   else if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');
   else if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: RIDER, keptAlive: MEET, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');

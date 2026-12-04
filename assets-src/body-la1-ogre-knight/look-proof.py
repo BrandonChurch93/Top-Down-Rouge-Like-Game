@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
 """The look of the Ogre-Knight (`enemy_la1_ogre_knight`, EN1-3) before any sheet of keys (the lead's order of
 Dec 4, 2026, 7:23 and 7:27 AM MT: "the look first, ONE take a body, at the game's size on land 1's floor beside
-its approved cut, and to me before any sheet of keys").
+its approved cut, and to me before any sheet of keys"; and of 8:04 AM MT: "The next stands on land 1's painted
+floor as the game draws it today (the palest and the darkest place)").
 
-Run: python3 assets-src/body-la1-ogre-knight/look-proof.py <take under original/> [<floors.json of land 1's floor>]
+Run: node src/world/bodies/dev/still.mjs --seed 20261202 --floor painted
+     python3 assets-src/body-la1-ogre-knight/look-proof.py <the newest take under original/> [<an older take> ...]
 
-One sheet (JPEG, quality 92, the legend on the picture). A row a window (wide, iPad, upright phone, sideways
-phone), every figure at 100 percent of that window on a cut of the game's own floor of land 1 (the cuts the
-ring's sheet was laid on: `still.mjs --floor`, then `ring-proof.py floors`): first the approved figure EN1-3 at
-the plan's drawn length of its size row, then every figure of the take, left to right as the tool drew them,
-all scaled by ONE factor: the one that brings the take's first figure (asked as an unchanged copy of EN1-3) to
-the approved figure's length. Under the rows the wide window's row again at 300 percent, nearest pixel.
+One sheet (JPEG, quality 92, the legend on the picture). Two rows a window (wide, iPad, upright phone, sideways
+phone), every figure at 100 percent of that window on a cut of land 1's painted floor as the game's own window
+draws it at the run's first tick (`still.mjs --floor painted`: FLOOR-PAINTED.json), the first row on the palest
+place of that window's still and the second on its darkest (the mean linear luminance of every cell-sized cut,
+those that touch the knight's stand-in in the middle left out): first the approved figure EN1-3 at the plan's
+drawn length of its size row, then every figure of the newest take, left to right as the tool drew them, all
+scaled by ONE factor: the one that brings the take's first figure (asked as an unchanged copy of EN1-3) to the
+approved figure's length. Under them the wide window's rows again at 300 percent, nearest pixel: the newest
+take on both places, then each older take on the palest.
 
 No size is typed: the drawn length is read from the plan's table in src/data (BALANCE-feel, `Drawn length (L)`,
 the row Heavy: a `Size: 1.4x` regular uses the Heavy row, BALANCE-feel.md l.244), the pixels a L from the
-floors' own file. PROVED before the sheet is written: the approved figure's painted length is the plan's within
-a pixel in every window; the take holds the count of figures asked; no two figures of the take are one picture.
-The figures hold no word; the words are the legend's.
+stills' own file. PROVED before the sheet is written: the approved figure's painted length is the plan's within
+a pixel in every window; each take holds the count of figures asked; no two figures of the takes are one
+picture; the palest place and the darkest are not one. The figures hold no word; the words are the legend's.
 """
 import json, os, sys
 from PIL import Image
@@ -35,9 +40,32 @@ ZOOM = 3
 SPECK = 0.02       # a piece smaller than this share of the largest is dust of the tool, not a figure
 FOOT = 0.86        # where the feet stand down a floor cell, as a share of its height: the sheet's own layout
 ROOM = 1.5         # a cell is this many drawn lengths wide and tall
-# The sideways phone's own cut of the floor holds a piece of the knight's stand-in; it has the upright phone's
-# pixels a L and zoom (checked below), so its row stands on the upright phone's cut.
-FLOOR_OF = {'phoneSideways': 'phoneUpright'}
+STEP = 0.25        # the cuts searched for the palest and the darkest place lie this share of a cell apart
+CLEAR_L = 2.0      # no cut nearer than this many L to the still's middle on both axes: the knight's stand-in and his marks stand there
+STILLS = 'out/work/bodies/FLOOR-PAINTED.json'
+
+
+def luminance(a):
+    """The mean linear luminance of a cut (sRGB to linear, Rec. 709 weights)."""
+    c = a.astype(np.float64) / 255
+    lin = np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+    return float((lin @ np.array([0.2126, 0.7152, 0.0722])).mean())
+
+
+def places(still, side, px_l):
+    """The palest and the darkest cut of `side` px of a still of the game's window, the knight's stand-in left out."""
+    a = np.asarray(still)
+    h, w = a.shape[:2]
+    step = max(1, round(side * STEP))
+    clear = CLEAR_L * px_l
+    rows = []
+    for y in range(0, h - side + 1, step):
+        for x in range(0, w - side + 1, step):
+            if x < w / 2 + clear and x + side > w / 2 - clear and y < h / 2 + clear and y + side > h / 2 - clear:
+                continue
+            rows.append((luminance(a[y:y + side, x:x + side]), x, y))
+    rows.sort()
+    return {'palest': rows[-1], 'darkest': rows[0]}, len(rows)
 
 
 def plan_length():
@@ -88,63 +116,81 @@ def row_of(cells):
 
 
 def main():
-    take = sys.argv[1]
-    floors = json.load(open(sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, 'out/work/bodies/ring-floors/floors.json')))
+    takes = sys.argv[1:]
+    if not takes:
+        sys.exit('Name the newest take under original/, then any older take')
+    stills = {st['window']: st for st in json.load(open(os.path.join(ROOT, STILLS)))['stills']}
     approved = S.trimmed(Image.open(os.path.join(HERE, 'passed-in', f'{REF}-crop-alpha.png')))
     upright = approved.height >= approved.width
-    figs = figures(os.path.join(HERE, take))
-    print(f'MEASURED {take}: {len(figs)} figures, asked {ASKED}; at the tool\'s size: ' + ', '.join(f'{f.width}x{f.height}' for f in figs))
-    if len(figs) != ASKED:
-        sys.exit(f'STOPPED, no sheet written: the take holds {len(figs)} figures, {ASKED} were asked')
-    kinds = {f.tobytes() for f in figs}
-    print(f'MEASURED {take}: {len(figs)} figures, {len(kinds)} different pictures')
-    if len(kinds) != len(figs):
-        sys.exit('STOPPED, no sheet written: two figures of the take are one and the same picture')
+    figs, kinds = {}, set()
+    for take in takes:
+        figs[take] = figures(os.path.join(HERE, take))
+        print(f'MEASURED {take}: {len(figs[take])} figures, asked {ASKED}; at the tool\'s size: ' + ', '.join(f'{f.width}x{f.height}' for f in figs[take]))
+        if len(figs[take]) != ASKED:
+            sys.exit(f'STOPPED, no sheet written: {take} holds {len(figs[take])} figures, {ASKED} were asked')
+        kinds |= {f.tobytes() for f in figs[take]}
+    count = sum(len(f) for f in figs.values())
+    print(f'MEASURED the takes: {count} figures, {len(kinds)} different pictures')
+    if len(kinds) != count:
+        sys.exit('STOPPED, no sheet written: two figures of the takes are one and the same picture')
     drawn_l = plan_length()
-    first = figs[0].height if upright else figs[0].width
-    rows, said, sizes = [], [], {}
+    rows, bigs, said, sizes = [], {}, [], {}
     for w, words in S.WINDOWS.items():
-        f = floors[w]['land1']
-        px_l, zoom = f['pxPerL'], f['zoom']
+        st = stills[w]
+        px_l, zoom = st['pxPerL'], st['zoom']
         want = drawn_l * px_l
-        lent = floors[FLOOR_OF.get(w, w)]['land1']
-        if round(lent['pxPerL'], 2) != round(px_l, 2) or lent['zoom'] != zoom:
-            sys.exit(f'STOPPED, no sheet written: the floor lent to {w} is cut at another size')
-        floor = Image.open(os.path.join(ROOT, lent['file'])).convert('RGB')
-        ground = tuple(int(v) for v in np.asarray(floor).reshape(-1, 3).mean(axis=0))
-        ref, got = S.at_length(approved, want, upright, ground, f'{NAME}, {w}')
-        k = want / first
-        scaled = [g.resize((max(1, round(g.width * k)), max(1, round(g.height * k))), Image.LANCZOS) for g in figs]
         side = round(want * ROOM)
-        cells = [cell(floor, ref, side)] + [cell(floor, g, side) for g in scaled]
-        rows.append(row_of(cells))
-        sizes[w] = {'pxPerL': px_l, 'zoom': zoom, 'planPx': round(want, 1), 'approvedPx': got, 'takePx': [[g.width, g.height] for g in scaled]}
-        said.append(f'{words} ({px_l:.2f} px a L, zoom {zoom:.2f}): the plan\'s {want:.1f} px, the approved figure painted {got} px')
+        still = Image.open(os.path.join(ROOT, st['file'])).convert('RGB')
+        found, cuts = places(still, side, px_l)
+        if found['palest'][1:] == found['darkest'][1:] or not found['palest'][0] > found['darkest'][0]:
+            sys.exit(f'STOPPED, no sheet written: {w}: the palest place and the darkest are one')
+        floors = {k: still.crop((x, y, x + side, y + side)) for k, (_, x, y) in found.items()}
+        ground = tuple(int(v) for v in np.asarray(floors['palest']).reshape(-1, 3).mean(axis=0))
+        ref, got = S.at_length(approved, want, upright, ground, f'{NAME}, {w}')
+        scaled = {}
+        for take in takes:
+            k = want / (figs[take][0].height if upright else figs[take][0].width)
+            scaled[take] = [g.resize((max(1, round(g.width * k)), max(1, round(g.height * k))), Image.LANCZOS) for g in figs[take]]
+        for place in ('palest', 'darkest'):
+            cells = [cell(floors[place], ref, side)] + [cell(floors[place], g, side) for g in scaled[takes[0]]]
+            rows.append(row_of(cells))
+            if w == 'wide':
+                bigs[(takes[0], place)] = cells
         if w == 'wide':
-            big = row_of([c.resize((c.width * ZOOM, c.height * ZOOM), Image.NEAREST) for c in cells])
-    width = max(r.width for r in rows + [big])
-    sheet = Image.new('RGB', (width, sum(r.height for r in rows) + big.height), S.BAND)
+            for take in takes[1:]:
+                bigs[(take, 'palest')] = [cell(floors['palest'], ref, side)] + [cell(floors['palest'], g, side) for g in scaled[take]]
+        sizes[w] = {'pxPerL': px_l, 'zoom': zoom, 'planPx': round(want, 1), 'approvedPx': got, 'cellPx': side, 'cutsSearched': cuts,
+                    'floor': {k: {'atPx': [x, y], 'luminance': lum} for k, (lum, x, y) in found.items()},
+                    'still': st['file'], 'stillSha256': st['sha256'],
+                    'takePx': {take: [[g.width, g.height] for g in scaled[take]] for take in takes}}
+        print(f'MEASURED {w}: {cuts} cuts of {side} px searched; the palest at ({found["palest"][1]}, {found["palest"][2]}) of the still, mean linear luminance {found["palest"][0]:.4f}; the darkest at ({found["darkest"][1]}, {found["darkest"][2]}), {found["darkest"][0]:.4f}')
+        said.append(f'{words} ({px_l:.2f} px a L, zoom {zoom:.2f}): the plan\'s {want:.1f} px, the approved figure painted {got} px')
+    big = [row_of([c.resize((c.width * ZOOM, c.height * ZOOM), Image.NEAREST) for c in cells]) for cells in bigs.values()]
+    width = max(r.width for r in rows + big)
+    sheet = Image.new('RGB', (width, sum(r.height for r in rows + big)), S.BAND)
     y = 0
-    for r in rows + [big]:
+    for r in rows + big:
         sheet.paste(r, (0, y))
         y += r.height
     side_word = 'height' if upright else 'width'
-    out = S.legend(sheet, f'{NAME}: the look, ONE take, at the game\'s size on land 1\'s floor beside the approved {REF}', [
-        'ROWS, top to bottom, each at 100 percent of its window: ' + '; '.join(said) + f'. LAST ROW: the wide window\'s row again at {ZOOM}00 percent, nearest pixel.',
-        f'COLUMNS, left to right: the approved {REF} (a cut of the approved sheet EN1, NOT a take); then the {ASKED} figures of the take `{take}` as the tool drew them: the first was asked as an unchanged copy of {REF}, the six after it as the keys of the walk (contact, weight down, passing, and the same three on the other leg).',
-        f'SIZE: the plan\'s drawn length of a `Size: 1.4x` regular is {drawn_l} L, the row {CLASS} (game-plan/BALANCE-feel.md l.238, l.244; read from src/data, not typed), measured along the figure\'s {side_word}; the take is scaled by ONE factor, the one that brings its first figure to that length.',
-        'NOT BUILT: a generated working picture laid on the floor by this script; not cut into keys, in no pack, not in the game. The floor is the game\'s own as it stands today, the scene\'s unpainted stand-in floor (a cut of the dev page\'s still of land 1; the sideways phone\'s row stands on the upright phone\'s cut, the same pixels a L).',
-        f'MEASURED before this sheet was written: the approved figure\'s painted {side_word} is the plan\'s length within 1 px in every window; the take holds {len(figs)} figures of {ASKED} asked, {len(kinds)} different pictures.',
+    older = ''.join(f'; then the older take `{t}` on the palest place' for t in takes[1:])
+    out = S.legend(sheet, f'{NAME}: the look, take `{takes[0]}`, at the game\'s size on land 1\'s painted floor beside the approved {REF}', [
+        'ROWS, top to bottom, TWO a window (the first on the palest place of that window\'s floor, the second on its darkest), each at 100 percent of its window: ' + '; '.join(said) + '.',
+        f'LAST ROWS: the wide window again at {ZOOM}00 percent, nearest pixel: the take `{takes[0]}` on the palest place, then on the darkest{older}.',
+        f'COLUMNS, left to right: the approved {REF} (a cut of the approved sheet EN1, NOT a take); then the {ASKED} figures of the row\'s take as the tool drew them: the first was asked as an unchanged copy of {REF}, the six after it as the keys of the walk (contact, weight down, passing, and the same three on the other leg).',
+        f'SIZE: the plan\'s drawn length of a `Size: 1.4x` regular is {drawn_l} L, the row {CLASS} (game-plan/BALANCE-feel.md l.238, l.244; read from src/data, not typed), measured along the figure\'s {side_word}; each take is scaled by ONE factor, the one that brings its first figure to that length.',
+        'NOT BUILT: generated working pictures laid on the floor by this script; not cut into keys, in no pack, not in the game. THE FLOOR IS BUILT: land 1\'s painted floor as the game\'s own window draws it at the run\'s first tick (seed 20261202), cut at the palest and the darkest place of each window\'s still, the knight\'s stand-in left out.',
+        f'MEASURED before this sheet was written: the approved figure\'s painted {side_word} is the plan\'s length within 1 px in every window; each take holds {ASKED} figures of {ASKED} asked, {len(kinds)} different pictures of {count}; in every window the palest place and the darkest are two places.',
     ])
-    name = f'Dusk Knight - {NAME} look, one take, at the game size on land 1\'s floor beside {REF}, four windows at 100 percent and wide at {ZOOM}00 - {out.width}x{out.height}.jpg'
+    name = f'Dusk Knight - {NAME} look, take {len(takes)}, at the game size on land 1\'s painted floor beside {REF}, four windows at 100 percent and wide at {ZOOM}00 - {out.width}x{out.height}.jpg'
     folder = os.path.join(HERE, 'proof')
     os.makedirs(folder, exist_ok=True)
     for old in os.listdir(folder):
-        if old.startswith(f'Dusk Knight - {NAME} look, one take'):
+        if old.startswith(f'Dusk Knight - {NAME} look, take {len(takes)},'):
             os.remove(os.path.join(folder, old))
     size = S.write(out, os.path.join(folder, name))
-    json.dump({'take': take, 'tree': S.tree(), 'drawnL': drawn_l, 'windows': sizes, 'sheet': name, 'bytes': size},
-              open(os.path.join(folder, 'look-measures.json'), 'w'), indent=1)
+    json.dump({'takes': takes, 'tree': S.tree(), 'drawnL': drawn_l, 'windows': sizes, 'sheet': name, 'bytes': size},
+              open(os.path.join(folder, f'look-measures-take-{len(takes)}.json'), 'w'), indent=1)
     print(f'{name}  {size} bytes')
 
 
