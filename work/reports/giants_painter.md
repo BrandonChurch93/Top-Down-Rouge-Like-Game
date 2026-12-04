@@ -1,5 +1,68 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, GIANTS LAND 1 WHOLE (the Giant Gargoyle Hound and the Giant Battering Rammer painted and built; the Captain's veteran ring by code; land 2's three looks; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 8:29 AM MT of Dec 4 (1,797 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. The code of this rev is 8d94dc280df9e352552a23bd69847b182a24e349; this report is the commit after it and changes no other file. Every take named its model in the call: `gpt_image_2_6_flare`. Every picture here is a working picture: what Brandon has not seen is not approved. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's order of 7:23 AM MT (BUILD-52) and its word of 7:36 AM MT: the Captain's ring by code; land 2's three looks (all three KEPT as working looks, the Wolf as it is, the Treant's shield whole inside the canvas in every sheet of its keys); then the two giants of land 1 whole, shown at the game's size on land 1's painted floor beside the Giant Boar Raider as the game draws it; then land 2's keys.
+- /root/bodies_builder's ask of 8:19 AM MT: my two ice tests hold where the ice lies and not the shapes of its look.
+- /root/phase1_mapper's word of 8:02 AM MT on row O392 of `work/OWED.md` (answered under NOT DONE).
+
+### What this rev holds
+
+- `assets-src/body-la1-giant-gargoyle-hound/` and `assets-src/body-la1-giant-battering-rammer/`: each its takes as the tool gave them under `original/` with their sha256 in `takes.json`, its cut keys, `part.json`, `RECIPE.md`, `make-prompts.py`, a proof sheet of every cut key beside the approved painting. NO LOOK TAKE of either: both giants are painted on the approved sheet EN3 (git blob read by `prepare.py`), so the look is Brandon's own approved painting and every sheet of keys was passed its crop (BUILD-52: `nothing is made again for its own sake`). 25 rows at the end of table Pictures of `ASSETS.md`, one a kept sheet, each saying generated and by which model.
+- `src/world/bodies/big/flanker.ts` (`flankerGiantBody`, the Hound: Cut-in and Pounce Chain, the crouch between pounces, a walk of its own `pace-` under the lope), `charger.ts` (`chargerGiantBody`, the Rammer: Ram and Wall Breaker, the slam), `big.ts` (`BigPace`: a slower gait's keys shown while the body moves no faster than a named speed; an own clip's keys named), `plan.ts` (`giantGait`, `gaitLs`, `walkPoseRate`, `regularOfGiant` reading the gait from the rosters), `keys.json`, `tops.json`, `index.ts` (both in `BODIES` and `TOP_LINES`).
+- `src/world/bodies/big/elite.ts`: the Ironclad Captain's veteran ring by code (O1102), two lines outside his painted rim, under the body; it comes in with the rim on arrival, draws in and goes dark through the key before his death's last, and a body that is not whole wears none. MENDED IN THIS REV: as first built (79e78b6c) the ring grew with the window's width (LR202's letter, 4 and 2 device px in the wide window); `work/manager/BUILD-46.md` l.42, 12 (b) rules `2 px light and 1 px dark in device px in all four windows at zoom 1.00`, so the ring now reads no width of the window. My fault: I built on main's `eliteLines().ring` without reading that ruling; found when the union with the bodies' rev did not compile.
+- `tests/world/bodies/big/`: `giants.test.ts` (new), `keys.test.ts`, `top.test.ts`, `painter.test.ts`, `prepared.test.ts`, `captain.test.ts` (the ring; the ice), all with named limits.
+- The dev page: `dev/book.py` (books a take), `dev/build.py` (cuts the keys), `dev/keys-sheet.py`, `dev/family-sheet.py`, and `still.mjs --beside id:dx:dy,...` with `bigDev.beside()`: further big bodies drawn beside the fight's own, each by its own `bigPainter` through the scene's own sink.
+- Land 2: the three looks under `assets-src/body-la2-giant-{briar-thrall,dire-wolf,barkskin-treant}/original/t1_look.png`, booked kept, one take each.
+
+### The picture of the three giants (how it was drawn, so no one reads more into it)
+
+- `assets-src/body-la1-giant-gargoyle-hound/proof/Dusk Knight - Work In Progress - The three giants of land 1 on its painted floor at the game's size, the Hound and the Rammer drawn beside the Giant Boar Raider's fight, the wide window above 300 percent - 1920x2160.jpg` (1,539,215 B).
+- MEASURED: `node src/world/bodies/big/dev/still.mjs --fight 0 --moment rest::0.5 --nth seen --beside enemy_la1_giant_gargoyle_hound:2.5:0,enemy_la1_giant_battering_rammer:1.2:2.3` on 51f1cef6 in Chromium 159.0.8154.6 (software drawing): the committed replay `la1-1-none-seed-0` played to the Giant Boar Raider's fight, step 18599, tick 18339, the Boar in its rest, the wide window 1920x1080 at 64.92 px a L (the view the game holds there). The floor, the knight, the ring of the fight, the bars and the Boar are the game's own picture.
+- The Hound and the Rammer are NOT placed by the rules: the page draws them in their rest, 2.5 L to the right of the Boar and 1.2 L right, 2.3 L below it, by the same painter and the same sink, from a pack made of `assets-src/` under `out/` (Q1's committed pack does not hold the two parts yet). So size, floor, outline, shadow and scale are the game's; where they stand and that three giants stand in one fight is the page's.
+- The lower half is the part 640x360 at (800, 400) of the same pixels, three times, nearest pixel.
+
+### MEASURED
+
+- On 8d94dc28 (in my worktree, a real node_modules): tsc exit 0; `npx vitest run tests/world/bodies/big`: 9 files passed, 153 passed, 6 skipped (the three committed-sheet checks of `top.test.ts` for each new giant, skipped until Q1's pack holds the parts).
+- RED CONTROL of the ring's mend: the ring made to read the window's width again, `captain.test.ts` 1 failed of 27; restored, 27 passed.
+- The ring's proof made again by `dev/ring.mjs` and `dev/ring-proof.py`: in the wide window at 100 percent the ring lays 404 px of paint on what is ground without it (1,174 before the mend), on the upright phone 416 px (as before); the script's proof that the three cells stand apart passed.
+- The union with the bodies' rev, in a scratch worktree, NOT committed and NOT pushed (8d94dc28 merged with origin agent/world-bodies e532e1f400aff4b785c89661debac15df6509457, which is not on main): tsc exit 0; `tests/world/bodies/big` with `tests/world/bodies/frozen.test.ts`: 10 files passed, 175 passed, 6 skipped. Before the mend the same union did not compile (`ringScreenWidthPx`, `ringPxAt`, `phoneWidthPx` are gone from the bodies' plan.ts at 9fc3e0a5) and 8 ring tests were red.
+- The two ice tests (`painter.test.ts`, `captain.test.ts`) read the bodies' `icedBox()` where the ice's module says it and the block's middle and width without the ice's margin where it does not: green on main's ice (this branch) and on e532e1f4's (the union). On the crystals: UNKNOWN, they are not built.
+- `node tools/marks.mjs`: PASS, 424 pictures read, 419 named by a row, 5 with none (takes not kept).
+- Keys: the Hound 37 of 37 cut (14 takes made, 13 kept: the flinch twice, take 1's snout cut by the right edge); the Rammer 35 of 35 (16 made, 12 kept: the Ram strike, the Wall Breaker tell, the Wall Breaker strike and the death twice each). Two calls of the tool gave no picture and are no takes. `make-prompts.py` of both run again: the same bytes.
+- The whole `npm test` on 11883482772959b569442dfb7f53be0f3f339794 (the merge of main 5a9039bf, before land 1's code), main clone, 7:40 to 8:07 AM MT, 1,596.84 s: exit 1; 882 of 883 files passed; 13,230 passed, 1 failed, 6 expected fail, 51 skipped, 12 todo. The one red: `tests/sim/boss/clear-marks.test.ts`, "land 3, a Lingering Bile on the field when the warning starts", timed out at the runner's 5,000 ms (not my file; it names no limit). Run again alone at 8:08 AM MT: green, 3 tests, that test 3,231 ms. NOT ALONE: beside it ran 30 calls of the picture tool, short python scripts (prompts, book, build, sheets), `node keys.mjs`, `node tops.mjs` (31 s) and file edits; no Chromium, vitest or tsc.
+- There is NO whole run of c3c50e00: I stopped it at about 7:27 AM MT as not alone. The whole run of this rev's own sha is in the block above this one when it is written, or in my mail.
+
+### PICKS
+
+- Size: each giant's part is sized on `game-plan/BALANCE-feel.md` l.240 (the Giant's drawn length), the Hound on its length nose to tail tip (as the bodies' regular hound part is sized), the Rammer on its height.
+- No plan line dresses a giant's second tell apart from its first: the Hound's raised wings dress the Pounce tell, the Rammer's log in both hands the Wall Breaker's.
+- The death on three painted keys; the card's fourth (`fading`) is code's.
+- The Hound's `pace-` keys (a walk of its own) stand on the lead's gait rule of 6:12 AM MT (in a rest a giant stands or walks at Walk); they give way to the lope's keys midway between Walk and the card's gait (`game-plan/boss-cards/LA1-borderland-keep.md` l.201). The rules walk every giant at Walk in its approach today, so the lope shows only where the rules move it faster.
+- The crouch between pounces is the Cut-in strike's last key held (`LA1-borderland-keep.md` l.208); the Wall Breaker's run is one travel key and its slam the strike's last (l.221's count).
+- The ring: comes in with the rim, draws in and goes dark through the key before the death's last, none on a body not whole (`game-plan/ENEMIES-elites.md` l.24; `game-plan/LEAD-RULINGS.md` l.259; `work/manager/BUILD-46.md` l.42 for its widths).
+- The ring's lines are read as main gives them (a function, asked at no width) and as the bodies' next rev gives them (the list), by one cast in `elite.ts`: so this branch stands on main today and on the union. It goes when the bodies' rev is on main.
+
+### NOT DONE
+
+- The whole `npm test` on this rev's sha: starts after this commit; its line goes to the lead.
+- Q1's pack of the two new parts into `la1` (6 checks of `top.test.ts` skipped until then). Until it lands main draws the scene's stand-in for both.
+- Row O392 of `work/OWED.md` (the Ogre's entry on the upright phone, withdrawn by me until a ride of each window's own shape is measured): THE ROW STANDS AND IS MINE. What is owed: the stills made again on main 5a9039bf (which holds f00e5946) with a ride of each window's own shape. Not begun: the lead's line puts land 1, then land 2's keys, before it.
+- The parts the cards name `Painted apart` are not prepared as layers. The opening of each is one key.
+- No tightening of the giants' tops until the bar's place is ruled. The bar's place over a veteran Captain. Land 3 and on (O1103).
+- The bodies' `bodyTopOf` adds no line for a veteran big elite's ring; the bodies' `bodyOfPlan` throws for `enemy_la1_battering_rammer` (the roster writes its gait under `gait`, not `speed`): both the bodies' files, said to their owner.
+
+### QUESTIONS (each with my pick)
+
+- The Hound sized by its length stands lower beside the Boar than EN3 paints it. My pick: the length, as the regular's.
+- The Wall Breaker's run on one travel pose the whole lane. My pick: the card's count until Brandon sees it move.
+- A hand-in of this branch before the bodies' rev lands: my pick is this sha as it is (it stands on main and on the union).
+
 ## Dec 4, 2026, GIANTS LAND 2 (BUILD-48: the three giants of Blackwood Weald prepared up to the take; branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 7:15 AM MT of Dec 4 (1,723 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 1fb8e6738d48850e30cefc91837827d099248794; this report is the commit after it and changes no other file. NO PICTURE MODEL IS CALLED and no take is made: land 2 is outside the look sample. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
