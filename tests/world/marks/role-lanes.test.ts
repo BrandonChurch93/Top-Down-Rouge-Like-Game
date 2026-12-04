@@ -1,6 +1,8 @@
 // The Stampede's mark as the boss roles hand it (the lead's mail of Dec 3, 2026, 5:49 PM MT: "the Stampede's
 // mark with the roles' agent ... red test first"). The Skylord's dives (card S1 Swoop, both lanes of card S4
-// Cross Swoop) carry the printed footprint of the kind `stampede` (src/sim/boss/skylord.ts, laneMark).
+// Cross Swoop) carry the printed footprint of the kind `stampede` (src/sim/boss/skylord.ts, laneMark); the
+// roles' other lanes with a rectangle of their own (the Skylord's rolling drum of land 4, the Runner's card
+// R3 Wheel and Gore, the Bombardier's card Bo2 Fuse Roll) carry the kind `lane` and are held to the same.
 // BUILD-36 (the manager, Dec 3, 2026, 4:54 PM MT; the lead's mail of 5:01 PM MT): "the paint is the card's
 // rectangle grown by 0.47 L as a true offset with round corners"; "the paint at no time shows less than what
 // hurts".
@@ -16,13 +18,18 @@
 // the card's `wideL`. Every length here but the card's is the test's own and reaches no picture of the game.
 import { describe, expect, it } from 'vitest';
 import type { AnyShape, Hazard } from '../../../src/sim/contract/index';
+import { bombardier } from '../../../src/sim/boss/bombardier';
+import type { BombardierKit } from '../../../src/sim/boss/bombardier';
+import type { Frame, Role, RoleKit } from '../../../src/sim/boss/role';
+import { runner } from '../../../src/sim/boss/runner';
+import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { skylord } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { SceneModel } from '../../../src/scenes/level/model';
 import type { WorldItem } from '../../../src/contracts/world';
 import { paintNumbers } from '../../../src/world/marks/index';
 import { hazard } from '../../../src/world/marks/paint';
-import { roleFixture, tick } from '../../sim/boss/role-helpers';
+import { rideTo, roleFixture, tick } from '../../sim/boss/role-helpers';
 import type { RoleFixture } from '../../sim/boss/role-helpers';
 import { count, recorder } from './raster';
 import type { Part } from './raster';
@@ -138,14 +145,27 @@ function* lattice(l: Line, half: number): Generator<[number, number]> {
 
 interface Seen { lanes: number; previews: number; tells: number; strikes: number; inside: number; hurting: number; faults: string[] }
 
+/** A card of a role whose lane is held to it: where its fight is, its name and width, its footprint's kind. */
+interface Asked<K extends RoleKit> {
+  make: (frame: Frame) => Role<K>;
+  role: Parameters<typeof roleFixture>[1];
+  strong: boolean;
+  /** The land of the fight where the card is a land's own; the data's first fight of the role otherwise. */
+  land?: number;
+  card: (kit: K) => { name: string; wideL: number };
+  footprint: string;
+  /** How far from the boss the rider is kept, where the role strikes a rider who is near; 0: he stands. */
+  near: number;
+}
+
 /**
- * A fight of the Skylord alone on the roles' frame; of the first lanes of the named attack, the pictures of
+ * A fight of a role alone on the roles' frame; of the first lanes of the named attack, the pictures of
  * their tells and strikes as the scene's model lists them and the marks' painter lays them, held to the
  * card. The faults are gathered, a line a kind for a lane's phase, and none is wanted.
  */
-function ride(strong: boolean, pick: (kit: SkylordKit) => { name: string; wideL: number }): Seen {
-  const f = roleFixture<SkylordKit>(skylord, 'Skylord', strong);
-  const card = pick(f.kit);
+function ride<K extends RoleKit>(asked: Asked<K>): Seen {
+  const f = roleFixture<K>(asked.make, asked.role, asked.strong, asked.land);
+  const card = asked.card(f.kit);
   const half = card.wideL / 2;
   const model = new SceneModel();
   const lines = new Map<number, Line | null>();
@@ -158,6 +178,13 @@ function ride(strong: boolean, pick: (kit: SkylordKit) => { name: string; wideL:
     most.set(line, Math.max(most.get(line) ?? 0, by));
   };
   for (let t = 0; t < TICKS; t++) {
+    if (asked.near > 0) {
+      const ring = f.fight.ring!;
+      const dx = ring.x - f.body.pos.x;
+      const dy = ring.y - f.body.pos.y;
+      const d = Math.hypot(dx, dy) || 1;
+      rideTo(f, { x: f.body.pos.x + (dx / d) * asked.near, y: f.body.pos.y + (dy / d) * asked.near });
+    }
     tick(f);
     model.tick(f.state, []);
     const mine = f.state.hazards.filter((h) => h.owner === 'boss' && h.attack === card.name && h.phase !== 'spent' && endsOf(h.shape) !== null);
@@ -189,7 +216,7 @@ function ride(strong: boolean, pick: (kit: SkylordKit) => { name: string; wideL:
         continue;
       }
       if (row.kind !== 'hazard') fault(h, `its row is "${row.kind}", not a hazard's`);
-      if (row.mark !== 'stampede') fault(h, `its row says the footprint "${row.mark}", not "stampede"`);
+      if (row.mark !== asked.footprint) fault(h, `its row says the footprint "${row.mark}", not "${asked.footprint}"`);
       const rec = recorder(1 / 32, f.state.clock.tick + 1);
       hazard({ ...row } as unknown as WorldItem, rec.sink);
       const parts: Part[] = rec.parts;
@@ -228,25 +255,49 @@ function ride(strong: boolean, pick: (kit: SkylordKit) => { name: string; wideL:
   return seen;
 }
 
+/** The rider's place for the Runner's card: near enough that it strikes (as the roles' own test keeps him). */
+const CLOSE = 2.5;
+/** The land whose block rolls (LA4-scorched-wastes.md l.123). */
+const DRUM_LAND = 4;
+
+function held(seen: Seen): void {
+  expect(seen.faults).toEqual([]);
+  expect(seen.lanes).toBe(LANES);
+  expect(seen.tells).toBeGreaterThanOrEqual(LANES);
+  expect(seen.strikes).toBeGreaterThan(LANES);
+  expect(seen.inside).toBeGreaterThan(1000);
+  expect(seen.hurting).toBeGreaterThan(100);
+}
+
 describe('the Stampede\'s mark of the Skylord\'s dives is the card\'s rectangle grown by the outset (BUILD-36)', () => {
   it('S1 Swoop: its tell is the card\'s lane grown with round corners, and its strike is never painted less than it hurts', () => {
-    const seen = ride(false, (kit) => kit.swoop);
-    expect(seen.faults).toEqual([]);
-    expect(seen.lanes).toBe(LANES);
-    expect(seen.tells).toBeGreaterThan(LANES);
-    expect(seen.strikes).toBeGreaterThan(LANES);
-    expect(seen.inside).toBeGreaterThan(1000);
-    expect(seen.hurting).toBeGreaterThan(100);
+    held(ride<SkylordKit>({ make: skylord, role: 'Skylord', strong: false, card: (kit) => kit.swoop, footprint: 'stampede', near: 0 }));
   });
 
   it('S4 Cross Swoop: both lanes, the second a preview until its fill starts, as the Swoop', () => {
-    const seen = ride(true, (kit) => kit.cross);
-    expect(seen.faults).toEqual([]);
-    expect(seen.lanes).toBe(LANES);
+    const seen = ride<SkylordKit>({ make: skylord, role: 'Skylord', strong: true, card: (kit) => kit.cross, footprint: 'stampede', near: 0 });
+    held(seen);
     expect(seen.previews).toBeGreaterThan(0);
-    expect(seen.tells).toBeGreaterThan(LANES);
-    expect(seen.strikes).toBeGreaterThan(LANES);
-    expect(seen.inside).toBeGreaterThan(1000);
-    expect(seen.hurting).toBeGreaterThan(100);
+  });
+});
+
+describe('the other lanes of the boss roles, of the kind `lane`, are held to their cards as the Stampede is', () => {
+  it('S2 Block Drop in the land whose block rolls: the drum\'s lane', () => {
+    held(ride<SkylordKit>({
+      make: skylord, role: 'Skylord', strong: false, land: DRUM_LAND,
+      card: (kit) => {
+        expect(kit.drop.roll).not.toBeNull();
+        return { name: kit.drop.name, wideL: kit.drop.roll!.wideL };
+      },
+      footprint: 'lane', near: 0,
+    }));
+  });
+
+  it('R3 Wheel and Gore: the boar\'s lane', () => {
+    held(ride<RunnerKit>({ make: runner, role: 'Runner', strong: false, card: (kit) => kit.gore, footprint: 'lane', near: CLOSE }));
+  });
+
+  it('Bo2 Fuse Roll: the keg\'s lane', () => {
+    held(ride<BombardierKit>({ make: bombardier, role: 'Bombardier', strong: false, card: (kit) => kit.roll, footprint: 'lane', near: 0 }));
   });
 });
