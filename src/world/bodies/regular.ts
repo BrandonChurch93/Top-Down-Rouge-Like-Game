@@ -247,7 +247,8 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       one(`head-${key}`, item.x, item.y, WHITE, alpha, shift[0], shift[1]);
     }
     // The hit: the white shape; under the player's `flashing` (sink.flashing, the scene's) `reduced` the
-    // gentle dark tint in its place, and `off` nothing (plan.ts, hitLookOf, reducedHitTint).
+    // same shape as a capped pulse in its place (on's colour at a capped opacity, laid over, not added), and
+    // `off` nothing (plan.ts, hitLookOf, reducedHitTint).
     if ((item.flags & FLAG.flash) !== 0) {
       const hit = hitLookOf(sink.flashing);
       if (hit === 'white') lay('flash-', item.x, item.y, WHITE, alpha);

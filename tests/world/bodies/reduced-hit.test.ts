@@ -72,27 +72,29 @@ function scaled(p: Picture, share: number): { width: number; height: number; sum
 
 /**
  * How far a shape laid in `rgb` at `alpha` moves the body's own pixels, of 255, mean of the three channels:
- * above 0 brighter, under 0 darker. `lengthPx`: the body's drawn length in device px in that window.
+ * above 0 brighter, under 0 darker; and `spread`, what is left of the body's own drawing under it: the standard
+ * deviation of its pixels' light (a white-out leaves none). `lengthPx`: the body's drawn length in device px
+ * in that window.
  */
-function moved(key: Picture, shape: Picture, sourcePx: number, lengthPx: number, rgb: number, alpha: number): { by: number; pixels: number; white: number } {
+function moved(key: Picture, shape: Picture, sourcePx: number, lengthPx: number, rgb: number, alpha: number): { by: number; pixels: number; spread: number } {
   const k = scaled(key, lengthPx / sourcePx), s = scaled(shape, lengthPx / sourcePx);
   const tint = [(rgb >> 16) & FULL, (rgb >> 8) & FULL, rgb & FULL];
-  let by = 0, pixels = 0, white = 0;
+  let by = 0, pixels = 0, light = 0, light2 = 0;
   for (let o = 0; o < k.sum.length; o += 5) {
     const n = k.sum[o + 4]!, a = k.sum[o + 3]! / n;
     if (!(a >= OWN)) continue;
     const over = (s.sum[o + 3]! / s.sum[o + 4]! / FULL) * alpha;
-    let all = true;
+    let mean = 0;
     for (let c = 0; c < 3; c++) {
       const body = (k.sum[o + c]! / n) / (a / FULL);
       const after = body + over * (tint[c]! - body);
       by += after - body;
-      if (after < FULL - 1) all = false;
+      mean += after / 3;
     }
-    if (all) white++;
+    light += mean; light2 += mean * mean;
     pixels++;
   }
-  return { by: by / (3 * pixels), pixels, white };
+  return { by: by / (3 * pixels), pixels, spread: Math.sqrt(Math.max(0, light2 / pixels - (light / pixels) ** 2)) };
 }
 
 const part = (name: string): { size: { px: number; L: number } } => JSON.parse(readFileSync(join(ROOT, 'assets-src', name, 'part.json'), 'utf8')) as { size: { px: number; L: number } };
@@ -128,15 +130,18 @@ describe('a hit under Flashing reduced: a capped pulse in on\'s colour, seen on 
       const on = hitOf(b.paint, b.look, b.form, undefined)!, reduced = hitOf(b.paint, b.look, b.form, FLASHING_REDUCED)!;
       for (const w of WINDOWS) {
         const lengthPx = size.L * visibleArea(w.w, w.h, rule).pxPerL, said = `${b.name}, ${w.name}`;
+        const off = moved(key, shape, size.px, lengthPx, on.tint, 0);
         const byOn = moved(key, shape, size.px, lengthPx, on.tint, on.alpha), byReduced = moved(key, shape, size.px, lengthPx, reduced.tint, reduced.alpha);
         expect(byOn.pixels, said).toBeGreaterThan(0);
+        expect(off.by, said).toBe(0);
+        if (process.env.REDUCED_HIT_SAY) console.log(said, Math.round(lengthPx * 10) / 10, 'px; reduced', byReduced.by.toFixed(1), 'on', byOn.by.toFixed(1), 'share', (byReduced.by / byOn.by).toFixed(3), 'spread off', off.spread.toFixed(1), 'reduced', byReduced.spread.toFixed(1), 'on', byOn.spread.toFixed(1));
         expect(byOn.by, said).toBeGreaterThan(SEEN);
         // seen: brighter than the body with nothing laid, by more than the proofs' level
         expect(byReduced.by, said).toBeGreaterThan(SEEN);
-        // capped: no more than half of on's pulse, and no pixel of the body driven to white
+        // capped: no more than half of on's pulse, and no white-out: the body's own drawing keeps at least
+        // half of its spread of light under it
         expect(byReduced.by, said).toBeLessThanOrEqual(CAP * byOn.by);
-        expect(byReduced.white, said).toBe(0);
-        expect(byOn.white, said).toBe(byOn.pixels);
+        expect(byReduced.spread, said).toBeGreaterThanOrEqual((1 - CAP) * off.spread);
       }
     }
   }, LIMIT_MS);
