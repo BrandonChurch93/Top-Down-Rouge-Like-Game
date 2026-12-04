@@ -12,6 +12,31 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## WORLD 15 rev 2 (the lead's yes of 8:28 PM MT: WORLD 15 c3de8df6 and the floors' repeat, a trial sooner, for t37)
+
+Code and tests: 55be8b82a4065e24dfc76e8c5762ea6c60fc9894 (87aa8b7e the repeat, over c3de8df6; 55be8b82 the merge of main 7a5b39ce, records). Over it: the merge of main 55509eee (records: kit/CLOCK.json, kit/PROGRESS.md, work/lead/ledger-dec3.txt, work/manager/BUILD-36B.md) and this report.
+
+WHAT IT HOLDS
+- A tile that joins itself (the floors' patch of 8:25 PM MT, 76 lines, my three files; the manager's BUILD-36B: the floor's base as one repeating picture). `pipeline/art/pack.mjs`: a frame's `"repeat": true` is good only on an `alone`, `opaque` file and goes to its sheet in pack.json; any other value, a packed frame or a see-through frame is refused by name. `src/world/sheets/pack.ts`: `PackSheet.repeat?: boolean`. `src/world/sheets/load.ts`: that sheet, and no other, is loaded with `addressMode: 'repeat'`.
+- RED FIRST, MEASURED: `tests/world/sheets/repeat.test.ts` (6 tests) before the three files moved: 3 failed (the word not carried: "expected undefined to be true"; the word not refused; the sheet loaded without the mode), 3 passed (a pack that does not say the word; no byte of a picture moves; every other sheet as before). After: 6 passed.
+- No packed byte moves: `npm run art -- --check` on the committed files says whole (27 parts, 2 packs, 3 sheets, 1,158 frames, 16,648,668 B; items 54 files, 3,386,868 B). No part says the word yet: the floors' `assets-src/floor-la1/part.json` comes with FLOOR 11 (not in hand at 8:55 PM MT; it rides WORLD 16 if it is not in hand green by 9:10 PM MT).
+- `tests/world/sheets/items.test.ts`, one test more (15): each of the 54 ids is the data's own (weapons = the keys of `src/data/weapons.json` `weapons`; evolved = each weapon's `armoury["Evolved ID"]`; fused = the keys of `fusions`; relics = the keys of `src/data/relics.json` `items`) and pack.json names each id's file, width and height (told to the screens' agent at 8:26 PM MT). NOT made: a red control of this test (it was green at its first run).
+- `pipeline/art/PACK.md`: the word in "A part's folder" and in "pack.json".
+
+MEASURED on 55be8b82 (8:30 to 8:54 PM MT, niced, nothing beside it)
+- `npm test` exit 0: 755 files passed of 755; 11,448 tests: 11,388 passed, 1 expected fail, 50 skipped, 9 todo; 1,206 s. tsc 0 (inside npm test). Over WORLD 15's 754 files and 11,441 tests: one file and 7 tests more (repeat.test.ts 6, items.test.ts 1).
+- `npm run build` exit 0: dist 3,483 files, 98,785,487 B (48 B over WORLD 15: the loader's line). `tests/doorways/picture-memory-check.mjs` PASS (the sideways phone peaks at 209.0 MB under 300 MB).
+- After the run, on the same files: `npm run marks` PASS 380 pictures; `node src/app/doorways/picture-memory.mjs --check` PASS (the ledger is WORLD 15's, no picture moved: 231 pictures, peak 217.4 MB of the plan's 300 MB); `node pipeline/art/ui_kit.mjs --check` whole (185 parts, 174 pictures, 178 files, 23,021,707 B); the script of src/world 130,200 B (48 B more).
+- FIRST LOAD, unchanged: 2,915,755 B (common/pack.json 55,039; common-0.webp 2,860,716).
+- held.test.ts green on the committed files (inside the whole run).
+- On the tip (the merge of main 55509eee and this report over 55be8b82): tests/doorways/rights.test.ts and tests/tools/marks.test.ts alone; the counts are in the mail.
+
+NOT MEASURED BY ME: the game's stills with the patched loader (the floors' painter's, STATED in its mail: byte for byte the stills of its dev switch that forces repeat). No still is mine in this rev: no picture of the game moves until a part says the word.
+
+TAKES: none. PICKS: none new (the word `repeat` and its rule are the floors' ask; PACK.md names it).
+
+NOT DONE, for WORLD 16: FLOOR 11; the giants' f7801f0d (handed to me 8:39 PM MT, after the shrink: largest new file 2,934,846 B by its painter's count, to be measured at the join); MARKS 19; the kit's d82ffb6c, 935257de, db34083e with its plate.row rev and Defeat's cut B. FX 20 3bb5d366 (handed to me 8:41 PM MT) holds no file under public/ and no pack file by its painter's word: by the lead's rule of 5:46 PM MT it rides the trial's list by itself. The rows of OWED 40, 2.1 (O303, O363, O561, O618, O663): O663's plain key `reduceMotion` is on main since fc03d98d (door.test.ts l.36); the tells through the door of O363 and O663 (three windows, the elites, the Captain, a card's mark) are not run.
+
 ## WORLD 15 (the lead's yes of 6:48 PM MT and words of 7:12 and 7:43 PM MT: the 54 item icons, OWED O798; the kit's picture rev and its mend; on main 5c18b0b9, for t37)
 
 - THE REV: WORLD 15 731999e36473e932f866ea7fb9a91682ffe2bb77 and on top of it words alone (this report; two lines of pipeline/art/PACK.md). Start 12:53 AM MT; written 8:12 PM MT (1159 working minutes).
