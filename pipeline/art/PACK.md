@@ -254,7 +254,7 @@ MEASURED: `src/scenes/level/standins.ts` holds 25 ids on this rev (the sample ma
 | 2 | `level.rider` | Q4 rider (P5), /root/knight_painter | painted (the knight on the destrier, `rider` and `mount-destrier` in `common`; MEASURED in the stills of WORLD 3) |
 | 3 | `level.enemy` | Q3 bodies (P4, P8, P9), /root/bodies_builder; the giants Q3B, /root/giants_painter | Boar Raider and Gargoyle Hound painted, their elites too (STATED by the bodies' builder, BODY RIM; no elite stands in my stills); Giant Boar Raider painted (STATED by the giants' painter, GIANT f8749277: it comes at 5:00 and this page's own rider falls at 4:33, tick 16,406, so no Giant lies in my stills); Ironclad Captain, Siege-Breaker Ogre stand-ins |
 | 4 | `level.enemy.form` | Q3 bodies (P8 elite rim, P9; the scene's ruling 7: the painter owes the form mark) | stand-in |
-| 5 | `level.enemy.health` | Q8 interface kit (P13) | stand-in |
+| 5 | `level.enemy.health` | Q8 interface kit (P13) | painted since the field's install (MEASURED by reading main 5c18b0b9: `src/world/index.ts` l.232 calls `installField` once the shared pack stands; `src/world/marks/index.ts` l.96 registers `health`; `src/world/marks/field.ts` l.16 names the frames `health_track`, `health_fill`, `health_rim`). SEEN by the kit's builder on its four sheets (STATED by it, Dec 3, 2026, 8:02 PM MT); not in my stills. This line said `stand-in` until WORLD 15 |
 | 6 | `level.enemy.flash` | the flash: Q3 bodies (ruling 7), STATED by it as painted for the two bodies (frames `flash-<clip>-<n>`); the status marks: Q7 effects (P14, R4) | flash painted for 2 bodies; marks stand-ins |
 | 7 | `level.elite.going` | PICK: Q3 bodies the body, Q6 marks the gold cue (no package names it) | stand-in |
 | 8 | `level.hazard` | Q6 marks (P7), /root/marks_painter | painted by code (MARKS 1; the lane in the still of tick 7200) |
@@ -311,7 +311,7 @@ MEASURED on WORLD 15 (`npm run art`; `node pipeline/art/items.mjs --report`):
 | --- | --- |
 | files, bytes | 54, 3,386,868 (the largest 111,964; the pack.json beside them is no picture) |
 | picture memory if all 54 are held at once | 35,410,816 bytes; this is the worst case and the ledger's row (`pipeline/PICTURE-MEMORY.tsv`, group `base`) until the screens' hold is measured |
-| the ledger's peak with them | 237.5 MB of the plan's 300 MB (WORLD 14: 202.0 MB) |
+| the ledger's peak with them | 217.4 MB of the plan's 300 MB by main 5c18b0b9's ledger script (the base 139.1 MB, the kept bytes of the menus' files 7.1 MB, LA1 71.2 MB); main 5c18b0b9 without them: 182.0 MB (the base 103.7 MB). By WORLD 14's script, which held the menus with the base, it was 237.5 MB against 202.0 MB |
 | THE FIRST LOAD | unchanged, 2,915,755 bytes: no file of `public/assets/items/` is asked for by `install()` or by any code yet |
 | long side | at most 432 px: 41 scaled down, 13 as cut (their source is smaller) |
 | the time of `npm run art` | 86 s with them (17 s are theirs) |
