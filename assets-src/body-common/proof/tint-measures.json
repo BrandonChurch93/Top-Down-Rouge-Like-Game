@@ -1,0 +1,205 @@
+{
+ "tree": "TREE: 3666f1fb71921c23eab68964bf5083929cbc4088, no uncommitted file of src/ or assets-src/",
+ "seed": 20261202,
+ "window": "wide",
+ "words": [
+  "on",
+  "reduced",
+  "off"
+ ],
+ "faintOf255": 2,
+ "tint": {
+  "rgb": "#141516",
+  "alphaPct": 35
+ },
+ "bodies": {
+  "giant": {
+   "pxPerL": 80,
+   "figurePx": 16474,
+   "boxPx": 23616,
+   "figureWidePx": 144,
+   "figureHighPx": 164,
+   "on": {
+    "box": 86.07002314814815,
+    "figure": 123.38873376229209,
+    "touched": 148.5621254202602,
+    "touchedPx": 13682,
+    "seenPx": 11856,
+    "most": 255.0
+   },
+   "reduced": {
+    "box": -8.839515582655826,
+    "figure": -12.664056493059771,
+    "touched": -16.067990558292284,
+    "touchedPx": 12992,
+    "seenPx": 7547,
+    "most": 86.0
+   }
+  },
+  "small": {
+   "pxPerL": 80,
+   "figurePx": 1440,
+   "boxPx": 2068,
+   "figureWidePx": 44,
+   "figureHighPx": 47,
+   "on": {
+    "box": 65.5191811734365,
+    "figure": 94.07152777777777,
+    "touched": 121.3014025663981,
+    "touchedPx": 1117,
+    "seenPx": 962,
+    "most": 251.0
+   },
+   "reduced": {
+    "box": -10.943262411347519,
+    "figure": -15.71574074074074,
+    "touched": -23.99858607281725,
+    "touchedPx": 943,
+    "seenPx": 681,
+    "most": 78.0
+   }
+  }
+ },
+ "stills": [
+  {
+   "file": "out/work/bodies/tint-small-1x.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "zoom": 1,
+   "width": 264,
+   "height": 80,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "moments": [
+    {
+     "hit": 0
+    },
+    {
+     "hit": 0,
+     "flashing": "reduced"
+    },
+    {
+     "hit": 0,
+     "flashing": "off"
+    }
+   ],
+   "sha256": "c632e64c03a750407833c784fec2b54b2dae0848020c2ce3439f328b764ac85a"
+  },
+  {
+   "file": "out/work/bodies/tint-small-4x.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "zoom": 4,
+   "width": 1056,
+   "height": 320,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "moments": [
+    {
+     "hit": 0
+    },
+    {
+     "hit": 0,
+     "flashing": "reduced"
+    },
+    {
+     "hit": 0,
+     "flashing": "off"
+    }
+   ],
+   "sha256": "7f9830752824ce95f82d03a4dee6a2a44d8aba3afd3ac18be1d3240a7cb9d27e"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-1x.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "zoom": 1,
+   "width": 720,
+   "height": 225,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "moments": [
+    {
+     "at": {
+      "state": "rest",
+      "until": 100048,
+      "hitAt": 100000
+     },
+     "now": 100001.83333333333,
+     "flash": true,
+     "label": "flinch 1, flashing on",
+     "flashing": "on"
+    },
+    {
+     "at": {
+      "state": "rest",
+      "until": 100048,
+      "hitAt": 100000
+     },
+     "now": 100001.83333333333,
+     "flash": true,
+     "label": "flinch 1, flashing reduced",
+     "flashing": "reduced"
+    },
+    {
+     "at": {
+      "state": "rest",
+      "until": 100048,
+      "hitAt": 100000
+     },
+     "now": 100001.83333333333,
+     "flash": true,
+     "label": "flinch 1, flashing off",
+     "flashing": "off"
+    }
+   ],
+   "sha256": "b838980638879dfc90f530ebfd66e2e3c271325bc926c0a291117dfbc29c5013"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-4x.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "zoom": 4,
+   "width": 2880,
+   "height": 900,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "moments": [
+    {
+     "at": {
+      "state": "rest",
+      "until": 100048,
+      "hitAt": 100000
+     },
+     "now": 100001.83333333333,
+     "flash": true,
+     "label": "flinch 1, flashing on",
+     "flashing": "on"
+    },
+    {
+     "at": {
+      "state": "rest",
+      "until": 100048,
+      "hitAt": 100000
+     },
+     "now": 100001.83333333333,
+     "flash": true,
+     "label": "flinch 1, flashing reduced",
+     "flashing": "reduced"
+    },
+    {
+     "at": {
+      "state": "rest",
+      "until": 100048,
+      "hitAt": 100000
+     },
+     "now": 100001.83333333333,
+     "flash": true,
+     "label": "flinch 1, flashing off",
+     "flashing": "off"
+    }
+   ],
+   "sha256": "5ac4a699ee4bf3618838611b3b810d2f9469450177a462cda1d96748731e002f"
+  }
+ ]
+}
