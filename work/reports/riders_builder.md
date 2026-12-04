@@ -3,6 +3,242 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## BUILD-48, 2 (f): LEVEL 7 OF LAND 7 ON 24 SEEDS, TWO RIDERS; WHY HE STOOD; THE GOAL HE NEVER TAKES; THE GATE'S LA3.6 (Dec 4, 2026, 8:55 AM MT)
+
+By the lead's mails of 6:12 AM, 8:04 AM and 8:47 AM MT. Report only: no code moved in this commit; the tree is the
+handed RIDERS-M f21f3b076ac68f4674e2b74f91bf306ae08e1b00 (main 5a9039bf merged, the Moth's mend in it).
+
+### 1. The table (MEASURED)
+
+How: a scratch probe, not committed (out/work/probe-moth.mjs: the rider's own `playRun` of bots/play.ts with
+his mind, the commands' window `wide`, every riderHit and every boss event written), run from the clone at
+f21f3b07, `node out/work/probe-moth.mjs OUT.json LA7.7 SEED RIDER`, seeds 0 to 23, four at once, 8:02 to
+8:44 AM MT, beside the locked ring's count (nice 19) and other probes of mine: the numbers are counts of a
+seeded ride and no times. Two riders, both with the Revive owned (BALANCE.md l.254, owned from land 4):
+- `plan43`: the plan's ranks on arrival at land 7 (BALANCE.md l.515, 43 ranks; l.516, 49 at land 8), bought
+  one a kind in turn in the model's own order (game-plan/model/balance_model.py, `UPGRADE_BUY_ORDER`,
+  `ranks_from_total`): damage, health, pickup at 5; xp, armour, healing, attack speed, area, gold, mount speed at 4.
+  The order is read from the model's file by the probe; nothing typed.
+- `all`: bots/riders.ts, 50 ranks.
+
+| rider | ranks | rides | CLEAR | death in the waves | death in the Moth's fight | death in the third fight (Briar Boggart) | the Moth killed | Revive spent |
+|---|---|---|---|---|---|---|---|---|
+| plan43 | 43 | 24 | 19 | 1 | 2 | 2 | 22 | in 10 rides: the Moth's fight 6, the waves 3, the third fight 1 |
+| all | 50 | 24 | 22 | 0 | 1 | 1 | 23 | in 6 rides: the Moth's fight 3, the waves 1, the second fight 1, the third fight 1 |
+
+Beside the plan (BALANCE.md l.628, land 7, level 7: waves 1% / boss 30% / clear 69%, the expected rider):
+`plan43` clears 19 of 24 (79%; the 95% interval of that count by Wilson's rule is 60% to 91%); with a true
+rate of 69 in 100, 19 or more clears of 24 come in 20 of 100 such tables, 19 or fewer in 91 of 100. So the
+clears DO NOT stand under the plan's 69 in 100; they lie above it, inside what chance allows at 24 rides.
+His deaths: waves 1 of 24 (4%; the plan 1%), a boss's fight 4 of 24 (17%; the plan 30%). `all` clears 22 of
+24 (92%; 74% to 98%); he holds 7 ranks more than the plan's rider and the plan gives him no row at this level.
+
+The Moth's strikes that landed, by attack, all 24 rides of a rider together:
+- `plan43`: 52 strikes in 19 rides (none in 5): Swoop 22, Cross Swoop 21, Rookery Call 8, Block Drop 1; his
+  health before a strike 8.8 to 160, the middle one 108.55; 2,318.8 taken in all.
+- `all`: 54 strikes in 20 rides (none in 4): Cross Swoop 21, Swoop 17, Rookery Call 13, Block Drop 3; his
+  health before a strike 17.5 to 180, the middle one 113.5; 2,193.8 taken in all.
+- By his draw (the rider's own, 9 in 10 against a boss): of the 106 strikes 77 were strikes he did not react
+  to (Swoop 36, Cross Swoop 16, Rookery Call 21, Block Drop 4) and 29 strikes he had reacted to: Cross Swoop
+  26, Swoop 3. tests/bots/lane-ride.test.ts holds, on seeds 0 to 3 of the rider `all`, that none is a ride back
+  into a lane he left in its tell; on seeds 4 to 23 and on `plan43` that is UNKNOWN, not read. UNKNOWN too
+  which of the 26 are the second lane of a Cross Swoop, which by the boss's agent's word of 6:17 AM MT is a
+  preview until its own tell fills.
+
+What ended the seven rides that did not clear: `plan43` seed 3, the waves at tick 27,637 (touches: a
+Blackthorn Knight, two Redcap Cutthroats, a Gloam Hound; the Revive was spent in the waves at 19,562, after
+the Moth had taken 102.4 of him); seeds 9 and 11, the Moth (Swoop at 18.6 of health; Cross Swoop at 50.8);
+seeds 20 and 21, the Briar Boggart (Overhead Smash both); `all` seed 3, the Moth (Swoop at 30.9, after a
+Block Drop, two Swoops, a Cross Swoop and a Rookery Call); seed 12, the Briar Boggart (Twin Charge).
+The second boss, the Hob Horse-Thief (a Runner): escaped in 47 of the 48 rides, killed in 1 (`all`, seed 8).
+That is no death; it is the same family as point 3 below.
+
+The rides, one line each (his health before a strike and what it took of him in brackets):
+
+Rider `plan43` (43 ranks: damage, health, pickup 5 each, the other seven 4 each; the Revive owned):
+
+| seed | end | the Moth | the Moth's strikes that landed: attack (his health before, taken) | Revive spent |
+|---|---|---|---|---|
+| 0 | CLEAR | killed | Swoop (160, 51.2); Rookery Call (146, 11) | not spent |
+| 1 | CLEAR | killed | Swoop (49.9, 51.2) | fight 1 at tick 14,621 |
+| 2 | CLEAR | killed | Swoop (149.8, 51.2); Rookery Call (110.1, 11); Cross Swoop (102.4, 51.2) | not spent |
+| 3 | DEATH in the waves at tick 27,637 | killed | Swoop (103.6, 51.2); Cross Swoop (54.8, 51.2) | the waves at tick 19,562 |
+| 4 | CLEAR | killed | none | not spent |
+| 5 | CLEAR | killed | none | not spent |
+| 6 | CLEAR | killed | Swoop (135.7, 51.2) | not spent |
+| 7 | CLEAR | killed | none | not spent |
+| 8 | CLEAR | killed | Cross Swoop (150, 50.2) | not spent |
+| 9 | DEATH in the first fight (Death's-Head Moth) at tick 26,066 | not killed | Swoop (143.1, 51.2); Cross Swoop (107.1, 51.2); Cross Swoop (66.8, 51.2); Swoop (8.8, 51.2); Block Drop (81.7, 51.2); Swoop (18.6, 51.2) | fight 1 at tick 21,418 |
+| 10 | CLEAR | killed | Swoop (140.2, 51.2); Swoop (121.5, 51.2); Cross Swoop (82, 51.2); Swoop (55.5, 51.2) | the waves at tick 32,205 |
+| 11 | DEATH in the first fight (Death's-Head Moth) at tick 28,952 | not killed | Cross Swoop (143, 51.2); Rookery Call (110.4, 11); Swoop (121.6, 51.2); Cross Swoop (58.4, 51.2); Rookery Call (108.6, 11); Cross Swoop (101.2, 51.2); Cross Swoop (50.8, 51.2) | fight 1 at tick 21,398 |
+| 12 | CLEAR | killed | Swoop (150, 51.2); Rookery Call (100.4, 11); Cross Swoop (75.1, 51.2); Cross Swoop (43.9, 51.2) | fight 1 at tick 20,278 |
+| 13 | CLEAR | killed | Swoop (150, 48.2); Swoop (115.8, 48.2) | not spent |
+| 14 | CLEAR | killed | none | not spent |
+| 15 | CLEAR | killed | Cross Swoop (150, 51.2) | not spent |
+| 16 | CLEAR | killed | Swoop (149.3, 50.2); Cross Swoop (119, 50.2) | not spent |
+| 17 | CLEAR | killed | Cross Swoop (119, 50.2); Rookery Call (74.2, 10); Cross Swoop (66.7, 50.2) | not spent |
+| 18 | CLEAR | killed | none | not spent |
+| 19 | CLEAR | killed | Cross Swoop (150, 49.2); Swoop (106.1, 49.2); Swoop (59.6, 49.2); Cross Swoop (12.7, 49.2); Rookery Call (78.9, 9) | fight 1 at tick 15,294 |
+| 20 | DEATH in the third fight (Briar Boggart) at tick 44,052 | killed | Swoop (148, 51.2); Swoop (108.5, 51.2) | the waves at tick 22,813 |
+| 21 | DEATH in the third fight (Briar Boggart) at tick 51,925 | killed | Cross Swoop (160, 51.2) | fight 3 at tick 51,195 |
+| 22 | CLEAR | killed | Cross Swoop (150, 51.2) | not spent |
+| 23 | CLEAR | killed | Rookery Call (114.1, 11); Swoop (117.5, 51.2); Cross Swoop (78.4, 51.2); Swoop (35.5, 51.2) | fight 1 at tick 20,080 |
+
+Rider `all` (50 ranks; the Revive owned):
+
+| seed | end | the Moth | the Moth's strikes that landed: attack (his health before, taken) | Revive spent |
+|---|---|---|---|---|
+| 0 | CLEAR | killed | none | not spent |
+| 1 | CLEAR | killed | Block Drop (150, 50.6) | the waves at tick 28,032 |
+| 2 | CLEAR | killed | Swoop (146, 50.6); Cross Swoop (97.2, 50.6) | not spent |
+| 3 | DEATH in the first fight (Death's-Head Moth) at tick 15,135 | not killed | Block Drop (99.4, 50.6); Swoop (50.3, 50.6); Cross Swoop (82.8, 50.6); Rookery Call (39.9, 10.4); Swoop (30.9, 50.6) | fight 1 at tick 13,098 |
+| 4 | CLEAR | killed | Rookery Call (112.1, 10.4); Swoop (103.3, 50.6) | not spent |
+| 5 | CLEAR | killed | Cross Swoop (150, 50.6); Cross Swoop (112.2, 50.6); Cross Swoop (74.5, 50.6) | fight 2 at tick 32,497 |
+| 6 | CLEAR | killed | none | not spent |
+| 7 | CLEAR | killed | Rookery Call (150, 10.4); Rookery Call (150, 10.4); Swoop (150, 50.6) | not spent |
+| 8 | CLEAR | killed | Cross Swoop (150, 49.6); Swoop (107.1, 49.6); Cross Swoop (63.6, 49.6) | not spent |
+| 9 | CLEAR | killed | Swoop (160, 50.6); Cross Swoop (113.4, 50.6); Cross Swoop (74.5, 50.6); Swoop (17.5, 50.6); Block Drop (82, 50.6); Cross Swoop (54, 50.6) | fight 1 at tick 20,110 |
+| 10 | CLEAR | killed | Swoop (150, 50.6); Cross Swoop (102.8, 50.6); Rookery Call (71.8, 10.4) | not spent |
+| 11 | CLEAR | killed | Cross Swoop (180, 50.6); Swoop (137.3, 50.6); Rookery Call (109, 10.4) | not spent |
+| 12 | DEATH in the third fight (Briar Boggart) at tick 48,817 | killed | Cross Swoop (150, 50.6); Swoop (110.1, 50.6); Rookery Call (69.9, 10.4); Swoop (70, 50.6); Swoop (23.3, 50.6); Cross Swoop (96.4, 50.6) | fight 1 at tick 17,462 |
+| 13 | CLEAR | killed | Rookery Call (150, 7.4); Cross Swoop (150, 47.6) | not spent |
+| 14 | CLEAR | killed | Cross Swoop (137.2, 50.6); Swoop (92.1, 50.6) | not spent |
+| 15 | CLEAR | killed | none | not spent |
+| 16 | CLEAR | killed | Cross Swoop (150, 49.6); Swoop (107.6, 49.6) | not spent |
+| 17 | CLEAR | killed | Rookery Call (150, 9.4) | not spent |
+| 18 | CLEAR | killed | Swoop (133.5, 50.6) | not spent |
+| 19 | CLEAR | killed | Rookery Call (150, 8.4); Cross Swoop (150, 48.6) | not spent |
+| 20 | CLEAR | killed | Rookery Call (167.2, 10.4); Cross Swoop (162.4, 50.6) | not spent |
+| 21 | CLEAR | killed | Rookery Call (160, 10.4); Swoop (160, 50.6); Rookery Call (126.3, 10.4) | fight 3 at tick 47,925 |
+| 22 | CLEAR | killed | Cross Swoop (150, 50.6); Cross Swoop (113.6, 50.6) | not spent |
+| 23 | CLEAR | killed | none | not spent |
+
+NOTE on my mail of 8:00 AM MT: its line (b) (seeds 0 to 3, `all`: three clear, seed 2 dies in the third
+fight) was MEASURED on a scratch tree with an older main under it, and said so. On the handed sha itself the
+four read: seeds 0, 1, 2 CLEAR, seed 3 DEATH in the Moth's fight at tick 15,135 (five strikes, none a ride
+back into a lane). The table above is the one that stands.
+
+### 2. Why he stood in the third fight, seed 2 (MEASURED on that scratch ride, and on the handed sha)
+
+THE CAUSE: with nothing loose to gather, his goal in a fight is a point a quarter turn on round the boss, one
+look ahead outside its body (bots/policy.ts, `goalOf`, "Round the boss"). That point is not tested against the
+locked ring's wall. When the boss stands off the ring's middle the point lies past the wall; every heading
+toward it is charged by `placeCost`, and standing wins. He stands where he is, here 0.96 to 1.27 L from the
+Briar Boggart, inside every strike of its, until one lands.
+- The scratch ride of my 8:00 AM mail (older main), third fight: 376 ticks on one place (ticks 45,983 to
+  46,359), his goal "a place" 6.07 to 6.35 L from the middle of a 6 L ring on each of them; five stands of 60
+  ticks or more, 788 ticks in them of the fight's 1,881; of the five strikes that landed in that fight four
+  fell in such a stand or within 60 ticks of its end (Twin Charge 46,057, Overhead Smash 46,419, Twin Charge
+  46,806, Overhead Smash 47,171, the last one his death); the Quake Stomp at 46,595 did not.
+- On the handed sha, seed 2 (he clears): his goal lies past the wall's line on 3,077 of 7,014 ticks of the
+  Moth's fight, 1,526 of 2,164 of the Runner's, 2,104 of 4,247 of the Boggart's; he steers nowhere on 3,033,
+  468 and 1,458 of those ticks; the longest stay on one place 339, 69 and 288 ticks. LA6.7 seed 0: past the
+  wall on 527 of 4,000, 1,219 of 2,182 and 1,510 of 2,527 ticks.
+So it is no fault of one seed: in a ring of 6 L his circle round a boss (its radius, his, and a look ahead)
+leaves the ring as soon as the boss is some 2 L off the middle.
+
+### 3. The goal he never takes (O1073): the helper's report read, and its seven fights ridden again
+
+READ: work/reports/weapons_helper.md at 85ff64c1 (the seven Runners' fights of a seventh level where the
+evolved Snares dealt nothing because the knight was held by a chest or a pickup he never took).
+MEASURED, with the helper's own start (its scratch test, mailed to me at 8:12 AM MT: the rider `all`, the
+evolved Snares at rank_cap from tick 0), on the handed sha, LA4.7, LA5.7, LA6.7, LA7.7, seeds 0 to 3 (16
+rides, `TRACE_LEVEL=... TRACE_SEEDS=0,1,2,3 npx vitest run tests/bots/zz_trace.test.ts`, the file never
+committed):
+- The helper's seven (LA4.7 s0, s1, s3; LA5.7 s0, s1, s3; LA6.7 s0): the Runner is KILLED in 7 of 7; the
+  Snares deal 671 to 1,155 in each; the longest a chest was his goal is 195 ticks (LA4.7 s0) and it was opened.
+- LA6.7 seed 0 by the walls' landing alone (the same tree with the Moth's mend switched off in the test):
+  the Runner escaped, the Snares dealt 559 of 7,483, the knight came to 0.89 L of it; no chest was his goal.
+  So the ride named in the order no longer holds the fault, and the pull-to-gems mend of db725911 is what
+  moved it: STATED, by the helper's own probe of the sums (gems past the wall pulled against the goal).
+- All 16: the Snares deal nothing in 1 (LA6.7 s2); the Runner is killed in 8, escapes in 8 (all four of
+  LA7.7); a chest was his goal 537 ticks in LA6.7 s3 and he opened it (he rode to 1.09 L, away to 10 L, back).
+NOT CURED, two things:
+- (a) STATED from the code, RED in a unit test of mine (scratch): a chest nearer the wall than a look ahead
+  less the touch is still his goal (`reachable`, not `takeable`): the helper's LA6.7 s0 case, a chest 8.41 L
+  from the middle of a 9 L ring. The ride that showed it has moved; the code has not.
+- (b) MEASURED: the point round the boss past the wall, section 2. In the 16 fights, 19 of the goals he held
+  longest (the three longest of a fight are printed) were a place 8.99 to 10.30 L from the middle of the 9 L
+  ring, held 42 to 195 ticks each.
+MY PICK for the mend, one rev over RIDERS-M, red first: (a) a chest is his goal in a locked ring only where
+his look ahead can come to it (`inReach` at the touch, as a pickup since Dec 3); (b) where the point a quarter
+turn on lies past the wall he rides round the other way, and keeps that way till it fails in turn; where both
+fail, the boss's side toward the ring's middle. In a scratch tree (the handed sha and these two): the unit
+tests 3, RED 2 of 3 on the handed policy (the third is the control), GREEN 3 of 3; LA7.7 seed 2 clears, his
+goal past the wall on 0 ticks, steering nowhere on 873, 144 and 99 ticks (from 3,033, 468, 1,458).
+NOT HANDED IN, and why: (b) moves every fight of every ride (his goal lay past the wall on about half the
+ticks of a fight), and that one ride showed a second thing under it: he was wedged for 737 ticks, steering
+into the pocket between a solid of the field and a barrier the Boggart had laid (ticks 46,636 to 47,373, the
+Boggart dead at 47,302; no hit taken there; three shorter ones before it, 160, 404 and 88 ticks). Before it is handed in it is measured on the 24 seeds above and the helper's 16.
+
+### 4. The Burrower's throw: can the table's rides hold each weapon that lays a status (the lead's one line)
+
+STATED. The table's rider takes cards by the model's score (bots/policy.ts, `scoreCard`): which weapons he
+holds is the hand's luck, and the table keeps no list of them. The weapons whose settings lay a status:
+Iron Snares (root), Glaive, War Horn, Longbow (chill; freeze evolved), Fireball, Hatchets (burn), Blight
+Curse, Flail (rot). MY PICK: a named switch of the rider's mind, `holds`, off by default: with it he takes
+that weapon's card whenever a hand offers it (nothing of src/sim/ moves, the start stays the plan's), and a
+second table of its own beside the levels' table, one ride for each of the 8 weapons on each level the
+enemies' builder names for an enemy state. With one level a land that is 8 x 8 = 64 rides in the wide
+window; at the two minutes a ride of this morning's 48 and four at once, about 35 minutes alone on this
+machine (a reckoning, not a measure); the 320 rides of the table by level stay as they are. UNKNOWN to me: which levels hold each state; that list is the
+enemies' builder's. Not built; it waits for your word.
+
+### 5. The tools' gate T38, LEVELS 79 of 80: LA3.6, seed 0, the upright phone (the lead's mail of 8:47 AM MT)
+
+WHOSE: the rider's policy, mine; the same fault as LA1.6 on the upright phone (things lying past a locked
+ring's wall pulled his heading), and it is ALREADY MENDED on main: bots/policy.ts of d546529ec (`inReach`,
+`pulls` in `steerOf`), which is in main 5a9039bf and was not yet in the gate's main 20f1bbd5. Its red-first test
+stands: tests/bots/policy.test.ts l.440 ("in a locked ring is not pulled by things lying past the wall ...").
+MEASURED, a scratch probe (out/work/probe-noend.mjs, not committed: the levels' own plan, `--levels LA3.6
+--windows phoneUpright --seeds 1`, a sample of the locked ring every 60 calls), 8:49 to 8:55 AM MT, beside the
+two parts of the locked ring's count (counts, no times):
+- the tree of main 20f1bbd5 (git archive into a scratch folder): "the run reached no end in 288000 calls of
+  step() (wave clock 420 s, phase live)", the gate's own words. The second fight, the Drowned Bell-Captain (a
+  Warlord, planted at its banner 5.4 L from the middle of the 6 L ring): from call 28,380 to the 288,000th its
+  health stands at 4,985.657 of 5,052.3; the knight, at full health, shakes 3.17 to 4.04 L from the ring's
+  middle and 8.57 to 9.42 L from the boss, his steer turning about; no hazard, no hit.
+- the same tree with those three hunks of d546529ec's bots/policy.ts laid on it and nothing else: CLEAR at call
+  43,318, three fights won.
+- the handed RIDERS-M f21f3b07 (main 5a9039bf under it): CLEAR at call 42,648, three fights won.
+So no new test and no new rev: the gate's next whole run on a main that holds d546529ec judges it.
+
+### 6. M5's table (bots/out/LA1.1.md, line 3 names the data set 882170ab... where the run's is 9c91791b...)
+
+MY PICK: AFTER the larger trial, once, by path, by the capture's second child (the lead's ruling of 8:04 AM MT:
+I make no table by path). Why not for it: the trial's main takes RIDERS-M, whose lane mend moves every ride
+with a fight (LA1.1 has one, the Giant Boar Raider), and J's giants' rev may move the data set again; a table
+made on main 5a9039bf's data today is stale twice before it is read. Until then M5 is red by its line 3 alone,
+not by a ride (60 of 60 reach an end and replay exactly: the lead's words, the tools' gate).
+
+### 7. The manager's BUILD-53: which stored rides move when J's giants take their regulars' speed class
+
+STATED (read from src/data/levels.json and replays/README.md; nothing ridden). The four giants stand in four
+levels: the Giant Snow Stalker in LA5.2, the Giant Hellhound in LA6.1, the Giant Blackthorn Knight in LA7.4,
+the Giant Brazen Eye-Wheel in LA8.1 (each the level's first fight; no other level's list names them).
+- replays/ (3 files, all LA1.1): none moves by its play. They are already refused by their data set (the
+  lead's point 9 of 7:17 AM MT) and are recorded anew by path whatever J does.
+- bots/out/LA1.1.* (M5's table, 60 rides of LA1.1): none moves by its play.
+- bots/out/levels.* (the levels' ride, 80 levels by 4 windows, seed 0): the 16 rides of LA5.2, LA6.1, LA7.4
+  and LA8.1 move, from the giant's fight on (and each one's line and counts).
+- IF J's table is read into the data set (UNKNOWN to me where it lies), the data's hash moves and EVERY stored
+  ride names an old set: all are made anew by path. The tables are made anew after the trial in any case
+  (section 6), so one making covers both.
+
+### 8. The Moth, what went to Brandon in Status 35 ("4 of 4 kills and 3 clears"): A CORRECTION
+
+That line was my 8:00 AM measure on a scratch tree with an older main under it (said so then). On the handed
+sha f21f3b07 itself, the rider `all`, seeds 0 to 3: the Moth KILLED IN 3 OF 4, 3 CLEARS; seed 3 dies in the
+Moth's own fight at tick 15,135 (five strikes: a Block Drop, two Swoops, a Cross Swoop, a Rookery Call), and
+seed 2, the death of the older tree, clears. On 24 seeds: the Moth killed in 23, 22 clears (section 1). The
+fourth seed's death in the third fight is named in section 2: the point round the boss past the wall.
+
+### 9. Not done
+
+The mend of section 3 (measured first, then handed in); the locked ring's count (parts 2 and 3 of 4 ride on:
+part 1 whole, parts 2 and 3 at 30 and 55 of 80 at 8:48 AM MT); which Cross Swoops land on a rider who reacted; the pocket between a solid
+and a boss's barrier.
+
 ## T39, THE MOTH'S MEND: THE RIDER KEEPS OUT OF A LANE HE WAS SHOWN UNTIL ITS HAZARD IS SPENT (Dec 4, 2026, 7:59 AM MT)
 
 By the lead's ruling of 5:24 AM MT ("RULED, YES, your pick: the rider keeps out of a lane he was shown until
