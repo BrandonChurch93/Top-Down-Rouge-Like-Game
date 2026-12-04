@@ -1,6 +1,6 @@
 # Reports of tools (/root/tools_builder), newest on top
 
-## PLAY ROUTES and M9 CONDITION (Dec 3, 2026, 9:40 PM MT; the lead's mail of 9:17 PM MT)
+## PLAY ROUTES, M9 CONDITION and M12.14 ICON (Dec 3, 2026, 9:37 to 9:42 PM MT; the lead's mail of 9:17 PM MT)
 
 - PLAY ROUTES (3a34968c; the lead's order (2)). The gate's PLAY row passed on T34's main on a record of one
   route a pair (the first launch alone), which the lead's ruling of 4:24 PM MT no longer takes. Now
@@ -31,8 +31,21 @@
   window phoneUpright (cap row phone), seed 0: LA1.10 (ticks 431640, the wave clock 300 s, the first fight
   warned and met and never won) and LA5.9 (ticks 287699, 210 s, the same); the other three windows of each
   level ended clear, three fights won.
-- NOT DONE: the reader of M12.14 for the icon's 1024 px file (red first, when the kit's painter names the
-  path); the gate, whole, on the landed t36 (on the lead's mail of the landing).
+- M12.14 ICON (the lead's (5); the kit's painter named the path at 9:37 PM MT:
+  assets-src/ui-kit/icon/store/app-icon-1024.png, on agent/world-kit 79ab798a, not on main). A new kind of proof
+  in the seams' ledger, `picture`: tools/store-seams.tsv row 14 names the path; `readPicture` (tools/lib/gate2.mjs)
+  reads the size from the plan's own line (`squareOf`: "at 1024 px square", game-plan/STORES.md l.181, typed
+  nowhere), and `pictureFacts` (tools/lib/png.mjs) reads the file: size, alpha channel or clear colour, the
+  count of pixels that are not opaque, the colour space named. Not in the tree: NOT BUILT, with the owner.
+  Another size, an alpha channel, a pixel not opaque, no sRGB named, a file not read: FAIL. Red first:
+  MEASURED 6 failed on the readers before it. MEASURED on main's tree today: M12.14 NOT BUILT ("the picture
+  ..., which is not in the tree"), as before. MEASURED on the painter's file itself (git show 79ab798a:...,
+  1,717,992 bytes, sha256 29d327f2f995...): PASS, "1024 by 1024 px (the plan's line asks 1024 px square), no
+  alpha channel and no clear colour, 0 pixels that are not opaque, colour space sRGB (the chunk sRGB)".
+  PICKS, 2: tools/lib/png.mjs `pictureFacts` (a PNG names sRGB by the chunk sRGB or by a profile whose name
+  holds "sRGB"); tools/lib/gate2.mjs `readPicture` (a file with an alpha channel that is full everywhere reads
+  FAIL too: a store reads the file's kind).
+- NOT DONE: the gate, whole, on the landed t36 (on the lead's mail of the landing).
 
 ## GATE T34 and the gate's rev for t37 (Dec 3, 2026, 9:14 PM MT)
 
