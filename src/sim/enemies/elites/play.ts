@@ -1644,8 +1644,15 @@ function keepClear(state: State, e: Enemy, bag: EliteBag, cards: Card[]): number
 function takePlace(e: Enemy, host: Host, bag: EliteBag, laid: () => readonly Asked[]): boolean {
   // Keep a way out (l.39): the module asks it of the card's shapes before the place is taken, and holds
   // the start while there is none. A body that still holds its place (what its last card left is still
-  // warned) asks the way out alone.
-  if (bag.place) return hasRoom(host, e, laid());
+  // warned; a landing that kept the place) asks no place anew, so the two things `place` asks of a start are
+  // asked here: the HUD's guard (ENEMIES-behaviours.md l.37, "Attack attempts blocked by walls, obscured by
+  // UI, or denied by pacing do not enter wind-up"; ../frame.ts, Host.clear: "for a card's START by a body
+  // that still holds its place of the land, where `place` is not asked again"), then the way out. The guard
+  // is the module's and optional in the frame's type alone: a host with none (a bed of one hand) has no HUD.
+  if (bag.place) {
+    const shapes = laid();
+    return (host.clear ? host.clear(e, shapes) : true) && hasRoom(host, e, shapes);
+  }
   bag.place = host.place!(e, laid);
   return bag.place;
 }
