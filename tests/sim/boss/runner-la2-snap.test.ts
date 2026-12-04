@@ -141,11 +141,17 @@ describe('Bramble Cutoff, Sees (LA2 l.167): the dry snap on the last beat of a l
       // The tell is the kit's own, with the first loop's extension in the first loop alone (l.167).
       const extra = loop === 0 ? n(f, 'boss_first_loop_extra_tell_s') : 0;
       expect(told.total).toBe(f.ctx.ticks(f.kit.caltrop.tellS + extra));
-      // "reached at 0.8 T" (ENEMIES-animation.md l.47): that share of the tell's ticks, rounded up.
+      // "reached at 0.8 T" (ENEMIES-animation.md l.47): that share of the CARD'S OWN tell's ticks, rounded
+      // up, in a first loop too: "A boss's first-loop extra 0.2 s is added to the hold on the last key, with
+      // no extra key" (ENEMIES-animation.md l.51; the card, boss-cards/LA2-blackwood-weald.md l.6, "add no
+      // painted key"; the manager's BUILD-41B 1 (b), Dec 4, 2026, 1:08 AM MT). The picture reaches its last
+      // key there (src/world/bodies/big/big.ts, attackPose) and holds it through the extra.
       const share = n(f, 'tell_last_key_share');
-      const reached = Math.ceil(share * told.total);
+      const card = f.ctx.ticks(f.kit.caltrop.tellS);
+      const reached = Math.ceil(share * card);
       expect(reached).toBeGreaterThan(0);
-      expect(reached).toBeLessThan(told.total);
+      expect(reached).toBeLessThan(card);
+      expect(told.total - card).toBe(f.ctx.ticks(f.kit.caltrop.tellS + extra) - card);
       expect(told.saidAt).toEqual([reached]);
       const said = snaps(f)[0] as Extract<SimEvent, { type: 'bossBeat' }>;
       expect(said.id).toBe(f.body.id);
@@ -177,7 +183,8 @@ describe('Bramble Cutoff, Sees (LA2 l.167): the dry snap on the last beat of a l
     expect(own(f).phase).toBe('tell');
     expect(own(f).solids.length).toBeGreaterThan(0);
     const total = own(f).until - own(f).from;
-    const reached = Math.ceil(n(f, 'tell_last_key_share') * total);
+    // The last key of a first loop's tell is the card's own (ENEMIES-animation.md l.51).
+    const reached = Math.ceil(n(f, 'tell_last_key_share') * f.ctx.ticks(f.kit.caltrop.tellS));
     // The knight rises again a tick before the last key: the tell is cut and the body rests.
     while (f.state.clock.tick < own(f).from + reached - 1) tick(f);
     expect(snaps(f)).toHaveLength(0);
