@@ -25,6 +25,19 @@ export const BARE: SimData = {
   ...MADE,
   tables: { ...MADE.tables, settings: Object.fromEntries(Object.entries(MADE.tables.settings).filter(([name]) => name !== UP_NAME)) as SimData['tables']['settings'] },
 };
+/** The made data less the setting's row in the settings' table; its number of the name is the made one. */
+export const ROWLESS: SimData = {
+  ...MADE,
+  tables: { ...MADE.tables, settings: Object.fromEntries(Object.entries(MADE.tables.settings).filter(([name]) => name !== UP_NAME)) as SimData['tables']['settings'] },
+};
+/** A data that has no such setting at all: no row of it, and its number of the name throws as the data's own does for a name it does not hold. */
+export const NAMELESS: SimData = {
+  ...ROWLESS,
+  number: (name) => {
+    if ((name as string) === UP_NAME) throw new Error(`the data holds no setting ${UP_NAME}`);
+    return MADE.number(name);
+  },
+};
 /** The knight's room above a ring that fits, rule 1: the setting less the ring's band less his body. */
 export const ROOM = UP - proseNumber('boss_arena_band_L') - settingNumber('rider_body_radius_L');
 

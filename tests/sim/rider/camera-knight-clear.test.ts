@@ -28,7 +28,7 @@ import { hudTopShareOf } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS } from '../integration/bed';
 import { knightReach } from './knight-reach';
-import { BARE, MADE, ROOM, ROOMY, UP, UP_NAME, heldAtCap } from './knight-room';
+import { BARE, MADE, NAMELESS, ROOM, ROOMY, ROWLESS, UP, UP_NAME, heldAtCap } from './knight-room';
 import { TEST_LIMIT_MS } from './ride-limit';
 
 // The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
@@ -301,6 +301,18 @@ describe('the lock\'s zoom (BUILD-41A (i), (ii)): the table of the windows', () 
     expect(fitOf(FLAT, BARE).zoom).toBe(fit.need);
     expect(shownRoom(FLAT)).toBeGreaterThan(0);
     expect(shownRoom(FLAT)).toBeLessThan(ROOM);
+  });
+
+  // B ROOM 3 (the lead's yes of Dec 4, 2026, 1:43 PM MT: "read the setting plainly in src/sim/rider/index.ts"):
+  // the made data holds the setting, so the rules read its number by its name and no longer look whether
+  // the settings' table has a row of it.
+  it('the room is read from the data\'s number of the name alone: a data whose settings\' table holds no row of it and whose number of it is the made one asks the made room', () => {
+    for (const w of [...WINDOWS, FLAT]) expect(fitOf(w, ROWLESS).room).toBe(fitOf(w).room);
+    expect(fitOf(FLAT, ROWLESS).room).toBeCloseTo(ROOM, 9);
+  });
+
+  it('a data that has no number of the name does not pass for a data with no room: the lock\'s fit throws', () => {
+    expect(() => ringFit(NAMELESS, on(WALLED_COURTYARD, FLAT).state.view.base, RING_R)).toThrow();
   });
 
   it('STAND-IN: a data set that holds no such setting asks no room, and the zoom is the one built before it: min(need, cap)', () => {
