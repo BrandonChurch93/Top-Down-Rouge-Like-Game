@@ -5,6 +5,7 @@ import {
 } from '../../data/index';
 import type { EnemyAttackCard, PlanFileTable, SettingName } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
+import type { CapRowName } from '../../sim/contract/types';
 import planLinesJson from './plan-lines.json';
 
 type LineName = keyof typeof planLinesJson.values;
@@ -194,6 +195,39 @@ export function edgeAndShadow(): EdgeAndShadow {
   };
 }
 
+/**
+ * The words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36), as `WorldSink.flashing` hands
+ * them. The words of a setting, not numbers of the game.
+ */
+export const FLASHING_REDUCED = 'reduced', FLASHING_OFF = 'off';
+
+/**
+ * What a hit lays on a body under the word of `flashing` that the sink handed (absent: the setting's start,
+ * on): 'white' the white shape (`HitFlash_s`); 'tint' under `reduced` (GAME-PLAN-settings.md l.97, `enemy
+ * HitFlash becomes a gentle 0.05 s opacity tint with no bright pulse`; l.36, `reduced caps luminance pulses`);
+ * 'none' under `off` (l.36, `off removes all flashes`), whatever flag came with the item.
+ */
+export function hitLookOf(flashing: string | undefined): 'white' | 'tint' | 'none' {
+  return flashing === FLASHING_OFF ? 'none' : flashing === FLASHING_REDUCED ? 'tint' : 'white';
+}
+
+/**
+ * The tint of a hit under `reduced`: the body's own shape (its `flash-` frame) laid over it, not added, in
+ * `rgb` at `alpha`, for `ticks` from the hit (`reduce_motion_HitFlash_tint_s`, read here alone; the scene's
+ * flag stands `HitFlash_s` from the hit and times nothing of the tint). The plan gives the tint its time and
+ * no colour and no strength.
+ * PICK (GAME-PLAN-settings.md l.97, `a gentle ... opacity tint with no bright pulse`; BALANCE-feel.md l.214
+ * and l.216): the colour is the body's own dark edge (`edge_dark_rgb`), so that nothing on the body grows
+ * brighter, and the opacity is the one the plan gives the dark it lays under every body, the contact shadow's
+ * (`contact_shadow_alpha_pct`). One place for all painted bodies: the giants' painter reads this too.
+ */
+export function reducedHitTint(): { rgb: number; alpha: number; ticks: number } {
+  return {
+    rgb: lineColour('edge_dark_rgb'), alpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT,
+    ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')),
+  };
+}
+
 /** The class of an elite in the plan's table of classes (BALANCE-feel.md, the row Elite). */
 export const ELITE_CLASS = 'Elite';
 
@@ -250,6 +284,22 @@ export function ringPxAt(phonePx: number, widthPx: number, phoneWidthPx: number)
   return widthPx > 0 ? Math.max(phonePx, Math.ceil((phonePx * widthPx) / phoneWidthPx)) : phonePx;
 }
 
+/** The cap row of a phone, as the rules name it (src/sim/contract/types.ts l.42; src/core/window.ts l.30). A word, not a number. */
+export const PHONE_ROW: CapRowName = 'phone';
+
+/**
+ * The width of the screen by which the veteran ring's lines scale (`ringPxAt`), from the window drawn:
+ * its width, but on a phone held sideways its shorter side, which is that phone's width held upright.
+ * The manager's ruling of Dec 3, 2026 (BUILD-31, item 8 (a)), on LR202 (game-plan/LEAD-RULINGS.md l.259: the
+ * ring is given `in device px on the upright phone` and scaled `on other screens`): `a turned phone is the
+ * same screen`, so it wears the upright phone's two lines; the computer and the iPad keep the letter's.
+ * `capRow` is the window's row of LR515 (src/core/window.ts l.30); where no height or no row is handed (a sink
+ * that gives the width alone), the width stands, as before the ruling.
+ */
+export function ringScreenWidthPx(widthPx: number, heightPx = 0, capRow?: string): number {
+  return capRow === PHONE_ROW && heightPx > 0 && heightPx < widthPx ? heightPx : widthPx;
+}
+
 /** The drawn length in L of a class (BALANCE-feel.md, Enemy body and hurt circles per class). */
 export function drawnLengthL(className: string): number {
   const t = table('BALANCE-feel', ['Enemy class', 'Drawn length (L)']);
@@ -294,4 +344,21 @@ export function cardTicks(card: EnemyAttackCard): CardTicks {
 /** The step rate of the rules, ticks a second. */
 export function stepHz(): number {
   return settingNumber('sim_step_hz');
+}
+
+/**
+ * The ice block over a frozen body (game-plan/GAME-PLAN-systems.md l.175, the status's own column: `an ice
+ * block over the body for Freeze`), drawn by code: its colours and the two lines' widths in L.
+ * PICK (the plan names the block and gives it no colour): the ice is the one colour the plan itself says sits
+ * on ice bodies (game-plan/GAME-PLAN-settings.md l.121, `their bright motion colours ... sit on ice and sand
+ * bodies by design`; read from that line, plan-lines.json `ice_rgb`); the block wears the outline pair every
+ * body wears, the dark edge outside and the ivory companion inside (game-plan/BALANCE-feel.md l.214, l.215;
+ * LR323), each at its own width, so that it reads on every land's floor as a body does.
+ */
+export interface IceBlock { rgb: number; lightRgb: number; darkRgb: number; darkL: number; lightL: number }
+export function iceBlock(): IceBlock {
+  return {
+    rgb: lineColour('ice_rgb'), lightRgb: lineColour('edge_ivory_rgb'), darkRgb: lineColour('edge_dark_rgb'),
+    darkL: lineNumber('edge_dark_L'), lightL: lineNumber('edge_ivory_L'),
+  };
 }

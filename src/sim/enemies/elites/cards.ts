@@ -34,8 +34,9 @@ export type Motion =
   | { k: 'body'; r: number; lead: number; ox: number; oy: number; ux: number; uy: number; len: number }
   /** A head that runs `len` L from (x, y) along (ux, uy) while the mark is live; `back` L of it trails. A shot, a lash. */
   /**
-   * `clip`: the lane ends at the first solid in it ("Clips at solid masonry", l.88). `open` is then the
-   * length that was clear when the mark was laid, written by ./play.ts; absent, the whole `len`.
+   * `clip`: the lane ends at the first wall on its centre line ("Clips at solid masonry", l.88; l.20: never at
+   * a pillar). `open` is then the length that was clear when the mark was laid, written by ./play.ts; absent,
+   * the whole `len`.
    */
   /**
    * `walls`: a shot. It ends at the first boundary wall on its line, and at a solid laid for a time that stops
@@ -126,38 +127,44 @@ export interface Summon {
 }
 
 /**
- * The bodies a rally links, as its When line names them: the gaits (the roster's class words) and whether the
- * body is of the caster's own land.
+ * The bodies a rally links, as its When line names them: the gaits (the roster's class words), whether the
+ * body is of the caster's own land, and the bodies the line lists by name.
  */
 export interface Whom {
   /** Null: the line names no gait. */
   gaits: readonly string[] | null;
   ownLand: boolean;
+  /**
+   * The shown names the line lists in its brackets, and no other body is linked; null: the line lists none.
+   * A name no body of the catalogue bears is a child's, as its parent's roster lines name it (./play.ts, `named`).
+   */
+  names: readonly string[] | null;
 }
 
 /** "eligible unlinked walking regular" (l.42): a walker of any land. */
-const WALKERS: Whom = { gaits: ['Walk'], ownLand: false };
+const WALKERS: Whom = { gaits: ['Walk'], ownLand: false, names: null };
 /**
  * "eligible walking or running Weald regular (Briar Thrall, Dire Wolf, Briarling)" (l.119): the Weald is the
- * Alpha's own land.
- * PICK (l.119 names three bodies in brackets after "walking or running Weald regular"; the Briarling is a child,
- * which waits on the form `child`): the brackets are read as examples, and the gait and the land decide. To
- * undo: a list of names beside `gaits`.
+ * Alpha's own land, and the brackets are the card's list (the manager's BUILD-31, item 7a: "Pack Snarl links
+ * Briar Thrall, Dire Wolf and Briarling and no other"). The Briarling is a Bramble Pod's child
+ * (ENEMIES-rosters.md l.198, "splits into 3 Briarling children on death"), which the shared rally leaves out
+ * (ENEMIES-behaviours.md l.414, "pets or children") and this card names. The names are held to the data's
+ * When line of the card by tests/sim/enemies/elites/rallies.test.ts.
  */
-const OWN_WALKERS_AND_RUNNERS: Whom = { gaits: ['Walk', 'Run'], ownLand: true };
+const SNARL_PACK: Whom = { gaits: ['Walk', 'Run'], ownLand: true, names: ['Briar Thrall', 'Dire Wolf', 'Briarling'] };
 /**
  * "at least one unlinked mire regular is inside 3.00 L" (l.206, the toll's gate): the mire is the Witch's own
  * land, and the line names no gait. Whom the toll links is `WALKERS` above: "snapshots up to 5 eligible walking
  * regulars inside 3.00 L" (l.206), "up to 5 walking regulars inside 3.00 L gain" (l.209), no land named.
  */
-const OWN_REGULARS: Whom = { gaits: null, ownLand: true };
+const OWN_REGULARS: Whom = { gaits: null, ownLand: true, names: null };
 /**
  * "eligible unlinked walking desert regular" (l.272); "eligible unlinked walking LA8 statue regular" (l.551):
  * the desert and LA8 are each the caster's own land.
  * PICK (l.551 says "statue regular" and the roster names no body a statue by a field; ENEMIES-rosters.md l.900:
  * "every living statue on the terrace"): every regular of LA8 is a statue. To undo: a list of names here.
  */
-const OWN_WALKERS: Whom = { gaits: ['Walk'], ownLand: true };
+const OWN_WALKERS: Whom = { gaits: ['Walk'], ownLand: true, names: null };
 
 export interface Rally {
   /** Whom it links. */
@@ -297,7 +304,11 @@ export interface Card {
   /** What of the card waits for CONTRACT 3 or for a name of the data. */
   waits: string[];
   acts: Act[];
-  /** "With clear line of sight" (l.85, l.283): the card begins only while nothing solid stands between the body and the rider. */
+  /**
+   * "With clear line of sight" (l.85, l.283), "centre sightline" (l.140, l.338, l.483), "unobstructed sightline"
+   * (l.404): the card begins only while nothing that would clip its attack stands between the body and the
+   * rider (./play.ts, inSight; the manager's BUILD-31, item 7c).
+   */
   sight: boolean;
   /** The pause between two acts and what it counts from: the strike's end, or the strike's first tick. */
   rest: number;
@@ -669,7 +680,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       again: (look) => (look.d <= n('again_L') ? look.lock() : null),
     });
     const s = 'Pack Snarl, Alpha Dire Wolf';
-    rallyCard(s, 117, OWN_WALKERS_AND_RUNNERS, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link']);
+    rallyCard(s, 117, SNARL_PACK, eliteNumber(s, 'targets'), eliteNumber(s, 'duration_s'), true, 0, 'rally, speed only', ['the link on the bodies it reaches (l.122): host.link']);
   }
 
   // 4. Elder Briar Witch (l.130).
@@ -698,7 +709,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       marks: [LEFT, RIGHT].map((side) => mark({ form: 'shot', cls: trimCls(h, t), group: 2, tell: ticks(t.n('trimTell_s')), live: ticks(n('travel_s')), make: wand(side, t.n('trimOriginSide_L')) })),
     }] : [];
     add({
-      heading: h, line: 138, form: 'shot', forms: 'shots x2, converging + Hex-Cross Root Glyph', ...(t ? { trim: t.name } : {}),
+      heading: h, line: 138, form: 'shot', forms: 'shots x2, converging + Hex-Cross Root Glyph', sight: true, ...(t ? { trim: t.name } : {}),
       waits: ['the glyph\'s fade (glyphFade_s, l.143): the scene\'s, a hazard holds no phase after live'],
       // "One separately named elite-only Hex-Cross Root Glyph" (l.143): its own name and its own cap.
       // PICK (l.143 "distinct crossed-X ... root glyph ... 0.90 L across" gives one size and no width of an
@@ -982,7 +993,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       acts.push({ tell: ticks(n('tell_s')), strike: ticks(n('strike_s')), rush: 0, marks: degs.map((deg) => shard(deg, cls(h), 1, ticks(n('tell_s')))) });
     }
     add({
-      heading: h, line: 336, form: 'shot', forms: t ? `shots x${rays}, a fan in two waves` : `shots x${rays}, a fan`, waits: [], ...(t ? { trim: t.name } : {}),
+      heading: h, line: 336, form: 'shot', forms: t ? `shots x${rays}, a fan in two waves` : `shots x${rays}, a fan`, waits: [], sight: true, ...(t ? { trim: t.name } : {}),
       acts,
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });
@@ -1048,7 +1059,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       ];
     }
     add({
-      heading: h, line: 402, form: 'shot', forms: t ? 'shots x3, one after another, then a ring where the third ends' : 'shots x3, one after another', ...(t ? { trim: t.name } : {}),
+      heading: h, line: 402, form: 'shot', forms: t ? 'shots x3, one after another, then a ring where the third ends' : 'shots x3, one after another', sight: true, ...(t ? { trim: t.name } : {}),
       // l.405: the next orb's tell starts gap_s after the launch, and the Recovery counts from Orb 3's launch (l.408).
       rest: ticks(n('gap_s')), from: 'start',
       waits: [],
@@ -1135,7 +1146,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
     const m = (k: string): number => eliteNumber(v, k);
     const turns = [-m('outer_deg'), -m('inner_deg'), m('inner_deg'), m('outer_deg')].map(radians);
     add({
-      heading: v, line: 481, form: 'shot', forms: 'shots x4, two pairs round an open arch',
+      heading: v, line: 481, form: 'shot', forms: 'shots x4, two pairs round an open arch', sight: true,
       acts: [{
         tell: ticks(m('tell_s')), strike: ticks(m('strike_s')), rush: 0,
         marks: turns.map((a) => mark({ form: 'shot', cls: cls(v), group: 1, tell: ticks(m('tell_s')), live: ticks(m('travel_s')), make: (l) => { const u = turn(l.ux, l.uy, a); return shotLaid(l.ox, l.oy, u.x, u.y, m('travel_L'), m('shot_L')); } })),

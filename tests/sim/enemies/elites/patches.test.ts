@@ -24,6 +24,8 @@ interface Laid {
   feet: Vec;
   /** The bearing its card had locked on that tick. */
   u: Vec;
+  /** Whether the hand held its card's place of the land once that tick was played. */
+  held: boolean;
   centre: Vec;
   r: number;
   /** The share of his speed a rider on its centre kept, on the ticks of its tell and of its life; and one a rim's width outside it, live. */
@@ -68,7 +70,7 @@ function play(bed: EliteBed, heading: string, rider: Vec, opts: Opts): Ride {
       if (!l) {
         if (h.shape.kind !== 'circle') throw new Error('a patch is a circle');
         const lock = bed.bag().lock!;
-        l = { h, at: bed.state.clock.tick, feet: { ...bed.e.pos }, u: { x: lock.ux, y: lock.uy }, centre: { x: h.shape.x, y: h.shape.y }, r: h.shape.r, inTell: [], inLive: [], beside: [] };
+        l = { h, at: bed.state.clock.tick, feet: { ...bed.e.pos }, u: { x: lock.ux, y: lock.uy }, held: bed.bag().place === true, centre: { x: h.shape.x, y: h.shape.y }, r: h.shape.r, inTell: [], inLive: [], beside: [] };
         patches.set(h.id, l);
       }
       const share = slowShare([h], l.centre);
@@ -142,9 +144,14 @@ function proveSlow(r: Ride, l: Laid, patch: Patch, heading: string): void {
   expect(l.h.own['stays']).toBe(true);
   // The site rests from its end.
   expect(r.bed.bag().sites).toContainEqual({ x: l.centre.x, y: l.centre.y, r: patch.r, until: l.h.endAt + patch.rest });
-  // It holds no warning place of the land's count: the card's one place, given back as before.
+  // The land's rule takes its card's place over on the tick it is laid and says so on its hazard (the frame's
+  // follow, ENEMIES-behaviours.md l.519); an elite's own glyph holds none: its card's one place, given back as before.
   expect(r.bed.places.took.length).toBe(1);
-  expect(r.bed.places.gave.length).toBe(1);
+  expect(r.bed.places.passed).toEqual(patch.rule ? [l.at] : []);
+  expect(r.bed.places.gave.length).toBe(patch.rule ? 0 : 1);
+  expect(l.h.own['place']).toBe(patch.rule ? true : undefined);
+  expect(l.held, 'the hand holds no place it has passed on').toBe(!patch.rule);
+  expect(r.bed.asked.filter((a) => a.how === 'follow').map((a) => [a.tick, a.body, a.laid])).toEqual(patch.rule ? [[l.at, r.bed.e.id, [{ shape: l.h.shape, from: l.h.liveAt, to: l.h.endAt }]]] : []);
 }
 
 // "Strictly once at the final completed lunge stop ..., attempts one exact LA2 Briar Snags warned neutral amber
@@ -274,6 +281,64 @@ describe('the Briar Snag of Triple Briar Lunge, Alpha Dire Wolf (ENEMIES-elites.
     expect(count({ setup: both(mark(1, half(n('snagToDamage_L'))), mark(-1, half(n('snagToDamage_L')))) })).toBe(0);
     // A thing that never hurts near a rim shuts nothing: a neutral mark is no damage shape.
     expect(count({ taken: solid(1), setup: (bed) => { addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: '', class: 'Graze', phase: 'live', shape: { kind: 'circle', ...beside(-1, r0 + half(n('snagToDamage_L'))), r: 0 }, liveAt: 0, endAt: NEVER, once: true, effect: 'none', own: {} }); } })).toBe(1);
+  });
+
+  // "Newly placed rule effects may not overlap another pending or live rule footprint, or obscure another
+  // mark" (ENEMIES-behaviours.md l.519); "use `LandRule.SiteRest` 1.50 s from the end of the live phase before
+  // the same footprint may host another instance (any intersection of shapes counts as the same site)"
+  // (l.523); an elite uses the land's rule with that placement (ENEMIES-elites.md l.26). The regulars' hand
+  // says its effects on their hazards (`own.rule`, `own.rest` with `own.site`, `own.claim`): they are laid
+  // here in those words, a rim's touch from the snag's site or clear of it.
+  it('the site beside the regulars\': a rule\'s effect that stands on it, a site at rest on it, or a mark in its tell on it holds none; a claim with no footprint, one that is spent, a live mark, and each of them clear of it, do not', () => {
+    const open = ride(h, rider).patches[0]!;
+    const r0 = half(n('snagDiameter_L'));
+    const rule = open.h.own['rule'] as string;
+    const on: Vec = { x: open.centre.x + r0, y: open.centre.y };
+    const off: Vec = { x: open.centre.x + r0 + r0 + r0, y: open.centre.y };
+    const disk = (at: Vec): Hazard['shape'] => ({ kind: 'circle', x: at.x, y: at.y, r: r0 });
+    const lay = (init: Partial<Omit<Hazard, 'id'>>) => (bed: EliteBed): void => {
+      later(bed);
+      addHazard(bed.state, { ownerId: NEVER, owner: 'enemies', attack: rule, class: 'Graze', phase: 'live', shape: disk(on), liveAt: 0, endAt: NEVER, once: false, raw: 0, own: {}, ...init });
+    };
+    const count = (setup: (bed: EliteBed) => void): number => ride(h, rider, { setup }).patches.length;
+    // An effect of a rule that stands, whatever it does (no slow named: the patch test above is not what stops it).
+    expect(count(lay({ effect: 'none', own: { rule } })), 'a rule\'s effect on the site').toBe(0);
+    expect(count(lay({ effect: 'none', own: { rule }, phase: 'tell', liveAt: NEVER })), 'a rule\'s effect, pending, on the site').toBe(0);
+    expect(count(lay({ effect: 'none', own: { rule }, shape: disk(off) })), 'a rule\'s effect clear of the site').toBe(1);
+    // One that ends on the tick the snag is asked for is spent on it (the module flips a hazard by the clock
+    // before any hand plays), one that ends a tick later still stands.
+    expect(count(lay({ effect: 'none', own: { rule }, endAt: open.at })), 'a rule\'s effect that ends as the snag is laid').toBe(1);
+    expect(count(lay({ effect: 'none', own: { rule }, endAt: open.at + 1 })), 'a rule\'s effect that ends a tick after').toBe(0);
+    // A claim waits for its place and has no footprint yet.
+    expect(count(lay({ effect: 'none', own: { rule, claim: true } })), 'a claim').toBe(1);
+    // A site at rest: the footprint is the rest's `own.site`, not the rest's own shape of no size.
+    const rest = (site: Vec, shape: Vec) => lay({ effect: 'none', phase: 'tell', liveAt: NEVER, shape: { kind: 'circle', x: shape.x, y: shape.y, r: 0 }, own: { rule, rest: true, site: disk(site) as unknown as Hazard['own'] } });
+    expect(count(rest(on, off)), 'a site at rest on it').toBe(0);
+    expect(count(rest(off, open.centre)), 'a site at rest clear of it').toBe(1);
+    const until = (bed: EliteBed, endAt: number): void => { const last = bed.state.hazards[bed.state.hazards.length - 1]!; last.liveAt = endAt; last.endAt = endAt; };
+    expect(count((bed) => { rest(on, off)(bed); until(bed, open.at); }), 'a rest that is over as the snag is laid').toBe(1);
+    expect(count((bed) => { rest(on, off)(bed); until(bed, open.at + 1); }), 'a rest that is over a tick after').toBe(0);
+    // A mark of an attack in its tell is not to be obscured; one that is live shows no warning to hide. The
+    // mark here never hurts (`own.harm` false, as the hands say it), so that the way round is not what stops it.
+    const mark = (at: Vec, phase: Hazard['phase']) => lay({ attack: '', phase, liveAt: phase === 'tell' ? NEVER : 0, shape: { kind: 'circle', x: at.x, y: at.y, r: 0 }, once: true, own: { harm: false } });
+    expect(count(mark(open.centre, 'tell')), 'a mark in its tell on the site').toBe(0);
+    expect(count(mark({ x: open.centre.x + half(r0), y: open.centre.y }, 'tell')), 'a mark in its tell inside its rim').toBe(0);
+    expect(count(mark(off, 'tell')), 'a mark in its tell clear of the site').toBe(1);
+    expect(count(mark(open.centre, 'live')), 'a live mark on the site').toBe(1);
+  });
+
+  // The frame's follow is the module's to give: a host that has none (a bed of one hand, the owner's frame
+  // before it held one) leaves the snag to the hand, as it lay before: no place said on it, the card's place
+  // given back at its last possible damage.
+  it('a host with no follow: the hand lays the snag itself, on the card\'s place, which it gives back', () => {
+    const r = ride(h, rider, { setup: (bed) => { delete bed.host.follow; } });
+    expect(r.patches.length).toBe(1);
+    const l = r.patches[0]!;
+    expect(l.h.own['place']).toBeUndefined();
+    expect(l.h.own['rule']).toBe(r.bed.cards.find((c) => c.heading === h)!.patch!.of);
+    expect(r.bed.asked.some((a) => a.how === 'follow')).toBe(false);
+    expect(r.bed.places.passed).toEqual([]);
+    expect(r.bed.places.gave.length).toBe(1);
   });
 });
 

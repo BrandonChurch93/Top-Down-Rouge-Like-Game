@@ -16,7 +16,7 @@
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, State, Tick, Vec } from '../contract/index';
-import { footingOf, freeSpot, holdInRing, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
+import { dist, footingOf, freeSpot, holdInRing, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
@@ -409,6 +409,21 @@ export function beats(host: BeatHost) {
   }
 
   /**
+   * The place of a stand: the place asked, brought inside the ring's wall by the body's own radius. The role
+   * holds its body inside that wall on every tick (holdInRing; ENEMIES-bosses.md l.84, l.421 "it stays
+   * inside"), so a place beyond it (a mark that lies where the rider stood at the wall: the rider's body is
+   * the smaller) is one the body would ride at for ever and never stand on.
+   */
+  function standAt(fight: BossFight, body: Enemy, at: Vec): { x: number; y: number } {
+    const ring = fight.ring;
+    if (!ring) return { x: at.x + 0, y: at.y + 0 };
+    const out = dist(at, ring);
+    const most = Math.max(0, ring.r - body.radius);
+    if (out <= most || out <= 0) return { x: at.x + 0, y: at.y + 0 };
+    return { x: ring.x + ((at.x - ring.x) / out) * most, y: ring.y + ((at.y - ring.y) / out) * most };
+  }
+
+  /**
    * The role stands, open for `openS`, where it is or at `at`; after it the loop is taken up by `next`.
    * PICK (the land cards name a stand's place and its seconds and no way there; ENEMIES-bosses.md l.427 "it
    * lands in the middle of the ring" is the kit's one stand with a place): it comes to the place at the
@@ -423,7 +438,7 @@ export function beats(host: BeatHost) {
     }
     const it: Interlude = {
       part: 'come', name: '', began: tick, hazards: [], neutral: [], later: [], again: false, strikeS: 0, recoveryS: 0, openS,
-      to: at ? { x: at.x + 0, y: at.y + 0 } : null, helpers: null, next, instead, guardsTo: null, ground: false, under: null,
+      to: at ? standAt(fight, body, at) : null, helpers: null, next, instead, guardsTo: null, ground: false, under: null,
     };
     own.inter = it;
     own.phase = 'beat';
