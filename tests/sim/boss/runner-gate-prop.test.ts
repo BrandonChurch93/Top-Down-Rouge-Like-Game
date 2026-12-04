@@ -441,6 +441,90 @@ describe('THE SWEEP: a prop at every lawful place about the gate, both gates, ev
   }
 });
 
+/** No measures of the game: how finely THE FINE SWEEP lays its props (places each way along the wall; angles of a long prop over half a turn). */
+const FINE_PLACES = 60;
+const FINE_ANGLES = 8;
+
+/** A round prop of a class's radius, `alongL` along the wall from the gate, its edge `roomL` from the ring's wall. */
+function roundAt(f: F, gate: Gate, cls: 'small' | 'medium', roomL: number, alongL: number): Solid {
+  const ring = f.fight.ring!;
+  const r = n(f, cls === 'small' ? 'prop_small_radius_L' : 'prop_medium_radius_L');
+  const d = ring.r - roomL - r;
+  const turn = alongL / ring.r;
+  return { id: 1, class: cls, shape: solidCircle(ring.x + Math.sin(turn) * d, ring.y + sign(gate) * Math.cos(turn) * d, r) };
+}
+
+/** A long prop at `angle` to the wall's line at its place, `alongL` along the wall from the gate, its nearest edge `roomL` from the ring's wall. */
+function longAt(f: F, gate: Gate, angle: number, roomL: number, alongL: number): Solid {
+  const ring = f.fight.ring!;
+  const long = longSize();
+  const turn = alongL / ring.r;
+  const lean = angle - sign(gate) * turn;
+  let mid: Vec = { x: ring.x + Math.sin(turn) * (ring.r - roomL - long.length / 2), y: ring.y + sign(gate) * Math.cos(turn) * (ring.r - roomL - long.length / 2) };
+  let shape: SolidShape = solidCapsule(mid.x, mid.y, long.length, long.depth, lean);
+  for (let i = 0; i < 40; i += 1) {
+    const room = roomOf(ring, shape);
+    const d = far(mid, ring);
+    if (Math.abs(room - roomL) < TOUCH || d === 0) break;
+    const k = (d + room - roomL) / d;
+    mid = { x: ring.x + (mid.x - ring.x) * k, y: ring.y + (mid.y - ring.y) * k };
+    shape = solidCapsule(mid.x, mid.y, long.length, long.depth, lean);
+  }
+  return { id: 1, class: 'long', shape };
+}
+
+describe('THE FINE SWEEP at the gate (found after the first hand-in: a long prop aslant at an angle the sweep above does not hold left the Runner standing in the dead end on the far side of the pinch from its place): every class of prop, a long one at every sixteenth of a turn, the rooms narrower than the body and one a touch wider, the places a fraction of a body apart: no case stands', () => {
+  for (const gate of ['bottom', 'top'] as Gate[]) {
+    it(`the ${gate} gate`, () => {
+      const probe = leaving(gate);
+      const ring = probe.fight.ring!;
+      const two = probe.body.radius + probe.body.radius;
+      const clear = n(probe, 'way_out_clear_L');
+      const rooms = [clear, (clear + two) / 2, two - TOUCH, two + TOUCH];
+      const span = n(probe, 'prop_medium_radius_L') + longSize().length / 2 + two;
+      const starts: Vec[] = [
+        { x: ring.x, y: ring.y },
+        { x: ring.x - ring.r / 2, y: ring.y + (sign(gate) * ring.r) / 3 },
+        { x: ring.x + ring.r / 2, y: ring.y + (sign(gate) * ring.r) / 3 },
+      ];
+      let cases = 0;
+      const stands: string[] = [];
+      for (const roomL of rooms) {
+        for (let k = -FINE_PLACES; k <= FINE_PLACES; k += 1) {
+          const alongL = (span * k) / FINE_PLACES;
+          const laid: [string, Solid][] = [
+            ['a small prop', roundAt(probe, gate, 'small', roomL, alongL)],
+            ['a medium prop', roundAt(probe, gate, 'medium', roomL, alongL)],
+          ];
+          for (let a = 0; a < FINE_ANGLES; a += 1) laid.push([`a long prop at ${a} of ${FINE_ANGLES} of half a turn to the wall`, longAt(probe, gate, (a * TAU) / (FINE_ANGLES + FINE_ANGLES), roomL, alongL)]);
+          for (const [name, prop] of laid) {
+            for (const at of starts) {
+              const f = leaving(gate);
+              f.state.field.solids = [prop];
+              const from = freeSpot(footingOf(f.state), ring, f.body.radius, at);
+              if (!free(f, [prop], from)) continue;
+              start(f, from);
+              cases += 1;
+              const most = bound(f);
+              let ticks = 0;
+              while (!own(f).escaped && ticks <= most) {
+                ticks += 1;
+                tick(f);
+                if (!free(f, [prop], f.body.pos)) expect.fail(`${name}: tick ${ticks}: the body lies over a prop or through a wall at (${f.body.pos.x}, ${f.body.pos.y})`);
+              }
+              if (!own(f).escaped) stands.push(`${name}, its edge ${roomL} L from the ring's wall, ${alongL} L along it from the gate; from (${at.x - ring.x}, ${at.y - ring.y}) off the middle it stands at (${f.body.pos.x.toFixed(3)}, ${f.body.pos.y.toFixed(3)}); the prop ${JSON.stringify(prop.shape)}`);
+              // Through on the place found for it: the nearest free place to its gate that it can come to.
+              else expect(far(f.body.pos, freeSpot(footingOf(f.state), ring, f.body.radius, gatePlace(f, gate), f.body.pos)), name).toBeLessThanOrEqual(TOUCH);
+            }
+          }
+        }
+      }
+      expect(cases).toBeGreaterThan(0);
+      expect(stands.slice(0, 4), `${stands.length} of ${cases} stand`).toEqual([]);
+    });
+  }
+});
+
 /** A place drawn inside a map's walls by a body's radius. */
 function inWalls(b: Bounds | null, r: number, at: Vec): Vec {
   if (b === null) return at;
