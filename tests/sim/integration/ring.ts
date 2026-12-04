@@ -150,9 +150,21 @@ export function ringNeed(win: LockWindow, r: number): number {
  * holds ringNeed at or under the cap.
  */
 export function lockZoom(d: SimData, win: LockWindow, r: number): number {
+  return Math.min(d.number('boss_camera_max_zoom_out'), frameZoom(d, win, r));
+}
+
+/**
+ * The zoom the frame of addendum 018 needs in a window, with no cap on it: the outer ring and the knight's
+ * room above it over the HUD-clear height, never under what the ring alone needs. At or under the cap the
+ * frame fits and the lock stands still on a whole ring (kit/addenda/019-a-standard-ring-held-at-the-cap.md,
+ * rule 4: "Where the frame fits at or under the cap, nothing here applies"); over the cap by the window's
+ * height, a ring of `boss_arena_radius_L` is held at the cap and the view moves with the knight (its rules
+ * 1 and 2), and the outer ring is then not whole in every tick.
+ */
+export function frameZoom(d: SimData, win: LockWindow, r: number): number {
   const outer = (r + RING_BAND_L) + (r + RING_BAND_L);
   const boxed = (outer + knightRoom(d)) / (win.h - (win.hudTop ?? 0));
-  return Math.min(d.number('boss_camera_max_zoom_out'), Math.max(ringNeed(win, r), boxed));
+  return Math.max(ringNeed(win, r), boxed);
 }
 
 const TERMS = 8;
