@@ -143,7 +143,9 @@ describe("the walls' seam: the real field, every level of the first land", () =>
       const span = view.w + view.w;
       const made = b.x0 === null ? bridgeWalls(Math.ceil(span / STRETCH) + 1) : yardWalls();
       expect(b.x0 === null ? [b.y0, b.y1] : [b.x0, b.y0, b.x1, b.y1], id).toEqual(b.x0 === null ? [BRIDGE.y0, BRIDGE.y1] : [YARD.x0, YARD.y0, YARD.x1, YARD.y1]);
-      const own = (x: number, y: number, reach: number): readonly Solid[] => ctx.modules.field.solidsNear?.(state, ctx, { x, y }, reach) ?? solidsOf(state);
+      // The field's own solids less its walls (none before its rev, its real ones after): the control stands
+      // on the walls made here alone, with the field's laying or without it (the rider-field agent's finding).
+      const own = (x: number, y: number, reach: number): readonly Solid[] => (ctx.modules.field.solidsNear?.(state, ctx, { x, y }, reach) ?? solidsOf(state)).filter((s) => !stopsFlier(s));
       const withWalls = (walls: readonly Solid[]): NearWalls => (x, y, reach) => [...own(x, y, reach), ...walls];
       expect(wallFaults({ bounds: b, near: withWalls(made), step: BODY, span, mid: state.rider.pos, samples: SAMPLES }), id).toEqual([]);
       expect(wallFaults({ bounds: b, near: withWalls(made.filter((_, i) => i !== made.length / 2)), step: BODY, span, mid: state.rider.pos, samples: SAMPLES }).length, id).toBeGreaterThan(0);
