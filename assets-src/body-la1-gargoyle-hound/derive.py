@@ -17,6 +17,11 @@ The plan's line on narrow gaps (the same line of the dark edge: "do not fill bac
 within two pixels of clearance at the reference scale (orthogonal or diagonal)"): where ground lies between paint
 and paint along a row, a column or either diagonal and that stretch of ground is no longer than the clearance, the
 dark edge's outer strip is not laid there, so the gap stays open; the strip inside the paint stays.
+PICK (the same line, Dec 3, 2026, 9:33 PM MT; O421 of work/OWED.md): a PINHOLE, a closed hole of the paint that lies
+wholly within that clearance, is ground an eye does not see as a gap at the game's size, and the pair's two inner
+strips laid round it stood as a pale ring larger than the hole (in the Gargoyle Hound's mouth in most of its keys).
+No pair is laid round a pinhole: the contour is measured with the pinholes closed, and nothing is laid in them
+(tests/world/bodies/pinholes.test.ts). A closed hole wider than the clearance keeps its pair.
 PICK (game-plan/BALANCE-feel.md l.214): the clearance is read as `edge_dark_L`, since that line itself words its
 0.0207 L as "2 px at 96.4 px/L", the two pixels of the reference scale; no number is typed for it.
 """
@@ -67,6 +72,21 @@ def narrow_gaps(m, limit):
     return gaps
 
 
+def pinholes(m, gaps):
+    """The closed holes of the paint `m` (ground that no way of ground joins to the canvas's rim) that lie wholly
+    in narrow gaps: every pixel of such a hole is bracketed by paint within the clearance."""
+    pieces, n = ndimage.label(~m)
+    rim = set(np.unique(np.concatenate([pieces[0], pieces[-1], pieces[:, 0], pieces[:, -1]])))
+    out = np.zeros_like(m)
+    for i in range(1, n + 1):
+        if i in rim:
+            continue
+        hole = pieces == i
+        if gaps[hole].all():
+            out |= hole
+    return out
+
+
 def main():
     inside = value('edge_dark_inside_L') * PX_PER_L
     outside = (value('edge_dark_L') - value('edge_dark_inside_L')) * PX_PER_L
@@ -76,6 +96,7 @@ def main():
     level = value('edge_contour_alpha_pct') / 100 * 255
     clearance = value('edge_dark_L') * PX_PER_L
     open_px = 0
+    pin_count = 0
     dark, pale = np.array(rgb('edge_dark_rgb'), float), np.array(rgb('edge_ivory_rgb'), float)
     for sub in ('edge', 'flash'):
         os.makedirs(os.path.join(HERE, sub), exist_ok=True)
@@ -84,12 +105,18 @@ def main():
         im = np.array(Image.open(os.path.join(HERE, 'keys', name + '.png')).convert('RGBA'))
         a = im[..., 3].astype(float)
         m = a >= level
-        # the signed distance to the contour in pixels: above 0 inside the paint
-        s = np.where(m, ndimage.distance_transform_edt(m) - 0.5, -(ndimage.distance_transform_edt(~m) - 0.5))
-        cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory)
         gaps = narrow_gaps(m, clearance)
+        # the pinholes: no contour runs round them, so the pair is measured from the paint with them closed
+        pins = pinholes(m, gaps)
+        pin_count += int(ndimage.label(pins)[1])
+        whole = m | pins
+        # the signed distance to the contour in pixels: above 0 inside the paint
+        s = np.where(whole, ndimage.distance_transform_edt(whole) - 0.5, -(ndimage.distance_transform_edt(~whole) - 0.5))
+        cd, ci = band(s, -outside, inside), band(s, inside, inside + ivory)
         open_px += int((gaps & (cd > 0)).sum())
-        cd = np.where(gaps, 0, cd)
+        # a narrow gap stays open, and a pinhole is never filled by a strip that reaches it from another contour
+        cd = np.where(gaps | pins, 0, cd)
+        ci = np.where(pins, 0, ci)
         total = np.clip(cd + ci, 0, 1)
         out = np.zeros_like(im)
         w = np.maximum(cd + ci, 1e-9)[..., None]
@@ -105,7 +132,7 @@ def main():
         fl[fl[..., 3] == 0] = 0
         Image.fromarray(fl, 'RGBA').save(os.path.join(HERE, 'flash', name + '.png'), optimize=True)
     trail(names)
-    print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L; narrow gaps left open: {open_px} px of the outer strip, clearance {clearance:.2f} px)')
+    print(f'{len(names)} keys: edge/ and flash/ written ({outside:.2f} px outside, {inside:.2f} inside, {ivory:.2f} ivory at {PX_PER_L:.1f} px a L; narrow gaps left open: {open_px} px of the outer strip, clearance {clearance:.2f} px; pinholes with no pair round them: {pin_count})')
 
 
 def trail(names):

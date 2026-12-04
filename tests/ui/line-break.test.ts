@@ -3,12 +3,12 @@
 // the layouts, its output committed), every row equal on the page, and a red control."
 // The fixture is tests/ui/breaks/record-lines.json; its head names the command. No word and no number of the game
 // is typed here: the rows, the counts and the names' counts are the fixture's.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
-import made from '../../src/ui/line-break-rules.json';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';
 import { catalogueNames, linesFallen, linesTold } from '../../src/ui/line-break';
 import { widths } from '../../src/ui/own-words';
+import { views } from '../../src/data/index';
 
 interface Row { screen: string; shape: LayoutFile['shape']; text_scale: number; how: string; el: LayoutElement; text: string; lines: string[]; differs?: boolean; n: number }
 interface Fixture {
@@ -90,9 +90,12 @@ describe('the lines of a word by the record\'s rules (src/ui/line-break.ts)', ()
     expect(linesTold({ ...row.el, icon: row.el.part ?? row.screen }, { shape: row.shape, text_scale: row.text_scale }, row.text)).toBeNull();
   });
 
-  it('the two lists of the record\'s own code are made from it, not typed', () => {
-    expect(made._note).toContain('MADE BY tests/ui/breaks/record-lines.py');
-    expect(made.little.length).toBeGreaterThan(0);
-    expect(made.sentence_keys.length).toBeGreaterThan(0);
+  it('the two lists of the record\'s own code are the data\'s (views.lineBreakRules), and this folder keeps no copy of them', () => {
+    expect(views.lineBreakRules.little.length).toBeGreaterThan(0);
+    expect(views.lineBreakRules.sentenceKeys.length).toBeGreaterThan(0);
+    expect(existsSync(new URL('../../src/ui/line-break-rules.json', import.meta.url))).toBe(false);
+    const code = readFileSync(new URL('../../src/ui/line-break.ts', import.meta.url), 'utf8');
+    expect(code).toContain('views.lineBreakRules.little');
+    expect(code).toContain('views.lineBreakRules.sentenceKeys');
   });
 });

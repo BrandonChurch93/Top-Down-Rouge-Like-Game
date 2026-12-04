@@ -9,6 +9,7 @@ import type { BossStage, State } from '../sim/contract/index';
 import { xpNeed } from '../sim/cards/xp';
 import { stepHz } from '../sim/contract/ticks';
 import type { RunUi } from './flow';
+import { showItem, shownItem } from './item-art';
 import type { LayoutElement, LayoutFile } from './layouts';
 
 /** What a binder is given. `screen` is the screen's id in the composed lists (its folder under src/ui/layouts/; a file's own screen_id is a code of the composing round and is not it). `state` is the run's state, null on a screen of the menus (no run on hand). */
@@ -104,8 +105,6 @@ export function setPips(pips: LayoutElement[], rank: number): void {
 const READY = /^ ready /;
 /** A slot of the build on the HUD, by its name alone (its parts bear the name too, with more after it). */
 const SLOT = /^(weapon|relic) slot \d+$/;
-/** The name of a picture's file, without its folder and its ending: the id of the thing it shows. */
-const PICTURE_STEM = /[^/]+(?=\.[^./]+$)/;
 /** The HUD's readings; it is part of every layout of a run that shows it. */
 export function bindHud(elements: LayoutElement[], state: State): void {
   const { rider, xp, clock, gold, stats, build } = state;
@@ -140,7 +139,7 @@ export function bindHud(elements: LayoutElement[], state: State): void {
         if (form !== undefined) el.children = structuredClone(form.parts).map((k) => ({ ...k, name: k.name.replace(form.name, el.name) }));
       }
       // The picture is the held thing's own: the file's picture of its sample, by the thing's id.
-      for (const k of kids(el)) if (k.picture !== undefined) k.picture = k.picture.replace(PICTURE_STEM, slot.item);
+      for (const k of kids(el)) showItem(k, shownItem(slot));
       setPips(kids(el).filter((k) => / rank pip /.test(k.name)), slot.rank);
     }
   }
