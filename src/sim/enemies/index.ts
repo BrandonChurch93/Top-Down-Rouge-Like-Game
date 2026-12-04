@@ -618,10 +618,11 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
  * PICK (ENEMIES-bosses.md l.72 says "still on screen"; l.69 removes the bodies off the screen, and a mark left
  * with no body is nothing the plan keeps; the lead's ruling of Dec 3, 2026, 10:43 PM MT): the marks off the
  * screen go as well. To undo: ask the view of each mark in the two calls.
- * PICK (the contract's BossFight names `warningUntil` and no tick of the clearing, and only the contract's
- * agent adds a key): the tick is counted back from the warning's end by the plan's two values, as the boss
- * counts its own (src/sim/boss/kit.ts, warningS and clearAtS). To undo: read the fight's own tick when the
- * contract names one.
+ * The tick is the fight's own where it tells one (the contract's BossFight.clearAt, Dec 4, 2026: "written by
+ * the boss module where the fight is made, beside `warningUntil`, and never moved after ... Absent = not
+ * told: the reader counts back as before"). Where none is told it is counted back from the warning's end by
+ * the plan's two values, as the boss counts its own (src/sim/boss/kit.ts, warningS and clearAtS). The key is
+ * read by its name through a cast until this tree's contract holds it.
  * PICK (a lord's warning has its own length and its own clearing, ENEMIES-lords.md l.26, and its frame spends
  * every hazard on the field at it): this is not asked in a lord's warning, which the contract tells by the
  * body that stands from its first tick (BossFight.enemyId, "-1 during the warning ... in a lord's warning it
@@ -630,6 +631,8 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
 function fieldClears(state: State, ctx: Ctx): boolean {
   const fight = state.boss;
   if (!fight || fight.stage !== 'warning' || fight.enemyId >= 0) return false;
+  const told = (fight as { clearAt?: number }).clearAt;
+  if (told !== undefined) return state.clock.tick >= told;
   const began = fight.warningUntil - ctx.ticks(ctx.data.number('boss_warning_s'));
   return state.clock.tick >= began + ctx.ticks(planNumber('boss_warning_field_clears_at_s'));
 }
