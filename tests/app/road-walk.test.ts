@@ -25,17 +25,22 @@ const TABS = Object.keys(ROADS).filter((id) => id.startsWith('codex_'));
 /** More gold than any price: a purse a test can buy from, not a number of the game. */
 const RICH = Number.MAX_SAFE_INTEGER;
 /** The accounts walked: one with nothing earned, and one with gold and Main's earned doors open (the save keeps no flag of the doors yet: the HOLE of src/ui/binders/g2/account.ts). */
-const ACCOUNTS: readonly { name: string; account: Kept | undefined; reaches: readonly string[] }[] = [
+const ACCOUNTS: readonly { name: string; account: Kept | undefined; attached?: { keyboard?: boolean; controller?: boolean }; reaches: readonly string[] }[] = [
   { name: 'nothing earned', account: undefined, reaches: ['main_menu', 'world_map', 'land_view', 'loadout', 'settings'] },
   { name: 'gold and the earned doors', account: { ...emptyKept(), gold: RICH, doors: [...EARNED] }, reaches: ['main_menu', 'store', ...EARNED.map((door) => (door === 'codex' ? 'codex_armoury' : door))] },
+  // What is attached chooses the Controls group and opens Remap keys in every window (game-plan/GAME-PLAN-settings.md
+  // l.55; tests/app/remap-road.test.ts): the walk with a controller alone, and with a keyboard, reaches Remap keys.
+  { name: 'a controller attached', account: undefined, attached: { controller: true }, reaches: ['settings', 'remap_keys'] },
+  { name: 'a keyboard attached', account: undefined, attached: { keyboard: true }, reaches: ['settings', 'remap_keys'] },
 ];
 
 describe('the road of the menus, walked whole', () => {
-  for (const { name, account, reaches } of ACCOUNTS) for (const window of WINDOWS) {
+  for (const { name, account, attached, reaches } of ACCOUNTS) for (const window of WINDOWS) {
     it(`${window}, ${name}: every live control of every screen reached leads to a screen that composes, and Back returns to the opener`, () => {
       /** A core brought to a place by the presses that first led there. */
       const reach = (path: readonly string[]): Core => {
         const core = makeCore(window, undefined, undefined, account);
+        if (attached !== undefined) core.setAttached(attached);
         core.openScreen('title', 'returning_main');
         for (const id of path) core.act(id);
         return core;

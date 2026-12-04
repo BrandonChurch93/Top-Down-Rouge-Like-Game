@@ -326,5 +326,12 @@ export interface LandRule {
    * not run; the body's touch stands as the module wrote it.
    */
   march?(state: State, ctx: Ctx, host: Host, e: Enemy): boolean;
+  /**
+   * A hazard that carries the rule's name (`own.rule`) is spent and leaves the list at this tick's end:
+   * called in the module's clean-up, once for each, before the spent leave, whoever spent it (the rule, the
+   * module, or another hand after the enemies' move, which the rule's own tick would never see: O771). The
+   * hazard is still on the list; a rest and a claim of the rule's are named too (`own.rest`, `own.claim`).
+   */
+  spent?(state: State, ctx: Ctx, host: Host, h: Hazard): void;
 }
 

@@ -35,8 +35,9 @@
 import { PI, atan2, cos, hypot, sin } from '../../core/math';
 import { firstHit, solidsOf } from '../contract/index';
 import type { BossFight, Enemy, Json, Shape, State, Vec } from '../contract/index';
+import { sayBeat, sayMoment } from './beats';
 import { rad } from './kit';
-import { angleTo, laySignOwn, signOwn, toFirstWall, unitOf } from './role';
+import { angleTo, laySignOwn, signOwn, tellSeconds, toFirstWall, unitOf } from './role';
 import type { Beat, Signature } from './role';
 import { skylordKit, skylordOwn } from './skylord';
 import type { SkylordSeams } from './skylord';
@@ -168,6 +169,13 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
         own.outside = false;
         own.bucked = false;
         const gustS = ctx.data.number('greatroc.gust_s');
+        // The takeoff's beat (l.128): the cone hurts nothing, so the beat lays no hazard, the looking of
+        // beats.ts sees none, and this file says it (the seam of beats.ts, rule 2), cone or no cone. A beat
+        // of no danger mark always fits (beat.ts, fits), so it is laid on this tick; `liveAt` is the tick
+        // the wingbeats begin: the beat has no tell but the first loop's longer one, which the role adds.
+        // No line of the data keys it today: the takeoff's boom (game-plan/sound/cues.tsv l.495, B183) is
+        // keyed to the cry's recovery, the role's.
+        sayBeat(ctx, body, BUCK_THE_DOWNDRAFT, 'none', 'tell', body.pos, state.clock.tick + ctx.ticks(tellSeconds(ctx.data, skylordOwn(fight), 0)));
         const his = angleTo(body.pos, state.rider.pos, skylordOwn(fight).aim) + 0;
         const aim = turnOf(state, fight, body, his, clearL, ctx.data.number('rider_body_radius_L') / clearL);
         own.shown = aim !== null;
@@ -216,6 +224,8 @@ export function buckTheDowndraft(): Signature<SkylordSeams> {
         const turn = atan2(sin(off), cos(off));
         if ((turn < 0 ? -turn : turn) > rad(ctx.data.number('greatroc.gust_cone_deg')) / 2) return null;
         own.bucked = true;
+        // "the takeoff breaks and the 2.0 s Stall opening starts" (game-plan/sound/cues.tsv, B184).
+        sayMoment(ctx, body, 'B184');
         return { openS: ctx.data.number('greatroc.stall_open_s'), coins: 0, skip: 0, slowTo: null };
       },
     },

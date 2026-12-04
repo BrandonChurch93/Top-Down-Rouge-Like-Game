@@ -14,7 +14,7 @@ import type { Block, Lane, SkylordKit } from '../../../src/sim/boss/skylord';
 import { KEEP_THE_HEAD_KEY, diameter, headOwn, keepTheHead } from '../../../src/sim/boss/skylord-la8';
 import { inside, rideTo, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, turns } from './signs-b-helpers';
+import { cueAsks, landFixture, saidAt, turns } from './signs-b-helpers';
 
 type F = RoleFixture<SkylordKit>;
 type P = { x: number; y: number };
@@ -95,7 +95,7 @@ function beside(f: F, head: Block, away: number): P {
 describe('Keep the Head, Sees: the dives (LA8 l.141, l.135)', () => {
   it('the first dive of a fight runs north to south through the ring\'s middle, not through the knight', () => {
     const f = seraph();
-    expect(f.fight.own[KEEP_THE_HEAD_KEY]).toEqual({ turn: 0, told: [0, 0], dived: false, hand: null, reached: -1 });
+    expect(f.fight.own[KEEP_THE_HEAD_KEY]).toEqual({ turn: 0, told: [0, 0], dived: false, hand: null, reached: -1, stepped: -1, formed: -1 });
     rideTo(f, offLanes(f));
     const lane = nextDive(f);
     expect(own(f).attack).toBe('swoop');
@@ -589,5 +589,124 @@ describe('Keep the Head, the stronger form (LA8 l.147, l.138)', () => {
     tick(f);
     expect(keep(f).hand).toBe(3);
     expectDiameter(f, nextDive(f), 3);
+  });
+});
+
+describe('Keep the Head, its sounds (game-plan/sound/cues.tsv, B386, B388 and B389)', () => {
+  const CUES = ['B386', 'B388', 'B389'] as const;
+
+  it('the data asks for the three cues by a moment of the Seraph, and of its stronger form', () => {
+    for (const strong of [false, true]) {
+      const f = seraph(strong);
+      for (const cue of CUES) expect(cueAsks(f, cue, 'bossBeat', cue)).toBe(true);
+    }
+  });
+
+  it('B386, the watch hand ticks: nothing before the first dive\'s end; said on the first tick the hand lies along the next diameter, and once more at each dive\'s end', () => {
+    const f = seraph();
+    rideTo(f, offLanes(f));
+    nextDive(f);
+    until(f, () => {
+      expect(saidAt(f, 'B386')).toEqual([]);
+      return own(f).phase === 'perch';
+    }, 'the first dive\'s end');
+    tick(f);
+    expect(keep(f).hand).toBe(1);
+    const first = f.state.clock.tick;
+    expect(saidAt(f, 'B386')).toEqual([first]);
+    // The hand lies on: it ticks no more until it steps on.
+    until(f, () => own(f).phase === 'tell' && own(f).attack === 'swoop', 'the second dive\'s tell');
+    expect(saidAt(f, 'B386')).toEqual([first]);
+    until(f, () => keep(f).hand !== null && keep(f).hand !== 1, 'the hand steps on after the second dive');
+    expect(saidAt(f, 'B386')).toEqual([first, f.state.clock.tick]);
+    expect(keep(f).stepped).toBe(keep(f).hand);
+  });
+
+  it('B386 is not said for a hand that comes back to the diameter it lay along: a dive told and broken off by a Rise again', () => {
+    const f = seraph();
+    rideTo(f, offLanes(f));
+    nextDive(f);
+    nextDive(f);
+    tick(f);
+    expect(keep(f).hand).toBeNull();
+    const said = saidAt(f, 'B386');
+    expect(said).toHaveLength(1);
+    f.role.rest(f.state, f.ctx, f.fight, f.body, n(f, 'boss_opening_s'));
+    tick(f);
+    expect(keep(f).hand).toBe(1);
+    expect(saidAt(f, 'B386')).toEqual(said);
+  });
+
+  it('B388, the reach hum: said on the tick it comes for its head in the rest after a Head Drop, the knight beside the head (it hovers open) or far from it (it lifts the head); once', () => {
+    const near = seraph();
+    const head = dropped(near);
+    rideTo(near, beside(near, head, n(near, 'seraph.guard_range_L') / 2));
+    rideTo(near, beside(near, head, n(near, 'seraph.guard_range_L') / 2));
+    until(near, () => {
+      if (own(near).phase === 'flight') expect(saidAt(near, 'B388')).toEqual([]);
+      return own(near).phase !== 'flight';
+    }, 'the rest after the Head Drop ends');
+    expect(own(near).phase).toBe('beat');
+    const came = near.state.clock.tick;
+    expect(saidAt(near, 'B388')).toEqual([came]);
+    until(near, () => near.fight.open, 'it has come down to the head');
+    until(near, () => !near.fight.open, 'the reach is over');
+    expect(saidAt(near, 'B388')).toEqual([came]);
+
+    const far = seraph();
+    dropped(far);
+    until(far, () => own(far).phase !== 'flight', 'the rest ends');
+    expect(own(far).attack).toBe('swoop');
+    expect(own(far).blocks).toEqual([]);
+    expect(saidAt(far, 'B388')).toEqual([far.state.clock.tick]);
+  });
+
+  it('B389, the head forms again: after a reach in vain, said once when the fallen head\'s life has ended and it lies no more; not while it lies', () => {
+    const f = seraph();
+    const head = dropped(f);
+    rideTo(f, beside(f, head, n(f, 'seraph.guard_range_L') / 2));
+    until(f, () => {
+      expect(saidAt(f, 'B389')).toEqual([]);
+      return f.state.clock.tick >= head.until;
+    }, 'the head\'s life ends');
+    expect(keep(f).reached).toBe(head.id);
+    // The role took the head off on this tick, inside its own step, after the signature was asked: it is
+    // seen gone on the next.
+    expect(own(f).blocks).toEqual([]);
+    expect(saidAt(f, 'B389')).toEqual([]);
+    tick(f);
+    const formed = f.state.clock.tick;
+    expect(formed).toBe(head.until + 1);
+    expect(saidAt(f, 'B389')).toEqual([formed]);
+    expect(keep(f).formed).toBe(head.id);
+    until(f, () => own(f).loop >= 1, 'the next loop');
+    expect(saidAt(f, 'B389')).toEqual([formed]);
+  });
+
+  it('B389 is not said for a head it lifted: the knight far from it; nor for a head reached for in vain and lifted for the new drop of a Rise again', () => {
+    const f = seraph();
+    dropped(f);
+    until(f, () => own(f).phase !== 'flight', 'the rest ends');
+    until(f, () => own(f).phase === 'perch', 'the dive\'s end');
+    tick(f);
+    tick(f);
+    expect(saidAt(f, 'B389')).toEqual([]);
+
+    const g = seraph();
+    const head = dropped(g);
+    rideTo(g, beside(g, head, n(g, 'seraph.guard_range_L') / 2));
+    until(g, () => g.fight.open, 'the reach');
+    g.role.rest(g.state, g.ctx, g.fight, g.body, n(g, 'boss_opening_s'));
+    untilPhase(g, 'tell', 'drop');
+    expect(own(g).blocks).toEqual([]);
+    expect(keep(g).formed).toBe(head.id);
+    untilPhase(g, 'flight');
+    expect(saidAt(g, 'B389')).toEqual([]);
+  });
+
+  it('the role with no signature says none of the three through a whole loop', () => {
+    const f = plain();
+    until(f, () => own(f).loop >= 1, 'a whole loop');
+    for (const cue of CUES) expect(saidAt(f, cue)).toEqual([]);
   });
 });
