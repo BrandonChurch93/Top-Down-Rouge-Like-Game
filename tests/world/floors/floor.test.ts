@@ -359,24 +359,46 @@ describe('a Bridge\'s deck: the paving laid denser between the two walls, by scr
     expect(deckOf(undefined)).toBeUndefined();
   });
 
-  it('holds more than twice the field\'s paving between the walls, and at least four tenths of the deck under its groups\' boxes', { timeout: SUMS_MS }, () => {
-    expect(boxesShare(onDeck)).toBeGreaterThan(2 * boxesShare(onField));
-    expect(boxesShare(onDeck)).toBeGreaterThan(0.4);
+  it('holds more than four times the field\'s paving between the walls, and its groups\' boxes sum to more than the deck', { timeout: SUMS_MS }, () => {
+    // B, the lead's ruling of Dec 4, 2026, 11:07 AM MT ("B, AS YOU PICKED, as the working look ... a worn paved way, nearer a deck").
+    expect(boxesShare(onDeck)).toBeGreaterThan(4 * boxesShare(onField));
+    expect(boxesShare(onDeck)).toBeGreaterThan(1);
   });
 
-  it('lays no group of paving on another, and none across a wall\'s line from outside', { timeout: SUMS_MS }, () => {
+  it('lays its courses from the upper wall down, each group with its middle on its own course and in its own cell, and none across a wall\'s line from outside', { timeout: SUMS_MS }, () => {
+    // Until the ruling for B this test held that no group lies on another (A: a cell as large as the largest
+    // group). B's courses are half a group high, so a group lies on the course before it BY THE LOOK: what is
+    // held instead is the order (a group covers only groups of the same course or of one farther up the
+    // picture, never one nearer: no stone is cut from below) and the cell (two groups of one course lie a
+    // cell apart on the middle, so no two lie on one place).
+    const kind = DECK['paving']!;
+    const high = kind.cellHL ?? kind.cellL;
     const groups = onDeck.filter(isPaving);
-    for (const [i, a] of groups.entries()) {
+    const mine = groups.filter((d) => d.y >= deck.y0 && d.y <= deck.y1);
+    expect(mine.length).toBeGreaterThan(0);
+    let before = -Infinity;
+    const cells = new Set<string>();
+    for (const d of mine) {
+      expect(d.y, key(d)).toBeGreaterThanOrEqual(before);
+      before = d.y;
+      const iy = Math.floor(d.y / high);
+      const ix = Math.floor((d.x - (kind.bond && (iy & 1) !== 0 ? kind.cellL / 2 : 0)) / kind.cellL);
+      expect(cells.has(`${ix},${iy}`), key(d)).toBe(false);
+      cells.add(`${ix},${iy}`);
+    }
+    // a group of the field's row keeps wholly off the deck; a group of the deck's row has its middle on it
+    for (const a of groups) {
       const sa = size(a);
-      for (let j = i + 1; j < groups.length; j++) {
-        const b = groups[j]!;
-        if (Math.abs(a.x - b.x) > 3 || Math.abs(a.y - b.y) > 2) continue;
-        const sb = size(b);
-        expect(Math.abs(a.x - b.x) >= (sa.w + sb.w) / 2 - 1e-9 || Math.abs(a.y - b.y) >= (sa.h + sb.h) / 2 - 1e-9, `${key(a)} on ${key(b)}`).toBe(true);
-      }
-      // a group of the field's row keeps wholly off the deck; a group of the deck's row has its middle on it
       if (a.y < deck.y0 || a.y > deck.y1) expect(a.y + sa.h / 2 <= deck.y0 || a.y - sa.h / 2 >= deck.y1, key(a)).toBe(true);
     }
+  });
+
+  it('mirrors about half of its groups and turns none (a slab\'s side faces lie on its two lower edges)', { timeout: SUMS_MS }, () => {
+    const mine = onDeck.filter((d) => isPaving(d) && d.y >= deck.y0 && d.y <= deck.y1);
+    const mirrored = mine.filter((d) => d.sx < 0).length / mine.length;
+    expect(mirrored).toBeGreaterThan(0.4);
+    expect(mirrored).toBeLessThan(0.6);
+    expect(mine.every((d) => d.rot === 0)).toBe(true);
   });
 
   it('brings no new picture: every frame on the deck is a frame of the field\'s kinds, and a kind with no row of its own lies as on the field', { timeout: SUMS_MS }, () => {

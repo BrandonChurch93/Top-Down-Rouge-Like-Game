@@ -267,6 +267,46 @@ const wallsDev = {
     if (before !== null) register('solid', 'gate', ANY, before); else unregister('solid', 'gate', ANY);
     return got;
   },
+  /** Stand for `seconds` of the rules' clock (no steer; an open reward answered as on the ride): what the knight's arms fell drops where it fell. */
+  stand(seconds: number): { clockS: number; tick: number; gems: number; pickups: number; enemies: number } {
+    const sim = need();
+    const hz = settingNumber('sim_step_hz');
+    const until = sim.state.clock.tick + seconds * hz;
+    for (let steps = 0; steps < 2 * seconds * hz && sim.state.clock.tick < until && sim.state.run.end === null; steps++) {
+      const report = sim.step(overlayInputs(sim.state) ?? [{ type: 'steer', x: 0, y: 0 }]);
+      scene.tick(sim.state, report.events);
+    }
+    shown = null;
+    return { clockS: sim.state.clock.tick / hz, tick: sim.state.clock.tick, gems: sim.state.field.gems.length, pickups: sim.state.field.pickups.length, enemies: sim.state.enemies.length };
+  },
+  /** What lies and stands on the ground at this tick, by the rules' own state: gems, gold, pickups and bodies. Read only. */
+  thingsNow(): { rider: { x: number; y: number }; gems: { x: number; y: number; tier: number }[]; coins: { x: number; y: number }[]; pickups: { x: number; y: number; kind: string }[]; bodies: { x: number; y: number; body: string; radius: number }[] } {
+    const st = need().state;
+    return {
+      rider: { x: st.rider.pos.x, y: st.rider.pos.y },
+      gems: st.field.gems.map((g) => ({ x: g.pos.x, y: g.pos.y, tier: g.tier })),
+      coins: st.field.coins.map((c) => ({ x: c.pos.x, y: c.pos.y })),
+      pickups: st.field.pickups.map((q) => ({ x: q.pos.x, y: q.pos.y, kind: q.kind })),
+      bodies: st.enemies.map((e) => ({ x: e.pos.x, y: e.pos.y, body: String(e.body), radius: e.radius })),
+    };
+  },
+  /**
+   * STAND-INS OF THIS PAGE, for a sheet that must show a gem and a pickup at named places on a ground: the scene
+   * is shown a COPY of the state that holds these gems and pickups beside the run's own (the rules' state is
+   * not touched, and nothing here is a rule: a stand-in gem holds no experience the rules would count). They
+   * are drawn by the game's own painters. Where they stand in the picture is read back from the DRAWN picture
+   * alone (the still with them against the still without). `false` takes them away again.
+   */
+  things(lay: { gems: { x: number; y: number; tier: number }[]; pickups: { x: number; y: number; kind: string }[] } | false): number {
+    const st = need().state;
+    if (lay === false) { shown = null; scene.tick(st, []); return 0; }
+    const top = Math.max(0, ...st.field.gems.map((g) => g.id), ...st.field.pickups.map((q) => q.id), ...st.enemies.map((e) => e.id));
+    const gems = lay.gems.map((g, i) => ({ id: top + 1 + i, pos: { x: g.x, y: g.y }, xp: 0, tier: g.tier }));
+    const pickups = lay.pickups.map((q, i) => ({ id: top + 1 + gems.length + i, pos: { x: q.x, y: q.y }, kind: q.kind, amount: 0 }));
+    shown = { ...st, field: { ...st.field, gems: [...st.field.gems, ...gems], pickups: [...st.field.pickups, ...pickups] } } as State;
+    scene.tick(shown, []);
+    return gems.length + pickups.length;
+  },
   /** The view the next picture is drawn in (the held one, else the run's own): its middle and its size in L. Read only. */
   viewNow(): { x: number; y: number; w: number; h: number } {
     const v = (shown ?? need().state).view;

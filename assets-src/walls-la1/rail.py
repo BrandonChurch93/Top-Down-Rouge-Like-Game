@@ -431,7 +431,7 @@ def alone(out_dir):
     files, frames, facts = build(mk, ppl, cast_both, la1, la1_spread, read_back, np.array(mk.SHADE['rgb'], np.uint8))
     os.makedirs(out_dir, exist_ok=True)
     import json
-    for name, img in files.items(): open(os.path.join(out_dir, name), 'wb').write(mk.png(img))
+    for name, img in files.items(): open(os.path.join(out_dir, name), 'wb').write(mk.png(mk.made_whole(img)))
     json.dump({'frames': frames, 'facts': facts}, open(os.path.join(out_dir, 'rail.json'), 'w'), indent=1)
     print(json.dumps({k: facts[k] for k in ('row_px', 'scale', 'run_px', 'gate', 'cutwater', 'soft', 'band')}, indent=1))
 

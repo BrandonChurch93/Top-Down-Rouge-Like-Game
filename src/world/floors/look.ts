@@ -111,14 +111,22 @@ export const DECALS: readonly DecalKind[] = [
  * l.306). On a ground that is open along x and walled above and below, a kind named here lies by this row in
  * every cell whose middle lies between the two walls, and its field's row lies there no more; a kind not
  * named lies as on the field. The frames are the field's own: no new picture enters the pack.
- * PICK: the paving in COURSES along the way, as a paved way is laid: a cell as wide as the widest group
- * (2.46 L) and a little, as high as the highest (1.16 L) and a little, every other course half a cell on,
- * each group anywhere in its own cell that keeps it inside it (so no group lies on another and none needs
- * `apartL`), no thin stretches, each group over its patch of wear; `share` of the cells hold one, so that
- * the deck is old and broken and grass stands in it.
+ * PICK, B (the lead's ruling of Dec 4, 2026, 11:07 AM MT, after the eleventh sheet: "B, AS YOU PICKED, as the
+ * working look (A reads as islands of paving in a field; B reads as a worn paved way, nearer a deck)"; Brandon's
+ * eye at the play review is the pass): the paving in COURSES along the way, as a paved way is laid: a cell
+ * narrower than the widest group (2.46 L) and half as high as the highest (1.16 L), every other course half
+ * a cell on, each group on the middle of its own course, no thin stretches, each group over its patch of
+ * wear; `share` of the cells hold one. A group so lies over the course before it: the courses are laid from
+ * the upper wall down, so a group covers only what lies farther up the picture (layout.ts, lay), and its own
+ * patch of wear dims the slabs it lies on, as earth over old stone.
+ * (A, until the ruling: a cell as large as the largest group, 2.6 by 1.25 L, 0.86 of the cells: no group on
+ * another; slab tops MEASURED 14.4 percent of the deck in the wide window where B holds 28.6.)
+ * NAMED AS IT IS (the same ruling, (b) and (c)): slabs of a course are cut by the slabs of the next; six
+ * groups recur, each mirrored in about half of its cells by the script (layout.ts, lay: `sx`) and none
+ * turned, because the pictures' slabs carry their side faces on their two lower edges.
  */
 export const DECK: Readonly<Record<string, DecalKind>> = {
-  paving: { name: PAVING.name, frames: PAVING.frames, cellL: 2.6, cellHL: 1.25, share: 0.86, turns: PAVING.turns, alpha: PAVING.alpha, under: ['wear_e'], underShare: 1, underAlpha: WEAR_ALPHA, bond: true },
+  paving: { name: PAVING.name, frames: PAVING.frames, cellL: 2.2, cellHL: 0.55, share: 0.94, turns: PAVING.turns, alpha: PAVING.alpha, under: ['wear_e'], underShare: 1, underAlpha: WEAR_ALPHA, bond: true },
 };
 
 /**

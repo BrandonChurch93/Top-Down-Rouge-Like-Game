@@ -781,6 +781,19 @@ def tuft(canvas, x, y, key, green):
             if f < 0.55: canvas[py, px + 1, :3] = green[0] if f < 0.3 else green[1]; canvas[py, px + 1, 3] = 255
 
 
+# THE WALL IS STONE, WHOLE (the lead's word of Dec 4, 2026, 11:07 AM MT, 3: "THE WALL'S PICTURES AT ALPHA 255:
+# YES"; the fault the eleventh sheet's count found: the takes' own alpha stands at 251 to 253 of 255 over a
+# wall's body, so the ground under the wall showed through it by about 1 part in 85). PICK: a pixel whose
+# alpha is `from` or more is whole; the soft edges and the shade a wall throws (114 and less) are as they were.
+WHOLE = {'from': 236}
+
+
+def made_whole(rgba):
+    out = rgba.copy()
+    out[..., 3][out[..., 3] >= WHOLE['from']] = 255
+    return out
+
+
 def png(rgba):
     buf = io.BytesIO()
     Image.fromarray(rgba, 'RGBA').save(buf, 'PNG', optimize=False, compress_level=9)
@@ -1499,7 +1512,8 @@ def build():
     facts['px_per_L'] = round(ppl, 6)
     facts['sharpest_px_per_L'] = round(ppl_want, 6)
     facts['run_L'] = run_l
-    out = {name: png(img) for name, img in files.items()}
+    facts['whole'] = {'from': WHOLE['from'], 'how': 'px of a piece with an alpha of `from` to 254 before, and after', 'px': {name: [int(((img[..., 3] >= WHOLE['from']) & (img[..., 3] < 255)).sum()), int(((made_whole(img)[..., 3] >= WHOLE['from']) & (made_whole(img)[..., 3] < 255)).sum())] for name, img in sorted(files.items())}}
+    out = {name: png(made_whole(img)) for name, img in files.items()}
     out['part.json'] = (json.dumps(part, indent=2) + '\n').encode()
     facts['made'] = {name: hashlib.sha256(b).hexdigest() for name, b in sorted(out.items())}
     out['make.json'] = (json.dumps(facts, indent=2) + '\n').encode()
