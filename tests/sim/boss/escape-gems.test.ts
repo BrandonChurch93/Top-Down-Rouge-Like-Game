@@ -9,16 +9,27 @@
 // the moved places hand the frame the real field's freePlace (src/sim/field/solids.ts), over the level's own
 // solids and over solids the test lays on the circle one tick before the escape.
 //
+// THE FIELD'S OWN CALL (the lead's ruling of Dec 4, 2026, 5:33 AM MT, on O1061): the contract has had
+// `FieldModule.freePlaceAlong?(state, ctx, pos, radius, wx, wy)` since T33 (src/sim/contract/modules.ts,
+// "the first place from `pos` along the way (wx, wy), never back, where a circle of `radius` lies clear of
+// every solid ... (wx, wy) is a UNIT way ... It reads the laid solids and the live barriers ... and NO wall,
+// a map's or a ring's: its caller holds the place to those"). A gem's place is asked of it where the field
+// has it, and the frame's own walk by freePlace stays for a field that has none and for the walls.
+//
 // No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { FRAME } from '../../../src/sim/boss/index';
 import { rolesOn } from '../../../src/sim/boss/roles';
 import { runnerOwn } from '../../../src/sim/boss/runner';
-import { freePlace } from '../../../src/sim/field/solids';
+import { freePlace, freePlaceAlong } from '../../../src/sim/field/solids';
 import type { GroundThing, SolidShape, Vec } from '../../../src/sim/contract/index';
 import { NEAR, bossFixture, enter, events, tick, until } from './helpers';
 import type { BossFixture } from './helpers';
 import { fightOf } from './role-helpers';
+
+/** This file's own limit for a test, in milliseconds: every test plays a Runner's fight to its escape, some twice. */
+const ESCAPE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: ESCAPE_TEST_MS });
 
 const FORMS = [false, true];
 /** A whole turn, in radians. */
@@ -27,6 +38,9 @@ const TURN = Math.PI * 2;
 const GRAIN = 1 / 64;
 
 type Gem = Extract<GroundThing, { kind: 'gem' }>;
+type Field = BossFixture['ctx']['modules']['field'];
+/** One asking of the field's freePlaceAlong, and what it said. */
+interface Asked { pos: Vec; radius: number; wx: number; wy: number; said: Vec }
 
 interface Escape {
   f: BossFixture;
@@ -36,19 +50,45 @@ interface Escape {
   /** The tick of the escape, counted from the fixture's first. */
   ticks: number;
   gems: Gem[];
+  /** Every asking of the field's freePlaceAlong in the whole fight, in order (none where the field has no such call). */
+  asked: Asked[];
 }
 
 /**
  * A Runner's fight played to its escape. `before` is called once, when `stopAt` ticks have gone (one tick
  * before the escape, for a test that lays a solid where a gem will lie without moving the fight).
  */
-function escape(strong: boolean, with_: { real?: boolean; stopAt?: number; before?: (f: BossFixture, ring: Escape['ring']) => void } = {}): Escape {
+function escape(
+  strong: boolean,
+  with_: {
+    real?: boolean;
+    /** The field's freePlaceAlong: the real field's own ('real'), or the test's. Every asking is kept in `asked`. */
+    along?: 'real' | NonNullable<Field['freePlaceAlong']>;
+    /** The field's freePlace, where the test hands its own. */
+    free?: NonNullable<Field['freePlace']>;
+    /** Called once the fight is on, with its ring (for a field of the test's own that reads the ring). */
+    onRing?: (ring: Escape['ring']) => void;
+    stopAt?: number;
+    before?: (f: BossFixture, ring: Escape['ring']) => void;
+  } = {},
+): Escape {
   const where = fightOf('Runner', strong);
   const f = bossFixture({ level: where.level });
   if (with_.real) f.ctx.modules.field.freePlace = (state, ctx, pos, radius) => freePlace(state, ctx, pos, radius);
+  if (with_.free) f.ctx.modules.field.freePlace = with_.free;
+  const asked: Asked[] = [];
+  if (with_.along !== undefined) {
+    const call = with_.along === 'real' ? freePlaceAlong : with_.along;
+    f.ctx.modules.field.freePlaceAlong = (state, ctx, pos, radius, wx, wy) => {
+      const said = call(state, ctx, pos, radius, wx, wy);
+      asked.push({ pos: { x: pos.x, y: pos.y }, radius, wx, wy, said: { x: said.x, y: said.y } });
+      return said;
+    };
+  }
   const first = f.state.clock.tick;
   const b = enter(f, where.fight);
   const ring = { ...f.state.boss!.ring! };
+  with_.onRing?.(ring);
   let body: Vec = { x: b.pos.x, y: b.pos.y };
   if (with_.stopAt !== undefined) {
     while (f.state.clock.tick - first < with_.stopAt) tick(f);
@@ -65,7 +105,7 @@ function escape(strong: boolean, with_: { real?: boolean; stopAt?: number; befor
   expect(f.state.boss, 'the Runner got away').toBeNull();
   expect(f.calls.killed).toEqual([]);
   const gems = f.calls.placed.filter((t): t is Gem => t.kind === 'gem');
-  return { f, ring, body, ticks: f.state.clock.tick - first, gems };
+  return { f, ring, body, ticks: f.state.clock.tick - first, gems, asked };
 }
 
 /** The k-th place on the circle where the ring's wall stood, the first at the top, as the player sees a clock's hand go. */
@@ -130,10 +170,12 @@ describe('the ring of a Runner that got away breaks into gems on its circle (add
 });
 
 describe('a place where no gem may lie is moved straight toward the ring\'s middle to the first place where one may (addendum 012, rule 10)', () => {
-  for (const strong of FORMS) {
-    it(`${strong ? 'the stronger Runner' : 'the Runner'}: with solids on the circle, every gem lies on its own way to the middle, where the field lets one lie, and no place before it on that way would do`, () => {
+  // Twice: on a field that has no freePlaceAlong (the frame's own walk by freePlace), and on one that has the
+  // real field's (the lead's ruling on O1061), where a second solid lies over the first, two at one place.
+  for (const along of [false, true]) for (const strong of FORMS) {
+    it(`${along ? 'by the field\'s freePlaceAlong, two solids at one place' : 'by the walk of freePlace'}, ${strong ? 'the stronger Runner' : 'the Runner'}: with solids on the circle, every gem lies on its own way to the middle, where the field lets one lie, and no place before it on that way would do`, () => {
       // The fight is played once to learn the tick of the escape, then again with solids laid one tick before it.
-      const plain = escape(strong, { real: true });
+      const plain = escape(strong, { real: true, ...(along ? { along: 'real' as const } : {}) });
       const count = plain.f.data.number('runner.escape_gem_count');
       // Two solids, both far from the Runner's gate: one a ball about a gem's own place (the way in is straight
       // out of it), one about the middle of two neighbours' places (the way in leaves it aslant).
@@ -143,6 +185,7 @@ describe('a place where no gem may lie is moved straight toward the ring\'s midd
       const laid: SolidShape[] = [];
       const e = escape(strong, {
         real: true,
+        ...(along ? { along: 'real' as const } : {}),
         stopAt: plain.ticks - 1,
         before: (f, ring) => {
           const a = onCircle(f, ring, alone);
@@ -151,6 +194,9 @@ describe('a place where no gem may lie is moved straight toward the ring\'s midd
           // Sizes of the test's own solids, read from the places: half the way from a gem to its neighbour, and that whole way.
           const gap = dist(b0, b1);
           laid.push({ kind: 'circle', x: a.x, y: a.y, r: gap / 2 }, { kind: 'circle', x: (b0.x + b1.x) / 2, y: (b0.y + b1.y) / 2, r: gap });
+          // Two solids at one place (O1061): a second ball over the first, its middle where the first one's rim
+          // crosses the gem's way in, so the first place clear of the first lies inside the second.
+          if (along) laid.push({ kind: 'circle', x: a.x + ((ring.x - a.x) / dist(a, ring)) * (gap / 2), y: a.y + ((ring.y - a.y) / dist(a, ring)) * (gap / 2), r: gap / 2 });
           for (const shape of laid) f.ctx.modules.field.raise!(f.state, f.ctx, { shape, until: f.state.clock.tick + f.ctx.ticks(f.data.number('level_length_s')), owner: 'boss' });
         },
       });
@@ -192,8 +238,20 @@ describe('a place where no gem may lie is moved straight toward the ring\'s midd
       expect(mayLie(f, onCircle(f, ring, alone))).toBe(false);
       expect(mayLie(f, onCircle(f, ring, pair))).toBe(false);
       expect(mayLie(f, onCircle(f, ring, (pair + 1) % count))).toBe(false);
-      expect(moved).toBeGreaterThanOrEqual(laid.length + 1);
+      expect(moved).toBeGreaterThanOrEqual(along ? laid.length : laid.length + 1);
       expect(moved).toBeLessThan(count);
+      if (along) {
+        // The field's own call laid every one: asked once a gem, in the gems' order, and each lies where it said, to the bit.
+        const mine = e.asked.slice(-count);
+        expect(mine.length).toBe(count);
+        for (let k = 0; k < count; k++) expect(gems[k]!.pos, `gem ${k}`).toEqual(mine[k]!.said);
+        // The gem under two solids went farther in than the first one alone would send it: past the second's far rim.
+        const first = laid[0]!;
+        const second = laid[2]!;
+        expect(dist(gems[alone]!.pos, first)).toBeGreaterThan(first.r);
+        expect(dist(gems[alone]!.pos, second)).toBeGreaterThan(second.r - NEAR);
+        expect(dist(gems[alone]!.pos, onCircle(f, ring, alone))).toBeGreaterThan(first.r + second.r - NEAR);
+      }
       console.log(`READING escape gems, ${strong ? 'stronger Runner' : 'Runner'}: ${count} gems, ${moved} moved toward the middle, the farthest by ${widest.toFixed(3)} L; ${walked} places before them walked at ${GRAIN} L, none free`);
     });
   }
@@ -201,6 +259,84 @@ describe('a place where no gem may lie is moved straight toward the ring\'s midd
   it('a field with no word on where a thing may lie (a stub) leaves every gem on the circle', () => {
     const e = escape(false);
     expect(e.f.ctx.modules.field.freePlace).toBeUndefined();
+    expect(e.f.ctx.modules.field.freePlaceAlong).toBeUndefined();
+    expect(e.asked).toEqual([]);
     for (let k = 0; k < e.gems.length; k++) expect(dist(e.gems[k]!.pos, onCircle(e.f, e.ring, k))).toBeLessThan(NEAR);
+  });
+});
+
+describe('a gem\'s place is asked of the field\'s freePlaceAlong where the field has it (the lead\'s ruling on O1061; src/sim/contract/modules.ts, Contract 3B)', () => {
+  for (const strong of FORMS) {
+    it(`${strong ? 'the stronger Runner' : 'the Runner'}: each gem is asked once, from its place on the circle, as a thing of no radius, along the unit way to the ring's middle, and lies where the call says`, () => {
+      // A field whose call sends every second gem half of the way to the middle (a place no walk by freePlace
+      // would give: this field has no freePlace at all) and leaves the others where they were asked.
+      let n = 0;
+      let ring: Escape['ring'] | null = null;
+      const e = escape(strong, {
+        along: (_state, _ctx, pos) => {
+          n += 1;
+          return n % 2 === 0 && ring !== null ? { x: (pos.x + ring.x) / 2, y: (pos.y + ring.y) / 2 } : { x: pos.x, y: pos.y };
+        },
+        onRing: (r) => { ring = r; },
+      });
+      const { f, gems } = e;
+      const count = f.data.number('runner.escape_gem_count');
+      expect(f.ctx.modules.field.freePlace).toBeUndefined();
+      expect(gems.length).toBe(count);
+      // Nothing but the gems' places is asked of it by the frame in the whole fight: once a gem.
+      expect(e.asked.length).toBe(count);
+      let sent = 0;
+      for (let k = 0; k < count; k++) {
+        const a = e.asked[k]!;
+        const from = onCircle(f, e.ring, k);
+        expect(dist(a.pos, from), `gem ${k}: asked from its place on the circle`).toBeLessThan(NEAR);
+        expect(a.radius, `gem ${k}: a thing of no radius`).toBe(0);
+        // A unit way, straight toward the ring's middle.
+        expect(Math.abs(Math.hypot(a.wx, a.wy) - 1), `gem ${k}: a unit way`).toBeLessThan(NEAR);
+        const whole = dist(from, e.ring);
+        expect(dist({ x: a.wx, y: a.wy }, { x: (e.ring.x - from.x) / whole, y: (e.ring.y - from.y) / whole }), `gem ${k}: toward the middle`).toBeLessThan(NEAR);
+        // It lies where the call said, to the bit.
+        expect(gems[k]!.pos, `gem ${k}`).toEqual(a.said);
+        if (dist(a.said, a.pos) > NEAR) sent += 1;
+      }
+      // The control: the test's field did send gems in, and not all of them.
+      expect(sent).toBeGreaterThan(0);
+      expect(sent).toBeLessThan(count);
+    });
+  }
+
+  it('the walls are the caller\'s to hold: a place the call leaves, and that the field\'s freePlace would move, walks on toward the middle to one freePlace leaves', () => {
+    // A field whose freePlaceAlong finds no solid in any way (it reads no wall), and whose freePlace holds
+    // every place to one side of a line through the ring: a wall of the test's own, a quarter of the ring's
+    // width in from its right rim, read from the ring.
+    let ring: Escape['ring'] | null = null;
+    const wallX = (): number => ring!.x + ring!.r / 2;
+    const e = escape(false, {
+      along: (_state, _ctx, pos) => ({ x: pos.x, y: pos.y }),
+      free: (_state, _ctx, pos) => (ring !== null && pos.x > wallX() ? { x: wallX(), y: pos.y } : { x: pos.x, y: pos.y }),
+      onRing: (r) => { ring = r; },
+    });
+    const { f, gems } = e;
+    const count = f.data.number('runner.escape_gem_count');
+    expect(gems.length).toBe(count);
+    let moved = 0;
+    for (let k = 0; k < count; k++) {
+      const from = onCircle(f, e.ring, k);
+      const g = gems[k]!.pos;
+      if (from.x <= wallX()) {
+        expect(dist(g, from), `gem ${k}: inside the wall, it lies on the circle`).toBeLessThan(NEAR);
+        continue;
+      }
+      moved += 1;
+      // Inside the wall, by no more than a rounding, and no farther in than the wall.
+      expect(g.x, `gem ${k}`).toBeLessThan(wallX() + NEAR);
+      expect(g.x, `gem ${k}`).toBeGreaterThan(wallX() - NEAR);
+      // Straight toward the middle.
+      const whole = dist(from, e.ring);
+      const aside = ((g.x - from.x) * (e.ring.y - from.y) - (g.y - from.y) * (e.ring.x - from.x)) / whole;
+      expect(Math.abs(aside), `gem ${k}`).toBeLessThan(NEAR);
+    }
+    expect(moved).toBeGreaterThan(0);
+    expect(moved).toBeLessThan(count);
   });
 });
