@@ -39,6 +39,7 @@ import { readLandRuleTargets, LandRuleTargetError } from './landruletargets.mjs'
 import { readMinutePattern, MinutePatternError } from './minutepattern.mjs';
 import { readRoleCaps, RoleCapsError } from './rolecaps.mjs';
 import { readTouchStickPlace, TouchStickPlaceError } from './touchstickplace.mjs';
+import { readLawful, checkLawful } from './lawful.mjs';
 import { withBehaviourLines, BehaviourLineError, BEHAVIOUR_FIELD } from './behaviourlines.mjs';
 import { readLineBreakRules, LineBreakRuleError } from './linebreakrules.mjs';
 import { readOwnTables } from './owntables.mjs';
@@ -127,6 +128,11 @@ export function buildData(root, opt = {}) {
   Object.assign(settings, addendaSettings.values);
   Object.assign(settingsProv, addendaSettings.provenance);
   for (const name of Object.keys(settings).sort(cmp)) { const s = settings[name], p = settingsProv[name]; delete settings[name]; delete settingsProv[name]; settings[name] = s; settingsProv[name] = p; }
+
+  // The values a setting may not take, by a ruling (pipeline/LAWFUL.tsv): the settings as they stand after the
+  // overrides are held to its lines, and the build stops by name on a value a line refuses.
+  const lawfulName = 'pipeline/LAWFUL.tsv';
+  const lawfulRows = checkLawful(settings, settingsProv, readLawful(fs.readFileSync(path.join(root, lawfulName), 'utf8'), lawfulName), lawfulName, overridesName);
 
   const notParsed = [];
   for (const name of Object.keys(settings).sort(cmp)) {
@@ -853,5 +859,5 @@ export function buildData(root, opt = {}) {
   counts.cardOverrides = cardOverrides.counts;
   counts.roleCaps = roleCaps.counts;
   counts.touchStickPlace = touchStickPlace.counts;
-  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
+  return { files, manifest, counts, notParsed, overrides, disagreements, settings, settingsProv, viewOfSetting, lawful: { path: lawfulName, rows: lawfulRows }, groundMarks: { path: 'pipeline/GROUND-MARKS.tsv', text: groundMarks.text, rows: groundMarks.rows } };
 }
