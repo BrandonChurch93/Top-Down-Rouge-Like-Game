@@ -19,8 +19,8 @@ import type { Clip } from '../clip';
 import { easeInOut, easeOut, keyAt, tellLoad } from '../clip';
 import { noteBody } from '../ice';
 import type { CodeMotion } from '../plan';
-import { edgeAndShadow, hitLookOf, reducedHitTint, ringScreenWidthPx } from '../plan';
-import type { FrameBook } from '../regular';
+import { edgeAndShadow, hitLookOf, reducedHitTint } from '../plan';
+import type { FrameBook, Line } from '../regular';
 import { SHADOW_FRAME, eliteLines, mixRgb, veteranBit } from '../regular';
 import { boxOf } from './painter';
 
@@ -277,6 +277,11 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
   // outside them, the veteran ring's two. His rim is painted (the part's `rim-` frames); the ring's two lines
   // are laid here by code, outside it. `veteran`: the bit of an item's flags that says a veteran (R46).
   const lines = eliteLines(), veteran = veteranBit();
+  // The ring's lines from the outermost in, the rim's two last. The bodies' `eliteLines().ring` is today a
+  // function of a window's width (LR202's letter, a ring that grows with the window, which BUILD-46, 12 (b) ruled
+  // out) and gives the plan's own px at no width; the bodies' rev that follows the ruling (agent/world-bodies
+  // 9fc3e0a5, not on main) gives the list itself. Both are read, so this file stands on either.
+  const ringLines = lines.ring as unknown as readonly Line[] | ((widthPx: number) => readonly Line[]);
   return (item: WorldItem, sink: WorldSink): void => {
     const at = moment(item), now = sink.now ?? 0;
     const pose = elitePoseAt(body.clips, at, now);
@@ -300,12 +305,13 @@ export function elitePainter(body: EliteBody, frames: FrameBook, moment: (item: 
     // line's turn first and farthest out, the light line's inside it; the body, its outline pair and his
     // painted rim go over both, so the edge reads gold, dark, light, dark from the body out. A line's reach
     // past the rim is its length in L where the sink gives no length of a device pixel, and its whole device px
-    // of the window drawn where it does (`sink.pixelL`, R11; `sink.widthPx`, R47; ringScreenWidthPx), as on
-    // the regulars' elites. As the bodies' painter, a body that is not whole wears none.
+    // where it does (`sink.pixelL`, R11): the plan's own px in every window, the rim's own widths band for band
+    // (work/manager/BUILD-46.md l.42, 12 (b): `2 px light and 1 px dark in device px in all four windows`; no
+    // width of the window is read). As the bodies' painter, a body that is not whole wears none.
     if (veteran !== 0 && (item.flags & veteran) !== 0 && alpha >= 1) {
       const stands = eliteRingOf(body.clips, pose);
       if (stands > 0) {
-        const worn = lines.ring(ringScreenWidthPx(sink.widthPx ?? 0, sink.heightPx ?? 0, sink.capRow));
+        const worn = typeof ringLines === 'function' ? ringLines(0) : ringLines;
         const rim = lines.rim[0]!, pixelL = sink.pixelL ?? 0, dying = pose.clip === 'death';
         for (const line of worn.slice(0, worn.length - lines.rim.length)) {
           const past = pixelL > 0 ? (line.px - rim.px) * pixelL : (line.l - rim.l) * scale;

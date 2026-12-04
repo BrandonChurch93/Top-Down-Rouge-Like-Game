@@ -12,7 +12,7 @@ import { cardsOfElite } from '../../../../src/sim/enemies/elites/index';
 import { FLAG } from '../../../../src/world/index';
 import { ICE, frozenMark } from '../../../../src/world/bodies/ice';
 import * as iceModule from '../../../../src/world/bodies/ice';
-import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteRim, reducedHitTint, ringPxAt, stepHz, veteranRing } from '../../../../src/world/bodies/plan';
+import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, edgeAndShadow, eliteRim, reducedHitTint, stepHz, veteranRing } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME, veteranBit } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { CAPTAIN_PART, captainBody, elitePainter, elitePoseAt, eliteRingSteps } from '../../../../src/world/bodies/big/index';
@@ -339,6 +339,8 @@ describe('the Captain\'s veteran ring (LR202), by code outside his painted rim',
     return l.slice(0, key < 0 ? l.length : key).filter((p) => p.frame.startsWith(`${P}/flash-`));
   }
   const reach = (p: Laid, it: WorldItem): number => Math.hypot(p.x - it.x, p.y - it.y);
+  /** The test's own windows, in device px: a narrow one, and one this many times as wide. No number of the game. */
+  const NARROW = 1000, WIDER = 3;
   /** How far his painted rim's outer side stands from the body's own shape, in L, at the size the keys were painted for. */
   const rimOuterL = look.darkOutsideL + body.rimL;
 
@@ -380,24 +382,22 @@ describe('the Captain\'s veteran ring (LR202), by code outside his painted rim',
     expect(reach(r[0]!, big)).toBeCloseTo(2 * (rimOuterL + ring.lightL + ring.darkL), 9);
   });
 
-  it('is whole device px past the rim where the sink gives a pixel\'s length, more in a wider window, and the upright phone\'s on a phone held sideways', () => {
+  it('is the plan\'s own whole device px past the rim where the sink gives a pixel\'s length, the same in every window: a wider one, a phone held sideways (BUILD-46, 12 (b))', () => {
     const pixelL = 1 / bigLineNumber('phone_px_per_L'), it0 = item();
     const at = (more: Partial<WorldSink>) => { const r = ringOf(laid(it0, 0, { pixelL, ...more })); return [reach(r[N]!, it0) - rimOuterL, reach(r[0]!, it0) - rimOuterL].map((v) => v / pixelL); };
-    const phone = at({ widthPx: ring.phoneWidthPx });
-    expect(phone[0]).toBeCloseTo(ring.lightPx, 9);
-    expect(phone[1]).toBeCloseTo(ring.lightPx + ring.darkPx, 9);
-    expect(at({})).toEqual(phone);
-    const wide = at({ widthPx: 2 * ring.phoneWidthPx });
-    expect(wide[0]).toBeCloseTo(ringPxAt(ring.lightPx, 2 * ring.phoneWidthPx, ring.phoneWidthPx), 9);
-    expect(wide[1]).toBeCloseTo(ringPxAt(ring.lightPx, 2 * ring.phoneWidthPx, ring.phoneWidthPx) + ringPxAt(ring.darkPx, 2 * ring.phoneWidthPx, ring.phoneWidthPx), 9);
-    expect(wide[0]!).toBeGreaterThan(phone[0]!);
-    const turned = at({ widthPx: 2 * ring.phoneWidthPx, heightPx: ring.phoneWidthPx, capRow: 'phone' });
-    for (const k of [0, 1]) expect(turned[k]).toBeCloseTo(phone[k]!, 9);
+    const none = at({});
+    expect(none[0]).toBeCloseTo(ring.lightPx, 9);
+    expect(none[1]).toBeCloseTo(ring.lightPx + ring.darkPx, 9);
+    // no width of the window grows it: a narrow window, one many times as wide, a phone held sideways
+    for (const more of [{ widthPx: NARROW }, { widthPx: WIDER * NARROW }, { widthPx: WIDER * NARROW, heightPx: NARROW, capRow: 'phone' }] as Partial<WorldSink>[]) {
+      const got = at(more);
+      for (const k of [0, 1]) expect(got[k]).toBeCloseTo(none[k]!, 9);
+    }
   });
 
   it('shows all the way round: between two shapes of the turn the light line still stands past the rim, and the dark line past the light', () => {
     const least = Math.cos(Math.PI / N), pixelL = 1 / bigLineNumber('phone_px_per_L'), it0 = item();
-    for (const more of [{}, { pixelL, widthPx: ring.phoneWidthPx }, { pixelL, widthPx: 2 * ring.phoneWidthPx }] as Partial<WorldSink>[]) {
+    for (const more of [{}, { pixelL, widthPx: NARROW }, { pixelL, widthPx: WIDER * NARROW }] as Partial<WorldSink>[]) {
       const r = ringOf(laid(it0, 0, more)), light = reach(r[N]!, it0), dark = reach(r[0]!, it0);
       // at least half of each line's own width is left at its thinnest
       expect(light * least - rimOuterL).toBeGreaterThan((light - rimOuterL) / 2);
