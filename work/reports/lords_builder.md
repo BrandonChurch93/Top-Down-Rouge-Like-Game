@@ -3,6 +3,51 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 30, O547'S REST: A CREST STOPS THE KNIGHT'S ARROW, A SHARD HITS A KNIGHT IN ITS LINE, OTHER LEVELS AND SEEDS, branch agent/lords-o547 23889cf0c57cd9400f07254684f7113a24ab5c3c (a test file alone; it rides behind the elites' bf1d654d032ff090fedf563dc66f490f9fe563d2, ELITES 23; this section is the commit above the merge of main 878347f4), Dec 4, 2026, 7:24 AM MT
+
+THE ORDER: the lead's mail of 5:48 AM MT ("for each row ... either build it, red first, or say in one line
+... that it is done"), row O547 (the land rules ridden on the real loop: what was left after LORD 24 to 28
+was the arrow at a crest, a shard that hits, and levels and seeds other than the two first ones).
+MANIFEST as on main. NO FILE THE GAME LOADS MOVED: one test file, tests/sim/enemies/land-rules-ride.test.ts
+(24 tests, 12 of them new).
+
+WHY A BRANCH OF ITS OWN: on agent/lords alone (80baa427 + the file) the file is 3 failed, 21 passed
+(MEASURED): an elite's ridge has no live mark under its crest there (751 ticks "of nobody"), so no arrow
+is stopped at one and the cap is passed across. With the elites' bf1d654d under it the file is green.
+agent/lords-o547 = LORD 29 80baa427 + a merge of bf1d654d + the file + a merge of main 878347f4. LORD 29
+stands for t39 as the lead named it; this rev is for the main that holds ELITES 23.
+
+WHAT THE FILE GAINS
+- two riders: Behind (stands some body radii behind a ridge, the rule's or an elite's, with the Longbow
+  as his starter, read by longbow.id) and Seeker (stands in a shard's line).
+- a watch of the knight's shots: each flight's stretch against each barrier that stops shots, counted as
+  stopped on a face, caught as the crest rose, ended inside, passed through, flew on after a stop.
+- "a crest stops the knight's arrow (l.564; O547)", LA4.1, the first third of the level.
+- "a shard hits a knight who stands in its line (l.575; O547)", LA5.1, the first fifth: hits of the
+  rays' own class, only while a ray flies, at most once a cast.
+- "other levels and other seeds": LA4.1 and LA5.1 on a second seed, LA4.7, LA4.9 (with Behind), LA5.8
+  (with Seeker), LA5.9; each the first fifth, each under the same faults-by-name check.
+
+MEASURED on agent/lords-o547 414d5156 (the code 23889cf0 merged with main 878347f4), 7:24 AM run
+- tsc --noEmit: exit 0.
+- quick list (tests/sim/boss/lords, tests/sim/enemies, engine-math, no-clock): 169 files, 2,635 passed,
+  0 failed, 3 skipped, 1 todo, 139.23 s. The file alone in it: 24 passed, 118.8 s.
+- the arrows, LA4.1 seed 20261203, 200 s: ridges that stood 8; ticks a crest stood 1886 (the rule's 886,
+  an elite's 1000, nobody's 0); arrows' stretches 5224, ended on a crest's face 4 (the first on tick
+  6085), stood in a crest as it rose 0, ended inside one 0, passed through one 0, flew on after a stop 0.
+- the shards, LA5.1 seed 20261203, 120 s, Seeker: rays 57; the knight's hits: contact 55, Shatter
+  Shards 9, Glacial Cleave 1, Cut-in 2.
+- other levels: LA4.7 told 10, 1 live, cap 2, a crest stood 120 ticks; LA4.9 told 26, 4 live, 2 of the
+  cap 2, 480 ticks; LA5.8 told 69, 2 of the cap 2, 10 hits by the shards; LA5.9 told 72, 2 of the cap 2;
+  LA4.1 seed 20261202 told 6, none live in its first fifth; LA5.1 seed 20261202 told 48, 0 hits.
+- RED FIRST, by a control (before the merge of main, on 80baa427 + bf1d654d + the file): with the
+  barriers' shotMeets made to answer nothing in the scratch, 3 failed (stopped 0, ended inside 4, passed
+  through 2); restored, 24 passed. The tree was clean after (git status).
+- no whole run: no file the game loads moved.
+
+NOT DONE: levels with no carrier of the rule in their first fifth (LA4.2 to 4.5, LA5.2, 5.4, 5.5, by a
+probe) are not ridden; a longer ride of each would cost minutes a level.
+
 ## Rev 29, O1087: A SHARD ENDS AT WHAT THE CONTRACT SAYS ENDS A SHOT, A GATE TOO, branch agent/lords 9c5424c10702229266a99618d94e81f36c72f448 (this section is the commit above it), Dec 4, 2026, 6:50 AM MT
 
 THE ORDER: the mapper's row O1087 (its mail of Dec 4, 6:09 AM MT, on the lead's word of 5:52 AM: "shards.ts
