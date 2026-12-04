@@ -2,6 +2,26 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 14 (Dec 3, 2026): O19 over the landed t36, main 36e6bd11 merged
+
+Written at 22:19 MT (24-hour clock, read at the writing).
+
+The code of the rev is ceccc18e235c20581bd50c20f3444d0bcc3d520d: c46c66cd (O19, the section below) + 0c04d095 (report) + the merge of main 36e6bd11 (t36 landed; the lead's mail of 9:56 PM MT) + one change of mutation.ts: `wallsOf` now calls the contract's clipWalls(state) of the landed src/sim/contract/clip.ts, and `cut` carries the line that names the door that takes its place (`cutFrom(walls, x0, y0, x, y)` of clip.ts, the contract agent's commit 2990d68b on agent/integration, not on main yet; STATED by its mails of 8:33 and 8:56 PM MT to be the same reading place for place). The commit that adds this section holds this report alone.
+
+FAULTS OF MY OWN:
+- tests/sim/weapons/mutation.test.ts, the Blight line's stage 3 test of the spread was vacuous since it was written: the body was killed by the test's own call of enemies.damage after the fire of the tick, which notes no kill of the frame, so no spread ran, and the one expect on the marks was `every` over an empty list. Cured in c46c66cd (the section below): a kill inside the fire by the line's own weapon, and an expect of the one mark at the raised bonus. The rule passed it unchanged.
+- My line to the lead of 8:28 PM MT said O19 moves the rides' hashes. It moves none today (no module lays a solid of class 'wall'); corrected by mail at 8:46 PM MT, measured below and in the whole run.
+- The first commit of the section below carried a stamp in its title one minute ahead of the clock (8:47 for a read of 8:46); corrected in 0c04d095.
+
+MEASURED, THE WHOLE RUN OF THE REV, on ceccc18e itself (agent/weapons with the landed main 36e6bd11 merged; no scratch), niced, alone, begun 9:57 PM MT and read done at 10:18 PM MT (both read from the clock):
+- `npm test` exit 0: 775 files passed of 775; 11,691 tests passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (11,753 in all); vitest's own duration 1,286.92 s. tsc --noEmit is inside it: 0 errors.
+- `npm run build` exit 0: dist/ holds 3,428 files, 95,429,306 bytes.
+- Against the lead's count on the landed main (STATED by its mail of 9:56 PM MT: 11,682 passed, 51 skipped): 10 more tests in all, which are the 10 of O19; one test more is skipped here and one fewer passes than that sum gives. Which test it is: UNKNOWN (not looked for before the close of t37's list).
+- The 30 facts lines of the 17 real rides (RIDE_FACTS in the whole run): identical to those of the run on 7a5b39ce + O19 (`sort | cmp`: same), so t36 and O19 move no line of them.
+- Before the whole run, on ceccc18e: tsc 0 errors; tests/sim/weapons/mutation.test.ts 46 passed.
+
+PICKS: 102 marks in 28 files; the 3 new are listed in the section below. NOT DONE: as the section below, less the call of clipWalls, which is done.
+
 ## WEAPONS 14, the code before the merge of the landed t36 (Dec 3, 2026, 8:46 PM MT, clock read before the commit): O19, the walls cut the areas of the mount's lines
 
 OWED 40 row O19 (game-plan/BALANCE-build.md l.142, "area effects clip against impassable terrain, travel does not go through walls"; l.172, "Retain target-side caps and any view/terrain clipping"), by the lead's order of 8:26 PM MT and its change of 8:30 PM MT: no second meaning of a clip; the contract's ONE reading (src/sim/contract/clip.ts of trial/t36 3e2a662d, read only, never merged).
