@@ -16,8 +16,8 @@ is the commit that adds this section.
   PICK; the fourth keeps it and names the ruling. PICKS of mine in the file: 1 (l.151), where rev 3 had 4.
 
 MEASURED:
-- Comments alone: `git diff f0c8dbf1 1de44d0c --numstat` gives one file, 12 lines in, 9 out, and none of
-  them is other than a `//` line (`grep -cvE "^[+-]\s*//"` over the diff's own lines: 0). `npx esbuild
+- Comments alone: `git diff f0c8dbf1 1de44d0c --numstat` gives banner.ts 12 lines in, 9 out (and rev 3's
+  section of this report, 30 in), and none of banner.ts's is other than a `//` line (`grep -cvE "^[+-]\s*//"` over the diff's own lines: 0). `npx esbuild
   --loader=ts --format=esm` of banner.ts at f0c8dbf1 and at this rev: 7052 B each, the same sha256
   (ea13053f...43b45c). So the whole run of rev 3 (4:12 to 4:36 AM MT, alone, on f0c8dbf1: 865 files passed;
   12932 tests, 12865 passed, 0 failed, 52 skipped) stands for this code; no whole run was made on this rev.
