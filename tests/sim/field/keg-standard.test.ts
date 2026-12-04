@@ -13,7 +13,7 @@
 // fights before it are marked done (as tests/sim/boss/warlord-ride.ts does with `from: 'fight'`); the
 // knight rides at the standard (AtTheStandard); at the first tick the standard is a target and stands,
 // one keg is laid under the knight. Everything after is the loop's. No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { WARLORD_KEY, warlordOwn } from '../../../src/sim/boss/warlord';
 import { takeId, ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent } from '../../../src/sim/contract/index';
@@ -22,6 +22,10 @@ import { buildModules, createSim } from '../../../src/sim/index';
 import { fightOf } from '../boss/role-helpers';
 import { AtTheStandard } from '../boss/warlord-ride';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
+import { RIDE_LIMIT_MS } from '../rider/ride-limit';
+
+// A ride's time limit is the test's own and never the code's (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 const TWO = 1 + 1;
 /** The large bodies in the order of keg_large_hit_by_class's pairs (BALANCE-build.md l.124). */

@@ -16,7 +16,7 @@
 // the first tick the staff is a target, one keg is laid under the knight; until then his health is filled
 // before each tick, so that he reaches the tell. Everything after the lay is the loop's.
 // No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { STEER_GRID, levelId, takeId, ticksOf } from '../../../src/sim/contract/index';
 import type { InputBody, LevelId, SimEvent, State } from '../../../src/sim/contract/index';
 import { eliteSlotBodies } from '../../../src/sim/director/index';
@@ -25,6 +25,10 @@ import { PICKUP } from '../../../src/sim/field/index';
 import { buildModules, createSim } from '../../../src/sim/index';
 import { BED_SEEDS, EveryTickRider, data, start } from '../integration/bed';
 import type { BedRider } from '../integration/bed';
+import { RIDE_LIMIT_MS } from '../rider/ride-limit';
+
+// A ride's time limit is the test's own and never the code's (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 const CALLER = 'Chime Caller';
 /** The staff's card, by its heading in the plan (ENEMIES-elites.md l.538). */
