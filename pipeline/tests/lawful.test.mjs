@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { ROOT, OVERRIDES, loadData, tmpDir } from './helpers.mjs';
+import { ROOT, OVERRIDES, loadData, recordText, tmpDir } from './helpers.mjs';
 import { buildData } from '../lib/build.mjs';
 import { LAWFUL_HEADER, LAWFUL_RULES, LawfulError, checkLawful, readLawful } from '../lib/lawful.mjs';
 
@@ -36,23 +36,68 @@ test('lawful: every line names a setting of the data that holds a number, with i
 
 test('lawful: the build and the data\'s check refuse a value a line forbids, laid by a line of the overrides', () => {
   const dir = tmpDir('lawful');
+  const esc = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const real = REAL.split('\n').map((l) => l.split('\t')[0]);
+  let checked = new Set();
   for (const r of rows) {
     const s = settings[r.setting], p = prov[r.setting];
-    assert.equal(s.kind, 'number', `${r.setting}: the test lays a line of the overrides over one number`);
-    assert.ok(!REAL.split('\n').some((l) => l.split('\t')[0] === r.setting), `${r.setting} has a line of the real overrides`);
+    assert.ok(!real.includes(r.setting), `${r.setting} has a line of the real overrides`);
+    const list = s.kind === 'list';
+    // a number is laid whole; of a list the first place is laid through the build, each other place through the check alone
+    const laid = (v, place) => (list ? s.value.map((x, i) => (i === place ? v : x)) : v);
+    const named = (v, place) => new RegExp(`${esc(tableName)}:${r.tsvLine}: ${esc(r.setting)} = ${esc(JSON.stringify(laid(v, place)))} is not lawful .*it must be ${esc(r.rule)}`);
     refused(r).forEach((v, i) => {
       const file = path.join(dir, `${r.setting}-${i}.tsv`);
-      fs.writeFileSync(file, REAL + [r.setting, p.file, String(p.line), s.raw, String(v), 'a test of the lawful values', r.date, 'the test'].join('\t') + '\n');
-      const named = new RegExp(`${tableName.replace('.', '\\.')}:${r.tsvLine}: ${r.setting} = ${String(v).replace('.', '\\.')} is not lawful .*it must be ${r.rule}`);
-      refuses(() => buildData(ROOT, { overridesFile: file }), named);
-      if (i > 0) return;
+      const text = list ? laid(v, 0).join(', ') : String(v);
+      fs.writeFileSync(file, REAL + [r.setting, p.file, String(p.line), s.raw, text, 'a test of the lawful values', r.date, 'the test'].join('\t') + '\n');
+      refuses(() => buildData(ROOT, { overridesFile: file }), named(v, 0));
+      for (let place = 1; list && place < s.value.length; place++) {
+        const copy = structuredClone(settings);
+        copy[r.setting].value = laid(v, place);
+        refuses(() => checkLawful(copy, prov, [r], tableName), named(v, place));
+      }
+      // the check's own door, once for a number and once for a list
+      if (i > 0 || checked.has(s.kind)) return;
+      checked.add(s.kind);
       const c = spawnSync(process.execPath, [path.join(ROOT, 'pipeline/data.mjs'), '--check', '--overrides', file], { cwd: ROOT, encoding: 'utf8' });
       assert.equal(c.status, 1, c.stdout + c.stderr);
-      assert.match(c.stderr, new RegExp(`FAILED: .*${r.setting} = ${String(v).replace('.', '\\.')} is not lawful`));
+      assert.match(c.stderr, new RegExp(`FAILED: .*${esc(r.setting)} = ${esc(JSON.stringify(laid(v, 0)))} is not lawful`));
     });
   }
+  assert.ok(checked.has('number'));
   fs.rmSync(dir, { recursive: true, force: true });
   assert.equal(fs.readFileSync(OVERRIDES, 'utf8'), REAL);
+});
+
+// BUILD-57, question 5: no override leaves a body met in play with a health of 0 or less. The names are the
+// plan's own: the settings its class table gives in code marks for a class and its health, and the settings of
+// the three factors every enemy's health is multiplied by.
+test('lawful: every setting the plan\'s class table names for a body\'s health refuses 0 or less, and each of the three factors of an enemy\'s health has a line', () => {
+  const file = 'game-plan/BALANCE.md';
+  const lines = recordText(file).split('\n');
+  const one = (re, what) => {
+    const at = lines.flatMap((l, i) => (re.test(l) ? [i] : []));
+    assert.equal(at.length, 1, `${file}: ${what} stands ${at.length} times`);
+    return at[0];
+  };
+  const names = (text) => [...text.matchAll(/`([a-z0-9_.]+)`/g)].map((m) => m[1]).filter((n) => settings[n]);
+  const lineOf = (n, word) => rows.filter((r) => r.setting === n && (!word || r.word === word));
+  // the class table: a class and its health, the first two cells of a row
+  let i = one(/^\| Class \| Health \|/, 'the head of the class table') + 2;
+  const classes = [];
+  for (; lines[i]?.startsWith('|'); i++) classes.push(...names(lines[i].split('|').slice(1, 3).join('|')));
+  assert.ok(classes.length > 0, 'the class table names no setting');
+  for (const n of new Set(classes)) {
+    const l = lineOf(n, 'above');
+    assert.ok(l.length === 1 && l[0].bound === 0, `${n} (${file}, the class table): ${tableName} holds no line "above 0" for it`);
+  }
+  // the three factors: the bullets under the sentence that says so
+  i = one(/health is the base number times three factors/, 'the sentence of the three factors') + 1;
+  while (lines[i] === '') i++;
+  const factors = [];
+  for (; lines[i]?.startsWith('- '); i++) factors.push(...names(lines[i]));
+  assert.ok(factors.length > 0, 'the three factors name no setting');
+  for (const n of new Set(factors)) assert.ok(lineOf(n).length > 0, `${n} (${file}, the three factors): ${tableName} holds no line for it`);
 });
 
 test('lawful: a value is held or refused by each word of a rule; a list is held number by number; the faults of a line are named', () => {
