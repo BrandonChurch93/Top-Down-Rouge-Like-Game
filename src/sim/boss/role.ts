@@ -761,8 +761,15 @@ function steer(g: Footing, r: number, from: Vec, ux: number, uy: number, feelL: 
  * In the corner of a solid and a wall (the ring's or the map's) the wall may put it back into the solid: it
  * then stands where it stood. Where a wall holds it on a stride round a solid that side is shut: it turns to the
  * solid's other side, once for that solid (the frame's own rule for a boss that walks, index.ts, walk).
+ * `hug` (left out: as it was, bit for bit): while it keeps a turn round a solid, the stride's end is drawn
+ * in to that solid's own edge and the stride keeps its length, so it goes along the edge itself and not a
+ * feeler's length off it. MEASURED (tests/sim/boss/runner-gate-prop.test.ts, THE FINE SWEEP): a body a
+ * feeler's length off a long prop was held by the ring's wall on the prop's OPEN side, where the room is
+ * wider than the body and narrower than the body and the feeler, took the side for shut, turned about,
+ * and stood for ever in the dead end on the far side. A body on the edge itself is held by the wall only
+ * where the room is less than its own width. The Runner's ride for its gate asks it (runner.ts).
  */
-export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec, to: Vec, openL: number, round: Round): Vec {
+export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec, to: Vec, openL: number, round: Round, hug = false): Vec {
   const solids = g.solids;
   if (bare(g)) return to;
   const dx = to.x - from.x;
@@ -779,7 +786,24 @@ export function roundSolids(g: Footing, ring: Ring | null, r: number, from: Vec,
     const held = inBounds(g.bounds, r, to);
     if (held === to || placeFree(solids, held.x, held.y, r, -EDGE)) return held;
   }
-  const slid = straight ? moveRound(solids, from.x, from.y, r, dx, dy) : moveRound(solids, from.x, from.y, r, way.x * stride, way.y * stride);
+  let wx = way.x * stride;
+  let wy = way.y * stride;
+  if (hug && !straight && round.turn !== 0) {
+    // Along the solid's own edge: the stride's end is drawn in to the solid, and the stride keeps its length.
+    const kept = solids.find((s) => s.id === round.of);
+    const gap = kept === undefined ? 0 : solidGap(kept.shape, from.x + wx, from.y + wy, r);
+    if (kept !== undefined && gap > 0) {
+      const n = solidNormal(kept.shape, from.x + wx, from.y + wy);
+      const px = wx - n.x * gap;
+      const py = wy - n.y * gap;
+      const length = hypot(px, py);
+      if (length > 0) {
+        wx = (px / length) * stride;
+        wy = (py / length) * stride;
+      }
+    }
+  }
+  const slid = straight ? moveRound(solids, from.x, from.y, r, dx, dy) : moveRound(solids, from.x, from.y, r, wx, wy);
   let at = heldIn(g, ring, r, slid);
   const walled = at !== slid;
   if (!placeFree(solids, at.x, at.y, r, -EDGE)) at = { x: from.x, y: from.y };
@@ -1108,9 +1132,10 @@ function linesOf(e: Edges, ask: (x: number, y: number) => void): void {
 /**
  * One stride of a ground body toward a place, round the solid props in its way; no farther than the place.
  * Gives true when the body stands on it: on the nearest free place to it (freeSpot). On bare ground (no
- * solid, no wall of a map) it is stepToward, bit for bit.
+ * solid, no wall of a map) it is stepToward, bit for bit. `hug`: round a solid it keeps to the solid's own
+ * edge (roundSolids); left out, it rides as it rode.
  */
-export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, stride: number, round: Round): boolean {
+export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, stride: number, round: Round, hug = false): boolean {
   if (bare(g)) return stepToward(body, to, stride);
   const from = { x: body.pos.x, y: body.pos.y };
   const goal = freeSpot(g, ring, body.radius, to, from);
@@ -1124,7 +1149,7 @@ export function rideToward(g: Footing, ring: Ring | null, body: Enemy, to: Vec, 
     return true;
   }
   const wished = { x: from.x + ((goal.x - from.x) / away) * stride, y: from.y + ((goal.y - from.y) / away) * stride };
-  const at = roundSolids(g, ring, body.radius, from, wished, away, round);
+  const at = roundSolids(g, ring, body.radius, from, wished, away, round, hug);
   body.pos.x = at.x;
   body.pos.y = at.y;
   return false;
