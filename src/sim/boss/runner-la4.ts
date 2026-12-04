@@ -135,27 +135,24 @@ function dive(ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | nul
  * opening): after a collapse ONE opening of `goldthief.collapse_open_s`, the collapse's, in the place of the
  * loop's opening; then the loop restarts.
  * How: the role asks the joint `opening` before its own opening (runner.ts, `open`); after a collapse of this
- * loop the signature answers a beat played `instead` of it, with no mark, no opening and no seconds, and the
- * role restarts the loop at its end. The role steps a beat on the tick after it is laid, so the loop restarts
- * one sim tick after the collapse's opening ends (a word of the role's on the collapse's end would take that
- * tick away: the role's owner's).
- * PICK (ENEMIES-bosses.md l.146 lengthens every tell of a first loop, and the role adds that time to every
- * beat's tell, role.ts `tellSeconds`): this beat warns of nothing and shows nothing, so it has no tell to
- * lengthen: the tell given to the role is that time taken off nothing, and the role plays no second of it.
- * Its name is '', as the role's word of a stand: it is no attack and nothing of it is shown.
+ * loop the signature answers the role's word `skip` in the opening's place (beat.ts, Beat.skip, `instead`):
+ * nothing is laid or played, the opening is left out and the role restarts the loop on that very tick, the
+ * tick the collapse's opening ends. The role reads no other word of a skipped beat (beat.ts), so none holds a
+ * second, and its name is '', as the role's word of a stand: it is no attack and nothing of it is shown.
  */
-function restart(ctx: Ctx, fight: BossFight, body: Enemy, loop: number): Beat | null {
+function restart(fight: BossFight, body: Enemy, loop: number): Beat | null {
   const own = plungeOwn(fight);
   if (own.loop !== loop || !own.collapsed) return null;
   return {
     name: '',
     marks: [],
     clearOf: null,
-    tellS: 0 - tellSeconds(ctx.data, runnerOwn(fight), 0),
+    tellS: 0,
     strikeS: 0,
     recoveryS: 0,
     openS: 0,
     instead: true,
+    skip: true,
     by: body.id,
     face: null,
     helpers: null,
@@ -186,7 +183,7 @@ export function sandPlungeCollapse(): Signature<RunnerSeams> {
        */
       beat(state, ctx, fight, body, joint) {
         const bag = runnerOwn(fight);
-        if (joint.next === 'opening') return restart(ctx, fight, body, joint.loop);
+        if (joint.next === 'opening') return restart(fight, body, joint.loop);
         if (joint.next !== 'rest') return null;
         if (joint.last === SAND_PLUNGE_COLLAPSE) return dive(ctx, fight, body, joint.loop);
         if (joint.last !== (bag.strong ? 'cart' : 'flick')) return null;
@@ -223,16 +220,18 @@ export function sandPlungeCollapse(): Signature<RunnerSeams> {
        * counted inside; a rider already there when it brakes collapses it at once (l.188 "the instant it
        * brakes").
        */
+      /**
+       * "the Strider gets under: the 1.5 s dive with its moving sand ridge, up to the breach"
+       * (game-plan/sound/cues.tsv l.958, B656): said on the tick the dive is laid, which is the tick it goes
+       * under (beat.ts, BeatSeams.beatLaid: a dive the role refuses for want of a way out is not laid and
+       * says nothing).
+       */
+      beatLaid(_state, ctx, _fight, body, now) {
+        if (now.name === SAND_PLUNGE_BREACH) sayMoment(ctx, body, 'B656');
+      },
+
       beatTick(state, ctx, fight, body, now) {
         if (now.name === SAND_PLUNGE_BREACH) {
-          // "the Strider gets under: the 1.5 s dive with its moving sand ridge, up to the breach"
-          // (game-plan/sound/cues.tsv l.958, B656).
-          // PICK (cues.tsv l.958 names the going under; the role may refuse a dive that has no way out,
-          // beat.ts `fits`, and tells no signature that a beat was laid; it steps a beat from the tick
-          // after): said on the dive's first stepped
-          // tick, one sim tick after it went under. To undo: a word of the role's on the tick a beat is
-          // laid (asked of the roles' owner), and this line said there.
-          if (state.clock.tick === now.began + 1) sayMoment(ctx, body, 'B656');
           // "the breach strike ... at the end of the ... fill" (cues.tsv, B199): the strike's first tick.
           if (now.phase === 'strike' && state.clock.tick === now.from) sayMoment(ctx, body, 'B199');
           return null;

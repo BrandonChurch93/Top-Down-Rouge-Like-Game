@@ -6,7 +6,7 @@ import type { WorldItem } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
 import { LOOK } from '../../../src/world/effects/steel';
-import { RINGS_PART, RINGS_PART_SETTING } from '../../../src/world/effects/rings';
+import { REDUCE_MOTION, RINGS_PART, RINGS_PART_SETTING } from '../../../src/world/effects/rings';
 import { SMITE, SMITE_FRAME, SMITE_LOOK, smiteSpark } from '../../../src/world/effects/smite';
 import { paintedForL } from '../../../src/world/effects/index';
 import ringsPart from '../../../assets-src/fx-rings/part.json';
@@ -62,6 +62,16 @@ describe('the Smite\'s rays', () => {
     // a book that holds the piece smaller: laid as large as it is held, no larger
     const small: FrameBook = (name) => (name === SMITE_FRAME ? { wL: whole / 2, hL: whole / 2, ax: 0.5, ay: 0.5 } : null);
     expect(run(item({ t: SMITE_LOOK.out }), bright, small)[0]!.sx).toBeCloseTo(whole / 2, 12);
+  });
+  it('under Reduce Motion does not shoot out: its whole width from the tick of the hit, the same place, turn and fade as without it', () => {
+    const whole = SMITE_LOOK.across * UNIT;
+    for (const t of [0, SMITE_LOOK.out / 4, SMITE_LOOK.out / 2, SMITE_LOOK.out, (SMITE_LOOK.out + SMITE_LOOK.ends) / 2]) {
+      const [moving] = run(item({ t }));
+      const [still] = run(item({ t, flags: REDUCE_MOTION }));
+      expect(still!.sx).toBeCloseTo(whole, 12);
+      expect({ ...still!, sx: 0, sy: 0 }).toEqual({ ...moving!, sx: 0, sy: 0 });
+    }
+    expect(run(item({ t: SMITE_LOOK.ends, flags: REDUCE_MOTION }))).toEqual([]);
   });
   it('keeps the piece\'s own shape', () => {
     const p = run(item({ t: 0.3 }))[0]!;

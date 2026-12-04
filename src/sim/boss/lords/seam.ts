@@ -25,8 +25,10 @@
 //   targetable and the pose is not 'dying'. `lordView(...).shield` says the same (tests: contract3.test.ts);
 // - the notches' health, the card under way, the neutral marks and the props for the picture: `lordView`;
 // - neutral marks: an entry circle of a helper "is non-damaging" (l.41) and takes no danger fill (l.32).
-//   They stand in the bag's `marks`. Contract 3 has a hazard that hurts nobody (H6: Hazard.effect 'none');
-//   the move of the marks onto it is NOT DONE;
+//   Each is a hazard that hurts nobody (CONTRACT 3, H4: Hazard.effect 'none') under the neutral mark `spot`
+//   (R71), laid by the frame's `neutralMark` (O126): the picture reads it from the state's hazards like
+//   every other mark. The bag's `marks` and `lordView(...).marks` name the same marks by their hazard's id,
+//   for the frame's own memory; a reader that draws takes the hazard and not the view, or it draws twice;
 // - a helper held outside its window: the frame holds it by `stunUntil` (frame.ts, holdHelper). Contract 3
 //   has Enemy.holdAttackUntil (E7); no rule of src/sim/enemies/ reads it yet, so the move is NOT DONE;
 // - the events with their ticks, for a reader that came after the tick: the bag's `owed` list (`owedSince`).
@@ -36,8 +38,12 @@ import { gateHealth, lordKit } from './numbers';
 import type { LordOwn } from './frame';
 import type { Enemy, SimData } from '../../contract/index';
 
-/** A mark that hurts nobody: a helper's entry ring (FX6 "broken neutral entry cues"). */
+/**
+ * A mark that hurts nobody: a helper's entry ring (FX6 "broken neutral entry cues"). It stands in the state
+ * as a hazard with the effect `none` (O126); `id` is that hazard's.
+ */
 export type LordMark = {
+  id: number;
   card: string;
   kind: 'entry';
   x: number;

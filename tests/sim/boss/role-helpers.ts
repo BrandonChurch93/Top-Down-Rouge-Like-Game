@@ -12,7 +12,7 @@
 import { expect } from 'vitest';
 import { levels, rosters } from '../../../src/data/index';
 import { addEnemy, makeFixture, shapeBox, stubModules } from '../../../src/sim/contract/index';
-import type { AnyShape, BossFight, DamageClass, Enemy, Fixture, Hazard, LevelId, Modules, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
+import type { AnyShape, BossFight, DamageClass, Enemy, Fixture, Hazard, LevelId, Modules, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { ownOf } from '../../../src/sim/boss/role';
 import { mayLand, wordsBegin, wordsLanded } from '../../../src/sim/rider/words';
 import type { WordsOwn } from '../../../src/sim/rider/words';
@@ -24,7 +24,7 @@ export interface RoleCalls {
   /** Every helper the role asked the frame for: its behaviour and its entry mark. */
   helpers: { behaviour: string; mark: Vec }[];
   /** Every way-out check the role asked for, with the answer given. */
-  wayOut: { marks: Shape[]; tellS: number; rider: Vec; answer: boolean }[];
+  wayOut: { marks: AnyShape[]; tellS: number; rider: Vec; answer: boolean }[];
   removed: number[];
   placed: unknown[];
   xp: { amount: number; source: string }[];
@@ -39,7 +39,7 @@ export interface RoleFixture<K extends RoleKit = RoleKit> extends Fixture {
   body: Enemy;
   calls: RoleCalls;
   /** A test may answer a way-out check itself: undefined leaves it to the test frame's own reading. */
-  answer: (marks: Shape[]) => boolean | undefined;
+  answer: (marks: AnyShape[]) => boolean | undefined;
 }
 
 /** The first fight of the data of a role, in its plain or its stronger form: the level's id and the fight's place. */
@@ -112,7 +112,7 @@ const TRIES = 96;
  * that disk in the tell less boss_reach_margin_s at knight_ride_speed_L_s. It is as fine as its tries: the
  * real frame's check is exact, and a test that turns on a hair's breadth answers the check itself (f.answer).
  */
-export function wayOutByTrying(f: Fixture, fight: BossFight, rider: Vec, tellS: number, marks: Shape[]): boolean {
+export function wayOutByTrying(f: Fixture, fight: BossFight, rider: Vec, tellS: number, marks: AnyShape[]): boolean {
   const n = f.data.number;
   const reach = Math.max(0, tellS - n('boss_reach_margin_s')) * n('knight_ride_speed_L_s');
   const clear = n('way_out_clear_L') / 2;
