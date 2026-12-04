@@ -2,6 +2,42 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 12:59 AM MT: B ROOM 1 (BUILD-41A, the knight under the bar): a fitted ring's lock frames the ring and the knight's room
+
+Order: the lead's mail of Dec 4, 2026, 12:44 AM MT (the manager's ruling BUILD-41A quoted in it; "a rev of its own on top of your walls' branch (B ROOM), red first, for the WALLS' trial"); the lead's mail of 12:56 AM (both picks yes; it rides the walls' trial with B WALLS, after DV34). Commit 384aa63f2dac52d3d2fbfc610a0188e6368abf0c on agent/rider-field-walls. NOT yet handed in.
+
+WHAT IT HOLDS (src/sim/rider/index.ts):
+- `ringFit`: whether a ring fits is judged as before, by the outer ring alone, at no more than the window's cap. Where it fits, the height asked is the outer ring and the knight's room; the zoom is the least that holds that box in the HUD-clear rectangle, never past the cap. A ring that does not fit zooms as before. `RingFit.room` is new.
+- `knightRoom`: the setting `rider_picture_reach_up_L`, read by its name, less boss_arena_band_L less rider_body_radius_L; never under 0.
+- `camera`: where the ring fits, the spot the window stands on (cam.ay) lies above the ring's middle by half the room this tick's zoom gives over the outer ring: min(room, clear height at the zoom less the outer ring), never under 0. So at the box's zoom the whole room is above the ring and the ring's lower edge on the clear rectangle's lower edge; at the cap the ring is whole, its lower edge on that edge, and what room there is lies above; while the zoom still holds no more than the ring, nothing is lifted. No new state: the spot is set anew on every tick of a ring and blends out with the ease back as before.
+
+THE ASK, MEASURED 12:52 AM MT (ringFit over the four windows of config/showcase.json at the riders' strips, first text scale, and the manager's window; a throwaway test, not committed; the setting carried at the manager's 1.40):
+| window | base at 1.00x, L | strip, L | zoom today | zoom under the rule | cap | locks | room shown, L |
+| wide | 24.0000 by 13.5000 | 2.5938 | 1.1736 | 1.2323 | 1.25 | yes, as today | 0.6400 |
+| ipad | 20.7846 by 15.5885 | 3.2070 | 1.0338 | 1.0855 | 1.25 | yes, as today | 0.6400 |
+| phoneUpright | 12.2250 by 26.5031 | 5.9570 | 1.0000 | 1.0000 | 1.00 | no, as today | none (no lock) |
+| phoneSideways | 26.5031 by 12.2250 | 2.9396 | 1.2500 | 1.2500 | 1.25 | no, as today | none (no lock) |
+| a computer's window of 1920 by 970 | 25.3243 by 12.7940 | 2.4581 | 1.2384 | 1.2500 (the box would ask 1.3003) | 1.25 | yes, as today | 0.1199 |
+The manager's sums (room 0.64 L; 1.232 on the computer, 1.085 on the iPad) hold.
+
+THE TEST (tests/sim/rider/camera-knight-clear.test.ts, 76 tests where it had 58). MEASURED 12:51 to 12:55 AM MT, `nice -n 19 npx vitest run tests/sim/rider/camera-knight-clear.test.ts`: RED FIRST on the tree before the rule (src/sim/rider/index.ts stashed): 30 failed, 45 passed, 1 todo. With the rule: 75 passed, 1 todo.
+- The ten tests that were expected to fail are plain: through the warning, the fight at the top of the ring's floor and the way back, his pivot never stands less than his plain reach under the strip's lower side (both walled maps and open ground, wide and ipad). They count him riding and standing, by (v) of the ruling: after a hit, under the aura and in the fall he stands higher and no zoom is spent on it. Read from the painter: plain 1.37699, hit 1.61976, aura 1.62101, fall 1.69163.
+- The ten pins of the depth as built now pin the box: his least depth is the setting (band, body and room), and the zoom's slack over the box where the width holds the zoom.
+- (2) is named "counted to the boss's death" (BUILD-41A (c)); the 73 ticks after it are left.
+- The setting holds the plain reach of every mount that has a play picture: today the one the painter paints (`MOUNT` of src/world/rider). STATED: read in the painter; a second mount is one more reach in knight-reach.ts.
+- The table of the windows, 6 tests: a window that locks today locks still (the four and the flatter one); the zoom where it fits is min(max(need, box), cap); where it does not fit, min(need, cap) as before; in the showcase's fitting windows the cap does not stop the box; the flatter window locks today and under the rule, at the cap, with some room and less than the room asked; the stand-in.
+- The lock at the cap, on the made-up flatter window (the showcase's computer width by 970, the manager's own): at rest the zoom is the cap, the outer ring's lower edge is on the clear rectangle's lower edge, the room above is what the cap leaves, the ring is whole side to side; at the top of that ring's floor his depth is the band, his body and that room, less than the setting (the cap's limit, said).
+- The lock at rest in wide and ipad: the box framed. No jump: through the warning and the lock (wide, ipad, the flatter window) no step of the window's middle is more than the smoothstep's steepest share of its way, and it stands still once the ease is over.
+- CONTROLS, MEASURED 12:53 AM MT, each red and restored (cmp equal): no lift, 24 failed; the whole room lifted at the cap, 2 failed; the cap not kept, 12 failed. The hold's 8 controls (`/tmp/o-box/controls-hold.py`, 12:56 to 12:58 AM MT, the three camera files of the hold): red 63, 1, 12, 64, 2, 10, 17, 64 of 133.
+- MEASURED 12:54 AM MT: the five camera files (tests/sim/rider/camera*.test.ts): 5 files, 258 passed, 1 todo. `npx tsc --noEmit` exit 0.
+
+PICKS (2, both src/sim/rider/index.ts; both taken by the lead at 12:56 AM, (b) "for now and said to the manager"):
+- (a) STAND-IN at `REACH_UP`: the name is not yet one of the data's names (addendum 018, DV34), so it is cast to one; a data set that holds no such setting asks no room and the lock stands as built, so no fight throws and no stored view moves before the setting is made. To undo the day the data makes it: drop the cast and `made`.
+- (b) at the lift in `camera`: where the width or 1.00x holds the zoom with height to spare, the room above the ring is the room asked and the rest of the spare is shared above and below. To undo: lay the whole spare above.
+THE ONE NUMBER CARRIED: `CARRIED_UP` in the test alone, the manager's 1.40, read only while the made data holds no such name; from that day the data's number is read and the line goes.
+
+NOT DONE: the rider and field quick list and the whole run on this tip (to be made on the union with the landed main, DV34 and the walls' words, by the lead's mail of 12:56 AM); work/CAMERA.md's words for the box (not mine); the name in SettingName (the data's).
+
 ## Dec 4, 2026, 12:43 AM MT: the manager's two counts held in the repo; A FINDING, the knight at the top of a ring that fits; way (A) measured; walledLevel; the walls' whole run; the ride tests' limits; the prev finding (its own branch)
 
 Orders: the lead's mails of Dec 4, 2026, 12:13 AM (BUILD-40), 12:18 AM (the gate's rev, the shared test), 12:23 AM (the scene's finding), 12:30 AM (the limits; the line for the manager), 12:34 AM (the prev mend goes in t39).
