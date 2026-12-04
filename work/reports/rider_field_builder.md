@@ -2,7 +2,7 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 4, 2026, 5:52 AM MT: the gates' rev on the walls' trial (origin/trial/tw bc913752), its whole run alone on the union of the three gates' revs (the lead's order of 5:19 AM)
+## Dec 4, 2026, 5:51 AM MT: the gates' rev on the walls' trial (origin/trial/tw bc913752), its whole run alone on the union of the three gates' revs (the lead's order of 5:19 AM)
 
 **What stands.** `agent/rider-field-gates` d6cfe3d35a18def89c83f439ab22a441e3802b75 = 3c39527c + a merge of
 origin/trial/tw bc913752c035a9fe2df326e28c20f86b9ac1672b (clean; no file of mine in conflict). This entry's
