@@ -1,5 +1,111 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SIGNS B: the hand-in for t37, the cards alone on a new branch, card 4 Snag the Chain (2026-12-03 10:37 PM MT)
+
+### 1. The hand-in for t37 (listed by the lead at 10:28 PM MT as SIGNS B a9c93e07)
+
+`agent/signs-b` a9c93e07de29f1125f31a9fcebe4951908ee0aaa: the merge of the landed main
+36e6bd111462ccba22b83b48fbf73dcf288da059 (t36) into b097cf51, no rebase. It holds 576d90b6 (O672, O225),
+3f26b23e (O263), b17329cc (O511; other browsers NOT COVERED) and 7ac8b716 (the Moth's cloud pair, the
+mapper's row O705).
+
+MEASURED on a9c93e07, my own whole `npm test`, niced, alone on the machine (9:57 to 10:18 PM MT): exit 0;
+the plan-values check and tsc green; 776 files of 776 passed; 11,698 tests passed, 0 failed, 1 expected
+fail, 52 skipped, 8 todo; 1,291.11 s. No time-limit red.
+
+Against the lead's run of main (775 files; 11,682 passed; 51 skipped; 9 todo): one file more
+(tests/sim/boss/warlord-la7-ride.test.ts), 16 tests more, one todo fewer (MEASURED in the diff: the
+`it.todo` of l.166 became O225's test). One skip more: MEASURED that no skip and no todo is added in my
+diff; STATED, not run both ways, that it is tests/tools/review.test.ts, whose kit test is skipped where the
+clone holds no kit parts (my clone is sparse).
+
+`tests/sound/owed.json`: 7ac8b716 lowers it by one line (B314), by the sound's own tool, before the lead's
+rule of 8:39 PM MT. The lead's ruling of 10:28 PM MT: "the one line of SIGNS B stays as it is".
+
+### 2. The cards alone: `agent/signs-b-cards`
+
+MY FAULT, found by the roles' agent (its mail of 10:33 PM MT): `agent/signs-b-mb` was cut from
+`agent/signs-b`, so its tip d6fc8b32 held the t37 rows beside the cards; my mail to it said "the cards
+alone", which was wrong. Its hook rev may hold nothing that is not main but the cards. DECISION (its
+option (a), as SIGNS A did with agent/signs-a-cards): a new branch `agent/signs-b-cards`, main 36e6bd11 and
+the cards' commits picked onto it. `agent/signs-b-mb` stays where it is (never deleted) and is handed to
+nobody.
+
+`agent/signs-b-cards` = 6379f9bc030c0b665ea8feb36ade6c8c085217e1. MEASURED by `git diff --stat
+36e6bd11..6379f9bc`: 8 files, the four cards' sources and tests. The six files of the first three cards
+are byte-equal to d6fc8b32's (MEASURED by git diff). Commits: 8ea601ba (Slag-Fused Groove), f6b49ce2
+(Trample the Buds), 8e2e0b43 (Fixed Angles), 65d0cf52 (the tests' rims), 6379f9bc (Snag the Chain).
+
+The tests' rims (65d0cf52): main's `bandOn` of t36 (role.ts) tells a line as a capsule drawn in at both
+ends by its radius. On the bare merge of main two tests of mine were red (MEASURED on 7dbaa684:
+marksman-la6.test.ts "a neutral wedge ... from the bow", marksman-la8.test.ts "the Fan's lines ... from the
+sceptre"): they read a line's ends off the capsule's middles. They now read the two rims. No expect and no
+tolerance moved; the sources are untouched.
+
+MEASURED on 6379f9bc: tsc exit 0. Focused (`tests/sim/boss tests/engine-math.test.ts
+tests/no-clock.test.ts tests/sound`, 178.03 s): 160 files: 158 passed, 2 failed; 2,838 passed, 11 failed,
+10 skipped, 11 todo. The 11 reds are the hook's alone: tests/sim/boss/roles-table.test.ts (6) and
+tests/sim/boss/roles-wired.test.ts (5). NOT MEASURED: a whole `npm test` over it (the hook rev's).
+
+### 3. Card 4 of the six: Snag the Chain (LA8 Bombardier, the Smoke-Chain Bearer)
+
+Card: game-plan/boss-cards/LA8-dawnreach-terrace.md l.111 to l.115; the land table's row l.106.
+Files: `src/sim/boss/bombardier-la8.ts` (the maker `snagTheChain()`, no frame; key `bombardier.la8`;
+`snagOwn(fight)` = haul, owed, hauls, snags, snagged; `chainOf(fight)` = the chain's two ends or null, for
+the picture) and `tests/sim/boss/bombardier-la8.test.ts` (33 tests and 1 todo). Red first: MEASURED, the
+test file ran red ("Cannot find module") before the source was written.
+
+The role's seams used (bombardier.ts, BombardierSeams; none edited): `begin`, `burst`, `tick`,
+`staggers`, `before`.
+
+THE SHAPE (the lead's rule of 9:02 PM MT and its YES of 9:56 PM MT): the haul-back is one CAPSULE, the
+kind the role lays the Censer Bowl's own lane as: `laneTold` (role.ts) of the bowl's lane turned round,
+from its far end toward him. No box. THE ONE TEST: the describe "the haul-back's shape, one for the rider
+and for the picture": the marks' painter (`cardOf(asWorldItem(...))`, through the scene's model) gives a
+lane with the capsule's two ends and its half width, and the rider's reader (`shapeTouchesRider`) is
+touched just inside that lane's rim and not just outside it.
+
+What it does: on the burst of a 'roll' it answers one Ground named 'Snag the Chain' (class the bowl's own,
+tell `chainbearer.haul_tell_s`, life the lane's length over the role's Run, spent by its first hit). While
+the lane fills, a crossing of the chain by the knight's middle spends the hazard (role.ts `spend`), says
+B377 and B378 (sayMoment) and owes him the open stand `chainbearer.snag_open_s`, given through `staggers`
+(in his recovery) or `before` (in his wait). It moves nobody and writes nothing of the knight's.
+
+PICKS, each in the file beside its line:
+- "Crosses" (l.113 names no part of the knight): his middle, a point: he was on one side of the chain, is
+  on the other, and the way between the two looks meets the chain between his hand and the censer. One who
+  stops on the chain and rides on has crossed on the tick he leaves it; one who turns back has not.
+- "its leading edge hurts (Hit)" (l.113 names no count): one hit (`once`).
+- He waits through the haul: `before` answers `{ at: null, openS: 0 }` on each tick a haul is under way
+  (l.106: "held, leaning back ... Then the haul: travel pose").
+
+MEASURED: the file alone 33 passed, 1 todo. 45 mutation controls of the source, each red (three were green
+at first: a snag one tick late, `staggers` keeping the debt, the last place not kept; three tests were
+added or tightened for them, then all red).
+
+WAITS, named in the file's head and mailed to the roles' agent:
+- Door B9 (`Ground.travels`): the answer carries `travels: { from, to, wideL }` as a stand-in; until the
+  role reads it the whole lane is live through the haul. The todo is its side.
+- A Ground's hazard carries no `mark` (the bowl's own carries `laneBox`): the haul-back is painted from its
+  capsule. If Ground may carry a mark I fill it.
+
+Sound (mailed to the sound agent, 10:37 PM MT): B376 by the hazard's attack name's tell; B377 and B378 on
+the snag's tick; the reads `snagOwn`, `chainOf`.
+
+### 4. Mail in this stretch
+
+- The contract's agent's proposal of the door that moves the knight (O885): answered in one mail (the
+  footprint, asked twice, what I read back, `source`). The lead's ruling of 10:34 PM MT, as the contract's
+  agent quotes it: the door reads no mark; MY ROLE tests the marks itself, at the forming and at the entry,
+  over the larger of his body's circle and his hurt circle at `to`, with the would-go-live-inside-the-grace
+  half; carry is asked only after that check is clear. Card 5 is built so, behind `carryFree` and `carry`
+  read guarded (absent: the arch wilts, nobody is moved).
+- The roles' agent: door B8 (`before` with `waitS`) is built on its branch; my `it.todo` of
+  marksman-la8.test.ts turns when that sha is on main.
+- DV31 (the data's agent, t38) still owes the names: courtier.arch_mouth_L, courtier.arch_pass_s,
+  courtier.arch_exit_behind_L, courtier.arch_wilt_s, arbiter.bearing_step_deg, duchess.wilt_buds_min; and
+  a word for the carry's `source` is to be asked there.
+
 ## SIGNS B: card 3 of the six, Fixed Angles (LA8 Marksman, the Arbiter of Rays) (2026-12-03 9:47 PM MT)
 
 Branch `agent/signs-b-mb`, 29aa2276e39c75e9b946298bffb2169bf4b5972d (holds 0b74a2ba and ed1acd0d; the cards
