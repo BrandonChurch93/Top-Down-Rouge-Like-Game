@@ -5,7 +5,7 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE, CHANNELS, HOLDS, HOLD_FIELD, LEDGER, MENUS, PACK_FILE, RUN, SHIPS, groupOf, holdsOf, landCodes, ledgerText, measure, pictureSize, planLine, sum } from '../../src/app/doorways/picture-memory.mjs';
+import { ASKED, BASE, CHANNELS, HOLDS, HOLD_FIELD, KEPT, LEDGER, MENUS, OVER, PACK_FILE, RUN, SHIPS, groupOf, holdsOf, landCodes, ledgerText, measure, pictureSize, planLine, sum } from '../../src/app/doorways/picture-memory.mjs';
 
 const root = resolve(__dirname, '..', '..');
 const plan = planLine();
@@ -97,14 +97,18 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     const marked = holdsOf(resolve(root, SHIPS));
     for (const word of marked.values()) expect(HOLDS, `a pack's ${HOLD_FIELD}`).toContain(word);
     expect(m.rows.filter((r) => r.group === MENUS).map((r) => r.file).sort()).toEqual([...marked].filter(([, hold]) => hold === MENUS).map(([file]) => file).sort());
+    // The same of the two words of Dec 4, 2026 (`over`, `asked`): a group holds the pictures its word marks, and no other.
+    for (const word of [OVER, ASKED]) expect(m.rows.filter((r) => r.group === word).map((r) => r.file).sort(), word).toEqual([...marked].filter(([, hold]) => hold === word).map(([file]) => file).sort());
     for (const r of m.rows) if (marked.get(r.file) === RUN) expect(r.group, r.file).toBe(BASE);
     const bytesOf = (group: string): number => m.groups.find((g) => g.group === group)!.bytes;
     // The kept bytes (the lead's ruling of Dec 3, 2026, 3:30 PM MT): the menus' files as they lie under public/,
     // byte for byte, and no other file's; they stand in the peak beside the base and the heaviest.
     const lying = (file: string): number => readFileSync(resolve(root, SHIPS, file)).length;
-    for (const r of m.rows) expect(r.kept, r.file).toBe(r.group === MENUS ? lying(r.file) : 0);
-    expect(m.keptBytes).toBe(m.rows.filter((r) => r.group === MENUS).reduce((n, r) => n + lying(r.file), 0));
-    expect(m.peakBytes).toBe(bytesOf(BASE) + m.keptBytes + Math.max(bytesOf(MENUS), ...codes.map(bytesOf)));
+    // (Since Dec 4, 2026 the files marked `over` are kept as the menus' are; the pictures marked `over` and
+    // `asked` can stand beside the menus and beside a land, so the peak counts them with either.)
+    for (const r of m.rows) expect(r.kept, r.file).toBe(KEPT.includes(r.group) ? lying(r.file) : 0);
+    expect(m.keptBytes).toBe(m.rows.filter((r) => KEPT.includes(r.group)).reduce((n, r) => n + lying(r.file), 0));
+    expect(m.peakBytes).toBe(bytesOf(BASE) + bytesOf(OVER) + bytesOf(ASKED) + m.keptBytes + Math.max(bytesOf(MENUS), ...codes.map(bytesOf)));
 
     // The sums: the menus and a land are never held together, so the heavier of them stands beside the base.
     const [first, second] = codes as [string, string];
@@ -140,6 +144,61 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     const keptOver = sum([row(BASE, 'kit.png', third, RUN), kept(MENUS, 'road.png', third, MENUS, room), row(first, 'a.png', third + 1)], plan, codes);
     expect(keptOver.faults.length, 'the kept bytes carry the peak to the danger line').toBe(1);
     expect(keptOver.faults[0]).toContain('kept bytes');
+  }, READ_MS);
+
+  it('M12.8: a picture marked over or asked is let go while a ride goes and can stand beside a land: the peak counts it beside the heavier of the menus and a land, and the kept bytes of the files marked over', () => {
+    expect(HOLDS).toEqual([RUN, OVER, MENUS, ASKED]);
+    expect(KEPT).toEqual([MENUS, OVER]);
+    const [first, second] = codes as [string, string];
+    const row = (group: string, file: string, bytes: number, hold: string | null = null, packed = 0) => ({ group, file, width: 1, height: 1, bytes, hold, kept: packed });
+    const third = Math.floor(plan.dangerBytes / 3);
+    const rows = [row(BASE, 'kit.png', third, RUN), row(OVER, 'defeat.png', 5, OVER, 3), row(ASKED, 'sword.png', 7, ASKED, 11), row(MENUS, 'road.png', third, MENUS, 2), row(first, 'a.png', third + 1), row(second, 'b.png', third - 1)];
+    const m = sum(rows, plan, codes);
+    expect(m.faults).toEqual([]);
+    expect(m.peakWith).toBe(first);
+    // The kept bytes: of the menus' file and of the file marked over; an asked file is fetched when it is asked and not kept.
+    expect(m.keptBytes).toBe(2 + 3);
+    expect(m.peakBytes).toBe(third + 5 + 7 + (2 + 3) + third + 1);
+    // Beside the menus too, where they are the heavier.
+    const menusHeavier = sum([row(BASE, 'kit.png', third, RUN), row(OVER, 'defeat.png', 5, OVER, 3), row(ASKED, 'sword.png', 7, ASKED), row(MENUS, 'road.png', third + 2, MENUS, 2), row(first, 'a.png', third + 1)], plan, codes);
+    expect(menusHeavier.peakWith).toBe(MENUS);
+    expect(menusHeavier.peakBytes).toBe(third + 5 + 7 + (2 + 3) + third + 2);
+    const text = ledgerText(m);
+    expect(text).toContain(`# sum\t${OVER}\t1 files`);
+    expect(text).toContain(`# sum\t${ASKED}\t1 files`);
+    expect(text).toContain(`# kept\tthe files marked ${OVER}, as fetched\t1 files`);
+    expect(text).toContain(`# peak\tthe base, the pictures marked ${OVER}, the pictures marked ${ASKED}, the kept bytes of the let-go files and ${first}\t`);
+    // The red control: the same rows stand under the line without the picture marked over and at it with it.
+    const room = plan.dangerBytes - (third + third + 1);
+    expect(sum([row(BASE, 'kit.png', third, RUN), row(OVER, 'defeat.png', room - 1, OVER), row(first, 'a.png', third + 1)], plan, codes).faults).toEqual([]);
+    const over = sum([row(BASE, 'kit.png', third, RUN), row(OVER, 'defeat.png', room, OVER), row(first, 'a.png', third + 1)], plan, codes);
+    expect(over.faults.length, 'a picture marked over carries the peak to the danger line').toBe(1);
+    expect(over.faults[0]).toContain(`the pictures marked ${OVER}`);
+    expect(sum([row(BASE, 'kit.png', third, RUN), row(ASKED, 'sword.png', room, ASKED), row(first, 'a.png', third + 1)], plan, codes).faults.length, 'and so does one marked asked').toBe(1);
+
+    // The word is the pack's: a group without its word, a word counted elsewhere, and either word on a land's sheet are faults.
+    for (const word of [OVER, ASKED]) {
+      expect(groupOf('kit/defeat.png', codes, word)).toBe(word);
+      expect(groupOf(`lands/${first.toLowerCase()}/sheet-0.png`, codes, word), 'a land\'s sheet stays its land\'s').toBe(first);
+      expect(sum([row(word, 'typed.png', pixel, null)], plan, codes).faults.length, `counted with ${word} by a list and not by the pack's field`).toBe(1);
+      expect(sum([row(BASE, 'kit.png', pixel, word)], plan, codes).faults.length, `marked ${word}, counted with the base`).toBe(1);
+      const onLand = sum([row(first, 'a.png', pixel, word)], plan, codes);
+      expect(onLand.faults.length, `a land's sheet marked ${word}`).toBe(1);
+      expect(onLand.faults[0]).toContain(first);
+    }
+
+    // The same from files: the words are read from the pack's field, and a file marked over is kept as it lies.
+    const files: Record<string, [number, number]> = { 'ui/kit/defeat.png': [8, 4], 'ui/kit/bar.png': [4, 4], 'items/sword.png': [2, 2] };
+    const dir = shipped(files, { ui: [{ file: 'kit/defeat.png', hold: OVER }, { file: 'kit/bar.png', hold: RUN }], items: [{ file: 'sword.png', hold: ASKED }] });
+    try {
+      const made = measure({ dir, plan, codes });
+      expect(made.faults).toEqual([]);
+      expect(Object.fromEntries(made.rows.map((r) => [r.file, r.group]))).toEqual({ 'ui/kit/defeat.png': OVER, 'ui/kit/bar.png': BASE, 'items/sword.png': ASKED });
+      expect(made.keptBytes).toBe(pngHeader(8, 4).length);
+      expect(made.peakBytes).toBe((8 * 4 + 4 * 4 + 2 * 2) * pixel + made.keptBytes);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   }, READ_MS);
 
   it('M12.8, the red control: a picture marked menus and counted beside a land goes red, and so does every hold that is no hold', () => {

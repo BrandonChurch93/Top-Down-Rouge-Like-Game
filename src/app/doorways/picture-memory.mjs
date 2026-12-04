@@ -29,6 +29,19 @@
 // after a ride; "the kept bytes are counted in the ledger's peak". They are held the whole time (beside the
 // menus' pictures while those stand, beside a land while they are released), so the peak is the base, the
 // kept bytes of the menus' files, and the heaviest of the menus and each land.
+// TWO WORDS MORE (the lead's ruling of Dec 4, 2026, 12:37 PM MT, row O619: "What is let go is what is never
+// drawn while a ride goes"; its order of 12:57 PM MT gave the word's pen to this ledger's keeper; agreed by mail
+// that hour with the kit's builder, the screens' builder and the sheets' builder). "over": a picture drawn only
+// by screens that stand over a loaded land when its ride neither goes nor stands still under its own screens
+// (Victory, Defeat, Settings from Pause and the like; the kit's list says which); it is let go at a land's
+// load, loaded again, awaited, before the first frame of a screen that names it, and held whenever the menus
+// stand. "asked": a single picture held only while something that can show it stands (the items): in the
+// menus what the standing screens ask, in a ride what that ride can show. Either can stand beside the menus
+// and beside a land, so the ledger counts each in a group of its own that stands, whole, beside the heavier of
+// the menus and each land: the worst case, as the base. The gain of the two words is on the played line of a
+// going ride, which the played check holds, not in this peak. The files marked "over" are kept as fetched, as
+// the menus' are, and counted so (ahead of the loader, as the menus' were); a file marked "asked" is fetched
+// when it is asked and not kept. Either word on a land's sheet is a fault.
 // PICK (the same line, "about"): a megabyte is the decimal one, the lower and so the stricter line.
 import { existsSync, readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve, sep } from 'node:path';
@@ -47,8 +60,15 @@ export const BASE = 'base';
 /** The group of the pictures the menus alone hold, and the two words of a pack's field `hold`. */
 export const MENUS = 'menus';
 export const RUN = 'run';
+/** The groups of the pictures marked `over` and `asked`: let go while a ride goes, held beside the menus or a land. */
+export const OVER = 'over';
+export const ASKED = 'asked';
 export const HOLD_FIELD = 'hold';
-export const HOLDS = [RUN, MENUS];
+export const HOLDS = [RUN, OVER, MENUS, ASKED];
+/** The groups whose files are kept as fetched while their pictures are let go. */
+export const KEPT = [MENUS, OVER];
+/** The groups a word of the pack makes, each named as its word. */
+const WORDED = [MENUS, OVER, ASKED];
 export const PACK_FILE = 'pack.json';
 
 /** The sheet side and the danger line, read from the plan's sentence. */
@@ -137,15 +157,15 @@ export function pictureFiles(dir) {
 }
 
 /**
- * The land a picture belongs to, or the base; with a hold of "menus" and no land in its path, the menus.
- * A hold that speaks against the path (a land's sheet marked "menus" or "run") leaves the picture with its
- * land: `sum` names the fault.
+ * The land a picture belongs to, or the base; with a hold of "menus", "over" or "asked" and no land in its
+ * path, the group of that word. A hold that speaks against the path (a land's sheet marked with any word)
+ * leaves the picture with its land: `sum` names the fault.
  */
 export function groupOf(path, codes, hold = null) {
   const parts = path.toLowerCase().split(/[/._-]/);
   const land = codes.find((c) => parts.includes(c.toLowerCase()));
   if (land !== undefined) return land;
-  return hold === MENUS ? MENUS : BASE;
+  return WORDED.includes(hold) ? hold : BASE;
 }
 
 /**
@@ -178,64 +198,79 @@ export function measure({ dir = join(ROOT, SHIPS), plan = planLine(), codes = la
     const size = pictureSize(packed);
     const hold = holds.get(file) ?? null;
     const group = groupOf(file, codes, hold);
-    // What the kit keeps of a picture of the menus while it is released: the file itself, byte for byte.
-    return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: group === MENUS ? packed.length : 0 };
+    // What the kit keeps of a picture of the menus, or of one marked over, while it is released: the file itself, byte for byte.
+    return { group, file, width: size?.width ?? null, height: size?.height ?? null, bytes: size ? size.width * size.height * BYTES_A_PIXEL : null, hold, kept: KEPT.includes(group) ? packed.length : 0 };
   });
   return sum(rows, plan, codes);
 }
 
 /** The sums and the faults of a list of rows (kept apart from the files, so a test can hand it rows). */
 export function sum(rows, plan = planLine(), codes = landCodes()) {
-  const groups = [BASE, MENUS, ...codes].map((group) => {
+  const groups = [BASE, OVER, ASKED, MENUS, ...codes].map((group) => {
     const mine = rows.filter((r) => r.group === group);
     return { group, files: mine.length, bytes: mine.reduce((n, r) => n + (r.bytes ?? 0), 0) };
   });
-  const base = groups[0].bytes;
+  const of = (group) => groups.find((g) => g.group === group);
+  const base = of(BASE).bytes;
+  // The pictures marked over and asked can stand beside the menus and beside a land: counted whole with either.
+  const beside = { [OVER]: of(OVER).bytes, [ASKED]: of(ASKED).bytes };
   // The menus and a land are never held together: the heavier of the menus and of each land stands beside the base.
-  const heaviest = groups.slice(1).reduce((a, b) => (b.bytes > a.bytes ? b : a));
-  // The kept bytes of the menus' files are held beside whichever of them stands.
-  const keptBytes = rows.reduce((n, r) => n + (r.group === MENUS ? r.kept ?? 0 : 0), 0);
-  const peakBytes = base + keptBytes + heaviest.bytes;
+  const heaviest = [MENUS, ...codes].map(of).reduce((a, b) => (b.bytes > a.bytes ? b : a));
+  // The kept bytes (the menus' files, and the files marked over) are held beside whichever of them stands.
+  const keptBytes = rows.reduce((n, r) => n + (KEPT.includes(r.group) ? r.kept ?? 0 : 0), 0);
+  const keptOf = (group) => rows.reduce((n, r) => n + (r.group === group ? r.kept ?? 0 : 0), 0);
+  const peakBytes = base + beside[OVER] + beside[ASKED] + keptBytes + heaviest.bytes;
+  const words = (peakWith) => besideWords(keptBytes, peakWith, { beside, keptOnlyMenus: keptOf(MENUS) === keptBytes });
   const faults = [];
   for (const r of rows) {
     const hold = r.hold ?? null;
     if (hold !== null && !HOLDS.includes(hold)) faults.push(`${r.file}: its pack's ${HOLD_FIELD} is ${JSON.stringify(hold)}; the holds are ${HOLDS.join(' and ')}`);
     else if (hold === MENUS && r.group !== MENUS) faults.push(`${r.file}: marked ${MENUS} and counted with ${r.group}: a picture of the menus is released when a land is loaded and is never counted beside one`);
     else if (hold === RUN && r.group !== BASE) faults.push(`${r.file}: marked ${RUN} and counted with ${r.group}: a land's sheets are released with their land`);
+    else if ((hold === OVER || hold === ASKED) && r.group !== hold) faults.push(`${r.file}: marked ${hold} and counted with ${r.group}: a land's sheets are released with their land, and a picture of the base carries no such word`);
     else if (r.group === MENUS && hold !== MENUS) faults.push(`${r.file}: counted with the ${MENUS} and its pack's ${HOLD_FIELD} does not say so: the hold is read from the pack's field alone`);
+    else if ((r.group === OVER || r.group === ASKED) && hold !== r.group) faults.push(`${r.file}: counted with the pictures marked ${r.group} and its pack's ${HOLD_FIELD} does not say so: the hold is read from the pack's field alone`);
   }
   for (const r of rows) {
     if (r.bytes === null) faults.push(`${r.file}: its header names no size this ledger can read`);
     else if (Math.max(r.width, r.height) > plan.sideMax) faults.push(`${r.file}: ${r.width} by ${r.height} px, wider than the ${plan.sideMax} px a side of ${PLAN} l.${plan.line}`);
   }
-  if (peakBytes >= plan.dangerBytes) faults.push(`the peak, ${mb(peakBytes)} MB (${besideWords(keptBytes, heaviest.files > 0 ? heaviest.group : null)}), stands at or over the danger line of ${plan.dangerMb} MB (${PLAN} l.${plan.line})`);
+  if (peakBytes >= plan.dangerBytes) faults.push(`the peak, ${mb(peakBytes)} MB (${words(heaviest.files > 0 ? heaviest.group : null)}), stands at or over the danger line of ${plan.dangerMb} MB (${PLAN} l.${plan.line})`);
   const peakWith = heaviest.files > 0 ? heaviest.group : null;
-  return { plan, rows, groups, keptBytes, peakBytes, peakWith, peakLand: peakWith === MENUS ? null : peakWith, faults };
+  return { plan, rows, groups, keptBytes, peakBytes, peakWith, peakLand: peakWith === MENUS ? null : peakWith, peakWords: words(peakWith), faults };
 }
 
 export const mb = (bytes) => (bytes / BYTES_A_MB).toFixed(1);
 
-/** What stands at the peak, in words: the base, the kept bytes where there are any, and the heaviest group. */
-function besideWords(keptBytes, peakWith) {
+/**
+ * What stands at the peak, in words: the base, the pictures marked over and asked where there are any, the
+ * kept bytes where there are any, and the heaviest group.
+ */
+function besideWords(keptBytes, peakWith, { beside = {}, keptOnlyMenus = true } = {}) {
   const parts = ['the base'];
-  if (keptBytes > 0) parts.push(`the kept bytes of the ${MENUS}' files`);
+  for (const word of [OVER, ASKED]) if ((beside[word] ?? 0) > 0) parts.push(`the pictures marked ${word}`);
+  if (keptBytes > 0) parts.push(keptOnlyMenus ? `the kept bytes of the ${MENUS}' files` : 'the kept bytes of the let-go files');
   if (peakWith !== null) parts.push(peakWith === MENUS ? `the ${MENUS}` : peakWith);
   if (parts.length === 1) return 'the base alone';
   return `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}`;
 }
 
+const keptRows = (m, group) => m.rows.filter((r) => r.group === group && (r.kept ?? 0) > 0);
+const keptSum = (m, group) => keptRows(m, group).reduce((n, r) => n + r.kept, 0);
+
 /** The ledger file's text. */
 export function ledgerText(m) {
   const out = [
     `# The ledger of picture memory (${PLAN} l.${m.plan.line}). Made by \`node src/app/doorways/picture-memory.mjs\` from the pictures under ${SHIPS}/; never edited by hand.`,
-    `# A picture costs its width times its height times ${BYTES_A_PIXEL} bytes (${CHANNELS.join(', ')}) while it is loaded. The base stays loaded (a pack's ${HOLD_FIELD} "${RUN}", or none); the ${MENUS} (a pack's ${HOLD_FIELD} "${MENUS}") are released when a land is loaded and loaded again when the menus stand, and their files are kept as they were fetched meanwhile (bytes_kept), so the peak counts them; a land's pictures are loaded for that land and released after it.`,
+    `# A picture costs its width times its height times ${BYTES_A_PIXEL} bytes (${CHANNELS.join(', ')}) while it is loaded. The base stays loaded (a pack's ${HOLD_FIELD} "${RUN}", or none); the ${MENUS} (a pack's ${HOLD_FIELD} "${MENUS}") are released when a land is loaded and loaded again when the menus stand, and their files are kept as they were fetched meanwhile (bytes_kept), so the peak counts them; a land's pictures are loaded for that land and released after it. A picture marked "${OVER}" (drawn only by screens that stand over a land whose ride neither goes nor stands still) or "${ASKED}" (held only while something that can show it stands) is let go while a ride goes and can stand beside the menus and beside a land: the peak counts both groups whole with either, and the files marked "${OVER}" as kept.`,
     `# sheet side at most\t${m.plan.sideMax} px`,
     `# danger line\t${m.plan.dangerMb} MB`,
     ['group', 'file', 'width_px', 'height_px', 'bytes_loaded', 'bytes_kept'].join('\t'),
     ...m.rows.map((r) => [r.group, r.file, r.width ?? 'UNKNOWN', r.height ?? 'UNKNOWN', r.bytes ?? 'UNKNOWN', r.kept ?? 0].join('\t')),
     ...m.groups.map((g) => `# sum\t${g.group}\t${g.files} files\t${mb(g.bytes)} MB`),
-    `# kept\tthe files of the ${MENUS}, as fetched\t${m.rows.filter((r) => r.group === MENUS && (r.kept ?? 0) > 0).length} files\t${mb(m.keptBytes)} MB`,
-    `# peak\t${besideWords(m.keptBytes, m.peakWith)}\t${mb(m.peakBytes)} MB\tof ${m.plan.dangerMb} MB`,
+    `# kept\tthe files of the ${MENUS}, as fetched\t${keptRows(m, MENUS).length} files\t${mb(keptSum(m, MENUS))} MB`,
+    ...(keptRows(m, OVER).length > 0 ? [`# kept\tthe files marked ${OVER}, as fetched\t${keptRows(m, OVER).length} files\t${mb(keptSum(m, OVER))} MB`] : []),
+    `# peak\t${m.peakWords}\t${mb(m.peakBytes)} MB\tof ${m.plan.dangerMb} MB`,
   ];
   return out.join('\n') + '\n';
 }
@@ -351,7 +386,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   } else writeFileSync(file, text);
   for (const f of faults) console.log(`picture-ledger: FAIL  ${f}`);
   const of = (group) => m.groups.find((g) => g.group === group);
-  const kept = m.keptBytes > 0 ? `, the kept bytes of the ${MENUS}' files ${mb(m.keptBytes)} MB` : '';
+  const kept = (m.keptBytes > 0 ? `, the kept bytes of the ${keptRows(m, OVER).length > 0 ? 'let-go' : `${MENUS}'`} files ${mb(m.keptBytes)} MB` : '') + [OVER, ASKED].filter((word) => of(word).bytes > 0).map((word) => `, the pictures marked ${word} ${mb(of(word).bytes)} MB`).join('');
   const beside = m.peakWith === null ? `the base alone${kept}` : `the base ${mb(of(BASE).bytes)} MB${kept} and ${m.peakWith === MENUS ? 'the menus' : m.peakWith} ${mb(of(m.peakWith).bytes)} MB`;
   console.log(`picture-ledger: ${m.rows.length} pictures under ${SHIPS}/; peak ${mb(m.peakBytes)} MB of ${m.plan.dangerMb} MB (${beside}; the menus ${of(MENUS).files} pictures, ${mb(of(MENUS).bytes)} MB); sheet side at most ${m.plan.sideMax} px (${PLAN} l.${m.plan.line})`);
   console.log(`picture-ledger: ${faults.length === 0 ? 'PASS' : 'FAIL'}`);
