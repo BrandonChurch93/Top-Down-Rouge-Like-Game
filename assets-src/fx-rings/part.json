@@ -27,13 +27,13 @@
       "from": "original/t1_rings.png"
     },
     {
-      "name": "heal",
-      "file": "pieces/heal.png",
+      "name": "spark",
+      "file": "pieces/spark.png",
       "from": "original/t1_rings.png"
     },
     {
-      "name": "level",
-      "file": "pieces/level.png",
+      "name": "dash",
+      "file": "pieces/dash.png",
       "from": "original/t1_rings.png"
     }
   ]

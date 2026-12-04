@@ -73,11 +73,20 @@ export interface BreakerSeams {
    */
   earned?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
   /**
-   * Asked on every tick of a tell of the kit, after the tick's own turn of the loop and before the body moves.
-   * An answer is a stun (ENEMIES-bosses.md l.161 "if the boss is stunned ... its marks not yet live are
-   * cleared; marks already striking finish"): the tell's mark is spent, the attack is not played, and the
-   * Breaker stands open for so many seconds with the opening bonus, as after `earned`; the loop then goes on
-   * as after that attack, its rest used up. Null: nothing happens.
+   * Asked on every tick of the kit's loop that is not a strike's, a tick held by a Freeze included, after the
+   * tick's own turn of the loop and before the body moves; and once on the tick a strike ends, where a
+   * further run would be told on it. An answer is a stun (ENEMIES-bosses.md l.161 "if the boss is stunned
+   * ... its marks not yet live are cleared; marks already striking finish"), and it is given once: the frame
+   * takes it on the tick it asks. The Breaker stands open for so many seconds with the opening bonus, from
+   * that tick (the manager's ruling of Dec 3, 2026, BUILD-31 item 6 c):
+   *  - in a tell the tell's marks are spent and the attack is not played; the loop then goes on as after
+   *    that attack, its rest used up;
+   *  - in a rest or a recovery that is not open it stands open in place of the rest, as after `earned`;
+   *  - where the Breaker is open on that tick (the loop's opening, an open recovery, a Wall Stun, an opening
+   *    of `earned` or of a stun before) it is open until the later of the two ends, the times not added,
+   *    and what followed that opening follows: no tell that begins later is cleared;
+   *  - a stun that came in a strike is asked for on the tick after the strike's last.
+   * Null: nothing happens.
    */
   stunned?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
   /**
@@ -115,6 +124,12 @@ export interface BreakerSeams {
    * the next plain rest, as `earned` does; null: the loop goes on as after the attack.
    */
   resolved?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): { openS: number } | null;
+  /**
+   * An opening this signature earned the rider (`earned`, `resolved`, `stunned`) is over on this tick: the
+   * Breaker stands closed, before the loop goes on. Not asked where the opening was laid over another that
+   * runs on, and not at a Rise again or the Breaker's death, which cut it.
+   */
+  closed?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /** The loop's own opening is over and a new loop begins. */
   looped?(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void;
   /** The rider rose again (boss.rest): every tell and strike is spent and the loop starts again. */

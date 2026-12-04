@@ -4204,6 +4204,18 @@
       "recipe relic": 2
     }
   },
+  "composeDefaults": {
+    "defaults": {
+      "line_height": {
+        "alsoRaw": "wrapping inside the box (less `pad`) for more, `line-height` 1.2 unless given. This will not change.",
+        "raw": "default 1.2",
+        "value": 1.2
+      }
+    },
+    "order": [
+      "line_height"
+    ]
+  },
   "courtyardPillars": {
     "centre": {
       "x_L": 0,
@@ -6315,6 +6327,207 @@
     },
     "setting": "land_rule_damage_share"
   },
+  "landRuleTargets": {
+    "levels": {
+      "from": 4,
+      "raw": "The table gives starting settings for levels 4 to 10.",
+      "to": 10
+    },
+    "lowLevels": {
+      "cap": 1,
+      "from": 1,
+      "raw": "Levels 1 to 3 use a cap of one across the land",
+      "to": 3
+    },
+    "order": [
+      "Briar Snags",
+      "Lingering Bile",
+      "Sand Ridges",
+      "Shatter Shards",
+      "Cinder Fall",
+      "Fae Glamour",
+      "Geometric Formation"
+    ],
+    "review": {
+      "acolyteFirstHookShare": {
+        "max": 45,
+        "min": 25,
+        "raw": "crediting only that member's first Hook (starting target 25 to 45%)"
+      },
+      "droughtS": {
+        "raw": "repeated droughts over 30 s while carriers are present",
+        "value": 30
+      },
+      "sampleLevels": {
+        "levels": [
+          4,
+          7,
+          10
+        ],
+        "raw": "full portrait runs on levels 4, 7 and 10"
+      }
+    },
+    "rules": {
+      "Briar Snags": {
+        "cap": "LandRule.BriarSnagsCap",
+        "rule": "Briar Snags",
+        "shares": [
+          {
+            "max": 70,
+            "min": 50,
+            "of": "completed carrier attack sequences",
+            "raw": "50 to 70% of completed carrier attack sequences"
+          }
+        ],
+        "starts": [
+          {
+            "max": 7,
+            "min": 4,
+            "of": null,
+            "raw": "4 to 7"
+          }
+        ]
+      },
+      "Cinder Fall": {
+        "cap": "LandRule.CinderFallCap",
+        "rule": "Cinder Fall",
+        "shares": [
+          {
+            "max": 35,
+            "min": 20,
+            "of": "completed carrier attacks linked to a visible death pulse",
+            "raw": "20 to 35% of completed carrier attacks linked to a visible death pulse"
+          },
+          {
+            "max": 65,
+            "min": 45,
+            "of": "actual carrier deaths show it",
+            "raw": "45 to 65% of actual carrier deaths show it"
+          }
+        ],
+        "starts": [
+          {
+            "max": 6,
+            "min": 3,
+            "of": null,
+            "raw": "3 to 6"
+          }
+        ]
+      },
+      "Fae Glamour": {
+        "cap": "LandRule.FaeGlamourCap",
+        "rule": "Fae Glamour",
+        "shares": [
+          {
+            "max": 50,
+            "min": 30,
+            "of": "completed carrier attacks release from the copy's position",
+            "raw": "30 to 50% of completed carrier attacks release from the copy's position"
+          }
+        ],
+        "starts": [
+          {
+            "max": 8,
+            "min": 4,
+            "of": "copy starts",
+            "raw": "4 to 8 copy starts"
+          },
+          {
+            "max": 5,
+            "min": 3,
+            "of": "shifted releases",
+            "raw": "3 to 5 shifted releases"
+          }
+        ]
+      },
+      "Geometric Formation": {
+        "cap": "LandRule.GeometricFormationCap",
+        "rule": "Geometric Formation",
+        "shares": [
+          {
+            "max": 85,
+            "min": 65,
+            "of": "completed Cantor/Lancer attacks use the grid",
+            "raw": "65 to 85% of completed Cantor/Lancer attacks use the grid"
+          },
+          {
+            "max": 85,
+            "min": 65,
+            "of": "Acolyte file requests enter as files",
+            "raw": "65 to 85% of Acolyte file requests enter as files"
+          }
+        ],
+        "starts": [
+          {
+            "max": 8,
+            "min": 4,
+            "of": null,
+            "raw": "4 to 8"
+          }
+        ]
+      },
+      "Lingering Bile": {
+        "cap": "LandRule.LingeringBileCap",
+        "rule": "Lingering Bile",
+        "shares": [
+          {
+            "max": 60,
+            "min": 40,
+            "of": "completed carrier attack sequences",
+            "raw": "40 to 60% of completed carrier attack sequences"
+          }
+        ],
+        "starts": [
+          {
+            "max": 5,
+            "min": 3,
+            "of": null,
+            "raw": "3 to 5"
+          }
+        ]
+      },
+      "Sand Ridges": {
+        "cap": "LandRule.SandRidgesCap",
+        "rule": "Sand Ridges",
+        "shares": [
+          {
+            "max": 60,
+            "min": 40,
+            "of": "completed carrier attack sequences",
+            "raw": "40 to 60% of completed carrier attack sequences"
+          }
+        ],
+        "starts": [
+          {
+            "max": 5,
+            "min": 3,
+            "of": null,
+            "raw": "3 to 5"
+          }
+        ]
+      },
+      "Shatter Shards": {
+        "cap": "LandRule.ShatterShardsCap",
+        "rule": "Shatter Shards",
+        "shares": [
+          {
+            "max": 60,
+            "min": 40,
+            "of": "completed carrier attack sequences",
+            "raw": "40 to 60% of completed carrier attack sequences"
+          }
+        ],
+        "starts": [
+          {
+            "max": 5,
+            "min": 3,
+            "of": null,
+            "raw": "3 to 5"
+          }
+        ]
+      }
+    }
+  },
   "lordFights": {
     "file": "game-plan/ENEMIES-lords.md",
     "lords": {
@@ -7836,6 +8049,75 @@
       }
     },
     "textFile": "game-plan/GAME-PLAN-text.md"
+  },
+  "rosterChildren": {
+    "bodies": {
+      "Bramble Pod": {
+        "body": "Bramble Pod",
+        "child": "Briarling",
+        "count": 3,
+        "land": 2,
+        "twistWords": "splits into 3 Briarling children",
+        "words": "3 small Briarling children"
+      },
+      "Ember Husk": {
+        "body": "Ember Husk",
+        "child": "Ash Thrall",
+        "count": 2,
+        "land": 6,
+        "twistWords": null,
+        "words": "2 Ash Thrall brood children"
+      },
+      "Frost Revenant": {
+        "body": "Frost Revenant",
+        "child": "Rime Shard",
+        "count": 2,
+        "land": 5,
+        "twistWords": null,
+        "words": "2 Rime Shard children"
+      },
+      "Glamour Changeling": {
+        "body": "Glamour Changeling",
+        "child": "Changeling Shard",
+        "count": 2,
+        "land": 7,
+        "twistWords": null,
+        "words": "2 Changeling Shard children"
+      },
+      "Leech Broodmother": {
+        "body": "Leech Broodmother",
+        "child": "Marsh Leech",
+        "count": 3,
+        "land": 3,
+        "twistWords": "Splits into 3 small Marsh Leech brood children",
+        "words": "3 Marsh Leech children"
+      },
+      "Sand Wraith": {
+        "body": "Sand Wraith",
+        "child": "Dust Shade",
+        "count": 2,
+        "land": 4,
+        "twistWords": null,
+        "words": "2 smaller Dust Shade children"
+      },
+      "Shattered Idol": {
+        "body": "Shattered Idol",
+        "child": "Idol Shard",
+        "count": 2,
+        "land": 8,
+        "twistWords": null,
+        "words": "2 small winged bronze Idol Shard children"
+      }
+    },
+    "order": [
+      "Bramble Pod",
+      "Leech Broodmother",
+      "Sand Wraith",
+      "Frost Revenant",
+      "Ember Husk",
+      "Glamour Changeling",
+      "Shattered Idol"
+    ]
   },
   "runnerLands": {
     "byLand": {

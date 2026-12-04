@@ -2,6 +2,65 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 11 (Dec 3, 2026, 12:43 PM MT): a body no weapon has marked is passed by (the weapons' own share of the ride's time)
+
+By the lead's mail of 12:14 PM MT, point 4 ("Your own 1.3 s (showStatuses at frame.ts l.1097, fire) in your next rev"). The rev is the commit that adds this section, on WEAPONS 10 81dcd209. The whole run's numbers are in the mail. Under it in this section: the measure of 12:12 PM MT, the crowd's count of 12:28 PM MT and the correction of 12:30 PM MT, which were mailed short.
+
+What it holds (files: src/sim/weapons/frame.ts, tests/sim/weapons/contract3.test.ts):
+- frame.ts, `tickStatuses`: a body whose status bag is empty (no key at all: `empty`) has its `slowMult` written whole and is passed by. The reading it skips would find no bleed, burn, rot, chill, freeze, shock, root or slow, and would write the same `slowMult`. The setting `status_chill_slow_per_stack` is read once a tick, not once a body.
+- frame.ts, `showStatuses`: a body that showed nothing before, whose `slowMult` is not under the whole, whose bag holds none of the seven marks the function reads (`bare`), and that no hit took the Smite bonus on this tick, is passed by. The reading it skips would build nine falses, find nothing to show, delete an absent `shown` and tell nothing.
+- No rule moved, no number added, no PICK. `fire` (index.ts l.48) is untouched: its "own time" in the profile is tickStatuses and showStatuses, which the engine inlines into it.
+- contract3.test.ts, ONE TEST ADDED, none touched: "a body no weapon has marked", over every weapon at its first rank and its evolved row and every fusion: a body set out of every reach, its `slowMult` written `1 - status_chill_slow_per_stack` by another hand before each tick, has it made whole on every tick, never holds the key `shown`, keeps an empty bag and its hp, is told no `statusLaid`, while other bodies of the same bed are marked (asked: more than none). No number typed. NO RED CONTROL IS POSSIBLE: the change keeps behaviour, so the test passes on the old frame.ts too (MEASURED 12:40 PM MT, old frame.ts checked out, 1 passed; then the new file put back). It stands as the guard of the fast path, not as a proof of a change.
+
+MEASURED, the same game (12:31 to 12:39 PM MT; a scratch test, not committed, run on the new frame.ts and on the old): six rides in the real loop (iron_bulwark, frost_horn, blight_curse, thunder_bell, censer, fireball; rank 1, the bed's first seed), and for each the sha of the replay file's checkpoints, the sha of every event of the ride, the count of `statusLaid`, the body-ticks with `shown`, the enemies' end state and the damage by weapon: the two outputs are identical byte for byte (`cmp /tmp/hn.txt /tmp/ho.txt`, no difference).
+
+MEASURED, the time (`npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1" --execArgv=--cpu-prof --execArgv=--cpu-prof-dir=/tmp/cp`, the ride and its replay in one profile; own time of the functions of src/sim/weapons/):
+
+| | before (81dcd209) | after (12:41 PM MT) |
+|---|---|---|
+| all of src/sim/weapons/ | 5.30 s of 55.9 s | 3.88 s of 53.6 s |
+| showStatuses | 1.23 s, and 0.26 s its inner function | 0.72 s |
+| fire (the two above inlined) | 0.81 s | 0.49 s |
+| tickStatuses | 0.39 s | 0.25 s |
+
+The test under the profile, after: the ride 26.9 s, its replay 26.1 s. So about 0.7 s of a ride (1.4 s of the ride and its replay) is given back, of the 1.3 s a ride the weapons grew by from T26 to T31. What is left in showStatuses (about 0.35 s a ride) is the reading of every body once a tick (`gone`, the bag, `shown`, `slowMult`); it cannot be less without a list of the marked bodies kept beside the state, which is state the replay would have to carry, so it is NOT DONE and not proposed. One run each; a profile's tenth of a second is the machine's noise.
+
+### The measure of 12:12 PM MT (the lead's mail of 12:03 PM MT): where a first-level ride's time goes
+
+MEASURED 12:03 to 12:12 PM MT, one ride (the Iron Bulwark's rank 1, no replay) under a profile on each tree of main, with a scratch test that counts the bodies (not committed; the tables whole are /tmp/prof-trees.txt on my machine, 628 lines):
+
+| tree of main | ride | body-ticks | most at once | µs a body-tick | the enemies' step | of it the enemies' own code | of it contract/solids.ts | weapons | rider |
+|---|---|---|---|---|---|---|---|---|---|
+| T26 4d7e88cd | 19.4 s | 1,386,897 | 145 | 14.0 | 13.6 s | 6.6 s | 5.5 s | 1.5 s | 0.7 s |
+| T28 b636686e | 19.0 s | 1,386,884 | 145 | 13.7 | 13.2 s | 6.6 s | | 1.5 s | 0.7 s |
+| T29 7fcf9876 | 24.1 s | 1,504,538 | 183 | 16.0 | 16.6 s | 8.4 s | | 2.5 s | 1.0 s |
+| T30 d2f4fe5b | 27.8 s | 1,571,712 | 186 | 17.7 | 19.3 s | 11.0 s | | 2.9 s | 1.2 s |
+| T31 34a176cf | 28.4 s | 1,571,712 | 186 | 18.1 | 19.8 s | 11.2 s | 6.9 s | 2.8 s | 1.3 s |
+
+The Censer's rank 1: 17.4 s on T26 (1,267,137 body-ticks, most 134), 25.8 s on T31 (1,475,396, most 184). The Iron Snares' on T31: 15.2 s.
+- Where it went: of the 9.0 s the ride grew by, 6.2 s is the enemies' step (4.6 s its own code, 1.4 s solids.ts called from it), 1.3 s the weapons, 0.6 s the rider, the rest the loop and the director. The crowd is 13 percent larger in body-ticks; a body-tick costs 29 percent more.
+- The limit: `LIMIT` in the real tests is `(level.lengthS + level.lengthS) * data.stepHz` milliseconds, handed to vitest as the test's timeout. It bounds how long this machine may take to run a ride; no line of the game reads it. So it holds the machine's speed, nothing of the game. My pick, which the lead took (12:14 PM MT): the ride stays as long as it is, the tests are split (WEAPONS 8, 9), no limit is lifted.
+- The top functions on T31, by own time (the lines are of the SOURCE at 34a176cf, corrected at 12:30 PM MT: the profile names the lines of the code as vitest runs it, which differ): contract/solids.ts enterShape l.208 2.6 s, enterBox l.188 1.5 s, moveRound l.137 1.3 s, outFrom l.56 0.9 s; enemies/index.ts move l.1471 1.5 s (its thinking pass, the second `all.forEach`, l.1497), separate l.1334 1.3 s, wayRound l.738 0.9 s, think l.1044 0.8 s, pursue l.1012 0.6 s, and plainZeros l.1450, setPose l.152; enemies/bodies.ts bodyDef l.311 1.0 s; weapons/frame.ts showStatuses 0.6 s (l.1155 at 34a176cf). The rows went to D and to A at 12:19 PM MT with the command, by the lead's yes, no change asked.
+
+### The crowd (the lead's mail of 12:14 PM MT, point 3): at which merge the body-ticks rise
+
+MEASURED 12:17 to 12:28 PM MT, body-ticks alone (no profile) of the same ride on fifteen first-parent merges of T29 and T30 (/tmp/crowd-merges.txt on my machine). The count moves at three merges, and at no other of the fifteen:
+
+| merge | what it lands | owner | body-ticks | most at once | killed |
+|---|---|---|---|---|---|
+| ccc358cd and the three merges before it in T29 | | | 1,386,884 | 145 | 101 |
+| 4296f15d, and the two counted after it in T29 | ELITES 3 4278b00c (BUILD-24, point 2) | agent/elites | 1,504,538 | 183 | 84 |
+| 0cf09df3 | ENEMIES BUDGET 80e4dc5a | agent/enemies | 1,469,050 | 181 | 99 |
+| 9f517be8, the six counted after it in T30, and 81dcd209 | ENEMIES 6 f202dec5 (BUILD-26's points) | agent/enemies | 1,571,712 | 186 | 77 |
+
+- The bodies that come are 519 on every one of the trees, minute by minute the same (60, 74, 95, 111, 172, 7). What differs is how many the rider's bot kills in the fifth minute (70, 45, 62, 49), so how long the hounds live (a hound's mean ticks alive 5,181, 5,873, 5,719, 5,984).
+- Eight seeds on the four trees (the bed's two and 11 to 16; /tmp/crowd-seeds.txt), mean body-ticks: 1,265,666 before ELITES 3; 1,278,469 with it (+1.0 percent); 1,266,615 with ENEMIES BUDGET (+0.1 percent); 1,294,678 with ENEMIES 6 (+2.3 percent). Kills in all: 1,210, 1,082, 1,176, 1,196.
+- My reading, STATED: no merge makes more bodies come. The 13 percent is this one seed's chance (the fight falls otherwise, fewer die); over eight seeds the crowd is within 2.3 percent. UNKNOWN: whether the 2.3 percent is a real drift; eight seeds do not settle it.
+
+PICKS: 95 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`): none new, none gone.
+
+NOT DONE: the list of marked bodies named above (not proposed); shapes for the Lance's and the Bulwark's tells, the Storm line's arc and the Holy line's glory strikes. The ridge question is with the manager.
+
 ## WEAPONS 10 (Dec 3, 2026, 11:13 AM MT): The Wild Hunt tells each of its two attacks' start (BUILD-30, point 1), on CONTRACT 3B 3619d19e
 
 By the manager's BUILD-30, point 1 (10:34 AM MT), the lead's mails of 10:35, 10:41 and 11:02 AM MT and A's of 11:12 AM MT. The rev is the commit that adds this section. Under it: WEAPONS 9 a1636489; the merge of main 34a176cf (a0573166; main was 2b954df4, T31, when the lead wrote, and 34a176cf, the kit landing 32 of two text records, when I fetched); the merge of CONTRACT 3B 3619d19e of agent/integration (67d4fba3), by the lead's order ("on A's 3B sha"), never rebased.

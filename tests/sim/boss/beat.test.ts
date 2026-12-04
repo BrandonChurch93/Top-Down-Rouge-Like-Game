@@ -774,6 +774,26 @@ describe('the Skylord\'s own seams', () => {
     expect(own(g).blocks).toEqual([]);
   });
 
+  it('before with a place the ring\'s wall keeps its body from (a mark where the rider stood at the wall): it lands at the nearest place inside the wall, stands open, and the attack starts', () => {
+    const seams: SkylordSeams = {};
+    const f = make(seams);
+    const ring = f.fight.ring!;
+    // The rider's body is the smaller: it stands nearer the wall than the Skylord's own body is let.
+    const most = ring.r - f.body.radius;
+    const at = { x: ring.x + ring.r - f.data.number('rider_body_radius_L'), y: ring.y };
+    expect(at.x - ring.x).toBeGreaterThan(most);
+    seams.before = (_s, _c, _f, _b, attack) => (attack === 'swoop' ? { openS: T.open, at } : null);
+    until(f, () => own(f).phase === 'beat', 'the stand before the Swoop');
+    expect(own(f).inter!.to!.x).toBeCloseTo(ring.x + most, 9);
+    expect(own(f).inter!.to!.y).toBeCloseTo(ring.y, 9);
+    // It lands: before the place was brought inside the wall it rode at it for ever, held by the wall.
+    until(f, () => own(f).inter?.part === 'stand', 'the landing');
+    expect(far(f.body.pos, { x: ring.x + most, y: ring.y })).toBeCloseTo(0, 9);
+    expect(f.fight.open).toBe(true);
+    ticks(f, f.ctx.ticks(T.open));
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'swoop' });
+  });
+
   it('laneOf: the lane of a dive is the answer\'s in place of the line through the rider, for the Swoop and for each dive of the Cross Swoop', () => {
     const asked: string[] = [];
     const lanes: Lane[] = [];
@@ -863,6 +883,29 @@ describe('the Warlord\'s own seams', () => {
     expect(f.fight.open).toBe(false);
     until(f, () => own(f).inter?.part === 'stand', 'the stand');
     expect(f.body.pos).toEqual(to);
+    expect(f.fight.open).toBe(true);
+  });
+
+  it('staggers with a place beyond what the ring\'s wall lets its body hold: it runs to the nearest place inside the wall and stands open there', () => {
+    let armed = false;
+    const seams: WarlordSeams = {};
+    const f = make(seams);
+    const ring = f.fight.ring!;
+    const most = ring.r - f.body.radius;
+    const to = { x: ring.x, y: ring.y + ring.r };
+    seams.staggers = () => {
+      if (!armed) return null;
+      armed = false;
+      return { openS: T.open, at: to };
+    };
+    untilPhase(f, 'rest');
+    armed = true;
+    tick(f);
+    expect(own(f).inter).toMatchObject({ part: 'come', next: 'rest', instead: true });
+    expect(own(f).inter!.to!.x).toBeCloseTo(ring.x, 9);
+    expect(own(f).inter!.to!.y).toBeCloseTo(ring.y + most, 9);
+    until(f, () => own(f).inter?.part === 'stand', 'the stand');
+    expect(far(f.body.pos, { x: ring.x, y: ring.y + most })).toBeCloseTo(0, 9);
     expect(f.fight.open).toBe(true);
   });
 
