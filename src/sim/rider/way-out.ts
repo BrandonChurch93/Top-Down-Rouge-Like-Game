@@ -620,6 +620,13 @@ function diskAt(g: Ground, px: number, py: number, tick: Tick): Vec | null {
  * end has no way out by standing. To undo: ask the disk again for every point that stands, at each step.
  */
 export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | null {
+  // While a carry stands (the contract's Rider.carry, OWED O885; game-plan/boss-cards/LA7-gloaming-glade.md
+  // l.82) he can ride nowhere, and where he will stand is not where he stands: no way out is answered until
+  // he is out. The lead's ruling of Dec 3, 2026, 10:48 PM MT (a pick of the lead: the plan's line of the way
+  // out, ENEMIES-behaviours.md l.39, has no word of a carried knight): "wayOut while a carry stands: NULL
+  // ... no strike is formed on a carried knight; asked again after". To undo: this line, or the asking made
+  // from `carry.to` with his travel begun at `carry.at`.
+  if (state.rider.carry !== undefined) return null;
   const g = gather(state, ctx, laid);
   const now = state.clock.tick;
   const spot: Vec = { x: 0, y: 0 };
