@@ -1,5 +1,59 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 8:37 AM MT. THE ENTRY (agent/enemies-entry): an elite kept off the top edge, over t39 without the entry, with main 878347f4 and its whole run on the union
+
+MANIFEST NOT MOVED. HAND-IN = this commit. It is 3557a466 (the revert of d5997702: the elite's entry kept
+off the top edge is back in, over 90263d34, t39 without the entry), main 878347f4 merged (40bbe0c5), and one
+mend of my own test (345f0e4d, below).
+
+### The whole run (MEASURED, alone, niced, 8:01 to 8:27 AM MT)
+
+On the never-pushed union 89f5732fb4f375c3c8128e58360124461439cb43 = the entry 3557a466 + main 878347f4 +
+my Burrower mend bcbf43ea (over the gates' final c3ccd9b0) + ELITES 24 5ac13a93 + LORD 29 80baa427 + the
+helper 42729570 + the land rules' rev 20 e09f9e7f. Two conflicts, both mine, settled by hand: the import line
+of `src/sim/enemies/index.ts` (the union of the names) and this report.
+
+- tsc 0 before the run.
+- `npm test`: 898 of 899 files, 13,434 passed, 2 failed, 6 expected fail, 53 skipped, 13 todo, 1534.71 s.
+- `npm run build`: exit 0.
+
+Both reds are in `tests/sim/director/walls-ride.test.ts`:
+
+1. EXPECTED, the stored rides moved by the lane's mark: "WALLS: the stored ride
+   replays/la1-1-none-seed-3.json of LA1.1 plays equal at every checkpoint and at its end" (24 of 47
+   checkpoints equal, the end equal). No other file of the whole run is red for that cause.
+2. NEW, AND MY OWN TEST'S: "WALLS: LA1.6, seed 20261202, every real module: no body born past a wall or in
+   one..." with one line: "tick 12780, boss boss enemy_la1_fox_plunder_rider at (-17.40, -10.41) r 0.6",
+   the wall at x -18. The fight's boss is born with its circle ON the wall's line, not over it; the test
+   asked the contract's `insideBounds`, which is strict. "born in a wall 0", "bodies past a wall 0".
+   WHERE IT SHOWS (MEASURED, that one test alone): the entry with main alone (40bbe0c5) passes, the ride ends
+   at tick 17693 with no gold runner; with the gates on it (ed95ccd3, 2dac5b04, 89f5732f) the ride is another
+   one and the boss is born at the wall; t39 without the entry with main and the gates (c1fb5706, never
+   pushed) passes, its ride ends by death at tick 12130 before a boss is born. So no rev of mine alone shows
+   it and the union does.
+
+### The mend (345f0e4d), in my own test only
+
+`tests/sim/director/walls-ride.test.ts`: the birth's check takes the rounding its next line takes
+(`insideBounds(b, x, y, radius - ROUND)`, ROUND the file's named 1e-9): a body born touching a wall's line is
+not born past it, as the test's name says. No number is new. Red without it: the union's red above.
+MEASURED on the union with it (f178de93, never pushed, = 89f5732f + this rev), the file alone, 8:32 to
+8:37 AM MT: 4 passed, 1 failed (the stored ride, the expected one). That is a run of the one file, NOT a
+second whole run.
+STATED for the boss's builder: a fight's boss born pressed to a wall (x = x0 + r exactly) is its placing, not
+the director's or the crowd's; whether it should stand a hair inside is its call and the manager's.
+
+### MEASURED on this commit's tree (alone)
+
+See the mail's counts: tsc and the quick list are run on the commit under this report; the stored ride is
+the one red expected there.
+
+### NOT DONE
+
+- The count again of the elites kept off the top edge (it was 42 of 265) on a landed main that holds the
+  entry.
+- O1099 (the Wisp's step to a copy), the push on a Burrower under the soil, the relic guard, O878, R89.
+
 ## Dec 4, 2026, 6:39 AM MT. T39 WITHOUT THE ENTRY (agent/enemies-t39): the flip's rows, LandRule.keep, the stampede lane's mark, the clearing's tick, the guards under the top HUD strip, Host.clear, the roles of a block
 
 MANIFEST NOT MOVED. HAND-IN (this commit; its code is 405f600b40bd514ac2066fb8e17e2e24ac304ebe) = my t39 candidate 0ca0f86d with THE ELITE'S ENTRY TAKEN OUT (d5997702:
