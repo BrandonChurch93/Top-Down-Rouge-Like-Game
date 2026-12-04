@@ -25,6 +25,8 @@ const READS = {
   // The Heavy Shieldbearer's GuardArc (ENEMIES-behaviours.md l.163) and its tougher tier's (l.175), whole angles.
   shieldbearer_guard_arc_deg: () => proseNumber('heavy_shieldbearer_GuardArc_deg'),
   shieldbearer_tougher_guard_arc_deg: () => proseNumber('heavy_shieldbearer_tougher_tier_GuardArc_deg'),
+  // "At 1.0 s: the field clears" (ENEMIES-bosses.md l.60): seconds into a middle boss's warning.
+  boss_warning_field_clears_at_s: () => proseNumber('boss_warning_field_clears_at_s'),
   feeler_ahead_L: () => proseNumber('ground_enemy_feeler_ahead_L'),
   feeler_rays: () => proseNumber('ground_enemy_feeler_rays'),
   captain_rally_targets: () => proseNumber('CaptainRallyTargets'),

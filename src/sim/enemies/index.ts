@@ -19,11 +19,11 @@ import { crowSweep } from './crow';
 import { bagOf as eliteBagOf, cardsOfElite, elites } from './elites/index';
 import type { EliteBag } from './elites/index';
 import { flier, landed } from './flier';
-import { shotsEnded, shotsNoted, shotsOver } from './skirmisher';
+import { shotsCleared, shotsEnded, shotsNoted, shotsOver } from './skirmisher';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
+import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
@@ -599,6 +599,32 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
     if (h.effect === undefined && h.own['effect'] !== 'none') return;
   }
   freePlace(e);
+}
+
+/**
+ * The warning's clearing of a middle boss (ENEMIES-bosses.md l.60, "At 1.0 s: the field clears"; l.72, "Enemy
+ * shots and harmful ground marks still on screen vanish, and marks not yet released are dropped"): true from
+ * the tick the field clears to the warning's end. The boss takes the ordinary bodies on that tick, in its own
+ * move, after this module's; a body's marks go with it but for what outlives it (own.stays: a Toad's loosed
+ * glob and its pool, a Lingering Bile ring, a Cinder Fall pulse), and those are this module's to drop
+ * (shotsCleared, effectsCleared), at its move's end, so that none of them hurts on the clearing's own tick.
+ * PICK (ENEMIES-bosses.md l.72 says "still on screen"; l.69 removes the bodies off the screen, and a mark left
+ * with no body is nothing the plan keeps; the lead's ruling of Dec 3, 2026, 10:43 PM MT): the marks off the
+ * screen go as well. To undo: ask the view of each mark in the two calls.
+ * PICK (the contract's BossFight names `warningUntil` and no tick of the clearing, and only the contract's
+ * agent adds a key): the tick is counted back from the warning's end by the plan's two values, as the boss
+ * counts its own (src/sim/boss/kit.ts, warningS and clearAtS). To undo: read the fight's own tick when the
+ * contract names one.
+ * PICK (a lord's warning has its own length and its own clearing, ENEMIES-lords.md l.26, and its frame spends
+ * every hazard on the field at it): this is not asked in a lord's warning, which the contract tells by the
+ * body that stands from its first tick (BossFight.enemyId, "-1 during the warning ... in a lord's warning it
+ * is not -1").
+ */
+function fieldClears(state: State, ctx: Ctx): boolean {
+  const fight = state.boss;
+  if (!fight || fight.stage !== 'warning' || fight.enemyId >= 0) return false;
+  const began = fight.warningUntil - ctx.ticks(ctx.data.number('boss_warning_s'));
+  return state.clock.tick >= began + ctx.ticks(planNumber('boss_warning_field_clears_at_s'));
 }
 
 function hazardOf(state: State, ai: Ai): Hazard | undefined {
@@ -1810,6 +1836,11 @@ export const enemies: EnemiesModule = {
         // Contract 3, E4 (ENEMIES-behaviours.md l.163): the way the body faces, the one its guard is measured by.
         e.facing = { x: ai.fx, y: ai.fy };
         settlePlace(state, ctx, e, def, hand);
+      }
+      // The warning's clearing, before the shots' ends are noted: what it takes did not end.
+      if (fieldClears(state, ctx)) {
+        shotsCleared(state);
+        effectsCleared(state);
       }
       // A shot spent since the move began was ended by the move: at a wall, at its reach or with its cast.
       shotsNoted(state, 'move');
