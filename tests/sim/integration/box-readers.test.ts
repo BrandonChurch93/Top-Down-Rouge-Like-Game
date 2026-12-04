@@ -16,7 +16,7 @@ import { writeFileSync } from 'node:fs';
 import { boxDistance, shapeDistance } from '../../../bots/policy';
 import { settingNumber } from '../../../src/data/index';
 import { inHazardItem } from '../../../src/scenes/level/in-mark';
-import { keptLane, laneOf } from '../../../src/scenes/level/footprint';
+import { keptLane } from '../../../src/scenes/level/footprint';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { placeOf } from '../../../src/sim/boss/lords/beats';
@@ -28,6 +28,8 @@ import { shapeTouches } from '../../../src/sim/enemies/hand';
 import { siteFree } from '../../../src/sim/enemies/landrule';
 import { boxTouchesRider, shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { fill } from '../../../src/world/marks/shapes';
+import { cardOf } from '../../../src/world/marks/index';
+import type { WorldItem } from '../../../src/contracts/world';
 
 /** The lattice's unit: the rider's hurt circle (the body the hit rule tests). */
 const U = settingNumber('rider_hurt_radius_L');
@@ -135,17 +137,24 @@ const still = (p: { x: number; y: number }) => ({ x: p.x, y: p.y });
 // holds the place.
 const point = (p: { x: number; y: number }): State => ({ hazards: [{ owner: 'enemies', phase: 'tell', own: {}, shape: { kind: 'circle', x: p.x, y: p.y, r: 0 } }] }) as unknown as State;
 
-// The scene: laneOf gives the capsule that lies in the box; the marks' painter squares a lane by the
-// rectangle that holds the capsule (src/world/marks/shapes.ts, fill, card.square), at no outset.
+// The marks' painter, through its own door (the painter's ask of Dec 3, 2026, 8:19 PM MT): the card it makes of
+// the scene's model's own row of the box (cardOf), filled at no outset (src/world/marks/shapes.ts, fill). The
+// rectangle it lays is what is read; a card made here from two ends alone could not see a painter that reads
+// the row's `size2` and `angle`.
 function painted(b: BoxShape): BoxShape | null {
-  const lane = laneOf(b)!;
+  // The marks' own door: the card of the scene's model's row of the box (src/world/marks/index.ts, cardOf).
+  const row = rows(b).find((it) => it.kind === 'hazard');
+  if (!row) return null;
   let got: BoxShape | null = null;
+  let laid = 0;
   fill((shape, x, y, sx, sy, rot) => {
     if (shape !== 'box') return;
+    laid++;
     const hx = (Math.cos(rot) * sx) / 2;
     const hy = (Math.sin(rot) * sx) / 2;
     got = { kind: 'box', x, y, hx, hy, w: sy / 2 };
-  }, { kind: 'lane', x: lane.x0, y: lane.y0, x2: lane.x1, y2: lane.y1, r: lane.r, square: true }, 0);
+  }, cardOf(row as unknown as WorldItem), 0);
+  if (laid > 1) throw new Error('the fill at no outset is more than one rectangle');
   return got;
 }
 const paint = (b: BoxShape, p: { x: number; y: number }): boolean => { const q = painted(b); return q !== null && ref(q, p, 0); };
@@ -268,8 +277,8 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
 
   // What follows is measured and written out, not held: these readers do not read a box as the reference
   // does (work/INTEGRATION.md, "The readers of a box with a length"), each is its owner's to mend, and a mend
-  // must not be stopped by this file: the scene's lane of a box is put together here from the scene's laneOf
-  // and the marks' fill, which is no door of either. It runs only where BOX_READERS_OUT names a file.
+  // must not be stopped by this file. The painted lane of a box is read through two doors, the scene's model
+  // (its row of the box) and the marks' cardOf and fill. It runs only where BOX_READERS_OUT names a file.
   it.runIf(OUT !== undefined)('MEASURED, not held: the two ownShapes, the land rules\' disksOf (through siteFree), the scene\'s lane of a box', () => {
     let thrown = 0;
     let none = 0;
@@ -283,10 +292,10 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
 
     hold('enemies disksOf through siteFree, long boxes (landrule.ts l.95)', (b, p) => !siteFree(point(p), b), { radii: [0], only: (a) => a.long });
     hold('enemies disksOf through siteFree, boxes shorter than wide', (b, p) => !siteFree(point(p), b), { radii: [0], only: (a) => !a.long });
-    hold('scene laneOf + marks fill squared, boxes longer than wide (footprint.ts l.75)', paint, { radii: [0], only: (a) => a.half > a.box.w });
-    hold('scene laneOf + marks fill squared, a square box not turned', paint, { radii: [0], only: (a) => a.half === a.box.w && !a.turned });
-    hold('scene laneOf + marks fill squared, a square box turned', paint, { radii: [0], only: (a) => a.half === a.box.w && a.turned });
-    hold('scene laneOf + marks fill squared, boxes shorter than wide', paint, { radii: [0], only: (a) => a.half < a.box.w });
+    hold('marks cardOf of the model\'s row + fill, boxes longer than wide (marks/index.ts cardOf)', paint, { radii: [0], only: (a) => a.half > a.box.w });
+    hold('marks cardOf of the model\'s row + fill, a square box not turned', paint, { radii: [0], only: (a) => a.half === a.box.w && !a.turned });
+    hold('marks cardOf of the model\'s row + fill, a square box turned', paint, { radii: [0], only: (a) => a.half === a.box.w && a.turned });
+    hold('marks cardOf of the model\'s row + fill, boxes shorter than wide', paint, { radii: [0], only: (a) => a.half < a.box.w });
     hold('scene inHazardItem of the model\'s rows of the box, boxes longer than wide (in-mark.ts l.43)', inRows, { radii: [0], only: (a) => a.half > a.box.w });
     hold('scene inHazardItem of the model\'s rows of the box, boxes not longer than wide', inRows, { radii: [0], only: (a) => a.half <= a.box.w });
   });
