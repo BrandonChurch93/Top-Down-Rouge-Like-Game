@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 55 on main ad9e467e: the lead's first batch of rulings, update 24, addenda 020 and 021, the eight reports read (Dec 4, 2026, 5:14 AM MT)
+
+- THE HAND-IN: `agent/phase2-map` aa0bd0152493b51f66d5e7e38d0448e65203ac7c (OWED rev 55, written 5:11 AM MT on main ad9e467e, over the merge 527939d3; it changes `work/OWED.md` alone: MEASURED by `git diff --stat`). `git ls-remote` after the push: main ad9e467e, not moved. `src/data/MANIFEST.json` is not moved by me.
+- COUNTS (MEASURED by the script that writes the file): 687 open rows of 1,056 ids; 6 new (O1051 to O1056); 3 closed (O86 by the lead's ruling; O704 and O820 by E's report of 4:46 AM MT); 33 rows under another wait than in rev 54, 8 of them under nothing now; 86 rows of rev 54 changed.
+- BY WAIT (MEASURED, the same script): nothing 242, the lead 193, another owner 148, Brandon 47, not owed 45, CONTRACT 4 8, the data 3, UNKNOWN 1 (O732), CONTRACT 3 0.
+- THE LEAD'S BATCH (its mail headed 5:16 AM MT; my machine's clock read about 5:10 AM MT when it came; STATED, laid row by row): O1050 answered, G3's next ordered (under G3 now); O1048 the helper's; O1040 and O1041 the picks stand (not owed); O1019 and O1020 yes (under Q8 now); O79 the pick stands (not owed); O86 closed; O1021 to Brandon (my reading of the lead's eight words, said so in the row); O1023 is B's; O1032 and O1034 G's; O1039 is R87 (the scene's); O1016 answered (not owed); O376, O758, O823, O1029 as update 24 had them; the burst at a death (O1056) with the manager.
+- NOT DONE OF THE BATCH: the 18 rows the lead holds as done on their owners' word (O378, O434, O377, O513, O531, O736, O764, O843, O238, O596, O458, O503, O47, O305, O741, O561, O663, O742) are marked and NOT closed: I have not read each against its own NOT DONE yet. The next rev's.
+- UPDATE 24 (7914edb3), laid at Decision 250 (a) to (h), 245 (c), 248 (b) and (d), item 174 (a), (d), (h); R81 to R89 laid on the rows they answer (new O1052 for R88, the scene's). Addenda 020 (O1047, O686) and 021 (O669) read whole.
+- MOVED TO THE LEAD FOR T39 by the owners' reports and update 24's list (14): O975, O1004, O1009, O738, O976, O982, O1005, O532, O245, O110, O987, O1044, O990, and by ruling O1029 earlier. The other hand-ins update 24 names are NOT moved in this rev (said in the file's NOT DONE).
+- THE EIGHT REPORTS rev 54 left at their titles: seven read whole; the screens' Rev L read at the first 520 letters of each line, NOT whole. The effects' FX 26 and the weapons' line on BUILD-46 13 read whole.
+- NOT READ: the lead's mail 31 and mail 32 to the manager; `trial/tw` (pushed after my last fetch, by the lead's word). STILL NOT LAID: BUILD-42; update 23's Decisions 238 to 240; update 24's Decisions 244, 246, 247, 249.
+- A FAULT OF MINE, said in the file: my ask to G of 4:31 AM MT on O926 did not name the file; G looked in `work/PHASE-2-MAP.md` and found no row. G is told now.
+- PARTS: not measured again; no file of `parts/`, `pipeline/parts.mjs` or `tests/tools/parts*` is changed since 4e14e4ad's count (tsc exit 0; 1 file, 17 tests passed, 4:58:58 to 4:59:08 AM MT, alone), and main has not moved since. This commit changes this report alone.
+- MAILS SENT AFTER THE PUSH: the lead (both full shas); each owner its rows newly under nothing, once: J2 (O895), Q8 (O1019, O1020), B (O1023), G (O1032, O1034, O1054, and the line on O926), C2 (O1048), G3 (O1050), DATA (O1051), F (O1052), E (O1053).
+
 ## OWED rev 54 and the hand-in of both branches on main ad9e467e (Dec 4, 2026, 4:59 AM MT)
 
 - THE HAND-IN: `agent/phase2-map` 527939d3196b7b764689a0fc6d3893c030b9da36 (OWED rev 54 is 750fc8dca554395de93760aad60025019126fba6, written on main 0062a2f9; 527939d3 is the merge of main ad9e467e over it) and `agent/parts` 4e14e4ad8dcddf7999f96086e222762b96a238f2 (the merge of main ad9e467e, then this block). `src/data/MANIFEST.json` is not moved by a commit of mine (MEASURED: `git diff --name-only HEAD origin/main -- src/data` empty on 4e14e4ad).
