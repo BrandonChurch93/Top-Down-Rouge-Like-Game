@@ -64,6 +64,48 @@ function toMapWall(b: Bounds, p: P, u: P): number {
   return least;
 }
 
+/** A circle of radius `r` held inside the map's walls: the nearest place where its edge is through none; between two facing walls nearer than it is wide, the middle between them. The test's own arithmetic. */
+function heldAt(b: Bounds, r: number, p: P): P {
+  const axis = (lo: number | null, hi: number | null, v: number): number => {
+    if (lo !== null && hi !== null && hi - lo < r + r) return (lo + hi) / 2;
+    if (lo !== null && v < lo + r) return lo + r;
+    if (hi !== null && v > hi - r) return hi - r;
+    return v;
+  };
+  return { x: axis(b.x0, b.x1, p.x), y: axis(b.y0, b.y1, p.y) };
+}
+
+/** The part of a lane inside the map's walls, from `from` to `to` along it (the test's own arithmetic); `to` below `from`: none. */
+function partInside(b: Bounds, lane: { x0: number; y0: number; x1: number; y1: number; length: number }): { from: number; to: number } {
+  const u = { x: (lane.x1 - lane.x0) / lane.length, y: (lane.y1 - lane.y0) / lane.length };
+  let from = 0;
+  let to = lane.length;
+  const cut = (edge: number | null, p0: number, d: number, lower: boolean): void => {
+    if (edge === null) return;
+    if (d === 0) {
+      if (lower ? p0 < edge : p0 > edge) to = -1;
+      return;
+    }
+    const s = (edge - p0) / d;
+    if ((d > 0) === lower) from = Math.max(from, s);
+    else to = Math.min(to, s);
+  };
+  cut(b.x0, lane.x0, u.x, true);
+  cut(b.x1, lane.x0, u.x, false);
+  cut(b.y0, lane.y0, u.y, true);
+  cut(b.y1, lane.y0, u.y, false);
+  return { from, to };
+}
+
+/** The lane's own place for the body, `inside` from the nearer wall at its far end (`end`) or its near end, before it is held by its circle. */
+function lanePlace(b: Bounds, lane: { x0: number; y0: number; x1: number; y1: number; length: number }, inside: number, end: boolean): P {
+  const part = partInside(b, lane);
+  const mid = (part.from + part.to) / 2;
+  const along = part.to > part.from ? (end ? Math.max(part.to - inside, mid) : Math.min(part.from + inside, mid)) : (end ? lane.length : 0);
+  const s = Math.min(Math.max(lane.length - inside, lane.length / 2), Math.max(Math.min(inside, lane.length / 2), along));
+  return { x: lane.x0 + ((lane.x1 - lane.x0) / lane.length) * s, y: lane.y0 + ((lane.y1 - lane.y0) / lane.length) * s };
+}
+
 /** The walls of a test: `cut` inside the ring's wall on the sides named, none on the others. */
 function walled(f: F, cut: number, sides: 'east' | 'all'): Bounds {
   const ring = f.fight.ring!;
@@ -97,6 +139,8 @@ interface Seen {
   /** Ticks off the ground (in the air, or out of the view), and the farthest its middle was beyond a wall of the map on one of them. */
   aloft: number;
   farthestAloft: number;
+  /** Perches and dives' starts at which its circle stood against a wall of the map: held off its lane's own place. */
+  held: number;
   /** Dives begun, and those whose lane's near end, at the ring's wall, lies beyond a wall of the map. */
   dives: number;
   fromBeyond: number;
@@ -112,7 +156,12 @@ function play(f: F, bounds: Bounds | null, rider: P | null): Seen {
   const ring = f.fight.ring!;
   const own = skylordOwn(f.fight);
   const inside = f.kit.insideL;
-  const seen: Seen = { ground: 0, farthest: -Infinity, perches: 0, byMapWall: 0, short: 0, step: -Infinity, places: [], aloft: 0, farthestAloft: -Infinity, dives: 0, fromBeyond: 0, flight: 0, bend: 0 };
+  const radius = f.body.radius;
+  /** Half the width of the lane it dives: off its axis by no more, its middle is in the card's rectangle. */
+  const half = (): number => (own.attack === 'cross' ? f.kit.cross.wideL : f.kit.swoop.wideL) / 2;
+  /** True where its circle stands against a wall of the map (the manager's BUILD-55 point 3): held, and so maybe off its lane's own place. */
+  const against = (p: P): boolean => bounds !== null && beyond(bounds, p) + radius >= -EPS;
+  const seen: Seen = { ground: 0, farthest: -Infinity, perches: 0, byMapWall: 0, short: 0, step: -Infinity, places: [], held: 0, aloft: 0, farthestAloft: -Infinity, dives: 0, fromBeyond: 0, flight: 0, bend: 0 };
   let was = { phase: '', attack: '', pos: { ...f.body.pos }, stride: 0 };
   /** The last step of the flight under way: its way, as a unit. */
   let flew: P | null = null;
@@ -150,13 +199,21 @@ function play(f: F, bounds: Bounds | null, rider: P | null): Seen {
       const u = { x: (lane.x1 - lane.x0) / lane.length, y: (lane.y1 - lane.y0) / lane.length };
       if (bounds && beyond(bounds, { x: lane.x0, y: lane.y0 }) > EPS) seen.fromBeyond += 1;
       const across = (pos.x - lane.x0) * -u.y + (pos.y - lane.y0) * u.x;
-      expect(Math.abs(across), 'the dive begins on its lane').toBeLessThanOrEqual(EPS);
       const back = { x: -u.x, y: -u.y };
       const behind = Math.min(toRing(ring, pos, back), bounds ? toMapWall(bounds, pos, back) : Infinity);
       const ahead = Math.min(toRing(ring, pos, u), bounds ? toMapWall(bounds, pos, u) : Infinity);
       // The body is the middle of what hurts, and that has run one tick of the lane.
       const run = lane.length / Math.max(1, own.until - own.from);
-      if (ahead + behind >= inside * 2 - EPS) {
+      if (bounds && against(pos)) {
+        // Its circle stands against a wall of the map: the lane's own place, held inside by its circle.
+        seen.held += 1;
+        const want = heldAt(bounds, radius, lanePlace(bounds, lane, inside, false));
+        expect(Math.hypot(pos.x - want.x, pos.y - want.y), 'the dive begins on its lane\'s own place held inside the walls by its circle').toBeLessThanOrEqual(run + EPS);
+        expect(Math.abs(across), 'the dive begins inside its lane\'s rectangle').toBeLessThanOrEqual(half() + EPS);
+      } else {
+        expect(Math.abs(across), 'the dive begins on its lane').toBeLessThanOrEqual(EPS);
+      }
+      if (!(bounds && against(pos)) && ahead + behind >= inside * 2 - EPS) {
         expect(behind, `the dive begins ${inside} L inside the nearer wall at its lane's near end`).toBeGreaterThanOrEqual(inside - EPS);
         expect(behind, `the dive begins ${inside} L inside the nearer wall at its lane's near end`).toBeLessThanOrEqual(inside + run + EPS);
       }
@@ -172,7 +229,16 @@ function play(f: F, bounds: Bounds | null, rider: P | null): Seen {
       const u = { x: (lane.x1 - lane.x0) / lane.length, y: (lane.y1 - lane.y0) / lane.length };
       // On its lane.
       const across = (pos.x - lane.x0) * -u.y + (pos.y - lane.y0) * u.x;
-      expect(Math.abs(across), 'the perch is on the lane').toBeLessThanOrEqual(EPS);
+      const pressed = bounds !== null && against(pos);
+      if (bounds && pressed) {
+        // Its circle stands against a wall of the map: the lane's own place, held inside by its circle.
+        seen.held += 1;
+        const want = heldAt(bounds, radius, lanePlace(bounds, lane, inside, true));
+        expect(Math.hypot(pos.x - want.x, pos.y - want.y), 'the perch is its lane\'s own place held inside the walls by its circle').toBeLessThanOrEqual(EPS * 10);
+        expect(Math.abs(across), 'the perch is inside its lane\'s rectangle').toBeLessThanOrEqual(half() + EPS);
+      } else {
+        expect(Math.abs(across), 'the perch is on the lane').toBeLessThanOrEqual(EPS);
+      }
       const ringWall = toRing(ring, pos, u);
       const mapWall = bounds ? toMapWall(bounds, pos, u) : Infinity;
       const behind = Math.min(toRing(ring, pos, { x: -u.x, y: -u.y }), bounds ? toMapWall(bounds, pos, { x: -u.x, y: -u.y }) : Infinity);
@@ -181,8 +247,8 @@ function play(f: F, bounds: Bounds | null, rider: P | null): Seen {
       if (ahead + behind < inside * 2 - EPS) {
         // The lane's part inside every wall is too short for it: its middle (skylord.ts onLane).
         seen.short += 1;
-        expect(Math.abs(ahead - behind), 'the middle of a short lane').toBeLessThanOrEqual(EPS * 10);
-      } else {
+        if (!pressed) expect(Math.abs(ahead - behind), 'the middle of a short lane').toBeLessThanOrEqual(EPS * 10);
+      } else if (!pressed) {
         expect(ahead, `the perch ${inside} L inside the nearer wall along its lane (the ring's ${ringWall}, the map's ${mapWall})`).toBeCloseTo(inside, 9);
       }
     }
@@ -265,6 +331,7 @@ describe('the Skylord at a wall of the map (ENEMIES-bosses.md l.435, l.421)', ()
   it('its body\'s circle is inside the map\'s walls on every tick, on the ground and off it: a body is held by its circle (the manager\'s BUILD-55 point 3)', () => {
     let touched = 0;
     let plays = 0;
+    let held = 0;
     for (const strong of [false, true]) {
       for (const sides of ['east', 'all'] as const) {
         for (let c = 0; c < cuts(fixture(strong)).length; c++) {
@@ -275,7 +342,9 @@ describe('the Skylord at a wall of the map (ENEMIES-bosses.md l.435, l.421)', ()
             const what = `${strong ? 'stronger' : 'plain'}, a wall ${cut} L inside the ring's on ${sides === 'all' ? 'all four sides' : 'the east'}, rider ${r}`;
             expect(seen.farthest + f.body.radius, `${what}: its circle beyond a wall of the map while on the ground`).toBeLessThanOrEqual(EPS);
             expect(seen.farthestAloft + f.body.radius, `${what}: its circle beyond a wall of the map while off the ground`).toBeLessThanOrEqual(EPS);
+            expect(seen.step, `${what}: it lands where the dive left it`).toBeLessThanOrEqual(EPS);
             plays += 1;
+            held += seen.held;
             // It came to a wall: its circle touched one on some tick.
             if (Math.max(seen.farthest, seen.farthestAloft) + f.body.radius >= -EPS) touched += 1;
           }
@@ -284,7 +353,9 @@ describe('the Skylord at a wall of the map (ENEMIES-bosses.md l.435, l.421)', ()
     }
     // The test asked what it says: in plays of it the circle stood against a wall of the map.
     expect(touched).toBeGreaterThan(0);
-    console.log(`THE SKYLORD'S CIRCLE AT A MAP WALL: ${plays} plays, in ${touched} of them its circle touched a wall of the map`);
+    // And a perch or a dive's start was held off its lane's own place by it.
+    expect(held).toBeGreaterThan(0);
+    console.log(`THE SKYLORD'S CIRCLE AT A MAP WALL: ${plays} plays, in ${touched} of them its circle touched a wall of the map; ${held} perches and dives' starts held against one`);
   }, FILE_MS);
 
   it('a ring whose middle lies beyond a wall of the map: it lands for its opening at the place inside the walls nearest the middle, and the play goes on', () => {
@@ -304,7 +375,7 @@ describe('the Skylord at a wall of the map (ENEMIES-bosses.md l.435, l.421)', ()
         expect(beyond(walls, f.body.pos), `tick ${i}: its middle`).toBeLessThanOrEqual(EPS);
         if (own.phase === 'opening' && was !== 'opening') {
           openings += 1;
-          expect(f.body.pos.x).toBeCloseTo(walls.x1!, 9);
+          expect(f.body.pos.x, 'its circle against the wall').toBeCloseTo(walls.x1! - f.body.radius, 9);
           expect(f.body.pos.y).toBeCloseTo(ring.y, 9);
         }
         was = own.phase;
@@ -349,7 +420,7 @@ describe('the Skylord at a wall of the map (ENEMIES-bosses.md l.435, l.421)', ()
         expect(beyond(walls, f.body.pos), `tick ${i}: its middle`).toBeLessThanOrEqual(EPS);
         if (own.phase === 'beat' && own.inter?.part === 'stand') {
           stood += 1;
-          expect(f.body.pos.x).toBeCloseTo(walls.x1!, 9);
+          expect(f.body.pos.x, 'its circle against the wall').toBeCloseTo(walls.x1! - f.body.radius, 9);
           expect(f.body.pos.y).toBeCloseTo(asked.y, 9);
         }
       }
