@@ -2,6 +2,30 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 4:43 PM MT: B DROP 1 (field.drop handed a part lays nothing) and the two stills (iPad, sideways phone)
+
+Branch agent/rider-field-drop = the trays' rev f78f7d8c + the merge 7f16ce73 of B PART 1 (6bb906c7: dba69c81 and
+its report entry; the report's two top entries kept both, newest on top) + b0f45399 + 5942ce9c.
+
+- b0f45399, RED FIRST: tests/sim/field/drop-part.test.ts, 4 tests. MEASURED before the mend: 3 red of 4 (a Light
+  part laid a gem; an Elite part laid a gem; a part said to carry gold laid a coin). The control (a body with
+  those words at that place leaves its gem, an elite its gem and pouch) green before and after.
+- 5942ce9c, THE MEND: src/sim/field/index.ts, field.drop: form 'part' returns with 'helper', 'giant', 'boss' (after
+  the reservations are lifted, as for those). The lead's word of 4:38 PM quoted in the comment, his and not a pick.
+- MEASURED on 5942ce9c: tsc 0; quick list (rider, field, contract, loop) 110 of 110 files, 1,728 passed, 0
+  failed, 4 expected fail (ended 4:42 PM; beside it a build for the stills ran in the second clone).
+- NOT DONE: the whole run (owed on the next cut's head, origin/trial/t42, once pushed: the lead's mail of 4:39 PM).
+
+THE STILLS (side branch agent/rider-field-still dbc26bfd, tests/sim/rider/still/, never to land):
+- tray-on-s600-ipad.jpg (2048 x 1536): LA1.3, seed 0, steered straight up, step 600, the iPad's own view by the
+  app's windowView under the bar (w 20.78, h 15.59 L, hudTop 3.207, hudTray 4.019), cap row ipad.
+- tray-on-s540-phoneSideways.jpg (2556 x 1179): the same ride in the sideways phone's own view (w 26.50, h 12.23
+  L, hudTop 2.940, hudTray 3.702), cap row phone, step 540 (at step 555 a level-up opens in this window).
+- Made by `npm run view` in the second clone on 127fea87 from replays written by a throwaway test (not committed).
+- SEEN (by eye, not counted): in both, the knight stands at the north gate, whole, under the foot of the two rows
+  of slots; above the wall the outside ground is painted to the window's top (ruins, flagstones), no void; the
+  tray lies over the outside ground and the wall's left end, not over the knight. The painted iron gate shows.
+
 ## Dec 4, 2026, 4:37 PM MT: B PART 1, a part is no body to the mount (the lead's order of 4:08 PM)
 
 Branch agent/rider-field-part, over f322eb73 (not over the trays' rev: the order names f322eb73).
