@@ -6,6 +6,38 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## Rev 22's whole run and hand-in (TAKEN for t39); the walls' main merged; rev 20's union run: one red, the enemies' stored ride (Dec 4, 2026, 7:56 AM MT)
+
+- REV 22 HANDED IN at 7:00 AM MT: agent/land-rules-78 40af1f84163bb986a0d40e5b7f15615a84398b2e. MEASURED,
+  ALONE (nothing beside it on this machine), on 40af1f84, 6:35:16 to 6:59:33 AM MT: `npm test` exit 0: 865
+  files, 12,944 tests: 12,878 passed, 6 expected fail, 0 failed, 51 skipped, 9 todo; tsc exit 0 (in it);
+  `npm run build` exit 0. tests/world/kit/ui_kit.icon.test.ts did not red. TAKEN for t39 in 648a7b5e's place
+  by the lead's mail of 7:17 AM MT (STATED): "Your pick on how the last case is told stands as marked. The
+  Wisp walk-on stays with D after O1041".
+- The elites' agent (6:59 AM MT, STATED): no line of its hand moves; its test of the Huntsman's whole walk
+  comes in its first rev cut from the main that holds rev 22. The enemies' agent (6:40 AM MT, STATED): the
+  Wisp's walk-on on 'wait' is "a rev of mine after O1041, red first".
+- THE WALLS' MAIN 878347f4 merged into agent/land-rules-78 as c7cdc69d2f17f412d88a567371c07a58050405aa
+  (7:18 AM MT; no path of mine in the merge). MEASURED alone on c7cdc69d, 7:18:44 to 7:24:34 AM MT: tsc
+  exit 0; tests/sim/enemies, tests/sim/director, tests/sound: 139 files, 2,173 passed, 1 todo, 0 failed.
+  No second whole run is made on it: the final sha is owed on the gates' landed main (the lead, 7:17 AM).
+- A run thrown away, both times named: 7:01:06 to 7:18:18 AM MT, a whole run of the keep side's union on
+  the main before the walls (scratch d41228de), stopped by me when the walls' landing mail came.
+- REV 20 (the keep side), agent/land-rules-78-keep e09f9e7fa7144e2013d41e422c998a8317dc15b9 (4d3e4430 with
+  rev 22 and main 878347f4 merged). MEASURED, ALONE, on a scratch never pushed, 84bb53ef = e09f9e7f merged
+  with the enemies' handed 90263d348a36d4d987cc50c71d6cf46ed7114ebe and with ELITES 23
+  05bf7aa690d9a15e3e853529857f50e4a0eecb44: tsc exit 0; the whole `npm test` from 7:25:05 to 7:51:54 AM MT,
+  exit 1: 890 files, 13,392 tests: 13,321 passed, 6 expected fail, 1 FAILED, 52 skipped, 12 todo; `npm run
+  build` exit 0.
+  THE ONE RED, in no file of mine: tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride
+  replays/la1-1-none-seed-3.json of LA1.1 plays equal at every checkpoint and at its end" (index 24; 12.1 s,
+  no time limit). RED WITHOUT ANYTHING OF MINE: MEASURED at 7:55 AM MT on main 878347f4 merged with 90263d34
+  alone (scratch 3ce90ce2, never pushed): that file, 1 failed, 4 passed. The lead's mail of 7:17 AM MT names
+  it (STATED): the enemies' t39 rev "moves all 9 stored rides by the lane's mark: the capture makes them
+  anew at t39's push". On 84bb53ef after the run: glamour.test.ts, rule-keep.test.ts and the elites' two
+  pair files: 4 files, 84 passed, 1 skipped, 0 failed.
+  So the keep side is green but for the ride the enemies' rev moves. Laid before the lead with my pick.
+
 ## Rev 22: O1029, the other reading: the card's range is asked of the copy's point (Dec 4, 2026, 6:35 AM MT)
 
 The lead's ruling of 6:12 AM MT (STATED, word for word in src/sim/enemies/glamour.ts at `start`): "While a
