@@ -1,5 +1,48 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, THE EDGE THAT READS AS A LINE: A SHEET OF TWO OFFERS, NOTHING BUILT (the lead's order of 5:45 AM MT on RIDER 21; the manager's `work/manager/BUILD-48.md` by the lead's mail of 6:12 AM MT)
+
+Start: 2:32 AM MT, Dec 3 (the lead's mail). Written at 6:21 AM, Dec 4, MT, 1,669 minutes since the start, of which about 286 I stood still (as in RIDER 17). Takes: none (as before: 10 made, 10 kept; the mount 6 of 12, the rider 4 of 12; `gpt_image_2_6_flare`); the offers are made by script from each key's own alpha. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What it holds (branch `agent/world-rider-21`, over ab48ee510758980ce16a129edeb070d879a96bc1; the full sha in the mail)
+
+- NOTHING OF THE GAME IS CHANGED: no file of `src/`, no frame of the parts, not `rig-marks.json` nor `rig.json`. New: `assets-src/rider/edge-offers.py`, `edge-offers.sh`, the sheet and `proof/edge-offers.json`.
+- THE FAULT (RULED by the lead 5:45 AM, upheld by BUILD-48): the gold as built is one band of even width round the whole of him, the elite's sign (`LEAD-RULINGS.md` l.96) drawn on the knight, against the look's own word `a light that falls inward, never a line`.
+- OFFER 1, THE LOOK WANTED (BUILD-48: `a light with a side ... from above and behind him`), `rim_side`: the light stands above and 20 degrees behind him (every key faces right, so a mirrored knight is lit from behind too); an edge carries gold by how far it faces the light, none under a share of 0.4 (so no upright edge and nothing that faces down); it falls inward over up to 0.26 L, broad where it is strong; none in his own shade within 0.1 L; on the horse's own keys none below 0.34 L over the ground point, whole from 0.46 L (the legs). These are the sheet's picks, named in the script (`SIDE`); in the rev they become levers of `rig-marks.json`.
+- OFFER 2, `rim_broken` (BUILD-48: `not the look ... It may stay on the sheet for Brandon's eye`): licks along the contour with gaps between, laid from each frame's anchor so that every key breaks at the same places.
+- HOW SHOWN: each offer's 25 frames `rim-<key>` go under `out/work/rider/offer-src-<name>/` (untracked) beside links to every other file of `assets-src/`, are packed apart (`npm run art -- --src ... --out out/work/rider/assets-<name>`) and the proof page is pointed at that pack (`--base`). Painter, ring, flecks and levers as built.
+
+### Picture (in `assets-src/rider/proof/`)
+
+- `Dusk Knight - Gold after a rise, the edge that reads as a line, the look as built beside two offers on the palest and the darkest floor, wide window and upright phone, beside an elite and in the game's own cut, nothing built - 2797x3840.jpg` (2,944,757 B; sha256 4e50b43241bd8cd8f3416dee740a6d1b4400410989a2eddacf981d7ddadf28c2). Rows: the three looks on the palest and the darkest floor in the wide window and the upright phone, each at 100 percent (the whole look) and at 300 percent (the body's light alone, ring and flecks off); the three beside an elite with its gold rim, tick 59 of a rise by the rules; offer 1 once in the game's own cut at 100 percent, weapons firing, tick 29, wide and upright phone.
+- The floor rows: this branch's tree, own ride of `la1-1-none-seed-0`, the rise and the ring by the page's hand. The elite's row and the game's cut: a never-pushed union (6bb4946e0da43fd4eeb0050db6e3590e90ad64de: trial/tw bc913752c035a9fe2df326e28c20f86b9ac1672b, this rev ab48ee51, the contract's e35df71d750f75783b8652f154b4c5764e1f419f, the data's f4c4c5751e63c63cf891a5a5be0b9fc615ae33d8, the scene's 6ea7523e2243c78e4008d4cd04db649aae3a7fad) on a real `node_modules` (`npm ci`), own ride of `la1-1-all-seed-0`; there the ring is the scene's own item. On the upright phone the own ride comes to its rise at another step (10200 for 9190), so its cut is another rise by the rules.
+
+### MEASURED (by `edge-offers.py` before it writes; every line in `proof/edge-offers.json`)
+
+- wide window 1920x1080, palest floor, offer `side` against the look as built: the stills differ in 5,793 pixels with ring and flecks, in 5,805 with the body alone; the body's light on the still (against none): 1,747 pixels in 10 separate pieces, 0 of them on the legs (the lowest 0.3 L); as built 4,552 pixels in 1 piece, 943 on the legs.
+- wide window 1920x1080, palest floor, offer `broken` against the look as built: the stills differ in 5,486 pixels with ring and flecks, in 5,535 with the body alone; the body's light on the still (against none): 2,145 pixels in 48 separate pieces, 465 of them on the legs (the lowest 0.3 L); as built 4,552 pixels in 1 piece, 943 on the legs.
+- wide window 1920x1080, darkest floor, offer `side` against the look as built: the stills differ in 5,805 pixels with ring and flecks, in 5,808 with the body alone; the body's light on the still (against none): 1,747 pixels in 10 separate pieces, 0 of them on the legs (the lowest 0.3 L); as built 4,559 pixels in 1 piece, 945 on the legs.
+- wide window 1920x1080, darkest floor, offer `broken` against the look as built: the stills differ in 5,496 pixels with ring and flecks, in 5,536 with the body alone; the body's light on the still (against none): 2,147 pixels in 48 separate pieces, 465 of them on the legs (the lowest 0.3 L); as built 4,559 pixels in 1 piece, 945 on the legs.
+- upright phone 1179x2556, palest floor, offer `side` against the look as built: the stills differ in 8,485 pixels with ring and flecks, in 8,472 with the body alone; the body's light on the still (against none): 2,526 pixels in 10 separate pieces, 0 of them on the legs (the lowest 0.3 L); as built 6,652 pixels in 1 piece, 1,406 on the legs.
+- upright phone 1179x2556, palest floor, offer `broken` against the look as built: the stills differ in 8,031 pixels with ring and flecks, in 8,071 with the body alone; the body's light on the still (against none): 3,139 pixels in 50 separate pieces, 708 of them on the legs (the lowest 0.3 L); as built 6,652 pixels in 1 piece, 1,406 on the legs.
+- upright phone 1179x2556, darkest floor, offer `side` against the look as built: the stills differ in 8,507 pixels with ring and flecks, in 8,490 with the body alone; the body's light on the still (against none): 2,536 pixels in 10 separate pieces, 0 of them on the legs (the lowest 0.3 L); as built 6,615 pixels in 1 piece, 1,464 on the legs.
+- upright phone 1179x2556, darkest floor, offer `broken` against the look as built: the stills differ in 8,019 pixels with ring and flecks, in 8,064 with the body alone; the body's light on the still (against none): 3,124 pixels in 49 separate pieces, 737 of them on the legs (the lowest 0.3 L); as built 6,615 pixels in 1 piece, 1,464 on the legs.
+- beside an elite, wide window, tick 59 of a rise by the rules: the offers differ from the look as built in 5,845 pixels (`side`) and 5,457 pixels (`broken`); by more than 8 of 255 only within 130 by 115 px round (950, 531), his own picture; outside it 116 pixels differ, by 1 of 255 at the most (the offer's pack is another lossy sheet).
+- the sheet is a JPEG of quality 82 with no colour subsampling: its PNG is over 3,000,000 B.
+- The measure, named: `the body's light on the still` is where the still with it (ring and flecks off) differs from the still with none by more than 8 of 255 in a channel; `on the legs` is the lowest 0.3 L over his ground point; a `piece` holds 4 pixels or more that touch. The script stops (`NOT PROVEN`) where two stills are equal pixel for pixel, where an offer lights the legs no less than the built look, or where the stills beside the elite differ farther apart than his picture is wide.
+- NOT RUN: npm test, tsc, build. No file of `src/` or `tests/` and no frame is changed by this rev.
+
+### What a fresh eye would fault (kit/FAULTS.md)
+
+- As built: one thing reads as another (a gold outline, the elite's sign).
+- Offer 1: the plume and the cape's upper fold turn from red toward gold while it lasts (does not match the approved picture); at 100 percent his own gold is quiet and hard to find under the weapons' lights (the game's cut: the ring is read at once, over him a few flecks only); the mane and the tail are gold over half their depth (flat).
+- Offer 2: one thing reads as another (yellow blots, a dashed outline); beside an elite it still shares the gold on the contour.
+
+### NOT DONE
+
+- The rev without the band (BUILD-48: offer 1 if it passes the lead's eye, else no gold on his body; red first, a kept test that no band of even width lies round his contour; the rising light richer close behind him and over him; a whole run alone): begun after this mail.
+- The pictures of the gold in the iPad and the sideways phone, with Flashing reduced and off, with Reduce Motion; O366; O907.
+
 ## Dec 4, 2026, RIDER 21 (the manager's word on the gold after a rise, `work/manager/BUILD-43.md` 5, by the lead's mail of 3:35 AM MT: the look in three parts, his body's light made gold, the broken ring, the rising light; red first, by script and kept pieces, no take; a proof sheet at the hand-in)
 
 Start: 2:32 AM MT, Dec 3 (the lead's mail). Written at 5:03 AM and ended at 5:40 AM, Dec 4, MT, 1,628 minutes since the start, of which about 286 I stood still (as in RIDER 17). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece, the rider 4 of the 12; every take named its model in the call, `gpt_image_2_6_flare`). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
