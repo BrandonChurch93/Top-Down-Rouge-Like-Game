@@ -617,17 +617,27 @@ describe('Holy', () => {
     expect(flash[1]!.amount).toBeCloseTo(hp! * pw.P);
   });
 
-  // The lead's order of Dec 4, 2026, 4:00 PM MT (BUILD-57 4 (e)): "NO SMITE ON THE PLANTED STAFF. A hit
-  // flagged Smite lands plain on it: no bonus, no flag on the hit". A part says by its own class word whether
-  // it takes Smite (frame.ts, `smites`); the staff's is Light (ENEMIES-elites.md l.541).
-  it('stage 3: the flash lands plain on a part that says Light (the planted staff): no bonus and no flag; on a part that says none, as before', () => {
+  // The lead's ruling of Dec 4, 2026, 4:28 PM MT: no Smite on a part that is a thing, "FOR EVERY SUCH PART
+  // (the staff an elite plants, the Warchief's standard, the slab of land 6, the clapper of land 3)". A part
+  // takes Smite only as a body of the fight's one bar (frame.ts, `smites`), where it is its boss.
+  it('stage 3: the flash lands plain on a part that is a thing, the enemies\' and the boss\'s: no bonus and no flag; on a part that is a body of the fight\'s one bar, Smite as on its boss', () => {
     const [period, , hp] = tuple('mutation_holy_radiant_glory');
-    for (const [word, mult, flag] of [['Light', 1, undefined], ['', 1 + settingNumber('status_smite_bonus'), true]] as const) {
+    const plain = [1, undefined] as const;
+    const smote = [1 + settingNumber('status_smite_bonus'), true] as const;
+    for (const [owner, word, bar, [mult, flag]] of [['enemies', 'Light', false, plain], ['boss', '', false, plain], ['boss', '', true, smote]] as const) {
       const fx = line('holy', 3);
       const pw = power(fx.state);
       const far = fx.state.view.h / 2 - settingNumber('aim_view_margin_L');
       const part = still(fx, 0, far, 'part');
+      part.owner = owner;
       part.hpClass = word;
+      const now = fx.state.clock.tick;
+      if (bar) {
+        fx.state.boss = {
+          fight: fx.state.fightsDone.length, last: false, card: 'test-card', enemyId: part.id, stage: 'fight', warningUntil: now, ring: null,
+          open: false, openUntil: now, own: {}, enemyIds: [part.id],
+        };
+      }
       run(fx, fx.ctx.ticks(period!) + 1);
       const flash = sent(fx, 'holy');
       expect(flash.map((h) => h.enemyId)).toEqual([part.id]);

@@ -10,8 +10,10 @@
 // has no row for a part that is a thing): Chill is a slow by its stacks and the road to a Freeze, so no Chill
 // is laid on a thing either; Rot, Shock and Smite are no hold on a body, they raise what a hit takes off a
 // bar, and they stand on a thing as on its owner's class. To undo: one line of frame.ts, addChill.
-// SMITE (the lead's order of Dec 4, 2026, 4:00 PM MT, BUILD-57 4 (e)): none on the planted staff; a part says
-// by its own class word whether it takes it (part_smite.test.ts); the boss's parts as before.
+// SMITE (the lead's ruling of Dec 4, 2026, 4:28 PM MT, which changes his ruling of 2:03 PM MT for Smite
+// alone): none on a part that is a thing, "FOR EVERY SUCH PART (the staff an elite plants, the Warchief's
+// standard, the slab of land 6, the clapper of land 3)"; Rot and Shock as on any body; Chill none
+// (part_smite.test.ts).
 // No number of the game is typed here: every one is read from the data or computed from settings.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
@@ -129,18 +131,21 @@ describe.each(THINGS)('no hold is laid on a part that is a thing: %s', (kind) =>
     expect(ticks.length).toBeGreaterThan(0);
   });
 
-  it('Rot and Shock stand on it; Smite acts on the boss\'s part and not on the planted staff (PICK, BALANCE-build.md l.98 to l.106; the lead\'s order of Dec 4, 2026, 4:00 PM MT)', () => {
+  it('Rot and Shock stand on it as on any body; Smite does not act on it: a hit flagged Smite lands plain (the lead\'s ruling of Dec 4, 2026, 4:28 PM MT; BALANCE-build.md l.89)', () => {
     const { fx, thing, plain } = scene(kind);
     addRot(fireOf(fx), thing, settingNumber('status_rot_s'));
     addShock(fireOf(fx), thing);
     expect(Object.keys(thing.status).sort()).toEqual(['rot', 'shock']);
-    // Smite: a part says by its own class word whether it takes it (frame.ts, smites; part_smite.test.ts).
-    // The boss's part: the hit on it is the regular's times the bonus, as before. The staff: the regular's.
+    // Smite: a part that is a thing takes none (frame.ts, smites; part_smite.test.ts): the hit on it is the
+    // regular's, with no flag; on an elite it is the regular's times the bonus (the test's own teeth).
     const smote = scene(kind);
     const on = hit(fireOf(smote.fx), smote.thing, basis, { smite: true });
     const off = hit(fireOf(fx), plain, basis, { smite: true });
-    const mult = kind === THINGS[0] ? 1 : 1 + settingNumber('status_smite_bonus');
-    expect(on.amount).toBeCloseTo(off.amount * mult);
+    expect(on.amount).toBeCloseTo(off.amount, 9);
+    expect(smote.fx.hits.filter((h) => h.enemyId === smote.thing.id).map((h) => h.smite)).toEqual([undefined]);
+    const big = scene(kind);
+    const elite = still(big.fx, 0, Math.min(big.fx.state.view.w, big.fx.state.view.h) / 4, 'elite');
+    expect(hit(fireOf(big.fx), elite, basis, { smite: true }).amount).toBeCloseTo(off.amount * (1 + settingNumber('status_smite_bonus')), 9);
   });
 });
 

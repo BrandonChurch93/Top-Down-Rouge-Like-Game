@@ -368,11 +368,11 @@ describe('contract 3: the things on the field', () => {
   // order of Dec 4, 2026, 12:57 PM MT, which stands over it for a hold: on a part that is a thing NO push, NO
   // root and NO Freeze is laid, nor a slow that stands in for one (nor a Chill: the weapons' pick, frame.ts,
   // addChill). The hits, and every status that is no hold, are the elite's still.
-  // The lead's order of Dec 4, 2026, 4:00 PM MT (BUILD-57 4 (e)) stands over the pick for Smite: "NO SMITE ON
-  // THE PLANTED STAFF. A hit flagged Smite lands plain on it: no bonus, no flag on the hit, nothing shown";
-  // "the boss's parts (standard, slab, clapper) stay as they are". The staff says its own class word, Light
-  // (ENEMIES-elites.md l.541; frame.ts, smites); the Censer at a row that Smites is ridden with the three.
-  it('contract 3A3 under the order of the holds and the order of Smite: a part that is a thing is hit like the elite that holds it, the same hits and the same statuses but for the holds: no root, Freeze, Chill, slow or push on it, the enemies\' part and the boss\'s alike; and the staff, which says Light, takes each Smite hit plain', () => {
+  // The lead's ruling of Dec 4, 2026, 4:28 PM MT stands over the pick for Smite: no Smite on a part that is
+  // a thing, "FOR EVERY SUCH PART (the staff an elite plants, the Warchief's standard, the slab of land 6, the
+  // clapper of land 3)": "A hit flagged Smite lands plain on it: no bonus, no flag on the hit, nothing shown"
+  // (his order of 4:00 PM MT). The Censer at a row that Smites is ridden with the three (frame.ts, smites).
+  it('contract 3A3 under the order of the holds and the ruling of Smite: a part that is a thing is hit like the elite that holds it, the same hits and the same statuses but for the holds and for Smite: no root, Freeze, Chill, slow or push on it, and each Smite hit plain, the enemies\' part and the boss\'s alike', () => {
     const LAID_HOLDS: readonly LaidStatus[] = ['root', 'freeze', 'chill'];
     const SHOWN_HOLDS: readonly ShownStatus[] = ['root', 'frozen', 'slow', 'chill'];
     const smiteRow = checkRows('censer').find((row) => rowSetting('w_censer_smite', row) as unknown as boolean)!;
@@ -406,21 +406,20 @@ describe('contract 3: the things on the field', () => {
       // The elite's ride with every hold taken out of what was told and shown.
       const noHoldsLaid = elite.laid.filter((l) => !LAID_HOLDS.includes(l[2]));
       const without = (held: readonly ShownStatus[]) => elite.shown.map((tick) => tick.map(([e, list]) => [e, list.filter((m) => !held.includes(m))] as const).filter(([, list]) => list.length > 0));
-      const noHoldsShown = without(SHOWN_HOLDS);
-      // The boss's part: the elite's hits, Smite and all.
-      expect(standard.hits).toEqual(elite.hits);
-      expect(standard.shown).toEqual(noHoldsShown);
-      // The staff: the elite's hits one for one, each Smite hit of them plain: no bonus, no flag, not shown.
+      const noHoldsNoSmiteShown = without([...SHOWN_HOLDS, 'smite']);
+      // A thing: the elite's hits one for one, each Smite hit of them plain: no bonus, no flag, not shown.
       const bonus = 1 + settingNumber('status_smite_bonus');
-      expect(staff.hits.map((h) => [h[0], h[1], h[3]])).toEqual(elite.hits.map((h) => [h[0], h[1], h[3]]));
-      expect(staff.hits.filter((h) => h[4] !== undefined)).toEqual([]);
-      staff.hits.forEach((h, i) => expect(h[2] as number).toBeCloseTo((elite.hits[i]![2] as number) / (elite.hits[i]![4] === true ? bonus : 1), 9));
-      expect(staff.shown).toEqual(without([...SHOWN_HOLDS, 'smite']));
       for (const thing of [staff, standard]) {
+        expect(thing.hits.map((h) => [h[0], h[1], h[3]])).toEqual(elite.hits.map((h) => [h[0], h[1], h[3]]));
+        expect(thing.hits.filter((h) => h[4] !== undefined)).toEqual([]);
+        thing.hits.forEach((h, i) => expect(h[2] as number).toBeCloseTo((elite.hits[i]![2] as number) / (elite.hits[i]![4] === true ? bonus : 1), 9));
+        expect(thing.shown).toEqual(noHoldsNoSmiteShown);
         expect(thing.laid).toEqual(noHoldsLaid);
         expect(thing.slow).toEqual(thing.fresh);
         expect(thing.pushes).toEqual([]);
       }
+      // Where no hit of the elite's was a Smite, a thing's hits are the elite's to the last digit, as before.
+      if (!elite.hits.some((h) => h[4] === true)) for (const thing of [staff, standard]) expect(thing.hits).toEqual(elite.hits);
       // The test's own teeth: the Censer's row smote the elite, and it was shown.
       if (id === 'censer') {
         expect(elite.hits.some((h) => h[4] === true)).toBe(true);
