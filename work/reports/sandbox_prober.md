@@ -16,9 +16,10 @@ MEASURED on 6bd66005's tree, node_modules a real folder of the clone, each alone
   388.5 s (lost-context 47.1 s, picture-memory 250.0 s, stand-in 77.6 s).
 NO WHOLE RUN on this main (not asked). The last whole run of this code is on bedcd39f (the walls' main
 878347f4), 7:18:54 to 7:45:32 AM MT: 884 files passed, 0 failed; 13,218 tests passed (the entry below).
-IT MOVES NO STORED RIDE: over main it holds tests/doorways/ (eleven files), src/app/doorways/seams.json (seam
-8's words and proofs, read by tests and by the seams' table, by no code of the game) and this file: MEASURED by
-diff against main c4e49921. No path under src/ but that one, none under replays/, judged/ or src/data/.
+IT MOVES NO STORED RIDE: over main it holds ten files of tests/doorways/, src/app/doorways/seams.json (seam
+8's words and proofs; no file of code or of tests names it: MEASURED by `git grep` on this head, which finds
+kit/PROGRESS.md alone) and this file: MEASURED by diff against main c4e49921. No path under src/ but that one,
+none under replays/, judged/ or src/data/.
 PICKS: 0.
 
 ## Dec 4, 2026, 7:52 AM MT: the walls landed; main 878347f4 merged; the whole run and the seams on the union
