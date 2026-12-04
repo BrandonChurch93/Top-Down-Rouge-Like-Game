@@ -30,8 +30,8 @@
 // startRoll; role.ts, laneTold) and every reader reads: no box (the lead's rule of Dec 3, 2026, 9:02 PM MT).
 // tests/sim/boss/bombardier-la8.test.ts holds the rider's reader and the marks' painter to the same shape.
 // The card's rectangle for the paint (the bowl's hazard carries it in its `mark`, role.ts laneBox) is not
-// laid here: ground a signature has the role lay carries no mark (beat.ts, Ground), so the haul-back is
-// drawn from the capsule itself. A need named to the roles' agent with door B9.
+// laid here, and no `mark` is asked of the role (beat.ts, Ground.mark): the haul-back is drawn from the
+// capsule itself, which the marks' painter reads as a lane (the test above holds it).
 //
 // The sounds (l.117; game-plan/sound/cues.tsv): B376 `chain_haul_creak` ("warning (tell) of Snag the
 // Chain") is asked by the tell of a mark of this name: the boss's module says it of the haul-back's hazard
@@ -40,11 +40,11 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS:
-// - The role's door B9 (a Ground that travels: `Ground.travels`, the roles' agent's list): "its leading edge
-//   hurts" (l.113). The answer says where the censer travels (`Haul.travels`, a STAND-IN of the door's own
-//   shape). Until the role reads it the whole lane is live for the time of the haul, spent by its first hit.
-//   Nothing of this file changes when the door opens.
+// THE LEADING EDGE (l.113 "its leading edge hurts"): the answer says where the censer travels
+// (`travels`, beat.ts Ground.travels, the role's door B9): the role tells the whole lane and, live, has it
+// hurt only at the censer's leading band, hauled from the lane's far end to his hand in the ground's life.
+//
+// WAITS: nothing.
 import type { BossFight, Json, Tick, Vec } from '../contract/index';
 import { sayMoment } from './beats';
 import type { Ground } from './beat';
@@ -62,8 +62,8 @@ const NAME = 'Snag the Chain';
 const CLANK = 'B377';
 const GRUNT = 'B378';
 
-/** The haul-back as the role is asked for it: ground, and where the censer travels (door B9's shape). */
-export type Haul = Ground & { travels: { from: Vec; to: Vec; wideL: number } };
+/** The haul-back as the role is asked for it: ground, and where the censer travels (beat.ts, Ground.travels). */
+export type Haul = Ground & { travels: NonNullable<Ground['travels']> };
 
 /** A haul-back under way. */
 export type Hauling = {
