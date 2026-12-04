@@ -38,7 +38,7 @@ FOR THE ONE TRIAL: agent/elites (this rev) and agent/land-rules-78 (that line). 
   ENEMIES-behaviours.md l.595), and the card begins from the feet on tick 25. The mend is its owner's
   (hold his cards in that test, or put him farther): mailed 3:37 AM MT. MENDED by its owner at 3:41 AM MT:
   agent/land-rules-78 924518436c54d5a25c02b749976e29ab9c37fa69 (its rev 18b: "glamour.ts as in 4a202bae,
-  the test alone moved", STATED). MEASURED by me at 4:06 AM MT on a scratch = 83c757ce (with this report) +
+  the test alone moved", STATED). MEASURED by me at 4:04 AM MT on a scratch = f08c555c (83c757ce and this report) +
   92451843 (never pushed, deleted): tsc 0; quick list 105 files passed, 1679 passed, 0 failed, 1 skipped,
   1 todo; the pair's three pass. THE PAIR FOR THE ONE TRIAL IS 83c757ce AND 92451843.
 - Before the land rules' sha existed I measured the same three tests against a stand-in of my own for the
