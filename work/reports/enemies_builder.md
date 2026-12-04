@@ -1,5 +1,71 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 10:12 AM MT. D SOURCE AND D GRID 1 (agent/enemies-summon, on top of D SUMMON 1 8d4c4d57)
+
+MANIFEST NOT MOVED. Four commits over 8d4c4d57; the tree holds main 878347f4 as SUMMON 1 does.
+
+1. ENEMYHIT'S SOURCE (the boss builder's note; the lead's 9:39 AM, point 3; contract 3, H13). Red 34ff373f
+   (tests/sim/enemies/hit-source.test.ts, 2 failed), code 7fe8bd3e: enemies.damage copies the request's
+   `source` to the event enemyHit, on a body and on a part. NOT BUILT, asked: Host.hurt (the Sapper's blast and
+   the Dead Fuse on other bodies) tells no enemyHit at all today.
+
+2. THE GRID OF THE CONTROLS (BUILD-53 point 7 (e); the lead's yes of 9:13 AM).
+   tests/sim/enemies/control-grid.test.ts: the real loop (createSim, sim.step), the real enemies, a stub for
+   every other module, a standing rider, one body a quarter of the view's width from him, 16 s. The cells are
+   found, not typed: an untouched ride of each behaviour of land 1 (the twin) is read step by step, each state
+   the body shows after its arrival grace is a cell, and the control lands in the middle of the state's first
+   stretch. Controls are laid as the contract says the weapons write them (rootUntil with slowMult 0 for
+   snare_root_s; stunUntil for status_freeze_s; slowMult for status_chill_s; enemies.push at
+   control_push_cap_L, over and under 0).
+   CELLS: 145 = 29 states of 10 behaviours by 5 controls. Swarmer: walking, tell, recovery. Pack Flanker:
+   walking, tell, travelling strike, recovery. Heavy Shieldbearer: walking, tell, recovery. Skirmisher: walking,
+   tell, recovery. Sapper: walking, tell. War Banner: walking. Telegraphed Charger: walking, tell, travelling
+   strike, recovery. Flier: tell, travelling strike, recovery, in the air. Swarmer (event), the crow: tell,
+   travelling strike, recovery, in the air. Plunderer: walking. No made ride of land 1 reaches under ground or
+   untargetable (no Burrower there).
+   THE FIRST RUN (9:57 AM, before any mend; mailed 9:58): 21 red of 145.
+   OF THE 21, THE TEST'S OWN, 12, mended in the test and nowhere else:
+   - 2: the Flier's recovery, push and pull: the oracle divided by 0 with the body on the knight.
+   - 1: the Skirmisher's Freeze in recovery: its bolt was loosed already and flies on, as LR80 says.
+   - 2: the War Banner's push and pull: the oracle's allowance for the body's own step was its step in the
+     twin, where it stood; now twice its longest step of the ride.
+   - 3: the Charger under a slow: the oracle's "acts again" asked more of the ride than the twin gives.
+   - 2: the Flanker's and the Charger's root in a tell: READING 1 below.
+   - 1: the Skirmisher's Freeze while it walked: READING 2 below.
+   - 1: the crow's Freeze in its tell: READING 3 below.
+   THE RULE'S, 9, red in commit 09036faf and mended in 21f53bbc, each line shown red without its own mend:
+   - the Flier's dive under a root, 3 cells (rooted in the air, in the tell, in the dive): the descent went on.
+     Now the body comes down where its shadow is, its ring is cleared, its recovery begins there (l.28; LR80).
+     A player with a Snare saw the gargoyle he had rooted dive on and land its hit.
+   - a push and a pull in the Flier's dive, 2 cells: the body was thrown 2.00 L and flew back to its ring in
+     the same dive. Now no push moves the dive ("Ignore external push during authored strike travel", l.28).
+   - the crow's crossing under a root, 3 cells: the bird flew on. Now it ends its crossing where it is, as
+     one a wall stops; the band is the flock's and goes on.
+   - the crow's recovery in a Freeze, 1 cell: its own clock ran on. Now it stands (LR80).
+   READINGS, each marked PICK in the code and in the test, each a question to the lead:
+   1. A root that still holds when a tell ends and the travel would begin (BALANCE-build.md l.108 names the
+      root that lands IN the travelling strike): the same at the strike's first tick: the tell runs its whole
+      time, no step is gone, the mark is cleared, the recovery begins. As built before this rev in the
+      Flanker and the Charger; the Flier and the crow now the same. (src/sim/enemies/hand.ts, rooted.)
+   2. The arrival grace runs on in a Freeze (LR91 "must wait at least"; LR80 "all its clocks"): it is the
+      screen's wait. A body frozen in its first 0.40 s on screen may begin its tell at the thaw.
+      (src/sim/enemies/index.ts, graceOver.)
+   3. The Crow Sweep's lane and band are the flock's: a bird frozen before the launch falls behind, the band
+      goes on. (src/sim/enemies/crow.ts, hold.)
+   4. The Flier takes no push in the landed 0.10 s of its strike either, so it stays on the disk that hurts.
+      (src/sim/enemies/flier.ts, planted.)
+   RIDES THAT MOVE: none without a root, a push or a Freeze on a Flier or a crow: a stored ride of land 1 whose
+   build holds a Snare or a pushing weapon and meets a Rookery Gargoyle in its dive or a crow in its sweep may
+   move. UNKNOWN which; no replay run on this tree.
+
+MEASURED (10:05 to 10:11 AM, alone): tsc exit 0; the quick list (tests/sim/enemies, tests/sim/director, the
+engine-math, no-clock, land-rule-targets, sound pairing and owed tests): 150 files, 149 passed, 1 failed;
+2,363 passed, 1 failed, 3 skipped (D2's), 2 todo. The one red is tests/sim/director/walls-ride.test.ts, the
+stored ride replays/la1-1-none-seed-3.json: the known one of SUMMON 1 (the lead's 9:39 AM), not this rev's.
+The grid alone: 146 of 146 (145 cells and the count). PICKs: 160 in 23 files.
+NOT DONE: no whole run, no build, no replay on this tree. Lands 2 to 12 of the grid. The weapons' own grid
+(who may lay a control, immunity, an elite's share of its time).
+
 ## Dec 4, 2026, 9:36 AM MT. A CAST AT THE DEVICE'S CAP (agent/enemies-summon, BUILD-53 point 10, for the trial after the larger one)
 
 MANIFEST NOT MOVED. The branch stands on the join of my two held revs: ae457245 = agent/enemies-o1041
