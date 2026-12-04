@@ -1,0 +1,823 @@
+{
+ "part": "items",
+ "folder": "items",
+ "packer": "items",
+ "status": "working pick, not approved",
+ "note": "The 54 item icons (OWED O798; the lead's yes of Dec 3, 2026, 6:48 PM MT): each a plain crop of a picture of references/drafts/, by the planning's own index. Nothing is repainted. Every one is a working pick and not approved (the index's status_rule: a shown take with no word of Brandon's on that picture). Written by pipeline/art/items.mjs inside npm run art; never by hand.",
+ "index": {
+  "path": "research/round7/compose/art/art_index.json",
+  "made": "Dec 1, 2026, 1:25 AM MT",
+  "sha256": "06a1f6945b8711fabff425edd0f4b7e777dbbff33172495048884ace7123d607",
+  "rule": "research/round7/compose/art/artlib.py, piece(): where an entry has a box and a clear ground, the paint of a neighbouring cell that reaches into the box is cleared (the alpha over `alpha_over`, grown by `join` px, parted into joined pieces; a piece is kept whole when its paint lies inside the box) and the picture is cut to the box; an entry with no box is the whole picture"
+ },
+ "alpha_over": 8,
+ "max": {
+  "px": 432,
+  "pick": "PICK (the lead's yes of Dec 3, 2026, 6:48 PM MT, question 2): the largest any layout of src/ui/layouts draws an item, MEASURED on WORLD 14 97f43fcb by the layouts' boxes (fit contain) times px_per_pt of src/data/ui/rules.json: computer 351 px, ipad 430 px, the phones 430 px; tests/world/sheets/items.test.ts holds that no layout draws one larger than its file. A picture is scaled down to this long side, never up."
+ },
+ "quality": {
+  "webp": 90,
+  "method": 4,
+  "pick": "PICK: lossy WebP of quality 90 by the writer's method 4, the alpha kept whole, as the planning's own cache was written (research/round7/compose/art/artlib.py: quality=90, method=4). Method 6 was measured: 3.3 s a file against 0.07 s for a hundredth less bytes; not taken."
+ },
+ "items": [
+  {
+   "id": "greatsword",
+   "kind": "weapon icon",
+   "name": "Greatsword",
+   "original": "original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png",
+   "sha256": "d3edd91204ef9ffc43ff4d520e6173e82d078717b6c80f535bf2e6c6545f5141",
+   "box": [
+    34,
+    129,
+    484,
+    653
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE1-1"
+  },
+  {
+   "id": "knight_lance",
+   "kind": "weapon icon",
+   "name": "Knight's Lance",
+   "original": "original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png",
+   "sha256": "d3edd91204ef9ffc43ff4d520e6173e82d078717b6c80f535bf2e6c6545f5141",
+   "box": [
+    463,
+    121,
+    498,
+    672
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE1-2"
+  },
+  {
+   "id": "spiked_flail",
+   "kind": "weapon icon",
+   "name": "Spiked Flail",
+   "original": "original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png",
+   "sha256": "d3edd91204ef9ffc43ff4d520e6173e82d078717b6c80f535bf2e6c6545f5141",
+   "box": [
+    890,
+    228,
+    380,
+    484
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE1-3"
+  },
+  {
+   "id": "longbow",
+   "kind": "weapon icon",
+   "name": "Longbow",
+   "original": "original/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE1 Icons - Clean - 1672x941.png",
+   "sha256": "d3edd91204ef9ffc43ff4d520e6173e82d078717b6c80f535bf2e6c6545f5141",
+   "box": [
+    1264,
+    112,
+    374,
+    708
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE1-4"
+  },
+  {
+   "id": "iron_bulwark",
+   "kind": "weapon icon",
+   "name": "Iron Bulwark",
+   "original": "original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png",
+   "sha256": "b5e2ad11e5749887240fd8dfc8b574053d3b8c3bc9796d5392cbca0575ebf168",
+   "box": [
+    87,
+    212,
+    357,
+    502
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE2-1"
+  },
+  {
+   "id": "censer",
+   "kind": "weapon icon",
+   "name": "Censer",
+   "original": "original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png",
+   "sha256": "b5e2ad11e5749887240fd8dfc8b574053d3b8c3bc9796d5392cbca0575ebf168",
+   "box": [
+    485,
+    246,
+    326,
+    414
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE2-2"
+  },
+  {
+   "id": "blight_curse",
+   "kind": "weapon icon",
+   "name": "Blight Curse",
+   "original": "original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png",
+   "sha256": "b5e2ad11e5749887240fd8dfc8b574053d3b8c3bc9796d5392cbca0575ebf168",
+   "box": [
+    878,
+    276,
+    356,
+    435
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE2-3"
+  },
+  {
+   "id": "frost_horn",
+   "kind": "weapon icon",
+   "name": "Frost Horn",
+   "original": "original/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE2 Icons - Clean - 1672x941.png",
+   "sha256": "b5e2ad11e5749887240fd8dfc8b574053d3b8c3bc9796d5392cbca0575ebf168",
+   "box": [
+    1280,
+    242,
+    370,
+    434
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE2-4"
+  },
+  {
+   "id": "fireball",
+   "kind": "weapon icon",
+   "name": "Fireball",
+   "original": "original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png",
+   "sha256": "801dcb97d5352b816d714e5487f15cccd06991a3a3359845c436eaa3e25ae9fa",
+   "box": [
+    34,
+    253,
+    338,
+    356
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE3-1"
+  },
+  {
+   "id": "pyre_nova",
+   "kind": "weapon icon",
+   "name": "Pyre Nova",
+   "original": "original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png",
+   "sha256": "801dcb97d5352b816d714e5487f15cccd06991a3a3359845c436eaa3e25ae9fa",
+   "box": [
+    463,
+    273,
+    365,
+    358
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE3-2"
+  },
+  {
+   "id": "thunder_bell",
+   "kind": "weapon icon",
+   "name": "Thunder Bell",
+   "original": "original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png",
+   "sha256": "801dcb97d5352b816d714e5487f15cccd06991a3a3359845c436eaa3e25ae9fa",
+   "box": [
+    906,
+    254,
+    317,
+    383
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE3-3"
+  },
+  {
+   "id": "rune_stones",
+   "kind": "weapon icon",
+   "name": "Rune Stones",
+   "original": "original/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE3 Icons - Clean - 1672x941.png",
+   "sha256": "801dcb97d5352b816d714e5487f15cccd06991a3a3359845c436eaa3e25ae9fa",
+   "box": [
+    1317,
+    288,
+    315,
+    351
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE3-4"
+  },
+  {
+   "id": "cinder_hatchets",
+   "kind": "weapon icon",
+   "name": "Cinder Hatchets",
+   "original": "original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+   "sha256": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
+   "box": [
+    66,
+    252,
+    460,
+    445
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE4-1"
+  },
+  {
+   "id": "rime_glaive",
+   "kind": "weapon icon",
+   "name": "Rime Glaive",
+   "original": "original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+   "sha256": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
+   "box": [
+    600,
+    227,
+    518,
+    473
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE4-2"
+  },
+  {
+   "id": "iron_snares",
+   "kind": "weapon icon",
+   "name": "Iron Snares",
+   "original": "original/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE4 Icons - Clean - 1672x941.png",
+   "sha256": "75b2ab77973ddbf216968511e2d08524b34106f1c777c27eff9681183a3ce000",
+   "box": [
+    1200,
+    293,
+    423,
+    393
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE4-3"
+  },
+  {
+   "id": "storm_falcons",
+   "kind": "weapon icon",
+   "name": "Storm Falcons",
+   "original": "original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png",
+   "sha256": "872faaa51d83d533905656b752b9327c7c859e60ea23e13f59f505592babe9b0",
+   "box": [
+    40,
+    211,
+    492,
+    497
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE5-1"
+  },
+  {
+   "id": "saints_ray",
+   "kind": "weapon icon",
+   "name": "Saint's Ray",
+   "original": "original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png",
+   "sha256": "872faaa51d83d533905656b752b9327c7c859e60ea23e13f59f505592babe9b0",
+   "box": [
+    654,
+    271,
+    386,
+    394
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE5-2"
+  },
+  {
+   "id": "plague_mire",
+   "kind": "weapon icon",
+   "name": "Plague Mire",
+   "original": "original/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 WE5 Icons - Clean - 1672x941.png",
+   "sha256": "872faaa51d83d533905656b752b9327c7c859e60ea23e13f59f505592babe9b0",
+   "box": [
+    1180,
+    283,
+    462,
+    386
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "WE5-3"
+  },
+  {
+   "id": "evolved_crimson_oath",
+   "kind": "evolved icon",
+   "name": "Crimson Oath",
+   "original": "original/Rouge lite Game - Round 4 WE-EV6-1 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV6-1 - Clean - 1254x1254.png",
+   "sha256": "a9d45e24c7158d53c7084cafe46b58a816c5db511aed184c4398b9badfc68fa7",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV6-1"
+  },
+  {
+   "id": "evolved_sunderlance",
+   "kind": "evolved icon",
+   "name": "Sunderlance",
+   "original": "original/Rouge lite Game - Round 4 WE-EV6-2 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV6-2 - Clean - 1254x1254.png",
+   "sha256": "153ff869b6adec434ec46425451020053c5aefd3d52a21b2c01742f612a8981c",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV6-2"
+  },
+  {
+   "id": "evolved_morning_star_of_ruin",
+   "kind": "evolved icon",
+   "name": "Morning Star of Ruin",
+   "original": "original/Rouge lite Game - Round 4 WE-EV6-3 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV6-3 - Clean - 1254x1254.png",
+   "sha256": "2227d156142caa8aa9ca7f21bccd01f9300c2173367151e05047a2606096bd4e",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV6-3"
+  },
+  {
+   "id": "evolved_bow_of_the_long_winter",
+   "kind": "evolved icon",
+   "name": "Bow of the Long Winter",
+   "original": "original/Rouge lite Game - Round 4 WE-EV6-4 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV6-4 - Clean - 1254x1254.png",
+   "sha256": "a184e89b1973f5ecd613882fb0904fd962d5ec5489530c1c77c95b8149748951",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV6-4"
+  },
+  {
+   "id": "evolved_aegis_of_the_last_keep",
+   "kind": "evolved icon",
+   "name": "Aegis of the Last Keep",
+   "original": "original/Rouge lite Game - Round 4 WE-EV7-1 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV7-1 - Clean - 1254x1254.png",
+   "sha256": "714d076ad71655c8dc3132b809ab4a79bdd924c70cc449eece19bd064cfee65d",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV7-1"
+  },
+  {
+   "id": "evolved_thurible_of_judgement",
+   "kind": "evolved icon",
+   "name": "Thurible of Judgement",
+   "original": "original/Rouge lite Game - Round 4 WE-EV7-2 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV7-2 - Clean - 1254x1254.png",
+   "sha256": "96919eed83315027833c1ae4e68d618a652ce40c5aed8ae1205679f5fe90ef12",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV7-2"
+  },
+  {
+   "id": "evolved_pestilence",
+   "kind": "evolved icon",
+   "name": "Pestilence",
+   "original": "original/Rouge lite Game - Round 4 WE-EV7-3 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV7-3 - Clean - 1254x1254.png",
+   "sha256": "a405f84a02b13ddedb86cf2840171a6c6e9470d10bb938f14914ea6191c3e783",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV7-3"
+  },
+  {
+   "id": "evolved_horn_of_the_long_winter",
+   "kind": "evolved icon",
+   "name": "Horn of the Long Winter",
+   "original": "original/Rouge lite Game - Round 4 WE-EV7-4 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV7-4 - Clean - 1254x1254.png",
+   "sha256": "598eafd4acb2dfae1ae906bf0d5ffd9c15b44b971c327c7750f30314cb38cc20",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV7-4"
+  },
+  {
+   "id": "evolved_hellfire_barrage",
+   "kind": "evolved icon",
+   "name": "Hellfire Barrage",
+   "original": "original/Rouge lite Game - Round 4 WE-EV8-1 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV8-1 - Clean - 1254x1254.png",
+   "sha256": "2cc3ccd758fedaac4ff295d58301915a353eab1c3607ef962b0f292409dd99c6",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV8-1"
+  },
+  {
+   "id": "evolved_pyre_of_kings",
+   "kind": "evolved icon",
+   "name": "Pyre of Kings",
+   "original": "original/Rouge lite Game - Round 4 WE-EV8-2 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV8-2 - Clean - 1254x1254.png",
+   "sha256": "814b09c46abff940d90647b91cc16b8e57f1c0cf27a8a5628e430dbc7725288b",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV8-2"
+  },
+  {
+   "id": "evolved_doom_bell",
+   "kind": "evolved icon",
+   "name": "Doom Bell",
+   "original": "original/Rouge lite Game - Round 4 WE-EV8-3 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV8-3 - Clean - 1254x1254.png",
+   "sha256": "34cbd4bc99de806d117b8168ebc78f7c1918832b869baad325e23b6f9bb7d0f0",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV8-3"
+  },
+  {
+   "id": "evolved_wyrd_stones",
+   "kind": "evolved icon",
+   "name": "Wyrd Stones",
+   "original": "original/Rouge lite Game - Round 4 WE-EV8-4 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV8-4 - Clean - 1254x1254.png",
+   "sha256": "5cf647e9d27108f8bca30aee9384d4b26169aedadde548f1659da4c66b13f7cd",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV8-4"
+  },
+  {
+   "id": "evolved_wildfire_volley",
+   "kind": "evolved icon",
+   "name": "Wildfire Volley",
+   "original": "original/Rouge lite Game - Round 4 WE-EV9-1 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV9-1 - Clean - 1254x1254.png",
+   "sha256": "f9e7b08b0c7af9568ca59a5cc915346ad6ae9c52cdb19659b6ad9d40247046ca",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV9-1"
+  },
+  {
+   "id": "evolved_winters_crescent",
+   "kind": "evolved icon",
+   "name": "Winter's Crescent",
+   "original": "original/Rouge lite Game - Round 4 WE-EV9-2 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV9-2 - Clean - 1254x1254.png",
+   "sha256": "53bfd765ae15526fe664f4129eccc4fc113105d6382ce05e3e41548d964f708b",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV9-2"
+  },
+  {
+   "id": "evolved_maw_of_the_pit",
+   "kind": "evolved icon",
+   "name": "Maw of the Pit",
+   "original": "original/Rouge lite Game - Round 4 WE-EV9-3 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV9-3 - Clean - 1254x1254.png",
+   "sha256": "674f4409f2a8f1030b8bd43a7d6211c6dffd171bc596d0de9f034337cbce50ae",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV9-3"
+  },
+  {
+   "id": "evolved_storm_eagles",
+   "kind": "evolved icon",
+   "name": "Storm Eagles",
+   "original": "original/Rouge lite Game - Round 4 WE-EV10-1 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV10-1 - Clean - 1254x1254.png",
+   "sha256": "2154869cea80b29758df181175dfbcabcbad190f60759c02c7f5f9c10673ba94",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV10-1"
+  },
+  {
+   "id": "evolved_eye_of_dawn",
+   "kind": "evolved icon",
+   "name": "Eye of Dawn",
+   "original": "original/Rouge lite Game - Round 4 WE-EV10-2 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV10-2 - Clean - 1254x1254.png",
+   "sha256": "e70d6cfe8c84075db06407196e52ccd1a478075fe6eeb03df405c489cd31f69c",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV10-2"
+  },
+  {
+   "id": "evolved_drowned_fen",
+   "kind": "evolved icon",
+   "name": "Drowned Fen",
+   "original": "original/Rouge lite Game - Round 4 WE-EV10-3 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-EV10-3 - Clean - 1254x1254.png",
+   "sha256": "a3e993445205a951e0c2d90c30a8bd4b7eb0aae829a294ce737721468c41cc19",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-EV10-3"
+  },
+  {
+   "id": "unbroken_charge",
+   "kind": "fused icon",
+   "name": "Unbroken Charge",
+   "original": "original/Rouge lite Game - Round 4 WE-FU3-1 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-FU3-1 - Clean - 1254x1254.png",
+   "sha256": "5a94d5340f16faed8f6813ffd5c94ee3329f8ca8e15feaab3a9b64e901a521a5",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-FU3-1"
+  },
+  {
+   "id": "stormward_snares",
+   "kind": "fused icon",
+   "name": "Stormward Snares",
+   "original": "original/Rouge lite Game - Round 4 WE-FU3-2 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-FU3-2 - Clean - 1254x1254.png",
+   "sha256": "23971a12266ab804c99295c19d06e10fb8dc1a7cfb87d7fcae2502c2423f2ef9",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-FU3-2"
+  },
+  {
+   "id": "frostfire_maelstrom",
+   "kind": "fused icon",
+   "name": "Frostfire Maelstrom",
+   "original": "original/Rouge lite Game - Round 4 WE-FU3-3 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-FU3-3 - Clean - 1254x1254.png",
+   "sha256": "17307b04a2c77bf6462950f4d16ac897dd8efa50c35840935f101a281fa17dd3",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-FU3-3"
+  },
+  {
+   "id": "the_wild_hunt",
+   "kind": "fused icon",
+   "name": "The Wild Hunt",
+   "original": "original/Rouge lite Game - Round 4 WE-FU4-1 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-FU4-1 - Clean - 1254x1254.png",
+   "sha256": "69aa54b89e67cacda054d4c81268c9464a2d6af5361c08beeb0b401d14f70cbf",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-FU4-1"
+  },
+  {
+   "id": "cathedral_of_dawn",
+   "kind": "fused icon",
+   "name": "Cathedral of Dawn",
+   "original": "original/Rouge lite Game - Round 4 WE-FU4-2 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-FU4-2 - Clean - 1254x1254.png",
+   "sha256": "434643a909792064cee9d4e18fdf6100f63b998583f9f7aaa146d30a354da9a1",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-FU4-2"
+  },
+  {
+   "id": "comet_flail",
+   "kind": "fused icon",
+   "name": "Comet Flail",
+   "original": "original/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png",
+   "from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 WE-FU4-3 - Clean - 1254x1254.png",
+   "sha256": "7272d401f39036be64d6a42933a484dba6c49583f80e6a459b6aefda50226bcc",
+   "box": null,
+   "join": null,
+   "status": "working pick",
+   "tile": "WE-FU4-3"
+  },
+  {
+   "id": "relic_whetstone",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "sha256": "44fb64aecbfb3318a617fbd670aa370de3b9fea1b0a78144121b5a5c3573f7f1",
+   "box": [
+    67,
+    30,
+    477,
+    403
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA1-1"
+  },
+  {
+   "id": "relic_barding",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "sha256": "44fb64aecbfb3318a617fbd670aa370de3b9fea1b0a78144121b5a5c3573f7f1",
+   "box": [
+    628,
+    31,
+    416,
+    404
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA1-2"
+  },
+  {
+   "id": "relic_gilded_spurs",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "sha256": "44fb64aecbfb3318a617fbd670aa370de3b9fea1b0a78144121b5a5c3573f7f1",
+   "box": [
+    1153,
+    64,
+    453,
+    332
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA1-3"
+  },
+  {
+   "id": "relic_quiver",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "sha256": "44fb64aecbfb3318a617fbd670aa370de3b9fea1b0a78144121b5a5c3573f7f1",
+   "box": [
+    97,
+    464,
+    439,
+    443
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA1-4"
+  },
+  {
+   "id": "relic_hourglass",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "sha256": "44fb64aecbfb3318a617fbd670aa370de3b9fea1b0a78144121b5a5c3573f7f1",
+   "box": [
+    715,
+    483,
+    245,
+    429
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA1-5"
+  },
+  {
+   "id": "relic_grimoire",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA1 - Clean - 1672x941.png",
+   "sha256": "44fb64aecbfb3318a617fbd670aa370de3b9fea1b0a78144121b5a5c3573f7f1",
+   "box": [
+    1166,
+    499,
+    435,
+    398
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA1-6"
+  },
+  {
+   "id": "relic_reliquary",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "sha256": "6c29db7efee03456f893b1259ef95296fc25e432a6165d630a5f20d9c4013d49",
+   "box": [
+    220,
+    32,
+    192,
+    446
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA2-1"
+  },
+  {
+   "id": "relic_fletching",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "sha256": "6c29db7efee03456f893b1259ef95296fc25e432a6165d630a5f20d9c4013d49",
+   "box": [
+    652,
+    41,
+    414,
+    397
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA2-2"
+  },
+  {
+   "id": "relic_trolls_heart",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "sha256": "6c29db7efee03456f893b1259ef95296fc25e432a6165d630a5f20d9c4013d49",
+   "box": [
+    1181,
+    51,
+    402,
+    417
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA2-3"
+  },
+  {
+   "id": "relic_lodestone",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "sha256": "6c29db7efee03456f893b1259ef95296fc25e432a6165d630a5f20d9c4013d49",
+   "box": [
+    86,
+    513,
+    418,
+    381
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA2-4"
+  },
+  {
+   "id": "relic_gamblers_bones",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "sha256": "6c29db7efee03456f893b1259ef95296fc25e432a6165d630a5f20d9c4013d49",
+   "box": [
+    643,
+    513,
+    406,
+    372
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA2-5"
+  },
+  {
+   "id": "relic_scholars_crown",
+   "kind": "relic icon",
+   "name": null,
+   "original": "original/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "from": "references/drafts/round-3/clean/Rouge lite Game - Round 3 PA2 - Clean - 1672x941.png",
+   "sha256": "6c29db7efee03456f893b1259ef95296fc25e432a6165d630a5f20d9c4013d49",
+   "box": [
+    1174,
+    546,
+    443,
+    318
+   ],
+   "join": 6,
+   "status": "working pick",
+   "tile": "PA2-6"
+  }
+ ]
+}

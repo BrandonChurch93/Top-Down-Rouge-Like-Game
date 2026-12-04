@@ -1141,7 +1141,7 @@
           46.5,
           29.0
          ],
-         "part": "cap.trigger",
+         "part": "cap.trigger.wide",
          "style": "small_bold",
          "text": "LT",
          "free": true,
@@ -1207,7 +1207,7 @@
           46.5,
           29.0
          ],
-         "part": "cap.trigger",
+         "part": "cap.trigger.wide",
          "style": "small_bold",
          "text": "RT",
          "free": true,
@@ -1459,6 +1459,7 @@
  "notes": [
   "NOT APPROVED, the build's own: on the sideways_phone at Text size 100% the read-only row `Button prompts` stands on the tabs' line at its right (294 wide, the tabs 394), not on a line of its own over the list: with a line of its own the list keeps less than one row of height on this shape.",
   "P2C-193 (ad): on the sideways_phone at Text size 100% the row in hand (`Reroll`) did not stand whole in view with the room of what is drawn about it: the list stands at 5 (lst.place()).",
-  "P2C-61 (e): the capture heading's room is 323 wide at `display2` 32; every one of the 17 action names takes 1 line there; the widest, `Turn Knight Right`, asks 282.311."
+  "P2C-61 (e): the capture heading's room is 323 wide at `display2` 32; every one of the 17 action names takes 1 line there; the widest, `Turn Knight Right`, asks 282.311.",
+  "NOT APPROVED, the build's own: the 2 caps LT, RT wear the kit's wide plate `cap.trigger.wide`, as on the computer and the iPad, and not the piece `cap.trigger` the library's cap() names where the word holds in the piece (this shape at Text size 100%): the game holds no painting of the piece, so nothing would draw them. No box moves."
  ]
 }

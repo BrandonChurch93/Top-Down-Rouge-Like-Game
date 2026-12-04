@@ -2,6 +2,113 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 3, 2026, 8:57 PM MT: the lost-context check turned (O816), over the screens' rev F; O359 and O619 read
+
+THE ORDER (the lead, 6:03 and 8:26 PM MT): the build's going-on at a lost context is a fault by the plan
+(game-plan/GAME-PLAN-exact-rules.md l.195, I6); the screens' rev F (agent/screens bf45bac6, code 18f3aa6b) saves,
+pauses and holds the steps; my check is turned over that sha, the two in one trial, mine listed after it.
+THE REV: b794004301634bc7ed926d8112e67149df6d9fbe on agent/packs = b92f4a88 + main 7a5b39ce (merge cd7bf8ca)
++ the screens' 00ab6137 and bf45bac6 (merges 12eeb2f0, 5a022b2b; no conflict) + the turned check and seam 7's
+words. pipeline/PICTURE-MEMORY.tsv made anew after the merges: the same to the byte (177 pictures, peak 182.0 MB
+of 300 MB: base 103.7 MB, kept 7.1 MB, LA1 71.2 MB).
+WHAT TURNED, tests/doorways/lost-context-check.mjs, the played half only (the address a player opens):
+- at the loss the game pauses: the screen is no more the live ride's (`hud`); the rules' last input is told;
+- no step while the context is gone: the steps, the inputs and the state's hash as they stood when the page
+  had answered the loss;
+- a press made while the context is gone starts nothing (the same three still);
+- no step after the return until a press (the same three still);
+- the pictures load again: what is seen after the return, before any press, is not one flat colour;
+- after one fresh press (Pause's Resume) the steps advance by more than the press's own step, the hash moves,
+  and the run's record played again headless meets every checkpoint and ends at the page's state.
+The lines before ("the run goes on while the context is gone", "the steps advance" with no press) are gone:
+they asked what the plan forbids. THE DRIVEN HALF IS AS IT WAS: the capture's drive is not told of the loss
+(the screens' PICK in src/app/game.ts: no player, no press, and a recording must be the same whether or not
+its card lost the context), so there the check's own steps go on and the picture is the twin's byte for byte.
+MEASURED, green with rev F, 8:25 PM MT, the built page of 12eeb2f0 + the turned file: 21 PASS, 0 FAIL: Pause at
+the loss, last input `background`, at step 284; 64 pictures asked while gone, 61 after the return, the steps at
+284 and the hash 4a591ef2219119cc throughout; the press while gone not taken; Resume taken, 284 to 609 steps,
+3 of 3 checkpoints equal.
+MEASURED, red without rev F, 8:27 PM MT, a scratch of cd7bf8ca (main 7a5b39ce, never pushed) with the turned
+file: 17 PASS, 4 FAIL, exit 1: the screen stays `hud`; the steps go 290 to 350 while gone, to 410 under the
+press, to 762 after the return.
+STATED by the screens' agent (8:21 PM MT): the check as it was, on rev F: 16 PASS, 1 FAIL ("the steps advance
+(272 to 272"). So the turned check and rev F are green only together.
+MEASURED on b7940043, niced, alone: `npm test` 8:29 to 8:49 PM MT exit 0: 756 test files passed, 0 failed;
+11,400 tests passed, 50 skipped, 9 todo, 1 expected fail; tsc 0 (the same command); `npm run build` exit 0;
+`npm run seams` 8:49 to 8:54 PM MT: PASS, 6 of 6 commands, 308.0 s; `node tests/doorways/stand-in-check.mjs`
+8:55 PM MT: 45 PASS, 0 FAIL (this tree holds the menus' cure with the screens' rev).
+NOT MEASURED: the tree after t36 lands (owed: merge main, whole run, hand in). A real card, a real phone: UNKNOWN.
+AHEAD OF THE LANDING, MEASURED 8:57 to 9:20 PM MT on a scratch (b03f31c5, parents trial/t36 3e2a662d and PACKS
+05f13acc; merged with no conflict; never pushed): the ledger made anew is the same to the byte; tsc 0; build
+exit 0; the turned check 21 PASS, 0 FAIL; `npm test`, niced, alone, exit 0: 776 test files passed, 0 failed;
+11,700 tests passed, 51 skipped, 9 todo, 1 expected fail. Told here, not handed in: the hand-in is on the
+landed main.
+O359, READ: my half is on main: the load and release of a land is measured by tests/doorways/
+picture-memory-check.mjs, which is a row of seam 8 in tools/store-seams.tsv (the gate runs it); the wired door's
+tests (tests/packs/wired-door.test.ts) are on main. LEFT: "the peak shown on the measurement's results screen"
+(STORES.md l.175). tools/probe.mjs says of that screen "the results screen is built in Phase 5": it waits on
+a screen that is not built; whose it is, is not named to me.
+O619, READ: done on main: the ledger by two holds with the kept bytes in the peak (b0e53427 in main 5c18b0b9;
+main's own 391bf78d made it anew: 177 pictures, 182.0 MB of 300 MB). The sheets' painter is told the rule
+(mail of 8:35 PM MT). UNKNOWN still: a second land beside the first; whether a land is loaded under Mount won;
+a phone.
+
+## Dec 3, 2026, 5:54 PM MT: SIGHT 1 probed: the Pause with no press is the stall rule taking the ride's own first frames
+
+THE PROBE: tests/doorways/self-pause-probe.mjs (`node tests/doorways/self-pause-probe.mjs [--window=<name>]
+[--rides=<n>] [--seconds=<n>]`; in no list of the gate; exit 0 either way; rows in out/work/self-pause/probe.json).
+The built page as a person opens it, one press (`menu.title.ride`), then NOTHING is sent to the page. It keeps
+every event of the window and the document a pause can come from (blur, focus, resize, visibilitychange,
+pagehide, pageshow, pointer, touch, key, wheel, gamepad, the canvas' context lost, the visual viewport), every
+message and lock of the profile's claim, the rules' inputs (window.game.replay().inputs) and each frame's gap.
+MEASURED 5:51 to 5:53 PM MT on cf13fb19 (main fc03d98d's game code), the software card, 3 rides a window:
+12 of 12 rides laid Pause with no press, in all four windows, 1.35 to 2.33 s after the HUD was first laid, at
+step 7 or 8 of the ride. (5:50 PM, upright phone alone, 3 of 3: 6.12 s at step 1, 2.35 s at step 8, 1.58 s at
+step 7.)
+WHAT THE PAGE WAS SENT BEFORE IT: nothing. From the ride's beginning on: 0 events of any kind above (no blur,
+no resize, no visibility change, no pointer, no key, no message of the claim); document.hasFocus() true and
+document.hidden false at every frame; the window's size unchanged.
+WHAT THE RULES TOOK: `focusLost`, and nothing else, at tick 6 or 7 (and a second at tick 13 or 14 in 11 of 12).
+THE FRAMES: the land enters (the HUD laid, 0 steps, gaps of 17 ms); then one frame with a gap of 167 to 300 ms
+that runs 6 steps; then ONE FRAME WITH A GAP OF 667 TO 1033 MS; the next frame shows Pause. By window the long
+gap: wide 667 to 767 ms, iPad 950 to 1033 ms, phone upright 867 ms, phone sideways 883 to 933 ms.
+THE CAUSE, READ IN THE CODE: src/app/core.ts l.1113 `if (f.stalled) focusLost();` (the accumulator's `stalled`,
+src/sim/loop/accumulator.ts: a frame longer than the stall length while pause_on_focus_loss is on; the length
+is frameStallPauseS(), the plan's game-plan/BALANCE-feel.md l.412: "Any single frame stall longer than `0.50 s`
+(or tab/app backgrounding) triggers `pause_on_focus_loss = on`"). So the rule does what the plan says; what it
+takes for a stall is the ride's own second painted frame after the land is entered.
+UNKNOWN: why that frame is long (my reading, not measured: the first drawing of the land's pictures, uploaded
+by the software card; LA1 is 71.2 MB loaded by the ledger); whether a real card or a real phone is over the
+stall length there. The capture mode's rides are driven by the capture's clock, so the stored and judged rides
+do not meet it (STATED by the code's shape, not measured here).
+THE EARLIER WORDS, CORRECTED: at 5:07 PM I wrote "never seen in the wide window" and "intermittent"; that was
+on the scratch with the screens' rev and the check's own presses. With no press at all, on main's code, it is
+every ride in every window.
+
+## Dec 3, 2026, 5:48 PM MT: main fc03d98d merged; the whole run; the check on what trial t35 holds
+
+THE REV: cf13fb19d4b0b9a66f2ac55ad8fed07a505b064c = a7ac1341 (the stand-in check, seam 8's words, the report)
+merged with main fc03d98d01b52e31504c22ee233e30c3a0caebb0. The merge had no conflict. The made file
+pipeline/PICTURE-MEMORY.tsv was made anew after it (`node src/app/doorways/picture-memory.mjs`) and came out the
+same to the byte: 174 pictures, peak 179.6 MB of 300 MB (the base 101.3 MB, the kept bytes 7.1 MB, LA1 71.2 MB).
+MEASURED on cf13fb19, 5:25 to 5:44 PM MT, niced, alone: `npm test` exit 0: 708 test files passed, 0 failed;
+10,838 tests passed, 46 skipped, 13 todo, 1 expected fail; tsc 0 (the same command); `npm run build` exit 0;
+`npm run packs` 56 of 56 in 9 files.
+BEFORE IT, MEASURED 5:06 to 5:24 PM MT on a scratch (fd2e2bf0, parents 4b4e26d0 [trial/t34 5e001e6f + PACKS
+b0e53427] and a7ac1341, never pushed): the same counts, exit 0. It is on the base before main moved, so it is
+told here and not handed in.
+THE CHECK ON WHAT T35 HOLDS, MEASURED 5:45 to 5:47 PM MT on a scratch (808906ee, parents cf13fb19 and the
+screens' rev B 0d2ba88c, merged with no conflict, never pushed; `npm run build` exit 0):
+`node tests/doorways/stand-in-check.mjs` 45 PASS, 0 FAIL. In each window and each ride: 0 files asked again
+(54 at the page's first load); 0 frames of the Main menu with a stand-in; the waiting seen for 1 frame, laid
+defeat/defeat_standard, 0 controls. The menu's first frame after the press (ms), ride 1 / ride 2: wide 2305 /
+1462, iPad 3136 / 2473, phone upright 2774 / 1352, phone sideways 2618 / 1631. These are longer than at 5:04 PM
+(989 to 2033 ms on screens-3 74d5133f); the cause is UNKNOWN (one run each, the software card); a real card is
+UNKNOWN.
+NOT DONE: the check is in no list of the gate. On main fc03d98d alone it would be red, for main holds the
+release and not the cure. One row for it in tools/store-seams.tsv (seam 8) is a rev of its own after the cure is
+on main.
+
 ## Dec 3, 2026, 5:07 PM MT: the stand-in check of O732, green with the cure, red without it
 
 THE FILE: tests/doorways/stand-in-check.mjs (`node tests/doorways/stand-in-check.mjs`; `trace` tells each step's
