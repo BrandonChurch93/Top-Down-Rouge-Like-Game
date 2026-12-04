@@ -6,6 +6,39 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LAND RULES 7-8 rev 21 (on agent/land-rules-78), Dec 4, 2026, 5:17 AM MT: the Huntsman's step and the cue that listens for it (the sound's finding on L078), one test; rev 20 (the kept copy) stands on a branch of its own
+
+On rev 19 (b970e87e, TAKEN for t39 by the lead's mail of 4:46 AM MT, with its three picks; O1029 RULED there:
+"KEEP, your pick, nothing built"). One commit of work, 00e9a2c5: tests/sim/enemies/glamour.test.ts alone.
+
+- THE FINDING (the lead's mail of 4:50 AM MT, from the sound's agent, the map's row O758, STATED): "the
+  Huntsman's L078 line has no sender: copyStep is sent at src/sim/enemies/glamour.ts l.409 alone, for the
+  three regular carriers". That was main as it stood: the rule named the three regulars alone.
+- THE ANSWER, MEASURED: the sender is that same line of the rule's `start`, for every carrier, and since rev
+  18 the Huntsman is one; his hand reaches it through the frame (Host.ruleStart; the elites' side). No line
+  of src moved. One test pins it from the rule's side ("the Huntsman of the Glade's step says the word once,
+  by his own number and his body's id, and one line of the data's cues listens for that body's step"): the
+  rule's start, asked as his hand asks it with his copy whole, says `copyStep` once with his id and his
+  body; exactly one cue of the data's lines listens for `<his body>|copyStep`, and it is the cue of the three
+  regulars' step (l.601, "the same ... cues"). No id of a cue is typed.
+  RED CONTROL, 1 of 1: with his name taken out of the rule by a throwaway edit (main's state) the test is
+  red; with rev 18's line it is green. glamour.test.ts: 52 green, 1 todo. Told to the elites' agent in one
+  mail (4:52 AM MT): the line is mine, nothing for it to build; its own test of the pair measures the same.
+- MEASURED, ALONE (nothing beside it on this machine), on 00e9a2c5 (rev 21 on main 20f1bbd5): the whole
+  `npm test` (tsc first, exit 0) from 4:51:45 to 5:16:02 AM MT, exit 0: 865 files of 865, 12,937 tests:
+  12,871 passed, 6 expected fail, 0 failed, 51 skipped, 9 todo. `npm run build` after it: exit 0.
+- REV 20, NOT HANDED IN YET: branch agent/land-rules-78-keep 4d3e4430 (on rev 19): the rule's `keep: KEY`
+  (l.598, "No second copy ... boss withdrawal"; ENEMIES-bosses.md l.71) and two tests in the todo's place.
+  It is one side of a pair with the enemies' `LandRule.keep` (agent/enemies-t39, not on main) and does not
+  compile alone on main. RED FIRST, 2 of 2, on a scratch never pushed (the tests with the enemies' b2b5c9d3,
+  before the rule's word: [17, 'copy'] for [0, 'over'] in both); with the word and the elites' 625ab109 on
+  that scratch at 4:48 AM MT: tsc exit 0; glamour.test.ts, the elites' two pair files, the enemies'
+  rule-keep.test.ts and the director's kept-note.test.ts: 5 files, 78 passed, 0 failed, 1 skipped.
+  (Without the elites' 625ab109 that union's tsc names one line, src/sim/enemies/elites/play.ts l.1005, a
+  hazard's shape with a hole: not mine, and mended on the elites' branch.)
+  A whole run of it was begun at 4:48:30 AM MT and STOPPED BY ME at 4:49:21 AM MT, unfinished, when the
+  lead's line on L078 came: no count of it stands. Its whole run follows this entry's push.
+
 ## LAND RULES 7-8 rev 19 (on agent/land-rules-78), Dec 4, 2026, 4:37 AM MT: on the landed main (t38, 20f1bbd5); my readers of a hazard's shape take a shape with a hole; HANDED IN for t39
 
 On rev 18b (92451843, its whole run in the entry below). Two commits of work and one merge: c25dbeb3 (rev 19's
