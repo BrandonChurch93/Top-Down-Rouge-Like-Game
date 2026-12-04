@@ -4,6 +4,37 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 24, THE PIECES CUT: the two chests from the front, the divider's arm and star, the field as nine slices (7:57 to 8:18 AM MT, Dec 4, 2026; written 8:18 AM MT)
+
+The lead's order of 7:57 AM MT: "BUILD KIT 24 NOW on your branch, red first ... tsc and your quick list. NO whole run yet." No whole run was made; no take was made. The long account is `assets-src/ui-kit/RECIPE.md`, KIT 24.
+
+RED FIRST, MEASURED 8:10:56 AM MT: `npx vitest run tests/world/kit/ui_kit.offered.test.ts`, the file written before a piece, a bind or a row stood: 4 failed, 1 passed. Two reds more on the way, each found by the test and mended in the maker or the test's reading: 3,537 px at alpha 250 to 254 left by the reduction of the closed chest (the maker lifts once more after it); the field's rim held against the wrong layout's line (2.5; the PICK names the 2.0 one). The kit's folder at 8:14:06 AM MT: 2 failed (the hold test's "awaited and named" and the taken list of `ui_kit.test.ts`, both true: the new rows are awaited by a stand-in's note and name takes), 95 passed, 1 expected fail; both tests now read the new rows.
+
+WHAT IS BUILT
+- `assets-src/ui-kit/pieces/make.py`: `lifted` (alpha 250 to 254 made whole, no other px touched), `body` (the waist read on the picture), `chests` (one canvas width, the wider-bodied take reduced once, the body centred, the foot flush), `divider` (arm, star on the take's whole drawn rows), `caps` (read on the arm).
+- The pieces `assets-src/ui-kit/pieces/chest.front.closed.png` 1098 x 685, `chest.front.open.png` 1098 x 906, `divider.arm.png` 961 x 155, `divider.star.png` 143 x 155 (bytes and sha256: RECIPE.md, KIT 24).
+- `assets-src/ui-kit/binds.json`: five rows, all `not approved`: the two chests (pieces), `divider.arm` (plate, caps [6, 17]), `divider.star` (piece), `well.art.field` (frame, slice 30/37/30/37, `slice_pt` 6, `middle: "own"`, bound to `well.art`'s own file: `copy_of well.art`, no new picture). `assets-src/ui-kit/bands/bands.json`: the row `well.art.field`, not read, names no band.
+- `pipeline/art/ui_kit.mjs`: `OFFERED` (a name, and the beginnings of the stand-ins' notes it is offered for; the screens that wait are read from the carried layouts into `awaited_by`), `BOUND_KINDS` (a bind may be a plate or a frame).
+- `tests/world/kit/ui_kit.offered.test.ts` (5 tests, the suite's limit `READS_MS`); `ui_kit.hold.test.ts` and `ui_kit.test.ts` read the offered rows.
+- `ASSETS.md`: one row (l.426) that follows the three rows of the takes; those three now say what was true when they were written. `RECIPE.md`: the Takes' rows and the section KIT 24.
+
+MEASURED (8:17 to 8:19 AM MT, on the tree that is committed, nothing beside it on this machine)
+- The quick list (`npx vitest run tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts tests/doorways/rights.test.ts tests/tools/marks.test.ts tests/ui/paint-well.test.ts tests/ui/paint-fill-rows.test.ts tests/ui/compose-well.test.ts tests/ui/bar-amount.test.ts`): 19 of 19 files passed, 207 tests passed, 1 expected fail, 0 failed, 26.01 s (8:18:38 to 8:19:06 AM MT; the report's own words were the only file written after it). The run before it, 8:17:13 to 8:17:40 AM MT: the same counts, 25.50 s.
+- `npx tsc --noEmit`: exit 0.
+- `node tools/marks.mjs`: PASS, 402 pictures read, 402 named by a row, 0 with no row.
+- `python3 assets-src/ui-kit/pieces/make.py --check`: 12 checked, 0 faults. `python3 assets-src/ui-kit/bands/make.py --check`: 17 frames, 7 read, 10 not read (9 name no band), whole. `node pipeline/art/ui_kit.mjs --check`: 201 parts on 197 pictures, 7 by code, 0 lacking, 202 files, 28,056,491 bytes, whole (at 584c2519: 196 parts on 193 pictures, 198 files, 24,647,101 bytes).
+- The pieces: both chests' waists 1001 px, middle at 548.5 of 1098, foot on the last row; 0 px at alpha 250 to 254 in all four pieces. The register: `chest.front.closed` awaited by chest; `chest.front.open` by chest, teach_captions; `divider.arm` and `divider.star` by boss_warning, chest, teach_captions; `well.art.field` by chest, teach_captions; all held `run`.
+- NOT MEASURED: `npm test` whole, `npm run build` (the lead: no whole run yet). No still of a screen: no layout names these parts.
+
+FOR THE SCREENS' AGENT (G), computed from the painter's rules, not built:
+- The chests in today's boxes (wide window: `chest, closed` 430 x 286.5, `chest, open` 344 x 269): the closed one is bound by the width (scale 0.392, body 392 px), the open one by the height (scale 0.297, body 297 px): the bodies differ 1.32 times. One scale needs the open chest's box 430 wide and about 355 high. A box that grows is a departure from the planning's layout: the manager's, in one line, before it is built (the lead, 7:57 AM MT). Not mine, not built.
+- The divider: three elements in the rule's box, `divider.arm`, `divider.star`, `divider.arm` with `flip: "h"`; the star's box is the box's height times 143 / 155 wide, each arm takes half the rest. A rule's box 1 unit high (the boss's warning) draws it 1 px high.
+- The field: `well.art.field` with the element's own `slice_pt`, about three times its line, where the line is not 2.0 (READ in the layouts: 1.0 to 3.0).
+- Layouts on other screens name the kit's first `divider` (status `fault`) with no stand-in's note: untouched, not counted as waiting.
+
+NOT DONE: the field's states `chosen` and `locked` (after it); the whole run and the hand-in as KIT 24 (at the landing mail); a second take of anything (none allowed).
+
+
 ## THE OPEN CHEST'S LOOK, one take (7:47 to 7:55 AM MT, Dec 4, 2026; written 7:55 AM MT)
 
 The lead's mail of 7:47 AM MT on the looks (e8082e03), RULED: (a) the divider: KEEP take 1, no second take; mend by script, the whole divider as three parts in one box (the star at the box's height, each arm laid along to the box's end at the thickness the box's height gives it), `divider.arm` as its own piece; (b) the chest: KEEP take 1 as the working look, the open chest with it passed in, 1 take; the alpha lifted when it is cut as a piece, by script; (c) the row `well.art.field`, a frame with a filled centre; (d) `chest.front.closed` and `chest.front.open` as pieces of the kit. THE ORDER: the open chest's look, then KIT 24 with these rows when the gates have landed and he names the main; the field's states after it. NOT A REV OF THE KIT: no part, no row of the register, no bind, no file of the game changed.

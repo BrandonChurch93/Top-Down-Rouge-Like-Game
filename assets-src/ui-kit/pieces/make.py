@@ -22,8 +22,29 @@ A CUT piece (`cut`, the Defeat art; the lead's order of Dec 3, 2026, 8:14 PM MT)
 box of the picture Brandon picked (`take`, its byte copy under original/picked/), pixel for pixel: no pixel
 is made, scaled or repainted. The boxes are those of cut B of the working sheet (proof_defeat_art.py,
 KNIGHT_AND_SWORD and KNIGHT with that script's 7 px above and below; READ on the picture, RECIPE of the sheet).
+THE TWO CHESTS SEEN FROM THE FRONT (`chest`, KIT 24; the lead's words of Dec 4, 2026, 7:47 and 7:57 AM MT: "The
+alpha is lifted when it is cut as a piece, by script, and the cut says so"; "both cut on canvases of one width,
+the body at one scale, the open one taller by its lid"). Each take: (1) ITS ALPHA IS LIFTED: the tool leaves the
+inside of a shape at an alpha of 250 to 254 (the open take holds no pixel at 255 at all, MEASURED, RECIPE.md),
+and every pixel that near whole is made whole (step (2) above, the same rule); (2) cut to its drawn box; (3) the
+body is measured on the picture (`body`: its waist, the narrowest row between the feet's widest row and the
+picture's widest row, and the middle of that row), and the take whose body is the wider is reduced once, whole
+(Lanczos, on colour times alpha), so that the two waists are one width, and its alpha lifted once more by the
+same rule (the reduction leaves pixels that near whole at the shape's edge): no picture is enlarged; (4) each is laid
+on a clear canvas of one width for both, its waist's middle on the canvas's middle, its foot on the canvas's
+foot, no clear row under it: laid in two boxes of one width that stand on one line, the body is at one place
+and one scale, and the open chest is the taller by its lid. No pixel is repainted.
+THE DIVIDER'S PARTS (`divider`, KIT 24; the lead's words of 7:47 AM MT: "offer the whole divider as three parts in
+one box, the star at the box's height, each arm laid ALONG to the box's end at the thickness the box's height
+gives it"). The take holds an arm, the star and an arm, with clear columns between (read here, not typed). Each
+part is a box of the take, pixel for pixel but for the lifted alpha, on the take's whole drawn rows, so that an
+arm is as high a picture as the star and a box of the rule's height gives it its own thickness beside the star:
+`star` the star's columns, as it stands; `arm` the left arm's columns and the clear columns up to the star (the
+gap the take leaves there is the arm's own, so the three boxes of a rule abut). The right arm is the same piece
+mirrored by the layout (`flip`, src/ui/compose.ts l.821): no second picture is made. Nothing is scaled.
 A piece is bound to its name in binds.json only after the lead has seen its take.
-Needs Pillow; a piece with `line_of` needs numpy and scipy too. Reads no clock and no random number.
+Needs Pillow; a piece with `line_of`, a chest and a part of the divider need numpy (`line_of` scipy too). Reads
+no clock and no random number.
 """
 import io, os, sys
 from PIL import Image
@@ -76,7 +97,18 @@ PIECES = {
     # picked picture in its own px, no number of the game. NOT APPROVED: a working picture.
     'art.defeat.knight.sword.png': {'take': PICKED, 'cut': (50, 418, 460, 612)},
     'art.defeat.knight.png': {'take': PICKED, 'cut': (50, 418, 460, 559)},
+    # KIT 24. The chest seen from the front, closed and open: take 1 of each, KEPT AS WORKING LOOKS by the lead's
+    # words of Dec 4, 2026, 7:47 and 7:57 AM MT, NOT APPROVED (the faults: binds.json and RECIPE.md). The two are
+    # made together (`chests`): one width, the body at one scale.
+    'chest.front.closed.png': {'take': 'original/takes/chest_closed_t1.png', 'chest': True},
+    'chest.front.open.png': {'take': 'original/takes/chest_open_t1.png', 'chest': True},
+    # KIT 24. The pointed divider's parts: take 1, KEPT by the lead's word of 7:47 AM MT ("KEEP take 1, no second
+    # take ... MEND BY SCRIPT"), NOT APPROVED.
+    'divider.arm.png': {'take': 'original/takes/divider_t1.png', 'divider': 'arm'},
+    'divider.star.png': {'take': 'original/takes/divider_t1.png', 'divider': 'star'},
 }
+# A pixel more than half there is of the shape: what a row's or a column's width is counted by.
+HALF = 127
 
 
 def line(im):
@@ -92,7 +124,93 @@ def line(im):
     return 2 * float(np.median(deep[ridge])) / (int(ys.max()) - int(ys.min()) + 1)
 
 
+def png(im):
+    out = io.BytesIO()
+    im.save(out, 'PNG', optimize=False, compress_level=9)
+    return out.getvalue(), im.size
+
+
+def lifted(im):
+    """The picture with its alpha lifted: every pixel as near whole as the tool leaves an inside is made whole."""
+    im = im.convert('RGBA')
+    im.putalpha(im.getchannel('A').point(lambda v: 255 if v >= WHOLE else v))
+    return im
+
+
+def drawn(im):
+    """The picture cut to its drawn box."""
+    return im.crop(im.getchannel('A').point(lambda v: 255 if v > DRAWN else 0).getbbox())
+
+
+def body(im):
+    """A chest's body, measured on the picture cut to its drawn box: (the waist's width, the waist's middle from
+    the picture's left side). A row's width is from its first to its last pixel of the shape. From the foot up
+    the rows widen over the feet's plates, narrow to the body's wall and widen again to the corner plates under
+    the lid: the waist is the narrowest row between the feet's widest row (the widest of the lower half of the
+    way up to the picture's widest row) and the picture's widest row."""
+    import numpy as np
+    a = np.array(im.getchannel('A')) > HALF
+    first = np.where(a.any(axis=1), a.argmax(axis=1), 0)
+    last = np.where(a.any(axis=1), a.shape[1] - 1 - a[:, ::-1].argmax(axis=1), -1)
+    wide = last - first + 1
+    foot = len(wide) - 1
+    widest = int(wide.argmax())
+    feet = widest + (foot - widest + 1) // 2 + int(wide[widest + (foot - widest + 1) // 2:].argmax())
+    waist = widest + 1 + int(wide[widest + 1:feet].argmin())
+    return int(wide[waist]), (int(first[waist]) + int(last[waist]) + 1) / 2
+
+
+def chests():
+    """The two chests, by name: one canvas width, the body at one scale and in the canvas's middle, the foot on
+    the canvas's foot."""
+    import math
+    cut = {name: drawn(lifted(Image.open(os.path.join(SRC, spec['take'])))) for name, spec in PIECES.items() if spec.get('chest')}
+    narrow = min(body(im)[0] for im in cut.values())
+    for name, im in cut.items():
+        k = narrow / body(im)[0]
+        # (Lifted once more after the reduction: a pixel the reduction leaves that near whole is made whole too.)
+        if k < 1: cut[name] = drawn(lifted(im.convert('RGBa').resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS).convert('RGBA')))
+    half = max(math.ceil(max(body(im)[1], im.width - body(im)[1])) for im in cut.values())
+    out = {}
+    for name, im in cut.items():
+        clear = Image.new('RGBA', (half + half, im.height), (0, 0, 0, 0))
+        clear.paste(im, (round(half - body(im)[1]), 0))
+        out[name] = clear
+    return out
+
+
+def divider(spec):
+    """A part of the divider: a box of the take on its whole drawn rows, its alpha lifted, nothing scaled."""
+    import numpy as np
+    im = lifted(Image.open(os.path.join(SRC, spec['take'])))
+    a = np.array(im.getchannel('A')) > DRAWN
+    rows = np.where(a.any(axis=1))[0]
+    cols = a.any(axis=0)
+    # The runs of drawn columns: an arm, the star, an arm.
+    edges = np.flatnonzero(np.diff(np.concatenate(([0], cols.astype(np.int8), [0]))))
+    runs = list(zip(edges[::2], edges[1::2]))
+    if len(runs) != 3: raise SystemExit(f'pieces: {spec["take"]} holds {len(runs)} runs of drawn columns, not an arm, the star and an arm')
+    (arm, _), (star, star_end), _ = runs
+    box = {'arm': (arm, star), 'star': (star, star_end)}[spec['divider']]
+    return im.crop((int(box[0]), int(rows[0]), int(box[1]), int(rows[-1]) + 1))
+
+
+def caps(im):
+    """An arm's caps, read on the piece: (the pointed tip, the notched end with the gap to the star), in px along
+    the piece. A column's thickness is its count of pixels of the shape. The tip: up to the last column of the
+    first half whose thickness is more than one px off its neighbour's (the tip rounds there). The end: all that
+    lies after the last column of the arm's greatest thickness. Between the two the arm is a plain taper."""
+    import numpy as np
+    t = (np.array(im.getchannel('A')) > HALF).sum(axis=0).astype(int)
+    steps = np.abs(np.diff(t))
+    tip = int(np.flatnonzero(steps[: len(t) // 2] > 1).max()) + 1
+    end = len(t) - 1 - int(np.flatnonzero(t == t.max()).max())
+    return tip, end
+
+
 def make(spec):
+    if spec.get('chest'): return png(CHESTS[spec['take']])
+    if spec.get('divider'): return png(divider(spec))
     if spec.get('cut'):
         im = Image.open(os.path.join(SRC, spec['take']))
         im = im.crop(spec['cut'])
@@ -122,9 +240,15 @@ def make(spec):
     return out.getvalue(), im.size
 
 
+CHESTS = {}
+
+
 def main():
     check = '--check' in sys.argv[1:]
     faults = 0
+    made = chests()
+    for name, spec in PIECES.items():
+        if spec.get('chest'): CHESTS[spec['take']] = made[name]
     for name, spec in PIECES.items():
         data, size = make(spec)
         path = os.path.join(HERE, name)
@@ -134,6 +258,8 @@ def main():
         else:
             open(path, 'wb').write(data)
         print(f'pieces: {name} {size[0]} x {size[1]} from {spec["take"]}')
+        if spec.get('chest'): print(f'pieces: {name}: its waist {body(made[name])[0]} px wide, its middle at {body(made[name])[1]} of {size[0]}')
+        if spec.get('divider') == 'arm': print(f'pieces: {name}: its caps {caps(divider(spec))} px (the tip, the end with the gap)')
     if check: print(f'pieces: {len(PIECES)} checked, {faults} faults')
     sys.exit(1 if faults else 0)
 

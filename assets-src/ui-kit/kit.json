@@ -3072,6 +3072,82 @@
       ],
       "sha256": "997a3c0b0b0cb8022d04f22de35583f988ba606a4c6673f0dd0075ceae725b00"
     },
+    "chest.front.closed": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 24. The chest seen from the front, closed: a WORKING LOOK, NOT APPROVED, OFFERED to Brandon (the lead's words of Dec 4, 2026, 7:47 and 7:57 AM MT: \"KEEP take 1 as the working look\"; \"KEEP open take 1 as a working look. No second take now. Its row says OFFERED to Brandon, not approved\"). The kit holds no chest seen from the front and the record no row of one; the carried layouts name a file that is not there (art/cache/standin_chest_front_closed.webp, `STAND-IN ... until the kit has a front-view chest`), so the game draws no chest. Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call). The piece is made from the take by pieces/make.py, with the open chest: ITS ALPHA IS LIFTED BY THE SCRIPT (the tool leaves the inside at an alpha of 250 to 254; every pixel that near whole is made whole), it is cut to its drawn box, and the two are brought to one body: the take whose body is the wider is reduced once, whole, so that the two waists are one width (and its alpha lifted once more), and each is laid on a clear canvas of one width, its body in the middle, its foot on the canvas's foot; the open one is the taller by its lid. No pixel is repainted. The faults Brandon may see: a painted look of the tool's, not the hand of the Round 5 painting; the keyhole plate is a sunburst of the tool's own. Offered ahead of the layouts (ui_kit.mjs, OFFERED): no layout names it yet; the boxes are the planning's layouts and the screens' agent's to lay.",
+      "original": "pieces/chest.front.closed.png",
+      "take": "original/takes/chest_closed_t1.png",
+      "take_sha256": "8d5c53f69f5b2d4c3447ddb015367811d6a3f7db127e075fc8aaee58e5abc01f",
+      "size": [
+        1098,
+        685
+      ],
+      "sha256": "6a16eb326dd440972d8cdc574bb9730f7ce1711c7051707403eefeb063ab8153"
+    },
+    "chest.front.open": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 24. The chest seen from the front, open: a WORKING LOOK, NOT APPROVED, OFFERED to Brandon (the lead's words of Dec 4, 2026, 7:47 and 7:57 AM MT: \"KEEP take 1 as the working look\"; \"KEEP open take 1 as a working look. No second take now. Its row says OFFERED to Brandon, not approved\"). The kit holds no chest seen from the front and the record no row of one; the carried layouts name a file that is not there (art/cache/standin_chest_front_open.webp, `STAND-IN ... until the kit has a front-view chest`), so the game draws no chest. Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call). The piece is made from the take by pieces/make.py, with the closed chest: ITS ALPHA IS LIFTED BY THE SCRIPT (the tool leaves the inside at an alpha of 250 to 254; every pixel that near whole is made whole), it is cut to its drawn box, and the two are brought to one body: the take whose body is the wider is reduced once, whole, so that the two waists are one width (and its alpha lifted once more), and each is laid on a clear canvas of one width, its body in the middle, its foot on the canvas's foot; the open one is the taller by its lid. No pixel is repainted. THE FAULT the lead names (7:57 AM MT): the open lid has a gold rim all round where the closed take's lid is banded in iron, so the lid changes its metal as it opens. Offered ahead of the layouts (ui_kit.mjs, OFFERED): no layout names it yet; the boxes are the planning's layouts and the screens' agent's to lay.",
+      "original": "pieces/chest.front.open.png",
+      "take": "original/takes/chest_open_t1.png",
+      "take_sha256": "4bc8f3fa57e6279f6396dcfaa77aba6f150bbbd0f1e2ec2088ebda3e27a473d9",
+      "size": [
+        1098,
+        906
+      ],
+      "sha256": "0059ba84da451bfd7cf86440f2289fa188ade1f26e3772411985741f5f52aeb9"
+    },
+    "divider.arm": {
+      "kind": "plate",
+      "status": "not approved",
+      "bound": "KIT 24. The pointed divider's arm: a WORKING LOOK, NOT APPROVED (the lead's words of Dec 4, 2026, 7:47 AM MT: \"KEEP take 1, no second take ... MEND BY SCRIPT, no take: offer the whole divider as three parts in one box, the star at the box's height, each arm laid ALONG to the box's end at the thickness the box's height gives it, so the rule fills its box's width and never stands taller than it ... divider.arm as its own piece: yes\"; and of 7:57 AM MT: \"the arm a plate, the star a piece, the whole laid arm, star, arm mirrored in the rule's box by the layout; no new kind\"). The kit's first divider stands with the status `fault` and the carried layouts of the chest, of the lessons and of the boss's warning hold a stand-in for the redrawn one (`STAND-IN: divider ...`). Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call) holds an arm, the star and an arm. The piece is made from the take by pieces/make.py: the left arm's columns and the clear columns up to the star (the gap the take leaves there is the arm's own, so the boxes abut), on the take's whole drawn rows, so that it is as high a picture as the star; pixel for pixel but for the alpha, LIFTED BY THE SCRIPT (250 to 254 made whole); nothing scaled. A PLATE: its height fills the box, the caps keep their shape and the taper between is laid along. `caps` are read on the piece and held to it by a test (the pointed tip; the notched end with the gap). The right arm is this piece mirrored by the layout (`flip`); no second picture is made. Offered ahead of the layouts (ui_kit.mjs, OFFERED): no layout names it yet; the three boxes of a rule are the screens' agent's to lay.",
+      "caps": [
+        6,
+        17
+      ],
+      "original": "pieces/divider.arm.png",
+      "take": "original/takes/divider_t1.png",
+      "take_sha256": "dec9cde8c7a0d159237bba2bc994d3d4b46796966ceddbfe4d95b2f960fc2dbb",
+      "size": [
+        961,
+        155
+      ],
+      "sha256": "8d7a41657d7a3c9efc1c706b0a08cad3447654ac2e6f7486d25cb5e9cd17306f"
+    },
+    "divider.star": {
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "KIT 24. The pointed divider's star: a WORKING LOOK, NOT APPROVED (the lead's words of Dec 4, 2026, 7:47 AM MT: \"KEEP take 1, no second take ... MEND BY SCRIPT, no take: offer the whole divider as three parts in one box, the star at the box's height, each arm laid ALONG to the box's end at the thickness the box's height gives it, so the rule fills its box's width and never stands taller than it ... divider.arm as its own piece: yes\"; and of 7:57 AM MT: \"the arm a plate, the star a piece, the whole laid arm, star, arm mirrored in the rule's box by the layout; no new kind\"). The kit's first divider stands with the status `fault` and the carried layouts of the chest, of the lessons and of the boss's warning hold a stand-in for the redrawn one (`STAND-IN: divider ...`). Take 1 (gpt_image_2_6_flare; the whole words of the call in RECIPE.md, written before the call) holds an arm, the star and an arm. The piece is made from the take by pieces/make.py: the star's columns on the take's whole drawn rows, as it stands; pixel for pixel but for the alpha, LIFTED BY THE SCRIPT (250 to 254 made whole); nothing scaled. Offered ahead of the layouts (ui_kit.mjs, OFFERED): no layout names it yet; the three boxes of a rule are the screens' agent's to lay.",
+      "original": "pieces/divider.star.png",
+      "take": "original/takes/divider_t1.png",
+      "take_sha256": "dec9cde8c7a0d159237bba2bc994d3d4b46796966ceddbfe4d95b2f960fc2dbb",
+      "size": [
+        143,
+        155
+      ],
+      "sha256": "a3cbeb07739fe6cb731aa671f3ea418f21b33f9fd77d2631c74316ed028c6c30"
+    },
+    "well.art.field": {
+      "kind": "frame",
+      "status": "not approved",
+      "bound": "KIT 24. The picture's field as nine slices: the kit's own redrawn well.art (references/kit/parts/redraw/well.art.normal.png, one fixed shape, not judged), the same file, laid as a FRAME WITH ITS OWN CENTRE, NOT APPROVED as such (the lead's word of Dec 4, 2026, 7:47 AM MT, on the sheet he saw: \"THE FIELD AS NINE SLICES: YES, the row well.art.field, a frame with a filled centre, the rim as thick as the layout's line\"). Nothing is generated and no pixel is made: the picture ships once, under `well.art`, and this row says whose it is (`copy_of`). The carried layouts of the chest and of the lessons draw the field by code (`STAND-IN: well.art ... until well.art is painted as a nine-slice`). `slice` is read on the picture and held to it by a test: each slice holds its cut corner, as far as the rim's inner line does not yet run straight. `slice_pt` 6 is a PICK: the top slice (37 px) drawn 6 units high draws the rim (12 px at the sides, 14 and 15 px at the foot and the top, MEASURED) about 2 units thick, the line by code of the wide window's tile at the plain size of the words (src/ui/layouts/teach_captions/teach_first_chest_summary_computer.json, element `Greatsword picture tile`, `stroke_w` 2.0), held by the same test to half a unit. The layouts' lines differ by window and by the size of the words (1.0 to 3.0, READ): a layout whose line is another gives the element its own `slice_pt`, about three times its line (src/ui/kit-register.ts, `piece.slice_pt ?? row.slice_pt`). The states `chosen` and `locked` are not built. Offered ahead of the layouts (ui_kit.mjs, OFFERED).",
+      "slice": {
+        "left": 30,
+        "top": 37,
+        "right": 30,
+        "bottom": 37
+      },
+      "slice_pt": 6,
+      "middle": "own",
+      "source": "references/kit/parts/redraw/well.art.normal.png",
+      "original": "original/redraw/well.art.normal.png",
+      "size": [
+        564,
+        540
+      ],
+      "sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d"
+    },
     "icon.arrow": {
       "kind": "glyph",
       "by_code": true,

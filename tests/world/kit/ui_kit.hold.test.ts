@@ -9,7 +9,7 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { AWAITED, HALVES, HOLDS, LAYOUTS, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
+import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
 
 /** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
  * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
@@ -17,7 +17,7 @@ import { AWAITED, HALVES, HOLDS, LAYOUTS, OVER_A_RUN, ROOT, SRC, build, holdsOf 
  * suite of the kit's tests names it. */
 const READS_MS = 60_000;
 
-type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; awaited_by?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
+type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; awaited_by?: string[]; asked_by?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
 type El = { part?: string; state?: string; icon?: string; children?: El[] };
 type KitRow = { original?: string; take?: string; kind?: string };
 
@@ -125,7 +125,8 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
       const waits = row.awaited_by ?? [];
       if (waits.length > 0) {
         awaited += 1;
-        expect(held.askedBy.has(row.file), `${name}: awaited and named by a carried layout`).toBe(false);
+        // (KIT 24: but where the row lays another row's picture, `copy_of`: the one file is that row's too, and a layout may name that one.)
+        if (row.copy_of === undefined) expect(held.askedBy.has(row.file), `${name}: awaited and named by a carried layout`).toBe(false);
         expect(row.hold, name).toBe(waits.some((s) => run.has(s)) ? RUN : MENUS);
       } else if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
     }
@@ -139,7 +140,13 @@ describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
       // A track that is awaited holds the mask of its well as it holds its picture.
       if (row.well_mask !== undefined) expect(held.holds.get(row.well_mask), `${name}: its well's mask`).toBe(held.holds.get(row.file));
     }
-    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length);
+    // KIT 24: and every name offered ahead of its layouts (OFFERED) says who waits for it, or a carried layout names it by now.
+    for (const name of Object.keys(OFFERED)) {
+      const row = parts[name];
+      expect(row, name).toBeDefined();
+      expect((row!.awaited_by ?? []).length > 0 || (row!.asked_by ?? []).length > 0, name).toBe(true);
+    }
+    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length + Object.keys(OFFERED).length);
   });
 });
 

@@ -358,6 +358,25 @@
         9.2
       ],
       "from": "picture"
+    },
+    "well.art.field": {
+      "of": "original/redraw/well.art.normal.png",
+      "of_sha256": "686a369cf84d725a6eb140e883d3270377a008602c853ba653a00a63177f184d",
+      "size": [
+        564,
+        540
+      ],
+      "slice_pt": 6,
+      "top": 37,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": null,
+      "from": "none"
     }
   }
 }
