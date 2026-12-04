@@ -2,7 +2,7 @@
 // section 5). The Store's binder names the place of each kind's preview (`previewPlaces()`, src/ui/binders/
 // store.ts: a weapon in the medallion, a look on the plinth) and reads the place a file holds from the file's
 // own parts (`previewOn`). This test holds what the pack pages lay (src/packs/bind.ts) against both.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import catalogue from '../../src/data/catalogue.json';
 import { KINDS, kindKey } from '../../src/packs/list';
 import { CONTROL } from '../../src/packs/view';
@@ -10,6 +10,11 @@ import { previewOn, previewPlaces } from '../../src/ui/binders/store';
 import type { LayoutElement } from '../../src/ui/layouts';
 import { sampleList } from '../../src/packs/test-adapter';
 import { SHAPES, TEXT_PCTS, carried, laid, launched, toPack } from './helpers';
+
+// The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// reads a pack or a carried file names its own limit, of a minute at least, and stands on no default).
+const READ_MS = 60_000;
+vi.setConfig({ testTimeout: READ_MS });
 
 const groups = (catalogue as unknown as { groups: Record<string, { order: string[] }> }).groups;
 const GROUP = 'Store and Outfitter / ';

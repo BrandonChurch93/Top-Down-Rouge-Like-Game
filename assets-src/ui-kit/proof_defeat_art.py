@@ -25,6 +25,15 @@ the picked picture, READ on it (the recipe says how), and the look of the sheet.
 
 Writes: references/working/<the sheet> and the wide window whole beside it; a byte copy of both under
 assets-src/ui-kit/proof/. Needs Pillow and numpy. Reads no clock and no random number.
+
+THE SHEET KEPT IS A JPEG (the lead's word of Dec 3, 2026, 10:06 PM MT: the PNG of 5,398,326 bytes out of the
+tree at both places, "a JPEG under 3,000,000 bytes in their place"; no proof over 3 MB, his rule of 8:41 PM MT):
+
+    python3 assets-src/ui-kit/proof_defeat_art.py --lighten <a rev that holds the PNG>
+
+reads the PNG from git at that rev, holds it to SHEET_SHA256, and writes it again as a JPEG at the first of
+QUALITIES that comes under LIGHT bytes, to both places; the PNG on disk at either place is removed. Nothing is
+composed again by this: the px are the PNG's, through one JPEG encoding. The run above still writes PNGs.
 """
 import hashlib, io, json, os, shutil, subprocess, sys
 import numpy as np
@@ -42,6 +51,13 @@ ART_NAMES = ('PLACEHOLDER Defeat art', 'PLACEHOLDER Defeat background: the knigh
 WORKING = 'references/working'
 NAME = 'Dusk Knight - Working - Defeat art, the four windows, cuts as drawn, no take'
 NAME_WIDE = 'Dusk Knight - Working - Defeat art, the wide window whole, cuts as drawn, no take'
+
+# The kept sheet as a JPEG (`--lighten`): the PNG it is made from, the bytes it must come under, the qualities
+# tried from the best down (this script's own).
+SHEET_PNG = 'Dusk Knight - Working - Defeat art, the four windows, cuts as drawn, no take - 4492x2344.png'
+SHEET_SHA256 = 'f557953da39e5daa4f2765eb3dfda2668758fb8fa13b505ffc59d012e41f85ee'
+LIGHT = 3_000_000
+QUALITIES = (95, 93, 91, 89, 87, 85, 80)
 
 # PLACES ON THE PICKED PICTURE, in its own px (1672 x 941), READ on it (brightness along rows and columns, and
 # by eye on a gridded enlargement; RECIPE): where its painted panel and that panel's shadow lie, where the
@@ -226,5 +242,29 @@ def main(argv):
     return 0
 
 
+def lighten(rev):
+    """The kept sheet's PNG, read from git at `rev`, written again as a JPEG under LIGHT bytes at both places."""
+    raw = subprocess.run(['git', 'show', f'{rev}:{WORKING}/{SHEET_PNG}'], cwd=ROOT, capture_output=True, check=True).stdout
+    if sha256(raw) != SHEET_SHA256:
+        raise SystemExit(f'{WORKING}/{SHEET_PNG} at {rev} is not the sheet this script holds (sha256 {sha256(raw)})')
+    im = Image.open(io.BytesIO(raw)).convert('RGB')
+    for quality in QUALITIES:
+        out = io.BytesIO()
+        im.save(out, 'JPEG', quality=quality, subsampling=0, optimize=True)
+        if out.tell() < LIGHT:
+            break
+    else:
+        raise SystemExit(f'no quality of {QUALITIES} brings the sheet under {LIGHT} bytes')
+    data = out.getvalue()
+    file = SHEET_PNG[:-len('png')] + 'jpg'
+    os.makedirs(os.path.join(ROOT, WORKING), exist_ok=True)
+    for folder, name, old in ((os.path.join(ROOT, WORKING), file, SHEET_PNG), (os.path.join(HERE, 'proof'), file.replace('Dusk Knight - Working - ', 'Dusk Knight - '), SHEET_PNG.replace('Dusk Knight - Working - ', 'Dusk Knight - '))):
+        open(os.path.join(folder, name), 'wb').write(data)
+        if os.path.exists(os.path.join(folder, old)):
+            os.remove(os.path.join(folder, old))
+    print(f'{WORKING}/{file}: {im.width} x {im.height}, JPEG quality {quality}, {len(data)} bytes, sha256 {sha256(data)}; from the PNG of {len(raw)} bytes, sha256 {SHEET_SHA256}, at {rev}')
+    return 0
+
+
 if __name__ == '__main__':
-    sys.exit(main(sys.argv[1:]))
+    sys.exit(lighten(sys.argv[2]) if sys.argv[1:2] == ['--lighten'] else main(sys.argv[1:]))

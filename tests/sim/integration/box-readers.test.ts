@@ -294,25 +294,29 @@ describe('a box with a length, read by every reader of a hazard\'s shape, agains
   it('the scene: inHazardItem of the model\'s own rows of a box', () => {
     // Row 2. The rows are the scene's model's, whole (OWED O803); in-mark.ts reads them.
     for (const a of boxes()) expect(rows(a.box).length).toBeGreaterThan(0);
-    expect(hold('scene inHazardItem of the model\'s rows of the box, boxes longer than wide (in-mark.ts l.43)', inRows, { radii: [0], only: (a) => a.half > a.box.w }).differ).toBe(0);
+    expect(hold('scene inHazardItem of the model\'s rows of the box, boxes longer than wide (in-mark.ts l.44)', inRows, { radii: [0], only: (a) => a.half > a.box.w }).differ).toBe(0);
     expect(hold('scene inHazardItem of the model\'s rows of the box, boxes not longer than wide', inRows, { radii: [0], only: (a) => a.half <= a.box.w }).differ).toBe(0);
   });
 
-  // What follows is measured and written out, not held: these readers do not read a box as the reference
-  // does (work/INTEGRATION.md, "The readers of a box with a length"), each is its owner's to mend, and a mend
-  // must not be stopped by this file: row 5, the boss's ownShape (role.ts), and row 3, the marks' painter,
-  // read through its own door (cardOf of the model's row, then fill). It runs only where BOX_READERS_OUT
-  // names a file.
-  it.runIf(OUT !== undefined)('MEASURED, not held: the boss\'s ownShape, the marks\' painted lane of a box', () => {
-    let none = 0;
-    for (const a of boxes()) if (roleOwnShape(a.box) === null) none++;
-    const n = boxes().length;
-    TABLE.push({ reader: 'boss ownShape (role.ts l.376): the boxes it gives no shape for', asked: n, same: n - none, differ: none, rim: 0, rimDiffer: 0, missed: none, over: 0 });
+  // Held since the landed t37 (rows 5 and 3 of the table, mended by the boss roles' agent and the marks'
+  // painter; red first here on the landed t36, where each differed).
+  it('the boss roles: ownShape hands a box on, and what it hands on reads as the box', () => {
+    // Row 5. The reader gave no shape for a box; now the shape handed on is read by the rider's own reader.
+    for (const a of boxes()) expect(roleOwnShape(a.box)).not.toBeNull();
+    expect(hold('boss ownShape handed on, read by the rider\'s shapeTouchesRider (role.ts l.376)', (b, p, r) => {
+      const s = roleOwnShape(b);
+      return s !== null && shapeTouchesRider(s, still(p), still(p), r);
+    }).differ).toBe(0);
+  });
 
-    hold('marks cardOf of the model\'s row + fill, boxes longer than wide (marks/index.ts cardOf)', paint, { radii: [0], only: (a) => a.half > a.box.w });
-    hold('marks cardOf of the model\'s row + fill, a square box not turned', paint, { radii: [0], only: (a) => a.half === a.box.w && !a.turned });
-    hold('marks cardOf of the model\'s row + fill, a square box turned', paint, { radii: [0], only: (a) => a.half === a.box.w && a.turned });
-    hold('marks cardOf of the model\'s row + fill, boxes shorter than wide', paint, { radii: [0], only: (a) => a.half < a.box.w });
+  it('the marks\' painter: the rectangle it lays of the model\'s own row of a box, through cardOf and fill', () => {
+    // Row 3. Through the painter's own door (the painter's ask of Dec 3, 2026, 8:19 PM MT): one rectangle at
+    // no outset for every box, read against the reference at a point.
+    for (const a of boxes()) expect(painted(a.box)).not.toBeNull();
+    expect(hold('marks cardOf of the model\'s row + fill, boxes longer than wide (marks/index.ts cardOf)', paint, { radii: [0], only: (a) => a.half > a.box.w }).differ).toBe(0);
+    expect(hold('marks cardOf of the model\'s row + fill, a square box not turned', paint, { radii: [0], only: (a) => a.half === a.box.w && !a.turned }).differ).toBe(0);
+    expect(hold('marks cardOf of the model\'s row + fill, a square box turned', paint, { radii: [0], only: (a) => a.half === a.box.w && a.turned }).differ).toBe(0);
+    expect(hold('marks cardOf of the model\'s row + fill, boxes shorter than wide', paint, { radii: [0], only: (a) => a.half < a.box.w }).differ).toBe(0);
   });
 
   it('the scene: keptLane cuts a lane at the box\'s hindmost corner', () => {
