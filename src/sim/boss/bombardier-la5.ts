@@ -29,7 +29,8 @@
 // not yet raised): "never raises a cluster where it would leave the knight no counted way out". Until that
 // door a cluster rises with the field's own word that the knight passes it until he is clear of it
 // (`passUntilClear`), so none holds him where it rises.
-// WAITS (the roles' owner's door `ended`, A7): the clusters stand to their life's end over a Rise again.
+// The fight's end and a Rise again (the roles' owner's door `ended`, bombardier.ts): the clusters that stand
+// are lowered on that tick and he is boxed in no more.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { hypot } from '../../core/math';
@@ -158,6 +159,24 @@ export function iceSpikeBoxIn(): Signature<BombardierSeams> {
         const own = boxInOwn(fight);
         const tick = state.clock.tick;
         if (own.spikes.some((s) => tick >= s.until)) own.spikes = own.spikes.filter((s) => tick < s.until);
+      },
+
+      /**
+       * His death, or a Rise again (bombardier.ts, `ended`). "When a boss dies, everything it made is
+       * cleared at once" (ENEMIES-bosses.md l.161): the clusters that stand are lowered (the field's own
+       * word) and forgotten, and a box-in whose stagger was not yet given is none.
+       * PICK (ENEMIES-bosses.md l.1263, D17: "a revive clears every shot and mark ... and restarts the
+       * boss's loop", "a clean restart the rider can read from the first attack", names shots and marks
+       * and no solid): at a Rise again as at his death. To undo: act on `why` 'died' alone.
+       * "at most once per loop" (l.81) is kept by the role's own count of loops: the loop the stagger was
+       * last given in is not forgotten.
+       */
+      ended(state, ctx, fight) {
+        const own = boxInOwn(fight);
+        // A cluster the field raised none for has no solid to lower: the field knows no such id.
+        for (const s of own.spikes) ctx.modules.field.lower?.(state, ctx, s.solid);
+        own.spikes = [];
+        own.boxed = false;
       },
 
       /**

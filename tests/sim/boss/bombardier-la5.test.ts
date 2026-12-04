@@ -76,6 +76,15 @@ function park(f: F): void {
   rideTo(f, middle(f));
 }
 
+/** Play on, the rider far off, to the first tick after the walk in. */
+function begun(f: F): void {
+  until(f, () => {
+    if (own(f).phase !== 'start') return true;
+    park(f);
+    return false;
+  }, 'the walk in\'s end');
+}
+
 describe('Ice-Spike Box-In: the signature of the Icebound Mortarman (LA5-frostpeak-pass.md l.79)', () => {
   it('is the Bombardier\'s signature of the Pass, under its own key and the card\'s name', () => {
     const sign = iceSpikeBoxIn();
@@ -306,6 +315,8 @@ describe('The fight\'s end and a Rise again (bombardier.ts, `ended`): "When a bo
     for (const why of ['died', 'rose'] as const) {
       const m = mortarman();
       const f = m.f;
+      // Past the walk in: the role tells of no Rise again before the fight has begun.
+      begun(f);
       lobAt(m, round(f, within(f)));
       // One of the bowl's too: not the lob's alone are his.
       m.burst('roll', 0, shell(f, at(middle(f), 1, 1)));
@@ -325,6 +336,7 @@ describe('The fight\'s end and a Rise again (bombardier.ts, `ended`): "When a bo
   it('after a Rise again the fight goes on as it began: the next lob\'s clusters rise and stand their own life, and three round him box him in', () => {
     const m = mortarman();
     const f = m.f;
+    begun(f);
     lobAt(m, round(f, box(f) + NEAR));
     f.role.rest(f.state, f.ctx, f.fight, f.body, f.kit.restS);
     lobAt(m, round(f, within(f)));
