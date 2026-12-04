@@ -7,5 +7,113 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; no red. MEASURED: 1254x1254; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:44 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 5 figures apart, the look's own pose first, then 4 keys of the wade, the card's gait; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the entry; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the rest between attacks; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the opening pose, winded; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 1774x887 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the flinch; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). FAULT FOR A FRESH EYE: in the two middle keys the shield swings aside and a pale round belly shows that the look, his shield before him, does not show; in the second of them he stands taller with the club lifted beside him, more than the card's twitch of the wrist. MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_shovetell",
+  "piece": "shove-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:44 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 5 figures apart, the look's own pose first, then 4 keys of the wind-up of the inherited Giant Shield Shove; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_shovestrike",
+  "piece": "shove-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:44 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the strike of the inherited Giant Shield Shove; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_shoverecovery",
+  "piece": "shove-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:44 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the recovery of the inherited Giant Shield Shove; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). FAULT FOR A FRESH EYE: in the key of the slackened shield the same pale belly shows; the last figure's shield touches the right edge of the canvas (6 px of that column hold paint). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; 6 solid pixels on a canvas edge."
+ },
+ {
+  "file": "t1_slamtell",
+  "piece": "slam-tell",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:44 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 5 figures apart, the look's own pose first, then 4 keys of the wind-up of Bulwark Slam; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_slamstrike",
+  "piece": "slam-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the release of Bulwark Slam; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_slamrecovery",
+  "piece": "slam-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:44 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the recovery of Bulwark Slam, open from the back; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2069x760 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the death; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). THE EYE: the plank shield falls whole as a dropped prop and lies beside him with the log, apart from his body in the second figure. MEASURED: the tool gave 2079x756 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
  }
 ]

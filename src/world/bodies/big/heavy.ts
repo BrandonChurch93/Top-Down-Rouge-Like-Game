@@ -1,6 +1,7 @@
 // A giant of the Heavy Shieldbearer (game-plan/ENEMIES-bosses.md, the giants' table and card G4): the Giant
 // Barkskin Treant of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.203 to l.210; its kind is EN12's
-// treant). Its clips, timed by the rules' own kit of a giant's fight in the body's own land.
+// treant) and the Giant Mire Troll of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.206 to l.210; its kind is
+// EN14's troll). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { stepHz } from '../plan';
 import type { BigClips } from './big';
 import { even } from './big';
@@ -11,6 +12,7 @@ import { bigTimes, codeMotionOfBig, giantMovePoseRate, giantShadowShare, kitOfLa
 
 /** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
 export const GIANT_TREANT_PART: PartName = 'body-la2-giant-barkskin-treant';
+export const GIANT_TROLL_PART: PartName = 'body-la3-giant-mire-troll';
 
 /** The names the boss module gives a giant Heavy's two attacks (src/sim/boss/index.ts, AttackName). */
 const SHOVE = 'shove';

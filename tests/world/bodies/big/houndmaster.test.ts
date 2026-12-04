@@ -1,8 +1,8 @@
 // The Houndmaster's painted keys (assets-src/body-la1-houndmaster/; the giants' painter's by the lead's word of
 // Dec 4, 2026, 9:28 AM MT, cut in /root/bodies_builder's format): what the pack is handed is whole, holds the keys
 // the plan's column Elite names with his two moves' keys, comes from the tool's untouched files, is sized by the
-// plan and stands on one foot point at one scale a sheet. The code that plays him is not written yet and is not
-// asked here.
+// plan and stands on one foot point at one scale a sheet. The code that plays him is held by
+// houndmaster.body.test.ts.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';

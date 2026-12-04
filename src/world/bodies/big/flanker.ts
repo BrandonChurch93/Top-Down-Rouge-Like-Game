@@ -1,7 +1,7 @@
 // A giant of the Pack Flanker (game-plan/ENEMIES-bosses.md, the giants' table and card G2): the Giant Gargoyle
 // Hound of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.198 to l.209; the approved picture is EN3's
-// hound, bottom left) and the Giant Dire Wolf of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.194 to
-// l.201). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
+// hound, bottom left), the Giant Dire Wolf of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.194 to
+// l.201) and the Giant Marsh Leech of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.196 to l.201). Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { ticksOf } from '../../../sim/contract/ticks';
 import type { Clip } from '../clip';
 import { stepHz } from '../plan';
@@ -15,6 +15,7 @@ import { bigTimes, codeMotionOfBig, gaitLs, giantGait, giantMovePoseRate, giantS
 /** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
 export const GIANT_HOUND_PART: PartName = 'body-la1-giant-gargoyle-hound';
 export const GIANT_WOLF_PART: PartName = 'body-la2-giant-dire-wolf';
+export const GIANT_LEECH_PART: PartName = 'body-la3-giant-marsh-leech';
 
 /** The names the boss module gives a giant Pack Flanker's two attacks and the state between two lunges (src/sim/boss/index.ts). */
 const CUT_IN = 'cutin';

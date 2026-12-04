@@ -1,5 +1,5 @@
 {
- "state": "IN TAKES: 1 made, of look; no key is cut and no part.json stands",
+ "state": "BUILT: 13 takes made, 37 keys cut of 37 by src/world/bodies/big/dev/build.py; part.json stands",
  "id": "enemy_la3_giant_bog_drowned",
  "name": "Giant Bog Drowned",
  "land": 3,
@@ -506,6 +506,83 @@
    "background": "transparent"
   }
  ],
+ "built": {
+  "keys": 37,
+  "keyNames": [
+   "cry-recovery-1",
+   "cry-recovery-2",
+   "cry-recovery-3",
+   "cry-strike-1",
+   "cry-strike-2",
+   "cry-tell-1",
+   "cry-tell-2",
+   "cry-tell-3",
+   "cry-tell-4",
+   "death-1",
+   "death-2",
+   "death-3",
+   "entry-1",
+   "entry-2",
+   "entry-3",
+   "flinch-1",
+   "flinch-2",
+   "flinch-3",
+   "hook-recovery-1",
+   "hook-recovery-2",
+   "hook-recovery-3",
+   "hook-strike-1",
+   "hook-strike-2",
+   "hook-strike-3",
+   "hook-tell-1",
+   "hook-tell-2",
+   "hook-tell-3",
+   "hook-tell-4",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "open-1",
+   "open-2",
+   "rest-1",
+   "rest-2",
+   "rest-3"
+  ],
+  "sheets": [
+   "original/t1_cryrecovery.png",
+   "original/t1_crystrike.png",
+   "original/t1_crytell.png",
+   "original/t1_death.png",
+   "original/t1_entry.png",
+   "original/t1_flinch.png",
+   "original/t1_hookrecovery.png",
+   "original/t1_hookstrike.png",
+   "original/t1_hooktell.png",
+   "original/t1_move.png",
+   "original/t1_opening.png",
+   "original/t1_rest.png"
+  ],
+  "clips": {
+   "move": 4,
+   "entry": 3,
+   "rest": 3,
+   "open": 2,
+   "flinch": 3,
+   "hook-tell": 4,
+   "hook-strike": 3,
+   "hook-recovery": 3,
+   "cry-tell": 4,
+   "cry-strike": 2,
+   "cry-recovery": 3,
+   "death": 3
+  },
+  "reference": {
+   "file": "passed-in/look-giant-bog-drowned-crop.png",
+   "measure": "height",
+   "px": 480,
+   "pxFrom": "original/t1_move.png"
+  },
+  "anchor": "feet"
+ },
  "made": [
   {
    "file": "t1_look",
@@ -530,6 +607,282 @@
    "sha256": "427778a63ac77a10e3a4f8553635eb9de29a38091a5dc30566840619ae016326",
    "kept": true,
    "why": "KEPT as the look, a working picture for the lead's eye before any sheet of keys: the regular's kind, colours and pose with more painted detail; the boathook in both hands, the shackle and its broken chain, no red. MEASURED: 1254x1254; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_move",
+   "piece": "move",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_move",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1526413,
+   "sha256": "20eb28d70d43179aa0feb915e6193a304b513e5387afb0ae9874cc6fe267f360",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 5 figures apart, the look's own pose first, then 4 keys of the walk, the card's gait; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_entry",
+   "piece": "entry",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_entry",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1545368,
+   "sha256": "c53663d3e0acd3f5ae2eccd00a675eeb343715c41f335fd68bda4110f849515f",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the entry; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_rest",
+   "piece": "rest",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_rest",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1896176,
+   "sha256": "76bf056c543cd81f84e1b571531bfcb6293bc0fbe41880ab600194cde2f7ba59",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the rest between attacks; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_opening",
+   "piece": "opening",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_opening",
+   "w": 1942,
+   "h": 809,
+   "bytes": 1859842,
+   "sha256": "5b0881dd8f15c291c4efb58df64b3996891832a7a9cfe816956c3bc73428e923",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the opening pose, winded; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 1942x809 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_flinch",
+   "piece": "flinch",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_flinch",
+   "w": 2068,
+   "h": 760,
+   "bytes": 1674004,
+   "sha256": "48c02a0c1c15b5ca542bdec8d892df4cf098287210f81f5ef3f5f3256a04bc9e",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the flinch; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2068x760 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hooktell",
+   "piece": "hook-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hooktell",
+   "w": 2168,
+   "h": 725,
+   "bytes": 1530390,
+   "sha256": "bcc7b671657c8fe73e31e6d69893231e3287cb2b6bf853718db4b10104e4ed70",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 5 figures apart, the look's own pose first, then 4 keys of the wind-up of the inherited Giant Hook; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2168x725 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookstrike",
+   "piece": "hook-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hookstrike",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1536795,
+   "sha256": "6458e77184fc1045d9ff3873a890187b43c12391c0b4851d6d1e41b66c83ad04",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the strike of the inherited Giant Hook; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_hookrecovery",
+   "piece": "hook-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_hookrecovery",
+   "w": 2124,
+   "h": 740,
+   "bytes": 1541407,
+   "sha256": "7fd1d102efd09491a0d43fa05ef57011398c72986a98b0857ba46410edf95bf7",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the recovery of the inherited Giant Hook; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2124x740 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crytell",
+   "piece": "cry-tell",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_crytell",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1763643,
+   "sha256": "c0073bba270409a8a28d493e185771adb573d49acb883e7576f4245730d8e8bc",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 5 figures apart, the look's own pose first, then 4 keys of the wind-up of Warcry Rally; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). THE EYE: in the last two keys the head is thrown far back (the neck stretched, the face up and then tipped over backward), the boathook stood upright; he still faces right. MEASURED: the tool gave 2172x724 where 16:9 was asked; 5 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_crystrike",
+   "piece": "cry-strike",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_crystrike",
+   "w": 2048,
+   "h": 768,
+   "bytes": 2516530,
+   "sha256": "f3a0dc81c05a6b5bb4c59bfef25a12f6e23a322f26cb914ca2a30952b978504e",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the release of Warcry Rally; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). THE EYE: the coat flares wide in the last key and the shackled hand is thrown out behind him. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_cryrecovery",
+   "piece": "cry-recovery",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_cryrecovery",
+   "w": 2172,
+   "h": 724,
+   "bytes": 1680653,
+   "sha256": "2efcd06fec98a74e1e6dabc9a57cf319197bcbc069b1e928809dc45685628831",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the recovery of Warcry Rally; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+  },
+  {
+   "file": "t1_death",
+   "piece": "death",
+   "take": 1,
+   "at": "Dec 4, 2026, 11:43 AM MT",
+   "tool": "generate_image",
+   "model": "gpt_image_2_6_flare",
+   "asked": {
+    "aspect_ratio": "16:9",
+    "background": "transparent"
+   },
+   "passedIn": [
+    "passed-in/look-giant-bog-drowned-crop.png",
+    "references/approved/Dusk Knight - Approved - EN14 - Blighted Mire regular enemies 1 to 5 - 1672x941.png"
+   ],
+   "prompt": "t1_death",
+   "w": 2137,
+   "h": 736,
+   "bytes": 1341501,
+   "sha256": "4235b4b5520fc00c9197ab605c8391371632923429d3cc3a94c03d28113d2dc0",
+   "kept": true,
+   "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the death; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2137x736 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
   }
  ],
  "keys": [

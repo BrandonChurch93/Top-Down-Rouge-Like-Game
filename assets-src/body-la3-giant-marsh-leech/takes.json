@@ -16,5 +16,149 @@
   "model": "gpt_image_2_6_flare",
   "kept": true,
   "why": "KEPT as the working look, the one retake the lead ordered (Dec 4, 2026, 10:30 AM MT): the same leech as take 1, the same pose, stripe and mouth, WHOLE inside the canvas: the mouth's rim stands 61 px inside the right edge and the tail's tip 75 px inside the left. A working picture: its sheets wait for the lead's eye on the looks. MEASURED: the tool gave 1536x1024 where 1:1 was asked; 1 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_move",
+  "piece": "move",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the run, the card's gait; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pace",
+  "piece": "pace",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the creep it rests at; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_entry",
+  "piece": "entry",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the entry; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2117x743 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_rest",
+  "piece": "rest",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the rest between attacks; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2048x768 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_opening",
+  "piece": "opening",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the opening pose, winded; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_flinch",
+  "piece": "flinch",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the flinch; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2056x765 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutintella",
+  "piece": "cutin-tell-a",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of the inherited Giant Cut-in, its first two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutintellb",
+  "piece": "cutin-tell-b",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of the inherited Giant Cut-in, its last two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2079x756 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinstrike",
+  "piece": "cutin-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the strike of the inherited Giant Cut-in; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_cutinrecovery",
+  "piece": "cutin-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the recovery of the inherited Giant Cut-in; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncetella",
+  "piece": "pounce-tell-a",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of Pounce Chain, its first two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncetellb",
+  "piece": "pounce-tell-b",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the wind-up of Pounce Chain, its last two keys; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). THE EYE: the second figure is the tight spiral of the card, three coils stacked, the head risen over them. MEASURED: the tool gave 2048x768 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncestrike",
+  "piece": "pounce-strike",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the three impacts of Pounce Chain; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncetravel",
+  "piece": "pounce-travel",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 3 figures apart, the look's own pose first, then 2 keys of the travel of a lunge of Pounce Chain and the crouch between two; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 3 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_pouncerecovery",
+  "piece": "pounce-recovery",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the recovery of Pounce Chain; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2138x736 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
+ },
+ {
+  "file": "t1_death",
+  "piece": "death",
+  "take": 1,
+  "at": "Dec 4, 2026, 11:43 AM MT",
+  "model": "gpt_image_2_6_flare",
+  "kept": true,
+  "why": "KEPT, a first take and a working picture: 4 figures apart, the look's own pose first, then 3 keys of the death; true to the kept look in body, colours and facing (seen by the painter on a contact sheet at about a third of its size, on a plain grey ground). MEASURED: the tool gave 2172x724 where 16:9 was asked; 4 figures stand apart; no solid pixel on a canvas edge."
  }
 ]

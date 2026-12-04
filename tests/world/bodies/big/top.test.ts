@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
-import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_HOUND_PART, GIANT_RAMMER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_WOLF_PART, OGRE_PART, TOPS, bigPainter, bigTopL, captainBody, chargerGiantBody, drawnTopL, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, ogreBody, partReach, partTopL } from '../../../../src/world/bodies/big/index';
+import { BODIES, CAPTAIN_PART, GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_HOUND_PART, GIANT_LEECH_PART, GIANT_RAMMER_PART, GIANT_THRALL_PART, GIANT_TREANT_PART, GIANT_TROLL_PART, GIANT_WOLF_PART, OGRE_PART, TOPS, bigPainter, bigTopL, captainBody, chargerGiantBody, drawnTopL, elitePainter, flankerGiantBody, giantBody, heavyGiantBody, ogreBody, partReach, partTopL } from '../../../../src/world/bodies/big/index';
 import { codeMotionOfBig } from '../../../../src/world/bodies/big/plan';
 import type { PartName } from '../../../../src/world/bodies/big/plan';
 import { mark, markOf, reach, reachOfFile } from '../../../../src/world/bodies/big/tops.mjs';
@@ -28,6 +28,7 @@ const itemOf = (look: string, form: string, over: Record<string, unknown> = {}):
 /** Each body: its part, its painter over a book of frames, its radius, and the moments that show its every key. */
 const giant = giantBody(), ogre = ogreBody(), captain = captainBody(), hound = flankerGiantBody(), rammer = chargerGiantBody();
 const thrall = giantBody(GIANT_THRALL_PART), wolf = flankerGiantBody(GIANT_WOLF_PART), treant = heavyGiantBody(GIANT_TREANT_PART);
+const drowned = giantBody(GIANT_DROWNED_PART), leech = flankerGiantBody(GIANT_LEECH_PART), troll = heavyGiantBody(GIANT_TROLL_PART);
 const fight = (body: typeof giant): Record<string, unknown>[] => {
   const out: Record<string, unknown>[] = [{ deadAt: 0 }];
   for (const state of ['entry', 'approach', 'rest', 'opening', 'wallStun', 'wrongFoot', 'crouch', 'slam']) out.push({ state, until: 130 });
@@ -53,6 +54,9 @@ const BIG: readonly { name: string; part: PartName; radiusL: number; painter: (b
   { name: 'Giant Briar Thrall', part: GIANT_THRALL_PART, radiusL: thrall.radiusL, painter: (book) => bigPainter(thrall, book), moments: fight(thrall) },
   { name: 'Giant Dire Wolf', part: GIANT_WOLF_PART, radiusL: wolf.radiusL, painter: (book) => bigPainter(wolf, book), moments: fight(wolf), lying: true },
   { name: 'Giant Barkskin Treant', part: GIANT_TREANT_PART, radiusL: treant.radiusL, painter: (book) => bigPainter(treant, book), moments: fight(treant) },
+  { name: 'Giant Bog Drowned', part: GIANT_DROWNED_PART, radiusL: drowned.radiusL, painter: (book) => bigPainter(drowned, book), moments: fight(drowned) },
+  { name: 'Giant Marsh Leech', part: GIANT_LEECH_PART, radiusL: leech.radiusL, painter: (book) => bigPainter(leech, book), moments: fight(leech), lying: true },
+  { name: 'Giant Mire Troll', part: GIANT_TROLL_PART, radiusL: troll.radiusL, painter: (book) => bigPainter(troll, book), moments: fight(troll) },
 ];
 
 const packs = new Map<string, Pack>();
