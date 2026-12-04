@@ -1,0 +1,115 @@
+// The marks' dev page of a pack under ice (BUILD-56 point 2; the lead's mail of Dec 4, 2026, 11:07 AM MT):
+// two packs of twelve Gargoyle Hounds beside the rider, a ring through the one and a lane through the other,
+// drawn through the scene on the one render path of the build with the world's own painters (the door of
+// src/world/index.ts, as the app calls it), on the floor of any land. The stills of dev/pack-still.mjs ask
+// it for the same moment with and without the marks, with and without the bodies, free and held: what the
+// sheet says of a mark it reads from those stills, never from this state.
+//
+// The bodies are la1's (the only land with a pack), so the page enters la1 whatever floor is asked: the
+// floor is the state's own land's (the scene's stand-in by code for the lands that have no pack yet).
+// It reads no clock.
+import { Container } from 'pixi.js';
+import { createStage, finish } from '../../../core/renderer';
+import { levels, settingNumber } from '../../../data/index';
+import { addHazard, makeFixture, parseLevelId, viewOf } from '../../../sim/contract/index';
+import type { DamageClass, Shape, State } from '../../../sim/contract/index';
+import { createLevelScene } from '../../../scenes/level/index';
+import { landCodeOf } from '../../../scenes/level/lands';
+import { PHASE_1_BODIES, placeBody } from '../../../scenes/level/dev/demo-state';
+import { install } from '../../index';
+import { PACK, packLane, packPlaces, packRing } from './pack-places';
+
+const canvas = document.getElementById('stage') as HTMLCanvasElement;
+const width = window.innerWidth;
+const height = window.innerHeight;
+const stage = await createStage(canvas, width, height);
+const top = new Container();
+const scene = createLevelScene();
+top.addChild(scene.root);
+scene.resize(width, height);
+let shown: State | null = null;
+
+// The world's door, as the app calls it: the shared pack and la1's (the pack's bodies are la1's).
+const door = install('/assets/');
+const shared = await door.ready;
+const land = await door.enter('LA1');
+
+/** The pack's body: the Gargoyle Hound, a plain one (work/PHASE-1-MAP.md, 1.3). */
+const HOUND = PHASE_1_BODIES.find((b) => b.role === 'Pack Flanker' && b.form === 'regular')!;
+
+export interface Asked {
+  /** The land whose floor is shown, by its code. */
+  land: string;
+  /** The bodies: none, free, or held under the Freeze's ice. */
+  pack: 'none' | 'free' | 'held';
+  /** The marks: none, in their tell (half run) or in their strike. */
+  marks: 'none' | 'tell' | 'live';
+}
+
+function load(asked: Asked): { land: string; enemies: number; hazards: number; pxPerL: number; packs: { x: number; y: number }[] } {
+  if (!levels.some((l) => l.code === asked.land)) throw new Error(`There is no land "${asked.land}": the lands are ${levels.map((l) => l.code).join(', ')}`);
+  const { state } = makeFixture({ start: { view: viewOf(width / height) } });
+  const start = state.meta.start;
+  start.level = start.level.replace(landCodeOf(parseLevelId(start.level).land), asked.land) as typeof start.level;
+  // The moment of the still: one second of the rules in; the marks' tells began at tick 0 and are half run.
+  const tick = settingNumber('sim_step_hz');
+  const v = state.view;
+  const far = Math.max(v.w, v.h) * PACK.aside;
+  const at = v.w >= v.h ? [{ x: -far, y: 0 }, { x: far, y: 0 }] : [{ x: 0, y: -far }, { x: 0, y: far }];
+  const lay = (shape: Shape, cls: DamageClass, attack: string): void => {
+    if (asked.marks === 'none') return;
+    const live = asked.marks === 'live';
+    addHazard(state, { ownerId: -1, owner: 'enemies', attack, class: cls, phase: live ? 'live' : 'tell', shape, liveAt: live ? 0 : tick * 2, endAt: tick * 4, once: false, own: {} });
+  };
+  lay({ kind: 'ring', ...packRing(at[0]!.x, at[0]!.y) }, 'Heavy', 'pack ring');
+  lay({ kind: 'capsule', ...packLane(at[1]!.x, at[1]!.y) }, 'Hit', 'pack lane');
+  if (asked.pack !== 'none') {
+    for (const c of at) {
+      for (const p of packPlaces(c.x, c.y)) {
+        const e = placeBody(state, HOUND, p.x, p.y);
+        // A frozen body, as the weapons' Freeze leaves one: stunned to the same tick, and shown as frozen.
+        if (asked.pack === 'held') { e.stunUntil = tick * 2; e.shown = ['frozen']; }
+      }
+    }
+  }
+  scene.reset();
+  state.clock.tick = 0;
+  scene.tick(state, []);
+  state.clock.tick = tick;
+  state.clock.wave = tick;
+  state.run.gateTick = tick;
+  scene.tick(state, []);
+  shown = state;
+  const px = Math.max(width / v.w, height / v.h);
+  return {
+    land: asked.land, enemies: state.enemies.length, hazards: state.hazards.length, pxPerL: px,
+    packs: at.map((c) => ({ x: width / 2 + (c.x - v.x) * px, y: height / 2 + (c.y - v.y) * px })),
+  };
+}
+
+const packDev = {
+  width, height, shared, land,
+  faults: (): readonly string[] => door.faults(),
+  lands: (): string[] => levels.map((l) => l.code!),
+  load,
+  /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
+  png(): string {
+    if (!shown) throw new Error('Nothing is loaded: call packDev.load first');
+    scene.draw(shown, 0.5);
+    stage.renderer.render(top);
+    finish(stage);
+    return canvas.toDataURL('image/png');
+  },
+};
+
+declare global {
+  interface Window { packDev: typeof packDev }
+}
+window.packDev = packDev;
+
+// Opened by hand: ?land=LA5&pack=held&marks=tell
+const q = new URLSearchParams(window.location.search);
+if (q.has('land')) {
+  load({ land: q.get('land')!, pack: (q.get('pack') ?? 'free') as Asked['pack'], marks: (q.get('marks') ?? 'tell') as Asked['marks'] });
+  packDev.png();
+}
