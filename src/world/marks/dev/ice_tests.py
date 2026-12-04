@@ -17,10 +17,19 @@ none is a number of the game:
   NEIGH  two bodies are neighbours where their middles lie no further apart than this many times the least
          way between two middles of that pack;
   RIM    a place of the mark's edge is told where the mark still changes the picture within this many px;
-  LINE   the least an outline of the mark is long to be an edge of it (px): a speck's outline is none.
+  LINE   the least an outline of the mark is long to be an edge of it (px): a speck's outline is none;
+  CRUMB  the least a joined patch of the mark that the free pack leaves to the eye holds to be a sight of
+         the mark (px, two by two): one to three pixels of an antialiased rim are a crumb and no sight.
 No test rules a share (the manager's word): (a) and (b) say only "some" or "none" (for (a), none is fewer
 than SPECK pixels of the whole mark; for (b), none is no pixel of the gap), (c) gives the longest
 stretch of the edge that is not told, free and held, for the eye that judges the sheet.
+
+TEST (a) IS JUDGED HELD AGAINST FREE (the lead's ruling of Dec 4, 2026, 1:19 PM MT): "the held pack hides
+no more of the land's smallest mark than the free pack does, by your script on these stills, on both floors
+and both windows, tell and strike". At the rules' nearest the free bodies themselves leave only specks of
+the land's smallest mark (MEASURED, work/reports/marks_painter.md, MARKS ICE 3), so `whole_test` alone can
+be passed by no ice. `against_test` is the judge: every patch of the mark that the free pack leaves to the
+eye still shows some of itself with the held one. `whole_test` stays as what the sheet says beside it.
 Reads numpy and cv2.
 """
 import cv2
@@ -31,6 +40,7 @@ SPECK = 40
 NEIGH = 1.3
 RIM = 2
 LINE = 160
+CRUMB = 4
 
 
 def change(a, b):
@@ -66,6 +76,44 @@ def whole_test(mark, in_free, in_held, whole):
         "keptHeld": float(in_held[mark].sum()) / total if total else 0.0,
         "hiddenWhole": seen_held < SPECK, "hiddenFree": seen_free < SPECK,
     }
+
+
+def against_test(mark, in_free, in_held):
+    """Test (a), held against free: does the held pack hide a patch of the mark that the free pack shows?
+
+    mark: the mark's pixels on the bare floor; in_free, in_held: what the mark changes with each pack. The
+    patches are the joined pieces of the mark that still differ with the free pack; one of fewer than CRUMB
+    pixels is a crumb and is judged by nothing. A patch is hidden where no pixel of it still differs with
+    the held pack: thinned is seen, and no share is ruled. Gives the patches, the crumbs, how many patches
+    are hidden, the pixels seen free, those of them seen held too, and those only the held pack shows.
+    """
+    free = mark & (in_free >= NEAR)
+    held = mark & (in_held >= NEAR)
+    n, label, stats, _ = cv2.connectedComponentsWithStats(free.astype(np.uint8), connectivity=8)
+    patches = crumbs = hidden = 0
+    for i in range(1, n):
+        if stats[i, cv2.CC_STAT_AREA] < CRUMB:
+            crumbs += 1
+            continue
+        patches += 1
+        if not held[label == i].any():
+            hidden += 1
+    return {
+        "patches": patches, "crumbs": crumbs, "hidden": hidden,
+        "seenFree": int(free.sum()), "both": int((free & held).sum()), "heldOnly": int((held & ~free).sum()),
+        "holds": hidden == 0, "nothing": patches == 0,
+    }
+
+
+def against_line(t):
+    """One line of test (a), held against free, and whether it holds."""
+    crumbs = f"{t['crumbs']} crumb{'' if t['crumbs'] == 1 else 's'} of fewer than {CRUMB} px left out"
+    if t["nothing"]:
+        return f"TEST (a) held against free: the free pack leaves no patch of the mark of {CRUMB} px or more ({crumbs}): nothing to judge", True
+    line = (f"TEST (a) held against free: the free pack leaves {t['patches']} patches of the mark of {CRUMB} px or more ({crumbs}), {t['seenFree']} px in all; "
+            f"held, {t['patches'] - t['hidden']} of {t['patches']} patches still show some of the mark and {t['hidden']} of {t['patches']} are hidden whole; "
+            f"{t['both']} of the {t['seenFree']} px seen free are seen held too, and {t['heldOnly']} px only held")
+    return line + (": HOLDS" if t["holds"] else ": FAILS"), t["holds"]
 
 
 def gaps_test(bodies, between, in_held):

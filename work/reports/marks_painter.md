@@ -3,6 +3,53 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held. MARKS 20 handed in 4:13 AM MT, Dec 4 (1,541 working minutes). MARKS 21 handed in about 5:57 AM MT, Dec 4 (1,645 working minutes).
 
+## MARKS ICE 4: test (a) judged HELD AGAINST FREE, the judge (Dec 4, 2026, 1:19 to 1:26 PM MT). NOT HANDED IN
+
+The lead, 1:19 PM MT, on ICE 3's wide sheet ("under the free pack a few pink specks that are no shape;
+under the held pack nothing. Your finding stands: at the rules' nearest the BODIES hide the mark, not the
+ice"): "RULED. QUESTION 1: YES, your pick: test (a) is judged HELD AGAINST FREE for the take that is kept:
+the held pack hides no more of the land's smallest mark than the free pack does, by your script on these
+stills, on both floors and both windows, tell and strike. Build the judge that way."
+
+- THE JUDGE (dev/ice_tests.py, `against_test`, `against_line`): the joined patches of the mark that still
+  differ with the free pack are what the free pack leaves to the eye; a patch is hidden where NO pixel of
+  it still differs with the held pack. Thinned is seen; no share is ruled (BUILD-57.md l.42). A patch of
+  fewer than CRUMB (4, two by two; the measure's own, no number of the game) pixels is a crumb of an
+  antialiased rim and is judged by nothing; the crumbs are counted in the line. Where the free pack leaves
+  no patch there is nothing to judge and the line says so.
+- THE TOOL: `python3 src/world/marks/dev/dense-sheet.py --dir out/work/marks/pack-dense --window
+  wide,phoneUpright --marks tell,live --lands LA5,LA2 --judge` judges the eight (two floors, two windows,
+  tell and strike) and ends with a fault where one fails. `whole_test` (the words as they stand) stays in
+  the line beside it. The three sheets of ICE 3 are byte for byte what they were (MEASURED, sha256).
+- RED FIRST (MEASURED): `tests/world/marks/ice-judge.test.ts` before the code, 1:20 PM MT: 1 file, 8 of 8
+  failed ("cannot import name 'CRUMB' from 'ice_tests'"); with the code 8 passed. MEASURED 1:22 PM MT:
+  `npx tsc --noEmit` no line; tests/world/marks with the scene's stand-ins test: 16 files, 762 passed.
+- THE JUDGE ON THE ICE OF CODE (MEASURED on ICE 3's 36 stills): FAILS on 8 of 8. This is the red the kept
+  take is judged against; the bodies' builder has the commands (my mail of 1:17 PM MT).
+
+- dense sheet: LA5 wide tell: TEST (a) held against free: the free pack leaves 31 patches of the mark of 4 px or more (36 crumbs of fewer than 4 px left out), 667 px in all; held, 2 of 31 patches still show some of the mark and 29 of 31 are hidden whole; 2 of the 667 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA2 wide tell: TEST (a) held against free: the free pack leaves 29 patches of the mark of 4 px or more (37 crumbs of fewer than 4 px left out), 689 px in all; held, 2 of 29 patches still show some of the mark and 27 of 29 are hidden whole; 6 of the 689 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA5 wide live: TEST (a) held against free: the free pack leaves 34 patches of the mark of 4 px or more (32 crumbs of fewer than 4 px left out), 697 px in all; held, 2 of 34 patches still show some of the mark and 32 of 34 are hidden whole; 2 of the 697 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA2 wide live: TEST (a) held against free: the free pack leaves 31 patches of the mark of 4 px or more (35 crumbs of fewer than 4 px left out), 725 px in all; held, 2 of 31 patches still show some of the mark and 29 of 31 are hidden whole; 6 of the 725 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA5 phoneUpright tell: TEST (a) held against free: the free pack leaves 32 patches of the mark of 4 px or more (38 crumbs of fewer than 4 px left out), 986 px in all; held, 5 of 32 patches still show some of the mark and 27 of 32 are hidden whole; 9 of the 986 px seen free are seen held too, and 1 px only held: FAILS
+- dense sheet: LA2 phoneUpright tell: TEST (a) held against free: the free pack leaves 43 patches of the mark of 4 px or more (22 crumbs of fewer than 4 px left out), 1008 px in all; held, 2 of 43 patches still show some of the mark and 41 of 43 are hidden whole; 6 of the 1008 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA5 phoneUpright live: TEST (a) held against free: the free pack leaves 34 patches of the mark of 4 px or more (34 crumbs of fewer than 4 px left out), 1029 px in all; held, 6 of 34 patches still show some of the mark and 28 of 34 are hidden whole; 10 of the 1029 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: LA2 phoneUpright live: TEST (a) held against free: the free pack leaves 49 patches of the mark of 4 px or more (17 crumbs of fewer than 4 px left out), 1056 px in all; held, 2 of 49 patches still show some of the mark and 47 of 49 are hidden whole; 6 of the 1056 px seen free are seen held too, and 0 px only held: FAILS
+- dense sheet: TEST (a) held against free FAILS on 8 of 8: LA5 wide tell; LA2 wide tell; LA5 wide live; LA2 wide live; LA5 phoneUpright tell; LA2 phoneUpright tell; LA5 phoneUpright live; LA2 phoneUpright live
+
+- A CURE THAT LEAVES RULE 1 WHOLE (named, as the lead asked; NO sheet of it before the lead's word): the
+  mark's own edge lines stroked a second time above the bodies, the fill staying under them. What it would
+  cost: of the marks, one more stroke of an outline the painter already builds for each live mark (no new
+  shape; src/world/marks/shapes.ts `stroke`); of the scene, one more place in the order above the bodies
+  (a line for kit/REQUESTS.md); of the look, a line across every body that stands on a mark, in a thin pack
+  too, where today the body is clean, so it wants its own sheet at both densities before it is kept. The
+  other I see: the bodies that stand on a live hurting mark take the mark's colour at their feet (the
+  bodies' part, not mine; a point-in-mark test a body a frame).
+- OWED AFTER THE LANDING MAIL (the lead, 1:19 PM MT): from the stored rides, read only, for every tick on
+  which a hurting mark is live, the share of the mark that the bodies' pictures cover (median, worst tick,
+  ticks over a half and over nine tenths, per ride and window); and R115: between the jambs of an unbarred
+  gate of a Runner ring the arena's band is not drawn (red first, when the scene hands the gates).
+
 ## MARKS ICE 3: BUILD-57 point 7 (a), the smallest mark under the densest pack (Dec 4, 2026, 12:38 to 1:20 PM MT). NOT HANDED IN
 
 The lead's mail of 12:17 PM MT and work/manager/BUILD-57.md l.42 to l.46, read whole: "(a) No mark is hidden
