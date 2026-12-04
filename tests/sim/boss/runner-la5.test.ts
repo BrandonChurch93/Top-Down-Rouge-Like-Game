@@ -414,20 +414,20 @@ describe('Cut Loose, its beat and its moment said (src/sim/boss/beats.ts, rules 
     s.hurtTo(SHARE);
     s.f.role.hit!(s.f.state, s.f.ctx, s.f.fight, s.f.body, 1);
     until(s.f, () => {
-      if (!slashing(s)) chase(s);
+      if (slashing(s)) return true;
+      chase(s);
       expect(rings(s)).toEqual([]);
-      return slashing(s);
+      return false;
     }, 'the release ring');
     return s;
   }
 
-  it('the release ring\'s tell is said by the signature, the ring being no hazard: once, on the ring\'s first stepped tick (PICK: one tick after it shows), as a tell that hurts nothing, at the sled, with the tick the ring ends', () => {
+  it('the release ring\'s tell is said by the signature, the ring being no hazard: once, on the tick the ring is laid (the role\'s beatLaid), as a tell that hurts nothing, at the sled, with the tick the ring ends', () => {
     const s = atSlash();
     const shown = s.f.state.clock.tick;
     const ends = shown + s.f.ctx.ticks(tellSeconds(s.f.data, bag(s), TELL));
-    tick(s.f);
     expect(rings(s)).toHaveLength(1);
-    expect(rings(s)[0]).toMatchObject({ tick: shown + 1, id: s.f.body.id, body: s.f.body.body, hazard: -1, class: 'none', beat: 'tell', pos: { ...s.f.body.pos }, liveAt: ends });
+    expect(rings(s)[0]).toMatchObject({ tick: shown, id: s.f.body.id, body: s.f.body.body, hazard: -1, class: 'none', beat: 'tell', pos: { ...s.f.body.pos }, liveAt: ends });
     let hazards = 0;
     until(s.f, () => {
       hazards += standing(s.f).filter((h) => h.attack === CUT_LOOSE).length;

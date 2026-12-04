@@ -1,5 +1,5 @@
 {
-  "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Siege-Breaker Ogre of EN4 (EN4-1); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose club stands or lies on the ground beside the boots, the boots' own first and last column on the sheet (for the Charge's run keys 2 to 4, where one boot is in the air, the two columns whose middle sets the club's leading end on the column it has in the run's first key, so the body does not jump from key to key); 'ground' the ground line's row on the sheet under the boots. 'leaveOut' names, for a sheet, the boxes of stray marks of the tool that are no part of a figure and go into no key (the sheet keeps its bytes).",
+  "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Siege-Breaker Ogre of EN4 (EN4-1); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose club stands or lies on the ground beside the boots, the boots' own first and last column on the sheet (for the Charge's run keys 2 to 4 the two columns whose middle sets the club's leading end on the column it has in the run's first key, so the club does not jump from key to key); 'ground' the ground line's row on the sheet under the boots. 'leaveOut' names, for a sheet, the boxes of stray marks of the tool that are no part of a figure and go into no key (the sheet keeps its bytes).",
   "reference": {
     "key": "EN4-1 Siege-Breaker Ogre",
     "heightPx": 512
@@ -54,11 +54,20 @@
       "charge-tell-3",
       "charge-tell-4"
     ],
-    "t4_chargestrike.png": [
+    "t8_chargestrike.png": [
       "cal",
-      "charge-strike-1",
-      "charge-strike-2",
-      "charge-strike-3",
+      "charge-strike-1"
+    ],
+    "t10_chargestrike.png": [
+      "cal",
+      "charge-strike-2"
+    ],
+    "t6_chargestrike.png": [
+      "cal",
+      "charge-strike-3"
+    ],
+    "t11_chargestrike.png": [
+      "cal",
       "charge-strike-4"
     ],
     "t1_chargestrike.png": [
@@ -173,16 +182,16 @@
       1010
     ],
     "charge-strike-2": [
-      784,
-      785
+      1137,
+      1139
     ],
     "charge-strike-3": [
-      1130,
-      1131
+      1147,
+      1148
     ],
     "charge-strike-4": [
-      1450,
-      1451
+      1156,
+      1158
     ]
   },
   "ground": {
@@ -196,7 +205,11 @@
       "t1_chargerecovery.png",
       "t1_wallstun.png",
       "t2_chargestrike.png",
-      "t3_chargestrike.png"
+      "t3_chargestrike.png",
+      "t4_chargestrike.png",
+      "t5_chargestrike.png",
+      "t7_chargestrike.png",
+      "t9_chargestrike.png"
     ]
   },
   "leaveOut": {
