@@ -161,10 +161,11 @@ describe('Happens (l.87): the last ring remains a cloud; the cloud kills her Thr
     expect(cloud.shape).toEqual(ring);
     // "Graze at most once per sec": ground that stays, not spent by a touch.
     expect(cloud).toMatchObject({ class: 'Graze', once: false, raw: rawOfClass(f, 'Graze'), owner: 'boss', ownerId: f.body.id });
-    // WAITS (A3, asked of the roles' owner): no tell of its own, but the fight's first loop adds its extra to a tell of none.
-    const waits = f.ctx.ticks(extra(f));
-    expect(cloud.liveAt).toBe(end + waits);
-    expect(cloud.endAt - impact).toBe(f.ctx.ticks(n(f, 'sporemother.cloud_life_s')) + waits);
+    // Ground told already (beat.ts, Ground.told): live on the tick the blast's strike is over, in the fight's
+    // first loop as in any other, with no tell of its own.
+    expect(cloud.liveAt).toBe(end);
+    expect(cloud.phase).toBe('live');
+    expect(cloud.endAt - impact).toBe(f.ctx.ticks(n(f, 'sporemother.cloud_life_s')));
     expect(bloomClouds(f.state, f.body)).toEqual([cloud]);
   });
 
@@ -200,30 +201,32 @@ describe('Happens (l.87): the last ring remains a cloud; the cloud kills her Thr
     expect(clouds(f)).toEqual([]);
   });
 
-  it('the cloud kills her Thralls on contact: a helper whose hurt circle a live cloud reaches dies on that tick; one a hair beyond lives; a cloud not yet live kills none', () => {
+  it('the cloud kills her Thralls on contact: a helper whose hurt circle the cloud reaches dies on the cloud\'s first tick; one a hair beyond lives', () => {
     const s = sporemother();
     const f = s.f;
-    const { cloud } = clouded(s);
-    const c = cloud.shape as Circle;
+    const last = lastThrown(f);
+    const c = last.shape;
     const [a, b] = helpersOf(f);
     // The size of a helper here is the test's own (the stub's helpers have none).
     a!.hurtRadius = 1 / 4;
     b!.hurtRadius = 1 / 4;
-    a!.pos = at(c, 1, c.r + a!.hurtRadius - NEAR);
-    b!.pos = at(c, 2, c.r + b!.hurtRadius + NEAR);
-    // The first loop's extra holds the cloud in a tell (WAITS, A3).
-    expect(f.state.clock.tick).toBeLessThan(cloud.liveAt);
+    // Out of the blast's own reach to its strike's end (a blast kills a helper it catches: the kit's), then
+    // in the cloud's on the tick it is laid: the cloud is live from that tick (ground told already).
+    const out = at(c, 1, c.r + a!.hurtRadius + NEAR);
+    rideTo(f, at(c, bearing(f.body.pos, c) + Math.PI / 2, c.r + f.kit.roll.radiusL));
     until(f, () => {
-      if (f.state.clock.tick >= cloud.liveAt - 1) return true;
-      a!.pos = at(c, 1, c.r + a!.hurtRadius - NEAR);
+      a!.pos = { ...out };
       b!.pos = at(c, 2, c.r + b!.hurtRadius + NEAR);
-      return false;
-    }, 'the tick before the cloud is live');
+      return f.state.clock.tick >= last.fuse.endAt - 1;
+    }, 'the tick before the last ring\'s strike is over');
+    expect(clouds(f)).toEqual([]);
     expect(a!.gone).toBe(false);
     a!.pos = at(c, 1, c.r + a!.hurtRadius - NEAR);
-    b!.pos = at(c, 2, c.r + b!.hurtRadius + NEAR);
+    ticks(f, 1);
+    const cloud = clouds(f)[0]!;
+    expect(cloud.liveAt).toBe(f.state.clock.tick);
     until(f, () => a!.gone, 'the Thrall in the cloud dies');
-    // On the cloud's first live tick.
+    // On the cloud's first tick, or the one after (the signature's clock is asked before the role's).
     expect(f.state.clock.tick - cloud.liveAt).toBeLessThanOrEqual(1);
     expect(b!.gone).toBe(false);
   });
@@ -478,17 +481,22 @@ describe('Never (l.89): no extra blast, no cloud outside the warned rings, no st
     expect(cloud.liveAt).toBeGreaterThanOrEqual(end);
   });
 
-  it('with no way out of the cloud none is laid (the role\'s check of ground), and the lob went on as the kit\'s', () => {
+  it('the cloud asks no check of its own: its place was counted in the last ring\'s lock (the ring\'s `also` mark), and it is laid whatever a check would answer then', () => {
     const s = sporemother();
     const f = s.f;
     const last = lastThrown(f);
+    // The last ring's own lock asked the way out with the ring among its marks: the cloud's own place and size.
+    const asked = f.calls.wayOut.at(-1)!;
+    expect(asked.marks.filter((m) => m.kind === 'circle' && m.x === last.shape.x && m.y === last.shape.y && m.r === last.shape.r).length).toBeGreaterThanOrEqual(1);
     // Out of the rings, as the rider of the cloud's own test stands.
     rideTo(f, at(last.shape, bearing(f.body.pos, last.shape) + Math.PI / 2, last.shape.r + f.kit.roll.radiusL));
     f.answer = (marks) => (marks.length === 1 && own(f).blasts.length === 0 ? false : undefined);
     until(f, () => f.state.clock.tick >= last.fuse.endAt, 'the last ring\'s strike over');
+    const checks = f.calls.wayOut.length;
     ticks(f, 1);
-    expect(f.calls.wayOut.filter((c) => !c.answer)).toHaveLength(1);
-    expect(clouds(f)).toEqual([]);
+    expect(f.calls.wayOut.filter((c) => !c.answer)).toEqual([]);
+    expect(f.calls.wayOut).toHaveLength(checks);
+    expect(clouds(f)).toHaveLength(1);
     expect(own(f)).toMatchObject({ phase: 'recovery', attack: 'lob' });
   });
 

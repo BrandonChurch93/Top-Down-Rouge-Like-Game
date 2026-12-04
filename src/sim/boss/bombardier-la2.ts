@@ -25,9 +25,10 @@
 // Its state: whether the opening is earned. The clouds are the role's ground: they are read off the state's
 // hazards by this signature's name.
 //
-// WAITS (asked of the roles' owner, SIGNS A's list of Dec 3, 2026, A3): ground with no tell of its own. The
-// cloud is laid with a tell of none; in a first loop the role still lengthens it by
-// boss_first_loop_extra_tell_s (role.ts, tellSeconds), so it goes live that long after the blast's end there.
+// THE CLOUD'S MOMENT. The cloud is ground told already (beat.ts, Ground.told; the roles' door for SIGNS A's
+// ask A3 of Dec 3, 2026): its place was shown with the last ring through the ring's whole tell and counted
+// in that lock's way-out check, so the role lays it live on the tick the blast's strike is over, in a first
+// loop as in any other, with no tell of its own and no second check.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { hypot } from '../../core/math';
@@ -48,7 +49,7 @@ export const BACKDRAFT_BLOOM = 'Backdraft Bloom';
 /** The Blackwood Weald. */
 const LAND = 2;
 
-/** The cloud has no tell of its own: its place was shown with the ring for the ring's whole tell (l.86). */
+/** The cloud has no tell of its own: its place was shown with the ring for the ring's whole tell (l.86). The role reads no tell of ground that was told. */
 const NO_TELL_S = 0;
 
 export type BloomOwn = {
@@ -107,7 +108,8 @@ export function backdraftBloom(): Signature<BombardierSeams> {
        * most once in lingering_ground_every_s, beat.ts), of the ring's own place and size ("no cloud outside
        * the warned rings", l.89), laid when the blast's strike is over ("no stacked damage on shared impact",
        * l.89: the blast and the cloud never hurt on one tick) and ending the cloud's life after the impact:
-       * the strike's own seconds are taken off its life. The role checks it for a way out; with none, no cloud.
+       * the strike's own seconds are taken off its life. Its ring was in the lob's own way-out check, and the
+       * role lays it live on this tick (THE CLOUD'S MOMENT, the file's head).
        */
       burst(_state, ctx, _fight, _body, blast) {
         const lob = bombardierKit(ctx.data, LAND).lob;
@@ -119,6 +121,7 @@ export function backdraftBloom(): Signature<BombardierSeams> {
           lifeS: ctx.data.number('sporemother.cloud_life_s') - lob.strikeS,
           once: false,
           marks: [{ kind: 'circle', x: blast.x, y: blast.y, r: blast.r }],
+          told: true,
         };
         return cloud;
       },
