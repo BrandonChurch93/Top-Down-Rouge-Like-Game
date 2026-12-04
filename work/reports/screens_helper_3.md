@@ -2,6 +2,80 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE ROWS OF OWED 40 THAT WAIT ON NOTHING: O462, O640, O538, O620 (Dec 3, 2026, 8:43 PM MT)
+
+The lead's order of 8:26 PM MT (OWED 40, agent/phase2-map 9f12556b). O87, O292, O384, O472: one line each, mailed
+at 8:28 PM MT (O87 done; O292 one line; O384 built, in the screens' rev E; O472 waits on BUILD-32B (i) E).
+Everything below is MEASURED on my head 243fdba1f (main 7a5b39ce + the screens' rev E 45b4e7a3, main's own
+register) unless it says otherwise; the stills are of a build of that sha (`out/work/stills/screens-3/`, not
+committed). ONE FILE CHANGED: `tests/ui/paint-well.test.ts` (a35b973dc, two tests). No code of the game moved.
+
+### O462: the two things seen. Both cured; one small new thing, the composer's
+
+How measured: a still of the page, the same still after the wheel is turned over the pane, and the two laid
+over each other: what moves outside the pane's box is what is drawn outside it.
+
+- (1) The Bestiary's lore past the pane's foot (`codex_bestiary/lord_entry`, upright phone, Text 1, 1.25, 1.5):
+  CURED. The lore, the frame and the stats move only inside the pane (48,816 to 1131,2454 px). The frame grows
+  with the lore (the frame's foot 2421 at Text 1.5, inside the pane) and is cut by its clip when scrolled
+  (`panel.frame` rect y 285, clip y 816). The lore carries no clip at rest because it lies whole in the pane.
+- (2) The Armoury's chip "Evolved Forms" (`codex_armoury/early`, sideways phone, Text 1.5): CURED. The chip's
+  plate and word carry the clip 666,285 540x120 px, whose right edge 1206 is the chips' row's; the word fades
+  to the ground under the row's fade: the brightest pixel of the column falls 235 (x 1134), 190, 132, 76, 54,
+  48 (x 1205), and 47 at x 1207 is the ground's own. Nothing of the word past the edge.
+- On main 7a5b39ce ALONE the two are not both cured: the mask (`Cut`) is there since T32, the row's fade and
+  pan and the frame that grows are in rev E (t36's list). The layout files of both screens are the same on
+  main and on my head (`git diff --stat`, empty). When t36 lands, this row's answer holds for main.
+- NEW, small, not the painter's: a plain plate (the stand-in of the lord's phase picture, no kit piece) cut
+  by a pane is cut by SHRINKING its rect (`src/ui/compose.ts`), and its border is 12 px drawn across the
+  rect's edge. So 6 px (2 pt) of border show beyond the pane's foot and top (rows 2454 to 2459 and 810 to
+  815), and the plate looks closed where it is only cut. A plate with a kit piece is not so: it keeps its
+  rect and carries a clip. One line to the screens' agent; I build nothing (its file).
+
+### O640: `scroll.track`'s shape; the hud's 3 px
+
+- `wellShape` turns the mask rightly: MEASURED. The shape's file is the track's file's shape (206x538 both,
+  upright); its well lies 19, 19, 19, 20 px in from the file's left, top, right, foot, which is the register's
+  `well` [19,19,20,19] read lying down (the file's top is the read picture's left). `wellShape` gives the
+  track's own laying with the shape's address, `turned` with it, and the painter lays both by one function.
+  HELD NOW by two tests (a35b973dc, `tests/ui/paint-well.test.ts`, 10 of 10): a turned track's shape is laid
+  turned as its track (red when `wellShape` drops `turned`: 1 failed of 10; green again restored); in the
+  committed register each shape's picture is its track's picture's size (5 of 5 read, 1 turned).
+- It is drawn nowhere today: of 27 carried files that ask `scroll.track` (the World Map's pan bar), no fill
+  names it as its well (0 items); the thumb is a part of its own. The shape costs one loaded picture.
+- SEEN on a still (`world_map/fully_open`, sideways phone): the bar lies down, the track's cap at its left
+  end, the thumb's points at its two ends. R61 (caps on the wrong sides) is not there. The thumb is as high
+  as the track's whole box and covers its rims: as the layout file gives it (6 pt both); not judged.
+- The hud's 3 px: MEASURED AGAIN, it stands, and it is narrower than I said. On `hud_wave`, upright phone,
+  against the record's proof (gallery/hud/hud_wave_upright_phone.webp): the four 42 px words in their 63 px
+  rooms stand 3 px LOWER on the page: `Level 21` rows 259 to 287 (proof 256 to 284), `624` the same, `2,504`
+  328 to 356 (325 to 353), `79 / 100` 258 to 285 (255 to 284). The 63 px clock in its 81 px room agrees
+  (249 both). So it is not the treatment (light and outline both) and not the face's rise: it is the room
+  of 1.5 lines. CAUSE UNKNOWN: the composer tells all five `valign: middle`, `lineHeight: 1.2`; I have not
+  read how the compose tool's page places a word in a room taller than its line. With the screens' agent.
+- The cost of a dressed word on a phone: UNKNOWN. No phone here; a headless desktop browser draws by
+  software and would give a number that says nothing of a phone. It needs a device in Brandon's hand.
+
+### O538: what was NOT DONE, today
+
+- The 15 icons that were rings: NONE is a ring. Of 67 icon names the 3,216 carried files ask, 65 have a row
+  with a picture in the register and 2 (`icon.arrow`, `icon.plus`) are drawn by strokes. SEEN: the padlock on
+  the Armoury's tiles not met is the kit's picture (`codex_armoury/early`, wide). BUILD-33 (d), the ring
+  where the padlock should be: gone with the register's row, nothing to wire.
+- `bar.fill.gold`: drawn by code from the register's `by_code` row (with red and cyan). The turned scroll
+  bar: the rows are there and laid turned (above).
+- The plates' `.lit` overlay and the tint by `Item.shade`: NOT BUILT, and nothing asks them: no carried file
+  holds `shade` (0 of 3,216), no part or state named `lit`, no register row of that name, no `shade` in
+  `src/ui/compose.ts`. I build neither until a file asks.
+- The names with no row today: `cap.trigger` (16 elements) alone; the screens' agent carries it (O500).
+- What the filters cost on a phone: UNKNOWN, as the dressed word above.
+
+### O620: what was NOT DONE, today
+
+- controller_lost, mount_won and the save's notices opened inside a ride: BUILT (561fb6ec, the ride walk),
+  in the screens' rev E, in t36's list; not on main 7a5b39ce.
+- The mask's cost a frame: UNKNOWN, as above (a phone).
+
 ## O500 RULED; ONE CORRECTION OF THE WORDS FOR THE MANAGER (Dec 3, 2026, 7:13 PM MT)
 
 No file of mine changed; no rev. The lead, 7:12 PM MT: both picks taken (a row's `painted_as` does not count as
