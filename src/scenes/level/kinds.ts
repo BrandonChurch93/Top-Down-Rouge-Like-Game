@@ -508,8 +508,13 @@ export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const sati
  * camera change ... When the field lays walls as solids your WALL_SOLID row takes over"). The plan:
  * game-plan/BALANCE-feel.md l.175 ("the camera clamps so the outer wall stops at camera_wall_overscan_L
  * inside the screen edge. The player always sees the stone parapet clearly and never sees empty void beyond
- * the wall"); l.304 and l.306, the two walled shapes. A STAND-IN, until the field lays each wall as a solid
- * of the class `wall`: in a picture whose solids hold a wall or a gate nothing is drawn from the bounds.
+ * the wall"); l.304 and l.306, the two walled shapes. A STAND-IN for the wall's picture. Where the state
+ * holds the legal ground the wall is drawn from it, and the field's own wall (a solid of the class `wall`,
+ * as deep as the rules' pick: the walls' seam) is not drawn a second time: BUILD-39, point 1, the lead's mail
+ * of Dec 3, 2026, 11:30 PM MT, "The solid's depth is camera_wall_overscan_L; the drawing is another matter".
+ * PICK (that mail says how deep the drawing is and not which of the two is drawn): the bounds' drawing
+ * alone; a gate of the field's is drawn over it, by the wall's row. To undo: list the field's wall as well.
+ * With no legal ground in the state a wall among the solids is drawn as it lies.
  *  - MAP_WALL, MAP_GATE: the contract's two classes of a walled map's edge (src/sim/contract/types.ts,
  *    SolidClass). A wall of the bounds is an item of the kind `solid` with the look MAP_WALL, a middle, a
  *    half spine and a radius, as a Long solid is.

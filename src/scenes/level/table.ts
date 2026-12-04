@@ -980,8 +980,9 @@ const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSi
 /**
  * The classes of a walled map's edge (kinds.ts, MAP_WALL and MAP_GATE; src/sim/contract/types.ts, SolidClass:
  * "the walled maps add 'wall', 'pillar' and 'gate'"). A wall is what the walls' clip cuts a mark at
- * (Hazard.clip; wall-clip.ts), and what the scene lays from the bounds of a walled map until the field lays
- * its walls as solids (model.ts, mapWalls).
+ * (Hazard.clip; wall-clip.ts), and what the scene lays from the bounds of a walled map (model.ts, mapWalls:
+ * there the field's own wall is not drawn a second time; a wall comes to this row from the bounds, or as a
+ * solid where the state holds no bounds).
  * PICK (game-plan/GAME-PLAN-systems.md l.437 to l.449 names the walled maps and no picture of a wall or of a
  * gate; the list of the classes a painter is asked for, kinds.ts SOLID_CLASSES, is read by the floors'
  * painter and is not widened here): a wall and a gate are drawn by the stand-in as a Long solid is where

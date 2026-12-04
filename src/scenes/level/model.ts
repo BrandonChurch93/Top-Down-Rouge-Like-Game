@@ -12,7 +12,7 @@ import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, Shape, SimE
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, barAtTopShows, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
-  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_GATE, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
+  STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE, FIRST_PICTURE, FURTHER_PICTURE, tougherFromLevel, MAP_WALL, MAP_WALL_IDS, mapWallDepths,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
 import { BodyMoments, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarHalf, paintedHealthBarLift, paintedHealthBarLiftOver } from './bodies';
@@ -1168,10 +1168,16 @@ export class SceneModel {
     // listed here, where every solid is, beneath every danger mark, for the show's length from the tick it
     // was cleared, with `t` the share spent; then no more. The list is read and not solidsOf(state): the
     // reader of what blocks leaves a cleared solid out (the lead's mail of Dec 3, 2026, 3:08 AM MT, line 3).
-    let edgeLaid = false;
+    //
+    // The walls of a walled map first, from the legal ground the state holds (kinds.ts, MAP_WALL): under the
+    // props and under a gate, which stands in a wall's line. With the solids, under every mark and every
+    // body; they do not move. On such a map the field's own wall (a solid of the class `wall`) is the same
+    // wall as the rules hold it, not as it is drawn: it is not listed a second time.
+    const bounds = state.field.bounds;
+    if (bounds !== undefined) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach);
     for (const so of state.field.solids ?? NO_SOLIDS) {
       const sh = so.shape;
-      if (so.class === MAP_WALL || so.class === MAP_GATE) edgeLaid = true;
+      if (bounds !== undefined && so.class === MAP_WALL) continue;
       const half = sh.kind === 'capsule' ? Math.hypot(sh.hx, sh.hy) : 0;
       const cleared = clearedAtOf(so);
       if (cleared !== undefined && now + a - cleared >= CLEARED_SHOW_TICKS) continue;
@@ -1187,12 +1193,6 @@ export class SceneModel {
         it.y2 = sh.hy;
       }
     }
-
-    // The walls of a walled map, from the legal ground the state holds (kinds.ts, MAP_WALL: a stand-in until
-    // the field lays its walls as solids; with a wall or a gate among the solids nothing is laid from the
-    // bounds). With the solids, under every mark and every body; they do not move.
-    const bounds = state.field.bounds;
-    if (bounds !== undefined && !edgeLaid) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach);
 
     // The props that broke (R17): each where it stood, for a painter alone, under the ones that stand. The
     // stand-in has no break of its own: its prop is gone at the tick it broke, as it was.

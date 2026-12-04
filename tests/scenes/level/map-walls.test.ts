@@ -266,21 +266,69 @@ describe('the walls of a walled map, from the legal ground of the state (a stand
     expect(larger).toBeGreaterThan(0);
   });
 
-  it('stands down in a picture whose solids hold a wall or a gate of the field\'s own: that one alone is drawn, by the same row', () => {
+  // BUILD-39, point 1 (the lead's mail of Dec 3, 2026, 11:30 PM MT): "The solid's depth is
+  // camera_wall_overscan_L; the drawing is another matter." The field's wall as the walls' seam lays it
+  // (origin/agent/rider-field-walls, src/sim/field/solids.ts wallOf: a capsule past the bound's line with its
+  // flat face on it, as deep as the stretch) is no picture of the wall: under the strip it ends short.
+  it('with the field\'s own wall among the solids: the wall is drawn from the bounds all the same, as deep as a window can show, and the field\'s wall is not drawn a second time; a gate of the field\'s is drawn, over the wall', () => {
+    for (const key of JUDGED) {
+      const share = composedShare(key);
+      const dev = demoScene(aspectOf(key));
+      const state = dev.state;
+      const v = state.view;
+      v.base.hudTop = v.base.h * share;
+      state.field.bounds = courtyard();
+      v.x = Math.max(0, COURT + PAST - v.w / 2);
+      v.y = -COURT - PAST - stripOf(v) + v.h / 2;
+      // The top wall and the right wall as the field lays them: half the stretch their radius, past each corner by their depth.
+      const r = PAST / 2;
+      const wallTop = { id: JUDGED.length, class: MAP_WALL, shape: { kind: 'capsule' as const, x: 0, y: -COURT - r, hx: COURT + PAST, hy: 0, r } };
+      const wallRight = { id: JUDGED.length + 1, class: MAP_WALL, shape: { kind: 'capsule' as const, x: COURT + r, y: 0, hx: 0, hy: COURT + PAST, r } };
+      const gate = { id: JUDGED.length + 2, class: MAP_GATE, shape: solidCapsule(v.x, -COURT - r, PAST + PAST, PAST, 0) };
+      for (const withGate of [false, true]) {
+        state.field.solids = withGate ? [wallTop, wallRight, gate] : [wallTop, wallRight];
+        const model = new SceneModel();
+        model.tick(state, dev.events);
+        const solids = copy(model.list(state, 0)).filter((it) => it.kind === 'solid');
+        const walls = solids.filter((it) => it.look === MAP_WALL);
+        // From the bounds: the scene's own ids, none the field's.
+        const own: number[] = Object.values(MAP_WALL_IDS);
+        expect(walls.length).toBeGreaterThan(0);
+        for (const w of walls) expect(own).toContain(w.id);
+        expect(solids.map((it) => it.id)).not.toContain(wallTop.id);
+        expect(solids.map((it) => it.id)).not.toContain(wallRight.id);
+        // As deep as the window shows: nothing void, in the strip's depth neither.
+        const top = walls.find((w) => w.id === MAP_WALL_IDS.y0)!;
+        expect(top.size + top.size).toBeGreaterThanOrEqual(PAST + stripOf(v));
+        expect(top.size + top.size).toBeGreaterThan(wallTop.shape.r + wallTop.shape.r);
+        const places = everyPlaceShown(state, walls);
+        expect(places.off).toBeGreaterThan(0);
+        // A gate: listed, after every wall (it stands in the wall's line), and drawn.
+        const gates = solids.filter((it) => it.look === MAP_GATE);
+        expect(gates.map((it) => it.id)).toEqual(withGate ? [gate.id] : []);
+        if (withGate) {
+          expect(solids.findIndex((it) => it.id === gate.id)).toBeGreaterThan(Math.max(...walls.map((w) => solids.indexOf(w))));
+          const rec = recorder();
+          rowOf('solid').parts(gates[0]!, rec.sink);
+          expect(rec.parts.length).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('with no legal ground in the state, a wall or a gate among the solids is drawn as it lies, by the wall\'s row', () => {
     const dev = demoScene(aspectOf(PHASE_1_WINDOWS[0]));
     const state = dev.state;
     const v = state.view;
-    state.field.bounds = courtyard();
-    v.x = COURT + PAST - v.w / 2;
-    v.y = COURT + PAST - v.h / 2;
+    delete state.field.bounds;
     for (const cls of [MAP_WALL, MAP_GATE]) {
-      const own = { id: PHASE_1_WINDOWS.length, class: cls, shape: solidCapsule(COURT + PAST / 2, v.y, v.h, PAST, Math.PI / 2) };
+      const own = { id: PHASE_1_WINDOWS.length, class: cls, shape: solidCapsule(v.x + v.w / 2 - PAST / 2, v.y, v.h, PAST, Math.PI / 2) };
       state.field.solids = [own];
       const model = new SceneModel();
       model.tick(state, dev.events);
       const solids = copy(model.list(state, 0)).filter((it) => it.kind === 'solid');
       expect(solids.map((w) => [w.id, w.look])).toEqual([[own.id, cls]]);
-      // A gate is drawn too (before this rev a solid of the class stopped the draw with an error).
+      // A gate is drawn too (before the walls' rev a solid of the class stopped the draw with an error).
       const rec = recorder();
       rowOf('solid').parts(solids[0]!, rec.sink);
       expect(rec.parts.length).toBeGreaterThan(0);
