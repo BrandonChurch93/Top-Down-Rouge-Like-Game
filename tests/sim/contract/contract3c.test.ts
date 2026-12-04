@@ -106,10 +106,41 @@ describe('contract 3C: a round body wholly inside a box', () => {
     }
   });
 
-  it('a box of no length holds no body (the PICK of bodyInBox)', () => {
-    const none: BoxShape = shapeBox(0, 0, 0, 0, LEE);
-    expect(bodyInBox(none, 0, 0, HURT)).toBe(false);
-    expect(bodyInBox(none, 0, 0, 0)).toBe(false);
+  it('a box of no length is its middle point alone, as the rider reads it (the lead\'s order of Dec 3, 2026, 4:12 PM MT)', () => {
+    // Two such boxes, so that the middle is not read as the ground's own: one there, one a strip's way off.
+    for (const none of [shapeBox(0, 0, 0, 0, LEE), shapeBox(MID, LEE, MID, LEE, LEE)]) {
+      // A body of no radius on the very point is wholly inside it; with a radius it is not, wherever it stands.
+      expect(bodyInBox(none, none.x, none.y, 0)).toBe(true);
+      expect(bodyInBox(none, none.x, none.y, HURT)).toBe(false);
+      expect(bodyInBox(none, none.x, none.y, GAP)).toBe(false);
+      // The width has no way to lie: no place beside the point is inside, within the half width, on it or past it.
+      for (const off of [GAP, none.w, none.w + GAP]) {
+        for (const [dx, dy] of [[off, 0], [0 - off, 0], [0, off], [0, 0 - off], [off, off]] as const) {
+          expect(bodyInBox(none, none.x + dx, none.y + dy, 0)).toBe(false);
+          expect(bodyInBox(none, none.x + dx, none.y + dy, HURT)).toBe(false);
+        }
+      }
+    }
+  });
+
+  it('a body of no radius is wholly inside a box exactly where the rider\'s own test says it touches it, with a length and with none', () => {
+    // For a point the two questions are one (inside, its rim on an edge counting, is touching), so the hole's
+    // reader and the rider's reader must read every box alike: the box of no length among them.
+    const boxes: BoxShape[] = [STRIP, shapeBox(0, 0, LEE + LEE, 0, LEE), shapeBox(0, 0, 0, LEE + LEE, LEE), shapeBox(0, 0, 0, 0, LEE), shapeBox(MID, LEE, MID, LEE, LEE)];
+    const steps = [0 - (LEE + GAP), 0 - LEE, 0 - GAP, 0, GAP, LEE, LEE + GAP];
+    let inside = 0;
+    for (const box of boxes) {
+      for (const dx of steps) {
+        for (const dy of steps) {
+          const at = { x: box.x + dx, y: box.y + dy };
+          const held = bodyInBox(box, at.x, at.y, 0);
+          expect(held, `box ${JSON.stringify(box)} at ${at.x}, ${at.y}`).toBe(shapeTouchesRider(box, at, at, 0));
+          if (held) inside += 1;
+        }
+      }
+    }
+    // The grid is no empty proof: every box holds its own middle at the least.
+    expect(inside).toBeGreaterThanOrEqual(boxes.length);
   });
 });
 

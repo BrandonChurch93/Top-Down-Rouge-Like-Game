@@ -67,9 +67,51 @@ export function keepShare(quality: string): number {
   return KEEP[quality] ?? 1;
 }
 
+/** One cell's decal as it would lie: whether the cell tries for one, its two numbers, its frame, place, turn and box. */
+interface Spot { on: boolean; n: number; m: number; name: string; x: number; y: number; rot: number; wide: number; high: number }
+const spot = (): Spot => ({ on: false, n: 0, m: 0, name: '', x: 0, y: 0, rot: 0, wide: 0, high: 0 });
+const MINE = spot();
+const NEXT = spot();
+
+/** Fills `s` with what cell (ix, iy) of kind number k holds before the player's word thins it: a plain sum of the cell's numbers. */
+function spotOf(k: number, ix: number, iy: number, s: Spot): void {
+  const kind = DECALS[k]!;
+  const c = kind.cellL;
+  const n = cellHash(ix, iy, k + 1);
+  let share = kind.tries ?? kind.share;
+  if (kind.stretchL !== undefined) {
+    // The larger square the cell's middle lies in: thick there, or thin.
+    const bx = Math.floor(((ix + 0.5) * c) / kind.stretchL);
+    const by = Math.floor(((iy + 0.5) * c) / kind.stretchL);
+    if (share8(cellHash(bx, by, k + 201), 0) >= (kind.stretchShare ?? 1)) share *= kind.thin ?? 1;
+  }
+  s.n = n;
+  s.on = share8(n, 0) < share;
+  if (!s.on) return;
+  const m = cellHash(ix, iy, k + 101);
+  s.m = m;
+  s.name = kind.frames[(n >>> 8) % kind.frames.length]!;
+  const size = SIZES[s.name]!;
+  // The turn: none, one of four quarter turns, or one of 256 angles, all from the cell's number.
+  s.rot = kind.turns === 'none' ? 0 : kind.turns === 'quarter' ? (((n >>> 12) & 3) * Math.PI) / 2 : share8(n, 12) * 2 * Math.PI;
+  const cos = Math.abs(Math.cos(s.rot));
+  const sin = Math.abs(Math.sin(s.rot));
+  s.wide = size.wL * cos + size.hL * sin;
+  s.high = size.wL * sin + size.hL * cos;
+  // Its centre: anywhere in the cell that keeps it inside the cell (a decal larger than a cell sits mid cell);
+  // a kind that roams lies with its centre anywhere in its cell, whatever its size.
+  const fx = kind.roam ? c : Math.max(0, c - s.wide);
+  const fy = kind.roam ? c : Math.max(0, c - s.high);
+  s.x = ix * c + (c - fx) / 2 + fx * share8(m, 8);
+  s.y = iy * c + (c - fy) / 2 + fy * share8(m, 16);
+}
+
 /**
  * The decals that touch the box, from the ground up. `keep` is the share kept (keepShare): a decal is
  * dropped by its own cell's number, so a lower word only ever takes decals away, never moves one.
+ * A kind with `apartL` (the paving): of two that would lie nearer than that, box to box, only the one with
+ * the larger number of its cell lies; which those are is settled before the player's word thins the field,
+ * so that the word takes groups away and brings none.
  */
 export function decals(cx: number, cy: number, w: number, h: number, keep: number, out: FloorPart[] = []): FloorPart[] {
   for (let k = 0; k < DECALS.length; k++) {
@@ -77,38 +119,34 @@ export function decals(cx: number, cy: number, w: number, h: number, keep: numbe
     const c = kind.cellL;
     let reach = 0;
     for (const f of [...kind.frames, ...(kind.under ?? [])]) reach = Math.max(reach, Math.hypot(SIZES[f]!.wL, SIZES[f]!.hL) / 2);
-    // A decal stays whole inside its cell where it can, so one cell past the box on every side is enough.
+    // A decal's centre lies in its own cell, so the cells within its reach of the box are enough.
     const x0 = Math.floor((cx - w / 2 - reach) / c);
     const x1 = Math.floor((cx + w / 2 + reach) / c);
     const y0 = Math.floor((cy - h / 2 - reach) / c);
     const y1 = Math.floor((cy + h / 2 + reach) / c);
     for (let iy = y0; iy <= y1; iy++) {
       for (let ix = x0; ix <= x1; ix++) {
-        const n = cellHash(ix, iy, k + 1);
-        let share = kind.share;
-        if (kind.stretchL !== undefined) {
-          // The larger square the cell's middle lies in: thick there, or thin.
-          const bx = Math.floor(((ix + 0.5) * c) / kind.stretchL);
-          const by = Math.floor(((iy + 0.5) * c) / kind.stretchL);
-          if (share8(cellHash(bx, by, k + 201), 0) >= (kind.stretchShare ?? 1)) share *= kind.thin ?? 1;
-        }
-        if (share8(n, 0) >= share) continue;
-        const m = cellHash(ix, iy, k + 101);
+        spotOf(k, ix, iy, MINE);
+        if (!MINE.on) continue;
+        const { n, m, name, x, y, rot } = MINE;
         if (share8(m, 0) >= keep) continue;
-        const name = kind.frames[(n >>> 8) % kind.frames.length]!;
-        const size = SIZES[name]!;
-        // The turn: none, one of four quarter turns, or one of 256 angles, all from the cell's number.
-        const rot = kind.turns === 'none' ? 0 : kind.turns === 'quarter' ? (((n >>> 12) & 3) * Math.PI) / 2 : share8(n, 12) * 2 * Math.PI;
-        const cos = Math.abs(Math.cos(rot));
-        const sin = Math.abs(Math.sin(rot));
-        const wide = size.wL * cos + size.hL * sin;
-        const high = size.wL * sin + size.hL * cos;
-        // Its centre: anywhere in the cell that keeps it inside the cell; a decal larger than a cell sits mid cell.
-        const fx = Math.max(0, c - wide);
-        const fy = Math.max(0, c - high);
-        const x = ix * c + (c - fx) / 2 + fx * share8(m, 8);
-        const y = iy * c + (c - fy) / 2 + fy * share8(m, 16);
         if (x + reach < cx - w / 2 || x - reach > cx + w / 2 || y + reach < cy - h / 2 || y - reach > cy + h / 2) continue;
+        if (kind.apartL !== undefined) {
+          // Its eight neighbours' cells: a neighbour that lies too near and has the larger number takes the place.
+          let taken = false;
+          for (let dy = -1; dy <= 1 && !taken; dy++) {
+            for (let dx = -1; dx <= 1 && !taken; dx++) {
+              if (dx === 0 && dy === 0) continue;
+              spotOf(k, ix + dx, iy + dy, NEXT);
+              if (!NEXT.on) continue;
+              const first = NEXT.n !== n ? NEXT.n >>> 0 > n >>> 0 : dy < 0 || (dy === 0 && dx < 0);
+              if (!first) continue;
+              taken = Math.abs(NEXT.x - x) < (NEXT.wide + MINE.wide) / 2 + kind.apartL && Math.abs(NEXT.y - y) < (NEXT.high + MINE.high) / 2 + kind.apartL;
+            }
+          }
+          if (taken) continue;
+        }
+        const size = SIZES[name]!;
         if (kind.under && share8(m, 24) < (kind.underShare ?? 1)) {
           // What lies under it, at its own place, turned any way: one more picture, dropped with it.
           const u = kind.under[(n >>> 20) % kind.under.length]!;
