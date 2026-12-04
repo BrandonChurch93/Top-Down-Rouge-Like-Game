@@ -1,0 +1,133 @@
+{
+ "tree": "TREE: accc81f1ab2da8e4af65ece3e62542d00c5359f0, with 12 uncommitted file(s) of src/ or assets-src/",
+ "drawnL": 1.05,
+ "planPx": 68.1640625,
+ "approvedPx": 68,
+ "still": {
+  "file": "out/work/family/fight0-wide-item.png",
+  "sha256": "a978a926f62c3c8c33f3ead3c6e37f607e2f429634102c5a49c780bf3d334b2a",
+  "replay": "la1-1-none-seed-0",
+  "tick": 18339,
+  "pxPerL": 64.91815476190476,
+  "floorAtPx": [
+   1660,
+   988
+  ],
+  "cellPx": [
+   136,
+   82
+  ]
+ },
+ "keysPx": {
+  "move-1": [
+   57,
+   71
+  ],
+  "move-2": [
+   47,
+   72
+  ],
+  "move-3": [
+   43,
+   72
+  ],
+  "move-4": [
+   55,
+   71
+  ],
+  "move-5": [
+   52,
+   72
+  ],
+  "move-6": [
+   45,
+   71
+  ],
+  "idle-1": [
+   54,
+   60
+  ],
+  "idle-2": [
+   47,
+   63
+  ],
+  "hit-1": [
+   48,
+   60
+  ],
+  "hit-2": [
+   48,
+   55
+  ],
+  "hit-3": [
+   55,
+   60
+  ],
+  "arrival-1": [
+   63,
+   68
+  ],
+  "arrival-2": [
+   60,
+   62
+  ],
+  "arrival-3": [
+   59,
+   61
+  ],
+  "windup-1": [
+   64,
+   67
+  ],
+  "windup-2": [
+   76,
+   53
+  ],
+  "windup-3": [
+   71,
+   47
+  ],
+  "strike-1": [
+   68,
+   57
+  ],
+  "strike-2": [
+   98,
+   56
+  ],
+  "strike-3": [
+   67,
+   53
+  ],
+  "recovery-1": [
+   81,
+   68
+  ],
+  "recovery-2": [
+   52,
+   61
+  ],
+  "recovery-3": [
+   57,
+   68
+  ],
+  "death-1": [
+   49,
+   72
+  ],
+  "death-2": [
+   61,
+   60
+  ],
+  "death-3": [
+   68,
+   47
+  ],
+  "death-4": [
+   79,
+   23
+  ]
+ },
+ "sheet": "Dusk Knight - Work In Progress - Battering Rammer all cut keys at the game size on land 1's painted floor beside EN2-2, 100 percent and 300 - 2982x3229.jpg",
+ "bytes": 1986555
+}

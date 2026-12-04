@@ -182,6 +182,25 @@ RECOVERY = ("Figure 1 is image 1 itself, copied unchanged: the same long low lun
             "the back straight, the helmet lifted level, the shoulders rolled back, the fists closing again beside the "
             "hips, the boots under him.")
 
+# The recovery's second take: take 1's own text asked "the tallest figure on the sheet; the back straight", and its
+# third key, cut, stood 559 px where his walk stands 479 to 487 (keys/index.json at the take): a sixth taller than
+# he walks. The card's "regains full height" (ENEMIES-behaviours.md l.211) is read as the height he walks at.
+RECOVERY_2 = ("Figure 1 is image 1 itself, copied unchanged: the same long low lunge with the head down, the same wide stride, "
+            "the same proportions. Figures 2, 3 and 4 are the three keys of his recovery after the charge, spent and open. "
+            + SAME + "\n"
+            "2. Recovery one, the skid: his boots are split wide apart, one far in front and one far behind, both flat and "
+            "sliding, the knees bent, the trunk thrown upright against the slide, both arms flung out away from the body "
+            "for balance, the fists open a little.\n"
+            "3. Recovery two, the hang: he has stopped; he stands bent over at the waist, the heavy helmet and both "
+            "shoulders hanging down toward the ground, the arms hanging straight down with the fists near the knees, the "
+            "knees soft. Winded and unguarded.\n"
+            "4. Recovery three, back on his feet: he has come up again to the height he WALKS at and no higher. He is a "
+            "hunched brute: even at his full height the back stays rounded, the heavy iron helmet stays carried low and "
+            "forward on the bull neck, and both knees stay a little bent. He never stands bolt upright, never straightens "
+            "his back and never stretches his legs straight. The top of his horns in figure 4 is at the same height as in "
+            "figure 2 and only a little above figure 3. The shoulders roll back a little, the fists close again beside the "
+            "hips, the boots are under him, a short step apart.")
+
 DEATH = ("Figure 1 is image 1 itself, copied unchanged: the same long low lunge with the head down, the same wide stride, "
          "the same proportions. Figures 2, 3, 4 and 5 are the four keys of his death, falling where he stands. No wound, "
          "no blood and no weapon is shown in any of them; the helmet stays on his head in all of them. " + SAME + "\n"
@@ -215,6 +234,7 @@ PROMPTS = {
     't1_recovery.png': '\n\n'.join([WHO, sheet(4), RECOVERY, ALWAYS]),
     't1_death.png': '\n\n'.join([WHO, sheet(5), DEATH, ALWAYS]),
     't2_move.png': '\n\n'.join([WHO, sheet(7), MOVE_2, ALWAYS]),
+    't2_recovery.png': '\n\n'.join([WHO, sheet(4), RECOVERY_2, ALWAYS]),
     't2_death.png': '\n\n'.join([WHO, sheet(5), DEATH, ALWAYS, DEATH_AGAIN]),
 }
 
