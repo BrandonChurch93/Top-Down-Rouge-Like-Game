@@ -6,11 +6,19 @@
 // data is held against it, so that a footprint of a shape the painter has no answer for is met here first.
 import { describe, expect, it } from 'vitest';
 import { attackCards, type AttackMark, type AttackMarkShape } from '../../../src/data/index';
-import { ROUND_SHAPE, shapesOf, squareEnded } from '../../../src/world/marks/paint';
+import { NEUTRAL_WORDS, ROUND_SHAPE, shapesOf, squareEnded } from '../../../src/world/marks/paint';
 import type { MarkKind } from '../../../src/world/marks/seam';
 
 // Every kind of the rules' Hazard.mark: a kind the contract gains is red at tsc until it stands here.
-const KINDS = { none: true, cone: true, lane: true, ring: true, boltLine: true, fissure: true, clamp: true, stampede: true } satisfies Record<MarkKind, true>;
+// The four neutral families (the contract's R71, NEUTRAL_MARK_KINDS: spark, aura, spot, bracket) stand here
+// from MARKS 15 on, on a base whose contract has them and on one that has not yet (the second half of the
+// type lets a word ahead of the contract stand; the first still asks every kind the contract has).
+const KINDS: Record<MarkKind, true> & Record<string, true> = {
+  none: true, cone: true, lane: true, ring: true, boltLine: true, fissure: true, clamp: true, stampede: true,
+  spark: true, aura: true, spot: true, bracket: true,
+};
+/** The neutral families: no footprint of the data's attack cards words them; the looks answer for them. */
+const neutralWord = (k: string): boolean => (NEUTRAL_WORDS as readonly string[]).includes(k);
 const kinds = Object.keys(KINDS) as MarkKind[];
 
 /** The ends of each shape the plan words: a rectangle's are square, a line's are round, the others have none. */
@@ -27,7 +35,10 @@ describe('the ends of a lane against the footprints of the data', () => {
   });
 
   it('every kind but `none` has one shape in the data, and every term with ends has a kind', () => {
-    for (const k of kinds) expect(shapesOf(k), `the kind ${k}`).toHaveLength(k === 'none' ? 0 : 1);
+    // A neutral family is no danger mark and no attack card words it: its answer is a form of the broken
+    // mark (paint.ts, brokenMark; tests/world/marks/looks.test.ts asks each of the four), not a shape here.
+    for (const k of kinds) expect(shapesOf(k), `the kind ${k}`).toHaveLength(k === 'none' || neutralWord(k) ? 0 : 1);
+    for (const w of NEUTRAL_WORDS) expect(kinds as string[], `the neutral family ${w}`).toContain(w);
     for (const t of attackCards.terms) if (ENDS[t.shape] !== 'none') expect(kindsOf(t.term), `the term ${t.term} (${t.shape}) has no kind of Hazard.mark`).not.toHaveLength(0);
   });
 

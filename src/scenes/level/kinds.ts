@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, DamageClass, EnemyForm, Hazard, SolidClass, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, CheckpointWhy, DamageClass, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
@@ -37,6 +37,12 @@ export const FLAG = {
   veteran: 2048,
   /** Reduce Motion is on: on the rider's item, in every picture drawn while the option is on (kit/REQUESTS.md R63). */
   reduceMotion: 4096,
+  /**
+   * The knight's capped pulse of a hit, where the flashes are reduced (kit/REQUESTS.md R75; the name and the
+   * bit agreed with the knight's painter on Dec 3, 2026): on the rider's item, in the flash's place and for
+   * its ticks (model.ts, setFlashing).
+   */
+  hitTint: 8192,
 } as const satisfies WorldFlags;
 
 /**
@@ -395,8 +401,21 @@ export const STATUS_MARKS = [
   { look: 'stunned', flag: FLAG.stunned },
   { look: 'gold', flag: FLAG.carriesGold },
 ] as const;
-export type StatusLook = (typeof STATUS_MARKS)[number]['look'];
-export const STATUS_LOOKS: readonly StatusLook[] = /* @__PURE__ */ (() => STATUS_MARKS.map((m) => m.look))();
+/**
+ * The look of the status item of a frozen body (kit/REQUESTS.md R78; the lead's word of Dec 3, 2026, 12:48 PM
+ * MT: "list the frozen body's fact for the bodies' painter ... no new word of the contract if what stands
+ * can say it"): the row `status` says it. A body whose rules' `Enemy.shown` holds this word (E14,
+ * src/sim/contract/types.ts: written by the weapons while their Freeze stands; a lord's hold writes
+ * `stunUntil` alone and no such word) gets one item of this look right after it, as every status mark: the
+ * body's id, drawn place, radius, facing and flags. It stands for no bit of the flags.
+ * PICK (a Freeze writes the body's `stunUntil` too, src/sim/weapons/frame.ts, freeze and freezeFrom, so a
+ * frozen body is a stunned one; no line of the plan says whether the ice and the stun's mark are both
+ * shown): one cue for the one fact: on a frozen body the item `frozen` stands in the place of the item
+ * `stunned`; FLAG.stunned stays on the body's own item. To undo: the line of model.ts that skips it.
+ */
+export const STATUS_FROZEN = 'frozen' satisfies ShownStatus;
+export type StatusLook = (typeof STATUS_MARKS)[number]['look'] | typeof STATUS_FROZEN;
+export const STATUS_LOOKS: readonly StatusLook[] = /* @__PURE__ */ (() => [...STATUS_MARKS.map((m) => m.look), STATUS_FROZEN])();
 
 /** The forms whose health the scene marks over the body (the boss bar itself is the screens'). */
 export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];
@@ -823,6 +842,18 @@ export function isBigHit(h: HitFacts): boolean {
 export const SPARK_GUARD = 'guard';
 
 /**
+ * The look of the spark of a hit that took the Smite bonus (kit/REQUESTS.md R76; the lead's ruling of Dec 3,
+ * 2026, 12:37 PM MT: "the spark of a hit whose event says smite is listed with the look smite"): the event's
+ * `smite` (src/sim/contract/events.ts, enemyHit). Its rays are the effects' painter's.
+ * PICK (game-plan/ENEMIES-behaviours.md l.163 orders the shield spark on a blocked front hit; no line says
+ * which spark a hit shows that a guard halved and that is a Smite's too): the guard's, as before this look;
+ * `smite` stands where the look was none. To undo: the order of the two in model.ts, onEvent, enemyHit.
+ */
+export const SPARK_SMITE = 'smite';
+/** The looks of a hit's spark as the model writes them: none, the guard's, the Smite's. */
+export const SPARK_LOOKS: readonly string[] = ['', SPARK_GUARD, SPARK_SMITE];
+
+/**
  * The two colours of a damage number, as numbers: a big hit's gold and the others' light. The starting look
  * of research/round7/compose/look/hud/RULES.md rule 44 (l.96): "big hits in `value` in gold, the other damage
  * numbers in `small`". The gold is the face of the HUD's gold numerals (the style `number_gold`) and the
@@ -892,6 +923,23 @@ export function numberFloorPt(): number {
 export function riderFlashS(): number {
   return proseNumber('flash_hit_pulse_s');
 }
+
+/**
+ * The three words of the player's `flashing` (game-plan/GAME-PLAN-settings.md l.36: "`on`, `reduced`,
+ * `off`"): the first is the setting's start, read from the data; the other two are the plan's words.
+ */
+export const FLASHING = { on: settingWord('flashing'), reduced: 'reduced', off: 'off' } as const;
+/** The three, as a list: a word handed to the scene is one of them (model.ts, setFlashing). */
+export const FLASHING_WORDS: readonly string[] = [FLASHING.on, FLASHING.reduced, FLASHING.off];
+
+/**
+ * The words of the rider's item's `state` (model.ts, the rider; the lead's ruling of Dec 3, 2026, 12:37 PM
+ * MT; the manager's BUILD-31, 2 (e) and 3 (c)): `risen` while the safety of a rise runs (`until` the tick it
+ * ends), `down` from the end of a run by death (`stateSince` that tick). Absent at every other time.
+ * PICK of the two words, agreed with the knight's painter by mail: the plan names the aura
+ * (game-plan/SCREENS-run.md l.1130) and the fall, and no word of a list.
+ */
+export const RIDER_STATE = { risen: 'risen', down: 'down' } as const;
 
 /**
  * The seconds a hit body's flash lasts: "enemies play 0.05 s `HitFlash`" (game-plan/GAME-PLAN-settings.md
@@ -1004,3 +1052,17 @@ export function arenaWallRisesS(): number {
 export function arenaBandFadesS(): number {
   return proseNumber('boss_arena_band_fades_s');
 }
+
+/**
+ * The gate's tick at which the run ended, by the rules' own log: the last checkpoint written for the end
+ * (src/sim/contract/types.ts, Checkpoint and CheckpointWhy; src/sim/field/index.ts, endRun). Undefined
+ * where the run lives or the log holds none.
+ */
+export function endGateTick(state: State): number | undefined {
+  if (state.run.end === null) return undefined;
+  const points = state.log.checkpoints;
+  for (let i = points.length - 1; i >= 0; i--) if (points[i]!.why === END_CHECKPOINT) return points[i]!.gateTick;
+  return undefined;
+}
+/** The word of the checkpoint a run's end writes. */
+export const END_CHECKPOINT = 'end' satisfies CheckpointWhy;

@@ -164,7 +164,7 @@ function turned(dir: Vec): Vec {
   return { x: dir.x * cos(a) - dir.y * sin(a), y: dir.x * sin(a) + dir.y * cos(a) };
 }
 
-/** The travel's end (l.466, l.477): the warned strip where the place is open, the rider in range and the cap free; else the harmless emergence. */
+/** The travel's end (l.466, l.477): the warned strip where the ground is open, the rider in range, the cap free and a place of the land open; else the harmless emergence. */
 function surface(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   const k = keysOf(e);
   const play = playOf(e);
@@ -178,10 +178,15 @@ function surface(state: State, ctx: Ctx, e: Enemy, host: Host): void {
     popUp(state, ctx, e);
     return;
   }
-  // Keep a way out (l.39), asked where the strip is known, before its ring or its wind-up: with none the
-  // warned break is given up for the harmless emergence, as for a place that is not open.
+  // The land's place, asked last and here, where the travel ends (Host.place; l.38; l.466, "If no place open
+  // when travel ends, pop up harmlessly with arrival grace rather than wait invulnerable"; the manager's
+  // BUILD-31, item 7 (e)): the first break asks it with the strip it would lay, so that Keep a way out
+  // (l.39) is asked with it, before its ring or its wind-up. The second break is of the place the first
+  // took (l.477, "Reserve one place across both") and asks its way out alone. With no place, or no way
+  // out, the warned break is given up for the harmless emergence.
   const tell = state.clock.tick + ctx.ticks(num(heading, nth === 0 ? 'tell_s' : 'secondTell_s'));
-  if (!hasRoom(host, e, [{ shape: strip, from: tell, to: tell + ctx.ticks(num(heading, 'strike_s')) }])) {
+  const laid = [{ shape: strip, from: tell, to: tell + ctx.ticks(num(heading, 'strike_s')) }];
+  if (nth === 0 ? !takePlace(host, e, () => laid) : !hasRoom(host, e, laid)) {
     popUp(state, ctx, e);
     return;
   }
@@ -298,19 +303,17 @@ export const burrower: Hand = {
       rest(state, ctx, e);
       return 'free';
     }
+    // The dig asks no place of the land (the manager's BUILD-31, item 7 (e), Dec 3, 2026, 12:23 PM MT): the
+    // place is asked when the travel ends (surface; l.466), so none is held with nothing told on the field.
     if (tick < (k.cds[0] ?? 0) || !inDigBand(state, e) || !host.mayStart(e)) return 'free';
-    // The land's place, asked last (Host.place; ENEMIES-behaviours.md l.38).
-    // PICK (ENEMIES-behaviours.md l.38, "from first tell", and l.477, "Reserve one place across both", do not
-    // say whether the dig before the emergence ring is of the place): the place is taken as the dig begins,
-    // so that a body under the soil never waits there for one. To undo: ask it where the ring is laid.
-    if (!takePlace(host, e)) return 'free';
     // "`burrower_soil_travel_s` is at most 1.20 s at Run underground toward that point" (l.462).
     startDig(state, ctx, e, state.rider.pos, ctx.data.number('burrower_soil_travel_s'));
     return 'busy';
   },
 
-  // The dig and the way under the soil are of the card, and "Reserve one place across both" breaks of the
-  // Double Break (l.477): the first recovery keeps the place.
+  // "Reserve one place across both" breaks of the Double Break (l.477): the first recovery, the second dig
+  // and the second way under the soil keep the place the first break took. A first dig and its travel hold
+  // none to keep (the place is asked when the travel ends, l.466).
   keeps: (_state: State, _ctx: Ctx, e: Enemy): boolean => playOf(e).ph !== UP || (tierOf(e) === 'elite' && keysOf(e).st === 'recover' && playOf(e).nth === 0),
 
   hold(_state: State, _ctx: Ctx, e: Enemy): void {

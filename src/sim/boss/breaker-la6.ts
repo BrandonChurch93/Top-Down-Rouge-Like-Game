@@ -35,6 +35,7 @@
 // Every number is read by its name from src/data/ or off the kit's own mark. No number of the game is typed here.
 import { addHazard } from '../contract/index';
 import type { BossFight, State, Tick } from '../contract/index';
+import { sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import { laySignOwn, signOwn } from './role';
 
@@ -147,6 +148,11 @@ export function crackedStepPlates(): BreakerSignature {
             liveAt: tick, endAt: hotUntil, once: false, raw: now.raw('Graze'), own: {},
           }).id;
           own.cracks.push({ ...lane, id: own.next, hotUntil, cooledAt: hotUntil + coolT, hazard, flash: false });
+          // "starts when Magma Rush (B1) has run its lane: the lane hisses hot for 2.0 s, then cools for 2.0 s
+          // into the grey step plate" (the cue B251, game-plan/sound/cues.tsv).
+          // PICK (the cue's words name a lane that hisses hot, and none that is laid cooling after a shatter):
+          // it is said for a crack that burns. To undo: the condition.
+          if (!own.calm) sayMoment(ctx, boss, 'B251');
           own.next += 1;
           own.lane = null;
           return;
@@ -155,6 +161,8 @@ export function crackedStepPlates(): BreakerSignature {
         // The column slams onto a cooled plate: it shatters (l.29), harmless, and is no plate from now on.
         own.cracks = own.cracks.filter((c) => !c.flash);
         own.broke = true;
+        // "loud stone armour crack; signature or counter moment: Cracked Step Plates" (the cue B252).
+        sayMoment(ctx, boss, 'B252');
         // "while cooling any active floor cracks for the rest of that loop" (l.29).
         // PICK (the same words name no time for that cooling): a crack that burns stops hurting on this tick
         // and cools from it for `behemoth.plate_cool_s`, as one whose hot time ran out.
