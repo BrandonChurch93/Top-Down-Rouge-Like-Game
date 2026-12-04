@@ -5,7 +5,7 @@
 // Two ways: the signature's seams asked as the role asks them, on the role's own called guards, to prove each
 // answer; and the Khan's whole loop run through the role (the last describe), to prove the answers are played.
 import { describe, expect, it } from 'vitest';
-import type { Enemy, Shape, Vec } from '../../../src/sim/contract/index';
+import type { Enemy, HazardShape, Vec } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { OUTRIDER_FORK, OUTRIDER_FORK_KEY, forkOwn, outriderFork } from '../../../src/sim/boss/warlord-la4';
@@ -27,8 +27,12 @@ const CLEAR = PLAIN.data.number('sandkhan.fork_clear_L');
 const PAUSE = PLAIN.data.number('sandkhan.fork_pause_s');
 const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 const QUARTER = Math.PI / 2;
-/** The two ends of a trail. */
-const ends = (s: Shape): [Vec, Vec] => {
+/**
+ * The two ends of a trail. It takes every shape the contract has (HazardShape, the widest), so that it stands
+ * when the role opens `marksOf`'s `neutral` and its `trails.shapes` from Shape (J2's word, row O895): a trail
+ * that is no line fails here by its kind.
+ */
+const ends = (s: HazardShape): [Vec, Vec] => {
   if (s.kind !== 'capsule') throw new Error('a trail is a line');
   return [{ x: s.x0, y: s.y0 }, { x: s.x1, y: s.y1 }];
 };
