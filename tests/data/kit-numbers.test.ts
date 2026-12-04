@@ -8,6 +8,10 @@ import viewsProvenance from '../../src/data/provenance/views.json';
 const view = views.kitNumbers;
 const prov = (viewsProvenance as unknown as { kitNumbers: { file: string; where: string; cards: Record<string, { line: number; names: Record<string, { field: string; line: number; how: string; read: string }> }> } }).kitNumbers;
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the numbers of the kit cards in their own view', () => {
   it('holds every key under its card, with the field it was read from and the plan line', () => {
     expect(view.order.length).toBeGreaterThan(0);
@@ -36,12 +40,12 @@ describe('the numbers of the kit cards in their own view', () => {
     }
     expect(n).toBeGreaterThan(0);
     expect(prov.where).toBe('pipeline/kit-numbers.where.tsv');
-  });
+  }, READS_MADE_DATA_MS);
   it('answers no for what it does not hold and throws by name, with no number fallen back to', () => {
     const code = view.order[0]!;
     expect(kitNumberHas(code, 'Tell', 'no_such_name')).toBe(false);
     expect(kitNumberHas('no such card', 'Tell', 'count')).toBe(false);
     expect(() => kitNumber(code, 'Tell', 'no_such_name')).toThrow(/holds no no_such_name in Tell of the card/);
     expect(() => kitNumber('no such card', 'Tell', 'count')).toThrow(/holds no count/);
-  });
+  }, READS_MADE_DATA_MS);
 });

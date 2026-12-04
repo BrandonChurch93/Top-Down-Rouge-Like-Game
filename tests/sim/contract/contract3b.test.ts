@@ -11,6 +11,9 @@ import type {
   AnyShape, EnemyHit, FieldModule, Fixture, Hazard, Pickup, PickupKind, SimEvent, Vec,
 } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** His body's radius, and a length that is clear of it: a box that far from him does not touch him. */
 const BODY = settingNumber('rider_body_radius_L');
