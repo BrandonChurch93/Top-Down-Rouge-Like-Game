@@ -723,7 +723,11 @@ describe('Crossfire (LA6-ashen-citadel.md l.79 to l.85), the Twin Forge-Wardens\
     // The first tick past his last open one he is shut, and walks at the knight again.
     const h = hammer(f);
     while (hammerOpen(f)) tick(f);
+    // The knight rides off from him (he had walked up to the knight): the farther of two spots of the ring.
+    const spots = [middle(f), at(middle(f), [].length, f.fight.ring!.r * APART)];
+    rideTo(f, spots.sort((a, b) => far(b, h.pos) - far(a, h.pos))[[].length]!);
     const was = far(h.pos, f.state.rider.pos);
+    expect(was).toBeGreaterThan(touch(f) + stride(f));
     tick(f);
     expect(hammerOpen(f)).toBe(false);
     expect(was - far(h.pos, f.state.rider.pos)).toBeCloseTo(stride(f));
@@ -753,9 +757,12 @@ describe('Crossfire (LA6-ashen-citadel.md l.79 to l.85), the Twin Forge-Wardens\
     // After the loop's opening he walks at the knight at Walk again.
     still(f, () => own(f).phase === 'rest', 'the rest after the Molten Crucible');
     while (hammerOpen(f)) tick(f);
+    const spots = [middle(f), at(middle(f), [].length, f.fight.ring!.r * APART)];
+    rideTo(f, spots.sort((a, b) => far(b, h.pos) - far(a, h.pos))[[].length]!);
     const was = far(h.pos, f.state.rider.pos);
+    expect(was).toBeGreaterThan(touch(f) + stride(f));
     tick(f);
-    if (was > touch(f) + stride(f)) expect(was - far(h.pos, f.state.rider.pos)).toBeCloseTo(stride(f));
+    expect(was - far(h.pos, f.state.rider.pos)).toBeCloseTo(stride(f));
   });
 });
 

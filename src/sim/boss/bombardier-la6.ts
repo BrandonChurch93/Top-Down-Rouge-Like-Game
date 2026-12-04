@@ -49,12 +49,11 @@
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 //
-// WAITS (asked of the roles' agent, Dec 4, 2026; two words more in `twin`'s answer):
-// - "straight to 2.0 s open for both wardens" (l.76, l.77, Recovery): the second body open through the
-//   loop's opening. Today the role writes the second body's open word from its blast stand alone; he stands
-//   through the opening, not open.
-// - "at Run speed" (l.77): the second body goes at Walk, whatever is answered; he heads out of the Great
-//   Barrel's ring at Walk and may not clear it.
+// THE ROLES' TWO WORDS in `twin`'s answer (agent/boss-2 2802558e, asked Dec 4, 2026):
+// - `open` (l.76, l.77 "straight to 2.0 s open for both wardens"): said on every tick the second body is asked
+//   in the loop's opening. He is asked before the loop's own step of a tick, so he is open one tick after the
+//   first body and as many ticks as he.
+// - `run` (l.77 "at Run speed"): said on his way out of the Molten Crucible's ring.
 import { cos, sin } from '../../core/math';
 import { enemyById, leftOf } from '../contract/index';
 import type { BossFight, Enemy, Json, State, Tick, Vec } from '../contract/index';
@@ -144,17 +143,20 @@ export function rimsOf(state: State, fight: BossFight): Rim[] {
 /** Crossfire, for the Bombardier's role: `bombardier(frame, [crossfire()])`. */
 export function crossfire(): Signature<BombardierSeams> {
   /**
-   * Where the Hammer Warden heads on a tick; null: he stands.
+   * Where the Hammer Warden heads on a tick, and the roles' word for how (`open`: he stands open; `run`: he
+   * goes at Run); null: he stands.
    * - Before he stands on the field, and through the walk in: beside the Cannon Warden, "shoulder to
    *   shoulder" (l.66). PICK (l.66 names no side): on his left as he faces the rider, their bodies touching.
    * - Through his own attacks he stands: the tell, the strike and the recovery of the Fuse Roll (l.75 "Held
    *   taut backswing ... knees bent deep"; "Lets the heavy hammer follow through") and of the Powder Ring
-   *   (l.76 "Plants both iron boots wide at the centre of the four rings"), and the loop's opening (l.76
-   *   "Hammer stays wedged flat on the smoking floor").
+   *   (l.76 "Plants both iron boots wide at the centre of the four rings"). Through the loop's opening
+   *   he stands open (l.76 "Hammer stays wedged flat on the smoking floor as Hammer Warden drops into the
+   *   open Opening pose"; l.76, l.77 "2.0 s open for both wardens").
    * - At the Great Barrel he stands while the Cannon Warden sets it and leaves when the Cannon Warden runs
    *   (l.77 "Hammer Warden taps the crucible rim ... both wardens break into a heavy clanking jog outward";
    *   the role's `way` is chosen on the first tick of the first body's run): straight out of the ring from
-   *   the spot through where he stands, and he stands once he is clear of it, and from its burst on.
+   *   the spot through where he stands, at Run (l.77 "at Run speed"), and he stands once he is clear of
+   *   it, and from its burst on.
    *   PICK (l.77 "just outside the 3.5 L ring" names no length): clear of the ring by his own body.
    * - Else he walks at the rider (l.64 "plods steadily toward the rider at Walk"; l.74 "while the Hammer
    *   Warden keeps marching").
@@ -162,14 +164,14 @@ export function crossfire(): Signature<BombardierSeams> {
    *   he walks until his body touches the knight's (`rider_body_radius_L`) and stands there, so that he
    *   never stands on the knight. To undo: the rider's own place.
    */
-  function heads(state: State, fight: BossFight, body: Enemy, hammer: Enemy | null, radius: number, bodyOfRider: number): Vec | null {
+  function heads(state: State, fight: BossFight, body: Enemy, hammer: Enemy | null, radius: number, bodyOfRider: number): { at: Vec; word?: 'open' | 'run' } | null {
     const loop = bombardierOwn(fight);
     const rider = state.rider.pos;
     if (!hammer || loop.phase === 'start') {
       const u = unitOf(leftOf(angleTo(body.pos, rider, loop.aim)));
-      return { x: body.pos.x + u.x * (body.radius + radius), y: body.pos.y + u.y * (body.radius + radius) };
+      return { at: { x: body.pos.x + u.x * (body.radius + radius), y: body.pos.y + u.y * (body.radius + radius) } };
     }
-    if (loop.phase === 'opening') return null;
+    if (loop.phase === 'opening') return { at: hammer.pos, word: 'open' };
     const busy = loop.phase === 'windup' || loop.phase === 'tell' || loop.phase === 'strike' || loop.phase === 'recovery';
     if (busy && (loop.attack === 'roll' || loop.attack === 'ring')) return null;
     if (busy && loop.attack === 'barrel') {
@@ -178,13 +180,13 @@ export function crossfire(): Signature<BombardierSeams> {
       const clear = barrel.r + hammer.hurtRadius + hammer.radius;
       if (dist(hammer.pos, barrel) >= clear) return null;
       const u = unitOf(angleTo(barrel, hammer.pos, angleTo(loop.fled, barrel, loop.aim)));
-      return { x: barrel.x + u.x * clear, y: barrel.y + u.y * clear };
+      return { at: { x: barrel.x + u.x * clear, y: barrel.y + u.y * clear }, word: 'run' };
     }
     const touch = hammer.radius + bodyOfRider;
     const away = dist(hammer.pos, rider);
     if (away <= touch) return null;
     const u = unitOf(angleTo(rider, hammer.pos, loop.aim));
-    return { x: rider.x + u.x * touch, y: rider.y + u.y * touch };
+    return { at: { x: rider.x + u.x * touch, y: rider.y + u.y * touch } };
   }
 
   return {
@@ -204,7 +206,9 @@ export function crossfire(): Signature<BombardierSeams> {
       twin(state, ctx, fight, body) {
         const hammer = hammerOf(state, fight);
         const at = heads(state, fight, body, hammer, body.radius, ctx.data.number('rider_body_radius_L'));
-        return at ? { name: HAMMER, at, radiusL: body.radius } : null;
+        if (!at) return null;
+        const answer = { name: HAMMER, at: at.at, radiusL: body.radius };
+        return at.word === 'open' ? { ...answer, open: true } : at.word === 'run' ? { ...answer, run: true } : answer;
       },
 
       /** "the Cannon Warden keeps 4 L away (`warden.gunner_keep_L` = 4.0)" (l.64): one keep, a band of no width. */
