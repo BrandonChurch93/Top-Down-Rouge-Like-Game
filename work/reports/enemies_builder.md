@@ -27,8 +27,18 @@ MEASURED, alone on this machine (nothing beside it), on da0261f2:
      passes (10:43 AM MT).
 So this final rides only with ELITES 24 and LORD 29, as the list has it.
 
-THE WHOLE RUN: on that scratch union (the final with ELITES 24, LORD 29 and contract-t39), alone; its line is
-added here when it ends. PICKS: 159 in 22 files (counted on da0261f2).
+THE WHOLE RUN (written 11:14 AM MT), MEASURED alone on this machine, nothing beside it, on the never-pushed scratch
+union f3744c8f = this final d3ae8497 + ELITES 24 5ac13a93 + LORD 29 80baa427 + contract-t39 028c227a:
+`nice -n 15 npm test`, 10:44:15 to 11:12 AM MT (1,689 s): 915 test files, 913 passed, 2 failed; 13,518 tests
+passed, 2 failed, 6 expected fail, 59 skipped, 14 todo. `npm run build` after it: exit 0. The two reds:
+1. tests/sim/director/walls-ride.test.ts, the stored ride replays/la1-1-none-seed-3.json: it moves, as said
+   above (the capture makes the stored rides anew at the trial's push).
+2. tests/sim/weapons/stormward_snares.real.test.ts, "the ride": the rider dies in it ("expected 'death' to be
+   null"). RED ONLY WITHOUT ITS PAIR, as the section of 6:39 AM below said of the entry: the weapons'
+   helper's 42729570 ("the Stormward's real ride keeps the rider whole") is on the trial's list. MEASURED
+   11:13 AM MT: the scratch with 42729570 merged (no conflict), that file alone: 2 of 2 passed.
+O771 (the lords' file) passed in the whole run. NOT in that union: ELITES 25, the contract's 1216cd6e (the
+trial rides those in ELITES 24's and 028c227a's place), and every other rev of the list. PICKS: 159 in 22 files (counted on da0261f2).
 
 ## Dec 4, 2026, 9:51 AM MT. THE FLANKER AT A GATE'S JOINT (agent/enemies-flank, over BURROWER 2 9d41543a; the lead's ruling of 9:39 AM MT)
 
