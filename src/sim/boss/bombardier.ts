@@ -903,9 +903,11 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const own = bombardierOwn(fight);
       const tick = state.clock.tick;
       const word = own.phase === 'opening' ? 'opening' : own.phase === 'rest' || own.attack === '' ? 'rest' : own.attack;
-      // "its marks not yet live are cleared; marks already striking finish" (l.160).
+      // "its marks not yet live are cleared; marks already striking finish" (l.160). A ring whose tell is
+      // over on this tick is live on it, lit or about to be (`clocks` lights them one by one, and the first
+      // may be the one that stuns): it bursts with the others ("burst together", l.394 to l.402).
       const unlit = new Set<number>();
-      for (const b of own.blasts) if (!b.lit) unlit.add(b.id);
+      for (const b of own.blasts) if (!b.lit && tick < b.liveAt) unlit.add(b.id);
       for (const p of own.also) if (tick < p.liveAt) unlit.add(p.id);
       if (own.roll.id >= 0 && tick < own.roll.liveAt) {
         unlit.add(own.roll.id);
