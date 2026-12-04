@@ -5,6 +5,7 @@ import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
 import type { AnyShape, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
+import type { CutPiece } from './wall-clip';
 
 /** The kinds, in no order of drawing (the model sets the order). Each has one row in the draw table (table.ts). */
 export const ITEM_KINDS = [
@@ -35,7 +36,10 @@ export const FLAG = {
   leaving: 1024,
   /** A named elite in veteran trim (veteranFromLevel; kit/REQUESTS.md R46). */
   veteran: 2048,
-  /** Reduce Motion is on: on the rider's item, in every picture drawn while the option is on (kit/REQUESTS.md R63). */
+  /**
+   * Reduce Motion is on: on the rider's item (kit/REQUESTS.md R63) and on every item of the kinds spark, ring
+   * and burst (the lead's order of Dec 3, 2026, 6:12 PM MT, O817), in every picture drawn while the option is on.
+   */
   reduceMotion: 4096,
   /**
    * The knight's capped pulse of a hit, where the flashes are reduced (kit/REQUESTS.md R75; the name and the
@@ -130,6 +134,18 @@ export interface DrawItem {
   windX: number;
   windY: number;
   windPart: boolean;
+  /**
+   * kind hazard, a round mark, a ring or a sector whose hazard carries the walls' clip (src/sim/contract/types.ts,
+   * Hazard.clip; the lead's mail of Dec 3, 2026, 5:31 PM MT: "The scene cuts the mark's picture at the same
+   * walls"; a sector by the manager's BUILD-36A, src/sim/contract/clip.ts, clipCentre): what is left of it,
+   * as pieces about its middle (wall-clip.ts, CutPiece: each a wedge from the way `from` to the way `to`
+   * that reaches `r` from the item's place; a sector's lie across its own wedge). The mark is `x`, `y`,
+   * `size`, `size2`, `angle` and `arc` as ever; it is seen only inside its own shape and the pieces.
+   * Undefined: the mark is whole (no key, or no wall cuts it). The scene's own until the seam carries the
+   * field (asked of the contract's builder for src/contracts/world.ts, the lead's YES of Dec 3, 2026, 6:31
+   * PM MT); a painter that does not read it paints the mark whole, more than hurts and never less.
+   */
+  cut: readonly CutPiece[] | undefined;
 }
 
 export function blankItem(): DrawItem {
@@ -137,7 +153,7 @@ export function blankItem(): DrawItem {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
     state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined,
-    wind: 0, windX: 0, windY: 0, windPart: false,
+    wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined,
   };
 }
 

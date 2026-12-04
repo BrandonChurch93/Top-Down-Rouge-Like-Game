@@ -78,6 +78,11 @@ REFERENCE = os.path.join(ROOT, 'references', 'working', 'Dusk Knight - Working -
 
 FRAMES = json.load(open(os.path.join(ROOT, 'src', 'world', 'floors', 'frames.json')))
 ORIGINAL_BASE = os.path.join(ROOT, FRAMES['frames']['base']['original'])
+# The base as one repeating picture (FLOOR 11, the mend of the join's step): the word "repeat" of the base's
+# frame in the part's own file, which the packer carries to the sheet and the loader to how the sheet is read
+# past its edge. With it a pixel at a tile's edge is mixed with the far edge's, as inside the tile; without
+# it each tile is a picture of its own and the edge's pixel is held (the lay before the mend).
+BASE_REPEAT = any(f['name'] == 'base' and f.get('repeat') is True for f in json.load(open(os.path.join(PART, 'part.json')))['frames'])
 
 # PICK of the floors' builder (no plan or kit line gives these numbers; work/reports/floors_builder.md):
 # the share of all the picture's lines a tile line must not read above, and the same for the join.
@@ -125,12 +130,18 @@ def frame(name, pack_alpha=True):
         _cache[key] = im
     return _cache[key]
 
-def draw(lay, base=None, mirrored=None, with_decals=True, layers=None, clear=False):
+def draw(lay, base=None, mirrored=None, with_decals=True, layers=None, clear=False, repeat=None, under=None):
     """The picture of one layout: float RGB, height by width. `layers`: the base's layers (the layout's own).
-    With `clear`: the picture and where no decal lies on the base (True where the base shows untouched)."""
+    With `clear`: the picture and where no decal lies on the base (True where the base shows untouched).
+    `repeat`: the base read as one repeating picture (True) or each tile as a picture of its own (False); not
+    given, as the part's file says (BASE_REPEAT). A mirrored lay is the same either way: at a fold the pixel
+    past the edge is the edge's own, so it is always drawn with the edge held. `under`: a ready picture of the
+    base (height by width, RGB) to lay the decals on, in place of the tiles (the blind reading's dummy)."""
     W, H, ppl, cx, cy = lay['width'], lay['height'], lay['pxPerL'], lay['cx'], lay['cy']
     tile = frame('base')[..., :3] if base is None else base
     if mirrored is None: mirrored = bool(lay.get('mirrored', False))
+    if repeat is None: repeat = BASE_REPEAT
+    repeat = bool(repeat) and not mirrored
     # a tile of another size than the kept one is laid at its own pixels a L, as the kept one is
     T = lay['tileL'] * tile.shape[1] / frame('base').shape[1]
     xs = cx + (np.arange(W) + 0.5 - W / 2) / ppl
@@ -138,11 +149,16 @@ def draw(lay, base=None, mirrored=None, with_decals=True, layers=None, clear=Fal
     def tex(v, n):
         i = np.floor(v / T); u = v / T - i
         if mirrored: u = np.where(i.astype(np.int64) & 1, 1 - u, u)
-        return np.clip(u * n - 0.5, 0, n - 1).astype(np.float32)
-    out = None
-    for layer in (lay['layers'] if layers is None else layers):
+        t = u * n - 0.5
+        return (t if repeat else np.clip(t, 0, n - 1)).astype(np.float32)
+    # one repeating picture: the tile with its far edge's pixel before its first and its first after its last,
+    # so that a place half a pixel past an edge is the mix of the two edges (what the sheet's "repeat" does)
+    src = np.pad(tile, ((1, 1), (1, 1), (0, 0)), mode='wrap') if repeat else tile
+    out = None if under is None else under.astype(np.float32).copy()
+    for layer in (lay['layers'] if layers is None else layers) if under is None else ():
         mx, my = np.meshgrid(tex(xs - layer['ox'], tile.shape[1]), tex(ys - layer['oy'], tile.shape[0]))
-        got = cv2.remap(tile, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        if repeat: mx = mx + 1; my = my + 1
+        got = cv2.remap(src, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
         out = got if out is None else got * layer['alpha'] + out * (1 - layer['alpha'])
     hid = np.zeros((H, W), dtype=np.float32)
     if with_decals:
@@ -338,6 +354,7 @@ def main():
     res = {'made_by': 'tests/world/floors/floor_pixels.py', 'layouts_sha256': sha(os.path.join(HERE, 'layouts.json')),
            'frames_sha256': {n: sha(os.path.join(PART, n)) for n in sorted(os.listdir(PART)) if n.endswith('.png')},
            'tolerances': {'seam_rank': SEAM_RANK, 'join_rank': JOIN_RANK, 'landmark_Lab': LANDMARK, 'land_fine_L': LAND_FINE_L, 'land_broad_L': LAND_BROAD_L},
+           'base_repeat': BASE_REPEAT,
            'floor': {}, 'tile': {}, 'dummies': {}, 'calibration': {}}
     if out_dir: os.makedirs(out_dir, exist_ok=True)
     ok = True

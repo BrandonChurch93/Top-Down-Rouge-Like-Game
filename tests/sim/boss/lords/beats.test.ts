@@ -30,12 +30,17 @@ interface Seen {
   preview: boolean;
 }
 
-/** The lord's hazards that stand, read from the state's list alone. */
+/**
+ * The lord's hazards that stand, read from the state's list alone. A hazard that hurts nobody (Hazard.effect
+ * written: an entry mark of a call, O126) is no mark of these beats: its card lays no danger mark and says
+ * its tell and its strike off his body with the class 'none', as before the entry marks were hazards
+ * (neutral-marks.test.ts holds that no beat and no end is said of one).
+ */
 function standing(f: LordFixture): Map<number, Seen> {
   const out = new Map<number, Seen>();
   const id = f.state.boss!.enemyId;
   for (const h of f.state.hazards) {
-    if (h.owner !== 'boss' || h.ownerId !== id || h.phase === 'spent') continue;
+    if (h.owner !== 'boss' || h.ownerId !== id || h.phase === 'spent' || h.effect !== undefined) continue;
     out.set(h.id, { id: h.id, attack: h.attack, cls: h.class, phase: h.phase, liveAt: h.liveAt, shape: JSON.parse(JSON.stringify(h.shape)) as Shape, preview: h.mark?.preview === true });
   }
   return out;
@@ -230,7 +235,7 @@ describe('the ends a gate, a Rise again and a landed hit say', () => {
       if (n > f.ctx.ticks(f.data.number('lord_level_length_s'))) throw new Error('no tell with a mark');
       tick(f);
       if (f.state.boss!.stage !== 'fight' || own(f).step !== 'tell') continue;
-      const marks = f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent');
+      const marks = f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent' && h.effect === undefined);
       if (marks.length > 0) return { f, marks, from: f.ctx.events.length };
     }
   }

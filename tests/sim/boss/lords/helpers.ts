@@ -197,10 +197,19 @@ export function rideRound(f: LordFixture, away: number, angle: number): void {
   rideTo(f, { x: b.x + Math.cos(angle) * away, y: b.y + Math.sin(angle) * away });
 }
 
-/** The hazards of the lord that stand (tell or live). */
+/**
+ * The hazards of the lord that stand (tell or live) and can hurt: his danger marks. A hazard with an effect
+ * never hurts and is no danger mark (types.ts, H4): his neutral entry marks are read by `neutrals` (O126).
+ */
 export function hazards(f: LordFixture): Hazard[] {
   const id = f.state.boss!.enemyId;
-  return f.state.hazards.filter((h) => h.ownerId === id && h.phase !== 'spent');
+  return f.state.hazards.filter((h) => h.ownerId === id && h.phase !== 'spent' && h.effect === undefined);
+}
+
+/** The hazards of the lord that stand and hurt nobody (Hazard.effect written): his neutral marks. */
+export function neutrals(f: LordFixture): Hazard[] {
+  const id = f.state.boss!.enemyId;
+  return f.state.hazards.filter((h) => h.ownerId === id && h.phase !== 'spent' && h.effect !== undefined);
 }
 
 export function events<T extends SimEvent['type']>(f: LordFixture, type: T): Extract<SimEvent, { type: T }>[] {
