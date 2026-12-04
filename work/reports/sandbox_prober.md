@@ -2,6 +2,60 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 3:56 AM MT: O619, "a land loaded under" a menu: measured, a line of the stand-in check, a test of Mount won; the screens' 7463b135 played
+
+THE LEAD'S ORDER, 3:19 AM MT (OWED 48: O619 waits on nothing). My line back, 3:22 AM MT: of the row's three
+leftovers (b) "a land loaded under Mount won" is mine and first; (a) "a second land beside the first" waits on a
+second land's sheets under public/ (only LA1 ships: MEASURED in pipeline/PICTURE-MEMORY.tsv on main 43ae4af6,
+groups base 177, menus 54, LA1 2); (c) a phone is Brandon's device.
+WHAT THE QUESTION IS: the ledger's peak is the base, the kept bytes and the HEAVIER of the menus and a land,
+never both. A page that held the menus' pictures and a land's at once would hold more than the ledger says
+(base 139.6 + kept 7.1 + menus 27.1 + LA1 71.3 = 245.1 MB against the ledger's 218.0 MB; a sum of the ledger's
+own numbers, not a measure).
+READ: src/app/game.ts asks the menus' pictures only where no run stands (`refresh`: `if (core.state() ===
+null)`) and tells the kit `run` at a run's beginning (`core.onRun`), where the land is begun (src/app/world.ts).
+MEASURED FIRST, by a probe (a copy of the stand-in check with the count added, not committed), the wide window,
+main 43ae4af6's built page: 0 frames of 38 and of 29 held both; the page's own count, kept at every upload,
+peaked at 117.8 and 122.1 MB, the same as its heaviest painted frame (so nothing between two frames stood
+higher).
+CUT, ca54d1cee6e4b701c9c5af519e412505554772d6 (5476abf6 + one commit):
+- tests/doorways/stand-in-check.mjs, LINE 6: at every painted frame the lands' own textures are counted beside
+  the menus' (told by the sizes no other picture has: 4096x4060 and 1094x1094 are LA1's alone, MEASURED); from
+  a ride's first press to the menu after it no frame may hold both, and the land's must have been seen held
+  (else the line proves nothing and is red). One line more before the windows: the ledger holds lands' pictures
+  the count can tell. No other line changed.
+- tests/doorways/held-together.mjs (new, with .d.mts) and its test (3 tests, 60,000 ms): the judging on made
+  rows; a frame without a count is a throw. RED FIRST, MEASURED 3:24 AM MT: 1 file failed (no module), then 3
+  passed.
+- tests/doorways/mount-won-hold.test.ts (new, 2 tests, RIDE_MS 240,000; each about 1.1 s here): a whole first
+  level ridden as tests/app/mount-road.test.ts rides it; a run stands under Mount won over a lord's Victory and
+  under the Victory it returns to, until Mount won's CONTINUE; none stands under Mount won from Main's VIEW
+  VICTORY. GREEN AT ITS FIRST RUN: it holds what stands; no red was made (the road is the screens').
+- src/app/doorways/seams.json: seam 8's words and proofs.
+MEASURED on ca54d1ce's tree (main 43ae4af6's code), 3:25 to 3:29 AM MT: the stand-in check 54 PASS, 0 FAIL (45
++ 1 + 8): in each window and ride 0 of 27 to 34 frames held both, 7 to 17 held the land's, 10 to 19 the menus';
+THE RED CONTROL of the wired line (the menus' sizes counted as a land's too; a copy, not committed; the wide
+window): 2 FAIL, exit 1 (11 of 36 and 20 of 31 frames); tsc 0; the quick list 19 files, 106 tests passed, 0
+failed.
+MEASURED on a scratch, never pushed: 5842bb40 = origin/trial/t38 aeaaa6a4 + 81f8a677 + ca54d1ce, no conflict.
+`npm test`, niced, alone (one `date` and one read of the log's tail at 3:50 AM MT), 3:29:46 to 3:53:07 AM MT:
+exit 0: 868 test files passed, 0 failed; 12,875 tests passed, 0 failed, 51 skipped, 9 todo, 6 expected fail.
+Then, alone, 3:53 to 3:54 AM MT: build exit 0; the stand-in check 54 PASS, 0 FAIL (0 of 28 to 33 frames held
+both).
+SO, O619 (b): under Mount won over a lord's Victory a land IS held (the run stands), the menus' pictures are
+not; the ledger's peak counts exactly that. On the page the rule is measured on the roads the check walks.
+NOT PLAYED on the page: Mount won itself (no ride of a lord's level is carried as a replay). UNKNOWN: a second
+land, a real card, a phone. The frames are few on the software card (27 to 38 a ride).
+THE SCREENS' 7463b135 (its mail of 3:23 AM MT: the lesson cut short comes again; my sight 1 was its fault,
+mended red first, STATED by it). Scratch ddfbca23 = b263ada4 + 7463b135, never pushed, built there. MEASURED
+3:23 to 3:25 AM MT: stand-in 45 PASS, 0 FAIL, Pause pressed on `teach_captions/teach_ride` in BOTH rides of each
+window; lost-context 21 PASS, 0 FAIL (`teach_captions` at step 266, `pause` at the loss, step 273). NOT ALONE: a
+one-file vitest ran twice beside the stand-in check. Told to it, 3:30 AM MT.
+THE MAPPER, 3:26 AM MT (OWED 49): row O1008 is 81f8a677's hand-in at T38's landing.
+NOT HANDED IN: the wait rule holds; ca54d1ce holds 81f8a677; at the landing mail: merge, tsc, the quick list,
+the full sha by mail.
+PICKS: 0.
+
 ## Dec 4, 2026, 3:14 AM MT: the three played checks on the screens' rev of the ride's lesson (ca3228f6)
 
 The screens' agent mailed its sha at 3:08 AM MT: origin/agent/screens ca3228f609b61a6d8fff4dc5419cfb8ee0eafb49
