@@ -13,11 +13,11 @@ import type { SimApi } from '../../bots/command';
 import { MODEL_FILE, RIDER_NAMES, S_PER_MIN, readModelSeeds } from '../../bots/plan';
 import {
   CAP_KINDS, EVENT_FORM, FAMILY_COMPUTER, FAMILY_IPAD, FIGHT_KINDS, LEVELS_RECORD, LEVELS_RIDER, LEVELS_RIDERS, LEVELS_TABLE, NOT_BUILT, NO_ELITE_TIMES, OWN_END, TEST_RIDER, TEST_RIDER_AS,
-  capLines, capRowOfFamily, cueReach, everyLevel, fightKind, levelLine, levelsAsked, parseLevelsArgs, planRiderOf, printLevels, wavesOf, whoseOf,
+  aliveCount, capHolds, capLines, capRowOfFamily, cueReach, everyLevel, fightKind, levelLine, levelsAsked, parseLevelsArgs, planRiderOf, printLevels, wavesOf, whoseOf,
   gatherRides, levelsCommand, levelsPlan, levelsRecordOf, levelsResult, levelRide, levelRides, levelsSetup, rideWindows, thrownAt,
   cueSums, soundRecordFresh, soundRecordOf, soundSaid,
 } from '../../bots/levels-ride';
-import type { CueMap, LevelLine, LevelsIo, LevelRide, WindowRule } from '../../bots/levels-ride';
+import type { AliveCount, CueMap, LevelLine, LevelsIo, LevelRide, WindowRule } from '../../bots/levels-ride';
 import { DoubleSim } from './doubles';
 import type { DoubleScript } from './doubles';
 import { data, read } from './files';
@@ -363,19 +363,114 @@ describe('the ride of the levels', () => {
       expect(c.cap).toBe(data.capRow(c.row)[c.kind]);
       expect(c.highest).toBe(c.kind === 'event' ? 5 : 2);
       expect(c.level).toBe(first);
+      // No body of a boss and no part in the made-up run: the director's count is every body.
+      expect(c).toMatchObject({ director: c.highest, directorLevel: first, ofBoss: 0, parts: 0 });
+      expect(capHolds(c)).toBe('yes');
       expect(lines.some((l) => l.startsWith(`| ${c.row} | ${c.kind === 'ordinary' ? `cap_${c.row}` : `cap_event_${c.row}`} | ${c.cap} | ${c.highest} |`))).toBe(true);
     }
   });
 
-  it('says a cap is not measured when no ride of its row saw a step of its kind, and NO when a count passes it', () => {
+  it('says a cap is not measured when no ride of its row saw a step of its kind, and FAIL when the count of the director passes it', () => {
     const none = capLines([], data);
     expect(none.every((c) => c.highest === null && c.level === null)).toBe(true);
     const row = CAP_ROW_NAMES[0];
-    const over: LevelRide = { ...result.rides[0]!, capRow: row, most: { ordinary: data.capRow(row).ordinary + 1, event: null } };
+    const over: LevelRide = { ...result.rides[0]!, capRow: row, most: { ordinary: data.capRow(row).ordinary + 1, event: null }, mostDirector: { ordinary: data.capRow(row).ordinary + 1, event: null } };
     const text = printLevels({ rides: [over], levels: [over.level], windows: rideWindows(simIndex, { read }, data, rule).filter((w) => w.name === over.window), data, rider: LEVELS_RIDER, seedFrom, seeds: 1, buildCommit: '', rules: '', eventTypes: [] });
-    expect(text).toContain(`| ${row} | cap_${row} | ${data.capRow(row).ordinary} | ${data.capRow(row).ordinary + 1} | ${over.level}, ${over.window} | NO |`);
-    expect(text).toContain(`| ${row} | cap_event_${row} | ${data.capRow(row).event} | not seen | - | not measured |`);
+    expect(text).toContain(`| ${row} | cap_${row} | ${data.capRow(row).ordinary} | ${data.capRow(row).ordinary + 1} | ${over.level}, ${over.window} | 0 | ${data.capRow(row).ordinary + 1} | ${over.level}, ${over.window} | FAIL |`);
+    expect(text).toContain(`| ${row} | cap_event_${row} | ${data.capRow(row).event} | not seen | - | - | not seen | - | not measured |`);
     expect(text).toContain('No map of the sound cues was handed to the ride');
+  });
+
+  // The lead's mail of Dec 3, 2026, 8:41 PM MT: the two counts of M6 on a made state, a cap's own number of
+  // bodies of the enemies and one body of a boss beside them. The cap is read from the data.
+  describe('the two counts of M6: the bodies the director counts and every body alive', () => {
+    // The row the count was first seen over its cap on (LA7.10, the phone held sideways): the phone's.
+    const window = rideWindows(simIndex, { read }, data, rule).find((w) => w.capRow === 'phone')!;
+    const cap = data.capRow(window.capRow).ordinary;
+    const owned = (state: State, id: number, owner: State['enemies'][number]['owner'], form: State['enemies'][number]['form']) => {
+      body(state, id, form);
+      state.enemies[state.enemies.length - 1]!.owner = owner;
+    };
+    /** One ride of a level over a state the test lays, with what the count says of that state as it was laid. */
+    const laid = (lay: (state: State) => void) => {
+      const seen: AliveCount[] = [];
+      const made = api((start, seed, capRow, d) => new DoubleSim(start, seed, capRow, script({
+        lay(state) {
+          lay(state);
+          seen.push(aliveCount(state));
+        },
+        each() {},
+      }), d));
+      const ride = levelRide(levelsSetup(made, { read }, LEVELS_RIDER, undefined, 'abc1234'), first, window, seedFrom);
+      const line = capLines([ride], data).find((c) => c.row === window.capRow && c.kind === 'ordinary')!;
+      const text = printLevels({ rides: [ride], levels: [ride.level], windows: [window], data, rider: LEVELS_RIDER, seedFrom, seeds: 1, buildCommit: '', rules: '', eventTypes: [] });
+      return { ride, counted: seen[0]!, line, text };
+    };
+    const regulars = (state: State, n: number) => {
+      for (let i = 0; i < n; i++) body(state, i + 1, 'regular');
+    };
+
+    it('reads a cap of regulars and one body of a boss as the cap by the director and one over by the letter', () => {
+      const { ride, counted, line, text } = laid((state) => {
+        regulars(state, cap);
+        owned(state, cap + 1, 'boss', 'boss');
+      });
+      expect(counted).toEqual({ alive: cap + 1, director: cap, ofBoss: 1, parts: 0, kind: 'ordinary', onScreen: cap + 1 });
+      expect(ride.end!.route).toBe('clear');
+      expect(ride.most).toEqual({ ordinary: cap + 1, event: null });
+      expect(ride.mostDirector).toEqual({ ordinary: cap, event: null });
+      expect(ride.beside).toEqual({ ordinary: { ofBoss: 1, parts: 0 }, event: null });
+      expect(ride.mostAliveBeside).toEqual({ ofBoss: 1, parts: 0 });
+      expect(line).toMatchObject({ highest: cap + 1, cap, director: cap, ofBoss: 1, parts: 0, level: first, directorLevel: first });
+      expect(capHolds(line)).toBe("OVER BY THE LETTER, by a boss's own bodies alone");
+      expect(text).toContain(`| ${window.capRow} | cap_${window.capRow} | ${cap} | ${cap + 1} | ${first}, ${window.name} | 1 | ${cap} | ${first}, ${window.name} | OVER BY THE LETTER, by a boss's own bodies alone |`);
+      // The window's own line: every body alive, the boss's among them, the director's count.
+      expect(text.split('\n').find((l) => l.startsWith(`| ${window.name} |`))).toContain(`| ${cap + 1} | 1 | ${cap} |`);
+    });
+
+    it('reads one regular over the cap as a plain FAIL, a boss beside it or not', () => {
+      const { counted, line, text } = laid((state) => {
+        regulars(state, cap + 1);
+        owned(state, cap + 2, 'boss', 'boss');
+      });
+      expect(counted).toMatchObject({ alive: cap + 2, director: cap + 1, ofBoss: 1, parts: 0 });
+      expect(capHolds(line)).toBe('FAIL');
+      expect(text).toContain(`| ${cap + 2} | ${first}, ${window.name} | 1 | ${cap + 1} | ${first}, ${window.name} | FAIL |`);
+      expect(capHolds(laid((state) => regulars(state, cap + 1)).line)).toBe('FAIL');
+    });
+
+    it('reads a cap of regulars alone as held, and a body that is gone as no body', () => {
+      const { counted, line } = laid((state) => {
+        regulars(state, cap);
+        owned(state, cap + 1, 'boss', 'boss');
+        state.enemies[state.enemies.length - 1]!.gone = true;
+      });
+      expect(counted).toMatchObject({ alive: cap, director: cap, ofBoss: 0, parts: 0 });
+      expect(capHolds(line)).toBe('yes');
+    });
+
+    it('names a part of the enemies beside the director\'s count: it stands in no cap of the director', () => {
+      const { ride, counted, line } = laid((state) => {
+        regulars(state, cap);
+        owned(state, cap + 1, 'enemies', 'part');
+        owned(state, cap + 2, 'boss', 'part');
+      });
+      expect(counted).toMatchObject({ alive: cap + 2, director: cap, ofBoss: 1, parts: 1 });
+      expect(ride.beside.ordinary).toEqual({ ofBoss: 1, parts: 1 });
+      expect(capHolds(line)).toBe('OVER BY THE LETTER, by bodies the director does not count (1 of owner boss, 1 of the enemies\' parts)');
+    });
+
+    it('counts under the event cap while a body of an event lives', () => {
+      const { ride, counted } = laid((state) => {
+        regulars(state, cap);
+        owned(state, cap + 1, 'enemies', EVENT_FORM as 'event');
+        owned(state, cap + 2, 'boss', 'helper');
+      });
+      expect(counted).toMatchObject({ alive: cap + 2, director: cap + 1, ofBoss: 1, parts: 0, kind: 'event' });
+      expect(ride.most).toEqual({ ordinary: null, event: cap + 2 });
+      expect(ride.mostDirector).toEqual({ ordinary: null, event: cap + 1 });
+      expect(ride.beside).toEqual({ ordinary: null, event: { ofBoss: 1, parts: 0 } });
+    });
   });
 
   it('prints the count of every sound cue fired, the cues not reached and the cues the list lacks (M10)', () => {

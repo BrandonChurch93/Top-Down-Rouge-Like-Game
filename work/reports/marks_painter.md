@@ -1,7 +1,257 @@
 # Report of marks_painter (Q6, the marks on the ground)
 
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
-Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes).
+Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
+
+## MARKS 19, since (Dec 3, 2026, 8:16 to 8:34 PM MT): the contract's row, two held tests, the bit of Reduce Motion, a rehearsal. STILL NOT HANDED IN
+
+Tip of the code d074e27a on `agent/world-marks-stampede` (0d52a026 the merge of main 7a5b39ce, T35 landed,
+never rebased; d074e27a two new tests; no file of src/ moved since eecce9f6). The hand-in is ordered over the
+LANDED t36 with one whole run (the lead's mails of 6:12, 8:16 and 8:26 PM MT), through the sheets' painter
+(WORLD 16), about 35 minutes after the lead's mail of that main.
+
+THE CONTRACT'S ROW (the lead's mail of 8:16 PM MT: "src/world/marks/paint.ts l.100 ... size2 and angle are not
+read"). True of trial/t36's tree, which holds MARKS 17. The row as the contract's test made it could not see
+MARKS 19: its `painted` (tests/sim/integration/box-readers.test.ts l.140 to l.150 at c179e93c) made the
+lane's card itself from laneOf's two ends and half width and went through no door of the marks. MEASURED by
+me, 8:17 to 8:19 PM MT, on a scratch of eecce9f6 with trial/t36 3e2a662d (never pushed, deleted), tsc 0:
+- the test as it was: 0 differ of 165,832; 0 of 19,884; 868 of 33,596; 8,220 of 87,092 (MARKS 19 in the tree);
+- read through the marks' door (the scene's model's own row of the box, `cardOf`, fill at no outset): 0 of
+  165,832; 0 of 19,884; 0 of 33,596; 0 of 87,092; one rectangle each fill.
+The 15 changed lines went to the contract agent, who took them as sent (agent/integration 8c6a3766) and
+STATED the same four zeros on its own scratch; the lead logs mine as STATED until a trial runs the test.
+
+NEW, HELD IN MY FOLDER (d074e27a):
+- tests/world/marks/box-row.test.ts (36): the same row as a test of the marks: nine boxes (turned and not;
+  longer than wide, as long, shorter), each as the hazard's own shape and as the printed footprint of a
+  hazard that hurts by a capsule in it; the scene's model lists the row, `cardOf` makes the card; at no
+  outset the fill is the box, one rectangle; grown it is the box grown with round corners; the whole danger
+  mark of the tell lies on all of that and nowhere else. MEASURED: on main 7a5b39ce (no SCENE 29 rev 13) 20
+  failed, 16 passed; on a scratch of d074e27a with trial/t36 3e2a662d 36 passed.
+- tests/world/marks/reduce-motion.test.ts (9 passed on main): THE BIT `reduceMotion` (the scene agent's mail
+  of 8:07 PM MT: its rev 14 sets it on the rings of the looks `going` and `coming`). The marks' painters read
+  the bit nowhere (held: no file of src/world/marks names it). Both gold cues are steady already (nothing
+  changes with `t` or with the moment: held), so there is no motion of theirs to still; a row paints the same
+  with the bit and without it (the two cues, a lane's tell, a circle's strike, a warning: held).
+- MEASURED on the scratch of d074e27a with trial/t36 3e2a662d, 8:21 PM MT: tsc 0; tests/world/marks 9 files,
+  363 passed, 0 failed (role-lanes 5 passed there). On the branch itself (main 7a5b39ce) role-lanes and
+  box-row stay red until t36 lands.
+
+A REHEARSAL OF THE PROOF (nothing of it is committed; out/work/marks-19/, git-ignored), on the same scratch,
+8:22 to 8:33 PM MT: an own ride of LA1.1 seed 0 clear after 39,061 steps; the Breaker Charge's tell from step
+38205, live at step 38283, "capsule Heavy printed lane"; `dev/proof.mjs` made its 18 files in about 9
+minutes. The pair beside FX6-3 shows the Charge's lane as the card's rectangle with round corners. What a
+fresh eye would fault in it, by the kinds of kit/FAULTS.md, said before the real one is made: it does not
+match the approved picture (round corners where FX6-3's are square, by BUILD-36; a dark rim where FX6-3 has
+a crimson edge; a dark and pale line at the front where FX6-3 has one white line).
+
+NOTED, NOT BUILT (no order): the scene agent's mail of 8:27 PM MT: a hazard's item of shape circle, ring or
+sector whose rule cuts at walls will carry `cut` (wedges to keep); the marks' painter ignores it today and
+paints the mark whole, which is more than what hurts and never less; no rule lays such a hazard yet (STATED
+by the scene agent).
+
+THE MAPPER'S ROWS (OWED 39, its mail of 8:08 PM MT), my own words for each:
+- O259: nothing is left. "The other three shapes' pairs" stand in assets-src/marks/proof/: Overhead Smash
+  circle beside FX6-7 moments 1 to 3, Quake Stomp sector beside FX6-9 moments 1 to 3, Ring beside FX6-9
+  moment 2 with Landing ring beside FX6-7 moment 2 (MARKS 17, on main f7c9f80a's stored ride).
+- O260: nothing is left of the code (the release flash and the lane cleared behind are MARKS 17's, on main);
+  its picture is one of those owed again on the mended main (the list under MARKS 19 below).
+- O612: the stills the row names stand (the coming's cue: four pictures of own rides; the solid's bracket on
+  the Sand Ridges' ridge and the Fissure strip and Venom Spray on real cards of LA4.1). Left, not mine to
+  make: the Clamp box (no maker writes the kind `clamp`); the Fissure strip's own look is the lead's question.
+
+## MARKS 19 (Dec 3, 2026, 5:49 to 6:08 PM MT): the Stampede's mark with the roles' agent, and a lane's row that says its rectangle whole. BUILT, NOT HANDED IN
+
+Ordered by the lead's mail of 5:49 PM MT ("the Stampede's mark with the roles' agent (J2 hands in its lanes
+by 6:55 PM), red test first; and one line on which of your proofs are owed again once the mend is on main").
+Branch `agent/world-marks-stampede`, cut from the held tip of `agent/world-marks-offset` c3304978 (PICK: a
+new branch, so that MARKS 18 stays as it was handed; the lead's mail of 5:49 PM MT: "Hold the branch as it
+is"). 95a09da3 and d5a975b5 the red tests, eecce9f6 the code; this report's commit lies over it and changes
+this file alone. NOT HANDED IN: its chain test is red on main's rules until the roles' lanes and the scene's
+row are on main; no whole `npm test` was run on it (one whole run on the rev that is mailed as finished).
+
+WHO MAKES A STAMPEDE'S MARK (STATED from the code of the branches as fetched at 5:50 PM MT):
+- the roles' agent (agent/boss-2 c889fb69): the Skylord's dives, card S1 Swoop and both lanes of card S4
+  Cross Swoop, carry the kind `stampede`, a box equal to the card's lane (role.ts, laneBox); the second lane
+  of the Cross Swoop is a preview until its fill starts. Its other lanes with a rectangle carry the kind
+  `lane`: the Skylord's rolling drum of land 4, the Runner's R3 Wheel and Gore, the Bombardier's Bo2 Fuse
+  Roll. Its bolts and knives carry no box.
+- the enemies' agent (agent/enemies): the Crow Sweep carries `stampede` with a box, the Ram's lane `lane`.
+- the director's event "Stampede lane" (the approved FX6-5; src/sim/director/index.ts) is a warning that
+  deals nothing and carries no mark: a capsule whose two ends lie beyond the view.
+
+WHAT IS BUILT
+- tests/world/marks/role-lanes.test.ts (5 tests): the whole chain with no part written again: the role's own
+  fight on the roles' test frame (tests/sim/boss/role-helpers.ts), the scene's model, the marks' painter. Of
+  the first three lanes of each card: in the tell and of a preview the paint is the card's rectangle grown by
+  the outset, corners round (paint on every place inside, none outside); in the strike all that hurts is
+  under paint, no paint lies outside the card's grown rectangle, and what hurts lies inside the card.
+- tests/world/marks/lane-whole.test.ts (34 tests): a lane's row that says its rectangle whole (SCENE 29
+  rev 13: `size2` half the length from flat end to flat end, `angle` the way; 0 and 0 on a capsule): seven
+  rectangles, four of them no longer than wide (two ends in one place), one of no width; fill, line, the
+  whole danger mark at four moments, the way the tell's front runs, the bracket of a thing that will stand
+  solid; a rectangle longer than wide paints piece for piece what its two ends alone say; a Bolt line reads
+  neither; a row that says none is read by its two ends as before.
+- src/world/marks/shapes.ts: the lane card's `reach` and `way`, `laneFrame`; `squareAcross`, `squareBand`,
+  `fill` and `stroke` by them. Found by the test and mended: a line wider than the way to the middle of a
+  square-ended lane came out past the far outline (a lane of no width); it is now no wider than that way.
+- src/world/marks/paint.ts: `laneCard`; the tell's front, the glow and the solid's bracket by the lane's frame.
+Before this a row with its two ends in one place was painted as a square that is not turned, as wide as the
+lane: on a kept lane shorter than wide the paint overran the card ahead (more than what hurts, never less).
+
+MEASURED (niced, alone; tsc 0 each time)
+- red first, on main's rules fc03d98d: role-lanes 5 failed of 5 (Swoop: paint 0.416 L outside the card's
+  grown rectangle and what hurts 1.633 L outside the card; the three `lane` cards carry no mark);
+  lane-whole 17 failed of 34 before the code.
+- eecce9f6 (the branch, main's rules): tests/world/marks 7 files, 313 passed, 5 failed (role-lanes alone).
+- a scratch of eecce9f6 with agent/boss-2 c889fb69 (never pushed, deleted): role-lanes 4 passed, 1 failed:
+  Wheel and Gore, live, paint up to 0.265 L outside the card's grown rectangle where the kept lane is
+  shorter than wide (main's scene hands no rectangle there).
+- the same scratch with agent/scene-29 bac3f60a too (SCENE 29 rev 13): role-lanes 5 passed; tests/world/marks
+  7 files, 318 passed, 0 failed.
+- 95a09da3 (before the code) with boss-2 and scene-29: the drum and Wheel and Gore red (paint 0.161 L and
+  0.217 L outside): the scene's row alone is not enough, nor the painter's reading alone.
+So the chain is whole with three parts: the roles' lanes, the scene's rev 13 row, this rev. In any order no
+picture shows less than what hurts (MEASURED above: every fault of a part alone is paint outside the card).
+
+PROOFS OWED AGAIN ONCE THE MEND IS ON MAIN (each shows a square-ended lane's end or corners, or the Charge's
+length; on new rides of the mended main, the stored rides being remade at the landing):
+- the pair Breaker Charge lane beside FX6-3, moments 1 to 3, on the painted floor;
+- the pair lane, circle and sector on the stand-in ground (its lane row);
+- the four windows at half size, the four window stills of step 38291 and the live still of step 38360;
+- the release flash and the lane cleared behind; the rim accent of the first live step;
+- the clip of the Charge's tell; the pair field number and health mark of step 38345 (the lane in frame);
+- the real cards sheet of LA4.1 (the Fissure strip's corners; the Venom Spray's round lines do not change).
+Not owed: circle (FX6-7), sector (FX6-9), Ring, Landing ring, the Stampede lane pair (FX6-5: its ends lie
+beyond the view), the neutral families, the brackets, the cues. The older decided pairs (dark rim and crimson
+edge, measured and plan fill, the floor lane of lands 2 and 8) are history with square corners.
+
+NOT DONE: no picture of a Skylord's dive or of a lane shorter than wide (no ride of main reaches one until
+the roles' lanes land; land 4 has no floor or body pack); no whole `npm test` on this branch.
+PICKS of this rev: 1 (the new branch; the lead's mail of 5:49 PM MT). Takes: 0 made, 0 kept.
+
+## MARKS 18 (Dec 3, 2026, 5:01 to 5:47 PM MT): BUILD-36, a square-ended lane with round corners. FINISHED AND HELD
+
+Branch `agent/world-marks-offset` (apart, by the lead's YES of 5:05 PM MT; `agent/world-marks` stays at
+MARKS 17: code b6a8fa6a, the report's tip 1febd7cc). Code sha b65f59f6 (ff309450 the red test, 75c23bd8 the
+paint, 88f5ca34 the first pair, bbd4fcd9 the report so far, 2195a4b1 the merge of main fc03d98d, never
+rebased, 10ac4830 and b65f59f6 the second pair); this report's commit lies over it and changes this file
+alone. HELD by the lead's order of 5:01 PM MT ("the rules' shape first ... then the paint, in the same trial
+or a later one, never an earlier"): it enters a trial only with the boss agent's lanes mend or after it.
+Nothing of it is in `agent/world-marks`.
+
+MEASURED ON b65f59f6 (the branch with main fc03d98d merged; no scratch), niced, alone, 5:24 to 5:43 PM MT:
+`npm test` exit 0: plan-values --check passed, tsc 0, vitest 707 files passed, 10,883 passed, 0 failed,
+1 expected fail, 46 skipped, 13 todo, 1,134.36 s; `npm run build` exit 0 (dist/ 3,338 files, 93,544,934
+bytes). tests/world/marks alone: 5 files, 279 passed. `npm run mark-floor -- --check`: PASS (lines below, of
+75c23bd8; the merge of main changed no file of the marks).
+
+WITH THE BOSS AGENT'S MEND (its mail of 5:18 PM MT: the mark of a boss's lane is the contract's box equal to
+the card's rectangle; the shape that hurts is a stand-in capsule inside it; "paint from mark.shape, never from
+shape, for a lane"). The scene already draws a lane from the printed footprint through laneOf (model.ts
+l.1412 to l.1443, on main), so nothing is asked of the scene for it. MEASURED on two scratches, never pushed,
+deleted after:
+- f8f9756e (this branch at 2195a4b1 with agent/boss-lanes f61945e2), 5:19 to 5:23 PM MT: tsc 0;
+  tests/world/marks 279 passed; an own ride of LA1.1 seed 0 clear after 39,003 steps; by dev/ticks.mjs the
+  Charge's mark at step 38252 is a box 8.00 L long and 1.60 L wide, the shape that hurts a capsule inside it;
+  off the dark rim of the still the paint is 609 px by 173 px, 3.52 times as long as wide: 8.94 L by 2.54 L
+  (the same code on the rules of today: 718 px by 173 px, 4.15 times: 10.54 L by 2.54 L).
+- 29e7b091 (b65f59f6 with agent/boss-lanes 0393820e, the boss agent's tip at 5:45 PM MT), 5:44 to 5:46 PM MT:
+  tsc 0; tests/world/marks 279 passed; the same ride clear after 39,003 steps; the Charge's mark the same box.
+  No whole run was made on a scratch: the boss agent's sha is not named as handed in yet.
+- The Stampede lane of that ride (the enemies' agent's) still carries no mark and hurts as a capsule 1.00 L
+  in half width: it is painted as the rectangle that holds that capsule, grown, corners round, until the
+  enemies' mend carries its rectangle.
+- The lead's mail of 5:27 PM MT (the box readers' table, ruled): every lane mend uses the stand-in capsule
+  and carries the card's rectangle in the mark as a box for the paint; "the scene's laneOf and the marks'
+  painter read a box longer than wide rightly, MEASURED in the table". No line of it names a file of mine.
+
+THE ORDER (the manager's BUILD-36, 4:54 PM MT, by the lead's mail of 5:01 PM MT): "the paint is the card's
+rectangle grown by 0.47 L as a true offset with round corners, 8.94 L by 2.54 L for the Charge ... the
+paint's corners are round, not square (GAME-PLAN-settings.md l.132)", for the four families (lane, stampede,
+clamp, fissure), "on a branch, a test red first".
+
+What went before it:
+- 4:05 PM MT the lead asked one line (BUILD-32B 4 (e) D.4): is the painted lane the card's rectangle grown by
+  0.47 L as a true offset with round corners. My line (4:08 PM MT): NO. It was the rectangle that holds the
+  rules' capsule grown by the outset, its corners square, and 0.80 L longer than the card at each end (the
+  capsule's round ends reach past the card's length). 4:12 PM MT: "Build nothing for it."
+- 5:01 PM MT the order above, with one line asked by 6:00 PM MT. My line went between 5:01 and 5:04 PM MT
+  (the lead's answer "taken whole" is of 5:05 PM MT): the ends' place is the scene's (footprint.ts, laneOf,
+  keptLane), the drawing is mine (shapes.ts); what I need from the mark is `Hazard.mark.shape` as the
+  contract's `box` equal to the card's rectangle for the four families, and then laneOf hands the right ends
+  with no change of the scene; one request of the scene, no blocker (a square-ended lane shorter than it is
+  wide: both ends one place, `size2` its half length, `angle` its way).
+- The scene's agent, 4:43 PM MT, two points, answered: (1) its row of a box with no length (size 0) stays;
+  with this rev it is painted as a disk of the outset's radius (tested). (2) the lords' props arrive as
+  `warning` rows of the look `neutral`: no word of its own for the seam until a still shows it; my pick of a
+  word if one is needed: `trail`.
+
+WHAT IS BUILT (STATED: read it in the code; MEASURED where it says so)
+- `shapes.ts`, `squareBand`: the part of a square-ended lane grown by `g` between two places along it, in
+  pieces that never lie over one another: the middle (as wide as the rectangle grown), beyond each short
+  side the side's own strip and a quarter circle of the radius `g` at each of its two corners; where a part
+  ends inside a grown end, slices that end inside the round. `squareAcross`: how wide the paint is at a place
+  along it. `fill` of a square lane is the whole band; `stroke` is a line beside each side and a quarter ring
+  at each corner. A growth of nothing or less keeps the rectangle's square corners (an inward offset of a
+  rectangle is a rectangle).
+- `paint.ts`: the front's fill, the head's line and the steps of the brightening are as wide as the paint is
+  inside a grown end, so nothing reaches past a round corner (before, each was a box right across).
+- The card's rectangle is the rectangle that holds the handed capsule (the scene's laneOf gives a box as the
+  capsule that lies in it end to end). No number of the game is typed: the outset is `mark_paint_outset_L`.
+- SAFE IN ANY ORDER: the rectangle that holds the capsule holds the capsule, so its growth holds the
+  capsule's growth. The paint shows no less than what hurts whether the rules carry the capsule (today) or
+  the card's rectangle (after the boss agent's mend). The test holds both at five sizes.
+- What the Charge is painted as: today the handed lane is the rules' capsule, 8.00 L between its ends with a
+  half width of 0.80 L (MEASURED off the stored ride's mark at step 38252), so the paint is 10.54 L by
+  2.54 L with round corners. With the card's rectangle in the mark (8 L by 1.6 L) the same code paints
+  8.94 L by 2.54 L: the test lays a box of `breaker.charge.length_L` through the scene's laneOf and reads
+  the paint's reach as the box grown by the outset on every side (the width is the test's own case: the data
+  names none).
+
+THE TEST, RED FIRST (MEASURED)
+- ff309450, the test alone: tests/world/marks/marks.test.ts 49 failed of 184 (its commit message says "of
+  188": mis-stated, corrected in 75c23bd8's message). Red: the fill at 5 sizes for each of the four words and
+  no word (25), the lines (5), the whole painter at 4 sizes and 4 moments (16), a rectangle of no size as a
+  disk, the box of the contract, the corner by the round line's test. Green before and after, as they must
+  be: all that hurts lies in the paint (5), a growth of nothing keeps square corners.
+- A fault of my own test found on the way: the lane's test took its frame by a division by the lane's
+  length, so on a lane of no length it read no place and passed. Mended (the frame is by the angle), and
+  every case now counts the places it read (more than 100).
+- 75c23bd8, the paint: tsc 0; tests/world/marks 5 files, 279 passed, 0 failed (233 at MARKS 17; 46 new);
+  `npm run mark-floor -- --check` PASS: LA1 10th percentile 3.68:1, 99.7% of the dark edge has its pale edge
+  within 12 px; LA2 3.39:1, 100.0%; LA8 6.27:1, 100.0% (the same lines as MARKS 17: the three pairs hold no
+  lane's corner). The run was made before the last change of that commit, comments alone (tsc 0 after it).
+- The whole `npm test` and `npm run build`: above, on b65f59f6.
+
+THE PICTURE (assets-src/marks/proof/, its line in MADE.txt)
+- `Dusk Knight - Marks pair BUILD-36 square-ended lane before with square corners and now with round corners
+  Breaker Charge beside FX6-3 moment 2 - 2236x2812.png` (88f5ca34): the Breaker's Charge of the stored ride
+  (it plays on this data set: 127 checkpoints met) at the steps 38253, 38291, 38322 and 38345, before and
+  now, at 100% and 300%, on the painted floor of LA1 and on the stand-in ground, beside the approved FX6-3
+  moment 2. MEASURED: before and now differ in about 1,600 pixels a still, all inside the lane's own box, at
+  its four corners.
+- `Dusk Knight - Marks pair BUILD-36 Breaker Charge on the rules of today 10.54 L long and with the boss
+  lanes mend 8.94 L long own ride on a scratch - 1488x2374.png` (10ac4830; its time in MADE.txt mended in
+  b65f59f6: I had written a time not read off the clock): the same code of the marks on the rules of today
+  (left) and with the boss agent's mend f61945e2 on the scratch f8f9756e, my own ride made there (right), on
+  the painted floor and the stand-in ground at step 38291 and the live lane at step 38345.
+- What a fresh eye would fault (kit/FAULTS.md l.7; no number, rule 6): "does not match the approved
+  picture": the lane of FX6-3 has square corners in all three moments and this one's are round. It is the
+  order (BUILD-36 names GAME-PLAN-settings.md l.132 over the picture); I say it so that nobody finds it
+  later. Nothing else new: no seam shows between the pieces at 300%, the rim and the pale edge keep their
+  widths round the corner.
+
+NOT DONE
+- Landing: held until the boss agent's lanes mend is handed in (asked of it at 5:25 PM MT which sha and
+  when; no answer by 5:47 PM MT).
+- No whole run with the boss agent's mend: two scratches measured the marks' tests, tsc and a ride (above).
+- A lane shorter than it is wide has no way of its own until the scene hands `angle` and `size2` (asked;
+  the lead's 5:05 PM MT: it goes to the scene's agent and into kit/REQUESTS.md): I paint what is handed.
+- The neutral looks on a lane (the bracket, the plain dashes) lie on the card's rectangle itself, not grown:
+  they have no corner and are not touched.
+
+PICKS: none new (24 in all). Takes: 0 made, 0 kept (a code part).
 
 ## MARKS 17 (Dec 3, 2026, 2:51 to 4:28 PM MT): the four rows owed, on the landed main f7c9f80a
 

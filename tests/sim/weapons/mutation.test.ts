@@ -3,8 +3,8 @@
 // in their written order, the stage shares, the caps, the check's budgets.
 import { describe, expect, it } from 'vitest';
 import { catalogue, settingNumber, settings, weapons as weaponRows } from '../../../src/data/index';
-import { stepSeconds, stubRider } from '../../../src/sim/contract/index';
-import type { Enemy, Fixture, RiderModule } from '../../../src/sim/contract/index';
+import { solidCapsule, stepSeconds, stubRider } from '../../../src/sim/contract/index';
+import type { Enemy, Fixture, RiderModule, SolidClass } from '../../../src/sim/contract/index';
 import { LINE_SLOT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { mutationId, power } from '../../../src/sim/weapons/mutation';
@@ -76,6 +76,65 @@ const tuple = (name: string) => {
   const v = (settings as Record<string, { value: unknown }>)[name]!.value;
   return Array.isArray(v) ? (v as number[]) : [v as number];
 };
+
+/** The scene's two axes: along the facing, and across it. */
+const ALONG = 0;
+const ACROSS = Math.PI / 2;
+
+/** A solid of the test's scene: a capsule about a place given from the knight's, its spine at `angle`. */
+function solid(fx: WeaponFixture, cls: SolidClass, dx: number, dy: number, length: number, depth: number, angle: number): void {
+  const at = fx.state.rider.pos;
+  const solids = fx.state.field.solids ?? [];
+  fx.state.field.solids = [...solids, { id: solids.length, class: cls, shape: solidCapsule(at.x + dx, at.y + dy, length, depth, angle) }];
+}
+
+/** The Rot marks the Blight line itself laid on a body. */
+const marks = (e: Enemy) => ((e.status['rot'] ?? []) as { weapon: string; bonus: number }[]).filter((r) => r.weapon === mutationId('blight'));
+
+/** How many bodies the scene below stands in a row: the scene's own count, no number of the game. */
+const ROW = 12;
+
+/** The longest a scene waits for the line's own weapon to land a hit: the plan's ledger window. */
+const waitTicks = (fx: WeaponFixture) => fx.ctx.ticks(settingNumber('mutation_damage_window_s'));
+
+/** One tick at a time until `done`, no longer than the wait; true when it came. */
+function runUntil(fx: WeaponFixture, done: () => boolean): boolean {
+  for (let t = waitTicks(fx); t > 0 && !done(); t--) run(fx, 1);
+  return done();
+}
+
+/**
+ * How far from the knight, and no farther than `within`, a still body stands in the path of a line's own
+ * weapon: found by a ride of that weapon against a row of bodies, so no size of the weapon is read here.
+ */
+function struckWithin(name: string, stage: number, within: number): number {
+  const fx = line(name, stage);
+  for (let i = 1; i <= ROW; i++) still(fx, 0, (-within * i) / ROW);
+  const own = () => fx.hits.find((h) => h.weapon !== mutationId(name));
+  expect(runUntil(fx, () => own() !== undefined)).toBe(true);
+  const struck = fx.state.enemies.find((e) => e.id === own()!.enemyId)!;
+  return Math.hypot(struck.pos.x - fx.state.rider.pos.x, struck.pos.y - fx.state.rider.pos.y);
+}
+
+/**
+ * The scene of the Blight line's spread: a body in the path of the line's own weapon is Rotted by it and
+ * then dies to it, inside the fire of a tick, as a kill of the game does; another stands by its corpse. With
+ * a class, a solid of that class stands between the corpse and the other.
+ */
+function spreadScene(cls?: SolidClass): { fx: WeaponFixture; doomed: Enemy; by: Enemy } {
+  const [range, spread] = tuple('mutation_blight_blightborn');
+  const fx = line('blight', 3);
+  const pw = power(fx.state);
+  const out = struckWithin('blight', 3, range! * pw.G);
+  const doomed = still(fx, 0, -out);
+  const by = still(fx, 0, -out - (spread! * pw.G) / 2);
+  if (cls !== undefined) solid(fx, cls, 0, -out - (spread! * pw.G) / 4, spread! * pw.G, (spread! * pw.G) / 16, ALONG);
+  // Rotted first by a hit of the weapon, then so weak that its next hit kills.
+  expect(runUntil(fx, () => fx.hits.some((h) => h.enemyId === doomed.id))).toBe(true);
+  doomed.hp = Number.MIN_VALUE;
+  expect(runUntil(fx, () => doomed.gone)).toBe(true);
+  return { fx, doomed, by };
+}
 
 describe('the power of the mutations (LR56)', () => {
   it('D is the carried row\'s crowd budget of the plan\'s check; one stage-1 line is not clipped; P is D over the reference', () => {
@@ -452,7 +511,6 @@ describe('Holy', () => {
 });
 
 describe('Blight', () => {
-  const marks = (e: Enemy) => ((e.status['rot'] ?? []) as { weapon: string; bonus: number }[]).filter((r) => r.weapon === mutationId('blight'));
   const rot = settingNumber('status_rot_damage_taken');
 
   it('stage 1: a touching body takes one Rot mark of the status bonus times f, at any speed', () => {
@@ -480,25 +538,9 @@ describe('Blight', () => {
   });
 
   it('stage 3: the death of a Rotted body near the knight marks the nearest living round its corpse, at the raised bonus', () => {
-    const [range, spread, , , raised] = tuple('mutation_blight_blightborn');
-    const fx = line('blight', 3);
-    const pw = power(fx.state);
-    const body = settingNumber('rider_body_radius_L');
-    // A body touching the knight is marked, then dies to the line's own weapon; one stands by its corpse.
-    const doomed = still(fx, 0, -body / 2);
-    const by = still(fx, 0, -(body + (Math.min(range!, spread!) * pw.G) / 2));
-    run(fx, 1);
-    expect(marks(doomed).length).toBe(1);
-    expect(marks(by).length).toBe(0);
-    doomed.hp = Number.MIN_VALUE;
-    weapons.fire(fx.state, fx.ctx);
-    // Whatever killed it this tick (a hit of the line's weapon, were it in reach) is not the test's matter:
-    // the test kills it by the line's own next contact tick of Rot's bearer, a status tick or a hit.
-    if (!doomed.gone) {
-      fx.modules.enemies.damage(fx.state, fx.ctx, { enemyId: doomed.id, amount: 1, weapon: weaponOfLine('blight'), crit: false });
-    }
-    expect(doomed.gone).toBe(true);
-    expect(marks(by).map((r) => r.bonus).every((b) => b === rot * pw.f * raised!)).toBe(true);
+    const [, , , , raised] = tuple('mutation_blight_blightborn');
+    const { fx, by } = spreadScene();
+    expect(marks(by).map((r) => r.bonus)).toEqual([rot * power(fx.state).f * raised!]);
   });
 });
 
@@ -699,5 +741,170 @@ describe('the rules that were stand-ins until T21 (BLD l.194, l.198, l.200)', ()
     expect(paid.map((p) => p[0])).toEqual([mutationId('holy')]);
     expect(paid[0]![1]).toBeCloseTo(ask / 2);
     expect(narrow.state.rider.hp).toBeCloseTo(narrow.state.rider.maxHp);
+  });
+});
+
+// O19 (game-plan/BALANCE-build.md l.142, "area effects clip against impassable terrain, travel does not go
+// through walls"; the lead's order of Dec 3, 2026, 8:30 PM MT: by the contract's ONE reading of a clip, the
+// line of no width from the area's own point to the body's place against the solids of class 'wall' alone).
+// Each test lays its scene twice: with a wall, and with a pillar of the same shape at the same place, which
+// by that reading cuts nothing; so no test passes on a scene in which the body was never reached.
+describe('the walls cut the areas of the lines (O19)', () => {
+  const BOTH: SolidClass[] = ['wall', 'pillar'];
+
+  it('Steel stage 3: the pulse pushes no body behind a wall', () => {
+    const [, radius] = tuple('mutation_steel_ironclad');
+    const pushed = BOTH.map((cls) => {
+      const fx = line('steel', 3);
+      const reach = radius! * power(fx.state).G;
+      const foe = still(fx, 0, -reach / 2);
+      solid(fx, cls, 0, -reach / 4, reach, reach / 8, ALONG);
+      run(fx, 1);
+      fx.state.stats.hitsTaken += 1;
+      run(fx, 1);
+      return foe.status['push'] !== undefined;
+    });
+    expect(pushed).toEqual([false, true]);
+  });
+
+  it('a wall that does not stand between the knight and the body cuts nothing', () => {
+    const [, radius] = tuple('mutation_steel_ironclad');
+    const fx = line('steel', 3);
+    const reach = radius! * power(fx.state).G;
+    const foe = still(fx, 0, -reach / 2);
+    solid(fx, 'wall', 0, reach / 4, reach, reach / 8, ALONG);
+    run(fx, 1);
+    fx.state.stats.hitsTaken += 1;
+    run(fx, 1);
+    expect(foe.status['push']).toBeDefined();
+  });
+
+  it('Fire: a body within the trail\'s width behind a wall takes no tick and no Burn of the trail', () => {
+    const [stampS, tickS] = tuple('mutation_fire_trail_cadence');
+    const [width, life] = tuple('mutation_fire_ember_hooves');
+    const burnt = BOTH.map((cls) => {
+      const fx = line('fire', 1);
+      const half = (width! * power(fx.state).G) / 2;
+      // Two stamps to reach the body, then one tick of the trail's clock: read while the pieces by it stand.
+      const ticks = fx.ctx.ticks(stampS!) * 2 + fx.ctx.ticks(tickS!) + 1;
+      expect(ticks).toBeLessThan(fx.ctx.ticks(stampS!) * 2 + fx.ctx.ticks(life!));
+      const ridden = fx.state.build.derived.mountSpeed * stepSeconds() * ticks;
+      // Beside the trail's spine, two stamps on from the start: inside the swept pieces, off their middle.
+      const foe = still(fx, (ridden * fx.ctx.ticks(stampS!) * 2) / ticks, -half / 2);
+      solid(fx, cls, 0, -half / 4, ridden * 4, half / 8, ALONG);
+      run(fx, ticks, rideAlone);
+      return [sent(fx, 'fire').length > 0, foe.status['mutFireIn'] === true];
+    });
+    expect(burnt).toEqual([[false, false], [true, true]]);
+  });
+
+  it('Storm stage 1: the sparks lay no Shock on a body behind a wall', () => {
+    const [, gallopS, sparkRadius] = tuple('mutation_storm_static_charge');
+    const shocked = BOTH.map((cls) => {
+      const fx = line('storm', 1);
+      const reach = sparkRadius! * power(fx.state).G;
+      const ticks = fx.ctx.ticks(gallopS!) + 2;
+      const ridden = fx.state.build.derived.mountSpeed * stepSeconds() * ticks;
+      // rideStraight carries the body along with the knight; the wall stands, and is long enough for the ride.
+      const foe = still(fx, 0, -reach / 2);
+      solid(fx, cls, 0, -reach / 4, (ridden + reach) * 4, reach / 8, ALONG);
+      run(fx, ticks, rideStraight);
+      return foe.status['shock'] !== undefined;
+    });
+    expect(shocked).toEqual([false, true]);
+  });
+
+  it('Storm stage 2: the arc passes by the nearest body behind a wall and hits the nearest it can reach', () => {
+    const [period, radius] = tuple('mutation_storm_stormcrest');
+    const hit = BOTH.map((cls) => {
+      const fx = line('storm', 2);
+      const reach = radius! * power(fx.state).G;
+      const hid = still(fx, 0, -reach / 2);
+      const open = still(fx, 0, (reach * 3) / 4);
+      solid(fx, cls, 0, -reach / 4, reach, reach / 8, ALONG);
+      run(fx, fx.ctx.ticks(period!) + 1);
+      return sent(fx, 'storm').map((h) => (h.enemyId === hid.id ? 'hid' : h.enemyId === open.id ? 'open' : 'other'));
+    });
+    expect(hit).toEqual([['open'], ['hid']]);
+  });
+
+  it('Storm stage 3: a jump passes by the closest body behind a wall from the body it leaves', () => {
+    const [period, radius] = tuple('mutation_storm_stormcrest');
+    const [jumps, jumpRadius] = tuple('mutation_storm_living_lightning');
+    const order = BOTH.map((cls) => {
+      const fx = line('storm', 3);
+      const pw = power(fx.state);
+      const reach = radius! * pw.G;
+      const jump = jumpRadius! * pw.G;
+      const first = still(fx, 0, -reach / 2);
+      // The closest to the first body, past a wall from it and from the body beside; the body beside is open.
+      const hid = still(fx, 0, -reach / 2 - jump / 2);
+      const beside = still(fx, (jump * 3) / 4, -reach / 2);
+      solid(fx, cls, 0, -reach / 2 - jump / 4, jump * 2, jump / 8, ALONG);
+      run(fx, fx.ctx.ticks(period!) + 1);
+      const names = new Map([[first.id, 'first'], [hid.id, 'hid'], [beside.id, 'beside']]);
+      return sent(fx, 'storm').map((h) => names.get(h.enemyId));
+    });
+    expect(jumps!).toBeGreaterThanOrEqual(order[1]!.length - 1);
+    expect(order).toEqual([['first', 'beside'], ['first', 'hid', 'beside']]);
+  });
+
+  it('Frost: the breath lays no Chill on a body in its cone behind a wall', () => {
+    const [period, length, , stacks] = tuple('mutation_frost_frost_breath');
+    const chilled = BOTH.map((cls) => {
+      const fx = line('frost', 1);
+      const reach = length! * power(fx.state).G;
+      const ahead = still(fx, reach / 2, 0, 'elite');
+      solid(fx, cls, reach / 4, 0, reach, reach / 8, ACROSS);
+      // As the stage's own test: the line's weapon reaches the body too, and its Chill is lifted each tick.
+      const lift = () => { delete ahead.status['chill']; delete ahead.status['frozenUntil']; delete ahead.status['freezeImmuneUntil']; };
+      run(fx, fx.ctx.ticks(period!), lift);
+      lift();
+      run(fx, 1, () => undefined);
+      return ((ahead.status['chill'] ?? []) as number[]).length;
+    });
+    // The two scenes are one ride but for the breath: the wall takes away the breath's stacks and no other.
+    expect(chilled[1]! - chilled[0]!).toBe(stacks!);
+  });
+
+  it('Holy stage 2: a wing sweeps no small body behind a wall', () => {
+    const [period, reach, width] = tuple('mutation_holy_wings_of_light');
+    const swept = BOTH.map((cls) => {
+      const fx = line('holy', 2);
+      const pw = power(fx.state);
+      const out = settingNumber('rider_body_radius_L') + (reach! * pw.G) / 2;
+      const foe = still(fx, 0, out);
+      foe.hpClass = 'Light';
+      solid(fx, cls, 0, out / 2, width! * pw.G * 2, out / 8, ALONG);
+      run(fx, fx.ctx.ticks(period!));
+      delete foe.status['push'];
+      run(fx, 1);
+      return foe.status['push'] !== undefined;
+    });
+    expect(swept).toEqual([false, true]);
+  });
+
+  it('Blight stage 2: the puff marks no body behind a wall, and the nearest it can reach in its stead', () => {
+    const [, radius, most] = tuple('mutation_blight_plague_hide');
+    const marked = BOTH.map((cls) => {
+      const fx = line('blight', 2);
+      const reach = radius! * power(fx.state).G;
+      const body = settingNumber('rider_body_radius_L');
+      // The nearest of all, on the far side of a wall; as many again as the puff marks, open, each farther.
+      const near = body + (reach - body) / (most! + 2);
+      const hid = still(fx, 0, near);
+      const open: Enemy[] = [];
+      for (let i = 0; i < most!; i++) open.push(still(fx, 0, -(body + ((reach - body) * (i + 2)) / (most! + 2))));
+      solid(fx, cls, 0, near / 2, reach, near / 8, ALONG);
+      run(fx, 1);
+      fx.state.stats.hitsTaken += 1;
+      run(fx, 1);
+      return [marks(hid).length > 0, open.filter((e) => marks(e).length > 0).length];
+    });
+    expect(marked).toEqual([[false, most!], [true, most! - 1]]);
+  });
+
+  it('Blight stage 3: the spread marks no body behind a wall from the corpse', () => {
+    expect(BOTH.map((cls) => marks(spreadScene(cls).by).length > 0)).toEqual([false, true]);
   });
 });

@@ -3,6 +3,279 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## THE GATE'S TWO RIDES WITH NO END (LA1.10, LA5.9, UPRIGHT PHONE): THE RIDER STOOD; MENDED BY ed42b3dcd (Dec 3, 2026, 9:31 PM MT)
+
+THE LEAD'S ORDER (9:17 PM): the tools agent's gate on agent/gate 0430e6d9 (main fc03d98d, T34) read 78 of 80
+levels at their own end and two rides with no end, LA1.10 and LA5.9, seed 0; and its M6 read ipad 221 of 220 at
+LA6.10 where my table of t35 reads 188 at LA8.10. Mailed to the lead at 9:31 PM.
+
+(1) ON trial/t36 3e2a662d, MEASURED (9:20 to 9:25 PM, a worktree at that tip): `node bots/levels.mjs --levels
+LA1.10,LA5.9 --jobs 3 --out out/work/bots/two-t36.md` exit 0, 289.3 s: PASS 2 of 2 levels, 8 of 8 rides reach
+their own end, 0 thrown. LA1.10 clear at 15:00 in the four windows (ticks: wide 62,957, ipad 63,949, upright
+phone 63,190, sideways phone 62,907), 3 of 3 fights killed in each; LA5.9 clear at 10:00 in the four (45,068,
+46,376, 47,339, 46,000), 3 of 3 in each.
+
+(2) WHAT STOOD, MEASURED on fc03d98d (the gate's main; seed 0, the kept-alive rider; a probe never committed,
+out/work/probe-stand.mjs, which plays the ride as bots/levels-ride.ts does and stops when the wave clock has
+stood 40,000 steps; the last ride ended 9:28 PM):
+- The windows wide, ipad and sideways phone end clear on both levels (LA1.10: 66,780, 69,229 and 89,990 steps;
+  LA5.9: 46,968, 46,983 and 50,971 steps; 3 fights won in each). The upright phone stands on both. The tools
+  agent's two rows (its mail of 9:33 PM) are both of the window phoneUpright, fights warned [0], met [0],
+  killed [].
+- LA1.10: the first fight, at the wave clock's 300 s: the Skull-Banner Warchief, the ring locked at tick
+  18,180 (centre -15.70, -8.55, radius 6). The Warchief stands at its planted banner, 5.4 L west of the ring's
+  centre; the rider stands about 4.3 L east of the centre, 9.6 L from the boss, about 1 L from a chest he never
+  touches (a food and a keg lie farther). The boss's health is 4,056.9 of 4,086.5 at step 24,340 and the same
+  at step 58,340: no hit lands in 34,000 steps. The rider is hit all the while (health 119 at step 24,340, 50
+  at step 58,340; he is kept alive).
+- LA5.9: the first fight, at 210 s: the Mammoth Bull, 5.4 L west of its ring's centre; the rider about 4.4 L
+  east of the centre, 9 L from it, 1.1 L from a food he never takes. The boss's health is 4,442 of 5,640.8 at
+  step 24,901 and the same at step 52,901.
+- WHICH REV, MEASURED (9:29 to 9:31 PM): the tree of fc03d98d with bots/policy.ts of ed42b3dcd alone laid over
+  it (`git diff fc03d98d ed42b3dcd -- bots/policy.ts`: the 23 lines of that commit and no other): LA1.10 in the
+  upright phone ends clear, 66,114 steps, 3 fights won; LA5.9 ends clear, 47,290 steps, 3 fights won. So the
+  fault was the rider's and ed42b3dcd (RIDERS GOAL IN REACH, on main since t35 through da741d50) mended it:
+  the fault of LA4.9 seed 8 again, a thing lying near held as his goal, no heading of his steer won, he stood.
+- STATED, not measured: why no shot of his reaches the boss at 9 L in the upright phone alone (I take it the
+  boss stands off the narrow screen). Which of the commit's two changes (the goal in reach of a locked ring;
+  the near thing judged by the near place) mends which ride: not parted.
+- NO FIGHT is known to me that stands against the mended rider: t35's table, 320 of 320 rides at an end; the 8
+  rides above on t36. STATED, for the manager's ear and no fault by a rule I can name: a locked fight has no
+  end of its own, so a player who stands across the ring from these two bosses in an upright phone is hit and
+  hits nothing for as long as he stands.
+
+(3) WHY THE HIGHEST COUNTS DIFFER: the tree and the rider, not the count. bots/levels-ride.ts is equal byte
+for byte in fc03d98d and 5cf870e5 (MEASURED: `git diff fc03d98d 5cf870e5 -- bots/levels-ride.ts`, no line).
+MEASURED on fc03d98d (ended 9:27 PM, 122.9 s): `node bots/levels.mjs --levels LA6.10 --windows ipad` exit 0: ipad
+ordinary 221 of 220 "LA6.10, 15:00", the gate's own number; t35's table reads 166 there (event 188). The
+phone's 151 is the same number in both: my table names LA7.10 in the sideways phone because it is seen first
+and LA8.7 in the upright phone ties it. STATED: 221 is the director at its 220 and one body of owner boss in
+its warning, as the 151 is (the section below).
+
+## M6's TWO COUNTS; THE OWED ROWS, EACH WITH ITS MEASURE AND ITS TREE; MAIN MERGED (Dec 3, 2026, 9:52 PM MT)
+
+THE REV: agent/riders the commit of this report, over 66c8bd13 = 7de0062b merged with main 55509eee (the merge
+17d12391, the trailer in its message) + RIDERS M6 TWO COUNTS 6c5757ce + main 495c7a3d merged (66c8bd13, the
+trailer in its message; it brings pictures of references/ and no line of src/). src/ of the rev is main's (MEASURED: `git rev-parse
+HEAD:src` and `origin/main:src` both 081fd151); the rev moves bots/levels-ride.ts, bots/README.md and
+tests/bots/levels.test.ts and no rule of a rider (bots/policy.ts is not touched), so no ride of M5's table and
+no stored ride moves by it (STATED, by the files of the diff).
+
+THE WHOLE RUN, MEASURED on 66c8bd13 (the code of this rev; this commit adds the report alone), in my full
+clone, niced, alone, 9:32 to 9:52 PM: `npm test` exit 0: 746 files passed of 746; 11,268 tests passed, 0 failed,
+1 expected fail, 51 skipped, 9 todo (11,329); 1,191.2 s. `npx tsc --noEmit` exit 0, no line. `npm run build`
+exit 0 (paths not relative 0; outside addresses that could be loaded 0).
+
+M6's TWO COUNTS (the lead's order of 8:41 PM). `aliveCount(state)` counts a step two ways: every body alive,
+as before, with the bodies of owner `boss` and the enemies' parts among them; and the director's own count,
+the bodies of owner `enemies` that are no part (what src/sim/director/index.ts l.151 to l.155 counts). A ride
+keeps the highest of each under each cap (`most`, `mostDirector`) and what stood beside the director's count at
+the step of the highest (`beside`). A cap's line (`capHolds`) reads `yes`; `OVER BY THE LETTER, by a boss's own
+bodies alone` (every body over the cap, the director's count within it, and the boss's bodies account for all
+that is over); `OVER BY THE LETTER, by bodies the director does not count (N of owner boss, M of the enemies'
+parts)` when a part of the enemies is among what is over; `FAIL` when the director's count is over. The
+record's `caps` keep `row`, `kind`, `highest`, `cap`, `level` as the gate reads them (tools/lib/gate2.mjs
+l.379; `highest` is still every body alive, the kit's letter) and carry `director`, `ofBoss`, `parts`,
+`directorLevel`, `directorWindow` beside them. The verdict keeps the kit's letter until the manager's word; no
+number of T35's table moved (it is on main by path as it was made).
+- RED FIRST (MEASURED, 8:47 PM): with the five tests written and no line of the code, `npx vitest run
+  tests/bots/levels.test.ts`: 5 failed, 31 passed. With the code: 36 passed.
+- The made state of the order: the phone's ordinary cap of regulars, read from the data, and one body of owner
+  boss: the director's count is the cap, every body one over, one of owner boss, the line OVER BY THE LETTER
+  by a boss's own bodies alone. One regular more is FAIL, with a boss beside it or without. A body that is gone
+  is no body. A part of the enemies is in neither the director's count nor the boss's and is named.
+- ON THE REAL RIDE (MEASURED, 8:49 to 8:51 PM, this tree, `node bots/levels.mjs --levels LA7.10 --windows
+  phoneSideways --out out/work/bots/probe-la710.md`, exit 0, 119.3 s): `| phone | cap_phone | 150 | 151 |
+  LA7.10, phoneSideways | 1 | 150 | LA7.10, phoneSideways | OVER BY THE LETTER, by a boss's own bodies alone |`
+  and `| phone | cap_event_phone | 220 | 172 | LA7.10, phoneSideways | 0 | 172 | ... | yes |`.
+- WHERE THE 151st STANDS (MEASURED by a probe never committed, 8:35 to 8:37 PM, main 7a5b39ce, the same ride):
+  151 alive with no event body from tick 63,987 (step 65,082, wave second 900, the event bossWarning of fight
+  2) through tick 64,046, 60 steps, to fieldCleared at tick 64,047; 150 of form regular and 1 of form boss
+  (state.boss fight 2, stage `warning`). Mailed to the enemies' and the land rules' agents at 8:38 PM.
+- NOT in this rev: M5's own table (bots/table.ts, "The highest count of bodies alive beside the cap") still
+  prints one count, every body; the order names the table by level.
+- No PICK is new. The PICK of bots/levels-ride.ts at `most` (every enemy alive is counted, whoever owns it)
+  stands with two lines more that name the director's count beside it.
+
+THE OWED ROWS (OWED 40, agent/phase2-map 9f12556b, work/OWED.md section 2.1; the lead's order of 8:28 PM: the
+rows that wait on nothing; M5's O94 O95 O647 O840 and LEVELS' O93 first). Trees: "t35" is trial/t35 5cf870e5
+(its src/ is main's: MEASURED, 081fd151 on both); "t36" is trial/t36 3e2a662d.
+
+- O93 (LEVELS). MEASURED on t35, 6:21 to 8:20 PM, `node bots/levels.mjs --jobs 3` exit 0: PASS, 80 of 80
+  levels reach their own end in every ride; 320 of 320 rides clear, 0 end another way, 0 throw. The table is
+  agent/riders-t35-levels a1ac672b and rides to main by path with t36's landing (the lead, 8:28 PM; it is the
+  second file of agent/riders-t36-table 736410d6). LEFT: the table on the gate's trial, when the lead names it.
+- O840 (the time limit of tests/bots/run.test.ts). MEASURED on my machine, each alone, niced: t35 5cf870e5
+  passed in 64,569 ms; main fc03d98d passed in 63,689 ms (the section T35 below). The ride the test plays is
+  89 steps longer on t35. So the lead's 131,646 ms is the machine's load, not the build's; the lead's own
+  rerun alone was green at 63,287 ms (STATED, its mail of 7:43 PM). No limit was raised. Nothing is left of
+  this row on my side.
+- O647 (every measure made anew after the harmless marks left the count). The four things the row names, each
+  made after the mend 9967ae66 landed (it is on main: MEASURED by `git merge-base --is-ancestor`):
+  the table of 60 rides: t35 (08b6141e, on main by path) and t36 (736410d6), every row, the sections T35 and
+  T36 below; tell attacks met on t36: none 507, all 290 (T30's table: 692 and 391). The 80 levels' table: t35
+  (a1ac672b), its ends, the caps' highest counts and M10's cues. The three stored rides: t35 (727fad83) and t36
+  (18f716d4). `npm run replay`: the three PASS on t35 and on t36 (exit 1 by the judged/ rides alone, the
+  capture agent's). `node tools/determinism.mjs --replays-only`: MEASURED on main 7a5b39ce (8:44 to 8:53 PM), exit 0,
+  "PASS 7 of 7 committed replays equal over two plays" (my three: all seed 0, 39,092 steps, 129 checkpoints,
+  ad0b76af522f7351; none seed 0, 40,863 steps, 116, fa6b2e7bfca1e019; none seed 3, 13,429 steps, 47,
+  0cb66edf96b57af2; and the four of judged/).
+  BUILD-25's three lines were measured with the marks counted and are not made anew: NOT DONE (they compared a
+  budget lifted by hand in a scratch of trial/t30; the row O616 holds what they showed).
+- O94 (addendum 007, rule 9). What the table's riders can say, MEASURED on t36 (LA1.1, 20 seeds a rider, the
+  ring's rules as they stand on main): the giant is killed in 18 of 20 runs by the no-upgrades rider (median
+  34.5 s; the two others are his deaths of seeds 3 and 16, at 13,429 and 11,165 steps) and in 20 of 20 by the all-upgrades rider (12.3 s).
+  The six rides, with the switch on and off, were made on trial/t27 (this file, "The ride on trial/t27", (a)).
+  The seconds shut in: NOT DONE. The riders have no measure of a pocket; by the lead's word of Dec 3, 2:42 AM
+  (this file, RIDE T22) the six rides and the seconds in a pocket are the boss agent's. UNKNOWN to me whether
+  the boss agent measured them.
+- O95. 300 seeds: NOT DONE; machine time alone (900 rides at 28.6 s a ride on one thread, as t36's ride
+  measured, is about 7 hours; the command rides on one thread). `--model-way` rows on the real modules:
+  NOT DONE in this rev; not ridden (120 rides, about 57 minutes of one thread). The rider who skips the Revive: NOT DONE, not built; no measure waits on
+  it (the plan's row is "reported, no target", BALANCE.md l.49; bots/bands.ts l.112 prints the row as one no
+  measure answers); it is a rider of lord levels of lands 4 to 8 and none of the gate's ride.
+- O90 (M10 under `npm run bots`). f43200b00 is on main (MEASURED by ancestry). MEASURED on main 7a5b39ce (8:53 to 9:19 PM,
+  t35's record of the levels laid at out/work/bots/levels.json; src/ the same tree 081fd151), `node bots/run.mjs
+  --check` exit 0 prints M10 in its line: "M10: 1018 cues fired in 320 rides of the levels, 257 not reached, 0
+  outside the list".
+- O96 (the counts by row and an event in the ride). MEASURED on t35's table by level: the six caps are read,
+  each row under an ordinary step and under a step with an event's body alive: phone 151 of 150 (by the lord's
+  own body; the director's count 150: this rev's line), phone event 191 of 220; ipad 188 of 220, event
+  220 of 300; computer 195 of 300, event 212 of 450. The record carries `caps` (the gate's M6 reads it).
+- O211 (`bots/out/levels.md` stale; `--check` not run on the tree). The table by level of t35 comes to main
+  with t36's landing. `node bots/run.mjs --check` on main: MEASURED (the same run, 1,541.9 s), exit 0: "PASS 60 of 60
+  rides reached an end without error; the table equals bots/out/LA1.1.md, commits apart". Nothing is left of
+  this row but the table by level on the gate's trial.
+- O247 (addendum 009: every reader of solids goes through the one reader). MEASURED by `rg`: the one line of
+  bots/ that reads the solids from the state is bots/policy.ts l.558, `solidsOf(state)` of the contract; what
+  it gives goes to `solidsWithin`, `wayRound` and `slideTo` of bots/solids.ts, which take the list and never
+  the state; `rg "state\.(props|solids|walls)|\.props\b|\.walls\b" bots/` finds no line. So a prop the
+  contract's reader leaves out stops no rider's steer. No test of mine lays a cleared prop: STATED for the
+  cleared prop itself.
+- O403 (RIDE T28's NOT DONE). LEVELS: done on t35 (O93). `--check`: O211. 300 seeds, `--model-way`, the rider
+  who skips the Revive: O95. The riders after ENEMIES BUDGET: T28's table was the "before"; every table since
+  T30 is an "after" (t36's is the newest), with every other rev of those trials between them: the two columns
+  do not part the budget from the rest, and no ride of main with the budget alone taken out was made. NOT DONE.
+- O425 (LEVELS T28, 56 of 80). MEASURED on t35: 80 of 80, no throw (T28: 96 throws; T30: 1). M10 on t35's
+  table: 1,018 cues fired in 320 rides, of 1,275 the rules of today can fire, of 1,356 in the list; 257 not
+  reached; 0 outside the list. Events of the rules never fired in the 320 rides: toolUsed, handSkipped,
+  chestRedrawn, fused, revivePrompt, revived, auraEnded (the test rider is kept alive, takes no tool and
+  redraws nothing).
+- O615 (the pickup at the touch; "the ride of LA2.10 anew"). MEASURED on t35's table by level: LA2.10 is "the
+  level's own: clear at 15:00", 15 of 15 waves, 5 of 5 elites, the lord met, 3 of 3 fights won, 0 throws, "the
+  same end" in the three other windows (the upright phone among them). Nothing is left of this row.
+- O616 (LA1.1's bands of the no-upgrades rider). MEASURED on t36: health lost a minute 12.7% (25 to 40), not
+  met; worst minute 39.2% (60 to 90), not met; both under, as the plan's own row says of land 1 level 1. No
+  lever was pulled: the levers are the data's and the manager's (the lead, 4:24 PM). What took the tell
+  attacks met from T28's 1,956 to T30's 692 stays UNKNOWN; it is 507 on t36, after the marks' mend.
+
+## T36: THE STORED RIDES AND LA1.1's TABLE BY PATH (Dec 3, 2026, 8:44 PM MT)
+
+trial/t36 = 3e2a662d01e6a6ab76470f9de45db072dd85af7f (on origin 8:14 PM; main 5c18b0b9 and 18 revs, mine
+7de0062b in it; data 6bdb4e7aedb45edc). Ridden in the full clone, detached at the tip, HEAD the tip itself.
+
+THE RIDES (MEASURED): agent/riders-t36-rides = 18f716d4f8904797f8a6afc9fcc1c58ba1f117f1; one commit, parent the
+tip; replays/ alone (4 M). `node bots/run.mjs --record replays` exit 0, 3 of 3.
+- none seed 0: 41,072 steps, clear at tick 40,362, end hash a4e2feeffc91a1b7; gold 1,153, level 26, kills
+  3,948. Moved: t35 had 40,863 steps, tick 40,153, the same gold, level and kills.
+- none seed 3: 13,429 steps, death at tick 13,066, a968307301a482f4; gold 230, level 14, kills 1,064. Not moved
+  to the eye: its start, its 47 checkpoints' ticks and every steer equal t35's file; the hash alone differs (it
+  holds the build commit and the data set).
+- all seed 0: 39,061 steps, clear at tick 38,110, c4575cd5563ff531; gold 1,423, level 33, kills 6,125. Moved:
+  t35 had 39,092 steps, tick 38,141, the same gold, level and kills.
+WHERE THEY PART (MEASURED, the two files of each ride side by side): every steer equals t35's until inside the
+last boss's fight (none: the first other steer at tick 38,954, the warning at 37,968, the boss dead at 40,290,
+on t35 at 40,081; all: 38,208, the warning at 37,015, dead at 38,038, on t35 at 38,069). Nothing before that
+fight moved. Whose rev: STATED, J LANES 0393820e by the boss agent's word to the lead; not bisected.
+`npm run replay` on the tip with these files: the three PASS; exit 1 by the four judged/ rides alone, REFUSED
+on the data set 4477112b (the capture agent's).
+
+LA1.1's TABLE (MEASURED): agent/riders-t36-table = 736410d6d3fe12526283ba599dfb539374a320bc; one commit, parent
+the tip; bots/out/ alone, two files. bots/out/LA1.1.md is t36's: `node bots/run.mjs --level LA1.1 --seeds 20
+--out bots/out/LA1.1.md` exit 0 (8:15 to 8:43 PM, niced): PASS, 60 of 60 rides reached an end, 0 errors,
+1,716 s; none 18 clear and 2 deaths (seeds 3 and 16), expected the same, all 20 clear; the two replays played
+again equal at every checkpoint. bots/out/levels.md is T35's table (the blob of a1ac672b as it is; its head
+names build 5cf870e5): by the lead's word of 8:28 PM it comes to main with t36's landing as the table of t35.
+No table by level of t36 is made (the lead, 8:16 and 8:28 PM).
+The three clear rates are met (90%, 90%, 100%), as on t35. The same ten readings lie outside their bands, all
+UNDER, none changed its word (t35's number in brackets):
+- Health lost a minute: none 12.7% (12.5%) not met; expected 12.7% (12.5%) at the edge; all 1.7% (1.7%) not
+  met.
+- Worst single minute: none 39.2% (39.2%) not met; expected 39.2% (39.2%) at the edge.
+- Minute of first evolution, all: 3.2 min (3.2) not met.
+- Middle boss (the Giant), all: 12.3 s (12.3) not met (O8: listed, not tuned).
+- Last boss: expected 24.0 s (24.6) at the edge; all 13.9 s (14.2) at the edge.
+- First level-up card, all: 7.1 s (7.1) at the edge.
+No lever was pulled. Mailed to the lead 8:44 PM.
+
+## T35: THE THREE PIECES BY PATH, THE TEST'S TIME, A CORRECTION (Dec 3, 2026, 8:27 PM MT)
+
+trial/t35 = 5cf870e54040b527654864c9f56e68a53b81d828 (pushed about 6:09 PM; 19 revs on main fc03d98d, mine
+da741d50 in it; data 4477112bf688e44d). One worktree at the tip, HEAD the tip itself through every ride; each
+piece committed on a branch of its own with the tip as its one parent (made with a commit of that one path over
+the tip's tree, the worktree never moved off the tip).
+
+THE REPLAYS (MEASURED): agent/riders-t35 = 727fad8303a5a67314416537b99502db332ab6f3; replays/ alone (4 M).
+`node bots/run.mjs --record replays` exit 0, 3 of 3.
+- none seed 0: 40,863 steps, clear at tick 40,153, end hash fa6b2e7bfca1e019 (on main: 41,603 steps, tick 40,896).
+- none seed 3: 13,429 steps, death at tick 13,066, 0cb66edf96b57af2 (on main: 11,133, tick 10,913).
+- all seed 0: 39,092 steps, clear at tick 38,141, ad0b76af522f7351 (on main: 39,003, tick 38,072).
+`npm run replay` on the tip with these files: the three PASS (every checkpoint, twice, 30, 60 and 120 pictures a
+second); exit 1 by the four judged/ rides alone, REFUSED on the old data set (the capture agent's).
+
+LA1.1's TABLE (MEASURED): agent/riders-t35-table = 08b6141e30f3a796acfc095bfacde4b64be1e68b; bots/out/LA1.1.md
+alone. `node bots/run.mjs --level LA1.1 --seeds 20 --out bots/out/LA1.1.md` exit 0: PASS, 60 of 60 rides reached
+an end, 0 errors, 1,559 s. none 18 clear and 2 deaths (seeds 3, 16), expected the same, all 20 clear. The three
+clear rates are met (90%, 90%, 100%; expected read 85% on t34). Ten readings lie outside their bands, all UNDER:
+- Health lost a minute: none 12.5% (25 to 40) not met; expected 12.5% (15 to 30) at the edge; all 1.7% (5 to 30)
+  not met.
+- Worst single minute: none 39.2% (60 to 90) not met; expected 39.2% (50 to 100) at the edge.
+- Minute of first evolution, all: 3.2 min (4 to 6) not met.
+- Middle boss (the Giant), all: 12.3 s (20 to 60) not met (O8: listed, not tuned).
+- Last boss: expected 24.6 s (25 to 60) at the edge; all 14.2 s (15 to 45) at the edge.
+- First level-up card, all: 7.1 s (8 to 17) at the edge.
+No lever was pulled (the lead, 4:24 PM: the manager's call). The record out/work/bots/LA1.1/run.json of this ride
+is gone: a `--check` I started by mistake at 6:37 PM and stopped within a minute cleared the level's folder. The
+table was already committed; the deaths above were read from the record before that.
+
+THE LEVELS' TABLE (MEASURED): agent/riders-t35-levels = a1ac672b92fd0045c480fc846037ce480cd23e85;
+bots/out/levels.md alone. `node bots/levels.mjs --jobs 3` exit 0 (started 6:21 PM, written 8:20 PM; 7,160 s of
+wall, about 4 min of it held by SIGSTOP for the test's measure): PASS. 80 of 80 levels reach their own end in
+every ride; of 320 rides (80 levels, 4 windows, seed 0, the kept-alive test rider) 320 clear, 0 end another way,
+0 throw; 0 sound cues fired that the list does not name. The table before it (main fc03d98d's file) read 56 of
+80 levels and 96 throws. A first ride of 2 side by side, started 6:10 PM, was stopped by me at 6:21 PM and begun
+again with 3.
+- The table holds no band of BALANCE.md (the test rider is no rider of M5). Per land, levels clear and fights
+  won of fights: land 1, 10 of 10, 27 of 28 (LA1.6 2 of 3); land 2, 10 of 10, 28 of 28; land 3, 10 of 10, 27 of
+  28 (LA3.7); land 4, 10 of 10, 27 of 28 (LA4.7); land 5, 10 of 10, 27 of 28 (LA5.7); land 6, 10 of 10, 25 of
+  28 (LA6.3, LA6.5, LA6.7); land 7, 10 of 10, 26 of 28 (LA7.3, LA7.7); land 8, 10 of 10, 26 of 28 (LA8.5,
+  LA8.7). Every lord is met and every lord level clears at 15:00. Every wave, elite, giant and boss is met in
+  all 80 levels; the three other windows end the same in all 80. What a fight not won is (the boss's leaving,
+  a time out): STATED from the column, not read further. UNKNOWN.
+- ONE READING OUTSIDE ITS CAP, OVER (M6): cap_phone 150, the highest count with no event body alive 151, on
+  LA7.10 in phoneSideways: Holds NO, by one. The other five caps hold (phone event 191 of 220; ipad 188 of 220,
+  event 220 of 300; computer 195 of 300, event 212 of 450). Whose it is was UNKNOWN at 8:27 PM, when it was
+  mailed to the lead; it is read in the section above (the lord's own body in her warning second).
+- The ride took 106 and more CPU-minutes a part where the last whole ride took 89: every level is built now and
+  rides to its end.
+
+THE TEST'S TIME (the lead's order of 6:48 PM; O840). t35's whole run on the lead's machine held one red:
+tests/bots/run.test.ts, "plays a run through the real loop ...", 131,646 ms against the file's 120000.
+MEASURED on my machine, niced, each alone (the levels' ride held by SIGSTOP), `npx vitest run
+tests/bots/run.test.ts -t "plays a run through the real loop"`:
+- trial/t35 5cf870e5 (6:52 PM): passed, 64,569 ms. The ride it plays (`--level LA1.1 --seeds 1 --rider all`):
+  39,092 steps, clear at tick 38,141; most bodies alive 113 (86 on screen).
+- main fc03d98d, the full clone detached (6:53 PM): passed, 63,689 ms. The ride: 39,003 steps, clear at tick
+  38,072; most bodies alive 112 (85 on screen).
+So the time is the machine's, not the build's: the test is 1.014 times main's and the ride 89 steps longer. No
+rev of the limit was made.
+
+A CORRECTION. The state's hash holds the build commit (src/sim/loop/sim.ts l.147), so a ride's end hash on two
+commits differs whatever the rules do. My line of this afternoon, "60 of 60 rides end at another hash" (the rev's
+scratch against 5e001e6f's own), proved nothing by the hash. MEASURED again on the same two records
+(/tmp/t34/run-rev-t34.json, /tmp/t34/run-t34own.json): 60 of 60 rides differ in their steps, 6 in their end. The
+claim stands by the steps. A hash is compared only between rides of one commit from now on.
+
 ## BOX LANES; LA4.9 ON MAIN; THE LEVELS' TABLE HELD FOR T35'S TIP (Dec 3, 2026, 5:53 PM MT)
 
 THE REV: agent/riders 48780836 = cf2e8c59 (da741d50 merged with main fc03d98d) + one commit, RIDERS BOX LANES.
