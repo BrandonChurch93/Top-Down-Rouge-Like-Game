@@ -14,7 +14,7 @@ import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOIN
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
 import type { MarkKind } from './seam';
-import { arcLine, fill, share, stroke, wedgeBuild, type Card, type Lay } from './shapes';
+import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
 const TURN = Math.PI * 2;
 const HALF = Math.PI / 2;
@@ -74,6 +74,8 @@ export function widths(n: PaintNumbers, pointL: number | undefined, danger = tru
  * where the data's shape of the kind's term is `line`; square for every other kind, for an item that names
  * no footprint (every lane of main today), for `none` (types.ts l.653, "no mark at all") and for a word the
  * data has no term of. tests/world/marks/footprints.test.ts holds every card of the data against it.
+ * A square-ended lane is painted as the card's rectangle grown by the outset as a true offset, its four
+ * corners round (the manager's BUILD-36, Dec 3, 2026, 4:54 PM MT; shapes.ts, squareBand).
  */
 export const ROUND_SHAPE: AttackMarkShape = 'line';
 /** A kind in the plan's words: `boltLine` reads "bolt line". */
@@ -91,13 +93,26 @@ export function squareEnded(mark: string | undefined): boolean {
 }
 
 /**
+ * A lane's card. A square-ended lane's row may say its rectangle whole (src/scenes/level/model.ts, a lane's
+ * row: `size2` half the rectangle's length from flat end to flat end, `angle` the way of that length; 0 and 0
+ * where the row says none, and on every row of a build that lays no rectangle): then the card is that
+ * rectangle, which may be shorter than wide, its two ends in one place. A round-ended lane reads neither.
+ */
+function laneCard(it: WorldItem): Card {
+  const square = paintNumbers().squareLanes && squareEnded(it.mark);
+  const card = { kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square } as const;
+  if (!square || !(it.size2 > 0)) return card;
+  return { ...card, reach: Math.max(0, it.size2 - Math.hypot(it.x2 - it.x, it.y2 - it.y) / 2), way: it.angle };
+}
+
+/**
  * The shapes a mark can have, each with its card: the scene's four (src/scenes/level/kinds.ts, HAZARD_SHAPES).
  * One table, so that the list of the looks this file has a case for (WARNING_CASES) is read from the cases
  * themselves and cannot part from them.
  */
 const CARD_OF: Readonly<Record<string, (it: WorldItem) => Card>> = {
   circle: (it) => ({ kind: 'round', x: it.x, y: it.y, r: it.size, hole: 0 }),
-  capsule: (it) => ({ kind: 'lane', x: it.x, y: it.y, x2: it.x2, y2: it.y2, r: it.size, square: paintNumbers().squareLanes && squareEnded(it.mark) }),
+  capsule: laneCard,
   sector: (it) => ({ kind: 'wedge', x: it.x, y: it.y, r: it.size, hole: it.size2, dir: it.angle, half: it.arc }),
   ring: (it) =>
     // A ring with an open gap (the scene gives the gap's bearing and half its arc): a wedge that faces away
@@ -351,14 +366,14 @@ const END_SLICES = 32;
 function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boolean, core: Lay, dark: Lay, pale: Lay, w: Widths, under: number): void {
   const big = card.r + under;
   if (big <= 0) return;
-  const dx = card.x2 - card.x;
-  const dy = card.y2 - card.y;
-  const len = Math.hypot(dx, dy);
-  const turn = Math.atan2(dy, dx);
+  const { len, turn, reach } = laneFrame(card);
   const ux = Math.cos(turn);
   const uy = Math.sin(turn);
+  // How far the paint reaches beyond each end of the lane: as far as it is wide, but on a square-ended lane
+  // whose rectangle says its own reach (shapes.ts, laneFrame).
+  const out = reach + under;
   // The head, along the lane from the card's first end: from the painted back end to the painted far end.
-  const head = live ? len + big : -big + p * (len + big * 2);
+  const head = live ? len + out : -out + p * (len + out * 2);
   const slices = (from: number, to: number, centre: number): void => {
     const each = Math.max(big / END_SLICES, w.point);
     for (let a = from; a < to; a += each) {
@@ -369,12 +384,19 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
     }
   };
   if (card.square) {
-    // Square ends: one box from the painted back end to the head, and the head's line right across.
-    core('box', card.x + ux * ((head - big) / 2), card.y + uy * ((head - big) / 2), head + big, big * 2, turn);
+    // Square ends: the grown rectangle from its painted back end to the head, and the head's line across
+    // it. The rectangle's corners are round (BUILD-36; shapes.ts, squareBand), so inside a grown end the
+    // fill and the line are as wide as the paint is there and never reach past a corner.
+    squareBand(core, card, under, -Infinity, head, w.point);
     if (live) return;
-    const mid = head - w.pale / 2;
-    dark('box', card.x + ux * mid, card.y + uy * mid, w.pale + w.surround * 2, big * 2, turn);
-    pale('box', card.x + ux * mid, card.y + uy * mid, w.pale, big * 2, turn);
+    const line = (lay: Lay, from: number, to: number): void => {
+      const a = Math.max(from, -out);
+      const b = Math.min(to, len + out);
+      const across = Math.min(squareAcross(card, under, a), squareAcross(card, under, b));
+      if (b > a && across > 0) lay('box', card.x + ux * ((a + b) / 2), card.y + uy * ((a + b) / 2), b - a, across, turn);
+    };
+    line(dark, head - w.pale - w.surround, head + w.surround);
+    line(pale, head - w.pale, head);
     return;
   }
   if (head >= 0) core('half', card.x, card.y, big, big, turn + Math.PI);
@@ -396,24 +418,20 @@ function laneFront(card: Extract<Card, { kind: 'lane' }>, p: number, live: boole
  * The brightening of a lane's fill toward its head (numbers.ts, the look ruled by the approved FX6-3): steps
  * of `Bright interior motion` over the fill, rising evenly from nothing `glowReachL` behind the head to
  * `glowMost` at it. Laid on a lane with square ends only: across a round end the steps would overrun it.
+ * Inside a grown end of the rectangle a step is as wide as the paint is there (shapes.ts, squareBand).
  */
 function laneGlow(card: Extract<Card, { kind: 'lane' }>, p: number, sink: WorldSink, n: PaintNumbers, w: Widths, under: number): void {
   if (!card.square) return;
-  const big = card.r + under;
-  const dx = card.x2 - card.x;
-  const dy = card.y2 - card.y;
-  const len = Math.hypot(dx, dy);
-  if (big <= 0) return;
-  const turn = Math.atan2(dy, dx);
-  const ux = Math.cos(turn);
-  const uy = Math.sin(turn);
-  const head = -big + p * (len + big * 2) - w.pale - w.surround;
+  const { len, reach } = laneFrame(card);
+  if (card.r + under <= 0) return;
+  const out = reach + under;
+  const head = -out + p * (len + out * 2) - w.pale - w.surround;
   const each = n.glowReachL / GLOW_STEPS;
   for (let i = 0; i < GLOW_STEPS; i++) {
     const to = head - each * (GLOW_STEPS - 1 - i);
-    const from = Math.max(to - each, -big);
+    const from = Math.max(to - each, -out);
     if (to <= from) continue;
-    layer(sink, n.palette.bright, (n.glowMost * (i + 1)) / GLOW_STEPS)('box', card.x + ux * ((from + to) / 2), card.y + uy * ((from + to) / 2), to - from, big * 2, turn);
+    squareBand(layer(sink, n.palette.bright, (n.glowMost * (i + 1)) / GLOW_STEPS), card, under, from, to, w.point);
   }
 }
 
@@ -528,14 +546,13 @@ function brokenMark(card: Card, sink: WorldSink, inner: number, form: Form, t: n
   /** How far a motion of the tell has run: the share of the tell gone, the whole of it in the strike. */
   const run = live ? 1 : t > 0 ? Math.min(t, 1) : 0;
   if (card.kind === 'lane') {
-    const dx = card.x2 - card.x;
-    const dy = card.y2 - card.y;
-    const len = Math.hypot(dx, dy);
-    const ux = len > 0 ? dx / len : 1;
-    const uy = len > 0 ? dy / len : 0;
+    // The lane's own frame: of a rectangle said whole, its own way and its own half length (shapes.ts, laneFrame).
+    const { len, turn, reach } = laneFrame(card);
+    const ux = Math.cos(turn);
+    const uy = Math.sin(turn);
     const mx = (card.x + card.x2) / 2;
     const my = (card.y + card.y2) / 2;
-    const h = len / 2 + card.r;
+    const h = len / 2 + reach;
     const c = line(Math.min(card.r, h));
     if (!c) return;
     if (form !== 'bracket') {
