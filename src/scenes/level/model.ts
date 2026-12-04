@@ -24,7 +24,7 @@ import { landCodeOf } from './lands';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
-import { isMutationLine } from './kinds';
+import { HIT_BY_ENEMY, NO_BLOW_ANGLE, hitNumbered, isMutationLine } from './kinds';
 import { wallCut } from './wall-clip';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
@@ -684,15 +684,20 @@ export class SceneModel {
         const guarded = e.guarded === true;
         if (!guarded) this.moments.hit(e.id, e.tick);
         if (!guarded && (!this.flashAt.has(e.id) || e.tick + this.stoodBefore - this.flashAt.get(e.id)! >= this.flashEvery)) this.flashAt.set(e.id, e.tick + this.stoodBefore);
-        const slot = state.build.weapons.findIndex((w) => w.item === e.weapon);
-        this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
-        // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below).
-        this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = blowAngle(state, e.pos.x, e.pos.y);
+        // A hit no weapon of the rider dealt (kinds.ts, HIT_BY_ENEMY; kit/REQUESTS.md R109): no trace from the
+        // knight, who dealt nothing, no jolt of a weapon's hit, and it is credited to no slot, whatever
+        // `weapon` holds; the flash above and the spark stay.
+        const byEnemy = e.source === HIT_BY_ENEMY;
+        const slot = byEnemy ? -1 : state.build.weapons.findIndex((w) => w.item === e.weapon);
+        if (!byEnemy) this.add('trace', String(slot < 0 ? 0 : slot), e.tick + this.stoodBefore, this.life.trace, r.x, r.y, e.pos.x, e.pos.y, 0, 0, 0, false);
+        // The spark carries the direction of the blow (kit/REQUESTS.md R15; blowAngle below); of a blast no
+        // way from the knight (kinds.ts, NO_BLOW_ANGLE).
+        this.add('spark', guarded ? SPARK_GUARD : e.smite === true ? SPARK_SMITE : '', e.tick + this.stoodBefore, this.life.spark, e.pos.x, e.pos.y, 0, 0, this.loose, 0, 0, false).angle = byEnemy ? NO_BLOW_ANGLE : blowAngle(state, e.pos.x, e.pos.y);
         // PICK (game-plan/BALANCE-feel.md l.177, "Light weapon hits apply `0.03 to 0.05 L`", says not which hit
         // takes which end; the event names no weight of a weapon): a plain hit the low end, a crit the high end.
-        this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
+        if (!byEnemy) this.jolt(e.crit ? this.shakeBy.lightMaxL : this.shakeBy.lightMinL);
         const big = this.bigHit(state, e.id, slot, e.crit, e.smite === true);
-        if (this.numbered(big)) this.number(state, e.id, e.tick + this.stoodBefore, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
+        if (hitNumbered(this.numbers, big, byEnemy)) this.number(state, e.id, e.tick + this.stoodBefore, e.pos.x, e.pos.y, Math.max(1, Math.round(e.amount)), e.crit, big);
         break;
       }
       case 'bossKilled':
@@ -910,14 +915,6 @@ export class SceneModel {
       bodyForm: body ? body.form : null,
       fightsBody: state.boss !== null && state.boss.enemyId === enemyId,
     });
-  }
-
-  /** Whether a hit gets a number (GAME-PLAN-settings.md l.38): `off` none; `all` every hit; `big_hits` the big ones. */
-  private numbered(big: boolean): boolean {
-    if (this.numbers === 'all') return true;
-    if (this.numbers === 'off') return false;
-    if (this.numbers !== 'big_hits') throw new Error(`The scene has no rule for damage_numbers "${this.numbers}"`);
-    return big;
   }
 
   /**

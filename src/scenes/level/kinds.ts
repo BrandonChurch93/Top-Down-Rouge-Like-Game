@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SimEvent, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 
@@ -1015,6 +1015,45 @@ export const MOUNT_HALF_LENGTH_L = 1 / 2;
 export function damageNumbersWord(): string {
   return settingWord('damage_numbers');
 }
+
+/**
+ * The word of a hit no weapon of the rider dealt (src/sim/contract/events.ts, enemyHit: "a hit no weapon of
+ * the rider dealt (the Sapper's blast, the Dead Fuse) says `source: 'enemy'`; such a hit is credited to no
+ * weapon, whatever `weapon` holds"). Such a hit lists no trace from the knight and jolts nothing; the body's
+ * flash and the spark stay (kit/REQUESTS.md R109; the lead's order of Dec 4, 2026, 11:51 AM MT).
+ */
+export const HIT_BY_ENEMY = 'enemy' satisfies NonNullable<Extract<SimEvent, { type: 'enemyHit' }>['source']>;
+
+/**
+ * Whether a hit no weapon of the rider dealt gets a damage number where the setting would give a weapon's
+ * hit of its kind one.
+ * PICK (game-plan/GAME-PLAN-settings.md l.38 names the hits of the rider's weapons, "crits, evolved-weapon
+ * hits and boss hits", and no hit one foe deals another; the lead's order of Dec 4, 2026, 11:51 AM MT: "The
+ * number waits on the manager's word (my pick to it: none in any setting); build it so that one line
+ * switches it"): none, in every word of the setting. To undo: `true` here, and such a hit is numbered as a
+ * weapon's hit of its kind is; nothing else reads the pick (hitNumbered below).
+ */
+export const ENEMY_HIT_NUMBERED: boolean = false;
+
+/**
+ * Whether a hit gets a damage number: `word` the setting damage_numbers, `big` whether the hit is a big one
+ * (isBigHit), `byEnemy` whether no weapon of the rider dealt it (HIT_BY_ENEMY).
+ */
+export function hitNumbered(word: string, big: boolean, byEnemy: boolean): boolean {
+  if (word !== 'all' && word !== 'off' && word !== 'big_hits') throw new Error(`The scene has no rule for damage_numbers "${word}"`);
+  if (byEnemy && !ENEMY_HIT_NUMBERED) return false;
+  return word === 'all' || (word === 'big_hits' && big);
+}
+
+/**
+ * The way a spark says where no blow of the knight's made it (a hit by HIT_BY_ENEMY).
+ * PICK (the event names no place the blast came from: src/sim/contract/events.ts, enemyHit holds the struck
+ * body's `pos` alone; kit/REQUESTS.md R15 gives the spark "the direction of the blow", which for every other
+ * hit is the way from the knight): the way 0, one way for every such spark, and not the way from the knight,
+ * who dealt nothing. A need of the contract: the place the blast came from. To undo: blowAngle in its place
+ * (model.ts, case enemyHit).
+ */
+export const NO_BLOW_ANGLE = 0;
 
 /**
  * The forms whose body is a boss's for a hit's number: a boss's and a giant's (src/sim/contract/types.ts
