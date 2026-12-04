@@ -53,13 +53,97 @@
    "look": "enemy_la1_giant_battering_rammer",
    "form": "giant",
    "frames": 105,
-   "topPx": 584,
+   "topPx": 604,
    "topFrame": "edge-breaker-tell-1",
-   "sidePx": 426,
-   "sideFrame": "edge-breaker-strike-1",
-   "topL": 2.250833,
-   "sideL": 1.641875,
-   "framesSha256": "f16eab18eca9f71f6a86155e25f808c9ee654a542b4f00f15612bce1efac4f1b"
+   "sidePx": 310,
+   "sideFrame": "edge-ram-strike-1",
+   "topL": 2.327917,
+   "sideL": 1.194792,
+   "framesSha256": "25ff228e2911b38f4fd0564735e4cdac28e791ea741cffabfda042045289cd8a"
+  },
+  "body-la2-giant-briar-thrall": {
+   "look": "enemy_la2_giant_briar_thrall",
+   "form": "giant",
+   "frames": 111,
+   "topPx": 640,
+   "topFrame": "edge-hook-tell-4",
+   "sidePx": 383,
+   "sideFrame": "edge-death-3",
+   "topL": 2.229755,
+   "sideL": 1.334369,
+   "framesSha256": "abcb3eb7bc0616a66d2d6d7e7ac69d57606ad7179d2f06975f1949c463a82ce2"
+  },
+  "body-la2-giant-dire-wolf": {
+   "look": "enemy_la2_giant_dire_wolf",
+   "form": "giant",
+   "frames": 126,
+   "topPx": 385,
+   "topFrame": "edge-rest-3",
+   "sidePx": 369,
+   "sideFrame": "edge-pounce-travel-1",
+   "topL": 1.331308,
+   "sideL": 1.275981,
+   "framesSha256": "5af8502b092682a470d3669a9b168de22419543296a32a8aeaff32366d81a042"
+  },
+  "body-la2-giant-barkskin-treant": {
+   "look": "enemy_la2_giant_barkskin_treant",
+   "form": "giant",
+   "frames": 111,
+   "topPx": 586,
+   "topFrame": "edge-slam-tell-4",
+   "sidePx": 288,
+   "sideFrame": "edge-shove-strike-1",
+   "topL": 2.815844,
+   "sideL": 1.383896,
+   "framesSha256": "7afeed73a0848f20ebffa8d45baed510ab6b061daea9ff3c8da045e0ce5c1a63"
+  },
+  "body-la1-houndmaster": {
+   "look": "enemy_la1_houndmaster",
+   "form": "namedElite",
+   "frames": 168,
+   "topPx": 578,
+   "topFrame": "rim-lash-tell-3",
+   "sidePx": 362,
+   "sideFrame": "rim-lash-strike-2",
+   "topL": 1.965491,
+   "sideL": 1.230982,
+   "framesSha256": "52c526f0cd1d59cc37297ccdff2cc61dc59adb70514c98a5a06d18b4cb20cc9f"
+  },
+  "body-la3-giant-bog-drowned": {
+   "look": "enemy_la3_giant_bog_drowned",
+   "form": "giant",
+   "frames": 111,
+   "topPx": 626,
+   "topFrame": "edge-cry-tell-4",
+   "sidePx": 383,
+   "sideFrame": "edge-hook-strike-1",
+   "topL": 2.412708,
+   "sideL": 1.476146,
+   "framesSha256": "8fd2ed7314fb7f5c5b518afde218950395ccf9d4abaa27e05ab48dee36be10f3"
+  },
+  "body-la3-giant-marsh-leech": {
+   "look": "enemy_la3_giant_marsh_leech",
+   "form": "giant",
+   "frames": 126,
+   "topPx": 443,
+   "topFrame": "edge-cutin-tell-2",
+   "sidePx": 421,
+   "sideFrame": "edge-pounce-travel-1",
+   "topL": 1.665752,
+   "sideL": 1.583028,
+   "framesSha256": "70b47ef7337c1d6de6f4649e579a171961134e25433d16a15ff60dcb949e3ded"
+  },
+  "body-la3-giant-mire-troll": {
+   "look": "enemy_la3_giant_mire_troll",
+   "form": "giant",
+   "frames": 111,
+   "topPx": 582,
+   "topFrame": "edge-shove-tell-4",
+   "sidePx": 325,
+   "sideFrame": "edge-shove-strike-2",
+   "topL": 2.38208,
+   "sideL": 1.330199,
+   "framesSha256": "0e93ebae2be221dd3b4684918a39640e4498e932b5d85c02f5b7e47639d32186"
   }
  }
 }

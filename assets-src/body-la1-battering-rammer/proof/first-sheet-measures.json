@@ -1,0 +1,105 @@
+{
+ "take": "original/t1_move.png",
+ "takeSha256": "51dbed95f88b57e7cadc09324598399964cb80aadfc695b5d8aa674529087cbb",
+ "tree": "TREE: ee38c4dd6ab0ca539de0a5d556bf5aef642cfd45, with 2 uncommitted file(s) of src/ or assets-src/",
+ "drawnL": 1.05,
+ "still": {
+  "file": "out/work/family/fight0-wide-item.png",
+  "sha256": "a978a926f62c3c8c33f3ead3c6e37f607e2f429634102c5a49c780bf3d334b2a",
+  "replay": "la1-1-none-seed-0",
+  "tick": 18339
+ },
+ "floor": {
+  "palest": {
+   "atPx": [
+    208,
+    702
+   ],
+   "luminance": 0.2733542706803223
+  },
+  "darkest": {
+   "atPx": [
+    1586,
+    338
+   ],
+   "luminance": 0.19163059090557602
+  }
+ },
+ "cutsSearched": 1024,
+ "sizes": {
+  "the game's still": {
+   "pxPerL": 64.91815476190476,
+   "planPx": 68.2,
+   "approvedPx": 68,
+   "cellPx": 102,
+   "takePx": [
+    [
+     68,
+     55
+    ],
+    [
+     61,
+     66
+    ],
+    [
+     57,
+     57
+    ],
+    [
+     46,
+     72
+    ],
+    [
+     64,
+     68
+    ],
+    [
+     53,
+     58
+    ],
+    [
+     46,
+     73
+    ]
+   ]
+  },
+  "the pack": {
+   "pxPerL": 98.534446,
+   "planPx": 103.5,
+   "approvedPx": 103,
+   "cellPx": 155,
+   "takePx": [
+    [
+     103,
+     83
+    ],
+    [
+     92,
+     100
+    ],
+    [
+     87,
+     86
+    ],
+    [
+     69,
+     109
+    ],
+    [
+     97,
+     103
+    ],
+    [
+     80,
+     89
+    ],
+    [
+     70,
+     111
+    ]
+   ]
+  }
+ },
+ "sheet": "Dusk Knight - Work In Progress - Battering Rammer first sheet, the walk, at the game size on land 1's painted floor beside EN2-2, 100 percent and 300 - 2538x1766.jpg",
+ "bytes": 1250102
+}
