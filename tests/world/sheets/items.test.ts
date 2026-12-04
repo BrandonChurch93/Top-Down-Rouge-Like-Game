@@ -40,6 +40,22 @@ describe('the item icons: the recipe', () => {
     expect(kinds).toEqual({ 'weapon icon': 18, 'evolved icon': 18, 'fused icon': 6, 'relic icon': 12 });
   });
 
+  it('names each item by the data\'s own id: a weapon, its evolved form, a fusion, a relic (the screens\' ask, Dec 3, 2026)', () => {
+    const weapons = JSON.parse(readFileSync(join(ROOT, 'src/data/weapons.json'), 'utf8')) as { weapons: Record<string, { armoury: Record<string, string> }>; fusions: Record<string, unknown> };
+    const relics = JSON.parse(readFileSync(join(ROOT, 'src/data/relics.json'), 'utf8')) as { items: Record<string, unknown> };
+    const ids = (kind: string) => recipe.items.filter((i) => i.kind === kind).map((i) => i.id).sort();
+    expect(ids('weapon icon')).toEqual(Object.keys(weapons.weapons).sort());
+    expect(ids('evolved icon')).toEqual(Object.values(weapons.weapons).map((w) => w.armoury['Evolved ID']).sort());
+    expect(ids('fused icon')).toEqual(Object.keys(weapons.fusions).sort());
+    expect(ids('relic icon')).toEqual(Object.keys(relics.items).sort());
+    // and pack.json names each id's file, width and height
+    for (const i of recipe.items) {
+      const sheet = pack.sheets[pack.frames[`${i.id}/whole`].sheet];
+      expect(sheet.file, i.id).toBe(`${i.id}.webp`);
+      expect(sheet.width > 0 && sheet.height > 0, i.id).toBe(true);
+    }
+  });
+
   it('says of the whole and of each item that it is a working pick, not approved', () => {
     expect(recipe.status).toMatch(/working pick/);
     expect(recipe.status).toMatch(/not approved/);

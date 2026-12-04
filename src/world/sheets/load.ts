@@ -70,6 +70,8 @@ export function holdSide(px: number | null): void {
  * frame under about two thirds of its pixels). A frame is a sub-rect of its sheet with the pack's anchor as
  * its `defaultAnchor`; no trim and no turn is set (the frame as packed is "the whole frame" of the seam).
  * `mipmaps` is for the measure of PACK.md (mipmaps on against off); the game loads without.
+ * A sheet that pack.json names `repeat` (one tile that joins itself, PACK.md, A part's folder) is given the
+ * address mode `repeat`, so that a drawer may lay it as one repeating picture; every other sheet is loaded as before.
  * A pack with a sheet over the device's largest picture (deviceSide) is refused by name before a sheet is
  * asked for: a texture over that side is not drawn, or is drawn black, and says nothing; the door keeps the
  * fault and the scene its stand-ins.
@@ -88,7 +90,7 @@ export async function loadPack(pack: string, base: string = ASSETS, mipmaps = fa
   const urls = json.sheets.map((s) => `${dir}${s.file}`);
   // PixiJS keeps the first `data` it was given for a name: the measure's load with mipmaps goes under a name of its own.
   const names = urls.map((src) => (mipmaps ? `${src}#mipmaps` : src));
-  const sheets = await Promise.all(urls.map((src, i) => Assets.load<Texture>({ alias: names[i]!, src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps } })));
+  const sheets = await Promise.all(urls.map((src, i) => Assets.load<Texture>({ alias: names[i]!, src, data: { scaleMode: 'linear', autoGenerateMipmaps: mipmaps, ...(json.sheets[i]!.repeat ? { addressMode: 'repeat' as const } : {}) } })));
   const textures = new Map<string, Texture>();
   for (const [name, f] of Object.entries(json.frames)) {
     const sheet = sheets[f.sheet];
