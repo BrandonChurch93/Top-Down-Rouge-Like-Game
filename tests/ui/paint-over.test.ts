@@ -7,14 +7,17 @@
 // of this file are made up; no number of the game, no screen's name.
 import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { addressOf, addressesOf, heldIn, readRegister, type Hold } from '../../src/ui/kit-register';
+import { addressOf, addressesOf, asksOver, heldIn, readRegister, COMMITTED, type Hold } from '../../src/ui/kit-register';
 import type { KitBytes, KitIo } from '../../src/ui/paint';
 
 const [RUN, OVER, MENUS]: Hold[] = ['run', 'over', 'menus'];
 const row = (file: string, hold?: string, more: Record<string, unknown> = {}): Record<string, unknown> => ({ file: `kit/${file}.webp`, size: [8, 8], kind: 'piece', ...(hold !== undefined ? { hold } : {}), ...more });
+/** Screens that ask the time over a ride, by made-up names. */
+const ASK_OVER = ['made_up_two', 'made_up_one'];
 const RAW = {
   version: 1,
   fonts: {},
+  over_screens: ASK_OVER,
   parts: {
     in_run: row('in_run', RUN),
     no_word: row('no_word'),
@@ -53,6 +56,26 @@ describe('which pictures are held at each of the three times (heldIn)', () => {
     for (const address of heldIn(MADE_UP, RUN)) expect(heldIn(MADE_UP, OVER)).toContain(address);
   });
 
+  it('the screens that ask the time over a ride are the register\'s own list (`over_screens`, the kit\'s builder\'s): read, none typed', () => {
+    expect(MADE_UP.over_screens).toEqual(ASK_OVER);
+    for (const id of ASK_OVER) expect(asksOver(MADE_UP, id), id).toBe(true);
+    expect(asksOver(MADE_UP, 'made_up_three')).toBe(false);
+  });
+
+  it('a register with no such list, or with one that is no list of names, has no screen that asks it', () => {
+    for (const raw of [{ ...RAW, over_screens: undefined }, { ...RAW, over_screens: 'made_up_one' }, { ...RAW, over_screens: [1] }]) {
+      const { register } = readRegister(raw);
+      expect(register.over_screens).toBeUndefined();
+      for (const id of ASK_OVER) expect(asksOver(register, id), id).toBe(false);
+    }
+  });
+
+  it('the committed register: a row of hold over is there only with screens that ask for it', () => {
+    const rows = Object.values(COMMITTED.parts).filter((part) => part.hold === OVER).length;
+    console.log(`hold over: the committed register has ${rows} rows of hold over and ${(COMMITTED.over_screens ?? []).length} screens that ask the time over a ride: ${(COMMITTED.over_screens ?? []).join(' ')}`);
+    if (rows > 0) expect((COMMITTED.over_screens ?? []).length).toBeGreaterThan(0);
+  });
+
   it('RED CONTROL: with no row of hold over the time over a ride holds what a ride holds', () => {
     const { register } = readRegister({ ...RAW, parts: Object.fromEntries(Object.entries(RAW.parts).filter(([, part]) => part.hold !== OVER)) });
     expect(heldIn(register, OVER)).toEqual(heldIn(register, RUN));
@@ -85,14 +108,14 @@ describe('the kit at the three times, and the single pictures asked for', () => 
   };
   const since = (log: string[], from: number, what: string): string[] => log.slice(from).filter((line) => line.startsWith(`${what} `)).map((line) => line.slice(what.length + 1)).sort();
 
-  it('run lets go the pictures of over and of menus; over loads the first again and no other; run lets them go again; menus loads all', async () => {
+  it('a ride told with its list (here of none) lets go the pictures of over and of menus; over loads the first again and no other; the ride told again lets them go again; menus loads all', async () => {
     const log: string[] = [];
     const kit = paint.kitOf(MADE_UP, ioOf(log));
     await kit.ready;
     const stays = new Map(heldIn(MADE_UP, RUN).map((address) => [address, kit.texture(address)]));
 
     let from = log.length;
-    await kit.hold!(RUN);
+    await kit.hold!(RUN, []);
     expect(since(log, from, 'unload')).toEqual([...ONLY_OVER, ...ONLY_MENUS].sort());
     expect(since(log, from, 'load')).toEqual([]);
 
@@ -106,7 +129,7 @@ describe('the kit at the three times, and the single pictures asked for', () => 
 
     // The ride goes on.
     from = log.length;
-    await kit.hold!(RUN);
+    await kit.hold!(RUN, []);
     expect(since(log, from, 'unload')).toEqual(ONLY_OVER);
     expect(since(log, from, 'load')).toEqual([]);
 
@@ -126,12 +149,12 @@ describe('the kit at the three times, and the single pictures asked for', () => 
     const kit = paint.kitOf(MADE_UP, ioOf([]));
     await kit.ready;
     const before = kit.turn!();
-    await kit.hold!(RUN);
+    await kit.hold!(RUN, []);
     expect(kit.turn!()).toBe(before + 1);
-    await kit.hold!(RUN);
+    await kit.hold!(RUN, []);
     expect(kit.turn!()).toBe(before + 1);
     await kit.hold!(OVER);
-    await kit.hold!(RUN);
+    await kit.hold!(RUN, []);
     await kit.hold!(MENUS);
     expect(kit.turn!()).toBe(before + 1 + 1 + 1 + 1);
   });
@@ -146,11 +169,31 @@ describe('the kit at the three times, and the single pictures asked for', () => 
     const kit = paint.kitOf(MADE_UP, io);
     await kit.ready;
     expect([...io.kept().keys()].sort()).toEqual([...ONLY_OVER, ...ONLY_MENUS].sort());
-    await kit.hold!(RUN);
+    await kit.hold!(RUN, []);
     const from = log.length;
     await kit.hold!(OVER);
     expect(since(log, from, 'fetch')).toEqual([]);
     expect(since(log, from, 'picture')).toEqual(ONLY_OVER);
+  });
+
+  it('a ride told with NO list is the app that does not speak the word yet: it lets go the pictures of menus alone, those of over stay and no screen over the ride is left bare', async () => {
+    const log: string[] = [];
+    const kit = paint.kitOf(MADE_UP, ioOf(log));
+    await kit.ready;
+    const over = new Map(ONLY_OVER.map((address) => [address, kit.texture(address)]));
+    let from = log.length;
+    await kit.hold!(RUN);
+    expect(since(log, from, 'unload')).toEqual(ONLY_MENUS);
+    for (const [address, texture] of over) { expect(texture, address).toBeDefined(); expect(kit.texture(address), address).toBe(texture); }
+    // The same ride told with a list after all: now they go.
+    from = log.length;
+    await kit.hold!(RUN, []);
+    expect(since(log, from, 'unload')).toEqual(ONLY_OVER);
+    // And a ride told with no list after the menus stood: the menus' alone again.
+    await kit.hold!(MENUS);
+    from = log.length;
+    await kit.hold!(RUN);
+    expect(since(log, from, 'unload')).toEqual(ONLY_MENUS);
   });
 
   describe('a single picture is kept as the ride\'s list allows', () => {
