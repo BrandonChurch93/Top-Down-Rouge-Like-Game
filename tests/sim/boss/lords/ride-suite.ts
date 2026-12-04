@@ -199,8 +199,11 @@ function ride(seed: number): Ride {
 describe(`${ID}, ridden from the lord's warning to the run's end on the real loop`, () => {
   let kept: Ride | null = null;
   const run = (): Ride => (kept ??= ride(SEED));
-  // The whole fight is ridden once, by whichever test asks first: that test's time is the ride's.
-  // The test of rule 8's locks rides its own ticks (1.2 s to 1.8 s alone, MEASURED Dec 3, 2026) and takes the same limit.
+  // The whole fight is ridden once, by whichever test asks first: that test's time is the ride's, so every test
+  // that asks for the ride names the ride's limit (one asked for alone by -t rides the whole fight itself).
+  // MEASURED Dec 3, 2026, 5:18 PM MT, the lords' folder run alone on two cores: the first test of a file 4.7 s
+  // (LA3.10) to 8.1 s (LA8.10), the same seed's second ride 3.8 s to 6.5 s, the test of rule 8's locks 1.6 s to
+  // 2.1 s; vitest's own limit for a test that names none is 5 s. A limit of the clock: no rule of the game reads it.
   const RIDE_MS = 60_000;
 
   it('the warning is the lord\'s, the field is cleared and the ring locks', () => {
@@ -215,7 +218,7 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     const r = run();
     expect(r.cleared).toBeGreaterThanOrEqual(0);
     expect(r.inside).toBe(0);
-  });
+  }, RIDE_MS);
 
   it('addendum 008, rule 7: in the ride, a lock with the knight over the lord\'s body is told a card, and the check counted his way out of the body', () => {
     const k = run().locks;
@@ -223,7 +226,7 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     expect(k.all).toBeGreaterThan(0);
     // A card told over the body that laid a mark was asked its way out from where his circle comes clear; a card with no mark asks none.
     expect(k.overCounted).toBeLessThanOrEqual(k.overTold);
-  });
+  }, RIDE_MS);
 
   it(`addendum 009, rule 8: ${LOCKS} locks of ${ID}, the rider put somewhere on the field by the seed: after each lock no part of a solid prop lies inside the outer edge, at the lock and for ${AFTER_TICKS} ticks on`, () => {
     const counts: number[] = [];
@@ -289,23 +292,23 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
       // rider stood outside its range.
       expect([section.entry[phase - 1] ?? order[0], section.fallback]).toContain(first?.card);
     }
-  });
+  }, RIDE_MS);
 
   it('every card that struck is a card of the phase it struck in, or the fallback', () => {
     const r = run();
     expect(r.struck.length).toBeGreaterThan(0);
     for (const s of r.struck) expect([...section.order[s.phase - 1]!, section.entry[s.phase - 1], section.fallback]).toContain(s.card);
-  });
+  }, RIDE_MS);
 
   it('every card of his reaches its strike, and his strikes land on a rider who rides round him and holds still through every second loop', () => {
     const r = run();
     expect([...new Set(r.struck.map((s) => s.card))].sort()).toEqual(Object.keys(section.cardHeading).sort());
     expect(r.hits).toBeGreaterThan(0);
-  });
+  }, RIDE_MS);
 
   it('never more helpers stand than his cap', () => {
     expect(run().mostHelpers).toBeLessThanOrEqual(helpers?.cap ?? 0);
-  });
+  }, RIDE_MS);
 
   it('he dies once, the last boss of the level: the Clear, then the run ends by the clear', () => {
     const r = run();
@@ -316,7 +319,7 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     expect(r.state.run.phase).toBe('victory');
     expect(r.state.run.end).toMatchObject({ route: 'clear' });
     expect(r.events.filter((e) => e.type === 'runEnded')).toHaveLength(1);
-  });
+  }, RIDE_MS);
 
   it('his death names the mount won and the land opened: the event lordKilled once, and the state\'s own record at the run\'s end (contract 3, B3 and B4)', () => {
     const r = run();
@@ -329,7 +332,7 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     // The bag's own list and the view say the same.
     expect(r.owed.filter((e) => e.type === 'lordKilled')).toMatchObject([{ fight: lordAt, card: section.name, land: LAND, ...won }]);
     expect(r.won).toEqual(won);
-  });
+  }, RIDE_MS);
 
   it('what the fight says of itself on the real loop: the lord\'s role on his warning and his lock, the ring\'s end once before his death\'s event, every moment his own body\'s (contract 3, B7, V9, V3)', () => {
     const r = run();
@@ -345,7 +348,7 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     expect(said.filter((m) => m === 'gateReached')).toHaveLength(r.phases.length - 1);
     expect(said.filter((m) => m === 'breakEnds')).toHaveLength(r.phases.length - 1);
     for (const e of beats) expect(e.body).toBe(beats[0]!.body);
-  });
+  }, RIDE_MS);
 
   it('the same seed rides to the same state', () => {
     expect(ride(SEED).hash).toBe(run().hash);
@@ -356,6 +359,6 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
     const r = run();
     const helpers = r.events.filter((e) => e.type === 'enemySpawned' && (e as { body?: string }).body === helperId);
     expect(helpers.length).toBeGreaterThan(0);
-  });
+  }, RIDE_MS);
 });
 }
