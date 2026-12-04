@@ -1,5 +1,53 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, GIANTS MARK (the kept test of the health mark over the three bodies; the seam of the bodies' tint rev; the table of each tell and strike key against the one top; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 6:46 AM MT of Dec 4 (1694 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 9cb6bb06 (the merge of main 94be93b7 into 8c6d2dac, which stands on the seam 24f5b708 over 59e1a66d); this report is the commit after it and changes no other file. No take: nothing here calls a picture model. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Why
+
+- The lead's order of 6:00 AM MT (a top for each pose, a mark seen over the Ogre's raised club) and its word of 6:12 AM MT after my measure: the order is WITHDRAWN, the one top knows the raised arm; kept of it are the table (1) and the test (3); a pair for Brandon only if the Giant or the Captain shows a mark on a weapon.
+- The bodies' painter's mail of 6:22 AM MT and the lead's of 6:17 AM MT: my two hit tests pinned the old colour of the tint under Flashing reduced (BUILD-47 changes it).
+
+### What this rev holds
+
+- THE SEAM (24f5b708, pushed 6:17 AM MT, taken by the lead 6:18 AM MT): `tests/world/bodies/big/painter.test.ts` and `captain.test.ts` hold each painter to whatever `reducedHitTint()` gives; the two lines that pinned the dark edge colour at the contact shadow's opacity are gone from both; the titles say `tint`. Two comments in `painter.ts` and `elite.ts` reworded. No code changed.
+- THE KEPT TEST, `tests/world/bodies/big/mark.test.ts` (4 tests; its limit a named 120,000 ms): on the game's real packs (`public/assets/la1/pack.json`, `common/pack.json`), with the real painter of the health mark and the scene's own lift (`paintedHealthBarLiftOver(bodyTopL(look, form), radius)`), the painted mark's lower edge stands above the body AS DRAWN by more than one device pixel on every key of the three bodies in the four windows of `config/showcase.json`; and no key of a body stands above its one top. Its red control: lifted over the class's length alone (`paintedHealthBarLift`, the way before the scene's 8c5ed66a) the mark lies on keys of all three, and the test says which.
+- `src/world/bodies/big/dev/window-moments.mjs`: two moments more, the highest drawn pose of the Giant (`Boar Hook tell`) and of the Captain (`Captain Shield-Wall Rally strike`), each found by the key `tops.json` names as the body's highest and that key's place in its clip.
+- No body, key or painter changed; no proof picture changed (none is made again: no rev here changes a body).
+
+### MEASURED
+
+- The whole `npm test` on 9cb6bb06, ALONE (beside it on my machine: reading and writing of text files, and two cuts of one approved picture by script, under a second each): 6:21 to 6:45 AM MT, exit 0, 866 files passed of 866, 12,871 tests passed, 6 expected fail, 51 skipped, 9 todo. `tests/world/kit/ui_kit.icon.test.ts` (the lead's rule 9) green in it (4,319 ms). 9cb6bb06 differs from main 94be93b7 in 20 files, all mine but row R77 of `kit/REQUESTS.md`.
+- On 24f5b708 (the seam): tsc exit 0; `tests/world/bodies/big` with `tests/no-clock.test.ts` green under the old tint (8 files, 109 passed, counted with the mark test then uncommitted beside it) and, on my never-pushed scratch 6410ba62 (trial/tw bc913752 over 59e1a66d) with `reducedHitTint`'s colour set by hand to 0xffffff, green too (7 files, 107 passed); the hand's edit restored, nothing of it committed.
+- THE TABLE (the lead's point 1). Heights in L above the feet; the px are the gap between the mark's lower edge and the highest key, at the wide screen, the iPad and the two phones (80.00, 98.53 and 96.44 px a L). `GIANTS_SAY=1 npx vitest run tests/world/bodies/big/mark.test.ts` prints every row.
+
+| Body | The one top | The mark's lower edge | Tell and strike keys, highest first (L) | Gap over the highest | The class's lift alone |
+|---|---|---|---|---|---|
+| Giant Boar Raider | 2.765 | 2.906 | hook-tell-3 2.377; cry-tell-2 2.191; hook-tell-2 2.039; hook-strike-1 2.019; cry-strike-1 1.969; hook-strike-2 1.898; cry-tell-3 1.898; cry-tell-1 1.831; hook-tell-1 1.796; hook-strike-3 1.757 | 0.529 L: 42.3, 52.2, 51.0 px | edge at 1.991: on 8 of 33 keys (hook-tell-2, hook-tell-3, hook-strike-1, cry-tell-2 among these) |
+| Siege-Breaker Ogre | 3.461 | 3.602 | smash-tell-3 2.949; smash-tell-2 2.341; quake-tell-3 1.913; quake-tell-1 1.836; charge-strike-2 1.814; quake-tell-2 1.794; charge-strike-4 1.748; quake-strike-1 1.716; charge-strike-1 1.691; charge-strike-3 1.649; smash-strike-1 1.542; smash-tell-1 1.525; charge-tell-1 1.508; charge-strike-5 1.386; charge-tell-2 1.355; charge-tell-3 1.213; charge-tell-4 1.156 | 0.653 L: 52.2, 64.3, 63.0 px | edge at 1.991: on 5 of 53 keys (smash-tell-2, smash-tell-3 among these) |
+| Ironclad Captain | 2.121 | 2.222 | rally-strike-3 1.963; rally-strike-2 1.725; cleave-tell-3 1.603; cleave-tell-4 1.569; rally-tell-4 1.483; rally-strike-1 1.482; rally-strike-4 1.455; cleave-strike-1 1.430; cleave-tell-2 1.408; cleave-strike-2 1.379; cleave-tell-1 1.346; rally-tell-3 1.293; rally-tell-1 1.245; rally-tell-2 1.239; cleave-strike-3 1.193; cleave-strike-4 1.104 | 0.259 L: 20.7, 25.5, 25.0 px | edge at 1.451: on 8 of 42 keys (rally-tell-4, rally-strike-1 to -4, cleave-tell-3, cleave-tell-4 among these) |
+
+- The one top stands 0.388 L over the Giant's highest key, 0.512 L over the Ogre's and 0.158 L over the Captain's. It is not tightened (the lead: none until the bar's place is ruled).
+- WHAT THE LEAD SAW at 6:00 AM MT was the sheet of my scratch dc9e145b, on the main of T37: the scene's 8c5ed66a (the mark above `bodyTopL`) and 396f2833 (no small bar over a body whose health the top bar shows) are not in it; they are in main and in trial/tw. On scratch 6410ba62, upright phone, the Ogre's Smash tell at step 42,784 of my own ride (seed 20261202, 43,192 steps): no small mark over him, the number well above the club.
+- THE GIANT AND THE CAPTAIN AT THEIR HIGHEST POSE, own rides of seed 20261202 on scratch 6410ba62, looked at enlarged: upright phone (43,192 steps), the Giant's Hook tell at step 18,639 and the Captain's Rally strike at step 5,796; wide screen (45,436 steps), steps 18,544 and 6,748. The Giant carries no small mark (the top bar shows his health) and the numbers stand clear above the cleaver; the Captain's small bar stands clear above the raised blade in both. NO MARK ON A WEAPON, so no pair is mailed. The stills are under `out/`, not committed.
+
+### The veteran's ring (the bodies' painter's question of 6:14 AM MT)
+
+- MEASURED by reading: `game-plan/ENEMIES-elites.md` l.24 gives the veteran trim to NAMED ELITES from Level 6, "a second ring drawn by code outside the elite rim"; `game-plan/ENEMIES-bosses.md` holds no word `veteran`; the scene's flag `veteran` (`src/scenes/level/kinds.ts` l.37) is of a named elite.
+- So: the Giant Boar Raider (a giant) and the Siege-Breaker Ogre (a boss) never wear it. The Ironclad Captain (a named elite) does by the plan from Level 6, and my `elitePainter` lays none today: nothing under `src/world/bodies/big/` reads the bodies' `veteranRing` or `eliteLines`; his rim is the painted `rim-` frames. NOT DONE, by script, outside LA1.1's own level. PICK: I build it by code on the bodies' `veteranRing` (addendum 020) after land 2 of BUILD-48, unless the lead orders it sooner; the added physical part of the trim is a take and waits.
+
+### Takes
+
+- None in this rev. Giant 24, Ogre 30 (his Charge strike 11 of 12), Captain 15; none outside the sample.
+- FALLBACK: open, nothing built on it.
+
+### NOT DONE
+
+- The stills again on a landed main (the capture agent's `--flashing` 29b29b20 is not on main; the bodies' new tint under reduced changes the three hit sheets): owed, by script, with the first rev that changes a body or when the lead orders it.
+- The Captain's veteran ring (above). BUILD-48, the giants of lands 2 to 8 prepared up to the take: land 2 is in work, not in this rev.
+- Still open from before: the Giant and the Captain frozen (none on seeds 0, 20261202, 3); the Ogre's later-loop Smash tell in the sideways phone; his ice on the iPad; the Giant's iPad hit with the knight over him; `bodyTopL` passes no size (not measured whether the rules ever enlarge a giant); the headless rides hold no `view` input.
+
 ## Dec 4, 2026, GIANTS FLASHING (the hit of the three bodies under Flashing on, reduced and off in the iPad and the two phones; the Ogre's Smash, Quake and ice whole in the upright phone, his Quake and ice in the sideways phone; the hand-in anew for t39 on the landed main; branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 4:38 AM MT of Dec 4 (1566 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 5ed7ea7c (the merge of main cdde0066, which holds T38's landing 20f1bbd5, into 68c96a84); this report is the commit after it and changes no other file. It carries GIANTS LIMITS whole (the block below: c4487691, the named limits and row R77). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
