@@ -72,7 +72,7 @@ export function interruptibleFrostBreath(): Signature<SkylordSeams> {
 
       /**
        * Sees (l.106), Happens (l.107, undisturbed): the cone in place of S3's ring, the Fliers at its end.
-       * The cone starts at the front edge of her body (ENEMIES-bosses.md l.152, "Origin").
+       * The cone starts at the front edge of her body (ENEMIES-bosses.md l.153, "Origin").
        * PICK (l.106 "forward" names no aim): toward the rider on the beat's first tick, locked, as the
        * kit's S3 turns to him.
        * PICK (l.107 gives the cone no recovery): the kit's own S3 recovery.

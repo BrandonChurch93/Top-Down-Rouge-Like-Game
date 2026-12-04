@@ -161,8 +161,9 @@ const OWN_REGULARS: Whom = { gaits: null, ownLand: true, names: null };
 /**
  * "eligible unlinked walking desert regular" (l.272); "eligible unlinked walking LA8 statue regular" (l.551):
  * the desert and LA8 are each the caster's own land.
- * PICK (l.551 says "statue regular" and the roster names no body a statue by a field; ENEMIES-rosters.md l.900:
- * "every living statue on the terrace"): every regular of LA8 is a statue. To undo: a list of names here.
+ * RULED (the manager's BUILD-32, 2 (f): "`statue regular`: yes to every regular of land 8, with the Marching
+ * Rally's own list kept (l.551; ENEMIES-behaviours.md l.414)"): every regular of LA8 is a statue; the list of
+ * l.414 is `NO_RALLY`, the parent and the gait in play.ts `eligibleNear`.
  */
 const OWN_WALKERS: Whom = { gaits: ['Walk'], ownLand: true, names: null };
 
