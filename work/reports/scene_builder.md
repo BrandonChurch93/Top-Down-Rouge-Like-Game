@@ -3,6 +3,122 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 34 and SCENE 35 (the holed shapes; the two rings; a going named in cuedBodies) and the whole run for t39 (written Dec 4, 2:55 AM MT by my clock)
+
+THE ORDERS. The contract's mail of 1:55 AM (THE FLIP of Hazard.shape to HazardShape: mend my readers on my own
+branch for t39, mail the lead the sha and the probe's count; "WHO TESTS THE HOLE: YOU, as the painter"). The
+lead's mail of 2:15 AM (1: the chest's ring alone lives longer, the number mine, "39 if you see no harm"; 2: the
+rings gem and pickup are listed under the knight and over the enemies, red first; the other rings stay). The
+lead's YES of 12:30 AM on my ask (e): "the coming's rule mirrored for a going (the scene names goings in
+cuedBodies, the app lays no square while it does); red first" (the map's O921).
+Files touched: src/scenes/level/ (model.ts, kinds.ts, footprint.ts, dev/ride.ts), tests/scenes/level/ and this
+report. src/data/MANIFEST.json is not moved. Nothing of src/sim/contract or src/contracts is changed.
+
+REVS on agent/scene-32, each on the one before: b896f0be39c7230a6a6a5467c95fa433e0a1c237 (SCENE 33, the limit
+audit, the section below), 66b5868ac9712fda14c961e91aef5f0596e9ef99 (SCENE 34),
+ae70074c780618505488c71a0b662b52fe2f2e09 (SCENE 35). The tip is not yet merged with a landed main: t38 has
+not landed as I write, and by the wait rule the hand-in is made on the landing mail.
+
+### SCENE 34: a hazard's shape with a hole (66b5868a)
+
+WHAT IT HOLDS. Every reader of a hazard's shape in the scene takes HazardShape and says by name that it fills
+the hole (wholeOf), as the contract's table asks:
+- dev/ride.ts shapeCentre; footprint.ts laneOf and keptLane (pattern A: the helper opens with wholeOf);
+- model.ts hazard(): the item is laid from wholeOf(h.shape), and clipOf reads clipCentre(wholeOf(h.shape));
+  isShot: a holed shape is no missile;
+- tests/scenes/level/wall-clip.test.ts inShape (the contract's row "shapeTouchesRider, B widens it").
+- tests/scenes/level/holed.test.ts, new, 3 tests, limit HOLED_TEST_MS 60,000.
+MEASURED red first: holed.test.ts before the mend, 2 failed of 3; after, 3 passed.
+MEASURED, THE PROBE (in a scratch worktree on 66b5868a, never committed, reverted by `git checkout
+src/sim/contract`): `shape: AnyShape;` flipped to `shape: HazardShape;` in interface Hazard (types.ts) and in
+interface LaidShape (modules.ts, with its import); `npx tsc --noEmit -p . | rg "src/scenes|tests/scenes"`:
+0 lines. (599 `error TS` lines stood in other folders, none mine.)
+PICK (1, model.ts hazard()): the hole is FILLED in the picture. NEED, one line for the lead: DrawItem
+(src/contracts/world.ts) has no word for a hole, so a holed mark is painted whole and the strip behind the
+stone is painted as danger; wrong toward danger only (it warns of ground that is safe, never the other way).
+My pick: an optional `hole` box on the hazard's item, read by the marks' painter and by my stand-in. Until
+then the painter's test the contract asks of me ("a holed mark is drawn with its hole") is NOT DONE.
+
+### SCENE 35 (ae70074c)
+
+1. THE RINGS OF A TAKE. kinds.ts RINGS_OF_A_TAKE = ['gem', 'pickup'], a list of looks and no number. model.ts
+   list(): a ring of one of these looks is listed right before the rider's item, after every enemy, its status
+   marks, its swing and its health mark; it is left out of the marks' pass, so it is listed once. The rings
+   heal, level, chest and revive stay over him as listed; the revive's floor paint stays under every body.
+   To undo: isTakeRing gives false.
+2. THE CHEST'S RING. It lives LIFE_S.burst + LIFE_S.ring (standin-style.ts: 0.3 s and 0.35 s, 18 + 21 = 39
+   ticks at the rules' 60 steps a second). PICK (1, model.ts l.763): the number is the sum of two names of the
+   scene's own, so it types no number and moves with them. WHY 39: the burst of the death that dropped the
+   chest lives LIFE_S.burst from the same tick, so the ring then stands a whole ring's life clear of it; I see
+   no harm in it (the ring is at the chest's place, not on the knight). The painter reads the life from the
+   item, as the lead said: no rev of its is needed.
+3. A GOING IN cuedBodies. Interface Going gains `listed`. In tick(), after the goings are stepped, each going
+   is named in cuedBodies while his way is not done (his middle less than a body's width past the edge of the
+   rules' view, less the slack) and he is no farther outside the view than a body is culled at; goings first,
+   in the order they were taken off, then the comings. list() lists his gold cue exactly where the tick said
+   so, and not otherwise; his body stays by the picture's own test. PICK (1, model.ts tick()): by his place at
+   the tick and the rules' view at the tick, without the shake and without the share between two ticks (the
+   same reading as the coming's), so on the tick his way ends a picture may show his body with no cue.
+   TOLD TO THE SCREENS' APP in the hand-in mail: cuedBodies now names an elite going off, by the id he had.
+4. tests/scenes/level/model.test.ts: the order test sets the take's ring apart as it sets a winder's part
+   apart, and asks that it lies before the rider and after every enemy.
+
+MEASURED red first: take-rings.test.ts before the build, 2 failed of 3 (the order; the chest's life);
+cued-going.test.ts before the build, 3 failed of 3. After: 3 passed and 3 passed.
+MEASURED, a red of my own making, found and mended before the commit: with the rings moved, model.test.ts
+"lays the kinds in the one fixed order" failed (expected 10 to be greater than or equal to 13: a take's ring
+now lies before the rider). It is the test's table that was behind the ruling, not the draw; mended as line 4.
+MEASURED on ae70074c: `nice -n 15 npx vitest run tests/scenes/level tests/no-clock.test.ts --reporter=json`:
+61 files, 384 passed, 0 failed, 0 skipped (out/work/scene/limits/level3.json). `npx tsc --noEmit -p .` on the
+branch alone: 2 lines, both src/world/bodies/plan.ts (l.35, l.41), which a8312ce7 in t38 mends; none mine.
+NO STILL was made of the take's ring under the knight: the order is measured in the list, not seen by me in a
+picture. NOT DONE.
+
+### The whole run for t39, on a scratch with t38 (the wait rule of 1:53 AM)
+
+SCRATCH, never pushed: e78ffce29c4272fe3b08981a76412c0600e7da10 = ae70074c merged with origin/trial/t38
+aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d, no conflict.
+MEASURED, `nice -n 15 npm test`, started 2:27 AM, 1,393.71 s: plan-values check passed, tsc 0, vitest 868
+files passed of 868; 12,875 tests passed, 0 failed, 6 expected fail, 52 skipped, 9 todo (12,942).
+HOW ALONE: no test, tsc, build or page ran beside it. I did read files beside it (rg and sed, a few seconds
+in all) and sent one mail (to the floors' builder). If that is not alone by the rule, say so and I run it again.
+MEASURED, `nice -n 15 npm run build` on the same scratch, after the run, alone: exit 0; 0 paths not relative,
+0 outside addresses that could be loaded.
+THROWN AWAY, both named: a whole run started 1:51 AM on scratch 122b1f526f471cbf519281b48e75023f444233af
+(962a2f18 + a8312ce7 + 431b041f), alone, 1,326 s: 3 files failed, 816 passed; 5 tests failed, 12,159 passed.
+The scratch was wrongly put together by me: it held my turn rev without RIDER 18 (54a2b72e), and the lead's
+word is "the three together or none". The 5 reds were tests/world/rider/painter.test.ts (3),
+double-turn.test.ts (1) and reduce-motion.test.ts (1). No fault of a rev; the run above replaces it.
+
+### The walls' union and ring-spot.test.ts l.179 (the lead's order of 2:49 AM)
+
+MEASURED on scratches never pushed (trial/t38 + ae70074c + DV34 a18fda51 + the contract's 155b71f2 + the
+rider's walls): with the rider's 73786902, ring-spot.test.ts 1 failed, 2 passed (expected y -0.2533, received
+0.0667); with the rider's b07b3c1d in its place (scratch 2bfa31cf501592ae7639a55a798a4cc356a70b17), 3 passed,
+the test untouched; the scene's folder and no-clock there: 61 files, 384 passed, 0 failed; tsc 0 lines.
+Neither my test nor my draw was wrong: the rider's aim had taken the room's lift, by the rider's own word,
+and the rider mended it. In those scratches three of the rider's own test files conflicted in the merge
+(tests/sim/rider/camera.test.ts, camera-shown.test.ts, camera-walls.test.ts); I took the rider's side of each,
+in the scratch alone. STATED: that is the rider's branch against t38, and nothing of mine.
+
+### An answer given beside this (the floors' builder, 2:40 AM)
+
+STATED, not run: the stand-in's inner face of a map's wall lies exactly at the bound (the spine at the bound
+less half the depth, the foot half the depth each way); the picture's camera is the rules' view of the tick
+before and of this tick, by the picture's alpha, where the model was shown both; the scale is the larger of
+the two fits. Their 2 px on the wide window is, by my reading, an alpha under 1 with the view moving in x.
+UNKNOWN: I did not measure their still.
+
+PICKS: 104 under src/scenes/level and tests/scenes/level by `node tools/picks.mjs` (101 before these revs: the
+filled hole, the chest's life, the going's tick); work/PICKS.md is not in a commit of mine.
+
+NOT DONE: the hole in the picture (the NEED above); a still of the take's ring; the gate's rev (wall-clip.ts
+l.95, the gate's stand-in, eventNotHeld); enemy_turn_hold_s from the data; BossFight.openIds (after J fills
+it); O722, O865, O922; the Skylord's block part.
+
+QUESTION: "the riders' view rule" in the lead's mail of 2:15 AM: I hold no order by that name. My pick: it
+asks nothing of the scene until a mail says what.
+
 ## SCENE 33 (the limit audit of the scene's tests) and the four answers mailed after rev 3 (written Dec 4, 1:50 AM MT by my clock; this section mended 1:50 AM)
 
 THE ORDERS: the lead's mails of Dec 4, 1:22 AM (rule 1: a test's time limit is a named number of milliseconds
