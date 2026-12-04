@@ -6,6 +6,34 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### O549 done, O79's look with the packs (Dec 4, 2026, 5:51 AM MT): no new rev
+
+Asked by the lead's mail of 5:48 AM MT on the map's rev 56 (c2684786). Nothing built; the report alone moves.
+LIMITS 1 `5163841a` stays as taken for t39 and no rev takes its place.
+
+O549 (STORE FORMS 1, SEAL ROW 1, BUY LOOKS 1, OUTFITTER LORD 1, STABLE STEPPER 1): DONE, on main; it waits on
+nothing. MEASURED on `9a934efe` (main 20f1bbd5 with my test files alone; the row's paths are the same on
+`origin/trial/tw` bc913752 and on `origin/main` 94be93b7 by `git diff --quiet`):
+- f4356525, 23fabd29, 6f65b0f3, bea2f479, 51f59bae, 4d28a3e3, 06a1e485: each an ancestor of `origin/main`.
+- The row's three reds are green in my whole run of 4:13 to 4:37 AM MT: `tests/ui/carry.test.ts` 8 passed, 2
+  skipped (the two that read `research/`, not checked out in my sparse clone); `tests/ui/carry-screen.test.ts`
+  5 of 5; `tests/ui/composed-paths.test.ts` 3 of 3; `store.test.ts` 16, `buy_confirm.test.ts` 14,
+  `outfitter.test.ts` 35, `stable.test.ts` 29, all passed.
+- The build's composed files of the four screens (store 180, buy_confirm 48, outfitter 21, stable 48: 297)
+  are each equal to the byte to their carried copies in `src/ui/layouts/` (`cmp`, none differs).
+- The map's UNKNOWN: `src/app/roads.ts` l.82 hands the Store its moments (`store.momentOf(view,
+  where.moments)`); l.77, 81, 83, 85 do so for Main, the Outfitter, the Stable and Buy confirm (read, G's file).
+- No file of the 24 of Main names the seal by a path (search of `src/ui/layouts/main_menu`: 0).
+- LIMITS 1 does not hold the row: it adds the time limit's line to those tests and nothing else.
+The finding stands: `dyes_item_achievement_locked_not_approved_sideways_phone_t150` holds no preview.
+
+O79, the one look on a build WITH the packs (the lead's mail of 4:46 AM MT): MEASURED by looking, the app built
+from `5163841a`, `dist/assets` holding the packs `ui`, `items`, `common`, `la1`: the kit's art draws; on the
+iPad at 150% the World map's fourth column of plaques is cut by the window's right edge beside its scroll bar
+(a map that pans), and on the sideways phone at 150% the Stable's bar is the top edge of the mutation panel's
+metal frame, cut by the list's window (a list that scrolls): both as composed, the pick stands. Still
+stand-in boxes there: the lands' pictures on the map and the mount in the Stable's stall.
+
 ### LIMITS 1 (Dec 4, 2026, 2:01 AM MT): every test file of the G2 screens sets a named time limit; for t39
 
 `8ded3bf0708af9530616eb7823dd0b8864e494b1` = O83 rev 2 (e79c5db9, the section below) + two commits, tests alone:
