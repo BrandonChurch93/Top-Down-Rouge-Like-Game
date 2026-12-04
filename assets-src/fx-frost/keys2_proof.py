@@ -2,7 +2,7 @@
 """THE KEYS OF TAKE 2, AS BUILT: two sheets of stills of the built game, the frost line's breath (fx-frost) and the
 steel line's pulse (fx-pulse), as the painters of src/world/effects lay them from the pack on the new rides.
 
-    python3 assets-src/fx-frost/keys2_proof.py <stills> "<the tree, in words>" [frost,pulse]
+    python3 assets-src/fx-frost/keys2_proof.py <stills> "<the tree, in words>" [frost,pulse|last]
 
 <stills>: the folder the still tool wrote with --keys, once as it is and once with --bare (src/world/effects/dev/
 still.mjs): the same ride, the same ticks, the same pictures, once with the shape shown to the scene by the dev page
@@ -36,7 +36,7 @@ WORKING = 'WORKING PICTURES: cut by script from the tool\'s files (GENERATED, gp
 LAID = 'THE SHAPES ARE STOOD IN BY THE DEV PAGE: no ride reaches the stages, so the page shows the scene the rules\' own shape (the data\'s numbers, no growth of the mount\'s power) in a copy of the list for one tick; the state of the rules is not written: NOBODY IS FROZEN AND NOBODY IS MOVED. Each stand-in is read back here from the DRAWN picture. '
 
 
-def stills_of(window):
+def stills_of(window, equal_ok=False):
     lay = json.load(open(os.path.join(KEYS, f'keys-{window}.json')))
     bare = json.load(open(os.path.join(KEYS, f'keys-{window}-bare.json')))
     assert lay['replay'] == bare['replay'] and lay['rideAs'] == bare['rideAs'] and str(lay['rideAs']).startswith('as recorded'), (lay['rideAs'], bare['rideAs'])
@@ -338,8 +338,108 @@ def pulse():
     json.dump(numbers, open(os.path.join(out, 'keys2-pulse-measured.json'), 'w'), indent=1)
 
 
+def last():
+    """THE BREATH'S LAST LISTED TICK (the lead, Dec 4, 2026, 4:00 PM MT: "the still of the breath's last listed tick").
+    The stills are the still tool's with `--after` set to the tick before the last listed one, the last listed one and the
+    tick after it. PROVED on the drawn stills: on the last listed tick the pair differs and the item's `keptUntil` is that
+    tick (the whole of the life); what changed lies inside the rules' sector and none of it at the fall; on the tick after
+    it nothing of the look is listed and the two stills are equal pixel for pixel."""
+    places = json.load(open(os.path.join(ROOT, 'src', 'world', 'effects', 'frost.json')))
+    keys = json.load(open(os.path.join(HERE, 'pieces', 'measured.json')))
+    mx, my = places['muzzleL']
+    most, fade = share('export const FROST = {', 'most'), share('export const FROST = {', 'fade')
+    fall_far = max(r['fallFarthestFromMuzzleL'] for r in keys['rows'])
+    rows = [row('DUSK KNIGHT: THE FROST LINE\'S BREATH ON ITS LAST LISTED TICK, AS BUILT (the part fx-frost): STILLS OF THE BUILT GAME, NOTHING LAID BY SCRIPT, AT THE GAME\'S SIZE AND AT 200 PERCENT.', size=40),
+            row(WORKING + f'THE TREE of the stills: {TREE}. ' + LAID
+                + 'ASKED (the lead, Dec 4, 2026, 4:00 PM MT): "the still of the breath\'s last listed tick". THE SCENE lists a kept shape on its own tick and the kept ticks after it and names the last of them on the item (`keptUntil`, kit/REQUESTS.md R94); '
+                + f'the painter counts the life by it, so that tick is the whole of the life: THE TAIL ALONE, at {most} less {fade} of it ({most * (1 - fade):.3f} of the key\'s own paint), WITH NO FALL (src/world/effects/mutations.ts, `frostBreath`; held by tests/world/effects/keys.test.ts). '
+                + 'THE TAIL IS THE FAR PART OF THE FAN: at half the cone\'s length nothing of it is left (the span read there on the stills is 0.00), at the far end it spans the sector as before. Before the mend of this rev the painter laid nothing on that tick, so the last listed tick was an empty one. '
+                + f'ON THE STILLS a pixel counts as changed where its three channels differ by more than {SEEN} of 765 in sum from the still of the same tick with nothing laid; under it the count of pixels that differ at all is said too. ' + STATUS, size=24)]
+    numbers = {}
+    for window, title in WINDOWS:
+        got, replay = stills_of(window, equal_ok=True)
+        for what, name, stage in STAGES:
+            _, length, deg, _ = setting(name)
+            half = math.radians(deg) / 2
+            for (w, at), pairs in sorted(got.items(), key=lambda x: x[0][1]):
+                if w != what:
+                    continue
+                pairs = sorted(pairs, key=lambda p: p[0]['after'])
+                assert len(pairs) == 3, (window, what, at, 'three moments wanted: before the last listed tick, on it, after it')
+                cells, said = [], []
+                for i, (s, b) in enumerate(pairs):
+                    a, c = (Image.open(os.path.join(KEYS, os.path.basename(x['file']))).convert('RGB') for x in (s, b))
+                    ch = change(a, c).sum(axis=2)
+                    differ = int((ch > 0).sum())
+                    d = ch > SEEN
+                    listed = [x for x in s['shapes'] if x['look'] == 'mutation_frost' and x['shape'] == 'sector']
+                    k = s['rider']['pxPerL']
+                    side = s['riderAtLay']['facing']
+                    if i < 2:
+                        assert listed and differ > 0, (s['file'], 'the breath is listed and the two stills are equal pixel for pixel, or it is not listed')
+                        sh = listed[-1]
+                        assert abs(sh['sizeL'] - length) < 1e-9
+                        cx, cy = sh['px'], sh['py']
+                        t, counted = life_of(s, sh)
+                        if i == 1:
+                            assert sh.get('keptUntil') == s['tick'] and abs(t - 1) < 1e-9, (s['file'], 'the middle still is not of the last listed tick', sh.get('keptUntil'), s['tick'])
+                        xx, yy, far, ang = polar(d, cx, cy)
+                        off = np.abs((ang - (0 if side == 1 else 180) + 180) % 360 - 180)
+                        ux, uy = cx + side * mx * k, cy + my * k
+                        if 'p2x' in sh and math.hypot(sh['p2x'] - cx, sh['p2y'] - cy) > 0.01:
+                            ux, uy = sh['p2x'], sh['p2y']
+                        inside = (far <= length * k + EDGE) & (off <= math.degrees(half) + math.degrees(EDGE / max(1.0, length * k)) + 0.5)
+                        near_inside = far <= EDGE * 2
+                        at_fall = (np.hypot(xx - ux, yy - uy) <= fall_far * k + EDGE) & ~inside & ~near_inside
+                        outside = int((~inside & ~near_inside).sum())
+                        n = int(d.sum())
+                        assert n > 0, (s['file'], 'no breath is seen on the still')
+                        strength = float(ch[d].mean())
+                        if i == 1:
+                            # the last listed tick: the tail alone: nothing outside the sector at all, so nothing at the fall
+                            assert outside == 0 and int(at_fall.sum()) == 0, (s['file'], 'paint outside the sector on the last listed tick', outside)
+                            spans = []
+                            for lo, hi in BANDS:
+                                band = inside & (far >= lo * length * k) & (far <= hi * length * k)
+                                bins = np.zeros(int(round(deg / BIN)), bool)
+                                rel = (ang[band] - (0 if side == 1 else 180) + 180) % 360 - 180 + deg / 2
+                                bins[np.clip((rel / BIN).astype(int), 0, len(bins) - 1)] = True
+                                spans.append(float(bins.mean()))
+                            said.append(f'+{s["after"]}, THE LAST LISTED TICK (the item\'s `keptUntil` is this tick {s["tick"]}; t {t:.2f}): the two stills differ in {differ} px, {n} px changed by more than {SEEN}, their mean change {strength:.0f} of 765; '
+                                        f'OUTSIDE THE SECTOR 0 px, AT THE FALL 0 px; the farthest of it {float(far[inside].max()) / k:.2f} L from the knight\'s place (the rule\'s reach {length} L); span at half the length {spans[0]:.2f}, at the far end {spans[1]:.2f}')
+                        else:
+                            said.append(f'+{s["after"]} (t {t:.2f}): the two stills differ in {differ} px, {n} px changed by more than {SEEN}, their mean change {strength:.0f} of 765; outside the sector {outside} px, all of them at the fall ({int(at_fall.sum())} px)')
+                            assert outside == int(at_fall.sum()), (s['file'], 'paint outside the sector beyond the fall')
+                        mid = cx + side * length * k / 2
+                        far_x = cx + side * length * k * 0.75   # the tail is the far part of the fan: the enlarged cell is cut about it
+                    else:
+                        # the tick after the last listed one: nothing of the look listed, and the two stills are one picture
+                        assert not listed, (s['file'], 'the breath is listed after its last listed tick')
+                        assert differ == 0, (s['file'], 'the stills of the tick after the last listed one differ', differ)
+                        said.append(f'+{s["after"]}, THE TICK AFTER: nothing of the look is listed and the two stills are EQUAL PIXEL FOR PIXEL (0 px differ)')
+                    cells.append((a, c, mid, cy, s['after']))
+                numbers[f'{window} {what} {"right" if side == 1 else "left"} @{at}'] = said
+                wide = min(int(length * k + 2.4 * k), 440)
+                tall = min(int(2 * length * k * math.sin(half) + 2.2 * k), 420)   # five cells a row on a sheet of 2400
+                rows.append(row(f'{title}, {stage} ({length} L, {deg} degrees, `{name}`), THE KNIGHT FACING {"RIGHT" if side == 1 else "LEFT"}, laid at tick {at} of {replay}; one L is {k:.1f} px. MEASURED on the stills, each against the same tick with nothing laid: '
+                                + ' | '.join(said) + '. Left to right: the tick before the last listed one, THE LAST LISTED TICK, the same tick with nothing laid, the tick after it, and the far part of the last listed tick at 200 percent (enlarged: not the game\'s size).',
+                                [cell(about(cells[0][0], cells[0][2], cells[0][3], wide, tall), f'+{cells[0][4]}'),
+                                 cell(about(cells[1][0], cells[1][2], cells[1][3], wide, tall), f'+{cells[1][4]}, THE LAST LISTED TICK'),
+                                 cell(about(cells[1][1], cells[1][2], cells[1][3], wide, tall), f'+{cells[1][4]}, NOTHING LAID'),
+                                 cell(about(cells[2][0], cells[2][2], cells[2][3], wide, tall), f'+{cells[2][4]}, LISTED NO MORE'),
+                                 cell(about(cells[1][0], far_x, cells[1][3], wide // 2 + 20, tall // 2 + 20), f'+{cells[1][4]}, 200 percent, the far part', 2)], size=20))
+    rows.append(row('WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, by kind; no number given): (1) LEGIBILITY: on its last listed tick the breath is hardly there: a pale film a fresh eye would not name as breath without the ticks before it; at the game\'s speed it is one sixtieth of a second and is not seen as a picture of its own, only as the breath not ending on a cut. '
+                    '(2) MOTION: the breath still ends at once after it: from a faint tail to nothing in one tick. (3) PLACE: with the fall gone the tail stands off the muzzle: for that one tick the mist is not joined to the horse. '
+                    'MY PICK: it stands; when the scene keeps a line\'s sector as long as a line\'s circle (the lead\'s ruling of 4:00 PM MT) the same picture falls on the last tick of the longer life, and the painter follows `keptUntil` with no change.', size=22))
+    out = os.path.join(HERE, 'proof')
+    finish(rows, out, 'Dusk Knight - The frost breath on its last listed tick the tail alone and the tick after it stills of the game upright phone and wide 100 and 200 percent')
+    json.dump(numbers, open(os.path.join(out, 'keys2-frost-last-measured.json'), 'w'), indent=1)
+
+
 if __name__ == '__main__':
     if 'frost' in ASKED:
         frost()
     if 'pulse' in ASKED:
         pulse()
+    if 'last' in ASKED:
+        last()
