@@ -3,7 +3,9 @@
 // the rules sent". An arm is a weapon in one form under the word the pairing names it by: a weapon's own id,
 // its evolved id (the armoury's row, `Evolved ID`), a fusion's id. The ride is the bed's rider who steers
 // every tick, on the real modules, with the arm in the build from the start at the rank cap, as
-// tests/sound/hunt.ts carries the Hunt. No number of the game is typed here.
+// tests/sound/hunt.ts carries the Hunt. A weapon, and the base of an evolved one, is the run's starter, so the
+// run's start says it carried as a run's does; a fusion is no starter, it is known by its first hit. No number
+// of the game is typed here.
 import { fusions, settingNumber, weapons as weaponRows } from '../../src/data/index';
 import { buildModules, createSim, ticksOf } from '../../src/sim/index';
 import type { Modules, RunStart, SimEvent, Slot, WeaponsModule } from '../../src/sim/index';
@@ -67,10 +69,11 @@ function carrying(arm: Arm): WeaponsModule {
 export function armRide(arm: Arm, seconds: number = level.lengthS): ArmRide {
   const modules: Modules = { ...buildModules(), weapons: carrying(arm) };
   const seed = BED_SEEDS[0];
-  const sim = createSim(start, seed, 'computer', modules);
+  const begun: RunStart = arm.form === 'fusion' ? start : { ...start, loadout: { ...start.loadout, starter: arm.item } };
+  const sim = createSim(begun, seed, 'computer', modules);
   const rider = new EveryTickRider(seed);
   const cap = ticksOf(seconds);
-  const out: ArmRide = { arm, start, events: [], ticks: 0, end: null };
+  const out: ArmRide = { arm, start: begun, events: [], ticks: 0, end: null };
   // The build is laid in the module's init, where the rules say no `evolved`: the ride says it for them, as
   // the rules do at an evolution (src/sim/weapons/recipes.ts, applyRecipe: the slot keeps the base weapon's id
   // with form 'evolved', and the event names what it became).

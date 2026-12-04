@@ -19,7 +19,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../src/data/index';
-import { KEY_JOIN, cuesOf, newMemory, pairing, signalsOf } from '../../src/sound/index';
+import { KEY_JOIN, cuesOf, newMemory, pairing, signalsOf, signalsOfStart } from '../../src/sound/index';
 import { readerOf } from '../../src/sound/match';
 import { mutationId } from '../../src/sim/weapons/frame';
 import type { Pair, Signal } from '../../src/sound/index';
@@ -56,7 +56,7 @@ interface Ridden {
 /** The signals of a ride, as a run's are made. `keep` strikes events out (the red control). */
 function signalsOfRide(ride: ArmRide, keep: (event: SimEvent) => boolean = () => true): Signal[] {
   const memory = newMemory(ride.start);
-  const out: Signal[] = [];
+  const out: Signal[] = signalsOfStart(memory, ride.start);
   for (const event of ride.events) {
     const signals = signalsOf(event, memory);
     if (keep(event)) out.push(...signals);
@@ -95,7 +95,8 @@ describe('the weapons as the sound hears them on a ride', () => {
     expect(new Set(words).size).toBe(words.length);
     expect([...named].filter((word) => !words.includes(word))).toEqual([]);
     for (const one of ridden) {
-      expect(one.ride.start).toBe(start);
+      expect(one.ride.start.level, one.arm.word).toBe(start.level);
+      expect(one.ride.start.loadout.starter, one.arm.word).toBe(one.arm.form === 'fusion' ? start.loadout.starter : one.arm.item);
       expect(one.ride.end, one.arm.word).toBeNull();
       expect(one.lines.length, one.arm.word).toBeGreaterThan(0);
     }
@@ -110,11 +111,15 @@ describe('the weapons as the sound hears them on a ride', () => {
       const fired = one.ride.events.filter((event) => event.type === 'weaponFired' && event.weapon === one.arm.item);
       for (const event of fired) if (event.type === 'weaponFired' && event.form !== 'evolved') faults.push(`${one.arm.word}: a beat ${event.beat} of form ${event.form}`);
       const ofWeapon = one.signals.filter((signal) => OF_A_WEAPON.includes(signal.trigger));
-      // The evolution itself lays the base down, once; nothing else names the base.
-      const asBase = ofWeapon.filter((signal) => wordOf(signal.key) === one.arm.item && signal.trigger !== 'weaponLaidDown');
+      // The run begins with the base in hand and the evolution lays it down, each once; nothing else names the base.
+      const asBase = ofWeapon.filter((signal) => wordOf(signal.key) === one.arm.item && signal.trigger !== 'weaponLaidDown' && signal.trigger !== 'weaponCarried');
       if (asBase.length > 0) faults.push(`${one.arm.word}: ${asBase.length} signals name its base ${one.arm.item}, the first ${asBase[0]!.trigger} ${asBase[0]!.key}`);
-      const laid = ofWeapon.filter((signal) => signal.trigger === 'weaponLaidDown').map((signal) => signal.key);
-      if (laid.join() !== one.arm.item) faults.push(`${one.arm.word}: laid down are [${laid.join(', ')}], not its base ${one.arm.item} once`);
+      for (const trigger of ['weaponCarried', 'weaponLaidDown']) {
+        const told = ofWeapon.filter((signal) => signal.trigger === trigger && signal.key === one.arm.item).length;
+        if (told !== [one.arm.item].length) faults.push(`${one.arm.word}: ${trigger} ${one.arm.item} is said ${told} times, not once`);
+      }
+      const carried = ofWeapon.filter((signal) => signal.trigger === 'weaponCarried' && signal.key === one.arm.word).length;
+      if (carried !== [one.arm.word].length) faults.push(`${one.arm.word}: weaponCarried ${one.arm.word} is said ${carried} times, not once`);
       const asItself = ofWeapon.filter((signal) => signal.trigger === 'weaponFired' && wordOf(signal.key) === one.arm.word).length;
       if (asItself !== fired.length) faults.push(`${one.arm.word}: ${fired.length} beats of the weapon, ${asItself} heard by its evolved id`);
     }
