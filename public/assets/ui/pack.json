@@ -284,8 +284,8 @@
     },
     {
       "file": "kit/bar.boss.track.well.png",
-      "bytes": 1326,
-      "sha256": "b6388278c511123fe2bd9115c215bd1e9a0fb979ffb7f8320df6df3c5069c41f",
+      "bytes": 1318,
+      "sha256": "c5f6b803c04d76412b90c4429c319939ffc7d6504a1b51ce797f00d621439e14",
       "hold": "run"
     },
     {
@@ -1154,8 +1154,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 137908,
-      "sha256": "12f28e27181420f059dfadd70f664cae3b1d575fb1b074d1957c941ef649604e"
+      "bytes": 137987,
+      "sha256": "fbc8121db91337375ecbe2a04795ad50233ff37c1aebfc24de886ee1b575b0f1"
     },
     {
       "file": "kit/ring.medallion.png",

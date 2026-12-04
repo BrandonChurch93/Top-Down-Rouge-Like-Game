@@ -465,7 +465,7 @@
       "way": 3,
       "well": [
         41,
-        15,
+        16,
         42,
         17
       ],
@@ -474,6 +474,12 @@
         47
       ],
       "status": "not judged",
+      "well_record": [
+        41,
+        15,
+        42,
+        17
+      ],
       "well_mask": "kit/bar.boss.track.well.png",
       "from": "assets-src/ui-kit/original/redraw/bar.boss.track.track.png",
       "asked_by": [
