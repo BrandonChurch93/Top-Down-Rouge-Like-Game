@@ -23,10 +23,12 @@ import { shotsEnded } from './skirmisher';
 import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
-import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, snagsWhereShotsEnd } from './landrule';
+import { carriesSnags, cinderFall, claimBile, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { classOrNone, marked } from './reads';
+import { onPost, outward, postOf } from './post';
+import type { Post } from './post';
 import { inSummonGrace, isSummon } from './summoner';
 
 export { CARD_READS, bodyDef, bodyId, cardDef, gaitSpeed, measure } from './bodies';
@@ -617,6 +619,24 @@ function unlink(state: State, by: number, targets?: readonly Enemy[]): void {
   }
 }
 
+/**
+ * A body dies: the snap of its links, then the cards its death plays (Hand.died: a Split, a Dead Fuse),
+ * before its hand lets it go.
+ * The snap (SOUND.md E087, "A banner bearer falls and its links snap": "Every link from the bearer to its
+ * pack breaks, then the bearer falls"; the contract's beat `linksSnap`): said once, the body's own, when a
+ * body other than itself is still linked to it on this tick. A link that ran out is none; a removal is no
+ * fall and comes not this way. The second hand says the snap of a link that ends while its caster lives
+ * (agreed with its agent by mail, Dec 3, 2026, 1:15 PM MT).
+ * PICK (SOUND.md l.474 names the links "from the bearer to its pack" and not the bearer's own): a body
+ * that linked itself alone and no other snaps nothing; drop `o.id !== e.id` below to count its own.
+ */
+function dies(state: State, ctx: Ctx, e: Enemy, weapon: DataId | null): void {
+  const tick = state.clock.tick;
+  const linked = (o: Enemy): boolean => o.owner === 'enemies' && !o.gone && o.id !== e.id && aiOf(o).rallyBy === e.id && tick < aiOf(o).rallyUntil;
+  if (state.enemies.some(linked)) ctx.emit({ type: 'enemyBeat', id: e.id, body: e.body, beat: 'linksSnap' });
+  handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), weapon);
+}
+
 function rallied(state: State, ai: Ai): boolean {
   return state.clock.tick < ai.rallyUntil;
 }
@@ -677,17 +697,24 @@ const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedEl
  * a planted tell, damage still lands but the feet and locked geometry do not move", l.28) and in the travel
  * of a lane ("Ignore external push during authored strike travel", l.28); a body a hand plays, where its
  * hand says so (Hand.planted).
- * PICK (l.28 names the planted tell and the strike's travel, and no strike that stands): a cone's strike of a
- * body that is no elite takes its push as before; the cone lies where it was laid. To undo: `st !== 'recover'`.
+ * A strike that stands is planted as well (the manager's BUILD-31, item 7 (f), Dec 3, 2026, 12:23 PM MT:
+ * "zero push in a pose written planted, for every class"; BALANCE-build.md l.112, "A pose written as planted
+ * has zero movement"; ENEMIES-behaviours.md l.84, "heel planted", "Feet do not lunge"; l.171, "without moving
+ * the feet anchor"): the cone lies where it was laid and the body stays under it. The Recovery is no such
+ * pose (l.85, "Ordinary knockback and no extra damage").
+ * PICK (BUILD-31 item 7 (f) reads the wind-up by l.83, "W1 halts lead foot", as not planted, with the table's
+ * push; l.36 says "the body stays planted for the tell", and the manager's BUILD-26 point 3 built it so): the
+ * tell stays planted, as l.36 and the code had it; the lead put l.36 against l.83 to the manager (12:37 PM
+ * MT). To undo: `ai.st === 'strike'` on the last line.
  */
-function planted(ctx: Ctx, e: Enemy): boolean {
+function planted(e: Enemy): boolean {
   if (e.owner !== 'enemies') return false;
   const ai = aiOf(e);
   if (ai.st !== 'tell' && ai.st !== 'strike') return false;
   if (isElite(e)) return true;
   const hand = handOf(e);
   if (hand) return hand.planted?.(e) ?? false;
-  return ai.st === 'tell' || bodyDef(ctx.data, e.body, e.form).cards[ai.card]?.kind === 'lane';
+  return true;
 }
 
 /**
@@ -720,16 +747,16 @@ function shareOf(state: State, ctx: Ctx, e: Enemy): number {
   // A part stands where it was planted (contract 3A3; ENEMIES-elites.md l.538, "stationary"): no push moves it.
   if (e.form === 'giant' || e.form === 'boss' || e.form === 'part') return 0;
   if (e.form === 'namedElite') {
-    if (planted(ctx, e)) return planNumber('named_elite_push_share_planted');
+    if (planted(e)) return planNumber('named_elite_push_share_planted');
     if (e.owner !== 'enemies' || aiOf(e).st !== 'recover') return planNumber('named_elite_push_share_moving');
     const table = planNumber('named_elite_push_share_named_recovery');
     const heading = eliteCardInPlay(ctx, e);
     const card = heading === null ? null : recoveryPushOf(heading);
     return card === null ? table : Math.min(table, card);
   }
-  if (e.form === 'elite') return planted(ctx, e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
+  if (e.form === 'elite') return planted(e) ? planNumber('other_elite_push_share_planted') : planNumber('other_elite_push_share_most');
   // "A pose written as planted has zero movement" (BALANCE-build.md l.112).
-  if (planted(ctx, e)) return 0;
+  if (planted(e)) return 0;
   const own = e.hpClass === 'Heavy' ? planNumber('heavy_regular_push_share') : 1;
   // A rally whose card caps the push of the bodies it links (ENEMIES-elites.md l.45, "0.50x push cap on linked
   // regulars while linked"): the lower of the class's share and the cap, once (BALANCE-build.md l.112).
@@ -1016,7 +1043,7 @@ function takePush(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): v
   if (!shared.push) return;
   // Then the clip (BALANCE-build.md l.112): along its own line, stopped at the wall of a locked ring and at
   // a solid of the field.
-  const share = (planted(ctx, e) ? shareOf(state, ctx, e) : 1) * clipShare(state, e, shared.push, solids);
+  const share = (planted(e) ? shareOf(state, ctx, e) : 1) * clipShare(state, e, shared.push, solids);
   e.pos = { x: e.pos.x + shared.push.x * share, y: e.pos.y + shared.push.y * share };
   delete shared.push;
 }
@@ -1066,10 +1093,68 @@ function runLane(ctx: Ctx, e: Enemy, solids: readonly Solid[]): void {
   e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, e.vel.x * dt, e.vel.y * dt);
 }
 
+/**
+ * A guard between its attacks (LA8-dawnreach-terrace.md l.170): "called guards do not run at the rider.
+ * They take posts"; they "walk to their posts at their normal gait; a guard whose post lies within 2 L of
+ * the knight waits where it is until the post is clear". On its post it stands and faces outward (l.171).
+ * PICK (l.170 does not say when a walk has reached its post): the tick the post lies within one tick of
+ * the body's stride and the way to it is free, the body is set on the post's very point; a body the crowd,
+ * a push or its own card moved off it walks back the same way. To undo: `reach` below.
+ * PICK (l.170 names no facing for a guard that walks or waits): walking, it faces the way it walks;
+ * waiting, it faces as it did. To undo: the two lines that write `ai.fx`.
+ */
+function toPost(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly Solid[], post: Post): void {
+  const ai = aiOf(e);
+  const dt = 1 / ctx.data.stepHz;
+  e.vel = { x: 0, y: 0 };
+  if (onPost(e, post)) {
+    ai.fx = post.face.x;
+    ai.fy = post.face.y;
+    return;
+  }
+  const d = dist(e.pos, post);
+  const reach = speedOf(state, ctx, e, def) * dt;
+  const was = e.pos;
+  if (d <= reach) {
+    // The last step: onto the point itself where nothing stands in the way (the post is clear of solids by
+    // the addendum's rule 2); the knight near the post does not stop a step this short.
+    if (clipShare(state, e, { x: post.x - was.x, y: post.y - was.y }, solids) < 1) return;
+    e.pos = { x: post.x, y: post.y };
+    ai.fx = post.face.x;
+    ai.fy = post.face.y;
+  } else {
+    // "waits where it is until the post is clear".
+    if (!post.clear) return;
+    const way = wayRound(solids, e, ai, post, (post.x - was.x) / d, (post.y - was.y) / d, d);
+    e.pos = moveRound(solids, was.x, was.y, e.radius, way.x * reach, way.y * reach);
+    ai.fx = way.x;
+    ai.fy = way.y;
+  }
+  e.vel = { x: (e.pos.x - was.x) / dt, y: (e.pos.y - was.y) / dt };
+}
+
+/**
+ * True when a guard may begin a card where it stands (LA8-dawnreach-terrace.md l.170, "A guard starts no
+ * tell while walking to a post"; l.171, "guards on their posts ... use their own attacks only outward"); a
+ * body with no post always may.
+ * PICK (l.170 speaks of a guard that walks, not of one that waits off its post): a guard that is not on its
+ * post begins no tell, walking or waiting; "a tell already running when the square re-forms finishes where
+ * it was locked" (l.170) is the card under way, which this does not touch. To undo: `onPost` here.
+ */
+function postLets(e: Enemy, dx: number, dy: number): boolean {
+  const post = postOf(e);
+  return !post || (onPost(e, post) && outward(post, dx, dy));
+}
+
 /** Pursuit at the body's gait: the motion of a body between its attacks. */
 function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly Solid[]): void {
   const ai = aiOf(e);
   const dt = 1 / ctx.data.stepHz;
+  const post = postOf(e);
+  if (post) {
+    toPost(state, ctx, e, def, solids, post);
+    return;
+  }
   const to = goal(state, e, def);
   const d = dist(e.pos, to);
   const reach = ai.wait === 1 ? 0 : speedOf(state, ctx, e, def) * dt;
@@ -1254,6 +1339,8 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
       }
       const dir = aim(state, e, next, false, solids);
       if (!dir) continue;
+      // A guard of a square: from its post, and outward alone (./post.ts).
+      if (!postLets(e, dir.x, dir.y)) continue;
       // The land's place, asked last: a body that is refused goes on in pursuit ("Waiting bodies continue
       // to reposition", l.38).
       if (!takePlace(state, ctx, e, !next.mark, () => cardLaid(state, ctx, e, next, dir))) continue;
@@ -1327,6 +1414,9 @@ export function hostOf(state: State, ctx: Ctx): Host {
   const host: Host = {
     mayStart(e: Enemy): boolean {
       if (!graceOver(state, ctx, e) || !onScreen(state, e) || heldBack(state, e)) return false;
+      // A guard of a square (./post.ts): a hand's card begins on its post alone, while the knight is on the
+      // outward side of it (the hand locks its own bearing after: the knight's side stands for it).
+      if (!postLets(e, state.rider.pos.x - e.pos.x, state.rider.pos.y - e.pos.y)) return false;
       // The second hand before it asks `place`: its card begins only while a place of the land is free, and
       // its body holds one by its stage (holdsPlace). Every other hand asks `place` itself.
       if (!byStage(e)) return true;
@@ -1340,6 +1430,10 @@ export function hostOf(state: State, ctx: Ctx): Host {
     room: (_e: Enemy | null, laid: readonly Laid[]): boolean => roomFor(state, ctx, laid),
     hold: (e: Enemy, laid: readonly Laid[]): boolean => wayFree(state, ctx, e, laid),
     follow: (e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null => followUp(state, ctx, e, [init])?.[0] ?? null,
+    rest: (e: Enemy, hazard: Hazard): void => {
+      const rule = hazard.own['rule'];
+      if (typeof rule === 'string') restSite(state, ctx, e, rule, hazard.card, hazard.shape, hazard.endAt, hazard.id);
+    },
     cast: (e: Enemy, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null => followUp(state, ctx, e, inits),
     ended: (e: Enemy, end: RuleEnd): void => rulesEnded(state, ctx, host, e, end),
     free: (e: Enemy): void => freePlace(e),
@@ -1407,6 +1501,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
       }
       return child;
     },
+    small: (e: Enemy): boolean => e.owner === 'enemies' && aiOf(e).small === 1,
     hurt(target: Enemy, cls: DamageClass, _by: Enemy | null): boolean {
       // A part is broken by the rider alone (ENEMIES-elites.md l.540, "if the rider destroys the planted
       // Chime-Staff"): another body's blast leaves it.
@@ -1464,7 +1559,7 @@ function paysNothing(e: Enemy): boolean {
 function fall(state: State, ctx: Ctx, e: Enemy, died: boolean): void {
   if (e.gone) return;
   e.hp = 0;
-  if (died) handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), null);
+  if (died) dies(state, ctx, e, null);
   leave(state, ctx, e);
   // Cinder Fall (l.590): "Death from an ally blast may start one only if it is a real gameplay death".
   if (died) {
@@ -1545,6 +1640,11 @@ function separate(ctx: Ctx, bodies: Enemy[]): void {
     ai.wait = len > most ? 1 : 0;
     // A body in a tell, a strike or a recovery is anchored; so is a stampede body, which keeps its lane.
     if (ai.st !== 'move' || ai.lane === 1 || len === 0) continue;
+    // PICK (LA8-dawnreach-terrace.md l.170 to l.173 name no crowd round a post): a guard that stands on its
+    // post is anchored there, as a body in a card is, so that the square holds its shape; the bodies round
+    // it give way. To undo: this line.
+    const post = postOf(e);
+    if (post && onPost(e, post)) continue;
     const k = Math.min(len, most) / len;
     e.pos = { x: e.pos.x + px[i]! * k, y: e.pos.y + py[i]! * k };
   }
@@ -1702,7 +1802,10 @@ export const enemies: EnemiesModule = {
       // A part leaves with its holder alone (contract 3A3), never by the far removal.
       if (e.owner !== 'enemies' || e.gone || isPart(e)) continue;
       const ai = aiOf(e);
-      if (ai.st !== 'move' || pastEdge(state, e.pos, e.radius) <= margin) {
+      // PICK (ENEMIES-behaviours.md l.29 removes a body the riding knight left behind; the Hierarch's card
+      // names no guard that leaves): a guard that has a post is not left behind, however far past the edge
+      // its post lies, and its count does not run. To undo: `postOf(e) !== undefined` here.
+      if (ai.st !== 'move' || postOf(e) !== undefined || pastEdge(state, e.pos, e.radius) <= margin) {
         ai.far = -1;
         continue;
       }
@@ -1848,8 +1951,9 @@ export const enemies: EnemiesModule = {
     // (Host.escape), so a kill asked of it does nothing. To undo: this line.
     if (e.owner === 'enemies' && isPart(e)) return;
     e.hp = 0;
-    // The cards a death plays (a Split, a Dead Fuse), before the body's hand lets it go.
-    handOf(e)?.died?.(state, ctx, e, hostOf(state, ctx), weapon);
+    // The snap of its links and the cards a death plays (a Split, a Dead Fuse), before the body's hand lets
+    // it go.
+    dies(state, ctx, e, weapon);
     leave(state, ctx, e);
     // Cinder Fall (l.583): "On an actual lethal hit ... once per corpse at its final feet", after the body
     // let go of what was its own; a removal never comes this way.

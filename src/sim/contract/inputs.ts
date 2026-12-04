@@ -51,8 +51,20 @@ export type InputBody =
   /** The window rule's freeze and its end (LR515 (h)). */
   | { type: 'freeze' }
   | { type: 'thaw' }
-  /** The page went to the background or stalled (pause_on_focus_loss): Pause, with its own checkpoint. */
+  /**
+   * The page went out of sight (the tab hidden, the app in the background): Pause and the checkpoint
+   * `background`, every time, whatever `pause_on_focus_loss` says (exact-rules l.195, I6; l.121, H2;
+   * GAME-PLAN-settings.md l.56 "backgrounding always saves and pauses").
+   */
   | { type: 'background' }
+  /**
+   * The page is still seen and lost the focus, or a frame stalled (the accumulator's `stalled`): where
+   * `pause_on_focus_loss` is on it is the input `pause` to the letter (Pause, and Pause's checkpoint if none
+   * stood); where the switch is off it does nothing (exact-rules l.195, I6; BALANCE-feel.md l.412). The
+   * loop reads the switch from the data. The stale input of I6 ("always clear stale input") is the page's
+   * to clear, with a `steer` at rest: this input moves no stick.
+   */
+  | { type: 'focusLost' }
   /**
    * The window's logical camera rectangle changed, in thousandths of L (whole numbers), at 1.00x. See
    * RunStart.view. `hudTop` is the top HUD strip of that window in the same unit (work/CAMERA.md); absent is 0.

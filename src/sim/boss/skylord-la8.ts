@@ -43,7 +43,7 @@
 // - The head as a solid (l.141 "solid"): only the field writes solids (the role's own WAITS, skylord.ts), so
 //   the head stops nobody yet. Nothing of this file changes when it does.
 // - The headless poses (l.143) and the hand's picture (l.141): the picture's.
-import type { BossFight, Ctx, Json } from '../contract/index';
+import type { BossFight, Ctx, Enemy, Json, Vec } from '../contract/index';
 import { CLOCKWISE, rightOf } from '../contract/index';
 import { rad } from './kit';
 import { chord, dist, laySignOwn, signOwn } from './role';
@@ -83,6 +83,19 @@ export function diameter(ctx: Ctx, fight: BossFight, steps: number): Lane | null
   const ring = fight.ring;
   if (!ring) return null;
   return chord(ring, ring, SOUTH + CLOCKWISE * steps * rad(ctx.data.number('seraph.dive_step_deg')));
+}
+
+/**
+ * Where the Seraph stands to reach for its head: the head's own place, or, where that lies nearer the ring's
+ * wall than its body's radius, the place on the line from the ring's middle to the head that far inside
+ * the wall (the same hold the role's own step puts on its body, role.ts, holdInRing).
+ */
+function overHead(fight: BossFight, body: Enemy, head: Vec): Vec {
+  const ring = fight.ring;
+  const out = ring ? dist(head, ring) : 0;
+  const most = ring ? ring.r - body.radius : 0;
+  if (ring && out > most && out > 0) return { x: ring.x + ((head.x - ring.x) / out) * most + 0, y: ring.y + ((head.y - ring.y) / out) * most + 0 };
+  return { x: head.x + 0, y: head.y + 0 };
 }
 
 /** Keep the Head, for the Skylord's role: `skylord(frame, [keepTheHead()])`. */
@@ -147,12 +160,18 @@ export function keepTheHead(): Signature<SkylordSeams> {
        * PICK (l.142 "within ... of the head" names no point of either): the knight's middle from the head's
        * middle, that far or nearer.
        * PICK (l.142 "it hovers low over the head"): it stands at the head's own place.
+       * PICK (l.142 "it hovers low over the head", where the head lies nearer the ring's wall than the
+       * Seraph's body can stand: the head falls where the knight stood, and his body is the smaller): it
+       * stands at the place nearest the head that the ring lets its body stand on (`overHead`). The role
+       * comes to the place it is given and stands only once it is there (beat.ts, stand), and the ring holds
+       * its body its own radius inside the wall, so a place beyond that is never reached and the fight
+       * would hang there (MEASURED Dec 3, 2026 on the roles' M9, tests/sim/boss/m9-roles.test.ts).
        * PICK (l.142 names no fate of a head that lies when a Head Drop comes round, which a Rise again in
        * the flight after a Head Drop or soon after a reach brings about): there is one head (l.142 "a new
        * head forms" only when the old one's life ends), so the head on the floor is lifted for the drop,
        * with no reach: the reach is earned in the rest after a Head Drop and nowhere else.
        */
-      before(state, ctx, fight, _body, attack) {
+      before(state, ctx, fight, body, attack) {
         const own = headOwn(fight);
         const blocks = skylordOwn(fight).blocks;
         if (attack === 'drop') {
@@ -164,7 +183,7 @@ export function keepTheHead(): Signature<SkylordSeams> {
         if (!head) return null;
         if (dist(state.rider.pos, head) <= ctx.data.number('seraph.guard_range_L')) {
           own.reached = head.id;
-          return { openS: ctx.data.number('seraph.reach_open_s'), at: { x: head.x + 0, y: head.y + 0 } };
+          return { openS: ctx.data.number('seraph.reach_open_s'), at: overHead(fight, body, head) };
         }
         return { take: head.id };
       },

@@ -42,7 +42,8 @@ import type { KeyGround } from './inputs/keyboard';
 import { TouchStick, stickZoneTop } from './inputs/touch';
 import { touchStickRadiusPt } from './open';
 import { createLevelScene } from './scene';
-import type { Saves } from './save/index';
+import { watchPageHidden } from './save/index';
+import type { Saved, Saves } from './save/index';
 import { choicesOf } from './store';
 import { failedPacks, WorldBoot } from './world';
 import type { TakesFlashing, TakesQuality, WorldReport } from './world';
@@ -458,14 +459,32 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     stick.end();
     core.steer(0, 0);
   };
-  /** The window lost the keyboard: no keyup will come for a key that is down, so no key is held any more. */
-  const onBlur = (): void => { keys.clear(); steerFromKeys(); };
-  /** The game went out of sight (the page hidden, the phone's pause): no key is held, and the rules are told. */
-  const toBackground = (): void => {
-    onBlur();
-    if (core.data.on('pause_on_focus_loss')) core.press({ type: 'background' });
+  /** No key, finger or stick is held any more ("always clear stale input", game-plan/GAME-PLAN-exact-rules.md l.195, I6): no keyup or lift will come for it. */
+  const letGo = (): void => {
+    keys.clear();
+    if (stick.pointer !== null) stick.end();
+    drag = null;
+    core.steer(0, 0);
   };
-  const onHide = (): void => { if (document.hidden) toBackground(); };
+  /**
+   * The window lost the focus while the page is still seen: the held input goes, and the rules are told a
+   * focus lost, which pauses where the player's switch is on (l.195, I6; core.focusLost).
+   */
+  const onBlur = (): void => { letGo(); core.focusLost(); };
+  /**
+   * The game went out of sight (the page hidden or put away, the phone's pause): the held input goes, the
+   * rules pause and checkpoint in this same task, every time, and the save's `leave` begins the write in it
+   * (kit/addenda/015 rule 1; l.195, I6; l.121, H2). A page with no save pauses and writes nothing.
+   */
+  const keep = (state: Parameters<Saves['leave']>[0], why: string): Promise<Saved> => (saves !== undefined ? saves.leave(state, why) : Promise.resolve({ saved: false }));
+  const toBackground = (): void => {
+    letGo();
+    const paused = core.away();
+    if (paused !== null) void keep(paused.state, paused.why);
+  };
+  /** The page hidden: only the held input goes here; the pause and the save are the watch's (src/app/save/page-hidden.ts, wired at boot). */
+  const onHide = (): void => { if (document.hidden) letGo(); };
+  let stopWatch: (() => void) | null = null;
   let stopDoors: (() => void) | null = null;
   const onResize = (): void => { if (followsPage) { core.setWindow(realWindow()); fit(); } };
   const onPadGone = (): void => { /* seen at the next step by pollPad */ };
@@ -501,6 +520,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
     document.addEventListener('visibilitychange', onHide);
+    // The page out of sight pauses and saves in the task of its hiding (the stores' watch: the document's
+    // `visibilitychange` and the window's `pagehide`; core.away steps once, told twice it steps once).
+    stopWatch = watchPageHidden({ hidden: () => document.hidden, document, window, pause: () => core.away(), save: keep });
     // The phone's Back takes Escape's route (exact-rules l.147, I4); its pause is the hidden page's.
     stopDoors = wireDoorways({ onTitle: () => core.screen().id === 'title', back: () => intent({ kind: 'pause' }), background: toBackground }, doors);
     window.addEventListener('resize', onResize);
@@ -582,6 +604,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
       document.removeEventListener('visibilitychange', onHide);
+      stopWatch?.();
       stopDoors?.();
       window.removeEventListener('resize', onResize);
       window.removeEventListener('gamepaddisconnected', onPadGone);
