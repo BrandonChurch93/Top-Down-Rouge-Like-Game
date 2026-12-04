@@ -189,9 +189,15 @@ describe('the blight line\'s puff and its spread', () => {
   });
   it('answer a circle alone and are dimmed by the brightness', () => {
     expect(run(by(MUTATION_BLIGHT), { ...puff, shape: 'box' } as WorldItem, 300)).toEqual([]);
-    const full = run(sporePuff(book, bright, R), { ...spread, t: 0.2 }), half = run(sporePuff(book, dim, R), { ...spread, t: 0.2 });
+    const cap = settingNumber('weapon_ground_alpha_max');
+    const full = run(sporePuff(book, bright, R, cap), { ...spread, t: 0.2 }), half = run(sporePuff(book, dim, R, cap), { ...spread, t: 0.2 });
     for (let i = 0; i < full.length; i++) expect(half[i]!.alpha).toBeCloseTo(full[i]!.alpha / 2, 12);
-    expect(run(sporePuff(book, bright, 0), spread)).toEqual([]);
+    expect(run(sporePuff(book, bright, 0, cap), spread)).toEqual([]);
+    // with no most given there is no paint for the floor: the strike on the body alone is laid
+    expect(run(sporePuff(book, bright, R, 0), { ...spread, t: 0.2 }).map((p) => p.frame)).toEqual([`${CURSE_PART}/strike`, `${CURSE_PART}/strike`]);
+    expect(run(sporePuff(book, bright, R, 0), { ...puff, t: 0.2 })).toEqual([]);
+    // a most over the whole is the whole
+    expect(run(sporePuff(book, bright, R, 2), { ...puff, t: 0 })[0]!.alpha).toBeCloseTo(PUFF.body, 12);
   });
 });
 
