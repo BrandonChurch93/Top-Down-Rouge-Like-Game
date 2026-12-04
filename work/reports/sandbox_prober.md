@@ -2,6 +2,25 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 10:38 AM MT: the gates landed; main c4e49921 merged; the final sha for the larger trial
+
+THE LEAD, 10:30 AM MT: the gates are landed, main c4e49921194f085fe13acf34129f40f56903ac34; the larger trial's
+list (it names PACKS 061594d5) closes at 11:15 AM MT; "EVERY OWNER of a listed rev: merge this main into it,
+tsc, your quick list alone, and mail me the FINAL FULL SHA by the close, with one line on whether it moves a
+stored ride. A whole run is asked only where this mail says so" (none is asked of this rev).
+MERGED, 10:30 AM MT: 6bd66005e58d3216e7997f56d3ad9224dbf1954d = 2fe892d8 + main c4e49921, no conflict, never
+rebased. The ledger made anew: no file moved (240 pictures, peak 219.1 MB of 300 MB).
+MEASURED on 6bd66005's tree, node_modules a real folder of the clone, each alone:
+- tsc 0; the quick list 19 files, 106 tests passed, 0 failed (10:31 AM MT).
+- `npm run build` exit 0, then `npm run seams`, 10:31:26 to 10:38:09 AM MT: 7 commands, 7 passed, 0 failed;
+  388.5 s (lost-context 47.1 s, picture-memory 250.0 s, stand-in 77.6 s).
+NO WHOLE RUN on this main (not asked). The last whole run of this code is on bedcd39f (the walls' main
+878347f4), 7:18:54 to 7:45:32 AM MT: 884 files passed, 0 failed; 13,218 tests passed (the entry below).
+IT MOVES NO STORED RIDE: over main it holds tests/doorways/ (eleven files), src/app/doorways/seams.json (seam
+8's words and proofs, read by tests and by the seams' table, by no code of the game) and this file: MEASURED by
+diff against main c4e49921. No path under src/ but that one, none under replays/, judged/ or src/data/.
+PICKS: 0.
+
 ## Dec 4, 2026, 7:52 AM MT: the walls landed; main 878347f4 merged; the whole run and the seams on the union
 
 THE LEAD, 4:46 AM MT: "PACKS 061594d5d892f1b3b4d08ab329f840b4540059ef TAKEN for t39; no merge of main's record
