@@ -502,6 +502,30 @@ try {
       await w.context.close();
     }
   }
+  if (typeof a.rotcount === 'string') {
+    // --rotcount 0,43500[,30]: a COUNT, not a picture: rides the window's run and writes every death of it (the rules' kill events as the page saw them:
+    // the tick, the body, whether its place lay in the window on the tick the page read it), into <out>/rotcount-<window>.json. For the measure of how
+    // many splashes of the rot a crowd of the stored ride would lay at once, were every death of it a rotted one (no ride of the page carries the line).
+    const [from, to, step = 30] = a.rotcount.split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [from]);
+      await w.page.evaluate(() => window.effectsDev.deaths());
+      const kills = [];
+      let last = null;
+      for (let t = from + step; t <= to; t += step) {
+        const got = await w.page.evaluate(([x]) => ({ g: window.effectsDev.rideToTick(x), d: window.effectsDev.deaths().filter((k) => k.type === 'kill') }), [t]);
+        last = got.g;
+        for (const d of got.d) kills.push([d.tick, d.inView ? 1 : 0, d.body ?? '', d.form ?? '']);
+        if (got.g.end !== 'reached') break;
+      }
+      const file = `${OUT}/rotcount-${name}.json`;
+      writeFileSync(at(file), JSON.stringify({ seed, replay: typeof a.replay === 'string' ? a.replay : null, from, to, step, endedAt: last, kills }));
+      console.log(`effects still: ${file}: ${kills.length} deaths from tick ${from} to ${last ? last.tick : to}`);
+      await w.context.close();
+    }
+  }
   if (typeof a.floor === 'string') {
     const [from, to, step] = a.floor.split(',').map(Number);
     for (const name of names) {

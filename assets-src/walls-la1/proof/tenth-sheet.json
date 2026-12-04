@@ -1,0 +1,313 @@
+{
+  "made": "python3 assets-src/walls-la1/proof9.py",
+  "tree_before": "8e15f0219926f64c90f392fd213df2d6d5a52198",
+  "tree": "b23039c7c483da2ea7da296fb2c1f4c63e01d213",
+  "tree_words": "before: a scratch union of the larger trial's tree, the scene's fill and GATES 1; after: the same union with this rev e2fb3e6b; local, never pushed",
+  "browser": "159.0.8154.6",
+  "drawing": "software (SwiftShader)",
+  "stills_made": {
+    "before": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view",
+    "after": "node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright --in 3.2,2 --near 0.3 --seconds 40 --seed 20261202 --gate --lower --own-view"
+  },
+  "made_by_script": {
+    "sill": {
+      "rows_src_px": [
+        5,
+        28
+      ],
+      "moss_px_share": 0.0,
+      "walk_beside_moss_px_share": [
+        0.0,
+        0.0
+      ],
+      "line_columns_px": 0
+    },
+    "pick": {
+      "sill_as_walk": true,
+      "sill_light": 1.0,
+      "step_px": 9,
+      "step_depth": 0.0
+    }
+  },
+  "line_share": 0.8,
+  "end_px": 8,
+  "windows": {
+    "wide": {
+      "stand_in_first_row_px": 960,
+      "stand_in_ground_rgb": [
+        61,
+        90,
+        52
+      ],
+      "wall_first_row_px": 960,
+      "dark_share_on_it": 0.949,
+      "wall_last_stone_row_px": 1045,
+      "wall_rows_px": 86,
+      "rows_under_it_px": 34,
+      "window_px": [
+        1920,
+        1080
+      ],
+      "before": {
+        "iron_columns_px": [
+          880,
+          1039
+        ],
+        "sill_columns_px": [
+          883,
+          1037
+        ],
+        "walk_beside_columns_px": [
+          [
+            667,
+            826
+          ],
+          [
+            1094,
+            1253
+          ]
+        ],
+        "rows_px": [
+          964,
+          971
+        ],
+        "sill_moss_px_share": 0.0463,
+        "walk_beside_moss_px_share": [
+          0.0,
+          0.0016
+        ],
+        "walk_middle_light": 185.9,
+        "ends": {
+          "left": {
+            "least_share_of_the_walks_light": 0.233,
+            "at_column_px": 880,
+            "columns_under_the_line_share": 3
+          },
+          "right": {
+            "least_share_of_the_walks_light": 0.218,
+            "at_column_px": 1039,
+            "columns_under_the_line_share": 1
+          }
+        }
+      },
+      "after": {
+        "iron_columns_px": [
+          880,
+          1039
+        ],
+        "sill_columns_px": [
+          883,
+          1037
+        ],
+        "walk_beside_columns_px": [
+          [
+            667,
+            826
+          ],
+          [
+            1094,
+            1253
+          ]
+        ],
+        "rows_px": [
+          964,
+          971
+        ],
+        "sill_moss_px_share": 0.0,
+        "walk_beside_moss_px_share": [
+          0.0,
+          0.0016
+        ],
+        "walk_middle_light": 185.9,
+        "ends": {
+          "left": {
+            "least_share_of_the_walks_light": 1.03,
+            "at_column_px": 885,
+            "columns_under_the_line_share": 0
+          },
+          "right": {
+            "least_share_of_the_walks_light": 0.955,
+            "at_column_px": 1046,
+            "columns_under_the_line_share": 0
+          }
+        }
+      },
+      "box_that_differs_px": {
+        "columns": [
+          877,
+          1042
+        ],
+        "rows": [
+          960,
+          989
+        ]
+      },
+      "px_that_differ_from_the_still_before": 4543,
+      "px_that_differ_from_the_stand_ins_still": 2073600,
+      "of": 2073600,
+      "sha256": "e0a5454a0bd06a76639d7997b9d61a9e6a5921730e3ae3a120208b1593ed0313",
+      "before_sha256": "c4c8475ca94a215b2690840942696c9f1494f94cbae13cb224e172f691815599",
+      "stand_ins_sha256": "68e1af44fcff7c17aa4e980963146f67de2d11eb7aaec9b7638b1f26007e16e7",
+      "tick": 238,
+      "rider": {
+        "x": 0,
+        "y": 15.722666666666631
+      },
+      "level": "LA1.3",
+      "seed": 20261202,
+      "pictures": 217,
+      "standIns": 6,
+      "standInIds": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.shot",
+        "level.weapon.trace"
+      ]
+    },
+    "phoneUpright": {
+      "stand_in_first_row_px": 2411,
+      "stand_in_ground_rgb": [
+        61,
+        90,
+        52
+      ],
+      "wall_first_row_px": 2411,
+      "dark_share_on_it": 0.955,
+      "wall_last_stone_row_px": 2516,
+      "wall_rows_px": 106,
+      "rows_under_it_px": 39,
+      "window_px": [
+        1179,
+        2556
+      ],
+      "before": {
+        "iron_columns_px": [
+          493,
+          684
+        ],
+        "sill_columns_px": [
+          496,
+          682
+        ],
+        "walk_beside_columns_px": [
+          [
+            237,
+            428
+          ],
+          [
+            750,
+            941
+          ]
+        ],
+        "rows_px": [
+          2415,
+          2425
+        ],
+        "sill_moss_px_share": 0.0552,
+        "walk_beside_moss_px_share": [
+          0.0,
+          0.0057
+        ],
+        "walk_middle_light": 185.5,
+        "ends": {
+          "left": {
+            "least_share_of_the_walks_light": 0.257,
+            "at_column_px": 493,
+            "columns_under_the_line_share": 4
+          },
+          "right": {
+            "least_share_of_the_walks_light": 0.231,
+            "at_column_px": 685,
+            "columns_under_the_line_share": 2
+          }
+        }
+      },
+      "after": {
+        "iron_columns_px": [
+          493,
+          684
+        ],
+        "sill_columns_px": [
+          496,
+          682
+        ],
+        "walk_beside_columns_px": [
+          [
+            237,
+            428
+          ],
+          [
+            750,
+            941
+          ]
+        ],
+        "rows_px": [
+          2415,
+          2425
+        ],
+        "sill_moss_px_share": 0.0,
+        "walk_beside_moss_px_share": [
+          0.0,
+          0.0057
+        ],
+        "walk_middle_light": 185.5,
+        "ends": {
+          "left": {
+            "least_share_of_the_walks_light": 1.029,
+            "at_column_px": 499,
+            "columns_under_the_line_share": 0
+          },
+          "right": {
+            "least_share_of_the_walks_light": 0.964,
+            "at_column_px": 686,
+            "columns_under_the_line_share": 0
+          }
+        }
+      },
+      "box_that_differs_px": {
+        "columns": [
+          490,
+          688
+        ],
+        "rows": [
+          2411,
+          2446
+        ]
+      },
+      "px_that_differ_from_the_still_before": 6636,
+      "px_that_differ_from_the_stand_ins_still": 3013524,
+      "of": 3013524,
+      "sha256": "9fe65ef6f85dbd493825a6ca8ff458d265dd9ff0d84a5ff83672634b420aed94",
+      "before_sha256": "0c6a35bfd20f96dfc49bb453d44faac5bb7069a85dcf3c6939d49e0fbba76d78",
+      "stand_ins_sha256": "63fc203c1c9ced3b3537ccc54cc499eb3fd8d0b08e41fbed0783c619b680f775",
+      "tick": 238,
+      "rider": {
+        "x": 0,
+        "y": 15.733333333333297
+      },
+      "level": "LA1.3",
+      "seed": 20261202,
+      "pictures": 213,
+      "standIns": 6,
+      "standInIds": [
+        "level.enemy",
+        "level.enemy.form",
+        "level.enemy.flash",
+        "level.elite.going",
+        "level.shot",
+        "level.weapon.trace"
+      ]
+    }
+  },
+  "sheet": {
+    "file": "Dusk Knight - map wall tenth sheet, the lower gate's sill - 2364x1864.jpg",
+    "bytes": 1195128,
+    "quality": 92,
+    "size": [
+      2364,
+      1864
+    ]
+  }
+}

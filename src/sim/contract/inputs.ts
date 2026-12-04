@@ -36,6 +36,16 @@ export type PromptAnswer =
 export type InputBody =
   /** Steering, logged when it changes: the tilt and direction after the device's own settings. */
   | { type: 'steer'; x: number; y: number }
+  /**
+   * R101 (kit/REQUESTS.md; GAME-PLAN-systems.md l.93, D4; GAME-PLAN-settings.md l.49, l.51, l.279): a facing
+   * side the player tells with the mouse (`mouse_control_mode` = `face`) or the controller's right stick
+   * (`right_stick_facing`), logged when it changes, as `steer`: `side` 1 is right and -1 is left, as
+   * rider.facing. An input with no `side` takes the told side away (the stick let go, the mode turned off,
+   * the pointer gone): absent is the one way to say none. Which side a pointer or a stick tells, after the
+   * device's own settings and its dead zone, is the page's; the page sends it only while one of the two
+   * options is on. The rules read no option for it. The loop stores it in state.rider.faceTold.
+   */
+  | { type: 'face'; side?: 1 | -1 }
   /** A card picked by its visible position, from 0. */
   | { type: 'pick'; position: number }
   | { type: 'reroll' }
@@ -70,8 +80,11 @@ export type InputBody =
    * RunStart.view. `hudTop` is the top HUD strip of that window in the same unit (work/CAMERA.md); absent is 0.
    * R82: `hudOver` is the HUD's parts over the field in that window, in the same unit (types.ts, HudRect);
    * absent is none. The window is told whole: an input without the list takes the list away.
+   * R96: `hudTray` is the foot of the HUD's tray in that window, in the same unit, whole (types.ts,
+   * ViewSize.hudTray): sent only where the tray hangs lower than the strip's foot; absent is the one way to
+   * say none (never 0), and an input without it takes the tray away.
    */
-  | { type: 'view'; w: number; h: number; hudTop?: number; hudOver?: HudRect[] }
+  | { type: 'view'; w: number; h: number; hudTop?: number; hudOver?: HudRect[]; hudTray?: number }
   /**
    * The player changed an option that reaches the rules (PlayerOptions of types.ts). It holds the keys that
    * changed; a key that is absent stays as it stands. Taken at the gate of the call it comes in, under any
@@ -86,4 +99,4 @@ export type InputEvent = InputBody & { tick: Tick };
 export type InputType = InputEvent['type'];
 
 /** The inputs a world tick takes (step 1). All others are taken at the gate (step 0). */
-export const WORLD_INPUTS = ['steer', 'view'] as const satisfies readonly InputType[];
+export const WORLD_INPUTS = ['steer', 'view', 'face'] as const satisfies readonly InputType[];
