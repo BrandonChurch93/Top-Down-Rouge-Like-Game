@@ -232,11 +232,14 @@ let ringsReduced = false;
 const ringsMuted = new Set<RingLook>();
 /** For a sheet alone (`stillRays`): the Smite's spark is painted from a copy of its item with the bit of Reduce Motion on it. */
 let raysStill = false;
+/** For a sheet alone (`noRays`): the Smite's spark is painted by nothing, so that a still with and a still without tell what the cross painted and where. */
+let raysNone = false;
 function reRing(): void {
   if (raysStill) {
     const rays = smiteSparkPainter(frameInfo);
     register('spark', SMITE, ANY, (item, sink) => rays({ ...item, flags: item.flags | REDUCE_MOTION }, sink));
   }
+  if (raysNone) register('spark', SMITE, ANY, () => undefined);
   for (const [look, as] of ringsAs) register('ring', look, ANY, ringPainter(as, frameInfo));
   if (ringsReduced) {
     for (const look of RING_LOOKS) {
@@ -611,6 +614,11 @@ const effectsDev = {
    * that does not read the bit lays the same picture. Nothing of the state changes.
    */
   stillRays(on: boolean): boolean { raysStill = on; if (!on) installEffects(); reRing(); return raysStill; },
+  /**
+   * For a sheet alone: the spark of the look smite painted by nothing (the control of a measure: the still with the
+   * cross against the still without it tells what the cross painted and where). Nothing of the state changes.
+   */
+  noRays(on: boolean): boolean { raysNone = on; if (!on) installEffects(); reRing(); return raysNone; },
   /**
    * For a sheet alone: the scene's own side of the player's Reduce Motion and the word of his `flashing`, as
    * the app hands them (src/scenes/level/view.ts, setReduceMotion, setFlashing; null: the setting's start).

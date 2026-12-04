@@ -22,6 +22,7 @@
 //                        smaller than the game draws it there (the scene fills the canvas with the rules' view)
 //   --times 1.2055       the window drawn that many times its size, at the nearest size of exactly its own shape: a ride
 //                        of one window seen at another window's pixels a length unit (the sizes are said in the facts)
+//   --floor 300,43500,150   a search: the light of the floor about the knight and the Censer's smoke listed, every step ticks
 //   --clip 5             also the frames of that many seconds at the wide window from the tick (out/work/effects/clip/)
 //   --out out/work/x     another folder under out/
 // The packs are made of assets-src/ by the sheets' packer into <out>/assets/ (never committed). The page is
@@ -451,6 +452,50 @@ try {
       await w.context.close();
     }
   }
+  // --floor 300,43500,150: a SEARCH, not a picture: at every `step` ticks of the ride, by window: the median light of the
+  // drawn picture in a square of six length units about the knight (the floor there, with what lies on it), whether a
+  // Censer's smoke is listed and at what radius, and the bodies; into <out>/floor-<window>.json. For a sheet that wants
+  // the darkest and the palest floor a ride reaches with its Censer; the still says what it shows.
+  if (typeof a.floor === 'string') {
+    const [from, to, step] = a.floor.split(',').map(Number);
+    for (const name of names) {
+      const w = await open(name);
+      await w.page.evaluate(([b, p, q]) => window.effectsDev.set(b, p, q), [blood, brightness, quality]);
+      const samples = [];
+      let ended = null;
+      for (let t = from; t <= to; t += step) {
+        const got = await w.page.evaluate(([at]) => window.effectsDev.rideToTick(at), [t]);
+        if (got.end !== 'reached') { ended = { tick: got.tick, end: got.end }; break; }
+        const seen = await w.page.evaluate(([half]) => {
+          window.effectsDev.show(0);
+          const c = document.querySelector('canvas');
+          const pad = document.createElement('canvas');
+          pad.width = c.width; pad.height = c.height;
+          const g = pad.getContext('2d', { willReadFrequently: true });
+          g.drawImage(c, 0, 0);
+          const k = window.effectsDev.placesOf('rider')[0];
+          const smoke = window.effectsDev.shapesListed().filter((x) => x.look === 'censer');
+          if (!k) return null;
+          const x0 = Math.max(0, Math.round(k.px - half)), y0 = Math.max(0, Math.round(k.py - half));
+          const x1 = Math.min(c.width, Math.round(k.px + half)), y1 = Math.min(c.height, Math.round(k.py + half));
+          const d = g.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+          const hist = new Uint32Array(256);
+          let r = 0, gr = 0, b = 0;
+          const n = d.length / 4;
+          for (let i = 0; i < d.length; i += 4) { hist[Math.round(0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2])]++; r += d[i]; gr += d[i + 1]; b += d[i + 2]; }
+          let acc = 0, median = 0;
+          for (let v = 0; v < 256; v++) { acc += hist[v]; if (acc * 2 >= n) { median = v; break; } }
+          return { median, mean: [Math.round(r / n), Math.round(gr / n), Math.round(b / n)], knight: [Math.round(k.px), Math.round(k.py)], censerL: smoke.length ? smoke[0].sizeL : 0 };
+        }, [3 * got.pxPerL]);
+        if (seen) samples.push({ tick: got.tick, bodies: got.enemies, ...seen });
+      }
+      const withSmoke = samples.filter((x) => x.censerL > 0).sort((x, y) => x.median - y.median || x.tick - y.tick);
+      writeFileSync(`${OUT}/floor-${name}.json`, JSON.stringify({ window: name, width: w.width, height: w.height, seed, replay: typeof a.replay === 'string' ? a.replay : null, rideAs: rideAs[name] ?? null, from, to, step, ended, sampled: samples.length, withCenser: withSmoke.length, samples }));
+      const say = (x) => `tick ${x.tick} (median light ${x.median} of 255, mean colour ${x.mean.join(' ')}, Censer ${x.censerL} L, ${x.bodies} bodies)`;
+      console.log(`effects still: ${name}: floor: ${samples.length} samples${ended ? `, the ride ended at tick ${ended.tick} (${ended.end})` : ''}, ${withSmoke.length} with a Censer's smoke listed${withSmoke.length ? `, the first at tick ${Math.min(...withSmoke.map((x) => x.tick))}; the darkest: ${withSmoke.slice(0, 6).map(say).join('; ')}; the palest: ${withSmoke.slice(-4).reverse().map(say).join('; ')}` : ''}`);
+      await w.context.close();
+    }
+  }
   // --four 6420: the four pictures of the measure at that tick (white and black floor, with the ground shapes and
   // without), the level as it is played, and the measure itself, by window: <out>/four-<window>-t<tick>-<which>.png
   if (typeof a.four === 'string') {
@@ -495,7 +540,10 @@ try {
       const stillRays = a.stillrays === true || a.stillrays === 'true';
       if (sceneReduce || flashing) await w.page.evaluate(([r, f]) => window.effectsDev.sceneMotion(r, f), [sceneReduce, flashing]);
       if (stillRays) await w.page.evaluate(() => window.effectsDev.stillRays(true));
-      const motion = { ...(sceneReduce ? { sceneReduceMotion: true } : {}), ...(flashing ? { flashing } : {}), ...(stillRays ? { stillRays: 'the dev page: the bit of Reduce Motion on a copy of the item of each spark of the look smite, whatever the scene set; the scene itself lays the bit on every ring, spark and burst while its Reduce Motion is on (src/scenes/level/model.ts, STILLED, since T35): --scenereduce shows that' } : {}) };
+      // --norays: the spark of the look smite painted by nothing (dev.ts, noRays): the control of a measure, said in the still's facts
+      const noRays = a.norays === true || a.norays === 'true';
+      if (noRays) await w.page.evaluate(() => window.effectsDev.noRays(true));
+      const motion = { ...(noRays ? { noRays: 'the dev page: the spark of the look smite painted by nothing, for a still to be laid beside the one with it' } : {}), ...(sceneReduce ? { sceneReduceMotion: true } : {}), ...(flashing ? { flashing } : {}), ...(stillRays ? { stillRays: 'the dev page: the bit of Reduce Motion on a copy of the item of each spark of the look smite, whatever the scene set; the scene itself lays the bit on every ring, spark and burst while its Reduce Motion is on (src/scenes/level/model.ts, STILLED, since T35): --scenereduce shows that' } : {}) };
       const got = await w.page.evaluate(([t]) => window.effectsDev.rideToTick(t), [tick]);
       if (got.end !== 'reached') { failed = true; console.error(`effects still: ${name}: tick ${tick} was not reached (${got.end})`); }
       const seen = await w.page.evaluate(() => window.effectsDev.deaths());
