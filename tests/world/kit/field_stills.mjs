@@ -4,7 +4,7 @@
 // shared pack answered WITHOUT those frames, so that the door's `installField` names no painter and the
 // scene's stand-in digits and bar show. Nothing else differs between the two pictures: the floor, the bodies,
 // the marks and the interface are the same page's.
-//   node tests/world/kit/field_stills.mjs --replay replays/<file> --steps <n,n,...> [--window wide|...|all] [--out <dir>]
+//   node tests/world/kit/field_stills.mjs --replay replays/<file> --steps <n,n,...> [--window wide|...|all] [--bare] [--out <dir>]
 // The page is the game's (index.html), served by the pinned Vite from the source; the replay is played by the
 // capture's own tool (tools/views.mjs, writeWindow: each still is the page at a step, its state held against
 // the rules played headless). The pattern is the marks' painter's (src/world/marks/dev/still.mjs); what is
@@ -85,10 +85,12 @@ try {
       try {
         for (const window of windowsAsked(asked, cfg)) {
           const common = { replay: found, anyWindow: true, diagnostic: 'none', interface: true };
-          const jobs = steps.map((step) => {
-            const name = `field-s${step}-${window.name}-${hold ? 'standin' : 'painted'}.png`;
-            return { ...common, file: name, entry: { name, kind: 'still', view: { tick: step, clock: 'step', window: window.name } } };
-          });
+          // --bare: each still once more with the interface off (the same page, step and pack), so that the
+          // sheet can read which pixels the interface lies over and where a figure stands whole under it.
+          const jobs = steps.flatMap((step) => (a.bare ? [true, false] : [true]).map((face) => {
+            const name = `field-s${step}-${window.name}-${hold ? 'standin' : 'painted'}${face ? '' : '-bare'}.png`;
+            return { ...common, interface: face, file: name, entry: { name, kind: 'still', view: { tick: step, clock: 'step', window: window.name } } };
+          }));
           results.push(...await writeWindow(launched.browser, base, window, jobs, hz, hz, out, false, headless));
         }
       } finally {

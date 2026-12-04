@@ -5,12 +5,16 @@
 // along the line from its centre to his own, each tick by the smaller of the overlap and the tick's share of
 // a pace; the pace is the larger of enemy_sep_push_L_s and the body's own speed toward him on that tick.
 // Every expected number is read from the data or computed from it; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, Enemy, Fixture, RiderHit } from '../../../src/sim/contract/index';
 import { SHOVE_GOES_ROUND, phasing, rider } from '../../../src/sim/rider/index';
 import { body } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const BODY = settingNumber('rider_body_radius_L');
 const SOFT = settingNumber('enemy_sep_push_L_s');

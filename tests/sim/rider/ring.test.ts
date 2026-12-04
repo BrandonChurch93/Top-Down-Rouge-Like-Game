@@ -2,11 +2,15 @@
 // the ring is locked and the fight is on, his centre stays within boss_arena_radius_L less rider_body_radius_L
 // of the ring's centre; straight into the wall he stands, at a slant he slides along it.
 // Every expected number is read from the data or computed from it; none is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, hashState, makeFixture, stepSeconds } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture } from '../../../src/sim/contract/index';
 import { rider } from '../../../src/sim/rider/index';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const RING_R = settingNumber('boss_arena_radius_L');
 /** The farthest his centre may be from the ring's centre. */
