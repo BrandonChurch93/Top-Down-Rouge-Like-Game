@@ -4,11 +4,19 @@
 // own worked sum in the row of last_boss_hp_mult_l12.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bossHealth } from '../../../src/sim/boss/kit';
 import { bossTimesS } from '../../../src/data/index';
 import { bossFixture, catalogueId, enter } from './helpers';
 import { ROOT } from './plan-kit';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 describe('the health of the two bosses of LA1.1', () => {
   /** How much of the level's and the land's growth a boss takes (BALANCE.md l.946). */

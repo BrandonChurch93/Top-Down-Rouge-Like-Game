@@ -1,6 +1,7 @@
 // The icons the slicing record draws by strokes in the label's colour (the lead's mail of Dec 3, 2026, 9:21 AM MT,
 // point 3; src/ui/icon-strokes.ts): icon.arrow and icon.plus are drawn from their glyphs in src/data/ui/icons.json,
 // read by name. The made-up glyphs and boxes of this file are no number of the game.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import icons from '../../src/data/ui/icons.json';
 import type { Item } from '../../src/ui/compose';

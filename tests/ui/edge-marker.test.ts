@@ -1,6 +1,7 @@
 // The edge marker of a boss out of view (src/ui/edge-marker.ts; game-plan/BALANCE-feel.md l.405): on the
 // HUD-safe border, from the composed marker's form. The boss is laid on the state by hand at a place read from
 // the view; the insets are the data's views; nothing is typed.
+import './fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { proseNumber } from '../../src/data/index';

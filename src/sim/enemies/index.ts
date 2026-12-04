@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wholeOf } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -26,7 +26,7 @@ import type { Gait, Hand, Host, Laid, RuleEnd, SmallChild } from './frame';
 import { cardBox, rooted, strikeClass } from './hand';
 import { HANDS, handOf } from './hands';
 import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
-import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTick } from './rules';
+import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesKeep, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTakeUp, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
 import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, marked } from './reads';
@@ -139,6 +139,29 @@ export function onScreen(state: State, e: Enemy): boolean {
   return pastEdge(state, e.pos, e.radius) < 0;
 }
 
+/**
+ * Under the HUD (ENEMIES-behaviours.md l.37: "Attack attempts blocked by walls, obscured by UI, or denied
+ * room do not enter wind-up."): some of the body's box lies under the top HUD strip, which lies over the top
+ * of the rectangle shown (work/CAMERA.md: base.hudTop is its height at 1.00x, so times the zoom on the
+ * ground; up is the lesser y). A window with no strip holds nothing over a body.
+ * PICK (ENEMIES-behaviours.md l.37 gives "obscured" no measure): any part of the box under the strip's lower
+ * line, the box that `onScreen` reads; the manager's BUILD-44, 3 orders the guard, the crowd's first.
+ */
+export function underHud(state: State, pos: Vec, radius: number): boolean {
+  const v = state.view;
+  const strip = v.base.hudTop * v.zoom;
+  return strip > 0 && pos.y - radius < v.y - v.h / 2 + strip;
+}
+
+/**
+ * The HUD's guard for a hand's card (`Host.place` of a body that holds no place yet; `Host.clear` of one that
+ * holds its own): no part of the body's box under the HUD, or nothing that hurts to lay (the shapes are
+ * asked for under the HUD alone).
+ */
+function hudLets(state: State, e: Enemy, laid: () => readonly Laid[]): boolean {
+  return !underHud(state, e.pos, e.radius) || laid().length === 0;
+}
+
 /** True while the body is attacking: a tell, a strike or a recovery is in progress. */
 export function attacking(e: Enemy): boolean {
   return aiOf(e).st !== 'move';
@@ -180,7 +203,8 @@ function setPose(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand | un
  * bearing at its middle radius, a circle's or a ring's centre. To undo: this one function.
  */
 function landsAt(h: Hazard): Vec {
-  const s = h.shape;
+  // Where the shape is: the whole shape's own middle, a hole filled (contract 3, wholeOf).
+  const s = wholeOf(h.shape);
   if (s.kind === 'capsule') return { x: (s.x0 + s.x1) / 2, y: (s.y0 + s.y1) / 2 };
   if (s.kind === 'sector') {
     const mid = (s.rInner + s.rOuter) / 2;
@@ -304,6 +328,19 @@ let book: Book | null = null;
 
 /** True for a land rule's follow-up that holds a place of the land's count on a tick (Host.follow, l.519). */
 const holdsPlace = (h: Hazard, tick: number): boolean => h.owner === 'enemies' && h.own['place'] === true && h.phase !== 'spent' && tick < h.endAt;
+
+/** The bodies the director's running warnings have promised: the sizes in its own bag (`pending`); none = 0. */
+function promisedBodies(state: State): number {
+  const warned = state.director.own['pending'];
+  if (!Array.isArray(warned)) return 0;
+  let n = 0;
+  for (const p of warned) {
+    if (typeof p !== 'object' || p === null || Array.isArray(p)) continue;
+    const size = p['size'];
+    if (typeof size === 'number') n += size;
+  }
+  return n;
+}
 
 function openBook(state: State, ctx: Ctx): Book {
   const tick = state.clock.tick;
@@ -618,10 +655,11 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
  * PICK (ENEMIES-bosses.md l.72 says "still on screen"; l.69 removes the bodies off the screen, and a mark left
  * with no body is nothing the plan keeps; the lead's ruling of Dec 3, 2026, 10:43 PM MT): the marks off the
  * screen go as well. To undo: ask the view of each mark in the two calls.
- * PICK (the contract's BossFight names `warningUntil` and no tick of the clearing, and only the contract's
- * agent adds a key): the tick is counted back from the warning's end by the plan's two values, as the boss
- * counts its own (src/sim/boss/kit.ts, warningS and clearAtS). To undo: read the fight's own tick when the
- * contract names one.
+ * The tick is the fight's own where it tells one (the contract's BossFight.clearAt, Dec 4, 2026: "written by
+ * the boss module where the fight is made, beside `warningUntil`, and never moved after ... Absent = not
+ * told: the reader counts back as before"). Where none is told it is counted back from the warning's end by
+ * the plan's two values, as the boss counts its own (src/sim/boss/kit.ts, warningS and clearAtS). The key is
+ * read by its name through a cast until this tree's contract holds it.
  * PICK (a lord's warning has its own length and its own clearing, ENEMIES-lords.md l.26, and its frame spends
  * every hazard on the field at it): this is not asked in a lord's warning, which the contract tells by the
  * body that stands from its first tick (BossFight.enemyId, "-1 during the warning ... in a lord's warning it
@@ -630,6 +668,8 @@ function settlePlace(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand 
 function fieldClears(state: State, ctx: Ctx): boolean {
   const fight = state.boss;
   if (!fight || fight.stage !== 'warning' || fight.enemyId >= 0) return false;
+  const told = (fight as { clearAt?: number }).clearAt;
+  if (told !== undefined) return state.clock.tick >= told;
   const began = fight.warningUntil - ctx.ticks(ctx.data.number('boss_warning_s'));
   return state.clock.tick >= began + ctx.ticks(planNumber('boss_warning_field_clears_at_s'));
 }
@@ -762,6 +802,9 @@ const isElite = (e: Enemy): boolean => e.form === 'elite' || e.form === 'namedEl
  */
 function planted(e: Enemy): boolean {
   if (e.owner !== 'enemies') return false;
+  // A Burrower under the soil is planted (the lead's ruling of Dec 4, 2026, 8:21 AM MT; ENEMIES-behaviours.md
+  // l.462, untargetable, "ordinary hits miss"): no push moves it, asked or not; its dig is no such pose.
+  if (handOf(e) === burrower && underground(e)) return true;
   const ai = aiOf(e);
   if (ai.st !== 'tell' && ai.st !== 'strike') return false;
   if (isElite(e)) return true;
@@ -886,6 +929,28 @@ function solidsFor(state: State, ctx: Ctx, e: Enemy, def: BodyDef): readonly Sol
 }
 
 /**
+ * True when the goal `to` of a body of radius `r` lies in the solid `met`: it "cannot open" (wayRound).
+ * THE BOUNDARY IS ONE WALL (ENEMIES-behaviours.md l.25: "Walled Courtyard and Bridge have solid boundary
+ * walls"; the lead's ruling of Dec 4, 2026, 9:39 AM MT: "a wall's answer never hangs on its joints"): the
+ * field lays it in pieces, a gate one solid between two stretches of wall (BALANCE-feel.md l.307), and a
+ * Pack Flanker's goal lies in it whenever the knight rides within the side offset of it (goal()). Where
+ * `met` is a piece of the boundary, the goal that lies in ANY piece of it that stops this body lies in the
+ * wall: else a body whose feelers met the stretch beside the piece that held its goal took a turn along
+ * the wall to the joint, where one whole stretch would have let it walk on. A prop or a pillar is asked
+ * alone, as before: the goal in another prop does not open the one in the way.
+ */
+function goalIn(solids: readonly Solid[], met: Solid, to: Vec, r: number): boolean {
+  if (solidGap(met.shape, to.x, to.y, r) < 0) return true;
+  if (!ofBoundary(met)) return false;
+  return solids.some((s) => ofBoundary(s) && solidGap(s.shape, to.x, to.y, r) < 0);
+}
+
+/** A piece of the map's boundary: a wall or a gate of it (the contract's classes; a gate reads as the wall). */
+function ofBoundary(s: Solid): boolean {
+  return s.class === 'wall' || s.class === 'gate';
+}
+
+/**
  * The way a ground body in pursuit takes this tick (BALANCE-feel.md l.331: "lightweight local avoidance
  * (tangent slide plus two forward feeler rays at 1.2 L ahead, steering toward the clearer side)";
  * ENEMIES-behaviours.md l.25: it "walks straight if clear, and otherwise keeps the nearer free side of a
@@ -904,14 +969,14 @@ function solidsFor(state: State, ctx: Ctx, e: Enemy, def: BodyDef): readonly Sol
  * meets that solid.
  * While it is kept the body walks along the solid's edge where it stands, and comes no nearer to it. A
  * goal that lies in the solid cannot open: the body walks straight at it and the slide takes it as near
- * as the solid lets it.
+ * as the solid lets it (goalIn: for a piece of the map's boundary, the goal in any piece of it).
  */
 function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: number, uy: number, d: number): Vec {
   if (solids.length === 0) return { x: ux, y: uy };
   let met: Solid | null = null;
   if (ai.round !== 0) {
     const kept = solids.find((s) => s.id === ai.roundOf);
-    const shut = kept !== undefined && solidGap(kept.shape, to.x, to.y, e.radius) >= 0 && firstHit([kept], e.pos.x, e.pos.y, to.x, to.y, e.radius) !== null;
+    const shut = kept !== undefined && !goalIn(solids, kept, to, e.radius) && firstHit([kept], e.pos.x, e.pos.y, to.x, to.y, e.radius) !== null;
     if (shut) met = kept;
     else {
       ai.round = 0;
@@ -930,7 +995,7 @@ function wayRound(solids: readonly Solid[], e: Enemy, ai: Ai, to: Vec, ux: numbe
       const hit = firstHit(solids, x0, y0, x0 + ux * ahead, y0 + uy * ahead);
       if (hit !== null && (near === null || hit.t < near.t)) near = hit;
     }
-    if (near === null || solidGap(near.solid.shape, to.x, to.y, e.radius) < 0) return { x: ux, y: uy };
+    if (near === null || goalIn(solids, near.solid, to, e.radius)) return { x: ux, y: uy };
     met = near.solid;
     // Which side of the straight way the solid's middle lies on: over 0 the side +1.
     const mid = (met.shape.y - e.pos.y) * ux - (met.shape.x - e.pos.x) * uy;
@@ -1309,6 +1374,39 @@ function pursue(state: State, ctx: Ctx, e: Enemy, def: BodyDef, solids: readonly
 }
 
 /**
+ * Where an elite that fell behind comes back in (BALANCE-feel.md l.400; ENEMIES-elites.md l.18: "it re-enters
+ * at the nearest clear camera edge alive"): the place of the ring round the view nearest where it stands,
+ * the whole body spawn_ring_margin_L past the edge.
+ * For an elite's entry the window's top edge counts as blocked (the manager's BUILD-41B, 6 (a), Dec 4, 2026;
+ * the lead's order of 1:26 AM MT: "it passes to the next clear edge clockwise, with no draw more from the
+ * stream; where no other edge is clear the top is taken as today (no elite is held back for this rule)";
+ * the elite's arrival is a shown thing, the gold arrow, the arrival clip, the grace, and under the plates
+ * none of it is seen). The top edge is the side of the ring that lies above the view's top, whole (the
+ * lead's reading, as the director's aboveTop reads it): a nearest place whose middle is above the view's top
+ * line passes to the right edge, then the bottom, then the left, as the player sees a clock's hand go.
+ * PICK (the order names the edge and no place on it): on the edge it takes, the place nearest where the body
+ * stands, an upright edge's held to the view's top line so that it is never above it. An edge is clear when
+ * the field gives that place back unmoved (contract 2, freePlace) and the body's circle there lies inside
+ * the level's walls (the same test the director's edgeBlocked makes). To undo: the three places below.
+ */
+function eliteBack(state: State, ctx: Ctx, e: Enemy): Vec {
+  const v = state.view;
+  const out = ctx.data.number('spawn_ring_margin_L') + e.radius;
+  const hx = v.w / 2 + out;
+  const hy = v.h / 2 + out;
+  const x = Math.min(Math.max(e.pos.x, v.x - hx), v.x + hx);
+  const at = { x, y: Math.min(Math.max(e.pos.y, v.y - hy), v.y + hy) };
+  const top = v.y - v.h / 2;
+  if (at.y >= top) return at;
+  for (const place of [{ x: v.x + hx, y: top }, { x, y: v.y + hy }, { x: v.x - hx, y: top }]) {
+    if (!insideBounds(state.field.bounds, place.x, place.y, e.radius)) continue;
+    const free = ctx.modules.field.freePlace?.(state, ctx, place, e.radius);
+    if (free === undefined || (free.x === place.x && free.y === place.y)) return place;
+  }
+  return at;
+}
+
+/**
  * True when a body may touch the rider on this tick: its arrival grace is over (BALANCE-feel.md l.399) and,
  * for a body a Summoner added, the grace of its appearance too (ENEMIES-behaviours.md l.367).
  */
@@ -1451,8 +1549,10 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   // A land rule marches the body (LandRule.march; Geometric Formation, l.606): its touch stands.
   if (rulesMarch(state, ctx, host, e)) return;
 
-  // A new attack: on screen, the grace over, the card's cooldown over, its "When" true, a place under its cap.
-  if (grace && onScreen(state, e) && !heldBack(state, e)) {
+  // A new attack: on screen and clear of the HUD's strip (a body under it goes on in pursuit: "Waiting bodies
+  // continue to reposition", l.38), the grace over, the card's cooldown over, its "When" true, a place under
+  // its cap.
+  if (grace && onScreen(state, e) && !underHud(state, e.pos, e.radius) && !heldBack(state, e)) {
     for (let at = 0; at < def.cards.length; at++) {
       const next = def.cards[at]!;
       if (tick < (ai.cds[at] ?? 0)) continue;
@@ -1558,11 +1658,20 @@ export function hostOf(state: State, ctx: Ctx): Host {
       return placesUsed(b, e) < b.budget;
     },
     place(e: Enemy, laid?: () => readonly Laid[]): boolean {
+      // The HUD's guard for a hand's card (ENEMIES-behaviours.md l.37, "obscured by UI ... do not enter
+      // wind-up"; the manager's BUILD-44, 1: "A support cast is no attack attempt"): a card that would lay a
+      // shape that hurts does not begin while a part of its body's box is under the strip. No place is taken
+      // and no claim noted: the body is not ready, as for StartGap.
+      // PICK (BUILD-44, 3 orders "the hands' cards without the Rally" and names no measure of a card that is
+      // no attack attempt): a card is bound when it says a shape that hurts to this asking; one that says
+      // none (the Shield-Wall Rally, the Banner's call) is not.
+      if (laid !== undefined && aiOf(e).place === undefined && !hudLets(state, e, laid)) return false;
       const card = handOf(e)?.card;
       return takePlace(state, ctx, e, card !== undefined && !isElite(e) && !marked(card(ctx, e), true), laid);
     },
     room: (_e: Enemy | null, laid: readonly Laid[]): boolean => roomFor(state, ctx, laid),
     hold: (e: Enemy, laid: readonly Laid[]): boolean => wayFree(state, ctx, e, laid),
+    clear: (e: Enemy, laid: readonly Laid[]): boolean => hudLets(state, e, () => laid),
     follow: (e: Enemy, init: Omit<Hazard, 'id'>): Hazard | null => followUp(state, ctx, e, [init])?.[0] ?? null,
     rest: (e: Enemy, hazard: Hazard): void => {
       const rule = hazard.own['rule'];
@@ -1604,6 +1713,12 @@ export function hostOf(state: State, ctx: Ctx): Host {
       const mine = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && !isPart(o));
       const cap = mine.some((o) => o.form === 'event') ? state.meta.capRow.event : state.meta.capRow.ordinary;
       if (mine.length >= cap) return null;
+      // The manager's ruling BUILD-47 (b), Dec 4, 2026: "no warning is shown for a body that is not born". No
+      // child takes the room a running warning has promised its bodies under the event's cap. A stand-in (the
+      // contract holds no word of a promise): the sizes of the director's warnings are read in its own bag,
+      // as the ring's gap is.
+      const promised = promisedBodies(state);
+      if (promised > 0 && mine.length + promised >= state.meta.capRow.event) return null;
       // A child of a fight's helper is a helper (ENEMIES-behaviours.md l.699: "including anything those
       // helpers spawn"); any other is a body of the waves.
       const form = parent !== null && parent.form === 'helper' ? 'helper' : 'regular';
@@ -1866,6 +1981,8 @@ export const enemies: EnemiesModule = {
         if (h.phase === 'tell' && tick >= h.liveAt) h.phase = 'live';
         if (h.phase !== 'spent' && tick >= h.endAt) h.phase = 'spent';
       }
+      // A body that returned takes up what a land rule kept on it (LandRule.keep), before any rule or hand thinks.
+      for (const e of state.enemies) if (e.ai['note'] !== undefined) rulesTakeUp(e);
       // What lives apart from a body (a shot in flight, a pool, a brood that rises), before any body thinks.
       const host = hostOf(state, ctx);
       for (const { hand } of HANDS) hand.tick?.(state, ctx, host);
@@ -1962,10 +2079,7 @@ export const enemies: EnemiesModule = {
       if (ai.far < 0) ai.far = tick;
       if (tick - ai.far < delay) continue;
       if (e.form === 'elite' || e.form === 'namedElite') {
-        const out = ctx.data.number('spawn_ring_margin_L') + e.radius;
-        const hx = state.view.w / 2 + out;
-        const hy = state.view.h / 2 + out;
-        e.pos = { x: Math.min(Math.max(e.pos.x, state.view.x - hx), state.view.x + hx), y: Math.min(Math.max(e.pos.y, state.view.y - hy), state.view.y + hy) };
+        e.pos = eliteBack(state, ctx, e);
         e.prev = { x: e.pos.x, y: e.pos.y };
         ai.far = -1;
         // "With a fresh edge cue and arrival grace" (ENEMIES-behaviours.md l.29; ENEMIES-elites.md l.18):
@@ -2142,7 +2256,10 @@ export const enemies: EnemiesModule = {
     // An elite withdrawn keeps its attack timers (ENEMIES-bosses.md l.71): what is left of each cooldown stays
     // in its bag for the one who holds it; an attack under way is dropped.
     if (how === 'withdrawn') aiOf(e).left = aiOf(e).cds.map((c) => Math.max(0, c - state.clock.tick));
+    // And what a land rule keeps on its carrier (LandRule.keep), read before the body lets go of anything.
+    const note = how === 'withdrawn' ? rulesKeep(e) : null;
     leave(state, ctx, e);
+    if (note !== null) e.ai['note'] = note;
     // The second hand keeps its timers in its own bag and writes what is left of each as it lets the body go.
     if (how === 'withdrawn' && elites.plays(e)) aiOf(e).left = eliteBagOf(e, 0).left.slice();
     // Ruling O14: at a boss warning a body on screen leaves its gems and coins where it fell, with no credit

@@ -9,13 +9,16 @@
 import { execFileSync } from 'node:child_process';
 import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { each } from '../../../src/ui/bind';
 import { RIDE, RIDE_MOMENTS } from '../../../src/ui/binders/teach_captions';
 import type { RideDevice } from '../../../src/ui/binders/teach_captions';
 import type { LayoutElement } from '../../../src/ui/layouts';
 import { FAMILIES, G2_READS_FILES_MS, TEXT_SIZES, carried, laid } from './g2-kit';
 import type { Carried } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const SCREEN = 'teach_captions';
 /** The kit's rows of the two painted icons: a key's cap, the controller's stick. */

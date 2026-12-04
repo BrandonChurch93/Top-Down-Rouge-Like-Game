@@ -25,7 +25,7 @@ import { atan2, cos, hypot, sin } from '../../core/math';
 import { kitCard, proseNumber } from '../../data/index';
 import type { KitCardCode, SettingName } from '../../data/index';
 import { addEnemy, firstHit, moveRound, placeFree, shapeBox, solidNormal, solidsOf } from '../contract/index';
-import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Bounds, BoxShape, Ctx, DamageClass, Enemy, EnemyForm, Hazard, Json, Shape, SimData, Solid, SolidShape, State, Tick, Vec } from '../contract/index';
 
 /** The roles of this hand, by the word the level's row gives them (LevelFight.row.role). */
 export type RoleName = 'Skylord' | 'Warlord' | 'Runner' | 'Marksman' | 'Bombardier' | 'Breaker';
@@ -38,8 +38,11 @@ export interface Frame {
    * fits off the mark and off every solid the frame counts. The mark is the list of the shapes that lock
    * together and are checked as one: a circle, a capsule or a box (a lane), a sector (a cone), or several of them
    * (the two sides of the Muster Line's aisle, the knives of one flick).
+   * `raised`: the shapes of the solids this mark will raise (BALANCE-feel.md l.326 "boss way-out checks
+   * treat pillars as solid so an attack's only safe gap never hides behind one"). The check counts each as
+   * a solid that already stands, from the lock on; the state's list is not written. Left out: none.
    */
-  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, marks: AnyShape[]): boolean;
+  wayOut(state: State, ctx: Ctx, fight: BossFight, rider: Vec, tellS: number, marks: AnyShape[], raised?: readonly SolidShape[]): boolean;
   /** The damage of a class on this level before armour (Hazard.raw). */
   raw(state: State, ctx: Ctx, cls: DamageClass): number;
   /**
@@ -627,13 +630,32 @@ export function noRound(): Round {
   return { of: -1, turn: 0, turned: false };
 }
 
+/** True for a solid that is the map's own edge: a wall or a gate (the contract's classes, types.ts SolidClass). */
+function ofMapEdge(s: Solid): boolean {
+  return s.class === 'wall' || s.class === 'gate';
+}
+
 /**
- * The footing of this tick: the solids that stand (solidsOf: a cleared prop is left out), the map's walls
- * where the field wrote them, and the plan's feelers.
+ * The solids a role's ground body goes round, is put clear of and ends a lane on: those that stand, less the
+ * map's own edge. The contract's walls' seam (README.md, Dec 3, 2026, 10:57 PM MT): on a walled map the field
+ * lays each edge of state.field.bounds as a solid of class `wall` too (a `gate` in its line, later), and "A
+ * reader holds a body by the solid or by the bounds, never by both." A role's body is held by the bounds
+ * (inBounds, the strides' walls, toSolid), so it reads no wall as a solid. MEASURED with both
+ * (tests/sim/boss/role-map-walls.test.ts, red first): every ground role's ride parted from its ride on the
+ * bounds alone. The list itself comes back where it holds no edge, so an open field makes nothing.
+ */
+function standing(solids: readonly Solid[]): readonly Solid[] {
+  for (let i = 0; i < solids.length; i++) if (ofMapEdge(solids[i]!)) return solids.filter((s) => !ofMapEdge(s));
+  return solids;
+}
+
+/**
+ * The footing of this tick: the solids that stand (solidsOf: a cleared prop is left out; the map's own walls
+ * are left out, `standing`), the map's walls where the field wrote them as bounds, and the plan's feelers.
  */
 export function footingOf(state: State): Footing {
   return {
-    solids: solidsOf(state),
+    solids: standing(solidsOf(state)),
     bounds: state.field.bounds ?? null,
     aheadL: proseNumber('ground_enemy_feeler_ahead_L'),
     rays: proseNumber('ground_enemy_feeler_rays'),

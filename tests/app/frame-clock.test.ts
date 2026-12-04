@@ -7,6 +7,7 @@
 // The lead's ruling of Dec 3, 2026, 5:55 PM MT: the plan's rule stands as written; the ride takes its first
 // tick only when the level's first view has been drawn once, and the clock is set anew at that frame.
 // No number of the game is typed here: the lengths are the rules' own (the stall length, the tick).
+import '../ui/fit/limit-loop';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';

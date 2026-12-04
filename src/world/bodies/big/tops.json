@@ -36,6 +36,30 @@
    "topL": 1.855348,
    "sideL": 0.841043,
    "framesSha256": "ae2e0ee75ec15234bfae4b37c3d7bd1d86099f5c54b884a64b6f13f901cf528c"
+  },
+  "body-la1-giant-gargoyle-hound": {
+   "look": "enemy_la1_giant_gargoyle_hound",
+   "form": "giant",
+   "frames": 111,
+   "topPx": 554,
+   "topFrame": "edge-pounce-tell-2",
+   "sidePx": 404,
+   "sideFrame": "edge-entry-1",
+   "topL": 1.541203,
+   "sideL": 1.12391,
+   "framesSha256": "d5e2d717b4d7dfc0ddf253cbef074e7cd0656e623d6791678ea1430ff6509ba7"
+  },
+  "body-la1-giant-battering-rammer": {
+   "look": "enemy_la1_giant_battering_rammer",
+   "form": "giant",
+   "frames": 105,
+   "topPx": 584,
+   "topFrame": "edge-breaker-tell-1",
+   "sidePx": 426,
+   "sideFrame": "edge-breaker-strike-1",
+   "topL": 2.250833,
+   "sideL": 1.641875,
+   "framesSha256": "f16eab18eca9f71f6a86155e25f808c9ee654a542b4f00f15612bce1efac4f1b"
   }
  }
 }

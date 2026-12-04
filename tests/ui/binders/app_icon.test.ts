@@ -1,5 +1,6 @@
 // The binder of the app icon's sheet: a reference sheet laid once, on the computer's canvas, with nothing laid over it.
 // Every expectation is read from the data or from the layout as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { byKey } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';

@@ -3,6 +3,7 @@
 // the layouts, its output committed), every row equal on the page, and a red control."
 // The fixture is tests/ui/breaks/record-lines.json; its head names the command. No word and no number of the game
 // is typed here: the rows, the counts and the names' counts are the fixture's.
+import './fit/limit-files';
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';

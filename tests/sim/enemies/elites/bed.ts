@@ -16,6 +16,7 @@ import { bagOf, cardsOfElite, eliteNumber, elites } from '../../../../src/sim/en
 import type { Card, EliteBag } from '../../../../src/sim/enemies/elites/index';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
 import { rider as riderModule } from '../../../../src/sim/rider/index';
+import { RIDGE_RULE } from '../../../../src/sim/enemies/ridges';
 
 /** A link the hand asked of the host; `pushCap` is there only where the hand handed one in. */
 export interface Link { by: number; targets: number[]; until: number; speedOnly: boolean; pushCap?: number }
@@ -97,6 +98,12 @@ export function walkerOf(land: string): string {
 }
 
 /**
+ * The land's rules a hand's cards lay, whose site's rest the module holds at the hand's asking (../../../../
+ * src/sim/enemies/frame.ts, Host.rest): a patch that is a rule, by its name, and a ridge, the land's Sand Ridges.
+ */
+export const rulesOf = (cards: readonly Card[]): string[] => [...cards.filter((c) => c.patch?.rule).map((c) => c.patch!.of), ...(cards.some((c) => c.ridge) ? [RIDGE_RULE] : [])];
+
+/**
  * CONTRACT 3, E15 (src/sim/contract/types.ts, EnemyAct), asked on every tick of every bed: the body's `act`
  * reads as the module's keys do. Between cards it holds none; in a card its state is the key's, its `until`
  * the key's (the shifted one on a held tick), its `card` the heading of the card under way, its `dir` a unit
@@ -106,7 +113,9 @@ export function actHolds(bed: EliteBed): void {
   const k = bed.keys();
   const act = bed.e.act;
   const tick = bed.state.clock.tick;
-  for (const h of bed.hazards()) expect(bed.cards.find((c) => c.heading === h.card)?.name, 'a hazard holds its card\'s heading').toBe(h.attack);
+  // The module's mark of a site at rest (../../../../src/sim/enemies/landrule.ts restSite, `own.rest`) is no
+  // hazard of the hand: the module lays it under the body's id with the rule's name as its attack.
+  for (const h of bed.hazards()) if (h.own['rest'] !== true) expect(bed.cards.find((c) => c.heading === h.card)?.name, 'a hazard holds its card\'s heading').toBe(h.attack);
   if (k.st === 'move') return void expect(act, 'no act between cards').toBeUndefined();
   expect(act, `an act in the stage ${k.st}`).toBeDefined();
   expect(act!.state).toBe(k.st);
@@ -526,8 +535,9 @@ export function prove(p: Proof): { bed: EliteBed; seen: Seen } {
     if (canHurtNow(bed)) lastHarm = tick;
     const live = bed.hazards().filter((h) => h.phase === 'live');
     if (live.length > 0 && tick < began + ctx.ticks(n(tellKey))) early = true;
-    // A slow patch is no mark of a strike: it is live while it slows, and never hurts (CONTRACT 3, H5).
-    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow')) neutralLive = true;
+    // A slow patch is no mark of a strike: it is live while it slows, and never hurts (CONTRACT 3, H5). Nor is
+    // a solid to be: it lies live under its crest while the crest stands, and never hurts (CONTRACT 3B).
+    if (live.some((h) => h.own['harm'] !== true && h.effect !== 'slow' && h.effect !== 'solid')) neutralLive = true;
     hits.forEach((spot, i) => { if (bed.touched(spot)) hit[i] = true; });
     misses.forEach((spot, i) => { if (bed.touched(spot)) missed[i] = true; });
   });

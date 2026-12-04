@@ -1,7 +1,7 @@
 // The Settings screen's rows: the rows read from the plan's table (src/ui/settings-rows.ts), the binder that
 // lays a view's values on a group's list, and its reducer. Every expectation is read from the data, the plan's
 // table or the layouts as carried; no word shown and no number of the game is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable, settings, strings } from '../../../src/data/index';
 import rules from '../../../src/data/ui/rules.json';
 import type { SettingName } from '../../../src/data/index';
@@ -16,8 +16,11 @@ import { atShare, choiceAt, choiceValue, flagWords, onStep, settingRow, settingR
 import type { ChoiceRow, RangeRow, SettingRow } from '../../../src/ui/settings-rows';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { carried, g2Patience, laid as built, pressable, said, unanswered, uncontrolled } from './g2-kit';
+import { carried, g2Patience, laid as built, pressable, said, unanswered, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 type RowPart = LayoutElement & { on?: boolean; value?: number; at_start?: boolean; at_end?: boolean };
 /** The end of a moment the build composed itself (pipeline/compose/README.md): not approved. */

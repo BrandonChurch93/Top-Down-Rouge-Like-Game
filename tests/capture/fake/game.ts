@@ -48,6 +48,13 @@ export interface FakeOptions {
    * rules, and the reveal does not pass by itself. Not given: no reveal.
    */
   reveal?: boolean;
+  /**
+   * The lesson of a first ride (the app's screen `teach_captions`, a screen of live play: src/ui/flow.ts,
+   * LIVE_SCREENS; G's mail of Dec 4, 2026, 3:23 AM MT: "a first ridden ride stands on teach_captions from tick 0
+   * until first steer"). Given: a run's live screen is `teach_captions`, the HUD with the lesson over it (Pause
+   * and the steering are the HUD's), until a device has steered off the rest. Not given: the HUD from the start.
+   */
+  lesson?: boolean;
 }
 
 /** What the fake adds to Game: a press by a control's id, for the tests. */
@@ -61,6 +68,8 @@ export interface FakeGame extends Game {
 const OWN_SEED = 1;
 
 const RESULTS = ['victory', 'defeat'];
+/** The fake's screens of live play: the HUD, and the HUD with the lesson over it. */
+const LIVE = ['hud', 'teach_captions'];
 /** Where a control leads, by its id. */
 const LEADS: Record<string, string> = {
   'menu.title.main_menu': 'main_menu', level_select: 'land_view', 'menu.land.start': 'loadout', 'run.result.main_menu': 'main_menu',
@@ -89,6 +98,8 @@ export function createFakeGame(options: FakeOptions): FakeGame {
   let reveal: { chestId: number; stage: 'plays' | 'rest' | 'done' } | null = null;
   let steer = { x: 0, y: 0 };
   let sent = { x: 0, y: 0 };
+  /** A device has steered off the rest in this run: the lesson of `lesson` is over. */
+  let steeredOnce = false;
   const keys = new Set<string>();
   let stick: { id: number; x: number; y: number } | null = null;
   let padWas: boolean[] = [];
@@ -134,7 +145,8 @@ export function createFakeGame(options: FakeOptions): FakeGame {
       const shown = revealNow();
       if (shown !== null && shown.stage !== 'done') return { id: REVEALS[shown.chestId % REVEALS.length]!, moment: null };
       if (run.overlay !== null) return { id: run.overlay.kind === 'hand' ? 'level_up' : run.overlay.kind === 'chest' ? 'chest' : 'revive_prompt', moment: null };
-      return { id: 'hud', moment: null };
+      if (options.lesson === true && !steeredOnce && (steer.x !== 0 || steer.y !== 0)) steeredOnce = true;
+      return { id: options.lesson === true && !steeredOnce ? 'teach_captions' : 'hud', moment: null };
     }
     return screen;
   }
@@ -146,6 +158,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
       case 'title':
         return [box(now.moment === 'first_ride' ? 'menu.title.ride' : 'menu.title.main_menu', 0.3, 0.6, 0.4, 0.1)];
       case 'hud':
+      case 'teach_captions':
         return [box('pause', 0.88, 0.02, 0.1, 0.06)];
       case 'level_up': {
         const count = open !== null && open.kind === 'hand' ? open.cards.length : 0;
@@ -176,6 +189,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     held = 0;
     reveal = null;
     sent = { x: 0, y: 0 };
+    steeredOnce = false;
   }
 
   function press(id: string): void {
@@ -247,7 +261,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     if (e.repeat) return;
     byFocus = true;
     const now = screenNow().id;
-    if (now === 'hud') {
+    if (LIVE.includes(now)) {
       if (e.code === 'Escape' || e.code === 'KeyP') return press('pause');
       keys.add(e.code);
       return keySteer();
@@ -284,7 +298,7 @@ export function createFakeGame(options: FakeOptions): FakeGame {
       if (hit) press(hit.id);
       // A finger that lands on no control in the lower part of the window (touch_stick_zone_pct) is the
       // stick, floating at where it landed.
-      else if (stick === null && sim !== null && screenNow().id === 'hud' && p.y >= spec.height * (1 - sim.data.number('touch_stick_zone_pct') / 100)) stick = { id: t.identifier, x: p.x, y: p.y };
+      else if (stick === null && sim !== null && LIVE.includes(screenNow().id) && p.y >= spec.height * (1 - sim.data.number('touch_stick_zone_pct') / 100)) stick = { id: t.identifier, x: p.x, y: p.y };
     }
   }
   function onTouchMove(e: TouchEvent): void {
@@ -314,13 +328,13 @@ export function createFakeGame(options: FakeOptions): FakeGame {
     if (down.includes(true) || (pad.axes[0] ?? 0) !== 0 || (pad.axes[1] ?? 0) !== 0) byFocus = true;
     const fresh = (i: number): boolean => down[i] === true && padWas[i] !== true;
     const now = screenNow().id;
-    if (fresh(PAD.menu) && now === 'hud') press('pause');
+    if (fresh(PAD.menu) && LIVE.includes(now)) press('pause');
     else if (fresh(PAD.menu) && now === 'pause') press('run.pause.resume');
     if (fresh(PAD.right) || fresh(PAD.down)) moveFocus(1);
     if (fresh(PAD.left) || fresh(PAD.up)) moveFocus(-1);
     if (fresh(PAD.a)) pressFocused();
     padWas = down;
-    if (now === 'hud') {
+    if (LIVE.includes(now)) {
       const dead = sim!.data.number('gamepad_deadzone');
       const x = pad.axes[0] ?? 0;
       const y = pad.axes[1] ?? 0;

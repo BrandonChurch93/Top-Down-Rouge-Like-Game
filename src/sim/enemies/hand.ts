@@ -2,8 +2,8 @@
 // the stages of a card, the bearing to the rider, the count of a card's attacks in progress. No rule of a
 // card stands here and no number of the game.
 import { atan2, hypot } from '../../core/math';
-import { shapeBox, sharedStatus } from '../contract/index';
-import type { AnyShape, BoxShape, Ctx, DamageClass, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import { isHoled, shapeBox, sharedStatus, touchesHoled } from '../contract/index';
+import type { AnyShape, BoxShape, Ctx, DamageClass, Enemy, Hazard, HazardShape, JsonObject, State, Vec } from '../contract/index';
 import type { CardKeys, CardStage, Host, Laid } from './frame';
 import { rosterBody } from './bodies';
 import { cardOf } from './reads';
@@ -234,8 +234,11 @@ export function headingFor(ctx: Ctx, e: Enemy, regular: string, elite: string, b
  * (contract 3, H1: a middle, a half length as a vector, a half width across) is read in its own two axes:
  * the circle touches it where its centre lies no farther than its radius from the rectangle. A box of no
  * length is its middle point alone.
+ * A shape with a hole (contract 3, HoledShape; LA7-gloaming-glade.md l.53, l.54) is asked by the contract's
+ * own reading of it (touchesHoled): its whole shape touched, and the circle not wholly in the hole.
  */
-export function shapeTouches(shape: AnyShape, p: Vec, r: number): boolean {
+export function shapeTouches(shape: HazardShape, p: Vec, r: number): boolean {
+  if (isHoled(shape)) return touchesHoled(shape, p.x, p.y, r, (whole) => shapeTouches(whole, p, r));
   if (shape.kind === 'box') {
     const half = hypot(shape.hx, shape.hy);
     // A box of no length has no normal for its width to lie along (the contract: "plus and minus the unit

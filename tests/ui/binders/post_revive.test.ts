@@ -1,5 +1,6 @@
 // The binder of the safety window after a revive: the run's own HUD with the health the rise gave, for as
 // long as the revive's own safety runs. Every expectation is read from the data, the state or the file.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/index';

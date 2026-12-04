@@ -1,5 +1,6 @@
 // The ending's binder: the title, CONTINUE and no prose. Every expectation is read from the data or from the
 // layout as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { byKey } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';

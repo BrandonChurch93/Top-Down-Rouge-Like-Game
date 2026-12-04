@@ -2,7 +2,7 @@
 // game-plan/boss-cards/LA8-dawnreach-terrace.md l.55 to l.60. The drum each Overhead Smash leaves, where and
 // how it lies, its roll line, the knight's push, the roll and what breaks it, and the stagger of a Titan it
 // strikes. Every expected number is read from the settings or off the kit's own marks.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { LOOSE_DRUM_KEY, drumShape, looseDrum, looseDrumOwn } from '../../../src/sim/boss/breaker-la8';
 import type { Drum } from '../../../src/sim/boss/breaker-la8';
@@ -11,6 +11,14 @@ import { solidGap } from '../../../src/sim/contract/index';
 import type { Barrier, LevelId, Vec } from '../../../src/sim/contract/index';
 import { NEAR, body, bossBody, bossFixture, enter, events, hazard, hit, momentOf, moments, own, planNumber, rideTo, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const SIGN = looseDrum();
 const LAND = SIGN.land;

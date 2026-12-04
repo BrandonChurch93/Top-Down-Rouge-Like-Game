@@ -3,7 +3,7 @@
 // its last hit; and the bodies that died, for as long as a painted death may take. A painter keeps no memory:
 // what it needs of a body's past, the scene hands it on the item. Everything here counts in ticks of the
 // rules and is moved once a tick, so the same run gives the same pictures at any picture rate.
-import { planTable, settingNumber } from '../../data/index';
+import { pickNumber, planTable, settingNumber } from '../../data/index';
 import { ticksOf } from '../../sim/contract/index';
 import type { Enemy, State } from '../../sim/contract/index';
 import { RATIO } from './standin-style';
@@ -94,21 +94,21 @@ export function facingDeadShare(): number {
 }
 
 /**
- * The seconds from one turn of an ENEMY's body to its next, at the least: a name of the scene's own.
+ * The seconds from one turn of an ENEMY's body to its next, at the least: the data's pick
+ * `enemy_turn_hold_s`, read by its name (pipeline/picks.where.tsv; the lead's order of Dec 3, 2026, 11:39 PM
+ * MT: a pick may be a number the plan lends, here the plan's own value of `facing_flip_s`,
+ * game-plan/BALANCE-feel.md l.520, as it stands before the row of the overrides).
  * PICK, RULED by the lead on Dec 3, 2026, 11:20 PM MT, point 1 ("AN ENEMY'S TURN STAYS AS IT IS TODAY. Its
  * hold between two turns keeps today's 0.10 s by a name of the scene's own"): until that day the hold read
- * the mount's `facing_flip_s` (game-plan/BALANCE-feel.md l.520, 0.10 s in the plan), the scene's pick for a
- * thing the plan has no line for. The manager's BUILD-38 took that setting to no time for the RIDER ("A turn
- * narrows the rider by nothing"; the plan narrows no other body: ENEMIES-bosses.md l.220,
- * ENEMIES-behaviours.md l.618), by one row of pipeline/OVERRIDES.tsv; the enemies keep the plan's value, so
- * that no enemy's picture changes. The number stands here because the made data keeps the plan's value in
- * its provenance alone, which no module of the game carries (src/data/index.ts l.4);
- * tests/scenes/level/seam-bodies.test.ts and flip-none.test.ts hold it to that provenance, so it cannot
- * part from the plan's line unseen. To undo: a setting of the data for it, read here by its name.
+ * the mount's `facing_flip_s`, the scene's pick for a thing the plan has no line for. The manager's BUILD-38
+ * took that setting to no time for the RIDER ("A turn narrows the rider by nothing"; the plan narrows no
+ * other body: ENEMIES-bosses.md l.220, ENEMIES-behaviours.md l.618), by one row of pipeline/OVERRIDES.tsv;
+ * the enemies keep the plan's value, so that no enemy's picture changes. The scene types no number for it:
+ * tests/scenes/level/seam-bodies.test.ts and flip-none.test.ts hold the read to the plan's line.
+ * To undo: another name of the data.
  */
-export const ENEMY_TURN_HOLD_S = 0.10;
 export function enemyTurnHoldS(): number {
-  return ENEMY_TURN_HOLD_S;
+  return pickNumber('enemy_turn_hold_s');
 }
 
 /**
