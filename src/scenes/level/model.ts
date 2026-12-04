@@ -24,6 +24,7 @@ import { landCodeOf } from './lands';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
+import { isMutationLine } from './kinds';
 import { wallCut } from './wall-clip';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
@@ -80,6 +81,8 @@ interface Effect {
   form: string;
   /** A spark and a burst: the direction of the blow, in radians. Else 0. */
   angle: number;
+  /** A burst: the mutation line whose circle the rules laid about the fallen body on the tick of its death (lineAbout). Else absent. */
+  line?: string;
 }
 
 /** The centre of the picture, in L. */
@@ -686,6 +689,11 @@ export class SceneModel {
         const fx = this.add('burst', bodyLook(e.body).id, e.tick + this.stoodBefore, this.life.burst, e.pos.x, e.pos.y, 0, 0, body ? body.radius : this.loose, 0, 0, false);
         fx.form = e.form;
         fx.angle = blowAngle(state, e.pos.x, e.pos.y);
+        // The line whose strike this death is (the manager's BUILD-47, point 4: "the strike at a death is the
+        // dying body's own look, drawn with the body and outside the capped ground layer"): said on the
+        // burst, which is laid outside that layer at every death; the line's ground shape stays in it.
+        const line = lineAbout(state, e.tick, e.pos.x, e.pos.y);
+        if (line !== undefined) fx.line = line;
         break;
       }
       case 'riderHit': {
@@ -1919,7 +1927,30 @@ export class SceneModel {
     it.size2 = fx.kind === 'number' ? numberLift(fx.overLook, fx.overForm, fx.overR) : 0;
     it.form = fx.form;
     it.angle = fx.angle;
+    if (fx.line !== undefined) it.state = fx.line;
   }
+}
+
+/**
+ * The mutation line whose circle the rules laid about a body on the tick of its death, at the place it
+ * fell: the id of the line as the rules name its shapes (`mutation_<line>`, src/sim/contract/types.ts,
+ * WeaponShape.weapon), read from the rules' list of shapes as it stands on that tick; undefined where none
+ * lies there. Today the one such shape is the Blight line's spread (src/sim/weapons/mutation.ts: "the
+ * spread's circle about the fallen body, on its one tick", `from` the tick, its middle the kill's place).
+ * PICK (the contract gives a death no word for the line that struck at it; the manager's BUILD-47, point 4,
+ * and the effects' painter's mail of Dec 4, 2026, 6:27 AM MT, agreed at 6:22 AM by my clock): the shape is
+ * known by three things together, a line's id, the tick of the death as its first tick, and the death's own
+ * place as the circle's middle, to the number; its radius is not asked. A circle a line lays about the
+ * knight (the Blight's puff) is taken for it only where he stands on the fallen body's very place. A spread
+ * about a living boss or giant at a step of its health has no death and so no burst: nothing is said there.
+ * To undo: drop the call at enemyKilled.
+ */
+function lineAbout(state: State, tick: number, x: number, y: number): string | undefined {
+  for (const sh of state.shapes ?? NO_SHAPES) {
+    if (sh.from !== tick || sh.shape.kind !== 'circle' || !isMutationLine(sh.weapon)) continue;
+    if (sh.shape.x === x && sh.shape.y === y) return sh.weapon;
+  }
+  return undefined;
 }
 
 /**
