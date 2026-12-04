@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 68, PUSHED, NOT HANDED IN: Q2's mail, the fetch of 7:04 AM MT (Dec 4, 2026, 7:09 AM MT)
+
+- THE PUSH: `agent/phase2-map` 28aeafbe (OWED rev 68, written 7:06 AM MT on main 94be93b7, one commit over rev 67's 5602b805; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 67: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
+- COUNTS (MEASURED by the script that writes the file): 715 open rows of 1,113 ids; 3 new (O1111 to O1113); 0 closed; 3 rows under another wait than in rev 67 (O1107 nothing to another owner; O1097 the lead to another owner; O1071 the lead to nothing).
+- BY WAIT (MEASURED, the same script): the lead 267, nothing 198, another owner 141, Brandon 48, not owed 46, CONTRACT 4 8, UNKNOWN 4, the data 3, CONTRACT 3 0.
+- WALLS 4, read whole (`agent/world-floors` d979a8c2, measured tree 55fa235f): new O1111, the switch that draws the map wall in the game, handed in by its report's word; its whole run alone has two reds, both said before the run by Q2 (one waits on the scene's fill of the wall's bounds, one on Q1's pack): on the lead. New O1112, the lower wall not made (Q2's own). O1107: the runs are cut and pushed (Q2's mail), the pack is Q1's: the row waits on Q1. O343: its ride is taken off Q2's branch, since it ends by its clock on a union with the walls' trial; it stays owed.
+- BESIDE, read whole (`agent/screens-3` 62354eef, green 095ba894): O1097, G3's half built red first; G's one commit asked and promised at 6:55 AM MT as G3 has it: the row waits on G. By G3's count six strings on nine screens break otherwise than the rules beside an icon. New O1113, words beside a padlock stay untold: UNKNOWN whose, G3 asks nobody.
+- BY SUBJECTS ALONE: `agent/boss-39` ddc0c95e (O1071, J 43: a giant comes at its card's gait, red first): J's own now.
+- NOT LINES I HOLD: the lead's orders, words and takings that the reports name; the owners' hand-in mails; the manager's BUILD-47 to BUILD-49 (on no branch of origin I read).
+- NOT DONE: mails 32 and 33 (not on main 94be93b7: MEASURED by `git ls-remote origin main` at 7:09 AM MT). No fetch since 7:04 AM MT.
+- PARTS: nothing of `parts/`, `pipeline/parts.mjs` or its tests moved since 34db66a1 and main did not move, so no run was made; the last measure is rev 56's block below, on a7b41dd0.
+
 ## OWED rev 67, PUSHED, NOT HANDED IN: Q3B's mail, the fetch of 6:56 AM MT (Dec 4, 2026, 7:03 AM MT)
 
 - THE PUSH: `agent/phase2-map` 5602b805 (OWED rev 67, written 7:00 AM MT on main 94be93b7, one commit over rev 66's d2c900c1; `work/OWED.md` alone: MEASURED by `git diff --stat`). No mail to the lead, as for revs 57 to 66: its mails 32 and 33 to the manager are not on main. `src/data/MANIFEST.json` is not moved by me.
