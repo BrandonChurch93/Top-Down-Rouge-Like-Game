@@ -87,6 +87,10 @@ vi.mock('../../../src/sim/boss/marksman-la7', (load) => watch.file('marksman-la7
 vi.mock('../../../src/sim/boss/marksman-la8', (load) => watch.file('marksman-la8.ts', load as Load));
 vi.mock('../../../src/sim/boss/bombardier-la7', (load) => watch.file('bombardier-la7.ts', load as Load));
 vi.mock('../../../src/sim/boss/bombardier-la8', (load) => watch.file('bombardier-la8.ts', load as Load));
+vi.mock('../../../src/sim/boss/marksman-la4', (load) => watch.file('marksman-la4.ts', load as Load));
+vi.mock('../../../src/sim/boss/marksman-la5', (load) => watch.file('marksman-la5.ts', load as Load));
+vi.mock('../../../src/sim/boss/bombardier-la4', (load) => watch.file('bombardier-la4.ts', load as Load));
+vi.mock('../../../src/sim/boss/bombardier-la5', (load) => watch.file('bombardier-la5.ts', load as Load));
 
 /** The files watched above, as the lines above name them: a file of the folder that is not here turns the first test red. */
 const WATCHED: string[] = [];
@@ -96,6 +100,7 @@ WATCHED.push('marksman-la1.ts', 'bombardier-la1.ts');
 WATCHED.push('marksman-la2.ts', 'marksman-la3.ts', 'bombardier-la2.ts', 'bombardier-la3.ts');
 WATCHED.push('marksman-la6.ts', 'marksman-la8.ts', 'bombardier-la7.ts', 'bombardier-la8.ts');
 WATCHED.push('marksman-la7.ts');
+WATCHED.push('marksman-la4.ts', 'marksman-la5.ts', 'bombardier-la4.ts', 'bombardier-la5.ts');
 
 /**
  * THE CARDS HELD by the Marksman and the Bombardier, file by file, by the maker rolesOn calls (the lead's
@@ -105,12 +110,16 @@ const MAKER: Record<string, string> = {
   'marksman-la1.ts': 'crankWind',
   'marksman-la2.ts': 'thornStakes',
   'marksman-la3.ts': 'acidBackwash',
+  'marksman-la4.ts': 'sunMirrorFlank',
+  'marksman-la5.ts': 'wallShatterRicochet',
   'marksman-la6.ts': 'slagFusedGroove',
   'marksman-la7.ts': 'followHerThrough',
   'marksman-la8.ts': 'fixedAngles',
   'bombardier-la1.ts': 'holdStill',
   'bombardier-la2.ts': 'backdraftBloom',
   'bombardier-la3.ts': 'falseMoorings',
+  'bombardier-la4.ts': 'chainBlast',
+  'bombardier-la5.ts': 'iceSpikeBoxIn',
   'bombardier-la7.ts': 'trampleTheBuds',
   'bombardier-la8.ts': 'snagTheChain',
 };

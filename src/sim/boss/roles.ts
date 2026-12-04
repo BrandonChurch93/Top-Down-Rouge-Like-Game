@@ -15,6 +15,8 @@ import { bombardier } from './bombardier';
 import { holdStill } from './bombardier-la1';
 import { backdraftBloom } from './bombardier-la2';
 import { falseMoorings } from './bombardier-la3';
+import { chainBlast } from './bombardier-la4';
+import { iceSpikeBoxIn } from './bombardier-la5';
 import { trampleTheBuds } from './bombardier-la7';
 import { snagTheChain } from './bombardier-la8';
 import type { BreakerSignature } from './breaker';
@@ -30,6 +32,8 @@ import { marksman } from './marksman';
 import { crankWind } from './marksman-la1';
 import { thornStakes } from './marksman-la2';
 import { acidBackwash } from './marksman-la3';
+import { sunMirrorFlank } from './marksman-la4';
+import { wallShatterRicochet } from './marksman-la5';
 import { slagFusedGroove } from './marksman-la6';
 import { followHerThrough } from './marksman-la7';
 import { fixedAngles } from './marksman-la8';
@@ -68,8 +72,8 @@ export function rolesOn(frame: Frame): Partial<Record<RoleName, Role>> {
     Skylord: skylord(frame, [stoneOnStone(), bareWingVolley(), feedingReach(), buckTheDowndraft(), interruptibleFrostBreath(), shatterTheHotSlab(), lostInTheDust(), keepTheHead()]),
     Warlord: warlord(frame, [strikeTheStandard(), brokenHuntCount(), emptyBankClapper(), outriderFork(), platformCrew(), emptyTheBanner(), betweenTheStilts(), breakTheSquare()]),
     Runner: runner(frame, [headOff(), brambleCutoff(), committedLanding(), sandPlungeCollapse(), cutLoose(), moltenTrail(), pinTheShadow(), rails()]),
-    Marksman: marksman(frame, [crankWind(), thornStakes(), acidBackwash(), slagFusedGroove(), followHerThrough(), fixedAngles()]),
-    Bombardier: bombardier(frame, [holdStill(), backdraftBloom(), falseMoorings(), trampleTheBuds(frame), snagTheChain()]),
+    Marksman: marksman(frame, [crankWind(), thornStakes(), acidBackwash(), sunMirrorFlank(), wallShatterRicochet(), slagFusedGroove(), followHerThrough(), fixedAngles()]),
+    Bombardier: bombardier(frame, [holdStill(), backdraftBloom(), falseMoorings(), chainBlast(), iceSpikeBoxIn(), trampleTheBuds(frame), snagTheChain()]),
   };
 }
 
