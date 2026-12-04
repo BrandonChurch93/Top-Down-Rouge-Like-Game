@@ -719,6 +719,10 @@ export type HazardShape = AnyShape | HoledShape;
 /**
  * Contract 3 (H7): the footprint families of a danger mark, the words `HazardMark.kind` had before R71 but
  * for 'none'. A hazard that can hurt names one of these, or 'none'.
+ * 'stampede' is the lane of a cross-screen event (game-plan/BALANCE-feel.md l.105, "authored cross-screen
+ * events (Stampede, Crow Sweep)"; l.127, the attack-entry chevrons): the Crow Sweep's band carries it
+ * (src/sim/enemies/crow.ts, lockSweep) and the Skylord's swoop (src/sim/boss/skylord.ts, laneMark), and the
+ * screens' reader lays the HUD-safe attack-entry chevron by it (the lead's word of Dec 3, 2026, 9:56 PM MT).
  */
 export const DANGER_MARK_KINDS = ['cone', 'lane', 'ring', 'boltLine', 'fissure', 'clamp', 'stampede'] as const;
 export type DangerMarkKind = (typeof DANGER_MARK_KINDS)[number];
