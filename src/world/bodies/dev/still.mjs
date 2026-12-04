@@ -49,6 +49,7 @@ import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node
 import { createServer } from 'vite';
 import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
 import { launch, pngBytes } from '../../../../tools/browser.mjs';
+import { pageRowOf } from './rows.mjs';
 
 const STILL_KIND = 'png';
 const a = args();
@@ -96,6 +97,8 @@ try {
   mkdirSync(at(OUT), { recursive: true });
   for (const name of names) {
     const { width, height } = cfg.windows[name];
+    // the cap row of the window, as the game's own run rides it (rows.mjs; O535, the lead's yes of Dec 3, 5:49 PM MT)
+    const row = pageRowOf(name);
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const outside = [];
@@ -111,7 +114,7 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.bodiesDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the bodies page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const loaded = await page.evaluate(() => window.bodiesDev.load());
-    await page.evaluate(([s, m, k, p]) => { window.bodiesDev.ride(m, p); window.bodiesDev.startRun('computer', s, k); }, [seed, RIDER, MEET, CROSS ? a.part : null]);
+    await page.evaluate(([s, m, k, p, row]) => { window.bodiesDev.ride(m, p); window.bodiesDev.startRun(row, s, k); }, [seed, RIDER, MEET, CROSS ? a.part : null, row]);
     if (typeof a.probe === 'string') {
       // which second shows the crowd: the boars in the view at each second named, and nothing else
       for (const sec of a.probe.split(',').map(Number)) {
@@ -133,10 +136,10 @@ try {
       const starter = typeof a.starter === 'string' ? a.starter : 'longbow';
       // the cap row of the window (LR515: the judged windows' rows), which the page hands a strip's sink with the
       // width and the height; in the level the scene's own sink says height and row since T34's main (R77), and
-      // the page hands nothing there (its runs are all of the row `computer`, and the level names no veteran)
-      const capRow = name === 'wide' ? 'computer' : name === 'ipad' ? 'ipad' : 'phone';
+      // the page hands nothing there (its run rides the window's row, and the level names no veteran)
+      const capRow = row;
       const win = { widthPx: width, heightPx: height, capRow };
-      await page.evaluate(([s, st, r]) => { window.bodiesDev.ride(r); window.bodiesDev.startRun('computer', s, true, st); }, [seed, starter, MEET ? 'meet' : 'round']);
+      await page.evaluate(([s, st, r, row]) => { window.bodiesDev.ride(r); window.bodiesDev.startRun(row, s, true, st); }, [seed, starter, MEET ? 'meet' : 'round', row]);
       await page.evaluate((sec) => { window.bodiesDev.rideTo(sec); window.bodiesDev.paint('on'); }, from);
       // a few ticks into its Freeze, so that the still is of ice that stands
       const INTO = 6;
@@ -218,7 +221,7 @@ try {
       if (!found) { failed = true; console.error(`bodies still: ${name}: no painted body${only ? ` of ${only}` : ''} played a card of ${cuts} cut${cuts > 1 ? 's' : ''} whole and well inside the view within ${within} s of second ${from} (the ride stood at tick ${rode.tick}${rode.end ? `, the run ended: ${rode.end}` : ''}); ${onTheWay}`); await context.close(); continue; }
       console.log(`bodies still: ${name}: ${found.part} (${found.form}, id ${found.id}) played "${found.card}": ${found.stages.map((g) => `${g.state} ${g.since} to ${g.until}`).join(', ')}; ${onTheWay}`);
       // the same run again from its start: the rules are seeded, so the same body plays the same card on the same ticks
-      await page.evaluate(([s, k]) => { window.bodiesDev.startRun('computer', s, k); window.bodiesDev.paint('on'); }, [seed, MEET]);
+      await page.evaluate(([s, k, row]) => { window.bodiesDev.startRun(row, s, k); window.bodiesDev.paint('on'); }, [seed, MEET, row]);
       const moments = found.stages.flatMap((g) => {
         const mid = Math.floor((g.since + g.until) / 2);
         const ticks = g.state === 'tell' ? [['middle', mid], ['last', g.until - 1]] : g.state === 'strike' ? [['first', g.since], ['middle', mid]] : [['middle', mid]];
