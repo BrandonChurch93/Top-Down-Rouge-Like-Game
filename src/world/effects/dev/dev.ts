@@ -954,7 +954,7 @@ const effectsDev = {
    * is the rules' own of the tick; the knight's picture is laid between his last place and this one, so the
    * two may lie up to a tick's ride apart. Read only.
    */
-  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number }[] {
+  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number; p2x: number; p2y: number; endAt?: number; keptUntil?: number }[] {
     const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
     const cam = model.camera;
     const k = Math.max(width / cam.w, height / cam.h);
@@ -965,7 +965,9 @@ const effectsDev = {
       const dx = (it.x - cam.x - shake.x) * k, dy = (it.y - cam.y - shake.y) * k;
       return { px: width / 2 + dx * cos - dy * sin, py: height / 2 + dx * sin + dy * cos };
     };
-    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it) }));
+    // the second place of the item too (a sector's muzzle where the scene names one, a capsule's far end), and what a kept shape says of its kept time (R94): a sheet's script counts the life as the painter does
+    const second = (it: WorldItem): { p2x: number; p2y: number } => { const q = place({ ...it, x: it.x2, y: it.y2 } as WorldItem); return { p2x: q.px, p2y: q.py }; };
+    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it), ...second(it), ...(it.endAt !== undefined ? { endAt: it.endAt } : {}), ...(it.keptUntil !== undefined ? { keptUntil: it.keptUntil } : {}) }));
   },
   listed(kind: string): Record<string, number> {
     const v = need().state.view;

@@ -71,6 +71,15 @@ def life_ticks():
     return max(1, round(setting('w_lance_hit_s') * setting('sim_step_hz')))
 
 
+def life_of(s, sh):
+    """The share of its shown life a shape is drawn at on this still, counted AS THE PAINTER COUNTS IT (mutations.ts, flashT):
+    by the item's own `endAt` and `keptUntil` where the scene names both (R94), else by the ticks since it was laid over the
+    shortest hit of the data. And the words for it."""
+    if sh.get('keptUntil') is not None and sh.get('endAt') is not None and sh['keptUntil'] > sh['endAt']:
+        return (s['tick'] - sh['endAt']) / (sh['keptUntil'] - sh['endAt']), f"by the scene's kept time, {sh['keptUntil'] - sh['endAt']} ticks"
+    return s['after'] / life_ticks(), f'by the shortest hit of the data, {life_ticks()} ticks'
+
+
 # ------------------------------------------------------------------------------------------------------ the breath
 def frost():
     places = json.load(open(os.path.join(ROOT, 'src', 'world', 'effects', 'frost.json')))
@@ -86,7 +95,7 @@ def frost():
                 + 'THE BREATH FOLLOWS THE PICTURE, RIGHT OR LEFT (the manager\'s BUILD-57): the page aims it as the rules aim it, by the way the knight faces. THE PAINT BEGINS AT THE MUZZLE; THE HIT SHAPE STAYS THE RULES\' SECTOR FROM THE KNIGHT\'S PLACE (the same order). '
                 + f'THE OUTCOME THE KEYS ARE HELD TO is MEASURED ON THE KEYS by assets-src/fx-frost/measure.py (pieces/measured.json, held by tests/world/effects/keys.test.ts), the span as the share of the sector\'s breadth with paint of 128 of 255 and over: {on_keys}. '
                 + f'ON THE STILLS BELOW the same is read from the drawn picture as the change between the still with the breath and the still without (a pixel counts where its three channels changed by more than {SEEN} of 765 in sum): a weaker reading, since thin mist over a floor of its own light changes little. '
-                + f'THE BREATH IS SHOWN {life} TICKS ({setting("w_lance_hit_s")} s, the shortest hit of the data, read by name) OF EVERY {setting("mutation_frost_winter_crown")[0]} s: the stills are 1, 3 and 5 ticks after it was laid. ' + STATUS, size=24)]
+                + f'HOW LONG THE BREATH IS SHOWN, of every {setting("mutation_frost_winter_crown")[0]} s: where the scene names a kept time on the item (R94, `keptUntil`), its own tick and the kept ticks after it, the last of them the whole of the life; where it names none, {life} ticks ({setting("w_lance_hit_s")} s, the shortest hit of the data, read by name): each row says which. The stills are 1, 3 and 5 ticks after it was laid. ' + STATUS, size=24)]
     numbers = {}
     for window, title in WINDOWS:
         got, replay = stills_of(window)
@@ -108,6 +117,9 @@ def frost():
                     off = np.abs((ang - (0 if side == 1 else 180) + 180) % 360 - 180)
                     # the muzzle the painter was given: the keys' own (frost.json), mirrored with the picture
                     ux, uy = cx + side * mx * k, cy + my * k
+                    named = math.hypot(sh['p2x'] - cx, sh['p2y'] - cy) > 0.01
+                    if named:   # the scene names a muzzle on the item (x2, y2): the painter lays the fall there
+                        ux, uy = sh['p2x'], sh['p2y']
                     from_muzzle = np.hypot(xx - ux, yy - uy)
                     inside = (far <= length * k + EDGE) & (off <= math.degrees(half) + math.degrees(EDGE / max(1.0, length * k)) + 0.5)
                     near_inside = (far <= EDGE * 2)
@@ -116,7 +128,7 @@ def frost():
                     assert n > 0, (s['file'], 'no breath is seen on the still')
                     outside = int((~inside & ~near_inside & ~fall).sum())
                     assert outside == 0, (s['file'], 'paint outside the sector beyond the fall', outside)
-                    t = s['after'] / life
+                    t, counted = life_of(s, sh)
                     spans = []
                     for lo, hi in BANDS:
                         band = inside & (far >= lo * length * k) & (far <= hi * length * k)
@@ -129,6 +141,7 @@ def frost():
                                 f'the farthest paint {reach / k:.2f} L from the knight\'s place (the rule\'s reach {length} L); span at half the length {spans[0]:.2f}, at the far end {spans[1]:.2f}')
                     mid = cx + side * length * k / 2
                     cells.append((a, c, mid, cy, s['after']))
+                said[-1] += f'. The life is counted {counted}; the muzzle is {"the one the scene names on the item" if named else "the keys own (the scene names none)"}'
                 numbers[f'{window} {what} {"right" if side == 1 else "left"} @{at}'] = said
                 wide = int(length * k + 2.4 * k)
                 tall = int(2 * length * k * math.sin(half) + 2.2 * k)
@@ -216,7 +229,7 @@ def pulse():
                 + f'ON THE KEYS (assets-src/fx-pulse/cut.py, pieces/index.json, held by tests/world/effects/keys.test.ts): four wedges without one painted pixel, of {", ".join(str(w[1]) for w in pieces["wedgesDeg"])} degrees: THE LEAST WEDGE {pieces["leastWedgeDeg"]} DEGREES; all four crescents turn together ({turn} of a turn over the life), so the wedges stand on every tick; '
                 + f'the farthest paint is the rules\' radius ({radius} L), the nearest paint at {pieces["nearestPaintOfRadius"]} of it. The front runs from {frm} of the radius to the whole; nothing in the first {left_out} of the life; the opacity 1 less {fade} of the cube of the share of life. '
                 + f'THE STREAKS: one bundle a pushed body, on the line from the knight through the body, its bright end {near} of the body\'s radius short of its middle, {push} L long (the plan\'s push, read by name). UNTIL R114 RIDES nobody lists a pushed body: on this page the bundle lies by every living body inside the radius (the lead\'s pick). '
-                + f'THE PULSE IS SHOWN {life} TICKS ({setting("w_lance_hit_s")} s); the stills are 1, 3 and 5 ticks after it was laid. ' + STATUS, size=24)]
+                + f'HOW LONG THE PULSE IS SHOWN: where the scene names a kept time on the item (R94, `keptUntil`), its own tick and the kept ticks after it; where it names none, {life} ticks ({setting("w_lance_hit_s")} s): each row says which. The stills are 1, 3 and 5 ticks after it was laid. ' + STATUS, size=24)]
     numbers = {}
     for window, title in WINDOWS:
         got, replay = stills_of(window)
@@ -229,7 +242,7 @@ def pulse():
                 sh = shape_of(s, 'mutation_steel', 'circle')[-1]
                 k = s['rider']['pxPerL']
                 cx, cy = sh['px'], sh['py']
-                t = s['after'] / life
+                t, counted = life_of(s, sh)
                 u = 1 - t
                 front = radius * (frm + (1 - frm) * (1 - u * u * u)) * k
                 caps = [x for x in s['shapes'] if x['look'] == 'mutation_steel' and x['shape'] == 'capsule']
@@ -282,6 +295,7 @@ def pulse():
                             + (f'{len(pushed)} bodies inside the radius, a bundle seen by each ({", ".join(f"{nb} px, its paint to within {e:.1f} px of the end it was laid with" for nb, e in seen_by)}); ' if pushed else 'no body inside the radius; ')
                             + f'OVER THE KNIGHT (a box of his body\'s round wide and three of it tall over his place): {over} px changed')
                 cells.append((a, c, cx, cy, s['after']))
+            said[-1] += f'. The life is counted {counted}'
             numbers[f'{window} pulse @{at}'] = said
             side = min(int(2 * radius * k + 1.6 * k), 440)   # five cells a row on a sheet of 2400
             rows.append(row(f'{title}, THE PULSE ({radius} L, `mutation_steel_ironclad`), laid at tick {at} of {replay}; one L is {k:.1f} px. MEASURED on the stills, each against the same tick with nothing laid: ' + ' | '.join(said)
