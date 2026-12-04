@@ -2,6 +2,58 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## RIDE WHOLE rev 1: the Stormward's real ride keeps the rider whole (Dec 4, 2026, 6:05 AM MT)
+
+Branch agent/helper-ride over cdde0066 (the merge-base of main 94be93b7 and agent/enemies-t39 0ca0f86d, so
+that the rev merges into either with these two files alone). The rev is the commit that adds this section.
+Asked by the enemies' agent's mail of 5:52 AM MT (its t39 rev reds "the ride": expected 'death' to be null)
+and ruled by the lead's mail of 5:53 AM MT: "your ride keeps the rider whole (as land-rules-ride does),
+since the test asks the weapon's damage and not the bed rider's life". No file the game loads moved: two
+files of tests/sim/weapons and this report.
+
+What it holds:
+- tests/sim/weapons/real_ride.ts: `ride(item, rank, form, split, whole)`; with `whole` (the named WHOLE)
+  the wrapped weapons module makes the rider's health whole again on every tick, in its own `fire` (the
+  loop's step 7), not from outside the loop: the replay plays the inputs again through the same modules and
+  does the same, so the replay's ask stands. Every hit still lands (its event, its timers, its count).
+  `Ride.hits` counts the riderHit events and the facts line tells them. The default is off: the other
+  sixteen rides are asked as they were.
+- tests/sim/weapons/stormward_snares.real.test.ts: the ride is asked for WHOLE. No ask taken out
+  (`route` null still asks that the run ended by no route).
+
+RED FIRST, MEASURED on a scratch never pushed (b8aaed53 = origin/trial/tw bc913752 merged with
+origin/agent/enemies-t39 0ca0f86d, the sha of the enemies' agent's mail; no conflict), `npx vitest run
+tests/sim/weapons/stormward_snares.real.test.ts`: 1 failed, 1 passed ("the ride": expected 'death' to be
+null; "its replay" passes). With the two mended files copied onto that scratch, the same command: 2 passed.
+
+THE SNARES' NUMBERS (MEASURED, RIDE_FACTS of the same command):
+| tree | stopped at | dealt | in the fight | to the boss | an active second | active seconds | cleared | health | hits |
+|---|---|---|---|---|---|---|---|---|---|
+| cdde0066 before | 18780 | 15345.6 | 103.7 | 71.3 | 63.41 | 242 | 25 | 15.0 | not counted |
+| cdde0066 after | 18780 | 15345.6 | 103.7 | 71.3 | 63.41 | 242 | 25 | 100.0 | 10 |
+| tw+t39 before | 18444 (death) | 14798.0 | 0.0 | 0.0 | 63.51 | 233 | 30 | 0.0 | not counted |
+| tw+t39 after | 18780 | 14913.7 | 115.7 | 83.3 | 63.73 | 234 | 30 | 100.0 | 11 |
+On cdde0066 the mend moved no number of the snares (the rider lived either way; his health alone reads
+100). On tw+t39 the ride now runs its whole 600 ticks of the fight: dealt +115.7 (all of it in the fight,
+83.3 of it to the boss), an active second 63.51 to 63.73. Between the trees (t39's own move, not the
+mend's): dealt 15345.6 to 14913.7 (2.8% less), an active second 63.41 to 63.73; the row's bounds are
+61.7 / 10 and 190.3 * 10, far off either. The fight began at tick 18180 in all four.
+
+MEASURED on the branch's tree (the mended files on cdde0066), 5:56 to 6:04 AM MT, nothing else running
+beside it: `npx tsc --noEmit` exit 0; `npx vitest run tests/sim/weapons/*.real.test.ts tests/sound
+tests/engine-math.test.ts tests/no-clock.test.ts`: 30 files, 30 passed; 173 tests, 172 passed, 0 failed, 1
+skipped (blight_curse.real's own, as before). No whole run and no build: the lead's word of 5:34 AM MT ("a
+whole run only if a file the game loads moved"). The two single runs of 5:55 AM MT (the before on cdde0066
+and the after on tw+t39) ran side by side; each is one test file, no time limit was near (40 s of 240 s).
+
+THE OTHER RIDES' HEALTH (MEASURED, the facts lines of the run above on cdde0066, 29 rides of the other
+sixteen files, the rider's health at the stop of 100): the thinnest are plague_mire base 40.0 (9 hits),
+rune_stones base 55.0 (5), iron_snares base 55.0 (6); every other stands at 60.0 or more. UNKNOWN on
+tw+t39 (not run there by me; the enemies' agent's mail says the sixteen are green on its rev). If one of
+them reds the same way, WHOLE is one word in its test.
+
+PICKS: none.
+
 ## HELPER ROWS rev 2: rev 1 merged with the landed main 43ae4af6 (T37) (Dec 4, 2026, 1:24 AM MT)
 
 Code 05ced64b0984b5aecb2758e3e872f1c8024922e1 = rev 1 (47b8f49d) merged with origin/main 43ae4af6, no
