@@ -1,0 +1,148 @@
+// KIT 13 and KIT 14: how far a frame's painted band reaches in from its edge, AS DRAWN (`band_pt` on a frame's
+// row of the register; the lead's order of Dec 3, 2026, 3:35 PM MT, and its ruling of 3:44 PM MT: "THE BAND IS
+// AS DRAWN, not the record's function's figure ... band_pt is a list of four numbers in pt in the order left,
+// top, right, bottom"). KIT 14 (the lead's ruling of 5:36 PM MT): "a number that is not the band as drawn is not
+// written": a frame that cannot be read names no band_pt, band_px or band_from, but where the record's own row
+// says its band.
+//
+// The reaches are read by assets-src/ui-kit/bands/make.py with the record's own walk; this file holds what the
+// register and the index say of them, and reads the PNG frames again itself. No number of a band is typed here.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { decodePng } from '../../../pipeline/art/lib/png.mjs';
+import { BANDS, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
+
+type Sides = { left: number; top: number; right: number; bottom: number };
+type KitRow = { kind?: string; original?: string; sha256?: string; slice?: Sides; slice_pt?: number; band_pt?: number };
+type Part = { file: string; size: [number, number]; kind: string; slice?: Sides; slice_pt?: number; floor_inset_pt?: number; band_pt?: number[]; band_px?: number[]; band_from?: string; copy_of?: string; states?: Record<string, string> };
+type Band = { of: string; of_sha256: string; size: [number, number]; slice_pt: number; top: number; px: number[] | null; unread?: string[]; band_pt: number[] | null; from: string };
+
+const made = build(ROOT);
+const parts = (made.register as { parts: Record<string, Part> }).parts;
+const files = made.files as Map<string, Uint8Array>;
+const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, KitRow>;
+const index = JSON.parse(readFileSync(join(ROOT, SRC, BANDS), 'utf8')) as { measure: { file: string; blob: string; lines: [number, number]; sha256: string; function: string; walk: string }; order: string[]; rows: Record<string, Band> };
+const maker = readFileSync(join(ROOT, SRC, 'bands/make.py'), 'utf8');
+
+/** The frames: the rows of the record that are frames and have a picture. Read from kit.json, not from the index. */
+const frames = Object.entries(kit).filter(([, r]) => r.kind === 'frame' && typeof r.original === 'string').map(([name]) => name).sort();
+/** The frames of the register: every row the painter lays as a frame, by whatever name. */
+const laid = Object.entries(parts).filter(([, p]) => p.kind === 'frame');
+/** To the hundredth, as the maker rounds. */
+const hundredth = (v: number) => Math.round(v * 100) / 100;
+const SIDES = ['left', 'top', 'right', 'bottom'] as const;
+
+/** A frame's shipped PNG: its middle row from the left and from the right, its middle column from the top and from the bottom (alpha), in the order of SIDES. */
+function middleLines(name: string): number[][] {
+  const { width, height, data } = decodePng(Buffer.from(files.get(parts[name]!.file)!), parts[name]!.file);
+  const alpha = (x: number, y: number) => data[(y * width + x) * 4 + 3]!;
+  const row = Array.from({ length: width }, (_, x) => alpha(x, Math.floor(height / 2)));
+  const col = Array.from({ length: height }, (_, y) => alpha(Math.floor(width / 2), y));
+  return [row, col, [...row].reverse(), [...col].reverse()];
+}
+
+describe('the bands of the frames as drawn (KIT 13, KIT 14)', () => {
+  it('holds a row of the index for every frame of the record that has a picture, read on that picture, and for nothing else', () => {
+    expect(frames.length).toBeGreaterThan(0);
+    expect(Object.keys(index.rows).sort()).toEqual(frames);
+    expect(index.order).toEqual([...SIDES]);
+    for (const name of frames) {
+      const b = index.rows[name]!, r = kit[name]!;
+      expect([name, b.of, b.of_sha256]).toEqual([name, r.original, r.sha256]);
+      expect([name, b.slice_pt, b.top]).toEqual([name, r.slice_pt, r.slice!.top]);
+    }
+  });
+
+  it('names band_pt on every frame the register lays whose band is known: four numbers over 0, and where it is from; a frame with none names nothing of a band', () => {
+    expect(laid.length).toBeGreaterThanOrEqual(frames.filter((n) => parts[n]).length);
+    const named = laid.filter(([, p]) => p.band_pt !== undefined);
+    expect(named.length).toBeGreaterThan(0);
+    for (const [name, p] of named) {
+      expect(p.band_pt, name).toHaveLength(4);
+      for (const v of p.band_pt!) { expect(typeof v, name).toBe('number'); expect(v, name).toBeGreaterThan(0); }
+      expect(['picture', 'record'], name).toContain(p.band_from);
+      expect(p.band_px !== undefined, name).toBe(p.band_from === 'picture');
+    }
+    for (const [name, p] of laid.filter(([, q]) => q.band_pt === undefined)) { expect(p.band_px, name).toBeUndefined(); expect(p.band_from, name).toBeUndefined(); }
+    // A row that is no frame names none.
+    for (const [name, p] of Object.entries(parts)) if (p.kind !== 'frame') { expect(p.band_pt, name).toBeUndefined(); expect(p.band_px, name).toBeUndefined(); expect(p.band_from, name).toBeUndefined(); }
+  });
+
+  it('lays a read band AS DRAWN: the reach in px times slice_pt over the frame\'s top slice, to the hundredth, side by side', () => {
+    const read = laid.filter(([, p]) => p.band_from === 'picture');
+    expect(read.length).toBeGreaterThan(0);
+    for (const [name, p] of read) {
+      expect(p.band_px, name).toHaveLength(4);
+      expect(p.band_pt, name).toEqual(p.band_px!.map((px) => hundredth((px * p.slice_pt!) / p.slice!.top)));
+      for (const px of p.band_px!) expect(Number.isInteger(px) && px > 0, name).toBe(true);
+    }
+    // Not the record's function's figure (the mean of the four slices): a frame whose four slices differ, and
+    // whose top slice is not their mean, would read otherwise by it, and at least one such frame is laid.
+    const uneven = read.filter(([, p]) => { const s = p.slice!; return (s.left + s.top + s.right + s.bottom) / 4 !== s.top; });
+    expect(uneven.length).toBeGreaterThan(0);
+    for (const [name, p] of uneven) {
+      const s = p.slice!, mean = (s.left + s.top + s.right + s.bottom) / 4;
+      expect(p.band_pt, name).not.toEqual(p.band_px!.map((px) => hundredth((px * p.slice_pt!) / mean)));
+    }
+  });
+
+  it('carries the index\'s own numbers to the row, a copy and a state of a frame as its frame', () => {
+    for (const [name, p] of laid) {
+      const of = [name, p.copy_of, ...(p.states ? Object.values(p.states) : [])].find((n) => n !== undefined && index.rows[n] && parts[n]?.file === p.file) ?? Object.keys(index.rows).find((n) => parts[n]?.file === p.file);
+      expect(of, name).toBeDefined();
+      const b = index.rows[of!]!;
+      expect([name, p.band_pt ?? null, p.band_px ?? null, p.band_from ?? 'none']).toEqual([name, b.band_pt, b.px, b.from]);
+    }
+  });
+
+  it('writes no number that is not the band as drawn: a frame that cannot be read keeps the record\'s own band_pt of its row, four times, and names none where the record says none (never its slice_pt)', () => {
+    const unread = frames.filter((n) => index.rows[n]!.from !== 'picture');
+    expect(unread.some((n) => kit[n]!.band_pt === undefined)).toBe(true);
+    for (const name of unread) {
+      const b = index.rows[name]!, r = kit[name]!;
+      expect(b.px, name).toBeNull();
+      expect(b.unread!.length, name).toBeGreaterThan(0);
+      for (const side of b.unread!) expect(SIDES as readonly string[], name).toContain(side);
+      const one = r.band_pt;
+      expect([name, b.from, b.band_pt]).toEqual([name, one !== undefined ? 'record' : 'none', one !== undefined ? [one, one, one, one] : null]);
+      const row = parts[name];
+      if (row && one === undefined) expect([name, row.band_pt, row.band_px, row.band_from]).toEqual([name, undefined, undefined, undefined]);
+    }
+    for (const name of frames.filter((n) => index.rows[n]!.from === 'picture')) expect(index.rows[name]!.unread, name).toBeUndefined();
+  });
+
+  it('reads the same on the shipped PNG frames: ink right before the reach, and from the reach to the middle of the line nothing as strong as it; a frame not read has a painted middle', () => {
+    const png = frames.filter((n) => parts[n]?.file.endsWith('.png'));
+    const read = png.filter((n) => index.rows[n]!.from === 'picture');
+    expect(read.length).toBeGreaterThan(0);
+    for (const name of read) {
+      const lines = middleLines(name);
+      index.rows[name]!.px!.forEach((reach, i) => {
+        const line = lines[i]!, before = line[reach - 1]!;
+        expect(before, `${name} ${SIDES[i]}: ink before the reach`).toBeGreaterThan(0);
+        for (let at = reach; at < Math.floor(line.length / 2); at++) if (line[at]! >= before) throw new Error(`${name} ${SIDES[i]}: px ${at} from the edge is as strong as the band's last px (${line[at]} against ${before})`);
+      });
+    }
+    const unread = png.filter((n) => index.rows[n]!.from !== 'picture');
+    expect(unread.length).toBeGreaterThan(0);
+    for (const name of unread) {
+      const lines = middleLines(name);
+      // The middle of the picture, where the two lines cross: painted.
+      expect(lines[0]![Math.floor(lines[0]!.length / 2)], name).toBeGreaterThan(0);
+      expect(lines[1]![Math.floor(lines[1]!.length / 2)], name).toBeGreaterThan(0);
+    }
+  });
+
+  it('names the walk the reaches were read by: the record\'s own, by its blob and its lines; the maker types none of its numbers and no scale but slice_pt over the top slice', () => {
+    expect(index.measure.file).toBe('research/round7/compose/dk/widgets.py');
+    expect([index.measure.function, index.measure.walk]).toEqual(['band_pt', 'reach']);
+    expect(index.measure.blob).toMatch(/^[0-9a-f]{40}$/);
+    expect(index.measure.sha256).toMatch(/^[0-9a-f]{64}$/);
+    expect(index.measure.lines[1]).toBeGreaterThan(index.measure.lines[0]);
+    expect(maker).toContain('exec(textwrap.dedent(text), scope)');
+    expect(maker).not.toMatch(/def reach\(line\):\s*\n\s+seen\s*=/);      // the walk is not written again in the maker
+    expect(maker).toContain("round(g * slice_pt / top, 2)");
+    expect(maker).not.toMatch(/\/\s*4\b/);                                  // no mean of the four slices
+  });
+});

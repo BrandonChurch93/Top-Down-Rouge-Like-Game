@@ -1,10 +1,11 @@
 // The ledger of picture memory (game-plan/STORES.md section 4, l.175): the file is current, no sheet is wider
 // than the plan's side, the peak stands under the plan's danger line. The two numbers are the plan's, read by
 // src/app/doorways/picture-memory.mjs from the plan's own sentence; this file types neither.
-import { existsSync, readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { BASE, CHANNELS, LEDGER, groupOf, landCodes, ledgerText, measure, pictureSize, planLine, sum } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, CHANNELS, HOLDS, HOLD_FIELD, LEDGER, MENUS, PACK_FILE, RUN, SHIPS, groupOf, holdsOf, landCodes, ledgerText, measure, pictureSize, planLine, sum } from '../../src/app/doorways/picture-memory.mjs';
 
 const root = resolve(__dirname, '..', '..');
 const plan = planLine();
@@ -19,6 +20,20 @@ function pngHeader(width: number, height: number): Uint8Array {
   view.setUint32(16, width);
   view.setUint32(20, height);
   return bytes;
+}
+
+/** A folder of pictures and packs made for one test: `files` are pictures by path, `packs` the pack.json of a folder. */
+function shipped(files: Record<string, [number, number]>, packs: Record<string, { file: string; hold?: unknown }[]>): string {
+  const dir = mkdtempSync(join(tmpdir(), 'picture-ledger-'));
+  for (const [file, [w, h]] of Object.entries(files)) {
+    mkdirSync(dirname(join(dir, file)), { recursive: true });
+    writeFileSync(join(dir, file), pngHeader(w, h));
+  }
+  for (const [folder, sheets] of Object.entries(packs)) {
+    mkdirSync(join(dir, folder), { recursive: true });
+    writeFileSync(join(dir, folder, PACK_FILE), JSON.stringify({ sheets }));
+  }
+  return dir;
 }
 
 describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
@@ -73,11 +88,105 @@ describe('the ledger of picture memory (game-plan/STORES.md section 4)', () => {
     expect(over.faults.length, 'the peak at the danger line is refused').toBe(1);
   });
 
+  it('M12.8: the peak is the base and the heaviest of the menus and each land, the hold read from the pack\'s field', () => {
+    // The tree as it stands: every picture counted with the menus is one its pack marks so, and no other.
+    const m = measure();
+    const marked = holdsOf(resolve(root, SHIPS));
+    for (const word of marked.values()) expect(HOLDS, `a pack's ${HOLD_FIELD}`).toContain(word);
+    expect(m.rows.filter((r) => r.group === MENUS).map((r) => r.file).sort()).toEqual([...marked].filter(([, hold]) => hold === MENUS).map(([file]) => file).sort());
+    for (const r of m.rows) if (marked.get(r.file) === RUN) expect(r.group, r.file).toBe(BASE);
+    const bytesOf = (group: string): number => m.groups.find((g) => g.group === group)!.bytes;
+    // The kept bytes (the lead's ruling of Dec 3, 2026, 3:30 PM MT): the menus' files as they lie under public/,
+    // byte for byte, and no other file's; they stand in the peak beside the base and the heaviest.
+    const lying = (file: string): number => readFileSync(resolve(root, SHIPS, file)).length;
+    for (const r of m.rows) expect(r.kept, r.file).toBe(r.group === MENUS ? lying(r.file) : 0);
+    expect(m.keptBytes).toBe(m.rows.filter((r) => r.group === MENUS).reduce((n, r) => n + lying(r.file), 0));
+    expect(m.peakBytes).toBe(bytesOf(BASE) + m.keptBytes + Math.max(bytesOf(MENUS), ...codes.map(bytesOf)));
+
+    // The sums: the menus and a land are never held together, so the heavier of them stands beside the base.
+    const [first, second] = codes as [string, string];
+    const row = (group: string, file: string, bytes: number, hold: string | null = null) => ({ group, file, width: 1, height: 1, bytes, hold });
+    const third = Math.floor(plan.dangerBytes / 3);
+    const menusHeaviest = sum([row(BASE, 'kit.png', third, RUN), row(BASE, 'old.png', 1), row(MENUS, 'road.png', third + 2, MENUS), row(first, 'a.png', third), row(second, 'b.png', third + 1)], plan, codes);
+    expect(menusHeaviest.faults).toEqual([]);
+    expect(menusHeaviest.peakBytes).toBe(third + 1 + third + 2);
+    expect(menusHeaviest.peakWith).toBe(MENUS);
+    expect(menusHeaviest.peakLand).toBeNull();
+    const landHeaviest = sum([row(BASE, 'kit.png', third, RUN), row(MENUS, 'road.png', third, MENUS), row(first, 'a.png', third + 1)], plan, codes);
+    expect(landHeaviest.faults, 'the menus and a land, each under the line beside the base, are never loaded together').toEqual([]);
+    expect(landHeaviest.peakBytes).toBe(third + third + 1);
+    expect(landHeaviest.peakWith).toBe(first);
+    const over = sum([row(BASE, 'kit.png', third, RUN), row(MENUS, 'road.png', plan.dangerBytes - third, MENUS)], plan, codes);
+    expect(over.faults.length, 'the base and the menus at the danger line are refused').toBe(1);
+    expect(ledgerText(menusHeaviest)).toContain(`# sum\t${MENUS}\t1 files`);
+    expect(ledgerText(menusHeaviest)).toContain('# peak\tthe base and the menus\t');
+
+    // The kept bytes stand beside a land too, where the menus' pictures do not; a kept byte of a row that is not
+    // of the menus is not counted.
+    const kept = (group: string, file: string, bytes: number, hold: string | null, packed: number) => ({ ...row(group, file, bytes, hold), kept: packed });
+    const withKept = sum([row(BASE, 'kit.png', third, RUN), kept(MENUS, 'road.png', third, MENUS, 7), kept(BASE, 'bar.png', 1, RUN, 5), row(first, 'a.png', third + 1)], plan, codes);
+    expect(withKept.faults).toEqual([]);
+    expect(withKept.keptBytes).toBe(7);
+    expect(withKept.peakWith).toBe(first);
+    expect(withKept.peakBytes).toBe(third + 1 + 7 + third + 1);
+    expect(ledgerText(withKept)).toContain(`# kept\tthe files of the ${MENUS}, as fetched\t1 files`);
+    expect(ledgerText(withKept)).toContain(`# peak\tthe base, the kept bytes of the ${MENUS}' files and ${first}\t`);
+    // The red control of the kept bytes: the same rows stand under the line without them and at it with them.
+    const room = plan.dangerBytes - (third + third + 1);
+    expect(sum([row(BASE, 'kit.png', third, RUN), kept(MENUS, 'road.png', third, MENUS, room - 1), row(first, 'a.png', third + 1)], plan, codes).faults).toEqual([]);
+    const keptOver = sum([row(BASE, 'kit.png', third, RUN), kept(MENUS, 'road.png', third, MENUS, room), row(first, 'a.png', third + 1)], plan, codes);
+    expect(keptOver.faults.length, 'the kept bytes carry the peak to the danger line').toBe(1);
+    expect(keptOver.faults[0]).toContain('kept bytes');
+  });
+
+  it('M12.8, the red control: a picture marked menus and counted beside a land goes red, and so does every hold that is no hold', () => {
+    const [first] = codes as [string];
+    const row = (group: string, file: string, hold: string | null) => ({ group, file, width: 1, height: 1, bytes: pixel, hold });
+    // The control's own green: the same rows rightly held.
+    expect(sum([row(MENUS, 'road.png', MENUS), row(BASE, 'kit.png', RUN), row(first, 'a.png', null)], plan, codes).faults).toEqual([]);
+    const beside = sum([row(first, 'road.png', MENUS)], plan, codes);
+    expect(beside.faults.length, 'marked menus, counted with a land').toBe(1);
+    expect(beside.faults[0]).toContain('road.png');
+    expect(beside.faults[0]).toContain(first);
+    expect(sum([row(BASE, 'road.png', MENUS)], plan, codes).faults.length, 'marked menus, counted with the base').toBe(1);
+    expect(sum([row(first, 'a.png', RUN)], plan, codes).faults.length, 'a land\'s sheet marked run').toBe(1);
+    expect(sum([row(MENUS, 'typed.png', null)], plan, codes).faults.length, 'counted with the menus by a list and not by the pack\'s field').toBe(1);
+    expect(sum([row(BASE, 'odd.png', 'land')], plan, codes).faults.length, 'a word that is no hold').toBe(1);
+
+    // The same from files: a pack's field on a land's sheet goes red; the same pack rightly marked does not.
+    const land = first.toLowerCase();
+    const files: Record<string, [number, number]> = { 'ui/kit/road.png': [8, 4], 'ui/kit/bar.png': [4, 4], 'ui/kit/old.png': [2, 2], [`${land}/${land}-0.png`]: [16, 16] };
+    const kit = [{ file: 'kit/road.png', hold: MENUS }, { file: 'kit/bar.png', hold: RUN }, { file: 'kit/old.png' }, { file: 'fonts/face.ttf' }];
+    const right = shipped(files, { ui: kit, [land]: [{ file: `${land}-0.png` }] });
+    const wrong = shipped(files, { ui: kit, [land]: [{ file: `${land}-0.png`, hold: MENUS }] });
+    const word = shipped(files, { ui: [{ file: 'kit/road.png', hold: 'sometimes' }], [land]: [] });
+    try {
+      const good = measure({ dir: right, plan, codes });
+      expect(good.faults).toEqual([]);
+      expect(Object.fromEntries(good.rows.map((r) => [r.file, r.group]))).toEqual({ 'ui/kit/road.png': MENUS, 'ui/kit/bar.png': BASE, 'ui/kit/old.png': BASE, [`${land}/${land}-0.png`]: first });
+      // Base 4*4 and 2*2, the menus 8*4, the land 16*16: the land is the heavier and stands beside the base, the menus do not.
+      // The kept bytes: the one file of the menus, as it lies in the folder.
+      expect(good.keptBytes).toBe(pngHeader(8, 4).length);
+      expect(good.peakBytes).toBe((4 * 4 + 2 * 2 + 16 * 16) * pixel + good.keptBytes);
+      expect(good.peakWith).toBe(first);
+      const bad = measure({ dir: wrong, plan, codes });
+      expect(bad.faults.length).toBe(1);
+      expect(bad.faults[0]).toContain(`${land}-0.png`);
+      expect(bad.rows.find((r) => r.file === `${land}/${land}-0.png`)!.group, 'it stays counted with its land').toBe(first);
+      expect(measure({ dir: word, plan, codes }).faults.length).toBe(1);
+    } finally {
+      for (const dir of [right, wrong, word]) rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   it('puts a picture with a land\'s code in its path to that land, and every other to the base', () => {
     const [first] = codes as [string];
     expect(groupOf(`lands/${first.toLowerCase()}/sheet-0.png`, codes)).toBe(first);
     expect(groupOf(`sheets/${first}_ground.webp`, codes)).toBe(first);
     expect(groupOf('kit/frame.png', codes)).toBe(BASE);
     expect(groupOf(`kit/${first}x.png`, codes)).toBe(BASE);
+    expect(groupOf('kit/road.png', codes, MENUS)).toBe(MENUS);
+    expect(groupOf('kit/bar.png', codes, RUN)).toBe(BASE);
+    expect(groupOf(`lands/${first.toLowerCase()}/sheet-0.png`, codes, MENUS), 'a land\'s sheet stays its land\'s; the sum names the fault').toBe(first);
   });
 });

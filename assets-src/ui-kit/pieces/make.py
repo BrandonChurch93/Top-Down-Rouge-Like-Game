@@ -15,6 +15,9 @@ Where a piece is held to the line of one of the kit's icons (`line_of`), step (4
 its line is as wide a part of the square as that icon's line is of the icon's own height: laid at the height
 the layout gives the icon, the two lines are then equally wide, and the piece carries the clear margin itself
 (the layout is not touched). Both lines are measured here, on the files (`line`); neither is typed.
+A MIRRORED piece (`mirror`, KIT 12) is none of that: the kit's own picture, `take`, turned left to right, pixel
+for pixel, and nothing else done to it: no pixel is made, none is lost, the size is the picture's. Its `take`
+is no tool's take but a file of the kit under original/, which stays as it came.
 A piece is bound to its name in binds.json only after the lead has seen its take.
 Needs Pillow; a piece with `line_of` needs numpy and scipy too. Reads no clock and no random number.
 """
@@ -54,6 +57,12 @@ PIECES = {
     'icon.resume.png': {'take': 'original/takes/icon_resume_t1.png'},
     'icon.restart.png': {'take': 'original/takes/icon_restart_t1.png'},
     'icon.quit.png': {'take': 'original/takes/icon_quit_t1.png'},
+    # The stepper's right arrow (KIT 12). The kit holds one arrow, redraw/icon.stepper.png, pointing left
+    # (SEEN); the record's `icon.step_right` is a copy of `icon.step_left` that the record's tool mirrors
+    # (research/round7/compose/compose.py l.1326 to l.1327: "the redraw holds one stepper arrow ... and the tool
+    # mirrors it"). PICK (the screens' agent's asking of Dec 3, 2026, 3:08 PM MT: `icon.step_right` its own row,
+    # the composer flips nothing): the mirror is made here, once, and shipped as a piece of its own.
+    'icon.step_right.png': {'take': 'original/redraw/icon.stepper.png', 'mirror': True},
 }
 
 
@@ -72,6 +81,11 @@ def line(im):
 
 def make(spec):
     im = Image.open(os.path.join(SRC, spec['take'])).convert('RGBA')
+    if spec.get('mirror'):
+        im = im.transpose(Image.FLIP_LEFT_RIGHT)
+        out = io.BytesIO()
+        im.save(out, 'PNG', optimize=False, compress_level=9)
+        return out.getvalue(), im.size
     for _ in range(spec.get('quarter_turns', 0)): im = im.transpose(Image.ROTATE_90)
     a = im.getchannel('A').point(lambda v: 255 if v >= WHOLE else v)
     im.putalpha(a)

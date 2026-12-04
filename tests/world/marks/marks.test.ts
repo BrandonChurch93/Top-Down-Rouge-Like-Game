@@ -6,6 +6,7 @@ import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
 import * as sceneKinds from '../../../src/scenes/level/kinds';
+import { CUT_BEHIND, keptLane } from '../../../src/scenes/level/footprint';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { ACCENT_TICKS, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
 import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
@@ -715,6 +716,86 @@ describe('the ends of a lane by the kind of its printed footprint', () => {
     expect(count(square.parts, 4 + r * 0.9, r * 0.9)).toBeGreaterThan(0);
     expect(count(round.parts, 4 + r * 0.9, r * 0.9)).toBe(0);
     expect(count(round.parts, -r * 0.9, -r * 0.9)).toBe(0);
+  });
+});
+
+// game-plan/ENEMIES-animation.md l.113: "A travelling body keeps its speed ... the lane behind it is cleared".
+// The scene hands a live lane of a run from the back of its leading body to its far end
+// (src/scenes/level/footprint.ts, keptLane, CUT_BEHIND; kit/REQUESTS.md R29 and R53): the painter lays the
+// lane it is handed, so the floor behind the body carries no paint of the mark and the floor ahead all of it.
+describe('a live lane of a run is cleared behind the body that runs it', () => {
+  const whole = { x0: -3, y0: 2, x1: 9, y1: 7, r: 0.8 };
+  const len = Math.hypot(whole.x1 - whole.x0, whole.y1 - whole.y0);
+  const ux = (whole.x1 - whole.x0) / len;
+  const uy = (whole.y1 - whole.y0) / len;
+  /** A place of the floor by how far along the lane it is from its first end and how far beside its axis. */
+  const at = (along: number, beside = 0): [number, number] => [whole.x0 + ux * along - uy * beside, whole.y0 + uy * along + ux * beside];
+  /** The run at a place along the lane: the short shape that hurts about the body, and the body's circle. */
+  const run = (along: number) => {
+    const [bx, by] = at(along);
+    const hurt = { kind: 'capsule', x0: bx - ux * 0.25, y0: by - uy * 0.25, x1: bx + ux * 0.25, y1: by + uy * 0.25, r: 0.4 } as const;
+    const body = { x: bx, y: by, r: 0.6 };
+    const kept = keptLane(whole, hurt, body);
+    // The farther back of the two: the back of what hurts and the back of the body's circle.
+    return { kept, back: Math.min(along - 0.25 - hurt.r, along - body.r) };
+  };
+  const live = (l: { x0: number; y0: number; x1: number; y1: number; r: number }, mark: string): WorldItem =>
+    ({ ...item('hazard', { look: 'capsule.Hit', form: 'live', t: 1, x: l.x0, y: l.y0, x2: l.x1, y2: l.y1, size: l.r }), mark, liveAt: 500, endAt: 560 }) as WorldItem;
+  const painted = (it: WorldItem): Part[] => {
+    const rec = recorder(1 / 32, 520);
+    hazard(it, rec.sink);
+    return rec.parts;
+  };
+  const grow = paintNumbers().outsetL;
+
+  it('the scene\'s words of a lane that is cut are the marks\' square lanes', () => {
+    expect([...CUT_BEHIND].sort()).toEqual(['lane', 'stampede']);
+    for (const mark of CUT_BEHIND) expect(cardOf(live(whole, mark)), mark).toMatchObject({ kind: 'lane', square: true });
+  });
+
+  for (const mark of ['lane', 'stampede']) {
+    it(`${mark}: no paint behind the body's back at any place of its run, all of the mark ahead of it`, () => {
+      let last = -Infinity;
+      for (const along of [0.3, 2, 4.5, 7, 9.5, 11.5]) {
+        const { kept, back } = run(along);
+        const parts = painted(live(kept, mark));
+        expect(parts.length, `${along}`).toBeGreaterThan(0);
+        // Behind: from just beyond the mark's own outset back to the lane's first end and past it, across its width.
+        for (let d = back - grow - 0.02; d > -whole.r - grow - 0.5; d -= 0.11) {
+          for (const beside of [0, whole.r * 0.6, -whole.r * 0.95]) expect(count(parts, ...at(d, beside)), `${along} behind ${d} ${beside}`).toBe(0);
+        }
+        // Ahead: the body's own ground and all the ground still to be struck, to the far end.
+        for (let d = Math.max(back, -whole.r) + 0.02; d < len + whole.r; d += 0.11) {
+          for (const beside of [0, whole.r * 0.6, -whole.r * 0.95]) expect(count(parts, ...at(d, beside)), `${along} ahead ${d} ${beside}`).toBeGreaterThan(0);
+        }
+        // The paint's hindmost corner is the body's back, grown by the mark's outset, and it never moves back.
+        let hindmost = Infinity;
+        for (const q of parts) {
+          if (q.shape !== 'box') continue;
+          for (const [a, b] of [[-0.5, -0.5], [0.5, -0.5], [0.5, 0.5], [-0.5, 0.5]] as const) {
+            const cx = q.x + Math.cos(q.rot) * a * q.sx - Math.sin(q.rot) * b * q.sy;
+            const cy = q.y + Math.sin(q.rot) * a * q.sx + Math.cos(q.rot) * b * q.sy;
+            hindmost = Math.min(hindmost, (cx - whole.x0) * ux + (cy - whole.y0) * uy);
+          }
+        }
+        expect(hindmost, `${along}`).toBeCloseTo(Math.max(back, -whole.r) - grow, 6);
+        expect(hindmost, `${along}`).toBeGreaterThanOrEqual(last);
+        last = hindmost;
+      }
+    });
+  }
+
+  it('RED CONTROL: the lane handed whole (as before the scene cut it) is painted behind the body at the same places', () => {
+    const { back } = run(7);
+    const parts = painted(live(whole, 'lane'));
+    for (const d of [back - grow - 0.02, back - 2, 0.5]) expect(count(parts, ...at(d)), `${d}`).toBeGreaterThan(0);
+  });
+
+  it('in its tell the lane is whole: nothing is cut before the strike', () => {
+    const tell = { ...live(whole, 'lane'), form: 'tell', t: 0.5 } as WorldItem;
+    const parts = painted(tell);
+    expect(count(parts, ...at(-whole.r * 0.5))).toBeGreaterThan(0);
+    expect(count(parts, ...at(len + whole.r * 0.5))).toBeGreaterThan(0);
   });
 });
 

@@ -21,8 +21,9 @@ const WHITE = 0xffffff;
 
 /** The moment of a body as the scene's item gives it today, and as R7 and step 2 of R1 will (kit/REQUESTS.md). */
 export function momentOf(item: WorldItem): Moment {
-  const more = item as WorldItem & Partial<Omit<Moment, 'id'>>;
-  return { id: item.id, state: more.state, until: more.until, card: more.card, since: more.since, hitAt: more.hitAt, speed: more.speed, deadAt: more.deadAt };
+  // The contract's item carries every one of these since T34's main (src/contracts/world.ts l.150 to l.207); its
+  // `state` is a plain word there and one of the four here, so that one is narrowed.
+  return { id: item.id, state: item.state as Moment['state'], until: item.until, card: item.card, since: item.since, hitAt: item.hitAt, speed: item.speed, deadAt: item.deadAt };
 }
 
 export interface RegularBody {
@@ -109,7 +110,7 @@ export function headShift(part: string, key: string, toward: string | undefined,
  * block there where this painter has not laid it.
  */
 export function frozenOf(item: WorldItem): boolean {
-  if ((item as { readonly deadAt?: number }).deadAt !== undefined) return false;
+  if (item.deadAt !== undefined) return false;
   return (item.flags & FLAG.stunned) !== 0 && item.form !== HELPER_FORM;
 }
 /** The form of a lord's helper (src/world/bodies/index.ts, the Boar Raider's third form). */
@@ -128,6 +129,35 @@ export function veteranBit(): number {
 const TURN = 2 * Math.PI;
 const RIM_STEPS = 12;
 const RIM_ROUND: readonly (readonly [number, number])[] = Array.from({ length: RIM_STEPS }, (_, i) => [Math.cos((TURN * i) / RIM_STEPS), Math.sin((TURN * i) / RIM_STEPS)] as const);
+
+/**
+ * One line by code round an elite: its colour, what it goes to as the rim goes dark, and its reach past the
+ * outline pair's dark edge, `l` in L and `px` in whole device pixels.
+ */
+export interface Line { readonly rgb: number; readonly dark: number; readonly l: number; readonly px: number }
+
+/**
+ * The lines by code of an elite, each list from the outermost in: `rim`, the elite rim's two (LR175); `ring`,
+ * a veteran's four in a window `widthPx` device px wide (0: none given): the ring's px grow with the window's
+ * width (LR202, ringPxAt); the rim's do not (LR175 gives the same two counts on both its proofs).
+ * Read by the painter below and by top.ts (how far the lines stand over the body's own top).
+ */
+export function eliteLines(): { readonly rim: readonly Line[]; readonly ring: (widthPx: number) => readonly Line[] } {
+  const rim = eliteRim(), ring = veteranRing();
+  const rimL = rim.goldL + rim.darkL, rimPx = rim.goldPx + rim.darkPx;
+  const rimLines: readonly Line[] = [{ rgb: rim.darkRgb, dark: rim.darkRgb, l: rimL, px: rimPx }, { rgb: rim.goldRgb, dark: rim.darkRgb, l: rim.goldL, px: rim.goldPx }];
+  return {
+    rim: rimLines,
+    ring: (widthPx) => {
+      const lightPx = ringPxAt(ring.lightPx, widthPx, ring.phoneWidthPx), darkPx = ringPxAt(ring.darkPx, widthPx, ring.phoneWidthPx);
+      return [
+        { rgb: ring.darkRgb, dark: ring.darkRgb, l: rimL + ring.lightL + ring.darkL, px: rimPx + lightPx + darkPx },
+        { rgb: ring.lightRgb, dark: ring.darkRgb, l: rimL + ring.lightL, px: rimPx + lightPx },
+        ...rimLines,
+      ];
+    },
+  };
+}
 
 /**
  * The painter. `frames` answers a frame's size and anchor (the sheets' `frameInfo`); `radiusL`, where given,
@@ -149,22 +179,8 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
   // Each line's reach past the outline pair's dark edge: `l` in L, where the sink gives no length of a device
   // pixel; `px` in whole device pixels, where it does (`sink.pixelL`, R11): a line is then its stated count of
   // device pixels in every window.
-  const rim = body.elite ? eliteRim() : null;
-  const ring = rim ? veteranRing() : null;
-  const rimL = rim ? rim.goldL + rim.darkL : 0, rimPx = rim ? rim.goldPx + rim.darkPx : 0;
-  type Line = { rgb: number; dark: number; l: number; px: number };
-  const rimLines: Line[] = rim ? [{ rgb: rim.darkRgb, dark: rim.darkRgb, l: rimL, px: rimPx }, { rgb: rim.goldRgb, dark: rim.darkRgb, l: rim.goldL, px: rim.goldPx }] : [];
-  // The veteran's lines in a window `widthPx` device px wide (0: none given): the ring's px grow with the
-  // window's width (LR202, ringPxAt); the rim's do not (LR175 gives the same two counts on both its proofs).
-  const ringLines = (widthPx: number): Line[] => {
-    if (!ring) return rimLines;
-    const lightPx = ringPxAt(ring.lightPx, widthPx, ring.phoneWidthPx), darkPx = ringPxAt(ring.darkPx, widthPx, ring.phoneWidthPx);
-    return [
-      { rgb: ring.darkRgb, dark: ring.darkRgb, l: rimL + ring.lightL + ring.darkL, px: rimPx + lightPx + darkPx },
-      { rgb: ring.lightRgb, dark: ring.darkRgb, l: rimL + ring.lightL, px: rimPx + lightPx },
-      ...rimLines,
-    ];
-  };
+  const lines = body.elite ? eliteLines() : null;
+  const rimLines: readonly Line[] = lines ? lines.rim : [];
   // PICK (game-plan/ENEMIES-animation.md l.71, of the small motion: `The amplitude stays under the squash limit
   // enemy_squash_height_share`; the plan gives a layer's travel no length of its own): the head travels no
   // farther from its place in a key than the squash limit's share of the body's drawn length, so that it never
@@ -205,13 +221,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.
     if (alpha >= 1) {
-      const worn = ring && (body.veteran || (veteran !== 0 && (item.flags & veteran) !== 0));
+      const worn = lines !== null && (body.veteran || (veteran !== 0 && (item.flags & veteran) !== 0));
       // `widthPx` (R47) is read where the sink gives it; a sink that gives none draws the upright phone's count.
-      // The window's height and its cap row are read where the sink gives them (asked of the lead for
-      // kit/REQUESTS.md, Dec 3, 2026, 12:32 PM MT): a phone held sideways is the upright phone's screen
+      // The window's height and its cap row are read where the sink gives them (kit/REQUESTS.md R77, the
+      // contract's `heightPx` and `capRow` since T34's main): a phone held sideways is the upright phone's screen
       // (plan.ts, ringScreenWidthPx); a sink that gives neither scales by the width, as before.
-      const win = sink as { readonly widthPx?: number; readonly heightPx?: number; readonly capRow?: string };
-      const rings = worn ? ringLines(ringScreenWidthPx(win.widthPx ?? 0, win.heightPx ?? 0, win.capRow)) : rimLines;
+      const rings = worn ? lines.ring(ringScreenWidthPx(sink.widthPx ?? 0, sink.heightPx ?? 0, sink.capRow)) : rimLines;
       const shape = rings.length ? frames(`${body.part}/flash-${key}`) : null;
       if (shape) {
         const dark = pose.rimDark ?? 0;
@@ -242,7 +257,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       if (hit === 'white') lay('flash-', item.x, item.y, WHITE, alpha);
       else if (hit === 'tint') {
         // the tint's own time from the hit, where the item gives the hit's tick; else the flag's length
-        const since = (item as { readonly hitAt?: number }).hitAt;
+        const since = item.hitAt;
         if (since === undefined || (sink.now ?? 0) - since < tint.ticks) lay('flash-', item.x, item.y, tint.rgb, tint.alpha * alpha);
       }
     }

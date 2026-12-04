@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
-import { RINGS, RINGS_PART, RINGS_PART_SETTING, RING_LOOKS, ringLight } from '../../../src/world/effects/rings';
+import { REDUCE_MOTION, REVIVE_FLOOR, RINGS, RINGS_PART, RINGS_PART_SETTING, RING_LOOKS, ringLight } from '../../../src/world/effects/rings';
 import type { RingLook } from '../../../src/world/effects/rings';
 import { PACK, installEffects } from '../../../src/world/effects/index';
 import { RING_LOOKS as SCENE_RING_LOOKS } from '../../../src/scenes/level/kinds';
@@ -44,6 +44,7 @@ const lineL = (p: Laid): number => pieces.radiusPx * perPx * (p.sx / book(p.fram
 /** The three looks that follow the knight. */
 const ON_KNIGHT = ['heal', 'level', 'revive'] as const;
 const DASH = `${RINGS_PART}/dash`;
+const BURST = `${RINGS_PART}/burst`;
 
 describe('the part and its pieces', () => {
   it('is sized by a setting of the data, never by a typed length, for the shared pack', () => {
@@ -56,12 +57,16 @@ describe('the part and its pieces', () => {
     expect(part.frames.map((f) => f.name).sort()).toEqual(Object.keys(pieces.sizePx).sort());
     for (const f of part.frames) expect(f.from).toBe(pieces.sheet);
   });
-  it('answers every ring of the scene but the hit on the rider, which is the marks painter\'s', () => {
-    expect([...RING_LOOKS].sort()).toEqual(SCENE_RING_LOOKS.filter((l) => l !== 'riderHit').sort());
+  it('answers every ring look of the scene\'s list', () => {
+    // every look the scene lists is answered; the one look of mine the scene may not hold yet is the floor
+    // paint of a revive, the word of its rev 9 (a pair: SCENE 29 rev 9 dc5147cc lists it)
+    const scene: readonly string[] = SCENE_RING_LOOKS;
+    for (const look of scene) expect(RING_LOOKS as readonly string[], look).toContain(look);
+    expect((RING_LOOKS as readonly string[]).filter((l) => !(scene as readonly string[]).includes(l) && l !== REVIVE_FLOOR)).toEqual([]);
+    expect(REVIVE_FLOOR).toBe('reviveFloor');
     const named: string[] = [];
     installEffects({ paint: (pack, kind, look, form) => { if (kind === 'ring') named.push([pack, look, form].join('|')); }, frameInfo: book, ANY: '*' });
     expect(named).toEqual(RING_LOOKS.map((l) => `${PACK}|${l}|*`));
-    expect(named.some((n) => n.includes('riderHit'))).toBe(false);
   });
 });
 
@@ -140,6 +145,43 @@ describe('the three lights of a thing taken', () => {
   });
 });
 
+describe('under Reduce Motion (the bit on the item; the lead\'s order of Dec 3, 2026, 2:40 PM MT)', () => {
+  const SHARES = [0, 0.1, 0.3, 0.5, 0.7, 0.9];
+  const still = (look: RingLook, t: number): Laid[] => run(look, item({ look, x: 3, y: 4, size: sizeOf(look), t, flags: REDUCE_MOTION }));
+  const moving = (look: RingLook, t: number): Laid[] => run(look, item({ look, x: 3, y: 4, size: sizeOf(look), t }));
+  it('nothing grows, turns or travels: every piece lies where and as large as on its first tick, for as long as it is laid', () => {
+    for (const look of RING_LOOKS) {
+      const seen = new Map<string, string>();
+      for (const t of SHARES) {
+        still(look, t).forEach((p, i) => {
+          // a mote is known by its place of birth (its x), the other pieces by their order
+          const key = p.frame.endsWith('/spark') ? `${p.frame}@${p.x}` : `${p.frame}#${i}`;
+          const where = JSON.stringify([p.x, p.y, p.sx, p.sy, p.rot]);
+          if (seen.has(key)) expect(where, `${look} ${key} at ${t}`).toBe(seen.get(key));
+          else seen.set(key, where);
+        });
+      }
+    }
+  });
+  it('lays the same pieces at the same strength as without it, and still fades', () => {
+    for (const look of RING_LOOKS) {
+      for (const t of SHARES) {
+        expect(still(look, t).map((p) => [p.frame, p.alpha, p.add]), `${look} at ${t}`).toEqual(moving(look, t).map((p) => [p.frame, p.alpha, p.add]));
+      }
+      expect(still(look, 1)).toEqual([]);
+    }
+  });
+  it('the starburst of a level and of a revive is the same with it and without: it never grew or travelled', () => {
+    for (const look of ['level', 'revive'] as const) for (const t of SHARES) {
+      expect(still(look, t).filter((p) => p.frame === BURST)).toEqual(moving(look, t).filter((p) => p.frame === BURST));
+    }
+  });
+  it('without the bit the motes rise and the things taken open, as before', () => {
+    expect(moving('heal', 0.5).map((p) => p.y)).not.toEqual(still('heal', 0.5).map((p) => p.y));
+    expect(moving('gem', 0.1)[0]!.sx).toBeLessThan(still('gem', 0.1)[0]!.sx);
+  });
+});
+
 describe('a heal, a level and a revive, inside LR290 and LR328 (game-plan/LEAD-RULINGS.md l.377, l.415)', () => {
   const at = (look: RingLook, t: number): Laid[] => run(look, item({ look, x: 3, y: 4, size: UNIT, t }));
   const SHARES = Array.from({ length: 41 }, (_, i) => i / 40);
@@ -147,7 +189,7 @@ describe('a heal, a level and a revive, inside LR290 and LR328 (game-plan/LEAD-R
   it('none lays the unbroken ring of the first take: no closed loop', () => {
     for (const look of ON_KNIGHT) for (const t of SHARES) for (const p of at(look, t)) expect([`${RINGS_PART}/heal`, `${RINGS_PART}/level`], `${look} at ${t}`).not.toContain(p.frame);
   });
-  it('a heal is green motes alone; a level the starburst and gold motes; a revive the dashes, the starburst and gold motes', () => {
+  it('a heal is green motes alone; a level the starburst and gold motes; a revive the starburst and gold motes, and on the floor under him the dashes alone', () => {
     const names = (look: RingLook, t: number): string[] => [...new Set(at(look, t).map((p) => p.frame.slice(RINGS_PART.length + 1)))];
     expect(names('heal', 0.2)).toEqual(['spark']);
     // a heal's motes are the gold mote in a green: less red and less blue than green; a level's and a revive's as painted
@@ -157,10 +199,12 @@ describe('a heal, a level and a revive, inside LR290 and LR328 (game-plan/LEAD-R
     expect(RINGS.level.tint).toBe(0xffffff);
     expect(RINGS.revive.tint).toBe(0xffffff);
     expect(names('level', 0.2)).toEqual(['burst', 'spark']);
-    expect(names('revive', 0.2)).toEqual(['dash', 'burst', 'spark']);
+    expect(names('revive', 0.2)).toEqual(['burst', 'spark']);
+    expect(names(REVIVE_FLOOR, 0.2)).toEqual(['dash']);
     // the starburst is gone first
     expect(names('level', RINGS.levelBurst.ends)).toEqual(['spark']);
-    expect(names('revive', RINGS.reviveBurst.ends)).toEqual(['dash', 'spark']);
+    expect(names('revive', RINGS.reviveBurst.ends)).toEqual(['spark']);
+    expect(names(REVIVE_FLOOR, RINGS.reviveBurst.ends)).toEqual(['dash']);
   });
   it('the motes are things in motion on the knight: each rises straight up from within his body, none below his place, none beside him', () => {
     for (const look of ON_KNIGHT) {
@@ -207,11 +251,11 @@ describe('a heal, a level and a revive, inside LR290 and LR328 (game-plan/LEAD-R
     }
     expect(RINGS.levelBurst.across).toBeLessThan(RINGS.reviveBurst.across);
   });
-  it('a revive\'s ring is separated dashes: paint, never light; fewer than the round holds; a gap between two', () => {
+  it('a revive\'s ring is separated dashes: paint, never light; one a slot of the round; a gap between every two', () => {
     const r = RINGS.reviveRing;
-    const dashes = at('revive', 0.1).filter((p) => p.frame === DASH);
-    expect(dashes.length).toBe(r.laid);
-    expect(r.laid).toBeLessThan(r.slots);
+    const dashes = at(REVIVE_FLOOR, 0.1).filter((p) => p.frame === DASH);
+    expect(dashes.length).toBe(r.slots);
+    expect(at(REVIVE_FLOOR, 0.1).length).toBe(r.slots);
     for (const p of dashes) expect(p.add).toBe(false);
     // the piece is so much of a round each way from its middle (cut.py); two slots lie a round over `slots` apart
     expect(pieces.redraw.dash.halfDeg * 2).toBeLessThan(360 / r.slots);
@@ -219,9 +263,9 @@ describe('a heal, a level and a revive, inside LR290 and LR328 (game-plan/LEAD-R
     for (let i = 1; i < turns.length; i++) expect(turns[i]! - turns[i - 1]!).toBeCloseTo((2 * Math.PI) / r.slots, 9);
   });
   it('the dashes stand still: one radius and the same turns from the first share to the last, about the knight\'s place', () => {
-    const first = at('revive', 0).filter((p) => p.frame === DASH);
+    const first = at(REVIVE_FLOOR, 0).filter((p) => p.frame === DASH);
     for (const t of SHARES.filter((v) => v < 1)) {
-      const now = at('revive', t).filter((p) => p.frame === DASH);
+      const now = at(REVIVE_FLOOR, t).filter((p) => p.frame === DASH);
       if (!now.length) continue;
       expect(now.map((p) => [p.x, p.y, p.sx, p.sy, p.rot])).toEqual(first.map((p) => [p.x, p.y, p.sx, p.sy, p.rot]));
     }
@@ -231,15 +275,11 @@ describe('a heal, a level and a revive, inside LR290 and LR328 (game-plan/LEAD-R
     expect(first[0]!.x).toBe(3);
     expect(first[0]!.y).toBe(4);
   });
-  it('no dash lies behind the knight: the middle of each is at his place\'s height or nearer the foot of the screen', () => {
-    // the piece is cut at the foot of its ring (cut.py, DASH_AT_DEG): turned by `rot`, its middle lies at that angle plus the turn
-    for (const p of at('revive', 0.1).filter((q) => q.frame === DASH)) {
-      const a = (pieces.redraw.dash.atDeg * Math.PI) / 180 + p.rot;
-      expect(Math.sin(a)).toBeGreaterThanOrEqual(-1e-9);
-    }
+  it('the item over the knight lays no dash: the floor\'s paint is the floor item\'s alone, under every body', () => {
+    for (const t of SHARES) expect(at('revive', t).some((p) => p.frame === DASH)).toBe(false);
   });
   it('the dashes are whole for their first share, then fade', () => {
-    const a = (t: number): number => at('revive', t).find((p) => p.frame === DASH)?.alpha ?? 0;
+    const a = (t: number): number => at(REVIVE_FLOOR, t).find((p) => p.frame === DASH)?.alpha ?? 0;
     expect(a(0)).toBe(RINGS.reviveRing.alpha);
     expect(a(RINGS.reviveRing.holds)).toBe(RINGS.reviveRing.alpha);
     expect(a(0.7)).toBeLessThan(a(RINGS.reviveRing.holds));

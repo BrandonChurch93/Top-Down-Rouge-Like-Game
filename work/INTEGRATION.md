@@ -804,3 +804,129 @@ MEASURED on this tree, Dec 3, 2026, 1:25 to 1:41 PM MT:
 - What it gives, one run each, alone, on the scratch merge of the section above (`48b7e0c3`), the weapons' agent's own command (`npx vitest run tests/sim/weapons/iron_bulwark.real.test.ts -t "rank 1"` under `--cpu-prof`): `solids.ts`'s own time 15.50 s before, 11.15 s after; the whole profile 73.2 s before, 66.6 s after. My machine is slower than the one the finding was measured on (28.4 s there).
 
 NOT DONE: no whole `npm test`, no build on this rev; no committed replay played. A further cut (a test of boxes before the sums, so that a far solid costs a few compares) is not made: it would rest on an argument about rounding and not on the same sums, and is the lead's to order.
+
+## The pre-runs of t34, on never-pushed scratches (Dec 3, 2026, 2:00 to 3:50 PM MT)
+
+The lead's orders of 1:58, 2:08, 2:26, 2:35, 2:52, 2:59, 3:07, 3:22 and 3:30 PM MT: before the trial t34, its list is merged on a scratch of trial t33d's tip `50d5c2e4`, each rev with `--no-ff`, and what the merges, tsc and the tests say is mailed as each is known. Nothing of a scratch is pushed; no file of mine moved for it. All below is MEASURED on my machine (two cores; whole runs niced and alone) but where it says otherwise; the trial in a fresh clone stays the judge.
+
+THE FIRST SCRATCH, `f0c80b79` (t33d's tip + 14 revs + the owed list as written + MARKS 15 `0402c466`), 2:00 to 2:34 PM:
+- 14 merges, no conflict; no path changed by two of the revs.
+- `SOUND_OWED_WRITE=1 npx vitest run tests/sound/owed.test.ts`: 4 passed, the list written; the plain run 6 passed.
+- `npx tsc --noEmit -p .`: one line, `tests/world/marks/footprints.test.ts(13,126)`, until MARKS 15 is in; then 0.
+- `npx vitest run tests/ui`: 94 files, 1,045 passed, 0 failed, 2 skipped.
+- `nice -n 15 npm test`, 2:05 to 2:23 PM: exit 0; 678 files passed; 10,536 tests: 10,475 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo.
+- `npm run build`: exit 0; `dist/` 3,302 files, 93,211,351 bytes, no path that is not relative, no outside address.
+- `node tools/replay.mjs` (3 of `replays/`, 4 of `judged/`): on the scratch and on t33d's tip all 7 REFUSED (made on the data set `4e0298f7`; the scratch's is `040f25b8` with DV25, t33d's tip's `c7e1bc39`); on main `3717e06c` and on `f3288dcb` 7 of 7, 753 of 753 checkpoints, the same end hashes on both. So the two conditions the lead set for SOLIDS `f3288dcb` (a whole test with it in; the committed replays equal on it) are met.
+
+THE SECOND SCRATCH, `63092011` (t33d's tip + 22 revs: the first list with ENEMIES 21, the stores' `97ec33d5`, J's `f9a64d05`, SOUND `4eaa7c81`, the keg's `3b5ddfca`, SIGNS A LA4 3 rev 2, OWED 14, and J2's two, SAVES 11, LAND RULES rev 6, LORD 19, the screens' `87234d42`, MARKS 15, KIT 9), 2:36 to 3:00 PM:
+- 22 merges, no conflict; one path changed by two revs, `work/reports/boss_roles_builder.md`.
+- tsc 0 lines. `npx vitest run tests/ui tests/world/kit`: 106 files, 1,147 passed, 1 failed, 2 skipped; tests/ui alone 98 files, 1,086 passed.
+- `nice -n 15 npm test`, 2:42 to 3:00 PM: exit 1; 696 files, 695 passed; 10,682 tests: 10,620 passed, 1 failed, 1 expected fail, 47 skipped, 13 todo. The one red: `tests/world/kit/ui_kit.test.ts` > "holds what lies in public/assets/ui/ ..." (`register.json` and `pack.json` are not what the sources give). It comes in with the screens' tip (green on the tree before that merge, red after it with and without KIT 9) and is cured by WORLD 11 rev 2 `f53d2864` (20 passed on the tree that holds it).
+- build exit 0 (3,338 files, 93,662,378 bytes); the replays refused as above.
+
+THE SEVEN ON TOP (J SET `d1bb9a35`, SAVES 12, G BACKGROUND, WALK LIST, WORLD 11 rev 2, OWED 16, PACKS `051f1f71`), 3:00 to 3:08 PM:
+- One conflict, `pipeline/PICTURE-MEMORY.tsv` at PACKS, and it is PACKS against t33d's tip itself (WORLD 8 to 10 packed the kit anew), not against the list. The file is a made file; made anew by `node src/app/doorways/picture-memory.mjs` on the merged tree it says base 118 files 101.3 MB, menus 54 files 27.1 MB, peak 172.6 MB of 300 MB. RULED by the lead (2:59 PM): a made file is made anew by its owner on his branch; PACKS came off t34's list.
+- A SEAM OF TWO REVS, found here and nowhere before: `tests/sound/owed.test.ts` (SOUND 15) with J SET `d1bb9a35`. The write refuses and the plain run has 2 failed: the LA5 Crag Wyvern Matriarch's Rookery Call no longer says its tell (B686) and its strike (B571) in any of the test's rides. Each owner's own whole run was green, since neither held the other's rev. J's cause and cure (`9b08f66f`, 3:19 PM): the signature's beat stands in the card's place and carried no card's name; a kit card in whose place a signature's beat plays is now said off the beat.
+- `npx vitest run tests/sim/boss tests/app tests/world/kit tests/doorways tests/packs` with PACKS in: 183 files passed; 2,934 passed, 0 failed, 10 skipped, 9 todo.
+- A whole run on `ff1575c7` (the seven less PACKS) was begun at 3:07 PM and ENDED BY A SIGNAL at 3:25:02 PM (exit 143) with 331 files done, 330 passed, the one failed the seam above. Cause UNKNOWN. NOT MEASURED: that tree whole.
+
+THE LAST PRE-FLIGHT, `877d1e5f` (`ff1575c7` + J SET+ `9b08f66f`, DV26 `b2ff0f35`, LAND RULES rev 7 `2bb3e75b`, PLAYPROOF 1 `4e24c230`, LORD 20 `1ae42f10`, OWED 18 `67ab1c8a` + the owed list as written), 3:25 to 3:50 PM:
+- Six merges, no conflict, no path changed by two.
+- The owed list: 55 bosses and 145 lines before; the write run 4 passed and wrote; 54 bosses and 140 lines after (B100, B098, B139, B151, B230 lowered; B571 and B686 asked again). The plain run 6 passed.
+- tsc 0 lines.
+- `npx vitest run tests/sound tests/sim/boss tests/data tests/capture tests/sim/enemies tests/sim/director`: 285 files passed; 4,522 tests: 4,503 passed, 0 failed, 10 skipped, 9 todo.
+- `nice -n 15 npm test`, 3:32 to 3:50 PM: exit 0; 707 files passed, 0 failed; 10,892 tests: 10,831 passed, 0 failed, 1 expected fail, 47 skipped, 13 todo.
+- Against the trial's own tree (`origin/trial/t34` `5e001e6f`, pushed 3:39 PM): `git diff --no-renames --name-status` names 10 paths, the stored rides' files alone (`config/showcase.json`, `judged/` 5, `replays/` 4); every made file is the same on both. STATED from the two files, not run: t34's data set is `850ac3a4` (DV26) and its stored rides are of `c7e1bc39`, so `node tools/replay.mjs` would refuse them there as it did on the scratches.
+
+What the scratch holds that t34's list does not: the revs a later rev took the place of (MARKS 15, KIT 9, LAND RULES rev 6, LORD 19, DV25, OWED 14 and 16, the capture's `4f4793d8`), each under its successor; and it stands on t33d's tip, not on main `f7c9f80a` (which adds the stored rides made on that tree).
+
+NOT DONE: no ride (`npm run bots`, the play proof); no build and no replay on `877d1e5f`; the whole run of `ff1575c7`.
+
+## The names of bossBeat's moments, words only (`agent/integration`, on main `f7c9f80a`; Dec 3, 2026, 3:51 PM MT)
+
+`src/sim/contract/events.ts`, the comment over `bossBeat`: the list of the names so far takes the Skylord's `cloudGone` (the stores' agent's name of 2:10 PM MT for the land 7 signature, not built yet; the lead's yes of 2:00 PM MT) and the Breaker's eighteen, each the id of its cue in the plan's sound list (the first boss agent's list of 2:33 PM MT), with the one attackBeat that owner names by the data's key. `moment` stays a string; no type, no rule and no test moves. No PICK.
+
+## A box of no length is its middle point, in the hole's reader too (`agent/integration`, on `38ecb4cc`; Dec 3, 2026, 4:17 PM MT)
+
+The lead's order of 4:12 PM MT, from the stores' agent's measure on trial t34 for BUILD-32B 3 (c) ("V1's box with no length: yes, if every reader of the box reads it so"): `bodyInBox` of `src/sim/contract/shapes.ts` (the hole of a shape with a hole) held no body at all for a box whose half length is zero, where the rider's readers (`src/sim/rider/geometry.ts`, `boxTouchesRider` and the three beside it) read such a box as its middle point alone. Now the hole's reader reads it so: the body is wholly inside when its centre is that point and it has no radius (`hypot(dx, dy) + r <= 0`). What moves: one answer, for the body of no radius on the very point; a body with a radius is wholly inside a point nowhere, before and after. The pick it replaces is gone from the file's marks and row 4 of the README's table says the ruling.
+
+Who hands such a box today: nobody. MEASURED by `git grep` for `bodyInBox`, `touchesHoled`, `shapeHoled` and `isHoled` under `src`, `bots` and `tests` on `origin/trial/t34` `5e001e6f`, `origin/main` `f7c9f80a`, the first boss agent's `03a7199c` and the tips of `agent/boss`, `agent/signs-b`, `agent/scene-29`, `agent/riders`, `agent/weapons`, `agent/enemies`, `agent/elites`: no file outside the contract and its own tests names one of them. No run can move.
+
+Files: `src/sim/contract/shapes.ts`, `src/sim/contract/README.md`, `tests/sim/contract/contract3c.test.ts` (one test turned, one new: 12 tests). No PICK; one pick fewer.
+
+MEASURED:
+- Red first, the two tests on the file as it was: 2 failed, 10 passed (`expected false to be true` for the body of no radius on the point). With the change: 12 passed.
+- The new test asks, for five boxes (three with a length, two with none) on a grid of 49 places each, that a body of no radius is wholly inside exactly where the rider's own `shapeTouchesRider` says it touches: the two readers read every box alike.
+- Red by hand on the one line, each put back: `r <= 0` alone (the place not asked), 2 fail; the width laid as a disc (`hypot(dx, dy) <= box.w && r <= 0`), 2 fail; the body's radius within the width (`hypot(dx, dy) + r <= box.w`), 2 fail; `false` as before, 2 fail.
+
+## The readers of a box with a length, one lattice against the rider's boxTouchesRider (on main `fc03d98d`; Dec 3, 2026, 5:21 PM MT)
+
+The lead's ask of 5:01 PM MT on the manager's BUILD-36 ("whether every reader of a hazard's shape reads a box with a length rightly is UNKNOWN to me"). No build: a table. A box is the contract's `BoxShape` (`src/sim/contract/types.ts`: the middle, the half-length vector, the half width; square at its two ends, turned by its vector). The reference is the rider's `boxTouchesRider` (`src/sim/rider/geometry.ts` l.66), first held itself against the contract's words at each box's four corners.
+
+The lattice (`tests/sim/integration/box-readers.test.ts`): the unit U is `rider_hurt_radius_L`; 80 boxes = 8 turns (by two whole steps: (1,0), (0,1), (1,1), (3,4), (-2,1), (1,-3), (-5,-12), (-1,0)) x 5 sizes (half length by half width, in U: 8x1, 6x2, 3x3, 2x3, 1x4) x 2 middles; the places are two grids of step U/2 out to the box's reach and 4 U past it; the bodies are a point, the rider's hurt circle and one of 2.5 U. A place within a hair (U / 2^20) of the rim of the question asked is counted apart and not held. Every count below is MEASURED on `origin/main` `fc03d98d` in a second work tree, by `BOX_READERS_OUT=<file> npx vitest run tests/sim/integration/box-readers.test.ts` (9 passed) and by a second file that is kept out of the repo because it reads five private functions by their own source text (3 passed); the counts are read from the two files written. The same counts were measured on `origin/trial/t34` `5e001e6f`, whose `src` and `bots` (but `bots/out`) are main's.
+
+RIGHT (the rectangle, square ends, turned), places that differ from the reference: 0.
+
+| Reader | Asked | Differ |
+|---|---|---|
+| the rider's `shapeTouchesRider` and `boxTouchesRider` (`src/sim/rider/geometry.ts` l.84, l.66): the hit | 918,628 | 0 |
+| the rider's `shapeAway` (l.166) and `shapeGap` (l.224), read as "within r and a hair" | 918,628 each | 0 |
+| the rider's `shapeDepth` (l.250), over zero where a point is inside; the depth itself; `shapeDeepest` (l.206) | 306,404; 18,438; 80 | 0 |
+| the contract's `bodyInBox` (`src/sim/contract/shapes.ts` l.28): a body wholly inside | 921,540 | 0 |
+| the bots' `boxDistance` and `shapeDistance` (`bots/policy.ts` l.255, l.266); under zero inside | 918,628 each; 306,404 | 0 |
+| the enemies' `shapeTouches` (`src/sim/enemies/hand.ts` l.193) | 918,628 | 0 |
+| the lords' `inShape` with its grow (`src/sim/boss/lords/geometry.ts` l.125); `placeOf` (`lords/beats.ts` l.66) is the middle | 918,628; 80 | 0 |
+| the Warlord's `holds` (`src/sim/boss/warlord-la8.ts` l.168), by its source text | 306,404 | 0 |
+| the scene's `keptLane` (`src/scenes/level/footprint.ts` l.110, the box at l.121): the cut is at the box's hindmost corner | 80 | 0 (within 3.55e-15 L) |
+| the scene's `laneOf` (`footprint.ts` l.75) with the marks' painter squared (`src/world/marks/shapes.ts`, `fill`), for a box LONGER than wide; and a square box not turned | 165,832; 19,884 | 0 |
+
+One note on a right reader: inside a turned box `shapeAway(...).d` reads up to 1.99e-15 L and not 0 (6,435 of 19,046 inside places). A reader that asks `d === 0` or `d <= 0` for "inside" would miss; the way out asks with its own hair, and `shapeDepth` is the reader for "inside".
+
+A CIRCLE THAT HOLDS THE BOX (a bound, right for what it is asked; 0 of 20,410 box places outside it): the first runner's `reachOf` (`src/sim/boss/runner-la2.ts` l.84; the circle to the corner, exactly); the way out's `circleAbout` (`src/sim/rider/way-out.ts` l.101; up to 1.414 times the corner's distance); the scene's dev `shapeCentre` (`src/scenes/level/dev/ride.ts` l.18). THE MIDDLE ONLY, by falling through: the enemies' `landsAt` (`src/sim/enemies/index.ts` l.177) and the elites' `placeOf` (`elites/play.ts` l.287), 80 of 80.
+
+NOT RIGHT, each its owner's to mend (measured, not held by the test: a mend must not be stopped by it).
+
+| Reader | What it reads | Count | Owner |
+|---|---|---|---|
+| the land rules' `disksOf` (`src/sim/enemies/landrule.ts` l.95, the box at l.105; asked through `siteFree`) | a chain of discs: the corners and the rim between discs are not read, nothing outside the box is | longer than wide: 1,508 of 14,198 box places unread, 0 over; shorter than wide: 2,899 of 4,848 unread, 0 over | enemies (ENEMIES 24 `76611bb8` is STATED mended for a box of no length; not on this main) |
+| the scene's item of a box (`src/scenes/level/model.ts` l.1432: a 'capsule') read by `inHazardItem` (`in-mark.ts` l.43) | round ends | longer than wide: 412 of 9,754 box places not in the mark, 0 over; not longer than wide: 6,100 of 140,572 places differ (1,098 missed, 5,002 over) | scene |
+| the scene's `laneOf` (`footprint.ts` l.75) with the marks' painter, for a box NOT longer than wide | a capsule of no length, so the painter's turn is lost and it draws a square of the width not turned | a square box turned: 868 of 33,596 places differ (370 missed, 498 over); shorter than wide: 8,220 of 87,092 (60 missed, 8,160 over) | scene (the stand-in of BUILD-32B) |
+| the lords' `ownShape` (`src/sim/boss/lords/geometry.ts` l.114) | throws on a box | 80 of 80 | lords (LORD 22 is STATED mended for `inShape` of a box of no length; not on this main) |
+| the boss's `ownShape` (`src/sim/boss/role.ts` l.366) | gives no shape for a box | 80 of 80 | boss |
+
+DOES NOT TAKE A BOX AT ALL (STATED, by reading; `tsc` refuses a box there): the boss's way-out check and its marks are typed `Shape`, not `AnyShape` (`role.ts` l.42 `wayOut(marks: Shape[])`; `src/sim/boss/index.ts` `shapeMark` l.1165 has no case for a box, `layTell(shape: Shape)` l.1836; `beat.ts` l.24; the lords' `frame.ts` `lay(shape: Shape)` l.295). So a lane laid as a box by a boss needs these opened first; today the boss lays the lane as a capsule and keeps the plan's rectangle in `Hazard.mark` (`boss/index.ts` l.1385, its own PICK).
+
+READERS THAT KNOW A LANE BY `kind === 'capsule'` and would pass a box over without a word (STATED, by `rg` and reading; each is right today because its own maker lays a capsule; each must be looked at by its owner if a lane's form becomes a box): the boss's `breaker-la4.ts` l.120, `breaker-la6.ts` l.110, `breaker-la7.ts` l.189, `breaker-la8.ts` l.133, `marksman.ts` l.394, `skylord.ts` l.704; the enemies' `burrower.ts` l.95, `landrule.ts` l.280, `ridges.ts` l.93 and l.157 (these two throw), `skirmisher.ts` l.245, l.271, l.301, l.345; the elites' `play.ts` l.409, l.415, l.460; the scene's `isShot` (`footprint.ts` l.47) and `model.ts` l.1426; `src/ui/edge-marker.ts` l.206; the bots' `threatShape` (`bots/policy.ts` l.286). STATED also: the rider's hit tests a box where the rider stands now, not swept from his last place (`src/sim/rider/geometry.ts` l.120, the box's branch of `shapeTouchesRider`; a capsule's is swept); the scene's stand-in painter draws a capsule's round ends (`src/scenes/level/table.ts` l.486), and the marks' painter squares a lane only where its numbers say so (`src/world/marks/paint.ts` l.100, `squareLanes` and `squareEnded` l.89).
+
+What the test holds from now on (9 tests, 1 of them run only with `BOX_READERS_OUT`): the reference at the four corners of all 80 boxes; the rider's five, the contract's, the bots' two, the enemies' `shapeTouches`, the lords' `inShape` and `placeOf`, and the scene's `keptLane`, each at 0 places that differ. No PICK. No number of the game is typed: the unit and the second middle are settings, the rest counts steps.
+
+NOT DONE: no reader was mended (none is the contract's but `bodyInBox`, which is right); the swept hit of a box was not measured; no ride.
+
+## The walls' clip: the key `Hazard.clip`, its guard and its one reading (`agent/integration`, on `e16c82c2`; Dec 3, 2026, 5:55 PM MT)
+
+The lead's ruling of 5:27 and 5:31 PM MT on the elites' line (game-plan/ENEMIES-elites.md l.20, l.188, l.390, l.479): `Hazard.clip?: 'walls'`, absent = as before. Built as the line says, with one thing more than the order names: the reading itself is in the contract (`src/sim/contract/clip.ts`: `clippedAt`, `clipWalls`, `clipCuts`, `clipCentre`), so that the rider's step 10, his way out and the scene's cut ask one function and cannot part. It is `firstHit` with radius 0 from the shape's centre to the place against the solids of class 'wall' alone, as the order words it. The guard is `clipStrays` (a word not of the list, or the key on a shape with no centre); `isHazardClip` is the guard of the word.
+
+Files: `src/sim/contract/types.ts` (`HAZARD_CLIPS`, `HazardClip`, `Hazard.clip`), `src/sim/contract/clip.ts` (new), `src/sim/contract/index.ts` (one line), `src/sim/contract/README.md` (a row and the last section), `tests/sim/contract/clip.test.ts` (new, 15 tests).
+
+PICK (one, `clip.ts`, `clipCentre`; ENEMIES-elites.md l.20): the line names a centre for a circle and a ring only, so a sector, a capsule and a box have none: the key on one cuts nothing and the guard says it strays. The lead's own pick (the shape's centre as the point the wall shadows from) stands as the line gives it.
+
+MEASURED on the tree of this commit:
+- Red first: the test was written and run before the key was in the contract and failed; counted afterwards with the export line of `index.ts` taken out and put back: 15 of 15 failed. With the key: 15 passed (one of the 15 was added after the last control below).
+- Red by hand on `clip.ts`, each put back and the file compared with its kept copy: every solid cuts (the class not asked), 3 fail; a sector given a centre, 1 fails; the key not asked, 2 fail; the place alone asked (no line), 10 fail; the guard forgetting the shape, 1 fails; a line a thousandth of an L wide (`firstHit` asked with a radius): 0 failed at first, so the test of the line's no width was added, and then 1 fails.
+- `npx tsc --noEmit -p .` exit 0. The quick list (`tests/sim/contract tests/sim/integration tests/sim/loop tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts`): 44 files, 563 passed, 30 skipped.
+
+NOT DONE: no whole run on this commit (the order: its sha goes to the three readers before any whole run); the rider does not read the key yet, so a hazard with the key hurts as one without it until the rider's rev; the scene does not cut the picture yet; no card writes the key.
+
+## The walls' clip on a sector: cut from the sector's own origin (`agent/integration`, on `2a4a7f3e`; Dec 3, 2026, 6:16 PM MT)
+
+The manager's BUILD-36A (6:07 PM MT, in the lead's mail of 6:12 PM MT) on game-plan/ENEMIES-elites.md l.541 to l.543 (the Chime Caller's Bell-Arc: "2.60 L outer radius centred on the planted Chime-Staff", "clipped at solid boundary walls only, never at field pillars"): the arc "takes the key as the disk and the ring do", cut from "the planted staff's place", "the point is one for the whole tell and the pulse", and the veteran's second wedge is cut from the same staff. So `clipCentre` of `src/sim/contract/clip.ts` gives a sector its own `x`, `y`, and the key on a sector no longer strays. The same one function (`clippedAt`; `clipWalls` and `clipCuts`). A capsule and a box still cut nothing, and the PICK of `clipCentre` now names those two alone.
+
+Files: `src/sim/contract/clip.ts` (one case and its words), `src/sim/contract/types.ts` (the words of `Hazard.clip`), `src/sim/contract/README.md`, `tests/sim/contract/clip.test.ts` (one test new, one turned: 16 tests).
+
+MEASURED on the tree of this commit:
+- Red first, the two tests on `clip.ts` as it was: 2 failed, 14 passed ("expected null to deeply equal" the origin; the sector strayed). With the case: 16 passed.
+- Red by hand, put back and compared with the kept copy: a box given its middle as a centre, 1 fails.
+- `npx tsc --noEmit -p .` exit 0.
+- The new test asks a sector that opens toward the wall and one that opens away from it (the point is the origin, not a place of the arc), with an inner radius over zero: behind the wall cut, short of it and on the far side not, a pillar in the wall's place nothing, no key nothing.
+
+NOT DONE: the same as the section before: nothing reads the key yet.

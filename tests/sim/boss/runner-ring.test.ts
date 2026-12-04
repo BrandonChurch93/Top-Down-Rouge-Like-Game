@@ -33,9 +33,10 @@ import { describe, expect, it } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { Ctx, LevelId, Modules, State, Vec } from '../../../src/sim/index';
 import { PROP_CLASSES, solidGap } from '../../../src/sim/contract/index';
-import type { Solid, SolidShape } from '../../../src/sim/contract/index';
+import type { Bounds, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { levels, proseNumber } from '../../../src/data/index';
 import { ringSpot } from '../../../src/sim/boss/index';
+import type { RingGround } from '../../../src/sim/boss/index';
 import { runnerOwn } from '../../../src/sim/boss/runner';
 import { mapShape, wallsOf } from '../../../src/sim/field/maps';
 import type { Walls } from '../../../src/sim/field/maps';
@@ -63,6 +64,62 @@ const BAND = proseNumber('boss_arena_band_L');
 const CLEAR = data.number('way_out_clear_L');
 const KEEP = data.number('boss_arena_slide_keep_inside_L');
 const RIDER_R = data.number('rider_body_radius_L');
+
+/**
+ * The map's walls as the lock reads them (addendum 007, rule 5; src/sim/boss/index.ts, lockSpot): the
+ * state's own bounds where the field wrote them, with the ring's band and the knight's body, each by its
+ * name. Null on a map with no wall.
+ */
+function groundOf(state: State): RingGround | null {
+  const bounds = state.field.bounds;
+  return bounds === undefined ? null : { bounds, bandL: BAND, bodyR: RIDER_R };
+}
+
+/**
+ * How far a place is from the ground in which a Runner's ring lies whole inside the map's walls, "measured
+ * at the outer edge of its band" (rule 5, the second line): along each way the ring's middle keeps its
+ * radius and its band from both walls. Where a way's two walls stand nearer than that (the Bridge), the
+ * ground of that way is the line midway between them (the PICK of ringSpot, read here as the law has it).
+ * Nothing for a place in that ground.
+ */
+function fromWalledGround(b: Bounds, p: Vec): number {
+  const margin = R + BAND;
+  const over = (lo: number | null, hi: number | null, v: number): number => {
+    const least = lo === null ? -Infinity : lo + margin;
+    const most = hi === null ? Infinity : hi - margin;
+    if (least > most) return Math.abs(v - (lo! + hi!) / 2);
+    return Math.max(least - v, v - most, 0);
+  };
+  return Math.hypot(over(b.x0, b.x1, p.x), over(b.y0, b.y1, p.y));
+}
+
+/**
+ * What a lock owes the knight, held on a ring (the real loop's or ringSpot's) with the conditions set here
+ * from the rules' own words and not from the law's answer:
+ * - rule 5, "Kept always: the knight is not moved, and his whole body is inside the ring's wall at the lock":
+ *   on every map and at every lock he is his body's radius or more inside the wall;
+ * - rule 5, "Kept next: the ring lies whole inside the map's walls ... It gives way only where no such spot
+ *   holds the knight's whole body": where a spot of the walled ground is near enough to hold his body, the
+ *   ring's middle is in that ground;
+ * - rule 2, "the knight is boss_arena_slide_keep_inside_L or more inside its wall" where the ring slid, and
+ *   rule 5, "Kept after those: the 2 L. It holds wherever a spot inside the walls gives it": owed on a map
+ *   with no wall, and on a walled one where a spot of the walled ground is no farther from him than the
+ *   radius less the keep-inside. Where the map wall leaves none, the first line is what is owed.
+ */
+function holdsTheKnight(ground: RingGround | null, ring: Vec, knight: Vec, lock: Lock, where: string): void {
+  expect(lock.keepIn, `${where}: his whole body inside the wall`).toBeGreaterThanOrEqual(RIDER_R - EDGE);
+  const away = ground === null ? 0 : fromWalledGround(ground.bounds, knight);
+  if (ground !== null && away <= R - RIDER_R) expect(fromWalledGround(ground.bounds, ring), `${where}: the ring whole inside the map's walls`).toBeLessThanOrEqual(EDGE);
+  if (lock.slide > EDGE && away <= R - KEEP) expect(lock.keepIn, `${where}: the keep-inside`).toBeGreaterThanOrEqual(KEEP - EDGE);
+}
+
+/**
+ * The props lockSpot asks the field for (src/sim/boss/index.ts): those a ring in reach can touch. At a map
+ * wall the reach is the radius less his body's (rule 5), so the least he is kept inside is the smaller of the two.
+ */
+function reachOf(ground: RingGround | null): number {
+  return R + R - (ground === null ? KEEP : Math.min(KEEP, ground.bodyR));
+}
 
 /** Every level that holds a Runner's fight: its id and the fight's place in the level. */
 const RUNNER_LEVELS: { id: LevelId; fight: number }[] = [];
@@ -285,6 +342,10 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
     const bodyR = runnerR();
     let same = 0;
     let all = 0;
+    /** The locks by what the walls leave: no wall; a walled spot that gives the keep-inside; none that does. */
+    let free = 0;
+    let kept = 0;
+    let atWall = 0;
     for (const level of RUNNER_LEVELS) {
       for (let seed = 1; seed <= LOCKS; seed += 1) {
         const made = simAt(level, seed);
@@ -299,10 +360,14 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
         expect(state.enemies.find((e) => e.id === state.boss!.enemyId)?.radius, `${level.id}, seed ${seed}`).toBe(bodyR);
         const knight = state.rider.pos;
         const lock = read(state, sim.ctx, modules.field, ring, knight, walls, bodyR);
-        // Rule 2: "the knight is boss_arena_slide_keep_inside_L or more inside its wall" where the ring slid.
-        if (lock.slide > EDGE) expect(lock.keepIn, `${level.id}, seed ${seed}`).toBeGreaterThanOrEqual(KEEP - EDGE);
+        // Rules 2 and 5: what the lock owes the knight, by the map's walls as the state holds them.
+        const ground = groundOf(state);
+        holdsTheKnight(ground, ring, knight, lock, `${level.id}, seed ${seed}`);
+        if (ground === null) free += 1;
+        else if (fromWalledGround(ground.bounds, knight) <= R - KEEP) kept += 1;
+        else atWall += 1;
         // The sweep's law is the lock's: the same spot from the knight's place of the lock's tick.
-        const spot = ringSpot(modules.field.solidsNear?.(state, sim.ctx, knight, R + R - KEEP) ?? [], knight, R, CLEAR, KEEP);
+        const spot = ringSpot(modules.field.solidsNear?.(state, sim.ctx, knight, reachOf(ground)) ?? [], knight, R, CLEAR, KEEP, ground);
         all += 1;
         if (Math.hypot(spot.x - ring.x, spot.y - ring.y) <= EDGE) same += 1;
         byShape.set(lock.shape, [...(byShape.get(lock.shape) ?? []), lock]);
@@ -310,7 +375,9 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
     }
     for (const [shape, locks] of byShape) console.log(line(`THE LOCKS (the real loop, ${LOCKS} seeds a level)`, shape, locks, bodyR));
     console.log(`RUNNER RING THE LOCKS: ringSpot at the knight's place of the lock's tick gives the locked ring's own spot at ${same} of ${all} locks.`);
+    console.log(`RUNNER RING THE LOCKS, by the map's walls (addendum 007, rule 5): ${free} on a map with no wall, ${kept} where a spot inside the walls gives the keep-inside, ${atWall} where the map wall leaves none.`);
     expect(same).toBe(all);
+    expect(free + kept + atWall).toBe(all);
   }, 600_000);
 
   it(`${RIDES} fights a level ridden to their end by a rider who never catches the Runner: the fight ends, by its gate or by its death`, () => {
@@ -397,6 +464,9 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
   it('the sweep: the spot ringSpot gives a Runner\'s ring at every place of a lattice over each of those levels\' fields keeps the knight that far inside wherever it slides', () => {
     const byShape = new Map<string, Lock[]>();
     const bodyR = runnerR();
+    /** The places swept, and of them those where the map wall leaves no spot that gives the keep-inside. */
+    let places = 0;
+    let atWall = 0;
     for (const level of RUNNER_LEVELS) {
       const { sim, modules } = simAt(level, 1);
       const state = sim.state;
@@ -408,16 +478,21 @@ describe('the Runner\'s ring at its lock, measured (addendum 007, rule 8; ENEMIE
       for (let x = -wx.half; x <= wx.half; x += wx.step) {
         for (let y = -wy.half; y <= wy.half; y += wy.step) {
           const knight = { x, y };
-          const near = modules.field.solidsNear?.(state, sim.ctx, knight, R + R - KEEP) ?? [];
+          const ground = groundOf(state);
+          const near = modules.field.solidsNear?.(state, sim.ctx, knight, reachOf(ground)) ?? [];
           // A place inside a solid is no place of a knight.
           if (near.some((s) => solidGap(s.shape, x, y) < RIDER_R)) continue;
-          const spot = ringSpot(near, knight, R, CLEAR, KEEP);
+          const spot = ringSpot(near, knight, R, CLEAR, KEEP, ground);
           const lock = read(state, sim.ctx, modules.field, spot, knight, walls, bodyR);
-          if (lock.slide > EDGE) expect(lock.keepIn, `${level.id} at ${x}, ${y}`).toBeGreaterThanOrEqual(KEEP - EDGE);
+          holdsTheKnight(ground, spot, knight, lock, `${level.id} at ${x}, ${y}`);
+          if (ground !== null && fromWalledGround(ground.bounds, knight) > R - KEEP) atWall += 1;
+          places += 1;
           byShape.set(lock.shape, [...(byShape.get(lock.shape) ?? []), lock]);
         }
       }
     }
     for (const [shape, locks] of byShape) console.log(line('THE SWEEP (ringSpot at a lattice of places, seed 1 a level)', shape, locks, bodyR));
+    console.log(`RUNNER RING THE SWEEP, by the map's walls (addendum 007, rule 5): ${places} places, ${atWall} of them where the map wall leaves no spot that gives the keep-inside.`);
+    expect(places).toBeGreaterThan(0);
   }, 600_000);
 });

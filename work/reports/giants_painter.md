@@ -1,5 +1,42 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS TOP (one number a body: its highest drawn top, for the scene's health bar; and GIANTS HIT 2 measured whole; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 2:53 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.
+
+### What it holds, over GIANTS HIT 2 f443f1dc
+
+- febc9095: `tests/world/bodies/big/keys.test.ts`: the test that hashes a part's sheets takes its own time limit. STATED by the bodies' painter at 2:12 PM MT: it timed out at the runner's limit in 2 of 3 of his loaded runs.
+- The last commit, by the lead's order of 2:35 PM MT (the scene agent's NEED on R12: a raised cleaver or club stands above the class's drawn length, game-plan/BALANCE-feel.md l.233 to l.242, and the health bar lay on it):
+  - `src/world/bodies/big/tops.mjs` (new, a tool) reads every frame of each part pixel by pixel (keys, outline pairs, flash shapes, the Captain's rims) and writes `src/world/bodies/big/tops.json` (new, made): how far the frames reach up from the ground point and out to a side, in pixels of the part and in L, the frame that reaches each, and a mark of the part's anchor, size and every frame file.
+  - `src/world/bodies/big/top.ts` (new): the one number of a part, `partTopL`: the frames' reach with the code's stretch and lean by the plan's limits.
+  - `src/world/bodies/big/index.ts`: `bigTopL(look, form, size?)` and `TOPS` (one line a body: look, form, topL, read at the asking), which the bodies' painter's `bodyTopL(look, form)` reads so that the scene asks one name for every body (his mail of 2:44 PM MT).
+  - UNIT: L above the item's place (item.x, item.y: the ground point every key hangs on by its feet), at the size drawn when the item's size is the body's radius of the data; `size` given, the number grows by size over that radius, as the painter draws.
+- No picture, part, key or pack changed. Nothing reads the number yet: STATED by the lead at 2:45 PM MT, the bar's place is not ruled (on Brandon's list).
+
+### PICK
+
+- The number holds the code's stretch and lean (the lead's word of 2:45 PM MT: "YOUR PICK STANDS"): frames' top times one plus `enemy_squash_height_share`, plus the frames' farthest side times the sine of `enemy_facing_tilt_deg` (game-plan/ENEMIES-animation.md, section 3, the row Regular, read by `codeMotionOfBig`). No pixel of any frame, stretched and leaned within those limits, stands above it; no number of the plan is typed or kept in the made file.
+- The bound is by each frame's box, not by its outline, so that a test can hold it against every frame of the committed sheet without decoding a picture. MEASURED cost: it stands 0.12 to 0.19 L above the exact bound by the outline (Python, every frame's pixels, once), and 0.16 to 0.51 L above the highest picture the painters lay in the test's states.
+
+### MEASURED
+
+- The frames' tops, in L above the ground point (the class's drawn length beside it): Giant Boar Raider 2.385 (1.85), the outline of hook-tell 3; Siege-Breaker Ogre 3.053 (1.85), the outline of smash-tell 3; Ironclad Captain 1.855 (1.35), the rim of rally-strike 3. The one number with the stretch and the lean: 2.765, 3.461, 2.121.
+- `node src/world/bodies/big/tops.mjs --check`: exit 0 in 17 seconds (every frame decoded: 99, 159 and 168); exit 1 on a kept file with one pixel taken off.
+- `tests/world/bodies/big/top.test.ts` (new, 17 tests, under a second): the mark of each part made again from its files is the kept one (red controls: a frame's bytes, a frame gone, the anchor, the size); the frames the file names reach its numbers pixel by pixel; every frame of the part in the committed pack (public/assets/la1/pack.json) stands at or under the frames' top and side, and the named frames stand at them (red controls: the number a pixel lower names the top frame; one frame of the sheet a pack pixel taller is named, alone); every corner of every frame stretched and leaned to the limits and between stands under the number; the painters, through every state of a fight and the death, hit and not, lay no picture above it, show the top frame, and a number a hair under the highest laid is caught; a body of twice the radius is drawn under twice the number and above the single one.
+- Four changes made by hand and taken back, each red: the Ogre's kept top lowered (2 tests), the stretch dropped (3), the lean dropped (3), one byte added to a key file of the Captain (1).
+- On this tree: `nice -n 15 npx tsc --noEmit` exit 0; `npx vitest run tests/world/bodies tests/engine-math.test.ts tests/no-clock.test.ts`: 13 files, 229 passed, 4 skipped (his keys.test.ts).
+- Added at 3:13 PM MT: the whole `npm test` on d34a109b, the commit that holds the number (nice -n 15, alone): exit 0 in 18.5 minutes; 622 test files passed of 622; 9,548 tests passed, 1 expected fail, 46 skipped, 14 todo; no red. The commit after it changes this report alone.
+- GIANTS HIT 2, as the lead ordered at 2:00 PM MT. The whole `npm test` on f443f1dc (nice -n 15, alone): exit 0 in 18.8 minutes; 621 test files passed of 621; 9,531 tests passed, 1 expected fail, 46 skipped, 14 todo; no red. The level proof on febc9095 (`proof.mjs`, no `--pack made`, the committed replay, data set 4e0298f7, build b7bdb518f, 41,522 steps): exit 0 in 22.7 minutes, 34 pictures written, TO SEE 1 (the Captain's clip, 20 steps with a panel open); every picture byte for byte the committed one of 46281e72 (git sees no change), so none was looked at again.
+
+### Not done
+
+- The build.
+- A tighter number by the frames' outline (see PICK). The scene's lift of the bar is the scene agent's (R12, O721).
+- A frozen and a reduced-hit still of each big body in the level: the lead's YES of 2:00 PM MT, once WORLD 11 is on main.
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
 ## Dec 3, 2026, GIANTS HIT 2 (the hit and the stunned body by the bodies' painter's export; holds origin agent/world-bodies d1b766cb; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 1:57 PM MT. MEASURED is what I ran on the files; STATED is what another hand said.

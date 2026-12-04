@@ -7,7 +7,7 @@ import { settingNumber, weapons } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { curseLifeTicks, shapeFacts, weaponLines } from '../../../src/world/effects/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
-import { AFTER, lightLeft, shapeLines } from '../../../src/world/effects/weapons';
+import { AFTER, TELL, lightLeft, shapeLines } from '../../../src/world/effects/weapons';
 import type { ShapePainters } from '../../../src/world/effects/weapons';
 
 const item = (over: Partial<WorldItem>): WorldItem => ({ kind: 'shape', id: 1, x: 0, y: 0, x2: 0, y2: 0, size: 1, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: 'base', t: 0, value: 0, flags: 0, ...over } as WorldItem);
@@ -68,6 +68,20 @@ describe('a line answers the geometry its rules lay', () => {
         expect(seen.length, `${look} on ${s}`).toBe(s === shape ? 1 : 0);
       }
     }
+  });
+  it('the shape of a wind-up is not drawn at all: the Lance\'s lane and the Bulwark\'s circle in the phase tell lay nothing, listed or let go (WEAPONS 12)', () => {
+    expect(TELL).toBe('tell');
+    for (const [look, shape] of [['knight_lance', 'capsule'], ['knight_lance', 'circle'], ['iron_bulwark', 'circle']] as const) {
+      for (const now of [0, 3, 7]) {
+        expect(lay(look, { shape, state: TELL, stateSince: 0, until: 7 }, now), `${look} ${shape} at ${now}`).toEqual([]);
+        expect(lay(look, { shape, state: TELL, stateSince: 0, until: 7, endAt: 7 }, 7 + now), `${look} ${shape} let go`).toEqual([]);
+      }
+    }
+    // the blow itself is drawn from its first live tick
+    expect(lay('knight_lance', { shape: 'capsule', state: 'live', stateSince: 8, until: 20 }, 8).length).toBe(1);
+    expect(lay('iron_bulwark', { shape: 'circle', state: 'live', stateSince: 8, until: 20 }, 8).length).toBe(1);
+    // a Fireball's tell is its flight and is drawn still (fireballOf)
+    expect(lay('fireball', { shape: 'circle', state: TELL, stateSince: 0, until: 40, x2: 3 }, 30).length).toBeGreaterThan(0);
   });
   it("the Sunder's one-tick circle at the lane's end is the burst's and not a thrust: its share of life is counted from the tick it was laid", () => {
     const circle = { shape: 'circle', stateSince: 5, until: 5, t: 1 };

@@ -11,8 +11,9 @@ What it does, and nothing else:
      middle of the painted box (the brightest column of each outer quarter, the brightest row of each); the
      painted circle is a little wider than tall, and is laid round: shrunk so that the rim is RIM pixels from
      the middle both ways;
-  3. writes pieces/smoke.png and pieces/index.json.
-No colour is repainted and nothing is painted in or out.
+  3. writes pieces/smoke.png, pieces/wisps.png (the smoke without its rim, parted, made to cover and made
+     pale: THE WISPS below) and pieces/index.json.
+In pieces/smoke.png no colour is repainted and nothing is painted in or out.
 """
 import hashlib, json, os
 from PIL import Image, ImageFilter
@@ -117,6 +118,71 @@ def sheet(name, close=0):
     return glow_to_alpha(np.array(Image.open(path).convert('RGB')), close), sha
 
 SHEET = 'original/t1_censer.png'
+
+
+# THE WISPS (the lead's order of Dec 3, 2026, 2:35 PM MT: "paint the Censer as smoke, no closed ring line, no
+# picture that adds light"): the same smoke with the golden rim cut away and the round parted into puffs.
+# It is laid as PAINT at the cap of a ground effect (`weapon_ground_alpha_max`), never as light, so the cut
+# makes it a thing that covers: MEASURED on the first cut (the alpha multiplied by the mask and nothing more),
+# the trio's tree, the page's own ride at tick 9064, wide: the smoke could not be told from the grass (its
+# alpha is its light on black, 0.32 on the mean where it is painted, times the cap; its colour, divided by
+# that alpha, a full orange gold). So the alpha is also made `WISP_GAIN` times as strong (1 at most) and the
+# colour is brought `WISP_PALE` of the way to white: pale smoke that covers, not a gold glow. Nothing is
+# painted in: every pixel is the original's own, by these three rules. PICKS, in pixels of the canvas,
+# degrees of the round and shares:
+WISP_END = 386       # the cut ends here: inside the rim's own light (MEASURED: the rim's line is whitest from 392 to 404)
+WISP_SOFT = 70       # the cut thins the smoke to nothing over this much before its end
+WISP_PUFFS = 5       # the round is parted into this many puffs, at the places where the painted smoke is thinnest
+WISP_APART = 40      # two partings lie at least this far apart, in degrees
+WISP_GAP = 5         # each parting is clear for this much either way, in degrees
+WISP_FEATHER = 12    # and the smoke thins into it over this much, in degrees
+WISP_GAIN = 3.0      # the smoke's alpha times this, 1 at most: its body covers, its edge stays soft
+WISP_PALE = 0.75     # the colour this share of the way to white
+
+
+def smooth(v):
+    """0 below 0, 1 above 1, an even slope with soft ends between."""
+    v = np.clip(v, 0.0, 1.0)
+    return v * v * (3.0 - 2.0 * v)
+
+
+def wisps(canvas):
+    """The smoke of the canvas (its middle the canvas's) inside the rim, parted where it is thinnest."""
+    h, w = canvas.shape[:2]
+    yy, xx = np.mgrid[0:h, 0:w]
+    dx, dy = xx - w / 2.0, yy - h / 2.0
+    r = np.hypot(dx, dy)
+    deg = np.degrees(np.arctan2(dy, dx)) % 360.0
+    radial = smooth((WISP_END - r) / WISP_SOFT)
+    a = canvas[:, :, 3].astype(np.float32) / 255.0 * radial
+    # how much smoke each degree of the round holds, on the mean of the nine degrees about it
+    mass = np.bincount(np.floor(deg).astype(np.int64).ravel(), weights=a.ravel(), minlength=360)[:360]
+    mass = np.convolve(np.concatenate([mass[-4:], mass, mass[:4]]), np.ones(9) / 9.0, 'valid')
+    gaps = []
+    for d in np.argsort(mass):
+        if all(min(abs(int(d) - g), 360 - abs(int(d) - g)) >= WISP_APART for g in gaps):
+            gaps.append(int(d))
+        if len(gaps) == WISP_PUFFS:
+            break
+    off = np.full(deg.shape, 360.0, np.float32)
+    for g in gaps:
+        d = np.abs(deg - (g + 0.5))
+        off = np.minimum(off, np.minimum(d, 360.0 - d))
+    angular = smooth((off - WISP_GAP) / WISP_FEATHER)
+    out = canvas.copy()
+    out[:, :, 3] = np.round(np.minimum(255.0, canvas[:, :, 3].astype(np.float32) * WISP_GAIN) * radial * angular).astype(np.uint8)
+    out[:, :, :3] = np.round(canvas[:, :, :3].astype(np.float32) * (1.0 - WISP_PALE) + 255.0 * WISP_PALE).astype(np.uint8)
+    out[out[:, :, 3] == 0] = 0
+    # MEASURED on the cut: no circle about the middle is painted the whole way round
+    ring = np.zeros(int(r.max()) + 2, bool)
+    seen = out[:, :, 3] > SEEN
+    most = 0.0
+    for rr in range(1, WISP_END + 1):
+        on = np.round(r) == rr
+        share = float(seen[on].mean()) if on.any() else 0.0
+        most = max(most, share)
+    return out, {'endPx': WISP_END, 'softPx': WISP_SOFT, 'puffs': WISP_PUFFS, 'gapsDeg': sorted(gaps), 'gapDeg': WISP_GAP,
+                 'featherDeg': WISP_FEATHER, 'alphaGain': WISP_GAIN, 'paleShare': WISP_PALE, 'mostOfARoundPainted': round(most, 4)}
 RIM = 400            # PICK: pixels of the canvas the rim's radius is laid at
 
 
@@ -135,7 +201,10 @@ def main():
     round_ = scaled(ring, RIM / rx, RIM / ry)
     cx, cy = (left + right) / 2.0 * RIM / rx, (top + bottom) / 2.0 * RIM / ry
     index = {'sheet': SHEET, 'sha256': sha, 'canvas': CANVAS, 'ringBox': [x0, y0, x1, y1], 'rimPainted': [rx, ry], 'rimPx': RIM}
-    write(index, {'smoke': place(round_, cx, cy)})
+    smoke = place(round_, cx, cy)
+    cut, facts = wisps(smoke)
+    index['wisps'] = facts
+    write(index, {'smoke': smoke, 'wisps': cut})
 
 
 if __name__ == '__main__':

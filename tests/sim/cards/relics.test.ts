@@ -14,7 +14,7 @@ import { describe, expect, it } from 'vitest';
 import { bossChestOddsFromLevel, catalogue, settingColumns, settingNumber, settingNumbers } from '../../../src/data/index';
 import type { RelicId, SettingName } from '../../../src/data/index';
 import { STEER_GRID, makeFixture, stepSeconds, stubEnemies, ticksOf } from '../../../src/sim/contract/index';
-import type { DataId, Enemy, EnemyHit, Fixture, FixtureOptions, SimEvent } from '../../../src/sim/contract/index';
+import type { DataId, Enemy, EnemyHit, Fixture, FixtureOptions, SimEvent, WeaponShape } from '../../../src/sim/contract/index';
 import { buildModules } from '../../../src/sim/index';
 import { RELIC_IDS, WEAPON_IDS } from '../../../src/sim/cards/pool';
 import { SKIP_SOURCE } from '../../../src/sim/cards/index';
@@ -294,17 +294,69 @@ relic('relic_reliquary', () => {
   });
   // The weapons a duration changes, by the plan's table (BALANCE-weapons.md l.1218, the column \"Duration (Reliquary)\").
   const table = planTable('BALANCE-weapons', (t) => t.header.includes('Duration (Reliquary)'));
-  const eligible = table.rows.filter((r) => r[table.header.indexOf('Duration (Reliquary)')] !== 'no').map((r) => r[0]!);
-  it('the plan gives a duration to weapons of the armoury alone; each is owed its proof below', () => {
+  const column = table.header.indexOf('Duration (Reliquary)');
+  const eligible = table.rows.filter((r) => r[column] !== 'no').map((r) => r[0]!);
+  /**
+   * Where the life the plan's table names is read in play, a weapon the table marks: the row that holds the
+   * life in seconds at the first rank, the phase of the weapon's own shape (state.shapes) that the life is,
+   * and whether the weapon wants a foe to begin at all. The plan's words for each are the table's cell.
+   */
+  const LIVES: Partial<Record<DataId, { seconds: () => number; phase: WeaponShape['phase']; foe: boolean }>> = {
+    // "a snare that is not sprung vanishes after this; Duration lengthens it" (BALANCE-weapons.md l.619): no foe, so none springs.
+    iron_snares: { seconds: () => settingNumber('w_snares_armed_s'), phase: 'armed', foe: false },
+    // A stone flies for its life (BALANCE-weapons.md l.718 to l.721): no foe, so none ends at a last hit.
+    rune_stones: { seconds: () => settingNumber('w_runestones_life_s'), phase: 'live', foe: false },
+    // "holds when empty" (BALANCE-weapons.md l.939): a still foe, so a pool opens; "then ticks ... for its life" (l.141).
+    plague_mire: { seconds: () => settingNumbers('w_mire_life_s')[AT_FIRST]!, phase: 'live', foe: true },
+  };
+  const idOf = (name: string): DataId => WEAPON_IDS.find((id) => shownName(id) === name)!;
+  it('the plan gives a duration to weapons of the armoury alone, and each has its proof below', () => {
     expect(eligible.length).toBeGreaterThan(0);
-    // NOT WHOLE (reported in work/reports): no weapon file of today reads build.derived.durationMult, because
-    // none of the weapons the plan's table marks stands in the registry. Each is owed its own proof (below)
-    // when its file is written.
-    const shown = Object.fromEntries(WEAPON_IDS.map((id) => [shownName(id), id]));
-    for (const name of eligible) expect(shown[name], `the plan's table names "${name}", which the armoury does not hold`).toBeDefined();
+    for (const name of eligible) {
+      expect(idOf(name), `the plan's table names "${name}", which the armoury does not hold`).toBeDefined();
+      expect(LIVES[idOf(name)], `the plan's table gives "${name}" a duration, and this file reads no life of it`).toBeDefined();
+    }
+    // No more is read here than the plan marks.
+    expect(Object.keys(LIVES).sort()).toEqual(eligible.map(idOf).sort());
   });
+  /**
+   * The ticks the weapon's first thing on the ground or in the air stands in the phase its life is: the
+   * weapon alone at its first rank, the knight still, step 7 alone; the thing is followed by its shape's id.
+   */
+  const lived = (weapon: DataId, rank: number): { ticks: number; f: Ride } => {
+    const how = LIVES[weapon]!;
+    const f = ride(weapon, rank === 0 ? null : 'relic_reliquary', rank);
+    if (how.foe) still(f, settingNumber('aim_densest_grid_L'), 0);
+    let first: number | undefined;
+    let ticks = 0;
+    for (let i = 0; i < GUARD_TICKS; i++) {
+      fireTick(f);
+      first ??= f.state.shapes.find((s) => s.weapon === weapon)?.id;
+      if (first === undefined) continue;
+      const mine = f.state.shapes.find((s) => s.id === first);
+      if (mine === undefined) return { ticks, f };
+      if (mine.phase === how.phase) ticks += 1;
+    }
+    throw new Error(`${weapon}: its first thing never ended within the test's guard`);
+  };
   for (const name of eligible) {
-    it.todo(`${name}: its ${table.rows.find((r) => r[0] === name)![table.header.indexOf('Duration (Reliquary)')]} is the row's times one and the relic's share (owed when the weapon stands in src/sim/weapons/registry.ts)`);
+    const cell = table.rows.find((r) => r[0] === name)![column]!;
+    it.each([0, ...RANKS])(`${name}, rank %i: its ${cell} is the row's times one and the relic's share, to the tick`, (rank) => {
+      const weapon = idOf(name);
+      const seconds = LIVES[weapon]!.seconds();
+      const mult = rank === 0 ? 1 : scalar('relic_reliquary', rank, 'weapon_duration_mult_cap');
+      const { ticks, f } = lived(weapon, rank);
+      // The relic is carried and nothing else of the build changes the life.
+      expect(f.state.build.derived.durationMult).toBeCloseTo(mult, 12);
+      // An event falls on the first tick at or after its time (BALANCE-build.md l.47): within one tick of the life.
+      expect(ticks * stepSeconds()).toBeGreaterThanOrEqual(seconds * mult - Number.EPSILON * seconds * mult);
+      expect(ticks * stepSeconds() - seconds * mult).toBeLessThan(stepSeconds());
+      expect(ticks).toBe(f.ctx.ticks(seconds * mult));
+    });
+    it(`${name}: each rank's ${cell} is longer than the rank's before it`, () => {
+      const all = [0, ...RANKS].map((rank) => lived(idOf(name), rank).ticks);
+      for (let i = 1; i < all.length; i++) expect(all[i]!).toBeGreaterThan(all[i - 1]!);
+    });
   }
 });
 

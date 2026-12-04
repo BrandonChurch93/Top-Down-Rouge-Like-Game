@@ -6,18 +6,21 @@ import { planTable, strings } from '../../../src/data/index';
 import rules from '../../../src/data/ui/rules.json';
 import { kids, named } from '../../../src/ui/bind';
 import type { BindContext } from '../../../src/ui/bind';
-import { BIND, CONTROL, DEVICES, RESET, bind, capFor, deviceOn, heard, keysOn, press, promptsOn, rowsOn, screens, slotControl, viewOf, viewOn } from '../../../src/ui/binders/remap_keys';
+import { BIND, BUILT, CONTROL, DEVICES, RESET, bind, capFor, deviceOn, heard, keysOn, press, promptsOn, rowsOn, screens, slotControl, viewOf, viewOn } from '../../../src/ui/binders/remap_keys';
 import type { Keys, RemapView } from '../../../src/ui/binders/remap_keys';
 import { BINDERS } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { words } from '../../../src/ui/words';
 import { judge } from '../fit/measure';
-import { carried, pressable, sayings, unanswered, uncontrolled } from './g2-kit';
+import { carried, laid as built, pressable, sayings, unanswered, uncontrolled } from './g2-kit';
 import type { Carried } from './g2-kit';
 
-const FILES = carried('remap_keys');
+/** The planning's files as carried; the files the build composed of the view on the two phones (not approved), read where they are laid, carried or not. */
+const PLANNED = carried('remap_keys').filter((c) => !c.moment.endsWith(BUILT));
+const OURS = built('remap_keys');
 const [KEYBOARD, CONTROLLER] = DEVICES;
+function suite(title: string, FILES: Carried[]): void {
 const sibling = (of: Carried) => (moment: string): LayoutFile | null => FILES.find((c) => c.moment === moment && c.family === of.family && c.size === of.size)?.file ?? null;
 /** A file bound as the road binds it: a copy of its elements, the view given, its siblings at hand. */
 function shown(of: Carried, view?: RemapView, alone = false): LayoutElement[] {
@@ -46,8 +49,8 @@ const actionName = (action: string): string => words(`menu.remap.${action}`);
 const ticked = (cell: string): string[] => [...cell.matchAll(/`([^`]+)`/g)].map((m) => m[1]!);
 const LARGER = rules.text_scales.slice([rules].length);
 
-describe('the Remap keys view', () => {
-  it('is registered, and its files are the two wide families at every Text size', () => {
+describe(title, () => {
+  it('is registered, and every moment of the set stands in each of its families at every Text size', () => {
     expect(BINDERS['remap_keys']).toBeDefined();
     expect(FILES.length).toBeGreaterThan([].length);
     const moments = new Set(FILES.map((c) => c.moment));
@@ -302,5 +305,43 @@ describe('the Remap keys view', () => {
       }
     }
     expect(checked).toBeGreaterThan([].length);
+  });
+});
+}
+
+suite('the Remap keys view', PLANNED);
+suite('the Remap keys view on the two phones, as the build composed it (not approved)', OURS);
+
+describe('the build\'s files of the Remap keys view', () => {
+  it('are each of the planning\'s moments, on the two families the planning laid none for, and marked not approved', () => {
+    const planned = new Set(PLANNED.map((c) => c.moment)), families = new Set(PLANNED.map((c) => c.family));
+    expect(OURS.length).toBeGreaterThan([].length);
+    for (const c of OURS) {
+      expect(c.moment.endsWith(BUILT), c.name).toBe(true);
+      expect(planned.has(c.moment.slice([].length, -BUILT.length)), c.name).toBe(true);
+      expect(families.has(c.family), c.name).toBe(false);
+    }
+    expect(new Set(OURS.map((c) => c.moment)).size).toBe(planned.size);
+  });
+
+  it('a row that wears its plate at rest keeps it when a swap\'s mark is taken off', () => {
+    const swaps = OURS.filter((c) => viewOn(c.file.elements).swapped.length > [].length);
+    expect(swaps.length).toBeGreaterThan([].length);
+    let plated = [].length;
+    for (const c of swaps) {
+      const sibling = (moment: string): LayoutFile | null => OURS.find((o) => o.moment === moment && o.family === c.family && o.size === c.size)?.file ?? null;
+      const elements = structuredClone(c.file.elements);
+      const view = { ...viewOn(c.file.elements), swapped: [] };
+      bind(elements, { screen: screens[0], state: null, ui: freshRunUi(), file: { ...c.file, elements }, sibling, view } as BindContext);
+      const was = new Map(rowsOn(c.file.elements).map((r) => [r.action, r.row]));
+      const rest = rowsOn(c.file.elements).filter((r) => r.row.state === undefined);
+      for (const { row, action } of rowsOn(elements)) {
+        expect(row.state, `${c.name} ${action}`).toBeUndefined();
+        // Unmarked, a row is as the rows the file leaves unmarked: plated where they are, bare where they are.
+        expect(row.part, `${c.name} ${action}`).toBe(rest[0]!.row.part);
+        if (was.get(action)!.state !== undefined && row.part !== undefined) plated += [row].length;
+      }
+    }
+    expect(plated).toBeGreaterThan([].length);
   });
 });
