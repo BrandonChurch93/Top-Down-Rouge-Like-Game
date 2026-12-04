@@ -1,5 +1,48 @@
 # knight_painter (Q4, the knight and the Destrier): report, newest on top
 
+## Dec 4, 2026, RIDER 19 (the lead's mail of 12:13 AM MT on the manager's BUILD-40, point 7: the aura after a rise is a fault of the look and its painter's to cure, A SHEET FIRST; the lead, 12:47 AM MT: nothing built before the lead has looked at it)
+
+Start: 2:32 AM MT, Dec 3 (the lead's mail). Written at 1:16 AM, Dec 4, MT, 1364 minutes since the start, of which about 286 I stood still (as in RIDER 17). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece, the rider 4 of the 12; every take named its model in the call, `gpt_image_2_6_flare`). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### What this rev holds (branch `agent/world-rider-19`, over RIDER 18's 5ad62eb0; `agent/world-rider-17` is left at RIDER 18 for the merge of the landed main)
+
+- THE GAME'S AURA IS AS BUILT. Nothing of the cure is a look of the game: the painter takes it from the proof page's hand alone (`src/world/rider/index.ts`, `Proof.gilt`), which the game never gives.
+- 2dad6b97, THE CURE FOR THE SHEET: `Gilt` (dye, sheen, rim, dark) and `dyeToward` in `index.ts`; `riderLevel.gilt` in `dev/level.ts`; `proof.mjs --gilt`, `--tag`, and `--window` in its floor mode; `assets-src/rider/aura-cure.sh` (the stills, and the proof that they differ); `moment-proof.py gilt` (the sheet; it is not written if a pair set side by side is one still) and `floor-pick` by window; `tests/world/rider/gilt.test.ts`, six tests.
+- What the cure lays while the aura stands: NO added light round him; each of his layers dyed toward the gold; the gold added as light over each of his own layers only; round his contour a PAINTED gold line with the rig's dark edge colour outside it, both under his layers. No ring, no loop, no glow on the floor (LR290 (1), `game-plan/LEAD-RULINGS.md` l.377).
+- PICK, the sheet's own, no number of the game (`game-plan/SCREENS-run.md` l.1130 and l.1143 give no colour, width or strength): the gold is `elite_rim_gold_rgb`, the one gold the data names and the same the built aura adds as light; dye 1, sheen 0.35, the line 0.15 of the built aura's reach, the dark 0.35 of the line more. Picked by eye at 100 percent on the two pieces from looks tried on the page (no take, nothing generated): the dye alone (muddy), a flat wash of gold (flat; its lever taken out again), lines with no dark edge (lost on the worn dirt), wider lines (a sticker's edge).
+- 2fc6faa8: the sheet and its lines in `assets-src/rider/RECIPE.md` (how it is made, the measure, the faults).
+- THE RING OF DASHES round him on the first ticks of a rise is not the aura and not mine: the scene lists it at the rules' `revived`; the effects' painter draws it (`src/world/effects/rings.ts`, `reviveRing`, the look `reviveFloor`). Named on the sheet.
+
+### Picture (in `assets-src/rider/proof/`)
+
+- `Dusk Knight - Golden aura after a rise as built beside the cure offered, a sheet and no look of the game, on the palest and the darkest floor in the four windows and through a rise by the rules - 2400x1880.jpg` (2,801,827 B; a JPEG of the sheet's own pixels, its PNG being over 3,000,000 B). Wide at 100 and 300 percent on the palest and the darkest piece; iPad, upright phone and sideways phone at 100 percent, each on its own two pieces; the rise by the rules at ticks 0, 6, 29, 59, 89, 118 and 119, as built over the cure; the legend on the picture.
+
+### MEASURED
+
+- MEASURED by the sheet's own script and by `differ.py` before the sheet was written: as built against the cure differ in every window on both pieces (wide 14,342 and 14,341 px; iPad 21,759 and 21,786; upright phone 20,845 and 20,885; sideways phone 20,874 and 20,833); the cure against the same moment with no aura 8,577 and 8,555 px (wide); the size on the still itself: the built aura changes a box 161x149 px, the cure a box 136x123 (wide, both pieces); the rise's ticks 0, 6, 29, 59, 89, 118 differ (15,977; 17,329; 13,578; 14,412; 13,284; 13,083 px); tick 119, the tick the safety ends, is one still. His picture is drawn at the named piece (the changed box holds the place; the script refuses the sheet otherwise).
+- MEASURED: THE AURA DOES NOT FLASH. Under Flashing reduced and off the built stills and the cure's are the same pixel for pixel as under Flashing on (wide, both pieces; eight pairs).
+- MEASURED, the pieces (mean Rec. 709 luma of a piece 1.25 L square, of 255): wide 137.8 and 116.2; iPad 137.8 and 116.2; upright phone 137.6 and 110.4; sideways phone 138.0 and 117.0.
+- MEASURED, THE WHOLE RUN, niced (`nice -n 15`), alone of mine among whole runs (the sheet's stills were made beside it at `nice -n 19`), in a thrown-away worktree with its own `assets-src`, 12:50 to 1:15 AM MT: scratch d5ff084353b7e90afa22d53d3b3557f1d2b42bc0, never pushed and never handed in = the union 23d8bd7f of RIDER 18's run (origin/trial/t37 8bfbdb14 + a8312ce7 + 431b041f + scene-32 db846186 + 31f26077) + this rev's code 2dad6b97. `npm run art` exit 0, no file of the tree changed by it; `plan-values --check` 0; `npx tsc --noEmit` 0; `npx vitest run`: 821 files, 821 passed; tests 12,173 passed, 0 failed, 1 expected fail, 51 skipped, 10 todo (12,235); `npm run build` 0. Against RIDER 18's run: one file and six tests more, `gilt.test.ts`. 2fc6faa8 and this report add no code over 2dad6b97. Nothing of `public/assets/` is committed.
+- MEASURED in the clone on 2dad6b97 (not trial/t37): `npx vitest run tests/world/rider tests/engine-math.test.ts tests/no-clock.test.ts`: 11 files, 11 passed; tests 80 passed, 0 failed, 0 skipped; `npx tsc --noEmit` exit 0.
+- MEASURED, the red control of `gilt.test.ts` (the gilt not heeded by the painter): 4 failed, 2 passed.
+- MEASURED, the paths 5ad62eb0..2fc6faa8: `assets-src/rider/` (`RECIPE.md`, `aura-cure.sh`, `moment-proof.py`, one JPEG under `proof/`), `src/world/rider/` (`index.ts`, `dev/level.ts`, `dev/proof.mjs`), `tests/world/rider/gilt.test.ts`; none under `public/`, no pack file, no register, no `rig.json`.
+
+### What a fresh eye would fault (kinds of `kit/FAULTS.md`)
+
+- As built (the manager's fault, seen again on all four windows): a lemon light round him, no gold; a halo on the floor's pixels; weakest on the palest piece (does not match the plan's words, l.1130 and l.1143; one thing reads as another: a light on the ground).
+- The cure: dyed whole, the red of his cape and of the caparison turns orange, his pale armour tan, the cape's sun is nearly lost: for the 2 s he reads as a figure cast in brass more than as the knight in a light (flat or plastic material; does not match the approved picture's colours, KN1-1).
+- The cure's line with its dark edge is a second contour round his own dark one; on the first ticks, where it is widest, it reads as a sticker's edge (visible seam or edge).
+- The cure is paint with little light: it glows less than the plan's word `glowing` (l.1130). It is gold on both pieces and no longer weakest on the paler one; on the worn dirt the dyed horse is near the floor's colour and the line's dark edge is what holds him.
+- The gold is the elite's rim gold, now as a painted line round a body, which is how a rim reads (one thing reads as another).
+- It ends on one tick and his colours jump back with it (flicker or pop; no fade is built: the lead's word of Dec 3, 4:24 PM MT).
+- On the first ticks of a rise by the rules the effects' burst and ring cover most of either look.
+
+### NOT DONE
+
+- Nothing of the cure is built into the game (ordered so). If it is taken: its four shares go into `look` of `assets-src/rider/rig-marks.json` and by `build-rig.py` into `src/world/rider/rig.json` (a file Q1's pack reads: to be told), the built aura's lays and their keys go, the tests of the built aura are mine to move.
+- Reduce Motion is not pictured for the cure (STATED from the code: the line stands at the middle reach from first to last, as the built aura does). No clip. Not judged on a paler land: none is built.
+- The sheet is made on RIDER 18's tree (main bced987f, DV32, the scene's turn rev), not on the landed main of t37.
+
 ## Dec 3 and 4, 2026, RIDER 18 (the lead's mails of 10:51 and 10:57 PM MT: the knight whole under the revive prompt, BUILD-37 10 (b); the aura on the palest and the darkest floor, 10 (c); BUILD-38 on Brandon's words of 10:45 PM MT: the turn is the plain mirror; the lead's mail of 12:02 AM MT, Dec 4: the full sha, the union's whole run, the paths)
 
 Start: 2:32 AM MT (the lead's mail). Written at 12:43 AM, Dec 4, MT, 1331 minutes since the start, of which about 286 I stood still (as in RIDER 17). Takes of this rev: none (as before: 10 made, 10 kept; the mount 6 of the 12 a piece, the rider 4 of the 12; every take named its model in the call, `gpt_image_2_6_flare`). Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
