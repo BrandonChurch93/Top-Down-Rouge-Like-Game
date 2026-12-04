@@ -6,7 +6,7 @@ import { ANY, lookFor, unregister } from '../../../src/world/index';
 import { MARK_ROWS, cardOf, dangerPalette, fill, guarded, installMarks, painterFaults, paintDanger, paintNumbers, stroke, unknownLooks, wedgeBuild, widths, type Card, type Lay } from '../../../src/world/marks/index';
 import { casesOf } from '../../../src/scenes/level/table';
 import * as sceneKinds from '../../../src/scenes/level/kinds';
-import { CUT_BEHIND, keptLane } from '../../../src/scenes/level/footprint';
+import { CUT_BEHIND, keptLane, laneOf } from '../../../src/scenes/level/footprint';
 import type { ItemKind } from '../../../src/scenes/level/kinds';
 import { ACCENT_TICKS, COMING, GLOW_STEPS, GOING, NEUTRAL, coneShare, diskShare, edgeLook, eliteRadiusL, flashes, paintLook, spawnMarginL } from '../../../src/world/marks/numbers';
 import { COMING_LOOK, ENTRY_LOOK, GOING_LOOK, NEUTRAL_LOOK, SOLID_LOOK, arena, coming, going, hazard, strikesNow, warning } from '../../../src/world/marks/paint';
@@ -95,39 +95,51 @@ describe('a lane as the approved picture shows it', () => {
   const lanes: Record<string, Extract<Card, { kind: 'lane' }>> = {
     lane: { kind: 'lane', x: -5, y: 3.9, x2: 2.9, y2: 3, r: 0.8, square: true },
     shot: { kind: 'lane', x: 6.6, y: -1.8, x2: 5.4, y2: -2.6, r: 0.26, square: true },
+    // Shorter than it is wide, and of no size at all: the head runs through the round corners alone.
+    stub: { kind: 'lane', x: 1, y: 1, x2: 1.2, y2: 1.3, r: 0.8, square: true },
+    point: { kind: 'lane', x: -1, y: 2, x2: -1, y2: 2, r: 0, square: true },
   };
   // Where a place lies in the lane's own frame: along it from its first end, and across it.
   const frame = (c: Extract<Card, { kind: 'lane' }>, x: number, y: number): [number, number, number] => {
     const len = Math.hypot(c.x2 - c.x, c.y2 - c.y);
-    const ux = (c.x2 - c.x) / len;
-    const uy = (c.y2 - c.y) / len;
+    // By the angle, as the painter reads it: a lane of no length lies along x.
+    const turn = Math.atan2(c.y2 - c.y, c.x2 - c.x);
+    const ux = Math.cos(turn);
+    const uy = Math.sin(turn);
     return [(x - c.x) * ux + (y - c.y) * uy, Math.abs(-(x - c.x) * uy + (y - c.y) * ux), len];
   };
   for (const [name, card] of Object.entries(lanes)) {
     for (const t of [0, 0.37, 0.9, 1]) {
-      it(`${name} at ${t}: a rectangle that holds the grown capsule; one wash, one fill, the steps of the brightening behind the head`, () => {
+      it(`${name} at ${t}: the capsule's rectangle grown with round corners; one wash, one fill, the steps of the brightening behind the head`, () => {
         const { sink, parts } = recorder(1 / 32);
         paintDanger(card, t, false, sink);
         const w = widths(n, 1 / 32);
-        const big = card.r + o;
         const pal = n.palette;
         const wash = parts.filter((p) => p.colour === pal.fill);
         const core = parts.filter((p) => p.colour === pal.core);
         const glow = parts.filter((p) => p.colour === pal.bright && p.alpha < 1);
         const dark = parts.filter((p) => p.colour === n.edge);
         for (const p of core) expect(p.alpha).toBe(n.coreStrength);
-        expect(glow.length).toBeLessThanOrEqual(GLOW_STEPS);
+        // A step is one strength; inside a grown end it is laid in pieces (the corners are round), so the
+        // steps are counted by their strengths: no more than GLOW_STEPS, rising to the head, none laid back.
+        const steps = [...new Set(glow.map((p) => p.alpha))];
+        expect(steps.length).toBeLessThanOrEqual(GLOW_STEPS);
         for (const p of glow) expect(p.alpha).toBeLessThanOrEqual(n.glowMost);
-        for (let i = 1; i < glow.length; i++) expect(glow[i]!.alpha).toBeGreaterThan(glow[i - 1]!.alpha);
+        for (let i = 1; i < steps.length; i++) expect(steps[i]!).toBeGreaterThan(steps[i - 1]!);
+        for (let i = 1; i < glow.length; i++) expect(glow[i]!.alpha).toBeGreaterThanOrEqual(glow[i - 1]!.alpha);
         const edge = w.dark + w.pale;
+        let checked = 0;
         for (const [x, y] of grid(card, o + 0.3, STEP)) {
           const [along, across, len] = frame(card, x, y);
-          // How deep inside the rectangle the place lies (negative: outside).
-          const deep = Math.min(big - across, along + big, len + big - along);
+          // How deep inside the paint the place lies (negative: outside): the paint is the rectangle that
+          // holds the capsule, grown by the outset as a true offset, so its four corners are round (BUILD-36).
+          const a = Math.max(-card.r - along, along - len - card.r);
+          const b = across - card.r;
+          const deep = o - (a > 0 || b > 0 ? Math.hypot(Math.max(a, 0), Math.max(b, 0)) : Math.max(a, b));
           if (Math.abs(deep) < EPS || Math.abs(deep - edge) < EPS || Math.abs(deep - w.dark) < EPS) continue;
           if (deep < 0) {
             expect(count(parts, x, y), `outside at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(0);
-            // Nothing of the area that hurts, grown by the outset, lies outside the painted rectangle.
+            // Nothing of the area that hurts, grown by the outset, lies outside the paint.
             expect(outside(card, x, y)).toBeGreaterThan(o - EPS);
             continue;
           }
@@ -141,7 +153,10 @@ describe('a lane as the approved picture shows it', () => {
           const under = card.r + o - w.dark - w.pale / 2;
           const head = -under + t * (len + under * 2);
           if (along > head + EPS) expect(count(core, x, y) + count(glow, x, y), `ahead of the head at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(0);
+          checked++;
         }
+        // No case passes by reading nothing: places inside the paint were read.
+        expect(checked).toBeGreaterThan(100);
       });
     }
   }
@@ -179,6 +194,183 @@ describe('a lane as the approved picture shows it', () => {
       paintLook('approved');
     }
     expect(paintNumbers().coreStrength).toBe(now.coreStrength);
+  });
+});
+
+// BUILD-36 (the manager, Dec 3, 2026, 4:54 PM MT; the lead's mail of 5:01 PM MT): "the paint is the card's
+// rectangle grown by 0.47 L as a true offset with round corners ... the paint's corners are round, not square
+// (GAME-PLAN-settings.md l.132)", for the four families (lane, stampede, clamp, fissure). The card's rectangle
+// is the rectangle that holds the handed capsule (src/scenes/level/footprint.ts, laneOf: a box is given as
+// the capsule that lies in it end to end).
+describe('a square-ended lane is the card\'s rectangle grown as a true offset with round corners (BUILD-36)', () => {
+  type LaneCard = Extract<Card, { kind: 'lane' }>;
+  const FAMILIES = ['lane', 'stampede', 'clamp', 'fissure'] as const;
+  // The test's own cases: a long lane askew, a thin one, one shorter than it is wide, one of no length and
+  // one of no size at all (the scene's row of a box with no length: both ends one place, size 0).
+  const SIZES: Record<string, { x: number; y: number; x2: number; y2: number; size: number }> = {
+    long: { x: -5, y: 3.9, x2: 2.9, y2: 3, size: 0.8 },
+    thin: { x: 6.6, y: -1.8, x2: 5.4, y2: -2.6, size: 0.26 },
+    short: { x: 1, y: 1, x2: 1.2, y2: 1.3, size: 0.8 },
+    noLength: { x: 2, y: -1, x2: 2, y2: -1, size: 0.6 },
+    noSize: { x: -1, y: 2, x2: -1, y2: 2, size: 0 },
+  };
+  const cardFor = (size: keyof typeof SIZES, mark?: string): LaneCard => {
+    const it = item('hazard', { look: 'capsule.Hit', form: 'tell', t: 0.5, ...SIZES[size]! });
+    const card = cardOf((mark === undefined ? it : { ...it, mark }) as WorldItem);
+    expect(card).toMatchObject({ kind: 'lane', square: true });
+    return card as LaneCard;
+  };
+  /**
+   * How far a place lies from the card's rectangle, the rectangle that holds the capsule: above 0 outside
+   * it, below 0 inside it (how deep). The true distance, by the rectangle's own geometry.
+   */
+  const fromRect = (c: LaneCard, x: number, y: number): number => {
+    const turn = Math.atan2(c.y2 - c.y, c.x2 - c.x);
+    const len = Math.hypot(c.x2 - c.x, c.y2 - c.y);
+    const along = (x - c.x) * Math.cos(turn) + (y - c.y) * Math.sin(turn);
+    const across = Math.abs(-(x - c.x) * Math.sin(turn) + (y - c.y) * Math.cos(turn));
+    const a = Math.max(-c.r - along, along - len - c.r);
+    const b = across - c.r;
+    return a > 0 || b > 0 ? Math.hypot(Math.max(a, 0), Math.max(b, 0)) : Math.max(a, b);
+  };
+
+  for (const mark of [...FAMILIES, undefined]) {
+    for (const size of Object.keys(SIZES)) {
+      it(`${mark ?? 'no word'}, ${size}: the fill is the rectangle grown by the outset with round corners, laid once on every place`, () => {
+        const card = cardFor(size, mark);
+        const parts = laid((lay) => fill(lay, card, o));
+        let inside = 0;
+        let corner = 0;
+        for (const [x, y] of grid(card, o + 0.3, STEP)) {
+          const d = fromRect(card, x, y);
+          if (Math.abs(d - o) < EPS) continue;
+          const c = count(parts, x, y);
+          if (d < o) {
+            inside++;
+            expect(c, `at ${x.toFixed(3)}, ${y.toFixed(3)}, ${d.toFixed(3)} L from the rectangle`).toBe(1);
+          } else {
+            // Beyond the round corner, inside the square one: where the paint lay before this order.
+            const turn = Math.atan2(card.y2 - card.y, card.x2 - card.x);
+            const len = Math.hypot(card.x2 - card.x, card.y2 - card.y);
+            const along = (x - card.x) * Math.cos(turn) + (y - card.y) * Math.sin(turn);
+            const across = Math.abs(-(x - card.x) * Math.sin(turn) + (y - card.y) * Math.cos(turn));
+            if (across < card.r + o && along > -card.r - o && along < len + card.r + o) corner++;
+            expect(c, `at ${x.toFixed(3)}, ${y.toFixed(3)}, ${d.toFixed(3)} L from the rectangle`).toBe(0);
+          }
+        }
+        expect(inside).toBeGreaterThan(100);
+        // The grid does reach the four corners the square lane filled.
+        expect(corner).toBeGreaterThan(8);
+      });
+    }
+  }
+
+  for (const size of Object.keys(SIZES)) {
+    it(`${size}: a line lies inward from the round-cornered outline, as wide as it is asked, and nowhere else`, () => {
+      const card = cardFor(size, 'lane');
+      // A line that stays outside the rectangle, and one wider than the growth, which reaches into it.
+      for (const [g, w] of [[o, 0.06], [o - 0.05, 0.11], [0.1, 0.25]] as const) {
+        const parts = laid((lay) => stroke(lay, card, g, w));
+        for (const [x, y] of grid(card, o + 0.3, STEP)) {
+          const d = fromRect(card, x, y);
+          if (Math.abs(d - g) < EPS || Math.abs(d - (g - w)) < EPS) continue;
+          const c = count(parts, x, y);
+          const where = `growth ${g}, width ${w}, at ${x.toFixed(3)}, ${y.toFixed(3)}, ${d.toFixed(3)} L from the rectangle`;
+          if (d > g || d < g - w) expect(c, where).toBe(0);
+          else expect(c, where).toBeGreaterThan(0);
+        }
+      }
+    });
+
+    it(`${size}: all that hurts, grown by the outset, lies in the paint (the capsule as handed today, and the rectangle itself)`, () => {
+      const card = cardFor(size, 'lane');
+      const parts = laid((lay) => fill(lay, card, o));
+      let held = 0;
+      for (const [x, y] of grid(card, o + 0.3, STEP)) {
+        // The capsule grown by the outset: the rules' shape of today (a capsule stands in for the rectangle).
+        if (outside(card, x, y) < o - EPS) {
+          held++;
+          expect(count(parts, x, y), `the grown capsule at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(1);
+        }
+        // The rectangle grown by the outset: the rules' shape once the card's rectangle is carried.
+        if (fromRect(card, x, y) < o - EPS) expect(count(parts, x, y), `the grown rectangle at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(1);
+      }
+      expect(held).toBeGreaterThan(100);
+    });
+  }
+
+  it('a growth of nothing or less keeps the rectangle\'s own square corners: an inward offset of a rectangle is a rectangle', () => {
+    const card = cardFor('long', 'lane');
+    for (const g of [0, -0.1]) {
+      const parts = laid((lay) => fill(lay, card, g));
+      let inside = 0;
+      for (const [x, y] of grid(card, 0.3, STEP)) {
+        const d = fromRect(card, x, y);
+        if (Math.abs(d - g) < EPS) continue;
+        if (d < g) inside++;
+        expect(count(parts, x, y), `growth ${g} at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(d < g ? 1 : 0);
+      }
+      expect(inside).toBeGreaterThan(100);
+    }
+  });
+
+  it('a rectangle of no size is painted as a disk of the outset\'s radius', () => {
+    const card = cardFor('noSize', 'lane');
+    const { sink, parts } = recorder(1 / 32);
+    paintDanger(card, 0.5, false, sink);
+    let inside = 0;
+    for (const [x, y] of grid(card, o + 0.3, STEP)) {
+      const d = Math.hypot(x - card.x, y - card.y);
+      if (Math.abs(d - o) < EPS) continue;
+      if (d > o) expect(count(parts, x, y), `outside at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBe(0);
+      else {
+        inside++;
+        expect(count(parts, x, y), `inside at ${x.toFixed(3)}, ${y.toFixed(3)}`).toBeGreaterThan(0);
+      }
+    }
+    expect(inside).toBeGreaterThan(100);
+  });
+
+  it('the card\'s rectangle as a box of the contract is painted as long and as wide as the card, grown by the outset on every side', () => {
+    // The Charge's length by its name; the width is the test's own case (the data names none).
+    const long = settingNumber('breaker.charge.length_L');
+    const halfWide = 0.8;
+    const turn = 0.4;
+    const lane = laneOf({ kind: 'box', x: 3, y: -2, hx: (Math.cos(turn) * long) / 2, hy: (Math.sin(turn) * long) / 2, w: halfWide });
+    expect(lane).not.toBeNull();
+    for (const mark of FAMILIES) {
+      const it = { ...item('hazard', { look: 'capsule.Hit', form: 'tell', t: 0.5, x: lane!.x0, y: lane!.y0, x2: lane!.x1, y2: lane!.y1, size: lane!.r }), mark } as WorldItem;
+      const rec = recorder(1 / 32);
+      hazard(it, rec.sink);
+      // The paint's farthest reach along the card and across it, read off the laid pieces on a fine grid.
+      let along = 0;
+      let across = 0;
+      let squareCorner = 0;
+      const far = long / 2 + o + 0.2;
+      for (let a = -far; a <= far; a += 0.01) {
+        for (const b of [0, halfWide * 0.5]) {
+          if (count(rec.parts, 3 + Math.cos(turn) * a - Math.sin(turn) * b, -2 + Math.sin(turn) * a + Math.cos(turn) * b) > 0) along = Math.max(along, Math.abs(a));
+        }
+      }
+      for (let b = -halfWide - o - 0.2; b <= halfWide + o + 0.2; b += 0.01) {
+        for (const a of [0, long * 0.3]) {
+          if (count(rec.parts, 3 + Math.cos(turn) * a - Math.sin(turn) * b, -2 + Math.sin(turn) * a + Math.cos(turn) * b) > 0) across = Math.max(across, Math.abs(b));
+        }
+      }
+      expect(along * 2, mark).toBeGreaterThan(long + o * 2 - 0.03);
+      expect(along * 2, mark).toBeLessThanOrEqual(long + o * 2 + 1e-9);
+      expect(across * 2, mark).toBeGreaterThan(halfWide * 2 + o * 2 - 0.03);
+      expect(across * 2, mark).toBeLessThanOrEqual(halfWide * 2 + o * 2 + 1e-9);
+      // The four corners are round: no paint where the square corner of the grown rectangle would be.
+      for (const sa of [-1, 1]) {
+        for (const sb of [-1, 1]) {
+          const a = sa * (long / 2 + o * 0.9);
+          const b = sb * (halfWide + o * 0.9);
+          squareCorner += count(rec.parts, 3 + Math.cos(turn) * a - Math.sin(turn) * b, -2 + Math.sin(turn) * a + Math.cos(turn) * b);
+        }
+      }
+      expect(squareCorner, mark).toBe(0);
+    }
   });
 });
 
@@ -712,8 +904,14 @@ describe('the ends of a lane by the kind of its printed footprint', () => {
     expect(count(round.parts, -r * 0.9, 0)).toBeGreaterThan(0);
     // beside the axis at the line's own half width: painted along the length
     expect(count(round.parts, 2, r * 0.9)).toBeGreaterThan(0);
-    // the square's corner, beyond the round end: painted on the square lane, not on the round line
-    expect(count(square.parts, 4 + r * 0.9, r * 0.9)).toBeGreaterThan(0);
+    // beside the rectangle's corner, within the outset of it and beyond the round end: painted on the square
+    // lane, not on the round line
+    const near = grow * 0.6;
+    expect(count(square.parts, 4 + lane.size + near, lane.size + near)).toBeGreaterThan(0);
+    expect(count(round.parts, 4 + lane.size + near, lane.size + near)).toBe(0);
+    // the square corner of the grown rectangle: painted on neither, the square lane's corners are round
+    // (BUILD-36: "the paint's corners are round, not square")
+    expect(count(square.parts, 4 + r * 0.9, r * 0.9)).toBe(0);
     expect(count(round.parts, 4 + r * 0.9, r * 0.9)).toBe(0);
     expect(count(round.parts, -r * 0.9, -r * 0.9)).toBe(0);
   });

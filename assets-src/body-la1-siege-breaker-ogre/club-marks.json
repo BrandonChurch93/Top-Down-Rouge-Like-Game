@@ -1,0 +1,17 @@
+{
+  "note": "The club of the Overhead Smash and of the Breaker Charge's run, key by key, against the approved Ogre (EN4-1). Marks laid by eye on a 10 px grid at 300 percent (giants_painter, Dec 3, 2026), in the key's own pixels; a mark is good to about 6 px. EN4-1 is its cut brought to the height this part keeps for it (keys.json, reference.heightPx) and set at 50,50. 'pommel' and 'headEnd' are the middles of the club's two end faces; null where the hands hide the pommel or the club points at the viewer ('grip' is then the last of the club that shows). 'head' and 'haft' are two marks on the club's two edges, across the head's inner iron band and across the pommel cap.",
+  "keys": {
+    "EN4-1":            {"pommel": [63, 228],  "headEnd": [340, 90],  "head": [[280, 72], [310, 148]],  "haft": [[72, 215], [80, 243]],   "view": [40, 30, 380, 280]},
+    "smash-tell-1":     {"pommel": null, "grip": [650, 650], "headEnd": [552, 695], "endOn": true, "head": [[548, 645], [572, 735]], "haft": null, "view": [520, 580, 780, 760]},
+    "smash-tell-2":     {"pommel": [540, 474], "headEnd": [812, 280], "head": [[722, 282], [778, 340]], "haft": [[540, 458], [558, 487]], "view": [520, 230, 850, 510]},
+    "smash-tell-3":     {"pommel": null, "grip": [715, 350], "headEnd": [685, 65], "head": [[640, 120], [722, 120]], "haft": null, "view": [580, 40, 790, 380]},
+    "smash-strike-1":   {"pommel": null, "grip": [770, 720], "headEnd": [850, 870], "endOn": true, "head": [[794, 835], [889, 822]], "haft": null, "view": [720, 680, 910, 900]},
+    "smash-recovery-1": {"pommel": null, "grip": [650, 615], "headEnd": [705, 890], "head": [[657, 835], [746, 820]], "haft": null, "view": [570, 560, 780, 910]},
+    "smash-recovery-2": {"pommel": [852, 522], "headEnd": [835, 890], "head": [[776, 845], [867, 838]], "haft": [[838, 525], [866, 525]], "view": [730, 490, 900, 910]},
+    "smash-recovery-3": {"pommel": [580, 535], "headEnd": [800, 362], "head": [[740, 345], [775, 420]], "haft": [[585, 520], [598, 548]], "view": [560, 310, 830, 570]},
+    "charge-strike-1":  {"pommel": [570, 682], "headEnd": [972, 680], "head": [[880, 632], [884, 715]], "haft": [[572, 670], [572, 695]], "view": [540, 590, 1000, 730]},
+    "charge-strike-2":  {"pommel": [582, 645], "headEnd": [975, 637], "head": [[885, 590], [888, 675]], "haft": [[584, 633], [584, 658]], "view": [560, 550, 1000, 690]},
+    "charge-strike-3":  {"pommel": [582, 685], "headEnd": [975, 675], "head": [[880, 627], [884, 715]], "haft": [[584, 673], [584, 698]], "view": [540, 590, 1000, 730]},
+    "charge-strike-4":  {"pommel": [570, 647], "headEnd": [977, 637], "head": [[885, 597], [888, 675]], "haft": [[572, 635], [572, 660]], "view": [560, 550, 1000, 690]}
+  }
+}

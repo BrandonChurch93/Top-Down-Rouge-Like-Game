@@ -74,7 +74,12 @@ try {
   const watch = await page.evaluate(([l, f, g]) => window.sheetsTell.watch(l, f, g), [look, forms, [door.level.split('.')[0], door.pack.toUpperCase()]]);
   if (!watch.forms.length || watch.ground === null) throw new Error(`nothing to watch: ${JSON.stringify(watch)}`);
   const found = await page.evaluate(([st, w, sh, t, n, k, al, c, tf]) => window.sheetsTell.find(st, w, sh, t, n, k, al, c, tf), [state, walk, share, to, stride, skip, ALPHA, clear, typeof a.teller === 'string' ? a.teller : '']);
-  if (found === null) throw new Error(`no ${what} said "${state}" beside one walking, both whole in the window, before ${to} s of the rules' clock (the scene of this tree may not say what a body does: kit/REQUESTS.md R7)`);
+  if (found === null) {
+    const why = await page.evaluate(() => window.sheetsTell.stopped);
+    const where = why === null || why.end === 'clock' ? `before ${to} s of the rules' clock` : `before the ride stopped at tick ${why.tick} (${why.clockS.toFixed(1)} s of the rules' clock, end "${why.end}": the page's own ride is a slow round with no hand on it, so a run may be over before the ${to} s asked for)`;
+    const form = why !== null && why.tellerForm !== '' ? `; bodies of form ${why.tellerForm} seen at the looks: ${why.ofForm}` : '';
+    throw new Error(`no ${what} said "${state}" beside one walking, both whole in the window, ${where}${form} (the scene of this tree may not say what a body does: kit/REQUESTS.md R7)`);
+  }
   const shot = await page.evaluate(([al]) => ({ seen: window.sheetsTell.look(al), counts: window.sheetsLevel.show(al), url: window.sheetsLevel.png(al) }), [ALPHA]);
   const teller = shot.seen.bodies.find((b) => b.id === found.teller.id), walker = shot.seen.bodies.find((b) => b.id === found.walker.id);
   if (!teller || !walker) throw new Error('the two bodies are not in the picture taken');
