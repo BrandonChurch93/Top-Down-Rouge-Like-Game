@@ -234,6 +234,29 @@ describe('several evolved weapons in a crowd', () => {
     expect(() => findMoment('evolvedInCrowd', traceOf([3, { ...under, inView: 9 }]))).toThrow(new RegExp(`never holds ${SEVERAL_LEAST} evolved weapons at once`));
     expect(() => findMoment('evolvedInCrowd', traceOf([3, few]))).toThrow(/no enemy comes into the view/);
   });
+
+  it('asked whole, refuses a ride under SEVERAL and gives no limit on one that holds SEVERAL', () => {
+    const few = held(...Array.from({ length: SEVERAL_LEAST }, () => 'evolved'), 'base');
+    expect(() => findMoment('evolvedInCrowd', traceOf([2, { ...few, inView: 2 }]), { whole: true })).toThrow(new RegExp(`never holds ${SEVERAL} evolved weapons at once in this ride \\(the most is ${SEVERAL_LEAST}\\)`));
+    const three = held(...Array.from({ length: SEVERAL }, () => 'evolved'), 'base');
+    const found = findMoment('evolvedInCrowd', traceOf([2, { ...few, inView: 9 }], [2, { ...three, inView: 4 }]), { whole: true });
+    expect(found.step).toBe(2);
+    expect(Object.hasOwn(found, 'limit')).toBe(false);
+  });
+});
+
+describe('a fusion firing', () => {
+  const fused = `${ONE},a_star:1:fusion`;
+
+  it('is the most enemies in the view while the world moves and the knight holds a fusion', () => {
+    const trace = traceOf([2, { inView: 90 }], [2, { held: `${ONE},a_bow:5:evolved`, inView: 80 }], [1, { held: fused, inView: 9, ...hand }], [2, { held: fused, inView: 3 }], [2, { held: fused, inView: 6 }], [1, { held: fused, inView: 6 }]);
+    expect(findMoment('fusionFiring', trace)).toEqual({ step: 7, words: '6 enemies in the view, the most while the knight holds a fusion (a_star)' });
+  });
+
+  it('says so when no fusion is made, and when none is held with an enemy in the view', () => {
+    expect(() => findMoment('fusionFiring', traceOf([3, { held: `${ONE},a_bow:5:evolved`, inView: 4 }]))).toThrow(/no fusion is made in this ride/);
+    expect(() => findMoment('fusionFiring', traceOf([3, { held: fused }]))).toThrow(/no enemy comes into the view while the knight holds a fusion/);
+  });
 });
 
 describe('pickups and statuses in view', () => {
@@ -271,9 +294,24 @@ describe('a chest opening into an evolution', () => {
   it('lays the first chest over which a weapon evolves in the middle of the clip', () => {
     // Chest 1 gives ranks; chest 2 (steps 9 to 12) is taken with the form made on the step after it.
     const trace = traceOf([2, {}], [3, chest], [4, { held: 'a_sword:5:base' }], [4, { ...chest, held: 'a_sword:5:base' }], [5, { held: grown }], [2, { ...chest, held: grown }], [2, { held: grown }]);
-    expect(findMoment('chestIntoEvolution', trace, { clipSteps: 10 })).toEqual({ step: 6, words: 'chest 2 of 3 (steps 9 to 12) opens into the evolved form of a_sword, in the middle of the clip' });
+    expect(findMoment('chestIntoEvolution', trace, { clipSteps: 10 })).toEqual({ step: 6, words: 'chest 2 of 3 (steps 9 to 12) opens into the evolved form of a_sword, in the middle of the clip; no hand opened and closed in the clip: the one chest of the ride that opens into an evolution' });
     // A clip shorter than the chest begins with it.
     expect(findMoment('chestIntoEvolution', trace, { clipSteps: 2 }).step).toBe(9);
+  });
+
+  it('of the chests that open into an evolution takes the one whose clip holds the most hands opened and closed, the first where equal', () => {
+    const bow = `${grown},a_bow:5:evolved`;
+    const horn = `${bow},a_horn:5:evolved`;
+    // Chest 1 (steps 4 to 5): a_sword, no hand near. Chest 2 (steps 16 to 17): a_bow, a hand whole in its clip
+    // (steps 19 to 20). Chest 3 (steps 31 to 32): a_horn, one hand whole too (steps 34 to 35) and one cut by the clip's end.
+    const trace = traceOf(
+      [4, {}], [2, chest], [10, { held: grown }],
+      [2, { ...chest, held: grown }], [1, { held: bow }], [2, { ...hand, held: bow }], [10, { held: bow }],
+      [2, { ...chest, held: bow }], [1, { held: horn }], [2, { ...hand, held: horn }], [1, { held: horn }], [4, { ...hand, held: horn }],
+    );
+    expect(findMoment('chestIntoEvolution', trace, { clipSteps: 10 })).toEqual({ step: 12, words: 'chest 2 of 3 (steps 16 to 17) opens into the evolved form of a_bow, in the middle of the clip; 1 hand opened and closed in the clip (steps 19 to 20), the most of the 3 chests of the ride that open into an evolution' });
+    // With a clip too short for a hand, the first chest stands.
+    expect(findMoment('chestIntoEvolution', trace, { clipSteps: 4 })).toMatchObject({ step: 3 });
   });
 
   it('reads a form made on the chest\'s own last step, and says what the ride lacks', () => {

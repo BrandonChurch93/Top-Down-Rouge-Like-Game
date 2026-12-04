@@ -19,6 +19,8 @@
 // rule (tools/lib/judged-find.mjs). The views are set by one seed, the same in every window: a seed is passed
 // over, in every window at once, only when a ride of it never shows one of its views, and the command says
 // so; how a ride ends is no reason (a view of a ride's end says which end it is, `end`, the screen's name).
+// A view the plan lists as riding apart (PLAN, `apart`) is the one exception, each by a ruling named there: it
+// is taken from the first seed after that one whose ride in the view's window shows it, with the rider said.
 // The printed list is `npm run view -- --list`; the pictures are `npm run view -- --unit <id>`.
 //
 // No number of the game is typed here: the level is the data's first, the seed the config's, the step rate
@@ -70,8 +72,18 @@ const SECOND_PLACES = 3;
  * rule). The three clips are 20 seconds, as the sample's is: the mutation's last rise and the chest that opens
  * into an evolution each lie in the middle of theirs, and the weapon's road "across a replay" is as long as
  * the road is, with the 20 seconds on. "Several" evolved weapons are three where a ride holds three at once,
- * else two with the count said as a limit (the same word of the lead). The fusion (arsenal still 2) is not
- * set: no fusion comes on the kit's seed, with the rider who has bought nothing or the one who has bought all.
+ * else two with the count said as a limit (the same word of the lead).
+ * PICK (the manager's ruling BUILD-40, point 6, Dec 4, 2026, 12:10 AM MT, by the lead's mail of 12:13 AM MT,
+ * over kit/02-SUBJECT.md l.144 and l.151; no fusion comes on the config's seed, with the rider who has bought
+ * nothing or the one who has bought all, and its wide ride holds two evolved weapons at once and never three):
+ * two views of `arsenal` ride apart from the one seed (`apart`), each from the first seed after it whose ride
+ * in the view's window shows the view. Still 2, the fusion: "seed 20261203's ride is an upright phone's and a
+ * Clear: it stands. No rider made to force a fusion". Still 1 "MOVES ONCE to a ride with THREE evolved weapons
+ * firing in a crowd (the first seed after 20261202 whose wide ride holds three)": it is asked whole, so that
+ * a ride with two is passed over. The ruling names a seed and no rider. Both ride as every other ride of the
+ * list does, the rider who has bought nothing: his rides of that seed show both views, so the list keeps one
+ * rider. The ride the fusion was first measured on was the rider's who has bought all; `rider: 'all'` in the
+ * fusion's line below is that reading.
  */
 export const PLAN = {
   sample: {
@@ -85,11 +97,23 @@ export const PLAN = {
     clipSeconds: 120,
   },
   rider: { rider: 'none', views: { still1: 'gallopInCrowd', still2: 'screen:stable', still3: 'mutationFinalStage', clip: 'mutationRising' }, clipSeconds: 20 },
-  arsenal: { rider: 'none', views: { still1: 'evolvedInCrowd', still3: 'pickupsAndStatuses', still4: 'oneWeaponFewEnemies', clip: 'firstWeaponEvolves' }, clipSeconds: 20 },
+  arsenal: {
+    rider: 'none',
+    views: { still1: 'evolvedInCrowd', still2: 'fusionFiring', still3: 'pickupsAndStatuses', still4: 'oneWeaponFewEnemies', clip: 'firstWeaponEvolves' },
+    clipSeconds: 20,
+    apart: { still1: { rider: 'none', ask: { whole: true } }, still2: { rider: 'none' } },
+    apartSaid: 'the manager\'s ruling BUILD-40, point 6 (Dec 4, 2026, 12:10 AM MT)',
+  },
   'screens-run': {
     rider: 'none',
     views: { still1: 'lastBossMidFight', still2: 'lastHand', still3: 'chestSummary', still4: 'results', clip: 'chestIntoEvolution' },
     clipSeconds: 20,
+    ruled: {
+      clip: {
+        said: 'the manager\'s ruling BUILD-41A, point 5 (b) (Dec 4, 2026, 12:42 AM MT)',
+        moved: 'moved once, by its rule and by no hand: from the first chest of the ride that opens into an evolution to the one of them whose clip holds the most hands opened and closed, for the ruling\'s reason: a clip that shares its twenty seconds with the rider\'s shows the judge one thing twice',
+      },
+    },
   },
   'screens-menus': { rider: 'none', views: { still1: 'screen:main_menu', still2: 'screen:world_map', still3: 'screen:loadout', still4: 'screen:store' } },
 };
@@ -111,8 +135,17 @@ const roundSecond = (step, hz) => {
 /** A length of steps in seconds, to the places a second is written with. */
 const lengthOf = (steps, hz) => Number(secondOfStep(steps, hz).toFixed(SECOND_PLACES));
 
-/** What a unit's rules are asked with: the length of its clip in steps, where the plan gives the unit one. */
-export const askOf = (unit, hz) => (PLAN[unit].clipSeconds > 0 ? { clipSteps: stepOfSecond(PLAN[unit].clipSeconds, hz) } : {});
+/** A view's own ride where the plan lists it as riding apart from the one seed ({ rider, ask? }), else null. */
+export const apartOf = (unit, view) => PLAN[unit]?.apart?.[view] ?? null;
+
+/**
+ * What a unit's rules are asked with: the length of its clip in steps, where the plan gives the unit one, and
+ * for a view that rides apart what its own line of the plan asks.
+ */
+export const askOf = (unit, hz, view) => ({
+  ...(PLAN[unit].clipSeconds > 0 ? { clipSteps: stepOfSecond(PLAN[unit].clipSeconds, hz) } : {}),
+  ...(apartOf(unit, view)?.ask ?? {}),
+});
 
 /** The window of each planned view of a unit: the config's, or the unit's first still's where the config leaves it open. */
 export function windowsOfUnit(unit, cfg) {
@@ -178,7 +211,7 @@ async function ride(units, cfg, rules, ask) {
   for (const unit of units) {
     windows[unit] = windowsOfUnit(unit, cfg);
     for (const [view, rule] of Object.entries(PLAN[unit].views)) {
-      if (isScreenRule(rule)) continue;
+      if (isScreenRule(rule) || apartOf(unit, view) !== null) continue;
       const key = `${PLAN[unit].rider}\n${windows[unit][view]}`;
       if (!wanted.has(key)) wanted.set(key, []);
       wanted.get(key).push({ unit, view, rule });
@@ -188,6 +221,25 @@ async function ride(units, cfg, rules, ask) {
   // the same for every window"; "no seed is ridden on until a window clears"). A seed is passed over, in
   // every window at once, only when a ride of it never shows one of the views asked of its window; how a
   // ride ends is never a reason.
+  /** One ride of the level in a window, played again from its file and read: what a view's rule is asked on. */
+  const rideOnce = async (rider, window, seed) => {
+    const start = await windowStart(rules, cfg, window);
+    const began = process.hrtime.bigint();
+    const replay = await recordRide(rules, io, { level, rider, seed, start, buildCommit: ask.buildCommit });
+    const again = checkFile(rules, replay);
+    if (!again.equal) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}) does not play again from its file: ${differenceWords(again)}`);
+    const { trace, state } = traceOf(rules, replay, measures);
+    const end = await endScreen(rules, io, state);
+    const wayOut = await wayOutOf(rules, io, state);
+    const seconds = Number(process.hrtime.bigint() - began) / 1e9;
+    const how = `${replay.end.route} at step ${replay.steps} (${secondOfStep(replay.steps, hz).toFixed(1)} s), the screen ${end.title}`;
+    return { level, rider, seed, window, capRow: start.capRow, replay, trace, moments: [], end, wayOut, name: replayName(level, rider, seed, window), checkpoints: again.checkpoints, how, seconds, view: start.view };
+  };
+  const say = (r, tail) => console.log(`judged:   ${r.window}, rider ${r.rider}, seed ${r.seed}: ${r.how}${tail}; ${r.seconds.toFixed(1)} s`);
+  const sayKept = (r) => {
+    say(r, `, ${r.checkpoints} checkpoints equal from its file, cap row ${r.capRow}, view ${r.view.w.toFixed(3)} by ${r.view.h.toFixed(3)}`);
+    console.log(`judged:     ${wayOutWords(r.wayOut).replace(/^\s*- /, '')}`);
+  };
   let rides = null;
   const passed = [];
   for (let n = 0; n < ask.tries && rides === null; n++) {
@@ -196,27 +248,16 @@ async function ride(units, cfg, rules, ask) {
     let lacks = null;
     for (const [key, list] of wanted) {
       const [rider, window] = key.split('\n');
-      const start = await windowStart(rules, cfg, window);
-      const began = process.hrtime.bigint();
-      const replay = await recordRide(rules, io, { level, rider, seed, start, buildCommit: ask.buildCommit });
-      const again = checkFile(rules, replay);
-      if (!again.equal) throw new Error(`The ride of ${level} (rider ${rider}, seed ${seed}, ${window}) does not play again from its file: ${differenceWords(again)}`);
-      const { trace, state } = traceOf(rules, replay, measures);
-      const end = await endScreen(rules, io, state);
-      const wayOut = await wayOutOf(rules, io, state);
-      const moments = [];
+      const made = await rideOnce(rider, window, seed);
       for (const want of list) {
-        try { moments.push({ ...want, ...findMoment(want.rule, trace, askOf(want.unit, hz)) }); } catch (e) { lacks = `${window}: ${want.unit} ${want.view} (${want.rule}): ${e.message}`; break; }
+        try { made.moments.push({ ...want, ...findMoment(want.rule, made.trace, askOf(want.unit, hz, want.view)) }); } catch (e) { lacks = `${window}: ${want.unit} ${want.view} (${want.rule}): ${e.message}`; break; }
       }
-      const seconds = Number(process.hrtime.bigint() - began) / 1e9;
-      const how = `${replay.end.route} at step ${replay.steps} (${secondOfStep(replay.steps, hz).toFixed(1)} s), the screen ${end.title}`;
       if (lacks !== null) {
-        console.log(`judged:   ${window}, rider ${rider}, seed ${seed}: ${how}; LACKS ${lacks}; ${seconds.toFixed(1)} s`);
+        say(made, `; LACKS ${lacks}`);
         break;
       }
-      these.push({ level, rider, seed, window, capRow: start.capRow, replay, moments, end, wayOut, name: replayName(level, rider, seed, window), checkpoints: again.checkpoints });
-      console.log(`judged:   ${window}, rider ${rider}, seed ${seed}: ${how}, ${again.checkpoints} checkpoints equal from its file, cap row ${start.capRow}, view ${start.view.w.toFixed(3)} by ${start.view.h.toFixed(3)}; ${seconds.toFixed(1)} s`);
-      console.log(`judged:     ${wayOutWords(wayOut).replace(/^\s*- /, '')}`);
+      these.push(made);
+      sayKept(made);
     }
     if (lacks !== null) {
       passed.push(`seed ${seed}: ${lacks}`);
@@ -226,9 +267,40 @@ async function ride(units, cfg, rules, ask) {
     rides = these;
   }
   if (rides === null) throw new Error(`No seed of ${ask.tries} from ${ask.seed} gives rides of ${level} that show every view asked of them:\n  ${passed.join('\n  ')}`);
+  for (const kept of rides) kept.passedOver = passed;
+  // The views that ride apart (PLAN, `apart`): each from the first seed after the one seed whose ride in the
+  // view's window, with the rider its line names, shows it. A ride two of them share is ridden once.
+  const oneSeed = rides.length > 0 ? rides[0].seed : ask.seed;
+  const others = [];
+  for (const unit of units) {
+    for (const [view, rule] of Object.entries(PLAN[unit].views)) {
+      const apart = apartOf(unit, view);
+      if (apart === null) continue;
+      const window = windows[unit][view];
+      const lacked = [];
+      let kept = null;
+      for (let n = 1; n <= ask.tries && kept === null; n++) {
+        const seed = oneSeed + n;
+        const name = replayName(level, apart.rider, seed, window);
+        const known = others.find((r) => r.name === name);
+        const made = known ?? await rideOnce(apart.rider, window, seed);
+        try {
+          made.moments.push({ unit, view, rule, ...findMoment(rule, made.trace, askOf(unit, hz, view)) });
+          kept = made;
+        } catch (e) {
+          lacked.push(`seed ${seed}: ${e.message}`);
+          if (!known) say(made, `; LACKS ${unit} ${view} (${rule}): ${e.message}`);
+        }
+        if (kept !== null && !known) sayKept(made);
+      }
+      if (kept === null) throw new Error(`No seed of ${ask.tries} after ${oneSeed} gives a ride of ${level} (rider ${apart.rider}, ${window}) that shows ${unit} ${view} (${rule}):\n  ${lacked.join('\n  ')}`);
+      if (!others.includes(kept)) others.push(kept);
+      (kept.apart ??= []).push({ unit, view, after: oneSeed, said: PLAN[unit].apartSaid, lacked });
+    }
+  }
+  rides.push(...others);
   const found = Object.fromEntries(units.map((u) => [u, {}]));
   for (const kept of rides) {
-    kept.passedOver = passed;
     for (const m of kept.moments) {
       found[m.unit][m.view] = { window: kept.window, seed: kept.seed, level, step: m.step, second: roundSecond(m.step, hz), ...(Number.isInteger(m.lengthSteps) ? { lengthSeconds: lengthOf(m.lengthSteps, hz) } : {}), ...(typeof m.limit === 'string' ? { limit: m.limit } : {}), words: m.atEnd ? `${m.words}: the screen ${kept.end.title}` : m.words, rule: m.rule, ride: kept, ...(m.atEnd ? { end: kept.end.title } : {}) };
     }
@@ -285,6 +357,29 @@ export function movedWords(before, after, earlier, now) {
   return `${dataWords}${buildWords}; ${moves.length ? `views moved: ${moves.join('; ')}` : 'every view was found again by its rule where it stood'}`;
 }
 
+/**
+ * What a unit's note says of its views that ride apart from the one seed: each view with its seed and rider,
+ * and the ruling they are logged under; nothing for a unit with none.
+ * @param {string} unit
+ * @param {Record<string, { seed?: number, ride?: { rider: string } }>} found the unit's views as found
+ */
+export function apartWords(unit, found) {
+  const names = Object.keys(PLAN[unit]?.apart ?? {}).filter((name) => found[name]);
+  if (names.length === 0) return '';
+  return ` By ${PLAN[unit].apartSaid}, ${names.map((name) => `${name} (seed ${found[name].seed}, rider ${found[name].ride.rider})`).join(' and ')} ride${names.length === 1 ? 's' : ''} apart from the one seed of the list: the first seed after it whose ride in the view's window shows the view; a move of these views is logged as that ruling's.`;
+}
+
+/**
+ * What a unit's note says of its views that a ruling moved: each view, how it moved and the ruling the move is
+ * logged under, at every setting after it, since the note is written anew each time; nothing for a unit with
+ * none. kit/02-SUBJECT.md l.144 lets no view move after the unit's first round, and a move a ruling makes is
+ * logged as that ruling's.
+ * @param {string} unit
+ */
+export function ruledWords(unit) {
+  return Object.entries(PLAN[unit]?.ruled ?? {}).map(([name, r]) => ` By ${r.said}, ${name} ${r.moved}; the move is logged as that ruling's.`).join('');
+}
+
 /** A unit's views as the config holds them once set: the table's words kept, the values found, `waitsOn` gone. */
 export function viewsSet(unit, cfg, found, folder) {
   const out = {};
@@ -303,6 +398,9 @@ export function viewsSet(unit, cfg, found, folder) {
 
 /** The line of a judged replay in the folder's README. */
 const rideLine = (r, hz, views) => `- \`${r.name}\`: level ${r.level}, rider ${r.rider}, seed ${r.seed}, window ${r.window}, cap row ${r.capRow}, data ${r.replay.dataHash}, ${r.replay.steps} steps (${secondOfStep(r.replay.steps, hz).toFixed(1)} s), ${r.replay.checkpoints.length} checkpoints, ends in ${r.replay.end.route} at tick ${r.replay.end.tick}${r.end ? `, on the screen ${r.end.title}` : ''}. Its views: ${views.join('; ')}.`;
+
+/** The line under a replay that rides apart from the one seed: the view, the ruling, the seed it comes after and the seeds that lacked it. */
+export const apartLine = (a) => `  - Rides apart from the one seed for ${a.unit} ${a.view}, by ${a.said}: the first seed after ${a.after} whose ride in this window, with this rider, shows the view. ${a.lacked.length ? `Seeds that lacked it: ${a.lacked.join(' | ')}.` : 'No seed between lacked it.'}`;
 
 /** The lines of a README of this command by the replay each names: Map(name -> its lines, the passed-over seeds under it). */
 export function readmeEntries(text) {
@@ -324,7 +422,7 @@ export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()
   const lines = [
     '# The replays of the judged list',
     '',
-    'The replay each fixed view of the judged list comes from (kit/07-QUALITY-BAR.md l.97; the list: `npm run view -- --list`). Each is one ride of a rider of `bots/` in the window its views are judged in, with that window\'s camera rectangle and cap row. This file and the replays are written by one command and by nothing else:',
+    'The replay each fixed view of the judged list comes from (kit/07-QUALITY-BAR.md l.97; the list: `npm run view -- --list`). Each is one ride of a rider of `bots/` in the window its views are judged in, with that window\'s camera rectangle and cap row. The rides are of one seed, the same in every window; a ride that is of another seed says under its line for which view and by which ruling. This file and the replays are written by one command and by nothing else:',
     '',
     '    node tools/judged.mjs --set <unit>[,<unit>]',
     '',
@@ -335,7 +433,7 @@ export function readme(rides, found, hz, buildCommit, dataHash, kept = new Map()
   for (const r of rides) {
     const views = [];
     for (const [unit, vs] of Object.entries(found)) for (const [view, f] of Object.entries(vs)) if (f.ride === r) views.push(`${unit} ${view} at second ${f.second} (step ${f.step}; ${f.rule}: ${f.words})`);
-    entries.set(r.name, [rideLine(r, hz, views), ...(r.wayOut === undefined ? [] : [wayOutWords(r.wayOut)]), ...(r.passedOver?.length ? [`  - Seeds passed over, in every window at once: ${r.passedOver.join(' | ')}.`] : [])]);
+    entries.set(r.name, [rideLine(r, hz, views), ...(r.wayOut === undefined ? [] : [wayOutWords(r.wayOut)]), ...(r.passedOver?.length ? [`  - Seeds passed over, in every window at once: ${r.passedOver.join(' | ')}.`] : []), ...(r.apart ?? []).map(apartLine)]);
   }
   for (const name of [...entries.keys()].sort()) lines.push(...entries.get(name));
   lines.push('', `Last recorded: ${mt()}, build ${buildCommit || 'not said'}, data ${dataHash}.`, '');
@@ -384,7 +482,7 @@ async function set(a) {
       const earlier = Object.values(before).filter((v) => v && typeof v.replay === 'string').map((v) => was.get(v.replay)).filter(Boolean);
       const moved = Object.values(before).some((v) => v && typeof v.replay === 'string') ? movedWords(before, views, earlier, { dataHash: rules.data.hash, buildCommit }) : '';
       cfg.units[unit].views = views;
-      cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${moved === '' ? '' : `, recorded again: ${moved}`}. First values: they may move until the unit's first round, not after.`;
+      cfg.units[unit].viewsNote = `Set ${mt()} on the data set ${rules.data.hash.slice(0, 12)} by \`node tools/judged.mjs --set ${unit}\`${moved === '' ? '' : `, recorded again: ${moved}`}.${apartWords(unit, made.found[unit])}${ruledWords(unit)} First values: they may move until the unit's first round, not after.`;
       if (moved !== '') console.log(`judged:   ${unit}, recorded again: ${moved}`);
       for (const [name, f] of Object.entries(made.found[unit])) {
         console.log(`judged:   ${unit} ${name} (${f.window}): ${isScreenRule(f.rule) ? `the screen ${f.screen}${f.moment === null ? '' : `/${f.moment}`}` : `second ${f.second} (step ${f.step}) of seed ${f.seed}: ${f.words}`}`);
@@ -440,7 +538,7 @@ async function check() {
             traces.set(view.replay, traceOf(rules, file, measures));
           }
           const played = traces.get(view.replay);
-          const found = findMoment(rule, played.trace, askOf(unit, hz));
+          const found = findMoment(rule, played.trace, askOf(unit, hz, name));
           const second = roundSecond(found.step, hz);
           if (second !== view.second) throw new Error(`the config holds second ${view.second}, and ${rule} finds second ${second} (step ${found.step}: ${found.words}) in ${view.replay}`);
           if (kindOf(name) === 'clip') {

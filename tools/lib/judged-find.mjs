@@ -39,6 +39,10 @@ export const SEVERAL_SAID = 'kit/02-SUBJECT.md l.151';
 const weaponsOf = (t) => (typeof t.held === 'string' && t.held !== '' ? t.held.split(',').map((w) => { const [item, rank, form] = w.split(':'); return { item, rank: Number(rank), form }; }) : []);
 /** The evolved weapons of a step, by name. */
 const evolvedOf = (t) => weaponsOf(t).filter((w) => w.form === EVOLVED).map((w) => w.item);
+/** The form of a weapon made of two, as the rules write it (src/sim/contract/types.ts, Slot.form). */
+const FUSION = 'fusion';
+/** The fusions of a step, by name. */
+const fusedOf = (t) => weaponsOf(t).filter((w) => w.form === FUSION).map((w) => w.item);
 /** The stages of a step's mutation, from its `mutation`: Map(element -> stage). */
 const stagesOf = (t) => new Map(typeof t.mutation === 'string' && t.mutation !== '' ? t.mutation.split(',').map((m) => { const [element, stage] = m.split(':'); return [element, Number(stage)]; }) : []);
 /** The elements of a step that stand at the last stage. */
@@ -216,12 +220,14 @@ export const FINDERS = {
    * "several evolved weapons firing in a crowd": the most enemies in the view while the world moves and the
    * knight holds the most evolved weapons the ride ever holds at once, SEVERAL or more; with fewer the words
    * say the count as a limit and `limit` gives the sentence for the view's row, and under SEVERAL_LEAST the
-   * ride does not show the view.
+   * ride does not show the view. Asked with `ask.whole`, a ride with fewer than SEVERAL does not show it at
+   * all (the manager's ruling BUILD-40, point 6, Dec 4, 2026: "TWO IS NOT SEVERAL").
    */
-  evolvedInCrowd(trace) {
+  evolvedInCrowd(trace, ask) {
     let most = 0;
     for (const t of trace) most = Math.max(most, evolvedOf(t).length);
-    if (most < SEVERAL_LEAST) throw new Error(`the knight never holds ${SEVERAL_LEAST} evolved weapons at once in this ride (the most is ${most})`);
+    const least = ask?.whole === true ? SEVERAL : SEVERAL_LEAST;
+    if (most < least) throw new Error(`the knight never holds ${least} evolved weapons at once in this ride (the most is ${most})`);
     const found = best(trace, (t) => moving(t) && evolvedOf(t).length === most, (t) => t.inView, 0);
     if (found === null) throw new Error(`no enemy comes into the view while the knight holds his ${most} evolved weapons`);
     const words = `${found.score} enemies in the view, the most while the knight holds ${most} evolved weapons (${evolvedOf(found.at).join(', ')}), the most of the ride at once`;
@@ -230,6 +236,16 @@ export const FINDERS = {
     // (kit/02-SUBJECT.md l.151) and that the ride shows two."
     const limit = `A LIMIT: the kit's word is several (${SEVERAL_SAID}) and this ride shows ${most} evolved weapons at once, never ${SEVERAL}.`;
     return { step: found.step, words: `${words}; ${limit}`, limit };
+  },
+  /**
+   * "a fusion firing": the most enemies in the view while the world moves and the knight holds a fusion, a
+   * weapon made of two.
+   */
+  fusionFiring(trace) {
+    if (!trace.some((t) => fusedOf(t).length > 0)) throw new Error('no fusion is made in this ride');
+    const found = best(trace, (t) => moving(t) && fusedOf(t).length > 0, (t) => t.inView, 0);
+    if (found === null) throw new Error('no enemy comes into the view while the knight holds a fusion');
+    return { step: found.step, words: `${found.score} enemies in the view, the most while the knight holds a fusion (${fusedOf(found.at).join(', ')})` };
   },
   /**
    * "pickups and statuses in view": while the world moves, with a pickup lying in the view and a status shown
@@ -260,8 +276,12 @@ export const FINDERS = {
     return { step: from.step, lengthSteps: end - from.step, words: `${item} from the step the knight first holds it (step ${from.step}, rank ${rank}) to its evolved form (step ${done.step}) and on to step ${end}` };
   },
   /**
-   * "a chest opening into an evolution": the first chest of the ride over which a weapon evolves, its steps
-   * in the middle of the clip.
+   * "a chest opening into an evolution": a chest of the ride over which a weapon evolves, its steps in the
+   * middle of the clip.
+   * PICK (kit/02-SUBJECT.md l.152 names the chest and no other part of the run's screens; the lead's word of
+   * Dec 4, 2026, 12:23 AM MT: the clip serves a judge of the screens where it "shows more of the run's
+   * screens (a level-up hand opened and closed, a chest's reveal)"): among the chests that open into an
+   * evolution it is the one whose clip holds the most hands opened and closed, and the first where equal.
    */
   chestIntoEvolution(trace, ask) {
     const clipSteps = clipStepsOf(ask, 'chestIntoEvolution');
@@ -273,9 +293,21 @@ export const FINDERS = {
       const before = evolvedOf(beside(chest.first - 1) ?? {});
       return evolvedOf(beside(chest.last + 1) ?? chest.steps.at(-1)).filter((item) => !before.includes(item));
     };
-    const chest = chests.find((c) => made(c).length > 0);
-    if (!chest) throw new Error('no chest of the ride opens into an evolution');
-    return { step: clipAround(chest.first, chest.last, clipSteps), words: `chest ${chests.indexOf(chest) + 1} of ${chests.length} (steps ${chest.first} to ${chest.last}) opens into the evolved form of ${made(chest).join(', ')}, in the middle of the clip` };
+    const into = chests.filter((c) => made(c).length > 0);
+    if (into.length === 0) throw new Error('no chest of the ride opens into an evolution');
+    const hands = spans(trace, (t) => t.overlay === 'hand' && !t.paused);
+    const clipOf = (chest) => {
+      const first = clipAround(chest.first, chest.last, clipSteps);
+      // A hand opened and closed in the clip: its first picture after the clip's first, its last before the clip's last.
+      return { first, hands: hands.filter((h) => h.first > first && h.last < first + clipSteps - 1) };
+    };
+    let chest = into[0];
+    for (const c of into) if (clipOf(c).hands.length > clipOf(chest).hands.length) chest = c;
+    const clip = clipOf(chest);
+    const handWords = clip.hands.length === 0 ? 'no hand opened and closed in the clip'
+      : `${clip.hands.length} hand${clip.hands.length === 1 ? '' : 's'} opened and closed in the clip (${clip.hands.map((h) => `steps ${h.first} to ${h.last}`).join(', ')})`;
+    const amongWords = into.length === 1 ? 'the one chest of the ride that opens into an evolution' : `the most of the ${into.length} chests of the ride that open into an evolution`;
+    return { step: clip.first, words: `chest ${chests.indexOf(chest) + 1} of ${chests.length} (steps ${chest.first} to ${chest.last}) opens into the evolved form of ${made(chest).join(', ')}, in the middle of the clip; ${handWords}${into.length === 1 ? `: ${amongWords}` : `, ${amongWords}`}` };
   },
   /** "the opening", "the first minutes": the ride's first step. */
   opening(trace) {
