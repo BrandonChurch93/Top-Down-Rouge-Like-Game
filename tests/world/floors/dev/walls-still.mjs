@@ -4,6 +4,8 @@
 //   node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright
 //   --in 3.2,2.4     how far inside the corner the rider's goal lies, in L (x, y)     --near 0.3
 //   --seconds 40     the most seconds of the rules' clock the ride may take           --seed 20261202
+//   --own-view     the page lays no camera: the picture is the run's own view at the tick the ride ended, as
+//                  the rules of the tree hold it (the wall drawn in the real level); ...-own-... is not in the name
 //   --no-walls       the stand-ins and the door alone (before a working picture exists)
 //   --corner right   the upper right corner (else the upper left); its stills are named ...-right-...
 //   --gate           the upper wall's middle, where the Courtyard's gate stands (game-plan/BALANCE-feel.md
@@ -100,7 +102,7 @@ try {
     const started = await page.evaluate(([s]) => window.wallsDev.startRun('computer', s), [seed]);
     const got = await page.evaluate(([x, y, n, sec, r]) => window.wallsDev.rideToCorner(x, y, n, sec, r), [gate ? (started.bounds.x1 - started.bounds.x0) / 2 : inside[0], inside[1], near, seconds, right && !gate]);
     if (got.end !== 'reached') { failed = true; console.error(`walls still: ${name}: the rider did not reach his place (${got.end})`); }
-    const held = await page.evaluate(([r, g]) => window.wallsDev.hold(true, r, g), [right && !gate, gate]);
+    const held = a['own-view'] ? null : await page.evaluate(([r, g]) => window.wallsDev.hold(true, r, g), [right && !gate, gate]);
     const shots = [];
     shots.push(['stand-ins', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
     errors.length = 0;
