@@ -6,6 +6,31 @@ tests share), this file. Nothing else. Claims are MEASURED (I ran it), STATED (a
 
 ## Revs (newest on top)
 
+### O83 rev 2 (Dec 4, 2026, 1:30 AM MT): the landed main 43ae4af6 merged, a named time limit for O83's three tests; handed in for t38
+
+`e79c5db9346febd2473e45f7e712029dbca772d8` = O83 rev 1 (7bb9ba38, the section below) + the merge of the landed
+main 43ae4af6 (`8b528265`, the lead's mail of 1:22 AM MT: T37 landed as it stood) + one commit: the three tests
+of `tests/ui/binders/teach-ride-devices.test.ts` take a named limit of their own, `G2_READS_FILES_MS` (60,000
+ms; `tests/ui/binders/g2-kit.ts`), by the lead's rule 1 of that mail ("at least 60,000 for one that reads a
+pack, a carried file or decodes pictures; none stands on vitest's own"). No other line.
+
+MEASURED, each named for its tree (the lead's mail of 11:29 PM MT, point 3):
+- The scratch union `9c982af3` (`trial/t37` 8bfbdb14 with a14d46c7; never pushed), whole `npm test`, 11:30 to
+  11:53 PM MT, niced, alone: exit 0; 808 files, 808 passed; 12,169 tests: 12,108 passed, 0 failed, 1 expected
+  fail, 51 skipped, 9 todo.
+- `e79c5db9`: `npx tsc --noEmit -p .` printed nothing; the quick list (`tests/ui tests/app tests/tools
+  tests/packs tests/world/kit tests/engine-math.test.ts tests/no-clock.test.ts`), alone: 182 files, 182 passed;
+  2,179 tests: 2,177 passed, 0 failed, 2 skipped. The same counts on `8b528265`.
+- No whole `npm test` on the landed merge: my paths over main touch no file the landing made anew.
+
+Mailed to the lead and to G 1:30 AM MT. G3's road to the two moments: `agent/screens-3` 504581f9 (`rideMoment`,
+`builtRide`; STATED by its mail of 12:26 AM MT). `git config gc.auto 0` set in my clone (the lead's rule 3).
+
+NOT DONE (next rev, t39): my older tests still stand on vitest's own limit or on `g2Patience` (a measured time
+eight times over, under the rule's floor of 60,000 ms); the sweep to the floors of rule 1.
+
+---
+
 ### O83 (Dec 3, 2026, 10:32 PM MT): Hold to ride with the keys' caps and the controller's stick on the families the planning's list leaves out; for t38
 
 Commits: `77a3bdd6c` (the test, red: 3 of 3, nothing laid), `7350672aba777c6403860e2c62dbd34df41e77ab` (the
