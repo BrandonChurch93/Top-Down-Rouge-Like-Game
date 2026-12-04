@@ -2,6 +2,29 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A, after the hand-in: the one number MEASURED (4.24 L, not 4.25), cards rev 2. Dec 3, 2026, 10:27 PM MT
+Report alone; the code handed in for T37 is 727547d6 (head 0dede66c) and is not changed.
+
+THE ONE NUMBER, CORRECTED: 4.24 L (4.2379), not 4.25. MEASURED 10:29 PM MT on agent/signs-a-cards 2cfad3b8 by
+a scratch sweep through the role's maker (never committed; 81 fights, the last bulb landed 3.90 to 4.70 L
+from her middle in steps of 0.01 L, the rider beyond the cloud on her line, she standing still, first loop):
+earned at every distance to 4.23 L, at none from 4.24 L on. In each fight: cloud's end 192 ticks after
+impact, the ball live 163 after impact (both with the first loop's 12), 29 ticks beside a live cloud, the
+lane 7.000 L, its travel 132 ticks. My arithmetic below took 131: the role's ticks round 2.1875 s (131.25
+ticks) up. So the front is 7 x 29 / 132 = 1.538 L and 0.8 + 1.538 + 1.9 = 4.238 L.
+
+CARDS REV 2 (mailed to J2 and the lead, 10:26 PM MT): agent/signs-a-cards
+2cfad3b80169a008094a13844c0fc5a265f8391f = main 36e6bd11 and the eight files, nothing else (MEASURED: 8 A in
+git diff --name-status origin/main). agent/signs-a-mb f7e1326b holds main merged and the same four.
+MEASURED on 2cfad3b8 (10:25 PM MT, tests/sim/boss and tests/sound/owed.test.ts, not a whole run): tsc clean;
+150 files, 148 pass; 2,739 tests pass, 11 fail, 10 skipped, 9 todo; the 11 are roles-table.test.ts 6 and
+roles-wired.test.ts 5, until J2's hook.
+FACT 5 (MEASURED): over the landed main 5 tests of the Marksman's two cards were red: they read a line's end
+off the hazard's told shape, and the told lane (role.ts, laneTold) now ends half a width short of the wall.
+Fixed in the two tests alone (they read the shot's own line); no card's source changed.
+The Roc's takeoff: J's cardOf in stoodFor is on agent/boss-37 89a39c5d (J, 10:21 PM MT, STATED); the takeoff
+moves when that is on main.
+
 ## SIGNS A for T37: O678, O52, O677's rides, O820, and four of the eight new cards. Dec 3, 2026, 10:19 PM MT
 Branch agent/signs-a, head this commit (the code is 727547d6), which holds main 36e6bd11 (T36's landing) merged (c8eb1f39), never rebased.
 The cards are on their own branches (below): no file of the Marksman's or the Bombardier's is on agent/signs-a.
@@ -77,7 +100,7 @@ PICKS (each at its line in the file, with the card's line):
   rest 46 and the Roll's tell 60 leave the ball 29 ticks, about 1.55 L of travel: earnable only when the
   last bulb lands near her, not from the wall with the knight mid-ring. Nothing changed for it: THE CARD
   BINDS (the lead, 9:56 PM MT; l.87, l.89).
-  THE ONE NUMBER (the lead's ask): the last ring's middle may lie at most 4.25 L from her middle at the
+  THE ONE NUMBER (the lead's ask; CORRECTED above to 4.24 L, measured): the last ring's middle may lie at most 4.25 L from her middle at the
   Roll's lock, on the Roll's own line, for the opening still to be earned. COMPUTED from the data's names
   (the ticks are the measured ones above; no ride of it: NOT RIDDEN):
     cloud's end = impact + sporemother.cloud_life_s 3.0 s = 180 ticks at sim_step_hz 60;
