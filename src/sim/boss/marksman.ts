@@ -32,7 +32,7 @@
 import { asin } from '../../core/math';
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { CLOCKWISE, addHazard } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatMark, BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
@@ -244,7 +244,7 @@ export type MarksmanOwn = LoopOwn & BeatsOwn & {
   shots: Shot[];
   /** A signature's marks that locked with lines: their hazards, and the neutral ones for the drawing. */
   also: { id: number; liveAt: Tick; endAt: Tick }[];
-  neutral: Shape[];
+  neutral: AnyShape[];
   /** The caltrops that lie or are about to (card M3): each patch's hazard, the tick it is live, the tick it ends. */
   patches: { id: number; liveAt: Tick; endAt: Tick }[];
   /** A Tracking Burst under way: the tick it began, the lines shown, whether a failed check cancelled the rest, and the tick its last shown line ends. */
@@ -343,7 +343,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     const changed = seams?.lines?.(state, ctx, fight, body, attack, nth, kitLines) ?? null;
     const lines = changed?.lines ?? kitLines;
     const also = changed?.also ?? [];
-    const marks: Shape[] = lines.map((l) => capsule(l, card.wideL));
+    const marks: AnyShape[] = lines.map((l) => capsule(l, card.wideL));
     for (const m of also) if (m.class !== null) marks.push(m.shape);
     if (marks.length === 0 || !frame.wayOut(state, ctx, fight, state.rider.pos, tellS, marks)) return false;
     const liveAt = state.clock.tick + ctx.ticks(tellS);

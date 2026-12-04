@@ -5,7 +5,7 @@
 import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
-import { addHazard } from '../../../sim/contract/index';
+import { addHazard, solidCapsule, solidCircle } from '../../../sim/contract/index';
 import type { AnyShape, Hazard, Shape, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { hudTopShareOf } from '../../../ui/hud-top';
@@ -285,6 +285,45 @@ function loadLane(row: string, share: number): Record<string, number | string> {
   const sx = (v: number): number => width / 2 + (v - state.view.x) * px;
   const sy = (v: number): number => height / 2 + (v - state.view.y) * px;
   return { hazard: lane.id, phase: lane.phase, share, x: sx(x), y0: sy(y0), y1: sy(y1), bodyY: sy(at), halfPx: half * px, pxPerL: px };
+}
+
+/**
+ * The demo state with two walls laid on it by hand (a thickened line a little turned, and a round post) and
+ * one mark that carries the walls' clip beside them (src/sim/contract/types.ts, Hazard.clip; wall-clip.ts):
+ * for the still of a mark cut at the walls (dev/clip-still.mjs; the lead's mail of Dec 3, 2026, 5:31 PM MT).
+ * `which`: `round`, `ring` or `sector`; `keyed` false lays the same mark with no key, whole, for the other
+ * half of the pair; `live` the strike, else the tell half run. It is no ride of the rules: no level of the
+ * plan's Phase 1 lays a solid of the class wall. The lengths are the page's own, in the knight's radii, no
+ * number of the game; the mark stands under the knight, where the demo is emptiest, and the demo's own
+ * solids are taken off. Gives the mark's middle and reach in px of the canvas, and how many pieces it is in.
+ */
+function loadClip(row: string, which: string, keyed: boolean, live: boolean): Record<string, number | string | boolean> {
+  load('demo', row, 0);
+  const state = need();
+  const r = riderRadius();
+  const CLIP = { below: 9, reach: 7, hole: 3, wallAt: 3.5, wallLong: 12, wallDeep: 1.25, wallTurn: 12, postAt: 3.5, post: 1 };
+  const x = state.rider.pos.x;
+  const y = state.rider.pos.y + r * CLIP.below;
+  state.field.solids = [
+    { id: 1, class: 'wall', shape: solidCapsule(x + r, y + r * CLIP.wallAt, r * CLIP.wallLong, r * CLIP.wallDeep, Math.PI / CLIP.wallTurn) },
+    { id: 2, class: 'wall', shape: solidCircle(x - r * CLIP.postAt, y - r * CLIP.postAt / 2, r * CLIP.post) },
+  ];
+  const span = ticksOf(settingNumber('facing_flip_s')) * 8;
+  const tick = state.clock.tick;
+  const reach = r * CLIP.reach;
+  const shape: Shape = which === 'ring' ? { kind: 'ring', x, y, rInner: r * CLIP.hole, rOuter: reach }
+    : which === 'sector' ? { kind: 'sector', x, y, dir: Math.PI / 2, halfAngle: Math.PI / 3, rInner: 0, rOuter: reach }
+      : { kind: 'circle', x, y, r: reach };
+  const mark = addHazard(state, {
+    ownerId: -1, owner: 'boss', attack: 'a clipped mark of the dev page', class: 'Heavy', phase: live ? 'live' : 'tell',
+    shape, liveAt: live ? tick - span : tick + span, endAt: tick + span * 2, once: false, own: {},
+    tellAt: live ? tick - span * 3 : tick - span,
+    ...(keyed ? { clip: 'walls' as const } : {}),
+  });
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / state.view.w, height / state.view.h);
+  return { hazard: mark.id, phase: mark.phase, which, keyed, x: width / 2 + (x - state.view.x) * px, y: height / 2 + (y - state.view.y) * px, reachPx: reach * px, riderPx: r * px, pxPerL: px };
 }
 
 /**
@@ -783,6 +822,7 @@ const sceneDev = {
   loadLane,
   loadNeutral,
   loadPoint,
+  loadClip,
   /** Takes a hazard off the state in hand (point-still.mjs: the same picture with and without its mark). */
   dropHazard(id: number): void {
     const state = need();

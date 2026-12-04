@@ -259,8 +259,17 @@ function pickAxis(e: Enemy, rider: Vec, plain: Vec, legal: (axis: Vec, along: nu
  * PICK ("seeks" names no way of seeking and no time after which the search is given up): the search is the
  * Skirmisher's own strafe round the rider, which crosses an axis each quarter turn, and it is not given up
  * while a place of the rule is free. To undo: answer `plain` in place of null once taught.
- * NOT BUILT: "clear": no solid of the field stops a shot (the Skirmisher's own note, skirmisher.ts), so
- * nothing in the state can stand in a ray.
+ * "Clear" is the hand's own test, asked of the aim this call gives, on the same tick and before the land's
+ * place (skirmisher.ts, `lineFree`; l.242, "Only in `FireBand` with a visible free line"): the shot's own
+ * width, from the body to the rider's place along the axis, must meet no wall and no ridge that stops shots;
+ * a wall beyond the rider hides nothing, and no prop stops a shot (BALANCE-feel.md l.326). An axis that is
+ * not clear begins no tell and lays nothing, so it counts for nothing (`inPattern`), and the Cantor seeks on.
+ * PICK (l.605, "Pick the legal axis with least perpendicular distance to the rider", does not say whether an
+ * axis that is not clear is passed over for the next one): it is not; the Cantor seeks on. To undo: ask
+ * `lineFree` in the bolt's `pickAxis` test below (the call needs the card's heading from `aim`). No other
+ * axis can hold the rider within the sideways bound unless he stands that near the body's own row and
+ * column at once, which is nearer than the band begins (formation.test.ts holds the two measures to it),
+ * so the pick and its undo give the same game while the card's measures stand.
  *
  * THE LANCER (l.605: "Dawn Lancer looks for a legal grid-axis Ram from 1.10 to 3.00 L and within 0.60 L
  * sideways of its lane centre"): an axis is legal when the rider stands that far along it and within the
@@ -269,6 +278,11 @@ function pickAxis(e: Enemy, rider: Vec, plain: Vec, legal: (axis: Vec, along: nu
  * With none, once taught: the plain Ram (l.609, "a denied formation may fall back to the fully warned plain
  * parent move if independently legal"; that it crosses no announced lane is the Charger's own rule), but
  * null while the body's walk at the rider can still bring an axis in reach.
+ * THE ELITE'S RETURN (l.216, "On first recovery ending, test again from the real landed feet"; "each locked
+ * separately"): this call answers an ask from the landed feet in the first recovery by the same law as a
+ * first leg's (the first leg's pattern is over then and counts for nothing). NOT BUILT: the hand does not
+ * ask (charger.ts: "A return leg is never asked"), so the return is aimed at the rider; the ask is one line
+ * of the hand's owner, asked of D in rev 12's mail.
  * PICK ("looks for" names no time to look): the Lancer walks straight at the rider, so the rider's share to
  * the side of an axis shrinks with the distance; while that share can still fall within the sideways bound
  * before the near bound is passed (side / along no greater than the sideways bound over the near bound) the
@@ -334,7 +348,10 @@ function letGo(state: State, ctx: Ctx, id: number, why: 'near' | 'hit' | 'blocke
   // rule hears of the death) has no `out` yet and is still in the list: its end is said here too. The
   // word goes with the bodies that marched until this call: a second call finds none and says nothing.
   const went = h ?? state.hazards.find((z) => z.own['hand'] === BRACKET && z.own['file'] === id && z.own['out'] === undefined);
-  if (went && one) sendBeat(ctx, went, one, 'end');
+  if (went && one) {
+    went.own['out'] = why;
+    sendBeat(ctx, went, one, 'end');
+  }
 }
 
 /**
@@ -352,10 +369,10 @@ function letGo(state: State, ctx: Ctx, id: number, why: 'near' | 'hit' | 'blocke
  * PICK (the bracket goes at the last member's grace, l.606, while the file may march on to its release,
  * l.608; the ruling says "or"): the 'end' is said at the first of the two; a file that marches on
  * unbracketed says no second word. To undo: send it from `letGo` alone and keep the id in the rule's note.
- * NOT SAID: the end of a bracket whose first body the frame takes off the field with no death (the far
- * removal: the rule hears of a death, LandRule.died, and of no removal). The rule lays a new bracket on
- * the next tick while a grace still runs, with its own tell and end; where none runs, the data's other
- * lines end the loop (sound-ends.json: the last body of the name gone, the run's end).
+ * A bracket that leaves the list with no end said (the frame takes its own body off the field with no
+ * death, the far removal: the rule hears of a death, LandRule.died, and of no removal; or another hand
+ * spent it) says it in `spent` below, on the tick it leaves. The rule lays a new bracket on the next tick
+ * while a grace still runs, with its own tell and end.
  */
 function sendBeat(ctx: Ctx, h: Hazard, member: Enemy, beat: 'tell' | 'end'): void {
   const s = h.shape;
@@ -501,6 +518,22 @@ function march(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
   return true;
 }
 
+/**
+ * A bracket leaves the list (LandRule.spent, the frame's: once for each, before the spent leave, whoever
+ * spent it). One whose end the rule said carries the rule's `out`; one that carries none was spent by
+ * another hand (the frame, with the body it was laid for, at a removal with no death) and its 'end' is
+ * said here, once (the lead's ruling of 4:05 PM MT above: "one pair a file"; l.606). The word names the
+ * body the bracket was laid for, still in the list on this tick, or else a body of its file.
+ * `out`: 'gone'.
+ */
+function spent(state: State, ctx: Ctx, _host: Host, h: Hazard): void {
+  if (h.own['hand'] !== BRACKET || h.own['out'] !== undefined) return;
+  const member = state.enemies.find((o) => o.id === h.ownerId) ?? state.enemies.find((o) => fileWord(o)?.id === h.own['file']);
+  if (!member) return;
+  h.own['out'] = 'gone';
+  sendBeat(ctx, h, member, 'end');
+}
+
 /** A body was killed: "when any member is hit" (l.608): its file is let go. */
 function died(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
   if (!onLand(state, ctx)) return;
@@ -511,7 +544,7 @@ function died(state: State, ctx: Ctx, _host: Host, e: Enemy): void {
 /**
  * The rule as the module's list holds it (rules.ts): its name, and the calls it answers. `aim`: asked by
  * the Skirmisher's hand and the Charger's where a card takes its aim, before the land's place; `heading` is
- * the card that would begin. `tick`, `march`, `died`: the Acolytes' file. Each call is the frame's, placed
+ * the card that would begin. `tick`, `march`, `died`, `spent`: the Acolytes' file. Each call is the frame's, placed
  * by its owner.
  */
 export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: Enemy, heading: string, plain: Vec): Vec | null } = {
@@ -520,4 +553,5 @@ export const formation: LandRule & { aim(state: State, ctx: Ctx, host: Host, e: 
   tick,
   march,
   died,
+  spent,
 };

@@ -2,6 +2,122 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A for T37: O678, O52, O677's rides, O820, and four of the eight new cards. Dec 3, 2026, 10:19 PM MT
+Branch agent/signs-a, head this commit (the code is 727547d6), which holds main 36e6bd11 (T36's landing) merged (c8eb1f39), never rebased.
+The cards are on their own branches (below): no file of the Marksman's or the Bombardier's is on agent/signs-a.
+
+WHOLE RUN (MEASURED on 727547d6, niced, alone, tree clean, 9:57 to 10:18 PM MT): npm test exit 0, 775 files of 775; 11,691 tests passed, 1 expected fail, 52 skipped, 9 todo (11,753). npm run build exit 0. npm run mathcheck exit 0. The report alone follows it.
+
+### The rows (OWED 40; the mapper closes rows, not I)
+| Row | What | Sha | Label |
+|---|---|---|---|
+| O678 | The Gold-Thief's restart answers the role's word `skip` at the joint `opening`: no tick between the collapse's opening and the loop. Built as HIS RULING (BUILD-31, 5). | 15951d6d | MEASURED: its tests green in the whole run |
+| O52 | The Mammoth's two tests of the rattle (THE LEAD'S PICK, mail 13, 1 (c)): a rattle at the loop's last crew beat; the missed beat's window does not pass. | 18f341bb | MEASURED, the same |
+| O52 | The Reliquary on a fusion: Stormward Snares keeps the Snares' armed life and the relic lengthens it (BALANCE-weapons.md l.1239). | d229f438 | MEASURED, the same |
+| O677 4 (e) | Rides of the Roc's downdraft, counts below. Nothing of code. | none | MEASURED 8:35 to 8:51 PM MT |
+| O820 | B656 and Cut Loose's tell said on the tick the beat is laid, by the role's word `beatLaid` (J2's seam). PICKS 4 and 5 of the section below are gone. | 727547d6 | MEASURED: red first 2 of 51, then green; 6 of 6 hand mutants caught |
+| O851 | The boss agent's row: my one-liners went to J. Nothing of mine owed. | none | STATED |
+| O336 | The painter's measure (the lead, 8:30 PM MT). Nothing of code owed. | none | STATED |
+
+O820, what waits: the Roc's takeoff (`Buck the Downdraft|tell`) stays as built. On the landed main `stoodFor`
+(src/sim/boss/index.ts l.3145, J's) still finds the card by the kit's own word (`kit[it.next]`), not by the
+role's `cardOf`, so the takeoff is not moved; it waits on J's half of the row (STATED, read on 36e6bd11).
+
+O677 4 (e), the rides (MEASURED on d229f438 with roles.ts hooked by hand in a scratch tree, never committed;
+60 rides, 60 clear, 0 thrown):
+| Scene | Rides | Downdrafts | At bearing | Turned (max) | Not shown | Stalls (rides) | Nearest wall | Rings across a wall |
+|---|---|---|---|---|---|---|---|---|
+| Open Field LA4.7 | 20 | 54 | 52 | 2 (10.31 deg) | 0 | 10 (8) | none | none |
+| Courtyard LA4.3 | 20 | 21 | 20 | 1 (10.31 deg) | 0 | 2 (2) | 3.20 L | 0 |
+| Courtyard LA4.9 | 20 | 59 | 57 | 2 (30.94 deg) | 0 | 6 (6) | 1.13 L | 0 |
+| Total | 60 | 134 | 129 | 5 | 0 | 18 (16) | | 0 |
+
+PICKS kept from the senders' section: B644 (PICK 1), B152 (PICK 2), B190 (PICK 3), B239 (PICK 6).
+
+### The Marksman's and the Bombardier's signatures of LA2 to LA5 (the lead's ruling of 8:26 PM MT)
+Four of eight built, red first, one file a card, each test calling the maker itself. By the lead's word of
+8:39 PM MT no file of them is listed alone: the sha goes to J2 and the lead, J2's hook rev holds it and adds
+the hand in roles.ts and the two roles in the table's tests. I touched none of roles.ts, roles-table.test.ts,
+roles-wired.test.ts, tests/sound/owed.json.
+Branch agent/signs-a-mb 5987249d (on d229f438); the main-only branch J2 asked for (9:27 PM MT): agent/signs-a-cards bc829fb0 (four cherry-picks; its tests there NOT RUN at this stamp) = main 36e6bd11 and the eight files, nothing else.
+
+| Card | File, maker, key | Tests | Mutants caught (generic + by hand) |
+|---|---|---|---|
+| Acid Backwash (LA3 l.57) | marksman-la3.ts, `acidBackwash()`, 'marksman.la3' | 24 | 17 of 17 + 8 of 8 |
+| Backdraft Bloom (LA2 l.85) | bombardier-la2.ts, `backdraftBloom()`, 'bombardier.la2' | 21 | 8 of 9 (the live one a type guard, an equivalent) + 10 of 10 |
+| Thorn Stakes (LA2 l.58) | marksman-la2.ts, `thornStakes()`, 'marksman.la2' | 18 | 19 of 19 + 13 of 13 |
+| False Moorings (LA3 l.84) | bombardier-la3.ts, `falseMoorings()`, 'bombardier.la3' | 20 | 16 of 16 + 20 of 20 |
+MEASURED on 5987249d (9:35 PM MT, tests/sim/boss alone, not a whole run): 143 files, 141 pass; 2,612 tests
+pass, 11 fail, 10 skipped, 9 todo; tsc clean. The 11 are the red the lead named, until J2's hook:
+roles-table.test.ts 6 and roles-wired.test.ts 5, each naming the four files handed to no role.
+NOT BUILT, waiting on the data's twelve names (DV31, T38): Sun-Mirror Flank, Chain Blast (LA4),
+Wall-Shatter Ricochet, Ice-Spike Box-In (LA5).
+
+No hazard that hurts is laid as a box: pool, cloud and pocket rings are circles; the stakes are the field's
+solid circles and no hazard.
+M9, the ground marks: Acid Backwash 1 neutral ring + 1 Graze disk. Backdraft Bloom 1 neutral rim + 1 Graze
+cloud. Thorn Stakes 3 neutral marks (2 sprouts, 1 vine), 2 solids. False Moorings up to 3 Heavy Landing
+rings in a fight (one a pocket); its 3 inert rims and the trench are the signature's own state
+(`mooringsOwn`), read by the painter, no mark of the role's.
+
+PICKS (each at its line in the file, with the card's line):
+- THE LEAD'S PICK (8:54 PM MT), both LA2's stakes and LA3's pool: the thing stands whole inside the ring, its
+  centre one radius of its own in from the wall along the M1 line (`STAKE_CENTRE_IN`, `ACID_CENTRE_IN`, one
+  test of the centre each). Reach: the pool reaches 1.20 L inside the wall by the two names (0.60 L twice),
+  0.20 L past M3's 1 L. The opening is earned once through the role in a staged test; a ride: NOT RIDDEN.
+  FACT (MEASURED): on a line that meets the wall aslant the disk's rim passes the wall a little (0.037 L in
+  the test's scene); "whole inside" holds on a square line only.
+- Acid Backwash: the ring on the fan's first line; no ring on a line shorter than the disk is across; the
+  wall's first volley = its outer lines; "live" = live on the tick the wake locks; "through" = the wake's
+  middle line within the disk's radius of its middle.
+- Backdraft Bloom: the last ring = the card's last (a lob cut short has none); a Thrall's "contact" = the
+  cloud reaches its hurt circle; the ball's leading part is its lane's width across and the card's leading
+  length along. The cloud is laid when the blast's strike is over and ends cloud_life_s after the impact.
+  FACT (MEASURED, 60 ticks a second, LA2): the cloud ends 180 ticks after impact; the lob's recovery 36, the
+  rest 46 and the Roll's tell 60 leave the ball 29 ticks, about 1.55 L of travel: earnable only when the
+  last bulb lands near her, not from the wall with the knight mid-ring. Nothing changed for it: THE CARD
+  BINDS (the lead, 9:56 PM MT; l.87, l.89).
+  THE ONE NUMBER (the lead's ask): the last ring's middle may lie at most 4.25 L from her middle at the
+  Roll's lock, on the Roll's own line, for the opening still to be earned. COMPUTED from the data's names
+  (the ticks are the measured ones above; no ride of it: NOT RIDDEN):
+    cloud's end = impact + sporemother.cloud_life_s 3.0 s = 180 ticks at sim_step_hz 60;
+    ball live at impact + Bo1 Strike 0.15 s (9) + Bo1 Recovery 0.6 s (36) + boss_rest_by_land_s[2] 0.764 s
+      (46) + bombardier.roll.tell_s 1.0 s (60) = 151; ticks the ball rolls beside a live cloud = 180 - 151 = 29;
+    ball's travel of the whole lane = Bo2 long_L 7 / (speed_run 0.8 x knight_ride_speed_L_s 4 = 3.2 L/s)
+      = 2.1875 s = 131 ticks; its front after 29 ticks = 7 x 29 / 131 = 1.55 L from the lane's start;
+    the lane starts at her front edge, enemy_boss_hurt_radius_L 0.8 L from her middle;
+    the leading part reaches a cloud whose middle is within the ring's radius_L 1.4 + half the lane's
+      wide_L 0.5 = 1.9 L of it;
+    0.8 + 1.55 + 1.9 = 4.25 L. Off the line by y the last term is sqrt(1.9^2 - y^2). In a first loop the
+    Roll's going live and the cloud's end both move by boss_first_loop_extra_tell_s (beat.ts l.682: the
+    cloud's end is its going live plus its life): the same 29 ticks, the same 4.25 L (STATED, read).
+- Thorn Stakes: the reserved lines = the fan's first and last; the vine a line of no width; offered only
+  when the Burst follows and the stakes' life covers the fan's recovery, the land's rest and the Burst's
+  first tell; the plain fan where the fan has fewer lines than stakes, two end points are nearer than a
+  stake is across, or a line is too short; any shot of the Burst flown while the tether stands cuts, a shot
+  that landed too; the cut is judged when the shot's flight is over.
+- False Moorings: the trench joins the first two of the set (turned at random by one number of `boss.loop`);
+  "touches" = the blast's ring reaches the pocket's own ring; where he stands open (any opening) when the
+  trench's blast is over nothing is earned; a warning taken off before it vents (a Rise again) leaves its
+  pocket inert.
+
+WAITS (J2's doors, its answer of 8:59 PM MT; A1 is J's):
+- `Ground.told` (A3): pool and cloud are laid with a tell of none, so in a first loop the role adds
+  boss_first_loop_extra_tell_s before they go live, and runs a second way-out check (a knight standing
+  inside gets no pool, no cloud).
+- `lays` (A2): False Moorings hands the partner's warning at `lays`; the role does not ask it yet, so in a
+  fight the trench earns nothing until the door is built (its test lays the answer by hand behind a check
+  that the role did not ask). And a pocket's warning begins when the touching ring's strike is over, not at
+  its impact.
+- `ended` (A7): the stakes stand to their life's end over a Rise again.
+- A1 (the frame's): no way-out check with a solid not yet raised (Thorn Stakes' "legal aiming and exit
+  route"); False Moorings checks each warning alone, not "both warnings" together.
+
+SOUND LINES (named to the sound agent, 9:32 PM MT): B086 (`sayBeat`, the fan's lock), B087, B094, B130, B556
+(`sayMoment`, one place each); B134 and the pool's and the cloud's beats by the looking of beats.ts, the
+hazard carrying the signature's name. No row for the Hydra's "pool fizz". FACT: B093's key is the Spore
+Lob's every strike, not the last ring's alone.
+
 ## SIGNS A SENDERS (O704): the twelve signatures of lands 2 to 5 say their sounds. Dec 3, 2026, 6:17 PM MT
 Code ca916014 (22 files: eleven signature files of mine and their tests), 4932ba27 (tests/sound/owed.json
 alone, by the lead's word of 5:46 PM MT) and fd975b6e (the Roc's takeoff, two files), on ae6001a8, which holds main fc03d98d (T34's landing), merged,
