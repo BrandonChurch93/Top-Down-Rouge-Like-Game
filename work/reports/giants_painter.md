@@ -1,5 +1,63 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 3, 2026, GIANTS STATE 3 (the proof within 3 MB a file and made again on the landed main; the films out of the tree; what stays of older rides; branch agent/world-giants)
+
+Start: 2:32 AM MT. Written at 8:38 PM MT (1086 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is 27b98a4c (it holds main 7a5b39ce, T35 landed); this report is the commit after it and changes no other file. It holds GIANTS STATE 2 (3b7f2dd9, pushed at 7:37 PM MT over main fc03d98d and not handed in: T35 landed while its whole test ran, and I stopped that run).
+
+### Why
+
+- STATED by the sheets' painter (7:15 PM MT; the mapper's O847) and by the lead (7:43 PM MT): GIANTS STATE e67a93fb is not taken: it added ten JPEG proof sheets of 3.2 to 7.7 MB, over the proof rule's 3 MB a file, and an mp4 of 13,917,549 bytes. The lead's word: the ten sheets under the rule, the mp4 out of the tree and with the report's mail, the branch over the landed main.
+- MEASURED after the merge of main: T35 made the committed `replays/la1-1-none-seed-0.json` anew (data set 4477112bf688, 40,863 steps; my pictures were of data set 850ac3a4f170, 41,603 steps) and packed la1 again. Every moment of my proof moved, so the pictures "of the committed replay" were of a replay main no longer holds. I made them again.
+
+### What the rev holds (four proof scripts, proof pictures, three recipes; no painter, part, key, frame, pack or test file changed since 044c15cb)
+
+- `src/world/bodies/big/dev/window-proof.py`: the three windows' stills side by side at the largest of 100, 90, 80, 70, 60, 50 percent of their size at which the sheet is at most 3 MB at quality 92; the name says the percent. All 7 sheets are at 90 percent, 5268x2332, 2.74 to 2.93 MB. They are the capture agent's rides of main fc03d98d, not made again on the landed main.
+- The three parts' `level-proof.py`: a strip over 3 MB is laid as the fewest sheets of whole rows that each fit, named `sheet 1 of n`, at 200 percent as before; `film()` lays a film over 3 MB under the run's folder of out/, not in proof/, and says its path, bytes and sha256.
+- The wide pictures, the strips and the states of the three bodies, made again on this tree (the committed replay of T35, the committed packs). The three RECIPE.md say the steps.
+- Out of the tree: the four films of the attacks (each over 3 MB) and the clip `entry then the first Breaker Charge` of my ride of main b636686e (the Charge's film of the committed replay now holds the whole entry before the tell).
+
+### MEASURED on the tree of 27b98a4c
+
+- `nice -n 15 node src/world/bodies/big/dev/proof.mjs --only captain`: the first try ended with 1 after 37 seconds (`the big bodies page did not start: no error was given`; cause UNKNOWN, it was the first run after the merge); the same command again: exit 0 in 4.8 minutes, 0 lines TO SEE. `--only giant,ogre`: exit 0 in 14.6 minutes, 0 lines TO SEE. Beside it `still.mjs --fight 1 --moment tell:smash:0.85 --nth seen --clip 5 --lead 1`: exit 0 in 13.8 minutes. `still.mjs --fight 1 --moment entry::0.12 --windows wide`: exit 0 in 1.4 minutes. `state.mjs`: exit 0 in 2.1 minutes, 6 stills; `state-proof.py`: exit 0. After `film()` was written, each part's `level-proof.py` again on those runs (the giant, the Ogre's Charge, Smash and entry, the Captain): exit 0 each.
+- The moments on the landed replay: the giant's Giant Hook tell, step 18679; the Ogre's Breaker Charge tell, step 38984, and his Overhead Smash tell, step 39295; the Captain's Heavy Cleave tell, step 6265 (each the first such tell at which the body stands whole inside the wide window with the knight not over it, by the script's test); the Ogre's entry 7 ticks in, step 38865. No clip holds a step with a panel of the game open (on the replay before: 38 and 62 steps of the Ogre's two).
+- The strips: the giant's one sheet (2.47 MB); the Ogre's Charge 4 sheets (2.12, 2.09, 2.09, 0.50 MB), his Smash 3 (2.26, 2.29, 1.65 MB); the Captain's 4 (1.90, 2.03, 2.03, 1.06 MB: the Rally follows the Cleave at once and the strip holds both).
+- Frozen and hit under `reduced`: the giant at steps 19268 and 18468, the Ogre 39194 and 38894, the Captain 10486 and 6232.
+- The four films, each 5 seconds at 1920x1080, under out/ and with this rev's mail: the giant's Hook 3,874,466 bytes (sha256 a4e58547…), the Ogre's Charge 7,076,150 (e1492121…), his Smash 5,968,497 (c16704b8…), the Captain's Cleave 13,668,528 (603a2694…). The whole sha256 are in the three RECIPE.md.
+- Against WORLD 15 (c3de8df6), in my folders: 55 files added or changed, the largest 2,934,846 bytes; none over 3 MB. Files over 3 MB left in my three proof/ folders: 3, each on main with the same bytes and not touched by this rev: `Siege-Breaker Ogre every key alone at 400 percent of the wide window - 5748x7568.jpg` (3,209,699), `Siege-Breaker Ogre kept keys beside the approved EN4-1 Ogre - 5580x6194.jpg` (3,535,961), `Giant Boar Raider kept keys beside the approved EN3 giant - 4620x3820.png` (11,114,823). The first came out 3,209,609 bytes on this tree and is left as on main; the other five `every key alone` pictures are this tree's (against the committed: the largest difference 9 of 255, 229 of 1,311,786 pixels over 3 in the one I counted; la1 was packed again on main).
+- I looked at every picture the runs changed (the wide sheets, the close looks, the strips' sheets, the states, the entry): rows whole, none cut through a picture.
+- The whole test, `nice -n 15 npm test`, alone, on 27b98a4c: 8:18 to 8:38 PM MT, exit 0, 20.0 minutes: 746 files passed of 746; 11,263 tests passed, 1 expected fail, 50 skipped, 9 todo. Before it: posix_fadvise DONTNEED on the tree, .git and node_modules and one read of them (the cure of GIANTS STATE, no byte touched).
+
+### TO SEE on the landed replay, as the game draws it
+
+- The giant's Hook tell still: he is white whole in the hit flash, and the knight's horse stands over his shoulder.
+- The Ogre's Charge tell still: a ring of the knight's lies over his legs. His Smash tell still: the knight stands at his head, a number of the game over it.
+- The Captain's arrival (step 5551): he stands at the wide window's top right corner, past its edge and under the top strip; the picture `arriving wide` shows the strip and an edge of him, NOT his arrival. On the last sheet of his strip he walks under the top strip's panels. Both are the top strip's question, with the manager through the lead (O845).
+
+### The lead's question on the clip, and my pick
+
+No line of the kit that I found lets a clip of that size in or names a size for a film (searched: kit/*.md for `3 MB` and `mp4`; kit/00, kit/03, kit/06 and kit/shared for clip, video or film beside proof, commit, size or attach). So the Captain's film is out, by the lead's word. PICK, mine, to be ruled: the same for every film over 3 MB (three more, 3.87 to 7.08 MB), since the rule is "a file" as the sheets' painter states it. If the lead wants the smaller films in the tree, `film()` takes one number. On main today under another part: `assets-src/body-la1-gargoyle-hound/proof/…with their attacks 5 seconds - 1920x1080.mp4`, 9,847,331 bytes (not mine).
+
+### What stays of my older rides (the mapper's O394)
+
+- The clip `entry then the first Breaker Charge`: out of the tree with this rev.
+- The two pictures named `Work In Progress` stay: each carries its ride in its name (`my own ride of WORLD 5 86378726`); they are records of what I saw on that ride (the knight over the Ogre at the first Smash's tell; the Quake Stomp's tell beside its strike).
+
+### Handed to the sheets' painter (the mapper's O695, O392, O847)
+
+GIANTS STATE cc3c84ad was handed to /root/sheets_builder with e67a93fb right after 7:06 PM MT and not taken (the sheets' sizes). This rev goes to it with this report's sha, one line.
+
+### NOT DONE
+
+- The iPad's and the two phones' pictures on the landed main: they are the capture agent's rides of main fc03d98d. No frozen or hit still there; the Warcry, the Rally and a second Ogre loop there; R12 is not mine; no tightening of the giants' top until the bar's place is ruled.
+- The three files over 3 MB that are on main (named above) are not made again. My pick: leave them; say if they should be cut.
+- Every landing that makes the committed replay anew moves these moments again. My pick: the proof is made again only with a rev that changes a body, and RECIPE.md names the main each picture is of.
+- FALLBACK (whole painted keys with squash and tilt by code, kit/03) stays open until Brandon names the account's plan; nothing is built on it.
+- Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+### Takes
+
+None in this rev. Giant Boar Raider 24, Siege-Breaker Ogre 23, Ironclad Captain 15, as before.
+
 ## Dec 3, 2026, GIANTS STATE (each big body frozen and hit under reduced flashing, in the level; the proof cut to the wide window; the iPad and the two phones on the capture agent's rides; branch agent/world-giants)
 
 Start: 2:32 AM MT. Written at 7:06 PM MT (994 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said. The code of this rev is cc3c84ad (it holds main fc03d98d); this report is the commit after it and changes no other file.
