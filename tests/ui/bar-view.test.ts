@@ -35,6 +35,8 @@ const ease = ticksOf(data.number('boss_camera_ease_s'));
 const at = (tick: number, onHand: number | null, done: number[]): State =>
   ({ clock: { tick }, boss: onHand === null ? null : { fight: onHand }, fightsDone: done, meta: { start: { level } } }) as unknown as State;
 const allDone = fights.map((_, i) => i);
+/** The kind of the level's first bar, by the rule itself; that it is no lord's is tried below. */
+const FIRST = barKindOf(fights[0]!);
 const beforeLast = allDone.slice(0, fights.length - 1);
 
 describe('the bar\'s view rule, handed out', () => {
@@ -44,27 +46,28 @@ describe('the bar\'s view rule, handed out', () => {
   }, RIDES_LOOP_MS);
 
   it('tells nothing while the bar ahead is the kind told, and nothing with a fight on hand', () => {
-    // A lord's level: more than one fight, the first plain, the last the lord's and captioned.
+    // A lord's level: more than one fight, the first of another kind (FIRST), the last the lord's and captioned.
     expect(fights.length).toBeGreaterThan(1);
-    expect(barKindOf(fights[0]!)).toBe('bar');
+    expect(FIRST).not.toBe('captioned');
+    expect(beforeLast.every((i) => barKindOf(fights[i]!) === FIRST)).toBe(true);
     expect(fights[fights.length - 1]!.row.lord).toBe(true);
     expect(barKindOf(fights[fights.length - 1]!)).toBe('captioned');
     const memo = barMemoAtStart(fights);
     expect(barOwedNow(memo, at(0, null, []), data)).toBeNull();
-    expect(memo).toEqual({ told: 'bar', owedSince: null });
-    // The last fight on hand while the plain bar's number is told: owed, and not sent in a fight; the wait begins anew after it.
-    const waiting: BarMemo = { told: 'bar', owedSince: 0 };
+    expect(memo).toEqual({ told: FIRST, owedSince: null });
+    // The last fight on hand while the first bar's number is told: owed, and not sent in a fight; the wait begins anew after it.
+    const waiting: BarMemo = { told: FIRST, owedSince: 0 };
     expect(barOwedNow(waiting, at(ease * 2, fights.length - 1, beforeLast), data)).toBeNull();
-    expect(waiting).toEqual({ told: 'bar', owedSince: null });
+    expect(waiting).toEqual({ told: FIRST, owedSince: null });
   }, RIDES_LOOP_MS);
 
   it('tells the kind ahead once, when the camera\'s way back is over, and writes its memo', () => {
     const memo = barMemoAtStart(fights);
     const from = ease; // any tick: the wait is counted from the first step that owes
     expect(barOwedNow(memo, at(from, null, beforeLast), data)).toBeNull();
-    expect(memo).toEqual({ told: 'bar', owedSince: from });
+    expect(memo).toEqual({ told: FIRST, owedSince: from });
     for (let tick = from + 1; tick <= from + ease; tick++) expect(barOwedNow(memo, at(tick, null, beforeLast), data)).toBeNull();
-    expect(memo).toEqual({ told: 'bar', owedSince: from });
+    expect(memo).toEqual({ told: FIRST, owedSince: from });
     expect(barOwedNow(memo, at(from + ease + 1, null, beforeLast), data)).toBe('captioned');
     expect(memo).toEqual({ told: 'captioned', owedSince: null });
     // And no more: through the last fight and the level's clear.
