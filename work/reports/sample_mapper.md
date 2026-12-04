@@ -6,7 +6,7 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## The grace stands in a Freeze: eight cases of the Glamour's tests turned, the Formation's bracket asks the frame's one reading (Dec 4, 2026, 1:55 PM MT)
+## The grace stands in a Freeze: eight cases of the Glamour's tests turned, the Formation's bracket asks the frame's one reading (Dec 4, 2026, 1:54 PM MT)
 
 Branch agent/land-rules-grace, over the enemies' origin/agent/enemies-grace (88acbfb8, then 7394e40b merged).
 The order is the lead's of 1:19 PM MT (STATED): BUILD-57 10 (c), "a tick a body is held (a Freeze, a stun)
