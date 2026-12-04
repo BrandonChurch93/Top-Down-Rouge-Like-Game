@@ -180,6 +180,37 @@ describe('card S1, Swoop (l.429 to l.437)', () => {
     expect(f.body.pos.y).toBeCloseTo(s.y0 + ((s.y1 - s.y0) / length) * inside_, 9);
   });
 
+  it('died out of the view (BUILD-57 point 3 (d), \"A BOSS\'S DEATH IS SEEN WHOLE\": a tick of a status kills it in the wind-up): the role sets it where it is next seen, in the air over its shadow\'s place inside the ring, a target again, before the frame lays the pile; in the view it dies where it is', () => {
+    const f = fixture();
+    swoop(f);
+    // Some ticks into the wind-up: the shadow is on its way to the lane's start.
+    ticks(f, 3);
+    expect(own(f)).toMatchObject({ phase: 'tell', attack: 'swoop', air: 'out' });
+    expect(f.body.targetable).toBe(false);
+    const shadow = { ...f.body.pos };
+    const ring = f.fight.ring!;
+    expect(Math.hypot(shadow.x - ring.x, shadow.y - ring.y)).toBeLessThanOrEqual(ring.r - f.body.radius + NEAR);
+    f.role.died!(f.state, f.ctx, f.fight, f.body);
+    // Its shadow's place: no step. Seen there, in the air, a target again.
+    expect(f.body.pos).toEqual(shadow);
+    expect(own(f).air).toBe('air');
+    expect(f.body.targetable).toBe(true);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+
+    // In the view (the dive): nothing of where or how it is seen moves.
+    const g = fixture();
+    swoop(g);
+    untilPhase(g, 'strike', 'swoop');
+    tick(g);
+    const there = { ...g.body.pos };
+    const air = own(g).air;
+    expect(g.body.targetable).toBe(true);
+    g.role.died!(g.state, g.ctx, g.fight, g.body);
+    expect(g.body.pos).toEqual(there);
+    expect(own(g).air).toBe(air);
+    expect(g.body.targetable).toBe(true);
+  });
+
   it('dives the lane at skylord.swoop.pace_L_per_s: the lane\'s leading part hurts, Heavy, and nothing behind or beside it', () => {
     const f = fixture();
     const { h } = swoop(f);

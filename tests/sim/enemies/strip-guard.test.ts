@@ -7,8 +7,8 @@
 // its name; the places are the test's own geometry, made of the card's range and the body's radius.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
-import { setViewBase } from '../../../src/sim/contract/index';
-import type { Enemy } from '../../../src/sim/contract/index';
+import { hudOverGround, setViewBase } from '../../../src/sim/contract/index';
+import type { Enemy, HudRect } from '../../../src/sim/contract/index';
 import { bodyId } from '../../../src/sim/enemies/bodies';
 import type { Laid } from '../../../src/sim/enemies/frame';
 import { hostOf } from '../../../src/sim/enemies/index';
@@ -158,5 +158,70 @@ describe('the hands\' guard: a hand\'s card that would hurt does not begin under
     setViewBase(bed.state, v.base.w, v.base.h, 0);
     bed.step(snapWatch(bed), () => { hit = hit || told(bed, e); });
     expect(hit).toBe(true);
+  });
+});
+
+// The HUD's parts over the field (R82: the contract's `hudOverGround(state)`, the rectangles on the ground
+// now; the manager's BUILD-44, 2 and the lead's mail of Dec 4, 2026, 3:35 AM MT: "your guard reads"). The
+// guard takes every member and reads no name; the strip stays `base.hudTop`'s.
+
+/** One part of the HUD laid in the window so that it lies `into` L into the body's box from the box's corner `side` (-1 its left, 1 its right), and as tall and as wide as the box. */
+function part(bed: Bed, e: Enemy, name: string, side: -1 | 1, into: number): HudRect {
+  const v = bed.state.view;
+  const size = e.radius + e.radius;
+  const x = side < 0 ? e.pos.x - e.radius - size + into : e.pos.x + e.radius - into;
+  const y = e.pos.y - e.radius;
+  return { part: name, x: (x - (v.x - v.w / 2)) / v.zoom, y: (y - (v.y - v.h / 2)) / v.zoom, w: size / v.zoom, h: size / v.zoom };
+}
+
+/** The window with no strip and these parts over the field. */
+function over(bed: Bed, parts: HudRect[]): void {
+  const v = bed.state.view;
+  setViewBase(bed.state, v.base.w, v.base.h, 0, parts);
+  expect(hudOverGround(bed.state).length).toBe(parts.length);
+}
+
+describe('the guard under the HUD\'s parts over the field (R82, hudOverGround; l.37)', () => {
+  it('the crowd\'s: a body with a part of its box under any rectangle the contract hands begins no card, whatever the part\'s name; the rectangle gone, it begins on the next tick', () => {
+    for (const name of ['relics', 'weapons', 'a part named later']) {
+      for (const side of [-1, 1] as const) {
+        const bed = makeBed();
+        const e = above(bed);
+        over(bed, [part(bed, e, name, side, e.radius)]);
+        const watch = watchOf(bed);
+        expect(begins(bed, e, watch + watch), `${name}, side ${side}`).toBe(-1);
+        expect(hazardsOf(bed, e)).toEqual([]);
+        expect(e.gone).toBe(false);
+        over(bed, []);
+        expect(begins(bed, e, watch), `${name}, side ${side}, the part gone`).toBe(0);
+      }
+    }
+  });
+
+  it('the control: rectangles that lie beside the body\'s box and not over it (one a body\'s radius off each side) bind nothing: it begins on the tick a body with no HUD begins', () => {
+    const plain = makeBed();
+    const a = above(plain);
+    const at = begins(plain, a, watchOf(plain));
+    expect(at).toBeGreaterThanOrEqual(0);
+    const bed = makeBed();
+    const e = above(bed);
+    over(bed, [part(bed, e, 'relics', -1, -e.radius), part(bed, e, 'weapons', 1, -e.radius)]);
+    expect(begins(bed, e, watchOf(bed))).toBe(at);
+  });
+
+  it('the hands\': Host.place refuses a card that would hurt under a rectangle, and Host.clear says no to a body that holds its place there; a card that lays nothing that hurts is not bound', () => {
+    const bed = makeBed();
+    const e = snapper(bed);
+    const host = hostOf(bed.state, bed.ctx);
+    const from = bed.state.clock.tick + bed.ctx.ticks(num(SNAP, 'tell_s'));
+    const hurts: Laid[] = [{ shape: { kind: 'circle', x: e.pos.x, y: e.pos.y, r: e.radius }, from, to: from + 1 }];
+    over(bed, [part(bed, e, 'relics', 1, e.radius)]);
+    expect(host.place!(e, () => hurts)).toBe(false);
+    expect(e.ai['place']).toBeUndefined();
+    expect(host.place!(e, () => [])).toBe(true);
+    expect(host.clear!(e, hurts)).toBe(false);
+    expect(host.clear!(e, [])).toBe(true);
+    over(bed, []);
+    expect(host.clear!(e, hurts)).toBe(true);
   });
 });

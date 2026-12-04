@@ -1,0 +1,426 @@
+{
+ "tree": "TREE: f521734dfbee2e31fbbe865cf3302702059ac02a, no uncommitted file of src/ or assets-src/",
+ "card": "Shield Shove, Heavy Shieldbearer",
+ "reach_L": 0.9,
+ "angle_deg": 70,
+ "pxPerL": 80,
+ "bodyPx": 84.0,
+ "keyScale": 0.17684210526315788,
+ "shieldByEye": {
+  "windup-3": [
+   [
+    517,
+    255
+   ],
+   [
+    632,
+    198
+   ],
+   [
+    648,
+    208
+   ],
+   [
+    718,
+    462
+   ],
+   [
+    712,
+    478
+   ],
+   [
+    628,
+    518
+   ],
+   [
+    612,
+    508
+   ]
+  ],
+  "strike-1": [
+   [
+    627,
+    205
+   ],
+   [
+    728,
+    172
+   ],
+   [
+    742,
+    180
+   ],
+   [
+    788,
+    448
+   ],
+   [
+    784,
+    465
+   ],
+   [
+    712,
+    502
+   ],
+   [
+    700,
+    492
+   ],
+   [
+    626,
+    240
+   ]
+  ],
+  "strike-2": [
+   [
+    770,
+    150
+   ],
+   [
+    805,
+    135
+   ],
+   [
+    872,
+    128
+   ],
+   [
+    884,
+    140
+   ],
+   [
+    916,
+    420
+   ],
+   [
+    912,
+    436
+   ],
+   [
+    848,
+    478
+   ],
+   [
+    808,
+    474
+   ],
+   [
+    770,
+    195
+   ]
+  ],
+  "strike-3": [
+   [
+    820,
+    182
+   ],
+   [
+    850,
+    170
+   ],
+   [
+    908,
+    158
+   ],
+   [
+    918,
+    165
+   ],
+   [
+    928,
+    430
+   ],
+   [
+    924,
+    448
+   ],
+   [
+    856,
+    492
+   ],
+   [
+    822,
+    482
+   ]
+  ]
+ },
+ "turns": [
+  -45,
+  -20,
+  0,
+  20,
+  45
+ ],
+ "floors": {
+  "palest": {
+   "right": {
+    "windup-3": {
+     "shieldPx": 1095,
+     "insidePx": 22,
+     "share": 0.02009132420091324,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.44375,
+     "nearEdge_L": 0.01875,
+     "lowestOverTheFeet_L": 0.19375,
+     "byTurn": {
+      "-45": 0.8821917808219178,
+      "-20": 0.2785388127853881,
+      "0": 0.02009132420091324,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-1": {
+     "shieldPx": 1039,
+     "insidePx": 121,
+     "share": 0.11645813282001925,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.59375,
+     "nearEdge_L": 0.25625,
+     "lowestOverTheFeet_L": 0.21875,
+     "byTurn": {
+      "-45": 0.8344562078922041,
+      "-20": 0.5168431183830606,
+      "0": 0.11645813282001925,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-2": {
+     "shieldPx": 1174,
+     "insidePx": 213,
+     "share": 0.18143100511073254,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.88125,
+     "nearEdge_L": 0.56875,
+     "lowestOverTheFeet_L": 0.28125,
+     "byTurn": {
+      "-45": 0.2580919931856899,
+      "-20": 0.2580919931856899,
+      "0": 0.18143100511073254,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-3": {
+     "shieldPx": 1000,
+     "insidePx": 209,
+     "share": 0.209,
+     "shareAlongTheFacingAlone": 0.978,
+     "farEdge_L": 0.90625,
+     "nearEdge_L": 0.68125,
+     "lowestOverTheFeet_L": 0.24375,
+     "byTurn": {
+      "-45": 0.234,
+      "-20": 0.234,
+      "0": 0.209,
+      "20": 0.0,
+      "45": 0.0
+     }
+    }
+   },
+   "left": {
+    "windup-3": {
+     "shieldPx": 1095,
+     "insidePx": 22,
+     "share": 0.02009132420091324,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.44375,
+     "nearEdge_L": 0.01875,
+     "lowestOverTheFeet_L": 0.19375,
+     "byTurn": {
+      "-45": 0.8821917808219178,
+      "-20": 0.2785388127853881,
+      "0": 0.02009132420091324,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-1": {
+     "shieldPx": 1039,
+     "insidePx": 121,
+     "share": 0.11645813282001925,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.59375,
+     "nearEdge_L": 0.25625,
+     "lowestOverTheFeet_L": 0.21875,
+     "byTurn": {
+      "-45": 0.8344562078922041,
+      "-20": 0.5168431183830606,
+      "0": 0.11645813282001925,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-2": {
+     "shieldPx": 1174,
+     "insidePx": 213,
+     "share": 0.18143100511073254,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.88125,
+     "nearEdge_L": 0.56875,
+     "lowestOverTheFeet_L": 0.28125,
+     "byTurn": {
+      "-45": 0.2580919931856899,
+      "-20": 0.2580919931856899,
+      "0": 0.18143100511073254,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-3": {
+     "shieldPx": 1000,
+     "insidePx": 209,
+     "share": 0.209,
+     "shareAlongTheFacingAlone": 0.978,
+     "farEdge_L": 0.90625,
+     "nearEdge_L": 0.68125,
+     "lowestOverTheFeet_L": 0.24375,
+     "byTurn": {
+      "-45": 0.234,
+      "-20": 0.234,
+      "0": 0.209,
+      "20": 0.0,
+      "45": 0.0
+     }
+    }
+   }
+  },
+  "darkest": {
+   "right": {
+    "windup-3": {
+     "shieldPx": 1095,
+     "insidePx": 22,
+     "share": 0.02009132420091324,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.44375,
+     "nearEdge_L": 0.01875,
+     "lowestOverTheFeet_L": 0.19375,
+     "byTurn": {
+      "-45": 0.8821917808219178,
+      "-20": 0.2785388127853881,
+      "0": 0.02009132420091324,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-1": {
+     "shieldPx": 1039,
+     "insidePx": 121,
+     "share": 0.11645813282001925,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.59375,
+     "nearEdge_L": 0.25625,
+     "lowestOverTheFeet_L": 0.21875,
+     "byTurn": {
+      "-45": 0.8344562078922041,
+      "-20": 0.5168431183830606,
+      "0": 0.11645813282001925,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-2": {
+     "shieldPx": 1174,
+     "insidePx": 213,
+     "share": 0.18143100511073254,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.88125,
+     "nearEdge_L": 0.56875,
+     "lowestOverTheFeet_L": 0.28125,
+     "byTurn": {
+      "-45": 0.2580919931856899,
+      "-20": 0.2580919931856899,
+      "0": 0.18143100511073254,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-3": {
+     "shieldPx": 1000,
+     "insidePx": 209,
+     "share": 0.209,
+     "shareAlongTheFacingAlone": 0.978,
+     "farEdge_L": 0.90625,
+     "nearEdge_L": 0.68125,
+     "lowestOverTheFeet_L": 0.24375,
+     "byTurn": {
+      "-45": 0.234,
+      "-20": 0.234,
+      "0": 0.209,
+      "20": 0.0,
+      "45": 0.0
+     }
+    }
+   },
+   "left": {
+    "windup-3": {
+     "shieldPx": 1095,
+     "insidePx": 22,
+     "share": 0.02009132420091324,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.44375,
+     "nearEdge_L": 0.01875,
+     "lowestOverTheFeet_L": 0.19375,
+     "byTurn": {
+      "-45": 0.8821917808219178,
+      "-20": 0.2785388127853881,
+      "0": 0.02009132420091324,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-1": {
+     "shieldPx": 1039,
+     "insidePx": 121,
+     "share": 0.11645813282001925,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.59375,
+     "nearEdge_L": 0.25625,
+     "lowestOverTheFeet_L": 0.21875,
+     "byTurn": {
+      "-45": 0.8344562078922041,
+      "-20": 0.5168431183830606,
+      "0": 0.11645813282001925,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-2": {
+     "shieldPx": 1174,
+     "insidePx": 213,
+     "share": 0.18143100511073254,
+     "shareAlongTheFacingAlone": 1.0,
+     "farEdge_L": 0.88125,
+     "nearEdge_L": 0.56875,
+     "lowestOverTheFeet_L": 0.28125,
+     "byTurn": {
+      "-45": 0.2580919931856899,
+      "-20": 0.2580919931856899,
+      "0": 0.18143100511073254,
+      "20": 0.0,
+      "45": 0.0
+     }
+    },
+    "strike-3": {
+     "shieldPx": 1000,
+     "insidePx": 209,
+     "share": 0.209,
+     "shareAlongTheFacingAlone": 0.978,
+     "farEdge_L": 0.90625,
+     "nearEdge_L": 0.68125,
+     "lowestOverTheFeet_L": 0.24375,
+     "byTurn": {
+      "-45": 0.234,
+      "-20": 0.234,
+      "0": 0.209,
+      "20": 0.0,
+      "45": 0.0
+     }
+    }
+   }
+  }
+ },
+ "verdict": "less than half at strike-2 or strike-3",
+ "pairs": 496
+}

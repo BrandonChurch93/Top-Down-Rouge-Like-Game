@@ -9,8 +9,8 @@ import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
 import { mixRgb } from './colour';
-import { iceVeil, layIce, noteBody } from './ice';
-import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
+import { glassStands, iceVeil, layIce, noteBody } from './ice';
+import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, heavyClipTable, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
 export interface FrameFacts { readonly wL: number; readonly hL: number; readonly ax: number; readonly ay: number }
@@ -62,8 +62,10 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   // PICK (game-plan/ENEMIES-animation.md l.32, an Elite is painted `As its regular, plus head or crest`; the
   // lead's word of Dec 3, 2026, 4:32 AM MT): the elite's head is its own layer, cut from each key by code
   // (assets-src/<part>/crest.py), and travels between keys by the tick (clip.ts, travelOf).
-  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, regularClipTable());
-  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.className), elite, veteran: elite && veteran };
+  // A regular of the Heavy row's Size plays the Heavy column of the clip table and is drawn at the Heavy
+  // row's length, whatever its health class (game-plan/BALANCE-feel.md l.244, LR200; plan.ts, bodyOfPlan).
+  const clips = elite ? clipsOf(body, eliteClipTable(), undefined, true, true) : clipsOf(body, body.heavy ? heavyClipTable() : regularClipTable());
+  return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.drawnClass), elite, veteran: elite && veteran };
 }
 
 /** A colour between two (colour.ts): named here too, where its first readers found it. */
@@ -215,8 +217,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // see-through half under the rim and the body, the veil and its other half over them, below.
     const [mx, my] = middleOf(f);
     const bx = item.x + mx * scale * item.facing, by = item.y + my * scale, bw = f.wL * scale, bh = f.hL * scale;
-    const within = frozen && lines !== null;
-    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under');
+    // Under the painted ice (ice.ts, GLASS: the pieces in this painter's book) every held body stands in it:
+    // the cluster behind it, the wash over its own shape, the panes and the row before it.
+    const within = frozen && (lines !== null || glassStands(frames));
+    // the side its back is on: the first pane stands there, away from the face
+    const back = item.facing < 0 ? 1 : -1;
+    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under', frames, back);
     // PICK (game-plan/ENEMIES-elites.md l.20, `a thin steady gold line round the body`): the rim stands while
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.
@@ -267,7 +273,7 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       if (within) {
         const veil = iceVeil();
         lay('flash-', item.x, item.y, veil.rgb, veil.alpha * alpha);
-        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over');
+        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }
   };

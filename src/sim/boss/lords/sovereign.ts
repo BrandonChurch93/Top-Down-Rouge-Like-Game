@@ -12,7 +12,7 @@
 import { sin } from '../../../core/math';
 import type { Ctx, Hazard, Shape, Vec } from '../../contract/index';
 import { classOf } from './cards';
-import { followedBy, frontFoot, heldMarks, hold, holdInRing, laid, lay, layLane, printLane, shield, spend } from './frame';
+import { followedBy, frontFoot, heldMarks, hold, holdInRing, holdMend, laid, lay, layLane, printLane, shield, spend } from './frame';
 import type { CardCtx, Lord, LordCard } from './frame';
 import { TURN, along, bearing, boxRound, dist, gateAngle, head, lane, rad, toWall, wrap } from './geometry';
 import { QUARTER, base, firstLegal, say, steerOf } from './late';
@@ -458,6 +458,19 @@ function crownOfRime(code: string, heading: string): LordCard {
  */
 export const F3_WAIT_SHIELDS: boolean = true;
 
+/**
+ * F3's wait and the knight's health. THE RULING (the manager's mail BUILD-57, Dec 4, 2026, 12:10 PM MT, in
+ * Brandon's place; the lead's mails of 12:17 and 12:24 PM MT): "IN F3'S WAIT THE KNIGHT'S HEALTH DOES NOT MEND
+ * BY TIME, from the end of F3's strike until the tick he stands inside. Nothing else of his changes." "One
+ * switch, on." The lords say it by the contract's word (R110, BossFight.regenHeld; frame.ts, holdMend) and the
+ * rider reads it in rider.regen. It follows the wait and not the shield: with F3_WAIT_SHIELDS off he still
+ * waits, and the health still does not mend. Off: the key is never written.
+ * PICK (the lead's mail of 12:30 PM MT, taken there): what else grows by time in the wait goes on, a spent
+ * shield charge of the Iron Bulwark, the Unbroken Charge's block clock and the armed snares; the ruling
+ * names health alone. To undo: the same key read in the weapons' block clocks.
+ */
+export const F3_WAIT_HOLDS_MEND: boolean = true;
+
 export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord {
   const h = section.cardHeading;
   const rim = measure(h['F3']!, 'Tell', 'L', PLACE.FIRST);
@@ -496,6 +509,10 @@ export function sovereign(_ctx: Ctx, section: LordSection, _kit: LordKit): Lord 
       // drops it at a Rise again and at the next tell; here it falls on the tick the rider stands inside.
       const waits = F3_WAIT_SHIELDS && past && ring.r > rim;
       if (waits !== own.shielded) shield(c, waits);
+      // The knight's health does not mend by time for as long as the wait stands (the ruling above
+      // F3_WAIT_HOLDS_MEND): written from the end of F3's strike while he is outside, taken away on the tick
+      // he stands inside. The frame takes it away at a gate, at the death and at a Rise again.
+      holdMend(c, F3_WAIT_HOLDS_MEND && past && ring.r > rim);
       if (c.own.phase < rimPhase || ring.r <= rim || c.own.step === 'dying') return;
       // F3 has not had its turn yet in the break before it, and has it now in its own tell and strike.
       if (c.own.phase === rimPhase && (c.own.step === 'break' || under)) return;

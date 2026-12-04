@@ -1,0 +1,113 @@
+{
+ "tree": "TREE: cad0b51fe8bb1b2d74afc5e8e33b2c579b3c0f89, with 13 uncommitted file(s) of src/ or assets-src/",
+ "drawnL": 1.35,
+ "planPx": 87.63950892857143,
+ "approvedPx": 88,
+ "still": {
+  "file": "out/work/family/fight0-wide-item.png",
+  "sha256": "a978a926f62c3c8c33f3ead3c6e37f607e2f429634102c5a49c780bf3d334b2a",
+  "replay": "la1-1-none-seed-0",
+  "tick": 18339,
+  "pxPerL": 64.91815476190476,
+  "floorAtPx": [
+   756,
+   712
+  ],
+  "cellPx": [
+   175,
+   142
+  ]
+ },
+ "keysPx": {
+  "kennel-tell-1": [
+   82,
+   78
+  ],
+  "kennel-tell-2": [
+   81,
+   101
+  ],
+  "kennel-tell-3": [
+   101,
+   98
+  ],
+  "kennel-tell-4": [
+   87,
+   84
+  ],
+  "kennel-strike-1": [
+   83,
+   80
+  ],
+  "kennel-strike-2": [
+   77,
+   76
+  ],
+  "kennel-strike-3": [
+   103,
+   87
+  ],
+  "kennel-strike-4": [
+   79,
+   89
+  ],
+  "kennel-recovery-1": [
+   84,
+   87
+  ],
+  "kennel-recovery-2": [
+   78,
+   83
+  ],
+  "kennel-recovery-3": [
+   88,
+   82
+  ],
+  "lash-tell-1": [
+   92,
+   87
+  ],
+  "lash-tell-2": [
+   104,
+   112
+  ],
+  "lash-tell-3": [
+   91,
+   126
+  ],
+  "lash-tell-4": [
+   92,
+   102
+  ],
+  "lash-strike-1": [
+   103,
+   84
+  ],
+  "lash-strike-2": [
+   116,
+   78
+  ],
+  "lash-strike-3": [
+   96,
+   96
+  ],
+  "lash-strike-4": [
+   81,
+   85
+  ],
+  "lash-recovery-1": [
+   67,
+   76
+  ],
+  "lash-recovery-2": [
+   68,
+   79
+  ],
+  "lash-recovery-3": [
+   68,
+   75
+  ]
+ },
+ "sheet": "Dusk Knight - Work In Progress - Houndmaster cut keys of the Kennel Call and the Chain-Collar Lash at the game size on land 1's painted floor beside EN3-2, 100 percent and 300 - 2739x3966.jpg",
+ "bytes": 2947653
+}
