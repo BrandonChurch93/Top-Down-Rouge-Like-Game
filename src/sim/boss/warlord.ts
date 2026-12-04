@@ -1461,7 +1461,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
       if (own.phase === 'start') return;
       const mine = enemyById(state, fight.enemyId);
       if (!mine || mine.gone) return;
-      if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
+      if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt, hit);
       // The standard sums damage, a tick's as a weapon's (BUILD-57 point 4 (b): "STANDS AS BUILT where a
       // card sums damage").
       if (body.id === own.standard) tend(state, ctx, fight, mine, false);

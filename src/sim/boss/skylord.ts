@@ -1474,7 +1474,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
     hit(state, ctx, fight, body, dealt, hit) {
       const own = skylordOwn(fight);
       if (own.phase === 'start') return;
-      if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt);
+      if (body.id === fight.enemyId) return bt.hit(state, ctx, fight, body, dealt, hit);
       const mine = state.enemies.find((e) => e.id === fight.enemyId);
       const block = own.blocks.find((b) => b.part === body.id) ?? own.blocks.find((b) => blockDist(b, body.pos) <= b.r);
       if (!mine || !block) return;

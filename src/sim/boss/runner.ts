@@ -1270,7 +1270,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
      * behind it" (runner.spill_every_share), the land's own pouches and coins (LR91). The fifths are counted
      * as whole parts of its health, so that no rounding of the share loses one.
      */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const kit = kitFor(state, ctx);
       const own = runnerOwn(fight);
       if (body.id !== fight.enemyId) return;
@@ -1281,7 +1281,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         spill(state, ctx, fight, body, kit.spill.pouches, kit.spill.coins);
       }
       // The land's signature hears every hit that leaves it alive (beat.ts).
-      if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt);
+      if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt, hit);
     },
   }, { caltrop: 'R1', flick: 'R2', gore: 'R3', cart: 'R4' });
 }

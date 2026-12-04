@@ -1124,10 +1124,10 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     },
 
     /** A hit on the Marksman's own body goes to its signature's `hit` (beat.ts). */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const own = marksmanOwn(fight);
       if (own.phase === 'start') return;
-      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt);
+      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt, hit);
     },
   }, { fan: 'M1', burst: 'M2', fallback: 'M3', wall: 'M4' });
 }
