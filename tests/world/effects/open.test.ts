@@ -236,18 +236,13 @@ describe("the Censer's circle of smoke", () => {
     }
     expect(smoke(0, 0)[0]!.sx).toBeCloseTo((R_SMOKE * 1.85 * settingNumbers('w_censer_radius_L')[0]!) / R_SMOKE, 12);
   });
-  it('its picture is the smoke inside the rim, parted: no circle about the knight is painted the whole way round, and it ends inside the circle of the rules (cut.py)', () => {
-    const w = censerPieces.wisps;
-    expect(censerPart.frames.map((f) => f.name)).toContain(CENSER_FRAME.split('/')[1]);
-    expect(w.endPx).toBeLessThan(censerPieces.rimPx);
-    expect(w.puffs).toBeGreaterThan(1);
-    expect(w.gapsDeg.length).toBe(w.puffs);
-    expect(w.gapDeg).toBeGreaterThan(0);
-    expect(w.mostOfARoundPainted).toBeLessThan(1);
-    // the paint's box lies inside the cut's end about the canvas's middle
-    const [x0, y0, x1, y1] = censerPieces.pieces.wisps.paintBox as [number, number, number, number];
-    const mid = censerPieces.canvas / 2;
-    for (const v of [mid - x0, mid - y0, x1 - mid, y1 - mid]) expect(v).toBeLessThanOrEqual(w.endPx);
+  it('its picture is the curls that draw the reach (BUILD-37 4): the frame is in the part, and the first take with its closed rim and the wisps cut from it are in the pack no more (measured on the pixels in censer-curls.test.ts)', () => {
+    const names = censerPart.frames.map((f) => f.name);
+    expect(CENSER_FRAME).toBe(`${CENSER_PART}/curls`);
+    expect(names).toContain('curls');
+    expect(names).not.toContain('smoke');
+    expect(names).not.toContain('wisps');
+    expect(censerPieces.curls.curls).toBeGreaterThan(1);
   });
   it('stands at its share under the plan\'s most for a ground effect on the tick of its damage and at its rest share before the next, never fainter between', () => {
     const sum = (l: Laid[]): number => l.reduce((a, p) => a + p.alpha, 0);
