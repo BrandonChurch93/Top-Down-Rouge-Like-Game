@@ -49,6 +49,7 @@
 //   no route. Held here by the straight line only (see `beat`); a route round live marks waits for a rule.
 import { hypot } from '../../core/math';
 import type { BossFight, Ctx, Json, Shape, Vec } from '../contract/index';
+import { sayBeat, sayMoment } from './beats';
 import { angleTo, laySignOwn, signOwn, tellSeconds } from './role';
 import type { BeatEnd, Signature } from './role';
 import { warlordOwn } from './warlord';
@@ -147,6 +148,10 @@ export function emptyBankClapper(): Signature<WarlordSeams> {
           marks.push({ shape: { kind: 'circle', x: empty.x, y: empty.y, r: range }, class: null });
         }
         own.tolls += 1;
+        // The toll's tell (l.140): the beat lays no hazard (its marks hurt nothing), so the looking of
+        // beats.ts sees none and this file says it (the seam of beats.ts, rule 2). A beat of no danger mark
+        // always fits (beat.ts, fits), so it is laid on this tick, and goes live as beat.ts lays it.
+        sayBeat(ctx, body, EMPTY_BANK_CLAPPER, 'none', 'tell', body.pos, state.clock.tick + ctx.ticks(tellSeconds(ctx.data, bag, tellS)));
         return {
           name: EMPTY_BANK_CLAPPER,
           marks,
@@ -199,7 +204,7 @@ export function emptyBankClapper(): Signature<WarlordSeams> {
        * shows while the window is open.
        * PICK (rule 2 "inside the approach circle" does not say whose the circle's own line is): the line is inside.
        */
-      rung(state, ctx, fight) {
+      rung(state, ctx, fight, body) {
         const own = clapperOwn(fight);
         if (own.rung || state.clock.tick >= own.window) return false;
         const banks = bankPlaces(ctx, fight);
@@ -207,6 +212,9 @@ export function emptyBankClapper(): Signature<WarlordSeams> {
         const away = hypot(state.rider.pos.x - empty.x, state.rider.pos.y - empty.y);
         if (away > ctx.data.number('bellcaptain.clapper.range_L')) return false;
         own.rung = true;
+        // "the rider hits the clapper of the empty bank inside its 2.0 s window" (game-plan/sound/cues.tsv,
+        // B146): the tick the hit counts.
+        sayMoment(ctx, body, 'B146');
         return true;
       },
     },

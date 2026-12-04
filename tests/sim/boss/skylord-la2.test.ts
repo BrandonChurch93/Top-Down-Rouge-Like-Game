@@ -14,7 +14,8 @@ import { BARE_WING_VOLLEY, BARE_WING_VOLLEY_KEY, bareWingVolley, volleyOwn } fro
 import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
 import { at, inside, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { radians } from './helpers';
+import { momentOf, moments, radians } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<SkylordKit>;
 type Capsule = { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number };
@@ -419,5 +420,41 @@ describe('the role with no signature handed in is unchanged', () => {
     const second = log.map(key).lastIndexOf(':perch');
     expect(withIt.map(key).filter((_, k) => k !== second)).toEqual(log.map(key).filter((_, k) => k !== second));
     expect(key(withIt[second]!)).toBe(`${BARE_WING_VOLLEY}:beat`);
+  });
+});
+
+describe('Bare-Wing Volley, its moment said (src/sim/boss/beats.ts, rule 3 of the seam)', () => {
+  const bag = (o: Owl) => skylordOwn(o.f.fight);
+  const inBeat = (o: Owl) => bag(o).phase === 'beat' && bag(o).attack === BARE_WING_VOLLEY;
+  const quills = (o: Owl) => standing(o.f).filter((h) => h.attack === BARE_WING_VOLLEY);
+  /** The moment the data keys to the Owl whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (o: Owl, words: RegExp) => momentOf(o.f as unknown as BossFixture, words);
+  const saidAt = (o: Owl, moment: string) => moments(o.f as unknown as BossFixture, moment).map((m) => m.tick);
+
+  it('the quills fly: said once a volley, on the tick the lines go live, not in the rattle and not again while they fly or the wing is stripped', () => {
+    const o = owl();
+    const fly = cue(o, /quills streak down their lines/);
+    until(o.f, () => inBeat(o), 'the volley');
+    until(o.f, () => {
+      if (quills(o).some((h) => h.phase === 'live')) return true;
+      expect(saidAt(o, fly)).toEqual([]);
+      return false;
+    }, 'the quills fly');
+    const flew = o.f.state.clock.tick;
+    expect(saidAt(o, fly)).toEqual([flew]);
+    until(o.f, () => !inBeat(o), 'the volley ends');
+    expect(saidAt(o, fly)).toEqual([flew]);
+    // The next loop's volley says it again, once.
+    until(o.f, () => inBeat(o), 'the next volley');
+    until(o.f, () => quills(o).some((h) => h.phase === 'live'), 'its quills fly');
+    expect(saidAt(o, fly)).toEqual([flew, o.f.state.clock.tick]);
+  });
+
+  it('a beat of another name says nothing', () => {
+    const o = owl();
+    const fly = cue(o, /quills streak down their lines/);
+    volley(o);
+    o.tick(now(o, 'strike', BARE_WING_VOLLEY + BARE_WING_VOLLEY));
+    expect(saidAt(o, fly)).toEqual([]);
   });
 });

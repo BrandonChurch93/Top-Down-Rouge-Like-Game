@@ -12,6 +12,8 @@ import type { GoreLane, LandingMark, RunnerKit } from '../../../src/sim/boss/run
 import { COMMITTED_LANDING, COMMITTED_LANDING_KEY, committedLanding, landingOwn } from '../../../src/sim/boss/runner-la3';
 import { NEAR, at, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
+import { momentOf, moments } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<RunnerKit>;
 type Circle = { kind: 'circle'; x: number; y: number; r: number };
@@ -386,5 +388,73 @@ describe('Committed Landing, through the role', () => {
     for (let i = 0; i < impactTicks(s); i++) tick(s.f);
     rideTo(s.f, { x: zone!.x, y: zone!.y });
     expect(openTicks(s, impact)).toBe(s.f.ctx.ticks(n(s.f, 'smuggler.hop.open_s')));
+  });
+});
+
+describe('Committed Landing, its moment said (src/sim/boss/beats.ts, rule 3 of the seam)', () => {
+  const bag = (s: Smuggler) => runnerOwn(s.f.fight);
+  const chase = (s: Smuggler) => rideTo(s.f, at(s.f.body.pos, bag(s).head + Math.PI, s.f.kit.gore.withinL / 2));
+  const rings = (s: Smuggler) => s.f.state.hazards.filter((h) => h.attack === COMMITTED_LANDING);
+  /** The moment the data keys to the Smuggler whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (s: Smuggler, words: RegExp) => momentOf(s.f as unknown as BossFixture, words);
+  const saidAt = (s: Smuggler, moment: string) => moments(s.f as unknown as BossFixture, moment).map((m) => m.tick);
+  const SLAP = /landing or hit of Committed Landing/;
+  /** The loop run to R3's lock, the rider chasing. */
+  function atLock(wayOut: F['answer'] = () => true): Smuggler {
+    const s = smuggler();
+    s.f.answer = wayOut;
+    until(s.f, () => {
+      chase(s);
+      return bag(s).phase === 'tell' && bag(s).attack === 'gore';
+    }, 'R3\'s tell');
+    return s;
+  }
+
+  it('the belly slap: said once, on the tick the end ring comes down (the opening\'s first tick), not through the tell and the charge and not after', () => {
+    const s = atLock();
+    const slap = cue(s, SLAP);
+    const ring = rings(s)[0]!;
+    rideTo(s.f, at(s.f.fight.ring!, bag(s).aim + Math.PI / 2, s.f.fight.ring!.r / 2));
+    until(s.f, () => {
+      if (bag(s).phase === 'opening') return true;
+      expect(saidAt(s, slap)).toEqual([]);
+      return false;
+    }, 'the opening after R3');
+    const impact = s.f.state.clock.tick;
+    expect(ring.phase).toBe('live');
+    expect(impact).toBe(ring.liveAt);
+    expect(saidAt(s, slap)).toEqual([impact]);
+    until(s.f, () => {
+      chase(s);
+      return bag(s).phase === 'tell';
+    }, 'the next tell');
+    expect(saidAt(s, slap)).toEqual([impact]);
+  });
+
+  it('it lands all the same after a lane hit (l.169): said on the tick it comes down, the ring never hurting', () => {
+    const s = atLock();
+    const slap = cue(s, SLAP);
+    const ring = rings(s)[0]!;
+    until(s.f, () => bag(s).phase === 'strike', 'the charge');
+    for (const h of standing(s.f)) if (h.id === bag(s).hazards[0]) h.phase = 'spent';
+    until(s.f, () => bag(s).phase === 'opening', 'the opening after R3');
+    expect(ring.phase).toBe('spent');
+    expect(saidAt(s, slap)).toEqual([ring.liveAt]);
+    expect(s.f.state.clock.tick).toBe(ring.liveAt);
+  });
+
+  it('no Committed Landing, no slap: the ring left out for want of a way out (l.171), and the escape begun before it lands', () => {
+    const bare = atLock((marks) => marks.length < 2);
+    const slap = cue(bare, SLAP);
+    expect(rings(bare)).toHaveLength(0);
+    until(bare.f, () => bag(bare).phase === 'opening', 'the opening after R3');
+    until(bare.f, () => !bare.f.fight.open, 'the opening ends');
+    expect(saidAt(bare, slap)).toEqual([]);
+
+    const gone = atLock();
+    bag(gone).leaving = true;
+    const limit = gone.f.ctx.ticks(gone.f.kit.gore.tellS + gone.f.kit.gore.travelS + gone.f.kit.openingS) * 2;
+    for (let k = 0; k < limit && bag(gone).phase !== 'gone'; k++) tick(gone.f);
+    expect(saidAt(gone, slap)).toEqual([]);
   });
 });

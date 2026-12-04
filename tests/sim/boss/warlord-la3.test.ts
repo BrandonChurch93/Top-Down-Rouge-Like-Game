@@ -8,7 +8,7 @@
 // The clapper's size is the manager's addendum 012, rule 2 (kit/addenda/012-sizes-and-lengths.md):
 // `bellcaptain.clapper.radius_L`, read from the data by that name; nothing is handed in.
 import { describe, expect, it } from 'vitest';
-import type { Vec } from '../../../src/sim/contract/index';
+import type { SimEvent, Vec } from '../../../src/sim/contract/index';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
@@ -16,6 +16,8 @@ import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { EMPTY_BANK_CLAPPER, EMPTY_BANK_CLAPPER_KEY, bankPlaces, clapperOwn, emptyBankClapper } from '../../../src/sim/boss/warlord-la3';
 import { NEAR, at, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
+import { momentOf, moments } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<WarlordKit>;
 type Circle = { kind: 'circle'; x: number; y: number; r: number };
@@ -427,5 +429,70 @@ describe('Empty-Bank Clapper, through the role', () => {
     });
     expect(log.filter((p) => p.phase === 'tell')).toHaveLength(c.banks.length);
     expect(other).toBe(0);
+  });
+});
+
+describe('Empty-Bank Clapper, its beats and its moment said (src/sim/boss/beats.ts, rules 2 and 3 of the seam)', () => {
+  type Said = Extract<SimEvent, { type: 'attackBeat' }>;
+  const tolling = (c: Captain) => c.bag.attack === EMPTY_BANK_CLAPPER;
+  /** The beats said under the signature's name. */
+  const tolls = (c: Captain) => c.f.ctx.events.filter((e): e is Said => e.type === 'attackBeat' && e.attack === EMPTY_BANK_CLAPPER);
+  /** The moment the data keys to the Captain whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (c: Captain, words: RegExp) => momentOf(c.f as unknown as BossFixture, words);
+  const saidAt = (c: Captain, moment: string) => moments(c.f as unknown as BossFixture, moment).map((m) => m.tick);
+  const SNAP = /hits the clapper of the empty bank inside its/;
+
+  it('each toll\'s tell is said by the signature, the beat laying no hazard: once a toll, on the tick it is told, as a tell that hurts nothing, at the Captain, with the tick its tell ends', () => {
+    const c = captain();
+    expect(tolls(c)).toEqual([]);
+    const seen: { told: number; ends: number }[] = [];
+    let last = '';
+    let hazards = 0;
+    for (let i = 0; i <= LIMIT && (seen.length === 0 || tolling(c)); i++) {
+      const part = tolling(c) ? c.bag.inter!.part : '';
+      hazards += standing(c.f).filter((h) => h.attack === EMPTY_BANK_CLAPPER).length;
+      if (part === 'tell' && last !== 'tell') seen.push({ told: c.f.state.clock.tick, ends: -1 });
+      if (part !== 'tell' && last === 'tell') seen[seen.length - 1]!.ends = c.f.state.clock.tick;
+      last = part;
+      tick(c.f);
+    }
+    expect(seen).toHaveLength(c.banks.length);
+    expect(hazards).toBe(0);
+    expect(tolls(c).map((e) => ({ told: e.tick, ends: e.liveAt }))).toEqual(seen);
+    for (const e of tolls(c)) {
+      expect(e).toMatchObject({ id: c.f.body.id, body: c.f.body.body, hazard: -1, class: 'none', beat: 'tell' });
+      expect(e.pos).toEqual(c.f.body.pos);
+    }
+  });
+
+  it('a joint that tolls nothing says nothing: with no living guard, and at a joint that is not the rest after W2', () => {
+    const c = captain();
+    for (const g of c.guards()) g.hp = 0;
+    expect(c.beat(c.afterRoar())).toBeNull();
+    expect(c.beat(c.afterRoar('opening'))).toBeNull();
+    expect(tolls(c)).toEqual([]);
+  });
+
+  it('the clapper snap: said on the tick the hit on the clapper counts, once; a hit that does not count says nothing', () => {
+    const c = captain();
+    const snap = cue(c, SNAP);
+    const part = () => c.f.state.enemies.find((e) => e.id === c.bag.clapper)!;
+    until(c.f, () => tolling(c), 'the first toll');
+    until(c.f, () => clapperOwn(c.f.fight).window > c.f.state.clock.tick, 'the window');
+    // A hit from afar: it does not count.
+    part().hp -= 1;
+    tick(c.f);
+    expect(clapperOwn(c.f.fight).rung).toBe(false);
+    expect(saidAt(c, snap)).toEqual([]);
+    // From inside the circle: it rings.
+    ridesInto(c, 0);
+    part().hp -= 1;
+    tick(c.f);
+    expect(clapperOwn(c.f.fight).rung).toBe(true);
+    const rang = c.f.state.clock.tick;
+    expect(saidAt(c, snap)).toEqual([rang]);
+    const loop = c.bag.loop;
+    until(c.f, () => c.bag.loop > loop, 'the loop goes on');
+    expect(saidAt(c, snap)).toEqual([rang]);
   });
 });

@@ -6,14 +6,16 @@
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Gold-Thief's
 // whole loop run through the role (the last describe), to prove the answers are played.
 import { describe, expect, it } from 'vitest';
-import type { Vec } from '../../../src/sim/contract/index';
+import type { SimEvent, Vec } from '../../../src/sim/contract/index';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerKit } from '../../../src/sim/boss/runner';
 import { SAND_PLUNGE_BREACH, SAND_PLUNGE_COLLAPSE, SAND_PLUNGE_COLLAPSE_KEY, plungeOwn, sandPlungeCollapse } from '../../../src/sim/boss/runner-la4';
-import { NEAR, at, phaseLog, rideTo, roleFixture, standing, until } from './role-helpers';
+import { NEAR, at, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
+import { momentOf, moments } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<RunnerKit>;
 type Circle = { kind: 'circle'; x: number; y: number; r: number };
@@ -514,5 +516,139 @@ describe('Sand-Plunge Collapse, through the role', () => {
       return bag(t).loop > loop + 1;
     }, 'two loops on');
     expect(digs).toBe(1);
+  });
+});
+
+describe('Sand-Plunge Collapse, its beat and its moments said (src/sim/boss/beats.ts, rules 2 and 3 of the seam)', () => {
+  type Said = Extract<SimEvent, { type: 'attackBeat' }>;
+  const bag = (t: Thief) => runnerOwn(t.f.fight);
+  const digging = (t: Thief) => bag(t).attack === SAND_PLUNGE_COLLAPSE;
+  const diving = (t: Thief) => bag(t).attack === SAND_PLUNGE_BREACH;
+  const chase = (t: Thief, away = t.f.kit.gore.withinL / 2) => rideTo(t.f, at(t.f.body.pos, bag(t).head + Math.PI, away));
+  const ringOf = (t: Thief) => standing(t.f).filter((h) => h.attack === SAND_PLUNGE_BREACH);
+  /** The beats said under the dig's name. */
+  const digs = (t: Thief) => t.f.ctx.events.filter((e): e is Said => e.type === 'attackBeat' && e.attack === SAND_PLUNGE_COLLAPSE);
+  /** The moment the data keys to the Gold-Thief whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (t: Thief, words: RegExp) => momentOf(t.f as unknown as BossFixture, words);
+  const saidAt = (t: Thief, moment: string) => moments(t.f as unknown as BossFixture, moment).map((m) => m.tick);
+  const COLLAPSE = /burrow_collapse/;
+  const UNDER = /the Strider gets under/;
+  const BREACH = /only after a dive the rider did not stop/;
+  /** The loop run to the dig's first tick, the rider chasing outside the swirl. */
+  function atDig(): Thief {
+    const t = thief();
+    until(t.f, () => {
+      chase(t);
+      return digging(t);
+    }, 'the dig');
+    return t;
+  }
+  function digEnds(t: Thief): void {
+    until(t.f, () => {
+      chase(t);
+      return !digging(t);
+    }, 'the dig ends');
+  }
+
+  it('the dig\'s tell is said by the signature, the swirl being no hazard: once a dig, on its first tick, as a tell that hurts nothing, at the Strider, with the tick the dig ends; and again at the next loop\'s dig', () => {
+    const t = thief();
+    until(t.f, () => {
+      chase(t);
+      if (digging(t)) return true;
+      expect(digs(t)).toEqual([]);
+      return false;
+    }, 'the dig');
+    const told = t.f.state.clock.tick;
+    const stood = { ...t.f.body.pos };
+    expect(digs(t)).toHaveLength(1);
+    expect(digs(t)[0]).toMatchObject({ tick: told, id: t.f.body.id, body: t.f.body.body, hazard: -1, class: 'none', beat: 'tell', pos: stood });
+    let hazards = 0;
+    until(t.f, () => {
+      chase(t);
+      hazards += standing(t.f).filter((h) => h.attack === SAND_PLUNGE_COLLAPSE).length;
+      return !digging(t);
+    }, 'the dig ends');
+    expect(hazards).toBe(0);
+    expect(digs(t)).toHaveLength(1);
+    expect(digs(t)[0]!.liveAt).toBe(t.f.state.clock.tick);
+    const loop = bag(t).loop;
+    until(t.f, () => {
+      chase(t);
+      return bag(t).loop > loop && digging(t);
+    }, 'the next loop\'s dig');
+    expect(digs(t).map((e) => e.tick)).toEqual([told, t.f.state.clock.tick]);
+  });
+
+  it('a joint that digs nothing says nothing: a second ask in the loop, another joint, and once it rides for the gate', () => {
+    const t = thief();
+    expect(t.beat(t.afterKnives(0, 'tell'))).toBeNull();
+    expect(digs(t)).toEqual([]);
+    expect(t.beat(t.afterKnives())).not.toBeNull();
+    expect(digs(t)).toHaveLength(1);
+    expect(t.beat(t.afterKnives())).toBeNull();
+    expect(digs(t)).toHaveLength(1);
+    const gone = thief();
+    runnerOwn(gone.f.fight).leaving = true;
+    expect(gone.beat(gone.afterKnives())).toBeNull();
+    expect(digs(gone)).toEqual([]);
+  });
+
+  it('the burrow collapse: said on the tick the dig is collapsed and it opens, once; no dive is said after it and no breach', () => {
+    const t = atDig();
+    const collapse = cue(t, COLLAPSE);
+    const loop = bag(t).loop;
+    tick(t.f);
+    expect(saidAt(t, collapse)).toEqual([]);
+    chase(t, n(t.f, 'goldthief.burrow_ring_L') / 2);
+    until(t.f, () => t.f.fight.open, 'it opens');
+    const fell = t.f.state.clock.tick;
+    expect(saidAt(t, collapse)).toEqual([fell]);
+    until(t.f, () => {
+      chase(t);
+      return bag(t).loop > loop;
+    }, 'the loop restarts');
+    expect(saidAt(t, collapse)).toEqual([fell]);
+    expect(saidAt(t, cue(t, UNDER))).toEqual([]);
+    expect(saidAt(t, cue(t, BREACH))).toEqual([]);
+  });
+
+  it('undisturbed: it gets under, said once on the dive\'s first stepped tick (PICK: one tick after it went under), and the breach is said once on the tick the ring goes live and it comes up; no collapse is said', () => {
+    const t = atDig();
+    const under = cue(t, UNDER);
+    const breach = cue(t, BREACH);
+    digEnds(t);
+    expect(diving(t)).toBe(true);
+    const went = t.f.state.clock.tick;
+    expect(t.f.body.targetable).toBe(false);
+    tick(t.f);
+    expect(saidAt(t, under)).toEqual([went + 1]);
+    until(t.f, () => {
+      chase(t);
+      if (t.f.body.targetable) return true;
+      expect(saidAt(t, breach)).toEqual([]);
+      return false;
+    }, 'it comes up');
+    const up = t.f.state.clock.tick;
+    expect(ringOf(t)[0]!.phase).toBe('live');
+    expect(saidAt(t, breach)).toEqual([up]);
+    until(t.f, () => {
+      chase(t);
+      return bag(t).attack === 'gore';
+    }, 'R3');
+    expect(saidAt(t, under)).toEqual([went + 1]);
+    expect(saidAt(t, breach)).toEqual([up]);
+    expect(saidAt(t, cue(t, COLLAPSE))).toEqual([]);
+  });
+
+  it('a dive with no way out is not played (l.189): nothing is said of going under or of a breach', () => {
+    const t = atDig();
+    const isRing = (marks: { kind: string }[]) => marks.length === 1 && marks[0]!.kind === 'circle' && (marks[0] as Circle).r === RING;
+    t.f.answer = (marks) => !isRing(marks);
+    until(t.f, () => {
+      chase(t);
+      return bag(t).attack === 'gore';
+    }, 'R3');
+    expect(saidAt(t, cue(t, UNDER))).toEqual([]);
+    expect(saidAt(t, cue(t, BREACH))).toEqual([]);
   });
 });

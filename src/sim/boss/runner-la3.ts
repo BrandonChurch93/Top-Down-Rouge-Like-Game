@@ -31,6 +31,7 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { hypot } from '../../core/math';
 import type { BossFight, Json } from '../contract/index';
+import { sayMoment } from './beats';
 import { angleTo, laySignOwn, signOwn, unitOf } from './role';
 import type { Signature } from './role';
 import { runnerOwn } from './runner';
@@ -123,11 +124,17 @@ export function committedLanding(): Signature<RunnerSeams> {
        * PICK (l.170 "arrives" names no part of the rider and no moment): his middle is in the zone on a tick
        * of the standard opening after the ring's `smuggler.hop.impact_s` have run.
        */
-      tick(state, ctx, fight) {
+      tick(state, ctx, fight, body) {
         const own = landingOwn(fight);
         if (!own.marked) return;
         const bag = runnerOwn(fight);
         if (bag.leaving) return clear(own);
+        // "landing or hit of Committed Landing" (game-plan/sound/cues.tsv l.464, B152): the tick the end ring's
+        // tell runs out and it comes down, the ring's own tick (the role's bag holds it; this seam is asked
+        // before the role's clock of the ring on the same tick).
+        // PICK (cues.tsv l.464 names one moment for "landing or hit"): once, as it lands, hit or miss; a landing
+        // whose ring was left out (l.171) is no Committed Landing and says nothing. To undo: this line.
+        if (bag.landing && state.clock.tick === bag.landing.liveAt) sayMoment(ctx, body, 'B152');
         if (bag.phase !== 'opening' || bag.shied) return;
         own.impact = bag.from;
         if (own.caught || state.clock.tick < own.impact + ctx.ticks(ctx.data.number('smuggler.hop.impact_s'))) return;

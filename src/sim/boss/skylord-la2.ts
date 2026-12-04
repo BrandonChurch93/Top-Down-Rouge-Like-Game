@@ -34,6 +34,7 @@ import { TAU } from '../../core/math';
 import { kitCardNumber } from '../../data/index';
 import type { SettingName } from '../../data/index';
 import type { BossFight, Enemy, Json } from '../contract/index';
+import { sayMoment } from './beats';
 import { rad } from './kit';
 import { angleTo, laySignOwn, signOwn, toRingWall, unitOf } from './role';
 import type { BeatMark, Signature } from './role';
@@ -147,10 +148,14 @@ export function bareWingVolley(): Signature<SkylordSeams> {
        * "The stripped wing is the one on the rider's side of the Owl's facing line when the quills fly; if he
        * is on that line, the left" (l.115): settled on the first tick of the flight, and kept.
        */
-      beatTick(state, _ctx, fight, body, now) {
+      beatTick(state, ctx, fight, body, now) {
         if (now.name !== BARE_WING_VOLLEY) return null;
         const own = volleyOwn(fight);
-        if (now.phase === 'strike' && own.stripped === 0) own.stripped = sideOf(body, own.face, state.rider.pos);
+        if (now.phase === 'strike' && own.stripped === 0) {
+          own.stripped = sideOf(body, own.face, state.rider.pos);
+          // "signature hit: six quills streak down their lines" (game-plan/sound/cues.tsv, B489): the same tick.
+          sayMoment(ctx, body, 'B489');
+        }
         return null;
       },
 
