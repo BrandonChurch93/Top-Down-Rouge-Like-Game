@@ -1,0 +1,608 @@
+{
+  "part": "body-la1-giant-battering-rammer",
+  "pack": "la1",
+  "size": {
+    "px": 480,
+    "L": 1.85,
+    "pick": "game-plan/BALANCE-feel.md l.240: Giant, drawn length 1.85 L, and no setting holds it; 480 px is the Giant Battering Rammer's height on its approved painting (passed-in/EN3-5-giant-battering-rammer-cut.png), to which build.py scales every key. tests/world/bodies/big/keys.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    512,
+    740
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-4",
+      "file": "keys/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "entry-1",
+      "file": "keys/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-2",
+      "file": "keys/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "entry-3",
+      "file": "keys/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "rest-1",
+      "file": "keys/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-2",
+      "file": "keys/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "rest-3",
+      "file": "keys/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "open-1",
+      "file": "keys/open-1.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "flinch-1",
+      "file": "keys/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flinch-2",
+      "file": "keys/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flinch-3",
+      "file": "keys/flinch-3.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "ram-tell-1",
+      "file": "keys/ram-tell-1.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "ram-tell-2",
+      "file": "keys/ram-tell-2.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "ram-tell-3",
+      "file": "keys/ram-tell-3.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "ram-recovery-1",
+      "file": "keys/ram-recovery-1.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "ram-recovery-2",
+      "file": "keys/ram-recovery-2.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "ram-recovery-3",
+      "file": "keys/ram-recovery-3.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "breaker-recovery-1",
+      "file": "keys/breaker-recovery-1.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "breaker-recovery-2",
+      "file": "keys/breaker-recovery-2.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "breaker-recovery-3",
+      "file": "keys/breaker-recovery-3.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "ram-strike-1",
+      "file": "keys/ram-strike-1.png",
+      "from": "original/t2_ramstrike.png"
+    },
+    {
+      "name": "ram-strike-2",
+      "file": "keys/ram-strike-2.png",
+      "from": "original/t2_ramstrike.png"
+    },
+    {
+      "name": "ram-strike-3",
+      "file": "keys/ram-strike-3.png",
+      "from": "original/t2_ramstrike.png"
+    },
+    {
+      "name": "breaker-tell-1",
+      "file": "keys/breaker-tell-1.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "breaker-tell-2",
+      "file": "keys/breaker-tell-2.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "breaker-tell-3",
+      "file": "keys/breaker-tell-3.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "breaker-tell-4",
+      "file": "keys/breaker-tell-4.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "breaker-strike-1",
+      "file": "keys/breaker-strike-1.png",
+      "from": "original/t2_breakerstrike.png"
+    },
+    {
+      "name": "breaker-strike-2",
+      "file": "keys/breaker-strike-2.png",
+      "from": "original/t2_breakerstrike.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t2_death.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t2_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t2_death.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-4",
+      "file": "edge/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-entry-1",
+      "file": "edge/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-2",
+      "file": "edge/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-entry-3",
+      "file": "edge/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "edge-rest-1",
+      "file": "edge/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-2",
+      "file": "edge/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-rest-3",
+      "file": "edge/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "edge-open-1",
+      "file": "edge/open-1.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "edge-flinch-1",
+      "file": "edge/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-flinch-2",
+      "file": "edge/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-flinch-3",
+      "file": "edge/flinch-3.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "edge-ram-tell-1",
+      "file": "edge/ram-tell-1.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "edge-ram-tell-2",
+      "file": "edge/ram-tell-2.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "edge-ram-tell-3",
+      "file": "edge/ram-tell-3.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "edge-ram-recovery-1",
+      "file": "edge/ram-recovery-1.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "edge-ram-recovery-2",
+      "file": "edge/ram-recovery-2.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "edge-ram-recovery-3",
+      "file": "edge/ram-recovery-3.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "edge-breaker-recovery-1",
+      "file": "edge/breaker-recovery-1.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "edge-breaker-recovery-2",
+      "file": "edge/breaker-recovery-2.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "edge-breaker-recovery-3",
+      "file": "edge/breaker-recovery-3.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "edge-ram-strike-1",
+      "file": "edge/ram-strike-1.png",
+      "from": "original/t2_ramstrike.png"
+    },
+    {
+      "name": "edge-ram-strike-2",
+      "file": "edge/ram-strike-2.png",
+      "from": "original/t2_ramstrike.png"
+    },
+    {
+      "name": "edge-ram-strike-3",
+      "file": "edge/ram-strike-3.png",
+      "from": "original/t2_ramstrike.png"
+    },
+    {
+      "name": "edge-breaker-tell-1",
+      "file": "edge/breaker-tell-1.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "edge-breaker-tell-2",
+      "file": "edge/breaker-tell-2.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "edge-breaker-tell-3",
+      "file": "edge/breaker-tell-3.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "edge-breaker-tell-4",
+      "file": "edge/breaker-tell-4.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "edge-breaker-strike-1",
+      "file": "edge/breaker-strike-1.png",
+      "from": "original/t2_breakerstrike.png"
+    },
+    {
+      "name": "edge-breaker-strike-2",
+      "file": "edge/breaker-strike-2.png",
+      "from": "original/t2_breakerstrike.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t2_death.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t2_death.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t2_death.png"
+    },
+    {
+      "name": "flash-move-1",
+      "file": "flash/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-2",
+      "file": "flash/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-3",
+      "file": "flash/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-4",
+      "file": "flash/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-entry-1",
+      "file": "flash/entry-1.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flash-entry-2",
+      "file": "flash/entry-2.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flash-entry-3",
+      "file": "flash/entry-3.png",
+      "from": "original/t1_entry.png"
+    },
+    {
+      "name": "flash-rest-1",
+      "file": "flash/rest-1.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "flash-rest-2",
+      "file": "flash/rest-2.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "flash-rest-3",
+      "file": "flash/rest-3.png",
+      "from": "original/t1_rest.png"
+    },
+    {
+      "name": "flash-open-1",
+      "file": "flash/open-1.png",
+      "from": "original/t1_opening.png"
+    },
+    {
+      "name": "flash-flinch-1",
+      "file": "flash/flinch-1.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flash-flinch-2",
+      "file": "flash/flinch-2.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flash-flinch-3",
+      "file": "flash/flinch-3.png",
+      "from": "original/t1_flinch.png"
+    },
+    {
+      "name": "flash-ram-tell-1",
+      "file": "flash/ram-tell-1.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "flash-ram-tell-2",
+      "file": "flash/ram-tell-2.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "flash-ram-tell-3",
+      "file": "flash/ram-tell-3.png",
+      "from": "original/t1_ramtell.png"
+    },
+    {
+      "name": "flash-ram-recovery-1",
+      "file": "flash/ram-recovery-1.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "flash-ram-recovery-2",
+      "file": "flash/ram-recovery-2.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "flash-ram-recovery-3",
+      "file": "flash/ram-recovery-3.png",
+      "from": "original/t1_ramrecovery.png"
+    },
+    {
+      "name": "flash-breaker-recovery-1",
+      "file": "flash/breaker-recovery-1.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "flash-breaker-recovery-2",
+      "file": "flash/breaker-recovery-2.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "flash-breaker-recovery-3",
+      "file": "flash/breaker-recovery-3.png",
+      "from": "original/t1_breakerrecovery.png"
+    },
+    {
+      "name": "flash-ram-strike-1",
+      "file": "flash/ram-strike-1.png",
+      "from": "original/t2_ramstrike.png"
+    },
+    {
+      "name": "flash-ram-strike-2",
+      "file": "flash/ram-strike-2.png",
+      "from": "original/t2_ramstrike.png"
+    },
+    {
+      "name": "flash-ram-strike-3",
+      "file": "flash/ram-strike-3.png",
+      "from": "original/t2_ramstrike.png"
+    },
+    {
+      "name": "flash-breaker-tell-1",
+      "file": "flash/breaker-tell-1.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "flash-breaker-tell-2",
+      "file": "flash/breaker-tell-2.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "flash-breaker-tell-3",
+      "file": "flash/breaker-tell-3.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "flash-breaker-tell-4",
+      "file": "flash/breaker-tell-4.png",
+      "from": "original/t2_breakertell.png"
+    },
+    {
+      "name": "flash-breaker-strike-1",
+      "file": "flash/breaker-strike-1.png",
+      "from": "original/t2_breakerstrike.png"
+    },
+    {
+      "name": "flash-breaker-strike-2",
+      "file": "flash/breaker-strike-2.png",
+      "from": "original/t2_breakerstrike.png"
+    },
+    {
+      "name": "flash-death-1",
+      "file": "flash/death-1.png",
+      "from": "original/t2_death.png"
+    },
+    {
+      "name": "flash-death-2",
+      "file": "flash/death-2.png",
+      "from": "original/t2_death.png"
+    },
+    {
+      "name": "flash-death-3",
+      "file": "flash/death-3.png",
+      "from": "original/t2_death.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_giant_battering_rammer",
+      "form": "giant",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4"
+        ],
+        "entry": [
+          "entry-1",
+          "entry-2",
+          "entry-3"
+        ],
+        "rest": [
+          "rest-1",
+          "rest-2",
+          "rest-3"
+        ],
+        "open": [
+          "open-1"
+        ],
+        "flinch": [
+          "flinch-1",
+          "flinch-2",
+          "flinch-3"
+        ],
+        "ram-tell": [
+          "ram-tell-1",
+          "ram-tell-2",
+          "ram-tell-3"
+        ],
+        "ram-recovery": [
+          "ram-recovery-1",
+          "ram-recovery-2",
+          "ram-recovery-3"
+        ],
+        "breaker-recovery": [
+          "breaker-recovery-1",
+          "breaker-recovery-2",
+          "breaker-recovery-3"
+        ],
+        "ram-strike": [
+          "ram-strike-1",
+          "ram-strike-2",
+          "ram-strike-3"
+        ],
+        "breaker-tell": [
+          "breaker-tell-1",
+          "breaker-tell-2",
+          "breaker-tell-3",
+          "breaker-tell-4"
+        ],
+        "breaker-strike": [
+          "breaker-strike-1",
+          "breaker-strike-2"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3"
+        ]
+      }
+    }
+  ]
+}
