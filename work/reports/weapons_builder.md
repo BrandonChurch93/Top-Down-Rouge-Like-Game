@@ -2,6 +2,60 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## WEAPONS 15 and WEAPONS 16 (Dec 3, 2026): the manager's BUILD-37, 7 (c) and 9 (a), each a rev of its own
+
+Written at 00:33 MT (24-hour clock, read at the writing). Both by the lead's order of 10:48 PM MT; both for t38 or after, nothing of them is in t37. Dec 3 turned to Dec 4 while the runs went; every time below is read from the clock.
+
+MEASURED, THE TWO WHOLE RUNS, each on a SCRATCH merge with the trial's union trial/t37 = 8bfbdb14d115e61cd6af693e800b2eae98264f90, never pushed and never handed in (the lead's rule of 11:29 PM MT), niced, each alone:
+- WEAPONS 15 (82b648a4 + trial/t37; the scratch merge differs from trial/t37 by the rev's 3 files alone, `git diff --stat`), begun 11:48 PM MT, read done 12:10 AM MT: `npm test` exit 0: 807 files passed of 807; 12,106 tests passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (12,168 in all); vitest's duration 1,307.29 s; tsc --noEmit inside it, 0 errors. `npm run build` exit 0: dist/ holds 3,485 files, 99,157,595 bytes. The 30 facts lines of the 17 real rides: identical to WEAPONS 14's (`sort | cmp`: same).
+- WEAPONS 16 (0be6c7d9 + trial/t37; differs from trial/t37 by the 5 files of the two revs alone), begun 12:10 AM MT, read done 12:32 AM MT: `npm test` exit 0: 807 files passed of 807; 12,108 tests passed, 0 failed, 1 expected fail, 52 skipped, 9 todo (12,170 in all); vitest's duration 1,298.74 s; tsc 0 errors. `npm run build` exit 0: dist/ holds 3,485 files, 99,157,844 bytes. The 30 facts lines: identical to WEAPONS 14's.
+- NOT MEASURED YET: the quick list and tsc on the merge of the LANDED main (owed at the landing mail). One of the 52 skips is tests/tools/review.test.ts l.47, as in WEAPONS 14 (my sparse clone has no references/kit/parts/).
+
+### WEAPONS 15, code 82b648a45afb56a40b57d53dd8064f35f803c34b: a stone's hit in the tick whose stretch reaches the ridge is a hit as any other (7 (c))
+
+The manager's word (the lead's mail of 10:48 PM MT, STATED): "the hit lies before the edge, and after it the stone does what it does after any hit (BALANCE-weapons.md l.718), using one bounce; its next leg is judged by the ridge as every leg is. A stone that hit nothing still ends at the near edge".
+
+What it holds:
+- src/sim/weapons/rune_stones.ts: the one line that ended the stone (`if (stop) return false;` where a next foe stood in reach) is gone. A hit in the stretch that reaches the edge turns the stone to its next foe from the place it stands at the edge, using one bounce, or pays its returns where no next foe stands, as any hit. A stretch that hits nothing ends the stone at the near edge, as before. The outcome no longer hangs on where the ticks fall.
+- src/sim/weapons/frame.ts: `shotMeets(f, x0, y0, x1, y1, r)` gives the whole meeting (place, share gone, the barrier's outward direction); `shotStop` calls it and is what it was.
+- PICK, 1 new (rune_stones.ts, `leaves`; the manager's "its next leg is judged by the ridge as every leg is" does not say what a leg is that begins at the edge the stone turned at): a stone that has hit, stands at the barrier when its stretch begins (the share gone is none) and flies away from it by the barrier's own outward direction there is not stopped by it. A leg into the barrier or along it ends at once, having hit nothing. A stone that has hit nothing is judged as before. Why it is needed, MEASURED: with the manager's line alone the next leg, which begins at the stop place, met the barrier at share 0 by the rounding of the place and ended the stone before it flew (red control 2 below). To undo: drop `leaves`.
+
+Tests, red first (MEASURED, read done 10:53 PM MT): tests/sim/weapons/stops_shots.test.ts, the describe "rune_stones: a hit in the tick whose stretch reaches a barrier that stops shots is a hit as any other", 2 tests: "with an unhit foe in reach on the near side, the stone turns to it at the edge, using one bounce, and hits it" and "with no foe in reach, the hit in that tick pays its returns to the body it hit, and no stone flies past the edge". The scene is laid from the thrown stone read from the slot (its place, heading, step, radius), the wall's edge half a step past a whole count of steps; every number is read from the settings or the slot.
+- The file: 19 passed.
+- Red control 1 (rune_stones.ts and frame.ts as they were at a81b6ae2): 1 failed (no turn at the edge), 18 passed.
+- Red control 2 (the manager's line alone, `leaves` forced false): 1 failed (the next foe is never hit), 18 passed.
+- stops_shots and the two rune_stones test files together: 3 files, 86 passed.
+
+### WEAPONS 16, code 0be6c7d9bd594ce28b45437cc705feb49e6da418 (ba679bb3 + one line): the Unbroken Charge shows its wind-ups as its parents do (9 (a))
+
+The lead's pick is overturned by the manager (STATED, the lead's mail of 10:48 PM MT): "the fusion shows its wind-up as its parents do (BALANCE-weapons.md l.1239, l.1099, l.125 wind-up 0.08 s, l.133 bulwark 0.1)".
+
+What it holds (src/sim/weapons/unbroken_charge.ts):
+- The thrust's wind-up: a shape `tell@<the attack's start>`, phase `tell` for its whole life, from the attack's start to the tick before its hit window opens: the lane the thrust will be, as it lies from the knight on that tick, as knight_lance.ts tells it. A shape of its own beside the lane; the lane keeps its start at the window's first tick.
+- The wave's wind-up: a shape `waveTell@<the tick the wave was called>`, phase `tell`, from the tick the attack's first hit lands (the beat `land`) to the tick before the wave hits: the whole circle the wave will reach, round the knight on that tick, as iron_bulwark.ts tells it. Its start is reckoned (the wave's tick less w_bulwark_windup_s), so nothing more is kept in the slot's own.
+- No new pick: the two tells' places are the parents' picks (knight_lance.ts and iron_bulwark.ts at `tell@`), carried by "as its parents do". The fusion's own standing pick is unchanged: its wave takes the Bulwark's wind-up and hit span not scaled by the attack's period.
+
+Tests (tests/sim/weapons/contract3.test.ts), red first (MEASURED):
+- 2 new, in the describe of the tells: "unbroken_charge: a thrust's wind-up shows the lane it will be ..." and "unbroken_charge: a wave's wind-up shows the whole circle it will reach ...". Before the code: 2 failed, 257 passed ("expected +0 to be 6"; "expected [] to deeply equal [ 6, 72, 138, 204, 270, 336 ]").
+- With the code and the old letter of the lanes' test: 1 failed, 258 passed ("expected 12 to be less than or equal to 6"): the test the lead named.
+- The letter changed, the sense kept ("unbroken_charge: each jab shows its lane ..."): the lanes counted are the LIVE ones, at most one an attack; every capsule is a live lane or a tell, a tell never becomes a lane, and the place, length and width are held for both. `held` (the tells' common reading) takes a reading of which bodies are the told shape's own, since the fusion's thrust goes on hitting in its lane while its wave is told; the parents' calls are unchanged. After it: 259 passed.
+- Red control A (the wind-up shown with no phase, so live): 2 failed, 257 passed (the lanes' test: "expected 12 to be less than or equal to 6").
+- Red control B (the tell under the lane's own name, one shape that is told and then live): 3 failed, 256 passed (the lanes' test: "expected 'tell' to be 'live'"; and the test "a shape keeps its id, its start and its kind for its whole life").
+
+NO HIT CHANGES, MEASURED:
+- The fusion itself, with and without the tells (a scratch test, not committed: seven still bodies, the fusion at its row, three snares' lives of ticks, standing and riding straight; unbroken_charge.ts of 0be6c7d9 against that of 82b648a4): the hits (102 standing, 118 riding), the events (37 and 53), the bodies' health and places and the slot's own are equal to the byte (`cmp`: same, 40,346 bytes each); the shapes said grew from 436 to 640 shape-ticks standing and from 453 to 641 riding.
+- `npm run replay` (the 7 replays, twice, at 30, 60 and 120 pictures a second): on 0be6c7d9, niced, begun 11:26 PM MT and read done 11:48 PM MT: exit 0, "PASS  7 of 7 replays equal at every checkpoint and at the end, and at 30, 60, 120 pictures a second". The same on ba679bb3's tree (before its commit; begun 10:56 PM MT, read done 11:18 PM MT): exit 0, 7 of 7. Both hold WEAPONS 15 too.
+- The 30 facts lines of the 17 real rides (`RIDE_FACTS=... npx vitest run tests/sim/weapons/*.real.test.ts`, on ba679bb3, read done 11:25 PM MT): 17 files, 66 passed, 1 skipped; the 30 lines identical to WEAPONS 14's (`sort | cmp`: same). This holds WEAPONS 15 too.
+- A FACT FOR THE LEAD, STATED (src/sim/contract/hash.ts l.151): the state's hash leaves `shapes` out only when the list is empty, so the hash of a tick on which a tell stands differs from what it was. No rule reads the list and no hit moves, but a stored ride that carried the Unbroken Charge would move its hashes. None of the 7 replays and none of my 30 facts lines moved.
+
+MEASURED on 0be6c7d9, before the merge of the landing: tsc --noEmit 0 errors; the weapons' folder less the real rides (`npx vitest run tests/sim/weapons --exclude '**/*.real.test.ts'`): 43 files, 1,338 passed, 0 failed (1,334 + 2 of WEAPONS 15 + 2 of WEAPONS 16).
+
+THE CENSER (BUILD-37 4), one line sent to the effects' painter and to the scene (the clock read 10:57 PM MT as they went), STATED (read, not run): the rules say the reach on every tick in state.shapes, weapon 'censer', one circle round the knight whose r is the very radius that hits on that tick (censer.ts l.41 to l.43, l.50 to l.51: the row's w_censer_radius_L or w_censer_radius_L_evolved, times Area under the radial cap). The scene reads it at src/scenes/level/model.ts l.1767 (shapeInto: it.size = s.r); the painter scales its picture by item.size / w_censer_radius_L_evolved (src/world/effects/open.ts l.272; index.ts l.130, l.238). So the item's size is the reach at each level already; whether the painted puffs reach that circle's edge (open.ts l.261, "The puffs end a little inside the circle of the rules") is the painter's to judge.
+
+PICKS: 103 marks in 28 files (`rg -c "PICK \(" src/sim/weapons tests/sim/weapons`): 102 of WEAPONS 14 + `leaves`.
+
+NOT DONE: the merge of the landed main and the quick list on it (at the landing mail of t37); the swap of `cut`'s stand-in for the contract's cutFrom (when it is on main); 7 (f), the evolved Snares measured beyond LA1.1 (after the landing); O693 not built, by ruling.
+
 ## WEAPONS 14 (Dec 3, 2026): O19 over the landed t36, main 36e6bd11 merged
 
 Written at 22:19 MT (24-hour clock, read at the writing).
