@@ -18,6 +18,10 @@ the layout gives the icon, the two lines are then equally wide, and the piece ca
 A MIRRORED piece (`mirror`, KIT 12) is none of that: the kit's own picture, `take`, turned left to right, pixel
 for pixel, and nothing else done to it: no pixel is made, none is lost, the size is the picture's. Its `take`
 is no tool's take but a file of the kit under original/, which stays as it came.
+A CUT piece (`cut`, the Defeat art; the lead's order of Dec 3, 2026, 8:14 PM MT) is none of that either: a
+box of the picture Brandon picked (`take`, its byte copy under original/picked/), pixel for pixel: no pixel
+is made, scaled or repainted. The boxes are those of cut B of the working sheet (proof_defeat_art.py,
+KNIGHT_AND_SWORD and KNIGHT with that script's 7 px above and below; READ on the picture, RECIPE of the sheet).
 A piece is bound to its name in binds.json only after the lead has seen its take.
 Needs Pillow; a piece with `line_of` needs numpy and scipy too. Reads no clock and no random number.
 """
@@ -36,6 +40,9 @@ ICON = 75
 WHOLE = 250
 # A pixel fainter than this is not drawn: the drawn box is cut by it.
 DRAWN = 8
+
+# The picture Brandon picked for Defeat (game-plan/LEAD-RULINGS.md l.101, LR75), the clean copy, byte for byte.
+PICKED = 'original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png'
 
 PIECES = {
     # The layout draws the arrow pointing up in the marker of the top side and turns it for the other sides
@@ -63,6 +70,12 @@ PIECES = {
     # mirrors it"). PICK (the screens' agent's asking of Dec 3, 2026, 3:08 PM MT: `icon.step_right` its own row,
     # the composer flips nothing): the mirror is made here, once, and shipped as a piece of its own.
     'icon.step_right.png': {'take': 'original/redraw/icon.stepper.png', 'mirror': True},
+    # The Defeat art, cut B of the working sheet (references/working/Dusk Knight - Working - Defeat art, the four
+    # windows, cuts as drawn, no take - RECIPE.md, "B": iPad and sideways phone x 50 to 460, y 418 to 612, the
+    # knight whole with his sword; upright phone x 50 to 460, y 418 to 559, the knight whole). Places on the
+    # picked picture in its own px, no number of the game. NOT APPROVED: a working picture.
+    'art.defeat.knight.sword.png': {'take': PICKED, 'cut': (50, 418, 460, 612)},
+    'art.defeat.knight.png': {'take': PICKED, 'cut': (50, 418, 460, 559)},
 }
 
 
@@ -80,6 +93,12 @@ def line(im):
 
 
 def make(spec):
+    if spec.get('cut'):
+        im = Image.open(os.path.join(SRC, spec['take']))
+        im = im.crop(spec['cut'])
+        out = io.BytesIO()
+        im.save(out, 'PNG', optimize=False, compress_level=9)
+        return out.getvalue(), im.size
     im = Image.open(os.path.join(SRC, spec['take'])).convert('RGBA')
     if spec.get('mirror'):
         im = im.transpose(Image.FLIP_LEFT_RIGHT)

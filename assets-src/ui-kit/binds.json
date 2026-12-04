@@ -1,5 +1,5 @@
 {
-  "note": "Written by hand; read by `node pipeline/art/ui_kit.mjs --take`. A name the screens ask whose row of the slicing record is a placeholder, bound to a piece: `source` a file of the kit under references/kit/parts/ (copied byte for byte like every other), or `piece` a file of this folder made from a kept take (`take`, the tool's file under original/takes/). A take is bound only after the lead has seen it (his word of Dec 3, 2026, 3:26 AM MT). `also`: rows of the record that no screen of the order asks by name and the field's pictures are cut from (pipeline/art/ui_kit.field.py); they are taken with their files and laid in no register. KIT 12: a `piece` whose `take` is a file of the kit itself (under original/, not original/takes/) is that picture mirrored left to right by pieces/make.py, nothing else done to it; no tool's take, nothing generated, so it waits on no seeing of a take.",
+  "note": "Written by hand; read by `node pipeline/art/ui_kit.mjs --take`. A name the screens ask whose row of the slicing record is a placeholder, bound to a piece: `source` a file of the kit under references/kit/parts/ (copied byte for byte like every other), or `piece` a file of this folder made from a kept take (`take`, the tool's file under original/takes/). A take is bound only after the lead has seen it (his word of Dec 3, 2026, 3:26 AM MT). `also`: rows of the record that no screen of the order asks by name and the field's pictures are cut from (pipeline/art/ui_kit.field.py); they are taken with their files and laid in no register. KIT 12: a `piece` whose `take` is a file of the kit itself (under original/, not original/takes/) is that picture mirrored left to right by pieces/make.py, nothing else done to it; no tool's take, nothing generated, so it waits on no seeing of a take. KIT 15: a `piece` with `take_from` is a box of a picture of the planning record that is no part of the kit (the picture Brandon picked for Defeat), cut pixel for pixel by pieces/make.py; `--take` copies that picture byte for byte to `take` under original/picked/. No tool's take, nothing generated.",
   "also": [
     "bar.groove.track"
   ],
@@ -44,6 +44,20 @@
       "take": "original/redraw/icon.stepper.png",
       "status": "not judged",
       "why": "The record's icon.step_right is a copy of icon.step_left, the kit's one stepper arrow (redraw/icon.stepper.png, pointing left, not judged), and the record's tool mirrors it where it draws the right end of a stepper (research/round7/compose/compose.py l.1326 to l.1327). The screens' agent asked the right arrow as a row of its own, so that its composer flips nothing (mail of Dec 3, 2026, 3:08 PM MT). The piece is that picture mirrored left to right by pieces/make.py, pixel for pixel; none is generated. Its status is the left arrow's own."
+    },
+    "art.defeat.knight.sword": {
+      "piece": "pieces/art.defeat.knight.sword.png",
+      "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "take_from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "status": "not approved",
+      "why": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 612, the fallen knight whole with his sword (cut B of the working sheet for the iPad and the sideways phone; the wide window's box is tall too and takes the same). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat art`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking."
+    },
+    "art.defeat.knight": {
+      "piece": "pieces/art.defeat.knight.png",
+      "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "take_from": "references/drafts/round-4/clean/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "status": "not approved",
+      "why": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 559, the fallen knight whole without the sword below him (cut B of the working sheet for the upright phone, whose box lies). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat background: the knight here`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking."
     }
   }
 }
