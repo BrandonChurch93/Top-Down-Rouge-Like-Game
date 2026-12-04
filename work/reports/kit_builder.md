@@ -4,7 +4,7 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
-## MEND of 7d73579c: the Defeat working sheets' row says why its two files hold no block (7:17 PM MT, Dec 3, 2026)
+## MEND of 7d73579c: the Defeat working sheets' row says why its two files hold no block (7:16 PM MT, Dec 3, 2026)
 
 The sheets' painter, 7:14 PM MT: on its WORLD 15 with 7d73579c merged, `npm run marks` FAIL, 2 faults, both the two working pictures of the Defeat art under `references/working/`: "a kept original with no block and no line that says why" (the row at ASSETS.md l.307).
 
