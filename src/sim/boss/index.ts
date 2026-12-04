@@ -2100,18 +2100,38 @@ function solidsFor(state: State, boss: Enemy): readonly Solid[] {
   return all.filter((s) => !(s.class === 'barrier' && ((s as Barrier).passing?.includes(boss.id) ?? false)));
 }
 
-/** The first solid a run along the locked aim meets, by the Ogre's body (runLane); null where it meets none in the Charge's length. */
-function runMeets(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): SolidHit | null {
-  const own = bossOwn(fight);
-  const c = kitFor(state, ctx).breaker.charge;
-  const far = { x: boss.pos.x + cos(own.aim) * c.lengthL, y: boss.pos.y + sin(own.aim) * c.lengthL };
+/** The solids that end a run of the Ogre (runMeets): those that stop its body, less the low things of its land. */
+function runSolids(state: State, fight: BossFight, boss: Enemy): readonly Solid[] {
   // A low thing of the land's signature clips no mark (breaker.ts, BreakerSeams.low).
   // PICK (LA8-dawnreach-terrace.md l.56 "It is solid to bodies ... It is low: it does not clip marks" names
   // no Titan that runs its lane over its own drum): the run goes the lane's whole length, over the drum,
   // which lies on. To undo: the filter.
   const low = signOf(state)?.seams.low?.(fight) ?? [];
-  const solids = low.length === 0 ? solidsFor(state, boss) : solidsFor(state, boss).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
-  return firstHit(solids, boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
+  return low.length === 0 ? solidsFor(state, boss) : solidsFor(state, boss).filter((s) => !(s.class === 'barrier' && low.includes(s.id)));
+}
+
+/** The first solid a run along the locked aim meets, by the Ogre's body (runLane); null where it meets none in the Charge's length. */
+function runMeets(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): SolidHit | null {
+  const own = bossOwn(fight);
+  const c = kitFor(state, ctx).breaker.charge;
+  const far = { x: boss.pos.x + cos(own.aim) * c.lengthL, y: boss.pos.y + sin(own.aim) * c.lengthL };
+  return firstHit(runSolids(state, fight, boss), boss.pos.x, boss.pos.y, far.x, far.y, boss.radius - EDGE);
+}
+
+/**
+ * A run's last tick (a Charge's, a lunge's): the body stands on the rim of the solid that stopped it.
+ * The run's end is asked by the body's radius less the arithmetic's own width (runLane, lungeFrom), so the
+ * body that a solid stops lies in the solid by that width at its whole radius, give or take the rounding;
+ * and a next run from there, asked by the same radius less the same width, began in the solid where the
+ * rounding fell so, had no length and was rested for, for ever where a knight against the body's other
+ * side kept it from walking (MEASURED: the giant of LA2.1, the knight at (-6, 2); run-stop.test.ts).
+ * The slide's own setting-out (the contract's moveRound with no step, as every walk of the body ends) puts
+ * it on the rim, over the solids the run was asked by; a body clear of them stands where it stood, bit for bit.
+ */
+function endOnRim(solids: readonly Solid[], boss: Enemy): void {
+  const at = moveRound(solids, boss.pos.x, boss.pos.y, boss.radius, 0, 0);
+  boss.pos.x = at.x;
+  boss.pos.y = at.y;
 }
 
 /**
@@ -2884,6 +2904,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
         boss.pos.y += sin(own.aim) * stride;
         // How far the front has gone from the lane's start, this tick's stride with it.
         if (hazard) hazard.shape = leadingEdge(boss, own.aim, kit, stride * (tick - own.from + 1));
+        if (tick + 1 >= own.until) endOnRim(runSolids(state, fight, boss), boss);
       } else if (isLunge(own.attack)) {
         // A lunge: the body travels its lane in the strike's ticks and stands at its end; what hurts is the
         // leading body on the ground it swept in this tick.
@@ -2896,6 +2917,7 @@ function runLoop(state: State, ctx: Ctx, fight: BossFight, boss: Enemy): void {
           boss.pos.x = at.x;
           boss.pos.y = at.y;
           if (hazard && hazard.phase === 'live') hazard.shape = lungeBody(attackOf(kit, own.attack) as AttackTimes & LungeLane, l, s0, s1);
+          if (tick + 1 >= own.until) endOnRim(solidsOf(state), boss);
         }
       } else if (own.attack === 'quake') {
         if (hazard) layPieces(state, own, hazard, quakePieces(boss, own, kit, share, false));
