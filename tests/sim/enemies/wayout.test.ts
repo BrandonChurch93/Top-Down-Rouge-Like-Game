@@ -149,16 +149,40 @@ describe('Keep a way out: a card of the module\'s own', () => {
     // Each on its own clock: every later asking one step of the probe after that body's last.
     for (const ticks of [a, b]) for (let i = 1; i < ticks.length; i++) expect(ticks[i]! - ticks[i - 1]!).toBe(probeTicks(bed));
     // Not on one reset: the second body's askings follow its own first, a tick and its arrival's grace after
-    // the first body's, and the two never fall on one tick unless the probe's step divides that.
+    // the first body's, and the two never fall on one tick.
     expect(b[0]!).toBeGreaterThan(a[0]!);
-    const together = a.filter((t) => b.includes(t)).length;
-    expect(together > 0).toBe((b[0]! - a[0]!) % probeTicks(bed) === 0);
+    expect(a.filter((t) => b.includes(t))).toEqual([]);
     // Told as delayed once each, and nothing else.
     expect(way.told).toEqual(['delayed', 'delayed']);
     expect(wayHeld(bed.state)).toBe(asked.size);
     // They reposition meanwhile: a body walked on while its start was held.
     expect(walked.get(near.id)! + walked.get(far.id)!).toBeGreaterThan(0);
     console.log(`Keep a way out, the delayed bodies: the first asked at ticks ${a.join(', ')}; the second at ${b.join(', ')}; ticks walked while held: the first ${walked.get(near.id)}, the second ${walked.get(far.id)}`);
+  });
+
+  it('two bodies refused on one tick do not ask again on one tick, then or after (l.38: "Waiting bodies continue to reposition, never all queue on the same reset")', () => {
+    // The lead's order of Dec 3, 2026, 4:57 PM MT, point 3. Two Boar Raiders set down on one tick where
+    // their card's "When" holds, a body's width apart: both ask on one tick and both are refused.
+    const bed = makeBed();
+    const way = double(bed, () => undefined);
+    way.open = () => false;
+    const near = boar(bed, 'regular');
+    const far = boar(bed, 'regular', near.radius + near.radius);
+    until(bed, () => way.asks.length > 0);
+    const first = bed.state.clock.tick;
+    expect(way.asks.map((a) => a.tick)).toEqual([first, first]);
+    const rounds = 4;
+    const nexts: [unknown, unknown][] = [[near.ai['wayNext'], far.ai['wayNext']]];
+    bed.step(rounds * probeTicks(bed) + rounds, () => nexts.push([near.ai['wayNext'], far.ai['wayNext']]));
+    // Never one tick for the two, at any tick of the ride.
+    for (const [a, b] of nexts) expect(a).not.toBe(b);
+    const later = way.asks.map((a) => a.tick).filter((t) => t > first);
+    expect(later.length).toBeGreaterThanOrEqual(rounds + rounds);
+    expect(new Set(later).size).toBe(later.length);
+    // And no body sooner than one step of the probe after its own last asking: at most two askings in any step of the probe.
+    for (const t of later) expect(later.filter((o) => o >= t && o < t + probeTicks(bed)).length).toBeLessThanOrEqual(nexts[0]!.length);
+    expect(way.told).toEqual(['delayed', 'delayed']);
+    console.log(`Keep a way out, two refused on one tick (${first}): asked again at ticks ${later.join(', ')}`);
   });
 
   it('gives a held start up on the tick its body asks no more, and when its body is gone: cancelled, once', () => {

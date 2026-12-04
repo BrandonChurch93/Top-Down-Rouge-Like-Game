@@ -4,11 +4,11 @@
 // NOT BUILT: "If terrain blocks the strip, clip it before the tell" (l.467); the dirt ripple of the trace (a picture);
 // "recheck visibility and route" of the second site (l.477: the way out rule, l.39, is not built).
 import { CLOCKWISE, addHazard } from '../contract/index';
-import type { Ctx, Enemy, JsonObject, Shape, State, Vec } from '../contract/index';
+import type { AnyShape, Ctx, Enemy, JsonObject, Shape, State, Vec } from '../contract/index';
 import { cos, sin } from '../../core/math';
 import { radians } from './bodies';
 import type { Hand, Host } from './frame';
-import { bagOf, bearing, dist, enter, hasRoom, keysOf, lock, over, shapeTouches, spendOwn, takePlace, tierOf } from './hand';
+import { bagOf, bearing, cardBox, dist, enter, hasRoom, keysOf, lock, over, shapeTouches, spendOwn, takePlace, tierOf } from './hand';
 import { classOf, num, tierNum } from './reads';
 
 const ROLE = 'Burrower';
@@ -64,6 +64,13 @@ export function stripOf(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec, n
   const from = r - num(headingOf(e), 'seamBack_L');
   const to = len - r - num(headingOf(e), 'seamBack_L');
   return { kind: 'capsule', x0: seam.x + dir.x * from, y0: seam.y + dir.y * from, x1: seam.x + dir.x * to, y1: seam.y + dir.y * to, r };
+}
+
+/** The strip's own rectangle (l.466), square at its two ends: the mark of the strip's hazard. */
+export function stripBox(state: State, ctx: Ctx, e: Enemy, seam: Vec, dir: Vec, nth: number): AnyShape {
+  const { len, width } = stripSize(state, ctx, e, nth);
+  const back = num(headingOf(e), 'seamBack_L');
+  return cardBox(seam.x - dir.x * back, seam.y - dir.y * back, seam.x + dir.x * (len - back), seam.y + dir.y * (len - back), width / 2);
 }
 
 /** How many Burrowers may hold an Erupt at once (l.466, "One active Erupt through LA5, two later"). */
@@ -207,6 +214,9 @@ function surface(state: State, ctx: Ctx, e: Enemy, host: Host): void {
   k.hz = addHazard(state, {
     ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell', shape: strip,
     liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: { hand: STRIP },
+    // The card's rectangle is the mark (the manager's BUILD-36; ./hand.ts, cardBox); what hurts stays the
+    // capsule that lies in it (stripOf) until the lead's word on the boxes.
+    mark: { kind: 'fissure', shape: stripBox(state, ctx, e, e.pos, dir, nth), from: state.clock.tick },
   }).id;
 }
 

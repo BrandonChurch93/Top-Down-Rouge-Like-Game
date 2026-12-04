@@ -1,6 +1,7 @@
 // What the director reads of a level from the data: the taught roles and their bodies, the minute plan with
 // its profiles and shares, the budget of a moment, the growth of health, the elite slots.
-import type { SettingName } from '../../data/index';
+import { landMult, minuteRows, views } from '../../data/index';
+import type { MinuteRow, SettingName } from '../../data/index';
 import type { DataId, EnemyForm, LevelData, SimData } from '../contract/index';
 import { eliteSlotBodies } from './plan';
 
@@ -89,6 +90,149 @@ export function profilesByMinute(data: SimData, level: LevelData): string[][] {
   return row[table.header[1]!]!.raw.split(',').map((entry) => entry.split(' or ').map((n) => n.trim()));
 }
 
+/** The rule's own lists beside the rows (ENEMIES-behaviours.md l.645, l.646), as the data's view holds them. */
+export interface SlotRule {
+  /** The names a row gives a lesson's slot, in order: the first new role's, the second's. */
+  lessons: readonly string[];
+  /** The supports: the same one is not chosen in two blocks that follow each other. */
+  supports: readonly string[];
+  /** What an empty required slot tries, in order. */
+  emptyRequiredSlot: readonly string[];
+}
+
+/** The rule's lists of the plan. */
+export function minuteRule(): SlotRule {
+  return views.minutePattern;
+}
+
+/** A row of the minute pattern resolved for a level: a body a slot, or null where the rule leaves it empty. */
+export interface ResolvedRow {
+  row: MinuteRow;
+  slots: (WaveBody | null)[];
+  /** The role the row's lesson slot shows for the first time, or null. */
+  lessonRole: string | null;
+}
+
+/**
+ * The slots of a run's rows, resolved in written order (ENEMIES-behaviours.md l.645): "Within a slot, try
+ * alternatives left-to-right, preferring roles not scheduled in the previous active block; if none qualifies,
+ * retry in written order. Exclude roles without a local roster body, roles not yet taught and a role already
+ * chosen earlier in the row. Do not choose the same support (Splitter, Summoner or War Banner) in consecutive
+ * blocks. An empty required slot tries an eligible unused Pack Flanker and then Swarmer; once both are already
+ * chosen or ineligible, leave it empty. An optional slot with no safe eligible body stays empty." And l.646:
+ * "The lesson slot itself may debut that role, never a different untaught one."
+ *
+ * `bodies` are the level's local bodies, a role a body; `fresh` the roles new on this level in the order of
+ * their lessons (the first is the row's first lesson name, the second its second). A role of `fresh` is taught
+ * from the row whose lesson slot shows it.
+ *
+ * PICK (l.645 says "the previous active block" and no more): the block before, among the rows with a body in
+ * a slot; a row of no arrivals (the closing fight) is none. To undo: take the row before, whatever it holds.
+ * PICK (l.645, "Do not choose the same support ... in consecutive blocks"): the support of the block before is
+ * shut out of every slot of the row, of the required slot's two tries as well. To undo: drop `barred`.
+ * A row's word "known" (l.658) asks what the rule already asks of every role, that it is taught.
+ */
+export function resolveRows(rows: readonly MinuteRow[], bodies: readonly WaveBody[], fresh: readonly string[], rule: SlotRule = minuteRule()): ResolvedRow[] {
+  const shown = new Set<string>();
+  const out: ResolvedRow[] = [];
+  let before: string[] = [];
+  for (const row of rows) {
+    const slots: (WaveBody | null)[] = [];
+    let lessonRole: string | null = null;
+    const barred = (role: string): boolean => rule.supports.includes(role) && before.includes(role);
+    const free = (role: string): WaveBody | null => {
+      const body = bodies.find((b) => b.role === role);
+      if (!body || barred(role) || slots.some((b) => b?.role === role)) return null;
+      return body;
+    };
+    const taught = (role: string): WaveBody | null => (fresh.includes(role) && !shown.has(role) ? null : free(role));
+    for (const slot of row.slots) {
+      const offers: { body: WaveBody; lesson: boolean }[] = [];
+      for (const alt of slot.alternatives) {
+        const nth = rule.lessons.indexOf(alt.role);
+        if (nth < 0) {
+          const body = taught(alt.role);
+          if (body) offers.push({ body, lesson: false });
+          continue;
+        }
+        const role = fresh[nth];
+        const body = role === undefined || row.noNewRole || shown.has(role) ? null : free(role);
+        if (body) offers.push({ body, lesson: true });
+      }
+      let pick = offers.find((o) => !before.includes(o.body.role)) ?? offers[0];
+      if (!pick && !slot.optional) {
+        for (const role of rule.emptyRequiredSlot) {
+          const body = taught(role);
+          if (body) {
+            pick = { body, lesson: false };
+            break;
+          }
+        }
+      }
+      slots.push(pick ? pick.body : null);
+      if (pick?.lesson) {
+        shown.add(pick.body.role);
+        lessonRole = pick.body.role;
+      }
+    }
+    out.push({ row, slots, lessonRole });
+    if (slots.some((b) => b !== null)) before = slots.filter((b): b is WaveBody => b !== null).map((b) => b.role);
+  }
+  return out;
+}
+
+/** The rows of a level's run, in written order: the rows of the two columns whose levels hold this level (l.643). */
+export function rowsOfLevel(level: LevelData): MinuteRow[] {
+  return [...minuteRows('run'), ...minuteRows('lord')].filter((r) => r.levels.from <= level.level && level.level <= r.levels.to);
+}
+
+/**
+ * The roles a level's lessons show, in order (l.646: "`Lesson A` means the first new regular role in that
+ * level's first-meeting entry (Pack Flanker on level 1, because minute zero teaches Swarmer); `Lesson B` means
+ * the second"): the roles new on the level, in roster order, less the ones the row of the level's first second
+ * names (that row teaches them) and the ones no row names at all (slotRoles).
+ */
+export function lessonRoles(data: SimData, level: LevelData): string[] {
+  const first = rowsOfLevel(level).filter((r) => r.startS === 0).flatMap((r) => r.slots.flatMap((s) => s.alternatives.map((a) => a.role as string)));
+  const regular = slotRoles();
+  return newRoles(data, level).filter((role) => regular.has(role) && !first.includes(role));
+}
+
+/**
+ * The roles a slot of the pattern names, in either column: the regular roles of the waves. A role no row names
+ * (the gold runner's) has no slot, and its lesson fills none (l.646, "An event-only lesson does not fill a
+ * regular slot"; l.648).
+ */
+export function slotRoles(): Set<string> {
+  return new Set([...minuteRows('run'), ...minuteRows('lord')].flatMap((r) => r.slots.flatMap((s) => s.alternatives.map((a) => a.role as string))));
+}
+
+const resolved = new WeakMap<LevelData, ResolvedRow[]>();
+
+/** The level's rows, resolved once a level (the data never changes under a run). */
+export function resolvedRows(data: SimData, level: LevelData): ResolvedRow[] {
+  let rows = resolved.get(level);
+  if (!rows) {
+    rows = resolveRows(rowsOfLevel(level), taughtBodies(data, level), lessonRoles(data, level));
+    resolved.set(level, rows);
+  }
+  return rows;
+}
+
+/**
+ * A profile's shares on a row's slots, as shares of one (BALANCE.md l.221, "A slot the filter leaves empty is
+ * set to 0 and the rest scaled back to 100, in the same order"): `filled` says which slots hold a body. A
+ * profile of as many shares as slots are filled is theirs in order; any other is laid on the slots as written,
+ * an empty slot at nought (the PICK at minutePlan).
+ */
+export function slotShares(own: readonly number[], filled: readonly boolean[]): number[] {
+  const left = filled.filter((f) => f).length;
+  let nth = 0;
+  const weights = filled.map((f, i) => (f ? own[own.length === left ? nth++ : i] ?? 0 : 0));
+  const sum = weights.reduce((a, b) => a + b, 0);
+  return weights.map((w) => (sum > 0 ? w / sum : 0));
+}
+
 export interface MinutePlan {
   /** The profile's name; '' past the last minute (the closing fight only). */
   profile: string;
@@ -96,50 +240,41 @@ export interface MinutePlan {
   slots: { role: string; body: DataId; hpClass: string; share: number }[];
   /** True for the minute in which a new role is first shown (its lesson_beat_s). */
   lessonBeat: boolean;
+  /** The role that minute shows for the first time, or null. */
+  lessonRole: string | null;
 }
 
 /**
- * The resolved minute of a level (work/PHASE-1-MAP.md, 1.2; ENEMIES-behaviours.md l.645 to l.663; rulings O3).
+ * The resolved minute of a level (ENEMIES-behaviours.md l.643 to l.668; BALANCE.md l.220 to l.222): the row of
+ * the level's run that starts on this minute, its slots resolved by the rule (resolveRows), then the profile
+ * (l.647, "Resolve the ordered role slots before choosing the matching balance profile"; BALANCE.md l.220,
+ * "the one whose number of roles matches the roles left after the eligibility filter is chosen first"), then
+ * its shares laid on the slots in order, an empty slot at nought and the rest scaled back to one (BALANCE.md
+ * l.221, "A slot the filter leaves empty is set to 0 and the rest scaled back to 100, in the same order").
  *
- * PICK (ENEMIES-behaviours.md l.645, l.653 to l.662): the rows of the minute table name roles in prose; for a
- * level whose taught roles are the land's first two (LA1.1) every row falls back to those two, so the slots are
- * resolved by rule and not read from the rows: the taught roles in roster order; in a Lesson minute the lesson's
- * role first (Lesson A is the first role new on this level after the one minute zero shows, Lesson B the
- * second), and where no new role is left the fallback pair of l.645, an unused Pack Flanker and then Swarmer,
- * with no isolated beat (ruling O3). Where a minute offers two profiles the first with no more shares than
- * roles is taken (BALANCE.md l.220; ruling O3).
+ * PICK (BALANCE.md l.220 says which of two profiles is "chosen first" and not what stands when neither has the
+ * number of roles left): the first written. To undo: one line here.
+ * PICK (BALANCE.md l.203, "the shares go to the wave's ordered regular positions after that filter", beside
+ * l.221's "set to 0 ... in the same order"): where the chosen profile has as many shares as roles are left
+ * they are those roles', in order, though an empty slot lies between them; a profile of another length is
+ * laid on the slots as written. To undo: lay every profile on the slots as written.
  */
 export function minutePlan(data: SimData, level: LevelData, minute: number): MinutePlan {
-  const byMinute = profilesByMinute(data, level);
-  const names = byMinute[minute];
-  if (!names) return { profile: '', slots: [], lessonBeat: false };
-  const taught = taughtBodies(data, level);
+  const none: MinutePlan = { profile: '', slots: [], lessonBeat: false, lessonRole: null };
+  const names = profilesByMinute(data, level)[minute];
+  const at = resolvedRows(data, level).find((r) => r.row.startS === minute * S_PER_MIN);
+  if (!names || !at) return none;
   const shares = profileShares(data);
-  const profile = names.find((n) => (shares[n]?.length ?? Infinity) <= taught.length) ?? names[names.length - 1]!;
+  const left = at.slots.filter((b) => b !== null).length;
+  const profile = names.find((n) => shares[n]?.length === left) ?? names[0]!;
   const own = shares[profile];
   if (!own) throw new Error(`The data holds no shares for the profile "${profile}"`);
-
-  let order = taught;
-  let lessonBeat = false;
-  if (profile === 'Lesson') {
-    const lessonNo = byMinute.slice(0, minute).filter((n) => n.includes('Lesson')).length;
-    const fresh = newRoles(data, level).filter((r) => r !== taught[0]?.role);
-    const role = fresh[lessonNo];
-    if (role) {
-      lessonBeat = true;
-      order = [taught.find((b) => b.role === role)!, ...taught.filter((b) => b.role !== role)];
-    } else {
-      const fallback = ['Pack Flanker', 'Swarmer'].map((r) => taught.find((b) => b.role === r)).filter((b): b is WaveBody => b !== undefined);
-      order = [...fallback, ...taught.filter((b) => !fallback.includes(b))];
-    }
-  }
-  const used = own.slice(0, order.length);
-  const sum = used.reduce((a, b) => a + b, 0);
-  return {
-    profile,
-    slots: used.map((share, i) => ({ role: order[i]!.role, body: order[i]!.id, hpClass: order[i]!.hpClass, share: share / sum })),
-    lessonBeat,
-  };
+  const share = slotShares(own, at.slots.map((b) => b !== null));
+  const slots: MinutePlan['slots'] = [];
+  at.slots.forEach((b, i) => {
+    if (b !== null && share[i]! > 0) slots.push({ role: b.role, body: b.id, hpClass: b.hpClass, share: share[i]! });
+  });
+  return { profile, slots, lessonBeat: at.lessonRole !== null, lessonRole: at.lessonRole };
 }
 
 /**
@@ -163,6 +298,17 @@ export function countFactor(data: SimData, level: LevelData): number {
   return (1 + data.number('level_count_step') * (level.level - 1)) * (1 + data.number('land_count_step') * (level.land - 1));
 }
 
+/**
+ * The land's own factor on the minimum alive and on the flow (BALANCE.md l.254: "lands 4 to 8 carry one extra
+ * factor each ... Lands 1 to 3 are 1 in every row"; l.259 `crowd_land_mult`, "Director minimum and flow,
+ * levels 1 to 9"; l.262 `lord_crowd_land_mult`, "Director minimum and flow in the lord level (kept as a
+ * lever)"). The lord level is the level a lord fights on, as its length has it.
+ */
+export function crowdLandFactor(level: LevelData): number {
+  const lord = level.fights.some((f) => f.row.lord === true);
+  return landMult(lord ? 'lord_crowd_land_mult' : 'crowd_land_mult', level.land);
+}
+
 /** The health of an enemy is its base times this (BALANCE.md l.238 to l.240): the clock, the level, the land. */
 export function hpGrowth(data: SimData, level: LevelData, waveS: number): number {
   return (1 + data.number('hp_clock_growth') * (waveS / level.lengthS))
@@ -179,13 +325,15 @@ export interface Budget {
 
 /**
  * The budget at a moment of the wave clock (BALANCE.md l.283 to l.293; the model's run_level): the minimum
- * alive and the flow rise evenly from their start to their end with the clock; the flow is raised in the
+ * alive and the flow rise evenly from their start to their end with the clock, each times the count factor
+ * and the land's own factor (l.293, "Both numbers are multiplied by the count factors in section 5"; l.254
+ * to l.262); the flow is raised in the
  * pre_boss_ramp_s before each boss; both are lowered for post_boss_dip_s after each middle boss that is over.
  */
 export function budgetAt(data: SimData, level: LevelData, waveS: number, fightsDone: readonly number[]): Budget {
   const lord = level.fights.some((f) => f.row.lord === true);
   const f = waveS / level.lengthS;
-  const cnt = countFactor(data, level);
+  const cnt = countFactor(data, level) * crowdLandFactor(level);
   const minStart = data.number('alive_min_start');
   const flowStart = data.number('flow_start_per_min');
   let aliveMin = (minStart + (data.number(lord ? 'lord_alive_min_end' : 'alive_min_end') - minStart) * f) * cnt;

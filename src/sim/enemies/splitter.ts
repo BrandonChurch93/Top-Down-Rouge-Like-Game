@@ -11,7 +11,7 @@ import { addHazard } from '../contract/index';
 import type { Ctx, DataId, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import { rosterBody } from './bodies';
 import type { Hand, Host, Laid } from './frame';
-import { bagOf, bearing, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
+import { bagOf, bearing, cardBox, clearAt, dist, enter, hazardBy, inProgress, keysOf, lock, over, spendOwn, strikeClass, takePlace, tierOf } from './hand';
 import { leaveSnag } from './landrule';
 import { cardOf, classOf, marked, num, tierNum, tougher, unmarked } from './reads';
 
@@ -242,6 +242,9 @@ export const splitter: Hand = {
       k.hz = addHazard(state, {
         ownerId: e.id, owner: 'enemies', attack: heading.split(',')[0]!.trim(), class: cls, phase: 'tell',
         shape: boxOf(e, heading), liveAt: k.until, endAt: k.until + ctx.ticks(num(heading, 'strike_s')), once: true, raw: host.raw(cls), own: {},
+        // The card's rectangle is the mark (the manager's BUILD-36; ./hand.ts, cardBox); what hurts stays the
+        // capsule that lies in it (boxOf) until the lead's word on the boxes.
+        mark: { kind: 'clamp', shape: cardBox(e.pos.x, e.pos.y, e.pos.x + keysOf(e).dx * num(heading, 'boxLength_L'), e.pos.y + keysOf(e).dy * num(heading, 'boxLength_L'), num(heading, 'boxWidth_L') / 2), from: state.clock.tick },
       }).id;
     }
     return 'busy';
