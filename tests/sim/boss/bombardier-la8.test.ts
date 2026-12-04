@@ -17,7 +17,8 @@
 // at his place before every tick.
 import { describe, expect, it } from 'vitest';
 import { bossAttackCards, kitCard, kitCardNumber, soundCues } from '../../../src/data/index';
-import type { Hazard, Shape, SimEvent, Vec } from '../../../src/sim/contract/index';
+import { isHoled, touchesHoled } from '../../../src/sim/contract/index';
+import type { Hazard, HazardShape, Shape, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierKit } from '../../../src/sim/boss/bombardier';
 import { SNAG_KEY, chainOf, snagOwn, snagTheChain } from '../../../src/sim/boss/bombardier-la8';
@@ -74,6 +75,12 @@ const tellTicks = (f: F, first: boolean) => f.ctx.ticks(n(f, TELL) + (first ? n(
 const openTicks = (f: F) => f.ctx.ticks(n(f, 'chainbearer.snag_open_s'));
 
 /** The haul-backs of the body, in the order they were laid. */
+/**
+ * The rider's own reader over a hazard's shape, his hurt circle at a place where he stands still. It asks a
+ * place, so a shape with a hole (contract 3C, HoledShape) tests its hole and does not fill it (touchesHoled).
+ */
+const riderTouched = (shape: HazardShape, p: Vec, rider: number): boolean =>
+  isHoled(shape) ? touchesHoled(shape, p.x, p.y, rider, (whole) => shapeTouchesRider(whole, p, p, rider)) : shapeTouchesRider(shape, p, p, rider);
 const hauls = (f: F): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack === NAME);
 /** The Censer Bowl's lanes of the body (its capsules), in the order they were laid. */
 const bowls = (f: F): Hazard[] => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack === ROLL && h.shape.kind === 'capsule');
@@ -265,7 +272,7 @@ describe('Snag the Chain (LA8-dawnreach-terrace.md l.111 to l.115), the Smoke-Ch
     const rider = n(f, 'rider_hurt_radius_L');
     // A place on the lane's middle, a way from its far end toward him.
     const fromFar = (d: number) => by(f, [f].length - d / l.length, [].length);
-    const touched = (p: Vec) => shapeTouchesRider(h.shape, p, p, rider);
+    const touched = (p: Vec) => riderTouched(h.shape, p, rider);
     stand(f, h.liveAt);
     let behind = [].length;
     for (let k = [f].length; k <= life; k++) {
@@ -735,7 +742,7 @@ describe('the haul-back\'s shape, one for the rider and for the picture (the lea
     expect(long).toBeGreaterThan([].length);
     const across = { x: -(card.y2 - card.y) / long, y: (card.x2 - card.x) / long };
     const rider = n(f, 'rider_hurt_radius_L');
-    const touched = (p: Vec) => shapeTouchesRider(h.shape, p, p, rider);
+    const touched = (p: Vec) => riderTouched(h.shape, p, rider);
     for (const share of [[].length, HALF, [f].length]) {
       for (const side of [[f].length, -[f].length]) {
         const off = (d: number): Vec => ({

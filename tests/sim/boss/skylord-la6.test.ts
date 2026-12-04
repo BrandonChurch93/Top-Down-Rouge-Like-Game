@@ -15,8 +15,8 @@
 // the data in for it (signs-b-helpers.ts), so the rule is proved and not the value.
 import { describe, expect, it } from 'vitest';
 import { kitCardDurationS, kitNumber } from '../../../src/data/index';
-import { addEnemy, buildData } from '../../../src/sim/contract/index';
-import type { AnyShape, Enemy, Hazard } from '../../../src/sim/contract/index';
+import { addEnemy, buildData, wholeOf } from '../../../src/sim/contract/index';
+import type { Enemy, Hazard, HazardShape } from '../../../src/sim/contract/index';
 import { partName } from '../../../src/sim/boss/role';
 import { BLOCK_PART, skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
@@ -115,8 +115,9 @@ function fromWyrm(f: F, away: number): P {
   throw new Error('no free place for a slab at that range of the Wyrm');
 }
 
-// A hazard's shape is every shape of the contract once its next cut lands (AnyShape); the lines here are capsules.
-const capsules = (marks: AnyShape[]) => marks.map((m) => structuredClone(m) as Capsule);
+// A hazard's shape is every shape of the contract, the holed one among them (HazardShape); the lines here
+// are capsules. What the shape is, is read whole (wholeOf): a line has no hole.
+const capsules = (marks: HazardShape[]) => marks.map((m) => structuredClone(wholeOf(m)) as Capsule);
 /** The four sides of a slab on the floor's own axes: right, down, left and up of the screen. */
 const SIDES: P[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
 
