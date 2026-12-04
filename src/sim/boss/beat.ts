@@ -16,7 +16,7 @@
 // No number of the game is typed here.
 import { addHazard, enemyById } from '../contract/index';
 import type { AnyShape, BossFight, Ctx, DamageClass, DangerMarkKind, Enemy, State, Tick, Vec } from '../contract/index';
-import { dist, footingOf, freeSpot, holdInRing, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
+import { dist, flownPart, footingOf, freeSpot, holdInRing, leadingBand, lingering, rideToward, setOpen, stepToward, tellSeconds } from './role';
 import type { Frame, LoopOwn, Round } from './role';
 
 /** One mark of a beat. A mark of no class is neutral: no hazard, it never hurts; it is kept for the picture. */
@@ -188,6 +188,31 @@ export interface Ground {
    * the lingering clock.
    */
   shared?: boolean;
+  /**
+   * The last of `marks` goes along a lane in the ground's life: that mark is the lane as it is told (role.ts,
+   * laneTold), the signature's to give as every mark is; it is told and checked so, and in its life it hurts
+   * only where it is on the tick (ENEMIES-bosses.md l.155, l.156). `lifeS` is the time it takes the lane.
+   * It is no ground that stays: no lingering clock is laid on it.
+   */
+  travels?: Travel;
+}
+
+/**
+ * The lane of a ground's travelling mark, from its start to its end, as wide as `wideL`, and how the thing
+ * goes it:
+ *  - 'roll' (and where `as` is left out): a thing that rolls or is hauled: its leading band hurts, as deep
+ *    as boss_leading_edge_L, cut at the lane's start (l.155).
+ *  - 'shot': a shot: the part of its line it flew through since the last tick hurts, half its width before
+ *    and behind it (l.156).
+ * What hurts is the STAND-IN of role.ts (bandOn): a capsule as wide as the lane that reaches past neither
+ * end of it. No box is laid, as a hazard or as a print: the rider and the picture read the one shape (the
+ * lead's rule of Dec 3, 2026, 9:02 PM MT).
+ */
+export interface Travel {
+  from: Vec;
+  to: Vec;
+  wideL: number;
+  as?: 'roll' | 'shot';
 }
 
 /**
@@ -298,7 +323,7 @@ export type BeatsOwn = {
   /** A pace a signature set to the fight's end, in L a second (BeatEnd.slowTo); null: the kit's. */
   pace: number | null;
   /** Ground on its own clock. */
-  ground: { id: number; liveAt: Tick; endAt: Tick }[];
+  ground: { id: number; liveAt: Tick; endAt: Tick; travel?: { x0: number; y0: number; x1: number; y1: number; length: number; wideL: number; shot: boolean } }[];
   /** The helpers of a beat that came with a grace of the card's own (Beat.helpers.graceS), and its last tick. */
   graced: { id: number; until: Tick }[];
 };
@@ -652,10 +677,14 @@ export function beats(host: BeatHost) {
       liveAt, endAt, once: ground.once, raw: host.frame.raw(state, ctx, ground.class), own: {},
     }));
     // Ground that stays is lingering ground: its patches share one clock (ENEMIES-bosses.md l.158).
-    if (!ground.once) lingering(ctx, laid);
-    else if (ground.shared === true) for (const h of laid) h.group = laid[0]!.id;
+    // The mark that travels (Ground.travels): the last. It is no ground that stays.
+    const way = ground.travels;
+    const goer = way ? laid[laid.length - 1]! : null;
+    const travel = way ? { x0: way.from.x + 0, y0: way.from.y + 0, x1: way.to.x + 0, y1: way.to.y + 0, length: dist(way.from, way.to), wideL: way.wideL, shot: way.as === 'shot' } : null;
+    if (!ground.once) lingering(ctx, laid.filter((h) => h !== goer));
+    if (ground.shared === true) for (const h of laid) if (ground.once || h === goer) h.group = laid[0]!.id;
     if (ground.mark !== undefined) for (const h of laid) h.mark = { kind: ground.mark, shape: { ...h.shape }, from: tick };
-    for (const h of laid) own.ground.push({ id: h.id, liveAt, endAt });
+    for (const h of laid) own.ground.push(h === goer && travel ? { id: h.id, liveAt, endAt, travel } : { id: h.id, liveAt, endAt });
     return { ids: laid.map((h) => h.id), liveAt, endAt };
   }
 
@@ -675,6 +704,16 @@ export function beats(host: BeatHost) {
         if (!h) continue;
         if (tick >= g.endAt) h.phase = 'spent';
         else if (tick >= g.liveAt && h.phase === 'tell') h.phase = 'live';
+        if (g.travel && g.travel.length > 0 && h.phase === 'live') {
+          // It hurts where it is on this tick (l.155, l.156), nothing of it past either end of its lane.
+          const t = g.travel;
+          const span = Math.max(1, g.endAt - g.liveAt);
+          const was = (t.length * (tick - g.liveAt)) / span;
+          const is = (t.length * Math.min(span, tick - g.liveAt + 1)) / span;
+          h.shape = t.shot
+            ? flownPart(t, t.wideL, was, is)
+            : leadingBand(t, t.wideL, Math.min(ctx.data.number('boss_leading_edge_L'), t.length), is);
+        }
       }
       if (own.ground.some((g) => tick >= g.endAt)) own.ground = own.ground.filter((g) => tick < g.endAt);
     },
