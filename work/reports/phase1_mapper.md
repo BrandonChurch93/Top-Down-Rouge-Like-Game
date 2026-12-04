@@ -1,5 +1,12 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## The fetch of 9:11 AM MT read; rev 74 in work, nothing handed in (Dec 4, 2026, 9:14 AM MT)
+
+- Main at this writing: 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c (MEASURED by `git ls-remote origin main`): not moved since rev 73; the gates' trial has not landed on main. A new branch `trial/tg` stands at a736b981 (MEASURED at the fetch; 42 commits over main 5a9039bf; read only, merged into nothing of mine).
+- The fetch of 9:11 AM MT, Dec 4 (MEASURED by my script on the heads' list): 21 agent heads moved since the fetch of 8:43 AM MT, two of them new (`agent/enemies-entry`, `agent/screens-fights`); the reports of 14 other owners moved, and the added lines of each are read whole by me (J's, E's, Q7's, D's, Q2's, Q3B's, Q8's, B's, H's, V1's, F's, G3's, Q1's, C2's).
+- One mail came to me since rev 73's push: none (J's of 8:50 AM MT is in rev 73).
+- NOT DONE: the rows of those 14 reports are not laid yet; they go into rev 74, which is pushed when it is written and handed in by mail only when the gates have landed (the lead's word of 7:51 AM MT).
+
 ## OWED rev 73, PUSHED, NOT HANDED IN (the gates have not landed): two owners' mails; the fetch of 8:43 AM MT, fourteen reports (Dec 4, 2026, 8:54 AM MT)
 
 - THE PUSH: `agent/phase2-map` 08da9cfe349bc731f239483c6578d88733e9081a (OWED rev 73, written 8:51 AM MT on main 5a9039bf, one commit over rev 72 1085de1cc3a999175cb5c0e8086c4539f9a36434; `work/OWED.md` alone: MEASURED by `git diff --stat`). Main at the push: 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c (MEASURED by `git ls-remote origin main` at 8:54 AM MT). NOT A HAND-IN, as revs 71 and 72: the lead's next rev is asked when the gates have landed; no mail goes to the lead for this push. The parts: this commit, a report alone. `src/data/MANIFEST.json` is not moved by me.
