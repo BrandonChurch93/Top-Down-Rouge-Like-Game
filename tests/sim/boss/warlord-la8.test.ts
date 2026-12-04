@@ -12,13 +12,13 @@
 // in for it (signs-b-helpers.ts), so the rule is proved, not the value.
 import { describe, expect, it } from 'vitest';
 import { addHazard, buildData, postStrays, shapeBox, solidCapsule, solidCircle, solidGap } from '../../../src/sim/contract/index';
-import type { BossRing, Bounds, Enemy, EnemyPost, Hazard, Shape, Solid, SolidShape } from '../../../src/sim/contract/index';
+import type { BossRing, Bounds, Enemy, EnemyPost, Hazard, Shape, SimData, Solid, SolidShape } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { BREAK_THE_SQUARE_KEY, breakTheSquare, squareOwn, standardFits, standardPlace, standardStep } from '../../../src/sim/boss/warlord-la8';
 import { NEAR, rideTo, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, named, turns, unnamed, withStandIns } from './signs-b-helpers';
+import { cueAsks, landFixture, named, saidAt, turns, unnamed, withStandIns } from './signs-b-helpers';
 
 type F = RoleFixture<WarlordKit>;
 type P = { x: number; y: number };
@@ -1631,5 +1631,179 @@ describe('addendum 014, rule 10: the guards\' seam, the post each guard carries'
       expect(carried(f).size).toBe(0);
     }
     expect(called).toBeGreaterThan(0);
+  });
+});
+
+describe('Break the Square, its sounds (game-plan/sound/cues.tsv, B393, B394, B395 and B397)', () => {
+  const CUES = ['B393', 'B394', 'B395', 'B397'] as const;
+  /** A data set that names no time of the swing (a stage of the test): the astrolabe is off on it. */
+  const noSwing: SimData = {
+    ...DATA,
+    number: (name) => {
+      if (name === ('hierarch.align_s' as never)) throw new Error('hierarch.align_s is not named on this data set');
+      return DATA.number(name);
+    },
+  };
+
+  it('the data asks for the four cues by a moment of the Hierarch, and of its stronger form', () => {
+    for (const strong of [false, true]) {
+      const f = hierarch(strong);
+      for (const cue of CUES) expect(cueAsks(f, cue, 'bossBeat', cue)).toBe(true);
+    }
+  });
+
+  it.each([[false, 'plain'], [true, 'stronger']] as const)('B393, the rings turn, and B394, the chime: the first as the fight begins and on each tick the rings stand in line, the second on the first tick of each swing; nothing between (%s: %s form)', (strong, _name) => {
+    const f = hierarch(strong);
+    const began = f.state.clock.tick;
+    expect(saidAt(f, 'B393')).toEqual([began]);
+    stand(f, outside(f, W));
+    const turnsAt = [began];
+    const chimesAt: number[] = [];
+    for (let k = 1; k <= 3; k++) {
+      until(f, () => {
+        if (sq(f).align === null) {
+          expect(saidAt(f, 'B393')).toEqual(turnsAt);
+          expect(saidAt(f, 'B394')).toEqual(chimesAt);
+        }
+        return sq(f).align !== null;
+      }, 'the rings begin to swing');
+      chimesAt.push(began + every(f) * k);
+      expect(saidAt(f, 'B394')).toEqual(chimesAt);
+      until(f, () => {
+        if (sq(f).align !== null) expect(saidAt(f, 'B393')).toEqual(turnsAt);
+        return sq(f).align === null;
+      }, 'the rings stand in line');
+      turnsAt.push(began + every(f) * k + swing(f));
+      expect(saidAt(f, 'B393')).toEqual(turnsAt);
+      expect(saidAt(f, 'B394')).toEqual(chimesAt);
+    }
+  });
+
+  it('B395, the stamp: said on the tick the square turns at a chime, and at no chime that turns nothing: none before a square stands, none where the open side is away from the knight still', () => {
+    // Before a square stands: the signature's own seams alone, the role calling no guard.
+    const bare = hierarch();
+    stand(bare, outside(bare, W));
+    for (let i = 0; i < every(bare) + swing(bare) + 1; i++) {
+      bare.state.clock.tick += 1;
+      S.tick!(bare.state, bare.ctx, bare.fight, bare.body);
+    }
+    expect(sq(bare).formed).toBe(false);
+    expect(saidAt(bare, 'B394')).toHaveLength(1);
+    expect(saidAt(bare, 'B393')).toHaveLength(2);
+    expect(saidAt(bare, 'B395')).toEqual([]);
+
+    const f = formed(hierarch(), W);
+    expect(sq(f).open).toBe(E);
+    chime(f);
+    expect(sq(f).turns).toBe(0);
+    expect(saidAt(f, 'B395')).toEqual([]);
+    stand(f, outside(f, N));
+    until(f, () => {
+      expect(saidAt(f, 'B395')).toEqual([]);
+      return sq(f).align !== null;
+    }, 'the rings begin to swing');
+    until(f, () => sq(f).align === null, 'the rings stand in line');
+    expect(sq(f).turns).toBe(1);
+    const turned = f.state.clock.tick;
+    expect(saidAt(f, 'B395')).toEqual([turned]);
+    // The chime and the turning rings are said at every alignment, the stamp at this one alone.
+    expect(saidAt(f, 'B393').at(-1)).toBe(turned);
+    expect(saidAt(f, 'B394')).toHaveLength(saidAt(f, 'B393').length - 1);
+    until(f, () => f.state.clock.tick >= sq(f).reform, 'the square has re-formed');
+    expect(saidAt(f, 'B395')).toEqual([turned]);
+  });
+
+  it('B395 is not said at a chime whose turn a live mark holds; it is at the next, when the mark is over', () => {
+    const f = formed(hierarch(), W);
+    stand(f, outside(f, N));
+    const mark = liveMark(f, by(f, SOUTH, 0));
+    chime(f);
+    expect(sq(f).turns).toBe(0);
+    expect(saidAt(f, 'B395')).toEqual([]);
+    mark.phase = 'spent';
+    chime(f);
+    expect(sq(f).open).toBe(SOUTH);
+    expect(saidAt(f, 'B395')).toEqual([f.state.clock.tick]);
+  });
+
+  it('B397, the clatter: said once on the tick the square is broken, the Hierarch standing open on it; not before, and not while it stands', () => {
+    const f = formed(hierarch(), W);
+    comeIn(f, E, half(f) - NEAR);
+    rideIn(f, n(f, 'hierarch.inside_L') + NEAR);
+    expect(sq(f).formed).toBe(true);
+    expect(saidAt(f, 'B397')).toEqual([]);
+    rideIn(f, n(f, 'hierarch.inside_L'));
+    expect(sq(f).formed).toBe(false);
+    expect(f.fight.open).toBe(true);
+    const broke = f.state.clock.tick;
+    expect(saidAt(f, 'B397')).toEqual([broke]);
+    until(f, () => !f.fight.open, 'the stand ends');
+    expect(saidAt(f, 'B397')).toEqual([broke]);
+  });
+
+  it('B397 is said where the square breaks, not where the Hierarch stands: broken in a Mace Reave\'s tell, on that tick, and not again at the stand after the strike', () => {
+    const f = formed(hierarch(), W);
+    until(f, () => {
+      stand(f, by(f, E, stride(f)));
+      return own(f).phase === 'tell' && own(f).attack === 'reave';
+    }, 'a Mace Reave is told');
+    tick(f);
+    comeIn(f, E);
+    rideIn(f, n(f, 'hierarch.inside_L'));
+    expect(own(f).phase).toBe('tell');
+    expect(sq(f)).toMatchObject({ formed: false, owed: true });
+    const broke = f.state.clock.tick;
+    expect(saidAt(f, 'B397')).toEqual([broke]);
+    until(f, () => !sq(f).owed, 'the stand comes');
+    expect(f.fight.open).toBe(true);
+    expect(f.state.clock.tick).toBeGreaterThan(broke);
+    expect(saidAt(f, 'B397')).toEqual([broke]);
+  });
+
+  it('B397 is not said for a square that stands no longer because its last guard is dead; it is said again for the square of the next loop', () => {
+    const f = formed(hierarch(), W);
+    slay(f);
+    tick(f);
+    expect(sq(f).formed).toBe(false);
+    expect(saidAt(f, 'B397')).toEqual([]);
+
+    const g = formed(hierarch(), W);
+    comeIn(g, E);
+    rideIn(g, n(g, 'hierarch.inside_L'));
+    const first = saidAt(g, 'B397');
+    expect(first).toHaveLength(1);
+    const loop = own(g).loop;
+    stand(g, outside(g, W));
+    until(g, () => own(g).loop > loop && sq(g).formed, 'a square of the next loop');
+    expect(saidAt(g, 'B397')).toEqual(first);
+    const open = sq(g).open;
+    until(g, () => {
+      if (sq(g).formed) {
+        if (sq(g).within) stand(g, outside(g, across(sq(g).open)));
+        else {
+          comeIn(g, sq(g).open);
+          if (sq(g).formed) rideIn(g, n(g, 'hierarch.inside_L'));
+        }
+      }
+      return !sq(g).formed;
+    }, 'the square of the next loop is broken');
+    expect(open).toBeGreaterThanOrEqual(0);
+    expect(sq(g).broke).toBe(own(g).loop);
+    expect(saidAt(g, 'B397')).toEqual([...first, g.state.clock.tick]);
+  });
+
+  it('a data set that names no time of the swing: the astrolabe is off, and neither the turning rings nor the chime nor the stamp is said', () => {
+    const f = formed(hierarch(false, noSwing), W);
+    stand(f, outside(f, N));
+    until(f, () => f.state.clock.tick > every(f) * 3, 'three times the rings\' clock');
+    expect(sq(f).turns).toBe(0);
+    for (const cue of ['B393', 'B394', 'B395']) expect(saidAt(f, cue)).toEqual([]);
+  });
+
+  it('the role with no signature says none of the four through two loops', () => {
+    const f = plain();
+    stand(f, outside(f, W));
+    until(f, () => own(f).loop >= 2, 'two loops');
+    for (const cue of CUES) expect(saidAt(f, cue)).toEqual([]);
   });
 });

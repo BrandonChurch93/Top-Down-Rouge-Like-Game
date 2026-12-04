@@ -10,6 +10,7 @@ import { addHazard } from '../../../../src/sim/contract/index';
 import type { AnyShape, Vec } from '../../../../src/sim/contract/index';
 import { cardsOfElite, eliteClass, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import type { Card } from '../../../../src/sim/enemies/elites/index';
+import { restSite } from '../../../../src/sim/enemies/landrule';
 import { shapeTouchesRider } from '../../../../src/sim/rider/geometry';
 import { half, makeEliteBed, NEVER, polar, runOut, start } from './bed';
 import type { EliteBed, Seen } from './bed';
@@ -736,6 +737,35 @@ describe('Flank Bile Spill: the veteran trim of Belly Belch, Bile-Belly Troll (E
       if (was) field.freePlace = was;
       else delete field.freePlace;
     }
+  });
+
+  // "Obeying `LandRule.SiteRest` 1.50 s, no overlap ... (omitting any pool cleanly if cap or site checks fail"
+  // (l.192); ENEMIES-behaviours.md l.523: "any intersection of shapes counts as the same site". The rest is
+  // the module's own mark of a land rule's site (../landrule.ts, restSite).
+  it('a rule\'s site at rest that meets a flank\'s footprint beside its centre holds no pool there, and the other flank holds its pool; the rest over, each flank holds its own', () => {
+    const r = half(t('poolDiameter_L'));
+    const [left, right] = flanks() as [Vec, Vec];
+    const rule = makeEliteBed('Alpha Dire Wolf').cards.find((c) => c.patch?.rule)!.patch!.of;
+    // A site of the pool's own size beside the left flank, away from the Troll's ring across the bearing's
+    // flank line: its centre outside the pool's ring, the two footprints meeting; clear of the other flank.
+    const site: AnyShape = { kind: 'circle', x: left.x, y: left.y - (r + half(r)), r };
+    const off = (p: Vec): number => Math.hypot(p.x - site.x, p.y - site.y);
+    expect(off(left)).toBeGreaterThan(r);
+    expect(off(left)).toBeLessThan(r + r);
+    expect(off(right)).toBeGreaterThan(r + r);
+    const spilt = (over: boolean): Vec[] => {
+      const bed = makeEliteBed(eliteOf(h), false, true);
+      const tick = bed.state.clock.tick;
+      const span = bed.ctx.ticks(n('tell_s')) + bed.ctx.ticks(n('strike_s')) + bed.ctx.ticks(t('poolTell_s')) + bed.ctx.ticks(t('poolLive_s'));
+      const mark = restSite(bed.state, bed.ctx, { id: NEVER }, rule, undefined, site, tick + span, NEVER);
+      expect(mark.own['rest']).toBe(true);
+      if (over) { mark.liveAt = tick; mark.endAt = tick; }
+      return spots(bed);
+    };
+    near(spilt(false), [right]);
+    const all = flanks().slice(0, Math.min(t('trimPools'), cap('poolCapLater')));
+    expect(all.length).toBeGreaterThan(1);
+    near(spilt(true), all);
   });
 
   it('below the level the data names, the ring alone', () => {

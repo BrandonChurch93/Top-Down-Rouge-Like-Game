@@ -1,0 +1,793 @@
+{
+ "screen": "Settings, group_controls_touch_remap_not_approved",
+ "screen_id": "settings",
+ "shape": "ipad",
+ "proposals": [
+  "The key legend stands inside the panel, at the foot of its room at the left. Why: the panel of settings 1 reaches the design box's foot on the sideways phone and the iPad and leaves 22 px under it on the computer, so a legend at the page's foot would lie on the panel's frame; Part 2 names no place for it.",
+  "On the wide shapes a button of the list (Export, Import, Delete, Credits, Remap keys) stands inside its row's sides. Why: painted so on UI69-1_m8 (the buttons narrower than the lines between them); no number of its own.",
+  "Where the save's version and its scope notice hold on one line they share it, the version at the left. Why: on the sideways phone the Save group then needs one line less of a window about 190 pt high.",
+  "At Text size 125% and 150% each row is as high as its own words need; at 100% the rows of a list share one height. Why: at 150% on the upright phone one label on three lines would make all eleven Display rows 142 pt high.",
+  "In the read-only second tab the three dimmed buttons carry no reason line of their own. Why: the banner and the Save status directly above them already say Dusk Knight is open in another tab; a third copy adds nothing.",
+  "Screen shake is dimmed while Reduce Motion holds it at 0. Why: its value says the reason (0 (Reduce Motion)) and a live-looking slider that does nothing misleads.",
+  "The legend names the group keys with the Remap view's action names: Previous Tab, Next Tab, and BACK. Why: they are the words the player meets when remapping; the plan gives the legend no words of its own.",
+  "The room for a focus ring round the rows is kept only when keys or a controller were used last; on touch the rows start at the top of their window. Why: no ring is drawn on touch."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "PLACEHOLDER ART OWED: the kept menu landscape, 2048 x 1536 px",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    1024.0,
+    768.0
+   ],
+   "dim": true,
+   "bleed": true
+  },
+  {
+   "name": "Settings panel",
+   "box": [
+    30.0,
+    66.0,
+    964.0,
+    659.0
+   ],
+   "part": "panel.frame",
+   "effect": "panel_shadow",
+   "children": [
+    {
+     "name": "Back",
+     "box": [
+      20.0,
+      54.5,
+      56.0,
+      56.0
+     ],
+     "role": "iconbox",
+     "part": "button.iconbox",
+     "icon": "icon.back",
+     "icon_h": 28.0
+    },
+    {
+     "name": "Settings panel head crest",
+     "box": [
+      330.0,
+      -32.0,
+      303.5,
+      80.0
+     ],
+     "bleed": true,
+     "children": [
+      {
+       "name": "Settings panel head crest sprig left",
+       "box": [
+        0.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest sprig right",
+       "box": [
+        178.0,
+        45.0,
+        125.5,
+        35.0
+       ],
+       "part": "panel.crest",
+       "flip": "h",
+       "bleed": true
+      },
+      {
+       "name": "Settings panel head crest seal",
+       "box": [
+        112.0,
+        0.0,
+        80.0,
+        80.0
+       ],
+       "part": "seal",
+       "bleed": true,
+       "children": [
+        {
+         "name": "Settings panel head crest seal star",
+         "box": [
+          21.0,
+          20.0,
+          38.5,
+          40.0
+         ],
+         "part": "seal.star.wax",
+         "bleed": true
+        }
+       ]
+      }
+     ],
+     "note": "bleed: the head's crest laps the panel's top edge (13a point 18) and goes with its block, the panel (P2C-170 (b) (2)); it lies inside the design box, and Settings is one block with no pin"
+    },
+    {
+     "name": "Settings panel head word",
+     "box": [
+      333.5,
+      52.5,
+      297.0,
+      60.0
+     ],
+     "style": "title",
+     "size": 60.0,
+     "scales": false,
+     "line_height": 1.0,
+     "text_key": "menu.settings.title"
+    },
+    {
+     "name": "Settings panel head rule",
+     "box": [
+      342.0,
+      104.5,
+      280.0,
+      10.0
+     ],
+     "children": [
+      {
+       "name": "Settings panel head rule left",
+       "box": [
+        0.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#b58a2e 40%,#b58a2e)"
+      },
+      {
+       "name": "Settings panel head rule right",
+       "box": [
+        149.0,
+        4.5,
+        131.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#b58a2e,#b58a2e 60%,#0000)"
+      },
+      {
+       "name": "Settings panel head rule diamond",
+       "box": [
+        135.0,
+        0.0,
+        10.0,
+        10.0
+       ],
+       "part": "pips",
+       "state": "diamond filled"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tabs",
+   "box": [
+    50.0,
+    189.0,
+    230.0,
+    424.0
+   ],
+   "children": [
+    {
+     "name": "tab Sound",
+     "box": [
+      0.0,
+      0.0,
+      230.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.settings.group_sound",
+     "note": "tabs laid by RULINGS-G2 G2R-13 point 13, correction 13 and its point 18: step (a): a rail of 6 tabs one under the other, 230 wide; every label 26 pt on one line; 24.4 pt or more beside every label"
+    },
+    {
+     "name": "tab Display",
+     "box": [
+      0.0,
+      72.0,
+      230.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.settings.group_display"
+    },
+    {
+     "name": "tab Danger Marks",
+     "box": [
+      0.0,
+      144.0,
+      230.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.settings.group_danger"
+    },
+    {
+     "name": "tab Controls",
+     "box": [
+      0.0,
+      216.0,
+      230.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "selected",
+     "style": "tab_selected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.settings.group_controls"
+    },
+    {
+     "name": "tab Gameplay",
+     "box": [
+      0.0,
+      288.0,
+      230.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.settings.group_gameplay"
+    },
+    {
+     "name": "tab Save",
+     "box": [
+      0.0,
+      360.0,
+      230.0,
+      64.0
+     ],
+     "role": "tab",
+     "part": "tab",
+     "state": "unselected",
+     "style": "tab_unselected",
+     "pad": 22.0,
+     "size": 26.0,
+     "scales": false,
+     "text_key": "menu.settings.group_save"
+    }
+   ]
+  },
+  {
+   "name": "controls well",
+   "box": [
+    294.0,
+    189.0,
+    680.0,
+    516.0
+   ],
+   "fill": "rgba(12,9,6,.55)",
+   "stroke": "rgba(181,138,46,.45)",
+   "stroke_w": 1,
+   "radius": 4.0
+  },
+  {
+   "name": "controls rows",
+   "clip": "y",
+   "box": [
+    298.0,
+    193.0,
+    672.0,
+    508.0
+   ],
+   "content_h": 757.5,
+   "children": [
+    {
+     "name": "row Touch stick placement",
+     "box": [
+      0.0,
+      4.0,
+      656.0,
+      88.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Touch stick placement label",
+       "box": [
+        14.0,
+        1.0,
+        333.0,
+        86.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.touch_stick_mode.label"
+      },
+      {
+       "name": "Touch stick placement line",
+       "box": [
+        14.0,
+        91.0,
+        628.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Touch stick placement stepper",
+       "box": [
+        361.0,
+        22.0,
+        281.0,
+        44.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "at_start": true,
+       "size": 22,
+       "scales": true,
+       "text_key": "menu.settings.choice.floating"
+      }
+     ]
+    },
+    {
+     "name": "row Touch stick size",
+     "box": [
+      0.0,
+      100.0,
+      656.0,
+      54.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Touch stick size label",
+       "box": [
+        14.0,
+        5.0,
+        333.0,
+        43.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.touch_stick_size.label"
+      },
+      {
+       "name": "Touch stick size line",
+       "box": [
+        14.0,
+        57.0,
+        628.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Touch stick size stepper",
+       "box": [
+        361.0,
+        5.0,
+        281.0,
+        44.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "text_key": "menu.settings.choice.medium"
+      }
+     ]
+    },
+    {
+     "name": "row Touch stick dead zone",
+     "box": [
+      0.0,
+      162.0,
+      656.0,
+      88.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Touch stick dead zone label",
+       "box": [
+        14.0,
+        1.0,
+        277.0,
+        86.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.touch_stick_deadzone.label"
+      },
+      {
+       "name": "Touch stick dead zone line",
+       "box": [
+        14.0,
+        91.0,
+        628.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Touch stick dead zone slider",
+       "box": [
+        305.0,
+        20.0,
+        240.0,
+        48.0
+       ],
+       "role": "slider",
+       "value": 0.36000000000000004
+      },
+      {
+       "name": "Touch stick dead zone value",
+       "box": [
+        559.0,
+        -4.0,
+        83.0,
+        96.0
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "right",
+       "text": "0.14",
+       "free": true
+      }
+     ]
+    },
+    {
+     "name": "row Touch stick sensitivity",
+     "box": [
+      0.0,
+      258.0,
+      656.0,
+      88.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Touch stick sensitivity label",
+       "box": [
+        14.0,
+        1.0,
+        277.0,
+        86.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.touch_stick_sensitivity.label"
+      },
+      {
+       "name": "Touch stick sensitivity line",
+       "box": [
+        14.0,
+        91.0,
+        628.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Touch stick sensitivity slider",
+       "box": [
+        305.0,
+        20.0,
+        240.0,
+        48.0
+       ],
+       "role": "slider",
+       "value": 0.4
+      },
+      {
+       "name": "Touch stick sensitivity value",
+       "box": [
+        559.0,
+        -4.0,
+        83.0,
+        96.0
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "right",
+       "text": "1.0",
+       "free": true
+      }
+     ]
+    },
+    {
+     "name": "row Right-stick facing",
+     "box": [
+      0.0,
+      354.0,
+      656.0,
+      54.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Right-stick facing label",
+       "box": [
+        14.0,
+        5.0,
+        471.0,
+        43.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.right_stick_facing.label"
+      },
+      {
+       "name": "Right-stick facing line",
+       "box": [
+        14.0,
+        57.0,
+        628.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Right-stick facing word",
+       "box": [
+        499.0,
+        -4.0,
+        56.0,
+        62.0
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.off"
+      },
+      {
+       "name": "Right-stick facing toggle",
+       "box": [
+        563.0,
+        10.0,
+        79.0,
+        34.0
+       ],
+       "role": "toggle",
+       "on": false
+      }
+     ]
+    },
+    {
+     "name": "row Controller dead zone",
+     "box": [
+      0.0,
+      416.0,
+      656.0,
+      88.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Controller dead zone label",
+       "box": [
+        14.0,
+        1.0,
+        277.0,
+        86.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "lines": 2,
+       "text_key": "menu.settings.gamepad_deadzone.label"
+      },
+      {
+       "name": "Controller dead zone line",
+       "box": [
+        14.0,
+        91.0,
+        628.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Controller dead zone slider",
+       "box": [
+        305.0,
+        20.0,
+        240.0,
+        48.0
+       ],
+       "role": "slider",
+       "value": 0.3333333333333333
+      },
+      {
+       "name": "Controller dead zone value",
+       "box": [
+        559.0,
+        -4.0,
+        83.0,
+        96.0
+       ],
+       "style": "number",
+       "size": 22,
+       "scales": true,
+       "align": "right",
+       "text": "0.15",
+       "free": true
+      }
+     ]
+    },
+    {
+     "name": "row Controller vibration",
+     "box": [
+      0.0,
+      512.0,
+      656.0,
+      54.0
+     ],
+     "role": "row",
+     "children": [
+      {
+       "name": "Controller vibration label",
+       "box": [
+        14.0,
+        5.0,
+        471.0,
+        43.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.gamepad_vibration.label"
+      },
+      {
+       "name": "Controller vibration line",
+       "box": [
+        14.0,
+        57.0,
+        628.0,
+        1.0
+       ],
+       "fill": "linear-gradient(90deg,#0000,#8b6a25 15%,#8b6a25 85%,#0000)"
+      },
+      {
+       "name": "Controller vibration word",
+       "box": [
+        499.0,
+        -4.0,
+        56.0,
+        62.0
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "right",
+       "text_key": "menu.settings.choice.on"
+      },
+      {
+       "name": "Controller vibration toggle",
+       "box": [
+        563.0,
+        10.0,
+        79.0,
+        34.0
+       ],
+       "role": "toggle",
+       "on": true
+      }
+     ]
+    },
+    {
+     "name": "row Button prompts",
+     "box": [
+      0.0,
+      574.0,
+      656.0,
+      54.0
+     ],
+     "role": "read",
+     "children": [
+      {
+       "name": "Button prompts label",
+       "box": [
+        14.0,
+        5.0,
+        333.0,
+        43.5
+       ],
+       "style": "label",
+       "size": 26,
+       "scales": true,
+       "align": "left",
+       "text_key": "menu.settings.gamepad_prompts.label"
+      },
+      {
+       "name": "Button prompts stepper",
+       "box": [
+        361.0,
+        5.0,
+        281.0,
+        44.0
+       ],
+       "role": "stepper",
+       "style": "number",
+       "at_start": true,
+       "size": 22,
+       "scales": true,
+       "text_key": "menu.settings.choice.auto"
+      }
+     ]
+    },
+    {
+     "name": "REMAP KEYS",
+     "box": [
+      14.0,
+      640.0,
+      628.0,
+      68.0
+     ],
+     "role": "secondary",
+     "part": "button.iron",
+     "style": "button_on_iron",
+     "size": 30.0,
+     "scales": false,
+     "text_key": "menu.settings.key_bindings.label"
+    }
+   ]
+  }
+ ]
+}

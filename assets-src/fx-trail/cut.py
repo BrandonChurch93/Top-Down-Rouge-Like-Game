@@ -10,6 +10,7 @@ What it does, and nothing else:
   2. the band is MEASURED: its middle is the row with the most white-hot light, its two sides the outermost
      rows whose mean alpha is LEVEL of the most (the ragged flame tips and the sparks lie outside them);
   3. the band's width is taken evenly about the white-hot middle (the wider of the two measured halves, twice);
+  3b. the alpha of the frame is lifted by GAIN (the colour is untouched; no pixel without paint gets any);
   4. writes pieces/trail.png: LENGTH band widths of the sheet's middle long and FRAME band widths high, the
      white-hot line on the frame's middle row, and pieces/index.json.
   5. MEASURES the rows of the frame that hold any paint at all (paintedRows) and the share of the frame's
@@ -28,6 +29,9 @@ CLOSE = 5            # a dark line shut in by paint within this many pixels stay
 LEVEL = 0.5          # a row belongs to the band while its mean alpha is this share of the most of any row
 LENGTH = 1.5         # PICK: the frame's length in band widths (a stamp of the trail is about that long, see RECIPE.md)
 FRAME = 2            # PICK: the frame's height in band widths: the band is one half of it (mutations.ts, TRAIL.band)
+GAIN = 2.0           # PICK: the faint paint is lifted, alpha to 1 - (1 - alpha) ** GAIN, AFTER the band is measured on the
+                     # light as painted: under the ground's cap the band's soft sides were not told from the floor
+                     # (assets-src/fx-trail/told.py; RECIPE.md, "The weak half"). 1 leaves the alpha as painted.
 
 
 def glow_to_alpha(rgb, close=0):
@@ -63,7 +67,14 @@ def main():
     y0 = middle - (FRAME * band) // 2
     if y0 < 0 or y0 + FRAME * band > h or x0 < 0:
         raise SystemExit('the frame falls off the sheet')
-    piece = px[y0:y0 + FRAME * band, x0:x0 + length]
+    piece = px[y0:y0 + FRAME * band, x0:x0 + length].copy()
+    as_painted = piece[:, :, 3].astype(np.float32) / 255.0
+    piece[:, :, 3] = np.round((1.0 - (1.0 - as_painted) ** GAIN) * 255.0).astype(np.uint8)
+    # of the band's painted pixels, the share under half alpha: as painted, and as the frame is written
+    in_band = np.zeros(piece.shape[:2], dtype=bool)
+    in_band[(FRAME * band) // 2 - half:(FRAME * band) // 2 + half] = True
+    faint_of = lambda a: round(float(((a > 0) & (a < 0.5) & in_band).sum() / max(1, ((a > 0) & in_band).sum())), 4)
+    band_faint = [faint_of(as_painted), faint_of(piece[:, :, 3].astype(np.float32) / 255.0)]
     os.makedirs(os.path.join(HERE, 'pieces'), exist_ok=True)
     Image.fromarray(piece, 'RGBA').save(os.path.join(HERE, 'pieces', 'trail.png'))
     painted = np.nonzero(piece[:, :, 3].max(axis=1) > 0)[0]
@@ -72,7 +83,7 @@ def main():
     painted_half = max(frame_h / 2 - painted_rows[0], painted_rows[1] - frame_h / 2)
     index = {'sheet': SHEET, 'sha256': sha, 'sheetSize': [w, h], 'middleRow': middle, 'bandRows': [top, bottom], 'bandPx': band,
              'frame': [length, FRAME * band], 'frameAt': [x0, y0], 'bandOfFrame': 1 / FRAME, 'lengthInBands': LENGTH,
-             'paintedRows': painted_rows, 'paintedOfFrame': round(2 * painted_half / frame_h, 4),
+             'gain': GAIN, 'bandFaintAsPainted': band_faint[0], 'bandFaint': band_faint[1], 'paintedRows': painted_rows, 'paintedOfFrame': round(2 * painted_half / frame_h, 4),
              'rowsPaintedShare': [round(float(rows[middle - half:middle + half].mean()), 3), round(float(rows[y0:middle - half].mean()), 3), round(float(rows[middle + half:y0 + FRAME * band].mean()), 3)]}
     json.dump(index, open(os.path.join(HERE, 'pieces', 'index.json'), 'w'), indent=2)
     open(os.path.join(HERE, 'pieces', 'index.json'), 'a').write('\n')

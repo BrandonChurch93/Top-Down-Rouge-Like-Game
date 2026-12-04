@@ -59,6 +59,13 @@ const MOMENT = { keyboard: 'list', controller: 'controller_caps' } as const;
 const CAPTURE = { keyboard: 'capture', controller: 'capture_pad' } as const;
 /** The moments that hold caps of the keyboard the list at rest does not (other keys, on their own caps). */
 const KEY_CAPS = ['key_caps', 'swap'] as const;
+/**
+ * The end of a moment the build composed itself (pipeline/compose/README.md), not approved: the view on the two
+ * phones, where the planning laid none (GAME-PLAN-settings.md l.55: the row that opens the view is shown by what
+ * is attached, not by the device's shape). Each is the planning's moment of that name, so a moment asked of a
+ * family that has no file of it is that family's built one.
+ */
+export const BUILT = '_not_approved';
 
 interface Row { row: LayoutElement; action: string; slots: LayoutElement[] }
 
@@ -68,7 +75,8 @@ export function rowsOn(elements: LayoutElement[]): Row[] {
   if (list === null) return [];
   const rows: Row[] = [];
   for (const row of kids(list)) {
-    const key = kids(row).find((k) => k.text_key?.startsWith(ACTION) === true)?.text_key;
+    // The action's name is the row's first words; a row may hold its slots' column words too (the upright phone's), which are no action.
+    const key = kids(row).find((k) => k.text_key?.startsWith(ACTION) === true && !SLOT_WORDS.some((w) => w === k.text_key))?.text_key;
     if (key !== undefined) rows.push({ row, action: key.slice(ACTION.length), slots: kids(row).filter((k) => k.role === SLOT_ROLE) });
   }
   return rows;
@@ -213,7 +221,7 @@ function promptOf(elements: LayoutElement[]): LayoutElement[] {
 }
 
 function show(elements: LayoutElement[], view: RemapView, ctx: BindContext): void {
-  const sibling = (moment: string): LayoutFile | null => ctx.sibling?.(moment) ?? null;
+  const sibling = (moment: string): LayoutFile | null => ctx.sibling?.(moment) ?? ctx.sibling?.(`${moment}${BUILT}`) ?? null;
   // The list of the view's device, and of its family of caps: where the file holds another, the sibling's whole list takes its place.
   const other = view.device !== deviceOn(elements) || (view.device === DEVICES[1] && view.prompts !== null && view.prompts !== promptsOn(elements));
   if (other) {
@@ -242,6 +250,8 @@ function show(elements: LayoutElement[], view: RemapView, ctx: BindContext): voi
 
   // The caps: each slot the view names bears its key; the slot that listens bears the mark of it.
   const rows = rowsOn(elements);
+  // Whether a row at rest is bare (the wide lists: a row wears the plate only while it is marked) or wears its plate always (the upright phone's rows).
+  const bare = rows.some((r) => r.row.state !== STATE.selected && r.row.part === undefined);
   const wanted = view.keys[view.device];
   const lists = [elements, ...(view.device === DEVICES[0] ? [MOMENT.keyboard, ...KEY_CAPS].map((m) => sibling(m)?.elements ?? []) : [])];
   const caps = capsOf(lists);
@@ -257,7 +267,7 @@ function show(elements: LayoutElement[], view: RemapView, ctx: BindContext): voi
       if (listens && cap.state !== STATE.empty) cap.state = STATE.listening; else if (cap.state === STATE.listening) delete cap.state;
     });
     // A swapped row is marked with the row plate's selected state, as the composed swap marks it.
-    if (view.swapped.includes(action)) { row.part = PART.row; row.state = STATE.selected; } else if (row.state === STATE.selected) { delete row.part; delete row.state; }
+    if (view.swapped.includes(action)) { row.part = PART.row; row.state = STATE.selected; } else if (row.state === STATE.selected) { if (bare) delete row.part; delete row.state; }
   }
 }
 
