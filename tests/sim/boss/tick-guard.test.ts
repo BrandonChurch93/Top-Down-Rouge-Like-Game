@@ -163,6 +163,18 @@ describe('R117: a status\'s tick on a boss\'s own body that is no target (index.
       }
     });
 
+    it(`${who}: the guard reads a tick alone: a weapon's own hit handed on to a body that is no target lands as it did, the role's word unasked (the enemies turn such a hit away before the frame)`, () => {
+      for (const kind of ['direct', 'area'] as const) {
+        const { f, body } = unseen(row, true);
+        const amount = body.maxHp / HITS_OF_A_BODY;
+        const asked = word.asked;
+        const one = strike(f, body, amount, kind);
+        expect(one.out, kind).toEqual({ dealt: amount, killed: false });
+        expect(one.said, kind).toBe(1);
+        expect(word.asked, kind).toBe(asked);
+      }
+    });
+
     it(`${who}: a part that is no target answers a tick nothing (BUILD-57, point 3 (c)), with health of its own or sharing its boss's bar`, () => {
       for (const shared of [false, true]) {
         const { f, body } = unseen(row, false);

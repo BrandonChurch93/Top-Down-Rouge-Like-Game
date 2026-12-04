@@ -3249,6 +3249,35 @@ function roleFor(state: State, ctx: Ctx, fight: BossFight): Role | null {
   return roleOf(ctx.data.level(state.meta.start.level).fights[fight.fight]!.row);
 }
 
+/**
+ * A role's word of its own body, asked of the roles' builder for role.ts (the mail of Dec 4, 2026, 2:37 PM
+ * MT) and read here through this stand-in until the Role holds it: true while the plan calls that body
+ * invulnerable (boss-cards/LA4-scorched-wastes.md l.187, the Gold-Thief's dive: "invulnerable while
+ * submerged"). Left out, or false: the body can be hurt.
+ */
+type Shut = (state: State, ctx: Ctx, fight: BossFight, body: Enemy) => boolean;
+
+/**
+ * Whether a tick of a status pays on a body of the boss's that is NO TARGET (the manager's BUILD-57, point 3,
+ * work/manager/BUILD-57.md: "A TICK OF A BLEED OR A BURN PAYS ON A BODY WHEREVER THE PLAN DOES NOT CALL THAT
+ * BODY INVULNERABLE, UNHITTABLE OR GONE. A body the player cannot aim at is not by that a body that cannot be
+ * hurt"; the lead's row R117 of Dec 4, 2026, 2:33 PM MT, point 2). The enemies hand such a tick on whatever
+ * `targetable` says; a body that is a target is never asked of here.
+ *  - It pays on the own body of a fight under way that its role does not call shut: the Marksman in her
+ *    unseen leap, the Skylord out of the view (point 3 (a), states 5 and 6).
+ *  - It is turned away where the role calls its body shut: the Gold-Thief's dive (point 3 (b), state 4).
+ *  - It is turned away on a body of no fight under way: a boss's body leaving (state 8; `leave` makes it no
+ *    target and hands it to the enemies, who take it for gone, and a body gone is turned away before this).
+ *  - It is turned away on a part: "outside the time its card makes it a target a part answers nothing"
+ *    (point 3 (c)).
+ * A fight no role runs (the Breaker's, a giant's) makes its body no target but as it leaves or dies.
+ */
+function tickPays(state: State, ctx: Ctx, fight: BossFight | null, enemy: Enemy): boolean {
+  if (!fight || fight.stage !== 'fight' || enemy.id !== fight.enemyId) return false;
+  const shut = (roleFor(state, ctx, fight) as { shut?: Shut } | null)?.shut;
+  return shut === undefined || !shut(state, ctx, fight, enemy);
+}
+
 /** The parts of this fight's boss that stand on the field (role.ts, isPart). */
 function partsOf(state: State, fight: BossFight): Enemy[] {
   return state.enemies.filter((e) => !e.gone && isPart(fight, e));
@@ -3568,6 +3597,10 @@ const unsaid: BossModule = {
   damage(state, ctx, enemy, hit): EnemyHitResult {
     const fight = state.boss;
     if (enemy.gone || enemy.hp <= 0 || hit.amount <= 0) return { dealt: 0, killed: false };
+    // R117: a status's tick on a body that is no target pays only where `tickPays` says so. Nothing is
+    // dealt, nothing said and the role not told where it is turned away; the status's time runs on (the
+    // weapons').
+    if (hit.kind === 'status' && !enemy.targetable && !tickPays(state, ctx, fight, enemy)) return { dealt: 0, killed: false };
     if (fight && fight.stage === 'fight' && isPart(fight, enemy) && sharesBar(enemy)) {
       // A part that shares its boss's bar (SHARED_WORD; LA6-ashen-citadel.md l.81 "their shared health bar"):
       // the hit goes down the boss's own path against the boss's bar. The bonus is the struck body's alone
