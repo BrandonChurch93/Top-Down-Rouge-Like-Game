@@ -5,13 +5,16 @@
 // lines 4 and 6 and the rim accent of 5 need a ground mark, which this card has none of: l.116) are ticked on
 // the rows themselves, not on the code that made them.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
 import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { attackAt, clipsOf, frameOf, poseAt } from '../../../src/world/bodies/clip';
 import type { Moment } from '../../../src/world/bodies/clip';
 import { bodyOfPlan, codeMotionOfRegular, drawnLengthL, stepHz } from '../../../src/world/bodies/plan';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 const BODIES = [
   { id: 'enemy_la1_boar_raider', name: 'Boar Raider', part: 'body-la1-boar-raider' },

@@ -4,7 +4,7 @@
 // that the wave clock stands for the warning and the fight and runs again after the kill, and that the run,
 // boss and all, plays back to the same hashes from its replay file.
 // Every expected number is read from the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { checkReplay, createSim, enemyById, firstRideStart, stubModules } from '../../../src/sim/index';
 import type { InputBody, Modules, Sim, SimEvent } from '../../../src/sim/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
@@ -13,6 +13,14 @@ import { chests } from '../../../src/sim/chests/index';
 import { field } from '../../../src/sim/field/index';
 import { rider } from '../../../src/sim/rider/index';
 import { TEST_WEAPON } from './helpers';
+
+/**
+ * The time a test of this file may take: a test's own clock, no number of the game. It rides the real loop of
+ * the rules (createSim), so it has the long limit of the lead's rule of Dec 4, 1:22 AM MT, and none stands on
+ * vitest's own.
+ */
+const REAL_LOOP_MS = 240_000;
+vi.setConfig({ testTimeout: REAL_LOOP_MS });
 
 /** A seed of the test: not a number of the game. */
 const SEED = 7;

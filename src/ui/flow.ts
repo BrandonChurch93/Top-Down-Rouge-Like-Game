@@ -1,10 +1,12 @@
 // Which screen stands, by its id and moment in the composed lists (work/PHASE-1-MAP.md, 6.1), as a pure
 // function of the state of the rules and of the few things only the app knows.
+import { enemyById } from '../sim/contract/index';
 import type { State } from '../sim/contract/index';
 import { fusions } from '../data/weapons';
 import { bossStands } from './bind';
 import { redrawDim, summaryForm } from './binders/chest';
 import { momentOf as evolutionReveal } from './binders/evolution';
+import { gotAwayMoment } from './binders/boss_bar';
 import { momentOf as foundBanner } from './binders/found_banner';
 import { momentOf as fusionReveal } from './binders/fusion';
 import { momentOf as landRule } from './binders/land_rules';
@@ -12,6 +14,8 @@ import { momentOf as postRevive } from './binders/post_revive';
 import { momentOf as revivePrompt } from './binders/revive_prompt';
 import { lessonNow } from './binders/teach_captions';
 import type { LessonNow } from './binders/teach_captions';
+import { fightOf } from './binders/boss_warning';
+import { barKindOf, barMomentsOf } from './hud-top';
 import type { RunUiFacts } from './run-moments';
 
 export interface ScreenNow { id: string; moment: string | null }
@@ -72,6 +76,60 @@ export function lessonStands(state: State, ui: RunUiFacts): LessonNow | null {
   return due;
 }
 
+/** The moment of the level's clear: the empty bar with the caption `Level clear`. */
+const LEVEL_CLEAR = 'bar_level_clear';
+
+/**
+ * The moment of the boss's bar while its boss stands, by the kind of the fight's bar (src/ui/hud-top.ts,
+ * barKindOf; game-plan/SCREENS-run.md l.972 to l.976, l.989, l.990; the lead's order of Dec 4, 2026, 3:35 AM
+ * MT, point 2, and yes of 4:50 AM MT):
+ * - a lord's: the notches and the phase tag; in his phase break (the stage `break`) `Guarded` and the hatch
+ *   on the held fill beside it; in his death (the stage `dying`) the clear's caption, l.990: "Only on the
+ *   final lord hit ... replace the phase badge and any `Guarded` caption with `Level clear` ... Hold through
+ *   the 6-pose death". (That line settles what this file picked before for a lord's death: the fight's bar.)
+ * - a Runner's: the gate clock under the bar; paused while the Runner cannot be hit (l.975, LR63; the
+ *   rules count the clock on the ticks its body is targetable, src/sim/boss/runner.ts). PICK (l.975 sets the
+ *   second bar "directly beneath the Runner's health bar" and names no time before it; the Runner's role says
+ *   `escapeLeft` from its first step after its entry, runner.ts sayFight, so through the entry the record
+ *   holds none): the clock stands whole there, as it is, and the bar keeps one shape from the fight's first
+ *   tick (before, the plain bar stood through the entry and the second bar came a moment in). To undo: the
+ *   plain bar's moment where `escapeLeft` is undefined, here, and 0 for it in src/ui/binders/boss_bar.ts.
+ *   Once the clock has run out (BossFight.escapeLeft at 0) `Escaping` stands
+ *   between its chevrons in the clock's place (l.975: "the second bar's text switches to `Escaping`"), in
+ *   reach or out of it: nothing is left to pause.
+ * - the Twins': their bar with the divider and the line `One health for both`.
+ * - a stronger form's: the bar in its band (l.973: "a second outer iron band framing the health bar";
+ *   boss_bar/bar_dread), `Dread` before its name. (Until the kit's rev KIT 23 the pack held no picture of
+ *   the band or of its floor, and the plain bar stood under the Dread name.)
+ * - the rest: the plain bar.
+ * PICK (game-plan/ENEMIES-lords.md l.42 and l.43 name no bar for the death's keys of a boss that is no lord):
+ * its fight's bar stays, empty with its health, until the stage is `dead`.
+ */
+/**
+ * Whether a lord stands in his break or in his death: by the fight's stage, or by his pose. The lords' frame
+ * writes the two stages behind a switch that is off (src/sim/boss/lords/seam.ts,
+ * LORD_WRITES_BREAK_AND_DYING_STAGES: "Off, the stage stays 'fight' through both and a reader tells the break
+ * and the dying by `BossFight.pose` ('break', 'dying'), which is written either way"), so the pose is what the
+ * page gets today; the stage is read too, for the day the switch is on. (Found by riding his fight on the
+ * built page: the bar that read the stage alone never showed `Guarded`.)
+ */
+const lordIn = (boss: NonNullable<State['boss']>, word: 'break' | 'dying'): boolean => boss.stage === word || boss.pose === word;
+
+function standingBar(state: State): string {
+  const boss = state.boss;
+  const fight = fightOf(state);
+  if (boss === null || fight === null) return barMomentsOf('bar')[0];
+  const kind = barKindOf(fight);
+  const [first, second, third] = barMomentsOf(kind);
+  if (kind === 'captioned') return lordIn(boss, 'dying') ? LEVEL_CLEAR : lordIn(boss, 'break') ? second! : first;
+  if (kind === 'runner') {
+    // Run out: `Escaping`, and nothing is left to pause.
+    if (boss.escapeLeft !== undefined && boss.escapeLeft <= 0) return third!;
+    return enemyById(state, boss.enemyId)?.targetable === false ? second! : first;
+  }
+  return first;
+}
+
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */
 export function runScreen(state: State, ui: RunUi): ScreenNow {
   const run = state.run;
@@ -86,7 +144,7 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
     // The death moment: the defeat screen is not open yet. PICK (kit/addenda/012 rule 4: "What is drawn in it is
     // not this addendum's"; game-plan/GAME-PLAN-systems.md l.115 names the knight's fall and no screen): the HUD
     // stands as it stood, with the boss's bar where a boss stands.
-    if (run.end.route === 'death' && (ui.deathMomentLeft ?? 0) > 0) return bossStands(state) ? at('boss_bar', 'bar_giant') : at('hud', 'hud_wave');
+    if (run.end.route === 'death' && (ui.deathMomentLeft ?? 0) > 0) return bossStands(state) ? at('boss_bar', standingBar(state)) : at('hud', 'hud_wave');
     const ring = state.boss !== null && bossStands(state) && state.boss.ring !== null;
     return at('defeat', ring ? 'defeat_boss_ring' : revealed ? 'defeat_weapon_revealed' : 'defeat_standard');
   }
@@ -148,15 +206,19 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
   if (state.boss !== null && state.boss.stage === 'warning') {
     return lesson !== null ? at('teach_captions', lesson.moment) : at('boss_warning', state.boss.last ? 'warning_boss' : 'warning_giant');
   }
-  // The bar stands through a lord's break and his death as through the fight (src/ui/bind.ts, bossStands).
-  // PICK (game-plan/ENEMIES-lords.md l.42 and l.43 name no bar for the death's keys): the fight's bar stays,
-  // empty with his health, until the stage is `dead`; then the clear's bar below.
-  if (bossStands(state)) return at('boss_bar', 'bar_giant');
-  if (run.phase === 'settling' || run.phase === 'victory') return at('boss_bar', 'bar_level_clear');
+  // The bar stands through a break and a death as through the fight (src/ui/bind.ts, bossStands); which of
+  // its moments, standingBar says. After the stage `dead` the clear's bar below.
+  if (bossStands(state)) return at('boss_bar', standingBar(state));
+  if (run.phase === 'settling' || run.phase === 'victory') return at('boss_bar', LEVEL_CLEAR);
   // Over the plain HUD, in the order of package G3 (work/reports/screens_helper_3.md): the safety after a revive,
   // the banner of the weapon found, the notice of the land's rule. Each answers null where its fact is not held.
   const safety = postRevive(state, ui);
   if (safety !== null) return at('post_revive', safety);
+  // The Runner that got away: its notice, a moment of the bar's own screen (rule PN, SCREENS-run.md l.89, l.975).
+  // PICK (l.89 names what takes the place of a passing notice, "A boss warning or a boss bar", and says nothing
+  // of the safety after a revive, which is no notice): the safety stands first, as over the two notices below.
+  const gotAway = gotAwayMoment(state, ui);
+  if (gotAway !== null) return at('boss_bar', gotAway);
   const found = foundBanner(state, ui);
   if (found !== null) return at('found_banner', found);
   const rule = landRule(state, ui);

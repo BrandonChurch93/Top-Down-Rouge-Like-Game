@@ -13,7 +13,7 @@ import { even } from './big';
 import { need } from './cards';
 import type { EliteAttack, EliteBody, EliteClips } from './elite';
 import type { PartName } from './plan';
-import { bigLineColour, eliteClipTable, eliteShadowShare, partKeys } from './plan';
+import { bigLineColour, bigLineNumber, eliteClipTable, eliteShadowShare, partKeys } from './plan';
 
 /** The part of assets-src/ that holds his keys. Its id, pack and form are the part's own (keys.json). */
 export const CAPTAIN_PART: PartName = 'body-la1-ironclad-captain';
@@ -66,5 +66,8 @@ export function captainBody(part: PartName = CAPTAIN_PART): EliteBody {
     attacks,
     motion: m,
   };
-  return { id, part, clips, radiusL: def.radius, shadowShare: eliteShadowShare(), rimDarkRgb: bigLineColour('elite_rim_dark_rgb') };
+  // his painted rim, as the part's derive.py lays it: the rim's two lines in device px of the upright phone,
+  // at that phone's px a L (LR175; BALANCE-feel.md, the dark edge's line)
+  const rimL = (bigLineNumber('elite_rim_gold_px') + bigLineNumber('elite_rim_dark_px')) / bigLineNumber('phone_px_per_L');
+  return { id, part, clips, radiusL: def.radius, shadowShare: eliteShadowShare(), rimDarkRgb: bigLineColour('elite_rim_dark_rgb'), rimL };
 }

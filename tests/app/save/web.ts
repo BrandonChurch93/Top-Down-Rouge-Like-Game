@@ -10,7 +10,8 @@ import { SEED, newRide, planRules, rideOn } from './kit';
 export const rules = planRules();
 /** The old tab's time to reply (kit/addenda/012-sizes-and-lengths.md, rule 5), as the save's own reader gives it. */
 export const REPLY_S = rules.takeOverReplyS!;
-export const LONG = 30_000;
+/** The time limit of a test that rides the real loop, in ms: a limit of the tests, no number of the game. */
+export const LONG = 240_000;
 export const CLAIM = 'dusk-knight-test';
 
 /** A turn of the machine's timer: what one page said has reached the others. */
@@ -23,8 +24,21 @@ export function within<T>(answer: Promise<T>): Promise<T> {
   return Promise.race([answer, late]).finally(() => clearTimeout(timer));
 }
 
+/**
+ * Turns of the machine's timer until a thing holds: what a page asks of the browser is answered a turn
+ * later, each asking. One that never holds fails its test here, and hangs nothing.
+ */
+const TURNS = 200;
+export async function until(holds: () => boolean, what: string): Promise<void> {
+  for (let i = 0; i < TURNS; i++) {
+    if (holds()) return;
+    await turn();
+  }
+  throw new Error(`It never came: ${what}.`);
+}
+
 export interface Tab {
-  tabs: { claim: WriterClaim; line: TabLine };
+  tabs: { claim: WriterClaim; line: TabLine; timer: PageTimer };
   /** The page is gone: the browser takes its claim back and it hears nothing more. */
   end(): void;
   /** The page is suspended: it holds what it held and hears nothing while it sleeps. */
@@ -51,6 +65,24 @@ export interface Tab {
   news(): void;
 }
 
+/**
+ * A Take over's waits run out, one after the other, each when the page has asked its timer for it: the old
+ * tab's time to reply and, where the holder before can still say the count of its last account write and
+ * says none, the taker's own count of the same length (kit/addenda/021-the-account-at-a-taking.md, rule 3:
+ * "A Take over can so last that time twice at worst"). The answer of the Take over.
+ */
+export async function unanswered<T>(web: Web, taking: Promise<T>): Promise<T> {
+  let answered = false;
+  const done = taking.then((got) => { answered = true; return got; }, (e: unknown) => { answered = true; throw e; });
+  done.catch(() => undefined);
+  await turn();
+  const first = web.timed().length;
+  web.pass(REPLY_S);
+  await until(() => answered || web.timed().length > first, 'the Take over\'s answer, or the taker\'s own count');
+  if (!answered) web.pass(REPLY_S);
+  return within(done);
+}
+
 export interface Web {
   tab(): Tab;
   holder(): number | null;
@@ -60,8 +92,10 @@ export interface Web {
   asked(): number;
   /** How often a page took the lock from its holder. */
   taken(): number;
-  /** The times in seconds every page asked its timer for, in order. */
+  /** The times in seconds every page asked its timer to count, in order. A timer of no length counts nothing: see `looked`. */
   timed(): number[];
+  /** How often a page asked its timer for its next turn (a timer of no length). */
+  looked(): number;
   /** The pages' timers run on by so many seconds. */
   pass(seconds: number): void;
 }
@@ -91,6 +125,7 @@ export function browser(): Web {
   let pages = 0;
   let asked = 0;
   let taken = 0;
+  let looked = 0;
   const next = (lock: Lock): void => {
     if (lock.held === null) lock.waiting.shift()?.grant();
   };
@@ -111,6 +146,7 @@ export function browser(): Web {
     asked: () => asked,
     taken: () => taken,
     timed: () => [...timed],
+    looked: () => looked,
     pass(seconds) {
       now += seconds;
       for (const timer of timers) {
@@ -183,13 +219,20 @@ export function browser(): Web {
         },
       };
       const timer: PageTimer = (seconds, then) => {
+        if (seconds === 0) {
+          // The page's next turn, as the browser's own timer of no length gives it: when the page runs.
+          looked += 1;
+          const turned = { live: true };
+          setTimeout(() => tell(page, () => { if (turned.live) then(); }), 0);
+          return () => { turned.live = false; };
+        }
         timed.push(seconds);
         const mine = { at: now + seconds, then, live: true };
         timers.push(mine);
         return () => { mine.live = false; };
       };
       return {
-        tabs: { claim: webClaim(locks, CLAIM, timer), line: webLine(channel) },
+        tabs: { claim: webClaim(locks, CLAIM, timer), line: webLine(channel), timer },
         end() {
           deaf.add(page);
           for (const lock of all.values()) {

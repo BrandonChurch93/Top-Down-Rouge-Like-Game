@@ -13,6 +13,7 @@ import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, gateClosed, ticksOf } from '../../../src/sim/contract/index';
 import type { InputBody, State } from '../../../src/sim/contract/index';
 import { buildModules, createSim, firstRideStart, viewOf } from '../../../src/sim/index';
+import { isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { PHASE_1_WINDOWS, aspectOf, copy } from './run';
@@ -47,7 +48,7 @@ function answer(state: State): InputBody[] {
 const steerAt = (step: number): InputBody => ({ type: 'steer', x: Math.floor(step / TURN_EVERY) % 2 === 0 ? STEER_GRID : -STEER_GRID, y: 0 });
 const moved = (b: { pos: { x: number; y: number }; prev: { x: number; y: number } }): boolean => b.pos.x !== b.prev.x || b.pos.y !== b.prev.y;
 const place = (it: DrawItem): [number, number] => [it.x, it.y];
-const riderOf = (list: readonly DrawItem[]): DrawItem => list.find((it) => it.kind === 'rider')!;
+const riderOf = (list: readonly DrawItem[]): DrawItem => list.find(isKnight)!;
 
 /** The enemies a picture shows that moved on the last tick: their ids. */
 function movingShown(model: SceneModel, state: State): number[] {

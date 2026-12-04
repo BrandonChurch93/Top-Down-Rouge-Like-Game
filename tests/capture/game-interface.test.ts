@@ -9,6 +9,7 @@ import type { Game } from '../../src/contracts/game';
 import { DATA_SET_HASH, settings } from '../../src/data/index';
 import { REPLAY_FORMAT, ReplayDataSetError, ReplayFormatError, buildData, createSim, firstRideStart, ticksOf } from '../../src/sim/index';
 import type { InputBody, ReplayFile } from '../../src/sim/index';
+import { settingRow } from '../../src/ui/settings-rows';
 import { createFakeGame } from './fake/game';
 import type { FakeWindow } from './fake/game';
 import { buildModules } from './fake/modules';
@@ -248,6 +249,29 @@ describe('the run by hand', () => {
     // The scene's own refusal of a name it has no view for comes through as it is.
     const refusing = gameCalls(Object.assign(fake(), { setDiagnostic: (view: string) => { throw new Error(`no view "${view}"`); } }));
     expect(() => refusing.setDiagnostic!('windows')).toThrow(/no view "windows"/);
+  });
+
+  it('hands the word of Flashing on to the Game where the Game has the calls, refuses a word that is none of its choices, and has no call where it has none', () => {
+    expect('setFlashing' in gameCalls(fake())).toBe(false);
+    expect('flashing' in gameCalls(fake())).toBe(false);
+    // The choices are the settings table's own (game-plan/GAME-PLAN-settings.md l.36), read, not typed.
+    const row = settingRow('flashing');
+    if (row === null || row.kind !== 'choice') throw new Error('The settings table holds no choices for flashing.');
+    const choices = [...row.choices];
+    const set: string[] = [];
+    let told: string | null = null;
+    const calls = gameCalls(Object.assign(fake(), { flashings: () => [...choices], setFlashing: (word: string) => { set.push(word); }, world: () => ({ flashing: told }) }));
+    expect(calls.flashing!()).toEqual({ choices, told: null });
+    for (const word of choices) calls.setFlashing!(word);
+    expect(set).toEqual(choices);
+    // What the scene was told is read from the app's door to the world, not from what was asked.
+    told = choices[1]!;
+    expect(calls.flashing!().told).toBe(choices[1]);
+    expect(() => calls.setFlashing!('bright')).toThrow(new RegExp(`no choice "bright".*${choices.join(', ')}`));
+    expect(set).toEqual(choices);
+    // A Game that names its choices and has no door's report: the word told is not known, and says so.
+    const blind = gameCalls(Object.assign(fake(), { flashings: () => [...choices], setFlashing: () => undefined }));
+    expect(blind.flashing!()).toEqual({ choices, told: null });
   });
 
   it('turns the app\'s autopilot on for a file and off for a live run, where the Game has the call', async () => {

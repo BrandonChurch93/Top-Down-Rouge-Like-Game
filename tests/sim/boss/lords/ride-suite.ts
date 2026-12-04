@@ -189,7 +189,9 @@ function ride(seed: number): Ride {
     if (told || harmless) out.begun.push({ phase: own.phase, card: own.card });
     if (own.step === 'strike' && step !== 'strike') out.struck.push({ phase: own.phase, card: own.card });
     step = own.step;
-    out.mostHelpers = Math.max(out.mostHelpers, own.helpers.length);
+    // The state's bodies, not the lord's own list: a helper's child is a helper too (l.41, "include any helper
+    // subspawn"; addendum 017, rule 3).
+    out.mostHelpers = Math.max(out.mostHelpers, own.helpers.length, state.enemies.filter((e) => e.form === 'helper' && !e.gone).length);
     out.owed = owedSince(fight, 0);
     const body = state.enemies.find((e) => e.id === fight.enemyId);
     if (body) out.won = lordView(data, fight, body)?.won ?? out.won;
@@ -207,7 +209,9 @@ describe(`${ID}, ridden from the lord's warning to the run's end on the real loo
   // MEASURED Dec 3, 2026, 5:18 PM MT, the lords' folder run alone on two cores: the first test of a file 4.7 s
   // (LA3.10) to 8.1 s (LA8.10), the same seed's second ride 3.8 s to 6.5 s, the test of rule 8's locks 1.6 s to
   // 2.1 s; vitest's own limit for a test that names none is 5 s. A limit of the clock: no rule of the game reads it.
-  const RIDE_MS = 60_000;
+  // O1000, the lead's rule of Dec 4, 2026, 1:22 AM MT ("at least 240,000 for a test that rides the real loop"):
+  // these tests ride the real loop, and a test's own limit stands before its file's, so it is named here.
+  const RIDE_MS = 240_000;
 
   it('the warning is the lord\'s, the field is cleared and the ring locks', () => {
     const r = run();

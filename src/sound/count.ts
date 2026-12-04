@@ -2,6 +2,7 @@
 // code and is counted, silent until a file exists"). It imports nothing of the app or the browser: the riders
 // count a run headless under Node with it, and the app counts with the same table.
 import type { RunStart, SimEvent } from '../sim/contract/index';
+import { cutsOf, isCut } from './cuts';
 import { endsOf } from './ends';
 import { isLoop } from './loops';
 import { CUES_OF_TODAY, CUE_IDS, cuesOf } from './pairing';
@@ -21,10 +22,12 @@ export function cuesOfSignals(signals: readonly Signal[], supplied: ReadonlySet<
   return oneTrack(found, supplied);
 }
 
-/** What one moment does to the sound: the loops it ends, then the cues it fires. */
+/** What one moment does to the sound: the loops it ends and the cues played once it cuts short, then the cues it fires. */
 export interface Moves {
   /** The loops that end, each once. */
   end: string[];
+  /** The cues played once that are cut short (src/sound/cuts.ts), each once: one voice of each stops. */
+  cut: string[];
   /** The cues that fire, each once: a loop among them is asked for, and held if it sounds already. */
   fire: string[];
 }
@@ -39,7 +42,11 @@ export function movesOf(signals: readonly Signal[], supplied: ReadonlySet<string
   const fire = cuesOfSignals(signals, supplied);
   const end: string[] = [];
   for (const signal of signals) for (const cue of endsOf(signal)) if (!fire.includes(cue) && !end.includes(cue)) end.push(cue);
-  return { end, fire };
+  // A cue played once is not held as a loop is: a moment that cuts it and fires it stops the voice that sounds
+  // and starts a new one (the cut is taken first: SoundEngine.hear).
+  const cut: string[] = [];
+  for (const signal of signals) for (const cue of cutsOf(signal)) if (!cut.includes(cue)) cut.push(cue);
+  return { end, cut, fire };
 }
 
 /** Counts the cues of one run, event by event, and knows which loops sound. */
@@ -48,6 +55,9 @@ export class SoundCounter {
   private readonly tally: Record<string, number> = {};
   private readonly held = new Set<string>();
   private readonly endings: Record<string, number> = {};
+  /** For each cue a moment can cut short: how many of its firings no cut has answered yet. */
+  private readonly open: Record<string, number> = {};
+  private readonly shorts: Record<string, number> = {};
 
   /** `supplied`: the tracks of their own that have a file (src/sound/tracks.ts); none today. */
   constructor(private readonly start: RunStart, private readonly supplied: ReadonlySet<string> = TRACKS_SUPPLIED) {
@@ -59,9 +69,20 @@ export class SoundCounter {
       // An end of a loop that does not sound is no end: nothing is counted.
       if (this.held.delete(cue)) this.endings[cue] = (this.endings[cue] ?? 0) + 1;
     }
+    for (const cue of moves.cut) {
+      // A cut of a cue that has not fired, or whose every firing is cut already, is no cut: nothing is counted.
+      // The count reads no clock: a firing whose length ran out uncut stays open, and a later cut is counted
+      // against it (the engine, which knows the voice is over, stops nothing then).
+      const left = this.open[cue] ?? 0;
+      if (left > 0) {
+        this.open[cue] = left - 1;
+        this.shorts[cue] = (this.shorts[cue] ?? 0) + 1;
+      }
+    }
     for (const cue of moves.fire) {
       this.tally[cue] = (this.tally[cue] ?? 0) + 1;
       if (isLoop(cue)) this.held.add(cue);
+      if (isCut(cue)) this.open[cue] = (this.open[cue] ?? 0) + 1;
     }
     return moves;
   }
@@ -104,6 +125,11 @@ export class SoundCounter {
   /** How often each loop ended, by cue id; an end of a loop that did not sound is not counted. */
   ended(): Record<string, number> {
     return { ...this.endings };
+  }
+
+  /** How often each cue played once was cut short, by cue id; a cut that met no firing is not counted. */
+  cutShort(): Record<string, number> {
+    return { ...this.shorts };
   }
 
   /** How often each cue fired, by cue id; a cue that never fired is absent. */

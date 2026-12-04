@@ -218,6 +218,10 @@ export interface WorldItem {
    * the scene saw it; `state` 'down' from the end of a run by death, with `stateSince` the tick of that
    * end and no `until`; no `state` at any other time, and never a `card`. Whether a tell is the card's
    * first is the painter's to reckon (`until` less `stateSince` beside the card's tell).
+   * On a `burst` (the manager's BUILD-47, 2, the burst at a death; the effects' painter's line of Dec 4,
+   * 2026, 6:22 AM MT, agreed with the scene): `state` is the id of the mutation line whose circle the rules
+   * laid about the fallen body on the tick of its death (today 'mutation_blight', the Blightborn spread,
+   * src/sim/weapons/mutation.ts l.560); absent on every other burst.
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
@@ -242,11 +246,23 @@ export interface WorldItem {
    * cut on his right mirrors it, a whole round turns clockwise), told by the sector's middle beside the
    * knight's facing of the same tick; 1 on every other shape.
    * A shape that follows the knight lies between two ticks as he does. A shape gone from the rules' list
-   * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S), with `endAt`
-   * the last tick it was in the list and `t` 1: a painter fades it by `sink.now` less `endAt`. `endAt` is
-   * absent while it is in the list. `liveAt` is absent.
+   * is listed on, where it last was, for a short time of the scene's (kinds.ts, SHAPE_KEPT_S; but one sort
+   * (kit/REQUESTS.md R91): a mutation line's circle whose first tick is its last is listed on the very
+   * ticks a burst born on its tick is, ticksOf(LIFE_S.burst)), with `endAt` the last tick it was in the
+   * list, `keptUntil` (below) the last tick the scene lists it and `t` 1: a painter fades it by `sink.now`
+   * less `endAt`. `endAt` is absent while it is in the list. `liveAt` is absent.
    */
   readonly shape?: string | undefined;
+  /**
+   * kind shape, on a kept shape alone (kit/REQUESTS.md R94; see `shape`): the last tick the scene lists it.
+   * `endAt` is the last tick it was in the RULES' list; this is the end of the time the scene lists it on,
+   * whichever length of the scene's that is, so a painter reads a kept shape's life from the item and knows
+   * no length of the scene's: the share of its kept time that is spent is `sink.now` less `endAt` over
+   * `keptUntil` less `endAt`, 0 at `endAt` and 1 at `keptUntil`. Never before `endAt`; where the two are
+   * one tick the kept time has no length and is spent whole (a reader divides by nothing). Absent while the
+   * shape is in the rules' list, and on every other kind.
+   */
+  readonly keptUntil?: number | undefined;
   /**
    * kinds hazard and warning: the kind of the printed footprint the mark is drawn from, as the rules' contract
    * says it (src/sim/contract/types.ts, Hazard.mark, H7: `cone`, `lane`, `ring`, `boltLine`, `fissure`,
@@ -481,8 +497,23 @@ export interface WorldSink {
   inMark?(x: number, y: number): boolean;
 }
 
-/** Lays the parts of one thing. The same shape as a row of the scene's draw table. */
-export type WorldPainter = (item: WorldItem, sink: WorldSink) => void;
+/**
+ * Lays the parts of one thing. The same shape as a row of the scene's draw table: a function, and a bare
+ * function is a painter as before.
+ */
+export interface WorldPainter {
+  (item: WorldItem, sink: WorldSink): void;
+  /**
+   * True on the painter of a look that is dimmed inside an enemy danger mark (kit/REQUESTS.md R88, the
+   * lead's ruling of Dec 4, 2026, 5:57 AM MT; game-plan/BALANCE-weapons.md l.1206, the weapons that "must
+   * hold their brightness down inside a mark", and l.1208, "inside an enemy danger mark, the listed weapons
+   * draw at this share of their opacity ...; the mark itself is never dimmed"). The effects' painter sets
+   * it on the listed looks; the scene reads it off the answer of `lookFor`. Absent: the look is not listed
+   * and is drawn as it is. A stand-in (no painter) is never listed. It is never false: a look that is not
+   * listed says nothing.
+   */
+  readonly dimInMark?: true;
+}
 
 /**
  * The painter of a kind, a look and a form, or null where none is registered (the scene then lays its

@@ -61,8 +61,8 @@
       "warning_boss"
     ],
     "boss_bar": [
-      "bar_giant",
-      "bar_level_clear"
+      "bar_dread", "bar_giant",
+      "bar_level_clear", "bar_lord_guarded", "bar_lord_phase", "bar_runner_escaping", "bar_runner_got_away", "bar_runner_paused", "bar_runner_running", "bar_twin"
     ],
     "chest": [
       "chest_lands",

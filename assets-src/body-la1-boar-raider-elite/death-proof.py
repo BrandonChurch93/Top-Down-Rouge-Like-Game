@@ -13,8 +13,9 @@ pixels (proof.py's own cut of it):
      window's strip again at 300 percent (nearest pixel);
   2. the veteran ring: the elite walking (two moments of the strip `walk`) and the same two as a veteran (the
      strip `veteran`) at 100 percent, then the first of each at 300 percent, where the lines can be counted.
-     The veteran's two lines are sized in each row by that window's width in device px (LR202; `sink.widthPx`,
-     R47), so the rows differ in the ring's px and not in the rim's.
+     The veteran's two lines are the rim's own widths in every window (the manager's ruling of Dec 4, 2026,
+     work/manager/BUILD-46.md, 12 (b)), so the rows differ in neither the ring's px nor the rim's. The ring
+     as built beside the letter's is body-common/ring-proof.py's sheet.
 No size is typed: the pixels a L are read from out/work/bodies/FACTS.json, the length from this part's
 part.json, and which side stands for it from keys.json. The pictures hold no word.
 """

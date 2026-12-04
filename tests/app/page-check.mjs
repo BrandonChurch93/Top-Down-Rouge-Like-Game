@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>]]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -32,7 +32,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' || only === 'menus' || only === 'map' || only === 'teach' || only === 'fights' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -967,6 +967,112 @@ try {
       await context.close();
     }
     say(stood.length > 0 && stood.every((n) => n === stood[0]), `teach: the lesson stood the same steps in every window for every device: ${JSON.stringify([...new Set(stood)])} steps`);
+  }
+  // A fight of each kind of the boss's bar ridden on the built page (src/ui/hud-top.ts, BarKind: the plain bar,
+  // a stronger form's, a lord's, a Runner's, the Twins'), in every window. The level and the fight are the
+  // first of the plan's that show the kind (window.game.barKindFights); the ride is begun as the Ride screen's
+  // deed begins it (window.game.core.rideAt), with the rules' own test switch `keptAlive`, since no one
+  // steers the knight. THE ONE THING SET BY HAND: the fight is called early, by the mark the loop itself sets
+  // when a fight's time has come (state.due.bossWarning = the fight's place in the level's list; no fight
+  // before it has been fought). From that step on everything is the real loop on the real page: the warning,
+  // the ring, the boss's own module, the bar, and what the fight ends in.
+  if (only === null || only === 'fights') {
+    /** The check's own patience, not a number of the game: the most steps one fight is ridden for. */
+    const FIGHT_PATIENCE_STEPS = 1_000_000;
+    const KINDS = ['bar', 'dread', 'captioned', 'runner', 'twin'];
+    const CLEAR = 'bar_level_clear';
+    const GOT_AWAY = 'bar_runner_got_away';
+    const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
+    for (const [name] of windows.filter(([n]) => oneWindow === null || n === oneWindow)) {
+      for (const kind of KINDS) {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+        const page = await context.newPage();
+        const faults = [];
+        page.on('pageerror', (e) => faults.push(String(e.message)));
+        await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+        const rode = await page.evaluate(async ({ kind, patience, clear, gotAway, wantStills }) => {
+          await window.showcase.ready;
+          const g = window.game;
+          const pick = g.barKindFights()[kind];
+          if (pick === undefined) return { fault: `no level of the data holds a fight of the kind "${kind}"` };
+          g.core.rideAt(pick.level, true);
+          await g.draw();
+          g.state().due.bossWarning = pick.fight;
+          // The end of a ride by its kind: a lord's is his first break over (the knight's own hits bring him to
+          // his first gate; no later one was reached by a knight no one steers); a Runner's is the HUD back
+          // after it got away; the Twins' has none such a knight reaches, so their bar is ridden for the steps
+          // of the page's own limit of a hand; the rest end when their fight is over.
+          const stand = kind === 'twin' ? g.handLimitSteps() : patience;
+          const seen = [];
+          const stills = [];
+          const wrong = [];
+          let last = null, steps = 0, held = null, breaks = 0, afterBreak = false, entryMoment = null, ended = null, pressed = 0;
+          for (; steps < stand && ended === null; steps++) {
+            g.advance(1);
+            const st = g.state();
+            const sc = g.screen();
+            const at = `${sc.id}/${sc.moment}`;
+            const boss = st.boss;
+            const standing = boss !== null && boss.stage !== 'warning' && boss.stage !== 'dead';
+            const inBreak = boss !== null && (boss.stage === 'break' || boss.pose === 'break');
+            if (at !== last) {
+              await g.draw();
+              seen.push({ at, tick: st.clock.tick, laid: g.laid(), stage: boss?.stage ?? null, pose: boss?.pose ?? null, phase: boss?.phase ?? null });
+              if (wantStills && stills.length < 8) stills.push({ at, url: document.getElementById('stage').toDataURL('image/png') });
+              last = at;
+            }
+            if (st.run.overlay !== null) {
+              // A hand that opens over the fight: its first card, as a press does. Anything else over it ends the ride.
+              const card = g.controls().find((c) => c.id.startsWith('card:') && c.enabled);
+              if (st.fightsDone.includes(pick.fight) || card === undefined) { ended = `overlay ${st.run.overlay.kind}`; break; }
+              g.pressControl(card.id); pressed += 1;
+              continue;
+            }
+            if (st.run.end !== null) { ended = `end ${st.run.end.route}`; break; }
+            if (standing) {
+              if (entryMoment === null) entryMoment = at;
+              const own = sc.id === 'boss_bar' && (pick.moments.includes(sc.moment) || (kind === 'captioned' && sc.moment === clear));
+              if (!own && wrong.length < 4) wrong.push(`${at} at tick ${st.clock.tick} (stage ${boss.stage}, pose ${boss.pose ?? ''})`);
+              // A lord in his break shows `Guarded` and nothing else; out of it never.
+              if (kind === 'captioned' && (inBreak !== (sc.moment === pick.moments[1])) && wrong.length < 4) wrong.push(`${at} at tick ${st.clock.tick} with the lord ${inBreak ? 'in' : 'out of'} his break`);
+              if (inBreak) breaks += 1; else if (breaks > 0) afterBreak = true;
+              if (kind === 'captioned' && afterBreak) ended = 'the first break over';
+            } else if (boss === null && st.fightsDone.includes(pick.fight) && sc.id === 'hud') ended = 'the HUD back';
+            else if (boss === null && st.fightsDone.includes(pick.fight) && sc.moment !== gotAway) ended = `fight over, ${at}`;
+          }
+          await g.draw();
+          const st = g.state();
+          return { pick, seen, stills, wrong, steps, ended, breaks, entryMoment, pressed, laid: g.laid(), done: st.fightsDone.includes(pick.fight), keptAlive: st.meta.start.keptAlive === true, level: st.meta.start.level, hp: st.rider.hp };
+        }, { kind, patience: FIGHT_PATIENCE_STEPS, clear: CLEAR, gotAway: GOT_AWAY, wantStills: stills }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+        const tag = `${name}: fights: ${kind}`;
+        if (rode.fault) { say(false, `${tag}: ${rode.fault}`); await context.close(); continue; }
+        for (const [i, shot] of rode.stills.entries()) writeFileSync(`${out}/fights--${name}--${kind}--${i}-${shot.at.replace('/', '-')}.png`, Buffer.from(shot.url.split(',')[1], 'base64'));
+        const road = rode.seen.map((m) => `${m.at}@${m.tick}`).join(', ');
+        const moments = rode.seen.map((m) => m.at);
+        const bars = moments.filter((m) => m.startsWith('boss_bar/')).map((m) => m.slice('boss_bar/'.length));
+        say(rode.keptAlive && rode.level === rode.pick.level, `${tag}: ${rode.pick.level}, fight ${rode.pick.fight} of its list, begun as the Ride's deed begins it, the knight kept alive by the rules' test switch`);
+        say(moments.length > 0 && !moments[0].startsWith('boss_bar/') && !moments[0].startsWith('hud/') && rode.seen[0].stage === 'warning',
+          `${tag}: the fight's warning stands first: ${moments[0]} (stage ${rode.seen[0]?.stage})`);
+        say(rode.entryMoment === `boss_bar/${rode.pick.moments[0]}`, `${tag}: from the first step its boss stands the bar is the kind's own: ${rode.entryMoment} (the kind's: ${rode.pick.moments.join(', ')})`);
+        say(rode.wrong.length === 0, `${tag}: while its boss stands no other screen moment than the kind's shows: ${rode.wrong.length === 0 ? 'none' : rode.wrong.join(' | ')}`);
+        say(rode.seen.every((m) => m.laid === m.at), `${tag}: every screen moment of the ride is laid on the canvas when drawn: ${road}`);
+        if (kind === 'captioned') {
+          say(rode.breaks > 0 && bars.includes(rode.pick.moments[1]) && rode.ended === 'the first break over' && rode.seen.at(-1).phase > rode.seen.find((m) => m.at === `boss_bar/${rode.pick.moments[0]}`).phase,
+            `${tag}: the knight's own hits bring the lord to his first gate: \`Guarded\` stands through his break (${rode.breaks} steps), then his bar with the next phase: ${JSON.stringify({ ended: rode.ended, steps: rode.steps, phase: rode.seen.at(-1).phase })}`);
+        } else if (kind === 'runner') {
+          const [running, , escaping] = rode.pick.moments;
+          const order = [running, escaping, GOT_AWAY].map((m) => bars.indexOf(m));
+          say(order.every((i) => i >= 0) && order[0] < order[1] && order[1] < order[2] && rode.ended === 'the HUD back' && rode.done,
+            `${tag}: the clock runs out, \`Escaping\` stands, the Runner gets away, the notice stands, the HUD comes back: ${JSON.stringify({ ended: rode.ended, steps: rode.steps })}`);
+        } else if (kind === 'twin') {
+          say(rode.ended === null && rode.laid === `boss_bar/${rode.pick.moments[0]}`, `${tag}: the Twins' bar stands through ${rode.steps} steps of their fight (no end is reached by a knight no one steers): ${rode.laid}`);
+        } else {
+          say(rode.done && rode.ended !== null, `${tag}: the knight's own hits end the fight: ${JSON.stringify({ ended: rode.ended, steps: rode.steps, laid: rode.laid, handsPressed: rode.pressed })}`);
+        }
+        say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+      }
+    }
   }
 } finally {
   await browser.close();

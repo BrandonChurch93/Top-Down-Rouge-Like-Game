@@ -3,7 +3,7 @@
 // of its own is spent, an opening closes, it rests, and it starts its loop again from the first attack with
 // plain tells. The Wrong Foot log is emptied. Helpers stay.
 // Every expected number is read from the settings.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { checkReplay, createSim, enemyById, firstRideStart, stubModules } from '../../../src/sim/index';
 import type { InputBody, Modules, Sim, SimEvent } from '../../../src/sim/index';
 import { boss, bossOwn } from '../../../src/sim/boss/index';
@@ -11,6 +11,14 @@ import { rider } from '../../../src/sim/rider/index';
 import { NEAR, bossBody, bossFixture, enter, events, hazard, hit, hookMeasure, own, rideRound, tick, ticks, until, untilPhase, warn } from './helpers';
 import { wrongFootOwn } from '../../../src/sim/boss/breaker-la1';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time a test of this file may take: a test's own clock, no number of the game. It rides the real loop of
+ * the rules (createSim), so it has the long limit of the lead's rule of Dec 4, 1:22 AM MT, and none stands on
+ * vitest's own.
+ */
+const REAL_LOOP_MS = 240_000;
+vi.setConfig({ testTimeout: REAL_LOOP_MS });
 
 /** The rest the rider asks for at a Rise again. */
 function rest(f: BossFixture): number {

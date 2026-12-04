@@ -7,7 +7,7 @@
 // about a knight's place. The knight's places are the test's own, drawn evenly over the ground: no ride
 // is ridden here, so the counts are a look at the fields and no measure of a fight (the trial's riders
 // give that). Every length is read from the data by its name.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { makeFixture, solidGap, stubModules } from '../../../src/sim/contract/index';
 import type { BossRing, Bounds, Fixture, LevelId, Solid } from '../../../src/sim/contract/index';
 import { field } from '../../../src/sim/field/index';
@@ -16,6 +16,13 @@ import { ringSpot } from '../../../src/sim/boss/index';
 import { levels } from '../../../src/data/index';
 import { standardFits, standardPlace, standardStep } from '../../../src/sim/boss/warlord-la8';
 import { NEAR } from './role-helpers';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests ride a fixture, a second or two the file on a quiet machine, and a whole run on two cores under load
+// has made such files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 const LAND = 8;
 /** How many seeds a level is laid from, and how many places the knight is stood on in each: counts of the test. */

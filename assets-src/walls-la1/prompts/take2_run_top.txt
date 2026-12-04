@@ -1,0 +1,17 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. The picture is very wide: three times as wide as it is tall.
+
+It holds THREE separate straight pieces of one and the same low, worn, unbroken stone curtain wall, laid one above the other like three lines of text, with clear transparent space between them. Each piece runs perfectly level across the WHOLE width of the picture and is cut off flat by the picture's left edge and by its right edge: no end caps, no towers, no buttresses, no gates, no doors, no gaps, no breaks, no collapsed parts.
+
+Each piece is this wall exactly as in the first image (the game's own wall, seen steeply from above, from inside the courtyard), in the same proportions, only larger and sharper. From the bottom up:
+- a clean, perfectly straight and level foot line;
+- the front face: five level courses of squared, pale warm grey-buff stone blocks in running bond, thin dark outlines, a few chipped or darker blocks;
+- one slightly projecting ledge course of longer blocks;
+- the flat top walk of worn flagstones, seen from above;
+- one row of low, worn, blocky battlement merlons along the far edge, evenly spaced, with open gaps between them.
+Moss and lichen on some top stones and merlons, a few strands of ivy hanging a short way down the face here and there.
+
+The three pieces have the same height, the same course heights and the same block sizes, but differ in their details: where the ivy hangs, which blocks are chipped, mossy or darker. They will be joined end to end into one long wall, so no piece has anything special at its ends.
+
+NOTHING at the foot and nothing behind: no grass, no ground, no flowers, no loose stones, no cast shadow under the foot line, no land behind the merlons. Everything that is not wall is fully transparent, also the gaps between the merlons.
+
+Style: the game's approved land painting (second image) and its kept pillar (third image): crisp hand-pixelled 16-bit look, thin dark outlines, warm low light from the upper left, muted dusk colours. No text, no labels, no frame, no characters.

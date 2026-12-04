@@ -4,7 +4,7 @@
 // The frame is the enemies' builder's (landrule.ts: the cap, the site, the land's place, the way out, the
 // rest of the site; frame.ts: LandRule and the calls). This file holds the rule alone: who carries it, where
 // the ridge stands, the tests of its ground, the raise and the crumble.
-import { firstHit, placeFree, solidGap, solidsOf } from '../contract/index';
+import { firstHit, isHoled, placeFree, solidGap, solidsOf, touchesHoled } from '../contract/index';
 import type { Ctx, Enemy, Hazard, Solid, SolidShape, State, Vec } from '../contract/index';
 import { hypot } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
@@ -121,7 +121,10 @@ function spine(ridge: Ridge): Vec[] {
 function tipOpen(state: State, ctx: Ctx, tip: Vec, r: number): boolean {
   if (!placeFree(solidsOf(state), tip.x, tip.y, r, ctx.data.number('way_out_clear_L'))) return false;
   const reach = r + ctx.data.number('way_out_solid_L');
-  return !state.hazards.some((h) => h.effect === undefined && h.phase !== 'spent' && shapeTouches(h.shape, tip, reach));
+  // A shape with a hole (CONTRACT 3C, shapes.ts): THE RULE of it over this reading of the whole shape, so that a
+  // tip whose whole round lies in the hole is open.
+  const marked = (s: Hazard['shape']): boolean => (isHoled(s) ? touchesHoled(s, tip.x, tip.y, reach, (whole) => shapeTouches(whole, tip, reach)) : shapeTouches(s, tip, reach));
+  return !state.hazards.some((h) => h.effect === undefined && h.phase !== 'spent' && marked(h.shape));
 }
 
 /**

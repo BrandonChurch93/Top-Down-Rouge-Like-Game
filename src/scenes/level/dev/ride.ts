@@ -3,9 +3,9 @@
 // he rides a slow round, turns away from the bodies and the hit shapes that come near, takes what lies on
 // the ground when the way is clear, picks a card from every hand and opens every chest.
 // Every number here is the dev rider's own way of riding, not a number of the game.
-import { STEER_GRID } from '../../../sim/index';
+import { STEER_GRID, wholeOf } from '../../../sim/index';
 import { isNeutralHazard } from '../kinds';
-import type { AnyShape, InputBody, Sim, SimEvent, State } from '../../../sim/index';
+import type { HazardShape, InputBody, Sim, SimEvent, State } from '../../../sim/index';
 
 /** The rider's round: seconds for one turn of his idle heading. */
 const ROUND_S = 9;
@@ -15,7 +15,9 @@ const TAKE_SHARE = 0.45;
 /** The weights of his three wishes: away from danger, toward a thing to take, along his round. */
 const WEIGHT = { away: 3, take: 0.5, round: 0.35, ring: 2 } as const;
 
-function shapeCentre(shape: AnyShape): { x: number; y: number; r: number } {
+/** Where a shape lies and how far it reaches. A shape with a hole is its whole: he flees the hole too (wholeOf). */
+function shapeCentre(holed: HazardShape): { x: number; y: number; r: number } {
+  const shape = wholeOf(holed);
   if (shape.kind === 'capsule') return { x: (shape.x0 + shape.x1) / 2, y: (shape.y0 + shape.y1) / 2, r: shape.r };
   if (shape.kind === 'circle') return { x: shape.x, y: shape.y, r: shape.r };
   if (shape.kind === 'box') return { x: shape.x, y: shape.y, r: Math.hypot(Math.hypot(shape.hx, shape.hy), shape.w) };
@@ -55,7 +57,7 @@ export function rideInputs(state: State, hz: number): InputBody[] {
     // No fleeing from a mark that hurts nobody (kinds.ts, isNeutralHazard: by its raw or by its effect).
     if (h.phase === 'spent' || isNeutralHazard(h)) continue;
     const c = shapeCentre(h.shape);
-    flee(c.x, c.y, h.shape.kind === 'capsule' ? c.r : c.r * 0.5, 3);
+    flee(c.x, c.y, wholeOf(h.shape).kind === 'capsule' ? c.r : c.r * 0.5, 3);
   }
   const away = Math.hypot(ax, ay);
   const turn = (state.clock.tick / (ROUND_S * hz)) * 2 * Math.PI;

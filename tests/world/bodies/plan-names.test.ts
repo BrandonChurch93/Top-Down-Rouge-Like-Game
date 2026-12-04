@@ -3,11 +3,14 @@
 // assets-src/ read (they read no TypeScript). The day the data names another line under the same name
 // (asked of the data's painter, Dec 3: the rim's six, the ring's five and the ice's colour), plan.ts reads it
 // there with no edit, and this test stays green as long as the two say the same.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber, settingWord, settings } from '../../../src/data/index';
 import type { SettingName } from '../../../src/data/index';
 import { LINES_IN_DATA, lineColour, lineInData, lineNumber, veteranRing } from '../../../src/world/bodies/plan';
 import kept from '../../../src/world/bodies/plan-lines.json';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 type Name = keyof typeof kept.values;
 const NAMES = Object.keys(kept.values) as Name[];

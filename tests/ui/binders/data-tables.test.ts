@@ -3,11 +3,15 @@
 // in the plan's order, with the lands a row names), not from a cell's or a plan table's words by a form typed
 // in a binder.
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { dataTable, dataTableHas, dataTableIds, dataTableNumber, settingNumber } from '../../../src/data/index';
 import { LINES, MOUNTS } from '../../../src/ui/binders/stable';
 import { ITEMS, TABS, deedTarget, kindOf } from '../../../src/ui/binders/store';
 import { KINDS, SINGLES } from '../../../src/ui/binders/upgrades';
+import { G2_READS_FILES_MS } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const source = (binder: string): string => readFileSync(new URL(`../../../src/ui/binders/${binder}.ts`, import.meta.url), 'utf8');
 const NONE = [].length;

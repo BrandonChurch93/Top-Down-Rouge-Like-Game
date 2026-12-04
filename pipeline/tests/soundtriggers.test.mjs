@@ -212,10 +212,12 @@ test('sound triggers: boss words that open "tell of the signature <name>" key th
     // a kit card after the name, before the colon: without the word "signature" the reader reads the kit card
     const head = sound.cues[id].plays_when.split(':')[0];
     if (!/\b(?:B|M|Bo|S|W|R|G)\d\b/.test(head.slice(head.indexOf(name) + name.length))) continue;
-    withKit++;
     const cues = clone(sound.cues);
     cues[id].plays_when = cues[id].plays_when.replace(opens.exec(cues[id].plays_when)[1], '');
     const other = run({ cues }).value.cues[id];
+    // the kit card inside a bracket right after the name: the signature named first is the attack still (O868)
+    if (/^\s*\(/.test(head.slice(head.indexOf(name) + name.length))) { assert.deepEqual(other, made.cues[id], id); continue; }
+    withKit++;
     assert.ok(other.every((p) => p.trigger === 'attackBeat' && p.key.split(join)[1] !== name), id);
   }
   assert.ok(withKit > 0, 'a row with a kit card after the signature\'s name');
@@ -237,4 +239,47 @@ test('sound triggers: boss words that open "tell of the signature <name>" key th
     assert.equal(other[0].key.split(join)[0], made.cues[id][0].key.split(join)[0], id);
     assert.equal(other[0].key.split(join)[2], 'tell', id);
   }
+});
+
+test('sound triggers: a signature named first, before a bracket that holds a kit card, is the attack of a boss row; a strike that sounds only when a signature marks it is keyed by the cue', () => {
+  const r = run();
+  const join = r.value.join;
+  const signatures = new Set(Object.values(loadData('views.json').bossSignatures.bosses).map((b) => b.name));
+  const kit = /\b(?:B|M|Bo|S|W|R|G)\d\b/;
+  const boss = (id) => sound.cues[id].group === 'B' && /\(LA\d\): /.test(sound.cues[id].name);
+  // 1. "start of the tell of Sun-Mirror Flank (third shot of M2): ..." (O868, B171).
+  const first = /^(?:start of )?(?:the )?tell of (?:the )?([^,(:]+?) \(([^)]*)\)/i;
+  const named = sound.cueOrder.filter((id) => boss(id) && first.test(sound.cues[id].plays_when) && signatures.has(first.exec(sound.cues[id].plays_when)[1].trim()) && kit.test(first.exec(sound.cues[id].plays_when)[2]) && !/\blast beat of\b/.test(sound.cues[id].plays_when));
+  assert.ok(named.length > 0, 'a row that names a signature before a bracket with a kit card');
+  for (const id of named) {
+    const name = first.exec(sound.cues[id].plays_when)[1].trim();
+    assert.deepEqual(made.cues[id].map((p) => p.trigger), ['attackBeat'], id);
+    assert.deepEqual(made.cues[id][0].key.split(join).slice(1), [name, 'tell'], id);
+    assert.ok(!made.loose.includes(id), id);
+    // without the bracket (the kit card after a comma), the reader reads the kit card and not the signature
+    const cues = clone(sound.cues);
+    cues[id].plays_when = cues[id].plays_when.replace(/ \(([^)]*)\)/, ', $1');
+    const other = run({ cues }).value.cues[id];
+    assert.ok(other.length > 0 && other.every((p) => p.trigger === 'attackBeat' && p.key.split(join)[1] !== name), id);
+  }
+  // 2. "strike of the last Bo1 Spore Lob, only when its ring carries the second striped rim of Backdraft Bloom: ..." (O881, B093).
+  const strike = /^(?:the )?(?:strike|landing|release|bursts?|blast)s? of /i;
+  const onlyWhen = (id) => /\bonly when\b(.*)$/i.exec(sound.cues[id].plays_when.split(':')[0]);
+  const only = sound.cueOrder.filter((id) => boss(id) && strike.test(sound.cues[id].plays_when) && onlyWhen(id));
+  const signed = only.filter((id) => [...signatures].some((name) => onlyWhen(id)[1].includes(name)));
+  assert.ok(signed.length > 0, 'a strike row that holds "only when" and a signature\'s name');
+  for (const id of signed) {
+    assert.deepEqual(made.cues[id].map((p) => p.trigger), ['bossBeat'], id);
+    assert.equal(made.cues[id][0].key.split(join)[1], id, id);
+    assert.ok(made.loose.includes(id), id);
+    assert.match(prov.cues[id].how, /only when a signature/);
+    // without those words: the strike of the attack named, as its neighbours
+    const cues = clone(sound.cues);
+    cues[id].plays_when = cues[id].plays_when.replace(/,?\s*only when [^:]*/i, '');
+    const other = run({ cues }).value.cues[id];
+    assert.deepEqual([...new Set(other.map((p) => p.trigger))], ['attackBeat'], id);
+    assert.ok(other.every((p) => p.key.split(join)[0] === made.cues[id][0].key.split(join)[0] && p.key.split(join)[2] === 'strike'), id);
+  }
+  // "only when" with no signature's name after it does not move the row
+  for (const id of only.filter((id) => !signed.includes(id))) assert.doesNotMatch(prov.cues[id].how, /only when a signature/, id);
 });
