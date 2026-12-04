@@ -1547,6 +1547,11 @@ export class SceneModel {
         st.look = STATUS_FROZEN;
         st.facing = facing;
         st.flags = flags;
+        // When the hold began, as the scene saw it, and when the rules end it (kit/REQUESTS.md R104; the
+        // manager's BUILD-56, point 1: a long hold tells its end): Enemy.stunUntil, the hold's own end (the
+        // lead's mail of Dec 4, 2026, 11:09 AM MT), never the field's status.frozenUntil.
+        st.stateSince = this.moments.frozenSinceOf(e.id);
+        st.until = e.stunUntil;
       }
       // The swing of his close strike (kinds.ts, SWING_FORMS; kit/REQUESTS.md R72): an item of its own, for
       // the ticks his own act is in the strike, after his marks.

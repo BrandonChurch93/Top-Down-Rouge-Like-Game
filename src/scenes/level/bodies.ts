@@ -208,6 +208,8 @@ interface Memo {
   form: Enemy['form'];
   /** Whether the rules showed it held in ice (Enemy.shown, STATUS_FROZEN of kinds.ts) at the tick it was last seen alive. */
   frozen: boolean;
+  /** The first tick of the hold in ice that stands, as the scene saw it; undefined while it is not held. */
+  frozenSince: number | undefined;
 }
 
 /** A body that died, as the scene lists it for a painter. */
@@ -248,7 +250,7 @@ export class BodyMoments {
   hit(id: number, tick: number): void {
     let m = this.memo.get(id);
     if (!m) {
-      m = { seen: tick, facing: 0, turnedAt: tick, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false };
+      m = { seen: tick, facing: 0, turnedAt: tick, hitAt: undefined, since: undefined, radius: 0, body: '', form: 'regular', frozen: false, frozenSince: undefined };
       this.memo.set(id, m);
     }
     m.hitAt = tick;
@@ -286,7 +288,7 @@ export class BodyMoments {
       if (e.gone) continue;
       let m = this.memo.get(e.id);
       if (!m) {
-        m = { seen: now, facing: 0, turnedAt: now, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false };
+        m = { seen: now, facing: 0, turnedAt: now, hitAt: undefined, since: undefined, radius: e.radius, body: e.body, form: e.form, frozen: false, frozenSince: undefined };
         this.memo.set(e.id, m);
       }
       m.seen = now;
@@ -295,6 +297,10 @@ export class BodyMoments {
       m.form = e.form;
       m.since = e.onScreenTick >= 0 ? e.onScreenTick : undefined;
       m.frozen = e.shown !== undefined && e.shown.includes(STATUS_FROZEN);
+      // A hold begins on the first tick the rules show it and ends on the first tick they do not: a hold
+      // laid anew after a thaw has its own first tick.
+      if (!m.frozen) m.frozenSince = undefined;
+      else if (m.frozenSince === undefined) m.frozenSince = now;
       if (m.facing === 0) {
         m.facing = facingAtFirst(e, rider.x);
         // The first look is no turn: the body may turn on its next tick.
@@ -325,6 +331,14 @@ export class BodyMoments {
   facingOf(id: number, now: number): -1 | 0 | 1 {
     const m = this.memo.get(id);
     return m && m.seen === now ? m.facing : 0;
+  }
+
+  /**
+   * The first tick of the hold in ice a living body is in, as the scene saw it (kit/REQUESTS.md R104), or
+   * undefined: it is not held, or the scene has not looked at it yet.
+   */
+  frozenSinceOf(id: number): number | undefined {
+    return this.memo.get(id)?.frozenSince;
   }
 
   /** The tick of the body's last hit, where it was hit. */

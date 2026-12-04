@@ -124,6 +124,11 @@ export interface DrawItem {
    * every other burst (model.ts, lineAbout).
    */
   state: string | undefined;
+  /**
+   * With `until`, the ticks of what `state` says. Also, with no `state`: kind status of the look
+   * STATUS_FROZEN, the ice of a held body (kit/REQUESTS.md R104): the first tick of the hold as the scene saw
+   * it, and in `until` the hold's end as the rules hold it (Enemy.stunUntil). No other status mark says either.
+   */
   stateSince: number | undefined;
   until: number | undefined;
   card: string | undefined;
