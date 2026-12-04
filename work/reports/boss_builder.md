@@ -1,5 +1,28 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 39, in work, not handed in: the time limits of the frame's long tests (Dec 4, 2026, 1:50 AM MT)
+
+agent/boss-39, made from agent/boss-38 (the handed J 38 47cb1edb and its report). One commit so far, 0569cf8d:
+tests alone, no rule moved, no test's body changed.
+
+- The lead's rule (1) of Dec 4, 1:22 AM MT. The five files of mine that ride the real loop of the rules
+  (createSim): loop, ring, rest, clear-marks, elites-t0: `REAL_LOOP_MS = 240_000` for every test of the file
+  (vi.setConfig). m9 and raw: `LONG_TEST_MS = 60_000`. breaker-la7: its `FLOOR_MS = 60_000` now for every test
+  of the file. shared-part: the bare 120,000 of test (d) is `EVERY_FIGHT_MS`. beats had `WHOLE_CAST_MS =
+  120_000` already.
+- MEASURED that a file's limit is read: clear-marks with the constant at 100: `npx vitest run
+  tests/sim/boss/clear-marks.test.ts`: 1 failed, 2 passed, "Test timed out in 100ms"; put back to 240,000.
+- MEASURED, alone, niced, Dec 4, 1:47 to 1:50 AM MT, on the tree of 0569cf8d: `npx tsc --noEmit -p .` 0;
+  `npx vitest run tests/sim/boss`: 157 files, 157 passed; 2,742 passed, 0 failed, 10 skipped, 8 todo.
+- MEASURED how long my tests take alone (the same list with the json reporter, 1:44 to 1:46 AM MT): 49 tests
+  of the folder take a second or more; of mine the longest are beats' whole cast 5,246 ms, shared-part (d)
+  4,846 ms, elites-t0 4,201 and 3,802 ms, clear-marks 3,337 ms, breaker-la7 3,255 ms, m9 2,573 ms.
+- NOT DONE, no whole run: the rev is not handed in. The tests of J2, of the SIGNS and of L1 in the folder are
+  theirs: bombardier-run (24,053 and 23,469 ms), warlord-stored-rides (12,499 ms), fox-trail (8,893 ms),
+  runner-ring (7,538 ms), the lords' rides (up to 7,993 ms): each read in this list, none touched.
+- WAITS: `BossFight.openIds` (the lead's yes of 1:29 AM: A lays the word for t39, I fill it the rev after, red
+  first); 12 (c) on A's flip of Hazard.shape; the walls' tests on the field's own walls on B's laying.
+
 ## J 38: Crossfire's door, `raised`, the stronger form told, the walls' kept test, three cases of the Loose Drum (Dec 4, 2026, 1:22 AM MT)
 
 agent/boss-38: the handed sha is 47cb1edb97d12ea3525bc273e5a0ca2845ab3ad9, the measured code; this report
