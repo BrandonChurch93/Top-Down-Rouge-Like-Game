@@ -9,10 +9,11 @@
 // body in the disk, the boss takes the blast's raw damage as a hit of no weapon (ENEMIES-behaviours.md
 // l.283 "Heavy to rider and enemies", l.305 "Heavy to enemies only"; contract 3, H13).
 //
-// A ride is what the whole game makes of a seed: a rev of any module may move it. The seeds are a list, the
-// first that brings a case ends the test, and a list that brings none is a red that says so (the rule itself
-// is asked on made cases in ./sapper-boss-ride.test.ts and ./sapper-boss.test.ts). No number of the game is
-// typed: the expected damage is the raw damage the blast's own hazard carries.
+// A ride is what the whole game makes of a seed: a rev of any module may move it (the gates' landing moved
+// every ride of the first list). The seeds are a list, the first that brings a case ends the test, and a
+// list that brings none is a red that says so (the rule itself is asked on made cases in
+// ./sapper-boss-ride.test.ts and ./sapper-boss.test.ts). No number of the game is typed: the expected
+// damage is the raw damage the blast's own hazard carries.
 import { describe, expect, it } from 'vitest';
 import { levelFactsOf, weaponIdsByName } from '../../../bots/command';
 import { readCardScore, readRecipes } from '../../../bots/plan';
@@ -29,8 +30,12 @@ import { RIDE_LIMIT_MS } from './driver';
 
 const LEVEL: LevelId = 'LA7.3';
 const RIDER: RiderName = 'all';
-/** The seeds of the rides, in the order they are ridden: names of rides, no numbers of the game. */
-const SEEDS = [4, 11, 1] as const;
+/**
+ * The seeds of the rides, in the order they are ridden: names of rides, no numbers of the game. The first four
+ * are the ones that bring a case on the main the gates landed on (c4e49921, MEASURED Dec 4, 2026: 4 of the
+ * 16); the others stand behind them for the day a rev moves the rides, as the gates moved the first list.
+ */
+const SEEDS = [8, 3, 10, 12, 0, 1, 2, 4, 5, 6, 7, 9, 11, 13, 14, 15] as const;
 /** The test's own limit: a ride's, for each ride of the list. */
 const WAVE_LIMIT_MS = RIDE_LIMIT_MS * SEEDS.length;
 const ROLE = 'Sapper';
