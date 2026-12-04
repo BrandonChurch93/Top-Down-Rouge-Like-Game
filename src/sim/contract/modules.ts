@@ -489,6 +489,21 @@ export interface WeaponsModule {
    * `hardSlowS` seconds, on locomotion only, the strongest slow standing. `source` is the pickup's kind word.
    */
   freeze?(state: State, ctx: Ctx, enemyId: number, freezeS: number, hardSlow: number, hardSlowS: number, source: string): void;
+  /**
+   * R111 (kit/REQUESTS.md; the weapons' builder's row of Dec 4, 2026, 12:27 PM MT with the lords' builder's
+   * yes; the manager's BUILD-57, question 4: "Bleed and Burn end on the lord at each gate"), for the lords
+   * (ENEMIES-lords.md l.38, "cancel every tell, strike, pool, helper and old-phase damage over time on the
+   * lord"): every Bleed and every Burn that stands on this body ends now. No tick of them is paid after the
+   * call, on this tick or later; the shared key `burning` goes with the Burn. Nothing else on the body
+   * ends (Chill, a Freeze, Rot, Shock, a root, a slow, the Chain, a card's mark). It sends no event and
+   * pays no tick. It may be called from inside enemies.damage or boss.damage, so from inside the weapons'
+   * own step while their tick loop runs; a body that is gone or unknown is passed by. It is the weapons'
+   * because the Bleed and the Burn stand in their status bag, which no other module reads (as `freeze`).
+   * WHO CALLS IT: the lords' frame in its gate alone, today (src/sim/boss/lords/frame.ts, gate()), as
+   * `ctx.modules.weapons.endDots?.(state, ctx, body.id)`; a second caller is a new row. No state field, no
+   * event, no hashed key. Absent = nothing ends, as before.
+   */
+  endDots?(state: State, ctx: Ctx, enemyId: number): void;
 }
 
 /** S4, src/sim/enemies/: the regular bodies, their elite forms, the named elite, attack cards, contact, removal. */

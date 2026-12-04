@@ -864,3 +864,22 @@ The bed's reader (`tests/sim/integration/events-held.ts`, `heldFaults`) follows:
 ### A status item's two ticks: `stateSince`, `until` on kind status (Dec 4, 2026, 11:58 AM MT; R104, the scene's ask of 11:10 AM MT and its sentence of 11:56 AM MT; the lead's lending of 11:51 AM MT)
 
 One paragraph of the doc over `WorldItem.state` in `src/contracts/world.ts`; no type moves. On the look `frozen` alone, `stateSince` is the first tick the scene saw 'frozen' in the body's `Enemy.shown` in this hold and `until` is the body's `Enemy.stunUntil`; on the look `thaw`, `stateSince` is the first tick 'frozen' is gone and there is no `until`; no `state` and no `card` on any status item. The scene builds the two ticks and the look `thaw` on its item, red first, after the trial. No test of mine holds a doc line: the scene's own test of its item does.
+
+### The knight's health held from mending by time: `BossFight.regenHeld`, `isRegenHeld` (Dec 4, 2026, 12:46 PM MT; R110, the lead's orders of 12:24 and 12:30 PM MT on the manager's BUILD-57, ruled in Brandon's place)
+
+"IN F3'S WAIT THE KNIGHT'S HEALTH DOES NOT MEND BY TIME, from the end of F3's strike until the tick he stands inside. Nothing else of his changes" (the lead's mail of 12:17 PM MT; `work/manager/BUILD-57.md` is not on the head yet, so its letter is STATED here, not read). `game-plan/ENEMIES-lords.md` l.411: "No following tell until the rider stands inside".
+
+- `state.boss.regenHeld?: true` (`types.ts`, `BossFight`): a presence and no more, no id and no count; absent = none, never `false`. On the fight, so that a fight that ends takes it with it.
+- Who writes: the lords alone, at the end of F3's strike while the knight is outside; taken away on the tick he stands inside, at a Rise again and at every end of the fight.
+- Who reads: the rider in `rider.regen` through `isRegenHeld(state)` (`state.ts`): what mends by time alone (`stats.regenPerS`) mends nothing while it stands. A heal that is no time's is paid as before.
+- The hash: a ride with no lord holds no key and moves no hash.
+- Held by `tests/sim/contract/boss-regen-held.test.ts` (3 tests; red first by tsc).
+
+### A lord's gate ends the Bleed and the Burn: `WeaponsModule.endDots` (Dec 4, 2026, 12:46 PM MT; R111, the weapons' builder's row of 12:27 PM MT with the lords' builder's yes; the manager's BUILD-57, question 4)
+
+`game-plan/ENEMIES-lords.md` l.38: "Stop damage at the gate and discard excess; cancel every tell, strike, pool, helper and old-phase damage over time on the lord."
+
+- `endDots?(state: State, ctx: Ctx, enemyId: number): void` (`modules.ts`, beside `freeze?`): every Bleed and every Burn on the body ends now; no tick of them is paid after the call; `burning` goes with the Burn; nothing else ends; no event; safe from inside `boss.damage` while the weapons' tick loop runs; a body gone or unknown is passed by.
+- Who fills it: the weapons. Who calls it: the lords' frame in its gate alone, today; a second caller is a new row.
+- Optional: no stub, no state field, no hashed key; absent = nothing ends, as before.
+- Held by `tests/sim/contract/weapons-end-dots.test.ts` (3 tests; red first by tsc: 17 lines for the two words together).
