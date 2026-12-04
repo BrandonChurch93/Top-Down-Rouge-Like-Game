@@ -37,8 +37,8 @@
 // check that counts a solid not yet raised): "a legal aiming and exit route fits at lock" (l.61) and "Keep
 // the reachable gap away from the stakes" (l.60) are not checked here; the stakes are raised so that a body
 // they rise under passes until it is clear (kit/addenda/008: no body is pinned), and they stand at the wall.
-// WAITS (the same list, A7: a seam told of the fight's end and of a Rise again): the stakes stand to their
-// life's end whatever ends meanwhile; the field takes them off then.
+// The fight's end and a Rise again (the roles' owner's door `ended`, marksman.ts; A7 of the same list): the
+// stakes are lowered and the tether is gone on that tick (`ended`).
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { hypot } from '../../core/math';
@@ -242,6 +242,27 @@ export function thornStakes(): Signature<MarksmanSeams> {
         }
         own.tether = true;
         return null;
+      },
+
+      /**
+       * Her death, or a Rise again (marksman.ts, `ended`). "When a boss dies, everything it made is cleared
+       * at once" (ENEMIES-bosses.md l.161): the stakes that stand are lowered (the field's own word) and the
+       * tether is gone; what was reserved or earned is forgotten (an offer lives within one tick, `lines` to
+       * `locked`), and nothing of the stakes' life holds the next offer back.
+       * PICK (ENEMIES-bosses.md l.1263, D17: "a revive clears every shot and mark ... and restarts the
+       * boss's loop" names shots and marks, and no solid): at a Rise again the stakes and their tether go
+       * as at her death, with the sprouts and the vine the role clears. To undo: act on `why` 'died' alone.
+       */
+      ended(state, ctx, fight) {
+        const own = thornOwn(fight);
+        for (const stake of own.stakes) {
+          if (stake.solid >= 0) ctx.modules.field.lower?.(state, ctx, stake.solid);
+          stake.solid = -1;
+        }
+        own.reserved = false;
+        own.tether = false;
+        own.earned = false;
+        own.until = state.clock.tick;
       },
 
       /** The tether falls with its stakes at their life's end. */
