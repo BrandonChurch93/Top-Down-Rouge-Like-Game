@@ -213,7 +213,7 @@ export interface WorldItem {
    * tick of the body's `act` state and the tick it ends; `card`: the code of the card it plays, '' where it
    * plays none. Each is absent where the rules do not write it, on a dead body and on one going off, and
    * on every other kind but shape (below), which says its own phase and ticks by `state`, `stateSince`
-   * and `until`, and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
+   * and `until`, status (R104, the last paragraph here), and the rider (kit/REQUESTS.md R75): `state` 'risen' while the safety of a rise runs
    * (rider.reviveSafetyUntil is not 0), with `until` that tick and `stateSince` the tick of the rise where
    * the scene saw it; `state` 'down' from the end of a run by death, with `stateSince` the tick of that
    * end and no `until`; no `state` at any other time, and never a `card`. Whether a tell is the card's
@@ -222,6 +222,14 @@ export interface WorldItem {
    * 2026, 6:22 AM MT, agreed with the scene): `state` is the id of the mutation line whose circle the rules
    * laid about the fallen body on the tick of its death (today 'mutation_blight', the Blightborn spread,
    * src/sim/weapons/mutation.ts l.560); absent on every other burst.
+   * On a status (kit/REQUESTS.md R104, the scene's ask of Dec 4, 2026, 11:10 AM MT for the thaw, its
+   * sentence of 11:56 AM MT; the lead's lending of 11:51 AM MT): on the look `frozen` ALONE (the ice of a
+   * hold) `stateSince` is the first tick the scene saw 'frozen' in the body's Enemy.shown in this hold
+   * (where the scene saw the hold begin; else the first tick it saw) and `until` is the body's
+   * Enemy.stunUntil, the tick the hold ends: the ticks left are `until` - `sink.now`, the hold's whole
+   * length `until` - `stateSince`. On the look `thaw` (listed from the first tick 'frozen' is gone from
+   * `shown` on a body still listed): `stateSince` that tick and no `until`. No `state` and no `card` on
+   * any status item; `stateSince` and `until` are absent on every other look of status.
    */
   readonly state?: string | undefined;
   readonly stateSince?: number | undefined;
@@ -354,23 +362,37 @@ export interface WorldItem {
    * said of the GROWN shape, so that a painter stops the paint where a wall stands and knows no wall of the
    * state. `cut` (above) says what the walls leave of the rules' own shape, for the scene's stand-in; this
    * word says where the paint of the grown shape ends, and a painter that reads it reads `cut` no more.
-   * Absent: nothing cuts the paint (no ring wall stands, no wall reaches the grown mark, the hazard carries
-   * no clip), and on every other kind. Each part is absent where it cuts nothing; a painter that does not
-   * read the word paints the grown mark whole: more than hurts, never less.
+   * Absent: nothing cuts the paint (no part below is given), and on every other kind. A part that is absent
+   * cuts nothing; a painter that does not read the word paints the grown mark whole: more than hurts, never
+   * less.
+   * THE CIRCLE ABOUT THE GROWN MARK, by which the scene chooses what to list (its ask of 11:56 AM MT, the
+   * exact reach of a grown capsule, box or sector to a solid being geometry no rule owns): the circle about
+   * the item's `x`, `y` whose radius is the grown mark's farthest reach from there. What cuts the paint is
+   * never left out; what lies clear of that circle is never listed; between the two the scene may list a
+   * ring or a box that cuts nothing, and the rule below takes nothing by it.
    * `ring`: the ring wall's inner FACE as the rules hold it (src/sim/contract/types.ts, BossRing: its centre
-   * `x`, `y` and its radius `r`), while a ring wall stands locked: the paint lies inside that circle.
+   * `x`, `y` and its radius `r`), while a ring wall stands locked and that circle passes the face: the paint
+   * lies inside the face. Absent where the whole of that circle lies inside the face.
    * `boxes`: the solids that cut a mark (src/sim/contract/clip.ts, clipWalls: a map's wall, and a gate as
-   * the wall; never a pillar, a prop or a barrier), those alone that reach the grown mark, each the solid's
-   * own box said with ALL of `hole`'s fields and by `hole`'s habit (`x`, `y` and `x2`, `y2` the two ends of
-   * the capsule that lies in it, `size` its half width, `size2` half its length, `angle` the way of its
-   * length): the paint lies in no box. They stand on a mark of any shape, with the hazard's clip or without.
+   * the wall; never a pillar, a prop or a barrier): every one that reaches the grown mark, and none that
+   * lies clear of that circle, each the solid's own box said with ALL of `hole`'s fields and by `hole`'s
+   * habit: a capsule of the rules (types.ts, SolidShape: `x`, `y`, `hx`, `hy`, `r`) has `x`, `y` and `x2`,
+   * `y2` its spine's two ends, `size` = `r`, `size2` = half the spine and `r` (the box from flat end to flat
+   * end, which holds the round ends' corners too) and `angle` the spine's way; a round one has both ends at
+   * its middle, `size` = `size2` = `r` and `angle` 0. The paint lies in no box. They stand on a mark of any
+   * shape, with the hazard's clip or without.
    * `wedges`: only where the hazard carries the walls' clip and its shape has a centre to be shadowed from
    * (clip.ts, clipCentre: a circle, a ring, a sector; never a capsule or a box, which carry boxes alone):
-   * what the walls leave of the GROWN shape, as `cut` says pieces: a wedge from the way `from` to the way
-   * `to` about the item's own `x`, `y` that reaches `r`, in `cut`'s frame and order; 0 <= `r` <= `size` +
-   * `mark_paint_outset_L`. A piece whose `r` is that whole length ends at the grown rim, and the rim's line
-   * belongs there; a piece with less ends at a wall and carries no rim line. An empty list: nothing of the
-   * mark is painted (its middle stands in a wall).
+   * the walls' SHADOW alone, about the item's own `x`, `y`: each a wedge from the way `from` to the way `to`
+   * whose `r` is that way's reach to the first wall, 0 <= `r` <= `size` + `mark_paint_outset_L`; the grown
+   * shape says the rest. They go ONCE ROUND for every shape with a centre, a sector of any `arc` too (the
+   * grown sector is no sector about `x`, `y`: it holds a strip beside each side and a round about its
+   * origin, so it reaches every way from there; here they part from `cut`, which runs across a narrow
+   * sector's own wedge alone): the first `from` in [0, 2 pi), each `to` greater than its `from` and the
+   * `from` of the next, the same number, the last `to` the first `from` and a whole turn. A wedge whose `r`
+   * is that whole length is cut by no wall, and where the grown rim lies in it the rim's line belongs
+   * there; one with less ends at a wall and carries no rim line; no side of a wedge carries a line. An
+   * empty list: nothing of the mark is painted (its middle stands in a wall).
    * The rule: a place is painted if it lies in the grown mark, inside `ring` where one is given, in a wedge
    * (no farther from `x`, `y` than that wedge's `r`) where wedges are given, in no box, and not in `hole`.
    * Each part takes away; none adds ground.

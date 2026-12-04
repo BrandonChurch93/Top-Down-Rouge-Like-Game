@@ -847,3 +847,20 @@ The bed's reader (`tests/sim/integration/events-held.ts`, `heldFaults`) follows:
 - R102, the rider's: step 5 sets `rider.facing` to `faceTold` where it stands, and to the riding direction as before where it is absent. `rider.facing` stays the one facing every reader reads.
 - The page's (the screens'): which side a pointer or a stick tells, after the device's own settings and its dead zone; it sends `face` only while one of the two options is on, and the taking away when it goes off. The rules read no option for it; that one mouse never has two jobs (D4) stays the settings'.
 - Held by `tests/sim/loop/face.test.ts` (7 tests; red first by tsc: 19 lines with no such word).
+
+### What cuts a mark's paint: `WorldItem.paintCut` (Dec 4, 2026, 11:58 AM MT; R95, the lead's order of 8:53 AM MT, its yes and its lending of `src/contracts/world.ts` by name of 11:51 AM MT; the marks' painter's yes of 11:50 AM MT; the scene's three clauses of 11:56 AM MT)
+
+`game-plan/BALANCE-feel.md` l.189: a mark is painted as "the card's shape grown outward by `mark_paint_outset_L` on every side, as a true offset (round corners) ... Clipping at walls is done after growing". `cut` says what the walls leave of the rules' own shape; a painter of the grown shape could not stop its paint at a wall without knowing a wall of the state. The word is in `src/contracts/world.ts`, on the items of kinds hazard and warning, right under `hole`.
+
+- `paintCut?: { ring?: {x, y, r}; boxes?: readonly {x, y, x2, y2, size, size2, angle}[]; wedges?: readonly {from, to, r}[] }`, every part optional; absent = nothing cuts the paint.
+- `ring`: the ring wall's inner face as the rules hold it (`state.boss.ring`), while a ring stands locked.
+- `boxes`: the solids of `clipWalls` alone (a map's wall, a gate as the wall), each said with all of `hole`'s fields by `hole`'s habit; on a mark of any shape, with the hazard's clip or without.
+- `wedges`: only on a hazard that carries the clip and has a `clipCentre`: the walls' shadow alone, once round for every such shape, a narrow sector too (here they part from `cut`), each `r` the way's reach to the first wall, at most `size` + `mark_paint_outset_L`. An empty list: nothing is painted.
+- What the scene may list: what cuts is never left out; what lies clear of the circle about the grown mark is never listed; a ring or a box between the two that cuts nothing may be listed.
+- The rule a painter reads: painted = in the grown mark, inside `ring`, in a wedge where wedges stand, in no box, not in `hole`. Each part takes away; none adds ground.
+- Who does what: the scene fills it; the marks' painter reads it and reads `cut` no more; `cut` stays for the scene's stand-in.
+- Held by `tests/sim/contract/world-paint-cut.test.ts` (8 tests: the form and a painter's reading of the rule; red first by tsc: 20 lines with no such word).
+
+### A status item's two ticks: `stateSince`, `until` on kind status (Dec 4, 2026, 11:58 AM MT; R104, the scene's ask of 11:10 AM MT and its sentence of 11:56 AM MT; the lead's lending of 11:51 AM MT)
+
+One paragraph of the doc over `WorldItem.state` in `src/contracts/world.ts`; no type moves. On the look `frozen` alone, `stateSince` is the first tick the scene saw 'frozen' in the body's `Enemy.shown` in this hold and `until` is the body's `Enemy.stunUntil`; on the look `thaw`, `stateSince` is the first tick 'frozen' is gone and there is no `until`; no `state` and no `card` on any status item. The scene builds the two ticks and the look `thaw` on its item, red first, after the trial. No test of mine holds a doc line: the scene's own test of its item does.

@@ -3,7 +3,8 @@
 // l.189: a mark is painted as "the card's shape grown outward by `mark_paint_outset_L` on every side ...
 // Clipping at walls is done after growing"): on an item of kinds hazard and warning, what cuts the mark's
 // PAINT: the ring wall's inner face, each wall's box that reaches the grown mark, and, where the hazard
-// carries the walls' clip, the wedges the walls leave of the grown shape. The form and a painter's reading
+// carries the walls' clip, the walls' shadow as wedges once round (the scene's three clauses of 11:56 AM MT:
+// once round on a narrow sector too; a ring or a box that cuts nothing may be listed). The form and a painter's reading
 // of the contract's sentence are held here; the scene fills it and the marks' painter reads it. No number of
 // the game is typed: the lengths are settings.
 import { describe, expect, it } from 'vitest';
@@ -19,6 +20,7 @@ const OUTSET = settingNumber('mark_paint_outset_L');
 const U = settingNumber('rider_body_radius_L');
 /** A quarter of a turn, in radians, and the way of x: angles, no numbers of the game. */
 const QUARTER = Math.PI / 2;
+const TURN = Math.PI * 2;
 const ALONG_X = 0;
 
 type PaintCut = NonNullable<WorldItem['paintCut']>;
@@ -50,19 +52,42 @@ function inBox(b: Box, x: number, y: number): boolean {
  * inside `ring` where one is given, in a wedge (no farther than the wedge's `r` from the item's place) where
  * wedges are given, and in no box. (The hole is `hole`'s own word and is not asked here.)
  */
-function painted(item: WorldItem, x: number, y: number): boolean {
-  if (!inGrown(x, y)) return false;
+function painted(item: WorldItem, x: number, y: number, grown: (x: number, y: number) => boolean = inGrown): boolean {
+  if (!grown(x, y)) return false;
   const cut = item.paintCut;
   if (cut === undefined) return true;
   if (cut.ring !== undefined && hypot(x - cut.ring.x, y - cut.ring.y) > cut.ring.r) return false;
   if (cut.wedges !== undefined) {
     const way = atan2(y - item.y, x - item.x);
     const far = hypot(x - item.x, y - item.y);
-    const turn = Math.PI * 2;
-    const inWedge = cut.wedges.some((w) => [way, way + turn, way - turn].some((a) => a >= w.from && a <= w.to) && far <= w.r);
+    // the way as atan2 gives it, and the same way a turn less, a turn more and two more: wedges that go once
+    // round from a first `from` in [0, 2 pi) end under two turns
+    const inWedge = cut.wedges.some((w) => [-TURN, 0, TURN, TURN * 2].some((t) => way + t >= w.from && way + t <= w.to) && far <= w.r);
     if (!inWedge) return false;
   }
   return !(cut.boxes ?? []).some((b) => inBox(b, x, y));
+}
+
+/** How far a place lies from the stretch between two places. */
+function fromStretch(x: number, y: number, ax: number, ay: number, bx: number, by: number): number {
+  const dx = bx - ax;
+  const dy = by - ay;
+  const along = Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy)));
+  return hypot(x - ax - dx * along, y - ay - dy * along);
+}
+
+/**
+ * A narrow sector of the rules about the mark's own place (its middle way `angle`, `arc` either side, under
+ * a quarter turn in all) and its paint: the sector grown by the outset as a true offset, which is every
+ * place of the sector's wedge no farther than the grown reach, and every place within the outset of one of
+ * its two sides (their ends, the origin among them, with a round about each).
+ */
+const ARC = QUARTER / 4;
+const sector = { kind: 'hazard', x: 0, y: 0, size: R, size2: 0, shape: 'sector', angle: ALONG_X, arc: ARC } as unknown as WorldItem;
+function inGrownSector(x: number, y: number): boolean {
+  const way = atan2(y - sector.y, x - sector.x);
+  if (Math.abs(way - ALONG_X) <= ARC && hypot(x - sector.x, y - sector.y) <= GROWN) return true;
+  return [ALONG_X - ARC, ALONG_X + ARC].some((side) => fromStretch(x, y, sector.x, sector.y, sector.x + cos(side) * R, sector.y + sin(side) * R) <= OUTSET);
 }
 
 describe('WorldItem.paintCut: what cuts a mark\'s paint', () => {
@@ -118,6 +143,37 @@ describe('WorldItem.paintCut: what cuts a mark\'s paint', () => {
     // an empty list of wedges: nothing of the mark is painted (its middle stands in a wall)
     const gone: WorldItem = { ...mark, paintCut: { wedges: [] } };
     expect(painted(gone, mark.x, mark.y)).toBe(false);
+  });
+
+  it('wedges go once round on a narrow sector too: they say the walls\' shadow, and the grown shape says the rest', () => {
+    // behind the sector's origin, within the outset of it: in the grown sector, and in no way of the sector's own wedge
+    const behind = { x: sector.x - OUTSET / 2, y: sector.y };
+    expect(inGrownSector(behind.x, behind.y)).toBe(true);
+    expect(Math.abs(atan2(behind.y - sector.y, behind.x - sector.x) - ALONG_X)).toBeGreaterThan(ARC);
+    // no wall near: one wedge once round, of the whole grown reach, cuts nothing
+    const open: WorldItem = { ...sector, paintCut: { wedges: [{ from: 0, to: TURN, r: GROWN }] } };
+    expect(painted(open, behind.x, behind.y, inGrownSector)).toBe(true);
+    expect(painted(open, sector.x + GROWN, sector.y, inGrownSector)).toBe(true);
+    // the grown shape says the rest: a place a wedge reaches that the grown sector does not hold stays unpainted
+    expect(painted(open, sector.x - OUTSET - U, sector.y, inGrownSector)).toBe(false);
+    expect(painted(open, sector.x, sector.y + R / 2, inGrownSector)).toBe(false);
+    // wedges across the sector's own wedge alone, as `cut` runs them, would leave the grown origin unpainted
+    const narrow: WorldItem = { ...sector, paintCut: { wedges: [{ from: ALONG_X - ARC, to: ALONG_X + ARC, r: GROWN }] } };
+    expect(painted(narrow, behind.x, behind.y, inGrownSector)).toBe(false);
+    // a wall close behind the origin: the way behind reaches less than the place, and the place is unpainted
+    const first = QUARTER;
+    const walled: WorldItem = {
+      ...sector,
+      paintCut: { wedges: [{ from: first, to: first + QUARTER * 2, r: OUTSET / 4 }, { from: first + QUARTER * 2, to: first + TURN, r: GROWN }] },
+    };
+    const round = walled.paintCut!.wedges!;
+    expect(round[0]!.from).toBeGreaterThanOrEqual(0);
+    expect(round[0]!.from).toBeLessThan(TURN);
+    expect(round.every((w, i) => w.to > w.from && (i === 0 || w.from === round[i - 1]!.to))).toBe(true);
+    expect(round[round.length - 1]!.to).toBe(round[0]!.from + TURN);
+    expect(painted(walled, behind.x, behind.y, inGrownSector)).toBe(false);
+    expect(painted(walled, sector.x - OUTSET / 8, sector.y, inGrownSector)).toBe(true);
+    expect(painted(walled, sector.x + GROWN, sector.y, inGrownSector)).toBe(true);
   });
 
   it('the three cut together: a place is painted only where every one of them leaves it', () => {
