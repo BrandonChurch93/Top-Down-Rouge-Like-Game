@@ -648,6 +648,10 @@ What was done: (1) `bands/make.py`: a list of names and words, `RULED_NONE`, wit
 
 MEASURED (the maker's print): 16 frames, 7 read on their pictures, 9 not read, 8 of them name no band. The kit: 188 parts on 183 pictures, 6 by code, 0 lacking (before: 1, the seal's path), 188 files. The register's row of plate.row carries no `band_pt`, `band_px`, `band_from` nor `floor_inset_pt`; `frameIn(register, 'plate.row')` gives null (the test calls the screens' own reader). RED first: 4 failed of 84 in tests/world/kit and 1 error of tsc on the rev before.
 
+### O864: the HUD's fills against the well of their tracks, a sheet (10:18 PM MT, Dec 3, 2026)
+
+No take, nothing generated. `python3 assets-src/ui-kit/proof_hud_wells.py <stills at full health> <stills at a boss> <tree's word> <window>:<ride>:<step>:<step> ...` cuts, from the stills `tests/world/kit/field_stills.mjs` makes of the game's own run page, the end of the rider's health fill and the left end of the boss bar's fill, each window in its own judged ride, and says of each what it measured on the picture. The fill is found by its colour (the sheet's own rule). The sheet is under proof/; the report says what was seen.
+
 ## The kit through the door on WORLD 7 (the lead's standing order)
 
 Written Dec 3, 2026, 10:22 AM MT. No take, nothing generated. A thrown-away worktree of `agent/world-sheets` c53cf967 (Q1's WORLD 7, which holds KIT 5, KIT WELLS and KIT 6 rev 1 87d038f1) with Q1's own committed `public/assets/ui/`, nothing of this branch written into it but `tests/world/kit/stills.mjs` of this branch (for `<screen>/<moment>`): `rm -rf dist; node tests/world/kit/stills.mjs level_up/hand_standard hud/hud_wave`. MEASURED: the build exit 0; in each of the four windows \"the kit's 68 files answered\"; 8 stills made. Kept, the page's own canvas at the game's size, byte copies of the stills, no content credentials (MEASURED: a PNG with no `caBX` chunk; drawn by the page): `proof/Dusk Knight - Level up through the door on WORLD 7 c53cf967 - 1920x1080.png` and `proof/Dusk Knight - Level up through the door on WORLD 7 c53cf967, upright phone - 1179x2556.png`.

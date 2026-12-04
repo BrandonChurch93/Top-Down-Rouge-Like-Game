@@ -22,6 +22,16 @@ The lead, 8:49 PM and 9:56 PM MT: each panel from the judged ride of its own win
 - THE OLD SHEET of the Giant at step 19264 of `replays/la1-1-all-seed-0` is taken out of proof/ in this rev (its iPad and phone panels were a window laid over a computer's ride); it stands in the history at 423a7386.
 - NOT DONE, and a QUESTION: the three other sheets of that stored ride (an elite Boar Raider at step 12116, an elite Gargoyle Hound at step 24350, the Siege-Breaker Ogre at step 38794, each "in the four windows") claim the same of their iPad and phone panels. My pick: leave the files and name them so here; made again from each window's own ride only on the lead's word. ANSWERED by the lead, 10:10 PM MT: not my pick; the three go out of proof/ (KIT 17, above), no remake now.
 
+## O864: the HUD's fills against the track's well, looked at on the landed main: CUT TO THE WELL in the four windows (10:13 to 10:18 PM MT, Dec 3, 2026)
+
+Owed by me since 8:10 PM MT ("to be looked at again in a still of the landed main"; the mapper's row O864). No code of the game or of the kit moved; a sheet and its script only, committed after the rev handed (98dc70b1), so it rides with the next.
+
+- THE STILLS: the game's own run page on main 36e6bd11 with the kit of 98dc70b1, by `tests/world/kit/field_stills.mjs`, each window in its OWN judged ride (`judged/la1-1-none-seed-20261202-<window>.json`): step 120 (the rider's health whole, 100 / 100; 4 pairs made, exit 0, 1 checkpoint met each) and the Giant's fight (the stills of the damage figures' sheet: wide 21090, iPad 21763, upright phone 20387, sideways phone 21344).
+- MEASURED by `assets-src/ui-kit/proof_hud_wells.py` (a fill found by its colour, the sheet's own rule; a column's rows counted from its first to its last px): the health fill's outermost column holds 2 px of its 37 (wide), 51 (iPad), 45 (upright), 45 (sideways) rows and narrows over 22, 31, 25, 25 columns; the boss bar's fill at its left holds 1 px of 24, 31, 31, 31 rows and narrows over 11, 14, 13, 13 columns. A fill laid as a square would hold all its rows there.
+- SEEN on the sheet, each panel 5 times over: in the four windows the health fill ends in a point inside the gold tip and no red lies on the grass; the boss bar's fill ends in a point inside the grey bevel. The fault of 8:10 PM MT is not on the landed main.
+- NOT LOOKED AT: the XP bar's right end (no still at a whole bar), the Pause's and the chest's bars.
+- `assets-src/ui-kit/proof/Dusk Knight - kit HUD fills against the well of their tracks, the rider's health whole and the boss bar's left end, the four windows - 2981x3634.webp` (768,030 bytes).
+
 ## KIT 17: plate.row names no band; the seal's path is the row seal; the three old sheets out (10:09 to 10:11 PM MT, Dec 3, 2026)
 
 The lead's ruling of 6:48 PM MT (plate.row) and his word of 10:10 PM MT (the three old sheets out in this same rev; no remake now).
