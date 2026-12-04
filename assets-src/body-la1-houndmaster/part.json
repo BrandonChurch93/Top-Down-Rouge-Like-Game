@@ -1,0 +1,928 @@
+{
+  "part": "body-la1-houndmaster",
+  "pack": "la1",
+  "size": {
+    "px": 397,
+    "L": 1.35,
+    "pick": "game-plan/BALANCE-feel.md l.239: Elite, drawn length 1.35 L, and no setting holds it; 397 px is the height this part gives the Houndmaster as he stands on the approved sheet EN3 (EN3-2, from his raised fist to his boots), to which cut-keys.py scales every key. tests/world/bodies/big/houndmaster.test.ts reads the plan's table in src/data and fails if this number parts from it."
+  },
+  "anchor": [
+    500,
+    680
+  ],
+  "frames": [
+    {
+      "name": "move-1",
+      "file": "keys/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-2",
+      "file": "keys/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-3",
+      "file": "keys/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-4",
+      "file": "keys/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-5",
+      "file": "keys/move-5.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "move-6",
+      "file": "keys/move-6.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "idle-1",
+      "file": "keys/idle-1.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "idle-2",
+      "file": "keys/idle-2.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "idle-3",
+      "file": "keys/idle-3.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "arrival-1",
+      "file": "keys/arrival-1.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "arrival-2",
+      "file": "keys/arrival-2.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "arrival-3",
+      "file": "keys/arrival-3.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "arrival-4",
+      "file": "keys/arrival-4.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "kennel-tell-1",
+      "file": "keys/kennel-tell-1.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "kennel-tell-2",
+      "file": "keys/kennel-tell-2.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "kennel-tell-3",
+      "file": "keys/kennel-tell-3.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "kennel-tell-4",
+      "file": "keys/kennel-tell-4.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "kennel-strike-1",
+      "file": "keys/kennel-strike-1.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "kennel-strike-2",
+      "file": "keys/kennel-strike-2.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "kennel-strike-3",
+      "file": "keys/kennel-strike-3.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "kennel-strike-4",
+      "file": "keys/kennel-strike-4.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "kennel-recovery-1",
+      "file": "keys/kennel-recovery-1.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "kennel-recovery-2",
+      "file": "keys/kennel-recovery-2.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "kennel-recovery-3",
+      "file": "keys/kennel-recovery-3.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "lash-tell-1",
+      "file": "keys/lash-tell-1.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "lash-tell-2",
+      "file": "keys/lash-tell-2.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "lash-tell-3",
+      "file": "keys/lash-tell-3.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "lash-tell-4",
+      "file": "keys/lash-tell-4.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "lash-strike-1",
+      "file": "keys/lash-strike-1.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "lash-strike-2",
+      "file": "keys/lash-strike-2.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "lash-strike-3",
+      "file": "keys/lash-strike-3.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "lash-strike-4",
+      "file": "keys/lash-strike-4.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "lash-recovery-1",
+      "file": "keys/lash-recovery-1.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "lash-recovery-2",
+      "file": "keys/lash-recovery-2.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "lash-recovery-3",
+      "file": "keys/lash-recovery-3.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "hit-1",
+      "file": "keys/hit-1.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "hit-2",
+      "file": "keys/hit-2.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "hit-3",
+      "file": "keys/hit-3.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "death-1",
+      "file": "keys/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-2",
+      "file": "keys/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-3",
+      "file": "keys/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "death-4",
+      "file": "keys/death-4.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-move-1",
+      "file": "edge/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-2",
+      "file": "edge/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-3",
+      "file": "edge/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-4",
+      "file": "edge/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-5",
+      "file": "edge/move-5.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-move-6",
+      "file": "edge/move-6.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "edge-idle-1",
+      "file": "edge/idle-1.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "edge-idle-2",
+      "file": "edge/idle-2.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "edge-idle-3",
+      "file": "edge/idle-3.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "edge-arrival-1",
+      "file": "edge/arrival-1.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "edge-arrival-2",
+      "file": "edge/arrival-2.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "edge-arrival-3",
+      "file": "edge/arrival-3.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "edge-arrival-4",
+      "file": "edge/arrival-4.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "edge-kennel-tell-1",
+      "file": "edge/kennel-tell-1.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "edge-kennel-tell-2",
+      "file": "edge/kennel-tell-2.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "edge-kennel-tell-3",
+      "file": "edge/kennel-tell-3.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "edge-kennel-tell-4",
+      "file": "edge/kennel-tell-4.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "edge-kennel-strike-1",
+      "file": "edge/kennel-strike-1.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "edge-kennel-strike-2",
+      "file": "edge/kennel-strike-2.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "edge-kennel-strike-3",
+      "file": "edge/kennel-strike-3.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "edge-kennel-strike-4",
+      "file": "edge/kennel-strike-4.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "edge-kennel-recovery-1",
+      "file": "edge/kennel-recovery-1.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "edge-kennel-recovery-2",
+      "file": "edge/kennel-recovery-2.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "edge-kennel-recovery-3",
+      "file": "edge/kennel-recovery-3.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "edge-lash-tell-1",
+      "file": "edge/lash-tell-1.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "edge-lash-tell-2",
+      "file": "edge/lash-tell-2.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "edge-lash-tell-3",
+      "file": "edge/lash-tell-3.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "edge-lash-tell-4",
+      "file": "edge/lash-tell-4.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "edge-lash-strike-1",
+      "file": "edge/lash-strike-1.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "edge-lash-strike-2",
+      "file": "edge/lash-strike-2.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "edge-lash-strike-3",
+      "file": "edge/lash-strike-3.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "edge-lash-strike-4",
+      "file": "edge/lash-strike-4.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "edge-lash-recovery-1",
+      "file": "edge/lash-recovery-1.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "edge-lash-recovery-2",
+      "file": "edge/lash-recovery-2.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "edge-lash-recovery-3",
+      "file": "edge/lash-recovery-3.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "edge-hit-1",
+      "file": "edge/hit-1.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "edge-hit-2",
+      "file": "edge/hit-2.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "edge-hit-3",
+      "file": "edge/hit-3.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "edge-death-1",
+      "file": "edge/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-2",
+      "file": "edge/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-3",
+      "file": "edge/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "edge-death-4",
+      "file": "edge/death-4.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "flash-move-1",
+      "file": "flash/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-2",
+      "file": "flash/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-3",
+      "file": "flash/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-4",
+      "file": "flash/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-5",
+      "file": "flash/move-5.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-move-6",
+      "file": "flash/move-6.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "flash-idle-1",
+      "file": "flash/idle-1.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "flash-idle-2",
+      "file": "flash/idle-2.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "flash-idle-3",
+      "file": "flash/idle-3.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "flash-arrival-1",
+      "file": "flash/arrival-1.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "flash-arrival-2",
+      "file": "flash/arrival-2.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "flash-arrival-3",
+      "file": "flash/arrival-3.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "flash-arrival-4",
+      "file": "flash/arrival-4.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "flash-kennel-tell-1",
+      "file": "flash/kennel-tell-1.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "flash-kennel-tell-2",
+      "file": "flash/kennel-tell-2.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "flash-kennel-tell-3",
+      "file": "flash/kennel-tell-3.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "flash-kennel-tell-4",
+      "file": "flash/kennel-tell-4.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "flash-kennel-strike-1",
+      "file": "flash/kennel-strike-1.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "flash-kennel-strike-2",
+      "file": "flash/kennel-strike-2.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "flash-kennel-strike-3",
+      "file": "flash/kennel-strike-3.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "flash-kennel-strike-4",
+      "file": "flash/kennel-strike-4.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "flash-kennel-recovery-1",
+      "file": "flash/kennel-recovery-1.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "flash-kennel-recovery-2",
+      "file": "flash/kennel-recovery-2.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "flash-kennel-recovery-3",
+      "file": "flash/kennel-recovery-3.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "flash-lash-tell-1",
+      "file": "flash/lash-tell-1.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "flash-lash-tell-2",
+      "file": "flash/lash-tell-2.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "flash-lash-tell-3",
+      "file": "flash/lash-tell-3.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "flash-lash-tell-4",
+      "file": "flash/lash-tell-4.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "flash-lash-strike-1",
+      "file": "flash/lash-strike-1.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "flash-lash-strike-2",
+      "file": "flash/lash-strike-2.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "flash-lash-strike-3",
+      "file": "flash/lash-strike-3.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "flash-lash-strike-4",
+      "file": "flash/lash-strike-4.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "flash-lash-recovery-1",
+      "file": "flash/lash-recovery-1.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "flash-lash-recovery-2",
+      "file": "flash/lash-recovery-2.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "flash-lash-recovery-3",
+      "file": "flash/lash-recovery-3.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "flash-hit-1",
+      "file": "flash/hit-1.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "flash-hit-2",
+      "file": "flash/hit-2.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "flash-hit-3",
+      "file": "flash/hit-3.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "flash-death-1",
+      "file": "flash/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "flash-death-2",
+      "file": "flash/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "flash-death-3",
+      "file": "flash/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "flash-death-4",
+      "file": "flash/death-4.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "rim-move-1",
+      "file": "rim/move-1.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "rim-move-2",
+      "file": "rim/move-2.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "rim-move-3",
+      "file": "rim/move-3.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "rim-move-4",
+      "file": "rim/move-4.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "rim-move-5",
+      "file": "rim/move-5.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "rim-move-6",
+      "file": "rim/move-6.png",
+      "from": "original/t1_move.png"
+    },
+    {
+      "name": "rim-idle-1",
+      "file": "rim/idle-1.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "rim-idle-2",
+      "file": "rim/idle-2.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "rim-idle-3",
+      "file": "rim/idle-3.png",
+      "from": "original/t2_idle.png"
+    },
+    {
+      "name": "rim-arrival-1",
+      "file": "rim/arrival-1.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "rim-arrival-2",
+      "file": "rim/arrival-2.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "rim-arrival-3",
+      "file": "rim/arrival-3.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "rim-arrival-4",
+      "file": "rim/arrival-4.png",
+      "from": "original/t2_arrival.png"
+    },
+    {
+      "name": "rim-kennel-tell-1",
+      "file": "rim/kennel-tell-1.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "rim-kennel-tell-2",
+      "file": "rim/kennel-tell-2.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "rim-kennel-tell-3",
+      "file": "rim/kennel-tell-3.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "rim-kennel-tell-4",
+      "file": "rim/kennel-tell-4.png",
+      "from": "original/t2_kenneltell.png"
+    },
+    {
+      "name": "rim-kennel-strike-1",
+      "file": "rim/kennel-strike-1.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "rim-kennel-strike-2",
+      "file": "rim/kennel-strike-2.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "rim-kennel-strike-3",
+      "file": "rim/kennel-strike-3.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "rim-kennel-strike-4",
+      "file": "rim/kennel-strike-4.png",
+      "from": "original/t2_kennelstrike.png"
+    },
+    {
+      "name": "rim-kennel-recovery-1",
+      "file": "rim/kennel-recovery-1.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "rim-kennel-recovery-2",
+      "file": "rim/kennel-recovery-2.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "rim-kennel-recovery-3",
+      "file": "rim/kennel-recovery-3.png",
+      "from": "original/t2_kennelrecovery.png"
+    },
+    {
+      "name": "rim-lash-tell-1",
+      "file": "rim/lash-tell-1.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "rim-lash-tell-2",
+      "file": "rim/lash-tell-2.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "rim-lash-tell-3",
+      "file": "rim/lash-tell-3.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "rim-lash-tell-4",
+      "file": "rim/lash-tell-4.png",
+      "from": "original/t1_lashtell.png"
+    },
+    {
+      "name": "rim-lash-strike-1",
+      "file": "rim/lash-strike-1.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "rim-lash-strike-2",
+      "file": "rim/lash-strike-2.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "rim-lash-strike-3",
+      "file": "rim/lash-strike-3.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "rim-lash-strike-4",
+      "file": "rim/lash-strike-4.png",
+      "from": "original/t2_lashstrike.png"
+    },
+    {
+      "name": "rim-lash-recovery-1",
+      "file": "rim/lash-recovery-1.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "rim-lash-recovery-2",
+      "file": "rim/lash-recovery-2.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "rim-lash-recovery-3",
+      "file": "rim/lash-recovery-3.png",
+      "from": "original/t2_lashrecovery.png"
+    },
+    {
+      "name": "rim-hit-1",
+      "file": "rim/hit-1.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "rim-hit-2",
+      "file": "rim/hit-2.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "rim-hit-3",
+      "file": "rim/hit-3.png",
+      "from": "original/t2_hit.png"
+    },
+    {
+      "name": "rim-death-1",
+      "file": "rim/death-1.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "rim-death-2",
+      "file": "rim/death-2.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "rim-death-3",
+      "file": "rim/death-3.png",
+      "from": "original/t1_death.png"
+    },
+    {
+      "name": "rim-death-4",
+      "file": "rim/death-4.png",
+      "from": "original/t1_death.png"
+    }
+  ],
+  "looks": [
+    {
+      "kind": "enemy",
+      "look": "enemy_la1_houndmaster",
+      "form": "namedElite",
+      "sets": {
+        "move": [
+          "move-1",
+          "move-2",
+          "move-3",
+          "move-4",
+          "move-5",
+          "move-6"
+        ],
+        "idle": [
+          "idle-1",
+          "idle-2",
+          "idle-3"
+        ],
+        "arrival": [
+          "arrival-1",
+          "arrival-2",
+          "arrival-3",
+          "arrival-4"
+        ],
+        "kennel-tell": [
+          "kennel-tell-1",
+          "kennel-tell-2",
+          "kennel-tell-3",
+          "kennel-tell-4"
+        ],
+        "kennel-strike": [
+          "kennel-strike-1",
+          "kennel-strike-2",
+          "kennel-strike-3",
+          "kennel-strike-4"
+        ],
+        "kennel-recovery": [
+          "kennel-recovery-1",
+          "kennel-recovery-2",
+          "kennel-recovery-3"
+        ],
+        "lash-tell": [
+          "lash-tell-1",
+          "lash-tell-2",
+          "lash-tell-3",
+          "lash-tell-4"
+        ],
+        "lash-strike": [
+          "lash-strike-1",
+          "lash-strike-2",
+          "lash-strike-3",
+          "lash-strike-4"
+        ],
+        "lash-recovery": [
+          "lash-recovery-1",
+          "lash-recovery-2",
+          "lash-recovery-3"
+        ],
+        "hit": [
+          "hit-1",
+          "hit-2",
+          "hit-3"
+        ],
+        "death": [
+          "death-1",
+          "death-2",
+          "death-3",
+          "death-4"
+        ]
+      }
+    }
+  ]
+}

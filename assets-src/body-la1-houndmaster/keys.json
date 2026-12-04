@@ -1,0 +1,152 @@
+{
+ "note": "Which key stands where on each sheet the picture tool returned (left to right). 'cal' is the pose asked as an unchanged copy of the Houndmaster of EN3 (EN3-2, the top middle figure); it sets the sheet's scale and is not a key. 'unused' is a pose of a kept sheet that is no key. 'stance' names, for a key whose feet the script cannot read alone (a collar or the rod hangs as low as his boots), the boots' own first and last column on the sheet; 'ground' the ground line's row on the sheet under the body, where a thing lies on the ground in front of it. 'notInUse' names the sheets that stay in original/ with their bytes untouched and are cut into no key.",
+ "reference": {
+  "key": "EN3-2 Houndmaster",
+  "heightPx": 397
+ },
+ "canvas": {
+  "width": 1000,
+  "height": 800,
+  "footX": 500,
+  "footY": 680
+ },
+ "sheets": {
+  "t1_move.png": [
+   "cal",
+   "move-1",
+   "move-2",
+   "move-3",
+   "move-4",
+   "move-5",
+   "move-6"
+  ],
+  "t2_idle.png": [
+   "cal",
+   "idle-1",
+   "idle-2",
+   "idle-3"
+  ],
+  "t2_arrival.png": [
+   "cal",
+   "arrival-1",
+   "arrival-2",
+   "arrival-3",
+   "arrival-4"
+  ],
+  "t2_kenneltell.png": [
+   "cal",
+   "kennel-tell-1",
+   "kennel-tell-2",
+   "kennel-tell-3",
+   "kennel-tell-4"
+  ],
+  "t2_kennelstrike.png": [
+   "cal",
+   "kennel-strike-1",
+   "kennel-strike-2",
+   "kennel-strike-3",
+   "kennel-strike-4"
+  ],
+  "t2_kennelrecovery.png": [
+   "cal",
+   "kennel-recovery-1",
+   "kennel-recovery-2",
+   "kennel-recovery-3"
+  ],
+  "t1_lashtell.png": [
+   "cal",
+   "lash-tell-1",
+   "lash-tell-2",
+   "lash-tell-3",
+   "lash-tell-4"
+  ],
+  "t2_lashstrike.png": [
+   "cal",
+   "lash-strike-1",
+   "lash-strike-2",
+   "lash-strike-3",
+   "lash-strike-4"
+  ],
+  "t2_lashrecovery.png": [
+   "cal",
+   "lash-recovery-1",
+   "lash-recovery-2",
+   "lash-recovery-3"
+  ],
+  "t2_hit.png": [
+   "cal",
+   "hit-1",
+   "hit-2",
+   "hit-3"
+  ],
+  "t1_death.png": [
+   "cal",
+   "death-1",
+   "death-2",
+   "death-3",
+   "death-4"
+  ]
+ },
+ "stance": {
+  "idle-3": [
+   1535,
+   1837
+  ],
+  "kennel-tell-4": [
+   1629,
+   1942
+  ],
+  "kennel-strike-1": [
+   521,
+   807
+  ],
+  "kennel-strike-2": [
+   976,
+   1259
+  ],
+  "kennel-recovery-2": [
+   961,
+   1186
+  ],
+  "lash-recovery-1": [
+   602,
+   865
+  ],
+  "lash-recovery-3": [
+   1357,
+   1628
+  ],
+  "death-2": [
+   950,
+   1148
+  ],
+  "death-3": [
+   1290,
+   1480
+  ],
+  "death-4": [
+   1690,
+   1880
+  ]
+ },
+ "ground": {
+  "death-2": 633,
+  "death-3": 633,
+  "death-4": 679
+ },
+ "notInUse": {
+  "note": "A sheet that stays in original/ with its bytes untouched and is cut into no key (RECIPE.md says what it lacked).",
+  "sheets": [
+   "t1_look.png",
+   "t2_look.png",
+   "t1_idle.png",
+   "t1_arrival.png",
+   "t1_kenneltell.png",
+   "t1_kennelstrike.png",
+   "t1_kennelrecovery.png",
+   "t1_lashstrike.png",
+   "t1_lashrecovery.png",
+   "t1_hit.png"
+  ]
+ }
+}

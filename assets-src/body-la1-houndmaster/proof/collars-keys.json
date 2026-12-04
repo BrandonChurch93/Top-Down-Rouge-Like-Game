@@ -1,0 +1,420 @@
+{
+ "_how": {
+  "gameHeightPx": 87.6,
+  "approvedHolesPx": [
+   97,
+   47,
+   44,
+   41,
+   32,
+   2
+  ],
+  "floorPx": 11.0,
+  "note": "every cut key at the game size by part.json; holes: clear places wholly ringed by paint, in px, largest first; the largest of a key may be the gap between his arm and the chains or between his legs"
+ },
+ "keys": {
+  "move-1": {
+   "heightPx": 89.6,
+   "holesPx": [
+    29,
+    23,
+    18,
+    17,
+    12
+   ]
+  },
+  "move-2": {
+   "heightPx": 83.0,
+   "holesPx": [
+    25,
+    19,
+    12,
+    12
+   ]
+  },
+  "move-3": {
+   "heightPx": 89.2,
+   "holesPx": [
+    154,
+    28,
+    22,
+    21,
+    19,
+    18
+   ]
+  },
+  "move-4": {
+   "heightPx": 86.5,
+   "holesPx": [
+    29,
+    27,
+    25,
+    23,
+    16
+   ]
+  },
+  "move-5": {
+   "heightPx": 82.3,
+   "holesPx": [
+    28,
+    24,
+    14,
+    12,
+    11
+   ]
+  },
+  "move-6": {
+   "heightPx": 89.2,
+   "holesPx": [
+    123,
+    28,
+    27,
+    22,
+    18,
+    13
+   ]
+  },
+  "idle-1": {
+   "heightPx": 85.2,
+   "holesPx": [
+    113,
+    21,
+    18,
+    11
+   ]
+  },
+  "idle-2": {
+   "heightPx": 84.1,
+   "holesPx": [
+    112,
+    24,
+    16,
+    14,
+    12
+   ]
+  },
+  "idle-3": {
+   "heightPx": 80.1,
+   "holesPx": [
+    53,
+    23,
+    15,
+    11,
+    11
+   ]
+  },
+  "arrival-1": {
+   "heightPx": 83.0,
+   "holesPx": [
+    21,
+    20,
+    19,
+    17,
+    12
+   ]
+  },
+  "arrival-2": {
+   "heightPx": 89.8,
+   "holesPx": [
+    19,
+    16,
+    16,
+    13,
+    11
+   ]
+  },
+  "arrival-3": {
+   "heightPx": 93.8,
+   "holesPx": [
+    22,
+    20,
+    17,
+    17,
+    15
+   ]
+  },
+  "arrival-4": {
+   "heightPx": 80.4,
+   "holesPx": [
+    109,
+    18,
+    17,
+    15,
+    14
+   ]
+  },
+  "kennel-tell-1": {
+   "heightPx": 76.6,
+   "holesPx": [
+    184,
+    39,
+    38,
+    17,
+    14,
+    12
+   ]
+  },
+  "kennel-tell-2": {
+   "heightPx": 99.8,
+   "holesPx": [
+    20,
+    19,
+    15,
+    11
+   ]
+  },
+  "kennel-tell-3": {
+   "heightPx": 96.0,
+   "holesPx": [
+    21,
+    17,
+    13
+   ]
+  },
+  "kennel-tell-4": {
+   "heightPx": 83.0,
+   "holesPx": [
+    50,
+    21,
+    20,
+    14
+   ]
+  },
+  "kennel-strike-1": {
+   "heightPx": 78.1,
+   "holesPx": [
+    157,
+    21,
+    16,
+    12,
+    11,
+    11
+   ]
+  },
+  "kennel-strike-2": {
+   "heightPx": 75.9,
+   "holesPx": [
+    196,
+    22,
+    21
+   ]
+  },
+  "kennel-strike-3": {
+   "heightPx": 84.1,
+   "holesPx": [
+    71,
+    20,
+    18
+   ]
+  },
+  "kennel-strike-4": {
+   "heightPx": 85.9,
+   "holesPx": [
+    19
+   ]
+  },
+  "kennel-recovery-1": {
+   "heightPx": 85.0,
+   "holesPx": [
+    138,
+    28,
+    27,
+    16,
+    16,
+    12
+   ]
+  },
+  "kennel-recovery-2": {
+   "heightPx": 80.8,
+   "holesPx": [
+    67,
+    23,
+    19,
+    15,
+    14,
+    11
+   ]
+  },
+  "kennel-recovery-3": {
+   "heightPx": 81.0,
+   "holesPx": [
+    28,
+    16,
+    16,
+    15,
+    15
+   ]
+  },
+  "lash-tell-1": {
+   "heightPx": 86.1,
+   "holesPx": [
+    21,
+    20,
+    19,
+    14
+   ]
+  },
+  "lash-tell-2": {
+   "heightPx": 110.6,
+   "holesPx": [
+    37,
+    25,
+    23,
+    23
+   ]
+  },
+  "lash-tell-3": {
+   "heightPx": 124.9,
+   "holesPx": [
+    25,
+    24,
+    21
+   ]
+  },
+  "lash-tell-4": {
+   "heightPx": 100.4,
+   "holesPx": [
+    74,
+    23,
+    21,
+    20
+   ]
+  },
+  "lash-strike-1": {
+   "heightPx": 82.6,
+   "holesPx": [
+    89,
+    57,
+    49,
+    16,
+    16,
+    15
+   ]
+  },
+  "lash-strike-2": {
+   "heightPx": 77.0,
+   "holesPx": [
+    62,
+    50,
+    18,
+    18,
+    12
+   ]
+  },
+  "lash-strike-3": {
+   "heightPx": 94.7,
+   "holesPx": [
+    38,
+    25,
+    22,
+    22
+   ]
+  },
+  "lash-strike-4": {
+   "heightPx": 83.4,
+   "holesPx": [
+    59,
+    26,
+    20,
+    19,
+    18
+   ]
+  },
+  "lash-recovery-1": {
+   "heightPx": 74.8,
+   "holesPx": [
+    18,
+    17,
+    16,
+    11
+   ]
+  },
+  "lash-recovery-2": {
+   "heightPx": 77.9,
+   "holesPx": [
+    61,
+    28,
+    16,
+    15,
+    14,
+    13,
+    12
+   ]
+  },
+  "lash-recovery-3": {
+   "heightPx": 72.8,
+   "holesPx": [
+    68,
+    65,
+    19,
+    18,
+    13,
+    11,
+    11
+   ]
+  },
+  "hit-1": {
+   "heightPx": 85.2,
+   "holesPx": [
+    33,
+    21,
+    18,
+    17,
+    17
+   ]
+  },
+  "hit-2": {
+   "heightPx": 87.4,
+   "holesPx": [
+    38,
+    29,
+    19,
+    18,
+    17
+   ]
+  },
+  "hit-3": {
+   "heightPx": 80.6,
+   "holesPx": [
+    140,
+    20,
+    19,
+    17,
+    17,
+    11
+   ]
+  },
+  "death-1": {
+   "heightPx": 97.4,
+   "holesPx": [
+    25,
+    20,
+    18
+   ]
+  },
+  "death-2": {
+   "heightPx": 78.4,
+   "holesPx": [
+    85,
+    23,
+    18,
+    16,
+    14,
+    13
+   ]
+  },
+  "death-3": {
+   "heightPx": 58.5,
+   "holesPx": [
+    14
+   ]
+  },
+  "death-4": {
+   "heightPx": 37.3,
+   "holesPx": [
+    19,
+    11
+   ]
+  }
+ }
+}
