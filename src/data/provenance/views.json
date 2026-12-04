@@ -14940,6 +14940,24 @@
             "words": "drags from the weapon side to the far edge"
           }
         ]
+      },
+      "enemy_turn_hold_s": {
+        "file": "pipeline/picks.where.tsv",
+        "line": 3,
+        "plan": [
+          {
+            "file": "game-plan/BALANCE-feel.md",
+            "line": 520,
+            "words": "Visual horizontal squash-flip time"
+          }
+        ],
+        "read": {
+          "file": "game-plan/BALANCE-feel.md",
+          "how": "the plan's own value of the setting facing_flip_s, as its line of the plan gives it before any row of pipeline/OVERRIDES.tsv (a row changes the setting; the record of that row keeps the plan's value)",
+          "line": 520,
+          "overridden": true,
+          "setting": "facing_flip_s"
+        }
       }
     }
   },
