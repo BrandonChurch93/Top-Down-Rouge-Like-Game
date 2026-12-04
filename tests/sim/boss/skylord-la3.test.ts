@@ -13,7 +13,8 @@ import { FEEDING_REACH, FEEDING_REACH_KEY, feedingReach, mealOwn } from '../../.
 import type { Beat, BeatNow, Joint } from '../../../src/sim/boss/role';
 import { at, inside, NEAR, phaseLog, rideTo, roleFixture, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { radians } from './helpers';
+import { momentOf, moments, radians } from './helpers';
+import type { BossFixture } from './helpers';
 
 type F = RoleFixture<SkylordKit>;
 type Sector = { kind: 'sector'; x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number };
@@ -319,5 +320,57 @@ describe('Feeding Reach, through the role', () => {
     const log = phaseLog(q.f, () => bag(q).phase === 'opening');
     expect(log.map((l) => l.attack)).not.toContain(FEEDING_REACH);
     expect(log.some((l) => l.phase === 'beat')).toBe(false);
+  });
+});
+
+describe('Feeding Reach, its moments said (src/sim/boss/beats.ts, rule 3 of the seam)', () => {
+  const bag = (q: Queen) => skylordOwn(q.f.fight);
+  const inBeat = (q: Queen) => bag(q).phase === 'beat' && bag(q).attack === FEEDING_REACH;
+  const cones = (q: Queen) => standing(q.f).filter((h) => h.attack === FEEDING_REACH);
+  /** The moment the data keys to the Queen whose cue the plan words so (game-plan/sound/cues.tsv), and the ticks it was said on. */
+  const cue = (q: Queen, words: RegExp) => momentOf(q.f as unknown as BossFixture, words);
+  const saidAt = (q: Queen, moment: string) => moments(q.f as unknown as BossFixture, moment).map((m) => m.tick);
+  const THRUST = /release or travel of Feeding Reach/;
+  const HISS = /the earned opening of Feeding Reach only/;
+
+  it('the needle thrust: said once a beat, on the tick the cone goes live, not in the tell and not again through the thrust or after it', () => {
+    const q = queen();
+    const thrust = cue(q, THRUST);
+    until(q.f, () => inBeat(q), 'the Feeding Reach');
+    until(q.f, () => {
+      if (cones(q).some((h) => h.phase === 'live')) return true;
+      expect(saidAt(q, thrust)).toEqual([]);
+      return false;
+    }, 'the thrust');
+    const struck = q.f.state.clock.tick;
+    expect(saidAt(q, thrust)).toEqual([struck]);
+    until(q.f, () => !inBeat(q), 'the beat ends');
+    expect(saidAt(q, thrust)).toEqual([struck]);
+  });
+
+  it('the deflate hiss: said on the tick the feeding opening starts, once, when she smelt nothing; never when she smelt the rider', () => {
+    const q = queen();
+    const hiss = cue(q, HISS);
+    until(q.f, () => inBeat(q), 'the Feeding Reach');
+    const b = q.f.body.pos;
+    const ring = q.f.fight.ring!;
+    const turn = far(b, ring) > NEAR ? Math.atan2(ring.y - b.y, ring.x - b.x) : bag(q).aim;
+    rideTo(q.f, at(b, turn, n(q.f, 'queen.meal.scent_L') * (1 + NEAR)));
+    until(q.f, () => {
+      if (q.f.fight.open) return true;
+      expect(saidAt(q, hiss)).toEqual([]);
+      return false;
+    }, 'the feeding opening');
+    const opened = q.f.state.clock.tick;
+    expect(saidAt(q, hiss)).toEqual([opened]);
+    until(q.f, () => !inBeat(q), 'the beat ends');
+    expect(saidAt(q, hiss)).toEqual([opened]);
+
+    const fed = queen();
+    until(fed.f, () => inBeat(fed), 'the Feeding Reach');
+    rideTo(fed.f, at(fed.f.body.pos, bag(fed).aim + Math.PI, n(fed.f, 'queen.meal.scent_L') / 2));
+    until(fed.f, () => !inBeat(fed), 'the beat ends');
+    expect(saidAt(fed, hiss)).toEqual([]);
+    expect(saidAt(fed, cue(fed, THRUST))).toHaveLength(1);
   });
 });

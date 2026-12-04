@@ -50,6 +50,7 @@ import { firstHit, placeFree, solidCircle, solidsOf } from '../contract/index';
 import type { BossFight, Ctx, Enemy, State, Vec } from '../contract/index';
 import { sayBeat, sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
+import { laneOfMark } from './lane';
 import { laySignOwn, signOwn } from './role';
 
 /** The key of fight.own this signature keeps its state under. */
@@ -186,10 +187,12 @@ export function standingStone(): BreakerSignature {
           own.y = mark.shape.y;
         }
         // "the kit's second Charge runs instead, and the stone is driven upright at that lane's end" (l.48).
-        if (now.attack === CHARGE && mark.shape.kind === 'capsule') {
+        // The lane's end is its card's rectangle's, which the Charge's mark carries (lane.ts).
+        const lane = now.attack === CHARGE ? laneOfMark(mark) : null;
+        if (lane !== null) {
           own.armed = true;
-          own.x = mark.shape.x1;
-          own.y = mark.shape.y1;
+          own.x = lane.x1;
+          own.y = lane.y1;
         }
       },
       // "the stone driven point down into the moss as the ring's damage starts" (l.48).

@@ -4,9 +4,9 @@
 // time, reach, width and angle is the card's own measure in the data (numbers.ts).
 import { attackCard } from '../../../data/index';
 import type { DamageClass, Shape, Vec } from '../../contract/index';
-import { callHelpers, frontFoot, helpersAlive, holdInRing, laid, lay, spend } from './frame';
+import { callHelpers, frontFoot, helpersAlive, holdInRing, laid, lay, layLane, spend } from './frame';
 import type { CardCtx, LordCard } from './frame';
-import { TURN, along, bearing, dist, fan, gateAngle, head, lane, rad, toWall, unitOf } from './geometry';
+import { TURN, along, bearing, dist, fan, gateAngle, head, rad, toWall, unitOf } from './geometry';
 import { PLACE, hasField, measure, measureCount, named, words } from './numbers';
 
 const CLASSES: DamageClass[] = ['Graze', 'Hit', 'Heavy', 'Crushing'];
@@ -127,7 +127,8 @@ export function boltCard(code: string, heading: string, m: { long: number; wide:
       const travel = Math.min(m.long, toWall(c.fight.ring!, at, c.own.aim));
       c.own.mem['travel'] = travel;
       const of = Math.max(1, c.ctx.ticks(travel / m.pace));
-      lay(c, this, lane(at, c.own.aim, travel, m.wide), strikeAt, of);
+      // "Tell: Bolt line" (W5, l.186): the line's rectangle is its mark, a bolt line's (frame.ts, layLane).
+      layLane(c, this, 'boltLine', at, c.own.aim, travel, m.wide, strikeAt, of);
       return of;
     },
     strike(c, t, of) {
@@ -180,7 +181,8 @@ export function thrustCard(code: string, heading: string): LordCard {
       const at = frontFoot(c, c.own.aim);
       keep(c, at);
       const of = c.ctx.ticks(strikeS);
-      lay(c, this, lane(at, c.own.aim, long, wide), strikeAt, of);
+      // "Tell: Charge lane" (V2, l.75): the lane's rectangle is its mark, a charge lane's (frame.ts, layLane).
+      layLane(c, this, 'lane', at, c.own.aim, long, wide, strikeAt, of);
       return of;
     },
     strike(c, t, of) {
@@ -214,7 +216,8 @@ export function runCard(code: string, heading: string): LordCard {
       keep(c, at);
       c.own.mem['travel'] = travel;
       const of = Math.max(1, c.ctx.ticks(travel / pace));
-      lay(c, this, lane(at, c.own.aim, travel, wide), strikeAt, of);
+      // "Tell: Charge lane" (V4, l.97): the lane's rectangle to its stop is its mark (frame.ts, layLane).
+      layLane(c, this, 'lane', at, c.own.aim, travel, wide, strikeAt, of);
       return of;
     },
     strike(c, t, of) {
