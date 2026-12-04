@@ -22,6 +22,7 @@ import { EveryTickRider, start } from '../integration/bed';
 import { RIDE_LIMIT_MS } from './driver';
 
 const LIT = 'Lit Fuse, Sapper';
+const DEEP = 'Deep Fuse, elite Sapper';
 const LAND = 'LA1';
 const BODY = 'Siege Sapper';
 const SEED = 20261202;
@@ -31,11 +32,13 @@ const SEED = 20261202;
  * loop and two bosses of a role. The form is what the fight's body is asked to be. A boss that holds off
  * from the knight (the Marksman of LA1.4) is no case of the Lit Fuse here: its fuse never lights in reach.
  */
-const LEVELS: readonly { level: LevelId; form: 'giant' | 'boss'; what: string }[] = [
-  { level: 'LA1.1', form: 'giant', what: 'a giant' },
-  { level: 'LA1.3', form: 'boss', what: 'the Breaker' },
-  { level: 'LA1.7', form: 'boss', what: 'the Skylord' },
-  { level: 'LA1.10', form: 'boss', what: 'the Warlord' },
+const LEVELS: readonly { level: LevelId; form: 'giant' | 'boss'; what: string; deep: boolean }[] = [
+  { level: 'LA1.1', form: 'giant', what: 'a giant', deep: true },
+  { level: 'LA1.3', form: 'boss', what: 'the Breaker', deep: true },
+  { level: 'LA1.7', form: 'boss', what: 'the Skylord', deep: true },
+  // `deep` false: on this ride the Warlord stands off from where an elite's fuse lights (every blast of a
+  // whole fight with its body outside both zones); its Deep Fuse is no case here, its Dead Fuse is.
+  { level: 'LA1.10', form: 'boss', what: 'the Warlord', deep: false },
 ];
 
 interface Fight { sim: Sim; rider: EveryTickRider; boss: Enemy; cap: number; events: SimEvent[] }
@@ -67,16 +70,16 @@ function step(f: Fight): SimEvent[] {
 }
 
 /**
- * A regular Sapper set down on the line from the boss's body to the knight, `off` from the body. Its place is
+ * A Sapper (a regular, or the elite of its body) set down on the line from the boss's body to the knight, `off` from the body. Its place is
  * the test's (the made case); from there it is the module's: it runs, lights and goes off by its own card.
  */
-function sapperAt(f: Fight, off: number): Enemy {
+function sapperAt(f: Fight, off: number, form: 'regular' | 'elite' = 'regular'): Enemy {
   const { state, ctx, data } = f.sim;
   const d = far(f.boss, state.rider.pos);
   const ux = (state.rider.pos.x - f.boss.pos.x) / d;
   const uy = (state.rider.pos.y - f.boss.pos.y) / d;
   const at = { x: f.boss.pos.x + ux * off, y: f.boss.pos.y + uy * off };
-  const e = ctx.modules.enemies.spawn(state, ctx, { body: bodyId(data, LAND, BODY), form: 'regular', pos: at, hpMult: 1, hp: null, slot: -1 });
+  const e = ctx.modules.enemies.spawn(state, ctx, { body: bodyId(data, LAND, BODY), form, pos: at, hpMult: 1, hp: null, slot: -1 });
   e.pos = { ...at };
   e.prev = { ...at };
   return e;
@@ -176,6 +179,101 @@ describe('O192 on the real loop: a Sapper\'s blast and the fight\'s own body (EN
       // No second blast of that Sapper: what the boss lost in the step is what the knight's weapons dealt.
       expect(hpAfterPop - f.boss.hp).toBeCloseTo(hits.all - dealt);
       expect(state.hazards.some((h) => h.ownerId === sapper.id && h.own['hand'] === 'sapper.blast' && h.phase !== 'spent')).toBe(false);
+    }, RIDE_LIMIT_MS);
+  }
+});
+
+// The elite's Deep Fuse (l.287 to l.298): "Heavy in core or Hit in outer area, never both, once per target.
+// Applies to rider and enemies" (l.294). Two zones, two hazards; the boss's body takes the raw damage of the
+// innermost zone it reaches, once.
+describe('O192 on the real loop: an elite Sapper\'s Deep Fuse and the fight\'s own body (ENEMIES-behaviours.md l.294, l.305)', () => {
+  /** The two zones of a lit Deep Fuse, the core first: how far each reaches and the raw damage its hazard carries. */
+  function zonesOf(f: Fight, e: Enemy): { r: number; raw: number }[] {
+    const own = f.sim.state.hazards.filter((h) => h.ownerId === e.id && h.own['hand'] === 'sapper.blast' && h.phase === 'tell');
+    const out = own.map((h) => ({ r: h.shape.kind === 'circle' ? h.shape.r : h.shape.kind === 'ring' ? h.shape.rOuter : 0, raw: h.raw as number }));
+    return out.sort((a, b) => a.r - b.r);
+  }
+  /** The zone a body at `d` from the blast's centre is in (sapper.ts, zoneOf): the innermost it reaches; -1 outside both. */
+  const zoneAt = (zones: readonly { r: number }[], d: number, hurt: number): number => zones.findIndex((z) => d <= z.r + hurt);
+
+  for (const { level, what, deep } of LEVELS) {
+    for (const want of deep ? ([0, 1] as const) : []) {
+      it(`${level}, ${what}: a Deep Fuse that goes off with the boss's body in its ${want === 0 ? 'core' : 'outer area'} takes that zone's raw damage off its health once, never both`, () => {
+        const f = fightOf(level);
+        const { state, ctx } = f.sim;
+        const range = num(DEEP, 'range_L');
+        const core = num(DEEP, 'coreRadius_L');
+        const outer = num(DEEP, 'radius_L');
+        const hurt = f.boss.hurtRadius;
+        // Where the Sapper is put from the boss's body: for the core as near as the fuse's range lets it, for
+        // the outer area the middle of the band the body's own radius and the two zones leave.
+        const aim = want === 0 ? 0 : core + hurt + (outer - core) / 2;
+        let struck = 0;
+        let blasts = 0;
+        let sapper: Enemy | null = null;
+        let zones: { r: number; raw: number }[] | null = null;
+        for (let i = 0; i < f.cap && struck === 0; i++) {
+          expect(state.run.end, 'the ride ended before a blast reached the boss in that zone').toBeNull();
+          expect(state.boss?.stage, 'the fight ended before a blast reached the boss in that zone').toBe('fight');
+          if (sapper === null || sapper.gone || !state.enemies.includes(sapper)) {
+            sapper = null;
+            zones = null;
+            const d = far(f.boss, state.rider.pos);
+            const off = Math.max(aim, d - range);
+            if (f.boss.targetable && off <= (want === 0 ? core : outer) + hurt) sapper = sapperAt(f, off, 'elite');
+          }
+          if (sapper !== null && zones === null && keysOf(sapper).st === 'tell') {
+            zones = zonesOf(f, sapper);
+            expect(zones.map((z) => z.r)).toEqual([core, blastRadius(state, ctx, sapper)]);
+            // The two classes of the card are two raw damages, the core's the greater (Heavy over Hit).
+            expect(zones[0]!.raw).toBeGreaterThan(zones[1]!.raw);
+            expect(zones[1]!.raw).toBeGreaterThan(0);
+          }
+          const armed = sapper !== null && zones !== null;
+          const at = sapper === null ? null : { ...sapper.pos };
+          const before = { hp: f.boss.hp, zone: armed ? zoneAt(zones!, far(f.boss, at!), hurt) : -1, open: state.boss!.open, targetable: f.boss.targetable };
+          const events = step(f);
+          const blew = armed && keysOf(sapper!).st === 'strike';
+          if (!blew) continue;
+          blasts += 1;
+          const after = { zone: zoneAt(zones!, far(f.boss, at!), hurt), open: state.boss?.open ?? false };
+          const hits = bossHits(f, events);
+          // A body in the same zone on both sides of the tick was in it at the blast; one that crossed a rim is no case.
+          if (before.zone !== after.zone || !before.targetable || !f.boss.targetable) continue;
+          if (before.zone < 0) {
+            expect(hits.none, 'a body outside both zones takes none').toEqual([]);
+            continue;
+          }
+          const raw = zones![before.zone]!.raw;
+          expect(hits.none.length, 'once, never both').toBe(1);
+          if (!before.open && !after.open) expect(hits.none[0]).toBeCloseTo(raw);
+          else expect(hits.none[0]).toBeGreaterThanOrEqual(raw);
+          expect(before.hp - f.boss.hp).toBeCloseTo(hits.all);
+          if (before.zone === want) struck += 1;
+        }
+        expect(struck, `a blast with the boss in the zone asked for (blasts in all: ${blasts})`).toBe(1);
+      }, RIDE_LIMIT_MS);
+    }
+
+    it(`${level}, ${what}: an elite Sapper killed against the boss's body pops at once in the elite's radius and takes the Dead Fuse's raw damage off the boss's health`, () => {
+      const f = fightOf(level);
+      const { state, ctx } = f.sim;
+      for (let i = 0; i < f.cap && !f.boss.targetable; i++) step(f);
+      expect(f.boss.targetable).toBe(true);
+      const sapper = sapperAt(f, f.boss.radius, 'elite');
+      const before = { hp: f.boss.hp, open: state.boss!.open };
+      ctx.modules.enemies.damage(state, ctx, { enemyId: sapper.id, amount: sapper.hp, weapon: state.build.weapons[0]!.item, crit: false });
+      const pop = state.hazards.find((h) => h.ownerId === sapper.id && h.own['hand'] === 'sapper.dead');
+      expect(pop, 'the Dead Fuse is laid on the kill').toBeDefined();
+      expect(pop!.shape.kind === 'circle' ? pop!.shape.r : 0).toBe(deadRadius(state, ctx, sapper));
+      const raw = pop!.raw as number;
+      expect(raw).toBeGreaterThan(0);
+      const dealt = before.hp - f.boss.hp;
+      if (!before.open) expect(dealt).toBeCloseTo(raw);
+      else expect(dealt).toBeGreaterThanOrEqual(raw);
+      const hits = bossHits(f, step(f));
+      expect(hits.none.length, 'once, and said in the next step\'s events').toBe(1);
+      expect(hits.none[0]).toBeCloseTo(dealt);
     }, RIDE_LIMIT_MS);
   }
 });
