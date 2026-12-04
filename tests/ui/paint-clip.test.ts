@@ -2,6 +2,7 @@
 // `Item.clip`; src/ui/paint.ts, `Cut`): lore grown past a pane's foot, a chip's word past its row. An item
 // with no `clip` is drawn as before. The boxes of this file are made up (no number of the game); the carried
 // files are read as they stand.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { compose, type Composed, type Item } from '../../src/ui/compose';
 import type { LayoutFile } from '../../src/ui/layouts';

@@ -100,6 +100,15 @@ export interface Game {
   standIns(): { scene: readonly SceneStandIn[]; screens: readonly SceneStandIn[] };
   /** `driven` only: the next run started from a screen (Ride pressed on the real Title) takes this seed, once. */
   seedNextRun(seed: number): void;
+  /**
+   * R83 (the capture's ask; the lead's ruling of Dec 4, 2026, 3:35 AM MT): a replay is playing (the
+   * autopilot). While it is on, the inputs handed by queueInputs are the only ones the rules get: the devices
+   * (a key, a touch, a controller), the window and a stalled frame give none (src/app/core.ts, setPlayback),
+   * so that nothing of the page moves a checkpoint. Off: they are heard again. It starts no run and moves no
+   * tick. Optional until every Game fills it: a caller asks `game.playback?.(on)`, by this contract and by no
+   * cast.
+   */
+  playback?(on: boolean): void;
   destroy(): void;
 }
 

@@ -60,6 +60,38 @@ export interface ViewSize {
    * at 1.00x, measured from the window's top. Absent is 0.
    */
   hudTop?: number;
+  /**
+   * R82: the parts of the HUD that lie over the field under the top strip, in L at 1.00x (HudRect). Absent,
+   * or a list that holds none: no part lies over the field. The top strip is no member: `hudTop` stays the
+   * strip's one source.
+   * A window with no such part leaves the key off (the start is hashed as it is handed, state.meta.start).
+   */
+  hudOver?: HudRect[];
+}
+
+/**
+ * R82 (the manager's BUILD-44, 2; the lead's rulings of Dec 4, 2026, 3:35 and 3:41 AM MT; the enemies'
+ * question on game-plan/ENEMIES-behaviours.md l.37, "Attack attempts blocked by walls, obscured by UI, or
+ * denied room do not enter wind-up"): one part of the HUD that lies over the field, as a rectangle of the
+ * window. `part` is the part's name as the screens name it (today `weapons`, the row of the weapon slots, and
+ * `relics`, the row of the relic slots; the screens may add a name). `x`, `y` is its upper left corner from
+ * the window's upper left corner, `w`, `h` its sides, y down the screen: in L at 1.00x on RunStart.view and
+ * in state.view.base, in thousandths of L (whole numbers) on the input `view`, the units of `hudTop` in each.
+ * One rectangle a part a window: a row of slots is the union of its boxes, an empty slot counted (it draws
+ * its box). The screens fill it from their own layout of the window and the Text size, at the start and
+ * whenever it changes; a reader asks hudOverGround of state.ts, the same rectangles on the ground now, and
+ * types no number of its own.
+ * PICK (ENEMIES-behaviours.md l.37 says "obscured by UI" and names no part): the parts handed are those that
+ * stand for the whole run. What lies over the field only for a time (a lesson's plate, a found weapon's
+ * banner, the land's rule, the guide markers at the edges, the touch stick) is not handed. To undo: the
+ * screens add the part under a name of its own; no word here changes.
+ */
+export interface HudRect {
+  part: string;
+  x: number;
+  y: number;
+  w: number;
+  h: number;
 }
 
 /**
@@ -978,8 +1010,9 @@ export interface Hazard {
    * boundary walls ... never at field pillars"; l.188 "fixed 2.00 L radius disk clipped at walls"; l.390,
    * l.479). Absent = as before: the whole shape hurts. 'walls': the hazard does not hurt, and is no danger to
    * the way out, at a place whose line of no width from the shape's centre (a circle's or a ring's x, y; a
-   * sector's own origin, l.541 to l.543, the planted staff's place) is cut by a solid of class 'wall'; the
-   * scene cuts the mark's picture at the same walls. Its maker writes the key and nothing else: no second
+   * sector's own origin, l.541 to l.543, the planted staff's place) is cut by a solid of class 'wall', or
+   * by a gate as the wall (clipsMark of solids.ts; the gate's rev); the scene cuts the mark's picture at the
+   * same solids. Its maker writes the key and nothing else: no second
    * shape. On a capsule or a box the key cuts nothing. The one reading is clippedAt and clipCuts of clip.ts;
    * the guard of the key is clipStrays there.
    */
@@ -1081,6 +1114,41 @@ export type SolidShape =
   | { kind: 'capsule'; x: number; y: number; hx: number; hy: number; r: number };
 
 /**
+ * THE GATE'S REV (the lead's order of Dec 4, 2026, 12:18 AM MT; game-plan/BALANCE-feel.md l.307, "Authored
+ * NPC escape gates (LR71)"; ENEMIES-behaviours.md l.488): one escape gate of a walled map, as the field hands
+ * it on by field.gatesNear. What the FIELD owes of each:
+ *  - `id` is the plan's own name of it where the plan gives one (the Courtyard's G1 to G4), the field's by
+ *    its place else (the Bridge's); the list's ORDER is the authoring order the Plunderer's choice ends on
+ *    (l.488, "then gate authoring order");
+ *  - (x, y) is its middle, exactly ON the line of the bound it stands in (state.field.bounds), and `along`
+ *    the way that wall runs: 'x' for a wall at a y bound, 'y' for a wall at an x bound; `width` is the
+ *    opening along the wall, the middle lying at its half (escape_gate_width_L);
+ *  - `solid` is the id of its ONE Solid: class 'gate', `passableBy` GATE_PASSER, a capsule whose flat inner
+ *    face lies exactly on the bound's line across the whole width, so that the side stays covered whole
+ *    for everybody else (the knight, a ground enemy, a flier, a shot, a clipped mark: SOLID_STOPS). The id
+ *    is the solid's by its place, the same on every tick. The GATE is the map's and the LIST is the
+ *    window's (B's word of Dec 4, 2026, 12:43 AM MT): the solid stands in state.field.solids only while
+ *    the field's window touches it, as a wall does, so a gate named here may have no solid in that list on
+ *    the tick; field.solidsNear gives it at any place;
+ *  - the opening is CLEAR through the wall's whole depth: no wall's shape, a round end among them, reaches
+ *    into the band of the gate's width behind the line, so that a body the gate lets through meets nothing
+ *    else in it. (A wall's spine ends its own radius short of the gate's edge; the gate's own spine covers
+ *    the face that leaves bare.)
+ * What a READER does with it: the enemies steer the escaping Plunderer by the gates' places and ask
+ * stopsGround(solid, GATE_PASSER) for him alone once his clock has run out; "crossing an authored gate"
+ * (l.488) is his centre past the bound's line within the width, the enemies' own rule. The scene may show
+ * a gate from it. Nobody else reads it: to everybody else a gate is the wall.
+ */
+export interface FieldGate {
+  id: string;
+  solid: number;
+  x: number;
+  y: number;
+  along: 'x' | 'y';
+  width: number;
+}
+
+/**
  * Contract 2: one solid prop of the level (BALANCE-feel.md l.316 to l.332). It stops ground bodies only: the
  * knight, ground enemies and bosses. It never stops a shot, a danger mark, a weapon of the player or a
  * flier (l.326), and it stays where it is when a ring forms. It has no health and never leaves, but for a
@@ -1102,9 +1170,9 @@ export type SolidShape =
  *    field's pick: the plan names none;
  *  - on the Bridge a parapet is laid by stretches of bridge_escape_gate_spacing_L along x, each with an id
  *    that is its own by its place;
- *  - in this cut a wall runs WHOLE through a gate's place. The gates of BALANCE-feel.md l.307 come with the
- *    Plunderer's escape: that rev cuts the wall at each gate and lays a solid of class 'gate' in its line
- *    with `passableBy`.
+ *  - until the gate's rev a wall runs WHOLE through a gate's place. With it (BALANCE-feel.md l.307) the field
+ *    cuts the wall at each gate and lays ONE solid of class 'gate' in its line with `passableBy`, and hands
+ *    the gates on by field.gatesNear (FieldGate below says what it owes of each).
  * state.field.bounds stays the ONE statement of the inner faces. A reader holds a body by the solid or by
  * the bounds, never by both.
  */
@@ -1112,7 +1180,10 @@ export interface Solid {
   id: number;
   class: SolidClass;
   shape: SolidShape;
-  /** Contract 3 (S2): who alone passes this solid; absent = none. An escape gate names the escaping Plunderer. */
+  /**
+   * Contract 3 (S2): who alone passes this solid; absent = none. An escape gate names the escaping Plunderer
+   * (GATE_PASSER of solids.ts; stopsGround(solid, GATE_PASSER) is asked only once his escape clock has run out).
+   */
   passableBy?: 'plunderer';
   /**
    * Contract 3 (kit/addenda/009-a-lords-ring.md, rules 2 and 3; the lead's mails of Dec 3, 2026, 3:06 and
@@ -1305,6 +1376,17 @@ export interface BossFight {
    */
   stronger?: true;
   /**
+   * The tick the field clears in the fight's warning (the lead's order of Dec 4, 2026, 1:41 AM MT, on the
+   * enemies' ask; game-plan/ENEMIES-bosses.md l.67, "At 1.0 s into the warning every ordinary enemy on the
+   * screen dies at once (lead ruling LR33)", the setting-like row `boss_warning_field_clears_at_s`;
+   * ENEMIES-lords.md l.26, a lord's, "At 1.0 s into the warning, apply the shared field clearing"). Written
+   * by the boss module where the fight is made, beside `warningUntil`, and never moved after: the clearing
+   * is done on the first tick the clock stands on it or past it (the event fieldCleared says it was). A
+   * reader that must be ready by the clearing reads this tick and counts nothing back from `warningUntil`.
+   * Absent = not told: the reader counts back as before.
+   */
+  clearAt?: Tick;
+  /**
    * B7 (ENEMIES-bosses.md l.233, "The six boss roles"): the fight's role, an open word its owner gives
    * ('giant', 'breaker', a lord fills 'lord'), so that a reader tells a lord's entrance from a land's ring
    * wall with no lookup by a shown name. The events bossWarning and ringLocked carry it. Absent = not told.
@@ -1315,6 +1397,16 @@ export interface BossFight {
    * them (the Twin Forge-Wardens). Absent = the one body of `enemyId`. A helper is never in it.
    */
   enemyIds?: number[];
+  /**
+   * The bodies of the fight that stand open in their own stagger, each by its Enemy id, in id order (the
+   * lead's yes of Dec 4, 2026, 1:29 AM MT; game-plan/boss-cards/LA6-ashen-citadel.md l.82, "earn a 1.5 s open
+   * punish window on the stunned warden"; l.240, "stuns the struck warden open", `warden.crossfire_open_s`;
+   * ENEMIES-bosses.md l.98, the twins' one bar). Written by the boss module while such a body stands open
+   * and taken away when none does: absent = none, never an empty list. `open` stays the loop's opening and
+   * the body of `enemyId`; this list is the bodies open BESIDE it, and a body may stand in it while `open`
+   * is false. The scene flags each body in it as it flags `enemyId` while `open` is true.
+   */
+  openIds?: number[];
   /**
    * B11: the role's pose, a named word for the scene, so that it need not read `own`. Absent or '' = none.
    * Phase 1's words, as the Ogre and the giant write them: 'entry', 'approach', 'tell', 'strike',
@@ -1483,8 +1575,10 @@ export interface State {
    * w = base.w x zoom and h = base.h x zoom. The rider's step 5 writes x, y, w, h and zoom on every tick; the
    * loop writes w and h too, from the base and the zoom that stands, whenever it writes the base, so they
    * are never stale. A reader that wants the window and not the zoom (a weapon's radial cap) reads `base`.
+   * R82: `base.hudOver` is the HUD's parts over the field at 1.00x (HudRect), the key absent where there is
+   * none; a reader asks hudOverGround of state.ts.
    */
-  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number } };
+  view: { x: number; y: number; w: number; h: number; zoom: number; base: { w: number; h: number; hudTop: number; hudOver?: HudRect[] } };
   /**
    * The player's options as the player gave them: from RunStart.options, then from each input `options`.
    * It holds a key only for what was given; no module reads it bare: `optionOn(state, data, name)` of

@@ -4,10 +4,11 @@
 // same line of no width against the same walls: floor shown clear is floor the rules count as clear.
 //
 // Pure functions: they read the state and write nothing; no rule reads the machine.
-import { firstHit } from './solids';
+import { wholeOf } from './shapes';
+import { clipsMark, firstHit } from './solids';
 import { solidsOf } from './state';
 import { HAZARD_CLIPS } from './types';
-import type { AnyShape, Hazard, HazardClip, Solid, State, Vec } from './types';
+import type { Hazard, HazardClip, HazardShape, Solid, State, Vec } from './types';
 
 const CLIPS: readonly unknown[] = HAZARD_CLIPS;
 const NO_WALLS: readonly Solid[] = [];
@@ -24,12 +25,14 @@ export function isHazardClip(word: unknown): word is HazardClip {
  * manager's BUILD-36A of Dec 3, 2026, 6:07 PM MT on ENEMIES-elites.md l.541 to l.543: the Bell-Arc "takes
  * the key as the disk and the ring do", cut from "the planted staff's place", and "the point is one for the
  * whole tell and the pulse"; the sector's x, y is that place whatever its inner radius). Null for a capsule
- * and a box.
+ * and a box. A shape with a hole (HazardShape) is shadowed from its whole's point (wholeOf): the hole moves
+ * no centre.
  * PICK (game-plan/ENEMIES-elites.md l.20, "danger marks ... clip strictly at solid boundary walls"): no word
  * names a centre for a capsule or a box, so none is taken for them: the key on such a shape cuts nothing (it
  * reads as no key) and the guard clipStrays says so. Opening one more shape is one case here.
  */
-export function clipCentre(shape: AnyShape): Vec | null {
+export function clipCentre(of: HazardShape): Vec | null {
+  const shape = wholeOf(of);
   return shape.kind === 'circle' || shape.kind === 'ring' || shape.kind === 'sector' ? { x: shape.x, y: shape.y } : null;
 }
 
@@ -43,16 +46,18 @@ export function clipStrays(hazard: Hazard): boolean {
 }
 
 /**
- * The solids a clip is cut by: those of class 'wall' that stand (solidsOf), in their order. Never a pillar,
- * a prop, a gate or a barrier (ENEMIES-elites.md l.20, "never at field pillars"). A reader that asks many
- * places in one tick takes the list once and hands it to clipCuts.
+ * The solids a clip is cut by: those that stand (solidsOf) whose class cuts a mark (clipsMark of solids.ts,
+ * the row `clips` of SOLID_STOPS), in their order: a map's wall, and a gate as the wall (the gate's rev; the
+ * lead's pick and the manager's BUILD-39 3 (c)). Never a pillar, a prop or a barrier (ENEMIES-elites.md
+ * l.20, "never at field pillars"). A reader that asks many places in one tick takes the list once and hands
+ * it to clipCuts.
  */
 export function clipWalls(state: State): readonly Solid[] {
   const solids = solidsOf(state);
   let walls = 0;
-  for (let i = 0; i < solids.length; i++) if (solids[i]!.class === 'wall') walls++;
+  for (let i = 0; i < solids.length; i++) if (clipsMark(solids[i]!)) walls++;
   if (walls === 0) return NO_WALLS;
-  return walls === solids.length ? solids : solids.filter((s) => s.class === 'wall');
+  return walls === solids.length ? solids : solids.filter(clipsMark);
 }
 
 /**

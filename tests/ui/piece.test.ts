@@ -2,6 +2,7 @@
 // element's part with the layout's unit and the element's own `slice_pt` and `floor`; an icon standing alone as
 // one item of the icon's own box that names the icon as its part and draws nothing itself. Where the kit has the
 // icon cut (`cut`), no stand-in face is laid for it.
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';
