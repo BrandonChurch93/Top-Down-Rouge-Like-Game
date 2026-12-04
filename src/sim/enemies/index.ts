@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wholeOf } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, hudOverGround, insideBounds, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult, wholeOf } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -150,14 +150,21 @@ export function onScreen(state: State, e: Enemy): boolean {
  * Under the HUD (ENEMIES-behaviours.md l.37: "Attack attempts blocked by walls, obscured by UI, or denied
  * room do not enter wind-up."): some of the body's box lies under the top HUD strip, which lies over the top
  * of the rectangle shown (work/CAMERA.md: base.hudTop is its height at 1.00x, so times the zoom on the
- * ground; up is the lesser y). A window with no strip holds nothing over a body.
+ * ground; up is the lesser y), or under a part of the HUD that lies over the field (R82: the contract's
+ * hudOverGround hands the rectangles on the ground now; every member is taken and no name read). A window
+ * with no strip and no such part holds nothing over a body.
  * PICK (ENEMIES-behaviours.md l.37 gives "obscured" no measure): any part of the box under the strip's lower
- * line, the box that `onScreen` reads; the manager's BUILD-44, 3 orders the guard, the crowd's first.
+ * line or inside a rectangle (a box that only touches one is not under it), the box that `onScreen` reads;
+ * the manager's BUILD-44, 3 orders the guard, the crowd's first.
  */
 export function underHud(state: State, pos: Vec, radius: number): boolean {
   const v = state.view;
   const strip = v.base.hudTop * v.zoom;
-  return strip > 0 && pos.y - radius < v.y - v.h / 2 + strip;
+  if (strip > 0 && pos.y - radius < v.y - v.h / 2 + strip) return true;
+  for (const p of hudOverGround(state)) {
+    if (pos.x + radius > p.x && pos.x - radius < p.x + p.w && pos.y + radius > p.y && pos.y - radius < p.y + p.h) return true;
+  }
+  return false;
 }
 
 /**

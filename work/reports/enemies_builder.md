@@ -1,5 +1,30 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 1:50 PM MT. D GUARD 1 (agent/enemies-summon, over D LINE 1 4fb4ba10): the guard under the HUD's parts over the field (R82, the contract's hudOverGround)
+
+MANIFEST NOT MOVED. Two commits over the taken sha 4fb4ba10, laid anew by cherry-pick from the never-pushed
+scratch-relic (90476e2f, e97461fd), where they waited for the contract's t39; that contract is in the trial's
+head 0592589f. The grace's work (D GRACE 1, red by another owner's test) is NOT under it: it stands apart on
+agent/enemies-grace.
+
+1. THE RULE (ENEMIES-behaviours.md l.37: "Attack attempts blocked by walls, obscured by UI, or denied room do
+   not enter wind-up"; BUILD-44, 3 orders the guard; R82 hands the HUD's parts that lie over the field):
+   `underHud` (src/sim/enemies/index.ts) takes, beside the top strip, every rectangle the contract's
+   `hudOverGround(state)` hands, and reads no name of a part. A body with a part of its box inside one begins
+   no card that would hurt; a box that only touches one is not under it (the PICK over underHud says so;
+   none new).
+2. RED 4f590409 (tests/sim/enemies/strip-guard.test.ts, three cases more; 2 red of 8: the crowd's and the
+   hands'; the control green). MEND eb69afb6 (index.ts alone, the import and five lines): 8 of 8.
+3. MEASURED on eb69afb6, alone on the machine:
+   whole run `nice -n 15 npm test`, 1:17:50 PM to 1:50:24 PM MT (vitest's own start; 1,953.80 s): 992 files,
+   991 passed, 1 failed; 15,936 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo. The one red file is
+   tests/bots/bar-view.test.ts (5 of 17), the riders' own, known on the head 0592589f (mended in eeb09f67, not
+   merged here: this rev touches no tests/bots). Then `npm run build`: exit 0. `npx tsc --noEmit`: 0, before
+   the run. Beside the run on the machine: reads of files by git show, drafts written under /tmp, one mail to
+   the land rules' builder; no tsc, no test, no build, and nothing written in the run's tree.
+4. PICKS: 170 in 23 files; none new.
+5. NOT DONE: as D LINE 1 and D GRACE 1.
+
 ## Dec 4, 2026, 1:15 PM MT. D GRACE 1, NOT HANDED IN (agent/enemies-grace, over D LINE 1 4fb4ba10): the arrival grace stands in a Freeze (BUILD-57 10 (c)); eight cases of the land rules' glamour.test.ts stand against it
 
 MANIFEST NOT MOVED. The manager's BUILD-57, point 10 (c) (work/manager/BUILD-57.md l.62 on main 204ce03a, read
@@ -54,6 +79,7 @@ plan's line is built, red first." I hold no reason that stands against LR80; the
    - SO: NO HAND-IN. This rev is red until the land rules' owner turns those eight; then one more whole
      run on the union. No whole run was made on c2404585.
 6. NOT DONE: as D LINE 1; the child's touch grace (point 4).
+
 
 ## Dec 4, 2026, 12:36 PM MT. D LINE 1 ON THE TRIAL'S HEAD (agent/enemies-summon): the one line merged with origin/trial/t39 0592589f; the Wisp's wait (O1029, O1099); the Flier's last step
 
