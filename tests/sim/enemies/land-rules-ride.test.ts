@@ -11,6 +11,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { buildData, buildModules, createSim, firstRideStart } from '../../../src/sim/index';
 import type { LevelId } from '../../../src/sim/index';
 import { solidGap } from '../../../src/sim/contract/index';
+import type { Hazard } from '../../../src/sim/contract/index';
 import type { SettingName } from '../../../src/data/index';
 import { ruleCap, ruleInPlay } from '../../../src/sim/enemies/landrule';
 import { NEUTRAL_CLASS, classOf } from '../../../src/sim/enemies/reads';
@@ -35,6 +36,15 @@ const HAIR = 1e-9;
 /** The clock's limit of a ride (the whole of LA4.1 alone on two cores: MEASURED about 32 s). No rule reads it. */
 const RIDE_MS = 240_000;
 
+/**
+ * The mark of an elite's Sand Ridge (src/sim/enemies/elites/play.ts, seedRidge and packRidges): a named elite
+ * lays the land's ridge by the elites' own hand, and its mark carries no `own.hand` (that word is the rule's):
+ * it is known by its own bag's `elite` and the form 'ridge'. Agreed with the elites' agent (its mail of Dec 4,
+ * 2026, 5:54 AM MT) by the lead's ruling of 5:53 AM MT: the test asks of each ridge what the plan asks of a
+ * ridge, whoever laid it, and a crest with no live mark at all is red.
+ */
+const eliteRidge = (h: Hazard): boolean => h.own['elite'] === true && h.own['form'] === 'ridge';
+
 /** One hazard of a land rule as the ride saw it, tick by tick. */
 interface Life { first: number; last: number; tellAt: number | undefined; liveAt: number; endAt: number; stood: boolean; group: number | undefined; cls: string; raw: number | undefined; card: string | undefined }
 
@@ -45,9 +55,20 @@ interface Ride {
   faults: string[];
   facts: SolidFacts;
   lives: Map<number, Life>;
-  /** Ticks a barrier of the enemies' stood; those with no live ridge of its footprint and its end under it. */
+  /**
+   * Ticks a barrier of the enemies' stood, by the live mark of its footprint and its end under it: a ridge of
+   * the rule's hand, an elite's ridge (eliteRidge), or none (an orphan: a crest nobody shows).
+   */
   crestTicks: number;
+  ruleCrestTicks: number;
+  eliteCrestTicks: number;
   orphans: number;
+  /**
+   * Ticks an effect of the rule was in play while a ridge that is not the rule's was too (an elite's mark in
+   * its tell or live, or a crest with no mark of the rule). A measure: "caps (`LandRule.<Rule>Cap` counted
+   * across regulars and elites together" (ENEMIES-elites.md l.26); not asserted here (the report, Rev 27).
+   */
+  across: number;
   /** Ticks the knight's circle, and a ground body's, lay inside a crest by more than a hair. */
   riderIn: number;
   bodyIn: number;
@@ -65,7 +86,7 @@ function ride(level: LevelId, part: number, hand: string, rule: string, cap: Set
   const state = sim.state;
   const riderR = data.number('rider_body_radius_L');
   const watch = newSolidWatch();
-  const out: Ride = { ticks: 0, seconds: 0, faults: [], facts: newSolidFacts(), lives: new Map(), crestTicks: 0, orphans: 0, riderIn: 0, bodyIn: 0, overCap: 0, mostInPlay: 0, cap: 0, hits: new Map(), ruleHits: [] };
+  const out: Ride = { ticks: 0, seconds: 0, faults: [], facts: newSolidFacts(), lives: new Map(), crestTicks: 0, ruleCrestTicks: 0, eliteCrestTicks: 0, orphans: 0, across: 0, riderIn: 0, bodyIn: 0, overCap: 0, mostInPlay: 0, cap: 0, hits: new Map(), ruleHits: [] };
   const most = Math.floor(sim.ctx.ticks(data.level(level).lengthS) / part);
   while (state.run.end === null && out.ticks < most) {
     state.rider.hp = state.rider.maxHp;
@@ -78,10 +99,17 @@ function ride(level: LevelId, part: number, hand: string, rule: string, cap: Set
       if (e.attack === rule) out.ruleHits.push(e.class);
     }
     out.faults.push(...solidFaults(state, watch, out.facts));
+    let others = state.hazards.filter((h) => eliteRidge(h) && h.phase === 'tell').length;
     for (const b of state.field.barriers ?? []) {
       if (b.owner !== 'enemies') continue;
       out.crestTicks += 1;
-      if (!state.hazards.some((h) => h.own['hand'] === RIDGE && h.phase === 'live' && isWallOf(b, h))) out.orphans += 1;
+      const marks = state.hazards.filter((h) => h.phase === 'live' && isWallOf(b, h));
+      if (marks.some((h) => h.own['hand'] === RIDGE)) out.ruleCrestTicks += 1;
+      else {
+        others += 1;
+        if (marks.some(eliteRidge)) out.eliteCrestTicks += 1;
+        else out.orphans += 1;
+      }
       if (solidGap(b.shape, state.rider.pos.x, state.rider.pos.y, riderR) < -HAIR) out.riderIn += 1;
       if (state.enemies.some((o) => !o.gone && (o.pose === undefined || o.pose === 'ground') && solidGap(b.shape, o.pos.x, o.pos.y, o.radius) < -HAIR)) out.bodyIn += 1;
     }
@@ -93,6 +121,7 @@ function ride(level: LevelId, part: number, hand: string, rule: string, cap: Set
       out.lives.set(h.id, life);
     }
     const inPlay = ruleInPlay(state, rule);
+    if (others > 0 && inPlay > 0) out.across += 1;
     out.cap = ruleCap(state, sim.ctx, cap);
     out.mostInPlay = Math.max(out.mostInPlay, inPlay);
     if (inPlay > out.cap) out.overCap += 1;
@@ -115,7 +144,7 @@ describe('Sand Ridges on the real loop: the whole of LA4.1 ridden (l.559 to l.56
     const all = lives();
     const stood = all.filter((l) => l.stood);
     const short = stood.filter((l) => l.last < l.endAt - 1).length;
-    console.log(`SAND RIDGES, LA4.1 on the real loop (seed ${SEED}, ${r.seconds} s of the level): ridges told ${all.length}, stood as a crest ${stood.length} (${short} of them dropped before their time), crumbled at the tell's end ${all.length - stood.length}; most in play ${r.mostInPlay} of the cap ${r.cap}; ticks a crest stood ${r.crestTicks}, with no live ridge under it ${r.orphans}; ticks the knight's circle lay inside a crest ${r.riderIn}, a ground body's ${r.bodyIn}; the knight's hits: ${hitsLine(r)}\n${solidLine(r.facts)}`);
+    console.log(`SAND RIDGES, LA4.1 on the real loop (seed ${SEED}, ${r.seconds} s of the level): ridges told ${all.length}, stood as a crest ${stood.length} (${short} of them dropped before their time), crumbled at the tell's end ${all.length - stood.length}; most in play ${r.mostInPlay} of the cap ${r.cap}; ticks a crest stood ${r.crestTicks}: under a live ridge of the rule ${r.ruleCrestTicks}, of an elite ${r.eliteCrestTicks}, of nobody ${r.orphans}; ticks a ridge of the rule and one that is not the rule's were in play together ${r.across}; ticks the knight's circle lay inside a crest ${r.riderIn}, a ground body's ${r.bodyIn}; the knight's hits: ${hitsLine(r)}\n${solidLine(r.facts)}`);
     expect(all.length).toBeGreaterThan(0);
     expect(stood.length).toBeGreaterThan(0);
   }, RIDE_MS);
@@ -125,9 +154,11 @@ describe('Sand Ridges on the real loop: the whole of LA4.1 ridden (l.559 to l.56
     expect(run().facts.live).toBeGreaterThan(0);
   }, RIDE_MS);
 
-  it('O771: on no tick does a crest stand with no live ridge of its footprint and its end under it', () => {
-    expect(run().crestTicks).toBeGreaterThan(0);
-    expect(run().orphans).toBe(0);
+  it('O771: on no tick does a crest stand with no live ridge of its footprint and its end under it, the rule\'s ridge or an elite\'s', () => {
+    const r = run();
+    expect(r.ruleCrestTicks).toBeGreaterThan(0);
+    expect(r.orphans).toBe(0);
+    expect(r.ruleCrestTicks + r.eliteCrestTicks).toBe(r.crestTicks);
   }, RIDE_MS);
 
   it('every ridge is told for the card\'s tell and its crest is to stand the card\'s solid time; one that crumbled is gone on the tick its tell ends', () => {
