@@ -81,6 +81,8 @@ const far = (a: Vec, b: Vec) => Math.hypot(a.x - b.x, a.y - b.y);
 const way = (from: Vec, to: Vec) => Math.atan2(to.y - from.y, to.x - from.x);
 /** Walk, in L a tick. */
 const stride = (f: F) => (n(f, 'speed_walk') * n(f, 'knight_ride_speed_L_s')) / f.data.stepHz;
+/** Run, in L a tick. */
+const runStride = (f: F) => (n(f, 'speed_run') * n(f, 'knight_ride_speed_L_s')) / f.data.stepHz;
 /** The share of the bar a blast of its own takes, in health. */
 const share = (f: F) => n(f, 'bombardier.self_blast_share') * HEALTH;
 const parts = (f: F): Enemy[] => f.state.enemies.filter((e) => e.form === PART_FORM && !e.gone);
@@ -619,8 +621,8 @@ describe('Crossfire (LA6-ashen-citadel.md l.79 to l.85), the Twin Forge-Wardens\
         expect(h.pos).toEqual(was);
         stood += ONE;
       } else if (far(was, barrel) < clear - NEAR) {
-        // Straight out from the spot, a stride of Walk.
-        expect(far(h.pos, barrel) - far(was, barrel)).toBeCloseTo(Math.min(stride(f), clear - far(was, barrel)));
+        // Straight out from the spot, a stride of Run (l.77 "at Run speed").
+        expect(far(h.pos, barrel) - far(was, barrel)).toBeCloseTo(Math.min(runStride(f), clear - far(was, barrel)));
         expect(Math.abs(Math.sin(way(barrel, h.pos) - out))).toBeLessThanOrEqual(NEAR);
         walked += ONE;
       } else {
@@ -696,9 +698,65 @@ describe('Crossfire (LA6-ashen-citadel.md l.79 to l.85), the Twin Forge-Wardens\
     expect(JSON.parse(JSON.stringify(g.fight.own[CROSSFIRE_KEY]))).toEqual(g.fight.own[CROSSFIRE_KEY]);
   });
 
-  // WAITS on the roles' agent (asked Dec 4, 2026: two words more in `twin`'s answer).
-  it.todo('(l.76, l.77) "straight to 2.0 s open for both wardens": the Hammer Warden is open through the loop\'s opening, with the Cannon Warden (waits on the roles\' door: `twin`\'s answer says open)');
-  it.todo('(l.77) "at Run speed": the Hammer Warden leaves the Molten Crucible\'s ring at Run (waits on the roles\' door: `twin`\'s answer says Run)');
+  // (l.76, l.77) "straight to 2.0 s open for both wardens": the roles' door, `twin`'s word `open` (agent/boss-2
+  // 2802558e). The second body is asked before the loop's own step of a tick, so it tells of the opening the
+  // tick after the loop wrote it, and of its end the tick after.
+  it('(l.76, l.77) "open for both wardens": the Hammer Warden is open through the loop\'s opening with the Cannon Warden, as many ticks as he, each one tick after his, standing where he stood, and shut and walking again after it', () => {
+    const f = apart(open(wardens()));
+    const cannons: number[] = [];
+    const hammers: number[] = [];
+    const going = turns(f);
+    while (going() && own(f).loop === [].length) {
+      const h = hammerOf(f.state, f.fight);
+      const was = h ? { ...h.pos } : null;
+      tick(f);
+      if (f.fight.open) cannons.push(now(f));
+      if (h && hammerOpen(f)) {
+        hammers.push(now(f));
+        expect(h.pos).toEqual(was);
+      }
+    }
+    // No Crossfire in this loop (the knight stands apart): every open tick is the opening's.
+    expect(sign(f).crossfires).toBe([].length);
+    expect(cannons.length).toBeGreaterThan([].length);
+    expect(hammers).toEqual(cannons.map((t) => t + ONE));
+    // The first tick past his last open one he is shut, and walks at the knight again.
+    const h = hammer(f);
+    while (hammerOpen(f)) tick(f);
+    const was = far(h.pos, f.state.rider.pos);
+    tick(f);
+    expect(hammerOpen(f)).toBe(false);
+    expect(was - far(h.pos, f.state.rider.pos)).toBeCloseTo(stride(f));
+  });
+
+  // (l.77) "both wardens break into a heavy clanking jog outward at Run speed": the roles' door, `twin`'s
+  // word `run` (agent/boss-2 2802558e).
+  it('(l.77) "at Run speed": the Hammer Warden leaves the Molten Crucible\'s ring at Run, speed_run, a stride of Run a tick and no stride of Walk, and walks at Walk again in the rest after it', () => {
+    const f = open(wardens(true));
+    still(f, phaseOf(f, 'barrel', 'tell'), 'the Molten Crucible\'s tell');
+    const h = hammer(f);
+    const barrel = rings(f, 'barrel')[[].length]!;
+    const clear = barrel.r + h.hurtRadius + h.radius;
+    expect(runStride(f)).toBeGreaterThan(stride(f));
+    const strides: number[] = [];
+    const going = turns(f);
+    while (going() && rings(f, 'barrel').some((b) => !b.lit)) {
+      const was = far(h.pos, barrel);
+      tick(f);
+      if (far(h.pos, barrel) > was) strides.push(far(h.pos, barrel) - was);
+    }
+    expect(strides.length).toBeGreaterThan(ONE);
+    // Every stride but the last, which ends where he is clear, is a whole stride of Run.
+    for (const went of strides.slice([].length, -ONE)) expect(went).toBeCloseTo(runStride(f));
+    expect(strides[strides.length - ONE]!).toBeLessThanOrEqual(runStride(f) + NEAR);
+    expect(far(h.pos, barrel)).toBeCloseTo(clear);
+    // After the loop's opening he walks at the knight at Walk again.
+    still(f, () => own(f).phase === 'rest', 'the rest after the Molten Crucible');
+    while (hammerOpen(f)) tick(f);
+    const was = far(h.pos, f.state.rider.pos);
+    tick(f);
+    if (was > touch(f) + stride(f)) expect(was - far(h.pos, f.state.rider.pos)).toBeCloseTo(stride(f));
+  });
 });
 
 /**
