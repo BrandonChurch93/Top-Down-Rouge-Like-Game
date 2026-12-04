@@ -206,7 +206,27 @@ def main():
     for f in facts['stills']:
         if f.get('window') == 'wide' and 'zoom' in f:
             im = Image.open(os.path.join(ROOT, f['file'])).convert('RGB')
-            save(im, f'{BODY} every key alone at {f["zoom"] * 100} percent of the wide window')
+            what = f'{BODY} every key alone at {f["zoom"] * 100} percent of the wide window'
+            # over the proof rule's most, the strip is cut between its own rows of keys (the page's cell height,
+            # read from the facts), never made at a lower quality
+            rows = max(1, round(im.height / f['cellH'])) if 'cellH' in f else 1
+            for old in os.listdir(PROOF):
+                if old.startswith(f'Dusk Knight - {what}, sheet '):
+                    os.remove(os.path.join(PROOF, old))
+            for n in range(1, rows + 1):
+                per = -(-rows // n)
+                edges = [round(i * im.height / rows) for i in range(0, rows, per)] + [im.height]
+                cuts = [im.crop((0, edges[i], im.width, edges[i + 1])) for i in range(len(edges) - 1)]
+                if n == rows or all(len(jpeg(c)) <= MOST for c in cuts):
+                    break
+            if len(cuts) == 1:
+                save(im, what)
+            else:
+                for old in os.listdir(PROOF):
+                    if old.startswith(f'Dusk Knight - {what} - '):
+                        os.remove(os.path.join(PROOF, old))
+                for i, c in enumerate(cuts):
+                    save(c, f'{what}, sheet {i + 1} of {len(cuts)}')
 
     # ---- the clip ----
     for f in facts['stills']:
