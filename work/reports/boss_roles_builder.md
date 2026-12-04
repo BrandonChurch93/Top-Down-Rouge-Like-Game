@@ -49,6 +49,44 @@ and `fightOf(role, strong, inLand?)` in `tests/sim/boss/role-helpers.ts`.
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
 
+## THE T39 CANDIDATE'S WHOLE RUN ON THE UNION WITH trial/t38; TIME LIMITS NAMED; HOOK 4 MADE READY (Dec 4, 2026, 2:47 AM MT)
+
+**The candidate**: `agent/boss-2` **1f2e8962536eed5813fea9c349097410398b74ec** (pushed). Over the flip mend
+(862e84d4, report e880000c; the lead took e880000c for t39 by its mail stamped 2:14 AM MT) it holds one commit:
+
+- 1f2e8962, the lead's rule 1 of 1:22 AM MT (a test's time limit is a named number of its own): in five test files of
+  mine every limit of a test that rides the real loop is a named constant. One was under the rule: the short ride of
+  warlord-ride.test.ts stood at 120,000 and is `SHORT_RIDE_MS` 240,000. The two tests of
+  warlord-stored-rides.test.ts that read the stored rides' list stood on vitest's 5,000 and take 60,000 each. The
+  rest keep their numbers under names (runner-ring 600,000 / 900,000 / 600,000; bombardier-run 300,000 x 2 and
+  900,000 x 2; fox-trail 900,000; warlord-stored-rides 300,000 and 900,000). No expect moved.
+  MEASURED, the five files alone, 2:10:30 to 2:11:27 AM MT: 5 of 5 files, 17 passed, 8 skipped; tsc 0.
+  STATED, not mine and not touched: tests/sim/boss/warlord-la7-ride.test.ts rides the real loop on `LONG` 120,000.
+
+**MEASURED, the whole run**, on a scratch never pushed (e369af98 = 1f2e8962 merged with origin/trial/t38
+aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d, no conflict; the owed tool moved nothing there; tsc 0), ALONE on the
+machine, nothing beside it, 2:15:58 to 2:39:51 AM MT: `npm test` exit 0, **866 of 866 files; 12,871 passed, 6
+expected fail, 51 skipped, 10 todo**; 1,424.40 s. `npm run build` exit 0 after it.
+
+**SIGNS A's shas (mails of 2:16 and 2:25 AM MT)**: 348f78bc (runner-la2.ts, the reach read whole, for the flip) and
+agent/signs-a-cards-dv31 **dc798e422c1011331848c84221a87fa8b5a99e13** (the four DV31 cards: Chain Blast, Ice-Spike
+Box-In, Sun-Mirror Flank, Wall-Shatter Ricochet; it holds my 862e84d4 and 348f78bc; alone it is red by tsc until
+DV31 is on main, STATED by its owner). Neither is on `agent/boss-2` yet: a branch that holds dc798e42 compiles only
+with DV31, which is trial/t38's until it lands.
+
+**HOOK 4, made ready and not committed** (on the same scratch, with dc798e42 merged, d112e09d; the scratch is gone,
+the hand's diff is kept as a patch off the repo):
+- RED, MEASURED on the merge alone: roles-table.test.ts and roles-wired.test.ts 12 failed, 80 passed (the four
+  files handed to no role, the makers not named). tsc 0.
+- The hand: roles.ts `Marksman: [... acidBackwash(), sunMirrorFlank(), wallShatterRicochet(), slagFusedGroove() ...]`,
+  `Bombardier: [... falseMoorings(), chainBlast(), iceSpikeBoxIn(), trampleTheBuds(frame) ...]`; HELD in
+  roles-table.test.ts; the four vi.mock lines, WATCHED and MAKER in roles-wired.test.ts.
+- GREEN, MEASURED with the hand: the two files 92 of 92; tsc 0; the owed tool takes 16 lines off
+  tests/sound/owed.json (B170, B171, B177, B651, B652, B223, B224, B225, B228, B569 and the heads of their
+  bodies); the quick list 2:42:17 to 2:45:40 AM MT: 187 of 187 files; 3,260 passed, 10 skipped, 8 todo.
+- NOT MEASURED: a whole run with hook 4. It moves tests/sound/owed.json, so by the wait rule it makes its whole
+  run on the landed merge, after t38 lands, and is handed in as its own full sha after the candidate's.
+
 ## THE FLIP OF Hazard.shape TO HazardShape: my files mended before it (Dec 4, 2026, 2:08 AM MT), for t39
 
 By the contract's order of 1:55 AM MT (its table: work/INTEGRATION.md on agent/contract-flip-probe 3923326e, read, not
