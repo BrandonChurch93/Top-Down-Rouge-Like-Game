@@ -44,6 +44,7 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     move: even(n('move'), (n('move') * stepHz()) / giantMovePoseRate(id), true),
     rest: even(n('rest'), times.rest),
     flinch: even(n('flinch'), times.flinch),
+    openKeys: n('open'),
     deathKeys: n('death'),
     attacks: [cardAttack(RAM, 'ram', g.ram, n, times), breaker],
     own: {
@@ -52,6 +53,5 @@ export function chargerGiantBody(part: PartName = GIANT_RAMMER_PART): BigBody {
     times,
     motion: codeMotionOfBig(),
   };
-  n('open');
   return { id, part, clips, radiusL: g.bodyR, shadowShare: giantShadowShare(id) };
 }

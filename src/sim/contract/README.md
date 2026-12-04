@@ -883,3 +883,18 @@ One paragraph of the doc over `WorldItem.state` in `src/contracts/world.ts`; no 
 - Who fills it: the weapons. Who calls it: the lords' frame in its gate alone, today; a second caller is a new row.
 - Optional: no stub, no state field, no hashed key; absent = nothing ends, as before.
 - Held by `tests/sim/contract/weapons-end-dots.test.ts` (3 tests; red first by tsc: 17 lines for the two words together).
+
+### The place a foe's blow came from: `enemyHit.from` (Dec 4, 2026, 1:23 PM MT; R113, the lead's order of 1:09 PM MT; the scene's line of 1:09 PM MT)
+
+The event named the struck body's `pos` alone, so the scene turned every spark of a foe's blast one way (its `NO_BLOW_ANGLE`, a pick of its own). The request has held the place since contract 2 (`EnemyHit.from`, `modules.ts`).
+
+- `from?: Vec` on the event `enemyHit` (`events.ts`): on a hit that says `source: 'enemy'` alone, the middle of the blast or of the body that dealt it on the tick of the hit, in L on the state's ground, as `pos` is; a place of the event's own, never the request's object.
+- Absent when the hit has no place of its own, and on every hit whose source is not an enemy, whatever its request holds: no event of the knight's hits moves.
+- Who fills it: whoever lands the hit (`enemies.damage`, `boss.damage`: copied from the request; the enemies' own sender for a body that hurt another: its place). Who reads it: the scene (the spark's way, atan2 of `pos` less `from`).
+- Held by `tests/sim/contract/enemy-hit-from.test.ts` (2 tests; red first by tsc: 6 lines with no such word).
+
+### Three doc lines, no type moved (Dec 4, 2026, 1:23 PM MT; the lead's mails of 1:09 and 1:14 PM MT, `src/contracts/world.ts` lent by name)
+
+- R106, `WorldItem.bounds`: the ground's item and a gate's (look `gate`) carry the state's `field.bounds` as a wall's does; held by the scene's `tests/scenes/level/ground-bounds.test.ts` (on its `e450684b`).
+- R105, `WorldFlags.stunned`: a dead body's item keeps the bit where the body showed 'frozen' at the last tick the scene saw it alive; held by the scene's `tests/scenes/level/dead-frozen.test.ts`.
+- A body that flies (the scene's row for BUILD-57 9 (e), its pick `flies?: true`): NO NEW WORD. One stands since contract 3: `Enemy.pose` is 'air' for "a Flier, a boss aloft" (E3, `types.ts`), written by the body's owner, absent = the ground; the enemies write it (`src/sim/enemies/index.ts`, setPose). The comment at the head of `solids.ts` that said the contract's Enemy holds no word for a flier (a PICK of contract 2) is brought in line: that pick ended with E3. A fault found beside it, not the contract's to mend: no line of `src/sim/boss` writes `pose` on a body (the Skylord aloft holds it in its own bag, `own.air`), so a boss aloft does not say 'air' today.

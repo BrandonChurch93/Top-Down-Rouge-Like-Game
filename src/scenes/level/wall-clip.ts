@@ -5,6 +5,9 @@
 // barrier). The scene cuts the mark's picture at the same walls ... the same line of no width, so floor
 // shown clear is floor the game counts as clear"; game-plan/ENEMIES-elites.md l.188, l.390 and l.479,
 // "clipped at walls").
+// Which solids are such walls is the contract's word since the gate's rev, not this file's: clipsMark of
+// src/sim/contract/solids.ts (the row `clips` of SOLID_STOPS: a map's wall, and a gate as the wall; the
+// lead's mail of Dec 4, 2026, 5:52 AM MT, the clipsMark row). Wherever this file says "wall", it means those.
 //
 // What is left of the mark is seen from its middle: along each way out from the middle it reaches to the
 // first wall, or to its own rim. That is said here as pieces that go round the middle (a sector's: across
@@ -21,7 +24,7 @@
 // way that grazes a wall's end it is the length to the place it grazes, worked here.
 // Pure: no clock, nothing kept.
 import { asin, atan2, cos, hypot, sin, PI, TAU } from '../../core/math';
-import { firstHit, solidGap } from '../../sim/contract/index';
+import { clipsMark, firstHit, solidGap } from '../../sim/contract/index';
 import type { Solid } from '../../sim/contract/index';
 
 /**
@@ -83,7 +86,7 @@ function metAt(solid: Solid, cx: number, cy: number, a: number, reach: number): 
 /**
  * The cut of a round mark, a ring or a sector (its middle or its point `cx`, `cy` and its reach `r`, in L;
  * a sector's way `dir` and half angle `half`, in radians; a round mark and a ring give none) at the walls
- * among `solids` (every other class is passed over). Null where no wall cuts it: the mark is whole and is
+ * among `solids` (those the contract's clipsMark says cut a mark; every other class is passed over). Null where no wall cuts it: the mark is whole and is
  * drawn as it is. Else the pieces that are left, in order (CutPiece); none where the middle itself stands in
  * a wall (a line from inside a solid is cut at once: src/sim/contract/solids.ts, firstHit).
  * A ring's and a sector's hole is not this function's: its reader leaves out what lies inside the hole.
@@ -92,7 +95,7 @@ export function wallCut(cx: number, cy: number, r: number, solids: readonly Soli
   const seen: Seen[] = [];
   for (let i = 0; i < solids.length; i++) {
     const solid = solids[i]!;
-    if (solid.class !== 'wall') continue;
+    if (!clipsMark(solid)) continue;
     const gap = solidGap(solid.shape, cx, cy);
     if (gap >= r) continue;
     if (gap <= 0) return [];
