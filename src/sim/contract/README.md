@@ -26,13 +26,14 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `ticks.ts` | `ticksOf(seconds)` (LR86), `ticksOfMs`, `stepHz`, `stepSeconds`, `maxStepsPerFrame` (ruling O9) |
 | `steps.ts` | `STEPS`: the order of a tick, with the registry functions each step runs |
 | `modules.ts` | `Ctx`, one interface a module, `Modules` (the registry), the shapes that pass between modules |
-| `data.ts` | `SimData` (the type of `ctx.data`) and `buildData()`; `levelId`, `parseLevelId` |
+| `data.ts` | `SimData` (the type of `ctx.data`) and `buildData()`; `levelId`, `parseLevelId`; `waveDamageMult(state, ctx)`: the one reading of `wave_dmg_land_mult` and `lord_wave_dmg_land_mult` for the run's level (BALANCE.md l.254 to l.261), called by the rider's `classDamage` and the boss's `rawOf` |
 | `hash.ts` | `hashState(state)` and its rule |
 | `state.ts` | `makeState(start, seed, capRow)`, `newSaveStart`, `capRowOf`, `takeId`, `addEnemy`, `addHazard`, `enemyById`, `sharedStatus`, `noteDeparture`, `gateClosed` |
 | `ctx.ts` | `SimCtx`, the one implementation of `Ctx` (the loop and the fixtures use the same) |
 | `stubs.ts` | A stub of every module and `stubModules()` |
 | `fixture.ts` | `makeFixture(options)`, `firstRideStart()`, `viewOf(aspect, data, hudTopShare = 0)` |
 | `solids.ts` | Contract 2: the one shared helper of the solid props: `solidGap`, `solidNormal`, `pushOut`, `solidTouch`, `slideStep`, `moveRound`, `placeFree`, `nearestSolid`, `firstHit`; `solidCircle`, `solidCapsule`; `solidsReach` |
+| `clip.ts` | The walls' clip: `isHazardClip`, `clipCentre`, `clipStrays` (the guard), `clipWalls`, `clipCuts`, `clippedAt` (the one reading of `Hazard.clip`) |
 | `ground.ts` | Contract 2: which way y grows: `planPoint`, `CLOCKWISE`, `leftOf`, `rightOf` |
 | `hits.ts` | Contract 2: the one reading of a frontal guard: `hitOrigin`, `inGuardArc`, `hitGuarded` |
 
@@ -692,3 +693,20 @@ No rule moves and no answer moves: `src/sim/contract/solids.ts` does the same su
 - `enterBox` writes its two axes out; `enterShape` keeps its frame in plain numbers; `firstHit` and `moveRound` walk the list by its index.
 
 How it is held: `tests/sim/contract/solids-slow.ts` is the helper as main `470a8a74` had it, word for word, and `tests/sim/contract/solids-same.test.ts` asks every exported function of both with the same cases and compares the eight bytes of every number. A change of a solid's rule is made in both files in one rev.
+
+### The walls' clip: `Hazard.clip` (Dec 3, 2026; on `e16c82c2`, main `fc03d98d`; the elites' line, the lead's ruling of 5:27 and 5:31 PM MT)
+
+The plan (game-plan/ENEMIES-elites.md): l.20 "danger marks and projectiles clip strictly at solid boundary walls (plus LA4 Sand Ridges for floor-level shots), never at field pillars"; l.188 "fixed 2.00 L radius disk clipped at walls, Heavy once"; l.390 "pulsing Hit once over 0.14 s clipped at walls"; l.479 "0.14 s active Graze pulse clipped at walls". Before this a hazard hurt by its whole shape, through a wall.
+
+What is new, all additive (absent = as before; no run moves; a state with no such hazard hashes as it did):
+
+- `Hazard.clip?: HazardClip`, and `HAZARD_CLIPS`, the list of its words: one word, `'walls'`. Its maker writes the key and nothing else: no second shape.
+- What it means: a hazard that carries it does not hurt, and is no danger to the way out, at a place whose line of no width from the shape's centre is cut by a solid of class `'wall'`; the scene cuts the mark's picture at the same walls. Never a pillar, a prop, a gate or a barrier.
+- The ONE reading, `clip.ts`, so the three readers cannot part: `clippedAt(state, hazard, x, y)` for a reader that asks one place (the rider's step 10 asks his ground pivot, `state.rider.pos`); `clipWalls(state)` once and `clipCuts(walls, hazard, x, y)` for a reader that asks many places in a tick (the way out, the scene's cut). Both are `firstHit` of `solids.ts` with radius 0 from `clipCentre(hazard.shape)` to the place, against `solidsOf(state)` of class `'wall'` alone. False for a hazard with no key.
+- `clipCentre(shape)`: a circle's or a ring's own `x`, `y` (the lead's pick, named to the manager: the point the wall shadows from is the shape's centre), and a sector's own origin `x`, `y` (the manager's BUILD-36A of 6:07 PM MT on ENEMIES-elites.md l.541 to l.543: the Bell-Arc is cut from the planted staff's place, one point for the whole tell and the pulse, and the veteran's second wedge from the same staff); `null` for a capsule and a box, for which no word names a centre. The key on such a shape cuts nothing and reads as no key (a PICK in `clip.ts`).
+- The guard `clipStrays(hazard)`: true for a word that is not of the list, or the key on a shape with no centre. `isHazardClip(word)` is the guard of the word alone. A maker's test asks `clipStrays` of every hazard it lays with the key.
+- Edges, as `firstHit` reads them: a centre that stands inside a wall is cut from every place; a place inside a wall's own body is cut; a line that runs exactly along a wall's edge is at the mercy of the rounding.
+
+Who does what: the rider reads it in step 10 and in the way out (red tests first: behind a wall inside a clipped disk, not hurt and no danger; behind a pillar, hurt; no key, as before); the scene cuts the picture by the same reading; the elites write the key on Belly Belch, Ashen Finality and Closing Rim Echo once it is on main. Until the rider's rev lands, a hazard with the key hurts as one without it.
+
+How it is held: `tests/sim/contract/clip.test.ts` (16 tests; the sector's is the sixteenth, red first): the one word and the type; no key cuts nothing and hashes as before, and the real rider behind a wall inside a disk with no key is hurt; a wall cuts and no other class of solid does, a barrier among them; the places before, beside and behind a wall; a ring from its middle; a sector from its origin, opening toward the wall and away from it; the line's no width; a grid of places against the distance from four round walls to the line, worked in the test; the guard on every kind of shape.

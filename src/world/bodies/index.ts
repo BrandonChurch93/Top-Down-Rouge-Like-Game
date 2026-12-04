@@ -68,10 +68,10 @@ export function installBodies(register: Sheets = world as Sheets): number {
   }
   // The ice of the scene's `frozen` item (ice.ts, frozenMark), once for each pack that holds painted bodies:
   // it is of code alone, and stands with the bodies it is laid over. `status` is the scene's agent's word of
-  // Dec 3, 2026, 12:56 PM MT (R78) and no kind of the contract on this main (src/contracts/world.ts l.15 to
-  // l.17): it is named by a cast until it is, and a scene that lists no such item never asks for it.
+  // Dec 3, 2026, 12:56 PM MT (R78), a kind of the contract since T34's main (src/contracts/world.ts l.15 to
+  // l.17); a scene that lists no such item never asks for it.
   for (const pack of new Set(bodyLines().map((line) => line.pack))) {
-    paint(pack, FROZEN_ITEM.kind as WorldKind, FROZEN_ITEM.look, FROZEN_ITEM.form, frozenMark);
+    paint(pack, FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form, frozenMark);
     named++;
   }
   return named;

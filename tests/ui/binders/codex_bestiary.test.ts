@@ -6,17 +6,20 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { rosters } from '../../../src/data/index';
 import { isDark } from '../../../src/ui/binders/codex_armoury';
 import { PAGES, pageOf as pageRoots, attacksOf, bestiaryMoment, classesOf, kindOf, landOf, loreOf, phaseAttacks, phaseCards, teachesRule, bind, bodyIds, entryIn, isHead, screens, show, shownView, tilesOf } from '../../../src/ui/binders/codex_bestiary';
-import { needOf, widths } from '../../../src/ui/own-words';
+import { needOf, over, widestPiece, widths } from '../../../src/ui/own-words';
 import type { Picked } from '../../../src/ui/own-words';
 import type { BestiaryView } from '../../../src/ui/binders/codex_bestiary';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { each } from '../../../src/ui/bind';
 import { judge } from '../fit/measure';
+import { patience } from '../fit/patience';
 import owed from './codex_owed.json';
+import band from './codex_band.json';
+import { COMMITTED, frameIn, type KitRegister } from '../../../src/ui/kit-register';
 import { freshRunUi } from '../../../src/ui/flow';
 import { hasWords, nameOf, words } from '../../../src/ui/words';
 import { WINDOWS, boundBy, everyFile, familyOf, fileOf, inWindow, momentsOf, said, wordFaults } from './screens3_helpers';
-import { BACK, PAGED, WIDE_SAMPLE, closed, pagedIn, press } from '../../../src/ui/binders/codex_bestiary';
+import { BACK, PAGED, WIDE_SAMPLE, closed, frameOf, padOf, pagedIn, press } from '../../../src/ui/binders/codex_bestiary';
 import { FAMILIES } from './screens3_helpers';
 import { TABS as TAB_SCREENS, controlOf } from '../../../src/ui/binders/codex_armoury';
 import { liveControls, pressFaults } from './screens3_helpers';
@@ -26,6 +29,8 @@ import type { Dead } from './screens3_helpers';
 await widths();
 
 const SCREEN = 'codex_bestiary';
+/** LEAD-RULINGS.md l.640, LR481 (1): "a quarter of `S.pad_s`": the pad is this many of that part. */
+const PARTS_OF_PAD = 4;
 const files = everyFile(SCREEN);
 /** The bodies the lists composed a page for, each with its moment: read from the files. */
 const DETAILS: Record<string, string> = Object.fromEntries(Object.values(PAGES).map((moment) => [entryIn(fileOf(SCREEN, moment).elements)!, moment]));
@@ -190,15 +195,8 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     expect(by(PAGES.lord).length + by(PAGES.elite).length + by(PAGES.rule).length + by(PAGES.body).length).toBe(bodyIds().length);
   });
 
-  /**
-   * PICK (G, Dec 3, 4:27 AM MT: "a patience by name on that one test"; as CHECK_MS of
-   * tests/ui/carry-screen.test.ts): the walk of each body over every file of its page. As one test it took,
-   * MEASURED alone, three runs, Dec 3, 4:29 AM MT, a sandbox of four cores: 4,000 ms, 4,130 ms, 4,061 ms; G in
-   * trial t25: 4,112 ms alone, 9,230 ms beside five other folders, where it failed by vitest's own clock of
-   * 5,000 ms with no assertion failing. Here it is a test a page kind and window besides, each with the same
-   * patience by name; vitest's own time-out is not touched.
-   */
-  const EVERY_BODY_MS = 30_000;
+  // The walk of each body over every file of its page, a test a page kind and window, has its own time limit by
+  // its name in tests/ui/fit/patience.ts (the lead's ruling of Dec 3, 2026, 1:58 PM MT); vitest's own is not touched.
 
   it.each(kinds)('shows each body on every file of its moment %s in the window %s: its name, its land, its pictures, its words of the data', (moment, shape) => {
     for (const id of bodyIds().filter((body) => bestiaryMoment(body) === moment)) {
@@ -237,7 +235,7 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
         if (tiles.length > 0) expect(entryIn(elements), at).toBe(id);
       }
     }
-  }, EVERY_BODY_MS);
+  }, patience('bestiaryEveryBody'));
 
   it('the lord the lists composed names under his phases what the rule of phaseCards gives: the plan\'s own line (SCREENS-menus.md l.264)', () => {
     const lord = Object.entries(DETAILS).find(([, moment]) => moment === PAGES.lord)![0];
@@ -271,11 +269,33 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
     const misses = new Set<string>();
     const picked = new Set<string>();
     const faults: string[] = [];
-    const [Y, H] = [1, 3] as const;
+    const reached: string[] = [];
+    const [X, Y, W, H] = [0, 1, 2, 3] as const;
     for (const id of bodyIds()) {
       for (const file of filesOf(bestiaryMoment(id)!)) {
         const elements = layOf(id, file);
         const place = (el: LayoutElement): string => `${id} | ${el.name.startsWith('attack ') ? 'attack words' : el.name} | ${file.shape} | ${file.text_scale}`;
+        // REACHED (the manager's ruling, BUILD-32 point 1 (g)): a head word that stands wider than the file composed it.
+        const composedHead = [...each(file.elements)].find(isHead);
+        for (const el of [...each(elements)].filter(isHead)) {
+          if (composedHead === undefined || el.box![W] === composedHead.box![W]) continue;
+          const panel = [...each(elements)].find((e) => (e.children ?? []).includes(el))!;
+          const frame = frameOf(panel)!;
+          const least = Math.max(frame.band + padOf(file) / PARTS_OF_PAD, padOf(file));
+          const left = Math.min(el.box![X]!, panel.box![W]! - el.box![X]! - el.box![W]!);
+          // Its widest word fits it now, and did not as composed; it kept its middle.
+          expect(widestPiece(el, file)!, place(el)).toBeLessThanOrEqual(el.box![W]!);
+          expect(widestPiece(el, file)!, place(el)).toBeGreaterThan(composedHead.box![W]!);
+          // About its panel's middle as composed (a panel that grew for it, on a register that names the band, holds it about its own middle: the test of the panel that grows).
+          const panelWas = [...each(file.elements)].find((e) => (e.children ?? []).includes(composedHead))!;
+          expect(el.box![X]! + el.box![W]! / 2 - panel.box![W]! / 2, place(el)).toBe(composedHead.box![X]! + composedHead.box![W]! / 2 - panelWas.box![W]! / 2);
+          // The padding left stays inside LR321's bound, and the word stands clear of the frame's corners, where its rivets lie.
+          expect(left, place(el)).toBeGreaterThanOrEqual(least);
+          expect(el.box![Y]!, place(el)).toBeGreaterThanOrEqual(frame.corner);
+          expect(el.box![Y]! + el.box![H]!, place(el)).toBeLessThanOrEqual(panel.box![H]! - frame.corner);
+          expect(judge(el, file, said(el)).fits, place(el)).toBe(true);
+          reached.push(`${place(el)}: ${composedHead.box![W]} wide as composed, ${el.box![W]} now; padding left ${left}, the least ${least}; the frame's band ${frame.band}, its corner ${frame.corner}`);
+        }
         for (const el of pageOf(elements)) {
           if (el.text_key === undefined && el.text === undefined) continue;
           if (!judge(el, file, said(el)).fits) misses.add(place(el));
@@ -302,11 +322,94 @@ describe('every body of the Bestiary on the composed page of its kind (the lead\
       }
     }
     console.log(['bestiary PICKED: the cards the lords\' phases name: ' + phases.length, ...phases, 'bestiary PICKED: names that took a line more than the composed two: ' + picked.size, ...[...picked].sort(), 'bestiary OWED: words that do not fit their page: ' + misses.size, ...[...misses].sort()].join('\n'));
+    console.log(['bestiary REACHED: head words that took their word\'s width into the panel\'s padding: ' + reached.length, ...reached].join('\n'));
     expect(phases).toEqual(owed.codex_bestiary_phases_picked);
     expect(faults).toEqual([]);
+    expect(reached.map((line) => line.slice(0, line.indexOf(':'))).sort()).toEqual([...(owed.codex_bestiary_reached as string[])].sort());
     expect([...misses].sort()).toEqual([...(owed.codex_bestiary_owed as string[])].sort());
     expect([...picked].sort()).toEqual([...(owed.codex_bestiary_picked as string[])].sort());
   });
+
+  it('THE PANEL GROWS: on a register whose row names the band as drawn, each head that reached into the padding stands in a panel wider toward the grid by what the padding lacks, its word 2 pt or more clear of the band', () => {
+    // The lead's ruling of Dec 3, 2026, 3:44 PM MT: (a) the band is as drawn, a list of four (left, top, right,
+    // bottom), each the reach in px times `slice_pt` over the top slice, the bound the widest; (b) "the panel
+    // grows" is built, with this test on a row that names the band. The committed register names none yet.
+    const [X, Y, W, H] = [0, 1, 2, 3] as const;
+    const HALVES = 2;
+    const reach = band.reach_px as Record<string, number[]>;
+    const named4 = (part: string): number[] => { const row = COMMITTED.parts[part]!; return reach[part]!.map((px) => (px * row.slice_pt!) / row.slice!.top); };
+    const REGISTER: KitRegister = { ...COMMITTED, parts: { ...COMMITTED.parts, ...Object.fromEntries(Object.keys(reach).map((part) => [part, { ...COMMITTED.parts[part]!, band_pt: named4(part) }])) } };
+    const drawn = (panel: LayoutElement): ReturnType<typeof frameOf> => (panel.part === undefined ? null : frameIn(REGISTER, panel.part, panel.slice_pt));
+    // The register on main names the band: it is the one measured here, and this file's own is no more needed.
+    for (const part of Object.keys(reach)) {
+      const told = COMMITTED.parts[part]!.band_pt;
+      if (told !== undefined) expect(Array.isArray(told) ? Math.max(...told) : told, part).toBeCloseTo(Math.max(...named4(part)), 1);
+    }
+    const grown: string[] = [];
+    const lines: string[] = [];
+    let [same, asked] = [0, 0];
+    const parentOf = (els: LayoutElement[], kid: LayoutElement): LayoutElement => [...each(els)].find((e) => (e.children ?? []).includes(kid))!;
+    for (const id of bodyIds()) {
+      for (const file of filesOf(bestiaryMoment(id)!)) {
+        const committed = layOf(id, file);
+        const stood = [...each(committed)].find(isHead);
+        const composedHead = [...each(file.elements)].find(isHead);
+        const at = `${id} | ${file.shape} | ${file.text_scale}`;
+        // A frame is read for a head whose widest word is wider than its composed box and for no other (`reachHead`): the rest are the committed lay whatever the band.
+        if (stood === undefined || composedHead === undefined || !over(widestPiece(stood, file)!, composedHead.box![W]!)) { same += 1; continue; }
+        asked += 1;
+        const elements = structuredClone(file.elements);
+        show(elements, whole(id), file, undefined, drawn);
+        const el = [...each(elements)].find(isHead)!;
+        const [panel, panelWas] = [parentOf(elements, el), parentOf(file.elements, composedHead)];
+        // RED CONTROL, while the committed register names no band: there the same word reached into the padding of the panel as composed.
+        const told = COMMITTED.parts[panel.part!]!.band_pt !== undefined;
+        expect(stood.box![W]!, at).toBeGreaterThan(composedHead.box![W]!);
+        if (!told) expect(parentOf(committed, stood).box![W], at).toBe(panelWas.box![W]);
+        const [pane, paneWas] = [parentOf(elements, panel), parentOf(file.elements, panelWas)];
+        const frame = drawn(panel)!;
+        const pad = padOf(file);
+        const least = Math.max(frame.band + pad / PARTS_OF_PAD, pad);
+        const reached = (el.box![W]! - composedHead.box![W]!) / 2;
+        const leftWas = Math.min(composedHead.box![X]! - reached, panelWas.box![W]! - composedHead.box![X]! - composedHead.box![W]! - reached);
+        // What a side lacked as the word reached on the composed panel, up to the next half; the panel grew by twice that.
+        expect(leftWas, at).toBeLessThan(least);
+        const side = Math.ceil((least - leftWas) * HALVES) / HALVES;
+        expect(panel.box![W]! - panelWas.box![W]!, at).toBe(side + side);
+        // Toward the grid: the pane's far edge stays, its near edge moved by as much, and the gap left to the grid's panel is `S.pad_s` or more.
+        const gridPanel = elements.find((e) => e.name === 'grid panel')!;
+        expect(pane.box![X]! + pane.box![W]!, at).toBe(paneWas.box![X]! + paneWas.box![W]!);
+        expect(paneWas.box![X]! - pane.box![X]!, at).toBe(side + side);
+        const gap = pane.box![X]! - gridPanel.box![X]! - gridPanel.box![W]!;
+        expect(gap, at).toBeGreaterThanOrEqual(pad);
+        // The padding left keeps LR321's bound on both sides, and the word's own widest piece, in the middle of its box, stands a quarter of `S.pad_s` (2 pt) or more clear of the band's inner edge.
+        const left = Math.min(el.box![X]!, panel.box![W]! - el.box![X]! - el.box![W]!);
+        expect(left, at).toBeGreaterThanOrEqual(least);
+        const ink = (el.box![W]! - widestPiece(el, file)!) / 2;
+        expect(ink, at).toBeGreaterThanOrEqual(0);
+        expect(left + ink - frame.band, at).toBeGreaterThanOrEqual(pad / PARTS_OF_PAD);
+        expect(el.box![Y]!, at).toBeGreaterThanOrEqual(frame.corner);
+        expect(el.box![Y]! + el.box![H]!, at).toBeLessThanOrEqual(panel.box![H]! - frame.corner);
+        expect(judge(el, file, said(el)).fits, at).toBe(true);
+        // All else is the page as the committed register lays it, moved by what one side lacked: about the panel's middle.
+        // (On a committed register that names the band the committed lay is this very lay.)
+        const undo = structuredClone(elements);
+        const headU = [...each(undo)].find(isHead)!;
+        const panelU = parentOf(undo, headU);
+        const paneU = parentOf(undo, panelU);
+        paneU.box![X]! += side + side;
+        paneU.box![W]! -= side + side;
+        panelU.box![W]! -= side + side;
+        for (const kid of [...panelU.children!, ...paneU.children!.filter((k) => k !== panelU)]) if (kid.box !== undefined) kid.box[X]! -= side;
+        expect(told ? elements : undo, at).toEqual(committed);
+        grown.push(`${id} | ${el.name} | ${file.shape} | ${file.text_scale}`);
+        lines.push(`${at}: the band as drawn ${named4(panel.part!).map((n) => n.toFixed(2)).join(', ')} (the widest ${frame.band.toFixed(2)}), the least padding ${least.toFixed(2)}; the padding left on the composed panel ${leftWas}; the panel ${panelWas.box![W]} wide as composed, ${panel.box![W]} now; the padding left ${left}; the word's ink ${(left + ink - frame.band).toFixed(2)} clear of the band; the gap to the grid's panel ${paneWas.box![X]! - gridPanel.box![X]! - gridPanel.box![W]!} as composed, ${gap} now`);
+      }
+    }
+    console.log([`bestiary THE PANEL GROWS, on a row that names the band as drawn: ${grown.length} of the ${asked} places whose head's widest word is wider than its composed box (${same} places ask no frame)`, ...lines].join('\n'));
+    // Every place that reached on the committed register grows on the band as drawn, and no other.
+    expect(grown.sort()).toEqual([...(owed.codex_bestiary_reached as string[])].sort());
+  }, patience('bestiaryPanelGrows'));
 });
 
 describe('the Bestiary\'s reducer', () => {
