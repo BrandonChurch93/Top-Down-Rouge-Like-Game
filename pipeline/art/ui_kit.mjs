@@ -34,7 +34,8 @@
 // the words of a fault stay in assets-src/ui-kit/kit.json; and of a bar's track `well_mask`, the shape of its well as a
 // picture, see WELLS below; and of a frame `band_pt`, how far its painted band reaches in from each edge as drawn, see BANDS below), `by_code{}` (the parts the kit draws by code, no picture) and `lacking[]` (the names the screens
 // ask and the kit does not hold, each with the screens that ask it).
-// And on every row with a `file`, `hold`: `run` or `menus`, when the picture is held (see HOLDS below); the same
+// And `over_screens[]`, the screens that ask the pictures of the hold `over` before their first frame (asksOver below).
+// And on every row with a `file`, `hold`: `run`, `over` or `menus`, when the picture is held (see HOLDS below); the same
 // word stands on the picture's row of pack.json's `sheets`, where the ledger of picture memory reads it. Two rows
 // the record gives one original ship as one file; the second row says whose it is (`copy_of`).
 //
@@ -157,7 +158,7 @@ export const AWAITED = {
  * there, art/cache/standin_chest_front_*.webp, so the game draws no chest). `divider.arm`, `divider.star`: the
  * pointed divider as three parts in one box, an arm, the star, the arm mirrored by the layout. `well.art.field`:
  * the picture's field as nine slices, where the layouts draw a tile by code (the chest's and the lessons', and
- * the low tile of the menus); `well.art.field.chosen` and `well.art.field.locked`: its two states, each the
+ * the low, the wide and the tall tile of the menus); `well.art.field.chosen` and `well.art.field.locked`: its two states, each the
  * kit's own tile of that state cut and drawn as the field is, where the layouts draw a gold line by code or lay
  * the padlock on a tile whose rim is drawn by code. A stand-in is known by how its note begins.
  */
@@ -166,7 +167,7 @@ export const OFFERED = {
   'chest.front.open': ['STAND-IN: standin_chest_front_open'],
   'divider.arm': ['STAND-IN: divider.', 'STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`'],
   'divider.star': ['STAND-IN: divider.', 'STAND-IN: the plain rule by code for the painted pointed rule (kit `divider`'],
-  'well.art.field': ['STAND-IN: well.art.', 'STAND-IN: the rim and the ground of a low tile are drawn by code in the colours of well.art'],
+  'well.art.field': ['STAND-IN: well.art.', ...['low', 'wide', 'tall'].map((shape) => `STAND-IN: the rim and the ground of a ${shape} tile are drawn by code in the colours of well.art`)],
   'well.art.field.chosen': ['STAND-IN: a gold line drawn by code over the iron rim, with the tool\'s glow, stands in for `well.art.chosen` on a tile whose rim is drawn by code'],
   'well.art.field.locked': ['STAND-IN for `well.art.locked` on a tile whose rim is drawn by code'],
 };
@@ -206,20 +207,58 @@ export const LAYOUTS = 'src/ui/layouts';
  * with them, the safe side). Its other moments stand over the Store or the Loadout, which stand only after the
  * run is left (the same mail).
  * THE SAFE SIDE: a wrong `run` costs memory; a wrong `menus` is a picture released under a screen that stands.
+ *
+ * KIT 26, THE THIRD WORD, `over` (the lead's order of Dec 4, 2026, 12:57 PM MT: "NO WAIT INSIDE A RIDE: nothing
+ * a ride can show while it goes or stands still (the HUD, the lesson, banners, the boss bar, Level up, a chest,
+ * Pause, evolution, fusion, revive) is loaded or made at its first showing; what is let go is what is never
+ * drawn while a ride goes; those are let go at a land's load and awaited back before their screen shows (Defeat,
+ * Victory, Mount won, Settings, and what else you find by the same test)". The name and the meaning are the
+ * packs' builder's, by its mail of 1:02 PM MT, and its yes of 1:10 PM MT to the kit's one change, the save
+ * notices): `over`, a picture drawn only by screens that stand over a loaded land when its ride neither goes nor
+ * stands still under its own screens. It is let go at a land's load, loaded again and AWAITED before the first
+ * frame of a screen that names it (beside the land), let go again when the ride goes on, and held whenever the
+ * menus stand. `run` and `menus` keep their meaning. The words in the order of HOLDS: the stronger wins a file.
+ * How a picture gets `over`, worked out and not typed: no screen of a going or standing ride names it or waits
+ * for it and no control is built from it (those stay `run`), and a screen of RIDE_OVER or of OVER_A_RUN names it
+ * or waits for it whole. The screens of a going or standing ride: every screen of the run half but those of
+ * RIDE_OVER, and the rows of OVER_A_RUN that say `in_a_ride` with the plan's line that lets them stand there.
+ * PICK (RIDE_OVER; the lead's own two, "Defeat, Victory"; src/data/ui/screens_run.json l.5663, `victory`, its
+ * `what` l.5990, "The player reads the run's results and picks Next level, Upgrades, Retry or Main menu", and
+ * l.5994, `defeat`, its `what` l.6433, "The player reads what was kept and lost and picks Retry, Upgrades or
+ * Main menu"): the ride is over under both.
+ * Every other screen of the run half stays `run`: the leave, end-the-run and restart prompts and the banish
+ * prompt stand over Pause or Level up, controller lost and the time after a revive come with no press.
+ * PICK (`in_a_ride` on the save notices; game-plan/GAME-PLAN-exact-rules.md l.131, H7: the banner "stays while
+ * the condition holds ... Over a prompt it stands outside the prompt, and it is not drawn over live play
+ * (LR408)"): the banner can stand over Level up, a chest or Pause, a ride that stands still, so its pictures
+ * stay `run`; the packs' builder's yes, 1:10 PM MT.
+ * THE SAFE SIDE, as before: a wrong `run` costs memory; a wrong `over` is a wait or a plate inside a ride.
  */
-export const HOLDS = ['run', 'menus'];
+export const HOLDS = ['run', 'over', 'menus'];
+/** The screens of the run half that stand only when the ride is over (see HOLDS, KIT 26). */
+export const RIDE_OVER = ['victory', 'defeat'];
+const H7 = 'game-plan/GAME-PLAN-exact-rules.md l.131';
 export const HALVES = { run: 'src/data/ui/screens_run.json', menus: 'src/data/ui/screens_menus.json' };
 const APP_ROAD = 'src/app/core.ts';
 export const OVER_A_RUN = [
   { screen: 'settings', by: 'pause_settings' },
   { screen: 'remap_keys', by: 'pause_settings' },
   { screen: 'credits', by: 'pause_settings' },
-  { screen: 'save_notices', moments: ['cannot_save_banner', 'other_tab'], by: 'progress_cannot_be_saved' },
+  { screen: 'save_notices', moments: ['cannot_save_banner', 'other_tab'], by: 'progress_cannot_be_saved', in_a_ride: H7 },
   { screen: 'mount_won', by: 'mount_won' },
   { screen: 'upgrades', app: APP_ROAD },
   { screen: 'refund_confirm', app: APP_ROAD },
   { screen: 'buy_confirm', moments: ['upgrade_rank', 'single_purchase', 'focus_trap'], app: APP_ROAD },
 ];
+/**
+ * THE SCREENS THAT ASK THE STATE `over` (KIT 26; the packs' builder's line to the four owners, Dec 4, 2026,
+ * 1:16 PM MT: "ONE exported function beside OVER_A_RUN (a screen's id in, true or false out); the screens'
+ * builder reads it and types no list"): Victory, Defeat (RIDE_OVER) and the rows of OVER_A_RUN that are not of
+ * a ride (no `in_a_ride`). Before the first frame of such a screen the pictures of the word `over` are loaded
+ * and awaited. The game cannot read this script (it reads files); the same list rides the register as
+ * `over_screens`, sorted, written from this function.
+ */
+export const asksOver = (screen) => RIDE_OVER.includes(screen) || OVER_A_RUN.some((o) => o.screen === screen && o.in_a_ride === undefined);
 /** The slicing record (LR479 (c)) and the kit's files, in the planning record. */
 export const RECORD = 'research/round7/compose/parts/parts.json';
 export const KIT_FILES = 'references/kit/parts/';
@@ -698,7 +737,8 @@ export function take(root = ROOT, rev = 'origin/main') {
 /**
  * The hold of every picture of the register's rows (see HOLDS): the file to its word, and the screens that
  * name each file. A file no layout names and no control is built from is of the menus (the lead's ruling of
- * Dec 3, 2026, 12:03 PM MT, on node.open).
+ * Dec 3, 2026, 12:03 PM MT, on node.open). A file that only screens over a land name, none of a going or
+ * standing ride, is `over` (KIT 26).
  * @returns {{ holds: Map<string, string>, askedBy: Map<string, string[]>, faults: string[] }}
  */
 export function holdsOf(root, parts) {
@@ -709,8 +749,12 @@ export function holdsOf(root, parts) {
   const menuScreens = new Map(menus.screens.map((s) => [s.id, s]));
   const crosses = (run.cross_references ?? []).map((x) => x.id);
   for (const id of crosses) if (!OVER_A_RUN.some((o) => o.by === id)) faults.push(`${HALVES.run} holds the cross reference ${id}, which no row of OVER_A_RUN stands by: say which screens of the menus half it lets stand in a run`);
+  for (const id of RIDE_OVER) if (!runScreens.has(id)) faults.push(`RIDE_OVER names the screen ${id}, which ${HALVES.run} does not hold`);
+  const ended = new Set(RIDE_OVER);
   /** screen to its moments that can stand in a run; null, every moment. */
   const over = new Map();
+  /** The screens of that list a ride that stands still can show (`in_a_ride`). */
+  const inARide = new Set(OVER_A_RUN.filter((o) => o.in_a_ride !== undefined).map((o) => o.screen));
   for (const { screen, moments, by } of OVER_A_RUN) {
     if (by !== undefined && !crosses.includes(by)) faults.push(`OVER_A_RUN names the cross reference ${by}, which ${HALVES.run} does not hold`);
     const s = menuScreens.get(screen);
@@ -719,7 +763,11 @@ export function holdsOf(root, parts) {
     over.set(screen, moments ?? null);
   }
   const askedBy = new Map();
+  /** The files a screen of a going or standing ride names or waits for, and the files a screen over a land does. */
   const inRun = new Set();
+  const overLand = new Set();
+  /** Where a screen stands: 'ride', a ride that goes or stands still shows it; 'over', it stands over a land when the ride does neither. */
+  const standing = (screen) => (runScreens.has(screen) ? (ended.has(screen) ? 'over' : 'ride') : inARide.has(screen) ? 'ride' : 'over');
   /** The names an icon's path may lead with here: the laid parts (a part not laid holds no picture). */
   const ids = new Set(Object.keys(parts));
   const folders = readdirSync(join(root, LAYOUTS), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort();
@@ -746,7 +794,7 @@ export function holdsOf(root, parts) {
             const list = askedBy.get(file) ?? [];
             if (!list.includes(screen)) list.push(screen);
             askedBy.set(file, list);
-            if (stands) inRun.add(file);
+            if (stands) (standing(screen) === 'ride' ? inRun : overLand).add(file);
           }
         }
         for (const c of e.children ?? []) walk(c);
@@ -759,7 +807,7 @@ export function holdsOf(root, parts) {
     for (const screen of row.awaited_by ?? []) {
       if (!runScreens.has(screen) && !menuScreens.has(screen)) { faults.push(`${name} is awaited by ${screen}, a screen of neither half of the data`); continue; }
       // (And the mask of its well, where it is a track: the two are laid together.)
-      for (const file of [row.file, row.well_mask]) if (file && (runScreens.has(screen) || (over.has(screen) && over.get(screen) === null))) inRun.add(file);
+      for (const file of [row.file, row.well_mask]) if (file && (runScreens.has(screen) || (over.has(screen) && over.get(screen) === null))) (standing(screen) === 'ride' ? inRun : overLand).add(file);
     }
   }
   const holds = new Map();
@@ -767,8 +815,9 @@ export function holdsOf(root, parts) {
     const built = (row.built_into ?? []).length > 0;
     for (const file of [row.file, row.well_mask]) {
       if (!file) continue;
-      if (built || inRun.has(file)) holds.set(file, HOLDS[0]);
-      else if (!holds.has(file)) holds.set(file, HOLDS[1]);
+      // The stronger word wins a file, in the order of HOLDS.
+      const word = built || inRun.has(file) ? HOLDS[0] : overLand.has(file) ? HOLDS[1] : HOLDS[2];
+      if (!holds.has(file) || HOLDS.indexOf(word) < HOLDS.indexOf(holds.get(file))) holds.set(file, word);
     }
   }
   return { holds, askedBy, faults };
@@ -1035,6 +1084,8 @@ export function build(root = ROOT) {
     parts: sorted(parts),
     by_code: sorted(byCode),
     lacking,
+    // The screens that ask the state `over` (asksOver), for the game, which cannot read this script.
+    over_screens: [...RIDE_OVER, ...OVER_A_RUN.map((o) => o.screen)].filter((id, i, a) => a.indexOf(id) === i && asksOver(id)).sort(),
   };
   files.set('kit/register.json', Buffer.from(json(register)));
   // No shipped text names an outside address but a face's licence: the build would fail on it (tools/build.mjs).

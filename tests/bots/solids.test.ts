@@ -108,6 +108,37 @@ describe('the slide as the rider reckons it', () => {
     expect(at.y).toBe(0);
     expect(slideTo([], 0, 0, body, 2 * medium, medium)).toEqual({ x: 2 * medium, y: medium });
   }, LOOP_MS);
+
+  it('does not carry him through a gap between two solids that is narrower than his body: he is held at its mouth, in neither', () => {
+    // Two round solids side by side along x, their edges one body's radius apart: half his width. He stands
+    // below the gap, clear of both, and the step would take him straight up through it, a look ahead long.
+    // (LA7.7, seed 2, the third fight: the rider foresaw such a step, steered into the pocket between a prop
+    // and the Briar Boggart's barrier and stood there 737 ticks.)
+    const left = circle(-(medium + body / 2), 0, medium);
+    const right = circle(small + body / 2, 0, small);
+    const pair: Solid[] = [solid(1, left), solid(2, right)];
+    expect(solidGap(left, 0, 0) + solidGap(right, 0, 0)).toBeLessThan(2 * body);
+    const start = { x: 0, y: -(medium + 2 * body) };
+    expect(solidGap(left, start.x, start.y, body)).toBeGreaterThan(0);
+    expect(solidGap(right, start.x, start.y, body)).toBeGreaterThan(0);
+    for (const step of [medium + 2 * body, 2 * medium + 2 * body, 4 * medium]) {
+      const at = slideTo(pair, start.x, start.y, body, 0, step);
+      // In neither solid, and on his own side of the line through their middles.
+      expect(solidGap(left, at.x, at.y, body), `a step of ${step} L, the left solid`).toBeGreaterThan(-1e-9);
+      expect(solidGap(right, at.x, at.y, body), `a step of ${step} L, the right solid`).toBeGreaterThan(-1e-9);
+      expect(at.y, `a step of ${step} L`).toBeLessThan(0);
+    }
+    // The same list the other way about holds him as well: the order of the list does not open the gap.
+    const back = slideTo([pair[1]!, pair[0]!], start.x, start.y, body, 0, 4 * medium);
+    expect(solidGap(left, back.x, back.y, body)).toBeGreaterThan(-1e-9);
+    expect(solidGap(right, back.x, back.y, body)).toBeGreaterThan(-1e-9);
+    expect(back.y).toBeLessThan(0);
+    // A gap wider than his body he still rides through.
+    const wide: Solid[] = [solid(1, circle(-(medium + 2 * body), 0, medium)), solid(2, circle(small + 2 * body, 0, small))];
+    const through = slideTo(wide, start.x, start.y, body, 0, 4 * medium);
+    expect(through.x).toBeCloseTo(0, 9);
+    expect(through.y).toBeCloseTo(start.y + 4 * medium, 9);
+  }, LOOP_MS);
 });
 
 describe('the way round', () => {
@@ -152,6 +183,29 @@ describe('the way round', () => {
     const rock = circle(0, 0, medium);
     const against = { x: medium + body / 2, y: 0 };
     expect(wayRound([solid(1, rock)], from, against, body, clear)).toBe(against);
+  }, LOOP_MS);
+
+  it('leads over no place his body cannot stand on: beside a solid whose nearer side lies in another solid, he rides round the other side', () => {
+    // A round solid a little below the line, so the place above it is the shorter way; a second solid stands
+    // on that very place. (LA7.7, seed 2, the third fight: the place beside the Briar Boggart's barrier lay
+    // in a prop, he rode for it into the pocket between the two and stood there 1,026 ticks.)
+    const rock = circle(0, -body / 2, medium);
+    const out = medium + body + clear;
+    const blocker = circle(0, -body / 2 + out, small);
+    const alone = wayRound([solid(1, rock)], from, to, body, clear);
+    expect(alone.y).toBeCloseTo(-body / 2 + out, 12);
+    expect(solidGap(blocker, alone.x, alone.y, body)).toBeLessThan(0);
+    // The line itself crosses the first solid only.
+    expect(crosses(solid(2, blocker), from, to)).toBe(false);
+    for (const list of [[solid(1, rock), solid(2, blocker)], [solid(2, blocker), solid(1, rock)]]) {
+      const place = wayRound(list, from, to, body, clear);
+      expect(place).not.toBe(to);
+      for (const s of list) expect(solidGap(s.shape, place.x, place.y, body), `solid ${s.id}`).toBeGreaterThanOrEqual(0);
+      expect(place.y).toBeCloseTo(-body / 2 - out, 12);
+    }
+    // Where neither side is free he takes the shorter, as before: he is no worse off than he was.
+    const both = [solid(1, rock), solid(2, blocker), solid(3, circle(0, -body / 2 - out, small))];
+    expect(wayRound(both, from, to, body, clear)).toEqual(alone);
   }, LOOP_MS);
 });
 

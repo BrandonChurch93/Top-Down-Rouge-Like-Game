@@ -2,6 +2,232 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 1:49 PM MT: the word `hold` gains `over` and `asked` (the ledger's rev), the lines L3 and L4 measured on a scratch, la1 and land 1 whole on paper
+
+THE ORDERS. The lead, 12:37 PM MT: (1) the textures the page makes itself belong under the 300 MB line, as a
+row of the ledger measured by the played check; (2) no wait inside a ride; what is let go is what is never
+drawn while a ride goes; (3) L2 to L5 red first on a scratch, handed in with the mends under them, "never red
+on a branch that is handed in". The lead, 12:57 PM MT: I hold the pen of the word; one measure on paper, la1
+as it grows.
+
+THE WORD, agreed by the four owners by mail between 1:05 and 1:09 PM MT, my line to all four at 1:16 PM MT.
+The field `hold` on a pack's `sheets[]` rows and on a register's rows. `run` and `menus` as they were.
+- `over`: drawn only by a screen that stands over a loaded land while its ride neither goes nor stands still
+  (Victory, Defeat, and the kit's rows of OVER_A_RUN less the two save notices, which stay `run` by the kit's
+  builder's change). Let go at a land's load, loaded again AWAITED before the first frame of a screen that
+  names it, let go at the next `run`, held whenever the menus stand.
+- `asked`: the items' single pictures; in a ride the app's list, loaded before the ride's first frame.
+- Three states of the loader: `run`, `over`, `menus`. Whose: the list of the screens that ask `over` is the
+  kit's builder's, one exported function beside OVER_A_RUN (cut as `asksOver`, its mail of 1:19 PM MT); the
+  loader and the kept bytes the third screens' agent's; the ride's asked list and the awaited frame the
+  screens' builder's; `asked` on the items' pack the sheets' builder's.
+
+THE LEDGER'S REV (`src/app/doorways/picture-memory.mjs` and `.d.mts`, `held-together.mjs`, `stand-in-check.mjs`,
+`seams.json`, `pipeline/PICTURE-MEMORY.tsv`, the two tests; red first, one clause a test).
+- `OVER`, `ASKED`, `HOLDS = [run, over, menus, asked]`, `KEPT = [menus, over, asked]`.
+- The peak is the base, the pictures marked `over`, the pictures marked `asked`, the kept bytes of the three
+  let-go groups, and the heavier of the menus and a land. `over` and `asked` stand BESIDE a land (Defeat stands
+  over the land it was lost on), so the two words take nothing off the ledger's peak: they add the kept bytes.
+  Their gain is on the played line of a going ride, which the played check holds.
+- A word on a land's sheet is a fault; a group without its word is a fault.
+- G3's pick 3 taken (the bytes of every single picture kept once fetched): the `asked` files count as kept.
+- MEASURED on today's packs (no pack carries the words yet): 255 pictures, peak 269.8 MB of 300, unmoved.
+- MEASURED, a probe with the kit's own words of agent/world-kit f36aaf19 and `asked` laid on the items' rows:
+  no fault; over 35 files 27.7 MB; asked 54 files 35.4 MB; the base 88.4 MB; kept 12.1 MB and the items'
+  3.4 MB; peak 277.8 MB of 300. The kit's builder, 1:19 PM MT, on its c3d54c58 with this rev merged: PASS,
+  274.4 MB (STATED by it; the same number as my probe before `asked`).
+- Moves no stored ride and no MANIFEST.
+
+MEASURED on 236a9d36bca76c9c6d4c3c9164900aa9353dd1ae (agent/packs over origin/trial/t39 0592589f; the code of
+this hand-in; the commit above it holds this report only):
+- `npx tsc --noEmit` exit 0; `npm run build` exit 0 (on 0b5f157ab, the rev under it; 236a9d36 moves the
+  ledger's module, its test and the tsv only); my quick list 19 files, 108 passed, 0 failed.
+- `npm run seams` 7 of 7 PASS, 398.1 s, 1:07:12 to 1:13:51 PM MT (on 0b5f157ab; the played check reads the
+  ledger's rows, and 236a9d36 moves none of them: STATED so, not played again).
+- THE WHOLE RUN, `nice -n 15 npm test`, 1:15:51 to 1:49:12 PM MT: 985 files, 984 passed, 1 failed; 14,684
+  tests passed, 5 failed, 56 skipped, 13 todo, 6 expected fail. The red file is tests/bots/bar-view.test.ts,
+  5 of 17, the KNOWN one of the lead's mail (not mine; this rev touches nothing of tests/bots). No time-limit
+  red. BESIDE IT, said as it was: no build, no test, no browser; I read text (git show, rg, sed) and ran six
+  sums by `node -e` over the pack's json, a second or less each, for the paper measures below. If that is a
+  run worked beside, it is the lead's to throw away; both its times are named above.
+
+THE LINES ON THE SCRATCH (`/tmp/o619`, local branch `scratch/o619-lines`, never pushed; on trial/t39 0592589f
+without the word's rev; alone, the software card).
+- `tests/doorways/page-made.mjs`: what the page made itself of a snapshot, judged apart from the files' rows.
+- L3 "the page never holds more than the ledger's peak says", L4 "the textures the page makes itself are no
+  more in a ride after the screens were shown than in a ride from the Title".
+- MEASURED 12:44:19 to 12:48:36 PM MT: L3 red in three windows: wide 271.5, iPad 275.1, sideways phone
+  265.5 MB against 262.3 MB (the ledger's 269.8 less the 7.5 kept); green on the upright phone, 243.3 MB.
+  L4 red in four: wide 33.1 MB in 240 textures against 3.8 in 23; iPad 53.9 in 188 against 9.7 in 22; upright
+  33.6 in 136 against 6.6 in 22; sideways 55.7 in 155 against 6.6 in 22.
+- CORRECTION OF MINE: my entry of 12:35 PM MT and my mail of 12:37 PM MT said L3 was "RED TODAY in all four
+  windows". MEASURED: red in three, green on the upright phone.
+- The ledger's page row (`pipeline/PICTURE-MEMORY.page.json`, written by the played check with `--write`):
+  with the row the ledger reads 325.6 MB of 300, FAIL (the base 151.5, kept 7.5, the page 55.7, LA1 110.8).
+  So the row and L3, L4 are handed in with the mends under them, not before: red until the words' pool lands.
+- L2 and L5: not written; they wait for the owners' revs (the loader's `hold`, `kit.words?.()`).
+
+LA1 AND LAND 1 WHOLE, on paper (my mail to the lead of 1:20 PM MT; read from `public/assets/la1/pack.json`,
+`src/data/rosters.json`, `levels.json` and the plan's table of drawn lengths in `src/data/plan-tables`).
+- TODAY, MEASURED: memoryBytes 110,824,592 B; three sheets; 1,257 frames; frame pixels 90.1 MB; fill 0.813.
+  Frame pixels by part, MB: floor 10.4, walls 10.4, props 0.5; Boar Raider 0.6 (69 frames), its elite 8.6
+  (202); Gargoyle Hound 0.7 (69), its elite 5.9 (202); the Captain 9.1 (168); the giants 12.5, 10.8, 7.9
+  (105, 99, 111 frames); the Ogre 12.6 (159).
+- By layer, MEASURED: body, edge and flash are a third each of a regular, a giant and the boss; an elite
+  form's 14.5 MB (two forms) is body 2.9, edge 3.0, flash 2.9, head 0.5, nohead 2.5, flash-head 0.4,
+  flash-nohead 2.3.
+- FORECAST (a model, not a measure): a body's frame pixels = its frames x the share of its square the Boar
+  Raider's keys fill (0.79) x (drawn length x the pack's scale) squared x 4. Eight regulars more 10.7 MB;
+  eight elite forms more 46.9 to 68.5; the Houndmaster 9.1 (168 frames STATED by the lead); five bosses 63.0
+  (the Ogre's count, theirs UNKNOWN); the lord 17.9 to 26.8 (UNKNOWN). Land 1 whole as sheets at today's fill:
+  293 to 330 MB.
+- By level (only a level's bosses, giants and lord loaded): a level from 6 on 186 to 212 MB, level 10 205 to
+  230; beside the 167.0 MB the ledger counts beside a land, 353 to 397 MB of 300. A level may weigh 133 MB to
+  hold 300. The elite forms weigh most and cannot go by level. A flash made on the card would take near a
+  third off every body. NOT MEASURED: the stronger forms and the tougher tier, if painted as frames.
+
+A FAULT OF MINE: my reply to the kit's builder at about 1:03 PM MT was stamped "1:10 PM MT (clock read)"; I
+had not read the clock for it. The times of this entry are read.
+
+## Dec 4, 2026, 12:35 PM MT: what a ride holds that it does not draw (the lead's three questions on row O619); lines, no code
+
+THE LEAD, 12:16 PM MT (its mail came 12:14 PM by my clock): the line stays 300 MB, its tripwire 290 MB on the
+iPad's played line; my pick (groups by level) is not taken now; what gives first is "(a) the menus' pictures
+let go at a land's load and loaded again, awaited, before a menu shows (the forecast: about 134 MB of the
+kit's pictures are held through a ride that never shows them)"; asked of me by 1:30 PM MT, lines and no code:
+(i) where (a) stands on the trial's head, what of the base a ride never draws, what is left to build and
+whose; (ii) the time the menus' pictures take to load again; (iii) my check's line for it.
+ALL BELOW on a scratch of origin/trial/t39 0592589f (detached, never pushed, node_modules a real folder, built
+there), 12:17 to 12:35 PM MT; the probes are files under /tmp, none committed. Megabytes
+are the ledger's (a million bytes).
+
+(i) WHERE (a) STANDS.
+BUILT AND GREEN, for the pictures the kit's register marks `menus` (55 files, 28.2 MB): let go at a land's
+load, loaded again from kept bytes and awaited before the menu's first frame. MEASURED on the head: the
+stand-in check 54 PASS, 0 FAIL (12:17 to 12:19 PM MT); 0 textures of the menus' own sizes held in a ride.
+THE 134 MB ARE NOT THOSE PICTURES. MEASURED (tests/doorways/picture-memory-check.mjs, exit 0, 12:20 to 12:24 PM
+MT; its record out/work/picture-memory/peak.json read by the textures' sizes): a ride from the Title against a
+ride begun after every screen's first moment was shown:
+  iPad 141.3 against 275.1 MB (133.8 more); wide 135.7 against 271.5 (135.8); phone upright 138.2 against 243.3
+  (105.1); phone sideways 138.1 against 265.5 (127.4).
+The iPad's 133.8 MB more, by what they are (told by sizes; 1.0 MB not told apart):
+  - 74.1 MB: pictures of the kit marked `run` (5.7 MB of them in the ride from the Title, 79.8 MB after the
+    screens were shown). They are `run` by rule: a screen that can stand while a land is loaded names them.
+  - 15.5 MB: the items' single pictures (1 picture in the ride from the Title, 27 of the 54 after). READ:
+    src/ui/paint.ts, `ask`: "a picture asked for is kept from then on, through a ride and after it" (a PICK
+    there, with the ledger's worst case).
+  - 43.2 MB: textures the page makes itself, in sizes of powers of two (9.7 MB in the ride from the Title, 52.9
+    MB in 188 textures after; wide 30.6, upright 33.6, sideways 55.7 MB). READ, not proven: the words' textures
+    (the canvas library's Text; the painter keeps words in a pool, src/ui/paint.ts l.614, emptied at l.966).
+    THESE ARE IN NO LEDGER: the ledger counts the pictures under public/ alone.
+WHAT OF THE BASE A RIDE NEVER DRAWS, by the ledger (all loaded, the worst case). The base, 151.5 MB, is: the
+kit's pictures marked `run` 100.2 MB (136 files), the items 35.4 MB (54 files), the common sheet 14.4 MB, the
+app's icons 1.5 MB (6 files). The kit's 100.2 MB by the first kind of screen that names a picture (the
+register's own reading, `holdsOf` of pipeline/art/ui_kit.mjs, run by a probe; the four kinds are MY sorting of
+the screens, not the kit's):
+  1. screens no press stops the ride for (HUD, the lesson, the banners, the boss bar and warning, after a
+     revive, controller lost): 80 files, 51.4 MB (the HUD's own 7.7 MB; the lesson's 29.6; controller lost 20.2).
+  2. screens the ride stands still under (Level up, the chest, Pause and its prompts, evolution, fusion, the
+     revive prompt): 12 files more, 15.5 MB.
+  3. screens of a ride that is over (Victory, Defeat, Mount won, Upgrades and its two prompts): 32 files more,
+     23.4 MB.
+  4. screens behind Pause (Settings, Remap keys, Credits, the save notices): 8 files more, 7.8 MB.
+  5. built into a control alone: 4 files, 2.0 MB.
+So a ride that is going draws at most kinds 1, 2 and 5 of the kit (68.9 MB), the common sheet and the items it
+carries. NEVER DRAWN WHILE THE RIDE GOES: kinds 3 and 4, 31.2 MB, and the items the run does not carry (35.4
+MB less those; how many a run carries is the data's, not typed here): up to 66.6 MB of the ledger's base.
+ON THE iPad's PLAYED LINE (what stands on the card): kinds 3 and 4 hold 27.3 MB, the items 15.5 MB more than
+a ride needs, the page's own textures 43.2 MB more: 86.0 MB could go with no wait inside a ride; the line would
+read about 189 MB with today's pack (a sum of mine from the measures). Kind 2 (6.1 MB on the card there) goes
+only with a wait before Level up or Pause shows; kind 1's pictures not yet drawn (37.5 MB there: the lesson,
+controller lost, the boss bar) go only if a picture is loaded at its screen's first showing. The whole 134 MB
+is reached only that last way.
+ONE MORE MEASURE: the canvas library lets a texture go by itself when it was not drawn for a minute (READ:
+pixi.js 8.23.0, GCSystem, on by default, one minute, looked at every 30 s; src/ names no setting of it).
+MEASURED (a probe: the stand-in check's road with a ride left standing 105 s, the iPad's window, 12:30 to
+12:34 PM MT): 161.1 MB fell to 158.8 MB after 90 s, and in the second ride 173.0 to 166.2 MB. So it gives
+back, late and little on that road; the peak stands at the ride's beginning, before it. NOT MEASURED with every
+screen shown first.
+WHAT IS LEFT TO BUILD, AND WHOSE:
+  - the word on each picture (which are let go at a land's load): the kit's builder (`holdsOf` and OVER_A_RUN
+    of pipeline/art/ui_kit.mjs; today two words, `run` and `menus`). Kinds 3 and 4 want a word of their own or
+    the word `menus` with the rule that they are loaded again, awaited, when the ride is over or Settings opens.
+  - the loader: the third screens' agent (src/ui/paint.ts: `hold`, `heldIn`; `ask`'s PICK for the items; the
+    words' pool) and the canvas library's own pool of textures.
+  - the call and the awaited frame: the screens' agent (src/app/game.ts asks the menus' hold only where no run
+    stands; Defeat, Victory, Mount won and Settings stand OVER a run, so their hold is a new call, awaited as
+    the Main menu's is).
+  - the items' word in public/assets/items/pack.json: the sheets' builder (the ledger reads the word from a
+    pack's field alone).
+  - the ledger and the played checks: mine (below).
+(ii) THE TIME TO LOAD AGAIN, MEASURED on the built page, headless Chromium, the software card, 2 cores:
+  - the stand-in check as it is (the network slowed to 1.6 Mbit/s and 150 ms, the cache off, no file asked
+    again): from the press of Main menu on the Defeat screen to the Main menu's first painted frame, first and
+    second ride: iPad 1,963 and 1,286 ms; phone sideways 1,824 and 1,369; phone upright 1,688 and 1,127; wide
+    1,400 and 964. The iPad's is the slowest. No stand-in in any frame; the frame before stays.
+  - the same with the page's own thread slowed four times (Chrome's emulation; a probe), the iPad: 2,034 and
+    1,666 ms. Three runs in all on the iPad: 1,963 / 1,286, 2,034 / 1,666, 1,976 / 1,436 ms.
+  - the frames on this card come 130 to 760 ms apart in that window, so the wait itself is no finer known than
+    one or two frames: the hold was seen waited for in 1 frame of each ride.
+  - a probe of the making alone (createImageBitmap of bytes in hand, the iPad's window, all files of a group at
+    once, three times): the menus' 55 files (28.2 MB) in 72 to 112 ms; the kit's 136 `run` files (100.2 MB) in
+    272 to 359 ms; the items' 54 files (35.4 MB) in 134 to 198 ms; with the thread slowed four times 237 to
+    311, 521 to 736 and 188 to 325 ms. A browser may put the unpacking off until a picture is first drawn, so
+    the played time above is the one to hold.
+  UNKNOWN: a real card, a phone, Safari.
+(iii) THE CHECK'S LINES FOR IT (proposed; each is red on the head today where said, so (a) can be cut red first):
+  L1, the ledger (src/app/doorways/picture-memory.mjs, mine): no new rule, the peak stays the base, the kept
+     bytes and the HEAVIER of what is let go and a land. What moves is which pictures carry the word: with
+     kinds 3 and 4 and the items let go, the base reads about 85 MB and the let-go group about 95 MB (sums of
+     mine). If a third word comes, the ledger takes it as one more group that is never held with a land.
+  L2, played, each window (tests/doorways/picture-memory-check.mjs): every screen's first moment shown, a ride
+     begun, the hold answered: NO TEXTURE of a size that only the let-go pictures have is held (today's line for
+     the 55, widened by the word alone). Red today once the word is widened.
+  L3, played, each window, NEW: a ride begun after the screens were shown holds no more than a ride from the
+     Title by more than the pictures the ledger says a ride holds beside the land (the base). RED TODAY in all
+     four windows by the page's own textures and the items.
+  L4, played, NEW: the textures the page makes itself, in a ride after the screens were shown, are no more
+     bytes than in a ride from the Title. RED TODAY (iPad 52.9 against 9.7 MB). It is the only line that would
+     see them; no ledger does.
+  L5, the other turn (tests/doorways/stand-in-check.mjs, as today, the count widened by the word): after the
+     ride the let-go pictures stand again before the screen's first frame, no stand-in, the frame before kept,
+     no file asked again; and line 6 as today (never both held). For a screen over a run that is over (Defeat,
+     Victory) the same three lines on that screen: NEW, and it needs a road the check can walk (Defeat it has).
+  L6, a measure and no line: the time from the press to the first frame, printed a window and a ride.
+  The tripwire (290 MB on the iPad's played line) is the lead's; the check's own line stays the plan's 300 MB.
+NOT DONE, by the order: no code. PICKS: 0.
+
+## Dec 4, 2026, 12:08 PM MT: the larger trial's head played; the picture memory stands 24.9 MB under the line there
+
+THE LEAD, 11:58 AM MT: the larger trial runs a second pass (one red file, the riders'); the base of the next
+round is origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e; who holds a hand-in for the round after
+merges it now. I HOLD NONE: PACKS fb984866 is in that head (MEASURED by ancestry) and no code is in hand since;
+no path of tests/doorways, tests/packs, src/app/doorways, src/packs or tools/store-seams.tsv differs between
+fb984866 and the head (MEASURED by diff). So nothing is merged into agent/packs.
+PLAYED on a scratch of the head (0592589f itself, detached, never pushed; node_modules a real folder of its
+own, a copy; the build made there), alone, 12:00:21 to 12:07:40 PM MT: tsc 0; the quick list 19 files, 106
+tests passed, 0 failed; build 0; `npm run seams` 7 commands, 7 passed, 0 failed, 401.4 s (lost-context 48.5 s,
+21 PASS; picture-memory 257.1 s; stand-in 81.0 s, 54 PASS, 0 FAIL, 0 frames of 30 and 34 held the menus'
+pictures and a land's together in the wide window). No whole run made (the lead's is running).
+THE PICTURE MEMORY ON THAT HEAD (row O619), MEASURED:
+- the ledger made there (`node src/app/doorways/picture-memory.mjs`; the file as committed, nothing moved): 255
+  pictures, peak 269.8 MB of 300 MB (the base 151.5 MB, the kept bytes 7.5 MB, LA1 110.8 MB in three sheets:
+  4096 by 3976, 4096 by 2496, 1094 by 1094). On main c4e49921: 240 pictures, 219.1 MB (the base 140.3 MB, LA1
+  71.2 MB in two sheets). So the trial adds 50.7 MB: 39.6 MB to LA1 and 11.2 MB to the base (the pack is the
+  sheets' 11dc7aed, by the file's own last commit).
+- the played page, every menu shown and a ride then begun (tests/doorways/picture-memory-check.mjs, the page's
+  own count): wide 271.5 MB, iPad 275.1 MB, phone upright 243.3 MB, phone sideways 265.5 MB (on main c4e49921,
+  10:31 AM MT: 228.5, 232.5, 200.5, 223.0 MB). All four lines PASS.
+- THE ROOM LEFT: 30.2 MB by the ledger (its check is npm test's), 24.9 MB on the iPad's played line (seam 8's
+  first command). 24.9 MB is one sheet of 4096 by 1593 px, or a square of 2554 px (a sum of mine from the
+  measures). A sheet of 4096 by 2496 px, as the trial's second one, is 39.0 MB: more than the room.
+WHAT FOLLOWS, not mine to rule: the next pack of land 1 (the lead's order of 11:58 AM MT to the sheets'
+builder) turns the ledger's check or the iPad's line red if it adds more than that to LA1 or to the base. The
+two heavy parts are the base (151.5 MB: the kit's pictures, each held from its first showing on and never let
+go, as row O619 says since Dec 3) and LA1 as ONE group for the whole land. Told to the lead and to the sheets'
+builder at this hour. UNKNOWN: what the next pack weighs; a real card; a phone.
+PICKS: 0.
+
 ## Dec 4, 2026, 10:38 AM MT: the gates landed; main c4e49921 merged; the final sha for the larger trial
 
 THE LEAD, 10:30 AM MT: the gates are landed, main c4e49921194f085fe13acf34129f40f56903ac34; the larger trial's
