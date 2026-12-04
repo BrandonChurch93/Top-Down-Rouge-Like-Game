@@ -248,8 +248,8 @@ export interface WorldItem {
    * lane of a run that is live is given from the cut behind the body that runs it to its far end: a round
    * lane's first end moves; a square lane is the rectangle from the cut to its far flat end, said the same
    * way, and where nothing is left it is the far end's middle with `size` 0 and `size2` 0.
-   * A hazard with no footprint whose shape that hurts is a box is laid as a lane in the same way: `shape`
-   * capsule, `size2` and `angle` as above.
+   * A hazard with no footprint whose shape that hurts is a box is laid as a lane in the same way: its look's
+   * shape capsule (`look`, `capsule.<class>`), `size2` and `angle` as above.
    * (A hazard's box is said by its two ends; a weapon's box, kind shape, by its middle and the middle of one
    * short side: see `shape`.)
    */
