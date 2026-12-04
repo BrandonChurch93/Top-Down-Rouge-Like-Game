@@ -3,11 +3,15 @@
 // Every expected number is read from the data (src/data/, src/data/plan-tables/); none is typed here.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture } from '../../../src/sim/contract/index';
 import { rider, speedShareOfTilt } from '../../../src/sim/rider/index';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const DATA = join(import.meta.dirname, '..', '..', '..', 'src', 'data');
 interface Table { header: string[]; id: string; rows: string[][] }

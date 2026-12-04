@@ -2,6 +2,67 @@
 
 Newest on top. Branch `agent/packs`. Times are Mountain Time, read by `TZ=America/Boise date`.
 
+## Dec 4, 2026, 1:32 AM MT: T37 landed; main 43ae4af6 merged; O732's row and the named limits for t38
+
+MERGED: origin/main 43ae4af65b8599bed82c3db995d1442215cdc460 (T37 landed, the lead 1:22 AM MT) into agent/packs,
+merge 585a263a25a12a676d75a91ebe910350d1492adc, no conflict (tools/store-seams.tsv merged by git, no side
+picked). The turned lost-context check (c5e9c72e) is on main with it. What this branch holds over main:
+tools/store-seams.tsv (seam 8's second command, the stand-in check, O732's row), src/app/doorways/seams.json
+(seam 8's words), this file, and the named limits below. It touches none of the files the landing made anew.
+MEASURED on 585a263a, 1:21 AM MT: tsc 0; the quick list (tests/doorways, tests/packs, tests/tools/seams.test.ts,
+tests/engine-math.test.ts, tests/no-clock.test.ts) 16 files, 98 tests passed, 0 failed; `npm run build` exit 0;
+the ledger made anew, the same to the byte: 233 pictures, peak 218.0 MB of 300 MB (base 139.6 MB, kept 7.1 MB,
+LA1 71.3 MB; the menus 54 pictures, 27.1 MB). SIGHT: the peak was 182.0 MB before this landing; 82.0 MB are left
+under the danger line.
+MEASURED on 585a263a's built tree, 1:22 to 1:28 AM MT: `npm run seams` PASS, 7 commands, 7 passed, 0 failed, 0
+not built, 404.1 s: the picture check 244.6 s, the stand-in check 84.9 s, the lost-context check 50.5 s, the
+context page check 15.4 s, the hidden page check 7.2 s, hostcheck 1.3 s, touch wordings 0.1 s. NOT ALONE: I
+edited test files beside this run (no other run beside it), so its times are a loaded machine's. The stand-in
+check has now been timed at 73.0 to 84.9 s; what its row adds to the gate is that.
+RULE (1) OF T37 (a test's limit is a named number of its own), on my folders, in this rev:
+- 240,000 ms (`RIDE_MS`), the tests that step the real core: tests/packs/wired-door.test.ts (its 4 tests),
+  tests/doorways/phone.test.ts (M12.4).
+- 60,000 ms (`READ_MS`), the tests that read pictures, a pack or a carried file: tests/doorways/picture-memory
+  .test.ts (7 tests), tests/doorways/rights.test.ts (4 tests), each by the test's own third argument; and by the
+  file's own `vi.setConfig({ testTimeout: READ_MS })`: tests/doorways/app-wordings.test.ts, tests/packs/bind,
+  preview, rules, save-ids, settings-row, states, store-preview .test.ts (tests/packs/helpers.ts reads the packs'
+  composed layouts for them).
+- tests/packs/off-build.test.ts had its named limits already (MINUTE_MS, 2 * MINUTE_MS).
+- NOT MINE, not touched: tests/tools/seams.test.ts (the tools' file, main 88382177) reads tools/store-seams.tsv
+  and stands on vitest's default; a row for its owner.
+- No expect moved, no assertion loosened: only limits and their names were added. The two other tests of
+  tests/doorways/phone.test.ts neither step the core nor read a file and stand as they were.
+MEASURED on the rev with the limits (the sha is in the mail of 1:3x AM MT and in git log), 1:31 AM MT: tsc 0;
+the quick list 16 files, 98 tests passed, 0 failed; `node src/app/doorways/picture-memory.mjs --check` exit 0.
+STATED (before the landing, on bd8b16a9 = c5e9c72e + the row): whole run, niced, alone, 10:27 to 10:48 PM MT
+Dec 3: 778 files passed, 0 failed; 11,719 passed, 51 skipped, 9 todo, 1 expected fail. No whole run was made on
+the merge by 1:32 AM MT: the rev touches no file the landing made anew.
+CORRECTION kept: my 10:20 PM MT mail said the stand-in check takes "73 to 81 s"; no 81 was timed then.
+PICKS: 0.
+NOT DONE: O359's remainder (the peak on the measurement's results screen; waits on a screen of Phase 5, owner
+not named); the self-pause probe is in no list; real card and phone UNKNOWN.
+
+## Dec 3, 2026, 10:50 PM MT: the turned check handed in for t37; O732's row cut for t38
+
+HANDED IN, 10:20 PM MT, in t37's list (the lead, 10:28 PM MT): PACKS c5e9c72e4a078abde9ccc43c6b41f84c653e10fb =
+e3a84007 + main 36e6bd11 (T36 landed; merge d91eec5f) + the screens' rev H 69ef419d (merge c5e9c72e), both with
+no conflict. MEASURED on it, niced, alone, 9:57 to 10:19 PM MT: `npm test` exit 0: 778 test files passed, 0
+failed; 11,719 tests passed, 51 skipped, 9 todo, 1 expected fail; tsc 0; build exit 0; the turned lost-context
+check on its built page 21 PASS, 0 FAIL (9:57 PM MT); the ledger made anew, the same to the byte.
+O732'S ROW, bd8b16a9ebe7b5b804e36f0caf73837daece2ea0 (c5e9c72e + one row and words): tools/store-seams.tsv
+holds a second command for seam 8, `node tests/doorways/stand-in-check.mjs` (the lead's ruling of 5:49 PM MT:
+cut from the main that holds the screens' cure; it is on main with T36, by the mapper's OWED 41). Seam 8's
+words and proofs in src/app/doorways/seams.json name it.
+MEASURED on bd8b16a9's tree, 10:20 to 10:26 PM MT: `npm run seams` PASS, 7 of 7 commands, 0 failed, 0 not
+built, 379.0 s (the stand-in check exit code 0 in 76.0 s; the lost-context check 53.8 s; the picture check
+236.1 s). WHAT THE ROW ADDS TO THE GATE: 76 s here (73 and 74 s in the runs timed at 5:00 to 5:06 PM MT). My mail of
+10:20 PM MT said "73 to 81 s": the 81 was no timed run, and is taken back here.
+MEASURED on bd8b16a9, niced, alone, 10:27 to 10:48 PM MT: `npm test` exit 0: 778 test files passed, 0 failed;
+11,719 tests passed, 51 skipped, 9 todo, 1 expected fail; tsc 0.
+NOT HANDED IN YET: by the lead's rule of 10:28 PM MT the hand-in for t38 is on the landed main of t37: merge
+it, the whole run, then the mail. ON MAIN 36e6bd11 ALONE the row is UNMEASURED by me: bd8b16a9 holds the
+screens' rev H beside it; the cure itself (rev B inside rev E) is on main by the mapper's ancestry.
+
 ## Dec 3, 2026, 8:57 PM MT: the lost-context check turned (O816), over the screens' rev F; O359 and O619 read
 
 THE ORDER (the lead, 6:03 and 8:26 PM MT): the build's going-on at a lost context is a fault by the plan
