@@ -1,11 +1,21 @@
 // The bed of the enemies' tests: the contract's fixture with the real enemies module, a stub for every other,
 // and doubles that note what the enemies ask of the field, the chests and the boss.
+import { vi } from 'vitest';
 import { enemyCards, proseNumbers } from '../../../src/data/index';
 import type { EnemyCard } from '../../../src/data/index';
 import { makeFixture, stubModules } from '../../../src/sim/contract/index';
 import type { DataId, Enemy, EnemyForm, EnemyHit, Fixture, Hazard, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { eliteSlots, taughtBodies } from '../../../src/sim/director/index';
 import { attacking, enemies } from '../../../src/sim/enemies/index';
+
+/**
+ * The time limit of one test that rides this bed, in milliseconds: a limit of the test's own and no number
+ * of the game (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real
+ * loop ...; none stands on vitest's own 5,000"). Every test file that imports this bed takes it; a test
+ * that names a longer one of its own keeps that.
+ */
+export const RIDE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: RIDE_LIMIT_MS });
 
 export interface Calls {
   drops: { id: number; credit: boolean }[];
