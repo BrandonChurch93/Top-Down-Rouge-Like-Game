@@ -45,7 +45,7 @@ describe('the solid props of a level\'s scene', () => {
     expect(half + half + long.r + long.r).toBeCloseTo(proseNumber('prop_long_length_L'), 12);
   });
 
-  it('lists every solid near the view once, where the rules hold it, under every mark of a danger and every body, in each window of Phase 1', () => {
+  it('lists every solid near the view once, where the rules hold it, over every mark of a danger on the ground and under the knight, in each window of Phase 1', () => {
     for (const n of PHASE_1_WINDOWS) {
       const dev = demoScene(aspectOf(n));
       const state = dev.state;
@@ -69,12 +69,16 @@ describe('the solid props of a level\'s scene', () => {
           if (so.shape.kind === 'capsule') expect(it).toMatchObject({ x2: so.shape.hx, y2: so.shape.hy });
           else expect(it).toMatchObject({ x2: 0, y2: 0 });
         }
-        // After the ground and before everything that is no solid.
+        // A solid that stands lies among the bodies by its ground anchor (R93; solid-anchor.test.ts holds the
+        // order among them): after every mark of a danger that lies on the ground, before the knight.
         const first = list.findIndex((it) => it.kind === 'solid');
         const lastSolid = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === 'solid');
-        expect(list.slice(0, first).map((it) => it.kind)).toEqual(['ground']);
-        expect(lastSolid - first + 1).toBe(solids.length);
-        for (const kind of ['warning', 'hazard', 'enemy', 'rider'] as const) expect(list.findIndex((it) => it.kind === kind)).toBeGreaterThan(lastSolid);
+        for (const kind of ['warning', 'hazard'] as const) {
+          const last = list.length - 1 - [...list].reverse().findIndex((it) => it.kind === kind);
+          expect(last, kind).toBeLessThan(list.length);
+          expect(last, kind).toBeLessThan(first);
+        }
+        expect(list.findIndex((it) => it.kind === 'rider')).toBeGreaterThan(lastSolid);
       }
     }
   });
