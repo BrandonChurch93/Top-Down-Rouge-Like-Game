@@ -3,6 +3,51 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## O95: THE ROWS OF THE MODEL'S WAY ON THE REAL MODULES, LA1.1, 20 SEEDS A RIDER (Dec 3, 2026, 11:21 PM MT)
+
+MEASURED, 10:50 to 11:20 PM, on agent/riders 5db68035 (its src/ is main's of t36's landing: `git rev-parse
+HEAD:src` 07df6e6c, as 36e6bd11 and bced987f), three riders side by side at nice 15, each
+`node bots/run.mjs --level LA1.1 --seeds 20 --rider R --model-way --out out/work/bots/modelway-R.md`: exit 0
+three times, "PASS 40 of 40 rides reached an end without error" each (120 rides; 1,798.9 s, 1,795.9 s and
+1,630.7 s of wall time). No table of the gate is made by it and none is committed (the three files stay under
+out/). The rows of the real way in these files equal t36's table (the same src/): a check, not a new measure.
+The model's way is `RunStart.modelWay`: the rules waive a hit by a draw (ruling O10; the switch is off unless
+asked). Both rows of each reading, the real way first (ruling O15):
+
+| Reading (BALANCE.md line) | none, real | none, model's way | all, real | all, model's way |
+| --- | --- | --- | --- | --- |
+| Clear rate (l.45) | 90% (18 clear, 2 deaths) | 100% (20 clear) | 100% | 100% |
+| Health lost a minute (l.51) | 12.7%, not met | 3.8%, not met | 1.7%, not met | 0.4%, not met |
+| Worst single minute (l.52) | 39.2%, not met | 15%, not met | 10%, met | 3.6%, met |
+| First evolution (l.53) | 5.0 min | 5.0 min | 3.2 min, not met | 3.2 min, not met |
+| Cards a clear (l.54) | 25 | 25.5 | 31, met | 31, met |
+| Middle boss (l.56) | 34.5 s | 38.0 s | 12.3 s, not met | 14.1 s, not met |
+| Last boss (l.57) | 24.0 s | 24 s | 13.9 s, at the edge | 14.7 s, at the edge |
+| First card (l.59) | 9.0 s | 9.0 s | 7.1 s, at the edge | 6.8 s, at the edge |
+| First chest (l.60) | 300 s | 268.5 s | 134.3 s | 139.2 s |
+
+The rider `expected` reads as `none` in every row on this level, in both ways (his own readings: health lost a
+minute and worst minute "at the edge" on the real way, "not met" on the model's way; middle boss met in both).
+
+Attacks really avoided, by kind (ruling O10), attacks met, hits landed, share really avoided:
+
+| Rider, way | contact | tell | boss | The model's shares |
+| --- | --- | --- | --- | --- |
+| none, real | 21,459 met, 316 hits, 98.5% | 507, 11, 97.8% | 332, 61, 81.6% | 0.8, 0.85, 0.86 |
+| none, model's way | 23,338 met, 102 hits, 99.6% | 527, 9, 98.3% | 386, 28, 92.7% | the same |
+| all, real | 12,209 met, 71 hits, 99.4% | 290, 11, 96.2% | 146, 41, 71.9% | the same |
+| all, model's way | 12,279 met, 7 hits, 99.9% | 284, 2, 99.3% | 152, 18, 88.2% | the same |
+
+WHAT IT SAYS (STATED, read from the rows and the code): in the model's way the rider reacts to all he sees
+and draws nothing of his own (bots/policy.ts l.129, a PICK that stands), and the rules waive a hit that would
+land by the model's share for its kind (src/sim/rider/index.ts l.1113): both act, so fewer hits land than on
+the real way, and health lost goes farther UNDER the band, not into it (none 12.7% to 3.8% against 25 to 40,
+the model's own 15.4; all 1.7% to 0.4% against 5 to 30, the model's own 4.6). On the real way the really
+avoided shares already stand above the model's for contact and tell, and under it for a boss's attacks alone
+(all: 71.9% against 0.86). So the model's way does not explain the readings under the band; what does is
+UNKNOWN to me. No lever is pulled: no number of BALANCE.md moves on a table of one level (the lead, 4:24 PM).
+LEFT of O95: 300 seeds (after the table by level, the lead's word of 10:33 PM); the rider who skips the Revive.
+
 ## T37's HAND-IN OVER MAIN 36e6bd11; THE AIM THAT KEPT EVERY SHOT FROM THE BOSS (Dec 3, 2026, 10:20 PM MT)
 
 THE HAND-IN: agent/riders 9fdbdcc68ea5ab0a126e07d7b5685a78cdf87af9 = ddb1b4b9 merged with main 36e6bd11 (t36
