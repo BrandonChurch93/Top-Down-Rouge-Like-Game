@@ -1,205 +1,928 @@
 {
- "tree": "TREE: 3666f1fb71921c23eab68964bf5083929cbc4088, no uncommitted file of src/ or assets-src/",
+ "tree": "TREE: 3816d9f4ebe4a16eff2a75429b82c40a2b2d2dfb, no uncommitted file of src/ or assets-src/",
  "seed": 20261202,
- "window": "wide",
+ "windows": [
+  "wide",
+  "ipad",
+  "phoneUpright",
+  "phoneSideways"
+ ],
  "words": [
   "on",
   "reduced",
   "off"
  ],
- "faintOf255": 2,
- "tint": {
-  "rgb": "#141516",
+ "capShareOfOn": 0.5,
+ "seenOf255": 15,
+ "laidAgainstDrawnOf255": 2.0,
+ "reduced": {
+  "rgb": "#FFFFFF",
   "alphaPct": 35
+ },
+ "floors": {
+  "wide": {
+   "palest": {
+    "file": "out/work/bodies/rim-floors/floor-palest-wide.png",
+    "land": "LA5",
+    "picture": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+    "place": [
+     0.5,
+     0.38
+    ],
+    "luminance": 0.4385250110894028,
+    "pxPerL": 80,
+    "sidePx": 272,
+    "pictureWidthL": 24.0
+   },
+   "darkest": {
+    "file": "out/work/bodies/rim-floors/floor-darkest-wide.png",
+    "land": "LA2",
+    "picture": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+    "place": [
+     0.34,
+     0.52
+    ],
+    "luminance": 0.0700402989750984,
+    "pxPerL": 80,
+    "sidePx": 272,
+    "pictureWidthL": 24.0
+   }
+  },
+  "ipad": {
+   "palest": {
+    "file": "out/work/bodies/rim-floors/floor-palest-ipad.png",
+    "land": "LA5",
+    "picture": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+    "place": [
+     0.5,
+     0.38
+    ],
+    "luminance": 0.4385250110894028,
+    "pxPerL": 98.53444594169613,
+    "sidePx": 335,
+    "pictureWidthL": 24.0
+   },
+   "darkest": {
+    "file": "out/work/bodies/rim-floors/floor-darkest-ipad.png",
+    "land": "LA2",
+    "picture": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+    "place": [
+     0.34,
+     0.52
+    ],
+    "luminance": 0.0700402989750984,
+    "pxPerL": 98.53444594169613,
+    "sidePx": 335,
+    "pictureWidthL": 24.0
+   }
+  },
+  "phoneUpright": {
+   "palest": {
+    "file": "out/work/bodies/rim-floors/floor-palest-phoneUpright.png",
+    "land": "LA5",
+    "picture": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+    "place": [
+     0.5,
+     0.38
+    ],
+    "luminance": 0.4385250110894028,
+    "pxPerL": 96.44169222903548,
+    "sidePx": 328,
+    "pictureWidthL": 24.0
+   },
+   "darkest": {
+    "file": "out/work/bodies/rim-floors/floor-darkest-phoneUpright.png",
+    "land": "LA2",
+    "picture": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+    "place": [
+     0.34,
+     0.52
+    ],
+    "luminance": 0.0700402989750984,
+    "pxPerL": 96.44169222903548,
+    "sidePx": 328,
+    "pictureWidthL": 24.0
+   }
+  },
+  "phoneSideways": {
+   "palest": {
+    "file": "out/work/bodies/rim-floors/floor-palest-phoneSideways.png",
+    "land": "LA5",
+    "picture": "references/approved/Dusk Knight - Approved - LA5 - Land 5 Frostpeak Pass - 1672x941.png",
+    "place": [
+     0.5,
+     0.38
+    ],
+    "luminance": 0.4385250110894028,
+    "pxPerL": 96.44169222903547,
+    "sidePx": 328,
+    "pictureWidthL": 24.0
+   },
+   "darkest": {
+    "file": "out/work/bodies/rim-floors/floor-darkest-phoneSideways.png",
+    "land": "LA2",
+    "picture": "references/approved/Dusk Knight - Approved - LA2 - Land 2 Blackwood Weald - 1672x941.png",
+    "place": [
+     0.34,
+     0.52
+    ],
+    "luminance": 0.0700402989750984,
+    "pxPerL": 96.44169222903547,
+    "sidePx": 328,
+    "pictureWidthL": 24.0
+   }
+  }
  },
  "bodies": {
   "giant": {
-   "pxPerL": 80,
-   "figurePx": 16474,
-   "boxPx": 23616,
-   "figureWidePx": 144,
-   "figureHighPx": 164,
-   "on": {
-    "box": 86.07002314814815,
-    "figure": 123.38873376229209,
-    "touched": 148.5621254202602,
-    "touchedPx": 13682,
-    "seenPx": 11856,
-    "most": 255.0
-   },
-   "reduced": {
-    "box": -8.839515582655826,
-    "figure": -12.664056493059771,
-    "touched": -16.067990558292284,
-    "touchedPx": 12992,
-    "seenPx": 7547,
-    "most": 86.0
+   "part": "body-la1-giant-boar-raider",
+   "planLengthL": 1.85,
+   "windows": {
+    "wide": {
+     "pxPerL": 80,
+     "cameraZoom": 1,
+     "planLengthPx": 148.0,
+     "ownPx": 11954,
+     "ownWidePx": 133,
+     "ownHighPx": 143,
+     "grounds": {
+      "flat": {
+       "on": {
+        "own": 169.99818749651442,
+        "seenPx": 11808,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.32008811555407,
+        "seenPx": 11517,
+        "most": 97.0
+       },
+       "share": 0.3489454151784433
+      },
+      "palest": {
+       "on": {
+        "own": 170.07874630528136,
+        "seenPx": 11841,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.45393452679717,
+        "seenPx": 11641,
+        "most": 96.0
+       },
+       "share": 0.34956710240608696
+      },
+      "darkest": {
+       "on": {
+        "own": 170.0463443198929,
+        "seenPx": 11817,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.32446600858848,
+        "seenPx": 11604,
+        "most": 97.0
+       },
+       "share": 0.34887233974866694
+      }
+     }
+    },
+    "ipad": {
+     "pxPerL": 98.53444594169613,
+     "cameraZoom": 1,
+     "planLengthPx": 182.28872499213784,
+     "ownPx": 18113,
+     "ownWidePx": 164,
+     "ownHighPx": 176,
+     "grounds": {
+      "flat": {
+       "on": {
+        "own": 170.33066489997975,
+        "seenPx": 18012,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.50562211303116,
+        "seenPx": 17289,
+        "most": 133.0
+       },
+       "share": 0.3493535479825291
+      },
+      "palest": {
+       "on": {
+        "own": 171.11582841053388,
+        "seenPx": 18018,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.77761828520952,
+        "seenPx": 17374,
+        "most": 173.0
+       },
+       "share": 0.3493400864225931
+      },
+      "darkest": {
+       "on": {
+        "own": 170.38127311875448,
+        "seenPx": 17977,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.50578773992896,
+        "seenPx": 17193,
+        "most": 133.0
+       },
+       "share": 0.3492507518619953
+      }
+     }
+    },
+    "phoneUpright": {
+     "pxPerL": 96.44169222903548,
+     "cameraZoom": 1,
+     "planLengthPx": 178.41713062371565,
+     "ownPx": 17380,
+     "ownWidePx": 160,
+     "ownHighPx": 172,
+     "grounds": {
+      "flat": {
+       "on": {
+        "own": 169.95680859225163,
+        "seenPx": 17196,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.32374376678174,
+        "seenPx": 16718,
+        "most": 105.0
+       },
+       "share": 0.3490518812288778
+      },
+      "palest": {
+       "on": {
+        "own": 170.1446682009973,
+        "seenPx": 17220,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.46843114691216,
+        "seenPx": 16915,
+        "most": 104.0
+       },
+       "share": 0.3495168657101862
+      },
+      "darkest": {
+       "on": {
+        "own": 169.9999424626007,
+        "seenPx": 17176,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.327330264672035,
+        "seenPx": 16817,
+        "most": 105.0
+       },
+       "share": 0.3489844137901624
+      }
+     }
+    },
+    "phoneSideways": {
+     "pxPerL": 96.44169222903547,
+     "cameraZoom": 1,
+     "planLengthPx": 178.41713062371562,
+     "ownPx": 17380,
+     "ownWidePx": 160,
+     "ownHighPx": 172,
+     "grounds": {
+      "flat": {
+       "on": {
+        "own": 169.95680859225163,
+        "seenPx": 17196,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.32374376678174,
+        "seenPx": 16718,
+        "most": 105.0
+       },
+       "share": 0.3490518812288778
+      },
+      "palest": {
+       "on": {
+        "own": 170.1446682009973,
+        "seenPx": 17220,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.46843114691216,
+        "seenPx": 16915,
+        "most": 104.0
+       },
+       "share": 0.3495168657101862
+      },
+      "darkest": {
+       "on": {
+        "own": 169.9999424626007,
+        "seenPx": 17176,
+        "most": 255.0
+       },
+       "reduced": {
+        "own": 59.327330264672035,
+        "seenPx": 16817,
+        "most": 105.0
+       },
+       "share": 0.3489844137901624
+      }
+     }
+    }
    }
   },
   "small": {
-   "pxPerL": 80,
-   "figurePx": 1440,
-   "boxPx": 2068,
-   "figureWidePx": 44,
-   "figureHighPx": 47,
-   "on": {
-    "box": 65.5191811734365,
-    "figure": 94.07152777777777,
-    "touched": 121.3014025663981,
-    "touchedPx": 1117,
-    "seenPx": 962,
-    "most": 251.0
-   },
-   "reduced": {
-    "box": -10.943262411347519,
-    "figure": -15.71574074074074,
-    "touched": -23.99858607281725,
-    "touchedPx": 943,
-    "seenPx": 681,
-    "most": 78.0
+   "part": "body-la1-boar-raider",
+   "planLengthL": 0.55,
+   "windows": {
+    "wide": {
+     "pxPerL": 80,
+     "cameraZoom": 1,
+     "planLengthPx": 44.0,
+     "ownPx": 1035,
+     "ownWidePx": 38,
+     "ownHighPx": 42,
+     "grounds": {
+      "flat": {
+       "on": {
+        "own": 130.67214170692432,
+        "seenPx": 960,
+        "most": 251.0
+       },
+       "reduced": {
+        "own": 45.60128824476651,
+        "seenPx": 923,
+        "most": 88.0
+       },
+       "share": 0.3489748285219243
+      },
+      "palest": {
+       "on": {
+        "own": 129.76553945249597,
+        "seenPx": 970,
+        "most": 251.0
+       },
+       "reduced": {
+        "own": 45.475040257648956,
+        "seenPx": 928,
+        "most": 88.0
+       },
+       "share": 0.35044003554037756
+      },
+      "darkest": {
+       "on": {
+        "own": 130.73268921095007,
+        "seenPx": 974,
+        "most": 251.0
+       },
+       "reduced": {
+        "own": 45.52785829307568,
+        "seenPx": 942,
+        "most": 88.0
+       },
+       "share": 0.3482515242963602
+      }
+     }
+    },
+    "ipad": {
+     "pxPerL": 98.53444594169613,
+     "cameraZoom": 1,
+     "planLengthPx": 54.193945267932875,
+     "ownPx": 1565,
+     "ownWidePx": 46,
+     "ownHighPx": 52,
+     "grounds": {
+      "flat": {
+       "on": {
+        "own": 131.62044728434506,
+        "seenPx": 1540,
+        "most": 251.0
+       },
+       "reduced": {
+        "own": 46.01448349307774,
+        "seenPx": 1370,
+        "most": 121.0
+       },
+       "share": 0.3495998109903909
+      },
+      "palest": {
+       "on": {
+        "own": 131.91544195953142,
+        "seenPx": 1534,
+        "most": 251.0
+       },
+       "reduced": {
+        "own": 46.405963791267304,
+        "seenPx": 1396,
+        "most": 165.0
+       },
+       "share": 0.35178568257007825
+      },
+      "darkest": {
+       "on": {
+        "own": 131.69563365282215,
+        "seenPx": 1530,
+        "most": 251.0
+       },
+       "reduced": {
+        "own": 45.7863684771033,
+        "seenPx": 1346,
+        "most": 121.0
+       },
+       "share": 0.3476680828903254
+      }
+     }
+    },
+    "phoneUpright": {
+     "pxPerL": 96.44169222903548,
+     "cameraZoom": 1,
+     "planLengthPx": 53.04293072596952,
+     "ownPx": 1508,
+     "ownWidePx": 45,
+     "ownHighPx": 51,
+     "grounds": {
+      "flat": {
+       "on": {
+        "own": 130.37223695844386,
+        "seenPx": 1416,
+        "most": 250.0
+       },
+       "reduced": {
+        "own": 45.6421308576481,
+        "seenPx": 1347,
+        "most": 88.0
+       },
+       "share": 0.35009087764748964
+      },
+      "palest": {
+       "on": {
+        "own": 129.59902740937224,
+        "seenPx": 1425,
+        "most": 250.0
+       },
+       "reduced": {
+        "own": 45.48629531388152,
+        "seenPx": 1358,
+        "most": 150.0
+       },
+       "share": 0.35097713480673914
+      },
+      "darkest": {
+       "on": {
+        "own": 130.44496021220158,
+        "seenPx": 1429,
+        "most": 250.0
+       },
+       "reduced": {
+        "own": 45.44120247568524,
+        "seenPx": 1368,
+        "most": 88.0
+       },
+       "share": 0.34835537073846073
+      }
+     }
+    },
+    "phoneSideways": {
+     "pxPerL": 96.44169222903547,
+     "cameraZoom": 1,
+     "planLengthPx": 53.04293072596951,
+     "ownPx": 1508,
+     "ownWidePx": 45,
+     "ownHighPx": 51,
+     "grounds": {
+      "flat": {
+       "on": {
+        "own": 130.37223695844386,
+        "seenPx": 1416,
+        "most": 250.0
+       },
+       "reduced": {
+        "own": 45.6421308576481,
+        "seenPx": 1347,
+        "most": 88.0
+       },
+       "share": 0.35009087764748964
+      },
+      "palest": {
+       "on": {
+        "own": 129.59902740937224,
+        "seenPx": 1425,
+        "most": 250.0
+       },
+       "reduced": {
+        "own": 45.48629531388152,
+        "seenPx": 1358,
+        "most": 150.0
+       },
+       "share": 0.35097713480673914
+      },
+      "darkest": {
+       "on": {
+        "own": 130.44496021220158,
+        "seenPx": 1429,
+        "most": 250.0
+       },
+       "reduced": {
+        "own": 45.44120247568524,
+        "seenPx": 1368,
+        "most": 88.0
+       },
+       "share": 0.34835537073846073
+      }
+     }
+    }
    }
   }
  },
  "stills": [
   {
-   "file": "out/work/bodies/tint-small-1x.png",
+   "file": "out/work/bodies/tint-small-wide-flat.png",
    "body": "small",
    "part": "body-la1-boar-raider",
-   "zoom": 1,
+   "window": "wide",
+   "ground": "flat",
    "width": 264,
    "height": 80,
    "pxPerL": 80,
    "cameraZoom": 1,
-   "moments": [
-    {
-     "hit": 0
-    },
-    {
-     "hit": 0,
-     "flashing": "reduced"
-    },
-    {
-     "hit": 0,
-     "flashing": "off"
-    }
-   ],
-   "sha256": "c632e64c03a750407833c784fec2b54b2dae0848020c2ce3439f328b764ac85a"
+   "sha256": "5e9207869e14663e7f309f8c715950cf5e5ee5b2fa53634ca8fbc63f5b589ff3"
   },
   {
-   "file": "out/work/bodies/tint-small-4x.png",
+   "file": "out/work/bodies/tint-small-wide-black.png",
    "body": "small",
    "part": "body-la1-boar-raider",
-   "zoom": 4,
-   "width": 1056,
-   "height": 320,
+   "window": "wide",
+   "ground": "black",
+   "width": 264,
+   "height": 80,
    "pxPerL": 80,
    "cameraZoom": 1,
-   "moments": [
-    {
-     "hit": 0
-    },
-    {
-     "hit": 0,
-     "flashing": "reduced"
-    },
-    {
-     "hit": 0,
-     "flashing": "off"
-    }
-   ],
-   "sha256": "7f9830752824ce95f82d03a4dee6a2a44d8aba3afd3ac18be1d3240a7cb9d27e"
+   "sha256": "b93830d420bd91e26461620bf561e2e9e52d786bd836249f511d6038dfe00226"
   },
   {
-   "file": "out/work/bodies/tint-giant-1x.png",
+   "file": "out/work/bodies/tint-small-wide-white.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "wide",
+   "ground": "white",
+   "width": 264,
+   "height": 80,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "sha256": "a9ac7694edfe9310adaffcce77bb1cd94d69bddd0cb1a94f68b2df2d558167b2"
+  },
+  {
+   "file": "out/work/bodies/tint-small-wide-palest.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "wide",
+   "ground": "palest",
+   "width": 264,
+   "height": 80,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "sha256": "1e362ec33e69243c221b1dffce3e424cf78b88ca4792d54bad7d54dada4f3587"
+  },
+  {
+   "file": "out/work/bodies/tint-small-wide-darkest.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "wide",
+   "ground": "darkest",
+   "width": 264,
+   "height": 80,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "sha256": "47c90ff52010abf32a87b0848104d9ea50fc8e03e7fc99a65d8e1d7f7ec1aaaf"
+  },
+  {
+   "file": "out/work/bodies/tint-small-ipad-flat.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "ipad",
+   "ground": "flat",
+   "width": 326,
+   "height": 99,
+   "pxPerL": 98.53444594169613,
+   "cameraZoom": 1,
+   "sha256": "6cbfc86f5e4c3495daa2b4390c1aa6bb421b839cf3a8a6f4f8f7f122b7115bcb"
+  },
+  {
+   "file": "out/work/bodies/tint-small-ipad-black.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "ipad",
+   "ground": "black",
+   "width": 326,
+   "height": 99,
+   "pxPerL": 98.53444594169613,
+   "cameraZoom": 1,
+   "sha256": "4d5888b5c47920d6a27ece85b84af64a030fb141a37a3d17349a0f6d8cdc4f28"
+  },
+  {
+   "file": "out/work/bodies/tint-small-ipad-white.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "ipad",
+   "ground": "white",
+   "width": 326,
+   "height": 99,
+   "pxPerL": 98.53444594169613,
+   "cameraZoom": 1,
+   "sha256": "fcb10f6072cf6392c72b4b9fcf6daf287b5a5445246e268ec0507b38d6cacf79"
+  },
+  {
+   "file": "out/work/bodies/tint-small-ipad-palest.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "ipad",
+   "ground": "palest",
+   "width": 326,
+   "height": 99,
+   "pxPerL": 98.53444594169613,
+   "cameraZoom": 1,
+   "sha256": "44ba87bb7fc3907bd8db9a5734b0cda3055676a9f7bb2076da0a4e2529f03306"
+  },
+  {
+   "file": "out/work/bodies/tint-small-ipad-darkest.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "ipad",
+   "ground": "darkest",
+   "width": 326,
+   "height": 99,
+   "pxPerL": 98.53444594169613,
+   "cameraZoom": 1,
+   "sha256": "e6fe48ff339468abc6d4500cb9592289f8daf90ef1bf1b73416fa1b86eba54cb"
+  },
+  {
+   "file": "out/work/bodies/tint-small-phoneUpright-flat.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "ground": "flat",
+   "width": 319,
+   "height": 97,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "sha256": "0baada7a280458a5375b094b9cee1f7d1cd48d616b1278644ce4b8874543850e"
+  },
+  {
+   "file": "out/work/bodies/tint-small-phoneUpright-black.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "ground": "black",
+   "width": 319,
+   "height": 97,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "sha256": "eadd788cfdf9f806c495afdc4bceef99a860b4b247dde7e725cf40a8ec85c19d"
+  },
+  {
+   "file": "out/work/bodies/tint-small-phoneUpright-white.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "ground": "white",
+   "width": 319,
+   "height": 97,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "sha256": "84339e201deb4f3fe4895255568e639560a58de57366b644a02e083229ce6a31"
+  },
+  {
+   "file": "out/work/bodies/tint-small-phoneUpright-palest.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "ground": "palest",
+   "width": 319,
+   "height": 97,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "sha256": "236f66ab4bd101c919261ac0f3ed30a6f4b117fc068c83c7755b06aea0f31397"
+  },
+  {
+   "file": "out/work/bodies/tint-small-phoneUpright-darkest.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "phoneUpright",
+   "ground": "darkest",
+   "width": 319,
+   "height": 97,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "sha256": "f30c85bd422dda773aac2f6ad5d36c08f6e2a25046366ecb41201d28e56c3390"
+  },
+  {
+   "file": "out/work/bodies/tint-small-phoneSideways-flat.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "phoneSideways",
+   "ground": "flat",
+   "width": 319,
+   "height": 97,
+   "pxPerL": 96.44169222903547,
+   "cameraZoom": 1,
+   "sha256": "0baada7a280458a5375b094b9cee1f7d1cd48d616b1278644ce4b8874543850e"
+  },
+  {
+   "file": "out/work/bodies/tint-small-phoneSideways-black.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "phoneSideways",
+   "ground": "black",
+   "width": 319,
+   "height": 97,
+   "pxPerL": 96.44169222903547,
+   "cameraZoom": 1,
+   "sha256": "eadd788cfdf9f806c495afdc4bceef99a860b4b247dde7e725cf40a8ec85c19d"
+  },
+  {
+   "file": "out/work/bodies/tint-small-phoneSideways-white.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "phoneSideways",
+   "ground": "white",
+   "width": 319,
+   "height": 97,
+   "pxPerL": 96.44169222903547,
+   "cameraZoom": 1,
+   "sha256": "84339e201deb4f3fe4895255568e639560a58de57366b644a02e083229ce6a31"
+  },
+  {
+   "file": "out/work/bodies/tint-small-phoneSideways-palest.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "phoneSideways",
+   "ground": "palest",
+   "width": 319,
+   "height": 97,
+   "pxPerL": 96.44169222903547,
+   "cameraZoom": 1,
+   "sha256": "236f66ab4bd101c919261ac0f3ed30a6f4b117fc068c83c7755b06aea0f31397"
+  },
+  {
+   "file": "out/work/bodies/tint-small-phoneSideways-darkest.png",
+   "body": "small",
+   "part": "body-la1-boar-raider",
+   "window": "phoneSideways",
+   "ground": "darkest",
+   "width": 319,
+   "height": 97,
+   "pxPerL": 96.44169222903547,
+   "cameraZoom": 1,
+   "sha256": "f30c85bd422dda773aac2f6ad5d36c08f6e2a25046366ecb41201d28e56c3390"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-wide-flat.png",
    "body": "giant",
    "part": "body-la1-giant-boar-raider",
-   "zoom": 1,
+   "window": "wide",
+   "ground": "flat",
    "width": 720,
    "height": 225,
    "pxPerL": 80,
    "cameraZoom": 1,
-   "moments": [
-    {
-     "at": {
-      "state": "rest",
-      "until": 100048,
-      "hitAt": 100000
-     },
-     "now": 100001.83333333333,
-     "flash": true,
-     "label": "flinch 1, flashing on",
-     "flashing": "on"
-    },
-    {
-     "at": {
-      "state": "rest",
-      "until": 100048,
-      "hitAt": 100000
-     },
-     "now": 100001.83333333333,
-     "flash": true,
-     "label": "flinch 1, flashing reduced",
-     "flashing": "reduced"
-    },
-    {
-     "at": {
-      "state": "rest",
-      "until": 100048,
-      "hitAt": 100000
-     },
-     "now": 100001.83333333333,
-     "flash": true,
-     "label": "flinch 1, flashing off",
-     "flashing": "off"
-    }
-   ],
-   "sha256": "b838980638879dfc90f530ebfd66e2e3c271325bc926c0a291117dfbc29c5013"
+   "sha256": "0967640137c44225a253821925266ae1ae72ad58e534f526d85b137395ebe6b9"
   },
   {
-   "file": "out/work/bodies/tint-giant-4x.png",
+   "file": "out/work/bodies/tint-giant-wide-black.png",
    "body": "giant",
    "part": "body-la1-giant-boar-raider",
-   "zoom": 4,
-   "width": 2880,
-   "height": 900,
+   "window": "wide",
+   "ground": "black",
+   "width": 720,
+   "height": 225,
    "pxPerL": 80,
    "cameraZoom": 1,
-   "moments": [
-    {
-     "at": {
-      "state": "rest",
-      "until": 100048,
-      "hitAt": 100000
-     },
-     "now": 100001.83333333333,
-     "flash": true,
-     "label": "flinch 1, flashing on",
-     "flashing": "on"
-    },
-    {
-     "at": {
-      "state": "rest",
-      "until": 100048,
-      "hitAt": 100000
-     },
-     "now": 100001.83333333333,
-     "flash": true,
-     "label": "flinch 1, flashing reduced",
-     "flashing": "reduced"
-    },
-    {
-     "at": {
-      "state": "rest",
-      "until": 100048,
-      "hitAt": 100000
-     },
-     "now": 100001.83333333333,
-     "flash": true,
-     "label": "flinch 1, flashing off",
-     "flashing": "off"
-    }
-   ],
-   "sha256": "5ac4a699ee4bf3618838611b3b810d2f9469450177a462cda1d96748731e002f"
+   "sha256": "d41f54b53889557bb16f7f2b1435957dd7d7c0ac6276f0f4d1e20eb593e8018c"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-wide-white.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "window": "wide",
+   "ground": "white",
+   "width": 720,
+   "height": 225,
+   "pxPerL": 80,
+   "cameraZoom": 1,
+   "sha256": "afafeda7200a0a23dc12731cd1d9cb3d1f2420ef4b475a198ecd5c5a317a2001"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-ipad-flat.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "window": "ipad",
+   "ground": "flat",
+   "width": 887,
+   "height": 277,
+   "pxPerL": 98.53444594169613,
+   "cameraZoom": 1,
+   "sha256": "65fe1783aa2990eebd8579de6aef84e6a34b2433c93412ef7a9118207511504e"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-ipad-black.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "window": "ipad",
+   "ground": "black",
+   "width": 887,
+   "height": 277,
+   "pxPerL": 98.53444594169613,
+   "cameraZoom": 1,
+   "sha256": "81679167c4bc317723d6c9e2fcba6bc99874bdaf3946c0f75cf89e2965da32a1"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-ipad-white.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "window": "ipad",
+   "ground": "white",
+   "width": 887,
+   "height": 277,
+   "pxPerL": 98.53444594169613,
+   "cameraZoom": 1,
+   "sha256": "717edeaadf1b9d130a28fee68e177c1d02ed9756c2614e9b80b3999ac94a72b8"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-phoneUpright-flat.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "window": "phoneUpright",
+   "ground": "flat",
+   "width": 868,
+   "height": 271,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "sha256": "b3b2555b4e1be0bde428a7fa45ebdd52f11776656c14cf24a2dc9e5745ab0eab"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-phoneUpright-black.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "window": "phoneUpright",
+   "ground": "black",
+   "width": 868,
+   "height": 271,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "sha256": "cfa42abb545ee7605ba74df17b0d6bec37e6611ab128f30cd116b27492730728"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-phoneUpright-white.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "window": "phoneUpright",
+   "ground": "white",
+   "width": 868,
+   "height": 271,
+   "pxPerL": 96.44169222903548,
+   "cameraZoom": 1,
+   "sha256": "c0fdbeb522421b1d3f6c33978e33151d1673490e2a140076fea92b76d6da0257"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-phoneSideways-flat.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "window": "phoneSideways",
+   "ground": "flat",
+   "width": 868,
+   "height": 271,
+   "pxPerL": 96.44169222903547,
+   "cameraZoom": 1,
+   "sha256": "b3b2555b4e1be0bde428a7fa45ebdd52f11776656c14cf24a2dc9e5745ab0eab"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-phoneSideways-black.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "window": "phoneSideways",
+   "ground": "black",
+   "width": 868,
+   "height": 271,
+   "pxPerL": 96.44169222903547,
+   "cameraZoom": 1,
+   "sha256": "cfa42abb545ee7605ba74df17b0d6bec37e6611ab128f30cd116b27492730728"
+  },
+  {
+   "file": "out/work/bodies/tint-giant-phoneSideways-white.png",
+   "body": "giant",
+   "part": "body-la1-giant-boar-raider",
+   "window": "phoneSideways",
+   "ground": "white",
+   "width": 868,
+   "height": 271,
+   "pxPerL": 96.44169222903547,
+   "cameraZoom": 1,
+   "sha256": "c0fdbeb522421b1d3f6c33978e33151d1673490e2a140076fea92b76d6da0257"
   }
  ]
 }
