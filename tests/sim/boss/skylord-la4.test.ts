@@ -6,15 +6,16 @@
 // run through the role (the last describe), to prove the answers are played.
 import { describe, expect, it } from 'vitest';
 import { solidCircle, solidsOf } from '../../../src/sim/contract/index';
-import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import { SOUND_KEY_JOIN, soundTriggers } from '../../../src/data/index';
+import { skylord, skylordKit, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { BUCK_THE_DOWNDRAFT, BUCK_THE_DOWNDRAFT_KEY, buckTheDowndraft, downdraftOwn } from '../../../src/sim/boss/skylord-la4';
 import { tellSeconds } from '../../../src/sim/boss/role';
 import type { BeatNow, Joint } from '../../../src/sim/boss/role';
 import type { SimEvent } from '../../../src/sim/contract/index';
-import { at, NEAR, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
+import { at, fightOf, NEAR, phaseLog, rideTo, roleFixture, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { momentOf, moments, radians } from './helpers';
+import { bossBody, bossFixture, enter, momentOf, moments, radians, tick as frameTick } from './helpers';
 import type { BossFixture } from './helpers';
 
 type F = RoleFixture<SkylordKit>;
@@ -51,7 +52,8 @@ function roc(strong = false) {
   return {
     f,
     sign,
-    afterCry: (next = 'rest'): Joint => ({ next, last: 'call', nth: 1, step: 1, loop: 0 }),
+    /** The joint the role asks as the Cry's strike ends: its recovery (skylord.ts, liftNow). */
+    afterCry: (next = 'recovery'): Joint => ({ next, last: 'call', nth: 1, step: 1, loop: 0 }),
     beat: (joint: Joint) => seams.beat!(f.state, f.ctx, f.fight, f.body, joint),
     tick: (now: BeatNow) => seams.beatTick!(f.state, f.ctx, f.fight, f.body, now),
   };
@@ -128,7 +130,8 @@ describe('Buck the Downdraft: Sees (l.128)', () => {
     again.f.body.pos.y = ring.y;
     rideTo(again.f, at(ring, Math.PI / 2, again.f.kit.call.radiusL));
     const beat = again.beat(again.afterCry())!;
-    expect(beat).toMatchObject({ name: BUCK_THE_DOWNDRAFT, instead: false, by: again.f.body.id, clearOf: null, helpers: null });
+    // In the place of the Cry's own recovery (l.124 the Cry's Recovery poses: "wingbeat takeoff, `greatroc.gust_s`").
+    expect(beat).toMatchObject({ name: BUCK_THE_DOWNDRAFT, instead: true, by: again.f.body.id, clearOf: null, helpers: null });
     expect(beat.marks).toHaveLength(1);
     expect(beat.marks[0]!.class).toBeNull();
     const cone = beat.marks[0]!.shape as Sector;
@@ -149,8 +152,10 @@ describe('Buck the Downdraft: Sees (l.128)', () => {
     expect(downdraftOwn(r.f.fight).dir).toBeCloseTo(0, 12);
   });
 
-  it('only at the joint of the rest after S3', () => {
+  it('only at the joint of S3\'s recovery ("the instant the 3 L Shockwave ring finishes"), not at the rest that follows it', () => {
     const r = roc();
+    expect(r.beat(r.afterCry())).not.toBeNull();
+    expect(r.beat(r.afterCry('rest'))).toBeNull();
     expect(r.beat(r.afterCry('swoop'))).toBeNull();
     expect(r.beat({ ...r.afterCry(), last: 'swoop' })).toBeNull();
   });
@@ -353,7 +358,7 @@ describe('Buck the Downdraft: Never (l.131)', () => {
       expect(beat.tellS).toBeFalsy();
       expect(beat.strikeS).toBeFalsy();
       expect(beat.openS).toBeFalsy();
-      expect(beat.instead).toBe(false);
+      expect(beat.instead).toBe(true);
       expect(beat.helpers).toBeNull();
       expect(downdraftOwn(r.f.fight).shown).toBe(false);
       // No downdraft to come up: a rider from outside the ring at its chest stalls nothing.
@@ -427,6 +432,41 @@ describe('Buck the Downdraft, through the role', () => {
     }
   });
 
+  // l.124, the Cry's Recovery poses: "3 (wingbeat takeoff, `greatroc.gust_s` = 1.2 s) ... lifts smoothly back
+  // into flight (replaced by Stall opening if rider charges straight up the downdraft)"; l.128 "the instant
+  // the 3 L Shockwave ring finishes, the grounded Roc crouches and beats its vast wings twice in place".
+  it('the takeoff IS the Cry\'s recovery: laid on the tick the Cry\'s strike ends, in the place of the kit\'s recovery (never played beside it), the Roc on the ground through it and in flight from its end; bucked, on the ground through the Stall too', () => {
+    for (const bucks of [false, true]) {
+      const r = roc();
+      const log = phaseLog(r.f, () => inBeat(r));
+      const last = log[log.length - 1]!;
+      expect(last).toMatchObject({ phase: 'strike', attack: 'call' });
+      expect(last.ticks).toBe(Math.max(1, r.f.ctx.ticks(r.f.kit.call.strikeS)));
+      expect(log.filter((l) => l.phase === 'recovery' && l.attack === 'call')).toEqual([]);
+      if (bucks) {
+        rideTo(r.f, at(r.f.body.pos, downdraftOwn(r.f.fight).dir, r.f.kit.call.radiusL * (1 + NEAR)));
+        tick(r.f);
+        ridesUp(r, 0);
+      }
+      let ticks = 0;
+      const after = phaseLog(r.f, () => {
+        if (!inBeat(r) && !r.f.fight.open) return true;
+        ticks += 1;
+        expect(bag(r).air, `bucked ${bucks}, tick ${r.f.state.clock.tick}`).toBe('ground');
+        return false;
+      });
+      expect(ticks).toBeGreaterThan(0);
+      expect(downdraftOwn(r.f.fight).bucked).toBe(bucks);
+      expect(after.filter((l) => l.phase === 'recovery' && l.attack === 'call')).toEqual([]);
+      // "lifts smoothly back into flight": the land's rest follows, in the air.
+      expect(bag(r)).toMatchObject({ phase: 'rest', air: 'air' });
+      // Nor is the kit's recovery played later in the loop.
+      const rest = phaseLog(r.f, () => bag(r).attack === 'swoop');
+      expect(rest.filter((l) => l.phase === 'recovery' && l.attack === 'call')).toEqual([]);
+      expect(rest.filter((l) => l.phase === 'beat')).toEqual([]);
+    }
+  });
+
   // THE MANAGER, BUILD-37 9 (b) (Dec 3, 2026, 10:45 PM MT): "THE GREAT ROC does not hang beyond a map's wall
   // (BALANCE-feel.md l.332 names the Skylord among the flyers blocked by outer map walls; the LA4 card l.129
   // needs the rider within 1.8 L of his chest)." The takeoff's part of it: it sets him nowhere.
@@ -463,13 +503,12 @@ describe('Buck the Downdraft, through the role', () => {
     const beat = set.beat(set.afterCry())!;
     expect(beat.under ?? null).toBeNull();
     expect(beat.guardsTo ?? null).toBeNull();
-    expect(beat.instead).toBe(false);
   });
 
-  /** The Roc run to its cry's own recovery: the joint of the downdraft is next. */
+  /** The Roc run to its cry's strike: the joint of the downdraft is next. */
   function atCryEnd(): Roc {
     const r = roc();
-    untilPhase(r.f, 'recovery', 'call');
+    untilPhase(r.f, 'strike', 'call');
     return r;
   }
 
@@ -478,7 +517,7 @@ describe('Buck the Downdraft, through the role', () => {
     hem(r);
     rideTo(r.f, at(r.f.body.pos, 0, r.f.kit.call.radiusL * (1 + NEAR)));
     // The red control is what was built before: the rest follows the cry and the wingbeats are never played.
-    until(r.f, () => inBeat(r) || bag(r).phase === 'rest', 'the cry\'s recovery ends');
+    until(r.f, () => inBeat(r) || bag(r).phase === 'rest', 'the cry\'s strike ends');
     expect(inBeat(r)).toBe(true);
     expect(downdraftOwn(r.f.fight).shown).toBe(false);
     expect(bag(r).inter!.neutral).toHaveLength(0);
@@ -511,7 +550,7 @@ describe('Buck the Downdraft, through the role', () => {
     const want = nearestClear(r, his)!;
     expect(Math.abs(off(want, his))).toBeGreaterThan(0);
     // The red control is what was built before: no downdraft, the rest follows the cry.
-    until(r.f, () => inBeat(r) || bag(r).phase === 'rest', 'the cry\'s recovery ends');
+    until(r.f, () => inBeat(r) || bag(r).phase === 'rest', 'the cry\'s strike ends');
     expect(inBeat(r)).toBe(true);
     const own = downdraftOwn(r.f.fight);
     expect(own.shown).toBe(true);
@@ -582,6 +621,34 @@ describe('Buck the Downdraft, its moment said (src/sim/boss/beats.ts, rule 3 of 
     const again = r.f.state.clock.tick;
     expect(takeoffs(r).map((e) => e.tick)).toEqual([told, again]);
     expect(takeoffs(r)[1]!.liveAt).toBe(again + r.f.ctx.ticks(tellSeconds(r.f.data, bag(r), 0)));
+  });
+
+  // The frame's part (index.ts, stoodFor; role.ts, cardOf; J's rev of Dec 3, 2026, O834): a beat in the
+  // place of a part of a kit card says the card. Through the whole frame, with the land's own signature.
+  it('through the frame the Cry\'s recovery is said once, under the kit\'s name, IN the takeoff (not before it), which is where the data keys the takeoff\'s boom', () => {
+    const where = fightOf('Skylord', false, LAND);
+    const f = bossFixture({ level: where.level });
+    enter(f, where.fight);
+    const call = skylordKit(f.ctx.data, where.land).call.name;
+    const said: (Said & { at: number })[] = [];
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    for (let i = 0; i < limit && skylordOwn(f.state.boss!).loop < 1; i++) {
+      const from = f.ctx.events.length;
+      frameTick(f);
+      for (const e of f.ctx.events.slice(from)) if (e.type === 'attackBeat' && (e.attack === call || e.attack === BUCK_THE_DOWNDRAFT)) said.push({ ...e, at: f.state.clock.tick });
+    }
+    expect(skylordOwn(f.state.boss!).loop, 'the first loop was played').toBe(1);
+    const cry = said.filter((e) => e.attack === call);
+    const lift = said.filter((e) => e.attack === BUCK_THE_DOWNDRAFT);
+    expect(cry.map((e) => e.beat)).toEqual(['tell', 'strike', 'recovery']);
+    expect(lift.map((e) => e.beat)).toEqual(['tell']);
+    const rec = cry[cry.length - 1]!;
+    const body = bossBody(f);
+    expect(rec).toMatchObject({ id: body.id, body: body.body, hazard: -1 });
+    expect(rec.at).toBeGreaterThanOrEqual(lift[0]!.at);
+    expect(rec.at).toBeLessThanOrEqual(lift[0]!.at + f.ctx.ticks(f.data.number('boss_first_loop_extra_tell_s') + f.data.number('greatroc.gust_s')));
+    const asked = Object.values(soundTriggers.cues).flat().filter((l) => l.trigger === 'attackBeat').map((l) => l.key);
+    expect(asked).toContain([body.body, call, 'recovery'].join(SOUND_KEY_JOIN));
   });
 
   it('a takeoff with no cone is said the same (HIS RULING, BUILD-31 item 4 (d): the takeoff stays whole); a joint that is not the cry\'s end says nothing', () => {
