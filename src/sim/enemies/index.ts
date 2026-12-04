@@ -8,7 +8,7 @@
 // ./frame.ts): the module keeps such a body (its place, its motion between attacks, the push, the guard, the
 // freeze, the stun, the leaving) and lends the hand a Host, whose every call is a rule of this file.
 import { atan2, cos, hypot, powInt, sin } from '../../core/math';
-import { addEnemy, addHazard, enemyById, firstHit, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, waveDamageMult } from '../contract/index';
+import { GATE_PASSER, addEnemy, addHazard, enemyById, firstHit, fliersSolids, hitGuarded, moveRound, noteDeparture, sharedStatus, solidGap, solidNormal, solidsOf, stopsGround, waveDamageMult } from '../contract/index';
 import type { AnyShape, Ctx, DamageClass, DataId, EnemiesModule, Enemy, EnemyHit, EnemyHitResult, Hazard, RemoveHow, Shape, Solid, SolidHit, SpawnRequest, State, Vec } from '../contract/index';
 import type { SettingName } from '../../data/index';
 import { GAITS, bodyDef, gaitSpeed, recoveryPushOf } from './bodies';
@@ -28,6 +28,7 @@ import { HANDS, handOf } from './hands';
 import { carriesSnags, cinderFall, claimBile, effectsCleared, leaveBile, leaveSnag, restSite, snagsWhereShotsEnd } from './landrule';
 import { anyRuleAims, anyRuleEnds, anyRuleStarts, rulesAim, rulesDied, rulesEnded, rulesMarch, rulesSpent, rulesStart, rulesStep, rulesTick } from './rules';
 import { SWITCHES, weaponSide, hookCap, planNumber, routeProbeStepS, startGapS, warningBudget } from './plan';
+import { escapes, gatePass, gateRunner, passesGates } from './plunderer';
 import { classOrNone, marked } from './reads';
 import { onPost, outward, postOf } from './post';
 import type { Post } from './post';
@@ -78,6 +79,8 @@ interface Ai {
   face?: number;
   /** 1 for an event body that keeps the heading it was given (a stampede). */
   lane: number;
+  /** A ground stampede's body on a level with walls: the L left of its crossing (runLane); absent on any other. */
+  laneLeft?: number;
   /** 1 while the crowd holds the body (the separation pushed it at the cap's full rate on the last tick). */
   wait: number;
   /** 1 for a body of a ring: it stays out of the ring's open gap, whose bearing from the rider is gx, gy. */
@@ -830,14 +833,56 @@ function leadPoint(state: State): Vec {
   return { x: state.rider.pos.x + lx, y: state.rider.pos.y + ly };
 }
 
-const NO_SOLIDS: readonly Solid[] = [];
+/**
+ * The walls' seam, the hold that hangs on no window (ENEMIES-behaviours.md l.25; BALANCE-feel.md l.332,
+ * fliers are "blocked only by outer map walls"): at the end of the move every body of this module stands with
+ * its whole circle inside the level's bounds; one that a step, a push or a rule of this tick carried past a
+ * bound's line is set back with its edge on it. The field lays a wall only where the window of
+ * state.field.solids touches it (field/solids.ts, wallsOfMap), so a body near a wall that is out of the
+ * window is stopped by no solid (MEASURED, LA1.6, seed 20261202: a flock of 19 held at the south wall flew
+ * through it on the tick the wall left the list); the bounds are there on every tick, and a wall's flat face
+ * lies on the bound's own line, so the two never disagree. An Open Field has no bounds: nothing is asked.
+ * A part is its host's and is left to it.
+ * THE GATE (the lead's order of Dec 4, 2026, 12:18 AM MT, "hold by bounds lets him through a gate";
+ * BALANCE-feel.md l.307, "passable only by an escaping Plunderer once its chase timer ends"): the one body a
+ * gate lets through is not held at the side of the gate it stands in (./plunderer.ts, gatePass), and its
+ * escape ends here, on the tick its middle is past that bound's line (ENEMIES-behaviours.md l.488, "only
+ * crossing an authored gate on a walled field ... finishes the escape"), so that no tick ends with it past
+ * a wall.
+ */
+function heldByBounds(state: State, ctx: Ctx, host: Host): void {
+  const b = state.field.bounds;
+  if (b === undefined || b === null) return;
+  for (const e of state.enemies) {
+    if (e.owner !== 'enemies' || e.gone || e.form === 'part') continue;
+    const pass = gatePass(state, ctx, e);
+    if (pass !== null && pass.crossed) {
+      escapes(ctx, e, host);
+      continue;
+    }
+    const open = pass === null ? null : pass.side;
+    const r = e.radius;
+    let x = e.pos.x;
+    let y = e.pos.y;
+    if (b.x0 !== null && open !== 'x0' && x < b.x0 + r) x = b.x0 + r;
+    if (b.x1 !== null && open !== 'x1' && x > b.x1 - r) x = b.x1 - r;
+    if (b.y0 !== null && open !== 'y0' && y < b.y0 + r) y = b.y0 + r;
+    if (b.y1 !== null && open !== 'y1' && y > b.y1 - r) y = b.y1 - r;
+    if (x !== e.pos.x || y !== e.pos.y) e.pos = { x, y };
+  }
+}
 
 /**
- * The solids that stop this body (contract 2; BALANCE-feel.md l.326: they "stop ground bodies only"): those
- * near the view for a ground body, none for a body that flies. Read through solidsOf, never bare.
+ * The solids that stop this body (contract 2; BALANCE-feel.md l.326: props "stop ground bodies only"; l.332:
+ * flyers "glide cleanly over all interior props ...; blocked only by outer map walls on Walled Courtyard and
+ * Bridge"): those near the view for a ground body, and of them only the ones the contract's table says stop
+ * a flier (the walls' seam, fliersSolids) for a body that flies. Read through solidsOf, never bare.
+ * THE GATE (BALANCE-feel.md l.307; the contract's GATE_PASSER and stopsGround): for the escaping Plunderer
+ * whose clock is over (./plunderer.ts, passesGates), and for no other body, a gate is not among them.
  */
-function solidsFor(state: State, def: BodyDef): readonly Solid[] {
-  return def.flies ? NO_SOLIDS : solidsOf(state);
+function solidsFor(state: State, ctx: Ctx, e: Enemy, def: BodyDef): readonly Solid[] {
+  if (def.flies) return fliersSolids(solidsOf(state));
+  return passesGates(state, ctx, e) ? solidsOf(state).filter((s) => stopsGround(s, GATE_PASSER)) : solidsOf(state);
 }
 
 /**
@@ -1088,6 +1133,12 @@ function begin(state: State, e: Enemy): void {
       ai.gy = gap.y;
     }
   }
+  if (e.form === 'event' && tick === e.spawnTick && ai.lane === 1) {
+    // A stand-in of the same kind: on a level with walls the director notes the tick a ground stampede
+    // landed and the length of its crossing in its own bag; a body of that landing runs that far (runLane).
+    const crossing = state.director.own['crossing'] as { tick: number; len: number } | undefined;
+    if (crossing && crossing.tick === tick) ai.laneLeft = crossing.len;
+  }
 }
 
 /**
@@ -1146,13 +1197,33 @@ function standStill(state: State, e: Enemy): void {
  * (BALANCE-feel.md l.114, the row Event Stampede: 4.40 L/s, the Sprint of BALANCE.md l.86; the manager's
  * ruling 4 of Dec 2, 2026, 10:43 PM MT); what slows a body slows it as before.
  */
-function runLane(ctx: Ctx, e: Enemy, solids: readonly Solid[]): void {
+function runLane(state: State, ctx: Ctx, e: Enemy, solids: readonly Solid[]): void {
   const ai = aiOf(e);
   const dt = 1 / ctx.data.stepHz;
   const speed = gaitSpeed(ctx.data, GAITS.indexOf('Sprint')) * e.slowMult;
-  e.vel = { x: ai.fx * speed, y: ai.fy * speed };
+  // On a level with walls the crossing has an end (the manager's reading of Dec 4, 2026, BUILD-41A 4 (a):
+  // "the whole group past the far view edge as locked and inside the walls at the crossing's end ... a body
+  // pressed to a wall in view is neither" harmless nor outside the screen): the director gives the group
+  // the length of its crossing (begin), and the last step is cut to end on it.
+  const left = ai.laneLeft;
+  // PICK (the manager's reading names the crossing's end and not what a body does there; on an Open Field a
+  // stampede's body runs on and leaves by the far removal, BALANCE-feel.md l.400, "leaves with no reward"):
+  // on the tick after it reached its crossing's end the body leaves the same way, with no reward, as a Crow
+  // Sweep's flock does (crow.ts). To undo: `ai.lane = 0` here, and the body goes on as its role.
+  if (left !== undefined && left <= 0) {
+    enemies.remove(state, ctx, e.id, 'silent');
+    return;
+  }
+  const share = left === undefined || speed * dt <= left ? 1 : left / (speed * dt);
+  e.vel = { x: ai.fx * speed * share, y: ai.fy * speed * share };
+  const from = e.pos;
   // A ground body of a stampede slides past a solid in its lane and keeps its heading.
   e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, e.vel.x * dt, e.vel.y * dt);
+  if (left === undefined) return;
+  // The last step ends on the crossing's end. A body that made no way on this tick (a solid it cannot
+  // round) has ended its crossing where it stands: none stands at a wall with its heading kept.
+  const made = (e.pos.x - from.x) * ai.fx + (e.pos.y - from.y) * ai.fy;
+  ai.laneLeft = share < 1 || (speed > 0 && made <= 0) ? 0 : left - made;
 }
 
 /**
@@ -1278,7 +1349,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   const dt = 1 / ctx.data.stepHz;
   begin(state, e);
   resume(state, ctx, e);
-  const solids = solidsFor(state, def);
+  const solids = solidsFor(state, ctx, e, def);
   takePush(state, ctx, e, solids);
   if (tick < e.stunUntil) {
     standStill(state, e);
@@ -1366,7 +1437,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   if (ai.st !== 'move') return;
 
   if (ai.lane === 1) {
-    runLane(ctx, e, solids);
+    runLane(state, ctx, e, solids);
     return;
   }
 
@@ -1432,7 +1503,7 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
     ai.left = [];
   }
   resume(state, ctx, e);
-  const solids = solidsFor(state, def);
+  const solids = solidsFor(state, ctx, e, def);
   takePush(state, ctx, e, solids);
   if (tick < e.stunUntil) {
     standStill(state, e);
@@ -1443,7 +1514,7 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
   // hand's from its first tick (its lane, its band and its flight: ./crow.ts).
   if (ai.lane === 1 && hand !== crowSweep) {
     e.contact = mayTouch(state, ctx, e);
-    runLane(ctx, e, solids);
+    runLane(state, ctx, e, solids);
     return;
   }
   // The touch: the module's rule; a hand only takes it away (a strike, a dive, a body under the ground).
@@ -1506,7 +1577,7 @@ export function hostOf(state: State, ctx: Ctx): Host {
     raw: (cls: DamageClass): number => rawOf(state, ctx, cls),
     // The way of a body along a line: stopped where a push along it would be (./clip.ts: a solid of the
     // field for a ground body, the wall of a locked ring), with no slide.
-    way: (e: Enemy, dx: number, dy: number): number => clipShare(state, e, { x: dx, y: dy }, solidsFor(state, defOf(e))),
+    way: (e: Enemy, dx: number, dy: number): number => clipShare(state, e, { x: dx, y: dy }, solidsFor(state, ctx, e, defOf(e))),
     step(e: Enemy, dx: number, dy: number): number {
       const share = host.way(e, dx, dy);
       e.pos = { x: e.pos.x + dx * share, y: e.pos.y + dy * share };
@@ -1828,7 +1899,7 @@ export const enemies: EnemiesModule = {
       // is put straight out of any it stands in.
       for (const e of mine) {
         const def = bodyDef(ctx.data, e.body, e.form);
-        const solids = solidsFor(state, def);
+        const solids = solidsFor(state, ctx, e, def);
         if (solids.length > 0) e.pos = moveRound(solids, e.pos.x, e.pos.y, e.radius, 0, 0);
         plainZeros(e);
         const hand = handOf(e);
@@ -1841,6 +1912,7 @@ export const enemies: EnemiesModule = {
         e.facing = { x: ai.fx, y: ai.fy };
         settlePlace(state, ctx, e, def, hand);
       }
+      heldByBounds(state, ctx, host);
       // The warning's clearing, before the shots' ends are noted: what it takes did not end.
       if (fieldClears(state, ctx)) {
         shotsCleared(state);
@@ -1879,7 +1951,11 @@ export const enemies: EnemiesModule = {
       // PICK (ENEMIES-behaviours.md l.29 removes a body the riding knight left behind; the Hierarch's card
       // names no guard that leaves): a guard that has a post is not left behind, however far past the edge
       // its post lies, and its count does not run. To undo: `postOf(e) !== undefined` here.
-      if (ai.st !== 'move' || postOf(e) !== undefined || pastEdge(state, e.pos, e.radius) <= margin) {
+      // PICK (ENEMIES-behaviours.md l.29 removes "a regular that is not attacking" far past the edge; l.488
+      // has the Plunderer leave a field with walls by a gate alone, "never through a wall or merely out of
+      // view ... no disappearance short of it", and his gate may lie farther off than that margin): a
+      // Plunderer between walls is not taken by the far removal. To undo: `gateRunner(state, e)` here.
+      if (ai.st !== 'move' || postOf(e) !== undefined || gateRunner(state, e) || pastEdge(state, e.pos, e.radius) <= margin) {
         ai.far = -1;
         continue;
       }

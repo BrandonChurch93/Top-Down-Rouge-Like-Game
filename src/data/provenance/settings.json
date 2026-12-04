@@ -10796,6 +10796,17 @@
     "source": "table",
     "tableLine": 441
   },
+  "rider_picture_reach_up_L": {
+    "file": "kit/addenda/018-the-knights-room-above-a-ring.md",
+    "heading": "## The setting",
+    "line": 11,
+    "ownerBy": "an addendum of the kit; the plan asks for it and gives no value",
+    "source": "addendum",
+    "where": {
+      "file": "pipeline/addenda.where.tsv",
+      "line": 4
+    }
+  },
   "rider_rear_hoof_back_L": {
     "file": "kit/addenda/013-the-rear-hoof-point.md",
     "heading": "## The setting",

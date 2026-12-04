@@ -24,6 +24,10 @@ function tableOfThePlan(): { header: string[]; rows: string[][]; rowLines: numbe
   return { header: table!.header, rows: table!.rows, rowLines: files[slug!]!.tables[id!]!.rowLines };
 }
 
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test names its own time limit, and none stands on vitest's
+// 5,000 ms. These read the made data and the plan's files from the disk.
+const READS_MADE_DATA_MS = 60_000;
+
 describe('the targets of the land rules', () => {
   it('gives every row of the plan\'s table its cap by the setting\'s name, its shares in percent as written and its starts a minute, with the row\'s line', () => {
     const table = tableOfThePlan();
@@ -42,7 +46,7 @@ describe('the targets of the land rules', () => {
       }
       for (const s of t.shares) expect(cells[2], rule).toContain(`${s.min} to ${s.max}% of ${s.of}`);
     });
-  });
+  }, READS_MADE_DATA_MS);
 
   it('gives the levels the table holds for, the cap of the levels under them, and the review\'s three numbers, each with the words read', () => {
     const table = tableOfThePlan();
@@ -61,9 +65,9 @@ describe('the targets of the land rules', () => {
     expect(prov.levelsLine).toBeLessThan(prov.line);
     expect(prov.reviewLine).toBeGreaterThan(prov.line);
     expect(prov.how.length).toBeGreaterThan(0);
-  });
+  }, READS_MADE_DATA_MS);
 
   it('throws on a rule the table does not hold', () => {
     expect(() => landRuleTarget('no such rule of the plan' as LandRuleTargetName)).toThrow(/holds no rule/);
-  });
+  }, READS_MADE_DATA_MS);
 });

@@ -199,7 +199,10 @@ describe('the knight on the Bridge and its solids', () => {
       f.state.clock.tick += 1;
       rider.move(f.state, f.ctx);
       const p = f.state.rider.pos;
-      for (const s of solidsNear(f.state, f.ctx, p, LEN)) least = Math.min(least, solidGap(s.shape, p.x, p.y, BODY));
+      // The solids of the cells: the parapets, which the field lays as solids of class 'wall' and their gates of class
+      // 'gate' (./map-walls.test.ts, ./gates.test.ts),
+      // are the rails he rides against.
+      for (const s of solidsNear(f.state, f.ctx, p, LEN)) if (s.class !== 'wall' && s.class !== 'gate') least = Math.min(least, solidGap(s.shape, p.x, p.y, BODY));
       expect(Math.abs(p.y) + BODY).toBeLessThanOrEqual(HALF + SMALL);
     }
     return { f, least };

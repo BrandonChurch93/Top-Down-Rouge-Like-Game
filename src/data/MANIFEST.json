@@ -2,7 +2,8 @@
   "counts": {
     "addendaRead": [
       "kit/addenda/012-sizes-and-lengths.md",
-      "kit/addenda/013-the-rear-hoof-point.md"
+      "kit/addenda/013-the-rear-hoof-point.md",
+      "kit/addenda/018-the-knights-room-above-a-ring.md"
     ],
     "attackCards": {
       "behaviours": 41,
@@ -103,7 +104,7 @@
       "textKeys": 79
     },
     "placeholders": 58,
-    "planFilesRead": 63,
+    "planFilesRead": 64,
     "planSettingsBeforeOverrides": 1114,
     "planTableRows": 4690,
     "planTables": 370,
@@ -112,7 +113,7 @@
       "relics": 12
     },
     "settingRowsWithNoSetting": 13,
-    "settings": 1270,
+    "settings": 1271,
     "settingsByFile": {
       "game-plan/BALANCE-build.md": 90,
       "game-plan/BALANCE-feel.md": 128,
@@ -138,14 +139,15 @@
       "game-plan/boss-cards/LA7-gloaming-glade.md": 27,
       "game-plan/boss-cards/LA8-dawnreach-terrace.md": 30,
       "kit/addenda/012-sizes-and-lengths.md": 9,
-      "kit/addenda/013-the-rear-hoof-point.md": 1
+      "kit/addenda/013-the-rear-hoof-point.md": 1,
+      "kit/addenda/018-the-knights-room-above-a-ring.md": 1
     },
-    "settingsFromAddenda": 10,
+    "settingsFromAddenda": 11,
     "settingsFromProse": 146,
     "settingsFromSentences": 349,
     "settingsFromTables": 765,
     "settingsNotParsed": 24,
-    "settingsParsed": 1246,
+    "settingsParsed": 1247,
     "soundCues": 1356,
     "soundEnds": {
       "byHand": 14,
@@ -296,7 +298,7 @@
       "views": 49
     }
   },
-  "dataSetHash": "9c91791ba5a838adfca8cf48872574ffb0327d4e032f93586e8de7b16f174b89",
+  "dataSetHash": "95cd29a31726180214ca9b3ad8ceccad6830ac30d4180036282e703db3fbeea3",
   "dataSetHashCovers": "every made file of this folder but provenance/, MANIFEST.json, index.ts and the typed modules (*.ts): sha256 of the lines \"<name>\\n<sha256 of the file>\\n\" in name order",
   "files": {
     "attack-cards.json": "bbc03d800270dfedf7857a21bf4a12e091377074d9b48633e99f3fa356d511e3",
@@ -349,7 +351,7 @@
     "provenance/relics.json": "1f71c1be06a03af8b513d0cb7d344bae07be78a5d06d85d50dcba47b48e7dd73",
     "provenance/rosters.json": "119371d0d81706c877aea275cfd669e23e21b8990a9bb9ea3ed990b821f9f968",
     "provenance/setting-tables.json": "a19876c7f45625c5ea87c922af119f011c58b7bb4fd025fe80c6f5fb3b731e66",
-    "provenance/settings.json": "854fff40b50120f5998219a494af66f5e0ca7ecfa0bf6ec36ce3ebe2add3f343",
+    "provenance/settings.json": "ea623cc5559c835854a1afcf87453828542aa85ea345d22b13a849195ba5de2e",
     "provenance/sound-ends.json": "457f4c8a06a00514213bb51e066e5c605fd7737a30ed4dc806a7b6ceb590d8d3",
     "provenance/sound-triggers.json": "2cbc8a6d1f15928e9c073d22f4fcdbcd435c375bd548487d40d9f51ce60ee5bd",
     "provenance/sound.json": "0d0f8cec548fc625a6ae7adda6b768d912603a15cee412cd7a444e7468250203",
@@ -360,7 +362,7 @@
     "provenance/weapons.json": "042f0b19f71260484e6b84a05eff8e4ccf8e000c4734a015c80e8fcc21f1586c",
     "relics.json": "c4a9abddf3f92c776c034ef68c33bd0c9ba218f720a536c08fe62d931cbee71c",
     "rosters.json": "89ca00e4cf57a2a3faf65698751a807d1762da56fa44b1ff76f219dae77691a9",
-    "settings.json": "d8a1af1747d20656883154591d3581853396c61abdf5a08a22593f445d3bc3fa",
+    "settings.json": "9c2747208d76f9a7fb97518b857d0db4122acd4bb09001f93e2c1f41167ee82b",
     "sound-ends.json": "82a9f7d4b7ed753ba38082f2a0908bffda7689c01e2cd2f7d74815d0f136b104",
     "sound-triggers.json": "01a780fbae7a7f6bd03fcbecc1a720b35fcc23c0ae730506896ee5af2c26343d",
     "sound.json": "45fbf771dc701dbf15766b0151b78d7c570aa3b0d3bbb4d631db9d7826459a33",
@@ -390,7 +392,7 @@
   "planCommitFull": "540d55cde13ef0cbf1516b49a260a3413bb22235",
   "planFilesAreOfPlanCommit": true,
   "project": "Dusk Knight",
-  "provenanceHash": "5e299b71248dd76a437450e90c0c6dade52a47dd54d40d0407bb7b72b2210157",
+  "provenanceHash": "b45811b439f606c48df3cf3f3b150b8af2ad8f2eaad3002904380c46d48ccf98",
   "sources": {
     "game-plan/BALANCE-build.md": {
       "atPlanCommit": true,
@@ -657,6 +659,11 @@
       "bytes": 3938,
       "sha256": "2b3004ef82fdd34e3c988eac41ae45a45adcbdf9eaac768fe01047736b8a2d1a"
     },
+    "kit/addenda/018-the-knights-room-above-a-ring.md": {
+      "atPlanCommit": false,
+      "bytes": 6260,
+      "sha256": "bddd67547024c920bdd6afc806d6b81f5e92d4a3777bd22e3795ee334b28dc45"
+    },
     "references/kit/kit_parts.json": {
       "atPlanCommit": true,
       "bytes": 144020,
@@ -722,7 +729,7 @@
     "plan-tables.ts": "1fc029e56a0367a7386cf09037c680cd6f39039ceaba93d091d1dd4fa2967833",
     "relics.ts": "721b63bead03def01dc26844cf0156018ce50199a1886ab5fbdc2596310c0973",
     "rosters.ts": "c1832ee7b490792e2fc9bb1ad3b18bf3f086da1099cad4f9c70330d6078d59d1",
-    "settings.ts": "0d7f26870f389b58e423f2ce4d9ef296e757b6775ced89fb349f506e5c886711",
+    "settings.ts": "c8a59c0761e8f9729221541d41030e05d1ee5df0b1b8cb20e70920581378df88",
     "sound-ends.ts": "b6e092484ef7a6b7133e82e436b78fcf4040d308663b997e91360e174f439ae3",
     "sound-triggers.ts": "1dc8d0db1b80f164164af1bb0a3a21bee2408c8b610518680173116198a8d553",
     "sound.ts": "910f790f17177abde85e4c68667b78fc4f6bacde4b1a55c04c1f40000cda610b",
