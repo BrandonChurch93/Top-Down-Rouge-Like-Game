@@ -9,8 +9,8 @@
 // as any other). The bag is plain JSON: a save carries it.
 import { cos, hypot, sin } from '../../../core/math';
 import { catalogue, rosterChild } from '../../../data/index';
-import { addHazard, enemyById, firstHit, sharedStatus, solidGap, solidsOf, wholeOf } from '../../contract/index';
-import type { AnyShape, Barrier, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
+import { addHazard, clipsMark, enemyById, firstHit, sharedStatus, solidGap, solidsOf, stopsShot, wholeOf } from '../../contract/index';
+import type { AnyShape, Ctx, DataId, Enemy, EnemyHit, Hazard, JsonObject, Shape, Solid, SolidShape, State, Vec } from '../../contract/index';
 import type { CardKeys, Gait, GuardPose, Hand, HandSays, Host, Laid as Asked } from '../frame';
 import { bearing, dist, faceRider, hasRoom, inLesson, linked, shapeTouches } from '../hand';
 import { ruleCap, ruleInPlay } from '../landrule';
@@ -330,11 +330,16 @@ const RIDGES = 'Sand Ridges';
 
 /**
  * What ends a danger mark and a shot of the elites (l.20): "danger marks and projectiles clip strictly at
- * solid boundary walls (plus LA4 Sand Ridges for floor-level shots), never at field pillars". The walls are
- * the solids of the class 'wall' (CONTRACT 3, S2); a Sand Ridge is a barrier that says it stops shots (S1).
+ * solid boundary walls (plus LA4 Sand Ridges for floor-level shots), never at field pillars". Which solids
+ * those are is the contract's one table, asked by its words and by no class named here (the walls' seam,
+ * ../../contract/solids.ts SOLID_STOPS): `stopsShot` for a shot (a map's wall, a gate as the wall, and a
+ * barrier that says it stops shots: the Sand Ridge, S1) and `clipsMark` for a mark (a map's wall and a gate
+ * as the wall; no barrier). The gate (BALANCE-feel.md l.307, "barred perimeter gates ... solid to the knight
+ * and ordinary enemies", in the line of the boundary's walls; the plan names no shot that passes one) reads
+ * the wall's row by the lead's PICK in that table.
  */
 function wallsOf(state: State, shots: boolean): Solid[] {
-  return solidsOf(state).filter((s) => s.class === 'wall' || (shots && s.class === 'barrier' && (s as Barrier).stopsShots === true));
+  return solidsOf(state).filter((s) => (shots ? stopsShot(s) : clipsMark(s)));
 }
 
 /**
