@@ -641,16 +641,17 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const f = frames(name);
       if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined);
     };
-    // Part (a), HIS BODY: `no dye and no line ... a light that falls inward, never a line. His own paint stays
-    // whole` (BUILD-43, 5). Each layer's `rim-<key>` frame (the key's own shape, whole at its contour and falling
-    // to nothing `look.auraFallL` inside it; assets-src/rider/build-rig.py) is laid over the layer and its edge,
-    // and under every layer that lies over this one, so that no contour hidden by another layer shines through:
-    // first in the gold as paint at `look.auraGlaze`, then in the gold added as light at `look.auraHigh`. The
-    // added light alone breathes; the paint stands whole until both go out together (PICK: the lit edge is to
-    // read gold for the whole safety, at the breath's least too). PICK
-    // (the second sheet's look (d) was the added light alone and read as `his own edge turned cream, no gold`:
-    // light added to the pale line inside his dark edge can only whiten it, so the gold is laid there as paint
-    // first, by the same frame, falling inward as the light does; none of his own frames is dyed or changed).
+    // Part (a), HIS BODY, A LIGHT WITH A SIDE (work/manager/BUILD-48.md, in the lead's mail of Dec 4, 2026, 6:12 AM
+    // MT: `The even band goes from his body. His body may keep gold only as a light with a side ... from above and
+    // behind him ... Gold on what faces up ... None on what faces down ... His own paint stays whole`). Each
+    // layer's `rim-<key>` frame holds that light (assets-src/rider/build-rig.py, `rim_of`: where the key's contour
+    // faces the light, falling inward, none in his own shade nor on the legs; white on the steel, the paint's own
+    // colour made lighter on the cloth, the hide and the hair) and is laid over the layer and its edge, and under
+    // every layer that lies over this one, so that no contour hidden by another layer shines through: first in
+    // the gold as paint at `look.auraGlaze`, then in the gold added as light at `look.auraHigh`. The added light
+    // alone breathes; the paint stands whole until both go out together (PICK: the lit steel is to read gold for
+    // the whole safety, at the breath's least too; light added to a pale place can only whiten it, so the gold is
+    // laid there as paint first, by the same frame; none of his own frames is dyed or changed).
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
       one(`${part}/${key}`, at, rot);
       if (edged) one(`${part}/edge-${key}`, at, rot);

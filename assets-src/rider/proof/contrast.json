@@ -1642,6 +1642,6 @@
  },
  "madeFrom": {
   "note": "sha256 over the sorted lines `<path> <sha256>` of every file of keys/ and edge/ of both folders and of src/world/rider/rig.json: the rig this was measured on (tests/world/rider/contrast.test.ts holds that it is the rig that stands)",
-  "sha256": "2411f25d24e369a5897875fd0e2aadc856c68312fdaf8a0f8cfb7a7c3ff91845"
+  "sha256": "9c2bd8846b7c51e157fe807defb88ae4e4f08e3ccaee4ec985d095191b53a403"
  }
 }
