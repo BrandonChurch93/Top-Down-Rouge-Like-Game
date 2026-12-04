@@ -3,6 +3,131 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
 
+## MARKS PROOFS 19 HANDED IN for t38 (Dec 4, 2026, 1:20 to 1:25 AM MT): the landed main 43ae4af6 merged
+
+The lead's mail of 1:22 AM MT (T37 landed as it stood, main 43ae4af65b8599bed82c3db995d1442215cdc460; MARKS 19
+0b9ef20b is on main with it; "merge origin/main 43ae4af6 into your branch, run tsc and the quick list of
+your folder on the merge, push, and mail me the FULL sha with both counts"; t38's list closes 1:52 AM MT).
+- Merged, never rebased: ef247aca (the merge commit, the trailer once as its last line); this report's
+  commit on top of it is the sha handed in (the mail names it). It differs from main 43ae4af6 by 12 files:
+  the ten pictures, MADE.txt and this report. No file of src/ or tests/, none of the files the landing made
+  anew (replays/, judged/, config/showcase.json, bots/out/, tests/sound/owed.json,
+  tests/engine-math-owed.json, pipeline/PICTURE-MEMORY.tsv, src/data/): so no whole run on the merge is owed.
+- BOTH COUNTS, each named for its tree. THE WHOLE RUN, on the scratch union c263d33d of e4742e37 with
+  trial/t37 8bfbdb14 (11:30 to 11:53 PM MT, Dec 3): 807 files of 807; 12,105 passed, 0 failed, 1 expected
+  fail, 51 skipped, 9 todo; build exit 0. NOT ALONE in the lead's new sense (rule 2 of 1:22 AM MT): beside
+  it I ran my own measuring script on stills for about a minute (11:35 to 11:37 PM MT, niced lower) and the
+  machine's load was 5 to 6 on 2 cores (others' work); no test of it fell. Said so in the mail.
+  THE QUICK LIST, on the handed sha (the landed merge): `node tools/plan-values.mjs --check`, `tsc --noEmit`
+  and `vitest run tests/world/marks`; the counts are in the mail and under this line once measured.
+- gc is off in this clone (`git config gc.auto 0`; rule 3). 8.0 G free.
+- A correction: the section under this one said "to 11:56 PM MT"; the clock read 11:55. Mended here.
+
+OWED BY ME FOR THE NEXT REV OF CODE (rule 1 of 1:22 AM MT: a test's time limit is a named number of its
+own): to read every test of tests/world/marks for a limit that stands on vitest's own 5,000 and decodes
+pictures or reads a pack; with dev/differ.py. Not in this rev: it holds no test.
+
+## MARKS PROOFS 19 for t38 (Dec 3, 2026, 10:42 to 11:55 PM MT): the whole run in the wait, the stills proved to differ
+
+The lead's mails: 10:42 PM MT ("the tip e4742e37 (pictures, MADE.txt, the report; no src, no tests) rides t38
+by itself: hand it in at the landing mail over the landed main"; Q1 and Q2: YES to both picks; the pair goes
+to Brandon with the words "do not match the approved FX6-3"); 11:29 PM MT (the whole run is made NOW on a
+scratch union with trial/t37, never pushed; at the landing mail the quick list and tsc on the landed merge);
+11:33 PM MT (a sheet that sets two states side by side is made by a script that proves the stills differ).
+
+THE WHOLE RUN IN THE WAIT. MEASURED 11:30 to 11:53 PM MT, niced (nice -n 15), on the scratch merge c263d33d
+(e4742e37 with trial/t37 8bfbdb14d115e61cd6af693e800b2eae98264f90; never pushed, deleted after):
+- `npm test` exit 0: 807 files passed of 807; 12,105 tests passed, 0 failed, 1 expected fail, 51 skipped,
+  9 todo; 1,379.52 s; tsc 0 (inside it). `npm run build` exit 0 (dist/ 3,485 files, 99,157,478 bytes).
+- the scratch differed from trial/t37 by 12 files, 68 lines added: the ten pictures, MADE.txt, this report.
+The commit after e4742e37 adds words to MADE.txt and to this report only (no picture, no src, no tests).
+
+THE STILLS DIFFER. MEASURED 11:36 PM MT on the stills the ten sheets were cut from (MADE.txt, last line,
+has every count). In short: before and now differ in 2,011,714 of 2,073,600 px; before, the mark's pixels
+reach to 1.5, 2.4, 3.0 and 7.5 px of the four corners of its own rectangle (square); now they stand 10.7,
+11.5, 12.7 and 16.1 px back (round). The three moments, the stand-in and the painted ground, the six steps
+of the release and the field pair each differ pair by pair; the four windows are four sizes. The first live
+step 38284 has 11 px of the dark edge colour where 38285 has 5,653 (the pale rim is there); the dark edge
+begins at x 603, 650, 781, 1032 at steps 38285, 38298, 38313, 38341 (the lane is cleared behind).
+The script is by hand (out/work/marks-19/differ.py), NOT in the repo: a tool under src/world/marks/dev/
+would be code on a tip the lead listed as holding none. MY PICK: it comes in with the marks' next rev of
+code as dev/differ.py, with that rev's whole run; until then every sheet of mine is measured with it by hand.
+
+A THING I DID NOT DO, said as it was: at 11:37 PM MT I meant to stop that whole run to start it again with
+the script in the tree, and typed a stop by the commands' names. It was refused before anything ran: a stop
+by name could have ended another agent's run on a shared machine. Nothing was stopped; the run went on to
+its end and is the one counted above. A run of mine is stopped by its own number only, or left to end.
+
+NOT DONE: the quick list and tsc on the landed merge (owed at the landing mail); the hand-in of this tip.
+PICKS of this rev: 0 new (25 in all). Takes: 0 made, 0 kept (code part). Start 2:32 AM MT.
+
+## MARKS 19 HANDED IN (Dec 3, 2026, 9:56 to 10:38 PM MT): the landed main 36e6bd11 merged, one whole run, the proofs owed
+
+The lead's mail of 9:56 PM MT (T36 landed, main 36e6bd11; "merge the landed main ... say in one line where
+MARKS 19 stands (sha, whole run)") and its order of 6:12 PM MT ("the proofs of your point 7 are owed on that
+main with the hand-in or right after, the pair beside FX6-3 first").
+
+THE SHA HANDED IN: `agent/world-marks-stampede` 0b9ef20b5ab1eb922511084394a4162ce3d5ae1e, the merge of main
+36e6bd11 over 92cf8366 (never rebased; the trailer once as its last line). MARKS 18 (the round corners of
+BUILD-36, b65f59f6) rides inside it. Mailed at 10:20 PM MT to the lead and to the sheets' painter (WORLD 17).
+The lead's mail of 10:28 PM MT lists it in t37 ("MARKS 19 0b9ef20b (by itself ...)"); the trial judges.
+The commits after 0b9ef20b on this branch hold pictures, MADE.txt and this report only: no file of src/ or
+tests/ (`git diff 0b9ef20b HEAD --stat -- src tests` is empty).
+
+MEASURED on 0b9ef20b, 9:57 to 10:19 PM MT, niced (nice -n 15), alone, one whole run:
+- `npm test` exit 0: 779 files passed of 779; 11,812 tests passed, 0 failed, 1 expected fail, 51 skipped,
+  9 todo; 1,340.60 s. tsc 0 (inside it). `npm run build` exit 0 (dist/ 3,428 files, 95,430,253 bytes).
+- tests/world/marks: 9 files, 363 passed.
+- `npm run mark-floor -- --check`: PASS, 3 pairs (LA1 3.68:1 with 99.7%, LA2 3.39:1, LA8 6.27:1): on the
+  STORED pairs, which are of main f7c9f80a's ride (the square corners of before). See NOT DONE.
+These counts are STATED to the lead until its trial t37 ends.
+
+THE PROOFS OWED, MADE ON THAT SHA (10:20 to 10:37 PM MT; `assets-src/marks/proof/MADE.txt` has how, to the
+pixel). Ten pictures committed, each under 3,000,000 B (the rule of 9:56 PM MT), each looked at by me:
+1. the pair before and now beside FX6-3 moment 2 (2241x949): before, the square corners of main f7c9f80a;
+   now, the round corners; the approved picture; under each the lane's far end three times;
+2. to 4. the lane beside FX6-3, moments 1, 2 and 3, on the painted floor (1398x798 each);
+5. the lane beside FX6-3 moment 2 on the stand-in ground (1908x1746);
+6. the four windows at one third size (1075x1265);
+7. the release flash and the lane cleared behind (2176x1240), steps 38244 to 38341;
+8. the rim accent of the first live step 38284 beside the step after (4434x1116);
+9. the pair field number and health mark over the live lane, stand-in and painted, step 38313 (1208x1016);
+10. the real cards of land 4 on an own ride of LA4.1 (1824x1020): the bracket, the Fissure strip, the Spray.
+MADE AND NOT COMMITTED (in out/work/marks-19/proof-main, which git ignores): the clip of the tell (mp4,
+7,009,750 B: no film is committed), the four window stills and the live still (each over 5,000,000 B), the
+whole sheets of circle, sector, Stampede and rings (not owed again).
+
+WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md l.7, its kinds; no number: rule 6), on these ten:
+- DOES NOT MATCH THE APPROVED PICTURE: the lane's corners are round and FX6-3's are square. Ordered so by
+  the manager's BUILD-36 (GAME-PLAN-settings.md l.132) over the approved picture; the lead's word of
+  5:49 PM MT. Picture 1 is the one for Brandon's eye.
+- does not match the approved picture: the rim is a dark line with a thin pale one inside; FX6-3's edge is
+  crimson with a white line inside (the decided pair of before: the dark rim is in use for contrast).
+- does not match the approved picture: the front of the tell is a dark and a pale line and the fill behind
+  it is only a little denser; FX6-3 has one white line with a bright wash behind it.
+- does not match the approved picture: the lane begins at the Breaker's front and he stands beside its
+  start (the rules' card since the roles' lanes, J LANES); in FX6-3 the lane begins under his feet.
+- parts pass through each other: the rider's flail ball lies over the lane's upper far corner (pictures 1,
+  2 to 4) and over the boss's health mark and beside his number (picture 9). The bodies' layer, not the marks'.
+- flicker or pop: the whole rim turns pale for the first live step and is dark again the step after
+  (pictures 7 and 8). That is the plan's accent (ACCENT_TICKS, numbers.ts); a paused frame shows it.
+- no kind of the list fits: in the upright phone window the lane's start and the boss lie beyond the left
+  edge of the view (picture 6); the window's view is the scene's.
+- land 4 (picture 10) is on stand-in ground and bodies: unfinished by the list's words, not a mark's fault.
+
+NOT DONE:
+- The floor check's stored pair of LA1 (tests/world/marks/screens/, dev/screens.json) is still of main
+  f7c9f80a's ride. proof.mjs made the new pair (step 38244; out/work/marks-19/screens-main) and I put the
+  stored one back: each still is about 5,000,000 B, over the rule for a new proof. QUESTION for the lead;
+  my pick: remake them as a rev of their own for t38 only on the lead's word, since the paint's colours did
+  not move in MARKS 18 or 19 and the check measures colour against floor, not the corners.
+- The proofs of main f7c9f80a in the folder hold 36 files over 3,000,000 B and one clip, all committed
+  before the rule ("no NEW proof"). My pick: they stay (taking them out shrinks no clone) unless ordered.
+- No picture of a Skylord's dive or of a lane shorter than wide: no stored ride reaches one.
+- The walls' clip (`cut`, the scene's mail of 8:27 PM MT): not built, no order; a painter that ignores it
+  paints the whole mark (more than hurts, never less).
+PICKS of this rev: 0 new (25 in all). Takes: 0 made, 0 kept (code part). Start 2:32 AM MT.
+
 ## MARKS 19, since (Dec 3, 2026, 8:16 to 8:34 PM MT): the contract's row, two held tests, the bit of Reduce Motion, a rehearsal. STILL NOT HANDED IN
 
 Tip of the code d074e27a on `agent/world-marks-stampede` (0d52a026 the merge of main 7a5b39ce, T35 landed,

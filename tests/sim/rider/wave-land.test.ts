@@ -7,12 +7,16 @@
 // BALANCE) and held against the data's columns; the lands and the levels are the data's.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { levelId, makeFixture, waveDamageMult } from '../../../src/sim/contract/index';
 import type { DamageClass, Fixture, Hazard, LevelRef, Shape, SimEvent } from '../../../src/sim/contract/index';
 import { classDamage, rider } from '../../../src/sim/rider/index';
 import { ROOT, body, hazard, planTables } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const WAVE = 'wave_dmg_land_mult';

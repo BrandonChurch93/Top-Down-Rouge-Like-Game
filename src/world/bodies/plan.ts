@@ -27,19 +27,28 @@ export const LINES_IN_DATA = [
  * painter under these names); tests/world/bodies/plan-names.test.ts holds the two to one value.
  */
 export const lineInData = (name: LineName): name is LineName & SettingName => Object.hasOwn(settings, name);
-const inData = lineInData;
+/**
+ * The data's name of a line, or nothing where the data does not name it. The readers below ask this and never
+ * narrow the line's own name by `lineInData`: on the day src/data names every line, the type of "a line the data
+ * does not name" is empty, and a prose arm that read a name so narrowed did not compile (TS2339 on `never`;
+ * FOUND by the scene's agent on the union with the data's DV32, Dec 3, 2026, 11:37 PM MT). So the prose arm
+ * reads by `LineName` whole and compiles with any count of the lines in the data, from none to all.
+ */
+const dataNameOf = (name: LineName): SettingName | undefined => (lineInData(name) ? name : undefined);
 
 /** A number of the plan: by its name in src/data where the data names it, else from its line of prose (plan-lines.json: its file and line stand beside it). */
 export function lineNumber(name: LineName): number {
-  if (inData(name)) return settingNumber(name);
-  const v = planLinesJson.values[name].value;
+  const inData = dataNameOf(name);
+  if (inData !== undefined) return settingNumber(inData);
+  const v: unknown = planLinesJson.values[name].value;
   if (typeof v !== 'number') throw new Error(`plan-lines.json: ${name} is no number`);
   return v;
 }
 /** A colour of the plan, as 0xRRGGBB: by its name in src/data (a setting of the kind `colour`) where the data names it, else from its line of prose. */
 export function lineColour(name: LineName): number {
-  const v = inData(name) ? settingWord(name) : planLinesJson.values[name].value;
-  if (typeof v !== 'string' || !/^#[0-9a-f]{6}$/i.test(v)) throw new Error(`${inData(name) ? 'src/data/settings.json' : 'plan-lines.json'}: ${name} is no colour`);
+  const inData = dataNameOf(name);
+  const v: unknown = inData !== undefined ? settingWord(inData) : planLinesJson.values[name].value;
+  if (typeof v !== 'string' || !/^#[0-9a-f]{6}$/i.test(v)) throw new Error(`${inData !== undefined ? 'src/data/settings.json' : 'plan-lines.json'}: ${name} is no colour`);
   return parseInt(v.slice(1), 16);
 }
 
