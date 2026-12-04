@@ -44,27 +44,34 @@ describe('the foot of the HUD\'s tray (ViewSize.hudTray)', () => {
         // Never 0, never at or above the strip's foot (the contract: absent is the one way to say none).
         if (whole.hudTray !== undefined) expect(whole.hudTray).toBeGreaterThan(whole.hudTop ?? 0);
       }
-      // Every window of the four has a tray under its plain bar: the rule is not empty.
-      expect(windowView(win, lay, data, BASE).hudTray, name).toBeGreaterThan(0);
     }
+    // The rule is not empty, and not said everywhere: a window whose slots lie inside its strip says none.
     expect(said).toBeGreaterThan(0);
+    expect(said).toBeLessThan(WINDOWS.length * SCALES.length * KINDS.length);
   }, READS_FILES_MS);
 
   it('the input `view` carries it in whole thousandths of L, every time; a view with none carries no such key, and one at or above the strip\'s foot none either', () => {
     const data = makeCore().data;
+    let carried = 0;
     for (const name of WINDOWS) {
       const win = windowOf(name);
       const lay = layoutWindow(win);
-      const whole = windowView(win, lay, data, BASE);
-      const sent = viewInputOf(whole);
-      expect(sent.hudTray).toBe(Math.round(whole.hudTray! * VIEW_UNITS_PER_L));
-      expect(Number.isInteger(sent.hudTray)).toBe(true);
-      expect(sent.hudTray!).toBeGreaterThan(sent.hudTop ?? 0);
+      for (const kind of KINDS) {
+        const whole = windowView(win, lay, data, BASE, kind);
+        const sent = viewInputOf(whole);
+        const units = whole.hudTray === undefined ? undefined : Math.round(whole.hudTray * VIEW_UNITS_PER_L);
+        if (units !== undefined && units > sent.hudTop!) {
+          expect(sent.hudTray, `${name} ${kind}`).toBe(units);
+          expect(Number.isInteger(sent.hudTray)).toBe(true);
+          carried += 1;
+        } else expect('hudTray' in sent, `${name} ${kind}`).toBe(false);
+      }
       const bare = viewOf(win.width / win.height, data, hudTopShare(lay, BASE));
       expect('hudTray' in viewInputOf(bare)).toBe(false);
       // A tray that the rounding lays at the strip's own foot is no tray: the input never says one the rules would drop.
       expect('hudTray' in viewInputOf({ ...bare, hudTray: bare.hudTop ?? 0 })).toBe(false);
     }
+    expect(carried).toBeGreaterThan(0);
   }, READS_FILES_MS);
 
   for (const name of WINDOWS) {
@@ -75,9 +82,11 @@ describe('the foot of the HUD\'s tray (ViewSize.hudTray)', () => {
       core.act('menu.title.ride');
       expect(core.state()!.meta.start.view).toEqual(whole);
       expect(core.state()!.view.base.hudTray).toBe(whole.hudTray);
-      expect(hudFoot(core.state()!)).toBe(whole.hudTray);
+      // The rules' reader of the foot: the tray's where the window says one, else the strip's.
+      const foot = whole.hudTray ?? whole.hudTop;
+      expect(hudFoot(core.state()!)).toBe(foot);
       core.step();
-      expect(hudFoot(core.state()!)).toBe(whole.hudTray);
+      expect(hudFoot(core.state()!)).toBe(foot);
       // A change of the window: the view sent holds the new window's tray.
       const views = () => core.replay()!.inputs.flatMap((e) => (e.type === 'view' ? [e] : []));
       const other = windowOf(WINDOWS.find((n) => n !== name)!);
@@ -86,11 +95,12 @@ describe('the foot of the HUD\'s tray (ViewSize.hudTray)', () => {
       for (let i = 0; i < core.data.stepHz && views().length === before; i++) core.step();
       expect(views().length).toBe(before + 1);
       const { tick: _tick, ...body } = views().at(-1)!;
-      expect(body).toEqual(viewInputOf(windowView(other, layoutWindow(other), core.data, BASE)));
-      expect(body.hudTray).toBeGreaterThan(0);
+      const now = windowView(other, layoutWindow(other), core.data, BASE);
+      expect(body).toEqual(viewInputOf(now));
+      expect('hudTray' in body).toBe(now.hudTray !== undefined);
       core.step();
-      expect(core.state()!.view.base.hudTray).toBe(body.hudTray! / VIEW_UNITS_PER_L);
-      expect(hudFoot(core.state()!)).toBe(body.hudTray! / VIEW_UNITS_PER_L);
+      expect(core.state()!.view.base.hudTray).toBe(body.hudTray === undefined ? undefined : body.hudTray / VIEW_UNITS_PER_L);
+      expect(hudFoot(core.state()!)).toBe((body.hudTray ?? body.hudTop!) / VIEW_UNITS_PER_L);
     }, RIDES_LOOP_MS);
   }
 
