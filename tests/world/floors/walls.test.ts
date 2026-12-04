@@ -1,8 +1,10 @@
-// The map wall's WORKING painter (src/world/floors/walls.ts): what it lays for a wall of the scene's list,
-// that it changes nothing, and that nothing of it is in the game (the lead's order of Dec 4, 2026, 1:06 AM
-// MT: "nothing goes into the game, the pack or the register before my word on the sheet and the manager's
-// word on the look"). No size of the game is typed here: the ground's bounds and the walls' depths below are
-// the test's own boxes, and the frames' sizes are the test's own pack.
+// The map wall's painter (src/world/floors/walls.ts): what it lays for a wall of the scene's list, that it
+// changes nothing, and that it is IN the game (the manager's BUILD-47 of Dec 4, 2026, 6:05 AM MT: the third
+// sheet confirmed as a working look, "a wall that is drawn"; the lead's order of 6:15 AM MT: THE SWITCH). Before
+// that word nothing of it was in the game (the lead's order of 1:06 AM MT), and the last three tests held
+// that; they are turned here to hold the switch. WORKING pictures, not approved. No size of the game is typed
+// here: the ground's bounds and the walls' depths below are the test's own boxes, and the frames' sizes are
+// the test's own pack.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -13,7 +15,9 @@ import { MAP_WALL, MAP_WALL_IDS, blankItem } from '../../../src/scenes/level/kin
 import { SceneModel } from '../../../src/scenes/level/model';
 import type { Bounds } from '../../../src/sim/contract/types';
 import { WALL_LOOK } from '../../../src/world/floors/look';
-import { WALL_FRAMES, fitted, groundOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { SOLIDS, registerSolids, unregisterSolids } from '../../../src/world/floors/solids';
+import { WALLS_PART, WALL_FRAMES, fitted, groundOf, sideOf, wallPainter, type WallSide } from '../../../src/world/floors/walls';
+import { lookFor } from '../../../src/world/index';
 import { drop, hold } from '../../../src/world/sheets/pack';
 import { PHASE_1_WINDOWS, aspectOf } from '../../scenes/level/run';
 import { READ_MS, SUMS_MS } from './limits';
@@ -247,36 +251,88 @@ describe('R80: the scene\'s own walls carry the legal ground the painter reads',
     const model = new SceneModel();
     model.tick(state, dev.events);
     const walls = model.list(state, 0).filter((it) => it.kind === 'solid' && it.look === MAP_WALL).map((it) => ({ ...it }) as unknown as WorldItem);
-    const sideOf = new Map<number, WallSide>((Object.keys(MAP_WALL_IDS) as WallSide[]).map((side) => [MAP_WALL_IDS[side], side]));
-    expect(walls.map((w) => sideOf.get(w.id)).sort()).toEqual(['x0', 'y0']);
+    const byId = new Map<number, WallSide>((Object.keys(MAP_WALL_IDS) as WallSide[]).map((side) => [MAP_WALL_IDS[side], side]));
+    expect(walls.map((w) => byId.get(w.id)).sort()).toEqual(['x0', 'y0']);
     for (const w of walls) {
-      expect(groundOf(w), `the wall ${sideOf.get(w.id)} carries the legal ground`).toEqual(ground);
+      expect(groundOf(w), `the wall ${byId.get(w.id)} carries the legal ground`).toEqual(ground);
+      // the side the painter of the game reads from the item's own place is the side the scene's id names
+      expect(sideOf(w), `the wall ${byId.get(w.id)} by its own place`).toBe(byId.get(w.id));
       const laid: Laid[] = [];
-      wallPainter(PART, { side: (item) => sideOf.get(item.id) ?? null })(w, sinkOf(laid));
-      expect(laid.length, `the painter lays the wall ${sideOf.get(w.id)}`).toBeGreaterThan(0);
+      wallPainter(PART, { side: (item) => byId.get(item.id) ?? null })(w, sinkOf(laid));
+      expect(laid.length, `the painter lays the wall ${byId.get(w.id)}`).toBeGreaterThan(0);
     }
     // Read and not kept: the state's ground is as it was.
     expect(state.field.bounds).toEqual({ x0: -half, y0: -half, x1: half, y1: half });
   });
 });
 
-describe('the map wall is WORKING: nothing of it is in the game', () => {
-  const files = (dir: string, out: string[] = []): string[] => {
-    for (const n of readdirSync(dir)) {
-      const p = join(dir, n);
-      if (statSync(p).isDirectory()) files(p, out); else if (/\.(ts|tsx|mjs|js)$/.test(n)) out.push(p);
-    }
-    return out;
-  };
+describe('the map wall is IN the game: the switch', () => {
+  const SIDES: readonly WallSide[] = ['x0', 'x1', 'y0', 'y1'];
+  /** The game's own part of the wall's pictures, as a pack of the test: the same frames' names, the test's sizes. */
+  const GAME = { packer: 1, pack: 'walls-game-test', frames: { [`${WALLS_PART}/${WALL_FRAMES.run.y0}`]: frame(RUN_TOP), [`${WALLS_PART}/${WALL_FRAMES.run.x0}`]: frame(RUN_LEFT), [`${WALLS_PART}/${WALL_FRAMES.run.x1}`]: frame(RUN_LEFT), [`${WALLS_PART}/${WALL_FRAMES.corner.y0[0]}`]: frame(CORNER) } };
 
-  it('no code of src/ names the wall\'s painter but the file that holds it', { timeout: READ_MS }, () => {
-    const own = join(ROOT, 'src', 'world', 'floors', 'walls.ts');
-    const named = files(join(ROOT, 'src')).filter((p) => p !== own && /wallPainter|floors\/walls['"]|WALL_FRAMES/.test(readFileSync(p, 'utf8')));
-    expect(named.map((p) => p.slice(ROOT.length + 1))).toEqual([]);
+  it('the side of a wall is read from the item\'s own place against the legal ground it carries: no id is read', { timeout: SUMS_MS }, () => {
+    for (const side of SIDES) {
+      expect(sideOf(wall(side)), side).toBe(side);
+      // whatever id the scene gave it
+      expect(sideOf({ ...wall(side), id: 7 } as WorldItem), side).toBe(side);
+      // an item that carries no legal ground is no map wall
+      expect(sideOf(wall(side, null)), `${side} with no bounds`).toBeNull();
+    }
+    // where the way is open on its side there is no wall to read: a wall along the open edge is none of the ground's
+    expect(sideOf(wall('y0', { ...GROUND, y0: null }, PAST, GROUND))).toBeNull();
+    // a thing with no run (a pillar that happened to carry the ground) is no wall
+    expect(sideOf({ ...wall('y0'), x2: 0, y2: 0 } as WorldItem)).toBeNull();
   });
 
-  it('its folder holds no part.json, so the packer, the register and the ledger do not take it', { timeout: READ_MS }, () => {
-    expect(existsSync(join(ROOT, 'assets-src', 'walls-la1', 'part.json'))).toBe(false);
+  it('the solids\' painter of the game hands a wall that carries the legal ground to the wall\'s painter, from the part walls-la1; a wall of the field that carries none is laid as before', { timeout: SUMS_MS }, () => {
+    const cls = wall('y0').look;
+    hold(GAME as never); registerSolids();
+    try {
+      const painter = lookFor('solid', cls, '');
+      expect(painter, 'the game names a painter for a solid of the look wall').not.toBeNull();
+      for (const side of ['y0', 'x0', 'x1'] as const) {
+        const game: Laid[] = [], own: Laid[] = [];
+        painter!(wall(side), sinkOf(game));
+        wallPainter(WALLS_PART, { side: () => side })(wall(side), sinkOf(own));
+        expect(game.some((p) => p.what === `${WALLS_PART}/${WALL_FRAMES.run[side]}`), `the run of ${side}`).toBe(true);
+        expect(game, `the wall ${side} is laid as the wall's painter lays it`).toEqual(own);
+      }
+      // a wall of the field (no legal ground on it): nothing of the map wall's part, and what the solids' rows lay for the class or nothing
+      const field: Laid[] = [];
+      painter!(wall('y0', null), sinkOf(field));
+      expect(field.filter((p) => p.what.startsWith(`${WALLS_PART}/`) || p.what === 'box')).toEqual([]);
+      if (!SOLIDS.some((r) => r.class === cls)) expect(field).toEqual([]);
+    } finally { unregisterSolids(); drop(GAME as never); }
+    expect(lookFor('solid', cls, '')).toBeNull();
+  });
+
+  it('its folder holds a part.json for the land\'s pack, every frame the painter names with its "from", and no dev manifest', { timeout: READ_MS }, () => {
+    const dir = join(ROOT, 'assets-src', WALLS_PART);
+    expect(existsSync(join(dir, 'part.dev.json'))).toBe(false);
+    const part = JSON.parse(readFileSync(join(dir, 'part.json'), 'utf8')) as { part: string; pack: string; frames: { name: string; file: string; from: string }[] };
+    const floor = JSON.parse(readFileSync(join(ROOT, 'assets-src', 'floor-la1', 'part.json'), 'utf8')) as { pack: string };
+    expect(part.part).toBe(WALLS_PART);
+    expect(part.pack).toBe(floor.pack);
+    const named = [WALL_FRAMES.run.x0, WALL_FRAMES.run.x1, WALL_FRAMES.run.y0, ...WALL_FRAMES.corner.y0];
+    expect(part.frames.map((f) => f.name).sort()).toEqual([...named].sort());
+    for (const f of part.frames) {
+      expect(existsSync(join(dir, f.file)), f.file).toBe(true);
+      expect(existsSync(join(dir, f.from)), `${f.name}: its "from" ${f.from}`).toBe(true);
+    }
+  });
+
+  it('no code of src/ names the wall\'s painter but its own file and the solids\' painter, which hands it its walls', { timeout: READ_MS }, () => {
+    const files = (dir: string, out: string[] = []): string[] => {
+      for (const n of readdirSync(dir)) {
+        const p = join(dir, n);
+        if (statSync(p).isDirectory()) files(p, out); else if (/\.(ts|tsx|mjs|js)$/.test(n)) out.push(p);
+      }
+      return out;
+    };
+    const own = join(ROOT, 'src', 'world', 'floors', 'walls.ts');
+    const named = files(join(ROOT, 'src')).filter((p) => p !== own && /wallPainter|floors\/walls['"]|\.\/walls['"]|WALL_FRAMES/.test(readFileSync(p, 'utf8')));
+    expect(named.map((p) => p.slice(ROOT.length + 1).split('\\').join('/'))).toEqual(['src/world/floors/solids.ts']);
   });
 
   it('the painter, its dev page and its still script read no clock of the machine and no unseeded random number', { timeout: READ_MS }, () => {
