@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 82, PUSHED, NOT HANDED IN: D's line after the trial, the contract's new round, J 47 and four painters' reports laid; the trial not landed (Dec 4, 2026, 12:00 PM MT)
+
+- `agent/phase2-map` e365cddeaea490e4830ec0a082f3d85f055aadd8 (OWED rev 82, written 11:56 AM MT, one commit over rev 81 1f52d158017890d8d24f6c63705207dc0d7b7344; `work/OWED.md` alone). Main at the push: c4e49921194f085fe13acf34129f40f56903ac34 (MEASURED by `git ls-remote origin main` at 12:00 PM MT).
+- COUNTS (MEASURED by the script that writes the file): 791 open rows of 1,208 ids; 6 new (O1203 to O1208); 0 closed; 1 row under another wait than in rev 81.
+- BY WAIT (MEASURED, the same script): the lead 335, nothing 203, another owner 139, not owed 49, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- THE TRIAL, MEASURED at the fetch of 11:52 AM MT: main is c4e49921 and `trial/t39` is 0592589f, both unmoved since rev 81. 11 agent heads moved, two of them mine, one new (`agent/contract-round` 3da7f518).
+- NEW (6): O1203 D, on the lead (a Bleed's or a Burn's tick under ground and a true death there: D UNDER 1, code 2944d3f8, no whole run, the line rides after the trial); O1204 A, on nothing (two lines of the contract's words the ruling overturns, by D; MEASURED by reading: they stand on main and on A's newest head); O1205 D, on the lead (an elite's blast tells its hit: D HURT 1, code fafdff57; what six readers now show is before the manager); O1206 A, on the lead (three words of the contract for the round after the trial, R96, R97, R101, on `agent/contract-round`); O1207 J, on nothing (J 48: a giant that tells nothing more at a prop, found, not mended); O1208 Q7, on nothing (the Smite's mend under Reduce Motion, c35b9d8a, no quick list and no whole run yet).
+- MOVED (1): O1199 (Q1) from nothing to the lead: the measure, the forecast and the answer are made; the plan of four levers with each one's owners is before the lead.
+- STATED BY OWNERS, laid, not measured by me: J 47's whole run alone on a64741c9: 893 of 893 files, and its nine stored rides equal (O1170); D's quick lists, each with the one known red of the walls' stored ride on its tree (O1192, O1205).
+- UPDATED IN PLACE: O1196, O1192, O1163, O1180, O1170, O1181, O1199, and by their subjects alone O1186, O1139, O1175.
+- PICKS (0). No test, no tsc and no build were run for this rev: it moves `work/OWED.md` alone.
+- NOT DONE: BUILD-53 to BUILD-56 and addenda 024, 025 are not on main (row O1190). Section 2.4 has no column for the trial. Three heads are read by their subjects alone. A's code is not read past its README.
+- NOT LINES I HOLD: the owners' mails to the lead and the lead's rulings to owners but as their reports quote them (the lead's of 11:07, 11:24 and 11:37 AM MT among them); the trial's whole run; no sheet, take or still is looked at by me.
+- AFTER THIS REV WAS WRITTEN: the lead's mail to all of 11:58 AM MT, Dec 4 (one red file in the trial, a second pass, the landing at about 2:45 PM, the next round's base `trial/t39` 0592589f, hand-ins on it by 2:15 PM). Rev 82 says no mail since rev 81, which was so at its writing; the mail is laid in rev 83. My pick: I merge the trial's head into my two branches for rev 83, run tsc and the whole run alone on that union and hand in one sha.
+
 ## OWED rev 81, PUSHED, NOT HANDED IN: the larger trial on origin laid by ancestry; nine reports laid (Dec 4, 2026, 11:36 AM MT)
 
 - `agent/phase2-map` 1f52d158017890d8d24f6c63705207dc0d7b7344 (OWED rev 81, written 11:33 AM MT, one commit over rev 80 49502e2e0964a8dbb615549a0a112ad75e98a3d5; `work/OWED.md` alone). Main at the push: c4e49921194f085fe13acf34129f40f56903ac34 (MEASURED by `git ls-remote origin main` at 11:36 AM MT).
