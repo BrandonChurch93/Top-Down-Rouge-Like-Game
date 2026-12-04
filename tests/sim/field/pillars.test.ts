@@ -42,8 +42,11 @@ const COURT_LEVELS: readonly number[] = ((): number[] => {
   return table.rows.filter((r) => r[table.header.indexOf('Map shape')] === WALLED_COURTYARD).map((r) => Number(r[table.header.indexOf('Level')]));
 })();
 const court = (seed?: number, level = COURT_LEVELS[0]!): FieldFixture => fieldFixture({ level: levelId({ land: 1, level }) }, {}, seed);
-/** Every solid of the yard: the disc about the start that holds it whole. */
-const all = (f: FieldFixture): Solid[] => solidsNear(f.state, f.ctx, { x: 0, y: 0 }, HALF * Math.SQRT2 + R);
+/**
+ * Every solid of the yard: the disc about the start that holds it whole. The yard's four walls, which the
+ * field lays as solids of class 'wall' past the bounds (./map-walls.test.ts), are no solid of the yard.
+ */
+const all = (f: FieldFixture): Solid[] => solidsNear(f.state, f.ctx, { x: 0, y: 0 }, HALF * Math.SQRT2 + R).filter((s) => s.class !== 'wall');
 
 /** The four lines of the plan's check on the pinned Courtyard, as it printed them: the measure and its bound. */
 const CHECK: Readonly<Record<string, { got: string; least: string }>> = ((): Record<string, { got: string; least: string }> => {
@@ -70,7 +73,7 @@ describe('the Walled Courtyard\'s pinned pillars', () => {
     expect(COURT_LEVELS.length).toBeGreaterThan(0);
   });
 
-  it('every Courtyard level holds exactly courtyard_pillar_count pillars and no other solid: of the class \'pillar\' (the lead\'s order of Dec 3, 2026, 8:26 AM MT), of the Small size (prop_small_radius_L), at the plan\'s places in the plan\'s order, ids from 0, the same for every seed and level', () => {
+  it('every Courtyard level holds exactly courtyard_pillar_count pillars and no other solid inside its walls: of the class \'pillar\' (the lead\'s order of Dec 3, 2026, 8:26 AM MT), of the Small size (prop_small_radius_L), at the plan\'s places in the plan\'s order, ids from 0, the same for every seed and level', () => {
     const points = courtyardPillars();
     expect(points.length).toBe(COUNT);
     for (const level of COURT_LEVELS) {
@@ -86,7 +89,7 @@ describe('the Walled Courtyard\'s pinned pillars', () => {
           expect(s.shape).toEqual({ kind: 'circle', x: at.x, y: at.y, r: R });
         });
         // The state's list holds those the camera is near, the same solids.
-        for (const s of solidsOf(f.state)) expect(list[s.id]).toEqual(s);
+        for (const s of solidsOf(f.state)) if (s.class !== 'wall') expect(list[s.id]).toEqual(s);
         // And the contract knows the word, and it is no prop's.
         expect(PROP_CLASSES as readonly string[]).not.toContain(PILLAR);
       }

@@ -3,6 +3,153 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## T39, THE MOTH'S MEND: THE RIDER KEEPS OUT OF A LANE HE WAS SHOWN UNTIL ITS HAZARD IS SPENT (Dec 4, 2026, 7:59 AM MT)
+
+By the lead's ruling of 5:24 AM MT ("RULED, YES, your pick: the rider keeps out of a lane he was shown until
+its hazard is spent (the mark's shape as it stood in its tell, held in the rider's own memory; nothing of
+src/sim/ moves). Red first on the probe's 18. One rev of its own, over the view rev."). The chain: the view rev
+fff955f67e1df6782cb91a355c5791fcbcdac777 -> the code 3853a93715c9e7fe9e8b4e7fed6ee2ee69c7e09c (5 files of bots/
+and tests/bots/, no other) -> the merge def93c0f7dd73a81908400f975eb34aa6b1a7bb3 of main
+878347f4bb55fb5a94ddf38b8c92cb2437a6e703 (the walls landed; ONE conflict, work/INTEGRATION.md, the contract's
+file, changed on both sides by the contract's own revs: both sides' sections kept whole, mine first, main's
+after, no line added) -> the merge 395cc7ace8025033534a505d1e3a4b0a92e6086f of main
+5a9039bf100bd8ffb7dadcd70078bfbf69cc238c (9 files of work/manager/ and kit/addenda/ alone, no conflict) -> this
+report. Nothing of replays/, judged/, bots/out/, src/ or work/PICKS.md is mine in it. The sha still holds the
+screens' 77f62515 (in the view rev by merge), which main does not hold yet.
+
+CORRECTION of the section below: its heading says 6:03 AM MT; the clock read 6:00 AM MT when it was pushed.
+
+### 1. THE FAULT (MEASURED 5:16 to 5:22 AM MT on main ad9e467e; mailed 5:22 AM MT)
+
+LA7.7, the rider `all` (50 of 50 ranks and the Revive), the wide window, seeds 0 to 3: 4 of 4 died in the
+first fight, the Death's-Head Moth (ticks 16,239 / 14,454 / 15,204 / 14,596). 22 hits in that fight: 18 where
+he had REACTED to the mark, kept out of the lane through its tell, and rode back into it while the strike
+flew; 3 not reacted (the model's share); 1 inside. The four files: /tmp/t36/keep/moth-{0,1,2,3}.json (kept on
+my machine, not in the repo; each holds every hit with the mark's shape in its tell and at the hit, the
+rider's place and his distances; the probe is out/work/probe-moth.mjs, never committed).
+WHY: a Swoop's hazard holds in `shape` only the band that hurts this tick (1.8 L deep, 10 L/s down the lane:
+the bosses' agent's mail of 6:17 AM MT, src/sim/boss/skylord.ts l.1258 to l.1264); the old `see()` steered by
+`shape` alone, so the lane ahead of the band read as free ground the tick the strike went live.
+
+### 2. THE MEND (bots/policy.ts alone)
+
+- `Mind.shown`: by a hazard's id, the shape it held when he last saw it in its tell (`wholeOf`).
+- `laneOf(h, mind)`: in the tell it remembers and gives nothing; while the strike is live it gives the told
+  shape where the strike lies elsewhere than told (`sameShape`); a strike that lies where it was told has no
+  lane apart from itself.
+- `see()`: a mark he reacted to is steered round by its shape AND its lane until the hazard is gone from the
+  state; `shown` forgets a hazard with `marks`. He draws once a hazard as before.
+- Nothing of src/sim/ is read but the hazard's own `shape` and `phase`. The contract's `mark.shape` (the
+  printed lane) is NOT read: the memory is the rider's own, as ruled.
+- STATED, a width the mend does not take: behind the band's back the lane hurts nobody (the bosses' agent,
+  6:17 AM MT); the rider keeps out of the whole told lane till the hazard is spent, which errs toward care.
+
+PICK, 1 new (bots/policy.ts, in `see()`): the ruling does not say when a strike he FIRST comes near while it
+flies is met; its lane counts as the strike does, so he draws for it within his own width of the lane. To
+undo: measure `shape` alone there.
+
+### 3. RED FIRST, THEN GREEN (MEASURED in a scratch copy of the tree, beside four probes of mine)
+
+- `tests/bots/lane.test.ts` (4 unit tests) and `tests/bots/lane-ride.test.ts` (1 test of the pack and LA7.7 on
+  seeds 0 to 3, the rider `all`, by the policy's own `decide` to the end of the first fight: a strike flew its
+  lane, and no hit landed from a mark he had reacted to in its tell). `tests/bots/limits.ts` gains
+  `FIGHT_RIDE_MS` (480,000).
+- RED on the old policy: units, 6:00 AM MT: 4 tests, 1 passed, 3 failed. With the rides, 6:07:48 to 6:09:24 AM
+  MT: 9 tests, 2 passed, 7 failed; the four rides read 5, 4, 5 and 6 hits rode back (20).
+- GREEN on the mend, 6:09:24 to 6:11:08 AM MT: 9 of 9 (the rides 21 to 28 s each). tests/bots without
+  bar-view.test.ts, 6:11 to 6:14 AM MT: 15 files, 213 tests, 212 passed, 1 failed, and that one was
+  limits.test.ts on a probe file of mine that is not in the rev.
+
+### 4. LA7.7 ON THE FOUR SEEDS, WITHOUT AND WITH (MEASURED 6:01 to 6:07 AM MT, the rider `all`, wide)
+
+ON WHICH TREE: a scratch copy, NOT the handed sha: this rev's bots/ with the app's start and the view rule on,
+over the screens' revs and the src/ of an older main (cdde0066 by my notes, STATED; before the walls landed).
+On the handed tree itself the measure is tests/bots/lane-ride.test.ts in the whole run of section 7 (the four
+seeds to the end of the Moth's fight: a strike flew, no hit rode back). The ends below are to be made anew on
+the handed sha with BUILD-48's table.
+
+| Seed | Without: end | Moth's hits (taken) | With: the Moth | Moth's hits, by attack (health before) | Taken | The Revive | With: end |
+|---|---|---|---|---|---|---|---|
+| 0 | death, tick 15,878, the Moth's fight | 6 (303.7) | KILLED, tick 20,269 | Block Drop 1 (160), Cross Swoop 1 (148.5) | 101.2 | third fight, tick 48,811 | clear, tick 50,120 |
+| 1 | death, 14,455, the Moth's fight | 5 (253.1) | KILLED, 16,564 | Rookery Call 1 (125.0), Cross Swoop 1 (128.6) | 61.0 | not spent | clear, 44,692 |
+| 2 | death, 14,643, the Moth's fight | 6 (303.7) | KILLED, 19,327 | Swoop 3 (150, 124.0, 89.4), Cross Swoop 1 (52.7) | 202.5 | after the Moth, in the waves, tick 20,079 | DEATH, tick 47,171, third fight |
+| 3 | death, 15,192, the Moth's fight | 7 (273.9) | KILLED, 16,365 | Swoop 1 (60.0), Cross Swoop 1 (23.4) | 101.2 | the Moth's fight, tick 15,176 | clear, 44,282 |
+
+- Without: 24 hits in the first fight, 20 rode back, 4 not reacted. With: 12 hits in the first fight (10 the
+  Moth's, 2 of other bodies), ALL not reacted, 0 rode back. The Moth's 5,927.9 health is all taken in 4 of 4.
+- A Swoop or a lane of Cross Swoop takes 50.6 of him (raw 53.6); Rookery Call 10.4.
+- The second fight (the Hob Horse-Thief, a Runner) ESCAPED in 4 of 4 (the row O1073, the goal he never takes:
+  not this rev).
+- SEED 2, the death: the third fight (the Briar Boggart, at 5,467 of its 12,449 health): Twin Charge 2,
+  Overhead Smash 2, Quake Stomp 1. Two of the five were marks he HAD reacted to, and between ticks 46,057 and
+  46,419 he did not leave the place (30.84, 11.47). UNKNOWN why he stood; the Twin Charge's own strike was
+  spent by then, so no lane held him. It is the next thing I read, with the goal he never takes.
+
+### 5. THE LEAD'S THREE LINES
+
+(a) WHAT IT MOVES. MEASURED (6:11 to 6:18 AM MT, each of the 9 stored rides of replays/ ridden on the scratch
+tree without and with the memory): 8 of 9 move, all 8 still clear; the ninth (la1-1-none-seed-3) dies at tick
+13,066 before any lane is kept and does not move. First input moved at ticks 18,799 to 19,403 in 7 (the first
+boss's fight) and at 38,283 in 1. Lanes kept in the 8: Warcry Rally 44, Crossing Pair 28, Breaker Charge 24,
+Quake Stomp 18. STATED for the judged rides and the table by level: every level holds a boss's fight, and
+LA1.1 already shows four attacks whose strike leaves its told shape, so every ride that lives to its first
+such strike moves: all 80 levels are to be taken as moved, and made anew by path.
+(b) LA7.7 after the mend: 3 of 4 clear; the Moth kills none. Seed 2 dies in the third fight (above).
+(c) THE REACH. STATED, from `rg "\.shape = " src/sim` (read, not run): a live shape that leaves the told one
+is written in every boss frame: skylord.ts (Swoop and Cross Swoop l.1264, the roll l.1092, the shriek l.1269),
+runner.ts (Wheel and Gore l.1020, the flick l.1031), bombardier.ts (the roll l.567), marksman.ts l.462,
+warlord.ts l.1233, boss/index.ts (the charge l.2751, the lunge l.2763, bulwark, warcry); in every lord (archon,
+baron, cards, monarch, pharaoh, queen, sovereign, warden: the `head` shapes); and in enemies (charger l.131,
+crow l.144, shards l.177, skirmisher l.430, enemies/index.ts l.1355, elites/play.ts). The giants ride the same
+boss frames (boss/role.ts). MEASURED on LA1.1 alone: the four attacks of (a).
+
+### 6. THE MANAGER'S ASKS (BUILD-47, BUILD-48; the lead's mail of 6:12 AM MT)
+
+- BUILD-47, 1 (the four seeds again): section 4.
+- BUILD-47, 2 (LA1.10 on the upright phone, 9.69 to 10.22 L from the boss): YES, the rider's own policy, and
+  ALREADY MENDED (ed42b3dcd, Dec 3, 9:31 PM MT; the section "THE GATE'S TWO RIDES WITH NO END" below). MEASURED
+  then on fc03d98d: he stood about 1 L from a chest he never touched, 9.6 L from the Warchief at its banner;
+  the upright phone's aim ends 7.115 L to a side (the view plus `aim_view_margin_L`), so no weapon took the
+  boss. MEASURED since, the table by level on 43ae4af6: LA1.10, upright phone, clear at tick 63,190, 3 of 3
+  fights killed. The table counts no such fight as lost.
+- BUILD-47, 3 (the event cap). MEASURED from the table by level in hand (43ae4af6, 320 rides, seed 0, 80 a
+  window; /tmp/t36/keep/levels-t37.json), no new ride: 944 events started a window (3,776), and the most bodies
+  alive at ANY step of any ride was 247 of the event cap's 450 (wide, LA8.7), 231 of 300 (ipad, LA7.9), 191 of
+  220 (upright phone, LA8.5), 191 of 220 (sideways phone, LA5.7). So the bodies stood at the event cap when an
+  event fell due 0 times in each window. STATED, its limit: the table keeps a ride's highest count, not the
+  count at each event's own tick; the bound holds for every tick. With no event's body alive the most was 151
+  of the ordinary cap's 150 (phone: the director's own count 150 and one part beside it), 219 of 220 (ipad),
+  202 of 300 (computer).
+- BUILD-48 (LA7.7 on twenty seeds or more, the ranks said, the Revive owned): NOT DONE, next. The rider of
+  section 4 is `all`: 50 of 50 ranks and the Revive, beside the plan's 43 to 49 (BALANCE.md l.515, l.516).
+
+### 7. THE WHOLE RUN (MEASURED, alone)
+
+- THE RUN THAT COUNTS, on def93c0f (the union with main 878347f4), ALONE (my three stand probes stopped by
+  `kill -STOP`, nothing else of mine running; `dist` in the clone is a link to a folder of /dev/shm, as in the
+  run of the view rev, for room on the disk): `npm test; npx tsc --noEmit; npm run build`, 7:22:56 to 7:58:02 AM
+  MT. npm test exit 1: 899 files, 898 passed, 1 failed; 13,411 tests: 13,336 passed, 4 failed, 6 expected
+  fail, 52 skipped, 13 todo; 2,080.37 s. tsc exit 0. build exit 0 (3,538 files, 96.04 MiB).
+- THE ONE RED FILE is the one named in the view rev's hand-in and taken with it (the lead, 6:01 AM MT):
+  tests/sim/rider/walls-clip.test.ts, 4 tests (a solid of class `gate`), the gates' seam inside the screens'
+  77f62515; no file of mine. MEASURED before (the section below): with origin/agent/rider-field-gates c0737387
+  beside it the file reads 19 of 19.
+- On 395cc7ac (the manager's 9 files over it), 7:58:39 to 7:58:53 AM MT, beside the stand probes: tsc exit 0;
+  tests/data/addenda-settings.test.ts, tests/bots/lane.test.ts, limits.test.ts and policy.test.ts: 4 files, 60
+  tests, 60 passed. No whole run on 395cc7ac: it differs from def93c0f by no file a test of code reads.
+- TWO RUNS BEFORE IT, both named. (1) On 3853a937 (the old main 94be93b7), 6:18:53 to 6:47:49 AM MT, alone:
+  THROWN AWAY, the disk filled (ENOSPC at tests/ui/carry.test.ts, 524 K left; the lead's rule 3). I freed
+  node_modules/.vitest-cache (531 MB, a cache of days) and out/work/carry-aside (84 MB, that test's own). (2)
+  The same sha again, 6:48:03 to 7:21:30 AM MT, alone: 888 files, 887 passed, 1 failed (the same 4 tests);
+  13,115 tests: 13,041 passed, 4 failed, 6 expected fail, 52 skipped, 12 todo; 1,974.81 s; tsc 0; build 0.
+  Main moved at 7:16 AM MT while it ran, so the run above was made on the union.
+
+### 8. NOT DONE
+
+BUILD-48's table; the stand of seed 2 in the third fight; the goal he never takes (O1073, LA6.7 seed 0); the
+locked ring's stand count (O1042; part 0 of 4 is whole, three parts ride on); the width behind a Swoop's band;
+the tables by path after the walls' landing; 300 seeds; the rider who skips the Revive; O94.
+
 ## T39, THE VIEW REV: A RIDE UNDER NODE HOLDS THE VIEW THE APP TELLS, ON THE NEW READING AND WITH R82'S WHOLE VIEW (Dec 4, 2026, 6:03 AM MT)
 
 By the lead's mails of 3:35 AM and 4:36 AM MT: ONE rev of mine for t39, over RIDERS-W db725911, with the
