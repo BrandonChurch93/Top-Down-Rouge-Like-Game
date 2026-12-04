@@ -6,6 +6,58 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## LORD 5-8 rev 16 (on agent/land-rules-78), Dec 4, 2026, 2:01 AM MT: the mark of Glass Faults' two arms (O822, the rest); rev 15's whole count; O762 measured
+
+A candidate for t39 (the lead's mail of 1:53 AM MT), on rev 15 (1ffa7491, in t38 as it is). One file of src
+of mine moved (src/sim/boss/lords/sovereign.ts), one test file of mine; no file of another owner.
+
+- F5 Glass Faults (ENEMIES-lords.md l.428): each of its two arms now carries a box of the family its Tell
+  names ("Two joined Bolt lines forming an elbow", l.431: 'boltLine'), set by the frame's `printLane` (the
+  first lords' agent's, called and not changed). What hurts, what is told and what the way out asks is the
+  same capsule as before. The placements are built from their two directions kept by name, so that the arm
+  picked knows the aim its box lies along; the order tried is the order of before.
+- tests/sim/boss/lords/lane-marks-late.test.ts: F5 joins land 5's line (the same measure: at every tick the
+  arm carries a box of its family, the capsule told or hurting lies wholly inside it, the card is seen told,
+  hurting and told whole). No new test; the file's count stays four.
+- RED FIRST, MEASURED (1:59 AM MT): before the code, 1 red of 4 ("Glass Faults, tell, hazard 52: no mark");
+  after, 4 green; in the three rides the arms were told on 2,144 ticks and hurt on 1,800 (the test's own print).
+
+### MEASURED
+
+- Rev 15's whole `npm test` (on 1ffa7491, niced and alone, nothing beside it, 1:34 to 1:57 AM MT): exit 0;
+  808 files, 12,170 tests: 12,110 passed, 0 failed, 51 skipped, 9 todo.
+- This rev's tree, 2:01 AM MT: `npx tsc --noEmit -p .` exit 0; `npm run build` exit 0 (alone).
+- `npx vitest run tests/sim/boss/lords` (2:00 AM MT, alone): 58 files, 845 tests: 845 passed, 0 failed,
+  0 skipped, 0 todo.
+- The whole `npm test` of this rev: NOT YET. By the lead's rule it is made on a scratch that is never pushed
+  (this branch and origin/trial/t38), alone; origin/trial/t38 was not on the remote at 2:00 AM MT. Until its
+  count stands in this file the rev is pushed and not handed in.
+- O762, MEASURED by a probe of the director's `minutePlan` on 1ffa7491's tree (1:58 AM MT; the probe is
+  deleted, nothing of it is committed): the Choir Cantor and the Dawn Lancer come in the waves of LA8.4
+  (Cantor in minutes 4 and 8, Lancer in 6 and 9), LA8.7 (Cantor 3 and 8, Lancer 6 and 9) and LA8.10 (Cantor
+  3, 8 and 13, Lancer 6 and 14). The row's first share can be sampled on those three levels; nothing is built
+  (O608's ruling: read, not steered). Which change of main brought them in: UNKNOWN to me by measure; STATED
+  in the enemies' agent's report (ENEMIES 26: "minutePlan by the plan's rows").
+
+### PICKS
+
+1. sovereign.ts, glassFaults (l.436, "it never becomes a gap": the arm is whole at the corner, so it is no
+   lane drawn in at both ends, and no line says whose rectangle the corner's round end rides in): the least
+   box along the arm that holds it whole (geometry.ts `boxRound`), from half a width behind the corner, where
+   the other arm's box lies too, to the arm's far end. To undo: `laneBox` from the corner.
+
+### NOT DONE
+
+- F1 Boreal Sweep: its Tell is a Cone (l.386) and its beam is a lane in the strike alone; no mark of a lane.
+- O548 (a second copy shown to an elite that returns after a boss's withdrawal): the enemies' agent said yes
+  (1:27 AM MT) and then (1:38 AM MT, the word that stands) that it writes the frame's side itself, red first,
+  for t39: `keep?: string` on LandRule, the note carried beside `left` and given back before any hand thinks.
+  Mine is glamour's side alone (`keep` on its rule, and the played test in place of the todo), after its sha
+  is mailed; nothing of it is built, since the key does not compile before the frame has it.
+- O608: closed in my notes (rev 15).
+- O504's second half (which change of main moved the rides' locks): UNKNOWN.
+- As rev 14 for the rest.
+
 ## LORD 5-8 rev 15 (on agent/land-rules-78), Dec 4, 2026, 1:34 AM MT: the marks of the lanes of the lords of lands 5 to 8 (O822)
 
 By the mapper's row O822 (OWED 41: "the lanes of the lords of lands 5 to 8 carry no mark"; the first lords'
