@@ -43,6 +43,8 @@ import { wireDoorways } from './doors';
 import { Focus, listsFor, oneEach, takeIntent } from './inputs/intents';
 import type { Intent } from './inputs/intents';
 import { KeySteer, keyIntent, steerOn } from './inputs/keyboard';
+import { FACE_MODE, MOUSE_FACE, STICK_FACE, faceTold } from './inputs/face';
+import type { Side } from './inputs/face';
 import { MOUSE_HOLD, MOUSE_LEFT, MOUSE_MODE, MOUSE_STEER, groundOf, mouseRamp, mouseSteer } from './inputs/mouse';
 import { flagWords } from '../ui/settings-rows';
 import type { KeyGround } from './inputs/keyboard';
@@ -206,7 +208,10 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
    * has moved or pressed here) and whether its left button is held on the field (pressed on no control and no
    * list of the interface: such a press never steers, the lead's ruling of Dec 4, 2026, 9:56 AM MT, A 2).
    */
-  const mouse: { at: { x: number; y: number } | null; held: boolean } = { at: null, held: false };
+  const mouse: { at: { x: number; y: number } | null; held: boolean; out: boolean } = { at: null, held: false, out: false };
+  /** The controller's right stick after its dead zone at the last read (null: no controller), and the facing side told last (R101). */
+  let padAim: { x: number; y: number } | null = null;
+  let faceWas: Side | undefined;
   let padSteered = false;
   /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
   let padThere = false;
@@ -441,11 +446,13 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
     if ((found !== undefined) !== padThere) { padThere = found !== undefined; core.setAttached({ controller: padThere }); }
     if (!found) {
+      padAim = null;
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
       return;
     }
     const riding = ground() === 'ride';
     const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
+    padAim = read.aim;
     if (read.active) { lastDevice = 'pad'; padSteered = true; core.setRideDevice('controller'); }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
     // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
@@ -487,12 +494,30 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     core.steer(s.x, s.y);
   }
 
+  /**
+   * The facing side of one step (R101, the input `face`; GAME-PLAN-systems.md l.93, D4): the pointer's side of
+   * the knight on the ground while Mouse control is Face, the right stick's lean while Right-stick facing is
+   * on (src/app/inputs/face.ts); none while neither is on, the stick is let go or the pointer is out of the
+   * window, which takes the told side away. Off the ride (a hand, a chest, Pause) nothing new is told: the
+   * rules step no world there, and the side is made anew at the ride's next step.
+   */
+  function tellFace(): void {
+    const state = core.state();
+    if (state === null || ground() !== 'ride') return;
+    const mouseOn = String(core.store.setting(FACE_MODE)) === MOUSE_FACE;
+    const stickOn = String(core.store.setting(STICK_FACE)) === flagWords()[0];
+    const pointer = mouseOn && mouse.at !== null && !mouse.out ? groundOf(mouse.at, canvas, state.view) : null;
+    faceWas = faceTold({ stickOn, aim: padAim, mouseOn, pointer, mount: state.rider.pos, was: faceWas });
+    core.face(faceWas);
+  }
+
   /** The devices' steering of one step, in one order for both drives. */
   function steerAll(): void {
     pollPad();
     steerFromKeys();
     steerFromTouch();
     steerFromMouse();
+    tellFace();
   }
 
   function stepOnce(): void {
@@ -543,7 +568,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     if (core.window().touch) core.setRideDevice('touch');
     const p = toCanvas(e);
     const byMouse = e.pointerType === 'mouse';
-    if (byMouse) mouse.at = p;
+    if (byMouse) { mouse.at = p; mouse.out = false; }
     // A press of the mouse that steers is the ride's device from the press on (the press of Ride itself, on the route by the mouse alone).
     if (byMouse && mouseSteers()) core.setRideDevice(mouseHolds() ? 'mouse_hold' : 'mouse_point');
     const list = scrollUnder(p);
@@ -568,7 +593,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     }
   };
   const onPointerMove = (e: PointerEvent): void => {
-    if (e.pointerType === 'mouse') mouse.at = toCanvas(e);
+    if (e.pointerType === 'mouse') { mouse.at = toCanvas(e); mouse.out = false; }
     if (drag !== null && drag.pointer === e.pointerId) {
       const p = toCanvas(e);
       const list = composed?.scrolls.find((sc) => sc.name === drag!.name);
@@ -583,6 +608,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     stick.move(p.x, p.y);
     steerFromTouch();
   };
+  /** The mouse's pointer left the window: it tells no facing side until it is back (R101: "the pointer gone"). */
+  const onPointerLeave = (e: PointerEvent): void => { if (e.pointerType === 'mouse') mouse.out = true; };
   const onWheel = (e: WheelEvent): void => {
     const list = scrollUnder(toCanvas(e));
     if (list === null) return;
@@ -675,6 +702,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     window.addEventListener('pointermove', onPointerMove);
     window.addEventListener('pointerup', onPointerUp);
     window.addEventListener('pointercancel', onPointerUp);
+    document.documentElement.addEventListener('pointerleave', onPointerLeave);
     document.addEventListener('visibilitychange', onHide);
     // The page out of sight pauses and saves in the task of its hiding (the stores' watch: the document's
     // `visibilitychange` and the window's `pagehide`; core.away steps once, told twice it steps once).
@@ -783,6 +811,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       window.removeEventListener('pointermove', onPointerMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
+      document.documentElement.removeEventListener('pointerleave', onPointerLeave);
       document.removeEventListener('visibilitychange', onHide);
       stopWatch?.();
       stopDoors?.();

@@ -1,5 +1,121 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## THE LINE HELD AND JUDGED BY THE RULE (a) TO (d) OVER trial/t41 19c2c122, AND GATE T40 ON THE LANDED MAIN c4e49921 (Dec 4, 2026, 10:31 AM to 4:17 PM MT)
+
+### The line HELD (the lead's YES of 3:11 PM MT to my pick of 3:05 PM), for the round after t41
+
+- WHAT: one line more in the Phase 2 gate, `HELD`, after `LEVELS`: the riders' second table, a rider who holds
+  a weapon that lays a status. The gate rides `npm run levels -- --holds status --out out/work/bots/held.md`
+  (the riders' `bots/levels.mjs`; by node where the script is not that file) after the ride of the levels,
+  having removed the old record and table of out/work/, and reads `out/work/bots/held.json`. The table of the
+  run goes to out/work/, never onto the committed `bots/out/held.md`.
+- PASS: the record is of this commit; every ride `well`; a ride for every weapon, level and window of the
+  record's own lists; `ridesCount` is the count of the rides. FAIL, each named: no record; a record that cannot
+  be read; another commit; no ride; a ride not well, with the record's own `why` from `notWell` (else read of
+  the ride: throws, no end, its end); a weapon, level and window with no ride; a count that is not the rides';
+  a record that does not say pass and names no ride; the command's exit other than 0 with nothing named.
+  NOT BUILT (red, never skipped) where the tree lacks `bots/levels.mjs` or `bots/held.ts`.
+- FILES, all mine: tools/gate.mjs (`PHASE2.held`, `heldCommand`, the ride, the line, the summary's words),
+  tools/lib/gate2.mjs (`readHeld`), tools/GATE-2.md (the row HELD), tests/tools/gate2.test.ts (6 tests).
+  src/data/MANIFEST.json does not move. Nothing of the riders' is touched.
+- RED FIRST, MEASURED: `npx vitest run tests/tools/gate2.test.ts -t "second table"` before the reader: 6 failed
+  ("heldCommand is not a function", "readHeld is not a function"); after: tests/tools/gate2.test.ts and
+  gate.test.ts 125 passed.
+- ON A REAL RECORD, MEASURED: `node bots/levels.mjs --holds iron_snares --levels LA1.5,LA2.5 --out
+  out/work/bots/held-part.md` on 19c2c122 with my edits unstaged, 3:10:15 to 3:12:11 PM MT, exit 0, "2 rides in
+  112.8 s of wall time, 2 side by side" (tsc and tests/tools ran beside it: the time is an upper one);
+  `readHeld` over its record out/work/bots/held-part.json: PASS, "2 of the 2 rides held their weapon and
+  reached the level's own end (1 weapon, 2 levels, the window wide)"; the same record with its first ride
+  turned into a throw by hand: FAIL, "1 ride not well: iron_snares on LA1.5 in wide, seed 0 (throws)". The
+  record's `commit` is the full sha and a good ride's `thrown` is null: the tests' records are shaped so.
+- NOT MEASURED: the whole second ride (64 rides) and the line HELD printed by the gate itself. I started the
+  whole ride at 3:07 PM and stopped it at 3:10 PM, unfinished, to give the machine to the whole test before
+  the list closes. By the part ride's pace (about 1.9 minutes of one core a ride) 64 rides on 4 cores are
+  about 30 minutes more in the gate: STATED, an estimate. STATED by the riders (1:38 PM): PASS 64 of 64 on
+  the trial's head. The first whole gate on the main that lands t41 prints the line.
+- PICK, 1 new (tools/lib/gate2.mjs, readHeld): the committed table bots/out/held.md is said in the line as
+  there or not committed and is not red either way, and is not held against this run. Ground: no ruling asks
+  it; the file is not on 19c2c122; its shape is the riders' to change. To undo: a fault where `m.table` is
+  null, as readLevels has it.
+- THE COST: the gate's wall time grows by the second ride (about 30 minutes by the estimate above).
+
+### JUDGED by the lead's rule of Dec 4, 3:27 PM and 3:33 PM MT (Decision 266), in the same rev
+
+- WHAT: `readJudged` of tools/lib/gate2.mjs reads for the gate of phase N: (a) the section names every view
+  of every unit other than the film by a row that begins `unit.view`; a view not named is a fault, a row's
+  name that is no view of the config is a fault; (b) every view of a unit whose `builtInPhase` is N or less
+  is set and proved; (c) a view that is set, of whatever phase, has its proof: a ride's committed replay that
+  passes M4, a screen's by `node tools/views.mjs <unit> --only <view>` on the built page (exit 0, the record
+  of this commit saying pass with the same screen and moment), which the gate runs itself for each;
+  (d) a view of a later phase that is not set is no fault: the line counts them by phase and names the first
+  of each with what it waits on, and the gate's log holds every one, a view a line.
+- THE LINE prints: named of the views; views, set (of a ride, of a screen), with their proof; due at this
+  gate, of them set, of them proved; the views not due by phase; the faults.
+- NEW in the code: `viewStands`, `screenViews`, `judgedNames` (gate2.mjs); `PHASE2.views`, `viewCommand` and
+  the six runs before the line (gate.mjs); the row JUDGED of tools/GATE-2.md.
+- RED FIRST, MEASURED 3:35 PM: `npx vitest run tests/tools/gate2.test.ts -t "judged list present"` on the old
+  reader: 7 failed, 2 passed. Red: the test of (a) (a view not named, a name over), of (b) (due and not
+  set; the counts due), of (c) twice (a ride's proof on a view set early; a screen's proof), the test that
+  passes with (d) (a view not due printed with its phase and what it waits on), `screenViews`, and a view
+  set in part. Green before and after: the section's reader, NOT BUILT. After the reader: 130 passed in
+  gate2.test.ts and gate.test.ts.
+- ON THE REAL TREE, MEASURED 3:36 to 3:38 PM (/tmp/g/judged-real.mjs, not committed): `npm run build` exit 0;
+  the gate's own words for the six views of a screen, each exit 0: rider.still2 14.5 s, screens-menus.still1
+  12.0 s, still2 11.9 s, still3 12.1 s, still4 11.7 s, game.still1 11.1 s. The reader over the config and the
+  committed replays of 19c2c122, the section of main c6df503f and those six records: PASS, "written, 70 of
+  the 70 views named ... 70 views of the 14 units other than the film, 28 set (22 of a ride, 6 of a screen),
+  28 with their proof ... due at this gate (the units built in phase 2 or before): 0 views, 0 set, 0 proved;
+  42 views not set and not due yet: Phase 4: 42". STAND-IN in that one reading: M4 taken as green for each
+  committed replay (the gate runs it). Over the section of 19c2c122 itself, which reads none, and no run of
+  the views: FAIL, 2 faults (reads none; 6 views set without their proof).
+- NOT MEASURED: the line JUDGED printed by the gate itself (the next whole gate on a main that holds this rev).
+- PICKS, 3 new (tools/lib/gate2.mjs): viewStands (a view that names a seed or a screen and lacks another of
+  its words is set in part, a fault at every gate); judgedNames (a name is a row's or a list item's first
+  word, in code marks or bare; a name in the words of a row names nothing); readJudged (a unit with no
+  builtInPhase is a fault and its views are read as due; a screen's record is of this commit; the views not
+  due are counted by phase in the line and listed whole in the log).
+- THE COST: about 75 s more in the gate for the six views.
+
+### The whole run on the union
+
+- MEASURED, alone (nothing beside it on the machine but my reads of its output file), niced, on
+  48636437609f360e5c8bb305356b628e751c03e8 (19c2c122 with the two commits of this rev; the hand-in's sha adds
+  this report alone): `npm test` 3:39:36 to 4:16:14 PM MT (vitest's own count 2,179.98 s), exit 0: 1,047 files,
+  16,586 passed (6 of them expected to fail), 0 failed, 77 skipped, 15 todo. No red file.
+- THROWN AWAY: a whole run on 1bcca774 (HELD alone), 3:13:24 to 3:33 PM MT, stopped by me unfinished when the
+  rule of JUDGED came, since the hand-in is one sha with both.
+- MEASURED: `npx tsc --noEmit -p .` exit 0; `npx vitest run tests/tools` 17 files, 359 passed (348 on 4f976cbb:
+  6 new of HELD, 5 more of JUDGED); `npm run build` exit 0 (4:16 to 4:17 PM MT).
+
+### GATE T40, whole, on the landed main c4e49921194f085fe13acf34129f40f56903ac34 (mailed 3:05 PM MT)
+
+- MEASURED, alone, on a detached tree with a real node_modules: `npm run build` exit 0, `node tools/walk.mjs`
+  exit 0, `node tools/playproof.mjs --lands` exit 0 (8 of 8), 10:31:57 to 10:54:08 AM MT; then
+  `npm run gate -- --phase 2` 10:54:08 AM to 3:04:08 PM MT, exit 1. The site of that build: 3,493 files,
+  100,203,720 bytes, sha256 578727c52327d0f6295929c499e9f1e44aff2ce95d7e53f05970ca51c3f6ebb1.
+- THE TABLE, 37 lines: 33 PASS (M1 to M11, M12.1 to M12.14, M12.16, M12.17, M13, LEVELS, WALK, LANDS, MARKS,
+  FLOOR), 2 FAIL (M15, JUDGED), 1 NOT RUN (PLAY), 1 NOT DUE (M12.15), 0 NOT BUILT. Against GATE T38 (on
+  20f1bbd5): M5, M6, LEVELS and LANDS went from FAIL to PASS; PLAY reads NOT RUN where it read NOT GREEN.
+- M5 PASS: 60 of 60 rides, the table's data 95cd29a31726. M6 PASS: the director's count beside the cap,
+  computer 215 of 300 and 260 of 450, ipad 220 of 220 and 241 of 300, phone 150 of 150 and 197 of 220; all
+  bodies alive, phone ordinary 151, 1 over, of them boss 0, parts 1. LEVELS PASS: 80 of 80 (the ride took 116
+  minutes). LANDS PASS: 8 of 8. M10 PASS: 1,076 of 1,356 cues fired, 280 not reached, 0 outside the list.
+- M15 FAIL, MINE, the known false red (src/sim/enemies/marksman-la7.ts l.94 and its test l.45): c4e49921 is
+  the main before my mend. FOOT LINE: the reader of 4f976cbb over the same tree: 6,879 texts, 0 found. The
+  sizes hold: the largest tracked file is 14.150 MiB against repo.maxFileMb 50; 9,575 of 63,423 tracked files
+  are checked out and were sized. NOT MEASURED: the 53,848 files not checked out (the proxy refuses the host's
+  listing).
+- PLAY NOT RUN: no record was handed in; the clone's own is of commit 2a04a57a. JUDGED FAIL (the lead's list):
+  kit/PROGRESS.md, Judged list, reads none; 22 of the 70 views are set, 48 are not.
+- The output is /tmp/g/gate-T40-c4e49921.txt on my machine (not committed).
+
+### The disk (mailed 3:06 PM MT)
+
+- MEASURED: the free room of the shared disk fell from 1,606 MB to 627 MB at 3:05 PM MT for under a minute. The
+  cause was mine: `git diff --stat` against trial/t41 in a blobless clone fetched the blobs of both sides. The
+  cure: out/work/walk removed (3,391 MB; a walk makes it again); 4,017 MB free after. The rule I keep: trees
+  are compared by name only (`--name-only`), and never `git ls-tree -l` (the lead's caution of 3:11 PM).
+
 ## GATE T38 ON THE LANDED MAIN 20f1bbd5, THE LANDS ON 5a9039bf, M15'S FALSE RED, ONE SUM FOR TWO KINDS OF node_modules (Dec 4, 2026, 4:11 to 9:10 AM MT)
 
 ### The gate, whole (OWED O941, O1026)
