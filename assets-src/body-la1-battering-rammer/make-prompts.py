@@ -185,6 +185,15 @@ RECOVERY = ("Figure 1 is image 1 itself, copied unchanged: the same long low lun
 # The recovery's second take: take 1's own text asked "the tallest figure on the sheet; the back straight", and its
 # third key, cut, stood 559 px where his walk stands 479 to 487 (keys/index.json at the take): a sixth taller than
 # he walks. The card's "regains full height" (ENEMIES-behaviours.md l.211) is read as the height he walks at.
+IDLE_HIT_2 = (IDLE_HIT + "\n\n"
+              "HIS HEIGHT. Standing and waiting he is as tall as when he walks, and that is clearly TALLER than the low "
+              "lunge of figure 1: in figures 2 and 3 the top of his horns stands about a quarter higher above the ground "
+              "line than the top of the horns in figure 1. His knees are only a little bent; he does not squat, does not "
+              "crouch and does not sit back on his heels. He is still a hunched brute, the back rounded and the helmet "
+              "carried low and forward, but he stands on nearly straight legs. Figures 2 and 3 are equally tall. In "
+              "figures 4, 5 and 6 the blow bends him but his boots stay planted and his legs do not fold: the top of his "
+              "horns never sinks below the height of figure 1's, and in figure 6 it is back at the height of figure 2.")
+
 RECOVERY_2 = ("Figure 1 is image 1 itself, copied unchanged: the same long low lunge with the head down, the same wide stride, "
             "the same proportions. Figures 2, 3 and 4 are the three keys of his recovery after the charge, spent and open. "
             + SAME + "\n"
@@ -235,6 +244,7 @@ PROMPTS = {
     't1_death.png': '\n\n'.join([WHO, sheet(5), DEATH, ALWAYS]),
     't2_move.png': '\n\n'.join([WHO, sheet(7), MOVE_2, ALWAYS]),
     't2_recovery.png': '\n\n'.join([WHO, sheet(4), RECOVERY_2, ALWAYS]),
+    't2_idlehit.png': '\n\n'.join([WHO, sheet(6), IDLE_HIT_2, ALWAYS]),
     't2_death.png': '\n\n'.join([WHO, sheet(5), DEATH, ALWAYS, DEATH_AGAIN]),
 }
 
