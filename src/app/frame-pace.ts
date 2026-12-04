@@ -19,6 +19,12 @@
 // as a faint unevenness in steady scrolling; the other reading, one picture every third frame, is even but
 // draws 48 where the player asked for 60. On a display a hair faster than the cap (60.06 Hz at `60`) one
 // frame in about a thousand is left out, the price of "at most".
+//
+// PICK (game-plan/GAME-PLAN-settings.md l.42 says what the cap does to the pictures and to the simulation, and
+// nothing of the input; undone in src/app/game.ts `loop` alone): the input is read once a drawn picture, as
+// before this file. At `30` the two steps of a picture take one reading of the keys, the pad and the touch.
+// The other reading, to step and read at every frame of the display and paint at the cap, saves less of the
+// device's work, which is what a player sets a cap for.
 
 const MS_PER_S = 1000;
 const HALF = 2;
