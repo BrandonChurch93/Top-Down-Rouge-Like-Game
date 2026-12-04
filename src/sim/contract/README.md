@@ -26,7 +26,7 @@ A module imports only `src/sim/contract/index` (types with `import type`), `src/
 | `ticks.ts` | `ticksOf(seconds)` (LR86), `ticksOfMs`, `stepHz`, `stepSeconds`, `maxStepsPerFrame` (ruling O9) |
 | `steps.ts` | `STEPS`: the order of a tick, with the registry functions each step runs |
 | `modules.ts` | `Ctx`, one interface a module, `Modules` (the registry), the shapes that pass between modules |
-| `data.ts` | `SimData` (the type of `ctx.data`) and `buildData()`; `levelId`, `parseLevelId` |
+| `data.ts` | `SimData` (the type of `ctx.data`) and `buildData()`; `levelId`, `parseLevelId`; `waveDamageMult(state, ctx)`: the one reading of `wave_dmg_land_mult` and `lord_wave_dmg_land_mult` for the run's level (BALANCE.md l.254 to l.261), called by the rider's `classDamage` and the boss's `rawOf` |
 | `hash.ts` | `hashState(state)` and its rule |
 | `state.ts` | `makeState(start, seed, capRow)`, `newSaveStart`, `capRowOf`, `takeId`, `addEnemy`, `addHazard`, `enemyById`, `sharedStatus`, `noteDeparture`, `gateClosed` |
 | `ctx.ts` | `SimCtx`, the one implementation of `Ctx` (the loop and the fixtures use the same) |
