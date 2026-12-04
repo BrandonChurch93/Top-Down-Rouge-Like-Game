@@ -5,3 +5,10 @@
 const LIMIT_S = 240;
 const MS_PER_S = 1000;
 export const RIDE_LIMIT_MS = LIMIT_S * MS_PER_S;
+
+// The time limit of every other test of the rider and the field (the lead's rule 1 of Dec 4, 2026, 1:22 AM
+// MT: "A TEST'S TIME LIMIT IS A NAMED NUMBER OF MILLISECONDS OF ITS OWN: at least 240,000 for a test that
+// rides the real loop, at least 60,000 for one that reads a pack, a carried file or decodes pictures; none
+// stands on vitest's own 5,000"). The test machine's time alone, as above.
+const TEST_LIMIT_S = 60;
+export const TEST_LIMIT_MS = TEST_LIMIT_S * MS_PER_S;

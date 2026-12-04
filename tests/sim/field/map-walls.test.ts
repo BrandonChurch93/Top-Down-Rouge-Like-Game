@@ -3,7 +3,7 @@
 // l.332). On a walled map the field lays one solid of class 'wall' for each bound of the level, a capsule
 // whose flat inner face lies on the bound's line; on an Open Field none. Every expected number is a
 // setting, a number computed from settings, or what the field's own bounds give; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels, planTable, settingNumber } from '../../../src/data/index';
 import { levelId, solidGap, solidsOf, solidsReach } from '../../../src/sim/contract/index';
 import type { Bounds, Solid, SolidShape } from '../../../src/sim/contract/index';
@@ -12,6 +12,10 @@ import { BRIDGE, WALLED_COURTYARD, boundsOf, gatesOf, heldIn, shapeOfLevel, wall
 import { OPEN_FIELD, freePlace, solidsNear } from '../../../src/sim/field/solids';
 import { fieldFixture } from './helpers';
 import type { FieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const HALF = settingNumber('courtyard_size_L') / TWO;

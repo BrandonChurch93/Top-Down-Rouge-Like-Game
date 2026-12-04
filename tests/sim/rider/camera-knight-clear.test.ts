@@ -5,7 +5,7 @@
 //  (2) on no tick of a fight has a locked ring that fits floor under the strip, counted to the boss's death.
 // A short ride at the top wall of each walled map, and a ring locked at the top wall. The painted knight's
 // reach above his pivot is read from the knight's painter's own code over the committed pack
-// (./knight-reach.ts); no number is typed but the one stand-in named below.
+// (./knight-reach.ts); no number is typed but the one stand-in of ./knight-room.ts.
 //
 // THE KNIGHT UNDER THE BAR (the manager's ruling BUILD-41A, in the lead's mail and order of Dec 4, 2026,
 // 12:44 AM MT): where a ring fits the lock frames one box, the outer ring and above it the knight's room,
@@ -13,11 +13,10 @@
 // outer ring alone at no more than the window's cap; at the cap the lock stands with the outer ring whole,
 // its lower edge on the lower edge of the HUD-clear rectangle, and what room there is above the ring. The
 // limit, (v): "after a hit, under the aura and in the fall his picture stands higher; no zoom is spent on it".
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import showcase from '../../../config/showcase.json';
 import { planTable, proseNumber, settingNumber } from '../../../src/data/index';
-import type { SettingName } from '../../../src/data/index';
-import { STEER_GRID, ZOOM_NONE, buildData, levelId, makeFixture, ticksOf, viewOf } from '../../../src/sim/contract/index';
+import { STEER_GRID, ZOOM_NONE, levelId, makeFixture, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { BossFight, Fixture, SimData } from '../../../src/sim/contract/index';
 import { MOUNT } from '../../../src/world/rider/index';
 import { field } from '../../../src/sim/field/index';
@@ -27,6 +26,11 @@ import { hudTopShareOf } from '../../../src/ui/hud-top';
 import { referenceWindow, textScales } from '../../../src/ui/window-rule';
 import { BED_SEEDS } from '../integration/bed';
 import { knightReach } from './knight-reach';
+import { BARE, ROOM, ROOMY, UP, UP_NAME } from './knight-room';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const OVER = settingNumber('camera_wall_overscan_L');
 const TWO = 1 + 1;
@@ -50,32 +54,6 @@ const STRETCH = EASE + EASE;
 /** The painted knight's reach above his pivot, in L, from the painter and the pack. */
 const REACH = knightReach();
 
-/** The plan's setting of BUILD-41A (iii), by its name: "how far the knight's standing or riding picture reaches above his place". */
-const UP_NAME = 'rider_picture_reach_up_L';
-const MADE = buildData();
-const madeHolds = (MADE.tables.settings as Record<string, unknown>)[UP_NAME] !== undefined;
-/**
- * STAND-IN, the one number carried here, in the test alone (the lead's order of Dec 4, 2026, 12:44 AM MT:
- * "The setting is read BY ITS NAME from the made data (the data's agent makes rider_picture_reach_up_L when
- * addendum 018 is on main ...); until then your branch may ... carry it in the TEST alone, never typed in
- * src/"). The manager's words, (iii): "rider_picture_reach_up_L = 1.40 L". It is read only while the made
- * data holds no such name; from the day it does, the data's number is the one read and this line goes.
- */
-const CARRIED_UP = 1.40;
-const UP = madeHolds ? MADE.number(UP_NAME as SettingName) : CARRIED_UP;
-/** The data with the setting: the made data where it holds it, else the made data and the carried number under the name. */
-const ROOMY: SimData = madeHolds ? MADE : {
-  ...MADE,
-  number: (name) => ((name as string) === UP_NAME ? CARRIED_UP : MADE.number(name)),
-  tables: { ...MADE.tables, settings: { ...MADE.tables.settings, [UP_NAME]: { kind: 'number', value: CARRIED_UP } } as SimData['tables']['settings'] },
-};
-/** The data without the setting, as the made data stands before addendum 018: the rules' stand-in reads it as no room. */
-const BARE: SimData = {
-  ...MADE,
-  tables: { ...MADE.tables, settings: Object.fromEntries(Object.entries(MADE.tables.settings).filter(([name]) => name !== UP_NAME)) as SimData['tables']['settings'] },
-};
-/** The knight's room above a ring that fits, (i): the setting less the ring's band less his body. */
-const ROOM = UP - BAND - BODY;
 
 interface Window { name: string; aspect: number; share: number }
 /** The four windows of config/showcase.json with the top HUD share the riders give each (bots/levels.mjs). */

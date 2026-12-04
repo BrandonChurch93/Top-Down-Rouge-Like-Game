@@ -75,7 +75,12 @@ const KEPT_ALIVE_HP = 1;
  *  - zoom, onX, onY: the zoom and the ring's weight on each axis as the last tick wrote them. A weight is 0
  *    when the rectangle stands on the field camera and 1 when it stands on the ring.
  *  - zoomFrom, zoomTo, onXFrom, onXTo, onYFrom, onYTo, easeAt: the ease that runs, and the tick it counts from.
- *  - ax, ay: the ring's shown spot the rectangle stands on; kept after the fight, for the way back.
+ *  - ax, ay: the ring's shown spot the rectangle stands on; kept after the fight, for the way back. The
+ *    camera's aim: the spot the ring is drawn at, to the bit (kit/addenda/007, rule 6), with the knight's
+ *    room and without it.
+ *  - up: how far the rectangle's middle stands above that spot for the knight's room (kit/addenda/018: half
+ *    the room shown); set on every tick of a ring and kept after the fight with the spot, for the way back.
+ *    Held only while it is some length: where there is no room the camera's part is as it was before it.
  */
 interface CameraOwn {
   fx: number;
@@ -92,6 +97,7 @@ interface CameraOwn {
   easeAt: number;
   ax: number;
   ay: number;
+  up?: number;
 }
 
 /** A window at 1.00x: its sides and its top HUD strip, in L (state.view.base). */
@@ -318,15 +324,18 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   // the ring's middle by half the room this tick's zoom gives over the outer ring, so the outer ring's
   // lower edge lies on the lower edge of the HUD-clear rectangle and the room above the ring: all of it at
   // the box's zoom, "what room there is" at the cap, none while the zoom still holds no more than the ring.
-  // It is laid into the spot (cam.ay), which is set anew on every tick of a ring and stands after it: so it
-  // grows with the ease in by no jump and goes out with the ease back as the spot does.
+  // It is kept beside the spot (cam.up), not laid into it: the spot (cam.ax, cam.ay) stays the ring's shown
+  // spot to the bit, which the scene draws the ring at (kit/addenda/007, rule 6). Like the spot it is set
+  // anew on every tick of a ring and stands after it: so it grows with the ease in by no jump and goes out
+  // with the ease back as the spot does.
   // PICK (the ruling speaks of a fit by the height; where the window holds the box with height to spare,
   // as at a zoom of 1.00x in a tall window, it says not where the box lies): the room above the ring is
   // the room asked and no more, and the rest of the spare is shared above the box and below it, as the
   // ring's spare was shared before the room. To undo: lay the whole spare above (Math.min gone).
-  if (ring !== null && boxed !== null) {
-    const spare = (base.h - base.hudTop) * zoom - boxed.outer;
-    cam.ay -= Math.max(0, Math.min(boxed.room, spare)) / 2;
+  if (ring !== null) {
+    const up = boxed !== null ? Math.max(0, Math.min(boxed.room, (base.h - base.hudTop) * zoom - boxed.outer)) / 2 : 0;
+    if (up > 0) cam.up = up;
+    else delete cam.up;
   }
   const left = exp(-ctx.data.number('camera_catchup_rate') * stepSeconds());
 
@@ -347,7 +356,7 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   cam.fy = toY + (cam.fy - toY) * left;
 
   const strip = base.hudTop * zoom;
-  const standY = cam.ay - strip / 2;
+  const standY = cam.ay - (cam.up ?? 0) - strip / 2;
   let x = cam.fx + onX * (cam.ax - cam.fx);
   let y = cam.fy + onY * (standY - cam.fy);
   // The blended axis of a ring that does not fit: the knight keeps his distance from the edges (l.176).

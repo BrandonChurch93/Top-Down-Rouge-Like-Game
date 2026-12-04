@@ -6,12 +6,16 @@
 // the data, the times are the two timers' settings, and the order of the classes is read from the data.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { makeFixture, stubModules, ticksOf } from '../../../src/sim/contract/index';
 import type { DamageClass, Enemy, Fixture, Hazard, Modules, RunStart, Shape, SimEvent } from '../../../src/sim/contract/index';
 import { classDamage, rider } from '../../../src/sim/rider/index';
 import { ROOT, body, hazard } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const SAFETY = ticksOf(settingNumber('safety_after_hit_s'));
 const CONTACT = ticksOf(settingNumber('contact_damage_interval_s'));
