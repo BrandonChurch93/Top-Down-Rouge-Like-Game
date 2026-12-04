@@ -6,6 +6,7 @@ import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { ReplayFile } from '../../src/sim/contract/index';
 import { RIDER_NAMES } from '../../bots/plan';
+import { PACK_MS } from './limits';
 
 const FOLDER = path.resolve(__dirname, '../../replays');
 /** The lead's limit for a committed replay, in bytes: a rule of the repository, no number of the game. */
@@ -18,7 +19,7 @@ describe('the committed replays', () => {
   it('holds nothing but replays and their README', () => {
     const others = fs.existsSync(FOLDER) ? fs.readdirSync(FOLDER).filter((n) => !n.endsWith('.json') && n !== 'README.md') : [];
     expect(others).toEqual([]);
-  });
+  }, PACK_MS);
 
   it.each(names.map((n) => [n]))('%s: its name, its size and its one line of the README', (name) => {
     expect(name).toMatch(/^[a-z0-9]+(-[a-z0-9]+)*\.json$/);
@@ -36,5 +37,5 @@ describe('the committed replays', () => {
     expect(line).toContain(replay.end!.route);
     // A run started from the riders' command never has the model's way on unless the line says so.
     expect(line.includes("the model's way")).toBe(replay.start.modelWay === true);
-  });
+  }, PACK_MS);
 });

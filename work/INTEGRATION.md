@@ -1023,3 +1023,26 @@ NOT DONE: the flip of `Hazard.shape` (a branch of its own, never handed in, with
 - It rides ONE trial with the scene's fill (model.ts hazard(), and its stand-in's read) and the marks' painter's read.
 
 NOT DONE: nothing here fills or reads either field (the scene's revs, the painters' revs).
+
+## For the walls' trial: the hand-in `155b71f2` and its merge over the landed t38 (`agent/integration`, on main `20f1bbd5`; Dec 4, 2026, 4:16 AM MT)
+
+What `155b71f2` holds over the hand-in of t37, each a commit of its own:
+
+- `21b424b9`: the scene's contract names two optional words for the screens' app, `setGuideArrows` and `cuedBodies` (types only; the scene's ask, the lead's yes).
+- `a782576a`: the walls' seam, `eventNotHeld` (`{ type: 'eventNotHeld'; kind; why: 'noPlace' | 'walled' }`, one event and no key of State; the manager's BUILD-40, points 1 to 3; the lead's yes of 12:18 AM MT), with the bed's reading of it. The director sends it in its walls' rev.
+- `b1749360`: `tests/sound/events.ts`, lent by name for two lines alone (the lead, 1:41 AM MT): the name in EVERY_EVENT and one made event.
+- `f92913df`: every test of the contract, the loop and the bed names its time limit (the lead's rule (1) of 1:22 AM MT): `tests/sim/integration/limits.ts` names the limits, each file says `rideLimit()` or `readLimit()` at its head, and `limits.test.ts` holds that over the three folders (red first: 49 files named none).
+- `155b71f2`: the bed's two wide runs hold the lock's zoom (addendum 018, rules 1 and 2; the lead's ruling of 2:14 AM MT; tests alone): the zoom the ring needs stays the plan's table's, the ride's zoom is the lock's.
+
+By the lead's wait rule of 1:53 AM MT the counts below are each of its own tree.
+
+MEASURED on the SCRATCH UNIONS, never pushed, each `nice -n 15 npm test`, alone:
+- Union 1 (`155b71f2` + trial/t38 `aeaaa6a4` + DV34 `3cfd1f4d` + the rider's walls tip before its mend), 2:23:13 to 2:46:40 AM MT: 872 files, 871 passed, 1 failed; 13,095 tests: 13,024 passed, 1 failed, 6 expected fail, 52 skipped, 12 todo. The one red was the rider's own (`tests/scenes/level/ring-spot.test.ts`, the camera's aim against the ring's shown spot), mended by the rider's `b07b3c1d`.
+- Union 2 (the same with the rider's `b07b3c1d`; its hand-in `5ecc1377` is that code and a report), 3:06:00 to 3:29:17 AM MT: exit 0; 872 files passed; 13,096 tests: 13,026 passed, 0 failed, 6 expected fail, 52 skipped, 12 todo. `npm run build` there exit 0: dist of 3,493 files, 100,187,380 bytes. `node tools/replay.mjs` there: REFUSED, 0 of 9 (the stored rides were of the data set before the trial's; the landing made them anew).
+
+MEASURED on THE LANDED MERGE (this section's commit holds the tree of the merge `35bb8992` and this file):
+- `npx tsc --noEmit -p .`: exit 0.
+- The quick list (`tests/sim/contract`, `tests/sim/integration`, `tests/sim/loop`, `tests/sound`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`, `tests/bots/replays.test.ts`, `tests/sim/rider/walls-clip.test.ts`), niced, 4:11:02 to 4:15:33 AM MT: exit 0; 65 files passed; 756 tests: 724 passed, 0 failed, 29 skipped, 3 todo.
+- The merge differs from main `20f1bbd5` in 57 files: `src/sim/contract/` (2), `tests/sim/contract/`, `tests/sim/integration/`, `tests/sim/loop/`, and `tests/sound/events.ts` (the two lent lines); with this file, 58. None is a file the landing made anew, so by the wait rule no whole run was made on this tree.
+
+NOT DONE here: a whole run on a union with the landed main itself (the unions above stand on trial/t38, which the landing holds with two commits by path over it); the gate's words (`agent/contract-gate`, the gates' trial); R80 to R83 and R86 (`agent/contract-t39`, `agent/contract-knight`); the flip of `Hazard.shape`.
