@@ -39,9 +39,9 @@
 // THE POOL'S MOMENT. The pool is ground told already (beat.ts, Ground.told; the roles' door for SIGNS A's ask
 // A3 of Dec 3, 2026): its place was shown with the fan through the fan's whole tell (l.58), so the role
 // lays it live on the tick the glob arrives ("goes live there on arrival", l.59), in a first loop as in any
-// other, with no tell of its own and no check of a way out then.
-// FACT for the roles' owner (marksman.ts, lock): a mark of no class is shown and left out of the lock's
-// way-out check, so what that check counted of the pool's place is the reserved line, not the ring.
+// other, with no tell of its own and no second check of a way out then. The ring says `lands` (beat.ts,
+// BeatMark.lands): a neutral mark that tells ground to come, which the fan's lock counts in its one
+// way-out check with the fan's lines (LR29, all that locks together), though it hurts nothing as a mark.
 //
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { hypot } from '../../core/math';
@@ -151,7 +151,7 @@ export function acidBackwash(): Signature<MarksmanSeams> {
         own.offered = true;
         own.x = line.x1 - (line.x1 - line.x0) * back;
         own.y = line.y1 - (line.y1 - line.y0) * back;
-        return { lines, also: [{ shape: { kind: 'circle', x: own.x, y: own.y, r: radius }, class: null }] };
+        return { lines, also: [{ shape: { kind: 'circle', x: own.x, y: own.y, r: radius }, class: null, lands: true }] };
       },
 
       /** The fan locked (it has a way out): its ring is shown and its glob reserved. A fan the role swaps says nothing here. */
@@ -166,8 +166,8 @@ export function acidBackwash(): Signature<MarksmanSeams> {
        * Happens (l.59): the reserved glob has flown. "If the reserved glob reaches its endpoint without
        * hitting the rider, a disk ... goes live there on arrival ..., Graze at most once a second. If the glob
        * hits first, no pool." The pool is ground beside the loop: it stays (lingering ground, a hit at most
-       * once in lingering_ground_every_s, beat.ts); its ring was shown through the fan's whole tell, and the role
-       * lays it live on this tick (THE POOL'S MOMENT, the file's head).
+       * once in lingering_ground_every_s, beat.ts); its ring was shown through the fan's whole tell and counted in the
+       * fan's own way-out check, and the role lays it live on this tick (THE POOL'S MOMENT, the file's head).
        */
       flown(_state, ctx, fight, _body, bolt) {
         const own = acidOwn(fight);

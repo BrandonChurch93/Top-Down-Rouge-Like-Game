@@ -445,22 +445,39 @@ describe('Can do (l.60): the locked retreat wake through the live disk earns the
 });
 
 describe('Never (l.61): no new mark, no damage near the wake but the warned disks', () => {
-  it('the pool asks no check of its own: its ring was shown through the fan\'s whole tell, and it is laid whatever a check would answer then', () => {
+  it('the pool asks no check of its own: its ring was counted with the fan at the fan\'s lock (the mark says `lands`), and it is laid on arrival with no second check, whatever one would answer then', () => {
     const h = hydra();
     const f = h.f;
     fan(f);
-    // FACT (marksman.ts, lock): the role shows a mark of no class and leaves it out of the lock's way-out
-    // check; the fan's lines, the reserved one among them, are what that check counted.
+    // The fan's one check counted the ring with the fan's lines (beat.ts, BeatMark.lands; marksman.ts, lock).
     const ring = structuredClone(own(f).neutral[0]) as Circle;
     expect(ring).toMatchObject({ kind: 'circle', r: radius(f) });
-    expect(f.calls.wayOut.at(-1)!.marks.map((m) => m.kind)).toEqual(linesOf(f, 'fan').map(() => 'capsule'));
+    const asked = f.calls.wayOut.at(-1)!;
+    expect(asked.answer).toBe(true);
+    expect(asked.marks.filter((m) => m.kind === 'capsule')).toHaveLength(linesOf(f, 'fan').length);
+    expect(asked.marks.filter((m) => m.kind === 'circle')).toEqual([ring]);
     const checks = f.calls.wayOut.length;
-    f.answer = (marks) => (marks.length === 1 && marks[0]!.kind === 'circle' ? false : undefined);
+    f.answer = () => false;
     untilPhase(f, 'recovery', 'fan');
     expect(f.calls.wayOut).toHaveLength(checks);
     expect(pools(f)).toHaveLength(1);
+    expect(pools(f)[0]!.shape).toEqual(ring);
     expect(acidPool(f.state, f.body)).toBe(pools(f)[0]);
     expect(own(f)).toMatchObject({ phase: 'recovery', attack: 'fan' });
+  });
+
+  it('a ring with no way out is not locked: the check that counts the ring with the fan refuses both, no ring is shown and no pool comes', () => {
+    const h = hydra();
+    const f = h.f;
+    const scene = apart(f);
+    stage(f, scene.body, scene.rider);
+    // The fan's lines alone have a way out; with the ring among them there is none.
+    f.answer = (marks) => (marks.some((m) => m.kind === 'circle') ? false : undefined);
+    tick(f);
+    expect(f.calls.wayOut.some((c) => !c.answer && c.marks.some((m) => m.kind === 'circle'))).toBe(true);
+    expect(own(f).neutral).toEqual([]);
+    expect(acidOwn(f.fight).reserved).toBe(false);
+    expect(pools(f)).toEqual([]);
   });
 
   it('the pool follows nobody: it lies where the ring was shown at the lock, wherever the rider rides after', () => {
