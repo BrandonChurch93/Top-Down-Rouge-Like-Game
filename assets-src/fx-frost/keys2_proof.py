@@ -138,6 +138,7 @@ def frost():
                                 [cell(about(a, mx_, my_, wide, tall), f'+{m}') for a, _, mx_, my_, m in cells]
                                 + [cell(about(cells[1][1], cells[1][2], cells[1][3], wide, tall), '+3, NOTHING LAID')]
                                 + [cell(about(cells[1][0], cells[1][2], cells[1][3], wide // 2 + 20, tall // 2 + 20), '+3, 200 percent', 2)], size=20))
+    rows.append(palest('frost'))
     rows.append(row('WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, by kind; no number given): (1) LEGIBILITY: the far end of the fan and its two sides stand as a drawn line (the take\'s dark line, kept at half): the breath reads as a paper fan more than as air where the floor is pale. '
                     '(2) PLACE: the paint begins at the mean muzzle of the six gallop keys, the hit shape at the knight\'s place: a body between the knight\'s place and the muzzle, under the horse\'s neck, is frozen with no breath on it; and the first stage is short, so on its first tick it is almost only the fall. '
                     '(3) MOTION: the breath is seen an eighth of a second in every four: at the game\'s speed it is a flash, not a breath (the film beside this sheet). (4) ORDER: the breath lies over the bodies and a body in it is tinted cold though the rules froze nobody on this page. '
@@ -145,6 +146,59 @@ def frost():
     out = os.path.join(HERE, 'proof')
     finish(rows, out, 'Dusk Knight - The frost breath from the keys of take 2 as built stills of the game on the new rides the three stages right and left upright phone and wide 100 and 200 percent')
     json.dump(numbers, open(os.path.join(out, 'keys2-frost-measured.json'), 'w'), indent=1)
+
+
+def palest(kind):
+    """BUILD-56: "The breath and the pulse must be seen on the palest floor (land 5)". The lands after the first are not
+    built, so no still of the game shows it: here, and here alone on these sheets, the BUILT KEYS ARE LAID BY THIS SCRIPT
+    over a cut of the palest floor of the approved land pictures (look_proof.land_floor: the land and the place STATED
+    by the bodies' painter), at the game's size, whole, at the opacity the painter gives them 3 ticks in. MEASURED: the
+    laid picture is not the cut pixel for pixel, and over the key's own paint how much of the floor changes."""
+    cells, said = [], []
+    life = life_ticks()
+    t = 3 / life
+    for window, title in WINDOWS:
+        ppl = json.load(open(os.path.join(KEYS, f'keys-{window}.json')))['stills'][0]['rider']['pxPerL']
+        cut, f = L.land_floor('palest', window, ppl, L.FLOOR_L)
+        if kind == 'frost':
+            idx = json.load(open(os.path.join(HERE, 'pieces', 'index.json')))
+            most = share('export const FROST = {', 'most')
+            for what, name, stage in (STAGES[0], STAGES[2]):
+                _, length, deg, _ = setting(name)
+                k = ppl / idx['pxPerL']
+                ax, ay = cut.width * 0.15, cut.height / 2
+                out = cut
+                for piece, at in ((f'breath-{deg}', (ax, ay)), (f'fall-{deg}', (ax + idx['muzzle']['L'][0] * ppl, ay + idx['muzzle']['L'][1] * ppl))):
+                    p = idx['pieces'][piece]
+                    im = Image.open(os.path.join(HERE, p['file'])).convert('RGBA')
+                    out = L.lay(out, im, at[0] - p['anchor'][0] * k, at[1] - p['anchor'][1] * k, im.width * k, im.height * k, most)
+                d = change(cut, out).sum(axis=2)
+                assert (d > 0).any(), (window, what, 'the laid picture is the cut pixel for pixel')
+                ch = d > 0
+                B, A = np.asarray(cut).astype(float), np.asarray(out).astype(float)
+                said.append(f'{title}, {stage}: over the {int(ch.sum())} px the breath changes, the floor\'s mean light {B[ch].mean():.0f} of 255, with the breath {A[ch].mean():.0f}; {float((d[ch] > SEEN).mean()) * 100:.0f} percent of them change by more than {SEEN} of 765')
+                cells.append(cell(about(out, ax + length * ppl / 2, ay, min(440, int((length + 1.2) * ppl)), 400), f'{title}: {stage}, the palest floor ({f["land"]})'))
+        else:
+            idx = json.load(open(os.path.join(HERE, '..', 'fx-pulse', 'pieces', 'index.json')))
+            radius = setting('mutation_steel_ironclad')[1]
+            frm, fade = share('export const FLASH = {', 'pulseFrom'), share('export const PULSE = {', 'fade')
+            u = 1 - t
+            front = radius * (frm + (1 - frm) * (1 - u * u * u))
+            k = front * ppl / idx['radiusPx']
+            ax, ay = cut.width / 2, cut.height / 2
+            out = cut
+            for i in range(idx['crescents']):
+                im = Image.open(os.path.join(HERE, '..', 'fx-pulse', idx['pieces'][f'crescent-{i + 1}']['file'])).convert('RGBA')
+                out = L.lay(out, im, ax - idx['anchor'][0] * k, ay - idx['anchor'][1] * k, im.width * k, im.height * k, 1 - fade * t ** 3)
+            d = change(cut, out).sum(axis=2)
+            assert (d > 0).any(), (window, 'the laid picture is the cut pixel for pixel')
+            ch = d > 0
+            B, A = np.asarray(cut).astype(float), np.asarray(out).astype(float)
+            said.append(f'{title}: over the {int(ch.sum())} px the pulse changes, the floor\'s mean light {B[ch].mean():.0f} of 255, with the pulse {A[ch].mean():.0f}; {float((d[ch] > SEEN).mean()) * 100:.0f} percent of them change by more than {SEEN} of 765')
+            cells.append(cell(about(out, ax, ay, 440, 440), f'{title}: the pulse, the palest floor ({f["land"]})'))
+    return row(f'ON THE PALEST FLOOR (BUILD-56: "must be seen on the palest floor (land 5)"). NOT STILLS OF THE GAME: that land is not built; no knight, no body. THE BUILT KEYS LAID BY THIS SCRIPT, whole, at the opacity the painter gives them 3 ticks in (t {t:.2f}'
+               + (', not turned' if kind != 'frost' else '') + f'), over a cut of the approved land picture (land and place STATED by the bodies\' painter, {L.RIM} of {L.BODIES_TREE}), at 100 percent, the game\'s size. MEASURED on the laid pictures, each not equal to its cut: '
+               + '; '.join(said) + '.', cells, size=20)
 
 
 # -------------------------------------------------------------------------------------------------------- the pulse
@@ -197,7 +251,8 @@ def pulse():
                     assert n_box > 0, (s['file'], 'no streak is seen by a pushed body', p)
                     # its bright end: the changed pixel of the box farthest along toward the body
                     al = along[d & box]
-                    seen_by.append((n_box, float(al.max())))
+                    assert al.max() >= -2 * EDGE, (s['file'], 'the streak does not reach its laid end', float(al.max()))
+                    seen_by.append((n_box, max(0.0, -float(al.max()))))
                     streak |= box
                 ring = d & ~streak
                 xx, yy, far, ang = polar(ring, cx, cy)
@@ -223,7 +278,7 @@ def pulse():
                 over = int(d[max(0, int(ky - 3 * body_l * k)):int(ky + 0.2 * body_l * k) + 1, max(0, int(kx - body_l * k)):int(kx + body_l * k) + 1].sum())
                 said.append(f'+{s["after"]} (t {t:.2f}): the crescents {n} px changed; their farthest paint {farthest:.1f} px from the knight\'s place, the front {front:.1f} px ({farthest - front:+.1f}; 0 or under wanted); '
                             f'{len(gaps)} empty wedges on the still, of {", ".join(f"{g:.0f}" for g in gaps)} degrees, the least {min(gaps):.0f}; '
-                            + (f'{len(pushed)} bodies inside the radius, a bundle seen by each ({", ".join(f"{nb} px, its end {e:+.1f} px from where it was laid" for nb, e in seen_by)}); ' if pushed else 'no body inside the radius; ')
+                            + (f'{len(pushed)} bodies inside the radius, a bundle seen by each ({", ".join(f"{nb} px, its paint to within {e:.1f} px of the end it was laid with" for nb, e in seen_by)}); ' if pushed else 'no body inside the radius; ')
                             + f'OVER THE KNIGHT (a box of his body\'s round wide and three of it tall over his place): {over} px changed')
                 cells.append((a, c, cx, cy, s['after']))
             numbers[f'{window} pulse @{at}'] = said
@@ -233,6 +288,7 @@ def pulse():
                             [cell(about(a, mx_, my_, side, side), f'+{m}') for a, _, mx_, my_, m in cells]
                             + [cell(about(cells[1][1], cells[1][2], cells[1][3], side, side), '+3, NOTHING LAID')]
                             + [cell(about(cells[1][0], cells[1][2], cells[1][3], side // 2 + 20, side // 2 + 20), '+3, 200 percent', 2)], size=20))
+    rows.append(palest('pulse'))
     rows.append(row('WHAT A FRESH EYE WOULD FAULT (kit/FAULTS.md, by kind; no number given): (1) ORDER, THE KNOWN FAULT: the scene draws a shape over the bodies and the knight, so the far blades cross his picture and a bundle lies OVER its body, not under it; '
                     'asked of the scene\'s builder in one line (the look mutation_steel listed as his floor paint is: under every body and the knight, outside the ground looks\' capped layer). Nothing of mine can mend it: no key can open outside him, the paint begins at 0.6 of the front. '
                     '(2) R114, THE KNOWN FAULT: a bundle lies by every body inside the radius, also by a body the rule does not push (one behind a wall, one whose control cap is spent); and on this page nobody is moved, so a bundle points at a body that stands still. '
