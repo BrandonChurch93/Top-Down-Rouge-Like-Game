@@ -39,7 +39,7 @@ const parts = readdirSync(join(ROOT, 'assets-src')).filter((name) => {
   const marks = join(ROOT, 'assets-src', name, 'marks.json');
   if (!existsSync(join(ROOT, 'assets-src', name, 'edge'))) return false;
   if (OWN_BAKER.includes(name)) return true;
-  return existsSync(marks) && (JSON.parse(readFileSync(marks, 'utf8')) as { made_by: string[] }).made_by.includes(BUILD);
+  return existsSync(marks) && (JSON.parse(readFileSync(marks, 'utf8')) as { made_by?: string[] }).made_by?.includes(BUILD) === true;
 }).sort();
 
 describe('the standing pale line on the big bodies\' baked outline', () => {
