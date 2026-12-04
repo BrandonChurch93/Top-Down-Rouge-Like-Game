@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED 98 HANDED IN for the round after: d01a0c5c0f03228e80ecbea87b6aeae52446e3e8, the whole run alone on its union with `trial/t41` 19c2c122 green (Dec 4, 2026, 3:38 PM MT)
+
+- `src/data/MANIFEST.json`: NOT moved by me. The hand-in's tree differs from `trial/t41` 19c2c122's tree by `work/OWED.md` alone (MEASURED by `git diff --name-only origin/trial/t41 d01a0c5c`), so the manifest it holds is the trial's.
+- THE SHA: `agent/phase2-map` d01a0c5c0f03228e80ecbea87b6aeae52446e3e8 = OWED rev 98 e110499305c88f2bce22e2deebd4ff344ef060c9 (the landing laid: 93 rows closed, 11 new rows of the lead's rulings; the block below) + ONE merge of `trial/t41` 19c2c122991fa47588853dd9fd7093ef282a8f51, which holds main a5415529 (MEASURED by ancestry). The trailer once on each commit and merge (MEASURED on the merge by `git log -1`). PICK: the lead's mail of 2:56 PM MT ("ONE sha that holds 19c2c122 by a merge") stands over the older order never to merge a trial.
+- THE WHOLE RUN (MEASURED by me on d01a0c5c, niced, 3:02:27 to 3:37:29 PM MT, Dec 4; log `/tmp/o/whole98.log`, not committed): tsc exit 0 (3:02:27 to 3:02:34); `npm test` exit 0 (3:02:34 to 3:37:16): 1,047 test files, 1,047 passed, 0 failed; 16,568 tests passed, 0 failed, 6 expected fail, 78 skipped, 15 todo (16,667); vitest's own duration 2,075.40 s; `npm run build` exit 0 (3:37:16 to 3:37:29). No red file.
+- ALONE: no other run, no script and no git command of mine ran beside it. What I did beside it, said so the lead can judge: I polled its log (grep and sleep), read the clock, and wrote two received mails to two small text files under /tmp (G2's and L2's). If that is working beside it, the run is to be thrown away and made again.
+- NO PUSH OF MINE from 3:01 to 3:38 PM MT: the whole run alone stood over the rule of a push every 30 minutes (PICK).
+- REV 98 IS STALE BY ONE FACT, said in its commit: it names `trial/t41` aff077ff of its fetch of 2:42 PM MT; the head is 19c2c122 since 2:54 PM MT (the lead's mail of 2:56 PM MT; MEASURED at my fetch of 3:00 PM MT).
+- RECEIVED AND NOT LAID YET: G2's mail (received 3:23 PM MT by the clock; its own header says 3:36 PM MT) with its lines on O949, O489, O209, O469, O76 by the lead's word of 3:27 PM MT; L2's mail (received 3:32 PM MT) with the lead's ruling of 3:27 PM MT on O822, O986, O548, O563, O1159, O710, O762, O504, O525, O444, O374, O526. G2 names a main cf7bb432: read at the next fetch. Both are laid in rev 99.
+- NOT DONE: as rev 98's block has it, and the lead's mail of 2:56 PM MT (the trial's head, its three last hand-ins, the outline's ruling of 2:47 PM MT) is not laid: rev 99.
+- THE DISK (MEASURED by `df`): 3.3G free after the run.
+
 ## OWED rev 98, PUSHED, not handed in yet: THE LANDING of the larger trial laid: 93 rows closed, eleven new rows of the lead's rulings (Dec 4, 2026, 3:00 PM MT)
 
 - `src/data/MANIFEST.json`: moves with main a5415529 (the landing), NOT by me. `agent/phase2-map` e110499305c88f2bce22e2deebd4ff344ef060c9 (OWED rev 98, written 2:57 PM MT, over the merge 4c31edf410a0fcc1d01f990054a154562efbf31a of main a5415529). Main at the push: a54155291fac91162d53f0ffaf8e611070722d58 (MEASURED by `git ls-remote origin main` at 3:00 PM MT, compared by the script with the sha the file names: equal).
