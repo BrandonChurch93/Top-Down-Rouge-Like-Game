@@ -1,5 +1,147 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J ENDS and J RAW handed in with their whole run; J DRUM; BUILD-32B (Dec 3, 2026, 5:02 PM MT)
+
+### The whole run of J ENDS + J RAW + J DRUM
+
+agent/boss 4f9e8fda = J NEXT 03a7199c + J RAW a9b33f2b + J ENDS (4b47ea13; the same change is ec9a82a9 on
+agent/boss-ends) + J DRUM 4f9e8fda (two tests of breaker-la8.test.ts, no rule moved).
+
+- MEASURED 4:21 to 4:39 PM MT on the never-pushed scratch d5340832 (parents trial/t34 5e001e6f and agent/boss
+  4f9e8fda), `nice -n 15 npm test`, alone: exit 0; 709 files passed, 0 failed; 10,855 tests passed, 47
+  skipped, 13 todo, 1 expected fail; `npx tsc --noEmit -p .` 0; `npm run build` 0 (dist: 3,338 files).
+- MEASURED 4:39 to 5:00 PM MT on the same scratch with t34's stored rides laid over it by path (replays/ of
+  origin agent/riders-t34 10ab6d8a; config/showcase.json and judged/ of origin agent/capture-t34 ef0676da;
+  never committed): `nice -n 15 npm run replay`: exit 0, "PASS 7 of 7 replays equal at every checkpoint and
+  at the end, and at 30, 60, 120 pictures a second": replays/la1-1-all-seed-0 (end hash 92e1ca4d9343830b),
+  la1-1-none-seed-0 (a3b5d57fbf362a64), la1-1-none-seed-3 (ee4e73c562042791), judged/la1-1-none-seed-20261202
+  -ipad (f806a0179b69b448), -phone-sideways (d35c168337fe074c), -phone-upright (b345cb8849d104ae), -wide
+  (6e2be2caa0cf35c3). J RAW moves none of them: all seven are rides of LA1.1, where the factor is 1
+  (BALANCE.md l.254 "Lands 1 to 3 are 1 in every row"; land 1's lord level alone is 1.08, l.263).
+- A RUN THAT DOES NOT COUNT, owned up: the run before it (g36, 4:00 to 4:20 PM MT, scratch e55e5340 = t34 +
+  105196fc) ended with 1 failed of 709 files: tests/sim/boss/lords/archon-cards.test.ts, "R3 Procession of
+  Blades > where the nearer axis ...", "Test timed out in 5000ms". I had run temp tests of mine beside it, so
+  the run was not alone. MEASURED alone on that scratch: the file 37 passed, that test in 3,933 ms. The
+  lords' test stands within about a second of its time limit on this machine.
+- A SLIP, owned up: at 4:20 PM MT a chain of commands broke on a `git rev-parse` of two revs and the next
+  line detached my main clone at 5e001e6f and began a whole run there. Stopped by its process group within a
+  minute; the clone is back on agent/boss 4f9e8fda, clean; nothing was pushed from it.
+- Stamps owned up: the two hand-in mails stamped 4:02 PM MT were sent at 4:01, and the header of the section
+  below ("4:03 PM") was written at 4:02.
+
+### BUILD-32B, the manager's asks of 3:54 PM MT (the lead's mails of 4:05 and 4:12 PM MT)
+
+Every measure below is of agent/boss at 4f9e8fda, by a temp test of tests/sim/boss/ that was run and deleted
+(`npx vitest run tests/sim/boss/zz-dbg.test.ts`), unless a kept test is named. The fixture is bossFixture: the
+boss module alone, the rider put where the test rides him, no hit resolved. Nothing was built for any reading.
+
+**1 (c), the stale comment over `ringSpot`.** MEASURED `git show <rev>:src/sim/boss/index.ts | grep -c "holds
+no wall of a map"`: origin/main f7c9f80a 1, trial/t34 5e001e6f 1, J NEXT 03a7199c 0, agent/boss 0. The words
+went with 8b35da13 itself, which wrote THE WALLED FIELDS (addendum 007, rule 5) over `ringSpot` in their
+place: nothing is left to mend once J NEXT is on main.
+
+**2 (d) 5b, the Ettin at rest.** The ride: 300 s (18,000 ticks at 60 Hz), the first Breaker of land 5; each
+tick the rider heads at `knight_ride_speed_L_s` for the middle of the blind side as the Ettin faces on that
+tick (a quarter turn left of its face, half way between `ettin.blind_from_L` and `ettin.blind_to_L`), held
+inside the ring; he dodges nothing.
+
+- MEASURED, the Quarrels earned: plain Ettin 24, in 24 loops begun; stronger form 18, in 18 loops begun. One
+  in every loop, which is the card's cap (LA5 l.29 "at most once per loop"); the first at 7.6 s. A rider with
+  no speed limit, put on that spot every tick: 24 and 19.
+- MEASURED, where the hold comes whole (90 ticks, `ettin.blind_hold_s`): never in a rest. The first holds of
+  the plain ride: Smash tell 48 ticks + its strike 9 + its open recovery 32; Charge tell 51 + strike 17 + the
+  Wall Stun after it. Ticks inside the blind side in a rest: 0 of 720 rest ticks (stronger; the plain ride
+  has no rest left, every one is taken by a Quarrel or a Wall Stun).
+- STATED, what limits the turn: nothing. In a rest and in a recovery that is not open, `earns`
+  (src/sim/boss/index.ts l.2309 to l.2312) sets the face at the rider on every tick, with no rate
+  (ENEMIES-bosses.md l.249 "always facing him"). Through a tell, a strike, a Wall Stun, the loop's opening, an
+  open recovery and a Quarrel the face is locked at the attack's aim, and only there is the rider on its
+  flank (breaker-la5.ts, the comment over the count). The Quarrel begins on the first tick the frame asks
+  after the hold is whole: a rest's or a closed recovery's (the PICK over `earned`, breaker-la5.ts).
+- WHERE THE BUILD DIFFERS from the manager's reading ("at rest the Ettin does not turn toward a rider who is
+  inside the blind-side arc"): in the build it turns to him at rest at once, so no tick "between tells" (l.30)
+  counts; the Quarrel is earned all the same, by a hold through a tell, its strike and what stands open
+  after. The reading's condition ("if none is earned") is not met: 24 and 18 are earned.
+- MEASURED, the cost of that ride to a rider who dodges nothing: his place lay in a live mark on 205 ticks
+  (plain; 129 stronger); the marks that reached him: Breaker Charge 23 times (plain), Twin Charge 14, Breaker
+  Charge 1 and Quake Stomp 1 (stronger). The ends of the blind side's arc lie inside the Charge's lane's
+  width (STATED: 60 degrees off the flank at 1.5 L is 0.75 L from the lane's middle line, the lane's half
+  width is `enemy_boss_hurt_radius_L`).
+
+**2 (d) 5b, the Scorpion's spray.** MEASURED at 60 Hz, plain and stronger alike, the rider far from its flank:
+
+| | the first loop | every later loop |
+|---|---|---|
+| the Smash's impact (its ring goes live) | tick 0 | tick 0 |
+| the Smash's strike is over: recovery's first tick, the lines are told | +9 | +9 |
+| the lines fire | +75 (recovery +66) | +63 (recovery +54) |
+| the lines are spent | +90 (recovery +81) | +78 (recovery +69) |
+| card B2's recovery ends | recovery +72 | recovery +72 |
+| the lines outlast the recovery by | 9 ticks, 0.15 s | none: they end 3 ticks before it |
+
+- THE TICK THE BUILD COUNTS FROM: the tick the Smash's strike is over, 9 ticks (the Smash's strike) after the
+  impact frame: the PICK at breaker-la4.ts l.153. The recovery is counted from the same tick, so in a plain
+  loop the lines end 0.05 s inside it, as the card's sum has it. The 0.15 s is the first loop's alone: its
+  tells are longer by the kit's first-loop time (ENEMIES-bosses.md l.160; the fill is never shorter than the
+  card's, l.44), so the fill is 66 ticks there and 66 + 15 = 81 against 72.
+- WHERE THE BUILD DIFFERS from the manager's condition, in the first loop only, MEASURED: in the 9 ticks after
+  the recovery's last, while the lines fire, the Scorpion is no longer pinned (`pinned` false), it walks (10
+  ticks moved, 0.48 L, toward a far rider) and the threat of l.43 is not asked: a rider put close by in a
+  wedge on the tick after the recovery's last (`threatens` true) earns no wrench and no opening. No card is
+  begun before the lines are spent (the rest after the recovery is longer than 9 ticks: none told in the
+  measure). In every later loop the condition holds as built: the lines are spent 3 ticks before the
+  recovery ends, the Scorpion stands, and the test is asked on every tick of the fill and the fire (kept
+  test: breaker-la4.test.ts "while it fires counts as while it fills").
+
+**4 (c) D.2, the Loose Drum.**
+
+- The rolling drum and the knight (the first, stands): kept test "a rolling drum never hurts the knight: it
+  is no hazard, and a knight in its way neither stops nor breaks it". The condition, each a kept test of
+  breaker-la8.test.ts: it breaks on the Titan (the stagger's tests), on a body of the enemies ("it breaks on a
+  body in its way"), on the ring of light, and on a pillar: NEW in 4f9e8fda, "it breaks on a pillar in its
+  way, as on the ring of light (l.27)"; red control MEASURED: the solid's line of `rolls` off, 1 failed, 32
+  passed. A lying drum in a rolling drum's way breaks it too and stays (the PICK at breaker-la8.ts l.129).
+- A Charge over a lying drum, MEASURED: nothing happens to the drum. It lies on (no roll, no break, no
+  stagger, its barrier stays on the field), the lane is told whole over it and ends in no Wall Stun on it,
+  and the Titan's body goes through it. Kept tests: "it is low: a Charge told across a lying drum has its
+  whole lane" and NEW in 4f9e8fda "a Charge that runs over a lying drum leaves it lying"; red control
+  MEASURED: the low filter of `runLane` off, both fail (2 failed, 32 passed).
+- Where the Titan's travel ends on one, MEASURED on a forced state (the drum's time lengthened by hand so
+  that it still lay): the Titan stands with its middle on the drum's (0.95 L deep in it), the drum lies on,
+  through the 42 ticks of the Charge's recovery; on the first tick it walks, the walk's own slide puts its
+  body out to the drum's edge in one step of 0.951 L (its stride is 0.040 L a tick), and it walks on. A lane
+  told from there is whole (the drum is low).
+- How often play reaches that, MEASURED (the READING test of breaker-la8.test.ts): the drum lies 480 ticks;
+  the plain Titan's next Charge is told 405 ticks after the Smash ends and goes live at 471, so the drum
+  lies under the first 9 ticks of that run (1.2 L of the 8 L) and is gone before a whole run ends; the
+  stronger form's Twin Charge is told at 318 and live at 396, so its first run may pass over the drum or end
+  on it (the second lane is told at once, 66 ticks and more, and the drum is gone before the second run and
+  before any walk). UNKNOWN: whether a stagger, a Wall Stun or a Freeze earlier in the loop shifts the plain
+  times far enough for a walk to begin inside a lying drum; not ridden.
+
+**4 (e) D.4, the Charge's lane (the lead, 4:12 PM MT).** STATED from src/sim/boss/index.ts:
+
+- No line of the plan gives round ends. The capsule is `runLane`'s (l.1972): the segment from the body's
+  front along the aim, the lane's length, r the body's hurt radius. It was built when the contract's hazard
+  had no box, and it carries no PICK for its ends: mine to own up.
+- It is the hazard's shape only in the tell, when it hurts nobody, and a copy of it is the hazard's printed
+  mark (`layTell`, l.1914; "No rule reads the mark"). In the strike the hazard's shape is the leading edge of
+  each tick (l.2671, `leadingEdge` l.575: a band across the lane, `boss_leading_edge_L` deep, its front on
+  the body's front), and the body's front ends its run on the lane's far end: nothing hurts beyond the
+  card's 8 L. The one rule that reads the told capsule is the way-out check (`laneMark`, l.1147, "two sides
+  and two round ends").
+- My other square-ended lanes: the giants' lunges (Cut-in, Pounce, Ram, Wall Breaker; `lungeTold` l.1449)
+  are told by a capsule whose round ends lie INSIDE the lane's length (its PICK), hurt inside it, and print
+  the card's box as their mark (l.1483). The stampede is the roles' (skylord.ts l.414). No clamp and no
+  fissure is laid in src/sim/boss/.
+- What the card's own rectangle would move: for the Breaker Charge and the Twin Charge, the mark and the
+  tell's shape, and with them the state's hash from the tick the first Charge is told (hash.ts hashes the
+  whole state): every stored ride that reaches a Breaker's Charge. The way-out check would ask a smaller
+  told ground at the lane's two ends. What hurts would not move. UNKNOWN which stored rides and which tests
+  by name: not run, since nothing is to be built; a scratch would tell in about 30 minutes.
+- My pick: the mark alone becomes the card's box now (`shapeBox`, as the lunges'), and the tell's shape with
+  the flip of CONTRACT 3C.
+
 ## J NEXT handed in; J ENDS and J RAW built (Dec 3, 2026, 4:03 PM MT)
 
 Main f7c9f80a (the landing of trial t33d) is merged into agent/boss: 03a7199c. trial/t34 is 5e001e6f; J SET+
