@@ -2,7 +2,7 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 4, 2026, 7:49 AM MT: B FLIP 1 handed in (for t39): its whole run alone on a union with the landed main 878347f4 and the gates' three revs
+## Dec 4, 2026, 7:48 AM MT: B FLIP 1 handed in (for t39): its whole run alone on a union with the landed main 878347f4 and the gates' three revs
 
 **What stands.** `agent/rider-field-flip` 7220f4f38fb78485851e810e49df5d82dc99a983 = the flip's code 480fb93d
 (src/sim/rider/geometry.ts, src/sim/rider/way-out.ts, tests/sim/rider/holed.test.ts; the entry of 5:11 AM
@@ -36,7 +36,7 @@ no hole the two files answer as before (the green whole run reads the stored rid
 The Moth's lane and the reach on LA1.10 (BUILD-47 32, 10) name the test rider's policy (bots/, the riders'),
 not src/sim/rider/: STATED as my reading; nothing built for it.
 
-**PICKS.** None new (the flip's are in the entry of 5:11 AM).
+**PICKS.** None: the flip holds no pick (the entry of 5:11 AM).
 
 **NOT DONE.** The merge of the gates-landed main when the lead names it (tsc and the quick list alone, the
 final sha in one line). BUILD-42 (a): nothing built.
