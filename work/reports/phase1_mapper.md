@@ -1,5 +1,23 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 42 in work, eighth note: the fetches of 11:37 and 11:49 PM MT laid (six reports) (Dec 3, 2026, 11:51 PM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
+
+- MEASURED at 11:51 PM MT by `git ls-remote`: main is c4b8418a (addendum 016 over bced987f; not t37's landing: no landing mail has come); `trial/t37` is on origin at 8bfbdb14 (not merged, not read). Not merged by me.
+- Read whole and laid since the seventh note, every quoted piece checked against the report's text by the script:
+  - the boss roles' (HOOK 2: the cards of SIGNS A and SIGNS B on the hook with two doors built; its whole run and build not measured, they follow t37's landing; the doors still owed listed): O857, O836, O860, O730 (the Skylord held aloft waits on the contract's walls' seam: to another owner);
+  - the rider's (B WALLS: the map's walls laid as solids, a fault of its own found by the enemies' agent and mended, no whole run yet): O906; two new rows, O911 (the enemies': with the walls laid the carrion crows alone pass a wall, MEASURED by the rider's agent on two rides; the enemies' rules on that laying) and O912 (the riders': every committed table of a ride of a walled level made again, STATED by the rider's agent, not by the riders');
+  - SIGNS B's (card 5 built, in no hook yet; the mend on the hook's tree; card 6 and the hot slab not built): O859, O905, O860, O896;
+  - the sound's (SOUND 21, not handed in: two rows of the maker and the ride that hears L078; its whole run is owed on the landed merge): O868, O881, O758;
+  - the screens' (the gradients drawn flat counted screen by screen, no code; the lead's ruling as the screens' agent writes it): O904;
+  - the screens' third helper's (a canvas a line: a sheet mailed to the lead, nothing built; the caption's binder waits on the carry): O640, O83.
+- Rows that took a line from a head's commit subject alone, each saying so and that no report block stood at the fetch: O97, O910, O35 and O36 (a new branch `agent/helper-enemies`; whose hand it is, is named in no file I read), O901, O173.
+- The store now (MEASURED by the script, on the reports as read, not a pushed rev): 597 open rows of 912 ids; 22 new since rev 41 (O891 to O912); 5 closed (O840, O615, O90, O425, O745); by what a row waits on: nothing 204, the lead 202, another owner 120, not owed 32, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 0.
+- 62 open rows wait on "the lead: t37 and its landing" (MEASURED by the script).
+- Not laid (heads that moved by 11:49 PM MT with no report block and no row of mine that their subject names): `agent/integration` 431b041f (the tick table held to the plan's numbers), `agent/weapons` 0be6c7d9, `agent/world-effects` 8d2b7d6a, `agent/signs-b-cards` c7eceaf1 beyond card 5, `agent/enemies` 6de518a5.
+- NOT DONE: section 4.5's table (waits for the gate's block on `agent/gate`); the merge of main (at the landing mail); the landing's pass for true; the reports pushed after 11:49 PM MT; the owners' mails for rows newly their own (sent once, after rev 42 is pushed). No npm test: nothing but words is in work.
+
 ## OWED rev 42 in work, seventh note: the fetch of 11:27 PM MT laid (the cards' and the riders' reports; addendum 016 on main) (Dec 3, 2026, 11:34 PM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
