@@ -218,11 +218,22 @@ describe('THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE (the lead, Dec 4
     expect(iceOverMark(s.sink, BOOK, cx + 1, cy, w, h, 8)).toBe(false);
     expect(s.places.length).toBe(2 * asked);
     // a later picture of the same tick (the share between two ticks) asks nothing; the next tick does
-    const later = { ...s.sink, now: 40.5 } as WorldSink, next = { ...s.sink, now: 41 } as WorldSink;
-    iceOverMark(later, BOOK, cx, cy, w, h, 7);
+    const clock = s.sink as { now?: number };
+    clock.now = 40.5;
+    iceOverMark(s.sink, BOOK, cx, cy, w, h, 7);
     expect(s.places.length).toBe(2 * asked);
-    iceOverMark(next, BOOK, cx, cy, w, h, 7);
+    clock.now = 41;
+    iceOverMark(s.sink, BOOK, cx, cy, w, h, 7);
     expect(s.places.length).toBe(3 * asked);
+    // NO STALE ANSWER: the same id at another place in the same tick (another scene's body), and a clock that went back (a new run, a replay), are asked anew
+    iceOverMark(s.sink, BOOK, cx + 2, cy, w, h, 7);
+    expect(s.places.length).toBe(4 * asked);
+    clock.now = 12;
+    iceOverMark(s.sink, BOOK, cx + 2, cy, w, h, 7);
+    expect(s.places.length).toBe(5 * asked);
+    clock.now = 41;
+    iceOverMark(s.sink, BOOK, cx + 2, cy, w, h, 7);
+    expect(s.places.length).toBe(6 * asked);
   });
 
   it('a body that tells its box and wears the scene\'s ice (a giant, the boss, the named elite: the item `frozen`) gives way the same', () => {

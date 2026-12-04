@@ -274,7 +274,8 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     noteBody(sink, item.id, bx, by, bw, bh, alpha, stunned, lines !== null || glassStands(frames));
     if (stunned) {
       if (within) {
-        const veil = iceVeil();
+        // the wash: at half in the painted ice (ice.ts, GLASS.wash, the lay BOTH), the code ice's veil round a rimmed body in the code ice
+        const veil = iceVeil(frames);
         lay('flash-', item.x, item.y, veil.rgb, veil.alpha * alpha);
         layIce(sink, bx, by, bw, bh, item.id, alpha, 'over', frames, back);
       } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);

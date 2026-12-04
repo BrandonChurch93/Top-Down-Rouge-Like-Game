@@ -116,11 +116,23 @@ export const GLASS = {
   panes: ['pane-1', 'pane-2'],
   /** The fallen pieces of a thaw (BUILD-56 point 1); not laid on a held body. */
   fallen: ['heap', 'chunk'],
+  /**
+   * THE WASH AT HALF (the lead's pick of the four lays, Dec 4, 2026, 2:20 PM MT: BOTH, "the wash at half its
+   * strength" and the tall cluster): the pale wash over a held body's own shape, in the painted ice, at this
+   * share of the code ice's veil (ICE.fill).
+   */
+  wash: 0.5,
   /** How see-through each is laid (the approved ice is seen through): the cluster, a pane, the row. */
   seeBehind: 0.5,
   seePane: 0.36,
   seeBefore: 0.56,
-  /** The cluster: as tall as this share of the ice's box (the code crystal's shaft and point together stood as high), its foot this share of the box's height above the box's foot (behind the feet). */
+  /**
+   * The cluster: as tall as this share of the ice's box (the code crystal's shaft and point together stood as
+   * high), its foot this share of the box's height above the box's foot (behind the feet). THE TALL CLUSTER
+   * (BOTH; the lead, Dec 4, 2026, 1:35 PM MT: "UPWARD the box is not the bound: the tall cluster may rise over
+   * its body's head to the take's own height ... its breadth inside the box's breadth"): it stands so high
+   * whatever the box's breadth (layGlass).
+   */
   tall: ICE.shaft + ICE.point,
   footBehind: 0.06,
   /** A pack's clusters stand unequal: each body's by its id at one of these shares of the height it would stand. */
@@ -169,8 +181,103 @@ function layPiece(sink: WorldSink, book: IceBook, short: string, cx: number, bw:
 }
 
 /**
- * One layer of the painted ice round a body's box: `behind` the cluster (laid before the body's own
- * pictures), `before` the panes and then the row (laid after the body and its wash). `back`: the side the
+ * THE TALL CLUSTER behind the body of the id's turn `n`, in an ice's box `bw` by `bh`: which piece, how high and
+ * how wide it stands, mirrored or not, and where its foot's middle lies about a middle line `cx`.
+ * It stands as high as the lay (the share GLASS.tall of the box, by GLASS.tallBy) whatever the box's breadth.
+ * PICK for the breadth (as shown on the sheets of the lays, Dec 4, 2026, 2:18 PM MT): of the clusters, by the
+ * body's id, those whose own shape at that height stands inside the box's breadth; where none does (a body
+ * whose box is higher than wide: the Boar Raider), those taller than wide, their breadth pressed to the box's
+ * (the shape NOT kept there). To undo: any other choice of the breadth, or a take painted for the upright box.
+ * By the body's id: the piece, mirrored on every second turn through them, and its height's share on every
+ * second turn of those: neighbours wear different pictures behind them. Null where the book holds no cluster.
+ */
+function clusterOf(book: IceBook, bw: number, bh: number, n: number): { short: string; high: number; wide: number; mirror: 1 | -1; ax: number; ay: number; at: (cx: number) => number } | null {
+  const shapes = GLASS.behind.map((short) => ({ short, p: book(`${GLASS.part}/${short}`) })).filter((c): c is { short: (typeof GLASS.behind)[number]; p: NonNullable<ReturnType<IceBook>> } => c.p !== null && c.p.wL > 0 && c.p.hL > 0);
+  const tall = bh * GLASS.tall;
+  const fits = shapes.filter((c) => tall * (c.p.wL / c.p.hL) <= bw);
+  const upright = shapes.filter((c) => c.p.hL > c.p.wL);
+  const of = fits.length > 0 ? fits : upright.length > 0 ? upright : shapes;
+  if (of.length === 0) return null;
+  const turn = of.length, { short, p } = of[n % turn]!;
+  const high = tall * GLASS.tallBy[Math.floor(n / (2 * turn)) % GLASS.tallBy.length]!;
+  const wide = Math.min(high * (p.wL / p.hL), bw), mirror = Math.floor(n / turn) % 2 === 1 ? -1 : 1;
+  const left = (mirror < 0 ? 1 - p.ax : p.ax) * wide;
+  return { short, high, wide, mirror, ax: p.ax, ay: p.ay, at: (cx) => Math.min(Math.max(cx, cx - bw * HALF + left), cx + bw * HALF - (wide - left)) };
+}
+
+/**
+ * THE BOX OF A BODY'S OWN ICE on the ground, in L, [x0, y0, x1, y1]: the ice's breadth about the body's middle,
+ * from the top of the cluster that body wears to the foot of its row. What is asked of the marks (iceOverMark).
+ */
+export function iceBoxOf(book: IceBook, cx: number, cy: number, w: number, h: number, id: number): [x0: number, y0: number, x1: number, y1: number] {
+  const bw = w * (1 + 2 * ICE.pad), bh = h * (1 + 2 * ICE.pad), foot = cy + bh * HALF;
+  const c = clusterOf(book, bw, bh, Math.abs(Math.trunc(id)));
+  return [cx - bw * HALF, foot - bh * GLASS.footBehind - (c === null ? bh : c.high), cx + bw * HALF, foot + bh * GLASS.footBefore];
+}
+
+/**
+ * The places a sink that has no box answer is asked at: a grid of the ice's box, its corners among them.
+ * PICK, none a number of the game: every painted mark is a union of rounds of `mark_paint_outset_L` (the
+ * card's shape grown by it: kit/REQUESTS.md R87), so a grid whose half diagonal is no more than that radius
+ * misses no round whose middle lies in the box (tests/world/bodies/ice-mark.test.ts holds it on the smallest
+ * body's ice); what it can miss is a mark that reaches into the box from outside by less than a step's sag.
+ */
+export const MARK_GRID = { across: 3, down: 4 } as const;
+
+/** What a sink may say of the marks beside the contract's `inMark`: a box of the ground against the marks as painted (asked of the scene: kit/REQUESTS.md, the bodies' builder's line of Dec 4, 2026, 3:30 PM MT). */
+type MarkSink = WorldSink & { markOver?(x0: number, y0: number, x1: number, y1: number): boolean };
+/** An answer: whether the ice lies over a mark, and the box's corner it was asked for (the same id at another place is another scene's body: asked anew). */
+type Answer = { over: boolean; x0: number; y0: number };
+/** The answers of one tick of one sink, by the body's id: one test a body a tick. */
+type Answers = { tick: number; by: Map<number, Answer> };
+const asked = new WeakMap<WorldSink, Answers>();
+/** The last sink asked and its answers (a painter's sink is one object for a run: no look-up a body). */
+let askedOf: WorldSink | null = null, answers: Answers | null = null;
+
+/**
+ * THE CLUSTER GIVES WAY WHERE A MARK IS, AND ONLY THERE (the lead's ruling of Dec 4, 2026, 3:14 PM MT, on
+ * game-plan/BALANCE-weapons.md l.1208, enemy danger marks must stay readable over every effect of the
+ * player's, and game-plan/BALANCE-feel.md l.190, floor shown clear is floor the game counts as clear): whether
+ * any part of the ice of the held body `id` (iceBoxOf) lies over a danger mark of this picture AS PAINTED.
+ * BY BODY, one test a tick (point 3 of the ruling: "not a cut to the pixel"): the answer of a body is kept for
+ * the tick, so its ice under it, its ice over it and the scene's item after it ask once, and a picture between
+ * two ticks asks nothing. No answer outlives its tick, and none is given to another tick's number (a clock
+ * that went back: a new run, a replay) or to the same id at another place.
+ * AT ONCE BOTH WAYS (point 4: "The cluster goes on the tick the mark is first painted under it, at once"; PICK
+ * for the way back, which the ruling leaves to the painter: at once too, with motion as under Reduce Motion:
+ * a hold is short, and a cluster that faded in would keep a memory a body). Nothing is kept beyond the tick.
+ * The sink says it: by `markOver`, a box against the marks as painted, where it has it; else by the contract's
+ * `inMark` at the places of MARK_GRID (which says yes near a drawn enemy missile too: the cluster gives way
+ * there as well); a sink that has neither cannot say, and the ice is laid as outside every mark.
+ */
+export function iceOverMark(sink: WorldSink, book: IceBook, cx: number, cy: number, w: number, h: number, id: number): boolean {
+  const s = sink as MarkSink;
+  if (s.markOver === undefined && s.inMark === undefined) return false;
+  const tick = Math.floor(sink.now ?? 0);
+  if (askedOf !== sink || answers === null) {
+    askedOf = sink;
+    answers = asked.get(sink) ?? null;
+    if (answers === null) { answers = { tick, by: new Map() }; asked.set(sink, answers); }
+  }
+  if (answers.tick !== tick) { answers.tick = tick; answers.by.clear(); }
+  const [x0, y0, x1, y1] = iceBoxOf(book, cx, cy, w, h, id);
+  const known = answers.by.get(id);
+  if (known !== undefined && known.x0 === x0 && known.y0 === y0) return known.over;
+  let over = false;
+  if (s.markOver !== undefined) over = s.markOver(x0, y0, x1, y1);
+  else {
+    for (let j = 0; j < MARK_GRID.down && !over; j++) {
+      const y = y0 + ((y1 - y0) * j) / (MARK_GRID.down - 1);
+      for (let i = 0; i < MARK_GRID.across && !over; i++) over = s.inMark!(x0 + ((x1 - x0) * i) / (MARK_GRID.across - 1), y);
+    }
+  }
+  answers.by.set(id, { over, x0, y0 });
+  return over;
+}
+
+/**
+ * One layer of the painted ice round a body's box: `behind` the tall cluster (clusterOf; none while the body's
+ * ice lies over a danger mark: iceOverMark), laid before the body's own pictures, `before` the panes and then the row (laid after the body and its wash). `back`: the side the
  * body's back is on (1 right, -1 left): the first pane stands there, away from the face. Every piece is laid
  * by the pack's own shape of it, its anchor the middle of its foot line, and none leaves the ice's box
  * sideways. Says how many pictures it laid.
@@ -181,14 +288,12 @@ export function layGlass(sink: WorldSink, book: IceBook, cx: number, cy: number,
   const n = Math.abs(Math.trunc(id));
   const piece = (short: string, x: number, y: number, tall: number, wide: number, mirror: number, see: number): number => layPiece(sink, book, short, cx, bw, x, y, tall, wide, mirror, alpha * see);
   if (layer === 'behind') {
-    // THE CLUSTER FITS ITS BODY: of the clusters, those that held inside the ice's box still stand as high as the box
-    // (a tall cluster behind a tall body, the wide low one behind a long low body); where none does, all of them
-    const high = (short: string): number => { const p = book(`${GLASS.part}/${short}`); return p === null || !(p.wL > 0) ? 0 : Math.min(bh * GLASS.tall, (bw * p.hL) / p.wL); };
-    const fits = GLASS.behind.filter((c) => high(c) >= bh);
-    const of = fits.length > 0 ? fits : GLASS.behind;
-    // by the body's id: the cluster, mirrored on every second turn through them, and its height's share on every second turn of those: neighbours wear different pictures behind them
-    const turn = of.length, short = of[n % turn]!;
-    return piece(short, cx, foot - bh * GLASS.footBehind, high(short) * GLASS.tallBy[Math.floor(n / (2 * turn)) % GLASS.tallBy.length]!, 0, Math.floor(n / turn) % 2 === 1 ? -1 : 1, GLASS.seeBehind);
+    // THE CLUSTER GIVES WAY WHERE A MARK IS (iceOverMark): no cluster while any part of this body's ice lies over a danger mark
+    if (iceOverMark(sink, book, cx, cy, w, h, id)) return 0;
+    const c = clusterOf(book, bw, bh, n);
+    if (c === null || !(alpha > 0)) return 0;
+    sink.picture(`${GLASS.part}/${c.short}`, c.at(cx), foot - bh * GLASS.footBehind, c.mirror * c.wide, c.high, 0, WHITE, alpha * GLASS.seeBehind, c.ax, c.ay);
+    return 1;
   }
   // the panes lean away from the body's middle (the take's lean is to the right): the back one on every body, the front one on every second
   let laid = 0;
@@ -254,8 +359,9 @@ export function iceGround(sink: WorldSink, cx: number, cy: number, w: number, h:
 export type IceHalf = 'whole' | 'under' | 'over';
 
 /** The ice's veil over a rimmed body's own shape: the plan's ice, as see-through as the shaft. */
-export function iceVeil(): { readonly rgb: number; readonly alpha: number } {
-  return { rgb: iceBlock().rgb, alpha: ICE.fill };
+export function iceVeil(book: IceBook | null = null): { readonly rgb: number; readonly alpha: number } {
+  // in the painted ice the wash is at half (GLASS.wash, the lay BOTH); the code ice's veil is as it was
+  return { rgb: iceBlock().rgb, alpha: glassStands(book) ? ICE.fill * GLASS.wash : ICE.fill };
 }
 
 /** One solid shard of the ice's look, as `ICE.shards` lists them. */
