@@ -20,7 +20,7 @@ import { stepHz } from '../../../sim/contract/ticks';
 import { FLAG, install, lookFor, packOf } from '../../index';
 import type { WorldDoor } from '../../index';
 import { CAPE, FLASH_LINE, installRider, riderPlan } from '../index';
-import type { Gilt, Proof } from '../index';
+import type { Look, Proof } from '../index';
 import { settingNumber } from '../../../data/index';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -323,8 +323,8 @@ const riderLevel = {
   /** Who gave the value of ?flashing= to the picture: the scene's own setFlashing, or the page's hand. */
   flashingBy(): string { return flashingBy; },
   /** From the world's tick as it stands, the rider's item says a rise (see `moment`). Answers that tick and the safety's ticks. */
-  rise(): { tick: number; ticks: number } {
-    moment.rise = need().state.clock.tick;
+  rise(ago = 0): { tick: number; ticks: number } {
+    moment.rise = need().state.clock.tick - ago;
     return { tick: moment.rise, ticks: settingNumber('revive_safety_s') * stepHz() };
   },
   /** The rider's item says the fall, `since` ticks of the gate after the run's end; null: no fall. Answers the death moment's ticks. */
@@ -346,12 +346,18 @@ const riderLevel = {
     moment.follow = ticks;
   },
   /**
-   * A SHEET'S CURE OF THE AURA, NOT THE GAME'S (BUILD-40, point 7; index.ts, `Gilt`): the painter is given these
-   * shares by the page's hand (null: the aura as built).
+   * THE GOLD AFTER A RISE ON A SHEET (work/manager/BUILD-43.md, 5; index.ts, `Proof`). `look`: levers of rig.json's
+   * `look` changed for this picture (all four strengths at nothing: no aura at the same tick). `ring`: the ring laid
+   * in his own item by the page's hand, the scene's item of the form `safetyRing` not being listed yet (R85).
+   * `across`: the ring's width in L where this tree's data holds no `revive_aura_across_L` yet; the sheet's script
+   * reads it from the plan's own line. null: the game's.
    */
-  gilt(g: Gilt | null): void {
-    if (g === null) delete proof.gilt;
-    else proof.gilt = g;
+  gold(how: { look?: Partial<Look>; ring?: boolean; across?: number } | null): void {
+    delete proof.look; delete proof.ring; delete proof.plan;
+    if (how === null) return;
+    if (how.look) proof.look = how.look;
+    if (how.ring) proof.ring = true;
+    if (how.across !== undefined) proof.plan = { ...riderPlan(), aura: { ...riderPlan().aura, acrossL: how.across } };
   },
   /** Where the rules' rider is on the field, in L. */
   where(): { x: number; y: number } {
@@ -379,6 +385,40 @@ const riderLevel = {
       .filter((e) => Math.hypot(e.dx, e.dy) <= reach)
       .sort((p, q) => Math.hypot(p.dx, p.dy) - Math.hypot(q.dx, q.dy));
     return { tick: sim.state.clock.tick, foes };
+  },
+  /**
+   * The danger marks of the rules (state.hazards that are no shot: they stay, or still tell) whose edge lies
+   * within `reach` L of the rider, nearest edge first: so a sheet can show the gold over the edge of one.
+   */
+  marks(reach: number): { tick: number; marks: { id: number; attack: string; phase: string; shape: string; edge: number; endAt: number; r: number }[] } {
+    const sim = need();
+    const r = sim.state.rider.pos;
+    const marks = sim.state.hazards
+      .filter((h) => h.phase !== 'spent' && (h.phase === 'tell' || !h.once))
+      .map((h) => {
+        const s = h.shape;
+        let edge = Infinity;
+        if (s.kind === 'circle') edge = Math.abs(Math.hypot(s.x - r.x, s.y - r.y) - s.r);
+        else if (s.kind === 'ring') edge = Math.abs(Math.hypot(s.x - r.x, s.y - r.y) - s.rOuter);
+        else if (s.kind === 'capsule') {
+          // the lane's edge: how far he is from its middle line, less its half width
+          const dx = s.x1 - s.x0, dy = s.y1 - s.y0, len = dx * dx + dy * dy;
+          const t = len > 0 ? Math.min(Math.max(((r.x - s.x0) * dx + (r.y - s.y0) * dy) / len, 0), 1) : 0;
+          edge = Math.abs(Math.hypot(r.x - s.x0 - dx * t, r.y - s.y0 - dy * t) - s.r);
+        }
+        return { id: h.id, attack: h.attack, phase: h.phase, shape: s.kind, edge, endAt: h.endAt, r: s.kind === 'ring' || s.kind === 'sector' ? s.rOuter : s.kind === 'box' ? 0 : s.r };
+      })
+      .filter((m) => m.edge <= reach)
+      .sort((p, q) => p.edge - q.edge);
+    return { tick: sim.state.clock.tick, marks };
+  },
+  /** The ride stepped on until the edge of a danger mark no wider than `widest` L (its radius) that lasts `lasts` ticks more lies within `reach` L of the rider, or `limit` steps are played. */
+  toMark(limit: number, reach: number, lasts: number, widest = Infinity): { step: number; found: boolean; end: string | null } {
+    const sim = need();
+    const stopAt = Math.min(played + limit, steps);
+    const open = (): boolean => riderLevel.marks(reach).marks.some((m) => m.endAt >= sim.state.clock.tick + lasts && m.r <= widest);
+    while (!open() && played < stopAt && sim.state.run.end === null) riderLevel.stepTo(played + 1);
+    return { step: played, found: open(), end: sim.state.run.end === null ? null : String(sim.state.run.end.route ?? 'ended') };
   },
   /** One picture, as a PNG data address: drawn and read in one call, before the browser lets the canvas go. */
   png(alpha: number): string {

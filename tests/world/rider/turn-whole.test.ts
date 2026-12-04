@@ -9,7 +9,7 @@ import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import type { State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { poseAt, riderPainter } from '../../../src/world/rider/index';
+import { SAFETY_RING, poseAt, riderPainter } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import { PHASE_1_WINDOWS, aspectOf, copy } from '../../scenes/level/run';
 
@@ -29,7 +29,7 @@ function begin(): { model: SceneModel; state: State } {
 function step(model: SceneModel, state: State): WorldItem {
   state.clock.tick++;
   model.tick(state, []);
-  return copy(model.list(state, 0)).find((it) => it.kind === 'rider')! as unknown as WorldItem;
+  return copy(model.list(state, 0)).find((it) => it.kind === 'rider' && it.form !== SAFETY_RING)! as unknown as WorldItem;
 }
 function widths(item: WorldItem, now: number): number[] {
   const got: number[] = [];

@@ -10,7 +10,7 @@ import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { FLAG } from '../../../src/world/index';
 import { lineNumber } from '../../../src/world/bodies/plan';
-import { poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
+import { SAFETY_RING, poseAt, riderPainter, riderPlan } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import { PHASE_1_WINDOWS, aspectOf, copy } from '../../scenes/level/run';
 
@@ -36,7 +36,7 @@ function step(model: SceneModel, state: State, hit = false): WorldItem {
   if (hit) state.rider.safetyUntil = state.clock.tick + safety;
   const events: SimEvent[] = hit ? [{ type: 'riderHit', class: 'Hit', raw: 1, taken: 1, attack: 'contact', from: -1, tick: state.clock.tick }] : [];
   model.tick(state, events);
-  return copy(model.list(state, 0)).find((it) => it.kind === 'rider')! as unknown as WorldItem;
+  return copy(model.list(state, 0)).find((it) => it.kind === 'rider' && it.form !== SAFETY_RING)! as unknown as WorldItem;
 }
 /** How many pictures of the outline the painter lays for the item at a time (its layers' white shapes, the flash's own five left out). */
 function outline(item: WorldItem, now: number): number {

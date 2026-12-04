@@ -73,7 +73,15 @@ describe('the keys of the knight on the Destrier', () => {
       for (const f of m.frames) {
         expect(existsSync(join(folder(m.part), f.file)), f.file).toBe(true);
         expect(f.from).toMatch(/^original\/[\w-]+\.png$/);
-        const key = index[f.name.replace(/^(edge|flash)-/, '')]!;
+        if (f.name.startsWith('aura-')) {
+          // the ring's segment and the fleck of the safety after a rise: cut from a byte copy of the effects' untouched sheet
+          const theirs = JSON.parse(readFileSync(join(ROOT, 'assets-src', 'fx-rings', 'pieces', 'index.json'), 'utf8')) as { sheet: string; sha256: string };
+          expect(f.from).toBe(theirs.sheet);
+          expect(sha(join(folder(m.part), f.from)), f.from).toBe(theirs.sha256);
+          expect(recipe).toContain(theirs.sha256);
+          continue;
+        }
+        const key = index[f.name.replace(/^(edge|flash|rim)-/, '')]!;
         expect(join(ROOT, key.sheet)).toBe(join(folder(m.part), f.from));
         expect(sha(join(folder(m.part), f.from)), f.from).toBe(key.sheetSha256);
         expect(recipe).toContain(key.sheetSha256);

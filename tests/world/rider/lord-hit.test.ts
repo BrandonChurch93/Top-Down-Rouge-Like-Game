@@ -11,7 +11,7 @@ import type { LevelId } from '../../../src/sim/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { lineNumber } from '../../../src/world/bodies/plan';
-import { poseAt, riderPainter } from '../../../src/world/rider/index';
+import { SAFETY_RING, poseAt, riderPainter } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import { copy } from '../../scenes/level/run';
 
@@ -45,7 +45,7 @@ describe('the hurt\'s outline after a lord\'s hit: the rider\'s painter on the s
     sim.state.fightsDone = row.fights.map((_, i) => i).filter((i) => i < lordAt);
     sim.state.clock.wave = sim.ctx.ticks(row.fights[lordAt]!.atS) - 1;
     const model = new SceneModel();
-    const rider = (): WorldItem => copy(model.list(sim.state, 0)).find((it) => it.kind === 'rider')! as unknown as WorldItem;
+    const rider = (): WorldItem => copy(model.list(sim.state, 0)).find((it) => it.kind === 'rider' && it.form !== SAFETY_RING)! as unknown as WorldItem;
     let hit = false;
     for (let i = 0; i < PATIENCE && !hit; i++) {
       const overlay = sim.state.run.overlay;

@@ -13,6 +13,17 @@ Writes  assets-src/mount-destrier/keys/  horse (6 gallop keys, 2 halt keys, 2 re
                                          it where it is the rig's outer shape (the plan's pass number), not
                                          where the horse lies under it (l.212: no outline of the cape's own)
         <part>/flash/<key>.png           the key's own shape in white, for the hit
+        <part>/rim/<key>.png             the key's own shape in white, whole at its contour and falling to nothing
+                                         `look.auraFallL` inside it: the gold light of the safety after a rise
+                                         (the manager's BUILD-43, 5, part (a): a light that falls inward, never a
+                                         line); derived from the key's alpha, no painting and no take
+        assets-src/mount-destrier/original/t1_rings.png   a byte copy of the effects' untouched sheet (the pack
+                                         lets a frame name a `from` inside its own part's folder only,
+                                         pipeline/art/pack.mjs l.109); its sha256 is checked against theirs
+        assets-src/mount-destrier/aura/segment.png, fleck.png   the ring's segment and the rising fleck of that
+                                         safety: the effects' kept pieces assets-src/fx-rings/pieces/dash.png
+                                         and spark.png (read, never written), trimmed and scaled to the mount's
+                                         pixels a L; no colour repainted
         <part>/keys/index.json           each key: the sheet it was cut from, the sheet's sha256, its box
         <part>/part.json                 the pack's manifest (size, anchors, `from`)
         <part>/marks.json                each made file with its original's path and sha256
@@ -22,9 +33,9 @@ The horse is kept at the tool's own pixels; mane, tail and cape are scaled (Lanc
 a L, the lengths being read off the approved figure KN1-1 (rig-marks.json, `approved`).
 No number of the game is typed here.
 """
-import hashlib, json, math, os
+import hashlib, json, math, os, shutil
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 from scipy import ndimage
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -161,6 +172,50 @@ def flash_of(im):
     fl[..., 3] = im[..., 3]
     fl[fl[..., 3] == 0] = 0
     return fl
+
+
+def rim_of(im, px_per_l):
+    """The light inside a key's outline: white, its alpha the key's alpha times one less the way inward as a share
+    of `look.auraFallL`, raised to `look.auraCurve`: whole at the contour, nothing the fall inside it, falling fast
+    at first and slowly after (a light that falls inward, not a line of one width). The way inward
+    is measured (a distance transform) from the nearest pixel under half alpha, so a part thinner than twice the
+    fall keeps its own paint along its middle and is not lit through."""
+    full = 255
+    a = im[..., 3].astype(float) / full
+    far = ndimage.distance_transform_edt(np.pad(im[..., 3], 1) >= full // 2 + 1)[1:-1, 1:-1]
+    out = np.zeros_like(im)
+    out[..., 3] = np.round(a * np.clip(1 - (far - 1) / (MARKS['look']['auraFallL'] * px_per_l), 0, 1) ** MARKS['look']['auraCurve'] * full)
+    out[..., :3][out[..., 3] > 0] = full
+    return out
+
+
+FX_RINGS = os.path.join(ROOT, 'assets-src', 'fx-rings')
+AURA_SHEET = 'original/t1_rings.png'
+AURA_PIECES = (('aura-segment', 'dash', 'segment'), ('aura-fleck', 'spark', 'fleck'))
+
+
+def aura_pieces(px_per_l):
+    """The ring's segment and the fleck of the safety after a rise, from the effects' kept pieces (read, never
+    written): each trimmed to its paint and scaled from the effects' pixels a L to the mount's. Answers the frames
+    [(name, file, anchor)], each anchored at its own middle."""
+    theirs = json.load(open(os.path.join(FX_RINGS, 'pieces', 'index.json')))
+    part = json.load(open(os.path.join(FX_RINGS, 'part.json')))
+    src, dst = os.path.join(FX_RINGS, AURA_SHEET), os.path.join(MOUNT, AURA_SHEET)
+    if sha(src) != theirs['sha256']:
+        raise SystemExit('the effects\' sheet is not the one their pieces were cut from')
+    if not os.path.exists(dst) or sha(dst) != theirs['sha256']:
+        shutil.copyfile(src, dst)
+    # the effects' pixels a L: part.json's `px` stand for the setting it names
+    unit = json.load(open(os.path.join(ROOT, 'src/data/settings.json')))[part['size']['setting']]['value']
+    factor = px_per_l / (part['size']['px'] / unit)
+    out = []
+    for name, piece, file in AURA_PIECES:
+        im = np.array(Image.open(os.path.join(FX_RINGS, 'pieces', f'{piece}.png')).convert('RGBA'))
+        ys, xs = np.nonzero(im[..., 3])
+        cut_ = scaled(im[ys.min():ys.max() + 1, xs.min():xs.max() + 1], factor)
+        save(cut_, MOUNT, 'aura', f'{file}.png')
+        out.append((name, f'aura/{file}.png', [round(cut_.shape[1] / 2, 2), round(cut_.shape[0] / 2, 2)]))
+    return out
 
 
 def save(im, *path):
@@ -547,7 +602,7 @@ def main():
 
     # ---- what the pack and the code read
     line = 'game-plan/BALANCE-feel.md l.19: the horse body, rump to muzzle, is 1 L, and no setting holds it; '
-    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames],
+    write_part(MOUNT, 'mount-destrier', horse_px, mount_frames, mount_index, with_edge=[f[0] for f in mount_frames], more=aura_pieces(horse_px),
                pick=line + f'{horse_px} px is the standing horse (key {hm["markKey"]}) from rump to muzzle on the tool\'s sheet, measured by assets-src/rider/build-rig.py; mane and tail are scaled to it there.')
     write_part(RIDER, 'rider', knight_px, rider_frames, rider_index, with_edge=[f[0] for f in rider_frames],
                pick=line + f'the knight stands {knight_l:.3f} L from helm to foot on the approved KN1-1 (rig-marks.json, approved), which is {km["footY"] - km["helmTop"][1]} px on the tool\'s sheet, so {knight_px:.1f} px are 1 L; measured by assets-src/rider/build-rig.py, which scales the cape to it.')
@@ -566,7 +621,7 @@ def main():
     print(f'{len(mount_frames)} keys of the mount, {len(rider_frames)} of the rider; edge/, flash/, part.json, marks.json, src/world/rider/rig.json written')
 
 
-def write_part(folder, part, px, frames, index, with_edge, pick):
+def write_part(folder, part, px, frames, index, with_edge, pick, more=()):
     rel = os.path.relpath(folder, ROOT).replace(os.sep, '/')
     out, marks = [], {}
     for name, anchor, sheet_rel in frames:
@@ -575,11 +630,15 @@ def write_part(folder, part, px, frames, index, with_edge, pick):
         index[name]['sheetSha256'] = digest
         if name in with_edge:
             index[name]['openGapPx'] = GAPS[f'{name}.png']
-        for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-')):
+        save(rim_of(np.array(Image.open(os.path.join(folder, 'keys', f'{name}.png')).convert('RGBA')), px), folder, 'rim', f'{name}.png')
+        for sub, pre in (('keys', ''), ('edge', 'edge-'), ('flash', 'flash-'), ('rim', 'rim-')):
             if sub == 'edge' and name not in with_edge:
                 continue
             out.append(dict(name=pre + name, file=f'{sub}/{name}.png', anchor=anchor, **{'from': src}))
             marks[f'{rel}/{sub}/{name}.png'] = dict(original=sheet_rel, sha256=digest)
+    for name, file, anchor in more:
+        out.append(dict(name=name, file=file, anchor=anchor, **{'from': AURA_SHEET}))
+        marks[f'{rel}/{file}'] = dict(original=f'{rel}/{AURA_SHEET}', sha256=sha(os.path.join(folder, AURA_SHEET)))
     manifest = dict(part=part, pack='common', size=dict(px=round(px, 2), L=1, pick=pick), frames=out)
     json.dump(manifest, open(os.path.join(folder, 'part.json'), 'w'), indent=2)
     json.dump(dict(note='MADE BY assets-src/rider/build-rig.py. Each key: the tool\'s untouched sheet it was cut from, that sheet\'s sha256, its box on the sheet and how much it was scaled.', keys=index), open(os.path.join(folder, 'keys', 'index.json'), 'w'), indent=1)

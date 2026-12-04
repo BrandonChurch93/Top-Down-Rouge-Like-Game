@@ -45,10 +45,12 @@
 //     --revive <step> ... --film <lead>,<tail> [--on yes]   no sheet's pictures: a clip of the rise at the game's own speed, into --out
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
-//     --floor ... --gilt "name=dye,sheen,rim,dark[,inner[,low,breathS,outS]];name=..."   A SHEET'S CURE OF THE AURA, NOT THE GAME'S (BUILD-40, 7; index.ts, `Gilt`): beside each
-//                                               picture with the aura as built, the same moment with each of those looks (gilt-<name>-<i>.png);
-//                                               --window <key>: in that window (into out/work/rider/floor-<key>/); --flashing and --reduce as ever
-//     --revive ... --gilt "name=dye,sheen,rim,dark" [--tag <word>]   the rise's pictures with that look by the page's hand
+//     --floor ... --gold "name=key:value,key:value;name=..."   THE GOLD AFTER A RISE ON A SHEET (BUILD-43, 5; level.ts, `gold`): beside each picture
+//                                               of the game's look, the same moment with each of those (gold-<name>-<i>.png). A key is a lever of
+//                                               rig.json's `look`, or `ring` (1: the ring by the page's hand in his own item) or `across` (the
+//                                               ring's width in L where the data holds none yet). --window <key>: in that window (into
+//                                               out/work/rider/floor-<key>/); --flashing and --reduce as ever
+//     --revive ... --gold "name=key:value" [--tag <word>]   the rise's pictures with that look by the page's hand
 //     --follow <ticks>                          with --strip: AN OFFER'S SHEET, NOT THE GAME: the cape and the tail drop on the tick of a turn and stream out over those ticks (level.ts, `follow`)
 //     --only                                    with --strip: the strip alone, no still of the four windows
 //     --movie <step> --ticks 240 --words "<what>"   no still: a clip of the wide window at the game's own speed, a picture a step from that step
@@ -85,14 +87,17 @@ if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.st
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
-// --gilt "name=dye,sheen,rim,dark;...": the looks of a sheet's cure of the aura (index.ts, `Gilt`), by name
-const gilts = typeof a.gilt !== 'string' ? [] : a.gilt.split(';').map((one) => {
-  const [name, shares] = one.split('=');
-  // after the four: inner, low, breathS, outS (the second sheet's light inside his outline), each left out if not given
-  const [dye, sheen, rim, dark, inner, low, breathS, outS] = shares.split(',').map(Number);
-  const g = { dye, sheen, rim, dark };
-  for (const [k, v] of Object.entries({ inner, low, breathS, outS })) if (Number.isFinite(v)) g[k] = v;
-  return [name, g];
+// --gold "name=key:value,...;...": the looks of a sheet of the gold after a rise (level.ts, `gold`), by name
+const gilts = typeof a.gold !== 'string' ? [] : a.gold.split(';').map((one) => {
+  const [name, pairs] = one.split('=');
+  const how = { look: {} };
+  for (const pair of (pairs ?? '').split(',').filter(Boolean)) {
+    const [k, v] = pair.split(':');
+    if (k === 'ring') how.ring = Number(v) > 0;
+    else if (k === 'across') how.across = Number(v);
+    else how.look[k] = Number(v);
+  }
+  return [name, how];
 });
 const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
 const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : ''].filter(Boolean).join('&');
@@ -331,9 +336,9 @@ try {
         fact.riseRider = await shoot(`rise-${String(t).padStart(5, '0')}`);
         // the sheet's cures of the aura: the same tick by the same rules with the page's look in place of the aura as built
         for (const [name, g] of gilts) {
-          await page.evaluate((look) => window.riderLevel.gilt(look), g);
-          await shoot(`gilt-${name}-rise-${String(t).padStart(5, '0')}`);
-          await page.evaluate(() => window.riderLevel.gilt(null));
+          await page.evaluate((look) => window.riderLevel.gold(look), g);
+          await shoot(`gold-${name}-rise-${String(t).padStart(5, '0')}`);
+          await page.evaluate(() => window.riderLevel.gold(null));
         }
       }
       if (fact.fallAges.length) {
@@ -396,21 +401,48 @@ try {
       if (key !== only) { await context.close(); continue; }
       const dir = `out/work/rider/floor${only === 'wide' ? '' : `-${only}`}${typeof a.tag === 'string' ? `-${a.tag}` : ''}`;
       mkdirSync(at(dir), { recursive: true });
-      const stood = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.floor));
+      // --mark <limit>,<reach>,<lasts>[,<widest>]: the ride stepped on from <step> until the edge of a danger mark (no wider than <widest> L of radius) that lasts <lasts> ticks
+      // more lies within <reach> L of him; the rise by the page's hand there, he where he is: the gold over a danger mark
+      const mark = a.mark === undefined ? null : String(a.mark).split(',').map(Number);
+      let stood = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.floor));
+      const found = mark === null ? null : await page.evaluate(([l, r, n, w]) => window.riderLevel.toMark(l, r, n, w ?? Infinity), mark);
+      if (found !== null) { if (!found.found) throw new Error(`no danger mark by him within the limit: ${JSON.stringify(found)}`); stood = await page.evaluate((s) => window.riderLevel.stepTo(s), found.step); }
       const shot = async (file) => {
         const got = await page.evaluate(() => { const counts = window.riderLevel.show(0); return { rider: counts.rider, url: window.riderLevel.png(0) }; });
         writeFileSync(at(`${dir}/${file}.png`), pngBytes(got.url));
         return got.rider;
       };
       const fact = { replay, step: stood.step, tick: stood.tick, enemies: stood.enemies, hz: loaded.hz, width, height, treeData: loaded.treeData, sameData: loaded.sameData };
-      if (a.place === undefined) {
+      if (mark !== null) {
+        const afters = String(a.after ?? 30).split(',').map(Number);
+        // --ago <ticks>: the page's rise is said to have been that many ticks before the step the mark was found on
+        fact.rise = await page.evaluate((n) => window.riderLevel.rise(n), Number(a.ago ?? 0));
+        fact.ago = Number(a.ago ?? 0);
+        fact.shots = [];
+        for (const after of afters) {
+          const rode = await page.evaluate((s) => window.riderLevel.stepTo(s), stood.step + after);
+          const one = { after, step: rode.step, tick: rode.tick, hits: rode.hits, marks: (await page.evaluate((r) => window.riderLevel.marks(r), mark[1])).marks, files: {} };
+          for (const [name, g] of gilts) {
+            await page.evaluate((look) => window.riderLevel.gold(look), g);
+            one.rider = await shot(`mark-${name}-${after}`);
+            one.files[name] = `mark-${name}-${after}.png`;
+            await page.evaluate(() => window.riderLevel.gold(null));
+          }
+          fact.shots.push(one);
+        }
+        fact.gilts = Object.fromEntries(gilts);
+        writeFileSync(at(`${dir}/mark.json`), JSON.stringify(fact, null, 2) + '\n');
+        console.log(`proof: the gold over a danger mark from step ${stood.step}, ${afters.join(', ')} ticks after a rise by the page's hand, in ${dir}`);
+      } else if (a.place === undefined) {
         fact.rider = await shot('floor');
         writeFileSync(at(`${dir}/floor.json`), JSON.stringify(fact, null, 2) + '\n');
         console.log(`proof: the field at step ${stood.step} (tick ${stood.tick}, ${stood.enemies} enemies) in ${dir}/floor.png`);
       } else {
         const places = String(a.place).split(';').map((p) => p.split(',').map(Number));
-        const after = Number(a.after ?? 30);
-        fact.places = places; fact.after = after; fact.plain = []; fact.aura = [];
+        // --after <ticks>[,<ticks>...]: more than one, rising: the same pieces at each of those ticks after the rise (files <name>-<i>-<ticks>)
+        const afters = String(a.after ?? 30).split(',').map(Number);
+        const after = afters[0];
+        fact.places = places; fact.after = after; fact.afters = afters; fact.plain = []; fact.aura = []; fact.later = [];
         for (const [i, [dx, dy]] of places.entries()) {
           await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx, dy]);
           fact.plain.push(await shot(`plain-${i}`));
@@ -426,10 +458,24 @@ try {
           fact.aura.push(await shot(`aura-${i}`));
           // the sheet's cures, each the same moment and place with the page's look in place of the aura as built
           for (const [name, g] of gilts) {
-            await page.evaluate((look) => window.riderLevel.gilt(look), g);
-            await shot(`gilt-${name}-${i}`);
-            await page.evaluate(() => window.riderLevel.gilt(null));
+            await page.evaluate((look) => window.riderLevel.gold(look), g);
+            await shot(`gold-${name}-${i}`);
+            await page.evaluate(() => window.riderLevel.gold(null));
           }
+        }
+        for (const t of afters.slice(1)) {
+          await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.floor) + t);
+          const now = await page.evaluate(() => window.riderLevel.where());
+          const one = { after: t, riders: [] };
+          for (const [i, [dx, dy]] of places.entries()) {
+            await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx - (now.x - fact.was.x), dy - (now.y - fact.was.y)]);
+            for (const [name, g] of gilts) {
+              await page.evaluate((look) => window.riderLevel.gold(look), g);
+              one.riders[i] = await shot(`gold-${name}-${i}-${t}`);
+              await page.evaluate(() => window.riderLevel.gold(null));
+            }
+          }
+          fact.later.push(one);
         }
         fact.gilts = Object.fromEntries(gilts);
         writeFileSync(at(`${dir}/place.json`), JSON.stringify(fact, null, 2) + '\n');
@@ -526,7 +572,7 @@ try {
     if (got.step !== stillStep || after.includes('level.rider') || !before.includes('level.rider') || errors.length || outside.length) { failed = true; console.error(`proof: FAULT in ${key}: ${errors.join(' | ')} ${got.end ?? ''}`); }
     await context.close();
   }
-  if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
+  if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.states === undefined && a.fall === undefined && a.floor === undefined && a.death === undefined && a.revive === undefined && a.lord === undefined && a.movie === undefined && !a.only) writeFileSync(at(`${OUT}/level.json`), JSON.stringify(facts, null, 2) + '\n');
 } catch (e) {
   failed = true;
   console.error(`proof: ${e.message}`);
