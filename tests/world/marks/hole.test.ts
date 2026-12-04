@@ -16,7 +16,9 @@ import { settingWord } from '../../../src/data/index';
 import { cardOf, paintNumbers, widths, type Card } from '../../../src/world/marks/index';
 import { laneFrame } from '../../../src/world/marks/shapes';
 import { hazard, warning } from '../../../src/world/marks/paint';
-import { item, outside, reader, recorder, type Part } from './raster';
+import { STRIP } from '../../../src/world/marks/numbers';
+import { inPart, item, outside, reader, recorder, type Part } from './raster';
+import { lapped } from '../../../src/world/marks/hole';
 import { READ_LIMIT_MS } from './limits';
 
 // The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
@@ -307,5 +309,148 @@ describe('a holed mark (R81)', () => {
         expect(count, `${markName}, ${holeName}`).toBeLessThan(MOST);
       }
     }
+  });
+});
+
+// Where the pieces of a cut meet (found on the sheet of Dec 4, 2026: on the upright phone, at 300%, single
+// pixels of a line and of the wash were left unpainted where three of its triangles meet in one place). The
+// scene draws every part with hard edges; a piece whose corner lies on a neighbour's side is closed against
+// it only by lying over it. A piece at full strength may, and so may a wash, which the scene lays once where
+// the parts of one mark's wash lie over each other (src/contracts/world.ts, `wash`); a translucent paint
+// through `add` may not: twice there is darker.
+describe('the pieces of a cut where they meet, on a sink that says its device pixel', () => {
+  /** The test's own: a device pixel in L, about the upright phone's. */
+  const PIXEL = 1 / 160;
+  const LAP = PIXEL * STRIP.lap;
+  const corners = (p: Part): [number, number][] => {
+    const c = Math.cos(p.rot);
+    const s = Math.sin(p.rot);
+    const at = (u: number, v: number): [number, number] => [p.x + u * p.sx * c - v * p.sy * s, p.y + u * p.sx * s + v * p.sy * c];
+    return p.shape === 'tri' ? [at(0.5, 0), at(-0.5, 0.5), at(-0.5, -0.5)] : [at(-0.5, -0.5), at(0.5, -0.5), at(0.5, 0.5), at(-0.5, 0.5)];
+  };
+  const CASES: [string, string][] = [
+    ['a ring with its gap', 'the strip behind a stone'],
+    ['a ring with its gap', 'a strip that passes the middle by'],
+    ['a disk', 'a box inside the paint'],
+    ['a lane with square ends', 'a strip that passes the middle by'],
+  ];
+  for (const [markName, holeName] of CASES) {
+    const whole = { ...MARKS[markName]!, form: 'tell', t: 0.8 } as WorldItem;
+    const hole = HOLES[holeName]!;
+    const lay = (): { groups: [string, boolean, Part[]][]; all: Part[] } => {
+      const washes: Part[] = [];
+      const wash: WorldSink['wash'] = (shape, x, y, sx, sy, rot, colour, alpha, p0 = 0, p1 = 0) => { washes.push({ shape, x, y, sx, sy, rot, colour, alpha, p0, p1 }); };
+      const parts = paint({ ...whole, hole } as WorldItem, { wash, pixelL: PIXEL });
+      const groups: [string, boolean, Part[]][] = [['the wash', true, washes]];
+      for (const [key, list] of byPaint(parts.filter((p) => p.colour !== IVORY))) groups.push([key, list[0]!.alpha >= 1, list]);
+      return { groups, all: [...parts, ...washes] };
+    };
+
+    it(`${markName}, ${holeName}: a piece at full strength and a piece of the wash lie over the neighbour at each side; a translucent piece lies beside it`, () => {
+      const { groups } = lay();
+      expect(LAP).toBeGreaterThan(0);
+      const faults: string[] = [];
+      let over = 0;
+      let beside = 0;
+      for (const [key, full, list] of groups) {
+        const read = reader(list);
+        for (const p of list) {
+          if (p.shape !== 'tri') continue;
+          const cs = corners(p);
+          const mx = (cs[0]![0] + cs[1]![0] + cs[2]![0]) / 3;
+          const my = (cs[0]![1] + cs[1]![1] + cs[2]![1]) / 3;
+          for (let i = 0; i < 3; i++) {
+            const [ax, ay] = cs[i]!;
+            const [bx, by] = cs[(i + 1) % 3]!;
+            const len = Math.hypot(bx - ax, by - ay);
+            if (!(len > LAP * 8)) continue;
+            // Into the piece from the middle of its side, and out of it.
+            let nx = -(by - ay) / len;
+            let ny = (bx - ax) / len;
+            const ex = (ax + bx) / 2;
+            const ey = (ay + by) / 2;
+            if ((mx - ex) * nx + (my - ey) * ny < 0) { nx = -nx; ny = -ny; }
+            // A neighbour of the same paint lies at this side: asked three laps out.
+            if (read(ex - nx * LAP * 3, ey - ny * LAP * 3) < 1) continue;
+            const here = read(ex + nx * LAP / 2, ey + ny * LAP / 2);
+            if (full) {
+              over++;
+              if (here < 2) faults.push(`${key}: ${here} part at ${ex.toFixed(4)}, ${ey.toFixed(4)}, half a lap inside a piece's side`);
+            } else {
+              beside++;
+              if (here !== 1) faults.push(`${key}: ${here} parts at ${ex.toFixed(4)}, ${ey.toFixed(4)}, half a lap inside a translucent piece's side`);
+            }
+          }
+        }
+      }
+      expect(faults.slice(0, 5)).toEqual([]);
+      expect(over).toBeGreaterThan(0);
+      expect(beside).toBeGreaterThan(0);
+    });
+
+    it(`${markName}, ${holeName}: no piece reaches half a device pixel into the hole`, () => {
+      const { all } = lay();
+      const marks = reader(all.filter((p) => p.colour !== IVORY));
+      const faults: string[] = [];
+      for (let u = -hole.size2 + PIXEL / 2; u <= hole.size2 - PIXEL / 2; u += STEP / 3) {
+        for (let v = -hole.size + PIXEL / 2; v <= hole.size - PIXEL / 2; v += STEP / 3) {
+          const x = (hole.x + hole.x2) / 2 + Math.cos(hole.angle) * u - Math.sin(hole.angle) * v;
+          const y = (hole.y + hole.y2) / 2 + Math.sin(hole.angle) * u + Math.cos(hole.angle) * v;
+          if (marks(x, y) > 0) faults.push(`the mark's paint at ${u.toFixed(4)} along, ${v.toFixed(4)} across`);
+        }
+      }
+      for (const p of all) {
+        if (p.shape !== 'tri' && p.shape !== 'box') continue;
+        for (const [x, y] of corners(p)) {
+          const [u, v] = frame(hole, x, y);
+          const into = Math.min(hole.size2 - Math.abs(u), hole.size - Math.abs(v));
+          if (into > PIXEL / 2 && p.colour !== IVORY) faults.push(`a corner ${into.toFixed(5)} L inside the hole`);
+        }
+      }
+      expect(faults.slice(0, 5)).toEqual([]);
+    });
+  }
+
+  it('a piece laid over its neighbours: each side out by the lap, no corner further than the most, the same shape', () => {
+    // Height, base and turn of a triangle; the last two are slivers, whose corners the most holds.
+    const TRIS: [number, number, number][] = [[1, 1, 0], [0.3, 0.8, 1.1], [0.05, 0.02, -2.3], [2, 0.004, 0.4], [0.003, 1.5, 3]];
+    const MOST = LAP * STRIP.lapMost;
+    expect(MOST).toBeLessThanOrEqual(PIXEL / 2 + 1e-12);
+    for (const [high, base, rot] of TRIS) {
+      const was: Part = { shape: 'tri', x: 3.1, y: -2.2, sx: high, sy: base, rot, colour: 0, alpha: 1, p0: 0, p1: 0 };
+      const [x, y, sx, sy] = lapped('tri', was.x, was.y, was.sx, was.sy, was.rot, LAP, MOST);
+      const now: Part = { ...was, x, y, sx, sy };
+      // The same shape: its height to its base as before.
+      expect(sx / sy).toBeCloseTo(high / base, 9);
+      const a = corners(was);
+      const b = corners(now);
+      let far = 0;
+      for (let i = 0; i < 3; i++) far = Math.max(far, Math.hypot(b[i]![0] - a[i]![0], b[i]![1] - a[i]![1]));
+      expect(far).toBeLessThanOrEqual(MOST + 1e-12);
+      // Each side moved out by one distance: the lap, or less where the most held a corner.
+      const outs: number[] = [];
+      for (let i = 0; i < 3; i++) {
+        const [px, py] = a[i]!;
+        const [qx, qy] = b[i]!;
+        const [rx, ry] = b[(i + 1) % 3]!;
+        outs.push(Math.abs((rx - qx) * (py - qy) - (ry - qy) * (px - qx)) / Math.hypot(rx - qx, ry - qy));
+      }
+      expect(Math.max(...outs) - Math.min(...outs)).toBeLessThan(1e-9);
+      expect(outs[0]!).toBeGreaterThan(0);
+      expect(outs[0]!).toBeLessThanOrEqual(LAP + 1e-12);
+      if (far < MOST - 1e-9) expect(outs[0]!).toBeCloseTo(LAP, 9);
+      for (const [cx, cy] of a) expect(inPart(now, cx, cy)).toBe(true);
+    }
+    const [bx, by, bsx, bsy] = lapped('box', 1, 2, 0.5, -0.2, 0.7, LAP, MOST);
+    expect([bx, by]).toEqual([1, 2]);
+    expect(bsx).toBeCloseTo(0.5 + 2 * LAP, 12);
+    expect(bsy).toBeCloseTo(-0.2 - 2 * LAP, 12);
+  });
+
+  it('on a sink that says no device pixel the pieces lie side by side, as they were', () => {
+    const it0 = { ...MARKS['a ring with its gap']!, form: 'tell', t: 0.8, hole: HOLES['the strip behind a stone']! } as WorldItem;
+    const a = paint(it0);
+    const b = paint(it0, { pixelL: 0 });
+    expect(b).toEqual(a);
   });
 });
