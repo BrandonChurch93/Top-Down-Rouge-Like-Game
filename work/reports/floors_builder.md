@@ -2,6 +2,15 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 3:55 AM MT, Dec 4: WALLS 2 in FORM (b): the rows in ASSETS.md (the lead's word of 3:41 AM MT; the manager's BUILD-43, 7); the rule of 3:45 AM MT
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+- FORM (b): the files of 7e6651b837f918056efa2fa5f08722007b1b3e6f with one row each, at the end of the table Pictures of ASSETS.md, for the wall's four takes (`assets-src/walls-la1/original/wall_look_t1.png`, `wall_run_top_t1.png`, `wall_run_left_t1.png`, `wall_corner_t1.png`): generated, model `gpt_image_2_6_sunburst` named in the call, WORKING, not approved. No file of the game loads a wall picture (MEASURED by rg over src/, index.html and the vite config: nothing imports `src/world/floors/walls.ts`, nothing names `walls-la1` or `WALL_LOOK`; no `part.json`, no pack). `node tools/marks.mjs`: PASS, 392 pictures read, 392 named by a row, 0 with no row (before the rows: 388 and 4).
+- THE RULE of 3:45 AM MT: a wall is OUTSIDE the look sample; no picture model is called for it until Brandon names the account's plan. The wall goes on by script alone, from the pictures in hand.
+- MY TAKES OUTSIDE THE SAMPLE, as mailed at 3:52 AM MT: plain: the wall's four (commit e92141f163eb6be65a795dc3d7e80da87584664d). Not plain: the courtyard pillar's three (the reference and the sheet's take 1 in 5846284486ee7a7ed0af68ab235211e28b626c06, the sheet's take 2 in 6547bb3af5e469a00fd05e2eaba3ea58038e84da): the class pillar stands on the Walled Courtyard alone (levels 3, 6, 9; `src/sim/field/solids.ts` l.173 to l.193), level 1 is Open Field (game-plan/GAME-PLAN-systems.md l.437). No take of its own: the war chest, one of three on each of the chests' two sheets (94afcbacf18ca08de76cd1e9cde19fac5e541f77, 4edb3c0a3883eec0c7d05bc1e3ea28e73d1814fe). Of the seven solids of the working sheet (67414f6453a0632d3c873071ec044af883abb4be) level 1 can show six (broken pillar, standing stone, stump; tower's ruin, rubble; ruined wall); the fallen log is used nowhere.
+- THE THREE OF R80 TOGETHER, MEASURED on a local scratch never pushed, e34d7655 (7e6651b8 + trial/t38 aeaaa6a4 + scene a12e5224 + contract 63d97796): tsc 0; the quick list 69 files, 460 passed. THE WHOLE RUN there (3:23 to 3:48 AM MT, niced, alone but for one rg over src/): 878 files, 877 passed, 1 FAILED; 12,917 passed, 4 FAILED, 6 expected fail, 51 skipped, 12 todo (log `out/work/floors/runs/walls2-scratch-e34d7655.log`). The four are `tests/sim/rider/walls-clip.test.ts` ("gate: expected +0 to be 1"). PINNED by that file alone: 19 of 19 pass on b813ac60 (7e6651b8 + trial/t38) and on 1921c2c3 (+ the scene's a12e5224); they fail once the contract's 63d97796 is merged. No file of mine is in it: the rider's test of t38 against the gates of agent/contract-t39.
+
 ## 3:20 AM MT, Dec 4: WALLS 2: the mends by script and the R80 read (the lead's ruling of 2:31 AM MT and R80 of 2:56 AM MT); for t39; handed in after the landing of T38
 
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
