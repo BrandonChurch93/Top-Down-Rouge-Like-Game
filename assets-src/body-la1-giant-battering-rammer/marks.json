@@ -1,0 +1,427 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la1-giant-battering-rammer/keys/move-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/move-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/move-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/move-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/move-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/move-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/move-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/move-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/move-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/move-4.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/move-4.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/move-4.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_move.png",
+   "sha256": "75f3c09a288fbd3db3952202f0c656754077b1ed0be3becf0028d608aee213c4"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/entry-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_entry.png",
+   "sha256": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/entry-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_entry.png",
+   "sha256": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/entry-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_entry.png",
+   "sha256": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/entry-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_entry.png",
+   "sha256": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/entry-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_entry.png",
+   "sha256": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/entry-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_entry.png",
+   "sha256": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/entry-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_entry.png",
+   "sha256": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/entry-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_entry.png",
+   "sha256": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/entry-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_entry.png",
+   "sha256": "311c6600963e8f97d5f773080a7ae12f374c5404ef0d1e7bcf812865a9adc13f"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/rest-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_rest.png",
+   "sha256": "ec85a241ba2772f80f8096f1d0fca6164988cbf6bfd0140af7ef76848454b496"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/rest-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_rest.png",
+   "sha256": "ec85a241ba2772f80f8096f1d0fca6164988cbf6bfd0140af7ef76848454b496"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/rest-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_rest.png",
+   "sha256": "ec85a241ba2772f80f8096f1d0fca6164988cbf6bfd0140af7ef76848454b496"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/rest-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_rest.png",
+   "sha256": "ec85a241ba2772f80f8096f1d0fca6164988cbf6bfd0140af7ef76848454b496"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/rest-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_rest.png",
+   "sha256": "ec85a241ba2772f80f8096f1d0fca6164988cbf6bfd0140af7ef76848454b496"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/rest-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_rest.png",
+   "sha256": "ec85a241ba2772f80f8096f1d0fca6164988cbf6bfd0140af7ef76848454b496"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/rest-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_rest.png",
+   "sha256": "ec85a241ba2772f80f8096f1d0fca6164988cbf6bfd0140af7ef76848454b496"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/rest-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_rest.png",
+   "sha256": "ec85a241ba2772f80f8096f1d0fca6164988cbf6bfd0140af7ef76848454b496"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/rest-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_rest.png",
+   "sha256": "ec85a241ba2772f80f8096f1d0fca6164988cbf6bfd0140af7ef76848454b496"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/open-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_opening.png",
+   "sha256": "36f2ce3e02de60f7e99cdc3bd4eddb60768475a1e633fc7bee09467243b9bf00"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/open-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_opening.png",
+   "sha256": "36f2ce3e02de60f7e99cdc3bd4eddb60768475a1e633fc7bee09467243b9bf00"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/open-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_opening.png",
+   "sha256": "36f2ce3e02de60f7e99cdc3bd4eddb60768475a1e633fc7bee09467243b9bf00"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/flinch-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_flinch.png",
+   "sha256": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/flinch-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_flinch.png",
+   "sha256": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/flinch-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_flinch.png",
+   "sha256": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/flinch-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_flinch.png",
+   "sha256": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/flinch-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_flinch.png",
+   "sha256": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/flinch-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_flinch.png",
+   "sha256": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/flinch-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_flinch.png",
+   "sha256": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/flinch-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_flinch.png",
+   "sha256": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/flinch-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_flinch.png",
+   "sha256": "02da0f04cb7892919fff5bfe27e816777a8ace47caa9fb38a1afd2e294570830"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/ram-tell-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramtell.png",
+   "sha256": "7b1a57dddc2d40a93aa4b993f43ec966d33269a8d15de2c8c3c30922a73e5ad7"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/ram-tell-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramtell.png",
+   "sha256": "7b1a57dddc2d40a93aa4b993f43ec966d33269a8d15de2c8c3c30922a73e5ad7"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/ram-tell-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramtell.png",
+   "sha256": "7b1a57dddc2d40a93aa4b993f43ec966d33269a8d15de2c8c3c30922a73e5ad7"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/ram-tell-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramtell.png",
+   "sha256": "7b1a57dddc2d40a93aa4b993f43ec966d33269a8d15de2c8c3c30922a73e5ad7"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/ram-tell-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramtell.png",
+   "sha256": "7b1a57dddc2d40a93aa4b993f43ec966d33269a8d15de2c8c3c30922a73e5ad7"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/ram-tell-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramtell.png",
+   "sha256": "7b1a57dddc2d40a93aa4b993f43ec966d33269a8d15de2c8c3c30922a73e5ad7"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/ram-tell-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramtell.png",
+   "sha256": "7b1a57dddc2d40a93aa4b993f43ec966d33269a8d15de2c8c3c30922a73e5ad7"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/ram-tell-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramtell.png",
+   "sha256": "7b1a57dddc2d40a93aa4b993f43ec966d33269a8d15de2c8c3c30922a73e5ad7"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/ram-tell-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramtell.png",
+   "sha256": "7b1a57dddc2d40a93aa4b993f43ec966d33269a8d15de2c8c3c30922a73e5ad7"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/ram-recovery-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramrecovery.png",
+   "sha256": "57c0d1a225ac7884a94fb626f71f37f7a54fced58cd31f8c62e6cc6728793a66"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/ram-recovery-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramrecovery.png",
+   "sha256": "57c0d1a225ac7884a94fb626f71f37f7a54fced58cd31f8c62e6cc6728793a66"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/ram-recovery-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramrecovery.png",
+   "sha256": "57c0d1a225ac7884a94fb626f71f37f7a54fced58cd31f8c62e6cc6728793a66"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/ram-recovery-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramrecovery.png",
+   "sha256": "57c0d1a225ac7884a94fb626f71f37f7a54fced58cd31f8c62e6cc6728793a66"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/ram-recovery-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramrecovery.png",
+   "sha256": "57c0d1a225ac7884a94fb626f71f37f7a54fced58cd31f8c62e6cc6728793a66"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/ram-recovery-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramrecovery.png",
+   "sha256": "57c0d1a225ac7884a94fb626f71f37f7a54fced58cd31f8c62e6cc6728793a66"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/ram-recovery-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramrecovery.png",
+   "sha256": "57c0d1a225ac7884a94fb626f71f37f7a54fced58cd31f8c62e6cc6728793a66"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/ram-recovery-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramrecovery.png",
+   "sha256": "57c0d1a225ac7884a94fb626f71f37f7a54fced58cd31f8c62e6cc6728793a66"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/ram-recovery-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_ramrecovery.png",
+   "sha256": "57c0d1a225ac7884a94fb626f71f37f7a54fced58cd31f8c62e6cc6728793a66"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/breaker-recovery-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_breakerrecovery.png",
+   "sha256": "43f7a6029363c07bacbe6cd2d8a7b115cb8b61e44cdad843a60555935254196b"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/breaker-recovery-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_breakerrecovery.png",
+   "sha256": "43f7a6029363c07bacbe6cd2d8a7b115cb8b61e44cdad843a60555935254196b"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/breaker-recovery-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_breakerrecovery.png",
+   "sha256": "43f7a6029363c07bacbe6cd2d8a7b115cb8b61e44cdad843a60555935254196b"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/breaker-recovery-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_breakerrecovery.png",
+   "sha256": "43f7a6029363c07bacbe6cd2d8a7b115cb8b61e44cdad843a60555935254196b"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/breaker-recovery-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_breakerrecovery.png",
+   "sha256": "43f7a6029363c07bacbe6cd2d8a7b115cb8b61e44cdad843a60555935254196b"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/breaker-recovery-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_breakerrecovery.png",
+   "sha256": "43f7a6029363c07bacbe6cd2d8a7b115cb8b61e44cdad843a60555935254196b"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/breaker-recovery-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_breakerrecovery.png",
+   "sha256": "43f7a6029363c07bacbe6cd2d8a7b115cb8b61e44cdad843a60555935254196b"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/breaker-recovery-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_breakerrecovery.png",
+   "sha256": "43f7a6029363c07bacbe6cd2d8a7b115cb8b61e44cdad843a60555935254196b"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/breaker-recovery-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t1_breakerrecovery.png",
+   "sha256": "43f7a6029363c07bacbe6cd2d8a7b115cb8b61e44cdad843a60555935254196b"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/ram-strike-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_ramstrike.png",
+   "sha256": "93048e548a056cc6bce75a7548cc1f56eb0103153afe8ca0d842985173cf7c51"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/ram-strike-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_ramstrike.png",
+   "sha256": "93048e548a056cc6bce75a7548cc1f56eb0103153afe8ca0d842985173cf7c51"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/ram-strike-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_ramstrike.png",
+   "sha256": "93048e548a056cc6bce75a7548cc1f56eb0103153afe8ca0d842985173cf7c51"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/ram-strike-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_ramstrike.png",
+   "sha256": "93048e548a056cc6bce75a7548cc1f56eb0103153afe8ca0d842985173cf7c51"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/ram-strike-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_ramstrike.png",
+   "sha256": "93048e548a056cc6bce75a7548cc1f56eb0103153afe8ca0d842985173cf7c51"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/ram-strike-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_ramstrike.png",
+   "sha256": "93048e548a056cc6bce75a7548cc1f56eb0103153afe8ca0d842985173cf7c51"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/ram-strike-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_ramstrike.png",
+   "sha256": "93048e548a056cc6bce75a7548cc1f56eb0103153afe8ca0d842985173cf7c51"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/ram-strike-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_ramstrike.png",
+   "sha256": "93048e548a056cc6bce75a7548cc1f56eb0103153afe8ca0d842985173cf7c51"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/ram-strike-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_ramstrike.png",
+   "sha256": "93048e548a056cc6bce75a7548cc1f56eb0103153afe8ca0d842985173cf7c51"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/breaker-tell-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/breaker-tell-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/breaker-tell-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/breaker-tell-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/breaker-tell-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/breaker-tell-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/breaker-tell-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/breaker-tell-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/breaker-tell-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/breaker-tell-4.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/breaker-tell-4.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/breaker-tell-4.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakertell.png",
+   "sha256": "0a31034cce9ae35c00784aff8078c40810ac9e614056299238e64afa9b3c4b71"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/breaker-strike-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakerstrike.png",
+   "sha256": "dfd2be6e2339826d90b34698db212e78de0724e1b6ab2f1d7a96dcaf218552ae"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/breaker-strike-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakerstrike.png",
+   "sha256": "dfd2be6e2339826d90b34698db212e78de0724e1b6ab2f1d7a96dcaf218552ae"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/breaker-strike-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakerstrike.png",
+   "sha256": "dfd2be6e2339826d90b34698db212e78de0724e1b6ab2f1d7a96dcaf218552ae"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/breaker-strike-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakerstrike.png",
+   "sha256": "dfd2be6e2339826d90b34698db212e78de0724e1b6ab2f1d7a96dcaf218552ae"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/breaker-strike-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakerstrike.png",
+   "sha256": "dfd2be6e2339826d90b34698db212e78de0724e1b6ab2f1d7a96dcaf218552ae"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/breaker-strike-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_breakerstrike.png",
+   "sha256": "dfd2be6e2339826d90b34698db212e78de0724e1b6ab2f1d7a96dcaf218552ae"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/death-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_death.png",
+   "sha256": "81d2a5e0c941a4bf2f86127a9aea53309b48ffb9b6ff10bf31f88468cfae2aee"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/death-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_death.png",
+   "sha256": "81d2a5e0c941a4bf2f86127a9aea53309b48ffb9b6ff10bf31f88468cfae2aee"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/death-1.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_death.png",
+   "sha256": "81d2a5e0c941a4bf2f86127a9aea53309b48ffb9b6ff10bf31f88468cfae2aee"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/death-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_death.png",
+   "sha256": "81d2a5e0c941a4bf2f86127a9aea53309b48ffb9b6ff10bf31f88468cfae2aee"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/death-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_death.png",
+   "sha256": "81d2a5e0c941a4bf2f86127a9aea53309b48ffb9b6ff10bf31f88468cfae2aee"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/death-2.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_death.png",
+   "sha256": "81d2a5e0c941a4bf2f86127a9aea53309b48ffb9b6ff10bf31f88468cfae2aee"
+  },
+  "assets-src/body-la1-giant-battering-rammer/keys/death-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_death.png",
+   "sha256": "81d2a5e0c941a4bf2f86127a9aea53309b48ffb9b6ff10bf31f88468cfae2aee"
+  },
+  "assets-src/body-la1-giant-battering-rammer/edge/death-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_death.png",
+   "sha256": "81d2a5e0c941a4bf2f86127a9aea53309b48ffb9b6ff10bf31f88468cfae2aee"
+  },
+  "assets-src/body-la1-giant-battering-rammer/flash/death-3.png": {
+   "original": "assets-src/body-la1-giant-battering-rammer/original/t2_death.png",
+   "sha256": "81d2a5e0c941a4bf2f86127a9aea53309b48ffb9b6ff10bf31f88468cfae2aee"
+  }
+ }
+}

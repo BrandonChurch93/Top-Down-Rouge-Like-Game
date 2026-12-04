@@ -1,5 +1,5 @@
-// The big painted bodies of LA1.1 (work/SAMPLE-MAP.md, P9): the Giant Boar Raider, the Siege-Breaker Ogre and
-// the Ironclad Captain.
+// The big painted bodies of LA1.1 (work/SAMPLE-MAP.md, P9): the Giant Boar Raider, the Siege-Breaker Ogre, the
+// Ironclad Captain, and the land's two further giants, the Giant Gargoyle Hound and the Giant Battering Rammer.
 // Two doors, one list:
 //   BODIES        the lines /root/bodies_builder's `installBodies()` names after its own (src/world/bodies/index.ts);
 //   installBig()  the pack's install line (/root/sheets_builder's): names the same lines, safe to call twice,
@@ -9,8 +9,10 @@ import { frameInfo, paint } from '../../index';
 import type { BodyLine } from '../index';
 import type { FrameBook } from '../regular';
 import { CAPTAIN_PART, captainBody } from './captain';
+import { GIANT_RAMMER_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
 import { elitePainter } from './elite';
+import { GIANT_HOUND_PART, flankerGiantBody } from './flanker';
 import { GIANT_BOAR_PART, giantBody } from './giant';
 import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
@@ -38,14 +40,30 @@ function captainOnce(): EliteBody {
   return captain;
 }
 
+let hound: BigBody | null = null;
+function houndOnce(): BigBody {
+  hound ??= flankerGiantBody(GIANT_HOUND_PART);
+  return hound;
+}
+
+let rammer: BigBody | null = null;
+function rammerOnce(): BigBody {
+  rammer ??= chargerGiantBody(GIANT_RAMMER_PART);
+  return rammer;
+}
+
 const GIANT = partKeys(GIANT_BOAR_PART);
 const OGRE = partKeys(OGRE_PART);
 const CAPTAIN = partKeys(CAPTAIN_PART);
+const HOUND = partKeys(GIANT_HOUND_PART);
+const RAMMER = partKeys(GIANT_RAMMER_PART);
 
 export const BODIES: readonly BodyLine[] = [
   { pack: GIANT.pack, look: GIANT.look, form: GIANT.form, painter: (frames: FrameBook) => bigPainter(giantOnce(), frames) },
   { pack: OGRE.pack, look: OGRE.look, form: OGRE.form, painter: (frames: FrameBook) => bigPainter(ogreOnce(), frames) },
   { pack: CAPTAIN.pack, look: CAPTAIN.look, form: CAPTAIN.form, painter: (frames: FrameBook) => elitePainter(captainOnce(), frames) },
+  { pack: HOUND.pack, look: HOUND.look, form: HOUND.form, painter: (frames: FrameBook) => bigPainter(houndOnce(), frames) },
+  { pack: RAMMER.pack, look: RAMMER.look, form: RAMMER.form, painter: (frames: FrameBook) => bigPainter(rammerOnce(), frames) },
 ];
 
 /** A body's highest drawn top: its look, its form and the number, in L above the item's place (its ground point). */
@@ -55,6 +73,8 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   { part: GIANT_BOAR_PART, keys: GIANT, radiusL: () => giantOnce().radiusL },
   { part: OGRE_PART, keys: OGRE, radiusL: () => ogreOnce().radiusL },
   { part: CAPTAIN_PART, keys: CAPTAIN, radiusL: () => captainOnce().radiusL },
+  { part: GIANT_HOUND_PART, keys: HOUND, radiusL: () => houndOnce().radiusL },
+  { part: GIANT_RAMMER_PART, keys: RAMMER, radiusL: () => rammerOnce().radiusL },
 ];
 
 /**
@@ -89,11 +109,13 @@ export function installBig(): number {
 export { giantBody, GIANT_BOAR_PART } from './giant';
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
+export { flankerGiantBody, GIANT_HOUND_PART } from './flanker';
+export { chargerGiantBody, GIANT_RAMMER_PART } from './charger';
 export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, eliteRingSteps } from './elite';
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';
 export { bigPainter } from './painter';
 export type { BigBody } from './painter';
 export { bigPoseAt, bigMomentOf, deathTicks, attackOf } from './big';
-export type { BigMoment, BigPose, BigClips, BigAttack, BigOwnClip } from './big';
+export type { BigMoment, BigPose, BigClips, BigAttack, BigOwnClip, BigPace } from './big';
 export { drawnTopL, partReach, partTopL } from './top';
 export type { PartReach } from './top';

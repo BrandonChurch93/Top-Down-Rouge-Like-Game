@@ -61,6 +61,45 @@
     "hit": 3,
     "death": 4
    }
+  },
+  "body-la1-giant-gargoyle-hound": {
+   "pack": "la1",
+   "look": "enemy_la1_giant_gargoyle_hound",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "pace": 3,
+    "entry": 3,
+    "rest": 3,
+    "open": 1,
+    "cutin-tell": 3,
+    "cutin-strike": 3,
+    "cutin-recovery": 3,
+    "pounce-tell": 3,
+    "pounce-strike": 2,
+    "pounce-recovery": 3,
+    "death": 3,
+    "flinch": 3
+   }
+  },
+  "body-la1-giant-battering-rammer": {
+   "pack": "la1",
+   "look": "enemy_la1_giant_battering_rammer",
+   "form": "giant",
+   "clips": {
+    "move": 4,
+    "entry": 3,
+    "rest": 3,
+    "open": 1,
+    "flinch": 3,
+    "ram-tell": 3,
+    "ram-recovery": 3,
+    "breaker-recovery": 3,
+    "ram-strike": 3,
+    "breaker-tell": 4,
+    "breaker-strike": 2,
+    "death": 3
+   }
   }
  }
 }

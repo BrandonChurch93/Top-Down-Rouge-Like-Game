@@ -1,6 +1,7 @@
 // The giants PREPARED UP TO THE TAKE or in their takes (the manager's BUILD-45 1 (g); the lead, Dec 4, 2026, 6:12 AM MT;
 // takes allowed again by the manager's BUILD-52, the lead's mail of Dec 4, 2026, 7:23 AM MT):
-// each folder `assets-src/body-la<N>-giant-<name>/` that holds a `prepared.json` is a body no key is cut of yet: prepared up to the take, or in its takes.
+// each folder `assets-src/body-la<N>-giant-<name>/` that holds a `prepared.json` is a body prepared up to the take, in its takes, or BUILT:
+// its keys cut from its kept takes by `src/world/bodies/big/dev/build.py`, with its part.json (tests/world/bodies/big/keys.test.ts holds the keys).
 // What is held here is that the preparation is true to the plan and whole, so that the takes can run in the hour
 // Brandon's answer allows them:
 //   every line of the plan a recipe cites holds the words it quotes;
@@ -11,7 +12,8 @@
 //   the opening pose the plan still owes is named from the body's own card;
 //   and the only made pictures are the takes the folder's takes.json books: each the tool's file by its sha256, its
 //   model named and found in the file's own block, its piece planned, a row of ASSETS.md if kept, 12 a piece at most;
-//   no key is cut and no part.json stands.
+//   no key is cut and no part.json stands before the folder is built; a built folder holds a key for every key planned,
+//   each cut from a KEPT take.
 // The files are written by `src/world/bodies/big/dev/prepare.py` from each folder's `make-prompts.py`; this test reads
 // what is committed and runs no script and no picture model.
 import { createHash } from 'node:crypto';
@@ -29,15 +31,19 @@ interface Quote { file: string; line: number; quote: string }
 interface Cut { file: string; w: number; h: number; bytes: number; sha256: string }
 interface Take {
   file: string; piece: string; figures: number; keys: string[]; aspect_ratio: string; passedIn: string[]; what: string;
-  card?: Quote[]; gait?: string; pick?: string; tool: string; model: string; background: string;
+  card?: Quote[]; gait?: string; pick?: string; calKey?: string; tool: string; model: string; background: string;
 }
 /** A take made: the tool's file under original/, as the folder's takes.json books it and prepare.py measures it. */
 interface Made {
   file: string; piece: string; take: number; at: string; tool: string; model: string; asked: { aspect_ratio: string; background: string };
   passedIn: string[]; prompt: string; w: number; h: number; bytes: number; sha256: string; kept: boolean; why: string;
 }
+/** A later take of a piece: the first take's prompt with a last paragraph that says what the take before got wrong. */
+interface Again { file: string; piece: string; take: number; adds: string }
+/** What build.py cut of the kept takes. */
+interface Built { keys: number; keyNames: string[]; sheets: string[]; clips: Record<string, number>; reference: { file: string; measure: string; px: number }; anchor: string }
 interface Plan {
-  made?: Made[];
+  made?: Made[]; drawn?: boolean; drawnBy?: Quote; again?: Again[]; built?: Built;
   state: string; id: string; name: string; land: number; landName: string; giantOf: string;
   card: { file: string; from: number; to: number; head: Quote };
   parent: { key: string; name: string; where: string; sheet: string; blob: string; seed: [number, number]; box: [number, number, number, number]; paintPx: number; margin: number; cut: Cut; crop: Cut };
@@ -65,7 +71,7 @@ function lineOf(q: Quote): string {
   return fileLines.get(q.file)![q.line - 1] ?? '';
 }
 function quotesOf(plan: Plan): Quote[] {
-  return [plan.card.head, plan.gait.from, plan.opening.from, plan.opening.idea, plan.opening.owed, plan.apart, plan.size,
+  return [plan.card.head, ...(plan.drawnBy ? [plan.drawnBy] : []), plan.gait.from, plan.opening.from, plan.opening.idea, plan.opening.owed, plan.apart, plan.size,
     ...plan.counts.map((c) => c.from), ...plan.takes.flatMap((t) => t.card ?? [])];
 }
 function countIn(quote: string): number {
@@ -108,7 +114,8 @@ describe('the giants prepared up to the take', () => {
       expect(plan.land, `${plan.id}: lands 1 to 8`).toBeLessThanOrEqual(8);
       // the state says what is made: nothing, or the count of the takes booked and their pieces
       const made = plan.made ?? [];
-      if (made.length === 0) expect(plan.state).toBe('PREPARED UP TO THE TAKE: no picture is generated, no take is made');
+      if (plan.built) expect(plan.state).toBe(`BUILT: ${made.length} takes made, ${plan.built.keys} keys cut of ${plan.keys.length} by src/world/bodies/big/dev/build.py; part.json stands`);
+      else if (made.length === 0) expect(plan.state).toBe('PREPARED UP TO THE TAKE: no picture is generated, no take is made');
       else expect(plan.state).toBe(`IN TAKES: ${made.length} made, of ${[...new Set(made.map((m) => m.piece))].sort().join(', ')}; no key is cut and no part.json stands`);
       expect(plan.sentence).toBe(SENTENCE);
     }
@@ -123,7 +130,7 @@ describe('the giants prepared up to the take', () => {
         expect(q.line, `${plan.id}: l.${q.line}`).toBeLessThanOrEqual(plan.card.to);
       }
       expect(plan.card.head.line).toBe(plan.card.from);
-      expect(plan.card.head.quote).toBe(`### ${plan.name}`);
+      expect(plan.card.head.quote, plan.id).toMatch(new RegExp(`^##+ ${plan.name}`));
     }
   }, READ_MS);
 
@@ -149,24 +156,67 @@ describe('the giants prepared up to the take', () => {
       // sha256 (proof sheets, made by script of these, lie under proof/); no key, no part
       const made = plan.made ?? [];
       const pictures = walk(join(SRC, folder)).filter((f) => /\.(png|jpe?g|webp)$/i.test(f)).map((f) => f.slice(join(SRC, folder).length + 1).replace(/\\/g, '/')).filter((f) => !f.startsWith('proof/')).sort();
-      expect(pictures, folder).toEqual([p.crop.file, p.cut.file, ...made.map((m) => `original/${m.file}.png`)].sort());
+      // a built folder holds, besides, each key with its outline pair and its flash shape, and nothing else
+      const built = plan.built;
+      const cutKeys = built ? built.keyNames.flatMap((k) => [`keys/${k}.png`, `edge/${k}.png`, `flash/${k}.png`]) : [];
+      expect(pictures, folder).toEqual([p.crop.file, p.cut.file, ...made.map((m) => `original/${m.file}.png`), ...cutKeys].sort());
       expect(readdirSync(join(SRC, folder, 'original')).sort(), folder).toEqual(['prompts.json', ...made.map((m) => `${m.file}.png`)].sort());
       expect(existsSync(join(SRC, folder, 'takes.json')), `${folder}/takes.json`).toBe(made.length > 0);
-      for (const none of ['keys', 'edge', 'flash', 'part.json', 'keys.json']) expect(existsSync(join(SRC, folder, none)), `${folder}/${none}`).toBe(false);
+      for (const none of ['keys', 'edge', 'flash', 'part.json']) expect(existsSync(join(SRC, folder, none)), `${folder}/${none}`).toBe(built !== undefined);
+      expect(existsSync(join(SRC, folder, 'keys.json')), `${folder}/keys.json`).toBe(false);
+      if (built) {
+        // every key planned is cut (the opening's key is the part's `open-1`), each from a take that is KEPT
+        expect(built.keyNames, folder).toEqual(plan.keys.map((k) => k.replace(/^opening-/, 'open-')).sort());
+        expect(built.keys, folder).toBe(built.keyNames.length);
+        const kept = made.filter((m) => m.kept).map((m) => `original/${m.file}.png`).sort();
+        expect(built.sheets, folder).toEqual(kept);
+        const index = JSON.parse(readFileSync(join(SRC, folder, 'keys/index.json'), 'utf8')) as { keys: Record<string, { sheet: string }> };
+        expect(Object.keys(index.keys).sort(), folder).toEqual(built.keyNames);
+        for (const [name, key] of Object.entries(index.keys)) expect(kept, `${folder} ${name}: cut from a kept take`).toContain(key.sheet);
+        const part = JSON.parse(readFileSync(join(SRC, folder, 'part.json'), 'utf8')) as { looks: { look: string; sets: Record<string, string[]> }[] };
+        expect(part.looks[0]!.look, folder).toBe(plan.id);
+        expect(Object.fromEntries(Object.entries(part.looks[0]!.sets).map(([clip, names]) => [clip, names.length])), folder).toEqual(built.clips);
+        // red control: a take not kept is no sheet of the build
+        for (const m of made.filter((x) => !x.kept)) expect(built.sheets, `${folder} ${m.file}`).not.toContain(`original/${m.file}.png`);
+      }
     }
   }, READ_MS);
 
   it('ask on each sheet for exactly the figures its keys need, with the bans of every sheet, and name each take\'s model', () => {
     for (const { folder, plan } of plans) {
       const prompts = JSON.parse(readFileSync(join(SRC, folder, 'original/prompts.json'), 'utf8')) as Record<string, string>;
-      expect(Object.keys(prompts), folder).toEqual(plan.takes.map((t) => t.file));
+      // a later take of a piece is asked in its first take's words with a last paragraph of its own, right after it
+      const again = plan.again ?? [];
+      expect(Object.keys(prompts), folder).toEqual(plan.takes.flatMap((t) => [t.file, ...again.filter((a) => a.piece === t.piece).map((a) => a.file)]));
+      for (const a of again) {
+        const first = plan.takes.find((t) => t.piece === a.piece);
+        expect(first, `${folder} ${a.file}: a planned piece`).toBeDefined();
+        expect(a.file, folder).toBe(`t${a.take}_${first!.file.replace(/^t1_/, '')}`);
+        expect(a.take, folder).toBeGreaterThan(1);
+        expect(prompts[a.file]!.startsWith(prompts[first!.file]!), `${folder} ${a.file}: the first take's words`).toBe(true);
+        expect(prompts[a.file]!.endsWith(a.adds), `${folder} ${a.file}: and its own last paragraph`).toBe(true);
+        expect(a.adds.length, `${folder} ${a.file}`).toBeGreaterThan(20);
+      }
       expect(new Set(plan.takes.map((t) => t.file)).size).toBe(plan.takes.length);
-      // the look first: one figure, no key; it is passed the parent's crop, the approved sheet and the approved giant of EN3
-      const [look, ...sheets] = plan.takes;
-      expect([look.piece, look.figures, look.keys, look.aspect_ratio]).toEqual(['look', 1, [], '1:1']);
-      expect(look.passedIn.slice(0, 2)).toEqual([plan.parent.crop.file, plan.parent.sheet]);
-      expect(existsSync(join(ROOT, look.passedIn[2])), look.passedIn[2]).toBe(true);
-      expect(prompts[look.file]).toContain('Draw one single figure');
+      // the look first: one figure, no key; it is passed the parent's crop, the approved sheet and the approved giant of EN3.
+      // A giant its land's approved sheet draws (the Keep's, on EN3) has no take of a look: the card's own line says
+      // the picture is drawn, and every sheet is passed that painting, cut off its sheet.
+      const sheets = plan.takes.filter((t) => t.piece !== 'look');
+      if (plan.drawn === true) {
+        expect(sheets.length, folder).toBe(plan.takes.length);
+        expect(plan.drawnBy!.quote, folder).toMatch(/^Picture: EN\d+, drawn/);
+        expect(plan.drawnBy!.file).toBe(plan.card.file);
+        expect(plan.parent.name).toBe(plan.name);
+        for (const t of sheets) expect(t.passedIn[0], `${folder} ${t.file}`).toBe(plan.parent.crop.file);
+      } else {
+        const look = plan.takes[0]!;
+        expect(plan.takes.length - sheets.length, folder).toBe(1);
+        expect([look.piece, look.figures, look.keys, look.aspect_ratio]).toEqual(['look', 1, [], '1:1']);
+        expect(look.passedIn.slice(0, 2)).toEqual([plan.parent.crop.file, plan.parent.sheet]);
+        expect(existsSync(join(ROOT, look.passedIn[2]!)), look.passedIn[2]).toBe(true);
+        expect(prompts[look.file]).toContain('Draw one single figure');
+        for (const t of sheets) expect(t.passedIn[0], `${folder} ${t.file}`).toBe('<the crop of the kept look>');
+      }
       const all: string[] = [];
       for (const t of plan.takes) {
         const text = prompts[t.file];
@@ -175,7 +225,8 @@ describe('the giants prepared up to the take', () => {
         expect(t.background).toBe('transparent');
         expect(text.toLowerCase(), `${folder} ${t.file}`).not.toContain('seedream');
         const low = text.toLowerCase();
-        for (const ban of BANS) expect(low, `${folder} ${t.file}: ${ban}`).toContain(ban.toLowerCase());
+        // (a body whose approved painting itself wears a dull red, the Giant Battering Rammer's loincloth, is asked for `no bright crimson`)
+        for (const ban of BANS) expect(low.replace(/no bright crimson/g, 'no crimson'), `${folder} ${t.file}: ${ban}`).toContain(ban.toLowerCase());
         expect(text, `${folder} ${t.file}`).toContain(plan.name);
         expect(text, `${folder} ${t.file}`).toContain(plan.parent.name);
       }
@@ -190,7 +241,8 @@ describe('the giants prepared up to the take', () => {
         expect(t.aspect_ratio).toBe('16:9');
         expect(t.passedIn[1]).toBe(plan.parent.sheet);
         expect((t.card ?? []).length, `${folder} ${t.file}: a line of the card`).toBeGreaterThan(0);
-        all.push(...t.keys);
+        // a sheet whose reference pose is itself a key of the clip names it (`calKey`): cut from figure 1
+        all.push(...t.keys, ...(t.calKey !== undefined ? [t.calKey] : []));
       }
       expect(new Set(all).size, `${folder}: a key is asked once`).toBe(all.length);
       expect([...all].sort()).toEqual(plan.keys);
@@ -214,7 +266,8 @@ describe('the giants prepared up to the take', () => {
     for (const { folder, plan } of plans) {
       const g = plan.gait;
       expect(GAITS, folder).toContain(g.card);
-      expect(g.from.quote, `${folder}: the card names the gait`).toContain(g.card);
+      // the lands' cards name the gait by its word (`Run`); the Keep's by the verb (`runs at the rider`, `Walks heavily`)
+      expect(g.from.quote.toLowerCase(), `${folder}: the card names the gait`).toContain(g.card.toLowerCase());
       // in a rest a giant stands or walks at Walk and never faster than its card's gait
       expect(g.rest, folder).toBe(GAITS[Math.min(GAITS.indexOf('Walk'), GAITS.indexOf(g.card))]);
       const paced = plan.takes.filter((t) => t.gait !== undefined);
@@ -255,7 +308,10 @@ describe('the giants prepared up to the take', () => {
         expect(m.tool).toBe('generate_image');
         expect(m.asked.background).toBe('transparent');
         // the take of a planned piece: its first take's plan gives what was asked and what was passed in
-        const t = plan.takes.find((x) => x.file === m.prompt);
+        // (a later take's prompt is its own, `plan.again`: the first take's words and a last paragraph)
+        const later = (plan.again ?? []).find((a) => a.file === m.prompt);
+        const t = plan.takes.find((x) => x.file === m.prompt || (later !== undefined && x.piece === later.piece));
+        if (later) expect(later.take, `${folder} ${m.file}`).toBe(m.take);
         expect(t, `${folder} ${m.file}: a planned take`).toBeDefined();
         expect(t!.piece).toBe(m.piece);
         expect(m.file).toBe(`t${m.take}_${t!.file.replace(/^t1_/, '')}`);
@@ -287,7 +343,8 @@ describe('the giants prepared up to the take', () => {
       const made = plan.made ?? [];
       if (made.length === 0) expect(recipe).toContain('PREPARED UP TO THE TAKE. No picture of this body is generated and no take is made: 0 takes.');
       else {
-        expect(recipe).toContain(`**STATE: IN TAKES. ${made.length} of the ${plan.takes.length} planned takes made`);
+        if (plan.built) expect(recipe).toContain(`**STATE: BUILT. ${made.length} takes made, ${made.filter((m) => m.kept).length} kept; ${plan.built.keys} of the ${plan.keys.length} keys cut from ${plan.built.sheets.length} kept sheets by \`src/world/bodies/big/dev/build.py\`, and \`part.json\` stands`);
+        else expect(recipe).toContain(`**STATE: IN TAKES. ${made.length} of the ${plan.takes.length} planned takes made`);
         expect(recipe).toContain('none approved: what Brandon has not seen is not approved');
         for (const m of made) expect(recipe, `${folder} ${m.file}`).toContain(`| \`original/${m.file}.png\` | ${m.piece}, take ${m.take} | ${m.at} | \`${m.model}\` | ${m.asked.aspect_ratio}, ${m.w}x${m.h} | ${m.bytes.toLocaleString('en-US')} | \`${m.sha256}\` |`);
       }
@@ -299,6 +356,11 @@ describe('the giants prepared up to the take', () => {
       for (const t of plan.takes) {
         expect(recipe, `${folder} ${t.file}`).toContain(`### \`${t.file}.png\``);
         expect(recipe, `${folder} ${t.file}`).toContain(prompts[t.file]);
+      }
+      // a later take: the recipe holds its own last paragraph and says the first take's prompt stands before it
+      for (const a of plan.again ?? []) {
+        expect(recipe, `${folder} ${a.file}`).toContain(`### \`${a.file}.png\``);
+        expect(recipe, `${folder} ${a.file}`).toContain(a.adds);
       }
       for (const q of quotesOf(plan).filter((x) => x.file === plan.card.file && x !== plan.card.head)) expect(recipe, `${folder}: l.${q.line}`).toContain(q.quote);
     }

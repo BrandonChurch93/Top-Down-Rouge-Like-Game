@@ -48,6 +48,7 @@
    "sha256": "d0eaece96a254962a4a35b26d59d92ffc7397ce5d7aeecab9c80d95bcf04fdb4"
   }
  },
+ "drawn": false,
  "gait": {
   "card": "Run",
   "rest": "Walk",

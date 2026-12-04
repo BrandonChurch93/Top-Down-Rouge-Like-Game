@@ -48,6 +48,7 @@
    "sha256": "c8411b3baf6edaec8014d9570e203c9919558fd3b629b02c1e80d1ed0b5f06b7"
   }
  },
+ "drawn": false,
  "gait": {
   "card": "Slow",
   "rest": "Slow",

@@ -35,7 +35,7 @@ From `takes.json` of this folder (the painter's book) and the files it names, ME
 - The idea, on the Keep's body: `game-plan/ENEMIES-bosses.md` l.621, "shield or bark arm planted in the ground, leaning on it, sap steaming from the cracks".
 - On this body, by its card: `game-plan/boss-cards/LA2-blackwood-weald.md` l.207, "Opening, leans over planted slab, eyes low; warm sap breathes in the seams". Keys: opening-1, opening-2.
 
-## The takes, in their order (none made)
+## The takes, in their order (1 made)
 
 | Take | Piece | Figures | Keys asked | The card |
 |---|---|---|---|---|

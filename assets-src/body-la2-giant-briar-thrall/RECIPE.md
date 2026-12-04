@@ -35,7 +35,7 @@ From `takes.json` of this folder (the painter's book) and the files it names, ME
 - The idea, on the Keep's body: `game-plan/ENEMIES-bosses.md` l.618, "leans on its cleaver, snout down, sides heaving, shield dragging".
 - On this body, by its card: `game-plan/boss-cards/LA2-blackwood-weald.md` l.188, "Opening, both wrists hang below belt, sockets down; ribs pull inward and leaf apron stirs". Keys: opening-1, opening-2.
 
-## The takes, in their order (none made)
+## The takes, in their order (1 made)
 
 | Take | Piece | Figures | Keys asked | The card |
 |---|---|---|---|---|
