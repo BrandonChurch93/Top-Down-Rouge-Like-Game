@@ -119,8 +119,17 @@ let played = 0;
 /** The ids of the bodies shown to the scene as held (`stunHere`), for a still alone; none in a ride. */
 let held: number[] = [];
 /** The state the scene is shown: the rules' own, or, for a still of `stunHere`, a copy with those bodies held past now. */
+/**
+ * The shapes `flashHere` laid that STAND (the Censer's circle, which the rules list every tick and the scene
+ * reads anew at every draw): shown to the scene's draw as well, for the tick they were laid at and no longer.
+ * A FAULT OF MINE MENDED HERE (found Dec 3, 2026, 11:30 PM MT): the stand-in was shown to the scene's tick
+ * alone and was gone again at its draw, so a still of `censer1` or `censerEvolved` showed the ride's own circle.
+ */
+let stood: { tick: number; shapes: unknown[] } | null = null;
+
 function shownState(): State {
-  const st = need().state;
+  const real = need().state;
+  const st = stood && stood.tick === real.clock.tick ? ({ ...real, shapes: stood.shapes } as unknown as State) : real;
   if (!held.length && !striking && !bare) return st;
   const now = st.clock.tick;
   const at = st.rider.pos;
@@ -389,9 +398,11 @@ const effectsDev = {
     }
     const shapes = laid.map((l, i) => ({ id: Number.MAX_SAFE_INTEGER - 1 - i, slot: l.weapon.startsWith('mutation_') ? -1 : 0, weapon: l.weapon, form: 'base', from: now, until: now, phase: 'live', shape: l.shape }));
     // a Censer laid here stands IN THE PLACE of the ride's own (its circle is taken out of the copy), so one circle of smoke is shown, at the row's radius
-    const mine = laid.some((l) => l.weapon === 'censer');
+    // `censerNone`: the ride's own circle is taken out and none is laid: the still WITHOUT the smoke, against which a sheet's script measures where the smoke lies on the still with it
+    const mine = laid.some((l) => l.weapon === 'censer') || whats.includes('censerNone');
     const kept = (st.shapes ?? []).filter((sh) => !(mine && (sh as unknown as { weapon: string }).weapon === 'censer'));
     scene.tick({ ...st, shapes: [...kept, ...shapes] } as unknown as State, []);
+    stood = mine ? { tick: now, shapes: [...kept, ...shapes] } : null;
     return laid;
   },
   /**
@@ -652,6 +663,28 @@ const effectsDev = {
       if (px >= 0 && px < width && py >= 0 && py < height) out.push({ look: it.look, px, py, t: it.t });
     }
     return out;
+  },
+  /**
+   * The weapon shapes the scene listed for the last picture, each with its look, its size in L as the painter
+   * is handed it and its place in the window's pixels, unrounded, BY THE CAMERA OF THAT PICTURE (the model's
+   * own `camera`: between two ticks it lies between the view before and the view now, so the state's view of
+   * this tick alone would place a thing a tick of the camera's ride off); and the knight's place the same way.
+   * The camera's shake of that picture is in the place (the build team's: read, not written). A circle's place
+   * is the rules' own of the tick; the knight's picture is laid between his last place and this one, so the
+   * two may lie up to a tick's ride apart. Read only.
+   */
+  shapesListed(): { look: string; shape: string; sizeL: number; px: number; py: number }[] {
+    const model = (scene as unknown as { model: { out: WorldItem[]; camera: { x: number; y: number; w: number; h: number } } }).model;
+    const cam = model.camera;
+    const k = Math.max(width / cam.w, height / cam.h);
+    // the shake of that picture as the scene's view lays it (src/scenes/level/view.ts: the world is pivoted at the camera's place plus the shake and rolled about it)
+    const shake = (scene as LevelView).shake();
+    const cos = Math.cos(shake.roll), sin = Math.sin(shake.roll);
+    const place = (it: WorldItem): { px: number; py: number } => {
+      const dx = (it.x - cam.x - shake.x) * k, dy = (it.y - cam.y - shake.y) * k;
+      return { px: width / 2 + dx * cos - dy * sin, py: height / 2 + dx * sin + dy * cos };
+    };
+    return model.out.filter((it) => it.kind === 'shape' || it.kind === 'rider').map((it) => ({ look: it.kind === 'rider' ? 'the knight' : it.look, shape: String(it.shape), sizeL: it.size, ...place(it) }));
   },
   listed(kind: string): Record<string, number> {
     const v = need().state.view;
