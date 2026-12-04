@@ -9,6 +9,7 @@ import type { Measure } from '../../bots/plan';
 import { weaponIdsByName } from '../../bots/command';
 import { inside } from '../../bots/stats';
 import { balanceTables, balanceText, buildText, data, level, modelOutputText, modelText, read, systemsText } from './files';
+import { PACK_MS } from './limits';
 
 const targets = readTargets(balanceText, level);
 const model = readModelOutput(modelOutputText, level);
@@ -22,12 +23,12 @@ describe('the targets of BALANCE.md, section 1', () => {
     expect(targets.map((t) => t.name)).toEqual(made.rows.map((r) => r[0]));
     expect(`L${targets[0]!.line - 2}`).toBe(made.id);
     for (const t of targets) expect(lines[t.line - 1]!.startsWith(`| ${t.name} |`)).toBe(true);
-  });
+  }, PACK_MS);
 
   it('gives every measure of the riders one row that holds on the first level', () => {
     const measures: Measure[] = ['clearRate', 'lostPerMin', 'worstMinute', 'firstEvolutionMin', 'cards', 'chests', 'bossMiddleS', 'bossLastS', 'firstCardS', 'firstChestS', 'fullBuild'];
     for (const m of measures) expect(targets.filter((t) => t.measure === m && t.holds).length, m).toBe(1);
-  });
+  }, PACK_MS);
 
   it('leaves out the rows of other levels and of the lord', () => {
     expect(level.lord).toBe(false);
@@ -35,7 +36,7 @@ describe('the targets of BALANCE.md, section 1', () => {
       if (/lord/i.test(t.name)) expect(t.holds, t.name).toBe(false);
       if (/levels \d+ to \d+/.test(t.name)) expect(t.holds, t.name).toBe(false);
     }
-  });
+  }, PACK_MS);
 
   it('reads every number of a band from the words of its cell', () => {
     for (const t of targets.filter((x) => x.holds)) {
@@ -50,7 +51,7 @@ describe('the targets of BALANCE.md, section 1', () => {
         }
       }
     }
-  });
+  }, PACK_MS);
 
   it('takes the land clause of this land, an open top, an open edge, clocks, "same" and the count by fights', () => {
     const clear = row('clearRate');
@@ -69,13 +70,13 @@ describe('the targets of BALANCE.md, section 1', () => {
     expect(row('fullBuild').bands.expected.kind).toBe('never');
     expect(row('firstChestS').bands.expected.kind).toBe('about');
     expect(row('cards').bands.none.kind).toBe('none');
-  });
+  }, PACK_MS);
 
   it('refuses a band in a form it does not know, and a level no band names', () => {
     expect(() => parseBand('a good many', level)).toThrow(/no form/);
     const chests = lines[row('chests').line - 1]!.split('|')[3]!;
     expect(() => parseBand(chests, { ...level, fights: level.fights + 2 })).toThrow(/names no level/);
-  });
+  }, PACK_MS);
 
   it('knows a row of a lord, of a span of levels and of a length', () => {
     const lordLevel = { ...level, level: level.level + 9, lord: true };
@@ -84,7 +85,7 @@ describe('the targets of BALANCE.md, section 1', () => {
     const cards = row('cards').name;
     expect(rowHolds(cards, level)).toBe(true);
     expect(rowHolds(cards, { ...level, lengthS: level.lengthS * 2 })).toBe(false);
-  });
+  }, PACK_MS);
 });
 
 describe("the model's output", () => {
@@ -96,11 +97,11 @@ describe("the model's output", () => {
       expect(cell.seeds).toBe(seeds);
       expect(outLines[cell.line - 1]).toMatch(new RegExp(`^\\| ${level.land} \\| ${level.level} \\| ${rider} \\|`));
     }
-  });
+  }, PACK_MS);
 
   it("reads the model's dodge shares, which are the settings", () => {
     expect(model.dodge.value).toEqual({ contact: data.number('dodge_contact'), tell: data.number('dodge_tell'), boss: data.number('dodge_boss'), lord: data.number('dodge_lord') });
-  });
+  }, PACK_MS);
 
   it('reads the lines by minute as long as the level', () => {
     const minutes = level.lengthS / 60;
@@ -108,7 +109,7 @@ describe("the model's output", () => {
     expect(model.killsByMinute.value.length).toBe(minutes);
     const kills = model.killsByMinute.value;
     for (let i = 1; i < kills.length; i++) expect(kills[i]!).toBeGreaterThanOrEqual(kills[i - 1]!);
-  });
+  }, PACK_MS);
 
   it('reads the opening minute and the first chest', () => {
     const o = model.opening!.value;
@@ -124,7 +125,7 @@ describe("the model's output", () => {
     expect(chest.earliestS).toBeLessThanOrEqual(chest.medianS);
     // The first chest follows the first elite (BALANCE.md, section 1).
     expect(chest.earliestS).toBeGreaterThanOrEqual(data.level(`LA${level.land}.${level.level}`).eliteTimesS[0]!);
-  });
+  }, PACK_MS);
 
   it('gives a reading for every row that holds, and the plan\'s own verdict where it says met', () => {
     for (const t of targets.filter((x) => x.holds && x.measure !== null)) {
@@ -138,14 +139,14 @@ describe("the model's output", () => {
     expect(inside(modelReading(model, 'firstCardS', 'expected', level).value!, row('firstCardS').bands.expected)).toBe(true);
     expect(inside(modelReading(model, 'chests', 'expected', level).value!, row('chests').bands.expected)).toBe(true);
     expect(inside(modelReading(model, 'clearRate', 'expected', level).value!, row('clearRate').bands.expected)).toBe(true);
-  });
+  }, PACK_MS);
 
   it('takes the middle boss as the first fight and the last boss as the last the level has', () => {
     const cell = model.cells.expected.cells[Object.keys(model.cells.expected.cells).find((h) => h.startsWith('Boss kill s'))!]!;
     const parts = cell.split(',').map((p) => Number(p));
     expect(modelReading(model, 'bossMiddleS', 'expected', level).value).toBe(parts[0]);
     expect(modelReading(model, 'bossLastS', 'expected', level).value).toBe(parts[level.fights - 1]);
-  });
+  }, PACK_MS);
 
   it('reads the gold of a clear and of a defeat, and a dash as no reading', () => {
     const none = modelGold(model, 'none');
@@ -154,7 +155,7 @@ describe("the model's output", () => {
     const all = modelGold(model, 'all');
     expect(all.clear).toBeGreaterThan(none.clear!);
     expect(all.defeat).toBeNull();
-  });
+  }, PACK_MS);
 });
 
 describe('the levers of "Targets met or not"', () => {
@@ -173,7 +174,7 @@ describe('the levers of "Targets met or not"', () => {
       }
     }
     expect(found).toBeGreaterThan(0);
-  });
+  }, PACK_MS);
 });
 
 describe("the model's score of a card", () => {
@@ -182,7 +183,7 @@ describe("the model's score of a card", () => {
   it('is read from the lines of Build.score', () => {
     expect(modelText.split('\n')[score.line - 1]).toMatch(/def score\(self, o\)/);
     for (const v of Object.values(score.value)) expect(Number.isFinite(v)).toBe(true);
-  });
+  }, PACK_MS);
 
   it('puts new weapons first up to a count within the slots, then ranks, and recipe relics before other relics', () => {
     const s = score.value;
@@ -192,13 +193,13 @@ describe("the model's score of a card", () => {
     expect(s.newWeaponUntil).toBeLessThanOrEqual(data.numbers('slot_counts')[0]!);
     expect(s.newRelicRecipe).toBeGreaterThan(s.newRelicOther);
     expect(s.newRelicRecipe).toBeGreaterThan(s.relicRank);
-  });
+  }, PACK_MS);
 
   it('reads the seed count of a cell', () => {
     const seeds = readModelSeeds(modelText);
     expect(modelText.split('\n')[seeds.line - 1]).toMatch(/^def cell\(/);
     expect(modelOutputText).toContain(`${seeds.value.seeds} seeds each`);
-  });
+  }, PACK_MS);
 });
 
 describe('the recipes', () => {
@@ -214,11 +215,11 @@ describe('the recipes', () => {
     }
     // The starter of a new save has a recipe.
     expect(recipes.value[data.tables.catalogue['Armoury and build IDs']!.order[0]!]).toBeDefined();
-  });
+  }, PACK_MS);
 
   it('says which name it could not find', () => {
     expect(() => readRecipes(systemsText, buildText, {})).toThrow(/no weapon shown as/);
-  });
+  }, PACK_MS);
 });
 
 describe('tables written with bars', () => {
@@ -227,7 +228,7 @@ describe('tables written with bars', () => {
     const [table] = tablesOf(text);
     expect(table!.header).toEqual(['A', 'B']);
     expect(table!.rows.map((r) => [r.line, ...r.cells])).toEqual([[4, 'x', 'y'], [5, 'z', 'w']]);
-  });
+  }, PACK_MS);
 });
 
 describe('the window\'s top HUD strip', () => {
@@ -249,7 +250,7 @@ describe('the window\'s top HUD strip', () => {
       const height = Number(row[size]!.split('x')[1]);
       expect(height * (1 - got.value)).toBeCloseTo(Number(row[clear]), 1);
     }
-  });
+  }, PACK_MS);
 });
 
 describe('the model\'s pickup share', () => {
@@ -259,5 +260,5 @@ describe('the model\'s pickup share', () => {
     expect(lines[got.planLine - 1]).toContain(`${got.value * 100}%`);
     expect(lines[got.planLine - 1]).toContain('Base pickup share');
     expect(() => readPickupShare(modelText.replace(`BASE_PICKUP_SHARE=${got.value}`, `BASE_PICKUP_SHARE=${got.value / 2}`), balanceText)).toThrow();
-  });
+  }, PACK_MS);
 });

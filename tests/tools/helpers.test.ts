@@ -1,9 +1,17 @@
 // The pure parts of the helper commands compare, measure and probe (kit/05-ARCHITECTURE.md, the helper commands).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { contrastRatio, drift, measuresOf, pictureFor } from '../../tools/lib/pictures.mjs';
 import { compareName, comparePage } from '../../tools/compare.mjs';
 import { driftLine, line } from '../../tools/measure.mjs';
 import { readWindow, verdict } from '../../tools/probe.mjs';
+
+/**
+ * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
+ * (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 for a test that reads a pack, a carried file or
+ * decodes pictures; no test of this file rides the real loop). A test that names a limit of its own keeps it.
+ */
+const FILE_LIMIT_MS = 60 * 1000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /** A picture of one colour a pixel, row by row. */
 const picture = (width: number, height: number, colours: [number, number, number][]) => {

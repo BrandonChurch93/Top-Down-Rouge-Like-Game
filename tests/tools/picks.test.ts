@@ -1,9 +1,17 @@
 // The pure parts of npm run picks: which comments are picks, where each ends, and the file made of them.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { FOLDERS, SAMPLES, findPicks, foldersInWords, gather, groupOf, render } from '../../tools/picks.mjs';
+
+/**
+ * The time limit of every test of this file, in milliseconds, named here and not left on the runner's own
+ * (the lead's rule of Dec 4, 1:22 AM MT: at least 60,000 for a test that reads a pack, a carried file or
+ * decodes pictures; no test of this file rides the real loop). A test that names a limit of its own keeps it.
+ */
+const FILE_LIMIT_MS = 60 * 1000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 describe('the comments that are picks', () => {
   it('takes a line comment that begins with the word and the comment lines that follow it', () => {

@@ -7,6 +7,9 @@ import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { hashState, makeFixture } from '../../../src/sim/contract/index';
 import type { BossFight } from '../../../src/sim/contract/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
 
 /** A length and a while, both the plan's. */
 const GAP = settingNumber('rider_body_radius_L');
