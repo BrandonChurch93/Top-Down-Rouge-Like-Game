@@ -12,13 +12,21 @@
 //
 // Every number of the game is read from the data by its name. Places, offsets and the lengths of a test's
 // run are the tests' own.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { NEAR, bossBody, bossFixture, enter, hazard, inside, own, tickWithWall, until } from './helpers';
 import { STEER_GRID, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import * as riderModule from '../../../src/sim/rider/index';
 import type { BossFixture } from './helpers';
 import type { WayOut } from '../../../src/sim/boss/index';
 import type { Enemy, Vec } from '../../../src/sim/contract/index';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 const away = (a: Vec, b: Vec): number => Math.hypot(a.x - b.x, a.y - b.y);
 

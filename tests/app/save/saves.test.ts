@@ -3,7 +3,7 @@
 // of game-plan/STORES.md section 4 ("a test that swaps a slow fake store behind the doorway and the game
 // still saves and loads") and the page hidden ("a test that hides the page in a run, ends it and opens it
 // again"). The export code's own tests are in export-code.test.ts.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { createSaves, exportCode, isDoor, lockLine, memoryDoor, newAccount, readSaveRules, rideOf, ridesBegun, runIdOf, settingRules, watchPageHidden, webDoor } from '../../../src/app/save/index';
 import type { Account, Json, PageLike, SaveDoor, SaveRules, Saves, Settlement, WebStore } from '../../../src/app/save/index';
 import { catalogue, levels, strings } from '../../../src/data/index';
@@ -14,7 +14,11 @@ import type { Sim, State } from '../../../src/sim/index';
 import { SEED, STRETCH, data, faultyDoor, lastingStore, newRide, planRules, planSource, planVectors, rideOn, slowDoor } from './kit';
 
 const rules = planRules();
-const LONG = 120_000;
+/** The time limit of a test that rides the real loop, in ms: a limit of the tests, no number of the game. */
+const LONG = 240_000;
+// THE TIME LIMIT of every test of this file is LONG, a number of its own (the lead's rule 1 of Dec 4, 2026,
+// 1:22 AM MT: at least 240,000 ms for a test that rides the real loop; none stands on vitest's own 5,000).
+vi.setConfig({ testTimeout: LONG });
 
 /** A page of the game for the tests: a save on a store, a ride, and the app's part between them. */
 interface Page {
@@ -1132,5 +1136,43 @@ describe('SAVES 3: the doors of Main that are locked until earned (exact-rules I
     expect(saves.previewCode(code).ok).toBe(true);
     expect((await saves.confirmImport(code)).ok).toBe(true);
     expect(saves.account().doors).toEqual([]);
+  });
+});
+
+describe('the First Ride\'s flags: a lesson told once is the account\'s (exact-rules I2, l.143; SCREENS-run.md l.889, l.907)', () => {
+  // "shown once each at the first time its moment is reached" (SCREENS-run.md l.889), "do not repeat once
+  // shown" (l.907), "even on a later run" (I2): what was told is kept in the account's `first_ride`, a list of
+  // names. The save takes any name; which names are told is the screens' part. The names here are keys of
+  // the data's text, any three: none is typed.
+  const LESSONS = Object.keys(strings).slice(0, 3);
+  const tell = (saves: Saves, name: string) => saves.changeAccount((draft) => { if (!draft.first_ride.includes(name)) draft.first_ride.push(name); });
+
+  it('a lesson told in a ride is told still when the page ended with the ride unsettled, and on the next ride; the order told is kept', async () => {
+    expect(new Set(LESSONS).size).toBe(LESSONS.length);
+    expect(LESSONS.length).toBeGreaterThan(1);
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    expect(page.saves.account().first_ride).toEqual([]);
+    await page.ride(STRETCH);
+    expect((await tell(page.saves, LESSONS[1]!)).saved).toBe(true);
+    const again = await openAgain(store.door());
+    expect(again.saves.account().first_ride).toEqual([LESSONS[1]!]);
+    expect(again.saves.hasRun()).toBe(true);
+    // Told again it is not written twice; another lesson is added after it.
+    await tell(again.saves, LESSONS[1]!);
+    await tell(again.saves, LESSONS[0]!);
+    const next = await startPage(store.door());
+    expect(next.saves.account().first_ride).toEqual([LESSONS[1]!, LESSONS[0]!]);
+  });
+
+  it('a name written twice, or no name, is refused and the list stands; Delete save empties it', async () => {
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    await tell(saves, LESSONS[0]!);
+    expect(() => saves.changeAccount((draft) => { draft.first_ride.push(LESSONS[0]!); })).toThrow();
+    expect(() => saves.changeAccount((draft) => { draft.first_ride.push(''); })).toThrow();
+    expect(saves.account().first_ride).toEqual([LESSONS[0]!]);
+    await saves.deleteAll();
+    expect(saves.account().first_ride).toEqual([]);
   });
 });

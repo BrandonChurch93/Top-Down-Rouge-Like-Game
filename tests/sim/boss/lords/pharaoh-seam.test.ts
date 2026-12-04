@@ -3,7 +3,7 @@
 // seam never hurts"). The seam stands in the fight's view as a prop that is no hazard and no solid, from the
 // tick the tell stands to the strike's end. What a test expects is the plan's own line (plan-lords.ts), a
 // setting, or the fight's own state. No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Enemy, Shape, Vec } from '../../../../src/sim/contract/index';
 import { solidsOf } from '../../../../src/sim/contract/index';
 import { SEAM } from '../../../../src/sim/boss/lords/pharaoh';
@@ -12,6 +12,13 @@ import type { LordFixture } from './helpers';
 import { inRange } from './lord-suite';
 import { pharaohAnswer } from './pharaoh-answers';
 import { take, takeWords } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const D3 = 'D3. Beneath the Crown, Pharaoh of Dust';
 const LAND = 4;

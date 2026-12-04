@@ -1,0 +1,182 @@
+{
+ "tree": "The tree: a never-pushed union 406f9fb46c5a28cab5190f8a24cd8443df735a76 (RIDER 23's code 0b0ca6e9, the rider and field agent's e71ad1fc, the data's 1053bcfa, the contract's e35df71d, the scene's 6ea7523e) on a real node_modules; my own ride by the rules (wall-ride.mjs), drawn by the game's own page (npm run view).",
+ "sheet": {
+  "file": "Dusk Knight - The knight risen at the top wall, the interface on, close looks in the four windows, the ring not cut by the wall - 2100x2666.jpg",
+  "bytes": 1600185,
+  "quality": 92
+ },
+ "windows": [
+  {
+   "window": "wide",
+   "size": [
+    1920,
+    1080
+   ],
+   "step": 11846,
+   "tick": 11543,
+   "riseStep": 11786,
+   "at": {
+    "x": 0,
+    "y": -17.64
+   },
+   "pxPerL": 80.0,
+   "interfaceDiffers": 168425,
+   "interfaceBox": [
+    20,
+    12,
+    1900,
+    278
+   ],
+   "hisColumns": [
+    840,
+    1080
+   ],
+   "interfaceLowestRowInHisColumns": 96,
+   "plumeTopRow": 253,
+   "clearPx": 157,
+   "wallBandRows": [
+    301,
+    327
+   ],
+   "ringHighestSegmentRow": 234,
+   "ringRowsOnOrOverTheWall": 8,
+   "ringAboveWallLowerEdgePx": 93,
+   "ringAboveBandTopPx": 67,
+   "highestGoldRow": 183,
+   "replaySha256": "07eac826cd40ba5f6dfe9934eb5d6f0da48dce11afb051c1fee17faa8e8bdbd6",
+   "stillSha256": "163e615b2ac15e6ea3fb12a3996fa8254ca91deb5860a456bff8631f5af675fa",
+   "file": "Dusk Knight - The knight risen at the top wall of a walled map, the interface on, wide window - 1920x1080.jpg",
+   "bytes": 945818,
+   "quality": 92
+  },
+  {
+   "window": "ipad",
+   "size": [
+    2048,
+    1536
+   ],
+   "step": 11654,
+   "tick": 11352,
+   "riseStep": 11594,
+   "at": {
+    "x": 0,
+    "y": -17.64
+   },
+   "pxPerL": 98.534,
+   "interfaceDiffers": 265178,
+   "interfaceBox": [
+    20,
+    64,
+    2027,
+    395
+   ],
+   "hisColumns": [
+    876,
+    1171
+   ],
+   "interfaceLowestRowInHisColumns": 167,
+   "plumeTopRow": 371,
+   "clearPx": 204,
+   "wallBandRows": [
+    427,
+    463
+   ],
+   "ringHighestSegmentRow": 348,
+   "ringRowsOnOrOverTheWall": 8,
+   "ringAboveWallLowerEdgePx": 115,
+   "ringAboveBandTopPx": 79,
+   "highestGoldRow": 286,
+   "replaySha256": "2ab71bbb9692eee724198af4fe648f77253c76a816e3c245568b0fe96f377d18",
+   "stillSha256": "73f4d5d51464e8150469e33406d1051b43dfefe3aa8c4fb2c794ecb3585e6674",
+   "file": "Dusk Knight - The knight risen at the top wall of a walled map, the interface on, iPad - 2048x1536.jpg",
+   "bytes": 1275578,
+   "quality": 92
+  },
+  {
+   "window": "phoneUpright",
+   "size": [
+    1179,
+    2556
+   ],
+   "step": 11630,
+   "tick": 11327,
+   "riseStep": 11570,
+   "at": {
+    "x": 0,
+    "y": -17.64
+   },
+   "pxPerL": 96.442,
+   "interfaceDiffers": 173113,
+   "interfaceBox": [
+    48,
+    180,
+    1130,
+    503
+   ],
+   "hisColumns": [
+    444,
+    734
+   ],
+   "interfaceLowestRowInHisColumns": 503,
+   "plumeTopRow": 628,
+   "clearPx": 125,
+   "wallBandRows": [
+    667,
+    718
+   ],
+   "ringHighestSegmentRow": 606,
+   "ringRowsOnOrOverTheWall": 7,
+   "ringAboveWallLowerEdgePx": 112,
+   "ringAboveBandTopPx": 61,
+   "highestGoldRow": 544,
+   "replaySha256": "b2019e6c99ffb3dd198ae5197b1e903b826c846afab1b6229eaa2a2bf290d8c5",
+   "stillSha256": "b5abfd608f254b0bbd9379da1e9ada3fb2f4247085e1a06b55a51678bcce4565",
+   "file": "Dusk Knight - The knight risen at the top wall of a walled map, the interface on, upright phone - 1179x2556.jpg",
+   "bytes": 1224279,
+   "quality": 92
+  },
+  {
+   "window": "phoneSideways",
+   "size": [
+    2556,
+    1179
+   ],
+   "step": 11364,
+   "tick": 11122,
+   "riseStep": 11304,
+   "at": {
+    "x": 0,
+    "y": -17.64
+   },
+   "pxPerL": 96.442,
+   "interfaceDiffers": 241431,
+   "interfaceBox": [
+    177,
+    36,
+    2378,
+    356
+   ],
+   "hisColumns": [
+    1133,
+    1422
+   ],
+   "interfaceLowestRowInHisColumns": 131,
+   "plumeTopRow": 337,
+   "clearPx": 206,
+   "wallBandRows": [
+    394,
+    427
+   ],
+   "ringHighestSegmentRow": 315,
+   "ringRowsOnOrOverTheWall": 9,
+   "ringAboveWallLowerEdgePx": 112,
+   "ringAboveBandTopPx": 79,
+   "highestGoldRow": 254,
+   "replaySha256": "19bdaba4a6481ceeacea788460679afd909b3df53a5e0ff3b95f42cccaa05f3e",
+   "stillSha256": "a44a58d192978bae2c3edbea6f8a28ddfb5d50380a3520dd530a0d5c6d3be6e4",
+   "file": "Dusk Knight - The knight risen at the top wall of a walled map, the interface on, sideways phone - 2556x1179.jpg",
+   "bytes": 1185426,
+   "quality": 92
+  }
+ ]
+}

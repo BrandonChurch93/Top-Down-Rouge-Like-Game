@@ -4,7 +4,7 @@
 // decides when and where the flock forms (src/sim/director/sweep.ts) and gives each body its heading; all
 // that follows is here.
 import { addHazard, insideBounds } from '../contract/index';
-import type { Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
+import type { AnyShape, Ctx, Enemy, Hazard, JsonObject, State, Vec } from '../contract/index';
 import type { Hand, Host, Laid } from './frame';
 import { bagOf, cardBox, keysOf, laneStandIn, lock, mayBegin, rooted } from './hand';
 import { classOf, num } from './reads';
@@ -76,7 +76,7 @@ function flyingOf(state: State, sweep: number): Enemy[] {
  * the capsule that lies in the rectangle; the rectangle itself is the hazard's mark (`mark`).
  */
 interface Lane {
-  from: Vec; len: number; enter: number; r: number; liveAt: number; endAt: number; shape: Hazard['shape']; mark: Hazard['shape'];
+  from: Vec; len: number; enter: number; r: number; liveAt: number; endAt: number; shape: AnyShape; mark: AnyShape;
   /**
    * How far the crossing takes every body of the flock from where it stands at the lock (L). The crossing's
    * end is the whole flock's (l.118, "Recovery: 0.40 s after crossing, harmless and outside the screen"; the

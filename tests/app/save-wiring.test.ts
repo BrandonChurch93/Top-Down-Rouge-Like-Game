@@ -4,6 +4,7 @@
 // page opened again on the same store is the returning profile's (l.141, I1). The store is the save's own
 // door of memory: what a second save reads from it is what a page loaded again would read.
 // No number of the game is typed here.
+import '../ui/fit/limit-loop';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';

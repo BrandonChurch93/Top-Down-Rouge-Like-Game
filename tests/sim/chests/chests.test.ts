@@ -1,7 +1,7 @@
 // S8 of work/PHASE-1-MAP.md, 3.8: the chests, with the worked examples J4, J5, J6, J8 and J17 of
 // game-plan/GAME-PLAN-exact-rules.md, section J, the chest counts over many seeds by chest_odds, and the first
 // chest of a first run. Every expected number is read from the data or from the plan's own text; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bossChestOddsFromLevel, catalogue, fusions, gamblersBonesChestShift, levels, settingFlag, settingNumber, settingNumbers, settings, warChestOdds } from '../../../src/data/index';
 import { levelId, setOptions } from '../../../src/sim/contract/index';
 import type { ChestPlace, DataId, GroundChest, InputEvent, Recipe, State } from '../../../src/sim/contract/index';
@@ -10,6 +10,10 @@ import { RELIC_IDS, WEAPON_IDS, baseOf, partnerRelic } from '../../../src/sim/ca
 import { dreadRunner, dropOdds, warOdds } from '../../../src/sim/chests/index';
 import { answer, cap, carry, chestOf, firstRank, fullBuild, handOf, numbersIn, openQueued, resume, rig, slotOfItem, worked } from '../cards/helpers';
 import type { Rig } from '../cards/helpers';
+import { CARRIED_FILE_MS } from '../cards/helpers';
+
+/** Every test of this file reads the plan's carried tables or kept outputs: its time limit is that kind's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 const odds = Object.entries(settings.chest_odds.value as Record<string, number>).map(([count, points]) => ({ count: Number(count), points })).sort((a, b) => a.count - b.count);
 const COUNTS = odds.map((o) => o.count);

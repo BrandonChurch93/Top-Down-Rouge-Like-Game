@@ -160,15 +160,26 @@ export function venomSpray(): BreakerSignature {
         const n = ctx.data.number;
         const tick = state.clock.tick;
         const cls = classOf(ctx.data.word('scorpion.spray_class'));
+        const fillS = n('scorpion.spray_tell_s') + now.extraTellS;
+        const shapes = sprayLines(ctx, { x: own.x, y: own.y }, boss.pos);
+        own.lines = [];
+        // PICK (ENEMIES-bosses.md l.144 "Every tell leaves a way out the player can see ... The way-out
+        // check (lead ruling LR29), run once at the moment the tell locks", whose swap "for its role's plain
+        // attack" names nothing for lines told in a recovery; LA4-scorched-wastes.md l.44 "never places a
+        // bolt through the body's flank without a 2.1 L reachable wedge (LR29, LR471 (8) point 1)"): the
+        // eight lines are checked as one mark on the tick they lock, from the knight's place, over their
+        // fill less boss_reach_margin_s. Where no place that counts is in his reach no line is told, and
+        // the Scorpion unpins in card B2's own recovery (l.43). To undo: drop the check, and the lines are
+        // told wherever he stands.
+        if (!now.wayOut(state.rider.pos, fillS, shapes)) return;
         // The first loop's longer tell is every tell's of that loop (ENEMIES-bosses.md l.160); the fill is
         // never shorter than the card's (l.44).
         own.from = tick;
-        own.liveAt = tick + ctx.ticks(n('scorpion.spray_tell_s') + now.extraTellS);
+        own.liveAt = tick + ctx.ticks(fillS);
         const fire = Math.max(1, ctx.ticks(n('scorpion.spray_strike_s')));
         own.endAt = own.liveAt + fire;
-        own.lines = [];
         let group = -1;
-        for (const shape of sprayLines(ctx, { x: own.x, y: own.y }, boss.pos)) {
+        for (const shape of shapes) {
           const h = addHazard(state, {
             ownerId: boss.id, owner: 'boss', attack: NAME, class: cls, phase: 'tell', shape,
             liveAt: own.liveAt, endAt: own.endAt, once: false, raw: now.raw(cls), own: {},

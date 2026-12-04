@@ -2,6 +2,512 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## BUILD-55 point 5: the gathered list of the untargetable states, whole (Dec 4, 2026)
+
+Written at 10:50 MT (24-hour clock, read at the writing). A list for the manager's ruling; no code, no test. Every line of an owner is STATED by that owner (read, not run) and gathered here; what I read myself says so.
+
+THE ONE GATE, read by me on 27b7a12b (STATED): every hit of a weapon and every tick of a status goes through `enemies.damage` (my frame calls nothing else: frame.ts l.613, l.675, l.701), and its first line (src/sim/enemies/index.ts l.2039) gives back `{ dealt: 0, killed: false }` for a body that is gone or not targetable BEFORE it hands a boss's body to `boss.damage` (l.2040). So in EVERY state below a tick of a Bleed or a Burn deals nothing today, sends no enemyHit and kills nothing, and it is lost, not deferred; the status's own time runs on in my frame (tickStatuses passes by a body gone or at 0 health alone). THE CONTRACT SAYS SO IN WORDS: src/sim/contract/types.ts l.667 to l.669 (contract 3, E12): "while a body is untargetable the timers of a status that stands on it run on, a tick of it deals nothing (enemies.damage turns it away), and a push or a root asked of it is dropped". The overturn moves those words (A's file).
+
+THE STATES:
+1. The Burrower under the soil, regular and elite (D; burrower.ts l.263, l.292): THE OVERTURN'S SCOPE.
+2. A body that is gone (D): no tick is sent at all.
+3. The Chime Caller's planted part outside its tell (D2's; elites/play.ts l.763).
+4. A boss role's body UNDER GROUND in a beat (J2; beat.ts l.465, up again l.453): from the beat's lock through its tell; any of the five roles can ride it, by a signature's word.
+5. The Marksman's UNSEEN LEAP (J2; marksman.ts l.913, back l.73): from the leap's first tick to its end.
+6. The Skylord OUT OF THE VIEW (J2; skylord.ts l.986, back l.1179): through the Swoop's and the Cross Swoop's wind-up; aloft in the view he is a target.
+7. A role's PARTS outside their own time (J2; role.ts l.1322, l.1332): the Warlord's standard and bell, the Skylord's hot slab, the Bombardier's; born not targetable, a target only while the role says so.
+8. A boss's body that is leaving (J; boss/index.ts l.2918 a role's parts as the fight clears, l.2969 a Runner that got away, l.3082 the last boss dead and gone).
+9. A lord, four states (L1; lords/frame.ts): the entrance 'warning' (l.698, l.1691); a phase break, twice a fight (l.1447); dying, health 0 (l.1459); a card's own shield, today the Winter Sovereign's F3 wait alone (l.1060; sovereign.ts l.487).
+
+NOT UNTARGETABLE (so a tick pays today): a Breaker or a giant alive, in its entry as in its fight (J: targetable from its birth, l.527; in the warning it has no body); a body in its arrival grace, a child in its birth grace, a Flier aloft, a crow in its sweep (D); the Runner's kit has no such state of its own, and its escape clock counts only ticks on which its body is targetable (J2; runner.ts l.1178).
+
+BESIDE THE LIST, said by L1: at a lord's gate the lords' frame cancels its own tells, marks, helpers and props but not the Burn or Bleed my frame keeps on the body (the plan's l.38, "cancel every ... old-phase damage over time on the lord", is not done); L1 asks whether I want an event or a call for it. NOT ANSWERED by me: it is a rule of the plan to rule, not a line of this list.
+
+NOT MEASURED by anyone in this list: no test plays a Bleed or a Burn on a body in states 3 to 9. MEASURED by me earlier for state 1 alone (the section below: two rides, 12,073 and 11,105 ticks under ground, no hit and no kill).
+
+## The gates' main c4e49921 merged: the final of the point 9 rev (Dec 4, 2026)
+
+Written at 10:41 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. No PICK new. No code and no test of mine changed over b5b0b3a8: the merge is 27b7a12bff7042fb15fd2adfe09ecfa1f7a4df45 (parents ec5886e3 and origin/main c4e49921194f085fe13acf34129f40f56903ac34; it merged by itself, 43 paths of main, none of my folders).
+
+MEASURED on 27b7a12b, 10:30 AM to 10:38 AM MT, alone on this machine (nothing beside it but the shell's own wait):
+- `RIDE_FACTS=/tmp/f10.txt npx vitest run tests/sim/weapons`: exit 0, 61 files passed of 61, 1,414 tests passed, 1 skipped, 435.85 s.
+- `npx tsc --noEmit`: exit 0.
+- The 30 lines of the rides' facts, sorted: identical (`diff`) to those of b5b0b3a8's whole run and of the walls' main: no real ride of the weapons' tests moves with the gates or with the mend.
+
+DOES IT MOVE A STORED RIDE: YES, TWO, as on b5b0b3a8. MEASURED on 27b7a12b, 10:38 AM to 10:40 AM MT, alone (`node tools/replay.mjs judged/la1-1-none-seed-20261203-phone-upright.json judged/la1-1-none-seed-20261203-wide.json`, plain, once each): both FAIL at checkpoint 124 of 126 (world tick 37,425: recorded 7ee1961d46fd0d5d, played 69c5742a3504ad48; world tick 37,430: recorded d89b73ba9315469f, played a11d6567cd881c34), the same hashes as on b5b0b3a8. The other seven were not played again on this union (on b5b0b3a8 they were equal). STATED: the lead's count on c4e49921 without my rev is 9 of 9.
+
+NOT RUN on this union: the whole `npm test`, `npm run build`, the nine replays in full (the lead's mail of 10:30 AM asks tsc and the quick list of an owner). The whole run of the code is the one on b5b0b3a8 in the section below, with its one time-limit red.
+
+THE KIT'S ICON TEST in my clone, for the lead's ruling (not mine, nothing of it touched): tests/world/kit/ui_kit.icon.test.ts "the kit ships the web's files byte for byte under icon/", alone on 27b7a12b, 10:40 AM MT: red three times at vitest's own 5,000 ms (5,674 ms, 5,424 ms, and 5,680 ms with dist/ moved out of the clone, so the built dist/ is NOT the cause: my guess in the section below is withdrawn). A `git rev-parse` of a blob takes the same time in my clone and in the scratch tree where the test is green in 1.4 s (0.03 s a call in both). Cause UNKNOWN.
+
+NOT DONE: as the section below, and a whole run on this union.
+
+## BUILD-53 points 9 and 7 (b), (d); the Burrower's throw; the search for throws; LA6.5 seed 3 without an end (Dec 4, 2026)
+
+Written at 10:18 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved. No PICK new.
+
+### The revs of this section (all on agent/weapons, over the pushed 9f94b697)
+
+- 25a4a9e3: merge of the walls' main 878347f4. b85fdabe: merge of origin/main 5a9039bf (BUILD-47 to 52, addenda 022 and 023; 9 files, docs only, no code of src).
+- 021eca15 RED FIRST (tests only), 33a08422 the mend and the keeping tests of 7 (b), b5b0b3a8 the tests at 0 of 7 (d). This report's commit is the tip.
+
+### BUILD-53 point 9: the Blightborn spread goes off at a true death alone
+
+The plan: game-plan/BALANCE-build.md l.163 ("On death of a truly Rotted enemy in range ... No direct burst or kill-equivalent proc"). As built before: every kill effect of a boss or a giant (one a health step, boss_kill_proc_every_share) was a line of the kill list, and Blight stage 3 spread at each.
+
+- RED FIRST, MEASURED on 021eca15 (`npx vitest run tests/sim/weapons/mutation.test.ts`): 2 failed, 2 passed of the four new tests; the reds are "a Rotted boss / giant that loses a step of its health and lives spreads no Rot" (`AssertionError: expected [ { until: 230, bonus: 0.1, ... } ] to deeply equal []`); the two "... own death spreads once" were green before and stay.
+- THE MEND (33a08422): src/sim/weapons/frame.ts, `Kill` gains `died` (true on the one line of a body's kill effects that is its own death; `noteKills`); src/sim/weapons/mutation.ts, Blight stage 3 passes by a line that is no death. The Halo reads the count of the lines alone and is not moved (STATED: it is the only other reader of the kill list). The Censer, the Curse and every weapon that reads killEffects are not touched.
+- WHICH STORED RIDES MOVE: MEASURED.
+  - The 30 real rides of the weapons' own tests (their facts, `RIDE_FACTS`, sorted): NONE moves; the 30 lines of this rev's whole run are identical (`diff`) to those of the walls' main (25a4a9e3).
+  - The 9 stored replays (`npm run replay`): TWO MOVE, both judged plays of Dec 3: judged/la1-1-none-seed-20261203-phone-upright.json (checkpoints 1 to 123 of 126 equal; checkpoint 124, world tick 37,425: recorded hash 7ee1961d46fd0d5d, played 69c5742a3504ad48) and judged/la1-1-none-seed-20261203-wide.json (checkpoint 124 of 126, world tick 37,430: recorded d89b73ba9315469f, played a11d6567cd881c34). The other 7 (replays/ 3, judged/ of Dec 2 4) are equal at every checkpoint, twice, at 30, 60 and 120 pictures a second. On the walls' main's tree (25a4a9e3, scratch) the same two pass, 126 of 126 each (`node tools/replay.mjs <the two files>`, 10:15 AM to 10:16 AM MT), and the only lines of src between that tree and this rev are the mend's (frame.ts 13, mutation.ts 5; `git diff --stat b85fdabe HEAD -- src`): so it is the mend that moves them. STATED, not looked into tick by tick: which boss's step it is in those two plays. The two files are not mine; I did not touch them.
+  - The riders' stored tables (bots/out) and the play proof: NOT RUN (no order names them).
+
+### BUILD-53 point 7
+
+- (b) UNDER GROUND NOTHING NEW ROOTS IT: does a snare spring today on a body under ground? NO (STATED, then kept by tests). A snare's trigger (src/sim/weapons/iron_snares.ts l.150), its snap (l.79) and the Maw's pull (l.101) all read `foes` (frame.ts l.302: not gone and targetable); a body under ground is not targetable. Three keeping tests, green from the start (tests/sim/weapons/iron_snares.test.ts): a body not targetable springs no snare though it lies on it for the whole cooldown; a snare another foe springs hits, roots and bleeds no body in its snap that is not targetable; the Maw: no jaw springs under such a body, and a jaw another foe springs bites, roots and pulls none (one inside the snap, one past the snap inside the pull radius).
+- (d) A SHARE OF 0 IS LAWFUL, place by place:
+  - the push at the enemies' share of 0 (frame.ts `push`, `if (share <= 0) return`): tested before (tests/sim/weapons/push_share.test.ts, "a planted tell or strike ... takes no push at all").
+  - the Maw's pull (a push toward the jaw): NEW test at the share 0 (iron_snares.test.ts, "the pull on a body whose share of a push is 0"): bitten, never asked to move, every number a number.
+  - a Freeze of no length (weapons.freeze with 0 seconds) and a control weakened to the share 0 (frame.ts `freeze`, `addChill` with `Control.share` 0): NEW tests (tests/sim/weapons/share_zero.test.ts): no body stops, none is told frozen, the Chill stacks slow by nothing, every number a number. AS BUILT and not pinned by the tests: a Freeze of no length still starts the Freeze immunity (frame.ts l.952 in freezeFrom, l.978 in freeze).
+  - why 0 cannot reach the others (STATED): `Control.share` in the game is `f` of mutation.ts l.79 to l.82, which is above 0 whenever a mutation acts (a stage above 0 gives S above 0, and mutation_damage_cap is a plan number above 0). The root's share is elite_push_root_share and the Freeze's is boss_freeze_resistance, plan numbers (0.5 each in src/data/settings.json today) with no call of the enemies in between; at 0 the root's and the Freeze's end is the tick itself and nothing reads it as standing (`> now`). No file of mine divides by a share: the one division of a control is by status_chill_slow_per_stack (frame.ts l.1005 to l.1006), a plan number.
+- (a) a root that ends in mid-travel and (c) a Freeze under ground are the Burrower's own clocks (D's module); (e) THE GATE'S HOLE: D holds the one line. NOT DONE by me: no cell of (e) is written in my folders yet beyond the tests above; my cells (the root, the pull, the Freeze and the slows my frame writes, by a behaviour's state) wait for D's list of cells.
+
+### The whole run of this rev
+
+MEASURED on b5b0b3a8 (the code and the tests of this rev; the report's commit over it moves no code), 9:17 AM to 10:14 AM MT, on my clone, one chain (`npm test`, then `npm run build`, then `npm run replay`). Beside it ran only readings of files that take milliseconds (sed, awk, cat, rg, grep on logs, on the stored traces and on two source files, for B's and D's asks) and five mails; no ride, no vitest, no tsc, no build beside it.
+- `npm test`: EXIT 1. plan-values passes, `tsc --noEmit` passes, vitest: 881 files passed of 882, 13,218 tests passed, 1 FAILED, 6 expected fail, 52 skipped, 12 todo (13,289), 1,625.54 s. Of these the weapons' own: 61 files of 61 passed, 1,414 tests passed, 1 skipped.
+- THE ONE RED IS A TIME-LIMIT RED OF ANOTHER OWNER'S TEST, not an assertion: tests/world/kit/ui_kit.icon.test.ts, "the kit ships the web's files byte for byte under icon/ ...", `TestTimeoutError: Test timed out in 5000ms` (9,690 ms in the whole run). It stands on vitest's own 5,000 ms (no limit of its own in the file; T37's rule 1). Run again ALONE on my clone, three times: red at 6,654 ms; red (the time not kept); green at 5,000 ms. On a clean scratch tree of this same sha (dk-w at b5b0b3a8): green at 1,378 ms; on the walls' main's tree: green at 1,267 ms and once more green. So its time hangs on what lies in a clone (mine holds a built dist/ of 103 MB and out/), not on this rev: cause UNKNOWN, the test is the kit's (commit f7715806, KIT 16). I changed nothing of it.
+- `npm run build`: exit 0 (dist/ 3,493 files, 100,199,286 bytes; 0 paths not relative, 0 outside addresses that could be loaded).
+- `npm run replay`: EXIT 1, 7 of 9 equal; the two that move are named under point 9 above.
+
+### The walls' main merged (25a4a9e3), before the code above
+
+MEASURED on 25a4a9e3, 7:18 AM to 7:25 AM MT, alone: `RIDE_FACTS=... npx vitest run tests/sim/weapons`: 60 files passed of 60, 1,404 tests passed, 1 skipped, 448.64 s; `npx tsc --noEmit` exit 0. ONE of the 30 lines of the rides' facts moved with the walls: the fusion Frostfire Maelstrom's real ride with the Curse, `"cleared":38` became `"cleared":39`. The other 29 are identical to WEAPONS 14's.
+
+### The Burrower's throw (found 7:34 AM MT, mailed to the lead and to D; D mended it: 9d0f94a9 red, 86a146eb mend, bcbf43ea report)
+
+MEASURED on the walls' main (25a4a9e3), 7:26 AM to 8:13 AM MT, rider all, seeds 0 to 3, the evolved Snares carried from tick 0, three shells abreast: of 35 levels, 11 rides threw, all the same way: `Error: The state holds a number that is no number at enemies[N].ai.burrower.bx: NaN`: LA2.5 seeds 0, 2, 3; LA3.5 seed 3; LA4.6 seeds 0, 1, 2; LA5.6 seeds 0 to 3. LA2.5 seed 0 throws at tick 4112: enemy_la2_root_creeper id 237, rooted (rootUntil 4124), under ground. Cause (STATED, D's file): src/sim/enemies/burrower.ts l.268 to l.274 on that tree, a stride of 0 gives a share of 0, and the way is divided by it. With no Snares carried, 2 rides of 2 pass. LA8.6 on that tree: seed 0 alone was written (a death at tick 30047); seeds 1 to 3 NOT RIDDEN: the process ended without a word in its log about 7:53 AM MT, cause UNKNOWN. The sums of those rides (343 fights, the Snares 280,772 of 2,162,324 = 13.0%) are a by-product with the rider all; they are not O1060's measure and close no row (BUILD-48 8).
+
+Asked by the lead and answered by reading (STATED): the one writer of a root (slowMult 0) is frame.ts `root`, called from iron_snares.ts `snap` alone: Iron Snares ranks 1 to 5, the Maw of the Pit (the snap and each bite), the fusion Stormward Snares. A regular takes the whole time, an elite elite_push_root_share of it, a giant, a boss and a boss's part no root (hard_body_control_slow instead). Chill never brings a body to 0 (three stacks become a Freeze, which writes stunUntil). No file of mine reads a body's speed or stride; my divisions by a length are guarded (frame.ts l.1068 to l.1070; rime_glaive.ts l.44, l.98; rune_stones.ts l.183; storm_falcons.ts l.111; longbow.ts l.40).
+
+Statuses under ground, MEASURED 8:17 AM to 8:19 AM MT on bcbf43ea (a scratch test round `weapons.fire`, deleted): LA2.5 seed 0: 169 Burrowers, 12,073 ticks of a body not targetable, no hit and no kill on one; seed 2: 168, 11,105, none. STATED: frame.ts sends a Bleed's or a Burn's tick for every body not gone, and the enemies' `damage` gives `{ dealt: 0, killed: false }` for a body not targetable: under ground a status's time runs on and its ticks pay nothing; the scene draws on enemyHit alone, so a player sees nothing. The lead took this to the manager as a question, "as built".
+
+### The search for throws on the mend (bcbf43ea = main 878347f4 + the gates' c3ccd9b0 + D's mend)
+
+A SEARCH FOR THROWS, named so by the lead; rider all; not O1060's measure, closes no row. MEASURED 7:59 AM to 9:11 AM MT on a scratch worktree never pushed: 35 levels (lands 2 to 8, levels 3, 5, 6, 8, 9), seeds 0 to 3, 140 rides: NO THROW. 123 end clear, 16 end in death, 1 has no end.
+
+End and tick, seeds 0 to 3:
+
+| level | seed 0 | seed 1 | seed 2 | seed 3 |
+|---|---|---|---|---|
+| LA2.3 | clear 40303 | clear 39833 | clear 39977 | clear 40266 |
+| LA2.5 | clear 39870 | clear 40332 | clear 42153 | clear 40119 |
+| LA2.6 | clear 40120 | clear 40563 | clear 40032 | clear 40562 |
+| LA2.8 | clear 41038 | clear 41460 | clear 41843 | clear 41899 |
+| LA2.9 | clear 40826 | clear 40518 | clear 40375 | clear 40990 |
+| LA3.3 | clear 39718 | clear 39763 | clear 41011 | clear 40689 |
+| LA3.5 | clear 40578 | clear 40075 | clear 41594 | clear 40350 |
+| LA3.6 | clear 40536 | clear 40548 | clear 42853 | clear 40551 |
+| LA3.8 | clear 42173 | clear 41305 | clear 42209 | clear 41725 |
+| LA3.9 | clear 41930 | clear 41877 | clear 42970 | clear 41577 |
+| LA4.3 | clear 40422 | clear 39780 | clear 40345 | clear 39700 |
+| LA4.5 | clear 40886 | clear 40587 | clear 42509 | clear 40459 |
+| LA4.6 | clear 40655 | clear 40319 | clear 40280 | clear 41089 |
+| LA4.8 | clear 42042 | clear 41798 | clear 43499 | clear 41896 |
+| LA4.9 | clear 42799 | clear 42357 | clear 44072 | clear 42262 |
+| LA5.3 | clear 40439 | clear 40049 | clear 42232 | clear 40740 |
+| LA5.5 | clear 41173 | clear 39950 | clear 40419 | clear 40412 |
+| LA5.6 | clear 41291 | clear 40593 | clear 43038 | clear 41428 |
+| LA5.8 | clear 42847 | clear 41720 | clear 41136 | clear 41866 |
+| LA5.9 | clear 43930 | clear 43155 | clear 47147 | clear 43359 |
+| LA6.3 | clear 40536 | clear 40676 | clear 41888 | clear 41895 |
+| LA6.5 | clear 41772 | clear 41088 | clear 40579 | NONE 287090 |
+| LA6.6 | clear 41317 | clear 41340 | clear 42011 | clear 40815 |
+| LA6.8 | death 26709 | clear 42257 | death 15051 | death 15383 |
+| LA6.9 | clear 42957 | death 14176 | clear 41835 | death 23477 |
+| LA7.3 | clear 40917 | clear 41068 | clear 41892 | clear 42226 |
+| LA7.5 | clear 42338 | clear 41724 | clear 42052 | clear 41680 |
+| LA7.6 | clear 41563 | clear 41702 | death 24051 | clear 43924 |
+| LA7.8 | clear 44797 | clear 44622 | clear 42588 | clear 43447 |
+| LA7.9 | clear 43328 | death 25430 | death 14249 | death 30045 |
+| LA8.3 | clear 41213 | clear 41173 | clear 41391 | clear 40083 |
+| LA8.5 | clear 42758 | clear 41179 | clear 40845 | clear 41424 |
+| LA8.6 | clear 42406 | clear 41689 | clear 40684 | clear 41895 |
+| LA8.8 | death 27441 | death 28456 | death 15166 | clear 42820 |
+| LA8.9 | death 16224 | death 28573 | death 14778 | death 27677 |
+
+### LA6.5 seed 3 has no end (found 9:00 AM MT; mailed to the lead, to D and to H)
+
+MEASURED on bcbf43ea and, by the lead's order, on trial/tg a736b981 (the four gates' revs, without the Burrower mend): run.end is null at the step guard (tick 287,090) on the first and at tick 60,000 on the second; the same numbers on both. Two things meet:
+
+1. THE RUNNER CANNOT COME TO ITS GATE (main's code; src/sim/boss does not differ by a line between 878347f4 and a736b981, `git diff --stat`). At tick 29,520: the Ashen Tithe-Rider (id 4851, body radius 0.6) rides for the gate's point (-8.823, 8.661) drawn in by its radius, (-8.823, 8.061) (src/sim/boss/runner.ts l.1055 to l.1056). A lawful prop stands there: solid id 1, class medium, circle (-8.708, 6.5) r 1; between its edge and the gate's point lie 1.164 L, the body is 1.2 L wide (way_out_clear_L = 1.16, BALANCE.md l.1085). placeFree at that place is false, freeSpot's goal (-8.844, 8.061) is false too (src/sim/boss/role.ts l.778 to l.785); rideToward (l.792 to l.810) never gives true, own.escaped is never set (runner.ts l.1063 to l.1068). The Runner stands at (-8.24, 8.04) from tick 29,400 for ever: phase "gate", no attack, no escape. The lead ordered the mend of J2.
+2. THE RIDER ALL TURNS ABOUT BEFORE A PHIAL (the riders' mind's). From tick 27,750 he goes 3 ticks at steer (707, 707) and 3 at (-707, -707), between (-13.248, -2.329) and (-13.140, -2.220), later between (-13.199, -2.403) and (-13.090, -2.295). At tick 28,000 his goal is the nearest of 192 loose things: pickup id 11, kind phial, at (-12.432, -1.772), 0.838 L from him, 3.883 L from the ring's middle (ring (-8.823, -0.339) r 9, locked), 8.07 L from the nearest solid. Why no heading of his wins there: UNKNOWN (bots/policy.ts not read past l.436 to l.520).
+
+WHERE THE RIDE PARTS, MEASURED (one line a tick to tick 28,200 on five scratch trees): the walls' main and A's merge (adb53b71) are the same for all 28,200 ticks; B's merge (ccb478aa, of 3e54b684: src/sim/field/index.ts and src/sim/field/solids.ts alone in src) first parts at tick 20,524 (342.1 s), between the fights, along the map's lower wall (y -10.64): identical through tick 20,523 (x -23.383025753600602, 0.0542115 L a tick in x); on main and A the stride in x is 0.0293565 from tick 20,524; on B, D's merge (8b69d201) and the scene's (a736b981) it is 0.0542115 through tick 20,526 (x -23.5456603) and 0.0293565 from tick 20,527. D's and the scene's merges are the same as B's for all 28,200 ticks. On the walls' main the same ride ends clear at tick 41,318 (the Runner killed in 26.5 s, before its escape time). B's line (its own measure with my script, 9:32 AM MT; STATED by me): the test rider's own steer (-383, -924) is sent at tick 20,523 on main and tick 20,526 on its rev; his look ahead reckons a farther slide at main's joint of two wall stretches at x -24. The lead RULED at 9:34 AM MT: no hole, the gates land as tried. H's line (STATED by me): the turning about is the test rider's own reckoning (bots/policy.ts l.646 to l.647 against l.630).
+
+STILL OWED: one more ride of LA6.5 seed 3 on the trial's tree with the Runner's mend merged in scratch, when the lead sends its sha.
+
+### BUILD-55 point 5 (the lead's mail of 9:56 AM MT): statuses under ground are overturned
+
+"A Bleed or a Burn pays each tick as it comes due, under ground as above it"; red first, after the larger trial. NOT DONE yet (the order says after the trial). What stands:
+- To D (10:10 AM MT): no new word on the contract is needed: a tick already says `kind: 'status'` (src/sim/contract/modules.ts l.72 to l.74), and one line of my folder writes it (frame.ts l.1098, dotTick, for a Bleed's and a Burn's tick alone; MEASURED by `rg`). My tickStatuses passes by a body gone or at 0 health alone, so the tick reaches the enemies' damage under ground today (STATED).
+- THE LIST ASKED OF ME (every other untargetable state and what a tick does there today), as the owners sent it (STATED by each, gathered here; the roles' builder's line has not come):
+  - D, the enemies: the Burrower under the soil (burrower.ts l.263, l.292) and a body that is gone; D2's: the Chime Caller's planted part outside its tell (elites/play.ts l.763). Arrival grace, birth grace, a Flier aloft, a crow in its sweep: targetable. A tick there today: enemies.damage gives { dealt: 0, killed: false } for any hit on a body not targetable; the status's time runs on.
+  - J, the bosses (src/sim/boss/index.ts at ec6a244a): a living Breaker or giant is never untargetable (true from l.527 through entry and fight; no body in the warning); false only on a body leaving (l.2918, l.2969, l.3082). boss.damage does not read targetable (l.3467 to l.3469): a tick is paid in the entry as in the fight.
+  - L1, the lords (src/sim/boss/lords/frame.ts): four states: the entrance 'warning' (l.698, l.1691), a phase break (l.1447), dying (l.1459), a card's own shield (l.1060; sovereign.ts l.487). A tick in each today: { dealt: 0, killed: false }, lost, not deferred. The frame does not cancel my Burn or Bleed at a gate (the plan's l.38 "cancel every ... old-phase damage over time on the lord" is not done; L1 asks whether I want an event or a call for it).
+  - the five roles (in the air, under ground, a Runner's escape): the roles' builder's, NOT YET RECEIVED.
+
+### FAULTS OF MY OWN in this stretch
+
+- My 8:09 AM mail said a status "pays" under ground; it does not (corrected 8:19 AM, the lead's point withdrawn). A first count behind it (13 hits, 4 kills, the bodies read before the step) was wrong and is thrown away.
+- A probe on trial/tg called the rider's `decide` a second time each tick and so moved the ride; its numbers are thrown away and used nowhere.
+- My 9:12 AM mail named "(-13.09, -2.17)" as one of the two places the knight goes between; that place was not measured (corrected at 9:14 and 9:17 AM).
+- My 9:17 AM mail said "35 of 35 levels, 140 rides, no throw, 139 end" before I had counted the output; counted a minute later, it holds (the table above).
+- My 9:17 AM mail said "on B he rides on": wrong. On B's merge the stride falls too, three ticks later (corrected to the lead and to B at 9:27 and 9:28 AM, from the stored traces).
+- The second of my three runs alone of the kit's icon test: I did not keep its time.
+
+### NOT DONE
+
+- BUILD-53 7 (e): no cell of the gate's hole is written by me yet (D holds the one line); 7 (a) and (c) are the Burrower's.
+- O19 waits on the lead's eye; O1060 waits for the rider who chases (BUILD-48 8).
+- BUILD-55 point 5: the reds for a Bleed and a Burn under ground and the gathered list's last line (the roles').
+- The ride of LA6.5 seed 3 on the Runner's mend.
+- A whole run that is green: this rev's is red by the one time-limit red above. The two judged replays that the mend moves are not recorded again (not mine).
+
+## BUILD-46 item 13, the four rides of LA7.7 that ended in death: the level, not my stand-in start (Dec 4, 2026)
+
+Written at 04:52 MT (24-hour clock, read at the writing). The manager's ASK (work/manager/BUILD-46.md l.46): "one line on the four rides of level 7 of land 7 that ended in death, whether the stand-in start or the level, when the riders' table has it". A measure, report only; no code, no test, nothing tuned. Main 0062a2f9 (BUILD-43 to 46 laid, four files of work/manager/ over 20f1bbd5) is merged: b5517fd2.
+
+MEASURED on b5517fd2 (t38 landed), 4:48 AM to 4:51 AM MT, the scratch ride file with one line more (`MAW_CARRY=0` leaves the weapons' module as the riders build it, so the knight carries no Snares: the riders' own start, `riderStart('all', ...)` of bots/riders.ts, steered by `decide` and `makeMind` as before); the file untracked and removed after, `git status --short` empty. Two runs side by side, no whole run beside them:
+- `MAW_CARRY=0 MAW_LEVEL=LA7.7 MAW_RIDERS=all MAW_SEEDS=0,1,2,3`: 4 of 4 rides to their end without a throw; ALL FOUR END IN DEATH, at 261 s, 253 s, 243 s and 260 s (seeds 0 to 3), each inside the first boss's fight, the Death's-Head Moth (from 213 s; the Moth at 5928 life had taken 2397, 3421, 1894 and 3220).
+- the same with my stand-in (the Snares evolved from tick 0), on this main: seed 0 clears at 724 s; seed 1 dies at 244 s; seed 2 dies at 731 s; seed 3 dies at 241 s. On t37's main (the section below) the four were 256, 244, 235 and 372 s, all deaths: t38 moved these rides, as a landing with the riders' and the field's revs may.
+
+So: it is the level as the rider `all` rides it, not the stand-in. The stand-in start is the kinder of the two (it carries one weapon more), and without it the rider dies in the Moth's fight in four seeds of four.
+
+STATED: the riders' table of the levels (bots/out/levels.md l.81, LA7.7 "clear at 10:00") is ridden by the test rider `kept-alive`, whose health no hit takes under its floor (the same file, l.3), so it cannot say whether the rider `all` lives through LA7.7; whether M5's table rides LA7.7 at all I did not read. The window is the first ride's (firstRideStart's view). UNKNOWN: what in the Moth's fight kills him; that read is the riders' and the boss's.
+
+The helper (C2) asked at 4:47 AM MT, by the lead's word, for the scratch file and the list of the 11 fights with no Snare damage: both sent at 04:47 MT, the 11 confirmed from the rides' own output.
+
+## After t38's landing (Dec 4, 2026): main 20f1bbd5 merged, no code of the weapons over it
+
+Written at 04:19 MT (24-hour clock, read at the writing). T38 landed WEAPONS 15, 16 and 17 (fc473b56 is in origin/main 20f1bbd537436b05142e0382ac900c2ad0f3337e, MEASURED by `git merge-base --is-ancestor`). The merge is d30bd886eace8906d08c833b9119463bc17b7839; `git diff --stat origin/main` on it names one file, this report (the two measures of the Snares below and this block). No file of src/ or tests/ differs from main.
+
+MEASURED on d30bd886, 4:11 AM to 4:18 AM MT, alone on this machine (nothing beside it):
+- `RIDE_FACTS=/tmp/f38.txt npx vitest run tests/sim/weapons`: exit 0, 60 files passed of 60, 1,404 tests passed, 1 skipped, 464.94 s.
+- The 30 lines of the rides' facts, sorted: identical to WEAPONS 14's (`cmp`), so no real ride of the weapons moved with t38.
+- `npx tsc --noEmit`: exit 0.
+Not run by me on this main: the whole `npm test`, `npm run build`, `npm run replay` (the lead's own counts stand for the landing; I hold no rev over it).
+
+O424: closed with the landing; the line went to the lead at 04:10 MT. O19: waits on the lead's eye after the walls' trial (its word of 3:21 AM MT). O693: not built, by ruling. OPEN OF MINE: nothing that waits on nothing.
+
+## O742, the evolved Iron Snares further: levels 2, 4, 7 of lands 2 to 8 (Dec 4, 2026)
+
+Written at 03:52 MT (24-hour clock, read at the writing). By the lead's yes of 3:21 AM MT ("carry on; say with it which ride and seed each number is from"). A measure for the manager; no rule moved, nothing tuned; this commit holds the report alone. The code under it is e4bf4f72 (the hand-in for t38).
+
+A FAULT OF MY OWN: my line to the lead stamped "3:21 AM MT" was typed; the clock read 03:20 just before and just after it.
+
+Which ride and seed each number is from: every number of this section and of the section below it (7 (f)) is from rides of the rider `all`, seeds 0, 1, 2 and 3 (the riders' own first four), one ride a seed a level, the knight holding `iron_snares` evolved at `rank_cap` from the first tick (my stand-in start, as before). A row of a table by level pools the four seeds' fights of that boss on that level; the two tables "by seed" at the foot give each fight alone, seed by seed, for both sections. No number is from the rider `none`, from a base form, or from another seed.
+
+What was run (MEASURED, 3:20 AM to 3:52 AM MT, on the tree of c015b474 = the code of e4bf4f72 on the landed main 43ae4af6; the scratch ride file its one untracked file, removed after, `git status --short` empty): `MAW_LEVEL=<level> MAW_RIDERS=all MAW_FORM=evolved MAW_SEEDS=0,1,2,3 MAW_OUT=<file> npx vitest run tests/sim/weapons/zz_maw.test.ts`, once a level, for levels 2, 4 and 7 of lands 2 to 8: 21 levels, 84 of 84 tests passed (every ride to its end without a throw), three abreast; no whole run stood beside them.
+
+How the 84 rides ended: 78 cleared, 6 ended in death: all four of LA7.7 (at 256 s, 244 s, 235 s, 372 s, seeds 0 to 3) and two of LA8.7 (seed 1 at 724 s, seed 3 at 493 s). With my start, so no number of the riders' table; said because it was seen. One ride (LA5.2, seed 2) fused the Snares away before its second boss: that fight is left out. 214 fights are counted.
+
+Pooled:
+
+| Fights | Count | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|
+| these 21 levels | 214 | 11 | 139919 of 1137523 | 12.3% | 27.4 | 23.9 | 1492 | 3.7% | 15.8% | 80.5% |
+| these 21: the first fight of a level | 84 | 0 | 60186 of 284192 | 21.2% | 32.9 | 21.8 | 657 | 4.2% | 18.6% | 77.2% |
+| these 21: later fights | 130 | 11 | 79733 of 853331 | 9.3% | 24.3 | 25.2 | 835 | 3.4% | 14.2% | 82.3% |
+| all 43 levels of this section and 7 (f) | 434 | 15 | 318637 of 2992655 | 10.6% | 27.3 | 26.9 | 3206 | 4.0% | 17.2% | 78.7% |
+
+Over the whole ride (the 83 rides of these 21 levels that held the Maw at the end): 9,880,304 of 33,459,494 damage, 29.5%.
+
+What it says:
+- The same size again: 27.4 a second on a boss over these 21 levels (22 levels of 7 (f): 27.2; LA1.1: 25 to 28).
+- One fight the Maw does not meet: the second boss of a seventh level. The Gold Thief on a Sand Strider (LA4.7), the Draugr Sled Robber (LA5.7) and the Ashen Tithe Rider (LA6.7) hold 7 of the 11 fights with no Snare damage (LA4.7 seeds 0, 1, 3; LA5.7 seeds 0, 1, 3; LA6.7 seed 0): 3.5, 9.0 and 6.0 a second pooled, and the body is farther than every jaw 96.5%, 92.0% and 95.4% of its fight. In those fights it takes little from any weapon (LA4.7: 971, 1054, 7177 and 323 by all; LA5.7 seed 3: 0 by all) and its last stage is `gone`: it reads as a runner that leaves. STATED from the numbers; I did not read its card. On LA4.2 the same Gold Thief is fought as any boss (20.9 a second, 16.7%, no fight with none). The Fox Plunder Rider of land 1 read the same way in 7 (f) (9.4 and 11.2 a second). A body that flees the knight does not cross jaws laid round him; the plan's check row is for a boss "in reach". Whether that is wanted is the manager's; nothing is changed.
+- The other 4 fights with none, one each: the Drowned Bell Captain (LA3.4, seed 2), the Sand Khan of the Jackals (LA4.4, seed 1), the Mammoth Bull (LA5.2, seed 1), the Twin Forge Wardens (LA6.4, seed 1).
+- Highest: the Death's-Head Moth of LA7.4 (57.1 a second), the Giant Marsh Leech of LA3.2 (49.6), the Crag Wyvern Matriarch of LA5.4 (49.1).
+
+By level and boss (pooled over seeds 0 to 3; in brackets the median and the least to the most of the four fights):
+
+| Level | Boss | Fights | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA2.2 | giant_briar_thrall | 4 | 0 | 935 of 8112 | 11.5% (12.5; 5.9 to 15.3) | 25.8 (27.2; 11.9 to 43.7) | 9.1 | 17 | 3.9% | 26.4% | 69.7% |
+| LA2.2 | hollow_sentinel | 4 | 0 | 1550 of 20532 | 7.5% (6.6; 4.6 to 12.4) | 27.2 (24.0; 18.2 to 43.3) | 14.2 | 12 | 2.6% | 18.3% | 78.9% |
+| LA2.4 | giant_barkskin_treant | 4 | 0 | 1825 of 8949 | 20.4% (23.6; 6.8 to 27.8) | 35.0 (36.1; 15.8 to 49.3) | 13.0 | 14 | 5.2% | 35.3% | 59.5% |
+| LA2.4 | hollowmoon_owl | 4 | 0 | 2945 of 16789 | 17.5% (13.5; 7.7 to 35.4) | 46.9 (36.8; 18.3 to 104.3) | 15.7 | 28 | 6.1% | 18.6% | 75.5% |
+| LA2.4 | briar_huntmistress | 4 | 0 | 1948 of 23550 | 8.3% (8.1; 6.0 to 10.9) | 27.2 (28.1; 19.7 to 36.1) | 17.9 | 16 | 3.8% | 8.4% | 87.8% |
+| LA2.7 | hollow_sentinel | 4 | 0 | 2568 of 12872 | 20.0% (14.2; 11.6 to 39.8) | 30.3 (22.7; 18.4 to 55.9) | 21.2 | 24 | 3.7% | 16.2% | 80.0% |
+| LA2.7 | reliquary_hart | 4 | 0 | 2936 of 23070 | 12.7% (9.7; 6.3 to 24.1) | 21.5 (17.9; 9.4 to 38.2) | 34.1 | 25 | 2.1% | 15.8% | 82.2% |
+| LA2.7 | hollowmoon_owl | 4 | 0 | 3408 of 33788 | 10.1% (10.7; 4.7 to 14.3) | 34.1 (36.0; 16.2 to 47.4) | 25.0 | 43 | 6.5% | 17.6% | 76.1% |
+| LA3.2 | giant_marsh_leech | 4 | 0 | 1805 of 8800 | 20.5% (19.7; 15.5 to 27.1) | 49.6 (44.3; 39.7 to 72.8) | 9.1 | 17 | 3.0% | 17.9% | 79.4% |
+| LA3.2 | bloodfen_mosquito_queen | 4 | 0 | 1978 of 22198 | 8.9% (7.8; 6.5 to 13.5) | 27.7 (24.2; 19.4 to 45.8) | 17.8 | 25 | 4.1% | 13.6% | 82.2% |
+| LA3.4 | giant_mire_troll | 4 | 0 | 1849 of 9753 | 19.0% (20.1; 12.5 to 23.1) | 33.1 (35.2; 24.6 to 36.2) | 14.0 | 16 | 4.8% | 14.7% | 80.6% |
+| LA3.4 | drowned_bell_captain | 4 | 1 | 1005 of 18356 | 5.5% (5.6; 0.0 to 10.7) | 12.5 (14.4; 0.0 to 28.3) | 20.1 | 22 | 2.4% | 20.0% | 77.4% |
+| LA3.4 | marsh_gas_ferryman | 4 | 0 | 2110 of 23772 | 8.9% (8.4; 7.2 to 11.3) | 26.9 (25.0; 20.3 to 42.4) | 19.6 | 16 | 5.4% | 6.1% | 88.4% |
+| LA3.7 | bloodfen_mosquito_queen | 4 | 0 | 4450 of 14092 | 31.6% (33.4; 18.3 to 41.2) | 45.4 (44.3; 33.0 to 62.5) | 24.5 | 49 | 5.2% | 14.8% | 79.9% |
+| LA3.7 | toadback_smuggler | 4 | 0 | 2328 of 25575 | 9.1% (8.8; 5.9 to 12.9) | 17.6 (16.3; 11.7 to 26.9) | 33.0 | 17 | 1.6% | 18.3% | 80.0% |
+| LA3.7 | drowned_colossus | 4 | 0 | 3385 of 36850 | 9.2% (9.9; 4.7 to 12.1) | 38.4 (41.3; 23.5 to 47.0) | 22.1 | 24 | 2.0% | 18.5% | 79.6% |
+| LA4.2 | gold_thief_on_a_sand_strider | 4 | 0 | 1985 of 11864 | 16.7% (17.1; 11.3 to 21.4) | 20.9 (21.3; 14.9 to 27.1) | 23.7 | 21 | 4.1% | 14.2% | 81.6% |
+| LA4.2 | giant_sand_skitterer | 4 | 0 | 1083 of 19220 | 5.6% (5.5; 3.0 to 8.6) | 21.9 (21.5; 13.3 to 35.0) | 12.4 | 14 | 3.0% | 32.6% | 64.6% |
+| LA4.4 | giant_sandstone_golem | 4 | 0 | 1655 of 10596 | 15.6% (14.5; 12.9 to 20.6) | 23.6 (22.3; 16.9 to 36.6) | 17.5 | 14 | 2.1% | 24.0% | 73.9% |
+| LA4.4 | sand_khan_of_the_jackals | 4 | 1 | 1461 of 19864 | 7.4% (7.1; 0.0 to 15.2) | 18.8 (19.2; 0.0 to 42.4) | 19.4 | 22 | 1.2% | 13.1% | 85.7% |
+| LA4.4 | giant_dune_scorpion | 4 | 0 | 1352 of 27812 | 4.9% (4.3; 3.3 to 7.6) | 20.9 (18.3; 13.7 to 34.4) | 16.2 | 11 | 1.7% | 19.3% | 78.8% |
+| LA4.7 | great_roc | 4 | 0 | 5293 of 19136 | 27.7% (28.6; 18.4 to 35.1) | 45.6 (46.9; 34.5 to 53.4) | 29.0 | 64 | 4.7% | 28.3% | 67.1% |
+| LA4.7 | gold_thief_on_a_sand_strider | 4 | 3 | 468 of 9525 | 4.9% (0.0; 0.0 to 6.5) | 3.5 (0.0; 0.0 to 13.6) | 33.6 | 4 | 1.0% | 2.5% | 96.5% |
+| LA4.7 | jackal_sun_archer | 4 | 0 | 2827 of 40188 | 7.0% (7.8; 2.5 to 10.0) | 27.3 (26.5; 10.0 to 51.6) | 25.9 | 20 | 3.3% | 10.9% | 85.8% |
+| LA5.2 | giant_snow_stalker | 4 | 0 | 1504 of 10184 | 14.8% (14.3; 10.8 to 19.7) | 30.4 (26.8; 23.7 to 47.4) | 12.4 | 13 | 2.6% | 27.7% | 69.4% |
+| LA5.2 | mammoth_bull | 3 | 1 | 929 of 19332 | 4.8% (3.7; 0.0 to 10.7) | 13.3 (8.7; 0.0 to 34.9) | 23.4 | 12 | 3.0% | 11.1% | 85.9% |
+| LA5.4 | giant_glacial_ram | 4 | 0 | 2854 of 11366 | 25.1% (29.4; 8.4 to 33.1) | 45.2 (52.4; 15.4 to 64.1) | 15.8 | 24 | 6.7% | 23.0% | 70.4% |
+| LA5.4 | crag_wyvern_matriarch | 4 | 0 | 3386 of 21372 | 15.8% (15.1; 11.3 to 21.8) | 49.1 (44.9; 31.1 to 85.8) | 17.3 | 35 | 2.9% | 21.3% | 75.9% |
+| LA5.4 | frostbow_draugr | 4 | 0 | 1939 of 29884 | 6.5% (7.5; 2.0 to 8.9) | 22.9 (26.3; 8.1 to 28.1) | 21.2 | 15 | 3.8% | 12.6% | 83.4% |
+| LA5.7 | frostbow_draugr | 4 | 0 | 3584 of 20664 | 17.3% (17.5; 9.6 to 24.8) | 20.1 (19.4; 12.0 to 30.7) | 44.5 | 29 | 3.5% | 4.6% | 91.8% |
+| LA5.7 | draugr_sled_robber | 4 | 3 | 1294 of 9963 | 13.0% (0.0; 0.0 to 19.8) | 9.0 (0.0; 0.0 to 33.0) | 35.8 | 12 | 1.0% | 6.9% | 92.0% |
+| LA5.7 | mammoth_bull | 4 | 0 | 2712 of 43392 | 6.3% (7.3; 1.2 to 9.2) | 17.6 (20.5; 3.3 to 27.0) | 38.5 | 32 | 3.1% | 21.7% | 75.1% |
+| LA6.2 | giant_ash_thrall | 4 | 0 | 1827 of 10872 | 16.8% (16.7; 11.0 to 22.8) | 35.9 (36.6; 23.6 to 51.1) | 12.7 | 18 | 3.7% | 24.2% | 72.1% |
+| LA6.2 | ruin_arbalester | 4 | 0 | 1620 of 27468 | 5.9% (4.6; 1.5 to 12.8) | 12.6 (16.8; 1.4 to 42.2) | 32.2 | 15 | 2.0% | 3.7% | 94.3% |
+| LA6.4 | giant_iron_juggernaut | 4 | 0 | 2610 of 12170 | 21.4% (18.8; 15.8 to 32.4) | 40.5 (40.1; 28.2 to 52.3) | 16.1 | 29 | 5.1% | 11.2% | 83.7% |
+| LA6.4 | ember_wyrm | 4 | 0 | 3238 of 22884 | 14.1% (14.5; 9.0 to 18.7) | 46.9 (46.4; 27.0 to 74.9) | 17.3 | 33 | 6.7% | 17.2% | 76.3% |
+| LA6.4 | twin_forge_wardens | 4 | 1 | 1893 of 29152 | 6.5% (8.0; 0.0 to 10.2) | 24.3 (30.9; 0.0 to 44.0) | 19.5 | 14 | 4.6% | 12.3% | 82.8% |
+| LA6.7 | twin_forge_wardens | 4 | 0 | 5159 of 19824 | 26.0% (25.8; 21.8 to 31.1) | 32.4 (35.3; 24.2 to 38.4) | 39.8 | 53 | 4.2% | 17.0% | 78.7% |
+| LA6.7 | ashen_tithe_rider | 4 | 1 | 809 of 10249 | 7.9% (7.3; 0.0 to 33.3) | 6.0 (5.8; 0.0 to 12.0) | 33.5 | 7 | 0.5% | 4.1% | 95.4% |
+| LA6.7 | basalt_behemoth | 4 | 0 | 3759 of 46592 | 8.1% (6.5; 3.8 to 15.5) | 28.8 (28.1; 17.1 to 35.2) | 32.6 | 34 | 2.1% | 14.0% | 83.8% |
+| LA7.2 | giant_gloam_hound | 4 | 0 | 2073 of 11528 | 18.0% (18.5; 9.8 to 25.3) | 42.9 (51.4; 18.8 to 57.6) | 12.1 | 17 | 6.2% | 15.7% | 78.1% |
+| LA7.2 | briar_boggart | 4 | 0 | 1945 of 29272 | 6.6% (7.6; 2.7 to 8.6) | 26.2 (25.8; 15.9 to 35.9) | 18.5 | 14 | 2.0% | 38.2% | 59.9% |
+| LA7.4 | giant_blackthorn_knight | 4 | 0 | 1589 of 13008 | 12.2% (11.1; 7.4 to 19.2) | 22.6 (22.0; 14.2 to 32.1) | 17.6 | 12 | 3.7% | 20.7% | 75.5% |
+| LA7.4 | hollow_herald | 4 | 0 | 2838 of 24392 | 11.6% (13.3; 2.0 to 18.0) | 20.0 (26.8; 2.8 to 41.4) | 35.4 | 60 | 3.5% | 19.1% | 77.4% |
+| LA7.4 | deaths_head_moth | 4 | 0 | 5326 of 34148 | 15.6% (16.2; 10.6 to 19.3) | 57.1 (58.0; 46.8 to 64.1) | 23.3 | 48 | 7.2% | 17.9% | 74.6% |
+| LA7.7 | deaths_head_moth | 4 | 0 | 5897 of 19134 | 30.8% (30.5; 25.3 to 38.9) | 41.6 (40.2; 32.2 to 53.8) | 35.4 | 74 | 5.1% | 23.6% | 71.3% |
+| LA8.2 | giant_dawn_lancer | 4 | 0 | 2281 of 12220 | 18.7% (19.1; 10.0 to 26.4) | 41.5 (38.4; 23.1 to 71.0) | 13.7 | 23 | 2.9% | 15.1% | 82.0% |
+| LA8.2 | arbiter_of_rays | 4 | 0 | 2784 of 31020 | 9.0% (9.2; 5.1 to 12.4) | 25.9 (23.9; 19.8 to 35.4) | 26.8 | 20 | 3.9% | 10.4% | 85.8% |
+| LA8.4 | giant_marble_acolyte | 4 | 0 | 2980 of 13812 | 21.6% (22.2; 12.9 to 29.1) | 33.9 (34.1; 26.3 to 39.8) | 22.0 | 46 | 3.9% | 23.5% | 72.6% |
+| LA8.4 | smoke_chain_bearer | 4 | 0 | 2009 of 24307 | 8.3% (7.3; 2.3 to 17.1) | 18.4 (15.5; 5.3 to 37.6) | 27.3 | 24 | 3.8% | 4.0% | 91.9% |
+| LA8.4 | hierarch_of_the_host | 4 | 0 | 3840 of 36232 | 10.6% (9.3; 3.3 to 20.4) | 30.0 (29.2; 13.3 to 40.0) | 32.0 | 56 | 4.9% | 9.5% | 85.5% |
+| LA8.7 | hierarch_of_the_host | 4 | 0 | 5463 of 25236 | 21.6% (22.9; 15.3 to 25.6) | 25.0 (24.8; 18.6 to 32.7) | 54.6 | 83 | 4.3% | 17.7% | 78.1% |
+| LA8.7 | treasury_chariot | 4 | 0 | 2789 of 18081 | 15.4% (11.9; 5.1 to 18.7) | 23.4 (18.2; 2.5 to 45.9) | 29.8 | 24 | 1.9% | 19.0% | 79.0% |
+| LA8.7 | seraph_of_the_long_watch | 3 | 0 | 5839 of 34502 | 16.9% (17.0; 16.2 to 18.0) | 42.1 (42.3; 38.7 to 48.5) | 46.2 | 81 | 11.1% | 18.8% | 70.1% |
+
+By seed, these 21 levels (rider `all`; a cell: the Snares' damage of all damage on the boss, and the fight's length):
+
+| Level | Boss | Seed by seed |
+|---|---|---|
+| LA2.2 | giant_briar_thrall | seed 0: 258 of 2028 in 11.3 s; seed 1: 310 of 2028 in 7.1 s; seed 2: 247 of 2028 in 7.8 s; seed 3: 120 of 2028 in 10.1 s |
+| LA2.2 | hollow_sentinel | seed 0: 359 of 5133 in 12.7 s; seed 1: 238 of 5133 in 12.1 s; seed 2: 637 of 5133 in 14.7 s; seed 3: 316 of 5133 in 17.4 s |
+| LA2.4 | giant_barkskin_treant | seed 0: 545 of 2246 in 15.5 s; seed 1: 152 of 2246 in 9.6 s; seed 2: 615 of 2211 in 16.6 s; seed 3: 513 of 2246 in 10.4 s |
+| LA2.4 | hollowmoon_owl | seed 0: 357 of 4212 in 15.6 s; seed 1: 772 of 4153 in 15.2 s; seed 2: 1492 of 4212 in 14.3 s; seed 3: 324 of 4212 in 17.7 s |
+| LA2.4 | briar_huntmistress | seed 0: 354 of 5897 in 17.0 s; seed 1: 440 of 5897 in 22.3 s; seed 2: 512 of 5859 in 14.2 s; seed 3: 642 of 5897 in 18.1 s |
+| LA2.7 | hollow_sentinel | seed 0: 496 of 3218 in 26.9 s; seed 1: 419 of 3218 in 17.8 s; seed 2: 1280 of 3218 in 22.9 s; seed 3: 373 of 3218 in 17.1 s |
+| LA2.7 | reliquary_hart | seed 0: 489 of 6033 in 28.9 s; seed 1: 678 of 5998 in 36.0 s; seed 2: 317 of 5006 in 33.6 s; seed 3: 1452 of 6033 in 38.0 s |
+| LA2.7 | hollowmoon_owl | seed 0: 956 of 8447 in 25.4 s; seed 1: 1205 of 8447 in 25.4 s; seed 2: 850 of 8447 in 24.7 s; seed 3: 397 of 8447 in 24.5 s |
+| LA3.2 | giant_marsh_leech | seed 0: 456 of 2200 in 10.5 s; seed 1: 597 of 2200 in 8.2 s; seed 2: 411 of 2200 in 9.1 s; seed 3: 341 of 2200 in 8.6 s |
+| LA3.2 | bloodfen_mosquito_queen | seed 0: 458 of 5570 in 16.8 s; seed 1: 358 of 5526 in 18.5 s; seed 2: 746 of 5532 in 16.3 s; seed 3: 416 of 5570 in 19.7 s |
+| LA3.4 | giant_mire_troll | seed 0: 558 of 2412 in 15.4 s; seed 1: 305 of 2447 in 12.4 s; seed 2: 561 of 2447 in 15.9 s; seed 3: 425 of 2447 in 12.1 s |
+| LA3.4 | drowned_bell_captain | seed 0: 489 of 4589 in 17.3 s; seed 1: 279 of 4589 in 17.0 s; seed 2: 0 of 4589 in 26.7 s; seed 3: 237 of 4589 in 19.2 s |
+| LA3.4 | marsh_gas_ferryman | seed 0: 449 of 5654 in 17.0 s; seed 1: 683 of 6039 in 16.1 s; seed 2: 573 of 6425 in 28.2 s; seed 3: 405 of 5654 in 17.1 s |
+| LA3.7 | bloodfen_mosquito_queen | seed 0: 1207 of 3523 in 26.9 s; seed 1: 1144 of 3523 in 18.3 s; seed 2: 1453 of 3523 in 33.3 s; seed 3: 646 of 3523 in 19.6 s |
+| LA3.7 | toadback_smuggler | seed 0: 392 of 6605 in 33.6 s; seed 1: 851 of 6605 in 31.6 s; seed 2: 495 of 5760 in 35.0 s; seed 3: 590 of 6605 in 32.0 s |
+| LA3.7 | drowned_colossus | seed 0: 901 of 9208 in 19.8 s; seed 1: 935 of 9247 in 19.9 s; seed 2: 1117 of 9247 in 30.1 s; seed 3: 432 of 9148 in 18.4 s |
+| LA4.2 | gold_thief_on_a_sand_strider | seed 0: 336 of 2966 in 22.6 s; seed 1: 634 of 2966 in 26.4 s; seed 2: 517 of 2966 in 19.1 s; seed 3: 498 of 2966 in 26.7 s |
+| LA4.2 | giant_sand_skitterer | seed 0: 413 of 4805 in 11.8 s; seed 1: 144 of 4805 in 9.2 s; seed 2: 290 of 4805 in 10.6 s; seed 3: 236 of 4805 in 17.8 s |
+| LA4.4 | giant_sandstone_golem | seed 0: 390 of 2649 in 18.0 s; seed 1: 545 of 2649 in 14.9 s; seed 2: 377 of 2649 in 22.3 s; seed 3: 343 of 2649 in 14.9 s |
+| LA4.4 | sand_khan_of_the_jackals | seed 0: 125 of 4966 in 24.1 s; seed 1: 0 of 4966 in 18.2 s; seed 2: 581 of 4966 in 17.5 s; seed 3: 755 of 4966 in 17.8 s |
+| LA4.4 | giant_dune_scorpion | seed 0: 281 of 6953 in 14.9 s; seed 1: 317 of 6953 in 17.8 s; seed 2: 526 of 6953 in 15.3 s; seed 3: 228 of 6953 in 16.7 s |
+| LA4.7 | great_roc | seed 0: 1681 of 4784 in 36.6 s; seed 1: 1322 of 4784 in 27.6 s; seed 2: 1410 of 4784 in 26.4 s; seed 3: 880 of 4784 in 25.5 s |
+| LA4.7 | gold_thief_on_a_sand_strider | seed 0: 0 of 971 in 32.2 s; seed 1: 0 of 1054 in 31.8 s; seed 2: 468 of 7177 in 34.5 s; seed 3: 0 of 323 in 35.8 s |
+| LA4.7 | jackal_sun_archer | seed 0: 622 of 10047 in 29.2 s; seed 1: 947 of 10047 in 29.8 s; seed 2: 1007 of 10047 in 19.5 s; seed 3: 251 of 10047 in 25.1 s |
+| LA5.2 | giant_snow_stalker | seed 0: 431 of 2546 in 16.3 s; seed 1: 296 of 2546 in 10.9 s; seed 2: 502 of 2546 in 10.6 s; seed 3: 275 of 2546 in 11.6 s |
+| LA5.2 | mammoth_bull | seed 0: 691 of 6444 in 19.8 s; seed 1: 0 of 6444 in 22.8 s; seed 2: left out (Snares fused away); seed 3: 238 of 6444 in 27.5 s |
+| LA5.4 | giant_glacial_ram | seed 0: 940 of 2850 in 20.6 s; seed 1: 734 of 2850 in 12.4 s; seed 2: 943 of 2850 in 14.7 s; seed 3: 237 of 2816 in 15.4 s |
+| LA5.4 | crag_wyvern_matriarch | seed 0: 652 of 5343 in 17.9 s; seed 1: 961 of 5343 in 18.0 s; seed 2: 1167 of 5343 in 13.6 s; seed 3: 606 of 5343 in 19.5 s |
+| LA5.4 | frostbow_draugr | seed 0: 590 of 7481 in 21.0 s; seed 1: 664 of 7441 in 24.4 s; seed 2: 148 of 7481 in 18.3 s; seed 3: 537 of 7481 in 21.1 s |
+| LA5.7 | frostbow_draugr | seed 0: 1280 of 5166 in 41.7 s; seed 1: 848 of 5166 in 39.8 s; seed 2: 959 of 5166 in 54.9 s; seed 3: 497 of 5166 in 41.5 s |
+| LA5.7 | draugr_sled_robber | seed 0: 0 of 2224 in 35.6 s; seed 1: 0 of 1189 in 33.4 s; seed 2: 1294 of 6550 in 39.2 s; seed 3: 0 of 0 in 34.8 s |
+| LA5.7 | mammoth_bull | seed 0: 877 of 10848 in 32.5 s; seed 1: 131 of 10848 in 39.2 s; seed 2: 1001 of 10848 in 46.0 s; seed 3: 703 of 10848 in 36.5 s |
+| LA6.2 | giant_ash_thrall | seed 0: 375 of 2718 in 15.9 s; seed 1: 621 of 2718 in 13.4 s; seed 2: 531 of 2718 in 10.4 s; seed 3: 300 of 2718 in 11.2 s |
+| LA6.2 | ruin_arbalester | seed 0: 458 of 6881 in 19.3 s; seed 1: 883 of 6881 in 20.9 s; seed 2: 179 of 6881 in 18.3 s; seed 3: 100 of 6825 in 70.3 s |
+| LA6.4 | giant_iron_juggernaut | seed 0: 989 of 3051 in 18.9 s; seed 1: 541 of 3051 in 13.7 s; seed 2: 482 of 3051 in 17.1 s; seed 3: 598 of 3017 in 14.7 s |
+| LA6.4 | ember_wyrm | seed 0: 824 of 5721 in 18.9 s; seed 1: 830 of 5721 in 16.9 s; seed 2: 1071 of 5721 in 14.3 s; seed 3: 513 of 5721 in 19.0 s |
+| LA6.4 | twin_forge_wardens | seed 0: 719 of 7528 in 21.2 s; seed 1: 0 of 7528 in 24.1 s; seed 2: 718 of 7048 in 16.3 s; seed 3: 456 of 7048 in 16.3 s |
+| LA6.7 | twin_forge_wardens | seed 0: 1396 of 4881 in 42.4 s; seed 1: 1063 of 4881 in 28.2 s; seed 2: 1194 of 5214 in 49.4 s; seed 3: 1506 of 4848 in 39.2 s |
+| LA6.7 | ashen_tithe_rider | seed 0: 0 of 915 in 31.9 s; seed 1: 433 of 7208 in 36.1 s; seed 2: 117 of 1348 in 34.7 s; seed 3: 259 of 778 in 31.2 s |
+| LA6.7 | basalt_behemoth | seed 0: 920 of 11648 in 27.1 s; seed 1: 442 of 11648 in 25.8 s; seed 2: 1807 of 11648 in 51.3 s; seed 3: 590 of 11648 in 26.4 s |
+| LA7.2 | giant_gloam_hound | seed 0: 731 of 2891 in 12.7 s; seed 1: 510 of 2891 in 10.1 s; seed 2: 550 of 2855 in 10.5 s; seed 3: 282 of 2891 in 15.0 s |
+| LA7.2 | briar_boggart | seed 0: 494 of 7318 in 17.6 s; seed 1: 200 of 7318 in 12.6 s; seed 2: 632 of 7318 in 17.6 s; seed 3: 619 of 7318 in 26.3 s |
+| LA7.4 | giant_blackthorn_knight | seed 0: 625 of 3252 in 21.4 s; seed 1: 468 of 3252 in 14.6 s; seed 2: 255 of 3252 in 17.9 s; seed 3: 241 of 3252 in 16.3 s |
+| LA7.4 | hollow_herald | seed 0: 873 of 6098 in 21.1 s; seed 1: 743 of 6098 in 22.2 s; seed 2: 122 of 6098 in 43.8 s; seed 3: 1100 of 6098 in 54.5 s |
+| LA7.4 | deaths_head_moth | seed 0: 1339 of 8537 in 23.2 s; seed 1: 1430 of 8537 in 22.3 s; seed 2: 907 of 8537 in 19.4 s; seed 3: 1650 of 8537 in 28.3 s |
+| LA7.7 | deaths_head_moth | seed 0: 2290 of 5889 in 42.6 s (ride ended in it); seed 1: 1225 of 4843 in 30.7 s (ride ended in it); seed 2: 885 of 2474 in 21.9 s (ride ended in it); seed 3: 1497 of 5928 in 46.5 s |
+| LA8.2 | giant_dawn_lancer | seed 0: 482 of 3028 in 14.6 s; seed 1: 809 of 3064 in 11.4 s; seed 2: 307 of 3064 in 13.3 s; seed 3: 683 of 3064 in 15.6 s |
+| LA8.2 | arbiter_of_rays | seed 0: 628 of 7755 in 25.2 s; seed 1: 959 of 7755 in 27.1 s; seed 2: 394 of 7755 in 19.9 s; seed 3: 803 of 7755 in 35.2 s |
+| LA8.4 | giant_marble_acolyte | seed 0: 717 of 3453 in 20.9 s; seed 1: 444 of 3453 in 16.9 s; seed 2: 1004 of 3453 in 29.6 s; seed 3: 815 of 3453 in 20.5 s |
+| LA8.4 | smoke_chain_bearer | seed 0: 744 of 6086 in 19.8 s; seed 1: 142 of 6086 in 21.8 s; seed 2: 975 of 5698 in 39.8 s; seed 3: 148 of 6437 in 27.8 s |
+| LA8.4 | hierarch_of_the_host | seed 0: 1068 of 9065 in 26.7 s; seed 1: 620 of 9065 in 28.6 s; seed 2: 1852 of 9065 in 50.3 s; seed 3: 300 of 9037 in 22.6 s |
+| LA8.7 | hierarch_of_the_host | seed 0: 964 of 6309 in 51.9 s; seed 1: 1612 of 6309 in 49.3 s; seed 2: 1362 of 6309 in 61.5 s; seed 3: 1525 of 6309 in 55.7 s |
+| LA8.7 | treasury_chariot | seed 0: 88 of 1484 in 35.3 s; seed 1: 1637 of 9162 in 35.7 s; seed 2: 941 of 5041 in 36.8 s; seed 3: 123 of 2394 in 11.4 s (ride ended in it) |
+| LA8.7 | seraph_of_the_long_watch | seed 0: 2148 of 13249 in 50.8 s; seed 1: 1441 of 8004 in 29.7 s (ride ended in it); seed 2: 2250 of 13249 in 58.1 s |
+
+By seed, the 22 levels of 7 (f) below (rider `all`):
+
+| Level | Boss | Seed by seed |
+|---|---|---|
+| LA1.2 | giant_gargoyle_hound | seed 0: 599 of 1820 in 9.1 s; seed 1: 263 of 1855 in 8.8 s; seed 2: 664 of 1855 in 7.8 s; seed 3: 225 of 1855 in 7.9 s |
+| LA1.2 | brigand_quarrelmaster | seed 0: 322 of 4696 in 15.5 s; seed 1: 439 of 4696 in 15.9 s; seed 2: 444 of 4696 in 12.9 s; seed 3: 682 of 4696 in 24.1 s |
+| LA1.3 | siege_breaker_ogre | seed 0: 314 of 2438 in 13.8 s; seed 1: 414 of 2438 in 9.4 s; seed 2: 377 of 2438 in 21.4 s; seed 3: 0 of 2438 in 14.1 s |
+| LA1.3 | fox_plunder_rider | seed 0: 432 of 3656 in 18.1 s; seed 1: 0 of 0 in 32.4 s; seed 2: 184 of 3656 in 19.2 s; seed 3: 235 of 3656 in 21.3 s |
+| LA1.3 | powder_badger | seed 0: 292 of 4812 in 16.4 s; seed 1: 441 of 5119 in 16.9 s; seed 2: 220 of 5119 in 14.3 s; seed 3: 125 of 5119 in 14.6 s |
+| LA1.4 | brigand_quarrelmaster | seed 0: 349 of 2556 in 18.2 s; seed 1: 263 of 2556 in 17.9 s; seed 2: 416 of 2556 in 24.3 s; seed 3: 705 of 2556 in 19.9 s |
+| LA1.4 | giant_battering_rammer | seed 0: 465 of 3068 in 10.8 s; seed 1: 414 of 3068 in 10.2 s; seed 2: 489 of 3068 in 10.1 s; seed 3: 465 of 3068 in 11.0 s |
+| LA1.4 | battlement_gargoyle | seed 0: 1066 of 5368 in 15.5 s; seed 1: 1180 of 5368 in 16.4 s; seed 2: 1172 of 5368 in 15.8 s; seed 3: 612 of 5368 in 16.0 s |
+| LA1.5 | powder_badger | seed 0: 668 of 2515 in 21.1 s; seed 1: 438 of 2515 in 12.9 s; seed 2: 112 of 2515 in 24.6 s; seed 3: 498 of 2515 in 17.4 s |
+| LA1.5 | battlement_gargoyle | seed 0: 373 of 4013 in 14.8 s; seed 1: 224 of 4013 in 12.3 s; seed 2: 759 of 3975 in 16.4 s; seed 3: 378 of 4013 in 14.2 s |
+| LA1.5 | siege_breaker_ogre | seed 0: 849 of 7022 in 16.1 s; seed 1: 464 of 7022 in 15.3 s; seed 2: 177 of 7022 in 15.7 s; seed 3: 494 of 7022 in 14.5 s |
+| LA1.6 | fox_plunder_rider | seed 0: 520 of 2794 in 21.9 s; seed 1: 498 of 2794 in 23.3 s; seed 2: 882 of 2794 in 28.1 s; seed 3: 542 of 2794 in 23.5 s |
+| LA1.6 | brigand_quarrelmaster | seed 0: 667 of 5239 in 16.0 s; seed 1: 341 of 5239 in 16.8 s; seed 2: 878 of 5239 in 16.1 s; seed 3: 626 of 5239 in 25.2 s |
+| LA1.6 | skull_banner_warchief | seed 0: 303 of 5867 in 15.7 s; seed 1: 524 of 5867 in 14.0 s; seed 2: 143 of 5867 in 11.0 s; seed 3: 340 of 5867 in 14.1 s |
+| LA1.7 | battlement_gargoyle | seed 0: 1143 of 3641 in 31.9 s; seed 1: 1061 of 3641 in 23.5 s; seed 2: 961 of 3641 in 28.6 s; seed 3: 818 of 3641 in 22.2 s |
+| LA1.7 | fox_plunder_rider | seed 0: 296 of 5462 in 23.4 s; seed 1: 613 of 5462 in 32.1 s; seed 2: 0 of 1180 in 33.9 s; seed 3: 414 of 5462 in 28.4 s |
+| LA1.7 | powder_badger | seed 0: 312 of 7187 in 19.4 s; seed 1: 1080 of 7646 in 25.0 s; seed 2: 883 of 7646 in 29.6 s; seed 3: 866 of 7646 in 21.4 s |
+| LA1.8 | skull_banner_warchief | seed 0: 853 of 2996 in 19.3 s; seed 1: 0 of 3032 in 16.7 s; seed 2: 620 of 2996 in 24.4 s; seed 3: 172 of 3032 in 23.3 s |
+| LA1.8 | siege_breaker_ogre | seed 0: 343 of 5684 in 17.8 s; seed 1: 503 of 5636 in 16.1 s; seed 2: 584 of 5684 in 15.8 s; seed 3: 494 of 5684 in 16.1 s |
+| LA1.8 | brigand_quarrelmaster | seed 0: 544 of 7958 in 21.5 s; seed 1: 477 of 7958 in 26.8 s; seed 2: 455 of 7958 in 19.2 s; seed 3: 660 of 7958 in 26.1 s |
+| LA1.9 | powder_badger | seed 0: 914 of 3666 in 24.5 s; seed 1: 548 of 3702 in 22.2 s; seed 2: 1372 of 3871 in 35.2 s; seed 3: 762 of 3702 in 31.5 s |
+| LA1.9 | battlement_gargoyle | seed 0: 1047 of 5907 in 20.7 s; seed 1: 879 of 5907 in 19.6 s; seed 2: 1854 of 5907 in 37.0 s; seed 3: 623 of 5907 in 23.6 s |
+| LA1.9 | skull_banner_warchief | seed 0: 445 of 8270 in 21.3 s; seed 1: 390 of 8270 in 22.5 s; seed 2: 826 of 8227 in 32.5 s; seed 3: 478 of 8270 in 56.8 s |
+| LA2.1 | giant_dire_wolf | seed 0: 492 of 1918 in 9.3 s; seed 1: 398 of 1879 in 6.2 s; seed 2: 713 of 1918 in 14.6 s; seed 3: 54 of 1918 in 9.0 s |
+| LA2.1 | briar_huntmistress | seed 0: 290 of 4856 in 14.1 s; seed 1: 176 of 4856 in 23.8 s; seed 2: 182 of 4856 in 20.0 s; seed 3: 807 of 4856 in 19.4 s |
+| LA2.10 | wolfmother_thane | seed 0: 604 of 4534 in 37.4 s; seed 1: 397 of 4534 in 31.3 s; seed 2: 540 of 4534 in 24.3 s; seed 3: 660 of 4534 in 30.3 s |
+| LA2.10 | hollow_sentinel | seed 0: 831 of 6802 in 18.9 s; seed 1: 91 of 6802 in 17.0 s; seed 2: 898 of 6802 in 15.2 s; seed 3: 991 of 6802 in 26.1 s |
+| LA2.10 | the_horned_warden | seed 0: 3647 of 36540 in 99.8 s; seed 1: 1812 of 36540 in 95.2 s; seed 2: left out (Snares fused away); seed 3: 1842 of 36540 in 102.4 s |
+| LA3.1 | giant_bog_drowned | seed 0: 321 of 2077 in 16.6 s; seed 1: 132 of 2077 in 9.0 s; seed 2: 656 of 2077 in 15.6 s; seed 3: 134 of 2077 in 9.0 s |
+| LA3.1 | marsh_gas_ferryman | seed 0: 257 of 4898 in 16.2 s; seed 1: 398 of 5257 in 15.3 s; seed 2: 844 of 4941 in 22.8 s; seed 3: 261 of 4941 in 21.2 s |
+| LA3.10 | drowned_colossus | seed 0: 1254 of 4982 in 31.2 s; seed 1: 967 of 4982 in 19.1 s; seed 2: 622 of 4982 in 22.1 s; seed 3: 1008 of 4982 in 18.5 s |
+| LA3.10 | drowned_bell_captain | seed 0: 213 of 7438 in 35.6 s; seed 1: 413 of 7474 in 30.8 s; seed 2: 292 of 7474 in 21.1 s; seed 3: 460 of 7474 in 28.6 s |
+| LA3.10 | the_drowned_baron | seed 0: 2467 of 36236 in 97.5 s; seed 1: 2332 of 36236 in 115.2 s; seed 2: left out (Snares fused away); seed 3: 1737 of 36198 in 72.0 s |
+| LA4.1 | giant_jackal_raider | seed 0: 603 of 2235 in 11.4 s; seed 1: 312 of 2235 in 10.9 s; seed 2: 443 of 2202 in 16.8 s; seed 3: 412 of 2235 in 9.1 s |
+| LA4.1 | giant_dune_scorpion | seed 0: 311 of 5658 in 14.2 s; seed 1: 701 of 5658 in 18.1 s; seed 2: 1484 of 5658 in 20.8 s; seed 3: 490 of 5658 in 18.7 s |
+| LA4.10 | cinder_dung_roller | seed 0: 1006 of 4779 in 37.6 s; seed 1: 1122 of 5430 in 31.8 s; seed 2: 1009 of 5430 in 28.7 s; seed 3: 1072 of 5430 in 33.0 s |
+| LA4.10 | giant_dune_scorpion | seed 0: 709 of 8146 in 20.5 s; seed 1: 599 of 8146 in 24.1 s; seed 2: 721 of 8146 in 19.4 s; seed 3: 396 of 8146 in 22.4 s |
+| LA4.10 | pharaoh_of_dust | seed 0: 855 of 42180 in 109.8 s; seed 1: 940 of 42180 in 110.4 s; seed 2: 3733 of 42180 in 83.4 s; seed 3: 1562 of 42180 in 77.7 s |
+| LA5.1 | giant_frost_draugr | seed 0: 391 of 2394 in 12.7 s; seed 1: 138 of 2394 in 11.6 s; seed 2: 248 of 2394 in 12.5 s; seed 3: 168 of 2394 in 11.7 s |
+| LA5.1 | frostbow_draugr | seed 0: 539 of 6059 in 17.3 s; seed 1: 747 of 6059 in 21.3 s; seed 2: 227 of 5603 in 13.6 s; seed 3: 379 of 6059 in 32.4 s |
+| LA5.10 | crag_wyvern_matriarch | seed 0: 1574 of 5878 in 46.0 s; seed 1: 1055 of 4434 in 28.2 s (ride ended in it); seed 2: 1315 of 5878 in 30.3 s; seed 3: 584 of 5513 in 36.8 s (ride ended in it) |
+| LA5.10 | avalanche_ettin | seed 0: 990 of 8818 in 24.1 s; seed 2: 792 of 8767 in 19.0 s |
+| LA5.10 | the_winter_sovereign | seed 0: 1506 of 47113 in 124.3 s; seed 2: left out (Snares fused away) |
+| LA6.1 | giant_hellhound | seed 0: 254 of 2552 in 13.8 s; seed 1: 394 of 2552 in 10.3 s; seed 2: 293 of 2552 in 10.6 s; seed 3: 415 of 2552 in 10.2 s |
+| LA6.1 | twin_forge_wardens | seed 0: 444 of 6072 in 17.3 s; seed 1: 173 of 6460 in 25.3 s; seed 2: 383 of 6420 in 15.6 s; seed 3: 898 of 6072 in 23.3 s |
+| LA6.10 | ember_wyrm | seed 0: 1839 of 6326 in 48.4 s; seed 1: 1344 of 6326 in 32.4 s; seed 2: 1446 of 6326 in 45.4 s; seed 3: 1101 of 6326 in 36.1 s |
+| LA6.10 | basalt_behemoth | seed 0: 625 of 9490 in 32.0 s; seed 1: 515 of 9490 in 18.6 s; seed 2: 998 of 9448 in 18.0 s; seed 3: 861 of 9490 in 27.0 s |
+| LA6.10 | the_ashen_monarch | seed 0: 3794 of 52543 in 144.7 s; seed 1: left out (Snares fused away); seed 2: left out (Snares fused away); seed 3: 2540 of 52506 in 103.0 s |
+| LA7.1 | giant_redcap_cutthroat | seed 0: 377 of 2710 in 14.9 s; seed 1: 441 of 2671 in 12.2 s; seed 2: 669 of 2675 in 10.7 s; seed 3: 501 of 2710 in 12.0 s |
+| LA7.1 | deaths_head_moth | seed 0: 983 of 6861 in 17.5 s; seed 1: 481 of 6861 in 21.8 s; seed 2: 1142 of 6861 in 17.3 s; seed 3: 657 of 6861 in 24.9 s |
+| LA7.10 | hollow_herald | seed 0: 721 of 6774 in 51.3 s; seed 1: 394 of 6774 in 51.7 s; seed 2: 1534 of 6774 in 44.6 s; seed 3: 693 of 6774 in 43.5 s |
+| LA7.10 | briar_boggart | seed 0: 1371 of 10162 in 29.1 s; seed 1: 812 of 10162 in 26.2 s; seed 2: 1156 of 10162 in 19.0 s; seed 3: 1317 of 10162 in 43.8 s |
+| LA7.10 | the_gloaming_queen | seed 0: 4156 of 50401 in 139.7 s; seed 1: 4788 of 50401 in 167.0 s; seed 2: left out (Snares fused away); seed 3: 3296 of 50401 in 163.5 s |
+| LA8.1 | giant_brazen_eye_wheel | seed 0: 377 of 2869 in 13.5 s; seed 1: 263 of 2869 in 13.7 s; seed 2: 560 of 2869 in 11.4 s; seed 3: 245 of 2869 in 10.9 s |
+| LA8.1 | hierarch_of_the_host | seed 0: 813 of 7262 in 21.4 s; seed 1: 1862 of 7262 in 39.8 s; seed 2: 275 of 7262 in 16.2 s; seed 3: 856 of 7196 in 29.4 s |
+| LA8.10 | smoke_chain_bearer | seed 0: 1234 of 6356 in 49.4 s; seed 1: 1129 of 6789 in 35.5 s; seed 2: 1362 of 6789 in 37.0 s; seed 3: 1117 of 6356 in 48.9 s |
+| LA8.10 | gold_seam_titan | seed 0: 1298 of 10833 in 27.9 s; seed 1: 1131 of 10833 in 19.5 s; seed 2: 1327 of 10833 in 19.1 s; seed 3: 1796 of 10833 in 44.1 s |
+| LA8.10 | the_dawn_archon | seed 0: 5106 of 58148 in 154.3 s (ride ended in it); seed 1: left out (Snares fused away); seed 2: left out (Snares fused away); seed 3: 4579 of 62526 in 214.0 s |
+
+NOT DONE: levels 3, 5, 6, 8, 9 of lands 2 to 8 (35 levels; held back for the walls' trial, as I hold the lead's order of it); rider `none`; a ride with the Snares evolved by the cards alone; bites split from Bleed. PICKS: none new, no code moved. O19, by the lead's word of 3:21 AM MT: no cut picture is built now, the whole shape stands as the pick it is (mutation.ts l.118), the row waits on the lead's eye after the walls' trial.
+
+## BUILD-37 point 7 (f): the evolved Iron Snares on the bosses of 22 more levels (Dec 4, 2026)
+
+Written at 02:21 MT (24-hour clock, read at the writing). A measure for the manager; no rule moved, nothing tuned. This commit holds the report alone, no code and no test; the code under it is e4bf4f72335df6e349b5581bbc1c37dfc7d3652c (the hand-in for t38, on the landed main 43ae4af6).
+
+What was run (MEASURED, 1:40 AM to 2:20 AM MT, on the tree of fc473b56 with the scratch ride file its one untracked file, removed after; `git status --short` empty at the end): the same scratch file as the BUILD-32 section below (printed whole at its foot; committed nowhere), once a level:
+`MAW_LEVEL=<level> MAW_RIDERS=all MAW_FORM=evolved MAW_SEEDS=0,1,2,3 MAW_OUT=<file> npx vitest run tests/sim/weapons/zz_maw.test.ts`
+for LA1.2 to LA1.9, LA2.1 to LA8.1 and LA2.10 to LA8.10: 22 levels, 4 rides each, 88 of 88 tests passed (every ride to its end without a throw). The 22 runs went three abreast on this machine (4 cores); a ride is counted in ticks, so the numbers do not hang on the load. They are not whole runs and no whole run stood beside them.
+
+What is the stand-in, as before (STATED): the rides are mine, steered by the riders' own mind (`riderStart`, `decide`, `makeMind`), rider `all`, the riders' seeds 0 to 3; the one thing not the riders' is that the knight holds `iron_snares` evolved at `rank_cap` from the first tick. A fight, the Snares' damage and the three places are counted as the BUILD-32 section says. The walls are the walls of 43ae4af6: a level whose rooms the walls' trial changes is to be ridden again after it.
+
+How the 88 rides ended: 81 cleared, 7 ended in death (LA5.10: 2, LA6.10: 2, LA8.10: 3; with my start, so not a number of the riders' table). In 8 of the 28 rides of a tenth level the rider fused the Snares away (Stormward Snares) before the lord: those 8 lord fights hold no Maw and are left out; 2 rides of LA5.10 ended before the lord. So 18 lord fights are counted, 220 fights in all.
+
+Pooled (same columns as below, but the first):
+
+| Fights | Count | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all 220 | 220 | 4 | 178718 of 1855132 | 9.6% | 27.2 | 29.9 | 1714 | 4.3% | 18.3% | 77.3% |
+| land 1, levels 2 to 9 | 92 | 4 | 50256 of 421225 | 11.9% | 27.4 | 19.9 | 514 | 3.7% | 16.5% | 79.7% |
+| lands 2 to 8, levels 1 and 10 | 128 | 0 | 128462 of 1433907 | 9.0% | 27.1 | 37.0 | 1200 | 4.5% | 19.0% | 76.4% |
+| the first fight of a level | 88 | 2 | 57078 of 316558 | 18.0% | 28.7 | 22.6 | 684 | 3.8% | 19.0% | 77.1% |
+| later fights, not lords | 114 | 2 | 70948 of 727525 | 9.8% | 29.5 | 21.1 | 680 | 3.5% | 17.0% | 79.4% |
+| the lords of lands 2 to 8 | 18 | 0 | 50692 of 811049 | 6.3% | 23.3 | 120.8 | 350 | 5.6% | 19.1% | 75.3% |
+
+Over the whole ride (the 80 rides that still held the Maw at the end): the Snares gave 9,122,683 of 33,406,937 damage, 27.3%.
+
+What it says:
+- The picture of LA1.1 holds on the other 22 levels: about 27 a second on a boss (LA1.1: 25 to 28), 4 fights of 220 with no Snare damage (LA1.1: 3 of 46), all four in land 1 (the Ogre of LA1.3, the Fox Plunder Rider of LA1.3 and LA1.7, the Warchief of LA1.8). The boss touches a waiting jaw about 4% of a fight and is nearer the knight than every jaw about 18% of it.
+- The share falls as the boss's life grows, the rate does not: 18.0% of the first boss's damage, 9.8% of a later boss's, 6.3% of a lord's, at 28.7, 29.5 and 23.3 a second.
+- The lords of lands 2 to 8 are not the Castellan of LA1.10 over again: 23.3 a second pooled (Castellan Vane: 7.7), 5.6% of the time on a jaw (he: 1.2%). The lowest lord is the Winter Sovereign, one fight: 12.1 a second, 3.2%.
+- Lowest by rate: the Fox Plunder Rider (9.4 a second on LA1.3, 11.2 on LA1.7; but 25.2 on LA1.6) and the Drowned Bell Captain (11.9). Highest: the Battlement Gargoyle of LA1.4 (63.3) and the Giant Gargoyle Hound of LA1.2 (52.1).
+
+By level and boss (the share and the rate: pooled, then in brackets the median and the least to the most of the fights):
+
+| Level | Boss | Fights | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA1.2 | giant_gargoyle_hound | 4 | 0 | 1751 of 7385 | 23.7% (23.5; 12.1 to 35.8) | 52.1 (47.9; 28.5 to 85.1) | 8.4 | 16 | 5.7% | 17.3% | 77.1% |
+| LA1.2 | brigand_quarrelmaster | 4 | 0 | 1887 of 18784 | 10.0% (9.4; 6.9 to 14.5) | 27.6 (28.0; 20.8 to 34.4) | 17.1 | 14 | 3.7% | 9.4% | 86.8% |
+| LA1.3 | siege_breaker_ogre | 4 | 1 | 1105 of 9752 | 11.3% (14.2; 0.0 to 17.0) | 18.8 (20.2; 0.0 to 44.0) | 14.7 | 10 | 2.0% | 31.9% | 66.3% |
+| LA1.3 | fox_plunder_rider | 4 | 1 | 851 of 10968 | 7.8% (5.7; 0.0 to 11.8) | 9.4 (10.3; 0.0 to 23.9) | 22.8 | 9 | 1.2% | 17.5% | 81.3% |
+| LA1.3 | powder_badger | 4 | 0 | 1078 of 20169 | 5.3% (5.2; 2.4 to 8.6) | 17.3 (16.6; 8.6 to 26.1) | 15.5 | 12 | 3.9% | 17.5% | 78.5% |
+| LA1.4 | brigand_quarrelmaster | 4 | 0 | 1733 of 10224 | 17.0% (15.0; 10.3 to 27.6) | 21.6 (18.1; 14.7 to 35.4) | 20.1 | 13 | 4.4% | 7.8% | 87.7% |
+| LA1.4 | giant_battering_rammer | 4 | 0 | 1833 of 12272 | 14.9% (15.2; 13.5 to 15.9) | 43.5 (42.7; 40.6 to 48.4) | 10.5 | 16 | 2.9% | 27.8% | 69.4% |
+| LA1.4 | battlement_gargoyle | 4 | 0 | 4030 of 21472 | 18.8% (20.8; 11.4 to 22.0) | 63.3 (70.4; 38.3 to 74.2) | 15.9 | 39 | 4.4% | 15.2% | 80.5% |
+| LA1.5 | powder_badger | 4 | 0 | 1716 of 10060 | 17.1% (18.6; 4.5 to 26.6) | 22.6 (30.1; 4.6 to 34.0) | 19.0 | 15 | 4.5% | 15.1% | 80.5% |
+| LA1.5 | battlement_gargoyle | 4 | 0 | 1734 of 16014 | 10.8% (9.4; 5.6 to 19.1) | 30.1 (25.9; 18.2 to 46.3) | 14.4 | 22 | 6.8% | 24.8% | 68.5% |
+| LA1.5 | siege_breaker_ogre | 4 | 0 | 1984 of 28088 | 7.1% (6.8; 2.5 to 12.1) | 32.2 (32.2; 11.3 to 52.7) | 15.4 | 18 | 3.2% | 22.1% | 74.5% |
+| LA1.6 | fox_plunder_rider | 4 | 0 | 2442 of 11176 | 21.9% (19.0; 17.8 to 31.6) | 25.2 (23.4; 21.4 to 31.4) | 24.2 | 25 | 2.7% | 15.6% | 81.7% |
+| LA1.6 | brigand_quarrelmaster | 4 | 0 | 2512 of 20956 | 12.0% (12.3; 6.5 to 16.8) | 33.9 (33.3; 20.3 to 54.5) | 18.5 | 19 | 5.1% | 10.0% | 84.6% |
+| LA1.6 | skull_banner_warchief | 4 | 0 | 1310 of 23468 | 5.6% (5.5; 2.4 to 8.9) | 23.9 (21.7; 13.0 to 37.4) | 13.7 | 13 | 3.8% | 16.6% | 79.9% |
+| LA1.7 | battlement_gargoyle | 4 | 0 | 3983 of 14564 | 27.3% (27.8; 22.5 to 31.4) | 37.5 (36.3; 33.6 to 45.1) | 26.6 | 55 | 7.6% | 25.0% | 67.4% |
+| LA1.7 | fox_plunder_rider | 4 | 1 | 1323 of 17566 | 7.5% (6.5; 0.0 to 11.2) | 11.2 (13.6; 0.0 to 19.1) | 29.5 | 15 | 1.4% | 16.9% | 81.7% |
+| LA1.7 | powder_badger | 4 | 0 | 3141 of 30125 | 10.4% (11.4; 4.3 to 14.1) | 32.9 (35.1; 16.1 to 43.2) | 23.9 | 29 | 3.7% | 17.4% | 78.9% |
+| LA1.8 | skull_banner_warchief | 4 | 1 | 1645 of 12056 | 13.6% (13.2; 0.0 to 28.5) | 19.7 (16.4; 0.0 to 44.2) | 20.9 | 26 | 3.2% | 25.1% | 71.7% |
+| LA1.8 | siege_breaker_ogre | 4 | 0 | 1924 of 22688 | 8.5% (8.8; 6.0 to 10.3) | 29.2 (31.0; 19.3 to 37.0) | 16.5 | 14 | 1.2% | 24.9% | 73.9% |
+| LA1.8 | brigand_quarrelmaster | 4 | 0 | 2136 of 31832 | 6.7% (6.4; 5.7 to 8.3) | 22.8 (24.5; 17.8 to 25.3) | 23.4 | 15 | 2.1% | 4.1% | 93.7% |
+| LA1.9 | powder_badger | 4 | 0 | 3596 of 14941 | 24.1% (22.8; 14.8 to 35.4) | 31.7 (31.0; 24.2 to 39.0) | 28.4 | 38 | 4.0% | 11.8% | 84.2% |
+| LA1.9 | battlement_gargoyle | 4 | 0 | 4403 of 23628 | 18.6% (16.3; 10.5 to 31.4) | 43.6 (47.5; 26.4 to 50.6) | 25.2 | 54 | 7.5% | 20.7% | 71.7% |
+| LA1.9 | skull_banner_warchief | 4 | 0 | 2139 of 33037 | 6.5% (5.6; 4.7 to 10.0) | 16.1 (19.1; 8.4 to 25.4) | 33.3 | 27 | 2.5% | 5.5% | 92.0% |
+| LA2.1 | giant_dire_wolf | 4 | 0 | 1657 of 7633 | 21.7% (23.4; 2.8 to 37.2) | 42.4 (50.9; 6.0 to 64.2) | 9.8 | 15 | 2.3% | 25.3% | 72.4% |
+| LA2.1 | briar_huntmistress | 4 | 0 | 1455 of 19424 | 7.5% (4.9; 3.6 to 16.6) | 18.8 (14.8; 7.4 to 41.6) | 19.3 | 13 | 3.5% | 4.7% | 91.7% |
+| LA2.10 | wolfmother_thane | 4 | 0 | 2201 of 18136 | 12.1% (12.6; 8.8 to 14.6) | 17.9 (19.0; 12.7 to 22.2) | 30.8 | 40 | 3.7% | 11.7% | 84.6% |
+| LA2.10 | hollow_sentinel | 4 | 0 | 2811 of 27208 | 10.3% (12.7; 1.3 to 14.6) | 36.4 (41.0; 5.4 to 59.1) | 19.3 | 23 | 4.0% | 27.3% | 68.8% |
+| LA2.10 | the_horned_warden | 3 | 0 | 7301 of 109620 | 6.7% (5.0; 5.0 to 10.0) | 24.5 (19.0; 18.0 to 36.5) | 99.1 | 56 | 5.2% | 28.6% | 66.1% |
+| LA3.1 | giant_bog_drowned | 4 | 0 | 1243 of 8308 | 15.0% (11.0; 6.4 to 31.6) | 24.8 (17.1; 14.7 to 42.1) | 12.6 | 18 | 4.0% | 21.9% | 74.1% |
+| LA3.1 | marsh_gas_ferryman | 4 | 0 | 1760 of 20037 | 8.8% (6.4; 5.2 to 17.1) | 23.3 (20.9; 12.3 to 37.0) | 18.9 | 17 | 5.0% | 12.7% | 82.1% |
+| LA3.10 | drowned_colossus | 4 | 0 | 3851 of 19928 | 19.3% (19.8; 12.5 to 25.2) | 42.4 (45.4; 28.1 to 54.5) | 22.7 | 31 | 3.4% | 26.5% | 70.0% |
+| LA3.10 | drowned_bell_captain | 4 | 0 | 1378 of 29860 | 4.6% (4.7; 2.9 to 6.2) | 11.9 (13.6; 6.0 to 16.1) | 29.0 | 19 | 2.3% | 18.9% | 78.8% |
+| LA3.10 | the_drowned_baron | 3 | 0 | 6536 of 108670 | 6.0% (6.4; 4.8 to 6.8) | 23.0 (24.1; 20.2 to 25.3) | 94.9 | 42 | 6.6% | 9.0% | 84.4% |
+| LA4.1 | giant_jackal_raider | 4 | 0 | 1770 of 8907 | 19.9% (19.3; 14.0 to 27.0) | 36.7 (36.9; 26.4 to 52.9) | 12.1 | 19 | 2.5% | 35.9% | 61.6% |
+| LA4.1 | giant_dune_scorpion | 4 | 0 | 2986 of 22632 | 13.2% (10.5; 5.5 to 26.2) | 41.6 (32.5; 21.9 to 71.3) | 17.9 | 24 | 4.0% | 13.9% | 81.9% |
+| LA4.10 | cinder_dung_roller | 4 | 0 | 4209 of 21069 | 20.0% (20.2; 18.6 to 21.1) | 32.1 (33.8; 26.8 to 35.3) | 32.8 | 37 | 3.4% | 15.1% | 81.5% |
+| LA4.10 | giant_dune_scorpion | 4 | 0 | 2425 of 32584 | 7.4% (8.0; 4.9 to 8.9) | 28.1 (29.7; 17.7 to 37.2) | 21.6 | 22 | 2.5% | 30.1% | 67.4% |
+| LA4.10 | pharaoh_of_dust | 4 | 0 | 7090 of 168720 | 4.2% (3.0; 2.0 to 8.9) | 18.6 (14.3; 7.8 to 44.8) | 95.3 | 45 | 4.6% | 37.0% | 58.3% |
+| LA5.1 | giant_frost_draugr | 4 | 0 | 945 of 9576 | 9.9% (8.7; 5.8 to 16.3) | 19.5 (17.1; 11.9 to 30.8) | 12.1 | 21 | 3.1% | 16.1% | 81.0% |
+| LA5.1 | frostbow_draugr | 4 | 0 | 1892 of 23780 | 8.0% (7.6; 4.1 to 12.3) | 22.4 (23.9; 11.7 to 35.1) | 21.1 | 16 | 4.6% | 5.3% | 89.8% |
+| LA5.10 | crag_wyvern_matriarch | 4 | 0 | 4528 of 21703 | 20.9% (23.1; 10.6 to 26.8) | 32.0 (35.8; 15.9 to 43.4) | 35.3 | 59 | 4.1% | 20.9% | 75.0% |
+| LA5.10 | avalanche_ettin | 2 | 0 | 1782 of 17585 | 10.1% (10.1; 9.0 to 11.2) | 41.3 (41.4; 41.1 to 41.7) | 21.6 | 14 | 2.8% | 16.2% | 80.7% |
+| LA5.10 | the_winter_sovereign | 1 | 0 | 1506 of 47113 | 3.2% (3.2; 3.2 to 3.2) | 12.1 (12.1; 12.1 to 12.1) | 124.3 | 10 | 3.5% | 30.3% | 66.2% |
+| LA6.1 | giant_hellhound | 4 | 0 | 1356 of 10208 | 13.3% (13.5; 10.0 to 16.3) | 30.2 (32.9; 18.4 to 40.7) | 11.2 | 13 | 2.7% | 35.2% | 61.9% |
+| LA6.1 | twin_forge_wardens | 4 | 0 | 1898 of 25024 | 7.6% (6.6; 2.7 to 14.8) | 23.3 (25.1; 6.8 to 38.5) | 20.4 | 15 | 4.4% | 12.0% | 83.4% |
+| LA6.10 | ember_wyrm | 4 | 0 | 5730 of 25304 | 22.6% (22.1; 17.4 to 29.1) | 35.3 (34.9; 30.5 to 41.5) | 40.6 | 74 | 3.8% | 16.7% | 79.4% |
+| LA6.10 | basalt_behemoth | 4 | 0 | 2999 of 37918 | 7.9% (7.8; 5.4 to 10.6) | 31.4 (29.8; 19.5 to 55.4) | 23.9 | 26 | 2.2% | 19.8% | 78.1% |
+| LA6.10 | the_ashen_monarch | 2 | 0 | 6334 of 105049 | 6.0% (6.0; 4.8 to 7.2) | 25.6 (25.4; 24.7 to 26.2) | 123.8 | 45 | 6.2% | 28.4% | 65.4% |
+| LA7.1 | giant_redcap_cutthroat | 4 | 0 | 1988 of 10766 | 18.5% (17.5; 13.9 to 25.0) | 39.9 (38.9; 25.3 to 62.5) | 12.4 | 23 | 5.0% | 9.0% | 86.1% |
+| LA7.1 | deaths_head_moth | 4 | 0 | 3263 of 27444 | 11.9% (12.0; 7.0 to 16.6) | 40.0 (41.3; 22.1 to 66.0) | 20.4 | 32 | 1.1% | 19.5% | 79.3% |
+| LA7.10 | hollow_herald | 4 | 0 | 3342 of 27096 | 12.3% (10.4; 5.8 to 22.6) | 17.5 (15.0; 7.6 to 34.4) | 47.8 | 73 | 3.5% | 19.8% | 76.7% |
+| LA7.10 | briar_boggart | 4 | 0 | 4656 of 40648 | 11.5% (12.2; 8.0 to 13.5) | 39.4 (39.1; 30.1 to 60.8) | 29.5 | 36 | 3.4% | 38.5% | 58.0% |
+| LA7.10 | the_gloaming_queen | 3 | 0 | 12240 of 151203 | 8.1% (8.2; 6.5 to 9.5) | 26.0 (28.7; 20.2 to 29.7) | 156.7 | 85 | 6.1% | 5.7% | 88.3% |
+| LA8.1 | giant_brazen_eye_wheel | 4 | 0 | 1445 of 11476 | 12.6% (11.2; 8.5 to 19.5) | 29.2 (25.2; 19.2 to 49.1) | 12.4 | 12 | 2.0% | 27.3% | 70.7% |
+| LA8.1 | hierarch_of_the_host | 4 | 0 | 3806 of 28982 | 13.1% (11.5; 3.8 to 25.6) | 35.6 (33.6; 17.0 to 46.8) | 26.7 | 67 | 5.9% | 6.6% | 87.5% |
+| LA8.10 | smoke_chain_bearer | 4 | 0 | 4842 of 26290 | 18.4% (18.5; 16.6 to 20.1) | 28.3 (28.4; 22.8 to 36.8) | 42.7 | 51 | 4.3% | 16.2% | 79.6% |
+| LA8.10 | gold_seam_titan | 4 | 0 | 5552 of 43332 | 12.8% (12.1; 10.4 to 16.6) | 50.2 (52.3; 40.7 to 69.5) | 27.6 | 40 | 4.2% | 23.4% | 72.1% |
+| LA8.10 | the_dawn_archon | 2 | 0 | 9685 of 120674 | 8.0% (8.1; 7.3 to 8.8) | 26.3 (27.2; 21.4 to 33.1) | 184.2 | 67 | 5.7% | 8.0% | 86.3% |
+
+NOT DONE: levels 2 to 9 of lands 2 to 8 (56 levels); rider `none` on these levels; no ride of the riders' own command with the Snares evolved by the cards alone; no split of bites from Bleed; no second sample of the lords the rider fused the Snares away from. PICKS: none new, no code moved.
+
 ## THE HAND-IN FOR T38 (Dec 4, 2026): WEAPONS 15, 16 and 17 as ONE sha, on the landed main 43ae4af6
 
 Written at 01:38 MT (24-hour clock, read at the writing). The last code commit is e4bf4f72335df6e349b5581bbc1c37dfc7d3652c; what follows it on the branch is this report only.

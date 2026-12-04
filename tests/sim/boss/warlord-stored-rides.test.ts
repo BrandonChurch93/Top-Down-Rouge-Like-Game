@@ -24,7 +24,13 @@
 // No number of the game is typed here.
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { skylord } from '../../../src/sim/boss/skylord';
 import { WARLORD_KEY, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import { strikeTheStandard } from '../../../src/sim/boss/warlord-la1';
@@ -36,6 +42,16 @@ import { roleFixture, tick, untilPhase } from './role-helpers';
 
 const ROOT = path.resolve(__dirname, '../../..');
 const FOLDERS = ['replays', 'judged'];
+/**
+ * The time limits, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a named number of the
+ * test's own, at least 240,000 for a test that rides the real loop, at least 60,000 for one that reads a
+ * carried file).
+ * The two that play a stored ride ride the real loop; the two that read the stored rides' list read carried files.
+ */
+const READ_LIST_MS = 60_000;
+const READ_NAMES_MS = 60_000;
+const SHORTEST_RIDE_MS = 300_000;
+const WARLORDS_RIDE_MS = 900_000;
 
 interface Stored {
   name: string;
@@ -130,7 +146,7 @@ describe('the Warlord\'s net over the stored rides (BUILD-33 point 7)', () => {
     const here = stored.map((s) => ofThisDataSet(s.file));
     const lines = stored.map((s, i) => `${s.name}: ${s.file.start.level}, ${s.file.steps} steps, ${here[i] ? 'of this data set' : 'MADE ON ANOTHER DATA SET'}, ${s.warlords ? 'a Warlord\'s fight in the level: played to its end' : 'no fight of the Warlord\'s in the level'}`);
     console.log(`STORED RIDES ${stored.length}, of them ${here.filter((h) => !h).length} made on another data set, ${stored.filter((s) => s.warlords).length} on a level with a Warlord's fight\n${lines.join('\n')}`);
-  });
+  }, READ_LIST_MS);
 
   it('a stored ride given another data set\'s name is known as one, and one of another format is refused', () => {
     const one = stored[0]!.file;
@@ -138,7 +154,7 @@ describe('the Warlord\'s net over the stored rides (BUILD-33 point 7)', () => {
     expect(ofThisDataSet({ ...one, dataHash: `${data.hash}-another` })).toBe(false);
     expect(() => ofThisDataSet({ ...one, dataHash: data.hash, format: Number.NaN })).toThrow();
     expect(() => play({ ...one, format: Number.NaN })).toThrow();
-  });
+  }, READ_NAMES_MS);
 
   it('the shortest stored ride, played from its file to its last step: the net caught nothing', () => {
     const shortest = [...stored].sort((a, b) => a.file.steps - b.file.steps)[0]!;
@@ -148,7 +164,7 @@ describe('the Warlord\'s net over the stored rides (BUILD-33 point 7)', () => {
     // A level without a Warlord's fight holds no Warlord's bag on any step: the pick above stands on this.
     if (!shortest.warlords) expect(played.warlordSteps).toBe(0);
     expect(played.caught).toBe(0);
-  }, 300_000);
+  }, SHORTEST_RIDE_MS);
 
   const withWarlord = stored.filter((s) => s.warlords);
   for (const s of withWarlord) {
@@ -157,6 +173,6 @@ describe('the Warlord\'s net over the stored rides (BUILD-33 point 7)', () => {
       console.log(`STORED RIDE ${s.name} (${ofThisDataSet(s.file) ? 'of this data set' : 'MADE ON ANOTHER DATA SET, its hands played on this one'}): ${played.steps} steps played, ${played.warlordSteps} of them in a Warlord's fight, the standard's body made again ${played.caught} times`);
       expect(played.steps).toBe(s.file.steps);
       expect(played.caught).toBe(0);
-    }, 900_000);
+    }, WARLORDS_RIDE_MS);
   }
 });

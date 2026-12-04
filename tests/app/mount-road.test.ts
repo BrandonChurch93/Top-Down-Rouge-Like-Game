@@ -10,6 +10,7 @@
 // the lord's module lays it (contract 3, B4: `stats.lordKilled`) and the land's other levels laid as cleared:
 // no lord's level is ridden here. The mount
 // and the land are read from the data, not typed. No number of the game is typed here.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';

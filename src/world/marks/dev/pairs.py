@@ -24,18 +24,26 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from differ import refuse_equal
+
 CUT = (640, 400)
 ROOM = 80
 ZOOM = 3
 
 
-def largest(mask, close):
+def largest_mask(mask, close):
+    """The largest joined patch of a mask: its box and the patch itself (differ.py reads its outline)."""
     mask = cv2.morphologyEx(mask.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((close, close), np.uint8))
-    count, _, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
+    count, labels, stats, _ = cv2.connectedComponentsWithStats(mask, 8)
     if count < 2:
         raise SystemExit("no mark was found")
-    x, y, w, h, _ = stats[1 + int(np.argmax(stats[1:, 4]))]
-    return int(x), int(y), int(w), int(h)
+    k = 1 + int(np.argmax(stats[1:, 4]))
+    x, y, w, h, _ = stats[k]
+    return (int(x), int(y), int(w), int(h)), labels == k
+
+
+def largest(mask, close):
+    return largest_mask(mask, close)[0]
 
 
 def approved_patch(im):
@@ -45,11 +53,15 @@ def approved_patch(im):
     return largest(((h >= 160) | (h <= 4)) & (s >= 70) & (v >= 60), 9)
 
 
-def game_patch(marked, bare):
+def game_patch_mask(marked, bare):
     a = np.array(marked).astype(np.int16)
     b = np.array(bare).astype(np.int16)
     redder = (a[..., 0] - a[..., 1]) - (b[..., 0] - b[..., 1])
-    return largest((redder > 10) & np.any(np.abs(a - b) > 8, axis=-1), 15)
+    return largest_mask((redder > 10) & np.any(np.abs(a - b) > 8, axis=-1), 15)
+
+
+def game_patch(marked, bare):
+    return game_patch_mask(marked, bare)[0]
 
 
 def cut(im, box, size):
@@ -76,6 +88,14 @@ def main():
         # faint first moment can be missed by its colour, so the box of the middle size is taken for every row.
         boxes = sorted((approved_patch(Image.open(argv[k + 1]).convert("RGB")) for k in range(0, len(argv), 4)), key=lambda b: b[2] * b[3])
         fixture = boxes[len(boxes) // 2]
+    # The lead's rule of Dec 3, 2026, 11:33 PM MT: the rows of a sheet are not one and the same still.
+    # Row against row the game's stills; in a row the game's still against its approved moment.
+    shown = [(argv[k], np.array(Image.open(argv[k]).convert("RGB"))) for k in range(0, len(argv), 4)]
+    for line in refuse_equal(shown, "pairs"):
+        print(line)
+    for k, still in enumerate(shown):
+        for line in refuse_equal([still, (argv[4 * k + 1], np.array(Image.open(argv[4 * k + 1]).convert("RGB")))], "pairs"):
+            print(line)
     rows = []
     for k in range(0, len(argv), 4):
         still, approved, marked, bare = (Image.open(p).convert("RGB") for p in argv[k:k + 4])
@@ -98,4 +118,5 @@ def main():
     print(f"pairs: {out}: {sheet.width} x {sheet.height}, {len(rows)} row(s), each cut {size[0]} x {size[1]}")
 
 
-main()
+if __name__ == "__main__":
+    main()

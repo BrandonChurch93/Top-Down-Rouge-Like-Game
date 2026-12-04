@@ -3,6 +3,7 @@
 // read whole and drawn, with a red control"). The rows of this file are made here from the glyphs of
 // src/data/ui/icons.json (the build's copy of the record the register's rows are made from), read by name; the
 // boxes and the made-up strokes are no number of the game.
+import './fit/limit-files';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
