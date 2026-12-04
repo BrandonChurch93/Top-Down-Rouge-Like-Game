@@ -927,6 +927,36 @@ describe('"Its blasts hurt its own side" (l.362)', () => {
     expect(h.body.gone).toBe(false);
   });
 
+  it('a blast that stuns it clears no ring that bursts on the same tick: the Powder Ring\'s rings burst together, the one that caught it and the others (l.394 to l.402 "burst together"; l.160 "its marks not yet live are cleared; marks already striking finish"; SIGNS B\'s finding of Dec 4, 2026, 5:16 AM MT)', () => {
+    const bursts: Burst[] = [];
+    const seams: BombardierSeams = {
+      // The first of the four stands on the Bombardier itself: the others where the card has them.
+      rings: (_s, _c, _f, body, attack, _nth, rings) => (attack === 'ring' ? { rings: [{ x: body.pos.x, y: body.pos.y, r: rings[0]!.r }, ...rings.slice(1)] } : null),
+      blasted: () => ({ openS: T.open }),
+      burst: (_s, _c, _f, _b, blast) => {
+        if (blast.attack === 'ring') bursts.push(blast);
+        return null;
+      },
+    };
+    const f = fixture(false, seams);
+    park(f);
+    untilPhase(f, 'tell', 'ring');
+    const four = ringsOf(f, 'ring').map((r) => r.hazard);
+    expect(four).toHaveLength(ringCount());
+    const liveAt = four[0]!.liveAt;
+    for (const h of four) expect(h.liveAt).toBe(liveAt);
+    until(f, () => f.state.clock.tick >= liveAt, 'the tick the four burst');
+    expect(own(f).blasted).toBe(1);
+    expect(own(f).inter).toMatchObject({ part: 'stand', next: 'blasted', instead: true });
+    expect(f.fight.open).toBe(true);
+    for (const h of four) expect(h.phase).toBe('live');
+    until(f, () => own(f).blasts.length === 0, 'the strikes\' end');
+    expect(bursts.map((b) => b.nth).sort()).toEqual(four.map((_, k) => k));
+    expect(bursts.filter((b) => b.self).map((b) => b.nth)).toEqual([0]);
+    // One blast caught it: one share.
+    expect(own(f).blasted).toBe(1);
+  });
+
   it('blasted: stunned, open, for the seconds the signature gives; rings not yet burst are cleared and the ring that struck finishes; the stun stands in the place of what is left of the attack and of the rest after it', () => {
     const told: string[] = [];
     const seams: BombardierSeams = {
