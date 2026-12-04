@@ -311,6 +311,35 @@ export const WELL_FILE = (name) => `kit/${name}.well.png`;
  * written"): its reader takes the record's floor inset, as before there was a band.
  */
 export const BANDS = 'bands/bands.json';
+
+/**
+ * THE MOST A SIDE OF ONE PICTURE OF THE KIT MAY BE, in px of the file.
+ * PICK (the lead's mail of Dec 4, 2026, 2:58 PM MT: nine kit pictures were wider than 2048 px, "how they come
+ * to 2048 or under"; its ruling of 3:05 PM MT, (c): "THE SIDE'S NAME: your marked PICK constant in ui_kit.mjs,
+ * citing my mail of 2:58 PM, now. The data gets one named value for it ... when it stands on main your constant
+ * and the packer's read it, one line each, in the round behind"). The number is the lead's, 2048: the least a
+ * WebGL 2 device must take as one picture (STATED: OpenGL ES 3.0, glGet, GL_MAX_TEXTURE_SIZE "must be at least
+ * 2048"). The plan's own ceiling stands over it and is not this (src/data/settings.json l.6104,
+ * `sprite_sheet_side_max_px`; game-plan/STORES.md l.175, "Sprite sheets are 4096 px a side at most").
+ * A picture of the record that is wider is baked narrower by assets-src/ui-kit/narrow/make.py, which reads this
+ * line by its name (NARROW is its index); the build ships that file in the original's place, the row says
+ * `narrowed`, and a picture over the side that is not narrowed is a fault of the build by name (overSide).
+ */
+export const SIDE_MOST = 2048;
+export const NARROW = 'narrow/narrow.json';
+/** What a narrowed row says of itself, after its numbers (the lead's ruling of Dec 4, 2026, 3:05 PM MT, (a)). */
+const NARROWED_SAYS = 'the run alone squeezed, the two ends pixel for pixel, the height the same; the original is untouched; this file is a working picture, not byte for byte its original';
+
+/** The faults of the files that are pictures with a side over the most: each by its file and its size. */
+export function overSide(files, side = SIDE_MOST) {
+  const faults = [];
+  for (const [path, bytes] of files) {
+    if (!/\.(png|webp)$/i.test(path)) continue;
+    const [w, h] = sizeOf(bytes, path);
+    if (w > side || h > side) faults.push(`${path} is ${w} x ${h}: over the side of ${side} px a picture of the kit may have (${SRC}/narrow/make.py bakes a plate or a frame narrower)`);
+  }
+  return faults;
+}
 /**
  * What a row of the register carries over from the record as it stands. `painted_as` (the record's word of a
  * picture that is a state already, research/round7/compose/SCHEMA.md l.555: a dead plate): the lead's yes of
@@ -789,7 +818,12 @@ export function holdsOf(root, parts) {
           if (typeof name !== 'string' || !parts[name]) continue;
           const to = typeof state === 'string' ? parts[name].states?.[state] : undefined;
           const row = to && parts[to] ? parts[to] : parts[name];
-          for (const file of [row.file, row.well_mask]) {
+          // A frame draws its floor behind it, another row's picture: the floor the element names, else the
+          // frame's row's; none behind a hollow frame (`floor: false` on the element) nor a frame of a fixed
+          // size (src/ui/kit-register.ts l.659, `floorOf`). The floor is held as its frame is (the third
+          // screens agent's fault of Dec 4, 2026, 3:10 PM MT: floor.iron was let go, and Level up draws it).
+          const floor = name === stood && row.kind === 'frame' && row.fixed !== true && e.floor !== false ? parts[typeof e.floor === 'string' ? e.floor : row.floor] : undefined;
+          for (const file of [row.file, row.well_mask, floor?.file]) {
             if (!file) continue;
             const list = askedBy.get(file) ?? [];
             if (!list.includes(screen)) list.push(screen);
@@ -827,7 +861,7 @@ export function holdsOf(root, parts) {
  * The register and the files, in memory, out of assets-src/ui-kit/ and the layouts.
  * @returns {{ register: object, files: Map<string, Uint8Array>, faults: string[], bytes: number }}
  */
-export function build(root = ROOT) {
+export function build(root = ROOT, given = {}) {
   const faults = [];
   const kit = readJson(join(root, SRC, 'kit.json'));
   const codeStates = Object.keys(readJson(join(root, STYLES)).states ?? {}).filter((k) => !k.startsWith('_'));
@@ -842,6 +876,27 @@ export function build(root = ROOT) {
   const lack = (a, why) => lacking.push({ name: a.name, what: a.what, ...(a.states.length ? { states: a.states } : {}), screens: a.screens, why });
   const wells = existsSync(join(root, SRC, WELLS)) ? readJson(join(root, SRC, WELLS)).rows ?? {} : {};
   const bands = existsSync(join(root, SRC, BANDS)) ? readJson(join(root, SRC, BANDS)).rows ?? {} : {};
+  // The pictures baked narrower (SIDE_MOST), by their original. `given.narrow` is a test's: the build with other rows, or none.
+  const narrow = given.narrow ?? (existsSync(join(root, SRC, NARROW)) ? readJson(join(root, SRC, NARROW)).rows ?? {} : {});
+  /** The narrowed file of a row's original, held to its index and to the original; null where the row is not narrowed. */
+  const narrowOf = (name) => {
+    const row = kit.rows[name];
+    const n = narrow[row.original];
+    if (!n) return null;
+    const again = `run ${SRC}/narrow/make.py`;
+    const from = `${SRC}/${n.file}`;
+    if (n.of_sha256 !== row.sha256 || n.from?.[0] !== row.size?.[0] || n.from?.[1] !== row.size?.[1] || row.turned === true) { faults.push(`${name}: ${from} was made of another picture than the record's (${SRC}/${NARROW}: ${again})`); return null; }
+    if (!existsSync(join(root, from))) { faults.push(`${name}: its narrowed picture ${from} is not there (${again})`); return null; }
+    const bytes = readFileSync(join(root, from));
+    if (sha256(bytes) !== n.sha256) faults.push(`${name}: ${from} is not the file ${SRC}/${NARROW} holds (sha256)`);
+    const size = sizeOf(bytes, from);
+    if (size[0] !== n.from[0] - n.by || size[1] !== n.from[1] || size[0] !== n.size?.[0]) faults.push(`${name}: ${from} is ${size.join(' x ')}, and ${SRC}/${NARROW} says ${n.from.join(' x ')} narrowed by ${n.by} px`);
+    const ends = Array.isArray(row.caps) ? row.caps : row.slice ? [row.slice.left, row.slice.right] : null;
+    if (!ends || ends[0] > n.ends?.[0] || ends[1] > n.ends?.[1]) faults.push(`${name}: its ends are not inside what ${from} keeps pixel for pixel (${again})`);
+    return { n, bytes, size, from };
+  };
+  /** The size of a row's picture as its file lies in the game: the record's, or the narrowed file's. */
+  const sizeIn = (name) => { const row = kit.rows[name]; const n = narrow[row.original]; return n && row.turned !== true ? [row.size[0] - n.by, row.size[1]] : own(row); };
   /** The band of a frame: its row of the bands' index, held to the picture and the scale it was read on. */
   const bandOf = (name) => {
     const b = bands[name];
@@ -882,7 +937,21 @@ export function build(root = ROOT) {
     const size = sizeOf(bytes, from);
     const said = own(row);
     if (size[0] !== said[0] || size[1] !== said[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, its track ${said.join(' x ')}`);
-    files.set(out, bytes);
+    // A track baked narrower lays its mask cut by the same px (assets-src/ui-kit/narrow/make.py).
+    const cut = narrow[row.original]?.masks?.[name];
+    let ships = bytes;
+    if (narrow[row.original]) {
+      const cutFrom = `${SRC}/${cut?.file}`;
+      if (!cut || cut.of !== w.file || cut.of_sha256 !== w.sha256 || !existsSync(join(root, cutFrom))) faults.push(`${name}: its track is narrowed, and the mask of its well is not cut with it (run ${SRC}/narrow/make.py)`);
+      else {
+        ships = readFileSync(join(root, cutFrom));
+        if (sha256(ships) !== cut.sha256) faults.push(`${name}: ${cutFrom} is not the file ${SRC}/${NARROW} holds (sha256)`);
+        const [cw, ch] = sizeOf(ships, cutFrom);
+        const [tw, th] = sizeIn(name);
+        if (cw !== tw || ch !== th) faults.push(`${name}: ${cutFrom} is ${cw} x ${ch}, its narrowed track ${tw} x ${th}`);
+      }
+    }
+    files.set(out, ships);
     wellFiles.set(out, name);
     return { file: out, well: w.well, record: w.record_well };
   };
@@ -904,7 +973,8 @@ export function build(root = ROOT) {
       const size = sizeOf(bytes, from);
       const said = own(row);
       if (size[0] !== said[0] || size[1] !== said[1]) faults.push(`${name}: ${from} is ${size.join(' x ')}, the record says ${said.join(' x ')}${row.turned ? ' (its size, turned back)' : ''}`);
-      files.set(out, bytes);
+      // A picture baked narrower ships in its original's place; the original stays what it is traced to.
+      files.set(out, narrowOf(name)?.bytes ?? bytes);
       if (row.take) {
         // A piece made from a kept take: the original is the tool's file as it came, not the piece.
         const takePath = join(root, SRC, row.take);
@@ -929,11 +999,18 @@ export function build(root = ROOT) {
     // painted upright that the record measured lying down: its `size` there is after a quarter turn, and its
     // caps lie along the picture's height (the first at the top, the second at the bottom). The register says
     // `turned` and gives the file's own box; the painter lays it (kit/REQUESTS.md R61).
-    const [w, h] = own(row);
+    const [w, h] = sizeIn(name);
     const out = { file: pic.file, size: [w, h], frame: { x: 0, y: 0, w, h }, kind };
     if (kind === 'frame') out.slice = row.slice;
     if (kind === 'plate') out.caps = row.caps;
     for (const k of CARRIED) if (row[k] !== undefined) out[k] = row[k];
+    // A row whose picture is baked narrower says so, and by how much; its run is shorter by the same px.
+    const n = narrow[row.original];
+    if (n && row.turned !== true) {
+      out.narrowed = { from: own(row), by: n.by, original: `${SRC}/${row.original}`, says: `narrowed by ${n.by} px of ${n.from[0]} to ${n.from[0] - n.by}: ${NARROWED_SAYS}` };
+      if (Array.isArray(out.run)) out.run = [out.run[0] - n.by, ...out.run.slice(1)];
+      else if (typeof out.run === 'number') out.run -= n.by;
+    }
     if (kind === 'frame') Object.assign(out, bandOf(name) ?? {});
     if (row.kind !== kind) out.kit_kind = row.kind;
     const mask = wellOf(name);
@@ -1088,6 +1165,8 @@ export function build(root = ROOT) {
     over_screens: [...RIDE_OVER, ...OVER_A_RUN.map((o) => o.screen)].filter((id, i, a) => a.indexOf(id) === i && asksOver(id)).sort(),
   };
   files.set('kit/register.json', Buffer.from(json(register)));
+  // THE GUARD: no picture that ships has a side over the most (SIDE_MOST); each that has is named.
+  faults.push(...overSide(files));
   // No shipped text names an outside address but a face's licence: the build would fail on it (tools/build.mjs).
   for (const [path, bytes] of files) {
     if (!licences.has(path) && /\.(html|js|css|json|svg|txt|map)$/.test(path) && /https?:\/\//i.test(bytes.toString('utf8'))) faults.push(`${path} names an outside address: the built site may name none`);
@@ -1121,12 +1200,12 @@ export function build(root = ROOT) {
     }
     // The picture of a well: made by assets-src/ui-kit/wells/make.py from its track's picture, which is its original.
     const track = wellFiles.get(path);
-    if (track) { const [w, h] = own(kit.rows[track]); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[track].original}`] }; continue; }
+    if (track) { const [w, h] = sizeIn(track); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[track].original}`] }; continue; }
     // An export of the app's icon: made by assets-src/ui-kit/icon/make.py from the take and the picked original.
     const cut = iconFiles.get(path);
     if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
-    const [w, h] = own(kit.rows[name]);
+    const [w, h] = sizeIn(name);
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };
   }
   const pack = {
