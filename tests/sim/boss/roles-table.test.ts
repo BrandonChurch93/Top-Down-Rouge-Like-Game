@@ -1,12 +1,13 @@
 // THE TABLE OF ROLES (the lead's order of Dec 3, 2026, 1:58 PM MT): a signature is a file of its own beside
 // its role, `<role>-la<land>.ts` (role.ts, Signature), and a ride plays it only where roles.ts hands it to
-// its role (rolesOn for the Skylord, the Warlord and the Runner; breakerSigns for the Breaker, which the
+// its role (rolesOn for the Skylord, the Warlord, the Runner, the Marksman and the Bombardier; breakerSigns
+// for the Breaker, which the
 // frame plays itself). This test READS THE FOLDER: every signature file there is handed to its role, under
 // the land of its file's name and the key that file exports, or it stands on the short list of the not
 // handed below, by owner. A file handed to no role and not on that list is red; so is a file on the list
 // that is handed, and a name on the list that is no file.
 //
-// What is handed is read from the calls themselves: the three makers of the roles are wrapped here and keep
+// What is handed is read from the calls themselves: the five makers of the roles are wrapped here and keep
 // the list each was called with.
 //
 // No number of the game is typed here.
@@ -26,7 +27,8 @@ function keeping<M extends Record<string, unknown>>(original: M, maker: string):
   const make = original[maker] as (frame: unknown, signs: readonly Signature<unknown>[]) => unknown;
   return {
     ...original,
-    [maker]: (frame: unknown, signs: readonly Signature<unknown>[]) => {
+    // A maker called with no list is handed none (roles.ts before a role's first hand).
+    [maker]: (frame: unknown, signs: readonly Signature<unknown>[] = []) => {
       (given.lists[maker] ??= []).push(signs.map((s) => ({ role: s.role, land: s.land, key: s.key, name: s.name })));
       return make(frame, signs);
     },
@@ -36,9 +38,11 @@ function keeping<M extends Record<string, unknown>>(original: M, maker: string):
 vi.mock('../../../src/sim/boss/skylord', async (original) => keeping(await original<Record<string, unknown>>(), 'skylord'));
 vi.mock('../../../src/sim/boss/warlord', async (original) => keeping(await original<Record<string, unknown>>(), 'warlord'));
 vi.mock('../../../src/sim/boss/runner', async (original) => keeping(await original<Record<string, unknown>>(), 'runner'));
+vi.mock('../../../src/sim/boss/marksman', async (original) => keeping(await original<Record<string, unknown>>(), 'marksman'));
+vi.mock('../../../src/sim/boss/bombardier', async (original) => keeping(await original<Record<string, unknown>>(), 'bombardier'));
 
 /** The roles that carry signatures, by the word a signature file's name opens with. */
-const ROLE_OF: Record<string, RoleName> = { skylord: 'Skylord', warlord: 'Warlord', runner: 'Runner', breaker: 'Breaker' };
+const ROLE_OF: Record<string, RoleName> = { skylord: 'Skylord', warlord: 'Warlord', runner: 'Runner', breaker: 'Breaker', marksman: 'Marksman', bombardier: 'Bombardier' };
 
 /**
  * THE NOT HANDED, by owner: a signature file that is in the folder and is handed to no role yet, with who
