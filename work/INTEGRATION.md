@@ -858,3 +858,75 @@ MEASURED:
 - Red first, the two tests on the file as it was: 2 failed, 10 passed (`expected false to be true` for the body of no radius on the point). With the change: 12 passed.
 - The new test asks, for five boxes (three with a length, two with none) on a grid of 49 places each, that a body of no radius is wholly inside exactly where the rider's own `shapeTouchesRider` says it touches: the two readers read every box alike.
 - Red by hand on the one line, each put back: `r <= 0` alone (the place not asked), 2 fail; the width laid as a disc (`hypot(dx, dy) <= box.w && r <= 0`), 2 fail; the body's radius within the width (`hypot(dx, dy) + r <= box.w`), 2 fail; `false` as before, 2 fail.
+
+## The readers of a box with a length, one lattice against the rider's boxTouchesRider (on main `fc03d98d`; Dec 3, 2026, 5:21 PM MT)
+
+The lead's ask of 5:01 PM MT on the manager's BUILD-36 ("whether every reader of a hazard's shape reads a box with a length rightly is UNKNOWN to me"). No build: a table. A box is the contract's `BoxShape` (`src/sim/contract/types.ts`: the middle, the half-length vector, the half width; square at its two ends, turned by its vector). The reference is the rider's `boxTouchesRider` (`src/sim/rider/geometry.ts` l.66), first held itself against the contract's words at each box's four corners.
+
+The lattice (`tests/sim/integration/box-readers.test.ts`): the unit U is `rider_hurt_radius_L`; 80 boxes = 8 turns (by two whole steps: (1,0), (0,1), (1,1), (3,4), (-2,1), (1,-3), (-5,-12), (-1,0)) x 5 sizes (half length by half width, in U: 8x1, 6x2, 3x3, 2x3, 1x4) x 2 middles; the places are two grids of step U/2 out to the box's reach and 4 U past it; the bodies are a point, the rider's hurt circle and one of 2.5 U. A place within a hair (U / 2^20) of the rim of the question asked is counted apart and not held. Every count below is MEASURED on `origin/main` `fc03d98d` in a second work tree, by `BOX_READERS_OUT=<file> npx vitest run tests/sim/integration/box-readers.test.ts` (9 passed) and by a second file that is kept out of the repo because it reads five private functions by their own source text (3 passed); the counts are read from the two files written. The same counts were measured on `origin/trial/t34` `5e001e6f`, whose `src` and `bots` (but `bots/out`) are main's.
+
+RIGHT (the rectangle, square ends, turned), places that differ from the reference: 0.
+
+| Reader | Asked | Differ |
+|---|---|---|
+| the rider's `shapeTouchesRider` and `boxTouchesRider` (`src/sim/rider/geometry.ts` l.84, l.66): the hit | 918,628 | 0 |
+| the rider's `shapeAway` (l.166) and `shapeGap` (l.224), read as "within r and a hair" | 918,628 each | 0 |
+| the rider's `shapeDepth` (l.250), over zero where a point is inside; the depth itself; `shapeDeepest` (l.206) | 306,404; 18,438; 80 | 0 |
+| the contract's `bodyInBox` (`src/sim/contract/shapes.ts` l.28): a body wholly inside | 921,540 | 0 |
+| the bots' `boxDistance` and `shapeDistance` (`bots/policy.ts` l.255, l.266); under zero inside | 918,628 each; 306,404 | 0 |
+| the enemies' `shapeTouches` (`src/sim/enemies/hand.ts` l.193) | 918,628 | 0 |
+| the lords' `inShape` with its grow (`src/sim/boss/lords/geometry.ts` l.125); `placeOf` (`lords/beats.ts` l.66) is the middle | 918,628; 80 | 0 |
+| the Warlord's `holds` (`src/sim/boss/warlord-la8.ts` l.168), by its source text | 306,404 | 0 |
+| the scene's `keptLane` (`src/scenes/level/footprint.ts` l.110, the box at l.121): the cut is at the box's hindmost corner | 80 | 0 (within 3.55e-15 L) |
+| the scene's `laneOf` (`footprint.ts` l.75) with the marks' painter squared (`src/world/marks/shapes.ts`, `fill`), for a box LONGER than wide; and a square box not turned | 165,832; 19,884 | 0 |
+
+One note on a right reader: inside a turned box `shapeAway(...).d` reads up to 1.99e-15 L and not 0 (6,435 of 19,046 inside places). A reader that asks `d === 0` or `d <= 0` for "inside" would miss; the way out asks with its own hair, and `shapeDepth` is the reader for "inside".
+
+A CIRCLE THAT HOLDS THE BOX (a bound, right for what it is asked; 0 of 20,410 box places outside it): the first runner's `reachOf` (`src/sim/boss/runner-la2.ts` l.84; the circle to the corner, exactly); the way out's `circleAbout` (`src/sim/rider/way-out.ts` l.101; up to 1.414 times the corner's distance); the scene's dev `shapeCentre` (`src/scenes/level/dev/ride.ts` l.18). THE MIDDLE ONLY, by falling through: the enemies' `landsAt` (`src/sim/enemies/index.ts` l.177) and the elites' `placeOf` (`elites/play.ts` l.287), 80 of 80.
+
+NOT RIGHT, each its owner's to mend (measured, not held by the test: a mend must not be stopped by it).
+
+| Reader | What it reads | Count | Owner |
+|---|---|---|---|
+| the land rules' `disksOf` (`src/sim/enemies/landrule.ts` l.95, the box at l.105; asked through `siteFree`) | a chain of discs: the corners and the rim between discs are not read, nothing outside the box is | longer than wide: 1,508 of 14,198 box places unread, 0 over; shorter than wide: 2,899 of 4,848 unread, 0 over | enemies (ENEMIES 24 `76611bb8` is STATED mended for a box of no length; not on this main) |
+| the scene's item of a box (`src/scenes/level/model.ts` l.1432: a 'capsule') read by `inHazardItem` (`in-mark.ts` l.43) | round ends | longer than wide: 412 of 9,754 box places not in the mark, 0 over; not longer than wide: 6,100 of 140,572 places differ (1,098 missed, 5,002 over) | scene |
+| the scene's `laneOf` (`footprint.ts` l.75) with the marks' painter, for a box NOT longer than wide | a capsule of no length, so the painter's turn is lost and it draws a square of the width not turned | a square box turned: 868 of 33,596 places differ (370 missed, 498 over); shorter than wide: 8,220 of 87,092 (60 missed, 8,160 over) | scene (the stand-in of BUILD-32B) |
+| the lords' `ownShape` (`src/sim/boss/lords/geometry.ts` l.114) | throws on a box | 80 of 80 | lords (LORD 22 is STATED mended for `inShape` of a box of no length; not on this main) |
+| the boss's `ownShape` (`src/sim/boss/role.ts` l.366) | gives no shape for a box | 80 of 80 | boss |
+
+DOES NOT TAKE A BOX AT ALL (STATED, by reading; `tsc` refuses a box there): the boss's way-out check and its marks are typed `Shape`, not `AnyShape` (`role.ts` l.42 `wayOut(marks: Shape[])`; `src/sim/boss/index.ts` `shapeMark` l.1165 has no case for a box, `layTell(shape: Shape)` l.1836; `beat.ts` l.24; the lords' `frame.ts` `lay(shape: Shape)` l.295). So a lane laid as a box by a boss needs these opened first; today the boss lays the lane as a capsule and keeps the plan's rectangle in `Hazard.mark` (`boss/index.ts` l.1385, its own PICK).
+
+READERS THAT KNOW A LANE BY `kind === 'capsule'` and would pass a box over without a word (STATED, by `rg` and reading; each is right today because its own maker lays a capsule; each must be looked at by its owner if a lane's form becomes a box): the boss's `breaker-la4.ts` l.120, `breaker-la6.ts` l.110, `breaker-la7.ts` l.189, `breaker-la8.ts` l.133, `marksman.ts` l.394, `skylord.ts` l.704; the enemies' `burrower.ts` l.95, `landrule.ts` l.280, `ridges.ts` l.93 and l.157 (these two throw), `skirmisher.ts` l.245, l.271, l.301, l.345; the elites' `play.ts` l.409, l.415, l.460; the scene's `isShot` (`footprint.ts` l.47) and `model.ts` l.1426; `src/ui/edge-marker.ts` l.206; the bots' `threatShape` (`bots/policy.ts` l.286). STATED also: the rider's hit tests a box where the rider stands now, not swept from his last place (`src/sim/rider/geometry.ts` l.120, the box's branch of `shapeTouchesRider`; a capsule's is swept); the scene's stand-in painter draws a capsule's round ends (`src/scenes/level/table.ts` l.486), and the marks' painter squares a lane only where its numbers say so (`src/world/marks/paint.ts` l.100, `squareLanes` and `squareEnded` l.89).
+
+What the test holds from now on (9 tests, 1 of them run only with `BOX_READERS_OUT`): the reference at the four corners of all 80 boxes; the rider's five, the contract's, the bots' two, the enemies' `shapeTouches`, the lords' `inShape` and `placeOf`, and the scene's `keptLane`, each at 0 places that differ. No PICK. No number of the game is typed: the unit and the second middle are settings, the rest counts steps.
+
+NOT DONE: no reader was mended (none is the contract's but `bodyInBox`, which is right); the swept hit of a box was not measured; no ride.
+
+## The walls' clip: the key `Hazard.clip`, its guard and its one reading (`agent/integration`, on `e16c82c2`; Dec 3, 2026, 5:55 PM MT)
+
+The lead's ruling of 5:27 and 5:31 PM MT on the elites' line (game-plan/ENEMIES-elites.md l.20, l.188, l.390, l.479): `Hazard.clip?: 'walls'`, absent = as before. Built as the line says, with one thing more than the order names: the reading itself is in the contract (`src/sim/contract/clip.ts`: `clippedAt`, `clipWalls`, `clipCuts`, `clipCentre`), so that the rider's step 10, his way out and the scene's cut ask one function and cannot part. It is `firstHit` with radius 0 from the shape's centre to the place against the solids of class 'wall' alone, as the order words it. The guard is `clipStrays` (a word not of the list, or the key on a shape with no centre); `isHazardClip` is the guard of the word.
+
+Files: `src/sim/contract/types.ts` (`HAZARD_CLIPS`, `HazardClip`, `Hazard.clip`), `src/sim/contract/clip.ts` (new), `src/sim/contract/index.ts` (one line), `src/sim/contract/README.md` (a row and the last section), `tests/sim/contract/clip.test.ts` (new, 15 tests).
+
+PICK (one, `clip.ts`, `clipCentre`; ENEMIES-elites.md l.20): the line names a centre for a circle and a ring only, so a sector, a capsule and a box have none: the key on one cuts nothing and the guard says it strays. The lead's own pick (the shape's centre as the point the wall shadows from) stands as the line gives it.
+
+MEASURED on the tree of this commit:
+- Red first: the test was written and run before the key was in the contract and failed; counted afterwards with the export line of `index.ts` taken out and put back: 15 of 15 failed. With the key: 15 passed (one of the 15 was added after the last control below).
+- Red by hand on `clip.ts`, each put back and the file compared with its kept copy: every solid cuts (the class not asked), 3 fail; a sector given a centre, 1 fails; the key not asked, 2 fail; the place alone asked (no line), 10 fail; the guard forgetting the shape, 1 fails; a line a thousandth of an L wide (`firstHit` asked with a radius): 0 failed at first, so the test of the line's no width was added, and then 1 fails.
+- `npx tsc --noEmit -p .` exit 0. The quick list (`tests/sim/contract tests/sim/integration tests/sim/loop tests/engine-math.test.ts tests/no-clock.test.ts tests/bots/replays.test.ts`): 44 files, 563 passed, 30 skipped.
+
+NOT DONE: no whole run on this commit (the order: its sha goes to the three readers before any whole run); the rider does not read the key yet, so a hazard with the key hurts as one without it until the rider's rev; the scene does not cut the picture yet; no card writes the key.
+
+## The walls' clip on a sector: cut from the sector's own origin (`agent/integration`, on `2a4a7f3e`; Dec 3, 2026, 6:16 PM MT)
+
+The manager's BUILD-36A (6:07 PM MT, in the lead's mail of 6:12 PM MT) on game-plan/ENEMIES-elites.md l.541 to l.543 (the Chime Caller's Bell-Arc: "2.60 L outer radius centred on the planted Chime-Staff", "clipped at solid boundary walls only, never at field pillars"): the arc "takes the key as the disk and the ring do", cut from "the planted staff's place", "the point is one for the whole tell and the pulse", and the veteran's second wedge is cut from the same staff. So `clipCentre` of `src/sim/contract/clip.ts` gives a sector its own `x`, `y`, and the key on a sector no longer strays. The same one function (`clippedAt`; `clipWalls` and `clipCuts`). A capsule and a box still cut nothing, and the PICK of `clipCentre` now names those two alone.
+
+Files: `src/sim/contract/clip.ts` (one case and its words), `src/sim/contract/types.ts` (the words of `Hazard.clip`), `src/sim/contract/README.md`, `tests/sim/contract/clip.test.ts` (one test new, one turned: 16 tests).
+
+MEASURED on the tree of this commit:
+- Red first, the two tests on `clip.ts` as it was: 2 failed, 14 passed ("expected null to deeply equal" the origin; the sector strayed). With the case: 16 passed.
+- Red by hand, put back and compared with the kept copy: a box given its middle as a centre, 1 fails.
+- `npx tsc --noEmit -p .` exit 0.
+- The new test asks a sector that opens toward the wall and one that opens away from it (the point is the origin, not a place of the arc), with an inner radius over zero: behind the wall cut, short of it and on the far side not, a pillar in the wall's place nothing, no key nothing.
+
+NOT DONE: the same as the section before: nothing reads the key yet.
