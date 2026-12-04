@@ -4,7 +4,7 @@
 //
 // Plain rules: no drawing, no browser call, no clock of the machine. Every number is a setting read from the
 // data; nothing of the game is typed here. Another module is reached only through ctx.modules.
-import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, hudFoot, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
+import { NO_TICK, STEER_GRID, MODEL_WAY_STREAM, ZOOM_NONE, clippedAt, enemyById, hudFoot, isRegenHeld, optionOn, solidGap, solidTouch, solidsOf, stepSeconds, waveDamageMult } from '../contract/index';
 import { hurts, mayLand, ofSpentGroup, overlapClock, slowShare, wordsBegin, wordsEnd, wordsLanded } from './words';
 import type { WordsOwn } from './words';
 import type { Bounds, Ctx, DamageClass, Enemy, Hazard, InputEvent, RiderHit, RiderHitResult, RiderModule, ShoveWay, Solid, State, Vec } from '../contract/index';
@@ -1881,11 +1881,19 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
     else delete own.words;
   },
 
-  /** Step 11: regeneration, after the tick's damage and healing; never more than the missing health. */
+  /**
+   * Step 11: regeneration, after the tick's damage and healing; never more than the missing health.
+   * R110 (the manager's BUILD-57 point 2 (b), ruled in Brandon's place: "IN F3'S WAIT THE KNIGHT'S HEALTH
+   * DOES NOT MEND BY TIME, from the end of F3's strike until the tick he stands inside. Nothing else of his
+   * changes"): on a tick the contract's isRegenHeld is true (the fight carries the lords' presence
+   * `regenHeld`) what mends by time alone mends nothing. His maximum health is followed as ever, and a heal
+   * that is no time's (`heal`: a food, a relic's) is paid as before.
+   */
   regen(state, _ctx) {
     followMaxHp(state);
     const r = state.rider;
     if (r.hp <= 0 || r.hp >= r.maxHp) return;
+    if (isRegenHeld(state)) return;
     const perTick = state.build.derived.regenPerS * stepSeconds();
     if (perTick > 0) r.hp = Math.min(r.maxHp, r.hp + perTick);
   },
