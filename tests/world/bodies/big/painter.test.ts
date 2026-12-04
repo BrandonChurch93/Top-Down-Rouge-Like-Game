@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
 import { ICE, frozenMark } from '../../../../src/world/bodies/ice';
+import * as iceModule from '../../../../src/world/bodies/ice';
 import { edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
@@ -134,39 +135,50 @@ describe('the painter of a big painted body', () => {
     expect(hitAt(undefined, T + tint.ticks + 1)).toMatchObject({ tint: 0xffffff });
   });
 
-  it('lays no ice itself and tells a stunned body\'s box, so that the scene\'s frozen item lays the block round the body as drawn', () => {
+  it('lays no ice itself and tells a stunned body\'s box, so that the scene\'s frozen item lays the ice round the body as drawn', () => {
     type Shape = { shape: string; x: number; y: number; sx: number; sy: number };
+    type Laid = { cx: number; cy: number; w: number };
+    // Where the ice lies, not the shapes of its look: the bodies' own word of the box the ice was laid round
+    // (`icedBox()`, the told key's box with no margin; the disc of a body that told nothing), where the ice's module
+    // says it. On a tree whose ice is the one block and says no box, the block itself: its middle, its width
+    // without the ice's margin.
+    const icedBox = (iceModule as unknown as { icedBox?: () => Laid | null }).icedBox;
+    const grow = 1 + 2 * ICE.pad;
+    const laidOf = (shapes: Shape[]): Laid => {
+      if (icedBox) { const b = icedBox(); expect(b).not.toBeNull(); return b!; }
+      expect(shapes[0]!.shape).toBe('box');
+      return { cx: shapes[0]!.x, cy: shapes[0]!.y, w: shapes[0]!.sx / grow };
+    };
     const frozen = (flags: number, id: number) => {
       const s = sink(9), shapes: Shape[] = [];
       const it9 = item({ id, size: body.radiusL, flags });
       // the painter's own sink throws at any shape: a painted body lays none, stunned or not
       bigPainter(body, every)(it9, s.sink);
       frozenMark({ ...it9, kind: 'status', look: 'frozen', form: '' } as unknown as WorldItem, { ...s.sink, add: (shape: string, x: number, y: number, sx: number, sy: number) => { shapes.push({ shape, x, y, sx, sy }); } } as WorldSink);
-      return { block: shapes[0]!, key: s.laid[1]! };
+      expect(shapes.length).toBeGreaterThan(0);
+      return { ice: laidOf(shapes), key: s.laid[1]! };
     };
-    const grow = 1 + 2 * ICE.pad;
-    // stunned: the block's middle is the middle of the key (wL 1, hL 2, feet at 0.9 of its height) and it is the key's width with the ice's margin
+    // stunned: the ice's middle is the middle of the key (wL 1, hL 2, feet at 0.9 of its height) and it lies round the key's width
     const told = frozen(FLAG.stunned, 41);
-    expect(told.block.shape).toBe('box');
-    expect(told.block.x).toBeCloseTo(3, 12);
-    expect(told.block.y).toBeCloseTo(4 + (0.5 - 0.9) * Math.abs(told.key.sy), 12);
-    expect(told.block.sx).toBeCloseTo(Math.abs(told.key.sx) * grow, 12);
-    // mirrored, a key whose feet are not under its middle: the box's middle goes to the other side
+    expect(told.ice.cx).toBeCloseTo(3, 12);
+    expect(told.ice.cy).toBeCloseTo(4 + (0.5 - 0.9) * Math.abs(told.key.sy), 12);
+    expect(told.ice.w).toBeCloseTo(Math.abs(told.key.sx), 12);
+    // mirrored, a key whose feet are not under its middle: the ice's middle goes to the other side
     const off: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.25, ay: 0.9 });
     const side = (facing: 1 | -1) => {
       const s = sink(9), shapes: Shape[] = [];
       const it9 = item({ id: 43, size: body.radiusL, flags: FLAG.stunned, facing });
       bigPainter(body, off)(it9, s.sink);
       frozenMark({ ...it9, kind: 'status', look: 'frozen', form: '' } as unknown as WorldItem, { ...s.sink, add: (shape: string, x: number, y: number, sx: number, sy: number) => { shapes.push({ shape, x, y, sx, sy }); } } as WorldSink);
-      return shapes[0]!.x;
+      return laidOf(shapes).cx;
     };
     expect(side(1)).toBeCloseTo(3 + 0.25, 12);
     expect(side(-1)).toBeCloseTo(3 - 0.25, 12);
     // not stunned: the painter tells nothing and the scene's item falls back on the disc of the rules
     const untold = frozen(0, 42);
-    expect(untold.block.x).toBeCloseTo(3, 12);
-    expect(untold.block.y).toBeCloseTo(4, 12);
-    expect(untold.block.sx).toBeCloseTo(2 * body.radiusL * grow, 12);
+    expect(untold.ice.cx).toBeCloseTo(3, 12);
+    expect(untold.ice.cy).toBeCloseTo(4, 12);
+    expect(untold.ice.w).toBeCloseTo(2 * body.radiusL, 12);
   });
 
   it('lays nothing where the sheets hold no frame of the key', () => {
@@ -209,7 +221,7 @@ describe('the painter of a big painted body', () => {
 
 describe('the two doors of the big bodies', () => {
   it('hangs each line on its pack, look and form', () => {
-    expect(BODIES.map((l) => [l.pack, l.look, l.form])).toEqual([['la1', 'enemy_la1_giant_boar_raider', 'giant'], ['la1', 'enemy_la1_siege_breaker_ogre', 'boss'], ['la1', 'enemy_la1_ironclad_captain', 'namedElite']]);
+    expect(BODIES.map((l) => [l.pack, l.look, l.form])).toEqual([['la1', 'enemy_la1_giant_boar_raider', 'giant'], ['la1', 'enemy_la1_siege_breaker_ogre', 'boss'], ['la1', 'enemy_la1_ironclad_captain', 'namedElite'], ['la1', 'enemy_la1_giant_gargoyle_hound', 'giant'], ['la1', 'enemy_la1_giant_battering_rammer', 'giant']]);
     for (const line of BODIES) expect(typeof line.painter(every)).toBe('function');
   });
   it('installBig names its lines and is safe to call twice', () => {

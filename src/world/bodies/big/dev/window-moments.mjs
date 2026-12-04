@@ -72,18 +72,29 @@ const BODIES = {
 };
 for (const b of Object.values(BODIES)) { b.look = KEYS[b.part].look; b.top = TOPS[b.part]; b.L = JSON.parse(readFileSync(at(`assets-src/${b.part}/part.json`), 'utf8')).size.L; }
 /**
+ * The key of a body's sheet that reaches highest (tops.json, `topFrame`: the outline or the rim of a key), as the
+ * place of that key among its clip's keys (keys.json): where a moment asks for the body's highest pose.
+ */
+const TOP_KEY = Object.fromEntries(Object.entries(BODIES).map(([name, b]) => {
+  const found = /^(?:edge|rim|flash)-(.+)-(\d+)$/.exec(b.top.topFrame);
+  if (!found || !(KEYS[b.part].clips[found[1]] > 0)) throw new Error(`window moments: tops.json names ${b.top.topFrame} as the highest frame of ${b.part}, which is no key of keys.json`);
+  return [name, { clip: found[1], nth: Number(found[2]), of: KEYS[b.part].clips[found[1]] }];
+}));
+/**
  * The moments: the words a row begins with (window-proof.py finds a row by them), the body, and what the rules
  * must say: a tell of the attack the boss module names (src/sim/boss/index.ts, AttackName) in a loop, a tell of
  * the elite's card of that place among his cards, or the ice.
  */
 const MOMENTS = [
   { words: 'Boar Warcry Rally tell', body: 'giant', attack: 'warcry', loop: (n) => true, loopWords: 'any loop' },
+  { words: 'Boar Hook tell', body: 'giant', attack: 'hook', loop: (n) => true, loopWords: 'any loop' },
   { words: 'Boar frozen', body: 'giant', frozen: true },
   { words: 'Ogre second loop Breaker Charge tell', body: 'ogre', attack: 'charge', loop: (n) => n > 0, loopWords: 'after the first loop' },
   { words: 'Ogre second loop Overhead Smash tell', body: 'ogre', attack: 'smash', loop: (n) => n > 0, loopWords: 'after the first loop' },
   { words: 'Ogre second loop Quake Stomp tell', body: 'ogre', attack: 'quake', loop: (n) => n > 0, loopWords: 'after the first loop' },
   { words: 'Ogre frozen', body: 'ogre', frozen: true },
   { words: 'Captain Shield-Wall Rally tell', body: 'captain', card: 'Shield-Wall Rally' },
+  { words: 'Captain Shield-Wall Rally strike', body: 'captain', card: 'Shield-Wall Rally', hand: 'strike', key: TOP_KEY.captain },
   { words: 'Captain frozen', body: 'captain', frozen: true },
   { words: 'Boar hit', body: 'giant', hit: true },
   { words: 'Ogre hit', body: 'ogre', hit: true },
@@ -204,7 +215,7 @@ try {
           let tell = null;
           if (body.elite) {
             const bag = e.ai?.elite;
-            if (bag && bag.st === 'tell' && cardName(bag.card) === m.card) tell = { until: bag.until, said: `tell of ${m.card} (card ${bag.card})` };
+            if (bag && bag.st === (m.hand ?? 'tell') && cardName(bag.card) === m.card) tell = { until: bag.until, said: `${m.hand ?? 'tell'} of ${m.card} (card ${bag.card})` };
           } else if (own && st.boss.stage === 'fight') {
             loops[m.body] = Math.max(loops[m.body] ?? 0, own.loop ?? 0);
             if (own.phase === 'tell' && own.attack === m.attack && m.loop(own.loop ?? 0)) tell = { until: own.until, said: `tell of ${m.attack}, loop ${own.loop} step ${own.step}${own.rose ? ', risen' : ''}` };
@@ -213,7 +224,8 @@ try {
           if (tell === null) { tells.delete(key); continue; }
           let hand = tells.get(key);
           if (!hand || hand.until !== tell.until) { hand = { from: now, until: tell.until, noted: false }; tells.set(key, hand); }
-          const share = body.elite ? SHARE_ELITE : SHARE_FIGHT;
+          // a moment that names a key is taken in the middle of that key's share of the hand (the keys of a clip share its time evenly)
+          const share = m.key ? (m.key.nth - 0.5) / m.key.of : body.elite ? SHARE_ELITE : SHARE_FIGHT;
           const due = hand.from + Math.floor((hand.until - hand.from) * share);
           if (!hand.noted && now >= due && (!flash || now >= hand.until - 1)) {
             hand.noted = true;

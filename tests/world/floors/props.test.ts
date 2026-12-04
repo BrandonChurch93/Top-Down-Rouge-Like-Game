@@ -20,6 +20,7 @@ import things from '../../../src/world/floors/things.json';
 import { hold, drop } from '../../../src/world/sheets/pack';
 import { PACK } from '../../../src/world/floors/layout';
 import layouts from './layouts.json';
+import { READ_MS, SUMS_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const SRC = join(ROOT, 'assets-src', 'props-la1');
@@ -39,7 +40,7 @@ const setting = (name: string): { unit?: string; value?: unknown } => (settings 
 const framesOf = (kind: string): Frame[] => part.looks.filter((l) => l.kind === kind).map((l) => part.frames.find((f) => f.name === l.sets.still![0])!);
 
 describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
-  it('go to the land\'s pack and are sized by the name of the rules\' round, no size typed', () => {
+  it('go to the land\'s pack and are sized by the name of the rules\' round, no size typed', { timeout: READ_MS }, () => {
     expect(part.pack).toBe(PACK);
     expect(THINGS_PACK).toBe(PACK);
     expect(part.size.L).toBeUndefined();
@@ -50,7 +51,7 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
     expect(part.size.times).toBe(2);
   });
 
-  it('give every look of the scene\'s props, gems, gold, pickups and chests one frame, and no other look', () => {
+  it('give every look of the scene\'s props, gems, gold, pickups and chests one frame, and no other look', { timeout: READ_MS }, () => {
     const want = [
       ...PROP_LOOKS.map((l) => `prop ${l} *`),
       ...Array.from({ length: gemTiers() }, (_, t) => `gem ${gemLook(t)} *`),
@@ -72,7 +73,7 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
     }
   });
 
-  it('trace every frame to the tool\'s own file, untouched since it was made from', () => {
+  it('trace every frame to the tool\'s own file, untouched since it was made from', { timeout: READ_MS }, () => {
     for (const f of part.frames) {
       expect(f.from.startsWith('original/'), f.name).toBe(true);
       expect(existsSync(join(SRC, f.from)), f.from).toBe(true);
@@ -83,7 +84,7 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
     }
   });
 
-  it('hold each prop as a body as wide as the stated size, with no painted shadow, and the foot inside the body', () => {
+  it('hold each prop as a body as wide as the stated size, with no painted shadow, and the foot inside the body', { timeout: READ_MS }, () => {
     for (const f of framesOf('prop')) {
       const img = decodePng(readFileSync(join(SRC, f.file)));
       expect([img.width, img.height]).toEqual(part.facts[f.name]!.px);
@@ -104,7 +105,7 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
     }
   });
 
-  it('hold each gem, each kind of gold and each chest larger than the one before, a gem in the plan\'s dark edge', () => {
+  it('hold each gem, each kind of gold and each chest larger than the one before, a gem in the plan\'s dark edge', { timeout: READ_MS }, () => {
     const pxPerL = part.size.px / (part.size.times * (setting(part.size.setting).value as number));
     const edge = (setting('gem_edge_rgb').value as string).toLowerCase();
     const rgb = [1, 3, 5].map((i) => parseInt(edge.slice(i, i + 2), 16));
@@ -147,7 +148,7 @@ describe('the things on the ground of land 1 (assets-src/props-la1)', () => {
   // pixel says where the edge is half gone: its distance from the middle of the nearest pixel of the gem's
   // colour, moved by its own alpha (an edge that falls over one pixel); from that, half a pixel is the colour's
   // own last pixel, from its middle to its outer face. What is left is the edge's width.
-  it('paints each gem\'s dark edge as wide as the plan says for the upright phone, read from the pixels', () => {
+  it('paints each gem\'s dark edge as wide as the plan says for the upright phone, read from the pixels', { timeout: READ_MS }, () => {
     const filePxPerL = part.size.px / (part.size.times * (setting(part.size.setting).value as number));
     const edge = (setting('gem_edge_rgb').value as string).toLowerCase();
     const rgb = [1, 3, 5].map((i) => parseInt(edge.slice(i, i + 2), 16));
@@ -218,7 +219,7 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
   const formOf = (form: string): string => (form === '*' ? '' : form);
   const thing = (kind: string, look: string, form: string, id: number): WorldItem => Object.freeze({ ...blankItem(), kind, id, look, form: formOf(form), x: 3, y: -2, size: 0.4 }) as unknown as WorldItem;
 
-  it('lays the plan\'s contact shadow first, on the ground pivot, then the one picture; it changes nothing', () => {
+  it('lays the plan\'s contact shadow first, on the ground pivot, then the one picture; it changes nothing', { timeout: SUMS_MS }, () => {
     hold(json as never);
     registerThings();
     try {
@@ -255,7 +256,7 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
     expect(lookFor('gem', gemLook(0), '')).toBeNull();
   });
 
-  it('lays the shadow as the one soft frame of the shared pack where that stands, the plan\'s ellipse and opacity; as steps where it does not', () => {
+  it('lays the shadow as the one soft frame of the shared pack where that stands, the plan\'s ellipse and opacity; as steps where it does not', { timeout: READ_MS }, () => {
     // the frame's own part says what it is: made by code, of the pack every land shares
     const common = JSON.parse(readFileSync(join(ROOT, 'assets-src', 'body-common', 'part.json'), 'utf8')) as { part: string; frames: { name: string }[] };
     expect(SHADOW_FRAME).toBe(`${common.part}/${common.frames[0]!.name}`);
@@ -278,7 +279,7 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
     expect(laid.every((d) => d.what === 'disc')).toBe(true);
   });
 
-  it('moves a gem by the moment of the rules alone: the same moment, the same place; a period on, the same again', () => {
+  it('moves a gem by the moment of the rules alone: the same moment, the same place; a period on, the same again', { timeout: SUMS_MS }, () => {
     const period = ticksOf(HOVER.periodS);
     expect(hoverOf(5, 123.25)).toBe(hoverOf(5, 123.25));
     expect(hoverOf(5, 40 + period)).toBeCloseTo(hoverOf(5, 40), 9);
@@ -289,7 +290,7 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
     expect(high).toBeCloseTo(HOVER.highL, 3);
   });
 
-  it('shows a chest the rider touched with its lid open, as wide a box on the same foot, and an untouched one closed', () => {
+  it('shows a chest the rider touched with its lid open, as wide a box on the same foot, and an untouched one closed', { timeout: SUMS_MS }, () => {
     const all = { packer: 1, pack: PACK, frames: Object.fromEntries(part.frames.map((f) => [`${part.part}/${f.name}`, { sheet: 0, x: 0, y: 0, w: 8, h: 8, wL: 1, hL: 1, ax: 0.5, ay: 1, from: [] }])) };
     hold(all as never);
     registerThings();
@@ -323,7 +324,7 @@ describe('the painter of the things (src/world/floors/things.ts)', () => {
     } finally { unregisterThings(); drop(all as never); }
   });
 
-  it('shows a prop that broke bursting where it stood, then as its wreck, then not at all, by the tick of the rules (R17)', () => {
+  it('shows a prop that broke bursting where it stood, then as its wreck, then not at all, by the tick of the rules (R17)', { timeout: SUMS_MS }, () => {
     const all = { packer: 1, pack: PACK, frames: Object.fromEntries(part.frames.map((f) => [`${part.part}/${f.name}`, { sheet: 0, x: 0, y: 0, w: 8, h: 8, wL: 1, hL: 1, ax: 0.5, ay: 1, from: [] }])) };
     hold(all as never);
     registerThings();

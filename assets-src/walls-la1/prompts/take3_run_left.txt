@@ -1,0 +1,15 @@
+A sprite sheet for a top-down pixel-art action game, on a fully transparent background. The picture is very tall: three times as tall as it is wide.
+
+It holds THREE separate straight pieces of the TOP of one and the same low, worn, unbroken stone curtain wall, standing side by side like three columns, with clear transparent space between them. Each piece runs perfectly vertical through the WHOLE height of the picture and is cut off flat by the picture's top edge and by its bottom edge: no end caps, no towers, no buttresses, no gates, no gaps, no breaks, no collapsed parts.
+
+This is the wall of the second image (the game's own wall, with its stone, its merlons and its flagstone walk), but the stretch that runs away from the viewer along the LEFT side of a courtyard, as in the first image: it is seen steeply from above, so only its top shows, no front face. Across each piece, from left to right:
+- along its outer LEFT edge: one column of low, worn, blocky battlement merlons, evenly spaced, of the same size and look as the merlons of the second image, with open gaps between them;
+- the flat top walk of worn flagstones, seen from above;
+- along its inner RIGHT edge: one slightly raised coping course of longer blocks, ending in a clean, perfectly straight vertical edge with a thin dark outline.
+Each piece is about as wide as the wall of the second image is tall. Moss and lichen on some stones and merlons, small weeds in a few joints.
+
+The three pieces have the same width, the same merlon spacing and the same block sizes as each other and as the second image, but differ in their details: which stones are chipped, mossy or darker. They will be joined end to end into one long wall, so no piece has anything special at its ends.
+
+NOTHING beside the wall: no grass, no ground, no flowers, no loose stones, no cast shadow, no land. Everything that is not wall is fully transparent, also the gaps between the merlons.
+
+Style: exactly the stone, the colours and the crisp hand-pixelled 16-bit look of the second image, in keeping with the game's approved land painting (third image): thin dark outlines, warm low light from the upper left, muted dusk colours. No text, no labels, no frame, no characters.

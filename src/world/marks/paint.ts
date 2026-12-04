@@ -10,9 +10,10 @@
 // chance, no state of its own.
 import type { WorldItem, WorldSink } from '../../contracts/world';
 import { attackCards, type AttackMarkShape } from '../../data/index';
-import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
+import { ACCENT_TICKS, ARENA_TICKS, AURA, BRACKET, COMING, CUE, GLOW_STEPS, GOING, NEUTRAL, SOLID, SPARK, SPOT, STRIP, coneShare, diskShare, flashes, paintNumbers, ringShare, shockShare, eliteRadiusL, type PaintNumbers } from './numbers';
 import { ELITE_CLASS, drawnLengthL, eliteRim } from '../bodies/plan';
 import { healthHalfWideL } from './field';
+import { holeOf, holedSink, sideLines } from './hole';
 import type { MarkKind } from './seam';
 import { arcLine, fill, laneFrame, share, squareAcross, squareBand, stroke, wedgeBuild, type Card, type Lay } from './shapes';
 
@@ -451,9 +452,34 @@ export function strikesNow(it: WorldItem, sink: WorldSink): boolean {
   return age >= 0 && age <= ACCENT_TICKS;
 }
 
+/** How far a straight piece of a cut is laid out over its neighbours, in L (numbers.ts, PICK 28): 0 on a sink that says no device pixel. */
+function lapOf(sink: WorldSink): number {
+  return sink.pixelL !== undefined && sink.pixelL > 0 ? sink.pixelL * STRIP.lap : 0;
+}
+
+/**
+ * A danger mark of an item, whole or holed (R81; src/contracts/world.ts, WorldItem.hole; hole.ts). A holed
+ * one is the same mark laid through a sink that cuts the hole's rectangle out of every piece, so nothing of
+ * it lies inside the hole, in its tell and in its strike; then the hole's two long sides are drawn with the
+ * strip's thin ivory line wherever the mark's paint lies beside them (LA7-gloaming-glade.md l.53; numbers.ts,
+ * STRIP). The line lies inside the hole, flush with the side: the danger's paint ends where the line begins.
+ */
+function dangerOf(it: WorldItem, sink: WorldSink): void {
+  const card = cardFor(it);
+  const hole = holeOf(it);
+  if (!hole) {
+    paintDanger(card, it.t, it.form === 'live', sink, strikesNow(it, sink));
+    return;
+  }
+  const n = numbersFor(sink);
+  const w = widths(n, sink.pointL, true, sink.pixelL);
+  paintDanger(card, it.t, it.form === 'live', holedSink(sink, hole, w.pale * STRIP.rimOff, lapOf(sink), lapOf(sink) * STRIP.lapMost), strikesNow(it, sink));
+  sideLines(layer(sink, STRIP.line, 1), hole, card, n.outsetL, w.pale);
+}
+
 /** The row `hazard`: a danger mark in its tell or its strike. */
 export function hazard(it: WorldItem, sink: WorldSink): void {
-  paintDanger(cardFor(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
+  dangerOf(it, sink);
 }
 
 /**
@@ -468,16 +494,20 @@ export function hazard(it: WorldItem, sink: WorldSink): void {
  * family's own form.
  */
 export function warning(it: WorldItem, sink: WorldSink): void {
-  if (it.look === ENTRY_LOOK) {
-    entryMark(it, sink);
-    return;
-  }
-  if (it.look === SOLID_LOOK || it.look === NEUTRAL_LOOK) {
+  if (it.look === ENTRY_LOOK || it.look === SOLID_LOOK || it.look === NEUTRAL_LOOK) {
+    // A mark that hurts nobody is cut by its hole as every mark is, and carries no line: the strip's line
+    // says where the safe ground begins in a mark that hurts, and here nothing hurts.
+    const hole = holeOf(it);
+    const into = hole ? holedSink(sink, hole, widths(numbersFor(sink), sink.pointL, false, sink.pixelL).pale * STRIP.rimOff, lapOf(sink), lapOf(sink) * STRIP.lapMost) : sink;
+    if (it.look === ENTRY_LOOK) {
+      entryMark(it, into);
+      return;
+    }
     const card = cardFor(it);
-    brokenMark(card, sink, it.look === SOLID_LOOK ? SOLID.tan : NEUTRAL.inner, formOf(it, card), it.t, it.form === 'live');
+    brokenMark(card, into, it.look === SOLID_LOOK ? SOLID.tan : NEUTRAL.inner, formOf(it, card), it.t, it.form === 'live');
     return;
   }
-  paintDanger(cardFor(it), it.t, it.form === 'live', sink, strikesNow(it, sink));
+  dangerOf(it, sink);
 }
 
 /** A line of a neutral cue: its graphite outer, and its inner (off-white, or a solid's tan) one dark edge short of every side. */

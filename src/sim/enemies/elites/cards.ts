@@ -357,6 +357,15 @@ export interface Card {
    * inFull).
    */
   whole: boolean;
+  /**
+   * The card follows the land's Fae Glamour (ENEMIES-elites.md l.437: he "follows LA7's exact LR55 `Fae
+   * Glamour` rule ... before a piercing spear vault"; l.438: "Follows the exact `Fae Glamour` step contract";
+   * ENEMIES-behaviours.md l.594 to l.601: "The Huntsman ... use the same formula, cues, timing, caps and
+   * cancellation rules"). The rule is the land's and one (../glamour.ts: the copy, its cap, the step, its
+   * word): where this card is ready but for the feet, the place and the way out, the hand asks the frame's
+   * `Host.ruleStart` and does as it is answered (./play.ts, playOn). The hand holds no line of the rule.
+   */
+  glamour: boolean;
   /** The pause between two acts and what it counts from: the strike's end, or the strike's first tick. */
   rest: number;
   recovery: number;
@@ -533,6 +542,7 @@ interface CardInit {
   stays?: number;
   sight?: boolean;
   whole?: boolean;
+  glamour?: boolean;
   when(look: Look): Lock | null;
   again?(look: Look): Lock | null;
   chain?: { to: number; rest: number; within: number };
@@ -563,7 +573,7 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
       heading: c.heading, name: c.heading.slice(0, comma).trim(), elite: c.heading.slice(comma + 1).trim(), line: c.line,
       form: c.form, forms: c.forms, waits: c.waits ?? [], acts: c.acts, rest: c.rest ?? 0,
       recovery: ticks(eliteNumber(c.heading, 'recovery_s')), from: c.from ?? 'end',
-      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? false,
+      cooldown: ticks(eliteNumber(c.heading, 'cooldown_s')), stays: c.stays ?? 0, open: c.open ?? false, snaps: c.snaps ?? false, sight: c.sight ?? false, whole: c.whole ?? false, glamour: c.glamour ?? false,
       when: c.when, again: c.again ?? ((look) => look.lock()), chain: c.chain ?? null, summon: c.summon ?? null, rally: c.rally ?? null, pool: c.pool ?? null, spill: c.spill ?? null, death: c.death ?? null, ridge: c.ridge ?? null, patch: c.patch ?? null, prop: c.prop ?? null, trim: c.trim ?? null,
       ...(c.clear ? { clear: c.clear } : {}),
     });
@@ -1168,7 +1178,11 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
   {
     const h = 'Glamour Spear-Vault, Huntsman of the Glade';
     add({
-      heading: h, line: 437, form: 'rush', forms: 'rush + Fae Glamour copy', waits: ['the Fae Glamour copy and step (l.439 to l.441): a copy of a body, CONTRACT 3'],
+      // The copy and the step are the land rule's own (../glamour.ts), asked through the frame's
+      // Host.ruleStart where this card is ready (l.437, l.438; ./play.ts, playOn).
+      // Until the rule names him a carrier (../glamour.ts, GLAMOUR_CARRIERS, its owner's line) it answers him
+      // 'none' and the card is the plain rush.
+      heading: h, line: 437, form: 'rush', forms: 'rush + Fae Glamour copy', waits: ['the land rule\'s list of carriers names him (../glamour.ts, its owner\'s; l.437, l.439 to l.441): the hand\'s side is built'], glamour: true,
       acts: [rushAct(h, 'tell_s')],
       when: (look) => (inRange(h, look) ? look.lock() : null),
     });

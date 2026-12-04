@@ -7,6 +7,7 @@
 // The fault: `revealed` and `fresh` of the account were written by no file of src/app, so a weapon lent and
 // shown never came to the Store.
 // No number of the game is typed here: the schedule, the ids and the levels are the data's.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';

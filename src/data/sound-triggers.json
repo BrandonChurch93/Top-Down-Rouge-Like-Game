@@ -33,9 +33,9 @@
       "app.stablePick": 9,
       "app.taskDone": 1,
       "app.weaponRevealed": 1,
-      "attackBeat": 617,
+      "attackBeat": 616,
       "auraEnded": 1,
-      "bossBeat": 137,
+      "bossBeat": 138,
       "bossEscaped": 4,
       "bossKilled": 75,
       "bossKilled.land": 8,
@@ -105,7 +105,7 @@
     },
     "cues": 1356,
     "lines": 2186,
-    "loose": 125,
+    "loose": 126,
     "mapMemberRows": 2650,
     "mapRows": 4248,
     "mapRowsWithoutCue": 153,
@@ -1401,8 +1401,8 @@
     ],
     "B093": [
       {
-        "key": "enemy_la2_rotcap_sporemother|Keg Lob|strike",
-        "trigger": "attackBeat"
+        "key": "enemy_la2_rotcap_sporemother|B093",
+        "trigger": "bossBeat"
       }
     ],
     "B094": [
@@ -1897,7 +1897,7 @@
     ],
     "B171": [
       {
-        "key": "enemy_la4_jackal_sun_archer|Tracking Burst|tell",
+        "key": "enemy_la4_jackal_sun_archer|Sun-Mirror Flank|tell",
         "trigger": "attackBeat"
       }
     ],
@@ -11587,6 +11587,7 @@
     "B052",
     "B083",
     "B087",
+    "B093",
     "B094",
     "B120",
     "B130",

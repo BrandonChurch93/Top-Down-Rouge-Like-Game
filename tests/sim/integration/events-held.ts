@@ -39,20 +39,27 @@ export interface LevelAsk {
   runner: string;
 }
 
+/** The whys that are the walls': said on a walled level alone. The third, 'noRoom', is the cap's and is said on any level. */
+const WALLS_WHYS = ['noPlace', 'walled'] as const satisfies readonly NotHeldWhy[];
+
 /**
  * The faults of a level's count against the ruling, each a line that names its kind; none = [].
- *  - an open level holds every event: nothing is not held there;
+ *  - an open level holds every event its caps have room for: nothing is not held there for the walls
+ *    ('noPlace', 'walled'); an event not held for no room under its cap ('noRoom', the manager's BUILD-47
+ *    (b)) is no fault, there or on a walled level;
  *  - on a walled level the gold runner's event never starts, and it is said not held, for the walls;
- *  - 'walled' is said of the gold runner's event alone; any other event not held had no place.
+ *  - 'walled' is said of the gold runner's event alone; any other event not held had no place or no room.
  */
 export function heldFaults(ask: LevelAsk, held: EventsHeld): string[] {
   const faults: string[] = [];
   for (const kind of Object.keys(held.notHeld).sort()) {
-    if (!ask.walled) faults.push(`${kind}: not held on an open level (${notHeldCount(held, kind)})`);
+    const forWalls = WALLS_WHYS.reduce((n, w) => n + notHeldCount(held, kind, w), 0);
+    if (!ask.walled && forWalls > 0) faults.push(`${kind}: not held for the walls on an open level (${forWalls})`);
     if (kind !== ask.runner && notHeldCount(held, kind, 'walled') > 0) faults.push(`${kind}: said 'walled', which is the gold runner's alone`);
   }
   if (ask.walled && (held.started[ask.runner] ?? 0) > 0) faults.push(`${ask.runner}: started on a walled level (${held.started[ask.runner]})`);
   if (ask.walled && notHeldCount(held, ask.runner, 'noPlace') > 0) faults.push(`${ask.runner}: said 'noPlace' on a walled level, where its why is 'walled'`);
+  if (ask.walled && notHeldCount(held, ask.runner, 'noRoom') > 0) faults.push(`${ask.runner}: said 'noRoom' on a walled level, where its why is 'walled'`);
   return faults;
 }
 

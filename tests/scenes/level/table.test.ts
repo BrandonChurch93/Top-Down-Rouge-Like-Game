@@ -46,6 +46,12 @@ function reach(parts: Part[], x: number, y: number): number {
   return far;
 }
 
+/**
+ * A long made-up run in one test (measured over 200 ms alone): the machine's time for it, under a loaded whole run
+ * too (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own). No number of the game.
+ */
+const HEAVY_TEST_MS = 60_000;
+
 describe('the draw table of a level\'s scene', () => {
   it('has one row for each kind, and a kind it lacks throws by name', () => {
     expect(Object.keys(DRAW_TABLE).sort()).toEqual([...ITEM_KINDS].sort());
@@ -86,7 +92,7 @@ describe('the draw table of a level\'s scene', () => {
         }
       }
     }
-  });
+  }, HEAVY_TEST_MS);
 
   it('has a look for every body of the bestiary in the data, and throws by name on one it has not', () => {
     let bodies = 0;
@@ -107,7 +113,7 @@ describe('the draw table of a level\'s scene', () => {
     expect(() => bodyLook('enemy_la1_no_such_body')).toThrow(/enemy_la1_no_such_body/);
     expect(() => partsOf(item('enemy', { look: 'enemy_la1_no_such_body', form: 'regular' }))).toThrow(/enemy_la1_no_such_body/);
     expect(() => partsOf(item('enemy', { look: PHASE_1_BODIES[0].body, form: 'no_such_form' }))).toThrow(/no_such_form/);
-  });
+  }, HEAVY_TEST_MS);
 
   it('draws the seven bodies of Phase 1 as seven different pictures, each form with its own mark', () => {
     const pictures = PHASE_1_BODIES.map((b) => {

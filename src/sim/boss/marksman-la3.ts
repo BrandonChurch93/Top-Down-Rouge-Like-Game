@@ -27,7 +27,10 @@
 // Its state: whether a ring is offered and reserved, the ring's place, whether the opening is earned. The
 // pool itself is the role's ground: it is read off the state's hazards by this signature's name.
 //
-// THE POOL'S PLACE. PICK (THE LEAD'S PICK, mails of Dec 3, 2026, 8:42 and 8:54 PM MT; l.58 "at its fixed
+// THE POOL'S PLACE. RULED BUILD-41B 3 (the manager, by the lead's mail of Dec 4, 2026, 1:12 AM MT: the pick
+// STANDS, no number is moved; the opening is narrow, the wake's landing end goes at most a little way into
+// the pool, and the signature is one of those that most need play review). It was THE LEAD'S PICK (mails of
+// Dec 3, 2026, 8:42 and 8:54 PM MT; l.58 "at its fixed
 // endpoint", with card M1's lines "reaching the ring wall", ENEMIES-bosses.md l.315, puts the end point on
 // the wall and says no more; gone to the manager): the disk stands inside the ring with its edge at the
 // line's end, its centre `ACID_CENTRE_IN` radii of its own in from the end along the line (whole inside on

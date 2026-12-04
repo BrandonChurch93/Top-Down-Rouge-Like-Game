@@ -6,11 +6,15 @@
 // "nothing changes with `t` or with the moment"), so there is no motion of theirs to still, and a row paints
 // the same with the bit and without it. The sizes here are the test's own.
 import { readFileSync, readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldPainter } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/scenes/level/kinds';
 import { COMING_LOOK, GOING_LOOK, coming, going, hazard, warning } from '../../../src/world/marks/paint';
 import { item, recorder, type Part } from './raster';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 const paint = (by: WorldPainter, it: WorldItem, now: number): Part[] => {
   const rec = recorder(1 / 32, now);

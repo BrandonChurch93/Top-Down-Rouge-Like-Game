@@ -2,10 +2,16 @@
 // Rallying Roar, W3 Scimitar Reave, W4 Muster Line, and the loop that holds them. Every expected number is
 // read from the data (the settings `warlord.*`, the kit cards' named measures and words), never from the
 // role's own kit.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
-import type { AnyShape, Shape, Vec } from '../../../src/sim/contract/index';
+import type { HazardShape, Shape, Vec } from '../../../src/sim/contract/index';
 import { warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { NEAR, at, events, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
@@ -359,7 +365,7 @@ describe('card W4, Muster Line (the stronger form; l.519 to l.528)', () => {
     expect(own(f).hazards).toHaveLength(2);
     return own(f).hazards.map((id) => hazardById(f, id));
   }
-  const hurts = (hs: { shape: AnyShape }[], p: Vec) => hs.some((h) => inside(h.shape, p));
+  const hurts = (hs: { shape: HazardShape }[], p: Vec) => hs.some((h) => inside(h.shape, p));
   const gapL = () => kitCardNumber('W4', 'Tell', 'wide_L');
   const deepL = () => kitCardNumber('W4', 'Tell', 'deep_L');
 

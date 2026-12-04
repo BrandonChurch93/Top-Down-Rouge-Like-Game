@@ -5,7 +5,7 @@
 //
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Matriarch's
 // whole loop run through the role (the last describe), to prove the answers are played.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { SkylordKit } from '../../../src/sim/boss/skylord';
 import { FROST_BREATH, FROST_BREATH_KEY, breathOwn, interruptibleFrostBreath } from '../../../src/sim/boss/skylord-la5';
@@ -15,6 +15,15 @@ import { at, inside, NEAR, rideTo, roleFixture, standing, tick, until } from './
 import type { RoleFixture } from './role-helpers';
 import { momentOf, moments, radians } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time limit of every test of this file, in the machine's milliseconds: a named number of its own (the
+ * lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT, by J2's mail of 4:35 AM MT: no test
+ * file stands on vitest's own 5,000). These tests ride the role's fixture, not the real loop, and read no
+ * carried file; a loaded whole run has made such files many times slower. No number of the game.
+ */
+const ROLE_FIXTURE_MS = 60_000;
+vi.setConfig({ testTimeout: ROLE_FIXTURE_MS });
 
 type F = RoleFixture<SkylordKit>;
 type Sector = { kind: 'sector'; x: number; y: number; rInner: number; rOuter: number; dir: number; halfAngle: number };

@@ -11,6 +11,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
+import { liveScreens } from './live-screens.mjs';
 
 // The probe's own numbers (none of the game's).
 const arg = (name, otherwise) => process.argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3) ?? otherwise;
@@ -20,6 +21,9 @@ const ONLY = arg('window', null);
 const BEFORE_MS = 3000;
 const PATIENCE_MS = 120000;
 const REST_MS = 100;
+// The screens of live play (the game's own list, read by name): a ride has begun when the first of them is laid,
+// the HUD or a screen that is the HUD with a thing of its own over it (the ride's lesson on a first ride).
+const LIVE = liveScreens();
 
 // What the page keeps, from its first script on: the events, the frames, the first frame of each screen.
 const RECORDER = `(() => {
@@ -79,11 +83,11 @@ try {
       page.on('pageerror', (e) => errors.push(String(e.message).slice(0, 200)));
       await page.addInitScript(RECORDER);
       await page.goto(site.url, { waitUntil: 'load' });
-      const until = async (test) => { for (let left = PATIENCE_MS; left > 0; left -= REST_MS) { if (await page.evaluate(test).catch(() => false)) return true; await page.waitForTimeout(REST_MS); } return false; };
+      const until = async (test, told) => { for (let left = PATIENCE_MS; left > 0; left -= REST_MS) { if (await page.evaluate(test, told).catch(() => false)) return true; await page.waitForTimeout(REST_MS); } return false; };
       const title = await until(() => window.game !== undefined && window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride'));
       const pressed = title && (await page.evaluate(() => window.game.pressControl('menu.title.ride')));
       const pressedAt = pressed ? await page.evaluate(() => performance.now()) : null;
-      const riding = pressed && (await until(() => window.__probe.screens.some((s) => s.id === 'hud')));
+      const riding = pressed && (await until((live) => window.__probe.screens.some((s) => live.includes(s.id)), LIVE));
       if (!riding) { say(`${name}, ride ${ride}: no ride began (the Title ${title ? 'stood' : 'did not stand'}; the press ${pressed ? 'was taken' : 'was not taken'})`); await context.close(); continue; }
       rode += 1;
       // Nothing is sent to the page from here on: the probe only waits, then reads.
@@ -92,9 +96,10 @@ try {
         if (await page.evaluate(() => window.__probe.screens.some((s) => s.id === 'pause'))) break;
         await page.waitForTimeout(REST_MS);
       }
-      const read = await page.evaluate((beforeMs) => {
+      const read = await page.evaluate(({ beforeMs, live }) => {
         const p = window.__probe;
-        const hud = p.screens.find((s) => s.id === 'hud');
+        // The ride's beginning: the first screen of live play that was laid (named `hud` below, whichever it is).
+        const hud = p.screens.find((s) => live.includes(s.id));
         const at = p.screens.find((s) => s.id === 'pause') ?? null;
         const replay = window.game.replay();
         const inputs = replay ? replay.inputs : [];
@@ -109,7 +114,7 @@ try {
           lastFrames: rideFrames.slice(-8).map((f) => ({ t: f.t - hud.t, gap: f.gap, id: f.id, steps: f.steps, focus: f.focus, hidden: f.hidden, w: f.w, h: f.h })),
           frames: rideFrames.length, gapMax: gaps[0] ?? 0, gapOver100: gaps.filter((g) => g > 100).length, gapOver250: gaps.filter((g) => g > 250).length, faults: p.faults,
         };
-      }, BEFORE_MS);
+      }, { beforeMs: BEFORE_MS, live: LIVE });
       const kinds = (list) => { const n = {}; for (const e of list) n[e.kind] = (n[e.kind] ?? 0) + 1; return Object.entries(n).map(([k, c]) => `${k} ${c}`).join(', ') || 'none'; };
       const types = (list) => { const n = {}; for (const i of list) n[i.type] = (n[i.type] ?? 0) + 1; return Object.entries(n).map(([k, c]) => `${k} ${c}`).join(', ') || 'none'; };
       const afterRide = read.events.filter((e) => e.t >= 0);

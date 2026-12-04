@@ -13,6 +13,10 @@
    "original": "assets-src/rider/original/t2_rider.png",
    "sha256": "3984bb90266456ef1b21f3284e6ba5fd06f5477937be6b8bc900d118c944ecea"
   },
+  "assets-src/rider/rim/knight.png": {
+   "original": "assets-src/rider/original/t2_rider.png",
+   "sha256": "3984bb90266456ef1b21f3284e6ba5fd06f5477937be6b8bc900d118c944ecea"
+  },
   "assets-src/rider/keys/fall-1.png": {
    "original": "assets-src/rider/original/t4_fall.png",
    "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
@@ -22,6 +26,10 @@
    "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
   },
   "assets-src/rider/flash/fall-1.png": {
+   "original": "assets-src/rider/original/t4_fall.png",
+   "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
+  },
+  "assets-src/rider/rim/fall-1.png": {
    "original": "assets-src/rider/original/t4_fall.png",
    "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
   },
@@ -37,6 +45,10 @@
    "original": "assets-src/rider/original/t4_fall.png",
    "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
   },
+  "assets-src/rider/rim/fall-2.png": {
+   "original": "assets-src/rider/original/t4_fall.png",
+   "sha256": "fa37313550e2a1a55cd30ce0df180c381fdc23118e1b0d322a21eef89170d745"
+  },
   "assets-src/rider/keys/cape-1.png": {
    "original": "assets-src/rider/original/t1_rider.png",
    "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
@@ -46,6 +58,10 @@
    "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
   },
   "assets-src/rider/flash/cape-1.png": {
+   "original": "assets-src/rider/original/t1_rider.png",
+   "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
+  },
+  "assets-src/rider/rim/cape-1.png": {
    "original": "assets-src/rider/original/t1_rider.png",
    "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
   },
@@ -61,6 +77,10 @@
    "original": "assets-src/rider/original/t1_rider.png",
    "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
   },
+  "assets-src/rider/rim/cape-2.png": {
+   "original": "assets-src/rider/original/t1_rider.png",
+   "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
+  },
   "assets-src/rider/keys/cape-3.png": {
    "original": "assets-src/rider/original/t1_rider.png",
    "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
@@ -70,6 +90,10 @@
    "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
   },
   "assets-src/rider/flash/cape-3.png": {
+   "original": "assets-src/rider/original/t1_rider.png",
+   "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
+  },
+  "assets-src/rider/rim/cape-3.png": {
    "original": "assets-src/rider/original/t1_rider.png",
    "sha256": "568aa1d752ec5d57f5668a2424c44e462775e515e41e4dd7e43c0b1cff0c72d2"
   },
@@ -85,6 +109,10 @@
    "original": "assets-src/rider/original/t3_cape.png",
    "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
   },
+  "assets-src/rider/rim/cape-hang-1.png": {
+   "original": "assets-src/rider/original/t3_cape.png",
+   "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+  },
   "assets-src/rider/keys/cape-hang-2.png": {
    "original": "assets-src/rider/original/t3_cape.png",
    "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
@@ -97,6 +125,10 @@
    "original": "assets-src/rider/original/t3_cape.png",
    "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
   },
+  "assets-src/rider/rim/cape-hang-2.png": {
+   "original": "assets-src/rider/original/t3_cape.png",
+   "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+  },
   "assets-src/rider/keys/cape-hang-3.png": {
    "original": "assets-src/rider/original/t3_cape.png",
    "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
@@ -106,6 +138,10 @@
    "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
   },
   "assets-src/rider/flash/cape-hang-3.png": {
+   "original": "assets-src/rider/original/t3_cape.png",
+   "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
+  },
+  "assets-src/rider/rim/cape-hang-3.png": {
    "original": "assets-src/rider/original/t3_cape.png",
    "sha256": "c3fa6d303f9d8aaec149304d84800a28cf8b59bdc8abcf80b9dbeb63c3e0c789"
   }
