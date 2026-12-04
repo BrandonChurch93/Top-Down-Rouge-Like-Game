@@ -69,6 +69,13 @@ interface Ai {
   cutShort?: number;
   /** The last tick a land rule's step carried the body (LandRule.step): through it the place stays its own. */
   ruleStep?: number;
+  /**
+   * The ticks a Freeze or a stun held the body inside its arrival grace, and the Enemy.onScreenTick they are
+   * of (standStill): the grace ends that many ticks later. Absent on a body never held in its grace; a grace
+   * that counts anew (onScreenTick set again) has none of them.
+   */
+  graceHeld?: number;
+  graceOf?: number;
   /** A rally: the tick its link ends, the body that linked it, and whether its next Graze strike is raised. */
   rallyUntil: number;
   rallyBy: number;
@@ -169,13 +176,18 @@ export function attacking(e: Enemy): boolean {
 
 /**
  * True from the end of the arrival grace (BALANCE-feel.md l.399): it counts from the first tick on screen.
- * PICK (BALANCE-feel.md l.399, LR91: the body "must wait at least `arrival_grace_s`" after it "crosses onto
- * the visible screen"; BALANCE-build.md l.96, LR80, stops "all its clocks" in a Freeze and does not name this
- * one): the grace is the screen's wait, not a clock of the body, and runs on while the body is frozen. To
- * undo: shift Enemy.onScreenTick by a tick in standStill.
+ * The grace is a clock of the body (it "starts on first visible entry", ENEMIES-behaviours.md l.29) and
+ * stands with it in a Freeze: "When a regular or an elite freezes, its body and all its clocks stop ... At
+ * the thaw the body, clocks and marks resume from the same point" (BALANCE-build.md l.94, LR80; the manager's
+ * BUILD-57, point 10 (c), Dec 4, 2026: "the plan's letter is against the pick"). The ticks it stood are
+ * counted in the body's own bag (standStill); Enemy.onScreenTick stays the tick the body first came on
+ * screen, as the contract has it.
  */
 function graceOver(state: State, ctx: Ctx, e: Enemy): boolean {
-  return e.onScreenTick >= 0 && state.clock.tick >= e.onScreenTick + ctx.ticks(ctx.data.number('arrival_grace_s'));
+  if (e.onScreenTick < 0) return false;
+  const ai = aiOf(e);
+  const held = ai.graceOf === e.onScreenTick ? ai.graceHeld ?? 0 : 0;
+  return state.clock.tick >= e.onScreenTick + ctx.ticks(ctx.data.number('arrival_grace_s')) + held;
 }
 
 /**
@@ -1288,9 +1300,15 @@ function resume(state: State, ctx: Ctx, e: Enemy): void {
 }
 
 /** A tick of a freeze or a stun: the body neither moves nor attacks, and its clocks stand (ENEMIES-elites.md l.20). */
-function standStill(state: State, e: Enemy): void {
+function standStill(state: State, ctx: Ctx, e: Enemy): void {
   const ai = aiOf(e);
   const tick = state.clock.tick;
+  // The arrival grace is a clock of the body: a tick the body is held inside it is no tick of the grace
+  // (graceOver; BUILD-57, point 10 (c)). A grace that has ended, or has not begun, takes nothing.
+  if (e.onScreenTick >= 0 && !graceOver(state, ctx, e)) {
+    ai.graceHeld = ai.graceOf === e.onScreenTick ? (ai.graceHeld ?? 0) + 1 : 1;
+    ai.graceOf = e.onScreenTick;
+  }
   ai.until += 1;
   ai.cds = ai.cds.map((c) => (c > tick ? c + 1 : c));
   // A land rule's step that the hold caught stands with the body (Fae Glamour, l.597, "Freeze pauses a
@@ -1497,7 +1515,7 @@ function think(state: State, ctx: Ctx, e: Enemy, def: BodyDef, active: Map<strin
   const solids = solidsFor(state, ctx, e, def);
   takePush(state, ctx, e, solids);
   if (tick < e.stunUntil) {
-    standStill(state, e);
+    standStill(state, ctx, e);
     return;
   }
 
@@ -1653,7 +1671,7 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
   const solids = solidsFor(state, ctx, e, def);
   takePush(state, ctx, e, solids);
   if (tick < e.stunUntil) {
-    standStill(state, e);
+    standStill(state, ctx, e);
     hand.hold(state, ctx, e);
     return;
   }
