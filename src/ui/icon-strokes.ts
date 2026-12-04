@@ -8,6 +8,14 @@ import type { Rect } from './window-rule';
 /** The icons drawn by strokes. A picture of the same name in the kit's register comes first (src/ui/paint.ts). */
 export const STROKED_ICONS: readonly string[] = ['icon.arrow', 'icon.plus'];
 
+/**
+ * The icons drawn as filled shapes in the label's colour, no line (a stepper's two arrows: the record's
+ * compose.py l.1320 to l.1329 asks `icon.step_left` and `icon.step_right`; the data's glyphs of the two are
+ * closed triangles with `stroke='none'`, which the record's `icon_html` fills with the icon's colour, l.924).
+ * A picture of the same name in the kit's register comes first (src/ui/paint.ts).
+ */
+export const FILLED_ICONS: readonly string[] = ['icon.step_left', 'icon.step_right'];
+
 /** What every icon's part begins with (research/round7/compose/SCHEMA.md section 5: `icon.<name>`). */
 const ICON = 'icon.';
 /** The side of the box a glyph is drawn in (icons.json `_note`: "SVG, 24 by 24"): the file's own measure, no number of the game. */
@@ -88,6 +96,44 @@ export function strokesOf(glyph: string): Stroke[] | null {
     strokes.push(...runs);
   }
   return read !== glyph.trim().length ? null : whole(strokes);
+}
+
+/** A path that ends in its one close, and what stands before the close. */
+const CLOSED = /^([^Zz]*)[Zz]\s*$/;
+/** The fewest corners of a shape that holds an area. */
+const CORNERS = 3;
+
+/**
+ * The shapes of a glyph as the data words it: only `<path>` elements with `stroke='none'` and a fill (none
+ * named, which the record fills with the icon's colour), whose `d` is one run of moves and straight lines
+ * ended by a close. Each shape is its corners in order, the close not repeated. Any other glyph (a stroke, a
+ * curve, an open path, two runs in one path) gives null: it is not drawn as shapes.
+ */
+export function shapesOf(glyph: string): [number, number][][] | null {
+  const shapes: [number, number][][] = [];
+  let read = 0;
+  for (const element of glyph.matchAll(ELEMENT)) {
+    read += element[0].length;
+    const attributes = new Map([...element[2]!.matchAll(ATTRIBUTE)].map((a) => [a[1]!, a[2] ?? a[3] ?? '']));
+    const open = CLOSED.exec(attributes.get('d') ?? '');
+    if (element[1] !== 'path' || attributes.get('stroke') !== 'none' || attributes.has('fill') || attributes.has('stroke-width') || open === null) return null;
+    const runs = runsOf(open[1]!, 0);
+    if (runs === null || runs.length !== 1 || runs[0]!.points.length < CORNERS) return null;
+    shapes.push(runs[0]!.points);
+  }
+  return read !== glyph.trim().length || shapes.length === 0 ? null : shapes;
+}
+
+/**
+ * The shapes of an icon drawn as filled shapes, on the canvas: the glyph's box laid as large as the icon's box
+ * holds, centred. Null for any other icon, in a box of no size, and where the glyph is no closed shapes.
+ */
+export function iconShapes(part: string, rect: Rect): [number, number][][] | null {
+  if (!FILLED_ICONS.includes(part) || rect.width <= 0 || rect.height <= 0) return null;
+  const glyph = glyphOf(part);
+  const shapes = glyph === undefined ? null : shapesOf(glyph);
+  if (shapes === null) return null;
+  return laidIn(shapes.map((points) => ({ width: 0, points })), [GLYPH_BOX, GLYPH_BOX], rect).map((stroke) => stroke.points);
 }
 
 /** Strokes in a box of their own measure, laid as large as a box of the canvas holds, centred, the lines' widths at the same scale. */

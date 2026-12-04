@@ -99,7 +99,9 @@ export const ROADS: Readonly<Record<string, RoadScreen>> = {
   remap_keys: {
     view: (_account, was, where) => remap.viewOf(where.bindings, was as remap.RemapView | undefined),
     press: (view, control) => remap.press(view as remap.RemapView, control),
-    moment: () => null,
+    // Where the family holds no file of the planning's list (the two phones), the list the build laid itself
+    // (pipeline/compose/layouts/remap_keys, `list_not_approved`; src/ui/binders/remap_keys.ts, BUILT).
+    moment: (_view, where) => (where.moments.includes(REMAP_MOMENT) || !where.moments.includes(`${REMAP_MOMENT}${remap.BUILT}`) ? null : `${REMAP_MOMENT}${remap.BUILT}`),
     opensOn: REMAP_MOMENT,
   },
 };
