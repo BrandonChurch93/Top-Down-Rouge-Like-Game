@@ -106,7 +106,9 @@ def wrapped(line, room):
 
 # the state the item said (tell.mjs --state): a tell by default, a strike where that is looked for
 STATE = facts['teller'].get('state') or 'tell'
-roles = [f"in its {STATE}, tick {ticks[0]}", f"walking, tick {ticks[1]}"] if own_still else [f'in its {STATE}', 'walking']
+# the other side: walking, or (tell.mjs --walk <clip>, a body of the fight that is never seen walking there) in the clip asked for
+WALK = 'walking' if facts.get('walkClip', 'move') == 'move' else f"in its {facts['walkClip']}"
+roles = [f"in its {STATE}, tick {ticks[0]}", f"{WALK}, tick {ticks[1]}"] if own_still else [f'in its {STATE}', WALK]
 # the words under each side, each line with its ink (the mark's line in the mark's ink), no line wider than its side
 texts = []
 for b, (box, count), role in zip(bodies, marks, roles):
@@ -139,9 +141,9 @@ facts['drawn'] = {
     'cuts': [list(c) for c in cuts], 'side': side, 'unlike': unlike,
 }
 if own_still:
-    name = f"{out}/Dusk Knight - {what} in its {STATE} beside itself walking at 400 percent, seed {facts['seed']} ticks {ticks[1]} and {ticks[0]} - {sheet.width}x{sheet.height}.jpg"
+    name = f"{out}/Dusk Knight - {what} in its {STATE} beside itself {WALK} at 400 percent, seed {facts['seed']} ticks {ticks[1]} and {ticks[0]} - {sheet.width}x{sheet.height}.jpg"
 else:
-    name = f"{out}/Dusk Knight - {what} in its {STATE} beside one walking at 400 percent, seed {facts['seed']} tick {facts['tick']} - {sheet.width}x{sheet.height}.jpg"
+    name = f"{out}/Dusk Knight - {what} in its {STATE} beside one {WALK} at 400 percent, seed {facts['seed']} tick {facts['tick']} - {sheet.width}x{sheet.height}.jpg"
 sheet.save(name, 'JPEG', quality=92)
 facts['sheet'] = name[name.index('pipeline/'):] if 'pipeline/' in name else name
 json.dump(facts, open(facts_path, 'w'), indent=2)
