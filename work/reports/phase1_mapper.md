@@ -1,5 +1,15 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 41 in work, held for t36's landing by the lead's word (Dec 3, 2026, 8:30 PM MT, read from the clock)
+
+Not a rev: nothing of this is pushed on `agent/phase2-map`, which stands at rev 40 `9f12556b`. The lead's mail of 8:26 PM MT (STATED): rev 40 is listed for t37 in rev 39's place; "Rev 41 after t36 has landed."
+
+- MEASURED at the fetch of 8:21 PM MT: main is 7a5b39ce still; `trial/t36` is on origin, 3e2a662d: 18 merges over 5c18b0b9, their second parents the 18 revs of the lead's list in its order (`git log --first-parent`); it does not hold 7a5b39ce; no other head of origin holds 3e2a662d (ancestry over every head), so no ride made anew over it is pushed yet (rows O841, O830).
+- Read whole since rev 40, the added lines of three reports: the screens' (`agent/screens` 00ab6137, code 18f3aa6b: rev F the lost drawing context, rev G the top strip by the kind of bar, G3's O500 under it, the thinning sheet), the sheets' (`agent/world-sheets` c3de8df6: WORLD 15 731999e3 with its whole run), the kit's (`agent/world-kit` 935257de: one pair from a judged ride). By commits' subjects alone, their reports not moved: FX 20 (`agent/world-effects` 3bb5d366), GIANTS STATE 3 (`agent/world-giants` 27b98a4c), J2's sender of B643 (`agent/boss-2` 366d7357).
+- Mails laid: the data's of 8:25 PM MT (DV29 6b52e6a0 handed in for t37; DV30 after SOUND 20's sha) and the lead's of 8:26 PM MT (the Marksman's and the Bombardier's signatures split J2, E, V1; O748 stays the lead's; the fallen block's body, owner UNKNOWN; the screens' rev F and DV29 listed for t37).
+- In the store so far (MEASURED by the script; not yet a file): 575 open rows of 860 ids; 8 new (O853 to O860), 0 closed, 6 moved to another wait (O815, O799, O500 and O744 to the lead; O816 to nothing; O844 to another owner). By wait: nothing 248, the lead 157, another owner 108, not owed 29, Brandon 22, CONTRACT 4 8, the data 3. The quotes of the patch: 80 pieces checked against the reports and mails, 0 missing.
+- NOT DONE: the screens' report at bf45bac6 and the data's at 6b52e6a0 (heads after my fetch); BUILD-36B (not on main at the fetch); the pass over t36's landing (the merge of main into both branches, sections 2.2 and 2.4 made anew). No npm test: nothing but words is in work.
+
 ## OWED rev 40: the manager's BUILD files read into the rows; the lead's mail of 8:09 PM MT (Dec 3, 2026, 8:21 PM MT, read from the clock)
 
 OWED rev 40 is `9f12556b` on `agent/phase2-map` (`work/OWED.md` alone, pushed 8:20 PM MT; MEASURED by `git ls-remote`: 9f12556bb51e674b172480e4aff4d4147df95d9a; its parent is rev 39 ea534048). Main is 7a5b39ce still (MEASURED at the fetch of 8:08 PM MT); no `trial/t36` was on origin at that fetch. `src/data/MANIFEST.json`: not moved.
