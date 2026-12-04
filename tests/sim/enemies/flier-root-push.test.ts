@@ -200,6 +200,37 @@ describe('O347, the Flier\'s Dive: a root (ENEMIES-behaviours.md l.28; BALANCE-b
     expect(ticks).toBeGreaterThan(0);
   }, RIDE_LIMIT_MS);
 
+  // The descent's last step is travel as its first is: the feet touch at the end of it (l.443). A twin no
+  // root holds says which tick that is; no tick of it is typed.
+  it('a root on the tick of the descent\'s last step: the step is not gone, the ring is cleared and the Recovery begins there', () => {
+    const a = bedWith('regular');
+    const b = bedWith('regular');
+    expect(until(a.bed, a.e, 'strike', 'regular')).toBe(true);
+    expect(until(b.bed, b.e, 'strike', 'regular')).toBe(true);
+    const point = { x: playOf(b.e).px, y: playOf(b.e).py };
+    expect({ x: playOf(a.e).px, y: playOf(a.e).py }).toEqual(point);
+    // The twin's descent, a tick ahead of the body's: when the twin's next step lands it, the body's last step is next.
+    b.bed.step();
+    let steps = 0;
+    while (b.e.pos.x !== point.x || b.e.pos.y !== point.y) {
+      a.bed.step();
+      b.bed.step();
+      steps += 1;
+      expect(keysOf(b.e).st).toBe('strike');
+    }
+    expect(steps).toBeGreaterThan(0);
+    const at = { ...a.e.pos };
+    expect(at).not.toEqual(point);
+    expect(keysOf(a.e).st).toBe('strike');
+    expect(ringsOf(a.bed, a.e)).toEqual(['tell']);
+    root(a.bed, a.e, ticksOf(a.bed, DIVE, 'strike_s'));
+    a.bed.step();
+    expect(a.e.pos).toEqual(at);
+    expect(keysOf(a.e).st).toBe('recover');
+    expect(keysOf(a.e).until).toBe(a.bed.state.clock.tick + ticksOf(a.bed, DIVE, 'recovery_s'));
+    expect(ringsOf(a.bed, a.e)).toEqual([]);
+  }, RIDE_LIMIT_MS);
+
   it('the elite\'s second dive is still tested after a first that a root stopped (l.451)', () => {
     const { bed, e } = bedWith('elite');
     const k = keysOf(e);

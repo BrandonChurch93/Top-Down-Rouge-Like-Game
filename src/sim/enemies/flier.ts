@@ -178,9 +178,9 @@ export const flier: Hand = {
       // goes no step, its ring is cleared and the Recovery begins where it is. A root after the feet touched
       // stops nothing: no travel is left (LR80, "A root stops travel and nothing else").
       // PICK (l.28 names "a travelling strike" and l.443 a "harmless downward movement"): the descent is the
-      // Dive's travel, on every tick before the feet touch, however near the locked point the shadow is. To
-      // undo: this block.
-      if (ticksLeft > 0 && rooted(state, e)) {
+      // Dive's travel, on every tick before the feet touch, however near the locked point the shadow is, and
+      // the tick of its last step with them: that step is travel as the first is. To undo: this block.
+      if (ticksLeft >= 0 && rooted(state, e)) {
         const ring = hazardBy(state, k.hz);
         if (ring) ring.phase = 'spent';
         k.hz = -1;

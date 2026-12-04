@@ -1,0 +1,496 @@
+{
+ "canvas": {
+  "width": 1024,
+  "height": 640,
+  "footX": 512,
+  "footY": 600
+ },
+ "keys": {
+  "move-1": {
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
+   "sheetBox": [
+    331,
+    236,
+    625,
+    547
+   ],
+   "factor": 1.51757,
+   "box": [
+    322,
+    128,
+    446,
+    472
+   ],
+   "setBy": "stance"
+  },
+  "move-2": {
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
+   "sheetBox": [
+    635,
+    235,
+    931,
+    547
+   ],
+   "factor": 1.51757,
+   "box": [
+    324,
+    127,
+    449,
+    473
+   ],
+   "setBy": "stance"
+  },
+  "move-3": {
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
+   "sheetBox": [
+    948,
+    235,
+    1233,
+    544
+   ],
+   "factor": 1.51757,
+   "box": [
+    364,
+    131,
+    433,
+    469
+   ],
+   "setBy": "stance"
+  },
+  "move-4": {
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
+   "sheetBox": [
+    1234,
+    236,
+    1537,
+    547
+   ],
+   "factor": 1.51757,
+   "box": [
+    315,
+    128,
+    460,
+    472
+   ],
+   "setBy": "stance"
+  },
+  "move-5": {
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
+   "sheetBox": [
+    1549,
+    235,
+    1847,
+    547
+   ],
+   "factor": 1.51757,
+   "box": [
+    335,
+    127,
+    452,
+    473
+   ],
+   "setBy": "stance"
+  },
+  "move-6": {
+   "sheet": "original/t3_move.png",
+   "sheetSha256": "72cc74e5d263affe5d2ebdae243ecdd46e0c0c17ff43fe82a3e5354db681b564",
+   "sheetBox": [
+    1857,
+    235,
+    2153,
+    547
+   ],
+   "factor": 1.51757,
+   "box": [
+    364,
+    127,
+    449,
+    473
+   ],
+   "setBy": "stance"
+  },
+  "idle-1": {
+   "sheet": "original/t1_idlehit.png",
+   "sheetSha256": "2862921ae6571cde9562eb6e488a79d1adeeebdab7835fb411160be959bdb80d",
+   "sheetBox": [
+    397,
+    195,
+    729,
+    539
+   ],
+   "factor": 1.38081,
+   "box": [
+    310,
+    125,
+    458,
+    475
+   ],
+   "setBy": "stance"
+  },
+  "idle-2": {
+   "sheet": "original/t1_idlehit.png",
+   "sheetSha256": "2862921ae6571cde9562eb6e488a79d1adeeebdab7835fb411160be959bdb80d",
+   "sheetBox": [
+    757,
+    182,
+    1069,
+    539
+   ],
+   "factor": 1.38081,
+   "box": [
+    306,
+    107,
+    431,
+    493
+   ],
+   "setBy": "stance"
+  },
+  "hit-1": {
+   "sheet": "original/t1_idlehit.png",
+   "sheetSha256": "2862921ae6571cde9562eb6e488a79d1adeeebdab7835fb411160be959bdb80d",
+   "sheetBox": [
+    1096,
+    205,
+    1433,
+    539
+   ],
+   "factor": 1.38081,
+   "box": [
+    298,
+    139,
+    465,
+    461
+   ],
+   "setBy": "stance"
+  },
+  "hit-2": {
+   "sheet": "original/t1_idlehit.png",
+   "sheetSha256": "2862921ae6571cde9562eb6e488a79d1adeeebdab7835fb411160be959bdb80d",
+   "sheetBox": [
+    1436,
+    199,
+    1822,
+    538
+   ],
+   "factor": 1.38081,
+   "box": [
+    266,
+    132,
+    533,
+    468
+   ],
+   "setBy": "stance"
+  },
+  "hit-3": {
+   "sheet": "original/t1_idlehit.png",
+   "sheetSha256": "2862921ae6571cde9562eb6e488a79d1adeeebdab7835fb411160be959bdb80d",
+   "sheetBox": [
+    1840,
+    198,
+    2170,
+    539
+   ],
+   "factor": 1.38081,
+   "box": [
+    312,
+    129,
+    456,
+    471
+   ],
+   "setBy": "stance"
+  },
+  "arrival-1": {
+   "sheet": "original/t1_arrival.png",
+   "sheetSha256": "7060051861d9172fa4610cf42869aca458937a5264cdc4b5d449bd82c415fa0b",
+   "sheetBox": [
+    615,
+    120,
+    1052,
+    592
+   ],
+   "factor": 1.01931,
+   "box": [
+    313,
+    119,
+    445,
+    481
+   ],
+   "setBy": "stance"
+  },
+  "arrival-2": {
+   "sheet": "original/t1_arrival.png",
+   "sheetSha256": "7060051861d9172fa4610cf42869aca458937a5264cdc4b5d449bd82c415fa0b",
+   "sheetBox": [
+    1164,
+    126,
+    1593,
+    589
+   ],
+   "factor": 1.01931,
+   "box": [
+    342,
+    128,
+    437,
+    472
+   ],
+   "setBy": "stance"
+  },
+  "arrival-3": {
+   "sheet": "original/t1_arrival.png",
+   "sheetSha256": "7060051861d9172fa4610cf42869aca458937a5264cdc4b5d449bd82c415fa0b",
+   "sheetBox": [
+    1694,
+    126,
+    2126,
+    594
+   ],
+   "factor": 1.01931,
+   "box": [
+    307,
+    123,
+    440,
+    477
+   ],
+   "setBy": "stance"
+  },
+  "windup-1": {
+   "sheet": "original/t1_windup.png",
+   "sheetSha256": "cd43f1ae8fec99a8014083b80754177c415cf819ce28a1f0c8cd93f20ea7a33f",
+   "sheetBox": [
+    566,
+    118,
+    1063,
+    608
+   ],
+   "factor": 0.92593,
+   "box": [
+    319,
+    146,
+    460,
+    454
+   ],
+   "setBy": "rear heel"
+  },
+  "windup-2": {
+   "sheet": "original/t1_windup.png",
+   "sheetSha256": "cd43f1ae8fec99a8014083b80754177c415cf819ce28a1f0c8cd93f20ea7a33f",
+   "sheetBox": [
+    1142,
+    116,
+    1620,
+    611
+   ],
+   "factor": 0.92593,
+   "box": [
+    306,
+    142,
+    443,
+    458
+   ],
+   "setBy": "rear heel"
+  },
+  "windup-3": {
+   "sheet": "original/t1_windup.png",
+   "sheetSha256": "cd43f1ae8fec99a8014083b80754177c415cf819ce28a1f0c8cd93f20ea7a33f",
+   "sheetBox": [
+    1685,
+    147,
+    2166,
+    614
+   ],
+   "factor": 0.92593,
+   "box": [
+    275,
+    168,
+    445,
+    432
+   ],
+   "setBy": "rear heel"
+  },
+  "strike-1": {
+   "sheet": "original/t1_strike.png",
+   "sheetSha256": "3e830203025461d6a669cad1268b696eb855b2fbd87e14e745db9c00e7ff6aa1",
+   "sheetBox": [
+    493,
+    199,
+    914,
+    620
+   ],
+   "factor": 1.13636,
+   "box": [
+    311,
+    122,
+    478,
+    478
+   ],
+   "setBy": "rear heel"
+  },
+  "strike-2": {
+   "sheet": "original/t1_strike.png",
+   "sheetSha256": "3e830203025461d6a669cad1268b696eb855b2fbd87e14e745db9c00e7ff6aa1",
+   "sheetBox": [
+    959,
+    203,
+    1490,
+    620
+   ],
+   "factor": 1.13636,
+   "box": [
+    313,
+    126,
+    603,
+    474
+   ],
+   "setBy": "rear heel"
+  },
+  "strike-3": {
+   "sheet": "original/t1_strike.png",
+   "sheetSha256": "3e830203025461d6a669cad1268b696eb855b2fbd87e14e745db9c00e7ff6aa1",
+   "sheetBox": [
+    1482,
+    230,
+    2030,
+    620
+   ],
+   "factor": 1.13636,
+   "box": [
+    306,
+    157,
+    623,
+    443
+   ],
+   "setBy": "rear heel"
+  },
+  "recovery-1": {
+   "sheet": "original/t1_recovery.png",
+   "sheetSha256": "93397fd28a7337356864c9a85f008547e6fdf1945718afeff5ac2345085ea657",
+   "sheetBox": [
+    580,
+    165,
+    1058,
+    603
+   ],
+   "factor": 1.08447,
+   "box": [
+    316,
+    125,
+    518,
+    475
+   ],
+   "setBy": "rear heel"
+  },
+  "recovery-2": {
+   "sheet": "original/t1_recovery.png",
+   "sheetSha256": "93397fd28a7337356864c9a85f008547e6fdf1945718afeff5ac2345085ea657",
+   "sheetBox": [
+    1104,
+    214,
+    1572,
+    611
+   ],
+   "factor": 1.08447,
+   "box": [
+    312,
+    169,
+    508,
+    431
+   ],
+   "setBy": "rear heel"
+  },
+  "recovery-3": {
+   "sheet": "original/t1_recovery.png",
+   "sheetSha256": "93397fd28a7337356864c9a85f008547e6fdf1945718afeff5ac2345085ea657",
+   "sheetBox": [
+    1669,
+    165,
+    2076,
+    603
+   ],
+   "factor": 1.08447,
+   "box": [
+    318,
+    125,
+    441,
+    475
+   ],
+   "setBy": "rear heel"
+  },
+  "death-1": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "1c8b9b23fbb579a6c9e248ef2d4b8e7b770cd5ac519d6fbffc887e9e5fa44533",
+   "sheetBox": [
+    388,
+    148,
+    812,
+    553
+   ],
+   "factor": 1.32312,
+   "box": [
+    204,
+    64,
+    561,
+    536
+   ],
+   "setBy": "stance"
+  },
+  "death-2": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "1c8b9b23fbb579a6c9e248ef2d4b8e7b770cd5ac519d6fbffc887e9e5fa44533",
+   "sheetBox": [
+    824,
+    226,
+    1203,
+    562
+   ],
+   "factor": 1.32312,
+   "box": [
+    290,
+    155,
+    501,
+    445
+   ],
+   "setBy": "stance"
+  },
+  "death-3": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "1c8b9b23fbb579a6c9e248ef2d4b8e7b770cd5ac519d6fbffc887e9e5fa44533",
+   "sheetBox": [
+    1207,
+    320,
+    1638,
+    578
+   ],
+   "factor": 1.32312,
+   "box": [
+    202,
+    259,
+    570,
+    341
+   ],
+   "setBy": "stance"
+  },
+  "death-4": {
+   "sheet": "original/t1_death.png",
+   "sheetSha256": "1c8b9b23fbb579a6c9e248ef2d4b8e7b770cd5ac519d6fbffc887e9e5fa44533",
+   "sheetBox": [
+    1648,
+    381,
+    2167,
+    580
+   ],
+   "factor": 1.32312,
+   "box": [
+    232,
+    337,
+    687,
+    263
+   ],
+   "setBy": "stance"
+  }
+ }
+}

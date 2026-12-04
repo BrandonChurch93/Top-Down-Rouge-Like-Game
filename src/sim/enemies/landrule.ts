@@ -228,6 +228,11 @@ export function restSite(state: State, ctx: Ctx, e: Pick<Enemy, 'id'>, rule: str
  * into `own`: `rule` on every hazard, `place: true` on the first (it holds the land's place until it is
  * spent or over), and on a cast of several `cast` (the first's number, on all) and `part: true` on all but
  * the first. A hazard that must outlive its living source's next attack carries `own.stays: true` itself.
+ * PICK (BALANCE-build.md l.94, LR80, stops the frozen body's own "danger marks"; ENEMIES-behaviours.md l.517
+ * drops a placed effect "on an arena boundary or stage end, not merely because their source gets hit", and
+ * says nothing of a Freeze of its source): an effect laid here is the land's from then on and fills on
+ * while the body that laid it is frozen, as a shot already loosed flies on. To undo: hold the hazards whose
+ * `own.rule` is set in the module's standStill (tests/sim/enemies/control-grid.test.ts, `land`).
  */
 export function layRule(state: State, ctx: Ctx, host: Host, e: Enemy, cap: SettingName, inits: readonly Omit<Hazard, 'id'>[]): Hazard[] | null {
   const first = inits[0];

@@ -1,5 +1,8 @@
-// The Giant Boar Raider, the giant of 5:00 of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.185 to l.196;
-// the approved picture is EN3's giant): its clips, timed by the rules' own kit of a giant's fight.
+// A giant of the Swarmer (game-plan/ENEMIES-bosses.md, the giants' table and card G1): the Giant Boar Raider, the
+// giant of 5:00 of LA1.1 (game-plan/boss-cards/LA1-borderland-keep.md l.185 to l.196; the approved picture is
+// EN3's giant), the Giant Briar Thrall of land 2 (game-plan/boss-cards/LA2-blackwood-weald.md l.184 to l.192) and
+// the Giant Bog Drowned of land 3 (game-plan/boss-cards/LA3-blighted-mire.md l.187 to l.191).
+// Their clips, timed by the rules' own kit of a giant's fight in the body's own land.
 import { stepHz } from '../plan';
 import type { BigClips } from './big';
 import { even } from './big';
@@ -10,6 +13,8 @@ import { bigTimes, codeMotionOfBig, giantMovePoseRate, giantShadowShare, kitOfLa
 
 /** The part of assets-src/ that holds its keys. Its id, pack and form are the part's own (keys.json). */
 export const GIANT_BOAR_PART: PartName = 'body-la1-giant-boar-raider';
+export const GIANT_THRALL_PART: PartName = 'body-la2-giant-briar-thrall';
+export const GIANT_DROWNED_PART: PartName = 'body-la3-giant-bog-drowned';
 
 /** The names the boss module gives a giant's two attacks (src/sim/boss/index.ts, AttackName). */
 const HOOK = 'hook';
@@ -26,11 +31,11 @@ export function giantBody(part: PartName = GIANT_BOAR_PART): BigBody {
     move: even(n('move'), (n('move') * stepHz()) / giantMovePoseRate(id), true),
     rest: even(n('rest'), times.rest),
     flinch: even(n('flinch'), times.flinch),
+    openKeys: n('open'),
     deathKeys: n('death'),
     attacks: [cardAttack(HOOK, 'hook', kit.giant.hook, n, times), cardAttack(WARCRY, 'cry', kit.giant.warcry, n, times)],
     times,
     motion: codeMotionOfBig(),
   };
-  n('open');
   return { id, part, clips, radiusL: kit.giant.bodyR, shadowShare: giantShadowShare(id) };
 }
