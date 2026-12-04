@@ -809,6 +809,42 @@ describe('Fae Glamour: the card\'s attempt', () => {
     expect(h.phase).toBe('tell');
   });
 
+  it('a Will-o\'-Wisp that walks into its band at a standing rider is not given its Bolt from the feet on its first tick there: the rule waits for its point; a hand that then brings the body no nearer has its card from the feet within the second, the copy ended (l.595; l.238)', () => {
+    const bed = bedAt();
+    const e = put(bed, WISP);
+    const h = shown(bed, e);
+    const { hi } = band(bed, e);
+    const rider = bed.state.rider.pos;
+    for (let i = 0; i < bed.ctx.data.stepHz * 6 && gap(e.pos, rider) > hi; i++) bed.step(1);
+    // It has walked in: its feet are in the band, its copy's point is not, and it has not thought there yet.
+    expect(gap(e.pos, rider)).toBeLessThanOrEqual(hi);
+    expect(gap(at(h), rider)).toBeGreaterThan(hi);
+    expect([glamourStage(e), keysOf(e).st]).toEqual(['copy', 'move']);
+    // Its first thought in the band: no shot, no place, the copy stands; the hand moved the body as ever.
+    bed.step(1);
+    expect([glamourStage(e), keysOf(e).st, placeOf(e), h.phase]).toEqual(['copy', 'move', undefined, 'tell']);
+    // Then, tick by tick: while the copy stands and no card has begun, the body came nearer on the tick
+    // before each thought in range (the rule's wait) or its feet were out of the band.
+    let ticks = 0;
+    let last = gap(e.pos, rider);
+    let before = Number.MAX_SAFE_INTEGER;
+    while (ticks < bed.ctx.data.stepHz && keysOf(e).st === 'move' && glamourStage(e) === 'copy') {
+      bed.step(1);
+      ticks += 1;
+      if (keysOf(e).st === 'move' && glamourStage(e) === 'copy' && last <= hi) expect(last, `tick ${ticks}`).toBeLessThan(before);
+      before = last;
+      last = gap(e.pos, rider);
+    }
+    expect(ticks).toBeLessThan(bed.ctx.data.stepHz);
+    if (glamourStage(e) === 'step') {
+      // A hand that went on approaching: the point came into the band and the step began.
+      expect(gap(at(h), rider)).toBeLessThanOrEqual(hi);
+    } else {
+      // A hand that came no nearer (its strafe in the band, l.238): the copy ended and the Bolt is the feet's.
+      expect([glamourStage(e), keysOf(e).st, h.own['out']]).toEqual(['over', 'tell', 'end']);
+    }
+  });
+
   // The ruling's last case: "The copy ends and the plain attack is tried from the boots ... where approaching
   // does not bring it into range: a carrier that can come no nearer never holds its card for the copy. How
   // that last case is told is the land rules' agent's marked pick, with a test of a carrier pressed to the
