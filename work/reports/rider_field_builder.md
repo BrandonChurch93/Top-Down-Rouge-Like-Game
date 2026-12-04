@@ -2,6 +2,64 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 8:29 AM MT: B REACH 1, the helper of the painted knight's reach leaves out what his painter lays about him (the lead's order of 8:19 AM, ruled wider at 8:23 AM)
+
+**The order.** 13 tests of tests/sim/rider/camera-knight-clear.test.ts red in the larger trial's union
+("expected 1.86 to be greater than 2.992"), named as the ring's segments counted as his reach; mend
+tests/sim/rider/knight-reach.ts by the painter's exported names; say why the reach read 2.99 L.
+
+**RED FIRST and WHICH IT WAS (MEASURED, dk-run, never pushed).**
+- Flip f0ae9671 + RIDER 22 d4dade31 + DV38 1053bcfa (b1c15000), 8:20 AM: camera-knight-clear GREEN, 75 passed,
+  1 todo. The pack there holds no aura frame, so the painter lays none.
+- The same + WORLD 20 6f99d685 for its pack (c9f7c767), 8:20 AM: 13 failed, 62 passed, 1 todo.
+- A probe (a throwaway test, not committed: every frame's highest corner through the risen moment):
+  `mount-destrier/aura-fleck` in his OWN item tops at 2.9923 L (laid at y -2.8869 L); `rider/edge-knight`
+  1.3770 L; `mount-destrier/aura-segment`, painted for the item of the form SAFETY_RING, 1.5696 L. So it was
+  NOT the segment (RIDER 22 lays it only for the scene's second item or by a proof page's hand; the helper
+  never painted it) and NOT a wrong box (1.5 L and half the segment's thickness is right). It was the FLECK:
+  `flecksAt` stands `fleckOfRing` of them on the ring's line, 1.5 L from his place, and lifts each up to
+  rider_picture_reach_up_L (1.4 L); one born on the ring's far side reaches 2.99 L. Mailed to the lead as
+  B REACH 0 at 8:24 AM with the pick that a fleck is not his reach.
+- RULED by the lead, 8:23 AM (its clock): "a fleck of the rise is NOT the knight's reach. The count is of
+  what is laid ON him ... What the painter lays ABOUT him (the shadow, the ring's segment, the flecks) is
+  left out"; the list's name ABOUT_HIM_FRAMES; and the guard (below).
+
+**WHAT IS BUILT** (tests only; no file under src/).
+- tests/sim/rider/knight-reach.ts: `aboutHim`, the frames left out: the painter's one list ABOUT_HIM_FRAMES
+  where it exports one, else its exported SHADOW_FRAME, SEGMENT_FRAME and FLECK_FRAME, each where it exists
+  (read through the module's names, so the file compiles on main, on RIDER 22 and on RIDER 23 alike). No
+  frame's name is typed. `reachSink` (the sink and its tally), `reachOf` and `knightReach` take the set left
+  out (the painter's by default); `KnightReach.about` counts the pictures left out.
+- tests/sim/rider/knight-reach.test.ts, new, 12 tests: the names are the painter's and the shadow is one; a
+  picture of a listed frame far above him is no reach; a picture of one of his own frames there is;
+  standing, the shadow alone is left out; and THE GUARD the lead asked ("the list names no frame of his body
+  or his mount, and that the plain reach and the count of moments stand as before"): riding, standing, after
+  a hit, in the fall and risen under Reduce Motion, of the frames the painter lays in his own item the list
+  names the shadow and no other (5 tests); the plain, the hit's and the fall's reach and the count of moments
+  are the same as with the shadow alone left out; risen, the aura's reach is his plain reach or more.
+  Red first for the new file: it reads names the helper did not have (no compile) before the mend.
+- STATED to the knight's painter (8:26 AM), what the guard holds it to: no fleck and no segment in his own
+  item without the rise or under Reduce Motion. Its answer (8:27 AM): RIDER 23 lays none there; the list
+  stands at agent/world-rider-22 0b0ca6e98a8b5e330e63f1ae10db51a73d7cd722, held by its own
+  tests/world/rider/about-him.test.ts.
+
+**MEASURED.**
+- BEFORE, on c9f7c767 (8:20 AM): camera-knight-clear 13 failed, 62 passed, 1 todo.
+- AFTER, on bd2f195e = c9f7c767 + the mend's first commit ae6bc302 (8:25 to 8:26 AM, alone): tsc 0;
+  `npx vitest run tests/sim/rider`: 37 files passed of 37; 858 passed, 4 expected fail, 1 todo; 0 failed.
+- On the branch alone, ae6bc302 (8:26 to 8:27 AM): tsc 0; `npx vitest run tests/sim/rider tests/sim/field`:
+  58 files passed of 58; 1,139 passed, 4 expected fail, 1 todo.
+- With the painter's list, on 50e8866a = 1ee70340 (the mend's second commit: the guard reads its two reaches
+  once, as the file is read) + RIDER 23 0b0ca6e9 + DV38 1053bcfa + WORLD 20 6f99d685 (8:27:53 to 8:28:19 AM,
+  alone): tsc 0; `npx vitest run tests/sim/rider tests/world/rider/about-him.test.ts`: 38 files passed of
+  38; 863 passed, 4 expected fail, 1 todo; 0 failed. (The painter measured 11 red there without the mend,
+  REACH.most 2.0037 L: its measure, STATED by me.)
+- No whole run of this rev (none was asked for a test helper's mend).
+
+**PICKS.** None stands: the one reading (the fleck left out) was ruled by the lead before the commit.
+
+**NOT DONE.** The merge of the gates-landed main when the lead names it. BUILD-42 (a): nothing built.
+
 ## Dec 4, 2026, 7:48 AM MT: B FLIP 1 handed in (for t39): its whole run alone on a union with the landed main 878347f4 and the gates' three revs
 
 **What stands.** `agent/rider-field-flip` 7220f4f38fb78485851e810e49df5d82dc99a983 = the flip's code 480fb93d
