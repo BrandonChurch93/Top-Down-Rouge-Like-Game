@@ -6,6 +6,88 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## Rev 22: O1029, the other reading: the card's range is asked of the copy's point (Dec 4, 2026, 6:35 AM MT)
+
+The lead's ruling of 6:12 AM MT (STATED, word for word in src/sim/enemies/glamour.ts at `start`): "While a
+fully formed copy stands, the card's range is asked of the copy's point and not of the boots. A carrier
+whose point is still too far goes on approaching with its copy though its boots are in range ..., then
+steps, and gives its whole tell from there. The copy ends and the plain attack is tried from the boots ...
+where the point fails by aim, terrain, view, the way out or the swept path; where it lies nearer than the
+card's least range; and where approaching does not bring it into range: a carrier that can come no nearer
+never holds its card for the copy. How that last case is told is the land rules' agent's marked pick".
+
+- Code: 9daa2af4 (src/sim/enemies/glamour.ts and its test), cd5739e8 (one more test), merged with
+  origin/main 94be93b7 as a4fa879d (main moved in no path of src or tests since 20f1bbd5: MEASURED,
+  `git diff --name-only 20f1bbd5 origin/main -- src tests` prints nothing). Two files of mine, no other.
+- WHAT THE RULE DOES NOW, in `start`, where the card may begin from the feet and not from the point: it
+  takes the tick with no place (LandRule.start's wait, the frame's 'wait': "no card begins on this tick and
+  the body moves as ever") while the point is only too far and the approach brings it in; else the copy
+  ends ('end', no pop, no step) and the card is the feet's on that tick. Neither feet nor point: the copy
+  stays, as before. The point in range: the step, as before.
+- PICK (the ruling's own: "How that last case is told"; ENEMIES-behaviours.md l.595), three askings:
+  1. `reaches`: the point stands farther from the rider than the feet, and the hand says yes to its card on
+     the point's bearing at a distance the point comes to on the body's straight walk to the rider (the
+     feet's own distance, or the nearest the point comes with the body pressed to the knight, whichever is
+     farther). A no is the aim's, or a point no walk brings in.
+  2. Note.came: the body came nearer the rider over the last tick (read in `look`, once a tick, before any
+     body thinks). At a solid, rooted, held, strafing, outrun: the copy ends at the first asking after a
+     tick that brought it no nearer; a carrier that stood there already is held no tick.
+  3. The copy is whole and the body's way to it is free (as for the step).
+  To undo: the branch's old two lines, named in the doc.
+- RED FIRST (MEASURED, glamour.test.ts on rev 21's src 0f81fca5 with the new tests): 4 red of the 7 new:
+  the Gloam Hound in the real loop (waits, comes nearer, steps, tells from the point), the straight walk by
+  the test's hand (three waits, then the step on the first tick the point is in range), the Will-o'-Wisp's
+  first thought in its band, the carrier at a solid. The three green there are the last case's, each red on
+  a control: with `reaches` taken out, "pressed to the knight" (by hand) and the Glamour Changeling's walk
+  (real loop) red, and the old aim test too; with Note.came taken out, the solid test and "stood at a solid
+  already" red. On rev 22: glamour.test.ts 59 passed, 1 todo; tests/sim/enemies, tests/sim/director and
+  tests/sound at 9daa2af4: 133 files, 2,103 passed, 1 todo, 0 failed (6:29 AM MT). tsc exit 0.
+- One test of mine re-named, no expect of it taken out: "ends the copy and tells from the feet where ... the
+  point is out of range" was in truth the aim's no (the point lay nearer than the feet, in range, across the
+  rider's line from the Hound's half: MEASURED feet 1.594 L, point 1.357 L); it says so now and expects it.
+- THE PAIR (MEASURED on scratches never pushed): rev 22 with the elites' 625ab109 (760be07e): tsc 0;
+  tests/sim/enemies/elites and glamour.test.ts: 42 files, 789 passed, 1 skipped, 1 todo, 0 failed. With the
+  elites' newer 82a18a40 (23396a9c): its two pair files and mine, 3 files, 73 passed, 1 skipped, 1 todo.
+  NO LINE OF THE ELITES' MOVES. The Huntsman in the real loop on that union, walking at a standing rider
+  (a probe, not kept): he waits from boots 4.190 L, comes on with his copy, and steps at boots 4.083 L with
+  the point at 4.195 L (his card's range 4.20 L); his tell begins at the point. The ruling's own figures.
+- THE THREE REGULARS in the real loop (MEASURED): the Hound waits and steps where its copy stands on its
+  own half of the rider's line (its flank walk brings the point in); the Changeling's copy ends on the tick
+  its feet are in range (pressed to the knight its point is hypot(body + rider, offset) from him, farther
+  than its Snap reaches); the Wisp waits on its first thought in the band, and its hand then strafes
+  (skirmisher.ts, "in the band with no place to shoot from", the enemies' file): it comes no nearer, and
+  its Bolt begins from the feet 4 ticks after that first thought, the copy ended.
+  NOT DONE, not mine: a Wisp that goes on approaching in its band while the rule waits is one line of the
+  enemies' hand (on 'wait', the pursuit instead of the strafe). Told to the enemies' agent.
+- THE STORED AND JUDGED RIDES THAT MOVE: NONE. All nine are of LA1.1 (MEASURED, each file's `level`:
+  replays/la1-1-all-seed-0.json, la1-1-none-seed-0.json, la1-1-none-seed-3.json; judged/la1-1-none-seed-
+  20261202-ipad, -phone-sideways, -phone-upright, -wide, 20261203-phone-upright, -wide), and the rule asks
+  nothing of a body off LA7 (ruleland.ts; the test "asks the land first"). The capture's agent remakes none.
+- The whole run alone on a4fa879d and the hand-in: the next entry.
+
+## Rev 20's whole run on the union with the enemies' candidate: three reds, none of rev 20 (Dec 4, 2026, 5:48 AM MT); no file of the game moved; not handed in
+
+Rev 21 (648a7b5e) is TAKEN for t39 in b970e87e's place (the lead's mail of 5:19 AM MT, STATED), one pair with
+the elites' 625ab109. Rev 20 by the same mail: "rides t39 on its own sha beside this one, as a pair with D's
+enemies-t39 rev that holds LandRule.keep, when its whole run on the union with D's handed sha is green".
+
+- The keep side now holds rev 21 too: agent/land-rules-78-keep 155e4e11 (4d3e4430 merged with 648a7b5e).
+- MEASURED, ALONE (nothing beside it on this machine), on a scratch never pushed, 05a1d456 = 155e4e11 merged
+  with origin/agent/enemies-t39 0ca0f86d (not handed in by its owner; it holds the walls' revs) and with the
+  elites' 625ab109: tsc exit 0 (5:17 AM MT); glamour.test.ts, the elites' two pair files, rule-keep.test.ts
+  and kept-note.test.ts: 5 files, 79 passed, 0 failed, 1 skipped. The whole `npm test` from 5:17:31 to
+  5:42:57 AM MT, exit 1: 889 files, 13,334 tests: 13,261 passed, 6 expected fail, 3 FAILED, 52 skipped,
+  12 todo. `npm run build` after it: exit 0.
+- THE THREE REDS, none in a file of mine, and each RED ON THE ENEMIES' 0ca0f86d ALONE (MEASURED 5:43 to
+  5:47 AM MT on that sha checked out with nothing of mine, the three files alone: 3 failed, 15 passed):
+  - tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride replays/la1-1-none-seed-3.json of LA1.1
+    plays equal at every checkpoint and at its end" (index 24); red there at 3:27 AM MT too (dac94f8b).
+  - tests/sim/enemies/land-rules-ride.test.ts, "O771: on no tick does a crest stand with no live ridge of
+    its footprint and its end under it" (expected 120 to be 0).
+  - tests/sim/weapons/stormward_snares.real.test.ts, "the ride" (expected 'death' to be null).
+  Told to the enemies' agent in one mail. No time limit among them (12.0 s, 0.01 s, 21.1 s).
+- SO: rev 20 is not handed in. It waits for the enemies' handed sha; its whole run is made again on that union.
+
 ## LAND RULES 7-8 rev 21 (on agent/land-rules-78), Dec 4, 2026, 5:17 AM MT: the Huntsman's step and the cue that listens for it (the sound's finding on L078), one test; rev 20 (the kept copy) stands on a branch of its own
 
 On rev 19 (b970e87e, TAKEN for t39 by the lead's mail of 4:46 AM MT, with its three picks; O1029 RULED there:

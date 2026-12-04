@@ -131,10 +131,14 @@ const STAGES: readonly GlamourStage[] = ['none', 'copy', 'step', 'over'];
  * `oy`: the copy's fixed offset from the body. `hp`: the body's health when the rule last looked. `left`:
  * the ticks of the step still to go. `seen`: the tick the rule last looked.
  */
-interface Note extends JsonObject { st: number; hz: number; ox: number; oy: number; hp: number; left: number; seen: number }
+/**
+ * `far`: how far the body's feet stood from the rider when it was last looked at; `came`: 1 while that look
+ * found them nearer than the look before, else 0 (`start`, the rule's wait for its point).
+ */
+interface Note extends JsonObject { st: number; hz: number; ox: number; oy: number; hp: number; left: number; seen: number; far: number; came: number }
 
 const KEY = 'glamour';
-const noteOf = (e: Enemy): Note => bagOf<Note>(e, KEY, () => ({ st: 0, hz: -1, ox: 0, oy: 0, hp: e.hp, left: 0, seen: -1 }));
+const noteOf = (e: Enemy): Note => bagOf<Note>(e, KEY, () => ({ st: 0, hz: -1, ox: 0, oy: 0, hp: e.hp, left: 0, seen: -1, far: Number.MAX_SAFE_INTEGER, came: 0 }));
 
 /** The stage of a body's copy. */
 export function glamourStage(e: Enemy): GlamourStage {
@@ -303,6 +307,10 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
   const k = keysOf(e);
   const stage = STAGES[note.st]!;
   if (stage === 'over') return;
+  // Whether the body came nearer the rider since the last look (`start`: the wait for the copy's point).
+  const far = hypot(e.pos.x - state.rider.pos.x, e.pos.y - state.rider.pos.y);
+  note.came = far < note.far ? 1 : 0;
+  note.far = far;
   if (stage === 'none') {
     if (k.st !== 'move') note.st = STAGES.indexOf('over');
     return;
@@ -364,10 +372,46 @@ function tick(state: State, ctx: Ctx, host: Host): void {
   }
 }
 
+/** The hand's answer for its card with the body's feet set on a point (l.595); the feet are put back. */
+function readyAt(e: Enemy, at: Vec, ready: () => readonly Laid[] | null): readonly Laid[] | null {
+  const feet = e.pos;
+  e.pos = { x: at.x, y: at.y };
+  try {
+    return ready();
+  } finally {
+    e.pos = feet;
+  }
+}
+
+/**
+ * The copy's point, where the card may not begin, is only too far, and the body's straight walk to the
+ * rider brings it into the card's range (`start`, the PICK's first asking). The point stands at a fixed
+ * offset of the feet (`look`): with the feet `t` from the rider on their line to him, it stands
+ * hypot(t + along, across) from him, `along` and `across` the offset's shares along that line and across
+ * it; `t` goes from where the feet stand down to body against body.
+ */
+function reaches(state: State, ctx: Ctx, e: Enemy, at: Vec, ready: () => readonly Laid[] | null): boolean {
+  const rider = state.rider.pos;
+  const feet = hypot(e.pos.x - rider.x, e.pos.y - rider.y);
+  const point = hypot(at.x - rider.x, at.y - rider.y);
+  if (feet === 0 || point <= feet) return false;
+  const ux = (e.pos.x - rider.x) / feet;
+  const uy = (e.pos.y - rider.y) / feet;
+  const along = (at.x - e.pos.x) * ux + (at.y - e.pos.y) * uy;
+  const across = (at.y - e.pos.y) * ux - (at.x - e.pos.x) * uy;
+  const pressed = Math.min(feet, e.radius + ctx.data.number('rider_body_radius_L'));
+  const nearest = hypot(Math.min(Math.max(-along, pressed), feet) + along, across);
+  const reach = Math.max(feet, nearest);
+  if (reach >= point) return false;
+  const k = reach / point;
+  return readyAt(e, { x: rider.x + (at.x - rider.x) * k, y: rider.y + (at.y - rider.y) * k }, ready) !== null;
+}
+
 /**
  * A carrier's card is ready to make its attempt but for where its feet are (the hand asks before its own
- * tests of the feet and before the land's place). True: a step began, and the hand starts nothing on this
- * tick. False: the hand goes on to its plain tests and its plain start.
+ * tests of the feet and before the land's place). True: a step began (a place is the body's), or the rule
+ * waits for its point (no place taken); the hand starts nothing on this tick. False: the hand goes on to
+ * its plain tests and its plain start.
  * `ready`: the hand's own tests of the card where the body stands (its range, its aim, its lane), and the
  * shapes it would lay from there; null when the card may not begin there. It changes nothing. The rule asks
  * it with the body's feet on the copy's point (l.595: "test the fully formed copy's position first, rather
@@ -382,6 +426,31 @@ function tick(state: State, ctx: Ctx, host: Host): void {
  * range holds neither the copy's point nor the feet): no attempt is ready there and the copy stays, "then
  * matches the carrier's approach gait" (l.595); the copy ends for a point that fails only where the card
  * may begin from the feet. To undo: drop the copy on every null from the point.
+ * The lead's ruling of Dec 4, 2026, 6:12 AM MT (O1029; l.595, "rather than requiring the original feet to
+ * be in range"; LEAD-RULINGS.md l.81, "Fae Glamour must cost a rider who ignores it"): "While a fully formed
+ * copy stands, the card's range is asked of the copy's point and not of the boots. A carrier whose point is
+ * still too far goes on approaching with its copy though its boots are in range ..., then steps, and gives
+ * its whole tell from there. The copy ends and the plain attack is tried from the boots (l.595 "end the copy
+ * and try the plain parent attack independently") where the point fails by aim, terrain, view, the way out
+ * or the swept path; where it lies nearer than the card's least range; and where approaching does not bring
+ * it into range: a carrier that can come no nearer never holds its card for the copy." So where the card
+ * may begin from the feet and not from the point, the rule waits (true, no place taken: LandRule.start, "the
+ * rule waits ...; no card begins on this tick and the body moves as ever") while all of `reaches` holds,
+ * and ends the copy where any of it fails.
+ * PICK (the ruling: "How that last case is told is the land rules' agent's marked pick"; l.595 gives the
+ * rule the hand's one answer, card or no card, and no reason for a no): three askings tell it, in `reaches`.
+ *  1. The point is too far and nothing else: it stands farther from the rider than the feet, and the card
+ *     may begin from the same bearing of the rider at a distance the point comes to on the body's straight
+ *     walk to him (the feet's own distance, or the nearest the point comes with the body pressed to the
+ *     knight, whichever is farther). A no there is the aim's, or a point no walk brings in (pressed to the
+ *     knight): the copy ends.
+ *  2. The body came nearer the rider over the last tick (`look`, Note.came). A carrier at a solid, a rooted
+ *     or a held one, one whose hand walks another way, one the rider outruns: it comes no nearer, and the
+ *     copy ends at the first asking after the tick that brought it none. A carrier that stood there already
+ *     when its card came due is not held one tick.
+ *  3. The copy is whole and the body's straight way to it is free, as for the step itself (l.595).
+ * To undo: `if (ready() !== null) drop(state, e, 'end'); return false;` alone in the branch, as it was
+ * through rev 21 (the plain attack from the feet on the first tick they are in range).
  * "If a slot or `StartGap` is the only thing missing, keep approaching with the copy and try again
  * normally" (l.595): a place refused for want of a slot or by the gap keeps the copy and the hand goes on
  * to its plain start, which asks the same place and is refused as well; the body walks on with its copy.
@@ -407,17 +476,15 @@ function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readon
   let laid: readonly Laid[] | null = null;
   // The terrain and the view of the point were asked on this tick already, before any body thought (`look`:
   // a copy off the floor, out of view, on another copy or on a warning has ended).
-  if (formed(state, h) && host.way(e, at.x - e.pos.x, at.y - e.pos.y) >= 1) {
-    const feet = e.pos;
-    e.pos = { x: at.x, y: at.y };
-    try {
-      laid = ready();
-    } finally {
-      e.pos = feet;
-    }
-  }
+  const whole = formed(state, h) && host.way(e, at.x - e.pos.x, at.y - e.pos.y) >= 1;
+  if (whole) laid = readyAt(e, at, ready);
   if (laid === null) {
-    if (ready() !== null) drop(state, e, 'end');
+    // Neither the point nor the feet: no attempt is ready, the copy stays.
+    if (ready() === null) return false;
+    // The feet and not the point: the rule waits while the body's approach brings the point in (true with
+    // no place taken); else the copy ends and the card is the feet's.
+    if (whole && note.came === 1 && reaches(state, ctx, e, at, ready)) return true;
+    drop(state, e, 'end');
     return false;
   }
   const shapes = laid;
