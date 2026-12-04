@@ -144,7 +144,12 @@ try {
     if (inGame) {
       // R80: every wall the game's painter was handed carried the legal ground, or the scene's fill is not on this tree.
       const last = shots[shots.length - 1][1].counts;
-      if (!(last.walls > 0) || last.carried !== last.walls) { failed = true; console.error(`walls still: ${name}: of ${last.walls} walls handed to the game's painter ${last.carried} carried the legal ground (R80)`); }
+      // A view that reaches no line of the ground is owed no wall: that is said, and is no fault.
+      const b = started.bounds;
+      const reach = (lo, hi, c, half) => (typeof lo === 'number' && c - half < lo) || (typeof hi === 'number' && c + half > hi);
+      const owed = reach(b.x0, b.x1, view.x, view.w / 2) || reach(b.y0, b.y1, view.y, view.h / 2);
+      if (!owed && !(last.walls > 0)) console.log(`walls still: ${name}: this view reaches no line of the ground, so no wall is handed to the game's painter (no fault)`);
+      else if (!(last.walls > 0) || last.carried !== last.walls) { failed = true; console.error(`walls still: ${name}: of ${last.walls} walls handed to the game's painter ${last.carried} carried the legal ground (R80)`); }
     }
     // --things: stand-in gems (every tier named, in rows) and pickups laid into a COPY of the state the scene is
     // shown, at places told from the view; the still with them beside the still without is how a sheet reads them back.

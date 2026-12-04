@@ -1,7 +1,7 @@
 {
   "made": "python3 assets-src/walls-la1/proof12.py",
-  "tree": "f3218fc9519a01f8cdf66e30da914355367ce108",
-  "tree_words": "a scratch union, not pushed: GATES 1's final c9fd0b33, the sheets' WORLD 22 821aa678, the scene's fill 0eea9c62 and agent/world-floors e182dedd",
+  "tree": "ed3d25fb9628b5e250964b8701337ae4298d40a0",
+  "tree_words": "agent/world-floors ed3d25fb9628b5e250964b8701337ae4298d40a0, which holds the trial's head 0592589f; the pack made again from it by pipeline/art/pack.mjs",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "stills_made": {
@@ -2829,7 +2829,7 @@
   ],
   "sheet": {
     "file": "Dusk Knight - land 1 thirteenth sheet, gems and bodies on the Bridge's deck - 2126x4253.jpg",
-    "bytes": 2897103,
+    "bytes": 2900346,
     "quality": 92,
     "size": [
       2126,
