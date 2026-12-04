@@ -1,5 +1,51 @@
 # Report of core_math_builder (newest on top)
 
+## SOUND 21, for t38 (on agent/sound, NOT handed in: it waits on t37's landing), Dec 3, 2026, Mountain Time (written 11:45 PM MT)
+
+### What it holds
+
+- The maker's two rows more (tests/sound/gen/pairing-gen.ts; src/sound/pairing-ahead.json remade by the tool):
+
+| Cue | The plan's words (game-plan/sound/cues.tsv) | Was | Is |
+| --- | --- | --- | --- |
+| B171 | l.483 "start of the tell of Sun-Mirror Flank (third shot of M2)" | attackBeat enemy_la4_jackal_sun_archer\|Tracking Burst\|tell | attackBeat enemy_la4_jackal_sun_archer\|Sun-Mirror Flank\|tell (B170's line) |
+| B093 | l.405 "strike of the last Bo1 Spore Lob, only when its ring carries the second striped rim of Backdraft Bloom: at the blast, laid over `cap pop`" | attackBeat enemy_la2_rotcap_sporemother\|Keg Lob\|strike (every bulb) | bossBeat enemy_la2_rotcap_sporemother\|B093 |
+
+  Rule 3 (`signatureFirst`): a signature named first, before a bracket that holds the rest, is the attack; the kit
+  code in the bracket says where in the loop it stands (the data's "seen and left", the mapper's O868). Rule 4: a
+  strike row whose words before the colon hold "only when ... <a signature's name>" is the body's own beat, keyed
+  by the cue's id under the PICK that stands (SIGNS A's fact of 9:32 PM MT, the mapper's O881). B123 and B571, which
+  hold "only when" and no signature's name, do not move (B571 is HIS RULING of 3:22 PM MT: no key move). No new PICK.
+  My reading of B093 over the other one offered ('Backdraft Bloom\|tell', the cloud's laying): the row says "at the
+  blast, laid over cap pop" and the cloud is laid when the strike is over (SIGNS A's words). Told to SIGNS A and to
+  the data in one mail each (11:33 PM MT); either reading is one line of the maker to undo.
+- tests/sound/owed.json, by the tool (removed and written anew): 105 to 107, the two new lines. Neither has a
+  sender: B093 is SIGNS A's card (agent/signs-a-mb, not hooked), B171 the Sun-Archer's card (no file yet: STATED).
+- tests/sound/glamour.test.ts (new; the mapper's O758, "a ride that hears L078"), 7 tests: for each of the three
+  carriers of the Fae Glamour (GLAMOUR_CARRIERS, src/sim/enemies/glamour.ts) a ride on the enemies' own bed
+  (tests/sim/enemies/driver.ts) to the copy's step, by the owner's own way (tests/sim/enemies/glamour.test.ts
+  `bedAt`, `put`, `shown`, `lure`, copied with their numbers read from the data); L078 is asked for once, on the
+  tick `copyStep` is said, and by nothing else; red control: the same ride with the rider left far away takes no
+  step (glamourStage) and asks for nothing. Read through the owner's exports: GLAMOUR_CARRIERS, copyOf, formed,
+  glamourMeasures, glamourStage; ruleCap; num; bodyDef, bodyId, enemies; makeBed. One number of the script, named
+  PAST (the owner's own "view.w / 6").
+- NOT in it: the Huntsman's own line `enemy_la7_huntsman_of_the_glade|copyStep` has no ride: UNKNOWN whether any
+  rule says the step for the Huntsman's body (GLAMOUR_CARRIERS names three bodies and not his: STATED).
+
+### MEASURED so far (the hand-in's own whole run is owed on the landed merge: this rev touches owed.json)
+
+- On 3e1b7828 (the maker's rows; main 36e6bd11), 11:31 PM MT: the focused list (tests/sound, engine-math, no-clock)
+  12 files, 99 passed, 0 failed; `nice -n 15 npx tsc --noEmit` exit 0; pairing "7 ahead of it".
+- On 5e02cb38 (with the glamour's ride), 11:36 PM MT: glamour.test.ts 7 passed; tsc exit 0. All three carriers:
+  `copyStep` said on tick 55, L078 asked for on tick 55, asked for by another 0.
+- On the never-pushed scratch a6f7a014 (c2086073 = 3e1b7828 merged with trial/t37 8bfbdb14, read only; then
+  pairing-ahead.json remade): the remake leaves 2 ahead (B093, B171: DV29 and DV30 hold the other five); the merged
+  owed list is 104 and owed.test is green as merged (6 passed): against SOUND 20's 105, B632, B643 and B314 are gone
+  (their senders are in t37) and the two new lines are in.
+- On that scratch a6f7a014 (it holds the maker's rows, not yet the glamour's ride), niced, alone, 11:33 PM to
+  11:56 PM MT: `npm test` exit 0, 807 files passed of 807; 12,104 tests passed, 0 failed, 1 expected fail, 52
+  skipped, 9 todo (1,349.12 s); `npm run build` exit 0 (3,485 files, 99,156,285 bytes in dist/); tsc exit 0.
+
 ## SOUND 20, the acted rides and the maker's three rows, HANDED IN for t37 on 1280240228e1a6a1803b3b125eae67e9dc493b6a (the code; this report's commit on top changes this file alone), Dec 3, 2026, Mountain Time
 
 ### MEASURED on 12802402 (holds main 36e6bd11 by the merge 0fd9f903), 9:57 PM to 10:20 PM MT, each stamp read

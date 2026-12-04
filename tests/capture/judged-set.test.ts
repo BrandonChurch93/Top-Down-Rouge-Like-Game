@@ -4,10 +4,10 @@
 // command's (three of about 45 seconds each for the two units of the first level), not this file's.
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
-import { FIRST_SCREEN, FOLDER, MOVING, PLAN, README, SCREEN_RULE, isScreenRule, movedWords, readme, readmeEntries, replaysNamed, screenOfRule, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
+import { describe, expect, it, vi } from 'vitest';
+import { FIRST_SCREEN, FOLDER, MOVING, PLAN, README, SCREEN_RULE, apartLine, apartOf, apartWords, askOf, isScreenRule, movedWords, readme, readmeEntries, replaysNamed, ruledWords, screenOfRule, viewMoves, viewsSet, windowsOfUnit } from '../../tools/judged.mjs';
 import { FINDERS } from '../../tools/lib/judged-find.mjs';
-import { SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
+import { FINAL_STAGE, SCREEN_LISTS, WAY_OUT_FILE, WAY_OUT_KEYS, endScreen, factsOf, fileWord, firstMomentOf, readWayOutWords, replayName, rideReadings, traceMeasures, wayOutOf, wayOutReading, wayOutWords, windowStart } from '../../tools/lib/judged-ride.mjs';
 import { CLIP, configWindows, kindOf, replayFitsWindow, viewLacks } from '../../tools/lib/views-read.mjs';
 import { JUDGED_DIR, REPLAY_DIR, REPLAY_DIRS, committedReplays } from '../../tools/lib/replay-run.mjs';
 import * as sim from '../../src/sim/index';
@@ -16,6 +16,15 @@ import * as hudTop from '../../src/ui/hud-top';
 import * as dataIndex from '../../src/data/index';
 import * as flow from '../../src/ui/flow';
 import { CAP_ROW, WINDOW_NAME } from '../../bots/command';
+import { RIDER_NAMES } from '../../bots/plan';
+
+/**
+ * The time a test of this file may take, in milliseconds, a number of this file's own and no number of the
+ * game: its tests read carried files (the lead's rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 for such a test, none on the
+ * runner's own limit).
+ */
+const READ_LIMIT_MS = 60_000;
+vi.setConfig({ testTimeout: READ_LIMIT_MS, hookTimeout: READ_LIMIT_MS });
 
 const ROOT = join(import.meta.dirname, '../..');
 type View = Record<string, unknown> | null;
@@ -25,24 +34,22 @@ const windows = configWindows(real()) as Record<string, { width: number; height:
 const windowNames = Object.keys(windows);
 const data = sim.buildData();
 const level = sim.firstRideStart(data).level;
-const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number }>;
+const plan = PLAN as Record<string, { rider: string; views: Record<string, string>; clipSeconds?: number; apart?: Record<string, { rider: string; ask?: Record<string, unknown> }>; apartSaid?: string; ruled?: Record<string, { said: string; moved: string }> }>;
 
 /** The units the command sets whole: every view of the config, the one clip among them. */
-const WHOLE = ['sample', 'game'];
+const WHOLE = ['sample', 'game', 'arsenal', 'screens-run'];
 /**
- * The units it sets in part (the eight views that waited on the capture alone), each with the views it does
- * not plan: those wait on another agent's part, and the config says of each who that is (`waitsOn`).
+ * The units it sets in part, each with the views it does not plan: those wait on another agent's part or on a
+ * ruling, and the config says of each on what (`waitsOn`).
  */
 const WAITS: Record<string, string[]> = {
-  rider: ['still2', 'still3', 'still4', CLIP],
-  arsenal: ['still1', 'still2', 'still3', CLIP],
-  'screens-run': [CLIP],
-  'screens-menus': ['still2', 'still4', CLIP],
+  rider: ['still4'],
+  'screens-menus': [CLIP],
 };
 
 describe('the plan of the units this command sets', () => {
   it('plans the units set whole and the units set in part, and no other', () => {
-    expect(Object.keys(plan)).toEqual([...WHOLE, ...Object.keys(WAITS)]);
+    expect(Object.keys(plan).sort()).toEqual([...WHOLE, ...Object.keys(WAITS)].sort());
   });
 
   it('plans every view of the config for a unit set whole, and its one clip with a length', () => {
@@ -69,9 +76,9 @@ describe('the plan of the units this command sets', () => {
         expect(ofConfig[view]!.screen, `${unit}.${view}`).toBeUndefined();
       }
       expect(Object.keys(p.views), unit).toEqual(Object.keys(ofConfig).filter((view) => !waits.includes(view)));
-      // The clip of each of these units waits, so none plans a clip's length.
-      expect(waits, unit).toContain(CLIP);
-      expect(p.clipSeconds, unit).toBeUndefined();
+      // A clip's length is planned where the clip is, and nowhere else.
+      if (waits.includes(CLIP)) expect(p.clipSeconds, unit).toBeUndefined();
+      else expect(p.clipSeconds, unit).toBeGreaterThan(0);
     }
   });
 
@@ -154,6 +161,32 @@ describe('a unit\'s views once set', () => {
     }
   });
 
+  it('writes a limit on a view whose rule gives one, and takes an earlier ride\'s limit off a view that has none now', () => {
+    const [first] = Object.keys(found).filter((n) => found[n]!.rule !== FIRST_SCREEN) as [string];
+    const withLimit = viewsSet(unit, cfg, { [first]: { ...found[first]!, limit: 'A LIMIT: less.' } }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(withLimit[first]!.limit).toBe('A LIMIT: less.');
+    const next: Config = structuredClone(cfg);
+    next.units[unit]!.views = withLimit;
+    const again = viewsSet(unit, next, { [first]: found[first]! }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(Object.hasOwn(again[first]!, 'limit')).toBe(false);
+  });
+
+  it('takes a clip\'s length from the rule that finds one, and the plan\'s else', () => {
+    const clip = Object.keys(found).find((name) => kindOf(name) === 'clip')!;
+    const longer = (plan[unit]!.clipSeconds ?? 0) + 1 / data.stepHz;
+    const withLength = viewsSet(unit, cfg, { [clip]: { ...found[clip]!, lengthSeconds: longer } }, FOLDER) as Record<string, Record<string, unknown>>;
+    expect(withLength[clip]!.lengthSeconds).toBe(longer);
+    expect(set[clip]!.lengthSeconds).toBe(plan[unit]!.clipSeconds);
+  });
+
+  it('asks a unit\'s rules with its clip\'s length in steps, and with none where the plan gives no clip', () => {
+    for (const [name, p] of Object.entries(plan)) {
+      const ask = askOf(name, data.stepHz) as { clipSteps?: number };
+      if (p.clipSeconds === undefined) expect(ask, name).toEqual({});
+      else expect(ask.clipSteps! / data.stepHz, name).toBe(p.clipSeconds);
+    }
+  });
+
   it('gives views that lack nothing, by the same reading the list and the views command use', () => {
     for (const [name, view] of Object.entries(set)) expect(viewLacks({ name, kind: kindOf(name), view }, windowNames), name).toEqual([]);
   });
@@ -217,6 +250,94 @@ describe('a unit\'s views once set', () => {
     expect(moved).toContain(`views moved: ${first}: window ${String(set[first]!.window)} to elsewhere`);
     expect(movedWords(set, later, [], now)).toMatch(/^the replays before it are gone; views moved/);
   });
+  });
+});
+
+describe('the views that ride apart from the one seed', () => {
+  const apartUnits = Object.entries(plan).filter(([, p]) => p.apart !== undefined);
+
+  it('are planned views of a ride, each with a rider of bots/, and the unit names the ruling they are logged under', () => {
+    expect(apartUnits.length).toBeGreaterThan(0);
+    for (const [unit, p] of apartUnits) {
+      expect(p.apartSaid, unit).toEqual(expect.stringMatching(/\S/));
+      for (const [view, line] of Object.entries(p.apart!)) {
+        expect(Object.keys(p.views), `${unit}.${view}`).toContain(view);
+        expect(isScreenRule(p.views[view]), `${unit}.${view}`).toBe(false);
+        expect(RIDER_NAMES as readonly string[], `${unit}.${view}`).toContain(line.rider);
+        expect(apartOf(unit, view), `${unit}.${view}`).toBe(line);
+      }
+    }
+    expect(apartOf('sample', 'still1')).toBeNull();
+    expect(apartOf('no-such-unit', 'still1')).toBeNull();
+  });
+
+  it('are asked with their own line of the plan over the unit\'s clip length, and no other view is', () => {
+    const hz = data.stepHz;
+    for (const [unit, p] of apartUnits) {
+      const base = askOf(unit, hz) as Record<string, unknown>;
+      for (const view of Object.keys(p.views)) {
+        expect(askOf(unit, hz, view), `${unit}.${view}`).toEqual({ ...base, ...(p.apart![view]?.ask ?? {}) });
+      }
+    }
+  });
+
+  it('stand in the config on a seed after the config\'s, each in a replay of its own rider, and every other ride\'s view on the config\'s seed', () => {
+    const cfg = real();
+    for (const [unit, p] of Object.entries(plan)) {
+      for (const [name, rule] of Object.entries(p.views)) {
+        if (isScreenRule(rule)) continue;
+        const view = cfg.units[unit]!.views[name] as { seed: number; window: string; replay: string };
+        const line = p.apart?.[name];
+        if (line === undefined) {
+          expect(view.seed, `${unit}.${name}`).toBe(cfg.seed);
+          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(level, p.rider, cfg.seed, view.window)}`);
+        } else {
+          expect(view.seed, `${unit}.${name}`).toBeGreaterThan(cfg.seed);
+          expect(view.replay, `${unit}.${name}`).toBe(`${FOLDER}/${replayName(level, line.rider, view.seed, view.window)}`);
+          expect(cfg.units[unit]!.viewsNote, `${unit}.${name}`).toContain(`${name} (seed ${view.seed}, rider ${line.rider})`);
+          expect(cfg.units[unit]!.viewsNote, `${unit}.${name}`).toContain(p.apartSaid!);
+        }
+      }
+    }
+  });
+
+  it('are said in the unit\'s note and under the replay\'s line of the README, and the line is no way-out reading', () => {
+    const [[unit, p]] = apartUnits as [[string, (typeof plan)[string]]];
+    const names = Object.keys(p.apart!);
+    const found = Object.fromEntries(names.map((name, n) => [name, { seed: n + 2, ride: { rider: p.apart![name]!.rider } }]));
+    const words = apartWords(unit, found) as string;
+    for (const [n, name] of names.entries()) expect(words).toContain(`${name} (seed ${n + 2}, rider ${p.apart![name]!.rider})`);
+    expect(words).toContain(`By ${p.apartSaid}`);
+    expect(apartWords(unit, {})).toBe('');
+    expect(apartWords('sample', { still1: { seed: 1, ride: { rider: 'none' } } })).toBe('');
+    const lacked = apartLine({ unit, view: names[0], after: 1, said: p.apartSaid, lacked: ['seed 2: never'] }) as string;
+    expect(lacked).toBe(`  - Rides apart from the one seed for ${unit} ${names[0]}, by ${p.apartSaid}: the first seed after 1 whose ride in this window, with this rider, shows the view. Seeds that lacked it: seed 2: never.`);
+    expect(apartLine({ unit, view: names[0], after: 1, said: p.apartSaid, lacked: [] })).toContain('No seed between lacked it.');
+    expect(readWayOutWords(lacked)).toBeUndefined();
+    const hz = data.stepHz;
+    const [aWindow] = windowNames as [string];
+    const ride = {
+      name: replayName(level, 'none', 2, aWindow), level, rider: 'none', seed: 2, window: aWindow, capRow: 'computer',
+      replay: { dataHash: data.hash, steps: hz, checkpoints: [{}], end: { route: 'clear', tick: hz } },
+      apart: [{ unit, view: names[0], after: 1, said: p.apartSaid, lacked: [] }],
+    };
+    const text = readme([ride], { [unit]: { [names[0]!]: { ride, second: 0.5, step: hz / 2, rule: 'x', words: 'y' } } }, hz, 'abc1234', data.hash) as string;
+    expect((readmeEntries(text) as Map<string, string[]>).get(ride.name)).toEqual([expect.stringContaining(`\`${ride.name}\`: level ${level}, rider none, seed 2,`), apartLine(ride.apart[0])]);
+  });
+
+  it('a view a ruling moved is said in its unit\'s note at every setting, with the ruling it is logged under', () => {
+    const ruled = Object.entries(plan).filter(([, p]) => p.ruled !== undefined);
+    const cfg = real();
+    expect(ruled.length).toBeGreaterThan(0);
+    for (const [unit, p] of ruled) {
+      const words = ruledWords(unit) as string;
+      for (const [name, r] of Object.entries(p.ruled!)) {
+        expect(Object.keys(p.views), `${unit}.${name}`).toContain(name);
+        expect(words).toContain(` By ${r.said}, ${name} ${r.moved}; the move is logged as that ruling's.`);
+        expect(cfg.units[unit]!.viewsNote, `${unit}.${name}`).toContain(r.said);
+      }
+    }
+    expect(ruledWords(Object.keys(plan).find((unit) => plan[unit]!.ruled === undefined)!)).toBe('');
   });
 });
 
@@ -297,13 +418,32 @@ describe('what a state gives the finders', () => {
       enemies: [enemy(0, 0), enemy(2.4, 0), enemy(2.6, 0), enemy(0, -1.5), enemy(0, 1.6), enemy(-3, 0, 1)],
       hazards: [{ owner: 'boss', phase: 'tell' }, { owner: 'boss', phase: 'live' }, { owner: 'enemies', phase: 'tell' }, { owner: 'boss', phase: 'tell' }],
     }), 7);
-    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '' });
+    expect(facts).toEqual({ step: 7, inView: 4, overlay: null, stage: null, paused: false, boss: null, bossMarks: 2, ended: false, pace: 0, held: '', mutation: '', mutationFinal: '', pickupsInView: 0, statusInView: 0 });
   });
 
   it('says what stops the world and which fight the boss is in', () => {
     const facts = factsOf(state({ boss: { fight: 1, last: true, stage: 'fight', more: 1 }, run: { overlay: { kind: 'chest', stage: 'reveal' }, pause: { since: 3 }, end: { route: 'clear' } } }), 0);
     expect(facts).toMatchObject({ overlay: 'chest', stage: 'reveal', paused: true, ended: true, boss: { fight: 1, last: true, stage: 'fight' } });
     expect(factsOf(state({ run: { overlay: { kind: 'hand' }, pause: null, end: null } }), 0)).toMatchObject({ overlay: 'hand', stage: null });
+  });
+  it('gives the mount\'s mutation with the elements at the last stage apart, the pickups in the view and the enemies in it that show a status', () => {
+    const build = { derived: { mountSpeed: 1 }, weapons: [], mutation: { Iron: 1, Light: 3, Frost: 2 } };
+    const more = {
+      build,
+      enemies: [{ ...enemy(0, 0), shown: ['burn', 'slow'] }, { ...enemy(1, 0), shown: [] }, enemy(-1, 0), { ...enemy(9, 9), shown: ['burn'] }, { ...enemy(1.5, 0.5), shown: ['rot'] }],
+      field: { pickups: [{ pos: { x: 0, y: 0 } }, { pos: { x: 2, y: 1 } }, { pos: { x: 2.1, y: 0 } }, { pos: { x: 0, y: -1.1 } }] },
+    };
+    expect(factsOf(state(more), 0, { finalStage: 3 })).toMatchObject({ inView: 4, statusInView: 2, pickupsInView: 2, mutation: 'Iron:1,Light:3,Frost:2', mutationFinal: 'Light' });
+    expect(factsOf(state(more), 0, { finalStage: 2 }).mutationFinal).toBe('Light,Frost');
+    // The stages above are this test's own; the data's last stage is read below.
+    // With no measure of the data no element is said to stand at the last stage.
+    expect(factsOf(state(more), 0)).toMatchObject({ mutation: 'Iron:1,Light:3,Frost:2', mutationFinal: '' });
+  });
+  it('reads a mutation\'s last stage from the data\'s view, and refuses a tree whose data gives none', async () => {
+    const measures = await traceMeasures({ load: async () => dataIndex });
+    expect(measures).toEqual({ finalStage: (dataIndex as unknown as { proseNumber: (name: string) => number }).proseNumber(FINAL_STAGE) });
+    expect(measures.finalStage).toBeGreaterThan(0);
+    await expect(traceMeasures({ load: async () => ({ proseNumber: () => 0 }) })).rejects.toThrow(/no last stage of a mutation/);
   });
 });
 

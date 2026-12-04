@@ -3,7 +3,7 @@
 import { catalogue, dataTableIds, enemyCards, fusions, proseNumber, settingNumber, settingNumbers, settingWord, weapons } from '../../data/index';
 import styles from '../../data/ui/styles.json';
 import { CAP_ROW_NAMES } from '../../sim/contract/index';
-import type { AnyShape, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, Bounds, CheckpointWhy, DamageClass, EnemyAct, EnemyForm, Hazard, ShownStatus, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import type { WorldFlags, WorldItem, WorldKind } from '../../contracts/world';
 import type { CutPiece } from './wall-clip';
 
@@ -123,6 +123,14 @@ export interface DrawItem {
   /** kind ground: a lord's locked ring as it is drawn (src/contracts/world.ts, WorldItem.lordRing). */
   lordRing: { x: number; y: number; r: number } | undefined;
   /**
+   * kind enemy: which picture of its body's Bestiary entry the body is drawn as (src/contracts/world.ts,
+   * WorldItem.picture; OWED O722): undefined = the first (FIRST_PICTURE). A regular on a level of the tougher
+   * tier: the further one (FURTHER_PICTURE). A lord: the fight's phase from the second on. The stand-ins
+   * read it not at all (the lead's order of Dec 3, 2026, 8:33 PM MT: "the page draws the first picture
+   * until a painter has a further one (no stand-in tint of your own for it)").
+   */
+  picture: number | undefined;
+  /**
    * kind enemy, the scene's own (no field of src/contracts/world.ts; a painter reads `state`, `stateSince`
    * and `until`): the wind-up a stand-in shows by code. `wind` runs from 0 to -1 through a tell (drawn back,
    * `windShare`) and from 1 to 0 through a strike (let go); 0 at every other time and on every other kind.
@@ -148,11 +156,27 @@ export interface DrawItem {
   cut: readonly CutPiece[] | undefined;
 }
 
+/**
+ * The place of a body's picture inside its Bestiary entry, as src/contracts/world.ts counts it (WorldItem.picture:
+ * "1 is the base picture, 2 the first of the further pictures as that column lists them"; game-plan/
+ * GAME-PLAN-catalogue.md l.218): the first, which an item with no `picture` is, and the one after it, a
+ * regular's of the tougher tier and a boss's in its stronger form. An order of the contract, no number of the game.
+ */
+export const FIRST_PICTURE = 1;
+export const FURTHER_PICTURE = FIRST_PICTURE + 1;
+/**
+ * The level of a land from which its regulars are of the tougher tier (game-plan/BALANCE.md l.958, the
+ * setting `tier2_from_level`; the rules read the same setting, src/sim/enemies/reads.ts).
+ */
+export function tougherFromLevel(): number {
+  return settingNumber('tier2_from_level');
+}
+
 export function blankItem(): DrawItem {
   return {
     kind: 'ground', id: 0, x: 0, y: 0, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: '', form: '', t: 0, value: 0, flags: 0,
     speed: undefined, since: undefined, sinceBefore: undefined, turnFrom: undefined, hitAt: undefined, deadAt: undefined, clearedAt: undefined, brokenAt: undefined, liveAt: undefined, endAt: undefined,
-    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined,
+    state: undefined, stateSince: undefined, until: undefined, card: undefined, shape: undefined, mark: undefined, lordRing: undefined, picture: undefined,
     wind: 0, windX: 0, windY: 0, windPart: false, cut: undefined,
   };
 }
@@ -458,8 +482,86 @@ export const SWING_STATE: EnemyAct['state'] = 'strike';
 /** The forms whose health the scene marks over the body (the boss bar itself is the screens'). */
 export const FORMS_WITH_HEALTH: readonly EnemyForm[] = ['elite', 'namedElite', 'giant', 'boss'];
 
+/**
+ * Whether the large bar at the top shows the health of the body `id`: such a body bears no small bar over it
+ * (the manager's BUILD-37, point 5, as the lead mailed it on Dec 3, 2026, 10:48 PM MT; Brandon's word: "a body
+ * whose health the large bar at the top shows bears no small bar over it. That is a boss, a giant and a lord.
+ * Elites and named elites keep the small bar; a body with health that no bar at the top shows keeps it too").
+ * PICK (the word names the three and no field of the state): the bodies of the fight that stands, as the
+ * rules name them, `enemyIds` where bodies share the fight's one bar and `enemyId` else (src/sim/contract/
+ * types.ts, BossFight; B10): the bar at the top is that fight's. A giant or a boss in no fight, and a boss's
+ * helper, keep the small bar. To undo: by the form alone.
+ */
+export function barAtTopShows(state: State, id: number): boolean {
+  const fight = state.boss;
+  if (fight === null) return false;
+  return fight.enemyIds !== undefined ? fight.enemyIds.includes(id) : fight.enemyId === id;
+}
+
 /** Every class of a solid prop of the contract. The draw table has a row for each (table.ts, SOLID_ROW). */
 export const SOLID_CLASSES = ['small', 'medium', 'long', 'pillar'] as const satisfies readonly SolidClass[];
+
+/**
+ * The walls of a walled map as the scene draws them from the legal ground the state holds
+ * (state.field.bounds; the lead's order of Dec 3, 2026, 10:42 PM MT, point 4: "the walls drawn from
+ * state.field.bounds as a stand-in (a Long solid along each bound, drawn outside the inner face) ... no
+ * camera change ... When the field lays walls as solids your WALL_SOLID row takes over"). The plan:
+ * game-plan/BALANCE-feel.md l.175 ("the camera clamps so the outer wall stops at camera_wall_overscan_L
+ * inside the screen edge. The player always sees the stone parapet clearly and never sees empty void beyond
+ * the wall"); l.304 and l.306, the two walled shapes. A STAND-IN for the wall's picture. Where the state
+ * holds the legal ground the wall is drawn from it, and the field's own wall (a solid of the class `wall`,
+ * as deep as the rules' pick: the walls' seam) is not drawn a second time: BUILD-39, point 1, the lead's mail
+ * of Dec 3, 2026, 11:30 PM MT, "The solid's depth is camera_wall_overscan_L; the drawing is another matter".
+ * PICK (that mail says how deep the drawing is and not which of the two is drawn): the bounds' drawing
+ * alone; a gate of the field's is drawn over it, by the wall's row. To undo: list the field's wall as well.
+ * With no legal ground in the state a wall among the solids is drawn as it lies.
+ *  - MAP_WALL, MAP_GATE: the contract's two classes of a walled map's edge (src/sim/contract/types.ts,
+ *    SolidClass). A wall of the bounds is an item of the kind `solid` with the look MAP_WALL, a middle, a
+ *    half spine and a radius, as a Long solid is.
+ *  - MAP_WALL_IDS: the item's id by its side (the lesser x, the greater x, the lesser y, the greater y).
+ *    PICK (a bound has no id): under zero, where no solid of the field has one. To undo: other numbers.
+ *  - mapWallDepthL(shown): how far a wall is drawn out from its inner face, given how far past that face a
+ *    window can show. PICK (the plan names the stretch the camera shows past the face and no depth of the
+ *    wall): what is shown and one stretch more, so that a shake at the camera's hold, which moves the picture
+ *    by less than the stretch in every window of Phase 1 (tests/scenes/level/map-walls.test.ts), shows no
+ *    ground past the wall. With no word of what is shown: the stretch itself. To undo: the one stretch more.
+ *  - mapWallDepths: the depth of each of the four walls, for the view that stands (BUILD-39, point 1, the
+ *    lead's mail of Dec 3, 2026, 11:30 PM MT; kit/addenda/016-the-hold-under-the-strip.md, rule 6: "A wall is
+ *    drawn as deep as a window can show past its inner face"). What a window can show past a face:
+ *      on the three sides with no strip, the stretch (l.175);
+ *      on the top side, the lesser y, the strip's depth and the stretch under it (rule 1; the strip is
+ *      State.view.base.hudTop times the zoom, as the camera reads it, src/sim/rider/index.ts);
+ *      on an axis where the rectangle is larger than the map and the stretch on both sides, half of what is
+ *      over in place of the stretch (rule 3).
+ *    PICK (the camera's hold of rule 1 and rule 3 is ordered of the sim and is not on main; today's hold
+ *    reads the window on all four sides, src/sim/rider/index.ts heldAtEdge): the surplus of an axis is read
+ *    on the window for the three sides with no strip, which is today's hold and never less than the HUD-clear
+ *    rectangle's, and on the HUD-clear rectangle, with the strip's depth, for the top side, which is never
+ *    less than today's; so nothing is void under either hold. To undo: the window's span for the clear one.
+ *    The depth reads the view's size, strip and zoom and never its place: a wall does not change as the
+ *    camera moves.
+ */
+export const MAP_WALL: SolidClass = 'wall';
+export const MAP_GATE: SolidClass = 'gate';
+export const MAP_WALL_IDS = { x0: -1, x1: -2, y0: -3, y1: -4 } as const;
+export function mapWallDepthL(shownL: number = settingNumber('camera_wall_overscan_L')): number {
+  return shownL + settingNumber('camera_wall_overscan_L');
+}
+/** The depth of each wall of a walled map, by its side (MAP_WALL_IDS' names). */
+export interface MapWallDepths { x0: number; x1: number; y0: number; y1: number }
+export function mapWallDepths(b: Bounds, view: State['view'], out: MapWallDepths): MapWallDepths {
+  const past = settingNumber('camera_wall_overscan_L');
+  const strip = view.base.hudTop * view.zoom;
+  // Half of what a span has over the map and nothing less than the stretch; an open axis has no map's width.
+  const shown = (span: number, lo: number | null, hi: number | null): number =>
+    lo === null || hi === null ? past : Math.max(past, (span - (hi - lo)) / 2);
+  const acrossX = mapWallDepthL(shown(view.w, b.x0, b.x1));
+  out.x0 = acrossX;
+  out.x1 = acrossX;
+  out.y0 = mapWallDepthL(strip + shown(view.h - strip, b.y0, b.y1));
+  out.y1 = mapWallDepthL(shown(view.h, b.y0, b.y1));
+  return out;
+}
 
 export const DAMAGE_CLASSES = ['Graze', 'Hit', 'Heavy', 'Crushing'] as const satisfies readonly DamageClass[];
 

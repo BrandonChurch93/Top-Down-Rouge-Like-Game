@@ -11,10 +11,15 @@
 // today reads the made file, so the showcase's words cannot move by it.
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import text from '../../src/data/text.json';
 import { BESIDE, NAMED_BY_THE_PLAN, appWordings, besideText, plainWords, storeRows, touchWordings } from '../../src/app/doorways/touch-wordings.mjs';
 import type { AppWordings } from '../../src/app/doorways/touch-wordings.mjs';
+
+// The file's own patience (no number of the game; the lead's rule of Dec 4, 2026, 1:22 AM MT: a test that
+// reads a pack or a carried file names its own limit, of a minute at least, and stands on no default).
+const READ_MS = 60_000;
+vi.setConfig({ testTimeout: READ_MS });
 
 const ROOT = resolve(__dirname, '..', '..');
 const strings = (text as unknown as { strings: Record<string, string> }).strings;

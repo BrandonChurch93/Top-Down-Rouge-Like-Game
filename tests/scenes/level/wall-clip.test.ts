@@ -316,7 +316,7 @@ describe('a hazard with the walls\' clip in the picture', () => {
     expect(rowOfHazard(b, away).cut).toBeUndefined();
   });
 
-  it('a wall in the picture is drawn by the stand-in, round or with a spine, as a solid that stands; a gate stops the draw as before', () => {
+  it('a wall in the picture is drawn by the stand-in, round or with a spine, as a solid that stands; a gate as the wall; a class unknown stops the draw', () => {
     const b = bed([wall(0, 4, 12, 1, 0), post(0 - 3, 2, 1.5)]);
     b.model.tick(b.state, []);
     const solids = copy(b.model.list(b.state, 0)).filter((it) => it.kind === 'solid');
@@ -330,8 +330,18 @@ describe('a hazard with the walls\' clip in the picture', () => {
       rowOf(it.kind).parts({ ...it, look: it.x2 !== 0 || it.y2 !== 0 ? 'long' : 'small' }, like.sink);
       expect(rec.parts).toEqual(like.parts);
     }
-    const gate = recorder();
-    expect(() => rowOf('solid').parts({ ...solids[0]!, look: 'gate' }, gate.sink)).toThrow();
+    // A gate is drawn by the wall's row (table.ts, EDGE_SOLIDS; the lead's word of Dec 3, 2026, 10:51 PM MT:
+    // "your row for the class gate goes into the walls rev"): the same parts as the wall it stands in. A
+    // class the contract does not hold stops the draw still.
+    for (const it of solids) {
+      const wallParts = recorder();
+      rowOf('solid').parts(it, wallParts.sink);
+      const gate = recorder();
+      rowOf('solid').parts({ ...it, look: 'gate' }, gate.sink);
+      expect(gate.parts).toEqual(wallParts.parts);
+    }
+    const none = recorder();
+    expect(() => rowOf('solid').parts({ ...solids[0]!, look: `${solids[0]!.look}${solids[0]!.look}` }, none.sink)).toThrow();
   });
 
   it('the cut follows the walls of the tick: a wall that comes into the window cuts the mark from that tick', () => {

@@ -154,7 +154,7 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
   assert.ok(rows.length > 0);
   const fromProse = Object.keys(settingsProv).filter((n) => settingsProv[n].source === 'prose');
   assert.deepEqual(fromProse.sort(), rows.map((r) => r[0]).sort());
-  let picks = 0, plans = 0, inWords = 0, colours = 0, others = 0, namedValues = 0, codeWords = 0;
+  let picks = 0, plans = 0, inWords = 0, colours = 0, others = 0, otherColours = 0, namedValues = 0, codeWords = 0;
   for (const [name, file, pattern, why] of rows) {
     const s = settings[name], p = settingsProv[name];
     assert.equal(p.file, `${planDir}/${file}`);
@@ -169,11 +169,13 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
     const inAWord = mark[0] === '<w>', colour = mark[0] === '<c>', named = mark[0] === '<k>', coded = mark[0] === '<v>';
     assert.equal(p.numberInAWord === true, inAWord, name);
     const [before, after] = pattern.split(mark[0]);
-    const esc = (t) => t.split('<any>').map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:[\\d,]*\\d(?:\\.\\d+)?)');
+    // <anycolour>: another colour of the same words, which the row does not read
+    const esc = (t) => t.split('<anycolour>').map((part) => part.split('<any>').map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(?:[\\d,]*\\d(?:\\.\\d+)?)')).join('(?:#[0-9A-Fa-f]{6})');
     const got = new RegExp(`^${esc(before)}(.+?)${esc(after)}$`).exec(p.words);
     assert.ok(got, name);
     const number = got[1];
     if (pattern.includes('<any>')) others++;
+    if (pattern.includes('<anycolour>')) otherColours++;
     if (colour) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'colour'); assert.ok(/^#[0-9A-Fa-f]+$/.test(number), name); colours++; }
     else if (coded) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'word'); assert.equal(p.wordInCodeMarks, true, name); assert.equal(p.words, '`' + name + ' = ' + number + '`', name); assert.ok(/^[a-z_]+$/.test(number), name); codeWords++; }
     else if (named) { assert.equal(s.value, number, name); assert.equal(s.raw, number, name); assert.equal(s.kind, 'word'); assert.equal(p.namedValue, number.toLowerCase(), name); assert.ok(Object.hasOwn(settings, p.namedValue), name); namedValues++; }
@@ -223,6 +225,12 @@ test('settings of the plan\'s words: each stands on its plan line in the words q
   assert.throws(() => read(swap(colour, colour[2].replace('<c>', '<n>'))), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
   assert.throws(() => read(swap(other, other[2].replace('<any>', '<n>'))), (e) => e instanceof ProseSettingError && /one <n> \(figures\)/.test(e.message));
   assert.throws(() => read(swap(colour, `${colour[2]} <n>`)), (e) => e instanceof ProseSettingError && /places of a value/.test(e.message));
+  // a row that passes another colour of the same words: the colour typed in its place holds a figure and is refused; without the mark the words do not stand
+  const pastColour = rows.find((r) => r[2].includes('<anycolour>'));
+  assert.ok(pastColour && otherColours > 0, 'a row with <anycolour>');
+  const passed = /#[0-9A-Fa-f]{6}/.exec(line(read(whereTxt).provenance[pastColour[0]].file, read(whereTxt).provenance[pastColour[0]].line).split(pastColour[2].split('<anycolour>')[0])[1])[0];
+  assert.throws(() => read(swap(pastColour, pastColour[2].replace('<anycolour>', passed))), (e) => e instanceof ProseSettingError && /hold a number/.test(e.message));
+  assert.throws(() => read(swap(pastColour, pastColour[2].replace('<anycolour>', ''))), (e) => e instanceof ProseSettingError && /stand 0 times/.test(e.message));
   assert.throws(() => read(swap(other, other[2].replace('<any>', String(settings[other[0]].value)))), (e) => e instanceof ProseSettingError && /hold a number/.test(e.message));  // a named value: figures where the row asks for a word of the plan, and a word with a capital that is no setting of the plan
   const named = rows.find((r) => r[2].includes('<k>'));
   assert.ok(named, 'a row with <k>');

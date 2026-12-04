@@ -1,8 +1,9 @@
 // The props of a lord's fight in the picture (the lead's order of Dec 3, 2026, 4:05 PM MT, BUILD-32B: "Draw
 // the props of lordView in your next rev"; src/scenes/level/lord-props.ts). The scene reads them through the
-// lords' own view and never the fight's bag, so the view is stood in here: `lordView` of the lords' module
-// answers with the props this test hands it, and counts its calls; every other name of that module is the
-// lords' own. The state is the scene's demo state, its fight given a lord's role; every length is the
+// lords' own reader and never the fight's bag (the mapper's O773: `lordProps(fight)` of the lords, which
+// takes the fight alone and builds nothing), so that reader is stood in here: `lordProps` of the lords'
+// module answers with the props this test hands it, and counts its calls; `lordView` and the contract's
+// `buildData` are counted too, for the scene builds neither now; every other name is its module's own. The state is the scene's demo state, its fight given a lord's role; every length is the
 // test's own, in the knight's radii, and no number of the game is typed.
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { addHazard, enemyById, ticksOf } from '../../../src/sim/contract/index';
@@ -21,11 +22,16 @@ import { warning as marksWarning } from '../../../src/world/marks/paint';
 import { PHASE_1_WINDOWS, aspectOf, copy, recorder } from './run';
 import type { Part } from './run';
 
-const stood = vi.hoisted(() => ({ props: [] as unknown[], calls: 0 }));
+const stood = vi.hoisted(() => ({ props: [] as unknown[], calls: 0, views: 0, builds: 0 }));
 vi.mock('../../../src/sim/boss/lords/index', async (theirs) => ({
   ...(await theirs<typeof import('../../../src/sim/boss/lords/index')>()),
-  lordView: () => { stood.calls += 1; return { props: stood.props }; },
+  lordProps: () => { stood.calls += 1; return stood.props; },
+  lordView: () => { stood.views += 1; return { props: stood.props }; },
 }));
+vi.mock('../../../src/sim/contract/index', async (theirs) => {
+  const real = await theirs<typeof import('../../../src/sim/contract/index')>();
+  return { ...real, buildData: () => { stood.builds += 1; return real.buildData(); } };
+});
 
 const R = riderRadius();
 const SPAN = ticksOf(LIFE_S.number);
@@ -61,6 +67,8 @@ const seen = (parts: readonly Part[]): Part[] => parts.filter((p) => p.sx !== 0 
 beforeEach(() => {
   stood.props = [];
   stood.calls = 0;
+  stood.views = 0;
+  stood.builds = 0;
 });
 
 describe('the trail of a seam: the part of it behind the body that travels it', () => {
@@ -180,22 +188,36 @@ describe('the props of a lord\'s fight in the picture', () => {
     }
   });
 
-  it('asks the lords\' view for a lord\'s fight alone: no other role, no fight that is over', () => {
+  it('asks the lords\' reader for a lord\'s fight alone: no other role, no fight that is over', () => {
     const b = bed();
     stood.props = [prop(b, PROP_SEAM, seam(b, R * 5, R * 7))];
     const fight = b.state.boss!;
-    expect(lordProps(fight, b.body).length).toBe(1);
+    expect(lordProps(fight).length).toBe(1);
     expect(stood.calls).toBe(1);
     for (const role of [undefined, `${LORD_ROLE}s`, 'giant']) {
       if (role === undefined) delete fight.role; else fight.role = role;
-      expect(lordProps(fight, b.body)).toEqual([]);
+      expect(lordProps(fight)).toEqual([]);
       expect(propRows(listOf(b))).toEqual([]);
     }
     fight.role = LORD_ROLE;
     fight.stage = 'dead';
-    expect(lordProps(fight, b.body)).toEqual([]);
-    expect(lordProps(null, undefined)).toEqual([]);
+    expect(lordProps(fight)).toEqual([]);
+    expect(lordProps(null)).toEqual([]);
     expect(stood.calls).toBe(1);
+  });
+
+  it('builds nothing for the props (O773): the list is the lords\' own, with no view and no data made, picture after picture', () => {
+    const b = bed();
+    stood.props = [prop(b, PROP_SEAM, seam(b, R * 5, R * 7))];
+    const fight = b.state.boss!;
+    expect(lordProps(fight)).toBe(stood.props);
+    b.model.tick(b.state, []);
+    const before = stood.calls;
+    const PICTURES = PHASE_1_WINDOWS.length;
+    for (let k = 0; k < PICTURES; k++) expect(propRows(copy(b.model.list(b.state, 0))).length).toBe(1);
+    expect(stood.calls - before).toBe(PICTURES);
+    expect(stood.views).toBe(0);
+    expect(stood.builds).toBe(0);
   });
 
   it('names the lords\' own words for a seam and a figure', () => {

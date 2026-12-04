@@ -1742,10 +1742,25 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
 
   /**
    * The camera's step of a tick of the settling, where no step 5 runs (the loop's settleTick calls it before
-   * field.settle): the way back from the last ring goes on. It writes the view and the rider's own camera
-   * state alone: it moves no body, reads no input and draws no random number.
+   * field.settle): the way back from the last ring goes on. It writes the view, the rider's own camera
+   * state and his prev: it moves no body, reads no input and draws no random number.
+   *
+   * HE STANDS IN THE SETTLING, AND HIS prev IS HIS pos (the lead's word of Dec 4, 2026, 12:23 AM MT, on the
+   * scene's finding: over the 72 ticks after the Clear of replays/la1-1-none-seed-0.json rider.pos stood
+   * and rider.prev stayed a stride off, so a drawing between the two states slid him a stride and back on
+   * every tick). No step 5 runs here, so nothing else would lay it. The tick of the Clear itself is a tick
+   * of his, with its stride; from the first tick after it prev equals pos.
+   * STATED: rider.prev is in the state's hash, so the checkpoint `end` of a ride that ends by a Clear moves
+   * by this, and no checkpoint before it: no step before the first tick of the settling reads or writes
+   * anything here, and the settling makes no checkpoint of its own but the end's.
+   * PICK (the word is "a body that does not move has prev equal to pos" and names no speed; the camera's
+   * words above: "his last velocity stands in the state"): rider.vel is left as it stood. To undo: lay it
+   * at 0 here; the camera's lead in the settling is 0 already and reads no velocity.
    */
   settleCamera(state, ctx) {
+    const r = state.rider;
+    r.prev.x = r.pos.x;
+    r.prev.y = r.pos.y;
     camera(state, ctx, false);
   },
 
