@@ -1,0 +1,451 @@
+{
+ "made_by": [
+  "src/world/bodies/big/dev/build.py"
+ ],
+ "files": {
+  "assets-src/body-la2-giant-briar-thrall/keys/move-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/move-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/move-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/move-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/move-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/move-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/move-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/move-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/move-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/move-4.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/move-4.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/move-4.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_move.png",
+   "sha256": "d5a8be31ee2f25e8d171970a5492d05926574608372ba454171e9eec7f4b4bf7"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/entry-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_entry.png",
+   "sha256": "7fe6d96e09ed08fdc02ae568af56274187c9e1944821ea4f76d467c313173d89"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/entry-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_entry.png",
+   "sha256": "7fe6d96e09ed08fdc02ae568af56274187c9e1944821ea4f76d467c313173d89"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/entry-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_entry.png",
+   "sha256": "7fe6d96e09ed08fdc02ae568af56274187c9e1944821ea4f76d467c313173d89"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/entry-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_entry.png",
+   "sha256": "7fe6d96e09ed08fdc02ae568af56274187c9e1944821ea4f76d467c313173d89"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/entry-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_entry.png",
+   "sha256": "7fe6d96e09ed08fdc02ae568af56274187c9e1944821ea4f76d467c313173d89"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/entry-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_entry.png",
+   "sha256": "7fe6d96e09ed08fdc02ae568af56274187c9e1944821ea4f76d467c313173d89"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/entry-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_entry.png",
+   "sha256": "7fe6d96e09ed08fdc02ae568af56274187c9e1944821ea4f76d467c313173d89"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/entry-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_entry.png",
+   "sha256": "7fe6d96e09ed08fdc02ae568af56274187c9e1944821ea4f76d467c313173d89"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/entry-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_entry.png",
+   "sha256": "7fe6d96e09ed08fdc02ae568af56274187c9e1944821ea4f76d467c313173d89"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/rest-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_rest.png",
+   "sha256": "eb2da4ae822d50d6aa321fe9ce30b2d0e9a1c4b4d9a0890d872d3466c83a8d63"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/rest-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_rest.png",
+   "sha256": "eb2da4ae822d50d6aa321fe9ce30b2d0e9a1c4b4d9a0890d872d3466c83a8d63"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/rest-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_rest.png",
+   "sha256": "eb2da4ae822d50d6aa321fe9ce30b2d0e9a1c4b4d9a0890d872d3466c83a8d63"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/rest-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_rest.png",
+   "sha256": "eb2da4ae822d50d6aa321fe9ce30b2d0e9a1c4b4d9a0890d872d3466c83a8d63"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/rest-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_rest.png",
+   "sha256": "eb2da4ae822d50d6aa321fe9ce30b2d0e9a1c4b4d9a0890d872d3466c83a8d63"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/rest-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_rest.png",
+   "sha256": "eb2da4ae822d50d6aa321fe9ce30b2d0e9a1c4b4d9a0890d872d3466c83a8d63"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/rest-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_rest.png",
+   "sha256": "eb2da4ae822d50d6aa321fe9ce30b2d0e9a1c4b4d9a0890d872d3466c83a8d63"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/rest-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_rest.png",
+   "sha256": "eb2da4ae822d50d6aa321fe9ce30b2d0e9a1c4b4d9a0890d872d3466c83a8d63"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/rest-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_rest.png",
+   "sha256": "eb2da4ae822d50d6aa321fe9ce30b2d0e9a1c4b4d9a0890d872d3466c83a8d63"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/open-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_opening.png",
+   "sha256": "f43d4aa6092afe1aaef1ff9a9a8cf5c2db7539d21e4f8a137c18e781d2925e38"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/open-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_opening.png",
+   "sha256": "f43d4aa6092afe1aaef1ff9a9a8cf5c2db7539d21e4f8a137c18e781d2925e38"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/open-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_opening.png",
+   "sha256": "f43d4aa6092afe1aaef1ff9a9a8cf5c2db7539d21e4f8a137c18e781d2925e38"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/open-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_opening.png",
+   "sha256": "f43d4aa6092afe1aaef1ff9a9a8cf5c2db7539d21e4f8a137c18e781d2925e38"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/open-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_opening.png",
+   "sha256": "f43d4aa6092afe1aaef1ff9a9a8cf5c2db7539d21e4f8a137c18e781d2925e38"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/open-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_opening.png",
+   "sha256": "f43d4aa6092afe1aaef1ff9a9a8cf5c2db7539d21e4f8a137c18e781d2925e38"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/flinch-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_flinch.png",
+   "sha256": "0e453ad91227382b40b8ab999f7978c7cab2b5c9c7377a73a08ea05cf4e425d4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/flinch-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_flinch.png",
+   "sha256": "0e453ad91227382b40b8ab999f7978c7cab2b5c9c7377a73a08ea05cf4e425d4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/flinch-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_flinch.png",
+   "sha256": "0e453ad91227382b40b8ab999f7978c7cab2b5c9c7377a73a08ea05cf4e425d4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/flinch-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_flinch.png",
+   "sha256": "0e453ad91227382b40b8ab999f7978c7cab2b5c9c7377a73a08ea05cf4e425d4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/flinch-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_flinch.png",
+   "sha256": "0e453ad91227382b40b8ab999f7978c7cab2b5c9c7377a73a08ea05cf4e425d4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/flinch-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_flinch.png",
+   "sha256": "0e453ad91227382b40b8ab999f7978c7cab2b5c9c7377a73a08ea05cf4e425d4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/flinch-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_flinch.png",
+   "sha256": "0e453ad91227382b40b8ab999f7978c7cab2b5c9c7377a73a08ea05cf4e425d4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/flinch-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_flinch.png",
+   "sha256": "0e453ad91227382b40b8ab999f7978c7cab2b5c9c7377a73a08ea05cf4e425d4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/flinch-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_flinch.png",
+   "sha256": "0e453ad91227382b40b8ab999f7978c7cab2b5c9c7377a73a08ea05cf4e425d4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/hook-tell-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/hook-tell-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/hook-tell-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/hook-tell-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/hook-tell-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/hook-tell-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/hook-tell-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/hook-tell-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/hook-tell-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/hook-tell-4.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/hook-tell-4.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/hook-tell-4.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hooktell.png",
+   "sha256": "4976e44eff43ec20723643b9ace8a28e7e75bad169225f30a423788f84c5bdfb"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/hook-strike-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookstrike.png",
+   "sha256": "3b19de5110a4f1094d9352ab83ed429401d15fa70580a69dbf5dc305e3d50b3a"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/hook-strike-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookstrike.png",
+   "sha256": "3b19de5110a4f1094d9352ab83ed429401d15fa70580a69dbf5dc305e3d50b3a"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/hook-strike-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookstrike.png",
+   "sha256": "3b19de5110a4f1094d9352ab83ed429401d15fa70580a69dbf5dc305e3d50b3a"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/hook-strike-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookstrike.png",
+   "sha256": "3b19de5110a4f1094d9352ab83ed429401d15fa70580a69dbf5dc305e3d50b3a"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/hook-strike-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookstrike.png",
+   "sha256": "3b19de5110a4f1094d9352ab83ed429401d15fa70580a69dbf5dc305e3d50b3a"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/hook-strike-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookstrike.png",
+   "sha256": "3b19de5110a4f1094d9352ab83ed429401d15fa70580a69dbf5dc305e3d50b3a"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/hook-strike-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookstrike.png",
+   "sha256": "3b19de5110a4f1094d9352ab83ed429401d15fa70580a69dbf5dc305e3d50b3a"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/hook-strike-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookstrike.png",
+   "sha256": "3b19de5110a4f1094d9352ab83ed429401d15fa70580a69dbf5dc305e3d50b3a"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/hook-strike-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookstrike.png",
+   "sha256": "3b19de5110a4f1094d9352ab83ed429401d15fa70580a69dbf5dc305e3d50b3a"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/hook-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookrecovery.png",
+   "sha256": "62552329e53b01a7fe0cd3942b8dbb0c6c0cefcd0d32b281a764999d3d18f7c4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/hook-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookrecovery.png",
+   "sha256": "62552329e53b01a7fe0cd3942b8dbb0c6c0cefcd0d32b281a764999d3d18f7c4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/hook-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookrecovery.png",
+   "sha256": "62552329e53b01a7fe0cd3942b8dbb0c6c0cefcd0d32b281a764999d3d18f7c4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/hook-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookrecovery.png",
+   "sha256": "62552329e53b01a7fe0cd3942b8dbb0c6c0cefcd0d32b281a764999d3d18f7c4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/hook-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookrecovery.png",
+   "sha256": "62552329e53b01a7fe0cd3942b8dbb0c6c0cefcd0d32b281a764999d3d18f7c4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/hook-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookrecovery.png",
+   "sha256": "62552329e53b01a7fe0cd3942b8dbb0c6c0cefcd0d32b281a764999d3d18f7c4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/hook-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookrecovery.png",
+   "sha256": "62552329e53b01a7fe0cd3942b8dbb0c6c0cefcd0d32b281a764999d3d18f7c4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/hook-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookrecovery.png",
+   "sha256": "62552329e53b01a7fe0cd3942b8dbb0c6c0cefcd0d32b281a764999d3d18f7c4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/hook-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_hookrecovery.png",
+   "sha256": "62552329e53b01a7fe0cd3942b8dbb0c6c0cefcd0d32b281a764999d3d18f7c4"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/cry-tell-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/cry-tell-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/cry-tell-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/cry-tell-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/cry-tell-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/cry-tell-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/cry-tell-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/cry-tell-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/cry-tell-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/cry-tell-4.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/cry-tell-4.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/cry-tell-4.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crytell.png",
+   "sha256": "891c1a4dd90508d4977786daaf65bbfcbbe04311ecf7ae7d76693a1a70562303"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/cry-strike-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crystrike.png",
+   "sha256": "abddccb64ab89487dc8ba2e41a9fe891aed06f176060a4966baeabd3bc0dc02e"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/cry-strike-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crystrike.png",
+   "sha256": "abddccb64ab89487dc8ba2e41a9fe891aed06f176060a4966baeabd3bc0dc02e"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/cry-strike-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crystrike.png",
+   "sha256": "abddccb64ab89487dc8ba2e41a9fe891aed06f176060a4966baeabd3bc0dc02e"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/cry-strike-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crystrike.png",
+   "sha256": "abddccb64ab89487dc8ba2e41a9fe891aed06f176060a4966baeabd3bc0dc02e"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/cry-strike-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crystrike.png",
+   "sha256": "abddccb64ab89487dc8ba2e41a9fe891aed06f176060a4966baeabd3bc0dc02e"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/cry-strike-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_crystrike.png",
+   "sha256": "abddccb64ab89487dc8ba2e41a9fe891aed06f176060a4966baeabd3bc0dc02e"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/cry-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_cryrecovery.png",
+   "sha256": "26030221a02aa0d39f8a41027aebdb9b4a90904eced48e880721495869c10d94"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/cry-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_cryrecovery.png",
+   "sha256": "26030221a02aa0d39f8a41027aebdb9b4a90904eced48e880721495869c10d94"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/cry-recovery-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_cryrecovery.png",
+   "sha256": "26030221a02aa0d39f8a41027aebdb9b4a90904eced48e880721495869c10d94"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/cry-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_cryrecovery.png",
+   "sha256": "26030221a02aa0d39f8a41027aebdb9b4a90904eced48e880721495869c10d94"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/cry-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_cryrecovery.png",
+   "sha256": "26030221a02aa0d39f8a41027aebdb9b4a90904eced48e880721495869c10d94"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/cry-recovery-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_cryrecovery.png",
+   "sha256": "26030221a02aa0d39f8a41027aebdb9b4a90904eced48e880721495869c10d94"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/cry-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_cryrecovery.png",
+   "sha256": "26030221a02aa0d39f8a41027aebdb9b4a90904eced48e880721495869c10d94"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/cry-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_cryrecovery.png",
+   "sha256": "26030221a02aa0d39f8a41027aebdb9b4a90904eced48e880721495869c10d94"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/cry-recovery-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_cryrecovery.png",
+   "sha256": "26030221a02aa0d39f8a41027aebdb9b4a90904eced48e880721495869c10d94"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/death-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_death.png",
+   "sha256": "929e9a648cbce0715b4926d93b2ad88f1fafb3e54b0b0e9d9af89533b59214c1"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/death-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_death.png",
+   "sha256": "929e9a648cbce0715b4926d93b2ad88f1fafb3e54b0b0e9d9af89533b59214c1"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/death-1.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_death.png",
+   "sha256": "929e9a648cbce0715b4926d93b2ad88f1fafb3e54b0b0e9d9af89533b59214c1"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/death-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_death.png",
+   "sha256": "929e9a648cbce0715b4926d93b2ad88f1fafb3e54b0b0e9d9af89533b59214c1"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/death-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_death.png",
+   "sha256": "929e9a648cbce0715b4926d93b2ad88f1fafb3e54b0b0e9d9af89533b59214c1"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/death-2.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_death.png",
+   "sha256": "929e9a648cbce0715b4926d93b2ad88f1fafb3e54b0b0e9d9af89533b59214c1"
+  },
+  "assets-src/body-la2-giant-briar-thrall/keys/death-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_death.png",
+   "sha256": "929e9a648cbce0715b4926d93b2ad88f1fafb3e54b0b0e9d9af89533b59214c1"
+  },
+  "assets-src/body-la2-giant-briar-thrall/edge/death-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_death.png",
+   "sha256": "929e9a648cbce0715b4926d93b2ad88f1fafb3e54b0b0e9d9af89533b59214c1"
+  },
+  "assets-src/body-la2-giant-briar-thrall/flash/death-3.png": {
+   "original": "assets-src/body-la2-giant-briar-thrall/original/t1_death.png",
+   "sha256": "929e9a648cbce0715b4926d93b2ad88f1fafb3e54b0b0e9d9af89533b59214c1"
+  }
+ }
+}

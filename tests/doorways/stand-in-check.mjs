@@ -41,8 +41,8 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, LEDGER, MENUS, TALLY_SCRIPT } from '../../src/app/doorways/picture-memory.mjs';
-import { heldTogether, ownSizes } from './held-together.mjs';
+import { LEDGER, MENUS, TALLY_SCRIPT, landCodes } from '../../src/app/doorways/picture-memory.mjs';
+import { heldTogether, ofLands, ownSizes } from './held-together.mjs';
 import { liveScreens } from './live-screens.mjs';
 
 // The check's own numbers (none of the game's). The slowed network: bytes a second down and up, and the
@@ -85,8 +85,9 @@ try {
   const others = new Set(rows.filter((r) => r.group !== MENUS).map((r) => r.size));
   const menusOwn = [...new Set(menus.map((r) => r.size))].filter((size) => !others.has(size));
   say(menus.length > 0 && menusOwn.length > 0, `the ledger holds ${menus.length} pictures of the ${MENUS}; ${menusOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
-  // The lands' pictures: every group of the ledger that is neither the base nor the menus (a land's code).
-  const ofLand = (group) => group !== MENUS && group !== BASE;
+  // The lands' pictures: every group of the ledger named by a land's code (the groups of the words `over` and
+  // `asked` are no land's: their pictures can stand with the menus).
+  const ofLand = ofLands(landCodes());
   const lands = rows.filter((r) => ofLand(r.group));
   const landOwn = ownSizes(rows, ofLand);
   say(lands.length > 0 && landOwn.length > 0, `the ledger holds ${lands.length} pictures of the lands (${[...new Set(lands.map((r) => r.group))].join(', ') || 'none'}); ${landOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);

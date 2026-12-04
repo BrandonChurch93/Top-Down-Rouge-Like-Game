@@ -133,6 +133,12 @@ export interface Look {
   regulars(r: number, who: Whom): Enemy[];
   /** The children of this body that live. */
   adds: number;
+  /**
+   * Of these sites, in their order, those a child of that shown name would be born at now: the place legal
+   * for it and inside the room the device's cap leaves (../frame.ts, Host.births: it asks and takes nothing).
+   * Under a host that lends no such word, every site.
+   */
+  bear(child: string, sites: readonly Vec[]): Vec[];
   lock(): Lock;
 }
 
@@ -1368,17 +1374,18 @@ function build(ticks: Ticks, veteran: boolean): Card[] {
 const CARDINALS: readonly Vec[] = [{ x: 1, y: 0 }, { x: 0, y: 1 }, { x: -1, y: 0 }, { x: 0, y: -1 }];
 
 /**
- * The births of a summon on this lock: the sites far enough from the rider, clamped to the batch and to what
- * the cap of live children leaves (l.21: min(batch, LiveAdds - live, valid sites)).
+ * The births of a summon on this lock (l.21: "Every summon cast clamps its spawn batch to `min(requested,
+ * LiveAdds - current_live_adds, valid_sites)` (never overshooting `LiveAdds`, skipping the summon cleanly if
+ * zero slots or zero valid sites at least 1.50 L from the rider fit, and marking only the exact count of
+ * circles that will actually spawn)"). The valid sites are the card's, far enough from the rider, that the
+ * module would bear a child at now: the place legal for it and inside the room of the device's cap (the
+ * manager's BUILD-53, point 10 a: "The clamp takes the cap's room as one more term; where there is no room
+ * the cast is skipped"; kit/addenda/023, rule 1: "No warning is shown for a body that is not born"). Of those,
+ * in the card's order, the batch and no more than the cap of this body's live children leaves.
  */
 export function births(s: Summon, look: Look, l: Lock): Vec[] {
-  const room = Math.min(s.batch, s.cap - look.adds);
-  const out: Vec[] = [];
-  for (const p of s.spots(l)) {
-    if (out.length >= room) break;
-    if (hypot(p.x - l.ax, p.y - l.ay) >= s.clear) out.push(p);
-  }
-  return out;
+  const clear = s.spots(l).filter((p) => hypot(p.x - l.ax, p.y - l.ay) >= s.clear);
+  return look.bear(s.child, clear).slice(0, Math.max(0, Math.min(s.batch, s.cap - look.adds)));
 }
 
 const built = new Map<string, Card[]>();

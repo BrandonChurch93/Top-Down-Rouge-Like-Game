@@ -1,12 +1,15 @@
 export interface PlanLine { line: number; sideMax: number; dangerMb: number; dangerBytes: number }
 export interface PictureRow { group: string; file: string; width: number | null; height: number | null; bytes: number | null; hold?: string | null; kept?: number }
-export interface PictureMeasure { plan: PlanLine; rows: PictureRow[]; groups: { group: string; files: number; bytes: number }[]; keptBytes: number; peakBytes: number; peakWith: string | null; peakLand: string | null; faults: string[] }
+export interface PictureMeasure { plan: PlanLine; rows: PictureRow[]; groups: { group: string; files: number; bytes: number }[]; keptBytes: number; peakBytes: number; peakWith: string | null; peakLand: string | null; peakWords: string; faults: string[] }
 export const LEDGER: string;
 export const SHIPS: string;
 export const PLAN: string;
 export const BASE: string;
 export const MENUS: string;
 export const RUN: string;
+export const OVER: string;
+export const ASKED: string;
+export const KEPT: string[];
 export const HOLD_FIELD: string;
 export const HOLDS: string[];
 export const PACK_FILE: string;

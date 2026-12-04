@@ -117,7 +117,14 @@ export function over(state: State, e: Enemy): boolean {
   return state.clock.tick >= keysOf(e).until;
 }
 
-/** True while a root holds the body (SharedStatus.rootUntil; the weapons write it). */
+/**
+ * True while a root holds the body (SharedStatus.rootUntil; the weapons write it).
+ * PICK (BALANCE-build.md l.108 says what a root does that lands in a travelling strike, "the body stops where
+ * it is ... and the strike ends into its recovery", and not what one does that still holds when a tell ends
+ * and the travel would begin): the same at the strike's first tick, in every hand that asks this: the tell
+ * runs its whole time, no step is gone, the unreached mark is cleared and the recovery begins where the body
+ * stands. To undo: in each hand, let the strike wait for the root's end before its first step.
+ */
 export function rooted(state: State, e: Enemy): boolean {
   const until = sharedStatus(e).rootUntil;
   return until !== undefined && state.clock.tick < until;
@@ -268,10 +275,33 @@ export function shapeTouches(shape: HazardShape, p: Vec, r: number): boolean {
 }
 
 /**
+ * The wall of a locked ring, while the fight is not dead (ENEMIES-bosses.md l.84, "Ours is a solid wall"; read
+ * as ./clip.ts reads it for a push); null when no such wall stands.
+ */
+export function ringWall(state: State): { x: number; y: number; r: number } | null {
+  const fight = state.boss;
+  if (fight === null || fight.ring === null || !fight.ring.locked || fight.stage === 'dead') return null;
+  return fight.ring;
+}
+
+/**
+ * True where a body's circle lies inside the wall of a locked ring, or no such wall stands (the manager's
+ * BUILD-55, point 6 (f), Dec 4, 2026: "a child is never born where the knight cannot come to it, past a
+ * ring's wall or a map's wall"; point 6 (e): touching the wall's line is inside). The map's wall is the
+ * field's own answer of a free place for a ground body.
+ */
+export function insideRing(state: State, p: Vec, r: number): boolean {
+  const ring = ringWall(state);
+  return ring === null || hypot(p.x - ring.x, p.y - ring.y) + r <= ring.r;
+}
+
+/**
  * Clear ground for a body to appear on (ENEMIES-behaviours.md l.340, "clear ground not inside the rider or a
- * live hazard"): no solid of the field, not on the rider's body, in no live hazard.
+ * live hazard"): no solid of the field, not on the rider's body, in no live hazard, and inside the wall of a
+ * locked ring.
  */
 export function clearAt(state: State, ctx: Ctx, p: Vec, r: number): boolean {
+  if (!insideRing(state, p, r)) return false;
   const free = ctx.modules.field.freePlace?.(state, ctx, p, r);
   if (free !== undefined && (free.x !== p.x || free.y !== p.y)) return false;
   if (dist(p, state.rider.pos) < r + ctx.data.number('rider_body_radius_L')) return false;
