@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_boar_raider --what \"Boar Raider\"",
-  "tree": "d6b705be311089129fe39b68a30f32e5ffbbd002",
-  "head": "d6b705be311089129fe39b68a30f32e5ffbbd002",
+  "tree": "386202a90d55795674f2c54327ab02941a8f6177",
+  "head": "386202a90d55795674f2c54327ab02941a8f6177",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
