@@ -2,6 +2,38 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev C: G2's REMAP PHONES 1 carried, the road to Remap keys by what is attached, Export's line; the whole run on t34 + 7c0cfb5c. Dec 3, 2026, 5:20 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 7c0cfb5c5c7cf2ef8898e1725f1f39e201d0e173 (rev B 4026d6f2 under it); the branch's tip adds the two report sections alone (MEASURED `git diff --stat 7c0cfb5c <merge>`: 1 file, this report). It takes rev B's place if the lead takes it.
+
+THE WHOLE RUN IS ON trial/t34 5e001e6f, not on main fc03d98d, which was pushed at 5:18 PM MT while the run's last checks ran. MEASURED `git diff --name-only origin/trial/t34 origin/main`: 11 files (judged 5, replays 4, config 1, bots/out 1), none of them mine. A whole run on fc03d98d + this code is not run.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-status 4026d6f2 7c0cfb5c -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit`: 87 files, all added, 54 under `src/ui/layouts/remap_keys` and 33 under `src/ui/layouts/settings`, each the build's own (`_not_approved` in its name). The sha is named to the sheets' painter; G2 STATES its 87 change the built register by nothing (cmp).
+
+### What it holds (over 4026d6f2)
+
+- e49ef9db, the merge of agent/screens-2 cc2659f4 (code 7323b4ba, REMAP PHONES 1). The lead's item of 4:28 PM MT.
+- 8dd721a6, the carry: `node src/ui/carry-screen.mjs remap_keys settings` (remap_keys 18 moments, 108 layouts; settings 29 moments, 284 layouts), the 87 files and the two lists of `src/ui/carry/`.
+- 7c0cfb5c, the road and Export. `src/app/core.ts`: what is attached is told to the road (`setAttached`), and the Controls group is the form by it: no touch, the keys' form; touch with a keyboard, the keys' form of the family; touch with a controller alone, the iPad too, the touch form that holds the controller's rows and REMAP KEYS; touch with neither, the touch form (game-plan/GAME-PLAN-settings.md l.55). `src/app/roads.ts`: the row opens Remap keys on a list the family holds, the build's own on the two phones. `src/app/game.ts`: a controller is attached while the page reads one; a keyboard from its first key pressed. Export: the page tells the road whether the copy was made (`core.exported`); a copy made shows the carried moment `settings/save_export_done` with the line `menu.save.export_done` ("Save code copied.", GAME-PLAN-text.md l.383); a copy refused shows nothing, the manager's to say.
+
+### MEASURED
+
+- The whole run, niced, alone, on a scratch never pushed: 24cbee76, parents trial/t34 5e001e6f and 7c0cfb5c. `npm test`: 714 files passed, 0 failed; 10,927 passed, 1 expected fail, 45 skipped, 13 todo; 1,148.94 s; exit 0. tsc is inside npm test. `npm run build`: 0; dist 3,425 files, 94,833,166 bytes. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed." `node tests/app/page-check.mjs only=<arm>` for live, fresh, bar, menus, map: each "all passed".
+- `tests/app/remap-road.test.ts` (new, 5 tests): wide, nothing attached: group_controls_computer, then remap_keys/list. iPad: nothing, group_controls_touch (no row); a keyboard, group_controls_computer; a controller, group_controls_touch_remap_not_approved, then remap_keys/list. The two phones: a keyboard, group_controls_computer_not_approved; a controller, group_controls_touch_remap_not_approved; each then remap_keys/list_not_approved.
+- G2's two reds are green with the carry: `tests/ui/carry.test.ts`, `tests/ui/carry-screen.test.ts` (with road-walk, no-dead-control and road: 5 files, 49 tests passed, alone, before the whole run).
+- Export (`tests/app/no-dead-control.test.ts`, 1 test new): a copy refused leaves the group as it stood and says nothing; a copy made shows the line; Export pressed again keeps it; the group's tab shows the group bare. Red control SEEN: with the answer turned round the test fails ("a copy refused: expected 'save_export_done' to be 'group_save'").
+
+### PICKS (1 new)
+
+- `src/app/game.ts`: a keyboard is attached from its first key pressed on this page (GAME-PLAN-settings.md l.55 says "while a keyboard is attached"; a page has no word for a keyboard that is plugged in and silent).
+
+### NOT DONE
+
+- The copy on a real page's clipboard is not measured (the headless page of the check has none to read back); the road's half is.
+- What is attached is read when the Controls group is opened: a controller that comes while the group shows changes it at its next opening.
+- The road walked whole with a controller and with a keyboard attached, and the focus kept through a screen's moments: built as 737d95b7 on a local branch over the capture's 6373e77a, measured alone (road-walk and map-focus 29 tests passed; four files of the capture and the run 76 passed); the next rev, on main fc03d98d.
+- mount_won's opener: free now (SAVES 12 is on main); the seam with the stores' agent first.
+
 ## Rev B: the phones' World Map scrolls and pans; G3's kept bytes and growing panel; the whole run on t34 + 4026d6f2. Dec 3, 2026, 4:59 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 4026d6f2; this commit adds the report alone. It replaces 478ac8d2 (code fe2f4d80) for the trial after t34.
