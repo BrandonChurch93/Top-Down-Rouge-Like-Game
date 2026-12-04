@@ -294,11 +294,12 @@ function camera(state: State, ctx: Ctx, rides = true): void {
   const keptY = blended(cam.onYTo, cam.onYFrom, onY);
   if (keptX > 0) x += keptX * (Math.max(r.pos.x + keep - w / 2, Math.min(r.pos.x - keep + w / 2, x)) - x);
   if (keptY > 0) y += keptY * (Math.max(r.pos.y + keep - h / 2, Math.min(r.pos.y - keep + h / 2 - strip, y)) - y);
-  // At a map edge the rectangle stops a little way past the wall (l.175), in a ring fight too.
+  // At a map edge the rectangle stops a little way past the wall (l.175), in a ring fight too. Up and down
+  // it is the HUD-clear rectangle that stops: the strip of this tick's zoom, one value always.
   const ground = state.field.bounds;
   if (ground !== undefined) {
     x = heldAtEdge(ctx, x, w, ground.x0, ground.x1);
-    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1);
+    y = heldAtEdge(ctx, y, h, ground.y0, ground.y1, strip);
   }
   view.x = x;
   view.y = y;
@@ -314,24 +315,30 @@ function camera(state: State, ctx: Ctx, rides = true): void {
  * The rectangle's centre on one axis, held at a map's edge (BALANCE-feel.md l.175: "At a map edge (Walled
  * Courtyard and Bridge): the camera clamps so the outer wall stops at camera_wall_overscan_L = 1.5 L inside
  * the screen edge. The player always sees the stone parapet clearly and never sees empty void beyond the
- * wall"). The rectangle's edge goes no farther past the wall's inner face than camera_wall_overscan_L, on
- * either side. `lo` and `hi` are the walls' inner faces on this axis (state.field.bounds, Contract 3 S3);
- * null where the map has no wall that way, and the centre is not held on that side.
+ * wall"). `lo` and `hi` are the walls' inner faces on this axis (state.field.bounds, Contract 3 S3); null
+ * where the map has no wall that way, and the centre is not held on that side.
+ * What stops is the HUD-clear rectangle (the manager's rule BUILD-39 1 (c), ruled in Brandon's place; the
+ * lead's mail of Dec 3, 2026, 11:30 PM MT; its record follows as the kit's addendum 016): `strip` is the depth of the top
+ * HUD strip on this axis's `lo` side, in L at this tick's zoom (base.hudTop times the zoom, the one number
+ * the camera has, in a fight and out of one: (e)); none side to side. On the strip's side the window stops
+ * when the wall's inner face stands camera_wall_overscan_L under the strip's lower side; on the other
+ * three sides the window's own edge goes no farther past the wall's inner face than that, as before.
  * The field camera's own centre (fx, fy) is not held: it follows him as on open ground, and he is never
  * past a wall, so the rectangle leaves the edge by no jump when he rides back.
  * PICK (BALANCE-feel.md l.175 does not say what a window does that is wider than the map and the overscan
  * on both sides, as a wide window is on a Walled Courtyard at a ring's zoom): the rectangle stands on the
- * map's middle line on that axis, the same way past both walls.
- * PICK (l.175 says "the screen edge" and l.176, the ring's camera, names no map edge): the hold is the last
- * word on the rectangle in a ring fight too, and it is the rectangle's edge, not the HUD-clear one. A ring
- * whose outer edge stands nearer the top wall than the HUD's strip less the overscan is then cut by the
- * strip; whoever places a ring on a walled map keeps it that far off the top wall, or this line changes.
+ * map's middle line on that axis, the same way past both walls. Kept by the manager's rule and read on the
+ * HUD-clear rectangle: where that rectangle is larger than the map and the overscan on both sides, it is
+ * the one that stands on the middle line.
+ * The hold is the last word on the rectangle in a ring fight too, over the keeping of l.176 ((f) of the
+ * rule). A ring that lies inside the bounds and fits the HUD-clear rectangle is cut by this hold on no
+ * side ((g); tests/sim/rider/camera-clear-hold.test.ts): no ring is placed with the strip in mind.
  */
-function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null): number {
+function heldAtEdge(ctx: Ctx, at: number, span: number, lo: number | null, hi: number | null, strip = 0): number {
   const over = ctx.data.number('camera_wall_overscan_L');
-  const least = lo === null ? -Infinity : lo - over + span / 2;
+  const least = lo === null ? -Infinity : lo - over + span / 2 - strip;
   const most = hi === null ? Infinity : hi + over - span / 2;
-  if (least >= most) return (lo! + hi!) / 2;
+  if (least >= most) return (lo! + hi!) / 2 - strip / 2;
   return Math.max(least, Math.min(most, at));
 }
 
@@ -1522,7 +1529,7 @@ export const rider: RiderModule & Required<Pick<RiderModule, 'shoveWay' | 'rise'
       ?? (ctx.modules.field as { bounds?: (state: State, ctx: Ctx) => Bounds | null }).bounds?.(state, ctx) ?? null;
     if (ground !== null) {
       state.view.x = heldAtEdge(ctx, state.view.x, base.w, ground.x0, ground.x1);
-      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1);
+      state.view.y = heldAtEdge(ctx, state.view.y, base.h, ground.y0, ground.y1, base.hudTop);
     }
   },
 
