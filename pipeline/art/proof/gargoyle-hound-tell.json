@@ -1,7 +1,7 @@
 {
   "made": "node src/world/sheets/dev/tell.mjs --look enemy_la1_gargoyle_hound --what \"Gargoyle Hound\" --replay judged/la1-1-none-seed-20261202-wide.json --teller regular --forms regular,event,helper",
-  "tree": "84f7076ed9176054dd2caf63d070cf66a6cecf5c",
-  "head": "84f7076ed9176054dd2caf63d070cf66a6cecf5c",
+  "tree": "852692aac3b28d71d97373a3fe0c1f0a8a36b0e5",
+  "head": "852692aac3b28d71d97373a3fe0c1f0a8a36b0e5",
   "browser": "159.0.8154.6",
   "drawing": "software (SwiftShader)",
   "window": "wide",
@@ -140,5 +140,5 @@
     "side": 173,
     "unlike": 29928
   },
-  "sheet": "pipeline/art/proof/Dusk Knight - Gargoyle Hound in its tell beside one walking at 400 percent, seed 20261202 tick 4023 - 1392x834.jpg"
+  "sheet": "pipeline/art/proof/Dusk Knight - Gargoyle Hound in its tell beside one walking at 400 percent, seed 20261202 tick 4023 - 1392x860.jpg"
 }
