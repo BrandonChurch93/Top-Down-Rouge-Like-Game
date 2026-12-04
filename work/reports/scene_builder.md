@@ -3,6 +3,48 @@
 Every claim is MEASURED (run by F: the command and the number), STATED (read, not run) or UNKNOWN.
 Times are Mountain Time, read from the machine clock (`TZ=America/Boise date`).
 
+## SCENE 45c, the hand-in on the union with trial/t41 (written Dec 4, 4:34 PM MT by my clock)
+
+THE SHA: agent/scene-45c `f78aca0a5ba3dd6bc803235fba44cf86514c6cd9` = 45c `a7bd0f99d8d145ced3a70e32692e22ed2f536040`
+merged with trial/t41 `19c2c122991fa47588853dd9fd7093ef282a8f51` (a merge commit, the trailer its last line). No
+code after the merge. src/data/MANIFEST.json not moved by me.
+
+MEASURED, the whole run on that sha, in the main clone (a node_modules of its own), niced, one at a time:
+`nice -n 15 npm test; nice -n 15 npm run build`, started 3:53:46 PM MT, the tests ended 4:29:21 PM, the build 4:29:37 PM.
+- npm test: exit 0. plan-values check passed; tsc 0; vitest 1051 files passed, 0 failed, of 1051; 16599 tests
+  passed, 0 failed, 6 expected fail, 78 skipped, 15 todo (16698); 2124.55 s. NO RED FILE.
+- npm run build: exit 0; dist/ 3655 files, 115468088 bytes; 0 paths not relative; 0 outside addresses that could
+  be loaded.
+- ALONE BUT FOR LIGHT WORK, said plainly: beside it I pushed two branches, sent mails, read code by `git show`,
+  `rg` and `sed`, and read one package's version with node. No vitest, no tsc, no browser, no build beside it.
+- The quick list before it (3:36 PM): tsc 0; 78 files, 469 tests passed.
+- PICKS of the scene: 126 (121 at 45b), `node tools/picks.mjs` then the count of `src|tests/scenes/level` lines.
+
+THE LEAD'S RULINGS OF 3:53 PM, as this sha stands under them:
+- Q1 YES: the solid over the knight at 0.40 (`solidOverKnightShare`). The comment there still says "until the lead
+  picks": STATED, to be set right in the next rev (no code changes with it).
+- Q2 YES: the level's walls stay as they are. FAULT 1 is no fault of the build; the map's edge walls take their
+  foot from the floors' cut with R116.
+- Q3 YES: (b) stays on boxes. FAULTS 2 and 3 (the pillar gives way while a body shows beside its narrow shaft; a
+  head shows over a small stone) are NAMED FAULTS of this rev, cured when the top by column is had. The ramps'
+  steps (3; 2) stay unmarked.
+
+FAULT 5, THE 404, NAMED (MEASURED 4:32 PM, `node out/work/scene/s45c/icon-probe.mjs`): the resource is
+`/favicon.ico` of the dev server. My dev page (src/scenes/level/dev/index.html) names no icon, so the browser asks
+the server's root for one; the dev server answers 404 (`GET /favicon.ico 404`). The browser asks once and keeps the
+answer, so it shows at the first window's load alone (load 0: the one error, at /favicon.ico; load 1: none). The
+browser's driver does not hand that request to a page's listener, which is why my measure saw the console's line
+and no address. It is NOT of the built page: index.html and dist/index.html name their icon as `data:,`. Cure, in
+my next rev: the same line in my dev page.
+
+FAULT 4 (a cut picture differs from the whole by 1 to 16 of 255 over the foot): UNKNOWN still; not probed since
+the sheet. Owed before the look sample, by the ruling.
+
+NOT IN THIS SHA: R116 (the edge walls' feet); markOver (built red first on agent/scene-round-c
+`ea488a248be5228aa15a9d7d76b7dea4295cf26f`, its quick list not run, the contract's word on
+agent/contract-mark-over 8e3f8ba7 not yet on a trial); the flash made at the draw (moved to the front at 4:17 PM);
+the effects' painter's three rows of 4:00 PM; the rider's mutation word in look; the cures of faults 2 to 4.
+
 ## SCENE 45c: the solid gives way over its foot, the sheet (written Dec 4, 3:31 PM MT by my clock)
 
 ORDERED: the lead, 2:18 PM ("SCENE 45b, a1ef8d8d ... does NOT ride as it stands ... ONE SHEET AGAIN before it
