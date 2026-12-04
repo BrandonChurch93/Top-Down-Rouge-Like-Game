@@ -1,0 +1,21 @@
+{
+ "name": "Brigand Crossbowman",
+ "id": "enemy_la1_brigand_crossbowman",
+ "label": "EN1-4",
+ "approved": "passed-in/EN1-4-cut.png",
+ "take": "original/t1_move.png",
+ "figures": [
+  "cal",
+  "move-1 near step",
+  "move-2 rise",
+  "move-3 far step",
+  "move-4 drop"
+ ],
+ "className": "Light",
+ "planLine": 236,
+ "danger": "quarrel",
+ "title": "THE BRIGAND CROSSBOWMAN, FIRST SHEET: the walk, take 1 of 1, at the game's size on land 1's floor beside the approved EN1-4",
+ "what": "The Brigand Crossbowman, first sheet, the walk at the game's size on land 1's floor beside the approved figure",
+ "says": "ONE TAKE: take 1 of the walk (the tripwire's count: 1 take made, held until the lead's word; none cut). Model gpt_image_2_6_flare, named in the call; the file's own caBX block says gpt-image-2.6-flare. Transparent ground, Dec 4, 2026, 9:40 AM MT. Passed in: (1) EN1-4 cut off its approved sheet, on white; (2) the approved sheet EN1 whole. The colour sentence is LR255's, word for word, with the part in the card's words (the bright magenta-crimson quarrel). THE QUARREL ON THE WALK: on the bow in all four keys, crimson, the only crimson on him (the lead's ruling of 9:32 AM). No key is cut and no code is written before the lead's word on this sheet.",
+ "faults": "(1) DOES NOT MATCH THE APPROVED PICTURE, in small: figure 1 was asked as an unchanged copy and is drawn again: the quarrel's head is larger (172 px of the danger colour in its box at the cut's size for the approved figure's 106), the bow's limb is thinner and the quiver's bolts are other bolts; the hood, mask, cloak, bracers, belt, quiver and boots hold on all five. (2) NOT AS I ASKED: he walks with the bow at the shoulder, sighting, as on EN1-4; I asked it carried lower, at the chest. So the wind-up will not read by the bow's rise; it must read by the kneel, which is the plan's own word (ENEMIES-rosters.md l.69, drops into a wide kneeling brace). MY PICK: keep it; he is EN1-4 as approved and a skirmisher who walks aiming reads as the threat he is. (3) MOTION THAT STUTTERS OR FLOATS, to be judged in motion after the cut: the far step (move-3) stands 12 rows higher in the take and is 3.2 percent shorter than the others, so with the boots on one line his hood dips 13 px of the cut, 1.8 px at the game's size, once a cycle; the two step keys are near twins (both legs wear the same boot and trouser, so which leg leads is hard to read at 56 px) and the stride is long for a Walk: a fresh eye may see a two-beat shuffle, or feet that slide. (4) ONE THING READS AS ANOTHER, at the game's size: the mask and the eyes are lost in the hood (a dark hooded head); the quarrel's head is a crimson point of about 3 px; the forest-green cloak lies close to the grass's green at both places and he is parted from the floor by his dark outline alone (the rim by code comes after the keys). (5) THE CUT: the quarrel of one figure stands in the same columns as the next figure's rear boot (measured above), so the bodies' cut-keys.py, which parts by empty columns, joins them; this sheet parts by pieces of paint that hang together. MY PICK: that one function changed in my copy of cut-keys.py, said to the bodies' builder. Blurry, smeared, a seam, flat or plastic: none seen at full size. Looked at whole at full size: no letter, no number, no brand, no person."
+}
