@@ -523,6 +523,37 @@ describe('Follow Her Through (LA7-gloaming-glade.md l.81 to l.86), the Lantern C
     expect(own(f).step).toBe(own(p).step);
   });
 
+  // The arch stands longer than her Fall Back's recovery: a knight who rides in late finds her in her next attack.
+  it('Happens: a knight who rides in on the last tick the mouth is open catches her in the attack she has gone on to: its marks not yet live are gone on that tick, she stands open for the whole of courtier.caught_open_s, and the loop goes on in the same loop with the attack after it', () => {
+    const { f, d } = standing();
+    ticks(f, t(f, 'courtier.arch_open_s') - [f, f].length);
+    // She has gone on: the attack that follows her Fall Back is told.
+    expect(own(f).attack).not.toBe('fallback');
+    expect(own(f).phase).toBe('tell');
+    const caughtIn = own(f).attack;
+    const step = own(f).step;
+    const loop = own(f).loop;
+    const hers = () => f.state.hazards.filter((h) => h.ownerId === f.body.id && h.attack !== FALL && h.phase !== 'spent');
+    expect(hers().length).toBeGreaterThan([].length);
+    rideIn(f);
+    expect(d.asks).toHaveLength([f].length);
+    const ask = d.asks[0]!;
+    while (now(f) < ask.at - [f].length) tick(f);
+    expect(f.fight.open).toBe(false);
+    expect(own(f).attack).toBe(caughtIn);
+    tick(f);
+    // Caught: what she was in is broken off, and none of its marks is left to go live.
+    expect(sign(f).followed).toBe([f].length);
+    expect(f.fight.open).toBe(true);
+    expect(hers().filter((h) => h.phase === 'tell')).toEqual([]);
+    expect(openTicks(f)).toHaveLength(t(f, 'courtier.caught_open_s'));
+    expect(hers()).toEqual([]);
+    until(f, () => own(f).phase === 'tell', 'her next attack');
+    expect(own(f).loop).toBe(loop);
+    expect(own(f).step).toBe(step + [f].length);
+    expect(own(f).attack).not.toBe(caughtIn);
+  });
+
   // "the far arch never opens under a live mark (if it would, the arches do not form and the kit's plain
   // leap is used)" (l.85).
   it.each(['live', 'tell'] as const)('Never: a mark that hurts, %s, under his exit behind the far arch when her Fall Back locks: no arches form, nothing is said, and the kit\'s plain leap is played', (phase) => {
