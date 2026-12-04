@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 44 pushed: the lead's two rows, the mails of 2:11 to 2:20 AM MT, the reports to my fetch of 2:13 AM MT (Dec 4, 2026, 2:24 AM MT, read from the clock)
+
+OWED 44 is `agent/phase2-map` 07b8629906f98c5b4fc07569203d891a9f4c37d4, over rev 43's 7625e896; it changes `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` is not moved. No landing since rev 43: main is f7132890, and no `trial/t38` was on origin at my fetch of 2:13 AM MT (MEASURED).
+
+- COUNTS (MEASURED by the script that writes the file): 645 open rows of 991 ids; 1 closed in this rev (O916, by the kit's word); 10 new (O982 to O991); 6 rows under another wait than in rev 43.
+- BY WAIT (MEASURED, the same script): nothing 223, the lead 206, another owner 133, Brandon 37, not owed 35, CONTRACT 4 8, the data 3, CONTRACT 3 0, UNKNOWN 0. Rev 43 held 636 open rows.
+- THE LEAD'S TWO ROWS (its mail of 2:15 AM MT): O982, G's, no lesson of the ride shows on a real ride, with G's own lines of 2:20 AM MT (600 steps of a first ride on the built page of a4aaee08, `teach_captions` never stands: MEASURED by G); O983, the capture's, the replay tools part from a recording at the first change of a boss's bar, with the capture's own lines of 2:19 AM MT and Q6's measures (STATED by each; nothing of it measured by me).
+- NEW BESIDE THEM: O984 KIT 19 (pushed, not handed in), O985 the 16 px icon (two words of the lead's, asked back by Q8), O986 LORD 5-8 rev 16, O987 J's 117 lines before the flip of `Hazard.shape` (J2's count), O988 V1's four lines and E's one before the flip, O989 the Hot Slab's square not built (to the manager), O990 the dashed ring after a rise (a PICK of Q7's), O991 SIGNS B's whole run red by time limits alone on its landed merge (V1; the lead rules).
+- MOVED: O971 to the lead (D2: the row's place is not its own); O978 to the lead (built, rides with DV34); O669 and O980 to nothing; O762 to the lead (L2 measured the two foes in the three levels' waves; it does not say the row is done); O944 to another owner (FX 22 rev 1 goes through the sheets' painter).
+- READ BY THEIR SUBJECTS ALONE and said so in the rows: `agent/contract-t39`, `agent/contract-gate`, `agent/contract-flip-probe`, `agent/rider-field-gates`, `agent/rider-field-walls`, `agent/enemies-t39`, `agent/elites`, `agent/signs-a-told`, `agent/sound`, `agent/capture`, and the last commit of `agent/boss-2`.
+- MEASURED for this rev: no whole npm test and no build (the rev changes one file of words). `agent/parts` stands at b2517582's code with the counts of the block of 1:47 AM MT (tsc exit 0; tests/tools/parts 1 file, 17 passed), not run again.
+- FAULTS OF MINE, each in rev 44's section 6: my two low mails to G and to the capture were stamped 2:18 AM MT without a reading of the clock, which read 2:14 AM MT; rev 43's section 6 had no word of KIT 19 nor of my wrong mail to D2 for rev 42.
+- NOT DONE: nothing fetched after 2:13 AM MT; the lead's rulings to the owners and the owners' mails to the lead are not held by me, and a row that names one says whose word it is.
+- NEXT: the owners' rows that wait on nothing since rev 43, a mail each, once; the fetches; at t38's landing mail the pass over the 33 revs by ancestry, main merged into both branches, tsc and the quick list alone, and the hand-in of both full shas.
+
 ## OWED rev 43 pushed: t38's closed list placed by rows, section 4.5 from the gate of T36's main (Dec 4, 2026, 2:11 AM MT, read from the clock)
 
 OWED 43 is `agent/phase2-map` 7625e896586fc4bfa76b8e54b7161508199afd74, over the merge cace1a27 of main f7132890; it changes `work/OWED.md` alone (MEASURED by `git diff --name-only cace1a27 7625e896`). `src/data/MANIFEST.json` is not moved. It is not for t38 (rev 42, 934da804, is place 31 of the lead's closed list); it is handed in again at t38's landing mail with the landed main merged.
