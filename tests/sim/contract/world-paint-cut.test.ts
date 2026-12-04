@@ -1,0 +1,137 @@
+// `WorldItem.paintCut` (R95, kit/REQUESTS.md; the lead's order of Dec 4, 2026, 8:53 AM MT and its yes of
+// 11:51 AM MT to the shape picked with the marks' painter, whose Q6 it answers; game-plan/BALANCE-feel.md
+// l.189: a mark is painted as "the card's shape grown outward by `mark_paint_outset_L` on every side ...
+// Clipping at walls is done after growing"): on an item of kinds hazard and warning, what cuts the mark's
+// PAINT: the ring wall's inner face, each wall's box that reaches the grown mark, and, where the hazard
+// carries the walls' clip, the wedges the walls leave of the grown shape. The form and a painter's reading
+// of the contract's sentence are held here; the scene fills it and the marks' painter reads it. No number of
+// the game is typed: the lengths are settings.
+import { describe, expect, it } from 'vitest';
+import type { WorldItem } from '../../../src/contracts/world';
+import { atan2, cos, hypot, sin } from '../../../src/core/math';
+import { settingNumber } from '../../../src/data/index';
+import { readLimit } from '../integration/limits';
+
+readLimit();
+
+/** The plan's outset of a mark's paint, and a length of the plan to lay things by. */
+const OUTSET = settingNumber('mark_paint_outset_L');
+const U = settingNumber('rider_body_radius_L');
+/** A quarter of a turn, in radians, and the way of x: angles, no numbers of the game. */
+const QUARTER = Math.PI / 2;
+const ALONG_X = 0;
+
+type PaintCut = NonNullable<WorldItem['paintCut']>;
+type Box = NonNullable<PaintCut['boxes']>[number];
+
+/** A mark as a circle of the rules about the item's own place, and its paint: the circle grown by the outset. */
+const R = U * 5;
+const mark = { kind: 'hazard', x: 0, y: 0, size: R, shape: 'circle' } as unknown as WorldItem;
+const GROWN = R + OUTSET;
+const inGrown = (x: number, y: number): boolean => hypot(x - mark.x, y - mark.y) <= GROWN;
+
+/** A box said as `hole` says one: the capsule's two ends, `size` across, `size2` along `angle` from the middle. */
+function box(cx: number, cy: number, half: number, across: number, angle: number): Box {
+  const along = Math.max(0, half - across);
+  return { x: cx - cos(angle) * along, y: cy - sin(angle) * along, x2: cx + cos(angle) * along, y2: cy + sin(angle) * along, size: across, size2: half, angle };
+}
+
+/** A place in a box: from the middle between its two ends, no farther than `size2` along `angle` and `size` across. */
+function inBox(b: Box, x: number, y: number): boolean {
+  const dx = x - (b.x + b.x2) / 2;
+  const dy = y - (b.y + b.y2) / 2;
+  const along = dx * cos(b.angle) + dy * sin(b.angle);
+  const across = dy * cos(b.angle) - dx * sin(b.angle);
+  return Math.abs(along) <= b.size2 && Math.abs(across) <= b.size;
+}
+
+/**
+ * A painter's reading, as the contract's sentence says it: a place of the grown mark is painted if it lies
+ * inside `ring` where one is given, in a wedge (no farther than the wedge's `r` from the item's place) where
+ * wedges are given, and in no box. (The hole is `hole`'s own word and is not asked here.)
+ */
+function painted(item: WorldItem, x: number, y: number): boolean {
+  if (!inGrown(x, y)) return false;
+  const cut = item.paintCut;
+  if (cut === undefined) return true;
+  if (cut.ring !== undefined && hypot(x - cut.ring.x, y - cut.ring.y) > cut.ring.r) return false;
+  if (cut.wedges !== undefined) {
+    const way = atan2(y - item.y, x - item.x);
+    const far = hypot(x - item.x, y - item.y);
+    const turn = Math.PI * 2;
+    const inWedge = cut.wedges.some((w) => [way, way + turn, way - turn].some((a) => a >= w.from && a <= w.to) && far <= w.r);
+    if (!inWedge) return false;
+  }
+  return !(cut.boxes ?? []).some((b) => inBox(b, x, y));
+}
+
+describe('WorldItem.paintCut: what cuts a mark\'s paint', () => {
+  it('is optional: a mark with none is painted whole, to the grown shape\'s own rim', () => {
+    expect('paintCut' in mark).toBe(false);
+    expect(mark.paintCut).toBeUndefined();
+    expect(painted(mark, mark.x + GROWN, mark.y)).toBe(true);
+    expect(painted(mark, mark.x + GROWN + U, mark.y)).toBe(false);
+  });
+
+  it('each part is optional by itself, and a cut that holds none cuts nothing', () => {
+    const none: WorldItem = { ...mark, paintCut: {} };
+    expect(painted(none, mark.x + GROWN, mark.y)).toBe(true);
+    const ringOnly: WorldItem = { ...mark, paintCut: { ring: { x: mark.x, y: mark.y, r: GROWN + U } } };
+    expect(ringOnly.paintCut?.boxes).toBeUndefined();
+    expect(ringOnly.paintCut?.wedges).toBeUndefined();
+    expect(painted(ringOnly, mark.x + GROWN, mark.y)).toBe(true);
+  });
+
+  it('`ring` is the ring wall\'s inner face: the paint ends at it, inside the grown mark', () => {
+    // a ring whose face passes through the mark's own middle, its centre one radius to the left
+    const face = { x: mark.x - R, y: mark.y, r: R };
+    const item: WorldItem = { ...mark, paintCut: { ring: face } };
+    expect(painted(item, mark.x - U, mark.y)).toBe(true);
+    expect(painted(item, mark.x + U, mark.y)).toBe(false);
+    // the face takes away and adds nothing: a place inside it that is outside the grown mark stays unpainted
+    expect(painted(item, face.x - face.r + U, mark.y)).toBe(false);
+  });
+
+  it('a box is said with all of `hole`\'s fields, and the paint lies in no box', () => {
+    // a wall to the right of the mark's middle, upright, its near face at half the mark's radius
+    const wall = box(mark.x + R, mark.y, R * 2, R / 2, QUARTER);
+    expect(Object.keys(wall).sort()).toEqual(['angle', 'size', 'size2', 'x', 'x2', 'y', 'y2']);
+    const item: WorldItem = { ...mark, paintCut: { boxes: [wall] } };
+    expect(painted(item, mark.x + R / 2 - U / 2, mark.y)).toBe(true);
+    expect(painted(item, mark.x + R / 2 + U / 2, mark.y)).toBe(false);
+    expect(painted(item, mark.x + R / 2 + U / 2, mark.y + R / 2)).toBe(false);
+    // the far side of the mark is as it was
+    expect(painted(item, mark.x - GROWN, mark.y)).toBe(true);
+    // @ts-expect-error a box said with five of the fields is no box
+    const short: WorldItem = { ...mark, paintCut: { boxes: [{ x: wall.x, y: wall.y, size: wall.size, size2: wall.size2, angle: wall.angle }] } };
+    expect(short.paintCut?.boxes?.length).toBe(item.paintCut?.boxes?.length);
+  });
+
+  it('wedges, where they stand, are all that is painted, each as far as its own `r`, which may reach the grown rim', () => {
+    // the right half reaches the grown rim; the left half ends at a wall's face, short of the mark's own rim
+    const near = R / 2;
+    const item: WorldItem = { ...mark, paintCut: { wedges: [{ from: -QUARTER, to: QUARTER, r: GROWN }, { from: QUARTER, to: QUARTER * 3, r: near }] } };
+    expect(item.paintCut!.wedges!.every((w) => w.r <= mark.size + OUTSET)).toBe(true);
+    expect(painted(item, mark.x + GROWN, mark.y)).toBe(true);
+    expect(painted(item, mark.x - near, mark.y)).toBe(true);
+    expect(painted(item, mark.x - near - U, mark.y)).toBe(false);
+    // an empty list of wedges: nothing of the mark is painted (its middle stands in a wall)
+    const gone: WorldItem = { ...mark, paintCut: { wedges: [] } };
+    expect(painted(gone, mark.x, mark.y)).toBe(false);
+  });
+
+  it('the three cut together: a place is painted only where every one of them leaves it', () => {
+    const wall = box(mark.x, mark.y + R, R * 2, R / 2, ALONG_X);
+    const item: WorldItem = { ...mark, paintCut: { ring: { x: mark.x - R, y: mark.y, r: R * 2 }, boxes: [wall], wedges: [{ from: -QUARTER * 2, to: QUARTER * 2, r: GROWN }] } };
+    expect(painted(item, mark.x + U, mark.y - U)).toBe(true); // inside the face, in the wedge, in no box
+    expect(painted(item, mark.x + R + U, mark.y - U)).toBe(false); // past the face
+    expect(painted(item, mark.x + U, mark.y + R / 2 + U)).toBe(false); // in the wall's box
+  });
+
+  it('stands beside `cut` and `hole`, and takes the place of neither', () => {
+    const item: WorldItem = { ...mark, cut: [], hole: box(mark.x, mark.y, U, U, QUARTER), paintCut: { boxes: [] } };
+    expect(item.cut).toEqual([]);
+    expect(item.hole).toBeDefined();
+    expect(item.paintCut).toEqual({ boxes: [] });
+  });
+});
