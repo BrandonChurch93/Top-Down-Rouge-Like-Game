@@ -8,6 +8,43 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 4, 2026, 2:41 PM MT, THE ICE'S PROBE: the lay BOTH with its cluster more see-through (the lead's order of 2:20 PM MT). NUMBERS AND ONE SHEET, NOTHING BUILT, no take
+
+WHAT IT IS. The lay BOTH (the wash at half and the tall cluster) with the cluster behind the body laid at five strengths of the cut's own see-through (`GLASS.seeBehind`, read by name; the lever is `IceLever.see` of src/world/bodies/dev/dev.ts): as shown at 2:18 PM MT, at 75, 50 and 25 in 100 of it, and with no cluster at all. Stills by `src/world/bodies/dev/ice-lays-still.mjs --probe`; judge and sheet by `assets-src/body-ice/lays-probe.py <the marks' judge tree> <its sha>`; the judge is the marks' painter's own (agent/world-marks-dense e85c4596a99ffab226aae7244aeb7173a2d5d81f, `dense-sheet.py --judge`), with the held pack bare of ice put in the free pack's place, as the lead ruled (TEST (a) IS JUDGED AGAINST THE SAME HELD PACK BARE OF ICE). The sheet's tree: 965899e4fefa4b6ccd2b189bd7409c209e5ce09d, clean.
+
+THE LINE: in each of the eight cases (LA5 and LA2, wide and upright phone, tell and strike; the land's smallest mark under the cap's pack, 300 Boar Raiders wide, 150 on the phone), with the ice no patch of the mark is hidden whole that the bare held pack leaves seen.
+
+MEASURED (all of it; the numbers are in `assets-src/body-ice/proof/lays-probe-measures.json`):
+
+| the cluster | cases that hold, of 8 | patches hidden whole over the bare pack's, of 290 | px of the mark seen, of the 6,926 the bare pack leaves seen | hidden against the FREE pack, of 283 | loudness of the five, mean | at the 95th of 100 |
+|---|---|---|---|---|---|---|
+| as shown (the cut's see-through whole) | 0 | 73 | 2,562 | 67 | 24.3 to 24.9 | 43.2 to 43.7 |
+| at 75 in 100 | 0 | 35 | 3,681 | 42 | 22.5 to 22.9 | 42.3 to 42.8 |
+| at 50 in 100 | 0 | 22 | 4,645 | 28 | 20.6 to 20.9 | 41.7 to 42.5 |
+| at 25 in 100 | 1 | 13 | 5,461 | 22 | 18.6 to 18.8 | 41.5 to 42.2 |
+| no cluster | 1 | 10 | 6,124 | 21 | 21.6 | 41.9 to 42.4 |
+
+The bare held pack against the free pack: 4 of 8 cases, 7 of 283 patches hidden.
+
+A case at a time, patches hidden whole over the bare pack's (LA5 wide tell of 31; LA2 wide tell of 34; LA5 wide strike of 32; LA2 wide strike of 37; LA5 phone tell of 34; LA2 phone tell of 40; LA5 phone strike of 37; LA2 phone strike of 45):
+- as shown: 4, 8, 3, 9, 6, 16, 9, 18
+- at 75 in 100: 1, 5, 1, 5, 2, 7, 5, 9
+- at 50 in 100: 1, 3, 1, 4, 1, 3, 4, 5
+- at 25 in 100: 1, 3, 1, 3, 0, 1, 1, 3
+- no cluster: 1, 3, 1, 1, 0, 1, 1, 2
+
+THE LINE HOLDS IN ALL EIGHT AT NO STRENGTH, and not with the cluster gone: 10 patches of 290 stay hidden by what the lay keeps without its cluster (the wash at half, the row at the feet, the panes over the body). Which of those three hides them is UNKNOWN: it was not taken apart.
+
+MEASURED too: the 40 pairs of stills set side by side (every two columns of a row) each differ, the least by 3,196 px.
+
+UNKNOWN: why the five are louder with no cluster (21.6) than with the cluster at 25 in 100 (18.6 to 18.8). Not looked into; the number is given as it came.
+
+WHAT THE LINE COSTS THE HOLD (a fresh eye, no number; the row of stills): as shown the five read as held at once, a pale crown over every head. At 50 in 100 the crown is still seen on both floors but thin on the palest. At 25 in 100 it is a breath on the palest floor and the hold is told by the panes and the row at the feet alone, as on the cut.
+
+THE TAKE (asked: would one take mend the pressed breadth and the sameness, and what is it asked to show). STATED, nothing measured: ONE take of a cluster painted for the Boar Raider's upright box mends the pressed breadth, since the piece in hand was painted broad and is squeezed into the box's breadth. The sameness is not mended by one cluster: it wants two or three upright clusters, which one take's sheet can hold. Asked to show: tall shards of see-through glass standing close, open gaps of clear air between them down to the root, no letter, no number, no danger colour. THE LINE IS NOT MENDED BY A TAKE: what hides a patch is the cluster's cover at its strength, and open gaps in the painting are the one thing of it that would let the mark through.
+
+MY PICK, for the lead's ruling of the allowance: the cluster at 25 in 100, with the allowance set at the 10 of 290 the lay hides with no cluster (13 against 10 measured, so 3 over), and the 10 looked for in the wash, the row and the panes as the next probe, numbers alone. The other way, not mine to pick: the marks' edge laid over the pieces behind a body (the marks' painter's and the scene's).
+
 ## Dec 4, 2026, 2:38 PM MT, THE OUTLINE: THREE WAYS TO LOOK AT IT (the lead's order of 2:25 PM MT, on Brandon's question of 2:20 PM MT). A DEV LEVER ALONE: NOTHING OF THE GAME CHANGED, no take, no new painting
 
 Brandon's words (the build chat, Dec 4, 2026, 2:20 PM MT, as the lead's mail gives them): "I wonder if the characters would look better with a black outline instead of a white one? What's your call on that to me? The white outline kind of feels like it's lowering the sharpness or the quality of the actual characters."
