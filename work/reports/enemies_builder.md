@@ -1,5 +1,52 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 9:09 AM MT. THE BURROWER UNDER THE SOIL IS PLANTED (agent/enemies-burrower, over bcbf43ea, for the larger trial)
+
+MANIFEST NOT MOVED. The lead's ruling of 8:21 AM MT on the weapons' helper's question: "a push on a Burrower
+under the soil is planted". RED FIRST 5d5c952f (`tests/sim/enemies/burrower-push.test.ts` alone: 3 failed of
+3: a regular took 1 under the soil, an elite 0.5, and a push written with no share asked moved the body),
+the mend 095352be, then this report.
+
+THE MEND, one line in the frame's `planted` (`src/sim/enemies/index.ts`), which `shareOf` and the guard of
+`takePush` both read: a body of the Burrower's hand that is under the soil is planted. So a regular takes
+none of a push, an elite the table's planted share (BALANCE-build.md l.103, l.112), and a push a writer laid
+without asking moves it nowhere. The dig is no such pose (ENEMIES-behaviours.md l.462, "targetable and
+interruptible by death throughout the dig"): the class's share stands there, and the test holds it.
+
+MEASURED on 095352be, alone: tsc 0; the quick list 136 of 136 files, 2,132 passed, 1 todo (8:50 to 8:56 AM
+MT); `node tools/replay.mjs` PASS 9 of 9 (8:57 to 9:03 AM MT): no stored ride moves.
+PICKS: 0 new; 152 marks in 22 files.
+
+### BUILD-53, point 7 (the lead's mail of 8:47 AM MT), a line a letter
+
+- (a) A root that ends in mid-travel: HELD already by `tests/sim/enemies/burrower-root.test.ts`, "stopped by a
+  root under the soil for the base root's time: it stands while it lasts, goes on after, and is up by the
+  travel's end" (root and slow).
+- (b) Does a snare spring on a body under ground: NO, by READING (not run by me): `spring` of
+  src/sim/weapons/iron_snares.ts asks the weapons' `foes` (frame.ts l.300, alive and targetable), and a body
+  under the soil is not targetable (burrower.ts). A root laid in the dig rides on under the soil; that is the
+  case the mend bcbf43ea was for.
+- (c) A Freeze: HELD already by the same file, "frozen in its dig and under the soil: it does not travel, and
+  comes up later by every tick it was held".
+- (d) A share of 0: the Burrower's travel is the one place of my files where a share of a way divides
+  (burrower.ts); it is tested at 0 by the root and by the slow of the whole speed. READ: flier.ts `toward`
+  divides by the way left behind `left <= 0`; plunderer.ts by `went` behind `went > 0`; index.ts by lengths
+  behind `> 0`; no other divides by a share or a stride.
+- (e) THE GATE'S HOLE, the grid of controls by behaviours by states on the real loop: NOT BUILT. By my sum
+  about 150 cells for land 1's ten behaviours (5 controls by the states each one has), about 205 for all
+  thirteen; reds UNKNOWN until it runs.
+
+### Point 1 (a giant's speed class)
+
+READ by grep of tests/sim/enemies and tests/sim/director: no test of mine asserts a giant's speed.
+
+### LA6.5 seed 3, the ride with no end (the lead's mail of 9:01 AM MT)
+
+MEASURED by a scratch probe on 095352be (never committed): the Runner stands targetable inside the fight's ring
+at the ring's north gate from tick 29,400; the knight stands 11.6 L from it from tick 27,840, his steer
+flipping every 3 ticks, no solid within 3 L. None of my guards holds the boss. The boss's builder's and the
+riders' mind's, as the weapons' builder's probe has it.
+
 ## Dec 4, 2026, 7:56 AM MT. THE BURROWER UNDER A ROOT (agent/enemies-burrower, for the larger trial after the gates): the loop no longer throws
 
 MANIFEST NOT MOVED. Over the gates' final c3ccd9b0 (main 878347f4): RED FIRST 9d0f94a9 (the test alone), the mend
