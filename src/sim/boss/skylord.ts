@@ -1496,8 +1496,20 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
       bt.stand(state, ctx, fight, mine, struck.openS, null, bt.cut(state, ctx, fight, mine), true);
     },
 
-    /** The Skylord dies: the targets of its fallen blocks go with it, with no kill and no reward. */
-    died(state, ctx, fight) {
+    /**
+     * The Skylord dies: the targets of its fallen blocks go with it, with no kill and no reward.
+     * Killed out of the view (a tick of a status pays on it there: BUILD-57 point 3 (a), state 6), it is
+     * set where it is next seen: in the air over its shadow's place, a target again, so that its death is
+     * played and the frame lays what it pays where it is seen (BUILD-57 point 3 (d) "A BOSS'S DEATH IS
+     * SEEN WHOLE AND PAYS ONCE"; the frame's die() reads the body's place after this). Its shadow's place
+     * is the body's own, held inside the ring's wall and the map's on every tick (act): nothing steps.
+     */
+    died(state, ctx, fight, body) {
+      const mine = skylordOwn(fight);
+      if (mine.air === 'out') {
+        mine.air = 'air';
+        body.targetable = true;
+      }
       for (const block of skylordOwn(fight).blocks) {
         const part = block.part === undefined ? undefined : enemyById(state, block.part);
         if (part) fadePart(state, ctx, part);
