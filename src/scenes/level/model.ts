@@ -24,7 +24,7 @@ import { landCodeOf } from './lands';
 import { PROP_COPY, PROP_SEAM, lordProps, trailOf } from './lord-props';
 import { PropSounds } from './prop-sounds';
 import type { PropSignal } from './prop-sounds';
-import { HIT_BY_ENEMY, NO_BLOW_ANGLE, hitNumbered, isMutationLine } from './kinds';
+import { HIT_BY_ENEMY, MAP_GATE, NO_BLOW_ANGLE, hitNumbered, isMutationLine } from './kinds';
 import { wallCut } from './wall-clip';
 import type { CutPiece } from './wall-clip';
 import { lookFor } from '../../world/index';
@@ -1027,6 +1027,21 @@ export class SceneModel {
     return this.veterans && form === 'namedElite' ? FLAG.veteran : 0;
   }
 
+  /** A solid of the field as an item: its place, its foot, its class, and a wall's half spine. */
+  private solidItem(so: Solid, bounds: Bounds | undefined): DrawItem {
+    const sh = so.shape;
+    const it = this.item('solid', so.id, sh.x, sh.y, sh.r);
+    it.look = so.class;
+    if (sh.kind === 'capsule') {
+      it.x2 = sh.hx;
+      it.y2 = sh.hy;
+    }
+    // A gate stands in a wall's line: it carries the legal ground as the wall does (kit/REQUESTS.md R106,
+    // the floors' painter's ask), so its painter knows which wall it stands in.
+    if (so.class === MAP_GATE) it.bounds = bounds;
+    return it;
+  }
+
   /**
    * The walls of a walled map (kinds.ts, MAP_WALL): one item a bound the picture reaches past, a Long
    * solid's (a middle, a half spine, a radius), its inner side on the bound's line and all of it outside.
@@ -1210,6 +1225,9 @@ export class SceneModel {
     ground.look = this.landOf(state);
     ground.x2 = cam.w + 2 * reach;
     ground.y2 = cam.h + 2 * reach;
+    // The legal ground of a walled map, for the floor's painter, as a wall's item carries it (kinds.ts,
+    // DrawItem.bounds; kit/REQUESTS.md R106): the state's own object, read at the picture and not kept.
+    ground.bounds = state.field.bounds;
     // A lord's locked ring (kinds.ts, DrawItem.lordRing): the floor's painter keeps its rim's own things out of it.
     const lords = state.boss;
     if (lords && lords.ring && lords.ring.locked && lords.stage !== 'dead' && lords.role === LORD_ROLE) {
@@ -1245,15 +1263,10 @@ export class SceneModel {
       const cleared = clearedAtOf(so);
       if (cleared !== undefined && now + a - cleared >= CLEARED_SHOW_TICKS) continue;
       if (!seen(sh.x, sh.y, half + sh.r)) continue;
-      const it = this.item('solid', so.id, sh.x, sh.y, sh.r);
-      it.look = so.class;
+      const it = this.solidItem(so, bounds);
       if (cleared !== undefined) {
         it.clearedAt = cleared;
         it.t = clamp01((now + a - cleared) / CLEARED_SHOW_TICKS);
-      }
-      if (sh.kind === 'capsule') {
-        it.x2 = sh.hx;
-        it.y2 = sh.hy;
       }
     }
 
