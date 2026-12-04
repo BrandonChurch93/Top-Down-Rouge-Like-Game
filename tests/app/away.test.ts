@@ -6,6 +6,7 @@
 // state to the save's `leave`; core.focusLost and a stalled frame pause by the player's own switch. The page's
 // own hiding, through the built site in a real browser, is tests/app/hidden-page-check.mjs.
 // No number of the game is typed here.
+import '../ui/fit/limit-loop';
 import { describe, expect, it, vi } from 'vitest';
 import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';

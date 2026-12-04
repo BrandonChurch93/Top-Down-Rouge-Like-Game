@@ -1,7 +1,7 @@
 // The turn of the figure on its plinth (src/ui/binders/g2/turn.ts): the step read from the plan, the two
 // arrows on the Store, the Outfitter and the Stable, and what the Store's composed files show of a turn.
 // No number of the game and no word shown is typed: the step is the data's, checked against the plan's row.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { planTable } from '../../../src/data/index';
 import type { BindContext } from '../../../src/ui/bind';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
@@ -12,8 +12,11 @@ import * as store from '../../../src/ui/binders/store';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import type { Step } from '../../../src/ui/road';
-import { FAMILIES, carried, pressable, storeOn } from './g2-kit';
+import { FAMILIES, carried, pressable, storeOn, G2_READS_FILES_MS } from './g2-kit';
 import type { Carried } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 interface Turning { turn?: number }
 interface Screen<V extends Turning> { id: string; fresh: () => V; again: (was: V) => V; press: (view: V, control: string) => Step<V> | null }

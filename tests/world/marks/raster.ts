@@ -35,6 +35,36 @@ export function inPart(p: Part, x: number, y: number): boolean {
   }
 }
 
+/**
+ * The same question of many places: how many of these parts lie on a place, with every part's turn worked
+ * once (a holed mark is some thousand parts, and a test asks it of some ten thousand places).
+ */
+export function reader(parts: readonly Part[]): (x: number, y: number) => number {
+  const turned = parts.map((p) => ({ p, c: Math.cos(-p.rot), s: Math.sin(-p.rot) }));
+  return (x, y) => {
+    let n = 0;
+    for (const { p, c, s } of turned) {
+      const dx = x - p.x;
+      const dy = y - p.y;
+      const u = (dx * c - dy * s) / p.sx;
+      const v = (dx * s + dy * c) / p.sy;
+      const d2 = u * u + v * v;
+      let inside: boolean;
+      switch (p.shape) {
+        case 'box': inside = Math.abs(u) <= 0.5 && Math.abs(v) <= 0.5; break;
+        case 'disc': case 'discBig': inside = d2 <= 1; break;
+        case 'half': inside = u >= 0 && d2 <= 1; break;
+        case 'tri': inside = u >= -0.5 && u <= 0.5 && Math.abs(v) <= 0.5 * (0.5 - u); break;
+        case 'annulus': inside = d2 <= 1 && d2 >= p.p0 * p.p0; break;
+        case 'sector': inside = d2 <= 1 && d2 >= p.p1 * p.p1 && Math.abs(Math.atan2(v, u)) <= p.p0; break;
+        default: throw new Error(`the test reads no shape "${p.shape}"`);
+      }
+      if (inside) n++;
+    }
+    return n;
+  };
+}
+
 export function count(parts: readonly Part[], x: number, y: number): number {
   let n = 0;
   for (const p of parts) if (inPart(p, x, y)) n++;

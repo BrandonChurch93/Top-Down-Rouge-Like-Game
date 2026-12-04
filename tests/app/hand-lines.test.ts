@@ -1,5 +1,6 @@
 // A card of a live hand shows its own lines: what it gives at its rank and, where the plan gives one, its
 // partner line (game-plan/SCREENS-run.md l.405-406, l.1321-1325). Every expectation is read from the state and the data.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { bodyLines, partnerLine } from '../../src/ui/card-lines';

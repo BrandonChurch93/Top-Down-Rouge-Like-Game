@@ -2,12 +2,16 @@
 // the test hands out XP and drops chests, every hand and every chest is answered through the loop's inputs, and
 // the replay of the ride is equal at every checkpoint. No number of the game is typed: the lengths below are
 // sizes of the test, in settings of the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { buildModules, checkReplay, createSim, firstRideStart } from '../../../src/sim/index';
 import type { InputBody, Modules, SimEvent } from '../../../src/sim/index';
 import { cards } from '../../../src/sim/cards/index';
 import { chests } from '../../../src/sim/chests/index';
+import { REAL_RIDE_MS } from './helpers';
+
+/** Every test of this file rides the real rules: its time limit is the ride's (helpers.ts), not vitest's own. */
+vi.setConfig({ testTimeout: REAL_RIDE_MS });
 
 /** The modules of the game with the cards and the chests real, and a field that pays XP and drops chests by the clock. */
 function modules(): Modules {

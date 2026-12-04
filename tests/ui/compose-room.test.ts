@@ -2,6 +2,7 @@
 // Dec 3, 2026, 9:05 AM MT, from the Bestiary's stills). A word that names no place stands in its room's middle
 // (research/round7/compose/SCHEMA.md l.132, "defaults: center"; LR472 (1)); a word a pane cuts is kept by any
 // part of it in sight, with that part as its `clip` (LR363: "whole rows and one cut row").
+import './fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { compose } from '../../src/ui/compose';
 import type { Item } from '../../src/ui/compose';

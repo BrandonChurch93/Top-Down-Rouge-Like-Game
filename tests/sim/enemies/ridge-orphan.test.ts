@@ -4,12 +4,19 @@
 // tick, so the rule's own tick never saw it spent and the barrier that stood for it stayed to its `until`
 // with no hazard (MEASURED red on agent/lords 535c3317, before LandRule.spent: one barrier of the enemies'
 // stood on). game-plan/ENEMIES-behaviours.md l.565: "At solid expiry collision drops immediately".
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { makeFixture, stubModules } from '../../../src/sim/contract/index';
 import type { Barrier, Hazard, LevelId, State, Vec } from '../../../src/sim/contract/index';
 import { barriersStep, lowerBarrier, raiseBarrier } from '../../../src/sim/field/barriers';
 import { bodyId, enemies, hostOf } from '../../../src/sim/enemies/index';
 import { RIDGE, RIDGE_CARRIERS, ridgeMeasures, ridges } from '../../../src/sim/enemies/ridges';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LAND = 'LA4';
 const m = ridgeMeasures();

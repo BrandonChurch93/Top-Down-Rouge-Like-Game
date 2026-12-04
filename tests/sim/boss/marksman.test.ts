@@ -3,7 +3,13 @@
 // again and the seams of a land's signature that hold them. Every expected number is read from the data (the
 // settings `marksman.*`, the kit cards' named measures and words), never from the role's own kit. A
 // signature here is the test's own (no land's card): its seconds and lengths are stand-ins of the test.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+// THE TIME LIMIT of every test of this file that names none of its own, in milliseconds: a named number of
+// the file's own (the lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file
+// stands on vitest's own 5,000). Its ground: such a test rides a fixture, well under a second alone, and a
+// whole run on two cores has made a file many times slower. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 import { bossHelperCap, kitCard, kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import type { KitCardCode } from '../../../src/data/index';
 import { CLOCKWISE } from '../../../src/sim/contract/index';
@@ -1665,6 +1671,70 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     expect(lives).toBe(span);
     expect(h.phase).toBe('spent');
     expect(f.state.clock.tick).toBe(h.endAt);
+  });
+
+  it('Ground.travels as a list (SIGNS A, 12:30 AM MT: the Ricochet\'s two shards, LA5-frostpeak-pass.md l.55): one Travel for each of the ground\'s LAST marks in their order; each goes its own lane, a mark before them stays where it is, and with `shared` they are all one hit', () => {
+    const seams: MarksmanSeams = {};
+    const f = fixture(false, seams);
+    const wide = 1;
+    const ends = [0, 1].map((k) => ({ from: at(middle(f), 2 + k, 1), to: at(middle(f), 2 + k + Math.PI, 2) }));
+    const lanes: Capsule[] = ends.map((e) => ({ kind: 'capsule', x0: e.from.x, y0: e.from.y, x1: e.to.x, y1: e.to.y, r: wide / 2 }));
+    const still = at(middle(f), 4, 2);
+    const stays = (): AnyShape => ({ kind: 'circle', x: still.x, y: still.y, r: 1 / 2 });
+    let askedOn = -1;
+    let before = 0;
+    seams.flown = () => {
+      if (askedOn >= 0) return null;
+      askedOn = f.state.clock.tick;
+      before = f.calls.wayOut.length;
+      return {
+        name: 'a shard', class: 'Graze', tellS: T.tell, lifeS: T.life, once: true, shared: true,
+        marks: [stays(), ...lanes.map((lane) => toldOfLane(lane))],
+        travels: ends.map((e) => ({ from: { ...e.from }, to: { ...e.to }, wideL: wide, as: 'shot' as const })),
+      };
+    };
+    until(f, () => {
+      park(f);
+      return askedOn >= 0;
+    }, 'the end of a line that struck');
+    const shards = f.state.hazards.filter((h) => h.attack === 'a shard');
+    expect(shards).toHaveLength(3);
+    // One check for the three, each as it is told.
+    expect(f.calls.wayOut).toHaveLength(before + 1);
+    expect(f.calls.wayOut[before]!.marks).toHaveLength(3);
+    for (const h of shards) {
+      expect(h.group).toBe(shards[0]!.id);
+      expect(h.once).toBe(true);
+      expect('mark' in h).toBe(false);
+    }
+    expect(shards[0]!.shape).toEqual(stays());
+    lanes.forEach((lane, k) => expect(sameCapsule(shards[k + 1]!.shape, toldOfLane(lane))).toBe(true));
+    const span = f.ctx.ticks(T.life);
+    until(f, () => f.state.clock.tick >= shards[0]!.liveAt - 1, 'the last tick of the shards\' tell');
+    let lives = 0;
+    for (;;) {
+      tick(f);
+      if (shards[0]!.phase !== 'live') break;
+      const k = f.state.clock.tick - shards[0]!.liveAt;
+      lives += 1;
+      // The mark before the travelling ones stays where it was told.
+      expect(shards[0]!.shape).toEqual(stays());
+      ends.forEach((e, nth) => {
+        const h = shards[nth + 1]!;
+        expect(h.phase).toBe('live');
+        const long = far(e.from, e.to);
+        const aim = bearing(e.from, e.to);
+        const on = (along: number) => at(e.from, aim, along);
+        const front = Math.min(long, (long * (k + 1)) / span + wide / 2);
+        const back = Math.max(0, (long * k) / span - wide / 2);
+        expect(inside(h.shape, on(front - NEAR))).toBe(true);
+        expect(inside(h.shape, on(front + NEAR))).toBe(false);
+        expect(inside(h.shape, on(back + NEAR))).toBe(true);
+        expect(inside(h.shape, on(back - NEAR))).toBe(false);
+      });
+    }
+    expect(lives).toBe(span);
+    for (const h of shards) expect(h.phase).toBe('spent');
   });
 
   it('flown: told when each line\'s strike is over, with whether it hit; ground it answers is laid beside the loop, a tell and then live', () => {

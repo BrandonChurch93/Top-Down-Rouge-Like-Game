@@ -14,6 +14,7 @@ import { settingNumber } from '../../../src/data/index';
 import settingsProvenance from '../../../src/data/provenance/settings.json';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { Enemy, SimEvent, State } from '../../../src/sim/contract/index';
+import { isKnight } from '../../../src/scenes/level/kinds';
 import { enemyTurnHoldS, facingDeadShare, riderFlipS } from '../../../src/scenes/level/bodies';
 import { demoScene, devMarkTicks } from '../../../src/scenes/level/dev/demo-state';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
@@ -45,7 +46,7 @@ const NONE: SimEvent[] = [];
 function step(model: SceneModel, state: State, alpha: number): DrawItem {
   state.clock.tick++;
   model.tick(state, NONE);
-  return copy(model.list(state, alpha)).find((it) => it.kind === 'rider')!;
+  return copy(model.list(state, alpha)).find(isKnight)!;
 }
 const SHARES = [0, 1 / 2, 1];
 /** Every number of an item is a number. */

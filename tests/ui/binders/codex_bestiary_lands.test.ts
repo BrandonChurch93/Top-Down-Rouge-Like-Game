@@ -1,5 +1,6 @@
 // The Bestiary's land pages: a land chosen in the row shows its page in the grid's place. Every expectation is
 // read from the data, the fixture or the layout as carried.
+import '../fit/limit-files';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { describe, expect, it } from 'vitest';

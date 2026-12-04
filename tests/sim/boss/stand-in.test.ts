@@ -6,7 +6,7 @@
 // to 3 Crag Wyverns".
 // Every Skylord of the eight lands, in both forms, with the signatures of roles.ts wired, is ridden through
 // two loops: every attack of its kit is told and struck. No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { skylordKit, skylordOwn } from '../../../src/sim/boss/skylord';
 import { FROST_BREATH, breathOwn } from '../../../src/sim/boss/skylord-la5';
@@ -14,6 +14,14 @@ import type { SimEvent } from '../../../src/sim/contract/index';
 import { at, bossBody, bossFixture, enter, hit, rideTo, tick } from './helpers';
 import type { BossFixture } from './helpers';
 import { fightOf } from './role-helpers';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 type Beat = Extract<SimEvent, { type: 'attackBeat' }>;
 type Said = { tick: number; attack: string; beat: Beat['beat']; liveAt: number | undefined; hazard: number };

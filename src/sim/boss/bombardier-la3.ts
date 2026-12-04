@@ -34,10 +34,8 @@
 // The inert rims and the trench are no hazard and no mark of an attack: the painter reads them here
 // (`mooringsOwn`).
 //
-// WAITS (asked of the roles' owner, SIGNS A's list of Dec 3, 2026, A2; its answer of 8:59 PM MT names the
-// door `lays`, a PROPOSAL until built): ground laid on a tick that is not the end of a ring. Until the role
-// asks `lays`, the partner's warning is not laid in a fight and the trench earns nothing there; a directly
-// struck pocket warns and vents as the card says.
+// The partner's warning is ground laid on a tick that is not the end of a ring: the role asks `lays` once a
+// tick after its clocks (the roles' owner's door, bombardier.ts) and lays what is answered beside the loop.
 // WAITS (the same list, A2): "first touches" is the blast's impact; the role tells a signature of a ring
 // when its strike is over (`burst`), so a pocket's warning begins the ring's strike after the touch.
 // WAITS (A1's kind, the frame's): "If there is no legal path away from both warnings, leave the pair inert":

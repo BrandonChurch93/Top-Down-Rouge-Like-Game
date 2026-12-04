@@ -6,7 +6,7 @@
 //
 // The role is made here with the signature handed in (`marksman(frame, [slagFusedGroove()])`): the table of
 // roles (roles.ts) is the roles' agent's, and hands it in its own rev (the lead's rule of Dec 3, 8:39 PM MT).
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bossAttackCards, kitCard, kitCardNumber, kitNumber, soundCues } from '../../../src/data/index';
 import type { Hazard, Shape, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { marksman, marksmanOwn } from '../../../src/sim/boss/marksman';
@@ -14,6 +14,13 @@ import type { MarksmanKit } from '../../../src/sim/boss/marksman';
 import { SLAG_GROOVE_KEY, grooveOf, slagFusedGroove, slagGrooveOwn } from '../../../src/sim/boss/marksman-la6';
 import { NEAR, at, awayFrom, events, rideTo, roleFixture, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests ride a fixture, a second or two the file on a quiet machine, and a whole run on two cores under load
+// has made such files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<MarksmanKit>;
 

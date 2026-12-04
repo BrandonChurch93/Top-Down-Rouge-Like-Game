@@ -9,9 +9,15 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { HALVES, HOLDS, LAYOUTS, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
+import { AWAITED, HALVES, HOLDS, LAYOUTS, OFFERED, OVER_A_RUN, ROOT, SRC, build, holdsOf } from '../../../pipeline/art/ui_kit.mjs';
 
-type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
+type Part = { file: string; kind: string; size: [number, number]; hold?: string; copy_of?: string; well_mask?: string; states?: Record<string, string>; built_into?: string[]; awaited_by?: string[]; asked_by?: string[]; caps?: unknown; slice?: unknown; slice_pt?: number };
 type El = { part?: string; state?: string; icon?: string; children?: El[] };
 type KitRow = { original?: string; take?: string; kind?: string };
 
@@ -46,7 +52,7 @@ function filesAsked(screen: string, moments?: string[]): Set<string> {
   return out;
 }
 
-describe('the hold of the kit\'s pictures', () => {
+describe('the hold of the kit\'s pictures', { timeout: READS_MS }, () => {
   it('the register builds with no fault, and there are two words', () => {
     expect(made.faults).toEqual([]);
     expect(HOLDS).toEqual(['run', 'menus']);
@@ -112,18 +118,47 @@ describe('the hold of the kit\'s pictures', () => {
     expect(menus).toBeGreaterThan(0);
     for (const [name, row] of Object.entries(parts)) if ((row.built_into ?? []).length > 0) expect(row.hold, name).toBe(RUN);
     // The lead's ruling of 12:03 PM MT: a picture no layout names and no control is built from is kept, of the menus.
+    // KIT 21: but a picture a screen waits for before its carried layouts name it (`awaited_by`), held as that screen
+    // will hold it: of a run where the screen is of the run half, so the word does not move when the layout lands.
+    let awaited = 0;
     for (const [name, row] of Object.entries(parts)) {
-      if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
+      const waits = row.awaited_by ?? [];
+      if (waits.length > 0) {
+        awaited += 1;
+        // (KIT 24: but where the row lays another row's picture, `copy_of`: the one file is that row's too, and a layout may name that one.)
+        if (row.copy_of === undefined) expect(held.askedBy.has(row.file), `${name}: awaited and named by a carried layout`).toBe(false);
+        expect(row.hold, name).toBe(waits.some((s) => run.has(s)) ? RUN : MENUS);
+      } else if (!held.askedBy.has(row.file) && (row.built_into ?? []).length === 0) expect(row.hold, name).toBe(MENUS);
     }
+    // Every awaited name of the script has a row that says so, or a carried layout names it by now.
+    // (KIT 23: an awaited name may be a row by code, which has no picture and so no hold: it says who waits for it, or nothing once it is named.)
+    const byCode = (made.register as { by_code: Record<string, { awaited_by?: string[] } | undefined> }).by_code;
+    for (const name of Object.keys(AWAITED)) {
+      const row = parts[name];
+      if (row === undefined) { expect(byCode[name], `${name}: neither a picture nor a row by code`).toBeDefined(); continue; }
+      expect((row.awaited_by ?? []).length > 0 || held.askedBy.has(row.file), name).toBe(true);
+      // A track that is awaited holds the mask of its well as it holds its picture.
+      if (row.well_mask !== undefined) expect(held.holds.get(row.well_mask), `${name}: its well's mask`).toBe(held.holds.get(row.file));
+    }
+    // KIT 24: and every name offered ahead of its layouts (OFFERED) says who waits for it, or a carried layout names it by now.
+    for (const name of Object.keys(OFFERED)) {
+      const row = parts[name];
+      expect(row, name).toBeDefined();
+      expect((row!.awaited_by ?? []).length > 0 || (row!.asked_by ?? []).length > 0, name).toBe(true);
+    }
+    expect(awaited).toBeLessThanOrEqual(Object.keys(AWAITED).length + Object.keys(OFFERED).length);
   });
 });
 
-describe('one file for two rows of one original', () => {
+describe('one file for two rows of one original', { timeout: READS_MS }, () => {
   const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
   /** The names of the register by the original the record gives them. */
   const byOriginal = new Map<string, string[]>();
   for (const [name, r] of Object.entries(kit)) if (typeof r.original === 'string' && !r.take && parts[name] && !parts[name]!.states) byOriginal.set(r.original, [...(byOriginal.get(r.original) ?? []), name]);
-  const shared = [...byOriginal.values()].filter((names) => names.length > 1).map((names) => names.sort());
+  // The first of the names owns the file; a name offered ahead of its layouts (OFFERED, KIT 24) goes after every
+  // other, so that an offered row never renames a file the kit ships (well.art.field.locked before well.art.locked).
+  const offeredLast = (a: string, b: string): number => (Number(Object.hasOwn(OFFERED, a)) - Number(Object.hasOwn(OFFERED, b))) || (a < b ? -1 : a > b ? 1 : 0);
+  const shared = [...byOriginal.values()].filter((names) => names.length > 1).map((names) => names.sort(offeredLast));
 
   it('no picture ships twice', () => {
     // But the two the plan's own list asks as two: the web manifest's `maskable` and `any` entries of one
@@ -158,7 +193,7 @@ describe('one file for two rows of one original', () => {
   });
 });
 
-describe('the working out of the hold, on a made tree', () => {
+describe('the working out of the hold, on a made tree', { timeout: READS_MS }, () => {
   const layout = (shape: string, elements: El[]) => JSON.stringify({ shape, elements });
   const over = OVER_A_RUN as { screen: string; moments?: string[]; by?: string }[];
   const CROSSES = [...new Set(over.flatMap((o) => (o.by !== undefined ? [o.by] : [])))];

@@ -1,6 +1,6 @@
 // The Title's reducer and its binder that lays nothing. Every expectation is read from the data, from the
 // rules' own first ride or from the layouts as carried.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { buildData, firstRideStart } from '../../../src/sim/contract/index';
 import { BINDERS } from '../../../src/ui/bound';
 import { HELD, MAIN_MENU, RIDE, STORAGE, bind, momentOf, press, screens, viewOf } from '../../../src/ui/binders/title';
@@ -10,7 +10,10 @@ import { DEED, OPENS } from '../../../src/ui/binders/g2/deeds';
 import { ABANDON, RIDE_SCREEN, firstRide, rideDeed } from '../../../src/ui/binders/g2/ride';
 import { BANNERS } from '../../../src/ui/binders/g2/trouble';
 import { OFFERS, TROUBLES, press as pressNotice } from '../../../src/ui/binders/save_notices';
-import { FAMILIES, boundOf, carried, importsOf, pressable, unanswered } from './g2-kit';
+import { FAMILIES, boundOf, carried, importsOf, pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const SCREEN = screens[0];
 const FILES = carried(SCREEN);

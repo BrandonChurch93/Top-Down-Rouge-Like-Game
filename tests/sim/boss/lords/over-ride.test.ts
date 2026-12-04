@@ -11,7 +11,7 @@
 //
 // Every number of the game is read from the data by its name. Places, offsets and the lengths of a test's run
 // are the tests' own.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { STEER_GRID } from '../../../../src/sim/contract/index';
 import type { Enemy, Vec } from '../../../../src/sim/contract/index';
 import * as riderModule from '../../../../src/sim/rider/index';
@@ -19,6 +19,13 @@ import { phasing, rider } from '../../../../src/sim/rider/index';
 import type { LordWay } from '../../../../src/sim/boss/lords/frame';
 import { NEAR, enter, hazards, inside, kit, lordBody, lordFixture, own, tick, until } from './helpers';
 import type { LordFixture } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 /**
  * B INSIDE's switch (src/sim/rider/index.ts SOLID_INSIDE; the manager's mail BUILD-22, Dec 3, 2026, 3:39 AM MT),
@@ -116,7 +123,7 @@ function put(f: LordFixture, lordAt: Vec, knightAt: Vec): void {
  * 5 s for a test with no limit named, which a whole run on two cores crosses (J2 saw it fail once in a run of
  * tests/sim/boss and pass alone). It is a limit of the clock only: no rule of the game reads it.
  */
-const OVER_RIDE_MS = 60_000;
+const OVER_RIDE_MS = 240_000;
 
 describe('the knight over a lord\'s body on the real rider (addendum 008, rules 3, 6 and 7)', () => {
   for (const land of [1, 2, 3, 4]) {

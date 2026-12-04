@@ -1,6 +1,7 @@
 // The binder of a fusion's reveal: the two weapons used, the weapon made, what it does and the slot that comes
 // free, on the four moments; the reveal's own two buttons; when it shows. The fusion is chosen from a chest
 // through the rules. Every expectation is read from the data, the state or the file as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { fusions, weapons } from '../../../src/data/index';
 import { partnerRelic } from '../../../src/sim/cards/pool';

@@ -3,6 +3,7 @@
 // carried file of this window's family, and a press of its control is the rules' input. The three whose fact
 // the app does not hold yet (the fusion's reveal, the safety after a revive, the notice of a land's rule) are
 // asked and answer null: they never stand in for the HUD.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import { settingNumber } from '../../src/data/index';
@@ -14,6 +15,9 @@ import { layoutMoments } from '../../src/ui/layouts';
 import showcase from '../../config/showcase.json';
 import { fallingModules } from '../ui/binders/run_screens_helpers';
 import { SEED, WINDOW_NAMES, composed, makeCore, pastDeathMoment } from './helpers';
+/** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
+const RIDING = ['hud', 'teach_captions'];
+
 
 const WINDOWS = WINDOW_NAMES.filter((name) => typeof (showcase.windows as Record<string, unknown>)[name] === 'object');
 const REVIVE = { extraReroll: false, chestRedraw: false, revive: true };
@@ -74,14 +78,15 @@ describe('the banner of the weapon found', () => {
       // The banner stays and then fades (game-plan/SCREENS-run.md l.927): the screen holds it through both.
       const stays = Math.round(settingNumber(STAYS) * stepHz()) + Math.round(settingNumber(FADES) * stepHz());
       let steps = 0;
-      while (core.screen().id !== 'hud' && steps < stays + stays) { core.step(); steps += 1; if (core.screen().id !== 'hud' && core.screen().id !== 'pause') expect(core.screen().id).toBe('found_banner'); }
-      expect(core.screen().id).toBe('hud');
+      while (!RIDING.includes(core.screen().id) && steps < stays + stays) { core.step(); steps += 1; if (!RIDING.includes(core.screen().id) && core.screen().id !== 'pause') expect(core.screen().id).toBe('found_banner'); }
+      // The banner gone, the ride stands with nothing over it but the ride's lesson, where its time has not run (src/ui/flow.ts).
+      expect(RIDING).toContain(core.screen().id);
       expect(core.state()!.clock.tick).toBe(stays);
     });
     it(`${window}: a level with no loan opens on the HUD`, () => {
       const core = makeCore(window);
       core.startRun(firstRideStart(), SEED, core.capRow());
-      expect(core.screen().id).toBe('hud');
+      expect(RIDING).toContain(core.screen().id);
     });
   }
 });

@@ -3,6 +3,7 @@
 // fill and the spent tool's dashed plate are drawn from the record's own numbers, read by name. The rows of this
 // file are made up (their colours and sizes are no number of the game); the size of a pt in each of the four
 // windows is read from src/data/ui/rules.json, and the committed register's own rows are read from its file.
+import './fit/limit-files';
 import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
