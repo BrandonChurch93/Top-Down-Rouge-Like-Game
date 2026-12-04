@@ -9,7 +9,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
-import { settingNumber } from '../../../src/data/index';
+import { settingNumber, type SettingName } from '../../../src/data/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { MAP_WALL, MAP_WALL_IDS, blankItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
@@ -340,7 +340,7 @@ describe('the map wall is IN the game: the switch', () => {
     // game-plan/BALANCE-feel.md l.307: the Walled Courtyard's gates stand "centred on its four walls", each
     // escape_gate_width_L wide. The gate is painted into the run by assets-src/walls-la1/make.py, whose facts
     // (make.json) are read here; `make.py --check` holds the pictures to those facts.
-    type Gate = { setting: string; x_l: number; x_r: number; piers: { side: string }[]; bars: number; shade_lines: number };
+    type Gate = { setting: SettingName; x_l: number; x_r: number; piers: { side: string }[]; bars: number; shade_lines: number };
     type Run = { gate?: Gate; scale: number; wall_px: [number, number] };
     const made = JSON.parse(readFileSync(join(ROOT, 'assets-src', WALLS_PART, 'make.json'), 'utf8')) as { px_per_L: number; run_left: Run; run_right: Run };
     for (const [name, run] of [['run_left', made.run_left], ['run_right', made.run_right]] as const) {
