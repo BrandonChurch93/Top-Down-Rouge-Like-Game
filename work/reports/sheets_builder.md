@@ -12,6 +12,53 @@
 8. `public/assets/` and `src/world/sheets/packs.json` are committed by me alone (two branches that pack the same sheet collide). For your own proof: `npm run art -- --out out/work/<you>/assets` (never committed) and your dev page calls `install<Group>()` and `enter(pack, '/out/work/<you>/assets/')`. `npm run art -- --check` is whole only on a WORLD rev.
 9. Not through the door: the interface kit (`public/assets/ui/`, its own script; my pack leaves alone a folder whose `pack.json` names its packer by a word).
 
+## WORLD 16 (cut 9:38 PM MT without MARKS 19, the lead's yes of 9:40 PM MT: the floor's mend a trial sooner; over the landed t36)
+
+Code and pictures: 39007fc5e21e9a18b48a97c622f66e0599053e9e (it holds the landed main 36e6bd111462ccba22b83b48fbf73dcf288da059, T36). Over it: this report.
+
+WHAT IT HOLDS over WORLD 15 rev 2 329ae1d9
+- FLOOR 11 1dfb95e8 (agent/world-floors; its code 5a7ebc89): the base frame of `assets-src/floor-la1/part.json` says `"repeat": true`. In the pack `public/assets/la1/pack.json` ALONE moves: sheet 1 (`la1-1.webp`, 1094x1094, 1,672,044 B, the same bytes) says `"repeat": true`, so the loader gives it the address mode `repeat` (WORLD 15 rev 2's three files). **A MEND NOT YET JUDGED** (the lead's word of 9:40 PM MT): three fresh readers are reading it by a rule written before they began; a plain line found sends it back to the floors' painter.
+- `tests/world/sheets/repeat.test.ts`, two tests more (8): each sheet a game's pack names `repeat` is one frame, the whole sheet, of a part that says the word, and no other sheet says it; the floor's base of LA1 is such a tile. RED FIRST, MEASURED: on the pack before FLOOR 11's, "expected [] to deeply equal [ 'la1 floor-la1/base' ]".
+- THE GIANTS' 5b2c5bc9 (agent/world-giants; its code 8b4757b6; it holds STATE 3 f7801f0d and replaces it): the Ogre's Charge run painted again (the keys `charge-strike-1` to `-4` with their edge and flash, part.json, four new originals in use), dev tools, proofs made again and shrunk, recipes, rows. The pack made anew by `npm run art`: `la1-0.webp` is 4096x4060 (it was 4096x4056), 12,139,850 B (was 12,115,908); `la1-1.webp` and `common` the same bytes. **36 px are left under the 4,096 a sheet may be high**: the next key that grows LA1 goes over; said to the lead. MEASURED at the join: the largest file it adds or changes is 2,988,410 B; no mp4 of its three parts is in the tree. Its painter's whole run was not of the packed tree (one red there: held.test.ts, the pack older than the keys); mine is.
+- KIT 15 8cee5f52 (agent/world-kit; it holds d82ffb6c, 935257de and db34083e, the proofs of O238 and O500): Defeat's cut B as two pieces, `kit/art.defeat.knight.sword.png` (410x194) and `kit/art.defeat.knight.png` (410x141), a WORKING picture, NOT APPROVED (registered so by the kit). Register and pack made anew by `npm run kit`: 187 parts on 176 pictures, 6 by code, 1 lacking, 180 files, 23,295,454 B (WORLD 15: 185, 174, 178 files, 23,021,707 B). `asked_by` stays in the register.
+- THE SCREENS' 69ef419d (agent/screens; code 3c67e654): eight layouts of remap_keys name `cap.trigger.wide`. Merged because a layout is a source of the register; MEASURED: it moves no byte of the register (on a scratch of 329ae1d9 with it, and here: `ui_kit.mjs --check` whole, `npm run kit` moves no file).
+- Dev: `src/world/sheets/dev/tell.mjs` and `tell.ts` say why a search gave up (the run over, the step cap, or the clock) and how many bodies of the teller's form were seen.
+
+WHAT MOVED UNDER public/ over WORLD 15 rev 2 (MEASURED by `git diff --stat 329ae1d9 39007fc5 -- public`): six files: `la1/la1-0.webp` (12,115,908 to 12,139,850 B), `la1/pack.json`, `ui/kit/art.defeat.knight.png` (new, 113,126 B), `ui/kit/art.defeat.knight.sword.png` (new, 156,630 B), `ui/kit/register.json`, `ui/pack.json`.
+The largest file under public/, and the largest this rev adds or changes anywhere: `la1/la1-0.webp`, 12,139,850 B. The next: the giants' `Giant Boar Raider kept keys beside the approved EN3 giant - 4620x3820.jpg`, 2,988,410 B. No file of 3 MB or more is added; no film.
+
+MEASURED on 39007fc5 (9:55 to 10:22 PM MT, niced, nothing beside it)
+- `npm test` exit 0: 780 files passed of 780; 11,808 tests: 11,747 passed, 1 expected fail, 51 skipped, 9 todo; 1,322 s. tsc 0 (inside npm test).
+- `npm run build` exit 0: dist 3,485 files, 99,149,099 B. `tests/doorways/picture-memory-check.mjs` PASS (the sideways phone peaks at 208.9 MB under 300 MB).
+- Before the run, on the same files: `npm run art -- --check` whole; `node pipeline/art/ui_kit.mjs --check` whole; `node src/app/doorways/picture-memory.mjs --check` PASS; tests/doorways/rights.test.ts and tests/tools/marks.test.ts 60 passed.
+- The pack: 27 parts, 2 packs, 3 sheets, 1,158 frames, 16,672,610 B (WORLD 15: 16,648,668; la1 1,021 frames, 13,811,894 B, 71,306,384 B once loaded); items 54 files, 3,386,868 B.
+- FIRST LOAD, unchanged: 2,915,755 B (common/pack.json 55,039; common-0.webp 2,860,716).
+- The ledger made anew: 233 pictures, peak 218.0 MB of the plan's 300 MB (the base 139.6 MB, the menus' kept bytes 7.1 MB, LA1 71.3 MB; the menus 54 pictures, 27.1 MB) (WORLD 15: 231 pictures, 217.4 MB).
+- `npm run marks` PASS 388 pictures. held.test.ts green on the committed files (inside the whole run).
+
+THE FLOOR'S STILL, LOOKED AT (MEASURED): the level through the door at the upright phone, seed 20261202, tick 7200, on 329ae1d9 and with FLOOR 11 (`node src/world/sheets/dev/painted.mjs --door --at 120 --window phoneUpright`): 3,776 pixels of 3,013,524 differ, every one on a join of the tile (rows 351, 1422, 2492; column 128), by at most 16 of 255 (row 351: 947 pixels, 2.3 in the mean). At 800 percent I see no line at either join, before or after; the mend is under what my eye finds at this window. Beside the approved LA1 the floor reads as its meadow in its colours; the ruins of the approved picture are not the floor's. The proof: `pipeline/art/proof/Dusk Knight - Floor LA1 base as one repeating picture, the joins before and after at 800 percent beside the approved LA1 - 2333x2068.jpg` (1,315,254 B). NOT LOOKED AT by me: the other three windows; a zoom other than the level's own; the floors' painter's own sheet says what its readers saw.
+
+THE ROWS OF OWED 40, 2.1
+- O363 / O303 (the tell through the door; Q1's part of BUILD-24, the painted keys): the Boar Raider's Hook in the other three windows, MEASURED on 51da18eb (`node src/world/sheets/dev/tell.mjs --what "Boar Raider" --window <w>`, seed 20261202, the page's own ride): iPad tick 1270 (`--skip 1`; the first moment, tick 1136, had the knight's banner over the teller), upright phone tick 1085, sideways phone tick 373. In each the teller's item says state `tell`, card `Hook, Swarmer`, and its painter laid `body-la1-boar-raider/windup-2` with its edge, beside a walker's `move` frame. The three looks at 400 percent are in `pipeline/art/proof/`; the three stills (PNG, 7.2 to 7.4 MB each) are not committed.
+- O363 / O663, an elite's tell: NOT FOUND, and the cause MEASURED: `--teller elite --to 3600` at the wide window: the page's own ride (a slow round, no hand on it) is over at tick 11701 (195.0 s, end `runOver`); one body of form elite was seen at the looks and none said `tell` beside a walker, both whole in the window. A second ride with looser framing (`--clear 1 --share 0.2 --stride 2`) was stopped by me for the whole run, with nothing found. What it needs: the tool riding a stored ride that lives (the kit's `tests/world/kit/field_stills.mjs` names an elite Boar Raider at step 12116 and an elite Gargoyle Hound at step 24350 of the judged ride of the wide window, STATED by its file names). NOT BUILT.
+- O663, the Captain: the tool wants two of a kind and the Captain is one alone. NOT RUN. A tell of a card that lays a mark: NOT RUN.
+- O663, the plain key `reduceMotion`: on main since fc03d98d (`tests/world/sheets/door.test.ts` l.36). The `hold` of the kit's pictures: in the ledger since PACKS b0e53427 on main 5c18b0b9 (the menus' kept bytes, 7.1 MB).
+- O561, O618 (WORLD 7 and WORLD 8, built): both on main (WORLD 9 13f452fb holds them; MEASURED by the map's own row). Nothing of mine is open in them that is not named above.
+
+TIME-LIMIT REDS, by the rule (run again alone, both times): at the join of the giants' 5b2c5bc9, `npx vitest run tests/world tests/doorways` beside a fetch loop of mine: 2 failed of 967 in `tests/world/kit/ui_kit.test.ts` ("gives the same bytes from the same sources" 5,717 ms; "holds what lies in public/assets/ui/ ..." 6,048 ms). Alone: 22 passed of 22 (1,239 ms and 1,369 ms). No expect was loosened.
+
+A RUN STOPPED: the whole run begun 9:38 PM MT on 08b74f22 was stopped by me at 9:44 PM MT on the lead's word (a rev listed after a landing holds the landed main); no count of it is used.
+
+FAULTS FOUND, not mine to mend, named
+- The kit's `Dusk Knight - Defeat art, the four windows, cuts as drawn, no take - 4492x2344.png`, 5,398,326 B, twice (assets-src/ui-kit/proof/ and references/working/): a sheet of four windows as PNG, over the 3 MB of a proof sheet. It came with the kit's 7d73579c in WORLD 15 and I did not catch it there. The kit's painter's to make JPEG.
+- Over 3 MB under assets-src/body-la1-*, MEASURED by `find` on 39007fc5: one file, the bodies' painter's film `assets-src/body-la1-gargoyle-hound/proof/Dusk Knight - Gargoyle Hound and Boar Raider in the level wide with their attacks 5 seconds - 1920x1080.mp4`, 9,847,331 B (on main). The giants' three of its mail of 8:39 PM MT are under 3 MB since 5b2c5bc9.
+- The lead's word of 10:06 PM MT: the Defeat art's sheet is ACCEPTED for t37 as it is; the kit's painter takes it out in its next rev.
+- The rider's f0f4562f and 1222736e (the lead's word of 10:15 PM MT) are in no tree of mine (MEASURED: neither object is in my store).
+
+TAKES: none. PICKS: none new.
+
+NOT DONE: MARKS 19 and the kit's plate.row (WORLD 17); a look of mine at the Ogre's new Charge keys in the level (its painter's sheets are its proof; I packed them and ran the tests); the app's icon by LR159 (through the kit's painter); the elite's and the Captain's tells (above).
+
 ## WORLD 15 rev 2 (the lead's yes of 8:28 PM MT: WORLD 15 c3de8df6 and the floors' repeat, a trial sooner, for t37)
 
 Code and tests: 55be8b82a4065e24dfc76e8c5762ea6c60fc9894 (87aa8b7e the repeat, over c3de8df6; 55be8b82 the merge of main 7a5b39ce, records). Over it: the merge of main 55509eee (records: kit/CLOCK.json, kit/PROGRESS.md, work/lead/ledger-dec3.txt, work/manager/BUILD-36B.md) and this report.
