@@ -31,6 +31,17 @@ export const STRIDES = 4;
 export const WALK_STRIDE = (DATA.number('speed_walk') * DATA.number('knight_ride_speed_L_s')) / DATA.stepHz;
 /** The grain the lattice of the knight's places is laid by (the manager's "a lattice of 1 L"). */
 export const GRAIN_L = 1;
+/**
+ * The whole lattice of every other land is asked for by STILL_KNIGHT=all, run alone on a hand-in and named
+ * there with its counts (the lead's order of Dec 4, 2026, 1:01 PM MT: the two scans of the other lands
+ * together under 120 s in a whole run, "the full lattice behind a flag"). Without it those two files ride
+ * a thinner lattice, laid by the grains below.
+ */
+export const ALL = process.env['STILL_KNIGHT'] === 'all';
+/** The grain of the thinner lattice of an open field, in L: the test's own, no number of the game. */
+export const THIN_OPEN_L = 3;
+/** The grain of the thinner lattice along a map's walls, in L: the test's own, no number of the game. */
+export const THIN_WALL_L = 4;
 /** How many whole loops a fight is ridden from each place: the test's own count, no number of the game. */
 export const LOOPS = 3;
 /** The land of the measure (the manager's "for each role of land 1 and its giants"). */
@@ -158,15 +169,16 @@ export function still(w: Field, knight: Vec, recast?: (f: BossFixture) => void):
 }
 
 /**
- * The lattice of the knight's places on a field: every GRAIN_L from his edge on a wall; an open way is cut at
- * a ring's width each side of the start. With a band: only the places whose body's edge is within it of a wall.
+ * The lattice of the knight's places on a field: every `grain` from his edge on a wall, and his edge on the
+ * far wall; an open way is cut at a ring's width each side of the start. With a band: only the places whose
+ * body's edge is within it of a wall.
  */
-export function lattice(b: Bounds | null, band: number = Infinity): Vec[] {
+export function lattice(b: Bounds | null, band: number = Infinity, grain: number = GRAIN_L): Vec[] {
   const span = (lo: number | null, hi: number | null): number[] => {
     const from = lo === null ? -RING : lo + BODY;
     const to = hi === null ? RING : hi - BODY;
     const out: number[] = [];
-    for (let v = from; v < to; v += GRAIN_L) out.push(v);
+    for (let v = from; v < to; v += grain) out.push(v);
     out.push(to);
     return out;
   };
@@ -209,8 +221,8 @@ export function measure(w: Field, places: readonly Vec[]): Tally {
   return tally;
 }
 
-export const say = (w: Field, t: Tally): string =>
-  `READING the knight who stands still, ${w.shape} (${w.level} fight ${w.fight}, ${w.what}, a lattice of ${GRAIN_L} L, ${LOOPS} loops a place): ${t.places} places; `
+export const say = (w: Field, t: Tally, grain: number = GRAIN_L): string =>
+  `READING the knight who stands still, ${w.shape} (${w.level} fight ${w.fight}, ${w.what}, a lattice of ${grain} L, ${LOOPS} loops a place): ${t.places} places; `
   + `with a loop in which nothing was told ${t.bare}${t.mute > 0 ? ` (in no loop at all ${t.mute})` : ''}; tells without their counted way out ${t.faults}; `
   + `the longest time between two attacks ${t.idleS.toFixed(2)} s${t.at ? ` (the knight at (${t.at.x.toFixed(2)}, ${t.at.y.toFixed(2)}))` : ''}; `
   + `places where the game's shove or a hit moved him ${t.moved}, ${t.farthest.toFixed(2)} L at the most`;
