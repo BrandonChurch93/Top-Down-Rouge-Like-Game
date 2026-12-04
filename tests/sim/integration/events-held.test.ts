@@ -23,7 +23,7 @@ const started = (kind: string): SimEventBody => ({ type: 'eventStarted', kind })
 const notHeld = (kind: string, why: NotHeldWhy): SimEventBody => ({ type: 'eventNotHeld', kind, why });
 const [NO_PLACE, WALLED] = [NOT_HELD_WHYS.find((w) => w === 'noPlace')!, NOT_HELD_WHYS.find((w) => w === 'walled')!];
 /** The third why (the manager's BUILD-47 (b)): the window closed with no room under the event's cap for one body of it. */
-const NO_ROOM = NOT_HELD_WHYS.find((w) => (w as string) === 'noRoom')!;
+const NO_ROOM = NOT_HELD_WHYS.find((w) => w === 'noRoom')!;
 
 describe('the bed reads a ride\'s field events: started, and not held by kind and why', () => {
   it('counts each by its kind, and a not held by its why', () => {
