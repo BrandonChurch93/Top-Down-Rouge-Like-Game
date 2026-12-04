@@ -77,6 +77,7 @@ vi.mock('../../../src/sim/boss/marksman-la3', (load) => watch.file('marksman-la3
 vi.mock('../../../src/sim/boss/bombardier-la2', (load) => watch.file('bombardier-la2.ts', load as Load));
 vi.mock('../../../src/sim/boss/bombardier-la3', (load) => watch.file('bombardier-la3.ts', load as Load));
 vi.mock('../../../src/sim/boss/marksman-la6', (load) => watch.file('marksman-la6.ts', load as Load));
+vi.mock('../../../src/sim/boss/marksman-la7', (load) => watch.file('marksman-la7.ts', load as Load));
 vi.mock('../../../src/sim/boss/marksman-la8', (load) => watch.file('marksman-la8.ts', load as Load));
 vi.mock('../../../src/sim/boss/bombardier-la7', (load) => watch.file('bombardier-la7.ts', load as Load));
 vi.mock('../../../src/sim/boss/bombardier-la8', (load) => watch.file('bombardier-la8.ts', load as Load));
@@ -88,6 +89,7 @@ for (const role of ['skylord', 'warlord', 'runner']) for (let land = 1; land <= 
 WATCHED.push('marksman-la1.ts', 'bombardier-la1.ts');
 WATCHED.push('marksman-la2.ts', 'marksman-la3.ts', 'bombardier-la2.ts', 'bombardier-la3.ts');
 WATCHED.push('marksman-la6.ts', 'marksman-la8.ts', 'bombardier-la7.ts', 'bombardier-la8.ts');
+WATCHED.push('marksman-la7.ts');
 
 /**
  * THE CARDS HELD by the Marksman and the Bombardier, file by file, by the maker rolesOn calls (the lead's
@@ -98,6 +100,7 @@ const MAKER: Record<string, string> = {
   'marksman-la2.ts': 'thornStakes',
   'marksman-la3.ts': 'acidBackwash',
   'marksman-la6.ts': 'slagFusedGroove',
+  'marksman-la7.ts': 'followHerThrough',
   'marksman-la8.ts': 'fixedAngles',
   'bombardier-la1.ts': 'holdStill',
   'bombardier-la2.ts': 'backdraftBloom',

@@ -31,6 +31,7 @@ import { crankWind } from './marksman-la1';
 import { thornStakes } from './marksman-la2';
 import { acidBackwash } from './marksman-la3';
 import { slagFusedGroove } from './marksman-la6';
+import { followHerThrough } from './marksman-la7';
 import { fixedAngles } from './marksman-la8';
 import type { Frame, Role, RoleName } from './role';
 import { runner } from './runner';
@@ -67,7 +68,7 @@ export function rolesOn(frame: Frame): Partial<Record<RoleName, Role>> {
     Skylord: skylord(frame, [stoneOnStone(), bareWingVolley(), feedingReach(), buckTheDowndraft(), interruptibleFrostBreath(), shatterTheHotSlab(), lostInTheDust(), keepTheHead()]),
     Warlord: warlord(frame, [strikeTheStandard(), brokenHuntCount(), emptyBankClapper(), outriderFork(), platformCrew(), emptyTheBanner(), betweenTheStilts(), breakTheSquare()]),
     Runner: runner(frame, [headOff(), brambleCutoff(), committedLanding(), sandPlungeCollapse(), cutLoose(), moltenTrail(), pinTheShadow(), rails()]),
-    Marksman: marksman(frame, [crankWind(), thornStakes(), acidBackwash(), slagFusedGroove(), fixedAngles()]),
+    Marksman: marksman(frame, [crankWind(), thornStakes(), acidBackwash(), slagFusedGroove(), followHerThrough(), fixedAngles()]),
     Bombardier: bombardier(frame, [holdStill(), backdraftBloom(), falseMoorings(), trampleTheBuds(frame), snagTheChain()]),
   };
 }
