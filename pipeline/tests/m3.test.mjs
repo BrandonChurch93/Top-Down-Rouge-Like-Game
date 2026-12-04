@@ -47,7 +47,9 @@ test('M3 fixture check_feel.py: the data holds every setting of the section 8 ta
   const fx = planFixtures().check_feel, S = loadData('settings.json'), P = loadData('provenance/settings.json');
   const names = Object.keys(fx);
   assert.ok(names.length > 0);
-  const bad = names.filter((n) => !(S[n] && ((P[n].file.endsWith('BALANCE-feel.md') && S[n].raw === fx[n]) || (P[n].also ?? []).some((o) => o.file.endsWith('BALANCE-feel.md') && o.raw === fx[n]))));
+  // the plan's text of a setting a line of pipeline/OVERRIDES.tsv changes is the one the line's record keeps
+  const planRaw = (n) => P[n].overridden?.plan_value ?? S[n].raw;
+  const bad = names.filter((n) => !(S[n] && ((P[n].file.endsWith('BALANCE-feel.md') && planRaw(n) === fx[n]) || (P[n].also ?? []).some((o) => o.file.endsWith('BALANCE-feel.md') && o.raw === fx[n]))));
   assert.deepEqual(bad, []);
   console.log(`check_feel.py reads ${names.length} settings; the data holds ${names.length - bad.length} of them with the same text`);
 });

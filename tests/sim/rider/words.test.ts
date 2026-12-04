@@ -4,12 +4,16 @@
 // a cast). A test a word and more, and one in which a slow patch slows and does not hurt. No expected
 // number is typed: the times are the safety's (safety_after_hit_s) and sums of it, the shares are halves,
 // and what he would do with no word is ridden or struck beside him.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { HAZARD_EFFECTS, STEER_GRID, hashState, makeFixture, ticksOf } from '../../../src/sim/contract/index';
 import type { Fixture, Hazard, Shape } from '../../../src/sim/contract/index';
 import { classDamage, rider } from '../../../src/sim/rider/index';
 import { hazard } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const TWO = 1 + 1;
 const SAFETY = ticksOf(settingNumber('safety_after_hit_s'));
