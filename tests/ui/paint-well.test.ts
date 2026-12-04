@@ -35,6 +35,13 @@ const BOX: Rect = { x: 100, y: 60, width: 600, height: 20 };
 const IN: Rect = { x: 110, y: 64, width: 200, height: 10 };
 const track = (part: string): Piece => ({ part, pt: 1 });
 
+/**
+ * The time limit of the test here that reads the pack's pictures, in ms: its own, by name (the lead's rule of
+ * Dec 4, 2026, 1:22 AM MT: at least 60,000 for a test that reads a pack or decodes pictures). A number of the
+ * test's patience, none of the game's.
+ */
+const PICTURES_LIMIT_MS = 60_000;
+
 describe('the shape of a track\'s well in the register', () => {
   it('is read with the row, loaded with the pack, and laid as the track is laid, its own picture in the track\'s place', () => {
     expect(read.faults).toEqual([]);
@@ -85,7 +92,7 @@ describe('the shape of a track\'s well in the register', () => {
       sized += 1;
     }
     console.log(`well shape: ${sized} of ${shaped.length} shapes' pictures read, each the size of its track's picture (turned: ${shaped.filter(([, row]) => row.turned === true).map(([name]) => name).join(', ') || 'none'})`);
-  });
+  }, PICTURES_LIMIT_MS);
 });
 
 describe('the painter shows a fill only inside its track\'s well', () => {

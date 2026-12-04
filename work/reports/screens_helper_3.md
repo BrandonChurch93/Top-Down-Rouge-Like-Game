@@ -2,6 +2,26 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE CANDIDATE FOR t38 IS NOW 504581f90: ITS WHOLE RUN ON THE UNION WITH trial/t37 (Dec 4, 2026, 12:50 AM MT)
+
+The candidate: code 504581f90eb8 (57fcd618f + a merge of origin/agent/screens 1398d32cb + O83's two commits);
+it takes the place of 57fcd618f. Not yet over the landed t37 (no landing mail yet).
+MEASURED on the scratch union 60d149308dc988f082f3a505a840cb4ef016abe6 = trial/t37
+8bfbdb14d115e61cd6af693e800b2eae98264f90 merged with 504581f90 (no conflict; never pushed, never handed in):
+- the whole `npm test`, 12:24:28 to 12:46:32 AM MT, niced, alone of mine: exit 0; 809 files passed, 0 failed;
+  12,127 passed, 1 expected fail, 51 skipped, 9 todo. tsc is of that run.
+- build 0 (3,485 files, 99,158,064 bytes); hostcheck PASS.
+- tests/ui with the newest kit laid over (`public/assets/ui` whole of origin/agent/world-sheets 74fc9f47e),
+  12:46:57 to 12:48:50 AM MT: 108 files, 1,216 passed, 2 skipped, exit 0.
+The run before it, on 9e6bbe6a0 (trial/t37 + 614ab9a7f, the code 57fcd618f): 807 files, 12,110 passed (the
+section of 12:00 AM MT). The 2 files and 17 tests more are the screens' 1398d32cb and O83.
+What of the candidate is mine and not on trial/t37, by path: `src/ui/paint.ts`, `src/ui/line-break.ts`,
+`src/ui/line-break-rules.json` (ended), `src/ui/binders/teach_captions.ts`, `tests/ui/paint-treatment.test.ts`,
+`tests/ui/paint-well.test.ts`, `tests/ui/line-break.test.ts`, `tests/ui/breaks/record-lines.py`,
+`tests/ui/binders/teach_captions.test.ts`, this report. None is an owed list, the picture memory's ledger, a
+stored ride, a table by path or the record. The other paths that differ from the trial are the screens' own
+(G's and G2's, through the merge).
+
 ## O83: THE RIDE'S LESSON STANDS ON THE BUILD'S OWN FILE OF THE DEVICE (Dec 4, 2026, 12:26 AM MT)
 
 Code 504581f90 (red f15418bd2), over a merge of origin/agent/screens 1398d32cb (66aead5f6: G2's 15 laid files
