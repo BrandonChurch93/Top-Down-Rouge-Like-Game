@@ -3,6 +3,162 @@
 Newest on top. Times in Mountain Time. MEASURED means I ran it and read the output; STATED means a line of
 the plan or of a mail; UNKNOWN means neither.
 
+## Rev 23, LORD LANES IN THEIR CARD, THEIR RECTANGLE IN THE MARK, THE FRAME TAKES A BOX, lordProps, branch agent/lords 13c6c830 (the code; this section is the commit above it), Dec 3, 2026, 6:14 PM MT
+
+A RULE MOVER, narrowly (item 3): a lane or a wake that the wall cuts shorter than it is wide, and a lane of
+no length. Every lane at least as long as it is wide is laid and hurts as before, point for point. Items 4
+and 5 move no rule: a mark is the paint's, and no lord lays a box. The state of a lord's lane hazard now
+holds a mark, so the state's hash of a lord's fight is another than before; no stored ride holds a lord.
+
+THE ORDERS: the mapper's O773 (4:49 PM MT); the lead's mails of 5:01 PM (BUILD-36: "Where a shape that HURTS
+reaches beyond its card it is a fault and is mended first in your next rev, red test first"), 5:05 PM (the
+named limit) and 5:27 PM MT (the box readers' table is ruled: the STAND-IN, the card's rectangle in the
+mark, ownShape, lay's type, the lines that know a lane by its kind).
+
+WHAT IT HOLDS (five commits above LORD 22's report 990fb499: ad20e074, f368de05, the merge of main
+67a9685c, b314bfbe, 13c6c830):
+1. O773, seam.ts `lordProps(fight: BossFight | null): readonly LordProp[]`, exported from the folder's
+   index: the fight's own list of props as it stands at the call, the same list `lordView` hands as
+   `props`; one frozen empty list where there is no fight or the fight is no lord's. Nothing is built: no
+   data asked, no view, no array. A card may hand the fight a new list on a later tick, so a reader asks
+   again each picture and keeps none. tests/sim/boss/lords/props-reader.test.ts (7 tests).
+2. THE NAMED LIMITS (tests only, no expect moved): archon-cards.test.ts "R3 ... where the nearer axis" has
+   `BY_HAND_MS = 60_000` with its ground in a comment (it walks a lattice of the ring by hand: 4,267 ms
+   alone, MEASURED); ride-suite.ts gives `RIDE_MS` to the ten tests that ask for the ride and named none
+   (asked for alone by -t, any of them rides the whole fight itself). THE TESTS OF THIS FOLDER AT 2,500 MS
+   OR MORE ALONE (MEASURED, vitest's json of the folder, /tmp/l23_lords.json): 17, all now with a named
+   limit: the eight rides' "the warning is the lord's ..." 4,658 to 8,128 ms and "the same seed rides to the
+   same state" 3,827 to 6,543 ms (the slowest of each ride-la8-10), and the archon's R3 4,267 ms. No new
+   test of this rev is among them (in the whole run: lane-marks 603 ms, props-reader 531 ms, shapes 166 ms
+   and lane-ends 129 ms a file).
+3. BUILD-36, geometry.ts `lane` and `head`, baron.ts B4 (red first). THE FAULT, MEASURED by a probe that
+   wrapped every call of lane and head through rides of lands 1 to 4 (/tmp/zz_lanes.out): no lane and no
+   front reached past an end or a side of its card, but for `lane` with a stretch shorter than its width
+   (seen: V4 Last Gate with Vane at the wall): the capsule kept half the width as its round and so reached
+   up to half a width past the run's end, in the tell. By reading, the same form in B4's wake pieces and
+   in a Pharaoh's beam cut shorter than it is wide (pharaoh.ts `clip` keeps any length above its edge).
+   THE MEND: `lane` is the lane's front at its whole depth (`head`): from one width up the capsule along
+   the lane, as before; a shorter stretch is a capsule ACROSS the lane, as round as the stretch is long:
+   it reaches past neither end and is told as wide as its front hurts ("a capsule as wide as the lane,
+   drawn in at both ends", the lead, 5:27 PM). My first mend (b314bfbe) told a circle as round as the
+   stretch is long, which is narrower than the front that hurts; a red test of mine found it and
+   13c6c830 replaces it. B4: a wake shorter than it is wide is one such stretch along the wake's heading at
+   its middle. A lane of no length, and a front of no depth, is one place with no width (PICK 1).
+4. THE STAND-IN AND THE MARK (the lead, 5:27 PM, rule 1). What hurts, what is told and what the way out
+   asks stays the capsule; the card's rectangle rides in `Hazard.mark` as the contract's box, under the
+   family the card's Tell names, shown from the tick of the tell, never a preview. frame.ts `layLane`
+   (lane + mark) and `printLane`; geometry.ts `laneBox` (the rectangle from a point along an aim) and
+   `boxRound` (the least box along an aim that holds given capsules). The twelve lane cards of lands 1 to 4
+   and their families, each by its Tell's words in ENEMIES-lords.md:
+   V2 l.75 "Charge lane" lane; V3 l.86 "Stampede lane silhouette" stampede (each row); V4 l.97 "Charge
+   lane" lane; W1 l.142 "Charge lane" lane (the strip and each tip its own rectangle); W5 l.186 "Bolt
+   line" boltLine; W6 l.197 "Fissure strips" fissure (the two branches; the knot is a round and has no
+   mark); B4 l.253 "Stampede lanes" stampede (each straight piece, PICK 2); B6 l.275 "Bolt segments
+   forming a T" boltLine (the stem; each arm the box that holds it, the two together the crossbar's own
+   rectangle); D1 l.298, D5 l.342, D7 l.364 "Bolt lines" boltLine (each beam as the rim clips it); D2
+   l.309 "Stampede bank" stampede.
+   The mark is set at the tell and stays the lane's whole rectangle while a moving front hurts; the scene
+   cuts a live lane or stampede behind what hurts by itself (STATED, read in footprint.ts, CUT_BEHIND). B4 alone moves a mark: while a piece carries the front its
+   box holds the piece and the front (the front is as deep as a piece is long and lies along the curve).
+   A box is worked from the aim itself and not from its two ends: a lord against the wall locks a run of
+   float dust (W1's fork, MEASURED 2.4e-15 L in a ride of land 2), where the difference of two places has
+   lost the aim and a box from them lay askew (found red by lane-marks, mended before the first commit).
+5. THE FRAME TAKES A BOX (the table's rows, red first). geometry.ts `ownShape` hands a box on as the box
+   it is (it threw); frame.ts `lay` takes an AnyShape (it took a Shape), so a box can be laid and checked;
+   seam.ts `LordProp.shape` is any shape of the contract (`PropShape`: AnyShape field for field, the box
+   written out as a plain type because the fight's bag is a JsonObject and the contract's BoxShape is an
+   interface); frame.ts `standProp` lays a solid prop that is a box as the capsule in it (PICK 3).
+   NO LORD LAYS A BOX AS WHAT HURTS, by the lead's rule 1.
+6. THE LINES THAT KNOW A LANE BY kind === 'capsule' (the table's list), mine:
+   - src/sim/enemies/ridges.ts l.93 `ridgeSolid` and l.157 `ridgeOf` (they throw on another kind). A box
+     can never reach them: both are called at one place, the rule's own `tick` (l.338, l.339), for a hazard
+     whose `own.hand` is the ridge's, and the one maker of such a hazard is the rule's own `ended`, which
+     lays `shapeOf(ridge)`, a capsule, and no hand changes that shape after (MEASURED by rg on this tree:
+     no other caller in src; tests call them with the rule's own hazards and once with a round to see the
+     throw). The ridge hurts nobody (raw 0, effect solid) and what it raises is the contract's SolidShape,
+     which holds no box. The throw stays as the loud word if that ever changes. No line moved; the branch
+     agent/landrule-ridges is as it was (3b3e5d9e).
+   - src/sim/enemies/shards.ts: no line reads a shape's kind (rg).
+   - src/sim/boss/lords, lands 1 to 4: the one line is frame.ts `standProp`, which now takes both kinds.
+     The files of lands 5 to 8 are the second lords' agent's.
+- tests/sim/boss/lords/lane-ends.test.ts (new, 5 tests): laneBox and boxRound from float dust to a width at
+  16 aims (the long side along the aim however short); head with no depth; `lane` at 25 lengths from none
+  to three widths and 16 aims (inside its stretch end to end, as wide as the card at every length but none,
+  its front at five places no longer and no wider than what was told; from one width up as before); V4
+  with Vane half a lane's width short of the wall, from the tell through the strike, with its mark; B4 with
+  the Baron against the wall, from the tell through the strike, with its marks and the short wake's heading.
+- tests/sim/boss/lords/lane-marks.test.ts (new, 4 tests, a land each): three rides round the lord through
+  every phase, 2,500 ticks a phase; at every tick every capsule of the twelve cards carries a mark of the
+  family the plan's Tell names (read from the plan by plan-lords.ts), a box, no preview, shown by then;
+  the capsule lies wholly inside the box; a told lane at least as long as wide is the whole rectangle with
+  its corners short. Every card is seen told, hurting and told whole (MEASURED, the test's own output in
+  the whole run, hazard ticks: the fewest hurting 22, V3 Pike Wall; the most told 19,768, B4's pieces).
+- tests/sim/boss/lords/shapes.test.ts (10 tests): ownShape hands the box on; lay lays a box and the way out
+  reads it; standProp lays a long box and a short one as the capsule in it.
+
+RED FIRST (MEASURED before each mend, the tests as first written): lane-ends 3 of 3 (1.5 L past the end
+at length 0; a round of 1.5 in a run of 0.75; a wake's piece 1.15 round in 0.688), then 4 of 5 before the
+second mend (the circle told narrower than its front); lane-marks 4 of 4 ("no mark"), then land 2 red on
+the askew box of dust; shapes: the hand-on red (ownShape threw), `lay` and `standProp` refused by tsc.
+RED CONTROLS, by hand, each fault put in alone and taken out, the tree clean after (MEASURED, both lists
+run again on this tree after the whole run): O773, /tmp/faults_l23.py, 6 of 6 red (a copy of the list a
+call; a new or an unfrozen empty list; any fight's bag read; the data asked for; always the empty list).
+Lanes, marks and the box, /tmp/faults_l23d.py, 32 of 32 red: the old lane, the circle, a lane a hair
+longer, a front of no depth a line, B4's short piece three ways, laneBox twice, the box from two ends,
+boxRound without the round ends, ownShape's throw, the mark as a preview, a tick late and missing,
+standProp three ways, and the family or the box of each of the twelve cards wrong. One more, B4's front
+half again as deep, is green on this rev's three files and red on the older baron-cards.test.ts (run
+with it): the front's depth is that file's to hold.
+
+PICKS OF THIS REV (3):
+1. geometry.ts `lane` and `head` (ENEMIES-lords.md l.28 "a band or lane by full width"; types.ts, BoxShape,
+   "a box of no length is its middle alone"): a lane of no length is its start alone and a front of no
+   depth one place, with no width. Before, a lane of no length was a round of half its width and a front
+   of no depth a line across the lane. To undo: one line each.
+2. baron.ts B4 (l.253 "Two curved Undertow Stampede lanes"; the contract's box is straight): the paint of
+   a curved wake is a box a straight piece, along the piece, the wake's width across, holding the piece
+   end to end, and the front while the piece carries it. To undo: one mark a wake once the contract holds
+   a curved lane.
+3. frame.ts `standProp` (types.ts, SolidShape holds a circle and a capsule; l.28): a solid prop that is a
+   box is laid with the field as the capsule in it. No lord stands a box today.
+
+KNOWN OF THE STAND-IN (STATED, by the arithmetic of two capsules; no ride measures it): a moving front as
+wide as its lane hurts inside the card's rectangle, but at the lane's start and at its far end it reaches
+into the four short corners of the told capsule: by 0.41 of half the difference of the lane's width and
+the front's depth, so at the most 0.21 of the lane's width for the thinnest front. The paint shows it
+(the box holds it); the way out asks the told capsule and so does not know that corner. It ends with the
+box as what hurts, when the lead rules so. Seven cards have a moving front (V2, V4, W1, W5, W6, B4, D2).
+KNOWN, as before this rev: a lord held against the wall still plays a run of float dust (W1, V4): a tell
+and one tick of a front with no reach to speak of. Not moved here.
+
+RULE MOVER, what moves: `lane` for a stretch shorter than its width (V4 and W1 by the wall, a beam the rim
+clips short, B4's short wake) and for no length; `head` for no depth. The stored rides are of LA1.1 and
+hold no lord: their replay tests passed in the whole run (MEASURED, below). src/data/MANIFEST.json not
+moved.
+
+FOR OTHER HANDS:
+- scene: `lordProps(fight)`; a prop's shape may be a box (no lord lays one today); the lanes of lords 1
+  to 4 carry marks of the kinds lane, stampede, boltLine and fissure. What hurts under a live mark: V2,
+  V4, W1, W5, W6, D2 and B4 a moving front; V3, B6, D1, D5, D7 the whole lane. A lord's hazards are all
+  `once`, so a live boltLine of his is ground AND a shot in the scene's lists (footprint.ts
+  GROUND_AND_SHOT), and its Hazard.shape is no swept shot: the scene's to look at.
+- the second lords' agent: `lane` changed for a stretch shorter than its width; `layLane`, `printLane`,
+  `laneBox`, `boxRound` are there for the lanes of lands 5 to 8, which carry no mark yet; `lay` takes an
+  AnyShape; one const and one trailing argument added to its archon-cards.test.ts by the lead's order.
+
+NOT DONE: the marks of lands 5 to 8 (the second lords' agent's files). Sand Ridges 5 (`spent` in
+ridges.ts) waits for ENEMIES 25 on main. agent/landrule-ridges is still on the main before fc03d98d.
+O397 waits for names in the data.
+
+MEASURED, on 13c6c830 (it holds main fc03d98d), this machine, niced, alone, started 5:52 PM MT:
+- npm test: exit 0. plan-values --check equal; tsc --noEmit clean; vitest 714 files passed, 0 failed;
+  10,899 tests passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (10,959); 1,132.63 s. The replay
+  tests of the stored rides passed in it (run-away, run-wide, run-wide-block, run-wall).
+- npm run build: exit 0; the tree clean after.
+- git merge-tree --write-tree HEAD origin/main (fc03d98d, an ancestor): da13c502, HEAD's own tree.
+- earlier, on the t34 scratch with ad20e074 alone (O773): 712 files, 10,888 passed, 0 failed.
+STATED: no trial in a fresh clone by me.
+
 ## Rev 22, LORD ELITES AT THE WARNING and the box of no length, branch agent/lords 535c3317 (the code; this section is the commit above it), Dec 3, 2026, 4:55 PM MT
 
 A RULE MOVER for level 10 of every land (item 1). Item 2 moves no rule: no lord hands a box.

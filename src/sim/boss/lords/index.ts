@@ -28,7 +28,7 @@ registerLord(ARCHON_LAND, archon);
 
 export { hasLord, isLordFight, lordOf, lordOwn } from './frame';
 export type { Lord, LordCard, LordOwn, LordStep } from './frame';
-export { lordView, owedSince } from './seam';
+export { lordProps, lordView, owedSince } from './seam';
 export type { LordMark, LordOwed, LordProp, LordView } from './seam';
 export { gateHealth, lordHealth, lordKit, lordSection } from './numbers';
 

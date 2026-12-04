@@ -5,9 +5,9 @@
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
 import type { Ctx } from '../../contract/index';
 import { classOf, gateCallCard, nameOf, runCard, sweepCard, thrustCard, timesOf } from './cards';
-import { laid, lay, moment, sinkProps, spend, standProp } from './frame';
+import { laid, layLane, moment, sinkProps, spend, standProp } from './frame';
 import type { Lord, LordCard } from './frame';
-import { TURN, along, gateAngle, lane, ownShape } from './geometry';
+import { TURN, along, gateAngle, ownShape } from './geometry';
 import { PLACE, lordHelpers, measure, named } from './numbers';
 import type { LordKit, LordSection } from './numbers';
 
@@ -44,7 +44,8 @@ function pikeWall(code: string, heading: string): LordCard {
       // the back's, and its gap lies on the gate line. Each row runs from half the gap out to the rim.
       for (const side of [-1, 1]) {
         const dir = gateAngle() + (side * TURN) / 4;
-        lay(c, this, lane(along(ring, dir, gap / 2), dir, ring.r - gap / 2, wide), strikeAt, of);
+        // "Tell: Stampede lane silhouette" (l.86): each row's rectangle is its mark (frame.ts, layLane).
+        layLane(c, this, 'stampede', along(ring, dir, gap / 2), dir, ring.r - gap / 2, wide, strikeAt, of);
       }
       return of;
     },

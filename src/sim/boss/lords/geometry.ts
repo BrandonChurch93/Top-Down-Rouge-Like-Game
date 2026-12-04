@@ -2,7 +2,7 @@
 // No number of the game is here.
 import { atan2, cos, hypot, sin } from '../../../core/math';
 import { planPoint } from '../../contract/index';
-import type { AnyShape, Shape, Vec } from '../../contract/index';
+import type { AnyShape, BoxShape, Shape, Vec } from '../../contract/index';
 
 /** One turn in radians and in degrees: units of angle, no numbers of the game. */
 export const TURN = Math.PI * 2;
@@ -71,13 +71,67 @@ export function fan(at: Vec, dir: number, halfAngle: number, reach: number): Sha
  * PICK (ENEMIES-lords.md l.28 "a band or lane by full width"; the contract has no rectangle, asked for
  * CONTRACT 3 as `box`): the capsule's round ends lie inside the stated length, so the mark reaches no farther
  * than the card says; its two far corners are rounded off by half the width.
+ * BUILD-36 ("nothing of a lane hurts beyond its card's rectangle") and the STAND-IN of the lead's rule of
+ * Dec 3, 2026, 5:27 PM MT ("a capsule as wide as the lane, drawn in at both ends so it reaches past neither
+ * end of the card (the four corners short)"): that holds at every length. It is the lane's front at its
+ * whole depth (`head`): from one width up a capsule along the lane, as before; a stretch shorter than the
+ * lane is wide (a lane the wall cuts short) is a capsule across it, as round as the stretch is long, so that
+ * it reaches past neither end and is told as wide as its front hurts.
+ * PICK (the same l.28; types.ts, BoxShape: "a box of no length is its middle alone"): a lane of no length is
+ * its start alone, a place with no width. To undo all of it: the contract's box, once every reader of a
+ * hazard's shape takes it; the card's rectangle rides in the hazard's mark until then (frame.ts, layLane).
  */
 export function lane(from: Vec, aim: number, length: number, wide: number): Shape & { kind: 'capsule' } {
-  const r = wide / 2;
-  const reach = Math.max(length, wide);
-  const a = along(from, aim, r);
-  const b = along(from, aim, reach - r);
-  return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
+  const long = Math.max(0, length);
+  return head(from, aim, long, wide, long, long);
+}
+
+/**
+ * The rectangle a lane's card states, as the contract's box: from a point along an aim for a length, a full
+ * width across, square at its two ends. It is what the lane's hazard carries in its mark for the paint
+ * (frame.ts, layLane and printLane; the lead's rule of Dec 3, 2026, 5:27 PM MT), while what is told, what
+ * hurts and what the way out asks is the capsule that lies inside it (lane, head). A lane of no length is a
+ * box of no length: its middle point (types.ts, BoxShape; inShape).
+ */
+export function laneBox(from: Vec, aim: number, length: number, wide: number): BoxShape {
+  return boxAlong(from, aim, 0, Math.max(0, length), wide / 2);
+}
+
+/**
+ * The contract's box along an aim through a point, from `lo` to `hi` along it, a half width across. Its half
+ * vector is worked from the aim itself and not from its two ends (state.ts, shapeBox, takes two ends): a lord
+ * against the wall locks a run of float dust (W1's fork, MEASURED 2.4e-15 L in a ride of land 2), and the
+ * difference of two places that near has lost the aim in its rounding, so the box would lie askew.
+ */
+function boxAlong(from: Vec, aim: number, lo: number, hi: number, halfWide: number): BoxShape {
+  const u = unitOf(aim);
+  const mid = (lo + hi) / 2;
+  const half = (hi - lo) / 2;
+  return { kind: 'box', x: from.x + u.x * mid, y: from.y + u.y * mid, hx: u.x * half, hy: u.y * half, w: halfWide };
+}
+
+/**
+ * The least box along an aim, its middle line through `from`, the lane's full width `wide` across at the
+ * least, that holds every one of the capsules given: the paint of a mark laid in pieces (a curved wake's
+ * straight piece and the front that runs through it, an arm of a crossbar), where the piece is no lane from a
+ * point for a length. Each capsule lies wholly inside it, round ends and all.
+ */
+export function boxRound(from: Vec, aim: number, wide: number, parts: readonly (Shape & { kind: 'capsule' })[]): BoxShape {
+  const u = unitOf(aim);
+  let lo = Infinity;
+  let hi = -Infinity;
+  let w = wide / 2;
+  for (const p of parts) {
+    for (const [x, y] of [[p.x0, p.y0], [p.x1, p.y1]] as const) {
+      const on = (x - from.x) * u.x + (y - from.y) * u.y;
+      const off = Math.abs((y - from.y) * u.x - (x - from.x) * u.y);
+      lo = Math.min(lo, on - p.r);
+      hi = Math.max(hi, on + p.r);
+      w = Math.max(w, off + p.r);
+    }
+  }
+  if (parts.length === 0) lo = hi = 0;
+  return boxAlong(from, aim, lo, hi, w);
 }
 
 /**
@@ -86,7 +140,8 @@ export function lane(from: Vec, aim: number, length: number, wide: number): Shap
  * PICK (the same lack of a rectangle): a head at least as deep as it is wide is a capsule along the lane,
  * inside its own depth; a head wider than it is deep is a capsule across the lane, its round ends inside the
  * lane's width. Either way its front edge is at `front`, it reaches no farther than the lane's end and no
- * farther back than its start; only its corners are rounded off.
+ * farther back than its start; only its corners are rounded off. A head of no depth (a front that has not
+ * left the lane's start; a lane of no length) is that one place, with no width, as a lane of no length is.
  */
 export function head(from: Vec, aim: number, length: number, wide: number, depth: number, front: number): Shape & { kind: 'capsule' } {
   const f = Math.min(length, Math.max(0, front));
@@ -100,19 +155,20 @@ export function head(from: Vec, aim: number, length: number, wide: number, depth
   }
   const r = deep / 2;
   const mid = along(from, aim, f - r);
-  const half = wide / 2 - r;
+  const half = deep > 0 ? wide / 2 - r : 0;
   const a = along(mid, aim + TURN / 4, -half);
   const b = along(mid, aim + TURN / 4, half);
   return { kind: 'capsule', x0: a.x, y0: a.y, x1: b.x, y1: b.y, r };
 }
 
 /**
- * A mark a lord laid himself, as the Shape it was laid as (frame.ts, `lay` takes a Shape): for the one reader
- * that hands it on as a Shape (a prop of the picture's seam, seam.ts LordProp). A hazard's shape is any shape
- * of the contract (CONTRACT 3, H1: the box among them); a box here is no mark of a lord's and is refused aloud.
+ * A mark a lord laid himself, handed on as the shape it was laid as: for the one reader that hands a hazard's
+ * shape on (a prop of the picture's seam, seam.ts LordProp). A hazard's shape is any shape of the contract
+ * (CONTRACT 3, H1: the box among them), and so is a prop's: a box is handed on as the box it is, the same
+ * object (the table of the readers of a box, work/INTEGRATION.md of Dec 3, 2026, named this reader as one
+ * that threw on a box). What a solid box prop is laid as with the field is frame.ts, `standProp`.
  */
-export function ownShape(s: AnyShape): Shape {
-  if (s.kind === 'box') throw new Error('a lord lays no box: this mark is not his');
+export function ownShape(s: AnyShape): AnyShape {
   return s;
 }
 
