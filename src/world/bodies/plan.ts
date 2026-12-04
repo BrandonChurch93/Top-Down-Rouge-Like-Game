@@ -1,7 +1,7 @@
 // What the painted bodies read of the plan, every number by its name in src/data/ (or, for the few that
 // src/data/ does not name, in plan-lines.json, made from game-plan/ by plan-lines.mjs). Nothing is typed.
 import {
-  catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, settingWord, views,
+  catalogue, enemyAttackNumber, planTable, proseNumber, rosters, settingNumber, settingWord, settings, views,
 } from '../../data/index';
 import type { EnemyAttackCard, PlanFileTable, SettingName } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
@@ -21,7 +21,13 @@ export const LINES_IN_DATA = [
   'edge_ivory_rgb', 'edge_ivory_L', 'contact_shadow_rgb', 'contact_shadow_w_L', 'contact_shadow_h_L',
   'contact_shadow_alpha_pct', 'contact_shadow_feather_L', 'enemy_contact_shadow_w_L',
 ] as const satisfies readonly (LineName & SettingName)[];
-const inData = (name: LineName): name is (typeof LINES_IN_DATA)[number] => (LINES_IN_DATA as readonly string[]).includes(name);
+/**
+ * Whether src/data holds a line under its own name (O173): then the code reads it there, with no edit of this
+ * file on the day the data names another (the rim's, the ring's and the ice's lines are asked of the data's
+ * painter under these names); tests/world/bodies/plan-names.test.ts holds the two to one value.
+ */
+export const lineInData = (name: LineName): name is LineName & SettingName => Object.hasOwn(settings, name);
+const inData = lineInData;
 
 /** A number of the plan: by its name in src/data where the data names it, else from its line of prose (plan-lines.json: its file and line stand beside it). */
 export function lineNumber(name: LineName): number {
