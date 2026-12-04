@@ -1,5 +1,14 @@
 # effects_painter: report (newest on top)
 
+## The trail of FX 19 at half brightness: a measure (written 5:16 PM MT, Dec 3, 2026)
+
+No file of `src/`, `tests/` or of a part differs from FX 19 a47cde20; this commit holds this section alone. It answers one UNKNOWN of FX 19 ("brightness under 1").
+
+- MEASURED by `assets-src/fx-trail/told.py` on a47cde20, wide, the stored ride `replays/la1-1-none-seed-3.json`, the dev page's `--brightness 50` (the player's slider `vfx_brightness_pct` at 50): the greatest share laid 0.175 (half the cap), 0 floor pixels over the cap, at both ticks.
+  - tick 480: the trail NOT TOLD on 27.3 percent of its pixels (7.3 at full brightness); the strong half of the band on grass step 11.8 against the floor's 7.5, not told 16.2 percent; on paving 11.3 against 8.9, not told 22.5 percent; the weak half not told 77 and 81 percent.
+  - tick 10860: NOT TOLD 27.3 percent (9.8 at full brightness); strong half on grass 10.2 against 8.4, not told 26.9 percent; on paving 10.6 against 5.8, not told 9.2 percent; the weak half not told 73 and 68 percent.
+- So at half brightness about a quarter of the trail is not told from LA1.1's floors, by the player's own choice of the slider (`game-plan/BALANCE-weapons.md` l.1209: every weapon effect's opacity is multiplied by it). STATED, my reading: no fault of a plan line; nothing of mine changes. UNKNOWN: the slider's lowest value; stage 3; the other three windows.
+
 ## The Smite of the rules in the dev page, and the other three windows (written 5:12 PM MT, Dec 3, 2026)
 
 Owed after FX 17 (the lead, 1:52 PM MT: "a ride that reaches a Smite of the rules ..., and the other three windows"; again at 4:50 PM and 5:01 PM MT). NOT A REV: no file of `src/`, `tests/` or of a part differs from FX 19 a47cde20; this commit holds the sheet, its script `assets-src/fx-rings/smite_rules_proof.py` and this section. No picture was generated (15 made, 15 kept, all `gpt_image_2_6_flare`, none new).
