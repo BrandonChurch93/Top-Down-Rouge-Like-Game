@@ -2,12 +2,13 @@
 // data's Map shape column stands if a shared test holds it equal to the field's own answer (field.bounds not
 // null, the contract's reading of walled) for every level of the 80; red if one differs. Nothing typed.";
 // and of 12:30 AM MT, on the field's `walledLevel`: "hold your read of the Map shape column equal to it").
-// The director builds no field: it reads the plan's column (src/sim/director/plan.ts, walledLevel) for the
-// level of the gold runner's lesson. Here its read is held equal, on every level of every land, to the
-// field's own function and to the bounds the real field lays on the state.
+// The director builds no field: it reads the plan's column (src/sim/director/plan.ts, walledLevel). Here its
+// read is held equal, on every level of every land, to the field's own function and to the bounds the real
+// field lays on the state. Since THE GATE'S REV no rule of the director asks it (the gold runner is sent on
+// a level with walls as on any other): the read is kept, and held, for the tests that name a walled level.
 import { describe, expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
-import { buildModules, levelId } from '../../../src/sim/index';
+import { buildModules, gatesNear, levelId } from '../../../src/sim/index';
 import { goldLessonLevel, goldRunner, mapShapes, walledLevel } from '../../../src/sim/director/index';
 import { walledLevel as fieldWalled } from '../../../src/sim/field/maps';
 import { makeBed } from './driver';
@@ -40,18 +41,31 @@ describe('which levels are walled: the director\'s read of the plan\'s Map shape
     expect(() => walledLevel(Math.min(...numbers) - 1)).toThrow();
   });
 
-  it('no level sends a gold runner onto walls: a level with a Plunderer in its roster and bounds on its state sends none, and his lesson\'s level has no bounds', () => {
+  it('where a gold runner\'s lesson falls on a level with walls, the field lays gates for him there (THE GATE\'S REV: the gates ride with him)', () => {
     let lessons = 0;
+    let gated = 0;
     for (const land of levels) {
       const all = land.levels.map((l) => makeBed({ start: { level: levelId({ land: land.number, level: l.level }) }, modules: { field: buildModules().field } }));
       const first = all.find((bed) => goldRunner(bed.sim.data, bed.sim.data.level(bed.state.meta.start.level)) !== null);
       if (!first) continue;
       const lesson = goldLessonLevel(first.sim.data, first.sim.data.level(first.state.meta.start.level).landCode);
-      expect(lesson).not.toBeNull();
-      const bed = all.find((b) => b.sim.data.level(b.state.meta.start.level).level === lesson)!;
-      expect(bed.state.field.bounds ?? null).toBeNull();
+      expect(lesson).toBe(first.sim.data.level(first.state.meta.start.level).level);
       lessons += 1;
+      // Every level that sends him: with walls, a gate within the walls' own span of the rider's start; with none, no gate.
+      for (const bed of all) {
+        if (goldRunner(bed.sim.data, bed.sim.data.level(bed.state.meta.start.level)) === null) continue;
+        const b = bed.state.field.bounds;
+        const span = (lo: number | null, hi: number | null): number => (lo === null || hi === null ? bed.sim.data.number('bridge_escape_gate_spacing_L') : hi - lo);
+        const reach = b === undefined ? bed.sim.data.number('bridge_escape_gate_spacing_L') : span(b.x0, b.x1) + span(b.y0, b.y1);
+        const gates = gatesNear(bed.state, bed.sim.ctx, bed.state.rider.pos, reach);
+        if (b === undefined) expect(gates).toEqual([]);
+        else {
+          expect(gates.length, `level ${bed.state.meta.start.level}`).toBeGreaterThan(0);
+          gated += 1;
+        }
+      }
     }
     expect(lessons).toBeGreaterThan(0);
+    expect(gated).toBeGreaterThan(0);
   });
 });
