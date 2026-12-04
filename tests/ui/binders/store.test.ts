@@ -2,7 +2,7 @@
 // from the catalogue's rows. Every expectation is read from the data or from the layouts as carried.
 import { describe, expect, it } from 'vitest';
 import { catalogue, levels } from '../../../src/data/index';
-import { BUILT, BUY, FOUND_TAB, ITEMS, LORD_TAB, TABS, bind, deedTarget, formOf, idOn, isPicked, itemOf, momentOf, newSaveView, ownOf, pickedOf, screens, show, stateOf, stateOn, stockOf, tabControl, tabOn, tileControl, tilesOf } from '../../../src/ui/binders/store';
+import { BUILT, BUY, FOUND_TAB, ITEMS, LORD_TAB, TABS, bind, kindOf, deedTarget, formOf, idOn, isPicked, itemOf, momentOf, newSaveView, ownOf, pickedOf, screens, show, stateOf, stateOn, stockOf, tabControl, tabOn, tileControl, tilesOf } from '../../../src/ui/binders/store';
 import type { Form, StoreView } from '../../../src/ui/binders/store';
 import { NO_VALUE, count, each, find, kids, named } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';
@@ -37,7 +37,9 @@ describe('the binder of the Store', () => {
   it('is found by its file; the things, their prices and what opens them are the catalogue\'s rows', () => {
     for (const id of screens) expect(BINDERS[id]).toBe(bind);
     const groups = Object.entries(catalogue).filter(([g]) => g.startsWith(GROUP));
-    expect(ITEMS.map((i) => i.id)).toEqual(groups.flatMap(([, t]) => t.order));
+    // The plan's order is the data's Store table's (tests/ui/binders/data-tables.test.ts); the catalogue's rows are the same things, tab by tab in the same order.
+    for (const [group, t] of groups) expect(ITEMS.filter((i) => kindOf(i.tab) === group.slice(GROUP.length)).map((i) => i.id), group).toEqual(t.order);
+    expect(ITEMS.length).toBe(groups.flatMap(([, t]) => t.order).length);
     expect(TABS.length).toBe(groups.length);
     for (const tab of TABS) expect(hasWords(tabControl(tab))).toBe(true);
     for (const item of ITEMS) {

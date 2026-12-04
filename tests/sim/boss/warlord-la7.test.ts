@@ -244,7 +244,9 @@ describe('Between the Stilts, Happens (LA7 l.166)', () => {
     expect(until(f, () => !f.fight.open, 'the topple ends')).toBe(toppleTicks(f));
   });
 
-  it.todo('while planted wide the Herald\'s body gives no shove and its stilts do not block the knight (l.166): the rider\'s module reads no state of a role yet');
+  // "While the stilts are planted wide the Herald's body gives no shove ... and the stilts are thin posts
+  // that do not block the knight" (l.166): the rider's module reads `wide` of this state (src/sim/rider/
+  // stand.ts, onWideStilts). Its test is a ridden fight in the real loop: warlord-la7-ride.test.ts.
 });
 
 describe('Between the Stilts, Can do (LA7 l.167)', () => {

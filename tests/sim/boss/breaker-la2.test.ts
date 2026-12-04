@@ -238,6 +238,35 @@ describe('Crossed Graft: the crossings (l.33, l.34)', () => {
     }
   });
 
+  it('what it says as the seam is locked (beats.ts, sayBeat; the sound\'s B632, game-plan/sound/cues.tsv l.934, "tell of the signature Crossed Graft"): one tell of no hazard under the signature\'s name, at the Sentinel, going live as the fill ends; once a loop; nothing where no seam is offered', () => {
+    const name = crossedGraft().name;
+    const tells = (f: BossFixture): unknown[] => f.ctx.events.filter((e) => e.type === 'attackBeat' && e.attack === name);
+    for (const strong of [false, true]) {
+      const f = sentinel(strong);
+      expect(tells(f)).toEqual([]);
+      offered(f);
+      const body = bossBody(f);
+      const g = graftOwn(f.state.boss!);
+      const first = { type: 'attackBeat', id: body.id, hazard: -1, body: body.body, attack: name, class: 'none', beat: 'tell', pos: { ...body.pos }, liveAt: g.until, tick: g.from };
+      expect(tells(f)).toEqual([first]);
+      // Nothing more of it through the fill and the rest of the loop; the next loop's seam says its own.
+      until(f, () => own(f).loop === 1, 'the second loop');
+      expect(tells(f)).toEqual([first]);
+      offered(f);
+      const again = graftOwn(f.state.boss!);
+      expect(tells(f)).toEqual([first, { ...first, pos: { ...body.pos }, liveAt: again.until, tick: again.from }]);
+      expect(again.until - again.from).toBe(f.ctx.ticks(fillS(f, false)));
+    }
+    // No seam offered (the Sentinel a rider's body from a rider by the wall): no tell is said.
+    const f = sentinel();
+    const ring = ringOf(f);
+    const body = f.data.number('rider_body_radius_L');
+    const rider = { x: ring.x + ring.r - body, y: ring.y };
+    endQuake(f, { x: rider.x - bossBody(f).radius - 2 * body, y: ring.y }, rider);
+    expect(own(f).phase).toBe('opening');
+    expect(tells(f)).toEqual([]);
+  });
+
   it('a ride round the seam\'s end is no crossing: out through the seam and back round its end earns nothing, and so does a ride round it both ways', () => {
     const f = sentinel();
     const n = f.data.number;

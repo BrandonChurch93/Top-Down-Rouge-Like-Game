@@ -12,7 +12,7 @@
 import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import type { FrameBook, SettingsOf } from './steel';
 import { LOOK, shareOf } from './steel';
-import { RINGS_PART } from './rings';
+import { REDUCE_MOTION, RINGS_PART } from './rings';
 
 /** The look of the scene's spark these rays answer (src/scenes/level/kinds.ts, SPARK_SMITE). */
 export const SMITE = 'smite';
@@ -41,13 +41,17 @@ export const SMITE_LOOK = {
  * The Smite's rays. `unitL`: the radius the hit's pieces are painted for (the same number the plain spark is
  * given), so that the rays stand where a plain spark stands (LOOK.hitLift above the hit's place, on the chest)
  * and are sized beside it. They dim with `vfx_brightness_pct` and are never laid larger than they are painted.
+ * An item that carries the bit of Reduce Motion: the rays do not shoot out, they stand whole and fade as they do without it.
  */
 export function smiteSpark(book: FrameBook, settings: SettingsOf, unitL: number): WorldPainter {
   return (item: WorldItem, sink: WorldSink): void => {
     const t = clamp01(item.t);
     const f = book(SMITE_FRAME);
     if (!f || !(f.wL > 0) || t >= SMITE_LOOK.ends) return;
-    const s = clamp01(t / SMITE_LOOK.out);
+    // Under Reduce Motion (the bit on the item: rings.ts, REDUCE_MOTION; the lead's order of Dec 3, 2026, 2:40 PM MT
+    // for the field's lights, "under Reduce Motion it does not grow or travel") the rays stand at their whole width
+    // from the tick of the hit and only fade.
+    const s = (item.flags & REDUCE_MOTION) !== 0 ? 1 : clamp01(t / SMITE_LOOK.out);
     const grown = SMITE_LOOK.from + (1 - SMITE_LOOK.from) * (1 - (1 - s) * (1 - s));
     const k = Math.min(1, (SMITE_LOOK.across * unitL * grown) / f.wL);
     const left = 1 - t / SMITE_LOOK.ends;

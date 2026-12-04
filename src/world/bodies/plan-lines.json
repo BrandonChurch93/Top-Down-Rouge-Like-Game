@@ -169,12 +169,6 @@
    "file": "game-plan/LEAD-RULINGS.md",
    "line": 259
   },
-  "veteran_from_level": {
-   "value": 6,
-   "unit": "level",
-   "file": "game-plan/ENEMIES-animation.md",
-   "line": 32
-  },
   "ice_rgb": {
    "value": "#A6E9FF",
    "unit": "rgb",
