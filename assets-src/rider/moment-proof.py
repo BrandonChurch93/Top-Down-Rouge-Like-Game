@@ -333,6 +333,27 @@ elif mode == 'turn':
     bar(d, W, 0, f"THE TURN AS IT IS (BUILD-38): on the tick his facing changes he is laid mirrored, whole. A picture a tick, 100 percent, the wide window. facing_flip_s {settings['facing_flip_s']['raw']} in this working tree.")
     bar(d, W, H - BAR, tree_words)
     print(save(sheet, f"Rider turn as it is, the plain mirror, one row a tick, own ride of la1-1-none-seed-0 steps {at} to {at + N - 1}"))
+elif mode == 'turn-offer':
+    # AN OFFER'S SHEET, NOT THE GAME (BUILD-38 3 (d)): the plain mirror tick by tick, and under it the same ticks with the cape
+    # and the tail following for some ticks, made by the proof page's hand (proof.mjs --strip <at> --ticks 16 --only --follow <n>,
+    # kept by hand as out/work/rider/follow-<n>/; the plain row as out/work/rider/turn-is/strip/). 5th words on: the <n>s.
+    CW, CH, N = 200, 180, 12
+    turned, ns = int(sys.argv[4]), [int(n) for n in sys.argv[5:]]
+    rows = [('turn-is/strip', 'THE PLAIN MIRROR, the turn as it is (BUILD-38): the body, the cape and the tail mirrored on the tick he turns.')]
+    rows += [(f'follow-{n}', f'OFFERED, NOT BUILT: the same mirror of the body; the cape and the tail drop on the tick he turns and stream out again over {n} ticks.') for n in ns]
+    W, H = CW * N, len(rows) * (BAR + CH) + BAR + BAR
+    sheet, d = new(W, H)
+    for r, (folder, words) in enumerate(rows):
+        y = r * (BAR + CH)
+        bar(d, W, y, words)
+        for i in range(N):
+            im = Image.open(os.path.join(ROOT, f'out/work/rider/{folder}/{at + i:05d}.png')).convert('RGB')
+            cx, cy = im.width // 2, im.height // 2 - CH // 6
+            sheet.paste(im.crop((cx - CW // 2, cy - CH // 2, cx + CW // 2, cy + CH // 2)), (i * CW, y + BAR))
+    for i in range(N):
+        d.text((i * CW + CW // 2, H - BAR - BAR // 2), f"step {at + i}" + (', HE TURNS' if at + i == turned else ''), font=font, fill=(232, 230, 222), anchor='mm')
+    bar(d, W, H - BAR, tree_words)
+    print(save(sheet, f"Rider turn offered, cape and tail following, beside the plain mirror, a sheet and no code of the game, own ride of la1-1-none-seed-0 steps {at} to {at + N - 1}"))
 elif mode in ('floor-pick', 'floor'):
     # The aura over the palest and the darkest piece of the floor (BUILD-37 10 (c)). `floor-pick`: from the field's picture of
     # `proof.mjs --floor <step>` (no enemy on it), the mean lightness (Rec. 709 luma of the picture's own 0 to 255) of every piece

@@ -45,6 +45,7 @@
 //     --revive <step> ... --film <lead>,<tail> [--on yes]   no sheet's pictures: a clip of the rise at the game's own speed, into --out
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
+//     --follow <ticks>                          with --strip: AN OFFER'S SHEET, NOT THE GAME: the cape and the tail drop on the tick of a turn and stream out over those ticks (level.ts, `follow`)
 //     --only                                    with --strip: the strip alone, no still of the four windows
 //     --movie <step> --ticks 240 --words "<what>"   no still: a clip of the wide window at the game's own speed, a picture a step from that step
 //                                               on, into --out as `Dusk Knight - <what> - <W>x<H>.mp4` (BUILD-31 (d): the hit judged in motion)
@@ -459,6 +460,7 @@ try {
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       if (a.rise !== undefined) { await page.evaluate((s) => { window.riderLevel.stepTo(s); return window.riderLevel.rise(); }, Number(a.rise)); }
+      if (a.follow !== undefined) await page.evaluate((n) => window.riderLevel.follow(n), Number(a.follow));
       for (let i = 0; i < count; i++) {
         const url = await page.evaluate((s) => { window.riderLevel.stepTo(s); return window.riderLevel.png(0); }, from + i);
         writeFileSync(at(`${dir}/${String(from + i).padStart(5, '0')}.png`), pngBytes(url));

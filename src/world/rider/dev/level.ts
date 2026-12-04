@@ -69,7 +69,7 @@ scene.setReduceMotion(reduceScene);
  * the game's world stands still in the death moment.
  * ?flashing=reduced|off: the setting, on a tree whose scene raises `flash` under every value (Proof).
  */
-const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null };
+const moment = { rise: null as number | null, fall: null as number | null, at: null as { x: number; y: number } | null, follow: null as number | null };
 const flashingAsked = new URLSearchParams(window.location.search).get('flashing');
 // Where the scene of the tree takes the word itself (src/contracts/level-scene.ts, setFlashing), it is told, as
 // the app tells it, and the knight's flags are the scene's own; where it does not, the painter is shown the
@@ -82,7 +82,15 @@ const proof: Proof = {
   ...(flashingWord !== null && typeof tell !== 'function' ? { flashing: flashingWord } : {}),
   alter: (given, now) => {
     // `place`: his picture alone is laid at another place of the field (the rules' rider stays where he is)
-    const item = moment.at === null ? given : { ...given, x: moment.at.x, y: moment.at.y };
+    let item = moment.at === null ? given : { ...given, x: moment.at.x, y: moment.at.y };
+    // `follow`: AN OFFER'S SHEET, NOT THE GAME (BUILD-38 3 (d)): for that many ticks after a turn the item's speed is said
+    // lower by the page's hand, so the painter's own fall of the cape and the tail (index.ts, `haltTurn`) lets them drop on
+    // the tick of the turn and stream out again. No line of the painter is changed for it and the rules are not touched.
+    if (moment.follow !== null && item.since !== undefined && item.speed !== undefined && now - item.since >= 0 && now - item.since < moment.follow) {
+      const left = 1 - (now - item.since) / moment.follow;
+      // never none: at no speed the painter lays the standing horse, and the offer is of the loose parts alone
+      item = { ...item, speed: item.speed * Math.max(1 - left * left, 1 / 1024) };
+    }
     if (moment.fall !== null) return { ...item, state: 'down', stateSince: now, flags: item.flags | FLAG.down };
     const until = moment.rise === null ? 0 : moment.rise + settingNumber('revive_safety_s') * stepHz();
     return moment.rise !== null && now >= moment.rise && now < until ? { ...item, state: 'risen', stateSince: moment.rise, until } : item;
@@ -332,6 +340,10 @@ const riderLevel = {
     const r = need().state.rider.pos;
     moment.at = dx === null ? null : { x: r.x + dx, y: r.y + dy };
     return moment.at;
+  },
+  /** The offer's sheet of a turn whose cape and tail follow for `ticks` ticks (null: none); see `moment.follow` above. */
+  follow(ticks: number | null): void {
+    moment.follow = ticks;
   },
   /** Where the rules' rider is on the field, in L. */
   where(): { x: number; y: number } {
