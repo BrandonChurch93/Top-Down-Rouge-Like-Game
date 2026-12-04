@@ -215,15 +215,32 @@ describe('Platform Crew, Happens (LA5 l.133), Can do (l.134)', () => {
     expect(crewOwn(m.f.fight).rattled).toBe(m.bag.loop);
   });
 
-  it('"miss their next crew beat": the silenced crew has no beat after the next W1 or W2, and has its beat again after the one that follows', () => {
+  // HIS RULING (the manager, BUILD-37 7 (d), Dec 3, 2026, 10:45 PM MT): "the missed beat's 1.5 s passes, with
+  // the crew silent. The beat is a timer of its own (l.132, l.137), and what the rattle takes is the crew's
+  // part in it, not the beat (l.134 silencing the crew for the next beat). So in a silent beat: no Bolt
+  // line, no throw, no rattle window, and the loop keeps its length."
+  it('"miss their next crew beat": after the next W1 or W2 the silenced crew\'s beat is a silent one, as long, with no Bolt line and no rattle window; the crew has its beat again after the W that follows', () => {
     const m = facing(0, Math.PI);
-    expect(m.beat(m.after('call'))).not.toBeNull();
+    const thrown = m.beat(m.after('call'))!;
+    expect(thrown.marks).toHaveLength(2);
     expect(m.hit(now(m))).toEqual(RATTLE);
-    expect(m.beat(m.after('roar'))).toBeNull();
+    const silent = m.beat(m.after('roar'))!;
+    expect(silent).not.toBeNull();
     expect(crewOwn(m.f.fight).silenced).toBe(false);
-    // The missed beat is missed whole: the roar's later joint gets none either.
+    // No line, and no beat of the crew's name: nothing of it is told, thrown or said.
+    expect(silent.marks).toEqual([]);
+    expect(silent.name).not.toBe(PLATFORM_CREW);
+    // The timer's own time: the Bolt line's, the throw's tick and the crew's recovery, as the thrown beat's.
+    expect(silent).toMatchObject({ tellS: thrown.tellS, recoveryS: thrown.recoveryS, openS: 0, instead: false, face: null, helpers: null, clearOf: null });
+    expect(m.f.ctx.ticks(silent.strikeS)).toBe(1);
+    // No rattle window in it: a hit on the rump in its recovery rattles nothing, in the next loop either.
+    m.bag.loop += 1;
+    expect(m.hit(now(m, 'recovery', silent.name))).toBeNull();
+    expect(crewOwn(m.f.fight)).toMatchObject({ silenced: false });
+    m.bag.loop -= 1;
+    // One silent beat for the W: the roar's later joint gets none.
     expect(m.beat({ ...m.after('roar'), next: 'call' })).toBeNull();
-    expect(m.beat(m.after('call', 2))).not.toBeNull();
+    expect(m.beat(m.after('call', 2))!.marks).toHaveLength(2);
   });
 });
 
@@ -278,6 +295,8 @@ describe('Platform Crew, through the role (LA5 l.137)', () => {
     }
   };
   const line = (log: ReturnType<typeof phaseLog>) => log.map((l) => `${l.phase}/${l.attack}/${l.loop}:${l.ticks}`);
+  /** The ticks a moment was said on: the moment the data keys to the Mammoth whose cue the plan words so (game-plan/sound/cues.tsv). */
+  const saidOf = (m: Mammoth, words: RegExp) => moments(m.f as unknown as BossFixture, momentOf(m.f as unknown as BossFixture, words)).map((e) => e.tick);
 
   it('"so the crew never overlaps a Mammoth tell", "never overrides boss_rest_by_land_s": the loop with the crew is the loop without it, each part as long, with a crew beat after each W1 and each W2', () => {
     for (const strong of [false, true]) {
@@ -447,30 +466,63 @@ describe('Platform Crew, through the role (LA5 l.137)', () => {
     }
   });
 
-  // THE LEAD'S PICK (the same line): "A missed beat's 1.5 s DOES NOT PASS: the silenced crew answers no beat,
-  // the role goes straight on to what the joint was about to begin; the rider gets the stagger's open time
-  // and a loop shorter by one crew window."
-  it('a missed beat\'s mammoth.crew_window_s does not pass: after the W the silenced crew misses, the loop goes straight on, part for part the loop of a Mammoth with no crew', () => {
+  // HIS RULING (the manager, BUILD-37 7 (d), Dec 3, 2026, 10:45 PM MT; it overturns the lead's pick that the
+  // missed beat's time does not pass): "the missed beat's 1.5 s passes, with the crew silent ... So in a
+  // silent beat: no Bolt line, no throw, no rattle window, and the loop keeps its length. A rider who earned
+  // the stagger is not paid with a faster loop."
+  it('a missed beat\'s mammoth.crew_window_s passes with the crew silent: after the W the silenced crew misses, the loop is part for part and tick for tick the loop of a Mammoth never rattled, a beat of no line where the missed one stands; no Bolt line, no throw said, and a hit on its rump in it rattles nothing', () => {
     for (const strong of [false, true]) {
-      const bare = mammoth(strong, LAND, false);
-      const without = phaseLog(bare.f, () => {
-        fellGuards(bare);
-        return bare.bag.loop > 0;
+      const twin = mammoth(strong);
+      const whole = phaseLog(twin.f, () => {
+        fellGuards(twin);
+        return twin.bag.loop > 0;
       });
       const m = mammoth(strong);
       expect(rattle(m)).toBe(true);
-      const log = toNextBeat(m);
+      const whistles = saidOf(m, /release or travel of Platform Crew/).length;
+      // To the next beat the crew throws: the missed one is on the way, and in it the rider strikes the rump.
+      let silentTicks = 0;
+      let bolted = 0;
+      let struck = false;
+      const loop = m.bag.loop;
+      const log = phaseLog(m.f, () => {
+        fellGuards(m);
+        if (crewing(m) || m.bag.loop > loop) return true;
+        if (m.bag.phase === 'beat') {
+          silentTicks += 1;
+          bolted += bolts(m).length + standing(m.f).filter((h) => h.attack === m.bag.attack).length;
+          // In the last tick of the silent beat (its recovery): a blow on the rump.
+          if (!struck && silentTicks > m.f.ctx.ticks(tellSeconds(m.f.data, m.bag, BOLT_TELL)) + 1) {
+            struck = true;
+            const home = { ...m.f.state.rider.pos };
+            ridesRound(m, Math.PI);
+            m.f.role.hit!(m.f.state, m.f.ctx, m.f.fight, m.f.body, 1);
+            expect(m.f.fight.open, 'no rattle window in a silent beat').toBe(false);
+            rideTo(m.f, home);
+          }
+        }
+        return false;
+      });
       expect(crewing(m), 'the beat after the missed one').toBe(true);
+      expect(struck).toBe(true);
+      expect(bolted).toBe(0);
+      expect(crewOwn(m.f.fight)).toMatchObject({ rattled: loop, silenced: false });
+      // No throw was said in it.
+      expect(saidOf(m, /release or travel of Platform Crew/)).toHaveLength(whistles);
       // From the tell of the W whose beat is missed to the recovery of the W whose beat is thrown: the same
-      // parts, each as long, as the bare loop plays there. No part of the missed beat stands among them.
+      // parts, each as long, as the loop never rattled plays there; the missed beat's place holds a beat of
+      // another name, as long to the tick.
       const fromW = (l: { phase: string; attack: string }) => l.phase === 'tell' && AFTER.includes(l.attack);
       const mine = log.slice(log.findIndex(fromW));
-      // The bare loop's same stretch: from its second W (the first was the rattled beat's) as many parts.
-      const second = without.findIndex((l, k) => fromW(l) && without.slice(0, k).some(fromW));
+      const second = whole.findIndex((l, k) => fromW(l) && whole.slice(0, k).some(fromW));
       expect(second).toBeGreaterThan(0);
-      expect(mine.length).toBeGreaterThan(1);
-      expect(line(mine), `strong ${strong}`).toEqual(line(without.slice(second, second + mine.length)));
-      expect(mine.some((l) => l.phase === 'beat' && l.attack === PLATFORM_CREW)).toBe(false);
+      const theirs = whole.slice(second, second + mine.length);
+      const silent = mine.filter((l) => l.phase === 'beat');
+      expect(silent, `strong ${strong}`).toHaveLength(1);
+      expect(silent[0]!.attack).not.toBe(PLATFORM_CREW);
+      const named = (l: { phase: string; attack: string; loop: number; ticks: number }) => ({ ...l, attack: l.phase === 'beat' ? PLATFORM_CREW : l.attack });
+      expect(line(mine.map(named)), `strong ${strong}`).toEqual(line(theirs));
+      expect(theirs.filter((l) => l.phase === 'beat' && l.attack === PLATFORM_CREW)).toHaveLength(1);
     }
   });
 
