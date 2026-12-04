@@ -15,7 +15,7 @@ import {
   STATUS_MARKS, RING_REVIVE, RING_REVIVE_FLOOR, SWING_FORMS, SWING_STATE,
 } from './kinds';
 import type { DrawItem, ItemKind, RingLook } from './kinds';
-import { BodyMoments, drawnHeightL, facingAtFirst, facingHoldS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
+import { BodyMoments, drawnHeightL, facingAtFirst, riderFlipS, paintedHealthBarLift, paintedHealthBarTop } from './bodies';
 import { topOver } from './measure';
 import { BROKEN_SHOW_TICKS, BrokenProps } from './broken-props';
 import { CUT_BEHIND, isGround, isShot, keptLane, laneOf, printedOf } from './footprint';
@@ -442,9 +442,11 @@ export class SceneModel {
     // The rider's turn: the tick his facing is another than at the tick before.
     const faces = state.rider.facing;
     if (this.riderFaced !== 0 && faces !== this.riderFaced) {
-      // The flip in ticks (facing_flip_s, game-plan/BALANCE-feel.md l.520), and how much of the flip
-      // before this one had run: all of it where he never turned. This turn takes up where that one stood.
-      const flip = facingHoldS() * stepHz();
+      // The flip in ticks (facing_flip_s, game-plan/BALANCE-feel.md l.520; the rider's own reader of it,
+      // bodies.ts riderFlipS), and how much of the flip before this one had run: all of it where he never
+      // turned. This turn takes up where that one stood. At no ticks (the manager's BUILD-38 of Dec 3, 2026)
+      // nothing had to run: the turn begins at its own tick, every time.
+      const flip = riderFlipS() * stepHz();
       const ran = this.riderTurnedAt < 0 ? flip : Math.min(flip, now - this.riderTurnFrom);
       this.riderTurnFrom = now - (flip - ran);
       this.riderTurnedBefore = this.riderTurnedAt;
