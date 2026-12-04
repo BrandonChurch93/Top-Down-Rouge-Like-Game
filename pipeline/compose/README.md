@@ -47,6 +47,11 @@ rebuilt here and each file compared with `origin/main:research/round7/compose/la
 | delete_save | 24 | 0 | 24 | 0 |
 | all 14 | 1657 | 1489 | 168 | 0 |
 
+Run again (MEASURED Dec 3, 2026, 9:08 PM MT, with `lay.py` as it stands on `agent/screens-2` 7ffd3689 against
+`origin/main` 55509eee, the composer a copy of main's outside the repo): the 13 screens other than `title`,
+one at a time. Each gives the row above again: 1573 files, 1405 byte-equal, 168 equal but for the root of a
+path, 0 differ, 0 not on origin/main; every run exits 0. This is the run COMPOSER 5 left NOT DONE (O410).
+
 "Equal but for the root of a path": the module names a picture from the planning machine's root
 (`/home/user/workspace/tdr_r6/`, `/home/user/workspace/r6_drafts/` or `/home/user/workspace/tdr/`) and main's file names the same picture
 from the repo root; nothing else differs (main_menu: the seal's `icon` of the 12 `view_victory_*`; loadout,
@@ -136,3 +141,4 @@ The cache after all 49: 368 pictures in `/tmp/dk-compose-cache/real`; by sha256 
 | settings | `group_controls_computer_not_approved` | 6 | The Controls group on the two phones with a keyboard attached: the four touch stick rows, then REMAP KEYS (the phone's twin of `group_controls_computer`; l.55) |
 | settings | `group_controls_touch_remap_not_approved` | 9 | The Controls group on the three touch shapes with a controller attached and the row shown (l.55: "or a controller, while the controller list of Section 4 stays"): the four touch stick rows, the four controller rows, REMAP KEYS. The planning's `group_controls_touch` holds the eight and not the row |
 | settings | `focus_group_tab_forced_zero_not_approved`, `focus_rail_and_row_forced_zero_not_approved` | 18 | The two controller moments of Display with Reduce motion on, on the three touch shapes (the lead's mail of Dec 3, 2026, stamped 2:45 PM MT): the list over the key legend with the forced row of Screen shake, `0 (Reduce Motion)` (l.93). `slider_forced_zero` holds the forced row in the list of `group_display`, which is another list there |
+| teach_captions | `teach_ride_keys_not_approved`, `teach_ride_controller_not_approved` | 15 | O83: Hold to ride with the icon of the device last used on the shapes the planning's list does not lay that icon on (R8: the device last used, not the shape): the W A S D caps on the three touch shapes (a keyboard attached; 9), the left stick on the iPad and the upright phone (the list lays it on the sideways phone and the computer; 6). The module's own build in its own state with `device` named, nothing wrapped. NOT LAID: the touch's ring on the computer, which the library refuses (`dk/shapes.py` `using()`: "the computer has no touch (LR-K4 (1))") |

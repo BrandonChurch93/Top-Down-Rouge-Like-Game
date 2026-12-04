@@ -142,8 +142,20 @@ const EVENTS: readonly unknown[] = ['stampede', 'ring'];
  * lord's with the same word). A lane is a capsule or a box; a disc, a ring or a cone enters by no one line.
  */
 const bossLane = (h: Hazard): h is Hazard & { shape: Extract<Hazard['shape'], { kind: 'capsule' | 'box' }> } => h.owner === 'boss' && (h.shape.kind === 'capsule' || h.shape.kind === 'box');
-/** True when a mark that may carry chevrons stands in the state: an event's, or a boss's or a lord's lane. */
-export const eventMarks = (state: State): boolean => state.hazards.some((h) => h.phase === 'tell' && (EVENTS.includes(h.own['event']) || bossLane(h)));
+/**
+ * A cross-screen lane by the contract's own word, whatever its owner (the lead's ruling of Dec 3, 2026, 9:56 PM
+ * MT: `HazardMark.kind` 'stampede', src/sim/contract/types.ts, DANGER_MARK_KINDS; the Crow Sweep's band lays it,
+ * src/sim/enemies/crow.ts, lockSweep). The lane is the mark's own shape, the card's rectangle; null where the
+ * hazard has no such mark or the mark is no lane.
+ */
+const STAMPEDE_MARK = 'stampede';
+function markedLane(h: Hazard): Extract<Hazard['shape'], { kind: 'capsule' | 'box' }> | null {
+  const mark = h.mark;
+  if (mark === undefined || mark.kind !== STAMPEDE_MARK) return null;
+  return mark.shape.kind === 'capsule' || mark.shape.kind === 'box' ? mark.shape : null;
+}
+/** True when a mark that may carry chevrons stands in the state: an event's, a boss's or a lord's lane, or a lane marked as a stampede's. */
+export const eventMarks = (state: State): boolean => state.hazards.some((h) => h.phase === 'tell' && (EVENTS.includes(h.own['event']) || bossLane(h) || markedLane(h) !== null));
 const CHEVRON_PARTS = /backing|arrow/;
 const isChevronPart = (child: LayoutElement): boolean => CHEVRON_PARTS.test(child.name);
 
@@ -254,6 +266,19 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
       const [from, to] = laneEnds(h.shape, num(h, 'dir'));
       const HALF = 2;
       if (Math.abs(from.x - view.x) <= view.w / HALF && Math.abs(from.y - view.y) <= view.h / HALF) continue;
+      const pin = entryOf(safe, from, to);
+      if (pin !== null) add(pin);
+    } else {
+      // A lane marked as a stampede's that is neither the director's nor a boss's (one chevron a hazard, never
+      // two): the Crow Sweep's band. PICK (the lead's ruling of Dec 3, 2026, 9:56 PM MT, "by the same geometry as
+      // the boss's (first end off the screen ...)"; READ src/sim/enemies/crow.ts, laneOf: the hand cuts the lane
+      // at the view's own edge, so no band begins beyond the screen, and the capsule that hurts is drawn in by
+      // half the lane's width): the lane is run along the mark's rectangle from its first end, and it is "from
+      // off the screen" as the director's stampede is, where that end lies outside the HUD-safe rectangle; a band
+      // locked by a flock already inside it has none. To undo: ask the boss's test of the view here.
+      const lane = markedLane(h);
+      if (lane === null) continue;
+      const [from, to] = laneEnds(lane, num(h, 'dir'));
       const pin = entryOf(safe, from, to);
       if (pin !== null) add(pin);
     }

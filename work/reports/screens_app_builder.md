@@ -2,6 +2,116 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Note: the gradients the composer draws as one flat colour (BUILD-39 5), no rev. Dec 3, 2026, 11:43 PM MT
+
+Asked by the lead at 11:30 PM, answered by mail at 11:38 PM and 11:44 PM. No code moved.
+
+MEASURED on the layouts of main 36e6bd11 (`node /tmp/grad2.mjs 4`, a walk of every `.json` under `src/ui/layouts`; the tree walked differs from 36e6bd11 in 8 files of remap_keys, whose count is 68 on both): **17,495 pieces in 2,410 of 3,216 files, 39 of 47 screens**. A piece is an element with no kit part, not hidden, whose `fill` names a gradient and is not an edge fade (those are drawn, `edgeBands`, src/ui/compose.ts). The words' colour ramps are drawn and are not counted. Kinds: rules (4 units thin or less) 16,319; radial 966; other linear 210. The counts are over every file of a screen (its moments, the four windows, the three Text sizes).
+
+What a player sees: a rule's ends hard where they should fade (the 16,319); a flat tint with hard sides where a soft ground is composed (the radial ones and the fog).
+
+SEEN on the built page of 36e6bd11 at the wide window (dk-bg2 at that sha, `npm run build` exit 0, `node out/work/two-stills.mjs main36`):
+- post_revive: NO flat gold box. The layout's aura (24 pieces) stands under the layout's stand-in of the field, which the composer leaves out while a run is on. One aura is seen, the world's own. So 38 screens and 17,471 pieces are what a player can see.
+- world_map (fresh save, seven lands locked): one flat grey sheet with hard sides over all but the first land; the soft edge is a flat band.
+- revive_prompt: a flat red wash over the window and a hard black box round the prompt.
+
+Each screen (count, files, kinds, the pieces that are not rules):
+
+```
+abandon_confirm 228 (36 files): rules 228, radial 0, other 0 | 
+banish_confirm 174 (24 files): rules 174, radial 0, other 0 | 
+boss_warning 48 (24 files): rules 48, radial 0, other 0 | 
+buy_confirm 1627 (132 files): rules 1627, radial 0, other 0 | 
+chest 231 (96 files): rules 171, radial 0, other 60 | Longbow ribbon 12; Knight's Lance ribbon 12; Greatsword ribbon 12; Gilded Spurs ribbon 12; Whetstone ribbon 12
+codex_achievements 477 (42 files): rules 477, radial 0, other 0 | 
+codex_armoury 498 (66 files): rules 498, radial 0, other 0 | 
+codex_bestiary 462 (140 files): rules 462, radial 0, other 0 | 
+controller_lost 147 (24 files): rules 135, radial 12, other 0 | local dim 12
+credits 12 (48 files): rules 12, radial 0, other 0 | 
+defeat 540 (36 files): rules 540, radial 0, other 0 | 
+delete_save 108 (24 files): rules 108, radial 0, other 0 | 
+end_run_confirm 123 (12 files): rules 123, radial 0, other 0 | 
+evolution 48 (48 files): rules 48, radial 0, other 0 | 
+evolve_fuse_choice 63 (36 files): rules 63, radial 0, other 0 | 
+fusion 48 (48 files): rules 48, radial 0, other 0 | 
+import_save 362 (72 files): rules 362, radial 0, other 0 | 
+kit_swatch 18 (3 files): rules 18, radial 0, other 0 | 
+land_view 908 (36 files): rules 440, radial 432, other 36 | fog patch 216; fog drift N 216; fog band 36
+leave_prompt 123 (12 files): rules 123, radial 0, other 0 | 
+level_up 453 (96 files): rules 453, radial 0, other 0 | 
+loadout 144 (24 files): rules 144, radial 0, other 0 | 
+mount_won 168 (96 files): rules 144, radial 24, other 0 | local dim 24
+outfitter 60 (120 files): rules 60, radial 0, other 0 | 
+pause 306 (24 files): rules 306, radial 0, other 0 | 
+post_revive 24 (12 files): rules 0, radial 24, other 0 | safety aura ground glow 12; safety aura rising light 12
+refund_confirm 154 (24 files): rules 154, radial 0, other 0 | 
+remap_keys 1416 (108 files): rules 1416, radial 0, other 0 | 
+restart_confirm 123 (12 files): rules 123, radial 0, other 0 | 
+resume_panel 216 (66 files): rules 216, radial 0, other 0 | 
+revive_prompt 48 (12 files): rules 24, radial 24, other 0 | edge vignette 12; local dim 12
+save_notices 292 (84 files): rules 292, radial 0, other 0 | 
+settings 1422 (284 files): rules 1422, radial 0, other 0 | 
+stable 494 (156 files): rules 494, radial 0, other 0 | 
+store 3828 (362 files): rules 3828, radial 0, other 0 | 
+teach_captions 106 (48 files): rules 106, radial 0, other 0 | 
+upgrades 574 (144 files): rules 574, radial 0, other 0 | 
+victory 486 (36 files): rules 486, radial 0, other 0 | 
+world_map 936 (78 files): rules 372, radial 450, other 114 | fog layer 564
+```
+
+No such piece: app_icon, boss_bar, campaign_ending, found_banner, hud, land_rules, main_menu, title.
+
+RULED (lead, 11:38 PM): the radial drawer is one form: the revive prompt's two and the local dim of controller_lost and mount_won (36 pieces) in one rev, red first, a still before and after of each of the three; the fog (906 radial with post_revive's 24, which need none) after a still; the rules and the 210 linear pieces stay owed with these counts.
+
+## Rev I: rev H over the landed t36; the reveal flag, the Found tag and the results' reveal lines (E2, E3); O832's test under Node; paint-fill-rows' patience. Dec 3, 2026, 10:23 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 5d1e4c9af51f3299ff97c4a3924428a7f5897482, over rev H (69ef419da3c8d97256a5a81cabece4e47f431bad): 3e380a56 (the patience of paint-fill-rows), 1c9addbd (O832), bc9f9f45 (the reveal flag), 21e7441b (the Found tag and the results' lines), 5d1e4c9a (the merge of the landed main 36e6bd111462ccba22b83b48fbf73dcf288da059, t36; no conflict).
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only origin/main 5d1e4c9a -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 8, the eight files of `src/ui/layouts/remap_keys/` of rev H and no other (named to the sheets' painter at 69ef419d; it answered 9:40 PM MT that they ask no new register). No commit after rev H touches the four places: the same count from 3c67e654 is 4, all four main's own files of `assets-src/ui-kit/` come by the merge.
+
+A FAULT OF MINE, MENDED BEFORE ANY PUSH: the first commit of the reveal flag wrote its tests over `tests/app/reveal.test.ts`, which held the eight tests of the evolution's and the fusion's reveal (addendum 012 rule 9). SEEN in the quick list's count (2,863 passed where 2,867 stood and four were added). The file was put back as it was and the new tests stand in `tests/app/reveal-flag.test.ts`; the commit was amended while it was on no pushed branch. MEASURED after: the quick list 226 files, 2,874 passed.
+
+### 1. THE REVEAL FLAG (exact-rules l.71, E3; LR430), bc9f9f45
+
+- `revealLoan` of `src/app/core.ts`, called in the step after the rules': when the open overlay is a hand that holds the ride's loan (`meta.start.loan`), the weapon is written into the account's `revealed` and `fresh`, once. In the save by `saves.changeAccount` (never on a page that reads only, never in a ride played back); on a page with no save in the page's own memory. A weapon revealed before is given no second reveal and no second NEW.
+- Red first: `tests/app/reveal-flag.test.ts`, 1 failed of 3 (`expected [] to deeply equal ['pyre_nova']`); a fourth test holds the page with no save (the Store read by its own road reads the weapon as revealed and NEW after the hand, and not before).
+- So the Store's tab of the found weapons shows the weapon after its first hand (READ `stockOf` of `src/ui/binders/store.ts`; the Store's view is tested, its picture not looked at).
+
+### 2. THE FOUND TAG AND THE RESULTS' LINES (exact-rules l.69, E2; l.71, E3; SCREENS-run.md l.408, l.811, l.861), 21e7441b
+
+- The loan's card reads `Found` (`run.card.badge_found`) where a new item reads `New`: `src/ui/binders/level_up.ts`, `isLoan` (the card's item is `meta.start.loan` and is new to the build). SEEN in the Round 6 picture `UI58-1_m3` (read by `git show`, one file): `Weapon`, then `Found` on the light plate of `New`, and no `New` in the row. On a first reveal and on a later ride alike (E3: "use FOUND to mark the trial").
+- MEASURED on the four windows (a scratch, not committed): the word `Found` is laid at the size of `Weapon` beside it (26, 32, 36, 36 px) on a plate 169, 214, 255, 255 px wide (the second place's own width; no file draws a Found tag, so no width of its own is carried). The picture's star before the word is not drawn (no part).
+- The results of the first revealing run: `RunUi.revealedNow` (`src/ui/flow.ts`, the app's alone, written where the flag is); `runScreen` opens `victory_weapon_revealed` or `defeat_weapon_revealed`; `src/ui/binders/results.ts` fills `{weapon}` with the shown name and `{price}` with the Store's own price row (`ITEMS` of `src/ui/binders/store.ts`). A file that holds the two lines under a run that revealed nothing hides them.
+- Red first, `tests/app/reveal-flag.test.ts`: 1 failed of 6 (the results' moment), then 1 failed of 7 (the tag). Seven tests now. No picture of the built page was looked at for these three (the hand with Found, the two results).
+
+### 3. O832: THE WAIT FOR THE CARD HAS ITS TEST UNDER NODE, 1c9addbd
+
+`onePicture(clock, tMs, riding, does)` of `src/app/frame-clock.ts` is the loop's one picture, taken out of `src/app/game.ts` whole so it runs with no page; 2 new tests in `tests/app/frame-clock.test.ts`, red first 2 of 8.
+
+### 4. THE PATIENCE OF paint-fill-rows (found after rev H's run had begun), 3e380a56
+
+`tests/ui/paint-fill-rows.test.ts` l.82 "one track, one fill part where the kit has the track's picture": `paintFillOneTrack`, sized as the walk above it in the same file, which reads the same files (1,733 ms; alone this one took 664 ms, the greatest of three, 9:33 PM MT). No expect changed. The one-screen walks (eight places; the lead's yes of 9:56 PM MT) are NOT in this rev: each is owed its measure alone first.
+
+### Measures
+
+- MEASURED, the whole run of 5d1e4c9a in a clone of its own, niced, alone, 9:58 to 10:23 PM MT: `npm test`: 779 files, 11,729 passed, 0 failed, 1 expected fail, 50 skipped, 9 todo, 1,301.79 s, exit 0. `npx tsc --noEmit`: 0 lines. `npm run build`: exit 0; dist 3,428 files, 95,438,664 bytes. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.". The five arms of `tests/app/page-check.mjs` (live, fresh, bar, menus, map): each "page-check: all passed".
+- MEASURED before the merge, the quick list on 21e7441b, 9:54 to 9:58 PM MT: 226 files, 2,874 passed, 0 failed, 1 expected fail, 8 skipped, 221.52 s.
+- NOT RUN at the time of the mail: this sha on the newest kit's register (origin/agent/world-sheets 08b74f22, not on main). The new code reads no register (a text key on a tag, two lines' blanks, a moment's name); rev H's scratch on 329ae1d9 stands. It is run next and told only if red.
+
+### PICKS (3 new; rev H's four stand)
+
+- `src/app/core.ts` `revealLoan`: "presented" (E3 names no tick) is the step at whose end the hand with the loan's card is the open overlay. To undo: move the one call.
+- `src/ui/flow.ts` `runScreen`: where two results moments hold at once the chests left unopened keep Victory's (the reveal's file has no line for their gold; LR373) and the ring keeps Defeat's (G7); the reveal's lines are not shown on those two (SCREENS-run.md l.811, l.861 draw each alone). To undo: one line each.
+- `src/ui/binders/level_up.ts` `isLoan`: Found stands on the loan's card while the weapon is not carried; a later card that ranks the lent weapon up reads no Found (GAME-PLAN-systems.md l.245, "FOUND on a found weapon's loan").
+
+### NOT DONE
+
+- THE CROW SWEEP'S CHEVRON by `mark.kind === 'stampede'` (the lead's ruling of 9:56 PM MT, neither of my roads) is NOT in this sha: it is built and committed after it (d02b4f9d on my working branch, red first 4 of 48 with the band laid by the real hand; its file alone 48 passed), with no whole run yet: t38. ONE THING DIFFERS FROM THE RULING'S WORDS, a PICK there: the hand cuts the lane at the view's own edge (READ `src/sim/enemies/crow.ts`, `laneOf`), so no band's first end lies beyond the screen and the boss's test of the view would give the Crow Sweep no chevron ever; the band is run along its mark's rectangle and is "from off the screen" as the director's stampede is, where its first end lies outside the HUD-safe rectangle. A band locked by a flock already in the middle of the screen has none.
+- The one-screen walks' patience (eight places, each measured alone first); the four rows; G3's two lines; the Defeat art's part after WORLD 16 is on main; the icons' binding (owed after t37).
+- A ride resumed from a save after its reveal does not keep `revealedNow` (it is the app's and no save holds it): its results list no reveal. The reveal's lines on a Victory with chests left unopened and on a Defeat in a ring (the PICK above). The Found tag's star. The `Weapon revealed` banner's own road (`found_banner`) is as it was.
+- `firstRun` is "begun at the Title": READ that it equals "no ride begun before" on every road the screens offer (the Title's first ride shows only while `saves.rides() === 0`); dropped from this list for that reason unless told otherwise.
+- No boss fight ridden to see a chevron. The standing list of rev H stands (ending and credits; the saved Victory from the receipt; `fresh` for a mount; the read-only page's mount road; O833; the pan bar; clipboard; Controls group; the banner's reason line; `button.disabled` out of `PAINTED_DEAD` when WORLD 12 is on main; `LINE_HEIGHT` O639; two real tabs; Resume and Abandon; Import's paste box; remapped keys not saved; O755; the scroll gaps; the pad's default; Item.shade; the Bestiary's empty pane; the first frame's loading look; the seven readers of `stage === 'fight'`; the Runner's escape bar).
+
 ## Rev H: the dead Skip's words in the dead ink; the loan at the ride (O341); the six disk walks get a named patience; a boss's or a lord's lane from off the screen gets its chevron; G2's wide trigger cap carried. Dec 3, 2026, 9:32 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 3c67e6546df7fb31820f8e9009904989534ec313, over rev F and rev G (18f3aa6b): 46e3daad3561c9cadeef0e5e29c560022049d376 (dead words), 23eec28fd7da945ea9ae3812e39da8984434d771 (the loan), acfb2166018703d96aca3c161240aa710ddde2ac (the patience), be8f12c40cbd1b674b9ef588c27ac797e2a53c31 (the chevrons), ae37dfb6ed4cc23a119937d82a6793622c86f5e4 (G2's agent/screens-2 25a654df383d1122d122274221821dc07edd255d merged, which holds main 7a5b39ce, documents only) and 3c67e654 (the carry of its eight files).
