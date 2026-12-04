@@ -6,7 +6,8 @@
 // the iPad and the two phones show is the capture agent's rides' to show, the lead's ruling of Dec 3, 2026,
 // 5:21 PM MT), beside the
 // body's approved picture and FX7-1; the body at 100 and 400 percent; the three sayings; every key alone; a
-// 5 second clip of one attack and its strip. The moment of each body is the first time it stands whole inside the
+// 5 second clip of one attack and its strip (a clip over 3 MB is laid under the out folder, not in proof/: the
+// lead's word of Dec 3, 2026, 7:43 PM MT; level-proof.py says its path, bytes and sha256). The moment of each body is the first time it stands whole inside the
 // wide window, under the screen's top strip, with the knight not over it, in that attack (still.mjs, --nth seen):
 // the giant's Giant Hook, the Captain's Heavy Cleave, and of the Ogre the tell of any of his attacks (the pictures
 // carry the attack's name where it is not the Overhead Smash; the Smash's of an older ride then stay until removed).

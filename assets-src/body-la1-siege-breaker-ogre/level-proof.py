@@ -18,7 +18,8 @@ name, so the Smash's stay beside them.
   the three sayings: the scene's stand-in, the painted Ogre as the scene's item says it today, the painted
      Ogre as the rules say it, the same tick, at 400 percent;
   the strips of the body alone: every key, at the wide window's size and at 400 percent;
-  the clip's frames, every one of the attack, the Ogre alone at 200 percent, and the clip itself (MP4).
+  the clip's frames, every one of the attack, the Ogre alone at 200 percent, and the clip itself (MP4: in proof/
+     where it is at most 3 MB, else under the run's folder of out/, see film()).
 
 No size is typed: the stills' pixels a L, the body's place and the view are read from FACTS-fight1.json and the
 drawn length from the part (part.json, which tests/world/bodies/big/keys.test.ts holds to the plan's table).
@@ -85,6 +86,27 @@ def jpeg(im):
     b = io.BytesIO()
     im.convert('RGB').save(b, 'JPEG', quality=92)
     return b.getvalue()
+
+
+def film(clip, per_second, name, beside):
+    """The clip's frames as a film (MP4). It is laid in proof/ where it is at most MOST bytes; a film over that is
+    laid in `beside` (the run's folder under out/) and is no file of proof/: the lead's word of Dec 3, 2026,
+    7:43 PM MT (the Captain's clip out of the tree, sent with the rev's mail), taken by me for every film over the
+    proof rule's most a file. Says the path, the bytes and the sha256."""
+    import hashlib
+    path = os.path.join(beside, name)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(per_second), '-i', os.path.join(clip, '%04d.png'),
+                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', path], check=True)
+    held = os.path.join(PROOF, name)
+    if os.path.exists(held):
+        os.remove(held)
+    size = os.path.getsize(path)
+    if size <= MOST:
+        os.replace(path, held)
+        path = held
+    sha = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+    print(f'{os.path.relpath(path, ROOT)}  {size} bytes, sha256 {sha}{"" if path == held else "  OVER 3 MB: under out/, not in proof/"}')
+    return path
 
 
 def ground_of(im):
@@ -212,10 +234,8 @@ def main():
             im = Image.open(os.path.join(ROOT, f['clip'], frames[n])).convert('RGB').crop(b).resize((w * 2, h * 2), Image.NEAREST)
             sheet.paste(im, (PAD + (i % per) * (w * 2 + PAD), PAD + (i // per) * (h * 2 + PAD)))
         save_rows(sheet, f'{BODY} {attack} from tell to recovery every third tick at 200 percent', rows, h * 2)
-        mp4 = os.path.join(PROOF, f'Dusk Knight - {BODY} {attack} from tell to recovery, 5 seconds - {wide["width"]}x{wide["height"]}.mp4')
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(f['perSecond']), '-i', os.path.join(ROOT, f['clip'], '%04d.png'),
-                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', mp4], check=True)
-        print(f'{os.path.basename(mp4)}  {os.path.getsize(mp4)} bytes; attack frames {first} to {after}; phases {phases}')
+        film(os.path.join(ROOT, f['clip']), f['perSecond'], f'Dusk Knight - {BODY} {attack} from tell to recovery, 5 seconds - {wide["width"]}x{wide["height"]}.mp4', out)
+        print(f'attack frames {first} to {after}; phases {phases}')
 
 
 if __name__ == '__main__':
