@@ -194,11 +194,13 @@ describe('the app sends the side as the input `face`, when it changes', () => {
   it('the told side is in the ride\'s state: two rides alike but for it differ in their hash while it stands, and agree again when it is taken away', () => {
     const told = riding();
     const plain = riding();
-    told.face(1);
+    // The side he faces already: nothing but the told side itself is unlike between the two.
+    told.face(told.state()!.rider.facing);
     told.step(); plain.step();
     expect(hashState(told.state()!)).not.toBe(hashState(plain.state()!));
     told.face();
     told.step(); plain.step();
     expect('faceTold' in told.state()!.rider).toBe(false);
+    expect(hashState(told.state()!)).toBe(hashState(plain.state()!));
   }, RIDES_LOOP_MS);
 });
