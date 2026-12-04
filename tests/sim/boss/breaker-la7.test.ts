@@ -8,6 +8,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { SOUND_KEY_JOIN, kitCardNumber, levels, soundTriggers } from '../../../src/data/index';
 import { STANDING_STONE_KEY, standingStone, standingStoneOwn } from '../../../src/sim/boss/breaker-la7';
 import { boss } from '../../../src/sim/boss/index';
+import { shapeTouchesRider } from '../../../src/sim/rider/geometry';
 import { breakerSigns } from '../../../src/sim/boss/roles';
 import { RIDER_PASSING, solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Barrier, Hazard, HazardShape, LevelId, SimEvent, Vec } from '../../../src/sim/contract/index';
@@ -1241,4 +1242,111 @@ describe('Standing Stone: the strip against the real rider (l.53, l.54)', () => 
       for (const h of got.hits) expect(h.type === 'riderHit' && h.from === got.from && h.attack).toBe(got.told);
     }
   });
+});
+
+// O1062 (J LA7 EDGE, NOT TESTED until now): the kit's gap against the real rider's hit, at the gap's very
+// edge. The tests of the edge above judge places of no width by the contract's shapes; here the rider's own
+// module takes the band's hits (step 10, takeHits) on a knight who stands, and where his hurt circle lies is
+// judged by the rider's own reading of a shape (src/sim/rider/geometry.ts, shapeTouchesRider). "A gap of 50
+// degrees is cut out of it, with its middle 110 degrees round from the line to the knight" (the kit's B3):
+// a knight the tell shows clear at the gap's edge is hit by nothing, and one a little over the edge is hit.
+describe('the Quake\'s gap against the real rider, at the gap\'s edge (O1062)', () => {
+  /** How many halvings find the last place the tell shows clear: more than a double has bits. No number of the game. */
+  const HALVINGS = 80;
+
+  /** The Quake with its strip shown and the real rider; the fight stands in the Quake's tell. */
+  function told(): { f: BossFixture; b: Vec; r: number; hurt: number; tells: Hazard['shape'][]; gap: number } {
+    const f = boggart(false, LAND, true);
+    sheltered(f);
+    const b = { ...bossBody(f).pos };
+    return {
+      f, b,
+      // The middle of the band's way: the floor the band crosses whole.
+      r: (BAND.fromL + BAND.toL) / 2,
+      hurt: f.data.number('rider_hurt_radius_L'),
+      tells: marks(f, 'tell').map((h) => h.shape),
+      gap: radians(f.data.number('breaker.quake.gap_deg')),
+    };
+  }
+
+  /** The knight of the real rider held at a place from the tell to the Quake's recovery: the hits that landed on him. */
+  function stoodAt(q: ReturnType<typeof told>, angle: number): { hits: SimEvent[]; moved: number; from: number; attack: string } {
+    const { f } = q;
+    const p = at(q.b, angle, q.r);
+    const before = events(f, 'riderHit').length;
+    const attack = marks(f, 'tell')[0]!.attack;
+    const limit = f.ctx.ticks(f.data.number('level_length_s'));
+    let ticks = 0;
+    let moved = 0;
+    while (!(own(f).phase === 'recovery' && own(f).attack === 'quake')) {
+      rideTo(f, p);
+      f.state.rider.prev = { ...p };
+      tickWithHits(f);
+      moved = Math.max(moved, Math.hypot(f.state.rider.pos.x - p.x, f.state.rider.pos.y - p.y));
+      ticks += 1;
+      if (ticks > limit) throw new Error('never reached: the Quake\'s recovery');
+    }
+    return { hits: events(f, 'riderHit').slice(before), moved, from: bossBody(f).id, attack };
+  }
+
+  /** Does the tell show the knight clear at this angle: no piece of it touches his hurt circle, by the rider's own reading. */
+  const shownClear = (q: ReturnType<typeof told>, angle: number): boolean => {
+    const p = at(q.b, angle, q.r);
+    return !q.tells.some((shape) => shapeTouchesRider(shape, p, p, q.hurt));
+  };
+
+  /**
+   * On one side of the gap, the last angle from the gap's middle at which the tell shows the knight clear and
+   * the first at which it does not: two doubles with none between them, or as near as HALVINGS bring them.
+   */
+  function edgeOf(q: ReturnType<typeof told>, side: number): { clear: number; marked: number } {
+    const mid = own(q.f).gapMid;
+    let clear = mid;
+    let marked = mid + (side * q.gap) / 2;
+    expect(shownClear(q, clear), 'the gap\'s middle is shown clear').toBe(true);
+    expect(shownClear(q, marked), 'a knight on the gap\'s edge line is not').toBe(false);
+    for (let i = 0; i < HALVINGS; i++) {
+      const half = (clear + marked) / 2;
+      if (half === clear || half === marked) break;
+      if (shownClear(q, half)) clear = half; else marked = half;
+    }
+    return { clear, marked };
+  }
+
+  for (const side of [1, -1]) {
+    it(`${side > 0 ? 'the edge the gap ends at' : 'the edge the gap begins at'}: the knight at the last place the tell shows him clear is hit by nothing through the whole Quake, and half his hurt circle over the edge he is hit`, () => {
+      const q = told();
+      const { clear, marked } = edgeOf(q, side);
+      // The two places are one hair of the angle apart, and both in the gap by his centre: his circle reaches the edge.
+      expect(Math.abs(marked - clear)).toBeLessThan(NEAR);
+      expect(inGap(q.f, at(q.b, clear, q.r), 0)).toBe(true);
+      // The control of the place: it is not behind the stone, where the strip would keep him anyway.
+      const lee = s(q.f).lee!;
+      expect(Math.abs(byStrip(lee, at(q.b, clear, q.r)).across)).toBeGreaterThan(lee.halfL + q.hurt);
+
+      const safe = stoodAt(q, clear);
+      expect(safe.moved, 'he stands where he was put').toBeLessThan(NEAR);
+      expect(safe.hits, 'shown clear by the tell, at the gap\'s very edge').toEqual([]);
+
+      // The same Quake anew, the knight half his hurt circle further round, over the edge: the band lands on him.
+      const q2 = told();
+      const over = stoodAt(q2, marked + (side * q2.hurt) / 2 / q2.r);
+      expect(over.moved).toBeLessThan(NEAR);
+      expect(over.hits.length, 'half a hurt circle over the edge').toBeGreaterThan(0);
+      for (const h of over.hits) expect(h.type === 'riderHit' && h.from === over.from && h.attack).toBe(over.attack);
+
+      // The reading: how far over the edge the first hit lies, by rides of the real rider, each a Quake anew.
+      // The frame ends a strike's piece a rounding short of the gap (J LA7 EDGE), so the first place the tell
+      // marks is not hurt; the floor between is narrower than the test's hair.
+      let unhurt = marked;
+      let hurt = marked + (side * q.hurt) / 2 / q.r;
+      for (let i = 0; i < HALVINGS; i++) {
+        const half = (unhurt + hurt) / 2;
+        if (half === unhurt || half === hurt) break;
+        if (stoodAt(told(), half).hits.length > 0) hurt = half; else unhurt = half;
+      }
+      expect(Math.abs(hurt - marked)).toBeLessThan(NEAR);
+      console.log(`READING LA7 gap's edge against the real rider, side ${side}: the knight ${q.r} L out, hurt radius ${q.hurt} L; the last angle shown clear and the first marked ${Math.abs(marked - clear).toExponential(2)} rad apart; the first hit ${Math.abs(hurt - marked).toExponential(2)} rad beyond the first marked place (${(Math.abs(hurt - marked) * q.r).toExponential(2)} L of floor the tell marks and no strike hurts)`);
+    });
+  }
 });
