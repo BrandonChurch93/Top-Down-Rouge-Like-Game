@@ -2,6 +2,102 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## BUILD-37 point 7 (f): the evolved Iron Snares on the bosses of 22 more levels (Dec 4, 2026)
+
+Written at 02:21 MT (24-hour clock, read at the writing). A measure for the manager; no rule moved, nothing tuned. This commit holds the report alone, no code and no test; the code under it is e4bf4f72335df6e349b5581bbc1c37dfc7d3652c (the hand-in for t38, on the landed main 43ae4af6).
+
+What was run (MEASURED, 1:40 AM to 2:20 AM MT, on the tree of fc473b56 with the scratch ride file its one untracked file, removed after; `git status --short` empty at the end): the same scratch file as the BUILD-32 section below (printed whole at its foot; committed nowhere), once a level:
+`MAW_LEVEL=<level> MAW_RIDERS=all MAW_FORM=evolved MAW_SEEDS=0,1,2,3 MAW_OUT=<file> npx vitest run tests/sim/weapons/zz_maw.test.ts`
+for LA1.2 to LA1.9, LA2.1 to LA8.1 and LA2.10 to LA8.10: 22 levels, 4 rides each, 88 of 88 tests passed (every ride to its end without a throw). The 22 runs went three abreast on this machine (4 cores); a ride is counted in ticks, so the numbers do not hang on the load. They are not whole runs and no whole run stood beside them.
+
+What is the stand-in, as before (STATED): the rides are mine, steered by the riders' own mind (`riderStart`, `decide`, `makeMind`), rider `all`, the riders' seeds 0 to 3; the one thing not the riders' is that the knight holds `iron_snares` evolved at `rank_cap` from the first tick. A fight, the Snares' damage and the three places are counted as the BUILD-32 section says. The walls are the walls of 43ae4af6: a level whose rooms the walls' trial changes is to be ridden again after it.
+
+How the 88 rides ended: 81 cleared, 7 ended in death (LA5.10: 2, LA6.10: 2, LA8.10: 3; with my start, so not a number of the riders' table). In 8 of the 28 rides of a tenth level the rider fused the Snares away (Stormward Snares) before the lord: those 8 lord fights hold no Maw and are left out; 2 rides of LA5.10 ended before the lord. So 18 lord fights are counted, 220 fights in all.
+
+Pooled (same columns as below, but the first):
+
+| Fights | Count | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|
+| all 220 | 220 | 4 | 178718 of 1855132 | 9.6% | 27.2 | 29.9 | 1714 | 4.3% | 18.3% | 77.3% |
+| land 1, levels 2 to 9 | 92 | 4 | 50256 of 421225 | 11.9% | 27.4 | 19.9 | 514 | 3.7% | 16.5% | 79.7% |
+| lands 2 to 8, levels 1 and 10 | 128 | 0 | 128462 of 1433907 | 9.0% | 27.1 | 37.0 | 1200 | 4.5% | 19.0% | 76.4% |
+| the first fight of a level | 88 | 2 | 57078 of 316558 | 18.0% | 28.7 | 22.6 | 684 | 3.8% | 19.0% | 77.1% |
+| later fights, not lords | 114 | 2 | 70948 of 727525 | 9.8% | 29.5 | 21.1 | 680 | 3.5% | 17.0% | 79.4% |
+| the lords of lands 2 to 8 | 18 | 0 | 50692 of 811049 | 6.3% | 23.3 | 120.8 | 350 | 5.6% | 19.1% | 75.3% |
+
+Over the whole ride (the 80 rides that still held the Maw at the end): the Snares gave 9,122,683 of 33,406,937 damage, 27.3%.
+
+What it says:
+- The picture of LA1.1 holds on the other 22 levels: about 27 a second on a boss (LA1.1: 25 to 28), 4 fights of 220 with no Snare damage (LA1.1: 3 of 46), all four in land 1 (the Ogre of LA1.3, the Fox Plunder Rider of LA1.3 and LA1.7, the Warchief of LA1.8). The boss touches a waiting jaw about 4% of a fight and is nearer the knight than every jaw about 18% of it.
+- The share falls as the boss's life grows, the rate does not: 18.0% of the first boss's damage, 9.8% of a later boss's, 6.3% of a lord's, at 28.7, 29.5 and 23.3 a second.
+- The lords of lands 2 to 8 are not the Castellan of LA1.10 over again: 23.3 a second pooled (Castellan Vane: 7.7), 5.6% of the time on a jaw (he: 1.2%). The lowest lord is the Winter Sovereign, one fight: 12.1 a second, 3.2%.
+- Lowest by rate: the Fox Plunder Rider (9.4 a second on LA1.3, 11.2 on LA1.7; but 25.2 on LA1.6) and the Drowned Bell Captain (11.9). Highest: the Battlement Gargoyle of LA1.4 (63.3) and the Giant Gargoyle Hound of LA1.2 (52.1).
+
+By level and boss (the share and the rate: pooled, then in brackets the median and the least to the most of the fights):
+
+| Level | Boss | Fights | With no Snare damage | Snares of all damage | Share | Snares a second on the boss | Seconds a fight | Jaws sprung | Touching a waiting jaw | Nearer than every jaw | Farther |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LA1.2 | giant_gargoyle_hound | 4 | 0 | 1751 of 7385 | 23.7% (23.5; 12.1 to 35.8) | 52.1 (47.9; 28.5 to 85.1) | 8.4 | 16 | 5.7% | 17.3% | 77.1% |
+| LA1.2 | brigand_quarrelmaster | 4 | 0 | 1887 of 18784 | 10.0% (9.4; 6.9 to 14.5) | 27.6 (28.0; 20.8 to 34.4) | 17.1 | 14 | 3.7% | 9.4% | 86.8% |
+| LA1.3 | siege_breaker_ogre | 4 | 1 | 1105 of 9752 | 11.3% (14.2; 0.0 to 17.0) | 18.8 (20.2; 0.0 to 44.0) | 14.7 | 10 | 2.0% | 31.9% | 66.3% |
+| LA1.3 | fox_plunder_rider | 4 | 1 | 851 of 10968 | 7.8% (5.7; 0.0 to 11.8) | 9.4 (10.3; 0.0 to 23.9) | 22.8 | 9 | 1.2% | 17.5% | 81.3% |
+| LA1.3 | powder_badger | 4 | 0 | 1078 of 20169 | 5.3% (5.2; 2.4 to 8.6) | 17.3 (16.6; 8.6 to 26.1) | 15.5 | 12 | 3.9% | 17.5% | 78.5% |
+| LA1.4 | brigand_quarrelmaster | 4 | 0 | 1733 of 10224 | 17.0% (15.0; 10.3 to 27.6) | 21.6 (18.1; 14.7 to 35.4) | 20.1 | 13 | 4.4% | 7.8% | 87.7% |
+| LA1.4 | giant_battering_rammer | 4 | 0 | 1833 of 12272 | 14.9% (15.2; 13.5 to 15.9) | 43.5 (42.7; 40.6 to 48.4) | 10.5 | 16 | 2.9% | 27.8% | 69.4% |
+| LA1.4 | battlement_gargoyle | 4 | 0 | 4030 of 21472 | 18.8% (20.8; 11.4 to 22.0) | 63.3 (70.4; 38.3 to 74.2) | 15.9 | 39 | 4.4% | 15.2% | 80.5% |
+| LA1.5 | powder_badger | 4 | 0 | 1716 of 10060 | 17.1% (18.6; 4.5 to 26.6) | 22.6 (30.1; 4.6 to 34.0) | 19.0 | 15 | 4.5% | 15.1% | 80.5% |
+| LA1.5 | battlement_gargoyle | 4 | 0 | 1734 of 16014 | 10.8% (9.4; 5.6 to 19.1) | 30.1 (25.9; 18.2 to 46.3) | 14.4 | 22 | 6.8% | 24.8% | 68.5% |
+| LA1.5 | siege_breaker_ogre | 4 | 0 | 1984 of 28088 | 7.1% (6.8; 2.5 to 12.1) | 32.2 (32.2; 11.3 to 52.7) | 15.4 | 18 | 3.2% | 22.1% | 74.5% |
+| LA1.6 | fox_plunder_rider | 4 | 0 | 2442 of 11176 | 21.9% (19.0; 17.8 to 31.6) | 25.2 (23.4; 21.4 to 31.4) | 24.2 | 25 | 2.7% | 15.6% | 81.7% |
+| LA1.6 | brigand_quarrelmaster | 4 | 0 | 2512 of 20956 | 12.0% (12.3; 6.5 to 16.8) | 33.9 (33.3; 20.3 to 54.5) | 18.5 | 19 | 5.1% | 10.0% | 84.6% |
+| LA1.6 | skull_banner_warchief | 4 | 0 | 1310 of 23468 | 5.6% (5.5; 2.4 to 8.9) | 23.9 (21.7; 13.0 to 37.4) | 13.7 | 13 | 3.8% | 16.6% | 79.9% |
+| LA1.7 | battlement_gargoyle | 4 | 0 | 3983 of 14564 | 27.3% (27.8; 22.5 to 31.4) | 37.5 (36.3; 33.6 to 45.1) | 26.6 | 55 | 7.6% | 25.0% | 67.4% |
+| LA1.7 | fox_plunder_rider | 4 | 1 | 1323 of 17566 | 7.5% (6.5; 0.0 to 11.2) | 11.2 (13.6; 0.0 to 19.1) | 29.5 | 15 | 1.4% | 16.9% | 81.7% |
+| LA1.7 | powder_badger | 4 | 0 | 3141 of 30125 | 10.4% (11.4; 4.3 to 14.1) | 32.9 (35.1; 16.1 to 43.2) | 23.9 | 29 | 3.7% | 17.4% | 78.9% |
+| LA1.8 | skull_banner_warchief | 4 | 1 | 1645 of 12056 | 13.6% (13.2; 0.0 to 28.5) | 19.7 (16.4; 0.0 to 44.2) | 20.9 | 26 | 3.2% | 25.1% | 71.7% |
+| LA1.8 | siege_breaker_ogre | 4 | 0 | 1924 of 22688 | 8.5% (8.8; 6.0 to 10.3) | 29.2 (31.0; 19.3 to 37.0) | 16.5 | 14 | 1.2% | 24.9% | 73.9% |
+| LA1.8 | brigand_quarrelmaster | 4 | 0 | 2136 of 31832 | 6.7% (6.4; 5.7 to 8.3) | 22.8 (24.5; 17.8 to 25.3) | 23.4 | 15 | 2.1% | 4.1% | 93.7% |
+| LA1.9 | powder_badger | 4 | 0 | 3596 of 14941 | 24.1% (22.8; 14.8 to 35.4) | 31.7 (31.0; 24.2 to 39.0) | 28.4 | 38 | 4.0% | 11.8% | 84.2% |
+| LA1.9 | battlement_gargoyle | 4 | 0 | 4403 of 23628 | 18.6% (16.3; 10.5 to 31.4) | 43.6 (47.5; 26.4 to 50.6) | 25.2 | 54 | 7.5% | 20.7% | 71.7% |
+| LA1.9 | skull_banner_warchief | 4 | 0 | 2139 of 33037 | 6.5% (5.6; 4.7 to 10.0) | 16.1 (19.1; 8.4 to 25.4) | 33.3 | 27 | 2.5% | 5.5% | 92.0% |
+| LA2.1 | giant_dire_wolf | 4 | 0 | 1657 of 7633 | 21.7% (23.4; 2.8 to 37.2) | 42.4 (50.9; 6.0 to 64.2) | 9.8 | 15 | 2.3% | 25.3% | 72.4% |
+| LA2.1 | briar_huntmistress | 4 | 0 | 1455 of 19424 | 7.5% (4.9; 3.6 to 16.6) | 18.8 (14.8; 7.4 to 41.6) | 19.3 | 13 | 3.5% | 4.7% | 91.7% |
+| LA2.10 | wolfmother_thane | 4 | 0 | 2201 of 18136 | 12.1% (12.6; 8.8 to 14.6) | 17.9 (19.0; 12.7 to 22.2) | 30.8 | 40 | 3.7% | 11.7% | 84.6% |
+| LA2.10 | hollow_sentinel | 4 | 0 | 2811 of 27208 | 10.3% (12.7; 1.3 to 14.6) | 36.4 (41.0; 5.4 to 59.1) | 19.3 | 23 | 4.0% | 27.3% | 68.8% |
+| LA2.10 | the_horned_warden | 3 | 0 | 7301 of 109620 | 6.7% (5.0; 5.0 to 10.0) | 24.5 (19.0; 18.0 to 36.5) | 99.1 | 56 | 5.2% | 28.6% | 66.1% |
+| LA3.1 | giant_bog_drowned | 4 | 0 | 1243 of 8308 | 15.0% (11.0; 6.4 to 31.6) | 24.8 (17.1; 14.7 to 42.1) | 12.6 | 18 | 4.0% | 21.9% | 74.1% |
+| LA3.1 | marsh_gas_ferryman | 4 | 0 | 1760 of 20037 | 8.8% (6.4; 5.2 to 17.1) | 23.3 (20.9; 12.3 to 37.0) | 18.9 | 17 | 5.0% | 12.7% | 82.1% |
+| LA3.10 | drowned_colossus | 4 | 0 | 3851 of 19928 | 19.3% (19.8; 12.5 to 25.2) | 42.4 (45.4; 28.1 to 54.5) | 22.7 | 31 | 3.4% | 26.5% | 70.0% |
+| LA3.10 | drowned_bell_captain | 4 | 0 | 1378 of 29860 | 4.6% (4.7; 2.9 to 6.2) | 11.9 (13.6; 6.0 to 16.1) | 29.0 | 19 | 2.3% | 18.9% | 78.8% |
+| LA3.10 | the_drowned_baron | 3 | 0 | 6536 of 108670 | 6.0% (6.4; 4.8 to 6.8) | 23.0 (24.1; 20.2 to 25.3) | 94.9 | 42 | 6.6% | 9.0% | 84.4% |
+| LA4.1 | giant_jackal_raider | 4 | 0 | 1770 of 8907 | 19.9% (19.3; 14.0 to 27.0) | 36.7 (36.9; 26.4 to 52.9) | 12.1 | 19 | 2.5% | 35.9% | 61.6% |
+| LA4.1 | giant_dune_scorpion | 4 | 0 | 2986 of 22632 | 13.2% (10.5; 5.5 to 26.2) | 41.6 (32.5; 21.9 to 71.3) | 17.9 | 24 | 4.0% | 13.9% | 81.9% |
+| LA4.10 | cinder_dung_roller | 4 | 0 | 4209 of 21069 | 20.0% (20.2; 18.6 to 21.1) | 32.1 (33.8; 26.8 to 35.3) | 32.8 | 37 | 3.4% | 15.1% | 81.5% |
+| LA4.10 | giant_dune_scorpion | 4 | 0 | 2425 of 32584 | 7.4% (8.0; 4.9 to 8.9) | 28.1 (29.7; 17.7 to 37.2) | 21.6 | 22 | 2.5% | 30.1% | 67.4% |
+| LA4.10 | pharaoh_of_dust | 4 | 0 | 7090 of 168720 | 4.2% (3.0; 2.0 to 8.9) | 18.6 (14.3; 7.8 to 44.8) | 95.3 | 45 | 4.6% | 37.0% | 58.3% |
+| LA5.1 | giant_frost_draugr | 4 | 0 | 945 of 9576 | 9.9% (8.7; 5.8 to 16.3) | 19.5 (17.1; 11.9 to 30.8) | 12.1 | 21 | 3.1% | 16.1% | 81.0% |
+| LA5.1 | frostbow_draugr | 4 | 0 | 1892 of 23780 | 8.0% (7.6; 4.1 to 12.3) | 22.4 (23.9; 11.7 to 35.1) | 21.1 | 16 | 4.6% | 5.3% | 89.8% |
+| LA5.10 | crag_wyvern_matriarch | 4 | 0 | 4528 of 21703 | 20.9% (23.1; 10.6 to 26.8) | 32.0 (35.8; 15.9 to 43.4) | 35.3 | 59 | 4.1% | 20.9% | 75.0% |
+| LA5.10 | avalanche_ettin | 2 | 0 | 1782 of 17585 | 10.1% (10.1; 9.0 to 11.2) | 41.3 (41.4; 41.1 to 41.7) | 21.6 | 14 | 2.8% | 16.2% | 80.7% |
+| LA5.10 | the_winter_sovereign | 1 | 0 | 1506 of 47113 | 3.2% (3.2; 3.2 to 3.2) | 12.1 (12.1; 12.1 to 12.1) | 124.3 | 10 | 3.5% | 30.3% | 66.2% |
+| LA6.1 | giant_hellhound | 4 | 0 | 1356 of 10208 | 13.3% (13.5; 10.0 to 16.3) | 30.2 (32.9; 18.4 to 40.7) | 11.2 | 13 | 2.7% | 35.2% | 61.9% |
+| LA6.1 | twin_forge_wardens | 4 | 0 | 1898 of 25024 | 7.6% (6.6; 2.7 to 14.8) | 23.3 (25.1; 6.8 to 38.5) | 20.4 | 15 | 4.4% | 12.0% | 83.4% |
+| LA6.10 | ember_wyrm | 4 | 0 | 5730 of 25304 | 22.6% (22.1; 17.4 to 29.1) | 35.3 (34.9; 30.5 to 41.5) | 40.6 | 74 | 3.8% | 16.7% | 79.4% |
+| LA6.10 | basalt_behemoth | 4 | 0 | 2999 of 37918 | 7.9% (7.8; 5.4 to 10.6) | 31.4 (29.8; 19.5 to 55.4) | 23.9 | 26 | 2.2% | 19.8% | 78.1% |
+| LA6.10 | the_ashen_monarch | 2 | 0 | 6334 of 105049 | 6.0% (6.0; 4.8 to 7.2) | 25.6 (25.4; 24.7 to 26.2) | 123.8 | 45 | 6.2% | 28.4% | 65.4% |
+| LA7.1 | giant_redcap_cutthroat | 4 | 0 | 1988 of 10766 | 18.5% (17.5; 13.9 to 25.0) | 39.9 (38.9; 25.3 to 62.5) | 12.4 | 23 | 5.0% | 9.0% | 86.1% |
+| LA7.1 | deaths_head_moth | 4 | 0 | 3263 of 27444 | 11.9% (12.0; 7.0 to 16.6) | 40.0 (41.3; 22.1 to 66.0) | 20.4 | 32 | 1.1% | 19.5% | 79.3% |
+| LA7.10 | hollow_herald | 4 | 0 | 3342 of 27096 | 12.3% (10.4; 5.8 to 22.6) | 17.5 (15.0; 7.6 to 34.4) | 47.8 | 73 | 3.5% | 19.8% | 76.7% |
+| LA7.10 | briar_boggart | 4 | 0 | 4656 of 40648 | 11.5% (12.2; 8.0 to 13.5) | 39.4 (39.1; 30.1 to 60.8) | 29.5 | 36 | 3.4% | 38.5% | 58.0% |
+| LA7.10 | the_gloaming_queen | 3 | 0 | 12240 of 151203 | 8.1% (8.2; 6.5 to 9.5) | 26.0 (28.7; 20.2 to 29.7) | 156.7 | 85 | 6.1% | 5.7% | 88.3% |
+| LA8.1 | giant_brazen_eye_wheel | 4 | 0 | 1445 of 11476 | 12.6% (11.2; 8.5 to 19.5) | 29.2 (25.2; 19.2 to 49.1) | 12.4 | 12 | 2.0% | 27.3% | 70.7% |
+| LA8.1 | hierarch_of_the_host | 4 | 0 | 3806 of 28982 | 13.1% (11.5; 3.8 to 25.6) | 35.6 (33.6; 17.0 to 46.8) | 26.7 | 67 | 5.9% | 6.6% | 87.5% |
+| LA8.10 | smoke_chain_bearer | 4 | 0 | 4842 of 26290 | 18.4% (18.5; 16.6 to 20.1) | 28.3 (28.4; 22.8 to 36.8) | 42.7 | 51 | 4.3% | 16.2% | 79.6% |
+| LA8.10 | gold_seam_titan | 4 | 0 | 5552 of 43332 | 12.8% (12.1; 10.4 to 16.6) | 50.2 (52.3; 40.7 to 69.5) | 27.6 | 40 | 4.2% | 23.4% | 72.1% |
+| LA8.10 | the_dawn_archon | 2 | 0 | 9685 of 120674 | 8.0% (8.1; 7.3 to 8.8) | 26.3 (27.2; 21.4 to 33.1) | 184.2 | 67 | 5.7% | 8.0% | 86.3% |
+
+NOT DONE: levels 2 to 9 of lands 2 to 8 (56 levels); rider `none` on these levels; no ride of the riders' own command with the Snares evolved by the cards alone; no split of bites from Bleed; no second sample of the lords the rider fused the Snares away from. PICKS: none new, no code moved.
+
 ## THE HAND-IN FOR T38 (Dec 4, 2026): WEAPONS 15, 16 and 17 as ONE sha, on the landed main 43ae4af6
 
 Written at 01:38 MT (24-hour clock, read at the writing). The last code commit is e4bf4f72335df6e349b5581bbc1c37dfc7d3652c; what follows it on the branch is this report only.
