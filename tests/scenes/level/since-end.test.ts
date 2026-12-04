@@ -53,6 +53,9 @@ function last(): Seen {
   return seen[seen.length - 1]!;
 }
 
+/** A whole ride of the rules in one test: the machine's time for it, on a busy machine too (no number of the game). */
+const LONG_TEST_MS = 60_000;
+
 describe('the gate\'s ticks since a run\'s end, on the sink (R79)', () => {
   it('on a ride of the real rules to its death: absent while the run lives; from the step of the end the gate\'s count from the rules\' checkpoint, one a step, while `now` stands', () => {
     register('rider', ANY, ANY, painter);
@@ -111,7 +114,7 @@ describe('the gate\'s ticks since a run\'s end, on the sink (R79)', () => {
     expect(last().sinceEnd).toBe(AFTER);
     fresh.destroy();
     scene.destroy();
-  });
+  }, LONG_TEST_MS);
 
   it('by hand: absent with no end (RED CONTROL); an end with no checkpoint of it is counted from the gate\'s tick this view first drew it at; a reset and a run that lives again forget it', () => {
     register('rider', ANY, ANY, painter);

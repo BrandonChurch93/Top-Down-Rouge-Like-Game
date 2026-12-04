@@ -5,16 +5,17 @@ clip that src/world/bodies/big/dev/still.mjs wrote under out/, and the two appro
 Run: node src/world/bodies/big/dev/still.mjs --replay <replay> --elite enemy_la1_ironclad_captain --moment "tell:Heavy Cleave:0.9" --clip 5 --lead 1 --out <out>
      python3 assets-src/body-la1-ironclad-captain/level-proof.py <out> <approved FX7-1> [<out of a run with --moment move::<share>, his arrival> [<out of a run with --nth, whose clip is taken>]]
 
-  a sheet a window (JPEG, quality 92): the still with the painted Captain told by the rules, FX7-1 beside it and
+  a sheet of the wide window (JPEG, quality 92; no other window's still is made a proof picture, PROVED below): the still with the painted Captain told by the rules, FX7-1 beside it and
      the approved Captain of EN3 (passed-in/EN3-1-ironclad-captain-crop.png), each at the still's own height
      (under one another at the still's own width where the window stands upright);
-  the close look (wide and upright phone): the Captain in the still at 100 percent and at 400 percent (nearest
+  the close look (wide): the Captain in the still at 100 percent and at 400 percent (nearest
      pixel), beside the approved Captain cut from EN3 at the size the game draws it, at 100 and 400 percent, on
      the still's own ground;
   the three sayings: the scene's stand-in, the painted Captain as the scene's item says it today, the painted
      Captain as the rules say it, the same tick, at 400 percent;
   the strips of the body alone: every key, at the wide window's size and at 400 percent;
-  the clip's frames, every third of the attack, the Captain alone at 200 percent, and the clip itself (MP4);
+  the clip's frames, every third of the attack, the Captain alone at 200 percent, and the clip itself (MP4: in proof/
+     where it is at most 3 MB, else under the run's folder of out/, see film());
   his arrival, where its run is given: the wide still's close look at 100 and 400 percent.
 
 No size is typed: the stills' pixels a L, the body's place and the view are read from FACTS-elite-tell.json and the
@@ -35,6 +36,15 @@ ATTACK = 'Heavy Cleave'
 # sweeps a body's length to the side).
 CLOSE, STRIP = 2.4, 2.4
 LABEL = {'wide': 'wide', 'ipad': 'iPad', 'phoneUpright': 'upright phone', 'phoneSideways': 'sideways phone'}
+# The one window whose stills are proof: a committed replay is a ride of the wide window's shape, and drawn in
+# another window it is that ride's view cut to the window, not what that window shows (MEASURED Dec 3, 2026; the
+# lead's ruling of 5:21 PM MT: the capture agent's rides show the iPad and the two phones).
+PROVED = 'wide'
+
+
+# The proof rule's most a sheet (STATED by the sheets' painter, Dec 3, 2026, 7:15 PM MT: 3 MB a file; the floors'
+# proof scripts hold the same line): a sheet over it is made again of fewer pixels, never at a lower quality.
+MOST = 3_000_000
 
 
 def save(im, what, kind='jpg'):
@@ -47,7 +57,52 @@ def save(im, what, kind='jpg'):
         im.convert('RGB').save(path, quality=92)  # a side by side sheet (the lead's rule of Dec 3, 1:03 AM MT)
     else:
         im.save(path, optimize=True)
-    print(f'{name}  {os.path.getsize(path)} bytes')
+    size = os.path.getsize(path)
+    print(f'{name}  {size} bytes{"  OVER 3 MB" if size > MOST else ""}')
+    return path
+
+
+def save_rows(sheet, what, rows, tall):
+    """A sheet of `rows` rows, each `tall` pixels with PAD above, as the fewest sheets of whole rows that are each
+    at most MOST bytes at quality 92: one where the whole fits, else `what, sheet 1 of n` and so on, the rows
+    shared as evenly as they go. Every sheet keeps the size its pictures were laid at."""
+    for old in os.listdir(PROOF):
+        if old.startswith(f'Dusk Knight - {what} - ') or old.startswith(f'Dusk Knight - {what}, sheet '):
+            os.remove(os.path.join(PROOF, old))
+    for n in range(1, rows + 1):
+        per = -(-rows // n)
+        cuts = [sheet.crop((0, i * (tall + PAD), sheet.width, min(i + per, rows) * (tall + PAD) + PAD)) for i in range(0, rows, per)]
+        if n == rows or all(len(jpeg(c)) <= MOST for c in cuts):
+            break
+    for i, c in enumerate(cuts):
+        save(c, what if len(cuts) == 1 else f'{what}, sheet {i + 1} of {len(cuts)}')
+
+
+def jpeg(im):
+    import io
+    b = io.BytesIO()
+    im.convert('RGB').save(b, 'JPEG', quality=92)
+    return b.getvalue()
+
+
+def film(clip, per_second, name, beside):
+    """The clip's frames as a film (MP4). It is laid in proof/ where it is at most MOST bytes; a film over that is
+    laid in `beside` (the run's folder under out/) and is no file of proof/: the lead's word of Dec 3, 2026,
+    7:43 PM MT (the Captain's clip out of the tree, sent with the rev's mail), taken by me for every film over the
+    proof rule's most a file. Says the path, the bytes and the sha256."""
+    import hashlib
+    path = os.path.join(beside, name)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(per_second), '-i', os.path.join(clip, '%04d.png'),
+                    '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', path], check=True)
+    held = os.path.join(PROOF, name)
+    if os.path.exists(held):
+        os.remove(held)
+    size = os.path.getsize(path)
+    if size <= MOST:
+        os.replace(path, held)
+        path = held
+    sha = hashlib.sha256(open(path, 'rb').read()).hexdigest()
+    print(f'{os.path.relpath(path, ROOT)}  {size} bytes, sha256 {sha}{"" if path == held else "  OVER 3 MB: under out/, not in proof/"}')
     return path
 
 
@@ -91,6 +146,8 @@ def main():
 
     # ---- a sheet a window ----
     for window, by in stills.items():
+        if window != PROVED:
+            continue
         f = by['rules']
         on = opened(f)
         g = ground_of(on)
@@ -111,7 +168,7 @@ def main():
         save(sheet, f'{BODY} in the level {LABEL[window]} beside the approved EN3-1 Captain and FX7-1')
 
     # ---- the close look, and the three sayings ----
-    for window in ('wide', 'phoneUpright'):
+    for window in (PROVED,):
         if window not in stills:
             continue
         by = stills[window]
@@ -148,10 +205,10 @@ def main():
 
     # ---- the clip: this folder's, or that of a fourth folder (another time he plays the card, where a panel
     # of the game opened over the first) ----
-    clip_facts = facts
+    clip_facts, clip_out = facts, out
     if len(sys.argv) > 4:
-        out3 = sys.argv[4] if os.path.isabs(sys.argv[4]) else os.path.join(ROOT, sys.argv[4])
-        clip_facts = json.load(open(os.path.join(out3, 'FACTS-elite-tell.json')))
+        clip_out = sys.argv[4] if os.path.isabs(sys.argv[4]) else os.path.join(ROOT, sys.argv[4])
+        clip_facts = json.load(open(os.path.join(clip_out, 'FACTS-elite-tell.json')))
     for f in clip_facts['stills']:
         if 'clip' not in f:
             continue
@@ -176,11 +233,9 @@ def main():
             b = box_about({**wide, **at} if at else wide, part, w, h)
             im = Image.open(os.path.join(ROOT, f['clip'], frames[n])).convert('RGB').crop(b).resize((w * 2, h * 2), Image.NEAREST)
             sheet.paste(im, (PAD + (i % per) * (w * 2 + PAD), PAD + (i // per) * (h * 2 + PAD)))
-        save(sheet, f'{BODY} {ATTACK} from tell to recovery every third tick at 200 percent')
-        mp4 = os.path.join(PROOF, f'Dusk Knight - {BODY} {ATTACK} from tell to recovery, 5 seconds - {wide["width"]}x{wide["height"]}.mp4')
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-framerate', str(f['perSecond']), '-i', os.path.join(ROOT, f['clip'], '%04d.png'),
-                        '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '18', '-movflags', '+faststart', mp4], check=True)
-        print(f'{os.path.basename(mp4)}  {os.path.getsize(mp4)} bytes; attack frames {first} to {after}; phases {phases}')
+        save_rows(sheet, f'{BODY} {ATTACK} from tell to recovery every third tick at 200 percent', rows, h * 2)
+        film(os.path.join(ROOT, f['clip']), f['perSecond'], f'Dusk Knight - {BODY} {ATTACK} from tell to recovery, 5 seconds - {wide["width"]}x{wide["height"]}.mp4', clip_out)
+        print(f'attack frames {first} to {after}; phases {phases}')
 
     # ---- his arrival ----
     if len(sys.argv) > 3:
