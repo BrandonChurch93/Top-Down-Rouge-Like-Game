@@ -26,12 +26,20 @@
 //    from the shape's centre ... is cut by a solid of class 'wall'", read "from the shape's centre to the
 //    rider's ground pivot" by the contract's clipCuts: cutAt, asked wherever a place of his pivot is asked
 //    of a shape that hurts (stays, rides, diskAt).
-import { clipCentre, clipCuts, clipWalls, firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds } from '../contract/index';
+//  - the shape with a hole (the contract's HazardShape; game-plan/boss-cards/LA7-gloaming-glade.md l.54,
+//    "the band passes on both sides of the stone and the strip behind it stays safe"; the lead's ruling of
+//    Dec 4, 2026, 1:41 AM MT: the way out TESTS the hole, "an attack denied where the plan leaves a way is
+//    a fault"; not of the line): the strip is a way. Every place asked of a shape is asked by the
+//    contract's one rule (touchesHoled), as a touch (stays, rides: geometry.ts, shapeTouchesRider) and as
+//    a length (diskAt, diskCounts, strideAt: geometry.ts, shapeGap and shapeAway); the least ride out of a
+//    shape is the lesser of the ride out of the whole and the ride into the hole (rideClear). Only what a
+//    shape IS is read with the hole filled (wholeOf): a circle about it, its thickest, its centre.
+import { clipCentre, clipCuts, clipWalls, firstHit, placeFree, pushOut, solidCircle, solidGap, solidsOf, stepSeconds, wholeOf } from '../contract/index';
 import { WAY_OUT_OUTCOMES } from '../contract/index';
-import type { AnyShape, Bounds, Ctx, Hazard, LaidShape as Laid, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
+import type { Bounds, Ctx, Hazard, HazardShape, LaidShape as Laid, Solid, State, Tick, Vec, WayOut, WayOutOutcome } from '../contract/index';
 import { settingNumber } from '../../data/index';
 import { cos, hypot, sin } from '../../core/math';
-import { shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from './geometry';
+import { holeRide, shapeAway, shapeDeepest, shapeDepth, shapeGap, shapeTouchesRider } from './geometry';
 import { bodiesShare, passed, standOf } from './stand';
 import { hurts } from './words';
 
@@ -102,18 +110,22 @@ interface Ridge extends Laid {
   ar: number;
 }
 
-/** A circle about the whole of a shape: its middle and its radius. No less than the shape; it may be more. */
-function circleAbout(shape: AnyShape): { x: number; y: number; r: number } {
-  switch (shape.kind) {
+/**
+ * A circle about the whole of a shape: its middle and its radius. No less than the shape; it may be more.
+ * A shape with a hole is read FILLED (the contract's wholeOf): the circle is about what the shape reaches.
+ */
+function circleAbout(shape: HazardShape): { x: number; y: number; r: number } {
+  const whole = wholeOf(shape);
+  switch (whole.kind) {
     case 'circle':
-      return { x: shape.x, y: shape.y, r: shape.r };
+      return { x: whole.x, y: whole.y, r: whole.r };
     case 'capsule':
-      return { x: (shape.x0 + shape.x1) / (1 + 1), y: (shape.y0 + shape.y1) / (1 + 1), r: hypot(shape.x1 - shape.x0, shape.y1 - shape.y0) / (1 + 1) + shape.r };
+      return { x: (whole.x0 + whole.x1) / (1 + 1), y: (whole.y0 + whole.y1) / (1 + 1), r: hypot(whole.x1 - whole.x0, whole.y1 - whole.y0) / (1 + 1) + whole.r };
     case 'box':
-      return { x: shape.x, y: shape.y, r: hypot(shape.hx, shape.hy) + shape.w };
+      return { x: whole.x, y: whole.y, r: hypot(whole.hx, whole.hy) + whole.w };
     case 'sector':
     case 'ring':
-      return { x: shape.x, y: shape.y, r: shape.rOuter };
+      return { x: whole.x, y: whole.y, r: whole.rOuter };
   }
 }
 
@@ -180,8 +192,9 @@ export function diskDistances(ctx: Ctx): { fromDamage: number; fromSolid: number
  * every damage shape, `fromSolid` or more from every solid and from every slow patch ("a slow patch ...
  * counts as a solid for these widths", l.39). Plain geometry: the shapes and the solids are the caller's,
  * so a boss's check and a lord's can ask it with their own lists and their own named distance.
+ * A shape with a hole is TESTED (geometry.ts, shapeGap): a disk that fits in the hole counts.
  */
-export function diskCounts(at: Vec, damage: readonly AnyShape[], fromDamage: number, solids: readonly Solid[], patches: readonly AnyShape[], fromSolid: number): boolean {
+export function diskCounts(at: Vec, damage: readonly HazardShape[], fromDamage: number, solids: readonly Solid[], patches: readonly HazardShape[], fromSolid: number): boolean {
   for (const s of damage) if (shapeGap(s, at.x, at.y) < fromDamage - HAIR) return false;
   for (const s of patches) if (shapeGap(s, at.x, at.y) < fromSolid - HAIR) return false;
   return placeFree(solids, at.x, at.y, 0, fromSolid - HAIR);
@@ -468,10 +481,16 @@ function rides(g: Ground, px: number, py: number, qx: number, qy: number, a: Tic
 /**
  * The least he rides from a place to have a circle of his, `keep` in radius, clear of a shape, in L: 0 where
  * it is clear already. A floor: his way may be longer (a solid in it, a body on him), never shorter.
+ * A shape with a hole: he is clear of it out of the whole shape, or in the hole with that circle wholly
+ * inside it (the contract's rule); the floor is the lesser of the two rides, the first by the whole shape's
+ * own floor (the hole FILLED, wholeOf), the second the hole's own (TESTED: geometry.ts, holeRide). So a
+ * place under the band from which the strip is nearer than the band's edge is not felled for the edge's sake.
  */
 function rideClear(s: Hurt, x: number, y: number, keep: number): number {
-  const away = shapeGap(s.shape, x, y);
-  return away > HAIR ? Math.max(0, keep - away) : keep + shapeDepth(s.shape, x, y);
+  const whole = wholeOf(s.shape);
+  const away = shapeGap(whole, x, y);
+  const out = away > HAIR ? Math.max(0, keep - away) : keep + shapeDepth(whole, x, y);
+  return Math.min(out, holeRide(s.shape, x, y, keep));
 }
 
 /**
@@ -655,7 +674,8 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
   const width = g.pace * (last - now) + g.body + g.pad;
   for (const s of g.damage) {
     if (s.cut === undefined) continue;
-    const centre = clipCentre(s.cut.shape);
+    // The hole moves no centre: the clip is read from the whole shape's (wholeOf).
+    const centre = clipCentre(wholeOf(s.cut.shape));
     if (centre === null || firstHit(g.walls, centre.x, centre.y, g.at.x, g.at.y, width) === null) delete s.cut;
   }
   // The soonest a disk can count: for each shape, when it ends or when his pivot can first be as far from it
