@@ -8,7 +8,7 @@
 // tick count, so the same run gives the same lists whatever draw() calls came between.
 import { hashUnit } from '../../core/rng';
 import { CLOCKWISE, clipCentre, clipWalls, enemyById, gateClosed, isHoled, leftOf, parseLevelId, stepHz, stepSeconds, ticksOf, wholeOf } from '../../sim/contract/index';
-import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, State, WeaponShape } from '../../sim/contract/index';
+import type { AnyShape, BossFight, Bounds, Enemy, EnemyForm, Hazard, HazardShape, Shape, SimEvent, Solid, SolidClass, State, WeaponShape } from '../../sim/contract/index';
 import {
   ELITE_FORMS, FLAG, FORMS_WITH_HEALTH, STANDING_SOLIDS, barAtTopShows, solidAnchorY, MOUNT_HALF_LENGTH_L, SPARK_GUARD, SPARK_SMITE, STATUS_FROZEN, eliteGoing, arenaBandFadesS, arenaWallRisesS, blankItem, bodyLook, coinLook, cutFadeS, damageNumbersWord, gemLook, hazardLook, hitFlashMostPerS, hitFlashS, isBigHit,
   pickupLook, pickupSize, propLook, riderHitShakeL, riderRadius, shakeNumbers, slamShakeL, veteranFromLevel, warningLook, windShare, LORD_ROLE, MARK_DRAW_ORDER, SHAPE_KEPT_S, ENTRY_MARK_LOOK, WARNING_SOLID, WARNING_NEUTRAL, isNeutralHazard, isPlainNeutral, isSolidHazard, WIND_UP_FORMS, RING_GOING, RING_COMING, eliteComingS, eliteComingFromL, riderFlashS, FLASHING, FLASHING_WORDS, RIDER_STATE, isGroundShape,
@@ -215,6 +215,8 @@ export class SceneModel {
    * contract's clipWalls gives them, and each clipped hazard's cut by its id. Both are worked once for a
    * tick of a state's list of solids and kept for its pictures: walls do not move between two ticks.
    */
+  /** The solids of a walled map's edge the picture shows (list), kept between its two places in the list. */
+  private readonly edge: Solid[] = [];
   private clipWallsNow: readonly Solid[] = [];
   private clipTick = -1;
   private clipSolids: readonly Solid[] | undefined = undefined;
@@ -1264,12 +1266,13 @@ export class SceneModel {
     // tick it was cleared, with `t` the share spent; then no more. The list is read and not solidsOf(state):
     // the reader of what blocks leaves a cleared solid out (the lead's mail of Dec 3, 2026, 3:08 AM MT, line 3).
     //
-    // The walls of a walled map first, from the legal ground the state holds (kinds.ts, MAP_WALL): under the
-    // props and under a gate, which stands in a wall's line. With the solids, under every mark and every
-    // body; they do not move. On such a map the field's own wall (a solid of the class `wall`) is the same
-    // wall as the rules hold it, not as it is drawn: it is not listed a second time.
+    // The edge of a walled map (kinds.ts, MAP_WALL, MAP_GATE) is not listed here: it has a height, and lies
+    // over everything that is painted on the floor (below, after the ring of the knight's safety;
+    // kit/REQUESTS.md R99). On a map with a legal ground the field's own wall (a solid of the class `wall`)
+    // is the same wall as the rules hold it, not as it is drawn: it is not listed a second time.
     const bounds = state.field.bounds;
-    if (bounds !== undefined) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach);
+    const edge = this.edge;
+    edge.length = 0;
     const standing = this.standing;
     standing.length = 0;
     for (const so of state.field.solids ?? NO_SOLIDS) {
@@ -1279,6 +1282,10 @@ export class SceneModel {
       const cleared = clearedAtOf(so);
       if (cleared !== undefined && now + a - cleared >= CLEARED_SHOW_TICKS) continue;
       if (!seen(sh.x, sh.y, half + sh.r)) continue;
+      if (so.class === MAP_WALL || so.class === MAP_GATE) {
+        edge.push(so);
+        continue;
+      }
       if (cleared === undefined && STANDING_SOLIDS.includes(so.class)) {
         standing.push(so);
         continue;
@@ -1379,6 +1386,30 @@ export class SceneModel {
     // l.1130 names the aura and no layer): right over a revive's floor paint, the ring that stays over the
     // burst that goes. To undo: move this one line above the floor paint's.
     const safetyRing = riderWord(state) === RIDER_STATE.risen ? this.item('rider', 0, rx, ry, this.riderR) : null;
+
+    // The edge of a walled map (kit/REQUESTS.md R99; the lead's ruling of Dec 4, 2026, 10:30 AM MT: "R99 as
+    // picked", the map's walls and gates listed after the floor's paint, under every body): over every mark,
+    // every ground shape, a revive's floor paint and the safety's ring, which lie on the floor at the wall's
+    // foot and never on the wall; under the loose things and every body. They do not move.
+    //  - The walls first, laid from the legal ground the state holds (mapWalls), and a wall that lies among
+    //    the solids of a state with none.
+    //  - Then a gate, which stands in a wall's line: its opening over the wall. A gate the rules cleared
+    //    carries the tick, as every cleared solid does.
+    // PICK (the ruling names no place among the things over the floor): under the gems, the gold, the
+    // pickups and the chests, which lie on the legal ground and are never to be hidden by its edge. To undo:
+    // move this block.
+    if (bounds !== undefined) this.mapWalls(bounds, state.view, cam.x, cam.y, halfW + reach, halfH + reach);
+    for (let pass = 0; pass < EDGE_PASSES.length; pass++) {
+      for (const so of edge) {
+        if (so.class !== EDGE_PASSES[pass]) continue;
+        const it = this.solidItem(so, bounds);
+        const cleared = clearedAtOf(so);
+        if (cleared !== undefined) {
+          it.clearedAt = cleared;
+          it.t = clamp01((now + a - cleared) / CLEARED_SHOW_TICKS);
+        }
+      }
+    }
 
     for (const g of state.field.gems) {
       if (!seen(g.pos.x, g.pos.y, this.loose)) continue;
@@ -2275,6 +2306,9 @@ function riderWord(state: State): (typeof RIDER_STATE)[keyof typeof RIDER_STATE]
   if (end !== null && end.route === 'death') return RIDER_STATE.down;
   return state.rider.reviveSafetyUntil !== 0 ? RIDER_STATE.risen : undefined;
 }
+
+/** The two classes of a walled map's edge in the order they are listed: a gate's opening lies over the wall. */
+const EDGE_PASSES: readonly SolidClass[] = [MAP_WALL, MAP_GATE];
 
 /** True for a mark of the scene's own that is paint on the floor: listed under every body (list). */
 function isFloorPaint(fx: { kind: string; look: string }): boolean {
