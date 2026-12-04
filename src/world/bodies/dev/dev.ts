@@ -93,17 +93,17 @@ const counted = (key: string, p: WorldPainter): WorldPainter => (it, s) => {
 };
 
 /**
- * What the page hands the painters beside the scene's own sink, until the scene hands it (asked of the lead
- * for kit/REQUESTS.md, Dec 3, 2026, 12:32 PM MT): the window's height in device px and its cap row
- * (`heightPx`, `capRow`), and a word of the player's `flashing` where one is named. `veteran`: every elite's
+ * What the page may hand the painters over the scene's own sink: the window's height in device px and its cap
+ * row (`heightPx`, `capRow`; the scene hands both itself since T34's main, kit/REQUESTS.md R77, so the page's
+ * stills hand neither), and a word of the player's `flashing` where one is named. `veteran`: every elite's
  * item carries the veteran's bit (the first land's levels are under the plan's level of a veteran, so the
  * rules name none there). Nothing here changes the run.
  */
-interface PageHands { heightPx?: number; capRow?: string; flashing?: string; veteran?: boolean }
+interface PageHands { heightPx?: number; capRow?: WorldSink['capRow']; flashing?: string; veteran?: boolean }
 let hands: PageHands = {};
 const handing = (p: WorldPainter): WorldPainter => (it, s) => {
   const { veteran, ...more } = hands;
-  p(veteran === true && it.form === 'elite' ? { ...it, flags: it.flags | FLAG.veteran } : it, Object.keys(more).length ? ({ ...s, ...more } as WorldSink) : s);
+  p(veteran === true && it.form === 'elite' ? { ...it, flags: it.flags | FLAG.veteran } : it, Object.keys(more).length ? { ...s, ...more } : s);
 };
 
 /** 'off' takes the bodies' lines out of the register (the scene's stand-in shows); 'on' is the game's own line; 'hook' the page's; 'bare' the game's with no outline pair. */
@@ -462,8 +462,8 @@ type StripMoment = ({ hook: number } | { walk: number } | { idle: number } | { a
   /** The body is frozen at this moment (the item carries `stunned`); the word of the player's `flashing` handed with it. */
   frozen?: boolean; flashing?: string;
 };
-/** What a strip's sink hands beside the width: the window's height and its cap row, as the scene will (kit/REQUESTS.md, asked). */
-interface StripWindow { widthPx: number; heightPx?: number; capRow?: string }
+/** What a strip's sink hands beside the width: the window's height and its cap row, as the scene's does (kit/REQUESTS.md R77). */
+interface StripWindow { widthPx: number; heightPx?: number; capRow?: WorldSink['capRow'] }
 
 function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Moment>; now: number; flash: boolean } {
   const { hook, body } = b;
@@ -498,16 +498,14 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   const frames: string[] = [];
   moments.forEach((m, i) => {
     const { at, now, flash } = momentOf(b, m);
-    // Cast, not annotated: the page hands the cap row as the word it was given, and the scene's sink types it
-    // by its three names once it hands it itself (R77); the cast type-checks before and after that rev.
-    const sink = {
+    const sink: WorldSink & { pixelL: number; widthPx: number } = {
       now,
       ...(heightPx === undefined ? {} : { heightPx }),
       ...(capRow === undefined ? {} : { capRow }),
       ...(m.flashing === undefined ? {} : { flashing: m.flashing }),
       // the width in device px of the window this strip stands for (R47's `widthPx`, as the scene gives it): 0 where the caller names none
       widthPx,
-      // the strip is drawn at `px` pixels a L, so one of its pixels is this long (R11's `pixelL`, as the scene will give it)
+      // the strip is drawn at `px` pixels a L, so one of its pixels is this long (R11's `pixelL`, as the scene gives it)
       pixelL: 1 / px,
       // the shapes a painted body lays, the boxes and the points of its ice block (ice.ts): a unit square about
       // its middle and a unit point along its x, as the scene's own (src/scenes/level/shapes.ts l.130, l.131)
@@ -537,7 +535,7 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
         row.addChild(s);
         if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
       },
-    } as WorldSink & { pixelL: number; widthPx: number };
+    };
     const item = { kind: 'enemy', id: 0, x: (i + 0.5) * CELL_W, y: FOOT * CELL_H, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: b.id, form: b.forms[0]!, t: 0, value: 1, flags: (flash ? FLAG.flash : 0) | (m.frozen === true ? FLAG.stunned : 0), ...at } as WorldItem;
     if (m.frozen === true && !frozenOf(item)) throw new Error('the strip asked a frozen body and the painter would not hold it one');
     (veteran ? b.veteran! : b.real)(item, sink);

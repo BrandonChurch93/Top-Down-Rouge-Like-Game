@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { boss } from '../../../src/sim/boss/index';
 import type { Hazard, LevelId, Vec } from '../../../src/sim/contract/index';
-import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, inside, own, phaseLog, planNumber, rideTo, tick, until } from './helpers';
+import { NEAR, at, bossBody, bossFixture, enter, hazard, hit, inside, laneOf, own, phaseLog, planNumber, rideTo, tick, until } from './helpers';
 import type { BossFixture } from './helpers';
 
 /** A hit a test builds: any amount under the boss's health; no number of the game. */
@@ -175,7 +175,15 @@ describe('Twin Charge (card B4)', () => {
     const hurt = n('enemy_boss_hurt_radius_L');
     const length = n('breaker.charge.length_L');
     expect(h.phase).toBe('tell');
-    expect(h.shape).toEqual({ kind: 'capsule', x0: from.x + hurt, y0: from.y, x1: from.x + hurt + length, y1: from.y, r: hurt });
+    // The lane is the card's rectangle, from the Ogre's front (the ruling BUILD-36); the shape it is told by
+    // lies in it, its two round ends drawn in by its half width (lane.ts, a STAND-IN).
+    const lane = laneOf(h);
+    const want = { x0: from.x + hurt, y0: from.y, x1: from.x + hurt + length, y1: from.y, r: hurt };
+    for (const k of ['x0', 'y0', 'x1', 'y1', 'r'] as const) expect(lane[k]).toBeCloseTo(want[k]);
+    expect(h.shape.kind).toBe('capsule');
+    if (h.shape.kind !== 'capsule') return;
+    const drawn = { x0: want.x0 + hurt, y0: want.y0, x1: want.x1 - hurt, y1: want.y1, r: hurt };
+    for (const k of ['x0', 'y0', 'x1', 'y1', 'r'] as const) expect(h.shape[k]).toBeCloseTo(drawn[k]);
     // The first loop of the fight tells longer (l.146); never shorter than B1's tell (l.292).
     const tell = n('breaker.twin.tell_s') + n('boss_first_loop_extra_tell_s');
     expect(h.liveAt - f.state.clock.tick).toBe(f.ctx.ticks(tell));
@@ -268,14 +276,12 @@ describe('Twin Charge (card B4)', () => {
     const hurt = n('enemy_boss_hurt_radius_L');
     const h = hazard(f);
     expect(h.phase).toBe('tell');
-    expect(h.shape.kind).toBe('capsule');
-    if (h.shape.kind !== 'capsule') return;
     const start = at(stop, aim, hurt);
-    expect(h.shape.x0).toBeCloseTo(start.x);
-    expect(h.shape.y0).toBeCloseTo(start.y);
-    expect(h.shape.r).toBe(hurt);
     // The rider rides off through the tell: the lane does not follow, the Ogre does not move.
-    const lane = { ...h.shape };
+    const lane = laneOf(h);
+    expect(lane.x0).toBeCloseTo(start.x);
+    expect(lane.y0).toBeCloseTo(start.y);
+    expect(lane.r).toBe(hurt);
     rideTo(f, { x: ring.x, y: ring.y - a });
     until(f, () => own(f).phase === 'strike', 'the second run');
     expect(hazard(f).id).toBe(h.id);
