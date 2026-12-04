@@ -36,7 +36,11 @@ FOR THE ONE TRIAL: agent/elites (this rev) and agent/land-rules-78 (that line). 
   ends the copy on tick 26, so that test passes by one tick; with my side the hand asks the rule first, the
   rule finds the copy not whole and ends it ("end the copy and try the plain parent attack independently",
   ENEMIES-behaviours.md l.595), and the card begins from the feet on tick 25. The mend is its owner's
-  (hold his cards in that test, or put him farther): mailed 3:37 AM MT. NOT MENDED in any rev I have read.
+  (hold his cards in that test, or put him farther): mailed 3:37 AM MT. MENDED by its owner at 3:41 AM MT:
+  agent/land-rules-78 924518436c54d5a25c02b749976e29ab9c37fa69 (its rev 18b: "glamour.ts as in 4a202bae,
+  the test alone moved", STATED). MEASURED by me at 4:06 AM MT on a scratch = 83c757ce (with this report) +
+  92451843 (never pushed, deleted): tsc 0; quick list 105 files passed, 1679 passed, 0 failed, 1 skipped,
+  1 todo; the pair's three pass. THE PAIR FOR THE ONE TRIAL IS 83c757ce AND 92451843.
 - Before the land rules' sha existed I measured the same three tests against a stand-in of my own for the
   line (three lines in glamour.ts in my working tree, never committed, taken off again; the diff kept at
   /tmp/el/glamour-standin.diff): 3 passed; the rule's own glamour.test.ts and my folder with it: 42 files,
@@ -139,8 +143,10 @@ words for them, and the Spear-Vault alone is named by l.437 and l.438.
 
 ### NOT DONE
 
-- The pair is not whole on any pushed tree: it needs the land rules' line, and that branch's own test at
-  glamour.test.ts l.300 is red with my side until its owner mends its geometry.
+- The pair is not whole on any one pushed branch: it is two branches (mine and the land rules' 92451843),
+  whole in the trial that merges both. No whole run of mine holds both; the land rules' agent's whole run
+  holds both (STATED, its mail of 3:41 AM MT: "a scratch of 92451843 + origin/trial/t38 aeaaa6a4 + your
+  83c757ce").
 - A weapon's touch on the copy (the pop by a swept weapon hitbox, l.438) is the rule's and is not built
   there (STATED in glamour.test.ts's heading: "A weapon's touch on the copy is not built").
 - 'linksSnap'; Q1, Q2 (nothing built before the manager's word).
