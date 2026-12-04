@@ -4,6 +4,16 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 19's whole run on a scratch union with trial/t38: GREEN (2:17 to 2:42 AM MT, Dec 4, 2026)
+
+The lead, 2:15 AM MT: KIT 19 is for t39; the 16 px icon: NOTHING BUILT, my pick stands, his line of 2:03 AM MT struck; the sheet looked at by him and going to the manager and Brandon's list as a working picture, not approved.
+
+- THE TREE: a scratch worktree, never pushed and removed after: 2098a19c, the merge of KIT 19 2f790327b01b4918fb1db867536bf5baebd1c0ec with origin/trial/t38 aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d (no conflict; ASSETS.md merged by git).
+- ALONE: nothing beside it on this machine from 2:17:20 to 2:42:39 AM MT (I only waited). Niced 15: `npm run art`, `npm run kit`, the picture ledger, `npm test`, `npm run build`.
+- MEASURED: `npm test` exit 0: 865 of 865 files passed; 12,869 tests passed, 6 expected fail, 51 skipped, 9 todo, 0 failed; 1419.48 s. `npm run build` exit 0. The kit: 188 parts on 183 pictures, 6 by code, 0 lacking, 188 files, 24,425,902 bytes. picture-ledger PASS.
+- THROWN AWAY: a first run begun at 2:11:51 AM MT on a scratch union with origin/main f7132890 (trial/t38 was not pushed then), stopped by me at 2:16:38 AM MT when trial/t38 came; it gave no count.
+- LEFT: at the landing mail, merge the landed main, quick list and tsc, the hand-in by one mail with the full sha.
+
 ## KIT 19: the icon's monochrome layer is the helm with its plume, the eye slit a hole; a named limit on every test file of the kit (1:58 to 2:09 AM MT, Dec 4, 2026)
 
 The lead, 1:58 AM MT (BUILD-41C 3, the manager's two faults on KIT 16's sheet) and 2:03 AM MT (Partner's ruling on the icon; the limit of ui_kit.test.ts). No take, NOTHING GENERATED.
