@@ -224,3 +224,42 @@ export const WALL_LOOK = {
   gate: { opening: 0x17130f, bar: 0x8f8a80, bars: 5, barShare: 0.36 },
   past: { cellL: 2.3, share: 0.5, gapL: 0.1, reachL: 2.0, frames: ['solid_pillar_a', 'solid_small_stone', 'solid_pillar_c', 'solid_medium_rubble', 'solid_small_stump', 'solid_pillar_b', 'solid_small_stone', 'solid_small_pillar', 'solid_medium_rubble', 'solid_pillar_c'] },
 } as const;
+
+/**
+ * A RING'S GATES (the lead's mail of Dec 4, 2026, 12:17 PM MT, with work/manager/BUILD-57.md, 1: "the floors'
+ * builder paints a ring's gates"; game-plan/ENEMIES-bosses.md l.540: "two gates on opposite sides, at the top
+ * and the bottom of the ring (LR277), drawn as barred gaps in the wall"; l.542: "The gate farthest from the
+ * knight unbars"; l.1212 lists them as still to be drawn). A WORKING look, on a sheet first, not in the game.
+ *
+ * The ring's wall is the marks' painter's band (the plan's `boss_arena_band_L`, in the plan's two neutral cue
+ * colours); a gate is laid over it in the same two colours, read by name, so that it belongs to the wall in
+ * every land and is never the colour of a hurt. Flat on the ground as the band is: it hides no body.
+ *
+ *  - `widthL`: PICK, ONE NAME: `runner_ring_gate_width_L` = 2.7 L, the clear way between the two posts,
+ *    measured straight across at the wall's inner face. The plan gives a ring's gate no width (BUILD-57, 1 (b);
+ *    game-plan/BALANCE-feel.md l.307 is the walls' gate). Why 2.7: a Boss is drawn 1.85 L long
+ *    (BALANCE-feel.md l.241) and bodies are drawn sideways whichever way they ride, so the Runner's picture
+ *    fills 1.85 L of the gap as it passes; the boss's builder's sweep puts it up to 0.42 L to the side of the
+ *    gate's point where a medium solid stands by (BUILD-57, 1 (c)): 1.85 + 2 x 0.42 = 2.69. A test holds the
+ *    width over the plan's drawn length and hurt circle of a Boss, read from the data. It stands HERE until the
+ *    data holds the name (asked of the lead in one line); the rules' lock needs the same number.
+ *  - `post`: a post at each end of the gap: `alongL` wide along the wall, reaching `overL` past the band on
+ *    both sides; dark with a pale core (`coreShare` of its sides) and a pale rim `rimL` wide. By eye: the
+ *    heaviest thing of the gate, so the gap's two ends are told on any floor (the dark holds on a pale floor,
+ *    the rim on a dark one, where the first look's posts sank into the ground).
+ *  - `sill`: the ground of the gap, laid over the band from post to post, `overL` past the band on both sides:
+ *    barred, the dark (a shut way); unbarred, `open` (PICK, by eye: a worn pale threshold, paler than the band
+ *    and duller than the pale cue) at `openAlpha`.
+ *  - `bars`: barred, `count` pale bars across the wall, each `share` of its step wide, and one pale rail along
+ *    the wall, `railL` thick. By eye: iron seen from above, as the map wall's gate reads (WALL_LOOK.gate).
+ *  - `leaf`: unbarred, the two leaves swung outward from the posts, each `share` of half the gap long, `turn`
+ *    radians from the wall, `thickL` thick with a pale core of `coreShare`. They lie outside the ring alone.
+ */
+export const RING_GATE = {
+  widthName: 'runner_ring_gate_width_L',
+  widthL: 2.7,
+  post: { alongL: 0.36, overL: 0.14, rimL: 0.035, coreShare: 0.5 },
+  sill: { overL: 0.06, open: 0xa9a394, openAlpha: 0.9 },
+  bars: { count: 7, share: 0.3, railL: 0.07 },
+  leaf: { share: 0.86, turn: 1.25, thickL: 0.18, coreShare: 0.4 },
+} as const;
