@@ -569,7 +569,9 @@ export function holdsOf(root, parts) {
       const moment = at > 0 ? stem.slice(0, at) : stem;
       const stands = runScreens.has(screen) || (over.has(screen) && (over.get(screen) === null || over.get(screen).includes(moment)));
       const walk = (e) => {
-        for (const [name, state] of [[e.part, e.state], [e.icon, undefined]]) {
+        // A placeholder that stands for a part (STOOD_FOR) holds that part's picture where it stands, as the part will.
+        const stood = e.part === undefined && typeof e.name === 'string' && Object.hasOwn(STOOD_FOR, e.name) ? STOOD_FOR[e.name] : e.part;
+        for (const [name, state] of [[stood, e.state], [e.icon, undefined]]) {
           if (typeof name !== 'string' || !parts[name]) continue;
           const to = typeof state === 'string' ? parts[name].states?.[state] : undefined;
           const row = to && parts[to] ? parts[to] : parts[name];
