@@ -269,11 +269,11 @@ def main():
 
     wf = numbers['windows']['wide']; uf = numbers['windows']['phoneUpright']
     fr, fc = wf['face_row_px'], wf['face_col_px']
-    panel('wide', 'THE WIDE WINDOW (1920x1080): the upper left corner on the kept floor',
-          (0, 0, 1240, 620), (max(0, fc - 150), fr - 190, max(0, fc - 150) + 590, fr - 190 + 310))
+    panel('wide', 'THE WIDE WINDOW (1920x1080): the upper left corner on the kept floor, with one kept pillar',
+          (0, 0, 1240, fr + 500), (max(0, fc - 150), fr - 190, max(0, fc - 150) + 590, fr - 190 + 310))
     fr, fc = uf['face_row_px'], uf['face_col_px']
     panel('phoneUpright', 'THE UPRIGHT PHONE (1179x2556): the same corner; the strip is the deepest here',
-          (0, 0, 1179, fr + 330), (max(0, fc - 150), fr - 210, max(0, fc - 150) + 560, fr - 210 + int((fr + 330) / 2)))
+          (0, 0, 1179, fr + 545), (max(0, fc - 150), fr - 210, max(0, fc - 150) + 560, fr - 210 + int((fr + 330) / 2)))
     d.text((pad, y), CLOSING, font=font(24, True), fill=INK); y += 44
     sheet = sheet.crop((0, 0, W, y + pad))
     os.makedirs(OUT, exist_ok=True)

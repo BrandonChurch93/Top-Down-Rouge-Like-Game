@@ -62,7 +62,7 @@ LA1, approved, went into every call. Take 1 is a working picture of my own, neit
 
 ## The proof: `proof.py`, `proof/`
 
-`python3 assets-src/walls-la1/proof.py --stills <the dev page's stills> --la1 <LA1>` reads the dev page's stills and their `FACTS.json`, PROVES and only then writes `proof/Dusk Knight - map wall first sheet - 3000x2962.jpg` (JPEG of quality 92, 2,376,822 B) and `proof/first-sheet.json`:
+`python3 assets-src/walls-la1/proof.py --stills <the dev page's stills> --la1 <LA1>` reads the dev page's stills and their `FACTS.json`, PROVES and only then writes `proof/Dusk Knight - map wall first sheet - 3000x3385.jpg` (JPEG of quality 92, 2,579,064 B) and `proof/first-sheet.json`:
 
 - the scene's stand-in still and the working still of the same window and tick are not equal pixel for pixel (they differ in 100.0% of their pixels, both windows);
 - the working wall's face line, read on the DRAWN picture, lies on the row and the column of the scene's stand-in wall, read on its DRAWN picture, within 2 pixels (wide: 328, 117 against 328, 118; upright phone: 719, 145 against 719, 145);
