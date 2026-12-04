@@ -65,9 +65,12 @@ after the lead's mail that the table reads right.
 - MEASURED on f3029682 (the two code revs on ENEMIES 26 566e8cc0, no main merged), 9:01 to 9:22 PM MT: whole `npm test`
   exit 0: 723 files passed, 0 failed; 11,011 passed, 1 expected fail, 47 skipped, 13 todo; build exit 0.
 - The two new files alone: minute-live.test.ts 34 of 34, legal-place.test.ts 5 of 5.
-- `npm run replay`: begun at 10:17 PM MT on 3a2a585d and not at its end when this was written: UNKNOWN. The
-  stored and the judged rides of the landed main were made without this rev, and this rev changes the game
-  (above); whether a stored ride of LA1.1 moves by it is NOT MEASURED.
+- `npm run replay` on 3a2a585d (begun 10:17 PM MT; read at 10:20 PM MT, the run not at its end): FAIL. MEASURED: a
+  stored ride "ends differently: checkpoint 2 of 129 ... step 419" at 30, 60 and 120 pictures a second. THE
+  STORED RIDES MOVE WITH THIS REV: they were made on the landed main, without it. STATED, not measured: the
+  first cause is the director's bag, which is in the state's hash and holds a new key from the first tick
+  (`own.mix`; later `own.gold`, `own.eventBeatUntil`); whether the play of LA1.1 itself moves (which body
+  arrives where) is NOT MEASURED. The rides are to be made anew on the tree that lands this rev.
 
 ### PICKS (127 lines in 20 files of mine at 3a2a585d, 118 in 20 at ENEMIES 26; the new ones, each in a comment with its plan line)
 
