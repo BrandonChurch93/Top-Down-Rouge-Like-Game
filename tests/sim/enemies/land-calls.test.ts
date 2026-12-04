@@ -4,10 +4,11 @@
 // Every number is read from the data or from the bodies' cards; a test's own geometry is its own.
 import { afterEach, describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
+import { addHazard } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyForm, Hazard, State, Vec } from '../../../src/sim/contract/index';
 import type { Laid, LandRule } from '../../../src/sim/enemies/frame';
 import { charger } from '../../../src/sim/enemies/charger';
-import { bodyDef, bodyId, hostOf, planNumber, warningBudget } from '../../../src/sim/enemies/index';
+import { bodyDef, bodyId, enemies, hostOf, planNumber, warningBudget } from '../../../src/sim/enemies/index';
 import { layRule } from '../../../src/sim/enemies/landrule';
 import { NEUTRAL_CLASS, num } from '../../../src/sim/enemies/reads';
 import { RULES, anyRuleAims, anyRuleStarts, rulesAim } from '../../../src/sim/enemies/rules';
@@ -578,3 +579,56 @@ describe('A cast\'s place within one tick of the module (Host.cast, Host.follow)
     expect(full).toBeGreaterThan(0);
   });
 });
+
+describe('A land rule hears of each hazard of its own that leaves (LandRule.spent; O771)', () => {
+  // The lords' agent's line of Dec 3, 2026, 4:32 PM MT: a rule's hazard that another hand spends after the
+  // enemies' move leaves the list in the clean-up of the same tick, and the rule's tick never sees it.
+  const mark = (bed: Bed, e: Enemy, name: string): Hazard => {
+    const tick = bed.state.clock.tick;
+    const far = bed.state.view.w;
+    return addHazard(bed.state, {
+      ownerId: e.id, owner: 'enemies', attack: name, class: NEUTRAL_CLASS, phase: 'live',
+      shape: { kind: 'circle', x: bed.state.rider.pos.x + far, y: bed.state.rider.pos.y + far, r: e.radius },
+      liveAt: tick, endAt: tick + graceOf(bed) * graceOf(bed), once: true, raw: 0, effect: 'none', own: { rule: name, stays: true },
+    });
+  };
+
+  it('a hazard of the rule that another hand spends after the move: the rule is told in that tick\'s clean-up, once, while the hazard is still on the list', () => {
+    const bed = makeBed();
+    const e = put(bed, 'LA1', 'Boar Raider', 'regular', 0 - bed.state.view.w);
+    const heard: { id: number; listed: boolean; phase: string; tick: number }[] = [];
+    rule({ spent: (state, _ctx, _host, h) => void heard.push({ id: h.id, listed: state.hazards.includes(h), phase: h.phase, tick: state.clock.tick }) });
+    const own = mark(bed, e, RULE);
+    const kept = mark(bed, e, RULE);
+    const others = mark(bed, e, 'Another rule');
+    bed.step();
+    expect(heard).toEqual([]);
+    // Another hand's step, after the enemies' move and before their clean-up.
+    bed.state.clock.tick += 1;
+    enemies.move(bed.state, bed.ctx);
+    own.phase = 'spent';
+    others.phase = 'spent';
+    enemies.cleanUp(bed.state, bed.ctx);
+    expect(heard).toEqual([{ id: own.id, listed: true, phase: 'spent', tick: bed.state.clock.tick }]);
+    // The spent ones have left; the one that stands was not named.
+    expect(bed.state.hazards.includes(own)).toBe(false);
+    expect(bed.state.hazards.includes(others)).toBe(false);
+    expect(bed.state.hazards.includes(kept)).toBe(true);
+    bed.step();
+    expect(heard.length).toBe(1);
+  });
+
+  it('a hazard of the rule that the module\'s own move spends is told the same way, once', () => {
+    const bed = makeBed();
+    const e = put(bed, 'LA1', 'Boar Raider', 'regular', 0 - bed.state.view.w);
+    const heard: number[] = [];
+    rule({ spent: (_state, _ctx, _host, h) => void heard.push(h.id) });
+    const own = mark(bed, e, RULE);
+    own.phase = 'spent';
+    bed.step();
+    expect(heard).toEqual([own.id]);
+    bed.step();
+    expect(heard).toEqual([own.id]);
+  });
+});
+

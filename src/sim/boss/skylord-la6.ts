@@ -37,6 +37,7 @@
 //   of a name: no shard line is laid, the slab does not break, the smoke drops nobody.
 import { kitCardDurationS } from '../../data/index';
 import type { BossFight, Json, Shape } from '../contract/index';
+import { sayMoment } from './beats';
 import { dist, laySignOwn, namedOrNull, toRingWall, unitOf } from './role';
 import type { Signature } from './role';
 import { skylordOwn } from './skylord';
@@ -73,6 +74,21 @@ export function shatterTheHotSlab(): Signature<SkylordSeams> {
       begin(_state, _ctx, fight) {
         const own: HotSlabOwn & Record<string, Json> = { slabs: [] };
         laySignOwn(fight, HOT_SLAB_KEY, own);
+      },
+
+      /**
+       * "four sharp shard whistles ... every Molten Slab Drop (S2): 0.9 s after the slab lands, when the four
+       * shard lines fire together from its four sides; not only when the rider breaks the slab" (the cue
+       * B260, game-plan/sound/cues.tsv).
+       * PICK (the cue is one sound of four whistles, and the lines fire together): it is said once on the
+       * tick shard lines of this body go live, however many lie. Lines the role did not lay (no way out of
+       * them, LR29) and lines taken away within their tell (a Rise again) fire nothing and say nothing.
+       * To undo: the condition.
+       */
+      tick(state, ctx, _fight, body) {
+        const tick = state.clock.tick;
+        const fire = state.hazards.some((h) => h.ownerId === body.id && h.attack === SLAB_SHARD && h.phase !== 'spent' && h.liveAt === tick);
+        if (fire) sayMoment(ctx, body, 'B260');
       },
 
       /**
@@ -130,10 +146,16 @@ export function shatterTheHotSlab(): Signature<SkylordSeams> {
         slab.hits += 1;
         if (slab.hits < need) return { breaks: false, openS: null };
         own.slabs = own.slabs.filter((s) => s !== slab);
+        // "the cracked slab breaks after 3 hits from the rider's weapons (with or without the Wyrm in reach)"
+        // (the cue B590).
+        sayMoment(ctx, body, 'B590');
         const range = namedOrNull(ctx.data, 'ember_wyrm.slab_vent_range_L');
         const role = skylordOwn(fight);
         const hovers = role.air !== 'ground' && role.phase !== 'strike';
         const vents = range !== null && hovers && dist(body.pos, block) <= range;
+        // "rushing cinder updraft and choking wyrm screech; signature or counter moment: Shatter the Hot Slab"
+        // (the cue B261): the smoke that reaches the Wyrm, on the tick the slab breaks under it.
+        if (vents) sayMoment(ctx, body, 'B261');
         return { breaks: true, openS: vents ? ctx.data.number('ember_wyrm.slab_vent_open_s') : null };
       },
     },
