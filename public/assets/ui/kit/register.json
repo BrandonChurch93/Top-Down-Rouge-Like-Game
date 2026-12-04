@@ -33,6 +33,7 @@
     "assets-src/ui-kit/original/node.open.webp": "523b59c52adad5f0f2978be3071a43eff0aad10413fe6549e7862eeba8a99e22",
     "assets-src/ui-kit/original/panel.frame.frame.webp": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
     "assets-src/ui-kit/original/panel.parchment.frame.frame.webp": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+    "assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png": "9d9f8591d318082fb6c8bb56d2fd35756ce8177348c8134adfeac1fbe01dc976",
     "assets-src/ui-kit/original/pips.square_empty.webp": "a6aa3e6e953e5dec5ada7141a53a6c9655f894e18e9fbe3f3ae66e97c7c133bb",
     "assets-src/ui-kit/original/pips.square_filled.webp": "98fee41bd5a1440af3ad500a262f75b810163d872a3a71e688b4839987ebc563",
     "assets-src/ui-kit/original/pips.star_filled.png": "229ca9db55756bebbe6888c19e03ecd61c9071064fe8ba10fade31b20986f068",
@@ -199,6 +200,50 @@
     }
   },
   "parts": {
+    "art.defeat.knight": {
+      "file": "kit/art.defeat.knight.png",
+      "size": [
+        410,
+        141
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 410,
+        "h": 141
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 559, the fallen knight whole without the sword below him (cut B of the working sheet for the upright phone, whose box lies). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat background: the knight here`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
+      "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "asked_by": [
+        "defeat"
+      ],
+      "hold": "run"
+    },
+    "art.defeat.knight.sword": {
+      "file": "kit/art.defeat.knight.sword.png",
+      "size": [
+        410,
+        194
+      ],
+      "frame": {
+        "x": 0,
+        "y": 0,
+        "w": 410,
+        "h": 194
+      },
+      "kind": "piece",
+      "status": "not approved",
+      "bound": "The Defeat art, a WORKING PICTURE, NOT APPROVED (the lead's order of Dec 3, 2026, 8:14 PM MT, on the manager's word of BUILD-36B, 8:09 PM MT: \"Cut B, the knight whole, stands as the working pick\"; \"a cut, no take, nothing repainted\"). The kit holds no Defeat art and the record no row of it. The piece is a box of the picture Brandon picked for Defeat (Round 4, UI11-4, the clean copy; game-plan/LEAD-RULINGS.md l.101, LR75), pixel for pixel, cut by pieces/make.py: its x 50 to 460, y 418 to 612, the fallen knight whole with his sword (cut B of the working sheet for the iPad and the sideways phone; the wide window's box is tall too and takes the same). Nothing is generated, scaled or repainted. The layouts hold the box as a placeholder still (`PLACEHOLDER Defeat art`); pipeline/art/ui_kit.mjs STOOD_FOR reads that name as the asking.",
+      "take": "original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "from": "assets-src/ui-kit/original/picked/Rouge lite Game - Round 4 UI11-4 - Clean - 1672x941.png",
+      "asked_by": [
+        "defeat"
+      ],
+      "hold": "run"
+    },
     "badge": {
       "file": "kit/badge.iron.png",
       "size": [

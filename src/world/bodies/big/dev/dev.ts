@@ -14,6 +14,10 @@
 //   pick(id)      the body the page speaks of from now on: the giant, the boss, or a named elite (the Captain);
 //   elite()       what the rules say of the picked elite now (src/sim/enemies/index.ts, `ai`), in fight()'s words;
 //   strip(...)    one body alone on a flat ground, drawn by the same painter through a sink of the page's own.
+//   painted()     the last item of the shown body the scene handed its painter (its flags, its hit's tick) and the
+//                 word of `flashing` the sink carried;
+//   flashing(w)   the player's `flashing` set as the settings screen sets it;
+//   statuses()    what the rules say of the shown body's statuses now (stunned, the statuses it shows, its health).
 // Nothing here is in the built site, and nothing here is a number of the game: the page's own choices are named.
 import { Application, Container, Sprite } from 'pixi.js';
 import { createGame } from '../../../../app/game';
@@ -140,7 +144,36 @@ let asked = 0;
 function says(mode: 'off' | 'item' | 'rules'): void {
   if (mode === 'off') { unregister('enemy', LINE.look, LINE.form); return; }
   const painter = mode !== 'rules' ? LINE.painter(frameInfo) : ELITE ? elitePainter(ELITE, frameInfo, eliteFromRules) : bigPainter(GIANT, frameInfo, fromRules);
-  paint(LINE.pack, 'enemy', LINE.look, LINE.form, (item, sink) => { asked += 1; painter(item, sink); });
+  paint(LINE.pack, 'enemy', LINE.look, LINE.form, (item, sink) => {
+    asked += 1;
+    last = { id: item.id, flags: item.flags, flash: (item.flags & FLAG.flash) !== 0, stunned: (item.flags & FLAG.stunned) !== 0, flashing: sink.flashing ?? null, now: sink.now ?? null, hitAt: item.hitAt ?? null };
+    painter(item, sink);
+  });
+}
+
+/** The last item of the shown body the scene handed its painter, and the word of `flashing` its sink carried: what a still of a state stands on. */
+let last: { id: number; flags: number; flash: boolean; stunned: boolean; flashing: string | null; now: number | null; hitAt: number | null } | null = null;
+const painted = (): typeof last => last;
+
+/** The player's `flashing` set as the settings screen sets it (src/app/game.ts, setFlashing); answers the words there are. No rule reads it. */
+function flashing(word: string): string[] {
+  game.setFlashing(word);
+  return game.flashings();
+}
+
+/**
+ * What the rules say of the shown body's statuses now: whether it is stunned, the statuses it shows (the weapons'
+ * Freeze is `frozen` there, src/sim/contract/types.ts, SHOWN_STATUSES) and its health. Null while it is not in the level.
+ */
+function statuses(): { id: number; tick: number; stunned: boolean; shown: string[]; health: number } | null {
+  const state = calls.gameState();
+  if (!state) return null;
+  const f = ELITE ? null : own();
+  const e = ELITE
+    ? state.enemies.filter((x) => x.body === ELITE!.id && x.hp > 0).sort((a, b) => a.id - b.id)[0]
+    : f === null ? undefined : state.enemies.find((x) => x.id === f.enemyId);
+  if (!e) return null;
+  return { id: e.id, tick: state.clock.tick, stunned: e.stunUntil > state.clock.tick, shown: [...(e.shown ?? [])], health: e.hp };
 }
 
 /** What the rules say of the fight and of its body now, and where the body stands in the window, in pixels. */
@@ -276,7 +309,7 @@ async function strip(list: StripMoment[], px: number, zoom: number, ground: numb
 }
 
 const bigDev = {
-  load, says, fight, elite, strip, moments, pick, info,
+  load, says, fight, elite, strip, moments, pick, info, painted, flashing, statuses,
   /** The body shown, as the page first holds it (the giant); `info()` says the one picked since. */
   giant: info(),
 };

@@ -48,3 +48,28 @@ export function frameClock(): FrameClock {
     first: () => first,
   };
 }
+
+/** What the page does for one picture: the loop's own doings (src/app/game.ts), or a test's that writes them down. */
+export interface PictureDoes {
+  /** The steps of a frame so long, in seconds; the answer is the share of a step left over, for the painter. */
+  step(frameS: number): number;
+  /** A picture that steps nothing: what is read all the same (the controller). */
+  idle(): void;
+  paint(alpha: number): void;
+  /** Blocks until the card has drawn what was painted (src/core/renderer.ts, `finish`). */
+  wait(): void;
+}
+
+/**
+ * One picture of the loop, in its order: the clock is asked, the frame is stepped (or nothing is), the picture
+ * is painted, and at a land's first picture the card is waited for, after the painting and before the next
+ * picture is asked for, so what the first drawing costs lies in this picture and the clock begins after it.
+ */
+export function onePicture(clock: FrameClock, tMs: number, riding: boolean, does: PictureDoes): void {
+  const frameS = clock.next(tMs, riding);
+  let alpha = 0;
+  if (frameS !== null) alpha = does.step(frameS);
+  else does.idle();
+  does.paint(alpha);
+  if (clock.first()) does.wait();
+}
