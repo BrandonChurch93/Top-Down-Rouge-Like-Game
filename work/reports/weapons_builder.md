@@ -2,6 +2,18 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## After t38's landing (Dec 4, 2026): main 20f1bbd5 merged, no code of the weapons over it
+
+Written at 04:19 MT (24-hour clock, read at the writing). T38 landed WEAPONS 15, 16 and 17 (fc473b56 is in origin/main 20f1bbd537436b05142e0382ac900c2ad0f3337e, MEASURED by `git merge-base --is-ancestor`). The merge is d30bd886eace8906d08c833b9119463bc17b7839; `git diff --stat origin/main` on it names one file, this report (the two measures of the Snares below and this block). No file of src/ or tests/ differs from main.
+
+MEASURED on d30bd886, 4:11 AM to 4:18 AM MT, alone on this machine (nothing beside it):
+- `RIDE_FACTS=/tmp/f38.txt npx vitest run tests/sim/weapons`: exit 0, 60 files passed of 60, 1,404 tests passed, 1 skipped, 464.94 s.
+- The 30 lines of the rides' facts, sorted: identical to WEAPONS 14's (`cmp`), so no real ride of the weapons moved with t38.
+- `npx tsc --noEmit`: exit 0.
+Not run by me on this main: the whole `npm test`, `npm run build`, `npm run replay` (the lead's own counts stand for the landing; I hold no rev over it).
+
+O424: closed with the landing; the line went to the lead at 04:10 MT. O19: waits on the lead's eye after the walls' trial (its word of 3:21 AM MT). O693: not built, by ruling. OPEN OF MINE: nothing that waits on nothing.
+
 ## O742, the evolved Iron Snares further: levels 2, 4, 7 of lands 2 to 8 (Dec 4, 2026)
 
 Written at 03:52 MT (24-hour clock, read at the writing). By the lead's yes of 3:21 AM MT ("carry on; say with it which ride and seed each number is from"). A measure for the manager; no rule moved, nothing tuned; this commit holds the report alone. The code under it is e4bf4f72 (the hand-in for t38).
