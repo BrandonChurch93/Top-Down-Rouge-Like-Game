@@ -3,9 +3,9 @@
 // left the first land by Right or Down). One stop for a control: the focus walks every land, Back and ENTER by
 // Right, Left, Down and Up in each window; every land that can be entered is entered from the focus alone; a
 // land still locked takes the focus and the press (game-plan/SCREENS-menus.md l.580: "a locked land shows its
-// lock line in the land tip, in place of the land's action, and opens nothing"). Where the focus stands after
-// a locked land is picked is printed and not judged: today it is thrown back to the first land (NOT DONE,
-// src/app/inputs/intents.ts, Focus.peek).
+// lock line in the land tip, in place of the land's action, and opens nothing"). The focus stays on a locked
+// land that is picked: a new moment of the same screen keeps the control while it takes a press (the lead's
+// YES of Dec 3, 2026, 4:12 PM MT; src/app/inputs/intents.ts, Focus.peek).
 // On the two phones the file cuts the map at windows that scroll (upright) or pan (sideways)
 // (game-plan/SCREENS-menus.md l.517; src/ui/compose.ts, `told`): a land out of the window takes the focus, and
 // the map is moved to show it whole, its windows as one. What the walks reached is printed, not typed. No
@@ -65,6 +65,15 @@ function walkTo(core: Core, focus: Focus, code: string, id: string): boolean {
   }
   return false;
 }
+
+/**
+ * The time one walk of the map may take, in ms: a test's patience, not a number of the game (the lead's rule of
+ * Dec 3, 2026, 1:58 PM MT: each walk its own limit, sized by its measured time on a loaded machine). MEASURED
+ * Dec 3, 2026, 5:49 to 5:57 PM MT, two quick lists at once: the walks took 1,988 to 5,201 ms (the longest:
+ * ipad, 8 lands cleared, over the 5,000 ms every test has by default); alone 2,618 ms. Eight times the longest
+ * loaded walk, rounded up.
+ */
+const WALK_MS = 45_000;
 
 describe('the World Map by the keys and the controller', () => {
   for (const window of WINDOWS) for (const lands of ACCOUNTS) {
@@ -137,12 +146,13 @@ describe('the World Map by the keys and the controller', () => {
         expect(takeIntent(core, focus, composed(core).controls, CONFIRM), `picks ${land.code}`).toBe('screen');
         expect(core.screen().id).toBe(MAP);
         expect(core.screen().moment, `the moment of ${land.code} picked`).not.toBe(before);
+        expect(focus.peek(core.screen(), composed(core).controls), `the focus after ${land.code}, locked, is picked`).toBe(landControl(land.code));
         after.add(focus.peek(core.screen(), composed(core).controls) === landControl(land.code) ? 'on it' : 'thrown off it');
         expect(ids(core)).not.toContain(ENTER);
         expect(walkTo(core, focus, KEYS[0], ENTER)).toBe(false);
       }
       console.log(`map-focus: ${window}, ${lands} lands cleared: ${listed.length} places, ${stops.length} controls (${twice.length} at two places), ${open.length} lands entered by each of ${KEYS.length} arrows, ${shut.length} locked picked${after.size === 0 ? '' : ` (the focus after: ${[...after].join(', ')})`}; the map: ${windowsOfMap.length === 0 ? 'whole in the window' : `${windowsOfMap.length} windows that ${windowsOfMap[0]!.axis === 'x' ? 'pan sideways' : 'scroll'} as one, moved by the focus to ${out.join(' ')}`}`);
-    });
+    }, WALK_MS);
   }
 
   // The bar the file draws under a map that pans (the sideways phone's "pan bar"): its thumb begins at its

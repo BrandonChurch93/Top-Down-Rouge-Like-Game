@@ -32,6 +32,7 @@ import { createCore, SETTINGS } from './core';
 import type { Core } from './core';
 import { PadReader } from './inputs/gamepad';
 import type { PadLike } from './inputs/gamepad';
+import { frameClock } from './frame-clock';
 import { fieldNumbersPt } from './field-numbers';
 import { createDoorways } from './doorways/index';
 import { wireDoorways } from './doors';
@@ -80,7 +81,6 @@ export interface AppGame extends Game {
   pressControl(id: string): boolean;
 }
 
-const MS_PER_S = 1000;
 const S_PER_MIN = 60;
 const LIVE = LIVE_SCREENS;
 const HAND = ['level_up', 'banish_confirm', 'chest', 'evolve_fuse_choice', 'evolution', 'fusion'];
@@ -131,7 +131,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const doors = createDoorways();
   const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages, ...(saves === undefined ? {} : { saves }) });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
-  core.onExport = (code) => { void navigator.clipboard?.writeText(code).catch(() => undefined); };
+  // The page's answer goes back to the road: the line "Save code copied." is shown when the copy was made, and only then.
+  core.onExport = (code) => {
+    const copy = navigator.clipboard?.writeText(code);
+    if (copy === undefined) core.exported(false); else void copy.then(() => core.exported(true), () => core.exported(false));
+  };
   calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
   // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
@@ -173,8 +177,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
   let padSteered = false;
+  /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
+  let padThere = false;
+  let keysThere = false;
   let dead = false;
-  let lastT: number | null = null;
+  const clock = frameClock();
   let raf = 0;
   const pending = new Set<Promise<unknown>>();
 
@@ -396,6 +403,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   function pollPad(): void {
     const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : [];
     const found = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
+    // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
+    if ((found !== undefined) !== padThere) { padThere = found !== undefined; core.setAttached({ controller: padThere }); }
     if (!found) {
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
       return;
@@ -404,7 +413,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     const read = pad.read(found, riding, core.screen().id === 'pause' || core.screen().id === SETTINGS);
     if (read.active) { lastDevice = 'pad'; padSteered = true; }
     if (lastDevice === 'pad') { const s = steerOn(ground(), read.steer); core.steer(s.x, s.y); }
-    for (const i of read.intents) intent(i);
+    // A button of the controller is a press of the player; one pressed while the context is gone is dropped.
+    if (read.intents.length > 0 && core.pressed()) for (const i of read.intents) intent(i);
   }
 
   function steerFromKeys(): void {
@@ -429,7 +439,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
 
   const onKeyDown = (e: KeyboardEvent): void => {
     if (e.repeat) { e.preventDefault(); return; }
+    // A press while the drawing context is gone is dropped: nothing is seen (core.pressed).
+    if (!core.pressed()) return;
     lastDevice = 'keys';
+    // PICK (GAME-PLAN-settings.md l.55, "while a keyboard is attached": a page is told of no keyboard but by its
+    // keys): a keyboard is attached from its first key pressed on this page.
+    if (!keysThere) { keysThere = true; core.setAttached({ keyboard: true }); }
     const g = ground();
     // A steering key is held on every screen and sent only on the ride (steerFromKeys).
     const held = keys.press(e.code);
@@ -455,6 +470,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     return null;
   }
   const onPointerDown = (e: PointerEvent): void => {
+    if (!core.pressed()) return;
     lastDevice = 'pointer';
     const p = toCanvas(e);
     const list = scrollUnder(p);
@@ -536,10 +552,12 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
 
   function loop(t: number): void {
     if (dead) return;
-    const frameS = lastT === null ? 0 : (t - lastT) / MS_PER_S;
-    lastT = t;
+    // The land's first picture is drawn with no step and the clock begins after it (src/app/frame-clock.ts):
+    // the land's own first drawing is no stall of the ride (game-plan/BALANCE-feel.md l.412).
+    // After a lost context nothing steps until a press (core.holding); the pictures laid again are a first drawing too.
+    const frameS = clock.next(t, core.state() !== null && !world.entering() && !core.holding());
     let alpha = 0;
-    if (core.state() !== null && !world.entering()) {
+    if (frameS !== null) {
       // The controller is read once per step; the accumulator says how many steps this picture runs.
       pollPad();
       steerFromKeys();
@@ -547,12 +565,28 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
       alpha = core.frame(frameS);
     } else pollPad();
     paint(alpha);
+    // The land's first picture is waited for until the card has drawn it: what the first drawing costs (the
+    // pictures laid on the card, the programs made) lies in this picture, before the ride's clock begins.
+    if (clock.first() && stage) finish(stage);
     raf = requestAnimationFrame(loop);
   }
 
   const ready = (async (): Promise<void> => {
     const win = core.window();
     stage = await createStage(canvas, win.width, win.height);
+    // A lost drawing context (exact-rules l.195, I6: "handled the same way: it is noticed, the game pauses, the
+    // pictures load again and the run goes on from the pause"): the held input goes, the ride is paused and
+    // saved as for a page out of sight, and nothing steps until a press after the context is back
+    // (core.contextLost). PICK (l.195 names no drive): the driven drive is not told. It has no player and no
+    // press; its caller steps it, and a recording must be the same whether or not its card lost the context.
+    if (!driven) {
+      stage.context.onChange((event) => {
+        if (event !== 'lost') { core.contextBack(); return; }
+        letGo();
+        const paused = core.contextLost();
+        if (paused !== null) void keep(paused.state, paused.why);
+      });
+    }
     fit();
     refresh();
     await Promise.all([...pending, kit.ready]);
@@ -636,7 +670,7 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
-    pressControl(id) { refresh(); return core.act(id) !== 'none'; },
+    pressControl(id) { refresh(); return core.pressed() && core.act(id) !== 'none'; },
     focus() { refresh(); return lastDevice === 'pointer' ? null : focus.peek(core.screen(), controlsNow()); },
     destroy() {
       dead = true;

@@ -1,6 +1,6 @@
 // The top HUD strip (work/CAMERA.md, "Who builds what", G): the bottom of the boss's block (the row with the boss's
-// bar), and of the row alone, measured on the family's composed layout of the boss's bar (boss_bar/bar_giant) as the window rule pins it
-// (LR515 (e)).
+// bar), and of the row alone, measured on the family's composed layout of the boss's bar (boss_bar/bar_giant; for a
+// captioned bar boss_bar/bar_level_clear) as the window rule pins it (LR515 (e)).
 // Pure: no Pixi, no page; the riders and the capture call it under Node with a window of config/showcase.json.
 // The contract carries it as RunStart.view.hudTop (L at 1.00x) and on the input `view` (thousandths of L).
 import type { WindowSpec } from '../core/window';
@@ -9,25 +9,64 @@ import { layoutPath } from './layouts';
 import { layoutWindow, pinnedRect } from './window-rule';
 import type { Pin, WindowLayout } from './window-rule';
 
-const files = import.meta.glob<LayoutFile>('./layouts/boss_bar/bar_giant_*.json', { import: 'default', eager: true });
+const files = import.meta.glob<LayoutFile>('./layouts/boss_bar/bar_*.json', { import: 'default', eager: true });
 const SCREEN = 'boss_bar';
-const MOMENT = 'bar_giant';
+/**
+ * The kinds of the boss's bar, by what stands under the bar (the lead's ruling C of Dec 3, 2026, 5:46 PM MT:
+ * "ONE number per window per kind of bar, constant for as long as that bar shows (the caption's box counted
+ * whether or not its words show), so the camera never moves in mid-fight. The notches counted where they
+ * reach lower"; game-plan/SCREENS-run.md l.997 to l.1000: the caption "sits directly beneath the health bar"):
+ * `bar` is the name plate and the bar (boss_bar/bar_giant); `captioned` is the same with the phase notches and
+ * the caption's box under the bar (boss_bar/bar_level_clear, the one composed layout that holds them).
+ */
+export type BarKind = 'bar' | 'captioned';
+const MOMENT_OF: Record<BarKind, string> = { bar: 'bar_giant', captioned: 'bar_level_clear' };
 
 /** The pins that hold a piece to the top of the window. */
 export const TOP_PINS: readonly Pin[] = ['span_top', 'top', 'top_left', 'top_right'];
 /** The build's slots: they stand in the left corner under the strip, not across it. */
 const SLOT = /^(weapon|relic) slot /;
-/** The boss's block: its name, its plate and its bar. */
-const BOSS = /^boss /;
+/** The boss's block: its name, its plate and its bar; under a captioned bar its phase notches and the caption's box too. */
+const BOSS = /^(boss |phase notch |Level clear)/;
 
 export type StripPart = 'row' | 'boss' | 'slots';
 const partOf = (el: LayoutElement): StripPart => (SLOT.test(el.name) ? 'slots' : BOSS.test(el.name) ? 'boss' : 'row');
 
 /** The composed layout of the boss's bar for a family at a text size. */
-export function bossBarFile(lay: WindowLayout, textPct: number): LayoutFile {
-  const file = files[layoutPath(SCREEN, MOMENT, lay.family, textPct)];
-  if (!file) throw new Error(`There is no layout "${SCREEN}/${MOMENT}" for ${lay.family} at text size ${textPct}%.`);
+export function bossBarFile(lay: WindowLayout, textPct: number, kind: BarKind = 'bar'): LayoutFile {
+  const file = files[layoutPath(SCREEN, MOMENT_OF[kind], lay.family, textPct)];
+  if (!file) throw new Error(`There is no layout "${SCREEN}/${MOMENT_OF[kind]}" for ${lay.family} at text size ${textPct}%.`);
   return file;
+}
+
+/** What the kind of a fight's bar is read from: the level's row of the fight (src/sim/contract/data.ts, LevelFight). */
+export interface BarFight { last: boolean; row: { lord?: boolean } }
+
+/**
+ * The kind of a fight's bar. Captioned: a lord's (his phase notches and `Phase {phase} of {phases}` or
+ * `Guarded` under the bar, game-plan/SCREENS-run.md l.989, l.997) and the level's last fight's (`Level clear`
+ * stands under it "when the level's last boss or lord falls, before Victory", game-plan/GAME-PLAN-text.md
+ * l.199; src/ui/flow.ts lays boss_bar/bar_level_clear there). The rest: the plain bar.
+ * PICK (the ruling's title is "hudTop and the lord's caption"; GAME-PLAN-text.md l.199 lays the caption under
+ * the last boss's bar as well): the level's last fight has the captioned bar's number from its beginning,
+ * lord or not, so that the view stands still when `Level clear` comes under it.
+ * PICK (the ruling says "per kind of bar" and names the lord's caption; SCREENS-run.md l.997 names a Runner's
+ * escape bar under the health bar too, for which no layout is composed): two kinds, by the two composed
+ * layouts; a Runner's bar is the plain one until its layout stands.
+ */
+export function barKindOf(fight: BarFight): BarKind {
+  return fight.last || fight.row.lord === true ? 'captioned' : 'bar';
+}
+
+/**
+ * The kind of the bar that shows or shows next in a level: the fight on hand's (its index in the level's
+ * list); with none on hand, the first fight not over; with all over, the last's (its bar stands through the
+ * level's clear). A level with no fight has the plain bar's number.
+ */
+export function barKindAhead(fights: readonly BarFight[], onHand: number | null, done: readonly number[]): BarKind {
+  const index = onHand ?? fights.findIndex((_, i) => !done.includes(i));
+  const fight = fights[index] ?? fights[fights.length - 1];
+  return fight === undefined ? 'bar' : barKindOf(fight);
 }
 
 /**
@@ -47,14 +86,16 @@ export function stripBottomPx(file: LayoutFile, lay: WindowLayout, parts: readon
 
 /**
  * The top HUD strip as a share of the window's height: the bottom of the boss's block as composed (the top row
- * with the boss's bar and its name plate), the same value always: for the ease, the lock and the way back.
+ * with the boss's bar and its name plate; under a captioned bar the notches and the caption's box as well,
+ * whether or not its words show), one number per window per kind of bar: for the ease, the lock and the way back.
  * The manager's ruling of Dec 2, 9:16 PM MT, as the lead mailed it at 9:18 PM MT (it overrules the lead's of
  * 8:57 PM MT): the boss's bar must never cover the arena floor or a danger mark (game-plan/SCREENS-run.md l.993),
  * and the whole ring fits in the HUD-clear rectangle (game-plan/BALANCE-feel.md l.176). The build's slots are
  * not of the strip: they stand in the left corner. The test beside this file prints the measures.
+ * With no kind named it is the plain bar's, as every reader had it before the kinds.
  */
-export function hudTopShare(lay: WindowLayout, textPct: number): number {
-  return stripBottomPx(bossBarFile(lay, textPct), lay, ['row', 'boss']) / lay.heightPx;
+export function hudTopShare(lay: WindowLayout, textPct: number, kind: BarKind = 'bar'): number {
+  return stripBottomPx(bossBarFile(lay, textPct, kind), lay, ['row', 'boss']) / lay.heightPx;
 }
 
 /**
@@ -66,4 +107,4 @@ export function hudRowShare(lay: WindowLayout, textPct: number): number {
 }
 
 /** The same for a window as config/showcase.json or the page gives it. */
-export const hudTopShareOf = (win: WindowSpec, textPct: number): number => hudTopShare(layoutWindow(win), textPct);
+export const hudTopShareOf = (win: WindowSpec, textPct: number, kind: BarKind = 'bar'): number => hudTopShare(layoutWindow(win), textPct, kind);
