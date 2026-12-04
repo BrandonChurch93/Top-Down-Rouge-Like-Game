@@ -27,13 +27,19 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 sys.path.insert(0, HERE)
 from proof import en1_1, plan_sizes  # noqa: E402
+sys.path.insert(0, os.path.join(HERE, '..', 'body-common'))
+from differ import must_differ, distinct  # noqa: E402
+import sheet as S  # noqa: E402  (the approved figure at the plan's length, and the legend on the picture)
 
 OUT = os.path.join(ROOT, 'out/work/bodies')
 PROOF = os.path.join(HERE, 'proof')
 PAD = 16
 
 
-def save(im, what, kind='jpg'):
+def save(im, what, kind='jpg', legend=()):
+    # a sheet goes under its legend (body-common/sheet.py); a still of the game's own window (png) is the game's picture and gets none
+    if kind == 'jpg':
+        im = S.legend(im, what, list(legend))
     name = f'Dusk Knight - {what} - {im.width}x{im.height}.{kind}'
     for old in os.listdir(PROOF):
         if old.startswith(f'Dusk Knight - {what} - '):
@@ -84,7 +90,8 @@ def main():
         # (the still itself, the stand-in pair and the clip show every painted body alike: they are written once,
         # by assets-src/body-la1-gargoyle-hound/level-proof.py, into that part's proof/)
         # EN1 at the game's size: EN1-1 as tall as the painted boar is drawn in this window
-        k = drawn_l * px / ref.height
+        fig, got = S.at_length(ref, drawn_l * px, True, g, f'Boar Raider {label}, EN1-1 in the whole of EN1')
+        k = fig.height / S.trimmed(ref).height
         e = en1.resize((round(en1.width * k), round(en1.height * k)), Image.LANCZOS)
         upright = on.height > on.width
         if upright:
@@ -103,7 +110,11 @@ def main():
             sheet.paste(on, (PAD, PAD))
             sheet.paste(fx, (PAD * 2 + on.width, PAD))
             sheet.alpha_composite(e, (PAD, PAD * 2 + on.height))
-        save(sheet, f'Boar Raider in the level {label} beside FX7-1 and EN1 at the game size')
+        save(sheet, f'Boar Raider in the level {label} beside FX7-1 and EN1 at the game size', legend=[
+            f"{'LEFT' if upright else 'TOP LEFT'}, BUILT: the game's own window, {label} ({on.width}x{on.height}, {px:.2f} px a L), second {round(f['clockS'])} of seed {f['seed']}, painter on, at 100 percent; the knight is the scene's stand-in, the marks and bars are the scene's.",
+            f"{'RIGHT, on top' if upright else 'TOP RIGHT'}, NOT BUILT: the approved picture FX7-1, scaled to the window's {'width' if upright else 'height'}. It draws its bodies larger than the plan's size, in a closer view (game-plan/BALANCE-feel.md l.237, l.74): the plan's size holds, so the built bodies stand far smaller than FX7-1's.",
+            f"{'RIGHT, under it' if upright else 'UNDER THE WINDOW'}, " + f"NOT BUILT: EN1-1, the top left figure of the approved picture EN1, cut to its paint and scaled so that its painted height, from its outermost painted pixel to its outermost, is the plan's drawn length {drawn_l} L in this window ({px:.2f} px a L): MEASURED on the figure as it lies here {got} px for {drawn_l * px:.1f} px. The built body's ivory edge, dark edge and shadow lie outside its own length." + ' The whole of EN1 is shown at that scale.',
+        ])
 
     for window in ('wide', 'phoneUpright'):
         if window not in names:
@@ -118,10 +129,12 @@ def main():
         qx, qy = densest(on, off, bw // 2, bh // 2)
         x = min(max(qx - bw // 4, 0), on.width - bw)
         y = min(max(qy - bh // 4, 0), on.height - bh)
-        k = drawn_l * px / ref.height
-        small = ref.resize((round(ref.width * k), round(ref.height * k)), Image.LANCZOS)
+        small, got = S.at_length(ref, drawn_l * px, True, g, f'Boar Raider {label}, EN1-1 beside the close look')
         cell = Image.new('RGBA', (small.width + PAD * 2, bh), g + (255,))
         cell.alpha_composite(small, (PAD, (bh - small.height) // 2))
+        # the two rows are two states of the same place (painted; painted with the page's attacks on): proved two stills
+        must_differ(on.crop((x, y, x + bw, y + bh)), hook.crop((x, y, x + bw, y + bh)), f'Boar Raider {label}, the place painted and with the attacks on, at 100 percent')
+        must_differ(on.crop((qx, qy, qx + bw // 2, qy + bh // 2)), hook.crop((qx, qy, qx + bw // 2, qy + bh // 2)), f'Boar Raider {label}, the place painted and with the attacks on, the crop shown at 400 percent')
         rows = []
         for im in (on, hook):
             c1 = im.crop((x, y, x + bw, y + bh))
@@ -137,6 +150,8 @@ def main():
         for s in ('hook', 'snap', 'walk', 'rest'):
             a = Image.open(os.path.join(OUT, f'strip-{window}-boar-raider-{s}-1x.png')).convert('RGBA')
             b = Image.open(os.path.join(OUT, f'strip-{window}-boar-raider-{s}-4x.png')).convert('RGBA')
+            n = len(next(e for e in facts['stills'] if e.get('window') == window and e.get('part') == 'body-la1-boar-raider' and e.get('strip') == s and e.get('zoom') == 1)['moments'])
+            distinct(a, n, f'Boar Raider {label}, the strip {s}')
             strips += [a, b]
         W = max([r.width for r in rows] + [s.width + PAD * 2 for s in strips])
         H = sum(r.height for r in rows) + sum(s.height + PAD for s in strips) + PAD
@@ -147,7 +162,14 @@ def main():
         for s in strips:
             yy += PAD
             sheet.alpha_composite(s, (PAD, yy)); yy += s.height
-        save(sheet, f'Boar Raider in the level {label} at 100 and 400 percent beside EN1-1, with the Hook and the strips')
+        ms = lambda s: S.moments(next(e for e in facts['stills'] if e.get('window') == window and e.get('part') == 'body-la1-boar-raider' and e.get('strip') == s and e.get('zoom') == 1)['moments'])
+        save(sheet, f'Boar Raider in the level {label} at 100 and 400 percent beside EN1-1, with the Hook and the strips', legend=[
+            f"ROW 1, left to right: a cut of the game's own {label} window ({bw}x{bh} px at {x},{y}; second {round(f['clockS'])} of seed {f['seed']}, painter on) at 100 percent; EN1-1 at the game's size; the densest part of that cut ({bw // 2}x{bh // 2} px at {qx},{qy}) at 400 percent, nearest pixel; EN1-1 at 400 percent.",
+            f"ROW 2: the same place at the same tick with the dev page's attacks on (every painted body is shown in its Hook; the rules did not start these attacks: the page lays them on for the look). MEASURED before this sheet was written: rows 1 and 2 are not one picture, at 100 and at 400 percent (body-common/differ.py).",
+            f"NOT BUILT: EN1-1, the top left figure of the approved picture EN1, cut to its paint and scaled so that its painted height, from its outermost painted pixel to its outermost, is the plan's drawn length {drawn_l} L in this window ({px:.2f} px a L): MEASURED on the figure as it lies here {got} px for {drawn_l * px:.1f} px. The built body's ivory edge, dark edge and shadow lie outside its own length.",
+            f"UNDER THEM, the body alone on the dev page's flat ground, each strip at 100 percent and again at 400 percent, in ticks of each clip (out/work/bodies/FACTS.json): STRIP 1 {ms('hook')} (each key of the Hook at the middle of its time). STRIP 2, the snap tick by tick: {ms('snap')}. STRIP 3 {ms('walk')}. STRIP 4 {ms('rest')} (the hit's first key on its first tick, where the white flash lies).",
+            "BUILT: all but EN1-1: the game's own painter of this body from this tree's frames; rows 1 and 2 in the level (the knight is the scene's stand-in, the marks and bars are the scene's), the strips on the dev page.",
+        ])
 
 
 if __name__ == '__main__':
