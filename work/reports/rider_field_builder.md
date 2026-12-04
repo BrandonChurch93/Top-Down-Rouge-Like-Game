@@ -2,6 +2,47 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 3, 2026, 10:40 PM MT: B CLIP WHOLE on the landed main (merge e02f07c8 of main 36e6bd11): the whole run, for t38; three lines owed to the lead
+
+The order (the lead's mail of 10:15 PM MT): "(1) merge the landed main 36e6bd111462ccba22b83b48fbf73dcf288da059 into agent/rider-field (a merge, never a rebase); (2) your whole npm test and build on that tip, niced; (3) hand it in to me by mail with the FULL sha and the counts: it rides t38". MY FAULT, named: B CLIP WHOLE a01dd675 and its report 371429fd were pushed at 8:59 PM MT with no hand-in mail; the lead found them on origin.
+
+- The merge: e02f07c8e1925f83fcc32d32fb38918c6e6ecc8b = 371429fd + main 36e6bd11, no conflict, the trailer on it. No code of mine changed in it: the code is a01dd675 (src/sim/rider/way-out.ts, 14 lines in `wayOut`; tests/sim/rider/walls-clip.test.ts, 19 tests).
+- MEASURED on e02f07c8, 10:15:52 to 10:37 PM MT: `nice -n 15 npm test` exit 0: 775 test files passed; 11,684 passed, 0 failed, 1 expected fail, 52 skipped, 9 todo; 1,289 s. `nice -n 15 npm run build` exit 0. (The lead's fresh clone on 36e6bd11: 775 files, 11,682 passed, 51 skipped: mine holds 3 tests more and skips 1 more; which one is skipped here and not there is UNKNOWN, not looked for.)
+- PICKS: none new. The counts stand as in the entry below.
+- RULED (the lead, 10:15 PM MT) on the three other limits of O447 (bodies and shots taken as they stand at the asking; a door narrower than about a step may be missed, erring to no way out; the first travel of the probe not asking the place he stands on): "LEAVE all three, as you pick: each errs to an attack denied, never to one let through with no way out; the third stays with the manager. They stay in the row as named limits, owed by nobody, unless the riders table shows a level starved of attacks by them." Nothing built.
+- NOT DONE: no ride (none ordered). With a wall inside his reach a clipped mark still costs up to 3.2 ms a call (the entry below). 12 of 20,000 random grounds answer a ride for another ride (the entry below).
+
+MY NEXT ROWS by OWED 41 (95c6d2a9, work/OWED.md; my three that wait on nothing): O447 (this rev is its last owed part: the cost measured again; the limits ruled LEAVE); O737 (the wave's two copies: mine deleted in 129feddc, on main with T36; nothing left of mine); O784 (the box swept, the clip's reader and the one waveDamageMult are on main with T36; left: no ride). None of the three needs a build. What I start on the contract's sha: the door that moves the knight (O885, below).
+
+THE THREE LINES (the lead's mail of 10:33 PM MT)
+
+(1) THE DOOR THAT MOVES THE KNIGHT (O885; the contract's proposal of 10:23 PM MT; game-plan/boss-cards/LA7-gloaming-glade.md l.82 to l.84). The lead's rulings: (a) nothing can hurt him through the 0.25 s in the arch; (b) while carried he stays at `from` for every other reader; (c) the camera follows by its own rule; the footprint at `to` is the larger of his body and his hurt circle. My answer to the contract (mailed 10:39 PM MT by the clock; its head says 10:42 PM, a time I wrote without reading the clock), all STATED, nothing built: YES, the rider can hold all of its points 4 and 6. Nothing named by the lead breaks: the rider has no dash and no mount swap (no such word in src/sim/rider); a revive cannot fall inside a carry (carryFree is false at zero health and he is safe through it), and `rise` and `rewardsClosed` only ever raise safetyUntil; the map-edge hold at `to` is the camera's own rule (6e). What I lay beside the proposal, each a pick of mine until ruled:
+- 4a: "a place freePlace leaves as it is" read by the rider's own `freeAt` (src/sim/rider/index.ts l.1290: the field's solids, the map's walls, the locked ring, by his body with no pad): what step 5 holds him by, so a `to` he would be moved from is refused.
+- 4b: the hazards read as step 10 reads them (`hurts`, in tell or live, `shapeTouchesRider` at `to`, a clipped one by the contract's `clipCuts`). LIMIT: shapes as they stand at the ask; a shot in flight or a shape that grows or moves onto `to` later is not seen (it cannot hurt before safeUntil).
+- 4c: carryFree asks no body; a body over `to` shoves him as ever from the tick after, its touch turned until safeUntil.
+- 6a: his speed and facing on arrival: through the wait step 5 runs his steering as ever (heading, speed units, facing by the flip rule) and writes no place; vel is zero, prev = pos = from; no riderMoved, riderTurned, riderBumped, no firstSteerTick. On arrival pos = prev = to, vel zero for that tick, the rear hoof behind `to`; from the next tick he rides at the pace and heading his input asks.
+- 6b: the safe time against every hazard's reader: one door, `land` (src/sim/rider/index.ts l.1095: "safetyUntil turns away every hit"), for step 10's hazards and bodies and for `hurt`. Through the wait he is read at `from`; each hit is turned and counted as met and turned in the O10 counts. The post-hit phasing (graceUntil, BALANCE-feel.md l.251) is not set by a carry.
+- 6c: the key is dropped at a level's init and at a death.
+- 6d: one departure from (b), in my own reader: `wayOut` asked while a carry stands answers for a knight at `to` whose travel starts at `at`; else a hand's check counts reach he does not have. To undo: null while carried.
+- 6e: the camera: a ring that fits the window: the view does not move; a blended axis: the follow eases by camera_catchup_rate, but the 3 L keeping (BALANCE-feel.md l.176) and the map-edge hold are hard, so the view may step in one tick by up to the leap less the slack.
+- The stored ride's record: nothing new (the contract's point 8); the rider's own part (state.rider.own) gains no key.
+- COST: with no carry one undefined check in step 5; carryFree one pass over the hazards, pure. The build on the contract's sha: about 90 lines of src/sim/rider, about 14 tests red first, one whole run (an estimate, STATED).
+
+(2) THE MAP-EDGE HOLD AFTER THE 3 L KEEPING (the scenes agent's finding: sideways phone, the Runners' ring in LA1.6, walled: the knight under the top strip for 208 ticks by up to 0.75 L; STATED by the lead, not run by me). The order of the two holds is a PICK of mine, not the plan's letter: src/sim/rider/index.ts l.325 to l.328, in the comment of `heldAtEdge`: "PICK (l.175 says "the screen edge" and l.176, the ring's camera, names no map edge): the hold is the last word on the rectangle in a ring fight too, and it is the rectangle's edge, not the HUD-clear one. A ring whose outer edge stands nearer the top wall than the HUD's strip less the overscan is then cut by the strip; whoever places a ring on a walled map keeps it that far off the top wall, or this line changes". The code: the keeping at l.290 to l.296 (it counts the strip on the top side), then `heldAtEdge` at l.297 to l.302 (it counts no strip). game-plan/BALANCE-feel.md l.175 and l.176 give no order of the two. Nothing built before the lead's word.
+
+(3) SAFE FOR THE DIRECTOR'S SLOTS (ruled: safe is asked of the way out, no second measure). The call: `ctx.modules.rider.wayOut?.(state, ctx, laid)` (src/sim/contract/modules.ts l.313), each arriving body laid as `{ shape: a circle of the body's radius at the slot, from: the tick it arrives, to: the tick the asker stops caring }`; all slots of one arrival in ONE call; null = no way out. It is pure.
+MEASURED (10:38 PM MT; the scratch bench /tmp/bench/slot.ts, not committed: node on a vite ssr bundle, second pass, ms a call; no body and no solid / 40 bodies and 12 solids about him; arrival in 0.5 s, kept 1 s):
+| The asking | ms a call |
+|---|---|
+| one slot 6 L off (he need not move) | 0.0022 / 0.0093 |
+| one slot on him (he rides out) | 0.0131 / 0.0213 |
+| one giant's slot on him, radius 1.2 L (no way out) | 0.0465 / 0.0999 |
+| 8 slots ringed 1.5 L about him | 0.0011 / 0.0045 |
+| 24 slots shut about him at 1.5 L | 0.0016 / 0.0064 |
+| the same arriving in 1.5 s | 0.0038 / 0.0132 |
+With marks of the state on his ground the cost is the O447 table's (the entry below): up to 1.4 ms, and 3.2 ms with a wall-clipped mark and a wall inside his reach.
+WHAT IT CANNOT SEE, MEASURED by the answers of that bench: a laid body is a thing that HURTS where it stands, not one that blocks or shoves: 24 bodies shut about him at 1.5 L answer "a way out, standing still" (he is not touched and has the clear disk about him), so a slot that pens him without touching him is called safe. Also (STATED, the code): the body does not move after it arrives; the bodies and shots of the state are taken as they stand at the asking; a door narrower than about a step may be missed (errs to no way out); nothing of his safety or grace is read.
+
 ## Dec 3, 2026, 8:59 PM MT: B CLIP WHOLE a01dd675 (over B WALLS CLIP 129feddc): OWED O447, the cost of a call measured again; a clipped shape no wall can cut within his reach is read as with no key
 
 The order (the lead's mail of 8:26 PM MT, on OWED 40 9f12556b): "O552 and O553 first (the gate's M9 names them: solidToBe reads the word 'solid' as a string), then O447 (the way out for a knight who lies over a body that blocks), then O650 (the keg on the standard as a test in the repo)"; "If a row is done already ... say so in one line with its id".
