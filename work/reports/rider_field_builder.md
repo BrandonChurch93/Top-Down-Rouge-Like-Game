@@ -2,6 +2,27 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 12:37 PM MT: B SLOW 1 on the trial's head (origin/trial/t39 0592589f): slowShare throws on a slow patch with no true share; the whole run alone; BUILD-57's one line
+
+Branch `agent/rider-field-slow` = agent/rider-field-flip fc3a8b63, fast-forwarded to origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e (the lead's mail of 11:58 AM orders this one trial's head as the base), plus two commits of mine and this report.
+
+WHAT IT HOLDS (the lead's order of 10:00 AM, point 1; my folders alone):
+- 13009ba5, red first: tests/sim/rider/words.test.ts. A live slow patch whose share is absent, 0 or less, above 1 or no number throws and names the hazard's card (its attack where it has no card), over him or far from him, and through `rider.move` too; the ends of the range (the least number above 0, and 1) do not throw; a tell, a spent patch and a hazard that is no slow are not read. MEASURED before the mend: 3 red. The old clause "a patch with no share, or one outside (0, 1], slows nothing" is replaced by the throw (it was my own test of my own pick; "share 1 slows nothing" stays).
+- One test more, as ordered: every share the rules lay today lies in (0, 1]. It reads the makers' source (src/sim but the rider and the contract, comment lines left out), finds each `effect: 'slow'`, takes the setting's name the share is read from, and reads the number from the data: no copy of a number. BriarSpeedShare must be among the names. The makers today (STATED, read): src/sim/enemies/landrule.ts l.285 and src/sim/enemies/elites/play.ts l.1351 (the share of elites/cards.ts l.578).
+- b79c2e91, the mend: src/sim/rider/words.ts `slowShare` throws as above; the PICK comment at l.46 is gone (one pick fewer, none new). No row for addHazard: one home, as ruled.
+
+MEASURED:
+- The quick list on the mend before the commit, 12:02 PM: `npx tsc --noEmit -p .` 0; `npx vitest run tests/sim/rider tests/sim/field` and the five neighbours that lay a slow hazard (tests/sim/boss/clear-marks, tests/sim/contract/hazard-effect, tests/sim/enemies/briar-snags, tests/sim/enemies/elites/patches, tests/scenes/level/neutral-hazard): 63 of 63 files, 1,202 passed, 4 expected fail, 1 todo, 0 failed.
+- THE WHOLE RUN on b79c2e91 in the clone dk-run, niced, ALONE (nothing beside it on the machine but two readings of the clock; no read, no grep, no probe): `npm test` 12:02:52 PM to 12:36:15 PM MT, 1,993 s of vitest. plan-values held, tsc 0, vitest: 985 files, 984 passed, 1 failed; 14,768 tests: 14,687 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo. THE ONE RED FILE is tests/bots/bar-view.test.ts (5 of 17): the red the lead named at 12:31 PM, the riders' own, mended in eeb09f67 which I am told not to merge. Not mine, not touched. tests/world/kit/ui_kit.icon.test.ts did not red.
+- `npm run build` after it, alone: EXIT 0 (dist/ 3,649 files, 107.54 MiB; 3 replays).
+- src/data/MANIFEST.json: not moved by me (the trial's head moves it, DV38).
+
+STATED: the nine stored rides are not moved by this rev: no ride lays a slow patch with no true share (the test above reads every maker), so the throw is never met, and where the share is true the code path is as before.
+
+BUILD-57, F3'S WAIT (the lead's 12:17 PM, my line at 12:23 PM, the lead's YES at 12:24 PM): the knight's health by time is mine. Read myself after the run, on 0592589f: src/sim/rider/index.ts l.1861 to l.1867, `regen`, step 11: `perTick = state.build.derived.regenPerS * stepSeconds()`, added up to maxHp while he lives and is hurt. The weapons own the rate alone (src/sim/weapons/stats.ts l.62; src/sim/contract/state.ts l.131 gives the bare knight's). The switch will be read in rider.regen, red first, a rev of mine, once row R110 of kit/REQUESTS.md has its key (the contract names it, the lords write it and take it away, absent = none). rider.heal is not time and stays. NOT BUILT: the word does not exist yet.
+
+NOT DONE: R96 (the tray's foot at a top wall, `hudFoot(state)`), R102 (facing = faceTold), BUILD-42 (a)'s it.todo, R110's switch in regen. work/manager/BUILD-57.md is not read: it did not stand on the trial's head when I branched.
+
 ## Dec 4, 2026, 10:32 AM MT: the gates landed (main c4e49921): merged into agent/rider-field-flip, tsc and the quick list alone; the final sha for the larger trial
 
 The lead's landing mail of 10:30 AM: main = c4e49921194f085fe13acf34129f40f56903ac34. Merged into agent/rider-field-flip with no conflict (merge commit 48dd0e1f, with the trailer); the merge moves no file of src/sim/rider, src/sim/field, tests/sim/rider or tests/sim/field, and not src/data/MANIFEST.json (the gates' rev of the field was in this branch already).
