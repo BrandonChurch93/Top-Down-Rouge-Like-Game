@@ -66,6 +66,13 @@ export interface Flown extends Bolt {
   hit: boolean;
 }
 
+/** An unseen leap is over, or broken off: the body is a target again, and the bag's word of it is gone. */
+function seen(own: { unseen?: boolean }, body: Enemy): void {
+  if (own.unseen === undefined) return;
+  delete own.unseen;
+  body.targetable = true;
+}
+
 /** A Fall Back that has locked. */
 export interface Leap {
   from: Vec;
@@ -117,8 +124,14 @@ export interface MarksmanSeams extends BeatSeams {
   recovers?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: MarksmanAttack): { openS: number } | null;
   /** The length of the Fall Back's leap in the place of the card's, in L. */
   retreatL?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): number | null;
-  /** Told when a Fall Back has locked: where it leaps from and to, and its rings. */
-  leaps?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, leap: Leap): void;
+  /**
+   * Told when a Fall Back has locked: where it leaps from and to, and its rings. An answer of `unseen`
+   * has it be no target on every tick of that leap (the phase 'strike' of the attack 'fallback') and a
+   * target again on the tick it is out, the first of its recovery, at the leap's end
+   * (LA7-gloaming-glade.md l.77 "through the arches (unseen, same 3 L in 0.4 s)"); a Rise again in the
+   * leap makes it a target again. Null or no answer: the kit's leap.
+   */
+  leaps?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, leap: Leap): { unseen: true } | null | void;
 }
 
 interface Card {
@@ -274,6 +287,8 @@ export type MarksmanOwn = LoopOwn & BeatsOwn & {
   noFall: boolean;
   leap: { x0: number; y0: number; x1: number; y1: number };
   leapShare: number;
+  /** True from the lock of a Fall Back whose `leaps` answered `unseen` to that leap's end; left out otherwise. */
+  unseen?: boolean;
   /** The turn it keeps round a solid prop in its way (role.ts, roundSolids). */
   round: Round;
   /** Its ride while it rests: where it heads, the side it circles to, whether its last stride was along the wall. */
@@ -665,10 +680,12 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
     // The caltrops of one Fall Back are lingering ground on one shared clock (l.158, l.338).
     lingering(ctx, patches);
     for (const hazard of patches) own.patches.push({ id: hazard.id, liveAt, endAt });
-    seams?.leaps?.(state, ctx, fight, body, {
+    const leapt = seams?.leaps?.(state, ctx, fight, body, {
       from: { x: own.leap.x0, y: own.leap.y0 }, to: { x: own.leap.x1, y: own.leap.y1 },
       rings: marks.map((m) => (m.kind === 'circle' ? { x: m.x, y: m.y, r: m.r } : { x: 0, y: 0, r: 0 })), tellS,
     });
+    if (leapt && leapt.unseen === true) own.unseen = true;
+    else delete own.unseen;
     return true;
   }
 
@@ -864,6 +881,8 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           default:
             // Card M3, Strike (l.338): "it leaps back 3 L in 0.4 s".
             own.until = tick + Math.max(1, ctx.ticks(kit.fallback.leapS * own.leapShare));
+            // A leap the signature called unseen: no target from its first tick to its end.
+            if (own.unseen) body.targetable = false;
             return;
         }
       case 'strike':
@@ -874,6 +893,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
           default:
             body.pos.x = own.leap.x1;
             body.pos.y = own.leap.y1;
+            seen(own, body);
             return recover(state, ctx, fight, body, 'fallback', kit.fallback.recoveryS, false);
         }
       case 'recovery':
@@ -1042,6 +1062,7 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       own.burst.cancelled = true;
       own.fellBack = false;
       own.noFall = false;
+      seen(own, body);
       if (fight.open) setOpen(state, ctx, fight, false, tick);
       bt.clear(state, fight);
       own.attack = '';
