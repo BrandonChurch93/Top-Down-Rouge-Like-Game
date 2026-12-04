@@ -522,6 +522,10 @@ function lay(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, card: 
     tellAt: tick,
     // CONTRACT 3, H4: a mark on the ground that never hurts says so (the class beside it says nothing).
     ...(m.cls ? {} : { effect: 'none' as const }),
+    // The walls' clip (./cards.ts `Mark.clip`; ENEMIES-elites.md l.20, l.188, l.452, l.479): the contract's key
+    // on the hazard, read by the rider's step, by his way out and by the scene's cut of the picture
+    // (src/sim/contract/clip.ts). This hand writes the key and builds no shape of its own for it.
+    ...(m.clip ? { clip: m.clip } : {}),
     // CONTRACT 3, H7, by the lead's ruling of Dec 3, 2026, 7:59 AM MT on the manager's BUILD-28, 2d: a shot
     // says its printed footprint, the ground its disk sweeps, under the kind 'boltLine', from the tick its tell
     // began; the shape that hurts is the disk's flight of the tick. So a reader tells the line from a missile.
@@ -1838,6 +1842,8 @@ export const elites: Hand = {
     const init: Omit<Hazard, 'id'> = {
       ownerId: e.id, owner: 'enemies', attack: card.name, card: card.heading, class: d.cls, phase: 'tell', shape,
       liveAt, endAt: liveAt + d.live, once: true, raw: host.raw(d.cls), tellAt: tick,
+      // "Pulsing Hit once over 0.14 s clipped at walls" (l.390): the contract's key, shadowed from where he fell.
+      clip: d.clip,
       own: { elite: true, form: 'disk', harm: true, g: 0, cast: bag.cast, flock: 0, m: { k: 'stand' }, stays: true, ...(follow ? { place: true } : {}) },
     };
     if (follow) {
