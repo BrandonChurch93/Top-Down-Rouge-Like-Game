@@ -37,7 +37,9 @@ import { NOT_IN_RUN, ROADS, SETTINGS_OPENS } from './roads';
 import type { RoadScreen, Where } from './roads';
 import { choiceAt, flagWords, settingRow } from '../ui/settings-rows';
 import type { PackPages } from './doorways/pack-pages';
-import { NEXT } from '../ui/binders/results';
+import { CONTINUE as LORD_CONTINUE, NEXT } from '../ui/binders/results';
+import { CONTINUE as MOUNT_CONTINUE } from '../ui/binders/mount_won';
+import { OPENS } from '../ui/binders/g2/deeds';
 import { landCode } from './save/index';
 import type { Saves } from './save/index';
 import { savedStore } from './saved-store';
@@ -270,6 +272,10 @@ export function createCore(options: CoreOptions): Core {
   let bindings: Bindings = {};
   /** The Settings stand over the paused run: they were opened from Pause, and Back from them returns to it. */
   let aside = false;
+  /** The run last settled by this page: the id of its receipt, where the save wrote one. The Victory showing is its. */
+  let settledRun: string | null = null;
+  /** The Victory whose earned presentation is being shown (the mount's reveal stands): the id of its run. */
+  let showing: string | null = null;
   /** What is attached beside the window's own touch (setAttached). */
   let attached = { keyboard: false, controller: false };
   let held: InputBody[] = [];
@@ -505,6 +511,53 @@ export function createCore(options: CoreOptions): Core {
     openTo('land_view', { land, level }, true, undefined);
     return openTo('loadout', { level: levelName(land, level) }, true, { land, level }) === 'screen';
   }
+  /** What a settled run is still owed of its earned presentation, as the save keeps it; null where nothing is. */
+  function owedOf(runId: string | null): { run_id: string; mount: string; land: string } | null {
+    if (saves === null || runId === null) return null;
+    return saves.account().pending.find((e) => e.run_id === runId) ?? null;
+  }
+  /**
+   * A part of a presentation was seen: it is emptied in the save, and an entry with nothing unseen is taken
+   * out (src/app/save/account.ts, `pending`: "who has shown one takes it out"). A page that reads only
+   * writes nothing (exact-rules l.129, H6).
+   */
+  function shown(runId: string, part: 'mount' | 'land'): void {
+    if (saves === null || readsOnly()) return;
+    void saves.changeAccount((draft) => {
+      const i = draft.pending.findIndex((e) => e.run_id === runId);
+      const entry = draft.pending[i];
+      if (entry === undefined) return;
+      entry[part] = '';
+      if (entry.mount === '' && entry.land === '' && !entry.ending) draft.pending.splice(i, 1);
+    });
+  }
+  /**
+   * The mount's reveal of a Victory. `over`: it stands over the ended run, whose Victory is its way back
+   * (l.172: "Mount won | Victory continuation | Returns to Victory with continuation pending"); else the
+   * screen showing is. False, with nothing changed, where this family holds no moment of that mount.
+   */
+  function reveal(runId: string, mount: string, over: boolean): boolean {
+    const road = ROADS.mount_won;
+    if (road === undefined) return false;
+    const from = { menu, menuView, trail };
+    if (over) trail = []; else trail = [...trail, { at: { ...menu }, view: menuView }];
+    if (!stand('mount_won', road, seen('mount_won', road, { mount }), null)) { ({ menu, menuView, trail } = from); return false; }
+    if (over) aside = true;
+    showing = runId;
+    sounds.app('panelOpens');
+    return true;
+  }
+  /**
+   * The World Map after a lord's Victory, Main its parent: with the fog lifting over the land the lord opened
+   * where that is still unseen, which is then seen (l.89, F6); plain on a replay. An ended run is left.
+   */
+  function toMap(owed: { run_id: string; land: string } | null): Taken {
+    showing = null;
+    if (sim !== null) leaveRun(); else toMain();
+    const lifting = owed === null || owed.land === '' ? undefined : LANDS_KEPT.find((l) => l.code === owed.land)?.number;
+    if (openTo('world_map', lifting === undefined ? undefined : { lifting }, true, undefined) === 'screen' && owed !== null && lifting !== undefined) shown(owed.run_id, 'land');
+    return 'screen';
+  }
   /** The way back: the opener, as it was left, its view made again of the account (game-plan/SCREENS-menus.md l.571; the Title has none, l.575). */
   function back(): Taken {
     const to = trail.pop();
@@ -583,7 +636,18 @@ export function createCore(options: CoreOptions): Core {
         // A press that leaves the view as it was (Back on the Title, l.575) moved nothing.
         if (step.view === view) return 'none';
         return stand(id, road, step.view, menu.moment) ? 'screen' : 'none';
-      case 'open': return openTo(step.screen, step.with, true, step.view);
+      case 'open': {
+        // Main's VIEW VICTORY (l.89, F6: "Main shows View victory for an unfinished presentation; it points to
+        // that saved Victory"). PICK (l.127, H5, "reopen the committed result or unresolved presentation": the
+        // saved Victory is not shown again from its receipt yet, NOT DONE): the presentation goes on where it
+        // stood, the mount's reveal where that is unseen, else the World Map with the fog lifting.
+        if (step.screen === OPENS.victory) {
+          const owed = owedOf((step.with as { presentation?: { run_id: string } } | undefined)?.presentation?.run_id ?? null);
+          if (owed === null || readsOnly()) return 'none';
+          return owed.mount !== '' && reveal(owed.run_id, owed.mount, false) ? 'screen' : toMap(owed);
+        }
+        return openTo(step.screen, step.with, true, step.view);
+      }
       case 'swap': return openTo(step.screen, step.with, false, step.view);
       case 'back': return back();
       case 'deed': {
@@ -672,8 +736,15 @@ export function createCore(options: CoreOptions): Core {
         if (land === null || !toLoadout(land, level)) { store.setHasSave(true); ride(false); }
         return 'screen';
       }
-      // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6). On a lord's level the button reads
-      // CONTINUE and "never opens a level": STAND-IN, it takes no press (src/ui/binders/results.ts).
+      // "Ordinary Victory Next opens the next level's Loadout" (l.89, F6).
+      // On a lord's level the button reads CONTINUE and "never opens a level": "On the first defeat of a lord
+      // ... Next plays the mount reveal, then opens the revealed land on the World Map with the fog lifting";
+      // "Lord replays go straight to the World Map" (l.89, F6).
+      if (control === LORD_CONTINUE) {
+        if (run.end.route !== 'clear' || state.stats.lordKilled === undefined) return 'none';
+        const owed = owedOf(settledRun);
+        return owed !== null && owed.mount !== '' && reveal(owed.run_id, owed.mount, true) ? 'screen' : toMap(owed);
+      }
       if (control === NEXT) {
         const after = land === null ? null : nextLevel(land, level);
         if (run.end.route !== 'clear' || state.stats.lordKilled !== undefined || land === null || after === null || readsOnly()) return 'none';
@@ -894,6 +965,13 @@ export function createCore(options: CoreOptions): Core {
     if (control === SETTINGS && (menu.id === 'title' || menu.id === 'main_menu')) return openSettings();
     // Every other screen is its row's of src/app/roads.ts: the press goes to the screen's reducer, Back first
     // (a panel or a pick that is open closes); where the reducer answers null, Back returns to the opener.
+    // Mount won's CONTINUE in a presentation (l.172: "Continue follows F6"): the reveal is seen, and the land
+    // the lord opened is shown on the World Map.
+    if (menu.id === 'mount_won' && control === MOUNT_CONTINUE && showing !== null) {
+      const runId = showing;
+      shown(runId, 'mount');
+      return toMap(owedOf(runId));
+    }
     const road = ROADS[menu.id];
     if (road === undefined) return control === BACK ? back() : 'none';
     sync();
@@ -1024,7 +1102,10 @@ export function createCore(options: CoreOptions): Core {
     ours = false;
     // A page that reads only began no ride of the profile (l.129, H6): there is none to settle.
     if (!saves.hasRun()) return;
-    void saves.settle(settlementOf(state, state.run.end));
+    const end = settlementOf(state, state.run.end);
+    settledRun = null;
+    // The receipt's run is kept where the save commits one: the Victory's CONTINUE reads what that run is owed.
+    void saves.settle({ ...end, also: (draft, receipt) => { end.also?.(draft, receipt); settledRun = receipt.run_id; } });
   }
 
   function afterEnd(route: string): void {

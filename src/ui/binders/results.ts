@@ -91,9 +91,8 @@ function bindResults(elements: LayoutElement[], state: State): void {
   // next level's Loadout and the Upgrades (src/app/core.ts; game-plan/GAME-PLAN-exact-rules.md l.89, F6; l.174).
   // A lord's level (contract 3, B4: the state holds the lord whose victory locked, stats.lordKilled): the main
   // button reads CONTINUE and never opens a level (game-plan/GAME-PLAN-exact-rules.md l.89, F6; LR374).
-  // STAND-IN: it is dim. What it opens (the mount's reveal on a first win, else the World Map) asks whether
-  // the win is the first, which is the account's and which no save keeps yet.
-  if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) { el.text_key = CONTINUE; el.off = true; }
+  // What it opens is the app's (src/app/core.ts): the mount's reveal on a first win, then the World Map.
+  if (state.stats.lordKilled !== undefined) for (const el of byKey(elements, NEXT)) el.text_key = CONTINUE;
 }
 export const bind: Binder = (elements, { state }) => {
   if (state !== null) bindResults(elements, state);
