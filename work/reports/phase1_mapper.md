@@ -1,5 +1,20 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 47 and rev 48 pushed: addendum 019, the lead's mail of 2:59 AM MT, R80, main 1a9f40bc; no landing yet (Dec 4, 2026, 3:11 AM MT, read from the clock)
+
+OWED 48 is `agent/phase2-map` 673a1d3666ca437dae314e241af21c691fdce6a1, over my merge e40cea3dc10df0364f68179873f743460037c795 of main 1a9f40bc; rev 47 was 03bebccf7cabe323aeaa5a5e9de7a5911029be91, over my merge da133562 of main 6ca6efbc. Each rev changes `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` is not moved by either.
+
+- REV 47, COUNTS (MEASURED by the script that writes the file): 653 open rows of 1,000 ids; 5 new (O996 to O1000); 1 closed (O994, by the manager's word in addendum 019, rule 5 (b)); 1 row under another wait (O985, the lead to Brandon).
+- REV 48, COUNTS (MEASURED, the same script): 658 open rows of 1,005 ids; 5 new (O1001 to O1005); none closed; 3 rows under another wait (O996 and O945, the lead to nothing; O988, nothing to another owner).
+- REV 48, BY WAIT (MEASURED, the same script): nothing 229, the lead 209, another owner 135, Brandon 39, not owed 35, CONTRACT 4 8, the data 3, CONTRACT 3 0, UNKNOWN 0.
+- REV 48, NEW ROWS: O1001 R80, the field `bounds` on the map wall's item (A; nothing); O1002 a holed mark is painted whole, the scene's need of a word for a hole (F; the lead); O1003 the scene's question on an order it does not hold (F; the lead); O1004 SIGNS B's fixture tests left on vitest's own limit, a PICK (V1; the lead); O1005 `tests/app/save-wiring.test.ts` under one limit of 120,000 (G; nothing).
+- THE LEAD'S MAIL OF 2:59 AM MT (STATED, laid in rev 48): addendum 019's build is B's, red first (O996); the Censer's cure sheet waits on the lead's eye, nothing built before Brandon sees it (O998); R80 is a new row (O1001); OWED 47 takes OWED 46's place in t39's list.
+- MAIN (MEASURED at my fetch of 3:00 AM MT): 1a9f40bcd, two commits of the manager's over 6ca6efbc (update 23; BUILD-41C laid whole), 27 files, every one under `kit/`, `work/lead/` or `work/manager/` (MEASURED by `git diff --name-only`). It is not T38's landing: `trial/t38` aeaaa6a4 is no ancestor of it (MEASURED). Both branches of mine hold it by a merge with the trailer: `agent/parts` 28739124777c1af3d20bbcb1c4c826594dd7aeb9, `agent/phase2-map` e40cea3d.
+- NOT READ for rev 48 (said in its section 6): of the 27 files, all but the three new lines of `kit/REQUESTS.md` (R78, R79, R80); they are read for the next rev.
+- PARTS: no file of `parts/`, `pipeline/parts.mjs` or `tests/tools/parts*` is changed since b2517582. NOT MEASURED on 28739124: tsc and `tests/tools/parts` (the merge brings no file of the game: MEASURED by the 27 names); they are run at t38's landing merge, alone, before the hand-in.
+- MAILS SENT AFTER THE PUSHES: rev 47: the lead, V1 (O997), L1 (O1000). Rev 48: the lead; the owners of the rows newly under nothing, once each.
+- NOT DONE: the landing pass (written, tried dry against `trial/t38` as a reading only); the hand-in of both branches at the landing mail.
+
 ## OWED rev 46 pushed: the reports to my fetch of 2:39 AM MT; main moved by addendum 019, not by a landing (Dec 4, 2026, 2:49 AM MT, read from the clock)
 
 OWED 46 is `agent/phase2-map` ba9c8608e4dab3ddfdbd903b87a00a58f7312e66, over rev 45's 91945097; it changes `work/OWED.md` alone (MEASURED by `git diff --name-only`). `src/data/MANIFEST.json` is not moved. It was made on main f7132890.
