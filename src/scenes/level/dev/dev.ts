@@ -308,7 +308,7 @@ function loadClip(row: string, which: string, keyed: boolean, live: boolean): Re
     { id: 1, class: 'wall', shape: solidCapsule(x + r, y + r * CLIP.wallAt, r * CLIP.wallLong, r * CLIP.wallDeep, Math.PI / CLIP.wallTurn) },
     { id: 2, class: 'wall', shape: solidCircle(x - r * CLIP.postAt, y - r * CLIP.postAt / 2, r * CLIP.post) },
   ];
-  const span = ticksOf(settingNumber('facing_flip_s')) * 8;
+  const span = devMarkTicks();
   const tick = state.clock.tick;
   const reach = r * CLIP.reach;
   const shape: Shape = which === 'ring' ? { kind: 'ring', x, y, rInner: r * CLIP.hole, rOuter: reach }
