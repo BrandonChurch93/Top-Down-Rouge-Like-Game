@@ -2198,7 +2198,18 @@ export const enemies: EnemiesModule = {
 
   damage(state: State, ctx: Ctx, hit: EnemyHit): EnemyHitResult {
     const e = enemyById(state, hit.enemyId);
-    if (!e || e.gone || !e.targetable) return { dealt: 0, killed: false };
+    if (!e || e.gone) return { dealt: 0, killed: false };
+    // The manager's BUILD-55, point 5 (Dec 4, 2026; it overturns the reading of ENEMIES-behaviours.md l.462
+    // for a status alone): "a Bleed or a Burn pays each tick as it comes due, under ground as above it".
+    // A tick of a status says so on the hit (contract 2, EnemyHit.kind 'status'): it lands on a body of
+    // this module's that is not to be hit by a blow (a Burrower under the soil and in the first key of its
+    // tell), and "a body that dies under ground dies a true death": the kill below is the one kill there
+    // is, at the place the body is, the ripple's head, with its drop; its hand lets go of what it told
+    // (Hand.leave) and it does not come up. A blow of any other kind, or of none, misses as before.
+    // PICK (BUILD-55, point 5, speaks of a body under ground; no line of a part outside its holder's tell
+    // or of a body of the boss's): a part and a boss's body that are not to be hit turn a tick away as
+    // before. To undo: the two clauses after `kind`.
+    if (!e.targetable && !(hit.kind === 'status' && e.owner === 'enemies' && !isPart(e))) return { dealt: 0, killed: false };
     if (e.owner === 'boss') return ctx.modules.boss.damage(state, ctx, e, hit);
     // Contract 3A3: what lands on a part of the enemies' is handed to its holder's hand, which keeps the
     // part's own health in its card's state; the part's `hp` is never read or spent here, and the holder's

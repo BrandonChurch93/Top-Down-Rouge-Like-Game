@@ -108,36 +108,41 @@ const cardTicks = (r: Ride, form: Form): number => {
  */
 function trueDeath(r: Ride, form: Form, where: Vec, gemsBefore: number, killsBefore: number): void {
   const { sim, e } = r;
+  // On the lethal tick itself, before the loop steps on: the body is gone where it was, and its drop lies
+  // there: the gem at the field's free place of the ripple's head (a mark with no radius), and an elite's
+  // pouch and chest with it (the kill's own rule).
+  expect([e.gone, at(e)]).toEqual([true, where]);
+  const gems = sim.state.field.gems;
+  expect(gems.length).toBe(gemsBefore + 1);
+  expect(gems[gems.length - 1]!.pos).toEqual(field.freePlace!(sim.state, sim.ctx, where, 0));
+  expect(r.chests).toEqual(form === 'elite' ? [{ pos: where, source: 'elite' }] : []);
+  expect(sim.state.stats.kills).toBe(killsBefore + 1);
+  const left = sim.state.departed.filter((d) => d.enemyId === e.id);
+  expect(left.length).toBe(1);
+  expect([left[0]!.credit, left[0]!.pos]).toEqual([true, where]);
+  expect(ownHazards(r)).toBe(0);
+  // Seen to die at the ripple's head: the hit and the kill are told there, once each.
   step(r);
-  expect(e.gone).toBe(true);
   const hits = hitsOf(r.events, e.id);
   const kills = killsOf(r.events, e.id);
   expect(hits.length).toBe(1);
   expect(hits[0]!.pos).toEqual(where);
   expect(kills.length).toBe(1);
-  expect(kills[0]!.pos).toEqual(where);
-  expect(kills[0]!.credit).toBe(true);
-  expect(sim.state.stats.kills).toBe(killsBefore + 1);
-  const left = sim.state.departed.filter((d) => d.enemyId === e.id);
-  expect(left.length).toBe(1);
-  expect([left[0]!.credit, left[0]!.pos]).toEqual([true, where]);
-  // Its drop lies there: the gem at the field's free place of the ripple's head, a mark with no radius.
-  const gems = sim.state.field.gems;
-  expect(gems.length).toBe(gemsBefore + 1);
-  expect(gems[gems.length - 1]!.pos).toEqual(field.freePlace!(sim.state, sim.ctx, where, 0));
-  // An elite's chest too (the kill's own rule), at the same place.
-  expect(r.chests).toEqual(form === 'elite' ? [{ pos: where, source: 'elite' }] : []);
-  // It does not come up: through the whole of the card it was in, and a second break's.
-  expect(ownHazards(r)).toBe(0);
+  expect([kills[0]!.pos, kills[0]!.credit]).toEqual([where, true]);
+  // It does not come up: through the whole of the card it was in, and a second break's, no body, no
+  // strip, no blow on the knight, no word of it and no second leaving.
   const told = r.events.length;
+  let leavings = 0;
   for (let i = cardTicks(r, form); i > 0; i--) {
     step(r);
     expect(ownHazards(r)).toBe(0);
     expect(sim.state.enemies.filter((o) => !o.gone && o.id === e.id)).toEqual([]);
+    leavings += sim.state.departed.filter((d) => d.enemyId === e.id && d.tick === sim.state.clock.tick).length;
   }
   const after = r.events.slice(told).filter((ev) => 'id' in ev && ev.id === e.id && (ev.type === 'enemyHit' || ev.type === 'enemyKilled' || ev.type === 'enemySpawned' || ev.type === 'enemyBeat'));
   expect(after).toEqual([]);
-  expect(sim.state.departed.filter((d) => d.enemyId === e.id).length).toBe(1);
+  expect(leavings).toBe(0);
+  expect(sim.state.stats.kills).toBe(killsBefore + 1);
   expect(sim.state.rider.hp).toBe(sim.state.rider.maxHp);
 }
 
@@ -203,6 +208,33 @@ describe('a status pays under ground, and a body that dies there dies a true dea
     step(r);
     expect([r.e.hp, r.e.gone, underground(r.e)]).toEqual([hp, false, true]);
     expect(hitsOf(r.events, r.e.id)).toEqual([]);
+  }, LIMIT_MS);
+
+  it('the pick: a part that is not to be hit, and a body of the boss\'s that is not, turn a tick of a status away as before', () => {
+    let asked = 0;
+    const stubs = stubModules();
+    const sim = createSim({ ...firstRideStart(), level: levelId({ land: LAND.number, level: 1 }) }, 1, 'computer', {
+      ...stubs, enemies, field,
+      boss: { ...stubs.boss, damage: (state, ctx, e, hit) => { asked += 1; return stubs.boss.damage(state, ctx, e, hit); } },
+    });
+    const rider = sim.state.rider.pos;
+    const body = bodyId(sim.data, LAND.code, LAND.burrower);
+    const far = settingNumber('despawn_far_margin_L');
+    const holder = enemies.spawn(sim.state, sim.ctx, { body, form: 'regular', pos: { x: rider.x + far, y: rider.y }, hpMult: 1, hp: null, slot: -1 });
+    const part = enemies.spawn(sim.state, sim.ctx, { body, form: 'part', pos: { x: rider.x + far, y: rider.y + holder.radius * 4 }, hpMult: 1, hp: null, slot: -1, parent: holder.id });
+    const bossBody = enemies.spawn(sim.state, sim.ctx, { body, form: 'regular', pos: { x: rider.x - far, y: rider.y }, hpMult: 1, hp: null, slot: -1 });
+    bossBody.owner = 'boss';
+    const events: SimEvent[] = [...sim.step().events];
+    events.length = 0;
+    for (const e of [part, bossBody]) {
+      const hp = e.hp;
+      e.targetable = false;
+      const hit: EnemyHit = { enemyId: e.id, amount: holder.maxHp / 8, crit: false, weapon: sim.state.meta.start.loadout.starter as DataId, kind: 'status' };
+      expect(enemies.damage(sim.state, sim.ctx, hit), e.form).toEqual({ dealt: 0, killed: false });
+      expect(e.hp).toBe(hp);
+    }
+    events.push(...sim.step().events);
+    expect([hitsOf(events, part.id), hitsOf(events, bossBody.id), asked]).toEqual([[], [], 0]);
   }, LIMIT_MS);
 
   it('a body that is gone takes no tick: nothing dealt, nothing told, no second death', () => {
