@@ -8,6 +8,23 @@
 4. GROUND: `background: "transparent"` from `gpt_image_2_6_flare` gave true alpha on all 23 takes; no key colour, no halo to clean. TRAPS: ask the approved figure FIRST on every sheet as an unchanged copy and scale each sheet by it (factors ran 1.04 to 1.29); the model drifts the head and the gear between keys (say in the prompt what must not change); look at every key at full size for a letter; one clip a sheet, 3 to 5 figures, wide gaps so the alpha cut finds each.
 5. THE GIANT: Q3 holds nothing for it. The boar's keys are 426 px tall at source for 0.55 L, enough for 1.85 L at 98.53 px a L (182 px): move, idle, hit, arrival, death may be reused by a `part.json` of the giant's own; its card's wind-up, strike and recovery are the giants' painter's to paint.
 
+## Dec 4, 2026, 9:34 AM MT, THE OGRE-KNIGHT'S KEYS CUT, THE WALK KEY BY KEY, THE SHEETS AS ONE (the lead's order of 8:19 AM MT)
+
+Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+**What is made (1f7cef1f49d4208979edaff7a700a247e9bb3e33 holds the cut and its scripts; the commit over it the sheets, the recipe and this entry). No code of src/ or tests/ is changed; no `part.json`: nothing of him is in a pack or in the game.**
+
+- `assets-src/body-la1-ogre-knight/keys.json`, `cut-keys.py`, `keys/` (27 keys and `index.json`): the plan's Heavy column (`game-plan/ENEMIES-behaviours.md` l.622 to l.630): move 6, idle 2, hit 3, arrival 3, wind-up 3, strike 3, recovery 3, death 4. One factor a sheet by its first figure, no key alone; the feet on one line; the card's three clips set by the rear boot's heel (PICK, l.171: the feet anchor does not move), the rest by the middle of the stance.
+- `keys-proof.py` and three sheets under `proof/` (JPEG, quality 92, each under 3 MB, the legend on each, tree 1f7cef1f clean): the walk key by key, two turns, beside EN1-3 standing, wide and upright phone on the palest and the darkest place of land 1's painted floor at 100 percent, and one turn at 300; the 27 keys as one in the same two windows and places; the same at 300 percent (wide, the palest place). Each looked at at its own pixels.
+
+**MEASURED by the script before it wrote:** the approved figure's painted height is the plan's length within 1 px (84 of 84.0 px wide, 101 of 101.3 px upright phone); 27 keys of 27 named, 27 different pictures; the palest and the darkest place are two places. The walk's keys above the feet's line: 87, 80, 94, 88, 82, 97 px (wide) and 105, 96, 113, 106, 99, 117 px (upright phone).
+
+**WHAT I SEE: HE HOPS.** From the weight-down keys to the passing keys he rises 17 px of 84 (wide) and 21 px of 101 (upright phone), a fifth of his length, twice a turn of 45 ticks (a key holds 7.5 ticks: 8 keys a second at Slow, the plan's Heavy column); the passing keys stand 10 and 13 px over the standing figure, the weight-down keys 4 and 2 px under it; in the passing keys the stance closes and the shield draws in, so the shape goes narrow and tall, then wide and low. The lead's mend was "by script on the keys' placing (his feet's line held, never one key scaled alone)": the feet's line IS held in every key, so no placing mends it; the rise is in the paint. NOT MENDED. What could mend it, for the lead to rule: (1) MY PICK: one take more of the walk alone, asked as the six other sheets were (EN1-3 first, take 2's first figure second), with the head's top and the shield's upper rim on one level line through all six keys and the knees doing the walking; the look does not change, it is the third take of the move sheet (the tripwire is far: 8 made). (2) Leave it and judge it moving in the game once the Heavy column is coded. (3) NOT my pick: sink the two passing keys under the feet's line (a foot in the ground), or play four keys of the six (the plan says six).
+
+**What a fresh eye would fault in the other sheets** (the body's `RECIPE.md` holds them whole): the death's first key rears up larger than he stood (95 px of 84 at the wide window), the mace loose beside him; the wind-up's third key is the smallest; the hit's second key loses the mace behind the body; the strike reads best.
+
+**NOT DONE:** the Heavy column in `src/world/bodies/plan.ts`, his registration, `part.json`, the outline pair and the flash (`derive.py`), his top: next, red first, after the lead's word on the walk.
+
 ## Dec 4, 2026, 9:25 AM MT, THE ICE AS BUILT: offer B, the crystals, in the game; the two holds; the marks; the thaw (O1114)
 
 Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
