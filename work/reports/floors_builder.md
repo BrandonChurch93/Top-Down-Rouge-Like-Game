@@ -2,6 +2,20 @@
 
 Start: Dec 3, 2026, 12:53 AM MT. Branch `agent/world-floors`.
 
+## 8:23 AM MT, Dec 4: O343: THE STILL "a pillar against a crowd at game size" AND ITS SHEET, on the trial's rules (the lead's order of 8:19 AM MT); no take
+
+Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
+
+- WALLS 5 141998b26149d04be7521f785cbab53d18722d19 is TAKEN by the lead (8:19 AM MT) in d979a8c2's place in the larger trial's list; the sixth sheet goes to Brandon in the fifth's place.
+- THE STILLS: on the scratch union f33fe7aa9dc3bcb2f2ac89dc829387ac126f1265, never pushed (trial/tw bc913752, the scene's fill 6ea7523e, the contract's 3e02cd6c, my 141998b2): `node tests/world/floors/dev/courtyard-still.mjs --crowd`, four windows, my own ride, no committed replay. The ride stops: wide tick 2116 (35.27 s), iPad 1749 (29.15 s), upright phone 1739 (28.98 s), sideways phone 2124 (35.40 s). On that union `tests/world/floors` is 6 files, 72 tests, all passed (the ride's test among them).
+- THE SHEET: `assets-src/floor-la1/proof_crowd.py` (in the tree again; it was held out since the revert de64f691) writes `assets-src/floor-la1/proof/Dusk Knight - A pillar against a crowd at game size, LA1.3 pillar 0, four windows, f33fe7aa - 2148x3433.jpg` (2,115,207 B, JPEG 92). PROVED by it on the drawn pictures before it wrote, in each window: the still is not the pillars alone and the pillars alone is not the bare field, pixel for pixel; the pillar as drawn stands over the foot the state gives (the middle of its drawn box +0.8, +0.8, +0.4, -2.3 px beside it); the still is the file the facts name.
+- MEASURED on the drawn pictures (px of the pillar under a body that stands HIGHER on the screen than its foot; under one that stands lower; under a body in the still): wide 60, 76, 136 of 8,382; iPad 469, 529, 895 of 12,738; upright phone 229, 728, 728 of 12,215; sideways phone 445, 299, 744 of 12,202. Within 1.5 L of the pillar: 18, 18, 19, 18 bodies.
+- WHAT A FRESH EYE WOULD FAULT (on the sheet): a body that stands behind the pillar is drawn across its edge and its top, none is ever hidden by it: it reads as a picture on the floor; the pillar's stone is paler, pinker and cleaner than the ground and the bodies; its outline is a thin brown line beside the bodies' heavy dark line and pale rim; its shadow is faint; the same two flowers stand by every pillar; (not the floors') the crowd is one body in one pose many times, the bodies cast no shadow.
+- THE ASK for kit/REQUESTS.md (src/scenes is not mine): a solid that stands (the pillar) listed among the bodies by its ground anchor (kit/02-SUBJECT.md l.82), now that the painted prop has come with its own height (the scene's own PICK at src/scenes/level/model.ts l.1211 says "until the painted props come with their own height").
+- MEASURED on this rev: tsc 0 lines; the quick list (tests/world/floors, tests/scenes/level, tests/world/sheets, tests/tools/marks.test.ts, tests/engine-math.test.ts, tests/no-clock.test.ts) 73 files, 71 passed, 2 failed; 585 tests, 583 passed, 2 failed; 103.62 s; the two reds are the known two (R80 in tests/world/floors/walls.test.ts without the scene's fill; tests/world/sheets/held.test.ts until the sheets' painter packs). NO whole run on this rev: it is pushed, not handed in. The whole run stands on 1fca7f09 (882 files, 880 passed, 2 failed): since it this branch gained the report, this proof script, the sheet and the recipe's words; no file a test of the game reads but by the quick list above.
+- NOT DONE: the side walls' gates (O1121; in work, by script); the Bridge's look; O427 (the pillar: a browner, less even stone; the faults 2 to 4 above are its).
+- Start Dec 3, 12:53 AM MT; about 1,199 working minutes at 8:23 AM MT, Dec 4.
+
 ## 8:13 AM MT, Dec 4: WALLS 5 HANDED IN: THE LOWER WALL AND ITS TWO TOWERS BUILT (in the part), the walk made a top by script; O343's ride back on the trial's rules (its still and sheet still owed); main 5a9039bf merged
 
 Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
