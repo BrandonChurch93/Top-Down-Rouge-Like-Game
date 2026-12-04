@@ -2,6 +2,103 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A O52: the Reliquary's three proofs in play; the Origin line's citation. Dec 3, 2026, 4:20 PM MT
+Code 05b2b7b8 (two files), merged with main f7c9f80a (T33D's landing) as ec2a15b0. Ordered by the lead, 2:51 and 2:52 PM MT.
+
+WHAT (tests/sim/cards/relics.test.ts, `relic_reliquary`): the three `it.todo` of OWED O52 are tests now.
+The plan's table (BALANCE-weapons.md l.1218, the column "Duration (Reliquary)") marks three weapons: Iron
+Snares "armed life", Rune Stones "stone life", Plague Mire "pool life". Each is ridden with the relic given
+as a card gives it (cards.grant), at no rank and at every rank of the relic's row, the weapon alone at its
+first rank, the knight still, step 7 alone; the life is read in play, from state.shapes: the ticks the
+weapon's first shape stands in the phase its life is (a snare `armed`, a stone and a pool `live`). Expected,
+none typed: the row's seconds (`w_snares_armed_s`, `w_runestones_life_s`, `w_mire_life_s` at the first rank)
+times min(`weapon_duration_mult_cap`, 1 + the relic's row at the rank), to the tick (BALANCE-build.md l.37,
+l.47). A second test a weapon: each rank's life is longer than the rank's before it. The list test now
+fails where the plan marks a weapon this file reads no life of, or the file reads one the plan does not mark.
+The file: 123 tests, 0 todo (before: 105, 102 passed and 3 todo, MEASURED by the file of eabd878a run in the scratch tree).
+
+NO RULES CODE CHANGED: the three weapons' files (the weapons agent's) already read build.derived.durationMult.
+So the tests were not red before on the tree as it stands; THE RED CONTROL is seven mutants of the weapons'
+files in a scratch tree (never committed), each run alone against relics.test.ts, MEASURED 2:55 PM MT:
+7 of 7 red, and the clean tree 123 passed before and after.
+- iron_snares.ts, rune_stones.ts, plague_mire.ts: the life without `* f.d.durationMult`: red, each.
+- stats.ts: durationMult without the relic: red.
+- iron_snares.ts: the life run from the drop and not from the arming: red. plague_mire.ts `age > p.life`
+  and rune_stones.ts `f.now > s.until` (one tick more): red, each.
+
+THE CITATION (src/sim/boss/skylord-la5.ts l.75, a comment's words; BUILD-32 1 (c), J's line and the lead's):
+"Origin" is ENEMIES-bosses.md l.153; l.152 is "Lock". Read: both lines. No code changed.
+
+OWED rev 15, my rows, as they stand on this tree (MEASURED by `rg` and by the folders' run):
+- O52: built here. O54 and O53: tests/sim/cards and tests/sim/chests run 17 files, 415 passed, none skipped:
+  the 40 that waited on the registry all run, and no weapon of the pool is without a file.
+- O56: done since 4f5caaaf (on main): `payUnopened` no longer calls `cards.gainXp(..., 'clear')`;
+  src/sim/field/index.ts l.731 calls `cards.atClear`.
+NOT DONE: the fusions that take a parent's duration (BALANCE-weapons.md l.1239, "Stormward Snares as
+Snares") have no proof with the relic in this file: the plan's table has no row of them, and the todo named
+the three alone. The Mammoth's two tests wait on the manager (BUILD-32 2 (c)).
+
+MEASURED: one whole run, niced, alone, 4:02 to 4:20 PM MT, on a scratch never pushed, 04666c3e, whose
+parents are ec2a15b0 (this branch: main f7c9f80a merged, never rebased) and trial/t34 5e001e6f (the lead's word
+of 3:40 PM MT: a run owed for the trial after t34 is run on t34's tip and the rev; the scratch differs from
+5e001e6f by this rev's two files and this report). npm test exit 0: 707 files, 707 passed, 0 failed; 10,852
+tests passed, 0 failed, 1 expected fail (not mine), 47 skipped, 10 todo. npm run build exit 0 (3,338 files,
+93,543,785 bytes). npm run mathcheck exit 0.
+A FIRST RUN ON THE SAME SCRATCH WAS RED, MY SCRATCH'S FAULT (3:43 to 4:01 PM MT): 9 files of tests/bots
+failed at their load, "ENOENT ... research/round8/model/balance_model_corrected_output.txt": the scratch's
+sparse checkout left that one file out (this worktree's holds it). 698 files passed, 10,702 tests passed,
+none failed. The file checked out, the whole run was made again: the green one above.
+NOT RUN WHOLE: ec2a15b0 by itself (a run on main f7c9f80a and the rev was begun at 3:37 PM MT and stopped
+by me at 3:42 PM MT when the lead's word named t34's tip). On ec2a15b0's tree before the merge of main:
+tsc 0; tests/sim/cards, tests/sim/chests and skylord-la5.test: 18 files, 432 passed (MEASURED 2:56 PM MT).
+The mutation check was not run again after the merges: the weapons' three files and stats.ts are
+byte-equal on 05b2b7b8 and on the scratch (MEASURED by git diff, below).
+
+THE WALLED COURTYARD AGAIN, ON J2's d220caab (asked by J2 and the lead, 3:16 PM MT; mailed to both 3:37 PM MT).
+MEASURED 3:17 to 3:36 PM MT: the kept-alive rider, window wide, seeds 0 to 19, LA4.3 and LA4.9; a scratch
+never pushed: the 2:30 PM tree with `agent/boss-2` d220caab merged, roles.ts wired by hand, skylord.ts
+`cmp` equal to d220caab's, my two LA4 files rev 2's.
+- The Roc's middle outside state.field.bounds on the beat's first tick: 0 of 77 downdrafts (before: 14 of
+  80, the farthest 1.96 L beyond). The nearest now: 0.14 L inside a wall (LA4.9 seed 11, tick 13,365); 15 of
+  the 77 less than 1 L inside, measured square to the nearest wall and not along the lane.
+- LA4.3: 20 rides, 20 cleared; 23 downdrafts (before 23): 23 at the rider's bearing, 0 turned, 0 not shown;
+  1 Stall. LA4.9: 20 rides, 19 cleared, 1 threw (seed 8, as before); 54 downdrafts (before 57): 54 at his
+  bearing, 0 turned, 0 not shown; 8 Stalls in 8 rides (before 7).
+A CLASH, said to J2 and the lead: d220caab's part (b) edits my two files (src/sim/boss/skylord-la4.ts and its
+test) on main's text; with rev 2 both conflict (MEASURED by the merge), and (b)'s test expects no downdraft
+at a map's wall, the PICK the manager overturned in BUILD-31 4 (c). (b) was NOT ridden: the scratch holds
+rev 2's two files. With (a) alone over rev 2, MEASURED: tsc 0; skylord.test, skylord-la4.test and
+skylord-map-wall.test 3 files, 48 passed. Asked of J2: (b) out, (a) kept.
+MY FAULT: the rides were started twice (a command I took for dead had gone on); two sets ran side by side
+for 13 minutes, one part's file was lost and ridden again 3:33 to 3:36 PM MT. The counts are of 40 whole rides.
+
+## SIGNS A, BUILD-31 item 4 (e): the Walled Courtyard's counts on rev 2. Dec 3, 2026, 2:41 PM MT
+(b11fa5dd stamped this section 2:42 PM MT while the clock read 2:41:15: the stamp was typed before the clock
+was read, a fault of mine; mended here.)
+A report alone: the code is c2e9dee2 as handed in (4278b784); nothing of src/ or tests/ changed, no run owed.
+
+MEASURED 2:30 to 2:40 PM MT (the riders' own ride, bots/levels-ride.ts, the kept-alive rider, window wide,
+seeds 0 to 19 of LA4.3 and of LA4.9; the scratch tree of the section below with rev 2's skylord-la4.ts,
+`cmp` equal to c2e9dee2's; never committed). The rider `expected` was not ridden.
+- Walled Courtyard, LA4.3: 20 rides, 20 cleared; 23 downdrafts: 23 at the rider's bearing, 0 turned, 0 not
+  shown; 1 Stall, in 1 of the 20 rides.
+- Walled Courtyard, LA4.9: 20 rides, 19 cleared, 1 threw (seed 8, the Warlord's fight, as below); 57
+  downdrafts: 57 at the rider's bearing, 0 turned, 0 not shown; 7 Stalls, in 7 of the 20 rides.
+- Both: 80 downdrafts, 80 at his bearing, 0 turned, 0 not shown; 8 Stalls in 8 of 40 rides. The same counts
+  as before the mend: in these rides the mend changed no downdraft.
+- With the Open Field's (below): 143 downdrafts in 60 rides: 142 at his bearing, 1 turned (30.94 degrees), 0
+  not shown; 14 Stalls, in 14 of the 60 rides.
+- Why none turned on the courtyard (read from the same rides): the ring lay across a wall of the map at 47
+  of the 80 downdrafts (LA4.3 6 of 23, LA4.9 41 of 57), but the rider is inside the walls and the cone goes
+  toward him, so the wall is behind him; it fails l.131 only where he stands between the chest and a wall
+  nearer than `greatroc.gust_clear_L`, which no ride did.
+
+A FINDING, not mine to mend (the Skylord's role, J2's): at 14 of those 80 downdrafts the Roc's middle stood
+OUTSIDE state.field.bounds on the beat's first tick: LA4.3 1 (seed 17, 1.96 L beyond the wall), LA4.9 13 in
+8 rides (the farthest 1.92 L beyond). The cone is then laid from a chest outside the map's wall, inward
+across it. Whether the Great Roc may stand beyond a courtyard's wall after its cry is UNKNOWN to me (it
+flies); `toFirstWall` counts no wall the aim runs away from, so such a cone is shown whole.
+
 ## SIGNS A LA4 3 rev 2: the Roc's cone and a wall of the map; the counts of BUILD-31 item 4 (e). Dec 3, 2026, 2:31 PM MT
 Branch agent/signs-a (agent/cards-chests is the same history, one report), code rev c2e9dee2 on top of LA4 3
 9e5969e1 (code 4d8ad3cc): holds main 470a8a74, merged, never rebased. It takes LA4 3's place on t34's list

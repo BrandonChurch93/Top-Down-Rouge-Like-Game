@@ -31,7 +31,7 @@
 import { TAU } from '../../core/math';
 import { bossCards, bossHelperCap, kitCard, kitCardDurationS, kitCardNumber, kitNumber, proseNumber } from '../../data/index';
 import { addHazard } from '../contract/index';
-import type { BossFight, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
+import type { BossFight, Bounds, Ctx, DamageClass, Enemy, HazardMark, Shape, SimData, State, Tick, Vec } from '../contract/index';
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn, Ground } from './beat';
 import { rad } from './kit';
@@ -428,6 +428,50 @@ function onLane(lane: Lane, inside: number, along: number): Vec {
   const ux = lane.length > 0 ? (lane.x1 - lane.x0) / lane.length : 1;
   const uy = lane.length > 0 ? (lane.y1 - lane.y0) / lane.length : 0;
   return { x: lane.x0 + ux * s, y: lane.y0 + uy * s };
+}
+
+/**
+ * How far along a lane its perch stands where the field wrote walls of the map (contract 3, S3:
+ * state.field.bounds): `inside` from the nearer wall at the lane's far end, the ring's wall or the map's.
+ * A ring may reach beyond a map's wall (ENEMIES-bosses.md l.78; addendum 007, rule 5: it gives way where no
+ * spot inside the walls holds the knight), and a lane runs "from ring wall to ring wall" (l.431), so a lane's
+ * far end can lie beyond a wall the knight cannot pass.
+ * PICK (l.435 "standing 1 L inside the wall at the lane's far end, so it can always be reached" names the
+ * ring's wall only): on the ground the Skylord stands inside the map's walls. Its perch is that far inside
+ * the wall its lane meets first on the way to its far end, the ring's or the map's; where the lane's part
+ * inside the map is too short for it, at that part's middle, as on a short lane (onLane). In the air it
+ * flies over a map's wall as before (l.421 "ignoring nothing but the ring wall"). The lane's mark still runs
+ * from ring wall to ring wall, and what hurts runs it whole; the lead's word of Dec 3, 2026, 2:49 PM MT.
+ * With no wall of a map, and on a lane no wall of the map cuts, it is the lane's own far end: onLane's
+ * place, bit for bit.
+ */
+function perchAlong(lane: Lane, inside: number, bounds: Bounds | null): number {
+  if (bounds === null || !(lane.length > 0)) return lane.length;
+  const ux = (lane.x1 - lane.x0) / lane.length;
+  const uy = (lane.y1 - lane.y0) / lane.length;
+  // The part of the lane inside the map's walls, from `from` to `to` along it.
+  let from = 0;
+  let to = lane.length;
+  // `inward` is the way from the wall into the ground.
+  const wall = (edge: number | null, at: number, d: number, inward: number): void => {
+    if (edge === null) return;
+    const deep = (at - edge) * inward;
+    const gain = d * inward;
+    if (gain === 0) {
+      if (deep < 0) to = -1;
+      return;
+    }
+    const meets = -deep / gain;
+    if (gain > 0) from = Math.max(from, meets);
+    else to = Math.min(to, meets);
+  };
+  wall(bounds.x0, lane.x0, ux, 1);
+  wall(bounds.x1, lane.x0, ux, -1);
+  wall(bounds.y0, lane.y0, uy, 1);
+  wall(bounds.y1, lane.y0, uy, -1);
+  // No part of the lane inside the map's walls: the lane's own far end.
+  if (!(to > from)) return lane.length;
+  return Math.max(to - inside, (from + to) / 2);
 }
 
 /**
@@ -924,7 +968,7 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
   function perch(state: State, ctx: Ctx, fight: BossFight, body: Enemy): void {
     const kit = kitFor(state, ctx);
     const own = skylordOwn(fight);
-    let at = onLane(own.lane, kit.insideL, own.lane.length);
+    let at = onLane(own.lane, kit.insideL, perchAlong(own.lane, kit.insideL, state.field.bounds ?? null));
     let openS = kit.perchS;
     // A lane the land's signature cut at a fallen block: the dive ended against the block, and the signature
     // says what takes the perch's place. The block is off the floor.
@@ -1085,7 +1129,8 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
             own.hazard = second.id;
             own.dive = 2;
             // It banks out of the view at the end of the first lane; its shadow slides to the second's start.
-            const at = onLane(own.lane, kit.insideL, own.lane.length);
+            // Where the dive left it (the perch's place: no step in one tick).
+            const at = onLane(own.lane, kit.insideL, perchAlong(own.lane, kit.insideL, state.field.bounds ?? null));
             body.pos.x = at.x;
             body.pos.y = at.y;
             own.lane = own.second;
@@ -1159,11 +1204,12 @@ export function skylord(frame: Frame, signs: readonly Signature<SkylordSeams>[] 
         const share = (tick - own.from + 1) / Math.max(1, own.until - own.from);
         if (own.attack === 'swoop' || own.attack === 'cross') {
           // The dive: the front of what hurts runs the lane from wall to wall at the fixed pace; the body is
-          // the middle of it, and never nearer a wall than its perch.
+          // the middle of it, and never nearer a wall than its perch: the ring's wall, or a wall of the map
+          // (perchAlong), so that it lands where it is and nothing steps.
           const front = own.lane.length * share;
           const wide = own.attack === 'swoop' ? kit.swoop.wideL : kit.cross.wideL;
           if (hazard) hazard.shape = leadingBand(own.lane, wide, kit.swoop.leadingL, front);
-          const at = onLane(own.lane, kit.insideL, front - kit.swoop.leadingL / 2);
+          const at = onLane(own.lane, kit.insideL, Math.min(front - kit.swoop.leadingL / 2, perchAlong(own.lane, kit.insideL, state.field.bounds ?? null)));
           body.pos.x = at.x;
           body.pos.y = at.y;
         } else if (own.attack === 'call') {

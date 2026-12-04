@@ -140,7 +140,10 @@ interface Ground {
   fromSolid: number;
   /** His speed with no body and no patch on him, in L a tick. */
   pace: number;
+  /** Where the probe starts: his place, or the rim's place of a body that blocks and that he lies over (startOf). */
   at: Vec;
+  /** True when the start is not his own place: he lay over a body that blocks and was put on its rim. */
+  moved: boolean;
   /** What lies near one pivot, of each kind: lists of the disk's fitting alone, filled anew at each pivot. */
   /** For each damage shape, the ticks he rides from its deepest place to be clear of it, at his whole speed. */
   lead: number[];
@@ -220,6 +223,40 @@ function solidToBe(h: Hazard): boolean {
   return h.effect === 'solid';
 }
 
+/**
+ * Where the probe starts. His own place; but where he lies over a body that blocks (a giant's, a boss's, a
+ * lord's: stand.ts) deeper than the arithmetic is wide, the place his own step will put him on: straight out
+ * of the body, on its rim. The way out is the shove's of his step (index.ts, shoveOff): along the line of
+ * the two middles, and by his facing where they are one. OWED O447.
+ * Before this the probe started inside the body, its first travel met the body at once on every bearing,
+ * and every hand whose shapes he had to ride out of was answered null for as long as he lay there: a knight
+ * pressed by a giant shut those warned attacks by that alone.
+ * PICK (ENEMIES-behaviours.md l.39, "Follow free points reachable from the rider across those steps,
+ * checking swept travel against solids", has no word for a rider who is asked inside a solid; the lead's
+ * ruling of Dec 3, 2026, 4:05 PM MT, (a): "the probe starts where his step will put him, straight out to
+ * the body's rim, first travel by his bare body; null only where the rim's place is not free"): the start
+ * is put out of each such body in the order of the state's list, once each (as the shove takes them), the
+ * whole way to the rim though the shove of one tick may take a part of it. wayOut answers null where the place the start ends on is not free for his bare body (a solid, another
+ * body that blocks, a wall of the map, the ring's wall). The state is not written: the start is a copy.
+ * To undo: this one function returns his place, not moved.
+ */
+function startOf(state: State, body: number): { at: Vec; moved: boolean } {
+  const at = { x: state.rider.pos.x, y: state.rider.pos.y };
+  let moved = false;
+  for (const e of state.enemies) {
+    if (e.gone || standOf(state, e) !== 'solid') continue;
+    const reach = body + e.radius;
+    const dx = at.x - e.pos.x;
+    const dy = at.y - e.pos.y;
+    const d = hypot(dx, dy);
+    if (!(d < reach - HAIR)) continue;
+    at.x = e.pos.x + (d > 0 ? dx / d : state.rider.facing) * reach;
+    at.y = e.pos.y + (d > 0 ? dy / d : 0) * reach;
+    moved = true;
+  }
+  return { at, moved };
+}
+
 function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
   const now = state.clock.tick;
   const damage: Laid[] = [];
@@ -250,11 +287,11 @@ function gather(state: State, ctx: Ctx, laid: readonly Laid[]): Ground {
   const hurt = ctx.data.number('rider_hurt_radius_L');
   const { fromDamage, fromSolid } = diskDistances(ctx);
   const pace = state.build.derived.mountSpeed * stepSeconds();
-  const at = { x: state.rider.pos.x, y: state.rider.pos.y };
+  const { at, moved } = startOf(state, body);
   const field = ctx.modules.field.solidsNear !== undefined;
   const known = field ? pace * ctx.ticks(probeStepS()) + body + pad + fromSolid + fromSolid : Infinity;
   return {
-    damage, patches, ridges, bodies, body, pad, fromDamage, fromSolid, pace, at, known,
+    damage, patches, ridges, bodies, body, pad, fromDamage, fromSolid, pace, at, moved, known,
     nearDamage: [], nearPatches: [], nearSolids: [],
     lead: damage.map((s) => (hurt + pad + shapeDeepest(s.shape)) / pace),
     solids: solidsAbout(state, ctx, at, known),
@@ -300,9 +337,8 @@ function strideAt(ctx: Ctx, g: Ground, x: number, y: number, tick: Tick): number
   return g.pace * share;
 }
 
-/** True where his body with its pad stands inside the map's walls and the ring's wall. */
-function inWalls(g: Ground, x: number, y: number): boolean {
-  const keep = g.body + g.pad - HAIR;
+/** True where his body with its pad stands inside the map's walls and the ring's wall; with `keep`, a circle of his of that radius. */
+function inWalls(g: Ground, x: number, y: number, keep = g.body + g.pad - HAIR): boolean {
   const w = g.bounds;
   if (w !== undefined) {
     if ((w.x0 !== null && x < w.x0 + keep) || (w.x1 !== null && x > w.x1 - keep)) return false;
@@ -553,7 +589,10 @@ export function wayOut(state: State, ctx: Ctx, laid: readonly Laid[]): WayOut | 
   const now = state.clock.tick;
   const spot: Vec = { x: 0, y: 0 };
   // Nothing is laid and nothing hurts: there is nothing to get out of, and he is where he is.
-  if (g.damage.length === 0) return { place: g.at, at: now, still: true };
+  if (g.damage.length === 0) return { place: { x: state.rider.pos.x, y: state.rider.pos.y }, at: now, still: true };
+  // He lies over a body that blocks (startOf): the probe starts on its rim, where his step will put him;
+  // and there is no way out where that place is not free for his bare body.
+  if (g.moved && !(inWalls(g, g.at.x, g.at.y, g.body - HAIR) && placeFree(g.solids, g.at.x, g.at.y, g.body, -HAIR))) return null;
   const here = diskAt(g, g.at.x, g.at.y, now);
   if (here !== null) return { place: here, at: now, still: true };
 

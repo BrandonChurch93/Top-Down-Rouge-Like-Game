@@ -107,7 +107,7 @@ describe('the rider\'s fall and the safety after a rise, on his item', () => {
     expect(three(riderOf(model, state))).toEqual([RIDER_STATE.risen, rose.tick, until]);
     state.rider.reviveSafetyUntil = until + 1;
     expect(three(riderOf(model, state))).toEqual([RIDER_STATE.risen, rose.tick, until + 1]);
-    for (const o of copy(model.list(state, 0))) if (o.kind !== 'rider' && o.kind !== 'enemy' && o.kind !== 'shape') expect(three(o), o.kind).toEqual(NONE);
+    for (const o of copy(model.list(state, 0))) if (o.kind !== 'rider' && o.kind !== 'enemy' && o.kind !== 'swing' && o.kind !== 'shape') expect(three(o), o.kind).toEqual(NONE);
     // Taken back by the rules: gone; a reset forgets the rise.
     state.rider.reviveSafetyUntil = 0;
     expect(three(riderOf(model, state))).toEqual(NONE);

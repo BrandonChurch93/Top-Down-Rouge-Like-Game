@@ -349,6 +349,93 @@ describe('steering by a plain rule', () => {
     expect(Math.hypot(place.x - reach * 3, place.y)).toBeLessThanOrEqual(reach * 3 + reach / 4);
   });
 
+  it('rides onto a food, a horn, a keg or a phial that lies alone, however near: he does not stop short of the touch', () => {
+    const touch = data.number('pickup_collect_radius_L');
+    const hz = data.stepHz;
+    for (const kind of PICKUP_KINDS) {
+      // From a look ahead and a half off down to just outside the touch, on a line off the headings' grid.
+      const probe = fresh();
+      const ahead = reachOf(probe, mindOf());
+      for (const far of [ahead * 1.5, ahead, ahead / 2, ahead / 4, touch * 1.5]) {
+        const state = fresh();
+        const mind = mindOf();
+        const at = { x: far * Math.cos(1), y: far * Math.sin(1) };
+        state.field.pickups.push({ id: 1, pos: at, kind, amount: 0 });
+        let touched = false;
+        // The time to ride there twice over, and a second.
+        for (let i = 0; i < ((2 * far) / state.build.derived.mountSpeed + 1) * hz && !touched; i++) {
+          state.clock.tick = i;
+          decide(state, mind);
+          const p = state.rider.pos;
+          p.x += ((mind.steer.x / STEER_GRID) * state.build.derived.mountSpeed) / hz;
+          p.y += ((mind.steer.y / STEER_GRID) * state.build.derived.mountSpeed) / hz;
+          touched = Math.hypot(p.x - at.x, p.y - at.y) <= touch;
+        }
+        expect(touched, `${kind} at ${far} L`).toBe(true);
+      }
+    }
+  });
+
+  it('in a locked ring holds no loose thing as his goal that his look ahead cannot come to, and rides round the boss (LA4.9, seed 8)', () => {
+    // The state of that ride's last fight, in the data's own lengths: the plan's ring locked, a boss standing
+    // at its west wall, and a horn lying half a touch inside the line the rules hold the rider at, on the
+    // east side. He starts at the ring's middle.
+    const r = data.number('boss_arena_radius_L');
+    const bodyR = data.number('rider_body_radius_L');
+    const touch = data.number('pickup_collect_radius_L');
+    const hz = data.stepHz;
+    const scene = (hornAt: number) => {
+      const state = fresh();
+      const mind = mindOf();
+      const boss = body(state, -(r - 2 * bodyR), 0, { owner: 'boss', radius: 2 * bodyR });
+      state.boss = { fight: 0, last: false, card: 'test', enemyId: boss.id, stage: 'fight', warningUntil: 0, ring: { x: 0, y: 0, r, locked: true }, open: false, openUntil: 0, own: {} };
+      state.field.pickups.push({ id: 1, pos: { x: hornAt, y: 0 }, kind: PICKUP_KINDS[0]!, amount: 0 });
+      return { state, mind, boss };
+    };
+    // He rides as the rules move him: his steering at his speed, held at the ring's wall, a thing taken at the touch.
+    const ride = (state: State, mind: Mind, seconds: number) => {
+      const most = r - bodyR;
+      for (let i = 0; i < seconds * hz; i++) {
+        const steer = steerOf(state, mind);
+        mind.steer = steer;
+        const p = state.rider.pos;
+        p.x += ((steer.x / STEER_GRID) * state.build.derived.mountSpeed) / hz;
+        p.y += ((steer.y / STEER_GRID) * state.build.derived.mountSpeed) / hz;
+        const d = Math.hypot(p.x, p.y);
+        if (d > most) {
+          p.x *= most / d;
+          p.y *= most / d;
+        }
+        state.field.pickups = state.field.pickups.filter((t) => Math.hypot(t.pos.x - p.x, t.pos.y - p.y) > touch);
+      }
+    };
+    // The time to ride the ring across, twice over.
+    const seconds = Math.ceil((4 * r) / fresh().build.derived.mountSpeed);
+
+    const wall = scene(r - bodyR - touch / 2);
+    const ahead = reachOf(wall.state, wall.mind);
+    const horn = wall.state.field.pickups[0]!.pos;
+    // The old rule held it reachable: it lies inside the wall's line. It is nearer that line than a look ahead less the touch.
+    expect(Math.hypot(horn.x, horn.y)).toBeLessThan(r - bodyR);
+    expect(Math.hypot(horn.x, horn.y)).toBeGreaterThan(r - bodyR - (ahead - touch));
+    expect(goalOf(wall.state, wall.mind)).not.toEqual(horn);
+    ride(wall.state, wall.mind, seconds);
+    // He has left the horn's side for the boss: he is nearer the boss than one look ahead from the horn could be.
+    const gap = (state: State, e: Enemy) => Math.hypot(state.rider.pos.x - e.pos.x, state.rider.pos.y - e.pos.y);
+    expect(gap(wall.state, wall.boss)).toBeLessThan(Math.hypot(horn.x - wall.boss.pos.x, horn.y - wall.boss.pos.y) - ahead);
+    expect(wall.state.field.pickups).toHaveLength(1);
+
+    // The control: a horn he can come to (a look ahead from the wall's line) is his goal, and he takes it.
+    const open = scene(r - bodyR - ahead);
+    expect(goalOf(open.state, open.mind)).toEqual(open.state.field.pickups[0]!.pos);
+    ride(open.state, open.mind, seconds);
+    expect(open.state.field.pickups).toHaveLength(0);
+
+    // The ring open again (the fight over), the horn at the wall is his goal as before.
+    wall.state.boss!.ring!.locked = false;
+    expect(goalOf(wall.state, wall.mind)).toEqual(horn);
+  });
+
   it('judges a shot in flight along its line, and a mark where it lies', () => {
     const mind = mindOf();
     const state = fresh();

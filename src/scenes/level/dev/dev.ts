@@ -6,14 +6,16 @@ import { Container } from 'pixi.js';
 import { createStage, finish } from '../../../core/renderer';
 import { settingNumber } from '../../../data/index';
 import { addHazard } from '../../../sim/contract/index';
-import type { Hazard, Shape } from '../../../sim/contract/index';
+import type { AnyShape, Hazard, Shape, WeaponShape } from '../../../sim/contract/index';
 import { CAP_ROW_NAMES, buildModules, createSim, firstRideStart, ticksOf, viewOf } from '../../../sim/index';
 import { hudTopShareOf } from '../../../ui/hud-top';
 import { referenceWindow, textScales } from '../../../ui/window-rule';
 import type { CapRowName, EnemyAct, Sim, State } from '../../../sim/index';
 import type { SceneDiagnostic } from '../../../contracts/level-scene';
 import { createLevelScene } from '../index';
+import { GROUND_LAYER, setGroundCapped } from '../view';
 import type { LevelView } from '../view';
+import { install as installWorld, lookFor } from '../../../world/index';
 import { EFFECT_SOLID, ELITE_FORMS, FLAG, GROUND_SHAPE_LOOKS, groundAlphaMax, isNeutralHazard, windReachedShare, WIND_UP_FORMS, blankItem, cutFadeS, eliteGoing, hazardLook, markWashCap, pickupSize, riderRadius } from '../kinds';
 import type { DrawItem } from '../kinds';
 import { ALPHA, CLEARED_SHOW_TICKS, COLOUR, LINE_SHARE, RATIO } from '../standin-style';
@@ -286,6 +288,34 @@ function loadLane(row: string, share: number): Record<string, number | string> {
 }
 
 /**
+ * The demo state with a box of no length laid on it by hand (hx = hy = 0, the half width `wide` knight's
+ * radii): for the still of what is seen of it (dev/point-still.mjs; the lead's order of Dec 3, 2026, 4:12 PM
+ * MT: "if a picture is needed to say what is seen today, take it on the dev page"). The hazard's own shape
+ * is the box, in its tell half run (`live` false) or striking; it stands under the knight, where the demo is
+ * emptiest. It is no ride of the rules; its lengths are the page's own, in the knight's radii, no number of
+ * the game. Gives its middle and the box's half width in px of the canvas.
+ */
+function loadPoint(row: string, live: boolean, wide: number): Record<string, number | string> {
+  load('demo', row, 0);
+  const state = need();
+  const r = riderRadius();
+  const POINT = { below: 8 };
+  const x = state.rider.pos.x;
+  const y = state.rider.pos.y + r * POINT.below;
+  const span = ticksOf(settingNumber('facing_flip_s')) * 8;
+  const tick = state.clock.tick;
+  const point = addHazard(state, {
+    ownerId: -1, owner: 'boss', attack: 'a box with no length of the dev page', class: 'Heavy', phase: live ? 'live' : 'tell',
+    shape: { kind: 'box', x, y, hx: 0, hy: 0, w: r * wide }, liveAt: live ? tick - span : tick + span, endAt: tick + span * 2, once: false, own: {},
+    tellAt: live ? tick - span * 3 : tick - span,
+  });
+  state.clock.tick++;
+  scene.tick(state, []);
+  const px = Math.max(width / state.view.w, height / state.view.h);
+  return { hazard: point.id, phase: point.phase, x: width / 2 + (x - state.view.x) * px, y: height / 2 + (y - state.view.y) * px, halfPx: r * wide * px, riderPx: r * px, pxPerL: px };
+}
+
+/**
  * The demo state with the marks of SCENE 29's fourth revision laid on it by hand, for their still
  * (dev/neutral-still.mjs): three hazards whose effect is solid (kinds.ts, WARNING_SOLID: a round, a lane and
  * a cut), each beside the same shape as a danger's tell; and the demo's first elite put outside the right
@@ -363,6 +393,102 @@ function loadGround(row: string, count: number): Record<string, number | string>
   const v = state.view;
   const px = Math.max(width / v.w, height / v.h);
   return { look: GROUND_SHAPE_LOOKS[0]!, count, x: width / 2 + (x - v.x) * px, y: height / 2 + (y - v.y) * px, r: r * PLACE.round * px, colour: COLOUR.weapon[slot]!, asked: ALPHA.tellFill, most: groundAlphaMax(), pxPerL: px };
+}
+
+/**
+ * For the measure of the ground effects' cap (dev/ground-cap.mjs; the lead's order of Dec 3, 2026, 2:51 PM
+ * MT): the game's packs entered on this page, as the app enters them at boot and at a level's start
+ * (src/world/index.ts, install: the painters named, the shared pack and the level's land's loaded), from
+ * the site's own folder of packs. Gives what stood, the loads that failed, and which ground looks a
+ * painter answers for now.
+ */
+async function enterWorld(level: string): Promise<{ shared: boolean; land: boolean; faults: readonly string[]; painted: string[] }> {
+  const door = installWorld('/assets/');
+  const shared = await door.ready;
+  const land = await door.enter(level);
+  return { shared, land, faults: door.faults(), painted: GROUND_SHAPE_LOOKS.filter((look) => lookFor('shape', look, 'base') !== null) };
+}
+
+/** A shape moved by (dx, dy): every place of it. */
+function moved(shape: AnyShape, dx: number, dy: number): AnyShape {
+  return shape.kind === 'capsule' ? { ...shape, x0: shape.x0 + dx, y0: shape.y0 + dy, x1: shape.x1 + dx, y1: shape.y1 + dy } : { ...shape, x: shape.x + dx, y: shape.y + dy };
+}
+
+/**
+ * A dev scene (`which`: demo, or cap for the crowd the draw is timed at) with, as the only shapes of the
+ * knight's weapons, the shapes a ride of the real rules held at one tick (`at`, with the knight at
+ * `rider`), moved so that they lie about this scene's knight as they lay about the ride's, their ticks
+ * kept as far from this state's tick as they were from the ride's. `bare`: no hazard, so nothing of
+ * danger's lies near. `capped` false lays the ground looks plainly (view.ts, setGroundCapped): the red
+ * control. Gives the parts of the picture with no shape of a weapon and with them, and the cap.
+ */
+function loadGroundCap(which: string, row: string, shapes: readonly WeaponShape[], rider: { x: number; y: number }, at: number, capped: boolean, bare: boolean): Record<string, number> {
+  setGroundCapped(capped);
+  load(which, row, 0);
+  const state = need();
+  const tick = state.clock.tick;
+  const dx = state.rider.pos.x - rider.x;
+  const dy = state.rider.pos.y - rider.y;
+  if (bare) state.hazards = [];
+  state.shapes = [];
+  scene.tick(state, []);
+  const without = sceneDev.show(0, 'none').parts;
+  state.shapes = shapes.map((s) => ({ ...s, from: tick + (s.from - at), until: tick + (s.until - at), shape: moved(s.shape, dx, dy) }));
+  scene.tick(state, []);
+  const withAll = sceneDev.show(0, 'none').parts;
+  return { shapes: state.shapes.length, groundShapes: state.shapes.filter((s) => GROUND_SHAPE_LOOKS.includes(s.weapon)).length, partsWithout: without, partsWith: withAll, most: groundAlphaMax() };
+}
+
+/**
+ * How strongly the ground looks of the loaded state lie over the ground, on every pixel of the canvas: the
+ * picture's own things are not drawn, only the ground looks' box (view.ts, GROUND_LAYER), once over black
+ * and once over white, and a pixel's opacity is 1 less (white - black) over the whole of a channel: what of
+ * the ground under it the looks hide, whatever their colour and whether they add light. Gives the greatest
+ * (the greatest channel of the greatest pixel, and the greatest mean of a pixel's three), how many pixels
+ * the looks lie on, how many are over `over`, the parts shown in the box, and the place of the greatest.
+ */
+function groundOpacity(over: number): Record<string, number> {
+  sceneDev.show(0, 'none');
+  const box = scene.root.children[0] as Container;
+  const layer = box.children.find((c) => c.label === GROUND_LAYER);
+  if (!layer) throw new Error('The picture has no layer of the ground looks: the loaded state holds none');
+  const others = [...scene.root.children.filter((c) => c !== box), ...box.children.filter((c) => c !== layer)].filter((c) => c.renderable);
+  for (const c of others) c.renderable = false;
+  const { gl, renderer } = stage;
+  const read = (colour: number): Uint8Array => {
+    renderer.background.color = colour;
+    renderer.render(top);
+    finish(stage);
+    const px = new Uint8Array(width * height * 4);
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const black = read(0x000000);
+  const white = read(0xffffff);
+  renderer.background.color = 0x000000;
+  for (const c of others) c.renderable = true;
+  const WHOLE = 255;
+  const out = { pixels: width * height, covered: 0, overCount: 0, greatest: 0, greatestMean: 0, x: -1, y: -1, layerParts: layer.children.filter((c) => c.visible).length };
+  for (let i = 0; i < black.length; i += 4) {
+    let most = 0;
+    let sum = 0;
+    for (let ch = 0; ch < 3; ch++) {
+      const a = 1 - (white[i + ch]! - black[i + ch]!) / WHOLE;
+      sum += a;
+      if (a > most) most = a;
+    }
+    if (most <= 0) continue;
+    out.covered++;
+    if (most > over) out.overCount++;
+    if (sum / 3 > out.greatestMean) out.greatestMean = sum / 3;
+    if (most > out.greatest) {
+      out.greatest = most;
+      out.x = (i / 4) % width;
+      // The graphics card counts the rows from the bottom.
+      out.y = height - 1 - Math.floor(i / 4 / width);
+    }
+  }
+  return out;
 }
 
 function need(): State {
@@ -656,7 +782,17 @@ const sceneDev = {
   loadCleared,
   loadLane,
   loadNeutral,
+  loadPoint,
+  /** Takes a hazard off the state in hand (point-still.mjs: the same picture with and without its mark). */
+  dropHazard(id: number): void {
+    const state = need();
+    state.hazards = state.hazards.filter((h) => h.id !== id);
+  },
   loadGround,
+  enterWorld,
+  loadGroundCap,
+  groundOpacity,
+  setGroundCapped,
   zoom,
   floors,
   /** The pixels of one point of the screen, told to the scene as the app tells it: by resize. */

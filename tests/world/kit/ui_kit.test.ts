@@ -17,6 +17,8 @@ type Lack = { name: string; what: string; states?: string[]; screens: string[]; 
 type Register = { version: number; originals: Record<string, string>; fonts: Record<string, { family: string; file: string; weights?: string; features?: string; licence: string; licence_file: string; licence_text: string }>; parts: Record<string, Row>; by_code: Record<string, unknown>; lacking: Lack[] };
 
 const WORK = join(ROOT, 'out/work/kit-vitest');
+/** The pieces that are a picture of the kit mirrored (assets-src/ui-kit/pieces/make.py, `mirror`), by the name they are bound to. */
+const MIRRORED = ['icon.step_right'];
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const made = build(ROOT);
 const register = made.register as Register;
@@ -306,13 +308,14 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
   it('lays a piece made from a kept take under the name it is bound to, and traces it to the take, the tool\'s file as it came', () => {
     const binds = JSON.parse(readFileSync(join(ROOT, SRC, 'binds.json'), 'utf8')).rows as Record<string, { piece?: string; take?: string }>;
     const taken = Object.entries(binds).filter(([, b]) => b.piece !== undefined);
-    expect(taken.map(([name]) => name).sort()).toEqual(['icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume']);
+    // KIT 12: a mirrored piece is one more; its `take` is the kit's own picture (its own test below).
+    expect(taken.map(([name]) => name).sort()).toEqual(['icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {
       const take = `${SRC}/${b.take}`;
-      // The take lies with the tool's files, and is the file the kit holds.
-      expect(b.take, name).toMatch(/^original\/takes\//);
+      // The take lies with the tool's files, and is the file the kit holds. A mirrored piece's is a picture of the kit.
+      expect(b.take, name).toMatch(MIRRORED.includes(name) ? /^original\/(?!takes\/)/ : /^original\/takes\//);
       expect(sha(readFileSync(join(ROOT, take))), name).toBe(kit[name]!.take_sha256);
       // The game's file is the piece, byte for byte; its original, in the register and in the pack, is the take.
       const row = register.parts[name]!;
@@ -324,6 +327,40 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(Object.keys(pack.originals), name).not.toContain(`${SRC}/${b.piece}`);
       expect(register.lacking.map((l) => l.name), name).not.toContain(name);
     }
+  });
+
+  it('lays the stepper\'s right arrow as a piece of its own: the left arrow\'s picture mirrored left to right, pixel for pixel (KIT 12)', () => {
+    const left = register.parts['icon.step_left']!, right = register.parts['icon.step_right']!;
+    expect(left, 'icon.step_left').toBeDefined();
+    expect(right, 'icon.step_right').toBeDefined();
+    // Two rows, two files: the composer flips nothing, and neither row points at the other.
+    expect(right.file).not.toBe(left.file);
+    expect(right.copy_of).toBeUndefined();
+    expect(left.copy_of).toBeUndefined();
+    // Both are traced to the kit's one arrow; the left one is that file, byte for byte.
+    expect(right.from).toBe(left.from);
+    expect(Buffer.from(files.get(left.file)!).equals(readFileSync(join(ROOT, left.from)))).toBe(true);
+    expect((right as { status?: string }).status).toBe((left as { status?: string }).status);
+    const a = decodePng(Buffer.from(files.get(left.file)!), left.file) as { width: number; height: number; data: Uint8Array };
+    const b = decodePng(Buffer.from(files.get(right.file)!), right.file) as { width: number; height: number; data: Uint8Array };
+    expect([b.width, b.height]).toEqual([a.width, a.height]);
+    expect(right.size).toEqual(left.size);
+    /** How many px of `q` are not the px of `p` at the mirrored place (`mirror`) or at the same place. */
+    const unlike = (p: typeof a, q: typeof a, mirror: boolean) => {
+      let n = 0;
+      for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) {
+        const i = (y * p.width + (mirror ? p.width - 1 - x : x)) * 4, j = (y * p.width + x) * 4;
+        if (p.data[i] !== q.data[j] || p.data[i + 1] !== q.data[j + 1] || p.data[i + 2] !== q.data[j + 2] || p.data[i + 3] !== q.data[j + 3]) n++;
+      }
+      return n;
+    };
+    expect(unlike(a, b, true)).toBe(0);
+    // The red control: the arrow is no picture that is its own mirror, so a plain copy would be found.
+    expect(unlike(a, b, false)).toBeGreaterThan(0);
+    // It points the other way: the left arrow's drawn px lie more to the right half (its point is at the left), the right arrow's more to the left half.
+    const weight = (p: typeof a) => { let l = 0, r = 0; for (let y = 0; y < p.height; y++) for (let x = 0; x < p.width; x++) if (p.data[(y * p.width + x) * 4 + 3]! > 127) { if (x < p.width / 2) l++; else r++; } return r - l; };
+    expect(weight(a)).toBeGreaterThan(0);
+    expect(weight(b)).toBeLessThan(0);
   });
 
   it('holds the guide arrow\'s piece to its shape: a square of the kit\'s icon size, pointing up, whole inside, the take\'s share of its box', () => {

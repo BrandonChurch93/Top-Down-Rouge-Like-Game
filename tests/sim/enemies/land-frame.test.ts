@@ -582,11 +582,20 @@ describe('The land rules\' frame: a footprint of any shape and the site\'s rest'
     // End on: its short side a half radius clear of the disk's rim.
     expect(siteFree(bed.state, box(FAR.x + r * 11.5, FAR.y))).toBe(true);
     expect(siteFree(bed.state, box(FAR.x + r * 10.9, FAR.y))).toBe(false);
-    // A box that stands on end, and one of no length.
+    // A box that stands on end.
     expect(siteFree(bed.state, { kind: 'box', x: FAR.x, y: FAR.y + r * 6, hx: 0, hy: r * 5, w: r })).toBe(false);
     expect(siteFree(bed.state, { kind: 'box', x: FAR.x, y: FAR.y + r * 7, hx: 0, hy: r * 5, w: r })).toBe(true);
-    expect(siteFree(bed.state, { kind: 'box', x: FAR.x + r / 2, y: FAR.y + r * 1.5, hx: 0, hy: 0, w: r })).toBe(false);
-    expect(siteFree(bed.state, { kind: 'box', x: FAR.x + r * 1.2, y: FAR.y + r * 1.5, hx: 0, hy: 0, w: r })).toBe(true);
+    // A box of no length is its own middle only, as the rider's reader has it (the lead, Dec 3, 2026, 4:12 PM
+    // MT): its width has no way to lie. With its middle off the disk it is free, though a width above or
+    // below would reach the disk; with its middle on the disk it is barred.
+    expect(siteFree(bed.state, { kind: 'box', x: FAR.x + r / 2, y: FAR.y + r * 1.5, hx: 0, hy: 0, w: r })).toBe(true);
+    expect(siteFree(bed.state, { kind: 'box', x: FAR.x + r * 1.5, y: FAR.y + r / 2, hx: 0, hy: 0, w: r })).toBe(true);
+    expect(siteFree(bed.state, { kind: 'box', x: FAR.x + r / 2, y: FAR.y + r / 2, hx: 0, hy: 0, w: r })).toBe(false);
+    // And a standing mark that is a box of no length bars a site by its middle alone.
+    const dot = addHazard(bed.state, { ...ray(bed, e, FAR, FAR, r), shape: { kind: 'box', x: FAR.x + r * 40, y: FAR.y, hx: 0, hy: 0, w: r }, own: { rule: RULE } });
+    expect(siteFree(bed.state, disk({ x: FAR.x + r * 40, y: FAR.y + r * 1.5 }, r))).toBe(true);
+    expect(siteFree(bed.state, disk({ x: FAR.x + r * 40, y: FAR.y + r / 2 }, r))).toBe(false);
+    expect(dot.shape.kind).toBe('box');
     // A footprint that is no disk, capsule or box is refused aloud.
     expect(() => siteFree(bed.state, { kind: 'ring', x: 0, y: 0, rInner: 1, rOuter: 2 })).toThrow(/ring/);
     // A capsule's footprint, read by a disk.

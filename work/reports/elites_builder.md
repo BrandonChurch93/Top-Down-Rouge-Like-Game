@@ -2,6 +2,398 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 17, a site at rest refuses an elite's own glyph, pool and ridge by any intersection (the lead's ruling of 4:12 PM MT) (Dec 3, 2026, 4:37 PM MT), branch agent/elites, code rev f4a34ef6
+
+Holds ELITES 16 whole (code rev 449a52d2) and takes back its last commit's PICK. The same PAIR: the data's
+f8693a64 (in DV26 b2ff0f35) and ENEMIES 21 0a752a7f, both on trial t34. `src/data/MANIFEST.json` is not
+moved by me. One commit of code: f4a34ef6 (play.ts `siteFree`, three test files). No number typed.
+
+### What was wrong, and whose fault
+
+- ELITES 16's 449a52d2 said, as a PICK of mine, that a rule's site at rest is no bar to an elite's own
+  thing. The lead's ruling: the card itself settles it, and I had not read the card's own words against my
+  pick. ENEMIES-elites.md l.143: the glyph is laid "obeying `LandRule.SiteRest` 1.50 s, no overlap and a way
+  round it at `EscapeGap` ...; if cap is full or placement fails, both rays still fire cleanly with no
+  glyph". ENEMIES-behaviours.md l.523: "any intersection of shapes counts as the same site". Before
+  449a52d2 the rest barred at its one centre point only (the module's mark has a shape of no size); that
+  left the line too.
+- Now (play.ts `siteFree`, which the glyph, the pools and the ridge all ask): the module's mark of a site at
+  rest (`own.rest`, ../landrule.ts restSite) is read by the footprint it carries (`own.site`), and refuses
+  wherever that footprint meets the new thing's. The PICK of 449a52d2 is gone; the comment says RULED and
+  names the five lines.
+
+### (a) The glyph, test red first
+
+- tests/sim/enemies/elites/patches.test.ts, "a site at rest refuses the glyph wherever the two footprints
+  meet, and both rays still fire; once the rest is over the same place takes it". The rest is the module's
+  own (`restSite`), of a snag's size: beside the crossing (its centre outside the glyph, the two footprints
+  meeting, both said by an expect): no glyph, no 'glyph' moment, both rays fire; under the crossing: none;
+  clear of the glyph: one. The control: the same place, the rest over on the tick the glyph is laid: the
+  glyph is laid at the crossing; a rest that ends a tick later: none. The rest's time is read off the
+  module's mark, not typed.
+- RED FIRST, MEASURED: written before the mend, on 449a52d2's code: "a site at rest that meets the glyph
+  beside its centre: expected 1 to be +0".
+
+### (b) Each card of an elite's own thing, with its line (ENEMIES-elites.md)
+
+- l.143, Crossed Hex-Wands, Elder Briar Witch, the Hex-Cross Root Glyph: "obeying `LandRule.SiteRest` 1.50 s,
+  no overlap and a way round it at `EscapeGap`". Names the rest: as (a). Tested (above).
+- l.177, Acid Stampede, Bile-Belly Troll, the Troll Bile Pools of the wake: "obeying `LandRule.SiteRest`
+  1.50 s, no overlap and `EscapeGap` 2.1 L ... Candidate spots skipped by cap or site checks show only a
+  brief harmless cosmetic splash". Names the rest: as (a). Tested (bile-belly-troll.test.ts: a site at rest
+  that meets the stop's footprint beside its centre: the pool goes to the first spot of the wake clear of
+  it; the rest over: the stop).
+- l.192, Belly Belch's veteran trim, the Flank Bile Spill: "obeying `LandRule.SiteRest` 1.50 s, no overlap
+  and `EscapeGap` 2.1 L (omitting any pool cleanly if cap or site checks fail". Names the rest: as (a). The
+  same code as l.177's (`layPools`); NO TEST OF ITS OWN with a site at rest.
+- l.243, Obsidian Lance-Charge, Obsidian Scarab-Guard, the Sand Ridge: "claiming shared
+  `LandRule.SandRidgesCap` ... and obeying `LandRule.SiteRest` 1.50 s, open-floor clearance for both tips".
+  Names the rest: as (a). Tested (obsidian-scarab-guard.test.ts: a site at rest past a tip, its centre
+  outside the ridge: no ridge; the rest over: one).
+- l.254, Horn-Toss Fissure, the Sand Ridge: "under shared `LandRule.SandRidgesCap`, `LandRule.SiteRest`
+  1.50 s, open-floor tip clearance and `EscapeGap`". Names the rest: as (a). Tested (the same test, this card).
+- l.111, Triple Briar Lunge, Alpha Dire Wolf, the Briar Snag (the land's rule): "obeying `LandRule.SiteRest`
+  1.50 s, no overlap with walls or other snags": so since ELITES 14 (`ruleSiteFree`); unchanged.
+- No card is silent: every line of ENEMIES-elites.md that lays a thing on the ground names
+  `LandRule.SiteRest` (l.439, Fae Glamour, is NOT DONE). My pick of "no bar" stands for no card, and nothing
+  of it goes to the manager.
+- RED CONTROL, MEASURED (/tmp/el/ruleoff17.log; the pool's and the ridge's tests passed at once, so the rule
+  was taken off and put back): a rest no bar (449a52d2's code): 4 red (the glyph, the pool, the ridge of
+  both cards); a rest read by its own shape of no size (edfe36db's code): the same 4 red and one more (the
+  snag's "a site at rest clear of it").
+
+### (c) The other way round: what is built today
+
+- The glyph's own footprint rests for its card's `LandRule.SiteRest` after its end IN ITS WITCH'S BAG: it
+  refuses that Witch's next glyph where the two circles meet, and goes with her. It refuses no other body's
+  glyph and no instance of a rule (a snag of the land asks the module's rests, and `Host.rest` rests only a
+  hazard that names a rule). While the glyph is pending or live a Wolf's snag is refused on it (my hand:
+  a patch on a patch); the module's `siteFree` for a regular's rule reads no glyph (it names no rule), and
+  whether another test of the module's refuses a regular's snag there is UNKNOWN to me. The Troll's pools and the Scarab-Guard's ridge rest the same way, in their body's bag: the ridge,
+  though it claims the land's shared cap, names no rule on its hazard and so leaves no rest a regular's
+  ridge would see. The lead's pick (c) to the manager (the glyph's footprint rests for the next glyph and
+  for a rule's instance alike) is NOT BUILT.
+
+### MEASURED
+
+- The whole run, on a scratch never pushed: aa95c996 = trial/t34 5e001e6f (first parent) + agent/elites
+  f4a34ef6 (second parent), merged with no conflict; the tree clean before and after, nothing run beside
+  it, niced (nice -n 15). 4:18 PM to 4:37 PM MT.
+  `npm test` exit 0: plan-values --check equals the plan; `tsc --noEmit` clean; vitest 708 files, 708
+  passed, 0 failed; 10858 tests passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (10918); 1131.92 s.
+  `npm run build` exit 0.
+- Before it, on the same scratch: `tsc --noEmit` clean; tests/sim/enemies with tests/sim/boss/elites-t0.test.ts,
+  tests/engine-math.test.ts, tests/no-clock.test.ts: 87 files, 1457 tests, 0 failed.
+- NOT MEASURED: f4a34ef6 on main f7c9f80a alone (it cannot compile without its pair).
+- None of this is a trial: the trial in a fresh clone stays the judge.
+
+### PICKS
+
+64 lines that say PICK (`rg -c PICK`): play.ts 39, cards.ts 24, reads.ts 1 (one fewer than ELITES 16: the
+site at rest is RULED). STAND-INS: 0.
+
+### NOT DONE
+
+- The lead's (c): an elite's own thing's rest seen by another body or by a rule (above).
+- A test of the Flank Bile Spill (l.192) with a site at rest.
+- Fae Glamour's copy and 'copyStep' (l.439 to l.441); the rings of l.218 clamped; the walls' clips of
+  l.188, l.390, l.479.
+
+## ELITES 16, the Cadence over land 8 as ruled (BUILD-32, 2 (f)); the snag's rest and the Small Child by the frame (Dec 3, 2026, 4:04 PM MT), branch agent/elites, code rev 449a52d2
+
+Holds ELITES 15 whole (code rev 3e510534). A PAIR TWICE: it needs the data's f8693a64 (`rosterChild`; in DV26
+b2ff0f35) and the enemies' ENEMIES 21 0a752a7f (`Host.rest`, `Host.small` of ../frame.ts); without either
+`tsc` names what is missing. Both ride trial t34 (the lead's mail of 3:30 PM MT). Main f7c9f80a (T33D LANDED)
+merged in 2d5b7072; trial/t34 is merged into no branch I push. `src/data/MANIFEST.json` is not moved by me. Every number is read by its name from
+src/data; no test holds one. Four commits: db836610 (the Cadence's test, two comments), 2d5b7072 (the merge),
+edfe36db (the rest and the Small Child), 449a52d2 (a site at rest and an elite's own thing).
+
+### The manager's BUILD-32, 2 (f), and its ASK
+
+- "the tether: yes; it binds her own steps, and found beyond it she steps straight back at her own gait
+  (ENEMIES-elites.md l.276)": built so since ELITES 12 (play.ts `keepBand`, THE TETHER; bands.test.ts "the
+  tether of the planted standard", module.test.ts). Its PICK is now RULED in the comment.
+- "`statue regular`: yes to every regular of land 8, with the Marching Rally's own list kept (l.551;
+  ENEMIES-behaviours.md l.414)": built so (cards.ts `OWN_WALKERS`; play.ts `eligibleNear`: `NO_RALLY`, the
+  gait, `Enemy.parent`). Its PICK is now RULED in the comment.
+- ASK: "that the Winged Sentinel, the Standard of Dawn, the Votive Censer and the Idol Shard children are not
+  linked." MEASURED: they are not. tests/sim/enemies/elites/rallies.test.ts, the describe "Harmonic Cadence,
+  Chime Caller (l.551), in the real module", 7 tests, the Caller and the bodies in the real module with their
+  roster's roles, the Idol Shards put down by the module's own spawnChild:
+  - the roster gives the three the roles l.414 names (Flier, War Banner, Sapper) and the Idol its child;
+  - the Cadence does not begin for a Winged Sentinel alone, a Standard of Dawn alone, a Votive Censer alone;
+  - it does not begin for Idol Shard children alone;
+  - with the land's five walkers beside them (Marble Acolyte, Choir Cantor, Dawn Lancer, Shattered Idol, Gate
+    Prelate: every body of the roster whose gait is Walk and that is no elite) the Cadence is laid, the
+    Caller links exactly those five, and no Sentinel, no Censer, no Idol Shard;
+  - with the Standard of Dawn among the five: the Standard is linked by no one; each walker is linked by the
+    Caller or by the Standard's own Rally; none is taken out of a link that still runs (l.414 "One link per
+    ally"). This case is apart because the Standard links walkers itself, so the Caller's five are not five.
+- RED CONTROL, MEASURED (the tests passed at once, so each rule was taken off in play.ts and put back):
+  a body that came of another is linked: 2 red (the children alone; the five walkers); a body in another's
+  link is taken: 1 red (the Standard's case); neither the gait nor the roles asked: 5 red.
+  SAID AS IT IS: the gait alone not asked: green; the roles alone not asked: green. On land 8 each of the
+  three is kept out twice (the Sentinel and the Censer run, the Standard is Slow; and each has a role of
+  l.414's list), so land 8 cannot show either rule alone. The roles alone are shown by the hand's own bed
+  (machine.test.ts "a rally links no Banner, Sapper, Plunderer, Flier or Burrower under the ground", where
+  each such body walks).
+- Two reds on the way were the test's, not the hand's, and were mended in the test, not loosened: bodies set
+  on a ring round the Caller walked at the rider and out of the reach before the link (now they stand
+  behind the Caller); the whole Idol the shards came of stood near enough to walk in and be linked, as a
+  walker is (now it is gone before the Cadence is due).
+
+### The snag's site rests by the module (`Host.rest`), edfe36db
+
+- The owner's note of 2:07 PM MT: "`Host.rest?(e, hazard)` rests only a hazard whose `own.rule` is a string,
+  from `hazard.endAt`, for LandRule.SiteRest ... (so your `bag.sites` for a rule's patch can go)".
+- play.ts `seedPatch`: once the snag is laid, `host.rest(e, h)` and no site of it in the bag. What changes
+  in play: the rest no longer goes with the Wolf (ENEMIES-behaviours.md l.523 names the footprint, not the
+  body), and the land's own `siteFree` sees it, so a regular's snag does not fall on a Wolf's site at rest.
+  `ruleSiteFree` of the hand read the module's rests already (ELITES 14).
+- Unchanged: the glyph ("separately named", l.143: no rule of the land), the pools and the ridge rest in the
+  bag; a host with no `rest` (a bed of one hand) has the snag rest in the bag too.
+- Tests (module.test.ts): the Wolf's snag in the real module leaves one rest of the module's, of the rule's
+  name, with the snag's shape as its site, to the snag's end and the rest's time; the bag keeps none; the
+  Wolf taken off, the land's `siteFree` (../landrule.ts, a test may read it) says no on that shape until
+  the rest's end and yes after. The Witch's glyph in the real module: no rest of the module's, its site in
+  the bag. Two tests that list a body's hazards now say what a rest is (module.test.ts "plays its own cards
+  and no other", soak.test.ts): the module's mark, of a rule one of the body's cards lays; not skipped
+  unseen.
+- RED CONTROL, MEASURED: the module not asked: 1 red; asked and the bag keeps the site too: 1 red; the
+  glyph asks the module too: green before the glyph's test, 1 red with it.
+
+### A rule's site at rest is no bar to an elite's own glyph, pool or ridge, 449a52d2
+
+- FOUND by me after edfe36db was pushed (never mailed as a rev): play.ts `siteFree`, which an elite's own
+  things ask (the glyph, the pools, the ridge), refuses a place on a hazard that stays (`own.stays`). The
+  module's mark of a site at rest says `stays` too and has a shape of no size at the site's centre
+  (../landrule.ts `restSite`). So a rest barred an elite's own thing only where that thing's footprint
+  covered the rest's one point: half a rule, by no line of the plan. SAID AS IT IS: this was so for a
+  regular's snag at rest since the hand first read `own.stays`, in ELITES 15 too; with `Host.rest` it
+  became so for the Wolf's own snag as well, which the bag of another body never barred.
+- Now: `siteFree` leaves a mark that says `own.rest` out of the things that stay. PICK (ENEMIES-behaviours.md
+  l.523 "before the same footprint may host another instance": an instance of the rule; ../frame.ts,
+  Host.rest: the rest "shows nothing, hurts nothing and holds no place of the land"; ENEMIES-elites.md l.143
+  "one separately named elite-only **Hex-Cross Root Glyph**": no instance of the land's rule). A land rule's patch (the snag)
+  asks `ruleSiteFree` as before, which reads the rest's whole footprint (`own.site`). To undo: one clause.
+  The other reading (a rest bars every new thing of the land over its whole footprint) is one line too; it
+  is the manager's to say (QUESTION in the mail).
+- Test (patches.test.ts, the glyph's describe): the module's own `restSite` lays a snag's site at rest under
+  the crossing, still standing as the glyph is due; the glyph is laid at the crossing. RED CONTROL,
+  MEASURED: written before the mend and red then ("expected +0 to be 1"); green with it.
+
+### A child is the frame's Small Child (`Host.small`), edfe36db
+
+- play.ts `named(o, names, host)`: a child is a body `host.small` says is one. PICK 1 of 7a (a child read
+  by its parent and a health class that is not its body's own) is gone, with `healthOf` and reads.ts
+  `rosterHealth`. `eligibleNear` and `lookAt` take the host. A host with no `small` has no Small Child.
+- Tests (rallies.test.ts; the bed's host says a Small Child by the bed's own list, `bed.small(o)`, no key of
+  the module's): a Pod with a parent and a child's class is no Briarling unless the host calls it one, and
+  is linked once it does; a body that came of another and is no Small Child bears its own name; a Small Child
+  of a body whose lines name no child bears no name; each of the roster's other six bodies that leave
+  children, by the host's word alone (the filter by class of ELITES 15 is gone: all six are asked now), and
+  under a host with no `small`. The real module's case (a child of its own spawnChild) stands as it was.
+- RED CONTROL, MEASURED: a child read by its parent and its class, as before: 3 red; no body a Small Child:
+  5 red; every body that came of another a Small Child: 4 red.
+
+### MEASURED
+
+- The whole run, on a scratch never pushed: 5f3dc6ab = trial/t34 5e001e6f (first parent; the lead's mail of
+  3:40 PM MT) + agent/elites 449a52d2 (second parent), merged with no conflict; the tree clean before and
+  after, nothing run beside it, niced (nice -n 15). 3:43 PM to 4:03 PM MT.
+  `npm test` exit 0: plan-values --check equals the plan; `tsc --noEmit` clean; vitest 708 files, 708
+  passed, 0 failed; 10855 tests passed, 0 failed, 1 expected fail, 46 skipped, 13 todo (10915); 1199.50 s.
+  `npm run build` exit 0.
+- Before it, on the same scratch: `tsc --noEmit` clean; tests/sim/enemies with tests/sim/boss/elites-t0.test.ts,
+  tests/engine-math.test.ts, tests/no-clock.test.ts: 87 files, 1454 tests, 0 failed.
+- NOT MEASURED: 449a52d2 on main f7c9f80a alone. It cannot be: without the data's f8693a64 and ENEMIES 21
+  0a752a7f `tsc` names what is missing (a PAIR, above). db836610 with f8693a64 on the main before T33D
+  (3717e06c): 625 files, 624 passed, 1 failed (tests/sound/pairing.test.ts, W076, in the lead's ledger);
+  superseded.
+- The red controls are said in each part above; their logs are the machine's, not the branch's.
+- None of this is a trial: the trial in a fresh clone stays the judge.
+
+### PICKS
+
+65 lines that say PICK (`rg -c PICK`): play.ts 40, cards.ts 24, reads.ts 1 (ELITES 15: 67. Three fewer: the
+tether and `statue regular` are RULED; the child's read is the frame's. One more: the site at rest above).
+STAND-INS: 0.
+
+### NOT DONE
+
+- Fae Glamour's copy and 'copyStep' (l.439 to l.441); the rings of l.218 clamped; the walls' clips of
+  l.188, l.390, l.479.
+
+## RIDE MEASURES owed of BUILD-31 item 7 (b), (d) and of BUILD-33 point 2 (Dec 3, 2026, 3:08 PM MT)
+
+All MEASURED by me. None of it is a trial: the trial in a fresh clone stays the judge.
+
+How they were run. Tree: the files of e3423334 (ELITES 14 code e1d79b6e merged with main 3717e06c). Rider: the
+bots' `levelRide` of `bots/levels-ride.ts` with the test rider `kept-alive`, window `wide`, one whole level a
+ride, about a minute of wall time each. Counting lines were added to a COPY of play.ts outside the repo
+(`seedPatch`, `died`, `beginCard`: each `return` says its reason to a tally; nothing else is changed) and a
+local test drove the rides; neither is pushed, neither is in any rev. Every ride ended `clear`. A ride is
+named by its level and its seed; the same level and seed gave the same ticks each time it was run.
+
+One thing seen in every ride: a timed elite is withdrawn by the director 45.0 s after it arrives and comes
+back later under a new id with no `eliteArrived` event. Most of the lethal hits fell on the returned body.
+
+### 7b, the switch `backOffToLeastRange` OFF and ON in a ride
+
+| Ride | OFF ticks | ON ticks | Elite, cards begun OFF | the same ON |
+|---|---|---|---|---|
+| LA2.2 seed 20261202 | 38804 | 38804 | Alpha Dire Wolf: Triple Briar Lunge 3, Pack Snarl 3 in 35.4 s (10.17 a minute). Elder Briar Witch: Crossed Hex-Wands 23, Briar Ring Call 13 in 136.7 s (15.80) | identical, tick for tick |
+| LA2.2 seed 20261203 | 37406 | 37406 | Wolf 2 + 2 in 16.0 s (14.97). Witch 11 + 5 in 54.0 s (17.77) | identical |
+| LA2.6 seed 20261202 | 43641 | 43641 | Wolf 4 + 4 in 45.0 s (10.67). Witch 6 + 3 in 45.0 s (12.00) | identical |
+| LA6.6 seed 20261202 | 45404 | 45033 | Dread Champion, first body: Twin-Blade Rush 4, X-Cleave Finish 2 in 45.0 s (8.00). Brimstone Warlock, first body: Tri-Orb Barrage 6, Cinder Muster 5 in 45.0 s (14.67) | Champion 4 + 2 (8.00); Warlock 6 + 5 (14.67) |
+| LA6.8 seed 20261202 | 54170 | 54669 | Dread Champion, first body: Twin-Blade Rush 1 in 45.0 s (1.33); the body that came back: Twin-Blade Rush 3, X-Cleave Finish 4 in 26.1 s (16.12). Brimstone Warlock, first body: 3 + 1 in 45.0 s (5.33); came back: 8 + 5 in 84.0 s (9.29) | Champion first: Twin-Blade Rush 2, X-Cleave Finish 1 (4.00); came back: 4 + 3 in 42.6 s (9.87). Warlock first: 3 + 1 (5.33); came back: 11 + 7 in 82.7 s (13.05) |
+| LA6.9 seed 20261202 | 52291 | 51135 | Champion first: Twin-Blade Rush 1 (1.33); came back: 3 + 3 in 20.1 s (17.88). Warlock first: 5 + 4 (12.00); came back: 4 + 4 in 52.2 s (9.20) | Champion first: Twin-Blade Rush 2 (2.67); came back: 3 + 3 in 20.5 s (17.53). Warlock first: 5 + 4 (12.00); came back: 4 + 4 in 42.4 s (11.32) |
+| LA6.7 seed 20261204 | 43309 | 42890 | Champion first: Twin-Blade Rush 2 (2.67); came back: 5 + 5 in 43.0 s (13.94). Warlock first: 3 + 0 (4.00); second (withdrawn after 210.0 s): 10 + 3 (3.71); third: 4 + 2 in 49.3 s (7.30) | Champion first: Twin-Blade Rush 1 (1.33); came back: 6 + 6 in 48.0 s (14.99). Warlock first: 3 + 0 (4.00); second: 15 + 10 in 210.0 s (7.14); third: 5 + 2 in 45.3 s (9.27) |
+
+- In no ride did a banded elite stand silent with the switch off, as nine of ten did in the standing-rider
+  bed of ELITES 14: a rider who rides is in each card's range at some tick.
+- The Dread Champion with the switch OFF, over the twelve LA6 rides below (18 bodies): from 1.33 cards a
+  minute (one Twin-Blade Rush in his 45.0 s: LA6.8 and LA6.9 seed 20261202, a body never within 1 L of the
+  rider) to 17.88 a minute. The Brimstone Warlock: from 3.71 to 16.82 a minute.
+- The three slowest OFF bodies set beside the same ride ON (the last three rows): the Champion's first body
+  began 1 card OFF and 3 ON (LA6.8), 1 and 2 (LA6.9), 2 and 1 (LA6.7 seed 20261204). Up in two rides, down in
+  one: three rides do not show that the switch mends a slow first body. In each of these the first body was
+  never within 1 L of the rider, OFF or ON.
+- The Weald's two elites (the first three rows) are the same tick for tick OFF and ON: the Wolf and the Witch
+  are banded (ELITES 14, 7b) and the switch does not reach them.
+- The Warlock's first body began the same cards OFF and ON in all four LA6 rides. After it the rides part:
+  LA6.8 before the Warlock comes back (413.8 s OFF, 418.3 s ON); LA6.9 and LA6.7 seed 20261204 not before the
+  first Champion arrives (535.5 s and 426.1 s, OFF and ON alike).
+
+### 7d, the lethal hit on a Level 6 Dread Champion (Ashen Finality, l.390)
+
+Twelve rides, switch OFF: LA6.6, LA6.7, LA6.8, LA6.9, each with the seeds 20261202, 20261203, 20261204. In each
+ride one Dread Champion was killed (a veteran: Level 6 to 9).
+
+| | count | rides |
+|---|---|---|
+| lethal hits | 12 | |
+| the ring shown | 9 | |
+| skipped for a full ceiling | 0 | |
+| skipped for a blocked exit | 3 | LA6.8 seed 20261203 (437.1 s), LA6.8 seed 20261204 (469.3 s), LA6.9 seed 20261204 (432.6 s) |
+
+- The killing weapons: mutation_holy 4, mutation_fire 2, iron_bulwark 3, thunder_bell 1, greatsword 1, keg 1.
+- In 8 of the 12 he held a warning place of his own at the hit (a card under way), in 4 none.
+- With the switch ON: four rides (LA6.6, LA6.8, LA6.9 seed 20261202, LA6.7 seed 20261204): 4 lethal hits, the ring
+  shown 4, skipped 0. In the last three he held no warning place at the hit.
+
+### BUILD-33 point 2, the slow patches laid and not laid, by reason
+
+Nine rides of LA2, switch OFF: LA2.2 seeds 20261202 and 20261203, LA2.6 seed 20261202, and LA2.3, LA2.5, LA2.6,
+LA2.7, LA2.8, LA2.9 seed 20261203. An attempt is a last lunge that ended unhalted (the Wolf) or a crossing of
+the two wands that exists (the Witch); the reasons are the `return`s of `seedPatch` in their order.
+
+| Patch | attempts | laid | cap (WarningBudget) | a solid or a wall | overlap a thing that stays | own site at rest | a rule's footprint, rest or a mark in its tell | overlap another slow patch | no way round | the frame's follow: no way out, no place |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Briar Snags (Alpha Dire Wolf, l.111) | 27 | 24 | 0 | 1 (LA2.6 seed 20261202) | 1 (LA2.3 seed 20261203) | 0 | 1: it would obscure a mark in its tell (LA2.7 seed 20261203) | 0 | 0 | 0 |
+| Hex-Cross Root Glyph (Elder Briar Witch, l.143) | 89 | 80 | 0 | 8 (LA2.2 seed 20261202: 2; LA2.2 seed 20261203: 2; LA2.6 seed 20261202: 1; LA2.7, LA2.8, LA2.9 seed 20261203: 1 each) | 0 | 0 | 0 | 0 | 1 (LA2.6 seed 20261202) | 0 |
+
+- By the manager's four words: cap 0 and 0; rest 0 and 0 (no snag fell on its own site at rest, no rule's
+  rest refused one); overlap 2 of the Wolf's (one on a thing that stays, one on another's mark in its tell)
+  and 0 of the Witch's; no way round 0 of the Wolf's and 1 of the Witch's. The other 9 (1 of the Wolf's, 8 of
+  the Witch's) are a fifth reason: the place is in a solid or a wall of the field (`freePlace`).
+- The split of the refusals by reason was measured in a second run of seven of the nine rides (the two
+  without a refusal, LA2.5 and LA2.6 seed 20261203, were not run again); each gave the same ticks and the
+  same counts as its first run.
+- Per ride the Wolf made 2 to 5 attempts and the Witch 2 to 23.
+- Nothing of the hand was changed for a ride and nothing is tuned to one.
+
+### One slip of mine, said as it was
+
+At 3:02 PM MT a `git write-tree` over a whole index of this blobless clone began to fetch the blobs it lacks
+(references/ and research/ among them). I stopped it within a minute and removed its unfinished pack; nothing
+was checked out, nothing of it is in a commit or a push.
+
+## ELITES 15, 'linksSnap' from the hand and the child's name read of the data (Dec 3, 2026, 3:02 PM MT), branch agent/elites, code rev 3e510534
+
+A PAIR: the second commit (3e510534) needs the data's DV25 f8693a64 (`views.rosterChildren`,
+`rosterChild(body)`; origin/agent/data-views, not on main at this hour). Without it `tsc` names the missing
+export. The first commit (cc0548d2, 'linksSnap') stands on main 3717e06c alone. Holds ELITES 14 whole (code
+rev e1d79b6e). Main 3717e06c merged in e3423334. `src/data/MANIFEST.json` is not moved by me. Every number is
+read by its name from src/data; no test holds one.
+
+### 'linksSnap' (contract 3, V2, ENEMY_BEATS; the mapper's row O451), cc0548d2
+
+- Settled with the owner by mail (2:03 PM and 2:07 PM MT): the snap of a linker that is KILLED is the
+  module's (its ENEMIES 21, `dies`); the snap of a link that ends while its caster lives is this hand's.
+- play.ts `snap(state, ctx, e, bag, cut?)`: `enemyBeat 'linksSnap'`, the caster's id and body, said before the
+  host lets go, only when a body this hand linked lives and is linked still on that tick (`linked` of
+  ../hand.ts over `bag.rallied`). A link that ran out is none; a linked body that is gone is none.
+- The three lines of ENEMIES-elites.md that cut a link with the caster alive, and their sites:
+  l.57 "active Shield-Wall Rally links snap immediately" (`recover`, `card.snaps`: Heavy Cleave's Recovery);
+  l.542 "any active `Harmonic Cadence` rally links on LA8 statues snap instantly" (`shatter`: said before
+  'staffBroken', on the same tick); l.275 "links break if a regular leaves 3.20 L" (`tendZone`: said on the
+  tick the host lets the bodies go that stand out of the Sun-Priestess's zone).
+- PICK (l.275 names no count for several regulars that leave on one tick; SOUND.md l.474 hears "several taut
+  cords part at once" as one cue): said once a tick, however many links end on it. To undo: one a body.
+- One stale line removed: the zone's "WAITS: the Host ends every link of a body or none" (the frame's
+  `unlink` with targets has been used there since ELITES 9).
+- Tests, written first: tests/sim/enemies/elites/links-snap.test.ts, 10 tests. Captain: a live link at the
+  Recovery (once, his, on that tick); no link laid; a link that ran out; the linked body gone. Chime Caller: a
+  live Cadence link when the staff breaks (the snap, then 'staffBroken'); no Cadence laid. Sun-Priestess: the
+  body walks out (once, on the tick it is let go, and not again); the body stays to the zone's end; the body
+  gone where it would be out. And in the real module on LA1.1: the Boar Raider linked by the Rally is let go
+  by the Cleave before its link's end, and the snap is said once.
+  chime-caller.test.ts "a broken staff cancels the Cadence's refresh": its list of moments is now
+  ['linksSnap', 'staffBroken'] (the Cadence's link was live when the staff broke); it was ['staffBroken'].
+- RED CONTROL, MEASURED: before the code 3 red (the three sites), 6 green. Ten rule-offs, each red: said
+  with no link live (4 red); a link that ran out counted (1); a body that is gone counted (1); the zone lets
+  go a body that is gone (1); the zone says it every tick it holds a link (2); no snap at the Recovery (2,
+  the bed's and the real module's); none at the broken staff (1); none at the zone (1); said after the host
+  let go at the staff (1).
+- SEEN, not mine to mend: src/data/sound-triggers.json fires E087 on `enemyKilled.body` alone; no line
+  listens to `enemyBeat <body>|linksSnap`. SOUND.md l.1906 names the four elite cards under E087. Told to
+  the mapper.
+
+### The child's name read of the data, 3e510534 (needs DV25 f8693a64)
+
+- play.ts: the STAND-IN `rosterNamesChild` (the roster's words "<child> children" read in the hand) is gone;
+  `named` asks `rosterChild(body.name)` of src/data/index and compares its `child` with the card's names.
+  `rosters` is no longer imported by play.ts. No behaviour changes: the Weald's one body with a child is the
+  Bramble Pod, child "Briarling".
+- `named` is exported (play.ts, index.ts) for its own test: the Snarl links its own land, so no play of the
+  card can show another land's child beside the Wolf.
+- Tests (rallies.test.ts): the Pod's child in the data is the name the Snarl's bracket holds, and the
+  data's words hold "<child> children"; the bracket's other names have no child in the data; of the roster's
+  other six bodies that leave children, none's child is named by the Snarl's list, each is named by its own
+  child's name and not by its body's.
+- RED CONTROL, MEASURED on the local merge: the data's child unread: 2 red; a child of a body with no child
+  in the data named: 1 red; the child's name not compared: green before the new test, 1 red with it.
+
+### MEASURED
+
+All on a local merge that is never pushed, 2be0fbc2 = 3e510534 + the data's f8693a64, niced, nothing beside
+it, 2:37 PM to 2:57 PM MT. No whole run was made on 3e510534 alone: its `tsc` fails without f8693a64.
+
+- `npm test`: exit 1. plan-values --check: equal. `tsc --noEmit`: clean. vitest: 625 files, 624 passed,
+  1 failed; 9766 tests: 9703 passed, 2 failed, 1 expected fail, 46 skipped, 14 todo; 1169.84 s.
+- The 2 failed are both of tests/sound/pairing.test.ts ("every cue ahead of the data's view is in the file",
+  "is the data's view with the cues ahead laid over, line for line"): no file of mine. MEASURED: that file is
+  8 of 8 green on 3e510534's tree without f8693a64. STATED by the data agent (3:00 PM MT): f8693a64's W076
+  line rides after SOUND 12 339def73, which main 3717e06c does not hold; on trial/t33d 50d5c2e4 + f8693a64
+  its whole run was 658 files, 658 passed, 0 failed.
+- `npm run build`: exit 0.
+- My folder on the same tree: tests/sim/enemies with tests/sim/boss/elites-t0.test.ts,
+  tests/engine-math.test.ts, tests/no-clock.test.ts: all green in the whole run (no failure outside
+  tests/sound/pairing.test.ts).
+- cc0548d2 alone on main 3717e06c (before the swap): the quick list, 77 files, 1276 tests, 0 failed; tsc clean.
+
+### PICKS
+
+67: play.ts 41, cards.ts 25, reads.ts 1 (one more than ELITES 14: the snap said once a tick). STAND-INS: 0.
+
+### NOT DONE
+
+- `Host.rest?(e, hazard)` for the snag's site and `Host.small?(e)` for the child's read (the owner's
+  ENEMIES 21, a499c0b8, not on main): the rev after it lands. Until then `bag.sites` and PICK 1 of 7a stand.
+- Fae Glamour's copy and 'copyStep' (l.439 to l.441); the rings of l.218 clamped; the walls' clips of
+  l.188, l.390, l.479.
+
 ## ELITES 14, BUILD-31 item 7 a to d, and the snag through the frame's follow (Dec 3, 2026, 1:15 PM MT), branch agent/elites, code rev e1d79b6e
 
 Holds ELITES 13 whole (code rev 512d1c4e, riding T33 as d80f173d). Built on main 470a8a74 (T32 LANDED),

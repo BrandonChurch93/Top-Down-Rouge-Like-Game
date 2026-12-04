@@ -482,8 +482,9 @@ function onScreen(state: State, e: Enemy): boolean {
 
 /**
  * The shared field clearing (l.26; ENEMIES-bosses.md l.63 to l.72), as the two built bosses do it: every
- * ordinary body leaves without a kill, one on screen leaving its gems and its coin; the elites withdraw
- * through the director and do not come back in this last fight (LR4).
+ * ordinary body leaves without a kill, one on screen leaving its gems and its coin. The elites are not its
+ * to take: they withdrew through the director on the warning's first tick (`lordWarning`; LR4), and one
+ * that is on the field at the clearing is left where it is.
  */
 function clearField(state: State, ctx: Ctx, lordId: number): void {
   let left = 0;
@@ -496,9 +497,14 @@ function clearField(state: State, ctx: Ctx, lordId: number): void {
     if (seen) left += 1;
     removed += 1;
   }
-  ctx.modules.director.withdrawElites(state, ctx);
   // "Clear existing hostile shots and damaging ground" (l.26).
-  for (const h of state.hazards) if (h.phase !== 'spent') h.phase = 'spent';
+  // PICK (l.26 names shots and damaging ground; ENEMIES-bosses.md l.72 "Enemy shots and harmful ground marks
+  // still on screen vanish"): a hazard that stands as a wall (contract 3B, Hazard.effect 'solid': a Sand
+  // Ridge) is neither, and its barrier is its maker's to lower: spent here, the hazard left the list in the
+  // clean-up of this tick and its crest stood on to its `until` with no hazard (MEASURED, Sand Ridges 4).
+  // It is left to its maker, which drops it on the tick the ring locks (ENEMIES-behaviours.md l.517, "Drop
+  // pending or live land effects on an arena boundary"), as in a middle boss's warning.
+  for (const h of state.hazards) if (h.phase !== 'spent' && h.effect !== 'solid') h.phase = 'spent';
   ctx.emit({ type: 'fieldCleared', left, removed });
 }
 
@@ -630,6 +636,14 @@ export function lordWarning(state: State, ctx: Ctx, index: number): void {
   showsFight(state, ctx);
   ctx.emit({ type: 'bossWarning', fight: index, card: lord.section.name, role: LORD_ROLE });
   moment(ctx, body, 'lordEnters');
+  // The elites withdraw on the warning's first tick, as at a middle boss's (ENEMIES-elites.md l.19, "The
+  // instant a boss or lord `boss_warning_s` 3.00 s warning begins ... every living elite halts ... and
+  // withdraws"; the contract's word at DirectorModule.withdrawElites, "a warning starts"), and do not come
+  // back in this last fight (l.26, LR4). l.26 puts "At 1.0 s into the warning" on the shared field clearing
+  // (the ordinary bodies, the shots, the damaging ground); its sentence of the elites names no moment. The
+  // one call of the director's withdrawal is here, before the checkpoint: a run resumed from it holds no
+  // elite on the field. (The lead's order of Dec 3, 2026, 4:12 PM MT, on the enemies' agent's measure.)
+  ctx.modules.director.withdrawElites(state, ctx);
   ctx.checkpoint('bossWarning');
 }
 

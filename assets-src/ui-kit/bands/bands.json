@@ -1,0 +1,399 @@
+{
+  "note": "Written by `python3 assets-src/ui-kit/bands/make.py`; never by hand. How far each frame's painted band reaches in from its edge, as drawn: `px` is the reach on the frame's cut picture (`of`) from the middle of each edge inward to where the piece is clear, read by the record's own walk (`measure`), in the order left, top, right, bottom; `band_pt` is that times `slice_pt` over `top` (the frame's top slice: the scale a frame is drawn at). A frame whose middle is painted cannot be read (`px` null, `unread` the sides with no clear px): its `band_pt` is four times what the record's function has for it, the row's own band_pt in the record (`from` \"record\") or its slice_pt (`from` \"slice_pt\"). See make.py.",
+  "measure": {
+    "file": "research/round7/compose/dk/widgets.py",
+    "blob": "e70bc1108853545a01d07c5f525b62e347b624e6",
+    "lines": [
+      2594,
+      2599
+    ],
+    "sha256": "5045c255cc16d5b3036232a8dcdef2a70a9b44f38d5a62524c77bfe24534a433",
+    "function": "band_pt",
+    "walk": "reach"
+  },
+  "order": [
+    "left",
+    "top",
+    "right",
+    "bottom"
+  ],
+  "rows": {
+    "box.block": {
+      "of": "original/plate.stat.plate.webp",
+      "of_sha256": "86ccf18ef4c1219687b8850253dc7665d45fb939c51b65831b87278cff3517ba",
+      "size": [
+        2078,
+        229
+      ],
+      "slice_pt": 5,
+      "top": 40,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "from": "slice_pt"
+    },
+    "button.iconbox": {
+      "of": "original/redraw/button.iconbox.box.png",
+      "of_sha256": "4902cb4c7f3ae1fa899d07768bbedaa90a32e310181290f8928273a9dfd808f6",
+      "size": [
+        192,
+        192
+      ],
+      "slice_pt": 10,
+      "top": 36,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "from": "slice_pt"
+    },
+    "button.iconbox.pause": {
+      "of": "original/redraw/button.iconbox.pause.png",
+      "of_sha256": "07e4eb47d4c12de0b7e47a0f3e2576fe7797ea4031faca58735617fe15329855",
+      "size": [
+        250,
+        245
+      ],
+      "slice_pt": 17.67,
+      "top": 53,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": [
+        17.67,
+        17.67,
+        17.67,
+        17.67
+      ],
+      "from": "slice_pt"
+    },
+    "card.frame.dark": {
+      "of": "original/redraw/card.frame.dark.frame.png",
+      "of_sha256": "19f346cec83194c8ea46cd75041c5dc8466e03d7260d42513d40d64df9fb401a",
+      "size": [
+        1160,
+        447
+      ],
+      "slice_pt": 5.04,
+      "top": 30,
+      "px": [
+        15,
+        14,
+        15,
+        13
+      ],
+      "band_pt": [
+        2.52,
+        2.35,
+        2.52,
+        2.18
+      ],
+      "from": "picture"
+    },
+    "card.frame.default": {
+      "of": "original/redraw/card.frame.default.frame.png",
+      "of_sha256": "263202fdf988378eeb2f28320412acf08bb7208d96fa98388f403677590d2578",
+      "size": [
+        1075,
+        374
+      ],
+      "slice_pt": 11,
+      "top": 30,
+      "px": [
+        17,
+        17,
+        17,
+        17
+      ],
+      "band_pt": [
+        6.23,
+        6.23,
+        6.23,
+        6.23
+      ],
+      "from": "picture"
+    },
+    "card.frame.evolved": {
+      "of": "original/redraw/card.frame.evolved.frame_t5.webp",
+      "of_sha256": "12d45277d1eb2ce43a6b4d4a21002e5236b35137ee7c8b08d9abc4a409465c06",
+      "size": [
+        2046,
+        602
+      ],
+      "slice_pt": 52.7,
+      "top": 273,
+      "px": [
+        74,
+        80,
+        74,
+        81
+      ],
+      "band_pt": [
+        14.28,
+        15.44,
+        14.28,
+        15.64
+      ],
+      "from": "picture"
+    },
+    "card.frame.gold": {
+      "of": "original/redraw/card.frame.gold.frame.png",
+      "of_sha256": "f16b41cfe2e845dd564148a0aa14234409b1fbf64ff48b5aae2b39c8f27949bd",
+      "size": [
+        1191,
+        531
+      ],
+      "slice_pt": 9,
+      "top": 38,
+      "px": [
+        22,
+        21,
+        21,
+        21
+      ],
+      "band_pt": [
+        5.21,
+        4.97,
+        4.97,
+        4.97
+      ],
+      "from": "picture"
+    },
+    "field.text": {
+      "of": "original/redraw/field.text.field_c2.png",
+      "of_sha256": "ec422cda272c7a6e253f19f822b37f4f7fe082fc406cb204bdd9ac8bd2445f8c",
+      "size": [
+        969,
+        154
+      ],
+      "slice_pt": 7,
+      "top": 29,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "from": "slice_pt"
+    },
+    "panel.frame": {
+      "of": "original/panel.frame.frame.webp",
+      "of_sha256": "cd916398007f19a315fabf406e53eadab5325bcd17e2acf999906d15eb730eb4",
+      "size": [
+        1439,
+        917
+      ],
+      "slice_pt": 29,
+      "top": 100,
+      "px": [
+        48,
+        48,
+        49,
+        47
+      ],
+      "band_pt": [
+        13.92,
+        13.92,
+        14.21,
+        13.63
+      ],
+      "from": "picture"
+    },
+    "panel.gold": {
+      "of": "original/drafts/Rouge lite Game - Round 7 Kit Panel Gold Take C Card Cleaned Cut - 1283x861.png",
+      "of_sha256": "37c61a7a0c4bb4d0fd98398eb7d4920b2219d0176475980d2d6efa20a8ac03d5",
+      "size": [
+        1283,
+        861
+      ],
+      "slice_pt": 38,
+      "top": 141,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": [
+        38,
+        38,
+        38,
+        38
+      ],
+      "from": "slice_pt"
+    },
+    "panel.parchment.frame": {
+      "of": "original/panel.parchment.frame.frame.webp",
+      "of_sha256": "930bb73b24762ad4672b2edee3f053bd4c3418102ae647980651b95a52cdb05c",
+      "size": [
+        721,
+        720
+      ],
+      "slice_pt": 10,
+      "top": 43,
+      "px": [
+        30,
+        29,
+        29,
+        30
+      ],
+      "band_pt": [
+        6.98,
+        6.74,
+        6.74,
+        6.98
+      ],
+      "from": "picture"
+    },
+    "plaque.land": {
+      "of": "original/redraw/plaque.land.plaque.png",
+      "of_sha256": "41c361a3127f6fc35588d858ed9925bc1a2848862b090889fb946b779f7bbe43",
+      "size": [
+        1927,
+        681
+      ],
+      "slice_pt": 9,
+      "top": 36,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "from": "record"
+    },
+    "plate.lesson": {
+      "of": "original/redraw/plate.lesson.frame.png",
+      "of_sha256": "4fece874c96d89607523f0d4191a86e9a826019ee82369549ffbf77200f9130c",
+      "size": [
+        1189,
+        133
+      ],
+      "slice_pt": 9.67,
+      "top": 29,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": [
+        9.67,
+        9.67,
+        9.67,
+        9.67
+      ],
+      "from": "slice_pt"
+    },
+    "plate.notice": {
+      "of": "original/redraw/plate.notice.frame.png",
+      "of_sha256": "6c6f23f8d5873ae0b8d39d06bfa9abdbd5b19b49a97007bc195cc1e0768c40ad",
+      "size": [
+        1391,
+        139
+      ],
+      "slice_pt": 4.67,
+      "top": 14,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": [
+        4.67,
+        4.67,
+        4.67,
+        4.67
+      ],
+      "from": "slice_pt"
+    },
+    "plate.row": {
+      "of": "original/redraw/plate.row.normal_t3.webp",
+      "of_sha256": "bb3be6ee0fd92c0d2a76f1b8d8cc5607c017b1eca527d69fcb31036930fbf2ef",
+      "size": [
+        2040,
+        478
+      ],
+      "slice_pt": 11,
+      "top": 101,
+      "px": null,
+      "unread": [
+        "left",
+        "top",
+        "right",
+        "bottom"
+      ],
+      "band_pt": [
+        1.44,
+        1.44,
+        1.44,
+        1.44
+      ],
+      "from": "record"
+    },
+    "tooltip": {
+      "of": "original/tooltip.plate.webp",
+      "of_sha256": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80",
+      "size": [
+        759,
+        314
+      ],
+      "slice_pt": 8.8,
+      "top": 44,
+      "px": [
+        45,
+        45,
+        45,
+        46
+      ],
+      "band_pt": [
+        9.0,
+        9.0,
+        9.0,
+        9.2
+      ],
+      "from": "picture"
+    }
+  }
+}

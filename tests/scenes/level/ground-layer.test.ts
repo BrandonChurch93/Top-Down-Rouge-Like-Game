@@ -12,7 +12,7 @@ import { settingNumber } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { AnyShape, State, WeaponShape } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { GROUND_SHAPE_LOOKS, groundAlphaMax, isGroundShape, riderRadius } from '../../../src/scenes/level/kinds';
+import { GROUND_SHAPE_LOOKS, groundAlphaMax, groundShownAt, isGroundShape, riderRadius } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { rowOf } from '../../../src/scenes/level/table';
@@ -116,7 +116,7 @@ describe('the ground looks as one layer at the most opacity of a ground effect (
       const filters = layer.filters as unknown as unknown[];
       expect(filters.length).toBe(1);
       expect(filters[0]).toBeInstanceOf(pixi.AlphaFilter);
-      expect((filters[0] as InstanceType<Pixi['AlphaFilter']>).alpha).toBe(MOST);
+      expect((filters[0] as InstanceType<Pixi['AlphaFilter']>).alpha).toBe(groundShownAt());
       // The layer holds the ground looks' parts and no other, in the table's order, where the table lays them.
       const got = shown(layer);
       expect(got.length).toBe(want.ground.length);

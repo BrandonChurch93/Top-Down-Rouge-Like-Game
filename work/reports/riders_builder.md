@@ -3,6 +3,231 @@
 Labels: MEASURED (I ran it: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time,
 read from `TZ=America/Boise date`.
 
+## LA4.9's 20 SEEDS ON T34'S DATA (Dec 3, 2026, 4:52 PM MT)
+
+MEASURED on a scratch never pushed (7ccfed30 = 10ab6d8a + agent/riders 48280eaf; data 850ac3a4f170), the
+kept-alive rider, `node bots/levels.mjs --levels LA4.9 --windows wide --seeds 20`, 4 side by side:
+- with the rev (4:47 PM): PASS, 20 of 20 clear, 0 threw; steps least 42,108, median 45,672, most 52,078; seed 8
+  clear at step 43,674.
+- the same tree with bots/policy.ts of 5e001e6f put in, so without the rev's two lines (4:52 PM): PASS, 20 of
+  20 clear, 0 threw; steps least 41,806, median 47,633.5, most 53,478; seed 8 clear at step 44,132.
+- 20 of 20 rides differ in their steps between the two.
+So on t34's tree seed 8 throws with neither policy: the throw of 2:09 PM was of the cards agent's scratch (the
+Roc's downdraft wired by hand), where the rev cured it (the section GOAL IN REACH below). The rev's tests hold
+that state. The lead's order (4:42 PM): the 20 seeds again on main after t34 lands. NOT DONE yet.
+
+## T34: THE STORED RIDES AND THE TABLE BY PATH, LA1.6, THE SNARES, --unlock (Dec 3, 2026, 4:41 PM MT)
+
+THE LEAD'S RULINGS OF THIS HOUR (STATED, its mails of 3:40, 3:52 and 4:12 PM): the stored rides and the table of
+M5 are made files of the landed tree: made anew BY PATH at a landing, on the trial's pushed tip, parent exactly
+the tip, each on a branch of its own. A rev of mine carries code and its report, never the table. The levels'
+table is ridden on the landed main after t34 lands, on a branch of its own (my pick, taken).
+
+REPLAYS ON T34 (MEASURED): branch agent/riders-t34 = 10ab6d8a45f5ec752c032b411773dbfb6e67307d, parent exactly
+trial/t34 5e001e6fa40f7b25ac30f0025ec0ab9b6559fdb1; `node bots/run.mjs --record replays`, exit 0, 3 of 3, data
+850ac3a4f170e9b4. none seed 0: 41,603 steps, clear at tick 40,896, end hash a3b5d57fbf362a64; none seed 3:
+11,133 steps, death at tick 10,913, ee4e73c562042791; all seed 0: 39,003 steps, clear at tick 38,072,
+92e1ca4d9343830b. Against main f7c9f80a's three: the steers equal, the steps and the end ticks equal; every
+checkpoint hash moved from the ride's start on (the data set moved, the rides did not). `npm run replay` on
+that tree (3:51 PM): my 3 PASS; the 4 of judged/ REFUSED (made on data c7e1bc39; the capture agent's).
+
+THE TABLE ON T34 (MEASURED): branch agent/riders-t34-table = 1e16beca78f4abcaa98b6f3355a41aef01076a36, parent
+exactly 5e001e6f, one path bots/out/LA1.1.md; `node bots/run.mjs --level LA1.1 --seeds 20 --out
+bots/out/LA1.1.md` on 5e001e6f's tree as it is, exit 0 at 4:19 PM, PASS 60 of 60. Deaths: none and expected
+seeds 3, 11, 18; all none.
+
+THE REV'S MEASURE ON T34'S DATA (MEASURED; a scratch never pushed, 5ed14b5f = 10ab6d8a + agent/riders
+9167821b; the same command, exit 0 at 4:17 PM, PASS 60 of 60; the table kept at /tmp/t34/LA1.1-rev-t34.md on my
+machine, not committed by the ruling above):
+- 60 of 60 rides end at another hash than on 5e001e6f's own tree.
+- Deaths: none and expected seeds 3, 16 (was 3, 11, 18); all none.
+
+| Reading (rider) | Band | 5e001e6f as it is | with the rev's two lines |
+|---|---|---|---|
+| Clear rate, level 1 of a land (expected) | 90% or more | 85%, at the edge | 90%, met |
+| Health lost a minute (none) | 25 to 40% | 10.8%, not met | 12.5%, not met |
+| Health lost a minute (expected) | 15 to 30% | 10.8%, at the edge | 12.5%, at the edge |
+| Health lost a minute (all) | 5 to 30% | 2.4%, not met | 1.7%, not met |
+| Worst single minute (none) | 60 to 90% | 43.5%, not met | 39.2%, not met |
+| Worst single minute (expected) | 50 to 100% | 43.5%, at the edge | 39.2%, at the edge |
+| Minute of first evolution (all) | 4:00 to 6:00 | 3.2 min, not met | 3.2 min, not met |
+| Boss kill time, middle boss, the Giant (all) | 20 to 60 s | 11.1 s, not met | 12.3 s, not met |
+| Boss kill time, last boss (expected) | 25 to 60 s | 25.0 s (17 won), at the edge | 24.6 s (18 won), at the edge |
+| Boss kill time, last boss (all) | 15 to 45 s | 13.5 s, at the edge | 14.2 s, at the edge |
+| First level-up card (all) | 8 to 17 s | 7.1 s, at the edge | 7.1 s, at the edge |
+
+BUILD-32B 2 (k) (mailed 4:22 PM): the eleven rows above are every reading of t34's table at the edge or not
+met; all eleven are UNDER their band. Their levers as the table carries them: health lost none `graze`, `hit`,
+`heavy`, `crushing` (BALANCE.md l.882); expected `wave_dmg_land_mult`, `lord_wave_dmg_land_mult`,
+`lord_hit_land_mult` (l.879); all `lord_wave_dmg_land_mult` (l.885); worst minute expected `level_dmg_step`,
+`lord_hit_land_mult` (l.880); the Giant `giant_hp_share` first, then `hp_boss` or `boss_slot_mult` (addendum
+004, rule 7; ruling O8). The clear rate, the worst minute of none, the first evolution, the two last-boss rows
+and the first card carry no lever in the plan ("none named"); I name none.
+
+LA1.6, THE UPRIGHT PHONE, SEED 0 (the gate's 319 of 320, STATED by the gate on 8d4ff261): NOT the goalOf fault
+of LA4.9. MEASURED by one ride each of the levels' ride (`--levels LA1.6 --windows phoneUpright`, seed 0, the
+kept-alive rider; a probe that reads the state, kept at /tmp/probe-stand.mjs, never committed):
+- 8d4ff261's tree: thrown at 288,000 calls of step(). From before step 48,600 to the end he stands at one place
+  (7.38, -2.18), 3.36 L from the ring's centre, the Skull-Banner Warchief at 5,650 of 5,867; his goal a coin
+  2.89 L off.
+- the same tree with bots/policy.ts of 9967ae66c alone put in (the pickup mend): clear at step 44,194.
+- main f7c9f80a's bots/ and src/ (tree 65bfea227): clear at step 44,152; with the rev's two lines: 42,294.
+8d4ff261 holds neither 9967ae66c nor the rev (git merge-base --is-ancestor). So the throw is of the policy before
+t33d and is cured on main by the pickup mend. UNKNOWN: why he stood there on the old policy; I did not read it.
+
+THE EVOLVED SNARES IN MY RIDES (BUILD-32 1 (g) and 2 (g); mailed to the weapons' agent at 3:51 PM, three
+corrections at 3:52 PM). MEASURED on tree 65bfea227 (bots/ and src/ of main f7c9f80a), LA1.1, seeds 0 to 19:
+- The gate's rides (40 distinct): 0 hold iron_snares. STATED why: every rider starts as a new save's first
+  Ride (poolUnlocks [], loan null) and the Snares are a found weapon (GAME-PLAN-systems.md l.154).
+- The same rides with `poolUnlocks: ['iron_snares']` put into the start: 16 of 40 hit with the Snares, 5 evolve
+  them. Held evolved through the last boss fight (Siege-Breaker Ogre), the Snares' hits of all hits on the
+  boss and their damage: none (and expected) seed 8, 64 of 289, 852; all seed 8, 30 of 218, 378; all seed 11,
+  39 of 228, 537; all seed 16, 7 of 146, 86. All seed 13 evolves them at tick 29,231 and fuses them into
+  stormward_snares at tick 33,627, before the Ogre locks at 36,917: the probe counts the id iron_snares alone.
+  In all five the first boss (Giant Boar Raider) is fought with the base Snares.
+- MY FAULT, corrected in the second mail: the first mail gave a run level and a share ("3% to 22%") that I had
+  not measured on LA1.1; the measured shares are 22%, 14%, 17% and 5%.
+
+--unlock ITEM (the lead's yes of 4:12 PM; commit 48280eafd): `node bots/run.mjs --unlock iron_snares` rides
+the gate's level and seeds with the item in the pool of every start. bots/command.ts: Args.unlock (absent
+unless asked, so the gate's words read as before), withUnlocks, unlockNote in the table's head, an id the
+armoury's catalogue group does not hold refused, the word refused beside --check. bots/run.mjs: such a ride
+prints no sound line and writes no record for M5. One line in bots/README.md. MEASURED: the test (tests/bots/
+run.test.ts, "--unlock puts an item into the pool of every start ...") is red without the line that puts the
+pool into the start ("expected [] to deeply equal [ 'blight_curse' ]") and green with it; one real ride
+(`--level LA1.1 --seeds 1 --rider all --unlock iron_snares`, on agent/riders' tree, 4:18 PM): PASS 1 of 1, the
+head line present, "no record written".
+
+THE WHOLE RUN (MEASURED on scratch 7ccfed30c6de13a1aac13debb29656c50cd9aa7a = 10ab6d8a + agent/riders
+48280eaf, never pushed, in the full clone, niced, alone): `npm test` exit 0 at 4:40 PM, started 4:21 PM:
+707 files passed of 707; 10,834 tests passed, 0 failed, 47 skipped, 1 expected fail, 13 todo (10,895); `npx tsc
+--noEmit` 0 lines; `npm run build` exit 0 (dist/ 3,338 files, 0 paths not relative, 0 outside addresses that
+could be loaded). `npm run replay` not run again on the scratch: its replays/ are 10ab6d8a's own, measured
+above.
+
+MY MISTAKES OF THIS HOUR: (1) the whole run first failed to start (4:19 PM): my scratch worktrees' sparse
+checkout left out assets-src/, which t34's tests under tests/world/effects/ read; tsc stopped it. Run again in
+the full clone. (2) I started `git ls-tree -r -l` on assets-src in a partial clone, which fetches every blob;
+killed within a minute. (3) The mail headers of 3:52 and 3:53 PM were written a minute ahead of the clock.
+
+NOT DONE: the levels' table (on the landed main after t34, a branch of its own); the goal line alone on the 60
+rides; 300 seeds; the rows of --model-way; the rider who skips the Revive; why the old policy stood on LA1.6.
+
+## GOAL IN REACH (Dec 3, 2026, 3:25 PM MT): the standing rider of LA4.9 seed 8, its cause and its two lines (ed42b3dcd)
+
+The cards agent's finding (the lead's mail of 2:09 PM): LA4.9, seed 8, the kept-alive rider reaches no end in
+288,000 steps. Its scratch tree, never pushed: origin/agent/signs-a 9e5969e1 merged with my 9967ae66c, and in
+src/sim/boss/roles.ts the Roc's downdraft wired by hand (two lines). The ride: the levels' ride of
+`--levels LA4.9 --windows wide --seeds 9 --part 8/9`, through a createSim that reads the state on every step
+(out/work/probe-la49.mjs, a probe outside the tracked tree).
+
+WHAT THE RIDE SHOWS (MEASURED 2:16 PM):
+- It throws at 288,000 calls of step(), in fight 2 ("Sand-Khan of the Jackals", a Warlord by the plain kit):
+  warned at tick 40,721, the ring locked at tick 40,901, centre (1.16, 9.14), r 6.
+- The Warlord stands at (-4.24, 9.04) on all 820 samples (one every 5 s) from tick 41,100 to 286,800; its
+  health 9,481 to 1,958 of 10,952. It is targetable and in the view the whole time.
+- The rider's goal is, on 820 of 820 samples, one horn (pickup id 19) at (5.80, 6.31), 5.43 L from the ring's
+  centre. His steering is (0, 0) on 749 of 820. He is a median 1.32 L from the horn (least 0.75), 4.40 L from
+  the centre (never past 4.75), 9.29 L from the Warlord (least 5.41). His health: least 58 of 150.
+- His hits on the Warlord in that fight: fireball 1,720 (2,461 health), blight_curse 174 (2,688), longbow 52
+  (1,800), thunder_bell 49 (1,277), greatsword 51 (123), mutation_fire 19 (530).
+- The second boss agent's reading (its mail of 2:37 PM, STATED): the Warlord's standing is the plan's
+  (ENEMIES-bosses.md l.477, "hangs back at Slow, keeping 5 L away"); nothing to cure in the role.
+
+THE CAUSE, in two parts, both the rider's (bots/policy.ts), both come in with my pickup mend 9967ae66c (before
+it a food, a horn, a keg and a phial stopped being a goal at the gems' reach of 2.25 L):
+1. steerOf judged each heading by the place one whole look ahead on (speed 4.6 x 0.5 s = 2.30 L). A goal nearer
+   than half that has no heading whose far place is nearer it than where he stands, so he stands. MEASURED
+   2:43 PM in a bare scene (a new state, no body, one horn at 1, 2, 3, 5 and 8 L on a line off the grid, the
+   steering of 20 thinks a second for 20 s): he stops 0.84 L short of the horn every time and never takes it.
+   In LA1.1 the crowd moves him and he takes them all the same (the section below: pickups taken by kind are
+   unchanged by the touch); in a ring with a boss that hangs back nothing moves him.
+2. Inside a locked ring placeCost charges 1000 for a place past the wall's line (r - body 0.36 = 5.64), and
+   goalOf held every thing inside that line reachable. A thing nearer the line than the look ahead less its
+   reach has no heading that wins. MEASURED in the test's scene with line 1 in and line 2 out: he ends 9.35 L
+   from the boss, beside the horn.
+
+THE TWO LINES (ed42b3dcd, bots/policy.ts; 2 PICKs):
+- steerOf: a thing to take (a chest, a pickup, a gem, a coin: goalOf gives its own place) that lies nearer than
+  the look ahead is judged by the place that far along the heading. A goal a look ahead off or farther, and a
+  goal that is no thing lying (the place beside an elite, round the boss, a body) are judged as before: a
+  first version that judged every near goal so made him ride onto the nearest body, and the test
+  "does not count a body that cannot touch" went red; it stays as it was.
+- goalOf: inside a locked ring a loose thing is a goal only if its distance to the centre is under
+  r - body - max(0, look ahead - the reach it is taken at). Such a thing waits till the ring opens; with
+  nothing else loose he rides round the boss, as he always did.
+- tests/bots/policy.test.ts, two tests: "rides onto a food, a horn, a keg or a phial that lies alone, however
+  near" (red without line 1) and "in a locked ring holds no loose thing as his goal that his look ahead cannot
+  come to, and rides round the boss" (red without line 2, by the goal and, with that assertion taken out, by
+  the ride: 9.35 L against a bound of 8.72). MEASURED: `npx vitest run tests/bots/policy.test.ts` 33 passed;
+  each line taken out in turn gives the failures named.
+
+MEASURED ON LA4.9 (the cards agent's scratch, the kept-alive rider, the wide window, 20 seeds, two halves by
+`--part`, out/work/la49-20.mjs), before | with the two lines:
+- rides that clear: 19 | 20; thrown at the guard: 1 (seed 8) | 0.
+- seed 8: thrown at 288,000 steps | clear at step 43,684, 3 fights won.
+- the Warlord's fight, ticks from the lock to the kill: least 1,234, median 2,103, most 7,867 (19 fights) |
+  least 1,194, median 1,927, most 3,297 (20 fights).
+- line 2 alone as one scratch line (2:39 PM): seed 8 clear at step 43,601; line 1 alone (2:46 PM): seed 8
+  clear at step 43,980 (another ride from its first pickup on, so it does not show line 2 unneeded; the
+  test's scene does).
+- riders `all` and `expected` on seed 8, before: death at step 27,207 (1 fight won) and at step 6,804 (0 won).
+  Neither reaches the Warlord; the steering is one code for every rider (the kept-alive rider differs by
+  RunStart.keptAlive alone).
+
+MEASURED ON LA1.1 (agent/riders ed42b3dcd = main 470a8a74 + the mends + the two lines, data 4e0298f7cd44,
+`node bots/run.mjs --level LA1.1 --seeds 20`, 2:53 to 3:24 PM, exit 0, "PASS 60 of 60 rides reached an end
+without error"), against the same tree without the lines (the smite probe's ends of 2:35 PM):
+- rides moved (steps or end): 60 of 60.
+- deaths: none 3 (seeds 3, 11, 18) | 2 (seeds 3, 16); expected the same; all 0 | 0.
+- The table on the landed main follows with the hand-in.
+
+THE SMITE (the lead's ask of 1:58 PM; mailed to the effects' painter 2:39 PM). MEASURED on trial/t33d 50d5c2e4:
+la1-1-all-seed-0: 54 smites, the Censer at rank 3 first at step 12,318 (tick 11,997); la1-1-none-seed-0: 51,
+first at step 26,088 (tick 25,665), the Lance's one at step 40,367 (tick 39,660) on the boss; la1-1-none-seed-3:
+none. Over the gate's 20 seeds (on agent/riders 3e8b23ede): 32 of 40 rides hold a smite, 937 hits (censer 760,
+mutation_holy 160, knight_lance 16, unbroken_charge 1).
+
+THE STORED RIDES ON t33d (the lead's order of 2:18 PM): agent/riders-t33d 65bfea227, one commit on 50d5c2e4,
+replays/ alone. none seed 0: 41,603 steps, clear at tick 40,896, c9c2d40c593917be; none seed 3: 11,133 steps,
+death at tick 10,913, 3a5898dfcba7b1be; all seed 0: 39,003 steps, clear at tick 38,072, f9f1b827e1cc2fc8.
+MEASURED `npm run replay` on that tree: FAIL 3 of 7 (the four of judged/ refused on the old data); with the
+capture agent's 922c415b judged/ beside them (2:53 PM): "PASS 7 of 7 replays equal at every checkpoint and at
+the end, and at 30, 60, 120 pictures a second", exit 0.
+
+A TIME I TYPED AND DID NOT READ: my first mail to the painter was headed 2:44 PM; it left at 2:39 PM. Corrected
+to it by a second mail.
+
+## WHERE THE HITS FALL (Dec 3, 2026, 2:02 PM MT): the 1 to 3 deaths are inside the spread of 20 seeds
+
+The further measure owed (my mail of 1:33 PM; the lead's line of 1:58 PM). MEASURED in the scratch tree at
+219e26602, niced, alone, a probe outside the tracked tree (out/work/probe-pick.mjs: the rides of
+`--level LA1.1 --seeds 20 --rider none` through bots/index.ts runCommand, with a createSim that counts): the
+before policy and then the pickup's touch alone, 1:31 to 2:00 PM, each exit 0, 20 rides, 0 failures.
+Each gave again its ride of the section below to the number (deaths: seed 3 at 10,244 calls | seeds 2, 4, 18;
+riderHit 367 | 406; enemyKilled 99,146 | 90,970).
+
+before | the pickup's touch alone:
+- pickups taken by kind: food 61 | 64, horn 47 | 45, keg 39 | 41, phial 46 | 45. The touch does not make him
+  take more of them in LA1.1: before it he came by them all the same. A pickup lies somewhere on the field in
+  84.8% | 72.0% of the live ticks: with the touch he takes each sooner.
+- hits by how near a pickup lay (the nearest, in L): under 1: 1 | 11; 1 to 2.25: 20 | 14; 2.25 to 5: 56 | 34;
+  5 and more: 243 | 243; none lying: 47 | 104. Of the 39 more hits, 10 are within 1 L of a pickup he is
+  riding to; the rest fall where none lies near.
+- hits a live minute, by ride: mean 1.88 | 2.26, median 1.58 | 1.75, standard deviation 1.20 | 1.49. Seed by
+  seed the touch gives more hits a minute in 11 of 20 and fewer in 9; the paired difference is 0.38 with a
+  standard deviation of 1.64 (t = 1.03 on 19 degrees of freedom; Welch's t of the two sets 0.88).
+- hits in the first 4 minutes: 193 | 217.
+
+THE LINE OWED: yes, inside the spread. By 20 seeds: 3 deaths against 1 is 0.605 two-sided by Fisher's exact
+test, and the hits a minute differ by 1.03 standard errors seed by seed. By 40 seeds a side (the four columns
+of the section below): 6 deaths against 1, 0.108 two-sided. By every ride of 20 seeds without the touch that I
+hold (T30's three columns of 11:11 AM, other data: 2, 3, 2 deaths; before 1; the hazard alone 0: 8 in 100)
+against the two with it (6 in 40): 0.224 two-sided. So 3 deaths in 20 were ridden without the touch too, and
+no count here tells the touch's cost from the seeds. UNKNOWN, and not to be had under some hundreds of seeds:
+whether it costs him anything. What is MEASURED of a way it could: 10 hits of 406 within 1 L of a pickup.
+No rev follows: there is no cause to mend.
+
 ## THE TWO MENDS RIDDEN APART (Dec 3, 2026, 1:32 PM MT): the pickup's touch carries the other side
 
 The lead's word of 1:00 PM. MEASURED in the scratch tree at 219e26602 (main 34a176cf, data 9572e632), niced,

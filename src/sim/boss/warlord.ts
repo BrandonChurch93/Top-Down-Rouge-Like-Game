@@ -332,6 +332,13 @@ export type WarlordOwn = LoopOwn & BeatsOwn & {
   standard: number;
   standardHp: number;
   standardLay: boolean;
+  /**
+   * How many times this fight the role found the standard's body gone while it stood, and made it again
+   * (BUILD-33 point 7: "each catch is counted where a test can read it"). The role never takes that body
+   * off while the standard stands, so every count is another module's kill that went round the frame's
+   * hand for a part. Nothing of the fight reads it: it is for a test and a measure.
+   */
+  standardCaught: number;
   /** True when what the topple broke off was the loop's opening: the next loop follows the raising. */
   brokeOpening: boolean;
   /** Call to Arms: the entry marks on the ring wall, locked with the tell. */
@@ -1029,6 +1036,8 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
        * keg's one hit of a boss on the part, is the field's to give through `enemies.damage`.
        */
       const stood = own.standard >= 0 && !own.standardLay && own.standardHp > 0 && own.standardHp < spec.full;
+      // The net's catch, counted (BUILD-33 point 7): a body there was, and it is gone with the standard up.
+      if (own.standard >= 0) own.standardCaught += 1;
       part = addPart(state, ctx, body, STANDARD, own.banner, spec.radiusL, spec.full);
       if (stood) part.hp = own.standardHp;
       own.standard = part.id;
@@ -1290,6 +1299,7 @@ export function warlord(frame: Frame, signs: readonly Signature<WarlordSeams>[] 
         standard: -1,
         standardHp: 0,
         standardLay: false,
+        standardCaught: 0,
         brokeOpening: false,
         marks: [],
         guards: [],

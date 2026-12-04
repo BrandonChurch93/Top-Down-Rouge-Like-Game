@@ -15,6 +15,11 @@
       "name": "smoke",
       "file": "pieces/smoke.png",
       "from": "original/t1_censer.png"
+    },
+    {
+      "name": "wisps",
+      "file": "pieces/wisps.png",
+      "from": "original/t1_censer.png"
     }
   ]
 }

@@ -71,11 +71,21 @@ export function isGround(h: Hazard, now: number): boolean {
  * PICK (the contract gives a box no row of the scene, and a box shorter than it is wide has no such
  * capsule): its two ends are then one place, the box's middle, and the rectangle drawn is a square as wide
  * as the box, longer than it. To undo: a look of its own for a box.
+ * A box with no length (hx = hy = 0) is its own middle only, and nothing as wide as the box is given for it
+ * (the manager's word in the lead's order of Dec 3, 2026, 4:12 PM MT: "V1's box with no length: yes, if
+ * every reader of the box reads it so"; the rider reads it so, src/sim/rider/geometry.ts l.63, "it is its
+ * middle point alone, with no width, since its width has no way to lie"): both ends at its middle and no
+ * half width, so what is drawn is what hurts.
+ * PICK (src/sim/contract/types.ts l.622 to l.624 does not say what a box with no length is, and the order
+ * names no mark for a point): the row is laid, with no size, and not left out, so that a painter who has a
+ * mark for a point finds it; the marks' painter lays the plan's outset about it (`mark_paint_outset_L`), as
+ * about every mark, and the stand-in lays nothing. To undo: skip it in model.ts.
  */
 export function laneOf(s: AnyShape): Lane | null {
   if (s.kind === 'capsule') return { x0: s.x0, y0: s.y0, x1: s.x1, y1: s.y1, r: s.r };
   if (s.kind !== 'box') return null;
   const half = Math.hypot(s.hx, s.hy);
+  if (half === 0) return { x0: s.x, y0: s.y, x1: s.x, y1: s.y, r: 0 };
   const inner = Math.max(0, half - s.w);
   const ux = half > 0 ? s.hx / half : 0;
   const uy = half > 0 ? s.hy / half : 0;
@@ -95,8 +105,9 @@ export interface BodyCircle { x: number; y: number; r: number }
  * now, along the lane, so the ground being struck and the ground still to be struck stay drawn. A box
  * (the contract's owner, for all, Dec 3, 2026, 9:13 AM MT: "a reader of Hazard.shape takes AnyShape") is
  * read by the same rule: its hindmost point along the lane is its hindmost corner, its middle less the
- * reach of its half vector and of its half width along the lane; a box with no length has no way it lies,
- * so its half width is taken whole. A shape that is none of the three (a sector, a ring) clears nothing.
+ * reach of its half vector and of its half width along the lane; a box with no length is its middle only
+ * (laneOf, above), so nothing of its half width is taken. A shape that is none of the three (a sector, a
+ * ring) clears nothing.
  * To undo: this function gives the lane back whole.
  * Where less of the lane is left than it is wide the two ends are one place, the far end (the same square
  * as laneOf's).
@@ -121,7 +132,7 @@ export function keptLane(lane: Lane, hurt: AnyShape, body: BodyCircle | null = n
   else if (hurt.kind === 'box') {
     const half = Math.hypot(hurt.hx, hurt.hy);
     const reach = Math.abs(hurt.hx * ux + hurt.hy * uy);
-    const side = half > 0 ? Math.abs((-hurt.hy * ux + hurt.hx * uy) / half) : 1;
+    const side = half > 0 ? Math.abs((-hurt.hy * ux + hurt.hx * uy) / half) : 0;
     back = along(hurt.x, hurt.y) - reach - hurt.w * side;
   } else return lane;
   if (body) {

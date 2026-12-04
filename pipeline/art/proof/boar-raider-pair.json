@@ -17,8 +17,8 @@
   "base": "/assets/",
   "named": 4,
   "before": {
-    "parts": 295,
-    "pool": 295,
+    "parts": 297,
+    "pool": 297,
     "dynamicShapes": 1,
     "pictures": 0,
     "standIns": 25,
@@ -57,8 +57,8 @@
     }
   },
   "after": {
-    "parts": 163,
-    "pool": 295,
+    "parts": 165,
+    "pool": 297,
     "dynamicShapes": 1,
     "pictures": 78,
     "standIns": 20,
@@ -94,13 +94,13 @@
   "files": {
     "stand-in": {
       "file": "pipeline/art/proof/Dusk Knight - Boar Raider stand-in, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 100545,
-      "sha256": "a685c4850db66a08b10d70c56c19c9e29c7bb2665e13651947e6d279ef72d006"
+      "bytes": 101332,
+      "sha256": "6310fb329c61c836208687b8f24dad3d4517695b938ad9e7b8ff633ac205263a"
     },
     "painted": {
       "file": "pipeline/art/proof/Dusk Knight - Boar Raider painted, seed 20261202 tick 1800 - 1920x1080.png",
-      "bytes": 209768,
-      "sha256": "88ef601a928c8b8a1a9d96ac83880599593554d9965bff769a6c3034a4ad5593"
+      "bytes": 210489,
+      "sha256": "72f4c76f3dc7f91edf24086c5675491ed15b748e6ecdb33c40b82c57b5aa4046"
     }
   },
   "outside": 0,

@@ -37,12 +37,13 @@ describe('the entrance of Castellan Vane', () => {
     expect(body.hp).toBe(body.maxHp);
   });
 
-  it('clears the field at the moment the plan names: a body on screen leaves its drops, one off screen leaves silent, the elites withdraw', () => {
+  it('clears the field at the moment the plan names: a body on screen leaves its drops, one off screen leaves silent; the elites withdrew when the warning began (elites-t0.test.ts) and are not the clearing\'s', () => {
     const f = lordFixture();
     const seen = regular(f, { x: f.state.rider.pos.x + 1, y: f.state.rider.pos.y });
     const unseen = regular(f, { x: f.state.rider.pos.x + f.state.view.w * 2, y: f.state.rider.pos.y });
     const elite = regular(f, { x: f.state.rider.pos.x - 1, y: f.state.rider.pos.y }, 'elite');
     warn(f);
+    expect(f.calls.withdrawals).toBe(1);
     const clearAt = f.ctx.ticks(take(SHARED_SPACE, 'Arrival', 'At NUM s into the warning')[0]!);
     ticks(f, clearAt - 1);
     expect(f.calls.removed).toHaveLength(0);

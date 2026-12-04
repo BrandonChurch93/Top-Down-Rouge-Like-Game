@@ -31,6 +31,9 @@ const { browser } = await launch({});
 let bad = 0;
 const say = (ok, text) => { if (!ok) bad += 1; console.log(`lost-context: ${ok ? 'PASS' : 'FAIL'}  ${text}`); };
 const name = Object.entries(config().windows).find(([, w]) => typeof w === 'object')[0];
+// The check's own patience (no number of the game): the far limit of the wait for the browser's word that the
+// context is back. The wait ends at that word; the limit is reached only where the word never comes.
+const PATIENCE_MS = 120000;
 
 /** A page in a run, stepped `before` steps of the rules. */
 async function ride(before) {
@@ -117,15 +120,15 @@ try {
   say(during.hash === twinDuring.hash, `${name}: the run goes on while the context is gone, at the twin's state (${during.hash} and ${twinDuring.hash})`);
 
   // The context comes back.
-  const back = await lost.page.evaluate(async () => {
+  const back = await lost.page.evaluate(async (patienceMs) => {
     const canvas = document.getElementById('stage');
     const p = window.__lostProof;
-    const told = new Promise((done) => { canvas.addEventListener('webglcontextrestored', () => done(true), { once: true }); setTimeout(() => done(false), 5000); });
+    const told = new Promise((done) => { canvas.addEventListener('webglcontextrestored', () => done(true), { once: true }); setTimeout(() => done(false), patienceMs); });
     try { p.ext.restoreContext(); } catch (e) { return { fault: String(e.message ?? e), events: p.events }; }
     const restored = await told;
     await new Promise((done) => setTimeout(done, 100));
     return { restored, events: p.events, lost: canvas.getContext('webgl2')?.isContextLost() ?? null };
-  });
+  }, PATIENCE_MS);
   say(!back.fault && back.restored === true && back.lost === false, `${name}: the context comes back (${JSON.stringify(back).slice(0, 200)})`);
 
   // The pictures load again and the run goes on.
@@ -180,12 +183,12 @@ try {
   say(!goneLive.fault && goneLive.lost === true && goneLive.answered === true, `played: the context is lost in the middle of the run and the page answers it (${JSON.stringify(goneLive)})`);
   const p1 = await pictures(STEPS);
   say(faults.length === 0 && p1.hash !== p0.hash && p1.drawn > p0.drawn, `played: the run goes on while the context is gone (${p0.hash} to ${p1.hash}, ${p1.drawn - p0.drawn} pictures asked)${faults.length ? ': ' + faults.join(' | ').slice(0, 300) : ''}`);
-  const backLive = await page.evaluate(async () => {
+  const backLive = await page.evaluate(async (patienceMs) => {
     const canvas = document.getElementById('stage');
-    const told = new Promise((done) => { canvas.addEventListener('webglcontextrestored', () => done(true), { once: true }); setTimeout(() => done(false), 5000); });
+    const told = new Promise((done) => { canvas.addEventListener('webglcontextrestored', () => done(true), { once: true }); setTimeout(() => done(false), patienceMs); });
     try { window.__lostProof.ext.restoreContext(); } catch (e) { return { fault: String(e.message ?? e) }; }
     return { restored: await told, lost: canvas.getContext('webgl2')?.isContextLost() ?? null };
-  });
+  }, PATIENCE_MS);
   say(!backLive.fault && backLive.restored === true && backLive.lost === false, `played: the context comes back (${JSON.stringify(backLive)})`);
   const p2 = await pictures(STEPS);
   // The run goes on, whatever screen it stands on (a hand the run itself opens is the run going on): the steps

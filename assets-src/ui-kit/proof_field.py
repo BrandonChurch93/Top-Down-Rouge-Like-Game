@@ -131,4 +131,5 @@ def main():
     print(os.path.join(SRC, 'proof', name))
 
 
-main()
+if __name__ == '__main__':
+    main()
