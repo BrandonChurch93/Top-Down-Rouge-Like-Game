@@ -24,13 +24,16 @@ import { pageRowOf } from './rows.mjs';
 
 const a = args();
 const cfg = config();
-const OUT = 'out/work/bodies/outline';
+// THE JUDGE'S RUN (--judge): the measure's stills alone, of the outline AS BAKED (the lever at its `pair`, which lays the frames as
+// they lie in the pack), in every window the floors' list holds; no row of a sheet. assets-src/body-common/outline-judge.py reads it.
+const JUDGE = Boolean(a.judge);
+const OUT = JUDGE ? 'out/work/bodies/judge' : 'out/work/bodies/outline';
 const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 if (typeof a.floors !== 'string') { console.error('bodies outline: --floors <folder of floors.json> is asked'); process.exit(1); }
 const FLOORS = JSON.parse(readFileSync(at(`${a.floors}/floors.json`), 'utf8'));
-const WINDOWS = ['wide', 'phoneUpright'];
+const WINDOWS = JUDGE ? Object.keys(cfg.windows).filter((w) => FLOORS[w]) : ['wide', 'phoneUpright'];
 /** The three columns, and `none` (no outline at all: a measure's own, the plan's "before"). */
-const HOWS = ['pair', 'dark', 'third'];
+const HOWS = JUDGE ? ['pair'] : ['pair', 'dark', 'third'];
 /** The page's own: five side by side, how far apart as a share of the wider of the two bodies' stills alone (each stands clear of the next: a crowd is the last row's); the crowd the lead asks. */
 const FIVE = 5, APART = 0.85, CROWD = 12;
 const BOAR = { look: 'body-la1-boar-raider', form: 'regular' };
@@ -68,7 +71,7 @@ try {
   mkdirSync(at(`${OUT}/one`), { recursive: true });
   await server.listen();
   const base = `http://127.0.0.1:${server.httpServer.address().port}`;
-  let bodiesSaid = null;
+  let bodiesSaid = null, notOfLand = [];
   for (const name of WINDOWS) {
     const { width, height } = cfg.windows[name];
     const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
@@ -104,7 +107,7 @@ try {
       { name: 'giant', what: 'the Giant Boar Raider', bodies: [{ look: giant.look, form: giant.form, x: 0, y: 0 }] },
       { name: 'crowd', what: `a crowd of ${CROWD} Boar Raiders standing into one another, as near as the rules let them stand`, bodies: crowd },
     ];
-    for (const [floor, f] of Object.entries(FLOORS[name])) {
+    for (const [floor, f] of JUDGE ? [] : Object.entries(FLOORS[name])) {
       const under = `data:image/png;base64,${readFileSync(at(f.file)).toString('base64')}`;
       for (const row of ROWS) for (const how of HOWS) {
         const s = await still(row.bodies, under, how);
@@ -117,18 +120,26 @@ try {
     }
 
     // A MEASURE'S STILLS: every painted body of land 1 alone, on flat black and on flat white
-    const all = [...small, ...big.map((b) => ({ look: b.look, form: b.form, id: b.look }))];
+    // a body is measured on the painted floor of ITS land: the floors' list names its land, a body's look names its own
+    const land = String(FLOORS[name][Object.keys(FLOORS[name])[0]].land).toLowerCase();
+    const every = [...small, ...big.map((b) => ({ look: b.look, form: b.form, id: b.look }))];
+    const all = every.filter((b) => b.look.split(/[-_]/).includes(land));
+    notOfLand = every.filter((b) => !all.includes(b)).map((b) => `${b.look}.${b.form}`);
     bodiesSaid = all;
     for (const b of all) {
       const key = `${b.look}.${b.form}`;
       const asked = [['none', 'b'], ...['none', ...HOWS].flatMap((how) => [[how, 'sbe'], [how, 'be']]), ...HOWS.map((how) => [how, 'e'])];
+      const frames = [];
       for (const [how, parts] of asked) for (const ground of ['black', 'white']) {
         const s = await still([{ look: b.look, form: b.form, x: 0, y: 0 }], ground, how, parts);
         const file = `${OUT}/one/${key}-${how}-${parts}-${name}-${ground}.png`;
+        if (!s.url.startsWith('data:image/png')) throw new Error(`${file}: the page gave no PNG (${s.width}x${s.height}; "${s.url.slice(0, 40)}"; the page said: ${errors.join(' | ')})`);
         const bytes = pngBytes(s.url);
         writeFileSync(at(file), bytes);
         ones.push({ file, body: key, id: b.id, how, parts, window: name, ground, pxPerL: cam.pxPerL, width: s.width, height: s.height, place: s.place, edges: s.edges, sha256: sha(bytes) });
+        for (const f of s.frames) if (!frames.includes(f)) frames.push(f);
       }
+      b.frames = frames;
       // the game's own picture of the same body on each floor, as built: the measure lays its coverage over the floor itself and holds the two against each other
       for (const [floor, f] of Object.entries(FLOORS[name])) {
         const under = `data:image/png;base64,${readFileSync(at(f.file)).toString('base64')}`;
@@ -143,7 +154,7 @@ try {
     if (errors.length) { failed = true; console.error(`bodies outline: the page said: ${errors.join(' | ')}`); }
     await context.close();
   }
-  writeFileSync(at(`${OUT}/OUTLINE.json`), JSON.stringify({ browser: version, drawing, seed, windows: WINDOWS, hows: HOWS, five: FIVE, apart: APART, crowd: CROWD, floors: `${a.floors}/floors.json`, bodies: bodiesSaid, rows, ones }, null, 1) + '\n');
+  writeFileSync(at(`${OUT}/OUTLINE.json`), JSON.stringify({ judge: JUDGE, browser: version, drawing, seed, windows: WINDOWS, hows: HOWS, five: FIVE, apart: APART, crowd: CROWD, floors: `${a.floors}/floors.json`, bodies: bodiesSaid, notOfLand, rows, ones }, null, 1) + '\n');
   console.log(`bodies outline: ${version}, ${drawing}; ${rows.length} stills of the sheet, ${ones.length} of the measure`);
 } finally {
   await browser.close();
