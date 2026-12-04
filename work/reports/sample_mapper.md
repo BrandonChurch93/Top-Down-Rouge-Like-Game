@@ -6,6 +6,23 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
+## The larger trial holds the keep side; my files read green on its head; nothing of mine is held for the round after (Dec 4, 2026, 12:01 PM MT)
+
+- The lead's mail of 11:07 AM MT (STATED): "Land rules keep a19d0655 rides the trial (the fall-back 7ea391f4
+  is not needed: D's final holds LandRule.keep)". MEASURED: a19d0655 is an ancestor of origin/trial/t39
+  0592589fb65cbc9928d859da74709862bbc6639e (`git merge-base --is-ancestor`).
+- The lead's mail of 11:58 AM MT (STATED): one red file in the trial, the riders' tests/bots/bar-view.test.ts
+  (not mine); a hand-in for the round after is built on the trial's head by 2:15 PM.
+- MEASURED on the trial's head 0592589f, checked out detached and read only (no branch of mine holds it),
+  alone: tsc exit 0 (12:00:31 PM MT); my 19 test files (glamour, the two
+  of formation, the 16 of the lords of lands 5 to 8) with rule-keep.test.ts and the elites' two pair files,
+  12:00:36 to 12:01:21 PM MT: 22 files, 410 passed, 1 skipped, 0 failed. None of my test files reads
+  replays/ or judged/ (searched by word), so the rides made anew move none.
+- NOTHING OF MINE IS HELD FOR THE ROUND AFTER. What stays open is not mine to begin: the Will-o'-Wisp's
+  walk-on while the rule waits (the enemies' hand, after its O1041); the giant's inherited attack (R89:
+  the contract's word is in no file under src on the trial's head, MEASURED by search; no mail of it has
+  come); the elites' test of the Huntsman's whole walk (its own, on the main that holds rev 22).
+
 ## The gates' main merged into both branches; rev 20 (keep) is the listed rev of the larger trial; the stride question read (Dec 4, 2026, 10:45 AM MT)
 
 - The lead's mail of 7:58 AM MT (STATED): rev 20, the keep side, e09f9e7f "is TAKEN for the larger trial as
