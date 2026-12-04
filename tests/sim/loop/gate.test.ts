@@ -9,6 +9,9 @@ import { OPTION_NAMES, VIEW_UNITS_PER_L, ZOOM_NONE, optionOn } from '../../../sr
 import { checkReplay, createSim } from '../../../src/sim/loop/index';
 import type { Sim } from '../../../src/sim/loop/index';
 import { TEST_SEED, TestRider, idle, level, ride, scriptedField, spied, testModules, testScript, testSim, testStart } from './doubles';
+import { rideLimit } from '../integration/limits';
+
+rideLimit();
 
 /** Seconds in a minute: a unit of time. */
 const S_PER_MIN = 60;

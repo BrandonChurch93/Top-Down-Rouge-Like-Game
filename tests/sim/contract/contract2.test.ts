@@ -10,6 +10,9 @@ import {
 } from '../../../src/sim/contract/index';
 import type { Enemy, EnemyHit, FieldModule, Fixture, SimEvent, Solid } from '../../../src/sim/contract/index';
 import { idle, spied, testSim } from '../loop/doubles';
+import { rideLimit } from '../integration/limits';
+
+rideLimit();
 
 const NEAR = 12;
 const SMALL = settingNumber('prop_small_radius_L');

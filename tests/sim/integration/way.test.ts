@@ -6,6 +6,9 @@ import type { State, WayOutOutcome } from '../../../src/sim/contract/index';
 import { tellWayOut } from '../../../src/sim/rider/way-out';
 import { BED_SEEDS, bedRun, factLines, realModules } from './bed';
 import { HELD, newWayFacts, noteWay, wayAsked, wayLine } from './way';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 /** How often `word` stands in a list of what was told. */
 function times(told: readonly WayOutOutcome[], word: WayOutOutcome): number {

@@ -8,6 +8,9 @@ import { hashState, stubModules, stubRider, ticksOf } from '../../../src/sim/con
 import type { Checkpoint, CheckpointWhy, InputBody, Modules, RiderModule, SimEvent } from '../../../src/sim/contract/index';
 import { resumeSim } from '../../../src/sim/loop/index';
 import { TestRider, idle, level, ride, testModules, testScript, testSim } from './doubles';
+import { rideLimit } from '../integration/limits';
+
+rideLimit();
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const h2 = readFileSync(join(ROOT, 'game-plan', 'GAME-PLAN-exact-rules.md'), 'utf8').split('\n').find((l) => l.startsWith('H2. '));

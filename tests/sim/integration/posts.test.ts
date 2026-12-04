@@ -9,6 +9,9 @@ import type { Ctx, Enemy, EnemyPost, Fixture, Modules, State, Vec } from '../../
 import { BED_SEEDS, bedRun, factLines, realModules } from './bed';
 import { POST_HAND, THE_LOOP, newPostFacts, newPostWatch, postFaults, postLine, postsAfter, postsBefore } from './posts';
 import type { PostFacts, PostWatch } from './posts';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 /** The distance the card keeps between a post and the knight: the size of a step here. */
 const CLEAR = settingNumber('hierarch.post_clear_L');
