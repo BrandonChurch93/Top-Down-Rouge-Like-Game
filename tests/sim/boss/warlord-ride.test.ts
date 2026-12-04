@@ -47,7 +47,7 @@ function line(f: RideFacts): string {
     + `carried ${f.carried.join(' + ')}; circles ${f.standardR} L the standard, ${f.chiefR} L the Warchief; bars [${bars}]; `
     + `hits on the standard ${f.hits.length} {${[...by].map(([w, c]) => `${w} ${c.hits}, ${c.alone} of them with no hit of it on the Warchief that tick`).join('; ')}}; `
     + `the standard a target for ${s(f.targetTicks)} s, the Warchief on its point for ${s(f.onPointTicks)} s of them; hits on the standard while the Warchief stood on its point ${onPoint.length}, `
-    + `${onPoint.filter((h) => !h.withChief).length} of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame ${f.lost} times`;
+    + `${onPoint.filter((h) => !h.withChief).length} of them with no hit of that weapon on the Warchief that tick; the standard's body killed round the frame ${f.lost} times, made again by the role ${f.caught} times`;
 }
 
 const UNKEPT = process.env['WARCHIEF_UNKEPT'] === '1';
@@ -65,6 +65,10 @@ describe('the standard in a ridden fight of the Warchief\'s own level (the real 
       for (const h of f.hits) expect(h.dealt).toBeGreaterThan(0);
       // Every hit is on the bar: what the bar lost is what the hits dealt.
       expect(f.bars.reduce((sum, b) => sum + b.hits, 0)).toBe(f.hits.length);
+      // BUILD-33 point 7: the role's remaking is a net, and in this ride it catches nothing. No module took
+      // the standard's body off behind the role's back, by the role's count and by the events'.
+      expect(f.caught, 'the standard\'s body made again by the role').toBe(0);
+      expect(f.lost, 'the standard\'s body killed round the frame').toBe(0);
     }, 120_000);
   }
 
@@ -81,6 +85,9 @@ describe('the standard in a ridden fight of the Warchief\'s own level (the real 
         console.log(`RIDE ${UNKEPT ? '(his health not kept) ' : ''}${line(f)}`);
         // Kept, he reaches the fight; not kept, where he fell is the line's fact.
         if (!UNKEPT) expect(f.fightFrom).toBeGreaterThan(0);
+        // BUILD-33 point 7, over the whole level and its fight: the net catches nothing.
+        expect(f.caught, 'the standard\'s body made again by the role').toBe(0);
+        expect(f.lost, 'the standard\'s body killed round the frame').toBe(0);
       }, 900_000);
     }
   }

@@ -5,10 +5,10 @@
 // expected number is read from the data, from the slot or from the hits.
 import { describe, expect, it } from 'vitest';
 import { atan2, cos, sin } from '../../../src/core/math';
-import { fusions, settingNumber, weapons as weaponRows } from '../../../src/data/index';
+import { fusions, proseNumber, settingNumber, weapons as weaponRows } from '../../../src/data/index';
 import { CONTRACT_3_EVENTS, EVENT_TYPES, LAID_STATUSES, noteDeparture, SHOWN_STATUSES, solidCapsule, solidCircle, WEAPON_BEATS } from '../../../src/sim/contract/index';
 import type { BarrierAsk, Enemy, Fixture, LaidStatus, RiderHit, ShownStatus, SimEvent, WeaponShape } from '../../../src/sim/contract/index';
-import { addShock, DEG, facingAngle, LEFT, LINE_SLOT } from '../../../src/sim/weapons/frame';
+import { addShock, animScale, DEG, facingAngle, LEFT, LINE_SLOT } from '../../../src/sim/weapons/frame';
 import { weapons } from '../../../src/sim/weapons/index';
 import { bulwarkBlock } from '../../../src/sim/weapons/iron_bulwark';
 import { mutationId } from '../../../src/sim/weapons/mutation';
@@ -874,4 +874,133 @@ describe('a body no weapon has marked', () => {
     }
     expect(marked).toBeGreaterThan(0);
   });
+});
+
+describe('contract 3: the wind-up of a thrust and of a wave is shown as a tell (W1; BALANCE-weapons.md l.125, l.133)', () => {
+  /** One shape's whole life in a ride: the ticks it stood on and what it was on each. */
+  type Life = { tick: number; s: WeaponShape }[];
+  function lives(seen: Seen): Life[] {
+    const by = new Map<number, Life>();
+    seen.shapes.forEach((list, i) => {
+      for (const s of list) by.set(s.id, [...(by.get(s.id) ?? []), { tick: seen.ticks[i]!, s }]);
+    });
+    return [...by.values()];
+  }
+  const tellsOf = (seen: Seen) => lives(seen).filter((l) => l[0]!.s.phase === 'tell');
+  /** Every whole tick from `from` to `until`. */
+  const range = (from: number, until: number) => Array.from({ length: until - from + 1 }, (_, i) => from + i);
+  /** The scale of an attack's timings at the row's own period (frame.ts, animScale; no rank of attack speed in the fixture). */
+  const scaleOf = (cooldown: number, end: number) => animScale(Math.max(settingNumber('cooldown_min_s'), cooldown), end);
+
+  /**
+   * What every tell of a ride is held to: the phase `tell` and one kind on every tick of its life, a life that
+   * begins on the tick an attack began (`starts`), stands on every tick to its last and on none after, and
+   * lasts `ticks` ticks; the shape that hits begins on the tick after it; the attack sends no hit on a tick of it.
+   */
+  function held(fx: WeaponFixture, seen: Seen, tells: Life[], starts: number[], ticks: number, kind: WeaponShape['shape']['kind']): void {
+    const last = seen.ticks.at(-1)!;
+    const live = lives(seen).filter((l) => l[0]!.s.phase === 'live' && l[0]!.s.shape.kind === kind);
+    expect(ticks).toBeGreaterThan(0);
+    for (const life of tells) {
+      const { from, until } = life[0]!.s;
+      for (const at of life) expect({ phase: at.s.phase, kind: at.s.shape.kind, from: at.s.from, until: at.s.until, flight: at.s.flight }).toEqual({ phase: 'tell', kind, from, until, flight: undefined });
+      expect(starts).toContain(from);
+      expect(until - from + 1).toBe(ticks);
+      expect(life.map((at) => at.tick)).toEqual(range(from, Math.min(until, last)));
+      // The shape that hits takes over on the next tick, under an id of its own.
+      if (until < last) expect(live.filter((l) => l[0]!.s.from === until + 1 && l[0]!.tick === until + 1).length).toBe(1);
+      // A status's own tick (the evolved wave's Bleed) is no hit of the attack: it runs on its own clock.
+      expect(fx.hits.filter((h) => h.tick >= from && h.tick <= until && h.kind !== 'status')).toEqual([]);
+    }
+    // One tell an attack, and the shapes that hit are as they were: each begins on its own first tick.
+    expect(tells.map((l) => l[0]!.s.from).sort((a, b) => a - b)).toEqual([...starts].sort((a, b) => a - b));
+    for (const l of live) expect(l[0]!.tick).toBe(l[0]!.s.from);
+  }
+
+  for (const r of checkRows('knight_lance')) {
+    it(`knight_lance, ${r.label}: a jab's wind-up shows the lane it will be, from the knight along the facing, for the wind-up's ticks`, () => {
+      const fx = weaponFixture('knight_lance', r.rank, r.form);
+      field(fx);
+      const at = { ...fx.state.rider.pos };
+      const facing = fx.state.rider.facing;
+      const seen = watch(fx, span(fx));
+      const tells = tellsOf(seen);
+      const scale = scaleOf(rowSetting('w_lance_cooldown_s', r), settingNumber('w_lance_anim_s'));
+      expect(tells.length).toBe(fx.slot.own['attackNo']);
+      held(fx, seen, tells, seen.fired.filter((b) => b.beat === 'fire').map((b) => b.tick), fx.ctx.ticks(settingNumber('w_lance_windup_s') * scale), 'capsule');
+      expect(fx.hits.length).toBeGreaterThan(0);
+      for (const { s } of tells.flat()) {
+        if (s.shape.kind !== 'capsule') continue;
+        expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'knight_lance', slot: slotOf(fx), form: r.form });
+        expect([s.shape.x0, s.shape.y0, s.shape.y1]).toEqual([at.x, at.y, at.y]);
+        expect((s.shape.x1 - at.x) * facing).toBeCloseTo(rowSetting('w_lance_jab_length_L', r));
+        expect(s.shape.r).toBeCloseTo(settingNumber('w_lance_lane_width_L') / 2);
+      }
+    });
+
+    it(`knight_lance, ${r.label}: a couched thrust's wind-up shows its lane from where the knight is on each tick, for the couched wind-up's ticks`, () => {
+      const fx = weaponFixture('knight_lance', r.rank, r.form);
+      field(fx);
+      const facing = fx.state.rider.facing;
+      const place = new Map<number, { x: number; y: number }>();
+      const seen = watch(fx, span(fx), (f) => {
+        rideStraight(f);
+        place.set(f.state.clock.tick, { ...f.state.rider.pos });
+      });
+      const couchedAt = seen.fired.filter((b) => b.beat === 'couchedThrust').map((b) => b.tick);
+      expect(couchedAt.length).toBeGreaterThan(0);
+      const tells = tellsOf(seen).filter((l) => couchedAt.includes(l[0]!.s.from));
+      const scale = scaleOf(rowSetting('w_lance_cooldown_s', r), proseNumber('w_lance_couched_end_s'));
+      held(fx, seen, tells, couchedAt, fx.ctx.ticks(proseNumber('w_lance_couched_hit_from_s') * scale), 'capsule');
+      // Every attack of the ride has its tell, couched or not.
+      expect(tellsOf(seen).length).toBe(fx.slot.own['attackNo']);
+      for (const { tick, s } of tells.flat()) {
+        if (s.shape.kind !== 'capsule') continue;
+        const at = place.get(tick)!;
+        expect([s.shape.x0, s.shape.y0, s.shape.y1]).toEqual([at.x, at.y, at.y]);
+        expect((s.shape.x1 - at.x) * facing).toBeGreaterThan(0);
+        expect(s.shape.r).toBeCloseTo(settingNumber('w_lance_lane_width_L') / 2);
+        // The lane that hits, on its first tick, is as long as the tell was: one lane, told and then live.
+        const lane = seen.shapes[seen.ticks.indexOf(s.until + 1)]?.find((x) => x.from === s.until + 1 && x.shape.kind === 'capsule');
+        if (lane?.shape.kind === 'capsule' && r.form === 'base') expect(s.shape.x1 - s.shape.x0).toBeCloseTo(lane.shape.x1 - lane.shape.x0);
+        if (r.form === 'base') expect((s.shape.x1 - at.x) * facing).toBeCloseTo(rowSetting('w_lance_couch_length_L', r));
+      }
+    });
+  }
+
+  for (const r of [checkRows('iron_bulwark')[0]!, checkRows('iron_bulwark').at(-1)!]) {
+    it(`iron_bulwark, ${r.label}: a wave's wind-up shows the whole circle it will reach, round the knight, for the wind-up's ticks; a block's wave too`, () => {
+      const fx = weaponFixture('iron_bulwark', r.rank, r.form);
+      field(fx);
+      const at = { ...fx.state.rider.pos };
+      const scale = scaleOf(rowSetting('w_bulwark_pulse_s', r), settingNumber('w_bulwark_anim_s'));
+      const windup = fx.ctx.ticks(settingNumber('w_bulwark_windup_s') * scale);
+      const seen = watch(fx, span(fx));
+      // A hit the shield turns, between two pulses: its wave is called on that tick and told from it.
+      const blockedAt = fx.state.clock.tick;
+      fx.ctx.takeEvents();
+      expect(bulwarkBlock(fx.state, fx.ctx)).toBe(true);
+      // The block says its wave's `fire` itself, outside step 7 (iron_bulwark.ts, bulwarkBlock).
+      const blocks = fx.ctx.takeEvents().filter((e) => e.type === 'weaponFired' && e.beat === 'fire');
+      expect(blocks.length).toBeGreaterThan(0);
+      watch(fx, span(fx), undefined, seen);
+      const tells = tellsOf(seen);
+      const starts = [...seen.fired.filter((b) => b.beat === 'fire').map((b) => b.tick), ...blocks.map(() => blockedAt)];
+      held(fx, seen, tells, starts, windup, 'circle');
+      expect(fx.hits.length).toBeGreaterThan(0);
+      for (const { s } of tells.flat()) {
+        if (s.shape.kind !== 'circle') continue;
+        expect({ weapon: s.weapon, slot: s.slot, form: s.form }).toEqual({ weapon: 'iron_bulwark', slot: slotOf(fx), form: r.form });
+        expect([s.shape.x, s.shape.y]).toEqual([at.x, at.y]);
+        expect(s.shape.r).toBeCloseTo(rowSetting('w_bulwark_radius_L', r));
+      }
+      // The wave that hits ends at the reach its tell showed.
+      const waves = lives(seen).filter((l) => l[0]!.s.phase === 'live' && l.at(-1)!.tick === l[0]!.s.until);
+      expect(waves.length).toBeGreaterThan(0);
+      for (const w of waves) {
+        const end = w.at(-1)!.s.shape;
+        if (end.kind === 'circle') expect(end.r).toBeCloseTo(rowSetting('w_bulwark_radius_L', r));
+      }
+    });
+  }
 });

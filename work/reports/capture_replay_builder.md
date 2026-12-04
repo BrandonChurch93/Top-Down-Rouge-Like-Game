@@ -1,5 +1,42 @@
 # capture_replay_builder (agent I): reports, newest on top
 
+## PLAYPROOF 3: the gate rides ruling O2's routes; the follower of both focus rules, written Dec 3, 2026, 4:54 PM MT (sandbox clock, TZ=America/Boise date)
+
+Orders: the lead's mail of 4:24 PM MT ("THE ROUTES: YES, PLAYPROOF 3 as your pick, by O2 word for word ... the gate's default is the returning route in all nine pairs and the first launch once a window by its own input, 12 rides. My ruling of Dec 2, 9:34 PM that the gate rides the first launch alone is withdrawn with it; say so at the PICK's place ... The follower of both focus rules rides in the same rev") and of 4:12 PM MT (the focus that stays on its control through a screen's moment: yes); the screens' agent's mail of 4:20 PM MT (the rule in its words; "yours first").
+
+### What it holds, a line a thing (code 0ccfeaa6 and 6373e77a on PLAYPROOF 2 792270ad; two files, both mine)
+1. tools/playproof.mjs, `focusFollower(noFocus, { throughMoments })`: the follower holds both rules for a new moment of the same screen: false, the first control anew (the app on main f7c9f80a); true, the control kept where it still takes a press (the screens' change). A new screen id takes the first control under both.
+2. tools/playproof.mjs, the device under test (driver): a follower of each rule beside the page's own focus. The page's focus is counted as moved by itself (`focusApart`) only where neither follower has it there; both are brought to the page's word at each reading. Where the page gives no focus, the rule of main stands in. The rides read the page's focus as before; nothing of a ride depends on which rule the app keeps.
+3. tests/capture/playproof.test.ts: the walk "stands where the app's own focus stands" asks the app's Focus which rule it keeps (a move, then a new moment of the same screen) and holds that follower against it, move by move; a new test holds both rules by their own words (kept only while the control takes a press, never across a new screen id, either brought to the page's word).
+4. tools/playproof.mjs, `routesOf(input, firstWith, asked)` and `ROUTES_ASKED`, exported and pure: with nothing asked, O2's routes: the returning route in every pair, the first launch where the input is the window's own (touch on a touch window, else keys). `--gate` rides that now: 12 rides for the nine pairs. The comment at the place of the old PICK names kit/PROGRESS.md l.828, the lead's ruling of 4:24 PM MT and the ruling it withdraws.
+5. `--routes first | returning | both` still rides otherwise under `--gate` (a run of some pairs, the stills of a status); a name it does not know is refused. A pair that lacks a route the gate is owed does not pass in the gate's record, with the fault "not ridden, and owed to the gate: the ... route", so a narrowed run can never read as the gate's.
+6. Each route of a pair is ridden by itself: a route that throws no longer ends the pair, the other route is ridden and said; the fault begins with the route's name.
+7. The walk's fault names the page's part: "The keyboard has no way to the control menu.map.enter: on the screen world_map/realm_save_a the focus stands on menu.map.land.LA1 after 19 moves (the page's own focus, read)."
+8. tests/capture/playproof.test.ts, two tests of the routes: over the windows of the config and the inputs, the returning route first in every pair, the first launch once a window by its own input, the count of rides reckoned from the grid; `--routes` by its names, each a route of the seam.
+
+### MEASURED on this machine
+- The whole `npm test`, niced, alone on the machine, on a never-pushed scratch 28f357e1 = trial/t34 5e001e6f + 6373e77a (the scratch differs from 5e001e6f by six files of mine alone: PLAYPROOF 2's four and this rev's two), 4:34-4:52 PM MT: exit 0; 708 files passed, 0 failed; 10,839 tests passed, 0 failed, 1 expected fail, 47 skipped, 13 todo. `npm run build` on the scratch exit 0: 3,338 files, 93,543,785 bytes, 0 paths not relative, 0 outside addresses.
+- tests/capture alone on 6373e77a: 13 files, 195 tests passed. tsc 0 lines on 6373e77a and on the scratch.
+- The follower's test against the screens' rule, by hand on a copy and taken back (src/app/inputs/intents.ts with the key the screen id alone): the walk green; with the follower pinned to the rule of main, the walk red.
+- The follower in a real ride, scratch 7face588 = 5e001e6f + 0ccfeaa6, `--gate 1 --pairs wide-keyboard,wide-controller --level LA1.1 --seeds 0` (then still the first launch alone), 4:24-4:27 PM MT: both PASS with the hashes, the steps and the counts of the ride on 5e001e6f itself (keys 70aa4924d32cbc99, 40,717 steps; controller 50bb25d8918a9099, 42,026 steps), focus read, focusApart 1 each as before.
+- The gate's new default in a real ride, scratch 28f357e1 = 5e001e6f + 6373e77a, dist 3,338 files sum 1fe80a94e79d6a0f, `--gate 1 --pairs wide-keyboard,wide-touch --level LA1.1 --seeds 0`, 4:28-4:34 PM MT, 372 s with its build:
+  - wide-keyboard FAIL, as it must today. The returning route: the fault of line 7 above (the World Map, ruled the screens' fault). The first launch all the same: clear, 40,717 steps, hash 70aa4924d32cbc99, replay EQUAL (117 checkpoints), 30 of 30 answers as given, 54.8 s.
+  - wide-touch PASS, the returning route (wide's first launch is the keys'): Title, Main Menu, World Map, land view, Loadout, level, results: clear, 41,705 steps (tick 40,953), hash e03b7701fef30647, replay EQUAL (121 checkpoints), 5,606 of 5,606 steers, 31 of 31 answers as given, 0 never given, 13 screens (title, main_menu, world_map, land_view, loadout, hud, level_up, boss_warning, boss_bar, chest, evolve_fuse_choice, evolution, victory), 23 stills, 226.8 s.
+  - So the reveal is MEASURED by a finger too (still 17-returning-evolution-step23962.png), and the returning route reaches its results by a finger.
+- The cost, corrected against PLAYPROOF 2's mail: a ride by a finger is 226.8 s alone here, by keys 54.4 to 55.0 s, by the controller 53.9 to 58.4 s. The nine first-launch rides of the gate until now reckon to about 1,020 s (three by a finger), which is Decision 120's 1,027 s. The three rides more are wide by keys, ipad and phoneUpright by a finger: about 510 s more, not 165 to 340 s; the 12 rides about 1,530 s and the build. UNKNOWN: a returning ride by keys or controller (none can be ridden today), and the two touch windows' own times.
+
+### What it means for the gate today
+- `node tools/playproof.mjs --gate 1` reads FAIL on six of nine pairs (keys and controller, each window) until the World Map lets Right and Down leave a land; the three pairs by a finger are expected to pass (MEASURED for wide alone). The cause stands in the record at `pairs[].faults`.
+- The gate's row PLAY (tools/gate.mjs readPlay, the tools agent's) says "the pair X did not pass" and does not quote `pairs[].faults`. One line there would put the cause into the row. Asked of the lead in the mail; not mine to write.
+
+### UNKNOWN
+- The screen `fusion` in a real ride.
+- The six returning rides by keys and controller, and every ride in the ipad and phoneUpright windows on this rev.
+- `node tools/playproof.mjs --fake` was not run on this rev.
+
+### PICKS
+One fewer: 43 in 13 files (44 before; tools/picks.mjs findPicks over my files). The PICK at the gate's routes (the lead's ruling of Dec 2, 9:34 PM MT) is gone with the ruling; the PICK at firstLaunchInput (O2 names no input for the first launch: the window's own) stands.
+
 ## PLAYPROOF 2: the proof's ride ridden by a test, through a chest and its reveal, written Dec 3, 2026, 4:22 PM MT (sandbox clock, TZ=America/Boise date)
 
 Order: the lead's mail of 3:07 PM MT ("A reveal in the fake's page: YES, next rev, so a test rides the tape's branch before the ride does"). It closes the NOT DONE and most of the UNKNOWN of PLAYPROOF 1 below.
