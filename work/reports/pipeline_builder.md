@@ -2,6 +2,19 @@
 
 Labels: MEASURED = I ran it here; STATED = a file or a mail says so; UNKNOWN = not measured, with the reason.
 
+## Dec 4, 2026, 12:36 PM MT: DV39 on the larger trial's head (trial/t39 0592589f), the hand-in for the round after; whole run alone
+
+DOES NOT MOVE src/data/MANIFEST.json (data set 716636919da324aa5fad9195418debdb4b24f0d083d14a7c7cfcdaac1753dda5, the trial's own).
+
+- WHAT: e4ee21c1d4f65cb2aaef3db26fda26ef6647e10f = agent/data-views f48fd2e1 (DV39, the data's check refuses a giant_hp_share of 0 or less) merged with origin/trial/t39 0592589fb65cbc9928d859da74709862bbc6639e, by the lead's mail of 11:58 AM MT ("Merge it into your branch now"). A merge commit, one trailer; no file of mine changed by it.
+- MEASURED on e4ee21c1 before the run: npm run data 0 differing settings, node tests 179 pass 0 fail, lines of pipeline/LAWFUL.tsv held 1; data:check 0; plan-values 0; touch-wordings 0; tsc 0.
+- MEASURED, whole run ALONE (nothing else on the machine but notes and the waiting; HEAD the same sha before and after), 12:00:00 to 12:35:36 PM MT: data:check 0, plan-values 0, touch-wordings 0, tsc 0, npm test exit 1: 986 files, 985 passed, 1 failed; 14,682 passed, 5 failed, 6 expected fail, 57 skipped, 13 todo (14,763); 2,090.06 s; build 0, hostcheck 0 (/tmp/h39c-whole-e4ee21c1.txt).
+- THE ONE RED FILE is not mine: tests/bots/bar-view.test.ts, 5 of 17 ("a Node ride of a lord's level and the app's own play of it"), the red the lead's mail of 12:31 PM MT names on every union with 0592589f; its mend eeb09f67 (agent/riders-barview) is not merged, by that mail ("do not merge the mend unless your rev touches tests/bots"). Every other file passed; tests/world/kit/ui_kit.icon.test.ts passed.
+- STORED RIDES: MEASURED: the three rides under replays/ on 0592589f still carry data set 95cd29a31726 and src/data/MANIFEST.json carries 716636919da3; this rev moves neither. STATED (the lead, 12:31 PM): the nine rides are made anew in the second whole pass.
+- ADDENDA 024 and 025: STATED by the tree of main 204ce03a (fetched 12:35:49 PM MT), they stand there; the trial's head holds neither (kit/addenda ends at 023), and main is not merged here (the base stays 0592589f). Read at the merge of main.
+- PICKS: 0.
+- NOT DONE: BUILD-57 question 5 (the lines for a boss's health and the list of the other rows), a rev of its own, next. The older list stands.
+
 ## Dec 4, 2026, 11:07 AM MT: the larger trial's final (DV38 on main c4e49921, the gates landed); DV39, the data's check refuses a giant_hp_share of 0 or less (pipeline/LAWFUL.tsv), for the round after
 
 - THE LARGER TRIAL'S FINAL: 9b95d6c57d15381ee5dd511cdd9dfe3eb854b543 = DV38 1053bcfa merged with main c4e49921194f085fe13acf34129f40f56903ac34 (merge commit, one trailer), pushed 10:38:37 AM MT. It holds DV35 to DV38 and no DV39. MEASURED on it, alone: npm run data 0 differing settings, data set 716636919da324aa5fad9195418debdb4b24f0d083d14a7c7cfcdaac1753dda5, node tests 176 pass 0 fail; data:check 0; plan-values 0; touch-wordings 0; tsc 0; quick list 62 files, 554 passed, 1 skipped. No whole run on it (none asked; the lead's mail of 10:30 AM MT).
