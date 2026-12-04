@@ -3658,6 +3658,10 @@ const unsaid: BossModule = {
     // A hit that kills a body a role runs is said by `die`, after the role's `died` has set the body where
     // it is next seen. Every other hit is said here, where the body stands; so is the killing hit on a body
     // no role runs (nothing moves it, and the order of what is said stays as it was).
+    // PICK (work/manager/BUILD-57.md l.24, point 3 (d), "its death is not played where nobody sees it. How
+    // is its builder's", names no order of what is said on the killing tick): for a role that holds a
+    // `died`, `bossOpen` false and what its `died` says come before the killing `enemyHit`; the hit is still
+    // said before the death (`enemyKilled`, `bossKilled`). Undone by saying it here again.
     const late = enemy.hp <= 0 && role?.died !== undefined;
     if (!late) emitHit(ctx, enemy, hit, dealt, guarded);
     // "landing or hit of shield block" (game-plan/sound/cues.tsv l.525, B213: "A blow lands on a great stone
