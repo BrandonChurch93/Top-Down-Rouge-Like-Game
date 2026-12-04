@@ -10,7 +10,7 @@ import { PART_FORM, isPart, ownOf, partName } from '../../../src/sim/boss/role';
 import type { Frame, LoopOwn, Role, RoleName, Signature } from '../../../src/sim/boss/role';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
 import type { RunnerSeams } from '../../../src/sim/boss/runner';
-import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
+import { BLOCK_PART, skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Lane, SkylordSeams } from '../../../src/sim/boss/skylord';
 import { CLAPPER, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordSeams } from '../../../src/sim/boss/warlord';
@@ -815,6 +815,80 @@ describe('the Skylord\'s own seams', () => {
     expect(f.fight.open).toBe(false);
     expect(own(f).step).toBe(step + 1);
     expect(own(f).attack).toBe('swoop');
+  });
+
+  it('landed with a `target`: the role lays a part named BLOCK_PART on the block, a circle of the answer\'s radius a weapon can reach, its bar whole; a hit on it is that block\'s (struck), wherever the part\'s middle is, and the bar is whole again; it goes with no kill when the block breaks, when it crumbles, and when the Skylord dies; with no `target` no part is laid (the lead\'s ruling of Dec 3, 2026, 8:31 PM MT; LA6-ashen-citadel.md l.107)', () => {
+    const slabs = (f: RoleFixture) => f.state.enemies.filter((e) => !e.gone && partName(e) === BLOCK_PART);
+    const heard: number[] = [];
+    let answer: { breaks: boolean; openS: number | null } | null = { breaks: false, openS: null };
+    const seams = (target: boolean): SkylordSeams => ({
+      landed: (_s, _c, _f, _b, block) => (target ? { target: { radiusL: block.r / 2 } } : null),
+      struck: (_s, _c, _f, _body, block) => {
+        heard.push(block.id);
+        return answer;
+      },
+    });
+    // No target: no part.
+    const plain = make(seams(false));
+    untilPhase(plain, 'flight');
+    expect(own(plain).blocks).toHaveLength(1);
+    expect(slabs(plain)).toEqual([]);
+    expect(own(plain).blocks[0]!.part).toBeUndefined();
+
+    // A target: one part, on the block, of the answer's radius, a weapon can reach it, its bar whole.
+    const f = make(seams(true));
+    untilPhase(f, 'flight');
+    const block = own(f).blocks[0]!;
+    expect(slabs(f)).toHaveLength(1);
+    const part = slabs(f)[0]!;
+    expect(isPart(f.fight, part)).toBe(true);
+    expect(part.form).toBe(PART_FORM);
+    expect(part.pos).toEqual({ x: block.x, y: block.y });
+    expect(part.radius).toBe(block.r / 2);
+    expect(part.hurtRadius).toBe(block.r / 2);
+    expect(part.targetable).toBe(true);
+    expect(part.contact).toBe(false);
+    expect(part.maxHp).toBe(f.body.maxHp);
+    expect(part.hp).toBe(part.maxHp);
+    expect(block.part).toBe(part.id);
+    expect(JSON.parse(JSON.stringify(f.fight.own))).toEqual(f.fight.own);
+    // It stands while the block lies, and moves nowhere.
+    ticks(f, 2);
+    expect(slabs(f).map((e) => e.id)).toEqual([part.id]);
+    expect(part.pos).toEqual({ x: block.x, y: block.y });
+    // A weapon's hit on it: the block's, by the part itself; the bar is whole again (the count is the signature's).
+    part.hp -= 7;
+    f.role.hit!(f.state, f.ctx, f.fight, part, 7);
+    expect(heard).toEqual([block.id]);
+    expect(part.hp).toBe(part.maxHp);
+    expect(slabs(f)).toHaveLength(1);
+    // It breaks: the part goes with the block, removed as faded, no kill.
+    answer = { breaks: true, openS: null };
+    f.role.hit!(f.state, f.ctx, f.fight, part, 7);
+    expect(own(f).blocks).toEqual([]);
+    expect(slabs(f)).toEqual([]);
+    expect(f.calls.removed).toEqual([part.id]);
+    expect(events(f, 'enemyKilled')).toEqual([]);
+
+    // It crumbles: the part goes on the tick the block does.
+    answer = { breaks: false, openS: null };
+    const g = make(seams(true));
+    untilPhase(g, 'flight');
+    const lying = own(g).blocks[0]!;
+    const gPart = slabs(g)[0]!;
+    until(g, () => !own(g).blocks.some((b) => b.id === lying.id), 'the block crumbles');
+    expect(g.state.clock.tick).toBeGreaterThanOrEqual(lying.until);
+    expect(g.calls.removed).toContain(gPart.id);
+    expect(slabs(g).some((e) => e.id === gPart.id)).toBe(false);
+    expect(events(g, 'enemyKilled')).toEqual([]);
+
+    // The Skylord dies: its parts go with it.
+    const h = make(seams(true));
+    untilPhase(h, 'flight');
+    const hPart = slabs(h)[0]!;
+    h.role.died!(h.state, h.ctx, h.fight, h.body);
+    expect(h.calls.removed).toEqual([hPart.id]);
+    expect(slabs(h)).toEqual([]);
   });
 
   it('before: asked when an attack\'s tell would start; with a place it lands there, open, and then that attack starts with its full tell, asked once; with a block\'s number the block is taken off the floor', () => {
