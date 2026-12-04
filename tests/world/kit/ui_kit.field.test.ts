@@ -14,6 +14,12 @@ import { fieldNumbersPt } from '../../../src/app/field-numbers';
 import { COLOUR, RATIO } from '../../../src/scenes/level/standin-style';
 import { layoutWindow, referenceWindow } from '../../../src/ui/window-rule';
 
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
 type Frame = { name: string; file: string; anchor: [number, number]; from?: string };
 type Part = { part: string; pack: string; size: { px: number; setting: string }; alpha: string; made: string; frames: Frame[] };
 type Img = { width: number; height: number; data: Uint8Array };
@@ -31,7 +37,7 @@ const groove = kit.rows['bar.groove.track'] as { size: [number, number]; caps: [
 const [left, top, right, bottom] = groove.well;
 const wellTall = groove.size[1] - top - bottom;
 
-describe('the field pictures of the interface kit: the digits and the health mark', () => {
+describe('the field pictures of the interface kit: the digits and the health mark', { timeout: READS_MS }, () => {
   it('holds the files field.json names, each by its sha256, and no other', () => {
     const names = Object.keys(field.files).sort();
     expect(names).toEqual(part.frames.map((f) => f.file).sort());

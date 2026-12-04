@@ -9,7 +9,7 @@ import { proseNumber, settingWord } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/index';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, FLASHING, FLASHING_WORDS, riderFlashS } from '../../../src/scenes/level/kinds';
+import { FLAG, FLASHING, FLASHING_WORDS, riderFlashS, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ALPHA, COLOUR } from '../../../src/scenes/level/standin-style';
@@ -34,7 +34,7 @@ function step(model: SceneModel, state: State, events: SimEvent[] = []): DrawIte
   model.tick(state, events);
   return copy(model.list(state, 0));
 }
-const riderOf = (list: DrawItem[]): DrawItem => list.find((it) => it.kind === 'rider')!;
+const riderOf = (list: DrawItem[]): DrawItem => list.find(isKnight)!;
 const hit = (state: State): SimEvent => ({ type: 'riderHit', tick: state.clock.tick, class: 'Hit', raw: state.rider.maxHp, taken: state.rider.hp, attack: 'a test', from: -1 });
 /** The rider's two bits at the tick of a hit and at each tick after it, `ticks` long. */
 function riderRun(word: string | null | undefined, ticks: number): { flash: boolean[]; tint: boolean[]; hitAt: (number | undefined)[] } {

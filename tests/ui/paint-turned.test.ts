@@ -2,6 +2,7 @@
 // picture is an upright strip, the scroll bar, read lying down, its top at the left) is laid turned
 // (src/ui/kit-register.ts `lay`, the painter). The committed register marks none yet: the test stands on a made
 // one. The made-up sizes, sides and boxes of this file are no number of the game.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import type { Item } from '../../src/ui/compose';
 import { COMMITTED, lay, readRegister, type KitPart, type KitRegister, type Piece } from '../../src/ui/kit-register';

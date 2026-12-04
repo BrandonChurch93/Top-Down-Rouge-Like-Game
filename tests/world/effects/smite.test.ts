@@ -3,7 +3,7 @@
 // the rings' part, where a plain spark stands; the rays laid as paint under their light for the ticks the
 // body's white flash stands, so that they are seen on white (the manager's BUILD-36B, the lead's YES to the
 // cure C of Dec 3, 2026, 9:17 PM MT); a function of the item alone.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem } from '../../../src/contracts/world';
 import { settingNumber } from '../../../src/data/index';
 import type { EffectSettings, FrameBook } from '../../../src/world/effects/steel';
@@ -14,6 +14,11 @@ import { ANY } from '../../../src/world/index';
 import { GUARD, PACK, installEffects, paintedForL, smiteSparkPainter } from '../../../src/world/effects/index';
 import ringsPart from '../../../assets-src/fx-rings/part.json';
 import pieces from '../../../assets-src/fx-rings/pieces/index.json';
+
+// Every test of this file reads a carried file, the pack's register or the data: its time limit is a named number of its own (the lead's
+// rule of Dec 4, 2026, 1:22 AM MT: at least 60,000 ms for a test that reads a pack or a carried file; none stands on vitest's own).
+const CARRIED_FILE_MS = 60_000;
+vi.setConfig({ testTimeout: CARRIED_FILE_MS });
 
 type Laid = { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; add: boolean };
 const bright = (): EffectSettings => ({ blood: true, brightness: 1 });

@@ -1,7 +1,7 @@
 // Mount won's binder: the name of the mount won, in capitals, from the Stable's table; one composed moment a
 // mount. Every expectation is read from the data or from the layouts as carried.
 import { readFileSync, readdirSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { catalogue, levels } from '../../../src/data/index';
 import { BUILT, LONGEST, MOUNTS, WON, bind, landOfMount, longestNamed, momentOf, mountOn, screens, show, shownView } from '../../../src/ui/binders/mount_won';
 import { find, named } from '../../../src/ui/bind';
@@ -11,7 +11,10 @@ import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
 import * as road from '../../../src/ui/binders/mount_won';
 import { emptyKept } from '../../../src/ui/binders/g2/account';
-import { pressable, unanswered } from './g2-kit';
+import { pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 const TEXT_SIZES = ['', '_t125', '_t150'] as const;

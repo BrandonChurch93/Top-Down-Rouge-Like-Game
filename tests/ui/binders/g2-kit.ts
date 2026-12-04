@@ -29,8 +29,8 @@ export const G2_WALK_TOOK_MS = {
   /** settings: the forced Screen shake row on every file that has a sibling. */
   shakeForcedRow: 1_676,
 } as const;
-/** The time limit of a walk, in ms, for the last argument of its `it`: its measured time, as many times over as tests/ui/fit/patience.ts gives its own. */
-export const g2Patience = (walk: keyof typeof G2_WALK_TOOK_MS): number => G2_WALK_TOOK_MS[walk] * TIMES_OVER;
+/** The time limit of a walk, in ms, for the last argument of its `it`: its measured time, as many times over as tests/ui/fit/patience.ts gives its own, and never under the limit of a test that reads files (G2_READS_FILES_MS below). */
+export const g2Patience = (walk: keyof typeof G2_WALK_TOOK_MS): number => Math.max(G2_READS_FILES_MS, G2_WALK_TOOK_MS[walk] * TIMES_OVER);
 
 /**
  * The time limit, in ms, of a test that reads a carried or a laid file from the disk and no more (the lead's rule

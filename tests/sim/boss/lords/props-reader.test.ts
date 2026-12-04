@@ -1,11 +1,18 @@
 // The reader of a lord's props by the fight alone (the scene's NEED, the mapper's O773: "A reader of the
 // props that takes the fight alone and allocates nothing"): `lordProps` of src/sim/boss/lords/index. It hands
 // the fight's own list, the one `lordView` hands as `props`, and builds nothing. Lands 1 to 4, every phase.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { BossFight } from '../../../../src/sim/contract/index';
 import { hasLord, lordProps, lordView } from '../../../../src/sim/boss/lords/index';
 import { PHARAOH_LAND, SEAM } from '../../../../src/sim/boss/lords/pharaoh';
 import { enter, kit, lordBody, lordFixture, own, tick, toPhase, warn } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LANDS = [1, 2, 3, 4].filter((land) => hasLord(land));
 /** The ticks ridden in each phase: a length of the test, long enough for a loop of its cards; no number of the game. */

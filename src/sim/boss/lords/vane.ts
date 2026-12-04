@@ -3,6 +3,7 @@
 // V6 To the Gate a call of two Battering Rammers; V3 Pike Wall is his alone and is written here.
 // His order (I: V1, V1, V2. II: V3, V6, V2. III: V5, V2, V4), his fallback (V2), his signature (V4), his mount
 // and the land he opens are read from his section of the plan (numbers.ts, lordSection).
+import { wholeOf } from '../../contract/index';
 import type { Ctx } from '../../contract/index';
 import { classOf, gateCallCard, nameOf, runCard, sweepCard, thrustCard, timesOf } from './cards';
 import { laid, layLane, moment, sinkProps, spend, standProp } from './frame';
@@ -65,7 +66,7 @@ function pikeWall(code: string, heading: string): LordCard {
       // off, at the recovery's end or by a gate, a death or a Rise again: frame.ts, sinkProps).
       const until = c.own.until + c.ctx.ticks(recoveryS);
       for (const h of laid(c)) {
-        standProp(c, { card: code, kind: 'pikes', shape: ownShape(h.shape), from: c.state.clock.tick, until, solid: true, sinks: 'propsSink' });
+        standProp(c, { card: code, kind: 'pikes', shape: ownShape(wholeOf(h.shape)), from: c.state.clock.tick, until, solid: true, sinks: 'propsSink' });
         spend(c, h);
       }
       moment(c.ctx, c.body, 'propsRise');

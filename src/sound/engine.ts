@@ -9,6 +9,7 @@
 //
 // The engine names no window: the app hands it the maker of the audio context, a test hands it a fake.
 import { musicList, settingNumber } from '../data/index';
+import { isCut } from './cuts';
 import { Loops, isLoop } from './loops';
 
 /** The faces of Web Audio the engine uses. An AudioContext, a GainNode and an AudioBufferSourceNode fit them. */
@@ -22,6 +23,11 @@ export interface SourceLike {
   connect(to: unknown): unknown;
   start(): void;
   stop(): void;
+  /**
+   * The browser calls it when the voice has played out or was stopped (an AudioBufferSourceNode has it). The
+   * engine sets it on the voice of a cue a moment can cut short, and reads no clock to know the voice is over.
+   */
+  onended?: ((event: never) => unknown) | null;
 }
 export interface ContextLike {
   readonly state: string;
@@ -68,6 +74,8 @@ export class SoundEngine {
   private readonly buffers = new Map<string, unknown>();
   private readonly covers = new Set<string>();
   private readonly loops = new Loops<SourceLike>();
+  /** The voices that sound of each cue played once that a moment can cut short (src/sound/cuts.ts), oldest first. */
+  private readonly shots = new Map<string, SourceLike[]>();
   private levels: SoundLevels;
 
   constructor(private readonly makeContext: () => ContextLike, levels: SoundLevels = planLevels()) {
@@ -189,7 +197,37 @@ export class SoundEngine {
       return this.fill().includes(cue);
     }
     if (this.covered) return false;
-    return this.voice(cue, false) !== null;
+    const voice = this.voice(cue, false);
+    if (voice !== null && isCut(cue)) this.keep(cue, voice);
+    return voice !== null;
+  }
+
+  /** The voice of a cue a moment can cut short is kept until it has played out (the browser says so) or is cut. */
+  private keep(cue: string, voice: SourceLike): void {
+    const list = this.shots.get(cue) ?? [];
+    this.shots.set(cue, list);
+    list.push(voice);
+    voice.onended = () => {
+      const at = list.indexOf(voice);
+      if (at >= 0) list.splice(at, 1);
+    };
+  }
+
+  /**
+   * A cue played once is cut short (the bud is crushed while it creaks, the bell strikes over the suction): one
+   * voice of it stops. What cuts each such cue is src/sound/cuts.json. With no voice of it sounding (no file,
+   * no tap, a cover, a voice that played out) nothing stops.
+   */
+  // PICK (game-plan/sound/cues.tsv l.614, B302, "stopped at once if the bud is crushed"; the moment that tells the
+  // crush, bossBeat B303, carries no word of which bud): of several voices of one cue that sound at once, a cut
+  // stops the oldest, one voice a cut. To undo: this method's one line, when a moment names its bud.
+  cut(cue: string): void {
+    this.shots.get(cue)?.shift()?.stop();
+  }
+
+  /** How many voices of a cue a moment can cut short sound now. */
+  shotsOf(cue: string): number {
+    return this.shots.get(cue)?.length ?? 0;
   }
 
   /**
@@ -200,9 +238,13 @@ export class SoundEngine {
     this.loops.end(cue);
   }
 
-  /** The moves of one moment (SoundCounter.eventMoves): the loops that end stop, then the cues fire. */
-  hear(moves: { end: readonly string[]; fire: readonly string[] }): void {
+  /**
+   * The moves of one moment (SoundCounter.eventMoves): the loops that end stop and the cues cut short lose a
+   * voice, then the cues fire.
+   */
+  hear(moves: { end: readonly string[]; cut?: readonly string[]; fire: readonly string[] }): void {
     for (const cue of moves.end) this.stop(cue);
+    for (const cue of moves.cut ?? []) this.cut(cue);
     for (const cue of moves.fire) this.fire(cue);
   }
 

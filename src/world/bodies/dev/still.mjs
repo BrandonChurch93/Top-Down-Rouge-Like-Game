@@ -33,6 +33,15 @@
 //   --cross                as --meet, and with the elite of --part he stands through its tell, rides off along the
 //                          line from it through its strike and stands through its recovery, so that a pair that is
 //                          cut in twice finds him in range for its second cut (ENEMIES-behaviours.md l.141, l.147)
+//   --rim <folder>         instead of the stills: each elite alone at the window's px a L, its rim as built and as the page
+//                          lays it at --thin <gold px>,<dark px> (the lead's mail of Dec 4, 2026, 3:36 AM MT, 3), on the
+//                          page's flat ground and on the floors of <folder>/floors.json (body-common/rim-proof.py
+//                          makes them); the veteran's ring too; RIM.json says each strip
+//   --ring                 with --rim: on the floors the veteran's ring as built beside the letter's (laid by the page), and
+//                          where <folder>/floors.json names `<window>@zoom`, the veteran at the px a L of a ring's zoom
+//   --floor                instead of the stills: the game's own window at the run's first tick, a window a file (FLOOR.json)
+//   --floor painted        the same with the game's own painted floor named too (bodiesDev.floorOn: `paintFloors` of
+//                          src/world/floors, as the app's install names it): floor-painted-<window>.png, FLOOR-PAINTED.json
 //   --frozen 100           instead of the stills: the run from its start with the starter that chills (--starter, the
 //                          Longbow where none is given), the page's rider kept alive (--meet: the meeting rider); ride to that second, then on to
 //                          the first painted body the rules hold frozen well inside the view: a still with the painter on
@@ -93,6 +102,9 @@ const facts = [];
 const deaths = [];
 const acts = [];
 const frozen = [];
+const rims = [];
+const floorStills = [];
+const probes = [];
 const save = (file, url) => { const bytes = pngBytes(url); writeFileSync(at(file), bytes); return createHash('sha256').update(bytes).digest('hex'); };
 
 try {
@@ -122,8 +134,71 @@ try {
       // which second shows the crowd: the boars in the view at each second named, and nothing else
       for (const sec of a.probe.split(',').map(Number)) {
         const p = await page.evaluate(([x]) => window.bodiesDev.rideTo(x), [sec]);
-        console.log(`bodies still: ${name}: ${p.clockS.toFixed(0)} s (${p.end}): bodies ${p.enemies}; ${Object.entries(p.painted).map(([id, n]) => `${id} ${n.all}, in the view ${n.inView}`).join('; ')}; of those in the view ${p.heading.right} move to the right and ${p.heading.left} to the left; elites in the view ${p.elitesInView.length}`);
+        probes.push({ window: name, asked: sec, clockS: p.clockS, tick: p.tick, end: p.end, enemies: p.enemies, elitesInView: p.elitesInView.length, pxPerL: p.pxPerL, basePxPerL: p.basePxPerL, zoom: p.zoom });
+        console.log(`bodies still: ${name}: ${p.clockS.toFixed(0)} s (${p.end}): bodies ${p.enemies}; ${Object.entries(p.painted).map(([id, n]) => `${id} ${n.all}, in the view ${n.inView}`).join('; ')}; of those in the view ${p.heading.right} move to the right and ${p.heading.left} to the left; elites in the view ${p.elitesInView.length}; ${p.pxPerL.toFixed(2)} px a L, zoom ${p.zoom.toFixed(3)}`);
       }
+      await context.close();
+      continue;
+    }
+    if (a.floor !== undefined) {
+      // The level's own floor: the game's own window at the run's first tick, painter on (land 1's ground as
+      // the scene draws it), for the proofs that set a body on the floor of the built level (FLOOR.json).
+      const painted = a.floor === 'painted';
+      const cam = await page.evaluate((on) => { if (on) window.bodiesDev.floorOn(); const got = window.bodiesDev.rideTo(0); window.bodiesDev.paint('on'); return got; }, painted);
+      const url = await page.evaluate(() => window.bodiesDev.png(0));
+      const file = `${OUT}/floor-${painted ? 'painted-' : ''}${name}.${STILL_KIND}`;
+      floorStills.push({ file, window: name, width, height, capRow: row, tick: cam.tick, enemies: cam.enemies, pxPerL: cam.pxPerL, basePxPerL: cam.basePxPerL, zoom: cam.zoom, sha256: save(file, url) });
+      console.log(`bodies still: ${name}: the level's floor at tick ${cam.tick}, ${cam.enemies} bodies, ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
+      if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
+      await context.close();
+      continue;
+    }
+    if (typeof a.rim === 'string') {
+      // The elite rim as built beside a rim of other widths (--thin gold,dark in device px), each elite alone at
+      // this window's px a L, by the page's hand: the game's painter draws, the page's sink moves its lines
+      // (dev.ts, Relay). On the page's flat ground and without the shadow for the measures (the built rim, the body bare, the gold
+      // alone; the veteran's ring as built and by the letter's widths laid by the page, each with its dark line
+      // hidden), and on the floors named by --rim <folder>/floors.json for the sheet.
+      const floors = JSON.parse(readFileSync(at(`${a.rim}/floors.json`), 'utf8'));
+      const [thinGold, thinDark] = String(a.thin ?? '').split(',').map(Number);
+      if (!(thinGold >= 0) || !(thinDark >= 0)) throw new Error('--rim needs --thin <gold px>,<dark px>');
+      const win = { widthPx: width, heightPx: height, capRow: row };
+      const cam = await page.evaluate(() => window.bodiesDev.rideTo(0));
+      const all = (await page.evaluate(() => window.bodiesDev.bodies)).filter((b) => b.elite);
+      // the veteran's ring by the letter of LR202 (width over the phone's, rounded up), built nowhere since
+      // BUILD-46, 12 (b): the page lays the ring's lines out to the letter's widths (dev.ts, letterRing)
+      const letter = await page.evaluate((w) => window.bodiesDev.letterRing(w), width);
+      const KINDS = [
+        ['built', false, win, null], ['bare', false, win, ['off', 'off']], ['gold', false, win, ['in', 'own']],
+        ['thin', false, win, [thinGold + thinDark, thinGold]], ['thin-gold', false, win, [thinGold, thinGold]],
+        ['veteran', true, win, null], ['veteran-light', true, win, ['in', 'own', 'own', 'own']],
+        ['veteran-letter', true, win, letter.relay], ['veteran-letter-light', true, win, letter.lightAlone],
+      ];
+      for (const { id, part } of all) {
+        const short = part.replace(/^body-[a-z0-9]+-/, '');
+        // `far`: the strip at the px a L of a zoom of the rules' camera other than this ride's (a fight's ring), the window's own px a L over it
+        const one = async (kind, veteran, w, relay, floor, far = null) => {
+          const set = far ? floors[`${name}@zoom`] : floors[name];
+          const pxPerL = far ? cam.basePxPerL / far : cam.pxPerL;
+          const more = { ...(relay ? { relay } : {}), ...(floor ? {} : { noShadow: true }), ...(floor ? { floor: `data:image/png;base64,${readFileSync(at(set[floor].file)).toString('base64')}` } : {}) };
+          const st = await page.evaluate(([px, g, b, v, ww, m]) => window.bodiesDev.strip([{ idle: 0 }], px, 1, g, 1, b, v, ww, m), [pxPerL, GROUND, part, veteran, w, more]);
+          const file = `${OUT}/rim-${name}-${short}-${far ? 'zoomed-' : ''}${floor ? `${floor}-` : ''}${kind}.${STILL_KIND}`;
+          rims.push({ file, window: name, width: st.width, height: st.height, windowWidthPx: width, windowHeightPx: height, capRow: row, body: id, part, kind, floor: floor ?? null, ground: floor ? null : GROUND, relay, hands: w, moved: st.moved, frames: st.frames, pxPerL, basePxPerL: cam.basePxPerL, zoom: far ?? cam.zoom, zoomed: Boolean(far), sha256: save(file, st.url) });
+        };
+        for (const [kind, veteran, w, relay] of KINDS) await one(kind, veteran, w, relay, null);
+        // on the floors: the rim as built beside the page's thin rim; with --ring, the veteran's ring as built beside the letter's
+        const ON_FLOOR = a.ring !== undefined ? [['veteran', true, null], ['veteran-letter', true, letter.relay]] : [['built', false, null], ['thin', false, [thinGold + thinDark, thinGold]]];
+        for (const floor of Object.keys(floors[name])) for (const [kind, veteran, relay] of ON_FLOOR) await one(kind, veteran, win, relay, floor);
+        // with --ring, where the folder names this window's floors at a ring's zoom: the body at the px a L of the
+        // most the rules' camera zooms out (the page's strip, not a still of a fight), for the measure and on the floors
+        if (a.ring !== undefined && floors[`${name}@zoom`]) {
+          const most = await page.evaluate(() => window.bodiesDev.mostZoom());
+          for (const [kind, veteran, w, relay] of KINDS.filter(([k]) => !k.startsWith('thin') && !k.startsWith('veteran-letter'))) await one(kind, veteran, w, relay, null, most);
+          for (const floor of Object.keys(floors[`${name}@zoom`])) await one('veteran', true, win, null, floor, most);
+        }
+      }
+      console.log(`bodies still: ${name}: ${rims.filter((r) => r.window === name).length} strips of the rim at ${cam.pxPerL.toFixed(2)} px a L, zoom ${cam.zoom}`);
+      if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
       await context.close();
       continue;
     }
@@ -152,7 +227,7 @@ try {
         for (const mode of ['on', 'off']) {
           const shot = await page.evaluate(([m, id]) => { window.bodiesDev.paint('on'); window.bodiesDev.show(0); const at = window.bodiesDev.where(id); window.bodiesDev.paint(m); const url = window.bodiesDev.png(0); const laid = m === 'off' ? null : window.bodiesDev.laid(); window.bodiesDev.paint('on'); return { url, laid, at }; }, [mode, found.id]);
           const file = `${OUT}/frozen-${name}-${mode}.${STILL_KIND}`;
-          frozen.push({ file, window: name, width, height, capRow, seed, starter, rider: MEET ? 'meet' : 'round', keptAlive: true, tick: found.tick, clockS: found.clockS, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, frozenUntilTick: found.until, frozenInView: found.frozenInView, at: shot.at, pxPerL: found.pxPerL, laid: shot.laid, sha256: save(file, shot.url) });
+          frozen.push({ file, window: name, width, height, capRow, seed, starter, rider: MEET ? 'meet' : 'round', keptAlive: true, tick: found.tick, clockS: found.clockS, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, frozenUntilTick: found.until, frozenInView: found.frozenInView, at: shot.at, pxPerL: shot.at ? shot.at.pxPerL : null, basePxPerL: shot.at ? shot.at.basePxPerL : null, zoom: shot.at ? shot.at.zoom : null, laid: shot.laid, sha256: save(file, shot.url) });
         }
         console.log(`bodies still: ${name}: the rules hold ${found.part} (${found.form}, id ${found.id}) frozen at tick ${found.tick} (to tick ${found.until}); ${found.frozenInView} frozen in the view; ${found.pxPerL.toFixed(2)} px a L`);
       }
@@ -170,14 +245,15 @@ try {
           frozen.push({ file, window: name, body: id, part, elite, width: st.width, height: st.height, pxPerL, zoom, strip: 'ice', moments, frames: st.frames, shapes: st.shapes, sha256: save(file, st.url) });
         }
         if (!elite) continue;
-        // the veteran ring: as the window hands itself after the ruling (width, height, row), and by the width
-        // alone as before it (the letter of LR202)
+        // the veteran ring: as built (the rim's own widths in every window: BUILD-46, 12 (b)), and by the
+        // letter of LR202 (the width over the phone's, rounded up), which is built nowhere: laid by the page
         const vet = [{ walk }, { walk: walk + clips.move / 2 }];
-        for (const [label, w] of [['ruled', win], ['letter', width]]) {
+        const letter = await page.evaluate((w) => window.bodiesDev.letterRing(w), width);
+        for (const [label, relay] of [['ruled', null], ['letter', letter.relay]]) {
           for (const zoom of [1, 4]) {
-            const st = await page.evaluate(([m, px, z, g, b, ww]) => window.bodiesDev.strip(m, px, z, g, 1, b, true, ww), [vet, pxPerL, zoom, GROUND, part, w]);
+            const st = await page.evaluate(([m, px, z, g, b, ww, more]) => window.bodiesDev.strip(m, px, z, g, 1, b, true, ww, more), [vet, pxPerL, zoom, GROUND, part, win, relay ? { relay } : {}]);
             const file = `${OUT}/strip-${name}-${short}-ring-${label}-${zoom}x.${STILL_KIND}`;
-            frozen.push({ file, window: name, body: id, part, elite, veteran: true, hands: w, width: st.width, height: st.height, pxPerL, zoom, strip: `ring-${label}`, moments: vet, frames: st.frames, sha256: save(file, st.url) });
+            frozen.push({ file, window: name, body: id, part, elite, veteran: true, hands: win, relay, letterPx: { light: letter.lightPx, dark: letter.darkPx }, moved: st.moved, width: st.width, height: st.height, pxPerL, zoom, strip: `ring-${label}`, moments: vet, frames: st.frames, sha256: save(file, st.url) });
           }
         }
       }
@@ -203,7 +279,7 @@ try {
         for (const mode of k === 0 ? ['off', 'on'] : ['on']) {
           const shot = await page.evaluate(([t, h, m, id]) => { window.bodiesDev.rideTo((t - 0.5) / h); window.bodiesDev.paint(m); window.bodiesDev.show(0); const url = window.bodiesDev.png(0); const laid = m === 'off' ? null : window.bodiesDev.laid(); window.bodiesDev.paint('on'); window.bodiesDev.show(0); return { url, laid, at: window.bodiesDev.where(id) }; }, [tick, hz, mode, first.id]);
           const file = `${OUT}/death-${name}-${k + 1}-${mode}.${STILL_KIND}`;
-          deaths.push({ file, window: name, width, height, capRow: row, seed, tick, clockS: tick / hz, key: k + 1, painter: mode, body: first.look, form: first.form, part: first.part, id: first.id, deadAtTick: first.tick - first.into, clipTicks: first.of, at: shot.at, pxPerL: first.pxPerL, livingNear: first.livingNear, laid: shot.laid, sha256: save(file, shot.url) });
+          deaths.push({ file, window: name, width, height, capRow: row, seed, tick, clockS: tick / hz, key: k + 1, painter: mode, body: first.look, form: first.form, part: first.part, id: first.id, deadAtTick: first.tick - first.into, clipTicks: first.of, at: shot.at, pxPerL: shot.at ? shot.at.pxPerL : null, basePxPerL: shot.at ? shot.at.basePxPerL : null, zoom: shot.at ? shot.at.zoom : null, livingNear: first.livingNear, laid: shot.laid, sha256: save(file, shot.url) });
         }
       }
       console.log(`bodies still: ${name}: a death of ${first.part} (${first.form}, id ${first.id}) from tick ${first.tick - first.into}, ${first.of} ticks long; stills at ticks ${Array.from({ length: keys }, (_, k) => k).map((k) => first.tick + Math.round(k * third)).join(', ')}; ${first.x.toFixed(2)}, ${first.y.toFixed(2)} L from the view's middle; ${first.pxPerL.toFixed(2)} px a L`);
@@ -235,10 +311,11 @@ try {
           const shot = await page.evaluate(([t, h, mo, id]) => { const rode = window.bodiesDev.rideTo((t - 0.5) / h); window.bodiesDev.paint(mo); window.bodiesDev.show(0); const url = window.bodiesDev.png(0); window.bodiesDev.paint('on'); window.bodiesDev.show(0); return { url, tick: rode.tick, at: window.bodiesDev.where(id) }; }, [m.tick, hz, mode, found.id]);
           const file = `${OUT}/act-${name}-${String(k + 1).padStart(2, '0')}-cut${m.cut + 1}-${m.state}-${m.at}-${mode}.${STILL_KIND}`;
           if (shot.tick !== m.tick || !shot.at) { failed = true; console.error(`bodies still: ${name}: tick ${m.tick} was not shown (the run stood at ${shot.tick}; the body ${shot.at ? 'was' : 'was not'} handed to its painter)`); }
+          // the scale is the view's at THIS still's tick (where), never the ride's start: the rules' camera zooms in a ring
           // the painter must be handed the state the rules were in, and lay a key of that state's clip
           const clip = { tell: 'windup', strike: 'strike', recover: 'recovery' }[m.state];
           if (mode === 'on' && shot.at && (shot.at.state !== m.state || !shot.at.key.startsWith(`${clip}-`))) { failed = true; console.error(`bodies still: ${name}: tick ${m.tick}: the rules say ${m.state}, the scene handed "${shot.at.state}", the painter laid "${shot.at.key}"`); }
-          acts.push({ file, window: name, width, height, capRow: row, seed, tick: m.tick, clockS: m.tick / hz, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, card: found.card, cut: m.cut + 1, state: m.state, at: m.at, since: m.since, until: m.until, handed: shot.at, pxPerL: start.pxPerL, sha256: save(file, shot.url) });
+          acts.push({ file, window: name, width, height, capRow: row, seed, tick: m.tick, clockS: m.tick / hz, painter: mode, body: found.look, form: found.form, part: found.part, id: found.id, card: found.card, cut: m.cut + 1, state: m.state, at: m.at, since: m.since, until: m.until, handed: shot.at, pxPerL: shot.at ? shot.at.pxPerL : null, basePxPerL: shot.at ? shot.at.basePxPerL : null, zoom: shot.at ? shot.at.zoom : null, sha256: save(file, shot.url) });
         }
       }
       if (errors.length) { failed = true; console.error(`bodies still: errors of the page at ${name}: ${errors.join(' | ')}`); }
@@ -257,7 +334,7 @@ try {
       }, [mode]);
       const file = `${OUT}/level-${name}-${mode}.${STILL_KIND}`;
       const sha256 = save(file, shot.url);
-      facts.push({ file, window: name, width, height, capRow: row, seed, clockS: got.clockS, tick: got.tick, bodies: got.enemies, boars: got.boars, boarsInView: got.boarsInView, painted: got.painted, standIns: shot.counts.standIns, pxPerL: got.pxPerL, painter: mode, parts: shot.counts.parts, pictures: shot.counts.pictures, boarsPainted: Object.values(shot.asked)[0], paintedAsked: shot.asked, heading: got.heading, elitesInView: got.elitesInView, laid: shot.laid, sha256 });
+      facts.push({ file, window: name, width, height, capRow: row, seed, clockS: got.clockS, tick: got.tick, bodies: got.enemies, boars: got.boars, boarsInView: got.boarsInView, painted: got.painted, standIns: shot.counts.standIns, pxPerL: got.pxPerL, basePxPerL: got.basePxPerL, zoom: got.zoom, painter: mode, parts: shot.counts.parts, pictures: shot.counts.pictures, boarsPainted: Object.values(shot.asked)[0], paintedAsked: shot.asked, heading: got.heading, elitesInView: got.elitesInView, laid: shot.laid, sha256 });
       console.log(`bodies still: ${file}  ${width}x${height}  ${got.clockS.toFixed(2)} s, bodies ${got.enemies}, in the view ${Object.entries(got.painted).map(([id, n]) => `${id} ${n.inView}`).join(', ')}; ${got.pxPerL.toFixed(2)} px a L; painter ${mode}: parts ${shot.counts.parts}, pictures ${shot.counts.pictures}, stand-ins flagged ${shot.counts.standIns}, painters asked ${Object.entries(shot.asked).map(([id, n]) => `${id} ${n}`).join(', ')}${shot.laid ? `; handed ${shot.laid.bodies} (${shot.laid.dead} dead, ${shot.laid.elites} elites): ${shot.laid.right} look right, ${shot.laid.left} left; of the living ${shot.laid.withHeading} look the way they move, ${shot.laid.against} against, ${shot.laid.still} stand; breaks of the ground's order ${shot.laid.orderBreaks}` : ''}`);
     }
     // The strips of each body alone, at this window's pixels a L: 100 percent and 400 percent.
@@ -299,7 +376,7 @@ try {
         }
       }
     }
-    // the veteran ring (LR202) round each elite: the walk again, as a veteran, the ring's lines at this window's width
+    // the veteran ring (LR202; BUILD-46, 12 (b)) round each elite: the walk again, as a veteran, the ring's lines the rim's own widths in every window
     for (const { id, part, elite, clips } of bodies) {
       if (!elite) continue;
       const short = part.replace(/^body-[a-z0-9]+-/, '');
@@ -332,7 +409,10 @@ try {
     await context.close();
   }
   const pack = JSON.parse(readFileSync(at(`${OUT}/pack/la1/pack.json`), 'utf8'));
-  if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');
+  if (typeof a.probe === 'string') writeFileSync(at(`${OUT}/PROBE.json`), JSON.stringify({ browser: version, drawing, seed, rider: RIDER, keptAlive: MEET, seconds: probes }, null, 2) + '\n');
+  else if (a.floor !== undefined) writeFileSync(at(`${OUT}/FLOOR${a.floor === 'painted' ? '-PAINTED' : ''}.json`), JSON.stringify({ browser: version, drawing, seed, painted: a.floor === 'painted', stills: floorStills }, null, 2) + '\n');
+  else if (typeof a.rim === 'string') writeFileSync(at(`${OUT}/RIM.json`), JSON.stringify({ browser: version, drawing, thin: String(a.thin), floors: `${a.rim}/floors.json`, packPxPerL: pack.pxPerL, stills: rims }, null, 2) + '\n');
+  else if (typeof a.frozen === 'string') writeFileSync(at(`${OUT}/FROZEN.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.frozen), packPxPerL: pack.pxPerL, stills: frozen }, null, 2) + '\n');
   else if (typeof a.act === 'string') writeFileSync(at(`${OUT}/ACT.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.act), rider: RIDER, keptAlive: MEET, packPxPerL: pack.pxPerL, stills: acts }, null, 2) + '\n');
   else if (typeof a.death === 'string') writeFileSync(at(`${OUT}/DEATH.json`), JSON.stringify({ browser: version, drawing, seed, from: Number(a.death), packPxPerL: pack.pxPerL, stills: deaths }, null, 2) + '\n');
   else if (typeof a.probe !== 'string') writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ browser: version, drawing, seed, second, packPxPerL: pack.pxPerL, stills: facts }, null, 2) + '\n');

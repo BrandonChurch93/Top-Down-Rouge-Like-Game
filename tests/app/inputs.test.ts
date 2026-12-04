@@ -1,5 +1,6 @@
 // The three inputs: the keyboard, a controller and touch give the SAME input events of the rules for the
 // same move. Each test plays one move three times, once by each device, and compares what the run recorded.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { Focus, takeIntent } from '../../src/app/inputs/intents';
 import type { Intent } from '../../src/app/inputs/intents';
@@ -12,6 +13,9 @@ import { settingNumber, settingWord } from '../../src/data/index';
 import { STEER_GRID } from '../../src/sim/index';
 import type { Core } from '../../src/app/core';
 import { composed, makeCore, toHand } from './helpers';
+/** The screens a ride stands on with nothing over it: the HUD, and the ride's lesson on a page that has not shown it out (src/ui/flow.ts, lessonStands). */
+const RIDING = ['hud', 'teach_captions'];
+
 
 const PER_CENT = 100; // a unit
 const pad = (buttons: number[] = [], axes: [number, number] = [0, 0]): PadLike => {
@@ -150,7 +154,7 @@ describe('Pause: the three devices give the same input events', () => {
       expect(core.screen()).toEqual({ id: 'pause', moment: 'pause_build' });
       close(core, focus);
       const out = recorded(core);
-      expect(core.screen().id).toBe('hud');
+      expect(RIDING).toContain(core.screen().id);
       return out;
     };
     const key = run((c, f) => take(c, f, keyIntent('Escape', 'ride')), (c, f) => take(c, f, keyIntent('Escape', 'page')));

@@ -3,10 +3,18 @@
 // so a frozen opening is longer by the hold; during a tell or a strike the attack's timing does not change.
 // The weapons write the freeze in Enemy.stunUntil. Each case is a pair of fights driven the same way, one
 // of them frozen: the expected ticks are read from the fight that was not.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bossBody, bossFixture, enter, events, hookMeasure, own, rideRound, tick, until, untilPhase } from './helpers';
 import type { BossFixture } from './helpers';
 import type { BossPhase } from '../../../src/sim/boss/index';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 /** The freeze of the tests: the time a Freeze holds a boss, as the weapons would give it. */
 function freezeTicks(f: BossFixture): number {
