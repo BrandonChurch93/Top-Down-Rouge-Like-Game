@@ -1,5 +1,98 @@
 # Reports of /root/scaffold_builder (newest on top)
 
+## SIGNS B: the first two of the six cards (Slag-Fused Groove, Trample the Buds), and the whole run on the rows (2026-12-03 9:21 PM MT)
+
+### The whole run on the rows and the cloud pair (before t36 lands)
+MEASURED, `nice -n 15 npm test` on `agent/signs-b` e958970bde506404f3c6e0b38e16f0d2674ae5db (the tree of 7ac8b716
+and the report), started 8:56:53 PM MT, 1,226.66 s: 747 files: 745 passed, 2 failed; 11,399 tests: 11,337
+passed, 2 failed, 1 expected fail, 51 skipped, 8 todo.
+The two reds are TIME-LIMIT reds, neither file mine, each run again alone (the lead's rule of 7:43 PM MT):
+- tests/sim/boss/lords/archon-cards.test.ts, "R3 Procession of Blades > where the nearer axis ...": 5,053 ms in
+  the whole run (limit 5,000 ms; my cards' single-file runs rode beside it), 3,948 ms alone: GREEN alone.
+- tests/ui/paint-clip.test.ts, "in every carried file with a window that cuts ...": 5,561 ms in the whole run,
+  2,709 ms alone: GREEN alone.
+This run is NOT the hand-in's: the hand-in is run again over the landed t36.
+
+### The cards: where they live
+Branch `agent/signs-b-mb` (cut at e958970b; the cards alone, no report: one report file, one history, here).
+A `marksman-laN.ts` or `bombardier-laN.ts` is red in the roles' agent's two tests until its hook rev
+(the lead's rule of 8:39 PM MT), so no card is on `agent/signs-b`, and none is listed alone: the sha goes to
+the roles' agent (J2) and the lead.
+- 0b74a2badf6854d4c7cf943294e214c5414240e2: Slag-Fused Groove (LA6 Marksman, the Ruin Arbalester).
+- ed1acd0d3699deba64bfc416fde9718ceb6d8a55: Trample the Buds (LA7 Bombardier, the Spore Duchess); holds 0b74a2ba.
+
+MEASURED on ed1acd0d: tsc exit 0. Focused (`tests/sim/boss tests/engine-math.test.ts tests/no-clock.test.ts
+tests/sound`): 153 files: 151 passed, 2 failed; 2,699 passed, 7 failed, 10 skipped, 8 todo. The 7 reds are
+the hook's and no other: tests/sim/boss/roles-table.test.ts (4: the folder's roles, the list of the not built,
+and one line a file) and tests/sim/boss/roles-wired.test.ts (3: the watch list, and one line a file). I touch
+neither, nor roles.ts, nor tests/sound/owed.json. NOT MEASURED: a whole `npm test` over ed1acd0d (the hook rev's).
+
+### Card 1: Slag-Fused Groove (LA6-ashen-citadel.md l.53 to l.59)
+`src/sim/boss/marksman-la6.ts` (175 lines), `tests/sim/boss/marksman-la6.test.ts` (15 tests, red first: "Cannot
+find module"). Maker `slagFusedGroove()` (no frame). Exports `SLAG_GROOVE_KEY` ('marksman.la6'),
+`slagGrooveOwn(fight)` (`wedge`, `inside`, `spent`, `jams`, `jammed`), `grooveOf(fight)` ('cold' | 'glow' |
+'flare' | 'fused', for the picture).
+- Sees: at the first Cinder Bead line the wedge of `arbalester.overheat_arc_deg`, a neutral mark beside the
+  kit's own line (seam `lines`, `also` with class null: no hazard); the role keeps it to the recovery.
+- Happens: every line of the card's count locked down the wedge: at `recovers` he stands open for
+  `arbalester.slag_jam_open_s` in the recovery's place, once a loop (`spent`, cleared at the joint of a loop's
+  start).
+- Never: `lines` hands the kit's line back as it came; the test holds the lines letter for letter against the
+  plain role in the same ride.
+- M9: it lays NO ground mark (0 for the M9 line of land 6's Marksman).
+- Sound: B254 ("sizzling cinder flash") through sayMoment on the tick the groove fuses.
+PICKS: (1) marksman-la6.ts l.116: the wedge starts where the first line leaves the bow and reaches as far as
+that line (it ends at the first wall on its bearing); the card names no reach (BALANCE-feel.md l.371, PR17-2,
+"from first shot origin to ring wall"). (2) l.134: a line is "inside" when its bearing is no more than half the
+arc from the first line's, the side counted (ENEMIES-bosses.md l.861 "stack three shots one bearing").
+RED CONTROLS (each a mutation of the file, MEASURED): once-a-loop off (1 red), the wedge twice as wide (5), a
+line outside forgotten (2), the wedge a Graze (11), no flash (1), the wedge off its bearing (1).
+
+### Card 2: Trample the Buds (LA7-gloaming-glade.md l.108 to l.115)
+`src/sim/boss/bombardier-la7.ts` (238 lines), `tests/sim/boss/bombardier-la7.test.ts` (21 tests, red first:
+"Cannot find module"). Maker `trampleTheBuds(frame)`: IT TAKES THE FRAME (a bud that grows is a helper,
+Frame.helper; the roles' agent's word of 8:59 PM MT). Exports `TRAMPLE_KEY` ('bombardier.la7'),
+`trampleOwn(fight)` (`buds`, `lobs`, `open`, `owed`, `crushed`, `grew`, `withered`, `wilts`, `wilted`),
+`budsOf(fight, tick)` (place, circle, share grown: for the picture; the bud and its circle are no marks of the
+contract).
+- Sees: seam `burst`, a Cap Lob ring that did not hit: a bud at its middle, born on the tick the ring's strike
+  is over, growing `duchess.bud_grow_s`.
+- Happens: seam `tick`: crushed inside `duchess.trample_L`; else, its seconds over, the land's Sapper by
+  Frame.helper where the helpers alive are under `bombardierKit(...).helperCap`, withered at the cap. Every bud
+  of one Cap Lob crushed and at least the least count: seam `beat` at the joint `rest` lays the wilt `instead`,
+  and `beatTick` makes it the open stand of `duchess.wilt_open_s` from its first tick (MEASURED: open for
+  exactly those ticks, then what the rest came before, on the plain role's own tick).
+- Never: crushing is judged before growing (no bud grows under the knight); only `attack === 'lob'` buds.
+- M9: it lays NO ground mark (0 for the M9 line of land 7's Bombardier).
+- Sounds: B302 `bud_creak_grow` on the tick a bud is born, B303 `bud_crush_puff` on the tick it is crushed,
+  B305 `duchess_wilt_sigh` on the wilt's first tick, each through sayMoment.
+WAITS: "(at least two)" (l.110) has no name in the data. Asked of the data's agent for DV31 as
+`duchess.wilt_buds_min`; read `namedOrNull` (bombardier-la7.ts, `LEAST`): until the data names it THE WILT IS
+OFF, no stand-in typed. Every test names it for its own fixture's data, so the tests stand before and after.
+FACT for the fight as it is played: the role calls its three Swarmers at each loop's start, which is its cap
+(MEASURED in the fixture: 3 alive of 3), so a bud grows into a Sapper only where the knight has slain one.
+PICKS: (1) bombardier-la7.ts l.176: the knight rides over a bud when his middle is inside its circle, the rim
+counted. (2) l.181: a bud also withers where the frame has no body or no place for it.
+NOT BUILT, named: B302's cue reads "stopped at once if the bud is crushed": the stop of a sound is the sound
+agent's (B303 is said on that tick; `trampleOwn(fight).buds` holds what still grows).
+RED CONTROLS (MEASURED): a ring that caught him buds (2 red), every ring buds (1), half the circle (1), no cap
+(1), any bud crushed wilts (3), no least count (1), the wilt at any joint (1), the wilt again and again (2), a
+bud grows a tick late (2), no puff (1), the beat not made a stand (1), the wilt a tick long (1).
+
+### What the other four wait on (STATED from the mails of 8:59 PM to 9:09 PM MT)
+- LA8 Marksman, Fixed Angles: the roles' agent's `before` with `waitS`; the data's `arbiter.bearing_step_deg`
+  and the view `cardOverrides` (the Fan's 180), DV31.
+- LA8 Bombardier, Snag the Chain: the roles' agent's `laid` and a Ground that travels. The haul-back's shape:
+  the lead's word of 9:02 PM MT: I may lay it if it is of a kind the roll lays today (said in one line when I
+  cut it), with one test that the rider's reader and the marks' painter take the same shape; a box waits.
+- LA7 Marksman, Follow Her Through: `Leap.outAt`, `unseen` (the roles' agent); the knight carried and held safe
+  is a door of the contract (routed by the lead to the contract's and the rider's agents): built behind a named
+  stand-in, no move of the knight by my hand. The data's `courtier.arch_mouth_L`, `courtier.arch_pass_s`,
+  `courtier.arch_exit_behind_L`, `courtier.arch_wilt_s` (DV31; the names agreed in one mail, 9:06 PM MT).
+- LA6 Bombardier, Crossfire: the boss agent's door (a part with `ai.shared`, a hit on it down the boss's own
+  path against the boss's bar, the bonus the struck body's alone; his mails of 9:05 PM and 9:09 PM MT, for t38)
+  and the roles' agent's `twin` and `blasted` with `caught`. I build on those, not before.
+
 ## SIGNS B: the OWED rows of OWED 40, the Moth's cloud pair, and the six cards' reading (2026-12-03 8:57 PM MT)
 
 The lead's order of 8:26 PM MT and his rule of 8:39 PM MT. Branch `agent/signs-b`, over the merge 486732fa
