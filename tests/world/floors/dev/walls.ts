@@ -161,10 +161,12 @@ const wallsDev = {
    * The page's camera (see the head of the file): the scene is shown a copy of the state whose view stands
    * where addendum 016, rule 1 holds it at an upper corner (`right`: of the greater x, else of the lesser x). `strip`: true, the
    * hold of rule 1 (the face `camera_wall_overscan_L` under the strip's lower side); false, the hold as the
-   * rules of this tree have it (the face that far inside the window's edge on every side).
+   * rules of this tree have it (the face that far inside the window's edge on every side). `middle`: the
+   * view's middle on the upper wall's middle, where the Courtyard's gate stands (game-plan/BALANCE-feel.md
+   * l.307: "centred on its four walls"), the hold of rule 1 kept across.
    * Gives the places in L and in the picture's pixels as the page laid them: STATED until read from the still.
    */
-  hold(strip: boolean, right = false): { view: { x: number; y: number; w: number; h: number; zoom: number }; pxPerL: number; stripL: number; rowL: number; overscanL: number; depths: Depths; shake: { x: number; y: number; roll: number; amplitudeL: number }; laid: { stripLowerPx: number; rowLowerPx: number; faceTopPx: number; faceLeftPx: number; wallTopShownL: number; wallLeftShownL: number } } {
+  hold(strip: boolean, right = false, middle = false): { view: { x: number; y: number; w: number; h: number; zoom: number }; pxPerL: number; stripL: number; rowL: number; overscanL: number; depths: Depths; shake: { x: number; y: number; roll: number; amplitudeL: number }; laid: { stripLowerPx: number; rowLowerPx: number; faceTopPx: number; faceLeftPx: number; wallTopShownL: number; wallLeftShownL: number } } {
     const sim = need();
     const b = ground();
     const edge = right ? b.x1 : b.x0;
@@ -173,7 +175,7 @@ const wallsDev = {
     const overscanL = settingNumber('camera_wall_overscan_L');
     const stripL = v.base.hudTop * v.zoom;
     const rowL = composedShares().row * v.h;
-    const view = { ...v, base: { ...v.base }, x: right ? edge + overscanL - v.w / 2 : edge - overscanL + v.w / 2, y: b.y0 - overscanL - (strip ? stripL : 0) + v.h / 2 };
+    const view = { ...v, base: { ...v.base }, x: middle && b.x0 !== null && b.x1 !== null ? (b.x0 + b.x1) / 2 : right ? edge + overscanL - v.w / 2 : edge - overscanL + v.w / 2, y: b.y0 - overscanL - (strip ? stripL : 0) + v.h / 2 };
     shown = { ...sim.state, view };
     // The scene takes a view at a tick; shown the same tick again it has no view of the tick before and draws this one whole.
     scene.tick(shown, []);

@@ -10,7 +10,11 @@
 // One wall of the scene's list (a solid of the look the scene names for a map wall: its middle, half its
 // run in x2 or y2, half its depth in `size`) is laid here from its inner face outward:
 //   1. the ground beyond the wall: the floor that already lies there (the ground's row covers the window,
-//      and is listed before the walls), under dusk (WALL_LOOK.beyond): one box darker and cooler than the
+//      and is listed before the walls), and standing in it a few things of the land from the kept floor's
+//      own pack (WALL_LOOK.past: broken pillars, stones, a stump, rubble; the manager's word of
+//      work/manager/BUILD-43.md, 7, point 5: "the kept floor under dusk with things of LA1 standing in it,
+//      from pieces in hand"), each past the wall's own picture, the same in every picture (a hash of the
+//      place along the wall); all of it under dusk (WALL_LOOK.beyond): one box darker and cooler than the
 //      field, and over it a few more, each begun a step farther out from the face, so that the ground falls
 //      into the dusk the farther it lies from the field and its paving and paths are lost there (the lead's
 //      eye of Dec 4, 2026, 2:31 AM MT: "the paving and the worn paths run on under the wall into the dusk,
@@ -95,13 +99,38 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     const hy = along ? item.size : item.y2;
     const left = item.x - hx, right = item.x + hx, top = item.y - hy, bottom = item.y + hy;
 
-    // 1. The ground beyond: one box of dusk over the floor that lies there. A side wall's box ends at the
-    // legal ground's corners (the walls along x run past them and lay the corners' ground).
+    // 1. The ground beyond. A side wall's box ends at the legal ground's corners (the walls along x run past
+    // them and lay the corners' ground).
     const y0 = along ? top : Math.max(top, b.y0 ?? top);
     const y1 = along ? bottom : Math.min(bottom, b.y1 ?? bottom);
     const dusk = WALL_LOOK.beyond;
-    if (y1 > y0) sink.add('box', item.x, (y0 + y1) / 2, right - left, y1 - y0, 0, dusk.colour, dusk.alpha);
     const face = side === 'x0' ? b.x0 : side === 'x1' ? b.x1 : side === 'y0' ? b.y0 : b.y1;
+    const run = frameInfo(name(WALL_FRAMES.run[side]));
+    // The things of the land that stand past the wall, laid first so that the dusk lies over them: each past
+    // the wall's own picture (the part of the run that lies outward of its anchor), its foot toward the field.
+    if (face !== null && y1 > y0) {
+      const p = WALL_LOOK.past;
+      const deep = !run ? 0 : along ? (side === 'y0' ? run.hL * run.ay : run.hL * (1 - run.ay)) : side === 'x0' ? run.wL * run.ax : run.wL * (1 - run.ax);
+      const salt = WALL_LOOK.seamSalt + (side === 'x0' ? 5 : side === 'x1' ? 6 : side === 'y0' ? 7 : 8);
+      const from = along ? left : y0, to = along ? right : y1;
+      const outward = side === 'x0' || side === 'y0' ? -1 : 1;
+      const far = along ? (outward < 0 ? top : bottom) : outward < 0 ? left : right;
+      for (let c = stepsTo(from, 0, p.cellL); c * p.cellL < to; c++) {
+        const h = mix32(mix32(c + Math.imul(salt, 0x9e3779b1)) ^ Math.imul(salt, 0x85ebca6b));
+        if (share8(h, 0) >= p.share) continue;
+        const frame = `${FLOOR_PART}/${p.frames[(h >>> 24) % p.frames.length]!}`;
+        const f = frameInfo(frame);
+        if (!f) continue;
+        const at = (c + share8(h, 8)) * p.cellL;
+        const foot = face + outward * (deep + p.gapL + share8(h, 16) * p.reachL);
+        if (at < from || at > to || (foot - far) * outward >= 0) continue;
+        const sx = (h & 1) === 0 ? f.wL : -f.wL;
+        if (along) sink.picture(frame, at, foot + (outward < 0 ? 0 : f.hL), sx, f.hL, 0, WHITE, 1, 0.5, 1);
+        else sink.picture(frame, foot + outward * (f.wL / 2), at, sx, f.hL, 0, WHITE, 1, 0.5, 0.5);
+      }
+    }
+    // The dusk: one box over the floor that lies there and over the things.
+    if (y1 > y0) sink.add('box', item.x, (y0 + y1) / 2, right - left, y1 - y0, 0, dusk.colour, dusk.alpha);
     if (face === null) return;
     // The steps into the dusk: each a box from `d` past the face to the wall's far side. The wall along x
     // lays, at each closed end, the corner's part of the same step (as far past the side's face as `d`).
@@ -124,7 +153,6 @@ export function wallPainter(part: string, hand: WallHand): WorldPainter {
     }
 
     // 2. The run, between the two corners where the ground is closed at both, else on the ground's own grid.
-    const run = frameInfo(name(WALL_FRAMES.run[side]));
     const lo = along ? b.x0 : b.y0;
     const hi = along ? b.x1 : b.y1;
     const from = along ? left : top;

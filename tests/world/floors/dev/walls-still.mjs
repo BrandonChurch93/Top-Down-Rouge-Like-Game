@@ -6,6 +6,8 @@
 //   --seconds 40     the most seconds of the rules' clock the ride may take           --seed 20261202
 //   --no-walls       the stand-ins and the door alone (before a working picture exists)
 //   --corner right   the upper right corner (else the upper left); its stills are named ...-right-...
+//   --gate           the upper wall's middle, where the Courtyard's gate stands (game-plan/BALANCE-feel.md
+//                    l.307): the rider's goal `--in`'s y under the middle, the view's middle on it; ...-gate-...
 // EVERY PICTURE IS DRAWN AT THE WHOLE TICK (ALPHA, 1): the scene draws its camera between the view of the
 // tick before and the view of this one (src/scenes/level/model.ts, cameraAt; the scene's answer of Dec 4,
 // 2026, 2:33 AM MT), so a picture drawn between two ticks stands between the ride's view and the held one.
@@ -38,6 +40,8 @@ const WALLS_PART = 'assets-src/walls-la1';
 const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/walls';
 const PAGE = '/tests/world/floors/dev/walls.html';
 const right = a.corner === 'right';
+const gate = Boolean(a.gate);
+const where = gate ? 'gate-' : right ? 'right-' : '';
 /** Where between the tick before and this tick a picture is drawn: at this tick, whole. A share, no number of the game. */
 const ALPHA = 1;
 const withWalls = !a['no-walls'] && existsSync(at(`${WALLS_PART}/part.dev.json`));
@@ -91,9 +95,9 @@ try {
     await page.goto(base + PAGE);
     await page.waitForFunction(() => Boolean(window.wallsDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the walls page did not start: ${errors.join(' | ') || 'no error was given'}`); });
     const started = await page.evaluate(([s]) => window.wallsDev.startRun('computer', s), [seed]);
-    const got = await page.evaluate(([x, y, n, sec, r]) => window.wallsDev.rideToCorner(x, y, n, sec, r), [inside[0], inside[1], near, seconds, right]);
+    const got = await page.evaluate(([x, y, n, sec, r]) => window.wallsDev.rideToCorner(x, y, n, sec, r), [gate ? (started.bounds.x1 - started.bounds.x0) / 2 : inside[0], inside[1], near, seconds, right && !gate]);
     if (got.end !== 'reached') { failed = true; console.error(`walls still: ${name}: the rider did not reach his place (${got.end})`); }
-    const held = await page.evaluate(([r]) => window.wallsDev.hold(true, r), [right]);
+    const held = await page.evaluate(([r, g]) => window.wallsDev.hold(true, r, g), [right && !gate, gate]);
     const shots = [];
     shots.push(['stand-ins', await page.evaluate(([al]) => ({ counts: window.wallsDev.show(al), url: window.wallsDev.png(al) }), [ALPHA])]);
     errors.length = 0;
@@ -111,9 +115,9 @@ try {
     }
     for (const [kind, shot] of shots) {
       const bytes = pngBytes(shot.url);
-      const file = `${OUT}/walls-${name}-${right ? 'right-' : ''}${kind.replace(/ /g, '-')}.png`;
+      const file = `${OUT}/walls-${name}-${where}${kind.replace(/ /g, '-')}.png`;
       writeFileSync(at(file), bytes);
-      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, held, alpha: ALPHA, corner: right ? 'upper right' : 'upper left', walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, sha256: createHash('sha256').update(bytes).digest('hex') });
+      facts.push({ file, window: name, width, height, seed, level: started.level, bounds: started.bounds, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, held, alpha: ALPHA, corner: gate ? 'the upper wall\'s middle' : right ? 'upper right' : 'upper left', walls: shot.counts.walls, carried: shot.counts.carried, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standIns, sha256: createHash('sha256').update(bytes).digest('hex') });
       console.log(`walls still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standIns}`);
     }
     console.log(`walls still: ${name}: laid by the page (STATED until read from the still): ${JSON.stringify(held)}`);
@@ -123,7 +127,7 @@ try {
     await context.close();
   }
   const tree = spawnSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim();
-  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}`, tree, browser: version, drawing, stills: facts }, null, 2));
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/walls-still.mjs --windows ${names.join(',')} --in ${inside.join(',')} --near ${near} --seconds ${seconds} --seed ${seed}${right ? ' --corner right' : ''}${gate ? ' --gate' : ''}`, tree, browser: version, drawing, stills: facts }, null, 2));
   console.log(`walls still: ${version}, ${drawing}; the tree ${tree}`);
 } catch (e) {
   failed = true;

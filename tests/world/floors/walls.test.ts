@@ -179,6 +179,42 @@ describe('the map wall\'s working painter', () => {
     expect([last.what, last.x, last.y, last.sx, last.sy, last.ax, last.ay]).toEqual([`${PART}/${WALL_FRAMES.run.x0}`, GROUND.x0, GROUND.y0, RUN_LEFT.wL, RUN_LEFT.hL, RUN_LEFT.ax, 0]);
   });
 
+  it('stands the land\'s things past the wall under the dusk: laid before the first box, each past the run\'s own picture and inside the wall\'s box, none on the legal ground', { timeout: SUMS_MS }, () => {
+    // The test's own pack with every thing of WALL_LOOK.past in it, each of the test's own size.
+    const THING = { wL: 0.5, hL: 0.75, ax: 0.5, ay: 0.5 };
+    const things = [...new Set<string>(WALL_LOOK.past.frames)].map((f) => `floor-la1/${f}`);
+    const pack = { ...PACK, pack: 'walls-test-things', frames: { ...PACK.frames, ...Object.fromEntries(things.map((f) => [f, frame(THING)])) } };
+    hold(pack as never);
+    try {
+      for (const side of ['y0', 'x0'] as const) {
+        const laid: Laid[] = [];
+        painter(side)(wall(side), sinkOf(laid));
+        const stood = laid.filter((p) => things.includes(p.what));
+        expect(stood.length, side).toBeGreaterThan(0);
+        // under the dusk: every one of them before the first box
+        expect(laid.map((p) => p.what).indexOf('box'), side).toBe(stood.length);
+        for (const p of stood) {
+          expect(Math.abs(p.sx), side).toBe(THING.wL);
+          if (side === 'y0') {
+            // its foot (its anchor, the lower middle) past the run's own depth outward of the face, inside the wall's box
+            expect([p.ax, p.ay]).toEqual([0.5, 1]);
+            expect(p.y).toBeLessThan(GROUND.y0! - RUN_TOP.hL * RUN_TOP.ay);
+            expect(p.y).toBeGreaterThan(GROUND.y0! - 2 * HALF);
+            expect(p.x).toBeGreaterThanOrEqual(GROUND.x0! - PAST);
+            expect(p.x).toBeLessThanOrEqual(GROUND.x1! + PAST);
+          } else {
+            // its near side past the run's own depth outward of the face; along the wall inside the ground's corners
+            expect([p.ax, p.ay]).toEqual([0.5, 0.5]);
+            expect(p.x + THING.wL / 2).toBeLessThan(GROUND.x0! - RUN_LEFT.wL * RUN_LEFT.ax);
+            expect(p.x + THING.wL / 2).toBeGreaterThan(GROUND.x0! - 2 * HALF);
+            expect(p.y).toBeGreaterThanOrEqual(GROUND.y0!);
+            expect(p.y).toBeLessThanOrEqual(GROUND.y1!);
+          }
+        }
+      }
+    } finally { drop(pack as never); }
+  });
+
   it('gives the same list for the same wall, whatever was laid before (it keeps nothing between two pictures)', { timeout: SUMS_MS }, () => {
     const a: Laid[] = [], b: Laid[] = [];
     hold(PACK as never);

@@ -170,9 +170,15 @@ export const SOLID_SHADOW = { wide: 1.15 } as const;
  *    first begun `fromL` past the face and each next `stepL` farther, so that the ground is lost in the dusk
  *    the farther out it lies (the mend by script of the lead's eye of Dec 4, 2026, 2:31 AM MT). By eye on
  *    the dev page's stills beside the approved LA1, whose ground falls darker and bluer toward its upper edge.
+ *  - `past`: the things of the land that stand in the ground past a wall, under that dusk (the manager's word
+ *    of work/manager/BUILD-43.md, 7, point 5; game-plan/BALANCE-feel.md l.175: no empty void beyond the wall):
+ *    the kept floor's own solids (pack la1; a frame named twice is laid twice as often). One cell of `cellL`
+ *    along the wall holds one at most, `share` of the cells do; its foot lies `gapL` to `gapL + reachL` past
+ *    the wall's own picture. By eye beside the approved LA1, whose ruins stand in loose groups.
  */
 export const WALL_LOOK = {
   tuft: { cellL: 1.6, share: 0.55, outL: 0.22, inShare: 0.3, frames: ['stones_a', 'stones_b', 'stones_c', 'stones_d', 'flowers_violet', 'flowers_yellow'] },
   seamSalt: 0x77a11,
   beyond: { colour: 0x081426, alpha: 0.4, fromL: 0.9, stepL: 0.3, steps: 6, stepAlpha: 0.13 },
+  past: { cellL: 2.3, share: 0.5, gapL: 0.1, reachL: 2.0, frames: ['solid_pillar_a', 'solid_small_stone', 'solid_pillar_c', 'solid_medium_rubble', 'solid_small_stump', 'solid_pillar_b', 'solid_small_stone', 'solid_small_pillar', 'solid_medium_rubble', 'solid_pillar_c'] },
 } as const;

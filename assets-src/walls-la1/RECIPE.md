@@ -1,4 +1,4 @@
-# Recipe: the map wall of Borderland Keep (land 1), WORKING pictures (the first sheet, and the second: the mends by script)
+# Recipe: the map wall of Borderland Keep (land 1), WORKING pictures (the first sheet; the second: the mends by script; the third: toward LA1 by script, the gate, the ground past the wall)
 
 WORKING pictures, not approved. Nothing of this folder is in the game or in the pack: no `part.json` (the manifest is named `part.dev.json`, so that the packer, which takes a folder by its `part.json`, does not take this one), no code of the game names the painter. By the lead's order of Dec 4, 2026, 1:06 AM MT: "nothing goes into the game, the pack or the register before my word on the sheet and the manager's word on the look". THE REGISTER, since the lead's word of Dec 4, 2026, 3:41 AM MT (the manager's BUILD-43, 7: each take that is kept has its row in ASSETS.md, generated and by which model, before it lands): the four takes have each a row at the end of the table Pictures of ASSETS.md, as working pictures, not approved; still no file of the game loads a wall picture until the manager's word.
 
@@ -93,6 +93,45 @@ The stills are from a dev page of my own (`tests/world/floors/dev/walls.ts`, `wa
 
 The joins, in the manner of `assets-src/floor-la1/join_step.py` for a line that wanders (the step along the join's own line, as a multiple of the run's middle straight line): the upper run 1.037, 1.051, 0.869 (ranks 1634, 1575, 2414 of 3545; the run's own hardest line 2.818); the left run 0.890, 0.953, 0.564 (its own hardest 5.877). No join is among the run's hard lines.
 
+## THE THIRD SHEET: toward LA1 by script, the gate, the ground past the wall (the manager's word of Dec 4, 2026, 3:36 AM MT, BUILD-43, 7, points 3 to 6; no take)
+
+No take was made, and none may be: a wall is outside the look sample (the lead, 3:45 AM MT). Everything below is by script from the three takes in hand, by code, and from the kept pictures of `assets-src/floor-la1/`.
+
+`python3 assets-src/walls-la1/proof3.py --before <stills of the second sheet> --after <the corner> --gate <the gate> --right <the right corner> --la1 <LA1>` PROVES on the drawn stills and only then writes `proof/Dusk Knight - map wall third sheet - 3000x3140.jpg` (JPEG of quality 92, 2,805,479 B) and `proof/third-sheet.json`. The stills: `node tests/world/floors/dev/walls-still.mjs --windows wide,phoneUpright` (the corner), the same with `--gate` (the upper wall's middle; the rider held at x 0), and `--windows wide --corner right`; all on the local tree 06f7e792c59e6430e16b42df123b84df61a2512d (never pushed: main 894a48d4 with the scene's e5d63234 and a12e5224), on a `node_modules` of its own, a real folder; before: the same tree with the files of 05cc79ea. LA1.3, seed 20261202, the page's own rides, no committed replay. `proof2.py` no longer runs against this `make.json` (the walk under the tower, which it reads, is gone): the second sheet stays as it was committed.
+
+What `make.py` now makes (its own counts, `make.json`; STATED by the script, each seen on the stills):
+- `run_top.png` (3547 x 211: the wall 139 rows = 1.4108 L, its foot 72 rows): the face made higher by its own courses laid again under its foot (`FACE_MORE`); 9 of 30 merlons taken away, 7 halved (`HALF_SHARE`); 5 breaches (`BREACH`) down to the low course, the ledge or deeper, each end a step of whole stones; single stones nicked out (`NICK`); the stone stained in patches (`STAIN`) and grown over from the foot and from the top (`GROWTH`); 13 fallen blocks at the foot (`BLOCKS`: halves of the run's own merlons, turned, scaled, dimmed and mossed) and 57 weeds (`WEEDS`, drawn by code in the kept base's greens); a shade thrown on the field by the wall's own height, column by column (`SHADE`). The run no longer repeats: one whole picture of the courtyard's side.
+- THE GATE (`GATE`, `GATE_SETTING`): in the run's middle the wall is cut to its sill over escape_gate_width_L (2.0 L; the take's columns 2907 to 3249), two of the run's own merlons stand as its piers, and iron posts, bars and rails are drawn by code; between the bars the picture is clear, so the ground past the wall shows through. The plan's place: game-plan/BALANCE-feel.md l.307 (G1 at the upper wall's middle, 2.0 L wide). It is painted into the run: no rule lays a gate today.
+- `run_left.png` (176 x 3547: the wall 104 columns, its shade 72): a second course of the take's own stubs laid along the inner side (`SIDE.in_move`, `in_drop`), 4 bites out of its edges, a dark line and a lit lip at the inner edge, a shade on the field.
+- `run_right.png` (111 x 3547), from `original/wall_run_left_t1.png`: the left run's ring moved along by 2269 px (`SIDE.right_move`), so that no stone stands opposite itself across the field, with 8 other stubs gone; not turned and not mirrored, so its painted light still falls from the upper left; its shade falls outward, and a thin dark edge alone lies on the field.
+- `corner_ul.png` (214 x 356), `corner_ur.png` (214 x 354): 5 courses kept (`TOWER3`): 1.7964 L wide, 2.7809 L tall; the walk under the ledge of the second sheet is gone (the tower stands on the corner and the runs end against it).
+- THE COLOUR (`LIGHT_SHARE`, `SAT_SHARE`, `MOSS_GREEN`, `settled`): after the second sheet's cast the stone is greyed and the moss turned to green, PAST LA1's own middle numbers: the manager's eye found the second sheet, which stood on those numbers, "a warm cream with yellow moss".
+- `part.dev.json`: five frames, each with its `"from"`.
+
+What the painter now lays (`src/world/floors/walls.ts`, `src/world/floors/look.ts` `WALL_LOOK.past`): past a wall, before the dusk, the kept solids of land 1 (`floor-la1`, by a hash of the cell: one at most a cell of 2.3 L, half of the cells, the foot 0.1 to 2.1 L past the wall's own picture), so that they stand under the same dusk as the ground (game-plan/BALANCE-feel.md l.175). It reads the state and changes nothing in it; no body, no rule.
+
+MEASURED on the stills (`proof/third-sheet.json`; wide; the second sheet, this one; LA1's ruins in brackets):
+- Before and after are not equal pixel for pixel: they differ in 21.6% of the wide still's pixels, 18.3% of the upright phone's (one size, one ride, one tick, one view each).
+- The foot on the stand-in's as drawn (the stand-in read from its own still): row 328, column 119 against 328, 118; upright 719, 145 against 719, 145; at the gate 327 against 327 (upright 717, 717); the right wall's first column 1800 against 1800, its row 328 against 328.
+- The stone (in the courses both walls hold in every column): saturation 0.35, 0.335 (0.331); hue 29.333, 33.333 (28.0); light 0.584, 0.471 (0.631). The moss: hue 55.059, 69.6 (54.34); saturation 0.746, 0.661 (0.712).
+- The top over the foot: levels 0.95 L (54%), 1.1 L (24%) before; 0.85 L (5%), 1.05 L (16%), 1.2 L (35%), 1.4 L (20%) now; spread 0.387 L, 0.55 L.
+- The tower: 1.663 L beside a run of 1.137 L; now 2.763 L beside 1.413 L.
+- The shade (the field's first half L against the open field): under the upper wall 0.905, 0.655; inward of the left wall 0.928, 0.615.
+- The left wall: its inner side one run of paving 7.8 L long before, now 7 stubs at steps of [1.09, 1.07, 1.09, 0.96, 1.21, 1.1] L; its outer side's steps [0.29, 0.8, 0.29, 0.79, 0.3, 0.79, 0.3, 0.78, 0.31, 0.8, 0.3, 0.81, 0.26] before (each stub read as its two stones), [1.09, 1.09, 2.17, 1.1, 1.07] now. The right wall: 7 stubs on its inner side, 9 on its outer.
+- The gate: iron from column 880 to 1039: 160 px = 2.0 L (2 L = 160 px), its middle at 960.0 (x = 0 at 960.0), 13 posts and bars, 80% of the opening shows through; upright 193 px = 2.001 L (192.9 px), middle 591.5 (589.5), 80%.
+- Past the wall: 6 things stand over the wall's top that did not (15.3% of that box differs), their mean light 48.6 against the field's 122.2; upright 2.
+
+PICKS of the third sheet (none named by the plan or the kit; each waits on the manager's word on the sheet): `make.py` l.93 LIGHT_SHARE, l.94 SAT_SHARE, l.97 STAIN, l.98 GROWTH, l.106 MOSS_GREEN, l.110 FACE_MORE, l.118 BREACH, l.126 GATE (its width is no pick: l.125 GATE_SETTING, escape_gate_width_L), l.133 SHADE, l.134 NICK, l.135 HALF_SHARE, l.136 BLOCKS, l.137 WEEDS, l.142 TOWER3, l.153 SIDE; `src/world/floors/look.ts` l.183 WALL_LOOK.past (cellL, share, gapL, reachL, frames).
+
+What a fresh eye would fault on the third sheet (kinds of kit/FAULTS.md; no number is given):
+- The wall still lies low: its face is 1.413 L at the highest and the eye is over it. A script breaks a top and throws a shade; it cannot raise a face no take painted.
+- The colour goes past LA1's by the classes' own numbers: the stone's light is further under LA1's (0.471, 0.631), the moss's hue past LA1's middle (69.6, 54.34). Greener by the eye's fault of the second sheet, not nearer by number. The ivy is brighter than any growth of LA1.
+- The fallen blocks are the merlons' halves and look alike; they and the weeds lie in the picture's foot, on ground the knight rides, and stop nobody.
+- The gate is painted into the run; only the upper wall has one; its iron is flat and new against worn stone; its piers are two merlons of the same run.
+- The side walls are tops with stubs; the right wall is the left wall's stones moved, so a patient eye finds the pairs, and its stubs' painted shadows fall as on the left. Past either side wall only a sliver of ground is in the window. At the right tower's foot its shade shows as a square.
+- Past the wall stand the field's own solids, which in the field stop the knight; the paving and paths still run on under the wall; the dusk's steps can be counted.
+- The lower wall and the lower towers are on no sheet.
+
 ## THE SECOND SHEET: the mends by script (the lead's ruling of Dec 4, 2026, 2:31 AM MT; no new take)
 
 `python3 assets-src/walls-la1/proof2.py --before <stills of WALLS 1> --after <stills of this tree> --la1 <LA1>` sets the two side by side, PROVES and only then writes `proof/Dusk Knight - map wall second sheet - 3000x3179.jpg` (JPEG of quality 92, 2,846,084 B) and `proof/second-sheet.json`. Both sets of stills are of ONE local tree, never pushed: 06f7e792c59e6430e16b42df123b84df61a2512d (main 894a48d4 with the scene's e5d63234 and a12e5224 merged); before: the floors' files of 80dffe56 (WALLS 1); after: this branch's at 05cc79ead5b16f546d2fa2f900bee0d70dfee77b. LA1.3, seed 20261202, tick 335, the page's own ride, no committed replay, software drawing, drawn at alpha 1 (the whole tick).
@@ -152,4 +191,4 @@ R80 (the legal ground rides the wall's own item): `src/world/floors/walls.ts` re
 
 ## NOT DONE
 
-The right run and the lower run (each needs a take of its own: see what each piece is made of), the two lower towers; the upper right tower is made and on no still; the gates; the Bridge's own look (asked after this look is confirmed: the lead, 2:31 AM MT); a repeat by axis in the pack (the upper run is a whole picture of 3547 px since its merlons are dropped over three periods; the left run could still be one period); the pack, the register, the ledger (the sheets painter's alone).
+After the third sheet: the lower run and the two lower towers (no take shows a wall from its back; no take may be made); the gates of the other three walls; a gate laid by a rule (the gate of the third sheet is painted into the upper run); the Bridge's own look (asked after this look is confirmed: the lead, 2:31 AM MT); the pack, the register, the ledger (the sheets painter's alone). No file of the game loads a wall picture.

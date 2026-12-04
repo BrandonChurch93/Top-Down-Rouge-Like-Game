@@ -28,6 +28,19 @@
       ]
     ],
     "share": 1.0,
+    "light_share": 0.85,
+    "sat_share": 1.0,
+    "at_shares": [
+      1,
+      5,
+      10,
+      25,
+      50,
+      75,
+      90,
+      95,
+      99
+    ],
     "stone": {
       "hue": 28.0,
       "sat": 0.331,
@@ -37,7 +50,116 @@
       "hue": 54.34,
       "sat": 0.712,
       "share": 0.278
+    },
+    "spread": {
+      "stone": {
+        "hue": [
+          13.448,
+          18.75,
+          21.0,
+          24.194,
+          28.0,
+          33.333,
+          40.0,
+          43.636,
+          48.462
+        ],
+        "sat": [
+          0.076,
+          0.139,
+          0.184,
+          0.269,
+          0.331,
+          0.396,
+          0.47,
+          0.505,
+          0.54
+        ],
+        "light": [
+          0.306,
+          0.322,
+          0.349,
+          0.478,
+          0.631,
+          0.749,
+          0.898,
+          0.953,
+          0.996
+        ]
+      },
+      "moss": {
+        "hue": [
+          38.667,
+          40.8,
+          42.75,
+          47.379,
+          54.34,
+          61.0,
+          67.311,
+          70.746,
+          76.8
+        ],
+        "sat": [
+          0.6,
+          0.61,
+          0.621,
+          0.653,
+          0.712,
+          0.819,
+          0.922,
+          0.96,
+          0.995
+        ],
+        "light": [
+          0.259,
+          0.286,
+          0.322,
+          0.388,
+          0.471,
+          0.569,
+          0.698,
+          0.784,
+          0.922
+        ]
+      }
     }
+  },
+  "weeds": {
+    "greens_of": "assets-src/floor-la1/base.png",
+    "greens": [
+      [
+        95,
+        99,
+        31
+      ],
+      [
+        106,
+        109,
+        34
+      ],
+      [
+        115,
+        117,
+        37
+      ],
+      [
+        124,
+        125,
+        40
+      ]
+    ],
+    "cell_l": 0.42,
+    "share": 0.6,
+    "breach_share": 0.95,
+    "blades": [
+      4,
+      9
+    ],
+    "tall_px": [
+      7,
+      19
+    ],
+    "salt": "walls-la1 weed"
   },
   "run_top": {
     "rows": [
@@ -742,45 +864,384 @@
         ]
       }
     ],
+    "face_more_rows_px": [
+      26,
+      23
+    ],
     "dropped": {
       "merlons": 30,
       "taken": [
         5,
         12,
+        13,
+        14,
+        15,
+        16,
         18,
         20,
         29
+      ],
+      "halved": [
+        [
+          2,
+          "left"
+        ],
+        [
+          6,
+          "left"
+        ],
+        [
+          7,
+          "right"
+        ],
+        [
+          8,
+          "left"
+        ],
+        [
+          24,
+          "left"
+        ],
+        [
+          25,
+          "right"
+        ],
+        [
+          26,
+          "right"
+        ]
       ],
       "low_course_rows": [
         32,
         65
       ]
     },
-    "toward_la1": {
-      "stone": {
-        "hue_was": 31.43,
-        "sat_was": 0.417,
-        "hue_turned": -3.43,
-        "sat_scaled": 0.792,
-        "hue_is": 28.64,
-        "sat_is": 0.338
+    "broken": {
+      "rows_px": {
+        "low_course_top": 32,
+        "low_course_foot": 65,
+        "ledge_top": 93
       },
-      "moss": {
-        "hue_was": 44.8,
-        "sat_was": 0.806,
-        "hue_turned": 9.54,
-        "sat_scaled": 0.883,
-        "hue_is": 54.81,
-        "sat_is": 0.747
+      "breaches": [
+        {
+          "cell": 0,
+          "low_px": [
+            272,
+            524
+          ],
+          "low_L": [
+            1.591,
+            3.064
+          ]
+        },
+        {
+          "cell": 1,
+          "low_px": [
+            1199,
+            1614
+          ],
+          "low_L": [
+            7.012,
+            9.439
+          ],
+          "deep_px": [
+            1382,
+            1574
+          ],
+          "deep_L": [
+            8.082,
+            9.205
+          ]
+        },
+        {
+          "cell": 2,
+          "low_px": [
+            1913,
+            2222
+          ],
+          "low_L": [
+            11.187,
+            12.994
+          ]
+        },
+        {
+          "cell": 4,
+          "low_px": [
+            3808,
+            4069
+          ],
+          "low_L": [
+            22.269,
+            23.795
+          ]
+        },
+        {
+          "cell": 5,
+          "low_px": [
+            4789,
+            5148
+          ],
+          "low_L": [
+            28.006,
+            30.105
+          ],
+          "deep_px": [
+            4917,
+            5073
+          ],
+          "deep_L": [
+            28.754,
+            29.667
+          ]
+        }
+      ],
+      "single_stones": {
+        "low": 1,
+        "deep": 2
       }
     },
+    "gate": {
+      "x_l": 2907,
+      "x_r": 3249,
+      "sill_top": 218,
+      "low_top": 32,
+      "piers": [
+        {
+          "side": "left",
+          "merlon": 3,
+          "from_px": [
+            679,
+            795
+          ],
+          "at_px": [
+            2791,
+            2907
+          ]
+        },
+        {
+          "side": "right",
+          "merlon": 6,
+          "from_px": [
+            1294,
+            1410
+          ],
+          "at_px": [
+            3249,
+            3365
+          ]
+        }
+      ],
+      "wide_L": 2.0,
+      "bars": 11,
+      "top_rows_px": [
+        24,
+        58
+      ],
+      "setting": "escape_gate_width_L"
+    },
+    "toward_la1": {
+      "stone": {
+        "hue_was": 31.17,
+        "sat_was": 0.417,
+        "hue_turned": -3.17,
+        "sat_scaled": 0.792,
+        "hue_is": 28.09,
+        "sat_is": 0.331
+      },
+      "moss": {
+        "hue_was": 44.59,
+        "sat_was": 0.787,
+        "hue_turned": 9.75,
+        "sat_scaled": 0.905,
+        "hue_is": 54.0,
+        "sat_is": 0.714
+      },
+      "by": "curves"
+    },
+    "is": {
+      "stone": {
+        "hue": 30.67,
+        "sat": 0.295,
+        "light": 0.545
+      },
+      "moss": {
+        "hue": 70.0,
+        "sat": 0.686,
+        "share": 0.1
+      }
+    },
+    "fallen_blocks": [
+      {
+        "at_L": 2.606,
+        "merlon": 1,
+        "half": 0,
+        "turn_deg": -30.0,
+        "size": 0.991,
+        "out_px": 13,
+        "px": [
+          43,
+          46
+        ]
+      },
+      {
+        "at_L": 1.634,
+        "merlon": 10,
+        "half": 1,
+        "turn_deg": -9.2,
+        "size": 0.685,
+        "out_px": 32,
+        "px": [
+          24,
+          28
+        ]
+      },
+      {
+        "at_L": 9.189,
+        "merlon": 27,
+        "half": 0,
+        "turn_deg": 12.3,
+        "size": 0.954,
+        "out_px": 22,
+        "px": [
+          35,
+          40
+        ]
+      },
+      {
+        "at_L": 7.221,
+        "merlon": 15,
+        "half": 1,
+        "turn_deg": -31.9,
+        "size": 0.911,
+        "out_px": 35,
+        "px": [
+          41,
+          43
+        ]
+      },
+      {
+        "at_L": 12.478,
+        "merlon": 1,
+        "half": 1,
+        "turn_deg": -9.0,
+        "size": 0.854,
+        "out_px": 34,
+        "px": [
+          30,
+          34
+        ]
+      },
+      {
+        "at_L": 11.751,
+        "merlon": 4,
+        "half": 0,
+        "turn_deg": -1.0,
+        "size": 0.756,
+        "out_px": 17,
+        "px": [
+          23,
+          28
+        ]
+      },
+      {
+        "at_L": 22.521,
+        "merlon": 11,
+        "half": 0,
+        "turn_deg": -21.4,
+        "size": 1.0,
+        "out_px": 5,
+        "px": [
+          40,
+          44
+        ]
+      },
+      {
+        "at_L": 22.78,
+        "merlon": 11,
+        "half": 1,
+        "turn_deg": 11.0,
+        "size": 0.687,
+        "out_px": 26,
+        "px": [
+          25,
+          28
+        ]
+      },
+      {
+        "at_L": 29.501,
+        "merlon": 0,
+        "half": 1,
+        "turn_deg": 14.9,
+        "size": 0.563,
+        "out_px": 17,
+        "px": [
+          21,
+          24
+        ]
+      },
+      {
+        "at_L": 28.983,
+        "merlon": 26,
+        "half": 0,
+        "turn_deg": 27.6,
+        "size": 0.895,
+        "out_px": 36,
+        "px": [
+          38,
+          41
+        ]
+      },
+      {
+        "at_L": 5.558,
+        "merlon": 27,
+        "half": 0,
+        "turn_deg": -13.3,
+        "size": 0.678,
+        "out_px": 14,
+        "px": [
+          25,
+          28
+        ]
+      },
+      {
+        "at_L": 28.171,
+        "merlon": 6,
+        "half": 1,
+        "turn_deg": -13.4,
+        "size": 0.554,
+        "out_px": 7,
+        "px": [
+          21,
+          24
+        ]
+      },
+      {
+        "at_L": 34.519,
+        "merlon": 17,
+        "half": 1,
+        "turn_deg": 23.9,
+        "size": 0.615,
+        "out_px": 15,
+        "px": [
+          26,
+          28
+        ]
+      }
+    ],
+    "weeds": 57,
     "scale": 0.576186,
+    "wall_px": [
+      3547,
+      139
+    ],
     "px": [
       3547,
-      112
+      211
     ],
     "step_L": 1.2,
-    "depth_L": 1.1367
+    "depth_L": 1.4108,
+    "foot_px": 72,
+    "foot_L": 0.7308
   },
   "run_left": {
     "cols": [
@@ -1310,31 +1771,170 @@
         ]
       }
     ],
+    "bitten": {
+      "stubs": 33,
+      "rows_px": {
+        "stubs_foot": 50,
+        "paving_joint": 82,
+        "inner_course_top": 122
+      },
+      "bites": [
+        {
+          "stub": 5,
+          "cols_px": [
+            801,
+            922
+          ],
+          "to_row_px": 82
+        },
+        {
+          "stub": 13,
+          "cols_px": [
+            2049,
+            2194
+          ],
+          "to_row_px": 82
+        },
+        {
+          "stub": 21,
+          "cols_px": [
+            3315,
+            3463
+          ],
+          "to_row_px": 82
+        },
+        {
+          "stub": 26,
+          "cols_px": [
+            4163,
+            4270
+          ],
+          "to_row_px": 82
+        }
+      ],
+      "second_parapet": {
+        "moved_px": 82,
+        "stubs_gone": [
+          0,
+          2,
+          9,
+          15,
+          17,
+          19,
+          22,
+          25,
+          28
+        ],
+        "rows_px": [
+          103,
+          155
+        ]
+      }
+    },
+    "toward_la1": {
+      "stone": {
+        "hue_was": 30.0,
+        "sat_was": 0.389,
+        "hue_turned": -2.0,
+        "sat_scaled": 0.851,
+        "hue_is": 28.13,
+        "sat_is": 0.331
+      },
+      "moss": {
+        "hue_was": 43.18,
+        "sat_was": 0.741,
+        "hue_turned": 11.16,
+        "sat_scaled": 0.961,
+        "hue_is": 53.64,
+        "sat_is": 0.713
+      },
+      "by": "curves"
+    },
+    "is": {
+      "stone": {
+        "hue": 30.73,
+        "sat": 0.294,
+        "light": 0.537
+      },
+      "moss": {
+        "hue": 68.05,
+        "sat": 0.677,
+        "share": 0.118
+      }
+    },
+    "scale": 0.672162,
+    "wall_px": [
+      104,
+      3547
+    ],
+    "px": [
+      176,
+      3547
+    ],
+    "step_L": 1.0909,
+    "depth_L": 1.0555,
+    "foot_px": 72,
+    "foot_L": 0.7308,
+    "edge_px": 7
+  },
+  "run_right": {
+    "from": "original/wall_run_left_t1.png",
+    "made": {
+      "moved_px": 82,
+      "stubs_gone": [
+        0,
+        4,
+        6,
+        10,
+        16,
+        18,
+        23,
+        27
+      ],
+      "rows_px": [
+        103,
+        155
+      ],
+      "ring_moved_px": 2269
+    },
     "toward_la1": {
       "stone": {
         "hue_was": 30.0,
         "sat_was": 0.382,
         "hue_turned": -2.0,
-        "sat_scaled": 0.867,
-        "hue_is": 28.8,
-        "sat_is": 0.345
+        "sat_scaled": 0.867
       },
       "moss": {
         "hue_was": 43.5,
         "sat_was": 0.76,
         "hue_turned": 10.84,
-        "sat_scaled": 0.936,
-        "hue_is": 54.34,
-        "sat_is": 0.733
+        "sat_scaled": 0.936
+      },
+      "by": "curves"
+    },
+    "is": {
+      "stone": {
+        "hue": 30.97,
+        "sat": 0.297,
+        "light": 0.537
+      },
+      "moss": {
+        "hue": 67.32,
+        "sat": 0.663,
+        "share": 0.124
       }
     },
     "scale": 0.672162,
-    "px": [
+    "wall_px": [
       104,
       3547
     ],
-    "step_L": 1.0909,
-    "depth_L": 1.0555
+    "px": [
+      111,
+      3547
+    ],
+    "depth_L": 1.0555,
+    "edge_px": 7
   },
   "corner_ul": {
     "piece_box": [
@@ -1353,52 +1953,54 @@
       660,
       703
     ],
-    "cut_at_px": 608,
-    "scale": 0.269496,
+    "cut_at_px": 703,
+    "courses": 5,
+    "scale": 0.388074,
+    "tower_px": [
+      177,
+      274
+    ],
     "px": [
-      123,
-      165
+      214,
+      356
     ],
     "toward_la1": {
       "stone": {
-        "hue_was": 31.34,
-        "sat_was": 0.435,
-        "hue_turned": -3.34,
-        "sat_scaled": 0.76,
-        "hue_is": 28.62,
-        "sat_is": 0.337
+        "hue_was": 31.43,
+        "sat_was": 0.432,
+        "hue_turned": -3.43,
+        "sat_scaled": 0.766,
+        "hue_is": 28.0,
+        "sat_is": 0.331
       },
       "moss": {
-        "hue_was": 44.57,
-        "sat_was": 0.831,
-        "hue_turned": 9.77,
-        "sat_scaled": 0.857,
-        "hue_is": 54.94,
-        "sat_is": 0.744
+        "hue_was": 44.83,
+        "sat_was": 0.828,
+        "hue_turned": 9.51,
+        "sat_scaled": 0.86,
+        "hue_is": 54.35,
+        "sat_is": 0.713
+      },
+      "by": "curves"
+    },
+    "is": {
+      "stone": {
+        "hue": 28.33,
+        "sat": 0.292,
+        "light": 0.561
+      },
+      "moss": {
+        "hue": 70.43,
+        "sat": 0.688,
+        "share": 0.093
       }
     },
-    "face_rows_px": [
-      123,
-      136,
-      165
-    ],
-    "wide_L": 1.2484,
-    "tall_L": 1.6747,
+    "wide_L": 1.7964,
+    "tall_L": 2.7809,
+    "foot_px": 82,
     "anchor_px": [
-      113.5,
-      165.0
-    ],
-    "walk_rows_px": [
-      136,
-      165
-    ],
-    "walk_cols_px": [
-      10,
-      114
-    ],
-    "walk_from_run_left_rows": [
-      3518,
-      3547
+      140.5,
+      274.0
     ]
   },
   "corner_ur": {
@@ -1418,62 +2020,109 @@
       660,
       703
     ],
-    "cut_at_px": 608,
-    "scale": 0.268908,
+    "cut_at_px": 703,
+    "courses": 5,
+    "scale": 0.387227,
+    "tower_px": [
+      177,
+      273
+    ],
     "px": [
-      123,
-      164
+      214,
+      354
     ],
     "toward_la1": {
       "stone": {
-        "hue_was": 30.94,
-        "sat_was": 0.425,
-        "hue_turned": -2.94,
-        "sat_scaled": 0.778,
-        "hue_is": 28.5,
-        "sat_is": 0.338
+        "hue_was": 30.91,
+        "sat_was": 0.427,
+        "hue_turned": -2.91,
+        "sat_scaled": 0.775,
+        "hue_is": 28.0,
+        "sat_is": 0.331
       },
       "moss": {
-        "hue_was": 45.18,
-        "sat_was": 0.845,
-        "hue_turned": 9.16,
-        "sat_scaled": 0.842,
-        "hue_is": 54.97,
-        "sat_is": 0.745
+        "hue_was": 44.76,
+        "sat_was": 0.835,
+        "hue_turned": 9.58,
+        "sat_scaled": 0.852,
+        "hue_is": 54.32,
+        "sat_is": 0.712
+      },
+      "by": "curves"
+    },
+    "is": {
+      "stone": {
+        "hue": 28.5,
+        "sat": 0.293,
+        "light": 0.561
+      },
+      "moss": {
+        "hue": 70.5,
+        "sat": 0.685,
+        "share": 0.1
       }
     },
-    "face_rows_px": [
-      122,
-      136,
-      164
-    ],
-    "wide_L": 1.2484,
-    "tall_L": 1.6645,
+    "wide_L": 1.7964,
+    "tall_L": 2.7708,
+    "foot_px": 81,
     "anchor_px": [
-      9.5,
-      164.0
+      36.5,
+      273.0
     ]
   },
-  "foot": {
-    "top_px": 49,
-    "left_px": 33,
-    "top_l": 0.5,
-    "left_l": 0.34,
-    "alpha": 0.42,
+  "shade": {
+    "per_height": 0.5,
+    "lean": 0.45,
+    "alpha": 0.56,
+    "far": 0.55,
+    "soft_px": 5,
     "rgb": [
-      18,
-      22,
-      20
+      10,
+      16,
+      22
     ]
+  },
+  "settled": {
+    "top": {
+      "stone_sat_scaled": 0.795,
+      "moss_hue_turned": 13.74,
+      "moss_hue_to": 67.31,
+      "moss_sat_scaled": 0.867
+    },
+    "left": {
+      "stone_sat_scaled": 0.796,
+      "moss_hue_turned": 14.07,
+      "moss_hue_to": 67.31,
+      "moss_sat_scaled": 0.866
+    },
+    "right": {
+      "stone_sat_scaled": 0.811,
+      "moss_hue_turned": 15.53,
+      "moss_hue_to": 67.31,
+      "moss_sat_scaled": 0.889
+    },
+    "tower ul": {
+      "stone_sat_scaled": 0.844,
+      "moss_hue_turned": 13.09,
+      "moss_hue_to": 67.31,
+      "moss_sat_scaled": 0.86
+    },
+    "tower ur": {
+      "stone_sat_scaled": 0.842,
+      "moss_hue_turned": 13.12,
+      "moss_hue_to": 67.31,
+      "moss_sat_scaled": 0.862
+    }
   },
   "px_per_L": 98.527778,
   "sharpest_px_per_L": 98.534446,
   "run_L": 36,
   "made": {
-    "corner_ul.png": "f706e91e7139464cd313cdb1a33e4cbda65cb22eb2d6f7ce3314351c68ee098a",
-    "corner_ur.png": "1a15f250285f4f5bd93739d5655d34f9afe1829639a140e6fe46bbd37e8c11ca",
-    "part.dev.json": "d0ebc150b178db8f06548429fa0df77be60a55f0b04a1a24b0345517aafab78e",
-    "run_left.png": "8e281abfffceaa20438b6b9078d3d85765cf0474c068aaee33d29a7b9368f34d",
-    "run_top.png": "d47c6c1e46dd29d9c90c47c60bd95034bd0abb259ecd483ec8ac794872824127"
+    "corner_ul.png": "7c80e0c1c92337508f35d7d61be319f7a04a038965ac3baa14bff6dbb902be88",
+    "corner_ur.png": "9396f580c4826fd89d1b58f39171390f57004d82c7f8016f909553ea39da03ff",
+    "part.dev.json": "88c705aae882a53cefa1f56bf3e76181e29717303361c7d33f52973e102cd601",
+    "run_left.png": "c0fbc13de660be4776331ecc46083e81c8768c7e23de6aee8f11cfccf3399b30",
+    "run_right.png": "88c5cce6bb692ad4c58c0532957280365d1ff53e041d8b26193306a27e00b29e",
+    "run_top.png": "dc0fa38046973b951465f40e9b6b1c201f2f45ffe3afad853d902c38497da0c5"
   }
 }
