@@ -1,0 +1,1376 @@
+{
+ "screen": "Evolution, evolution_m3",
+ "screen_id": "evolution",
+ "shape": "sideways_phone",
+ "ref": "references/drafts/round-6/clean/Rouge lite Game - Round 6 UI59-1_m3 - Clean - 1672x941.webp",
+ "proposals": [
+  "On this shape the new card lies wide at every Text size (P2C-98 (b)): the picture at the left at its named size, the name over its divider and the recipe at its right, in a column that starts as wide as the painted card's strip and widens only when the words would stand higher than the picture. It keeps its tilt where the room holds it. It gives way in this order: the room, the tilt, the rows' air, the picture down to a choice card's, the ember frame's extra air, the divider, the picture to its least. Why: the ruling names the form and the picture's size, not the column's width nor the order; the tilt is what sets the new weapon apart from the resting card of moment 4.",
+  "The slots of the HUD under the reveal show the build before the change on all four moments. Why: only Collect commits it (SCREENS-run.md Screen 21, What it shows)."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile -1 -1",
+     "box": [
+      -164.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      229.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 -1",
+     "box": [
+      622.0,
+      -203.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile -1 0",
+     "box": [
+      -164.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      229.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 1 0",
+     "box": [
+      622.0,
+      62.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "h"
+    },
+    {
+     "name": "field tile -1 1",
+     "box": [
+      -164.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      229.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 1 1",
+     "box": [
+      622.0,
+      329.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "rotate": 180
+    },
+    {
+     "name": "foe 1 shadow",
+     "box": [
+      306.5,
+      154.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 1",
+     "box": [
+      303.0,
+      120.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 2 shadow",
+     "box": [
+      341.5,
+      131.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 2",
+     "box": [
+      338.0,
+      96.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 3 shadow",
+     "box": [
+      518.5,
+      140.0,
+      33.0,
+      12.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 3",
+     "box": [
+      514.5,
+      106.5,
+      41.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 4 shadow",
+     "box": [
+      496.5,
+      252.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 4",
+     "box": [
+      493.0,
+      217.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_siege_sapper.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 5 shadow",
+     "box": [
+      290.5,
+      242.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 5",
+     "box": [
+      287.0,
+      208.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 6 shadow",
+     "box": [
+      451.0,
+      114.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 6",
+     "box": [
+      447.5,
+      79.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 7 shadow",
+     "box": [
+      368.0,
+      300.5,
+      26.5,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 7",
+     "box": [
+      364.5,
+      266.0,
+      33.0,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 8 shadow",
+     "box": [
+      551.0,
+      181.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 8",
+     "box": [
+      547.5,
+      146.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      404.5,
+      205.0,
+      42.5,
+      13.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      398.0,
+      169.5,
+      56.0,
+      43.5
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      409.0,
+      216.0,
+      33.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      410.0,
+      217.0,
+      25.0,
+      3.0
+     ],
+     "fill": "#c8262a"
+    },
+    {
+     "name": "damage number 164 shade",
+     "box": [
+      446.0,
+      61.5,
+      37.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 164",
+     "box": [
+      449.0,
+      61.5,
+      31.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "164",
+     "free": true
+    },
+    {
+     "name": "damage number 96 shade",
+     "box": [
+      550.0,
+      128.5,
+      28.0,
+      20.0
+     ],
+     "fill": "rgba(12,9,6,.62)",
+     "radius": 10.0
+    },
+    {
+     "name": "damage number 96",
+     "box": [
+      553.0,
+      128.5,
+      22.0,
+      20.0
+     ],
+     "style": "number_gold",
+     "size": 16,
+     "scales": false,
+     "text": "96",
+     "free": true
+    }
+   ]
+  },
+  {
+   "name": "Pause",
+   "box": [
+    745.0,
+    12.0,
+    48.0,
+    48.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 24.0,
+   "state": "dimmed",
+   "pin": "top_right"
+  },
+  {
+   "name": "dim layer",
+   "box": [
+    0.0,
+    0.0,
+    852.0,
+    393.0
+   ],
+   "dim": "play",
+   "bleed": true
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    59.0,
+    12.0,
+    678.0,
+    10.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.52
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    134.5,
+    26.0,
+    125.5,
+    21.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      125.5,
+      21.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 0.8142307692307691
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    160.5,
+    26.0,
+    91.0,
+    21.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "79",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    73.5,
+    26.0,
+    78.5,
+    21.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    59.0,
+    22.0,
+    29.0,
+    29.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    90.0,
+    26.0,
+    53.5,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 21
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    66.5,
+    29.0,
+    14.0,
+    14.5
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    566.0,
+    26.0,
+    81.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    574.5,
+    28.5,
+    16.0,
+    16.0
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    596.0,
+    26.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "624"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    655.5,
+    26.0,
+    81.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    664.0,
+    28.5,
+    16.0,
+    16.0
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    685.5,
+    26.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "2,504"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    59.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    89.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 2 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/knight_lance.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 2 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 2 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready frame",
+   "box": [
+    88.0,
+    56.0,
+    32.0,
+    31.0
+   ],
+   "part": "frame.ready",
+   "floor": false,
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2 ready star",
+   "box": [
+    111.0,
+    55.0,
+    10.0,
+    10.0
+   ],
+   "part": "pips",
+   "state": "star filled",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    119.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    149.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    179.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    209.0,
+    59.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    59.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 1 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/relic_gilded_spurs.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 1 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 1 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 1 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    89.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "relic slot 2 art",
+     "box": [
+      2.0,
+      2.0,
+      24.0,
+      24.0
+     ],
+     "picture": "art/cache/relic_whetstone.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "relic slot 2 rank pip 1",
+     "box": [
+      2.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "relic slot 2 rank pip 2",
+     "box": [
+      6.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 3",
+     "box": [
+      10.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 4",
+     "box": [
+      14.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "relic slot 2 rank pip 5",
+     "box": [
+      18.0,
+      20.0,
+      7.0,
+      7.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    119.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    149.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    179.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    209.0,
+    91.0,
+    28.0,
+    28.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "title banner plate",
+   "box": [
+    297.0,
+    51.0,
+    258.5,
+    64.0
+   ],
+   "part": "header.plate",
+   "role": "read"
+  },
+  {
+   "name": "title banner word",
+   "box": [
+    316.0,
+    76.5,
+    220.5,
+    34.0
+   ],
+   "style": "title",
+   "size": 34.0,
+   "scales": false,
+   "line_height": 1.0,
+   "text_key": "run.evolve.title"
+  },
+  {
+   "name": "title banner crest",
+   "box": [
+    345.0,
+    34.0,
+    163.0,
+    43.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "title banner crest sprig left",
+     "box": [
+      0.0,
+      24.0,
+      67.5,
+      18.5
+     ],
+     "part": "panel.crest",
+     "bleed": true
+    },
+    {
+     "name": "title banner crest sprig right",
+     "box": [
+      95.5,
+      24.0,
+      67.5,
+      18.5
+     ],
+     "part": "panel.crest",
+     "flip": "h",
+     "bleed": true
+    },
+    {
+     "name": "title banner crest seal",
+     "box": [
+      60.0,
+      0.0,
+      43.0,
+      43.0
+     ],
+     "part": "seal",
+     "bleed": true,
+     "children": [
+      {
+       "name": "title banner crest seal star",
+       "box": [
+        11.0,
+        11.0,
+        20.5,
+        21.5
+       ],
+       "part": "seal.star.wax",
+       "bleed": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "PLACEHOLDER rays",
+   "box": [
+    224.5,
+    156.0,
+    403.0,
+    199.0
+   ],
+   "fill": "rgba(120,40,160,.35)",
+   "stroke": "rgba(200,120,255,.9)",
+   "stroke_w": 1,
+   "bleed": true,
+   "children": [
+    {
+     "name": "placeholder words rays",
+     "box": [
+      8.0,
+      0.0,
+      387.0,
+      199.0
+     ],
+     "text": "rays",
+     "free": true,
+     "style": "small",
+     "size": 12,
+     "scales": false
+    }
+   ]
+  },
+  {
+   "name": "new card with its seal",
+   "box": [
+    234.5,
+    149.0,
+    383.0,
+    196.0
+   ],
+   "rotate": 5,
+   "children": [
+    {
+     "name": "card new card",
+     "box": [
+      0.0,
+      17.0,
+      383.0,
+      179.0
+     ],
+     "part": "card.frame.evolved",
+     "children": [
+      {
+       "name": "new card art",
+       "box": [
+        22.0,
+        27.0,
+        130.0,
+        130.0
+       ],
+       "picture": "art/cache/evolved_sunderlance.webp",
+       "fit": "contain"
+      },
+      {
+       "name": "new weapon word",
+       "box": [
+        176.0,
+        32.0,
+        171.0,
+        28.0
+       ],
+       "style": "title",
+       "size": 28.0,
+       "scales": false,
+       "line_height": 1.0,
+       "name_id": "evolved_sunderlance"
+      },
+      {
+       "name": "divider",
+       "box": [
+        181.5,
+        65.5,
+        160.0,
+        18.0
+       ],
+       "part": "divider"
+      },
+      {
+       "name": "recipe",
+       "box": [
+        162.0,
+        91.5,
+        199.0,
+        58.5
+       ],
+       "role": "read",
+       "part": "strip.parchment",
+       "children": [
+        {
+         "name": "recipe words",
+         "box": [
+          10.0,
+          0.0,
+          179.0,
+          58.5
+         ],
+         "style": "ink_text",
+         "size": 14,
+         "scales": true,
+         "lines": 2,
+         "text_key": "run.evolve.recipe",
+         "vars": {
+          "base_weapon": "Knight's Lance",
+          "relic": "Gilded Spurs"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "name": "card seal on its collar",
+     "box": [
+      152.5,
+      -2.0,
+      77.5,
+      49.0
+     ],
+     "children": [
+      {
+       "name": "card seal collar",
+       "box": [
+        0.0,
+        0.0,
+        77.5,
+        49.0
+       ],
+       "part": "seal.collar"
+      },
+      {
+       "name": "card seal",
+       "box": [
+        18.0,
+        2.0,
+        42.0,
+        42.0
+       ],
+       "part": "seal",
+       "children": [
+        {
+         "name": "card seal star",
+         "box": [
+          11.0,
+          10.5,
+          20.0,
+          21.0
+         ],
+         "part": "seal.star.wax"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Skip",
+   "box": [
+    59.0,
+    317.0,
+    125.0,
+    52.0
+   ],
+   "role": "secondary",
+   "part": "button.small",
+   "state": "iron",
+   "style": "button_on_iron",
+   "size": 22.0,
+   "scales": false,
+   "icon": "icon.skip",
+   "icon_h": 26.0,
+   "kind": "tool",
+   "text_key": "run.chest.skip"
+  }
+ ]
+}

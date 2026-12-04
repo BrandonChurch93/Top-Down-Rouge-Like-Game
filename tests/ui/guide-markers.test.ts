@@ -4,10 +4,10 @@
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createStore } from '../../src/app/store';
-import { settingWord } from '../../src/data/index';
+import { proseNumber, settingWord } from '../../src/data/index';
 import type { Enemy, State } from '../../src/sim/contract/index';
 import { bound } from '../../src/ui/bound';
-import { bossMarkerForm, CHEST_MARKER, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, ELITE_MARKER, elitesToFind, guideMarkers, hudSafe } from '../../src/ui/edge-marker';
+import { bossMarkerForm, CHEST_MARKER, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, ELITE_MARKER, elitesToFind, guideMarkers, hudSafe, inSight, pinOnBorder } from '../../src/ui/edge-marker';
 import type { Side } from '../../src/ui/edge-marker';
 import { hudRowShare, TOP_PINS } from '../../src/ui/hud-top';
 import type { LayoutElement } from '../../src/ui/layouts';
@@ -103,6 +103,48 @@ describe('the guide arrows to chests and elites', () => {
           if (side === 'top') expect(box.y).toBeCloseTo(toY(v, lay, safe.top), NEAR);
           if (side === 'bottom') expect(box.y + box.height).toBeCloseTo(toY(v, lay, safe.bottom), NEAR);
         }
+      }
+    });
+
+    it(`${window}: an elite or a chest seen in the band at an edge carries no arrow; one step past the screen's edge it does; under the top strip counts as off`, () => {
+      // The lead's ruling of Dec 3, 2026, 12:14 PM MT (the PICK of src/ui/edge-marker.ts). The step is half the
+      // band: the plan's own inset, halved to stand in the band's middle and as far past the edge.
+      const inset = proseNumber('edge_marker_inset_sides_bottom_L');
+      const below = proseNumber('edge_marker_inset_below_top_hud_L');
+      type Case = { side: Side; inBand: Spot; past: Spot };
+      const cases = (stripL: number): Case[] => [
+        { side: 'left', inBand: (v) => ({ x: v.x - v.w / HALF + inset / HALF, y: v.y }), past: (v) => ({ x: v.x - v.w / HALF - inset / HALF, y: v.y }) },
+        { side: 'right', inBand: (v) => ({ x: v.x + v.w / HALF - inset / HALF, y: v.y }), past: (v) => ({ x: v.x + v.w / HALF + inset / HALF, y: v.y }) },
+        { side: 'bottom', inBand: (v) => ({ x: v.x, y: v.y + v.h / HALF - inset / HALF }), past: (v) => ({ x: v.x, y: v.y + v.h / HALF + inset / HALF }) },
+        // The top: in the band under the strip it is seen; under the strip itself it is not.
+        { side: 'top', inBand: (v) => ({ x: v.x, y: v.y - v.h / HALF + stripL * v.zoom + below / HALF }), past: (v) => ({ x: v.x, y: v.y - v.h / HALF + (stripL * v.zoom) / HALF }) },
+      ];
+      const probe = ride(window);
+      for (const [i, one] of cases(probe.row * probe.state.view.base.h).entries()) {
+        const seen = ride(window);
+        addChest(seen.state, one.inBand);
+        addElite(seen.state, one.inBand);
+        const v = seen.state.view;
+        const stripL = seen.row * v.base.h;
+        const at = one.inBand(v);
+        // The case tells the two rules apart: the band's place is outside l.405's rectangle (the border's rule
+        // alone pins an arrow there) and on the screen.
+        expect(pinOnBorder(hudSafe(v, stripL), at)?.side, `case ${i}`).toBe(one.side);
+        expect(pinOnBorder(inSight(v, stripL), at)).toBeNull();
+        expect(guideMarkers(seen.forms, seen.state, seen.lay, seen.row)).toEqual([]);
+
+        const gone = ride(window);
+        addChest(gone.state, one.past);
+        addElite(gone.state, one.past);
+        expect(pinOnBorder(inSight(gone.state.view, stripL), one.past(gone.state.view))?.side).toBe(one.side);
+        const got = guideMarkers(gone.forms, gone.state, gone.lay, gone.row);
+        expect(got.map((m) => m.name).sort()).toEqual([`${CHEST_MARKER}, ${one.side}`, `${ELITE_MARKER}, ${one.side}`].sort());
+        // Pinned on l.405's border as before: where the border's rule puts a thing one whole view away on that side.
+        const far = ride(window);
+        addChest(far.state, BEYOND[one.side]);
+        addElite(far.state, BEYOND[one.side]);
+        const farGot = guideMarkers(far.forms, far.state, far.lay, far.row);
+        expect(got.map((m) => m.box)).toEqual(farGot.map((m) => m.box));
       }
     });
 

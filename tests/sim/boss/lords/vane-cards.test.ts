@@ -6,6 +6,7 @@ import type { Shape, Vec } from '../../../../src/sim/contract/index';
 import { NEAR, at, enter, events, hazards, inside, kit, lordBody, lordFixture, own, radians, rideRound, rideTo, tick, toPhase, until, untilStep, view } from './helpers';
 import type { LordFixture } from './helpers';
 import { take } from './plan-lords';
+import { planLordHitMult } from './plan-balance';
 
 const V1 = 'V1. Gate Sweep, Castellan Vane';
 const V2 = 'V2. Gate Thrust, Castellan Vane';
@@ -29,8 +30,8 @@ function lasts(f: LordFixture): number {
 function rawOf(f: LordFixture, cls: 'Hit' | 'Heavy' | 'Crushing'): number {
   const n = f.data.number;
   const level = f.state.meta.level;
-  const land = f.data.columns('lord_hit_land_mult')[`Land ${level.land}`];
-  return n(cls.toLowerCase() as 'hit') * (1 + n('level_dmg_step') * (level.level - 1)) * (1 + n('land_dmg_step') * (level.land - 1)) * (typeof land === 'number' ? land : 1);
+  // The land's factor off the plan's own lines (BALANCE.md l.254, l.263), not off the data.
+  return n(cls.toLowerCase() as 'hit') * (1 + n('level_dmg_step') * (level.level - 1)) * (1 + n('land_dmg_step') * (level.land - 1)) * planLordHitMult(level.land);
 }
 
 /** Where a strike that starts at a point and runs along an aim meets a circle it starts in. */

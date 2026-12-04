@@ -127,7 +127,7 @@ async function tab(targetId) {
 }
 const inFront = (targetId) => send('Target.activateTarget', { targetId });
 /** The ride's record as it lies in the browser's storage: what it was saved for, or null. */
-const KEPT_WHY = `(() => { const whys = []; for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (/run\\.[ab]$/.test(key)) { const m = /"why":"([^"]*)"/.exec(localStorage.getItem(key)); if (m) whys.push(m[1]); } } return whys; })()`;
+const KEPT_WHY = `(() => { const whys = []; for (let i = 0; i < localStorage.length; i++) { const key = localStorage.key(i); if (/\\.run(\\.[^.]+)?\\.[ab]$/.test(key)) { const m = /"why":"([^"]*)"/.exec(localStorage.getItem(key)); if (m) whys.push(m[1]); } } return whys; })()`;
 
 try {
   const { product } = await send('Browser.getVersion');
