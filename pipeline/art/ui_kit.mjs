@@ -171,6 +171,13 @@ export const PACKER = 'ui_kit';
 /** The binds, written by hand (see take()), and the folder of the tool's files under original/. */
 export const BINDS = 'binds.json';
 export const TAKES = 'takes';
+/**
+ * The app's icon (game-plan/LEAD-RULINGS.md l.216, LR159; the lead's order of Dec 3, 2026, 9:17 PM MT): the
+ * master and its exports are made by assets-src/ui-kit/icon/make.py and lie in that folder with their record.
+ * This script ships, byte for byte, the exports the record gives a place under assets/ui/ (`ships`: the ones a
+ * page names; the stores' files stay beside the sources) and writes the register's part the record names.
+ */
+export const ICON = 'icon/icon.json';
 /** The manifest that says the register is made by code (marks reads `"made": "code"` from a part.json among the pack's `sources`). Not in the folder's root, where `npm run art` would take it for a part of its own. */
 const MADE = 'made/part.json';
 /**
@@ -800,6 +807,33 @@ export function build(root = ROOT) {
   for (const [name, row] of Object.entries(parts)) { const s = asked(name); if (s) row.asked_by = s; const into = asks.get(name)?.built_into; if (into) row.built_into = into; }
   // A row that shares its picture with a row the register does not hold says no `copy_of` (nothing to point at).
   for (const row of Object.values(parts)) if (typeof row.copy_of === 'string' && !parts[row.copy_of]) delete row.copy_of;
+  // The app's icon: the exports that ship, each held to the bytes its record names, and the register's part.
+  const iconFiles = new Map();
+  if (existsSync(join(root, SRC, ICON))) {
+    const icon = readJson(join(root, SRC, ICON));
+    const again = `run ${SRC}/icon/make.py`;
+    const from = [icon.take?.file, icon.original?.file].map((f) => `${SRC}/${f}`);
+    for (const [f, sha] of [[icon.take?.file, icon.take?.sha256], [icon.original?.file, icon.original?.sha256]]) {
+      const path = join(root, SRC, String(f));
+      if (!existsSync(path)) faults.push(`the icon: ${SRC}/${f} is not there`);
+      else if (sha256(readFileSync(path)) !== sha) faults.push(`the icon: ${SRC}/${f} is not the file ${SRC}/${ICON} holds (sha256: ${again})`);
+      else originals[`${SRC}/${f}`] = sha;
+    }
+    for (const e of icon.exports ?? []) {
+      if (typeof e.ships !== 'string') continue;
+      const path = join(root, SRC, e.file);
+      if (!existsSync(path)) { faults.push(`the icon: ${SRC}/${e.file} is not there (${again})`); continue; }
+      const bytes = readFileSync(path);
+      if (sha256(bytes) !== e.sha256) faults.push(`the icon: ${SRC}/${e.file} is not the file ${SRC}/${ICON} holds (sha256: ${again})`);
+      files.set(e.ships, bytes);
+      iconFiles.set(e.ships, { size: e.size, from });
+    }
+    const part = icon.part;
+    const shown = (icon.exports ?? []).find((e) => e.ships === part?.file);
+    if (!part || typeof part.name !== 'string' || !shown) faults.push(`the icon: ${SRC}/${ICON} names no part, or a part whose file does not ship (${again})`);
+    else if (parts[part.name]) faults.push(`the icon: the register holds a part ${part.name} already`);
+    else parts[part.name] = { file: shown.ships, size: shown.size, frame: { x: 0, y: 0, w: shown.size[0], h: shown.size[1] }, kind: 'piece', status: icon.status, bound: `the app's icon, ${icon.ruling}: the master made by ${SRC}/icon/make.py, cut to this size`, take: icon.take.file, from: from[0] };
+  }
   // The hold of every picture, on every row of it (see HOLDS).
   const held = holdsOf(root, parts);
   faults.push(...held.faults);
@@ -852,6 +886,9 @@ export function build(root = ROOT) {
     // The picture of a well: made by assets-src/ui-kit/wells/make.py from its track's picture, which is its original.
     const track = wellFiles.get(path);
     if (track) { const [w, h] = own(kit.rows[track]); frames[`${track}.well/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [`${SRC}/${kit.rows[track].original}`] }; continue; }
+    // An export of the app's icon: made by assets-src/ui-kit/icon/make.py from the take and the picked original.
+    const cut = iconFiles.get(path);
+    if (cut) { frames[`${path.slice(path.lastIndexOf('/') + 1, path.lastIndexOf('.'))}${path.endsWith('.ico') ? '.ico' : ''}/whole`] = { sheet: at, ...(path.endsWith('.ico') ? {} : { x: 0, y: 0, w: cut.size[0], h: cut.size[1] }), from: cut.from }; continue; }
     const name = path.slice('kit/'.length, path.lastIndexOf('.'));
     const [w, h] = own(kit.rows[name]);
     frames[`${name}/whole`] = { sheet: at, x: 0, y: 0, w, h, from: [kit.rows[name].take ? `${SRC}/${kit.rows[name].take}` : `${SRC}/${kit.rows[name].original}`] };

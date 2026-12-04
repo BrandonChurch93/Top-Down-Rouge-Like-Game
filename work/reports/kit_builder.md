@@ -4,6 +4,35 @@ Q8, the interface kit (P13 of work/SAMPLE-MAP.md 3.2; its section 1.8). Branch `
 
 
 
+## KIT 16: the app's icon by LR159, the master and the exports, a WORKING PICTURE, NOT APPROVED (9:19 to 9:35 PM MT, Dec 3, 2026)
+
+The lead, 9:17 PM MT (for the gate's M12.14): the master by ONE edit of the clean UI9-4; tests red first; the exports of LR159's list by one script; a row of ASSETS.md and the register's part as a working picture; a sheet. Built before the damage-figure sheet because the landed-t36 mail was not in.
+
+- THE TAKE: 1 made, `app.icon` take 1, `assets-src/ui-kit/original/takes/app_icon_t1.png`, kept as a working picture, NOT APPROVED. STATED: the call named `gpt_image_2_6_sunburst` (the words in RECIPE.md, KIT 16, written 9:21 PM before the call). MEASURED by `npm run marks`: the file's block says `gpt-image` and no more, made 9:21:30 PM MT. The kit's count of takes: 9 made.
+- MEASURED: the model repainted the whole square (inside radius 490 px the take differs from the original by 9.1 levels on the mean), so the original is laid back by script: `assets-src/ui-kit/icon/make.py` takes the take in the grey wedges and the rim alone. The master `icon/master.png`: 1254 x 1254 RGB, sRGB chunk, 2,465,483 bytes; 1,439,172 px the original's, 32,598 mixed at the seam (none inside radius 490 px), 100,746 the take's.
+- THE TESTS (`tests/world/kit/ui_kit.icon.test.ts`, 7): RED in f7715806 (7 failed: no record); green now. They hold: the interior inside radius 490 px pixel for pixel the original's; no grey of `#797773` in the four corners nor on the rim; no transparent pixel; the 1024 px file 1024 x 1024, opaque, sRGB; the list whole with sizes, bytes and sha256; the adaptive layers; the .ico's three sizes; what ships and the register's part.
+- THE EXPORTS, by `python3 assets-src/ui-kit/icon/make.py` (MEASURED, the files' own bytes):
+  - `icon/store/app-icon-1024.png`: 1024 x 1024, 1,717,992 bytes; does not ship (the store build's)
+  - `icon/store/play-icon-512.png`: 512 x 512, 511,316 bytes; does not ship (the store build's)
+  - `icon/store/adaptive-foreground-432.png`: 432 x 432, 264,447 bytes; does not ship (the store build's)
+  - `icon/store/adaptive-background-432.png`: 432 x 432, 1,186 bytes; does not ship (the store build's)
+  - `icon/store/adaptive-monochrome-432.png`: 432 x 432, 2,092 bytes; does not ship (the store build's)
+  - `icon/web/icon-maskable-512.png`: 512 x 512, 454,285 bytes; ships as `assets/ui/icon/icon-maskable-512.png`
+  - `icon/web/icon-maskable-192.png`: 192 x 192, 70,966 bytes; ships as `assets/ui/icon/icon-maskable-192.png`
+  - `icon/web/icon-any-512.png`: 512 x 512, 454,285 bytes; ships as `assets/ui/icon/icon-any-512.png`
+  - `icon/web/icon-any-192.png`: 192 x 192, 70,966 bytes; ships as `assets/ui/icon/icon-any-192.png`
+  - `icon/web/apple-touch-icon.png`: 180 x 180, 63,049 bytes; ships as `assets/ui/icon/apple-touch-icon.png`
+  - `icon/web/favicon-32.png`: 32 x 32, 2,614 bytes; ships as `assets/ui/icon/favicon-32.png`
+  - `icon/web/favicon-16.png`: 16 x 16, 777 bytes; ships as `assets/ui/icon/favicon-16.png`
+  - `icon/web/favicon.ico`: 48 x 48, 9,040 bytes; ships as `assets/ui/icon/favicon.ico`
+- THE PATHS THE PAGE WOULD NAME (not wired by me; index.html and the manifest are the lead's to route): `assets/ui/icon/favicon.ico`, `assets/ui/icon/favicon-32.png`, `assets/ui/icon/favicon-16.png` (the tab); `assets/ui/icon/apple-touch-icon.png`; the manifest's four entries `assets/ui/icon/icon-any-192.png` and `icon-any-512.png` (purpose any), `icon-maskable-192.png` and `icon-maskable-512.png` (purpose maskable). The store build's files: `assets-src/ui-kit/icon/store/app-icon-1024.png` (Apple; the file M12.14 reads), `play-icon-512.png`, `adaptive-foreground-432.png`, `adaptive-background-432.png`, `adaptive-monochrome-432.png`.
+- THE KIT (`pipeline/art/ui_kit.mjs`): ships the eight web files byte for byte under `icon/`, each row of the pack traced to the take and the picked original; the register's part `app.icon` (`icon/icon-any-512.png`, kind piece, status `not approved`, hold `menus`). MEASURED: 188 parts, 188 files, 1 lacking as before; `--check` whole; `npm run marks` PASS, 0 faults (190 files under public/assets/ traced).
+- TWO TESTS OF THE KIT CHANGED, and why (`tests/world/kit/ui_kit.hold.test.ts`): "every picture of the pack has one of the two words" now leaves out the icon's files that no part names (the page's own, which no painter loads: they have no word); "no picture ships twice" leaves out the `maskable` files, which the plan's list asks beside the `any` ones and which are the same pixels.
+- THE LEDGER (`node src/app/doorways/picture-memory.mjs`, MEASURED: PASS, peak 184.5 MB of 300 MB): it counts every picture under public/, so the seven icon pictures no painter loads stand in its base, 1,478,208 bytes that the game never holds; the part's 512 px file stands with the menus, 1,048,576 bytes, and that one the painter does load (src/ui/kit-register.ts loads every part's file) though no screen shows it.
+- THE SHEET: `assets-src/ui-kit/proof/Dusk Knight - kit app icon by LR159, the master beside the approved UI9-4, the four corners at 400 percent, and the 1024, 180, 32 and 16 px cuts - 5300x3510.webp` (1,863,138 bytes), by `assets-src/ui-kit/proof_app_icon.py`. It also shows the Android layers, which the order did not ask. LOOKED AT; the faults a fresh eye would name are in RECIPE.md, KIT 16 (the seam's faint arc in both right corners, a kink in the cloak's edge lower right, the dark band between the plume's locks upper left, the monochrome blob that does not read as a helmet, the 16 px smudge).
+- NOT DONE: index.html, the manifest, the store build (not mine). No second take (one was the order). The monochrome layer is not drawn.
+- QUESTIONS, each with my pick: (1) the monochrome silhouette by colour is poor; a drawn one needs a take or a hand: my pick, leave it until Brandon has seen the master. (2) the part `app.icon` makes the painter load a 512 px picture no screen shows: my pick, keep it as ordered, or name the part and let it carry no file if the register's reader allows a part without one (it does not today). (3) `maskable` and `any` as two files of the same pixels: my pick, two files, as the list reads.
+
 ## O238, the correction: each window from its own ride (the tools, 9:02 to 9:11 PM MT, Dec 3, 2026; the sheet waits on the landed t36)
 
 The lead, 8:49 PM MT: the stored ride `replays/la1-1-all-seed-0` is a COMPUTER's ride (STATED by the scene's agent, measured on the built page: view 24 x 13.5 L); a phone window laid over it cuts its view, so the two phone panels of the sheet at step 19264 are no readings of a phone's play. Not a fault of the painting; a fault of what the panel claims. ORDER: the sheet again with each panel from the judged ride of its own window at the Giant's fight, the step under each panel, and per panel whether a figure lies under a HUD piece; after the landed-t36 mail.
