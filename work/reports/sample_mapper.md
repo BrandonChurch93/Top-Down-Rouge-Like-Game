@@ -6,7 +6,7 @@ stand the entries of the lords of lands 5 to 8 (branch agent/lords-2, to its rev
 whole from that branch on Dec 3, 2026 (this branch's own copy of the file was older than rev 7). The
 frame of the land rules is the enemies' agent's (work/reports/enemies_builder.md).
 
-## Rev 20's whole run on the union with the enemies' candidate: three reds, none of rev 20 (Dec 4, 2026, 5:49 AM MT); no file of the game moved; not handed in
+## Rev 20's whole run on the union with the enemies' candidate: three reds, none of rev 20 (Dec 4, 2026, 5:48 AM MT); no file of the game moved; not handed in
 
 Rev 21 (648a7b5e) is TAKEN for t39 in b970e87e's place (the lead's mail of 5:19 AM MT, STATED), one pair with
 the elites' 625ab109. Rev 20 by the same mail: "rides t39 on its own sha beside this one, as a pair with D's
@@ -19,7 +19,7 @@ enemies-t39 rev that holds LandRule.keep, when its whole run on the union with D
   and kept-note.test.ts: 5 files, 79 passed, 0 failed, 1 skipped. The whole `npm test` from 5:17:31 to
   5:42:57 AM MT, exit 1: 889 files, 13,334 tests: 13,261 passed, 6 expected fail, 3 FAILED, 52 skipped,
   12 todo. `npm run build` after it: exit 0.
-- THE THREE REDS, none in a file of mine, and each RED ON THE ENEMIES' 0ca0f86d ALONE (MEASURED 5:44 to
+- THE THREE REDS, none in a file of mine, and each RED ON THE ENEMIES' 0ca0f86d ALONE (MEASURED 5:43 to
   5:47 AM MT on that sha checked out with nothing of mine, the three files alone: 3 failed, 15 passed):
   - tests/sim/director/walls-ride.test.ts, "WALLS: the stored ride replays/la1-1-none-seed-3.json of LA1.1
     plays equal at every checkpoint and at its end" (index 24); red there at 3:27 AM MT too (dac94f8b).
