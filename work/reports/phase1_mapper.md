@@ -1,5 +1,18 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 42 in work, sixth note: the fetches of 11:08 and 11:17 PM MT laid (the capture's, the effects' and the data's reports) (Dec 3, 2026, 11:21 PM MT, read from the clock)
+
+Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
+
+- MEASURED at 11:21 PM MT by `git ls-remote`: main is bced987f; `trial/t37` is on origin at 8bfbdb14 (not merged, not read).
+- Read whole and laid since the fifth note, every quoted piece checked against the report's text by the script: the capture's (PLAYPROOF 5: the real-frames leg and the software card's reading are built and green whole on its branch; red first was not had on its card; the judged list after t36 by what each view needs; the play proof on the landed main of t36, nine of nine pairs, MEASURED by the capture agent), the effects' (the Censer's curls: a sheet before the rev, two questions with picks), the data's (DV31 with the view of the roles' caps; DV32, one row of the overrides, pushed and not run whole; seven tests red by it in two other owners' folders).
+- The store now (MEASURED by the script, on the reports as read, not a pushed rev): 595 open rows of 910 ids; 20 new since rev 41 (O891 to O910); 5 closed (O840, O615, O90, O425, O745); by what a row waits on: nothing 203, the lead 203, another owner 118, not owed 32, Brandon 28, CONTRACT 4 8, the data 3, UNKNOWN 0.
+- The three new rows of these fetches: O908 (the lead's, for the manager: where every frame is over the stall length a Resume is followed by a new Pause; MEASURED by the capture agent on a card that draws by software), O909 (no owner; not owed now by the lead's word as the capture agent quotes it: which rev parts two judged rides of t36 from T35's inputs is UNKNOWN), O910 (the data's: the seven tests DV32 turns red wait on the knight painter's and the scene's mends; both have a commit on their branches by its subject, and whether the seven are green on a tree with the three is UNKNOWN).
+- Rows moved by a head's commit subject alone, each saying so and that no report block stood at the fetch: O906 (the walls: the contract's words are pushed, so the row waits on the rider's own laying, which is on a new branch `agent/rider-field-walls`), O905 (the scaffold's mend is pushed and merged in the boss roles' hook 2), O836, O879, O898, O904.
+- 62 open rows wait on "the lead: t37 and its landing" (MEASURED by the script).
+- Not laid (heads that moved with no report block and no row of mine that names them): `agent/scene-32` 8c5ed66a (five commits of BUILD-37's points 3 and 5), `agent/enemies` 6de518a5 (186c3be5, the way out's probe step from the data: O481 is not moved by a subject alone), `agent/signs-a-told` cb15fb01 beyond its merge in the hook.
+- NOT DONE: section 4.5's table (waits for the gate's block on `agent/gate`); the merge of main (at the landing mail); the landing's pass for true; the reports pushed after 11:17 PM MT; the owners' mails for rows newly their own (sent once, after rev 42 is pushed). No npm test: nothing but words is in work.
+
 ## OWED rev 42 in work, fifth note: the eight reports that moved by 11:01 PM MT read and laid; the landing's pass written and tried dry (Dec 3, 2026, 11:06 PM MT, read from the clock)
 
 Not a rev: `agent/phase2-map` stands at rev 41 `95c6d2a9`, which is first in t37's list (the lead's mail of 10:28 PM MT, STATED). Rev 42 is handed in after the tools agent's gate ends and after t37's landing mail, over the landed main.
