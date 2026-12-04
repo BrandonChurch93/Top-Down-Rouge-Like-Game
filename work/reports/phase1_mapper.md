@@ -1,5 +1,19 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 101, PUSHED and handed in by mail to replace rev 100: a fetch at 4:03 PM MT, 20 moved heads, the shas rev 100 could not read (Dec 4, 2026, 4:10 PM MT)
+
+- `src/data/MANIFEST.json`: NOT moved by me; on my branch it is the round's trial's (19c2c122), brought by the merge d01a0c5c. `agent/phase2-map` 0d5051133b0613f13d23bc5bc1bb0cc113d6c02c (OWED rev 101, written 4:07 PM MT) over 551c23a79d12fdccf51738968477acece52986c4 (rev 100). Main at the push: c6df503f866e42f876c7575c00433fff6535ac74 (MEASURED by `git ls-remote origin main`, compared by the script with the sha the file names: equal).
+- THE LEAD (its mail of 4:04 PM MT, STATED): OWED 100 551c23a7 is TAKEN for the round after in the place of d01a0c5c; main stays merged in it; a rev 101 before the close replaces it by my mail.
+- WHAT DIFFERS (MEASURED by `git diff --name-only`): from 551c23a7, `work/OWED.md` alone; from d01a0c5c, that file and main's six files of record (the merge 102bfd51); none under `src/` or `tests/`. NO WHOLE RUN for this rev. The whole run that stands is d01a0c5c's.
+- COUNTS (MEASURED by the script that writes the file): 755 open rows of 1,275 ids; 0 closed in this rev; 1 new (O1275); 1 row under another wait (O1241).
+- BY WAIT (MEASURED, the same script): the lead 252, nothing 237, another owner 146, not owed 54, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 4, CONTRACT 3 0.
+- THE FETCH of 4:03 PM MT: main c6df503f and `trial/t41` 19c2c122 did not move; 20 heads of other owners moved, four of them new branches (`agent/rider-field-trays`, `agent/screens-marker`, `agent/world-giants-outline`, `agent/world-rider-24-frost3`), each named in a row by its subject.
+- NOW IN MY CLONE: FROST 3 fe4672f5 (O1262, with Q4's line of the ask); J2's 514490ea, taken by J2's word, its list mailed to DATA by J2 at 4:00 PM MT (O1269, O1186); LORD 33 4368ede8 (O1237).
+- THE OUTLINE: `agent/world-bodies` 0a1c2eef holds Q4's OUTLINE 2 8ee8fb31 and the giants' 602f21e5 (MEASURED by ancestry); O1241 moves from nothing to another owner (the bodies' builder's union).
+- LAID FROM REPORTS: Q2's (3:56 PM MT, whole): 9afb20b0 taken, rides after R116 is whole (O1267); the cost of the shade as a layer, STATED (O1268). DATA's: DV42 bd54999a handed in; addendum 028's row not done (O1270, O1254). V1's hand-in 3e5dd274 (O1166). `sink.markOver` on `agent/scene-round-c` ea488a24 by its subject (O1257).
+- NEW ROW: O1275, R118 the boss's edge marker, on `agent/screens-marker` d9698f3d (G's; by its subject and G's report's three lines).
+- NOT DONE: Q7's, Q3B's, Q6's and C's reports of this fetch; the others past the lines quoted; D2's, D's, F's, G3's, C2's, H's of the fetches before; whether a fault of 45c is mended on f78aca0a; whether J 50 hands the hit on; the lead's rulings of 12:49 to 3:26 PM MT (not on main); the judged list view by view.
+
 ## OWED rev 100, PUSHED and handed in by mail: the lead's mail of 3:53 PM MT laid, L1's and D2's mails, four reports; the list of the held rows (Dec 4, 2026, 4:02 PM MT)
 
 - `src/data/MANIFEST.json`: NOT moved by me; on my branch it is the round's trial's (19c2c122), brought by the merge d01a0c5c. `agent/phase2-map` 551c23a79d12fdccf51738968477acece52986c4 (OWED rev 100, written 3:59 PM MT, pushed 4:02 PM MT) over f8b0fee2 (rev 99) over 102bfd51 (the merge of main c6df503f) over the taken hand-in d01a0c5c0f03228e80ecbea87b6aeae52446e3e8. Main at the push: c6df503f866e42f876c7575c00433fff6535ac74 (MEASURED by `git ls-remote origin main`, compared by the script with the sha the file names: equal).
