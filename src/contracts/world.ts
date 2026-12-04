@@ -347,6 +347,46 @@ export interface WorldItem {
     readonly size: number; readonly size2: number; readonly angle: number;
   } | undefined;
   /**
+   * kinds hazard and warning (kit/REQUESTS.md R95, the marks' painter's ask; the lead's order of Dec 4, 2026,
+   * 8:53 AM MT and its yes of 11:51 AM MT to the shape picked with that painter; game-plan/BALANCE-feel.md
+   * l.189: a mark is painted as "the card's shape grown outward by `mark_paint_outset_L` on every side, as a
+   * true offset (round corners) ... Clipping at walls is done after growing"): what cuts the mark's PAINT,
+   * said of the GROWN shape, so that a painter stops the paint where a wall stands and knows no wall of the
+   * state. `cut` (above) says what the walls leave of the rules' own shape, for the scene's stand-in; this
+   * word says where the paint of the grown shape ends, and a painter that reads it reads `cut` no more.
+   * Absent: nothing cuts the paint (no ring wall stands, no wall reaches the grown mark, the hazard carries
+   * no clip), and on every other kind. Each part is absent where it cuts nothing; a painter that does not
+   * read the word paints the grown mark whole: more than hurts, never less.
+   * `ring`: the ring wall's inner FACE as the rules hold it (src/sim/contract/types.ts, BossRing: its centre
+   * `x`, `y` and its radius `r`), while a ring wall stands locked: the paint lies inside that circle.
+   * `boxes`: the solids that cut a mark (src/sim/contract/clip.ts, clipWalls: a map's wall, and a gate as
+   * the wall; never a pillar, a prop or a barrier), those alone that reach the grown mark, each the solid's
+   * own box said with ALL of `hole`'s fields and by `hole`'s habit (`x`, `y` and `x2`, `y2` the two ends of
+   * the capsule that lies in it, `size` its half width, `size2` half its length, `angle` the way of its
+   * length): the paint lies in no box. They stand on a mark of any shape, with the hazard's clip or without.
+   * `wedges`: only where the hazard carries the walls' clip and its shape has a centre to be shadowed from
+   * (clip.ts, clipCentre: a circle, a ring, a sector; never a capsule or a box, which carry boxes alone):
+   * what the walls leave of the GROWN shape, as `cut` says pieces: a wedge from the way `from` to the way
+   * `to` about the item's own `x`, `y` that reaches `r`, in `cut`'s frame and order; 0 <= `r` <= `size` +
+   * `mark_paint_outset_L`. A piece whose `r` is that whole length ends at the grown rim, and the rim's line
+   * belongs there; a piece with less ends at a wall and carries no rim line. An empty list: nothing of the
+   * mark is painted (its middle stands in a wall).
+   * The rule: a place is painted if it lies in the grown mark, inside `ring` where one is given, in a wedge
+   * (no farther from `x`, `y` than that wedge's `r`) where wedges are given, in no box, and not in `hole`.
+   * Each part takes away; none adds ground.
+   * Frame: the item's own, L on the state's ground, y down the screen; ways in radians as atan2(y, x) of
+   * src/core/math.ts measures them. The object and its lists are the scene's own, used again at the next
+   * picture: read them, do not keep them.
+   */
+  readonly paintCut?: {
+    readonly ring?: { readonly x: number; readonly y: number; readonly r: number } | undefined;
+    readonly boxes?: readonly {
+      readonly x: number; readonly y: number; readonly x2: number; readonly y2: number;
+      readonly size: number; readonly size2: number; readonly angle: number;
+    }[] | undefined;
+    readonly wedges?: readonly { readonly from: number; readonly to: number; readonly r: number }[] | undefined;
+  } | undefined;
+  /**
    * kind enemy: which picture of its body's Bestiary entry the body is drawn as, from 1 (LR65,
    * game-plan/GAME-PLAN-systems.md l.521: "tougher forms, veteran elites, stronger boss forms and a lord's
    * phases are further pictures inside an entry"). Absent: 1, the body's first picture. A regular: 2 on a
