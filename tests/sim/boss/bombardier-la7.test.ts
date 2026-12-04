@@ -16,7 +16,7 @@
 // THE TEST'S RIDER: the stub of the rider moves nobody and is hurt by nothing, so a knight who rides is put
 // at his place before every tick, and a ring that catches him is spent by the test's own hand, as the
 // rider's module spends it.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { bossAttackCards, kitCard, kitCardNumber, kitNumber, rosters, soundCues } from '../../../src/data/index';
 import type { Hazard, Shape, SimEvent, Vec } from '../../../src/sim/contract/index';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
@@ -25,6 +25,13 @@ import type { Frame } from '../../../src/sim/boss/role';
 import { TRAMPLE_KEY, budsOf, trampleOwn, trampleTheBuds } from '../../../src/sim/boss/bombardier-la7';
 import { NEAR, events, rideTo, roleFixture, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests ride a fixture, a second or two the file on a quiet machine, and a whole run on two cores under load
+// has made such files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<BombardierKit>;
 

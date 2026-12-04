@@ -11,6 +11,12 @@ import { describe, expect, it } from 'vitest';
 import { ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 import { DEAD, coloursOf, deadFaults, deadPlates, deadRow, ratio } from '../../../pipeline/art/ui_kit.contrast.mjs';
 
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
 type Row = { file: string; sha256: string; size: [number, number]; caps: [number, number]; row?: number; pixels?: number; least: number | null; middle?: number; most?: number; why?: string };
 type Dead = { state: string; treatment: string; ink: string | null; floor: number; rule: string; rows: Record<string, Row>; not_measured: { part: string; why: string }[] };
 
@@ -25,7 +31,7 @@ const styles = JSON.parse(readFileSync(join(ROOT, 'src/data/ui/styles.json'), 'u
 const sha = (b: Uint8Array) => createHash('sha256').update(b).digest('hex');
 const copy = <T,>(v: T): T => JSON.parse(JSON.stringify(v)) as T;
 
-describe('the dead label\'s ink on the kit\'s dead plates', () => {
+describe('the dead label\'s ink on the kit\'s dead plates', { timeout: READS_MS }, () => {
   it('measures every plate of the register the record calls painted as the off state, and no other', () => {
     const painted = Object.keys(parts).filter((name) => kit[name]?.painted_as === live.state).sort();
     expect(painted.length).toBeGreaterThan(1);

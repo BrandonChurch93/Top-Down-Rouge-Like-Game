@@ -2,7 +2,8 @@
 // plays, the host's refusal, a held tick, the leaving, a rush cut at a solid, a group that lands once, a
 // summoner's cap. The places and the times are the cards' own numbers, read by their keys.
 import { describe, expect, it } from 'vitest';
-import type { AnyShape, Solid } from '../../../../src/sim/contract/index';
+import { wholeOf } from '../../../../src/sim/contract/index';
+import type { Hazard, Solid } from '../../../../src/sim/contract/index';
 import { makeHandBed } from '../handbed';
 import { eliteCards, eliteNumber, elites } from '../../../../src/sim/enemies/elites/index';
 import { half, idByName, makeEliteBed, runOut, start } from './bed';
@@ -243,7 +244,8 @@ describe('the elites\' hand', () => {
     const open = lay();
     const atOpen = start(open, heading);
     // The lane's far edge: its capsule is set in by its radius, so the edge is a radius past its last point.
-    const farOf = (s: AnyShape): number => (s.kind === 'capsule' ? s.x1 + s.r : NaN);
+    // The far end of a lane; a holed shape's is its whole shape's (wholeOf: this reader fills).
+    const farOf = (of: Hazard['shape']): number => { const s = wholeOf(of); return s.kind === 'capsule' ? s.x1 + s.r : NaN; };
     expect(farOf(open.hazards()[0]!.shape)).toBeCloseTo(n('reach_L'));
     expect(run(open, atOpen)).toMatchObject({ nearHurt: true, pastHurt: true });
     // A solid of a class whose near edge stands on the lane's centre line at `wall`.

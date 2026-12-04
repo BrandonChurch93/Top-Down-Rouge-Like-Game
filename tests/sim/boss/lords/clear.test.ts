@@ -9,13 +9,20 @@
 // ride-suite.ts, on the field's own clearing.
 //
 // No number of the game is typed: the ring, the band, the bodies and the props are read from the data.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { proseNumber } from '../../../../src/data/index';
 import { solidCircle, solidGap, solidsOf } from '../../../../src/sim/contract/index';
 import type { Solid, Vec } from '../../../../src/sim/contract/index';
 import { LORD_RING_CLEARS_PROPS } from '../../../../src/sim/boss/lords/frame';
 import { NEAR, events, hazards, kit, lordBody, lordFixture, own, rideTo, tick, until, warn } from './helpers';
 import type { LordFixture } from './helpers';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 interface Call { tick: number; x: number; y: number; r: number; ids: number[] }
 

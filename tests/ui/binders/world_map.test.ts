@@ -3,7 +3,7 @@
 // a composed moment is itself a view (its counts, its wallet, its pick), and the binder must make each
 // moment out of another moment's file.
 import { readFileSync } from 'node:fs';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { levels } from '../../../src/data/index';
 import { buildData, firstRideStart } from '../../../src/sim/contract/index';
 import { LANDS, bind, clearedIn, isOpen, landControl, momentOf, newSaveView, screens, show } from '../../../src/ui/binders/world_map';
@@ -17,7 +17,10 @@ import * as road from '../../../src/ui/binders/world_map';
 import { emptyKept, keptOf } from '../../../src/ui/binders/g2/account';
 import { OPENS } from '../../../src/ui/binders/g2/deeds';
 import { saveA } from '../../../src/ui/binders/fixtures/account';
-import { pressable, unanswered } from './g2-kit';
+import { pressable, unanswered, G2_READS_FILES_MS } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const FAMILIES = ['computer', 'ipad', 'upright_phone', 'sideways_phone'] as const;
 const PHONES: readonly string[] = ['upright_phone', 'sideways_phone'];

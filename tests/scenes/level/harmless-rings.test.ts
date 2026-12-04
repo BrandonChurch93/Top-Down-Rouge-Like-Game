@@ -6,7 +6,7 @@
 // ring lay no closed line. RED CONTROL: an elite's form mark, a danger's, is a closed line and is found.
 import { describe, expect, it } from 'vitest';
 import { PHASE_1_BODIES, demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { CHEST_SOURCES, COIN_LOOKS, ELITE_FORMS, FLAG, PICKUP_LOOKS, RING_LOOKS, SPARK_LOOKS, blankItem } from '../../../src/scenes/level/kinds';
+import { CHEST_SOURCES, COIN_LOOKS, ELITE_FORMS, FLAG, PICKUP_LOOKS, RING_LOOKS, SPARK_LOOKS, blankItem, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { BROKEN_RING_SHAPES, STATIC_SHAPES, layItem } from '../../../src/scenes/level/table';
@@ -72,7 +72,7 @@ describe('the rings of the harmless things\' stand-ins are separated segments (L
       }
       // The picture holds the kinds asked of: the test is not passed by an empty field.
       for (const kind of ['coin', 'pickup', 'chest', 'ring', 'rider'] as const) expect(seen.has(kind), `${name}: ${kind}`).toBe(true);
-      const rider = list.find((it) => it.kind === 'rider')!;
+      const rider = list.find(isKnight)!;
       expect(shapesOf(rider).some((shape) => (BROKEN_RING_SHAPES as readonly string[]).includes(shape))).toBe(true);
     }
     // RED CONTROL: the same reader finds the closed line of a danger's mark.

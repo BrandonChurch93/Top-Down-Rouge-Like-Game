@@ -4,6 +4,7 @@
 // optional member). The cues of the scene that go with it are the gold cues of an elite going off and coming on:
 // game-plan/GAME-PLAN-settings.md l.39 ("edge arrows for off-screen chests and elites"; the danger marks stay).
 // The level's own scene needs a browser: the page's check (tests/app/page-check.mjs) holds what it was told.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import { noWorld, WorldBoot } from '../../src/app/world';
 import type { TakesGuideArrows } from '../../src/app/world';

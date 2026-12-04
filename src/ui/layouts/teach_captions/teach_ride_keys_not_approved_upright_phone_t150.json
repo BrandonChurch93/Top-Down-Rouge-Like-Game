@@ -1,0 +1,892 @@
+{
+ "screen": "First-run teaching captions, teach_ride_keys_not_approved",
+ "screen_id": "teach_captions",
+ "shape": "upright_phone",
+ "ref": "out/teach_captions/ref/5_UI29-3_m1_-_852x1846.webp",
+ "proposals": [
+  "Hold to ride shows one icon, that of the device last used (R8): the touch ring with its knob pushed, the W A S D caps, or the left stick with L on it. Why: the icon is the steering cue; a pushed knob says move the thumb better than a still one. On the computer, while Mouse control is Steer, the mouse stands in place of the caps (P2C-131 (e), changes LR341): lit with `Hold to ride` where Hold click to steer is on, unlit with `Point to ride` where it is off. Mouse control is off by default (mouse_control_mode), so the caps are what a first ride shows.",
+  "Hold to ride stands on the notice plate (P2-5: every lesson), its words in `call` (P2-7), cream. Why: the two points name the same lesson; the plate keeps the words read over a crowd.",
+  "iPad and computer: the plate's foot stands at the top of the bottom fifth, under the knight. Upright phone: in the middle between the slot rows and the knight. Sideways phone: under the clock, level with slot row 1. Why: Screen 15 names these places; on the phones the lower part is the thumbs'.",
+  "PROPOSAL (P2C-41 (i)): the spark after `Hold to ride` is `timer.flourish` as high as the lesson's type (its drawn size), as wide as its own proportions give, on every shape and device. Why: \"at the lesson's height\" read as the height of its words, which gives about the painted length; half that height, the first build, gave a spark half the painted length. One lesson, one form (the painting shows the spark on the touch shapes only)."
+ ],
+ "text_scale": 1.5,
+ "elements": [
+  {
+   "name": "the field (stand-in: tiles of the Round 5 field, no HUD-free field is painted; art owed: the field)",
+   "box": [
+    0.0,
+    0.0,
+    393.0,
+    852.0
+   ],
+   "bleed": true,
+   "children": [
+    {
+     "name": "field tile 0 -2",
+     "box": [
+      -0.5,
+      -240.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 0 -1",
+     "box": [
+      -0.5,
+      25.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 0 0",
+     "box": [
+      -0.5,
+      292.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "field tile 0 1",
+     "box": [
+      -0.5,
+      558.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ],
+     "flip": "v"
+    },
+    {
+     "name": "field tile 0 2",
+     "box": [
+      -0.5,
+      825.5,
+      394.0,
+      267.5
+     ],
+     "picture": "art/field_upright_phone.jpg",
+     "fit": "stretch",
+     "crop": [
+      0,
+      1400,
+      1179,
+      800
+     ]
+    },
+    {
+     "name": "foe 1 shadow",
+     "box": [
+      77.0,
+      350.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 1",
+     "box": [
+      73.5,
+      315.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 2 shadow",
+     "box": [
+      112.0,
+      305.0,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 2",
+     "box": [
+      108.5,
+      270.5,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 3 shadow",
+     "box": [
+      289.0,
+      323.0,
+      33.0,
+      12.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 3",
+     "box": [
+      285.0,
+      289.5,
+      41.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_brigand_crossbowman.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 4 shadow",
+     "box": [
+      267.0,
+      481.5,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 4",
+     "box": [
+      263.5,
+      447.0,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_siege_sapper.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 5 shadow",
+     "box": [
+      61.0,
+      472.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 5",
+     "box": [
+      57.5,
+      437.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 6 shadow",
+     "box": [
+      221.5,
+      272.5,
+      27.5,
+      10.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 6",
+     "box": [
+      218.0,
+      238.0,
+      34.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_camp_looter.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 7 shadow",
+     "box": [
+      138.5,
+      530.0,
+      26.5,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 7",
+     "box": [
+      135.0,
+      495.5,
+      33.0,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_ironclad_captain.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "foe 8 shadow",
+     "box": [
+      321.5,
+      401.0,
+      27.0,
+      10.0
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.28)"
+    },
+    {
+     "name": "foe 8",
+     "box": [
+      318.0,
+      366.5,
+      33.5,
+      40.0
+     ],
+     "picture": "art/cache/enemy_la1_boar_raider.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "rider shadow",
+     "box": [
+      175.0,
+      434.5,
+      42.5,
+      13.5
+     ],
+     "shape": "ellipse",
+     "fill": "rgba(0,0,0,.3)"
+    },
+    {
+     "name": "rider on the Destrier",
+     "box": [
+      168.5,
+      399.0,
+      56.0,
+      43.5
+     ],
+     "picture": "art/cache/mount_destrier.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "mount health bar track",
+     "box": [
+      179.5,
+      445.5,
+      33.5,
+      5.0
+     ],
+     "fill": "rgba(12,9,6,.85)",
+     "radius": 1
+    },
+    {
+     "name": "mount health bar fill",
+     "box": [
+      180.5,
+      446.5,
+      31.5,
+      3.0
+     ],
+     "fill": "#c8262a"
+    }
+   ]
+  },
+  {
+   "name": "experience bar",
+   "box": [
+    16.0,
+    60.0,
+    309.0,
+    10.0
+   ],
+   "role": "read",
+   "part": "bar.xp.track",
+   "children": [
+    {
+     "name": "experience bar fill",
+     "part": "bar.fill.cyan",
+     "well": true,
+     "amount": 0.0
+    }
+   ],
+   "pin": "span_top"
+  },
+  {
+   "name": "health bar",
+   "box": [
+    91.0,
+    82.0,
+    91.0,
+    21.0
+   ],
+   "role": "read",
+   "part": "bar.health.track",
+   "children": [
+    {
+     "name": "health bar fill",
+     "box": [
+      0.0,
+      0.0,
+      91.0,
+      21.0
+     ],
+     "part": "bar.fill.red",
+     "well": true,
+     "amount": 1.0
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "health",
+   "box": [
+    116.5,
+    82.0,
+    57.5,
+    21.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.health",
+   "vars": {
+    "hp": "100",
+    "max_hp": "100"
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level plate",
+   "box": [
+    30.5,
+    82.0,
+    78.0,
+    21.0
+   ],
+   "part": "plate.level",
+   "role": "read",
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal",
+   "box": [
+    16.0,
+    78.0,
+    29.0,
+    29.0
+   ],
+   "part": "seal",
+   "pin": "top_left"
+  },
+  {
+   "name": "level",
+   "box": [
+    47.0,
+    82.0,
+    53.5,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.level",
+   "vars": {
+    "run_level": 1
+   },
+   "pin": "top_left"
+  },
+  {
+   "name": "level seal star",
+   "box": [
+    23.5,
+    85.0,
+    14.0,
+    14.5
+   ],
+   "part": "seal.star.pale",
+   "pin": "top_left"
+  },
+  {
+   "name": "clock",
+   "box": [
+    190.0,
+    79.0,
+    52.5,
+    27.0
+   ],
+   "style": "hud_clock_outline",
+   "size": 21,
+   "scales": false,
+   "role": "read",
+   "text_key": "run.hud.clock",
+   "vars": {
+    "clock": "00:00"
+   },
+   "pin": "top"
+  },
+  {
+   "name": "gold plate",
+   "box": [
+    250.5,
+    82.0,
+    74.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold icon",
+   "box": [
+    256.5,
+    85.0,
+    14.5,
+    14.5
+   ],
+   "part": "icon.coin",
+   "pin": "top_right"
+  },
+  {
+   "name": "gold",
+   "box": [
+    274.0,
+    82.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.gold",
+   "vars": {
+    "gold": "0"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "kills plate",
+   "box": [
+    250.5,
+    105.0,
+    74.5,
+    21.0
+   ],
+   "part": "pill.dark.plain",
+   "role": "read",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills icon",
+   "box": [
+    256.5,
+    108.0,
+    14.5,
+    14.5
+   ],
+   "part": "icon.boss_skull",
+   "pin": "top_right"
+  },
+  {
+   "name": "kills",
+   "box": [
+    274.0,
+    105.0,
+    43.0,
+    21.0
+   ],
+   "style": "small_bold",
+   "size": 14,
+   "scales": false,
+   "role": "read",
+   "align": "left",
+   "text_key": "run.hud.kills",
+   "vars": {
+    "kills": "0"
+   },
+   "pin": "top_right"
+  },
+  {
+   "name": "weapon slot 1",
+   "box": [
+    16.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "children": [
+    {
+     "name": "weapon slot 1 art",
+     "box": [
+      2.0,
+      2.0,
+      20.0,
+      20.0
+     ],
+     "picture": "art/cache/greatsword.webp",
+     "fit": "contain"
+    },
+    {
+     "name": "weapon slot 1 rank pip 1",
+     "box": [
+      1.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond filled"
+    },
+    {
+     "name": "weapon slot 1 rank pip 2",
+     "box": [
+      5.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 3",
+     "box": [
+      9.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 4",
+     "box": [
+      13.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    },
+    {
+     "name": "weapon slot 1 rank pip 5",
+     "box": [
+      17.0,
+      17.0,
+      6.0,
+      6.0
+     ],
+     "part": "pips",
+     "state": "diamond empty"
+    }
+   ],
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 2",
+   "box": [
+    42.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 3",
+   "box": [
+    68.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 4",
+   "box": [
+    94.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 5",
+   "box": [
+    120.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "weapon slot 6",
+   "box": [
+    146.0,
+    117.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 1",
+   "box": [
+    16.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 2",
+   "box": [
+    42.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 3",
+   "box": [
+    68.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 4",
+   "box": [
+    94.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 5",
+   "box": [
+    120.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "relic slot 6",
+   "box": [
+    146.0,
+    144.0,
+    24.0,
+    24.0
+   ],
+   "part": "slot.hud",
+   "pin": "top_left"
+  },
+  {
+   "name": "Pause",
+   "box": [
+    329.0,
+    60.0,
+    48.0,
+    48.0
+   ],
+   "role": "pause",
+   "part": "button.iconbox.pause",
+   "icon": "icon.pause",
+   "icon_h": 24.0,
+   "pin": "top_right"
+  },
+  {
+   "name": "lesson run.teach.ride",
+   "box": [
+    16.0,
+    238.5,
+    361.0,
+    82.0
+   ],
+   "part": "plate.lesson",
+   "role": "read",
+   "children": [
+    {
+     "name": "lesson run.teach.ride stud 1",
+     "box": [
+      6.0,
+      38.0,
+      6.0,
+      6.0
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "lesson run.teach.ride stud 2",
+     "box": [
+      349.0,
+      38.0,
+      6.0,
+      6.0
+     ],
+     "part": "plate.lesson.stud"
+    },
+    {
+     "name": "key cap W",
+     "box": [
+      29.0,
+      28.0,
+      26.0,
+      26.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "W",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "key cap A",
+     "box": [
+      59.0,
+      28.0,
+      26.0,
+      26.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "A",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "key cap S",
+     "box": [
+      89.0,
+      28.0,
+      26.0,
+      26.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "S",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "key cap D",
+     "box": [
+      119.0,
+      28.0,
+      26.0,
+      26.0
+     ],
+     "part": "key.square",
+     "style": "small_bold",
+     "text": "D",
+     "free": true,
+     "size": 12,
+     "scales": true
+    },
+    {
+     "name": "lesson run.teach.ride words",
+     "box": [
+      153.0,
+      0.0,
+      112.5,
+      82.0
+     ],
+     "style": "heading",
+     "size": 21,
+     "scales": true,
+     "align": "left",
+     "lines": 2,
+     "break": "sentence",
+     "text_key": "run.teach.ride"
+    },
+    {
+     "name": "lesson run.teach.ride trail",
+     "box": [
+      273.5,
+      26.5,
+      58.5,
+      29.0
+     ],
+     "part": "timer.flourish"
+    }
+   ],
+   "pin": "top"
+  }
+ ],
+ "over_field": true,
+ "notes": [
+  "Hold to ride fades as soon as the knight rides, or after 5 s (teach_ride_caption_s).",
+  "This layout lies over the live field (`over_field`; P2C-141 (e), P2C-151 (c)): in a real window the lesson's plate hangs from the anchor its `pin` names; the HUD's and the boss warning's pieces carry their own pins."
+ ]
+}

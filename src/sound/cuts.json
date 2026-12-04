@@ -1,0 +1,4 @@
+{
+  "B123": [{"trigger":"attackBeat","key":"enemy_la3_drowned_colossus|Overhead Smash|strike"}],
+  "B302": [{"trigger":"bossBeat","key":"enemy_la7_spore_duchess|B303"}]
+}

@@ -8,7 +8,7 @@
 import { describe, expect, it } from 'vitest';
 import type { SimEvent, State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { GROUND_SHAPE_LOOKS, RING_LOOKS, RING_REVIVE, RING_REVIVE_FLOOR, blankItem, isGroundShape, riderRadius } from '../../../src/scenes/level/kinds';
+import { GROUND_SHAPE_LOOKS, RING_LOOKS, RING_REVIVE, RING_REVIVE_FLOOR, blankItem, isGroundShape, riderRadius, isKnight } from '../../../src/scenes/level/kinds';
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { BROKEN_RING_SHAPES, layItem } from '../../../src/scenes/level/table';
@@ -64,10 +64,10 @@ describe('a revive\'s paint on the floor, an item of its own', () => {
         expect(list.some((it) => it.kind === 'enemy')).toBe(true);
         expect(list.some((it) => it.kind === 'gem')).toBe(true);
         // The other stays over the knight (RED CONTROL of the floor's place: the same test puts it on the other side of him).
-        expect(list.indexOf(over)).toBeGreaterThan(list.findIndex((it) => it.kind === 'rider'));
-        expect(at).toBeLessThan(list.findIndex((it) => it.kind === 'rider'));
+        expect(list.indexOf(over)).toBeGreaterThan(list.findIndex(isKnight));
+        expect(at).toBeLessThan(list.findIndex(isKnight));
         // One place, size and time; both on the knight as he is drawn.
-        const rider = list.find((it) => it.kind === 'rider')!;
+        const rider = list.find(isKnight)!;
         expect([floor.x, floor.y, floor.size, floor.t]).toEqual([over.x, over.y, over.size, over.t]);
         expect([floor.x, floor.y]).toEqual([rider.x, rider.y]);
       }
@@ -88,7 +88,7 @@ describe('a revive\'s paint on the floor, an item of its own', () => {
       expect(floors.length).toBe(overs.length);
       if (floors.length === 0) break;
       seen++;
-      const rider = list.find((it) => it.kind === 'rider')!;
+      const rider = list.find(isKnight)!;
       expect([floors[0]!.x, floors[0]!.y, overs[0]!.x, overs[0]!.y]).toEqual([rider.x, rider.y, rider.x, rider.y]);
       expect(floors[0]!.t).toBe(overs[0]!.t);
     }

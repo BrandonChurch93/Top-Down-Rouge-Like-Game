@@ -9,7 +9,7 @@
 // One number of l.193 had no name in the data until its DV16 (`horsethief.shadow_head_L`, main 4d7e88cd).
 // On a data set that names it, the test of its own value runs; on one that does not, the fixture stands
 // another number of the data in for it (signs-b-helpers.ts), so the rule is proved and not the value.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { buildData } from '../../../src/sim/contract/index';
 import type { Hazard } from '../../../src/sim/contract/index';
 import { runner, runnerOwn } from '../../../src/sim/boss/runner';
@@ -18,6 +18,13 @@ import { PIN_THE_SHADOW_KEY, pinTheShadow, shadowOf, shadowOwn } from '../../../
 import { NEAR, at, rideTo, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { bareTells, cueAsks, landFixture, named, saidAt, unnamed, withStandIns } from './signs-b-helpers';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests ride a fixture, a second or two the file on a quiet machine, and a whole run on two cores under load
+// has made such files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<RunnerKit>;
 type P = { x: number; y: number };

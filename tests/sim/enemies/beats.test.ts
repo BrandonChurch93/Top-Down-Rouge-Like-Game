@@ -4,6 +4,7 @@
 // began, and the way a body faces. Every expected number is the card's own or the state's, read and not typed.
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
+import { wholeOf } from '../../../src/sim/contract/index';
 import type { DamageClass, Enemy, Hazard, SimEvent, State, Vec } from '../../../src/sim/contract/index';
 import { bodyDef, bodyId } from '../../../src/sim/enemies/index';
 import { underground } from '../../../src/sim/enemies/burrower';
@@ -24,7 +25,7 @@ const STAGE: Record<string, string> = { tell: 'tell', strike: 'strike', recover:
 
 /** True where a point lies in a hazard's shape or on its edge, by the shape's own numbers. */
 function inShape(h: Hazard, p: Vec): boolean {
-  const s = h.shape;
+  const s = wholeOf(h.shape);
   if (s.kind === 'capsule') {
     const ax = s.x1 - s.x0;
     const ay = s.y1 - s.y0;

@@ -4,14 +4,19 @@
 // by one row of pipeline/OVERRIDES.tsv against game-plan/BALANCE-feel.md l.520; the data agent's), and this test
 // reads it there: it is red for as long as the data gives the flip any ticks.
 // The painter against the scene itself, at full motion: the rider's item is the one the scene's model lists.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import type { State } from '../../../src/sim/contract/index';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { poseAt, riderPainter } from '../../../src/world/rider/index';
+import { SAFETY_RING, poseAt, riderPainter } from '../../../src/world/rider/index';
 import type { FrameBook } from '../../../src/world/rider/index';
 import { PHASE_1_WINDOWS, aspectOf, copy } from '../../scenes/level/run';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's time limit is a named number of its own, and none stands on
+// vitest's. This file's tests ride the scene's own model on a made state.
+const LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: LIMIT_MS });
 
 // every frame one L wide: a layer's width is then the share of the whole it is laid at, signed by the side
 const every: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.5, ay: 0.9 });
@@ -24,7 +29,7 @@ function begin(): { model: SceneModel; state: State } {
 function step(model: SceneModel, state: State): WorldItem {
   state.clock.tick++;
   model.tick(state, []);
-  return copy(model.list(state, 0)).find((it) => it.kind === 'rider')! as unknown as WorldItem;
+  return copy(model.list(state, 0)).find((it) => it.kind === 'rider' && it.form !== SAFETY_RING)! as unknown as WorldItem;
 }
 function widths(item: WorldItem, now: number): number[] {
   const got: number[] = [];

@@ -5,21 +5,25 @@ import {
 } from '../../data/index';
 import type { EnemyAttackCard, PlanFileTable, SettingName } from '../../data/index';
 import { ticksOf } from '../../sim/contract/ticks';
-import type { CapRowName } from '../../sim/contract/types';
 import planLinesJson from './plan-lines.json';
 
 type LineName = keyof typeof planLinesJson.values;
 /**
- * The lines the data names since DV16 (d79eb59, on main with T26): the code reads these from src/data by the
- * same names. plan-lines.json keeps them for the scripts that make the outline pair and the head's layer
- * (assets-src/<part>/derive.py, crest.py, which read no TypeScript); tests/world/bodies/painter.test.ts fails
- * where the two part.
+ * The lines the data names: the first eighteen since DV16 (d79eb59, on main with T26), the rim's six, the
+ * ring's five and the ice's colour since DV31 (on main with T38; O173): every line of plan-lines.json, so the
+ * code reads each from src/data by the same name. plan-lines.json keeps them for the scripts that make the
+ * outline pair and the head's layer (assets-src/<part>/derive.py, crest.py, which read no TypeScript);
+ * tests/world/bodies/painter.test.ts fails where the two part, and where a line stands in one alone.
  */
 export const LINES_IN_DATA = [
   'tell_keys_min', 'tell_key_every_s', 'tell_last_key_share', 'hold_still_max_s', 'hold_shift_min_px',
   'edge_dark_rgb', 'edge_dark_L', 'edge_dark_inside_L', 'edge_dark_outside_max_L', 'edge_contour_alpha_pct',
   'edge_ivory_rgb', 'edge_ivory_L', 'contact_shadow_rgb', 'contact_shadow_w_L', 'contact_shadow_h_L',
   'contact_shadow_alpha_pct', 'contact_shadow_feather_L', 'enemy_contact_shadow_w_L',
+  'elite_rim_gold_px', 'elite_rim_gold_rgb', 'elite_rim_dark_px', 'elite_rim_dark_rgb',
+  'elite_rim_proof_desktop_px', 'elite_rim_proof_phone_px',
+  'veteran_ring_light_px', 'veteran_ring_light_rgb', 'veteran_ring_dark_px', 'veteran_ring_dark_rgb',
+  'veteran_ring_phone_width_px', 'ice_rgb',
 ] as const satisfies readonly (LineName & SettingName)[];
 /**
  * Whether src/data holds a line under its own name (O173): then the code reads it there, with no edit of this
@@ -226,21 +230,41 @@ export function hitLookOf(flashing: string | undefined): 'white' | 'tint' | 'non
   return flashing === FLASHING_OFF ? 'none' : flashing === FLASHING_REDUCED ? 'tint' : 'white';
 }
 
+/** The white of the hit's shape as `on` lays it: the shape's own picture, no tint (regular.ts, WHITE). Not a number of the game. */
+const HIT_SHAPE_RGB = 0xffffff;
+
 /**
- * The tint of a hit under `reduced`: the body's own shape (its `flash-` frame) laid over it, not added, in
- * `rgb` at `alpha`, for `ticks` from the hit (`reduce_motion_HitFlash_tint_s`, read here alone; the scene's
- * flag stands `HitFlash_s` from the hit and times nothing of the tint). The plan gives the tint its time and
- * no colour and no strength.
- * PICK (GAME-PLAN-settings.md l.97, `a gentle ... opacity tint with no bright pulse`; BALANCE-feel.md l.214
- * and l.216): the colour is the body's own dark edge (`edge_dark_rgb`), so that nothing on the body grows
- * brighter, and the opacity is the one the plan gives the dark it lays under every body, the contact shadow's
- * (`contact_shadow_alpha_pct`). One place for all painted bodies: the giants' painter reads this too.
+ * PICKS of the hit's look: shares, none a number of the plan (as the ice's look values, ice.ts, ICE).
+ * A name of its own for each (the manager's BUILD-49, 35, 4 (b)): no look value of the hit reads a line of the
+ * plan that stands for another thing, so the contact shadow never moves with the hit's tint, nor the tint
+ * with the shadow (tests/world/bodies/hit-look.test.ts holds the two apart).
+ */
+export const HIT_LOOK = {
+  /**
+   * The opacity of the body's white shape under Flashing `reduced`, as a share of on's (on lays it whole).
+   * RULED (BUILD-47, BUILD-49; the lead's mails of Dec 4, 2026, 6:12 to 6:26 AM MT; GAME-PLAN-settings.md
+   * l.36): about a third of on's, never above half, told from no hit at the game's size with no pair beside
+   * it. PICK of the number, taken by the lead: a little over a third; at 100 percent the pale wash is told
+   * from no hit and the body's drawing stays readable through it (the measures: reduced-hit.test.ts).
+   */
+  reducedAlpha: 0.35,
+};
+
+/**
+ * The hit under `reduced`: a CAPPED PULSE. The body's own shape (its `flash-` frame) laid over it, not added,
+ * in `rgb` at `alpha`, for `ticks` from the hit (`reduce_motion_HitFlash_tint_s`, read here alone; the scene's
+ * flag stands `HitFlash_s` from the hit and times nothing of this).
+ * RULED (the manager's BUILD-47 and BUILD-49; GAME-PLAN-settings.md l.36, `reduced caps luminance pulses and
+ * drops bright strike flares`): under reduced the pulse is capped, not gone: on's own colour at a capped
+ * opacity, never a white-out, no rim flare. Under Reduce Motion (l.97, `a gentle 0.05 s opacity tint with
+ * no bright pulse`) the same capped shape stands for its time: a tint in a pale colour lightens what it lies
+ * on, and at a third of on's it is gentle. The dark tint that stood here before moved a body by 13 to 16 of
+ * 255 toward the dark and was told from no hit only with the two side by side.
+ * The strength is the hit's own look value (HIT_LOOK.reducedAlpha) and nothing else's.
+ * One place for all painted bodies: the giants' painters read this too.
  */
 export function reducedHitTint(): { rgb: number; alpha: number; ticks: number } {
-  return {
-    rgb: lineColour('edge_dark_rgb'), alpha: lineNumber('contact_shadow_alpha_pct') / PER_CENT,
-    ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')),
-  };
+  return { rgb: HIT_SHAPE_RGB, alpha: HIT_LOOK.reducedAlpha, ticks: ticksOf(proseNumber('reduce_motion_HitFlash_tint_s')) };
 }
 
 /** The class of an elite in the plan's table of classes (BALANCE-feel.md, the row Elite). */
@@ -269,51 +293,28 @@ export function eliteRim(): EliteRim {
  * The veteran ring (LR202, game-plan/LEAD-RULINGS.md l.259): outside the elite rim, a light line and a dark
  * line outside it, each as a length in L; `fromLevel`: the level of a land from which an elite is a veteran
  * (game-plan/ENEMIES-animation.md l.32).
- * PICK (LR202 gives the two lines `in device px on the upright phone`, on other screens times the screen's
- * width over that phone's, rounded up to whole device px; LR175, l.232, measures a body of the Elite's length
- * at 130 px on that phone): where the sink gives no length of a device pixel, a line's px stand for the
- * length they are on that phone, as the elite rim's do on its proof. Where it does (`sink.pixelL`, R11), each
- * line is its stated count of whole device px (`lightPx`, `darkPx`), which is the plan's count on the upright
- * phone and its least on every screen (`never under 2 px light and 1 px dark`); where the sink gives the
- * window's width in device px too (`sink.widthPx`, R47), each line is the plan's more px of a wider screen
- * (`ringPxAt`).
+ * THE WIDTHS (the manager's ruling of Dec 4, 2026, work/manager/BUILD-46.md, 12 (b), on LR202, l.259): `The
+ * veteran's ring takes the rim's own widths, band for band: 2 px light and 1 px dark in device px in all four
+ * windows at zoom 1.00, and as the rim's at every other zoom.` So the ring's two lines are the plan's own px
+ * (`veteran_ring_light_px`, `veteran_ring_dark_px`: the count on the upright phone, which is the line's floor,
+ * `never under 2 px light and 1 px dark`) in every window: where the sink gives the length of a device pixel
+ * (`sink.pixelL`, R11) each line is that count of whole device px, as the rim's are. The letter's sum (`on
+ * other screens multiply by screen width over 1179 and round up`) is built nowhere since that ruling; the
+ * plan's line of the phone's width (`veteran_ring_phone_width_px`) is read by the proofs alone, which draw
+ * the letter's ring beside the built one by the proof page's hand.
+ * PICK (LR175, l.232, measures a body of the Elite's length at 130 px on that phone): where the sink gives no
+ * length of a device pixel, a line's px stand for the length they are on that phone, as the elite rim's do on
+ * its proof.
  */
-export interface VeteranRing { lightRgb: number; lightL: number; lightPx: number; darkRgb: number; darkL: number; darkPx: number; phoneWidthPx: number; fromLevel: number }
+export interface VeteranRing { lightRgb: number; lightL: number; lightPx: number; darkRgb: number; darkL: number; darkPx: number; fromLevel: number }
 export function veteranRing(): VeteranRing {
   const pxPerL = lineNumber('elite_rim_proof_phone_px') / drawnLengthL(ELITE_CLASS);
   return {
     lightRgb: lineColour('veteran_ring_light_rgb'), lightL: lineNumber('veteran_ring_light_px') / pxPerL, lightPx: lineNumber('veteran_ring_light_px'),
     darkRgb: lineColour('veteran_ring_dark_rgb'), darkL: lineNumber('veteran_ring_dark_px') / pxPerL, darkPx: lineNumber('veteran_ring_dark_px'),
-    phoneWidthPx: lineNumber('veteran_ring_phone_width_px'),
     // the data's own name (settings, `elite_veteran_from_level`; ENEMIES-animation.md l.32 is its line): O173
     fromLevel: settingNumber('elite_veteran_from_level'),
   };
-}
-
-/**
- * A line of the veteran ring in whole device px in a window `widthPx` device px wide (LR202, l.259: `on other
- * screens multiply by screen width over 1179 and round up to a whole device px, never under 2 px light and 1
- * px dark`): the line's px on the upright phone times the window's width over that phone's, rounded up, and
- * never under its px on that phone. `widthPx` 0 (a sink that gives no width, R47): the phone's own count.
- */
-export function ringPxAt(phonePx: number, widthPx: number, phoneWidthPx: number): number {
-  return widthPx > 0 ? Math.max(phonePx, Math.ceil((phonePx * widthPx) / phoneWidthPx)) : phonePx;
-}
-
-/** The cap row of a phone, as the rules name it (src/sim/contract/types.ts l.42; src/core/window.ts l.30). A word, not a number. */
-export const PHONE_ROW: CapRowName = 'phone';
-
-/**
- * The width of the screen by which the veteran ring's lines scale (`ringPxAt`), from the window drawn:
- * its width, but on a phone held sideways its shorter side, which is that phone's width held upright.
- * The manager's ruling of Dec 3, 2026 (BUILD-31, item 8 (a)), on LR202 (game-plan/LEAD-RULINGS.md l.259: the
- * ring is given `in device px on the upright phone` and scaled `on other screens`): `a turned phone is the
- * same screen`, so it wears the upright phone's two lines; the computer and the iPad keep the letter's.
- * `capRow` is the window's row of LR515 (src/core/window.ts l.30); where no height or no row is handed (a sink
- * that gives the width alone), the width stands, as before the ruling.
- */
-export function ringScreenWidthPx(widthPx: number, heightPx = 0, capRow?: string): number {
-  return capRow === PHONE_ROW && heightPx > 0 && heightPx < widthPx ? heightPx : widthPx;
 }
 
 /** The drawn length in L of a class (BALANCE-feel.md, Enemy body and hurt circles per class). */

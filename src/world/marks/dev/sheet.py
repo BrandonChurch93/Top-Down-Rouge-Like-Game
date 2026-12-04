@@ -19,6 +19,8 @@ import sys
 import numpy as np
 from PIL import Image
 
+from differ import refuse_equal
+
 ROOM = 60
 
 
@@ -27,8 +29,15 @@ def half(path):
     return im.resize((im.width // 2, im.height // 2), Image.Resampling.LANCZOS)
 
 
+def proved(named):
+    """The lead's rule of Dec 3, 2026, 11:33 PM MT: no sheet where two of its pictures are one and the same."""
+    for line in refuse_equal(named, "sheet"):
+        print(line)
+
+
 def windows(out, paths):
     wide, ipad, upright, sideways = (half(p) for p in paths)
+    proved([(p, np.array(im)) for p, im in zip(paths, (wide, ipad, upright, sideways))])
     left = max(wide.width, ipad.width)
     top = max(wide.height + ipad.height, upright.height)
     sheet = Image.new("RGB", (max(left + upright.width, sideways.width), top + sideways.height), (0, 0, 0))
@@ -60,10 +69,13 @@ def beside(out, paths):
     w = min(max(c[1][2] - c[1][0] for c in cuts) + ROOM, min(c[0].width for c in cuts))
     h = min(max(c[1][3] - c[1][1] for c in cuts) + ROOM, min(c[0].height for c in cuts))
     sheet = Image.new("RGB", (w * len(cuts), h), (0, 0, 0))
+    laid = []
     for i, (marked, box) in enumerate(cuts):
         x0 = min(max((box[0] + box[2] - w) // 2, 0), marked.width - w)
         y0 = min(max((box[1] + box[3] - h) // 2, 0), marked.height - h)
-        sheet.paste(marked.crop((x0, y0, x0 + w, y0 + h)), (i * w, 0))
+        laid.append(marked.crop((x0, y0, x0 + w, y0 + h)))
+        sheet.paste(laid[i], (i * w, 0))
+    proved([(paths[2 * i], np.array(cut)) for i, cut in enumerate(laid)])
     sheet.save(out)
     print(f"sheet: {out}: {sheet.width} x {sheet.height}, {len(cuts)} cut(s) of {w} x {h} side by side")
 
@@ -80,6 +92,7 @@ def accent(out, colour, paths):
     x0, y0 = max(int(xs.min()) - ROOM, 0), max(int(ys.min()) - ROOM, 0)
     x1, y1 = min(int(xs.max()) + 1 + ROOM, first.width), min(int(ys.max()) + 1 + ROOM, first.height)
     w, h = (x1 - x0) * TIMES, (y1 - y0) * TIMES
+    proved([(p, np.array(im.crop((x0, y0, x1, y1)))) for p, im in zip(paths, (first, after))])
     sheet = Image.new("RGB", (w * 2, h), (0, 0, 0))
     for i, im in enumerate((first, after)):
         sheet.paste(im.crop((x0, y0, x1, y1)).resize((w, h), Image.Resampling.NEAREST), (i * w, 0))
@@ -91,6 +104,7 @@ def accent(out, colour, paths):
 def field(out, box, paths):
     x, y, w, h = (int(v) for v in box.split(","))
     cuts = [Image.open(p).convert("RGB").crop((x, y, x + w, y + h)) for p in paths]
+    proved([(p, np.array(cut)) for p, cut in zip(paths, cuts)])
     sheet = Image.new("RGB", (w * TIMES * 2, h + h * TIMES), (0, 0, 0))
     for i, cut in enumerate(cuts):
         sheet.paste(cut, (i * w * TIMES + (w * TIMES - w) // 2, 0))
@@ -136,4 +150,5 @@ def main():
         beside(out, argv)
 
 
-main()
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,33 @@
+#!/usr/bin/env python3
+"""The approved figure EN1-3 (the Ogre-Knight) cut off the approved sheet EN1 by the sheet's own alpha.
+
+Run: python3 assets-src/body-la1-ogre-knight/cut-approved.py <the approved sheet EN1>
+
+Writes passed-in/EN1-3-crop.png (the figure on white with a margin: the first picture passed in to a take) and
+passed-in/EN1-3-crop-alpha.png (the same cut on nothing, for the proofs). The figure is the piece of paint whose
+box lies farthest to the upper right of the sheet; nothing is typed but the margin, a picture's own layout.
+"""
+import os, sys
+from PIL import Image
+import numpy as np
+from scipy import ndimage as nd
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+MARGIN = 24
+SPECK = 0.1   # a piece smaller than this share of the largest is no figure
+
+a = np.asarray(Image.open(sys.argv[1]).convert('RGBA'))
+lab, n = nd.label(a[..., 3] > 8)
+boxes = nd.find_objects(lab)
+sizes = [int((lab[s] == i + 1).sum()) for i, s in enumerate(boxes)]
+i = max((i for i, c in enumerate(sizes) if c >= SPECK * max(sizes)), key=lambda i: boxes[i][1].start - boxes[i][0].start)
+ys, xs = boxes[i]
+cut = a[ys, xs].copy()
+cut[lab[ys, xs] != i + 1] = 0
+fig = Image.fromarray(cut, 'RGBA')
+os.makedirs(os.path.join(HERE, 'passed-in'), exist_ok=True)
+fig.save(os.path.join(HERE, 'passed-in', 'EN1-3-crop-alpha.png'))
+white = Image.new('RGB', (fig.width + 2 * MARGIN, fig.height + 2 * MARGIN), (255, 255, 255))
+white.paste(fig, (MARGIN, MARGIN), fig)
+white.save(os.path.join(HERE, 'passed-in', 'EN1-3-crop.png'))
+print(f'EN1-3: the paint is {fig.width}x{fig.height} at ({xs.start}, {ys.start}) of the sheet; on white {white.width}x{white.height}')

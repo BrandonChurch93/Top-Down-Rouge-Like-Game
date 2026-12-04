@@ -10,7 +10,7 @@ import { hashState } from '../../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../../src/sim/contract/index';
 import { eliteCards, eliteHas, eliteNumber } from '../../../../src/sim/enemies/elites/index';
 import { hazardsOf, makeBed } from '../driver';
-import { idByName, walkerOf } from './bed';
+import { idByName, rulesOf, walkerOf } from './bed';
 
 const probe = makeBed();
 const all = eliteCards((s) => probe.ctx.ticks(s), probe.data.stepHz);
@@ -63,7 +63,7 @@ function ride(name: string, freeze: boolean): Ride {
       // The rest of a rule's site is the module's mark, laid at the hand's asking (../frame.ts, Host.rest):
       // no mark of the hand, and it rests for a land's rule one of the cards lays.
       if (h.own['rest'] === true) {
-        expect(cards.filter((c) => c.patch?.rule).map((c) => c.patch!.of), `${name}: a rest of ${h.attack}`).toContain(h.attack);
+        expect(rulesOf(cards), `${name}: a rest of ${h.attack}`).toContain(h.attack);
         continue;
       }
       laid.add(h.attack);
@@ -79,8 +79,8 @@ function ride(name: string, freeze: boolean): Ride {
       // hazard id; two groups never share one; a mark of no group carries none.
       if (!born.has(h.id)) born.set(h.id, bed.state.clock.tick);
       expect(h.tellAt, `${name}: ${h.attack}'s tellAt`).toBe(born.get(h.id));
-      // A slow patch says 'slow' and its share (H5).
-      expect(h.effect, `${name}: ${h.attack}'s effect`).toBe(h.own['harm'] === false ? (h.own['form'] === 'patch' ? 'slow' : 'none') : undefined);
+      // A slow patch says 'slow' and its share (H5); a Sand Ridge says 'solid' (3B), from its tell to its crest's end.
+      expect(h.effect, `${name}: ${h.attack}'s effect`).toBe(h.own['harm'] === false ? (h.own['form'] === 'patch' ? 'slow' : h.own['form'] === 'ridge' ? 'solid' : 'none') : undefined);
       expect(h.share === undefined, `${name}: ${h.attack}'s share`).toBe(h.effect !== 'slow');
       const key = `${String(h.own['cast'])}:${String(h.own['g'])}`;
       if (h.own['g'] === 0) expect(h.group, `${name}: ${h.attack}, a mark of no group`).toBeUndefined();

@@ -13,6 +13,14 @@ import { cards } from '../../../src/sim/cards/index';
 import { RELIC_IDS, WEAPON_IDS } from '../../../src/sim/cards/pool';
 import { chests } from '../../../src/sim/chests/index';
 
+/**
+ * A test's time limit, in the machine's milliseconds: no number of the game (the lead's rule of Dec 4, 2026,
+ * 1:22 AM MT: "at least 240,000 for a test that rides the real loop, at least 60,000 for one that reads a
+ * pack, a carried file or decodes pictures; none stands on vitest's own"). A file says its own at its head.
+ */
+export const REAL_RIDE_MS = 240_000;
+export const CARRIED_FILE_MS = 60_000;
+
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 export const readText = (rel: string) => readFileSync(join(ROOT, rel), 'utf8');
 export const readJson = (rel: string) => JSON.parse(readText(rel));

@@ -1,11 +1,13 @@
 // The top HUD strip (work/CAMERA.md, "Who builds what", G): the bottom of the boss's block (the row with the boss's
-// bar), and of the row alone, measured on the family's composed layout of the boss's bar (boss_bar/bar_giant; for a
-// captioned bar boss_bar/bar_level_clear) as the window rule pins it (LR515 (e)).
+// bar), and of the row alone, measured on the family's composed layouts of the boss's bar (boss_bar/bar_giant; for
+// another kind of bar the layouts of that kind, MOMENTS_OF) as the window rule pins it (LR515 (e)).
 // Pure: no Pixi, no page; the riders and the capture call it under Node with a window of config/showcase.json.
 // The contract carries it as RunStart.view.hudTop (L at 1.00x) and on the input `view` (thousandths of L).
+// Beside it, the HUD's parts that lie over the field under the strip (R82, ViewSize.hudOver): hudOverPx, windowView.
 import type { WindowSpec } from '../core/window';
-import { ticksOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
-import type { InputBody, SimData, State, ViewSize } from '../sim/contract/index';
+import { bossCards } from '../data/boss-cards';
+import { ticksOf, viewOf, VIEW_UNITS_PER_L } from '../sim/contract/index';
+import type { HudRect, InputBody, SimData, State, ViewSize } from '../sim/contract/index';
 import type { LayoutElement, LayoutFile } from './layouts';
 import { layoutPath } from './layouts';
 import { layoutWindow, pinnedRect } from './window-rule';
@@ -13,57 +15,134 @@ import type { Pin, WindowLayout } from './window-rule';
 
 const files = import.meta.glob<LayoutFile>('./layouts/boss_bar/bar_*.json', { import: 'default', eager: true });
 const SCREEN = 'boss_bar';
+/** The HUD's own composed layout of a live field, by family and Text size: where the slots stand through a whole run. */
+const hudFiles = import.meta.glob<LayoutFile>('./layouts/hud/hud_wave_*.json', { import: 'default', eager: true });
+const HUD: readonly [string, string] = ['hud', 'hud_wave'];
 /**
- * The kinds of the boss's bar, by what stands under the bar (the lead's ruling C of Dec 3, 2026, 5:46 PM MT:
- * "ONE number per window per kind of bar, constant for as long as that bar shows (the caption's box counted
- * whether or not its words show), so the camera never moves in mid-fight. The notches counted where they
- * reach lower"; game-plan/SCREENS-run.md l.997 to l.1000: the caption "sits directly beneath the health bar"):
- * `bar` is the name plate and the bar (boss_bar/bar_giant); `captioned` is the same with the phase notches and
- * the caption's box under the bar (boss_bar/bar_level_clear, the one composed layout that holds them).
+ * The kinds of the boss's bar, by what the fight shows while its boss lives (the lead's ruling C of Dec 3,
+ * 2026, 5:46 PM MT: "ONE number per window per kind of bar, constant for as long as that bar shows (the
+ * caption's box counted whether or not its words show), so the camera never moves in mid-fight. The notches
+ * counted where they reach lower"; the lead's yes of Dec 4, 2026, 4:50 AM MT: "each a kind with its own
+ * number"; game-plan/SCREENS-run.md l.972 to l.976):
+ * `bar` is the name plate and the bar (a standard boss's and a giant's);
+ * `dread` is a stronger form's, the bar in its second outer iron band (l.973);
+ * `captioned` is a lord's: the phase notches, the phase tag and `Guarded` under the bar (l.974, l.989);
+ * `runner` is a Runner's: the gate clock under the bar, running or paused, and once it has run out `Escaping`
+ *   between its chevrons in the clock's place (l.975). The three end at one foot in every family;
+ * `twin` is the Twins': the divider and the line `One health for both` under the bar (l.976).
+ * A kind's moments are every composed layout of the boss's bar that the fight shows while its boss lives; its
+ * number is the deepest of them.
  */
-export type BarKind = 'bar' | 'captioned';
-const MOMENT_OF: Record<BarKind, string> = { bar: 'bar_giant', captioned: 'bar_level_clear' };
+export type BarKind = 'bar' | 'dread' | 'captioned' | 'runner' | 'twin';
+const MOMENTS_OF: Record<BarKind, readonly [string, ...string[]]> = {
+  bar: ['bar_giant'],
+  dread: ['bar_dread'],
+  captioned: ['bar_lord_phase', 'bar_lord_guarded'],
+  runner: ['bar_runner_running', 'bar_runner_paused', 'bar_runner_escaping'],
+  twin: ['bar_twin'],
+};
+/** The moments of the boss's bar's screen that a kind of bar shows while its boss lives, the one a fight opens on first. */
+export const barMomentsOf = (kind: BarKind): readonly [string, ...string[]] => MOMENTS_OF[kind];
+/** The kinds, in the order above. */
+export const BAR_KINDS = Object.keys(MOMENTS_OF) as BarKind[];
 
 /** The pins that hold a piece to the top of the window. */
 export const TOP_PINS: readonly Pin[] = ['span_top', 'top', 'top_left', 'top_right'];
 /** The build's slots: they stand in the left corner under the strip, not across it. */
 const SLOT = /^(weapon|relic) slot /;
-/** The boss's block: its name, its plate and its bar; under a captioned bar its phase notches and the caption's box too. */
-const BOSS = /^(boss |phase notch |Level clear)/;
+/**
+ * The boss's block: its name, its plate and its bar; a stronger form's band's floor; a lord's phase notches,
+ * phase tag, `Guarded` and its hatch, and the clear's caption; a Runner's gate tile and gate clock; the
+ * Twins' divider and their line.
+ */
+const BOSS = /^(boss |Dread bar |phase |Guarded|Level clear|gate |Twin pin|One health for both)/;
 
 export type StripPart = 'row' | 'boss' | 'slots';
 const partOf = (el: LayoutElement): StripPart => (SLOT.test(el.name) ? 'slots' : BOSS.test(el.name) ? 'boss' : 'row');
 
-/** The composed layout of the boss's bar for a family at a text size. */
-export function bossBarFile(lay: WindowLayout, textPct: number, kind: BarKind = 'bar'): LayoutFile {
-  const file = files[layoutPath(SCREEN, MOMENT_OF[kind], lay.family, textPct)];
-  if (!file) throw new Error(`There is no layout "${SCREEN}/${MOMENT_OF[kind]}" for ${lay.family} at text size ${textPct}%.`);
+/** A carried layout of the boss's bar: a moment for a family at a text size. */
+export function barMomentFile(lay: WindowLayout, textPct: number, moment: string): LayoutFile {
+  const file = files[layoutPath(SCREEN, moment, lay.family, textPct)];
+  if (!file) throw new Error(`There is no layout "${SCREEN}/${moment}" for ${lay.family} at text size ${textPct}%.`);
   return file;
 }
 
-/** What the kind of a fight's bar is read from: the level's row of the fight (src/sim/contract/data.ts, LevelFight). */
-export interface BarFight { last: boolean; row: { lord?: boolean } }
+/**
+ * The composed layout a kind of bar is measured on, for a family at a text size: of the kind's moments the
+ * one whose block ends lowest in this window (the first of them where they end alike).
+ */
+export function bossBarFile(lay: WindowLayout, textPct: number, kind: BarKind = 'bar'): LayoutFile {
+  let deepest: LayoutFile | null = null;
+  let foot = -Infinity;
+  for (const moment of MOMENTS_OF[kind]) {
+    const file = barMomentFile(lay, textPct, moment);
+    const at = stripBottomPx(file, lay, ['row', 'boss']);
+    if (at > foot) { deepest = file; foot = at; }
+  }
+  return deepest!;
+}
+
+/** What the kind of a fight's bar is read from: the fight of the level's list (src/sim/contract/data.ts, LevelFight). */
+export interface BarFight { card?: string; row: { lord?: boolean; strongerForm?: boolean } }
+
+/** The piece of the Twins' composed bar that holds the boss's name, and the name it is drawn with. */
+const TWIN_NAME = 'boss name';
+/**
+ * The card of the bosses that share one bar with the line `One health for both` (game-plan/SCREENS-run.md
+ * l.976, game-plan/ENEMIES-bosses.md l.98: "Twin bosses (the Twin Forge-Wardens) share one bar").
+ * PICK (the plan names the Twins by their name and the data holds no word for "shares one bar" on a card or a
+ * level's row; the rules say it only once the fight stands, BossFight.enemyIds, too late for a number that is
+ * told before the fight): the card is the one the composed layout of the Twins' bar is drawn for, read from
+ * that layout (boss_bar/bar_twin, the name's own `boss`), so no name is typed here. To undo: read it from the
+ * data when a card or a row says it.
+ */
+export function twinCard(): string {
+  // Any file of the moment: every family and Text size is drawn for the same boss (tests/ui/bar-kinds.test.ts).
+  const path = Object.keys(files).find((p) => p.includes(`/${MOMENTS_OF.twin[0]}_`));
+  const name = (path === undefined ? undefined : files[path])?.elements.find((el) => el.name === TWIN_NAME)?.vars?.boss;
+  if (typeof name !== 'string' || name === '') throw new Error(`The layout "${SCREEN}/${MOMENTS_OF.twin[0]}" names no boss in its piece "${TWIN_NAME}".`);
+  return name;
+}
+
+/** The role of the plan's boss cards whose boss leaves (game-plan/ENEMIES-bosses.md l.233, "The six boss roles"; l.540). A word of the data, not a number. */
+const RUNNER_ROLE = 'Runner';
+let runners: Set<string> | null = null;
+/** True for the card of a Runner: the plan's own role of the card (src/data/boss-cards.json). */
+export function runnerCard(card: string): boolean {
+  runners ??= new Set(Object.values(bossCards).flat().filter((c) => c.role === RUNNER_ROLE).map((c) => c.name));
+  return runners.has(card);
+}
 
 /**
- * The kind of a fight's bar. Captioned: a lord's (his phase notches and `Phase {phase} of {phases}` or
- * `Guarded` under the bar, game-plan/SCREENS-run.md l.989, l.997) and the level's last fight's (`Level clear`
- * stands under it "when the level's last boss or lord falls, before Victory", game-plan/GAME-PLAN-text.md
- * l.199; src/ui/flow.ts lays boss_bar/bar_level_clear there). The rest: the plain bar.
- * PICK (the ruling's title is "hudTop and the lord's caption"; GAME-PLAN-text.md l.199 lays the caption under
- * the last boss's bar as well): the level's last fight has the captioned bar's number from its beginning,
- * lord or not, so that the view stands still when `Level clear` comes under it.
- * PICK (the ruling says "per kind of bar" and names the lord's caption; SCREENS-run.md l.997 names a Runner's
- * escape bar under the health bar too, for which no layout is composed): two kinds, by the two composed
- * layouts; a Runner's bar is the plain one until its layout stands.
+ * The kind of a fight's bar: the deepest block that fight shows WHILE ITS BOSS LIVES (the manager's reading,
+ * BUILD-43, 3, by the lead's mail of Dec 4, 2026, 3:35 AM MT), each kind with its own number (the lead's yes
+ * of Dec 4, 2026, 4:50 AM MT). A lord's: captioned, from the fight's beginning. The Twins': their bar with
+ * its line. A Runner's: the bar with the gate clock. A stronger form's: the bar in its band. The rest: the
+ * plain bar, the level's last fight too where it is no lord's.
+ * `Level clear` (game-plan/GAME-PLAN-text.md l.199; src/ui/flow.ts lays boss_bar/bar_level_clear there) comes
+ * when the boss is dead, in its composed place, over the frame as it stands: no strip input at the finish and
+ * no move of the camera for it. So under a boss that is no lord its row may end below the strip the camera was
+ * fitted to; game-plan/SCREENS-run.md l.993 ("never covers ... arena floor") is not kept to its letter at the
+ * finish, and that is on Brandon's list, not the build's to mend.
+ * (Struck by BUILD-43, 3: this file's former PICK that every level's last fight carries the captioned number.)
+ * PICK (game-plan/SCREENS-run.md l.973 and l.975, l.976 name the band, the gate clock and the Twins' line each
+ * alone; of a stronger form that is a Runner's or the Twins' the composed layouts hold one sample of one
+ * state, boss_bar/bar_runner_longest_running, the band with the gate clock, and none of the paused clock, the
+ * clock run out or the Twins' line in a band): such a fight shows the Runner's or the Twins' bar, which says
+ * a thing of the fight, with `Dread` before the name, and no band; its number is that kind's. To undo: carry
+ * the layouts of the band with each once they are composed and give the two their own kinds.
  */
 export function barKindOf(fight: BarFight): BarKind {
-  return fight.last || fight.row.lord === true ? 'captioned' : 'bar';
+  if (fight.row.lord === true) return 'captioned';
+  if (fight.card !== undefined && fight.card === twinCard()) return 'twin';
+  if (fight.card !== undefined && runnerCard(fight.card)) return 'runner';
+  return fight.row.strongerForm === true ? 'dread' : 'bar';
 }
 
 /**
  * The kind of the bar that shows or shows next in a level: the fight on hand's (its index in the level's
- * list); with none on hand, the first fight not over; with all over, the last's (its bar stands through the
- * level's clear). A level with no fight has the plain bar's number.
+ * list); with none on hand, the first fight not over; with all over, the last's (its number stands through
+ * the level's clear: nothing is told at the finish). A level with no fight has the plain bar's number.
  */
 export function barKindAhead(fights: readonly BarFight[], onHand: number | null, done: readonly number[]): BarKind {
   const index = onHand ?? fights.findIndex((_, i) => !done.includes(i));
@@ -98,9 +177,74 @@ export function barOwedNow(memo: BarMemo, state: State, data: SimData): BarKind 
   return ahead;
 }
 
-/** The input from a view: whole thousandths of L (VIEW_UNITS_PER_L), a view with no strip as 0. */
+/**
+ * The input from a view: whole thousandths of L (VIEW_UNITS_PER_L), a view with no strip as 0. The HUD's parts
+ * over the field go with it every time (R82: "the window is told whole: an input `view` without hudOver takes
+ * the list away"); a view with none carries no such key.
+ */
 export function viewInputOf(view: ViewSize): InputBody & { type: 'view' } {
-  return { type: 'view', w: Math.round(view.w * VIEW_UNITS_PER_L), h: Math.round(view.h * VIEW_UNITS_PER_L), hudTop: Math.round((view.hudTop ?? 0) * VIEW_UNITS_PER_L) };
+  const units = (n: number): number => Math.round(n * VIEW_UNITS_PER_L);
+  const body: InputBody & { type: 'view' } = { type: 'view', w: units(view.w), h: units(view.h), hudTop: units(view.hudTop ?? 0) };
+  if (view.hudOver !== undefined && view.hudOver.length > 0) body.hudOver = view.hudOver.map((r) => ({ part: r.part, x: units(r.x), y: units(r.y), w: units(r.w), h: units(r.h) }));
+  return body;
+}
+
+/**
+ * The HUD's parts that lie over the field under the top strip (R82, src/sim/contract/types.ts, HudRect; the
+ * manager's BUILD-44, 2; game-plan/ENEMIES-behaviours.md l.37, "obscured by UI"): the row of the weapon slots
+ * and the row of the relic slots, by the word their pieces begin with in the composed layouts. One rectangle a
+ * part a window. The strip is no member: hudTop stays its one source.
+ */
+export const HUD_OVER_PARTS = { weapons: /^weapon slot /, relics: /^relic slot / } as const;
+export type HudOverPart = keyof typeof HUD_OVER_PARTS;
+
+/**
+ * The parts as rectangles of the window, in device pixels from its upper left corner, y down: each the union
+ * of its pieces' boxes in the HUD's own layout (hud/hud_wave) as the window rule pins them, an empty slot
+ * counted (it draws its box). A window whose layout holds no piece of a part gives no rectangle for it.
+ * PICK (R82 says "the union of the slots' boxes"; the composed layout lays a ready weapon's frame and star
+ * over its slot, game-plan/SCREENS-run.md, Run HUD, which reach a few px past the slots' row): they are
+ * counted, since the rectangle is one for the whole run and the frame is the slot's own when it shows. To
+ * undo: end the word of `weapons` at the slot's number.
+ */
+export function hudOverPx(lay: WindowLayout, textPct: number): HudRect[] {
+  const file = hudFiles[layoutPath(HUD[0], HUD[1], lay.family, textPct)];
+  if (!file) throw new Error(`There is no layout "${HUD[0]}/${HUD[1]}" for ${lay.family} at text size ${textPct}%.`);
+  const out: HudRect[] = [];
+  for (const [part, word] of Object.entries(HUD_OVER_PARTS)) {
+    let left = Infinity, top = Infinity, right = -Infinity, bottom = -Infinity;
+    for (const el of file.elements) {
+      if (el.pin === undefined || el.box === undefined || !word.test(el.name)) continue;
+      const [x, y, width, height] = el.box as [number, number, number, number];
+      const rect = pinnedRect(lay, { x, y, width, height }, el.pin as Pin);
+      left = Math.min(left, rect.x);
+      top = Math.min(top, rect.y);
+      right = Math.max(right, rect.x + rect.width);
+      bottom = Math.max(bottom, rect.y + rect.height);
+    }
+    if (right > left && bottom > top) out.push({ part, x: left, y: top, w: right - left, h: bottom - top });
+  }
+  return out;
+}
+
+/** The same in L at 1.00x on a view of that window: each side as its share of the window, laid on the view's. */
+export function hudOverOf(view: { w: number; h: number }, lay: WindowLayout, textPct: number): HudRect[] {
+  const across = (px: number): number => (px / lay.widthPx) * view.w;
+  const down = (px: number): number => (px / lay.heightPx) * view.h;
+  return hudOverPx(lay, textPct).map((r) => ({ part: r.part, x: across(r.x), y: down(r.y), w: across(r.w), h: down(r.h) }));
+}
+
+/**
+ * The whole view of a window at 1.00x as the rules are handed it, at a run's start and by every input `view`
+ * (viewInputOf): the ground it shows, the top strip of the kind of bar (hudTopShare) and the HUD's parts over
+ * the field. One function for the app and for a ride under Node. A window with no such part has no key for
+ * them (the start is hashed as it is handed).
+ */
+export function windowView(win: WindowSpec, lay: WindowLayout, data: SimData, textPct: number, kind: BarKind = 'bar'): ViewSize {
+  const view = viewOf(win.width / win.height, data, hudTopShare(lay, textPct, kind));
+  const over = hudOverOf(view, lay, textPct);
+  if (over.length > 0) view.hudOver = over;
+  return view;
 }
 
 /**
@@ -120,8 +264,8 @@ export function stripBottomPx(file: LayoutFile, lay: WindowLayout, parts: readon
 
 /**
  * The top HUD strip as a share of the window's height: the bottom of the boss's block as composed (the top row
- * with the boss's bar and its name plate; under a captioned bar the notches and the caption's box as well,
- * whether or not its words show), one number per window per kind of bar: for the ease, the lock and the way back.
+ * with the boss's bar and its name plate; under another kind of bar what that kind lays under it as well,
+ * whether or not it shows at the time), one number per window per kind of bar: for the ease, the lock and the way back.
  * The manager's ruling of Dec 2, 9:16 PM MT, as the lead mailed it at 9:18 PM MT (it overrules the lead's of
  * 8:57 PM MT): the boss's bar must never cover the arena floor or a danger mark (game-plan/SCREENS-run.md l.993),
  * and the whole ring fits in the HUD-clear rectangle (game-plan/BALANCE-feel.md l.176). The build's slots are

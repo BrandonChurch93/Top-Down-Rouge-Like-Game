@@ -18,6 +18,7 @@ import { describe, expect, it } from 'vitest';
 import { visibleArea } from '../../../src/core/window';
 import { settingNumber } from '../../../src/data/settings';
 import { LAYERS, TILE_L, floor } from '../../../src/world/floors/layout';
+import { READ_MS } from './limits';
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 const HERE = import.meta.dirname;
@@ -105,12 +106,12 @@ describe.each(PACKETS)('packet $number of the blind reading (LR330 (1), Proof 1;
   if (process.env.FLOORS_WRITE) writeFileSync(file, text);
   const key = (): Key => JSON.parse(readFileSync(join(ROOT, 'assets-src', 'floor-la1', 'proof', packet.key), 'utf8')) as Key;
 
-  it(`${packet.layouts} is what the layout gives today`, () => {
+  it(`${packet.layouts} is what the layout gives today`, { timeout: READ_MS }, () => {
     expect(existsSync(file)).toBe(true);
     expect(readFileSync(file, 'utf8')).toBe(text);
   });
 
-  it('holds the eight pictures the lead ordered, each at its own place', () => {
+  it('holds the eight pictures the lead ordered, each at its own place', { timeout: READ_MS }, () => {
     const count = (lay: string, window?: string): number => PICTURES.filter((p) => p.lay === lay && (window === undefined || p.window === window)).length;
     expect(PICTURES).toHaveLength(8);
     for (const w of ['wide', 'ipad', 'phoneUpright', 'phoneSideways']) expect(count('plain', w), w).toBe(1);
@@ -125,7 +126,7 @@ describe.each(PACKETS)('packet $number of the blind reading (LR330 (1), Proof 1;
     }
   });
 
-  it('the key was made from these layouts, names eight shuffled pictures, and says where every line lies', () => {
+  it('the key was made from these layouts, names eight shuffled pictures, and says where every line lies', { timeout: READ_MS }, () => {
     const k = key();
     expect(k.layouts_sha256).toBe(sha(file));
     // the build's own seed (config/showcase.json) for the first packet, the next number for the next: no other
@@ -164,7 +165,7 @@ describe.each(PACKETS)('packet $number of the blind reading (LR330 (1), Proof 1;
 });
 
 describe('packet 2 of the blind reading: the mended floor (the lead\'s order of Dec 3, 2026, 8:14 PM MT)', () => {
-  it('shows the mended floor in another order, and its dummy is that floor with a hard seam planted well inside the window', () => {
+  it('shows the mended floor in another order, and its dummy is that floor with a hard seam planted well inside the window', { timeout: READ_MS }, () => {
     const k = JSON.parse(readFileSync(join(ROOT, 'assets-src', 'floor-la1', 'proof', PACKETS[1].key), 'utf8')) as Key;
     expect(k.packet).toBe(2);
     // the mended lay: the base one repeating picture, as the part's own file says

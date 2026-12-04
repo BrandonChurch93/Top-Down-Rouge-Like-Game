@@ -1,7 +1,7 @@
 // The Stable's binder: the nine mounts and which are won, the mount in the stall, the mount ridden under the
 // tick, EQUIP or the lord's lock, the horse cloth worn and the six mutation lines previewed. Every
 // expectation is read from the data or from the layouts as carried.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { catalogue, levels } from '../../../src/data/index';
 import { NO_VALUE, each, find, kids, named } from '../../../src/ui/bind';
 import { ITEMS } from '../../../src/ui/binders/store';
@@ -14,7 +14,7 @@ import { BINDERS, bound } from '../../../src/ui/bound';
 import { freshRunUi } from '../../../src/ui/flow';
 import type { LayoutElement, LayoutFile } from '../../../src/ui/layouts';
 import { nameOf, words } from '../../../src/ui/words';
-import { FAMILIES, TEXT_SIZES, carried, laid, plain, said, sayings, uncontrolled } from './g2-kit';
+import { FAMILIES, TEXT_SIZES, carried, laid, plain, said, sayings, uncontrolled, G2_READS_FILES_MS } from './g2-kit';
 import * as road from '../../../src/ui/binders/stable';
 import { STEPPER_ENDS } from '../../../src/ui/compose';
 import { kindOf } from '../../../src/ui/binders/store';
@@ -22,6 +22,9 @@ import { emptyKept } from '../../../src/ui/binders/g2/account';
 import { DEED } from '../../../src/ui/binders/g2/deeds';
 import { STANDS, TURNED, turnStepDeg } from '../../../src/ui/binders/g2/turn';
 import { pressable, unanswered } from './g2-kit';
+
+// The time limit of every test of this file, by its name (tests/ui/binders/g2-kit.ts; the lead's rule 1 of Dec 4, 2026, 1:22 AM MT).
+vi.setConfig({ testTimeout: G2_READS_FILES_MS });
 
 const STAND = STANDS.stable;
 const ALL = carried('stable');

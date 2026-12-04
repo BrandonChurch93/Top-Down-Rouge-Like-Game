@@ -2,6 +2,7 @@
 // guard is over, or again until it is taken"). The rules drop a skip inside card_input_delay_s
 // (src/sim/chests/index.ts); a press inside the guard must still end the reveal. The chest is
 // laid on the state of a ride of the app, as the chests module lays it.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { ChestOverlay } from '../../src/sim/contract/index';
 import { makeCore } from './helpers';

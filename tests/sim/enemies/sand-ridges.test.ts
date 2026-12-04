@@ -1,9 +1,9 @@
 // Sand Ridges, the land rule of LA4 (game-plan/ENEMIES-behaviours.md l.559 to l.568; the table of l.511; the
 // caps of l.522 to l.533; the shared placement of l.519). Every number is read from the data: the card's
 // measures, the settings, the views.
-import { afterEach, describe, expect, it } from 'vitest';
-import { HAZARD_EFFECTS, firstHit, makeFixture, placeFree, shapeBox, sharedStatus, solidGap, solidsOf, stubModules } from '../../../src/sim/contract/index';
-import type { Barrier, Enemy, EnemyForm, Hazard, Solid, State, Vec } from '../../../src/sim/contract/index';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { HAZARD_EFFECTS, firstHit, makeFixture, placeFree, shapeBox, shapeHoled, sharedStatus, solidGap, solidsOf, stubModules } from '../../../src/sim/contract/index';
+import type { Barrier, Enemy, EnemyForm, Hazard, HazardShape, Solid, State, Vec } from '../../../src/sim/contract/index';
 import { hypot } from '../../../src/core/math';
 import { attackCardLaysMark, eliteAttackNumber, enemyCardNumber, enemyCards } from '../../../src/data/index';
 import { barriersStep, lowerBarrier, raiseBarrier } from '../../../src/sim/field/barriers';
@@ -16,6 +16,13 @@ import { RIDGE, RIDGE_CARRIERS, RIDGE_RULE, carriesRidges, clearOfSolids, ridgeA
 import type { Ridge } from '../../../src/sim/enemies/ridges';
 import { makeBed } from './ridges-bed';
 import type { Bed } from './driver';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const CARD = 'Sand Ridges, LA4 Flanker, Heavy Shieldbearer and Charger';
 const LAND = 'LA4';
@@ -480,6 +487,47 @@ describe('Sand Ridges: from its bracket to its end (l.562 to l.565)', () => {
       nothing: raised, 'a post at each tip': crumbled, 'a post at one tip': raised, 'a barrier within the width': crumbled, 'a prop in that place': raised,
       'a danger at each tip': crumbled, 'a danger at one tip': raised, 'a neutral shape at each tip': raised, 'a solid under it': crumbled,
       'posts a hair inside the width': crumbled, 'posts a hair outside it': raised, 'dangers a hair inside the width': crumbled, 'dangers a hair outside it': raised,
+    });
+  });
+
+  it('a danger whose shape holds a hole (CONTRACT 3C), asked at the tell\'s end: a tip whose whole round of the width lies in the hole is open; a tip on the whole outside the hole is closed', () => {
+    const CAME = ['a danger at each tip', 'a danger at each tip, each tip in its hole', 'a danger at each tip, its hole elsewhere', 'a danger at each tip, a hole narrower than the width'] as const;
+    const seen: Record<string, unknown[]> = {};
+    for (const came of CAME) {
+      const bed = makeBed();
+      bed.step();
+      const way = double(bed, () => true);
+      const e = idle(bed);
+      const at = spot(bed);
+      const h = end(bed, e, at)!;
+      bed.step();
+      const r = m.thick / 2;
+      // What the ridge asks round a tip: its half depth and the width of the way out past a danger (ridges.ts, tipOpen).
+      const reach = r + bed.data.number('way_out_solid_L');
+      /** A square hole round a place, `half` to each side. */
+      const square = (p: Vec, half: number): ReturnType<typeof shapeBox> => shapeBox(p.x - half, p.y, p.x + half, p.y, half);
+      for (const tip of ridgeOf(h).tips) {
+        // The whole: a round over the tip, wider than all the ridge asks.
+        const d = danger(bed, e, tip, 4 * reach);
+        const whole = d.shape;
+        // Written past the type until the flip lands (Hazard.shape: HazardShape); after it the cast says nothing.
+        const put = (hole: ReturnType<typeof shapeBox>): void => {
+          (d as { shape: HazardShape }).shape = shapeHoled(whole as Exclude<HazardShape, { kind: 'holed' }>, hole);
+        };
+        if (came === 'a danger at each tip, each tip in its hole') put(square(tip, 2 * reach));
+        if (came === 'a danger at each tip, its hole elsewhere') put(square({ x: tip.x + 3 * reach, y: tip.y }, reach / 2));
+        if (came === 'a danger at each tip, a hole narrower than the width') put(square(tip, reach / 2));
+      }
+      bed.step(h.liveAt - bed.state.clock.tick - 1);
+      expect([h.phase, barriersOf(bed.state).length, way.asks.length], came).toEqual(['tell', 0, 1]);
+      bed.step();
+      seen[came] = [barriersOf(bed.state).length, h.phase];
+    }
+    const raised = [1, 'live'];
+    const crumbled = [0, 'spent'];
+    expect(seen).toEqual({
+      'a danger at each tip': crumbled, 'a danger at each tip, each tip in its hole': raised, 'a danger at each tip, its hole elsewhere': crumbled,
+      'a danger at each tip, a hole narrower than the width': crumbled,
     });
   });
 

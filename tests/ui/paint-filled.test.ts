@@ -2,6 +2,7 @@
 // 2:42 PM MT: the record's compose.py l.1320 to l.1329 asks `icon.step_left` and `icon.step_right`, no register
 // holds them yet; src/ui/icon-strokes.ts `FILLED_ICONS`): each is drawn from its glyph in src/data/ui/icons.json,
 // read by name. The made-up glyphs, boxes and colours of this file are no number of the game.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import icons from '../../src/data/ui/icons.json';
 import type { Item } from '../../src/ui/compose';

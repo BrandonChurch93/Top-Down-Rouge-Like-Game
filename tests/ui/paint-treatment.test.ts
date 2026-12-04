@@ -3,6 +3,7 @@
 // are three copies of the word (compose.py l.1500 to 1511): the base under, the edge, the fill on top. The
 // rows are read from src/data/ui/styles.json by name; what a row gives is compared with the row, not with a
 // typed number. The made-up rows, boxes, sizes and colours of this file are no number of the game.
+import './fit/limit-files';
 import { beforeAll, describe, expect, it } from 'vitest';
 import styles from '../../src/data/ui/styles.json';
 import type { Item } from '../../src/ui/compose';

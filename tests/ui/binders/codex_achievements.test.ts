@@ -1,5 +1,6 @@
 // The Achievements' binder: the nine tasks with their targets of the data, how far each has got, the done
 // mark and the count of the granted. Every expectation is read from the data, the fixture or the layout as carried.
+import '../fit/limit-files';
 import { describe, expect, it } from 'vitest';
 import { NO_VALUE, count, each, named, share } from '../../../src/ui/bind';
 import { BINDERS, bound } from '../../../src/ui/bound';

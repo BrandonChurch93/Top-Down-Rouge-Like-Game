@@ -13,17 +13,36 @@
 // knight_ride_speed_L_s. Each holds itself to the act: it throws where the owner's own state does not show the
 // act made, so a ride that no longer reaches its act fails here and not as a silent line.
 //
-// The owners' own state is read through what they export, and through nothing else: the roles' bags by
-// runnerOwn, skylordOwn, warlordOwn and the kit by skylordKit; the signatures' by cutoffOwn, clapperOwn and
-// bankPlaces, downdraftOwn, forkOwn, breathOwn, crewOwn, cutLooseOwn, shadowOwn and shadowOf, squareOwn,
-// railsOwn, and their names BUCK_THE_DOWNDRAFT, FROST_BREATH, PLATFORM_CREW.
+// The owners' own state is read through what they export, and through nothing else: the boss module's bag by
+// bossOwn; the roles' bags by runnerOwn, skylordOwn, warlordOwn, marksmanOwn and the kits by skylordKit and
+// marksmanKit; the roles' shared reckoning of a line to the first wall, toFirstWall (role.ts); the signatures'
+// by cutoffOwn, clapperOwn and bankPlaces, downdraftOwn, forkOwn, breathOwn, crewOwn, cutLooseOwn, shadowOwn
+// and shadowOf, squareOwn, railsOwn, graftOwn, sprayOwn with sprayLines and threatens, quarrelOwn with
+// blindMid, looseDrumOwn (and its type Drum), followOwn with archesOf, acidOwn with ACID_CENTRE_IN, and their
+// names BUCK_THE_DOWNDRAFT, FROST_BREATH, PLATFORM_CREW.
+//
+// Three kinds of ride beside the blow and the short ride: the Titan's drum is pushed by the knight's steering
+// (state.rider.steer, the one thing of his the drum reads beside his place), so those rides set it as they
+// ride; the Courtier's arch is the rider's own door, so that ride is in the fixture with the real rider
+// (`real`), put where he rides as in the others and stepped by the fixture's tickWithWall (the rider's own
+// step, with its door, then the boss's); and the Hydra's backwash is a reckoning of the knight's (backwashPlan)
+// from the kit's numbers by their names, held by the owner's state after it.
 //
 // An act is named by the cue of the plan's sound list it is for; its boss is the body the pairing keys that cue
-// to. No number of the game is typed here: BLOW, AFTER_S and HALF are the script's own.
+// to. No number of the game is typed here: BLOW, AFTER_S, HALF, ROUND, FINE, TURN and CROSSINGS are the script's own.
 //
 // `idle` rides the same ride with the act left out (no blow, no charge, nobody felled, no ride round), for the
 // red control of tests/sound/acts.test.ts: what an acted ride says, the idle one does not.
-import { boss } from '../../src/sim/boss/index';
+import { graftOwn } from '../../src/sim/boss/breaker-la2';
+import { sprayLines, sprayOwn, threatens } from '../../src/sim/boss/breaker-la4';
+import { blindMid, quarrelOwn } from '../../src/sim/boss/breaker-la5';
+import { looseDrumOwn } from '../../src/sim/boss/breaker-la8';
+import type { Drum } from '../../src/sim/boss/breaker-la8';
+import { boss, bossOwn } from '../../src/sim/boss/index';
+import { marksmanKit, marksmanOwn } from '../../src/sim/boss/marksman';
+import { ACID_CENTRE_IN, acidOwn } from '../../src/sim/boss/marksman-la3';
+import { archesOf, followOwn } from '../../src/sim/boss/marksman-la7';
+import { toFirstWall } from '../../src/sim/boss/role';
 import { runnerOwn } from '../../src/sim/boss/runner';
 import { cutoffOwn } from '../../src/sim/boss/runner-la2';
 import { cutLooseOwn } from '../../src/sim/boss/runner-la5';
@@ -39,7 +58,7 @@ import { PLATFORM_CREW, crewOwn } from '../../src/sim/boss/warlord-la5';
 import { squareOwn } from '../../src/sim/boss/warlord-la8';
 import { KEY_JOIN, pairing } from '../../src/sound/index';
 import type { BossFight, Enemy, SimEvent, Vec } from '../../src/sim/index';
-import { TEST_WEAPON, at, bossFixture, hit, rideTo, tick, warn } from '../sim/boss/helpers';
+import { TEST_WEAPON, at, bossFixture, hit, rideTo, tick, tickWithWall, warn } from '../sim/boss/helpers';
 import { start } from '../sim/integration/bed';
 import type { BossFixture } from '../sim/boss/helpers';
 import type { BossRide, BossRow } from './bosses';
@@ -50,6 +69,14 @@ const BLOW = 0.01;
 const AFTER_S = 5;
 /** Half: a place half way into a reach, well inside it. */
 const HALF = 0.5;
+/** The places round a body that a knight who looks for one to stand on is offered: the script's own. */
+const ROUND = 72;
+/** A finer round of places, for a stand that is to be found closely: the script's own. */
+const FINE = ROUND * 10;
+/** A whole turn, in radians. */
+const TURN = 2 * Math.PI;
+/** The two crossings of the Sentinel's seam, as its state counts them. */
+const CROSSINGS = ['the first', 'the return'] as const;
 
 interface Riding {
   f: BossFixture;
@@ -70,6 +97,13 @@ interface Riding {
 interface Act {
   /** The cue of the plan's sound list the act is for. */
   cue: string;
+  /** The other cues the plan has the same moment ask for. */
+  also?: readonly string[];
+  /**
+   * True: the ride is in the fixture with the real rider (bossFixture({ rider: true }), stepped by
+   * tickWithWall), for an act that the rider's own module makes (the Courtier's arch: the rider's door).
+   */
+  real?: boolean;
   what: string;
   ride: (r: Riding) => void;
 }
@@ -142,6 +176,171 @@ function roundToDoor(r: Riding): void {
   const turn = Math.atan2(Math.sin(to - now), Math.cos(to - now));
   const most = stride(r) / far;
   rideTo(r.f, at(by.place, Math.abs(turn) <= most ? to : now + Math.sign(turn) * most, far));
+}
+
+/** The knight rides one tick toward a place at his own pace, steering the way he rides (the drum reads his steering). */
+function steerToward(r: Riding, to: Vec): void {
+  const from = r.f.state.rider.pos;
+  const far = away(from, to);
+  r.f.state.rider.steer = far > 0 ? { x: (to.x - from.x) / far, y: (to.y - from.y) / far } : { x: 0, y: 0 };
+  rideToward(r, to);
+}
+
+/** The knight stands and steers nowhere. */
+function rest(r: Riding): void {
+  r.f.state.rider.steer = { x: 0, y: 0 };
+  stand(r);
+}
+
+/** The Titan's drum that lies on the floor unpushed, the oldest. */
+const lying = (r: Riding): Drum | undefined => looseDrumOwn(r.fight()).drums.find((d) => d.way === 0);
+
+/** How far along a drum's roll axis (`roll`) and along its long axis (`long`) a place lies from its middle. */
+function byDrum(drum: Drum, p: Vec): { roll: number; long: number } {
+  return drum.rollsX ? { roll: p.x - drum.x, long: p.y - drum.y } : { roll: p.y - drum.y, long: p.x - drum.x };
+}
+
+/** The place that lies so far along a drum's roll axis and its long axis from its middle. */
+function drumPlace(drum: Drum, roll: number, long: number): Vec {
+  return drum.rollsX ? { x: drum.x + roll, y: drum.y + long } : { x: drum.x + long, y: drum.y + roll };
+}
+
+/**
+ * One tick of a knight who goes to push a lying drum the way `way` of its roll axis (1 or -1), at his own
+ * pace: round its end to the side it is pushed from, a body's width clear of it all the way, then onto its
+ * roll line and into its side. He rides along the drum or away from it until he is on its roll line, so he
+ * pushes it there and nowhere else. `push` false: he waits on the roll line, a body's width off its side.
+ */
+function toDrum(r: Riding, drum: Drum, way: number, push = true): void {
+  const n = r.f.data.number;
+  const body = n('rider_body_radius_L');
+  const side = n('titan.drum_across_L') * HALF + body + body;
+  const end = n('titan.drum_long_L') * HALF + body + body;
+  const by = byDrum(drum, r.f.state.rider.pos);
+  const pace = stride(r);
+  // The side it is pushed from lies against the way it rolls.
+  const off = -way * by.roll;
+  // On its roll line, on that side: into its side, or he waits where he is.
+  if (off > 0 && by.long === 0) return push ? steerToward(r, { x: drum.x, y: drum.y }) : rest(r);
+  // On that side and clear of the drum: onto its roll line.
+  if (off >= side - pace) return steerToward(r, drumPlace(drum, -way * Math.max(off, side), 0));
+  const past = by.long < 0 ? -end : end;
+  // Out past the nearer end, straight along the drum; then across, past the end, to the side it is pushed from.
+  if (Math.abs(by.long) < end) return steerToward(r, drumPlace(drum, by.roll, past));
+  steerToward(r, drumPlace(drum, -way * side, by.long));
+}
+
+/** The way along a drum's roll axis that leads to a place: 1 or -1 (1 for a place on its long axis). */
+const wayTo = (drum: Drum, p: Vec): number => (byDrum(drum, p).roll < 0 ? -1 : 1);
+
+/** How far a place lies from the stretch between two places. */
+function fromStretch(p: Vec, a: Vec, b: Vec): number {
+  const dx = b.x - a.x;
+  const dy = b.y - a.y;
+  const long = dx * dx + dy * dy;
+  const t = long > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / long)) : 0;
+  return away(p, { x: a.x + dx * t, y: a.y + dy * t });
+}
+
+/** The knight's width and a body's: no nearer its middle does he ride round it. */
+const clearOf = (r: Riding): number => r.body().radius + r.f.data.number('rider_body_radius_L');
+
+/** The farthest from the ring's middle the knight rides: his own width inside its wall. */
+const riderMost = (r: Riding): number => (r.fight().ring ?? r.fail('the fight has no ring')).r - r.f.data.number('rider_body_radius_L');
+
+/**
+ * The knight rides one tick toward a place at his own pace, round the boss's body where it stands in his
+ * way: straight where the way is free, else to the body's side (the nearer way round) and along it.
+ */
+function rideRound(r: Riding, to: Vec): void {
+  const hub = r.body().pos;
+  const clear = clearOf(r);
+  const from = r.f.state.rider.pos;
+  const far = away(from, hub);
+  if (far === 0 || fromStretch(hub, from, to) >= Math.min(clear, far)) return rideToward(r, to);
+  const now = Math.atan2(from.y - hub.y, from.x - hub.x);
+  const goal = Math.atan2(to.y - hub.y, to.x - hub.x);
+  const way = Math.sin(goal - now) < 0 ? -1 : 1;
+  // Off its side: to where his way touches the round of that width about it. On its side: along it.
+  if (far > clear + stride(r)) return rideToward(r, at(hub, now + way * Math.acos(clear / far), clear));
+  rideTo(r.f, at(hub, now + (way * stride(r)) / clear, clear));
+}
+
+/**
+ * The place behind the Hydra, on the wall's side of her: on her line from the ring's middle, half the Fall
+ * Back's When from her (or against the wall, where that is nearer), where her body leaves the knight room
+ * between it and the wall; else beside her against the wall, on the side he is on. From there she backs off
+ * from him into the ring, by her Fall Back and in her rests; and he is within card M1's When of her at every
+ * fan, so each is swapped for her plain attack and leaves no pool to stand in the next fan's way ("Exactly
+ * one pool may preview or live", LA3-blighted-mire.md l.59).
+ */
+function behindHer(r: Riding): Vec {
+  const ring = r.fight().ring ?? r.fail('the fight has no ring');
+  const her = r.body().pos;
+  const most = riderMost(r);
+  const clear = clearOf(r);
+  const out = away(her, ring);
+  const bear = Math.atan2(her.y - ring.y, her.x - ring.x);
+  if (out === 0 || out + clear <= most) return at(ring, bear, Math.min(most, out + marksmanKit(r.f.data, r.row.land).fallback.withinL * HALF));
+  const rider = r.f.state.rider.pos;
+  const side = (her.x - ring.x) * (rider.y - ring.y) - (her.y - ring.y) * (rider.x - ring.x) < 0 ? -1 : 1;
+  return at(ring, bear + side * Math.acos((out * out + most * most - clear * clear) / (2 * out * most)), most);
+}
+
+interface Backwash {
+  /** Where the knight stands for the Fan Volley to lock on him. */
+  stand: Vec;
+  /** Where he is when she Falls Back: on the far side of her from where she is to land. */
+  behind: Vec;
+}
+
+/**
+ * The knight's reckoning of an Acid Backwash, from where the Hydra stands: where to stand for her Fan Volley,
+ * and where to be when she Falls Back, so that her wake runs through the pool her fan's first line leaves.
+ * A Fall Back toward the wall lands her card M3's inside_L inside it, the leap's length from where she
+ * stands (marksman.ts, startFallback): two places, by where she stands alone. For each, he would be straight
+ * across her from it, half the Fall Back's When from her; and he looks round her (FINE places, the Fan's When
+ * and a body's width from her) for the stand from which the fan's first line (the role's first: half the
+ * fan's angle to one side of him, from her mouth to the first wall, role.ts toFirstWall) leaves its ring
+ * (ACID_CENTRE_IN radii in from the line's end) nearest that wake. Null where no stand leaves it well inside
+ * the pool's width of the wake: half way between the nearest a ring by the wall can lie to a landing inside_L
+ * inside it and the pool's radius.
+ */
+function backwashPlan(r: Riding): Backwash | null {
+  const n = r.f.data.number;
+  const kit = marksmanKit(r.f.data, r.row.land);
+  const ring = r.fight().ring ?? r.fail('the fight has no ring');
+  const body = r.body();
+  const her = body.pos;
+  const radius = n('hydra.acid.radius_L');
+  const leap = n('hydra.fallback.retreat_L');
+  const most = ring.r - kit.fallback.insideL;
+  const out = away(her, ring);
+  if (out === 0) return null;
+  const along = (most * most - leap * leap - out * out) / (2 * out);
+  if (Math.abs(along) > leap) return null;
+  const across = Math.sqrt(leap * leap - along * along);
+  const nx = (her.x - ring.x) / out;
+  const ny = (her.y - ring.y) / out;
+  const least = kit.fallback.insideL - ACID_CENTRE_IN * radius;
+  let best: (Backwash & { far: number }) | null = null;
+  for (const side of [1, -1]) {
+    const lands = { x: her.x + nx * along - ny * across * side, y: her.y + ny * along + nx * across * side };
+    const behind = at(her, Math.atan2(her.y - lands.y, her.x - lands.x), kit.fallback.withinL * HALF);
+    if (away(behind, ring) > riderMost(r)) continue;
+    for (let k = 0; k < FINE; k++) {
+      const aim = (TURN * k) / FINE;
+      const stand = at(her, aim, kit.fan.whenL + clearOf(r));
+      if (away(stand, ring) > riderMost(r)) continue;
+      const mouth = at(her, aim, body.hurtRadius);
+      const way = aim - kit.fan.fan * HALF;
+      const long = toFirstWall(r.f.state.field.bounds ?? null, ring, mouth, way);
+      if (long < (ACID_CENTRE_IN + 1) * radius) continue;
+      const far = fromStretch(at(mouth, way, long - ACID_CENTRE_IN * radius), her, lands);
+      if (!best || far < best.far) best = { stand, behind, far };
+    }
+  }
+  return best && best.far <= least + (radius - least) * HALF ? best : null;
 }
 
 export const ACTS: readonly Act[] = [
@@ -321,6 +520,165 @@ export const ACTS: readonly Act[] = [
       r.made(inward(), 'the chariot rides the inner rail');
     },
   },
+  {
+    cue: 'B633',
+    what: 'the Sentinel: the knight rides across the middle of the seam its roots offer and back before the fill closes, and the hold that follows runs out',
+    ride(r) {
+      r.until(() => graftOwn(r.fight()).shown, 'a seam is offered');
+      const seam = graftOwn(r.fight()).seam;
+      const mid = { x: (seam.x0 + seam.x1) * HALF, y: (seam.y0 + seam.y1) * HALF };
+      const long = Math.hypot(seam.x1 - seam.x0, seam.y1 - seam.y0);
+      if (!(long > 0)) r.fail('the seam has no length');
+      // Across the seam, as a step of length one, toward the side he is on.
+      const from = r.f.state.rider.pos;
+      const nx = -(seam.y1 - seam.y0) / long;
+      const ny = (seam.x1 - seam.x0) / long;
+      const side = (from.x - mid.x) * nx + (from.y - mid.y) * ny < 0 ? -1 : 1;
+      // A body's width over the seam's middle, and a body's width back.
+      const over = r.f.data.number('rider_body_radius_L') * side;
+      const beyond = { x: mid.x - nx * over, y: mid.y - ny * over };
+      const back = { x: mid.x + nx * over, y: mid.y + ny * over };
+      r.act(() => {
+        r.until(() => !graftOwn(r.fight()).shown || graftOwn(r.fight()).crossings >= CROSSINGS.length, 'the seam is crossed and crossed back, or its fill has closed', () => rideToward(r, graftOwn(r.fight()).crossings < 1 ? beyond : back));
+        if (graftOwn(r.fight()).crossings < CROSSINGS.length) r.fail('the fill closed before he was back over the seam');
+        // The hold stands in the next rest's place and its end is the moment: the Sentinel opens, and closes.
+        r.until(() => !graftOwn(r.fight()).shown && r.fight().open, 'the Sentinel is held open');
+        r.until(() => !r.fight().open, 'the hold runs out');
+      });
+      r.made(graftOwn(r.fight()).crossings === CROSSINGS.length, 'the seam is crossed and crossed back');
+    },
+  },
+  {
+    cue: 'B650',
+    what: 'the Scorpion: from the lock of its Stinger Drop the knight rides to the nearest place by its flank that threatens it, and is there as the Venom Spray fills',
+    ride(r) {
+      const n = r.f.data.number;
+      r.until(() => sprayOwn(r.fight()).pinned && bossOwn(r.fight()).phase === 'tell', 'its Stinger Drop is told');
+      let wrenched = false;
+      const seen = () => {
+        wrenched ||= sprayOwn(r.fight()).wrench;
+        return wrenched || !sprayOwn(r.fight()).pinned;
+      };
+      r.act(() => r.until(seen, 'the Scorpion is wrenched, or its stinger is free', () => {
+        const own = sprayOwn(r.fight());
+        const tip = { x: own.x, y: own.y };
+        const body = r.body();
+        // The lines as they will lie (the stinger's tip and the body are where they will be), and round the
+        // Scorpion, half the flank's reach off its edge, the nearest place that threatens it.
+        const lines = sprayLines(r.f.ctx, tip, body.pos);
+        const reach = body.radius + n('scorpion.spray_flank_within_L') * HALF;
+        const from = r.f.state.rider.pos;
+        let best: Vec | undefined;
+        for (let k = 0; k < ROUND; k++) {
+          const place = at(body.pos, (k / ROUND) * TURN, reach);
+          if (threatens(r.f.ctx, tip, body, lines, place) && (!best || away(place, from) < away(best, from))) best = place;
+        }
+        if (best) rideToward(r, best);
+      }), () => r.until(seen, 'its stinger is free'));
+      r.made(wrenched, 'the Scorpion is wrenched');
+    },
+  },
+  {
+    cue: 'B566',
+    what: 'the Ettin: the knight rides to the middle of the blind side off its left flank and keeps to it until the heads quarrel',
+    ride(r) {
+      const n = r.f.data.number;
+      const band = (n('ettin.blind_from_L') + n('ettin.blind_to_L')) * HALF;
+      r.until(() => bossOwn(r.fight()).phase === 'tell', 'the Ettin tells an attack');
+      r.act(() => r.until(() => quarrelOwn(r.fight()).quarrelled, 'the heads quarrel', () => rideToward(r, at(r.body().pos, blindMid(bossOwn(r.fight()).face), band))));
+      r.made(quarrelOwn(r.fight()).quarrelled, 'the heads quarrel');
+    },
+  },
+  {
+    cue: 'B358',
+    what: 'the Titan: the knight rides into the side of the drum that lies, on its roll line',
+    ride(r) {
+      const rolls = () => looseDrumOwn(r.fight()).drums.some((d) => d.way !== 0);
+      r.until(() => lying(r) !== undefined, 'a drum lies');
+      r.act(() => r.until(rolls, 'a drum rolls', () => {
+        const drum = lying(r);
+        // From the side he is on.
+        if (drum) toDrum(r, drum, -wayTo(drum, r.f.state.rider.pos));
+        else rest(r);
+      }));
+      r.made(rolls(), 'a drum rolls');
+    },
+  },
+  {
+    cue: 'B359',
+    what: 'the Titan: the knight rides round so that the drum lies between him and the Titan on its roll line, and pushes it into the Titan',
+    ride(r) {
+      const own = () => looseDrumOwn(r.fight());
+      r.until(() => lying(r) !== undefined, 'a drum lies');
+      const before = own().brokeAt;
+      const broke = () => own().brokeAt > before && own().brokeOn === 'titan';
+      r.act(() => r.until(broke, 'a drum breaks on the Titan', () => {
+        const drum = lying(r);
+        if (!drum) return rest(r);
+        // He waits on the roll line, the drum between them, until the Titan stands on that line.
+        const titan = r.body();
+        toDrum(r, drum, wayTo(drum, titan.pos), Math.abs(byDrum(drum, titan.pos).long) <= titan.radius);
+      }));
+      r.made(broke(), 'a drum breaks on the Titan');
+    },
+  },
+  {
+    cue: 'B666',
+    what: 'the Titan: the knight pushes the drum away from the Titan, and it rolls to the ring of light',
+    ride(r) {
+      const own = () => looseDrumOwn(r.fight());
+      r.until(() => lying(r) !== undefined, 'a drum lies');
+      const before = own().brokeAt;
+      const broke = () => own().brokeAt > before && own().brokeOn !== 'titan';
+      r.act(() => r.until(broke, 'a drum breaks on another thing than the Titan', () => {
+        const drum = lying(r);
+        if (drum) toDrum(r, drum, -wayTo(drum, r.body().pos));
+        else rest(r);
+      }));
+      r.made(broke(), 'a drum breaks on another thing than the Titan');
+    },
+  },
+  {
+    cue: 'B295',
+    also: ['B296'],
+    real: true,
+    what: 'the Courtier: the knight closes on her, she Falls Back through the arches, and he rides into the near arch\'s mouth while it stands',
+    ride(r) {
+      const within = marksmanKit(r.f.data, r.row.land).fallback.withinL * HALF;
+      r.until(() => followOwn(r.fight()).arch === 'stands', 'the near arch stands open', () => {
+        if (followOwn(r.fight()).arch === '' && away(r.f.state.rider.pos, r.body().pos) > within) rideToward(r, r.body().pos);
+        else stand(r);
+      });
+      const before = followOwn(r.fight()).followed;
+      r.act(() => r.until(() => followOwn(r.fight()).followed > before || followOwn(r.fight()).arch === '', 'he comes out behind her, or the arches are gone', () => {
+        const arches = archesOf(r.f.state, r.f.ctx, r.fight(), r.body());
+        if (arches && followOwn(r.fight()).arch === 'stands') rideToward(r, arches.near);
+      }));
+      r.made(followOwn(r.fight()).followed > before, 'he follows her through');
+    },
+  },
+  {
+    cue: 'B130',
+    what: 'the Hydra: the knight keeps behind her, on the wall\'s side of her, until she stands off the wall in an opening, takes her Fan Volley where its first line leaves the pool on her way back, and rides round her so that her Fall Back\'s wake runs through it',
+    ride(r) {
+      const own = () => marksmanOwn(r.fight());
+      let plan: Backwash | null = null;
+      // He has the opening that is left to ride to his stand, round her at the worst.
+      const inTime = (to: Vec) => away(r.f.state.rider.pos, to) + TURN * HALF * clearOf(r) <= stride(r) * (own().until - r.f.state.clock.tick);
+      r.until(() => {
+        if (own().phase !== 'opening') return false;
+        const found = backwashPlan(r);
+        if (found && inTime(found.stand)) plan = found;
+        return plan !== null;
+      }, 'she stands in her opening where a wake of hers can cross a pool of her fan', () => rideRound(r, behindHer(r)));
+      const { stand: place, behind }: Backwash = plan ?? r.fail('no reckoning');
+      r.until(() => own().phase !== 'opening', 'her loop begins again', () => rideRound(r, place));
+      if (own().attack !== 'fan' || !acidOwn(r.fight()).reserved) r.fail('her Fan Volley does not lock on him with its ring shown');
+      const over = () => own().attack !== 'fan';
+      r.act(() => r.until(over, 'the fan is over', () => rideRound(r, behind)), () => r.until(over, 'the fan is over', () => stand(r)));
+      r.made(acidOwn(r.fight()).earned, 'her Fall Back\'s wake runs through the live pool');
+    },
+  },
 ];
 
 /** The body the pairing keys a cue's moment to. */
@@ -335,15 +693,16 @@ export function actedRides(row: BossRow, body: string, idle = false): BossRide[]
   const out: BossRide[] = [];
   for (const act of ACTS) {
     if (bodyOfCue(act.cue) !== body) continue;
-    const f = bossFixture({ level: row.level });
+    const f = act.real ? bossFixture({ level: row.level, rider: true }) : bossFixture({ level: row.level });
     warn(f, row.fight);
-    const ride: BossRide = { ...row, rider: 'acting', end: 'long', act: act.cue, body: '', start: { ...start, level: row.level }, events: f.ctx.events as SimEvent[], fought: 0, killed: false };
+    const ride: BossRide = { ...row, rider: 'acting', end: 'long', act: act.cue, also: act.also ?? [], body: '', start: { ...start, level: row.level }, events: f.ctx.events as SimEvent[], fought: 0, killed: false };
     const name = `the acted ride of ${act.cue} (${row.level}, ${row.card}${row.strong ? ', the stronger form' : ''}: ${act.what})`;
     const fail = (what: string): never => {
       throw new Error(`${name}: ${what}`);
     };
     const step = () => {
-      tick(f);
+      if (act.real) tickWithWall(f);
+      else tick(f);
       if (f.state.boss?.stage === 'fight') ride.fought++;
       const mine = bossOf(f);
       if (mine) ride.body = mine.body;

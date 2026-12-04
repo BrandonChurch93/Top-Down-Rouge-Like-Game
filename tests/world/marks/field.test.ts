@@ -1,13 +1,17 @@
 // The field's numbers and an enemy's health mark (src/world/marks/field.ts): laid as Q8's word says
 // (assets-src/ui-kit/field.json, `number.lay` and `health.lay`), read from a pack held with no picture at all.
 import { existsSync, readFileSync } from 'node:fs';
-import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { fieldNumberSize, settingNumber, views } from '../../../src/data/index';
 import { FLAG } from '../../../src/world/index';
 import { drop, hold, type FrameInfo, type PackJson } from '../../../src/world/sheets/pack';
 import { guarded, installField } from '../../../src/world/marks/index';
 import { DIGIT_FRAMES, DIGIT_TALL_OF_EM, FIELD_PART, FIELD_UNIT_SETTING, HEALTH_FRAMES, NUMBER_STYLES, STEP_OF_EM, faceOf, fieldNumbers, fieldPictures, health, healthTopL, number, numberEmL, paintHealth } from '../../../src/world/marks/field';
+import { READ_LIMIT_MS } from './limits';
+
+// The lead's rule of Dec 4, 2026, 1:22 AM MT: a test's limit is a named number of its own (./limits).
+vi.setConfig({ testTimeout: READ_LIMIT_MS });
 
 interface Picture { frame: string; x: number; y: number; sx: number; sy: number; rot: number; tint: number; alpha: number; ax: number | undefined; ay: number | undefined; add: boolean }
 

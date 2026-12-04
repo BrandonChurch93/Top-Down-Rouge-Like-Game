@@ -2,6 +2,7 @@
 // main_menu/view_victory name the seal of the button by the path of a file of the kit, which the game does not
 // hold; the build's copy (G2's, pipeline/compose/layouts/main_menu/view_victory_not_approved_*, not approved)
 // names the kit's row, and the road shows the copy in the planning's place. The planning's files stay as carried.
+import '../ui/fit/limit-loop';
 import { describe, expect, it } from 'vitest';
 import type { Core } from '../../src/app/core';
 import { emptyKept } from '../../src/ui/binders/g2/account';

@@ -1,5 +1,6 @@
 // The height a box of an entry's own words needs, and the room a pane opens for it (src/ui/own-words.ts).
 // Every expectation is read from the carried files, the data, or the fit test's own measure.
+import './fit/limit-files';
 import { describe, expect, it, vi } from 'vitest';
 import { each, named } from '../../src/ui/bind';
 import type { LayoutElement, LayoutFile } from '../../src/ui/layouts';

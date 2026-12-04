@@ -10,7 +10,7 @@
 // Two numbers of l.132 and l.133 had no name in the data until its DV16 (main 4d7e88cd). On a data set
 // that names one, the test of its own value runs; on one that does not, the fixture stands another number of
 // the data in for it (signs-b-helpers.ts), so the rule is proved and not the value.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { kitCardDurationS, kitCardNumber } from '../../../src/data/index';
 import { buildData } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard } from '../../../src/sim/contract/index';
@@ -20,6 +20,13 @@ import { bannerAuraOwn, emptyTheBanner, EMBER_RIFT, EMPTY_THE_BANNER_KEY } from 
 import { at, NEAR, rideTo, tick } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { cueAsks, landFixture, named, saidAt, turns, unnamed, withStandIns } from './signs-b-helpers';
+
+// THE TIME LIMIT of every test of this file, in ms: a named number of its own (the lead's rule 1 of Dec 4,
+// 2026, 1:22 AM MT, and his word of 3:17 AM MT: no test file stands on vitest's own 5,000). Its ground: these
+// tests ride a fixture, a second or two the file on a quiet machine, and a whole run on two cores under load
+// has made such files many times slower; no limit nobody named may redden it. No number of the game.
+const FILE_MS = 60_000;
+vi.setConfig({ testTimeout: FILE_MS });
 
 type F = RoleFixture<WarlordKit>;
 
