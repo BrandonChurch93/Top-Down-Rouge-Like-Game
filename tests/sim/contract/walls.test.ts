@@ -36,7 +36,7 @@ describe("the walls' seam: what a class of solid stops", () => {
   });
 
   it("a wall stops a flier (l.332) and an enemy's shot (ENEMIES-behaviours.md l.246); a gate reads as the wall (the lead's pick)", () => {
-    expect(SOLID_STOPS.wall).toEqual({ ground: true, fliers: true, shots: true });
+    expect(SOLID_STOPS.wall).toMatchObject({ ground: true, fliers: true, shots: true });
     expect(SOLID_STOPS.gate).toEqual(SOLID_STOPS.wall);
   });
 
@@ -68,7 +68,7 @@ describe("the walls' seam: what a class of solid stops", () => {
   });
 });
 
-describe("the walls' seam: the clip of a mark does not move in this cut", () => {
+describe("the walls' seam: the clip of a mark (the gate's rev brought it to the gate; tests/sim/contract/gate.test.ts)", () => {
   /** A disk at the middle with the key, and a gate of the plan's width across the way north of it. */
   const laid = (cls: SolidClass) => {
     const fx = makeFixture({});
@@ -80,16 +80,16 @@ describe("the walls' seam: the clip of a mark does not move in this cut", () => 
     return { fx, hazard };
   };
 
-  it('behind a wall the place is cut; behind a pillar it is not; behind a gate it is not YET (the gate\'s rev moves the clip to the table\'s row)', () => {
-    const wall = laid('wall');
-    expect(clipWalls(wall.fx.state).length).toBeGreaterThan(0);
-    expect(clippedAt(wall.fx.state, wall.hazard, 0, 0 - HALF / 2 - BODY - BODY)).toBe(true);
-    expect(clippedAt(wall.fx.state, wall.hazard, 0, HALF / 2)).toBe(false);
-    for (const cls of ['pillar', 'gate'] as const) {
-      const other = laid(cls);
-      expect(clippedAt(other.fx.state, other.hazard, 0, 0 - HALF / 2 - BODY - BODY), cls).toBe(false);
-      expect(clipWalls(other.fx.state), cls).toEqual([]);
+  it('behind a wall the place is cut, and behind a gate as the wall (the table\'s row `clips`); behind a pillar it is not', () => {
+    for (const cls of ['wall', 'gate'] as const) {
+      const wall = laid(cls);
+      expect(clipWalls(wall.fx.state).length, cls).toBeGreaterThan(0);
+      expect(clippedAt(wall.fx.state, wall.hazard, 0, 0 - HALF / 2 - BODY - BODY), cls).toBe(true);
+      expect(clippedAt(wall.fx.state, wall.hazard, 0, HALF / 2), cls).toBe(false);
     }
+    const other = laid('pillar');
+    expect(clippedAt(other.fx.state, other.hazard, 0, 0 - HALF / 2 - BODY - BODY)).toBe(false);
+    expect(clipWalls(other.fx.state)).toEqual([]);
   });
 
   it('the words write nothing: a state hashes as before', () => {

@@ -7,7 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import {
-  HAZARD_CLIPS, addHazard, clipCentre, clipCuts, clipStrays, clipWalls, clippedAt, hashState, isHazardClip, makeFixture, shapeBox,
+  HAZARD_CLIPS, SOLID_STOPS, addHazard, clipCentre, clipCuts, clipStrays, clipWalls, clippedAt, hashState, isHazardClip, makeFixture, shapeBox,
   solidCapsule, solidCircle,
 } from '../../../src/sim/contract/index';
 import type { AnyShape, Fixture, Hazard, HazardClip, Solid, SolidClass, Vec } from '../../../src/sim/contract/index';
@@ -115,13 +115,14 @@ describe('absent = as before', () => {
 });
 
 describe('the reading: a line of no width from the shape\'s centre, cut by a wall alone', () => {
-  it('a wall across the line cuts the place behind it; no other class of solid does (never a pillar, a prop, a gate or a barrier)', () => {
+  it('a wall across the line cuts the place behind it, and a gate as the wall (the gate\'s rev); no other class of solid does (never a pillar, a prop or a barrier)', () => {
     for (const cls of CLASSES) {
       const { f, h, p } = ground(cls, 'walls');
-      expect(clippedAt(f.state, h, p.x, p.y), cls).toBe(cls === 'wall');
-      expect(clipWalls(f.state).length, cls).toBe(cls === 'wall' ? 1 : 0);
+      expect(clippedAt(f.state, h, p.x, p.y), cls).toBe(SOLID_STOPS[cls].clips);
+      expect(clipWalls(f.state).length, cls).toBe(SOLID_STOPS[cls].clips ? 1 : 0);
     }
-    expect(CLASSES.filter((cls) => cls !== 'wall').length).toBeGreaterThan(0);
+    expect(SOLID_STOPS.wall.clips).toBe(true);
+    expect(CLASSES.filter((cls) => !SOLID_STOPS[cls].clips).length).toBeGreaterThan(0);
   });
 
   it('a live barrier of the field is no wall, and a wall among other solids is found', () => {
