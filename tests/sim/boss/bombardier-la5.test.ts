@@ -5,7 +5,7 @@
 // Two ways: the signature's seams asked as the role asks them, to prove each answer; and the Mortarman's
 // loop run through the role's maker itself (`bombardier(frame, [iceSpikeBoxIn()])`: roles.ts does not hand
 // it yet), to prove the clusters rise and the box-in opens him.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { Barrier, Shape, Vec } from '../../../src/sim/contract/index';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, Keg } from '../../../src/sim/boss/bombardier';
@@ -14,6 +14,15 @@ import { NEAR, at, hazardById, phaseLog, rideTo, roleFixture, standing, tick, un
 import type { RoleFixture } from './role-helpers';
 import { fieldStep, momentOf, moments } from './helpers';
 import type { BossFixture } from './helpers';
+
+/**
+ * The time limit of every test of this file, in the machine's milliseconds: a named number of its own (the
+ * lead's rule 1 of Dec 4, 2026, 1:22 AM MT, and his word of 3:17 AM MT, by J2's mail of 4:35 AM MT: no test
+ * file stands on vitest's own 5,000). These tests ride the role's fixture, not the real loop, and read no
+ * carried file; a loaded whole run has made such files many times slower. No number of the game.
+ */
+const ROLE_FIXTURE_MS = 60_000;
+vi.setConfig({ testTimeout: ROLE_FIXTURE_MS });
 
 type F = RoleFixture<BombardierKit>;
 type Circle = Shape & { kind: 'circle' };
