@@ -229,6 +229,11 @@ function lookAt(state: State, host: Host, e: Enemy, bag: EliteBag, fresh: number
     // it (`eligibleNear` above: the Snarl's Briarling).
     regulars: (r, who) => eligibleNear(state, host, e.pos, r, who, bodyOf(e.body)?.land ?? null),
     adds: bag.adds.length,
+    // The frame's word of the births (../frame.ts, Host.births): the child by its shown name in the body's land.
+    bear: (child, sites) => {
+      const body = bodyOf(e.body);
+      return host.births && body ? host.births(e, idOf(child, body.land), sites) : [...sites];
+    },
     lock: () => lockOn(state, e),
   };
 }
@@ -699,7 +704,12 @@ function beginAct(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBag, c
   bag.spots = [];
   if (card.summon && at === 0) {
     const s = card.summon;
-    bag.spots = births(s, lookAt(state, host, e, bag, -1), lock);
+    // "The promise is of the birth: the count told is the count born (told places count as taken from the
+    // tell on)" (the manager's BUILD-53, point 10 b): the sites are promised by the frame on this tick
+    // (../frame.ts, Host.promise), and the circles are laid on its answer.
+    const sites = births(s, lookAt(state, host, e, bag, -1), lock);
+    const body = bodyOf(e.body);
+    bag.spots = host.promise && body ? host.promise(e, idOf(s.child, body.land), sites) : sites;
     for (const p of bag.spots) {
       lay(state, ctx, e, host, bag, card, { form: 'mark', cls: null, group: 0, from: 'tell', lay: 0, tell: act.tell, live: 0, unless: 0, ends: 0, make: () => ({ shape: { kind: 'circle', x: p.x, y: p.y, r: s.markR }, motion: { k: 'stand' } }) }, lock, bag.cast, true);
     }
@@ -824,6 +834,8 @@ function strikeBegins(state: State, ctx: Ctx, e: Enemy, host: Host, bag: EliteBa
           called = true;
         }
       }
+      // The births are over: what is left of the promise is given back (Host.promise, "a new one replaces it").
+      host.promise?.(e, child, []);
     }
     bag.spots = [];
     // CONTRACT 3, V2: "elite summon: adds arrive on neutral circles" (SOUND.md l.504), once a call that bore a body.
