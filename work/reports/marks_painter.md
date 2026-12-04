@@ -22,16 +22,26 @@ the report, the proofs and five dev files no page loads), the page built anew, d
 - The same count in each of five runs of the first ride to step 20810 (still.mjs with the packs, without
   them, with the interface and without it; npm run view): 70 of 74.
 - On main 36e6bd11 (10:20 PM MT, Dec 3) the then stored ride passed in the page to step 38341 (the ten proofs).
-UNKNOWN: the cause. I read none of the capture's, the scene's or the rules' code for it. The three stored
-rides say buildCommit 8bfbdb14d (t37's union).
+FOUND, by the capture's agent at 2:02 AM MT (the lead's mail of 2:10 AM MT; STATED by them, not measured
+by me): no rule of the game parts. Rev 6130aeb1 of t37 (the top strip as one number per window per kind of
+bar) makes the app tell the rules a new strip by an input `view` when a fight is over and the next has
+another kind of bar (src/app/core.ts, step()), skipped only under playback; the capture's loadReplay never
+turns playback on, so the page adds one input the stored file does not hold (LA1.1 wide: step 19,772), and
+every tool that plays a file by loadReplay parts there, my still.mjs among them. THE CURE is the capture's
+and rides the walls' trial. THE LEAD'S RULE UNTIL IT LANDS: a still or clip of a stored ride is true only up
+to the first change of bar; past it nothing of mine is remade; when the capture mails its mend's full sha I
+may merge it into a proof scratch of my own (never into the branch handed in) and say so in the proof's
+line. "Measure nothing more on this."
+My own guess in the mail ("something the page does in the ticks after a boss's death") was a guess and is
+replaced by the above. The three stored rides say buildCommit 8bfbdb14d (t37's union).
 WHAT IT BLOCKS FOR Q6: no still of the Breaker's lane, circle or sector nor of the landing rings can be made
 on this main from the stored ride; proof.mjs was not run whole with the new refusals (its tools were
 measured one by one on last night's stills, section below).
 
-## MARKS 20 for t39 (Dec 4, 2026, 1:25 to 1:58 AM MT): the tests' named limits, the sheets' proof that stills differ, the flip of Hazard.shape
+## MARKS 20 for t39 or the walls' trial (Dec 4, 2026, 1:25 to 2:42 AM MT): the tests' named limits, the sheets' proof that stills differ, the flip of Hazard.shape
 
-NOT HANDED IN YET: by the lead's wait rule (1:53 AM MT) the candidate makes its whole run on a scratch union
-with origin/trial/t38 once the trial pushes it, and is handed in at t38's landing mail over the landed main.
+NOT HANDED IN YET: by the lead's wait rule (1:53 AM MT) the candidate made its whole run on a scratch union
+with origin/trial/t38 (green, below), and is handed in at t38's landing mail over the landed main.
 The code's sha: f0d71fab5b2bf916ffa3202178d44ed8203ffb74 (this report's commit lies on top of it, words alone).
 
 WHAT IT HOLDS, a line a thing:
@@ -74,9 +84,16 @@ MEASURED:
   log at 1:52 AM. `npm test` exit 0: 809 files of 809; 12,126 passed, 0 failed, 1 expected fail, 51 skipped,
   9 todo; 1,415.53 s. `npm run build` exit 0 (dist 3,485 files, 99,157,478 bytes). Under it my slowest file:
   marks.test.ts 39,233 ms for 184 tests. This run is NOT the candidate's: the flip's mend came after it.
+- THE CANDIDATE'S WHOLE RUN, on the scratch union 4dd818b3 (c9997d9a, whose code is f0d71fab, with
+  origin/trial/t38 aeaaa6a4cc4fa9bafb5ac09426ac0d6d249e050d; merged clean; never pushed, deleted after),
+  2:14 to 2:40 AM MT, niced (nice -n 15), ALONE: nothing of mine beside it but the wait; load 0.29 at its
+  start. `npm test` exit 0: 867 files passed of 867; 12,890 tests passed, 0 failed, 6 expected fail, 51
+  skipped, 9 todo; 1,519.16 s (plan-values --check and tsc --noEmit are its first two steps: both exit 0).
+  `npm run build` exit 0 (dist 3,493 files, 100,185,297 bytes). In it the marks' folder: 11 files of 11, 386
+  tests passed; the slowest file marks.test.ts 37,620 ms for 184 tests, role-lanes 3,514 ms for 7.
 - THE QUICK LIST on 9b7043fc (1:30 AM MT): plan-values exit 0; tsc exit 0; tests/world/marks 11 files of 11,
-  384 passed. On f0d71fab, role-lanes and limits alone: 2 files, 20 passed; the whole quick list and the
-  candidate's whole run come on the scratch union, and are written over this line.
+  384 passed. On f0d71fab, role-lanes and limits alone: 2 files, 20 passed. The quick list on the landed
+  merge comes at t38's landing mail, with the hand-in.
 
 TAKES: 0 made, 0 kept (a code part). PICKS: 25 in all, none new: the two limits are the lead's own numbers.
 
