@@ -3,6 +3,63 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
 
+## MARKS 19, since (Dec 3, 2026, 8:16 to 8:36 PM MT): the contract's row, two held tests, the bit of Reduce Motion, a rehearsal. STILL NOT HANDED IN
+
+Tip of the code d074e27a on `agent/world-marks-stampede` (0d52a026 the merge of main 7a5b39ce, T35 landed,
+never rebased; d074e27a two new tests; no file of src/ moved since eecce9f6). The hand-in is ordered over the
+LANDED t36 with one whole run (the lead's mails of 6:12, 8:16 and 8:26 PM MT), through the sheets' painter
+(WORLD 16), about 35 minutes after the lead's mail of that main.
+
+THE CONTRACT'S ROW (the lead's mail of 8:16 PM MT: "src/world/marks/paint.ts l.100 ... size2 and angle are not
+read"). True of trial/t36's tree, which holds MARKS 17. The row as the contract's test made it could not see
+MARKS 19: its `painted` (tests/sim/integration/box-readers.test.ts l.140 to l.150 at c179e93c) made the
+lane's card itself from laneOf's two ends and half width and went through no door of the marks. MEASURED by
+me, 8:17 to 8:19 PM MT, on a scratch of eecce9f6 with trial/t36 3e2a662d (never pushed, deleted), tsc 0:
+- the test as it was: 0 differ of 165,832; 0 of 19,884; 868 of 33,596; 8,220 of 87,092 (MARKS 19 in the tree);
+- read through the marks' door (the scene's model's own row of the box, `cardOf`, fill at no outset): 0 of
+  165,832; 0 of 19,884; 0 of 33,596; 0 of 87,092; one rectangle each fill.
+The 15 changed lines went to the contract agent, who took them as sent (agent/integration 8c6a3766) and
+STATED the same four zeros on its own scratch; the lead logs mine as STATED until a trial runs the test.
+
+NEW, HELD IN MY FOLDER (d074e27a):
+- tests/world/marks/box-row.test.ts (36): the same row as a test of the marks: nine boxes (turned and not;
+  longer than wide, as long, shorter), each as the hazard's own shape and as the printed footprint of a
+  hazard that hurts by a capsule in it; the scene's model lists the row, `cardOf` makes the card; at no
+  outset the fill is the box, one rectangle; grown it is the box grown with round corners; the whole danger
+  mark of the tell lies on all of that and nowhere else. MEASURED: on main 7a5b39ce (no SCENE 29 rev 13) 20
+  failed, 16 passed; on a scratch of d074e27a with trial/t36 3e2a662d 36 passed.
+- tests/world/marks/reduce-motion.test.ts (9 passed on main): THE BIT `reduceMotion` (the scene agent's mail
+  of 8:07 PM MT: its rev 14 sets it on the rings of the looks `going` and `coming`). The marks' painters read
+  the bit nowhere (held: no file of src/world/marks names it). Both gold cues are steady already (nothing
+  changes with `t` or with the moment: held), so there is no motion of theirs to still; a row paints the same
+  with the bit and without it (the two cues, a lane's tell, a circle's strike, a warning: held).
+- MEASURED on the scratch of d074e27a with trial/t36 3e2a662d, 8:21 PM MT: tsc 0; tests/world/marks 9 files,
+  363 passed, 0 failed (role-lanes 5 passed there). On the branch itself (main 7a5b39ce) role-lanes and
+  box-row stay red until t36 lands.
+
+A REHEARSAL OF THE PROOF (nothing of it is committed; out/work/marks-19/, git-ignored), on the same scratch,
+8:22 to 8:33 PM MT: an own ride of LA1.1 seed 0 clear after 39,061 steps; the Breaker Charge's tell from step
+38205, live at step 38283, "capsule Heavy printed lane"; `dev/proof.mjs` made its 18 files in about 9
+minutes. The pair beside FX6-3 shows the Charge's lane as the card's rectangle with round corners. What a
+fresh eye would fault in it, by the kinds of kit/FAULTS.md, said before the real one is made: it does not
+match the approved picture (round corners where FX6-3's are square, by BUILD-36; a dark rim where FX6-3 has
+a crimson edge; a dark and pale line at the front where FX6-3 has one white line).
+
+NOTED, NOT BUILT (no order): the scene agent's mail of 8:27 PM MT: a hazard's item of shape circle, ring or
+sector whose rule cuts at walls will carry `cut` (wedges to keep); the marks' painter ignores it today and
+paints the mark whole, which is more than what hurts and never less; no rule lays such a hazard yet (STATED
+by the scene agent).
+
+THE MAPPER'S ROWS (OWED 39, its mail of 8:08 PM MT), my own words for each:
+- O259: nothing is left. "The other three shapes' pairs" stand in assets-src/marks/proof/: Overhead Smash
+  circle beside FX6-7 moments 1 to 3, Quake Stomp sector beside FX6-9 moments 1 to 3, Ring beside FX6-9
+  moment 2 with Landing ring beside FX6-7 moment 2 (MARKS 17, on main f7c9f80a's stored ride).
+- O260: nothing is left of the code (the release flash and the lane cleared behind are MARKS 17's, on main);
+  its picture is one of those owed again on the mended main (the list under MARKS 19 below).
+- O612: the stills the row names stand (the coming's cue: four pictures of own rides; the solid's bracket on
+  the Sand Ridges' ridge and the Fissure strip and Venom Spray on real cards of LA4.1). Left, not mine to
+  make: the Clamp box (no maker writes the kind `clamp`); the Fissure strip's own look is the lead's question.
+
 ## MARKS 19 (Dec 3, 2026, 5:49 to 6:08 PM MT): the Stampede's mark with the roles' agent, and a lane's row that says its rectangle whole. BUILT, NOT HANDED IN
 
 Ordered by the lead's mail of 5:49 PM MT ("the Stampede's mark with the roles' agent (J2 hands in its lanes
