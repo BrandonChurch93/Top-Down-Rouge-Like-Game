@@ -3,7 +3,31 @@
 Newest on top. Branch `agent/world-marks`. Folders: `src/world/marks/`, `tests/world/marks/`. Times in Mountain Time.
 Start: 2:32 AM MT, Dec 3, 2026. MARKS mailed about 4:02 AM MT (90 working minutes); MARKS 3 mailed about 4:31 AM MT (119 working minutes); MARKS PROOFS mailed 5:12 AM MT; MARKS 4 mailed about 5:26 AM MT (174 working minutes); MARKS 5 mailed about 7:05 AM MT (273 working minutes); MARKS 6 mailed about 8:00 AM MT (328 working minutes). Takes: 0 made, 0 kept (this part is code: kit/03 l.114). MARKS 7 mailed about 8:22 AM MT (350 working minutes); MARKS 8 mailed about 8:29 AM MT (357 working minutes). MARKS 9 mailed 9:52 AM MT (440 working minutes); MARKS 10 mailed about 10:03 AM MT (451 working minutes); MARKS 11 mailed 10:31 AM MT (479 working minutes); MARKS 12 mailed about 10:38 AM MT (486 working minutes). MARKS 13 mailed about 11:30 AM MT (538 working minutes). MARKS 14 mailed about 12:12 PM MT (580 working minutes). The bracket's two forms mailed about 12:20 PM MT (588 working minutes). MARKS 15 mailed about 1:08 PM MT (636 working minutes). MARKS 16 mailed about 2:29 PM MT (717 working minutes). MARKS 17 mailed about 4:31 PM MT (839 working minutes). MARKS 18 mailed about 5:48 PM MT (916 working minutes), finished and held.
 
-## MARKS PROOFS 19 for t38 (Dec 3, 2026, 10:42 to 11:56 PM MT): the whole run in the wait, the stills proved to differ
+## MARKS PROOFS 19 HANDED IN for t38 (Dec 4, 2026, 1:20 to 1:25 AM MT): the landed main 43ae4af6 merged
+
+The lead's mail of 1:22 AM MT (T37 landed as it stood, main 43ae4af65b8599bed82c3db995d1442215cdc460; MARKS 19
+0b9ef20b is on main with it; "merge origin/main 43ae4af6 into your branch, run tsc and the quick list of
+your folder on the merge, push, and mail me the FULL sha with both counts"; t38's list closes 1:52 AM MT).
+- Merged, never rebased: ef247aca (the merge commit, the trailer once as its last line); this report's
+  commit on top of it is the sha handed in (the mail names it). It differs from main 43ae4af6 by 12 files:
+  the ten pictures, MADE.txt and this report. No file of src/ or tests/, none of the files the landing made
+  anew (replays/, judged/, config/showcase.json, bots/out/, tests/sound/owed.json,
+  tests/engine-math-owed.json, pipeline/PICTURE-MEMORY.tsv, src/data/): so no whole run on the merge is owed.
+- BOTH COUNTS, each named for its tree. THE WHOLE RUN, on the scratch union c263d33d of e4742e37 with
+  trial/t37 8bfbdb14 (11:30 to 11:53 PM MT, Dec 3): 807 files of 807; 12,105 passed, 0 failed, 1 expected
+  fail, 51 skipped, 9 todo; build exit 0. NOT ALONE in the lead's new sense (rule 2 of 1:22 AM MT): beside
+  it I ran my own measuring script on stills for about a minute (11:35 to 11:37 PM MT, niced lower) and the
+  machine's load was 5 to 6 on 2 cores (others' work); no test of it fell. Said so in the mail.
+  THE QUICK LIST, on the handed sha (the landed merge): `node tools/plan-values.mjs --check`, `tsc --noEmit`
+  and `vitest run tests/world/marks`; the counts are in the mail and under this line once measured.
+- gc is off in this clone (`git config gc.auto 0`; rule 3). 8.0 G free.
+- A correction: the section under this one said "to 11:56 PM MT"; the clock read 11:55. Mended here.
+
+OWED BY ME FOR THE NEXT REV OF CODE (rule 1 of 1:22 AM MT: a test's time limit is a named number of its
+own): to read every test of tests/world/marks for a limit that stands on vitest's own 5,000 and decodes
+pictures or reads a pack; with dev/differ.py. Not in this rev: it holds no test.
+
+## MARKS PROOFS 19 for t38 (Dec 3, 2026, 10:42 to 11:55 PM MT): the whole run in the wait, the stills proved to differ
 
 The lead's mails: 10:42 PM MT ("the tip e4742e37 (pictures, MADE.txt, the report; no src, no tests) rides t38
 by itself: hand it in at the landing mail over the landed main"; Q1 and Q2: YES to both picks; the pair goes
