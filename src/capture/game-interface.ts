@@ -292,12 +292,11 @@ export function gameCalls(game: Game, deps: GameCallDeps = {}): GameCalls {
    * top strip's number at a change of bar, src/app/core.ts, step()), which no file recorded off the page holds,
    * and the page parts from the file's checkpoints at that step (MEASURED Dec 4, 2026, on 43ae4af6, LA1.1,
    * the rider all: one key of the state parts, view.base.hudTop; the report holds the step).
-   * PICK (src/contracts/game.ts names no call for the autopilot; the app's own Game has it, src/app/game.ts
-   * l.58, `playback`, and its own page turns it on for the address ?replay=, src/app/main.ts l.65): the call
-   * is asked where the Game has it, as setDiagnostic is, and a Game without it plays as before.
+   * The call is the contract's (src/contracts/game.ts, `playback?(on)`, R83; the lead's ruling of Dec 4, 2026,
+   * 3:35 AM MT): asked where the Game fills it, by no cast, and a Game without it plays as before.
    */
   function autopilot(on: boolean): void {
-    (game as Game & { playback?: (on: boolean) => void }).playback?.(on);
+    game.playback?.(on);
   }
 
   /**
