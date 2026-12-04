@@ -342,6 +342,47 @@ function promisedBodies(state: State): number {
   return n;
 }
 
+/**
+ * The key of a body's bag under which the births it has promised lie (Host.promise): their places, x then y,
+ * a pair a birth. The director reads the count there (its promisedBirths): a stand-in, since the contract
+ * holds no word of a promise (asked as R97).
+ */
+const BIRTHS = 'births';
+
+/** The numbers a place takes in a body's bag: its x and its y. */
+const PAIR = 2;
+
+/** The places a body has promised its children, x then y; none = an empty list. */
+function birthsOf(e: Enemy): number[] {
+  const at = e.ai[BIRTHS];
+  return Array.isArray(at) ? at as number[] : [];
+}
+
+/** The births the casters on the field have promised, `but`'s own left out: a caster that is gone promises none. */
+function promisedBirths(state: State, but: Enemy | null): number {
+  let n = 0;
+  for (const o of state.enemies) if (!o.gone && o !== but) n += birthsOf(o).length / PAIR;
+  return n;
+}
+
+/**
+ * The room the cap has for a child on this tick, `but`'s own promise left out.
+ * PICK (ENEMIES-behaviours.md l.340, "If capped, reduce the new brood"; l.367): the cap a child is held to is
+ * the field's on this tick, the event's while an event's bodies stand on it (BALANCE.md l.297 to l.301),
+ * counted over every body of the enemies' own, as the director counts its arrivals.
+ * The manager's ruling BUILD-47 (b), Dec 4, 2026: "no warning is shown for a body that is not born". No child
+ * takes the room a running warning has promised its bodies under the event's cap. A stand-in (the contract
+ * holds no word of a promise): the sizes of the director's warnings are read in its own bag, as the ring's
+ * gap is. BUILD-53, point 10 (b): nor the room another cast has promised its births (Host.promise).
+ */
+function birthRoom(state: State, but: Enemy | null): number {
+  const mine = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && !isPart(o));
+  const taken = mine.length + promisedBirths(state, but);
+  const cap = mine.some((o) => o.form === 'event') ? state.meta.capRow.event : state.meta.capRow.ordinary;
+  const warned = promisedBodies(state);
+  return Math.max(0, warned > 0 ? Math.min(cap - taken, state.meta.capRow.event - taken - warned) : cap - taken);
+}
+
 function openBook(state: State, ctx: Ctx): Book {
   const tick = state.clock.tick;
   // The lesson's beat, as the director keeps it in its own bag (a stand-in, as `lessonUntil` is for the
@@ -1584,6 +1625,21 @@ function thinkHand(state: State, ctx: Ctx, e: Enemy, def: BodyDef, hand: Hand, h
 }
 
 /**
+ * The form a child is born in: a child of a fight's helper is a helper (ENEMIES-behaviours.md l.699,
+ * "including anything those helpers spawn"); any other is a body of the waves.
+ */
+function childForm(parent: Enemy | null): 'helper' | 'regular' {
+  return parent !== null && parent.form === 'helper' ? 'helper' : 'regular';
+}
+
+/** True where a child of this build may be born: a ground body stands free there, by the field's own answer. */
+function legalBirth(state: State, ctx: Ctx, def: BodyDef, pos: Vec): boolean {
+  if (def.flies) return true;
+  const free = ctx.modules.field.freePlace?.(state, ctx, pos, def.radius);
+  return free === undefined || (free.x === pos.x && free.y === pos.y);
+}
+
+/**
  * What the module lends the hands (./frame.ts, Host): each call is a rule of this file, so that a hand
  * writes no rule of the body twice.
  */
@@ -1652,27 +1708,31 @@ export function hostOf(state: State, ctx: Ctx): Host {
     },
     unlink: (by: Enemy, targets?: readonly Enemy[]): void => unlink(state, by.id, targets),
     spawnChild(body: DataId, pos: Vec, parent: Enemy | null, small?: SmallChild): Enemy | null {
-      // PICK (ENEMIES-behaviours.md l.340, "If capped, reduce the new brood"; l.367): the cap a child is held
-      // to is the field's on this tick, the event's while an event's bodies stand on it (BALANCE.md l.297 to
-      // l.301), counted over every body of the enemies' own, as the director counts its arrivals.
-      const mine = state.enemies.filter((o) => o.owner === 'enemies' && !o.gone && !isPart(o));
-      const cap = mine.some((o) => o.form === 'event') ? state.meta.capRow.event : state.meta.capRow.ordinary;
-      if (mine.length >= cap) return null;
-      // The manager's ruling BUILD-47 (b), Dec 4, 2026: "no warning is shown for a body that is not born". No
-      // child takes the room a running warning has promised its bodies under the event's cap. A stand-in (the
-      // contract holds no word of a promise): the sizes of the director's warnings are read in its own bag,
-      // as the ring's gap is.
-      const promised = promisedBodies(state);
-      if (promised > 0 && mine.length + promised >= state.meta.capRow.event) return null;
       // A child of a fight's helper is a helper (ENEMIES-behaviours.md l.699: "including anything those
       // helpers spawn"); any other is a body of the waves.
-      const form = parent !== null && parent.form === 'helper' ? 'helper' : 'regular';
+      const form = childForm(parent);
       const def = bodyDef(ctx.data, body, form);
-      // The place is legal when a ground body stands free there (the field's own answer): a child is never
-      // moved to another place, it is not born.
-      if (!def.flies) {
-        const free = ctx.modules.field.freePlace?.(state, ctx, pos, def.radius);
-        if (free !== undefined && (free.x !== pos.x || free.y !== pos.y)) return null;
+      // A birth its parent promised (Host.promise; BUILD-53, point 10 (b), "the count told is the count
+      // born"): its place under the cap was taken at the tell, and it is spent here, the told place's own or
+      // else the first.
+      const told = parent !== null && !parent.gone ? birthsOf(parent) : [];
+      if (told.length > 0) {
+        let at = 0;
+        for (let i = 0; i < told.length; i += PAIR) if (told[i] === pos.x && told[i + 1] === pos.y) at = i;
+        told.splice(at, PAIR);
+        if (told.length === 0) delete parent!.ai[BIRTHS];
+        // PICK (the lead's BUILD-53, point 10 (c), "can a place valid at the tell be not free at the birth,
+        // and what is shown then": yes, a solid can rise on it in the tell, a Sand Ridge's crest or a ring's
+        // wall; ENEMIES-behaviours.md l.366 to l.369 and ENEMIES-elites.md l.21 say nothing of it): the
+        // promised child is born at the field's nearest free place, and its circle stays where it was told.
+        // To undo: `return null` where the place is not free, and the count born falls under the count told.
+        if (!def.flies) pos = ctx.modules.field.freePlace?.(state, ctx, pos, def.radius) ?? pos;
+      } else {
+        // The cap (./birthRoom): no child is born past it, nor in the room a warning or a cast has promised.
+        if (birthRoom(state, null) === 0) return null;
+        // The place is legal when a ground body stands free there (the field's own answer): a child is never
+        // moved to another place, it is not born.
+        if (!legalBirth(state, ctx, def, pos)) return null;
       }
       // PICK (ENEMIES-behaviours.md l.343, l.367 name a child's class and no health step of the minute): a
       // child takes the share of its class's health its living parent came with, the whole when none lives.
@@ -1696,6 +1756,16 @@ export function hostOf(state: State, ctx: Ctx): Host {
       return child;
     },
     small: (e: Enemy): boolean => e.owner === 'enemies' && aiOf(e).small === 1,
+    births(e: Enemy, child: DataId, sites: readonly Vec[]): Vec[] {
+      const def = bodyDef(ctx.data, child, childForm(e));
+      return sites.filter((p) => legalBirth(state, ctx, def, p)).slice(0, birthRoom(state, e)).map((p) => ({ x: p.x, y: p.y }));
+    },
+    promise(e: Enemy, child: DataId, sites: readonly Vec[]): Vec[] {
+      const taken = host.births!(e, child, sites);
+      if (taken.length === 0) delete e.ai[BIRTHS];
+      else e.ai[BIRTHS] = taken.flatMap((p) => [p.x, p.y]);
+      return taken;
+    },
     hurt(target: Enemy, cls: DamageClass, _by: Enemy | null): boolean {
       // A part is broken by the rider alone (ENEMIES-elites.md l.540, "if the rider destroys the planted
       // Chime-Staff"): another body's blast leaves it.
@@ -1874,8 +1944,10 @@ function leave(state: State, ctx: Ctx, e: Enemy): void {
   const hand = handOf(e);
   if (hand) hand.leave(state, ctx, e);
   else spendHazards(state, e.id);
-  // Its place of the land's count leaves with it.
+  // Its place of the land's count leaves with it, and the births it promised ("A caster killed in its tell
+  // ends the cast", BUILD-53, point 10 (d)).
   freePlace(e);
+  delete e.ai[BIRTHS];
   e.gone = true;
   e.targetable = false;
   e.contact = false;
