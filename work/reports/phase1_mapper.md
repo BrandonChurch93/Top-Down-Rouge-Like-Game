@@ -1,5 +1,14 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 92, PUSHED, not handed in: the lead's mails 44 to 45 to the manager read from main; K1's lines on what a ride holds and never draws (Dec 4, 2026, 1:57 PM MT)
+
+- `agent/phase2-map` ba9d9aec02bad6a9222c56723cfb7f4d5331cbc9 (OWED rev 92, written 1:53 PM MT, one commit over rev 91 fd1f3534f02f2bb28c7ac5bf190eb53b4975d58f). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:57 PM MT). No fetch since rev 84's.
+- COUNTS (MEASURED by the script that writes the file): 815 open rows of 1,233 ids; 1 new (O1233); 0 closed; 7 rows of rev 91 changed; 0 rows under another wait than in rev 91.
+- BY WAIT (MEASURED, the same script): the lead 332, nothing 223, another owner 144, not owed 51, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- NEW O1233 (the lead): what a ride holds and never draws, and who would build its letting go, in K1's lines of 12:35 PM MT (asked by the lead, no code): the release that is built lets go the menus' pictures alone; five owners are named for the rest (the kit's builder, the third screens' agent, the screens' agent, the sheets' builder, K1) and none is ordered in a line I hold. K1's measures are K1's, on a scratch never pushed (STATED).
+- READ WHOLE FROM MAIN: the lead's mails 44, 44B, 44C and 45 to the manager. Their three questions were ruled by the lead's mail of 12:48 PM MT (laid in rev 84); from the files: O619 (where the picture memory's line stands), O1132 (the Ogre-Knight's two conditions and three kept picks), O1216 (the ice's lay that is cut), O1205 (no trace and no jolt, ordered of the scene's builder at 11:51 AM MT), O1192 (the controls' grid on every land), O1207 (the giant that stands in a prop).
+- NOT DONE: the lead's mails 32 to 43 to the manager and its ledger on main; the older sections of L1's, D's, Q3's and Q1's of the fetch of 12:42 PM; a fetch after the hand-ins' hour; no whole run on this rev (over rev 83's union it holds files of record and `work/OWED.md` alone). No new clone, no archive, no new worktree.
+
 ## OWED rev 91, PUSHED, not handed in: the other seven reports of the fetch of 12:42 PM laid (Dec 4, 2026, 1:50 PM MT)
 
 - `agent/phase2-map` fd1f3534f02f2bb28c7ac5bf190eb53b4975d58f (OWED rev 91, written 1:46 PM MT, one commit over rev 90 b203f9ee9bd4bfef02a98bfb9d0387c2878214c5). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:50 PM MT). No fetch since rev 84's.
