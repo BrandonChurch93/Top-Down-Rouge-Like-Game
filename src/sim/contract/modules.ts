@@ -309,6 +309,11 @@ export interface RiderModule {
    * he has none. One pure function of the state: it writes nothing, draws no random number and tells no
    * event. Optional: a rider that has none is read guarded, `ctx.modules.rider.wayOut?.(...)`, and a hand
    * that gets `undefined` goes on as it did before the call was there.
+   * PICK (the lead's, of Dec 3, 2026, 10:48 PM MT; game-plan/boss-cards/LA7-gloaming-glade.md l.82, which
+   * says nothing of an attack begun while he is carried: the reading is null): while `state.rider.carry`
+   * stands the answer is null. No way out is answered for a knight who is carried, so no strike is formed on
+   * him; the asker asks again when the carry has ended. To undo: answer for a knight at `carry.to` whose
+   * travel starts at `carry.at`.
    */
   wayOut?(state: State, ctx: Ctx, laid: readonly LaidShape[]): WayOut | null;
   /**
