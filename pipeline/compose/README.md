@@ -47,6 +47,11 @@ rebuilt here and each file compared with `origin/main:research/round7/compose/la
 | delete_save | 24 | 0 | 24 | 0 |
 | all 14 | 1657 | 1489 | 168 | 0 |
 
+Run again (MEASURED Dec 3, 2026, 9:08 PM MT, with `lay.py` as it stands on `agent/screens-2` 7ffd3689 against
+`origin/main` 55509eee, the composer a copy of main's outside the repo): the 13 screens other than `title`,
+one at a time. Each gives the row above again: 1573 files, 1405 byte-equal, 168 equal but for the root of a
+path, 0 differ, 0 not on origin/main; every run exits 0. This is the run COMPOSER 5 left NOT DONE (O410).
+
 "Equal but for the root of a path": the module names a picture from the planning machine's root
 (`/home/user/workspace/tdr_r6/`, `/home/user/workspace/r6_drafts/` or `/home/user/workspace/tdr/`) and main's file names the same picture
 from the repo root; nothing else differs (main_menu: the seal's `icon` of the 12 `view_victory_*`; loadout,
