@@ -295,8 +295,6 @@ interface Scene {
   lay: (bed: HandBed, heading: string) => Enemy;
   /** How many warnings of the card ask: one, or two for a card of two linked attacks. */
   asks: number;
-  /** Who is asked for the first warning: the place, or (a Burrower, whose strip is known as it surfaces) the room. */
-  first?: 'room';
   /** Run after each tick: what the scene needs for its second warning. */
   follow?: (bed: HandBed, e: Enemy, heading: string) => void;
   /** 'same': the hazard's first shape is the shape asked. 'within': it lies in it (a shot in its lane, a zone in its blast). */
@@ -330,8 +328,8 @@ const SCENES: readonly Scene[] = [
   { heading: 'Dive, Flier', form: 'regular', lay: gargoyle('regular'), asks: 1, shape: 'same' },
   // The first dive lands on the rider: he rides back into the dive's range through its recovery.
   { heading: 'Echo Dive, elite Flier', form: 'elite', lay: gargoyle('elite'), asks: 2, shape: 'same', follow: (bed, e, h) => { if (e.ai['st'] === 'recover') bed.rider({ x: e.pos.x + mid(h), y: e.pos.y }); } },
-  { heading: 'Erupt, Burrower', form: 'regular', lay: creeper('regular'), asks: 1, shape: 'same', first: 'room' },
-  { heading: 'Double Break, elite Burrower', form: 'elite', lay: creeper('elite'), asks: 2, shape: 'same', first: 'room' },
+  { heading: 'Erupt, Burrower', form: 'regular', lay: creeper('regular'), asks: 1, shape: 'same' },
+  { heading: 'Double Break, elite Burrower', form: 'elite', lay: creeper('elite'), asks: 2, shape: 'same' },
   { heading: 'Back Kick, Plunderer', form: 'regular', lay: looter('regular'), asks: 1, shape: 'same' },
 ];
 
@@ -382,7 +380,8 @@ describe('Keep a way out: the hands', () => {
     playScene(bed, scene, e, () => asks.length > scene.asks);
     asks.length = Math.min(asks.length, scene.asks);
     const attack = scene.heading.split(',')[0]!.trim();
-    expect(asks.map((a) => a.by)).toEqual([scene.first ?? 'place', 'room'].slice(0, scene.asks));
+    // The first warning asks the land's place with what it would lay (a Burrower's as its travel ends, l.466), a later one the room.
+    expect(asks.map((a) => a.by)).toEqual(['place', 'room'].slice(0, scene.asks));
     // The hazards of the card that can hurt, as each was first seen. A Bolt line is a mark and hurts nothing.
     const seen = [...bed.seen.values()].map((s) => s.hazard).filter((h) => (h.attack === attack || scene.heading.startsWith(h.attack)) && (h.raw ?? 0) > 0 && h.own['effect'] !== 'none' && h.own['hand'] !== 'skirmisher.line');
     expect(seen.length).toBeGreaterThan(0);

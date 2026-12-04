@@ -664,6 +664,7 @@
         44,
         44
       ],
+      "painted_as": "disabled",
       "run": 1995,
       "clear_from": [
         28,
@@ -693,6 +694,7 @@
         178,
         178
       ],
+      "painted_as": "disabled",
       "run": 1724,
       "clear_from": [
         29,
@@ -2761,6 +2763,7 @@
         "level_up",
         "chest",
         "banish_confirm",
+        "evolution",
         "fusion",
         "teach_captions"
       ],

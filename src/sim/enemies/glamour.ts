@@ -29,6 +29,7 @@ import type { Host, Laid, LandRule } from './frame';
 import { bagOf, hazardBy, inLesson, keysOf, rooted, shapeTouches, takePlace } from './hand';
 import { carries, onFloor, ruleCap, ruleInPlay } from './landrule';
 import { COUNT_WORDS, NEUTRAL_CLASS, cardOf } from './reads';
+import { onRuleLand } from './ruleland';
 
 const CARD = 'Fae Glamour, LA7 Flanker, Skirmisher and Splitter';
 /** The rule's name, as the plan's table has it (l.514). */
@@ -44,8 +45,9 @@ export const GLAMOUR_CARRIERS: readonly string[] = ['Gloam Hound', "Will-o'-Wisp
 
 /**
  * The name's answer by a body's id, kept by the data it was read from (as bodies.ts keeps its bodies): the
- * rule is asked of every body on every tick on every land, and the name's test walks the catalogue and the
+ * rule is asked of every body on every tick on its land, and the name's test walks the catalogue and the
  * rosters (landrule.carries, rosterBody). Nothing of a run stands here: the data's own answer, read once.
+ * On a level of another land the rule's calls ask the land first and no body at all (ruleland.ts).
  */
 const kept = new WeakMap<Ctx['data'], Map<Enemy['body'], boolean>>();
 
@@ -281,6 +283,8 @@ function look(state: State, ctx: Ctx, host: Host, e: Enemy): void {
  * ground asks again on the next tick.
  */
 function tick(state: State, ctx: Ctx, host: Host): void {
+  // The land first (ruleland.ts): on a level of another land nothing is asked of a body.
+  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS)) return;
   const all = state.enemies.filter((e) => !e.gone && carriesGlamour(ctx, e));
   if (all.length === 0) return;
   all.sort((a, b) => a.onScreenTick - b.onScreenTick || a.id - b.id);
@@ -337,7 +341,7 @@ function tick(state: State, ctx: Ctx, host: Host): void {
  * without a completed step, this body cannot attempt another copy", l.594).
  */
 function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readonly Laid[] | null): boolean {
-  if (!carriesGlamour(ctx, e)) return false;
+  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesGlamour(ctx, e)) return false;
   look(state, ctx, host, e);
   const note = noteOf(e);
   if (STAGES[note.st] !== 'copy') return false;
@@ -391,7 +395,7 @@ function start(state: State, ctx: Ctx, host: Host, e: Enemy, ready: () => readon
  * (l.597): the copy is looked at before the body moves.
  */
 function step(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
-  if (!carriesGlamour(ctx, e)) return false;
+  if (!onRuleLand(state, ctx, GLAMOUR_CARRIERS) || !carriesGlamour(ctx, e)) return false;
   look(state, ctx, host, e);
   const note = noteOf(e);
   if (STAGES[note.st] !== 'step') return false;

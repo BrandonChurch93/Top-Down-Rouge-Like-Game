@@ -1,11 +1,12 @@
 {
   "packer": "ui_kit",
-  "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of; `texts` names a shipped text that is a byte copy of a text kept beside the sources (the face's licence), which is no original of a picture. The screens read kit/register.json, not this file.",
+  "note": "Written by `node pipeline/art/ui_kit.mjs`; never by hand. The row of what ships under this folder for `npm run marks`: every file, and the original each is a byte copy of: a picture, the face, or the face's licence, a text kept beside the sources. The one file with no original is the register, made by code. The screens read kit/register.json, not this file.",
   "sources": {
-    "assets-src/ui-kit/made/part.json": "2eacda386455206747c9551e757d4cb6d640ed86d52305785689ee033d164bd7",
+    "assets-src/ui-kit/made/part.json": "69e336d3e2badcd5cb1fce27999519bac3e309e386e35bc4d19f318baa8d04d5",
     "assets-src/ui-kit/kit.json": "c71f944a5e117e629e4a51dc26c506ce4ef7faa9138117b06bbae79db2829571"
   },
   "originals": {
+    "assets-src/ui-kit/fonts/Vollkorn-OFL.txt": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3",
     "assets-src/ui-kit/fonts/Vollkorn-wght.ttf": "4ebef434f76f80286204840354a84db79a0dc3c87deeeb791e015b70b2ade49d",
     "assets-src/ui-kit/original/bar.boss.notch.notch.webp": "503504c952b72ea18633496b160af26ecca9b890bc820622455e5f4d43ed4d0e",
     "assets-src/ui-kit/original/cap.bumper.cap.webp": "5968f801a6dea6cf2780caa1af1e49aad4610b6c6ed735310f135e3b5a66976b",
@@ -173,12 +174,6 @@
     "assets-src/ui-kit/original/takes/icon_resume_t1.png": "476c0175c31441c5a2a1d27adc3817cda1b953a902bb430d4eac44655d5acf6f",
     "assets-src/ui-kit/original/tooltip.plate.webp": "95f0fb3de9920641a9f0d1bbf9dd2a15abde40efa20b13528b375e96c2791b80",
     "assets-src/ui-kit/original/tooltip.pointer.webp": "fbc7bac744b9188f503a513ea7bc07e2b76dfe8bc183623d923f24c779600f6f"
-  },
-  "texts": {
-    "fonts/OFL.txt": {
-      "copy_of": "assets-src/ui-kit/fonts/Vollkorn-OFL.txt",
-      "sha256": "53f9c99fa3d47f7d632a42ee7bab4a834a60a744f6026d676c3a223cef2b2ef3"
-    }
   },
   "sheets": [
     {
@@ -1075,8 +1070,8 @@
     },
     {
       "file": "kit/register.json",
-      "bytes": 129155,
-      "sha256": "e8e60d5eedcd0c1de34f16aefe9c9185b7e888174fc7bc67b091deec84e87ca3"
+      "bytes": 129240,
+      "sha256": "10434e2a75ed284eecad2b9bb6371842c637f96ca9c1a887e4c658f23c96947a"
     },
     {
       "file": "kit/ring.medallion.png",
@@ -1224,8 +1219,11 @@
     }
   ],
   "frames": {
-    "register/licence": {
-      "sheet": 0
+    "OFL.txt/whole": {
+      "sheet": 0,
+      "from": [
+        "assets-src/ui-kit/fonts/Vollkorn-OFL.txt"
+      ]
     },
     "Vollkorn-wght.ttf/whole": {
       "sheet": 1,

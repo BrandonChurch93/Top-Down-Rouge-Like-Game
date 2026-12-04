@@ -25,9 +25,22 @@ export const installOfWorld = (): Install => (world as { install?: Install }).in
 
 /** The part of a scene that takes the player's graphics quality (the level's view; absent on a scene that has none). */
 export interface TakesQuality { setQuality?(word: string | null): void }
+/**
+ * The part of a scene that takes the word of the player's `flashing` for its painters (the level's view,
+ * src/scenes/level/view.ts `setFlashing`; the scene agent's mail of Dec 3, 2026, 12:14 PM MT: "through the
+ * optional member as you call setQuality, once at boot before the first drawing and at each change; after setQuality").
+ */
+export interface TakesFlashing { setFlashing?(word: string | null): void }
+
+/**
+ * The part of the screens' kit that holds its pictures by the time (src/ui/paint.ts `Kit.hold`, the painter's
+ * mail of Dec 3, 2026, 1:50 PM MT: `run` where the land is begun, `menus` where it is ended; not awaited, a part
+ * whose picture is away is its stand-in). Absent on a kit that loads nothing of its own.
+ */
+export interface TakesHold { hold?(word: 'run' | 'menus'): Promise<void> }
 
 /** What the door did, for the page's check and a log. */
-export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; faults: readonly string[] }
+export interface WorldReport { level: string | null; entering: boolean; painted: boolean; quality: string | null; flashing: string | null; held: 'run' | 'menus'; faults: readonly string[] }
 
 /**
  * The lines of the page's stand-ins list for packs that did not load: one a fault, none where all stands. A
@@ -44,6 +57,9 @@ export class WorldBoot {
   private waiting: Promise<boolean> | null = null;
   private stands = false;
   private told: string | null = null;
+  private flash: string | null = null;
+  /** The time the kit was last told: outside a ride at boot, where it holds every picture. */
+  private held: 'run' | 'menus' = 'menus';
   /** The land asked for has answered. */
   private entered = false;
 
@@ -95,5 +111,27 @@ export class WorldBoot {
     scene.setQuality?.(word);
   }
 
-  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, faults: this.door.faults() }; }
+  /**
+   * The word of the player's flashing, told to the scene at boot and at each change of it, and not between.
+   * The report keeps the word the scene took: null while the scene has no such part, so the page's check sees
+   * that the level's scene was told and not only asked.
+   */
+  flashing(scene: TakesFlashing, word: string): void {
+    if (word === this.flash || scene.setFlashing === undefined) return;
+    scene.setFlashing(word);
+    this.flash = word;
+  }
+
+  /**
+   * The screens' kit is told the time of its pictures: `run` at a ride's beginning, `menus` when the ride is
+   * left, each once at the change and not between (a Retry inside a ride tells nothing). The kit's own queue
+   * keeps the order; a call that fails is the kit's stand-ins and no fault of the ride.
+   */
+  holds(kit: TakesHold, word: 'run' | 'menus'): void {
+    if (word === this.held) return;
+    this.held = word;
+    void kit.hold?.(word)?.catch(() => undefined);
+  }
+
+  report(): WorldReport { return { level: this.level, entering: this.entering(), painted: this.stands, quality: this.told, flashing: this.flash, held: this.held, faults: this.door.faults() }; }
 }

@@ -237,6 +237,12 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
 // (research/round7/compose/look/hud/RULES.md l.160): the composed boss's marker without the boss's mark.
 // PICK (BALANCE-feel.md l.128 says "dimmer" and no measure): they are drawn at the composer's own dim, the half
 // strength it gives a piece that is `off` (src/ui/compose.ts).
+// PICK, ruled by the lead on Dec 3, 2026, 12:14 PM MT (BALANCE-feel.md l.128 says "off-screen Elites only" and
+// l.405 pins a marker for any centre outside the HUD-safe rectangle, so an elite or a chest seen in the band
+// between the rectangle and the screen's edge would carry an arrow pointing off the screen at itself;
+// GAME-PLAN-settings.md l.39 names the arrows "offscreen"): an elite's or a chest's arrow shows only while its
+// centre is off the screen, and under the top strip counts as off; it is pinned on l.405's border as before.
+// The danger marks (the boss's, the lanes' chevrons) stay as l.405 writes them.
 export const CHEST_MARKER = 'chest edge marker';
 export const ELITE_MARKER = 'elite edge marker';
 /** The composed file that holds the chest's marker. */
@@ -248,17 +254,31 @@ export const chestsToFind = (state: State): { pos: { x: number; y: number } }[] 
 export const elitesToFind = (state: State): { pos: { x: number; y: number } }[] => state.enemies.filter((e) => !e.gone && ELITE_FORMS.includes(e.form));
 
 /**
+ * The ground the screen shows clear of the top strip, in L: the view's rectangle with the strip taken off its
+ * top (the strip covers `stripL` at 1.00x times the zoom that stands, as in hudSafe). No inset.
+ */
+export function inSight(view: State['view'], stripL: number = view.base.hudTop): SafeRect {
+  const HALF = 2;
+  return { left: view.x - view.w / HALF, right: view.x + view.w / HALF, top: view.y - view.h / HALF + stripL * view.zoom, bottom: view.y + view.h / HALF };
+}
+
+/**
  * The arrows to the chests and the elites out of view, as elements to lay over the HUD: one for each whose
- * centre lies outside the HUD-safe rectangle, pointing off the side it is pinned on. `stripShare` is the top
- * strip as it stands on the screen (the row alone in the field); with none given, the view's own.
+ * centre is off the screen (the PICK above), pinned on the HUD-safe rectangle's border and pointing off the
+ * side it is pinned on. `stripShare` is the top strip as it stands on the screen (the row alone in the field);
+ * with none given, the view's own.
  */
 export function guideMarkers(forms: { chest: LayoutElement | null; elite: LayoutElement | null }, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
   const view = state.view;
-  const safe = hudSafe(view, stripShare === undefined ? view.base.hudTop : stripShare * view.base.h);
+  const stripL = stripShare === undefined ? view.base.hudTop : stripShare * view.base.h;
+  const safe = hudSafe(view, stripL);
+  const shown = inSight(view, stripL);
   const out: LayoutElement[] = [];
   const add = (form: LayoutElement | null, name: string, things: { pos: { x: number; y: number } }[], keep: (child: LayoutElement) => boolean): void => {
     if (form === null) return;
     for (const thing of things) {
+      // On the screen, no arrow: also in the band between the border and the screen's edge.
+      if (pinOnBorder(shown, thing.pos) === null) continue;
       const pin = pinOnBorder(safe, thing.pos);
       if (pin === null) continue;
       const marker = place(form, `${name}, ${pin.side}`, pin, pin.side, view, lay, keep);
