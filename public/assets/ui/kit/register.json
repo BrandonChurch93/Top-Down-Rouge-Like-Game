@@ -2245,8 +2245,7 @@
       "kind": "piece",
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/mark.chevron.mark.png",
-      "asked_by": [],
-      "awaited_by": [
+      "asked_by": [
         "boss_bar"
       ],
       "hold": "run"
@@ -4570,6 +4569,7 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/plate.notice.frame.png",
       "asked_by": [
+        "boss_bar",
         "codex_armoury",
         "found_banner",
         "land_rules",
@@ -4593,6 +4593,7 @@
       "status": "not judged",
       "from": "assets-src/ui-kit/original/redraw/plate.notice.stud.png",
       "asked_by": [
+        "boss_bar",
         "codex_armoury",
         "found_banner",
         "land_rules",
