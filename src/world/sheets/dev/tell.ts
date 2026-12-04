@@ -72,7 +72,7 @@ const clipOf = (frame: string): string => (frame.split('/').pop() ?? '').replace
 
 const sheetsTell = {
   /** Why the last `find` gave up, null where it found: the run's end (`runOver`), the page's step cap, or the clock asked for; and how many bodies of the teller's form were seen at its looks. */
-  stopped: null as { end: string; tick: number; clockS: number; tellerForm: string; ofForm: number; why: { said: number; inside: number; spent: number; unflashed: number; clear: number; walker: number; frames: string[] } } | null,
+  stopped: null as { end: string; tick: number; clockS: number; tellerForm: string; ofForm: number; why: { said: number; inside: number; spent: number; unflashed: number; away: number; clear: number; walker: number; frames: string[]; moving: number; walkClip: number; walkIn: number; walked: number; clips: string[] } } | null,
   /**
    * Stand between the scene and the painters of `look` in each of `forms`, and the ground's of the first of
    * `grounds` that has one. After the door has entered: before it there is no painter to stand before.
@@ -135,7 +135,9 @@ const sheetsTell = {
     const walkedAt = new Map<number, { tick: number; seen: Seen }>();
     const ofForm = new Set<number>();
     // why the looks gave no moment: how many looks held a body of the form in the state at all, one whole in the window, one far enough spent, one clear, one with a walker beside
-    const why = { said: 0, inside: 0, spent: 0, unflashed: 0, clear: 0, walker: 0, frames: [] as string[] };
+    // `away`: clear of the knight, whether or not it was seen walking; with --self the walker's own counts: looks with a body of the form
+    // moving, in the walk's clip, whole in the window, clear; and the clips its painter laid while it moved
+    const why = { said: 0, inside: 0, spent: 0, unflashed: 0, away: 0, clear: 0, walker: 0, frames: [] as string[], moving: 0, walkClip: 0, walkIn: 0, walked: 0, clips: [] as string[] };
     const stop = (end: string, clockS: number): null => { sheetsTell.stopped = { end, tick, clockS, tellerForm, ofForm: ofForm.size, why }; return null; };
     sheetsTell.stopped = null;
     for (;;) {
@@ -164,7 +166,17 @@ const sheetsTell = {
       if (tellers.length > 0) why.inside++;
       if (tellers.some((b) => b.share !== null && b.share >= share)) why.spent++;
       if (tellers.some((b) => b.share !== null && b.share >= share && !flashed(b))) why.unflashed++;
+      if (tellers.some((b) => b.share !== null && b.share >= share && clear(b))) why.away++;
       if (t) why.clear++;
+      if (self && tellerForm !== '') {
+        const moving = got.bodies.filter((b) => b.form === tellerForm && (b.state === null || b.state === 'move'));
+        if (moving.length > 0) why.moving++;
+        for (const b of moving) { const c = clipOf(ownFrame(b)); if (!why.clips.includes(c)) why.clips.push(c); }
+        const inClip = moving.filter((b) => clipOf(ownFrame(b)) === walk);
+        if (inClip.length > 0) why.walkClip++;
+        if (inClip.some(inside)) why.walkIn++;
+        if (inClip.some((b) => inside(b) && clear(b))) why.walked++;
+      }
       if (why.frames.length === 0 && tellers.length > 0) why.frames = tellers[0].frames;
       passed = tellers.length > 0 ? 1 : -1;
       if (!t) continue;
