@@ -2,6 +2,45 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## SIGNS LA1 rev 2: the landed main 36e6bd11 (T36) merged, one test more (Dec 3, 2026, 10:23 PM MT)
+
+Code 7a950ade33aba5b7f471dbba1193a3021924a901 = rev 1 (04ae1f55), one commit (905692eb: a test) and the
+merge of origin/main 36e6bd11, no conflict. The rev is the commit that adds this section: this file alone
+over 7a950ade. Over the landed main it differs in my five files alone (MEASURED `git diff --name-only
+origin/main HEAD`: the two sources, the two tests, this file).
+
+- The test more (the lead's ruling of 9:17 PM MT: the jam's range is the Fall Back's own When, "One test that
+  the two are one number"): tests/sim/boss/marksman-la1.test.ts, "the jam's range and the Fall Back's When are
+  one number". The kit's When of a fixture's own data is made wider: a rider outside the data's range jams
+  it. Made narrower: a rider inside the data's range does not, the spin through. Untouched: he jams it.
+- The lead's rulings of 9:17 PM MT on my two questions: both picks stand (the first throw lost: no time of
+  sniffing; the jam's range: the Fall Back's When).
+
+MEASURED on 7a950ade:
+- `npx tsc --noEmit`: exit 0. `npm run build`: "dist/ holds 3428 files, 95428797 bytes".
+- Whole, `nice -n 15 npm test` (9:58 to 10:21 PM MT, 1370.22 s): 777 files, 775 passed, 2 failed; 11780 tests,
+  11711 passed, 7 failed, 1 expected fail, 52 skipped, 9 todo.
+- The 7 failed are the same seven, of the two unhanded files: roles-table.test.ts l.78, l.86, l.98 twice;
+  roles-wired.test.ts l.87, l.92 twice. No other red.
+- Skipped, 52 against my last run's 51: the one more is the landed tests/sim/integration/box-readers.test.ts
+  l.258 (it runs only with OUT set), MEASURED by the two logs' lines of skipped files. My clone is sparse
+  (tests/ui/carry.test.ts and tests/tools/review.test.ts skip where research/ and the kit's parts are not
+  checked out), so my skipped is not a fresh clone's.
+
+WHICH OF THE SEVEN PICKS CHANGE WHAT A PLAYER MEETS (the lead's ask of 9:17 PM MT):
+- marksman-la1.ts l.62, yes: after the loop's last Fan Volley the Reload begins at the recovery's end, so the
+  window there is the recovery's length, not the whole of quarrel.crank_wind_s (he is open in the Reload).
+- marksman-la1.ts l.80: the lead's ruling now, no pick.
+- marksman-la1.ts l.122, yes: the window is counted from the recovery's first tick, not from the strike's.
+- marksman-la1.ts l.136, yes, under a Freeze alone: the window is longer by the hold.
+- bombardier-la1.ts l.85, no: a sound's tick.
+- bombardier-la1.ts l.112, yes: a horse that is moved at all on a tick (a push, a slide to a stop) has not
+  stood; the time is counted from the tick its place stays.
+- bombardier-la1.ts l.134, yes at a later throw: it stands open only when the rings drawn have burst.
+
+NOT DONE: as rev 1 (the hook is the roles' agent's; nothing measured in a whole fight of the frame; no
+painter's line; no word for B023's end).
+
 ## SIGNS LA1: Crank Wind and Hold Still, the two land-1 signatures no file held (Dec 3, 2026, 9:17 PM MT)
 
 Branch agent/signs-la1 over main 7a5b39ce. The order: the lead's mail of 8:30 PM MT; the hook: the lead's
