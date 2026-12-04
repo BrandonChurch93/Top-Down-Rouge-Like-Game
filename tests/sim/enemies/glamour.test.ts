@@ -122,7 +122,7 @@ function put(bed: Bed, name: string, row = 0, form: 'regular' | 'elite' = 'regul
 /**
  * `ticks` steps of a body that stands where it is: through its arrival grace by a zero speed, and held (a
  * stun, as the weapons write a Freeze: Enemy.stunUntil) from the first tick after the grace, for `hold` ticks
- * of the bed or, with none named, for good. A hold inside the grace would keep the grace from ending ("a
+ * of the bed (none of them: it is free from the grace's end) or, with none named, for good. A hold inside the grace would keep the grace from ending ("a
  * tick a body is held inside its arrival grace is no tick of the grace", the manager's BUILD-57, point 10
  * (c); the enemies' index.ts, `graceOver`), and the rule lays a copy only for a body whose grace is over.
  */
@@ -953,10 +953,10 @@ describe('Fae Glamour: the card\'s attempt', () => {
     const { lo, hi } = band(bed, probe);
     enemies.remove(bed.state, bed.ctx, probe.id, 'silent');
     const e = bed.put(idOf(bed, HOUND), 'regular', { x: rider.x + (lo + hi) / 2, y: rider.y });
-    // Held where it stands through its grace: its card is in range from its feet on its first free tick.
+    // It stands where it is through its grace (no hold after): its card is in range from its feet on its first free tick.
     let seen: Hazard | undefined;
     stand(bed, e, graceTicks(bed) + 1, 0, () => void (seen = seen ?? bed.state.hazards.find((h) => h.own['hand'] === COPY)));
-    // The copy is laid on the grace's first free tick, the body still held; the card asks on the next.
+    // The copy is laid on the first tick after the grace, the body's first free one; the card asks on the next.
     expect(seen).toBeDefined();
     expect(keysOf(e).st).toBe('move');
     bed.step(1);
