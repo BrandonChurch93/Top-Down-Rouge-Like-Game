@@ -1,10 +1,10 @@
 // What ends each loop of the sound list, as code reads it. Every expected value is read from the made data or
 // its provenance; none is typed here.
 import { describe, expect, it } from 'vitest';
-import { soundCues, soundCueIsLoop, soundEndLines, soundEnds, soundTrigger, soundTriggerLines } from '../../src/data/index';
+import { SOUND_KEY_JOIN, kitCards, soundCues, soundCueIsLoop, soundEndLines, soundEnds, soundTrigger, soundTriggerLines } from '../../src/data/index';
 import provenance from '../../src/data/provenance/sound-ends.json';
 
-const prov = provenance as unknown as { where: string; plan: string; cues: Record<string, { file: string; line: number; how: string }> };
+const prov = provenance as unknown as { where: string; plan: string; cues: Record<string, { file: string; line: number; how: string; plan?: { file: string; line: number; row: string }[] }> };
 const facts = soundCues as unknown as Record<string, Record<string, string | number | null>>;
 
 describe('the sound ends', () => {
@@ -30,6 +30,48 @@ describe('the sound ends', () => {
       expect(prov.cues[id]!.how.length, id).toBeGreaterThan(0);
     }
     expect(soundEnds.counts.lines).toBe(lines);
+  });
+
+  it('ends a boss\'s lasting thing under words a sender says: a hazard\'s end bears a kit card\'s name and never a cue\'s id, a moment\'s end a cue of the same body or a short name', () => {
+    const names = new Set(Object.values(kitCards).map((card) => card.name));
+    const bodyOf = (id: string): string => String(facts[id]!['name']).split(':')[0]!;
+    let hazards = 0, cueMoments = 0, shortNames = 0;
+    for (const id of soundEnds.loops) {
+      const starts = soundTriggerLines(id).filter((l) => l.trigger === 'bossBeat');
+      for (const l of soundEndLines(id)) {
+        const [body, word, ...rest] = l.key.split(SOUND_KEY_JOIN);
+        if (l.trigger === 'hazardEnded.owner') {
+          hazards += 1;
+          expect(rest, id).toEqual([]);
+          expect(word! in soundCues, id).toBe(false);
+          expect(names.has(word!), id).toBe(true);
+          expect(starts.some((s) => s.key.split(SOUND_KEY_JOIN)[0] === body), id).toBe(true);
+          // the reading rests on the loop's own row of the plan
+          expect(prov.cues[id]!.plan!.some((p) => p.row === id), id).toBe(true);
+        }
+        if (l.trigger === 'bossBeat' && starts.length > 0 && starts.some((s) => s.key.split(SOUND_KEY_JOIN)[0] === body) && prov.cues[id]!.plan?.some((p) => p.row === word || p.row === id)) {
+          expect(rest, id).toEqual([]);
+          if (word! in soundCues) {
+            cueMoments += 1;
+            expect(bodyOf(word!), id).toBe(bodyOf(id));
+            expect(soundCueIsLoop(word!), id).toBe(false);
+          } else {
+            shortNames += 1;
+            expect(word, id).toMatch(/^[a-z][A-Za-z]*$/);
+          }
+        }
+      }
+      // a loop that starts at a boss's moment still ends with the body, and with the run last
+      if (starts.length > 0) {
+        const of = soundEndLines(id);
+        expect(of.some((l) => l.trigger === 'lastGone.body'), id).toBe(true);
+        expect(of[of.length - 1]!.trigger, id).toBe('runEnded');
+      }
+    }
+    expect(hazards).toBe(soundEnds.counts.byTrigger['hazardEnded.owner']);
+    expect(hazards).toBeGreaterThan(0);
+    expect(cueMoments).toBeGreaterThan(0);
+    expect(shortNames).toBeGreaterThan(0);
   });
 
   it('throws on a cue that is no loop', () => {

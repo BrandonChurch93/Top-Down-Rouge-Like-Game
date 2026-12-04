@@ -1,5 +1,65 @@
 # Reports of tools (/root/tools_builder), newest on top
 
+## WALK LIST (Dec 3, 2026, 2:25 PM MT): the eight by name, and a ninth turns the gate's WALK red
+
+The manager's BUILD-33A of Dec 3, 2026, 1:19 PM MT, point 6 (d): "The eight are a list by name. A ninth pair
+of screen and window with no layout turns the walk red until it is on the list with its ground; the rule
+alone excuses nothing. Tell me when the list grows."
+
+### What it holds
+
+- `tools/walk-not-owed.tsv`, new: one row a pair, tab-separated: `screen` (the folder of src/ui/layouts/),
+  `window` (the window of config/showcase.json), `stands` (`always` or `until its layout exists`), `ground`.
+  The eight rows as the file has them:
+  app_icon ipad, app_icon phoneUpright, app_icon phoneSideways, kit_swatch ipad, kit_swatch phoneUpright,
+  kit_swatch phoneSideways (each `always`: no device screen, game-plan/SCREENS-menus.md l.614 and
+  game-plan/LEAD-RULINGS.md l.669, LR510; BUILD-33A, 6 (a)); remap_keys phoneUpright, remap_keys phoneSideways
+  (each `until its layout exists`: owed on a phone while a keyboard or a controller is attached,
+  game-plan/GAME-PLAN-settings.md l.55; the build's own layout in the form Settings has on that phone,
+  game-plan/rulings/LR489.md l.77 and l.37, is not made yet; BUILD-33A, 6 (b) and (c)).
+  MEASURED (git show of the tree, `sed -n <line>p`, `rg`): the quoted words stand at SCREENS-menus.md l.614,
+  LEAD-RULINGS.md l.668 and l.669, GAME-PLAN-settings.md l.55, rulings/LR489.md l.37 and l.77.
+- `tools/lib/gate2.mjs`, `readWalk`: a pair with no still and no layout of the window's family is not owed
+  only where a row of the list names it with a ground; any other pair reads FAIL, named, with the words
+  "the rule alone excuses nothing". The rows are said by how long they stand. No list, an empty list and a
+  row with no ground excuse nothing. `walkList` reads the file as the seams' ledger is read.
+- `tools/gate.mjs`: the line WALK hands the list in (`P.walk.list`); the log keeps its rows.
+- `tools/GATE-2.md`: the row of WALK says the same.
+- `tests/tools/gate2.test.ts`: three tests for two. The rule with the list; the red control (one pair more
+  with no layout and no row: FAIL, named; with its row: PASS; no list, an empty list, a row with no ground:
+  FAIL; a row past its time); the committed list read whole (its columns, a window of the config, how long
+  it stands, a ground, no pair twice, the eight names in order).
+
+### PICK (1, tools/lib/gate2.mjs, `readWalk`)
+
+BUILD-33A, 6 (c) and (d), say when a row stands and not what a row past its time does. A row whose pair
+holds a layout now (or a still, or that names no composed screen or window of the config) excuses nothing
+and is named in the line as past; it does not turn the line red by itself, so that the hand that composes
+the layout is not held by this list. The pair is then owed its still as every composed one. Easy to undo:
+`past` in `readWalk`.
+
+### Where the red is, and where it is not (a question, with my pick)
+
+The red is the gate's line WALK, read on the walk's record. `tools/walk.mjs` is the capture's and is not
+changed: its own exit does not know the list. `npm test` does not turn red on a ninth pair of the tree
+either: a new screen of another hand with no phone layout would then stop a trial on a thing that wants the
+manager's word, not a cure. My pick: the gate's line alone. If the trial is to stop on it too, it is one
+test more over the folders and src/ui/window-rule.ts.
+
+### MEASURED
+
+- The gate's reader on the walk's record of the build of 8d4ff261 (dist sum 46aa29248b8c, 894 stills),
+  `node /tmp/g/walk-read-w6.mjs`: with the list, "WALK PASS 180 of 180 screens and windows with every still
+  kept: ... 8 not composed for the window, no layout of its family in the screen's folder, and not owed, each
+  by its row of tools/walk-not-owed.tsv: always, 6 (app_icon in ipad, app_icon in phoneUpright, app_icon in
+  phoneSideways, kit_swatch in ipad, kit_swatch in phoneUpright, kit_swatch in phoneSideways); until its
+  layout exists, 2 (remap_keys in phoneUpright, remap_keys in phoneSideways)". With the list less its last
+  row: "WALK FAIL 180 of 181 ...; 1 fault: 1 screen and window with no layout of the window's family and no
+  row with its ground in tools/walk-not-owed.tsv: remap_keys in phoneSideways (the rule alone excuses
+  nothing: ...)". With no list: "WALK FAIL 180 of 188", the eight named.
+- The whole npm test, tsc and the build of the rev: in the mail and in the section above this one when it
+  is written; a rev is not mailed red.
+
 ## GATE WALK and SEAMS ROWS (Dec 3, 2026, 9:33 AM MT), on main d2f4fe5b (T30 LANDED)
 
 Three commits on agent/gate over GATE T29 971330f2: 5378dddc (the WALK mend and its tests), the merge of
