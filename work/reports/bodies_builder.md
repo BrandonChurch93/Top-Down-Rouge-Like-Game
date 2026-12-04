@@ -19,7 +19,7 @@ Code of five files and one sheet; no picture of a body changed, no take. Whether
 - THE BODY'S SIZE, unchanged (wide, iPad, upright, sideways; 80.00, 98.53, 96.44, 96.44 px a L): Boar Raider, plan 0.55 L (ENEMIES-rosters.md l.29, l.43) = 44.0, 54.2, 53.0, 53.0 px, drawn 43.1, 53.0, 51.9, 51.9; Gargoyle Hound 0.70 L = 56.0, 69.0, 67.5, 67.5, drawn 53.2, 65.6, 64.2, 64.2; Elite 1.35 L = 108.0, 133.0, 130.2, 130.2 and the rim. The approved HUD picture draws its boar 0.66 x 0.76 L (BALANCE-feel.md l.237) in a view 2.73 times larger (l.74); the plan's size holds.
 - TAKES: none. Made and in use as before: Boar Raider 15, 8; Gargoyle Hound 14, 7; Boar Raider elite 7, 6; Gargoyle Hound elite 17, 8. PICKS: 0 new.
 - NOT DONE: the other proofs of BODY PROOFS stand as made on f7c9f80a (not made again on fc03d98d); the deaths in the level with the effects on a main; the bar over a painted body in the level (the scene's rev 11 is in t35, not on main).
-- MEASURED on the working tree of this rev: `tsc --noEmit` exit 0; the quick list 13 files, 233 passed, 0 failed, 8 skipped. THE WHOLE TEST: WHOLE_LINE
+- MEASURED on the working tree of this rev: `tsc --noEmit` exit 0; the quick list 13 files, 233 passed, 0 failed, 8 skipped. THE WHOLE TEST: MEASURED 5:27 to 5:47 PM MT on 2a7471a3 (it holds main fc03d98d) in a thrown-away worktree after `npm run art` (exit 0), nothing of `public/assets/` committed: `tsc --noEmit` exit 0; `npm test` exit 0, 708 files passed, 0 failed; 10,853 tests passed, 0 failed, 1 expected fail, 50 skipped, 13 todo; `npm run build` exit 0.
 
 ## Dec 3, 2026, 3:50 PM MT, BODY PROOFS: the old proofs made again on the main that holds t33d's landing (f7c9f80a; the lead, 1:58 PM and 3:30 PM MT)
 
