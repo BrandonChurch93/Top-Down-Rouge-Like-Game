@@ -1,5 +1,55 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 4, 2026, 9:51 AM MT. THE FLANKER AT A GATE'S JOINT (agent/enemies-flank, over BURROWER 2 9d41543a; the lead's ruling of 9:39 AM MT)
+
+MANIFEST NOT MOVED. The branch is BURROWER 2 9d41543a (which holds the gates' rev c3ccd9b0 and main
+878347f4) and three commits: RED 1cb85e6f and 8cf5413f (the test, then its reading up to the first touch),
+the code 5a8aab0f.
+
+THE FAULT (the rider's agent MEASURED it at 9:32 AM MT on LA6.5 seed 3: a Hellhound 0.5 L off the Bridge's
+parapet near a gate "keeps on toward the wall on main and rides along it on the gate rev"). A Hellhound is a
+Pack Flanker: its goal is its side of the lead point, flanker_side_offset_L from the knight's line (goal()),
+so the goal lies in the parapet whenever the knight rides within that offset less the body's radius of it.
+`wayRound` walks straight at a goal that lies in the solid in its way ("cannot open") and asked that of the
+ONE piece its feelers met (or the one whose turn it kept). The gates' rev laid each gate as a solid of its
+own between two stretches of wall: with the goal in the gate's piece and the stretch beside it in the way
+(or the other way about), the goal lay in "another" solid, and the body took a turn along the wall.
+
+WHAT A PLAYER WOULD HAVE SEEN (MEASURED in the made case, the gate N-1 of LA6's Bridge, the knight against
+the parapet, the hound a feeler's length past the joint and two radii off the face): the hound ran on ALONG
+the wall at the half L it stood off for about 1 L (18 steps, 0.3 s), then turned in at the joint and pressed
+to the wall as it does anywhere else. No stand, no going round, no throw. In a whole stretch it turns in at
+once.
+
+THE MEND (`src/sim/enemies/index.ts`, goalIn and ofBoundary; the two lines of wayRound): the boundary is one
+wall (ENEMIES-behaviours.md l.25). Where the piece met or kept is a piece of the boundary (class wall or
+gate), the goal that lies in ANY piece of the boundary that stops this body lies in the wall. A prop or a
+pillar is asked alone, as before. No PICK: 153 marks in 22 files, as on BURROWER 2.
+
+TESTS (`tests/sim/enemies/flank-joint.test.ts`, 3; the real loop: createSim and sim.step with the real field
+and the real enemies, a rider that stands where the case puts him, no director):
+- the made cases are what they say (the goal in the gate alone at N-1, in one stretch alone half a spacing
+  on; a stretch of wall within a feeler of the hound; no prop near);
+- the fresh meeting: the hound's way to the wall at the gate is the way half a spacing on, step by step;
+- the kept turn: a turn kept round the stretch ends when the goal lies in the gate beside it.
+RED FIRST, each clause by its own line: on the tree before the code 2 of 3 failed; with the fresh line alone
+mended the kept turn's test still failed; with both, 3 of 3.
+
+NOT THIS RULE'S, one line for the field's and the contract's builders: from the touch on the slide alone
+rules (the contract's moveRound, a push out of each solid in id order), and at a joint the round ends of the
+two pieces make it differ from the slide along one flat face: MEASURED 1.4e-3 to 4.4e-3 L along the wall in
+the 4 steps before the rest, equal across the wall to the last digit. The test reads the way up to the
+touch for that reason. Cause STATED by reading, not measured apart.
+
+MEASURED on 5a8aab0f, alone, 9:45 to 9:51 AM MT: tsc 0; the quick list 137 of 137 files, 2,135 passed, 0
+failed, 1 todo (BURROWER 2: 136 files, 2,132). NOT RUN: a whole run, the build, the replay tool (the whole
+run is owed on the gates' landed main).
+
+WHICH RIDES MOVE: of the stored, none by reading (LA1.1 is an Open Field: no boundary). A ride moves where
+a ground body's goal lies in the boundary within a feeler of a joint: a Pack Flanker with the knight within
+the side offset of a gated wall; and a body wider than the knight (an elite's 1.8x) chasing a knight who
+hugs the wall there. UNKNOWN how many played rides.
+
 ## Dec 4, 2026, 9:09 AM MT. THE BURROWER UNDER THE SOIL IS PLANTED (agent/enemies-burrower, over bcbf43ea, for the larger trial)
 
 MANIFEST NOT MOVED. The lead's ruling of 8:21 AM MT on the weapons' helper's question: "a push on a Burrower
