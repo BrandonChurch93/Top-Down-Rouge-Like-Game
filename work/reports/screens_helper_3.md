@@ -2,6 +2,52 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## THE t38 HAND-IN IS 0704eb4a4 ON THE LANDED MAIN; ITS WHOLE RUN (Dec 4, 2026, 1:52 AM MT)
+
+Hand-in: 0704eb4a4e59d98b31c001165adc946e8a78f7d9 (mailed to the lead 1:28 AM MT, the count 1:50 AM MT).
+It is 504581f90 (the candidate of the section below) + ef538a3ba (a merge of origin/main
+43ae4af65b8599bed82c3db995d1442215cdc460, t37 as landed; no conflict, never rebased) + 0704eb4a4 (named time
+limits). STATED (lead, 1:32 AM MT): it stands in t38's list in 57fcd618's place, by itself but BEHIND G's own
+hand-in (it holds origin/agent/screens 1398d32c, 26 commits not on main); if G's does not come by the close,
+mine waits for t39 with G's.
+MEASURED on 0704eb4a4 itself:
+- the quick list, 1:23:52 to 1:27:16 AM MT, niced, alone: tsc 0; 160 files passed; 1,791 passed, 2 skipped;
+  build 0 (3,485 files, 99,158,064 bytes); hostcheck PASS.
+- the whole `npm test`, 1:27:42 to 1:49:41 AM MT, niced, ALONE (nothing beside it on my machine; I ran no test,
+  no build and no git write while it ran): exit 0; plan-values --check ok; tsc 0; 809 files passed, 0 failed;
+  12,127 passed, 1 expected fail, 51 skipped, 9 todo (12,188).
+- origin/main at 1:50 AM MT is f71328908 (two addenda of kit/addenda, 3 files, no code): NOT merged; the hand-in
+  is on 43ae4af6 as the landing mail named it.
+THE NAMED LIMITS (the lead's rule 1 of 1:22 AM MT), commit 0704eb4a4: `CARRIED_FILES_LIMIT_MS` on the 8 tests
+of `tests/ui/binders/teach_captions.test.ts` that read carried files, `PICTURES_LIMIT_MS` on the 1 test of
+`tests/ui/paint-well.test.ts` that decodes pictures; each a named number of its own, none on vitest's own.
+NOT DONE: the same sweep over my OLDER test files (the binder tests, the fit walk, the stills' checks); a rev
+of its own for t39, red first where a test can show it.
+
+## BUILD-41B 8 (c), O472: THE TEN NAMES IN THE LANDS' TILE (Dec 4, 2026, 1:18 AM MT)
+
+The ask: that each of the ten names stands whole in the tile in one column, none cut, broken or set smaller.
+MEASURED by the fit measure (`tests/ui/fit/measure.ts`) on the bound pages, with a scratch print in the lands'
+test (reverted, nothing committed). The window: the UPRIGHT PHONE alone, because no lands page is composed for
+the 1920x1080 window; drawn stills exist for LA2 only, the rest is the measure, not a still.
+- None of the ten is cut, set smaller or broken inside a word.
+- THREE stand on TWO lines at Text 150 percent, broken at the space (room 231 pt): Icebound Mortarman (248.0 pt
+  whole, the longest), Glamour Changeling (241.2), Rotcap Sporemother (237.9).
+- Seven stand on one line at every size; the longest of them at 150 percent is Leech Broodmother (228.5 of 231).
+  Others at 150: Briar Huntmistress 224.9, Wolfmother Thane 217.7, Hollowmoon Owl 199.9, Runecarver 133.9.
+- At Text 125 percent the room is 239 pt: Leech Broodmother 190.4, Briar Huntmistress 187.5; all ten on one line.
+STATED (lead, 1:32 AM MT): the line went to the manager as measured. Nothing built.
+
+## O500: THE COUNT ON THE LANDED MAIN, FOR THE MAPPER (Dec 4, 2026, 1:50 AM MT)
+
+MEASURED: `tests/ui/kit_lacking.test.ts` on main 43ae4af65b itself (a detached scratch, never pushed): 1 file,
+3 tests passed. Its print: 141,924 elements name a part. THE OLD RULE: 25 names (4 parts with no row, 1,858
+elements; 21 states with no part). THE NEW RULE (O500): 4 names left, 1,756 elements: `slot | filled` (901,
+no_look); `button.disabled | disabled` (783, painted_as); `button.tool.spent | disabled` (48, painted_as);
+`button.disabled.run970 | disabled` (24, painted_as). The same lines print in the whole run on 0704eb4a4.
+STATED (lead, 7:12 PM MT Dec 3): nothing more is built for O500 before the manager has seen. The mapper closes
+rows, not I.
+
 ## THE CANDIDATE FOR t38 IS NOW 504581f90: ITS WHOLE RUN ON THE UNION WITH trial/t37 (Dec 4, 2026, 12:50 AM MT)
 
 The candidate: code 504581f90eb8 (57fcd618f + a merge of origin/agent/screens 1398d32cb + O83's two commits);
