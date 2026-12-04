@@ -366,3 +366,99 @@ describe('Venom Spray: the Stinger-Wrench opening (l.43)', () => {
     }
   });
 });
+
+// O110's rest (J GIANTS 2, NOT DONE: "the Venom Spray is put to no way-out check"). "Every tell leaves a way
+// out the player can see ... The way-out check (lead ruling LR29), run once at the moment the tell locks"
+// (ENEMIES-bosses.md l.144); the card: "never places a bolt through the body's flank without a 2.1 L
+// reachable wedge (LR29, LR471 (8) point 1)" (LA4-scorched-wastes.md l.44). The eight lines lock as the
+// Smash's strike is over; the check is the frame's own, of the eight as one mark, from the knight's place of
+// that tick, over the fill less boss_reach_margin_s.
+describe('Venom Spray: the way-out check (ENEMIES-bosses.md l.144; LA4-scorched-wastes.md l.44)', () => {
+  /** How far from the tip, on a wedge's middle line, the nearest place lies that counts: a clear disk's centre boss_safe_gap_L / 2 off both lines' edges. */
+  function apexL(f: BossFixture): number {
+    const n = f.data.number;
+    return (n('boss_safe_gap_L') / 2 + n('scorpion.spray_line_wide_L') / 2) / Math.sin(radians(n('scorpion.spray_line_apart_deg')) / 2);
+  }
+
+  /** How far his pivot rides in a fill so much longer, less the margin (LR29). */
+  function reachL(f: BossFixture, extraS: number): number {
+    const n = f.data.number;
+    return (n('scorpion.spray_tell_s') + extraS - n('boss_reach_margin_s')) * n('knight_ride_speed_L_s');
+  }
+
+  /** How far from the tip, on the middle line of a wedge, a knight may stand at the most and not reach that place: his pivot gets to any point of the disk (LR471 (1) point 2). */
+  function shortL(f: BossFixture, extraS: number): number {
+    return apexL(f) - f.data.number('way_out_clear_L') / 2 - reachL(f, extraS);
+  }
+
+  /**
+   * The Smash ridden to the tick its strike is over, the knight put for that tick on the middle line of a
+   * wedge square to the line from the tip to the Scorpion's body, `outL` from the tip. Gives the tip.
+   */
+  function struckAt(f: BossFixture, outL: number): Vec {
+    const tip = smashed(f);
+    const ring = f.state.boss!.ring!;
+    // The place that counts on that line stands on the floor and under the lines' length: the open case.
+    expect(Math.hypot(reach(f), apexL(f))).toBeLessThan(ring.r - f.data.number('way_out_clear_L') / 2);
+    expect(f.data.number('scorpion.spray_lines') * radians(f.data.number('scorpion.spray_line_apart_deg'))).toBeCloseTo(2 * Math.PI, 9);
+    expect(f.data.number('scorpion.spray_lines') % 4).toBe(0);
+    expect(apexL(f)).toBeLessThan(f.data.number('scorpion.spray_line_len_L'));
+    untilPhase(f, 'strike', 'smash');
+    until(f, () => own(f).until - f.state.clock.tick <= 1, 'the last tick of the Smash\'s strike');
+    const b = bossBody(f);
+    // The body lies on a wedge's middle line (l.41), so with a count of lines that fours go into the line square to it is one too.
+    rideTo(f, at(tip, Math.atan2(b.pos.y - tip.y, b.pos.x - tip.x) + Math.PI / 2, outL));
+    tick(f);
+    expect(own(f).phase).toBe('recovery');
+    expect(own(f).attack).toBe('smash');
+    return tip;
+  }
+
+  const told = (f: BossFixture): Hazard[] => lines(f).filter((h) => h.phase !== 'spent');
+
+  it('the first loop\'s longer fill: a knight on the tip reaches a wedge that counts, and the eight lines are told', () => {
+    const f = scorpion();
+    expect(own(f).loop).toBe(0);
+    expect(shortL(f, f.data.number('boss_first_loop_extra_tell_s'))).toBeLessThan(0);
+    struckAt(f, 0);
+    expect(told(f)).toHaveLength(f.data.number('scorpion.spray_lines'));
+  });
+
+  it('a later loop, the knight on the tip: no wedge that counts is in his reach, so no line is told; the Scorpion unpins in card B2\'s own recovery, open, and nothing is spat', () => {
+    const f = scorpion();
+    const spit = momentOf(f, /la4_scorpion_venom_spit/);
+    nextLoop(f);
+    expect(own(f).loop).toBeGreaterThan(0);
+    expect(shortL(f, 0)).toBeGreaterThan(0);
+    const before = lines(f).length;
+    struckAt(f, 0);
+    expect(lines(f)).toHaveLength(before);
+    expect(told(f)).toEqual([]);
+    expect(s(f).lines).toEqual([]);
+    expect(f.state.hazards.filter((h) => h.owner === 'boss' && h.phase !== 'spent')).toEqual([]);
+    expect(own(f).until - f.state.clock.tick).toBe(f.ctx.ticks(planNumber('breaker.smash.recovery_s')));
+    expect(f.state.boss!.open).toBe(true);
+    const said = moments(f, spit).length;
+    untilPhase(f, 'rest', 'smash');
+    expect(lines(f)).toHaveLength(before);
+    expect(moments(f, spit)).toHaveLength(said);
+    expect(s(f).wrench).toBe(false);
+  });
+
+  it('to the hair: on a wedge\'s middle line he is told the lines from where his reach gets his pivot onto the disk that counts, and not a hair nearer the tip', () => {
+    for (const [off, laid] of [[NEAR, true], [-NEAR, false]] as const) {
+      const f = scorpion();
+      nextLoop(f);
+      const before = lines(f).length;
+      struckAt(f, shortL(f, 0) + off);
+      expect(lines(f).length - before, laid ? 'a hair farther' : 'a hair nearer').toBe(laid ? f.data.number('scorpion.spray_lines') : 0);
+    }
+  });
+
+  it('a later loop, the knight where the card sends him (outside the Smash\'s ring, in a wedge): the lines are told as before', () => {
+    const f = scorpion();
+    nextLoop(f);
+    struckAt(f, f.data.number('scorpion.spray_clear_from_L'));
+    expect(told(f)).toHaveLength(f.data.number('scorpion.spray_lines'));
+  });
+});
