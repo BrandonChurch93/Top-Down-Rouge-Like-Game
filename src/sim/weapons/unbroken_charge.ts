@@ -4,7 +4,7 @@
 // block: each lance attack that hits at least one foe sends one wave round the knight (one an attack, not
 // one a foe); while couched the shield blocks one enemy hit every f_unbroken_block_every_s.
 import { proseNumber } from '../../data/index';
-import type { Json } from '../contract/index';
+import type { AnyShape, Json } from '../contract/index';
 import {
   animScale, beat, byNearThenOld, cycle, dist, foes, hit, inCapsule, inCircle, inWindow, num, nums, ownList,
   ownNumber, periodS, push, row, show, strikeProps,
@@ -54,16 +54,26 @@ function tick(f: Fire): void {
   const couched = f.own['couched'] === true;
   const times = lanceTimes(couched);
   const scale = animScale(periodS(f, cooldown), times.end);
+  const half = sized(f, num('w_lance_lane_width_L')) / 2;
+  const length = sized(f, couched ? row(f, 'couch_length_L') : nums('w_lance_jab_length_L').at(-1)!);
+  const lane: AnyShape = { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + r.facing * length, y1: r.pos.y, r: half };
+  const hitFrom = startAt + f.ctx.ticks(times.from * scale);
+  if (f.now < hitFrom) {
+    // The manager's BUILD-37, 9 (a), of Dec 3, 2026: "the fusion shows its wind-up as its parents do"
+    // (game-plan/BALANCE-weapons.md l.1239, "Unbroken Charge as Lance and Bulwark"; l.1099, "Keeps from the
+    // Lance"; l.125, "Couched thrust: wind-up 0.08 s"). For the scene (contract 3, W1; WeaponShape.phase,
+    // "'tell' before it can hit"): the wind-up of this thrust, from the attack's start to the tick before its
+    // hit window opens, as the Lance tells it (knight_lance.ts, its PICK at `tell@`): the lane the thrust
+    // will be, as it lies from the knight on this tick, a shape of its own beside the lane. No rule reads the
+    // shapes' list: no hit moves by it.
+    show(f, `tell@${startAt}`, lane, { from: startAt, until: hitFrom - 1, phase: 'tell' });
+  }
   if (inWindow(f, startAt, times.from * scale, times.to * scale)) {
-    const half = sized(f, num('w_lance_lane_width_L')) / 2;
-    const length = sized(f, couched ? row(f, 'couch_length_L') : nums('w_lance_jab_length_L').at(-1)!);
     // "half damage past 4.5 L" (WPN l.1101), the data's view; PICK: scaled by Area with the lane it lies in.
     const near = sized(f, proseNumber('f_unbroken_far_past_L'));
     const taken = ownList<number>(f.own, 'hitIds');
     // For the scene (contract 3, W1): the lane while the thrust hits, from the knight to its end, as the Lance's.
-    show(f, `lane@${startAt}`, { kind: 'capsule', x0: r.pos.x, y0: r.pos.y, x1: r.pos.x + r.facing * length, y1: r.pos.y, r: half }, {
-      from: startAt + f.ctx.ticks(times.from * scale), until: startAt + f.ctx.ticks(times.to * scale) - 1,
-    });
+    show(f, `lane@${startAt}`, lane, { from: hitFrom, until: startAt + f.ctx.ticks(times.to * scale) - 1 });
     const inLane = foes(f.state).filter((e) => !taken.includes(e.id) && inCapsule(e, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half)).sort(byNearThenOld(r.pos));
     strikeProps(f, (b) => inCapsule(b, r.pos.x, r.pos.y, r.pos.x + r.facing * length, r.pos.y, half));
     const most = couched ? Infinity : 1 + num('w_lance_jab_pierce');
@@ -83,10 +93,19 @@ function tick(f: Fire): void {
       // WEAPON_BEATS): the beat `land`, once an attack, on the tick its first hit lands and the wave is called.
       beat(f, 'land', r.pos);
       f.own['waveAt'] = f.now + f.ctx.ticks(num('w_bulwark_windup_s'));
+      f.own['waveCalled'] = f.now;
       f.own['waveIds'] = [];
     }
   }
   const waveAt = ownNumber(f.own, 'waveAt', -1);
+  if (waveAt >= 0 && f.now < waveAt) {
+    // BUILD-37, 9 (a) (BALANCE-weapons.md l.1099, "From the Bulwark: the shockwave"; l.133, the wave's wind-up
+    // 0.10 s): the wind-up of this wave, from the tick it was called to the tick before it hits, as the
+    // Bulwark tells it (iron_bulwark.ts, its PICK at `tell@`): the whole circle the wave will reach, round the
+    // knight on this tick, a shape of its own beside the wave.
+    const called = ownNumber(f.own, 'waveCalled', f.now);
+    show(f, `waveTell@${called}`, { kind: 'circle', x: r.pos.x, y: r.pos.y, r: radial(f, row(f, 'wave_radius_L')) }, { from: called, until: waveAt - 1, phase: 'tell' });
+  }
   if (waveAt >= 0 && f.now >= waveAt && f.now < waveAt + f.ctx.ticks(num('w_bulwark_hit_s'))) {
     const radius = radial(f, row(f, 'wave_radius_L'));
     const taken = ownList<number>(f.own, 'waveIds');
