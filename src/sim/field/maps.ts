@@ -194,6 +194,15 @@ const COURTYARD_GATES: readonly { id: string; x: -1 | 0 | 1; y: -1 | 0 | 1 }[] =
 const GATE_COUNT: SettingName = 'courtyard_escape_gate_count';
 
 /**
+ * Where the middle of the Bridge's gate `k` stands along x: the north wall's at `k` whole spacings from the
+ * start's x, the south wall's half a spacing on (the PICK of gatesOf, below). The one reading of it: the
+ * gates and the joints of the parapets' stretches (solids.ts) both come from here.
+ */
+export function bridgeGateX(spacing: number, k: number, south: boolean): number {
+  return south ? k * spacing + spacing / 2 : k * spacing;
+}
+
+/**
  * The gates of the run's level whose middle lies within x0 to x1 along x, in a fixed order: the
  * Courtyard's by their IDs; the Bridge's by their place along it, the north wall's before the south wall's at
  * one place. None on an Open Field.
@@ -224,8 +233,8 @@ export function gatesOf(state: State, ctx: Ctx, x0 = -Infinity, x1 = Infinity): 
   const spacing = ctx.data.number('bridge_escape_gate_spacing_L');
   const out: Gate[] = [];
   for (let k = Math.ceil(x0 / spacing - 1); k <= Math.floor(x1 / spacing); k++) {
-    const north = k * spacing;
-    const south = north + spacing / 2;
+    const north = bridgeGateX(spacing, k, false);
+    const south = bridgeGateX(spacing, k, true);
     if (north >= x0 && north <= x1) out.push({ id: `N${k}`, ...planPoint(north, half), along: 'x', width });
     if (south >= x0 && south <= x1) out.push({ id: `S${k}`, ...planPoint(south, -half), along: 'x', width });
   }

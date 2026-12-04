@@ -1242,7 +1242,30 @@ function solidsAbout(state: State, ctx: Ctx, x: number, y: number): readonly Sol
   const near = ctx.modules.field.solidsNear?.(state, ctx, { x, y }, ctx.data.number('rider_body_radius_L')) ?? solidsOf(state);
   // Contract 3 (S1; types.ts, Barrier): a barrier that was raised over him he passes until he is once
   // clear of it. The field notes him in its `passing` and takes him out; he only reads it.
-  return near.some(passed) ? near.filter((s) => !passed(s)) : near;
+  const edge = heldByBounds(state);
+  return near.some((s) => passed(s) || (edge && ofMapEdge(s))) ? near.filter((s) => !passed(s) && !(edge && ofMapEdge(s))) : near;
+}
+
+/**
+ * The walls' seam (the contract's words of Dec 3, 2026, 10:48 PM MT, point 3: "A reader holds a body by the
+ * solid OR by the bounds, never by both"): on a walled map the field lays each wall as a solid of class
+ * 'wall', and later each gate as one of class 'gate', with its inner face on the bound's line.
+ * PICK (B's to choose by those words; taken by the lead, 10:51 PM MT: "THE KNIGHT STAYS HELD BY THE BOUNDS
+ * ALONE (step 5, freeAt and the way out leave the classes wall and gate out of his solids), so nothing of
+ * his hold moves and no stored ride of his"): where the level has bounds, a solid of those two classes is
+ * none of his solids: holdInWalls, freeAt's and the camera's reading of state.field.bounds hold him as
+ * before the walls were laid, and no touch of a wall is counted twice. To undo: `ofMapEdge` answers false,
+ * and holdInWalls and the bounds' part of freeAt go.
+ * On a level with no bounds the map has no wall, so a solid of class 'wall' there is no edge of the map
+ * (only a test lays one today) and holds him as any solid does.
+ */
+function heldByBounds(state: State): boolean {
+  return state.field.bounds !== undefined && state.field.bounds !== null;
+}
+
+/** True for a solid that is the map's own edge: a wall or a gate (the contract's classes, types.ts SolidClass). */
+function ofMapEdge(s: Solid): boolean {
+  return s.class === 'wall' || s.class === 'gate';
 }
 
 /**
