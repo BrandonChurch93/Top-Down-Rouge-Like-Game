@@ -2,6 +2,29 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## BUILD-55 point 5: the gathered list of the untargetable states, whole (Dec 4, 2026)
+
+Written at 10:50 MT (24-hour clock, read at the writing). A list for the manager's ruling; no code, no test. Every line of an owner is STATED by that owner (read, not run) and gathered here; what I read myself says so.
+
+THE ONE GATE, read by me on 27b7a12b (STATED): every hit of a weapon and every tick of a status goes through `enemies.damage` (my frame calls nothing else: frame.ts l.613, l.675, l.701), and its first line (src/sim/enemies/index.ts l.2039) gives back `{ dealt: 0, killed: false }` for a body that is gone or not targetable BEFORE it hands a boss's body to `boss.damage` (l.2040). So in EVERY state below a tick of a Bleed or a Burn deals nothing today, sends no enemyHit and kills nothing, and it is lost, not deferred; the status's own time runs on in my frame (tickStatuses passes by a body gone or at 0 health alone). THE CONTRACT SAYS SO IN WORDS: src/sim/contract/types.ts l.667 to l.669 (contract 3, E12): "while a body is untargetable the timers of a status that stands on it run on, a tick of it deals nothing (enemies.damage turns it away), and a push or a root asked of it is dropped". The overturn moves those words (A's file).
+
+THE STATES:
+1. The Burrower under the soil, regular and elite (D; burrower.ts l.263, l.292): THE OVERTURN'S SCOPE.
+2. A body that is gone (D): no tick is sent at all.
+3. The Chime Caller's planted part outside its tell (D2's; elites/play.ts l.763).
+4. A boss role's body UNDER GROUND in a beat (J2; beat.ts l.465, up again l.453): from the beat's lock through its tell; any of the five roles can ride it, by a signature's word.
+5. The Marksman's UNSEEN LEAP (J2; marksman.ts l.913, back l.73): from the leap's first tick to its end.
+6. The Skylord OUT OF THE VIEW (J2; skylord.ts l.986, back l.1179): through the Swoop's and the Cross Swoop's wind-up; aloft in the view he is a target.
+7. A role's PARTS outside their own time (J2; role.ts l.1322, l.1332): the Warlord's standard and bell, the Skylord's hot slab, the Bombardier's; born not targetable, a target only while the role says so.
+8. A boss's body that is leaving (J; boss/index.ts l.2918 a role's parts as the fight clears, l.2969 a Runner that got away, l.3082 the last boss dead and gone).
+9. A lord, four states (L1; lords/frame.ts): the entrance 'warning' (l.698, l.1691); a phase break, twice a fight (l.1447); dying, health 0 (l.1459); a card's own shield, today the Winter Sovereign's F3 wait alone (l.1060; sovereign.ts l.487).
+
+NOT UNTARGETABLE (so a tick pays today): a Breaker or a giant alive, in its entry as in its fight (J: targetable from its birth, l.527; in the warning it has no body); a body in its arrival grace, a child in its birth grace, a Flier aloft, a crow in its sweep (D); the Runner's kit has no such state of its own, and its escape clock counts only ticks on which its body is targetable (J2; runner.ts l.1178).
+
+BESIDE THE LIST, said by L1: at a lord's gate the lords' frame cancels its own tells, marks, helpers and props but not the Burn or Bleed my frame keeps on the body (the plan's l.38, "cancel every ... old-phase damage over time on the lord", is not done); L1 asks whether I want an event or a call for it. NOT ANSWERED by me: it is a rule of the plan to rule, not a line of this list.
+
+NOT MEASURED by anyone in this list: no test plays a Bleed or a Burn on a body in states 3 to 9. MEASURED by me earlier for state 1 alone (the section below: two rides, 12,073 and 11,105 ticks under ground, no hit and no kill).
+
 ## The gates' main c4e49921 merged: the final of the point 9 rev (Dec 4, 2026)
 
 Written at 10:41 MT (24-hour clock, read at the writing). src/data/MANIFEST.json not moved by me. No PICK new. No code and no test of mine changed over b5b0b3a8: the merge is 27b7a12bff7042fb15fd2adfe09ecfa1f7a4df45 (parents ec5886e3 and origin/main c4e49921194f085fe13acf34129f40f56903ac34; it merged by itself, 43 paths of main, none of my folders).
