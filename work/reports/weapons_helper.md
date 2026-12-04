@@ -2,6 +2,52 @@
 
 Labels: MEASURED (ran it; command and number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## THE LEAD'S ORDER OF 3:53 PM: the owed rows read, and the two tasks in their place (Dec 4, 2026, 4:43 PM MT)
+
+- TAKEN by the lead at 3:53 PM MT for the round after: HELPER ROWS 3 rev a 908839130bc21393fb679ae47abca3f23cc8df82.
+  This commit over it holds this section alone; it is no hand-in.
+- THE OWED ROWS. Read: work/OWED.md at agent/phase2-map d01a0c5c (rev 98; 734 open, 225 wait on nothing), by
+  `git show`. Of the 225, the rows of the weapons' and the enemies' folders (C 1, C2 1, D 23, D2 3), each read
+  whole, and every other row searched for the words of a test owed in those folders. The rows that wait on
+  nothing AND ask a test in the weapons' or the enemies' tests, as they stand on trial/t41 19c2c122:
+  - O430 (D's): "the lesson of a level with two beats (Lesson A and B) is played by no test of a ride of such
+    a level". STATED by grep: tests/sim/director/lesson.test.ts rides the first level alone ("this level has
+    one lesson minute with a beat"); no test of tests/ rides a level with a second lesson's beat.
+  - O651 (D's): "A ridge that rises on a body or on a shot already inside it: not played by a test". STATED by
+    reading tests/sim/enemies/sand-ridges.test.ts: the body is played now (l.340, l.377: the rider, a ground
+    body on the bracket at the tell's end); a shot inside the footprint when the crest rises is not. The
+    row's other lines are code not built (no test alone), and its "ride test with two lesson beats" is O430.
+  - O1125 (D2's), the Huntsman's walk: NOT standing: STATED by D2's report (ELITES 26, d2cbec92, "the
+    Huntsman's walk, a test alone"), in trial/t41 (tests/sim/enemies/elites/glamour-pair.test.ts l.185 on).
+  - O347 is mine and built (in cdebef39, landed with the round). O1155 (the grid) is D's by the lead's word of
+    9:25 AM. O1229 is the weapons' builder's mend. The rest of D's 23 ask code, a count or a hand-in.
+  TWO stand, fewer than three: so the lead's two tasks, below. MY PICK for after them: O430 and the shot of
+  O651, each a new test file of my own, red first, named to the enemies' builder and the lead before I build.
+- TASK 2, the scaffold's builder's 3e5dd274e7fad6e368d6922a40432b94cca83d52 ("A STORED RIDE: STATED not
+  moved; NOT MEASURED by a replay"). MEASURED: `nice -n 15 npm run replay` on that sha, detached in my clone,
+  ALONE, 3:55:58 to 4:26:25 PM MT: exit 0; "PASS 9 of 9 replays equal at every checkpoint and at the end, and
+  at 30, 60, 120 pictures a second"; 0 lines of FAIL (/tmp/sb-replay.raw). The nine: replays/ la1-1-all-seed-0,
+  la1-1-none-seed-0, la1-1-none-seed-3; judged/ la1-1-none-seed-20261202 in four windows, la1-1-none-seed-
+  20261203 in two. Mailed to the lead and to the scaffold's builder at 4:27 PM. The report's head 495aa3ce
+  over that sha: not replayed.
+- TASK 1, the live Lit Fuse on LA7.3 itself. MEASURED by the scratch copy of the wave test (never committed),
+  on 90883913 (the round's head 19c2c122 with my test), the all-upgrades rider, 4:26:57 to 4:42:03 PM for
+  seeds 28 to 155, with the 28 rides of 2:44 PM (seeds 0 to 27, on aff077ff, the same src/): 156 rides of
+  LA7.3, seeds 0 to 155. In their first fights 495 blasts of a Sapper: 475 Dead Fuses, 20 live. ONE SEED
+  CARRIES IT: seed 74, tick 15,480: a live Lit Fuse of a `helper` with the Duchess's body in its disk, zone
+  0, one hit of no weapon of 36.1248 (the test's own expects held on that tick). No other of the 156: the
+  next nearest live blast stood 2.39 L from her (reach 1.35 L and her hurt radius 0.8 L, read off the
+  hazard and the body). 11 Dead-Fuse cases beside it. The rider `expected`, 16 rides: none (above).
+  NOT PINNED as a test, my pick: 1 ride of 156 carries it, so a rev that moves LA7.3's rides would turn a
+  test of it red with about a quarter of an hour of rides to find the next seed, where LA7.8's test holds
+  the same rule on a live fuse with 8 seeds of 16. To pin it is one line: `ride(LEVEL, 74, true)`.
+- FOR THE SOUND (its mail of 4:16 PM, by the lead's order, "for your eyes"): answered at 4:29 PM, STATED from
+  the code, nothing run: the bed's EveryTickRider flees every body within a quarter of the view's width, so
+  no foe enters the Censer's circle, none stands on the Lance's or the Horn's facing, and no hit is taken for
+  a block; each of its 13 lines has a sender (censer.ts l.55 and l.30 to l.33; iron_bulwark.ts l.28, l.123;
+  unbroken_charge.ts l.130 to l.137; rider/index.ts l.1311).
+- NOT DONE: nothing of O430 or O651 is built. No whole run in this section (no code in it).
+
 ## THE LIVE LIT FUSE OF A WAVE-BROUGHT SAPPER (the lead's yes of 2:47 PM; Dec 4, 2026, 3:36 PM MT)
 
 - THE BASE. a43dfa75: `git merge --no-ff origin/main` of a54155291fac91162d53f0ffaf8e611070722d58 (the
