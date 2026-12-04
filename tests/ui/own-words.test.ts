@@ -11,12 +11,13 @@ import { freshRunUi } from '../../src/ui/flow';
 import { judge, wrap } from './fit/measure';
 import { patience } from './fit/patience';
 import { FAMILIES, WINDOWS, boundBy, everyFile, inWindow, showing } from './binders/screens3_helpers';
+import owed from './binders/codex_owed.json';
 
 // The table of widths is its own chunk of the game: it is here before anything is measured.
 await widths();
 
 const CODEX = ['codex_armoury', 'codex_bestiary', 'codex_achievements'];
-const [Y, W, H] = [1, 2, 3] as const;
+const [X, Y, W, H] = [0, 1, 2, 3] as const;
 const texts = (file: LayoutFile): LayoutElement[] => [...each(file.elements)].filter((el) => el.box !== undefined && el.size !== undefined && saidBy(el) !== '');
 const bottom = (el: LayoutElement): number => el.box![Y]! + el.box![H]!;
 
@@ -106,7 +107,6 @@ describe('a head word wider than its head (the manager\'s ruling, BUILD-32 point
   // A head the lists composed: the Bestiary's, on the first file that holds one in a frame the register knows.
   const SCREEN = 'codex_bestiary';
   const found = everyFile(SCREEN).flatMap(({ file }) => [...each(file.elements)].flatMap((panel) => (panel.children ?? []).filter((el) => bestiary.isHead(el) && bestiary.frameOf(panel) !== null && panel.box !== undefined).map((el) => ({ file, panel, el }))))[0]!;
-  const X = 0;
   /** LEAD-RULINGS.md l.640, LR481 (1): "a quarter of `S.pad_s`": the pad is this many of that part. */
   const PARTS_OF_PAD = 4;
   const frame = bestiary.frameOf(found.panel)!;
@@ -258,6 +258,7 @@ describe('every entry of the Codex on the page of its kind', () => {
   }
 
   const pages = everyFile('codex_bestiary').filter((f) => (Object.values(bestiary.PAGES) as string[]).includes(f.moment));
+  const reaches = owed.codex_bestiary_reached as string[];
   // A test a page kind and a window: every body on every file is a long walk.
   const kinds = [...new Set(pages.map((f) => `${f.moment} ${f.file.shape}`))].map((kind) => kind.split(' ') as [string, string]);
   it.each(kinds)('the Bestiary\'s %s in %s: each body\'s own words fit the boxes they took, nothing the file keeps apart meets, the pane keeps its box', (moment, shape) => {
@@ -271,7 +272,14 @@ describe('every entry of the Codex on the page of its kind', () => {
         const inPanes = new Set(panesOf(els).flatMap((p) => [...each([p])]));
         for (const el of showing(els)) if (bestiary.isOwn(el) && inPanes.has(el)) { expect(judge(el, file, saidBy(el)).fits, `${at} ${el.name}`).toBe(true); seen += 1; }
         expect(crowded(file.elements, els, at)).toEqual([]);
-        expect(panesOf(els).map((p) => p.box), at).toEqual(panesOf(file.elements).map((p) => p.box));
+        const [now, was] = [panesOf(els).map((p) => p.box!), panesOf(file.elements).map((p) => p.box!)];
+        // THE PANEL GROWS (the lead's ruling of Dec 3, 2026, 3:44 PM MT, point (b)): in a place of the list of head
+        // words that reach, on a register whose row names the band, a pane grows with its panel: its far edge, its
+        // top and its height as composed, and no narrower. On a register with no such row it keeps its box there
+        // too. Everywhere else the pane keeps its box. (How far it grows: tests/ui/binders/codex_bestiary.test.ts.)
+        if (!reaches.some((line) => line.startsWith(`${id} | `) && line.endsWith(` | ${file.shape} | ${file.text_scale}`))) { expect(now, at).toEqual(was); continue; }
+        expect(now.map((box) => [box[Y], box[H], box[X]! + box[W]!]), at).toEqual(was.map((box) => [box[Y], box[H], box[X]! + box[W]!]));
+        now.forEach((box, i) => expect(box[W], at).toBeGreaterThanOrEqual(was[i]![W]!));
       }
     }
     expect(seen).toBeGreaterThan(0);
