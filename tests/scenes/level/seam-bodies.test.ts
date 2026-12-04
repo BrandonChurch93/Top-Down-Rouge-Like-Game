@@ -297,23 +297,28 @@ describe('the moment of a body on the scene\'s item', () => {
     // The first look: the way it moves.
     expect(step(1, 0)).toBe(1);
     // Straight down the screen, its sideways speed crossing zero on every tick inside the dead zone: it keeps its side.
-    for (let n = 0; n < 4 * hold; n++) expect(step((n % 2 === 0 ? -1 : 1) * share / 2, 1)).toBe(1);
+    // (A stretch of ticks that is none of the hold's: the hold may be no time, BUILD-38 of Dec 3, 2026.)
+    const stretch = ticksOf(settingNumber('arrival_grace_s'));
+    expect(stretch).toBeGreaterThan(0);
+    for (let n = 0; n < stretch + 4 * hold; n++) expect(step((n % 2 === 0 ? -1 : 1) * share / 2, 1)).toBe(1);
     // Clearly to the left: it turns on that tick (its last turn is longer ago than the hold).
     expect(step(-1, 1)).toBe(-1);
     // Clearly to the right on the next tick: held for the hold's ticks, then it turns.
     for (let n = 1; n < hold; n++) expect(step(1, 0)).toBe(-1);
     expect(step(1, 0)).toBe(1);
-    // Thrown from side to side on every tick, it turns once a hold and no more often.
+    // Thrown from side to side on every tick, it turns once a hold and no more often; with a hold of no time,
+    // on every tick.
     let turns = 0;
     let last = facing();
-    const ride = 6 * hold;
+    const ride = 6 * (hold > 0 ? hold : stretch);
     for (let n = 0; n < ride; n++) {
       const now = step(n % 2 === 0 ? -1 : 1, 0);
       if (now !== last) turns++;
       last = now;
     }
     expect(turns).toBeGreaterThan(0);
-    expect(turns).toBeLessThanOrEqual(ride / hold);
+    if (hold > 0) expect(turns).toBeLessThanOrEqual(ride / hold);
+    else expect(turns).toBe(ride);
     // Standing, it looks to the rider; a rider nearly straight above or under it does not turn it.
     for (let n = 0; n < hold; n++) step(0, 0);
     state.rider.pos = { x: body.pos.x + 1, y: body.pos.y };

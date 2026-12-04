@@ -29,6 +29,14 @@ function hit(state: State, from: number): SimEvent {
   return { type: 'riderHit', tick: state.clock.tick, class: 'Hit', raw: state.rider.maxHp, taken: state.rider.hp, attack: 'a test', from };
 }
 
+/**
+ * Whether a turn of his takes time by the data (`facing_flip_s`). Where it takes none (the manager's BUILD-38
+ * of Dec 3, 2026, 10:55 PM MT: "On the tick his facing changes he is laid mirrored, whole") his item says no
+ * turn at all, held by flip-none.test.ts; the four tests of a turn's ticks below then have nothing to read
+ * and are passed over, and stand again with a setting that gives a turn time.
+ */
+const TURN_TAKES_TIME = settingNumber('facing_flip_s') > 0;
+
 describe('the rider\'s moments on his item', () => {
   it('says his speed from the rules\' vel, 0 at a halt', () => {
     const { model, state } = begin();
@@ -166,7 +174,7 @@ describe('the rider\'s moments on his item', () => {
     expect(Object.values(FLAG).filter((v) => v === FLAG.reduceMotion)).toHaveLength(1);
   });
 
-  it('says no turn before the first, then the tick his facing last changed, and forgets all at a reset', () => {
+  it.runIf(TURN_TAKES_TIME)('says no turn before the first, then the tick his facing last changed, and forgets all at a reset', () => {
     const { model, state } = begin();
     const r = state.rider;
     const was = r.facing;
@@ -191,7 +199,7 @@ describe('the rider\'s moments on his item', () => {
     expect([it.since, it.hitAt, it.angle]).toEqual([undefined, undefined, 0]);
   });
 
-  it('carries no `since` under Reduce motion, so a painter\'s flip is at once (R18), and carries it again without', () => {
+  it.runIf(TURN_TAKES_TIME)('carries no `since` under Reduce motion, so a painter\'s flip is at once (R18), and carries it again without', () => {
     const { model, state } = begin();
     const r = state.rider;
     step(model, state);
@@ -213,7 +221,7 @@ describe('the rider\'s moments on his item', () => {
     expect(again).toBeGreaterThan(turned);
   });
 
-  it('says the turn before his last beside it (R22): none after one turn, then the tick of the turn before; none under Reduce motion or after a reset', () => {
+  it.runIf(TURN_TAKES_TIME)('says the turn before his last beside it (R22): none after one turn, then the tick of the turn before; none under Reduce motion or after a reset', () => {
     const { model, state } = begin();
     const r = state.rider;
     const turn = (): number => {
@@ -261,7 +269,7 @@ describe('the rider\'s moments on his item', () => {
     expect(others.length).toBeGreaterThan(0);
     for (const it of others) expect([it.speed, it.since, it.hitAt, it.deadAt]).toEqual([undefined, undefined, undefined, undefined]);
   });
-  it('says where a whole flip to his facing would have begun (turnFrom): the turn itself for a lone turn, earlier for a turn inside a flip, through any row of turns', () => {
+  it.runIf(TURN_TAKES_TIME)('says where a whole flip to his facing would have begun (turnFrom): the turn itself for a lone turn, earlier for a turn inside a flip, through any row of turns', () => {
     // The flip in ticks, read from the data (game-plan/BALANCE-feel.md l.520).
     const flip = settingNumber('facing_flip_s') * settingNumber('sim_step_hz');
     expect(flip).toBeGreaterThan(1);

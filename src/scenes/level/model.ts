@@ -176,6 +176,8 @@ export class SceneModel {
    * alone). It may lie before tick 0 and need not be whole; whether he ever turned is `riderTurnedAt`'s to say.
    */
   private riderTurnFrom = 0;
+  /** A turn of his in ticks (`facing_flip_s`, game-plan/BALANCE-feel.md l.520); no ticks where the data gives it no time. */
+  private readonly riderFlip = facingHoldS() * stepHz();
   /** A hazard's id to the tick the scene first saw it: where its tell began. */
   private readonly hazardSeen = new Map<number, number>();
   /**
@@ -446,7 +448,7 @@ export class SceneModel {
     if (this.riderFaced !== 0 && faces !== this.riderFaced) {
       // The flip in ticks (facing_flip_s, game-plan/BALANCE-feel.md l.520), and how much of the flip
       // before this one had run: all of it where he never turned. This turn takes up where that one stood.
-      const flip = facingHoldS() * stepHz();
+      const flip = this.riderFlip;
       const ran = this.riderTurnedAt < 0 ? flip : Math.min(flip, now - this.riderTurnFrom);
       this.riderTurnFrom = now - (flip - ran);
       this.riderTurnedBefore = this.riderTurnedAt;
@@ -1430,7 +1432,14 @@ export class SceneModel {
     if (this.reduceMotion) r.flags |= FLAG.reduceMotion;
     // Under Reduce motion he carries no `since` (R18): a painter's flip is then at once, a crisp mirror
     // (game-plan/BALANCE-feel.md l.178), with no word of the setting in the painter.
-    if (this.riderTurnedAt >= 0 && !this.reduceMotion) {
+    // And where a turn takes no time (`facing_flip_s` at no ticks: the manager's BUILD-38 of Dec 3, 2026,
+    // 10:55 PM MT, "A turn narrows the rider by nothing. On the tick his facing changes he is laid mirrored,
+    // whole, whatever he rides"; the lead's order of 10:57 PM MT) he carries none for every player.
+    // PICK (game-plan/GAME-PLAN-settings.md l.102 gives the crisp mirror under Reduce Motion; the ruling says
+    // it is that form for every player and names no field of the item): no `since`, no `sinceBefore`, no
+    // `turnFrom` at no ticks, the one form a painter is proven to lay whole at once. To undo: drop
+    // `this.riderFlip > 0` here.
+    if (this.riderTurnedAt >= 0 && !this.reduceMotion && this.riderFlip > 0) {
       r.since = this.riderTurnedAt;
       // The turn before it (R22): a painter takes a turn begun inside an unfinished flip up where that
       // flip stood. `since - sinceBefore` is how long the facing before this one had lasted.
