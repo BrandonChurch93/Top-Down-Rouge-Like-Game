@@ -1,5 +1,117 @@
 # J, the bosses (boss_builder): reports, newest on top
 
+## J 50: R117'S UNION (the guard in boss.damage, with the enemies' clause, the weapons' reds, the lords' proof and the roles' Role.shut); the sixth word of a role's hit; the killing hit said where died() left the body; R113's other sender; land 1's lattice thin by rule (Dec 4, 2026, 4:21 PM MT)
+
+agent/boss-39. THE MEASURED CODE IS 9f79bf0c835c1d9f48e182bb2a63115eb3ed8255; this report alone lies above
+it. It holds, each by a merge with the trailer: main a5415529 and trial/t41 19c2c122991fa47588853dd9fd7093ef282a8f51
+(THE HEAD I STOOD ON); the roles' dd02a81e (Role.shut); the enemies' clause 47554172 (agent/enemies-tick); the
+weapons' reds fce2562b (agent/weapons-unseen); the lords' proof 6910ca1e (agent/lords-union). FILES OF src/
+MOVED BY ME against J 49 (66a9ff0e): src/sim/boss/index.ts alone (52 lines in, 6 out). RULE MOVERS: three
+(the guard, the sixth word, the killing hit's place and order), below. src/data/MANIFEST.json not moved.
+
+What it holds, red first each, a thing a line:
+
+- R117 point 2, THE GUARD (red dc46f75e: 11 failed, 12 passed; mend 2ffa4a1c; 37c6d25a reads the roles' own
+  Role.shut and drops my stand-in type). boss.damage, before anything is dealt: a hit of kind 'status' on a
+  body that is NO TARGET pays only where `tickPays` says so. It pays on the own body of a fight under way
+  whose role does not answer shut() (state 5, the Marksman's unseen leap; state 6, the Skylord out of the
+  view; a fight no role runs). It is turned away, nothing dealt, nothing said, the role not told: where the
+  role answers shut() (state 4, the dive: Beat.under); on a body that is not the own body of a fight under
+  way (state 8: the weapons' builder's list, its mail of 3:20 PM: "YOUR READING IS MINE"; state 2, a body
+  gone, is turned away on the line above as ever); on a part (BUILD-57 3 (c)). A body that is a target is
+  never asked. State 1 is the enemies' (the Burrower); state 9 the lords' own damage (the lords' proof).
+  tests/sim/boss/tick-guard.test.ts, 28 tests.
+- 3 (d), HOW A DEATH OUT OF SIGHT IS SEEN WHOLE AND PAYS ONCE, in one line: the role's died() sets the body
+  where it is next seen (the Marksman at her leap's landing, the Skylord in the air over its shadow inside
+  the ring; the roles' builder's), and the frame reads the body's place only after died(): the killing hit's
+  number, the pile, the chest and the death are all laid there, once, by the one die().
+- THE LEAD'S (b), ANSWERED: YES, A FAULT BY THE PLAN. The line read: work/manager/BUILD-57.md l.24, "its
+  death is not played where nobody sees it", with the lead's word of 12:20 PM "the frame reads the body's
+  place only after it". The killing hit's enemyHit was said at the body's old place, before died(). Red
+  f6637ad7 (role-kill.test.ts: 9 failed, 11 passed), mend 82600c95: a hit that kills the own body of a role
+  that holds a died() is said by die(), right after died(). A RULE MOVER and a PICK (marked in index.ts,
+  9f79bf0c): on that one tick bossOpen false and what died() says now come BEFORE the killing enemyHit; the
+  hit is still said before enemyKilled and bossKilled. Every other hit, and every hit on a body no role
+  runs (the Breaker, a giant), is said as before. A killing hit on a part that shares the bar is said at the
+  part, where it stands and is seen: not moved.
+- THE SIXTH WORD (red 839de44d: 15 failed, 1 passed; mend 428cfa38): the frame's three calls of role.hit
+  (the own body, a part with health of its own, a part that shares the bar) hand the very EnemyHit.
+  tests/sim/boss/role-hit-word.test.ts, 16 tests. A RULE MOVER through the roles' reading of it (isTick).
+- THE LEAD'S (a), R113'S OTHER SENDER (red f48966e3: 28 failed, 1 passed; mend 2d4bf1d0): boss.damage copies
+  the request's `from` into enemyHit.from, a place of the event's own, on a hit with source 'enemy' alone;
+  absent on a foe's hit with no place and on the knight's. tests/sim/boss/hit-from.test.ts, 29 tests: each
+  role, a giant and the Breaker, the three ways and the killing hit. NOT MINE AND NOT DONE: the lords' own
+  emit (src/sim/boss/lords/frame.ts, its enemyHit) copies no `from`; the lords' builder's.
+- LAND 1'S LATTICE THIN (3ac379a0; the lead's word of 2:36 PM, its three conditions below).
+
+### MEASURED, THE UNION'S WHOLE RUN on 9f79bf0c, alone
+
+`( date; nice -n 15 npm test; echo npmtest $?; npx tsc --noEmit; echo tsc $?; npm run build; echo build $?; date; echo exit 0 ) > /tmp/g65.log`,
+alone (no other run of mine; the tree not touched while it ran), 3:45:23 PM to 4:21:20 PM MT:
+- Test Files 1064 passed (1064); no red file, so none to name.
+- Tests 16891 passed | 6 expected fail | 78 skipped | 16 todo (16991); 0 failed. Duration 2131.36s.
+- npm test exit 0 (the plan-values check and tsc --noEmit are in it); `npx tsc --noEmit` exit 0; `npm run build`
+  exit 0 (dist/ holds 3655 files, 115459196 bytes; 0 paths not relative; 0 outside addresses that could load).
+- The lines `^ FAIL` and `×` of the log: 0 (grep -c).
+- The lead's ask of 3:53 PM (the three calls of role.hit in src/sim/boss/index.ts): YES, 9f79bf0c hands the hit
+  at all three, since 428cfa38 (red first 839de44d; tests/sim/boss/role-hit-word.test.ts, 16 tests, in this run).
+- STATED, not mine: the lords' builder's own whole run of 6910ca1e (no clause in it) 1,050 files, 16,642 passed,
+  0 failed (its mail of 3:55 PM MT).
+
+### MEASURED, the flag's whole lattice (condition 2), alone
+
+`STILL_KNIGHT=all nice -n 15 npx vitest run tests/sim/boss/still-knight-giants.test.ts
+tests/sim/boss/still-knight-lands.test.ts tests/sim/boss/still-knight.test.ts -t "BUILD-55, point 3"`,
+3:10:10 to 3:43:05 PM, nothing beside it, ON 3ac379a0 (/tmp/all51.log): 3 files, 52 passed, 0 failed, 22
+skipped (the roles' part of still-knight.test.ts, left out by the name), 1,973.51 s. 9f79bf0c differs from
+3ac379a0 by the lords' four test files and four comment lines of index.ts (`git diff --stat 3ac379a0
+9f79bf0c`): NOT RUN AGAIN on 9f79bf0c.
+- 47 fights, tells without their counted way out: 0 in all 47.
+- LAND 1, new behind the flag: the Breaker of LA1.3 (Courtyard) 1,345 places, 0 bare, longest 4.80 s; the
+  stronger Breaker of LA1.5 and of LA1.8 (Bridge) 295 and 296 places, 0 bare, 3.60 and 5.20 s; the three
+  giants 169 places each, 0 bare, 2.30, 2.00, 2.00 s.
+- THE OTHER LANDS, as in J 49: 44 of the 47 fights with no bare loop; land 8's known finding (ruled, "it
+  stands as built"): LA8.3 and LA8.6 74 places with a bare loop each, LA8.9 2; longest 10.05 s.
+
+### LAND 1 THIN: the three conditions of 2:36 PM
+
+1. EVERY MUTANT RED IN A PLAIN RUN. The 20 mutants of give-ground (/tmp/mut48.py: M1 to M17, M18, M20,
+   M22), run with no flag against still-knight.test.ts (my named tests and the thin lattice), solids, steer,
+   run-stop, breaker-la8: 20 of 20 RED, each in a named test of its own (/tmp/mut51b.log, 3:05:18 to
+   3:09:41 PM). None is red only under the flag, so no new named test was owed.
+2. THE FLAG'S WHOLE LATTICE, all lands, alone before this hand-in: above.
+3. THE RULE, written at the head of still-knight.test.ts: every fight of land 1 is ridden; a walled field on
+   the walls' band (the body's edge within GRAIN_L of a map's wall) at every THIN_WALL_L of a wall's row and
+   its corners; a giant's field whole at every THIN_OPEN_L. No place and no fight is named. In a plain run:
+   36 places the Courtyard, 8 a Bridge, 25 a giant; the nine tests named "BUILD-55, point 3" of the file
+   10.16 s (the file 154.58 s with the flag).
+
+### MEASURED on the way (each alone, niced)
+
+- tests/sim/boss whole with tests/sim/weapons/unseen_ticks.test.ts and tests/sim/enemies/under-ground-death.test.ts,
+  on 4229bedd (before the thin lattice and the lords' merge), 2:56:20 to 3:02:25 PM: 203 files, 203 passed;
+  3,609 passed, 0 failed, 10 skipped, 10 todo; 362.82 s (/tmp/q51.log).
+- MUTANTS of this rev, 17 of 17 RED (/tmp/mut51.py, /tmp/mut51.log, 3:02:54 to 3:03:41 PM, on 4229bedd): the
+  guard 7 (no guard; the role never asked; a part asked as the body; a body of no fight pays; a target asked
+  too; every kind turned away; shut read the wrong way); the sixth word 3 (one for each call); the killing
+  hit 4 (said at once as before; said twice; never said; said in die() before died()); R113 3 (no place
+  copied; the request's own object handed on; the knight's hit carries its place).
+- THE WEAPONS' REDS on the union: tests/sim/weapons/unseen_ticks.test.ts 6 of 6 green; the enemies'
+  under-ground-death.test.ts 10 of 10; the lords' tick-state9.test.ts in the whole run.
+
+### PICKS (1, marked)
+
+- src/sim/boss/index.ts, damage(): the order of what is said on the killing tick of a role that holds a
+  died() (work/manager/BUILD-57.md l.24 names none). Undone by saying the hit in damage() again.
+
+### NOT DONE
+
+- THE LOCK (BUILD-57 1 (c)) and its rule 9 measure: not begun in code. The drawn gap's width is not in the
+  data (1 (b): its painter's to state, a pick under one name); my stand-in would be the Runner's own body
+  radius to each side of the gate's point, marked PICK. Next on this branch, red first.
+- The lords' enemyHit.from (above): the lords' builder's.
+- work/PICKS.md: the lead's; `node tools/picks.mjs --check` exit 1 on 9f79bf0c, "work/PICKS.md is not what a fresh writing gives (1889 picks in 390 files)": the file is not written by me.
+
 ## J 49: ONE sha = J 48 + the roles' builder's 8bc59882 whole (still-knight.test.ts keeps the cases of both); the two scans thinned for a whole run, the whole lattice behind a flag; a keeper for a boss's death seen whole (Dec 4, 2026, 2:35 PM MT)
 
 agent/boss-39. THE MEASURED CODE IS a2fdf53b664f3788e5c54c73fefc47d0b38e5518 (J 48 4fe3ac5b + the two commits
