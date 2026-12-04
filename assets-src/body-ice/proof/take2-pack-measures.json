@@ -1,0 +1,985 @@
+{
+ "tree": "TREE: e57a6a1a2a2834cc6cb60a299aa72138c95a3bd5, no uncommitted file of src/ or assets-src/",
+ "marksTree": {
+  "head": "667bdeff1a021b2ab0f452539aa2e4ec9f350725",
+  "parents": [
+   "9fb27d73daf41dfd905553d980b1def70b98d200",
+   "1d81da7fe2be846101fc9b42ecf52d8f3eb4f4c3"
+  ]
+ },
+ "check": 3.0,
+ "rows": [
+  {
+   "land": "LA5",
+   "pack": "ring",
+   "window": "wide",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 19775,
+    "held_px": 36311,
+    "times": 1.84,
+    "between": 33486,
+    "asBuilt": 62.1,
+    "asBuiltPixelForPixel": 20491,
+    "thinned": 16.3,
+    "noMark": 21.6,
+    "keptUnderIce": 18.6,
+    "keptOverAll": 69.8
+   },
+   "built": {
+    "free_px": 19775,
+    "held_px": 36282,
+    "times": 1.83,
+    "between": 33486,
+    "asBuilt": 62.2,
+    "asBuiltPixelForPixel": 20521,
+    "thinned": 16.2,
+    "noMark": 21.6,
+    "keptUnderIce": 18.7,
+    "keptOverAll": 70.3
+   },
+   "held": {
+    "free_px": 19775,
+    "held_px": 31569,
+    "times": 1.6,
+    "between": 33486,
+    "asBuilt": 72.4,
+    "asBuiltPixelForPixel": 22424,
+    "thinned": 16.2,
+    "noMark": 11.4,
+    "keptUnderIce": 19.3,
+    "keptOverAll": 78.1
+   },
+   "glass": {
+    "free_px": 19775,
+    "held_px": 27217,
+    "times": 1.38,
+    "between": 33486,
+    "asBuilt": 81.8,
+    "asBuiltPixelForPixel": 25998,
+    "thinned": 16.2,
+    "noMark": 2.1,
+    "keptUnderIce": 40.4,
+    "keptOverAll": 89.1
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA5",
+   "pack": "lane",
+   "window": "wide",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 19808,
+    "held_px": 36292,
+    "times": 1.83,
+    "between": 26369,
+    "asBuilt": 64.8,
+    "asBuiltPixelForPixel": 16834,
+    "thinned": 16.5,
+    "noMark": 18.7,
+    "keptUnderIce": 19.4,
+    "keptOverAll": 70.2
+   },
+   "built": {
+    "free_px": 19808,
+    "held_px": 36236,
+    "times": 1.83,
+    "between": 26369,
+    "asBuilt": 64.9,
+    "asBuiltPixelForPixel": 16849,
+    "thinned": 16.3,
+    "noMark": 18.8,
+    "keptUnderIce": 19.4,
+    "keptOverAll": 70.6
+   },
+   "held": {
+    "free_px": 19808,
+    "held_px": 31576,
+    "times": 1.59,
+    "between": 26369,
+    "asBuilt": 74.8,
+    "asBuiltPixelForPixel": 18348,
+    "thinned": 14.4,
+    "noMark": 10.8,
+    "keptUnderIce": 19.4,
+    "keptOverAll": 78.4
+   },
+   "glass": {
+    "free_px": 19808,
+    "held_px": 27203,
+    "times": 1.37,
+    "between": 26369,
+    "asBuilt": 83.6,
+    "asBuiltPixelForPixel": 20991,
+    "thinned": 15.3,
+    "noMark": 1.1,
+    "keptUnderIce": 40.6,
+    "keptOverAll": 89.2
+   },
+   "checkOff": 0.1999999999999993
+  },
+  {
+   "land": "LA2",
+   "pack": "ring",
+   "window": "wide",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 17650,
+    "held_px": 35817,
+    "times": 2.03,
+    "between": 34948,
+    "asBuilt": 60.1,
+    "asBuiltPixelForPixel": 20317,
+    "thinned": 16.6,
+    "noMark": 23.4,
+    "keptUnderIce": 17.0,
+    "keptOverAll": 66.8
+   },
+   "built": {
+    "free_px": 17650,
+    "held_px": 35789,
+    "times": 2.03,
+    "between": 34948,
+    "asBuilt": 60.1,
+    "asBuiltPixelForPixel": 20356,
+    "thinned": 16.6,
+    "noMark": 23.3,
+    "keptUnderIce": 17.0,
+    "keptOverAll": 67.0
+   },
+   "held": {
+    "free_px": 17650,
+    "held_px": 31236,
+    "times": 1.77,
+    "between": 34948,
+    "asBuilt": 69.5,
+    "asBuiltPixelForPixel": 21477,
+    "thinned": 24.4,
+    "noMark": 6.0,
+    "keptUnderIce": 20.4,
+    "keptOverAll": 75.8
+   },
+   "glass": {
+    "free_px": 17650,
+    "held_px": 26681,
+    "times": 1.51,
+    "between": 34948,
+    "asBuilt": 79.1,
+    "asBuiltPixelForPixel": 25664,
+    "thinned": 18.1,
+    "noMark": 2.8,
+    "keptUnderIce": 39.5,
+    "keptOverAll": 87.2
+   },
+   "checkOff": 0.09999999999999787
+  },
+  {
+   "land": "LA2",
+   "pack": "lane",
+   "window": "wide",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 17646,
+    "held_px": 35806,
+    "times": 2.03,
+    "between": 27419,
+    "asBuilt": 62.9,
+    "asBuiltPixelForPixel": 16737,
+    "thinned": 16.7,
+    "noMark": 20.4,
+    "keptUnderIce": 18.1,
+    "keptOverAll": 68.9
+   },
+   "built": {
+    "free_px": 17646,
+    "held_px": 35753,
+    "times": 2.03,
+    "between": 27419,
+    "asBuilt": 62.9,
+    "asBuiltPixelForPixel": 16742,
+    "thinned": 16.6,
+    "noMark": 20.5,
+    "keptUnderIce": 18.0,
+    "keptOverAll": 68.9
+   },
+   "held": {
+    "free_px": 17646,
+    "held_px": 31231,
+    "times": 1.77,
+    "between": 27419,
+    "asBuilt": 72.2,
+    "asBuiltPixelForPixel": 17560,
+    "thinned": 23.0,
+    "noMark": 4.7,
+    "keptUnderIce": 20.4,
+    "keptOverAll": 76.7
+   },
+   "glass": {
+    "free_px": 17646,
+    "held_px": 26741,
+    "times": 1.52,
+    "between": 27419,
+    "asBuilt": 81.0,
+    "asBuiltPixelForPixel": 20734,
+    "thinned": 17.2,
+    "noMark": 1.9,
+    "keptUnderIce": 40.4,
+    "keptOverAll": 87.8
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA5",
+   "pack": "ring",
+   "window": "wide",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 19775,
+    "held_px": 36311,
+    "times": 1.84,
+    "between": 33486,
+    "asBuilt": 62.1,
+    "asBuiltPixelForPixel": 20482,
+    "thinned": 16.5,
+    "noMark": 21.4,
+    "keptUnderIce": 18.0,
+    "keptOverAll": 69.4
+   },
+   "built": {
+    "free_px": 19775,
+    "held_px": 36282,
+    "times": 1.83,
+    "between": 33486,
+    "asBuilt": 62.2,
+    "asBuiltPixelForPixel": 20512,
+    "thinned": 16.4,
+    "noMark": 21.3,
+    "keptUnderIce": 18.0,
+    "keptOverAll": 69.5
+   },
+   "held": {
+    "free_px": 19775,
+    "held_px": 31569,
+    "times": 1.6,
+    "between": 33486,
+    "asBuilt": 72.4,
+    "asBuiltPixelForPixel": 22378,
+    "thinned": 23.2,
+    "noMark": 4.4,
+    "keptUnderIce": 19.2,
+    "keptOverAll": 77.8
+   },
+   "glass": {
+    "free_px": 19775,
+    "held_px": 27217,
+    "times": 1.38,
+    "between": 33486,
+    "asBuilt": 81.8,
+    "asBuiltPixelForPixel": 25930,
+    "thinned": 16.4,
+    "noMark": 1.8,
+    "keptUnderIce": 40.0,
+    "keptOverAll": 88.9
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA5",
+   "pack": "lane",
+   "window": "wide",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 19808,
+    "held_px": 36292,
+    "times": 1.83,
+    "between": 26369,
+    "asBuilt": 64.8,
+    "asBuiltPixelForPixel": 16831,
+    "thinned": 16.6,
+    "noMark": 18.6,
+    "keptUnderIce": 18.9,
+    "keptOverAll": 71.3
+   },
+   "built": {
+    "free_px": 19808,
+    "held_px": 36236,
+    "times": 1.83,
+    "between": 26369,
+    "asBuilt": 64.9,
+    "asBuiltPixelForPixel": 16847,
+    "thinned": 16.4,
+    "noMark": 18.7,
+    "keptUnderIce": 18.9,
+    "keptOverAll": 71.5
+   },
+   "held": {
+    "free_px": 19808,
+    "held_px": 31576,
+    "times": 1.59,
+    "between": 26369,
+    "asBuilt": 74.8,
+    "asBuiltPixelForPixel": 18271,
+    "thinned": 21.8,
+    "noMark": 3.3,
+    "keptUnderIce": 19.5,
+    "keptOverAll": 79.4
+   },
+   "glass": {
+    "free_px": 19808,
+    "held_px": 27203,
+    "times": 1.37,
+    "between": 26369,
+    "asBuilt": 83.6,
+    "asBuiltPixelForPixel": 20913,
+    "thinned": 15.4,
+    "noMark": 1.0,
+    "keptUnderIce": 41.1,
+    "keptOverAll": 90.0
+   },
+   "checkOff": 0.20000000000000284
+  },
+  {
+   "land": "LA2",
+   "pack": "ring",
+   "window": "wide",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 17650,
+    "held_px": 35817,
+    "times": 2.03,
+    "between": 34948,
+    "asBuilt": 60.1,
+    "asBuiltPixelForPixel": 20304,
+    "thinned": 16.8,
+    "noMark": 23.2,
+    "keptUnderIce": 16.6,
+    "keptOverAll": 66.7
+   },
+   "built": {
+    "free_px": 17650,
+    "held_px": 35789,
+    "times": 2.03,
+    "between": 34948,
+    "asBuilt": 60.1,
+    "asBuiltPixelForPixel": 20341,
+    "thinned": 16.7,
+    "noMark": 23.1,
+    "keptUnderIce": 16.7,
+    "keptOverAll": 66.8
+   },
+   "held": {
+    "free_px": 17650,
+    "held_px": 31236,
+    "times": 1.77,
+    "between": 34948,
+    "asBuilt": 69.5,
+    "asBuiltPixelForPixel": 21376,
+    "thinned": 25.4,
+    "noMark": 5.1,
+    "keptUnderIce": 20.3,
+    "keptOverAll": 75.6
+   },
+   "glass": {
+    "free_px": 17650,
+    "held_px": 26681,
+    "times": 1.51,
+    "between": 34948,
+    "asBuilt": 79.1,
+    "asBuiltPixelForPixel": 25633,
+    "thinned": 18.3,
+    "noMark": 2.7,
+    "keptUnderIce": 39.3,
+    "keptOverAll": 87.0
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA2",
+   "pack": "lane",
+   "window": "wide",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 17646,
+    "held_px": 35806,
+    "times": 2.03,
+    "between": 27419,
+    "asBuilt": 62.9,
+    "asBuiltPixelForPixel": 16730,
+    "thinned": 16.8,
+    "noMark": 20.3,
+    "keptUnderIce": 18.4,
+    "keptOverAll": 69.6
+   },
+   "built": {
+    "free_px": 17646,
+    "held_px": 35753,
+    "times": 2.03,
+    "between": 27419,
+    "asBuilt": 62.9,
+    "asBuiltPixelForPixel": 16734,
+    "thinned": 16.6,
+    "noMark": 20.4,
+    "keptUnderIce": 18.3,
+    "keptOverAll": 69.7
+   },
+   "held": {
+    "free_px": 17646,
+    "held_px": 31231,
+    "times": 1.77,
+    "between": 27419,
+    "asBuilt": 72.2,
+    "asBuiltPixelForPixel": 17515,
+    "thinned": 24.0,
+    "noMark": 3.8,
+    "keptUnderIce": 20.9,
+    "keptOverAll": 78.0
+   },
+   "glass": {
+    "free_px": 17646,
+    "held_px": 26741,
+    "times": 1.52,
+    "between": 27419,
+    "asBuilt": 81.0,
+    "asBuiltPixelForPixel": 20708,
+    "thinned": 17.2,
+    "noMark": 1.8,
+    "keptUnderIce": 41.5,
+    "keptOverAll": 88.7
+   },
+   "checkOff": 0.1999999999999993
+  },
+  {
+   "land": "LA5",
+   "pack": "ring",
+   "window": "phoneUpright",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 28733,
+    "held_px": 52106,
+    "times": 1.81,
+    "between": 48550,
+    "asBuilt": 63.5,
+    "asBuiltPixelForPixel": 30420,
+    "thinned": 16.6,
+    "noMark": 19.8,
+    "keptUnderIce": 19.4,
+    "keptOverAll": 70.6
+   },
+   "built": {
+    "free_px": 28733,
+    "held_px": 52082,
+    "times": 1.81,
+    "between": 48550,
+    "asBuilt": 63.5,
+    "asBuiltPixelForPixel": 30429,
+    "thinned": 16.6,
+    "noMark": 19.8,
+    "keptUnderIce": 19.4,
+    "keptOverAll": 70.7
+   },
+   "held": {
+    "free_px": 28733,
+    "held_px": 46008,
+    "times": 1.6,
+    "between": 48550,
+    "asBuilt": 72.3,
+    "asBuiltPixelForPixel": 32482,
+    "thinned": 16.4,
+    "noMark": 11.3,
+    "keptUnderIce": 19.2,
+    "keptOverAll": 78.1
+   },
+   "glass": {
+    "free_px": 28733,
+    "held_px": 39715,
+    "times": 1.38,
+    "between": 48550,
+    "asBuilt": 81.7,
+    "asBuiltPixelForPixel": 37698,
+    "thinned": 16.2,
+    "noMark": 2.2,
+    "keptUnderIce": 40.1,
+    "keptOverAll": 89.2
+   },
+   "checkOff": 0.0
+  },
+  {
+   "land": "LA5",
+   "pack": "lane",
+   "window": "phoneUpright",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 28723,
+    "held_px": 51998,
+    "times": 1.81,
+    "between": 38567,
+    "asBuilt": 66.5,
+    "asBuiltPixelForPixel": 25317,
+    "thinned": 16.3,
+    "noMark": 17.2,
+    "keptUnderIce": 20.3,
+    "keptOverAll": 71.4
+   },
+   "built": {
+    "free_px": 28723,
+    "held_px": 51979,
+    "times": 1.81,
+    "between": 38567,
+    "asBuilt": 66.5,
+    "asBuiltPixelForPixel": 25313,
+    "thinned": 16.2,
+    "noMark": 17.3,
+    "keptUnderIce": 20.2,
+    "keptOverAll": 71.5
+   },
+   "held": {
+    "free_px": 28723,
+    "held_px": 45946,
+    "times": 1.6,
+    "between": 38567,
+    "asBuilt": 75.1,
+    "asBuiltPixelForPixel": 26994,
+    "thinned": 14.2,
+    "noMark": 10.7,
+    "keptUnderIce": 19.1,
+    "keptOverAll": 78.1
+   },
+   "glass": {
+    "free_px": 28723,
+    "held_px": 39625,
+    "times": 1.38,
+    "between": 38567,
+    "asBuilt": 83.6,
+    "asBuiltPixelForPixel": 30768,
+    "thinned": 15.3,
+    "noMark": 1.2,
+    "keptUnderIce": 40.0,
+    "keptOverAll": 88.7
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA2",
+   "pack": "ring",
+   "window": "phoneUpright",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 25627,
+    "held_px": 51393,
+    "times": 2.01,
+    "between": 50738,
+    "asBuilt": 61.5,
+    "asBuiltPixelForPixel": 30225,
+    "thinned": 16.9,
+    "noMark": 21.7,
+    "keptUnderIce": 18.0,
+    "keptOverAll": 68.4
+   },
+   "built": {
+    "free_px": 25627,
+    "held_px": 51372,
+    "times": 2.0,
+    "between": 50738,
+    "asBuilt": 61.4,
+    "asBuiltPixelForPixel": 30233,
+    "thinned": 16.9,
+    "noMark": 21.7,
+    "keptUnderIce": 17.9,
+    "keptOverAll": 68.2
+   },
+   "held": {
+    "free_px": 25627,
+    "held_px": 45616,
+    "times": 1.78,
+    "between": 50738,
+    "asBuilt": 69.4,
+    "asBuiltPixelForPixel": 31130,
+    "thinned": 24.5,
+    "noMark": 6.1,
+    "keptUnderIce": 20.2,
+    "keptOverAll": 75.6
+   },
+   "glass": {
+    "free_px": 25627,
+    "held_px": 38991,
+    "times": 1.52,
+    "between": 50738,
+    "asBuilt": 79.0,
+    "asBuiltPixelForPixel": 37305,
+    "thinned": 18.1,
+    "noMark": 2.9,
+    "keptUnderIce": 39.1,
+    "keptOverAll": 87.0
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA2",
+   "pack": "lane",
+   "window": "phoneUpright",
+   "marks": "tell",
+   "marksOwn": {
+    "free_px": 25599,
+    "held_px": 51321,
+    "times": 2.0,
+    "between": 40226,
+    "asBuilt": 64.5,
+    "asBuiltPixelForPixel": 25221,
+    "thinned": 16.6,
+    "noMark": 18.9,
+    "keptUnderIce": 19.3,
+    "keptOverAll": 70.0
+   },
+   "built": {
+    "free_px": 25599,
+    "held_px": 51315,
+    "times": 2.0,
+    "between": 40226,
+    "asBuilt": 64.4,
+    "asBuiltPixelForPixel": 25206,
+    "thinned": 16.6,
+    "noMark": 19.0,
+    "keptUnderIce": 19.3,
+    "keptOverAll": 70.0
+   },
+   "held": {
+    "free_px": 25599,
+    "held_px": 45492,
+    "times": 1.78,
+    "between": 40226,
+    "asBuilt": 72.5,
+    "asBuiltPixelForPixel": 26010,
+    "thinned": 22.8,
+    "noMark": 4.7,
+    "keptUnderIce": 20.3,
+    "keptOverAll": 76.2
+   },
+   "glass": {
+    "free_px": 25599,
+    "held_px": 38910,
+    "times": 1.52,
+    "between": 40226,
+    "asBuilt": 81.1,
+    "asBuiltPixelForPixel": 30485,
+    "thinned": 17.1,
+    "noMark": 1.9,
+    "keptUnderIce": 40.1,
+    "keptOverAll": 87.1
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA5",
+   "pack": "ring",
+   "window": "phoneUpright",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 28733,
+    "held_px": 52106,
+    "times": 1.81,
+    "between": 48550,
+    "asBuilt": 63.5,
+    "asBuiltPixelForPixel": 30412,
+    "thinned": 16.8,
+    "noMark": 19.6,
+    "keptUnderIce": 19.0,
+    "keptOverAll": 70.7
+   },
+   "built": {
+    "free_px": 28733,
+    "held_px": 52082,
+    "times": 1.81,
+    "between": 48550,
+    "asBuilt": 63.5,
+    "asBuiltPixelForPixel": 30420,
+    "thinned": 16.8,
+    "noMark": 19.6,
+    "keptUnderIce": 19.1,
+    "keptOverAll": 70.7
+   },
+   "held": {
+    "free_px": 28733,
+    "held_px": 46008,
+    "times": 1.6,
+    "between": 48550,
+    "asBuilt": 72.3,
+    "asBuiltPixelForPixel": 32402,
+    "thinned": 22.9,
+    "noMark": 4.8,
+    "keptUnderIce": 19.1,
+    "keptOverAll": 77.7
+   },
+   "glass": {
+    "free_px": 28733,
+    "held_px": 39715,
+    "times": 1.38,
+    "between": 48550,
+    "asBuilt": 81.7,
+    "asBuiltPixelForPixel": 37599,
+    "thinned": 16.5,
+    "noMark": 1.8,
+    "keptUnderIce": 39.8,
+    "keptOverAll": 88.9
+   },
+   "checkOff": 0.0
+  },
+  {
+   "land": "LA5",
+   "pack": "lane",
+   "window": "phoneUpright",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 28723,
+    "held_px": 51998,
+    "times": 1.81,
+    "between": 38567,
+    "asBuilt": 66.5,
+    "asBuiltPixelForPixel": 25314,
+    "thinned": 16.3,
+    "noMark": 17.1,
+    "keptUnderIce": 19.8,
+    "keptOverAll": 72.7
+   },
+   "built": {
+    "free_px": 28723,
+    "held_px": 51979,
+    "times": 1.81,
+    "between": 38567,
+    "asBuilt": 66.5,
+    "asBuiltPixelForPixel": 25313,
+    "thinned": 16.3,
+    "noMark": 17.3,
+    "keptUnderIce": 19.7,
+    "keptOverAll": 72.9
+   },
+   "held": {
+    "free_px": 28723,
+    "held_px": 45946,
+    "times": 1.6,
+    "between": 38567,
+    "asBuilt": 75.1,
+    "asBuiltPixelForPixel": 26881,
+    "thinned": 21.3,
+    "noMark": 3.6,
+    "keptUnderIce": 19.3,
+    "keptOverAll": 79.5
+   },
+   "glass": {
+    "free_px": 28723,
+    "held_px": 39625,
+    "times": 1.38,
+    "between": 38567,
+    "asBuilt": 83.6,
+    "asBuiltPixelForPixel": 30626,
+    "thinned": 15.4,
+    "noMark": 1.0,
+    "keptUnderIce": 40.6,
+    "keptOverAll": 89.8
+   },
+   "checkOff": 0.1999999999999993
+  },
+  {
+   "land": "LA2",
+   "pack": "ring",
+   "window": "phoneUpright",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 25627,
+    "held_px": 51393,
+    "times": 2.01,
+    "between": 50738,
+    "asBuilt": 61.5,
+    "asBuiltPixelForPixel": 30207,
+    "thinned": 17.0,
+    "noMark": 21.5,
+    "keptUnderIce": 17.8,
+    "keptOverAll": 68.4
+   },
+   "built": {
+    "free_px": 25627,
+    "held_px": 51372,
+    "times": 2.0,
+    "between": 50738,
+    "asBuilt": 61.4,
+    "asBuiltPixelForPixel": 30213,
+    "thinned": 17.1,
+    "noMark": 21.5,
+    "keptUnderIce": 17.8,
+    "keptOverAll": 68.3
+   },
+   "held": {
+    "free_px": 25627,
+    "held_px": 45616,
+    "times": 1.78,
+    "between": 50738,
+    "asBuilt": 69.4,
+    "asBuiltPixelForPixel": 31008,
+    "thinned": 25.3,
+    "noMark": 5.2,
+    "keptUnderIce": 20.3,
+    "keptOverAll": 75.3
+   },
+   "glass": {
+    "free_px": 25627,
+    "held_px": 38991,
+    "times": 1.52,
+    "between": 50738,
+    "asBuilt": 79.0,
+    "asBuiltPixelForPixel": 37275,
+    "thinned": 18.2,
+    "noMark": 2.8,
+    "keptUnderIce": 39.0,
+    "keptOverAll": 86.8
+   },
+   "checkOff": 0.10000000000000142
+  },
+  {
+   "land": "LA2",
+   "pack": "lane",
+   "window": "phoneUpright",
+   "marks": "live",
+   "marksOwn": {
+    "free_px": 25599,
+    "held_px": 51321,
+    "times": 2.0,
+    "between": 40226,
+    "asBuilt": 64.5,
+    "asBuiltPixelForPixel": 25220,
+    "thinned": 16.7,
+    "noMark": 18.9,
+    "keptUnderIce": 19.2,
+    "keptOverAll": 71.0
+   },
+   "built": {
+    "free_px": 25599,
+    "held_px": 51315,
+    "times": 2.0,
+    "between": 40226,
+    "asBuilt": 64.4,
+    "asBuiltPixelForPixel": 25207,
+    "thinned": 16.6,
+    "noMark": 19.0,
+    "keptUnderIce": 19.2,
+    "keptOverAll": 71.1
+   },
+   "held": {
+    "free_px": 25599,
+    "held_px": 45492,
+    "times": 1.78,
+    "between": 40226,
+    "asBuilt": 72.5,
+    "asBuiltPixelForPixel": 25957,
+    "thinned": 23.4,
+    "noMark": 4.1,
+    "keptUnderIce": 20.8,
+    "keptOverAll": 77.8
+   },
+   "glass": {
+    "free_px": 25599,
+    "held_px": 38910,
+    "times": 1.52,
+    "between": 40226,
+    "asBuilt": 81.1,
+    "asBuiltPixelForPixel": 30450,
+    "thinned": 17.1,
+    "noMark": 1.8,
+    "keptUnderIce": 41.1,
+    "keptOverAll": 88.4
+   },
+   "checkOff": 0.10000000000000142
+  }
+ ],
+ "checkWorst": 0.20000000000000284,
+ "spans": {
+  "marksOwn": {
+   "asBuilt": [
+    60.1,
+    66.5
+   ],
+   "thinned": [
+    16.3,
+    17.0
+   ],
+   "noMark": [
+    17.1,
+    23.4
+   ],
+   "times": [
+    1.81,
+    2.03
+   ],
+   "keptOverAll": [
+    66.7,
+    72.7
+   ]
+  },
+  "built": {
+   "asBuilt": [
+    60.1,
+    66.5
+   ],
+   "thinned": [
+    16.2,
+    17.1
+   ],
+   "noMark": [
+    17.3,
+    23.3
+   ],
+   "times": [
+    1.81,
+    2.03
+   ],
+   "keptOverAll": [
+    66.8,
+    72.9
+   ]
+  },
+  "held": {
+   "asBuilt": [
+    69.4,
+    75.1
+   ],
+   "thinned": [
+    14.2,
+    25.4
+   ],
+   "noMark": [
+    3.3,
+    11.4
+   ],
+   "times": [
+    1.59,
+    1.78
+   ],
+   "keptOverAll": [
+    75.3,
+    79.5
+   ]
+  },
+  "glass": {
+   "asBuilt": [
+    79.0,
+    83.6
+   ],
+   "thinned": [
+    15.3,
+    18.3
+   ],
+   "noMark": [
+    1.0,
+    2.9
+   ],
+   "times": [
+    1.37,
+    1.52
+   ],
+   "keptOverAll": [
+    86.8,
+    90.0
+   ]
+  }
+ },
+ "pairs": 24
+}

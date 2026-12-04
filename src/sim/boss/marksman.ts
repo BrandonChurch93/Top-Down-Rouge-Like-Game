@@ -1103,16 +1103,31 @@ export function marksman(frame: Frame, signs: readonly Signature<MarksmanSeams>[
       seamsFor(state)?.ended?.(state, ctx, fight, body, 'rose');
     },
 
-    /** The Marksman dies: its land's signature is told (ended). The role keeps nothing that outlives it. */
+    /**
+     * The Marksman dies: its land's signature is told (ended). The role keeps nothing that outlives it.
+     * Killed in a leap its signature called unseen (a tick of a status pays on her there: BUILD-57 point 3
+     * (a), state 5), she is set where she is next seen, at her leap's landing, a target again, so that her
+     * death is played and the frame lays what it pays where it is seen (BUILD-57 point 3 (d) "A BOSS'S
+     * DEATH IS SEEN WHOLE AND PAYS ONCE"; the frame's die() reads the body's place after this). The landing
+     * is the leap's own end, cut at a solid where one stood on its way (fallBack, toSolid): a place she
+     * stands on. A leap that is seen, and the tell of an unseen one, leave her where she is.
+     */
     died(state, ctx, fight, body) {
+      const own = marksmanOwn(fight);
+      // `unseen` stands from the leap's lock: through its tell she is seen, and dies where she stands.
+      if (own.unseen === true && own.phase === 'strike' && own.attack === 'fallback') {
+        body.pos.x = own.leap.x1;
+        body.pos.y = own.leap.y1;
+        seen(own, body);
+      }
       seamsFor(state)?.ended?.(state, ctx, fight, body, 'died');
     },
 
     /** A hit on the Marksman's own body goes to its signature's `hit` (beat.ts). */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const own = marksmanOwn(fight);
       if (own.phase === 'start') return;
-      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt);
+      if (body.id === fight.enemyId) bt.hit(state, ctx, fight, body, dealt, hit);
     },
   }, { fan: 'M1', burst: 'M2', fallback: 'M3', wall: 'M4' });
 }

@@ -1,5 +1,8 @@
 // The big painted bodies of LA1.1 (work/SAMPLE-MAP.md, P9): the Giant Boar Raider, the Siege-Breaker Ogre, the
-// Ironclad Captain, and the land's two further giants, the Giant Gargoyle Hound and the Giant Battering Rammer.
+// Ironclad Captain, and the land's two further giants, the Giant Gargoyle Hound and the Giant Battering Rammer;
+// land 2's three giants: the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant; land 1's
+// second named elite, the Houndmaster; and land 3's three giants: the Giant Bog Drowned, the Giant Marsh Leech and
+// the Giant Mire Troll.
 // Two doors, one list:
 //   BODIES        the lines /root/bodies_builder's `installBodies()` names after its own (src/world/bodies/index.ts);
 //   installBig()  the pack's install line (/root/sheets_builder's): names the same lines, safe to call twice,
@@ -12,8 +15,10 @@ import { CAPTAIN_PART, captainBody } from './captain';
 import { GIANT_RAMMER_PART, chargerGiantBody } from './charger';
 import type { EliteBody } from './elite';
 import { elitePainter } from './elite';
-import { GIANT_HOUND_PART, flankerGiantBody } from './flanker';
-import { GIANT_BOAR_PART, giantBody } from './giant';
+import { GIANT_HOUND_PART, GIANT_LEECH_PART, GIANT_WOLF_PART, flankerGiantBody } from './flanker';
+import { GIANT_BOAR_PART, GIANT_DROWNED_PART, GIANT_THRALL_PART, giantBody } from './giant';
+import { GIANT_TREANT_PART, GIANT_TROLL_PART, heavyGiantBody } from './heavy';
+import { HOUNDMASTER_PART, houndmasterBody } from './houndmaster';
 import { OGRE_PART, ogreBody } from './ogre';
 import type { BigBody } from './painter';
 import { bigPainter } from './painter';
@@ -52,19 +57,74 @@ function rammerOnce(): BigBody {
   return rammer;
 }
 
+/** A body made at the first asking: the data is read then and not when the file is loaded. */
+function once(make: () => BigBody): () => BigBody {
+  let body: BigBody | null = null;
+  return () => (body ??= make());
+}
+const thrallOnce = once(() => giantBody(GIANT_THRALL_PART));
+const wolfOnce = once(() => flankerGiantBody(GIANT_WOLF_PART));
+const treantOnce = once(() => heavyGiantBody(GIANT_TREANT_PART));
+const drownedOnce = once(() => giantBody(GIANT_DROWNED_PART));
+const leechOnce = once(() => flankerGiantBody(GIANT_LEECH_PART));
+const trollOnce = once(() => heavyGiantBody(GIANT_TROLL_PART));
+
+let houndmaster: EliteBody | null = null;
+function houndmasterOnce(): EliteBody {
+  houndmaster ??= houndmasterBody(HOUNDMASTER_PART);
+  return houndmaster;
+}
+
 const GIANT = partKeys(GIANT_BOAR_PART);
 const OGRE = partKeys(OGRE_PART);
 const CAPTAIN = partKeys(CAPTAIN_PART);
 const HOUND = partKeys(GIANT_HOUND_PART);
 const RAMMER = partKeys(GIANT_RAMMER_PART);
+const THRALL = partKeys(GIANT_THRALL_PART);
+const WOLF = partKeys(GIANT_WOLF_PART);
+const TREANT = partKeys(GIANT_TREANT_PART);
+const HOUNDMASTER = partKeys(HOUNDMASTER_PART);
+const DROWNED = partKeys(GIANT_DROWNED_PART);
+const LEECH = partKeys(GIANT_LEECH_PART);
+const TROLL = partKeys(GIANT_TROLL_PART);
 
-export const BODIES: readonly BodyLine[] = [
+/** Every big body that has a painter, whether a pack of the game holds its frames or not. The dev page draws from this list. */
+export const LINES: readonly BodyLine[] = [
   { pack: GIANT.pack, look: GIANT.look, form: GIANT.form, painter: (frames: FrameBook) => bigPainter(giantOnce(), frames) },
   { pack: OGRE.pack, look: OGRE.look, form: OGRE.form, painter: (frames: FrameBook) => bigPainter(ogreOnce(), frames) },
   { pack: CAPTAIN.pack, look: CAPTAIN.look, form: CAPTAIN.form, painter: (frames: FrameBook) => elitePainter(captainOnce(), frames) },
   { pack: HOUND.pack, look: HOUND.look, form: HOUND.form, painter: (frames: FrameBook) => bigPainter(houndOnce(), frames) },
   { pack: RAMMER.pack, look: RAMMER.look, form: RAMMER.form, painter: (frames: FrameBook) => bigPainter(rammerOnce(), frames) },
+  { pack: THRALL.pack, look: THRALL.look, form: THRALL.form, painter: (frames: FrameBook) => bigPainter(thrallOnce(), frames) },
+  { pack: WOLF.pack, look: WOLF.look, form: WOLF.form, painter: (frames: FrameBook) => bigPainter(wolfOnce(), frames) },
+  { pack: TREANT.pack, look: TREANT.look, form: TREANT.form, painter: (frames: FrameBook) => bigPainter(treantOnce(), frames) },
+  { pack: HOUNDMASTER.pack, look: HOUNDMASTER.look, form: HOUNDMASTER.form, painter: (frames: FrameBook) => elitePainter(houndmasterOnce(), frames) },
+  { pack: DROWNED.pack, look: DROWNED.look, form: DROWNED.form, painter: (frames: FrameBook) => bigPainter(drownedOnce(), frames) },
+  { pack: LEECH.pack, look: LEECH.look, form: LEECH.form, painter: (frames: FrameBook) => bigPainter(leechOnce(), frames) },
+  { pack: TROLL.pack, look: TROLL.look, form: TROLL.form, painter: (frames: FrameBook) => bigPainter(trollOnce(), frames) },
 ];
+
+/** A line that waits: a body whose painter stands and whose frames the pack on disk does not hold. */
+export interface WaitingLine { readonly look: string; readonly form: string; readonly why: string }
+
+/**
+ * The lines that wait for their pack. The door (src/world/index.ts, `stand`) registers every line named for a
+ * pack that stands, whether the pack holds the line's frames or not, and a painter whose frames no pack holds
+ * lays nothing (src/world/sheets/pack.ts, `lay`): the body would not be seen at play. So a body whose pack is
+ * on the game's list (src/world/sheets/packs.json) while its frames are not in that pack is named here: it is
+ * left out of BODIES and of TOPS, the scene draws its stand-in and asks no top of it, as before its painter
+ * was written. Its row leaves this list in the rev that follows the pack that holds its frames.
+ * tests/world/bodies/big/packed.test.ts reads the packs on disk and fails where a line of BODIES asks for a
+ * frame its pack does not hold. A body of a pack that is not on the list needs no row: the door never asks
+ * for that pack.
+ */
+export const WAITING: readonly WaitingLine[] = [
+  { look: HOUNDMASTER.look, form: HOUNDMASTER.form, why: 'MEASURED Dec 4, 2026, 12:04 PM MT on trial/t39 0592589f: public/assets/la1/pack.json holds no frame of body-la1-houndmaster (the sheets\' builder\'s mail of 11:54 AM MT: he is not packed in the next pack of land 1 by the lead\'s order)' },
+];
+const waits = (look: string, form: string): boolean => WAITING.some((w) => w.look === look && w.form === form);
+
+/** The lines the game names (src/world/bodies/index.ts reads this list): every line of LINES that does not wait. */
+export const BODIES: readonly BodyLine[] = LINES.filter((l) => !waits(l.look, l.form));
 
 /** A body's highest drawn top: its look, its form and the number, in L above the item's place (its ground point). */
 export interface BigTop { readonly look: string; readonly form: string; readonly topL: number }
@@ -75,6 +135,13 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
   { part: CAPTAIN_PART, keys: CAPTAIN, radiusL: () => captainOnce().radiusL },
   { part: GIANT_HOUND_PART, keys: HOUND, radiusL: () => houndOnce().radiusL },
   { part: GIANT_RAMMER_PART, keys: RAMMER, radiusL: () => rammerOnce().radiusL },
+  { part: GIANT_THRALL_PART, keys: THRALL, radiusL: () => thrallOnce().radiusL },
+  { part: GIANT_WOLF_PART, keys: WOLF, radiusL: () => wolfOnce().radiusL },
+  { part: GIANT_TREANT_PART, keys: TREANT, radiusL: () => treantOnce().radiusL },
+  { part: HOUNDMASTER_PART, keys: HOUNDMASTER, radiusL: () => houndmasterOnce().radiusL },
+  { part: GIANT_DROWNED_PART, keys: DROWNED, radiusL: () => drownedOnce().radiusL },
+  { part: GIANT_LEECH_PART, keys: LEECH, radiusL: () => leechOnce().radiusL },
+  { part: GIANT_TROLL_PART, keys: TROLL, radiusL: () => trollOnce().radiusL },
 ];
 
 /**
@@ -84,17 +151,17 @@ const TOP_LINES: readonly { part: PartName; keys: { look: string; form: string }
  * /root/bodies_builder's `bodyTopL(look, form)` (src/world/bodies/top.ts) reads these lines, so the scene asks
  * one name for every body.
  */
-export const TOPS: readonly BigTop[] = TOP_LINES.map((line) => ({ look: line.keys.look, form: line.keys.form, get topL(): number { return partTopL(line.part); } }));
+export const TOPS: readonly BigTop[] = TOP_LINES.filter((line) => !waits(line.keys.look, line.keys.form)).map((line) => ({ look: line.keys.look, form: line.keys.form, get topL(): number { return partTopL(line.part); } }));
 
 /**
  * The highest drawn top of a big body, in L above the item's place (the ground point its keys hang on): the same
  * for every pose, so a mark lifted above it lies on no raised weapon and does not hop. `size`, where given, is
  * the item's size: a body the rules made larger than its radius of the data is drawn larger by that share, and
- * so is its top. Undefined for a look and form no big body has.
+ * so is its top. Undefined for a look and form no big body has, and for a body that waits for its pack (WAITING).
  */
 export function bigTopL(look: string, form: string, size?: number): number | undefined {
   const line = TOP_LINES.find((l) => l.keys.look === look && l.keys.form === form);
-  if (!line) return undefined;
+  if (!line || waits(look, form)) return undefined;
   const radius = line.radiusL();
   const scale = size !== undefined && size > 0 && radius > 0 ? size / radius : 1;
   return partTopL(line.part) * scale;
@@ -106,10 +173,14 @@ export function installBig(): number {
   return BODIES.length;
 }
 
-export { giantBody, GIANT_BOAR_PART } from './giant';
+export { giantBody, GIANT_BOAR_PART, GIANT_THRALL_PART, GIANT_DROWNED_PART } from './giant';
 export { ogreBody, OGRE_PART } from './ogre';
 export { captainBody, CAPTAIN_PART } from './captain';
-export { flankerGiantBody, GIANT_HOUND_PART } from './flanker';
+export { houndmasterBody, HOUNDMASTER_PART } from './houndmaster';
+export { namedEliteBody } from './named';
+export type { CardPrefix } from './named';
+export { flankerGiantBody, GIANT_HOUND_PART, GIANT_WOLF_PART, GIANT_LEECH_PART } from './flanker';
+export { heavyGiantBody, GIANT_TREANT_PART, GIANT_TROLL_PART } from './heavy';
 export { chargerGiantBody, GIANT_RAMMER_PART } from './charger';
 export { elitePainter, elitePoseAt, eliteMomentOf, eliteAttackOf, eliteRingOf, eliteRingSteps } from './elite';
 export type { EliteBody, EliteClips, EliteAttack, EliteMoment, ElitePose } from './elite';

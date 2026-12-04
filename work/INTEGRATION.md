@@ -1124,3 +1124,49 @@ MEASURED:
 PICK, new in the round: `tests/sim/integration/stored-rides.test.ts`: where no stored ride is of the tree's data set the one play is skipped by name (on the head the nine are of the main before it, so it is among the 58 skipped); it runs again when the capture's builder has made them anew.
 
 NOT DONE: the nine stored rides on the head (they are of another data set there, and the loop refuses them); H13's sentence over `enemyHit` and the two comments of BUILD-55 point 5 (BUILD-53 to 56 are not on the head); R110 and R111, the rev after this one.
+
+## For the round after the larger trial, one rev more: F3's wait and a lord's gate (`agent/contract-wait`, over the round's hand-in `1a85d219`; Dec 4, 2026, 1:19 PM MT)
+
+Two words of the lead's BUILD-57 (the letter is not on the head yet: STATED from the lead's mails of 12:17, 12:24 and 12:30 PM MT), each written red first (tsc: 17 lines of the two tests before the words). Both are in `src/sim/contract/README.md` under their own headings.
+
+| Row | The word | Where | Who writes, who reads | Held by |
+|---|---|---|---|---|
+| R110 | `state.boss.regenHeld?: true`, `isRegenHeld(state)` | `types.ts` (BossFight), `state.ts` | the lords write it in the Winter Sovereign's F3 wait; the rider reads it in `rider.regen` | `tests/sim/contract/boss-regen-held.test.ts` (3) |
+| R111 | `WeaponsModule.endDots?(state, ctx, enemyId)` | `modules.ts` | the weapons fill it; the lords' frame calls it in its gate | `tests/sim/contract/weapons-end-dots.test.ts` (3) |
+
+MEASURED on `20c8e6c2` (the code of this hand-in):
+- `npx tsc --noEmit -p .` exit 0; `tests/sim/contract`, `tests/sim/loop`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`: 47 files, 441 passed, 0 failed.
+- The whole run, ALONE, niced, 12:46:37 to 1:19:16 PM MT: `npm test` exit 1; the plan-values check and tsc 0; 993 files: 992 passed, 1 failed; 14,811 tests: 14,729 passed, 5 failed, 6 expected fail, 58 skipped, 13 todo (1,951.48 s). The one red file is `tests/bots/bar-view.test.ts`, 5 of 17: the riders', red on the head itself, mended in `eeb09f67`. Beside the run: one clock read.
+- `npm run build`, 1:19:22 to 1:19:35 PM MT: exit 0; 3,649 files, 112,759,512 bytes; paths not relative 0; outside addresses 0.
+
+No PICK in this rev: where the key sits and its name are the lead's order to the contract; the call's shape is its asker's row.
+
+NOT MEASURED: the nine stored rides on this tree (they are of another data set on the head). Neither word is written or called by any module yet: no ride can move by this rev alone.
+
+NOT DONE, the rev after: R113 (`enemyHit`'s `from`), the doc lines of `src/contracts/world.ts` for R106 and R105, `flies` on Enemy (the scene's row for BUILD-57 9 (e)); H13's sentence and BUILD-55 point 5's two comments.
+
+## One rev more over F3's wait: the place a foe's blow came from, and three doc lines (`agent/contract-hit-from`, over `1b83ee76`; Dec 4, 2026, 1:57 PM MT)
+
+The lead's order of 1:09 PM MT and its lending of `src/contracts/world.ts` by name at 1:14 PM MT. Red first: the first commit of this branch is the test alone (tsc: 6 lines of it before the word).
+
+| Row | What | Where | Who writes, who reads | Held by |
+|---|---|---|---|---|
+| R113 | `from?: Vec` on the event `enemyHit`: on a hit with `source: 'enemy'` alone, the place the blow came from; absent else | `src/sim/contract/events.ts` | whoever lands the hit (the enemies, the boss) fills it; the scene turns the spark by it | `tests/sim/contract/enemy-hit-from.test.ts` (2) |
+| R106 | doc: `bounds` stands on the ground's item and on a gate's too | `src/contracts/world.ts` | the scene writes; the floors' painter reads | the scene's `tests/scenes/level/ground-bounds.test.ts` (its `e450684b`, not on this tree) |
+| R105 | doc: a dead body's item keeps `stunned` where the body showed 'frozen' at its last living tick | `src/contracts/world.ts` | the scene writes; the bodies' painter reads | the scene's `tests/scenes/level/dead-frozen.test.ts` (the same) |
+| BUILD-57 9 (e) | a flier: NO NEW WORD. `Enemy.pose === 'air'` stands since contract 3 (E3) | `types.ts` (EnemyPose); the head of `solids.ts` brought in line | the body's owner writes; the scene reads | the standing tests of the pose |
+
+MEASURED on `e05bf756` (the code of this hand-in):
+- `npx tsc --noEmit -p .` exit 0; `tests/sim/contract`, `tests/sim/loop`, `tests/engine-math.test.ts`, `tests/no-clock.test.ts`: 48 files, 443 passed, 0 failed (on the tree before the last comment lines; the whole run below is on the sha).
+- The whole run, ALONE, niced, 1:23:55 to 1:56:23 PM MT: `npm test` exit 1; the plan-values check and tsc 0; 994 files: 993 passed, 1 failed; 14,813 tests: 14,731 passed, 5 failed, 6 expected fail, 58 skipped, 13 todo (1,941.00 s). The one red file is `tests/bots/bar-view.test.ts` (5 of 17), the riders', mended in `eeb09f67`, which this base does not hold. Beside it: two clock reads and one read of the log's tail.
+- `npm run build`, 1:56:29 to 1:56:41 PM MT: exit 0; 3,649 files, 112,759,512 bytes; paths not relative in `index.html` 0; outside addresses in the `.js`, `.html`, `.css` and `.json` files 0 (the font's licence text `dist/assets/ui/fonts/OFL.txt` names two and loads nothing).
+
+A PICK ended, none made: the comment at the head of `src/sim/contract/solids.ts` said as a PICK of contract 2 that no flag for a flier is on a body; E3 gave the word, so the mark is taken away. `work/PICKS.md` (the lead's) lists it at l.397 still, and the lines of the two marks under it in that file move by three.
+
+FAULTS found, not the contract's to mend:
+- No line of `src/sim/boss` writes `Enemy.pose` on a body: a boss aloft (the Skylord, `own.air` in its bag) does not say 'air', though E3's words name "a boss aloft".
+- No sender fills `enemyHit.from` yet (the enemies' `damage` and its sender for a body that hurt another; `boss.damage`): until one does, the scene's `NO_BLOW_ANGLE` stands.
+
+NOT MEASURED: the nine stored rides on this tree (another data set on the head). No ride can move by this rev: one optional key no module writes, and comments.
+
+NOT DONE: H13's sentence over `enemyHit` and BUILD-55 point 5's two comments, the plan lines of BUILD-53 to 58 in the docs of R97, R110 and R111 (the letters are not on this base).

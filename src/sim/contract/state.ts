@@ -112,6 +112,15 @@ export function setFaceTold(state: State, side?: 1 | -1): void {
 }
 
 /**
+ * R110 (types.ts, BossFight.regenHeld): true while the knight's health does not mend by time: a fight
+ * stands and carries the key. The one question of rider.regen; false with no fight and with a fight that
+ * carries none. It reads only.
+ */
+export function isRegenHeld(state: State): boolean {
+  return state.boss !== null && state.boss.regenHeld === true;
+}
+
+/**
  * R96 (types.ts, ViewSize.hudTray): the foot of what hangs from the window's top over the field, in L at
  * 1.00x, measured from the window's top: the tray's foot where the window has a tray that hangs lower than
  * its top strip, else the strip's foot (base.hudTop; 0 with no strip). It reads state.view.base alone (the

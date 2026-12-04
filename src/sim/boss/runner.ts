@@ -52,8 +52,8 @@ import type { AnyShape, BossFight, Ctx, DamageClass, Enemy, Shape, SimData, Stat
 import { beats, beatsOwn } from './beat';
 import type { BeatSeams, BeatsOwn } from './beat';
 import { rad } from './kit';
-import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
-import type { Flight, Frame, LoopOwn, Role, RoleKit, Round, Signature } from './role';
+import { angleTo, dist, fleeStep, flownPart, footingOf, freeSpot, held, holdOnGround, laneBox, laneTold, layOwn, leadingBand, lingering, noRound, ownOf, rideGoal, rideToward, seamsOf, setOpen, stepBody, strongerForm, tellSeconds, toFirstWall, toRingWall, toSolid, unitOf, stamped } from './role';
+import type { Flight, Footing, Frame, LoopOwn, Ring, Role, RoleKit, Round, Signature } from './role';
 
 /** The key of fight.own this role keeps its state under. */
 export const RUNNER_KEY = 'runner';
@@ -160,6 +160,32 @@ function ofLandCard(data: SimData, land: number, ending: string): number {
  */
 export function runnerGates(open: 'top' | 'bottom' | null = null): { dir: number; open: boolean }[] {
   return [{ dir: -TAU / 4 + 0, open: open === 'top' }, { dir: TAU / 4, open: open === 'bottom' }];
+}
+
+/**
+ * The two gates' points on the ring's wall (l.540): the top of the screen is where y is least. These are
+ * the very places the Runner's own state holds as its gate.
+ */
+export function runnerGatePoints(ring: Ring): { top: Vec; bottom: Vec } {
+  return { top: { x: ring.x, y: ring.y - ring.r }, bottom: { x: ring.x, y: ring.y + ring.r } };
+}
+
+/** The place a body of radius `r` stands on when it touches the ring's wall at a gate's point: the point drawn in by `r`. */
+function gateStand(ring: Ring, r: number, gate: Vec): Vec {
+  const out = ring.r - r;
+  return { x: ring.x + ((gate.x - ring.x) / ring.r) * out, y: ring.y + ((gate.y - ring.y) / ring.r) * out };
+}
+
+/**
+ * Where a Runner of radius `r` passes the ring's wall at a gate (l.542, l.543): the place its ride for the
+ * gate heads for and is through on. `gate` is the gate's point on the wall (`runnerGatePoints`); `from`,
+ * where the body stands: with it a place that body cannot come to is passed over for the nearest it can.
+ * On a ground with no prop and no wall of a map it is the gate's point drawn in by `r`; else the nearest
+ * free place to that (role.ts, `rideGoal`, `freeSpot`). The ride itself heads for this place by the same
+ * reckoning (`rideToward` calls `rideGoal`), so a lock that keeps this place free keeps the gate open.
+ */
+export function runnerLeaves(g: Footing, ring: Ring, r: number, gate: Vec, from?: Vec): Vec {
+  return rideGoal(g, ring, r, gateStand(ring, r, gate), from);
 }
 
 /**
@@ -876,8 +902,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const tick = state.clock.tick;
     const rider = state.rider.pos;
     // The top of the screen is where y is least.
-    const top = { x: ring.x, y: ring.y - ring.r };
-    const bottom = { x: ring.x, y: ring.y + ring.r };
+    const { top, bottom } = runnerGatePoints(ring);
     own.gate = dist(bottom, rider) > dist(top, rider) ? bottom : top;
     if (fight.open) setOpen(state, ctx, fight, false, tick);
     own.attack = '';
@@ -1043,21 +1068,24 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
     const pace = seamsFor(state)?.pace?.(state, ctx, fight, body) ?? own.pace;
     const stride = ((pace ?? (own.burstLeft > 0 ? kit.sprintLs : kit.runLs)) * body.slowMult) / ctx.data.stepHz;
     if (own.phase === 'gate' && own.gate) {
-      // It rides for the gate (l.542) and is through it when its body stands at the wall there.
+      // It rides for the gate (l.542) and is through it when its body stands at the wall there: where a
+      // prop leaves it no room there, at the nearest free place to its gate that it can come to (role.ts,
+      // freeSpot, nearestFree, reachOf; tests/sim/boss/runner-gate-prop.test.ts).
       /**
        * PICK (l.542 "If its way to the gate is blocked by a solid block, it steers round it along the wall"
        * names no rule of the steering): it rounds the block as every ground body does (ENEMIES-behaviours.md
        * l.25: along the block's own edge, on its nearer free side, until its way to the gate opens), and
        * where the ring's wall shuts that side it takes the other. The other reading, a ride along the ring's
        * wall to the gate, is not built: a prop may stand way_out_clear_L from that wall, which is less than
-       * the boar is wide.
+       * the boar is wide. It keeps to the block's edge itself (rideToward, `hug`): MEASURED in THE FINE
+       * SWEEP of tests/sim/boss/runner-gate-prop.test.ts, a feeler's length off a long prop the ring's wall
+       * held it on the prop's open side, it took that side for shut and stood for ever on the other.
        */
-      const out = ring.r - body.radius;
-      const at = { x: ring.x + ((own.gate.x - ring.x) / ring.r) * out, y: ring.y + ((own.gate.y - ring.y) / ring.r) * out };
+      const at = gateStand(ring, body.radius, own.gate);
       const stood = { x: body.pos.x, y: body.pos.y };
       const footing = footingOf(state);
       const straight = angleTo(stood, at, own.head);
-      const through = rideToward(footing, ring, body, at, stride, own.round);
+      const through = rideToward(footing, ring, body, at, stride, own.round, true);
       // It heads the way it rode: straight for the gate where no prop is about.
       own.head = (footing.solids.length === 0 ? straight : angleTo(stood, body.pos, straight)) + 0;
       if (through) {
@@ -1242,7 +1270,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
      * behind it" (runner.spill_every_share), the land's own pouches and coins (LR91). The fifths are counted
      * as whole parts of its health, so that no rounding of the share loses one.
      */
-    hit(state, ctx, fight, body, dealt) {
+    hit(state, ctx, fight, body, dealt, hit) {
       const kit = kitFor(state, ctx);
       const own = runnerOwn(fight);
       if (body.id !== fight.enemyId) return;
@@ -1253,7 +1281,7 @@ export function runner(frame: Frame, signs: readonly Signature<RunnerSeams>[] = 
         spill(state, ctx, fight, body, kit.spill.pouches, kit.spill.coins);
       }
       // The land's signature hears every hit that leaves it alive (beat.ts).
-      if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt);
+      if (own.phase !== 'start' && own.phase !== 'gone') bt.hit(state, ctx, fight, body, dealt, hit);
     },
   }, { caltrop: 'R1', flick: 'R2', gore: 'R3', cart: 'R4' });
 }

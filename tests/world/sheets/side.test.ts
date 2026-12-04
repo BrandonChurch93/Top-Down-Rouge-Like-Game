@@ -5,7 +5,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { entered, install, lookFor } from '../../../src/world/index';
+import { SHARED, entered, install, lookFor } from '../../../src/world/index';
 import { PACKS, deviceSide, holdSide, loadPack } from '../../../src/world/sheets/load';
 import { overSide, type PackJson } from '../../../src/world/sheets/pack';
 import { MAX_SIDE, ROOT } from '../../../pipeline/art/pack.mjs';
@@ -25,6 +25,12 @@ const packs = PACKS.filter((p) => existsSync(join(ROOT, 'public/assets', p, 'pac
 const longest = (json: PackJson): number => Math.max(...json.sheets.flatMap((s) => [s.width, s.height]));
 /** The pack of the game with the longest sheet: the one a small device refuses first. */
 const big = [...packs].sort((a, b) => longest(b) - longest(a))[0]!;
+/**
+ * The land's pack with the longest sheet, for the door. Since the round of Dec 4, 2026, 2:16 PM MT (t41) the
+ * shared pack's sheet is as long as a land's (4096 px), and the door of a site is entered by a land, never by
+ * the shared pack: the test of the door names a land's pack, and expects of it what it expected before.
+ */
+const bigLand = [...packs].filter((p) => p.pack !== SHARED).sort((a, b) => longest(b) - longest(a))[0]!;
 
 /** A page whose WebGL 2 answers `most` for MAX_TEXTURE_SIZE; `asked` counts the contexts made, `lost` those let go. */
 function page(most: number) {
@@ -101,18 +107,18 @@ describe('the device\'s largest picture', () => {
   });
 
   it('leaves the door on its stand-ins, with the fault kept by the pack\'s name', async () => {
-    page(longest(big) - 1);
+    page(longest(bigLand) - 1);
     const asked = site();
     // the door of a site that holds that pack alone: the shared pack is not asked for
-    const world = install('/here/', [big.pack]);
+    const world = install('/here/', [bigLand.pack]);
     await expect(world.ready).resolves.toBe(false);
-    await expect(world.enter(big.pack.toUpperCase())).resolves.toBe(false);
+    await expect(world.enter(bigLand.pack.toUpperCase())).resolves.toBe(false);
     expect(world.faults()).toHaveLength(1);
-    expect(world.faults()[0]!.startsWith(`${big.pack}: The pack ${big.pack} was not loaded`)).toBe(true);
-    expect(entered(big.pack)).toBe(false);
-    expect(lookFor('ground', big.pack.toUpperCase(), '')).toBeNull();
-    expect(asked).toEqual([`/here/${big.pack}/pack.json`]);
-    world.leave(big.pack.toUpperCase());
+    expect(world.faults()[0]!.startsWith(`${bigLand.pack}: The pack ${bigLand.pack} was not loaded`)).toBe(true);
+    expect(entered(bigLand.pack)).toBe(false);
+    expect(lookFor('ground', bigLand.pack.toUpperCase(), '')).toBeNull();
+    expect(asked).toEqual([`/here/${bigLand.pack}/pack.json`]);
+    world.leave(bigLand.pack.toUpperCase());
   });
 
   it('can be held to a side by a test and a dev page, and asked anew after', () => {

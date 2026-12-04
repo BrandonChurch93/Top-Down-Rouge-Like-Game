@@ -10,7 +10,7 @@ import type { Enemy, Hazard, SimEvent, State } from '../../../src/sim/contract/i
 import type { DrawItem, ItemKind } from '../../../src/scenes/level/kinds';
 import type { WorldPainter } from '../../../src/contracts/world';
 import { demoScene } from '../../../src/scenes/level/dev/demo-state';
-import { FLAG, FLASHING_WORDS, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, MARK_OVERLAP_PAINT, veteranFromLevel, isKnight } from '../../../src/scenes/level/kinds';
+import { FLAG, FLASHING_WORDS, ITEM_KINDS, LORD_ROLE, MARK_DRAW_ORDER, MARK_OVERLAP_PAINT, STATUS_FROZEN, veteranFromLevel, isKnight } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
 import { ANY, register, unregister } from '../../../src/world/index';
 import { PHASE_1_WINDOWS, aspectOf, copy, windowPx } from './run';
@@ -297,7 +297,8 @@ describe('SCENE 18: what a painter of the marks and of the bodies is handed', ()
     delete fight.pose;
     delete fight.enemyIds;
     // (A weapon's shape says its own phase and ticks by the same names: weapon-shapes.test.ts.)
-    for (const it of model.list(state, 0)) if (it.kind !== 'shape') expect([it.kind, it.state, it.stateSince, it.until, it.card]).toEqual([it.kind, undefined, undefined, undefined, undefined]);
+    // (And the ice of a held body says when its hold began and ends: R104, ice-of-a-body.test.ts.)
+    for (const it of model.list(state, 0)) if (it.kind !== 'shape' && !(it.kind === 'status' && it.look === STATUS_FROZEN)) expect([it.kind, it.state, it.stateSince, it.until, it.card]).toEqual([it.kind, undefined, undefined, undefined, undefined]);
     // A body's own act: its four words, as the rules write them.
     const tick = state.clock.tick;
     const span = ticksOf(settingNumber('arrival_grace_s'));

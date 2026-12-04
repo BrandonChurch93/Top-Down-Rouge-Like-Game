@@ -32,8 +32,10 @@ import { createLevelScene } from '../../../scenes/level/index';
 import type { LevelView } from '../../../scenes/level/view';
 import type { WorldItem, WorldPainter, WorldSink } from '../../../contracts/world';
 import { paintFloors } from '../../floors/index';
+import { bodyTopL } from '../top';
 import type { FrameBook } from '../regular';
 import { catalogue, enemyAttackNumber } from '../../../data/index';
+import type { EnemyAttackCard } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
 import { ANY, enter, entered, frame, frameInfo, lookFor, register, unregister } from '../../index';
 import { installField, installMarks } from '../../marks/index';
@@ -42,11 +44,12 @@ import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter } from '../regular';
-import { edgeAndShadow, eliteRim, iceBlock, lineNumber, veteranRing } from '../plan';
+import { cardCooldownS, edgeAndShadow, eliteRim, iceBlock, lineNumber, veteranRing } from '../plan';
 import { FLAG } from '../../index';
 import { mixRgb } from '../colour';
-import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf, iceVeil, icedBox, layIce } from '../ice';
+import { FROZEN_ITEM, GLASS, ICE, frozenMark, frozenMarkOf, glassStands, iceLeanOf, iceVeil, icedBox, layIce } from '../ice';
 import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
+import { HELD_ICE, PAINTED_ICE, layHeld, layPainted, loadPaintedIce, pieceTexture } from './ice-painted';
 import { BODIES as BIG_LINES } from '../big/index';
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
@@ -55,6 +58,9 @@ const PACKS = [...new Set([...PAINTED.map((b) => b.pack), 'common'])];
 const BOAR = PAINTED[0]!;
 /** The frames with no outline pair: the body bare, for LR323's proof. */
 const bareFrames: FrameBook = (name) => (name.includes('/edge-') ? null : frameInfo(name));
+/** The page's packs without the painted ice's pieces (../ice.ts, GLASS): a painter handed this book lays the ice of code, as the game does where its shared pack holds no piece. */
+const codeFrames: FrameBook = (name) => (name.startsWith(`${GLASS.part}/`) ? null : frameInfo(name));
+const isGlass = (name: string): boolean => name.startsWith(`${GLASS.part}/`);
 
 /** The game's own way in: the painters named by `installBodies`, the packs entered by the sheets' `enter`. */
 async function load(): Promise<{ named: number; entered: string[]; pxPerL: number }> {
@@ -72,12 +78,14 @@ function pageBody(b: (typeof PAINTED)[number]) {
   const body = regularBody(b.id, b.part, b.elite === true);
   const real = regularPainter(body, frameInfo);
   const bare = regularPainter(body, bareFrames);
+  /** The same body with the ice of code, whatever the page's packs hold (the sheets set it beside the painted ice). */
+  const code = regularPainter(body, codeFrames);
   /** The same body as a veteran (LR202), for the strip of the veteran ring: no line of the register is one yet. */
   const veteran = b.elite === true ? regularPainter(regularBody(b.id, b.part, true, true), frameInfo) : null;
   // the body's own first card: a regular's Hook or Cut-in, an elite's own (its role's elite card stands first)
   const hook = body.clips.attacks.values().next().value!;
   /** The attack from its tell to the end of its cooldown, in ticks: the card's own times (src/data). */
-  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(enemyAttackNumber(hook.times.card, 'cooldown_s'));
+  const cycle = hook.times.tell + hook.times.strike + hook.times.recovery + ticksOf(cardCooldownS(hook.times.card));
   /** The moment the page says a body is in, where the rules do not say yet: an attack every cycle, each body apart by its id. */
   const hookMoment = (id: number, now: number): Partial<Moment> => {
     const t = (((now + id * APART * cycle) % cycle) + cycle) % cycle;
@@ -85,7 +93,7 @@ function pageBody(b: (typeof PAINTED)[number]) {
     return a.state === 'move' ? {} : { state: a.state, until: now + a.left, card: hook.card };
   };
   const hooking: WorldPainter = (it, s) => real({ ...it, ...hookMoment(it.id, s.now ?? 0) } as WorldItem, s);
-  return { ...b, elite: b.elite === true, body, real, bare, veteran, hook, cycle, hooking };
+  return { ...b, elite: b.elite === true, body, real, bare, code, veteran, hook, cycle, hooking };
 }
 const BODIES = PAINTED.map(pageBody);
 /** A body by its part, or by its id (the regular, which stands first). */
@@ -132,7 +140,7 @@ const NONE: WorldPainter = () => {};
 /** The ice's veil over a rimmed body's own shape (../ice.ts, iceVeil): the one picture of a body's shape in the plan's ice. */
 const isVeil = (name: string, tint: number): boolean => name.includes('/flash-') && tint === iceVeil().rgb;
 /** A sink that lays nothing of the ice: no shape (a body lays shapes for its ice alone) and no veil. */
-const noIce = (sink: WorldSink): WorldSink => ({ ...sink, add: () => {}, picture: (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (!isVeil(name, tint)) sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add); } });
+const noIce = (sink: WorldSink): WorldSink => ({ ...sink, add: () => {}, picture: (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (!isVeil(name, tint) && !isGlass(name)) sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add); } });
 let iceHeld = false;
 let held: { kind: Parameters<typeof register>[0]; look: string; form: string; was: WorldPainter }[] = [];
 function hold(what: readonly ('ice' | 'health' | 'danger')[]): string[] {
@@ -259,7 +267,7 @@ function inputs(state: State, hz: number): InputBody[] {
       // 1.60 L range, assigned half`); the range is read by its name from the data. MEASURED on main 470a8a74,
       // seed 20261202, wide: ridden at to the last, the elite Gargoyle Hounds of ticks 24558 and 33558 stand on
       // him (0.05 L) and begin no card before they fall; with this, the second begins its pair at tick 33655.
-      if (st !== 'strike' && d <= enemyAttackNumber(b.hook.times.card, 'range_L')) return [{ type: 'steer', x: 0, y: 0 }];
+      if (st !== 'strike' && d <= enemyAttackNumber(b.hook.times.card as EnemyAttackCard, 'range_L')) return [{ type: 'steer', x: 0, y: 0 }];
       // through the strike: off along the line from it to him (its own bearing when it stands on him)
       const near = d > CROSS_NEAR_L;
       const ux = st === 'strike' ? (near ? dx / d : hd.act!.dir.x) : -dx / (d || 1);
@@ -589,7 +597,7 @@ interface StripWindow { widthPx: number; heightPx?: number; capRow?: WorldSink['
  */
 type Relay = readonly ('own' | 'in' | 'off' | number)[];
 /** What a strip may be given beside its window: the lines laid elsewhere, a picture of a floor under the bodies (a PNG's data address, laid pixel for pixel about the strip's middle), and the shadow left out (for a measure of the figure's own reach: the shadow reaches past a body's side). */
-interface StripMore { relay?: Relay; floor?: string; noShadow?: boolean }
+interface StripMore { relay?: Relay; floor?: string; noShadow?: boolean; /** The least width of a cell in L, for a body whose strike reaches past the page's cell. */ cellWL?: number }
 /**
  * The veteran's ring by the LETTER of game-plan/LEAD-RULINGS.md l.259 (`on other screens multiply by screen
  * width over 1179 and round up`), which is BUILT NOWHERE since the manager's ruling of Dec 4, 2026
@@ -626,7 +634,7 @@ function momentOf(b: (typeof BODIES)[number], m: StripMoment): { at: Partial<Mom
  * show), on a ground of one colour. Gives the PNG's data address and its size. `widthPx`: the window's width
  * in device px, by which the veteran ring's lines are sized (LR202).
  */
-async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, win: number | StripWindow = 0, more: StripMore = {}): Promise<{ url: string; width: number; height: number; frames: string[]; shapes: number; moved: number }> {
+async function strip(moments: StripMoment[], px: number, zoom: number, ground: number, facing: 1 | -1 = 1, id: string = BOAR.id, veteran = false, win: number | StripWindow = 0, more: StripMore = {}): Promise<{ url: string; width: number; height: number; frames: string[]; shapes: number; moved: number; cell: { wL: number; hL: number; footL: number } }> {
   const { widthPx, heightPx, capRow } = typeof win === 'number' ? { widthPx: win, heightPx: undefined, capRow: undefined } : win;
   const b = bodyOf(id);
   if (veteran && !b.veteran) throw new Error(`"${id}" is no elite: only an elite is a veteran`);
@@ -644,8 +652,11 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   const edgeL = edgeAndShadow().darkOutsideL;
   let moved = 0;
   /** The page's own: the room a figure gets, in L (the keys' canvas is about one L wide); an elite's by how much longer it is drawn. */
-  const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : 1;
-  const CELL_W = 1.1 * grow, CELL_H = 1.0 * grow, FOOT = 0.82;
+  // a regular taller than the room over the feet (the Ogre-Knight, of the Heavy row): by its kept top (top.ts) and a tenth of an L
+  const FOOT = 0.82, CLEAR = 0.1;
+  const tall = b.elite ? 0 : ((bodyTopL(b.id, b.forms[0]!) ?? 0) + CLEAR) / FOOT;
+  const grow = b.elite ? b.body.drawnL / bodyOf(b.id).body.drawnL : Math.max(1, tall);
+  const CELL_W = Math.max(1.1 * grow, more.cellWL ?? 0), CELL_H = 1.0 * grow;
   let shapes = 0;
   const w = Math.ceil(moments.length * CELL_W * px), h = Math.ceil(CELL_H * px);
   const alone = document.getElementById('strip') as HTMLCanvasElement;
@@ -724,17 +735,18 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
     (veteran ? b.veteran! : b.real)(item, sink);
   });
   app.renderer.render(app.stage);
-  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, shapes, moved };
+  const cell = { wL: CELL_W, hL: CELL_H, footL: FOOT * CELL_H };
+  if (zoom === 1) return { url: alone.toDataURL('image/png'), width: w, height: h, frames, shapes, moved, cell };
   const big = document.createElement('canvas');
   big.width = w * zoom; big.height = h * zoom;
   const c = big.getContext('2d')!;
   c.imageSmoothingEnabled = false;
   c.drawImage(alone, 0, 0, w * zoom, h * zoom);
-  return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames, shapes, moved };
+  return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames, shapes, moved, cell };
 }
 
 /** The ice a still of `iceStill` wears: the game's (../ice.ts: the crystals), or a look kept for the sheets (./ice-offers.ts: offer A, the former block). */
-const ICE_LAYS = { built: layIce, over: layIce, offered: layOffered, cut: layCutBlock, block: layBlock, bare: (): void => { /* the frozen body with no ice laid: what the proof measures the ice against */ } } as const;
+const ICE_LAYS = { built: layIce, code: layIce, wash: layIce, over: layIce, offered: layOffered, cut: layCutBlock, block: layBlock, bare: (): void => { /* the frozen body with no ice laid: what the proof measures the ice against */ }, painted: (): void => { /* the painted piece (./ice-painted.ts): two pictures, one under the body and one over it; paintInto lays them itself, in that order */ }, held: (): void => { /* the second take (./ice-painted.ts, HELD_ICE): the cluster under the body, the game's veil over it, the panes and the row over that; paintInto lays them itself */ }, glass: (): void => { /* the second take's quieter lay (./ice-painted.ts, HELD_ICE.glass) */ } } as const;
 type IceMode = keyof typeof ICE_LAYS;
 /** The page's own: the clear room round the widest of a body's three stills, in L. */
 const ICE_ROOM_L = 0.12;
@@ -751,15 +763,49 @@ const ICE_ROOM_L = 0.12;
  * BODIES). The three modes of one body give stills of one size with the body at one place: the room is the
  * widest of them (`bare`, the frozen body with no ice, is the fourth: the proof measures the ice against it). Gives the PNG, the shapes the ice cost, and the block's box in px of the still (before its lean).
  */
-async function iceStill(look: string, form: string, mode: IceMode, px: number, floor: string, win: StripWindow, facing: 1 | -1 = 1): Promise<{ url: string; width: number; height: number; shapes: number; frames: string[]; box: { x: number; y: number; w: number; h: number }; place: { x: number; y: number }; lean: number; darkPx: number }> {
+async function iceStill(look: string, form: string, mode: IceMode, px: number, floor: string, win: StripWindow, facing: 1 | -1 = 1, more: { count?: number; gapL?: number; painted?: boolean; norim?: boolean; places?: { x: number; y: number }[]; origin?: { x: number; y: number } } = {}): Promise<{ url: string; width: number; height: number; shapes: number; frames: string[]; box: { x: number; y: number; w: number; h: number }; place: { x: number; y: number }; floorAt: { x: number; y: number }; lean: number; darkPx: number }> {
   const big = BIG_LINES.find((l) => l.look === look && l.form === form);
   const small = big ? null : BODIES.find((x) => (x.part === look || x.id === look) && x.forms.includes(form));
   if (!big && !small) throw new Error(`"${look}", "${form}" is no painted body of the bodies' nor of the giants' painter`);
   const painter: WorldPainter = big ? big.painter(frameInfo) : small!.real;
-  const id = 0, now = 0;
+  /**
+   * `built`: the game's own picture with the page's packs as they are: the painted ice (../ice.ts, GLASS) where the shared pack holds its
+   * pieces, else the ice of code. `code`: the game's own picture with the ice of code, whatever the packs hold (the painter handed a book
+   * without the pieces). `wash`: `built` without the pieces of the ice, the body under its pale wash alone (a measure's still). Every
+   * other look is laid by the page over the body as the painter of `code` lays it.
+   */
+  const codePainter: WorldPainter = big ? big.painter(codeFrames) : small!.code;
+  const glassBuilt = glassStands(frameInfo);
+  const builtMark = frozenMarkOf(frameInfo);
+  const now = 0;
+  /** `more.count` bodies side by side, `more.gapL` apart, their ids 0, 1, 2 and on (the ice leans and, painted, changes its pieces by the id): one where none is asked. The box given back is the first's. */
+  const gapL = more.gapL ?? 0;
+  /**
+   * `more.places`: the bodies stand at these places in L from the rider instead (a pack; each looks to the rider as the scene's bodies do,
+   * src/scenes/level/bodies.ts, facingAtFirst), and `more.origin` is the rider's place in px of the floor's picture: the still is then a cut
+   * of that picture with the pack laid on it, and `floorAt` says where the cut lies in it.
+   */
+  const spots = more.places ?? Array.from({ length: more.count ?? 1 }, (_, n) => ({ x: n * gapL, y: 0 }));
+  const count = spots.length;
+  const packed = more.places !== undefined;
+  if (packed && more.origin === undefined) throw new Error('a pack is asked with no place of the rider on the floor');
+  const faceOf = (n: number): 1 | -1 => (!packed ? facing : spots[n]!.x > 0 ? -1 : 1);
+  /** `more.painted`: the painted piece's room is counted in every mode's still, so that the stills of the sheet that sets it beside the game's ice are of one size. */
+  const withPainted = mode === 'painted' || mode === 'held' || mode === 'glass' || more.painted === true;
+  if (withPainted) { await loadPaintedIce(1); await loadPaintedIce(2); }
+  /** The page's own, for a measure alone (`more.norim`): the same still without the elite's rim (the rim is the body's shape laid in the rim's colours: neither the veil's nor a hit's white stands in a still of a held body). */
+  const isRim = (name: string, tint: number): boolean => name.includes('/flash-') && !isVeil(name, tint);
   type Call = { shape: 'box' | 'tri'; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
   /** Paint the body at (x, y) into `out`: its pictures as the painter lays them, its ice in the mode asked. */
-  const paintInto = (x: number, y: number, as: IceMode, out: { add: (c: Call) => void; picture: WorldSink['picture'] }): { box: { cx: number; cy: number; w: number; h: number }; shapes: number } => {
+  const paintInto = (x: number, y: number, as: IceMode, to: { add: (c: Call) => void; picture: WorldSink['picture'] }, id = 0): { box: { cx: number; cy: number; w: number; h: number }; shapes: number } => {
+    const facing = faceOf(id);
+    // the painted piece: what the body's own painter lays is held back until the cluster behind it is laid
+    const held: (() => void)[] = [];
+    const laterLaid = as === 'painted' || as === 'held' || as === 'glass';
+    const out: typeof to = !laterLaid ? to : { add: (c) => { held.push(() => to.add(c)); }, picture: (...said) => { held.push(() => to.picture(...said)); } };
+    // the second take: the body's own picture as its painter laid it (for the veil the page lays where the painter laid none)
+    let own: { name: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number } | null = null;
+    let veiled = false;
     // `built`: the picture in the game's own order (a rimmed body stands IN its crystal: shapes, pictures, shapes). Any other look: the
     // body with nothing of the game's ice (no shape, no veil), and the look laid over it round the same box.
     let laid = 0;
@@ -770,22 +816,52 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
       add: (shape: string, sx0: number, sy0: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => {
         if (shape !== 'box' && shape !== 'tri') throw new Error(`a frozen body lays boxes and points alone, got "${shape}"`);
         laid++;
-        if (as === 'built') out.add({ shape, x: sx0, y: sy0, sx, sy, rot, colour, alpha });
+        if (as === 'built' || as === 'code' || as === 'wash') out.add({ shape, x: sx0, y: sy0, sx, sy, rot, colour, alpha });
       },
       picture: (name: string, x0: number, y0: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean) => {
-        if (as === 'built' || !isVeil(name, tint)) out.picture(name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
+        if (more.norim === true && isRim(name, tint)) return;
+        if (as === 'wash' && isGlass(name)) return;
+        if (isVeil(name, tint)) veiled = true;
+        else if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) own = { name, x: x0, y: y0, sx, sy, rot, alpha };
+        if (as === 'built' || as === 'code' || as === 'wash' || as === 'held' || as === 'glass' || !isVeil(name, tint)) out.picture(name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
       },
     } as unknown as WorldSink;
     const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned, speed: 0 } as WorldItem;
     if (small && !frozenOf(item)) throw new Error('the page asked a frozen body and the painter would not hold it one');
-    painter(item, sink);
-    // the scene's `frozen` item right after the body (R78): the block where the painter has told its box alone
-    frozenMark({ ...item, kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as WorldItem, sink);
-    if (laid !== ICE.parts) throw new Error(`the game's ice is ${ICE.parts} shapes, the painter laid ${laid}`);
+    const asGame = as === 'built' || as === 'wash';
+    (asGame ? painter : codePainter)(item, sink);
+    // the scene's `frozen` item right after the body (R78): the ice where the painter has told its box alone
+    (asGame ? builtMark : frozenMark)({ ...item, kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as WorldItem, sink);
+    const want = asGame && glassBuilt ? 0 : ICE.parts;
+    if (laid !== want) throw new Error(`the game's ice is ${want} shapes here, the painter laid ${laid}`);
     // the body's box: the one the game's ice was laid round
     const box = icedBox();
     if (box === null || box.id !== id) throw new Error('the game laid no ice round the body the page asked frozen');
-    if (as === 'built') return { box, shapes: laid };
+    if (as === 'built' || as === 'code' || as === 'wash') return { box, shapes: asGame && glassBuilt ? GLASS.pictures : laid };
+    if (as === 'painted') {
+      layPainted({ ...sink, picture: to.picture } as unknown as WorldSink, box.cx, box.cy, box.w, box.h, id, box.alpha, 'behind');
+      for (const lay of held) lay();
+      layPainted({ ...sink, picture: to.picture } as unknown as WorldSink, box.cx, box.cy, box.w, box.h, id, box.alpha, 'before');
+      return { box, shapes: PAINTED_ICE.pictures };
+    }
+    if (as === 'held' || as === 'glass') {
+      const over = { ...sink, picture: to.picture } as unknown as WorldSink;
+      let pictures = layHeld(over, box.cx, box.cy, box.w, box.h, id, box.alpha, 'behind', -1, as);
+      for (const lay of held) lay();
+      // the pale wash over the whole body (the code ice lays its see-through shaft over it; a rimmed body's painter lays the veil itself): the body's own shape in the veil's colour
+      const body = own as { name: string; x: number; y: number; sx: number; sy: number; rot: number; alpha: number } | null;
+      if (!veiled && body !== null) {
+        const name = body.name.replace('/', '/flash-');
+        const shape = frameInfo(name), key = frameInfo(body.name);
+        if (!shape || !key) throw new Error(`the sheets hold no shape of ${body.name} for the veil`);
+        const veil = iceVeil();
+        to.picture(name, body.x, body.y, shape.wL * (body.sx / key.wL), shape.hL * (body.sy / key.hL), body.rot, veil.rgb, veil.alpha * body.alpha, shape.ax, shape.ay);
+      }
+      pictures += 1;
+      pictures += layHeld(over, box.cx, box.cy, box.w, box.h, id, box.alpha, 'panes', facing === 1 ? -1 : 1, as);
+      pictures += layHeld(over, box.cx, box.cy, box.w, box.h, id, box.alpha, 'before', -1, as);
+      return { box, shapes: pictures };
+    }
     let shapes = 0;
     ICE_LAYS[as]({ ...sink, add: (shape: string, sx0: number, sy0: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { shapes++; out.add({ shape: shape as Call['shape'], x: sx0, y: sy0, sx, sy, rot, colour, alpha }); } } as unknown as WorldSink, box.cx, box.cy, box.w, box.h, id, box.alpha);
     return { box, shapes };
@@ -793,19 +869,22 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
   // the room: the widest of the three stills about the body's place, each picture and shape by the circle round it
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   const reach = (x: number, y: number, r: number): void => { x0 = Math.min(x0, x - r); y0 = Math.min(y0, y - r); x1 = Math.max(x1, x + r); y1 = Math.max(y1, y + r); };
-  for (const as of Object.keys(ICE_LAYS) as IceMode[]) {
-    paintInto(0, 0, as, {
+  for (const as of (Object.keys(ICE_LAYS) as IceMode[]).filter((m) => (m !== 'painted' && m !== 'held' && m !== 'glass') || withPainted)) {
+    for (let n = 0; n < count; n++) paintInto(spots[n]!.x, spots[n]!.y, as, {
       add: (c) => reach(c.x, c.y, Math.hypot(c.sx, c.sy) * HALF_UNIT),
       picture: (name, x, y, sx, sy, _rot, _tint, _alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
         if (name.includes('shadow')) { reach(x - (ax - HALF_UNIT) * sx, y - (ay - HALF_UNIT) * sy, Math.max(Math.abs(sx), Math.abs(sy)) * HALF_UNIT); return; }
         const w0 = Math.abs(sx), h0 = Math.abs(sy), side = Math.max(ax, 1 - ax) * w0;
         x0 = Math.min(x0, x - side); x1 = Math.max(x1, x + side); y0 = Math.min(y0, y - ay * h0); y1 = Math.max(y1, y + (1 - ay) * h0);
       },
-    });
+    }, n);
   }
   const w = Math.ceil((x1 - x0 + 2 * ICE_ROOM_L) * px), h = Math.ceil((y1 - y0 + 2 * ICE_ROOM_L) * px);
   // the body's place on a whole pixel of the still
   const at = { x: Math.round((ICE_ROOM_L - x0) * px) / px, y: Math.round((ICE_ROOM_L - y0) * px) / px };
+  // a pack on a picture of the floor: the cut starts on a whole pixel of that picture, and the rider's place keeps its own share of a pixel
+  const cutAt = more.origin === undefined ? null : { x: Math.round(more.origin.x - (ICE_ROOM_L - x0) * px), y: Math.round(more.origin.y - (ICE_ROOM_L - y0) * px) };
+  if (cutAt !== null) { at.x = (more.origin!.x - cutAt.x) / px; at.y = (more.origin!.y - cutAt.y) / px; }
   const alone = document.getElementById('strip') as HTMLCanvasElement;
   if (!app) { app = new Application(); await app.init({ canvas: alone, width: w, height: h, background: 0, antialias: false, preference: 'webgl', preserveDrawingBuffer: true }); app.stage.addChild(row); }
   app.renderer.resize(w, h);
@@ -817,10 +896,14 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
   if (img.width < w || img.height < h) throw new Error(`the floor is ${img.width}x${img.height} px, the still ${w}x${h}: the floor must cover the still`);
   const under = new Sprite(Texture.from(img));
   under.position.set(Math.round((w - img.width) / 2), Math.round((h - img.height) / 2));
+  if (cutAt !== null) {
+    if (cutAt.x < 0 || cutAt.y < 0 || cutAt.x + w > img.width || cutAt.y + h > img.height) throw new Error(`the pack's cut ${w}x${h} at ${cutAt.x}, ${cutAt.y} leaves the floor's picture ${img.width}x${img.height}`);
+    under.position.set(-cutAt.x, -cutAt.y);
+  }
   row.addChild(under);
   const frames: string[] = [];
-  const { box, shapes } = paintInto(at.x, at.y, mode, {
-    add: (c) => {
+  const lays = {
+    add: (c: Call): void => {
       const g = c.shape === 'box'
         ? new Graphics().rect(-HALF_UNIT, -HALF_UNIT, 1, 1).fill(WHITE_FILL)
         : new Graphics().poly([HALF_UNIT, 0, -HALF_UNIT, -HALF_UNIT, -HALF_UNIT, HALF_UNIT]).fill(WHITE_FILL);
@@ -831,8 +914,8 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
       g.alpha = c.alpha;
       row.addChild(g);
     },
-    picture: (name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
-      const t = frame(name);
+    picture: ((name, x, y, sx, sy, rot, tint, alpha, ax = HALF_UNIT, ay = HALF_UNIT) => {
+      const t = frame(name) ?? pieceTexture(name);
       if (!t) return;
       const s = new Sprite(t);
       s.anchor.set(ax, ay);
@@ -843,16 +926,20 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
       s.alpha = alpha;
       row.addChild(s);
       if (!name.includes('/edge-') && !name.includes('/flash-') && !name.includes('shadow')) frames.push(name);
-    },
-  });
+    }) as WorldSink['picture'],
+  };
+  const { box, shapes } = paintInto(at.x + spots[0]!.x, at.y + spots[0]!.y, mode, lays, 0);
+  // the others of a row, each a whole pixel's gap on: the same body with the next id; of a pack, each at its own place
+  for (let i = 1; i < count; i++) paintInto(at.x + (packed ? spots[i]!.x : Math.round(i * gapL * px) / px), at.y + spots[i]!.y, mode, lays, i);
   app.renderer.render(app.stage);
   const pad = 1 + 2 * ICE.pad;
   return {
     url: alone.toDataURL('image/png'), width: w, height: h, shapes, frames,
     box: { x: (box.cx - (box.w * pad) / 2) * px, y: (box.cy - (box.h * pad) / 2) * px, w: box.w * pad * px, h: box.h * pad * px },
     place: { x: at.x * px, y: at.y * px },
+    floorAt: cutAt ?? { x: -under.position.x, y: -under.position.y },
     // the block's lean in radians (by the body's id) and its dark line's width in px, as layIce has them: the proof holds the drawn block against its box turned by that lean
-    lean: iceLeanOf(id), darkPx: Math.max(1, Math.round(iceBlock().darkL * px)),
+    lean: iceLeanOf(0), darkPx: Math.max(1, Math.round(iceBlock().darkL * px)),
   };
 }
 /** What the ice costs in shapes on one body: the game's and the sheets' two other looks (the sheet says it beside the cap rows). */
@@ -861,7 +948,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
     // what a proof must know to measure the look on a still: the middle the shards keep clear (a share of the body's box), the ice's margin, the rim's two colours and the ice's, by their names in the plan
     look: { clear: ICE.clear, pad: ICE.pad, wide: ICE.wide, lit: ICE.lit[0], away: ICE.away[0], rimGoldRgb: eliteRim().goldRgb, rimDarkRgb: eliteRim().darkRgb, lightRgb: iceBlock().lightRgb, darkRgb: iceBlock().darkRgb,
             solidRgb: [iceBlock().rgb, mixRgb(iceBlock().rgb, iceBlock().lightRgb, ICE.pale), mixRgb(iceBlock().rgb, iceBlock().darkRgb, ICE.deep)] },
-    shapes: { built: ICE.parts, over: ICE.parts, offered: shapesOf(layOffered), cut: shapesOf(layCutBlock), block: shapesOf(layBlock), bare: 0 },
+    shapes: { built: glassStands(frameInfo) ? GLASS.pictures : ICE.parts, code: ICE.parts, wash: 0, over: ICE.parts, offered: shapesOf(layOffered), cut: shapesOf(layCutBlock), block: shapesOf(layBlock), bare: 0, painted: PAINTED_ICE.pictures, held: HELD_ICE.pictures, glass: HELD_ICE.pictures },
     // the most ordinary bodies on the field at once in each cap row (the plan's values by their names): a frozen pack is at most so many blocks
     caps: { phone: settingNumber('cap_phone'), ipad: settingNumber('cap_ipad'), computer: settingNumber('cap_computer') },
   };
@@ -871,12 +958,14 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, marksOn, hold, paint, laid, strip, iceStill, iceCost, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
+  load, floorOn, marksOn, hold, paint, laid, strip, iceStill, iceCost, loadPaintedIce, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },
     clips: { move: body.clips.move.ticks, idle: body.clips.idle.ticks, arrival: body.clips.arrival.ticks, hit: body.clips.hit.ticks, death: body.clips.death.ticks, deathStarts: [...body.clips.death.starts], moveStarts: [...body.clips.move.starts], idleStarts: [...body.clips.idle.starts], arrivalStarts: [...body.clips.arrival.starts], hitStarts: [...body.clips.hit.starts] },
   })),
+  /** The body radius of a Light body in L, by its name in the data (a pack of the marks' painter stands by it: src/world/marks/dev/pack-places.ts, packRadius). */
+  lightRadius: (): number => settingNumber('enemy_light_body_radius_L'),
   /** How many times each body's painter was asked since the last call of this. */
   asked(): Record<string, number> { const n = Object.fromEntries(BODIES.map((b) => [b.part, asked.get(b.part) ?? 0])); asked.clear(); return n; },
 };
