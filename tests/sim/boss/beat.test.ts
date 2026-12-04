@@ -327,13 +327,14 @@ describe.each(CASES)('a beat that leaves out what was about to begin (Beat.skip)
 describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
   /** A beat at the first attack's joint, once, that takes the body under and brings it up at a place. */
   function gone(toward: (f: F) => Vec) {
-    const was = { targetable: false, contact: false };
+    const was: { targetable: boolean; contact: boolean; pose: Enemy['pose'] } = { targetable: false, contact: false, pose: undefined };
     const seams: BeatSeams = {};
     const f = fixture(c, seams);
     seams.beat = (_state, _ctx, _fight, body, joint) => {
       if (joint.next !== c.first || joint.last === 'B') return null;
       was.targetable = body.targetable;
       was.contact = body.contact;
+      was.pose = body.pose;
       // The test gives its touch a danger, so that the going under is seen to take it.
       body.contact = true;
       return beatOf(body, { marks: [], under: { toward: toward(f) } });
@@ -366,6 +367,34 @@ describe.each(CASES)('a beat that takes the $name under (Beat.under)', (c) => {
     expect(f.body.pos).toEqual(middle(f));
     // It came up there: it is not drawn riding the way between.
     expect(f.body.vel).toEqual({ x: 0, y: 0 });
+  });
+
+  it('the body says it is under the ground (contract 3, E3, Enemy.pose; the lead\'s order of Dec 4, 2026, 2:01 PM MT) on every tick it is under and on no other: at the tell\'s end, at a beat ended in its tell and at a Rise again it says what it said before', () => {
+    const { f, was } = gone(middle);
+    const tell = f.ctx.ticks(T.tell + extra(f));
+    for (let k = 0; k < tell - 1; k++) {
+      expect(bag(f).inter!.under).not.toBeNull();
+      expect(f.body.pose).toBe('under');
+      tick(f);
+    }
+    expect(f.body.pose).toBe('under');
+    expect(JSON.parse(JSON.stringify(bag(f).inter))).toEqual(bag(f).inter);
+    tick(f);
+    expect(bag(f).inter).toMatchObject({ part: 'strike', under: null });
+    expect(f.body.pose).toBe(was.pose);
+
+    const ended = gone(middle);
+    expect(ended.f.body.pose).toBe('under');
+    ended.seams.beatTick = () => ({ openS: T.open, coins: 0, skip: 0, slowTo: null });
+    tick(ended.f);
+    expect(bag(ended.f).inter).toMatchObject({ part: 'stand', under: null });
+    expect(ended.f.body.pose).toBe(ended.was.pose);
+
+    const again = gone(middle);
+    expect(again.f.body.pose).toBe('under');
+    again.f.role.rest(again.f.state, again.f.ctx, again.f.fight, again.f.body, T.open);
+    expect(bag(again.f).inter).toBeNull();
+    expect(again.f.body.pose).not.toBe('under');
   });
 
   it('a place beyond the ring wall: it comes up inside the wall', () => {
