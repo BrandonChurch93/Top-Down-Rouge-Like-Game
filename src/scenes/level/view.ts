@@ -11,7 +11,7 @@ import { AlphaFilter, Container, Graphics, RenderContainer, Sprite, State as Dra
 import type { GraphicsContext, Renderer, Texture, WebGLRenderer } from 'pixi.js';
 import type { LevelScene, SceneDiagnostic, SceneStandIn } from '../../contracts/level-scene';
 import type { CapRowName, SimEvent, State } from '../../sim/contract/index';
-import { SceneModel } from './model';
+import { SceneModel, shareOf } from './model';
 import type { PropSignal } from './prop-sounds';
 import { makeDynamicShape, makeStaticShapes } from './shapes';
 import { STAND_INS } from './standins';
@@ -224,6 +224,14 @@ export class LevelView implements LevelScene {
     this.model.setReduceMotion(on);
   }
 
+  /**
+   * The player's Guide arrows, on or off (model.ts, setGuideArrows): off, the scene lists no gold cue of an
+   * elite going off or coming on. On until it is called.
+   */
+  setGuideArrows(on: boolean): void {
+    this.model.setGuideArrows(on);
+  }
+
   /** The shake of the last picture: its most move in L, and what it moved and rolled the picture by. */
   shake(): { x: number; y: number; roll: number; amplitudeL: number } {
     return { ...this.model.shake };
@@ -308,19 +316,32 @@ export class LevelView implements LevelScene {
     return this.model.takeSignals();
   }
 
+  /**
+   * The ids of the elites whose coming cue the pictures of the last tick() list (model.ts, cuedBodies): the
+   * app lays no edge marker of its own on a body named here (the manager's BUILD-37, point 3).
+   */
+  cuedBodies(): readonly number[] {
+    return this.model.cuedBodies();
+  }
+
   draw(state: State, alpha: number): void {
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
     // The shapes made for their numbers are dropped only while no picture before a cut holds them.
     if (this.dynamic.size > DYNAMIC_SHAPES_KEPT && this.ghostOf < 0) this.dropDynamicShapes();
     // The moment of this picture for a painter: the tick and the share between two ticks, and no clock.
-    this.sink.now = state.clock.tick + alpha;
+    // A world that stands is drawn at the end of its last tick, `now` with its bodies (model.ts, shareOf; the
+    // lead's ruling of Dec 4, 2026, 12:44 AM MT).
+    // PICK (the ruling names the bodies' places and not the painters' moment): `now` stands with them, so a
+    // painter's own motion read from `now` does not tremble with the loop's share either. To undo: `alpha`.
+    this.sink.now = state.clock.tick + shareOf(state, alpha);
     // After the run's end the world stands, and `now` with it; the gate counts on (kit/REQUESTS.md R79; the
     // lead's ruling of Dec 3, 2026, 12:58 PM MT: "sink.now stands with the world; the fall is timed apart by
     // ONE new optional field on the sink, sinceEnd ... the gate's ticks since the run's end, absent while
     // the run lives"). The end's own gate tick is the rules': the checkpoint `end` of the state's log
     // (src/sim/field/index.ts, endRun), so a state this view never saw a tick of says the same.
-    // PICK (the ruling counts in the gate's ticks and names no share between two): the share between two
-    // steps is added, as `now` has it, so a fall moves at every picture. To undo: `+ alpha` here.
+    // PICK (the ruling counts in the gate's ticks and names no share between two): the loop's share between
+    // two steps is added, so a fall moves at every picture (the gate's ticks run while the world stands, so
+    // this share is the frame's own and not the standing one). To undo: `+ alpha` here.
     // PICK (a state made by hand may hold an end and no checkpoint of it): counted then from the gate's
     // tick at which this view first drew that end. To undo: the three lines of `endGate`.
     if (state.run.end === null) {

@@ -8,7 +8,7 @@
 // Every number is the data's, the state's, or computed from them.
 import { afterEach, describe, expect, it } from 'vitest';
 import { cos, sin } from '../../../src/core/math';
-import { proseNumber } from '../../../src/data/index';
+import { enemyCards, proseNumber, settingNumber } from '../../../src/data/index';
 import type { AnyShape, Enemy, EnemyForm, Hazard, State, Vec } from '../../../src/sim/contract/index';
 import { HANDS } from '../../../src/sim/enemies/hands';
 import { hasRoom, mayBegin } from '../../../src/sim/enemies/hand';
@@ -68,6 +68,13 @@ function until(bed: Bed, stop: () => boolean, more = 0, toTheEnd = false): void 
 }
 
 describe('Keep a way out: a card of the module\'s own', () => {
+  it('the probe\'s step is the data\'s setting route_probe_step_s, and the card\'s own words name the same number (O481)', () => {
+    expect(routeProbeStepS()).toBe(settingNumber('route_probe_step_s'));
+    const raw = enemyCards.find((c) => c.heading === 'Marks, sound and reserved attacks')?.fields['Keep a way out']?.raw ?? '';
+    const said = /`route_probe_step_s`\s+([0-9]+(?:\.[0-9]+)?)/.exec(raw);
+    expect(said === null ? null : Number(said[1])).toBe(settingNumber('route_probe_step_s'));
+  });
+
   it('asks once, before any mark or wind-up, of the shape and the ticks its strike then has, and tells begun', () => {
     const bed = makeBed();
     let e: Enemy | undefined;

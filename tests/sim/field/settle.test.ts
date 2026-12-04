@@ -4,7 +4,7 @@
 // (src/data/plan-tables/GAME-PLAN-exact-rules.json) and from the settings; none is typed.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { stubModules, ticksOf } from '../../../src/sim/contract/index';
 import type { EndRoute, InputEvent } from '../../../src/sim/contract/index';
@@ -13,6 +13,10 @@ import { rider } from '../../../src/sim/rider/index';
 import { ROOT, body, exactCase, hazard } from '../rider/helpers';
 import { fieldFixture } from './helpers';
 import type { FieldFixture } from './helpers';
+import { TEST_LIMIT_MS } from '../rider/ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const J9 = exactCase('J9');
 const J18 = exactCase('J18');

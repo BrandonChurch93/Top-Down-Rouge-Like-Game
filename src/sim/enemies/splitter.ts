@@ -112,6 +112,21 @@ function boxOf(e: Enemy, heading: string, k: { dx: number; dy: number } = keysOf
   return { kind: 'capsule', x0: e.pos.x + k.dx * r, y0: e.pos.y + k.dy * r, x1: e.pos.x + k.dx * (len - r), y1: e.pos.y + k.dy * (len - r), r };
 }
 
+/**
+ * The warning's clearing (ENEMIES-behaviours.md l.697, "Drop their active and pending hazards and close the
+ * arena for the boss"; ENEMIES-bosses.md l.69, "every ordinary enemy on the screen dies at once"): a brood
+ * that has not risen is a pending effect of a body the field no longer holds. Its circles and a second
+ * group's wait are spent and bear nothing: no child rises into the warning or the fight (MEASURED before
+ * this, Dec 3, 2026, 11:08 PM MT: a Splitter of each land killed two ticks before the clearing left two or
+ * three children on the field after it).
+ */
+export function broodsCleared(state: State): void {
+  for (const h of state.hazards) {
+    // Spent, it leaves the list in this tick's clean-up, before the births of the next are asked (tick).
+    if (h.own['hand'] === BIRTH || h.own['hand'] === SEED) h.phase = 'spent';
+  }
+}
+
 export const splitter: Hand = {
   // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36), and
   // for the strike. The Recovery takes the class's push.

@@ -1,5 +1,5 @@
 {
-  "note": "Written by `python3 assets-src/ui-kit/bands/make.py`; never by hand. How far each frame's painted band reaches in from its edge, as drawn: `px` is the reach on the frame's cut picture (`of`) from the middle of each edge inward to where the piece is clear, read by the record's own walk (`measure`), in the order left, top, right, bottom; `band_pt` is that times `slice_pt` over `top` (the frame's top slice: the scale a frame is drawn at). A frame whose middle is painted cannot be read (`px` null, `unread` the sides with no clear px): its `band_pt` is four times the row's own band_pt in the record where the record says one (`from` \"record\"), and null where it says none (`from` \"none\"): no number that is not the band as drawn is written, and the register's row then names no band. See make.py.",
+  "note": "Written by `python3 assets-src/ui-kit/bands/make.py`; never by hand. How far each frame's painted band reaches in from its edge, as drawn: `px` is the reach on the frame's cut picture (`of`) from the middle of each edge inward to where the piece is clear, read by the record's own walk (`measure`), in the order left, top, right, bottom; `band_pt` is that times `slice_pt` over `top` (the frame's top slice: the scale a frame is drawn at). A frame whose middle is painted cannot be read (`px` null, `unread` the sides with no clear px): its `band_pt` is four times the row's own band_pt in the record where the record says one (`from` \"record\"), and null where it says none (`from` \"none\"): no number that is not the band as drawn is written, and the register's row then names no band. A frame ruled to name no band though the record says one is listed under `ruled_none` with its ruling and carries it as `ruled`: `from` \"none\" as well. See make.py.",
   "measure": {
     "file": "research/round7/compose/dk/widgets.py",
     "blob": "e70bc1108853545a01d07c5f525b62e347b624e6",
@@ -17,6 +17,9 @@
     "right",
     "bottom"
   ],
+  "ruled_none": {
+    "plate.row": "The lead, Dec 3, 2026, 6:48 PM MT: \"plate.row names no band\". Its band_pt of the record is the inner edge of its gold line, not where its face begins: measured on the picture at 400 percent (work/reports/kit_builder.md, \"plate.row: which line is the band\"). A reader finds nothing of a band on the row and holds what it lays as composed."
+  },
   "rows": {
     "box.block": {
       "of": "original/plate.stat.plate.webp",
@@ -329,13 +332,9 @@
         "right",
         "bottom"
       ],
-      "band_pt": [
-        1.44,
-        1.44,
-        1.44,
-        1.44
-      ],
-      "from": "record"
+      "band_pt": null,
+      "from": "none",
+      "ruled": "The lead, Dec 3, 2026, 6:48 PM MT: \"plate.row names no band\". Its band_pt of the record is the inner edge of its gold line, not where its face begins: measured on the picture at 400 percent (work/reports/kit_builder.md, \"plate.row: which line is the band\"). A reader finds nothing of a band on the row and holds what it lays as composed."
     },
     "tooltip": {
       "of": "original/tooltip.plate.webp",

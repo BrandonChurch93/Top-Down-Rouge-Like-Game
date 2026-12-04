@@ -7,12 +7,16 @@
 // The state of the rules holds one wall in Phase 1, the ring's (src/sim/contract/types.ts names no terrain
 // wall, no solid prop and no Sand Ridge; a prop of the field is a breakable and stops no one), so the wall of
 // these tests is the ring's. Every expected number is read from the data or computed from it; none is typed.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { settingNumber } from '../../../src/data/index';
 import { STEER_GRID, makeFixture, stepSeconds, ticksOf } from '../../../src/sim/contract/index';
 import type { BossFight, Enemy, Fixture, RiderHit } from '../../../src/sim/contract/index';
 import { phasing, rider } from '../../../src/sim/rider/index';
 import { body } from './helpers';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
 
 const BODY = settingNumber('rider_body_radius_L');
 const GRACE = ticksOf(settingNumber('safety_after_hit_s'));

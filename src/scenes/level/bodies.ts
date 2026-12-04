@@ -58,6 +58,23 @@ export function paintedHealthBarLift(r: number): number {
   return drawnHeightL(r) + tall + (tall * RATIO.hpBackTall) / 2;
 }
 
+/**
+ * The same over a painted body that says its own top (src/world/bodies/top.ts, bodyTopL: ONE number a body,
+ * its highest drawn top over all its poses, in L over its ground point): the lower side of the mark's dark back
+ * one fill-height above that top, in every pose alike, so that the mark neither lies on a raised weapon nor
+ * hops (the manager's BUILD-37, point 5, as the lead mailed it on Dec 3, 2026, 10:48 PM MT: "YES to one
+ * number a body (its highest drawn top over all its poses), the bar above it, the same for every pose").
+ */
+export function paintedHealthBarLiftOver(topL: number, r: number): number {
+  const tall = r * RATIO.hpTall;
+  return topL + tall + (tall * RATIO.hpBackTall) / 2;
+}
+
+/** From the middle of a painted body's health mark to its top, dark back and all (in L). */
+export function paintedHealthBarHalf(r: number): number {
+  return (r * RATIO.hpTall * RATIO.hpBackTall) / 2;
+}
+
 /** How far over the feet of a painted body the top of its health mark is, dark back and all (in L). */
 export function paintedHealthBarTop(r: number): number {
   return paintedHealthBarLift(r) + (r * RATIO.hpTall * RATIO.hpBackTall) / 2;
@@ -65,17 +82,43 @@ export function paintedHealthBarTop(r: number): number {
 
 /**
  * How far sideways a body's direction must lean before it turns to that side, as a share of the direction's
- * length, and the seconds from one turn of a body to its next, at the least.
- * PICK (game-plan/BALANCE-feel.md l.519 and l.520 give `facing_flip_deadzone` and `facing_flip_s` for the
- * knight's mount; the plan has no line for an enemy's turn, and src/sim/contract/types.ts l.541 to l.545
- * give an enemy a way it faces and no side): an enemy turns by the mount's two settings, over the way its
- * owner tells as over the way it moves. A body that comes straight down the screen at the knight then keeps
- * the side it had, where it flipped on every tick its sideways part crossed zero.
+ * length.
+ * PICK (game-plan/BALANCE-feel.md l.519 gives `facing_flip_deadzone` for the knight's mount; the plan has no
+ * line for an enemy's turn, and src/sim/contract/types.ts l.541 to l.545 give an enemy a way it faces and no
+ * side): an enemy turns by the mount's dead zone, over the way its owner tells as over the way it moves. A
+ * body that comes straight down the screen at the knight then keeps the side it had, where it flipped on
+ * every tick its sideways part crossed zero.
  */
 export function facingDeadShare(): number {
   return settingNumber('facing_flip_deadzone');
 }
-export function facingHoldS(): number {
+
+/**
+ * The seconds from one turn of an ENEMY's body to its next, at the least: a name of the scene's own.
+ * PICK, RULED by the lead on Dec 3, 2026, 11:20 PM MT, point 1 ("AN ENEMY'S TURN STAYS AS IT IS TODAY. Its
+ * hold between two turns keeps today's 0.10 s by a name of the scene's own"): until that day the hold read
+ * the mount's `facing_flip_s` (game-plan/BALANCE-feel.md l.520, 0.10 s in the plan), the scene's pick for a
+ * thing the plan has no line for. The manager's BUILD-38 took that setting to no time for the RIDER ("A turn
+ * narrows the rider by nothing"; the plan narrows no other body: ENEMIES-bosses.md l.220,
+ * ENEMIES-behaviours.md l.618), by one row of pipeline/OVERRIDES.tsv; the enemies keep the plan's value, so
+ * that no enemy's picture changes. The number stands here because the made data keeps the plan's value in
+ * its provenance alone, which no module of the game carries (src/data/index.ts l.4);
+ * tests/scenes/level/seam-bodies.test.ts and flip-none.test.ts hold it to that provenance, so it cannot
+ * part from the plan's line unseen. To undo: a setting of the data for it, read here by its name.
+ */
+export const ENEMY_TURN_HOLD_S = 0.10;
+export function enemyTurnHoldS(): number {
+  return ENEMY_TURN_HOLD_S;
+}
+
+/**
+ * The RIDER's flip in seconds: the data's `facing_flip_s` (game-plan/BALANCE-feel.md l.520), read by a name of
+ * its own, apart from an enemy's hold (the lead's ruling of Dec 3, 2026, 11:20 PM MT, point 2). At no time
+ * (the manager's BUILD-38: "On the tick his facing changes he is laid mirrored, whole, whatever he rides")
+ * the beginning of a turn is the turn itself (src/contracts/world.ts, WorldItem.turnFrom, with T at 0), and
+ * the rule of a turn begun inside an unfinished flip runs only above it.
+ */
+export function riderFlipS(): number {
   return settingNumber('facing_flip_s');
 }
 
@@ -183,7 +226,7 @@ export interface DeadBody {
 export class BodyMoments {
   private readonly memo = new Map<number, Memo>();
   private readonly deadShare = facingDeadShare();
-  private readonly hold = ticksOf(facingHoldS());
+  private readonly hold = ticksOf(enemyTurnHoldS());
   /** The bodies that died and are still listed, the oldest first. */
   readonly dead: DeadBody[] = [];
 
