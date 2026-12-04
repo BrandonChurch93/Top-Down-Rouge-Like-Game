@@ -1,13 +1,14 @@
-// The stills of the ICE SHEET (the lead's mail of Dec 4, 2026, 6:00 AM MT): one frozen body, standing still,
-// wearing the block as built (../ice.ts) or one of the two offers (./ice-offers.ts, built nowhere in the
-// game), on the palest and the darkest floor, at the wide window's and the upright phone's px a L.
+// The stills of the ICE SHEETS (the lead's mails of Dec 4, 2026, 6:00 and 7:39 AM MT): one frozen body,
+// standing still, wearing the game's ice (../ice.ts: the crystals) or a look kept for the sheets alone
+// (./ice-offers.ts: offer B as the sheet showed it, offer A, the former block), on the palest and the darkest
+// floor, at the wide window's and the upright phone's px a L.
 //   node src/world/bodies/dev/ice-still.mjs --seed <seed> --floors <folder>
 //   --floors <folder>   the folder of floors.json (assets-src/body-common/ice-proof.py floors): the two floors,
 //                       cut at each window's px a L, wide enough for the tallest body
 //   --out out/work/bodies   another folder under out/ for what it writes
-// Writes <out>/ice-<body>-<mode>-<window>-<floor>.png and <out>/ICE.json (each still's size, the block's box
-// on it, the shapes its ice cost, the cap rows). assets-src/body-common/ice-proof.py reads them, proves that
-// the stills of one body differ, and lays the sheet.
+// Writes <out>/ice-<body>-<mode>-<window>-<floor>.png and <out>/ICE.json (each still's size, the box the ice
+// was laid round on it, the shapes its ice cost, the cap rows). assets-src/body-common/ice-proof.py and
+// ice-built-proof.py read them, prove that the stills of one body differ, and lay the sheets.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -24,8 +25,8 @@ const seed = typeof a.seed === 'string' ? Number(a.seed) : 1;
 const WINDOWS = ['wide', 'phoneUpright'];
 if (typeof a.floors !== 'string') { console.error('bodies ice: --floors <folder of floors.json> is asked'); process.exit(1); }
 const FLOORS = JSON.parse(readFileSync(at(`${a.floors}/floors.json`), 'utf8'));
-/** The ice, in the order of the sheet: the block as built, then the two offers; and the frozen body bare, against which the proof measures the ice (dev.ts, ICE_LAYS). */
-const MODES = ['built', 'cut', 'crystals', 'bare'];
+/** The ice: the game's (the crystals; a rimmed body stands IN its crystal), the same crystal laid whole OVER the body (as every body wore it before the second hold; a body with no rim wears it so still), offer B as the sheet showed it, offer A, the former block; and the frozen body bare, against which a proof measures the ice (dev.ts, ICE_LAYS). */
+const MODES = ['built', 'over', 'offered', 'cut', 'block', 'bare'];
 /** The bodies of the sheet: a regular, an elite, and the three giants of land 1, by their look and form (../index.ts, PAINTED; ../big/keys.json). */
 const BIG = JSON.parse(readFileSync(at('src/world/bodies/big/keys.json'), 'utf8')).parts;
 const big = (part) => { const k = BIG[part]; if (!k) throw new Error(`src/world/bodies/big/keys.json holds no part ${part}`); return { name: part, look: k.look, form: k.form }; };

@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""THE ICE SHEET (the lead's mail of Dec 4, 2026, 6:00 AM MT): the ice block of a Freeze as built
+"""THE RECORD OF THE SHEETS OF 628d90f0 (Dec 4, 2026, 6:00 AM MT: the block as built beside two offers). Since
+the lead's pick of 7:39 AM MT the game's ice is offer B and the dev page's stills are named anew (ice-still.mjs:
+built, over, offered, cut, block, bare), so this script lays its sheets from the stills of that tree alone; the
+strip of the ice as built is ice-built-proof.py's. Its `floors` command still cuts the two floors of the lands.
+
+THE ICE SHEET (the lead's mail of Dec 4, 2026, 6:00 AM MT): the ice block of a Freeze as built
 (src/world/bodies/ice.ts) beside two offers that are built NOWHERE in the game (src/world/bodies/dev/
 ice-offers.ts, laid by the dev page alone), on a regular, an elite and the three giants of land 1, on the
 palest and the darkest floor, at the wide window's and the upright phone's px a L, at 100 and at 300 percent.

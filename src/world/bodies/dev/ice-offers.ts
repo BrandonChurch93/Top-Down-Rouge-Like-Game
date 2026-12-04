@@ -1,32 +1,53 @@
-// TWO OFFERS of the ice over a frozen body, for ONE SHEET beside the block as built (the lead's mail of Dec 4,
-// 2026, 6:00 AM MT: the built block "reads over a giant as a flat pale box with three small points on top, not
-// as ice"). NOT BUILT IN THE GAME: only this folder's dev page reads this file, and the game's ice stays
-// ../ice.ts until Brandon picks. Each offer is laid as the built block is (`layIce`): over the body's box, from
-// the sink's boxes and points alone, in the plan's three colours (plan.ts, iceBlock) and mixes of them, by
-// code, no generated picture, no clock. Every number here is a share of the block or of a turn: a PICK of a
-// look, none a number of the game.
+// THE LOOKS OF THE ICE THAT ARE NOT THE GAME'S, kept for the sheets alone (the lead's mail of Dec 4, 2026, 6:00
+// AM MT: the block then built "reads over a giant as a flat pale box with three small points on top, not as
+// ice"; the sheet set it beside two offers; the lead picked offer B, the crystals, at 7:39 AM MT, and the game's
+// ice, ../ice.ts, is the crystals since). NOT BUILT IN THE GAME: only this folder's dev page reads this file.
+// Each look is laid as the game's ice is (`layIce`): over the body's box, from the sink's boxes and points
+// alone, in the plan's three colours (plan.ts, iceBlock) and mixes of them, by code, no generated picture, no
+// clock. Every number here is a share of the ice's box or of a turn: a PICK of a look, none a number of the game.
+//   THE FORMER BLOCK (the game's ice until Dec 4, 2026): a pale block round the body, its corners chipped, a
+//   denser top face, two glints, an outline pair, and a crown of three solid points on its top.
+//   OFFER B AS THE SHEET SHOWED IT: the game's crystals with the two shards before the body where the offer
+//   had them, before the lead's hold moved them clear of the body's middle (layOffered, at the file's end).
 //   OFFER A, THE CUT BLOCK (the lead's): no straight side left whole. Each side is a bevel that comes to a
 //   point, the lit one pale and the other deep, so the block is cut like a stone and no box; the front face is
 //   cut in three tones with light edges above and dark edges below; the crown is grown from the block's own
 //   corners, each corner's crystal leaning out along its bevel.
-//   OFFER B, THE CRYSTALS (the bodies' painter's, after the approved frost, FX4-6 and FX4-7: long pointed
-//   crystal that grows from the ground): no block at all. The body stands in one tall crystal, a shaft with
-//   a point over its head, one facet lit and one turned away; solid shards grow from the foot beside it and
-//   before it.
 import type { WorldSink } from '../../../contracts/world';
-import { ICE, iceLeanOf } from '../ice';
+import { ICE, iceGround, iceLeanOf, layCrystals } from '../ice';
+import type { IceShard } from '../ice';
 import { iceBlock } from '../plan';
-import { mixRgb } from '../regular';
 
 const TURN = 2 * Math.PI;
 const HALF = 1 / 2;
 const UP = -TURN / 4;
 
-/** The looks of the two offers: shares of the block's width, height or shorter side, shares of a turn, opacities. */
+/** The look of the former block, as the game had it until Dec 4, 2026 (../ice.ts at 8ccedfa2): its own shares, kept as they were. */
+export const BLOCK = {
+  /** The body shows through the ice. */
+  fill: 0.52,
+  /** The top face: this share of the block's height from its top, denser ice by this opacity more. */
+  face: 0.24,
+  faceAlpha: 0.4,
+  /** The two glints: across the front face at this share of a turn, each a share of the block's shorter side long, at this opacity. */
+  glintTurn: -1 / 8,
+  glintLong: 0.46,
+  glintShort: 0.24,
+  glintAlpha: 0.85,
+  /** Where each glint's middle lies from the block's, as shares of its width and height. */
+  glintAt: [[-0.16, 0.02], [0.2, 0.26]],
+  /**
+   * The crown: points of solid ice that stand on the block's top (the frost of the approved pictures is
+   * pointed crystal: FX4-6, FX4-7). Each: where its middle lies along the top as a share of the block's width
+   * from its middle, its width as a share of the block's width, its height as a share of the block's shorter
+   * side, and how far it leans from upright as a share of a turn (crystal grows askew, a crown stands
+   * straight). The points stand above the body, never over it.
+   */
+  crown: [[-0.3, 0.3, 0.34, -0.035], [0.06, 0.38, 0.52, 0.012], [0.36, 0.24, 0.26, 0.045]],
+} as const;
+
+/** The look of offer A: shares of the block's width, height or shorter side, shares of a turn, opacities. Its tones are the ice's own (ICE.pale, ICE.deep). */
 export const OFFER = {
-  /** The tones: the plan's ice mixed toward the ivory line by this share (the lit faces), toward the dark edge by this (the faces turned away). */
-  pale: 0.6,
-  deep: 0.22,
   a: {
     /** The core, the front face the body shows through: this share of the block's width (wider than the body's box and an elite's rim round it). */
     core: 0.92,
@@ -39,59 +60,16 @@ export const OFFER = {
     /** The lit facet of a crown's point: its width and height as shares of the point's own, set toward the lit side by this share of its width. */
     facet: [0.44, 0.8, -0.22],
   },
-  b: {
-    /** The tall crystal: its width (share of the block's), its shaft's height from the foot and its point's height (shares of the block's height), its opacity. */
-    wide: 1, shaft: 0.78, point: 0.46, alpha: 0.5,
-    /** Its lit facet and the facet turned away: strips down the shaft's two sides, each this share of its width, at this opacity. */
-    lit: [0.3, 0.42], away: [0.24, 0.34],
-    /** The shards beside it and before it: [foot's middle (share of the width from the middle), width (share of the width), length (share of the height), lean (share of a turn), tone (0 ice, 1 pale, 2 deep), lit facet or none]. */
-    shards: [[-0.45, 0.38, 0.58, -0.04, 0, 1], [0.46, 0.34, 0.46, 0.045, 2, 0], [-0.16, 0.2, 0.26, -0.025, 1, 0], [0.24, 0.18, 0.2, 0.035, 0, 0]],
-    /** How many of the shards stand behind the tall crystal (the first of the list); the others before it. */
-    behind: 2,
-    /** The lit facet of a shard: its width and length as shares of the shard's own, set toward the lit side by this share of its width. */
-    facet: [0.44, 0.8, -0.22],
-  },
 } as const;
-
-/** What both offers stand on: the block's box as the built block has it, its lean, its colours and its two lines. */
-function ground(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number) {
-  const ice = iceBlock();
-  const bw = w * (1 + 2 * ICE.pad), bh = h * (1 + 2 * ICE.pad);
-  const rot = iceLeanOf(id), cos = Math.cos(rot), sin = Math.sin(rot);
-  const pixelL = sink.pixelL ?? 0;
-  const whole = (l: number): number => (pixelL > 0 ? Math.max(1, Math.round(l / pixelL)) * pixelL : l);
-  const dark = whole(ice.darkL), light = whole(ice.lightL);
-  const tones = [ice.rgb, mixRgb(ice.rgb, ice.lightRgb, OFFER.pale), mixRgb(ice.rgb, ice.darkRgb, OFFER.deep)] as const;
-  /** A box: its middle (dx, dy) from the block's, in the block's own leaning space. */
-  const box = (dx: number, dy: number, sx: number, sy: number, rgb: number, a: number, turn = 0): void => {
-    sink.add('box', cx + dx * cos - dy * sin, cy + dx * sin + dy * cos, sx, sy, rot + turn, rgb, a * alpha);
-  };
-  /** A line from one point of the block's space to another, `wide` across. */
-  const line = (x1: number, y1: number, x2: number, y2: number, wide: number, rgb: number, a = 1): void => {
-    box((x1 + x2) * HALF, (y1 + y2) * HALF, Math.hypot(x2 - x1, y2 - y1), wide, rgb, a, Math.atan2(y2 - y1, x2 - x1));
-  };
-  /** A point: the middle of its foot at (fx, fy), `long` from foot to tip, `wide` at its foot, pointing along `dir` (0 right, UP up); `grow`: larger by this on every side (the dark line under a solid point). */
-  const tri = (fx: number, fy: number, long: number, wide: number, dir: number, rgb: number, a: number, grow = 0): void => {
-    const mx = fx + Math.cos(dir) * long * HALF, my = fy + Math.sin(dir) * long * HALF;
-    sink.add('tri', cx + mx * cos - my * sin, cy + mx * sin + my * cos, long + 2 * grow, wide + 2 * grow, rot + dir, rgb, a * alpha);
-  };
-  /** A solid point with the dark line round it, and its lit facet where asked (`facet`: width, length, set aside, as shares). */
-  const shard = (fx: number, fy: number, long: number, wide: number, dir: number, rgb: number, facet: readonly [number, number, number] | null): void => {
-    tri(fx, fy, long, wide, dir, ice.darkRgb, 1, dark);
-    tri(fx, fy, long, wide, dir, rgb, 1);
-    if (facet) tri(fx + Math.sin(dir) * facet[2] * wide, fy - Math.cos(dir) * facet[2] * wide, long * facet[1], wide * facet[0], dir, tones[1], 1);
-  };
-  return { ice, bw, bh, short: Math.min(bw, bh), dark, light, tones, box, line, tri, shard };
-}
 
 /** OFFER A, the cut block. The same words as `layIce` (../ice.ts). */
 export function layCutBlock(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number): void {
   if (!(w > 0) || !(h > 0) || !(alpha > 0)) return;
-  const { ice, bw, bh, short, dark, light, tones, box, line, tri, shard } = ground(sink, cx, cy, w, h, id, alpha);
+  const { ice, bw, bh, short, dark, light, tones, box, line, tri, shard } = iceGround(sink, cx, cy, w, h, id, alpha);
   const A = OFFER.a;
   const core = bw * A.core, c = core * HALF, top = -bh * HALF, foot = bh * HALF;
   // the front face: the body shows through it; narrower than the block, the bevels close its sides
-  box(0, 0, core, bh, ice.rgb, ICE.fill);
+  box(0, 0, core, bh, ice.rgb, BLOCK.fill);
   // the face's cuts, each a point from the top or the foot across the face, in its tone
   for (const [at, edge, wide, long, turn, tone, a] of A.cuts) tri(at * core, edge * foot, long * bh, wide * core, edge * UP + turn * TURN, tones[tone]!, a);
   // the bevels: the lit side pale, the other deep; each takes a part of its side and comes to a point
@@ -112,34 +90,64 @@ export function layCutBlock(sink: WorldSink, cx: number, cy: number, w: number, 
   for (const [at, wide, tall, lean, isLit] of A.crown) shard(at * core, top + dark + light, tall * short, wide * bw, UP + lean * TURN, tones[0], isLit ? A.facet : null);
 }
 
-/** OFFER B, the crystals. The same words as `layIce` (../ice.ts). */
-export function layCrystals(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number): void {
+/** THE FORMER BLOCK. The same words as `layIce` (../ice.ts). */
+export function layBlock(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number): void {
   if (!(w > 0) || !(h > 0) || !(alpha > 0)) return;
-  const { ice, bw, bh, dark, light, tones, box, line, tri, shard } = ground(sink, cx, cy, w, h, id, alpha);
-  const B = OFFER.b;
-  const foot = bh * HALF, wide = B.wide * bw, hw = wide * HALF, neck = foot - B.shaft * bh, tip = neck - B.point * bh;
-  const grow = (list: readonly (readonly [number, number, number, number, number, number])[]): void => {
-    for (const [at, w0, long, lean, tone, facet] of list) shard(at * bw, foot, long * bh, w0 * bw, UP + lean * TURN, tones[tone]!, facet ? B.facet : null);
+  const ice = iceBlock();
+  const bw = w * (1 + 2 * ICE.pad), bh = h * (1 + 2 * ICE.pad);
+  const rot = iceLeanOf(id), cos = Math.cos(rot), sin = Math.sin(rot);
+  const pixelL = sink.pixelL ?? 0;
+  const whole = (l: number): number => (pixelL > 0 ? Math.max(1, Math.round(l / pixelL)) * pixelL : l);
+  const dark = whole(ice.darkL), light = whole(ice.lightL);
+  /** A box of the block: its middle (dx, dy) from the block's, in the block's own leaning space. */
+  const box = (dx: number, dy: number, sx: number, sy: number, rgb: number, a: number, turn = 0): void => {
+    sink.add('box', cx + dx * cos - dy * sin, cy + dx * sin + dy * cos, sx, sy, rot + turn, rgb, a * alpha);
   };
-  // the shards behind the tall crystal, beside the body
-  grow(B.shards.slice(0, B.behind));
-  // the tall crystal: its shaft from the foot and its point over the body's head; the body shows through
-  box(0, (foot + neck) * HALF, wide, foot - neck, ice.rgb, B.alpha);
-  tri(0, neck, neck - tip, wide, UP, ice.rgb, B.alpha);
-  // its lit facet down one side and the facet turned away down the other
-  box(-hw + B.lit[0] * hw, (foot + neck) * HALF, B.lit[0] * wide, foot - neck, tones[1], B.lit[1]);
-  box(hw - B.away[0] * hw, (foot + neck) * HALF, B.away[0] * wide, foot - neck, tones[2], B.away[1]);
-  // its edges: light up the lit side to the tip, and the ridge of the lit facet to the tip; dark down the other side
-  line(-hw + light * HALF, foot, -hw + light * HALF, neck, light, ice.lightRgb);
-  line(-hw, neck, 0, tip, light, ice.lightRgb);
-  line(-hw + B.lit[0] * wide, neck, 0, tip, light, ice.lightRgb);
-  line(0, tip, hw, neck, dark, ice.darkRgb);
-  line(hw + dark * HALF, neck, hw + dark * HALF, foot, dark, ice.darkRgb);
-  // the shards before it, at the foot
-  grow(B.shards.slice(B.behind));
+  // the block, its four corners chipped off by the two lines' width: the middle band, and a strip above and below
+  const chip = dark + light;
+  box(0, 0, bw, bh - 2 * chip, ice.rgb, BLOCK.fill);
+  box(0, (chip - bh) * HALF, bw - 2 * chip, chip, ice.rgb, BLOCK.fill);
+  box(0, (bh - chip) * HALF, bw - 2 * chip, chip, ice.rgb, BLOCK.fill);
+  // its top face: denser ice under the top strip
+  box(0, chip + (BLOCK.face * bh - bh) * HALF, bw, bh * BLOCK.face - chip, ice.rgb, BLOCK.faceAlpha);
+  // two glints across the front face
+  const short = Math.min(bw, bh);
+  box(BLOCK.glintAt[0][0] * bw, BLOCK.glintAt[0][1] * bh, short * BLOCK.glintLong, dark, ice.lightRgb, BLOCK.glintAlpha, BLOCK.glintTurn * TURN);
+  box(BLOCK.glintAt[1][0] * bw, BLOCK.glintAt[1][1] * bh, short * BLOCK.glintShort, light, ice.lightRgb, BLOCK.glintAlpha, BLOCK.glintTurn * TURN);
+  // the outline pair: the light line inside along the top and the lit side, the dark line outside; neither
+  // runs round a chipped corner
+  box(0, (light - bh) * HALF, bw - 2 * chip, light, ice.lightRgb, 1);
+  box((light - bw) * HALF, 0, light, bh - 2 * chip, ice.lightRgb, 1);
+  box(0, -(bh + dark) * HALF, bw - 2 * chip, dark, ice.darkRgb, 1);
+  box(0, (bh + dark) * HALF, bw - 2 * chip, dark, ice.darkRgb, 1);
+  box(-(bw + dark) * HALF, 0, dark, bh - 2 * chip, ice.darkRgb, 1);
+  box((bw + dark) * HALF, 0, dark, bh - 2 * chip, ice.darkRgb, 1);
+  // the crown, over the top line: each point in the dark line's colour, a line larger, then in solid ice;
+  // its foot lies the two lines' width under the block's top, so a point that leans opens no gap over it
+  const up = rot - TURN / 4;
+  const point = (dx: number, wide: number, tall: number, lean: number, grow: number, rgb: number): void => {
+    // a `tri` points along its own x and is as long as it is scaled: its middle lies half its length up
+    const dy = chip - bh * HALF - tall * HALF;
+    sink.add('tri', cx + dx * cos - dy * sin, cy + dx * sin + dy * cos, tall + 2 * grow, wide + 2 * grow, up + lean * TURN, rgb, alpha);
+  };
+  for (const [at, wide, tall, lean] of BLOCK.crown) {
+    const w0 = Math.min(wide, 2 * (HALF - Math.abs(at))) * (bw - 2 * chip), t0 = tall * short + chip;
+    point(at * (bw - 2 * chip), w0, t0, lean, dark, ice.darkRgb);
+    point(at * (bw - 2 * chip), w0, t0, lean, 0, ice.rgb);
+  }
 }
 
-/** How many shapes an offer lays on one body: counted on a sink that draws nothing (the sheet says it beside the built block's `ICE.parts`). */
+/**
+ * OFFER B AS THE SHEET SHOWED IT (Dec 4, 2026, 6:30 AM MT), before the lead's hold of 7:39 AM MT: the game's
+ * crystals with the two shards before the body where the offer had them, over the body's middle. Kept so that
+ * a sheet can set the offer beside what is built. The game's own shards: ../ice.ts, ICE.shards.
+ */
+export const OFFERED_SHARDS: readonly IceShard[] = [ICE.shards[0], ICE.shards[1], [-0.16, 0.2, 0.26, -0.025, 1, 0], [0.24, 0.18, 0.2, 0.035, 0, 0]];
+export function layOffered(sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number): void {
+  layCrystals(sink, cx, cy, w, h, id, alpha, OFFERED_SHARDS);
+}
+
+/** How many shapes a look lays on one body: counted on a sink that draws nothing (the sheet says it beside the game's `ICE.parts`). */
 export function shapesOf(lay: (sink: WorldSink, cx: number, cy: number, w: number, h: number, id: number, alpha: number) => void): number {
   let n = 0;
   lay({ now: 0, add: () => { n++; }, picture: () => { /* an offer lays no picture */ } } as unknown as WorldSink, 0, 0, 1, 1, 0, 1);

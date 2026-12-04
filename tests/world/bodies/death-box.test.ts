@@ -1,11 +1,14 @@
 // The seam of the strike at a death (BUILD-47, point 2): what the effects' painter reads of a dying body of this
 // folder: the box of its first death key about its place, and the length of its death.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { PAINTED, deathBoxL } from '../../../src/world/bodies/index';
 import { regularBody, regularPainter } from '../../../src/world/bodies/regular';
 import type { FrameBook, FrameFacts } from '../../../src/world/bodies/regular';
 import { BODIES as BIG } from '../../../src/world/bodies/big/index';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 /** A frame of a test: wider to the right of its anchor than to the left, taller above it than under it. */
 const FACTS: FrameFacts = { wL: 4, hL: 2, ax: 0.25, ay: 0.875 };

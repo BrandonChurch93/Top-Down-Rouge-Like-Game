@@ -1,14 +1,15 @@
-// The two offers of the ice sheet (src/world/bodies/dev/ice-offers.ts; the lead's mail of Dec 4, 2026, 6:00 AM
-// MT): NOT built in the game. What the sheet says of them is held here: what a block costs in shapes, that an
-// offer is boxes and points in the plan's colours alone, that the cut block leaves no straight side whole and
-// that the crystals are no block.
+// The looks of the ice that the sheets alone show (src/world/bodies/dev/ice-offers.ts; the lead's mails of
+// Dec 4, 2026, 6:00 and 7:39 AM MT): the former block and offer A, the cut block. NOT built in the game: the
+// game's ice is the crystals (src/world/bodies/ice.ts; tests/world/bodies/frozen.test.ts). What the sheets
+// say of the two is held here: what each costs in shapes, that each is boxes and points in the plan's colours
+// alone, that the cut block leaves no straight side whole, and that the game reads neither.
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import type { WorldShape, WorldSink } from '../../../src/contracts/world';
 import { ICE, iceLeanOf, layIce } from '../../../src/world/bodies/ice';
 import { iceBlock } from '../../../src/world/bodies/plan';
-import { OFFER, layCrystals, layCutBlock, shapesOf } from '../../../src/world/bodies/dev/ice-offers';
+import { layBlock, layCutBlock, layOffered, shapesOf } from '../../../src/world/bodies/dev/ice-offers';
 
 /** This file's own time limit, in ms: it reads the tree's files, it rides no loop. */
 const LIMIT_MS = 60_000;
@@ -22,7 +23,7 @@ function laid(lay: Lay, id = 0, alpha = 1, w = W, h = H): Shape[] {
   lay(sink, CX, CY, w, h, id, alpha);
   return shapes;
 }
-const OFFERS: readonly (readonly [string, Lay])[] = [['the cut block', layCutBlock], ['the crystals', layCrystals]];
+const OFFERS: readonly (readonly [string, Lay])[] = [['the former block', layBlock], ['the cut block', layCutBlock]];
 /** Whether a colour lies between the plan's ice and its ivory line or its dark edge, channel by channel. */
 function ofThePlan(colour: number): boolean {
   const ice = iceBlock();
@@ -30,10 +31,11 @@ function ofThePlan(colour: number): boolean {
   return between(ice.lightRgb) || between(ice.darkRgb);
 }
 
-describe('the two offers of the ice sheet (dev only; the lead\'s mail of Dec 4, 2026, 6:00 AM MT)', () => {
-  it('neither offer costs more shapes than the block as built', () => {
+describe('the two looks of the ice that the sheets alone show (dev only; the lead\'s mails of Dec 4, 2026, 6:00 and 7:39 AM MT)', () => {
+  it('neither costs more shapes than the game\'s ice, and the game\'s costs what it says', () => {
+    expect(shapesOf(layIce)).toBe(ICE.parts);
+    expect(shapesOf(layBlock)).toBeLessThanOrEqual(ICE.parts);
     expect(shapesOf(layCutBlock)).toBeLessThanOrEqual(ICE.parts);
-    expect(shapesOf(layCrystals)).toBeLessThanOrEqual(ICE.parts);
   }, LIMIT_MS);
 
   it.each(OFFERS)('%s is boxes and points alone, as many on every body, in the plan\'s ice, its ivory, its dark edge and mixes of them', (_name, lay) => {
@@ -52,7 +54,7 @@ describe('the two offers of the ice sheet (dev only; the lead\'s mail of Dec 4, 
     expect(laid(lay, 0, 0)).toHaveLength(0);
     expect(laid(lay, 0, 1, 0, H)).toHaveLength(0);
     expect(laid(lay)).toEqual(whole);
-    // it leans as the built block leans, by the body's id: another body, another picture, by that lean alone
+    // it leans as the game's ice leans, by the body's id: another body, another picture, by that lean alone
     const other = laid(lay, 5);
     expect(other).not.toEqual(whole);
     expect(other.map((p) => p.rot - whole[other.indexOf(p)]!.rot).every((d) => Math.abs(d - (iceLeanOf(5) - iceLeanOf(0))) < 1e-12)).toBe(true);
@@ -77,17 +79,36 @@ describe('the two offers of the ice sheet (dev only; the lead\'s mail of Dec 4, 
     for (const p of upright) expect(p.sx).toBeLessThan(bh);
   }, LIMIT_MS);
 
-  it('the crystals are no block: no box covers the body\'s box, and every crystal comes to a point', () => {
-    const s = laid(layCrystals, 0);
-    expect(s.some((p) => p.shape === 'box' && p.sx >= W && p.sy >= H)).toBe(false);
-    // the tall crystal's point and every shard's
-    expect(s.filter((p) => p.shape === 'tri').length).toBeGreaterThanOrEqual(1 + OFFER.b.shards.length);
-    // the tall crystal's point stands over the body's head
-    const tip = Math.min(...s.filter((p) => p.shape === 'tri').map((p) => p.y - Math.abs(Math.sin(p.rot)) * p.sx / 2));
-    expect(tip).toBeLessThan(CY - H / 2);
+  it('the former block is a block: its first box covers the body\'s box across and nearly its height, and the game\'s ice lays no such box', () => {
+    const block = laid(layBlock, 0)[0]!;
+    expect(block.shape).toBe('box');
+    expect(block.sx).toBeGreaterThan(W);
+    expect(block.sy).toBeGreaterThan(H);
+    expect(laid(layIce, 0).some((p) => p.shape === 'box' && p.sx >= W && p.sy >= H)).toBe(false);
+    // and the three looks are three pictures
+    const pictures = [layIce, layBlock, layCutBlock].map((lay) => JSON.stringify(laid(lay, 0)));
+    expect(new Set(pictures).size).toBe(pictures.length);
   }, LIMIT_MS);
 
-  it('the game reads neither offer: no file of src/ outside src/world/bodies/dev/ names ice-offers', () => {
+  it('the offer as the sheet showed it (the control of the first hold) is the game\'s crystals but for the two shards before the tall crystal: every other shape the same', () => {
+    const game = laid(layIce), offered = laid(layOffered as Lay);
+    expect(offered).toHaveLength(game.length);
+    // the two shards before the crystal are the last shapes, two each (frozen.test.ts)
+    const before = 4;
+    expect(offered.slice(0, game.length - before)).toEqual(game.slice(0, game.length - before));
+    for (let i = game.length - before; i < game.length; i++) expect(offered[i], `shape ${i}`).not.toEqual(game[i]);
+  }, LIMIT_MS);
+
+  it('the crystal\'s two halves round a body that wears a rim are the whole crystal: the first ICE.under shapes, then the others', () => {
+    const half = (which: 'under' | 'over'): Shape[] => laid(((sink, cx, cy, w, h, id, alpha) => layIce(sink, cx, cy, w, h, id, alpha, which)) as Lay);
+    const whole = laid(layIce);
+    expect(half('under')).toEqual(whole.slice(0, ICE.under));
+    expect(half('over')).toEqual(whole.slice(ICE.under));
+    expect(ICE.under).toBeGreaterThan(0);
+    expect(ICE.under).toBeLessThan(ICE.parts);
+  }, LIMIT_MS);
+
+  it('the game reads neither: no file of src/ outside src/world/bodies/dev/ names ice-offers', () => {
     const hits: string[] = [];
     const walk = (dir: string): void => {
       for (const name of readdirSync(dir)) {

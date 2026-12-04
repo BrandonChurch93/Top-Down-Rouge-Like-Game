@@ -1,5 +1,5 @@
 // The painter of a regular painted body: what it lays, in which order, and that it lays nothing it has no frame for.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../src/contracts/world';
 import { FLAG, lookFor } from '../../../src/world/index';
 import { bodyLines, installBodies, PAINTED } from '../../../src/world/bodies/index';
@@ -12,6 +12,9 @@ import type { FrameBook } from '../../../src/world/bodies/regular';
 // the numbers the plan gives on a line of prose are the plan's still (the same reading as `--check`)
 import { read } from '../../../src/world/bodies/plan-lines.mjs';
 import kept from '../../../src/world/bodies/plan-lines.json';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 const BOAR = PAINTED[0]!;
 const item = (over: Partial<WorldItem> = {}): WorldItem => ({ kind: 'enemy', id: 0, x: 3, y: 4, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing: 1, look: BOAR.id, form: 'regular', t: 0, value: 1, flags: 0, ...over });

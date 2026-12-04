@@ -2,17 +2,21 @@
 // widths in every window. BUILD-31, 8 (d), and the scene's `sink.flashing`: the ice block over a frozen body;
 // what a hit lays under the player's `flashing`.
 // Each mend has its red control: the same painter handed what it was handed before the mend.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { WorldItem, WorldShape, WorldSink } from '../../../src/contracts/world';
 import { FLAG } from '../../../src/world/index';
 import { PAINTED, bodyLines, installBodies } from '../../../src/world/bodies/index';
 import { FLASHING_OFF, FLASHING_REDUCED, HIT_LOOK, edgeAndShadow, eliteRim, hitLookOf, iceBlock, lineColour, lineNumber, reducedHitTint, veteranRing } from '../../../src/world/bodies/plan';
 import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf, icedBox } from '../../../src/world/bodies/ice';
 import { frozenOf, regularBody, regularPainter, veteranBit } from '../../../src/world/bodies/regular';
+import { mixRgb } from '../../../src/world/bodies/colour';
 import type { FrameBook } from '../../../src/world/bodies/regular';
 import { SHOWN_STATUSES } from '../../../src/sim/contract/types';
 import { proseNumber, settingWord } from '../../../src/data/index';
 import { ticksOf } from '../../../src/sim/contract/ticks';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 const BOAR = PAINTED[0]!;
 const ELITE = PAINTED.find((b) => b.elite && b.id === BOAR.id)!;
@@ -152,10 +156,24 @@ describe('what a hit lays under the player\'s flashing (the scene\'s sink.flashi
   });
 });
 
-describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN-systems.md l.175)', () => {
+describe('the ice over a frozen body: the crystals (BUILD-31, 8 (d); game-plan/GAME-PLAN-systems.md l.175; the lead\'s pick of Dec 4, 2026, 7:39 AM MT, O1114)', () => {
   const body = regularBody(BOAR.id, BOAR.part);
   const paint = regularPainter(body, every);
   const ice = iceBlock();
+  /** The two tones mixed of the plan's colours: the lit faces and the faces turned away. */
+  const pale = mixRgb(ice.rgb, ice.lightRgb, ICE.pale), deep = mixRgb(ice.rgb, ice.darkRgb, ICE.deep);
+  /** The shapes of one body's ice in the order they are laid: the shards behind, the tall crystal, the shards before it. */
+  const BEHIND = 5, SHAFT = BEHIND, POINT = SHAFT + 1, LIT = POINT + 1, AWAY = LIT + 1, EDGES = AWAY + 1, BEFORE = EDGES + 5;
+  /** A place of the picture in the ice's own leaning space: from the middle of the box the ice was laid round, in L. */
+  const inIce = (x: number, y: number): [number, number] => {
+    const b = icedBox()!, rot = iceLeanOf(b.id), c = Math.cos(rot), n = Math.sin(rot);
+    return [(x - b.cx) * c + (y - b.cy) * n, -(x - b.cx) * n + (y - b.cy) * c];
+  };
+  /** The three corners of a point in the ice's space: its tip, then the two ends of its foot (a point lies along its `rot`, `sx` long and `sy` wide at its foot). */
+  const corners = (p: Shape): [number, number][] => {
+    const c = Math.cos(p.rot), n = Math.sin(p.rot), l = p.sx / 2, w = p.sy / 2;
+    return [inIce(p.x + c * l, p.y + n * l), inIce(p.x - c * l - n * w, p.y - n * l + c * w), inIce(p.x - c * l + n * w, p.y - n * l - c * w)];
+  };
 
   it('RED CONTROL: a body that is not frozen lays no shape at all', () => {
     for (const flags of [0, FLAG.flash, FLAG.slowed, FLAG.untargetable]) {
@@ -165,61 +183,121 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     }
   });
 
-  it('lays the block over the body: after the body\'s pictures, of boxes and points alone, in the plan\'s ice, light and dark', () => {
+  it('lays the crystals over the body: after the body\'s pictures, the same count on every body, of boxes and points alone, in the plan\'s ice, light and dark and the two tones mixed of them', () => {
     const s = sink(40);
     paint(item({ flags: FLAG.stunned }), s.sink);
-    expect(s.shapes.length).toBeGreaterThan(0);
-    expect(s.shapes.length).toBeLessThanOrEqual(ICE.parts);
-    expect([...new Set(s.shapes.map((p) => p.shape))]).toEqual(['box', 'tri']);
+    expect(s.shapes).toHaveLength(ICE.parts);
+    expect([...new Set(s.shapes.map((p) => p.shape))].sort()).toEqual(['box', 'tri']);
     // over the body: every picture of the body comes first
     const firstShape = s.order.findIndex((o) => o.startsWith('shape '));
     expect(firstShape).toBe(s.pics.length);
     expect(s.order.slice(firstShape).every((o) => o.startsWith('shape '))).toBe(true);
-    expect(new Set(s.shapes.map((p) => p.colour))).toEqual(new Set([ice.rgb, ice.lightRgb, ice.darkRgb]));
+    expect(new Set(s.shapes.map((p) => p.colour))).toEqual(new Set([ice.rgb, ice.lightRgb, ice.darkRgb, pale, deep]));
     expect(ice.rgb).toBe(lineColour('ice_rgb'));
-    // the first box is the block: it covers the body's box and more, and the body shows through it
-    const block = s.shapes[0]!, f = every('')!;
-    expect(block.colour).toBe(ice.rgb);
-    expect(block.alpha).toBe(ICE.fill);
-    expect(block.alpha).toBeLessThan(1);
-    expect(block.sx).toBeGreaterThan(f.wL);
-    expect(block.sy).toBeGreaterThan(f.hL);
-    // its middle is the body's box's middle: the anchor is the foot, so half the height above the item
-    expect(block.x).toBeCloseTo(3, 12);
-    expect(block.y).toBeCloseTo(4 - f.hL / 2, 12);
-    // the block leans a little by the body's id, and never more than the pick's share of a turn
-    expect(Math.abs(block.rot)).toBeLessThanOrEqual(ICE.lean * 2 * Math.PI + 1e-12);
-    expect(block.rot).toBe(iceLeanOf(0));
+    // round the body's own box: its middle is half the height above the item (the anchor is the foot)
+    const f = every('')!;
+    expect(icedBox()).toEqual({ id: 0, cx: 3, cy: 4 - f.hL / 2, w: f.wL, h: f.hL, alpha: 1 });
+    // NO BLOCK: no box is as large as the body's box
+    for (const p of s.shapes.filter((q) => q.shape === 'box')) expect(Math.abs(p.sx) >= f.wL && Math.abs(p.sy) >= f.hL).toBe(false);
+    // the ice leans a little by the body's id, and never more than the pick's share of a turn
+    const shaft = s.shapes[SHAFT]!;
+    expect(Math.abs(shaft.rot)).toBeLessThanOrEqual(ICE.lean * 2 * Math.PI + 1e-12);
+    expect(shaft.rot).toBe(iceLeanOf(0));
     expect(iceLeanOf(1)).not.toBe(iceLeanOf(2));
-    // its dark line is closed: four sides
-    expect(s.shapes.filter((p) => p.shape === 'box' && p.colour === ice.darkRgb)).toHaveLength(4);
   });
 
-  it('wears a crown of solid points that stand above the body, each on its dark shape, a line larger', () => {
+  it('the tall crystal: a shaft from the foot and a point over the body\'s head, the body showing through; one facet lit and one turned away; light edges on the lit side and dark on the other', () => {
     const s = sink(40, { pixelL: 1 / 80 });
     paint(item({ flags: FLAG.stunned }), s.sink);
-    const points = s.shapes.filter((p) => p.shape === 'tri'), f = every('')!;
-    expect(points).toHaveLength(2 * ICE.crown.length);
-    const block = s.shapes[0]!;
-    // the points come last, over the top line
-    expect(s.shapes.slice(-points.length)).toEqual(points);
-    for (let k = 0; k < points.length; k += 2) {
+    const f = every('')!, bh = f.hL * (1 + 2 * ICE.pad), bw = f.wL * (1 + 2 * ICE.pad);
+    const shaft = s.shapes[SHAFT]!, point = s.shapes[POINT]!, lit = s.shapes[LIT]!, away = s.shapes[AWAY]!;
+    expect([shaft.shape, shaft.colour, shaft.alpha]).toEqual(['box', ice.rgb, ICE.fill]);
+    expect([point.shape, point.colour, point.alpha]).toEqual(['tri', ice.rgb, ICE.fill]);
+    expect(ICE.fill).toBeLessThan(1);
+    // the shaft stands on the foot of the ice's box, as wide as the pick says, and ends where the point begins
+    const [sx0, sy0] = inIce(shaft.x, shaft.y);
+    expect(sx0).toBeCloseTo(0, 12);
+    expect(sy0 + shaft.sy / 2).toBeCloseTo(bh / 2, 12);
+    expect(shaft.sx).toBeCloseTo(ICE.wide * bw, 12);
+    expect(shaft.sy).toBeCloseTo(ICE.shaft * bh, 12);
+    const [tip, footA, footB] = corners(point);
+    expect(footA![1]).toBeCloseTo(sy0 - shaft.sy / 2, 12);
+    expect(footB![1]).toBeCloseTo(sy0 - shaft.sy / 2, 12);
+    expect(Math.abs(footA![0] - footB![0])).toBeCloseTo(shaft.sx, 12);
+    // the tip stands over the body's head, on the crystal's middle line
+    expect(tip![0]).toBeCloseTo(0, 12);
+    expect(tip![1]).toBeLessThan(-f.hL / 2);
+    expect(tip![1]).toBeCloseTo(bh / 2 - (ICE.shaft + ICE.point) * bh, 12);
+    // the facets: strips down the shaft's two sides, the lit one on the side the light comes from (the left, as the body's own light)
+    expect([lit.shape, lit.colour, lit.alpha]).toEqual(['box', pale, ICE.lit[1]]);
+    expect([away.shape, away.colour, away.alpha]).toEqual(['box', deep, ICE.away[1]]);
+    expect(inIce(lit.x, lit.y)[0]).toBeLessThan(0);
+    expect(inIce(away.x, away.y)[0]).toBeGreaterThan(0);
+    expect(inIce(lit.x, lit.y)[0] - lit.sx / 2).toBeCloseTo(-shaft.sx / 2, 12);
+    expect(inIce(away.x, away.y)[0] + away.sx / 2).toBeCloseTo(shaft.sx / 2, 12);
+    // the edges: three light, then two dark
+    const edges = s.shapes.slice(EDGES, BEFORE);
+    expect(edges.map((p) => [p.shape, p.colour, p.alpha])).toEqual([...Array(3).fill(['box', ice.lightRgb, 1]), ...Array(2).fill(['box', ice.darkRgb, 1])]);
+    for (const e of edges) expect((inIce(e.x, e.y)[0] < 0) === (e.colour === ice.lightRgb) || Math.abs(inIce(e.x, e.y)[0]) < shaft.sx / 4).toBe(true);
+  });
+
+  it('the shards: solid points that grow from the foot, each on its dark shape a line larger, two behind the tall crystal and two before it', () => {
+    const s = sink(40, { pixelL: 1 / 80 });
+    paint(item({ flags: FLAG.stunned }), s.sink);
+    const f = every('')!, bh = f.hL * (1 + 2 * ICE.pad);
+    const points = s.shapes.filter((p) => p.shape === 'tri' && p.alpha === 1);
+    const facets = ICE.shards.filter((sh) => sh[5] === 1).length;
+    expect(points).toHaveLength(2 * ICE.shards.length + facets);
+    expect([...s.shapes.slice(0, BEHIND), ...s.shapes.slice(BEFORE)]).toEqual(points);
+    expect(ICE.shards.slice(0, ICE.behind).length * 2 + ICE.shards.slice(0, ICE.behind).filter((sh) => sh[5] === 1).length).toBe(BEHIND);
+    let k = 0;
+    for (const [at, , , lean, tone, facet] of ICE.shards) {
       const dark = points[k]!, own = points[k + 1]!;
       expect(dark.colour).toBe(ice.darkRgb);
-      expect(own.colour).toBe(ice.rgb);
-      expect(own.alpha).toBe(1);
+      expect(own.colour).toBe([ice.rgb, pale, deep][tone]);
       expect([dark.x, dark.y, dark.rot]).toEqual([own.x, own.y, own.rot]);
-      expect(dark.sx).toBeGreaterThan(own.sx);
-      expect(dark.sy).toBeGreaterThan(own.sy);
-      // it points up (a quarter turn back from the block's lean, and its own lean of the pick) and lies
-      // wholly above the body's box
-      expect(own.rot).toBeCloseTo(block.rot - Math.PI / 2 + ICE.crown[k / 2]![3] * 2 * Math.PI, 12);
-      expect(Math.abs(ICE.crown[k / 2]![3])).toBeLessThan(1 / 16);
-      expect(own.y + own.sx / 2).toBeLessThan(4 - f.hL);
-      // and within the block's width, along the block's own leaning top
-      const along = (own.x - block.x) * Math.cos(block.rot) + (own.y - block.y) * Math.sin(block.rot);
-      expect(Math.abs(along) + own.sy / 2).toBeLessThanOrEqual(block.sx / 2 + 1e-9);
+      // the dark shape is one whole device px larger on every side
+      expect((dark.sx - own.sx) * 80 / 2).toBeCloseTo(Math.max(1, Math.round(ice.darkL * 80)), 9);
+      expect((dark.sy - own.sy) * 80 / 2).toBeCloseTo(Math.max(1, Math.round(ice.darkL * 80)), 9);
+      // it points up, leaning out from the middle by its own pick, never far
+      expect(own.rot).toBeCloseTo(iceLeanOf(0) - Math.PI / 2 + lean * 2 * Math.PI, 12);
+      expect(Math.abs(lean)).toBeLessThan(1 / 16);
+      expect(Math.sign(lean)).toBe(Math.sign(at));
+      // and stands on the foot of the ice's box
+      const [, a, b] = corners(own);
+      expect((a![1] + b![1]) / 2).toBeCloseTo(bh / 2, 12);
+      k += 2;
+      if (facet === 1) { expect(points[k]!.colour).toBe(pale); k += 1; }
     }
+  });
+
+  it('HOLD 1 (the lead, Dec 4, 2026, 7:39 AM MT): no solid ice over the body\'s middle, down to the smallest body at one device px a line: every shard stands and points outside the middle third of the body\'s box', () => {
+    // the bodies' boxes in L as the pack's frames give them: a wide low one, a square one, a tall one; and the regular's own drawn length
+    const boxes: FrameBook[] = [every, () => ({ wL: 1, hL: 1, ax: 0.5, ay: 1 }), () => ({ wL: 2, hL: 1, ax: 0.5, ay: 1 })];
+    let seen = 0;
+    for (const book of boxes) {
+      for (const pixelL of [undefined, 1 / 80]) {
+        for (let id = 0; id < 40; id += 1) {
+          const s = sink(40, pixelL === undefined ? {} : { pixelL });
+          regularPainter(body, book)(item({ id, flags: FLAG.stunned }), s.sink);
+          const b = icedBox()!;
+          expect(b.id).toBe(id);
+          const solid = s.shapes.filter((p) => p.shape === 'tri' && p.alpha === 1);
+          expect(solid.length).toBeGreaterThan(0);
+          for (const p of solid) {
+            const xs = corners(p).map((c) => c[0]);
+            // wholly on one side of the middle third
+            expect(Math.min(...xs.map(Math.abs))).toBeGreaterThan((ICE.clear * b.w) / 2);
+            expect(new Set(xs.map(Math.sign)).size).toBe(1);
+            seen += 1;
+          }
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(0);
+    // RED CONTROL: the same reading faults a point that stands on the middle line
+    paint(item({ flags: FLAG.stunned }), sink(40).sink);
+    expect(Math.min(...corners({ shape: 'tri', x: 3, y: 4, sx: 1, sy: 0.2, rot: -Math.PI / 2, colour: 0, alpha: 1 }).map((c) => Math.abs(c[0])))).toBeLessThan(ICE.clear / 2);
   });
 
   it('holds the body still in the ice: one key, no squash and no lean, whatever the moment', () => {
@@ -244,7 +322,7 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     expect(moving.size).toBeGreaterThan(1);
   });
 
-  it('the block stands still too: the same parts at every moment, and for the same moment in a replay', () => {
+  it('the ice stands still too: the same parts at every moment, and for the same moment in a replay', () => {
     const at = (now: number): Shape[] => { const s = sink(now); paint(item({ flags: FLAG.stunned }), s.sink); return s.shapes; };
     expect(at(13.5).length).toBeGreaterThan(0);
     expect(at(13.5)).toEqual(at(13.5));
@@ -259,7 +337,7 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     expect(s.pics).toEqual(plain.pics);
   });
 
-  it('the scene\'s item `status`, `frozen` after a body: no second block on a body that wears its ice', () => {
+  it('the scene\'s item `status`, `frozen` after a body: no second ice on a body that wears its ice', () => {
     expect(SHOWN_STATUSES).toContain(FROZEN_ITEM.look);
     const mark = (id: number, over: Partial<WorldItem> = {}): WorldItem => ({ ...item({ id, size: 0.5, ...over }), kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as unknown as WorldItem);
     const s = sink(40);
@@ -268,7 +346,7 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     expect(laid).toBeGreaterThan(0);
     frozenMark(mark(7, { flags: FLAG.stunned }), s.sink);
     expect(s.shapes).toHaveLength(laid);
-    // RED CONTROL: the same item after another body, or at another moment of the rules, lays its own block
+    // RED CONTROL: the same item after another body, or at another moment of the rules, lays its own ice
     frozenMark(mark(8), s.sink);
     expect(s.shapes).toHaveLength(2 * laid);
     const later = sink(41);
@@ -276,7 +354,7 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     expect(later.shapes).toHaveLength(laid);
   });
 
-  it('that item after a helper the pick left bare: the block round the helper\'s own box, as a regular wears it', () => {
+  it('that item after a helper the pick left bare: the ice round the helper\'s own box, as a regular wears it', () => {
     const mark = (id: number): WorldItem => ({ ...item({ id, size: 0.5, flags: FLAG.stunned }), kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as unknown as WorldItem);
     const helper = sink(40), regular = sink(40);
     paint(item({ id: 7, form: 'helper', flags: FLAG.stunned }), helper.sink);
@@ -288,17 +366,19 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     const none = sink(40);
     paint(item({ id: 9 }), none.sink);
     frozenMark(mark(9), none.sink);
-    expect(none.shapes[0]!.sx).toBeCloseTo(2 * 0.5 * (1 + 2 * ICE.pad), 12);
+    expect(none.shapes).toHaveLength(ICE.parts);
+    expect(icedBox()).toEqual({ id: 9, cx: 3, cy: 4, w: 2 * 0.5, h: 2 * 0.5, alpha: 1 });
   });
 
-  it('that item with no painted body before it (a stand-in): a block round the item\'s place, its sides the diameter', () => {
+  it('that item with no painted body before it (a stand-in): the ice round the item\'s place, its sides the diameter', () => {
     const s = sink(77);
     const r = 0.4;
     frozenMark({ ...item({ id: 31, size: r }), kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as unknown as WorldItem, s.sink);
-    const block = s.shapes[0]!;
-    expect([block.x, block.y]).toEqual([3, 4]);
-    expect(block.sx).toBeCloseTo(2 * r * (1 + 2 * ICE.pad), 12);
-    expect(block.alpha).toBe(ICE.fill);
+    expect(s.shapes).toHaveLength(ICE.parts);
+    expect(icedBox()).toEqual({ id: 31, cx: 3, cy: 4, w: 2 * r, h: 2 * r, alpha: 1 });
+    const shaft = s.shapes[SHAFT]!;
+    expect(shaft.sx).toBeCloseTo(2 * r * (1 + 2 * ICE.pad) * ICE.wide, 12);
+    expect(shaft.alpha).toBe(ICE.fill);
     expect(s.pics).toHaveLength(0);
   });
 
@@ -334,29 +414,71 @@ describe('the ice block over a frozen body (BUILD-31, 8 (d); game-plan/GAME-PLAN
     expect(dead.shapes).toHaveLength(0);
     const fading = sink(40);
     paint(item({ flags: FLAG.stunned | FLAG.untargetable }), fading.sink);
-    expect(fading.shapes[0]!.alpha).toBeCloseTo(ICE.fill * edgeAndShadow().contourAlpha, 12);
+    expect(fading.shapes).toHaveLength(ICE.parts);
+    expect(fading.shapes[SHAFT]!.alpha).toBeCloseTo(ICE.fill * edgeAndShadow().contourAlpha, 12);
+    expect(fading.shapes[0]!.alpha).toBeCloseTo(edgeAndShadow().contourAlpha, 12);
   });
 
   it('the lines are whole device px where the sink gives a pixel\'s length, never under one', () => {
     const PIXEL_L = 1 / 80;
     const s = sink(40, { pixelL: PIXEL_L });
     paint(item({ flags: FLAG.stunned }), s.sink);
-    const dark = s.shapes.filter((p) => p.shape === 'box' && p.colour === ice.darkRgb);
-    expect(dark).toHaveLength(4);
-    for (const line of dark) {
+    const lines = s.shapes.slice(EDGES, BEFORE);
+    expect(lines.filter((p) => p.shape === 'box' && p.colour === ice.darkRgb)).toHaveLength(2);
+    expect(lines.filter((p) => p.shape === 'box' && p.colour === ice.lightRgb)).toHaveLength(3);
+    for (const line of lines) {
       const px = Math.min(Math.abs(line.sx), Math.abs(line.sy)) / PIXEL_L;
       expect(px).toBeGreaterThanOrEqual(1);
       expect(Math.abs(px - Math.round(px))).toBeLessThan(1e-9);
     }
   });
 
-  it('an elite takes the block over its rim and its body, and the hit\'s flash lies under the ice', () => {
+  it('HOLD 2 (the lead, Dec 4, 2026, 7:39 AM MT): a frozen elite keeps its gold rim readable: the crystal\'s see-through parts are laid first, the rim and the body over them, the ice\'s veil over the body\'s own shape, then the crystal\'s edges and the shards before it', () => {
     const elite = regularPainter(regularBody(ELITE.id, ELITE.part, true), every);
+    const rim = eliteRim();
     const s = sink(40);
     elite(item({ form: 'elite', flags: FLAG.stunned | FLAG.flash }), s.sink);
-    const firstShape = s.order.findIndex((o) => o.startsWith('shape '));
-    expect(firstShape).toBe(s.pics.length);
-    expect(s.order[firstShape - 1]).toContain('/flash-');
-    expect(s.shapes[0]!.colour).toBe(ice.rgb);
+    const isShape = (o: string): boolean => o.startsWith('shape ');
+    // the same crystal as a regular's in the same box: the same shapes in the same order
+    const r = sink(40);
+    paint(item({ flags: FLAG.stunned }), r.sink);
+    expect(s.shapes).toEqual(r.shapes);
+    expect(s.shapes).toHaveLength(ICE.parts);
+    expect(ICE.under).toBe(EDGES);
+    // the order of the picture: the shadow; the crystal's see-through parts; the rim, the body, the hit; the veil; the rest of the crystal
+    const first = s.order.findIndex(isShape);
+    expect(s.order.slice(0, first).every((o) => o.includes('shadow'))).toBe(true);
+    expect(s.order.slice(first, first + ICE.under).every(isShape)).toBe(true);
+    const rest = s.order.length - (ICE.parts - ICE.under);
+    expect(s.order.slice(rest).every(isShape)).toBe(true);
+    expect(s.order.slice(first + ICE.under, rest).some(isShape)).toBe(false);
+    const over = s.pics.slice(s.pics.length - (rest - first - ICE.under));
+    // the rim's two lines, whole: every one of them at its full strength, in the plan's gold and its dark, laid after the shaft and the facets
+    const gold = over.filter((p) => p.tint === rim.goldRgb), dark = over.filter((p) => p.tint === rim.darkRgb);
+    expect(gold.length).toBeGreaterThan(0);
+    expect(dark.length).toBe(gold.length);
+    expect([...gold, ...dark].every((p) => p.frame.includes('/flash-') && p.alpha === 1)).toBe(true);
+    // the veil: the last picture, the body's own shape at the body's place in the plan's ice, as see-through as the shaft; under it the hit's white
+    const veil = over[over.length - 1]!;
+    expect(veil.frame).toContain('/flash-');
+    expect([veil.x, veil.y, veil.tint, veil.alpha, veil.add]).toEqual([3, 4, ice.rgb, ICE.fill, false]);
+    expect(over.filter((p) => p.tint === ice.rgb)).toHaveLength(1);
+    const hit = over[over.length - 2]!;
+    expect([hit.frame.includes('/flash-'), hit.tint]).toEqual([true, WHITE]);
+    // the rim lies outside the veil: no line of it at the body's own place
+    expect([...gold, ...dark].some((p) => p.x === 3 && p.y === 4)).toBe(false);
+    expect(icedBox()).toEqual({ id: 0, cx: 3, cy: 4 - every('')!.hL / 2, w: every('')!.wL, h: every('')!.hL, alpha: 1 });
+  });
+
+  it('RED CONTROL of hold 2: a regular wears no rim: no veil, and its whole crystal over its pictures, as before; an elite that is not frozen wears no veil and no ice', () => {
+    const s = sink(40);
+    paint(item({ flags: FLAG.stunned | FLAG.flash }), s.sink);
+    expect(s.pics.some((p) => p.tint === ice.rgb)).toBe(false);
+    expect(s.order.findIndex((o) => o.startsWith('shape '))).toBe(s.pics.length);
+    const elite = regularPainter(regularBody(ELITE.id, ELITE.part, true), every);
+    const e = sink(40);
+    elite(item({ form: 'elite', flags: FLAG.flash }), e.sink);
+    expect(e.shapes).toHaveLength(0);
+    expect(e.pics.some((p) => p.tint === ice.rgb)).toBe(false);
   });
 });

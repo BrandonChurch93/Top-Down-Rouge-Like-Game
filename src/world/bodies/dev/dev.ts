@@ -35,15 +35,18 @@ import { paintFloors } from '../../floors/index';
 import type { FrameBook } from '../regular';
 import { catalogue, enemyAttackNumber } from '../../../data/index';
 import { ticksOf } from '../../../sim/contract/ticks';
-import { enter, entered, frame, frameInfo, register, unregister } from '../../index';
+import { ANY, enter, entered, frame, frameInfo, lookFor, register, unregister } from '../../index';
+import { installField, installMarks } from '../../marks/index';
+import { shapeTouches } from '../../../sim/enemies/hand';
 import { attackAt } from '../clip';
 import type { Moment } from '../clip';
 import { PAINTED, installBodies } from '../index';
 import { eliteLines, frozenOf, regularBody, regularPainter } from '../regular';
 import { edgeAndShadow, eliteRim, iceBlock, lineNumber, veteranRing } from '../plan';
 import { FLAG } from '../../index';
-import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf, layIce } from '../ice';
-import { layCrystals, layCutBlock, shapesOf } from './ice-offers';
+import { mixRgb } from '../colour';
+import { FROZEN_ITEM, ICE, frozenMark, iceLeanOf, iceVeil, icedBox, layIce } from '../ice';
+import { layBlock, layCutBlock, layOffered, shapesOf } from './ice-offers';
 import { BODIES as BIG_LINES } from '../big/index';
 
 /** Where still.mjs tells the packer to write; the packs the body reads: its keys and the shadow all bodies share. */
@@ -111,8 +114,42 @@ interface PageHands { heightPx?: number; capRow?: WorldSink['capRow']; flashing?
 let hands: PageHands = {};
 const handing = (p: WorldPainter): WorldPainter => (it, s) => {
   const { veteran, ...more } = hands;
-  p(veteran === true && it.form === 'elite' ? { ...it, flags: it.flags | FLAG.veteran } : it, Object.keys(more).length ? { ...s, ...more } : s);
+  const sink = Object.keys(more).length ? { ...s, ...more } : s;
+  // the ice held back (hold): a body's painter lays no shape but its ice (tests/world/bodies/frozen.test.ts), so its shapes are dropped
+  p(veteran === true && it.form === 'elite' ? { ...it, flags: it.flags | FLAG.veteran } : it, iceHeld ? noIce(sink) : sink);
 };
+
+/** The game's own marks of danger and of health, as the app's `install` names them (src/world/index.ts; src/world/marks read, not written): for a still of the level that shows a mark. `field`: whether the pack held has the health mark's pictures. */
+function marksOn(): { rows: number; field: boolean } { return { rows: installMarks(), field: installField() }; }
+
+/**
+ * A CONTROL OF A PROOF: the level's picture with a thing of it held back by the page, so that what the thing
+ * is on the DRAWN picture can be read as the difference of two stills of the same tick. `ice`: no body's ice
+ * and no ice of the scene's `frozen` item; `health`: no health mark; `danger`: no mark of a hazard, no
+ * warning. An empty list sets the game's own lines back. Nothing here changes the run.
+ */
+const NONE: WorldPainter = () => {};
+/** The ice's veil over a rimmed body's own shape (../ice.ts, iceVeil): the one picture of a body's shape in the plan's ice. */
+const isVeil = (name: string, tint: number): boolean => name.includes('/flash-') && tint === iceVeil().rgb;
+/** A sink that lays nothing of the ice: no shape (a body lays shapes for its ice alone) and no veil. */
+const noIce = (sink: WorldSink): WorldSink => ({ ...sink, add: () => {}, picture: (name, x, y, sx, sy, rot, tint, alpha, ax, ay, add) => { if (!isVeil(name, tint)) sink.picture(name, x, y, sx, sy, rot, tint, alpha, ax, ay, add); } });
+let iceHeld = false;
+let held: { kind: Parameters<typeof register>[0]; look: string; form: string; was: WorldPainter }[] = [];
+function hold(what: readonly ('ice' | 'health' | 'danger')[]): string[] {
+  for (const h of held) register(h.kind, h.look, h.form, h.was);
+  held = [];
+  iceHeld = what.includes('ice');
+  const swap = (kind: Parameters<typeof register>[0], look: string, form: string): void => {
+    const was = lookFor(kind, look, form);
+    if (was === null) return;
+    held.push({ kind, look, form, was });
+    register(kind, look, form, NONE);
+  };
+  if (iceHeld) swap(FROZEN_ITEM.kind, FROZEN_ITEM.look, FROZEN_ITEM.form);
+  if (what.includes('health')) swap('health', ANY, ANY);
+  if (what.includes('danger')) { swap('hazard', ANY, ANY); swap('warning', ANY, ANY); }
+  return held.map((h) => `${h.kind} ${h.look} ${h.form}`);
+}
 
 /** The game's own painted floor, as the app's `install` names it (src/world/index.ts): for the stills of a proof that stands on the level's floor. */
 function floorOn(): void { paintFloors(); }
@@ -409,9 +446,10 @@ function rideToAct(seconds: number, cuts: number, part?: string): { found: { tic
  * Ride on, a tick at a time, from where the run stands, until the rules themselves hold a painted body frozen
  * (Enemy.shown holds `frozen`, E14, and Enemy.stunUntil is past the tick) well inside the view, and
  * `into` ticks of its Freeze have gone; at most `seconds` more of the rules' clock. "Well inside" and clear
- * of the knight as rideToDeath's. What was found, or null.
+ * of the knight as rideToDeath's. `want`: a body of that form alone, or (`danger`) a body with a mark of
+ * danger of its own that still warns. What was found, or null.
  */
-function rideToFrozen(seconds: number, into: number, part?: string): { tick: number; clockS: number; id: number; look: string; form: string; part: string; until: number; x: number; y: number; pxPerL: number; frozenInView: number } | null {
+function rideToFrozen(seconds: number, into: number, part?: string, want?: 'regular' | 'elite' | 'danger'): { tick: number; clockS: number; id: number; look: string; form: string; part: string; until: number; x: number; y: number; pxPerL: number; frozenInView: number; tells: { id: number; attack: string; phase: string; liveAt: number }[] } | null {
   const sim = need();
   const hz = settingNumber('sim_step_hz');
   const until = sim.state.clock.tick + seconds * hz;
@@ -428,13 +466,68 @@ function rideToFrozen(seconds: number, into: number, part?: string): { tick: num
       if (!since.has(e.id)) since.set(e.id, now);
       const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form))!;
       if (part !== undefined && b.part !== part) continue;
+      // what the proof asks of the body: its form, or a mark of danger of its own that warns still (LR80: a frozen body's marks stay as they are)
+      const tells = st.hazards.filter((h) => h.owner === 'enemies' && h.ownerId === e.id && h.phase === 'tell').map((h) => ({ id: h.id, attack: h.attack, phase: h.phase, liveAt: h.liveAt }));
+      if ((want === 'regular' || want === 'elite') && e.form !== want) continue;
+      if (want === 'danger' && tells.length === 0) continue;
       // clear of the knight, who stands at the view's middle, by an eighth of the view's shorter side (as rideToDeath)
       if (now - since.get(e.id)! < into || !inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
-      return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, until: e.stunUntil, x: e.pos.x, y: e.pos.y, pxPerL: k, frozenInView: frozen.filter(inside).length };
+      return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, until: e.stunUntil, x: e.pos.x, y: e.pos.y, pxPerL: k, frozenInView: frozen.filter(inside).length, tells };
     }
   }
   return null;
 }
+/**
+ * Ride on, a tick at a time, until a painted body stands well inside the view and clear of the knight
+ * (rideToFrozen's framing) as the proof asks: `elite`, an elite (who wears a health mark); `danger`, a body
+ * whose place lies in a mark of danger on the ground that still warns (a hazard of the rules in its tell,
+ * whoever made it), and has for `into` ticks. At most `seconds` more of the rules' clock. What was found, or
+ * null. For the stand-in of `standIn`.
+ */
+function rideToTell(seconds: number, into: number, want: 'elite' | 'danger'): { tick: number; clockS: number; id: number; look: string; form: string; part: string; x: number; y: number; pxPerL: number; tells: { id: number; attack: string; phase: string; liveAt: number; ownerId: number }[] } | null {
+  const sim = need();
+  const hz = settingNumber('sim_step_hz');
+  const until = sim.state.clock.tick + seconds * hz;
+  const since = new Map<number, number>();
+  while (sim.state.clock.tick < until && sim.state.run.end === null) {
+    const report = sim.step(inputs(sim.state, hz));
+    scene.tick(sim.state, report.events);
+    follow(sim.state);
+    const st = sim.state, now = st.clock.tick, v = st.view, k = Math.max(width / v.w, height / v.h);
+    const inside = (e: { pos: { x: number; y: number } }): boolean => Math.abs(e.pos.x - v.x) < (INSIDE * width) / k / 2 && Math.abs(e.pos.y - v.y) < (INSIDE * height) / k / 2;
+    const under = (e: { pos: { x: number; y: number } }) => st.hazards.filter((h) => h.phase === 'tell' && shapeTouches(h.shape, e.pos, 0));
+    const asked = st.enemies.filter((e) => e.hp > 0 && BODIES.some((b) => b.id === e.body && b.forms.includes(e.form)) && (want === 'elite' ? e.form === 'elite' : under(e).length > 0));
+    for (const id of since.keys()) if (!asked.some((e) => e.id === id)) since.delete(id);
+    for (const e of asked) {
+      if (!since.has(e.id)) since.set(e.id, now);
+      if (now - since.get(e.id)! < into || !inside(e) || Math.hypot(e.pos.x - v.x, e.pos.y - v.y) < Math.min(v.w, v.h) * CLEAR) continue;
+      const b = BODIES.find((x) => x.id === e.body && x.forms.includes(e.form))!;
+      const tells = under(e).map((h) => ({ id: h.id, attack: h.attack, phase: h.phase, liveAt: h.liveAt, ownerId: h.ownerId }));
+      return { tick: now, clockS: now / hz, id: e.id, look: e.body, form: e.form, part: b.part, x: e.pos.x, y: e.pos.y, pxPerL: k, tells };
+    }
+  }
+  return null;
+}
+
+/**
+ * A STAND-IN OF A PROOF, said as one on every sheet that shows it: the body `id` is drawn as the rules would
+ * show it frozen at this tick (Enemy.shown holds `frozen`, E14; Enemy.stunUntil past the tick), in a COPY of
+ * the state that is handed to the scene for the picture alone. The run's own state is not touched: the rules
+ * hold no Freeze there. `null` ends it (standIn). What a proof says of such a picture it reads from the picture.
+ */
+let staged: number | null = null;
+function standIn(id: number | null): void { staged = id; }
+function pictured(): State {
+  const state = need().state;
+  if (staged === null) return state;
+  const copy = structuredClone(state);
+  const e = copy.enemies.find((x) => x.id === staged);
+  if (!e) throw new Error(`the page staged a Freeze on body ${staged}, which the rules do not hold`);
+  e.shown = [...(e.shown ?? []).filter((w) => w !== FROZEN_ITEM.look), FROZEN_ITEM.look] as typeof e.shown;
+  e.stunUntil = Math.max(e.stunUntil, copy.clock.tick + 1);
+  return copy;
+}
+
 /** The page's framing: the middle share of the view a body must lie in to be well inside it. No number of the game. */
 const INSIDE = 0.7;
 /** The page's framing: the least way from the view's middle, as a share of its shorter side. No number of the game. */
@@ -462,7 +555,7 @@ function where(id: number): { x: number; y: number; px: number; py: number; pxPe
 function show(alpha: number): { parts: number; pool: number; dynamicShapes: number; pictures: number; standIns: number } {
   handed = [];
   scene.setDiagnostic('none');
-  scene.draw(need().state, alpha);
+  scene.draw(pictured(), alpha);
   stage.renderer.render(top);
   finish(stage);
   return { ...(scene as LevelView).counts(), standIns: scene.standIns().length };
@@ -640,20 +733,20 @@ async function strip(moments: StripMoment[], px: number, zoom: number, ground: n
   return { url: big.toDataURL('image/png'), width: w * zoom, height: h * zoom, frames, shapes, moved };
 }
 
-/** The ice a still of `iceStill` wears: the block as built (../ice.ts), or one of the two offers (./ice-offers.ts). */
-const ICE_LAYS = { built: layIce, cut: layCutBlock, crystals: layCrystals, bare: (): void => { /* the frozen body with no ice laid: what the proof measures the ice against */ } } as const;
+/** The ice a still of `iceStill` wears: the game's (../ice.ts: the crystals), or a look kept for the sheets (./ice-offers.ts: offer A, the former block). */
+const ICE_LAYS = { built: layIce, over: layIce, offered: layOffered, cut: layCutBlock, block: layBlock, bare: (): void => { /* the frozen body with no ice laid: what the proof measures the ice against */ } } as const;
 type IceMode = keyof typeof ICE_LAYS;
 /** The page's own: the clear room round the widest of a body's three stills, in L. */
 const ICE_ROOM_L = 0.12;
 
 /**
  * ONE FROZEN BODY at `px` pixels a L, standing still, on a floor (a PNG's data address, laid pixel for pixel
- * about the still's middle; it must cover the still), wearing the block as built or an offer: for the sheet
- * of the lead's mail of Dec 4, 2026, 6:00 AM MT. NOTHING HERE IS BUILT IN THE GAME: the body is painted by the
- * game's own painter with the game's own ice (a regular and an elite lay it themselves; a giant, the boss and
- * the named elite tell their box and the scene's `frozen` item lays it: ../ice.ts, frozenMark), and for an
- * offer the page's sink holds the built block's shapes back, reads the body's box out of the block's first
- * two boxes (layIce: the middle band and the strip above it) and lays the offer over the same box.
+ * about the still's middle; it must cover the still), wearing the game's ice or a look of the sheets: for the
+ * sheets of the lead's mails of Dec 4, 2026, 6:00 and 7:39 AM MT. The body is painted by the game's own
+ * painter with the game's own ice (a regular and an elite lay it themselves; a giant, the boss and the named
+ * elite tell their box and the scene's `frozen` item lays it: ../ice.ts, frozenMark): `built` is that and
+ * nothing else. For another look the page's sink holds the game's shapes back, asks the box the ice was laid
+ * round (../ice.ts, icedBox) and lays the look over the same box: THAT is laid by the page, not by the game.
  * `look`, `form`: a painted body's (../index.ts, PAINTED: its part or its id) or a big one's (../big/index.ts,
  * BODIES). The three modes of one body give stills of one size with the body at one place: the room is the
  * widest of them (`bare`, the frozen body with no ice, is the fourth: the proof measures the ice against it). Gives the PNG, the shapes the ice cost, and the block's box in px of the still (before its lean).
@@ -667,30 +760,34 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
   type Call = { shape: 'box' | 'tri'; x: number; y: number; sx: number; sy: number; rot: number; colour: number; alpha: number };
   /** Paint the body at (x, y) into `out`: its pictures as the painter lays them, its ice in the mode asked. */
   const paintInto = (x: number, y: number, as: IceMode, out: { add: (c: Call) => void; picture: WorldSink['picture'] }): { box: { cx: number; cy: number; w: number; h: number }; shapes: number } => {
-    const built: Call[] = [];
+    // `built`: the picture in the game's own order (a rimmed body stands IN its crystal: shapes, pictures, shapes). Any other look: the
+    // body with nothing of the game's ice (no shape, no veil), and the look laid over it round the same box.
+    let laid = 0;
     const sink = {
       now, widthPx: win.widthPx, pixelL: 1 / px,
       ...(win.heightPx === undefined ? {} : { heightPx: win.heightPx }),
       ...(win.capRow === undefined ? {} : { capRow: win.capRow }),
       add: (shape: string, sx0: number, sy0: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => {
         if (shape !== 'box' && shape !== 'tri') throw new Error(`a frozen body lays boxes and points alone, got "${shape}"`);
-        built.push({ shape, x: sx0, y: sy0, sx, sy, rot, colour, alpha });
+        laid++;
+        if (as === 'built') out.add({ shape, x: sx0, y: sy0, sx, sy, rot, colour, alpha });
       },
-      picture: out.picture,
+      picture: (name: string, x0: number, y0: number, sx: number, sy: number, rot: number, tint: number, alpha: number, ax?: number, ay?: number, add?: boolean) => {
+        if (as === 'built' || !isVeil(name, tint)) out.picture(name, x0, y0, sx, sy, rot, tint, alpha, ax, ay, add);
+      },
     } as unknown as WorldSink;
     const item = { kind: 'enemy', id, x, y, x2: 0, y2: 0, size: 0, size2: 0, angle: 0, arc: 0, facing, look: big ? big.look : small!.id, form, t: 0, value: 1, flags: FLAG.stunned, speed: 0 } as WorldItem;
     if (small && !frozenOf(item)) throw new Error('the page asked a frozen body and the painter would not hold it one');
     painter(item, sink);
     // the scene's `frozen` item right after the body (R78): the block where the painter has told its box alone
     frozenMark({ ...item, kind: FROZEN_ITEM.kind, look: FROZEN_ITEM.look, form: FROZEN_ITEM.form } as WorldItem, sink);
-    if (built.length !== ICE.parts) throw new Error(`the built block is ${ICE.parts} shapes, the painter laid ${built.length}`);
-    // the body's box out of the built block: its middle band's middle and width, its height the band's and twice the strip's over it
-    const band = built[0]!, strip0 = built[1]!;
-    const bw = band.sx, bh = band.sy + 2 * strip0.sy;
-    const box = { cx: band.x, cy: band.y, w: bw / (1 + 2 * ICE.pad), h: bh / (1 + 2 * ICE.pad) };
-    if (as === 'built') { built.forEach(out.add); return { box, shapes: built.length }; }
+    if (laid !== ICE.parts) throw new Error(`the game's ice is ${ICE.parts} shapes, the painter laid ${laid}`);
+    // the body's box: the one the game's ice was laid round
+    const box = icedBox();
+    if (box === null || box.id !== id) throw new Error('the game laid no ice round the body the page asked frozen');
+    if (as === 'built') return { box, shapes: laid };
     let shapes = 0;
-    ICE_LAYS[as]({ ...sink, add: (shape: string, sx0: number, sy0: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { shapes++; out.add({ shape: shape as Call['shape'], x: sx0, y: sy0, sx, sy, rot, colour, alpha }); } } as unknown as WorldSink, box.cx, box.cy, box.w, box.h, id, band.alpha / ICE.fill);
+    ICE_LAYS[as]({ ...sink, add: (shape: string, sx0: number, sy0: number, sx: number, sy: number, rot: number, colour: number, alpha: number) => { shapes++; out.add({ shape: shape as Call['shape'], x: sx0, y: sy0, sx, sy, rot, colour, alpha }); } } as unknown as WorldSink, box.cx, box.cy, box.w, box.h, id, box.alpha);
     return { box, shapes };
   };
   // the room: the widest of the three stills about the body's place, each picture and shape by the circle round it
@@ -758,10 +855,13 @@ async function iceStill(look: string, form: string, mode: IceMode, px: number, f
     lean: iceLeanOf(id), darkPx: Math.max(1, Math.round(iceBlock().darkL * px)),
   };
 }
-/** What the ice costs in shapes on one body: the block as built and the two offers (the sheet says it beside the cap rows). */
-function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, number> } {
+/** What the ice costs in shapes on one body: the game's and the sheets' two other looks (the sheet says it beside the cap rows). */
+function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, number>; look: { clear: number; pad: number; wide: number; lit: number; away: number; rimGoldRgb: number; rimDarkRgb: number; lightRgb: number; darkRgb: number; solidRgb: number[] } } {
   return {
-    shapes: { built: ICE.parts, cut: shapesOf(layCutBlock), crystals: shapesOf(layCrystals), bare: 0 },
+    // what a proof must know to measure the look on a still: the middle the shards keep clear (a share of the body's box), the ice's margin, the rim's two colours and the ice's, by their names in the plan
+    look: { clear: ICE.clear, pad: ICE.pad, wide: ICE.wide, lit: ICE.lit[0], away: ICE.away[0], rimGoldRgb: eliteRim().goldRgb, rimDarkRgb: eliteRim().darkRgb, lightRgb: iceBlock().lightRgb, darkRgb: iceBlock().darkRgb,
+            solidRgb: [iceBlock().rgb, mixRgb(iceBlock().rgb, iceBlock().lightRgb, ICE.pale), mixRgb(iceBlock().rgb, iceBlock().darkRgb, ICE.deep)] },
+    shapes: { built: ICE.parts, over: ICE.parts, offered: shapesOf(layOffered), cut: shapesOf(layCutBlock), block: shapesOf(layBlock), bare: 0 },
     // the most ordinary bodies on the field at once in each cap row (the plan's values by their names): a frozen pack is at most so many blocks
     caps: { phone: settingNumber('cap_phone'), ipad: settingNumber('cap_ipad'), computer: settingNumber('cap_computer') },
   };
@@ -771,7 +871,7 @@ function iceCost(): { shapes: Record<IceMode, number>; caps: Record<CapRowName, 
 const HALF_UNIT = 0.5, WHITE_FILL = 0xffffff;
 
 const bodiesDev = {
-  load, floorOn, paint, laid, strip, iceStill, iceCost, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, where, show, png,
+  load, floorOn, marksOn, hold, paint, laid, strip, iceStill, iceCost, letterRing, mostZoom, startRun, ride, rideTo, rideToDeath, rideToAct, rideToFrozen, rideToTell, standIn, where, show, png,
   bodies: BODIES.map(({ id, part, elite, hook, cycle, body }) => ({
     id, part, elite, drawnL: body.drawnL,
     hook: { card: hook.card, tell: hook.times.tell, strike: hook.times.strike, recovery: hook.times.recovery, cycle, keys: { windup: [...hook.windup.starts], strike: [...hook.strike.starts], recovery: [...hook.recovery.starts] } },

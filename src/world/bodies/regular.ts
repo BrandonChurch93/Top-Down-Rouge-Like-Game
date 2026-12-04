@@ -8,7 +8,8 @@ import type { WorldItem, WorldPainter, WorldSink } from '../../contracts/world';
 import { FLAG } from '../index';
 import type { BodyClips, Moment } from './clip';
 import { clipsOf, frameOf, poseAt } from './clip';
-import { layIce, noteBody } from './ice';
+import { mixRgb } from './colour';
+import { iceVeil, layIce, noteBody } from './ice';
 import { ELITE_CLASS, bodyOfPlan, drawnLengthL, edgeAndShadow, eliteClipTable, eliteRim, hitLookOf, reducedHitTint, regularClipTable, veteranRing } from './plan';
 
 /** What the pack says of a frame: the size it stands for on the ground and its anchor as shares of the frame. */
@@ -65,13 +66,8 @@ export function regularBody(id: string, part: string, elite = false, veteran = f
   return { id, part, clips, drawnL: drawnLengthL(elite ? ELITE_CLASS : body.className), elite, veteran: elite && veteran };
 }
 
-/** A colour between two, channel by channel: `share` 0 the first, 1 the second. */
-export function mixRgb(a: number, b: number, share: number): number {
-  const ch = (shift: number): number => Math.round(((a >> shift) & BYTE) + (((b >> shift) & BYTE) - ((a >> shift) & BYTE)) * share) << shift;
-  return ch(RED_SHIFT) | ch(GREEN_SHIFT) | ch(0);
-}
-/** A channel of a colour 0xRRGGBB: its mask and where red and green stand. The layout of a colour, not numbers of the game. */
-const BYTE = 0xff, RED_SHIFT = 16, GREEN_SHIFT = 8;
+/** A colour between two (colour.ts): named here too, where its first readers found it. */
+export { mixRgb };
 
 /** Where the middle of a frame lies from its anchor, in L of the picture's own space (x toward its facing, y down). */
 function middleOf(f: FrameFacts): readonly [number, number] {
@@ -215,6 +211,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
       one(`${kind}nohead-${key}`, x, y, rgb, a);
       one(`${kind}head-${key}`, x, y, rgb, a, shift[0], shift[1]);
     };
+    // A frozen body that wears a rim stands IN its crystal (ice.ts, the lead's second hold): the crystal's
+    // see-through half under the rim and the body, the veil and its other half over them, below.
+    const [mx, my] = middleOf(f);
+    const bx = item.x + mx * scale * item.facing, by = item.y + my * scale, bw = f.wL * scale, bh = f.hL * scale;
+    const within = frozen && lines !== null;
+    if (within) layIce(sink, bx, by, bw, bh, item.id, alpha, 'under');
     // PICK (game-plan/ENEMIES-elites.md l.20, `a thin steady gold line round the body`): the rim stands while
     // the body is whole; a body that fades (the end of its death, an elite that cannot be struck) wears none,
     // since a line laid under a body shows through it once the body is clear.
@@ -261,10 +263,12 @@ export function regularPainter(body: RegularBody, frames: FrameBook, radiusL = 0
     // The ice block over a frozen body, over all of it (ice.ts): round the box of the key it stands in. A
     // stunned body tells its box, so that the scene's `frozen` item after it finds the body it is of.
     if ((item.flags & FLAG.stunned) !== 0) {
-      const [mx, my] = middleOf(f);
-      const cx = item.x + mx * scale * item.facing, cy = item.y + my * scale;
-      noteBody(sink, item.id, cx, cy, f.wL * scale, f.hL * scale, alpha);
-      if (frozen) layIce(sink, cx, cy, f.wL * scale, f.hL * scale, item.id, alpha);
+      noteBody(sink, item.id, bx, by, bw, bh, alpha);
+      if (within) {
+        const veil = iceVeil();
+        lay('flash-', item.x, item.y, veil.rgb, veil.alpha * alpha);
+        layIce(sink, bx, by, bw, bh, item.id, alpha, 'over');
+      } else if (frozen) layIce(sink, bx, by, bw, bh, item.id, alpha);
     }
   };
 }

@@ -3,10 +3,13 @@
 // with the hit's tint, nor the tint with the shadow.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { settings } from '../../../src/data/index';
 import * as plan from '../../../src/world/bodies/plan';
 import { edgeAndShadow, reducedHitTint } from '../../../src/world/bodies/plan';
+import { BODY_TEST_LIMIT_MS } from './limit';
+
+vi.setConfig({ testTimeout: BODY_TEST_LIMIT_MS });
 
 /** The look values of the hit, as plan.ts names them: read where they stand, so this file builds before and after them. */
 const look = (): { reducedAlpha: number } | undefined => (plan as unknown as { HIT_LOOK?: { reducedAlpha: number } }).HIT_LOOK;
