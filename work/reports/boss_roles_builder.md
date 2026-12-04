@@ -58,6 +58,131 @@ check by the boss agent's frame); the test frame records it as `RoleCalls.wayOut
 
 Of a `Role` (`role.ts`): `cardOf?(word)` (SEAMS A, below): the code of the kit card a word of the loop
 belongs to, '' for a word of no card. Every role of the kit has it (`stamped`).
+`hit?(state, ctx, fight, body, dealt, hit?)` (AFTER BUILD-57, below): the sixth word is the hit as
+boss.damage was handed it, `isTick(hit)` true for a tick of a status; a tick is told to no signature's
+`struck` (a fallen block), `rung` (the clapper) or `hit` (the body); the standard's `struck` sums it.
+`died()` of the Marksman and the Skylord set the body where it is next seen. `rideGoal` (`role.ts`),
+`runnerLeaves` and `runnerGatePoints` (`runner.ts`): the place a ride ends on, told beforehand.
+
+## AFTER BUILD-57: a tick is no hit, the two died(), runnerLeaves, the lead's check on the still knight (Dec 4, 2026, 1:53 PM MT)
+
+On the hand-in of 12:52 PM MT (`3f90e40d76b36044ec67809d52f2a053d4043755`, taken by the lead at 12:57 PM
+MT for the round after), same base (`origin/trial/t39` `0592589fb65cbc9928d859da74709862bbc6639e`; nothing
+merged since). Each build red first and its own commit. THE HAND-IN is the sha of this report's commit,
+in my mail.
+
+**NEW IN THE SEAMS' LIST** (all in files of mine; nothing of SIGNS A's or B's moved):
+- `Role.hit?(state, ctx, fight, body, dealt, hit?: EnemyHit)` (`role.ts`): the sixth word is the hit as
+  boss.damage was handed it; `isTick(hit)` (`role.ts`) is true for a hit of the kind 'status'. Left out:
+  a weapon's own hit, as every hit was before. THE FRAME DOES NOT HAND IT YET (the boss agent's three
+  calls of role.hit in src/sim/boss/index.ts; agreed with him by mail, 12:56 PM MT: his first rev on a
+  head that holds this role.ts). Until then nothing of this section's point 1 is in the game.
+- `rideGoal(g, ring, r, to, from?)` (`role.ts`): the place a ride for `to` ends on; `rideToward` heads
+  for it and no other.
+- `runnerLeaves(g, ring, r, gate, from?): Vec` and `runnerGatePoints(ring): { top, bottom }`
+  (`runner.ts`), asked by the boss agent for the ring's lock (12:56 PM MT): where a Runner of radius `r`
+  passes the wall at a gate. `gate` is the gate's point on the wall, as the Runner's own state holds it.
+- `died()` of the Marksman and of the Skylord set the body where it is next seen (point 2).
+
+**1. A TICK OF A STATUS IS DAMAGE AND NEVER A HIT** (BUILD-57 point 4, F1 to F3).
+- RED `0d650cc6dea2c539273057d80ae1a7082397265f`: tests/sim/boss/tick-no-hit.test.ts 2 failed, 1 passed,
+  1 todo. The red test found one fault more: the wrapper that stamps a role's card (`stamped`, role.ts)
+  dropped the sixth word.
+- THE MEND `3a4f171fed843656bd81d561f47b5bd8ef1701c4`: F1, a fallen block's target (skylord.ts hit()): a
+  tick refills the part's bar and is told to no signature (`struck`). F2 and F3, the land's placed
+  target (warlord.ts hit()): a tick refills the clapper's bar and rings nothing (`rung`), on its own tick
+  or in a later window. STANDS: the standard sums a tick as a weapon's (the card sums damage).
+- WHETHER F3'S TIMES REACH (the lead's UNKNOWN): UNKNOWN still. I measured no real Bleed on the Bell
+  Captain's clapper in the real loop; the role's side is shut whether they reach or not.
+- THE SAME RULE ON THE BOSS'S OWN BODY, A PICK (at the line in beat.ts, on point 4's own words "asks for
+  a hit made from a place"; the point is headed THE PARTS and rules no body). RED
+  `b6bafad38ebf4e071aaf890f3c3a69191620ea86`: 5 failed (the five roles), 3 passed, 1 todo. THE MEND
+  `c7c5edc6f239bf2d20239534bf3286ff6ce997b5`: `bt.hit` of beat.ts takes the hit and tells a tick to no
+  signature's `hit`; the five roles hand it on. Six signatures answer that seam by where the rider
+  stands as the hit lands (runner-la2, runner-la5, skylord-la2, skylord-la5, warlord-la2, warlord-la5):
+  none of their files is touched. The health a tick takes is still theirs by `beat`, asked at every
+  joint; the Runner's spill goes by its health and counts a tick. If the lead says no: revert that one
+  commit and its red.
+- NOT DONE: the real-frame case (a real Bleed on the Ember Wyrm's slab and the Bell Captain's clapper
+  through boss.damage) is an `it.todo` of tick-no-hit.test.ts until the frame hands the hit.
+
+**2. A BOSS'S DEATH IS SEEN WHOLE** (BUILD-57 point 3 (d); the plan agreed with the boss agent, 12:19 and
+12:56 PM MT: the frame's die() calls the role's died() before it lays the pile, the chest or the event,
+and reads the body's place after it; that hold of the frame is his, red first).
+- THE MARKSMAN. RED `6a12a5ad9f2f40b2f19364430710aa4540b8f6f6` (1 failed: she lay between the leap's two
+  ends, no target). THE MEND `b60f0f487fc567af8466e7f27d80da04559a4370`: killed in the strike of a leap
+  her signature called unseen she is set at her leap's landing, a target again, before the signature is
+  told (`ended`). The landing is the leap's own end, cut at a solid on its way: a place she stands on. In
+  the TELL of an unseen leap she is seen and stays (`unseen` stands in the bag from the lock: my first
+  mend moved her there too; found by reading, a case added, and it bites: MEASURED red without the
+  phase's check). A leap that is seen leaves her where she is.
+- THE SKYLORD. RED `02f06a5506cb71412651ad1b571d67f44a5b5446` (1 failed: air 'out', no target). THE MEND
+  `8d7e6e2ae8c3f41fba66fe1b4041ce40fb627aa7`: killed out of the view it is set air 'air', a target
+  again. Its shadow's place IS the body's own place, held inside the ring's wall and the map's on every
+  tick: nothing steps. In the view it dies where it is.
+- IN ONE LINE, as the lead asked: the role's died() sets the body where it is next seen (her leap's
+  landing; the air over its shadow), a target again, and the frame pays once there.
+- THE STORED RIDES THAT MOVE (BUILD-57 3 (e)): UNKNOWN. A ride moves only where a tick kills a boss in
+  one of the two states; I ran no replay on this head (`node tools/replay.mjs` not run).
+
+**3. runnerLeaves** `11311504212d889f1c42feae589ceda108326a8c`. No motion changed: the ride and `toGate`
+read the same two functions. tests/sim/boss/runner-gate-prop.test.ts, 4 new cases: the gates' points are
+the state's own; with no prop it is the gate's point drawn in by the body and the ride ends on it; with
+the made case's prop before either gate, told from where the body stands on every tick of the ride from
+four starts it is one place, free, and the ride ends on it.
+
+**4. THE STILL KNIGHT, the lead's rulings of 12:57 PM MT** `3345c32c5be30b7260bc1b468eca90d50c969ae5`
+(tests/sim/boss/still-knight.test.ts, comments and todos only, no expect moved).
+- (a) THE RUNNER: no bound. "BUILD-55 point 3 forbids a place to win from without playing; a knight who
+  stands still against a Runner wins nothing: the Runner flees by its cards' When and its fight ends by
+  its leaving." The todo stays with this reason beside it.
+- (b) THE PLAIN WARLORD: "the kit as the plan writes it, while its guards lay the danger". Its todo is
+  ended by the ruling (1 todo in the file, was 2); the expect on its guards' danger tells stands.
+- THE CHECK ASKED (scratch, never committed; real loop, seed BED_SEEDS[0], the knight sends nothing, his
+  health and the boss's filled every tick; LA1.6 fight 2 and LA1.8 fight 0 plain, LA1.9 fight 2 and
+  LA1.10 fight 0 stronger; the middle and (3, 2)). MEASURED 12:58 to 1:00 PM MT on `3a4f171f`:
+  - The last guard never stays dead: with his weapons as they are, in 180 s the guards are never all
+    dead on LA1.6, LA1.8, LA1.9 (2 to 6 alive at each 5 s mark); on LA1.10 once, for 3.1 s.
+  - The made case (from 20 s every guard is held at a thousandth of its health, 120 s): all dead 20
+    times (plain), 12 times (stronger); new ones back after 0.1 to 3.4 s (plain), 0.0 to 9.8 s (stronger).
+    The longest time with no tell of a danger AND no hit on him: 7.55 s (LA1.6), 5.08 s (LA1.8, middle),
+    6.25 s (both stronger). The longest with no tell of a danger alone: 17.78 s, 14.35 s, 13.85 s.
+  - With guards at full health he is hurt mostly by TOUCH, which has no tell: 336 to 349 contact hits in
+    180 s against 3 to 8 told attacks; the longest with no danger tell 53.50 s (LA1.6), 47.83 s (LA1.8),
+    with neither tell nor hit 4.03 s and 4.45 s. A CORRECTION of my word "attacked by its guards' tells".
+  - TAKEN by the lead, 1:02 PM MT: no red; the guards' touch is the enemies' kit.
+
+**5. THE STANDARD'S BAR AND THE KILL EFFECTS** (the lead's line asked, BUILD-57 point 4 (d)). MY LINE OF
+12:55 PM MT: the weapons' `stepped` counts the form 'part', so the standard pays kill effects by the
+steps of its own bar. RULED 1:01 PM MT: "A PART PAYS NO KILL EFFECT BY A BAR OF ITS OWN"; the mend is the
+weapons' builder's. MINE, as ordered: one case, red first on a scratch (kept out of the tree): struck
+alone through one whole raise, the weapons' `killEffects` on the standard sum to 0. MEASURED RED on this
+head: 25 for one topple. Agreed with the weapons' builder (1:07 PM MT): he names me his sha, I merge
+it, move tests/sim/boss/warlord-la1.test.ts l.172 (`stepped(part)`) to false and add the case; my
+hand-in then carries his under it. NOT IN THIS HAND-IN.
+
+**MISTAKES OF MINE IN THIS STRETCH.** (1) My mail to the boss agent headed 12:58 PM MT was written at
+about 12:55 PM: I had not read the clock. (2) My mail to the lead of 1:00 PM MT named a sha "5ea1c..."
+that is no sha; corrected in the next mail with the two true ones. (3) The Marksman's first mend moved
+her in the tell too; caught before the push. (4) My mail to the weapons' builder headed "1:46 PM MT (clock
+not read)" was written at about 1:31 PM: a time guessed from my waits. A read of the clock costs nothing
+beside a whole run; I read it from now on, always.
+
+**MEASURED ON THE HAND-IN.** Head of the code `c7c5edc6f239bf2d20239534bf3286ff6ce997b5`; this
+report's commit moves nothing but this file.
+- WHOLE RUN, ALONE, niced (nothing beside it on the machine but one read of its own log at 1:42 PM MT and
+  two mails): 1:17:23 to 1:51:35 PM MT. `npm test`: plan-values --check and tsc --noEmit clean; vitest
+  989 files, 988 passed, 1 failed; 14,730 passed, 5 failed, 6 expected fail, 56 skipped, 15 todo;
+  2,044.96 s. THE ONE RED FILE is tests/bots/bar-view.test.ts (5 of 17), the trial's own on `0592589f`,
+  not mine (the lead's mail of 12:31 PM MT; its mend `eeb09f67` is not merged, as ordered).
+- `npm run build`: exit 0, 1:51:48 PM MT.
+- QUICK LIST (tests/sim/boss, engine-math, no-clock, tests/sound) before it, 1:12:23 to 1:17:10 PM MT:
+  202 of 202 files, 3,465 passed, 10 skipped, 9 todo.
+- THE SOUND'S OWED TOOL (`SOUND_OWED_WRITE=1`): wrote nothing. THE PROBE (never committed): 7 errors
+  overall, 0 in src/sim/boss less lords/.
+- NOT RUN on this head: `node tools/replay.mjs`.
+- STATED, not measured: nothing of point 1 or of the two died() is reached in the game until the boss
+  agent's frame hands the hit and holds the place after died().
 
 ## AFTER THE TRIAL'S BASE: the Skylord held by his circle, three walks that stood for ever, the lattice measure (Dec 4, 2026, 12:52 PM MT)
 
