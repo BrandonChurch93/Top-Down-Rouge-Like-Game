@@ -9,6 +9,9 @@ import { REPLAY_FORMAT, ReplayDataSetError, ReplayFormatError, stubModules } fro
 import type { Modules, ReplayFile } from '../../../src/sim/contract/index';
 import { checkReplay, createSim, playReplay, refuseReplay } from '../../../src/sim/loop/index';
 import { data, ride, testModules, testSim, testStart, TEST_SEED } from './doubles';
+import { rideLimit } from '../integration/limits';
+
+rideLimit();
 
 const ROOT = join(import.meta.dirname, '..', '..', '..');
 
