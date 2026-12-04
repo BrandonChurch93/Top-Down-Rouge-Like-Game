@@ -26,14 +26,21 @@
 // none is held and that showing is made again after a rest until it holds them: each wait a condition under a
 // far limit of the clock (PATIENCE_MS), never a count of rests. While no pack marks a picture so, the check says it in a NOTE line
 // and proves nothing of the menus.
+// What a ride holds that it never draws (row O619; the lead's ruling of Dec 4, 2026, 12:37 PM MT: "What is let
+// go is what is never drawn while a ride goes"), two lines more on that second page, by the same count:
+// the page never holds more than the ledger's peak says (the kept bytes left out: they are no textures), on
+// either page of a window; and the textures the page makes itself (the words; tests/doorways/page-made.mjs
+// tells them from the files' pictures) are no more bytes in the ride begun after the screens were shown than
+// in the first page's ride from the Title.
 //
 // Last line: `picture-memory: PASS` or `picture-memory: FAIL`; exit code 0 only on PASS. The measures are kept
 // in out/work/picture-memory/peak.json.
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
-import { BASE, LEDGER, MENUS, TALLY_SCRIPT, mb, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
+import { BASE, LEDGER, MENUS, TALLY_SCRIPT, mb, measure, pictureFiles, planLine } from '../../src/app/doorways/picture-memory.mjs';
 import { heldOfFiles } from './land-held.mjs';
+import { madeByThePage } from './page-made.mjs';
 
 ensureBuilt();
 const plan = planLine();
@@ -71,6 +78,9 @@ try {
   else say(menusOwn.length > 0, `the ledger holds ${menus.length} pictures of the ${MENUS}, ${mb(menus.reduce((n, r) => n + r.bytes, 0))} MB; ${menusOwn.length} of their sizes are no other picture's, and by these the page's count tells them`);
   const shipped = pictureFiles(at('dist'));
   const lacking = shipped.filter((f) => !ledger.includes(f));
+  // The ledger's own peak, as it reckons it; on the graphics card it holds less the kept bytes (files, no textures).
+  const written = measure();
+  const cardPeak = written.peakBytes - written.keptBytes;
   say(lacking.length === 0, `the build ships ${shipped.length} picture files, each with its row in ${LEDGER}${lacking.length ? ': lacking ' + lacking.slice(0, 5).join(', ') : ''}`);
 
   for (const [name, win] of windows) {
@@ -210,6 +220,13 @@ try {
         say(ofMenus(w.run.held) === 0, `${name}: the menus' pictures are released when the land is loaded (${ofMenus(w.run.held)} textures of the menus' own sizes held in the run; ${mb(w.run.liveBytes)} MB held in the run; ${ofMenus(w.atOnce.held)} held at the first count, the ride drawn ${w.releasedWait.asked} time${w.releasedWait.asked === 1 ? '' : 's'} more in ${w.releasedWait.ms} ms${given(w.releasedWait)})`);
         say(w.run.peakBytes < plan.dangerBytes, `${name}: the peak with the menus shown and the land then loaded is ${mb(w.run.peakBytes)} MB, under the danger line of ${plan.dangerMb} MB`);
         say(ofMenus(w.first.held) > 0 && ofMenus(w.again.held) >= ofMenus(w.first.held), `${name}: the menus' pictures are loaded again when the menus stand again (${w.shownAgain} moments shown after the run, ${w.againWait.asked} time${w.againWait.asked === 1 ? '' : 's'} in ${w.againWait.ms} ms${given(w.againWait)}; ${ofMenus(w.again.held)} textures of the menus' own sizes held, ${ofMenus(w.first.held)} by the same showing before the run)`);
+        // The ledger tells the truth on the played page: neither page of this window ever held more.
+        const played = Math.max(m.again.peakBytes, w.again.peakBytes);
+        say(played <= cardPeak, `${name}: the page never holds more than the ledger's peak says (${mb(played)} MB at the most, with the menus shown and the land then loaded; the ledger's peak ${mb(written.peakBytes)} MB, of which ${mb(written.keptBytes)} MB kept bytes are no textures: ${mb(cardPeak)} MB)`);
+        // The textures the page makes itself: a ride after the screens were shown holds no more of them than a ride from the Title.
+        const fromTitle = madeByThePage(m.run, rows);
+        const after = madeByThePage(w.run, rows);
+        say(after.bytes <= fromTitle.bytes, `${name}: the textures the page makes itself are no more in a ride after the screens were shown than in a ride from the Title (${mb(after.bytes)} MB in ${after.textures} textures after; ${mb(fromTitle.bytes)} MB in ${fromTitle.textures} from the Title)`);
         if (!w.releasedWait.met || !w.againWait.met) patienceLeft = 0;
       }
     }
