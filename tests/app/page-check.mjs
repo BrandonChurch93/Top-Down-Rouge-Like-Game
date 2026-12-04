@@ -1,11 +1,12 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
 // With `bound` each moment is also opened as the road shows it (window.game.openLive: its binder's content laid
 // over the file, its controls live), with a still named `...--bound`: a binder's work, not the file as composed.
 // It reads the game through window.game (src/contracts/game.ts) and nothing inner.
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { decodePng } from '../../tools/lib/png.mjs';
 import { ensureBuilt, launch, serveDist } from '../../tools/browser.mjs';
 import { at, config } from '../../tools/lib.mjs';
 
@@ -31,7 +32,7 @@ async function still(page, name) {
 }
 
 try {
-  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' ? [] : windows) {
+  for (const [name, size] of only === 'devices' || only === 'locks' || only === 'save' || only === 'fresh' || only === 'bar' ? [] : windows) {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const faults = [];
@@ -47,7 +48,7 @@ try {
     say(!opened.fault && opened.screen.id === 'title' && opened.layout.widthPx === size.width && opened.layout.heightPx === size.height && opened.controls > 0,
       `${name}: opens on ${JSON.stringify(opened).slice(0, 260)}`);
     // WORLD BOOT (kit/REQUESTS.md R8): at boot no land is entered, the scene has been told a graphics quality, no load failed.
-    say(!opened.fault && opened.world.level === null && typeof opened.world.quality === 'string' && opened.world.faults.length === 0, `${name}: the painted world at boot: ${JSON.stringify(opened.world)}`);
+    say(!opened.fault && opened.world.level === null && typeof opened.world.quality === 'string' && typeof opened.world.flashing === 'string' && opened.world.faults.length === 0, `${name}: the painted world at boot: ${JSON.stringify(opened.world)}`);
     const loaded = await Promise.all(loads.splice(0));
     const missing = loaded.filter((l) => l.status >= 400);
     say(missing.length === 0, `${name}: the Title loads ${loaded.length} files, ${loaded.reduce((sum, l) => sum + l.bytes, 0)} bytes, none refused${missing.length ? ': ' + missing.map((l) => `${l.status} ${l.url}`).join(', ') : ''}`);
@@ -101,6 +102,18 @@ try {
       return { first, seen };
     });
     say(told.seen.length > 1 && told.seen.every(([asked, got]) => asked === got) && told.seen.at(-1)[1] === told.first, `${name}: the scene is told each change of the graphics quality: ${JSON.stringify(told)}`);
+    // The setting Flashing changed in the live page: the level's scene takes each word at the next drawing, and the first one again.
+    const flash = await page.evaluate(async () => {
+      const g = window.game;
+      const first = g.world().flashing;
+      const seen = [];
+      const all = g.flashings();
+      // While Reduce Motion is active the first choice is told as the middle one (src/app/core.ts, flashingWord).
+      const want = (word) => (g.reduceMotion() && word === all[0] ? all[1] : word);
+      for (const word of [...all.filter((w) => w !== first), first]) { g.setFlashing(word); await g.draw(); seen.push([want(word), g.world().flashing]); }
+      return { first, calm: g.reduceMotion(), seen };
+    });
+    say(flash.seen.length > 1 && flash.seen.every(([asked, got]) => asked === got) && flash.seen.at(-1)[1] === flash.first, `${name}: the scene is told each change of the flashing: ${JSON.stringify(flash)}`);
     // The level's land was entered before its scene was drawn; with no pack on disk it answers false and the scene shows its stand-ins.
     say(!hand.fault && hand.world.level === hand.level && hand.world.entering === false && hand.world.faults.length === 0 && (hand.world.painted || packs.length === 0), `${name}: the painted world in the run: ${JSON.stringify(hand.world)}; packs of the built site [${packs.join(', ')}]`);
     await still(page, `${name}--live--hand`);
@@ -125,6 +138,7 @@ try {
             if (id === 'level_up') { g.pressControl('card:0'); g.advance(1); if (g.screen().id === 'level_up') g.advance(60); }
             else if (id === 'chest') { g.pressControl(g.screen().moment === 'chest_lands' ? 'run.chest.skip' : 'run.chest.collect'); g.advance(2); }
             else if (id === 'evolve_fuse_choice') { g.pressControl('card:0'); g.advance(2); }
+            else if (id === 'evolution' || id === 'fusion') { g.pressControl(String(g.screen().moment).endsWith('_m4') ? 'run.evolve.continue' : 'run.chest.skip'); g.advance(2); }
             else g.advance(60);
           }
         }],
@@ -466,6 +480,223 @@ try {
     say(padSteers.last.x > 0 && gone.screen.id === 'controller_lost' && back.screen.id === 'controller_lost' && back.focus === gone.focus && pressed.screen.id !== 'controller_lost',
       `devices: a controller that comes back with A held and the stick leaning: held, not fresh, until at rest: ${JSON.stringify({ gone, back, pressed })}`);
     say(faults.length === 0, `devices: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+    await context.close();
+  }
+  // Defeat acts on a fresh press alone (the lead's ruling of Dec 3, 2026, on BUILD-31; tests/app/defeat-fresh.test.ts
+  // holds the core's half): a key, a thumb and a controller's button held from the ride through the death moment
+  // are no press when Defeat opens, and a press made in the moment is none; each device's next fresh press is one.
+  // The rider is struck by the check's own hand (his health gone, no revive left), as the tests strike him.
+  if (only === null || only === 'fresh') {
+    const name = windows[0][0];
+    let retryAt = null;
+    /** A driven page on a ride, a step past its first HUD. */
+    const ridingPage = async () => {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: true });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.addInitScript(() => { window.__pad = null; navigator.getGamepads = () => (window.__pad ? [window.__pad] : []); });
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      await run(async () => {
+        await window.showcase.ready;
+        const g = window.game;
+        g.openScreen('title', 'first_ride');
+        await g.draw();
+        g.pressControl('menu.title.ride');
+        const limit = g.handLimitSteps();
+        for (let n = 0; g.screen().id !== 'hud' && n < limit; n++) g.advance(1);
+        g.advance(1);
+        await g.draw();
+      });
+      /** The lethal step; `into` true goes on to the step Defeat opens in, false stops a step into the moment. */
+      const fall = (into) => run(async (into) => {
+        const g = window.game;
+        const s = g.state();
+        s.rider.reviveLeft = 0;
+        s.rider.hp = 0;
+        g.advance(2);
+        const limit = g.handLimitSteps();
+        for (let n = 0; into && g.screen().id !== 'defeat' && n < limit; n++) g.advance(1);
+        await g.draw();
+        return { screen: g.screen().id, route: g.state()?.run.end?.route ?? null };
+      }, into);
+      const looks = (steps) => run(async (steps) => { const g = window.game; if (steps > 0) g.advance(steps); await g.draw(); return g.screen().id; }, steps);
+      /** Retry's middle on Defeat, in the page's own px. */
+      const retry = () => run(() => {
+        const c = document.getElementById('stage');
+        const k = window.game.controls().find((b) => b.id === 'run.result.retry' && b.enabled);
+        if (!k) return null;
+        const r = c.getBoundingClientRect();
+        return { x: r.left + r.width * (k.x + k.width / 2) / c.width, y: r.top + r.height * (k.y + k.height / 2) / c.height };
+      });
+      return { context, page, faults, run, fall, looks, retry };
+    };
+    const padIs = (run, a) => run((a) => { window.__pad = { connected: true, axes: [0, 0], buttons: Array.from({ length: 17 }, (_, i) => ({ pressed: a && i === 0 })) }; }, a);
+
+    // The controller: A held on the ride, through the moment, on Defeat; then let go and pressed.
+    {
+      const p = await ridingPage();
+      await padIs(p.run, true);
+      await p.looks(2);
+      const fell = await p.fall(true);
+      const held = await p.looks(3);
+      retryAt = await p.retry();
+      await padIs(p.run, false);
+      const rest = await p.looks(1);
+      await padIs(p.run, true);
+      const fresh = await p.looks(1);
+      say(fell.route === 'death' && fell.screen === 'defeat' && held === 'defeat' && rest === 'defeat' && fresh !== 'defeat' && retryAt !== null && p.faults.length === 0,
+        `defeat: the controller's A held from the ride through the death moment is no press on Defeat; let go and pressed it is one: ${JSON.stringify({ fell, held, rest, fresh, faults: p.faults.length })}`);
+      await p.context.close();
+    }
+    // The keys: Enter held (the browser repeats it), and Space and a click on Retry's place pressed in the moment.
+    {
+      const p = await ridingPage();
+      await p.page.keyboard.down('Enter');
+      const moment = await p.fall(false);
+      await p.page.keyboard.press('Space');
+      if (retryAt !== null) await p.page.mouse.click(retryAt.x, retryAt.y);
+      const inMoment = await p.looks(0);
+      const opened = await p.run(async () => { const g = window.game; const limit = g.handLimitSteps(); for (let n = 0; g.screen().id !== 'defeat' && n < limit; n++) g.advance(1); await g.draw(); return g.screen().id; });
+      // The key is down still: every further keydown of it is the browser's repeat.
+      for (let n = 0; n < 3; n++) await p.page.keyboard.down('Enter');
+      const repeated = await p.looks(1);
+      await p.page.keyboard.up('Enter');
+      const lifted = await p.looks(1);
+      await p.page.keyboard.down('Enter');
+      await p.page.keyboard.up('Enter');
+      const fresh = await p.looks(1);
+      say(moment.route === 'death' && moment.screen !== 'defeat' && inMoment === moment.screen && opened === 'defeat' && repeated === 'defeat' && lifted === 'defeat' && fresh !== 'defeat' && p.faults.length === 0,
+        `defeat: Enter held from the ride (its repeats), and Space and a click on Retry's place in the moment, are no press; Enter let go and pressed is one: ${JSON.stringify({ moment, inMoment, opened, repeated, lifted, fresh, faults: p.faults.length })}`);
+      await p.context.close();
+    }
+    // The thumb: a finger down on the ride where Retry will stand (the stick's zone), held through the moment, lifted on Defeat; then a tap.
+    {
+      const p = await ridingPage();
+      const at = retryAt ?? { x: 0, y: 0 };
+      const touch = await p.context.newCDPSession(p.page);
+      const finger = (type) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(at.x), y: Math.round(at.y) }] });
+      await finger('touchStart');
+      await p.looks(2);
+      const fell = await p.fall(true);
+      const held = await p.looks(2);
+      await finger('touchEnd');
+      const lifted = await p.looks(2);
+      await finger('touchStart');
+      await finger('touchEnd');
+      const fresh = await p.looks(1);
+      say(retryAt !== null && fell.screen === 'defeat' && held === 'defeat' && lifted === 'defeat' && fresh !== 'defeat' && p.faults.length === 0,
+        `defeat: a thumb held on the ride where Retry will stand, through the moment, and lifted on Defeat is no press; a tap there is one: ${JSON.stringify({ fell, held, lifted, fresh, faults: p.faults.length })}`);
+      await p.context.close();
+    }
+  }
+  // The scroll bar (LEAD-RULINGS.md l.391, LR304: "on touch it shows the place only and the list is dragged, and
+  // with a mouse the bar itself is dragged"): on a live screen with a list that scrolls, the thumb is found on the
+  // canvas by its own colour (styles.json `scrollbar.thumb`, its first), then dragged by a mouse, the track pressed,
+  // and the bar dragged by a finger. tests/ui/compose-scroll-bar.test.ts holds the composer's half.
+  if (only === null || only === 'bar') {
+    const name = windows[0][0];
+    const gold = /#([0-9a-fA-F]{6})\b/.exec(JSON.parse(readFileSync(at('src', 'data', 'ui', 'styles.json'), 'utf8')).scrollbar.thumb)[1].toLowerCase();
+    const [goldR, goldG, goldB] = [0, 2, 4].map((i) => parseInt(gold.slice(i, i + 2), 16));
+    const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1, hasTouch: true });
+    const page = await context.newPage();
+    const faults = [];
+    page.on('pageerror', (e) => faults.push(String(e.message)));
+    await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+    await page.evaluate(async () => { await window.showcase.ready; });
+    /** The thumb on the canvas: the longest upright run of the thumb's own colour, in the canvas's px; and the canvas on the page. */
+    const thumb = async () => {
+      const got = await page.evaluate(async () => {
+        await window.game.draw();
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        return { url: c.toDataURL('image/png'), left: r.left, top: r.top, kx: r.width / c.width, ky: r.height / c.height };
+      });
+      const picture = decodePng(new Uint8Array(Buffer.from(got.url.split(',')[1], 'base64')));
+      let best = null;
+      for (let x = 0; x < picture.width; x++) {
+        let from = -1;
+        for (let y = 0; y <= picture.height; y++) {
+          const i = (y * picture.width + x) * 4;
+          const is = y < picture.height && picture.data[i] === goldR && picture.data[i + 1] === goldG && picture.data[i + 2] === goldB;
+          if (is && from < 0) from = y;
+          if (!is && from >= 0) { if (best === null || y - from > best.y1 - best.y0) best = { x, y0: from, y1: y }; from = -1; }
+        }
+      }
+      return best === null ? null : { ...best, page: (y) => ({ x: got.left + (best.x + 0.5) * got.kx, y: got.top + y * got.ky }), ky: got.ky };
+    };
+    // The first live screen moment with a thumb shorter than the screen is high.
+    const moments = (await page.evaluate(() => window.game.moments())).filter((m) => ['codex_bestiary/', 'store/', 'settings/'].some((s) => m.startsWith(s)));
+    let found = null;
+    for (const m of moments) {
+      const [id, moment] = m.split('/');
+      const ok = await page.evaluate(([i, mo]) => { try { window.game.openLive(i, mo); return window.game.screen().id === i; } catch { return false; } }, [id, moment]);
+      if (!ok) continue;
+      const t = await thumb();
+      if (t !== null && t.y1 - t.y0 > 8) { found = { m, t }; break; }
+    }
+    say(found !== null, `bar: a live screen with a list that scrolls shows its thumb in its own colour #${gold}: ${found === null ? `none among ${moments.length} moments` : `${found.m}, ${found.t.y1 - found.t.y0} px long at x ${found.t.x}, from y ${found.t.y0}`}`);
+    if (found !== null) {
+      const t0 = found.t;
+      const by = Math.max(4, Math.round((t0.y1 - t0.y0) / 2));
+      const mid = (t) => (t.y0 + t.y1) / 2;
+      // A mouse on the thumb, dragged down by half its length and let go: the thumb has followed it.
+      const a = t0.page(mid(t0));
+      await page.mouse.move(a.x, a.y);
+      await page.mouse.down();
+      await page.mouse.move(a.x, a.y + by * t0.ky, { steps: 4 });
+      await page.mouse.up();
+      const t1 = await thumb();
+      say(t1 !== null && Math.abs(t1.y0 - t0.y0 - by) <= 2 && t1.x === t0.x, `bar: the thumb dragged ${by} px down by a mouse follows it: from y ${t0.y0} to ${t1?.y0}`);
+      // Dragged back up past its top: it stops at the track's top.
+      const b = t1.page(mid(t1));
+      await page.mouse.move(b.x, b.y);
+      await page.mouse.down();
+      await page.mouse.move(b.x, b.y - (by + (t0.y1 - t0.y0)) * t0.ky, { steps: 4 });
+      await page.mouse.up();
+      const t2 = await thumb();
+      say(t2 !== null && t2.y0 === t0.y0, `bar: dragged up past its top it stops where it began: y ${t2?.y0}`);
+      // Dragged down past the track's foot: it stops there, which tells where the track ends.
+      const e = t2.page(mid(t2));
+      await page.mouse.move(e.x, e.y);
+      await page.mouse.down();
+      await page.mouse.move(e.x, e.y + (t0.y1 + by) * t0.ky, { steps: 4 });
+      await page.mouse.up();
+      const foot = await thumb();
+      const f = foot.page(mid(foot));
+      await page.mouse.move(f.x, f.y);
+      await page.mouse.down();
+      await page.mouse.move(f.x, f.y - (t0.y1 + by) * t0.ky, { steps: 4 });
+      await page.mouse.up();
+      const back = await thumb();
+      say(foot !== null && back !== null && foot.y0 > t0.y0 && Math.abs((foot.y1 - foot.y0) - (t0.y1 - t0.y0)) <= 1 && back.y0 === t0.y0, `bar: dragged down past its foot it stops at the track's foot: y ${foot?.y0} to ${foot?.y1}; and back to the top: y ${back?.y0}`);
+      // A press on the track under the thumb: the thumb's middle comes under the pointer, or as near as the track's foot lets it.
+      const press = t0.y1 + Math.max(2, Math.round((foot.y1 - t0.y1) / 2));
+      const reach = Math.min(press, foot.y1 - (t0.y1 - t0.y0) / 2);
+      const c = t0.page(press);
+      await page.mouse.click(c.x, c.y);
+      const t3 = await thumb();
+      say(t3 !== null && t3.y0 > t0.y0 && Math.abs(mid(t3) - reach) <= 2, `bar: a press on the track under the thumb (y ${press}) brings the thumb's middle there or to the foot's reach: asked ${reach}, its middle ${t3 === null ? null : mid(t3)}`);
+      // A finger on the bar drags the list, not the bar: dragged up, the rows go up and the thumb goes DOWN, by less than the finger went.
+      const touch = await context.newCDPSession(page);
+      const finger = (type, y) => touch.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: Math.round(t3.page(y).x), y: Math.round(t3.page(y).y) }] });
+      await page.mouse.move(0, 0);
+      // Back to the top first, by the mouse.
+      const d = t3.page(mid(t3));
+      await page.mouse.move(d.x, d.y);
+      await page.mouse.down();
+      await page.mouse.move(d.x, d.y - (t3.y1 + by) * t0.ky, { steps: 4 });
+      await page.mouse.up();
+      const t4 = await thumb();
+      await finger('touchStart', mid(t4) + by);
+      await finger('touchMove', mid(t4) + by / 2);
+      await finger('touchMove', mid(t4));
+      await finger('touchEnd', 0);
+      const t5 = await thumb();
+      say(t4 !== null && t5 !== null && t4.y0 === t0.y0 && t5.y0 > t4.y0 && t5.y0 - t4.y0 < by, `bar: a finger on the bar dragged ${by} px up drags the list (the thumb goes down, by less): from y ${t4?.y0} to ${t5?.y0}`);
+    }
+    say(faults.length === 0, `bar: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
     await context.close();
   }
 } finally {

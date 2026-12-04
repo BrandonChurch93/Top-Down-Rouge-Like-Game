@@ -1,0 +1,95 @@
+// The stills of the Walled Courtyard's pillars in the real level (work/SAMPLE-MAP.md 3.2, P10), from their dev
+// page (courtyard.ts): a run of the real rules started at the first land's first Walled Courtyard, ridden by
+// the page's own rider (no committed replay), the packs entered through the app's door.
+//   node tests/world/floors/dev/courtyard-still.mjs --windows wide,phoneUpright
+//   --toward 0,1     the pillars the rider rides toward the middle of (their ids; default: the first two)
+//   --share 0.5      how much of that way he rides before he holds still
+//   --seconds 20     the most seconds of the rules' clock the ride may take      --seed 20261202
+// It packs assets-src/ into out/work/floors/assets/ first (never public/assets/). The stills go to
+// out/work/floors/courtyard/ (git ignores it), with FACTS.json: each file's sha256 and what it holds. For each
+// window: the level on its stand-ins (no pack), then through the door.
+import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { createServer } from 'vite';
+import { args, at, config, ROOT } from '../../../../tools/lib.mjs';
+import { launch, pngBytes } from '../../../../tools/browser.mjs';
+
+const a = args();
+const cfg = config();
+const ALL = Object.keys(cfg.windows).filter((n) => cfg.windows[n] && typeof cfg.windows[n] === 'object');
+const names = typeof a.windows === 'string' ? a.windows.split(',') : ALL;
+for (const n of names) if (!cfg.windows[n] || typeof cfg.windows[n] !== 'object') { console.error(`courtyard still: there is no window "${n}" in config/showcase.json`); process.exit(1); }
+const seed = typeof a.seed === 'string' ? Number(a.seed) : cfg.seed ?? 1;
+const toward = typeof a.toward === 'string' ? a.toward.split(',').map(Number) : [0, 1];
+const share = typeof a.share === 'string' ? Number(a.share) : 0.5;
+const seconds = typeof a.seconds === 'string' ? Number(a.seconds) : 20;
+const PACK_OUT = 'out/work/floors/assets';
+const OUT = typeof a.out === 'string' ? a.out : 'out/work/floors/courtyard';
+const PAGE = '/tests/world/floors/dev/courtyard.html';
+
+const packed = spawnSync(process.execPath, [at('pipeline/art/pack.mjs'), '--out', PACK_OUT], { cwd: ROOT, encoding: 'utf8' });
+process.stdout.write(packed.stdout.split('\n').slice(-2).join('\n'));
+if (packed.status !== 0) { process.stderr.write(packed.stderr); process.exit(1); }
+
+const server = await createServer({
+  configFile: false, root: ROOT, logLevel: 'error',
+  server: { host: '127.0.0.1', port: 0, strictPort: false, hmr: false, watch: null },
+  optimizeDeps: { entries: ['tests/world/floors/dev/courtyard.html'] },
+  cacheDir: at('out/work/floors/.vite-courtyard'),
+});
+await server.listen();
+const base = `http://127.0.0.1:${server.httpServer.address().port}`;
+const { browser, version, drawing } = await launch({ gpu: Boolean(a.gpu) });
+let failed = false;
+const facts = [];
+try {
+  mkdirSync(at(OUT), { recursive: true });
+  for (const name of names) {
+    const { width, height } = cfg.windows[name];
+    const context = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 1 });
+    const page = await context.newPage();
+    const outside = [], errors = [];
+    // Nothing is asked of another site: a request that is not to this server is refused and counted.
+    await page.route('**/*', (route) => {
+      const url = route.request().url();
+      if (url.startsWith(base) || url.startsWith('data:') || url.startsWith('blob:')) return route.continue();
+      outside.push(url);
+      return route.abort();
+    });
+    page.on('pageerror', (e) => errors.push(String(e.message ?? e)));
+    page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(base + PAGE);
+    await page.waitForFunction(() => Boolean(window.courtyardDev), null, { timeout: 60000 }).catch(() => { throw new Error(`the courtyard page did not start: ${errors.join(' | ') || 'no error was given'}`); });
+    const started = await page.evaluate(([s]) => window.courtyardDev.startRun('computer', s), [seed]);
+    const got = await page.evaluate(([ids, sh, sec]) => window.courtyardDev.rideToward(ids, sh, sec), [toward, share, seconds]);
+    if (got.end !== 'reached') { failed = true; console.error(`courtyard still: ${name}: the rider did not reach his place (${got.end})`); }
+    const before = await page.evaluate(() => ({ counts: window.courtyardDev.show(0.5), url: window.courtyardDev.png(0.5) }));
+    errors.length = 0;
+    const door = await page.evaluate(([b]) => window.courtyardDev.world(b), [`/${PACK_OUT}/`]);
+    const after = await page.evaluate(() => ({ counts: window.courtyardDev.show(0.5), url: window.courtyardDev.png(0.5), pillars: window.courtyardDev.pillars() }));
+    if (!door.ready || !door.stood || !door.ground || !door.pillar || door.faults.length) { failed = true; console.error(`courtyard still: ${name}: the door: ${JSON.stringify(door)}`); }
+    if (before.counts.pictures || !after.counts.pictures) { failed = true; console.error(`courtyard still: ${name}: pictures before ${before.counts.pictures}, after ${after.counts.pictures}`); }
+    for (const [kind, shot] of [['stand-ins', before], ['through the door', after]]) {
+      const bytes = pngBytes(shot.url);
+      const file = `${OUT}/courtyard-${name}-${kind.replace(/ /g, '-')}.png`;
+      writeFileSync(at(file), bytes);
+      facts.push({ file, window: name, width, height, seed, level: started.level, tick: got.tick, clockS: got.clockS, bodies: got.enemies, rider: { x: got.x, y: got.y }, view: got.view, kind, parts: shot.counts.parts, pictures: shot.counts.pictures, standIns: shot.counts.standInIds, door: kind === 'stand-ins' ? null : door, pillars: kind === 'stand-ins' ? null : after.pillars, sha256: createHash('sha256').update(bytes).digest('hex') });
+      console.log(`courtyard still: ${file}  ${width}x${height}  ${started.level}, seed ${seed}, tick ${got.tick} (${Number(got.clockS).toFixed(2)} s), rider at ${got.x.toFixed(2)}, ${got.y.toFixed(2)}, bodies ${got.enemies}; ${kind}: parts ${shot.counts.parts}, of them pictures ${shot.counts.pictures}, stand-ins ${shot.counts.standInIds.join(' ')}`);
+    }
+    console.log(`courtyard still: ${name}: pillars of the plan ${after.pillars.length}, of them in the field's window ${after.pillars.filter((p) => p.inField).length}; the door ${JSON.stringify(door)}`);
+    if (errors.length) { failed = true; console.error(`courtyard still: errors of the page at ${name}: ${errors.join(' | ')}`); }
+    console.log(`courtyard still: ${name}: requests to another site: ${outside.length}`);
+    if (outside.length) failed = true;
+    await context.close();
+  }
+  writeFileSync(at(`${OUT}/FACTS.json`), JSON.stringify({ made: `node tests/world/floors/dev/courtyard-still.mjs --windows ${names.join(',')} --toward ${toward.join(',')} --share ${share} --seconds ${seconds}`, browser: version, drawing, seed, stills: facts }, null, 2) + '\n');
+  console.log(`courtyard still: ${version}, ${drawing}`);
+} catch (e) {
+  failed = true;
+  console.error(`courtyard still: ${e.message}`);
+} finally {
+  await browser.close();
+  await server.close();
+}
+process.exit(failed ? 1 : 0);

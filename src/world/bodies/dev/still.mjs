@@ -26,6 +26,8 @@
 //   --meet                 the page's rider rides towards an elite of a painted body once one lives, and stands still
 //                          while it attacks (else he rides his slow round, and no elite of LA1.1 catches him); the run is
 //                          then started with the contract's test switch keptAlive (RunStart, R11): he does not die
+//                          and, while no painted elite lives and a fight's ring holds a giant or a boss, he rides at
+//                          it, so that the fight is won and the level goes on to its later elites
 //   --cross                as --meet, and with the elite of --part he stands through its tell, rides off along the
 //                          line from it through its strike and stands through its recovery, so that a pair that is
 //                          cut in twice finds him in range for its second cut (ENEMIES-behaviours.md l.141, l.147)

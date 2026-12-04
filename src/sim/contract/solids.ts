@@ -76,11 +76,32 @@ function outFrom(shape: SolidShape, x: number, y: number): { nx: number; ny: num
 }
 
 /**
+ * How far (x, y) is from the spine: outFrom's `d` and nothing more, by the same sums in the same order, so
+ * the two agree to the last bit. It makes no object: the ways round ask it for every solid of the window at
+ * every step, and nearly every answer is "far".
+ */
+function fromSpine(shape: SolidShape, x: number, y: number): number {
+  let dx = x - shape.x;
+  let dy = y - shape.y;
+  if (shape.kind === 'capsule') {
+    const hh = shape.hx * shape.hx + shape.hy * shape.hy;
+    if (hh > 0) {
+      const along = (dx * shape.hx + dy * shape.hy) / hh;
+      const t = along < -1 ? -1 : along > 1 ? 1 : along;
+      dx -= shape.hx * t;
+      dy -= shape.hy * t;
+    }
+  }
+  const d = hypot(dx, dy);
+  return d > ON_SPINE ? d : 0;
+}
+
+/**
  * The distance from a circle to a solid: from the edge of a circle of radius `r` at (x, y) to the solid's
  * edge, in L. Zero when they touch, under zero by the depth when they overlap. With `r` 0: a point.
  */
 export function solidGap(shape: SolidShape, x: number, y: number, r = 0): number {
-  return outFrom(shape, x, y).d - shape.r - r;
+  return fromSpine(shape, x, y) - shape.r - r;
 }
 
 /** The unit vector that points from the solid out to (x, y): the way a body there is pushed out. */
@@ -95,9 +116,9 @@ export function solidNormal(shape: SolidShape, x: number, y: number): Vec {
  * shortest way.
  */
 export function pushOut(shape: SolidShape, x: number, y: number, r: number, clear = 0): Vec {
-  const o = outFrom(shape, x, y);
-  const short = clear - (o.d - shape.r - r);
+  const short = clear - (fromSpine(shape, x, y) - shape.r - r);
   if (!(short > 0)) return { x, y };
+  const o = outFrom(shape, x, y);
   return { x: x + o.nx * short, y: y + o.ny * short };
 }
 
@@ -108,9 +129,9 @@ export function pushOut(shape: SolidShape, x: number, y: number, r: number, clea
  * the vector (l.330), in the hit grace too.
  */
 export function solidTouch(shape: SolidShape, x: number, y: number, r: number): { x: number; y: number; nx: number; ny: number } | null {
-  const o = outFrom(shape, x, y);
-  const short = 0 - (o.d - shape.r - r);
+  const short = 0 - (fromSpine(shape, x, y) - shape.r - r);
   if (!(short >= 0)) return null;
+  const o = outFrom(shape, x, y);
   return { x: x + o.nx * short, y: y + o.ny * short, nx: o.nx, ny: o.ny };
 }
 
@@ -122,10 +143,10 @@ export function solidTouch(shape: SolidShape, x: number, y: number, r: number): 
  * For a step no longer than the solid is thick; a longer move (a push, a charge) asks firstHit first.
  */
 export function slideStep(shape: SolidShape, x: number, y: number, r: number, dx: number, dy: number): Vec {
-  const o = outFrom(shape, x + dx, y + dy);
-  const short = 0 - (o.d - shape.r - r);
+  const short = 0 - (fromSpine(shape, x + dx, y + dy) - shape.r - r);
   // A clear end gives the step back bit for bit, so a body that meets nothing moves as it did without solids.
   if (!(short > 0)) return { x: dx, y: dy };
+  const o = outFrom(shape, x + dx, y + dy);
   return { x: dx + o.nx * short, y: dy + o.ny * short };
 }
 
@@ -136,7 +157,12 @@ export function slideStep(shape: SolidShape, x: number, y: number, r: number, dx
  */
 export function moveRound(solids: readonly Solid[], x: number, y: number, r: number, dx: number, dy: number): Vec {
   let at: Vec = { x: x + dx, y: y + dy };
-  for (const solid of solids) at = pushOut(solid.shape, at.x, at.y, r);
+  for (let i = 0; i < solids.length; i++) {
+    const shape = solids[i]!.shape;
+    // pushOut's own test, asked first: a solid the body is clear of leaves the place as it is.
+    if (!(0 - (fromSpine(shape, at.x, at.y) - shape.r - r) > 0)) continue;
+    at = pushOut(shape, at.x, at.y, r);
+  }
   return at;
 }
 
@@ -188,14 +214,22 @@ function enterCircle(px: number, py: number, dx: number, dy: number, cx: number,
 function enterBox(px: number, py: number, dx: number, dy: number, hx: number, hy: number): number {
   let enter = 0;
   let leave = 1;
-  const axes: [number, number, number][] = [[px, dx, hx], [py, dy, hy]];
-  for (const [p, d, h] of axes) {
-    if (d === 0) {
-      if (p <= -h || p >= h) return -1;
-      continue;
-    }
-    const t0 = (-h - p) / d;
-    const t1 = (h - p) / d;
+  // The first axis, then the second: the same sums for each, written out so that no list is made.
+  if (dx === 0) {
+    if (px <= -hx || px >= hx) return -1;
+  } else {
+    const t0 = (-hx - px) / dx;
+    const t1 = (hx - px) / dx;
+    const lo = t0 < t1 ? t0 : t1;
+    const hi = t0 < t1 ? t1 : t0;
+    if (lo > enter) enter = lo;
+    if (hi < leave) leave = hi;
+  }
+  if (dy === 0) {
+    if (py <= -hy || py >= hy) return -1;
+  } else {
+    const t0 = (-hy - py) / dy;
+    const t1 = (hy - py) / dy;
     const lo = t0 < t1 ? t0 : t1;
     const hi = t0 < t1 ? t1 : t0;
     if (lo > enter) enter = lo;
@@ -207,21 +241,24 @@ function enterBox(px: number, py: number, dx: number, dy: number, hx: number, hy
 /** The share of the path at which a circle of radius `r` first meets one solid; -1 when it does not. */
 function enterShape(shape: SolidShape, x0: number, y0: number, x1: number, y1: number, r: number): number {
   const R = shape.r + r;
-  if (outFrom(shape, x0, y0).d < R) return 0;
-  const half = shape.kind === 'capsule' ? hypot(shape.hx, shape.hy) : 0;
-  if (shape.kind !== 'capsule' || !(half > 0)) return enterCircle(x0, y0, x1 - x0, y1 - y0, shape.x, shape.y, R);
-  const s = { x: shape.x, y: shape.y, ux: shape.hx / half, uy: shape.hy / half, half };
+  if (fromSpine(shape, x0, y0) < R) return 0;
+  if (shape.kind !== 'capsule') return enterCircle(x0, y0, x1 - x0, y1 - y0, shape.x, shape.y, R);
+  const half = hypot(shape.hx, shape.hy);
+  if (!(half > 0)) return enterCircle(x0, y0, x1 - x0, y1 - y0, shape.x, shape.y, R);
+  const ux = shape.hx / half;
+  const uy = shape.hy / half;
   // In the solid's own frame: the spine lies along the first axis, from -half to +half.
-  const px = (x0 - s.x) * s.ux + (y0 - s.y) * s.uy;
-  const py = (y0 - s.y) * s.ux - (x0 - s.x) * s.uy;
-  const dx = (x1 - x0) * s.ux + (y1 - y0) * s.uy;
-  const dy = (y1 - y0) * s.ux - (x1 - x0) * s.uy;
+  const px = (x0 - shape.x) * ux + (y0 - shape.y) * uy;
+  const py = (y0 - shape.y) * ux - (x0 - shape.x) * uy;
+  const dx = (x1 - x0) * ux + (y1 - y0) * uy;
+  const dy = (y1 - y0) * ux - (x1 - x0) * uy;
   // The thickened spine is two round ends and the box between them; the first entry into any is the first
   // entry into the whole.
-  let first = enterCircle(px, py, dx, dy, s.half, 0, R);
-  for (const t of [enterCircle(px, py, dx, dy, 0 - s.half, 0, R), enterBox(px, py, dx, dy, s.half, R)]) {
-    if (t >= 0 && (first < 0 || t < first)) first = t;
-  }
+  let first = enterCircle(px, py, dx, dy, half, 0, R);
+  const far = enterCircle(px, py, dx, dy, 0 - half, 0, R);
+  if (far >= 0 && (first < 0 || far < first)) first = far;
+  const box = enterBox(px, py, dx, dy, half, R);
+  if (box >= 0 && (first < 0 || box < first)) first = box;
   return first;
 }
 
@@ -235,7 +272,8 @@ function enterShape(shape: SolidShape, x0: number, y0: number, x1: number, y1: n
 export function firstHit(solids: readonly Solid[], x0: number, y0: number, x1: number, y1: number, r = 0): SolidHit | null {
   let best: Solid | null = null;
   let bestT = -1;
-  for (const solid of solids) {
+  for (let i = 0; i < solids.length; i++) {
+    const solid = solids[i]!;
     const t = enterShape(solid.shape, x0, y0, x1, y1, r);
     if (t >= 0 && (best === null || t < bestT)) {
       best = solid;
