@@ -1072,3 +1072,9 @@ The lead's ask of 4:21 AM MT and his two orders of 4:46 AM MT. The bed's two wid
 MEASURED on a scratch never pushed (`6fa4bfb4`: this branch's `6e5faafb` + DV34 `6cdf8a28` + the rider's `32295f08`), 5:04:21 to 5:07:06 AM MT: tsc exit 0; `run-held.test.ts`, `ring-frame.test.ts`, `run-wide.test.ts`, `run-wide-block.test.ts` and `limits.test.ts`: 5 files passed; 82 tests: 70 passed, 0 failed, 12 skipped. The stand in the held window: the ground above the ring's highest point from -0.0609 to 0.5939 L (the room 0.64 L), the lower edge from -0.6908 to -0.0360 L past its lowest point (the frame lacks 0.7369 L), the zoom 1.25 in each of 4,555 watched ticks. The two wide runs there: the lock's zoom 1.1313 and 1.2323 under the cap 1.25.
 
 NOT DONE: on this branch alone `run-held.test.ts` stays red until the main it is merged with holds the rider's rev of 019 (the walls' landing); a held window whose outer ring fits and whose frame alone misses is not ridden (the rider's own tests hold it).
+
+## For t39: `WorldPainter.dimInMark` (R88; `agent/contract-t39`; Dec 4, 2026, 5:59 AM MT)
+
+The lead's ruling of 5:57 AM MT on the scene's line of the 40 percent rule inside a danger mark (game-plan/BALANCE-weapons.md l.1206, l.1208). `src/contracts/world.ts`, lent for it: `WorldPainter` is a function with one optional word, `readonly dimInMark?: true`; a bare function is a painter as before. The effects' painter sets it on the listed looks, the scene reads it off the answer of `lookFor` (a stand-in is never listed). The form alone: the rule is built by the two after t39.
+
+MEASURED: red first by tsc on the test alone (`tests/sim/contract/world-dim-in-mark.test.ts`: TS2339 three times, TS2578 once); with the word, `npx tsc --noEmit -p .` exit 0 over the whole tree, the test's 3 tests passed.
