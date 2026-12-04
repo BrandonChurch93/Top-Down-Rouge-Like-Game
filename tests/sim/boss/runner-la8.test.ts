@@ -17,7 +17,7 @@ import { RAILS_KEY, rails, railsOwn } from '../../../src/sim/boss/runner-la8';
 import type { Leg } from '../../../src/sim/boss/runner-la8';
 import { NEAR, rideTo, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, named, turns, unnamed, withStandIns } from './signs-b-helpers';
+import { bareTells, cueAsks, landFixture, named, saidAt, turns, unnamed, withStandIns } from './signs-b-helpers';
 
 type F = RoleFixture<RunnerKit>;
 type P = { x: number; y: number };
@@ -140,7 +140,7 @@ describe('Rails, the signature of land 8', () => {
     expect(sign.key).toBe(RAILS_KEY);
     const f = chariot();
     expect(f.fight.own[RAILS_KEY]).toBe(rl(f));
-    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0 });
+    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0, up: false });
   });
 
   it('its state is plain data on every tick of a herded round: nothing a save cannot hold', () => {
@@ -348,7 +348,7 @@ describe('Rails, Sees (LA8 l.198): at each junction the branch that leads away f
     f.body.pos = { ...off };
     expect(S.pace!(f.state, f.ctx, f.fight, f.body)).toBe(n(f, 'speed_walk') * n(f, 'knight_ride_speed_L_s'));
     tick(f);
-    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0 });
+    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0, up: false });
     expect(far(off, f.body.pos)).toBeCloseTo(walk(f), 9);
     expect(S.pace!(f.state, f.ctx, f.fight, f.body)).toBe(n(f, 'speed_walk') * n(f, 'knight_ride_speed_L_s'));
     // Straight back out to the outer circle, the nearest rail: it heads there, and turns no other way round.
@@ -378,7 +378,7 @@ describe('Rails, Sees (LA8 l.198): at each junction the branch that leads away f
     const leg = rl(f).leg!;
     f.body.pos = rail === 'spoke' ? by(f, leg.at, out(f), NEAR + NEAR) : { x: f.body.pos.x * (1 - NEAR), y: f.body.pos.y * (1 - NEAR) };
     S.halt!(f.state, f.ctx, f.fight);
-    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0 });
+    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0, up: false });
   });
 
   it.each([
@@ -799,7 +799,7 @@ describe('Rails, Never (LA8 l.201)', () => {
     expect(rl(f)).toEqual(before);
     f.body.pos = { x: f.body.pos.x * (1 - NEAR), y: f.body.pos.y * (1 - NEAR) };
     S.halt!(f.state, f.ctx, f.fight);
-    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0 });
+    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0, up: false });
   });
 
   it('at the escape it leaves the rails and rides for the gate (LR32): the rails hold it no longer', () => {
@@ -808,7 +808,7 @@ describe('Rails, Never (LA8 l.201)', () => {
     expect(own(f).lived).toBeGreaterThanOrEqual(f.ctx.ticks(n(f, 'runner.escape_s')));
     until(f, () => railAt(f) === null || own(f).phase === 'gone', 'it is off the rails');
     tick(f);
-    if (own(f).phase !== 'gone') expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0 });
+    if (own(f).phase !== 'gone') expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0, up: false });
     until(f, () => own(f).phase === 'gone', 'it is through the gate');
     expect(own(f).escaped).toBe(true);
     expect(out(f)).toBeGreaterThan(outer(f));
@@ -824,7 +824,7 @@ describe('Rails, Never (LA8 l.201)', () => {
         expect(f.body.pos).toEqual(p.body.pos);
         expect(own(f)).toEqual(own(p));
         expect(f.fight.open).toBe(p.fight.open);
-        expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0 });
+        expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0, up: false });
       }
       for (const seam of [S.pace!, S.stride!] as const) expect((seam as (...a: unknown[]) => unknown)(f.state, f.ctx, f.fight, f.body, { x: 0, y: 0, head: 0, turn: 1, wall: false }, 1)).toBeNull();
       expect(S.tips!(f.state, f.ctx, f.fight, f.body)).toBe(false);
@@ -844,9 +844,137 @@ describe('Rails, Never (LA8 l.201)', () => {
     };
     const f = chariot(false, data);
     for (let i = 0; i < f.ctx.ticks(n(f, 'runner.burst_every_s')); i++) tick(f);
-    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0 });
+    expect(rl(f)).toEqual({ on: false, leg: null, glint: null, visit: 0, up: false });
     expect(S.tips!(f.state, f.ctx, f.fight, f.body)).toBe(false);
     expect(S.holds!(f.state, f.ctx, f.fight, f.body)).toBe(false);
     expect(S.pace!(f.state, f.ctx, f.fight, f.body)).toBeNull();
+  });
+});
+
+describe('Rails, its sounds (game-plan/sound/cues.tsv, B404 and B406)', () => {
+  const NAME = rails().name;
+
+  it('the data asks for B404 by the tell of the signature\'s own name and for B406 by a moment, of the Chariot and of its stronger form', () => {
+    for (const strong of [false, true]) {
+      const f = chariot(strong);
+      expect(cueAsks(f, 'B404', 'attackBeat', NAME, 'tell')).toBe(true);
+      expect(cueAsks(f, 'B406', 'bossBeat', 'B406')).toBe(true);
+    }
+  });
+
+  it('B404, the glint: one tell under the signature\'s name, with no hazard and no class, on the tick the glint is lit, at the junction the leg runs to', () => {
+    const f = onRails(chariot());
+    until(f, riding(f, 'outer', SOUTH, 1), 'a whole quarter of the outer circle ahead');
+    const before = bareTells(f, NAME).length;
+    until(f, () => {
+      if (rl(f).glint === null) expect(bareTells(f, NAME)).toHaveLength(before);
+      return rl(f).glint !== null;
+    }, 'the glint is lit');
+    const lit = f.state.clock.tick;
+    const said = bareTells(f, NAME);
+    expect(said).toHaveLength(before + 1);
+    const tell = said.at(-1)!;
+    expect(tell).toMatchObject({ type: 'attackBeat', tick: lit, id: f.body.id, body: f.body.body, hazard: -1, class: 'none', beat: 'tell' });
+    if (tell.type !== 'attackBeat') throw new Error('no attackBeat');
+    expect(far(tell.pos, by(f, W, outer(f)))).toBeLessThan(NEAR);
+    expect(tell.liveAt).toBeUndefined();
+    // Lit to the junction: it is said no second time on this leg.
+    until(f, () => {
+      if (rl(f).leg!.at === SOUTH) expect(bareTells(f, NAME)).toHaveLength(before + 1);
+      return rl(f).leg!.at !== SOUTH;
+    }, 'the junction');
+  });
+
+  it('B404 is said once for each glint, on every rail: through a herded round each tick the glint goes from none to lit holds one tell, and no other tick any', () => {
+    const f = onRails(chariot());
+    const lit: number[] = [];
+    const seen = new Set<string>();
+    const from = bareTells(f, NAME).length;
+    // The leg whose glint is lit, null while none is: a glint is lit anew where this goes to a leg from
+    // none or from another leg (a leg shorter than the glint's way is lit as it is entered).
+    const shown = () => (rl(f).glint === null ? null : JSON.stringify(rl(f).leg));
+    let had = shown();
+    until(f, () => {
+      const now = shown();
+      if (now !== null && now !== had) {
+        lit.push(f.state.clock.tick);
+        seen.add(rl(f).leg!.rail);
+      }
+      had = now;
+      const leg = rl(f).leg;
+      if (leg !== null) {
+        // Ahead of every junction of the outer rail, outside it: it is herded in at each.
+        if (leg.rail === 'outer') stand(f, by(f, leg.at + leg.way, outer(f) + inner(f) / 2, (leg.way * inner(f)) / 2));
+        else stand(f, across(f, leg.at));
+      }
+      return seen.has('outer') && seen.has('spoke') && seen.has('inner') && lit.length > OUT.length;
+    }, 'a glint on each of the three rails');
+    expect(bareTells(f, NAME).slice(from).map((e) => e.tick)).toEqual(lit);
+  });
+
+  it('B406, the screech: said on the first tick of a visit to the inner rail it is tipped, once; not on the spoke in, and not again while it rides the visit out', () => {
+    const f = chariot();
+    stand(f, across(f, herdIn(f)));
+    until(f, () => {
+      expect(saidAt(f, 'B406')).toEqual([]);
+      return rl(f).leg!.rail === 'inner';
+    }, 'it reaches the inner rail');
+    // The stride that brought it onto the inner rail is ridden; from the next tick it is tipped.
+    tick(f);
+    expect(own(f).tipped).toBe(true);
+    const up = f.state.clock.tick;
+    expect(saidAt(f, 'B406')).toEqual([up]);
+    expect(rl(f).up).toBe(true);
+    until(f, riding(f, 'outer'), 'it is out on the outer rail again');
+    expect(saidAt(f, 'B406')).toEqual([up]);
+    expect(rl(f).up).toBe(false);
+  });
+
+  it('B406 is said again at the next visit, and once in a visit whose time runs out on the rail', () => {
+    const f = onInner(chariot());
+    until(f, riding(f, 'outer'), 'it is out on the outer rail again');
+    const first = saidAt(f, 'B406');
+    expect(first).toHaveLength(1);
+    const leg = rl(f).leg!;
+    stand(f, by(f, leg.at + leg.way, outer(f) + inner(f) / 2, (leg.way * inner(f)) / 2));
+    until(f, riding(f, 'spoke', undefined, -1), 'it takes a spoke inward again');
+    stand(f, across(f, rl(f).leg!.at));
+    until(f, riding(f, 'inner'), 'it reaches the inner rail again');
+    expect(saidAt(f, 'B406')).toEqual(first);
+    tick(f);
+    expect(saidAt(f, 'B406')).toEqual([...first, f.state.clock.tick]);
+
+    // A slowed chariot (LR67) is on the rail longer than it is tipped: the wheel comes down and lifts no more.
+    const g = onInner(chariot());
+    g.body.slowMult = 1 / 2;
+    let closed = 0;
+    until(g, () => {
+      if (!g.fight.open && rl(g).visit >= tiltTicks(g) && rl(g).leg!.rail === 'inner') closed += 1;
+      return rl(g).leg!.rail !== 'inner';
+    }, 'it leaves the inner rail');
+    expect(closed).toBeGreaterThan(0);
+    expect(saidAt(g, 'B406')).toHaveLength(1);
+  });
+
+  it('B406 is the seam\'s own word: asked twice on a tick of a visit it is said at the first answer of yes alone, and never at an answer of no', () => {
+    const f = onInner(chariot());
+    expect(saidAt(f, 'B406')).toEqual([]);
+    expect(S.tips!(f.state, f.ctx, f.fight, f.body)).toBe(true);
+    expect(saidAt(f, 'B406')).toEqual([f.state.clock.tick]);
+    expect(S.tips!(f.state, f.ctx, f.fight, f.body)).toBe(true);
+    expect(saidAt(f, 'B406')).toHaveLength(1);
+    until(f, () => rl(f).leg!.rail !== 'inner', 'it leaves the inner rail');
+    expect(S.tips!(f.state, f.ctx, f.fight, f.body)).toBe(false);
+    expect(saidAt(f, 'B406')).toHaveLength(1);
+  });
+
+  it('the role with no signature tells no glint and screeches at nothing, the knight herding as before', () => {
+    const f = plain();
+    for (let i = 0; i < f.ctx.ticks(n(f, 'boss_opening_s')) * OUT.length; i++) {
+      stand(f, by(f, i % OUT.length, outer(f) + inner(f) / 2));
+      tick(f);
+    }
+    expect(bareTells(f, NAME)).toEqual([]);
+    expect(saidAt(f, 'B406')).toEqual([]);
   });
 });

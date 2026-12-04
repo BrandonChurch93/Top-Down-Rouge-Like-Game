@@ -21,7 +21,7 @@ import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
 import { HOT_SLAB_KEY, SLAB_SHARD, hotSlabOwn, shatterTheHotSlab } from '../../../src/sim/boss/skylord-la6';
 import { NEAR, at, awayFrom, hazardById, phaseLog, rideTo, standing, tick, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture, named, unnamed, withStandIns } from './signs-b-helpers';
+import { cueAsks, landFixture, named, saidAt, unnamed, withStandIns } from './signs-b-helpers';
 
 type F = RoleFixture<SkylordKit>;
 type Capsule = { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number };
@@ -459,3 +459,95 @@ if (unnamed('ember_wyrm.shard_tell_s') || unnamed('ember_wyrm.slab_break_hits'))
     });
   });
 }
+
+describe('Shatter the Hot Slab, its sounds (game-plan/sound/cues.tsv, B260, B261 and B590)', () => {
+  it('the data asks for the three cues by a moment of the Ember Wyrm, and of the Dread Ember Wyrm', () => {
+    for (const strong of [false, true]) {
+      const f = wyrm(strong);
+      for (const cue of ['B260', 'B261', 'B590']) expect(cueAsks(f, cue, 'bossBeat', cue)).toBe(true);
+    }
+  });
+
+  it('B260, the shard whistles: said on the tick the slab\'s lines fire, once for them all, and not while they are told or fly', () => {
+    const f = wyrm();
+    const { lines } = drop(f);
+    expect(lines.length).toBeGreaterThan(1);
+    const fire = lines[0]!.liveAt;
+    until(f, () => f.state.clock.tick === fire - 1, 'the last tick of the tell');
+    expect(saidAt(f, 'B260')).toEqual([]);
+    tick(f);
+    expect(saidAt(f, 'B260')).toEqual([fire]);
+    until(f, () => f.state.clock.tick === lines[0]!.endAt, 'the shards have flown');
+    expect(saidAt(f, 'B260')).toEqual([fire]);
+  });
+
+  it('B260 is said at every Molten Slab Drop, whether the rider breaks the slab or not: again for the next loop\'s slab', () => {
+    const f = wyrm();
+    const first = drop(f).lines[0]!.liveAt;
+    until(f, () => own(f).loop >= 1, 'the next loop');
+    const second = drop(f).lines.find((h) => h.liveAt > first)!.liveAt;
+    until(f, () => f.state.clock.tick === second, 'the next slab\'s lines fire');
+    expect(saidAt(f, 'B260')).toEqual([first, second]);
+  });
+
+  it('B260 is not said for lines taken away within their tell', () => {
+    const f = wyrm();
+    const { lines } = drop(f);
+    const fire = lines[0]!.liveAt;
+    // A stage of the test: the lines are taken off the floor before they fire, as a mark cleared is.
+    for (const h of lines) h.phase = 'spent';
+    until(f, () => f.state.clock.tick === fire, 'the tick they would have fired');
+    expect(saidAt(f, 'B260')).toEqual([]);
+  });
+
+  it('B590, the slab breaks: said on the breaking hit and on none before it; B261, the updraft, with it where the smoke reaches the Wyrm', () => {
+    const f = wyrm();
+    untilPhase(f, 'flight');
+    const { block } = slabAt(f, fromWyrm(f, n(f, 'ember_wyrm.slab_vent_range_L') / 2));
+    for (let k = 1; k < need(f); k++) {
+      hit(f, block);
+      expect(saidAt(f, 'B590')).toEqual([]);
+      expect(saidAt(f, 'B261')).toEqual([]);
+    }
+    expect(hit(f, block)).toEqual({ breaks: true, openS: n(f, 'ember_wyrm.slab_vent_open_s') });
+    expect(saidAt(f, 'B590')).toEqual([f.state.clock.tick]);
+    expect(saidAt(f, 'B261')).toEqual([f.state.clock.tick]);
+    // A hit on the place where it lay is no hit on a slab: nothing more is said.
+    hit(f, block);
+    expect(saidAt(f, 'B590')).toHaveLength(1);
+    expect(saidAt(f, 'B261')).toHaveLength(1);
+  });
+
+  it('B590 with no B261: a slab broken beyond the smoke\'s range, and one broken beside the Wyrm on its perch', () => {
+    const f = wyrm();
+    untilPhase(f, 'flight');
+    const { block } = slabAt(f, fromWyrm(f, n(f, 'ember_wyrm.slab_vent_range_L') + NEAR));
+    expect(shatter(f, block)).toEqual({ breaks: true, openS: null });
+    expect(saidAt(f, 'B590')).toEqual([f.state.clock.tick]);
+    expect(saidAt(f, 'B261')).toEqual([]);
+    const g = wyrm();
+    untilPhase(g, 'flight');
+    until(g, () => own(g).air === 'ground' && own(g).phase !== 'strike', 'the Wyrm stands on the ground');
+    const near = slabAt(g, fromWyrm(g, n(g, 'ember_wyrm.slab_vent_range_L') / 2)).block;
+    expect(shatter(g, near)).toEqual({ breaks: true, openS: null });
+    expect(saidAt(g, 'B590')).toEqual([g.state.clock.tick]);
+    expect(saidAt(g, 'B261')).toEqual([]);
+  });
+
+  it('through the role\'s own door: the hits of the count on a body in the slab say both, once', () => {
+    const f = wyrm();
+    untilPhase(f, 'flight');
+    const { block } = slabAt(f, fromWyrm(f, n(f, 'ember_wyrm.slab_vent_range_L') / 2));
+    const stood = bodyIn(f, block);
+    for (let k = 0; k < need(f); k++) f.role.hit!(f.state, f.ctx, f.fight, stood, n(f, 'rider_body_radius_L'));
+    expect(f.fight.open).toBe(true);
+    expect(saidAt(f, 'B590')).toEqual([f.state.clock.tick]);
+    expect(saidAt(f, 'B261')).toEqual([f.state.clock.tick]);
+  });
+
+  it('the role with no signature says none of the three through a whole loop', () => {
+    const f = plain();
+    until(f, () => own(f).loop >= 1, 'a whole loop');
+    for (const cue of ['B260', 'B261', 'B590']) expect(saidAt(f, cue)).toEqual([]);
+  });
+});

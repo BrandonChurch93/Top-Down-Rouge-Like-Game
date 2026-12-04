@@ -13,7 +13,7 @@ import type { WarlordKit } from '../../../src/sim/boss/warlord';
 import { BETWEEN_THE_STILTS_KEY, betweenTheStilts, stiltsOwn } from '../../../src/sim/boss/warlord-la7';
 import { NEAR, rideTo, standing, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
-import { landFixture } from './signs-b-helpers';
+import { cueAsks, landFixture, saidAt } from './signs-b-helpers';
 
 type F = RoleFixture<WarlordKit>;
 type P = { x: number; y: number };
@@ -72,7 +72,7 @@ describe('Between the Stilts, Sees (LA7 l.165)', () => {
   it('the stilts are planted wide through the tells of the Call to Arms and the Rallying Roar and the call\'s recovery, and in no other phase, in both forms', () => {
     for (const strong of [false, true]) {
       const f = herald(strong);
-      expect(f.fight.own[BETWEEN_THE_STILTS_KEY]).toEqual({ wide: false, x0: f.body.pos.x, y0: f.body.pos.y, x1: f.body.pos.x, y1: f.body.pos.y, crossed: false, fell: -1 });
+      expect(f.fight.own[BETWEEN_THE_STILTS_KEY]).toEqual({ wide: false, x0: f.body.pos.x, y0: f.body.pos.y, x1: f.body.pos.x, y1: f.body.pos.y, crossed: false, fell: -1, down: false });
       const wideIn = new Set<string>();
       const narrowIn = new Set<string>();
       until(f, () => {
@@ -318,5 +318,83 @@ describe('Between the Stilts, Never (LA7 l.168)', () => {
       expect(reaves).toBeGreaterThan(0);
       expect(stilts(f).fell).toBe(-1);
     }
+  });
+});
+
+describe('Between the Stilts, its sounds (game-plan/sound/cues.tsv, B325 and B326)', () => {
+  it('the data asks for both cues by a moment of the Hollow Herald, and of its stronger form', () => {
+    for (const strong of [false, true]) {
+      const f = herald(strong);
+      expect(cueAsks(f, 'B325', 'bossBeat', 'B325')).toBe(true);
+      expect(cueAsks(f, 'B326', 'bossBeat', 'B326')).toBe(true);
+    }
+  });
+
+  it('B325, the topple clatter: not said while the stilts stand planted; said on the tick the knight rides between them, once', () => {
+    const f = herald();
+    planted(f, 'tell', 'call');
+    expect(saidAt(f, 'B325')).toEqual([]);
+    ridesOver(f);
+    expect(own(f).toppled).toBe(true);
+    const fell = f.state.clock.tick;
+    expect(saidAt(f, 'B325')).toEqual([fell]);
+    expect(stilts(f).down).toBe(true);
+    until(f, () => !f.fight.open, 'the topple ends');
+    expect(saidAt(f, 'B325')).toEqual([fell]);
+  });
+
+  it('B326, the rise creak: not said through the topple; said on the tick after the stand\'s last, once', () => {
+    const f = herald();
+    planted(f, 'tell', 'call');
+    ridesOver(f);
+    until(f, () => {
+      expect(saidAt(f, 'B326')).toEqual([]);
+      return !f.fight.open;
+    }, 'the topple ends');
+    tick(f);
+    const rose = f.state.clock.tick;
+    expect(saidAt(f, 'B326')).toEqual([rose]);
+    expect(stilts(f).down).toBe(false);
+    until(f, () => own(f).phase === 'tell', 'the next tell');
+    expect(saidAt(f, 'B326')).toEqual([rose]);
+  });
+
+  it('B326 is said for a topple broken off by a Rise again as well', () => {
+    const f = herald();
+    planted(f, 'tell', 'call');
+    ridesOver(f);
+    expect(f.fight.open).toBe(true);
+    f.role.rest(f.state, f.ctx, f.fight, f.body, n(f, 'herald.topple_open_s'));
+    expect(saidAt(f, 'B326')).toEqual([]);
+    tick(f);
+    expect(saidAt(f, 'B326')).toEqual([f.state.clock.tick]);
+    expect(stilts(f).down).toBe(false);
+  });
+
+  it('a crossing beyond a foot topples nothing and says nothing; nor does the role with no signature, nor a knight who never rides under', () => {
+    const f = herald();
+    planted(f, 'tell', 'call');
+    ridesOver(f, gap(f));
+    expect(own(f).toppled).toBe(false);
+    until(f, () => own(f).loop >= 1, 'a whole loop');
+    expect(saidAt(f, 'B325')).toEqual([]);
+    expect(saidAt(f, 'B326')).toEqual([]);
+    const p = plain();
+    until(p, () => own(p).loop >= 1, 'a whole loop');
+    expect(saidAt(p, 'B325')).toEqual([]);
+    expect(saidAt(p, 'B326')).toEqual([]);
+  });
+
+  it('each topple says its own pair: the next loop\'s topple says both again', () => {
+    const f = herald();
+    planted(f, 'tell', 'call');
+    ridesOver(f);
+    until(f, () => own(f).loop >= 1 && stilts(f).wide, 'the stilts planted in the next loop');
+    ridesOver(f);
+    expect(own(f).toppled).toBe(true);
+    expect(saidAt(f, 'B325')).toHaveLength(2);
+    until(f, () => !f.fight.open, 'the topple ends');
+    tick(f);
+    expect(saidAt(f, 'B326')).toHaveLength(2);
   });
 });
