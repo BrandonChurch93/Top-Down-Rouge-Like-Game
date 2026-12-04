@@ -2,6 +2,25 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 3:33 PM MT: B ROOM 2 + B ROOM 3 for the round after: the setting read plainly; the whole run alone on the union with trial/t41 19c2c122
+
+Branch `agent/rider-field-next` = ecf9228b (in this round's trial) + 6c6d6fd9 (B ROOM 2, the test) + a merge of main a5415529 + B ROOM 3 (two commits) + a merge of the trial's head trial/t41 19c2c122 (the lead's mail of 2:56 PM MT: "ONE sha that holds 19c2c122 by a merge") + this report. MEASURED: `git diff --stat origin/trial/t41 4f39e025` names six files, all mine (src/sim/rider/index.ts, four files of tests/sim/rider/, this report).
+
+**B ROOM 3 (the lead's yes of 1:43 PM MT to my offer): the rider reads rider_picture_reach_up_L plainly.**
+- Red first, 0b3b2c41: the tests' commit (tests/sim/rider/camera-knight-clear.test.ts, tests/sim/rider/knight-room.ts), MEASURED 2 red of 78 in that file: (1) the room is read from the data's number of the name alone (a data whose settings' table has no row of it and whose number of it is the made one asks the made room); (2) a data that has no number of the name does not pass for a data with no room: the lock's fit throws.
+- The mend, 652ee1d4 (src/sim/rider/index.ts): `knightRoom` is the data's number of the name less the band less his body, never under 0; the cast of the name and the look into the settings' table are gone, and with them the PICK "no such name, no room" (one PICK fewer; none new).
+- The tests' data of "no room" (BARE, tests/sim/rider/knight-room.ts) had been the made data less the setting's row; it is now a data whose number of the name is rider_body_radius_L (his picture no higher than his body, so the room is none, exactly). Every expect that read it stands as it was, number for number; three test names and two comments lose the word STAND-IN or "without the setting". No expect was weakened.
+- STATED: no stored ride moves: the made data held the number before, and the room read is the same number as before.
+
+MEASURED:
+- Quick list on 652ee1d4, 2:46 PM MT: tsc 0; `npx vitest run tests/sim/rider tests/sim/field tests/sim/contract tests/sim/loop`: 106 of 106 files, 1,637 passed, 4 expected fail, 0 failed.
+- THROWN: a whole run on the local union of 652ee1d4 with trial/t41's earlier head aff077ff, 2:47:13 PM to 2:56:25 PM MT, stopped by me when the lead's mail of 2:56 PM named the head 19c2c122; nothing of it is counted.
+- THE WHOLE RUN on 4f39e025421e82f5fb98ebde67cca74f67be59c4 (it holds 19c2c122 and main a5415529 by merges: it is the union itself) in the clone dk-run, niced, ALONE (beside it only two reads of the clock and of the log's last line by me, at 3:18 and 3:30 PM), `npm test` 2:57:08 PM to 3:32:39 PM MT, 2,119 s of vitest: plan-values held, tsc 0; 1,047 of 1,047 files passed, 0 failed; 16,669 tests: 16,571 passed, 0 failed, 6 expected fail, 78 skipped, 14 todo. `npm run build` after it, alone: EXIT 0. NO RED FILE.
+- The handed sha is 4f39e025 + this report: no code over the measured sha.
+- src/data/MANIFEST.json: not moved by me.
+
+NOT DONE: the showcase windows' own trays in the tests and the stills of the iPad and the sideways phone at a top wall: MEASURED 2:41 PM (git grep of hudTray over src/ less src/sim on trial/t41 aff077ff and on main a5415529: no line), the screens' rev that sends hudTray is in neither; STATED for 19c2c122 (the lead's mail: its three later hand-ins touch no path of src/).
+
 ## Dec 4, 2026, 1:40 PM MT: the lead's two asks of 1:33 PM: the still's side branch and the gate's stand-in; B ROOM 2 (BUILD-42 (a)'s todo made a real test)
 
 The lead took ecf9228b for the round after (mail of 1:33 PM MT), said YES to both PICKS of it and ruled R102's look (nothing owed by me).
