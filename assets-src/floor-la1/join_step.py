@@ -55,6 +55,15 @@ def inside(img, at, axis, lay, count=3):
         if len(out) == count: break
     return '; '.join(out)
 
+def camera(base, real, repeat):
+    """The layout `base` with its camera where the still `real` (float RGB) was taken: the drawn base is laid on
+    the still by phase correlation. Returns the layout and the base drawn there."""
+    gray = lambda a: a.mean(axis=2).astype(np.float32)
+    lay = dict(base); lay['cx'] = lay['cy'] = 0.0
+    (dx, dy), _ = cv2.phaseCorrelate(gray(fp.draw(lay, with_decals=False, repeat=repeat)), gray(real))
+    lay['cx'], lay['cy'] = -dx / lay['pxPerL'], -dy / lay['pxPerL']
+    return lay, fp.draw(lay, with_decals=False, repeat=repeat)
+
 def main():
     tile = fp.frame('base')[..., :3]
     for axis, name in ((1, 'down (last column | first column)'), (0, 'across (last row | first row)')):
@@ -82,17 +91,13 @@ def main():
             print(f'  {what}, {rp.WINDOWS[window]}: down {say(bx)} -> {say(ax)}; across {say(by)} -> {say(ay)}')
     if '--stills' not in sys.argv: return
     stills = sys.argv[sys.argv.index('--stills') + 1]
-    gray = lambda a: a.mean(axis=2).astype(np.float32)
     seen = {}
     for how, repeat in (('tile', False), ('repeat', True)):
         for window, base in plain.items():
             path = os.path.join(stills, f'floor-{window}-start-floor-lay-{how}.png')
             if not os.path.exists(path): print(f'{window}: no still {path}'); continue
             real = np.asarray(Image.open(path).convert('RGB')).astype(np.float32)
-            lay = dict(base); lay['cx'] = lay['cy'] = 0.0
-            (dx, dy), _ = cv2.phaseCorrelate(gray(fp.draw(lay, with_decals=False, repeat=repeat)), gray(real))
-            lay['cx'], lay['cy'] = -dx / lay['pxPerL'], -dy / lay['pxPerL']
-            drawn = fp.draw(lay, with_decals=False, repeat=repeat)
+            lay, drawn = camera(base, real, repeat)
             diff = np.abs(drawn - real).mean(axis=2); bare = diff < BARE
             print(f'{window}, lay {how}: the still {os.path.basename(path)} sha256 {fp.sha(path)}: the camera found at ({lay["cx"]:.3f}, {lay["cy"]:.3f}) L; the still lies {np.median(diff):.2f} levels from the drawn base (median); the bare base is {bare.mean():.3f} of it')
             xs, ys = rp.lines(lay, lay['tileL'])
