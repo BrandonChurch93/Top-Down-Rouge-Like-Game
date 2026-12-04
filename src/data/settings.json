@@ -5281,6 +5281,13 @@
       "Rank 5": 40
     }
   },
+  "revive_aura_across_L": {
+    "kind": "number",
+    "parsed": true,
+    "raw": "3 L",
+    "unitInValue": "L",
+    "value": 3
+  },
   "revive_boss_rest_s": {
     "kind": "number",
     "parsed": true,

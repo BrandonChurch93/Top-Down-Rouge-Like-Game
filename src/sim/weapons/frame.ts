@@ -504,8 +504,13 @@ export function isBig(e: Enemy): boolean {
   return e.form === 'elite' || e.form === 'namedElite' || e.form === 'giant' || e.form === 'boss' || e.form === 'part';
 }
 
-/** A body killed by a hit or a mark of this module, in this tick's fire: the mount's mutations read them. */
-export interface Kill { [key: string]: Json; id: number; x: number; y: number; rotted: boolean }
+/**
+ * A kill effect of a hit or a mark of this module, in this tick's fire: the mount's mutations read them. One
+ * for a body killed; for a boss or a giant one for each health step (killEffects). `died` is true on the one
+ * record that is the body's own death, the last of its steps, and false on a step it lived through (a
+ * kill-equivalent proc: BALANCE-build.md l.163 keeps the Blightborn spread from those).
+ */
+export interface Kill { [key: string]: Json; id: number; x: number; y: number; rotted: boolean; died: boolean }
 
 // Filled and emptied inside one call of fire (index.ts takes it at the start and the mutations at the end):
 // nothing of it lives from one tick to the next.
@@ -571,7 +576,9 @@ export function killEffects(e: Enemy, before: number, killed: boolean): number {
 }
 
 function noteKills(e: Enemy, rotted: boolean, before: number, killed: boolean): void {
-  for (let n = killEffects(e, before, killed); n > 0; n--) kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted });
+  // The death is the last of the effects this loss of health set off (killEffects): the last one noted.
+  const last = kills.length + killEffects(e, before, killed);
+  while (kills.length < last) kills.push({ id: e.id, x: e.pos.x, y: e.pos.y, rotted, died: killed && kills.length + 1 === last });
 }
 
 export function credit(state: State, weapon: DataId, dealt: number): void {

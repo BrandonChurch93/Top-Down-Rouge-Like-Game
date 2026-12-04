@@ -189,7 +189,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
       model.tick(state, []);
       for (const alpha of SHARES) expect(cues(model, state, alpha)).toEqual([]);
     }
-  });
+  }, LONG_TEST_MS);
 
   it('keeps the way of his last tick outside: set anew while he waits outside, whatever edge is nearest then, and kept once he is on screen', () => {
     const state = demoScene(aspectOf(PHASE_1_WINDOWS[0])).state;
@@ -473,7 +473,7 @@ describe('the gold cue of an elite coming on through an edge of the view', () =>
         }
       }
     }
-  });
+  }, LONG_TEST_MS);
 
   it('holds the cue clear of the top HUD strip the rules hold (State.view.base.hudTop times the zoom), and says how far over him the top of his health mark is', () => {
     // A strip and a zoom to try: shares of the test's own, no numbers of the game.

@@ -133,6 +133,8 @@ export interface Mind {
   lord: boolean;
   /** Each mark or shot met: whether he reacted. By the hazard's id. */
   marks: Map<number, boolean>;
+  /** Each mark he was shown: the shape it held when he last saw it in its tell. By the hazard's id. */
+  shown: Map<number, AnyShape>;
   /** Each body that would touch: whether he reacted, and the tick after which an unseen touch is judged again. */
   bodies: Map<number, { reacted: boolean; until: number }>;
   tally: Record<AttackKind, AttackTally>;
@@ -161,6 +163,7 @@ export function makeMind(options: MindOptions): Mind {
     ownDraws: !options.modelWay,
     lord: options.lord,
     marks: new Map(),
+    shown: new Map(),
     bodies: new Map(),
     tally: { contact: { met: 0, reacted: 0 }, tell: { met: 0, reacted: 0 }, boss: { met: 0, reacted: 0 } },
     steer: { x: 0, y: 0 },
@@ -298,6 +301,32 @@ export function threatShape(h: Hazard, senses: Senses): AnyShape {
   return { kind: 'capsule', x0: s.x0, y0: s.y0, x1: s.x1 + (s.x1 - s.x0) * reach, y1: s.y1 + (s.y1 - s.y0) * reach, r: s.r };
 }
 
+/** Whether two shapes are one: the same kind and the same numbers. */
+function sameShape(a: AnyShape, b: AnyShape): boolean {
+  const left = a as unknown as Record<string, unknown>;
+  const right = b as unknown as Record<string, unknown>;
+  const keys = Object.keys(left);
+  return keys.length === Object.keys(right).length && keys.every((key) => left[key] === right[key]);
+}
+
+/**
+ * The lane a strike was told by, for as long as the strike is live and lies elsewhere than it was told (the
+ * lead's ruling of Dec 4, 2026, 5:24 AM MT: "the rider keeps out of a lane he was shown until its hazard is
+ * spent (the mark's shape as it stood in its tell, held in the rider's own memory)"). A strike that flies its
+ * lane holds in the state only the bit it sweeps this step (a body that swoops down a line); the ground ahead
+ * of it is as deadly as it was told, and the state no longer says so. A strike that lies where it was told has
+ * no lane apart from itself: undefined. Nothing of the rules is read but the hazard's own shape and phase.
+ */
+function laneOf(h: Hazard, mind: Mind): AnyShape | undefined {
+  const lies = wholeOf(h.shape);
+  if (h.phase === 'tell') {
+    mind.shown.set(h.id, lies);
+    return undefined;
+  }
+  const told = mind.shown.get(h.id);
+  return told !== undefined && !sameShape(told, lies) ? told : undefined;
+}
+
 // ---------------------------------------------------------------------------------------------------
 // Seeing the attacks (ruling O10)
 
@@ -359,17 +388,25 @@ export function see(state: State, mind: Mind): Seen {
     if (h.effect !== undefined) continue;
     live.add(h.id);
     const shape = threatShape(h, senses);
+    const lane = laneOf(h, mind);
     let reacted = mind.marks.get(h.id);
     if (reacted === undefined) {
       // PICK (ruling O10, "an attack that would land", gives no test): the attack would land when the rider
       // stands in it, or within his own width of it.
-      if (shapeDistance(shape, rider.x, rider.y) >= margin) continue;
+      // PICK (the lead's ruling of Dec 4, 2026, 5:24 AM MT, on the lane he was shown, does not say when a
+      // strike he first comes near while it flies is met): its lane counts as the strike does, so he draws for
+      // it when he comes within his own width of the lane. To undo: measure `shape` alone here.
+      const near = lane === undefined ? shapeDistance(shape, rider.x, rider.y) : Math.min(shapeDistance(shape, rider.x, rider.y), shapeDistance(lane, rider.x, rider.y));
+      if (near >= margin) continue;
       reacted = draw(mind, h.owner === 'boss' ? (mind.lord && state.boss?.last ? 'lord' : 'boss') : 'tell');
       mind.marks.set(h.id, reacted);
     }
-    if (reacted) shapes.push(shape);
+    if (!reacted) continue;
+    shapes.push(shape);
+    if (lane !== undefined) shapes.push(lane);
   }
   for (const id of mind.marks.keys()) if (!live.has(id)) mind.marks.delete(id);
+  for (const id of mind.shown.keys()) if (!live.has(id)) mind.shown.delete(id);
 
   const bodies: Seen['bodies'] = [];
   const foes: Seen['foes'] = [];

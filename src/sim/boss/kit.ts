@@ -107,6 +107,11 @@ export interface Kit {
      * from the half behind the giant only.
      */
     bulwark: AttackTimes & { withinL: number; innerL: number; outerL: number; bandL: number; gap: number };
+    /**
+     * The Giant Heavy's guard, the Heavy Shieldbearer's made large (ENEMIES-behaviours.md l.163; ENEMIES-bosses.md
+     * l.612, LR74): half the arc of its front in radians, and the share of a direct frontal hit it lets through.
+     */
+    guard: { half: number; mult: number };
   };
   breaker: {
     entryS: number;
@@ -352,6 +357,11 @@ export function kitOf(data: SimData, land: number): Kit {
       wallbreaker: giantWallBreaker(ram),
       shove: giantShove(),
       bulwark: giantBulwark(),
+      // PICK (ENEMIES-behaviours.md l.163 gives the regular an arc of 100 degrees and its tougher tier one of
+      // 120; ENEMIES-bosses.md l.612, LR74, makes the giant of the regular and names no tier of it;
+      // game-plan/boss-cards/LA4-scorched-wastes.md l.246 writes 100 degrees on the Golem's own card): every
+      // giant made of the Heavy carries the plain arc, on every level. To undo: read the tier's name here.
+      guard: { half: rad(proseNumber('heavy_shieldbearer_GuardArc_deg')) / 2, mult: proseNumber('GuardMultiplier') },
     },
     breaker: {
       entryS: proseNumber('boss_entry_s'),

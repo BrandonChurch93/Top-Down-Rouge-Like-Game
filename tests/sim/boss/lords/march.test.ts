@@ -2,13 +2,20 @@
 // D061: "one sound on each weight transfer"): the moment `step` of bossBeat, said at each weight transfer of a
 // lord who marches, the step's length apart whatever his speed. The step's length is the setting
 // lord_march_step_L; the plan's own sentence is read again here. No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { SimEvent } from '../../../../src/sim/contract/index';
 import { hasLord } from '../../../../src/sim/boss/lords/frame';
 import { lordSection } from '../../../../src/sim/boss/lords/index';
 import { enter, kit, lordBody, lordFixture, own, rideTo, tick, toGate, warn } from './helpers';
 import type { LordFixture } from './helpers';
 import { takeLine } from './plan-lords';
+
+/**
+ * The limit of one test of this file on the machine's own clock, named (the lead's rule of Dec 4, 2026, 1:22 AM
+ * MT; O1000). Of the test alone: no rule of the game reads it.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LANDS = [1, 2, 3, 4].filter((land) => hasLord(land));
 

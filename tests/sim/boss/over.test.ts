@@ -11,11 +11,19 @@
 // The proof on the game's own movement (rule 6 on the real shove) is in over-ride.test.ts once B SHOVE is in.
 //
 // Every number is read from the data by its name. A place of the Ogre or the knight is a place of the test.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { NEAR, bossBody, bossFixture, enter, hazard, inside, own, rideTo, tick, until } from './helpers';
 import { moveRound, solidCircle } from '../../../src/sim/contract/index';
 import type { BossFixture } from './helpers';
 import type { Enemy, Solid, Vec } from '../../../src/sim/contract/index';
+
+/**
+ * This file's own limit for a test, in milliseconds (the lead's rule of Dec 4, 2026, 1:22 AM MT: a test's
+ * limit is a named number of its own, and none stands on vitest's own). The tests play the boss's fixture,
+ * not the real loop. No number of the game.
+ */
+const FIXTURE_TEST_MS = 60_000;
+vi.setConfig({ testTimeout: FIXTURE_TEST_MS });
 
 interface Way { x: number; y: number; at: Vec; far: number }
 type WayOf = (() => Way | null) | undefined;

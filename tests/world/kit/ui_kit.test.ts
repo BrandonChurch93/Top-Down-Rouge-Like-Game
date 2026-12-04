@@ -498,7 +498,8 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
     const taken = Object.entries(binds).filter(([, b]) => b.piece !== undefined);
     // KIT 12: a mirrored piece is one more; its `take` is the kit's own picture (its own test below).
     // The Defeat art's two cuts are two more; their `take` is the picked picture's byte copy (their own test below).
-    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
+    // KIT 24: the two chests seen from the front and the divider's arm and star are four more, each from a kept take (ui_kit.offered.test.ts).
+    expect(taken.map(([name]) => name).sort()).toEqual([...CUT, 'chest.front.closed', 'chest.front.open', 'divider.arm', 'divider.star', 'icon.close', 'icon.guide_arrow', 'icon.quit', 'icon.restart', 'icon.resume', 'icon.step_right']);
     const kit = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { sha256: string; take: string; take_sha256: string; original: string }>;
     const pack = JSON.parse(Buffer.from(files.get('pack.json')!).toString('utf8'));
     for (const [name, b] of taken) {

@@ -7,13 +7,24 @@
 // D061: "one sound on each weight transfer"): the moment `step` of bossBeat, said at each weight transfer of a
 // lord who marches, the step's length apart whatever his speed. The step's length is the setting
 // lord_march_step_L; the plan's own sentence is read again here. No number of the game is typed here.
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import type { SimEvent } from '../../../../src/sim/contract/index';
 import { hasLord } from '../../../../src/sim/boss/lords/frame';
 import { lordSection } from '../../../../src/sim/boss/lords/index';
 import { enter, kit, lordBody, lordFixture, own, rideTo, tick, toGate, warn } from './helpers';
 import type { LordFixture } from './helpers';
 import { takeLine } from './plan-lords';
+
+/**
+ * The time limit of one test of this file that names none of its own, in the machine's milliseconds (the
+ * lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 240,000 for a test that rides the real loop ...; none
+ * stands on vitest's own 5,000").
+ * PICK (no line of the plan): the least the rule names. MEASURED Dec 4, 2026, 2:15 to 2:39 AM MT, in a whole
+ * npm test: this file's longest test took 599 ms. A limit of the clock only: no rule of the game reads it
+ * and no expect is moved.
+ */
+const FILE_LIMIT_MS = 240_000;
+vi.setConfig({ testTimeout: FILE_LIMIT_MS });
 
 const LANDS = [5, 6, 7, 8].filter((land) => hasLord(land));
 

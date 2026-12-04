@@ -40,6 +40,7 @@
 // later): such a mark ends as not hit; `riderHit` names the hazard that landed. To undo: keep the ids of
 // the hazards a `riderHit` named and say `hit` by them.
 import { SOUND_KEY_ANY, SOUND_KEY_JOIN, attackCards, kitCards, soundEnds, soundTriggers } from '../../data/index';
+import { wholeOf } from '../contract/index';
 import type { AttackBeat, Ctx, DamageClass, DataId, Hazard, State, Tick, Vec } from '../contract/index';
 import { placeOf } from './lords/beats';
 
@@ -178,7 +179,7 @@ export function sayMarks(state: State, ctx: Ctx, mem: BeatsOwn, silent: readonly
     const cls = classOf(h);
     mem.last = { attack: h.attack, class: cls };
     ctx.emit({
-      type: 'attackBeat', id: who.id, hazard: h.id, body: who.body, attack: h.attack, class: cls, beat, pos: placeOf(h.shape),
+      type: 'attackBeat', id: who.id, hazard: h.id, body: who.body, attack: h.attack, class: cls, beat, pos: placeOf(wholeOf(h.shape)),
       // "On a 'tell' whose sender knows it" (events.ts): the hazard holds the tick its strike goes live.
       ...(beat === 'tell' || beat === 'preview' ? { liveAt: h.liveAt } : {}),
     });

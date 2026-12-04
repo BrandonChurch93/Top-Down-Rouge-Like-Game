@@ -97,7 +97,8 @@ function walk(h: Hasher, value: unknown, path: string): void {
 /** Rule 6: the view as it is hashed. A zoom and a base that say nothing are left out (rule 5 does the rest). */
 function viewHashed(view: State['view']): Record<string, unknown> {
   const base = view.base;
-  const plain = base === undefined || (base.w === view.w && base.h === view.h && base.hudTop === 0);
+  // R82: a base that carries the HUD's parts over the field says something; the key is absent where there is none.
+  const plain = base === undefined || (base.w === view.w && base.h === view.h && base.hudTop === 0 && base.hudOver === undefined);
   return { ...view, zoom: view.zoom === ZOOM_NONE ? undefined : view.zoom, base: plain ? undefined : base };
 }
 
