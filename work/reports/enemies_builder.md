@@ -1,5 +1,128 @@
 # Report of /root/enemies_builder (D), newest on top
 
+## Dec 3, 2026, 6:26 PM MT. ENEMIES 26: minutePlan by the plan's rows (ENEMIES-behaviours.md l.643 to l.668) on DV28's view; the card's rectangle as the mark of a marked lane, the elite Splitter's box and the Burrower's strip
+
+On ENEMIES 25 (6244f996). MANIFEST NOT MOVED. Where it stands: the marks (point 2) are on
+origin/agent/enemies, cfd87f7c24bcdc79ed9d2fb462063a968c04330f; minutePlan (point 1) reads DV28's
+`minuteRows`, which main fc03d98d does not hold, so it is on a scratch that is never pushed and comes onto
+agent/enemies when DV28 is on main (or on the lead's word, by merging origin/agent/data-views 325c5880).
+The scratch: b4610906a43f01c496483e380083654d34665835, a merge of 4372962c (the minutePlan commit; its
+parent 15ce3c59 is the merge of ENEMIES 25 6244f996 and DV28 325c588017e0969474c9f721226ddd188846b408) and
+cfd87f7c. NOT in it: ELITES 18, trial/t34, trial/t35. Files of mine that changed:
+`src/sim/director/plan-of-level.ts`, `src/sim/director/index.ts` (one line), `src/sim/enemies/index.ts`,
+`splitter.ts`, `burrower.ts`; tests `tests/sim/director/minute-rows.test.ts` (new),
+`tests/sim/enemies/card-marks.test.ts` (new), `tests/sim/enemies/mark-none.test.ts`.
+
+### What it holds
+
+1. `minutePlan` by the rows (the lead's order of 4:57 PM MT, point 2; the pick O3 falls). The rows are the
+   data's (`minuteRows('run' | 'lord')`, `views.minutePattern` of DV28); plan-of-level.ts resolves them:
+   - `rowsOfLevel(level)`: the rows of the level's own column whose levels hold it (l.643), a row a minute and
+     the closing row.
+   - `resolveRows(rows, bodies, fresh, rule)`: l.645's rule, slot by slot in written order: the alternatives
+     left to right, a role not in the previous active block first, else the first written; no role without a
+     local body, none not yet taught, none already in the row; the support of the block before in no slot; an
+     empty required slot tries Pack Flanker and then Swarmer (the data's `emptyRequiredSlot`), then stays
+     empty; an optional slot stays empty. l.646: a lesson name shows its own role (the first or the second
+     role new on the level), once, never another untaught one; a row that says "No new role" shows none.
+   - `lessonRoles(data, level)`: the roles new on the level in roster order, less the one minute zero teaches
+     and less a role no row names (`slotRoles`): "An event-only lesson does not fill a regular slot" (l.646).
+   - `minutePlan`: the row of the minute, then the profile ("Resolve the ordered role slots before choosing
+     the matching balance profile", l.647; BALANCE.md l.220: of two, the one with as many shares as roles are
+     left), then the shares (`slotShares`; BALANCE.md l.221: an empty slot at nought, the rest scaled back, in
+     the same order). `MinutePlan.lessonRole` is new; the director begins the lesson beat with it.
+   MEASURED, the red the lead named ("the level-3 carrier's 0 on every level"), by a scratch test on
+   ENEMIES 25's minutePlan beside the new one: a role that stands past the widest profile's last share in
+   its land's roster was sent on 0 of its later levels, all 43 such roles of the 8 lands (LA1 Sapper 0 of 7,
+   War Banner 0 of 6, Telegraphed Charger 0 of 7, Flier 0 of 6, and so on); by the rows 39 of the 43 are
+   sent on a later level (the test's line `M26:` prints each). And a fault of the old plan found by the way:
+   the gold runner was a wave body, "Plunderer 0.6 + Swarmer 0.4" in minute 1 of the level it is first met,
+   on 4 levels (LA1.6, LA2.6, LA3.6, LA7.6); by the rows it is in no slot of any minute.
+   Red first, each clause MEASURED by taking the clause out of the code and running minute-rows.test.ts
+   (24 tests): prefer a role not in the block before, 3 red; retry in written order, 3; the previous ACTIVE
+   block, 1; not yet taught, 1; a lesson shows its role once, 1; no new role on a row that says so, 1; a
+   role already in the row, 3; the same support in consecutive blocks, 3; the required slot's two tries, 1;
+   the optional slot stays empty, 4; an event-only lesson fills no slot, 1; minute zero teaches its role, 2;
+   the profile by the roles left, 1; an empty slot at nought in the same order, 1; a matching profile is
+   the roles left's in order, 1; the rows of the level's own column, 2. "Exclude roles without a local
+   roster body" has its test and no clause to take out: a slot holds a body, and a role without one has none.
+2. The card's rectangle as the mark where a capsule already lay inside it (cfd87f7c; what hurts is not
+   moved, no box hurts): a card of kind lane that lays its mark (Crossing Pair of an elite Pack Flanker;
+   index.ts `laneMark`), kind 'lane', the whole lane in the tell and the moving front in the strike; the
+   elite Splitter's box (splitter.ts), kind 'clamp'; the Burrower's strip, both breaks (burrower.ts
+   `stripBox`), kind 'fissure'. Red first: card-marks.test.ts, 4 of 4 red without the code. A regular's card
+   that lays no mark keeps kind none. By the scene's own rule (src/scenes/level/footprint.ts, read, not
+   run) a live `once` capsule with no mark is listed as a missile; with these marks the three are ground.
+
+### MEASURED
+
+- On the scratch b4610906 (parents above), in a clean worktree checked out at that sha, niced, alone, 6:06 PM
+  to 6:26 PM MT: whole `npm test` exit 0: the plan-values check and tsc --noEmit passed; vitest 721 files
+  passed, 0 failed; 10,972 tests passed, 0 failed, 1 expected fail, 47 skipped, 13 todo (11,033); 1,161 s.
+  `npm run build` exit 0.
+- On cfd87f7c's tree before its commit (the marks alone on ENEMIES 25): the quick list 111 files, 1,789
+  passed, 0 failed; tsc 0. No whole run on cfd87f7c alone.
+- The `M26:` line of that whole run: 43 roles past the widest profile's last share; 39 sent on a later level
+  of their land (Sapper 5 of 7 in each land; Telegraphed Charger 7 of 7 in 5 lands; Splitter 7 of 7 or 5 of
+  5 in 7 lands; Flier 6 of 6 in 3 lands and 1 of 6 in 5; War Banner 6 of 6 in LA1 and 1 of 6 in 5 lands;
+  Summoner 1 of its later levels in 5 lands); 4 never: the Burrower of LA2, LA3, LA4, LA5 (0 of 5, 5, 4, 4).
+  The `SHARES:` line: 1 minute of the 80 levels has a share zeroed for an empty slot; 0 have an empty slot
+  between two filled ones.
+- The old plan's numbers (0 of every later level for all 43; the gold runner in a wave slot on 4 levels): by
+  a scratch test beside the new code, deleted after; not in the tree.
+- NOT MEASURED: any stored ride made anew; the scene's paint of the marks; the table's own test.
+
+### PICKS
+
+118 lines that hold the word in 20 files of src/sim/enemies and src/sim/director (the elites' and the land rules' agents' files not counted), by `git grep -c` on the scratch b4610906 (114 on cfd87f7c). New in this rev (all in plan-of-level.ts):
+
+- "the previous active block" (l.645): the block before among the rows with a body in a slot; a row of no
+  arrivals is none.
+- "Do not choose the same support ... in consecutive blocks" (l.645): the support of the block before is shut
+  out of every slot of the row, of the required slot's two tries as well.
+- BALANCE.md l.220, where neither of two profiles has the number of roles left: the first written.
+- BALANCE.md l.203 beside l.221: a profile of as many shares as roles are left is theirs in order, though an
+  empty slot lies between them; a profile of another length is laid on the slots as written. MEASURED: on
+  the plan's 80 levels no minute has an empty slot between two filled ones, so the pick moves no level today.
+- Gone: the PICK that resolved the slots by rule and not from the rows (ruling O3).
+- The marks' kinds 'clamp' and 'fissure' are my reading of the contract's list of mark families.
+
+### NOT DONE (of l.645 to l.649, each named; nothing built for it)
+
+- l.645, "An optional slot with no SAFE eligible body": no test of safety is made when the slot is resolved
+  (the row's `afterLessonBeat` and `safeGap` words of the view are not read); "Previously living bodies
+  retain their scripts but do not count as new arrivals" is as before (the shares count arrivals only).
+- l.646: "The 18 s lesson_beat_s reserves ... with a familiar Swarmer as its only companion" and "A timed
+  elite ... cannot steal that first tell place" are as ENEMIES 24 left them (the beat is begun with the
+  lesson's role; not changed here); "Recolours wait until the plain variant's introductory beat ends": not
+  built.
+- l.647: "zero any slot a scripted event replaces" (the gold event's Plunderer for the last occupied
+  non-Swarmer slot at 480 s; the scripted event for slot two at 480 s and slot three at 780 s of the lord's
+  run) and "If no slot remains, pause ordinary arrivals": not built, no slot is replaced. "When a role's
+  next placement has no legal spawn point, try the next owed legal slot and carry the deficit": as before
+  (owedSlot), not changed here.
+- l.648, event-only lessons (Crow Sweep on LA1.5, Plunderer on its first levels: "reserve the same isolated
+  lesson_beat_s and only familiar Swarmer pressure"): the Crow Sweep's beat is as before; the Plunderer's is
+  not built (it no longer has a wave lesson at all).
+- l.649, escalation ("the densest safe known pairing", "four only in late capstone blocks on levels 8 to
+  10", "An event-only flock or fleeing loot target takes one role place while active"): not built; the rows
+  and the profiles alone decide.
+- l.668, "No new behaviour, surge or mark in last final_wave_quiet_s 3 s before the lord cue": the view's
+  `quietLastS` is not read (the name is no setting of the data).
+- The boxes that hurt (the lead's word); the move of `waveLandFactor` to the contract's `waveDamageMult`
+  (not on main when this was cut); the rest of ENEMIES 25's NOT DONE stands.
+- It moves every ride on a level past the first of each land (other roles in the minutes): the stored rides
+  and the riders' tables are the trial's to make anew.
+
+### QUESTIONS, each with my pick
+
+1. By the rule as written a third alternative is all but never reached: "Telegraphed Charger or Flier or
+   Burrower" gives the Burrower no slot on any level after its lesson's in LA2, LA3, LA4 and LA5 (0 of 5,
+   0 of 5, 0 of 4, 0 of 4 later levels, MEASURED, the `M26:` line), since the Flier before it is never in
+   the block before; a land's later support (Summoner, or War Banner past LA1) and the Flier behind a
+   Charger come on 1 of their later levels. My pick: built as written, said here; a rotation across levels
+   would be a rule the plan does not hold.
+
 ## Dec 3, 2026, 5:53 PM MT. ENEMIES 25: the crowd's and the wave damage's land factors (O750, O737); Ram, Turnback Ram and Crow Sweep inside their cards' rectangles, the rectangle in the mark (BUILD-36, the stand-in); a site asked with a box read whole; the stagger of l.38; `LandRule.spent` (O771)
 
 On ENEMIES 24 (76611bb8). MANIFEST NOT MOVED. Merged in, each with its own merge commit that carries the
