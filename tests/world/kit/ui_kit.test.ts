@@ -228,7 +228,16 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
       expect(taken!.original, name).toBe(`original/${file}`);
       const original = readFileSync(join(ROOT, SRC, taken!.original!));
       expect(sha(original), name).toBe(taken!.sha256);
-      expect(row!.kind, name).toBe(taken!.kind);
+      // The register's kind is the record's; but the record's `stretch` (one picture resampled whole to its box) is
+      // the register's whole picture, a piece, that says the record's kind beside it (as a floor's row does).
+      // (Amended at the green: the red's line held the two kinds equal, which the register's three kinds cannot be.)
+      const stretch = taken!.kind === 'stretch';
+      expect(row!.kind, name).toBe(stretch ? 'piece' : taken!.kind);
+      expect((row as { kit_kind?: string }).kit_kind, name).toBe(stretch ? 'stretch' : undefined);
+      // A file of the record outside the kit's parts says so by the record's own path.
+      expect(row!.not_a_part, name).toBe(file.startsWith('drafts/') ? taken!.source : undefined);
+      // A studded run keeps the record's unit and stud, as they stand.
+      for (const k of ['unit', 'stud', 'run', 'caps', 'clear_from'] as const) expect((row as Record<string, unknown>)[k], `${name}: ${k}`).toEqual((taken as Record<string, unknown>)[k]);
       expect(row!.from, name).toBe(`${SRC}/original/${file}`);
       const shipped = files.get(row!.file);
       expect(shipped, `${name}: ${row!.file} does not ship`).toBeDefined();
@@ -394,7 +403,7 @@ describe('the interface kit, sliced for the HUD, the Level up screen, the chest 
   it('says of a row whose picture is not a part of the kit (a draft\'s or a proof\'s file) the record\'s own path to it', () => {
     const rows = JSON.parse(readFileSync(join(ROOT, SRC, 'kit.json'), 'utf8')).rows as Record<string, { source?: string; original?: string }>;
     const named = Object.entries(register.parts).filter(([, row]) => row.not_a_part !== undefined).map(([name]) => name).sort();
-    expect(named).toEqual(['cap.trigger.wide', 'panel.gold', 'slot.hud.final']);
+    expect(named).toEqual(['bar.boss.dread.floor', 'cap.trigger.wide', 'panel.gold', 'slot.hud.final']);
     for (const [name, row] of Object.entries(register.parts)) {
       const source = rows[name]?.source;
       const outside = typeof source === 'string' && !source.startsWith('references/kit/parts/');
