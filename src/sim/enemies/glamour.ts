@@ -492,5 +492,13 @@ function step(state: State, ctx: Ctx, host: Host, e: Enemy): boolean {
   return false;
 }
 
-/** The rule as the module's list holds it (rules.ts): its name, and the three calls it answers. */
-export const glamour: LandRule = { rule: GLAMOUR_RULE, tick, step, start };
+/**
+ * The rule as the module's list holds it (rules.ts): its name, and the three calls it answers.
+ * `keep`: "No second copy for the same source, including after a straggler re-entry or boss withdrawal"
+ * (l.598). An elite withdrawn at a boss's warning returns as a new body (ENEMIES-bosses.md l.71), so the
+ * rule's note of its one copy rides with it by the frame's word (frame.ts, LandRule.keep): a body whose
+ * chance is over returns with it over. One whose copy stood when it left returns with a note of a copy that
+ * is spent (the frame spends a withdrawn body's hazards), and the first look at it closes its chance
+ * (`look`: no copy stands). The note names no body: its `hz` is the copy's hazard, the old body's.
+ */
+export const glamour: LandRule = { rule: GLAMOUR_RULE, keep: KEY, tick, step, start };
