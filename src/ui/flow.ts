@@ -6,6 +6,7 @@ import { fusions } from '../data/weapons';
 import { bossStands } from './bind';
 import { redrawDim, summaryForm } from './binders/chest';
 import { momentOf as evolutionReveal } from './binders/evolution';
+import { gotAwayMoment } from './binders/boss_bar';
 import { momentOf as foundBanner } from './binders/found_banner';
 import { momentOf as fusionReveal } from './binders/fusion';
 import { momentOf as landRule } from './binders/land_rules';
@@ -87,34 +88,46 @@ const LEVEL_CLEAR = 'bar_level_clear';
  *   final lord hit ... replace the phase badge and any `Guarded` caption with `Level clear` ... Hold through
  *   the 6-pose death". (That line settles what this file picked before for a lord's death: the fight's bar.)
  * - a Runner's: the gate clock under the bar; paused while the Runner cannot be hit (l.975, LR63; the
- *   rules count the clock on the ticks its body is targetable, src/sim/boss/runner.ts). A Runner's fight
- *   whose record holds no escape clock shows the plain bar: a gate clock that the rules do not count would
- *   say a thing that is not so. OWED: once the clock has run out (BossFight.escapeLeft at 0) the plan sets
- *   `Escaping` in the clock's place (l.975); its layout is not carried (src/ui/hud-top.ts says why), and
- *   until it is the running clock stands there, empty.
+ *   rules count the clock on the ticks its body is targetable, src/sim/boss/runner.ts). PICK (l.975 sets the
+ *   second bar "directly beneath the Runner's health bar" and names no time before it; the Runner's role says
+ *   `escapeLeft` from its first step after its entry, runner.ts sayFight, so through the entry the record
+ *   holds none): the clock stands whole there, as it is, and the bar keeps one shape from the fight's first
+ *   tick (before, the plain bar stood through the entry and the second bar came a moment in). To undo: the
+ *   plain bar's moment where `escapeLeft` is undefined, here, and 0 for it in src/ui/binders/boss_bar.ts.
+ *   Once the clock has run out (BossFight.escapeLeft at 0) `Escaping` stands
+ *   between its chevrons in the clock's place (l.975: "the second bar's text switches to `Escaping`"), in
+ *   reach or out of it: nothing is left to pause.
  * - the Twins': their bar with the divider and the line `One health for both`.
- * - a stronger form's: OWED, the bar in its band (l.973; boss_bar/bar_dread, carried, and its number told
- *   from this rev on). The pack holds no picture of the band or of its floor (bar.boss.dread,
- *   bar.boss.dread.floor: public/assets/ui/kit/register.json), and drawn without them the layout is a red
- *   slab twice the bar's height with no frame (SEEN on the built page, Dec 4, 2026). Until the kit's
- *   pictures stand it shows the plain bar, `Dread` before its name, as before this rev.
+ * - a stronger form's: the bar in its band (l.973: "a second outer iron band framing the health bar";
+ *   boss_bar/bar_dread), `Dread` before its name. (Until the kit's rev KIT 23 the pack held no picture of
+ *   the band or of its floor, and the plain bar stood under the Dread name.)
  * - the rest: the plain bar.
  * PICK (game-plan/ENEMIES-lords.md l.42 and l.43 name no bar for the death's keys of a boss that is no lord):
  * its fight's bar stays, empty with its health, until the stage is `dead`.
  */
+/**
+ * Whether a lord stands in his break or in his death: by the fight's stage, or by his pose. The lords' frame
+ * writes the two stages behind a switch that is off (src/sim/boss/lords/seam.ts,
+ * LORD_WRITES_BREAK_AND_DYING_STAGES: "Off, the stage stays 'fight' through both and a reader tells the break
+ * and the dying by `BossFight.pose` ('break', 'dying'), which is written either way"), so the pose is what the
+ * page gets today; the stage is read too, for the day the switch is on. (Found by riding his fight on the
+ * built page: the bar that read the stage alone never showed `Guarded`.)
+ */
+const lordIn = (boss: NonNullable<State['boss']>, word: 'break' | 'dying'): boolean => boss.stage === word || boss.pose === word;
+
 function standingBar(state: State): string {
   const boss = state.boss;
   const fight = fightOf(state);
   if (boss === null || fight === null) return barMomentsOf('bar')[0];
   const kind = barKindOf(fight);
-  const [first, second] = barMomentsOf(kind);
-  if (kind === 'captioned') return boss.stage === 'dying' ? LEVEL_CLEAR : boss.stage === 'break' ? second! : first;
+  const [first, second, third] = barMomentsOf(kind);
+  if (kind === 'captioned') return lordIn(boss, 'dying') ? LEVEL_CLEAR : lordIn(boss, 'break') ? second! : first;
   if (kind === 'runner') {
-    if (boss.escapeLeft === undefined) return barMomentsOf('bar')[0];
-    // Run out: nothing is left to pause, and the clock stands empty.
-    return boss.escapeLeft > 0 && enemyById(state, boss.enemyId)?.targetable === false ? second! : first;
+    // Run out: `Escaping`, and nothing is left to pause.
+    if (boss.escapeLeft !== undefined && boss.escapeLeft <= 0) return third!;
+    return enemyById(state, boss.enemyId)?.targetable === false ? second! : first;
   }
-  return kind === 'dread' ? barMomentsOf('bar')[0] : first;
+  return first;
 }
 
 /** The screen of a run on hand. Every id and moment is a file of src/ui/layouts/. */
@@ -201,6 +214,11 @@ export function runScreen(state: State, ui: RunUi): ScreenNow {
   // the banner of the weapon found, the notice of the land's rule. Each answers null where its fact is not held.
   const safety = postRevive(state, ui);
   if (safety !== null) return at('post_revive', safety);
+  // The Runner that got away: its notice, a moment of the bar's own screen (rule PN, SCREENS-run.md l.89, l.975).
+  // PICK (l.89 names what takes the place of a passing notice, "A boss warning or a boss bar", and says nothing
+  // of the safety after a revive, which is no notice): the safety stands first, as over the two notices below.
+  const gotAway = gotAwayMoment(state, ui);
+  if (gotAway !== null) return at('boss_bar', gotAway);
   const found = foundBanner(state, ui);
   if (found !== null) return at('found_banner', found);
   const rule = landRule(state, ui);

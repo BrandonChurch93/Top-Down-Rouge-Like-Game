@@ -14,6 +14,12 @@ import { decodePng } from '../../../pipeline/art/lib/png.mjs';
 import { BANDS, ROOT, SRC, build } from '../../../pipeline/art/ui_kit.mjs';
 import { frameIn, type KitRegister } from '../../../src/ui/kit-register';
 
+/** Every test of this file reads the built kit, a carried file or decodes pictures: a named limit of its own in ms,
+ * not the runner's (the lead's rule of Dec 4, 2026, 1:22 AM MT: "at least 60,000 for one that reads a pack, a carried
+ * file or decodes pictures; none stands on vitest's own 5,000"). tests/world/kit/ui_kit.test.ts holds that every
+ * suite of the kit's tests names it. */
+const READS_MS = 60_000;
+
 type Sides = { left: number; top: number; right: number; bottom: number };
 type KitRow = { kind?: string; original?: string; sha256?: string; slice?: Sides; slice_pt?: number; band_pt?: number };
 type Part = { file: string; size: [number, number]; kind: string; slice?: Sides; slice_pt?: number; floor_inset_pt?: number; band_pt?: number[]; band_px?: number[]; band_from?: string; copy_of?: string; states?: Record<string, string> };
@@ -47,7 +53,7 @@ function middleLines(name: string): number[][] {
   return [row, col, [...row].reverse(), [...col].reverse()];
 }
 
-describe('the bands of the frames as drawn (KIT 13, KIT 14)', () => {
+describe('the bands of the frames as drawn (KIT 13, KIT 14)', { timeout: READS_MS }, () => {
   it('holds a row of the index for every frame of the record that has a picture, read on that picture, and for nothing else', () => {
     expect(frames.length).toBeGreaterThan(0);
     expect(Object.keys(index.rows).sort()).toEqual(frames);

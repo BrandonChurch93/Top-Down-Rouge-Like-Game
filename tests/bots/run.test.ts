@@ -7,7 +7,7 @@ import { CAP_ROW, GATE_LEVEL, GATE_SEEDS, REPLAY_FOLDER, SHOWCASE_FILE, WINDOW_N
 import type { CommandIo, SimApi } from '../../bots/command';
 import { GIANT_LEVERS } from '../../bots/manager';
 import { BALANCE_FILE, FEEL_FILE, RIDER_NAMES, readTopHudShare, modelGold, modelReading, readCardScore, readLevers, readModelOutput, readModelSeeds, readRecipes, readTargets } from '../../bots/plan';
-import { STEP_GUARD, playRun } from '../../bots/play';
+import { BOSS_OWNER, PART_FORM, STEP_GUARD, playRun } from '../../bots/play';
 import { makeMind } from '../../bots/policy';
 import { riderStart } from '../../bots/riders';
 import { inside, median } from '../../bots/stats';
@@ -17,6 +17,7 @@ import { weaponIdsByName } from '../../bots/command';
 import { DoubleSim } from './doubles';
 import type { DoubleScript } from './doubles';
 import { LEVEL_ID, balanceText, buildText, correctedOutputText, data, level, modelOutputText, modelText, read, systemsText } from './files';
+import { LOOP_MS } from './limits';
 
 /** The window the riders play in, as config/showcase.json holds it. */
 const SHOWCASE = (JSON.parse(read(SHOWCASE_FILE)) as { windows: Record<string, { width: number; height: number }> }).windows[WINDOW_NAME]!;
@@ -91,7 +92,7 @@ describe('one run measured', () => {
     expect(record.replay.start.modelWay).toBe(false);
     expect(record.events['enemyKilled']).toBe(sim.state.stats.kills);
     expect(record.events['runEnded']).toBe(1);
-  });
+  }, LOOP_MS);
 
   it('gives health lost a minute and the worst minute as shares of maximum health', () => {
     const { sim, record } = play('clear');
@@ -99,14 +100,14 @@ describe('one run measured', () => {
     const sum = lost.reduce((a, b) => a + b, 0);
     expect(record.lostPerMinPct).toBeCloseTo((sum / (record.waveS / 60) / sim.state.rider.maxHp) * 100);
     expect(record.worstMinutePct).toBeCloseTo((Math.max(...lost) / sim.state.rider.maxHp) * 100);
-  });
+  }, LOOP_MS);
 
   it('counts kills up by the end of each minute, read from the state at the wave clock\'s whole minutes', () => {
     const { sim, record } = play('clear');
     // The double kills one body each second of the wave clock.
     expect(record.killsByMinute.slice(0, MINUTES)).toEqual(Array.from({ length: MINUTES }, (_, m) => (m + 1) * 60));
     expect(record.killsByMinute[record.killsByMinute.length - 1]).toBe(sim.state.stats.kills);
-  });
+  }, LOOP_MS);
 
   it('counts an ended run as level 0 from the minute after its end, as the model does', () => {
     const { record } = play('death');
@@ -114,7 +115,7 @@ describe('one run measured', () => {
     expect(record.levelByMinute.length).toBe(level.lengthS / 60 + 1);
     expect(record.levelByMinute.slice(0, MINUTES + 1)).toEqual([1, 2, 3]);
     expect(record.levelByMinute.slice(MINUTES + 1).every((l) => l === 0)).toBe(true);
-  });
+  }, LOOP_MS);
 
   it('reads the ground at each whole minute the run reached, and nothing after its end', () => {
     const { sim, record } = play('death');
@@ -126,7 +127,7 @@ describe('one run measured', () => {
     expect(record.gemsLyingByMinute.slice(MINUTES + 1).every((g) => g === null)).toBe(true);
     expect(record.xpGatheredShareByMinute.every((x) => x === null)).toBe(true);
     expect(record.xpLyingByMinute).toEqual(record.gemsLyingByMinute);
-  });
+  }, LOOP_MS);
 
   it('counts the bodies alive at the opening clocks, the most alive and the hits that landed by kind', () => {
     const { record } = play('clear', 1, {
@@ -137,16 +138,35 @@ describe('one run measured', () => {
       },
     });
     expect(record.maxAlive).toBe(2);
+    expect(record.maxLaid).toBe(record.maxAlive);
     expect(record.maxOnScreen).toBe(0);
     aliveAtS.forEach((s, i) => expect(record.aliveAt[i]).toBe(s * hz < MINUTES * 60 * hz + hz ? 2 : null));
     expect(record.attacks.contact.landed).toBe(1);
     expect(record.attacks.tell.landed).toBe(0);
-  });
+  }, LOOP_MS);
+
+  it('counts the director\'s bodies apart from every body alive: a boss\'s own and the parts stand in the one and not in the other', () => {
+    // Each body the test lays: who owns it, its form, and whether it is gone.
+    const laid: { owner: 'enemies' | 'boss'; form?: 'part'; gone?: boolean }[] = [
+      { owner: 'enemies' }, { owner: 'enemies' }, { owner: 'enemies', gone: true }, { owner: BOSS_OWNER }, { owner: 'enemies', form: PART_FORM }, { owner: BOSS_OWNER, form: PART_FORM },
+    ];
+    const { record } = play('clear', 1, {
+      lay(state) {
+        laid.forEach((b, i) => {
+          state.enemies.push({ ...({} as State['enemies'][number]), id: i + 1, owner: b.owner, ...(b.form ? { form: b.form } : {}), pos: { x: state.view.w * (i + 1), y: 0 }, prev: { x: state.view.w * (i + 1), y: 0 }, radius: 0, contact: false, gone: b.gone === true });
+        });
+      },
+    });
+    const alive = laid.filter((b) => !b.gone);
+    expect(record.maxAlive).toBe(alive.length);
+    expect(record.maxLaid).toBe(alive.filter((b) => b.owner !== BOSS_OWNER && b.form !== PART_FORM).length);
+    expect(record.maxLaid).toBeLessThan(record.maxAlive);
+  }, LOOP_MS);
 
   it('says so when a run reaches no end', () => {
     const sim = new DoubleSim(riderStart('none', { level: LEVEL_ID, view, modelWay: false, data }), 1, CAP_ROW, { ticks: level.lengthS * hz * STEP_GUARD + 1, route: 'clear' }, data);
     expect(() => playRun(sim, mind(1), { data, aliveAtS })).toThrow(/reached no end/);
-  });
+  }, LOOP_MS);
 });
 
 describe('the table', () => {
@@ -169,7 +189,7 @@ describe('the table', () => {
       expect(own.length, t.name).toBe(t.holds && t.measure !== null ? RIDER_NAMES.length : 1);
       if (!t.holds) expect(own[0]).toContain('not this level');
     }
-  });
+  }, LOOP_MS);
 
   it('prints the band, the model\'s reading with its line and seeds, the riders\' reading with its seeds and interval', () => {
     const t = targets.find((x) => x.measure === 'clearRate' && x.holds)!;
@@ -188,7 +208,7 @@ describe('the table', () => {
     const lostLine = lines.find((l) => l.startsWith(`| ${lost.name} (l.${lost.line}) | none |`))!;
     expect(lostLine).toContain('| not met |');
     expect(lostLine).toContain(`${levers.value.map((l) => `\`${l}\``).join(', ')} (${BALANCE_FILE} l.${levers.line})`);
-  });
+  }, LOOP_MS);
 
   it('reads with the words of LR93, and other words where the plan gives no edge or no band', () => {
     const inputOf = input();
@@ -204,7 +224,7 @@ describe('the table', () => {
     const reading = readingOf('clearRate', mixed, level);
     expect(inside(reading.value!, band('clearRate', 'all'))).toBe(false);
     expect(verdictOf(reading, band('clearRate', 'all'))).toBe(reading.interval!.hi >= band('clearRate', 'all').lo! ? 'at the edge' : 'not met');
-  });
+  }, LOOP_MS);
 
   it('counts each measure as the model counts it', () => {
     const all = input().runs.find((r) => r.rider === 'all' && !r.modelWay)!.records;
@@ -215,7 +235,7 @@ describe('the table', () => {
     const defeats = input().runs.find((r) => r.rider === 'none' && !r.modelWay)!.records;
     expect(readingOf('cards', defeats, level).value).toBeNull();
     expect(readingOf('clearRate', defeats, level).value).toBe(0);
-  });
+  }, LOOP_MS);
 
   it('prints the gold beside the corrected copy\'s gold and the plan\'s printed gold (ruling O4, addendum 004)', () => {
     const at = lines.findIndex((l) => l.startsWith('### Gold banked'));
@@ -230,7 +250,7 @@ describe('the table', () => {
     }
     expect(rows[0]).toContain('ruling O4');
     expect(rows.join('\n')).toContain('004-the-model-corrected.md');
-  });
+  }, LOOP_MS);
 
   it('prints the giant beside the corrected copy\'s time and the plan\'s printed time, with the levers in the manager\'s order (ruling O8)', () => {
     expect(level.giantMiddle).toBe(true);
@@ -250,7 +270,7 @@ describe('the table', () => {
       if (band[rider].kind === 'range') expect(inside(m.value!, band[rider])).toBe(false);
     }
     for (const lever of GIANT_LEVERS) expect(data.tables.settings[lever], lever).toBeDefined();
-  });
+  }, LOOP_MS);
 
   it('prints the plan\'s reading beside a target row where the two files differ, marked as the plan\'s file', () => {
     const m = modelReading(model, 'bossMiddleS', 'expected', level);
@@ -260,7 +280,7 @@ describe('the table', () => {
     // A row the two files agree on names the plan's file nowhere.
     const same = RIDER_NAMES.find((r) => modelReading(model, 'cards', r, level).text === modelReading(plan, 'cards', r, level).text)!;
     expect(lines.find((l) => l.startsWith('| Cards per') && l.includes(`| ${same} |`))!).not.toContain("the plan's file");
-  });
+  }, LOOP_MS);
 
   it('prints the attacks avoided by kind beside the model\'s share, the lines by minute, the opening minute, the cap and the events', () => {
     const section = (title: string) => {
@@ -288,10 +308,33 @@ describe('the table', () => {
     expect(opening.find((l) => l.startsWith('| Model'))).toContain(o.alive.map((a) => `${a.least} / ${a.median} / ${a.most}`).join(' | '));
     const cap = section('### The highest count of bodies alive');
     expect(cap.find((l) => l.startsWith('| none |'))).toContain(`| ${data.number('cap_computer')} | ${data.number('cap_event_computer')} |`);
+    // Both counts stand in the line, every body alive and the director's (the manager's BUILD-41B, 2 (b)).
+    const mine = input().runs.find((r) => r.rider === 'none' && !r.modelWay)!.records;
+    const most = Math.max(...mine.map((r) => r.maxAlive));
+    const laid = Math.max(...mine.map((r) => r.maxLaid));
+    expect(cap.find((l) => l.startsWith('| none |'))).toContain(`| none | ${most} | ${mine.find((r) => r.maxAlive === most)!.seed} | ${laid} | ${mine.find((r) => r.maxLaid === laid)!.seed} |`);
     const events = section('### Events fired');
     for (const name of simIndex.EVENT_TYPES) expect(events.some((l) => l.startsWith(`| ${name} |`)), name).toBe(true);
     expect(events.find((l) => l.startsWith('| runEnded |'))).toContain('| 3 | 3 | 3 |');
-  });
+  }, LOOP_MS);
+
+  it('judges the director\'s count beside the cap, and prints every body alive beside it unjudged (M6, the manager\'s BUILD-41B, 2 (b))', () => {
+    const cap = data.capRow(CAP_ROW);
+    const capLineOf = (maxAlive: number, maxLaid: number): string => {
+      const made = input();
+      const runs = made.runs.map((r) => (r.rider === 'none' && !r.modelWay ? { ...r, records: r.records.map((x, i) => (i === 0 ? { ...x, maxAlive, maxLaid } : x)) } : r));
+      const out = printTable({ ...made, runs }, simIndex.EVENT_TYPES).split('\n');
+      const at = out.findIndex((l) => l.startsWith('### The highest count of bodies alive'));
+      return out.slice(at).find((l) => l.startsWith('| none |'))!;
+    };
+    // A boss's own bodies over the cap while the director's count holds: within the cap.
+    const over = capLineOf(cap.event + 1, cap.ordinary);
+    expect(over).toContain(`| ${cap.event + 1} |`);
+    expect(over).toContain(`| ${cap.ordinary} |`);
+    expect(over.trim().endsWith('| yes, within the ordinary cap |')).toBe(true);
+    expect(capLineOf(cap.event + 1, cap.ordinary + 1).trim().endsWith('| within the event cap only |')).toBe(true);
+    expect(capLineOf(cap.event + 1, cap.event + 1).trim().endsWith('| NO: over the event cap |')).toBe(true);
+  }, LOOP_MS);
 
   it('prints the rows of the model\'s way apart, under their own heading', () => {
     const at = lines.findIndex((l) => l.startsWith("## Rows of the model's way"));
@@ -301,7 +344,7 @@ describe('the table', () => {
     expect(lines.slice(at).filter((l) => l.startsWith(`| ${t.name} (l.${t.line}) |`)).length).toBe(1);
     expect(text).toContain('A note.');
     expect(text).toContain(`data ${data.hash}, build abc, cap row ${CAP_ROW}`);
-  });
+  }, LOOP_MS);
 });
 
 describe('the command', () => {
@@ -327,7 +370,7 @@ describe('the command', () => {
     expect(() => parseArgs(['--level', LEVEL_ID, '--rider', 'some'])).toThrow(/none, expected or all/);
     expect(() => parseArgs(['--level', 'first'])).toThrow(/level id/);
     expect(() => parseArgs(['--level', LEVEL_ID, '--pause'])).toThrow(/no word of this command/);
-  });
+  }, LOOP_MS);
 
   it('--unlock puts an item into the pool of every start, and into no start of a ride without the word (the lead, Dec 3, 2026, 4:12 PM MT)', () => {
     // An item of the armoury that a new save's first Ride does not hold: read from the data, not typed.
@@ -375,7 +418,7 @@ describe('the command', () => {
     expect(withUnlocks(withUnlocks(first, [item]), [item]).poolUnlocks).toEqual([...first.poolUnlocks, item]);
     // An id the catalogue's armoury does not hold is refused before a run is played.
     expect(() => ride(['--unlock', 'no_such_item_of_the_armoury'])).toThrow(/no id of the catalogue/);
-  });
+  }, LOOP_MS);
 
   it('plays every seed of every rider, writes each replay under out/work/bots/ and the table where asked', () => {
     const { made, written } = io();
@@ -410,7 +453,7 @@ describe('the command', () => {
     expect(runCommand(parseArgs(['--level', LEVEL_ID, '--seeds', '1', '--rider', 'none']), stubbed, io().made, 'abc').text).toContain('STAND-IN RULES');
     // What took health is listed by the minute it landed in.
     expect(result.text).toContain('### What the riders lose health to, minute by minute');
-  });
+  }, LOOP_MS);
 
   it('gives the gate one line for each ride, and compares two tables with the commits apart', () => {
     const args = parseArgs(['--level', LEVEL_ID, '--seeds', '2']);
@@ -441,7 +484,7 @@ describe('the command', () => {
       throw new Error('a made-up fault');
     }), io().made);
     expect(broken.rides).toEqual([{ rider: 'none', seed: broken.rides[0]!.seed, end: null, steps: 0, hash: '', error: 'a made-up fault' }]);
-  });
+  }, LOOP_MS);
 
   it('starts every rider from the window with its top HUD strip: the plan\'s share, or the share the caller hands in', () => {
     const feel = readTopHudShare(read(FEEL_FILE), SHOWCASE.width / SHOWCASE.height);
@@ -462,7 +505,7 @@ describe('the command', () => {
     expect(starts[1]!.view.hudTop).toBeCloseTo(handed * window.h);
     expect(given.text).toContain('a test of the strip');
     expect(given.text).toContain(`the plan's share is ${show(feel.value * 100, '%')}`);
-  });
+  }, LOOP_MS);
 
   it('plays the model\'s seed count when none is asked, and the model\'s way only when asked, named in the replay', () => {
     const { made, written } = io();
@@ -473,7 +516,7 @@ describe('the command', () => {
     const file = JSON.parse(written.get(replayPath(LEVEL_ID, 'none', true, seeds.from))!) as { start: RunStart };
     expect(file.start.modelWay).toBe(true);
     expect(result.text).toContain("## Rows of the model's way");
-  });
+  }, LOOP_MS);
 
   it('fails only when a run did not reach an end without error, and still prints the others', () => {
     const { made } = io();
@@ -487,12 +530,12 @@ describe('the command', () => {
     expect(result.text).toContain('did not reach an end without error (1 of 2)');
     // A defeat is an end: a row that reads not met is no failure.
     expect(result.text).toContain('| not met |');
-  });
+  }, LOOP_MS);
 
   it('says so when the loop is not there', () => {
     const { made } = io();
     expect(() => runCommand(parseArgs(['--level', LEVEL_ID]), { ...api(() => { throw new Error('unused'); }), createSim: undefined }, made)).toThrow(/no createSim/);
-  });
+  }, LOOP_MS);
 
   it('plays a run through the real loop on the modules of this build, to an end, and its replay is equal', () => {
     const { made, written } = io();
@@ -503,5 +546,5 @@ describe('the command', () => {
     expect(replay.end).not.toBeNull();
     expect(replay.start.purchases.revive).toBe(true);
     expect(result.text).toMatch(/all, seed \d+: equal at \d+ of \d+ checkpoints and at the end/);
-  }, 120000);
+  }, LOOP_MS);
 });

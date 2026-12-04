@@ -2,6 +2,116 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev O: FIGHTS (a fight of each kind of the boss's bar ridden on the real loop and on the built page; two faults of rev N's bar found by the ride and mended). Dec 4, 2026, 9:36 AM MT
+
+Ordered by the lead at 8:21 AM MT, Dec 4, 2026: "Next as you say: the two mouse lessons, then a fight of each kind ridden on the page." The mouse lessons are a rev of their own (below, MOUSE: with G3's two rows, for the trial after the larger one).
+
+Rev: the commit that adds this section, on `agent/screens-fights` = rev N 093904403cd25927f4a80f9c58545e475e22ecf0 + b04d8ccb1 (red) + 0f78fd950eb08101d76ca0717a7505a54e382e93 (green). It changes no layout, no file of the kit, no row of the register: nothing for the sheets' painter to repack. Like rev N it rides with the sheets' pack (WORLD 21 a2e3bfdbe0691a798159f9899cb0311c619fb201, which holds rev N).
+
+WHOLE RUN, MEASURED, ALONE on my machine (nothing beside it but the waiting loop and file reads), 9:01:54 to 9:35:53 AM MT, Dec 4, 2026, on a local union (never pushed) babf5f5d567ab0a6566711761e36853c460209b3 = the sheets' WORLD 21 a2e3bfdbe0691a798159f9899cb0311c619fb201 (which holds main 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c, rev N, KIT 23, RIDER 22, WALLS 5 and the pack) + agent/screens-fights 0f78fd950eb08101d76ca0717a7505a54e382e93 + the scene's 0eea9c62: `nice -n 15 npm test`: 902 files, 902 passed, 0 failed; 13,429 tests passed, 0 failed, 6 expected fail, 50 skipped, 12 todo; 1,594.81 s (vitest began 9:02:01). `npm run build`: 0. `npm run hostcheck -- --no-build`, its last line: "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed." `node tests/app/page-check.mjs only=<x>` on that build, each ending "page-check: all passed", 0 FAIL: live 40 PASS, fresh 3, bar 7, menus 4, map 32, teach 33, fights 140. `npx tsc --noEmit` 0 (MEASURED 8:55 AM MT on 0f78fd95's own tree, with its quick list: 269 files, 268 passed, 1 failed, tests/doorways/picture-memory.test.ts M12.8, the ledger, only by the pack laid locally over a tree that does not hold it; green in the whole run on the union, where the pack is the tree's own).
+
+### 1. What the ride found (both mine, both in rev N as taken)
+
+- A LORD'S `Guarded` NEVER SHOWED ON THE PAGE, NOR THE CLEAR'S CAPTION OVER HIS DEATH. `src/ui/flow.ts` `standingBar` read the fight's stage (`break`, `dying`). The lords' frame writes those two stages behind a switch that is off (`src/sim/boss/lords/seam.ts`, `LORD_WRITES_BREAK_AND_DYING_STAGES`: "Off, the stage stays 'fight' through both and a reader tells the break and the dying by `BossFight.pose` ('break', 'dying'), which is written either way"). My tests of the bar's kinds set the stage by hand, so they were green on a thing the rules never say. MENDED: `lordIn` (flow.ts l.116) reads the stage or the pose, for a lord's fight alone; a pose of those words on another fight is not read (tested).
+- A RUNNER'S SECOND BAR CAME A SECOND LATE. The Runner's role says `escapeLeft` from its first step after its entry (`src/sim/boss/runner.ts`, `sayFight`), so through the entry (60 steps on LA1.3) the record holds no clock, and rev N showed the plain bar there ("with no clock in its record the plain bar", my reading of rev M). MENDED, PICK (game-plan/SCREENS-run.md l.975 sets the second bar "directly beneath the Runner's health bar" and names no time before it; `src/ui/flow.ts` l.91): the clock stands whole through the entry, in the running look, and the bar keeps one shape from the fight's first step. To undo: the plain bar's moment where `escapeLeft` is undefined in `standingBar`, and 0 for it in `src/ui/binders/boss_bar.ts` l.106.
+
+### 2. The ride (what is real, what is set by hand)
+
+- THE DOORS, for a check alone, no screen calls them: `Core.rideAt(level, keptAlive?)` (`src/app/core.ts` l.130, l.1372) begins a ride by the Ride screen's own function `ride` (the same seed, view, loan, options, bought things) at a level the fresh profile has not opened, with the first ride's starter and mount; `keptAlive` is the rules' own test switch (`RunStart.keptAlive`: his health never falls under 1), written into the start so the run says it. `AppGame.barKindFights()` (`src/app/game.ts` l.91) names, for each kind, the first fight of the data's levels that shows it: no level, fight or moment is typed in the check. MEASURED today: plain LA1.1 fight 0; stronger form LA1.5 fight 2; lord LA1.10 fight 2; Runner LA1.3 fight 1; Twins LA6.1 fight 1.
+- THE ONE THING SET BY HAND: the fight is called early by the mark the loop itself sets when a fight's time has come (`state.due.bossWarning` = the fight's place in the level's list, `src/sim/loop/sim.ts` l.343), so no fight before it has been fought (a level's last fight won this way ends in a Victory whose earlier fights never were: the Victory's own lines are not what this check reads). Everything from that step on is the real loop: the warning, the ring, the boss's own module, the knight's own hits, the bar, the end.
+- NO ONE STEERS THE KNIGHT. He stands where he began and his weapon hits what comes in reach; without the switch he falls in 1,120 to 1,430 steps (MEASURED before the switch: giant 1,430, Ogre 1,346, lord 1,120, Twins 606).
+- `tests/app/fights-ride.test.ts` (new, in `npm test`, under the app's core with no page; limit 240,000 ms): `rideAt` begins what the Ride's deed begins and the switch is absent from a screen's ride; a lord is brought to his first gate by the knight's own hits, `Guarded` stands through his break for exactly `lord_phase_break_s` and his bar with the next phase after it; a Runner's own bar stands from the fight's first step (its entry), `Escaping` no sooner than `runner.escape_s` after it, then the notice, then the HUD. MEASURED red on rev N's flow: 2 of 3; green 3 of 3 (7.3 s).
+- `tests/ui/bar-kinds.test.ts`: one test more (a lord's pose) and the Runner's amended ("before its record says a clock (its entry) the whole clock"). MEASURED red: 2 of 14; green 14 of 14.
+- `tests/app/page-check.mjs only=fights [window=<name>]` (new section; not in `npm test`, it needs the built page): the same five rides in each of the four windows on the built page, every new screen moment drawn and read back from the canvas (`laid()`), no page fault. MEASURED red on rev N's flow, wide: 4 FAIL (the lord's two, the Runner's two). MEASURED green, 8:48 to 8:52 AM MT on agent/screens-fights' tree with the sheets' pack laid: 140 PASS, 0 FAIL, the four windows alike in every step count:
+  - plain (LA1.1, Ogre the giant): the lesson of the first boss at step 1, `bar_giant` at 181, the fight won by the knight's own hits at step 10,172, a hand over it.
+  - stronger form (LA1.5): `bar_dread` at 181, won at 410,727: `bar_level_clear`, then `victory/victory_first_clear` at 410,799.
+  - lord (LA1.10, Castellan Vane): `bar_lord_phase` at 181, `bar_lord_guarded` from 64,689 for 120 steps, `bar_lord_phase` with Phase 2 of 3 at 64,809.
+  - Runner (LA1.3, Fox Plunder-Rider): `bar_runner_running` at 181 (its entry too), `bar_runner_escaping` at 2,041 (181 + the entry's 60 + 1,800), `bar_runner_got_away` at 2,190, the HUD at 2,454.
+  - Twins (LA6.1): `bar_twin` at 181, standing through the 7,242 steps the check rides it.
+- STILLS (not committed, 5 MB each): `node tests/app/page-check.mjs only=fights window=wide stills` lays 18 under out/work/screens/fights--wide--*.png. SEEN by me: the lord's `Guarded` with `Phase 2 of 3` and his name; the Runner's bar with the gate tile and the whole gold clock in its entry.
+
+### 3. NOT REACHED by a knight no one steers, said plainly
+
+- The Runner's paused clock (`bar_runner_paused`): the Fox was never out of reach of a hit in its 2,454 steps. Held by the binder's test alone.
+- A lord's second gate and his death (so `Level clear` over a lord's death is held by the test of his pose alone, not by a ride). SEEN, not judged: after his first break the lord's health stood at exactly his gate (21,714.96 of 32,573.12) from step 64,809 to step 600,000, his body targetable; named to the enemies' builder as seen.
+- The Twins' end: their one health stood whole (6,459.75 of 6,459.75) through 600,000 steps. Named likewise.
+- The strip the camera fits to is not read by this check: the fight is called before the fights ahead of it, so the app tells the level's first kind's number. `tests/ui/bar-kinds.test.ts` holds the telling by the rule's own steps.
+
+### 4. Also found, not mended
+
+- `window.game.startRun` called over a run already begun on the same page, then `draw()`: `TypeError: Cannot read properties of null (reading 'addressModeU')` (a picture's source gone). It is no road of the game (a screen begins a ride from a menu; Retry is the same level); the check opens a fresh page per ride. Not judged a fault of the game; said so that a check that reuses a page knows.
+- The comment at `src/sim/boss/lords/seam.ts` l.119 lists my files as reading `stage === 'fight'` alone. With this rev the bar reads the pose, and `src/ui/bind.ts` `STANDING_STAGES` already holds `break` and `dying`: on my side the switch can go on when its owner wants; I have not run the tree with it on.
+
+### 5. The lead's two ASKED lines of BUILD-53, answered at 8:50 AM MT (kept here)
+
+- THE TRAY UNDER THE STRIP, MEASURED on rev N's tree (a scratch test over `stripBottomPx`, the slots' foot less the strip's; px of the reference windows; the three Text sizes alike): wide 1920x1080: tray's foot 279; it hangs 71.5 under the plain bar's strip (207.5), 24.5 under the stronger form's, 19 under the Runner's, 13.5 under the Twins', 12 under a lord's. iPad 2048x1536: foot 396; 80 under the plain (316), 21 under the stronger form's, inside the rest. Sideways phone 2556x1179: foot 357; 73.5 under the plain (283.5), 13.5 under the stronger form's, inside the rest. Upright phone 1179x2556: foot 504, inside every strip (the plain's 574.5). R96 (the lead, 8:58 AM MT, after the larger trial): the view carries one optional number more, the tray's foot; my pick of its name mailed to A and B at 9:02 AM MT: `hudTray`.
+- THE LOOP THROWS IN A RIDE, MEASURED on the built live page (`?mode=live`; the rules' list of enemies taken away under a ride; scratch out/work/throws.mjs): one page fault, the frame loop stops for good (`src/app/game.ts` loop: the next frame is asked after the picture, a throw skips it), the last picture stands still, no word, no sound; Escape and a click do nothing seen (3 faults after them). At the next launch: the Title of a returning profile, Main; the page's storage holds the ride's records; no Resume is offered (Resume is on no road yet, `src/app/core.ts`, NOT DONE). READ: no line of game-plan/ or kit/addenda/ on a throw of the loop. The saves' builder measured the same by its own way (its report, agent/signs-b a3a4e906).
+
+### 6. MOUSE (the two mouse lessons carried; not this rev)
+
+`agent/screens-mouse` 71a536523fa0c4921f30e77fb4db12985deb7b9f = rev N + `tests/ui/ride-lessons.test.ts` (red 3 of 3, then green) + the carry of `teach_ride_mouse_hold` and `teach_ride_mouse_point` (6 computer files; CARRY.json's two held-back entries gone). G3 added the two rows its binder's test needs on a merge of it: agent/screens-3 4d1d05b0e8904e620ce54aa969d2655a721ec869 (its mail of 8:38 AM MT: the file 32 of 32). The mouse does not steer yet (`mouse_control_mode` is off by data and unbuilt), so the lessons are carried and bound and no road shows them. It rides with G3's BESIDE hand-in, the trial after the larger one; its final sha is mailed when it holds this rev.
+
+PICKS of this rev (1): `src/ui/flow.ts` l.91 (the Runner's clock whole through its entry).
+
+## Rev N: BAND (the stronger form's bar stands in its band; a Runner whose clock ran out shows Escaping between its chevrons), UNITS (the painter lays a plate's run in whole units and a stretch piece on its box), GOT AWAY (the Runner that left is told on the notice plate) and ICON LINES; the kit's carried parts where rev M laid plain stand-ins
+
+Ordered by the lead at 7:23 AM MT, Dec 4, 2026: "a small rev on rev M, red first, on a union with KIT 23 78b3b5b8: the one line of src/ui/flow.ts that turns the stronger form band on with its test in the OWED row place, the word Escaping carried by icon.chevrons, and the carried track, gate icon, steel fill and twins pin where your code lays plain stand-ins."
+
+Rev: the commit that adds this section, on `agent/screens-band`. Its code is 9e8768ff13911a09f8c586c54c1a55dd2d27edac and one comment more (the word PICK on the amended test, below) = rev M's final tree a63eb89179d2bf0148cdf93253ac75689cd76803 (rev M 28dd82c2 + the PICK comment c0f796f0 + ICON LINES b424f3fa + main 878347f4) + KIT 23 78b3b5b8ae80d131a73daff15e55e46132dd96a5 (the kit builder's, merged, not mine) + GOT AWAY 84a25c6f + BAND b47a4a76 (red), 410deb58 (green), fb21e9ee + UNITS 84bc4d14 (red), 9faae7ee (green) + main 5a9039bf100bd8ffb7dadcd70078bfbf69cc238c (BUILD-47 to 52, addenda 022 and 023; documents alone).
+
+IT RIDES WITH THE SHEETS' PAINTER'S PACK. `public/assets/ui` is the packs' owner's alone and this branch commits none of it, so on this sha alone three files are red until the pack stands: `tests/world/kit/ui_kit.test.ts`, `tests/ui/bar-kinds.test.ts` (the test that the pack holds every part the bar's layouts name) and `tests/ui/lay-units.test.ts`. The sheets' painter joined 9faae7ee and packed the kit over it: c75ec07105f5f8dc0ab9b8a4da0744d38f539e58 on `agent/world-sheets-8` (its mail of 7:40 AM MT; STATED by it: 196 parts on 193 pictures, 7 by code, 0 lacking, 198 files, 24,646,947 B, the same count I MEASURED at 7:31 AM MT by `node pipeline/art/ui_kit.mjs` on my tree). Its hand-in sha (c75ec071 + main's documents + its report) is its own to mail.
+
+THE FOUR PLACES (named to the sheets' painter at 7:35 AM MT with 9faae7ee): MEASURED `git diff --name-only 78b3b5b8 9e8768ff -- src/ui/layouts | wc -l`: 143 against KIT 23's own tree, of which mine in this rev are 26: the 12 files of `boss_bar/bar_runner_escaping_*`, the 12 of `boss_bar/bar_runner_got_away_*`, `CARRY.json` and `MANIFEST.json`. No layout's box is changed: both moments are carried from the record as they stand.
+
+WHOLE RUN, MEASURED on the local union c256a47f09dbcdb66cf03a3b77243082d6535e0e (not pushed: it holds data revs that are not on main) = `agent/screens-band` 9e8768ff13911a09f8c586c54c1a55dd2d27edac + the sheets' c75ec071 + SCENE 41 7b4d4479 (the scene's fill, without which the floors' `tests/world/floors/walls.test.ts` R80 is red by design, the sheets' painter's line), begun 7:43:48 AM MT, alone (nothing beside it on this machine but text edits and git reads; real `node_modules`): whole `npm test` exit 1: 900 files passed, 1 failed; 13,406 passed, 13 failed, 6 expected fail, 50 skipped, 12 todo (1,626.25 s); `npm run build` exit 0; `npm run hostcheck -- --no-build` last line `hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed.`; `node tests/app/page-check.mjs only=` live, fresh, bar, menus, map, teach: exit 0 each.
+
+THE ONE RED FILE IS NOT THIS REV'S: `tests/sim/rider/camera-knight-clear.test.ts`, 13 tests (the painted knight's reach, 2.99 L, over the 1.86 L the hold leaves him). MEASURED, the file alone (`npx vitest run tests/sim/rider/camera-knight-clear.test.ts`), 8:15 to 8:18 AM MT: 75 of 75 green on 9e8768ff (this rev alone), on fb2259fb (the sheets' tree with RIDER 22 and KIT 23 and no rev of mine) and on 4300d4d9 (this rev + c75ec071); red only where SCENE 41 7b4d4479 joins. STATED by the sheets' painter (8:14 AM MT), whose own whole run showed the same 13: the knight's ring with DV35's `revive_aura_across_L` against the walls' hold, named by it to the lead.
+
+AFTER THE RUN, one comment and this section: MEASURED at 8:19 AM MT on this tree with the pack's files of c75ec071 laid in `public/assets/ui` (not committed): `npx tsc --noEmit` exit 0; `tests/ui/paint-fill-rows.test.ts`, `bar-kinds`, `lay-units`, `got-away` and `tests/world/kit/ui_kit.test.ts`: 5 files, 53 passed, 1 expected fail, 0 failed.
+
+### 1. BAND (b47a4a76 red: 3 of 13 of `tests/ui/bar-kinds.test.ts`; 410deb58 green)
+
+- THE LINE (`src/ui/flow.ts` `standingBar`): a stronger form's fight is bound to `bar_dread`, the first moment of its kind (`barMomentsOf('dread')`), where rev M bound it to the plain bar with the word Dread in its name. The number of the kind is rev M's: 254.5 / 375 / 634.5 / 343.5 px (wide / ipad / phoneUpright / phoneSideways), MEASURED by the same test's print; no strip moves.
+- THE TEST IN THE OWED ROW'S PLACE: "the pack holds a picture of every part and of every icon a carried layout of the boss's bar names" (`COMMITTED.parts` or `COMMITTED.by_code`), where rev M held the seven names as owed.
+- ESCAPING (`bar_runner_escaping`, carried: 12 files): a Runner whose `escapeLeft` is at or under none shows the word `run.boss.escape` between two `icon.chevrons` on the gate clock's track, with no fill on the clock. `src/ui/hud-top.ts` `MOMENTS_OF.runner` gains the moment; the kind's number is unchanged (260 / 404 / 600 / 361.5).
+- THE CARRIED PARTS, where rev M's code laid plain stand-ins: `bar.escape.track` (plate, its well's mask), `icon.gate`, `bar.fill.steel` (by code, the paused clock), `bar.boss.twin` (the pin), `bar.boss.dread` and `bar.boss.dread.floor`, `icon.chevrons`. Nothing more was spent on the stand-ins.
+- `tests/ui/paint-fill-rows.test.ts` (fb21e9ee; the word PICK in its comment with this section), AMENDED AND SAID: its second test held "one track, one fill part" over all files. With the gate clock's track now a picture of the kit, the plan's layouts ask it gold while it runs and steel while it is paused, each in a file of its own. The test now holds the one part a carried file, and that no file stands under two parts. PICK 4 below.
+
+### 2. UNITS (84bc4d14 red: 3 of 4 of `tests/ui/lay-units.test.ts`, tsc red; 9faae7ee green)
+
+SEEN on the first stills of the band (7:31 AM MT): the studs squeezed together and the floor a thin stripe, because the painter stretched the plate's run and laid the floor at its painted height. The record's rule is research/round7/compose/SCHEMA.md l.632 (`unit`) and l.634 (`kit_kind: "stretch"`); compose.py `unit_run` l.431 to 451.
+
+- `src/ui/kit-register.ts`: `KitPart.unit`, `stud`, `kit_kind`; `unitRun(row, need)`: n = the asked run over the unit's, rounded; each piece read about the stud of the run's middle unit, so every stud is whole and at its painted size and the studs are evenly apart; under half a unit, one piece of rail. `lay`: a piece with `kit_kind: "stretch"` is laid whole on its box; a plate with a `unit` (no frame, not turned) gets its `units`.
+- `src/ui/paint.ts`: `partOf(texture, from, width)` cuts a strip once (kept by the texture), and `pictureOf` lays the caps and the pieces at the laid scale. The well's mask follows the same laying (`wellShape`).
+- SEEN on the stills of 7:43 AM MT (the built page's own drawing, on the union): 3 studs above and below on wide and iPad, 4 on the sideways phone, round and evenly apart; the floor fills the well; the fill is cut to the well.
+
+### 3. GOT AWAY (84a25c6f; folded in from `agent/screens-gotaway`)
+
+- Rule PN (game-plan/SCREENS-run.md l.89, l.975): the Runner that left is told on the notice plate where its name stood, for the rule's stay and fade. `gotAwayOf` (`src/ui/run-moments.ts`), `GOT_AWAY` / `gotAwayMoment` (`src/ui/binders/boss_bar.ts`), laid by `src/ui/flow.ts` after `post_revive` and before `found_banner`; `ui.gotAway` written by `src/app/core.ts`; 12 layouts `bar_runner_got_away_*`; `tests/ui/got-away.test.ts` (6 tests).
+
+### 4. ICON LINES (b424f3fa; rode into rev M's final tree a63eb891)
+
+- A word beside an icon is told the breaker's lines in the room the icon and its gap leave (`ComposeOptions.iconWidth` in `src/ui/compose.ts`, answered by the page on the kit's register in `src/app/game.ts`; `tests/ui/compose-icon-lines.test.ts`). It is G3's `taken` of `linesTold(el, file, said, taken?)` (its mail of 7:01 AM MT); G3 was mailed the sha at 7:19 AM MT.
+
+### PICKS (4)
+
+1. `src/ui/binders/boss_bar.ts` l.83 (SCREENS-run.md l.975 names no time for the emptied bar alone): the emptied bar stands and fades with the notice. To undo: take 'boss health bar' out of `GOT_AWAY_PARTS`.
+2. `src/ui/flow.ts` l.205 (SCREENS-run.md l.89 says nothing of the safety after a revive): the safety stands before the got-away notice.
+3. `src/ui/kit-register.ts` l.362 (SCHEMA.md l.632 names no fade; the tool fades two pieces "over at most 16 px"): the pieces meet with no fade, each cut at the middle between two studs, where the rail is plain.
+4. `tests/ui/paint-fill-rows.test.ts` l.84 (R68; SCREENS-run.md l.975 "the escape clock visibly pauses"): one fill part of a track a carried file, not over all files. To undo: one colour for the gate clock in both moments, which is a layout's change and Brandon's to order.
+
+### STILLS (the built page's own painter, `node out/work/bar-looks.mjs`, on the union c256a47f at 7:43 AM MT)
+
+One sheet a window, three rows: `bar_dread`, `bar_runner_escaping`, `bar_twin`. MEASURED before the mail (`python3 out/work/differ.py`): the three stills of a window differ pair by pair in all four windows, the least 60,711 px (wide, `bar_dread` against `bar_twin`). They are working pictures: what Brandon has not seen is not approved.
+
+### NOT DONE
+
+- `teach_ride_mouse_point` / `teach_ride_mouse_hold` are still on `CARRY.json` `heldBack`, though KIT 21's two mouse icons are packed in c75ec071: the next rev.
+- A boss fight of each kind ridden on the built page; `bar_reduce_motion` and the "longest" samples; the hatch as lines; O1054, O1069; O926 (blocked on data: `views.touchStickPlace`, asked of the data agent at 6:55 AM MT); the touch steer's end on the page; ribbons (60); the store's and the Victory's rule sheets; the frame cap on a real display (not measured).
+- FOUND, not built: the land rule's notice never shows on the page (`src/app/core.ts` never writes `ui.landRuleMetAt`; `ruleMetAt` stands in `src/ui/run-moments.ts`). A small rev of its own.
+- HUD OVER waits for the gates' landing, as ordered.
+
+
 ## Rev M: BAR KINDS (the Twins' line, the lord's living bar, the Runner's gate clock, the Dread number: each a kind of the boss's bar with its own number), FRAME CAP (the loop draws at most `frame_cap` pictures a second) and HL WORD (compose's half of the word of another colour). Dec 4, 2026, 6:15 AM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is cca9527ad4f3f345f39ce32cacf6fd88e260318b = rev L (ed6a438525bb9e4ba78ea5211c866c5cd5b4c00d) + e0e83b9d2ecedbbb453da8c4c8535dfa1f3ce2d4 (BAR KINDS) + b20532c9c846f161a3ca667d1740864239420853 (HL WORD) + 648faf3c99310f0878c0fb8c371c624288a15162 (FRAME CAP) + main 94be93b7 merged under all (0062a2f9 first, then 94be93b7: references/drafts, kit/addenda and work/ alone, no file of src/ or tests/).

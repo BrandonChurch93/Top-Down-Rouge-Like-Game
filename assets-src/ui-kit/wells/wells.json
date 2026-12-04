@@ -1,5 +1,5 @@
 {
-  "note": "Written by `python3 assets-src/ui-kit/wells/make.py`; never by hand. The shape of each track's well as a picture of the track picture's own size, read by the record's own measure (`measure`). `well` and `record_well` are px in from the left, the top, the right and the bottom of the picture as the measure reads it (a `turned` picture lying down); `dropped_px` counts the pixels of the measure's well that are not reached from the middle and are left out (see make.py).",
+  "note": "Written by `python3 assets-src/ui-kit/wells/make.py`; never by hand. The shape of each track's well as a picture of the track picture's own size, read by the record's own measure (`measure`). `well` and `record_well` are px in from the left, the top, the right and the bottom of the picture as the measure reads it (a `turned` picture lying down); `dropped_px` counts the pixels of the measure's well that are not reached from the middle and are left out, `closed_px` the pixels of holes one row deep that are closed, `cut_px` the pixels of a short outermost row cut from the mask of a track make.py names (see make.py).",
   "measure": {
     "file": "research/round7/compose/compose.py",
     "blob": "a014e7210122e8c5e56dff3b9df29787f8adf28a",
@@ -12,9 +12,34 @@
     "lift": 30
   },
   "rows": {
+    "bar.boss.dread": {
+      "file": "wells/bar.boss.dread.well.png",
+      "sha256": "cc15102526c51141e5e68caedb20eb2dd1b4eb9c9ef66f76ad399198f9b07068",
+      "size": [
+        1875,
+        152
+      ],
+      "of": "original/redraw/bar.boss.dread.png",
+      "of_sha256": "30c2fe26d5f58f937a5f7bd56b6ae5c4da61d2fe373d6638e4d8532765677681",
+      "record_well": [
+        88,
+        42,
+        88,
+        42
+      ],
+      "well": [
+        88,
+        42,
+        88,
+        42
+      ],
+      "dropped_px": 0,
+      "closed_px": 0,
+      "cut_px": 0
+    },
     "bar.boss.track": {
       "file": "wells/bar.boss.track.well.png",
-      "sha256": "b6388278c511123fe2bd9115c215bd1e9a0fb979ffb7f8320df6df3c5069c41f",
+      "sha256": "c5f6b803c04d76412b90c4429c319939ffc7d6504a1b51ce797f00d621439e14",
       "size": [
         2074,
         94
@@ -29,12 +54,38 @@
       ],
       "well": [
         41,
-        15,
+        16,
         42,
         17
       ],
       "dropped_px": 0,
-      "closed_px": 0
+      "closed_px": 0,
+      "cut_px": 4
+    },
+    "bar.escape.track": {
+      "file": "wells/bar.escape.track.well.png",
+      "sha256": "47ba09588e09bb06de609a51dcccf9c1335728291680e2be9e6b0b84a21c00af",
+      "size": [
+        698,
+        44
+      ],
+      "of": "original/redraw/bar.escape.track.track.png",
+      "of_sha256": "ad1fbeed5c86362e608e68b8293495a5a1167cadf3181e9692f13864b7b2ca0f",
+      "record_well": [
+        13,
+        7,
+        13,
+        7
+      ],
+      "well": [
+        13,
+        7,
+        13,
+        7
+      ],
+      "dropped_px": 0,
+      "closed_px": 0,
+      "cut_px": 0
     },
     "bar.groove.track": {
       "file": "wells/bar.groove.track.well.png",
@@ -58,7 +109,8 @@
         7
       ],
       "dropped_px": 0,
-      "closed_px": 5
+      "closed_px": 5,
+      "cut_px": 0
     },
     "bar.health.track": {
       "file": "wells/bar.health.track.well.png",
@@ -82,11 +134,12 @@
         19
       ],
       "dropped_px": 0,
-      "closed_px": 0
+      "closed_px": 0,
+      "cut_px": 0
     },
     "bar.xp.track": {
       "file": "wells/bar.xp.track.well.png",
-      "sha256": "10fa3faea3493919ee1799d4bfee2e68033d17425d2bb3595cb8f0e08e066d56",
+      "sha256": "58a566a07741fec590998e6bc9755341e50b31f554d930e207214c879d28aca1",
       "size": [
         2056,
         52
@@ -103,10 +156,11 @@
         28,
         9,
         29,
-        11
+        12
       ],
       "dropped_px": 34,
-      "closed_px": 6
+      "closed_px": 6,
+      "cut_px": 1947
     },
     "scroll.track": {
       "file": "wells/scroll.track.well.png",
@@ -131,7 +185,8 @@
       ],
       "turned": true,
       "dropped_px": 0,
-      "closed_px": 0
+      "closed_px": 0,
+      "cut_px": 0
     }
   }
 }
