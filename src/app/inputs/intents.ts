@@ -91,7 +91,8 @@ export function takeIntent(core: Core, focus: Focus, controls: readonly ControlL
     case 'banish': return HAND.includes(screen.id) ? core.act('run.card.tool_banish') : 'none';
     case 'hold': return screen.id === 'level_up' ? core.act('run.card.tool_hold') : 'none';
     case 'skip':
-      if (screen.id === 'chest') return core.act('run.chest.skip');
+      // The chest's reveal, and the reveal of the change it made (SCREENS-run.md l.633, l.677): the one Skip.
+      if (screen.id === 'chest' || screen.id === 'evolution' || screen.id === 'fusion') return core.act('run.chest.skip');
       return screen.id === 'level_up' ? core.act('run.card.tool_skip') : 'none';
     case 'tab':
       // GAME-PLAN-settings.md l.297: "`Q`/`E` switch category", "`LB`/`RB` ... switch category": the tab beside the one shown, and no way round.

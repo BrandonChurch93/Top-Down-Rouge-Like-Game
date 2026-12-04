@@ -3,7 +3,7 @@
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, SEAM, WINDOWS, answersTaken, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
+import { ANSWER_KINDS, GATE_PHASES, INPUTS, LANDS_FILE, LANDS_OUT, LANDS_RECORD, OUT, SEAM, WINDOWS, answersTaken, chestOwnPress, landLine, landRides, landsPlace, axesOf, firstLaunchInput, focusFollower, gatePairs, gateRecord, keysOf, padScript, stickOffset, tapeOf, windowSpecs } from '../../tools/playproof.mjs';
 import { Focus } from '../../src/app/inputs/intents';
 import { Stream, hashString } from '../../src/core/rng';
 import { STEER_GRID, firstRideStart } from '../../src/sim/index';
@@ -164,6 +164,33 @@ describe('the focus of the keys and the controller, followed', () => {
     expect(proof.on(screen, cards)).toBe(cards[2]!.id);
     expect(proof.set(screen, cards, SEAM.controls.pause)).toBe(false);
     expect(proof.on(screen, cards)).toBe(cards[2]!.id);
+  });
+});
+
+describe('the proof\'s own press on a chest', () => {
+  const control = (id: string, enabled = true) => ({ id, x: 0, y: 0, width: 1, height: 1, enabled });
+  const { collect, chestSkip, revealContinue, notNow } = SEAM.controls;
+
+  it('is the Skip of a reveal that plays, before the Continue of a change at rest, and nothing else', () => {
+    expect(chestOwnPress([control(collect), control(chestSkip)])?.id).toBe(chestSkip);
+    expect(chestOwnPress([control(revealContinue)])?.id).toBe(revealContinue);
+    expect(chestOwnPress([control(revealContinue), control(chestSkip)])?.id).toBe(chestSkip);
+    // Neither to press: the rider waits a step.
+    expect(chestOwnPress([])).toBeNull();
+    expect(chestOwnPress([control(collect), control(notNow), control(SEAM.controls.card(0))])).toBeNull();
+  });
+
+  it('never presses a control that takes no press', () => {
+    expect(chestOwnPress([control(chestSkip, false)])).toBeNull();
+    expect(chestOwnPress([control(chestSkip, false), control(revealContinue)])?.id).toBe(revealContinue);
+    expect(chestOwnPress([control(chestSkip, false), control(revealContinue, false)])).toBeNull();
+  });
+
+  it('names the screens of a reveal apart from the chest, the run and the results', () => {
+    expect(SEAM.screens.reveals.length).toBeGreaterThan(0);
+    const others = [...SEAM.screens.run, SEAM.screens.hand, SEAM.screens.chest, SEAM.screens.pause, ...SEAM.screens.results];
+    for (const id of SEAM.screens.reveals) expect(others, id).not.toContain(id);
+    expect(new Set([chestSkip, revealContinue, collect, notNow]).size).toBe(4);
   });
 });
 

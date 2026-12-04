@@ -16,6 +16,7 @@ import type { Family, TouchFamily } from '../../src/ui/window-rule';
 import { nameOf, words } from '../../src/ui/words';
 import { sizeAt as measured } from './fit/measure';
 import { everyElement, layoutsOf, screenFolders } from './fit/walk';
+import { patience } from './fit/patience';
 
 const shapes = (rules as unknown as { shapes: Record<Family, { sizes: Record<string, unknown> }> }).shapes;
 const scales = rules.text_scales;
@@ -141,7 +142,7 @@ describe('the size a word is drawn at', () => {
     }
     expect(asked).toBeGreaterThan(0);
     expect(grown).toBeGreaterThan(0);
-  });
+  }, patience('textSizeEveryElement'));
 
   for (const family of FAMILIES) {
     it(`${family}: a word that grows is drawn larger at each Text size after the first, by its own share or the shape's cap; one that does not grow keeps its size`, () => {

@@ -169,9 +169,11 @@ describe('the land\'s WarningBudget: one count of places across every card', () 
       } else if (held.length > 0) after = tick;
     }
     expect(after, 'the place was given back').toBeGreaterThan(0);
-    // Two tells under one place, held on every tick from the first tell's (a dig's) first to the last hurt.
+    // Two tells under one place, held on every tick from the first tell's first to the last hurt (a Burrower's
+    // from its first tell as well, and not from its dig: ENEMIES-behaviours.md l.466, the manager's BUILD-31
+    // item 7 (e)).
     expect(tells.map((_, i) => i)).toEqual([0, 1]);
-    expect(held[0]).toBeLessThanOrEqual(tells[0]!);
+    expect(held[0]).toBe(tells[0]);
     expect(held[held.length - 1]).toBeGreaterThan(tells[1]!);
     expect(held.length).toBe(held[held.length - 1]! - held[0]! + 1);
     expect(between).toBeGreaterThan(0);

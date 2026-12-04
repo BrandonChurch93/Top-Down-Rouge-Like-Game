@@ -3,7 +3,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import type { WorldItem, WorldSink } from '../../../../src/contracts/world';
 import { FLAG } from '../../../../src/world/index';
-import { edgeAndShadow } from '../../../../src/world/bodies/plan';
+import { ICE, frozenMark } from '../../../../src/world/bodies/ice';
+import { edgeAndShadow, reducedHitTint } from '../../../../src/world/bodies/plan';
 import { SHADOW_FRAME } from '../../../../src/world/bodies/regular';
 import type { FrameBook } from '../../../../src/world/bodies/regular';
 import { BODIES, GIANT_BOAR_PART, bigPainter, giantBody, installBig } from '../../../../src/world/bodies/big/index';
@@ -88,6 +89,78 @@ describe('the painter of a big painted body', () => {
     bigPainter(body, every)(item({ flags: FLAG.flash | FLAG.untargetable }), s.sink);
     expect(s.laid.map((l) => l.frame)).toEqual([SHADOW_FRAME, `${P}/move-1`, `${P}/edge-move-1`, `${P}/flash-move-1`]);
     expect(s.laid[1]!.alpha).toBe(edgeAndShadow().contourAlpha);
+  });
+
+  it('shows a hit by the word of `flashing`: white with none or on, the bodies\' dark tint under reduced, nothing under off', () => {
+    const look = edgeAndShadow(), tint = reducedHitTint();
+    const hitOf = (flashing: string | undefined, flags: number, more: Record<string, unknown> = {}, now = 0) => {
+      const s = sink(now);
+      bigPainter(body, every)(item({ flags, ...more }), { ...s.sink, flashing } as WorldSink);
+      return s.laid.find((l) => l.frame.startsWith(`${P}/flash-`));
+    };
+    expect(hitOf(undefined, FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
+    expect(hitOf('on', FLAG.flash)).toMatchObject({ tint: 0xffffff, alpha: 1 });
+    // the tint is the bodies' own (src/world/bodies/plan.ts): the dark edge colour at the contact shadow's opacity
+    expect(hitOf('reduced', FLAG.flash)).toMatchObject({ tint: tint.rgb, alpha: tint.alpha });
+    expect([tint.rgb, tint.alpha]).toEqual([look.darkRgb, look.shadowAlpha]);
+    expect(tint.rgb).not.toBe(0xffffff);
+    expect(tint.alpha).toBeGreaterThan(0);
+    expect(tint.alpha).toBeLessThan(1);
+    // a body that cannot be aimed at: the tint takes the body's own opacity with it
+    expect(hitOf('reduced', FLAG.flash | FLAG.untargetable)!.alpha).toBeCloseTo(tint.alpha * look.contourAlpha, 12);
+    expect(hitOf('off', FLAG.flash)).toBeUndefined();
+    for (const word of [undefined, 'on', 'reduced', 'off']) expect(hitOf(word, 0)).toBeUndefined();
+  });
+
+  it('holds the tint of reduced for its own time from the hit where the item gives the hit\'s tick, and the white for the flag\'s length', () => {
+    const tint = reducedHitTint(), T = 500;
+    expect(tint.ticks).toBeGreaterThan(0);
+    const hitAt = (flashing: string | undefined, now: number) => {
+      const s = sink(now);
+      bigPainter(body, every)(item({ flags: FLAG.flash, hitAt: T }), { ...s.sink, flashing } as WorldSink);
+      return s.laid.find((l) => l.frame.startsWith(`${P}/flash-`));
+    };
+    for (let k = 0; k < tint.ticks; k++) expect(hitAt('reduced', T + k), `tick ${k}`).toMatchObject({ tint: tint.rgb });
+    expect(hitAt('reduced', T + tint.ticks)).toBeUndefined();
+    expect(hitAt('reduced', T + tint.ticks + 1)).toBeUndefined();
+    // the white shape stands as long as the scene's flag does
+    expect(hitAt('on', T + tint.ticks + 1)).toMatchObject({ tint: 0xffffff });
+    expect(hitAt(undefined, T + tint.ticks + 1)).toMatchObject({ tint: 0xffffff });
+  });
+
+  it('lays no ice itself and tells a stunned body\'s box, so that the scene\'s frozen item lays the block round the body as drawn', () => {
+    type Shape = { shape: string; x: number; y: number; sx: number; sy: number };
+    const frozen = (flags: number, id: number) => {
+      const s = sink(9), shapes: Shape[] = [];
+      const it9 = item({ id, size: body.radiusL, flags });
+      // the painter's own sink throws at any shape: a painted body lays none, stunned or not
+      bigPainter(body, every)(it9, s.sink);
+      frozenMark({ ...it9, kind: 'status', look: 'frozen', form: '' } as unknown as WorldItem, { ...s.sink, add: (shape: string, x: number, y: number, sx: number, sy: number) => { shapes.push({ shape, x, y, sx, sy }); } } as WorldSink);
+      return { block: shapes[0]!, key: s.laid[1]! };
+    };
+    const grow = 1 + 2 * ICE.pad;
+    // stunned: the block's middle is the middle of the key (wL 1, hL 2, feet at 0.9 of its height) and it is the key's width with the ice's margin
+    const told = frozen(FLAG.stunned, 41);
+    expect(told.block.shape).toBe('box');
+    expect(told.block.x).toBeCloseTo(3, 12);
+    expect(told.block.y).toBeCloseTo(4 + (0.5 - 0.9) * Math.abs(told.key.sy), 12);
+    expect(told.block.sx).toBeCloseTo(Math.abs(told.key.sx) * grow, 12);
+    // mirrored, a key whose feet are not under its middle: the box's middle goes to the other side
+    const off: FrameBook = () => ({ wL: 1, hL: 2, ax: 0.25, ay: 0.9 });
+    const side = (facing: 1 | -1) => {
+      const s = sink(9), shapes: Shape[] = [];
+      const it9 = item({ id: 43, size: body.radiusL, flags: FLAG.stunned, facing });
+      bigPainter(body, off)(it9, s.sink);
+      frozenMark({ ...it9, kind: 'status', look: 'frozen', form: '' } as unknown as WorldItem, { ...s.sink, add: (shape: string, x: number, y: number, sx: number, sy: number) => { shapes.push({ shape, x, y, sx, sy }); } } as WorldSink);
+      return shapes[0]!.x;
+    };
+    expect(side(1)).toBeCloseTo(3 + 0.25, 12);
+    expect(side(-1)).toBeCloseTo(3 - 0.25, 12);
+    // not stunned: the painter tells nothing and the scene's item falls back on the disc of the rules
+    const untold = frozen(0, 42);
+    expect(untold.block.x).toBeCloseTo(3, 12);
+    expect(untold.block.y).toBeCloseTo(4, 12);
+    expect(untold.block.sx).toBeCloseTo(2 * body.radiusL * grow, 12);
   });
 
   it('lays nothing where the sheets hold no frame of the key', () => {
