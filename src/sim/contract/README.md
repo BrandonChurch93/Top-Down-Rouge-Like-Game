@@ -590,7 +590,7 @@ This cut lays the type and its rule and flips nothing. It breaks nobody: no line
 | What | Where |
 |---|---|
 | `HoledShape { kind: 'holed', of: AnyShape, hole: BoxShape }`: the whole shape and the box cut out of it. No member of `AnyShape`, on purpose | `types.ts` |
-| `HazardShape = AnyShape \| HoledShape`: what `Hazard.shape` will be. Read by nothing yet | `types.ts` |
+| `HazardShape = AnyShape \| HoledShape`: what `Hazard.shape` will be (on the flip's branch, never handed in, it IS: `work/INTEGRATION.md`, "The flip"). Read by nothing else yet | `types.ts` |
 | `shapeHoled(of, hole)`, `isHoled(shape)` | `shapes.ts` |
 | `bodyInBox(box, x, y, r)`: a round body wholly inside a box, its rim on an edge counting as inside | `shapes.ts` |
 | `touchesHoled(shape, x, y, r, touches)`: THE RULE, laid over the reader's own test of the whole shape | `shapes.ts` |

@@ -751,9 +751,10 @@ export interface HoledShape {
 }
 
 /**
- * Contract 3C: every shape a hazard may come to carry, the holed one among them. Laid BESIDE AnyShape and
- * read by nothing yet: `Hazard.shape` stays an AnyShape until every reader of it that is not the
- * contract's takes this type (the way the box went: contract 3 laid it, 3B flipped the field). A reader
+ * Contract 3C: every shape a hazard may carry, the holed one among them. THE FLIP (this branch alone, never
+ * handed in; the lead's order of Dec 3, 2026, 11:03 PM MT): `Hazard.shape` IS this type here, so that tsc
+ * names every reader of it that is not the contract's and has not taken it yet (the table of
+ * work/INTEGRATION.md, "The flip"); on the handed branch it stays an AnyShape until they have. A reader
  * that takes a HazardShape answers the hole in one of two ways, both by name: it tests the hole
  * (touchesHoled, bodyInBox), or it says that it fills it (wholeOf). There is no third way that compiles.
  */
