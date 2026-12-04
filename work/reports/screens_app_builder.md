@@ -2,6 +2,69 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
+## Rev E: the ride no longer pauses itself at its first drawing; MOUNT WON's opener; the edge marker takes a lane laid as a box; Defeat's stand-in ground; the whole run on 457240b0 (main fc03d98d, rev D2 under it). Dec 3, 2026, 6:32 PM MT
+
+Rev: the commit that adds this section, on `agent/screens`. Its code is 457240b02a37d5fdfeb7eebe892f2dbdb91ab900 (rev D2's 24455e05 merged under it: main fc03d98d, rev D c22f118b, G3's 3a740353). The tip adds this section alone.
+
+THE FOUR PLACES (the lead's rule of 2:35 PM MT): MEASURED `git diff --name-only 24455e05 457240b0 -- src/ui/layouts src/data/ui/kit_parts.json src/data/ui/styles.json assets-src/ui-kit | wc -l`: 0. Against main: the same 87 of rev C, D and D2. No new repack rides on it.
+
+### What it holds (over 24455e05)
+
+- a6e0ab2b and 457240b0, THE RIDE THAT PAUSED ITSELF (the lead's order of 5:49 PM MT and ruling of 5:55 PM MT; found by the packs' agent, `tests/doorways/self-pause-probe.mjs`, agent/packs b92f4a88).
+  - The cause, READ and MEASURED: the land's first drawing (its pictures laid on the card, the programs made) was done by the ride's first stepped picture; on the software card it took 667 to 1,033 ms, the frame after it was handed to the accumulator whole, and the stall rule (game-plan/BALANCE-feel.md l.412, `src/app/core.ts` `frame`) took a focus lost at step 7 or 8. The page was sent nothing: no blur, resize, visibility change, pointer or key (the probe's own count). It is the build's fault and not the headless page's alone: any card whose first drawing of a land takes more than the stall length meets it.
+  - The mend: `src/app/frame-clock.ts` (new, pure, reads no clock): the first picture after the land has answered is drawn with no step, and the clock handed to the rules begins at the picture after it, at zero. `src/app/game.ts`, `loop`: it asks the clock, and after the land's first picture it waits until the card has drawn it (`finish`, src/core/renderer.ts), so the cost of the first drawing lies in that picture and not one later. The plan's rule is as written: no grace time, no other limit; a frame over the stall length later in the ride pauses it.
+  - Red first: `tests/app/frame-clock.test.ts`, on the loop's clock as it stood: 4 of 5 failed ("expected 1 to be +0": one `focusLost` in the ride's inputs). Now 6 passed. The two tests the lead named: "the frame after the land is entered takes long: no Pause is laid and no tick of the ride is lost" (the ride with the long first drawing ends at the same tick and the same state hash as the ride with a short one) and "a frame just over the stall length at a later step lays Pause still: the plan's rule is kept".
+  - THE PROBE ON THE BUILT PAGE, MEASURED, `node out/work/self-pause-probe.mjs --rides=3 --seconds=12` (the prober's file, laid in the scratch and not committed; the software card, 3 rides in each of the four windows):
+    - Before (the prober, 5:51 PM MT, main's code): 12 of 12 rides laid Pause, each at step 7 or 8.
+    - On a6e0ab2b (the clock alone), 6:00 to 6:03 PM MT: 5 of 12. One at the ride's beginning (phoneSideways, ride 3, step 2: the first drawing's 800 ms came one picture after the picture that asked for it); four in mid-ride.
+    - On 457240b0 (the wait for the card added), 6:04 to 6:07 PM MT: 4 of 12, NONE at the ride's beginning in 12 rides (the first drawing's frames, 517 to 917 ms, are in the rows and paused nothing). wide 0 of 3, iPad 1 of 3, upright phone 2 of 3, sideways phone 1 of 3.
+    - The four that remain, place and length (the lead's point 4; no grace is added): iPad ride 3, 3.52 s into the ride, step 27, after one frame of 683 ms; upright ride 1, 7.53 s, step 104, 633 ms; upright ride 2, 6.63 s, step 86, 617 ms; sideways ride 2, 11.77 s, step 176, 717 ms. The pictures round each are 300 to 350 ms apart: in the three large windows the software card draws about 3 pictures a second (wide: about 5 to 7), so one picture missed is over the stall length. The step differs from ride to ride on the same seed, so it is no moment of the run (STATED from the rows, not proven). This is the plan's rule doing what it says on a card that draws 3 pictures a second.
+  - A PLAYER'S FINGER: the fault at the ride's beginning could be met on a real phone whose first drawing of a land takes over 0.50 s (UNKNOWN whether one does; not measured on a real card); it is mended. The mid-ride pause is met on a real device only where a real frame takes over 0.50 s, which is the plan's own rule (l.412). On a real card: UNKNOWN.
+- `tests/app/map-focus.test.ts`: its walks get their own time limit, `WALK_MS` (the lead's rule of 1:58 PM MT; the time-limit red of rev D2's second list).
+- 293abc84, the edge marker's box (the lead's order of 5:27 PM MT, the box readers' table, "ui edge-marker l.206"). `src/ui/edge-marker.ts`: a stampede's lane laid as a box (contract 3B, `BoxShape`: a middle, a half vector, a half width) has the chevron of the same lane laid as a capsule. A box names no way round, so the lane is run the way of the mark's own `dir` (the director lays it, `src/sim/director/index.ts` l.422), else as the half vector is given. Red first: `tests/ui/edge-marker.test.ts`, 4 new tests (one a window), 4 failed ("expected { names: [], rects: [], turns: [] } to deeply equal ..."), then 32 passed. MEASURED `rg -n "kind === 'capsule'|kind !== 'capsule'" src/ui src/app`: the two lines of `laneEnds` and its caller, no other.
+- 42b0deb3, MOUNT WON's opener, on the seam the stores' agent agreed (its mail of 5:25 PM MT: YES to 1, 2 and 3).
+  - `src/app/settle.ts`: `lordWon(state, end)` names the mount and the land of a lord's first win (the Clear, `stats.lordKilled` held, the ride's `start.clearedBefore` false). The settlement names `mountAwardedId`; `also(draft, receipt)` adds the mount to `unlocks.mounts` where it lacks and one entry `{ run_id, mount, land, ending: false }` at the end of `pending`, where the run has none and one of the two is not ''.
+  - `src/ui/binders/results.ts`: CONTINUE on a lord's level is live.
+  - `src/app/core.ts`: Victory's CONTINUE opens Mount won over the ended run (Back returns to the Victory, exact-rules l.172); its CONTINUE leaves the run and opens the World Map with the fog lifting over the land won; what is seen is emptied, and the emptying that leaves nothing unseen and the taking-out are one `changeAccount`; no write on a read-only page. Main's VIEW VICTORY opens the presentation. A lord's replay (cleared before) awards and owes nothing and goes to the World Map.
+  - `tests/app/mount-road.test.ts` (new, 6 tests), `tests/app/flow.test.ts` (CONTINUE live; with no save it leaves for the World Map).
+- 02ee908b and 624088d7, DEFEAT'S GROUND, A STAND-IN (the lead's ruling of 5:46 PM MT, E). `src/ui/binders/results.ts`: on the Defeat no row named PLACEHOLDER and no plain floor is drawn over the ended run; the stilled field shows dimmed under the panel. (Victory's layouts hold no PLACEHOLDER row: MEASURED by `rg`, Defeat only.)
+  - REGISTERED AS A STAND-IN, the art owed: LR75's Defeat background (the layout's row `PLACEHOLDER backdrop owed: Defeat background (LR75)`, SCREENS-run.md l.856), the left column's Defeat art (`PLACEHOLDER Defeat art`), and on the upright phone `PLACEHOLDER Defeat background: the knight here`. The comment in the binder names them.
+  - The dim's strength: no plan line gives it (SCREENS-run.md l.850, "Dimmed moody Borderland Keep field", names no strength). PICK: Victory's own dim, `dim_layer_victory` of src/data/ui/styles.json (P2-14), laid in the place of the first owed ground.
+  - Red first: `tests/app/results.test.ts`, "lays no placeholder over the ended run: the stilled field shows under the one dim Victory lays, and nothing else covers the whole window" (red twice: "expected [ { kind: 'rect', ... }, ...(1) ] to deeply equal []", then "wide: expected [] to deeply equal [ { kind: 'rect', ...(6) } ]"), now 9 passed. It also holds that no word of the Defeat stands outside the panel's frame, so no word lies on the field.
+  - THE KIT'S CONTRAST MEASURE, run again on the two screens (pipeline/art/ui_kit.contrast.mjs, the measure of tests/world/kit/ui_kit.contrast.test.ts; `node out/work/contrast-count.mjs`, a scratch that prints its counts), MEASURED 5:54 PM MT: Victory 1,061 words in sight, 1,061 measured, 0 off the kit, 0 under the floor (the nearest: NEXT LEVEL 6.58 to 1, asked 3); Defeat 947 words in sight, 947 measured, 0 off the kit, 0 under the floor (the nearest: RETRY 6.58 to 1, asked 3). The measure reads the layouts and the kit's faces; the binder's change moves no word and no face, and every word is inside the panel (the test above), so the grounds it measures are the grounds drawn.
+  - The damage rows' weapon pictures: as said at 5:38 PM MT (they come with the items' pictures under public/assets; none is there yet).
+
+### MEASURED
+
+On 457240b0, in a worktree of its own, niced (`nice -n 15`), 6:07 to 6:31 PM MT (the second register's quick list ran beside it until 6:16 PM):
+- `npm test` (plan-values --check, tsc --noEmit, vitest run): exit 0. 717 test files passed, 0 failed; 10,960 tests passed, 1 expected fail, 45 skipped, 13 todo; 1,284.25 s. tsc 0 (the same command).
+- `npm run build`: exit 0. dist: 3,425 files, 94,835,502 bytes.
+- `npm run hostcheck -- --no-build`: exit 0, its last line "hostcheck: PASS: no outside address, every loaded path relative and in the site, no size line failed."
+- `node tests/app/page-check.mjs only=live`, `only=fresh`, `only=bar`, `only=menus`, `only=map`: exit 0 each, each "page-check: all passed".
+- THE NEWEST KIT'S REGISTER (the lead's rule of 5:59 PM MT), 457240b0 with the sheets' 06ba4ccb merged over it on a scratch (bb3850f6, never pushed), 6:08 to 6:16 PM MT beside the whole run: tsc 0; the quick list (tests/packs tests/doorways tests/ui tests/app tests/capture tests/world tests/engine-math.test.ts tests/no-clock.test.ts): 220 files passed, 1 failed; 2,821 tests passed, 1 failed, 1 expected fail, 8 skipped; 472.74 s. The one red a time limit: `tests/ui/binders/upgrades.test.ts` (G2's), "an account shown on another moment's file of its form ...", "Test timed out in 5000ms". Run again on the same tree, the list ended: 15 of 15 passed, that test 1,749 ms. No build and no hostcheck on that scratch.
+- The files of this rev alone, before the run: `tests/app/frame-clock.test.ts` 6 passed; `tests/app/results.test.ts` 9 passed; `tests/app/map-focus.test.ts` 13 passed.
+
+### PICKS (5 new)
+
+- `src/app/settle.ts`: a lord's first win is the ride whose `start.clearedBefore` is false (exact-rules l.89, F6, says "first win" and names no field).
+- `src/app/core.ts`: Main's VIEW VICTORY goes on with the presentation where it stood: the mount's reveal if it is unseen, else the map's (exact-rules l.127, H5; l.89, F6). The saved Victory is not shown again from its receipt.
+- `src/ui/binders/results.ts`: Defeat's dim is Victory's (`dim_layer_victory`; SCREENS-run.md l.850 gives no strength).
+- `src/ui/edge-marker.ts`: a lane laid as a box runs the way of the mark's `dir` (contract 3B's box names no way round).
+- `src/app/frame-clock.ts`: the picture after the land's first drawing is the clock's beginning (zero seconds, no tick); the lead's ruling says "set anew at that frame" (BALANCE-feel.md l.412 names no beginning).
+
+### NOT DONE
+
+- The mid-ride pause on the software card (above): no grace built; the manager's with the numbers above, by the lead's point 4.
+- The probe is not in my tree (it is the prober's, on agent/packs); `finish` at the land's first picture has no test under Node (the page's proof is the probe's count).
+- The lost drawing context (the lead's order of 6:03 PM MT): the rev after this one.
+- `hudTop` with the lord's caption (ruling C) and the sheet of thinning pieces (ruling D): next.
+- `ending` is never written true: the ending and the credits' finale are on no road. `fresh` is not written for a mount won.
+- The saved Victory shown again from its receipt (VIEW VICTORY after the page is closed on the Victory itself).
+- The road on a read-only page (a second tab) is not measured; the code writes nothing there.
+- The test's lord is laid in the state on LA1.1's quiet field: a real lord's level is not ridden to its end in a test of mine.
+- The Defeat's still on the built page was not looked at before the hand-in (it is looked at after it; a word to the lead if it is wrong).
+- The standing list of rev C stands.
+
 ## Rev D2: rev D and the cure of the own-words red (G3's, one test file). Dec 3, 2026, 5:58 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Under it 24455e0535a53fcf625b394a8840af38e6b72539 = rev D bc158df7 (code c22f118b) merged with the screens' helper 3's 3a740353602a610470423c08602cd688663dd7a0 (the lead's order of 5:46 and 5:47 PM MT). MEASURED `git diff --stat bc158df7 24455e05`: `tests/ui/own-words.test.ts` and `work/reports/screens_helper_3.md`, nothing else. No line of the game is changed.
