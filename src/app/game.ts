@@ -131,7 +131,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const doors = createDoorways();
   const core = createCore({ window: askedWindow(options.window), seed: config.seed, buildCommit: config.hashes.config, deviceReduceMotion: calm?.matches ?? false, packs: doors.packPages, ...(saves === undefined ? {} : { saves }) });
   // PICK (src/app/core.ts, `offered`): Export code lays the code on the clipboard, where the page has one; a page without says nothing.
-  core.onExport = (code) => { void navigator.clipboard?.writeText(code).catch(() => undefined); };
+  // The page's answer goes back to the road: the line "Save code copied." is shown when the copy was made, and only then.
+  core.onExport = (code) => {
+    const copy = navigator.clipboard?.writeText(code);
+    if (copy === undefined) core.exported(false); else void copy.then(() => core.exported(true), () => core.exported(false));
+  };
   calm?.addEventListener('change', () => core.setDeviceReduceMotion(calm.matches));
   const scene = createLevelScene();
   // The painted world (kit/REQUESTS.md R8): the one install at boot; the land entered at a level's start, before
@@ -173,6 +177,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   let drag: { pointer: number; name: string; x: number; y: number; bar: boolean } | null = null;
   let lastDevice: 'pointer' | 'keys' | 'pad' = 'pointer';
   let padSteered = false;
+  /** A controller is attached, as last read; a key of a keyboard has been pressed on this page. */
+  let padThere = false;
+  let keysThere = false;
   let dead = false;
   let lastT: number | null = null;
   let raf = 0;
@@ -396,6 +403,8 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   function pollPad(): void {
     const pads = typeof navigator.getGamepads === 'function' ? navigator.getGamepads() : [];
     const found = [...pads].find((p): p is Gamepad => p !== null && p.connected) as PadLike | undefined;
+    // A controller attached, or gone (the Settings' Controls group is chosen by it: GAME-PLAN-settings.md l.55).
+    if ((found !== undefined) !== padThere) { padThere = found !== undefined; core.setAttached({ controller: padThere }); }
     if (!found) {
       if (padSteered) { padSteered = false; pad.forget(); core.setControllerLost(true); if (lastDevice === 'pad') core.steer(0, 0); }
       return;
@@ -430,6 +439,9 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
   const onKeyDown = (e: KeyboardEvent): void => {
     if (e.repeat) { e.preventDefault(); return; }
     lastDevice = 'keys';
+    // PICK (GAME-PLAN-settings.md l.55, "while a keyboard is attached": a page is told of no keyboard but by its
+    // keys): a keyboard is attached from its first key pressed on this page.
+    if (!keysThere) { keysThere = true; core.setAttached({ keyboard: true }); }
     const g = ground();
     // A steering key is held on every screen and sent only on the ride (steerFromKeys).
     const held = keys.press(e.code);
