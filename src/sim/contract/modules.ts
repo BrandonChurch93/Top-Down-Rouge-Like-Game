@@ -491,9 +491,9 @@ export interface WeaponsModule {
   freeze?(state: State, ctx: Ctx, enemyId: number, freezeS: number, hardSlow: number, hardSlowS: number, source: string): void;
   /**
    * R111 (kit/REQUESTS.md; the weapons' builder's row of Dec 4, 2026, 12:27 PM MT with the lords' builder's
-   * yes; the manager's BUILD-57, question 4: "Bleed and Burn end on the lord at each gate"), for the lords
-   * (ENEMIES-lords.md l.38, "cancel every tell, strike, pool, helper and old-phase damage over time on the
-   * lord"): every Bleed and every Burn that stands on this body ends now. No tick of them is paid after the
+   * yes; the manager's BUILD-57, point 5 (its question 4), work/manager/BUILD-57.md l.35: "Bleed and Burn
+   * end on the lord at each gate"), for the lords (ENEMIES-lords.md l.38, "cancel every tell, strike, pool,
+   * helper and old-phase damage over time on the lord"): every Bleed and every Burn that stands on this body ends now. No tick of them is paid after the
    * call, on this tick or later; the shared key `burning` goes with the Burn. Nothing else on the body
    * ends (Chill, a Freeze, Rot, Shock, a root, a slow, the Chain, a card's mark). It sends no event and
    * pays no tick. It may be called from inside enemies.damage or boss.damage, so from inside the weapons'
@@ -550,9 +550,28 @@ export interface EnemiesModule {
   spawn(state: State, ctx: Ctx, request: SpawnRequest): Enemy;
   /**
    * For the weapons: a hit on any enemy. A body owned by the boss is passed on to boss.damage. Whichever of
-   * the two lands the hit emits `enemyHit`, once; the weapons never do (revision 1). A hit on a gone or an
-   * untargetable body is turned away HERE, for the boss's bodies too: this is the one place, and boss.damage
-   * is never asked for such a body.
+   * the two lands the hit emits `enemyHit`, once; the weapons never do (revision 1). A hit on a gone body,
+   * and a BLOW on an untargetable body, is turned away HERE, for the boss's bodies too: this is the one
+   * place, and boss.damage is never asked for a gone body or by a blow on a body that is not to be hit.
+   * A TICK OF A STATUS IS NO BLOW (`kind: 'status'`; the manager's BUILD-55, point 5, work/manager/
+   * BUILD-55.md l.39 to l.43, which overturns the reading of ENEMIES-behaviours.md l.462 for a status
+   * alone: "A BLEED OR A BURN PAYS EACH TICK AS IT COMES DUE, UNDER GROUND AS ABOVE IT"; BUILD-57, point 3,
+   * BUILD-57.md l.20: "A TICK OF A BLEED OR A BURN PAYS ON A BODY WHEREVER THE PLAN DOES NOT CALL THAT BODY
+   * INVULNERABLE, UNHITTABLE OR GONE"; BALANCE-build.md l.92, "Stop on death and expiry, not on an
+   * out-of-view target"). So untargetable alone does not turn a tick away:
+   *  - on a body of the enemies' that is no part (the Burrower under the soil) it lands, here, and a body
+   *    it kills dies a true death where it is (BUILD-55 5 (b));
+   *  - on a body of the boss's that is not to be hit, the answer is the boss's, by the state the body is in
+   *    (BUILD-57 3 (a) and (b): it pays in the Marksman's unseen leap and on the Skylord out of the view; it
+   *    is lost, the status's time running on, in the Gold-Thief's dive, on a boss's body leaving, and on a
+   *    lord in its entrance, in a phase break, dying or under a card's own shield). Row R117 builds it
+   *    (the lead's mail of Dec 4, 2026, 2:39 PM MT): the enemies hand such a tick on to boss.damage, which
+   *    guards by its own state, so boss.damage MAY be asked for an untargetable body of its own by a tick,
+   *    and by a tick alone. Until R117 stands the enemies turn it away, as built;
+   *  - on a part outside the time its card makes it a target it answers nothing (BUILD-57 3 (c)), and on a
+   *    part "A TICK IS DAMAGE AND NEVER A HIT" (BUILD-57, point 4, l.28): where a card counts hits or asks
+   *    for a hit made from a place, a tick is none. The part's owner reads the hit's kind for it.
+   * No new word: the hit's own `kind` is the whole of it, and a sender of a tick fills it.
    */
   damage(state: State, ctx: Ctx, hit: EnemyHit): EnemyHitResult;
   /**
@@ -633,9 +652,11 @@ export interface EnemiesModule {
   landRuleEnded?(state: State, ctx: Ctx, body: Enemy, end: LandRuleEnd): void;
   /**
    * R97 (kit/REQUESTS.md; the lead's order of Dec 4, 2026, 9:16 AM MT; the manager's BUILD-53, point 10 (b),
-   * and its word of 8:47 AM MT: "THE PROMISE IS OF THE BIRTH: the count told is the count born (told places
-   * count as taken from the tell on)"), for the director: the count of bodies the summons that stand have
-   * promised and not yet borne, one for each place a cast has told, from the tick of its tell to the tick of
+   * work/manager/BUILD-53.md l.60: "THE PROMISE IS OF THE BIRTH: the count told is the count born. What the
+   * director lays between the tell and the birth may not break it (the told places counted as taken from
+   * the tell, or its like; the way is the owners')"; point 10 at l.58, ENEMIES-elites.md l.21, "marking
+   * only the exact count of circles that will actually spawn"), for the director: the count of bodies the
+   * summons that stand have promised and not yet borne, one for each place a cast has told, from the tick of its tell to the tick of
    * its birth. The director holds that room under its caps: the room of an event that falls due and the
    * count at which the arrivals stop are lower by it. A promise is dropped, and the count falls on that
    * tick, when the body is born, when its caster is gone, and when the caster ends the cast itself. Reads
@@ -665,7 +686,12 @@ export interface BossModule {
   move(state: State, ctx: Ctx): void;
   /** Step 14: the warning of state.due.bossWarning starts. Clears due.bossWarning, sets clock.held. */
   warning(state: State, ctx: Ctx): void;
-  /** For the enemies: a weapon's hit on a body the boss owns. On the last boss's death sets clock.held to 'cleared'. */
+  /**
+   * For the enemies: a weapon's hit on a body the boss owns. On the last boss's death sets clock.held to 'cleared'.
+   * Asked for no gone body and by no blow on a body that is not to be hit (enemies.damage turns those away);
+   * by a tick of a status (`hit.kind` 'status') it may be asked for a body of its own that is not to be hit,
+   * and answers by that body's state (enemies.damage says the rule: BUILD-57, point 3; row R117).
+   */
   damage(state: State, ctx: Ctx, enemy: Enemy, hit: EnemyHit): EnemyHitResult;
   /**
    * Revision 1, for the rider: the boss's rest after a Rise again (exact-rules J10; the setting
