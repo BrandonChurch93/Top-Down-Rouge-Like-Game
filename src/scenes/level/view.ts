@@ -308,6 +308,14 @@ export class LevelView implements LevelScene {
     return this.model.takeSignals();
   }
 
+  /**
+   * The ids of the elites whose coming cue the pictures of the last tick() list (model.ts, cuedBodies): the
+   * app lays no edge marker of its own on a body named here (the manager's BUILD-37, point 3).
+   */
+  cuedBodies(): readonly number[] {
+    return this.model.cuedBodies();
+  }
+
   draw(state: State, alpha: number): void {
     if (this.width === 0) throw new Error('The scene was asked for a picture before resize() gave it the canvas');
     // The shapes made for their numbers are dropped only while no picture before a cut holds them.

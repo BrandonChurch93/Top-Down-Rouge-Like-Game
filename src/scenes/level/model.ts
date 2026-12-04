@@ -115,7 +115,7 @@ interface ElitePlace { tick: number; x: number; y: number; radius: number; body:
  * tick the cue's time is counted from, -1 until then; `hid`, whether the scene saw him on screen by the
  * rules and wholly behind the top HUD strip (model.ts, tick: the PICK of the cue's time).
  */
-interface Coming { dx: number; dy: number; shown: number; hid: boolean }
+interface Coming { dx: number; dy: number; shown: number; hid: boolean; /** Whether the pictures of the last tick list his cue (tick(), cuedBodies). */ listed: boolean }
 
 interface Going { id: number; born: number; end: number; x: number; y: number; dx: number; dy: number; px: number; py: number; at: number; radius: number; body: string; form: Enemy['form']; facing: -1 | 1 }
 
@@ -249,6 +249,8 @@ export class SceneModel {
   private readonly comings = new Map<number, Coming>();
   private readonly comingLasts = ticksOf(eliteComingS());
   private readonly comingFrom = eliteComingFromL();
+  /** The elites whose coming cue the pictures of the last tick list (cuedBodies). */
+  private readonly cued: number[] = [];
   private readonly pool: DrawItem[] = [];
   private used = 0;
   private readonly out: DrawItem[] = [];
@@ -291,8 +293,19 @@ export class SceneModel {
     return this.props.take();
   }
 
+  /**
+   * The ids of the elites whose coming cue the pictures of the last tick() list, in the order they began to
+   * come; none before a first tick and after a reset. The list is the model's own and is used again by the
+   * next tick: copy what you keep. For the app, which lays no edge marker of its own on a body named here
+   * (src/contracts/level-scene.ts, LevelScene.cuedBodies).
+   */
+  cuedBodies(): readonly number[] {
+    return this.cued;
+  }
+
   /** Forget everything of a run. */
   reset(): void {
+    this.cued.length = 0;
     this.effects = [];
     this.nextEffectId = 1;
     this.flashAt.clear();
@@ -495,9 +508,22 @@ export class SceneModel {
       }
       if (c.shown >= 0 && now >= c.shown + this.comingLasts) this.comings.delete(e.id);
     }
-    for (const id of this.comings.keys()) {
+    // Whose coming cue the pictures of this tick list (cuedBodies): said here, at the tick, since the app lays
+    // its own edge markers before the scene's picture of the same frame, and one body shows one edge cue (the
+    // manager's BUILD-37, point 3, as the lead mailed it on Dec 3, 2026, 10:48 PM MT). The picture lists the
+    // cue of these and of no other (list()), so the two cannot differ.
+    // Listed from as far outside the view as the rules bring him back (the spawn margin and his radius,
+    // src/sim/director/index.ts), where his body is not listed yet: farther off he is the app's to point at.
+    // PICK (game-plan/ENEMIES-bosses.md l.71 and exact-rules l.236 say from where neither sign shows): by his
+    // place at the tick and the rules' view at the tick, without the shake and without the share between two
+    // ticks, which the picture's own test read before. To undo: the test back into list().
+    this.cued.length = 0;
+    for (const [id, c] of this.comings) {
       const e = enemyById(state, id);
-      if (!e || e.gone) this.comings.delete(id);
+      if (!e || e.gone) { this.comings.delete(id); continue; }
+      const out = this.comingFrom + e.radius * RATIO.cull;
+      c.listed = Math.abs(e.pos.x - v.x) <= v.w / 2 + out && Math.abs(e.pos.y - v.y) <= v.h / 2 + out;
+      if (c.listed) this.cued.push(id);
     }
     for (const e of state.enemies) {
       if (e.gone || !ELITE_FORMS.includes(e.form)) continue;
@@ -745,7 +771,7 @@ export class SceneModel {
     if (up < least) { least = up; dx = 0; dy = 1; }
     if (down < least) { dx = 0; dy = -1; }
     const c = this.comings.get(e.id);
-    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false });
+    if (c) { c.dx = dx; c.dy = dy; c.shown = -1; c.hid = false; } else this.comings.set(e.id, { dx, dy, shown: -1, hid: false, listed: false });
   }
 
   /**
@@ -1520,9 +1546,8 @@ export class SceneModel {
       if (!e || e.gone) continue;
       const x = lerp(e.prev.x, e.pos.x, a);
       const y = lerp(e.prev.y, e.pos.y, a);
-      // Listed from as far outside the view as the rules bring him back (the spawn margin and his radius,
-      // src/sim/director/index.ts), where his body is not listed yet: farther off he is the app's to point at.
-      if (Math.abs(x - cam.x) > halfW + reach + this.comingFrom + e.radius * RATIO.cull || Math.abs(y - cam.y) > halfH + reach + this.comingFrom + e.radius * RATIO.cull) continue;
+      // Listed where the tick said so (tick(), cuedBodies), and nowhere else.
+      if (!c.listed) continue;
       // Counted from the tick the scene took for it (tick(), the PICK of the cue's time); for a state the
       // scene was not ticked with since the rules had him on screen, from the rules' tick.
       const from = c.shown >= 0 ? c.shown : c.hid ? -1 : e.onScreenTick;
