@@ -2,6 +2,49 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
+## Dec 4, 2026, 8:58 AM MT: B REACH 1's whole run (one red, the sheets', known); the plume at the tray (BUILD-53 point 3): the way picked
+
+**THE WHOLE RUN of B REACH 1, ALONE** (beside it on my machine: files read with rg and sed, three mails; no
+test, tsc or build), `nice -n 15 npm test`, 8:29:40 to 8:55:54 AM MT, on the union 70f84544 (dk-run, never
+pushed) = agent/rider-field-flip e71ad1fc + A's agent/contract-gate 2bc2c8fd + D's agent/enemies-gate
+c3ccd9b0 + RIDER 23 0b0ca6e9 + DV38 1053bcfa + WORLD 20 6f99d685, all merged clean; tsc 0 before it.
+MEASURED: EXIT 1; 890 files passed, 1 failed (891); 13,358 passed, 1 failed, 6 expected fail, 52 skipped,
+13 todo (13,430); 1,566.05 s. `npm run build` after it: EXIT 0.
+- THE ONE RED: tests/world/sheets/held.test.ts, "is named by the packer with its reason, and its frames are
+  in no pack of the game": `checkAll(...).faults` holds 25 lines, each "public/assets/common: the source
+  assets-src/mount-destrier/rim/... has changed since the pack; run npm run art". It is my union's make, not
+  a rev's fault: the union carries the knight's painter's 25 changed sources with WORLD 20's pack, and the
+  lead's list of 7:17 AM says RIDER 22 rides "once WORLD 21 has packed its 25 frames". Not mine, not pinned,
+  not chased.
+- Every file of tests/sim/rider and tests/sim/field passed in it, tests/sim/rider/knight-reach.test.ts and
+  camera-knight-clear.test.ts among them, on the tree with the painter's ABOUT_HIM_FRAMES and the pack that
+  holds the fleck's frame.
+
+**THE PLUME AT THE TRAY** (the lead's mails of 8:47 and 8:53 AM; the manager's BUILD-53 point 3: "at a wall
+no part of the painted knight lies under any piece of the top interface, the weapons' tray included. The
+way is the owner's"). The tray's hang under the plain bar's strip, the screens' builder's measure on its rev
+09390440 (STATED by me): wide 71.5 px, iPad 80, sideways phone 73.5, upright phone 0; under the deeper bars
+less (wide dread 24.5, Runner 19, Twins 13.5, lord 12; iPad dread 21; sideways dread 13.5; the rest inside).
+THE WAY PICKED, mailed to the lead (all STATED: read in src/sim/rider/index.ts `heldAtEdge` and
+src/ui/hud-top.ts; nothing built or run; not built before the gates land):
+- hudTop stays what it is, the strip's foot: the ring's fit, the zoom, 019's hold, the marks and the edge
+  markers read it. The view carries a second number, the tray's foot where it hangs lower than the strip,
+  and one reader takes it: the hold at a top wall (`heldAtEdge`'s `strip`) reads the lower of the two feet,
+  across the whole width.
+- The cost in view: the hold is a clamp, so nothing moves until he rides to a top wall; there the window may
+  stand higher by the hang (wide 71.5 px = 0.89 L, 6.6 % of the height; iPad 80 px, 5.2 %; sideways phone
+  73.5 px, 6.2 %; upright 0). It only loosens the top clamp: no ring that fits is cut by it.
+- What moves: one optional number on RunStart.view and the input view (the contract's), sent by the screens;
+  one max in the camera; camera-knight-clear's count (1) reads the lower of the two feet; no stored ride by
+  the camera (all are la1-1, no wall).
+- Not picked: hudTop taking the tray (every boss fight loses 71.5 to 80 px of ring room in three windows;
+  all stored rides and 019's table move); the tray moved inside the strip (the screens' composed tray loses
+  71.5 to 80 px for a corner one max clears).
+
+**A fault of mine.** My mail to the lead on the tray says "8:57 AM MT (clock read)"; the clock was not read
+for it. It went out between 8:53 and 8:56 AM (the lead's mail it answers is of 8:53; the next clock I read
+after it said 8:56:16).
+
 ## Dec 4, 2026, 8:28 AM MT: B REACH 1, the helper of the painted knight's reach leaves out what his painter lays about him (the lead's order of 8:19 AM, ruled wider at 8:23 AM)
 
 **The order.** 13 tests of tests/sim/rider/camera-knight-clear.test.ts red in the larger trial's union
