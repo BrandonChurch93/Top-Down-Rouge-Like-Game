@@ -2,8 +2,8 @@
 // the caps of l.522 to l.533; the shared placement of l.519). Every number is read from the data: the card's
 // measures, the settings, the views.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { makeFixture, sharedStatus, stubModules } from '../../../src/sim/contract/index';
-import type { Enemy, EnemyForm, Hazard, Solid, State, Vec } from '../../../src/sim/contract/index';
+import { SOLID_STOPS, makeFixture, sharedStatus, stopsShot, stubModules } from '../../../src/sim/contract/index';
+import type { Barrier, Enemy, EnemyForm, Hazard, Solid, SolidClass, State, Vec } from '../../../src/sim/contract/index';
 import { cos, hypot, sin } from '../../../src/core/math';
 import { attackCardLaysMark, eliteAttackNumber, enemyCardNumber, enemyCards } from '../../../src/data/index';
 import { radians } from '../../../src/sim/enemies/bodies';
@@ -383,6 +383,37 @@ describe('Shatter Shards: clipped by solid terrain, each ray by itself (l.575)',
     const rays = end(bed, idle(bed), at);
     expect(rays.map((h) => lengthOf(h)).every((l) => Math.abs(l - m.reach) < 1e-9)).toBe(true);
   });
+
+  // O1087 (the mapper's row of Dec 4, 2026; the lead's word of 5:52 AM MT): the shards asked the class 'wall'
+  // by hand, so a gate of the perimeter (BALANCE-feel.md l.307) let a shard through. l.575, "clipped
+  // individually by solid terrain"; what solid terrain ends an enemy's shot is the contract's one table and
+  // its word (src/sim/contract/solids.ts, SOLID_STOPS and stopsShot), read here by name: no class is typed.
+  for (const cls of Object.keys(SOLID_STOPS) as SolidClass[]) {
+    const shape = (at: Vec): Solid['shape'] => ({ kind: 'capsule', x: at.x + m.reach / 2 + m.radius, y: at.y, hx: 0, hy: m.radius, r: m.radius });
+    const centre = (bed: Bed, at: Vec): number => lengthOf(end(bed, idle(bed), at).find((h) => h.own['uy'] === 0)!);
+    if (cls !== 'barrier') {
+      it(`a solid of the class '${cls}' across the centre line ends that ray there if the contract says it stops a shot, and not otherwise`, () => {
+        const bed = makeBed();
+        bed.step();
+        const at = spot(bed);
+        const solid: Solid = { id: 900004, class: cls, shape: shape(at) };
+        bed.state.field.solids = [solid];
+        expect(centre(bed, at)).toBeCloseTo(stopsShot(solid) ? m.reach / 2 : m.reach);
+      });
+      continue;
+    }
+    for (const word of [true, false, undefined]) {
+      it(`a barrier across the centre line whose stopsShots is ${word} ends that ray there if the contract says it stops a shot, and not otherwise`, () => {
+        const bed = makeBed();
+        bed.step();
+        const at = spot(bed);
+        const solid: Barrier = { id: 900005, class: 'barrier', shape: shape(at), until: bed.state.clock.tick + bed.ctx.ticks(m.tell + m.flight), owner: 'field', ...(word === undefined ? {} : { stopsShots: word }) };
+        bed.state.field.barriers = [solid];
+        expect(stopsShot(solid)).toBe(word === true);
+        expect(centre(bed, at)).toBeCloseTo(stopsShot(solid) ? m.reach / 2 : m.reach);
+      });
+    }
+  }
 
   it('a fixed point inside a wall: every ray is cut to nothing, and there is no cast (the plain endpoint)', () => {
     const bed = makeBed();

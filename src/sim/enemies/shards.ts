@@ -4,8 +4,8 @@
 // The frame is the enemies' builder's (landrule.ts: the cap, the site, the land's place, the way out, the
 // rest of the site; frame.ts: LandRule and the calls). This file holds the rule alone: who carries it, the
 // three rays, their flight.
-import { firstHit, solidsOf } from '../contract/index';
-import type { AnyShape, Barrier, Ctx, Enemy, Hazard, Solid, State, Vec } from '../contract/index';
+import { firstHit, solidsOf, stopsShot } from '../contract/index';
+import type { AnyShape, Ctx, Enemy, Hazard, Solid, State, Vec } from '../contract/index';
 import { cos, hypot, sin } from '../../core/math';
 import { enemyCardNumber } from '../../data/index';
 import { measure, radians } from './bodies';
@@ -55,11 +55,13 @@ export function shardMeasures(): { tell: number; side: number; radius: number; r
 /**
  * What ends a shard (l.575, "clipped individually by solid terrain"; ENEMIES-elites.md l.20, "danger marks
  * and projectiles clip strictly at solid boundary walls (plus LA4 Sand Ridges for floor-level shots), never at
- * field pillars"; BALANCE-feel.md l.326, the props "never block shots, danger marks"): the solids of the
- * class 'wall' and a barrier that says it stops shots.
+ * field pillars"; BALANCE-feel.md l.326, the props "never block shots, danger marks"): the solids the
+ * contract says end an enemy's shot (src/sim/contract/solids.ts, stopsShot: the one table's row of the
+ * solid's class, a wall and a gate of the perimeter, or a barrier that says it stops shots). No class is
+ * asked by hand here (O1087: a gate let a shard through).
  */
 function stoppers(state: State): Solid[] {
-  return solidsOf(state).filter((s) => s.class === 'wall' || (s.class === 'barrier' && (s as Barrier).stopsShots === true));
+  return solidsOf(state).filter(stopsShot);
 }
 
 /**
