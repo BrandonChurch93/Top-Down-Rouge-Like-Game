@@ -8,6 +8,12 @@ game's size in the screen it is for, in the wide window and the upright phone, b
   node tests/world/kit/stills.mjs --without "divider,rule before the kind word,rule after the kind word,picture tile" boss_warning/warning_boss teach_captions/teach_first_chest_summary
   python3 assets-src/ui-kit/proof_looks.py <tree's word>
 
+THE OPEN CHEST'S LOOK (the lead's order of Dec 4, 2026, 7:47 AM MT; take chest_open_t1), a fourth sheet, made alone:
+
+  node tests/world/kit/stills.mjs --whole __none__ chest/chest_summary_one chest/chest_lands
+  node tests/world/kit/stills.mjs --without "Redraw (1),COLLECT" chest/chest_summary_one
+  python3 assets-src/ui-kit/proof_looks.py <tree's word> open
+
 NOT the game's painter and NOT a moment of the game where a panel says "laid by the sheet": the game binds none
 of the three today. The first stills are the game's own, served from the source (the tool's `--whole` with a
 part no layout holds: nothing changed); the second leave out what the game draws there today (the tool's
@@ -37,7 +43,7 @@ WELL = os.path.join(HERE, 'original', 'redraw', 'well.art.normal.png')
 ITEMS = os.path.join(ROOT, 'public', 'assets', 'items')
 # The approved pictures, read out of the tree by `git show origin/main:<path>` into APPROVED_DIR (never checked out whole).
 APPROVED_DIR = os.environ.get('APPROVED_DIR', '/tmp/appr')
-APPROVED = {'UI17-1': 'ui17-1.png', 'UI13-1_m1': 'ui13-1_m1.png', 'UI13-3': 'ui13-3.png'}
+APPROVED = {'UI17-1': 'ui17-1.png', 'UI13-1_m1': 'ui13-1_m1.png', 'UI13-1_m5': 'ui13-1_m5.png', 'UI13-3': 'ui13-3.png'}
 WINDOWS = {'wide': ('computer', 'the wide window'), 'phoneUpright': ('upright_phone', 'the upright phone')}
 
 # the sheet's own
@@ -342,6 +348,65 @@ def chest_sheet(word):
     ], 'The closed front-view chest, one take at game size')
 
 
+# ---------------------------------------------------------------- 2b. the open front-view chest
+def open_chest_sheet(word):
+    """The open chest's look (RECIPE.md, Takes: chest_open_t1), laid in the box of `chest, open` of the summary.
+    Grounds: `stills.mjs --whole __none__ chest/chest_summary_one` (the game as it is) and
+    `stills.mjs --without "Redraw (1),COLLECT" chest/chest_summary_one` (the plates the layout draws AFTER the chest
+    left out): the take is laid on the second and the plates' own pixels of the first are put back over it."""
+    moment = 'chest/chest_summary_one'
+    take = Image.open(os.path.join(TAKES, 'chest_open_t1.png'))
+    chest = drawn(take)
+    shut_take = Image.open(os.path.join(TAKES, 'chest_closed_t1.png'))
+    shut = drawn(shut_take)
+    rows, widths = [], []
+    for window, (shape, said) in WINDOWS.items():
+        tree = layout(moment, shape)
+        as_is, bare = still(AS_IS, moment, window), still(BARE, moment, window)
+        unit = unit_of(tree, as_is)
+        el, box = named(elements(tree), 'chest, open')
+        box = px(box, unit)
+        got = contain(chest, box)
+        under = np.array(lay(bare, [got]))
+        was, ground = np.array(as_is), np.array(bare)
+        later = (was != ground).any(axis=2)                      # what the layout draws after the chest
+        under[later] = was[later]
+        with_take = Image.fromarray(under)
+        crop = grown(box, 150 * unit if window == 'wide' else 60 * unit, as_is.size)
+        a, b = as_is.crop(crop), with_take.crop(crop)
+        count, d = apart(a, b, within(box, crop), f'the summary, {window}')
+        x0, y0, x1, y1 = (round(v) for v in (box[0], box[1], box[0] + box[2], box[1] + box[3]))
+        free = ~later[y0:y1, x0:x1]
+        lit = was[y0:y1, x0:x1][free].max(axis=0)
+        over = int(later[got[2]:got[2] + got[0].height, got[1]:got[1] + got[0].width].sum())
+        lands_tree = layout('chest/chest_lands', shape)
+        lands_box = px(named(elements(lands_tree), 'chest, closed')[1], unit)
+        shut_got = contain(shut, lands_box)
+        widths.append(f'{said}: the closed chest in the box of chest/chest_lands {shut_got[0].width} x {shut_got[0].height} px, the open one in the box of {moment} {got[0].width} x {got[0].height} px')
+        rows.append(row([
+            panel(a, [f'AS THE GAME IS: the layout names {el["picture"]}; no such picture is in the game', f'MEASURED: the box {box[2]:.0f} x {box[3]:.0f} px ({box[2] / unit:g} x {box[3] / unit:g} of the layout), where no later plate lies, holds nothing brighter than {tuple(int(v) for v in lit)}']),
+            panel(b, ['THE TAKE, laid by the sheet as a piece in the layout\'s box, under the plates the layout draws after it', f'MEASURED on this still: the chest {got[0].width} x {got[0].height} px; {count} px differ, in {d[2] - d[0]} x {d[3] - d[1]} px; {over} px of it lie under a later plate']),
+        ], f'{said}, {as_is.width} x {as_is.height}: the chest\'s summary of one item ({moment}), at the game\'s own px'))
+    ref, size = approved('UI13-1_m5', (480, 400, 1190, 930))
+    half = chest.resize((chest.width // 2, chest.height // 2), Image.LANCZOS)
+    shut_half = shut.resize((shut.width // 2, shut.height // 2), Image.LANCZOS)
+
+    def alone(img):
+        return Image.alpha_composite(Image.new('RGBA', (img.width + 40, img.height + 40), GROUND + (255,)), _centre(img, 20))
+
+    rows.append(row([
+        panel(ref, ['APPROVED UI13-1_m5, the open chest of the summary', f'a crop at its own px of the {size[0]} x {size[1]} picture']),
+        panel(alone(half), ['THE TAKE chest_open_t1 alone, at half its own px', f'drawn {chest.width} x {chest.height} px of {take.width} x {take.height}']),
+        panel(alone(shut_half), ['The closed chest, take chest_closed_t1, at half its own px', f'drawn {shut.width} x {shut.height} px of {shut_take.width} x {shut_take.height}; it was passed into the call']),
+    ], 'The nearest approved picture, the take alone, and the closed chest it was made from'))
+    return sheet(rows, 'The open chest, seen from the front: one take, laid at the game\'s size (OFFERED, bound to nothing)', [
+        f'Take chest_open_t1, generated by a machine (generate_image, gpt_image_2_6_flare), not approved. Made by assets-src/ui-kit/proof_looks.py on {word}.',
+        'Left of each pair: the game\'s own still, served from the source. Right: the same still with the take laid by this sheet in the layout\'s box; not the game\'s painter.',
+        'Each pair was proven apart by the script before the sheet was written; the sizes under a panel are measured on the laid still.',
+        'MEASURED, the two chests as pieces in the layouts\' own boxes: ' + '; '.join(widths) + '.',
+    ], 'The open front-view chest, one take at game size')
+
+
 # ---------------------------------------------------------------- 3. the picture field as a nine-slice
 def well_rim(img):
     """Read from the picture itself: how far its cut corner reaches, and how thick its rim is at the middle of its left side."""
@@ -400,8 +465,10 @@ def nine_sheet(word):
 def main():
     word = sys.argv[1] if len(sys.argv) > 1 else 'a tree not named'
     os.makedirs(os.path.join(HERE, 'proof'), exist_ok=True)
-    for make in (divider_sheet, chest_sheet, nine_sheet):
-        make(word)
+    # The second word names the sheets to make; with none, the three of the first look. `open`: the open chest's alone.
+    sheets = {'divider': divider_sheet, 'chest': chest_sheet, 'nine': nine_sheet, 'open': open_chest_sheet}
+    for name in (sys.argv[2].split(',') if len(sys.argv) > 2 else ['divider', 'chest', 'nine']):
+        sheets[name](word)
 
 
 if __name__ == '__main__':
