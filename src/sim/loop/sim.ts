@@ -6,7 +6,7 @@
 // The loop holds nothing of the run outside the state but the record of the inputs: the state, the start and
 // the inputs are the whole run.
 import {
-  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, hashState, makeState, setOptions, setViewBase,
+  MODULE_NAMES, REPLAY_FORMAT, SimCtx, VIEW_UNITS_PER_L, buildData, gateClosed, hashState, makeState, setFaceTold, setOptions, setViewBase,
 } from '../contract/index';
 import type {
   CapRow, CapRowName, Checkpoint, CheckpointWhy, InputBody, InputEvent, Modules, Overlay, ReplayFile, RunStart, SimData,
@@ -182,6 +182,11 @@ class Loop implements Sim {
       case 'steer':
         modules.rider.steer(state, ctx, input);
         return;
+      case 'face':
+        // R101: a told facing side and its taking away are stored at once, under a closed gate too, as the
+        // stick is. The loop writes the key itself; the rider's step 5 holds the side (R102).
+        setFaceTold(state, input.side);
+        return;
       case 'view':
         // The camera at a ring (work/CAMERA.md): the window at 1.00x and its top HUD strip go to view.base; w
         // and h follow as the base's times the zoom that stands.
@@ -189,6 +194,8 @@ class Loop implements Sim {
         setViewBase(
           state, input.w / VIEW_UNITS_PER_L, input.h / VIEW_UNITS_PER_L, (input.hudTop ?? 0) / VIEW_UNITS_PER_L,
           input.hudOver?.map((p) => ({ part: p.part, x: p.x / VIEW_UNITS_PER_L, y: p.y / VIEW_UNITS_PER_L, w: p.w / VIEW_UNITS_PER_L, h: p.h / VIEW_UNITS_PER_L })),
+          // R96: the tray's foot rides the same input, in the same unit; absent is none.
+          input.hudTray === undefined ? undefined : input.hudTray / VIEW_UNITS_PER_L,
         );
         // Contract 2: the window of the solids follows the view at once, under a closed gate too, where no
         // step of the field runs. It draws nothing and moves no body.
