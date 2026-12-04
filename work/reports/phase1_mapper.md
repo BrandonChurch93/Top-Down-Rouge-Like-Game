@@ -1,5 +1,17 @@
 # Reports of the mapper (/root/phase1_mapper), newest on top
 
+## OWED rev 86, PUSHED, not handed in: BUILD-55 and BUILD-56 laid from the files of main (Dec 4, 2026, 1:14 PM MT)
+
+- `agent/phase2-map` 37ca3602ad1ea3c23e3bed66301875785a1c3283 (OWED rev 86, written 1:10 PM MT, one commit over rev 85 0bc6490e384c40070f0bf1c64b2d0e308f6acb5e). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:14 PM MT). No fetch and no mail since rev 85.
+- COUNTS (MEASURED by the script that writes the file): 807 open rows of 1,224 ids; 5 new (O1220 to O1224); 0 closed; 37 rows of rev 85 changed; 4 rows under another wait than in rev 85.
+- BY WAIT (MEASURED, the same script): the lead 325, nothing 225, another owner 142, not owed 50, Brandon 47, CONTRACT 4 8, UNKNOWN 7, the data 3, CONTRACT 3 0.
+- BUILD-55 AND BUILD-56 LAID FROM THE FILES (`work/manager/BUILD-55.md`, `work/manager/BUILD-56.md` on main 204ce03a, each read whole): the files' own words are quoted into 36 rows that stood; 5 rows are new (O1220 the lock of a Runner's ring, ruled after the sweep; O1221 three takes of effects ordered anew or allowed; O1222 the thaw of a Freeze shown; O1223 the mutation lines' effects inside a danger mark, no owner named; O1224 what the files keep for the lead itself). O1190 lists each point with its row.
+- PICK (the standing order: "one line each: owner; what; file and line; waits on"): a row that waited on a ruling the file gives moves to its owner or to not owed on the file's word alone, and says that whether the owner has that word is not known to me. Four rows moved so: O1154 (the corner with no attack, now J's own), O1151 (the white flash, three in a second with Flashing on, now F's own), O1136 (the Skylord's middle, now J2's own), O1167 (a Delete in an older build's page, now not owed). To undo: one line of the lead's and the row goes back under the lead.
+- BUILD-55 CHANGES BUILD-53 on a loop that throws: a plain plate and no write after the fault are built (O1168).
+- FAULT of rev 85's words, said in rev 86: its first paragraph counts O1219 among BUILD-53's new rows; it holds BUILD-54. Two rows of rev 85 (O1213, O1215) are set right by BUILD-55's point 8 (f).
+- STATED, read and not laid yet: BUILD-57 changes four things rev 86 lays from BUILD-55 and BUILD-56 (the lock of a Runner's ring is ruled; the breath is right and left alone; the plate stands on every screen; a body's ice is sorted with its body). Rev 87 lays them.
+- NOT DONE: the rows of BUILD-57, addenda 024 and 025 and update 25; the 16 reports of other owners that moved in the fetch of 12:42 PM MT, not read; the lead's mails to the manager on main, not read; no whole run on this rev (over rev 83's union it holds files of record and `work/OWED.md` alone). No new clone, no archive, no new worktree.
+
 ## OWED rev 85, PUSHED, not handed in: BUILD-53 and BUILD-54 laid from the files of main (Dec 4, 2026, 1:06 PM MT)
 
 - `agent/phase2-map` 0bc6490e384c40070f0bf1c64b2d0e308f6acb5e (OWED rev 85, written 1:01 PM MT, one commit over rev 84 ad524ddd98454e4b631580218258cc9edc73f167). Main at the push: 204ce03a791ecdf6fc3830205048a1d4bcc484a0 (MEASURED by `git ls-remote origin main` at 1:06 PM MT). No fetch and no mail since rev 84.
