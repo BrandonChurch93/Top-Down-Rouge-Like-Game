@@ -137,7 +137,7 @@
         }
       ],
       "whereLines": [
-        14
+        15
       ]
     },
     "B180": {
@@ -179,7 +179,7 @@
     "B314": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's lasting thing ends at its hazard's end, before the body does",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's lasting thing ends at the moment that ends it, before the body does",
       "line": 626,
       "plan": [
         {
@@ -207,23 +207,29 @@
     "B358": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's lasting thing ends at its hazard's end, before the body does",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's lasting thing ends at the moment that ends it, before the body does",
       "line": 670,
       "plan": [
         {
           "file": "game-plan/SOUND.md",
-          "line": 941,
-          "row": "B358"
+          "line": 942,
+          "row": "B359"
+        },
+        {
+          "file": "game-plan/SOUND.md",
+          "line": 1239,
+          "row": "B666"
         }
       ],
       "whereLines": [
-        11
+        11,
+        12
       ]
     },
     "B368": {
       "field": "loop",
       "file": "game-plan/sound/cues.tsv",
-      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's lasting thing ends at its hazard's end, before the body does",
+      "how": "the loop's starts (the sound triggers), each answered by its end: the boss's lasting thing ends at the end of its hazard, named by its kit card, before the body does",
       "line": 680,
       "plan": [
         {
@@ -233,7 +239,7 @@
         }
       ],
       "whereLines": [
-        12
+        13
       ]
     },
     "B384": {
@@ -325,7 +331,7 @@
         }
       ],
       "whereLines": [
-        13
+        14
       ]
     },
     "E027": {
@@ -533,7 +539,7 @@
         }
       ],
       "whereLines": [
-        15
+        16
       ]
     },
     "W043": {
@@ -561,7 +567,7 @@
         }
       ],
       "whereLines": [
-        16
+        17
       ]
     },
     "W058": {
@@ -577,7 +583,7 @@
         }
       ],
       "whereLines": [
-        17
+        18
       ]
     },
     "X007": {
@@ -593,7 +599,7 @@
         }
       ],
       "whereLines": [
-        18
+        19
       ]
     },
     "X008": {
@@ -609,7 +615,7 @@
         }
       ],
       "whereLines": [
-        19
+        20
       ]
     },
     "X009": {
@@ -625,7 +631,7 @@
         }
       ],
       "whereLines": [
-        20
+        21
       ]
     }
   },

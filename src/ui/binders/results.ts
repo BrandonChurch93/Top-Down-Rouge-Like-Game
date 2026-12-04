@@ -62,7 +62,9 @@ function bindResults(elements: LayoutElement[], state: State): void {
   const total = named(elements, 'total gold amount');
   if (total) { delete total.text; total.text_key = 'run.chest.gold'; total.vars = { amount: count(receipt?.total ?? end.bankedGold) }; }
   // Damage by weapon: the sample's rows are the places, the run's weapons fill them, the most damage first.
-  const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name));
+  // A place is the row itself, which holds its parts: its plate (`damage row plate <name>`) is named alike and is
+  // no place of its own (counted as one, every second weapon was handed to a plate and never shown).
+  const rows = [...each(elements)].filter((el) => /^damage row [^,]*$/.test(el.name) && kids(el).length > 0);
   const dealt = Object.entries(state.stats.damageByWeapon).sort((a, b) => b[1] - a[1] || (a[0] < b[0] ? -1 : 1));
   rows.forEach((row, i) => {
     const got = dealt[i];

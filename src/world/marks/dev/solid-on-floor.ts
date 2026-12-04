@@ -12,16 +12,12 @@
 // game is typed here and the command says it. The box is laid twice, level and askew; beside it stand the
 // tool's own footprints of the other shapes (a larger box, a circle, a ring, a wedge and a wedge with a
 // hole), sized by the box alone: they are cases of the painter and reach no picture of the game.
-// The parts are read as true shapes (tests/world/marks/raster.ts), nine places a pixel, in the order laid.
-// Written as on-floor.ts writes: `<out>.bin` (float32, four a pixel: the share of the floor let through and
-// the colour added) and `<out>.json`, which on-floor.py lays on a floor picture.
-import { writeFileSync } from 'node:fs';
+// The parts are read and written by lay-parts.ts (`<out>.bin`, `<out>.json`), which on-floor.py lays on a floor picture.
 import { it } from 'vitest';
 import type { WorldItem } from '../../../contracts/world';
-import { inPart, item, recorder, type Part } from '../../../../tests/world/marks/raster';
+import { item, recorder } from '../../../../tests/world/marks/raster';
 import { NEUTRAL_LOOK, SOLID_LOOK, warning } from '../paint';
-
-const SAMPLES = 3;
+import { writeAdds } from './lay-parts';
 
 it('lays the solid\'s bracket on every shape and writes what it adds to a floor', () => {
   const env = process.env;
@@ -55,55 +51,5 @@ it('lays the solid\'s bracket on every shape and writes what it adds to a floor'
   lay({ shape: 'sector', x, y, size: long * 1.4, angle: -Math.PI / 2, arc: 0.6 });
   [x, y] = row(4.1, 1.35);
   lay({ shape: 'sector', x, y, size: long * 1.7, size2: long * 0.9, angle: -Math.PI / 2, arc: 0.5 });
-  const data = new Float32Array(w * h * 4);
-  const rgb = parts.map((p) => [((p.colour >> 16) & 255) / 255, ((p.colour >> 8) & 255) / 255, (p.colour & 255) / 255] as const);
-  // The parts that can lie on a pixel: those whose own reach holds it.
-  const reachOf = (p: Part): number => Math.hypot(p.sx, p.sy);
-  const each = SAMPLES * SAMPLES;
-  for (let j = 0; j < h; j++) {
-    for (let i = 0; i < w; i++) {
-      const cx = (i + 0.5) / px;
-      const cy = (j + 0.5) / px;
-      const near: number[] = [];
-      for (let k = 0; k < parts.length; k++) if (Math.hypot(parts[k]!.x - cx, parts[k]!.y - cy) <= reachOf(parts[k]!) + 1 / px) near.push(k);
-      const at = (j * w + i) * 4;
-      if (near.length === 0) {
-        data[at] = 1;
-        continue;
-      }
-      let through = 0;
-      let red = 0;
-      let green = 0;
-      let blue = 0;
-      for (let sy = 0; sy < SAMPLES; sy++) {
-        for (let sx = 0; sx < SAMPLES; sx++) {
-          const px0 = (i + (sx + 0.5) / SAMPLES) / px;
-          const py0 = (j + (sy + 0.5) / SAMPLES) / px;
-          let T = 1;
-          let R = 0;
-          let G = 0;
-          let B = 0;
-          for (const k of near) {
-            const p = parts[k]!;
-            if (!inPart(p, px0, py0)) continue;
-            const c = rgb[k]!;
-            T *= 1 - p.alpha;
-            R = R * (1 - p.alpha) + c[0] * p.alpha;
-            G = G * (1 - p.alpha) + c[1] * p.alpha;
-            B = B * (1 - p.alpha) + c[2] * p.alpha;
-          }
-          through += T;
-          red += R;
-          green += G;
-          blue += B;
-        }
-      }
-      data[at] = through / each;
-      data[at + 1] = red / each;
-      data[at + 2] = green / each;
-      data[at + 3] = blue / each;
-    }
-  }
-  writeFileSync(`${out}.bin`, Buffer.from(data.buffer));
-  writeFileSync(`${out}.json`, JSON.stringify({ w, h, px, attack: `the look ${look}, box ${env.MARKS_BOX}`, t: 0, look: 'steady', lengthL: long, radiusL: r, parts: parts.length }));
+  writeAdds(parts, w, h, px, out, { attack: `the look ${look}, box ${env.MARKS_BOX}`, t: 0, look: 'steady', lengthL: long, radiusL: r });
 });
