@@ -134,8 +134,16 @@ export const CHEVRON = 'attack-entry chevron';
 /** The composed file whose marker gives the chevron's form when no fight's warning stands. */
 export const CHEVRON_SOURCE = { id: 'boss_warning', moment: 'warning_giant' } as const;
 const EVENTS: readonly unknown[] = ['stampede', 'ring'];
-/** True when an event's mark that carries chevrons stands in the state. */
-export const eventMarks = (state: State): boolean => state.hazards.some((h) => h.phase === 'tell' && EVENTS.includes(h.own['event']));
+/**
+ * True for a lane or a line of a boss or of a lord (game-plan/BALANCE-feel.md l.105: "Only bosses, lords, and
+ * authored cross-screen events ... can originate off screen, and every off-screen attack MUST paint an always-on
+ * HUD-safe attack-entry chevron"; l.127). The field read is the contract's Hazard.owner: 'boss' is the module
+ * that moves a boss and a lord alike (src/sim/contract/types.ts, Hazard; src/sim/boss/lords/frame.ts lays a
+ * lord's with the same word). A lane is a capsule or a box; a disc, a ring or a cone enters by no one line.
+ */
+const bossLane = (h: Hazard): h is Hazard & { shape: Extract<Hazard['shape'], { kind: 'capsule' | 'box' }> } => h.owner === 'boss' && (h.shape.kind === 'capsule' || h.shape.kind === 'box');
+/** True when a mark that may carry chevrons stands in the state: an event's, or a boss's or a lord's lane. */
+export const eventMarks = (state: State): boolean => state.hazards.some((h) => h.phase === 'tell' && (EVENTS.includes(h.own['event']) || bossLane(h)));
 const CHEVRON_PARTS = /backing|arrow/;
 const isChevronPart = (child: LayoutElement): boolean => CHEVRON_PARTS.test(child.name);
 
@@ -205,7 +213,7 @@ function laneEnds(shape: Extract<Hazard['shape'], { kind: 'capsule' | 'box' }>, 
   return [{ x: shape.x - way * shape.hx, y: shape.y - way * shape.hy }, { x: shape.x + way * shape.hx, y: shape.y + way * shape.hy }];
 }
 
-/** The chevrons of the event marks that stand in the state, as elements to lay over the HUD. */
+/** The chevrons of the event marks and of the bosses' and lords' lanes that stand in the state, as elements to lay over the HUD. */
 export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayout, stripShare?: number): LayoutElement[] {
   const view = state.view;
   // The border is laid from the HUD as it stands on the screen: the row's share is given in the field, where no
@@ -237,6 +245,17 @@ export function entryChevrons(form: LayoutElement, state: State, lay: WindowLayo
         if (along > 0 && Math.abs(across) < gapL / HALF) continue;
         add(pin);
       }
+    } else if (bossLane(h)) {
+      // A boss's or a lord's lane, for the whole of its tell: the one chevron where its middle line comes into
+      // the rectangle. The lane is run from its first end (a capsule's own; a box's as its half vector is given).
+      // PICK (BALANCE-feel.md l.127, "where any off-screen telegraphed lane enters the screen"; the lead's order
+      // of Dec 3, 2026, 8:49 PM MT, "whose origin lies off the screen"): off the screen is outside the view's
+      // own rectangle, so a lane begun on the screen under the HUD's inset has none. To undo: drop the one line.
+      const [from, to] = laneEnds(h.shape, num(h, 'dir'));
+      const HALF = 2;
+      if (Math.abs(from.x - view.x) <= view.w / HALF && Math.abs(from.y - view.y) <= view.h / HALF) continue;
+      const pin = entryOf(safe, from, to);
+      if (pin !== null) add(pin);
     }
   }
   return out;

@@ -2,6 +2,64 @@
 
 Newest on top. Times in Mountain Time. MEASURED = I ran it; STATED = someone told me; UNKNOWN = neither.
 
+## ELITES 19, the walls' clip on six marks (the contract's key); an elite's raw holds the land's factor (Dec 3, 2026, 10:21 PM MT), branch agent/elites, code rev 2d892090
+
+Holds main 36e6bd11, T36 landed (merge 1902f1e2); five code commits over it: 2a0f5308, c4eb8aa0, 8b890f7e, 527e4267, 2d892090. Main
+holds the contract's key (e7256452, the sector form 90b093df), the
+rider's reader (B WALLS CLIP) and the enemies' ENEMIES 25.
+
+MEASURED on 2d892090 itself (tree untouched for the run, niced, alone, started 9:57 PM MT):
+- `npm test` exit 0: 777 files passed, 0 failed; 11701 tests passed, 1 expected fail, 51 skipped, 9 todo
+  (11762); 1358.11 s. `tsc --noEmit` clean inside it. `npm run build` exit 0.
+- Quick list before the run (tests/sim/enemies, tests/sim/contract/clip.test.ts,
+  tests/sim/rider/walls-clip.test.ts, tests/sim/boss/elites-t0.test.ts, tests/engine-math.test.ts,
+  tests/no-clock.test.ts): 100 files, 1595 tests passed.
+
+WHAT IT HOLDS
+
+1. THE WALLS' CLIP (ENEMIES-elites.md l.20; the lead's rulings of Dec 3, 2026, 5:27, 5:31, 5:59 and 6:12 PM
+   MT; the manager's BUILD-36A, 6:07 PM MT). Six marks bear the contract's key `Hazard.clip: 'walls'`
+   (cards.ts `Mark.clip`, `Death.clip`; play.ts `lay` and `died` write it on the hazard). This hand writes
+   the key and builds no shape of its own for it: the rider's step and his way out read it, the scene cuts the
+   picture.
+   - Belly Belch's disk (l.188), shadowed from the Troll's feet;
+   - Chain-Snare Orbit's ring (l.452), from the Huntsman's boots; the Inward Chain Snap (l.457) says no clip
+     and bears none;
+   - Ashen Finality's ring (l.390), from where the Champion fell;
+   - Closing Rim Echo's ring (l.479), from the ring's own middle;
+   - the Bell-Arc (l.543), from the planted staff's place, the wedge's own origin (l.541);
+   - the veteran's wedge of the same staff (l.536; BUILD-36A, c), from the same place.
+   The five `waits` lines of these cards are gone; the Finality's says what is left of it (its skip on an
+   arena clear).
+   - tests/sim/enemies/elites/walls-clip.test.ts, 17 tests: (a) each mark bears the key, `clipStrays` is
+     false, the point it is shadowed from is where the plan lays it, and by the contract's `clippedAt` a place
+     it hurts is cut off behind a wall, not across the point, not behind a pillar, not on an open floor; (b)
+     with the rider's own module, each mark's hit lands on an open floor and behind a pillar and does not land
+     behind a wall; (c) every card of the 32 played once, plain and as a veteran: no other mark bears the key
+     and no key strays.
+   - Red first, MEASURED on the scratch the commits were cut on (Dec 3, 5:56 to 6:55 PM MT, not run again on
+     this sha): the 8 tests of the four round marks red before the four keys; the three tests of the arc and
+     the wedge and the 2 list tests red until the contract's sector form (90b093df) was under them.
+   - Red controls, MEASURED on 2d892090 before the whole run (walls-clip.test.ts with trims-marks.test.ts, 51
+     tests; each change made alone and put back, the tree clean after): the key off Belly Belch 5 red, off the
+     Orbit 5, off the Echo 3, off the Finality (play.ts `died`) 2, off the Bell-Arc 5, off the wedge 3; every
+     key off in play.ts (`lay` and `died`) 17 of 17 of walls-clip.test.ts red; a key put on a lash (a capsule)
+     2 red (it strays).
+
+2. AN ELITE'S RAW HOLDS THE LAND'S FACTOR (O737; the lead's word of 5:59 PM MT): no line of the hand moved
+   (it reads `host.raw`); tests/sim/enemies/elites/raw-land.test.ts plays a named elite in the real module on
+   the first level of the first land and of the first land whose `wave_dmg_land_mult` is not one: each hit it
+   warned holds its class's number times the level's steps times the land's factor. MEASURED red before the
+   enemies' ENEMIES 25 was under it (1 red: land 4 Heavy 24.2 against 27.83), green with it.
+
+PICKS: 68 in src/sim/enemies/elites (`rg -c PICK`: play.ts 42, cards.ts 25, reads.ts 1). None new.
+
+NOT DONE
+- The boxes in place of the stand-ins: on the lead's mail that the table reads right for every reader.
+- Ashen Finality's skip on an arena clear (l.390).
+- The lead's (c): an elite's own thing's rest seen by another body or a rule.
+- Fae Glamour's copy and its step (l.439 to l.441): a copy of a body, CONTRACT 3.
+
 ## ELITES 18, the lanes' STAND-IN named and their rectangle carried as a box for the paint; Mire Grasp's rings clamped (l.218); l.192 at rest (Dec 3, 2026, 5:58 PM MT), branch agent/elites, code rev 8dcf20b5
 
 Holds main fc03d98d (merge df01b1f8). Three code commits since ELITES 17 (d2383799): 9900ac72, 9a861e88, 8dcf20b5.
