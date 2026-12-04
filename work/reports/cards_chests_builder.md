@@ -2,6 +2,42 @@
 
 Newest on top. Every claim is MEASURED (run: command and number), STATED (read, not run) or UNKNOWN.
 
+## SIGNS A for T38: BUILD-37 7 (d) and 9 (b), the cards on the hook, three cards more (local). Dec 3, 2026, 11:24 PM MT
+Branch agent/signs-a. WHOLE RUN: see the line added under this head after the landed main is merged (rule 5 of the lead's 10:28 PM mail).
+
+### BUILD-37 7 (d), THE MAMMOTH'S RATTLE (the manager, 10:45 PM MT; HIS RULING, built red first)
+- The first part stands as built (the beat missed is the next crew beat, the next loop's first after a loop's last; once a loop by the loop the rattle fell in): no change.
+- THE SECOND IS TURNED: the beat a silenced crew misses now PASSES, as a silent beat. 20cb885a the two tests alone, red (MEASURED 11:10 PM MT: 2 failed, 23 passed); 3290c470 the mend in src/sim/boss/warlord-la5.ts (MEASURED 11:14 PM MT: 25 of 25; tsc clean; tests/sim/boss and tests/sound 154 files, 2,735 pass, 0 fail, 11:17 PM MT).
+- What a silent beat is: a beat of its own name (`PLATFORM_CREW_SILENT`, not the card's), no mark, the Bolt line's time as its tell (the first loop's longer tell with it, as a thrown beat), one step of strike, the crew's recovery; so no Bolt line, no throw said (B236 is keyed to the card's name), no rattle window (`hit` reads the card's name), and the loop is tick for tick the loop of a Mammoth never rattled (MEASURED by the test, both forms).
+- PICK (the ruling's "the loop keeps its length"; LA5-frostpeak-pass.md l.137 names the window, not the throw's tick): as long TO THE TICK as a thrown beat, whose least strike is one step; written as the whole thousandths of a second in a step (a step is not a whole thousandth at sim_step_hz, and 1 / stepHz rounds up to two steps: MEASURED, a mutant of the test).
+- Mutants by hand (MEASURED 11:15 PM MT), 9 of 9 caught: the silent name as the card's; strike 0; strike 1 / stepHz; tell 0; recovery 0; the old answer (no beat); the silence not cleared; the lines not cleared.
+- O52's second row of the T37 table (the missed beat's window does not pass, 18f341bb) is overturned by this.
+
+### BUILD-37 9 (b), THE GREAT ROC and a map's wall: the takeoff's line
+- NO: the takeoff (src/sim/boss/skylord-la4.ts) cannot set him past a wall. It moves him nowhere: its beat names no place (no `under`, no `guardsTo`, not `instead`), and the file never writes his place. MEASURED (e47dd7de, tests/sim/boss/skylord-la4.test.ts, 24 of 24, 11:23 PM MT): through the role his middle stands tick for tick where the cry left it through the whole takeoff and the Stall, a wall of the map a hair beyond his body or none, bucked or whole.
+- The cone's root (his chest) is on a bearing with greatroc.gust_clear_L clear of the first wall, a map's wall among them (STATED: chestAt, toFirstWall; MEASURED by the test of T35 at l.257).
+- Where he stands when the cry ends, and where he hangs aloft, is the role's: src/sim/boss/skylord.ts, OWNER J2.
+- Not yet done (J, 10:21 PM MT): the takeoff moves to the joint `last` call, `next` recovery once cardOf in stoodFor (agent/boss-37 89a39c5d) is on main.
+
+### The cards on J2's hook (not on agent/signs-a; J2 hands them)
+| Branch | Sha | What | Label |
+|---|---|---|---|
+| agent/signs-a-cards | 8b9546f53021fbaa75f97e78151c7aa15a240cfb | main 36e6bd11 + the four cards; one tsc stop mended (a reader of Hazard.shape takes AnyShape) | MEASURED tsc clean, 10:32 PM MT |
+| agent/signs-a-told | cb15fb010c109489aced6ad87a4f3ba0cdf0642e | J2's 030d306a + `told: true` on the acid pool and the bloom's cloud; six tests turned; owed.json by the sound's own tool (B094 falls) | MEASURED 11:05 to 11:09 PM MT: tests/sim/boss + owed.test.ts 158 files, 2,909 pass; 2 red that are red on 030d306a itself (beats.test.ts B643 of runner-la2.ts; marksman-la8.test.ts l.499) |
+| agent/signs-a-told | 09d35ac88aba9cdbe96f1c921a26eb2b57c4843d | J2's c0ea47e6 (fast-forwarded) + `lands: true` on the pool's ring (J2's ask of 11:16 PM MT): the fan's lock counts the ring in its one check | MEASURED 11:18 to 11:22 PM MT: marksman-la3.test.ts 11 red before, 25 of 25 after; tests/sim/boss + tests/sound 166 files, 2,991 pass, 1 red (beats.test.ts B643, red on c0ea47e6 itself) |
+agent/signs-a-told is a branch over J2's tree, made for J2's ask; it is not merged into a branch of mine that is handed in.
+
+### Three cards more, LOCAL (never pushed: they read DV31's twelve names, which are not on main)
+| Card | File | Sha (local) | MEASURED |
+|---|---|---|---|
+| Ice-Spike Box-In (LA5) | bombardier-la5.ts | 319943db | 19 tests pass, mutants caught |
+| Chain Blast (LA4) | bombardier-la4.ts | 53a1128d | 20 tests pass, tsc clean, 11 generic mutants of 11 and the hand mutants caught |
+| Wall-Shatter Ricochet (LA5) | marksman-la5.ts | d935889c | 17 tests pass, tsc clean, 13 generic mutants (3 lived, mended by tests or removal), hand mutants caught |
+They run over a scratch stand-in of the data's twelve names (never committed). When DV31 is on main: the stand-in dropped, the three commits picked onto a branch of main alone, tests, sha to J2 and the lead.
+PICKS (in the files, with the card's line). Chain Blast: the husk's hold is its stunUntil; a husk caught again keeps its clock; a ring taken off kills the helper with no pop; a husk the knight fells still bursts. Wall-Shatter Ricochet: an arrow that hit the knight strikes no wall; a spent shard flies no more; a shard is not stopped by the boss.
+WAITS (asked of J2 for after hook 2): Ground with marks that share one hit (`group`) and a mark that flies its line (the Ricochet writes `group` and `shape` on its own hazards meanwhile); `staggers` asked during the kit's own blasted stand (a husk's burst under him then cannot flip him).
+STILL TO BUILD: Sun-Mirror Flank (marksman-la4.ts). `ended` and `drops` (J2's doors after hook 2).
+
 ## SIGNS A, after the hand-in: the one number MEASURED (4.24 L, not 4.25), cards rev 2. Dec 3, 2026, 10:27 PM MT
 Report alone; the code handed in for T37 is 727547d6 (head 0dede66c) and is not changed.
 
