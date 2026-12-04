@@ -3,7 +3,7 @@
 import { goldRunnerTimesS, landMult, minuteRows, views } from '../../data/index';
 import type { MinuteRow, SettingName } from '../../data/index';
 import type { DataId, EnemyForm, LevelData, SimData } from '../contract/index';
-import { eliteSlotBodies, mapShapes, walledLevel } from './plan';
+import { eliteSlotBodies } from './plan';
 
 /** Seconds in a minute: a unit of time, not a number of the game. */
 const S_PER_MIN = 60;
@@ -66,18 +66,15 @@ export function goldRunner(data: SimData, level: LevelData): { name: string; id:
 }
 
 /**
- * The level of a land on which its gold runner holds his lesson's beat, or null (the manager's reading,
- * BUILD-40 point 3 and the lead's word (b) of Dec 4, 2026, 12:18 AM MT: "No gold runner where the level has
- * walls ... The walls' rev takes his first level (6) from him in each of his lands"; "the beat at his first
- * gold time on the first level that sends him"): the first level, from the one on which the roster first
- * meets him, whose map lays no wall (./plan.ts, walledLevel). Null for a land with no Plunderer, and for one
- * whose every level from his first is walled.
+ * The level of a land on which its gold runner holds his lesson's beat, or null for a land with no Plunderer
+ * (ENEMIES-behaviours.md l.648, "Crow Sweep on LA1 level 5 and Plunderer on its first levels use their first
+ * eligible formation or gold-event time"): the level on which the roster first meets him. The gates ride
+ * with him (the lead's order of Dec 4, 2026, 12:18 AM MT, the gate's rev: "beat back on level 6"), so a
+ * level with walls sends him as any other.
  */
 export function goldLessonLevel(data: SimData, landCode: string): number | null {
   const land = data.tables.rosters.find((l) => l.code === landCode);
-  const met = land?.bodies.find((b) => b.fields['Behaviour']?.raw === 'Plunderer')?.fields['First met']?.level;
-  if (met === undefined) return null;
-  return mapShapes().map((r) => r.level).filter((n) => n >= met && !walledLevel(n)).sort((a, b) => a - b)[0] ?? null;
+  return land?.bodies.find((b) => b.fields['Behaviour']?.raw === 'Plunderer')?.fields['First met']?.level ?? null;
 }
 
 /** The roles first met on this very level, in roster order (the level's first-meeting entry). */

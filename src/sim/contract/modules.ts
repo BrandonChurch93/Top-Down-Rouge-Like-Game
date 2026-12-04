@@ -14,7 +14,7 @@ import type { SimData } from './data';
 import type { SimEventBody } from './events';
 import type { InputEvent } from './inputs';
 import type { PlanDraw, RuleStream } from './streams';
-import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
+import type { AnyShape, Barrier, CheckpointWhy, ChestSource, DamageClass, DataId, EndRoute, Enemy, EnemyForm, FieldGate, GroundChest, Json, RiderCarry, RiseSource, Solid, SolidShape, State, Tick, Vec } from './types';
 
 /** What every function of a module is given beside the state. */
 export interface Ctx {
@@ -405,6 +405,14 @@ export interface FieldModule {
    * farther out than the window reaches (an elite on its way back), a rider's look ahead.
    */
   solidsNear?(state: State, ctx: Ctx, pos: Vec, reach: number): Solid[];
+  /**
+   * The gate's rev (the lead's order of Dec 4, 2026, 12:18 AM MT; BALANCE-feel.md l.307): the escape gates
+   * of the level whose middle lies within `reach` L of `pos`, in the field's authoring order (FieldGate of
+   * types.ts says what the field owes of each). None on an Open Field. Pure: it reads the level and the
+   * place, writes nothing and draws nothing, and gives the same list for the same ask. Absent = a field
+   * that lays no gate; a reader asks through gatesNear of ground.ts and never by the module's own files.
+   */
+  gatesNear?(state: State, ctx: Ctx, pos: Vec, reach: number): readonly FieldGate[];
   /**
    * Contract 2 (B's frame), for whoever puts a thing on the ground (a chest's drop, an event's place, a
    * spawn, the field's own breakables and pickups): the place nearest to `pos` where a circle of `radius`
