@@ -17,6 +17,8 @@ Labels: MEASURED (run here, the command beside it), STATED (read in a file named
 | --- | --- |
 | `npm run art` | every `assets-src/<part>/part.json` into `public/assets/<pack>/` |
 | `npm run art -- --check` | writes nothing; exit 0 only when all the lines of "The check" hold |
+| `node pipeline/art/items.mjs --report` | writes nothing; a line an item icon: its size, its bytes, what the rule cleared in its box |
+| `python3 pipeline/art/items_proof.py` | the proof sheet of the item icons as they ship, under `assets-src/items/proof/` (no part of the game) |
 | `npm run art -- --src <dir> --out <dir>` | other folders (the test part goes to `out/work/pack-test/`) |
 | `npm run art -- --format png` | sheets as PNG by Node alone (no Python); the game loads either |
 | `node pipeline/art/test-part/make.mjs` | draws the test part's PNGs anew by code |
@@ -297,6 +299,27 @@ NOT DONE, and not mine: every replay of `replays/` is of the data set before DV1
 
 STILL UNKNOWN: the load time on a phone and on a graphics card. No machine here can answer it: the cloud machines draw in software (kit/shared/PERPLEXITY-FACTS.md, as `tools/browser.mjs` says), so the times of the format's measure are software times.
 
+## The single pictures: the item icons (OWED O798)
+
+Not a pack. A screen places an item's icon by its name, one picture at a time, so the 54 are single files: `public/assets/items/<id>.webp`, the address a screen's layout names as `art/cache/<id>.webp` (the binding is the screens' own rev). `npm run art` writes them after the packs, by `pipeline/art/items.mjs`, from `assets-src/items/recipe.json` and the 31 originals of `assets-src/items/original/` (byte copies of the reference rounds' pictures under `references/drafts/`); `npm run art -- --check` holds the folder to both. The folder's `pack.json` names its packer by a word (`items`), so the pack leaves it alone, and it has the shape `npm run marks` reads (`sheets[]` the files, `frames{}` each traced to its original). The recipe and the rule of the cut: `assets-src/items/RECIPE.md`.
+
+ALL 54 ARE WORKING PICKS, NOT APPROVED (the lead's yes of Dec 3, 2026, 6:48 PM MT, condition (a)); the recipe, `pack.json` and the rows of `ASSETS.md` say so. Nothing is repainted: a plain crop, a neighbour's paint cleared by the planning's own rule only.
+
+MEASURED on WORLD 15 (`npm run art`; `node pipeline/art/items.mjs --report`):
+
+| What | Number |
+| --- | --- |
+| files, bytes | 54, 3,386,868 (the largest 111,964; the pack.json beside them is no picture) |
+| picture memory if all 54 are held at once | 35,410,816 bytes; this is the worst case and the ledger's row (`pipeline/PICTURE-MEMORY.tsv`, group `base`) until the screens' hold is measured |
+| the ledger's peak with them | 237.5 MB of the plan's 300 MB (WORLD 14: 202.0 MB) |
+| THE FIRST LOAD | unchanged, 2,915,755 bytes: no file of `public/assets/items/` is asked for by `install()` or by any code yet |
+| long side | at most 432 px: 41 scaled down, 13 as cut (their source is smaller) |
+| the time of `npm run art` | 86 s with them (17 s are theirs) |
+
+The word of cost mailed on Dec 3, 2026, 6:45 PM MT named 35,196,544 bytes: that trial cut each icon to its paint. The files are cut to the planning's box (or are the whole picture) with no trim, so that a layout's box holds an icon as the composed screens do; that is 214,272 bytes more.
+
+What a layout draws (MEASURED over the 10,419 places where a layout of `src/ui/layouts` names an item; `tests/world/sheets/items.test.ts` holds it): the longest side drawn is 351 px on the computer, 430 px on the iPad, 429.7 px on the upright phone, 414 px on the sideways phone; no file that was scaled down is drawn larger than it is. Three files that are as large as their source are drawn above it somewhere: `rune_stones` (315 by 351; 1.20 times), `pyre_nova` (365 by 358; 1.18 times), `fireball` (338 by 356; 1.07 times). The source holds no more pixels.
+
 ## PICKS
 
 | Pick | Rests on |
@@ -313,6 +336,8 @@ STILL UNKNOWN: the load time on a phone and on a graphics card. No machine here 
 | A pack's painters stand in the register only while its textures stand | the scene builder's rulings 6 and 8 |
 | `npm run art` needs Python with Pillow; the check and the tests do not | kit/PROGRESS.md l.211, l.264 |
 | The source's size: 4 times the wide window (320 px a L) | work/SAMPLE-MAP.md l.216 (D7) |
+| The item icons are single files of at most 432 px, never a sheet | the lead's yes of Dec 3, 2026, 6:48 PM MT (O798, questions 2 and 3); the largest a layout draws: 430 px (`tests/world/sheets/items.test.ts`) |
+| The item icons are lossy WebP of quality 90, method 4, the alpha whole | research/round7/compose/art/artlib.py l.68 (the planning's own cache); `assets-src/items/recipe.json`, `quality.pick` |
 
 ## The test part and the proof
 

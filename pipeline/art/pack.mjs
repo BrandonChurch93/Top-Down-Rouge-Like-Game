@@ -14,6 +14,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { decodePng, encodePng } from './lib/png.mjs';
 import { alphaBox, alphaCentre, blank, cleanAlpha, clearHidden, crop, cutByAlpha, place, resize, shelves } from './lib/image.mjs';
 import { encodeWebp, encodeWebpLossy, webpEncoder } from './lib/webp.mjs';
+import { ITEMS, buildItems, checkItems, writeItems } from './items.mjs';
 
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** The largest side of a sheet (game-plan/STORES.md l.175: sprite sheets are 4096 px a side at most). */
@@ -448,12 +449,18 @@ function main() {
     for (const n of r.notes) console.warn(`pack --check: NOTE ${n}`);
     for (const f of r.faults) console.error(`pack --check: ${f}`);
     console.log(`pack --check: ${r.parts} parts, ${r.packs} packs, ${r.sheets} sheets, ${r.frames} frames, ${r.bytes} bytes: ${r.faults.length ? `${r.faults.length} faults` : 'whole'}`);
-    process.exit(r.faults.length ? 1 : 0);
+    // the single pictures (pipeline/art/items.mjs) are the game's own folder's: held with the game's list
+    const it = list !== null ? checkItems() : { faults: [], files: 0, bytes: 0 };
+    for (const f of it.faults) console.error(`pack --check: ${f}`);
+    if (list !== null) console.log(`pack --check: ${ITEMS.out}: ${it.files} single pictures, ${it.bytes} bytes: ${it.faults.length ? `${it.faults.length} faults` : 'whole'}`);
+    process.exit(r.faults.length || it.faults.length ? 1 : 0);
   }
   if (format === 'webp' && !webpEncoder().ok) { console.error(`pack: ${webpEncoder().why}. The sheets are lossless WebP (PACK.md); --format png writes PNG with Node alone.`); process.exit(2); }
   const r = buildAll({ src, format });
   for (const w of r.warnings) console.warn(`pack: ${w}`);
   r.faults.push(...foreign(out, r.packs.keys()));
+  const items = list !== null ? buildItems() : null;
+  if (items) r.faults.push(...items.faults);
   if (r.faults.length) { for (const f of r.faults) console.error(`pack: ${f}`); console.error(`pack: ${r.faults.length} faults; nothing was written`); process.exit(1); }
   writeAll(out, r.packs);
   if (list !== null) writeFileSync(list, listText(r.packs.keys()));
@@ -463,6 +470,10 @@ function main() {
     console.log(`pack: ${name}: ${Object.keys(json.frames).length} frames, ${json.sheets.length} sheets, ${json.sheets.reduce((n, s) => n + s.bytes, 0)} bytes in files, ${json.memoryBytes} bytes of picture memory once loaded`);
   }
   if (!r.packs.size) console.log('pack: no part.json was found; nothing to pack');
+  if (items) {
+    writeItems(join(out, ITEMS.folder), items);
+    console.log(`pack: ${ITEMS.out}: ${items.facts.length} single pictures of at most ${items.json.maxPx} px, ${items.facts.reduce((n, f) => n + f.bytes, 0)} bytes in files, ${items.json.memoryBytes} bytes of picture memory if all are held at once (${items.json.status})`);
+  }
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) main();

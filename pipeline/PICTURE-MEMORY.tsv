@@ -4,6 +4,60 @@
 # danger line	300 MB
 group	file	width_px	height_px	bytes_loaded
 base	assets/common/common-0.webp	2048	1780	14581760
+base	assets/items/blight_curse.webp	354	432	611712
+base	assets/items/cathedral_of_dawn.webp	432	432	746496
+base	assets/items/censer.webp	326	414	539856
+base	assets/items/cinder_hatchets.webp	432	418	722304
+base	assets/items/comet_flail.webp	432	432	746496
+base	assets/items/evolved_aegis_of_the_last_keep.webp	432	432	746496
+base	assets/items/evolved_bow_of_the_long_winter.webp	432	432	746496
+base	assets/items/evolved_crimson_oath.webp	432	432	746496
+base	assets/items/evolved_doom_bell.webp	432	432	746496
+base	assets/items/evolved_drowned_fen.webp	432	432	746496
+base	assets/items/evolved_eye_of_dawn.webp	432	432	746496
+base	assets/items/evolved_hellfire_barrage.webp	432	432	746496
+base	assets/items/evolved_horn_of_the_long_winter.webp	432	432	746496
+base	assets/items/evolved_maw_of_the_pit.webp	432	432	746496
+base	assets/items/evolved_morning_star_of_ruin.webp	432	432	746496
+base	assets/items/evolved_pestilence.webp	432	432	746496
+base	assets/items/evolved_pyre_of_kings.webp	432	432	746496
+base	assets/items/evolved_storm_eagles.webp	432	432	746496
+base	assets/items/evolved_sunderlance.webp	432	432	746496
+base	assets/items/evolved_thurible_of_judgement.webp	432	432	746496
+base	assets/items/evolved_wildfire_volley.webp	432	432	746496
+base	assets/items/evolved_winters_crescent.webp	432	432	746496
+base	assets/items/evolved_wyrd_stones.webp	432	432	746496
+base	assets/items/fireball.webp	338	356	481312
+base	assets/items/frost_horn.webp	368	432	635904
+base	assets/items/frostfire_maelstrom.webp	432	432	746496
+base	assets/items/greatsword.webp	320	432	552960
+base	assets/items/iron_bulwark.webp	307	432	530496
+base	assets/items/iron_snares.webp	423	393	664956
+base	assets/items/knight_lance.webp	320	432	552960
+base	assets/items/longbow.webp	228	432	393984
+base	assets/items/plague_mire.webp	432	361	623808
+base	assets/items/pyre_nova.webp	365	358	522680
+base	assets/items/relic_barding.webp	416	404	672256
+base	assets/items/relic_fletching.webp	414	397	657432
+base	assets/items/relic_gamblers_bones.webp	406	372	604128
+base	assets/items/relic_gilded_spurs.webp	432	317	547776
+base	assets/items/relic_grimoire.webp	432	395	682560
+base	assets/items/relic_hourglass.webp	245	429	420420
+base	assets/items/relic_lodestone.webp	418	381	637032
+base	assets/items/relic_quiver.webp	428	432	739584
+base	assets/items/relic_reliquary.webp	186	432	321408
+base	assets/items/relic_scholars_crown.webp	432	310	535680
+base	assets/items/relic_trolls_heart.webp	402	417	670536
+base	assets/items/relic_whetstone.webp	432	365	630720
+base	assets/items/rime_glaive.webp	432	394	680832
+base	assets/items/rune_stones.webp	315	351	442260
+base	assets/items/saints_ray.webp	386	394	608336
+base	assets/items/spiked_flail.webp	339	432	585792
+base	assets/items/storm_falcons.webp	428	432	739584
+base	assets/items/stormward_snares.webp	432	432	746496
+base	assets/items/the_wild_hunt.webp	432	432	746496
+base	assets/items/thunder_bell.webp	317	383	485644
+base	assets/items/unbroken_charge.webp	432	432	746496
 LA1	assets/la1/la1-0.webp	4096	4056	66453504
 LA1	assets/la1/la1-1.webp	1094	1094	4787344
 base	assets/ui/kit/badge.gold.png	652	72	187776
@@ -180,7 +234,7 @@ base	assets/ui/kit/tooltip.webp	759	314	953304
 base	assets/ui/kit/well.art.chosen.png	564	540	1218240
 base	assets/ui/kit/well.art.locked.png	564	540	1218240
 base	assets/ui/kit/well.art.png	564	540	1218240
-# sum	base	175 files	130.8 MB
+# sum	base	229 files	166.2 MB
 # sum	LA1	2 files	71.2 MB
 # sum	LA2	0 files	0.0 MB
 # sum	LA3	0 files	0.0 MB
@@ -189,4 +243,4 @@ base	assets/ui/kit/well.art.png	564	540	1218240
 # sum	LA6	0 files	0.0 MB
 # sum	LA7	0 files	0.0 MB
 # sum	LA8	0 files	0.0 MB
-# peak	the base and LA1	202.0 MB	of 300 MB
+# peak	the base and LA1	237.5 MB	of 300 MB
