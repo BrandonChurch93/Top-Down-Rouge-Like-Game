@@ -2,7 +2,7 @@
 
 Claims are MEASURED (the command and the number), STATED (read, not run) or UNKNOWN. Times are Mountain Time, read from the clock.
 
-## Rev E: the ride no longer pauses itself at its first drawing; MOUNT WON's opener; the edge marker takes a lane laid as a box; Defeat's stand-in ground; the whole run on 457240b0 (main fc03d98d, rev D2 under it). Dec 3, 2026, 6:32 PM MT
+## Rev E: the ride no longer pauses itself at its first drawing; MOUNT WON's opener; the edge marker takes a lane laid as a box; Defeat's stand-in ground; the whole run on 457240b0 (main fc03d98d, rev D2 under it). Dec 3, 2026, 6:31 PM MT
 
 Rev: the commit that adds this section, on `agent/screens`. Its code is 457240b02a37d5fdfeb7eebe892f2dbdb91ab900 (rev D2's 24455e05 merged under it: main fc03d98d, rev D c22f118b, G3's 3a740353). The tip adds this section alone.
 
