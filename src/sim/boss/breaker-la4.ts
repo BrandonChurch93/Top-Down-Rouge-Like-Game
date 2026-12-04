@@ -26,6 +26,7 @@
 import { atan2, cos, hypot, sin } from '../../core/math';
 import { addHazard } from '../contract/index';
 import type { BossFight, Ctx, DamageClass, Enemy, Shape, State, Tick, Vec } from '../contract/index';
+import { sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import { rad } from './kit';
 import { laySignOwn, signOwn } from './role';
@@ -183,10 +184,13 @@ export function venomSpray(): BreakerSignature {
       },
       // The lines keep their own time, a Freeze or none: they fire when the fill is whole and end after
       // `scorpion.spray_strike_s`.
-      tick(state, _ctx, fight) {
+      tick(state, ctx, fight, boss) {
         const own = sprayOwn(fight);
         if (own.lines.length === 0) return;
         const tick = state.clock.tick;
+        // "release or travel of Venom Spray" (the cue B166, game-plan/sound/cues.tsv): the tick the fill is
+        // whole and the lines fire.
+        if (tick === own.liveAt) sayMoment(ctx, boss, 'B166');
         for (const id of own.lines) {
           const h = state.hazards.find((x) => x.id === id);
           if (!h || h.phase === 'spent') continue;
@@ -207,6 +211,9 @@ export function venomSpray(): BreakerSignature {
         if (now.attack !== SMASH || !own.pinned || own.wrench || own.lines.length === 0) return null;
         if (!threatens(ctx, { x: own.x, y: own.y }, boss, linesOf(state, own), state.rider.pos)) return null;
         own.wrench = true;
+        // "the earned opening of Venom Spray (the rider threaded a wedge): the tail tears free and the body
+        // drops, start of the 2.0 s open hold" (the cue B650).
+        sayMoment(ctx, boss, 'B650');
         return { totalS: ctx.data.number('scorpion.spray_open_s') };
       },
       // The Smash's recovery is over: the stinger is free.

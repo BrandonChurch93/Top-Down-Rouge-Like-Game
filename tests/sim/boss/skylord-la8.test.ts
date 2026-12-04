@@ -255,6 +255,65 @@ describe('Keep the Head, Happens (LA8 l.142)', () => {
     expect(keep(f).reached).toBe(head.id);
   });
 
+  // Found by the roles' M9 (tests/sim/boss/m9-roles.test.ts) on Dec 3, 2026: the head falls where the knight
+  // stood, and he stands nearer the ring wall than the Seraph's body can. Told to come to the head's own
+  // place, the role never arrived there (the ring holds its body) and the fight hung in the reach.
+  it('a head that fell by the ring wall, nearer it than the Seraph\'s body can stand: it comes down at the nearest place the ring lets it stand, hovers open seraph.reach_open_s and fights on', () => {
+    const f = seraph();
+    const ring = f.fight.ring!;
+    const m = mid(f);
+    // The knight against the wall, off every diameter: his own body's radius inside it.
+    const w = onWall(f, 1 / 2);
+    const share = (ring.r - n(f, 'rider_body_radius_L')) / ring.r;
+    const head = dropped(f, { x: m.x + (w.x - m.x) * share, y: m.y + (w.y - m.y) * share });
+    const most = ring.r - f.body.radius;
+    // The premise: the head lies where the Seraph's body cannot stand.
+    expect(far(head, m)).toBeGreaterThan(most);
+    rideTo(f, beside(f, head, n(f, 'seraph.guard_range_L') / 2));
+    until(f, () => own(f).phase !== 'flight', 'the rest after the Head Drop ends');
+    expect(own(f).phase).toBe('beat');
+    until(f, () => f.fight.open, 'it has come down to the head');
+    // Its place: its own radius inside the wall, on the line from the ring's middle to the head.
+    expect(far(f.body.pos, m)).toBeCloseTo(most, 9);
+    expect(far(f.body.pos, head)).toBeCloseTo(far(head, m) - most, 9);
+    expect(own(f).air).toBe('ground');
+    const open = until(f, () => !f.fight.open, 'the reach is over');
+    expect(open).toBe(f.ctx.ticks(n(f, 'seraph.reach_open_s')));
+    expect(keep(f).reached).toBe(head.id);
+    // It fights on: the Swoop is told, and the head lies where it fell.
+    untilPhase(f, 'tell', 'swoop');
+    expect(own(f).blocks.map((b) => ({ id: b.id, x: b.x, y: b.y }))).toEqual([{ id: head.id, x: head.x, y: head.y }]);
+  });
+
+  // The role's own stand brings a place beyond the wall inside it too (beat.ts, standAt: the seam's law for
+  // every signature), so the test above is green on either cure. This one asks the signature itself, with
+  // no role between: it is red when this file gives the head's own place there, whatever the seam does.
+  it('the place the signature gives the role for that reach is one the Seraph\'s body can stand on: asked at its own seam, it is the nearest such place to the head', () => {
+    const f = seraph();
+    const ring = f.fight.ring!;
+    const m = mid(f);
+    const w = onWall(f, 1 / 2);
+    const share = (ring.r - n(f, 'rider_body_radius_L')) / ring.r;
+    const head = dropped(f, { x: m.x + (w.x - m.x) * share, y: m.y + (w.y - m.y) * share });
+    const most = ring.r - f.body.radius;
+    expect(far(head, m)).toBeGreaterThan(most);
+    rideTo(f, beside(f, head, n(f, 'seraph.guard_range_L') / 2));
+    const given = keepTheHead().seams.before!(f.state, f.ctx, f.fight, f.body, 'swoop');
+    if (!given || !('at' in given) || !given.at) throw new Error('the signature gave no stand with a place');
+    expect(given.openS).toBe(n(f, 'seraph.reach_open_s'));
+    // Its own radius inside the wall, on the line from the ring's middle to the head: no nearer place holds it.
+    expect(far(given.at, m)).toBeCloseTo(most, 9);
+    expect(far(given.at, head)).toBeCloseTo(far(head, m) - most, 9);
+    // A head the body can stand on is reached at its own place, as before.
+    const g = seraph();
+    const inner = dropped(g);
+    expect(far(inner, mid(g))).toBeLessThanOrEqual(g.fight.ring!.r - g.body.radius);
+    rideTo(g, beside(g, inner, n(g, 'seraph.guard_range_L') / 2));
+    const plainly = keepTheHead().seams.before!(g.state, g.ctx, g.fight, g.body, 'swoop');
+    if (!plainly || !('at' in plainly) || !plainly.at) throw new Error('the signature gave no stand with a place');
+    expect(plainly.at).toEqual({ x: inner.x, y: inner.y });
+  });
+
   it('after the reach it fights on: the Swoop is told with its full tell, on its diameter, and the head lies on', () => {
     const p = plain();
     rideTo(p, offLanes(p));

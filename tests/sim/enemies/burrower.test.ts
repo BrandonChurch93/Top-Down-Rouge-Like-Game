@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { CLOCKWISE } from '../../../src/sim/contract/index';
 import type { Enemy, Hazard, Vec } from '../../../src/sim/contract/index';
 import { burrower, digging, eruptCap, secondSite, underground } from '../../../src/sim/enemies/burrower';
+import type { Laid } from '../../../src/sim/enemies/frame';
 import { keysOf } from '../../../src/sim/enemies/hand';
 import { classOf, num } from '../../../src/sim/enemies/reads';
 import { makeHandBed } from './handbed';
@@ -168,6 +169,61 @@ describe('Erupt, Burrower', () => {
     expect(e.onScreenTick).toBe(state.clock.tick);
     expect(e.onScreenTick).toBeGreaterThan(born);
     expect(k.cds[0]).toBe(state.clock.tick + ctx.ticks(num(ERUPT, 'digCooldown_s')));
+    expect(bed.touches).toEqual([]);
+  });
+
+  // BUILD-31 item 7 (e) (the manager, Dec 3, 2026, 12:23 PM MT; ENEMIES-behaviours.md l.466, "If no place
+  // open when travel ends, pop up harmlessly with arrival grace rather than wait invulnerable").
+  it('asks the land\'s place when its travel ends, with the strip it would lay, and not as the dig begins', () => {
+    const { bed, e } = bedWith('regular');
+    const { state, ctx } = bed;
+    const asked: { tick: number; dug: boolean; under: boolean; laid: Laid[] }[] = [];
+    bed.host.place = (b, laid) => {
+      asked.push({ tick: state.clock.tick, dug: digging(b), under: underground(b), laid: laid ? [...laid()] : [] });
+      return true;
+    };
+    bed.step();
+    expect(digging(e)).toBe(true);
+    let below = 0;
+    expect(bed.until(() => {
+      if (underground(e)) below += 1;
+      return keysOf(e).st === 'tell';
+    })).toBe(true);
+    expect(below).toBeGreaterThan(0);
+    const ring = bed.hazardsOf(e)[0]!;
+    // Once, on the tick the travel ended and the tell began, the body still under the soil as it asked.
+    expect(asked.map((a) => [a.tick, a.dug, a.under])).toEqual([[state.clock.tick, false, true]]);
+    expect(asked[0]!.laid).toEqual([{ shape: ring.shape, from: ring.liveAt, to: ring.endAt }]);
+    expect(ring.liveAt - state.clock.tick).toBe(ctx.ticks(num(ERUPT, 'tell_s')));
+  });
+
+  it('pops up harmlessly, with a new arrival grace, when no place is open as its travel ends', () => {
+    const { bed, e } = bedWith('regular');
+    const { state, ctx } = bed;
+    const k = keysOf(e);
+    const sample = { ...state.rider.pos };
+    let asked = 0;
+    let open = true;
+    bed.host.place = () => {
+      asked += 1;
+      return open;
+    };
+    bed.step();
+    expect([digging(e), asked]).toEqual([true, 0]);
+    // The place goes while the body is under the soil: it had none from its dig to keep.
+    expect(bed.until(() => underground(e))).toBe(true);
+    open = false;
+    const born = e.onScreenTick;
+    expect(bed.until(() => !underground(e))).toBe(true);
+    expect(asked).toBe(1);
+    // Where its travel ended, clear of the rider who stands there still (l.462, "outside rider overlap").
+    expect(e.pos.x).toBeCloseTo(sample.x - e.radius - ctx.data.number('rider_body_radius_L'));
+    expect(e.pos.y).toBe(sample.y);
+    expect([k.st, k.hz, e.targetable, state.hazards.length]).toEqual(['move', -1, true, 0]);
+    expect(e.onScreenTick).toBe(state.clock.tick);
+    expect(e.onScreenTick).toBeGreaterThan(born);
+    expect(k.cds[0]).toBe(state.clock.tick + ctx.ticks(num(ERUPT, 'digCooldown_s')));
+    expect(bed.seen.size).toBe(0);
     expect(bed.touches).toEqual([]);
   });
 
@@ -352,6 +408,33 @@ describe('Double Break, elite Burrower', () => {
     bed.step(recEnd - state.clock.tick);
     expect([keysOf(e).st, digging(e)]).toEqual(['move', false]);
     expect(keysOf(e).cds[0]).toBe(recEnd + ctx.ticks(num(DOUBLE, 'digCooldown_s')));
+  });
+
+  it('asks one place for both breaks: as the first travel ends, and never for the second', () => {
+    const { bed, e } = bedWith('elite');
+    const { state, ctx } = bed;
+    const places: { tick: number; nth: unknown }[] = [];
+    const rooms: number[] = [];
+    bed.host.place = (b) => {
+      places.push({ tick: state.clock.tick, nth: (b.ai['burrower'] as { nth: number }).nth });
+      return true;
+    };
+    bed.host.room = () => {
+      rooms.push(state.clock.tick);
+      return true;
+    };
+    const first = toTell(bed, e);
+    const told = state.clock.tick;
+    expect(places).toEqual([{ tick: told, nth: 0 }]);
+    expect(rooms).toEqual([]);
+    const seam = { ...e.pos };
+    bed.rider({ x: seam.x, y: seam.y + num(DOUBLE, 'range_L') / 2 });
+    bed.step(first.endAt + ctx.ticks(num(DOUBLE, 'recovery_s')) - state.clock.tick);
+    expect(digging(e)).toBe(true);
+    expect(bed.until(() => keysOf(e).st === 'tell')).toBe(true);
+    // The second strip asks its way out alone (l.477, "Reserve one place across both").
+    expect(places).toEqual([{ tick: told, nth: 0 }]);
+    expect(rooms).toEqual([state.clock.tick]);
   });
 
   it('keeps its place under the cap through its second dig, and pops up harmlessly where the second site is lost', () => {

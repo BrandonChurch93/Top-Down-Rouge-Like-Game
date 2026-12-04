@@ -83,8 +83,10 @@ describe('the register of the kit (R5)', () => {
     expect(Object.keys(register.parts)).toEqual(['ok']);
     expect(faults.length).toBe(Object.keys(bad.parts).length + 1);
     expect(register.fonts.display).toBeUndefined();
-    // A state that names no part of the register draws the part itself.
-    expect(rowOf(register, piece('ok', 1, ON))?.name).toBe('ok');
+    // A state that names no part of the register draws no picture: the stand-in face, not the part's own picture (another state's).
+    expect(rowOf(register, piece('ok', 1, ON))).toBeNull();
+    expect(lay(register, piece('ok', 1, ON), { x: 0, y: 0, width: 1, height: 1 })).toEqual({ kind: 'stand_in' });
+    expect(rowOf(register, piece('ok', 1))?.name).toBe('ok');
   });
 
   it('names every picture by an address of the site itself', () => {
@@ -135,11 +137,27 @@ describe('how a part is laid in its box (R5), in the four windows', () => {
 
     it(`${family}: a state with a picture of its own is drawn by that one`, () => {
       const on = lay(MADE_UP, piece(FRAME, pt, ON), BOX);
-      const other = lay(MADE_UP, piece(FRAME, pt, NONE), BOX);
-      if (on.kind !== 'slices' || other.kind !== 'slices') throw new Error('stand-in');
+      if (on.kind !== 'slices') throw new Error('stand-in');
       expect(on.part).toBe(FRAME_ON);
       expect(on.address).toBe(addressOf(RAW.parts[FRAME_ON].file));
-      expect(other.part).toBe(FRAME);
+    });
+
+    it(`${family}: a state of the styles with no picture of its own is drawn by the part's own picture; any other state by the stand-in face, never by another state's picture`, () => {
+      // The lead's ruling of Dec 3, 2026, 1:31 PM MT (rowOf's stand-in face). The states of the styles are read by name.
+      const styled = Object.entries(styles.states).filter(([name, row]) => !name.startsWith('_') && typeof row === 'object').map(([name]) => name);
+      expect(styled.length).toBeGreaterThan(0);
+      expect(styled).not.toContain(NONE);
+      expect(styled).not.toContain(ON);
+      for (const state of styled) {
+        const own = lay(MADE_UP, piece(FRAME, pt, state), BOX);
+        expect(own.kind === 'slices' ? own.part : own.kind, state).toBe(FRAME);
+        expect(rowOf(MADE_UP, piece(FRAME, pt, state))?.name, state).toBe(FRAME);
+      }
+      expect(lay(MADE_UP, piece(FRAME, pt, NONE), BOX)).toEqual({ kind: 'stand_in' });
+      expect(rowOf(MADE_UP, piece(FRAME, pt, NONE))).toBeNull();
+      // RED CONTROL: with no state asked the same part is drawn by its own picture.
+      const plain = lay(MADE_UP, piece(FRAME, pt), BOX);
+      expect(plain.kind === 'slices' ? plain.part : plain.kind).toBe(FRAME);
     });
   }
 

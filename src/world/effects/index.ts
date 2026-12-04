@@ -4,11 +4,12 @@
 // its stand-ins (`level.weapon.spark`, `level.guard.spark`, `level.burst`, `level.ring`).
 //
 // The rows of the seam they answer (src/scenes/level/model.ts, onEvent): kind `spark`, look '' for a weapon's
-// hit and 'guard' for a hit a guard halved; kind `burst`, the look being the dead body's form; kind `ring`,
+// hit, 'guard' for a hit a guard halved and 'smite' for a hit that took the Smite bonus (R76); kind `burst`, the look being the dead body's form; kind `ring`,
 // the look one of rings.ts' RING_LOOKS (a hit on the rider is the marks' painter's).
 import * as world from '../index';
 import type { WorldKind, WorldPainter, WorldSink } from '../../contracts/world';
-import { proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import { enemyAttackNumber, proseNumber, settingFlag, settingNumber, settingNumbers } from '../../data/index';
+import type { EnemyAttackCard } from '../../data/index';
 import { settingWord } from '../../data/settings';
 import { ticksOf } from '../../sim/contract/ticks';
 import { KEEP } from '../floors/look';
@@ -17,11 +18,14 @@ import { BELL_PART_SETTING, BULWARK_PART_SETTING, CENSER, CENSER_PART_SETTING, C
 import type { DeathFacts, EffectSettings, FrameBook } from './steel';
 import { RINGS_PART_SETTING, RING_LOOKS, ringLight } from './rings';
 import type { RingLook } from './rings';
+import { SMITE, smiteSpark } from './smite';
 import { ARROW_PART_SETTING, FLAIL_PART_SETTING, LANCE_PART_SETTING, SUNDER_PART_SETTING, arrowFlight, flailBall, lanceThrust, sunderBurst } from './starters';
 import { bigDeathSpray as steelBigSpray, guardSpark, hitSpark, PART, steelDeath } from './steel';
 import { WINGS, mutationShapeLines, sporePuff, stormSparks, trailFire } from './mutations';
 import { STATUS_KIND, STATUS_LOOKS, statusMark } from './status';
 import type { StatusFacts, StatusLook } from './status';
+import { hookSwing } from './swing';
+import type { HookLook, SwingFacts } from './swing';
 import { shapeLines } from './weapons';
 import type { ShapeFacts, ShapeLine } from './weapons';
 
@@ -135,6 +139,11 @@ export function curseLifeTicks(): number {
 }
 export function cursePainter(book: FrameBook): WorldPainter {
   return curseVine(book, effects, settingNumber(CURSE_PART_SETTING));
+}
+
+/** The painter of the spark of a hit that took the Smite bonus (the scene's look `smite`), over a frame book. */
+export function smiteSparkPainter(book: FrameBook): WorldPainter {
+  return smiteSpark(book, effects, paintedForL());
 }
 
 /** The painter of one of the field's small lights (a gem or a pickup taken, a chest dropped, a heal, a level, a revive) over a frame book. */
@@ -283,6 +292,30 @@ export function statusPainter(look: StatusLook, book: FrameBook): WorldPainter {
   return statusMark(look, book, statusFacts());
 }
 
+/** The card whose strike `hookSwing` draws: the heading the rules write in a body's act (src/data/views.ts, EnemyAttackCard). */
+export const HOOK_CARD: EnemyAttackCard = 'Hook, Swarmer';
+/** Half a turn in degrees: a unit of angle, not a number of the game. */
+const HALF_TURN_DEG = 180;
+
+/**
+ * The numbers of the data a regular's swing needs (swing.ts): the Hook's reach and its cone by the card's
+ * own measures (game-plan/ENEMIES-behaviours.md l.84: "0.75 L reach, 55-degree full Cone"; `reach_L` and
+ * `cone_deg` of the view enemyAttacks, read by name), the arc and the radius the Greatsword's piece was bent
+ * for, and the share a body the rider cannot hit now is drawn at.
+ */
+export function swingFacts(): SwingFacts {
+  const hook = { reachL: enemyAttackNumber(HOOK_CARD, 'reach_L'), halfAngle: (enemyAttackNumber(HOOK_CARD, 'cone_deg') * Math.PI) / HALF_TURN_DEG / 2 };
+  return { card: (heading) => (heading === HOOK_CARD ? hook : null), pieceArcDeg: wingArcDeg(), pieceRadiusL: swingPaintedForL(), untargetableShare: statusFacts().untargetableShare };
+}
+/**
+ * The painter of a regular's Hook over a frame book (kit/REQUESTS.md R72). `installEffects()` does not name
+ * it: the scene lists no `swing` yet, and nothing of it lands before the lead has ruled on its sheet. The dev
+ * page lays it after the body's own painter, with the facts the seam will carry.
+ */
+export function hookSwingPainter(book: FrameBook, look?: HookLook): WorldPainter {
+  return look ? hookSwing(book, swingFacts(), look) : hookSwing(book, swingFacts());
+}
+
 /** The painter of the scene's `trace`: nothing (see `installEffects`). */
 export const noTrace: WorldPainter = () => undefined;
 
@@ -293,8 +326,8 @@ interface Sheets {
   ANY?: string;
 }
 
-/** The lines of a death and of the two sparks. */
-export const DEATH_AND_HIT_LINES = 3;
+/** The lines of a death and of the three sparks (a hit, a hit a guard halved, a hit that took the Smite bonus). */
+export const DEATH_AND_HIT_LINES = 4;
 
 /**
  * Name the painters. Answers how many lines were named: 0 while the register has no `paint`, and nothing is
@@ -307,6 +340,11 @@ export function installEffects(register: Sheets = world as Sheets): number {
   paint(PACK, 'burst', any, any, steelDeath(frameInfo, effects, paintedForL(), deathFacts()));
   paint(PACK, 'spark', '', any, hitSpark(frameInfo, effects, paintedForL()));
   paint(PACK, 'spark', GUARD, any, guardSpark(frameInfo, effects, paintedForL()));
+  // The spark of a hit that took the Smite bonus (kit/REQUESTS.md R76; game-plan/GAME-PLAN-systems.md l.177
+  // "a short burst of rays at the hit"): in place of the plain spark, by the lead's ruling of Dec 3, 2026,
+  // 1:52 PM MT. The look is the scene's from SCENE 29 rev 8 on; on a tree before it no spark carries it and
+  // the line answers nothing.
+  paint(PACK, 'spark', SMITE, any, smiteSpark(frameInfo, effects, paintedForL()));
   // The knight's weapons, each on the shapes the rules lay for it (R24): in every form.
   // and what his mutations leave on the ground and in the air (kit/03-METHOD.md l.103), on their shapes.
   const lines = [...weaponLines(frameInfo), ...mutationLines(frameInfo)];

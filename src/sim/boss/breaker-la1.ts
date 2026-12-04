@@ -20,6 +20,7 @@
 // Every number is read by its name from src/data/. No number of the game is typed here.
 import { atan2 } from '../../core/math';
 import type { BossFight, Json } from '../contract/index';
+import { sayMoment } from './beats';
 import type { BreakerSignature } from './breaker';
 import { rad } from './kit';
 
@@ -32,6 +33,8 @@ export type WrongFootOwn = {
   faceSet: boolean;
   /** The turns of the last ticks, one a tick, no more than the window holds. */
   turns: number[];
+  /** The turn since its last shuffle step, in radians, one way less the other; counted anew with each watch. */
+  stepped: number;
   /** True once it tripped in this loop: at most once a loop. */
   tripped: boolean;
 };
@@ -69,7 +72,7 @@ export function wrongFoot(): BreakerSignature {
       // The contract's own word for it (types.ts, BossFight.pose).
       poses: { earned: 'wrongFoot' },
       begin(_state, _ctx, fight) {
-        const own: WrongFootOwn = { face: 0, faceSet: false, turns: [], tripped: false };
+        const own: WrongFootOwn = { face: 0, faceSet: false, turns: [], stepped: 0, tripped: false };
         fight.own[WRONG_FOOT_KEY] = own as unknown as Json;
       },
       // The swing from the locked aim of an attack is not counted (the PICK below): the watch starts anew.
@@ -92,10 +95,24 @@ export function wrongFoot(): BreakerSignature {
           own.face = bearing;
           own.faceSet = true;
           own.turns = [];
+          own.stepped = 0;
           return null;
         }
-        own.turns.push(wrap(bearing - own.face));
+        const turn = wrap(bearing - own.face);
+        own.turns.push(turn);
         own.face = bearing;
+        // "It turns to face the rider on heavy shuffle steps, one step for every 30 degrees" (l.37); the cue
+        // B016 (game-plan/sound/cues.tsv): "each turn step ... at rest or in a recovery that is not open",
+        // which are the ticks the frame asks this seam on.
+        // PICK (l.37 names the 30 degrees and not how a turn back counts): a step is said each time the turn
+        // since the last step, one way less the other as the trip's own turn is counted, reaches
+        // `ogre.turn_step_deg`. To undo: count both ways.
+        const stride = rad(ctx.data.number('ogre.turn_step_deg'));
+        own.stepped += turn;
+        while (Math.abs(own.stepped) >= stride) {
+          own.stepped -= Math.sign(own.stepped) * stride;
+          sayMoment(ctx, boss, 'B016');
+        }
         const window = ctx.ticks(ctx.data.number('ogre.wrongfoot_window_s'));
         while (own.turns.length > window) own.turns.shift();
         if (own.tripped) return null;
@@ -107,6 +124,8 @@ export function wrongFoot(): BreakerSignature {
         own.tripped = true;
         own.faceSet = false;
         own.turns = [];
+        // The stumble (the cue B017, "signature or counter moment: Wrong Foot"): the tick the boots cross.
+        sayMoment(ctx, boss, 'B017');
         return { openS: ctx.data.number('ogre.wrongfoot_open_s') };
       },
     },

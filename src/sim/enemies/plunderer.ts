@@ -95,8 +95,10 @@ export function fleeWay(view: State['view'], pos: Vec, rider: Vec, held: boolean
 }
 
 export const plunderer: Hand = {
-  // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36).
-  planted: (e: Enemy): boolean => keysOf(e).st === 'tell',
+  // The body stays planted for the tell of its close strike or its shot (ENEMIES-behaviours.md l.36), and
+  // for the strike (l.496, "feet anchor stays until Recovery"; the manager's BUILD-31, item 7 (f): no push in a pose
+  // written planted). The Recovery takes the class's push.
+  planted: (e: Enemy): boolean => keysOf(e).st === 'tell' || keysOf(e).st === 'strike',
 
   // The card under way, for the module's copy into Enemy.act (contract 3, E15).
   card: (): string => KICK,

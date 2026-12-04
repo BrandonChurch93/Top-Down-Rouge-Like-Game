@@ -3,11 +3,11 @@ import { planTable, proseNumber, settingNumber, settingNumbers } from '../../../
 import { ZOOM_NONE, addHazard, ticksOf, viewOf } from '../../../src/sim/contract/index';
 import type { DamageClass, SimEvent } from '../../../src/sim/contract/index';
 import { PHASE_1_BODIES, capScene, demoScene, placeBody } from '../../../src/scenes/level/dev/demo-state';
-import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, HAZARD_SHAPES, ITEM_KINDS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
+import { BOSS_HIT_FORMS, ENEMY_FORMS, FLAG, HAZARD_SHAPES, ITEM_KINDS, ENTRY_MARK_LOOK, WARNING_ENTRY, SPARK_GUARD, SPARK_LOOKS, SPARK_SMITE, damageNumbersWord, gemTiers, hitFlashMostPerS, hitFlashS, isBigHit, pickupSize, riderHitShakeL, riderRadius, shakeNumbers } from '../../../src/scenes/level/kinds';
 import type { DrawItem, HitFacts, ItemKind } from '../../../src/scenes/level/kinds';
 import { SceneModel } from '../../../src/scenes/level/model';
-import { LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
-import { rowOf } from '../../../src/scenes/level/table';
+import { COLOUR, LIFE_S, healthBarTop } from '../../../src/scenes/level/standin-style';
+import { DRAW_TABLE, rowOf, standInCases } from '../../../src/scenes/level/table';
 import { PHASE_1_WINDOWS, aspectOf, copy, madeRun, recorder } from './run';
 
 const ALPHAS = [0, 0.25, 0.5, 1];
@@ -62,7 +62,8 @@ describe('the model of a level\'s scene', () => {
     const model = new SceneModel();
     for (let i = 0; i < 3; i++) model.tick(run.dev.state, run.step());
     const state = run.dev.state;
-    const at = (alpha: number): Map<string, DrawItem> => new Map(copy(model.list(state, alpha)).map((it) => [`${it.kind}:${it.id}`, it]));
+    // By kind and id; a body's status marks by their look too (a body may carry more than one).
+    const at = (alpha: number): Map<string, DrawItem> => new Map(copy(model.list(state, alpha)).map((it) => [it.kind === 'status' ? `${it.kind}:${it.id}:${it.look}` : `${it.kind}:${it.id}`, it]));
     const zero = at(0);
     const zeroCam = { ...model.camera };
     const one = at(1);
@@ -217,7 +218,22 @@ describe('the model of a level\'s scene', () => {
     const list = copy(model.list(dev.state, 0));
     expect(list.find((it) => it.kind === 'enemy' && it.id === plain.id)!.flags & FLAG.flash).toBe(FLAG.flash);
     expect(list.filter((it) => it.kind === 'trace' || it.kind === 'spark').map((it) => it.kind)).toEqual(['trace', 'spark']);
-    expect(list.find((it) => it.kind === 'spark')!.look).not.toBe(SPARK_GUARD);
+    expect(list.find((it) => it.kind === 'spark')!.look).toBe('');
+    expect(SPARK_LOOKS).toEqual(['', SPARK_GUARD, SPARK_SMITE]);
+
+    // A hit that took the Smite bonus (kit/REQUESTS.md R76): the Smite's spark, with the body's flash as at
+    // every hit; the event's word alone says it (absent and false are no, the RED CONTROL above and here).
+    const sparkOf = (over: Partial<Extract<SimEvent, { type: 'enemyHit' }>>): DrawItem => {
+      const m = new SceneModel();
+      m.tick(dev.state, [{ type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, pos: { ...plain.pos }, ...over }]);
+      return copy(m.list(dev.state, 0)).find((it) => it.kind === 'spark')!;
+    };
+    expect(sparkOf({ smite: false }).look).toBe('');
+    expect(sparkOf({ crit: true }).look).toBe('');
+    expect(sparkOf({ smite: true }).look).toBe(SPARK_SMITE);
+    expect(sparkOf({ smite: true, crit: true }).look).toBe(SPARK_SMITE);
+    // A Smite's hit that a guard halved shows the guard's spark (kinds.ts, SPARK_SMITE, the PICK).
+    expect(sparkOf({ smite: true, guarded: true }).look).toBe(SPARK_GUARD);
 
     // A hit a guard halved: the shield's spark, and no flash of the body (ENEMIES-behaviours.md l.163).
     const guardedHit: SimEvent = { type: 'enemyHit', tick, id: plain.id, weapon, amount, crit: false, guarded: true, pos: { ...plain.pos } };
@@ -230,6 +246,17 @@ describe('the model of a level\'s scene', () => {
     // The two sparks are two pictures: the shield's has a ring, the plain one has none.
     const shapes = (it: DrawItem): string[] => { const out: string[] = []; rowOf(it.kind).parts(it, { add: (shape) => { out.push(shape); } }); return out; };
     expect(shapes(guardList.find((it) => it.kind === 'spark')!)).not.toEqual(shapes(list.find((it) => it.kind === 'spark')!));
+    // The Smite's stand-in is a third picture: the plain cross and an upright cross over it, in another colour.
+    const colours = (it: DrawItem): number[] => { const out: number[] = []; rowOf(it.kind).parts(it, { add: (_shape, _x, _y, _sx, _sy, _rot, colour) => { out.push(colour); } }); return out; };
+    const smiteSpark = sparkOf({ smite: true });
+    expect(shapes(smiteSpark).length).toBe(shapes(list.find((it) => it.kind === 'spark')!).length * 2);
+    expect(new Set(colours(smiteSpark))).toEqual(new Set([COLOUR.sparkSmite]));
+    expect(colours(list.find((it) => it.kind === 'spark')!)).not.toContain(COLOUR.sparkSmite);
+    // Each look of a spark stands under one stand-in: the guard's under its own, the plain one and the Smite's
+    // under the weapon's (the Smite's has no line of its own in the list).
+    const [ofWeapon, ofGuard] = DRAW_TABLE.spark.standIns;
+    expect(DRAW_TABLE.spark.standIns.length).toBe(new Set(SPARK_LOOKS.map((look) => look === SPARK_GUARD)).size);
+    expect(SPARK_LOOKS.map((look) => [...standInCases()].filter(([, cases]) => cases.some(([kind, l]) => kind === 'spark' && l === look)).map(([id]) => id))).toEqual(SPARK_LOOKS.map((look) => [look === SPARK_GUARD ? ofGuard : ofWeapon]));
   });
 
   it('runs a tell from the tick the hazard was first seen to the tick it strikes', () => {
