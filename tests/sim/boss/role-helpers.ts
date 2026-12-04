@@ -9,8 +9,9 @@
 // The test's frame is a second reading of what the real one does, written apart from it: the way-out check
 // by trying places round the rider (the ring wall its only solid, as main's), the damage of a class from the
 // settings, a helper as the stub of the enemies puts it. No number of the game is typed here.
+import { expect } from 'vitest';
 import { levels, rosters } from '../../../src/data/index';
-import { addEnemy, makeFixture, stubModules } from '../../../src/sim/contract/index';
+import { addEnemy, makeFixture, shapeBox, stubModules } from '../../../src/sim/contract/index';
 import type { AnyShape, BossFight, DamageClass, Enemy, Fixture, Hazard, LevelId, Modules, Shape, SimEvent, SpawnRequest, Vec } from '../../../src/sim/contract/index';
 import { ownOf } from '../../../src/sim/boss/role';
 import { mayLand, wordsBegin, wordsLanded } from '../../../src/sim/rider/words';
@@ -245,6 +246,62 @@ export const HEALTH = 1000;
 /** The role's bag, as every role shapes its loop. */
 export function loopOf(f: RoleFixture): LoopOwn {
   return ownOf<LoopOwn>(f.fight, f.role.key);
+}
+
+/**
+ * The card's lane of a hazard, as a line with its half width: its two ends are the card's two ends. From the
+ * box in its mark where it carries one (a lane's card: the card's rectangle for the paint, BUILD-36 1 (e));
+ * else from the STAND-IN that is told (role.ts, bandOn: a capsule drawn in at both ends by its radius, so
+ * its two rims are the line's two ends; a Bolt's track carries no box, rulings/LR490.md l.45).
+ * A test that asks where a card's lane starts and ends reads it here, not off the told capsule's middles.
+ */
+export function cardLane(h: Hazard): { kind: 'capsule'; x0: number; y0: number; x1: number; y1: number; r: number } {
+  const m = h.mark?.shape;
+  if (m && m.kind === 'box') return { kind: 'capsule', x0: m.x - m.hx, y0: m.y - m.hy, x1: m.x + m.hx, y1: m.y + m.hy, r: m.w };
+  const s = h.shape;
+  if (s.kind !== 'capsule') throw new Error(`cardLane: the hazard ${h.id} is told as a ${s.kind}`);
+  const length = Math.sqrt((s.x1 - s.x0) * (s.x1 - s.x0) + (s.y1 - s.y0) * (s.y1 - s.y0));
+  if (!(length > 0)) throw new Error(`cardLane: the hazard ${h.id} is told as a point, no line to read`);
+  const ux = (s.x1 - s.x0) / length;
+  const uy = (s.y1 - s.y0) / length;
+  return { kind: 'capsule', x0: s.x0 - ux * s.r, y0: s.y0 - uy * s.r, x1: s.x1 + ux * s.r, y1: s.y1 + uy * s.r, r: s.r };
+}
+
+type LaneOf = ReturnType<typeof cardLane>;
+/** The box a lane's hazard carries in its mark for the paint: the card's rectangle, corners square (BUILD-36 1 (e)). */
+export function boxOfLane(lane: LaneOf) {
+  const box = shapeBox(lane.x0, lane.y0, lane.x1, lane.y1, lane.r);
+  // To nine places: the lane is read back from a box, so its sums are made twice.
+  const near = (v: number) => expect.closeTo(v, 9) as unknown as number;
+  return { kind: 'box' as const, x: near(box.x), y: near(box.y), hx: near(box.hx), hy: near(box.hy), w: near(box.w) };
+}
+/**
+ * The STAND-IN that is told of a whole lane (the lead's ruling of the box readers' table): a capsule as wide
+ * as the lane, drawn in at both ends by its radius so it reaches past neither end of the card.
+ */
+export function toldOfLane(lane: LaneOf): LaneOf {
+  const length = Math.sqrt((lane.x1 - lane.x0) * (lane.x1 - lane.x0) + (lane.y1 - lane.y0) * (lane.y1 - lane.y0));
+  const ux = (lane.x1 - lane.x0) / length;
+  const uy = (lane.y1 - lane.y0) / length;
+  return { kind: 'capsule', x0: lane.x0 + ux * lane.r, y0: lane.y0 + uy * lane.r, x1: lane.x1 - ux * lane.r, y1: lane.y1 - uy * lane.r, r: lane.r };
+}
+/** Whether two capsules are the same to nine places (a shape built twice by different sums). */
+export function sameCapsule(a: AnyShape, b: LaneOf): boolean {
+  if (a.kind !== 'capsule') return false;
+  const near = (x: number, y: number) => Math.abs(x - y) < 1e-9;
+  return near(a.x0, b.x0) && near(a.y0, b.y0) && near(a.x1, b.x1) && near(a.y1, b.y1) && near(a.r, b.r);
+}
+/** How far along a lane's way, from its start, a shape reaches: its back and its front (a capsule, either way it lies). */
+export function reachAlong(lane: LaneOf, s: AnyShape): { back: number; front: number; aside: number } {
+  if (s.kind !== 'capsule') throw new Error(`reachAlong: a ${s.kind}`);
+  const length = Math.sqrt((lane.x1 - lane.x0) * (lane.x1 - lane.x0) + (lane.y1 - lane.y0) * (lane.y1 - lane.y0));
+  const ux = (lane.x1 - lane.x0) / length;
+  const uy = (lane.y1 - lane.y0) / length;
+  const a0 = (s.x0 - lane.x0) * ux + (s.y0 - lane.y0) * uy;
+  const a1 = (s.x1 - lane.x0) * ux + (s.y1 - lane.y0) * uy;
+  const b0 = -(s.x0 - lane.x0) * uy + (s.y0 - lane.y0) * ux;
+  const b1 = -(s.x1 - lane.x0) * uy + (s.y1 - lane.y0) * ux;
+  return { back: Math.min(a0, a1) - s.r, front: Math.max(a0, a1) + s.r, aside: Math.max(Math.abs(b0), Math.abs(b1)) + s.r };
 }
 
 /** One world tick as the role sees it: the clock moves on and the frame calls its move. */

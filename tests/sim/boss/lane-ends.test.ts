@@ -216,6 +216,8 @@ describe('BUILD-36: nothing of a lane hurts beyond its card\'s rectangle', () =>
     let beyond = -Infinity;
     let intoAisle = -Infinity;
     let deepest = 0;
+    let points = 0;
+    let onFloor = -Infinity;
     // Long enough for many loops: a limit of the test, no number of the game.
     for (let t = 0; t < 9000; t++) {
       tick(f);
@@ -230,7 +232,14 @@ describe('BUILD-36: nothing of a lane hurts beyond its card\'s rectangle', () =>
           const dy = p.y - ring.y;
           // Across the march, from the ring's middle (to the march's left or right alike: the distance from the gap's middle counts).
           const across = dx * u.y - dy * u.x;
-          beyond = Math.max(beyond, Math.sqrt(dx * dx + dy * dy) + s.r - ring.r);
+          const out = Math.sqrt(dx * dx + dy * dy) + s.r - ring.r;
+          // A side with no floor between the aisle's edge and the wall on this tick is a point without
+          // size, at or beyond the wall: it lies on no floor and covers none (warlord.ts, rowOf).
+          if (s.r > 0) beyond = Math.max(beyond, out);
+          else {
+            points += 1;
+            onFloor = Math.max(onFloor, -out);
+          }
           intoAisle = Math.max(intoAisle, f.kit.muster.gapL / 2 - (Math.abs(across - own.gap) - s.r));
         }
         deepest = Math.max(deepest, 2 * s.r);
@@ -238,6 +247,7 @@ describe('BUILD-36: nothing of a lane hurts beyond its card\'s rectangle', () =>
     }
     expect(live).toBeGreaterThan(0);
     expect(beyond).toBeLessThanOrEqual(NEAR);
+    if (points > 0) expect(onFloor).toBeLessThanOrEqual(NEAR);
     expect(intoAisle).toBeLessThanOrEqual(NEAR);
     // Mid ring the row is as deep as the card says, and nowhere deeper.
     expect(deepest).toBeCloseTo(f.kit.muster.deepL, 9);

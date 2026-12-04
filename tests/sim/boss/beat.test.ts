@@ -14,7 +14,7 @@ import { skylord, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Lane, SkylordSeams } from '../../../src/sim/boss/skylord';
 import { CLAPPER, warlord, warlordOwn } from '../../../src/sim/boss/warlord';
 import type { WarlordSeams } from '../../../src/sim/boss/warlord';
-import { NEAR, events, fightOf, rawOfClass, rideTo, roleFixture, sharedClock, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { NEAR, boxOfLane, cardLane, events, fightOf, rawOfClass, rideTo, roleFixture, sameCapsule, sharedClock, standing, tick, ticks, toldOfLane, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture;
@@ -890,8 +890,12 @@ describe('the Skylord\'s own seams', () => {
     expect(asked).toEqual(['swoop 1']);
     expect(own(f).lane).toEqual(across);
     expect(own(f).aim).toBeCloseTo(0, 12);
-    const mark = standing(f)[0]!.shape;
-    expect(mark).toMatchObject({ kind: 'capsule', x0: across.x0, y0: across.y0, x1: across.x1, y1: across.y1 });
+    // The answer's lane is the card's lane of the hazard, end to end: the box in its mark for the paint, and
+    // what is told the STAND-IN inside its two ends (the lead's ruling of the box readers' table, BUILD-36).
+    const dive = standing(f)[0]!;
+    const half = cardLane(dive).r;
+    expect(dive.mark!.shape).toEqual(boxOfLane({ kind: 'capsule', x0: across.x0, y0: across.y0, x1: across.x1, y1: across.y1, r: half }));
+    expect(sameCapsule(dive.shape, toldOfLane({ kind: 'capsule', x0: across.x0, y0: across.y0, x1: across.x1, y1: across.y1, r: half }))).toBe(true);
     untilPhase(f, 'tell', 'cross');
     expect(asked.slice(-2)).toEqual(['cross 1', 'cross 2']);
     expect(own(f).lane).toEqual(across);

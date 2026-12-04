@@ -12,7 +12,7 @@ import type { Bounds, Enemy, Hazard, Shape, Solid, Vec } from '../../../src/sim/
 import type { Ground } from '../../../src/sim/boss/beat';
 import { bombardier, bombardierOwn } from '../../../src/sim/boss/bombardier';
 import type { BombardierAttack, BombardierKit, BombardierSeams, Burst, Keg } from '../../../src/sim/boss/bombardier';
-import { at, fightOf, hazardById, HEALTH, inside, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { at, boxOfLane, fightOf, hazardById, HEALTH, inside, NEAR, phaseLog, rawOfClass, rideTo, roleFixture, standing, tick, ticks, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<BombardierKit>;
@@ -440,6 +440,9 @@ describe('Bo2 Fuse Roll (l.383 to l.392)', () => {
     expect(inside(mark, at(s.from, s.aim, -NEAR))).toBe(false);
     expect(inside(mark, at(s.end, s.aim, -NEAR))).toBe(true);
     expect(inside(mark, at(s.end, s.aim, NEAR))).toBe(false);
+    // The card's rectangle rides in the hazard's mark as a box for the paint (BUILD-36 1 (e)): from the
+    // lane's start to its end, the card's width; what is told above is the STAND-IN inside it.
+    expect(lane.mark).toEqual({ kind: 'lane', shape: boxOfLane({ kind: 'capsule', x0: s.from.x, y0: s.from.y, x1: s.end.x, y1: s.end.y, r: wide / 2 }), from: f.state.clock.tick });
     expect(lane).toMatchObject({ attack: kitCard('Bo2').name, class: 'Hit', phase: 'tell', once: false, raw: rawOfClass(f, 'Hit') });
     expect(lane.liveAt - f.state.clock.tick).toBe(tell);
     expect(lane.endAt - lane.liveAt).toBe(travel);
@@ -474,10 +477,14 @@ describe('Bo2 Fuse Roll (l.383 to l.392)', () => {
       const band = lane.shape;
       expect(inside(band, at(s.from, s.aim, front - NEAR))).toBe(true);
       expect(inside(band, at(s.from, s.aim, front + NEAR))).toBe(false);
-      expect(inside(band, at(s.from, s.aim, front - lead + NEAR))).toBe(true);
-      expect(inside(band, at(s.from, s.aim, front - lead - NEAR))).toBe(false);
-      expect(inside(band, at(at(s.from, s.aim, front - lead / 2), s.aim + Math.PI / 2, wide / 2 - NEAR))).toBe(true);
-      expect(inside(band, at(at(s.from, s.aim, front - lead / 2), s.aim + Math.PI / 2, wide / 2 + NEAR))).toBe(false);
+      // On the roll's first ticks, while the front has gone less than the band's depth, the band is cut at
+      // the lane's start: nothing of it hurts behind the card's near end (the lead's ruling of BUILD-36, 1).
+      const back = Math.max(0, front - lead);
+      expect(inside(band, at(s.from, s.aim, back + NEAR))).toBe(true);
+      expect(inside(band, at(s.from, s.aim, back - NEAR))).toBe(false);
+      expect(inside(band, at(s.from, s.aim, -NEAR))).toBe(false);
+      expect(inside(band, at(at(s.from, s.aim, (front + back) / 2), s.aim + Math.PI / 2, wide / 2 - NEAR))).toBe(true);
+      expect(inside(band, at(at(s.from, s.aim, (front + back) / 2), s.aim + Math.PI / 2, wide / 2 + NEAR))).toBe(false);
     }
     // At the lane's end the keg is spent and the end ring bursts, one tick.
     tick(f);

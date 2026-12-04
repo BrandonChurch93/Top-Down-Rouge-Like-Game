@@ -8,7 +8,7 @@ import { bossCards, kitCard, kitCardNumber } from '../../../src/data/index';
 import type { Shape, Vec } from '../../../src/sim/contract/index';
 import { blockDist, blockShape, skylord, skylordKit, skylordOwn } from '../../../src/sim/boss/skylord';
 import type { Block, SkylordKit } from '../../../src/sim/boss/skylord';
-import { hazardById, rideTo, roleFixture, tick, until } from './role-helpers';
+import { cardLane, hazardById, rideTo, roleFixture, tick, until } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 
 type F = RoleFixture<SkylordKit>;
@@ -134,7 +134,8 @@ describe('a rolling drum and a long block (LA4-scorched-wastes.md l.128 "the fir
     const u = toward(f, middle);
     own(f).blocks.push(place(f, u, middle));
     const { o } = locked(f, middle);
-    const lane = hazardById(f, o.roll!.hazard).shape as Capsule;
+    // The card's lane of the roll, end to end (the box in its mark; what is told is the STAND-IN inside it).
+    const lane = cardLane(hazardById(f, o.roll!.hazard));
     return { f, length: far({ x: lane.x0, y: lane.y0 }, { x: lane.x1, y: lane.y1 }) };
   }
   const LASTS = 1e6;

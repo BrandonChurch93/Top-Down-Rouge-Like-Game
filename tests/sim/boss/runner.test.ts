@@ -9,7 +9,7 @@ import { solidCircle, solidGap } from '../../../src/sim/contract/index';
 import type { Shape, Solid, Vec } from '../../../src/sim/contract/index';
 import { runner, runnerGates, runnerOwn } from '../../../src/sim/boss/runner';
 import type { GoreLane, LandingMark, RunnerKit, RunnerSeams } from '../../../src/sim/boss/runner';
-import { HEALTH, NEAR, at, fightOf, hazardById, inside, phaseLog, rawOfClass, rideTo, roleFixture, sharedClock, standing, tick, ticks, until, untilPhase } from './role-helpers';
+import { HEALTH, NEAR, at, cardLane, fightOf, hazardById, inside, phaseLog, rawOfClass, reachAlong, rideTo, roleFixture, sharedClock, standing, tick, ticks, until, untilPhase } from './role-helpers';
 import type { RoleFixture } from './role-helpers';
 import { radians } from './helpers';
 
@@ -268,8 +268,10 @@ describe('card R2, Knife Flick (l.565 to l.573)', () => {
       expect(h.raw).toBe(rawOfClass(f, 'Hit'));
       // A shot is spent by its first landed hit.
       expect(h.once).toBe(true);
-      const shape = h.shape as Shape & { kind: 'capsule' };
-      expect(shape.kind).toBe('capsule');
+      // The card's line, end to end: what is told is the STAND-IN, drawn in at both ends by half the line's
+      // width (the lead's ruling of BUILD-36, 2), so its two rims are the line's two ends (cardLane).
+      expect(h.shape.kind).toBe('capsule');
+      const shape = cardLane(h);
       expect(shape.r).toBe(kitCardNumber('R2', 'Tell', 'wide_L') / 2);
       expect(shape.x0).toBeCloseTo(origin.x, 9);
       expect(shape.y0).toBeCloseTo(origin.y, 9);
@@ -292,7 +294,7 @@ describe('card R2, Knife Flick (l.565 to l.573)', () => {
     const f = fixture();
     toFlick(f);
     const ids = [...own(f).hazards];
-    const lines = ids.map((id) => structuredClone(hazardById(f, id).shape) as Shape & { kind: 'capsule' });
+    const lines = ids.map((id) => cardLane(hazardById(f, id)));
     untilPhase(f, 'strike', 'flick');
     const strike = f.ctx.ticks(kitCardDurationS('R2', 'Strike'));
     expect(own(f).until - own(f).from).toBe(strike);
@@ -303,10 +305,13 @@ describe('card R2, Knife Flick (l.565 to l.573)', () => {
         expect(h.phase).toBe('live');
         const piece = h.shape as Shape & { kind: 'capsule' };
         const length = Math.hypot(line.x1 - line.x0, line.y1 - line.y0);
-        const along = (p: Vec) => ((p.x - line.x0) * (line.x1 - line.x0) + (p.y - line.y0) * (line.y1 - line.y0)) / length;
-        // The piece of the line the knife flew through on this tick.
-        expect(along({ x: piece.x0, y: piece.y0 })).toBeCloseTo((length * (t - 1)) / strike, 6);
-        expect(along({ x: piece.x1, y: piece.y1 })).toBeCloseTo((length * t) / strike, 6);
+        // The piece of the line the knife flew through on this tick, with half its width before and behind
+        // it as its body, and nothing of it behind the line's start or beyond its end (the lead's ruling of
+        // BUILD-36, 2: the round ends drawn in).
+        const reach = reachAlong(line, piece);
+        expect(reach.back).toBeCloseTo(Math.max(0, (length * (t - 1)) / strike - line.r), 6);
+        expect(reach.front).toBeCloseTo(Math.min(length, (length * t) / strike + line.r), 6);
+        expect(reach.aside).toBeCloseTo(line.r, 9);
         // Where the knife has been, and where it is not yet, nothing hurts.
         if (t === strike) expect(inside(piece, { x: line.x0, y: line.y0 })).toBe(false);
         if (t === 1) expect(inside(piece, { x: line.x1, y: line.y1 })).toBe(false);
@@ -413,12 +418,16 @@ describe('card R3, Wheel and Gore (l.575 to l.583)', () => {
       expect(f.body.pos.x).toBeCloseTo(at(lock, aim, front).x, 9);
       expect(f.body.pos.y).toBeCloseTo(at(lock, aim, front).y, 9);
       // The band: as wide as the lane, the setting's depth behind the front edge, and nothing behind that.
+      // On the charge's first ticks, while the front has gone less than that depth, the band is cut at the
+      // lane's start: nothing of it hurts behind the card's near end (the lead's ruling of BUILD-36, 1).
+      const back = Math.max(0, front - deep);
       expect(inside(hazard.shape, at(start, aim, front - NEAR))).toBe(true);
       expect(inside(hazard.shape, at(start, aim, front + NEAR))).toBe(false);
-      expect(inside(hazard.shape, at(start, aim, front - deep + NEAR))).toBe(true);
-      expect(inside(hazard.shape, at(start, aim, front - deep - NEAR))).toBe(false);
-      expect(inside(hazard.shape, at(at(start, aim, front - deep / 2), aim + Math.PI / 2, wide / 2 - NEAR))).toBe(true);
-      expect(inside(hazard.shape, at(at(start, aim, front - deep / 2), aim + Math.PI / 2, wide / 2 + NEAR))).toBe(false);
+      expect(inside(hazard.shape, at(start, aim, back + NEAR))).toBe(true);
+      expect(inside(hazard.shape, at(start, aim, back - NEAR))).toBe(false);
+      expect(inside(hazard.shape, at(start, aim, -NEAR))).toBe(false);
+      expect(inside(hazard.shape, at(at(start, aim, (front + back) / 2), aim + Math.PI / 2, wide / 2 - NEAR))).toBe(true);
+      expect(inside(hazard.shape, at(at(start, aim, (front + back) / 2), aim + Math.PI / 2, wide / 2 + NEAR))).toBe(false);
       tick(f);
     }
     // "Recovery: the opening (1.5 s), then it turns and runs" (l.581).
