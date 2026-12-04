@@ -44,15 +44,21 @@ const WITHOUT = WITHOUT_AT < 0 ? null : process.argv[WITHOUT_AT + 1].split(',');
 // layouts (ui_kit.mjs, OFFERED): the tool's trial, NOT a moment of the game.
 const AS_AT = process.argv.indexOf('--as');
 const AS = AS_AT < 0 ? null : process.argv[AS_AT + 1].split(',').map((pair) => { const at = pair.lastIndexOf('='); return [pair.slice(0, at), pair.slice(at + 1)]; });
+// `--line-of <word>` (with `--as`): an element drawn as a frame takes its line from its own child whose `name`
+// holds the word, where it has one with a line (a chosen tile: the gold line by code that `--without` leaves out),
+// into out/work/stills/kit-as-line/. So a state is seen both ways: its rim where the plain tile's is, and its rim
+// as thick as the line that stands in for it today.
+const LINE_OF_AT = process.argv.indexOf('--line-of');
+const LINE_OF = LINE_OF_AT < 0 ? null : process.argv[LINE_OF_AT + 1];
 const AS_LINE = { layout: 'src/ui/layouts/teach_captions/teach_first_chest_summary_computer.json', element: 'Greatsword picture tile' };
 const BY_CODE = ['fill', 'stroke', 'stroke_w', 'cut'];
-const FLAGS = ['--wordless', '--whole', '--without', '--as'];
-const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1));
+const FLAGS = ['--wordless', '--whole', '--without', '--as', '--line-of'];
+const asked = process.argv.slice(2).filter((a, i) => !FLAGS.includes(a) && !(WHOLE !== null && i === WHOLE_AT - 1) && !(WITHOUT !== null && i === WITHOUT_AT - 1) && !(AS !== null && i === AS_AT - 1) && !(LINE_OF !== null && i === LINE_OF_AT - 1));
 const only = new Map();
 for (const a of asked) { const [screen, moment] = a.split('/'); if (moment !== undefined) only.set(screen, [...(only.get(screen) ?? []), moment]); }
 const screens = asked.length > 0 ? [...new Set(asked.map((a) => a.split('/')[0]))] : SCREENS;
 const windows = windowsOf(config());
-const OUT = AS !== null ? 'out/work/stills/kit-as' : WITHOUT !== null ? 'out/work/stills/kit-without' : WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
+const OUT = AS !== null ? (LINE_OF !== null ? 'out/work/stills/kit-as-line' : 'out/work/stills/kit-as') : WITHOUT !== null ? 'out/work/stills/kit-without' : WHOLE !== null ? 'out/work/stills/kit-whole' : WORDLESS ? 'out/work/stills/kit-wordless' : 'out/work/stills/kit';
 const FROM_SOURCE = WHOLE !== null || WITHOUT !== null || AS !== null;
 
 // The kit's files, as the register names them: a still is drawn only after the page has been answered for
@@ -118,7 +124,9 @@ function asOf(text) {
     if (to !== undefined) {
       const row = register.parts[to[1]];
       if (row === undefined) throw new Error(`--as names ${to[1]}, no part of ${REGISTER}`);
-      if (row.kind === 'frame' && typeof o.stroke_w === 'number') o.slice_pt = (o.stroke_w * row.slice_pt) / line;
+      const child = LINE_OF === null ? undefined : (o.children ?? []).find((c) => typeof c.name === 'string' && c.name.includes(LINE_OF) && typeof c.stroke_w === 'number');
+      const own = child?.stroke_w ?? o.stroke_w;
+      if (row.kind === 'frame' && typeof own === 'number') o.slice_pt = (own * row.slice_pt) / line;
       for (const key of BY_CODE) delete o[key];
       o.part = to[1];
       changed += 1;
@@ -141,8 +149,10 @@ async function serveWhole() {
       transform(code, id) {
         const file = id.split('?')[0];
         if (!file.endsWith('.json') || !file.includes('/src/ui/layouts/')) return null;
-        let whole = WITHOUT !== null ? withoutOf(code) : WHOLE !== null ? wholeOf(code) : { text: code, changed: 0 };
-        if (AS !== null) { const as = asOf(whole.text); whole = { text: as.text, changed: whole.changed + as.changed }; }
+        // (`--as` first: it may read the line of a child that `--without` leaves out.)
+        let whole = AS !== null ? asOf(code) : { text: code, changed: 0 };
+        if (WITHOUT !== null) { const less = withoutOf(whole.text); whole = { text: less.text, changed: whole.changed + less.changed }; }
+        else if (WHOLE !== null) { const full = wholeOf(whole.text); whole = { text: full.text, changed: whole.changed + full.changed }; }
         wholeChanged += whole.changed;
         return { code: whole.text, map: null };
       },

@@ -1,0 +1,206 @@
+// R102 (kit/REQUESTS.md; the contract's R101, `state.rider.faceTold`, written by the loop alone from the
+// input `face`; game-plan/GAME-PLAN-systems.md l.93, D4: "on a computer or controller, the mouse or right
+// stick sets the facing for forward weapons only. Everything else still aims itself. When the right stick is
+// let go, facing follows the riding direction again"). The rider's step 5, clause by clause:
+//  (a) where a side is told, rider.facing is that side, riding or standing, whichever way he rides;
+//  (b) riderTurned is sent once when the told side flips him, as for a flip by riding;
+//  (c) nothing else of him changes: his place, his speed, his heading and his rear hoof point are the ride's;
+//  (d) where none is told, facing follows the riding direction as before (l.92, facing_flip_deadzone);
+//  (e) when the told side is taken away he follows the riding direction again: at once where he rides
+//      sideways past the dead zone, and he keeps the side he has where he does not (a marked pick of
+//      src/sim/rider/index.ts, step 5);
+//  (f) while a carry stands his facing stands as it was at the ask (the carry's own rule); the told side is
+//      his at the first whole step after it.
+// No number is typed: the sides are read from the run's start, the lengths from the data.
+import { describe, expect, it, vi } from 'vitest';
+import { settingNumber } from '../../../src/data/index';
+import { STEER_GRID, makeFixture, ticksOf } from '../../../src/sim/contract/index';
+import type { Fixture, Rider, RiderCarry, SimEvent } from '../../../src/sim/contract/index';
+import { rider } from '../../../src/sim/rider/index';
+import { TEST_LIMIT_MS } from './ride-limit';
+
+// The test's time limit is its own named number, never vitest's own (tests/sim/rider/ride-limit.ts).
+vi.setConfig({ testTimeout: TEST_LIMIT_MS });
+
+const fixture = (): Fixture => makeFixture({ modules: { rider } });
+/** The two sides, as rider.facing names them: where a run starts facing, and the other. */
+const START: Rider['facing'] = fixture().state.rider.facing;
+const OTHER = -START as Rider['facing'];
+const ACCEL = ticksOf(settingNumber('rider_accel_s'));
+const STOP = ticksOf(settingNumber('rider_stop_s'));
+/** The greatest sideways input, on the grid, that is still inside facing_flip_deadzone. */
+const DEAD = Math.floor(settingNumber('facing_flip_deadzone') * STEER_GRID);
+
+/** Steers him toward a side (as rider.facing names it) and up or down, in whole tilts. */
+function steer(f: Fixture, side: number, y = 0): void {
+  rider.steer(f.state, f.ctx, { type: 'steer', x: side * STEER_GRID, y: y * STEER_GRID, tick: f.state.run.gateTick });
+}
+function tick(f: Fixture, n = 1): void {
+  for (let i = 0; i < n; i++) {
+    f.state.clock.tick += 1;
+    rider.move(f.state, f.ctx);
+  }
+}
+/** The loop's write of the input `face` (src/sim/contract/state.ts, setFaceTold): the key, or none. */
+function tell(f: Fixture, side?: Rider['facing']): void {
+  if (side === undefined) delete f.state.rider.faceTold;
+  else f.state.rider.faceTold = side;
+}
+const turns = (f: Fixture): object[] => f.ctx.takeEvents().filter((e) => e.type === 'riderTurned').map((e) => {
+  const { tick: _tick, ...rest } = e as SimEvent & { tick?: number };
+  return rest;
+});
+/** Him but for his facing and the told side. */
+function rest(f: Fixture): unknown {
+  const { facing: _facing, faceTold: _told, ...others } = f.state.rider;
+  return JSON.parse(JSON.stringify(others));
+}
+
+describe('R102 (a): where a side is told, his facing is that side', () => {
+  it('he rides toward the side he started facing and the other is told: he faces the told side on that tick and on every tick it stands', () => {
+    const f = fixture();
+    steer(f, START);
+    tick(f, ACCEL);
+    expect(f.state.rider.facing).toBe(START);
+    tell(f, OTHER);
+    for (let i = 0; i < ACCEL; i++) {
+      tick(f);
+      expect(f.state.rider.facing).toBe(OTHER);
+    }
+    expect(Math.sign(f.state.rider.vel.x)).toBe(START);
+  });
+
+  it('he rides toward the other side and the start\'s side is told: he faces the told side', () => {
+    const f = fixture();
+    steer(f, OTHER);
+    tick(f, ACCEL);
+    expect(f.state.rider.facing).toBe(OTHER);
+    tell(f, START);
+    tick(f);
+    expect(f.state.rider.facing).toBe(START);
+    expect(Math.sign(f.state.rider.vel.x)).toBe(OTHER);
+  });
+
+  it('standing still, with no input, a told side turns him on the next tick', () => {
+    const f = fixture();
+    tick(f);
+    expect(f.state.rider.facing).toBe(START);
+    tell(f, OTHER);
+    tick(f);
+    expect(f.state.rider.facing).toBe(OTHER);
+    expect(f.state.rider.vel).toEqual({ x: 0, y: 0 });
+    tell(f, START);
+    tick(f);
+    expect(f.state.rider.facing).toBe(START);
+  });
+
+  it('the side he rides toward, told: nothing parts', () => {
+    const f = fixture();
+    tell(f, OTHER);
+    steer(f, OTHER, 1);
+    tick(f, ACCEL);
+    expect(f.state.rider.facing).toBe(OTHER);
+  });
+});
+
+describe('R102 (b): riderTurned is sent once when the told side flips him', () => {
+  it('one event with the new facing on the tick of the flip, none while the told side stands, one when it is told back', () => {
+    const f = fixture();
+    steer(f, START);
+    tick(f, ACCEL);
+    f.ctx.takeEvents();
+    tell(f, OTHER);
+    tick(f);
+    expect(turns(f)).toEqual([{ type: 'riderTurned', facing: OTHER }]);
+    tick(f, ACCEL);
+    expect(turns(f)).toEqual([]);
+    tell(f, START);
+    tick(f);
+    expect(turns(f)).toEqual([{ type: 'riderTurned', facing: START }]);
+  });
+});
+
+describe('R102 (c): nothing else of him changes', () => {
+  it('a ride of every heading with a side told is, but for his facing, the same ride with none told, on every tick', () => {
+    for (const side of [START, OTHER]) {
+      const f = fixture();
+      const bare = fixture();
+      tell(f, side);
+      for (const [x, y] of [[1, 0], [1, 1], [0, 1], [-1, 1], [-1, 0], [-1, -1], [0, -1], [1, -1], [0, 0]] as const) {
+        for (const g of [f, bare]) steer(g, x, y);
+        for (let i = 0; i < ACCEL + STOP; i++) {
+          for (const g of [f, bare]) tick(g);
+          expect(rest(f)).toEqual(rest(bare));
+          expect(f.state.view).toEqual(bare.state.view);
+          expect(f.state.rider.facing).toBe(side);
+        }
+      }
+    }
+  });
+});
+
+describe('R102 (d): where none is told, facing follows the riding direction as before', () => {
+  it('a run that tells none holds no key, and flips only when the sideways input passes facing_flip_deadzone', () => {
+    const f = fixture();
+    steer(f, OTHER * DEAD / STEER_GRID, 1);
+    tick(f);
+    expect('faceTold' in f.state.rider).toBe(false);
+    expect(f.state.rider.facing).toBe(START);
+    steer(f, OTHER * (DEAD + 1) / STEER_GRID, 1);
+    tick(f);
+    expect(f.state.rider.facing).toBe(OTHER);
+    expect('faceTold' in f.state.rider).toBe(false);
+  });
+});
+
+describe('R102 (e): the told side is taken away', () => {
+  it('he rides sideways past the dead zone: on the next tick he faces the way he rides again', () => {
+    const f = fixture();
+    steer(f, START);
+    tell(f, OTHER);
+    tick(f, ACCEL);
+    expect(f.state.rider.facing).toBe(OTHER);
+    tell(f);
+    tick(f);
+    expect(f.state.rider.facing).toBe(START);
+    expect(turns(f).at(-1)).toEqual({ type: 'riderTurned', facing: START });
+  });
+
+  it('he stands, or rides straight up or down, or sideways inside the dead zone: he keeps the side he has until he rides sideways past it', () => {
+    const f = fixture();
+    tell(f, OTHER);
+    tick(f);
+    tell(f);
+    tick(f, ACCEL);
+    expect(f.state.rider.facing).toBe(OTHER);
+    steer(f, 0, 1);
+    tick(f, ACCEL);
+    expect(f.state.rider.facing).toBe(OTHER);
+    steer(f, START * DEAD / STEER_GRID, -1);
+    tick(f, ACCEL);
+    expect(f.state.rider.facing).toBe(OTHER);
+    steer(f, START * (DEAD + 1) / STEER_GRID, -1);
+    tick(f);
+    expect(f.state.rider.facing).toBe(START);
+  });
+});
+
+describe('R102 (f): while a carry stands his facing stands as it was at the ask', () => {
+  it('a side told in the wait does not turn him; at the first whole step after the carry he faces it', () => {
+    const f = fixture();
+    steer(f, START);
+    tick(f, ACCEL);
+    const now = f.state.clock.tick;
+    const { x, y } = f.state.rider.pos;
+    const wait = ticksOf(settingNumber('rider_accel_s'));
+    const ask: RiderCarry = { to: { x, y: y + settingNumber('rider_body_radius_L') }, at: now + wait, safeUntil: now + wait, by: -1, source: 'test-carry' };
+    expect(rider.carry!(f.state, f.ctx, ask)).toBe(true);
+    tell(f, OTHER);
+    while (f.state.rider.carry !== undefined) {
+      tick(f);
+      expect(f.state.rider.facing).toBe(START);
+    }
+    tick(f);
+    expect(f.state.rider.facing).toBe(OTHER);
+  });
+});

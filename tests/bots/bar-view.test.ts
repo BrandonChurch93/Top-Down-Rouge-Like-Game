@@ -15,6 +15,13 @@
 // steps) is given the Node ride's start and its inputs but the views, with playback off, as the capture's
 // page records were made; what it tells the rules of the view must be what the Node ride held, at the same
 // ticks. No number is typed: the windows and the seed are config/showcase.json's, the levels the data's.
+// THE LONG RIDES STAND BEHIND A FLAG (the lead's order of Dec 4, 2026, 1:28 PM MT and its ruling of 1:38 PM:
+// the file under 300 s in everybody's run). With `BAR_VIEW_WHOLE=1` in the environment the four windows ride
+// the lord's level whole, as before: the riders' builder runs that alone on each hand-in of its own and on
+// each round's merged sha the lead names, and mails its count. Without it the four windows ride the level
+// whose bar changes its kind soonest (CUT_LEVEL), each ride CUT one second of the rules' steps (CUT_SPAN,
+// the data's stepHz) after the step that told its first view, the Node ride and the app's play alike. The
+// first level and the first level of two kinds in the window of M5's table are ridden whole in both.
 import { describe, expect, it } from 'vitest';
 import showcase from '../../config/showcase.json';
 import { createCore } from '../../src/app/core';
@@ -59,6 +66,14 @@ const rule: WindowRule = {
 };
 const windows = rideWindows(simIndex, { read }, data, rule);
 const views = (replay: ReplayFile): InputEvent[] => replay.inputs.filter((i) => i.type === 'view');
+
+/** The flag of the long rides: the name of the environment's word, and whether it is set. The test bed's own, never read by the rules. */
+const WHOLE_FLAG = 'BAR_VIEW_WHOLE';
+const whole = process.env[WHOLE_FLAG] === '1';
+/** The span of a cut ride: the calls of step() of one second of the rules after the call that told its first view. A unit of the data, no number of the game. */
+const CUT_SPAN = hz;
+/** The word of the test's own cut of a ride: no throw of the game. */
+const CUT = 'the test cut the ride: its span after the first told view is ridden';
 
 /** A made-up rule: it tells the kind `captioned` at the tick asked, once, and writes a view's width alone. */
 const madeUp = (atTick: number): BarRule & { asked: State[] } => {
@@ -164,15 +179,38 @@ const toldKindsOf = (id: LevelId): BarKind[] => {
   const kinds = data.level(id).fights.map((f) => hudTop.barKindOf(f));
   return kinds.filter((kind, i) => i > 0 && kind !== kinds[i - 1]);
 };
-/** What a ride of a level in a window must hold, and the app's own play of it. */
-function toldAlike(id: LevelId, window: RideWindow): void {
-  const { node, page, nodeHash, pageHash } = bothRides(id, window);
+/** The wave clock, in seconds, at which the first fight of a level whose bar is of another kind than the fight's before it is due; none where its bars are of one kind. */
+const firstChangeS = (id: LevelId): number | null => {
+  const fights = data.level(id).fights;
+  const at = fights.find((f, i) => i > 0 && hudTop.barKindOf(f) !== hudTop.barKindOf(fights[i - 1]!));
+  return at ? at.atS : null;
+};
+/** The level whose bar changes its kind soonest by that clock (the first of them in the data's order): the level of the cut rides. */
+const CUT_LEVEL = everyLevel(data)
+  .filter((id) => firstChangeS(id) !== null)
+  .reduce((best, id) => (firstChangeS(id)! < firstChangeS(best)! ? id : best));
+
+/**
+ * What a ride of a level in a window must hold, and the app's own play of it. A cut ride holds the first told
+ * view alone, and the rules stepped on after it.
+ */
+function toldAlike(id: LevelId, window: RideWindow, cut = false): void {
+  const { node, page, nodeHash, pageHash } = bothRides(id, window, cut);
   const fights = data.level(id).fights;
   expect(node.start.view).toEqual(appView(window.name, window.box, hudTop.barMemoAtStart(fights).told));
   // A view is told for each change of the bar's kind, in the fights' order: the app's whole view of that kind as the app writes an input.
   const told = views(node);
   expect(told.length).toBeGreaterThan(0);
-  expect(told.map(({ tick: _tick, ...body }) => body)).toEqual(toldKindsOf(id).map((kind) => hudTop.viewInputOf(appView(window.name, window.box, kind))));
+  const wanted = toldKindsOf(id).map((kind) => hudTop.viewInputOf(appView(window.name, window.box, kind)));
+  expect(told.map(({ tick: _tick, ...body }) => body)).toEqual(cut ? wanted.slice(0, told.length) : wanted);
+  if (cut) {
+    // The first told view alone, and the rules stepped on after it.
+    const [first, ...more] = told;
+    expect(more).toEqual([]);
+    expect(node.end).toBeNull();
+    // An input's tick is the count of the calls of step() before its own: the span's calls were made after it.
+    expect(node.steps - first!.tick).toBeGreaterThan(CUT_SPAN);
+  } else expect(node.end).not.toBeNull();
   expect(views(page)).toEqual(told);
   expect(page.inputs).toEqual(node.inputs);
   expect(page.end).toEqual(node.end);
@@ -182,9 +220,17 @@ function toldAlike(id: LevelId, window: RideWindow): void {
 /**
  * A Node ride of a level in a window by the table's own function (bots/levels-ride.ts, levelRide: the test rider,
  * kept alive, so a ride comes to its level's last fight) with the window rule handed in, and the app's own play
- * of it. What levelRide made of the rules is kept as it makes it: the start, the replay, the hash.
+ * of it. What levelRide made of the rules is kept as it makes it: the start, the replay, the hash. A ride is
+ * made once and held for every test that asks for it. A CUT ride is ended by the test's own throw out of the
+ * rules' step(), CUT_SPAN calls after the call that told its first view; the app plays as many steps.
  */
-function bothRides(id: LevelId, window: RideWindow) {
+const ridden = new Map<string, ReturnType<typeof ridesOf>>();
+function bothRides(id: LevelId, window: RideWindow, cut = false) {
+  const key = [id, window.name, cut].join(' ');
+  if (!ridden.has(key)) ridden.set(key, ridesOf(id, window, cut));
+  return ridden.get(key)!;
+}
+function ridesOf(id: LevelId, window: RideWindow, cut: boolean) {
   const seed = showcase.seed;
   const kept: { start: RunStart; run: ReturnType<typeof simIndex.createSim> }[] = [];
   const spied: SimApi = {
@@ -192,11 +238,24 @@ function bothRides(id: LevelId, window: RideWindow) {
     createSim: (start, ...rest) => {
       const run = simIndex.createSim(start, ...rest);
       kept.push({ start: structuredClone(start), run });
-      return run;
+      if (!cut) return run;
+      let left: number | null = null;
+      return {
+        get state() {
+          return run.state;
+        },
+        step(inputs) {
+          if (left !== null && left-- <= 0) throw new Error(CUT);
+          if (left === null && (inputs ?? []).some((i) => i.type === 'view')) left = CUT_SPAN;
+          return run.step(inputs);
+        },
+        replay: () => run.replay(),
+      };
     },
   };
   const ride = levelRide(levelsSetup(spied, { read }, TEST_RIDER, undefined, '', rule), id, window, seed);
-  expect(ride.thrown).toBeNull();
+  if (cut) expect(ride.thrown?.message).toBe(CUT);
+  else expect(ride.thrown).toBeNull();
   expect(kept.length).toBe(1);
   const { start, run } = kept[0]!;
   const node = run.replay();
@@ -231,16 +290,20 @@ describe('a Node ride of a lord\'s level and the app\'s own play of it', () => {
     expect(toldKindsOf(LORD_LEVEL)).toContain(hudTop.barKindOf(fights[fights.length - 1]!));
   }, PACK_MS);
 
-  it.each(windows.map((w) => [w.name, w] as const))('%s: the app tells the rules the same views at the same ticks as the ride held, and adds no input of its own', (_name, window) => {
-    toldAlike(LORD_LEVEL, window);
+  // The lord's level whole under the flag; without it the level whose bar changes soonest, cut a second after its first told view (the file's head).
+  const title = whole
+    ? '%s: the app tells the rules the same views at the same ticks as the ride held, and adds no input of its own'
+    : `%s: to a second after the first told view of the level whose bar changes soonest the app tells the rules the same view at the same tick as the ride held, and adds no input of its own (the lord's level whole: ${WHOLE_FLAG}=1)`;
+  it.each(windows.map((w) => [w.name, w] as const))(title, (_name, window) => {
+    if (whole) toldAlike(LORD_LEVEL, window);
+    else toldAlike(CUT_LEVEL, window, true);
   }, TWO_LORD_RIDES_MS);
 });
 
 describe('a Node ride of the first level whose bars are of two kinds and the app\'s own play of it', () => {
   it('in the window of M5\'s table the app tells the rules the same views at the same ticks as the ride held, one for each change of the bar\'s kind, and adds no input of its own', () => {
     expect(toldKindsOf(TOLD_LEVEL).length).toBeGreaterThan(0);
-    // Where the first such level is the lord's own, the four rides above are its proof and it is not ridden again.
-    if (TOLD_LEVEL === LORD_LEVEL) return;
+    // Where the first such level is the lord's own, the four whole rides above (under the flag) hold it: the ride is made once.
     const window = windows.find((w) => w.view.w === startWindow(simIndex, { read }, data, rule).view.w)!;
     toldAlike(TOLD_LEVEL, window);
   }, TWO_LORD_RIDES_MS);

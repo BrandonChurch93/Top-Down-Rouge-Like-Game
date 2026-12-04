@@ -144,15 +144,49 @@ describe('the Smite\'s rays', () => {
     for (const p of run(item({ t: SMITE_LOOK.out }), bright, small)) expect(p.sx).toBeLessThanOrEqual(whole / 2 + 1e-12);
     expect(run(item({ t: SMITE_LOOK.out }), bright, small).filter((p) => p.add)[0]!.sx).toBeCloseTo(whole / 2, 12);
   });
-  it('under Reduce Motion the cross stands whole from the tick of the hit and only fades: the same pieces, place, turn and opacity as without it', () => {
-    for (const t of [0, SMITE_LOOK.out / 4, SMITE_LOOK.out / 2, SMITE_LOOK.out, ...GOING, ...AFTER]) {
+  it('THE MEND (the manager\'s BUILD-55, Dec 4, 2026, 9:44 AM MT): under Reduce Motion the cross keeps its whole size, comes in by its weight alone and fades, and at every share of the life it lays no more light and no more paint than the same hit without it, piece by piece', () => {
+    /** What a laid picture gives: its opacity over the ground it covers. */
+    const given = (l: Laid[]): number => l.reduce((a, p) => a + p.alpha * p.sx * p.sy, 0);
+    const EVERY = Array.from({ length: 200 }, (_, i) => i / 200);
+    for (const t of EVERY) {
       const moving = run(item({ t }));
       const still = run(item({ t, flags: REDUCE_MOTION }));
       const { paint, rays, heart } = parts(still);
+      // its whole size, on every share of the life
       for (const p of [...paint, ...rays]) expect(p.sx, `at ${t}`).toBeCloseTo(SMITE_LOOK.long * UNIT, 12);
-      expect(heart[0]!.sx).toBeCloseTo(SMITE_LOOK.heart * UNIT, 12);
-      expect(still.map((p) => ({ ...p, sx: 0, sy: 0 }))).toEqual(moving.map((p) => ({ ...p, sx: 0, sy: 0 })));
+      expect(heart[0]!.sx, `at ${t}`).toBeCloseTo(SMITE_LOOK.heart * UNIT, 12);
+      // the same pieces at the same places and turns
+      expect(still.map((p) => ({ ...p, sx: 0, sy: 0, alpha: 0 })), `at ${t}`).toEqual(moving.map((p) => ({ ...p, sx: 0, sy: 0, alpha: 0 })));
+      // no piece stronger at any point than without the setting, and no kind of piece gives more over its ground
+      still.forEach((p, i) => expect(p.alpha, `piece ${i} at ${t}`).toBeLessThanOrEqual(moving[i]!.alpha + 1e-12));
+      const was = parts(moving);
+      expect(given(paint), `paint at ${t}`).toBeLessThanOrEqual(given(was.paint) + 1e-12);
+      expect(given(rays), `rays at ${t}`).toBeLessThanOrEqual(given(was.rays) + 1e-12);
+      expect(given(heart), `heart at ${t}`).toBeLessThanOrEqual(given(was.heart) + 1e-12);
+      // AND FAR LESS THAN ITS GROUND'S SHARE (MEASURED on the drawn stills of the four windows, Dec 4, 2026: light is
+      // added and a pixel is full at white, so the small cross, whose pieces lie on each other and on the body's
+      // white flash, shows less than it lays. Against the opening cross's light the whole-size cross showed: at the
+      // ground's share alone up to 1.9 times (a body that does not flash, the tick of the hit); at that share taken
+      // twice 1.25 times, taken three times still 1.03 times (a body that flashes, two ticks after the hit)): what
+      // the whole-size cross gives is at the most what the opening one gives times the share of the whole ground
+      // the opening one covers, taken three times.
+      const open = SMITE_LOOK.from + (1 - SMITE_LOOK.from) * (1 - (1 - Math.min(1, t / SMITE_LOOK.out)) ** 2);
+      const thrice = (open * open) ** 3;
+      expect(given(rays), `rays under the ground's share three times at ${t}`).toBeLessThanOrEqual(given(was.rays) * thrice + 1e-12);
+      expect(given(heart), `heart under the ground's share three times at ${t}`).toBeLessThanOrEqual(given(was.heart) * thrice + 1e-12);
+      expect(given(paint), `paint under the ground's share three times at ${t}`).toBeLessThanOrEqual(given(was.paint) * thrice + 1e-12);
     }
+    // it comes in: weaker on the tick of the hit than a moment later, and whole by the share at which the cross without the setting is open
+    const light = (t: number): number => parts(run(item({ t, flags: REDUCE_MOTION }))).rays[0]!.alpha;
+    expect(light(0)).toBeCloseTo(SMITE_LOOK.from ** SMITE_LOOK.comesIn, 12);
+    expect(SMITE_LOOK.comesIn).toBeGreaterThanOrEqual(8);
+    expect(light(0)).toBeLessThan(light(SMITE_LOOK.holds / 2));
+    expect(light(SMITE_LOOK.holds / 2)).toBeLessThan(light(SMITE_LOOK.holds));
+    for (const t of [SMITE_LOOK.out, ...AFTER.filter((v) => v >= SMITE_LOOK.out)]) expect(run(item({ t, flags: REDUCE_MOTION })), `at ${t}`).toEqual(run(item({ t })));
+    // and fades: from the share at which it is whole, never stronger again, to nothing at the end of the life
+    let before = Infinity;
+    for (const t of EVERY.filter((v) => v >= SMITE_LOOK.out)) { const now = light(t); expect(now, `at ${t}`).toBeLessThanOrEqual(before + 1e-12); before = now; }
+    expect(before).toBeLessThan(light(SMITE_LOOK.out) / 10);
     expect(run(item({ t: 1, flags: REDUCE_MOTION }))).toEqual([]);
   });
   it('stays with Flashing off and with Flashing reduced: the same pieces as with it on (the rays are a hit\'s effect, no pulse of the screen)', () => {
