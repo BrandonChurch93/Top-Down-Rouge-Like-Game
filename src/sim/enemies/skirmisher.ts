@@ -486,6 +486,12 @@ export const skirmisher: Hand = {
     }
     // Farther than the band: the module's pursuit at the body's gait brings it in.
     if (d > to) return 'free';
+    // A rule that waits for a place (Host.ruleStart, 'wait'; Fae Glamour, a Will-o'-Wisp whose copy's point is
+    // out of its card's range): "the carrier goes on approaching until the point is in range" (the lead's
+    // ruling of Dec 4, 2026, 6:12 AM MT, the mapper's rows O1029 and O1099). In its band the body goes on at
+    // the module's pursuit toward the rider, not at its strafe, until the rule steps or lets go; nearer than
+    // the band it backs away as ever (l.238).
+    if (took === 'wait' && d >= from) return 'free';
     const away = bearing(state.rider.pos, e.pos, { x: -k.fx, y: -k.fy });
     let stepLen = 0;
     let dir = away;

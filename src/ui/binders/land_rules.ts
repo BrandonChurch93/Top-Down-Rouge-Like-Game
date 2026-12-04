@@ -23,7 +23,11 @@ export const STAYS = 'land_rule_caption_s';
 /** The setting of the seconds of its fade, the last of its stay (l.1026, "it fades over its last 0.4 s"; DV17, the data agent, Dec 3, 2026). */
 export const FADES = 'land_rule_caption_fade_s';
 /** How much of the notice shows at a tick, met at `met`: whole, then less over the last of its stay (`fadeShare`). */
-export const shareAt = (tick: number, met: number): number => fadeShare(tick, met + ticksOf(settingNumber(STAYS)), ticksOf(settingNumber(FADES)));
+export const shareAt = (tick: number, met: number): number => fadeShare(tick, met + stayTicks(), ticksOf(settingNumber(FADES)));
+/** The ticks of the notice's stay. */
+export const stayTicks = (): number => ticksOf(settingNumber(STAYS));
+/** Whether the notice's stay has run out at a tick, met at `met`. */
+export const stayOver = (tick: number, met: number): boolean => tick >= met + stayTicks();
 const KEYS = 'run.hud.land_rule_la';
 const MOMENTS = 'land_rule_la';
 
@@ -45,7 +49,7 @@ export function momentOf(state: State, ui: RunUiFacts): string | null {
   const met = ui.landRuleMetAt ?? null;
   if (met === null || (ui.lessonsSeen ?? []).includes(ruleKey(land))) return null;
   const { tick } = state.clock;
-  return tick >= met && tick < met + ticksOf(settingNumber(STAYS)) ? ruleMoment(land) : null;
+  return tick >= met && !stayOver(tick, met) ? ruleMoment(land) : null;
 }
 
 /** The notices of a file: each plate that holds the words of a land's rule. */

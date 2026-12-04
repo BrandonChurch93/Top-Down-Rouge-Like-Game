@@ -113,7 +113,7 @@ const sims = api((start, seed, capRow, d) => {
 
 describe('the words of the ride of the levels', () => {
   it('rides every level in every window by the test rider on one seed when no word is given', () => {
-    expect(parseLevelsArgs([])).toEqual({ levels: null, windows: null, rider: LEVELS_RIDER, seeds: 1, out: null, jobs: null, part: null });
+    expect(parseLevelsArgs([])).toEqual({ levels: null, windows: null, rider: LEVELS_RIDER, seeds: 1, out: null, jobs: null, part: null, holds: null });
     expect(LEVELS_RIDER).toBe(TEST_RIDER);
   }, LOOP_MS);
 
@@ -129,7 +129,7 @@ describe('the words of the ride of the levels', () => {
 
   it('reads the levels, a land, the windows, the rider, the seeds and the file, and refuses a word it does not know', () => {
     expect(parseLevelsArgs(['--levels', `${first},${second}`, '--windows', 'a,b', '--rider', RIDER_NAMES[0], '--seeds', '2', '--out', 'x.md']))
-      .toEqual({ levels: [first, second], windows: ['a', 'b'], rider: RIDER_NAMES[0], seeds: 2, out: 'x.md', jobs: null, part: null });
+      .toEqual({ levels: [first, second], windows: ['a', 'b'], rider: RIDER_NAMES[0], seeds: 2, out: 'x.md', jobs: null, part: null, holds: null });
     expect(parseLevelsArgs(['--jobs', '3', '--part', '1/3'])).toMatchObject({ jobs: 3, part: { index: 1, of: 3 } });
     expect(() => parseLevelsArgs(['--jobs', '0'])).toThrow(/whole number/);
     expect(() => parseLevelsArgs(['--part', '3/3'])).toThrow(/index below the count/);

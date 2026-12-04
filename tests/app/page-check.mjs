@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>]]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>] | only=mouse]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -1000,9 +1000,9 @@ try {
           g.state().due.bossWarning = pick.fight;
           // The end of a ride by its kind: a lord's is his first break over (the knight's own hits bring him to
           // his first gate; no later one was reached by a knight no one steers); a Runner's is the HUD back
-          // after it got away; the Twins' has none such a knight reaches, so their bar is ridden for the steps
-          // of the page's own limit of a hand; the rest end when their fight is over.
-          const stand = kind === 'twin' ? g.handLimitSteps() : patience;
+          // after it got away; the rest end when their fight is over (the Twins' too, from the trial's head
+          // origin/trial/t39 0592589f on: before it their one health stood whole under a knight no one steers).
+          const stand = patience;
           const seen = [];
           const stills = [];
           const wrong = [];
@@ -1065,13 +1065,221 @@ try {
           say(order.every((i) => i >= 0) && order[0] < order[1] && order[1] < order[2] && rode.ended === 'the HUD back' && rode.done,
             `${tag}: the clock runs out, \`Escaping\` stands, the Runner gets away, the notice stands, the HUD comes back: ${JSON.stringify({ ended: rode.ended, steps: rode.steps })}`);
         } else if (kind === 'twin') {
-          say(rode.ended === null && rode.laid === `boss_bar/${rode.pick.moments[0]}`, `${tag}: the Twins' bar stands through ${rode.steps} steps of their fight (no end is reached by a knight no one steers): ${rode.laid}`);
+          say(rode.done && rode.ended !== null && bars[0] === rode.pick.moments[0] && bars.at(-1) === CLEAR && bars.length === 2,
+            `${tag}: the Twins' one bar stands to their fight's end, then the clear's caption and nothing between: ${JSON.stringify({ ended: rode.ended, steps: rode.steps, bars, laid: rode.laid, handsPressed: rode.pressed })}`);
         } else {
           say(rode.done && rode.ended !== null, `${tag}: the knight's own hits end the fight: ${JSON.stringify({ ended: rode.ended, steps: rode.steps, laid: rode.laid, handsPressed: rode.pressed })}`);
         }
         say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
         await context.close();
       }
+    }
+  }
+
+  // THE LAND'S RULE, TOLD ONCE, ON THE BUILT PAGE (game-plan/SCREENS-run.md, Screen 19, l.1026): the first level
+  // of every land that has a rule, in each window, begun by Core.rideAt with the rules' test switch `keptAlive`
+  // (no one steers the knight; the land's rule comes to him). Nothing is set by hand: the meeting is the rules'
+  // own event, kept by the app (ui.landRuleMetAt). The notice is drawn and read back from the canvas when it
+  // comes and in its fade; it stands its stay of the world's clock and the HUD comes back; its key is kept.
+  if (only === null || only === 'landrule') {
+    /** The check's own patience, not a number of the game: the most steps a ride waits for the land's rule. */
+    const RULE_PATIENCE_STEPS = 60_000;
+    const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
+    for (const [name] of windows.filter(([n]) => oneWindow === null || n === oneWindow)) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const lands = await page.evaluate(async () => { await window.showcase.ready; return window.game.ruleLands(); });
+      say(lands.length > 0, `${name}: landrule: the data holds ${lands.length} lands with a rule to tell`);
+      await context.close();
+      for (const row of lands) {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+        const page = await context.newPage();
+        const faults = [];
+        page.on('pageerror', (e) => faults.push(String(e.message)));
+        await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+        const rode = await page.evaluate(async ({ row, patience, wantStills }) => {
+          await window.showcase.ready;
+          const g = window.game;
+          g.core.rideAt(row.level, true);
+          // The ride's own lesson is steered away at the first step, as on any ride of a profile that came this far.
+          g.core.steer(1, 0); g.advance(1); g.core.steer(0, 0);
+          await g.draw();
+          const NOTICE = 'land_rules';
+          const wrong = [];
+          const drawn = [];
+          const stills = [];
+          let met = null, shown = 0, covered = 0, steps = 0, after = null, lastTick = -1;
+          for (; steps < patience && after === null; steps++) {
+            g.advance(1);
+            const st = g.state();
+            const sc = g.screen();
+            const at = `${sc.id}/${sc.moment}`;
+            const tick = st.clock.tick;
+            if (met === null) met = g.core.ui().landRuleMetAt ?? null;
+            if (st.run.overlay !== null) {
+              // A hand over the ride holds the world's clock: skipped, as a press does (Skip is free).
+              if (met !== null && tick < met + row.stay && tick !== lastTick) { covered += 1; lastTick = tick; }
+              g.pressControl('run.card.tool_skip');
+              continue;
+            }
+            if (met === null) { if (sc.id === NOTICE && wrong.length < 4) wrong.push(`${at} at tick ${tick}, before any meeting`); continue; }
+            if (tick < met + row.stay) {
+              if (sc.id === NOTICE && sc.moment === row.moment) {
+                shown += 1;
+                // Drawn and read back at its first tick and at its last (the end of its fade).
+                if (tick === met || tick === met + row.stay - 1) {
+                  await g.draw();
+                  drawn.push({ tick, laid: g.laid() });
+                  if (wantStills) stills.push({ tick, url: document.getElementById('stage').toDataURL('image/png') });
+                }
+              } else if (wrong.length < 4) wrong.push(`${at} at tick ${tick}, in the notice's stay`);
+            } else after = at;
+          }
+          await g.draw();
+          return { met, shown, covered, wrong, drawn, stills, steps, after, laid: g.laid(), kept: (g.core.ui().lessonsSeen ?? []).includes(row.key), keptAlive: g.state().meta.start.keptAlive === true, level: g.state().meta.start.level };
+        }, { row, patience: RULE_PATIENCE_STEPS, wantStills: stills }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+        const tag = `${name}: landrule: LA${row.land}`;
+        if (rode.fault) { say(false, `${tag}: ${rode.fault}`); await context.close(); continue; }
+        for (const shot of rode.stills) writeFileSync(`${out}/landrule--${name}--la${row.land}--tick-${shot.tick}.png`, Buffer.from(shot.url.split(',')[1], 'base64'));
+        say(rode.keptAlive && rode.level === row.level && rode.met !== null, `${tag}: ${row.level}, begun as the Ride's deed begins it, the knight kept alive by the rules' test switch; the rules say the rule was met at tick ${rode.met} (${rode.steps} steps ridden)`);
+        say(rode.wrong.length === 0 && rode.shown > 0 && rode.shown + rode.covered === row.stay,
+          `${tag}: the notice ${row.moment} stands from the meeting for the whole stay of ${row.stay} ticks (${rode.shown} shown, ${rode.covered} held under a hand), and nothing else in it: ${rode.wrong.length === 0 ? 'none' : rode.wrong.join(' | ')}`);
+        say(rode.drawn.length > 0 && rode.drawn.every((d) => d.laid === `land_rules/${row.moment}`), `${tag}: the notice is laid on the canvas when drawn, at its first tick and its last: ${rode.drawn.map((d) => `${d.laid}@${d.tick}`).join(', ')}`);
+        say(rode.after !== null && rode.after.startsWith('hud/') && rode.laid === rode.after && rode.kept, `${tag}: after its stay the HUD is back (${rode.after}, laid ${rode.laid}) and its key is among the lessons seen: ${rode.kept}`);
+        say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+      }
+    }
+  }
+
+  // THE MOUSE ALONE (game-plan/GAME-PLAN-settings.md l.274, LR90; BALANCE-feel.md l.282): on the built live page
+  // in the computer's window, by real presses and moves of a mouse and nothing else: the Settings' gear on the
+  // Title, Controls, Mouse control to Steer (and, the second time, Hold click to steer), Back, Ride. Then the
+  // knight rides toward the pointer beyond the dead zone and stands with the pointer on him; with Hold click to
+  // steer he rides only while the left button is held on the field, and a press on a control of the interface
+  // (Pause) does not steer. The distances are the data's; the pointer is laid by the view's rectangle.
+  if (only === null || only === 'mouse') {
+    const name = windows[0][0];
+    for (const hold of [false, true]) {
+      const tag = `${name}: mouse${hold ? ', Hold click to steer' : ''}`;
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      const run = (fn, arg) => page.evaluate(fn, arg).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+      const until = (fn, ms, arg = null) => page.waitForFunction(fn, arg, { timeout: ms }).then(() => true, () => false);
+      /** The middle of a control of the screen showing, in the page's own points; null where it is not laid or takes no press. */
+      const middle = (id) => run((id) => {
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const k = window.game.controls().find((b) => b.id === id && b.enabled && !b.unseen);
+        return k ? { x: r.left + ((k.x + k.width / 2) / c.width) * r.width, y: r.top + ((k.y + k.height / 2) / c.height) * r.height } : null;
+      }, id);
+      const click = async (id) => { const at = await middle(id); if (at === null || at.fault) return false; await page.mouse.click(at.x, at.y); return true; };
+      /** The ride as the rules hold it, and where a point `ahead` L to the knight's right lies on the page. */
+      const ride = (ahead = 0) => run((ahead) => {
+        const g = window.game;
+        const s = g.state();
+        if (s === null) return null;
+        const c = document.getElementById('stage');
+        const r = c.getBoundingClientRect();
+        const data = g.core.data;
+        const px = (x, y) => ({ x: r.left + ((x - (s.view.x - s.view.w / 2)) / s.view.w) * r.width, y: r.top + ((y - (s.view.y - s.view.h / 2)) / s.view.h) * r.height });
+        return {
+          tick: s.clock.tick, screen: g.screen(), steer: { ...s.rider.steer }, pos: { ...s.rider.pos }, speed: Math.hypot(s.rider.vel.x, s.rider.vel.y), full: s.build.derived.mountSpeed,
+          overlay: s.run.overlay !== null, at: px(s.rider.pos.x + ahead, s.rider.pos.y),
+          deadzone: data.number('mouse_steer_deadzone_L'), fullL: data.number('mouse_steer_full_L'), fullTilt: data.number('steer_full_tilt'),
+          settle: Math.ceil((data.number('rider_accel_s') + data.number('rider_stop_s')) * data.stepHz),
+        };
+      }, ahead);
+      /** Wait until the rules have stepped `steps` ticks more. */
+      const stepped = async (steps) => { const from = (await ride())?.tick ?? 0; return until((to) => (window.game.state()?.clock.tick ?? 0) >= to, 20000, from + steps); };
+      const tilt = (r) => Math.hypot(r.steer.x, r.steer.y);
+      /** The float's own slack under the full speed (a rounding of arithmetic, not a number of the game). */
+      const SLACK = 1e-9;
+
+      await page.goto(`${site.url}?mode=live&window=${name}`);
+      await run(async () => { await window.showcase.ready; });
+      // The route, by clicks alone.
+      const route = [];
+      route.push(['settings', await click('settings')]);
+      await until(() => window.game.screen().id === 'settings' && window.game.controls().some((c) => c.id === 'menu.settings.group_controls' && c.enabled), 20000);
+      route.push(['menu.settings.group_controls', await click('menu.settings.group_controls')]);
+      await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_control_mode:more' && c.enabled), 20000);
+      const dimmed = (await middle('setting:mouse_steer_hold_required')) === null;
+      route.push(['setting:mouse_control_mode:more', await click('setting:mouse_control_mode:more')]);
+      await until(() => window.game.controls().some((c) => c.id === 'setting:mouse_steer_hold_required' && c.enabled), 20000);
+      if (hold) route.push(['setting:mouse_steer_hold_required', await click('setting:mouse_steer_hold_required')]);
+      const set = await run(() => ({ mode: String(window.game.core.store.setting('mouse_control_mode')), hold: String(window.game.core.store.setting('mouse_steer_hold_required')) }));
+      route.push(['back', await click('back')]);
+      await until(() => window.game.screen().id === 'title' && window.game.controls().some((c) => c.id === 'menu.title.ride' && c.enabled), 20000);
+      route.push(['menu.title.ride', await click('menu.title.ride')]);
+      const riding = await until(() => window.game.state() !== null && window.game.state().clock.tick > 0, 60000);
+      say(route.every(([, went]) => went) && riding && dimmed && set.mode === 'steer' && (set.hold === 'on') === hold,
+        `${tag}: the route by clicks alone: ${route.map(([id, went]) => `${id}${went ? '' : ' (NOT LAID)'}`).join(', ')}; Hold click to steer took no press before Steer: ${dimmed}; the settings then: ${JSON.stringify(set)}; the ride begun: ${riding}`);
+
+      // The ride's lesson draws the mouse's own icon, by the way it steers (the device told at the press of Ride).
+      const first = await ride();
+      const lesson = `teach_ride_mouse_${hold ? 'hold' : 'point'}`;
+      const device = await run(() => window.game.core.ui().lesson?.device ?? null);
+      // With Hold click to steer nothing rides until the button is held, and the lesson stands. Without it the
+      // pointer, still where Ride was pressed, steers from the first step, and the lesson "fades as soon as the
+      // player steers" (game-plan/SCREENS-run.md l.907): the device told is read, and that he rode at once.
+      if (hold) say(first !== null && !first.fault && device === 'mouse_hold' && first.screen.id === 'teach_captions' && String(first.screen.moment).startsWith(lesson), `${tag}: the device told is ${device} and the ride's lesson is the mouse's (${lesson}): ${JSON.stringify(first?.screen)}`);
+      else say(first !== null && !first.fault && device === 'mouse_point' && (first.screen.id === 'hud' ? tilt(first) > 0 : String(first.screen.moment).startsWith(lesson)), `${tag}: the device told is ${device}; the pointer, where Ride was pressed, steers from the first step, so the lesson (${lesson}) is over at once: ${JSON.stringify({ screen: first?.screen, steer: first?.steer })}`);
+      if (stills) await page.screenshot({ path: `${out}/mouse--${name}--${hold ? 'hold' : 'point'}--lesson.png` });
+
+      // The pointer on the knight: inside the dead zone he stands.
+      let r = await ride(0);
+      await page.mouse.move(r.at.x, r.at.y);
+      await stepped(r.settle * 2);
+      const onHim = await ride(0);
+      say(tilt(onHim) === 0 && onHim.speed === 0, `${tag}: the pointer on the knight (inside ${onHim.deadzone} L): no steer and no speed: ${JSON.stringify({ steer: onHim.steer, speed: onHim.speed })}`);
+
+      // The pointer beyond the full distance, to his right.
+      const beyond = r.fullL + (r.fullL - r.deadzone);
+      r = await ride(beyond);
+      await page.mouse.move(r.at.x, r.at.y, { steps: 3 });
+      await stepped(r.settle * 2);
+      const far = await ride(0);
+      if (!hold) {
+        say(far.steer.x > 0 && far.speed >= far.full - SLACK && far.pos.x > onHim.pos.x,
+          `${tag}: the pointer ${beyond} L to his right (the full distance is ${far.fullL} L): he rides to it at the full speed: ${JSON.stringify({ steer: far.steer, speed: far.speed, full: far.full, from: onHim.pos.x, to: far.pos.x })}`);
+      } else {
+        say(tilt(far) === 0 && far.speed === 0 && far.pos.x === onHim.pos.x, `${tag}: the pointer ${beyond} L to his right, no button held: no steer, he stands: ${JSON.stringify({ steer: far.steer, speed: far.speed })}`);
+        await page.mouse.down();
+        await stepped(r.settle * 2);
+        const held = await ride(0);
+        say(held.steer.x > 0 && held.speed >= held.full - SLACK && held.pos.x > far.pos.x,
+          `${tag}: the left button held on the field: he rides to the pointer at the full speed: ${JSON.stringify({ steer: held.steer, speed: held.speed, full: held.full, from: far.pos.x, to: held.pos.x })}`);
+        await page.mouse.up();
+        await stepped(r.settle * 2);
+        const let_go = await ride(0);
+        say(tilt(let_go) === 0 && let_go.speed === 0, `${tag}: the button let go: no steer, he stands: ${JSON.stringify({ steer: let_go.steer, speed: let_go.speed })}`);
+      }
+
+      // A press on a control of the interface (Pause) does not steer: the press is the control's.
+      const pauseId = await run(() => window.game.controls().find((c) => c.enabled && !c.unseen && /pause/.test(c.id))?.id ?? null);
+      const pauseAt = pauseId === null ? null : await middle(pauseId);
+      if (pauseAt === null) say(false, `${tag}: the HUD lays no Pause to press: ${JSON.stringify(pauseId)}`);
+      else {
+        // Brought back onto the knight first, so nothing rides while the pointer goes to the control.
+        r = await ride(0);
+        if (hold) { await page.mouse.move(pauseAt.x, pauseAt.y, { steps: 3 }); }
+        else { await page.mouse.move(r.at.x, r.at.y); await stepped(r.settle * 2); await page.mouse.move(pauseAt.x, pauseAt.y); }
+        const before = await ride(0);
+        await page.mouse.down();
+        const paused = await until(() => window.game.screen().id === 'pause', 20000);
+        const under = await ride(0);
+        await page.mouse.up();
+        say(paused && (hold ? tilt(under) === 0 && under.pos.x === before.pos.x && under.pos.y === before.pos.y : under.tick - before.tick <= r.settle),
+          `${tag}: a press on ${pauseId}: the Pause opens${hold ? ' and the press steered nothing (he stands where he stood)' : ''}: ${JSON.stringify({ screen: under.screen, steer: under.steer, ticks: under.tick - before.tick })}`);
+      }
+      say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+      await context.close();
     }
   }
 } finally {
