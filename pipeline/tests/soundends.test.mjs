@@ -8,11 +8,11 @@ import { ROOT, loadData, recordText } from './helpers.mjs';
 import { readSoundEnds, SoundEndError } from '../lib/soundends.mjs';
 
 const made = loadData('sound-ends.json'), prov = loadData('provenance/sound-ends.json');
-const sound = loadData('sound.json'), soundProv = loadData('provenance/sound.json'), triggers = loadData('sound-triggers.json');
+const sound = loadData('sound.json'), soundProv = loadData('provenance/sound.json'), triggers = loadData('sound-triggers.json'), kitCards = loadData('kit-cards.json');
 const whereText = fs.readFileSync(path.join(ROOT, prov.where), 'utf8'), planText = recordText(prov.plan);
 const clone = (v) => JSON.parse(JSON.stringify(v));
 const run = (o = {}) => readSoundEnds({ rows: o.cues ?? sound.cues, order: sound.cueOrder, prov: soundProv.cues, musicOrder: sound.musicOrder }, o.triggers ?? triggers,
-  { path: prov.plan, text: o.plan ?? planText }, { path: prov.where, text: o.where ?? whereText });
+  { path: prov.plan, text: o.plan ?? planText }, { path: prov.where, text: o.where ?? whereText }, o.kitCards ?? kitCards);
 const rows = whereText.split('\n').filter(Boolean).slice(1).map((l, i) => ({ cells: l.split('\t'), line: i + 2 }));
 const hand = rows.filter((r) => r.cells[0] !== 'word');
 
@@ -73,3 +73,69 @@ test('sound ends: a cue of another name, a plan line that is no row, a row that 
   const moved = clone(triggers); moved.cues[made.loops[0]] = [{ trigger: 'riderHit', key: '' }];
   fails({ triggers: moved }, /gives an end for that start/);
 });
+
+test('sound ends: a boss\'s lasting thing ends under the name of its kit card, or at the moment that ends it, each read from its row and the plan; a row that no longer reads so stops the build by name', () => {
+  const fails = (o, re) => assert.throws(() => run(o), (e) => e instanceof SoundEndError && re.test(e.message), String(re));
+  const text = (list) => `${whereText.split('\n')[0]}\n${list.map((r) => r.cells.join('\t')).join('\n')}\n`;
+  const swap = (row, at, to) => text(rows.map((r) => (r === row ? { cells: r.cells.map((c, i) => (i === at ? to : c)) } : r)));
+  const planLines = planText.split('\n'), JOIN = triggers.join;
+  const bodyKey = (cue) => triggers.cues[cue].find((l) => l.trigger === 'bossBeat').key.split(JOIN)[0];
+  const lastsAs = hand.filter((r) => r.cells[0] === 'lastsAs'), endedBy = hand.filter((r) => r.cells[0] === 'endedBy'), moments = hand.filter((r) => r.cells[0] === 'endedByMoment');
+  assert.ok(lastsAs.length > 0 && endedBy.length > 0 && moments.length > 0);
+  for (const r of lastsAs) {
+    const [, cue, , code, planLine] = r.cells;
+    // the card's code stands in the cue's own row of the plan, and the key bears the card's name, the data's
+    assert.ok(planLines[Number(planLine) - 1].startsWith(`| ${cue} |`) && planLines[Number(planLine) - 1].includes(`(${code})`), cue);
+    assert.ok(made.ends[cue].some((l) => l.trigger === 'hazardEnded.owner' && l.key === [bodyKey(cue), kitCards.cards[code].name].join(JOIN)), cue);
+    // a hazard's end never bears a cue's id
+    for (const l of made.ends[cue]) if (l.trigger === 'hazardEnded.owner') assert.ok(!(l.key.split(JOIN)[1] in sound.cues), cue);
+  }
+  for (const r of endedBy) {
+    const [, cue, , by, planLine] = r.cells;
+    assert.ok(planLines[Number(planLine) - 1].startsWith(`| ${by} |`), cue);
+    assert.equal(sound.cues[by].name.split(':')[0], sound.cues[cue].name.split(':')[0], cue);
+    assert.ok(made.ends[cue].some((l) => l.trigger === 'bossBeat' && l.key === [bodyKey(cue), by].join(JOIN)), cue);
+    assert.ok(!made.ends[cue].some((l) => l.trigger === 'hazardEnded.owner'), cue);
+  }
+  for (const r of moments) {
+    const [, cue, , moment, planLine] = r.cells;
+    assert.ok(planLines[Number(planLine) - 1].startsWith(`| ${cue} |`), cue);
+    assert.ok(!(moment in sound.cues), cue);
+    assert.ok(made.ends[cue].some((l) => l.trigger === 'bossBeat' && l.key === [bodyKey(cue), moment].join(JOIN)), cue);
+    assert.ok(!made.ends[cue].some((l) => l.trigger === 'hazardEnded.owner'), cue);
+  }
+  // every one of them still ends with its body, and with the run last
+  for (const r of [...lastsAs, ...endedBy, ...moments]) {
+    const of = made.ends[r.cells[1]];
+    assert.ok(of.some((l) => l.trigger === 'lastGone.body' && l.key === bodyKey(r.cells[1])), r.cells[1]);
+    assert.equal(of[of.length - 1].trigger, 'runEnded', r.cells[1]);
+  }
+  const a = lastsAs[0], e = endedBy[0], m = moments[0];
+  // the card: one the kit does not hold, one the plan's row no longer names, no value at all
+  fails({ where: swap(a, 3, 'no such card') }, /is no card of the boss kit/);
+  const otherCard = kitCards.order.find((c) => !planLines[Number(a.cells[4]) - 1].includes(`(${c})`));
+  fails({ where: swap(a, 3, otherCard) }, /no longer names the kit card/);
+  fails({ plan: planLines.map((l, i) => (i === Number(a.cells[4]) - 1 ? l.replace(`(${a.cells[3]})`, '(of other words)') : l)).join('\n') }, /no longer names the kit card/);
+  fails({ where: swap(a, 3, '') }, /needs value/);
+  const noName = clone(kitCards); delete noName.cards[a.cells[3]];
+  fails({ kitCards: noName }, /is no card of the boss kit/);
+  // the cue that ends: no cue, a row of the plan that is another cue's, a cue of another body, the same row twice
+  fails({ where: swap(e, 3, 'no such cue') }, /is no cue of the plan's sound list/);
+  fails({ where: swap(e, 4, a.cells[4]) }, /the cue that ends .* stands elsewhere/);
+  const stranger = sound.cueOrder.find((id) => sound.cues[id].name.split(':')[0] !== sound.cues[e.cells[1]].name.split(':')[0]);
+  fails({ where: swap(e, 3, stranger).replace(`${stranger}\t${e.cells[4]}`, `${stranger}\t${soundProvLine(stranger)}`) }, /is of another body/);
+  fails({ where: text([...rows, e]) }, /has two rows of the kind endedBy and the value/);
+  // the moment: a cue's id is no short name, nor are words with a space; its line is the loop's own row
+  fails({ where: swap(m, 3, e.cells[3]) }, /is no short name of a moment/);
+  fails({ where: swap(m, 3, 'two words') }, /is no short name of a moment/);
+  fails({ where: swap(m, 4, e.cells[4]) }, /rests on the loop's own row/);
+  // the kind of before is no kind any more: a lasting thing must say how it ends
+  fails({ where: swap(m, 0, 'lasting') }, /is no kind of row/);
+});
+
+/** The line of game-plan/SOUND.md that bears a cue's row. */
+function soundProvLine(cue) {
+  const at = planText.split('\n').findIndex((l) => l.startsWith(`| ${cue} |`));
+  assert.ok(at >= 0, cue);
+  return at + 1;
+}

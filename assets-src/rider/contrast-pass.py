@@ -13,7 +13,7 @@ What is measured here and not there:
                  pixels a L (proof/level.json);
   the ink        what the edge changes on the picture (the rig with its edge against the rig without);
   the floor      nine patches of the build's own LA1 floor (assets-src/floor-la1): three of the grass, three with
-                 an earth patch, three with paving; and, beside them, the nine patches the plan's procedure
+                 a patch of worn earth (`wear_*`), three with paving; and, beside them, the nine patches the plan's procedure
                  takes from its LA1 reference (git show, if the object is there).
 
 No number of the game is typed: the edge's and the shadow's sizes come by name from
@@ -159,7 +159,8 @@ def build_floors(px):
     for i, f in enumerate((0.25, 0.5, 0.75)):
         x, y = round(base.width * f - w / 2), round(base.height * f - h / 2)
         out.append((f'grass {i + 1}', np.array(base.crop((x, y, x + w, y + h))), (w / 2, h * 0.7)))
-    kinds = sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(folder, 'earth_*.png')))
+    # the floor's painter names its patches of bare earth `wear_*` since FLOOR 5 (they were `earth_*`)
+    kinds = sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(folder, 'wear_*.png')))
     stones = sorted(os.path.basename(p)[:-4] for p in glob.glob(os.path.join(folder, 'paving_*.png')))
     pick = lambda row: [row[0], row[len(row) // 2], row[-1]]
     for name in pick(kinds) + pick(stones):

@@ -248,13 +248,30 @@ describe('the stampede\'s turn on a level with a Crow Sweep, in the director\'s 
     expect(liveAt - laid).toBe(bed.sim.ctx.ticks(data.number('ev_stampede_warn_s')));
   });
 
-  it('a level with no flock runs its stampede as before', () => {
+  // One ride in three tests, each a part of it, so that each stays well under the runner's own limit on a
+  // loaded machine (the mapper's O696; as one test it took 3,783 ms inside a whole run); no limit is lifted.
+  describe('a level with no flock runs its stampede as before', () => {
     const plain = levels.find((l) => sweepBody(data, l) === null)!;
     const bed = makeBed({ start: { level: `${plain.landCode}.${plain.level}` as LevelId } });
+    const first = data.number('ev_stampede_first_s');
     let lane = false;
-    bed.toWave(data.number('ev_stampede_first_s') + data.number('ev_stampede_warn_s'), (state) => {
+    const watch = (state: typeof bed.state): void => {
       if (state.hazards.some((h) => h.attack === 'Stampede lane')) lane = true;
+    };
+
+    it('half the way to the first stampede: no lane yet', () => {
+      bed.toWave(first / 2, watch);
+      expect(lane).toBe(false);
     });
-    expect(lane).toBe(true);
+
+    it('three quarters of the way: no lane yet', () => {
+      bed.toWave((first * 3) / 4, watch);
+      expect(lane).toBe(false);
+    });
+
+    it('by the end of the first stampede\'s warning its lane was on the ground', () => {
+      bed.toWave(first + data.number('ev_stampede_warn_s'), watch);
+      expect(lane).toBe(true);
+    });
   });
 });
