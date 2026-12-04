@@ -123,6 +123,20 @@ export interface BombardierSeams extends BeatSeams {
    */
   lays?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): Ground[] | null;
   /**
+   * Asked on every tick of a rest: the band it keeps from the rider, in the place of the kit's
+   * (bombardier.keep_from_L, bombardier.keep_to_L): beyond `toL` it walks in to it, nearer than `fromL` it
+   * backs off to it, both at Walk; one keep is a band of no width. The length it flees within stays the
+   * kit's (LA6-ashen-citadel.md l.79 to l.85, the Cannon Warden's keep).
+   */
+  keeps?(state: State, ctx: Ctx, fight: BossFight, body: Enemy): { fromL: number; toL: number } | null;
+  /**
+   * Asked when an attack that is thrown from a place would begin (today the Fuse Roll alone): the place its
+   * lane starts, in the place of the front edge of the Bombardier's own body; the lane is aimed from there
+   * at the rider. The Bombardier stands and faces the rider as it does (LA6-ashen-citadel.md l.79 to l.85:
+   * the roll is the Hammer Warden's). A second body's front edge is the signature's to add.
+   */
+  from?(state: State, ctx: Ctx, fight: BossFight, body: Enemy, attack: BombardierAttack): Vec | null;
+  /**
    * Asked on every tick but those of the walk in, an opening and a beat. An answer breaks off what it does:
    * rings not yet burst and a keg not yet rolling are cleared, what strikes finishes (l.160), it stands open
    * for the seconds, and what follows the attack follows the stand. With `blast` it takes the share of a
@@ -639,9 +653,12 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const c = kit.roll;
     const ring = fight.ring!;
     const rider = state.rider.pos;
-    const aim = angleTo(body.pos, rider, own.aim);
+    const facing = angleTo(body.pos, rider, own.aim);
+    // The lane's start: the front edge of its body (l.153), or the place the signature answers (from).
+    const given = seamsFor(state)?.from?.(state, ctx, fight, body, 'roll') ?? null;
+    const aim = given ? angleTo(given, rider, facing) : facing;
     const u = unitOf(aim);
-    const from = { x: body.pos.x + u.x * body.hurtRadius, y: body.pos.y + u.y * body.hurtRadius };
+    const from = given ? { x: given.x, y: given.y } : { x: body.pos.x + u.x * body.hurtRadius, y: body.pos.y + u.y * body.hurtRadius };
     const length = Math.max(0, Math.min(c.longL, toFirstWall(state.field.bounds ?? null, ring, from, aim)));
     const lane = { x0: from.x + 0, y0: from.y + 0, x1: from.x + u.x * length + 0, y1: from.y + u.y * length + 0, length };
     // The lane as it is told and checked: the STAND-IN of role.ts (bandOn), past neither end of the card.
@@ -650,7 +667,7 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
     const travel = Math.max(1, ctx.ticks(length / kit.runLs));
     const end = { x: lane.x1, y: lane.y1, r: c.radiusL };
     if (!lock(state, ctx, fight, body, { name: c.name, class: c.endClass, strikeS: 0 }, 'roll', 0, [end], tellS, travel, [mark])) return plainInstead(state, ctx, fight);
-    own.aim = aim + 0;
+    own.aim = facing + 0;
     const liveAt = tell(state, ctx, fight, own, 'roll', tellS);
     const hazard = addHazard(state, {
       ownerId: body.id, owner: 'boss', attack: c.name, class: c.class, phase: 'tell', shape: mark,
@@ -1005,9 +1022,13 @@ export function bombardier(frame: Frame, signs: readonly Signature<BombardierSea
       const rider = state.rider.pos;
       const away = dist(body.pos, rider);
       own.aim = angleTo(body.pos, rider, own.aim) + 0;
+      // The band: the signature's where it answers one (keeps), the kit's where it does not.
+      const band = seamsFor(state)?.keeps?.(state, ctx, fight, body) ?? null;
+      const keepFromL = band ? band.fromL : kit.keepFromL;
+      const keepToL = band ? band.toL : kit.keepToL;
       if (kit.fleeL !== null && away < kit.fleeL) flee(rider, run);
-      else if (kit.keepFromL !== null && away < kit.keepFromL) flee(rider, Math.min(walk, kit.keepFromL - away));
-      else if (kit.keepToL !== null && away > kit.keepToL) rideToward(footing, ring, body, rider, Math.min(walk, away - kit.keepToL), own.round);
+      else if (keepFromL !== null && away < keepFromL) flee(rider, Math.min(walk, keepFromL - away));
+      else if (keepToL !== null && away > keepToL) rideToward(footing, ring, body, rider, Math.min(walk, away - keepToL), own.round);
     }
     holdOnGround(footingOf(state), ring, body);
   }
