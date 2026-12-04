@@ -45,6 +45,10 @@
 //     --revive <step> ... --film <lead>,<tail> [--on yes]   no sheet's pictures: a clip of the rise at the game's own speed, into --out
 //     --revive <step> ... --near <L>               who stands within <L> of him by the rules on each picture, into revive.json
 //     --floor <step> [--place "dx,dy;dx,dy" --after 30]   no still: the field at <step>; with --place his picture alone on those pieces of it, plain and with the aura
+//     --floor ... --gilt "name=dye,sheen,rim,dark;name=..."   A SHEET'S CURE OF THE AURA, NOT THE GAME'S (BUILD-40, 7; index.ts, `Gilt`): beside each
+//                                               picture with the aura as built, the same moment with each of those looks (gilt-<name>-<i>.png);
+//                                               --window <key>: in that window (into out/work/rider/floor-<key>/); --flashing and --reduce as ever
+//     --revive ... --gilt "name=dye,sheen,rim,dark" [--tag <word>]   the rise's pictures with that look by the page's hand
 //     --follow <ticks>                          with --strip: AN OFFER'S SHEET, NOT THE GAME: the cape and the tail drop on the tick of a turn and stream out over those ticks (level.ts, `follow`)
 //     --only                                    with --strip: the strip alone, no still of the four windows
 //     --movie <step> --ticks 240 --words "<what>"   no still: a clip of the wide window at the game's own speed, a picture a step from that step
@@ -81,6 +85,12 @@ if (a.scan === undefined && a.pair === undefined && a.stop === undefined && a.st
 const file = JSON.parse(readFileSync(at(replay), 'utf8'));
 const name = basename(replay, '.json');
 const windows = Object.entries(cfg.windows).filter(([, w]) => w && typeof w === 'object');
+// --gilt "name=dye,sheen,rim,dark;...": the looks of a sheet's cure of the aura (index.ts, `Gilt`), by name
+const gilts = typeof a.gilt !== 'string' ? [] : a.gilt.split(';').map((one) => {
+  const [name, shares] = one.split('=');
+  const [dye, sheen, rim, dark] = shares.split(',').map(Number);
+  return [name, { dye, sheen, rim, dark }];
+});
 const capeLook = a.cape === 'bare' ? 'bare' : 'edged';
 const asked = [a.cape === undefined ? '' : `cape=${capeLook}`, a.hurt === 'off' ? 'hurt=off' : '', a.reduce === 'on' || a.reduce === 'rules' ? `reduce=${a.reduce}` : '', typeof a.line === 'string' ? `line=${a.line}` : '', a.flashing === 'reduced' || a.flashing === 'off' ? `flashing=${a.flashing}` : ''].filter(Boolean).join('&');
 const LEVEL = `/src/world/rider/dev/level.html${asked ? `?${asked}` : ''}`;
@@ -236,7 +246,7 @@ try {
     if (a.revive !== undefined) {
       // no still: the revive prompt and the rise by the rules, then the death that follows (the pictures never committed)
       if (key !== only) { await context.close(); continue; }
-      const dir = `out/work/rider/revive${key === 'wide' ? '' : `-${key}`}`;
+      const dir = `out/work/rider/revive${key === 'wide' ? '' : `-${key}`}${typeof a.tag === 'string' ? `-${a.tag}` : ''}`;
       rmSync(at(dir), { recursive: true, force: true });
       mkdirSync(at(dir), { recursive: true });
       const from = Number(a.revive);
@@ -316,6 +326,12 @@ try {
         fact.riseStood = await page.evaluate(([to, n]) => window.riderLevel.toTick(to, n), [fact.rise.tick + t, Number(a.limit ?? 8000)]);
         if (fact.riseStood.tick !== fact.rise.tick + t) throw new Error(`the world did not reach tick ${fact.rise.tick + t}: ${JSON.stringify(fact.riseStood)}`);
         fact.riseRider = await shoot(`rise-${String(t).padStart(5, '0')}`);
+        // the sheet's cures of the aura: the same tick by the same rules with the page's look in place of the aura as built
+        for (const [name, g] of gilts) {
+          await page.evaluate((look) => window.riderLevel.gilt(look), g);
+          await shoot(`gilt-${name}-rise-${String(t).padStart(5, '0')}`);
+          await page.evaluate(() => window.riderLevel.gilt(null));
+        }
       }
       if (fact.fallAges.length) {
         fact.death = await page.evaluate((n) => window.riderLevel.until('end', n), Number(a.limit ?? 8000));
@@ -373,8 +389,8 @@ try {
       // the field (floor.png, floor.json) from which the sheet's script names the palest and the darkest piece; with
       // --place "dx,dy;dx,dy" (L from the rider's own place) his picture alone is laid on each: plain, then a rise by the page's
       // hand at that step and the world stepped --after ticks on: with the aura. The pictures never committed.
-      if (key !== 'wide') { await context.close(); continue; }
-      const dir = 'out/work/rider/floor';
+      if (key !== only) { await context.close(); continue; }
+      const dir = `out/work/rider/floor${only === 'wide' ? '' : `-${only}`}${typeof a.tag === 'string' ? `-${a.tag}` : ''}`;
       mkdirSync(at(dir), { recursive: true });
       const stood = await page.evaluate((s) => window.riderLevel.stepTo(s), Number(a.floor));
       const shot = async (file) => {
@@ -404,7 +420,14 @@ try {
         for (const [i, [dx, dy]] of places.entries()) {
           await page.evaluate(([x, y]) => window.riderLevel.place(x, y), [dx - (moved.x - fact.was.x), dy - (moved.y - fact.was.y)]);
           fact.aura.push(await shot(`aura-${i}`));
+          // the sheet's cures, each the same moment and place with the page's look in place of the aura as built
+          for (const [name, g] of gilts) {
+            await page.evaluate((look) => window.riderLevel.gilt(look), g);
+            await shot(`gilt-${name}-${i}`);
+            await page.evaluate(() => window.riderLevel.gilt(null));
+          }
         }
+        fact.gilts = Object.fromEntries(gilts);
         writeFileSync(at(`${dir}/place.json`), JSON.stringify(fact, null, 2) + '\n');
         console.log(`proof: the aura on ${places.length} pieces of the floor at step ${stood.step}, ${after} ticks after a rise by the page's hand, in ${dir}`);
       }

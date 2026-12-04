@@ -20,7 +20,7 @@ import { stepHz } from '../../../sim/contract/ticks';
 import { FLAG, install, lookFor, packOf } from '../../index';
 import type { WorldDoor } from '../../index';
 import { CAPE, FLASH_LINE, installRider, riderPlan } from '../index';
-import type { Proof } from '../index';
+import type { Gilt, Proof } from '../index';
 import { settingNumber } from '../../../data/index';
 
 const canvas = document.getElementById('stage') as HTMLCanvasElement;
@@ -344,6 +344,14 @@ const riderLevel = {
   /** The offer's sheet of a turn whose cape and tail follow for `ticks` ticks (null: none); see `moment.follow` above. */
   follow(ticks: number | null): void {
     moment.follow = ticks;
+  },
+  /**
+   * A SHEET'S CURE OF THE AURA, NOT THE GAME'S (BUILD-40, point 7; index.ts, `Gilt`): the painter is given these
+   * shares by the page's hand (null: the aura as built).
+   */
+  gilt(g: Gilt | null): void {
+    if (g === null) delete proof.gilt;
+    else proof.gilt = g;
   },
   /** Where the rules' rider is on the field, in L. */
   where(): { x: number; y: number } {

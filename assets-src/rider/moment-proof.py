@@ -361,7 +361,8 @@ elif mode in ('floor-pick', 'floor'):
     # `floor`: the sheet. The measures are the sheet's own, none of the game's.
     import numpy as np
     PIECE_L, EDGE_L = 1.25, 2.5
-    folder = os.path.join(ROOT, 'out/work/rider/floor')
+    # a fourth word names another of the four windows: its field lies in out/work/rider/floor-<key>/
+    folder = os.path.join(ROOT, 'out/work/rider/floor' + (f'-{sys.argv[4]}' if len(sys.argv) > 4 else ''))
     fact = json.load(open(os.path.join(folder, 'floor.json')))
     if fact['step'] != at or fact['enemies'] != 0: sys.exit(f"the field's picture is of step {fact['step']} with {fact['enemies']} enemies")
     field = Image.open(os.path.join(folder, 'floor.png')).convert('RGB')
@@ -402,5 +403,109 @@ elif mode in ('floor-pick', 'floor'):
         bar(d, W, BAR + CH, f"{BIG}00 percent, with the aura. Mean lightness of the piece ({PIECE_L} L square, Rec. 709 luma of 255): {', '.join(said)}. His picture alone is laid there by the proof page; the rise is the page's hand.")
         bar(d, W, H - BAR, tree_words)
         print(save(sheet, f"Golden aura over the palest and the darkest floor, own ride of {os.path.basename(fact['replay'])[:-5]} at step {at}, laid there by the proof page"))
+elif mode == 'gilt':
+    # THE AURA'S CURE, A SHEET FIRST (BUILD-40, point 7): the aura as built beside the cure the proof page lays (index.ts, `Gilt`),
+    # on the palest and the darkest piece of the floor in the four windows, and through a rise by the rules. Stills: aura-cure.sh.
+    # THE SHEET IS NOT WRITTEN unless every pair it sets side by side differs, measured here on the stills themselves.
+    import numpy as np
+    def differ(a, b):
+        d = np.abs(np.asarray(a).astype(int) - np.asarray(b).astype(int)).sum(axis=2) > 0
+        if not d.any(): return 0, None
+        ys, xs = np.where(d)
+        return int(d.sum()), (int(xs.min()), int(ys.min()), int(xs.max()) + 1, int(ys.max()) + 1)
+    WINDOWS = (('wide', 'wide 1920x1080', ''), ('ipad', 'iPad 2048x1536', '-ipad'), ('phoneUpright', 'upright phone 1179x2556', '-phoneUpright'), ('phoneSideways', 'sideways phone 2556x1179', '-phoneSideways'))
+    PIECES = ('palest', 'darkest')
+    LOOKS = (('aura', 'AS BUILT'), ('gilt-cure', 'CURE'))
+    CW, CH, BW, BH, BIG, LIFT, SW, SH = 300, 260, 200, 180, 3, 40, 200, 220
+    W = 4 * BW * BIG
+    rise = json.load(open(os.path.join(ROOT, 'out/work/rider/revive-cure/revive.json')))
+    ticks = [t for t in rise['riseTicks'] if t in (0, 6, 29, 59, 89, 118, 119)]
+    RW, RH = W // len(ticks), 250
+    H = BAR * 2 + CH + BAR + BH * BIG + BAR + SH + BAR * 2 + RH * 2 + BAR * 6
+    sheet, d = new(W, H)
+    least, said, boxes = None, [], []
+    def pair(a, b, what):
+        global least
+        n, _ = differ(a, b)
+        if n == 0: sys.exit(f'THE SAME, pixel for pixel, and the sheet is not written: {what}')
+        least = n if least is None else min(least, n)
+    def still(folder, name): return Image.open(os.path.join(ROOT, folder, name + '.png')).convert('RGB')
+    def crop(im, r, w, h, lift=LIFT):
+        x, y = round(r['x']), round(r['y']) - lift
+        return im.crop((x - w // 2, y - h // 2, x + w // 2, y + h // 2))
+    stills = {}
+    for key, _, tail in WINDOWS:
+        folder = f'out/work/rider/floor{tail}'
+        place = json.load(open(os.path.join(ROOT, folder, 'place.json')))
+        if place['step'] != at or place['enemies'] != 0: sys.exit(f"{folder}: step {place['step']}, {place['enemies']} enemies")
+        for i, piece in enumerate(PIECES):
+            ims = {look: still(folder, f'{look}-{i}') for look, _ in LOOKS}
+            none = still(folder, f'gilt-none-{i}')
+            pair(ims['aura'], ims['gilt-cure'], f'{key} {piece}: the aura as built and the cure')
+            pair(none, ims['gilt-cure'], f'{key} {piece}: no aura and the cure')
+            # the other windows' crops stand on the middle of what the built aura changes (measured), so that none is cut
+            bb = differ(none, ims['aura'])[1]
+            if bb[2] - bb[0] > SW or bb[3] - bb[1] > SH: sys.exit(f'{key} {piece}: the built aura, {bb[2] - bb[0]}x{bb[3] - bb[1]}, is cut by a crop {SW}x{SH}')
+            stills[key, piece] = (ims, place['aura'][i], {'x': (bb[0] + bb[2]) / 2, 'y': (bb[1] + bb[3]) / 2})
+            if key == 'wide':
+                # the size the sheet claims, measured on the stills: the box of the pixels each look changes against the same moment with no aura
+                (nb, bb), (nc, bc) = differ(none, ims['aura']), differ(none, ims['gilt-cure'])
+                r = place['aura'][i]
+                boxes.append(f"{piece}: as built {nb} px in a box {bb[2] - bb[0]}x{bb[3] - bb[1]}, the cure {nc} px in a box {bc[2] - bc[0]}x{bc[3] - bc[1]}")
+                # the place the sheet claims: his picture is drawn there (the still changes round it against the field without him)
+                if not (bc[0] <= r['x'] <= bc[2] and bc[1] <= r['y'] - LIFT <= bc[3]): sys.exit(f'{piece}: the cure is not drawn at {r}')
+    y = 0
+    bar(d, W, y, f"THE AURA AFTER A RISE: AS BUILT (left of each pair) AND THE CURE OFFERED (right), A SHEET AND NO LOOK OF THE GAME YET. Wide window, 100 percent, {place['after']} ticks after a rise by the page's hand: the floor alone, as built, the cure; on the PALEST piece (left three) and the DARKEST (right three).")
+    y += BAR
+    bar(d, W, y, "AS BUILT: the gold elite_rim_gold_rgb ADDED AS LIGHT round him and over him. THE CURE: his own layers DYED that gold, the gold added as light ON HIS PICTURE ALONE, and round his contour a PAINTED gold line with the rig's dark edge outside it. No light on the floor.")
+    y += BAR
+    field = still('out/work/rider/floor', 'floor')
+    for i, piece in enumerate(PIECES):
+        ims, r, _ = stills['wide', piece]
+        x0 = (W - 6 * CW) // 2 + i * 3 * CW
+        r0 = json.load(open(os.path.join(ROOT, 'out/work/rider/floor/place.json')))['plain'][i]
+        sheet.paste(crop(field, r0, CW, CH), (x0, y))
+        for k, (look, _) in enumerate(LOOKS): sheet.paste(crop(ims[look], r, CW, CH), (x0 + (k + 1) * CW, y))
+    y += CH
+    bar(d, W, y, f"{BIG}00 percent, the same four stills: palest as built, palest cure, darkest as built, darkest cure.")
+    y += BAR
+    for i, piece in enumerate(PIECES):
+        ims, r, _ = stills['wide', piece]
+        for k, (look, _) in enumerate(LOOKS):
+            sheet.paste(crop(ims[look], r, BW, BH).resize((BW * BIG, BH * BIG), Image.NEAREST), ((i * 2 + k) * BW * BIG, y))
+    y += BH * BIG
+    bar(d, W, y, 'THE THREE OTHER WINDOWS, 100 percent, each on its own palest and darkest piece: ' + '; '.join(w[1] for w in WINDOWS[1:]) + '. In each: palest as built, palest cure, darkest as built, darkest cure.')
+    y += BAR
+    for w, (key, _, _) in enumerate(WINDOWS[1:]):
+        for i, piece in enumerate(PIECES):
+            ims, _, mid = stills[key, piece]
+            for k, (look, _) in enumerate(LOOKS):
+                sheet.paste(crop(ims[look], mid, SW, SH, 0), (((w * 2 + i) * 2 + k) * SW, y))
+    y += SH
+    folder = 'out/work/rider/revive-cure'
+    bar(d, W, y, f"THROUGH A RISE BY THE RULES (own ride of {os.path.basename(rise['replay'])[:-5]}, fallen at step {rise['prompt']['step']}), wide, 100 percent, ticks after the rise: {', '.join(str(t) for t in ticks)} (the last: the safety has ended, nothing stands). Upper row as built, lower row the cure.")
+    y += BAR
+    bar(d, W, y, "THE RING OF DASHES and the burst on the first ticks are NOT the aura and not the knight's painter's: the scene lists them at the rules' `revived` (kind ring, looks revive and reviveFloor); the effects' painter draws them (src/world/effects/rings.ts, reviveRing).")
+    y += BAR
+    for i, t in enumerate(ticks):
+        a, b = still(folder, f'rise-{t:05d}'), still(folder, f'gilt-cure-rise-{t:05d}')
+        if t < ticks[-1]: pair(a, b, f'the rise, tick {t}')
+        elif differ(a, b)[0] != 0: sys.exit(f'tick {t}: the safety has ended and the two stills are not one')
+        sheet.paste(crop(a, rise['riders'][f'rise-{t:05d}'], RW, RH), (i * RW, y))
+        sheet.paste(crop(b, rise['riders'][f'gilt-cure-rise-{t:05d}'], RW, RH), (i * RW, y + RH))
+    y += RH * 2
+    flash = sys.argv[4] if len(sys.argv) > 4 else 'UNKNOWN whether Flashing changes it: not measured in this run.'
+    bar(d, W, y, f"MEASURED by this script on the stills: every pair set side by side differs, the least by {least} pixels; on the last tick of the rise's row the two are one still.")
+    y += BAR
+    bar(d, W, y, f"MEASURED, wide, the pixels each look changes against the same moment with no aura: {'; '.join(boxes)}.")
+    y += BAR
+    bar(d, W, y, flash)
+    y += BAR
+    bar(d, W, y, f"The cure's shares, the sheet's own picks: dye {place['gilts']['cure']['dye']}, light on him {place['gilts']['cure']['sheen']}, the line {place['gilts']['cure']['rim']} of the built aura's reach (it draws in as the safety runs out, as the built aura does), the dark outside it {place['gilts']['cure']['dark']} of the line.")
+    y += BAR
+    bar(d, W, y, "His picture alone is laid on the pieces by the proof page; the pieces are found by measure (mean Rec. 709 luma of a piece 1.25 L square). Not yet judged on a paler land: none is built.")
+    y += BAR
+    bar(d, W, y, tree_words)
+    print(save(sheet, f"Golden aura after a rise as built beside the cure offered, a sheet and no look of the game, on the palest and the darkest floor in the four windows and through a rise by the rules"))
 else:
-    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall|prompt|floor-pick|floor <step> "<words of the tree>"')
+    sys.exit('moment-proof.py flashing|aura|fall|revive|end|lord|windows-rise|windows-fall|prompt|floor-pick|floor|gilt <step> "<words of the tree>"')

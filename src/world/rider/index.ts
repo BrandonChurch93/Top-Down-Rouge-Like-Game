@@ -39,6 +39,8 @@ const RIG = rigJson as unknown as {
 };
 
 const WHITE = 0xffffff;
+/** The most a colour's channel holds. */
+const BYTE = 0xff;
 const PER_CENT = 100;
 /** A whole turn of a swing, in radians: a unit of angle, not a number of the game. */
 const TURN = Math.PI * 2;
@@ -451,6 +453,38 @@ export interface Proof {
    * it was. The game gives none: since BUILD-38 the data's `facing_flip_s` is to be 0 and he is mirrored whole.
    */
   flipTicks?: number;
+  /**
+   * A CURE OF THE AURA'S LOOK ON A SHEET, NOT THE GAME'S (the manager's BUILD-40, point 7: the aura as built is
+   * `a soft lemon light round his outline ... NO GOLD IN IT`, and a glow on the floor is danger's alone, LR290 (1);
+   * the cure is `gold as the kit's gold, on his own picture and the mount's, nothing of it a glow on the floor`,
+   * `A SHEET FIRST`). The game gives none, and the aura is laid as built. See `Gilt`.
+   */
+  gilt?: Gilt;
+}
+
+/**
+ * The cure's levers, each a share and the proof page's own until the sheet is judged: nothing of it is light added
+ * to the floor. `dye`: how far each of his layers is dyed toward the gold (0: as painted; 1: its whites are the
+ * gold), paint on his own picture. `sheen`: the share of gold added as light over each layer's shape, on his
+ * picture alone. `rim`: a painted line of gold round
+ * his contour, whole and not a light, as far out as this share of the aura's reach (0: none), and `dark`, the share
+ * of that line's width laid outside it in the rig's dark edge colour so that the gold holds on a pale floor.
+ */
+export interface Gilt {
+  dye: number;
+  sheen: number;
+  rim: number;
+  dark: number;
+}
+
+/** A colour moved a share of the way from white to `to`, channel by channel: the dye of a layer. */
+export function dyeToward(to: number, share: number): number {
+  let out = 0;
+  for (const shift of [16, 8, 0]) {
+    const c = (to >> shift) & BYTE;
+    out |= Math.round(BYTE + (c - BYTE) * share) << shift;
+  }
+  return out;
 }
 
 /**
@@ -500,8 +534,11 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       const f = frames(name);
       if (f) sink.picture(name, x0 + at[0]! * w, y0 + at[1]!, f.wL * w, f.hL, rot * side, tint, share, f.ax, f.ay, add ? true : undefined);
     };
+    // the sheet's cure of the aura (Proof.gilt), only while the aura stands; the game gives none
+    const gilt = pose.aura > 0 ? proof.gilt : undefined;
+    const dyed = gilt && gilt.dye > 0 ? dyeToward(p.aura.gold, gilt.dye) : WHITE;
     const layer = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
-      one(`${part}/${key}`, at, rot);
+      one(`${part}/${key}`, at, rot, 1, dyed);
       if (edged) one(`${part}/edge-${key}`, at, rot);
     };
     // the knight rides the stride: lifted out of the saddle by the key's `rise`, leaning by its `lean` about
@@ -527,7 +564,13 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
       lay(`${KNIGHT}/flash-${pose.cape}`, collar, pose.capeRot);
       lay(`${KNIGHT}/flash-knight`, seat, join.lean);
     };
-    if (pose.aura > 0) {
+    if (gilt) {
+      // the cure: no light round him. A painted line of gold round his contour, whole, and outside it the rig's
+      // dark edge colour, both under his layers (as the hurt's outline is laid, below)
+      const far = pose.aura * gilt.rim;
+      if (far > 0 && gilt.dark > 0) ring(far * (1 + gilt.dark), p.hurt.dark, 1);
+      if (far > 0) ring(far, p.aura.gold, 1);
+    } else if (pose.aura > 0) {
       // the golden aura of a rise, on his own picture and under all of it, nothing of it on the floor as a
       // shape of its own: his layers' shapes in gold, laid at a share round him at the aura's reach and at
       // even shares of it inward, each added to what lies under it (a light, so that it shows on a pale floor
@@ -546,7 +589,9 @@ export function riderPainter(frames: FrameBook, cape: CapeLook = CAPE, hurt = tr
     }
     // what is laid over a layer: the gold of the aura added to it, and the hit's white shape at its share
     const over = (part: string, key: string, at: readonly number[], rot: number, edged: boolean): void => {
-      if (pose.aura > 0) one(`${part}/flash-${key}`, at, rot, p.aura.sheen, p.aura.gold, true);
+      if (gilt) {
+        if (gilt.sheen > 0) one(`${part}/flash-${key}`, at, rot, gilt.sheen, p.aura.gold, true);
+      } else if (pose.aura > 0) one(`${part}/flash-${key}`, at, rot, p.aura.sheen, p.aura.gold, true);
       if (lit > 0) {
         one(`${part}/flash-${key}`, at, rot, lit);
         if (edged && line === 'edge' && hurt && pose.hurt > 0) one(`${part}/edge-${key}`, at, rot);
