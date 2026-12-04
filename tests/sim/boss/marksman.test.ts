@@ -1552,6 +1552,45 @@ describe('the seams of a land\'s signature (MarksmanSeams)', () => {
     }
   });
 
+  it('Ground.mark and Ground.shared (SIGNS B\'s one mark word; SIGNS A\'s one hit): a ground that names its footprint\'s family has it printed on each of its marks from the tick it is laid, the shape its own; one that says its marks share one hit has them in one group, the first mark\'s; a ground that says neither is laid as before', () => {
+    for (const mode of ['said', 'plain'] as const) {
+      const seams: MarksmanSeams = {};
+      const f = fixture(false, seams);
+      const place = (k: number) => at(middle(f), 2 + k, 1);
+      const marks = (): AnyShape[] => [0, 1].map((k) => ({ kind: 'circle' as const, x: place(k).x, y: place(k).y, r: 1 / 2 }));
+      let askedOn = -1;
+      seams.flown = () => {
+        if (askedOn >= 0) return null;
+        askedOn = f.state.clock.tick;
+        const ground: Ground = { name: 'a spark', class: 'Graze', tellS: T.life, lifeS: T.life, once: true, marks: marks() };
+        return mode === 'said' ? { ...ground, mark: 'ring', shared: true } : ground;
+      };
+      until(f, () => {
+        park(f);
+        return askedOn >= 0;
+      }, 'the end of a line that struck');
+      const sparks = f.state.hazards.filter((h) => h.attack === 'a spark');
+      expect(sparks).toHaveLength(2);
+      if (mode === 'plain') {
+        for (const h of sparks) {
+          expect('mark' in h).toBe(false);
+          expect('group' in h).toBe(false);
+        }
+        continue;
+      }
+      sparks.forEach((h, k) => {
+        // The tell's first tick is the role's word on every hazard of a boss (role.ts, H6).
+        expect(h.tellAt).toBe(askedOn);
+        expect(h.mark).toEqual({ kind: 'ring', shape: marks()[k], from: askedOn });
+        // The print is its own copy: moving the hazard's shape moves no print.
+        expect(h.mark!.shape).not.toBe(h.shape);
+        expect(h.group).toBe(sparks[0]!.id);
+        expect(h.once).toBe(true);
+        expect('again' in h).toBe(false);
+      });
+    }
+  });
+
   it('flown: told when each line\'s strike is over, with whether it hit; ground it answers is laid beside the loop, a tell and then live', () => {
     const seams: MarksmanSeams = {};
     const f = fixture(false, seams);
