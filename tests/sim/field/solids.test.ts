@@ -102,7 +102,9 @@ describe('where the solids stand', () => {
       const f = fixture(undefined, level);
       const shape = row[shapes.header.indexOf('Map shape')];
       expect(mapShape(f.state)).toBe(shape);
-      const all = wide(f);
+      // The solids of the ground: a walled map's walls, laid as solids of class 'wall' past its bounds, are
+      // held by ./map-walls.test.ts.
+      const all = wide(f).filter((s) => s.class !== 'wall' && s.class !== 'gate');
       if (shape === OPEN_FIELD) {
         open += 1;
         expect(all.length).toBeGreaterThan(0);

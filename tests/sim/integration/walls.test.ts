@@ -16,6 +16,9 @@ import type { Bounds, LevelId, Solid, SolidShape } from '../../../src/sim/contra
 import { BED_SEEDS, data, start } from './bed';
 import { faceGap, wallFaults, wallGap } from './walls';
 import type { NearWalls } from './walls';
+import { rideLimit } from './limits';
+
+rideLimit();
 
 const BODY = settingNumber('rider_body_radius_L');
 const HALF = settingNumber('courtyard_size_L') / 2;

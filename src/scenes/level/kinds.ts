@@ -983,6 +983,11 @@ export function pickupSize(): number {
   return settingNumber('pickup_collect_radius_L');
 }
 
+/** The opening of an escape gate along its wall (game-plan/BALANCE-feel.md l.307, l.541). */
+export function gateWidthL(): number {
+  return settingNumber('escape_gate_width_L');
+}
+
 /** The rider's body radius. */
 export function riderRadius(): number {
   return settingNumber('rider_body_radius_L');

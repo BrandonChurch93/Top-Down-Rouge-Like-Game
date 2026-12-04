@@ -8,7 +8,7 @@ import type { MinuteRow } from '../../../src/data/index';
 import { levelId, makeFixture } from '../../../src/sim/contract/index';
 import type { LevelData, SimEvent } from '../../../src/sim/contract/index';
 import {
-  GOLD_EVENT, LESSON_COMPANION, LIVE_NONE, goldRunner, goldTimesS, lessonBeatS, liveNow, liveShares, minutePlan, mixOf, newRoles, quietAt,
+  GOLD_EVENT, LESSON_COMPANION, LIVE_NONE, goldLessonLevel, goldRunner, goldTimesS, lessonBeatS, liveNow, liveShares, minutePlan, mixOf, newRoles, quietAt,
   rowsOfLevel, taughtBodies,
 } from '../../../src/sim/director/index';
 import type { LiveNow, MinutePlan } from '../../../src/sim/director/index';
@@ -259,11 +259,15 @@ describe('what the director reads of the field for the shares (liveNow)', () => 
 });
 
 describe('the gold runner\'s event (BALANCE.md l.328; l.648), in the director\'s own run', () => {
-  const first = all.find((l) => {
+  // THE GATE'S REV (the lead's order of Dec 4, 2026, 12:18 AM MT, "beat back on level 6"): the beat is held at
+  // his first gold time on the level whose roster first meets him (l.648), walls or none; a level after it
+  // that sends him holds none.
+  const met = all.find((l) => {
     const runner = goldRunner(data, l);
     return runner !== null && newRoles(data, l).includes(taughtBodies(data, l).find((b) => b.id === runner.id)!.role);
   })!;
-  const later = all.find((l) => l.landCode === first.landCode && l.level === first.level + 1)!;
+  const first = all.find((l) => l.landCode === met.landCode && l.level === goldLessonLevel(data, met.landCode))!;
+  const later = all.find((l) => l.landCode === first.landCode && l.level > first.level && goldRunner(data, l) !== null)!;
 
   interface Ride { end: Record<string, unknown>; counts: { before: number; at: number; cameNow: number } | null; beatTicks: number; spawned: { tick: number; wave: number; body: string; form: string }[]; started: { wave: number; kind: string }[]; bag: Record<string, unknown> | null; beat: string[] }
   /** A level ridden from its start to the end of the beat after its first gold time; the ordinary bodies are taken off as they come, so the field stays thin. */
@@ -295,13 +299,15 @@ describe('the gold runner\'s event (BALANCE.md l.328; l.648), in the director\'s
     return out;
   }
 
-  it('the plan gives a level that first meets a gold runner, and the level after it', () => {
+  it('the plan gives a level that first meets a gold runner, the first level that sends him, and one after it that does', () => {
+    expect(met).toBeDefined();
     expect(first).toBeDefined();
+    expect(first.level).toBe(met.level);
     expect(later).toBeDefined();
     expect(goldTimesS(first).length).toBeGreaterThan(0);
   });
 
-  describe('on the level that first meets it', () => {
+  describe('on the first level that sends it', () => {
     let r: Ride;
     it('rides', () => {
       r = ride(first);
@@ -470,7 +476,7 @@ describe('the gold runner\'s event (BALANCE.md l.328; l.648), in the director\'s
     }, RIDE_LIMIT_MS);
   });
 
-  describe('on the level after it', () => {
+  describe('on a level after it that sends it', () => {
     let r: Ride;
     it('rides', () => {
       r = ride(later);
@@ -485,9 +491,15 @@ describe('the gold runner\'s event (BALANCE.md l.328; l.648), in the director\'s
       expect(r.bag!['lessonRole']).not.toBe(taughtBodies(data, later).find((b) => b.id === runner.id)!.role);
     });
 
-    it('its coming changes no mix in a row that names no gold event: the counts run on', () => {
+    it('its coming changes no mix in a row that names no gold event: the counts run on; in a row that names one they start anew (l.661)', () => {
       expect(r.counts).not.toBeNull();
-      expect(r.counts!.at).toBe(r.counts!.before + r.counts!.cameNow);
+      const came = r.spawned.find((s) => s.body === goldRunner(data, later)!.id)!;
+      // The row of the minute he came in, by the plan's own rows of this level.
+      const row = rowsOfLevel(later).filter((x) => x.startS * data.stepHz <= came.wave).sort((a, b) => b.startS - a.startS)[0]!;
+      const takes = row.event?.kind === 'gold' && minutePlan(data, later, row.startS / S_PER_MIN).slots.some((s) => s.role !== LESSON_COMPANION);
+      // A minute's first tick starts the counts anew by itself (l.647, "Reset counts at a minute change").
+      const anew = takes || came.wave === row.startS * data.stepHz;
+      expect(r.counts!.at).toBe(anew ? r.counts!.cameNow : r.counts!.before + r.counts!.cameNow);
     });
   });
 });

@@ -9,8 +9,10 @@ import type { DamageClass, EnemyForm, SolidClass } from '../../sim/contract/inde
 import { mix32 } from '../../core/rng';
 import type { WorldPainter, WorldShape, WorldSink } from '../../contracts/world';
 import { lookFor } from '../../world/index';
-import { ALPHA, BRACKET, COLOUR, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
+import { ALPHA, BRACKET, COLOUR, GATE, GROUND_TILE_L, LINE_SHARE, RATIO } from './standin-style';
 import { FIRST_LAND, LAND_FLOORS, landFloorParts } from './lands';
+// On a line of its own, away from the list of './kinds' above, so that this rev and a rev that moves that list merge without a hand (SCENE 42).
+import { gateWidthL } from './kinds';
 
 /** The unit shapes drawn once by code (shapes.ts) and laid many times. */
 export const STATIC_SHAPES = [
@@ -1008,11 +1010,42 @@ const SOLID_ROW: Record<(typeof SOLID_CLASSES)[number], (it: DrawItem, s: PartSi
  * painter and is not widened here): a wall and a gate are drawn by the stand-in as a Long solid is where
  * they have a spine, as a Small where they are round. Neither is asked of a painter (casesOf does not list
  * them) and neither has a stand-in id of its own: the Long solid's line of standins.ts says them.
- * A gate (BALANCE-feel.md l.307) is drawn as the wall it stands in, with nothing that tells it from the
- * wall: no rule of today lays one, and before this row a solid of the class stopped the draw with an error.
+ * A gate (BALANCE-feel.md l.307) is drawn as the wall it stands in, and told from it (gateOpening below).
  * To undo: drop the class from EDGE_SOLIDS.
  */
 const EDGE_SOLIDS: readonly SolidClass[] = [MAP_WALL, MAP_GATE];
+
+/**
+ * What tells a gate from the wall it stands in (the lead's order of Dec 4, 2026, 6:17 AM MT: "a GATE's
+ * stand-in is told from the wall it stands in, so that the eye sees where a Plunderer leaves ... the plainest
+ * form that reads at 100 percent in the four windows"; the manager's BUILD-49 35, 1): over the wall's own
+ * stand-in, a dark opening and pale bars across it.
+ * PICK (game-plan/BALANCE-feel.md l.307, "permanent NPC-only barred perimeter gates (`escape_gate_width_L =
+ * 2.0 L` ...)", names the gate barred and its width and no picture of it; the contract's Solid of the class
+ * gate holds a shape and no opening):
+ *  - the opening lies on the solid's middle, along its spine: the plan's width, `escape_gate_width_L`, and
+ *    never longer than the solid itself along that line (its spine and its two round ends); a round one has
+ *    no line and takes x. Across, it is the solid's own depth, which on a walled map runs from the bound's
+ *    line to the far side of the wall the rules hold;
+ *  - the bars (standin-style.ts, GATE) run across that depth, evenly along the width, as a grate seen from
+ *    above: light and dark by turns, which nothing else of the wall is.
+ * It moves no rule and no ride: the stand-in is drawn, never read. A gate a lord's ring clears sinks as the
+ * wall does, with no opening (no rule clears one). To undo: drop the call in solid().
+ */
+function gateOpening(it: DrawItem, s: PartSink): void {
+  const half = Math.hypot(it.x2, it.y2);
+  const ux = half > 0 ? it.x2 / half : 1;
+  const uy = half > 0 ? it.y2 / half : 0;
+  const turn = Math.atan2(uy, ux);
+  const wide = Math.min(gateWidthL(), (half + it.size) * 2);
+  const deep = it.size * 2;
+  s.add('box', it.x, it.y, wide, deep, turn, COLOUR.gateOpening, 1);
+  const pitch = wide / GATE.bars;
+  for (let n = 0; n < GATE.bars; n++) {
+    const at = -wide / 2 + pitch * (n + 1 / 2);
+    s.add('box', it.x + ux * at, it.y + uy * at, pitch * GATE.barShare, deep, turn, COLOUR.gateBar, 1);
+  }
+}
 
 function solid(it: DrawItem, s: PartSink): void {
   const row = EDGE_SOLIDS.includes(it.look as SolidClass) ? (it.x2 !== 0 || it.y2 !== 0 ? SOLID_ROW.long : SOLID_ROW.small) : SOLID_ROW[it.look as (typeof SOLID_CLASSES)[number]];
@@ -1038,6 +1071,7 @@ function solid(it: DrawItem, s: PartSink): void {
   const y = it.y - r * RATIO.solidLift;
   solidFoot(s, it.x, y, it.x2, it.y2, top, COLOUR.solidTop, 1);
   row(it, s, it.x, y, top);
+  if (it.look === MAP_GATE) gateOpening(it, s);
 }
 
 // ---------------------------------------------------------------------------------------------------

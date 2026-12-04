@@ -322,7 +322,7 @@ describe('a hazard with the walls\' clip in the picture', () => {
     expect(rowOfHazard(b, away).cut).toBeUndefined();
   });
 
-  it('a wall in the picture is drawn by the stand-in, round or with a spine, as a solid that stands; a gate as the wall; a class unknown stops the draw', () => {
+  it('a wall in the picture is drawn by the stand-in, round or with a spine, as a solid that stands; a gate as the wall with its opening over it; a class unknown stops the draw', () => {
     const b = bed([wall(0, 4, 12, 1, 0), post(0 - 3, 2, 1.5)]);
     b.model.tick(b.state, []);
     const solids = copy(b.model.list(b.state, 0)).filter((it) => it.kind === 'solid');
@@ -337,14 +337,17 @@ describe('a hazard with the walls\' clip in the picture', () => {
       expect(rec.parts).toEqual(like.parts);
     }
     // A gate is drawn by the wall's row (table.ts, EDGE_SOLIDS; the lead's word of Dec 3, 2026, 10:51 PM MT:
-    // "your row for the class gate goes into the walls rev"): the same parts as the wall it stands in. A
-    // class the contract does not hold stops the draw still.
+    // "your row for the class gate goes into the walls rev"): the parts of the wall it stands in, first and
+    // unchanged, and over them its opening (table.ts, gateOpening; the lead's order of Dec 4, 2026, 6:17 AM
+    // MT: "a GATE's stand-in is told from the wall it stands in"; map-gate.test.ts holds what the opening
+    // is). A class the contract does not hold stops the draw still.
     for (const it of solids) {
       const wallParts = recorder();
       rowOf('solid').parts(it, wallParts.sink);
       const gate = recorder();
       rowOf('solid').parts({ ...it, look: 'gate' }, gate.sink);
-      expect(gate.parts).toEqual(wallParts.parts);
+      expect(gate.parts.slice(0, wallParts.parts.length)).toEqual(wallParts.parts);
+      expect(gate.parts.length).toBeGreaterThan(wallParts.parts.length);
     }
     const none = recorder();
     expect(() => rowOf('solid').parts({ ...solids[0]!, look: `${solids[0]!.look}${solids[0]!.look}` }, none.sink)).toThrow();
