@@ -1007,3 +1007,41 @@ MEASURED on THE LANDED MERGE (this commit's tree):
 - This rev touches no file the landing made anew (`replays/`, `judged/`, `config/showcase.json`, `bots/out/`, `tests/sound/owed.json`, `tests/engine-math-owed.json`, `pipeline/PICTURE-MEMORY.tsv`, `src/data/`), so by the wait rule no whole run was made on this tree.
 
 NOT DONE: the flip of `Hazard.shape` (a branch of its own, never handed in, with its table); `eventNotHeld`, the gate's words and the scene's two optional words (each a rev of its own after this hand-in).
+
+## The flip of `Hazard.shape` to `HazardShape`: what each owner mends, by pattern (Dec 3, 2026)
+
+The lead's order of 11:03 PM MT (point 4). J's hole (the manager's BUILD-30, 3; LA7-gloaming-glade.md l.53, l.54) waits on it. The flip is one line of `src/sim/contract/types.ts` (`Hazard.shape: HazardShape`); it moves no stored table (a type alone), and it breaks tsc in every reader that hands a hazard's shape on as an `AnyShape`.
+
+The older section above, "The flip of Hazard.shape to HazardShape, by owner" (11:38 AM MT, 459 lines in 63 files on a tree before t34), keeps its words on WHO must test the hole (the rider's hit, the painter, the boss that lays it; every other reader fills); its counts and line numbers are of that older tree and are replaced by this table.
+
+MEASURED on `agent/contract-flip-probe`, a branch that is NEVER handed in (the contract's hand-in `21b424b9` over the landed main `43ae4af6`, the flip, the contract's own nine mended), Dec 4, 2026, 1:38 AM MT, `npx tsc --noEmit -p .`: 579 errors in 87 files (the same counts as on the scratch union with trial/t37 at 12:12 AM MT), none of them the contract's (the flip alone prints nine more, the contract's own: 2 in `clip.ts`, 3 in `tests/sim/contract`, 4 in `tests/sim/integration`, mended on the branch).
+
+| Folder | Errors | Owner |
+|---|---|---|
+| `tests/sim/boss` | 476 | lords 286 (`tests/sim/boss/lords/`); boss and roles 190 |
+| `tests/sim/enemies` | 37 | enemies 20; elites 17 (`elites/`) |
+| `src/sim/enemies` | 26 | enemies 15; elites 11 (`elites/`) |
+| `src/sim/boss` | 13 | lords 9 (`lords/`); boss and roles 4 |
+| `src/sim/rider`, `tests/sim/rider` | 7, 7 | rider-field |
+| `src/scenes`, `tests/scenes` | 3, 3 | scene |
+| `tests/world` | 4 | marks' painter (`tests/world/marks/role-lanes.test.ts`) |
+| `bots/policy.ts`, `tests/bots` | 1, 2 | riders |
+
+The four patterns, each with its ONE mend. A reader answers the hole by name, one of two ways (types.ts, `HazardShape`): it TESTS the hole (`touchesHoled(shape, x, y, r, (whole) => ownTest(whole))`, after `isHoled(shape)`), or it says that it FILLS it (`wholeOf(shape)`). Filling is wrong toward danger only; it is right for a reach, a centre, a kind, a cull, and wrong for "does this place hurt".
+
+| Pattern | The tsc message | Count | By folder | The one mend |
+|---|---|---|---|---|
+| A, a shape handed on | TS2345 "Argument of type 'HazardShape' is not assignable to parameter of type 'AnyShape'" (and the same with the union written out) | 492 | tests/sim/boss 418; tests/sim/enemies 31; src/sim/enemies 19; src/sim/boss 6; tests/sim/rider 4; tests/world 4; src/sim/rider 3; tests/scenes 3; src/scenes 2; tests/bots 2 | At the HELPER, once, not at its calls: its parameter becomes `HazardShape` and its body opens with the answer. A helper that asks a place (`inside`, `shapeTouches`, `shapeTouchesRider`, `siteFree`, `meets`): `isHoled(s) ? touchesHoled(s, x, y, r, (whole) => own(whole)) : own(s)`. A helper that reads what the shape is (`circle`, `sector`, `sameCapsule`, `placeOf`, `reachOf`, `farOf`, `laneOf`, `shapeCentre`, `shapeDistance`): `const whole = wholeOf(s)`. |
+| B, a list handed on | TS2345 "Argument of type 'Hazard[]' (or 'HazardShape[]') is not assignable to parameter of type '{ shape: AnyShape; }[]' (or 'AnyShape[]', 'readonly Laid[]')" | 56 | tests/sim/boss 48; src/sim/boss 7; tests/sim/enemies 1 | The helper's list type takes `{ shape: HazardShape }` and its body mends as A (`held`, `hurts`, `ridesOn`). For `rider.wayOut(state, ctx, laid)`: `LaidShape.shape` stays an `AnyShape` in this cut, so the caller lays `wholeOf(h.shape)` (11 calls); see the open point below. |
+| C, a field read | TS2339 "Property 'x' (or 'y') does not exist on type 'BoxShape \| HoledShape \| ...'" | 8 | src/sim/enemies 4; tests/sim/enemies 4 | `const s = wholeOf(h.shape)` before the read (a middle, a reach). |
+| D, a shape kept | TS2322 "Type 'HazardShape' is not assignable to type 'AnyShape'" | 23 | tests/sim/boss 10; src/sim/rider 4; src/sim/enemies 3; tests/sim/rider 3; bots/policy.ts 1; src/scenes 1; tests/sim/enemies 1 | The variable or the field takes `HazardShape` where the hole must live on (a mark's picture, a threat's shape); `wholeOf(...)` where only the reach is kept. |
+
+Where one line mends many (MEASURED on the scratch union with trial/t37, whose files of the boss's tests are the landed main's: the parameter of the two `inside` helpers widened, tsc, taken back): `tests/sim/boss/helpers.ts` l.396 and `tests/sim/boss/role-helpers.ts` l.369 cure the 353 calls of `inside` (231 in the lords' tests, 122 in the boss's and the roles'): 579 to 228, `tests/sim/boss` from 476 to 125, two of those the helpers' own until each writes its holed case (TS2366). The callees that carry the rest, by count: `circle` 21, `held` 17, `hurts` 16, `sector` 13 (the lords' card tests, each its own two-line helper); `siteFree` 15 (`src/sim/enemies/landrule.ts` l.135), `shapeTouches` 13 (`src/sim/enemies/hand.ts` l.238), `shapeTouchesRider` 8 + 2 + 2 (the rider's, called by the enemies' tests and its own).
+
+The contract's own nine, mended on the branch: `clipCentre` takes a `HazardShape` and reads `wholeOf` (the hole moves no centre); the bed's two middles read `wholeOf`; `contract3c.test.ts` holds the field flipped.
+
+Open, for the lead: `LaidShape.shape` (modules.ts l.201), what the way out is asked with. Left an `AnyShape` here, so a holed Quake is asked whole and the strip is no way out (it errs to an attack denied). If the strip must count as his way out (LA7 l.54, "the strip behind it stays safe"), `LaidShape.shape` takes `HazardShape` in the same trial and the rider's way out tests the hole.
+
+Each mend compiles BEFORE the flip as well as after it (`wholeOf` takes an `AnyShape` as it is; a parameter typed `HazardShape` takes an `AnyShape`), so an owner mends on its own branch on main, and proves its count by the probe: the one word of types.ts flipped, `npx tsc --noEmit -p .`, its folder's lines 0, the word put back.
+
+The rule of the trial (the lead): the flip and every owner's rev ride ONE trial; if one owner's rev is missing at the list's close, none rides. Until then no reader of `isHoled` or `touchesHoled` stands outside the contract.
