@@ -1,5 +1,52 @@
 # giants_painter (Q3B, the big bodies of LA1.1): report, newest on top
 
+## Dec 4, 2026, GIANTS LAND 2 IN KEYS (the Giant Briar Thrall, the Giant Dire Wolf and the Giant Barkskin Treant cut whole; the whole run of land 1's rev; the answers to the lead's mail of 8:47 AM MT; branch agent/world-giants)
+
+Start: 2:32 AM MT of Dec 3. Written at 9:06 AM MT of Dec 4 (1,834 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. The keys of this rev are e4740e92834c8d84d6e487a1683ca2ab65e148c3; this report is the commit after it and changes no other file. Every take named its model in the call: `gpt_image_2_6_flare`. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.
+
+### Why
+
+- The lead's word of 7:36 AM MT: land 2's three looks kept as working looks; the first key of each giant shown at the game's size before its second sheet (mailed 8:40 AM MT on 21397f92e648b2518a2b2f57d42f9788f0842f7d).
+- The lead's mail of 8:47 AM MT (BUILD-53, BUILD-54): the first keys are one family with the Boar; the fringe asked after; the regular Battering Rammer asked of me; the stand-ins of land 1 listed; 12 takes a tripwire and no cap; the status line of Dec 3 withdrawn and the new one carried from now.
+
+### What this rev holds
+
+- `assets-src/body-la2-giant-briar-thrall/`, `-dire-wolf/`, `-barkskin-treant/`: the look and every sheet of keys as the tool gave them under `original/` with their sha256 in `takes.json`, the look's crop that was passed in under `passed-in/`, `cut.json`, the cut keys with their `edge/` and `flash/` frames, `part.json`, `marks.json`, `RECIPE.md`, and under `proof/` a sheet of every cut key beside the kept look.
+- NO CODE of land 2: no painter, no row of `keys.json` or `tops.json`, no test of the giants in the game. The game draws none of the three.
+- The dev page: `dev/prepare.py` (`cut_look()`; later takes of one sheet by `again`; the sentence of the pictures' standing is the ruling's), `dev/build.py` (a giant with no approved painting of its own is measured on its kept look and on the first kept sheet), `dev/keys-sheet.py`, `dev/keys-at-size.py` (new: first keys on a plain ground at a named scale), `dev/rows.py` (new: adds a row at the END of table Pictures of `ASSETS.md` for each kept sheet and changes no standing row).
+- `ASSETS.md`: 40 rows for land 2's kept sheets, each with the ruling's line; the three look rows stand as written before the ruling.
+- `tests/world/bodies/big/prepared.test.ts`: the look's crop; a kept look is no sheet of keys; the ruling's sentence in what is written from now, the withdrawn one allowed only where it was written before.
+
+### MEASURED
+
+- On e4740e92 (my worktree): tsc exit 0; `npx vitest run tests/world/bodies/big`: 9 files passed, 153 passed, 6 skipped (the committed-sheet checks of land 1's two new giants, which wait on Q1's pack); `node tools/marks.mjs`: PASS, 468 pictures read, 459 named by a row, 9 with none (takes not kept).
+- Keys: the Thrall 37 (13 takes made, 13 kept), the Wolf 42 (17 made, 17 kept), the Treant 37 (17 made, 13 kept: the slam's strike five times; take 1 painted the slab as two planks, takes 2 to 4 gave its last figure a second slab, take 5 kept at 8:47 AM MT). 116 keys. On every kept sheet: the figures asked, and no solid pixel on an edge of the canvas, so the Treant's shield is whole inside each.
+- THE FRINGE the lead saw at 300 percent on the first-keys sheet: it is not in the keys and not made by the sheet's script. The keys' clear pixels carry no colour and the resize bleeds none. It is the ivory line of each key's `edge/` frame (colour `edge_ivory_rgb` of `src/world/bodies/plan-lines.json`), which the game's painter lays over every key (`src/world/bodies/big/painter.ts` l.50 to 51). SEEN at high zoom on the game's own still of land 1's three giants: the Boar wears the same line; it reads stronger on the sheet's flat ground than on the painted floor.
+- THE WHOLE `npm test` on 0c0dfa1c7d0dfc1da6849c15524e41a74b84b43b (land 1's handed rev), main clone, started 8:29:30 AM MT, 1,761.56 s: exit 1; 880 of 884 files passed; 13,256 passed, 4 failed, 6 expected fail, 57 skipped, 12 todo. NOT ALONE: beside it ran land 2's takes, my python scripts, tsc and the quick list several times, two pushes. Three reds are time limits and each file is green alone in the main clone: `tests/sim/boss/m9.test.ts` (5,000 ms limit; the file 7,823 ms in the run, 4.15 s alone), `tests/sim/enemies/formation.share.test.ts` (36,000 ms limit; 58,338 ms in the run, 11.21 s alone), `tests/world/marks/lane-whole.test.ts` (5,000 ms limit; 10,868 ms in the run, 8.78 s alone). The fourth is RED ALONE and follows from my rev: `tests/world/sheets/held.test.ts`, 459 lines, every one a key or a frame of `body-la1-giant-gargoyle-hound` or `body-la1-giant-battering-rammer` that pack `la1` does not hold. Q1 alone commits the pack; it was handed the sha at 9:04 AM MT. On e4740e92 the same test carries one line more: `public/assets/la2/pack.json is not there`.
+- A whole run on e4740e92 was started at 9:02 AM MT in the main clone; its line is in my next mail or the block above.
+
+### The regular Battering Rammer (asked 8:47 AM MT; answered, not begun)
+
+- NONE of its moves can be had from my giant's keys by script. The regular's approved painting is the second figure of EN2 (`game-plan/ENEMIES-rosters.md` l.90 to 96): a bare-fisted brute in a ram-plate helm. The giant (rosters l.38) bears a log and chains. A giant's key made small is the giant's painting.
+- The bodies' builder's format, read at origin agent/world-bodies 977a6dbb3d9523aab1e7bbe315b131df78482982 without a merge: 23 keys (move 4, idle 2, hit 2, arrival 3, windup 3, strike 3, recovery 3, death 3), each with its `edge-` and `flash-` frame. Seven sheets, seven takes at the least.
+- By the lead's own test it is not mine by default; it waits on the lead's word.
+
+### Stand-ins left in land 1, my side
+
+- Giant Boar Raider, Siege-Breaker Ogre, Ironclad Captain: keys, in pack `la1`, in main (MEASURED in main 5a9039bf's `public/assets/la1/pack.json`).
+- Giant Gargoyle Hound, Giant Battering Rammer: keys cut and coded on this branch, in no pack, so the scene's stand-in draws them until Q1 packs the two parts.
+- The five role bosses of `game-plan/boss-cards/LA1-borderland-keep.md`: in no order I hold; whose, UNKNOWN.
+
+### PICKS
+
+- As each folder's `RECIPE.md` under `## PICKS`: the size on `game-plan/BALANCE-feel.md` l.240 (the Wolf by its length, the Thrall and the Treant by their height); the scale of a giant's keys from its look's pose on the first kept sheet (`dev/build.py`); the Treant's counts on `game-plan/boss-cards/LA2-blackwood-weald.md` l.205 to 209.
+
+### NOT DONE
+
+- Land 2's code and a still of its giants drawn by the game.
+- Row O392 of `work/OWED.md` (the Ogre's entry on the upright phone): mine, not begun.
+- The layers the cards call "Painted apart"; the tops not tightened (the bar's place is not ruled); lands 3 and on (looks first, one take each, to the lead before any sheet).
+
 ## Dec 4, 2026, GIANTS LAND 1 WHOLE (the Giant Gargoyle Hound and the Giant Battering Rammer painted and built; the Captain's veteran ring by code; land 2's three looks; branch agent/world-giants)
 
 Start: 2:32 AM MT of Dec 3. Written at 8:29 AM MT of Dec 4 (1,797 working minutes by the clock). MEASURED is what I ran on the files; STATED is what another hand said; UNKNOWN is said so. The code of this rev is 8d94dc280df9e352552a23bd69847b182a24e349; this report is the commit after it and changes no other file. Every take named its model in the call: `gpt_image_2_6_flare`. Every picture here is a working picture: what Brandon has not seen is not approved. Whether generated pictures may ship in the game that is sold is open until Brandon names the account's plan.
