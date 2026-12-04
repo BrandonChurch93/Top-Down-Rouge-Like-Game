@@ -15,6 +15,7 @@ import { CODE_MARKS, barDrag, barTo, compose, onBar } from '../ui/compose';
 import { LIVE_SCREENS } from '../ui/flow';
 import { chestFile, pctOf } from '../ui/chest-extras';
 import { bossMarker, bossMarkerForm, CHEST_SOURCE, chestMarkerForm, chestsToFind, CHEVRON_SOURCE, clearOfHud, elitesToFind, entryChevrons, eventMarks, guideMarkers, inDrawOrder, markerSource, withdrawCues } from '../ui/edge-marker';
+import { hasRule, ruleKey, ruleMoment, stayTicks as ruleStayTicks } from '../ui/binders/land_rules';
 import { barKindOf, barMomentsOf, hudRowShare } from '../ui/hud-top';
 import type { BarKind } from '../ui/hud-top';
 import type { Composed, Scroll } from '../ui/compose';
@@ -89,6 +90,11 @@ export interface AppGame extends Game {
    * level's list and the carried moments of the kind. A kind no level holds is absent.
    */
   barKindFights(): Partial<Record<BarKind, { level: string; fight: number; moments: readonly string[] }>>;
+  /**
+   * For a check that rides to a land's rule (src/ui/binders/land_rules.ts): each land that has a rule to tell,
+   * with its first level, the notice's moment, the key it is kept by once shown out, and the ticks of its stay.
+   */
+  ruleLands(): { land: number; level: string; moment: string; key: string; stay: number }[];
   /** Press a control of the screen showing by its id, as a tap inside its box does. */
   pressControl(id: string): boolean;
 }
@@ -702,6 +708,11 @@ export function createAppGame(options: Parameters<CreateGame>[0], saves?: Saves)
     laid: () => (composed === null ? null : scrollOf),
     moments: () => layoutMoments(core.layout().family),
     handLimitSteps: () => 2 * Math.ceil((S_PER_MIN + core.data.number('card_input_delay_s')) * core.data.stepHz),
+    ruleLands() {
+      return core.data.tables.levels.filter((land) => hasRule(land.number)).map((land) => ({
+        land: land.number, level: levelId({ land: land.number, level: land.levels[0]!.level }), moment: ruleMoment(land.number), key: ruleKey(land.number), stay: ruleStayTicks(),
+      }));
+    },
     barKindFights() {
       const out: Partial<Record<BarKind, { level: string; fight: number; moments: readonly string[] }>> = {};
       for (const land of core.data.tables.levels) for (const row of land.levels) {

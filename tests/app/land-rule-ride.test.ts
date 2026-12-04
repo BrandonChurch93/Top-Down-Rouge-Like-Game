@@ -15,7 +15,7 @@ import { createCore } from '../../src/app/core';
 import type { Core } from '../../src/app/core';
 import { createSaves, memoryDoor } from '../../src/app/save/index';
 import type { Saves } from '../../src/app/save/index';
-import { STAYS, hasRule, ruleKey, ruleMoment, screens } from '../../src/ui/binders/land_rules';
+import { STAYS, hasRule, ruleKey, ruleMoment, screens, stayTicks as binderStay } from '../../src/ui/binders/land_rules';
 import { hasLayout } from '../../src/ui/layouts';
 import showcase from '../../config/showcase.json';
 import { SEED, WINDOW_NAMES as NAMED, makeCore, windowOf } from './helpers';
@@ -29,6 +29,7 @@ const WINDOW_NAMES = NAMED.filter((name) => typeof (showcase.windows as Record<s
 const SCREEN = screens[0];
 const SKIP = 'run.card.tool_skip';
 const stayTicks = (): number => ticksOf(settingNumber(STAYS));
+
 
 /** The lands that have a rule to tell, each with its first level, in the data's order. */
 function ruleLands(core: Core): { land: number; level: LevelId }[] {
@@ -87,6 +88,8 @@ describe('the land\'s rule is told on a real ride, once (Screen 19, l.1026)', ()
   it('every land that has a rule: the notice of the land stands from the tick the rules say the rule was met, for the setting\'s stay of the world\'s clock, then the HUD; it is among the lessons seen, and the next ride of the land shows none', () => {
     const lands = ruleLands(makeCore());
     expect(lands.length).toBeGreaterThan(0);
+    // The stay the app and the page's check read is the setting's.
+    expect(binderStay()).toBe(stayTicks());
     for (const { land, level } of lands) {
       const core = makeCore();
       const first = ride(core, land, level);

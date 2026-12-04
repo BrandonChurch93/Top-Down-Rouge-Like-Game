@@ -1,4 +1,4 @@
-// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>]]
+// node tests/app/page-check.mjs [stills] [bound] [only=<screen or screen/moment> | only=live | only=devices | only=locks | only=save | only=fresh | only=bar | only=menus | only=map | only=teach | only=fights [window=<name>] | only=landrule [window=<name>]]
 // The app's own headless check: the built page, with the game in the driven drive, opens at the three windows
 // (and the sideways phone), shows every screen moment it has a layout for, and reaches a hand from the Title by
 // the screens. With `stills` it keeps a still of every screen at every window under out/work/screens/.
@@ -1069,6 +1069,85 @@ try {
         } else {
           say(rode.done && rode.ended !== null, `${tag}: the knight's own hits end the fight: ${JSON.stringify({ ended: rode.ended, steps: rode.steps, laid: rode.laid, handsPressed: rode.pressed })}`);
         }
+        say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
+        await context.close();
+      }
+    }
+  }
+
+  // THE LAND'S RULE, TOLD ONCE, ON THE BUILT PAGE (game-plan/SCREENS-run.md, Screen 19, l.1026): the first level
+  // of every land that has a rule, in each window, begun by Core.rideAt with the rules' test switch `keptAlive`
+  // (no one steers the knight; the land's rule comes to him). Nothing is set by hand: the meeting is the rules'
+  // own event, kept by the app (ui.landRuleMetAt). The notice is drawn and read back from the canvas when it
+  // comes and in its fade; it stands its stay of the world's clock and the HUD comes back; its key is kept.
+  if (only === null || only === 'landrule') {
+    /** The check's own patience, not a number of the game: the most steps a ride waits for the land's rule. */
+    const RULE_PATIENCE_STEPS = 60_000;
+    const oneWindow = process.argv.find((a) => a.startsWith('window='))?.slice('window='.length) ?? null;
+    for (const [name] of windows.filter(([n]) => oneWindow === null || n === oneWindow)) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+      const page = await context.newPage();
+      const faults = [];
+      page.on('pageerror', (e) => faults.push(String(e.message)));
+      await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+      const lands = await page.evaluate(async () => { await window.showcase.ready; return window.game.ruleLands(); });
+      say(lands.length > 0, `${name}: landrule: the data holds ${lands.length} lands with a rule to tell`);
+      await context.close();
+      for (const row of lands) {
+        const context = await browser.newContext({ viewport: { width: 1280, height: 720 }, deviceScaleFactor: 1 });
+        const page = await context.newPage();
+        const faults = [];
+        page.on('pageerror', (e) => faults.push(String(e.message)));
+        await page.goto(`${site.url}?mode=capture&window=${name}&scene=game`);
+        const rode = await page.evaluate(async ({ row, patience, wantStills }) => {
+          await window.showcase.ready;
+          const g = window.game;
+          g.core.rideAt(row.level, true);
+          // The ride's own lesson is steered away at the first step, as on any ride of a profile that came this far.
+          g.core.steer(1, 0); g.advance(1); g.core.steer(0, 0);
+          await g.draw();
+          const NOTICE = 'land_rules';
+          const wrong = [];
+          const drawn = [];
+          const stills = [];
+          let met = null, shown = 0, covered = 0, steps = 0, after = null, lastTick = -1;
+          for (; steps < patience && after === null; steps++) {
+            g.advance(1);
+            const st = g.state();
+            const sc = g.screen();
+            const at = `${sc.id}/${sc.moment}`;
+            const tick = st.clock.tick;
+            if (met === null) met = g.core.ui().landRuleMetAt ?? null;
+            if (st.run.overlay !== null) {
+              // A hand over the ride holds the world's clock: skipped, as a press does (Skip is free).
+              if (met !== null && tick < met + row.stay && tick !== lastTick) { covered += 1; lastTick = tick; }
+              g.pressControl('run.card.tool_skip');
+              continue;
+            }
+            if (met === null) { if (sc.id === NOTICE && wrong.length < 4) wrong.push(`${at} at tick ${tick}, before any meeting`); continue; }
+            if (tick < met + row.stay) {
+              if (sc.id === NOTICE && sc.moment === row.moment) {
+                shown += 1;
+                // Drawn and read back at its first tick and at its last (the end of its fade).
+                if (tick === met || tick === met + row.stay - 1) {
+                  await g.draw();
+                  drawn.push({ tick, laid: g.laid() });
+                  if (wantStills) stills.push({ tick, url: document.getElementById('stage').toDataURL('image/png') });
+                }
+              } else if (wrong.length < 4) wrong.push(`${at} at tick ${tick}, in the notice's stay`);
+            } else after = at;
+          }
+          await g.draw();
+          return { met, shown, covered, wrong, drawn, stills, steps, after, laid: g.laid(), kept: (g.core.ui().lessonsSeen ?? []).includes(row.key), keptAlive: g.state().meta.start.keptAlive === true, level: g.state().meta.start.level };
+        }, { row, patience: RULE_PATIENCE_STEPS, wantStills: stills }).catch((e) => ({ fault: String(e.message ?? e).slice(0, 300) }));
+        const tag = `${name}: landrule: LA${row.land}`;
+        if (rode.fault) { say(false, `${tag}: ${rode.fault}`); await context.close(); continue; }
+        for (const shot of rode.stills) writeFileSync(`${out}/landrule--${name}--la${row.land}--tick-${shot.tick}.png`, Buffer.from(shot.url.split(',')[1], 'base64'));
+        say(rode.keptAlive && rode.level === row.level && rode.met !== null, `${tag}: ${row.level}, begun as the Ride's deed begins it, the knight kept alive by the rules' test switch; the rules say the rule was met at tick ${rode.met} (${rode.steps} steps ridden)`);
+        say(rode.wrong.length === 0 && rode.shown > 0 && rode.shown + rode.covered === row.stay,
+          `${tag}: the notice ${row.moment} stands from the meeting for the whole stay of ${row.stay} ticks (${rode.shown} shown, ${rode.covered} held under a hand), and nothing else in it: ${rode.wrong.length === 0 ? 'none' : rode.wrong.join(' | ')}`);
+        say(rode.drawn.length > 0 && rode.drawn.every((d) => d.laid === `land_rules/${row.moment}`), `${tag}: the notice is laid on the canvas when drawn, at its first tick and its last: ${rode.drawn.map((d) => `${d.laid}@${d.tick}`).join(', ')}`);
+        say(rode.after !== null && rode.after.startsWith('hud/') && rode.laid === rode.after && rode.kept, `${tag}: after its stay the HUD is back (${rode.after}, laid ${rode.laid}) and its key is among the lessons seen: ${rode.kept}`);
         say(faults.length === 0, `${tag}: page faults: ${faults.length}${faults.length ? ` ${faults.join(' | ').slice(0, 300)}` : ''}`);
         await context.close();
       }
