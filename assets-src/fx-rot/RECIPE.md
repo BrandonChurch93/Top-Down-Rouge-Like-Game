@@ -74,3 +74,7 @@ It must read as a bursting gout of slime when the whole piece is drawn only fort
 
 Colours: hot pale yellow, bright yellow-green, acid green, dark moss green, near-black green. No red, no pink, no purple, no blue, no orange, no brown.
 ```
+
+## THE KEYS BY SCRIPT, ON A SHEET ONLY (written 9:14 AM MT, Dec 4, 2026)
+
+No take: a cut by script of a kept original is not a take (the piece stands at 2 made, 2 kept; the tripwire of Decision 132 counts 2 of 12). By `assets-src/fx-rot/look_proof.py rotkeys` (the picks in its head, each named): three keys made IN MEMORY from `original/t2_rot.png`, written to no file but the sheet: BURSTING LOW (the whole piece pressed down evenly), WHOLE (as painted), SAGGING (the splash's feet as painted, the ropes' heads brought down by a warp of the rows), with take 1's stain under them; the moments by the tick of the rules over `LIFE_S.burst`, read by name. The sheet: `Dusk Knight - The keys of the blight death burst by script from take 2 bursting low whole and sagging with the stain laid on the built floor at the game size nothing cut 100 and 300 percent - 2400x4038.jpg` (2,959,910 B). Nothing in a pack, nothing in the game. Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing of the game is sold, listed on a store or given a copyright line before Brandon's word in writing.

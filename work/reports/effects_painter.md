@@ -1,5 +1,49 @@
 # effects_painter: report (newest on top)
 
+## THE KEYS OF THE ROT, THE PULSE AND THE FROST BY SCRIPT, EACH ON A SHEET; NOTHING BUILT, NO TAKE (written 9:14 AM MT, Dec 4, 2026)
+
+Start 2:32 AM MT, Dec 3; 1,842 working minutes at this writing. Takes: 24 made, 23 kept, all `gpt_image_2_6_flare`; none new (a cut by script of a kept original is not a take). Tripwire counts (Decision 132; no cap): fx-rot 2 of 12, fx-frost 1, fx-pulse 1. No file the game loads moved, no code and no test: no whole run.
+
+The lead's order (Dec 4, 8:47 AM MT): the frost's look holds as a working look, its keys with five things on the sheet; the mended pulse holds, its keys by script with the first tenth left out, a moment where the wave strikes bodies, and one offer (the blue by half toward steel white, on grass and on the darkest floor); the rot's take 2 holds with take 1's stain, its keys by script (bursting low, whole, sagging), no third take.
+
+One script makes all three: `assets-src/fx-rot/look_proof.py` (`rotkeys`, `pulsekeys`, `frostkeys`; the picks of each in its head, named; a failing check stops it before a sheet is written). Every key is made in memory and written to no file but its sheet. The stills are of a scratch tree, never pushed (the effects' b30c24c3 with the bodies' 49205ac3 and the scene's word 4aae5bb7; for the bodies' ice the bodies' 977a6dbb3d9523aab1e7bbe315b131df78482982 with the effects' 514ef647 merged into it). Every pair of stills set side by side is proved unequal by the script, and every size and place it claims is measured on the laid still.
+
+### (1) The rot: `Dusk Knight - The keys of the blight death burst by script from take 2 bursting low whole and sagging with the stain laid on the built floor at the game size nothing cut 100 and 300 percent - 2400x4038.jpg` (2,959,910 B)
+
+- MEASURED: the moments +1, +4, +8, +15 of the 18 ticks of `LIFE_S.burst`, on all four deaths (wide and upright phone, palest and darkest grass of the land): +1 low 31x20 px (upright 37x24), +4 whole 31x33 (37x40), +8 sagging 31x25 (37x30), +15 sagging and fading; 0 px outside the dying body's box at every moment; the three keys differ each from each.
+- FAULTS (kit/FAULTS.md kinds): the three keys are one painting pressed, not three paintings; the sagging does not read as sagging at the game's size (it reads as the burst made shorter); the low key lies under the death's white flash; low contrast on the palest grass; the stain is faint and here laid over the bodies; the end is unlike FX5-6's pool.
+- PICK: these three keys with take 1's stain.
+
+### (2) The pulse: `Dusk Knight - The keys of the steel pulse by script the crescents as turning pieces the first tenth left out a moment with bodies in the wave and the blue by half toward steel white on the built floor 100 and 200 percent part 1 of 2 - 2400x4044.jpg` (2,610,715 B); `Dusk Knight - The keys of the steel pulse by script the crescents as turning pieces the first tenth left out a moment with bodies in the wave and the blue by half toward steel white on the built floor 100 and 200 percent part 2 of 2 - 2400x3810.jpg` (2,597,421 B)
+
+- MEASURED: four keys; the wave's life 8 ticks; tick 0 lays 0 px (the first tenth left out); +1, +3, +7: the front at 0.56, 0.84, 1.00 of the rules' radius, turned 11, 34, 79 degrees, opacity 1.00, 0.97, 0.60. Wide: the nearest pixel 48 px from the knight's place at +1 (his body's round 23), the farthest 5 px past the rules' radius of 114 at +7; upright 6 px past 169. Four empty wedges of 21 to 25 degrees in every still: never a closed loop.
+- THE MOMENT WITH BODIES (upright, the pulse taken as let off at tick 14371; stills 14374 and 14378): 4 bodies inside the radius, paint on the squares of 3.
+- A FINDING: THE PULSE LAYS NO HIT SPARK OF ITS OWN. The plan gives it no damage (game-plan/BALANCE-build.md l.148, "deals zero pulse damage"; src/sim/weapons/mutation.ts l.316 to l.317 pushes only), and it is let off by a hit ON THE RIDER. The gold in that moment is the ride's own weapons', there with the crescents and without them: the gold does not come back by the pulse's hits.
+- THE OFFER (the keys' blue over red 59, in the offer 29): on grass the crescents raise the blue over the red by 77 as they are and 61 in the offer (light 168 and 178; the floor 105); on the darkest floor (LA2) 31 and 16 (154 and 163; floor 76); on the palest (LA5) 15 and -1 (197 and 206; floor 167).
+- FAULTS: on the sheet, seven; the first is the finding above; the seventh (near the frost's and the freeze's blue) is the one the offer answers.
+- PICK: these keys, the first tenth left out, AND THE OFFER; the warm spark at each head stays NO; its faintness on snow named for Brandon.
+
+### (3) The frost: `Dusk Knight - The keys of the frost breath by script the three cones at one painted size three moments of a gust laid thin with bodies in the cone on the palest and darkest floor and with the bodies ice 100 200 and 300 percent part 1 of 4 - 2400x2919.jpg` (1,665,148 B); `Dusk Knight - The keys of the frost breath by script the three cones at one painted size three moments of a gust laid thin with bodies in the cone on the palest and darkest floor and with the bodies ice 100 200 and 300 percent part 2 of 4 - 2400x2898.jpg` (1,857,738 B); `Dusk Knight - The keys of the frost breath by script the three cones at one painted size three moments of a gust laid thin with bodies in the cone on the palest and darkest floor and with the bodies ice 100 200 and 300 percent part 3 of 4 - 2400x2987.jpg` (2,391,898 B); `Dusk Knight - The keys of the frost breath by script the three cones at one painted size three moments of a gust laid thin with bodies in the cone on the palest and darkest floor and with the bodies ice 100 200 and 300 percent part 4 of 4 - 2400x3122.jpg` (2,365,725 B)
+
+- ONE SIZE: the take's painted size is that at which the whole fan is as long as the longest cone (3.6 L); a stage's key is the near part to its own length, squeezed from the take's 70 degrees to the stage's angle. The three cones read from src/data by name.
+- (1) WHAT THE BREATH IS, said on the sheet: FX4-6's tall crystals are the Freeze's ice on the bodies (the bodies' painter's; offer B, ruled by the manager in Brandon's place at 8:25 AM, STATED by the lead); this breath is the spray between. BOTH TOGETHER ONCE: the bodies' ice as built, drawn by the game on 5 held bodies (wide tick 20781, upright 14378), the breath laid over by script: 5 of 5 and 3 of 5 held bodies in the cone.
+- (2) BODIES IN THE CONE, MEASURED on the laid stills (third stage, aimed where the most bodies stand): wide, 17 bodies: at +3 the paint changes 58 percent of the pixels on their squares by more than 64 of 255 (the most covered body 90 percent), at +6 44 percent; upright, 28 bodies: 56 percent (93) and 44. THE OFFER, at the most 0.45 in place of 0.7: 35 percent (62) wide, 36 (68) upright.
+- (3) THE FLOORS: on the palest (LA5) the breath raises the floor's light from 175 to 181 of 255 and 16 to 17 percent of its pixels change by more than 64; on the darkest (LA2) from 73 to 124 and 63 to 67 percent.
+- (4) THE FIRST STAGE (104 px, wide), three ways, the three stills unequal: the whole fan made small (8 bright pieces, the middle one 8 px); THE KEY, the near part at the painted size (5 pieces, 64 percent of its lit pixels bright); and a way tried and NOT KEPT, the take's own shards over the thinned near part (4 pieces, 5 percent bright: slivers, the whole fainter).
+- (5) WHERE IT LEAVES HIM: no part of the tree says where the lance's point is in each facing; asked in one line for kit/REQUESTS.md. Until then the cone is the rules' from his place and the paint begins at his body's round: nearest pixel 22 px from his place (his body's round 23), farthest 102 (the cone 104).
+- FAULTS: eight on the sheet; the first: at 0.7 the hounds under the breath's thick middle lose their outline at +3; the second: the first stage reads as needles of spray, not as shards (the take has no shard small enough; a key painted for the short cone would be a take, not asked); the third: pale on snow.
+- PICK: these three keys laid at the most 0.45, under the bodies' crystals if the scene can order it so.
+
+### Mail kept
+
+- The contract's builder (9:14 AM by its clock, low): R94, the word is `keptUntil` on WorldItem (kind shape, on a kept shape alone, the last tick the scene lists it; `endAt` stays the rules' last tick; the share spent = (now - endAt) over (keptUntil - endAt), whole where the two are one tick), in origin/agent/contract-t39 028c227af584d88f254263dcb57ce5454b55c63f (STATED). Until the scene's rev rides it is read as absent: nothing of mine reads it yet.
+
+### NOT DONE
+
+- No key is a file, in a pack or in the game: next only on the lead's word (files with a part.json and a RECIPE of the cut to the sheets' painter; then `rotBurst`, `pulseOf`, `breathOf`, red first).
+- The puff's and the stain's longer life from `keptUntil`: when the word is on a main I merge, red first.
+- No film: whether the pulse's turn and the gust's front read in motion is UNKNOWN.
+
 ## O811, THE OTHER THREE WINDOWS: THE SMITE'S CROSS AS BUILT UNDER REDUCE MOTION AND WITH FLASHING OFF ON THE IPAD AND THE TWO PHONES; NOTHING BUILT (written 8:48 AM MT, Dec 4, 2026)
 
 Start 2:32 AM MT, Dec 3; 1,816 working minutes at this writing. Takes: 24 made, 23 kept, all `gpt_image_2_6_flare`; none new. No file the game loads moved: no whole run.
