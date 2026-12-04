@@ -2,7 +2,7 @@
 
 Branch `agent/rider-field`. Labels: MEASURED (run here: the command and the number), STATED (read, not run), UNKNOWN. Times are Mountain Time.
 
-## Dec 4, 2026, 8:29 AM MT: B REACH 1, the helper of the painted knight's reach leaves out what his painter lays about him (the lead's order of 8:19 AM, ruled wider at 8:23 AM)
+## Dec 4, 2026, 8:28 AM MT: B REACH 1, the helper of the painted knight's reach leaves out what his painter lays about him (the lead's order of 8:19 AM, ruled wider at 8:23 AM)
 
 **The order.** 13 tests of tests/sim/rider/camera-knight-clear.test.ts red in the larger trial's union
 ("expected 1.86 to be greater than 2.992"), named as the ring's segments counted as his reach; mend
