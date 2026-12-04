@@ -1138,3 +1138,41 @@ describe('SAVES 3: the doors of Main that are locked until earned (exact-rules I
     expect(saves.account().doors).toEqual([]);
   });
 });
+
+describe('the First Ride\'s flags: a lesson told once is the account\'s (exact-rules I2, l.143; SCREENS-run.md l.889, l.907)', () => {
+  // "shown once each at the first time its moment is reached" (SCREENS-run.md l.889), "do not repeat once
+  // shown" (l.907), "even on a later run" (I2): what was told is kept in the account's `first_ride`, a list of
+  // names. The save takes any name; which names are told is the screens' part. The names here are keys of
+  // the data's text, any three: none is typed.
+  const LESSONS = Object.keys(strings).slice(0, 3);
+  const tell = (saves: Saves, name: string) => saves.changeAccount((draft) => { if (!draft.first_ride.includes(name)) draft.first_ride.push(name); });
+
+  it('a lesson told in a ride is told still when the page ended with the ride unsettled, and on the next ride; the order told is kept', async () => {
+    expect(new Set(LESSONS).size).toBe(LESSONS.length);
+    expect(LESSONS.length).toBeGreaterThan(1);
+    const store = lastingStore();
+    const page = await startPage(store.door());
+    expect(page.saves.account().first_ride).toEqual([]);
+    await page.ride(STRETCH);
+    expect((await tell(page.saves, LESSONS[1]!)).saved).toBe(true);
+    const again = await openAgain(store.door());
+    expect(again.saves.account().first_ride).toEqual([LESSONS[1]!]);
+    expect(again.saves.hasRun()).toBe(true);
+    // Told again it is not written twice; another lesson is added after it.
+    await tell(again.saves, LESSONS[1]!);
+    await tell(again.saves, LESSONS[0]!);
+    const next = await startPage(store.door());
+    expect(next.saves.account().first_ride).toEqual([LESSONS[1]!, LESSONS[0]!]);
+  });
+
+  it('a name written twice, or no name, is refused and the list stands; Delete save empties it', async () => {
+    const saves = createSaves({ door: memoryDoor(), rules });
+    await saves.open();
+    await tell(saves, LESSONS[0]!);
+    expect(() => saves.changeAccount((draft) => { draft.first_ride.push(LESSONS[0]!); })).toThrow();
+    expect(() => saves.changeAccount((draft) => { draft.first_ride.push(''); })).toThrow();
+    expect(saves.account().first_ride).toEqual([LESSONS[0]!]);
+    await saves.deleteAll();
+    expect(saves.account().first_ride).toEqual([]);
+  });
+});
