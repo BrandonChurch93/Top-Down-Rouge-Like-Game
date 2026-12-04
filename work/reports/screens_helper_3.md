@@ -2,6 +2,60 @@
 
 Newest on top. Branch `agent/screens-3`. Times are Mountain Time by `TZ=America/Boise date`.
 
+## BESIDE: THE BREAKER IS TOLD THE ROOM AN ICON TAKES; MY HALF STANDS, G'S ONE LINE IS ASKED (Dec 4, 2026, 7:03 AM MT)
+
+THE RULINGS. The lead, 6:22 AM MT: t39b 499bb7735 is TAKEN behind G's rev M 28dd82c2; on the name broken
+beside an icon: "YES as you pick: after t39, red first, with G's one line of compose.ts asked of G by you; hold
+the test to the room an icon leaves in all four windows, and name any word that still breaks." G, 6:55 AM MT:
+yes to both halves of my ask: (a) `iconWidth?(piece, h)` on ComposeOptions, answered in src/app/game.ts beside
+`cut` and `well`; (b) at compose.ts l.963 the call hands `linesTold` the width the icon and its gap take. He
+builds both as ONE commit over my sha and mails his; src/packs/proof/main.ts stays without the hook (K1's).
+
+MEASURED on 6b745069c (= t39b + G's rev M 28dd82c26 merged; no file of mine changed, so no mail was owed):
+- quick list, niced, 6:21:24 to 6:25:59 AM MT: tsc 0; 178 files, 1,942 passed, 2 skipped; build 0 (3,610
+  files, 101,271,655 B); hostcheck PASS.
+- THE WHOLE `npm test`, niced, ALONE, 6:26:23 to 6:50:40 AM MT: exit 0; 875 files; 12,963 passed, 6 expected
+  fail, 51 skipped, 9 todo.
+
+MY HALF, red first:
+- RED 017b22e5c: `tests/ui/line-break-beside.test.ts`, 4 tests, 2 failed (the two that hand `taken`).
+- GREEN 095ba894d8dca333d6f9387c1d40a1c76f717137: `linesTold(el, file, said, taken?)` in src/ui/line-break.ts.
+  `taken` is the width the icon and its gap take of the room, in the layout's units; 0 for an icon over the
+  words; not told, null beside an icon or a padlock as before (the page wraps by the canvas). One clause, one
+  test: nothing taken = the lines of the words alone; a width taken = the lines of the words alone in a box
+  narrower by it; a red control (half the box taken moves some row); not told = not told.
+- MEASURED on 095ba894d, niced, 6:56:33 to 7:00:56 AM MT: tsc 0; quick list 179 files, 1,946 passed, 2 skipped;
+  build 0 (3,610 files, 101,271,682 B); hostcheck PASS. NOT MEASURED on it: the whole `npm test` (it is run
+  on the sha that holds G's commit, before the hand-in).
+
+PICK (1): the line rules are held beside an icon too. The record's tool does not know the room an icon leaves
+and hands a browser the words as they are (research/round7/compose/compose.py l.1391), so the record has no
+lines for these words; the page's are now the record's own rules (sentence first, the last word's pair, the
+names kept whole) in the room the painter really leaves. Plan line game-plan/GAME-PLAN-text.md l.22, and the
+lead's ruling of 6:22 AM MT.
+
+THE COUNT BEFORE G'S LINE (MEASURED on 095ba894d + two uncommitted files of tests/ui/breaks/, 7:02 AM MT):
+`node tests/ui/breaks/page-lines.mjs` (3,333 files, 59,591 words drawn; the page now also prints `taken` for a
+word beside an icon: the painter's own sum, `iconWidth(register, piece, h)` + gap) and `record-lines.py` (the
+record's rules run in THAT room, where before it wrapped plainly in a room with a square icon and a gap of 8,
+STATED): 93 words drawn break otherwise than the rules, all beside an icon, six strings on 9 screens:
+- "Your mount gains / War Barding." (the page: "Your mount gains War / Barding."): level_up 20, banish_confirm
+  8. A NAME BROKEN.
+- "Your mount gains / Frost Breath." (the page: "...gains Frost / Breath."): teach_captions 8. A NAME BROKEN.
+- "Dusk Knight is open / in another tab": main_menu, save_notices, settings, title.
+- "Progress cannot / be saved" (the page: "Progress cannot be / saved"): the same four screens.
+- "This run is from an older version / of the game and cannot be resumed." (four shapes): resume_panel.
+- "Win the / level before" (the page: "Win the level / before"): land_view.
+The earlier count of 6 (5:42 AM section) compared against the square icon; this one is the larger truth.
+NAMES: 513 words are drawn with a name of the catalogue over a line's end; in 477 the record sets it so too
+(a name that is the whole of a label in a cell too narrow for it: "Crimson / Sunbursts", "Borderland / Keep");
+in 36 the record's rules keep the name whole and the page breaks it: War Barding 28, Frost Breath 8, all
+beside an icon. These 36 are the fault the ruling names.
+
+NOT DONE: G's commit (the hook and the call); then the hook turned on in tests/ui/breaks/page-lines.entry.ts,
+the count again, stills in the four windows, a test over the composed screens, the whole run, the hand-in.
+KNOWN, no ask: a padlock is not a `Beside` in compose, so words beside a padlock stay untold.
+
 ## THE hl PAIR WHOLE: THE BANNER'S NAME IS DRAWN GOLD AS THE RECORD'S; HAND-IN FOR t39 (Dec 4, 2026, 6:22 AM MT)
 
 Code 4701305d7a34a87cb02eec4e46cc365a7d53bf9b = my df1d6623b (the painter's half, the section below) + the
