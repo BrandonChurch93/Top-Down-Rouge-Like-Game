@@ -25,7 +25,7 @@ Generated pictures are in the game by Partner's ruling of Dec 4, 2026. Nothing o
 - MY PICK: THE PICTURE DRAWN BACK, BY SCRIPT AND BY CODE, NO TAKE, a rev of mine. (a) What lies inside the bounds is the GROUND's, not the wall's: `make.py` cuts each upper, left and right piece and each corner at its face line into the wall (outside) and its FOOT (the shade and the few opaque spots); (b) a second painter of mine lays the feet and the small things; the scene lists the walls once more with it UNDER the marks, with the floor's paint (ONE LINE asked for kit/REQUESTS.md, beside R99); (c) the wall's own painter then lays 0 px of any alpha inside the bounds, and a test of mine holds that at 0 on all four sides of both shapes (red first: it is red today by the numbers above). The pack's frames change (the sheets' painter packs once more). NOT my pick: the scene turning the order for that strip: the wall's upper body must stay over a mark that laps onto it, so the order cannot turn for a whole picture; only a cut picture answers it.
 - ORDER OF WORK: the lead's order stands (the deck's mend sheet next); this mend after it unless the lead says first.
 - Checks MEASURED: `npx tsc --noEmit -p .` exit 0 with the two dev files in the tree. No whole run (no rev mailed).
-- Working minutes: 1,505 at 1:24 PM MT.
+- Working minutes: 1,501 at 1:24 PM MT.
 
 ## 1:15 PM MT, Dec 4: A RING'S GATES, a working look on one sheet (the lead's mail of 12:17 PM MT, BUILD-57 question 1). By code, no take. Not in the game. A sheet first; the rev's whole run is NOT run yet.
 
